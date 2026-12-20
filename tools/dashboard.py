@@ -274,7 +274,7 @@ def main():
         "generated": datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"),
         "head": head, "clean": not not_recorded, "not_recorded": not_recorded or "",
         "total": total, "categories": cats, "out_of_scope_code": out_of_scope_code,
-        "whole": {k: whole[k] for k in ("total_code", "matched_code", "complete_code")},
+        "whole": {k: int(whole.get(k, 0) or 0) for k in ("total_code", "matched_code", "complete_code")},
         "days": days, "per_day": per_day, "squad": squad, "map": bmap, "tokens": tok,
         "log": milestones(days),
         "items": [{k: it.get(k) for k in ("group", "score", "unit", "name", "size", "ndiff", "next", "tried", "note", "why")}
