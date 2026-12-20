@@ -1,0 +1,7 @@
+# Milestones
+
+Hand-written entries for the dashboard's log (`tools/dashboard.py` adds the
+automatic ones: each 10% of in-scope code matched, each 100 files linked).
+One line per entry: `- YYYY-MM-DD: text`.
+
+- 2026-12-19: Build set up: main.dol and vmtext.bin rebuild byte-identical from split objects; Ghidra symbols, vmtext splits, class stubs, dashboard, and swarm configured.

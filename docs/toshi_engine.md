@@ -1,0 +1,111 @@
+# Toshi engine and Battle for Volcano Island conventions
+
+Durable engine-level patterns for Blue Tongue's Toshi engine in
+*Nicktoons: Battle for Volcano Island* (`GU6E78`, internal name `Nicktoons06`).
+
+See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
+[`unit_notes.md`](unit_notes.md) for per-unit notes.
+
+## Reference Toshi repositories
+
+- **Nicktoons Unite!** (`/root/projects/Nicktoons_Unite_Decomp`, GameCube/ProDG,
+  `GNOE78`, 2005): closest sibling codebase — same Blue Tongue Toshi engine,
+  same SN ProDG (GCC 2.95, `libsn` 58), and many shared `T*`/`A*` classes.
+  Always verify member offsets and behavior against `GU6E78`'s own disassembly
+  since classes can gain or drop fields between games.
+- **OpenBarnyard** (`/root/tools/OpenBarnyard`, *Barnyard* 2006, PC/MSVC,
+  Toshi 2.0): large Toshi engine coverage with matching `T*` / `A*` naming.
+- **OpenJPOG** (`/root/tools/OpenJPOG`, *Jurassic Park: Operation Genesis* 2003,
+  PC/MSVC, Toshi 1.0): older engine lineage.
+- **OpenToshi** (`/root/tools/OpenToshi`, *de Blob* 2008, PC/MSVC): useful for
+  AI/pathfinding classes (`AAINetwork`, `AAISteer`, `AAIMoveSolver`).
+
+## Toshi RTTI / class registration (`TClass`)
+
+Units that register a Toshi class construct a static `TClass` object
+(`ms_oClass`, size `0x30`) in their static initialiser and start with:
+`GetClass`, the two create functions, and static `InitialiseClass` /
+`DeinitialiseClass`.
+
+- **Core addresses in `GU6E78`:**
+  - `TClass::TClass(...)`: `0x7F16DB98`
+  - `TClass::~TClass(int)`: `0x7F16DBFC`
+  - `TObject::ms_oClass`: `0x800CFE10`
+  - `TObject::~TObject(int)`: `0x7F16E098`
+  - `TMalloc`: `0x7F176A30`
+  - `TFree`: `0x7F176A08`
+  - `__pure_virtual`: `0x800116DC`
+- **Macros** (`include/toshi/TObject.h`):
+  - `TDECLARE_CLASS()` declares the registration boilerplate inside the class.
+  - `TDEFINE_CLASS_NORUNTIME` defines them with create functions returning `TNULL`.
+  - `TDEFINE_CLASS` defines them with `new` and placement `new`.
+- **Inspection:** `tools/class_units.py [--simple] [UNIT]` lists each unit's
+  class, parent, version argument, and vtable slots.
+- **Version word:** `TClass`'s version argument is `(major << 16) | minor`
+  (usually `0x10000`; `0x20000` for `TObject`).
+- **`GetClass` constness:** `GetClass` is `const` (`GetClass__C...`).
+- **`.rodata` layout:** For a registered class, the vtable appears first in
+  `.rodata` after `"bad_alloc"`, followed by the class name string.
+- **Class tests:** Write `p->IsA(&T::ms_oClass)` (the inline `TObject::IsA`),
+  not `p->GetClass()->IsA(...)`.
+
+## Generated class stubs (`tools/gen_class_stubs.py`)
+
+`tools/gen_class_stubs.py` generates `NonMatching` placeholder sources for
+Toshi-class units; remaining stubs are tracked in `config/GU6E78/class_stubs.txt`.
+Use `--regen` to regenerate existing stubs.
+
+When replacing a stub with real source:
+1. Remove the unit's line from `config/GU6E78/class_stubs.txt`.
+2. Fix stub limitations before linking:
+   - Stub vtables only declare stubbed slots.
+   - Stub `_GLOBAL_.I/.D` names assume `GetClass` is the unit's first global
+     symbol — wrong whenever another global function precedes `GetClass`.
+   - Static initialisers don't pass strict mode until the unit owns its
+     `.rodata` (for the class name string).
+   - Split any oversized `ms_oClass` label in `symbols.txt` to `size:0x30`
+     before linking:
+     ```sh
+     grep "ms_oClass = .bss" config/GU6E78/symbols.txt | grep -v size:0x30
+     ```
+
+## Singletons (`TSingleton<T>`)
+
+- `TSingleton<T>` stores its instance pointer in a template static member
+  (`_t10TSingleton1Z<len><Class>.ms_pSingleton`), explicitly initialised to `0`,
+  so it lives in `.sdata`.
+- Under `-frepo`, it is emitted in the first unit that uses it (normally the
+  class's own unit). When `.sdata` has the pointer before the file's statics,
+  define an explicit specialisation above the statics:
+  `template <> TFoo *TSingleton<TFoo>::ms_pSingleton = TNULL;`.
+- Recognising one: a constructor that stores `this` into an `.sdata` word before
+  its vtable store or member constructors, and a destructor that zeroes that
+  word after member destructors, is a `TSingleton` base.
+
+## `.rodata` boundaries and `"bad_alloc"`
+
+- Most ProDG units start `.rodata` with `"bad_alloc"` because GCC's `<new>`
+  defines an inline `bad_alloc::what()` whose string is emitted when the header
+  is parsed. Put `#include <new>` (`include/new`) first in the unit to match.
+- A source file's `.rodata` runs from its `"bad_alloc"` to just before the next
+  file's `"bad_alloc"` (8-byte aligned if the file has a vtable or `double`,
+  4-byte aligned otherwise; multi-file units contain multiple `"bad_alloc"`s).
+
+## Core Toshi types and idioms
+
+- **Allocations (`new` / `delete`):** Every `new` inlines Toshi's allocator
+  `TMalloc(size, 0, 0, -1)`, and `delete` of a class without a destructor calls
+  `TFree` (`include/toshi/TMemory.h`). The size in `li r3, N` must match.
+- **`TBOOL` comparisons:** Toshi compares `TBOOL` values explicitly with
+  `== TTRUE` (`cmpwi rX, 1`), not plain `if (b)` (`cmpwi rX, 0`).
+- **Counted pointers (`TRef<T>`):** Destructor assigns null (`*this = TNULL`);
+  `TRef(T *)` stores and increments without null check, copy constructor zeroes
+  first.
+- **Inline default constructors:** An inline default constructor used only by
+  `TDEFINE_CLASS` is still emitted out of line in the unit with the class's
+  vtable under `-fno-weak`; declare it `TSTRIPPED` in the class and define it
+  `inline` after the class when the original has no out-of-line copy.
+- For additional container and idiom notes (`T2DynamicVector`, `TArray`,
+  `TQList`, `T2RedBlackTree`, `TPString8`, `TBitField`, `TSortedArray`,
+  `T2Vector`), check `/root/projects/Nicktoons_Unite_Decomp/docs/toshi_engine.md`
+  and `/root/projects/decomp-vault`.

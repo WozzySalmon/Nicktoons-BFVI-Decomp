@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+
+###
+# Generates build files for the project.
+# This file also includes the project configuration,
+# such as compiler flags and the object matching status.
+#
+# Usage:
+#   python3 configure.py
+#   ninja
+#
+# Append --help to see available options.
+###
+
+import argparse
+import hashlib
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+from tools.project import (
+    Object,
+    ProgressCategory,
+    ProjectConfig,
+    calculate_progress,
+    generate_build,
+    is_windows,
+)
+
+# Game versions
+DEFAULT_VERSION = 0
+VERSIONS = [
+    "GU6E78",  # 0: Nicktoons: Battle for Volcano Island (USA)
+]
+
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "mode",
+    choices=["configure", "progress"],
+    default="configure",
+    help="script mode (default: configure)",
+    nargs="?",
+)
+parser.add_argument(
+    "-v",
+    "--version",
+    choices=VERSIONS,
+    type=str.upper,
+    default=VERSIONS[DEFAULT_VERSION],
+    help="version to build",
+)
+parser.add_argument(
+    "--build-dir",
+    metavar="DIR",
+    type=Path,
+    default=Path("build"),
+    help="base build directory (default: build)",
+)
+parser.add_argument(
+    "--binutils",
+    metavar="BINARY",
+    type=Path,
+    help="path to binutils (optional)",
+)
+parser.add_argument(
+    "--compilers",
+    metavar="DIR",
+    type=Path,
+    help="path to compilers (optional)",
+)
+parser.add_argument(
+    "--map",
+    action="store_true",
+    help="generate map file(s)",
+)
+parser.add_argument(
+    "--debug",
+    action="store_true",
+    help="build with debug info (non-matching)",
+)
+if not is_windows():
+    parser.add_argument(
+        "--wrapper",
+        metavar="BINARY",
+        type=Path,
+        help="path to wibo or wine (optional)",
+    )
+parser.add_argument(
+    "--dtk",
+    metavar="BINARY | DIR",
+    type=Path,
+    help="path to decomp-toolkit binary or source (optional)",
+)
+parser.add_argument(
+    "--objdiff",
+    metavar="BINARY | DIR",
+    type=Path,
+    help="path to objdiff-cli binary or source (optional)",
+)
+parser.add_argument(
+    "--sjiswrap",
+    metavar="EXE",
+    type=Path,
+    help="path to sjiswrap.exe (optional)",
+)
+parser.add_argument(
+    "--ninja",
+    metavar="BINARY",
+    type=Path,
+    help="path to ninja binary (optional)",
+)
+parser.add_argument(
+    "--verbose",
+    action="store_true",
+    help="print verbose output",
+)
+parser.add_argument(
+    "--non-matching",
+    dest="non_matching",
+    action="store_true",
+    help="builds equivalent (but non-matching) or modded objects",
+)
+parser.add_argument(
+    "--warn",
+    dest="warn",
+    type=str,
+    choices=["all", "off", "error"],
+    help="how to handle warnings",
+)
+parser.add_argument(
+    "--no-progress",
+    dest="progress",
+    action="store_false",
+    help="disable progress calculation",
+)
+args = parser.parse_args()
+
+config = ProjectConfig()
+config.version = str(args.version)
+version_num = VERSIONS.index(config.version)
+
+# Apply arguments
+config.build_dir = args.build_dir
+# The game was built with SN Systems ProDG (GCC), and most of its code lives in
+# files/vmtext.bin. Upstream decomp-toolkit can't handle either, so the build uses
+# a patched copy made by tools/build_dtk.sh (see tools/dtk-prodg.patch).
+DTK_PRODG = args.build_dir / "tools" / "dtk-prodg"
+config.dtk_path = args.dtk or DTK_PRODG
+if args.dtk is None and not DTK_PRODG.exists():
+    sys.exit(f"{DTK_PRODG} not found. Run tools/build_dtk.sh first.")
+config.objdiff_path = args.objdiff
+config.binutils_path = args.binutils
+config.compilers_path = args.compilers
+config.generate_map = args.map
+config.non_matching = args.non_matching
+config.sjiswrap_path = args.sjiswrap
+config.ninja_path = args.ninja
+config.progress = args.progress
+if not is_windows():
+    config.wrapper = args.wrapper
+# Don't build asm unless we're --non-matching
+if not config.non_matching:
+    config.asm_dir = None
+
+# Tool versions
+config.binutils_tag = "2.42-2"
+config.compilers_tag = "20251118"
+config.dtk_tag = "v1.9.1"  # Unused: see DTK_PRODG above
+config.objdiff_tag = "v3.8.3"
+config.sjiswrap_tag = "v1.2.2"
+config.wibo_tag = "1.2.0"
+
+# Project
+config.config_path = Path("config") / config.version / "config.yml"
+config.check_sha_path = Path("config") / config.version / "build.sha1"
+config.asflags = [
+    "-mgekko",
+    "--strip-local-absolute",
+    "-I include",
+    f"-I build/{config.version}/include",
+    f"--defsym BUILD_VERSION={version_num}",
+]
+# The DOL is linked with the SN linker (ngcld) and a GNU-style linker script.
+# Metrowerks' linker can't reproduce the layout (.vmtext at 0x7F004000, and
+# .sdata2 reached through r13).
+config.prodg_ldscript = Path("config") / config.version / "ldscript.ld"
+config.ldflags = []
+
+# The build works on a combined DOL: main.dol plus files/vmtext.bin (its code as
+# .vmtext, and its .ctors/.dtors lists). Make it from the disc files if it is
+# missing, or if it doesn't have the hash config.yml expects (an older layout).
+orig_dir = Path("orig") / config.version
+combined_dol = orig_dir / "main_vm.dol"
+expected_hash = next(
+    line.split()[1] for line in open(config.config_path) if line.startswith("hash:")
+)
+if not combined_dol.exists() or hashlib.sha1(combined_dol.read_bytes()).hexdigest() != expected_hash:
+    main_dol, vmtext = orig_dir / "sys" / "main.dol", orig_dir / "files" / "vmtext.bin"
+    if not main_dol.exists() or not vmtext.exists():
+        sys.exit(f"Put the disc's sys/main.dol and files/vmtext.bin in {orig_dir}/ (see README.md)")
+    subprocess.run([sys.executable, "tools/vmdol.py", "merge", main_dol, vmtext, combined_dol], check=True)
+
+# After linking, split the combined DOL back into main.dol and vmtext.bin.
+# build.sha1 checks those two files against the retail ones.
+build_out = config.build_dir / config.version
+config.custom_build_rules = [
+    {
+        "name": "vmdol_split",
+        "command": "$python tools/vmdol.py split $in $out",
+        "description": "SPLIT $in",
+    },
+]
+config.custom_build_steps = {
+    "post-build": [
+        {
+            "rule": "vmdol_split",
+            "inputs": build_out / "main_vm.dol",
+            "outputs": [build_out / "main.dol", build_out / "vmtext.bin"],
+            "implicit": Path("tools/vmdol.py"),
+        },
+    ],
+}
+
+# Use for any additional files that should cause a re-configure when modified
+# configure.py reads class_stubs.txt to list the stub units.
+config.reconfig_deps = [Path("config/GU6E78/class_stubs.txt")]
+
+# Optional numeric ID for decomp.me preset
+# Can be overridden in libraries or objects
+config.scratch_preset_id = None
+
+# Flags for the game code, compiled with SN Systems ProDG (ngccc, GCC 2.95).
+# See docs/compiler.md.
+cflags_game = [
+    "-O2",
+    # Without this, vtables go to .gnu.linkonce.d.* (writable data) and inline
+    # functions to .gnu.linkonce.t.*; the game has its vtables in .rodata.
+    "-fno-weak",
+    # Template repository: each template instance is emitted once, as a global
+    # function, in the unit the original link step chose (see tools/prodg_cc.py).
+    "-frepo",
+    # An inline template function the repository didn't give this unit is an
+    # external reference, not a local copy.
+    "-fno-implicit-inline-templates",
+    "-Iinclude",
+    f"-Ibuild/{config.version}/include",
+    f"-DBUILD_VERSION={version_num}",
+    f"-DVERSION_{config.version}",
+]
+
+# Without the template repository, for units whose template static data members
+# are common symbols with a sentry counter in their static initialiser.
+cflags_game_norepo = [flag for flag in cflags_game if flag != "-frepo"]
+
+# With -ffast-math, for source files the original built with it (see docs/compiler.md).
+cflags_game_fastmath = [*cflags_game, "-ffast-math"]
+
+# Metrowerks flags, for Nintendo's SDK (built by Nintendo with CodeWarrior).
+cflags_base = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-O4,p",
+    "-inline auto",
+    '-pragma "cats off"',
+    '-pragma "warn_notinlined off"',
+    "-maxerrors 1",
+    "-nosyspath",
+    "-RTTI off",
+    "-fp_contract on",
+    "-str reuse",
+    "-multibyte",  # For Wii compilers, replace with `-enc SJIS`
+    "-i include",
+    f"-i build/{config.version}/include",
+    f"-DBUILD_VERSION={version_num}",
+    f"-DVERSION_{config.version}",
+]
+
+# Debug flags
+if args.debug:
+    cflags_base.extend(["-sym on", "-DDEBUG=1"])
+else:
+    cflags_base.append("-DNDEBUG=1")
+
+# Warning flags
+if args.warn == "all":
+    cflags_base.append("-W all")
+elif args.warn == "off":
+    cflags_base.append("-W off")
+elif args.warn == "error":
+    cflags_base.append("-W error")
+
+# Metrowerks library flags
+cflags_runtime = [
+    *cflags_base,
+    "-use_lmw_stmw on",
+    "-str reuse,pool,readonly",
+    "-gccinc",
+    "-common off",
+    "-inline auto",
+]
+
+# Version of the ProDG compiler used for the game code.
+# libsn in main.dol reports version 58. See docs/compiler.md.
+PRODG_VERSION = "ProDG/3.7"
+config.linker_version = PRODG_VERSION
+
+
+# Helper function for the game's own code (ProDG)
+# Game code goes in vmtext.bin, which the linker script builds from .vmtext
+# sections, so the compiled .text is renamed to .vmtext.
+def GameLib(lib_name: str, objects: List[Object], category: str = "game") -> Dict[str, Any]:
+    return {
+        "lib": lib_name,
+        "mw_version": PRODG_VERSION,
+        "cflags": cflags_game,
+        "progress_category": category,
+        "rename_sections": {".text": ".vmtext"},
+        "objects": objects,
+    }
+
+
+# Helper function for Dolphin libraries
+def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
+    return {
+        "lib": lib_name,
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_base,
+        "progress_category": "sdk",
+        "objects": objects,
+    }
+
+
+Matching = True                   # Object matches and should be linked
+NonMatching = False               # Object does not match and should not be linked
+Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
+
+
+# Object is only matching for specific versions
+def MatchingFor(*versions):
+    return config.version in versions
+
+
+config.warn_missing_config = True
+config.warn_missing_source = False
+# Add objects here as units get source files (unit names are in
+# config/GU6E78/splits.txt). Everything else is built from the original bytes.
+config.libs = [
+    GameLib(
+        "game",
+        [
+            # Stub sources with only the class registration (tools/gen_class_stubs.py).
+            *[
+                Object(NonMatching, line.strip())
+                for line in open("config/GU6E78/class_stubs.txt")
+                if line.strip() and not line.startswith("#")
+            ],
+        ],
+    ),
+    GameLib(
+        "toshi",
+        [
+            # Toshi engine units (tools/link_unit.py inserts here).
+        ],
+        category="toshi",
+    ),
+]
+
+
+# Optional extra categories for progress tracking
+config.progress_categories = [
+    ProgressCategory("game", "Game Code"),
+    ProgressCategory("toshi", "Toshi Engine"),
+    ProgressCategory("sdk", "SDK Code"),
+    ProgressCategory("libs", "Middleware (FMOD, Bink)"),
+]
+config.progress_each_module = args.verbose
+# Optional extra arguments to `objdiff-cli report generate`
+config.progress_report_args = [
+    # Count a function only when every relocation points at the same symbol and
+    # address, and referenced data has the same value.
+    "--config",
+    "functionRelocDiffs=all",
+]
+
+if args.mode == "configure":
+    # Write build.ninja and objdiff.json
+    generate_build(config)
+elif args.mode == "progress":
+    # Print progress information
+    calculate_progress(config)
+else:
+    sys.exit("Unknown mode: " + args.mode)

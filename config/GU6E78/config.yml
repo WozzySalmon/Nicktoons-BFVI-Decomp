@@ -1,0 +1,16 @@
+# Nicktoons: Battle for Volcano Island (USA, GU6E78). See config.example.yml for every option.
+#
+# The input is not the retail main.dol but a "combined" DOL made by
+# tools/vmdol.py (configure.py does this): main.dol plus files/vmtext.bin, split
+# into code (.vmtext at 0x7F004000, where the game maps it) and its .ctors/.dtors lists.
+# .init and .text are main.dol's code.
+object: orig/GU6E78/main_vm.dol
+# SHA-1 of the combined DOL. main.dol is d7edf43050f2f751f4af1bbae3a2239638b345a3,
+# vmtext.bin is 4765439b4604adc481d5a6381ad07251d0e47cd9.
+hash: de0a1b56837b2f37c70b88e8511595f55da5c2a4
+symbols: config/GU6E78/symbols.txt
+splits: config/GU6E78/splits.txt
+
+detect_objects: true
+detect_strings: true
+write_asm: true
