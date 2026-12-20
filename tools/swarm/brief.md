@@ -21,6 +21,9 @@ Make these functions compile to `VERIFIED` (exact instruction and data match):
 - No codegen hacks: no `volatile`, `register ... asm("rN")`, `noinline`, `__attribute__`, `#pragma`, inline asm, `goto`, `do { } while (0)`, leftover `#if VARIANT` blocks, dummy temporaries, unused stack-padding locals, constants copied into locals (`TINT iFour = 4;`), or local pointer aliases to members (`T *p = &m_oX;` -> use an inline getter/setter on that class instead). Write natural 2006 C++. If a function only matches with a hack, leave it as it was.
 - Keep address names (`TUnk7F055728`, `lbl_800AD4A0`) unless code, strings, or a reference decomp proves the real name.
 - Call unverified functions/globals via `__asm__("fn_...")` / `__asm__("lbl_...")` (never on destructors). Check `grep` in `include/` before defining any class.
+- **Reuse `include/toshi/` headers:** Never redefine Toshi containers, strings, or math classes (`T2Map`, `T2RedBlackTree`, `T2DList`, `T2DynamicVector`, `TVector4`, `TMatrix44`, `TString8`, `TPString8`, `TRef`, etc.) inline inside a `.cpp` file — `#include` the existing header under `include/toshi/`.
+- **Stub function order:** If `src/{UNIT}.cpp` is a generated class stub, keep the stub's `GetClass` as the **first** global function defined in the file (add new definitions *after* the stub's `TClass` registration), otherwise GCC changes `_GLOBAL_.I.GetClass__...` and `report_diff` fails.
+- **Real classes, not throwaway stubs:** Do not invent a separate `TUnkXXXXXXXX` class for each tiny getter/setter. Check vtables, nearby methods, and `/root/projects/Nicktoons_Unite_Decomp` to group methods on their actual class.
 - Never commit, push, or stash.
 
 ## Workflow
