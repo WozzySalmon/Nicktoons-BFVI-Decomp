@@ -24,7 +24,7 @@ if '--model' in sys.argv:
     del sys.argv[i:i + 2]
 if TIER == attempts.PAID and not MODEL:
     sys.exit('--tier paid needs --model M (paid jobs only run on a runner started for them)')
-OUT_OF_SCOPE = set()  # Add split-out OPCODE/Ice unit once separated from game/Unk7F0AE88C
+OUT_OF_SCOPE = set()  # Middleware lives under lib/ (lib/opcode, lib/vmtext_libs)
 TRIED = attempts.summary()
 MAXSIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 200
 MAXFN = int(sys.argv[2]) if len(sys.argv) > 2 else 10

@@ -15,9 +15,9 @@
 - **Nintendo's SDK** (OS, GX, DVD, VM, etc., in `main.dol`, Nov/Apr 2004 release
   builds) was built by Nintendo with Metrowerks CodeWarrior.
 - **FMOD** (`C:/pc/src/sound/fmod/...`, with Ogg Vorbis), **Bink**, and
-  **OPCODE** came as prebuilt libraries. FMOD and Bink live in `lib/vmtext_libs`
-  after the last static constructor; OPCODE sits in `game/Unk7F0AE88C.cpp`
-  around `0x7F0B83A4` before that unit's static constructor.
+  **OPCODE / Ice** came as prebuilt libraries. FMOD and Bink live in
+  `lib/vmtext_libs` (`0x7F18D968`–`0x7F1EB220`), and OPCODE/Ice is split out as
+  `lib/opcode` (`0x7F0B0C54`–`0x7F0BE9A4`).
 
 ## Which ProDG version
 

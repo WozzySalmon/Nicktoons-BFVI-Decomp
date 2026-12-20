@@ -33,8 +33,7 @@ from nulib import ROOT  # noqa: E402
 
 DIR = Path(os.environ.get("BFVI_DASHBOARD_DIR", "/root/projects/bfvi-dashboard"))
 HIST = DIR / "history.jsonl"
-# OPCODE/Ice currently sits inside game/Unk7F0AE88C alongside game code; add its
-# split-out unit here once separated.
+# Middleware lives under lib/ (lib/opcode, lib/vmtext_libs) and is excluded by top-level prefix.
 OUT_OF_SCOPE = set()
 TZ = "America/Los_Angeles"
 

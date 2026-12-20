@@ -16,9 +16,10 @@ No game files are included. You need your own copy of the game.
 
 ## Status
 
-- The build splits the game into 348 objects (335 game/Toshi `.vmtext` units,
-  `lib/vmtext_libs`, and 12 `main.dol` objects), relinks them with the original
-  SN linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
+- The build splits the game into 349 objects (335 game/Toshi `.vmtext` units,
+  `lib/opcode`, `lib/vmtext_libs`, and 12 `main.dol` objects), relinks them
+  with the original SN linker, and both `main.dol` and `vmtext.bin` come out
+  byte-identical.
 - 269 units register a Toshi class and have generated stub sources in
   `config/GU6E78/class_stubs.txt` (`tools/gen_class_stubs.py`): 2,126 of
   13,116 functions match in objdiff's strict mode (56,268 bytes; 2.50% overall,

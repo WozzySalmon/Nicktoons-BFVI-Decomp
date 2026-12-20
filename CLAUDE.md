@@ -146,12 +146,10 @@ Decompile the game and Blue Tongue's Toshi engine (almost all in `.vmtext`).
 Leave Nintendo's SDK, `libsn`, FMOD, Bink, OPCODE, and the C runtime as
 original bytes unless game code strictly needs a minimal header/declaration.
 
-Middleware in `.vmtext` (out of scope):
-- **OPCODE / Ice** (collision library): sits inside `game/Unk7F0AE88C.cpp`
-  (around `0x7F0B83A4`, `"OPCODE WARNING"`), merged after game subtitle/avatar
-  code because it precedes the next static constructor. Split it out once
-  delineated and add the OPCODE unit to `OUT_OF_SCOPE`.
-- **Bink video & FMOD + Ogg Vorbis:** in `lib/vmtext_libs` (`0x7F18D968`–`0x7F1EB220`),
+Middleware in `.vmtext` (split out under `lib/`, out of scope):
+- **OPCODE / Ice** (collision library): `lib/opcode` (`0x7F0B0C54`–`0x7F0BE9A4`,
+  from `Ice::Container` through `Opcode::Collider`).
+- **Bink video & FMOD + Ogg Vorbis:** `lib/vmtext_libs` (`0x7F18D968`–`0x7F1EB220`),
   after the last static constructor.
 
 ## Rules

@@ -43,8 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import attempts as attempts_mod  # noqa: E402
 from nulib import ROOT, configure_status, load_report, read_snapshot  # noqa: E402
 
-# OPCODE/Ice currently sits inside game/Unk7F0AE88C alongside game code; add its
-# split-out unit here once separated.
+# Middleware lives under lib/ (lib/opcode, lib/vmtext_libs) and is excluded by top-level prefix.
 OUT_OF_SCOPE = set()
 REST_RE = re.compile(r"(\d+) vs (\d+) insns, (\d+) differ")
 
