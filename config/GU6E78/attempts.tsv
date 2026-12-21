@@ -6163,3 +6163,427 @@ fn_7F18D524	game/Unk7F18C78C	7F18D524	deepseek-v4.1-flash	2026-12-21	rejected	jo
 fn_7F18D610	game/Unk7F18C78C	7F18D610	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F18C78C_ds9 rejected report got worse
 fn_7F18D7A8	game/Unk7F18C78C	7F18D7A8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F18C78C_ds9 rejected report got worse
 fn_7F18D2BC	game/Unk7F18C78C	7F18D2BC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F18C78C_ds9 rejected report got worse
+fn_7F004100	game/Unk7F004000	7F004100	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F0051A8	game/Unk7F004000	7F0051A8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F0051D4	game/Unk7F004000	7F0051D4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F005050	game/Unk7F004000	7F005050	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F004C54	game/Unk7F004000	7F004C54	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F005154	game/Unk7F004000	7F005154	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F004F58	game/Unk7F004000	7F004F58	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F004090	game/Unk7F004000	7F004090	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F004000	game/Unk7F004000	7F004000	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+fn_7F004EBC	game/Unk7F004000	7F004EBC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F004000_ds10
+Begin__Ct7T2DList1Z12TUnk7F005200	game/Unk7F005200	7F005AD0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+AtUnsafe__t6TStack2ZP12TUnk7F005200i255i	game/Unk7F005200	7F0077FC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+AtUnsafe__t6TStack2ZP12TUnk7F006308i255i	game/Unk7F005200	7F007818	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+AtUnsafe__t6TStack2ZP14AModelInstancei255i	game/Unk7F005200	7F007834	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+Unk7F008D74__12TUnk7F008A70UlUl	game/Unk7F005200	7F008D74	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+End__t5T2Map3ZiZt8T2Vector2Z17TUnk7F009764Entryi10Z22TUnk7F009764Comparator	game/Unk7F005200	7F009318	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+End__t5T2Map3ZiZ20TUnk7F008B44MapValueZ25TUnk7F008B44MapComparator	game/Unk7F005200	7F009414	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+Unk7F00A444__12TUnk80135098ii	game/Unk7F005200	7F00A444	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+Unk7F00A454__12TUnk80135098i	game/Unk7F005200	7F00A454	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+Unk7F00A4B0__12TUnk80135098i	game/Unk7F005200	7F00A4B0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
+fn_7F00CD94	game/Unk7F00A754	7F00CD94	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00D76C	game/Unk7F00A754	7F00D76C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00C870	game/Unk7F00A754	7F00C870	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00AD44	game/Unk7F00A754	7F00AD44	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00D828	game/Unk7F00A754	7F00D828	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00AB2C	game/Unk7F00A754	7F00AB2C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00FD28	game/Unk7F00A754	7F00FD28	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F010D4C	game/Unk7F00A754	7F010D4C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00CE40	game/Unk7F00A754	7F00CE40	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00DA04	game/Unk7F00A754	7F00DA04	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+_._12TUnk7F0129BC	game/Unk7F011A28	7F0129BC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
+_._12TUnk7F0129F8	game/Unk7F011A28	7F0129F8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
+_._12TUnk7F012ADC	game/Unk7F011A28	7F012ADC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
+_._12TUnk7F012C34	game/Unk7F011A28	7F012C34	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
+_._12TUnk7F012D38	game/Unk7F011A28	7F012D38	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
+_._12TUnk7F012E98	game/Unk7F011A28	7F012E98	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
+fn_7F011AFC	game/Unk7F011A28	7F011AFC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
+fn_7F01308C	game/Unk7F011A28	7F01308C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
+fn_7F0143B0	game/Unk7F011A28	7F0143B0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
+fn_7F0140A4	game/Unk7F011A28	7F0140A4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
+Unk7F014E34__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E34	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+Begin__t8T2Vector2Zii12	game/Unk7F014BB4	7F015818	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+End__t8T2Vector2Zii12	game/Unk7F014BB4	7F01582C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+IsEmpty__Ct7T2DList1Z12ASoundStream	game/Unk7F014BB4	7F01B788	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+Begin__Ct7T2DList1Z14ASoundCallback	game/Unk7F014BB4	7F01B96C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+End__Ct7T2DList1Z14ASoundCallback	game/Unk7F014BB4	7F01B97C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+fn_7F01BDF0	game/Unk7F014BB4	7F01BDF0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds10
+fn_7F01BF20	game/Unk7F014BB4	7F01BF20	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds10
+fn_7F01C050	game/Unk7F014BB4	7F01C050	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds10
+fn_7F01FD84	game/Unk7F014BB4	7F01FD84	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds10
+fn_7F020054	game/Unk7F014BB4	7F020054	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds10
+Unk7F021270__12TUnk7F021270f	game/Unk7F021144	7F021270	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+Unk7F021788__12TUnk7F021D00ii	game/Unk7F021144	7F021788	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F021ACC	game/Unk7F021144	7F021ACC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F021CD0	game/Unk7F021144	7F021CD0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+Unk7F021D0C__12TUnk7F021D00ii	game/Unk7F021144	7F021D0C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F021D1C	game/Unk7F021144	7F021D1C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F021D90	game/Unk7F021144	7F021D90	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F021DA0	game/Unk7F021144	7F021DA0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F021DB0	game/Unk7F021144	7F021DB0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+Unk7F021F38__Fv	game/Unk7F021144	7F021F38	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (Unk7F021F38) as manual free function
+fn_7F02171C	game/Unk7F021144	7F02171C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F021434	game/Unk7F021144	7F021434	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F021144	game/Unk7F021144	7F021144	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F0215BC	game/Unk7F021144	7F0215BC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F0211C4	game/Unk7F021144	7F0211C4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F021658	game/Unk7F021144	7F021658	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F021C08	game/Unk7F021144	7F021C08	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F021B20	game/Unk7F021144	7F021B20	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F0214AC	game/Unk7F021144	7F0214AC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F02199C	game/Unk7F021144	7F02199C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F021144_ds10
+fn_7F02915C	game/Unk7F024474	7F02915C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F024974	game/Unk7F024474	7F024974	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F024C70	game/Unk7F024474	7F024C70	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F027508	game/Unk7F024474	7F027508	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F028748	game/Unk7F024474	7F028748	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F0283F4	game/Unk7F024474	7F0283F4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F0257C4	game/Unk7F024474	7F0257C4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F0258EC	game/Unk7F024474	7F0258EC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F029068	game/Unk7F024474	7F029068	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F024FF4	game/Unk7F024474	7F024FF4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F024474_ds10
+fn_7F02EB14	game/Unk7F02EB14	7F02EB14	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F02EB14_ds10 landed ffb84fe
+_._12TUnk7F02EB14	game/Unk7F02EB14	7F02EBE8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F02EB14_ds10 landed ffb84fe
+fn_7F032A38	game/Unk7F02EB14	7F032A38	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F02EB14_ds10 landed ffb84fe
+fn_7F033410	game/Unk7F02EB14	7F033410	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F02EB14_ds10 landed ffb84fe
+fn_7F02ECA8	game/Unk7F02EB14	7F02ECA8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F02EB14_ds10
+fn_7F0303D8	game/Unk7F02EB14	7F0303D8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F02EB14_ds10
+fn_7F031C38	game/Unk7F02EB14	7F031C38	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F02EB14_ds10
+fn_7F0601D8	game/Unk7F05B768	7F0601D8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F06147C	game/Unk7F05B768	7F06147C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F062B04	game/Unk7F05B768	7F062B04	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F05E9CC	game/Unk7F05B768	7F05E9CC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F05CE54	game/Unk7F05B768	7F05CE54	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F05BE30	game/Unk7F05B768	7F05BE30	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F05C20C	game/Unk7F05B768	7F05C20C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F05DE0C	game/Unk7F05B768	7F05DE0C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F063100	game/Unk7F05B768	7F063100	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F063720	game/Unk7F05B768	7F063720	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds10
+fn_7F070900	game/Unk7F065C84	7F070900	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F071E48	game/Unk7F065C84	7F071E48	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F0676BC	game/Unk7F065C84	7F0676BC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F068644	game/Unk7F065C84	7F068644	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F068848	game/Unk7F065C84	7F068848	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F06A71C	game/Unk7F065C84	7F06A71C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F06C0E4	game/Unk7F065C84	7F06C0E4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F069764	game/Unk7F065C84	7F069764	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F069F94	game/Unk7F065C84	7F069F94	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F06A214	game/Unk7F065C84	7F06A214	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F065C84_ds10
+fn_7F074E60	game/Unk7F074D34	7F074E60	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F075020	game/Unk7F074D34	7F075020	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F07502C	game/Unk7F074D34	7F07502C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F075510	game/Unk7F074D34	7F075510	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F0757B0	game/Unk7F074D34	7F0757B0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F076394	game/Unk7F074D34	7F076394	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F0764C0	game/Unk7F074D34	7F0764C0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F076604	game/Unk7F074D34	7F076604	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F076694	game/Unk7F074D34	7F076694	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F0766A8	game/Unk7F074D34	7F0766A8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F0769D4	game/Unk7F074D34	7F0769D4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F076C70	game/Unk7F074D34	7F076C70	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F077374	game/Unk7F074D34	7F077374	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F07784C	game/Unk7F074D34	7F07784C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F074D34_ds10 rejected in review: raw byte-offset F/I/P/A macros, manual vtable writes, direct dtor calls with flag 2/3, manual _GLOBAL_.I
+fn_7F074EC4	game/Unk7F074D34	7F074EC4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F074D34_ds10
+fn_7F0774EC	game/Unk7F074D34	7F0774EC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F074D34_ds10
+fn_7F077554	game/Unk7F074D34	7F077554	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F074D34_ds10
+fn_7F076314	game/Unk7F074D34	7F076314	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F074D34_ds10
+fn_7F0775D0	game/Unk7F074D34	7F0775D0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F074D34_ds10
+fn_7F07776C	game/Unk7F074D34	7F07776C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F074D34_ds10
+Unk7F0782B0__12TUnk7F077878	game/Unk7F077878	7F0782B0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+Unk7F0782C0__12TUnk7F077878	game/Unk7F077878	7F0782C0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+Unk7F079A78__12TUnk7F077878	game/Unk7F077878	7F079A78	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+Unk7F079A88__12TUnk7F077878	game/Unk7F077878	7F079A88	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+Begin__Ct7T2DList1Z12TUnk7F07A048	game/Unk7F077878	7F07A8E4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+AtUnsafe__t6TStack2ZP12TUnk7F082750i32i	game/Unk7F077878	7F07BFEC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+Begin__Ct7T2DList1Z12TUnk7F082750	game/Unk7F077878	7F07DD94	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+AtUnsafe__t6TStack2Z16TUnk7F07DDACItemi64i	game/Unk7F077878	7F07DDE8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+__Q2t8T2Vector2Z16TUnk7F081930Itemi256_8IteratorPt8T2Vector2Z16TUnk7F081930Itemi256i	game/Unk7F077878	7F081920	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+__Q2t8T2Vector2Z18TUnk7F07F25CRecordi100_8IteratorPt8T2Vector2Z18TUnk7F07F25CRecordi100i	game/Unk7F077878	7F081A28	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds10 landed ffb84fe
+fn_7F0877E0	game/Unk7F086C1C	7F0877E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F087960	game/Unk7F086C1C	7F087960	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F08A27C	game/Unk7F086C1C	7F08A27C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F08826C	game/Unk7F086C1C	7F08826C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F089220	game/Unk7F086C1C	7F089220	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F087758	game/Unk7F086C1C	7F087758	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F089424	game/Unk7F086C1C	7F089424	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F08A194	game/Unk7F086C1C	7F08A194	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F08AA40	game/Unk7F086C1C	7F08AA40	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F0875DC	game/Unk7F086C1C	7F0875DC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds10 rejected report got worse
+fn_7F08EE64	game/Unk7F08EB40	7F08EE64	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F08EEBC	game/Unk7F08EB40	7F08EEBC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F08EF28	game/Unk7F08EB40	7F08EF28	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F08EF64	game/Unk7F08EB40	7F08EF64	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F08EFCC	game/Unk7F08EB40	7F08EFCC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F08FE90	game/Unk7F08EB40	7F08FE90	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F090168	game/Unk7F08EB40	7F090168	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F090254	game/Unk7F08EB40	7F090254	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+_._12TUnk7F090298	game/Unk7F08EB40	7F090334	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F09037C	game/Unk7F08EB40	7F09037C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F08EB40_ds10 landed ffb84fe
+fn_7F093374	game/Unk7F090B58	7F093374	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F09D1E8	game/Unk7F090B58	7F09D1E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F0939D0	game/Unk7F090B58	7F0939D0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F094130	game/Unk7F090B58	7F094130	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F096990	game/Unk7F090B58	7F096990	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F0941A8	game/Unk7F090B58	7F0941A8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F09D324	game/Unk7F090B58	7F09D324	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F0965D8	game/Unk7F090B58	7F0965D8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F09D488	game/Unk7F090B58	7F09D488	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F096668	game/Unk7F090B58	7F096668	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F090B58_ds10
+fn_7F0A012C	game/Unk7F0A012C	7F0A012C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A012C_ds10 landed ffb84fe
+fn_7F0A01BC	game/Unk7F0A012C	7F0A01BC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A012C_ds10 landed ffb84fe
+fn_7F0A0208	game/Unk7F0A012C	7F0A0208	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A012C_ds10 landed ffb84fe
+fn_7F0A0544	game/Unk7F0A012C	7F0A0544	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A012C_ds10 landed ffb84fe
+fn_7F0A0624	game/Unk7F0A012C	7F0A0624	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A012C_ds10 landed ffb84fe
+fn_7F0A06DC	game/Unk7F0A012C	7F0A06DC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A012C_ds10 landed ffb84fe
+fn_7F0A04AC	game/Unk7F0A012C	7F0A04AC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A012C_ds10
+fn_7F0A03D0	game/Unk7F0A012C	7F0A03D0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A012C_ds10
+Unk7F0A0CA0__12TUnk7F0A0CA0Pt13TSharedBuffer2Zfi32iiP16TUnk7F0A0CA0Data	game/Unk7F0A0CA0	7F0A0CA0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A0CA0_ds10 landed ffb84fe
+Unk7F0A0CE0__12TUnk7F0A0CA0Pt13TSharedBuffer2Zfi32iiP16TUnk7F0A0CA0Data	game/Unk7F0A0CA0	7F0A0CE0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A0CA0_ds10 landed ffb84fe
+Unk7F0A0DF0__12TUnk7F0A0CA0Pt13TSharedBuffer2Zfi32iiP16TUnk7F0A0CA0Data	game/Unk7F0A0CA0	7F0A0DF0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A0CA0_ds10 landed ffb84fe
+fn_7F0A0E88	game/Unk7F0A0CA0	7F0A0E88	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A0CA0_ds10
+fn_7F0A0EB4	game/Unk7F0A0CA0	7F0A0EB4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A0CA0_ds10
+Unk7F0A116C__12TUnk7F0A116CiiP17TUnk7F0A116CParam	game/Unk7F0A116C	7F0A116C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A116C_ds10 landed ffb84fe
+Unk7F0A1208__12TUnk7F0A116CiiP17TUnk7F0A116CParam	game/Unk7F0A116C	7F0A1208	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A116C_ds10 landed ffb84fe
+Unk7F0A1D80__12TUnk7F0A116CiiP17TUnk7F0A116CParam	game/Unk7F0A116C	7F0A1D80	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A116C_ds10 landed ffb84fe
+Unk7F0A270C__12TUnk7F0A116CiiP17TUnk7F0A116CParam	game/Unk7F0A116C	7F0A270C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A116C_ds10 landed ffb84fe
+fn_7F0A320C	game/Unk7F0A2F8C	7F0A320C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A3AC0	game/Unk7F0A2F8C	7F0A3AC0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A3CA0	game/Unk7F0A2F8C	7F0A3CA0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A40CC	game/Unk7F0A2F8C	7F0A40CC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A3C3C	game/Unk7F0A2F8C	7F0A3C3C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A3CFC	game/Unk7F0A2F8C	7F0A3CFC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A3A18	game/Unk7F0A2F8C	7F0A3A18	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A41D4	game/Unk7F0A2F8C	7F0A41D4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A404C	game/Unk7F0A2F8C	7F0A404C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A3D68	game/Unk7F0A2F8C	7F0A3D68	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A2F8C_ds10
+fn_7F0A5444	game/Unk7F0A4938	7F0A5444	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A4938_ds10
+fn_7F0A6A14	game/Unk7F0A4938	7F0A6A14	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A4938_ds10
+fn_7F0A600C	game/Unk7F0A4938	7F0A600C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0A4938_ds10
+fn_7F0AE94C	game/Unk7F0AE88C	7F0AE94C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0AE88C_ds10 landed ffb84fe
+fn_7F0AFF8C	game/Unk7F0AE88C	7F0AFF8C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0AE88C_ds10 landed ffb84fe
+fn_7F0B04AC	game/Unk7F0AE88C	7F0B04AC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0AE88C_ds10 landed ffb84fe
+fn_7F0B0518	game/Unk7F0AE88C	7F0B0518	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0AE88C_ds10 landed ffb84fe
+fn_7F0B0590	game/Unk7F0AE88C	7F0B0590	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0AE88C_ds10 landed ffb84fe
+fn_7F0B0BAC	game/Unk7F0AE88C	7F0B0BAC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0AE88C_ds10 landed ffb84fe
+fn_7F0AF6E4	game/Unk7F0AE88C	7F0AF6E4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0AE88C_ds10
+fn_7F0AE88C	game/Unk7F0AE88C	7F0AE88C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0AE88C_ds10
+fn_7F0AF5E8	game/Unk7F0AE88C	7F0AF5E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0AE88C_ds10
+fn_7F0AF570	game/Unk7F0AE88C	7F0AF570	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0AE88C_ds10
+fn_7F0C12AC	game/Unk7F0BE9A4	7F0C12AC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C11A0	game/Unk7F0BE9A4	7F0C11A0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C06B0	game/Unk7F0BE9A4	7F0C06B0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C10C0	game/Unk7F0BE9A4	7F0C10C0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C1A98	game/Unk7F0BE9A4	7F0C1A98	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C1C5C	game/Unk7F0BE9A4	7F0C1C5C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0BEBB0	game/Unk7F0BE9A4	7F0BEBB0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C08B0	game/Unk7F0BE9A4	7F0C08B0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0C000C	game/Unk7F0BE9A4	7F0C000C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+fn_7F0BEE94	game/Unk7F0BE9A4	7F0BEE94	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
+_._12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C4B58	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+_._12TUnk7F0C4BA0	game/Unk7F0C4B38	7F0C4BB8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+__t14T2RedBlackTree2Zt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorZt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorP11T2Allocator	game/Unk7F0C4B38	7F0C5E3C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+__t5T2Map3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorP11T2Allocator	game/Unk7F0C4B38	7F0C5E8C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+Unk7F0C66E0__12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C66E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+PopBack__t7T2DList1Z12TUnk7F0C6710	game/Unk7F0C4B38	7F0C6724	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+PushBack__t7T2DList1Z12TUnk7F0C6710P12TUnk7F0C6710	game/Unk7F0C4B38	7F0C6758	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+PopFront__t7T2DList1Z12TUnk7F0C6710	game/Unk7F0C4B38	7F0C6784	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+Unk7F123AD8__16TUnk7F123AD8BaseP17APropInteractable	game/Unk7F0C4B38	7F0C726C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+fn_7F0C7380__Fv	game/Unk7F0C4B38	7F0C7380	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+fn_7F0CB4E8	game/Unk7F0CB4CC	7F0CB4E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0CB4CC_ds10
+fn_7F0CB598	game/Unk7F0CB4CC	7F0CB598	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0CB4CC_ds10
+fn_7F0CBAC4	game/Unk7F0CB4CC	7F0CBAC4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0CB4CC_ds10
+fn_7F0CB69C	game/Unk7F0CB4CC	7F0CB69C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0CB4CC_ds10
+Unk7F0CF394__Fv	game/Unk7F0CF19C	7F0CF394	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Unk7F0D0F08__12TUnk7F0CF19C	game/Unk7F0CF19C	7F0D0F08	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Unk7F0D15CC__12TUnk7F0CF19CPv	game/Unk7F0CF19C	7F0D15CC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+PushBack__t7T2DList1Z19AEnemyBehaviourTaskP19AEnemyBehaviourTask	game/Unk7F0CF19C	7F0D2830	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Size__Ct7T2DList1Z16TUnk7F0AEBDCNode	game/Unk7F0CF19C	7F0D285C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Size__Ct7T2DList1Z19AEnemyBehaviourTask	game/Unk7F0CF19C	7F0D291C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+InsertAfter__t7T2DList1Z19AEnemyBehaviourTaskP19AEnemyBehaviourTask	game/Unk7F0CF19C	7F0D2978	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Unk7F0D2AA0__12TUnk7F0CF19C	game/Unk7F0CF19C	7F0D2AA0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Unk7F0D2C14__Fv	game/Unk7F0CF19C	7F0D2C14	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+Unk7F0D2C40__Fv	game/Unk7F0CF19C	7F0D2C40	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0CF19C_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (Unk7F0D2C14/Unk7F0D2C40) as manual free functions
+PopFront__t7T2DList1Z21TUnk7F0D4380ListNode0	game/Unk7F0D4380	7F0D719C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+PopFront__t7T2DList1Z21TUnk7F0D4380ListNode1	game/Unk7F0D4380	7F0D724C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+PopFront__t7T2DList1Z21TUnk7F0D4380ListNode2	game/Unk7F0D4380	7F0D72FC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+PopBack__t7T2DList1Z21TUnk7F0D4380ListNode2	game/Unk7F0D4380	7F0D73C4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+PopBack__t7T2DList1Z21TUnk7F0D4380ListNode1	game/Unk7F0D4380	7F0D73F8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+PopBack__t7T2DList1Z21TUnk7F0D4380ListNode0	game/Unk7F0D4380	7F0D74D0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+_._21TUnk7F0D4380ListNode2	game/Unk7F0D4380	7F0D75E8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+_._21TUnk7F0D4380ListNode0	game/Unk7F0D4380	7F0D761C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+_._17TUnk7F0D4380Entry	game/Unk7F0D4380	7F0D7650	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+_._21TUnk7F0D4380ListNode1	game/Unk7F0D4380	7F0D7684	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D4380_ds10 landed ffb84fe
+UnkSlot25__12TUnk7F0D93E4PfT1i	game/Unk7F0D93E4	7F0D94E0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot26__12TUnk7F0D93E4PfT1i	game/Unk7F0D93E4	7F0D9580	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot27__12TUnk7F0D93E4	game/Unk7F0D93E4	7F0D9620	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot07__12TUnk7F0D93E4	game/Unk7F0D93E4	7F0D9680	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot06__12TUnk7F0D93E4ii	game/Unk7F0D93E4	7F0D9760	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot39__12TUnk7F0D93E4PfN51	game/Unk7F0D93E4	7F0D9828	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+Unk7F0D9920__Fv	game/Unk7F0D93E4	7F0D9920	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot8__12TUnk7F0D98B4i	game/Unk7F0D93E4	7F0D99AC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot9__12TUnk7F0D98B4if	game/Unk7F0D93E4	7F0D9A54	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot5__12TUnk7F0D98B4i	game/Unk7F0D93E4	7F0D9BAC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0D93E4_ds10 landed ffb84fe
+UnkSlot08__12TUnk7F0DA93Ci	game/Unk7F0DA858	7F0DA9F8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0DA858_ds10 landed ffb84fe
+UnkSlot09__12TUnk7F0DA93Cif	game/Unk7F0DA858	7F0DABCC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0DA858_ds10 landed ffb84fe
+fn_7F0DC8E8	game/Unk7F0DC700	7F0DC8E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0DC700_ds10
+fn_7F0DC9E4	game/Unk7F0DC700	7F0DC9E4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0DC700_ds10
+fn_7F0DC76C	game/Unk7F0DC700	7F0DC76C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0DC700_ds10
+fn_7F0DCCD8	game/Unk7F0DC700	7F0DCCD8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0DC700_ds10
+fn_7F0DCB2C	game/Unk7F0DC700	7F0DCB2C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0DC700_ds10
+fn_7F0DC700	game/Unk7F0DC700	7F0DC700	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0DC700_ds10
+fn_7F0E1F04	game/Unk7F0E1DAC	7F0E1F04	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E1DAC_ds10 landed ffb84fe
+fn_7F0E1F70	game/Unk7F0E1DAC	7F0E1F70	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E1DAC_ds10 landed ffb84fe
+fn_7F0E1FDC	game/Unk7F0E1DAC	7F0E1FDC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E1DAC_ds10 landed ffb84fe
+fn_7F0E206C	game/Unk7F0E1DAC	7F0E206C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E1DAC_ds10 landed ffb84fe
+fn_7F0E2164	game/Unk7F0E1DAC	7F0E2164	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E1DAC_ds10 landed ffb84fe
+fn_7F0E231C	game/Unk7F0E1DAC	7F0E231C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E1DAC_ds10 landed ffb84fe
+fn_7F0E1E18	game/Unk7F0E1DAC	7F0E1E18	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E1DAC_ds10
+fn_7F0E2204	game/Unk7F0E1DAC	7F0E2204	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E1DAC_ds10
+fn_7F0E1DAC	game/Unk7F0E1DAC	7F0E1DAC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E1DAC_ds10
+fn_7F0E64FC	game/Unk7F0E5820	7F0E64FC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5C38	game/Unk7F0E5820	7F0E5C38	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5A48	game/Unk7F0E5820	7F0E5A48	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5AE8	game/Unk7F0E5820	7F0E5AE8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5DB8	game/Unk7F0E5820	7F0E5DB8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5CE4	game/Unk7F0E5820	7F0E5CE4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E6238	game/Unk7F0E5820	7F0E6238	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5F44	game/Unk7F0E5820	7F0E5F44	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5820	game/Unk7F0E5820	7F0E5820	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0E5894	game/Unk7F0E5820	7F0E5894	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0E5820_ds10
+fn_7F0FCAE4	game/Unk7F0FC3DC	7F0FCAE4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FC9D8	game/Unk7F0FC3DC	7F0FC9D8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FCA5C	game/Unk7F0FC3DC	7F0FCA5C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FC5B4	game/Unk7F0FC3DC	7F0FC5B4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FC840	game/Unk7F0FC3DC	7F0FC840	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FC484	game/Unk7F0FC3DC	7F0FC484	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FC640	game/Unk7F0FC3DC	7F0FC640	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FC6E8	game/Unk7F0FC3DC	7F0FC6E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FC3DC_ds10
+fn_7F0FE470	game/Unk7F0FE0AC	7F0FE470	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FE4D8	game/Unk7F0FE0AC	7F0FE4D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FE55C	game/Unk7F0FE0AC	7F0FE55C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FE9CC	game/Unk7F0FE0AC	7F0FE9CC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FEA50	game/Unk7F0FE0AC	7F0FEA50	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FEAA4	game/Unk7F0FE0AC	7F0FEAA4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FEBB0	game/Unk7F0FE0AC	7F0FEBB0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FEC44	game/Unk7F0FE0AC	7F0FEC44	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FECA8	game/Unk7F0FE0AC	7F0FECA8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F0FED84	game/Unk7F0FE0AC	7F0FED84	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FE0AC_ds10 landed ffb84fe
+fn_7F108B2C	game/Unk7F0FEF50	7F108B2C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FEF50_ds10 landed ffb84fe
+fn_7F1007B8	game/Unk7F0FEF50	7F1007B8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F108FA4	game/Unk7F0FEF50	7F108FA4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F102A0C	game/Unk7F0FEF50	7F102A0C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F106240	game/Unk7F0FEF50	7F106240	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F10B7E0	game/Unk7F0FEF50	7F10B7E0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F109E0C	game/Unk7F0FEF50	7F109E0C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F107700	game/Unk7F0FEF50	7F107700	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F1058AC	game/Unk7F0FEF50	7F1058AC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F1080C8	game/Unk7F0FEF50	7F1080C8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0FEF50_ds10
+fn_7F10E480	game/Unk7F10D2DC	7F10E480	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10E4EC	game/Unk7F10D2DC	7F10E4EC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10E410	game/Unk7F10D2DC	7F10E410	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10F394	game/Unk7F10D2DC	7F10F394	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10F404	game/Unk7F10D2DC	7F10F404	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10DD24	game/Unk7F10D2DC	7F10DD24	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10F0E4	game/Unk7F10D2DC	7F10F0E4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10F260	game/Unk7F10D2DC	7F10F260	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10EB48	game/Unk7F10D2DC	7F10EB48	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+fn_7F10EDD0	game/Unk7F10D2DC	7F10EDD0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F10D2DC_ds10 rejected report got worse
+Unk7F147628__12TUnk7F1462A8	game/Unk7F1462A8	7F147628	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+Unk7F148DB8__12TUnk7F1476D4i	game/Unk7F1462A8	7F148DB8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+Push__t6TStack2ZP14ANTWorldEntityi20RCP14ANTWorldEntity	game/Unk7F1462A8	7F149FD0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+_._12TUnk7F14A068	game/Unk7F1462A8	7F14A0D0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+Unk7F14AA7C__12TUnk7F14ADCC	game/Unk7F1462A8	7F14AA7C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+_._12TUnk7F14ADCC	game/Unk7F1462A8	7F14AE24	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+_._12TUnk7F14B740	game/Unk7F1462A8	7F14B8A4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+fn_7F14D23C	game/Unk7F1462A8	7F14D23C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+fn_7F14D268	game/Unk7F1462A8	7F14D268	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F1462A8_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I/.D (fn_7F14D23C/fn_7F14D268) as manual extern C functions
+fn_7F147728	game/Unk7F1462A8	7F147728	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1462A8_ds10
+fn_7F14D494	game/Unk7F14D294	7F14D494	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F14D294_ds10
+PushBack__t7T2DList1Z9AStarNodeP9AStarNode	game/Unk7F14E714	7F1519C0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+PopFront__t7T2DList1Z9AStarNode	game/Unk7F14E714	7F151A00	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+PopBack__t7T2DList1Z9AStarNode	game/Unk7F14E714	7F151C14	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+PushBack__t7T2DList1ZQ210AAINetwork12SegmentEntryPQ210AAINetwork12SegmentEntry	game/Unk7F14E714	7F151CD8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+PopBack__t7T2DList1ZQ210AAINetwork12SegmentEntry	game/Unk7F14E714	7F151D04	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+Reserve__t15T2DynamicVector1ZP7AAILinki	game/Unk7F14E714	7F152438	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+Unk7F15305C__C10AAINetworkRC8TVector4PC7AAINode	game/Unk7F14E714	7F15305C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+Unk7F1538B8	game/Unk7F14E714	7F1538B8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+Unk7F1538E0	game/Unk7F14E714	7F1538E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+Unk7F15390C	game/Unk7F14E714	7F15390C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F14E714_ds10 rejected in review: hand-written compiler-generated __static_initialization_and_destruction_0/_GLOBAL_.I/.D as manual extern C functions
+fn_7F15EAFC	game/Unk7F15DDE0	7F15EAFC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15F900	game/Unk7F15DDE0	7F15F900	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FBAC	game/Unk7F15DDE0	7F15FBAC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FE88	game/Unk7F15DDE0	7F15FE88	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FEA8	game/Unk7F15DDE0	7F15FEA8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FEB0	game/Unk7F15DDE0	7F15FEB0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FED0	game/Unk7F15DDE0	7F15FED0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FEE8	game/Unk7F15DDE0	7F15FEE8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FF30	game/Unk7F15DDE0	7F15FF30	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FF38	game/Unk7F15DDE0	7F15FF38	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FF60	game/Unk7F15DDE0	7F15FF60	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15FF68	game/Unk7F15DDE0	7F15FF68	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F15DDE0_ds10 landed ffb84fe
+fn_7F15EB88	game/Unk7F15DDE0	7F15EB88	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F15DDE0_ds10
+fn_7F15FF90	game/Unk7F15DDE0	7F15FF90	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F15DDE0_ds10
+fn_7F160F58	game/Unk7F1603B0	7F160F58	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F160544	game/Unk7F1603B0	7F160544	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F1618E0	game/Unk7F1603B0	7F1618E0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F161234	game/Unk7F1603B0	7F161234	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F16159C	game/Unk7F1603B0	7F16159C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F161390	game/Unk7F1603B0	7F161390	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F161700	game/Unk7F1603B0	7F161700	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F16100C	game/Unk7F1603B0	7F16100C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F160AF8	game/Unk7F1603B0	7F160AF8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+fn_7F160608	game/Unk7F1603B0	7F160608	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1603B0_ds10
+TDebug_FinalPrintf__FPCce	game/Unk7F168878	7F168B10	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds10 landed ffb84fe
+RecalcLevel__8TLogFile	game/Unk7F168878	7F1698B4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds10 landed ffb84fe
+LERPVector4Clip__5TMathG8TVector4T1f	game/Unk7F168878	7F169BD8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds10 landed ffb84fe
+fn_7F168C10	game/Unk7F168878	7F168C10	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+fn_7F16C634	game/Unk7F168878	7F16C634	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+fn_7F16AE58	game/Unk7F168878	7F16AE58	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+fn_7F1694A8	game/Unk7F168878	7F1694A8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+fn_7F16B3CC	game/Unk7F168878	7F16B3CC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+fn_7F16B478	game/Unk7F168878	7F16B478	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+fn_7F16922C	game/Unk7F168878	7F16922C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F168878_ds10
+Lock__6TMutexUi	game/Unk7F1771F0	7F178990	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F1771F0_ds10 landed ffb84fe
+Create__12TGenericFifoPcii	game/Unk7F1771F0	7F1789F8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F1771F0_ds10 landed ffb84fe
+fn_7F17910C	game/Unk7F17910C	7F17910C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+fn_7F1791BC	game/Unk7F17910C	7F1791BC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+fn_7F17923C	game/Unk7F17910C	7F17923C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+fn_7F1792D0	game/Unk7F17910C	7F1792D0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+fn_7F1794D0	game/Unk7F17910C	7F1794D0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+_._12TUnk7F2AF838	game/Unk7F17910C	7F179560	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+Start__12TUnk7F2AF838	game/Unk7F17910C	7F179594	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+Main__12TUnk7F2AF838	game/Unk7F17910C	7F1795C8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F17910C_ds10 landed ffb84fe
+fn_7F17940C	game/Unk7F17910C	7F17940C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F17910C_ds10
+fn_7F179464	game/Unk7F17910C	7F179464	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F17910C_ds10
+fn_7F179370	game/Unk7F17910C	7F179370	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F17910C_ds10
+fn_7F18C718	game/Unk7F18B6C0	7F18C718	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18B6C0	game/Unk7F18B6C0	7F18B6C0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18BACC	game/Unk7F18B6C0	7F18BACC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18C760	game/Unk7F18B6C0	7F18C760	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18B730	game/Unk7F18B6C0	7F18B730	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18BA84	game/Unk7F18B6C0	7F18BA84	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18BA48	game/Unk7F18B6C0	7F18BA48	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18BC34	game/Unk7F18B6C0	7F18BC34	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18C3F0	game/Unk7F18B6C0	7F18C3F0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18B768	game/Unk7F18B6C0	7F18B768	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds10
+fn_7F18C7A0	game/Unk7F18C78C	7F18C7A0	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18C7E0	game/Unk7F18C78C	7F18C7E0	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18C894	game/Unk7F18C78C	7F18C894	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18C8DC	game/Unk7F18C78C	7F18C8DC	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18C92C	game/Unk7F18C78C	7F18C92C	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D384	game/Unk7F18C78C	7F18D384	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D388	game/Unk7F18C78C	7F18D388	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D454	game/Unk7F18C78C	7F18D454	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D4B0	game/Unk7F18C78C	7F18D4B0	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D4F0	game/Unk7F18C78C	7F18D4F0	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D598	game/Unk7F18C78C	7F18D598	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D5CC	game/Unk7F18C78C	7F18D5CC	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D684	game/Unk7F18C78C	7F18D684	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D6B8	game/Unk7F18C78C	7F18D6B8	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D7A8	game/Unk7F18C78C	7F18D7A8	deepseek-v4.1-flash	2026-12-21	rejected	"job:game_Unk7F18C78C_ds10 rejected in review: fake destructor method DestroyAndFree(TUINT) __asm__(""fn_7F18C7A0"") called with flag 3 instead of real ~T2GUIFont() + delete"
+fn_7F18D83C	game/Unk7F18C78C	7F18D83C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18C78C_ds10
+fn_7F18C99C	game/Unk7F18C78C	7F18C99C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18C78C_ds10
+fn_7F18CB8C	game/Unk7F18C78C	7F18CB8C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18C78C_ds10
+fn_7F18CE50	game/Unk7F18C78C	7F18CE50	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18C78C_ds10
