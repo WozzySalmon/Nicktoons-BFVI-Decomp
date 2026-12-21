@@ -6,10 +6,15 @@
 #include "toshi/T2Vector.h"
 #include "toshi/T2DList.h"
 #include "toshi/TStack.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TMemory.h"
 
 class TUnk7F077C0CData {
 public:
-    TUINT8 m_aUnk00[0xF8];
+    TUINT8 m_aUnk00[0x1C];
+    void *m_apUnk1C[33];
+    void *m_apUnkA0[6];
+    TUINT8 m_aUnkB8[0x40];
     const char *m_pUnkF8;
     const char *m_pUnkFC;
     TUINT8 m_aUnk100[0x24];
@@ -48,7 +53,6 @@ const char *TUnk7F077878::Unk7F079A88() { return lbl_8013524C->m_pUnk5C->m_pUnkF
 TFLOAT TUnk7F077878::Unk7F077C0C() { return m_pUnk5C->m_fUnk13C; }
 TINT TUnk7F077878::Unk7F0781AC(TINT a_iArg) { return a_iArg == 0 ? 0 : 2; }
 TINT TUnk7F077878::Unk7F0781C0(TINT a_iArg) { return a_iArg == 0 ? 0 : 2; }
-
 void Unk7F07B40C() {}
 void Unk7F07B410() {}
 
@@ -100,6 +104,12 @@ TBOOL T2DList<TUnk7F07A048>::IsEmpty() const
 }
 
 template <>
+TUINT T2DList<TUnk7F07A048>::Size() const
+{
+    return UnkSizeSList();
+}
+
+template <>
 TBOOL TStack<TUnk7F082750 *, 32>::IsEmpty() const
 {
     return m_iTop < 0;
@@ -121,6 +131,12 @@ template <>
 TUnk7F082750 *&TStack<TUnk7F082750 *, 32>::Top()
 {
     return m_aItems[m_iTop];
+}
+
+template <>
+TUnk7F082750 *&TStack<TUnk7F082750 *, 32>::Pop()
+{
+    return m_aItems[m_iTop--];
 }
 
 template <>
@@ -222,6 +238,64 @@ TUnk7F07DDACItem &TStack<TUnk7F07DDACItem, 64>::AtUnsafe(TINT a_iIndex)
     return m_aItems[a_iIndex];
 }
 
+class TUnk7F18BD34Node {
+public:
+    void *m_pUnk00;
+    void *m_pUnk04;
+    virtual void Unk7F18C320() __asm__("fn_7F18C320");
+};
+
+class TUnk7F0785C0 : public TUnk7F18BD34Node {
+public:
+    void Unk7F18C320();
+};
+
+void TUnk7F0785C0::Unk7F18C320()
+{
+    TUnk7F18BD34Node::Unk7F18C320();
+}
+
+class TUnk7F07A9E0 {
+public:
+    void Unk7F07AAEC(void *a_pUnk);
+    TUINT8 m_aUnk00[0xC4];
+    void *m_pUnkC4;
+    TUINT8 m_aUnkC8[0x08];
+    TINT m_iUnkD0;
+};
+
+void TUnk7F07A9E0::Unk7F07AAEC(void *a_pUnk)
+{
+    if (m_pUnkC4 == TNULL)
+        m_iUnkD0 = 1;
+    m_pUnkC4 = a_pUnk;
+}
+
+class TUnk7F081608Item {
+public:
+    TUINT8 m_aUnk00[0x2C];
+};
+
+class TUnk7F081608Container {
+public:
+    TUINT8 m_aUnk00[0xD4];
+    TUnk7F081608Item *m_pUnkD4;
+};
+
+class TUnk7F080D24 {
+public:
+    TUnk7F081608Item *Unk7F081608();
+    TUINT8 m_aUnk00[0x14];
+    TUnk7F081608Container *m_pUnk14;
+    TINT m_iUnk18;
+    void *m_pUnk1C;
+};
+
+TUnk7F081608Item *TUnk7F080D24::Unk7F081608()
+{
+    return &m_pUnk14->m_pUnkD4[m_iUnk18];
+}
+
 class TUnk7F07E208 {
 public:
     void Reset() __asm__("fn_7F07ECAC");
@@ -232,14 +306,57 @@ public:
 
 void TUnk7F07E208::Reset() { m_iUnk14 = 0; }
 
+class TUnk7F082750Owner {
+public:
+    TUINT8 m_aUnk00[0x68];
+    TFLOAT m_fUnk68;
+};
+
+class TUnk7F07DB04;
+template <> class TSingleton<TUnk7F07DB04> {
+public:
+    TSingleton();
+    ~TSingleton();
+    static TUnk7F07DB04 *ms_pSingleton __asm__("lbl_80135258");
+};
+
+class TUnk7F07DB04 : public TSingleton<TUnk7F07DB04> {
+public:
+    TUnk7F07DB04();
+    virtual ~TUnk7F07DB04();
+    T2DList<TUnk7F082750> m_oList;
+};
+
+inline TSingleton<TUnk7F07DB04>::TSingleton()
+{
+    ms_pSingleton = static_cast<TUnk7F07DB04 *>(this);
+}
+
+inline TSingleton<TUnk7F07DB04>::~TSingleton()
+{
+    ms_pSingleton = TNULL;
+}
+
+TUnk7F07DB04::TUnk7F07DB04() {}
+TUnk7F07DB04::~TUnk7F07DB04() {}
+
 class TUnk7F082750 {
 public:
+    void Unk7F085B8C();
     void Unk7F085BA8(TFLOAT a_fValue);
     TUINT8 m_aUnk00[0x80];
     TINT m_iFlags80;
-    TUINT8 m_aUnk84[0x10];
+    TUINT8 m_aUnk84[0x04];
+    TUnk7F082750Owner *m_pUnk88;
+    TUINT8 m_aUnk8C[0x08];
     TFLOAT m_fUnk94;
 };
+
+void TUnk7F082750::Unk7F085B8C()
+{
+    m_iFlags80 &= ~2;
+    m_fUnk94 = m_pUnk88->m_fUnk68;
+}
 
 void TUnk7F082750::Unk7F085BA8(TFLOAT a_fValue)
 {

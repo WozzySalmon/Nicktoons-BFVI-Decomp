@@ -8,18 +8,69 @@
 #include "toshi/T2Vector.h"
 #include "toshi/T2ObjectPool.h"
 
+class TVector4;
+
+class ASoundVoice : public T2DList<ASoundVoice>::Node {
+public:
+    TINT m_iUnk08;                 // 0x08
+    TINT m_iUnk0C;                 // 0x0c
+    TINT m_iUnk10;                 // 0x10
+    TFLOAT m_fUnk14;               // 0x14
+    TUINT8 m_aUnk18[0xF0 - 0x18];  // 0x18
+};
+
+class ASoundGroup {
+public:
+    TINT m_iUnk00;                 // 0x00
+    TINT m_iUnk04;                 // 0x04
+    TINT m_iUnk08;                 // 0x08
+    TFLOAT m_fUnk0C;               // 0x0c
+    TFLOAT m_fUnk10;               // 0x10
+    T2DList<ASoundVoice> m_oVoices; // 0x14
+};
+
 class TUnk801350D0 {
 public:
     void Unk7F01AF7C(TINT a_iArg) __asm__("fn_7F01AF7C");
     TINT Unk7F01AFA0(TINT a_iArg) __asm__("fn_7F01AFA0");
     void Unk7F01B38C(TINT a_iArg) __asm__("fn_7F01B38C");
     void Unk7F01B4C8() __asm__("fn_7F01B4C8");
+    void Unk7F01728C(TINT a_iIndex, TFLOAT a_fUnk) __asm__("fn_7F01728C");
+    void Unk7F01753C(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F01753C");
+    void Unk7F0179AC(TINT a_iIndex, const TVector4 &a_rcVec, TFLOAT a_fUnk) __asm__("fn_7F0179AC");
 
-    TUINT8 m_aUnk00[0x7f38];
-    TINT m_iUnk7F38;
+    void Unk7F01726C(TINT a_iIndex, TFLOAT a_fUnk) __asm__("fn_7F01726C");
+    void Unk7F01751C(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F01751C");
+    TFLOAT Unk7F0178C8(TINT a_iIndex) __asm__("fn_7F0178C8");
+    void Unk7F01798C(TINT a_iIndex, const TVector4 &a_rcVec, TFLOAT a_fUnk) __asm__("fn_7F01798C");
+    TINT Unk7F018168(TINT a_iIndex) __asm__("fn_7F018168");
+    TINT Unk7F01A3A8(TINT a_iIndex) __asm__("fn_7F01A3A8");
+    TINT Unk7F01A3C8(TINT a_iIndex) __asm__("fn_7F01A3C8");
+
+    TUINT8 m_aUnk00[0xb0];            // 0x00
+    ASoundVoice m_aVoices[0x80];      // 0xb0
+    TUINT8 m_aUnk78B0[0x8];           // 0x78b0
+    ASoundGroup m_aGroups[0x10];      // 0x78b8
+    TINT m_iUnk7A78;                  // 0x7a78
+    TUINT8 m_aUnk7A7C[0x7f38 - 0x7a7c]; // 0x7a7c
+    TINT m_iUnk7F38;                  // 0x7f38
+    TUINT8 m_aUnk7F3C[4];             // 0x7f3c
+    TINT m_iUnk7F40;                  // 0x7f40
+};
+
+class TUnk7F019A78 {
+public:
+    TINT Unk7F019B48() __asm__("fn_7F019B48");
+    TINT Unk7F019BA4(void *a_pBuffer, TINT a_iCount, TINT a_iSize) __asm__("fn_7F019BA4");
+    void Unk7F019CC4(TINT a_iOffset, TINT a_iOrigin) __asm__("fn_7F019CC4");
+    TINT Unk7F019D24() __asm__("fn_7F019D24");
+
+    TUINT8 m_aUnk00[0x3c]; // 0x00
+    TINT m_iUnk3C;         // 0x3c
 };
 
 extern TUnk801350D0 *lbl_801350D0 __asm__("lbl_801350D0");
+extern TINT lbl_801350E4 __asm__("lbl_801350E4");
 
 TINT fn_7F015AA4(TINT a_iArg) __asm__("fn_7F015AA4");
 void fn_7F015B5C(TINT a_iArg) __asm__("fn_7F015B5C");
@@ -58,6 +109,69 @@ TINT fn_7F016018() __asm__("fn_7F016018");
 TINT fn_7F016018()
 {
     return 0x11;
+}
+
+TINT fn_7F016074() __asm__("fn_7F016074");
+
+TINT fn_7F016074()
+{
+    return (TUINT)(lbl_801350D0->m_iUnk7F40 - 1) <= 1;
+}
+
+void TUnk801350D0::Unk7F01726C(TINT a_iIndex, TFLOAT a_fUnk)
+{
+    Unk7F01728C(a_iIndex, a_fUnk);
+}
+
+void TUnk801350D0::Unk7F01751C(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    Unk7F01753C(a_iIndex, a_fUnk1, a_fUnk2);
+}
+
+TFLOAT TUnk801350D0::Unk7F0178C8(TINT a_iIndex)
+{
+    TFLOAT fResult = 0.0f;
+    if (a_iIndex != -1) {
+        ASoundGroup *pGroups = m_aGroups;
+        fResult = pGroups[a_iIndex].m_fUnk0C;
+    }
+    return fResult;
+}
+
+void TUnk801350D0::Unk7F01798C(TINT a_iIndex, const TVector4 &a_rcVec, TFLOAT a_fUnk)
+{
+    Unk7F0179AC(a_iIndex, a_rcVec, a_fUnk);
+}
+
+TINT TUnk801350D0::Unk7F018168(TINT a_iIndex)
+{
+    if (a_iIndex == -1)
+        return 0;
+    ASoundVoice *pVoices = m_aVoices;
+    return pVoices[a_iIndex].m_iUnk08;
+}
+
+TINT TUnk801350D0::Unk7F01A3A8(TINT a_iIndex)
+{
+    if (a_iIndex == -1)
+        return 0;
+    ASoundVoice *pVoices = m_aVoices;
+    return pVoices[a_iIndex].m_iUnk0C;
+}
+
+TINT TUnk801350D0::Unk7F01A3C8(TINT a_iIndex)
+{
+    if (a_iIndex == -1)
+        return 0;
+    ASoundVoice *pVoices = m_aVoices;
+    return pVoices[a_iIndex].m_iUnk10;
+}
+
+TINT TUnk7F019A78::Unk7F019D24()
+{
+    if (lbl_801350E4 != 0)
+        return -1;
+    return m_iUnk3C;
 }
 
 struct TUnk7F014E24 {
@@ -150,7 +264,6 @@ void TUnk7F01F6B4::Unk7F020934()
 class ASoundVoiceBuffer : public T2DList<ASoundVoiceBuffer>::Node {};
 class ASoundStream : public T2DList<ASoundStream>::Node {};
 class ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {};
-class ASoundVoice : public T2DList<ASoundVoice>::Node {};
 class ASoundCallback : public T2DList<ASoundCallback>::Node {};
 class ASoundCommand : public T2DList<ASoundCommand>::Node {};
 

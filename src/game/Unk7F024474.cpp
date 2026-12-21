@@ -16,8 +16,11 @@ class TUnk7F027CFC;
 class TUnk7F081F48;
 class TUnk7F17BC10;
 
+extern TFLOAT lbl_801361C0 __asm__("lbl_801361C0");
+
 class TUnk7F028E10 {
 public:
+    TUnk7F028E10() {}
     void Init(const TVector4 &a_rcVec, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TINT a_iUnk) __asm__("fn_7F028E10");
 
     TVector4 m_vUnk00;      // 0x0
@@ -35,17 +38,42 @@ class ACamera : public TObject {
     TDECLARE_CLASS();
 
 public:
+    ACamera();
     virtual ~ACamera();
+    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
+    virtual void Unk7F029BF0() __asm__("fn_7F029BF0");
+    virtual TBOOL Unk7F029BF4() __asm__("fn_7F029BF4");
 
+    void LookAtDirection(const TVector4 &a_rcVec) __asm__("fn_7F029218");
     void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F029530");
     void SetShakeMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02959C");
     TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint) __asm__("fn_7F02965C");
     void Unk7F0296C0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F0296C0");
 
+    struct CameraMatrix {
+        CameraMatrix()
+        {
+            m_mMatrix = TMatrix44::IDENTITY;
+            m_mShakeMatrix = TMatrix44::IDENTITY;
+            m_fNear = 1.0f;
+            m_fFar = 200.0f;
+            m_fFOV = lbl_801361C0;
+            m_fProjectionCentreX = 0.5f;
+            m_fProjectionCentreY = 0.5f;
+        }
+
+        TMatrix44 m_mMatrix;          // 0x00
+        TMatrix44 m_mShakeMatrix;     // 0x40
+        TFLOAT m_fNear;               // 0x80
+        TFLOAT m_fFar;                // 0x84
+        TFLOAT m_fFOV;                // 0x88
+        TFLOAT m_fProjectionCentreX;  // 0x8C
+        TFLOAT m_fProjectionCentreY;  // 0x90
+    };
+
     TUINT8 m_aUnk04[0xC];          // 0x4
-    TMatrix44 m_mMatrix;           // 0x10
-    TMatrix44 m_mShakeMatrix;      // 0x50
-    TUINT8 m_aUnk90[0x20];         // 0x90
+    CameraMatrix m_oMatrix;        // 0x10
+    TUINT8 m_aUnkA4[0xC];          // 0xA4
     TPlane m_aViewPlanes[6];       // 0xB0
     TUnk7F028E10 m_aUnk110[10];    // 0x110
     TINT m_iUnk2F0;                // 0x2F0
@@ -54,16 +82,22 @@ public:
 
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
 
+ACamera::ACamera()
+{
+    m_iUnk2F0 = 0;
+}
+
 ACamera::~ACamera() {}
+
 
 void ACamera::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    m_mMatrix = a_rcMatrix;
+    m_oMatrix.m_mMatrix = a_rcMatrix;
 }
 
 void ACamera::SetShakeMatrix(const TMatrix44 &a_rcMatrix)
 {
-    m_mShakeMatrix = a_rcMatrix;
+    m_oMatrix.m_mShakeMatrix = a_rcMatrix;
 }
 
 TBOOL ACamera::IsPointInsideFrustum(const TVector4 &a_rcPoint)
@@ -183,6 +217,7 @@ void AModelInstance::Unk7F02688C(TMatrix44 &a_rOut)
 {
     a_rOut = m_pUnk4C->m_TransformObject.m_Matrix;
 }
+
 
 struct TUnk7F027C74Record {
     TINT m_iUnk00;

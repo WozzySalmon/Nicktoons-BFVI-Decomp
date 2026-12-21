@@ -8,9 +8,20 @@
 
 class TUnk7F005200 {
 public:
+    TBOOL Unk7F007DF8() __asm__("fn_7F007DF8");
     void Unk7F005AE0(TUINT32 a_uiVal) __asm__("fn_7F005AE0");
     TUINT32 m_uiUnk00;
+    TUINT8 m_aUnk04[0x30e0c];
+    TINT m_iUnkE10;
+    TINT m_iUnkE14;
 };
+
+TBOOL TUnk7F005200::Unk7F007DF8()
+{
+    m_iUnkE14 = 1;
+    m_iUnkE10 = 0;
+    return TTRUE;
+}
 
 void TUnk7F005200::Unk7F005AE0(TUINT32 a_uiVal) { m_uiUnk00 = a_uiVal; }
 
@@ -47,9 +58,14 @@ TINT TUnk7F005E50::Unk7F0064C0() { return 0; }
 class TUnk7F006308 : public TUnk7F006440 {
 public:
     virtual TINT Unk7F0064C8();
+    TBOOL Unk7F006428() __asm__("fn_7F006428");
+
+    TUINT8 m_aUnk04[0x14];
+    TBOOL m_bUnk18;
 };
 
 TINT TUnk7F006308::Unk7F0064C8() { return 3; }
+TBOOL TUnk7F006308::Unk7F006428() { return m_bUnk18 != 0; }
 
 class TUnk7F006504 : public TUnk7F006440 {
 public:
@@ -165,6 +181,36 @@ AModelInstance *&TStack<AModelInstance *, 255>::AtUnsafe(TINT a_iIndex)
 }
 
 template <>
+AModelInstance *&TStack<AModelInstance *, 255>::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template <>
+TKeyframeLibrary *&TStack<TKeyframeLibrary *, 255>::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template <>
+TUnk7F031668 *&TStack<TUnk7F031668 *, 255>::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template <>
+TUnk7F005200 *&TStack<TUnk7F005200 *, 255>::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template <>
+TUnk7F006308 *&TStack<TUnk7F006308 *, 255>::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template <>
 T2DList<TUnk7F005200>::Iterator T2DList<TUnk7F005200>::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
@@ -200,11 +246,47 @@ struct TUnk7F009764Comparator {
 };
 
 typedef T2Map<TINT, T2Vector<TUnk7F009764Entry, 10>, TUnk7F009764Comparator> TUnk7F008A70Map;
-
 template <>
 TUnk7F008A70Map::Iterator TUnk7F008A70Map::End()
 {
     return Tree::End();
+}
+
+template <>
+T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::~T2RedBlackTree();
+
+template <>
+T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::~T2RedBlackTree()
+{
+}
+
+struct TUnk7F009968Entry {
+    TINT m_iDoodad;
+    TINT m_iState;
+};
+
+class TUnk7F009968 {
+public:
+    TUnk7F009968() __asm__("fn_7F009968");
+    void Unk7F009A88(TINT a_iDoodad) __asm__("fn_7F009A88");
+
+    TUnk7F009968Entry *m_pEntries;
+    TINT m_iCount;
+    TINT m_iCapacity;
+    void *m_pDevice;
+};
+
+TUnk7F009968::TUnk7F009968()
+{
+    m_pEntries = TNULL;
+    m_iCount = 0;
+    m_iCapacity = 0;
+    m_pDevice = TNULL;
+}
+
+void TUnk7F009968::Unk7F009A88(TINT a_iDoodad)
+{
+    m_pEntries[m_iCount++].m_iDoodad = a_iDoodad;
 }
 
 struct TUnk7F008B44MapValue {

@@ -201,6 +201,7 @@ public:
 
 class TUnk7F021D00 {
 public:
+    TINT Unk7F021D80(TINT a_iIndex) __asm__("fn_7F021D80");
     TINT Unk7F021D90(TINT a_iIndex) __asm__("fn_7F021D90");
 };
 
@@ -233,6 +234,9 @@ extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 
 extern const TWCHAR lbl_8004EC04[] __asm__("lbl_8004EC04");
+extern const TFLOAT lbl_8004EC30[] __asm__("lbl_8004EC30");
+extern TFLOAT powf(TFLOAT a_fBase, TFLOAT a_fExponent) __asm__("fn_7F1E8288");
+TINT fn_7F169F40(TFLOAT a_fValue) __asm__("fn_7F169F40");
 
 class TUnk7F05B768 : public TUnk7F18BD34 {
 public:
@@ -293,6 +297,30 @@ void TUnk7F05ECD4::fn_7F05EF58()
         m_iUnk124C--;
         fn_7F05EFB0();
     }
+}
+
+void TUnk7F05ECD4::fn_7F05EFB0()
+{
+    if (m_iUnk124C <= 4) {
+        m_iUnk1250 = 0;
+        fn_7F05F0A8();
+        return;
+    }
+    TINT iTotal = 0;
+    for (TINT i = 4; i >= 0; i--) {
+        iTotal += m_aUnk54[i].m_iUnk00 * fn_7F169F40(powf(lbl_8004EC30[0], (TFLOAT)(4 - i)));
+    }
+    TUnk7F021D00 *pMgr = lbl_801350EC;
+    TINT iFound = 0;
+    for (TINT j = 0; j <= 4; j++) {
+        if (pMgr->Unk7F021D80(j) == iTotal) {
+            fn_7F05F0F4(j);
+            iFound = 1;
+            m_iUnk1254 = j;
+        }
+    }
+    m_iUnk1250 = iFound;
+    fn_7F05F0A8();
 }
 
 void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)

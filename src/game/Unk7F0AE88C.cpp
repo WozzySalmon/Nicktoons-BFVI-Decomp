@@ -49,6 +49,8 @@ public:
     TBOOL Unk7F0AEC4C(TFLOAT a_fDelta) __asm__("fn_7F0AEC4C");
     void Unk7F0AEAAC(TFLOAT a_fValue) __asm__("fn_7F0AEAAC");
     void Unk7F0AE94C() __asm__("fn_7F0AE94C");
+    void Unk7F0AEC94() __asm__("fn_7F0AEC94");
+    void Unk7F0AE9B8(TUnk7F0AE88CData *a_pData) __asm__("fn_7F0AE9B8");
 
     TUINT8 m_aUnk00[4];
     TUnk7F0AE88CData *m_pUnk04;
@@ -60,6 +62,19 @@ public:
 };
 
 void TUnk7F0AE88C::Unk7F0AF398() {}
+
+void TUnk7F0AE88C::Unk7F0AE9B8(TUnk7F0AE88CData *a_pData)
+{
+    Unk7F0AE94C();
+    m_pUnk04 = a_pData;
+    if (a_pData->m_iCount > 0) {
+        if ((TFLOAT)a_pData->m_iUnk04 > m_fUnk0C * 0.001f) {
+        } else {
+            m_iUnk10 = a_pData->m_aItems[0].m_iUnk04;
+        }
+    }
+    Unk7F0AEC94();
+}
 
 class TUnk7F0AED7C {
 public:
@@ -99,6 +114,10 @@ public:
 class TUnk7F005200 {
 public:
     void Unk7F0063A0(TTRB *a_pTRB, const TCHAR *a_szName) __asm__("fn_7F0063A0");
+    TUINT8 m_aUnk00[8];
+    TTRB *m_pUnk08;
+    TUINT8 m_aUnk0C[0x20 - 0x0c];
+    TTRB *m_pUnk20;
 };
 
 class TUnk80135080 {
@@ -151,7 +170,7 @@ public:
 
     TUINT8 m_aUnk00[4];
     TUnk7F005200 *m_pUnk04;
-    void *m_pUnk08;
+    TTRB *m_pUnk08;
     void *m_pMain0C;
     TUnk7F0AF39CRecord *m_pUnk10;
     TUINT8 m_aUnk14[0x24 - 0x14];
@@ -250,7 +269,7 @@ extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
 class TUnk7F0B070C {
 public:
     struct Entry {
-        TINT m_aiUnk00[5];
+        const TCHAR *m_aszUnk[5];
         TINT m_iUnk14;
         TINT m_iUnk18;
     };
@@ -265,6 +284,7 @@ public:
     TINT Unk7F0B098C(TINT a_iIndex) __asm__("fn_7F0B098C");
     TINT Unk7F0B09D0(TINT a_iValue) __asm__("fn_7F0B09D0");
     const TCHAR *Unk7F0B0BAC(const TCHAR *a_szPath) __asm__("fn_7F0B0BAC");
+    const TCHAR *Unk7F0B0B0C(const TCHAR *a_szPath) __asm__("fn_7F0B0B0C");
 
     TUINT8 m_aUnk00[4];
     TBOOL m_bUnk04;
@@ -450,3 +470,33 @@ TBOOL TUnk7F0AF39C::Unk7F0B0590()
     return iCount0 < iCount1;
 }
 
+
+extern const TCHAR lbl_8005657C[] __asm__("lbl_8005657C");
+extern const TCHAR lbl_80056588[] __asm__("lbl_80056588");
+extern const TCHAR lbl_8005658C[] __asm__("lbl_8005658C");
+extern const TCHAR lbl_8005659C[] __asm__("lbl_8005659C");
+extern const TCHAR lbl_800565A4[] __asm__("lbl_800565A4");
+extern const TCHAR lbl_800565B4[] __asm__("lbl_800565B4");
+extern const TCHAR lbl_800565C8[] __asm__("lbl_800565C8");
+extern const TCHAR lbl_800565D8[] __asm__("lbl_800565D8");
+extern const TCHAR lbl_800565E4[] __asm__("lbl_800565E4");
+extern const TCHAR lbl_800565F8[] __asm__("lbl_800565F8");
+extern const TCHAR lbl_80056604[] __asm__("lbl_80056604");
+extern const TCHAR lbl_80056618[] __asm__("lbl_80056618");
+extern const TCHAR lbl_80056628[] __asm__("lbl_80056628");
+extern const TCHAR lbl_80056634[] __asm__("lbl_80056634");
+extern const TCHAR lbl_80056644[] __asm__("lbl_80056644");
+extern const TCHAR lbl_80056654[] __asm__("lbl_80056654");
+
+const TCHAR *TUnk7F0B070C::Unk7F0B0B0C(const TCHAR *a_szPath)
+{
+    const TCHAR *szName = Unk7F0B0BAC(a_szPath);
+    Entry *pEntry = &m_aEntries[0];
+    for (TINT i = 0; i < 6; i++, pEntry++) {
+        if (TStringManager::String8CompareNoCase(szName, pEntry->m_aszUnk[2], -1) == 0)
+            return pEntry->m_iUnk18 != 0 ? pEntry->m_aszUnk[1] : pEntry->m_aszUnk[0];
+        if (TStringManager::String8CompareNoCase(szName, pEntry->m_aszUnk[4], -1) == 0)
+            return pEntry->m_aszUnk[3];
+    }
+    return szName;
+}
