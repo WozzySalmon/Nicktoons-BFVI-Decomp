@@ -97,7 +97,7 @@ public:
         TFLOAT fDZ = a_rcVec1.z - a_rcVec2.z;
         return fDX * fDX + fDZ * fDZ;
     }
-    void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("fn_7F1727B8");
     void Lerp4(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
     void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT) __asm__("fn_7F172854");
     void RotateX(TFLOAT a_fAngle);

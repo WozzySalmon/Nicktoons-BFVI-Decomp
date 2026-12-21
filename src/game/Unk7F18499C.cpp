@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TPlane.h"
 
 class TRenderInterface : public TObject {
 public:
@@ -61,18 +62,47 @@ public:
 
 class TRenderContext {
 public:
+    struct VIEWPORTPARAMS {
+        TFLOAT fX;
+        TFLOAT fY;
+        TFLOAT fWidth;
+        TFLOAT fHeight;
+        TFLOAT fMinZ;
+        TFLOAT fMaxZ;
+    };
+
+    struct PROJECTIONPARAMS {
+        struct FLOATPAIR {
+            TFLOAT x;
+            TFLOAT y;
+        };
+
+        FLOATPAIR m_Centre;
+        FLOATPAIR m_Proj;
+        TFLOAT m_fNearClip;
+        TFLOAT m_fFarClip;
+    };
+
+    enum { NUM_PLANES = 6 };
+
     virtual ~TRenderContext();
     virtual void SetModelViewMatrix(const void *a_pMatrix) __asm__("fn_7F17DF54");
     virtual void SetWorldViewMatrix(const void *a_pMatrix) __asm__("fn_7F17DFDC");
     virtual void Update() = 0;
 
-    TUINT8 m_aUnk[0x3c8];
+    TUINT8 m_aUnk00[0x14];
+    VIEWPORTPARAMS m_oParams;
+    PROJECTIONPARAMS m_ProjParams;
+    TUINT8 m_aUnk44[0x16C];
+    TPlane m_aFrustumPlanes[NUM_PLANES];
+    TUINT8 m_aUnk210[0x1B8];
 };
 
 class TUnk7F2B3F60 : public TRenderContext {
 public:
     virtual ~TUnk7F2B3F60();
     virtual void Update() __asm__("fn_7F184A08");
+    void Unk7F184BD8();
 
     TUINT8 m_aUnk[0x44];
 };
@@ -144,4 +174,30 @@ void TRenderGCInterface::DestroyDebugText() {}
 void TRenderGCInterface::Unk7F18522C()
 {
     fn_8003B4AC();
+}
+
+void TUnk7F2B3F60::Unk7F184BD8()
+{
+    const PROJECTIONPARAMS &rProjParams = m_ProjParams;
+    const VIEWPORTPARAMS &rViewportParams = m_oParams;
+    TFLOAT fVal1 = 1.0f / rProjParams.m_Proj.x;
+    TFLOAT fVal2 = 1.0f / rProjParams.m_Proj.y;
+    TVector4 vec1(-rProjParams.m_Centre.x * fVal1, -rProjParams.m_Centre.y * fVal2, 1.0f, 0.0f);
+    TVector4 vec2((rViewportParams.fWidth - rProjParams.m_Centre.x) * fVal1,
+                  -rProjParams.m_Centre.y * fVal2, 1.0f, 0.0f);
+    TVector4 vec3(-rProjParams.m_Centre.x * fVal1,
+                  (rViewportParams.fHeight - rProjParams.m_Centre.y) * fVal2, 1.0f, 0.0f);
+    TVector4 vec4((rViewportParams.fWidth - rProjParams.m_Centre.x) * fVal1,
+                  (rViewportParams.fHeight - rProjParams.m_Centre.y) * fVal2, 1.0f, 0.0f);
+
+    m_aFrustumPlanes[0].AsVector4().CrossProduct(vec1, vec3);
+    m_aFrustumPlanes[1].AsVector4().CrossProduct(vec4, vec2);
+    m_aFrustumPlanes[2].AsVector4().CrossProduct(vec2, vec1);
+    m_aFrustumPlanes[3].AsVector4().CrossProduct(vec3, vec4);
+    m_aFrustumPlanes[0].m_Normal.Normalize();
+    m_aFrustumPlanes[1].m_Normal.Normalize();
+    m_aFrustumPlanes[2].m_Normal.Normalize();
+    m_aFrustumPlanes[3].m_Normal.Normalize();
+    m_aFrustumPlanes[4].AsVector4().Set(0.0f, 0.0f, -1.0f, -rProjParams.m_fNearClip);
+    m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
