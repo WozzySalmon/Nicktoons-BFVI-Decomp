@@ -154,6 +154,21 @@ public:
         z = a_rcVec1.z - a_rcVec2.z;
         w = a_rcVec1.w;
     }
+    // OpenToshi's Substract4: all four components.
+    void Substract4(const TVector4 &a_rcVec)
+    {
+        x -= a_rcVec.x;
+        y -= a_rcVec.y;
+        z -= a_rcVec.z;
+        w -= a_rcVec.w;
+    }
+    void Substract4(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+    {
+        x = a_rcVec1.x - a_rcVec2.x;
+        y = a_rcVec1.y - a_rcVec2.y;
+        z = a_rcVec1.z - a_rcVec2.z;
+        w = a_rcVec1.w - a_rcVec2.w;
+    }
     // OpenToshi's operator-=: Substract (x, y and z only).
     TVector4 &operator-=(const TVector4 &a_rcVec)
     {

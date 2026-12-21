@@ -6,6 +6,7 @@
 #include "toshi/TString16.h"
 #include "toshi/TString8.h"
 #include "toshi/TMemory.h"
+#include "toshi/TFifo.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TThread.h"
 #include "toshi/TUtil.h"
@@ -763,6 +764,36 @@ TBOOL TString8::operator==(const TString8 &a_rString) const
 TBOOL TString8::operator==(const TCHAR *a_szString) const
 {
     return Compare(a_szString, -1) == 0;
+}
+
+extern "C" void fn_80017FB4(TMutex *a_pMutex); // OSLockMutex
+extern "C" TBOOL fn_800181C8(TMutex *a_pMutex); // OSTryLockMutex
+
+TBOOL TMutex::Lock(TUINT a_uiFlags)
+{
+    TBOOL bLocked;
+
+    if (a_uiFlags & FLAG_NO_WAIT) {
+        bLocked = fn_800181C8(this);
+    } else {
+        fn_80017FB4(this);
+        bLocked = TTRUE;
+    }
+    return bLocked != TFALSE;
+}
+
+TBOOL TGenericFifo::Create(TCHAR *a_pBuffer, TINT a_iMaxItems, TINT a_iItemSize)
+{
+    m_iItemSize = a_iItemSize;
+    m_iMaxItems = a_iMaxItems;
+    m_pDataBegin = a_pBuffer;
+    m_pDataEnd = a_pBuffer + a_iItemSize * a_iMaxItems;
+    m_pDataPopCursor = a_pBuffer;
+    m_pDataPushCursor = a_pBuffer;
+    m_semNumFreeItems.Create(a_iMaxItems, a_iMaxItems);
+    m_semNumUsedItems.Create(0, m_iMaxItems);
+    m_oMutex.Create();
+    return TTRUE;
 }
 
 // The OS wrappers. The Nintendo SDK functions (main.dol) keep their address

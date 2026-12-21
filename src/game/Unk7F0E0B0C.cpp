@@ -198,8 +198,8 @@ public:
     virtual void Unk7F0E0EA8();
     virtual void UnkSlot06() __asm__("fn_7F0D41F4");
     virtual void UnkSlot07() __asm__("fn_7F161390");
-    virtual void UnkSlot08() __asm__("fn_7F0DA9F8");
-    virtual void UnkSlot09() __asm__("fn_7F0DABCC");
+    virtual void UnkSlot08() __asm__("UnkSlot08__12TUnk7F0DA93Ci");
+    virtual void UnkSlot09() __asm__("UnkSlot09__12TUnk7F0DA93Cif");
     virtual void UnkSlot10() __asm__("fn_7F0D3E94");
     virtual void UnkSlot11() __asm__("fn_7F0DADB8");
     virtual TFLOAT Unk7F0E0E3C();

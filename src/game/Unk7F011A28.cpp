@@ -60,6 +60,7 @@ public:
     TUINT8 m_aUnk1C[0x38];
 };
 
+
 class TUnk7F0129BCBase {
 public:
     T2GenericSList::Node m_oNode; // 0x0
@@ -132,6 +133,30 @@ public:
     TFLOAT m_fUnk18;
     TINT m_iUnk1C;
 };
+
+inline TUnk7F0129BC::~TUnk7F0129BC()
+{
+}
+
+TUnk7F0129F8::~TUnk7F0129F8()
+{
+}
+
+TUnk7F012ADC::~TUnk7F012ADC()
+{
+}
+
+TUnk7F012C34::~TUnk7F012C34()
+{
+}
+
+TUnk7F012D38::~TUnk7F012D38()
+{
+}
+
+TUnk7F012E98::~TUnk7F012E98()
+{
+}
 
 TINT TUnk7F0129BC::Unk5()
 {
@@ -247,3 +272,4 @@ void TUnk801350BC::Unk7F0128FC()
     Unk7F012614(1);
     fn_7F1ADDA8();
 }
+

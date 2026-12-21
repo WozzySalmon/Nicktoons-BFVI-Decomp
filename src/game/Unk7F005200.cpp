@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/Defines.h"
 #include "toshi/T2Vector.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2Map.h"
 
 class TUnk7F005200 {
 public:
@@ -142,4 +144,81 @@ template <>
 TBOOL TStack<TUnk7F006308 *, 255>::IsEmpty() const
 {
     return m_iTop < 0;
+}
+
+template <>
+TUnk7F005200 *&TStack<TUnk7F005200 *, 255>::AtUnsafe(TINT a_iIndex)
+{
+    return m_aItems[a_iIndex];
+}
+
+template <>
+TUnk7F006308 *&TStack<TUnk7F006308 *, 255>::AtUnsafe(TINT a_iIndex)
+{
+    return m_aItems[a_iIndex];
+}
+
+template <>
+AModelInstance *&TStack<AModelInstance *, 255>::AtUnsafe(TINT a_iIndex)
+{
+    return m_aItems[a_iIndex];
+}
+
+template <>
+T2DList<TUnk7F005200>::Iterator T2DList<TUnk7F005200>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+void TUnk80135098::Unk7F00A444(TINT a_iIndex, TINT a_iValue)
+{
+    m_aUnk148[a_iIndex] = a_iValue;
+}
+
+TINT TUnk80135098::Unk7F00A454(TINT a_iIndex)
+{
+    return m_aUnk148[a_iIndex];
+}
+
+TUnk80135098Slot *TUnk80135098::Unk7F00A4B0(TINT a_iIndex)
+{
+    return &m_aUnk4[a_iIndex];
+}
+
+class TUnk7F008A70 {
+public:
+    TUINT32 Unk7F008D74(TUINT32 a_uiHigh, TUINT32 a_uiLow);
+};
+
+TUINT32 TUnk7F008A70::Unk7F008D74(TUINT32 a_uiHigh, TUINT32 a_uiLow)
+{
+    return (a_uiHigh << 16) | a_uiLow;
+}
+
+struct TUnk7F009764Comparator {
+    static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA - a_iB; }
+};
+
+typedef T2Map<TINT, T2Vector<TUnk7F009764Entry, 10>, TUnk7F009764Comparator> TUnk7F008A70Map;
+
+template <>
+TUnk7F008A70Map::Iterator TUnk7F008A70Map::End()
+{
+    return Tree::End();
+}
+
+struct TUnk7F008B44MapValue {
+    TUINT8 m_aUnk[0x14];
+};
+
+struct TUnk7F008B44MapComparator {
+    static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA - a_iB; }
+};
+
+typedef T2Map<TINT, TUnk7F008B44MapValue, TUnk7F008B44MapComparator> TUnk7F008B44Map;
+
+template <>
+TUnk7F008B44Map::Iterator TUnk7F008B44Map::End()
+{
+    return Tree::End();
 }

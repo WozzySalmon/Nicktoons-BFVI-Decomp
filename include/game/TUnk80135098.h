@@ -23,11 +23,17 @@ public:
     void Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot);
     TINT Unk7F00A960(TINT a_iUnk) __asm__("fn_7F00A960");
     void Unk7F00A374(TINT a_iUnk);
+    void Unk7F00A444(TINT a_iIndex, TINT a_iValue);
+    TINT Unk7F00A454(TINT a_iIndex);
+    TUnk80135098Slot *Unk7F00A4B0(TINT a_iIndex);
 
     TINT m_iUnk0;
     TUnk80135098Slot m_aUnk4[2];
     TUINT8 m_aUnk14[0x134 - 0x14];
     TINT m_iUnk134;
+    TUINT8 m_aUnk138[0x144 - 0x138];
+    TINT m_iUnk144;
+    TINT m_aUnk148[2];
 };
 
 #endif

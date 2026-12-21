@@ -34,7 +34,7 @@ struct TUnk7F005200 {
 
     void Unk7F00A3E4(TINT a_iValue) __asm__("fn_7F00A3E4");
     TUnk7F005200Pair *Unk7F00A484(TINT a_iId) __asm__("fn_7F00A484");
-    TINT Unk7F00A454(TINT a_iIndex) __asm__("fn_7F00A454");
+    TINT Unk7F00A454(TINT a_iIndex) __asm__("Unk7F00A454__12TUnk80135098i");
 };
 
 struct TUnk7F00A754 {

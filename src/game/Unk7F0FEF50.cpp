@@ -86,6 +86,18 @@ struct TUnkSlot96 {
     TINT m_iUnkD4;
 };
 
+struct TUnkSlot102 {
+    TINT m_iUnk00;
+    TINT m_iUnk04;
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
+    TINT m_iUnk10;
+    TINT m_iUnk14;
+    TINT m_iUnk18;
+    TINT m_iUnk1C;
+    TINT m_iUnk20;
+};
+
 class TUnk7F12385CPair {
 public:
     void *m_pUnk0;
@@ -267,7 +279,7 @@ public:
     virtual void Vfn46() __asm__("fn_7F1085C4");
     virtual void Vfn47() __asm__("Unk7F0C4A4C__11ACharEntity");
     virtual void Vfn48() __asm__("fn_7F108A30");
-    virtual void Vfn49() __asm__("fn_7F108B2C");
+    virtual void Vfn49(void *a_pArg1, void *a_pArg2) __asm__("fn_7F108B2C");
     virtual void Vfn50() __asm__("Unk7F0C4A54__11ACharEntity");
     virtual void Vfn51() __asm__("Unk7F0C4A5C__11ACharEntity");
     virtual void Vfn52() __asm__("fn_7F1078A0");
@@ -320,7 +332,7 @@ public:
     virtual void Pure99() = 0;
     virtual void Pure100() = 0;
     virtual void Pure101() = 0;
-    virtual void Pure102() = 0;
+    virtual TUnkSlot102 *Pure102() = 0;
     virtual TINT Unk7F10C148();
     virtual TINT Unk7F10C150();
     virtual void Pure105() = 0;
@@ -384,6 +396,7 @@ public:
     TVector4 Unk7F10BC6C() __asm__("fn_7F10BC6C");
     TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+    void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("fn_7F0C3E38");
     void Unk7F1019BC() __asm__("fn_7F1019BC");
     void Unk7F104BF8() __asm__("fn_7F104BF8");
     void Unk7F109D0C() __asm__("fn_7F109D0C");
@@ -635,6 +648,28 @@ TBOOL APlayerEntity::Vfn131(TINT a_iUnk)
         a_iUnk == pSlot->m_iUnk5C)
         bResult = TTRUE;
     return bResult;
+}
+
+void APlayerEntity::Vfn49(void *a_pArg1, void *a_pArg2)
+{
+    TUnkSlot96 *pSlot = UnkSlot96();
+    TINT iState = m_iUnk0C;
+    TUnkSlot102 *pSlot102 = Pure102();
+    TBOOL bMatch = (pSlot102->m_iUnk00 == iState || pSlot102->m_iUnk04 == iState ||
+                    pSlot102->m_iUnk08 == iState || pSlot102->m_iUnk0C == iState ||
+                    pSlot102->m_iUnk10 == iState || pSlot102->m_iUnk14 == iState ||
+                    pSlot102->m_iUnk18 == iState || pSlot102->m_iUnk1C == iState ||
+                    pSlot102->m_iUnk20 == iState) ? TTRUE : TFALSE;
+    if (bMatch) {
+        SetState(Pure102()->m_iUnk00);
+        return;
+    }
+    if (pSlot->m_iUnk18 == iState || pSlot->m_iUnk24 == iState ||
+        pSlot->m_iUnk30 == iState || pSlot->m_iUnk3C == iState) {
+        SetState(iState + 1);
+        return;
+    }
+    Unk7F0C3E38(a_pArg1, a_pArg2);
 }
 
 TBOOL APlayerEntity::Vfn149()

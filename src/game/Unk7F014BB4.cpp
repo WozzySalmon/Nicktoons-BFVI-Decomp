@@ -59,11 +59,30 @@ TINT fn_7F016018()
     return 0x11;
 }
 
+struct TUnk7F014E10Entry {
+    TINT m_iUnk00;       // 0x0
+    TUINT8 m_aUnk04[0x54]; // 0x4
+};
+
+struct TUnk7F014E10 {
+    TINT m_iUnk00;                  // 0x0
+    TUnk7F014E10Entry *m_pEntries;  // 0x4
+};
+
 // The sound data holder at the audio manager's 0x7b04.
 class TUnk7F014BB4 {
 public:
+    TINT Unk7F014E34(TINT a_iIndex);
     void Unk7F014CA8();
+
+    TUINT8 m_aUnk00[0x3c0]; // 0x0
+    TUnk7F014E10 *m_pUnk3C0; // 0x3c0
 };
+
+TINT TUnk7F014BB4::Unk7F014E34(TINT a_iIndex)
+{
+    return m_pUnk3C0->m_pEntries[a_iIndex].m_iUnk00;
+}
 
 void TUnk7F014BB4::Unk7F014CA8()
 {
@@ -88,6 +107,7 @@ class ASoundVoiceBuffer : public T2DList<ASoundVoiceBuffer>::Node {};
 class ASoundStream : public T2DList<ASoundStream>::Node {};
 class ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {};
 class ASoundVoice : public T2DList<ASoundVoice>::Node {};
+class ASoundCallback : public T2DList<ASoundCallback>::Node {};
 
 template <>
 TINT T2Vector<TINT, 12>::Size() const
@@ -121,6 +141,36 @@ T2DList<ASoundVoicePart>::Iterator T2DList<ASoundVoicePart>::End() const
 
 template <>
 T2DList<ASoundVoice>::Iterator T2DList<ASoundVoice>::End() const
+{
+    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+}
+
+template <>
+T2Vector<TINT, 12>::Iterator T2Vector<TINT, 12>::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <>
+T2Vector<TINT, 12>::Iterator T2Vector<TINT, 12>::End()
+{
+    return Iterator(m_iNumElements, this);
+}
+
+template <>
+TBOOL T2DList<ASoundStream>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+T2DList<ASoundCallback>::Iterator T2DList<ASoundCallback>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+template <>
+T2DList<ASoundCallback>::Iterator T2DList<ASoundCallback>::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }

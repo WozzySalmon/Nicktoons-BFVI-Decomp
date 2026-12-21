@@ -31,10 +31,92 @@ public:
     TBOOL m_bReset;   // 0x334
 };
 
+extern "C" {
+TUINT fn_800137D8(TUINT a_uiArenaLo, TUINT a_uiArenaHi, TINT a_iMaxHeaps);
+TINT fn_80013848(TUINT a_uiArenaLo, TUINT a_uiArenaHi);
+TINT fn_800137C8(TINT a_iHeap);
+TUINT fn_80013C14();
+TUINT fn_80013C1C();
+void fn_80013C2C(TUINT a_uiArenaLo);
+TCHAR *fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...);
+TBOOL fn_80018A2C();
+}
+
+static inline TWCHAR ToLower16(TWCHAR a_wcChar)
+{
+    return (a_wcChar >= 'A' && a_wcChar <= 'Z') ? a_wcChar + ('a' - 'A') : a_wcChar;
+}
+
+TINT fn_7F17910C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount) __asm__("fn_7F17910C");
+TINT fn_7F17910C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
+{
+    TWCHAR wcA = ToLower16(*a_wszA);
+    TWCHAR wcB = ToLower16(*a_wszB);
+    if (a_uiCount == 0)
+        return 0;
+    while (wcA == wcB && wcA != 0) {
+        wcA = ToLower16(*a_wszA++);
+        wcB = ToLower16(*a_wszB++);
+        if (a_uiCount-- == 0)
+            return 0;
+    }
+    return wcA - wcB;
+}
+
+TINT fn_7F1791BC(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_7F1791BC");
+TINT fn_7F1791BC(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
+{
+    TWCHAR wcA = ToLower16(*a_wszA);
+    TWCHAR wcB = ToLower16(*a_wszB);
+    while (wcA == wcB && wcA != 0) {
+        wcA = ToLower16(*a_wszA++);
+        wcB = ToLower16(*a_wszB++);
+    }
+    return wcA - wcB;
+}
+
+TCHAR *fn_7F17923C(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("fn_7F17923C");
+TCHAR *fn_7F17923C(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix)
+{
+    switch (a_iRadix) {
+    case 8:
+        fn_80007FF0(a_szString, "%o", a_iValue);
+        break;
+    case 10:
+        fn_80007FF0(a_szString, "%d", a_iValue);
+        break;
+    case 16:
+        fn_80007FF0(a_szString, "%x", a_iValue);
+        break;
+    }
+    return a_szString;
+}
+
+void fn_7F1792D0() __asm__("fn_7F1792D0");
+void fn_7F1792D0()
+{
+    fn_80013C1C();
+    fn_80013C14();
+    TUINT uiArenaLo = fn_80013C1C();
+    TUINT uiArenaHi = fn_80013C14();
+    uiArenaLo = fn_800137D8(uiArenaLo, uiArenaHi, 1);
+    fn_80013C2C(uiArenaLo);
+    uiArenaLo = (uiArenaLo + 0x1F) & ~0x1F;
+    uiArenaHi = uiArenaHi & ~0x1F;
+    fn_800137C8(fn_80013848(uiArenaLo, uiArenaHi));
+    fn_80013C2C(uiArenaHi);
+}
+
 void *fn_7F179344(TUINT a_uiSize) __asm__("fn_7F179344");
 void *fn_7F179344(TUINT a_uiSize)
 {
     return TMalloc(a_uiSize, TNULL, TNULL, -1);
+}
+
+void TUnk80196104::Unk7F1794D0(TBOOL a_bFlag)
+{
+    if (m_pThread->IsReset())
+        m_fnExit();
 }
 
 TBOOL TUnk80196104::Unk7F179514(TINT a_iUnk)
@@ -48,9 +130,33 @@ TUnk7F2AF838::TUnk7F2AF838()
     m_bReset = TFALSE;
 }
 
+TUnk7F2AF838::~TUnk7F2AF838()
+{
+}
+
+void TUnk7F2AF838::Start()
+{
+    Create(0x3000, 0, 0);
+}
+
 TBOOL TUnk7F2AF838::IsReset()
 {
     return m_bReset;
+}
+
+void TUnk7F2AF838::Main()
+{
+    while (!m_bReset) {
+        if (m_bPressed) {
+            if (!fn_80018A2C()) {
+                m_bReset = TTRUE;
+                break;
+            }
+        } else if (fn_80018A2C()) {
+            m_bPressed = TTRUE;
+        }
+        TThread::Sleep(20);
+    }
 }
 
 class TKernelInterface {

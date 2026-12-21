@@ -78,6 +78,10 @@ TBOOL LineIntersectsPlane3D(const TPlane &a_rcPlane, const TVector3 &a_rcStart, 
 
 // a_fA + (a_fB - a_fA) * a_fT.
 TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT);
+// Moves a_fFrom towards a_fTo by a_fT without passing it.
+TFLOAT LerpTowards(TFLOAT a_fFrom, TFLOAT a_fTo, TFLOAT a_fT);
+// Lerps a_vFrom to a_vTo by a_fT, clamped to the destination component.
+TVector4 LERPVector4Clip(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fT);
 // Wraps an angle into [-PI, PI].
 void NormaliseAngle(TFLOAT &a_rfValue);
 // Clamps the value into [a_Min, a_Max] in place (OpenToshi's template
@@ -123,11 +127,13 @@ TBOOL AABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExtents1, 
                  const TVector4 &a_rcHalfExtents2, TBOOL *a_pCenter1Inside) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 // The directions (normalised) of the triangle's three edges.
 void GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs);
+void GetSweptSegmentTriangleEdgeDirs(const TVector4 *const *a_ppVertices, TVector4 *a_pOutEdgeDirs);
 // The triangle's normal (counter-clockwise), normalised.
 void TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2,
                                     const TVector3 &a_rcVertex3);
 // The same, not normalised.
 void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices);
+void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector4 *const *a_ppVertices);
 
 // The box a_rcCenter1 +- a_rcHalfExtents1 moving along a_rcDirection
 // against the box a_rcCenter2 +- a_rcHalfExtents2: TTRUE if they meet

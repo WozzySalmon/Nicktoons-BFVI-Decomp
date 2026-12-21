@@ -280,6 +280,9 @@ void Unk7F0DA9A8()
 TBOOL TUnk7F0DA93C::UnkSlot08(TINT a_iState)
 {
     switch (a_iState) {
+    case 0x26:
+        Unk7F0D41BC()->Unk7F0D9E90(0x26);
+        return TTRUE;
     case 0x08: {
         TUnk7F0DA858 *pBehaviour = m_pUnk40;
         if (pBehaviour->m_iUnk20 == 0)
@@ -302,9 +305,6 @@ TBOOL TUnk7F0DA93C::UnkSlot08(TINT a_iState)
         }
         return TFALSE;
     }
-    case 0x26:
-        Unk7F0D41BC()->Unk7F0D9E90(0x26);
-        return TTRUE;
     default:
         return TUnk7F0DDC88Base::UnkSlot08(a_iState);
     }
@@ -313,24 +313,25 @@ TBOOL TUnk7F0DA93C::UnkSlot08(TINT a_iState)
 void TUnk7F0DA93C::UnkSlot09(TINT a_iState, TFLOAT a_fDelta)
 {
     switch (a_iState) {
+    case 0x26: {
+        ASandGrunt *pOwner = Unk7F0D41BC();
+        TBOOL bNotInState = pOwner->m_iUnk150 != 0x26;
+        if (bNotInState) {
+            TUnk7F0DA858 *pBehaviour = m_pUnk40;
+            TVector4 vPos = pBehaviour->Unk7F0D1848(0.5f, 0, 0);
+            if (pBehaviour->Unk7F15F7B8(vPos, -1))
+                UnkSlot11(0x26, 0);
+            else
+                UnkSlot10(0x26);
+        }
+        break;
+    }
     case 0x08:
-        if (!lbl_800CFFF0.IsEqual(m_pOwner->m_vUnk200))
+        if (lbl_800CFFF0.IsEqual(m_pOwner->m_vUnk200) != TTRUE)
             UnkSlot09(0x26, a_fDelta);
         else
             TUnk7F0DDC88Base::UnkSlot09(0x08, a_fDelta);
         break;
-    case 0x26: {
-        ASandGrunt *pOwner = Unk7F0D41BC();
-        if (pOwner->m_iUnk150 == 0x26)
-            break;
-        TUnk7F0DA858 *pBehaviour = m_pUnk40;
-        TVector4 vPos = pBehaviour->Unk7F0D1848(0.5f, 0, 0);
-        if (pBehaviour->Unk7F15F7B8(vPos, -1))
-            UnkSlot11(0x26, 0);
-        else
-            UnkSlot10(0x26);
-        break;
-    }
     default:
         TUnk7F0DDC88Base::UnkSlot09(a_iState, a_fDelta);
         break;

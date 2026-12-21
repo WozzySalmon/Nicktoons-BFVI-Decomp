@@ -10,6 +10,9 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TEvent.h"
 #include "toshi/TMemory.h"
+#include "toshi/TTRB.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TDList.h"
 #include "game/TUnk7F031BE0.h"
 
 class TMesh {
@@ -31,16 +34,76 @@ public:
     TINT m_iUnk20;
 };
 
-class TUnk7F02EB14 {
+class TUnk7F02EB14;
+template <> class TSingleton<TUnk7F02EB14> {
 public:
-    TUINT8 m_aUnk00[0xC];
+    TSingleton();
+    ~TSingleton();
+
+    static TUnk7F02EB14 *ms_pSingleton __asm__("lbl_80135138");
+};
+
+class TUnk7F02EB14 : public TSingleton<TUnk7F02EB14> {
+public:
+    TUnk7F02EB14();
+    virtual ~TUnk7F02EB14();
+
+    TINT m_iUnk04;
+    TINT m_iUnk08;
     TUnk7F030D20Data *m_pUnk0C;
-    TUINT8 m_aUnk10[0x24];
+    TINT m_iUnk10;
+    TFLOAT m_fUnk14;
+    TINT m_iUnk18;
+    TINT m_iUnk1C;
+    TINT m_iUnk20;
+    TINT m_iUnk24;
+    TINT m_iUnk28;
+    TINT m_iUnk2C;
+    TINT m_iUnk30;
     TGenericEmitter m_oEmitter;
+    TGenericDList m_oList;
+    TINT m_iUnk48;
+    TINT m_iUnk4C;
+    TINT m_iUnk50;
+    TINT m_iUnk54;
+    TUINT32 m_uiUnk58;
+    TINT m_iUnk5C;
+    struct TColor16 {
+        TUINT32 m_aui[4];
+    };
+    TColor16 m_oUnk60;
+    TINT m_iUnk70;
+    TINT m_iUnk74;
+    TINT m_iUnk78;
 
     void *Unk7F030D20();
     void Unk7F02F8B8();
 };
+
+extern const TUnk7F02EB14::TColor16 lbl_80047070 __asm__("lbl_80047070");
+
+inline TSingleton<TUnk7F02EB14>::TSingleton()
+{
+    ms_pSingleton = static_cast<TUnk7F02EB14 *>(this);
+}
+
+inline TSingleton<TUnk7F02EB14>::~TSingleton()
+{
+    ms_pSingleton = TNULL;
+}
+
+TUnk7F02EB14::TUnk7F02EB14()
+    : m_iUnk04(0), m_iUnk08(0), m_pUnk0C(0), m_iUnk10(0), m_fUnk14(140.0f),
+      m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0), m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
+{
+    m_iUnk48 = 1;
+    m_uiUnk58 = 0xFF000000;
+    m_iUnk4C = 0;
+    m_iUnk50 = 0;
+    m_oUnk60 = lbl_80047070;
+    m_iUnk70 = 0;
+    m_iUnk74 = 0;
+}
 
 TUnk7F031BE0::~TUnk7F031BE0()
 {
@@ -137,13 +200,30 @@ TMaterialTableEntry &TMaterialLibrary::GetEntry(TINT a_iIndex)
     return m_pEntries[a_iIndex];
 }
 
-class TUnk7F033410 {
+class TUnk7F033410 : public TTRB {
 public:
-    TUINT8 m_aUnk00[0x160];
+    TUnk7F033410();
+    void Unk7F033454() __asm__("fn_7F033454");
+
+    TINT m_iUnk140;
+    TUINT8 m_aUnk144[0xC];
+    TFLOAT m_fUnk150;
+    TFLOAT m_fUnk154;
+    TFLOAT m_fUnk158;
+    TFLOAT m_fUnk15C;
     TINT m_iUnk160;
 
     void Unk7F03359C(TINT a_iValue);
 };
+
+extern TUnk7F033410 *lbl_80135150 __asm__("lbl_80135150");
+
+TUnk7F033410::TUnk7F033410()
+{
+    m_iUnk140 = 0;
+    lbl_80135150 = this;
+    Unk7F033454();
+}
 
 void TUnk7F033410::Unk7F03359C(TINT a_iValue)
 {
@@ -189,7 +269,21 @@ public:
     TFLOAT Unk7F032C84(TFLOAT &a_rValue, TFLOAT a_fSpeed, TFLOAT a_fAmplitude, TFLOAT a_fDelta) __asm__("fn_7F032C84");
     TFLOAT Unk7F032CEC(TFLOAT &a_rValue, TFLOAT a_fSpeed, TFLOAT a_fAmplitude, TFLOAT a_fDelta) __asm__("fn_7F032CEC");
     TFLOAT Unk7F032DD0(TFLOAT &a_rValue, TFLOAT a_fSpeed, TFLOAT a_fAmplitude, TFLOAT a_fDelta) __asm__("fn_7F032DD0");
+    void Unk7F032A38(TMaterialTableEntry &a_rEntry, TFLOAT &a_rU, TFLOAT &a_rV, TUINT a_uiTick, TFLOAT a_fDelta);
+    void Unk7F032E54(TMaterialTableEntry &a_rEntry, TFLOAT &a_rU, TFLOAT &a_rV, TUINT a_uiTick, TFLOAT a_fDelta) __asm__("fn_7F032E54");
 };
+
+void TUnk7F032A38::Unk7F032A38(TMaterialTableEntry &a_rEntry, TFLOAT &a_rU, TFLOAT &a_rV, TUINT a_uiTick, TFLOAT a_fDelta)
+{
+    switch (m_iUnk0C) {
+    case 0:
+        Unk7F032A78(a_rEntry, a_rU, a_rV, a_uiTick, a_fDelta);
+        break;
+    case 1:
+        Unk7F032E54(a_rEntry, a_rU, a_rV, a_uiTick, a_fDelta);
+        break;
+    }
+}
 
 void TUnk7F032A38::Unk7F032A08()
 {
@@ -213,11 +307,26 @@ public:
     virtual TBOOL EndScene() = 0;
     virtual void *GetCurrentDevice() = 0;
     virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0;
+    virtual TBOOL Create();
+    virtual TBOOL Destroy();
+
+    void FlushDyingResources() __asm__("fn_7F17EEDC");
 
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
 };
+
+TUnk7F02EB14::~TUnk7F02EB14()
+{
+    TRenderInterface::GetSingleton()->FlushDyingResources();
+    TRenderInterface::GetSingleton()->FlushDyingResources();
+    TRenderInterface::GetSingleton()->FlushDyingResources();
+    TRenderInterface::GetSingleton()->Destroy();
+    if (TRenderInterface::GetSingleton() != TNULL) {
+        delete TRenderInterface::GetSingleton();
+    }
+}
 
 class TUnk7F031C38 {
 public:
