@@ -1,6 +1,6 @@
 # ProDG notes: Class layout, vtables, mangling, and templates (`-frepo`)
 
-Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. See [`INDEX.md`](INDEX.md) for the full topic/rule map.
 
 ## Class layout, vtables, and mangling
 
@@ -21,7 +21,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   off as an unreferenced 8-byte `lbl_`, and `tools/vtcheck.py` then says
   "N words, original N-2": give the vtable the full size and drop the
   label). Dump original vtables from
-  `build/GNOE78/asm/auto_05_*_rodata.s` and declare every virtual function in
+  `build/GU6E78/asm/auto_05_*_rodata.s` and declare every virtual function in
   order so the vtable layout and destructor slot match.
 
 <!-- archive: L81-L86 -->

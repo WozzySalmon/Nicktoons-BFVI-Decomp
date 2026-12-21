@@ -1,9 +1,5 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// classes ASpriteShaderHAL, ASpriteMaterialHAL and ASpriteMeshHAL: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Registers classes ASpriteShaderHAL, ASpriteMaterialHAL and ASpriteMeshHAL.
+// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TNodeList.h"

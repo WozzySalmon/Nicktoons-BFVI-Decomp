@@ -1,6 +1,6 @@
 # ProDG notes: Inline helpers/getters/setters, call arguments, references, and return values
 
-Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. See [`INDEX.md`](INDEX.md) for the full topic/rule map.
 
 ## Codegen, scheduling, and matching idioms
 

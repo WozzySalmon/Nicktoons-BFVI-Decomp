@@ -1,6 +1,6 @@
 # ProDG notes: Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 
-Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. See [`INDEX.md`](INDEX.md) for the full topic/rule map.
 
 ## Inlines, `.rodata`, and `TSTRIPPED`
 

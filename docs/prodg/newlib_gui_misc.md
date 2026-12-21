@@ -1,6 +1,6 @@
 # ProDG notes: Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 
-Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. See [`INDEX.md`](INDEX.md) for the full topic/rule map.
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 

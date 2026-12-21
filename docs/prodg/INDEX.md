@@ -1,6 +1,6 @@
 # ProDG (GCC 2.95) notes — Topic & Rule Index
 
-Compact 1-line-per-rule lookup across all split ProDG topic files (every rule preserved verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md)).
+Compact 1-line-per-rule lookup across all split ProDG topic files (every rule preserved verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo).
 
 **How to use (token-efficient):** `grep -i <keyword> docs/prodg/INDEX.md` to find the exact file and line, then read only that 10–30 line slice.
 

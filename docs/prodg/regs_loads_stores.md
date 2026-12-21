@@ -1,6 +1,6 @@
 # ProDG notes: Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
-Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. See [`INDEX.md`](INDEX.md) for the full topic/rule map.
 
 ## Codegen, scheduling, and matching idioms
 
@@ -251,7 +251,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 ---
 
-*Per-unit decompilation findings live in [`unit_notes.md`](unit_notes.md).*
+*Per-unit decompilation findings live in [`unit_notes.md`](../unit_notes.md).*
 
 <!-- archive: L976-L982 -->
 - **One set of loads, two sets of stores:** when the original loads a
