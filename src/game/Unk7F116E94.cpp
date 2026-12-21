@@ -22,6 +22,10 @@ public:
     void Unk7F101590(TFLOAT a_fDelta) __asm__("fn_7F101590");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
+    void Unk7F0FF464() __asm__("fn_7F0FF464");
+    void Unk7F0FF594() __asm__("fn_7F0FF594");
+    TBOOL Unk7F106240() __asm__("fn_7F106240");
+    TINT Unk7F10A0DC(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F10A0DC");
 };
 
 struct TUnk7F116E94Data {
@@ -35,7 +39,12 @@ struct TUnk7F116E94Data {
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;
-    TUINT8 m_aUnk28[0x54];
+    TUINT8 m_aUnk28[0x30];
+    TFLOAT m_fUnk58;
+    TFLOAT m_fUnk5C;
+    TFLOAT m_fUnk60;
+    TFLOAT m_fUnk64;
+    TUINT8 m_aUnk68[0x14];
     TFLOAT m_fUnk7C;
     TUINT8 m_aUnk80[0x4];
     TINT m_iUnk84;
@@ -49,6 +58,24 @@ struct TUnk7F116E94Holder {
 
 extern const TINT lbl_800648C4[] __asm__("lbl_800648C4");
 extern const TINT lbl_800649A8[] __asm__("lbl_800649A8");
+
+struct TUnk7F11704CTarget {
+    TUINT8 m_aUnk[0x500];
+    void *m_pUnk500;
+};
+extern TUnk7F11704CTarget *lbl_8007C5F8[] __asm__("lbl_8007C5F8");
+
+class ASam;
+class TUnk7F165BF8 {
+public:
+    TUnk7F165BF8(ASam *a_pOwner) __asm__("fn_7F165BF8");
+    TUINT8 m_aUnk[0x1110];
+};
+class TUnk7F10F4CC {
+public:
+    TUnk7F10F4CC(ASam *a_pOwner) __asm__("fn_7F10F4CC");
+    TUINT8 m_aUnk[0x70];
+};
 
 class ASam : public APlayerEntity {
     TDECLARE_CLASS();
@@ -90,18 +117,27 @@ public:
     virtual TINT Unk7F11815C();
     virtual TINT Unk7F118164();
 
+    void Unk7F11704C();
+    void Unk7F11709C();
+    void Unk7F1170E4();
+    TBOOL Unk7F11766C();
+    TINT Unk7F1178FC();
+
     TUINT8 m_aUnk04[8];
     TINT16 m_iUnk0C;
     TUINT8 m_aUnk0E[0x6a];
     TUnk7F116E94Holder *m_pUnk78;
-    TUINT8 m_aUnk7C[0x148];
+    TUINT8 m_aUnk7C[0x15c - 0x7c];
+    TUnk7F165BF8 *m_pUnk15C;
+    TUnk7F10F4CC *m_pUnk160;
+    TUINT8 m_aUnk164[0x1c4 - 0x164];
     TINT8 m_iUnk1C4;
     TUINT8 m_aUnk1C5[0x31b];
     TINT m_iUnk4E0;
     TINT m_iUnk4E4;
     TINT m_iUnk4E8;
     TINT m_iUnk4EC;
-    TINT m_iUnk4F0;
+    TUnk7F11704CTarget *m_pUnk4F0;
     TUINT8 m_aUnk4F4[0xc];
 };
 
@@ -237,4 +273,38 @@ TINT ASam::Unk7F118084(TINT a_iUnk)
     default:
         return -1;
     }
+}
+
+void ASam::Unk7F11704C()
+{
+    APlayerEntity::Unk7F0FF464();
+    if (m_iUnk4E8 != -1) {
+        TUnk7F11704CTarget *pTarget = lbl_8007C5F8[m_iUnk4E8];
+        m_pUnk4F0 = pTarget;
+        pTarget->m_pUnk500 = this;
+    }
+}
+
+void ASam::Unk7F11709C()
+{
+    m_pUnk15C = new TUnk7F165BF8(this);
+}
+
+void ASam::Unk7F1170E4()
+{
+    m_pUnk160 = new TUnk7F10F4CC(this);
+}
+
+TBOOL ASam::Unk7F11766C()
+{
+    return m_iUnk4E4 != 0 && Unk7F106240() != 0;
+}
+
+TINT ASam::Unk7F1178FC()
+{
+    TUnk7F116E94Data *pData = m_pUnk78->m_pUnk14;
+    TINT iResult = Unk7F10A0DC(pData->m_fUnk58, pData->m_fUnk5C, pData->m_fUnk64, pData->m_fUnk60 + pData->m_fUnk60);
+    if (iResult == 1)
+        return 0x1d;
+    return 0x17;
 }

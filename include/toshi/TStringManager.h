@@ -14,7 +14,7 @@ public:
     // strcmp, or strncmp when a_iLength isn't -1.
     static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1) __asm__("fn_7F16FADC");
     // stricmp, or strnicmp when a_iLength isn't -1 (case-insensitive).
-    static TINT String8CompareNoCase(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FF8
+    static TINT String8CompareNoCase(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1) __asm__("fn_7F16FB0C");
     static TINT String8ToInt(const TCHAR *a_szString); // fn_7F2961E4
     // strcpy, or strncpy when a_iLength isn't -1.
     static TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iLength = -1) __asm__("fn_7F16FB3C");
@@ -33,12 +33,13 @@ public:
     static TINT String8Hash(const TCHAR *a_szString);
     // tolower.
     static TCHAR CharToLower(TINT a_iChar);
+    static void String8ToLowerCase(TCHAR *a_szString);
     static TFLOAT String8ToFloat(const TCHAR *a_szString); // fn_7F296204, atof
     // wcscmp, or wcsncmp when a_iLength isn't -1.
     static TINT String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1); // fn_7F296228
     // The case-insensitive String16Compare.
     static TINT String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1); // fn_7F296258
-    static TINT String16Length(const TWCHAR *a_wszString); // fn_7F296334, 0 for TNULL
+    static TINT String16Length(const TWCHAR *a_wszString) __asm__("fn_7F16FF18"); // 0 for TNULL
     // The 16-bit String8Copy: wcscpy, or wcsncpy when a_iLength isn't -1.
     static TWCHAR *String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength = -1) __asm__("fn_7F16FE6C");
     // Copies at most a_iSize - 1 characters and ends a_wszDst.

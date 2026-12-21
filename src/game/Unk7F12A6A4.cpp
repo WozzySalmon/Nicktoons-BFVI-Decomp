@@ -5,9 +5,9 @@
 
 class TUnk7F069E78 {
 public:
-    TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8D90");
-    TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8E44");
-    TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("fn_7F0C910C");
+    TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
+    TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8E44__12TUnk7F069E78PfPCc");
+    TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("Unk7F0C910C__12TUnk7F069E78PPCcPCc");
 };
 
 class TAnimation {

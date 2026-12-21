@@ -53,6 +53,12 @@ public:
     virtual void PreRender() __asm__("PreRender__9TMaterial");
     virtual void PostRender() __asm__("PostRender__9TMaterial");
 
+    void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable) __asm__("SetFlags__9TMaterialUli");
+
+    TUINT32 m_Flags;       // 0x04
+    TShader *m_pShader;    // 0x08
+    TUINT8 m_aUnk0C[0x40]; // 0x0C
+
     static TClass ms_oClass;
 };
 
@@ -183,7 +189,7 @@ public:
     virtual void SetBlendMode(TINT a_eBlendMode);
     virtual void SetPrimitiveType(TINT a_ePrimitiveType);
 
-    TUINT8 m_aUnk4[0x4C];     // 0x04
+    TUINT32 m_auiUnk48[1];    // 0x4C
     TINT m_ePrimitiveType;    // 0x50
     TINT m_eBlendMode;        // 0x54
 };
@@ -219,14 +225,14 @@ public:
     virtual void Flush();
     virtual void StartFlush();
     virtual void EndFlush();
-    virtual TBOOL Create() __asm__("fn_7F036870");
+    virtual TBOOL Create();
     virtual TBOOL Validate();
     virtual void Invalidate();
     virtual void Render(void *a_pRenderPacket);
 
-    virtual TMaterial *CreateMaterial(const TCHAR *a_szName) __asm__("fn_7F036AEC");
-    virtual ASpriteMesh *CreateMesh(TINT a_iUnk) __asm__("fn_7F036A0C");
-    virtual ASpriteMesh *CreateMeshPool(TINT a_iNumMeshes, TUINT32 *a_puiStride) __asm__("fn_7F036A68");
+    virtual TMaterial *CreateMaterial(const TCHAR *a_szName);
+    virtual ASpriteMesh *CreateMesh(TINT a_iUnk);
+    virtual ASpriteMesh *CreateMeshPool(TINT a_iNumMeshes, TUINT32 *a_puiStride);
     virtual void Unk7F036B5C(TINT a_iUnk);
     virtual void Unk7F036B60(TINT a_iUnk);
     virtual void Unk7F036B64(TINT a_iUnk);
@@ -249,7 +255,7 @@ class ASpriteMaterialHAL : public ASpriteMaterial {
     TDECLARE_CLASS();
 
 public:
-    ASpriteMaterialHAL() __asm__("fn_7F036BF8");
+    ASpriteMaterialHAL();
     virtual ~ASpriteMaterialHAL();
 
     virtual void PreRender();
@@ -365,4 +371,58 @@ TBOOL ASpriteMeshHAL::Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16
     m_iUnk10 = a_uiFlags;
     m_State |= State_Created;
     return TTRUE;
+}
+
+extern const TCHAR lbl_80047EC8[] __asm__("lbl_80047EC8");
+extern const TCHAR lbl_80047ED0[] __asm__("lbl_80047ED0");
+
+TBOOL ASpriteShaderHAL::Create()
+{
+    TBOOL bCreated = ASpriteShader::Create();
+    if (bCreated) {
+        m_pLineMaterial = (ASpriteMaterial *)CreateMaterial(lbl_80047EC8);
+        m_pFillMaterial = (ASpriteMaterial *)CreateMaterial(lbl_80047ED0);
+        m_pLineMaterial->Create();
+        m_pFillMaterial->Create();
+        m_pLineMaterial->SetPrimitiveType(1);
+        m_pLineMaterial->SetBlendMode(1);
+        m_pFillMaterial->SetBlendMode(1);
+    }
+    return bCreated;
+}
+
+ASpriteMesh *ASpriteShaderHAL::CreateMesh(TINT a_iUnk)
+{
+    Validate();
+    ASpriteMeshHAL *pMesh = new ASpriteMeshHAL();
+    pMesh->m_pOwnerShader = this;
+    return pMesh;
+}
+
+ASpriteMesh *ASpriteShaderHAL::CreateMeshPool(TINT a_iNumMeshes, TUINT32 *a_puiStride)
+{
+    ASpriteMeshHAL *pMeshes = (ASpriteMeshHAL *)TMalloc(sizeof(ASpriteMeshHAL) * a_iNumMeshes);
+
+    for (TINT i = 0; i < a_iNumMeshes; i++) {
+        ASpriteMeshHAL *pMesh = new (&pMeshes[i]) ASpriteMeshHAL();
+        pMesh->m_pOwnerShader = this;
+    }
+
+    *a_puiStride = sizeof(ASpriteMeshHAL);
+    return pMeshes;
+}
+
+TMaterial *ASpriteShaderHAL::CreateMaterial(const TCHAR *a_szName)
+{
+    Validate();
+    ASpriteMaterialHAL *pMaterial = new ASpriteMaterialHAL();
+    pMaterial->m_pShader = this;
+    pMaterial->SetFlags(1, TTRUE);
+    return pMaterial;
+}
+
+ASpriteMaterialHAL::ASpriteMaterialHAL()
+{
+    for (TUINT32 i = 0; i < 1; i++)
+        m_auiUnk48[i] = 0;
 }

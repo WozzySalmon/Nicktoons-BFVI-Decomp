@@ -67,7 +67,7 @@ public:
     TUINT8 m_aUnk2[8];
 };
 
-TBOOL fn_7F0C8EF8(TUnkProperties *a_pProperties, TINT *a_pValue, const char *a_pName) __asm__("fn_7F0C8EF8");
+TBOOL fn_7F0C8EF8(TUnkProperties *a_pProperties, TINT *a_pValue, const char *a_pName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
 
 TClass *APropTeleportBlocker::GetClass() const { return &ms_oClass; }
 TObject *APropTeleportBlocker::CreateTObject() { return (TObject *)new APropTeleportBlocker(); }

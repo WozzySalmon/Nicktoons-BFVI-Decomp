@@ -83,6 +83,68 @@ TBOOL TInputDeviceController::WasDown(Doodad a_iDoodad) const
     }
 }
 
+void TInputDeviceController::UpdateVirtualButtons()
+{
+    TBOOL *pOldState = m_OldState;
+    m_OldState = m_CurrentState;
+    m_CurrentState = pOldState;
+
+    TFLOAT afX[2];
+    TFLOAT afY[2];
+    afX[0] = GetAxisFloat(STICK_LEFT, 0);
+    afY[0] = GetAxisFloat(STICK_LEFT, 1);
+    afX[1] = GetAxisFloat(STICK_RIGHT, 0);
+    afY[1] = GetAxisFloat(STICK_RIGHT, 1);
+
+    for (TINT i = 0; i < 2; i++) {
+        if (m_OldState[i * 4 + 3] == TFALSE && !(afX[i] >= -0.75f))
+            m_CurrentState[i * 4 + 3] = TTRUE;
+        else if (m_OldState[i * 4 + 3] == TTRUE && !(afX[i] <= -0.5f))
+            m_CurrentState[i * 4 + 3] = TFALSE;
+        else
+            m_CurrentState[i * 4 + 3] = m_OldState[i * 4 + 3];
+
+        if (m_OldState[i * 4 + 1] == TFALSE && !(afX[i] <= 0.75f))
+            m_CurrentState[i * 4 + 1] = TTRUE;
+        else if (m_OldState[i * 4 + 1] == TTRUE && !(afX[i] >= 0.5f))
+            m_CurrentState[i * 4 + 1] = TFALSE;
+        else
+            m_CurrentState[i * 4 + 1] = m_OldState[i * 4 + 1];
+
+        if (m_OldState[i * 4 + 0] == TFALSE && !(afY[i] >= -0.75f))
+            m_CurrentState[i * 4 + 0] = TTRUE;
+        else if (m_OldState[i * 4 + 0] == TTRUE && !(afY[i] <= -0.5f))
+            m_CurrentState[i * 4 + 0] = TFALSE;
+        else
+            m_CurrentState[i * 4 + 0] = m_OldState[i * 4 + 0];
+
+        if (m_OldState[i * 4 + 2] == TFALSE && !(afY[i] <= 0.75f))
+            m_CurrentState[i * 4 + 2] = TTRUE;
+        else if (m_OldState[i * 4 + 2] == TTRUE && !(afY[i] >= 0.5f))
+            m_CurrentState[i * 4 + 2] = TFALSE;
+        else
+            m_CurrentState[i * 4 + 2] = m_OldState[i * 4 + 2];
+    }
+
+    // Copied as words: a float copy gives lfs/stfs.
+    *(TUINT32 *)&m_vOldMag.x = *(TUINT32 *)&m_vMag.x;
+    *(TUINT32 *)&m_vOldMag.y = *(TUINT32 *)&m_vMag.y;
+
+    if (IsDown(BUTTON_DPAD_LEFT))
+        m_vMag.x = -1.0f;
+    else if (IsDown(BUTTON_DPAD_RIGHT))
+        m_vMag.x = 1.0f;
+    else
+        m_vMag.x = 0.0f;
+
+    if (IsDown(BUTTON_DPAD_UP))
+        m_vMag.y = -1.0f;
+    else if (IsDown(BUTTON_DPAD_DOWN))
+        m_vMag.y = 1.0f;
+    else
+        m_vMag.y = 0.0f;
+}
+
 TINT TInputDeviceController::ProcessVirtualButtons(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime)
 {
     TINT iNumProcessed = 0;

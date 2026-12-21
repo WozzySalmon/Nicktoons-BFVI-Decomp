@@ -6,11 +6,48 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+
+class AVolcanicGruntMissile;
+
+class TAnimation {
+public:
+    TINT GetNode(const TCHAR *a_pName) __asm__("fn_7F0269B4");
+};
+
+class TModelInstance {
+public:
+    TUINT8 m_aUnk00[0xC];
+    TAnimation *m_pAnimation;
+};
+
+class TUnk7F0E1110Target {
+public:
+    TUINT8 m_aUnk00[0x54];
+    TINT m_iUnk54;
+    TINT m_iUnk58;
+    TINT m_iUnk5C;
+    TFLOAT m_fUnk60;
+};
+
+class TUnk7F0E12EC {
+public:
+    TUnk7F0E12EC(AVolcanicGruntMissile *a_pOwner) __asm__("__12TUnk7F0E12EC");
+    TUINT8 m_aUnk[0xF0];
+};
+
+class TUnk7F0E15B0 {
+public:
+    TUnk7F0E15B0(AVolcanicGruntMissile *a_pOwner) __asm__("__12TUnk7F0E15B0");
+    TUINT8 m_aUnk[0x4C];
+};
 
 class ASandGruntMissile : public TObject {
 public:
     virtual ~ASandGruntMissile();
     ASandGruntMissile() __asm__("fn_7F0DBAA0");
+    void Unk7F0CC740() __asm__("fn_7F0CC740");
+    void Unk7F0CC7D0() __asm__("fn_7F0CC7D0");
     static TClass ms_oClass;
 };
 
@@ -18,7 +55,7 @@ struct TGruntMissileData {
     TUINT8 m_aUnk00[0x4];
     TUINT32 m_u04;
     TUINT32 m_u08;
-    TUINT8 m_aUnk0C[0x4];
+    TVector4 *m_pVec0C;
     TFLOAT m_f10;
     TFLOAT m_f14;
     TFLOAT m_f18;
@@ -35,11 +72,22 @@ struct TGruntMissileData {
     TUINT32 m_u44;
     TFLOAT m_f48;
     TUINT32 m_u4c;
-    TUINT8 m_aUnk50[0x18];
+    TFLOAT m_f50;
+    TFLOAT m_f54;
+    TFLOAT m_f58;
+    TFLOAT m_f5c;
+    TFLOAT m_f60;
+    TFLOAT m_f64;
     TUINT32 m_u68;
     TUINT32 m_u6c;
     TUINT32 m_u70;
-    TUINT8 m_aUnk74[0x1c];
+    TUINT32 m_u74;
+    TUINT32 m_u78;
+    TUINT32 m_u7C;
+    TFLOAT m_f80;
+    TFLOAT m_f84;
+    TFLOAT m_f88;
+    TFLOAT m_f8C;
     TFLOAT m_f90;
     TFLOAT m_f94;
 };
@@ -99,8 +147,8 @@ public:
     virtual TFLOAT Unk7F0E0D1C();
     virtual void UnkSlot23() __asm__("fn_7F0D132C");
     virtual void UnkSlot24() __asm__("fn_7F0D0D40");
-    virtual void UnkSlot25() __asm__("fn_7F0E0BDC");
-    virtual void UnkSlot26() __asm__("fn_7F0E0C48");
+    virtual TBOOL Unk7F0E0BDC(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex);
+    virtual TBOOL Unk7F0E0C48(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex);
     virtual TFLOAT Unk7F0E0CB4();
     virtual void UnkSlot28() __asm__("fn_7F15F760");
     virtual void UnkSlot29() __asm__("fn_7F0D2230");
@@ -113,12 +161,14 @@ public:
     virtual TUINT32 Unk7F0E0B78();
     virtual TUINT32 Unk7F0E0B8C();
     virtual TUINT32 Unk7F0E0BA0();
-    virtual void UnkSlot39() __asm__("fn_7F0E0D44");
+    virtual void Unk7F0E0D44(TFLOAT *a_p0, TFLOAT *a_p1, TFLOAT *a_p2, TFLOAT *a_p3, TFLOAT *a_p4, TFLOAT *a_p5);
     virtual TUINT32 Unk7F0E0BC8();
     virtual void UnkSlot41() __asm__("fn_7F0D06F8");
     virtual TUINT32 Unk7F0E0D30();
 
     TFLOAT fn_7F15F8F4() __asm__("fn_7F15F8F4");
+    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8C4");
+    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8DC");
 };
 
 class TUnk7F0DA93C {
@@ -171,17 +221,17 @@ public:
 
     virtual void UnkSlot03() __asm__("fn_7F0DBCD0");
     virtual void UnkSlot04() __asm__("fn_7F0DBE1C");
-    virtual void UnkSlot05() __asm__("fn_7F0E0FAC");
+    virtual void Unk7F0E0FAC();
     virtual void UnkSlot06() __asm__("Unk7F0CC7CC__6AEnemy");
     virtual void UnkSlot07() __asm__("Destroy__11ABaseEntity");
-    virtual void UnkSlot08() __asm__("fn_7F0E1004");
+    virtual void Unk7F0E1004();
     virtual void UnkSlot09() __asm__("fn_7F0C23A4");
     virtual void UnkSlot10() __asm__("fn_7F0C27FC");
     virtual void UnkSlot11() __asm__("fn_7F0CCBB0");
     virtual void UnkSlot12() __asm__("fn_7F0C4280");
     virtual void UnkSlot13() __asm__("fn_7F0C2870");
     virtual void UnkSlot14() __asm__("fn_7F0C289C");
-    virtual void UnkSlot15() __asm__("fn_7F0CC3F0");
+    virtual TModelInstance *Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
     virtual void UnkSlot16() __asm__("fn_7F0CC3F8");
     virtual void UnkSlot17() __asm__("Unk7F0C4A00__11ACharEntity");
     virtual void UnkSlot18() __asm__("fn_7F0CC400");
@@ -192,7 +242,7 @@ public:
     virtual void UnkSlot23() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void UnkSlot24() __asm__("Unk7F0C4A10__11ACharEntity");
     virtual void UnkSlot25() __asm__("fn_7F0CE2BC");
-    virtual void UnkSlot26() __asm__("fn_7F0CED54");
+    virtual void Unk7F0CED54(TVector4 a_v) __asm__("fn_7F0CED54");
     virtual void UnkSlot27() __asm__("fn_7F0C29C4");
     virtual void UnkSlot28() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void UnkSlot29() __asm__("Unk7F0C2998__11ABaseEntity");
@@ -219,8 +269,8 @@ public:
     virtual void UnkSlot50() __asm__("Unk7F0C4A5C__11ACharEntity");
     virtual void UnkSlot51() __asm__("fn_7F0C431C");
     virtual void UnkSlot52() __asm__("fn_7F0CD290");
-    virtual void UnkSlot53() __asm__("fn_7F0E1080");
-    virtual void UnkSlot54() __asm__("fn_7F0E10C8");
+    virtual void Unk7F0E1080();
+    virtual void Unk7F0E10C8();
     virtual void UnkSlot55() __asm__("fn_7F0C2F78");
     virtual void UnkSlot56() __asm__("fn_7F0C3440");
     virtual void UnkSlot57() __asm__("fn_7F0CE280");
@@ -289,14 +339,20 @@ public:
     virtual void UnkSlot120() __asm__("fn_7F0DA73C");
     virtual void UnkSlot121() __asm__("fn_7F0DA7F8");
     virtual TINT Unk7F0E11D8();
-    virtual void UnkSlot123() __asm__("fn_7F0E1110");
+    virtual void Unk7F0E1110();
     virtual void UnkSlot124() __asm__("fn_7F0DC2A0");
 
     TUINT8 m_aUnk00[0x74];
     TGruntMissileInner *m_pInner;
-    TUINT8 m_aUnk7C[0x194];
+    TUINT8 m_aUnk7C[0xE0];
+    TUnk7F0E12EC *m_pUnk15C;
+    TUnk7F0E15B0 *m_pUnk160;
+    TUINT8 m_aUnk164[0xAC];
     TUINT32 m_uUnk210;
-    TUINT8 m_aUnk214[0x1c];
+    TUINT8 m_aUnk214[0xC];
+    TINT m_iUnk220;
+    TUnk7F0E1110Target *m_pUnk224;
+    TUINT8 m_aUnk228[0x8];
 };
 
 TClass *AVolcanicGruntMissile::GetClass() const { return &ms_oClass; }
@@ -379,4 +435,70 @@ TFLOAT AVolcanicGruntMeleeSchedule::Unk7F0E0E3C()
     if (m_pUnk40->m_iUnk24 == 0)
         return m_pEntity->m_pTypeData->m_pData->m_f94;
     return fn_7F0D41C4();
+}
+
+void AVolcanicGruntMissile::Unk7F0E0FAC()
+{
+    Unk7F0CC740();
+    m_iUnk220 = Unk7F0CC3F0()->m_pAnimation->GetNode("Locator_Ball");
+}
+
+void AVolcanicGruntMissile::Unk7F0E1004()
+{
+    Unk7F0CED54(*m_pInner->m_pData->m_pVec0C);
+    Unk7F0CC7D0();
+}
+
+void AVolcanicGruntMissile::Unk7F0E1080()
+{
+    m_pUnk15C = new TUnk7F0E12EC(this);
+}
+
+void AVolcanicGruntMissile::Unk7F0E10C8()
+{
+    m_pUnk160 = new TUnk7F0E15B0(this);
+}
+
+void AVolcanicGruntMissile::Unk7F0E1110()
+{
+    m_pUnk224->m_iUnk58 = m_pInner->m_pData->m_u78;
+    m_pUnk224->m_iUnk54 = 0x23;
+    m_pUnk224->m_iUnk5C = m_pInner->m_pData->m_u7C;
+    m_pUnk224->m_fUnk60 = 1.0f;
+}
+
+TBOOL AVolcanicGruntMeleeBehaviour::Unk7F0E0BDC(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex)
+{
+    if (a_iIndex == -1)
+        a_iIndex = m_iUnk24;
+    if (a_iIndex == 0)
+    {
+        *a_pOut0 = m_pEntity->m_pTypeData->m_pData->m_f80;
+        *a_pOut1 = m_pEntity->m_pTypeData->m_pData->m_f84;
+        return 1;
+    }
+    return Unk7F15F8C4(a_pOut0, a_pOut1);
+}
+
+TBOOL AVolcanicGruntMeleeBehaviour::Unk7F0E0C48(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex)
+{
+    if (a_iIndex == -1)
+        a_iIndex = m_iUnk24;
+    if (a_iIndex == 0)
+    {
+        *a_pOut0 = m_pEntity->m_pTypeData->m_pData->m_f88;
+        *a_pOut1 = m_pEntity->m_pTypeData->m_pData->m_f8C;
+        return 1;
+    }
+    return Unk7F15F8DC(a_pOut0, a_pOut1);
+}
+
+void AVolcanicGruntMeleeBehaviour::Unk7F0E0D44(TFLOAT *a_p0, TFLOAT *a_p1, TFLOAT *a_p2, TFLOAT *a_p3, TFLOAT *a_p4, TFLOAT *a_p5)
+{
+    *a_p0 = m_pEntity->m_pTypeData->m_pData->m_f50;
+    *a_p1 = m_pEntity->m_pTypeData->m_pData->m_f60;
+    *a_p2 = m_pEntity->m_pTypeData->m_pData->m_f54;
+    *a_p3 = m_pEntity->m_pTypeData->m_pData->m_f64;
+    *a_p4 = m_pEntity->m_pTypeData->m_pData->m_f58;
+    *a_p5 = m_pEntity->m_pTypeData->m_pData->m_f5c;
 }

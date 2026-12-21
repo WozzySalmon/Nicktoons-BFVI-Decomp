@@ -84,7 +84,7 @@ public:
     TUINT8 m_aUnkA8[8];
 };
 
-TBOOL fn_7F0C8EF8(const AEntityParams &a_rParams, TBOOL &a_rOut, const TCHAR *a_szName) __asm__("fn_7F0C8EF8");
+TBOOL fn_7F0C8EF8(const AEntityParams &a_rParams, TBOOL &a_rOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
 
 TClass *APropAIBarrier::GetClass() const { return &ms_oClass; }
 TObject *APropAIBarrier::CreateTObject() { return (TObject *)new APropAIBarrier(); }

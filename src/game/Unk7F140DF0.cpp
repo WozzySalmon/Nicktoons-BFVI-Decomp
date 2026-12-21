@@ -6,9 +6,21 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TRandom.h"
+#include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMath.h"
 
 class AWildBoar;
+
+class ARandom : public TObject, public TSingleton<ARandom> {
+public:
+    TRandom m_oRandom;
+};
+
+extern ARandom *lbl_801350B8;
+extern TVector4 lbl_800CFFF0;
+extern const TVector4 lbl_800D0040;
 
 class TUnk7F142298 {
 public:
@@ -34,6 +46,24 @@ struct TUnk7F140DF0Sub {
     TFLOAT m_fUnk18;
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
+    TINT m_iUnk24;
+    TUINT8 m_aUnk28[0x4];
+    TFLOAT m_fUnk2C;
+    TUINT8 m_aUnk30[0x10];
+    TINT m_iUnk40;
+    TINT m_iUnk44;
+    TFLOAT m_fUnk48;
+    TFLOAT m_fUnk4C;
+    TFLOAT m_fUnk50;
+    TFLOAT m_fUnk54;
+};
+
+class TUnk3F4 {
+public:
+    void Unk7F0C11A0(const TVector4 &a_rVec, TFLOAT a_f1, TFLOAT a_f2, TINT a_iNormalise) __asm__("fn_7F0C11A0");
+
+    TUINT8 m_aUnk0[0x3f4];
+    TUINT32 m_uiUnk3F4;
 };
 
 struct TUnk7F140DF0Ref {
@@ -81,7 +111,7 @@ public:
     virtual TINT Unk7F141928() = 0;
     virtual void *Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual void *Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual void *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual TUnk3F4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
     virtual TFLOAT Unk7F1419A8() __asm__("Unk7F0C4A1C__11ACharEntity");
     virtual TFLOAT Unk7F141948() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual TFLOAT Unk7F14197C() __asm__("Unk7F0C4A34__11ACharEntity");
@@ -97,7 +127,8 @@ public:
     virtual void Unk7F141898() = 0;
     virtual void Unk7F1418E0() = 0;
     virtual void Unk7F0C2F78() __asm__("fn_7F0C2F78");
-    virtual void Unk7F0C3440() __asm__("fn_7F0C3440");
+    virtual void Unk7F0C3440(TFLOAT a_f1, TINT a_i1, TINT a_i2, TFLOAT a_f2, TFLOAT a_f3,
+                              TINT a_i3, TINT a_i4, TFLOAT a_f4, TFLOAT a_f5) __asm__("fn_7F0C3440");
     virtual void Unk7F0CE280() __asm__("fn_7F0CE280");
     virtual void Unk7F0C3174() __asm__("fn_7F0C3174");
     virtual void Unk7F0D9F10() __asm__("fn_7F0CDD24");
@@ -162,6 +193,9 @@ public:
 
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");
+    void Unk7F0CC808() __asm__("fn_7F0CC808");
+    TVector4 Unk7F0CEE68() __asm__("fn_7F0CEE68");
+    TBOOL Unk7F0CEF48() __asm__("fn_7F0CEF48");
 
     static TClass ms_oClass;
 };
@@ -171,8 +205,11 @@ class AWildBoar : public AEnemy {
 
 public:
     virtual ~AWildBoar();
+    virtual void Unk7F0D9E14(TFLOAT a_fDeltaTime);
     virtual void Unk7F141710();
+    virtual void Unk7F0CC7D0() __asm__("fn_7F14181C");
     virtual void Unk7F1419EC(TINT a_iUnk, TINT *a_pState);
+    virtual void Unk7F0D9F88(TINT a_iUnk);
     virtual TINT Unk7F141928();
     virtual TFLOAT Unk7F1419A8();
     virtual TFLOAT Unk7F141948();
@@ -186,15 +223,26 @@ public:
     virtual TFLOAT Unk7F1419E0();
     virtual TINT Unk7F141F84();
     virtual void Unk7F141DC4();
+    virtual void Unk7F0CF0CC() __asm__("fn_7F141DE8");
     virtual TINT Unk7F142238();
+    virtual void Unk7F0D9D4C(void *a_pUnk1, TBOOL a_bUnk2) __asm__("fn_7F141730");
     virtual TINT Unk7F1419B8();
     virtual void Unk7F141F8C();
     virtual TBOOL Unk7F141FB0();
     virtual TFLOAT Unk7F1419C0();
 
     AWildBoar() __asm__("fn_7F141674");
+    void Unk7F142104() __asm__("fn_7F142104");
 
-    TUINT8 m_aUnk04[0x74];
+    TUINT8 m_aUnk04[0x8];
+    TINT16 m_iUnk0C;
+    TUINT8 m_aUnk0E[0x32];
+    TVector4 m_vUnk40;
+    TUINT8 m_aUnk50[0x4];
+    TFLOAT m_fUnk54;
+    TUINT8 m_aUnk58[0x18];
+    TUINT32 *m_pUnk70;
+    TUINT8 m_aUnk74[0x4];
     TUnk7F140DF0Ref *m_pUnk78;
     TUINT8 m_aUnk7C[0x15C - 0x7C];
     TUnk7F142298 *m_pUnk15C;
@@ -324,4 +372,121 @@ void AWildBoar::Unk7F141F8C()
 TBOOL AWildBoar::Unk7F141FB0()
 {
     return AEnemy::Unk7F0C21CC();
+}
+
+TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F140DF0");
+TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    TVector4 oVec;
+    TRandom *pRandom = &lbl_801350B8->m_oRandom;
+    oVec = lbl_800CFFF0;
+
+    TFLOAT fMin = a_fUnk1 / a_iUnk2;
+    TFLOAT fMax = a_fUnk1 / a_iUnk1;
+    oVec.x = ((fMax - fMin) * pRandom->GetFloat() + fMin) * a_pcBox->x;
+
+    fMin = -a_fUnk2;
+    fMax = -a_fUnk2 / a_iUnk1;
+    oVec.y = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    pRandom->GetFloat();
+    oVec.z = a_pcBox->z;
+
+    a_rOut = oVec;
+    return a_rOut;
+}
+
+TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
+TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+{
+    TVector4 oVec = lbl_800CFFF0;
+    TRandom *pRandom = &lbl_801350B8->m_oRandom;
+    TFLOAT fMin, fMax;
+
+    if (pRandom->GetInt(2) == 0) {
+        fMin = -a_fUnk1 / a_iUnk1;
+        fMax = -a_fUnk1 / a_iUnk2;
+    } else {
+        fMin = a_fUnk1 / a_iUnk2;
+        fMax = a_fUnk1 / a_iUnk1;
+    }
+    oVec.x = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    fMin = -a_fUnk2;
+    fMax = -a_fUnk2 / a_iUnk1;
+    oVec.y = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    if (pRandom->GetInt(2) == 0) {
+        fMin = -a_fUnk1 / a_iUnk1;
+        fMax = -a_fUnk1 / a_iUnk2;
+    } else {
+        fMin = a_fUnk1 / a_iUnk2;
+        fMax = a_fUnk1 / a_iUnk1;
+    }
+    oVec.z = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    return oVec;
+}
+
+void AWildBoar::Unk7F0D9E14(TFLOAT a_fDeltaTime)
+{
+    AEnemy::Unk7F0D9E14(a_fDeltaTime);
+    if (!(m_fUnk1FC <= 0.0f))
+        m_fUnk1FC -= a_fDeltaTime;
+    if ((*m_pUnk70 & 0xE00) != 0x800 && m_iUnk0C != 0x12) {
+        if (!(m_fUnk1F8 >= m_pUnk78->m_pUnk14->m_fUnk2C))
+            m_fUnk1F8 += a_fDeltaTime;
+        else
+            Unk7F0CC808();
+        return;
+    }
+    m_fUnk1F8 = 0.0f;
+    if (m_iUnk0C == 3) {
+        Unk7F0C3440(0.0f, 6, 0x1d, m_pUnk78->m_pUnk14->m_fUnk48, m_pUnk78->m_pUnk14->m_fUnk4C,
+                    m_pUnk78->m_pUnk14->m_iUnk40, m_pUnk78->m_pUnk14->m_iUnk44, m_fUnk54 * 2.0f, 0.0f);
+        if (Unk7F0CEF48()) {
+            if (m_fUnk208 == -1.0f) {
+                m_fUnk208 = TVector4::Distance(m_vUnk40, Unk7F0CEE68());
+            } else {
+                TFLOAT fRatio = TVector4::Distance(m_vUnk40, Unk7F0CEE68()) / m_fUnk208;
+                fRatio = TMath::Max(0.0f, fRatio);
+                fRatio = TMath::Min(1.0f, fRatio);
+                Unk7F0CE474(fRatio);
+            }
+        }
+    }
+}
+
+void AWildBoar::Unk7F0D9F88(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 3:
+        if (m_iUnk200 < m_pUnk78->m_pUnk14->m_iUnk24)
+            m_fUnk1F0 = 0.0f;
+        AEnemy::Unk7F0D9F88(3);
+        break;
+    case 4:
+        if (m_iUnk204 == 0) {
+            Unk7F142104();
+            m_iUnk204 = 1;
+        }
+        {
+            TUnk3F4 *pObj = Unk7F0C4848();
+            TVector4 vDir = lbl_800D0040 * m_pUnk78->m_pUnk14->m_fUnk54;
+            pObj->Unk7F0C11A0(vDir, 0.0f, 0.0f, 1);
+        }
+        AEnemy::Unk7F0D9F88(4);
+        break;
+    case 0x12:
+        m_fUnk1FC = 2.5f;
+        {
+            TUnk3F4 *pObj = Unk7F0C4848();
+            TVector4 vDir = lbl_800D0040 * m_pUnk78->m_pUnk14->m_fUnk50;
+            pObj->Unk7F0C11A0(vDir, 0.0f, 0.0f, 1);
+        }
+        break;
+    default:
+        AEnemy::Unk7F0D9F88(a_iUnk);
+        break;
+    }
 }

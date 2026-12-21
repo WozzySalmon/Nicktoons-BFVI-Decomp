@@ -7,6 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TVector4.h"
 
 class ABaseEntity {
 public:
@@ -70,3 +72,97 @@ void *AInvisibleEntity::Unk7F0C9A40()
 {
     return m_pUnk90;
 }
+
+class TUnk7F069E78 {
+public:
+    struct TEntry {
+        const TCHAR *m_szName; // 0x0
+        TINT m_iNameLength;    // 0x4
+        TINT m_iType;          // 0x8
+        union {
+            TINT m_iValue;
+            TFLOAT m_fValue;
+            TBOOL m_bValue;
+            const TCHAR *m_szValue;
+            void *m_pValue;
+        } m_uValue; // 0xc
+    };
+
+    TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName);
+    TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName);
+    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);
+    TBOOL Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName);
+    TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName);
+
+private:
+    TUINT8 m_aUnk00[4]; // 0x0
+    TINT m_iCount;      // 0x4
+    TEntry *m_pEntries; // 0x8
+    TUINT8 m_aUnk0C[4]; // 0xc
+};
+
+TBOOL TUnk7F069E78::Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName)
+{
+    TINT iLength = TStringManager::String8Length(a_szName);
+    for (TINT i = 0; i < m_iCount; i++) {
+        if (m_pEntries[i].m_szName != TNULL && iLength == m_pEntries[i].m_iNameLength &&
+            TStringManager::String8CompareNoCase(m_pEntries[i].m_szName, a_szName, iLength) == 0) {
+            *a_pOut = m_pEntries[i].m_uValue.m_iValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName)
+{
+    TINT iLength = TStringManager::String8Length(a_szName);
+    for (TINT i = 0; i < m_iCount; i++) {
+        if (m_pEntries[i].m_szName != TNULL && iLength == m_pEntries[i].m_iNameLength &&
+            TStringManager::String8CompareNoCase(m_pEntries[i].m_szName, a_szName, iLength) == 0) {
+            *a_pOut = m_pEntries[i].m_uValue.m_fValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName)
+{
+    TINT iLength = TStringManager::String8Length(a_szName);
+    for (TINT i = 0; i < m_iCount; i++) {
+        if (m_pEntries[i].m_szName != TNULL && iLength == m_pEntries[i].m_iNameLength &&
+            TStringManager::String8CompareNoCase(m_pEntries[i].m_szName, a_szName, iLength) == 0) {
+            *a_pOut = m_pEntries[i].m_uValue.m_bValue != 0;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName)
+{
+    TINT iLength = TStringManager::String8Length(a_szName);
+    for (TINT i = 0; i < m_iCount; i++) {
+        if (m_pEntries[i].m_szName != TNULL && iLength == m_pEntries[i].m_iNameLength &&
+            TStringManager::String8CompareNoCase(m_pEntries[i].m_szName, a_szName, iLength) == 0) {
+            *a_pOut = *(TVector4 *)m_pEntries[i].m_uValue.m_pValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName)
+{
+    TINT iLength = TStringManager::String8Length(a_szName);
+    for (TINT i = 0; i < m_iCount; i++) {
+        if (m_pEntries[i].m_szName != TNULL && iLength == m_pEntries[i].m_iNameLength &&
+            TStringManager::String8CompareNoCase(m_pEntries[i].m_szName, a_szName, iLength) == 0) {
+            *a_ppOut = m_pEntries[i].m_uValue.m_szValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+

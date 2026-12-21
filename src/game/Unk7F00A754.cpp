@@ -11,6 +11,20 @@
 #include "game/ABINKMoviePlayer.h"
 #include "toshi/T2Map.h"
 #include "toshi/T2Vector.h"
+#include "toshi/TVector2.h"
+#include "toshi/TInputDeviceController.h"
+
+extern AMoviePlayer *lbl_801350A8 __asm__("lbl_801350A8");
+void BinkSetSoundOnOff(void *a_hBink, TINT a_iOnOff) __asm__("fn_7F1972D8");
+
+class TInputGCDeviceController : public TInputDeviceController {
+public:
+    TUINT8 m_aUnk58[0x14];
+    TFLOAT m_fStickX;    // 0x6c
+    TFLOAT m_fStickY;    // 0x70
+    TFLOAT m_fSubStickX; // 0x74
+    TFLOAT m_fSubStickY; // 0x78
+};
 
 class ARandom {
     TDECLARE_CLASS();
@@ -42,12 +56,25 @@ TINT AMoviePlayer::Unk1() { return 0; }
 TINT AMoviePlayer::Unk2() { return 0; }
 TINT AMoviePlayer::Unk3() { return 0; }
 void AMoviePlayer::SetHideMovie(TBOOL a_bHide) { m_bIsHidden = a_bHide; }
+void AMoviePlayer::ThrowEvent(TBOOL a_bEvent) { m_SomeEmitter.Throw(a_bEvent); }
 
 TBOOL TUnk80135098::Unk7F00A9E4() { return TFALSE; }
 
 TBOOL ABINKMoviePlayer::IsMoviePlaying() { return m_bIsPlaying; }
 TBOOL ABINKMoviePlayer::IsMoviePaused() { return m_bIsPaused; }
 TBOOL ABINKMoviePlayer::IsLooping() { return m_bLoop; }
+
+void ABINKMoviePlayer::SoundOff()
+{
+    if (m_hBink)
+        BinkSetSoundOnOff(m_hBink, 0);
+}
+
+void ABINKMoviePlayer::SoundOn()
+{
+    if (m_hBink)
+        BinkSetSoundOnOff(m_hBink, 1);
+}
 
 void TUnk80135098::Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2)
 {
@@ -58,6 +85,28 @@ void TUnk80135098::Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2)
 TUnk80135098Slot *TUnk80135098::Unk7F00A9FC(TINT a_iIndex)
 {
     return &m_aUnk4[a_iIndex];
+}
+
+void TUnk80135098::Unk7F00A854(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
+{
+    a_pOut->x = 0.0f;
+    a_pOut->y = 0.0f;
+    if (a_pSlot->m_pUnk0) {
+        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pSlot->m_pUnk0;
+        a_pOut->x = pController->m_fSubStickX;
+        a_pOut->y = pController->m_fSubStickY;
+    }
+}
+
+void TUnk80135098::Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
+{
+    a_pOut->x = 0.0f;
+    a_pOut->y = 0.0f;
+    if (a_pSlot->m_pUnk0) {
+        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pSlot->m_pUnk0;
+        a_pOut->x = pController->m_fStickX;
+        a_pOut->y = -pController->m_fStickY;
+    }
 }
 
 // The manager instance stored in lbl_8013509C; only this method's field is
@@ -131,9 +180,17 @@ typedef T2Map<TUnkMap2Key, TUnkMap2Value, TUnkMap2Comparator> TUnkMap2;
 typedef TUnkMap2::Tree TUnkMap2Tree;
 
 template <>
+TUnkMapTree::T2RedBlackTree(T2Allocator *a_pAllocator);
+template <>
+TUnkMap::T2Map(T2Allocator *a_pAllocator);
+template <>
 TUnkMapTree::~T2RedBlackTree();
 template <>
 TUnkMap::~T2Map();
+template <>
+TUnkMap2Tree::T2RedBlackTree(T2Allocator *a_pAllocator);
+template <>
+TUnkMap2::T2Map(T2Allocator *a_pAllocator);
 template <>
 TUnkMap2Tree::~T2RedBlackTree();
 template <>
@@ -146,12 +203,32 @@ TUnkMap::Iterator TUnkMap::End()
 }
 
 template <>
+TUnkMapTree::T2RedBlackTree(T2Allocator *a_pAllocator) : T2GenericRedBlackTree(a_pAllocator)
+{
+}
+
+template <>
+TUnkMap::T2Map(T2Allocator *a_pAllocator) : Tree(a_pAllocator)
+{
+}
+
+template <>
 TUnkMapTree::~T2RedBlackTree()
 {
 }
 
 template <>
 TUnkMap::~T2Map()
+{
+}
+
+template <>
+TUnkMap2Tree::T2RedBlackTree(T2Allocator *a_pAllocator) : T2GenericRedBlackTree(a_pAllocator)
+{
+}
+
+template <>
+TUnkMap2::T2Map(T2Allocator *a_pAllocator) : Tree(a_pAllocator)
 {
 }
 
@@ -174,6 +251,11 @@ void T2Vector<TINT, 128>::PushBack(const TINT &a_rItem)
 
 void *fn_80028568(TUINT a_uiSize) __asm__("fn_80028568");
 void *fn_800285D0(void *a_pMem) __asm__("fn_800285D0");
+
+void *BinkAlloc(TUINT a_uiSize)
+{
+    return TMalloc(a_uiSize, static_cast<ABINKMoviePlayer *>(lbl_801350A8)->m_pMemBlock, TNULL, -1);
+}
 
 void Unk7F010E58(void *a_pMem)
 {

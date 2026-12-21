@@ -31,7 +31,7 @@ public:
     TUINT8 m_aUnk00[0x4];
     TINT m_iUnk04;
     TINT m_iUnk08;
-    TUINT8 m_aUnk0C[0x4];
+    TVector4 *m_pVec0C;
     TFLOAT m_fUnk10;
     TFLOAT m_fUnk14;
     TFLOAT m_fUnk18;
@@ -257,6 +257,7 @@ public:
     void Unk7F0DEFA0();
     TFLOAT Unk7F0DF484();
     TBOOL Unk7F0DEF14() __asm__("fn_7F0DEF14");
+    void Unk7F0DF3A8();
 
     TUnk7F0DF6CC *m_pUnk15C;          // 0x15C
     TUnk7F0DFC54 *m_pUnk160;          // 0x160
@@ -395,4 +396,10 @@ TFLOAT ARockMonster::Unk7F0DF484()
         return 0.0f;
     }
     return m_pUnk78->m_pUnk14->m_fUnk78;
+}
+
+void ARockMonster::Unk7F0DF3A8()
+{
+    Unk7F0CED54(*m_pUnk78->m_pUnk14->m_pVec0C);
+    AEnemy::Unk7F0E7DCC();
 }

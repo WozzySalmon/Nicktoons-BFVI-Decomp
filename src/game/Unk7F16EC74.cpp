@@ -7,12 +7,18 @@
 #include <new>
 #include "toshi/TTask.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TRandom.h"
+#include "toshi/TScheduler.h"
+#include "toshi/THPTimer.h"
 
 // The C library functions used here (in main.dol's .text).
 extern "C" {
 unsigned int fn_80009404(const char *a_szString) __asm__("fn_80009404");
 char *strstr(const char *a_szString, const char *a_szFind) __asm__("fn_8000971C");
 int atoi(const char *a_szString) __asm__("fn_80008310");
+TWCHAR *fn_800097DC(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc) __asm__("fn_800097DC");
+TWCHAR *fn_800098D4(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength) __asm__("fn_800098D4");
+TINT fn_80008284(TWCHAR *a_wszString, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80008284");
 }
 
 // In src/game/Unk7F17910C.cpp: the integer to text conversion.
@@ -144,4 +150,117 @@ TCHAR TStringManager::CharToLower(TINT a_iChar)
 TINT TStringManager::String8ToInt(const TCHAR *a_szString)
 {
     return atoi(a_szString);
+}
+
+void TStringManager::String8ToLowerCase(TCHAR *a_szString)
+{
+    while (*a_szString != '\0') {
+        *a_szString = (TCHAR)CharToLower(*a_szString);
+        a_szString++;
+    }
+}
+
+static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
+{
+    return a_rA > a_rB ? a_rB : a_rA;
+}
+
+TWCHAR *TStringManager::String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iSize)
+{
+    TINT iLength = String16Length(a_wszSrc);
+    TINT iMax = a_iSize - 1;
+    TINT iCount = MinRef(iLength, iMax);
+    fn_800098D4(a_wszDst, a_wszSrc, iCount);
+    a_wszDst[iCount] = 0;
+    return a_wszDst;
+}
+
+TINT TStringManager::String16FormatV(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, va_list a_vArgs)
+{
+    if (*a_wszFormat == '%') {
+        TWCHAR wszFormat[0x401];
+        TWCHAR wszBuffer[0x401];
+        wszFormat[0] = ' ';
+        fn_800097DC(wszFormat + 1, a_wszFormat);
+        TINT iResult = fn_80008284(wszBuffer, wszFormat, a_vArgs);
+        fn_800097DC(a_wszString, wszBuffer + 1);
+        return iResult;
+    }
+    return fn_80008284(a_wszString, a_wszFormat, a_vArgs);
+}
+
+TCHAR *TStringManager::StringUnicodeToChar(TCHAR *a_szDst, const TWCHAR *a_wszSrc, TINT a_iLength)
+{
+    TINT iLength = String16Length(a_wszSrc);
+    if (a_iLength > iLength || a_iLength == -1)
+        a_iLength = iLength;
+
+    TINT i;
+    for (i = 0; i < a_iLength; i++)
+        a_szDst[i] = a_wszSrc[i];
+
+    a_szDst[i] = 0;
+    return a_szDst;
+}
+
+TRandom::TRandom()
+{
+    THPTimer oTimer;
+    SetSeed(oTimer.GetRaw32());
+}
+
+TINT TRandom::GetInt(TUINT32 a_iUpper)
+{
+    return RandRaw() % a_iUpper;
+}
+
+TScheduler::TScheduler()
+{
+    m_DeltaTime = 0.0f;
+    m_TotalTime = 0.0f;
+    m_MaxDeltaTime = 0.25f;
+    m_Unk1 = 0.0f;
+    m_uiNumFrames = 0;
+    m_Unk2 = TFALSE;
+    m_UseDebugDeltaTime = TFALSE;
+    m_DebugDeltaTime = 0.01f;
+    m_UseDebugDeltaTimeMult = TFALSE;
+    m_DebugDeltaTimeMult = 1.0f;
+}
+
+void TScheduler::DeleteTask(TTask *a_pTask)
+{
+    a_pTask->OnPreDestroy();
+    DeleteTaskRecurse(a_pTask->Child());
+    DeleteTaskAtomic(a_pTask);
+}
+
+void TScheduler::DeleteTaskRecurse(TTask *a_pTask)
+{
+    if (a_pTask != TNULL) {
+        TTask *pTask = a_pTask->Prev();
+        while (pTask != TNULL) {
+            TTask *pNext = pTask->Prev();
+            if (pNext == pTask)
+                pNext = TNULL;
+            DeleteTaskAtomic(pTask);
+            pTask = pNext;
+        }
+    }
+}
+
+void TTask::Activate(TBOOL a_bActivate)
+{
+    TUINT32 uiOldState = m_State;
+    m_State &= ~State_Active;
+    TUINT32 uiState = m_State;
+    if (a_bActivate == TTRUE)
+        uiState |= State_Active;
+    m_State = uiState;
+    if (uiOldState != uiState) {
+        if (a_bActivate == TTRUE)
+            OnActivate();
+        else
+            OnDeactivate();
+    }
 }

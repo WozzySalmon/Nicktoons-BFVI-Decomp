@@ -88,7 +88,7 @@ public:
     // instead of reusing a saved register (AProjectileFreezeRayCharged).
     static TFLOAT DotProduct3(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) { return a_rcVec1.Unk7F299154(a_rcVec2); }
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("fn_7F172728");
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     // Squared distance in the XZ plane (inlined by APopperBehaviour's slot 14).
     static TFLOAT DistanceSqXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)

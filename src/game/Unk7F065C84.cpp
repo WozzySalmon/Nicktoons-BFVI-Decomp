@@ -271,17 +271,30 @@ void **TUnk7F06F088::Unk7F06F370()
 }
 
 // GUI class whose vtable is lbl_80052350.
+class TUnk7F070B68Element {
+public:
+    TUINT8 m_aUnk[0xa8];
+};
+
 class TUnk7F070B68 {
 public:
     void Unk7F070EF8(TINT a_iValue);
+    TUnk7F070B68Element *Unk7F070F00(TINT a_iIndex);
+    TUnk7F070B68Element *GetElements() { return m_aUnk54; }
 
-    TUINT8 m_aUnk00[0x2f4];
+    TUINT8 m_aUnk00[0x54];
+    TUnk7F070B68Element m_aUnk54[4];
     TINT m_iUnk2F4;
 };
 
 void TUnk7F070B68::Unk7F070EF8(TINT a_iValue)
 {
     m_iUnk2F4 = a_iValue;
+}
+
+TUnk7F070B68Element *TUnk7F070B68::Unk7F070F00(TINT a_iIndex)
+{
+    return &GetElements()[a_iIndex];
 }
 
 // Base GUI class whose vtable is lbl_80052930.
@@ -299,4 +312,118 @@ void TUnk7F0726C4::Unk7F0728B8(TINT a_iValue)
 {
     m_iUnk98 = a_iValue;
     m_iUnk20C = a_iValue;
+}
+
+
+// Style/animation state object with a float progress value.
+class TUnk7F0677D4 {
+public:
+    TFLOAT Unk7F067C9C();
+
+    TUINT8 m_aUnk00[0x4];
+    TFLOAT m_fUnk04;
+    TUINT8 m_aUnk08[0x18];
+    TFLOAT m_fUnk20;
+    TFLOAT m_fUnk24;
+};
+
+TFLOAT TUnk7F0677D4::Unk7F067C9C()
+{
+    return m_fUnk04 + m_fUnk20 * m_fUnk24;
+}
+
+// GUI control base class whose vtable is lbl_80050FE0.
+class TUnk7F0683D0 {
+public:
+    TBOOL Unk7F068F70();
+
+    TUINT8 m_aUnk00[0x214];
+    TINT m_iUnk214;
+};
+
+TBOOL TUnk7F0683D0::Unk7F068F70()
+{
+    return m_iUnk214 == 2;
+}
+
+// Shared data used by the control's transition state at +0x60.
+class TUnk7F066CA4Data {
+public:
+    TFLOAT m_fUnk0;
+    TFLOAT m_fUnk4;
+    TFLOAT m_fUnk8;
+};
+
+// Control transition helper embedded at +0x54/+0x1b0/+0x9dc of other classes.
+class TUnk7F066CA4 {
+public:
+    TBOOL Unk7F066E08();
+
+    TUINT8 m_aUnk00[0x60];
+    TUnk7F066CA4Data *m_pUnk60;
+};
+
+TBOOL TUnk7F066CA4::Unk7F066E08()
+{
+    return m_pUnk60->m_fUnk0 > m_pUnk60->m_fUnk8;
+}
+
+// Entry of the static table at lbl_800513C0.
+struct TUnk7F069920Entry {
+    void *m_pUnk0;
+    TINT m_iUnk4;
+};
+
+extern TUnk7F069920Entry lbl_800513C0[] __asm__("lbl_800513C0");
+
+TUnk7F069920Entry *Unk7F069920(TINT a_iIndex)
+{
+    return &lbl_800513C0[a_iIndex];
+}
+
+// Element of the five-slot array at +0x1d4 of TUnk7F06CE24.
+class TUnk7F06CE24Element {
+public:
+    TUINT8 m_aUnk00[0x44];
+    TUINT32 m_uiUnk44;
+    TUINT8 m_aUnk48[0x374 - 0x48];
+};
+
+// Large GUI class whose vtable is lbl_80051928.
+class TUnk7F06CE24 {
+public:
+    void Unk7F06DC50(TUINT32 a_uiColor);
+
+    TUINT8 m_aUnk00[0x1d4];
+    TUnk7F06CE24Element m_aUnk1D4[5];
+};
+
+void TUnk7F06CE24::Unk7F06DC50(TUINT32 a_uiColor)
+{
+    for (TINT i = 4; i >= 0; i--)
+        m_aUnk1D4[i].m_uiUnk44 = a_uiColor;
+}
+
+template <>
+T2Vector<TUnk7F06E174 *, 10>::Iterator T2Vector<TUnk7F06E174 *, 10>::End()
+{
+    return Iterator(m_iNumElements, this);
+}
+
+template <>
+T2Vector<TUnk7F06E174 *, 10>::Iterator T2Vector<TUnk7F06E174 *, 10>::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <>
+T2Vector<TUnk7F0683D0 *, 10>::Iterator T2Vector<TUnk7F0683D0 *, 10>::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <>
+T2Vector<TUnk7F0683D0 *, 10>::Iterator T2Vector<TUnk7F0683D0 *, 10>::End()
+{
+    return Iterator(m_iNumElements, this);
 }

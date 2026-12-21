@@ -9,7 +9,7 @@ public:
 
 class TUnk7F0C23A4;
 
-void fn_7F0C8D90(TUnk7F0C23A4 *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("fn_7F0C8D90");
+void fn_7F0C8D90(TUnk7F0C23A4 *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
 
 class AInvisibleEntity : public TObject {
 public:

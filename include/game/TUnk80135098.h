@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TVector2;
+
 // The class instance stored in the singleton pointer lbl_80135098 (constructed
 // at 0x7F009D30 in game/Unk7F005200.cpp). Only a few of its methods are
 // defined so far; they keep their address names.
@@ -17,6 +19,8 @@ public:
     TBOOL Unk7F00A9E4();
     void Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2);
     TUnk80135098Slot *Unk7F00A9FC(TINT a_iIndex);
+    void Unk7F00A854(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot);
+    void Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot);
     TINT Unk7F00A960(TINT a_iUnk) __asm__("fn_7F00A960");
 
     TINT m_iUnk0;

@@ -63,7 +63,22 @@ public:
 
     void Unk7F0CEFDC(void *a_pUnk);
 
-    TUINT8 m_aUnk[0x198];
+    TBOOL Unk7F0CE2BC();
+    void Unk7F0CE4F0();
+    void Unk7F0CE580();
+    TBOOL Unk7F0CE5A4();
+    void Unk7F0CE5BC();
+    void Unk7F0CEB54();
+    void Unk7F0CF0AC(TINT a_iAmount);
+
+    void Unk7F0CC808() __asm__("fn_7F0CC808");
+    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+
+    TUINT8 m_aUnk00[0xc];
+    TINT16 m_iState;
+    TUINT8 m_aUnk0E[0x116];
+    TINT m_iUnk124;
+    TUINT8 m_aUnk128[0x70];
     TUINT32 m_uiUnk198;
     TUINT8 m_aUnk19C[0x10];
     void *m_pUnk1AC;
@@ -75,6 +90,44 @@ TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 void AEnemy::Unk7F0CEFDC(void *a_pUnk)
 {
     m_pUnk1AC = a_pUnk;
+}
+
+TBOOL AEnemy::Unk7F0CE2BC()
+{
+    Unk7F0CC808();
+    return TTRUE;
+}
+
+void AEnemy::Unk7F0CE4F0()
+{
+    SetState(0);
+}
+
+void AEnemy::Unk7F0CE580()
+{
+    SetState(0);
+}
+
+TBOOL AEnemy::Unk7F0CE5A4()
+{
+    if (m_iState == 0)
+        return TFALSE;
+    return TTRUE;
+}
+
+void AEnemy::Unk7F0CE5BC()
+{
+    SetState(1);
+}
+
+void AEnemy::Unk7F0CEB54()
+{
+    SetState(0x11);
+}
+
+void AEnemy::Unk7F0CF0AC(TINT a_iAmount)
+{
+    m_iUnk124 -= a_iAmount;
 }
 
 inline void AEnemy::Unk7F0CC7CC()

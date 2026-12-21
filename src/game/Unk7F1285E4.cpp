@@ -85,7 +85,7 @@ public:
 
 class TUnk7F069E78 {
 public:
-    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8EF8");
+    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
 };
 
 class TWatcherBaseData {

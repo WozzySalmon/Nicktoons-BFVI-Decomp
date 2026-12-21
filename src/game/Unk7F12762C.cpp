@@ -103,7 +103,7 @@ public:
     TUINT8 m_aUnk148[8];
 };
 
-void Unk7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8EF8");
+void Unk7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
 void Unk7F0C2360(APropSwitch *a_pThis) __asm__("fn_7F0C2360");
 
 TClass *APropSwitch::GetClass() const { return &ms_oClass; }

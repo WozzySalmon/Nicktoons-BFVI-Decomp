@@ -69,7 +69,7 @@ public:
     }
 
     void Isaac() __asm__("fn_7F16ED30");
-    void RandInit();
+    void RandInit() __asm__("fn_7F16EF78");
 
     TUINT32 m_uiSeed;             // 0x0
     TUINT32 m_uiRndCnt;           // 0x4

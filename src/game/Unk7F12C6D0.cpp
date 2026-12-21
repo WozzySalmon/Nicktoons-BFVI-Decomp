@@ -4,8 +4,8 @@
 
 class TUnk7F069E78 {
 public:
-    void Unk7F0C8EF8(TINT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8EF8");
-    void Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8D90");
+    void Unk7F0C8EF8(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
+    void Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
 };
 
 struct TUnk7F0CFlags {

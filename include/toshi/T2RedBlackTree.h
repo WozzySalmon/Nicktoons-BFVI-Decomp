@@ -26,7 +26,7 @@ class T2GenericRedBlackTree {
 public:
     // For wrappers whose allocator is supplied by a later placement new.
     T2GenericRedBlackTree() {}
-    T2GenericRedBlackTree(T2Allocator *a_pAllocator);
+    T2GenericRedBlackTree(T2Allocator *a_pAllocator) __asm__("fn_7F173AA4");
     ~T2GenericRedBlackTree();
 
     void LeftRotate(T2GenericRedBlackTreeNode *a_pNode);

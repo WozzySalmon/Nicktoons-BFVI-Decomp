@@ -34,6 +34,8 @@ public:
     virtual void OnActivate();                                                                // slot 17
     virtual void OnDeactivate();                                                              // slot 18
 
+    void ThrowEvent(TBOOL a_bEvent);
+
     TEmitter<AMoviePlayer, TBOOL> m_SomeEmitter; // 0x4
     TBOOL m_bCreated;                            // 0x10
     TBOOL m_bIsFullscreen;                       // 0x14

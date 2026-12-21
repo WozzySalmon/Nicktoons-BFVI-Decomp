@@ -79,7 +79,20 @@ public:
     TUnk7F18BD34 *m_pUnk64;
     TUnk7F0694B0 *m_pUnk68;
     TUnk7F18BD34 *m_pUnk6C;
-    TUINT8 m_aUnk70[0x40];
+    TUnk7F18BD34 *m_pUnk70;
+    TUnk7F18BD34 *m_pUnk74;
+    TUnk7F18BD34 *m_pUnk78;
+    TUnk7F18BD34 *m_pUnk7C;
+    TUnk7F18BD34 *m_pUnk80;
+    TUnk7F18BD34 *m_pUnk84;
+    TUnk7F18BD34 *m_pUnk88;
+    TUnk7F18BD34 *m_pUnk8C;
+    TUnk7F18BD34 *m_pUnk90;
+    TUnk7F18BD34 *m_pUnk94;
+    TWCHAR m_awUnk98[4];
+    TUnk7F18BD34 *m_pUnkA0;
+    TWCHAR m_awUnkA4[4];
+    TUnk7F18BD34 *m_pUnkAC;
     TUnk7F18BD34 *m_pUnkB0;
     TUnk7F18BD34 *m_pUnkB4;
     TUINT8 m_aUnkB8[0x0C];
@@ -140,6 +153,127 @@ extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 TDEFINE_CLASS_NORUNTIME(AEndLevelMenuState, AGameState, 0x10000, 1);
+
+void AEndLevelMenuState::Unk7F04BB34()
+{
+    {
+        TUnk7F18BD34 *p = m_pUnk64;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk64;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk60;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk60;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk78;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk78;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk7C;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk7C;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk80;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk80;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk74;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk74;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk70;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk70;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk8C;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk8C;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk90;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk90;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk94;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk94;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk88;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk88;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk84;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk84;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnkA0;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnkA0;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnkAC;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnkAC;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk6C;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk6C;
+    }
+
+    {
+        TUnk7F18BD34 *p = m_pUnk5C;
+        p->Unk7F18BD10();
+        p->m_uiUnk0C = 0;
+        delete m_pUnk5C;
+    }
+
+    {
+        TUnk7F0694B0 *p = m_pUnk68;
+        p->Unk7F069764();
+        delete m_pUnk68;
+    }
+}
 
 void AEndLevelMenuState::Unk7F04C470()
 {

@@ -64,7 +64,7 @@ public:
     const VIEWPORTPARAMS &GetViewportParams() const { return m_oParams; }
     const PROJECTIONPARAMS &GetProjectionParams() const { return m_ProjParams; }
     void SetProjectionParams(const PROJECTIONPARAMS &a_rParams) __asm__("fn_7F17E114");
-    void SetCameraMode(TINT a_eMode) __asm__("fn_7F17E17C");
+    void SetCameraMode(TINT a_eMode) __asm__("SetCameraMode__14TRenderContexti");
 
     TRenderInterface *m_pRenderer; // 0x0
     TUINT32 m_eFlags;              // 0x4

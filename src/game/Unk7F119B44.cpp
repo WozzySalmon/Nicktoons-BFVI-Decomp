@@ -6,6 +6,42 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+
+class ATurretBob;
+class ASamPeelerSuit;
+
+struct TUnk7F0BE9A4 {
+    TUINT8 m_aUnk00[0x48];
+    TINT m_iUnk48;
+    TFLOAT m_fUnk4C;
+    TUINT8 m_aUnk50[0x280 - 0x50];
+    TFLOAT m_fUnk280;
+    TBOOL Unk7F0BF3E0(TFLOAT a_fUnk) __asm__("fn_7F0BF3E0");
+};
+
+class TAnim {
+public:
+    TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
+};
+
+class TModelInstance {
+public:
+    TUINT8 m_aUnk00[0x0C];
+    TAnim *m_pAnim;
+};
+
+struct TUnk7F11A904Data {
+    TUINT8 m_aUnk00[0x110];
+    TFLOAT m_fUnk110;
+    TFLOAT m_fUnk114;
+    TFLOAT m_fUnk118;
+};
+
+class TUnk8013531C {
+public:
+    void Unk7F091164(void *a_pObj, TINT a_iArg) __asm__("fn_7F091164");
+};
 
 class ASam : public TObject {
 public:
@@ -15,6 +51,15 @@ public:
     void Unk7F0C23A4(void *a_pArg) __asm__("fn_7F0C23A4");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
+
+    void Unk7F0FF768(void *a_pArg, TBOOL a_bFlag) __asm__("fn_7F0FF768");
+    void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
+    void Unk7F101590() __asm__("fn_7F101590");
+    void Unk7F0FF464() __asm__("fn_7F0FF464");
+    void Unk7F0FF594() __asm__("fn_7F0FF594");
+    TBOOL Unk7F106240() __asm__("fn_7F106240");
+    TINT Unk7F10A0DC(TFLOAT, TFLOAT, TFLOAT, TFLOAT) __asm__("fn_7F10A0DC");
+    void Unk7F117BFC(TINT a_iUnk) __asm__("fn_7F117BFC");
 
     static TClass ms_oClass;
 };
@@ -29,7 +74,12 @@ struct TUnk7F119B44Inner {
     TFLOAT m_fUnk18;
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
-    TUINT8 m_aUnk24[0x78 - 0x24];
+    TUINT8 m_aUnk24[0x54 - 0x24];
+    TFLOAT m_fUnk54;
+    TFLOAT m_fUnk58;
+    TFLOAT m_fUnk5C;
+    TFLOAT m_fUnk60;
+    TUINT8 m_aUnk64[0x78 - 0x64];
     TFLOAT m_fUnk78;
 };
 
@@ -38,15 +88,32 @@ struct TUnk7F119B44Mid {
     TUnk7F119B44Inner *m_pUnk14;
 };
 
+struct TUnk7F119B44Frame {
+    TVector4 m_oVec00;
+    TVector4 m_oVec10;
+    TFLOAT m_fUnk20;
+    TFLOAT m_fUnk24;
+    TUINT8 m_aUnk28[0x18];
+    TFLOAT Unk7F172698(const TVector4 &a_rcVec) __asm__("fn_7F172698");
+};
+
 class TUnk7F119B44 {
 public:
+    TUnk7F119B44(ATurretBob *a_pOwner, TFLOAT a_fUnk04, TFLOAT a_fUnk08, TINT a_iUnk0C, TINT a_iUnk10);
     ~TUnk7F119B44();
     void Unk7F11A31C();
+    void Unk7F119C9C(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    void Unk7F119D10(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("fn_7F119D10");
 
-    TUINT8 m_aUnk00[0x18];
+    void *m_pOwner;
+    TFLOAT m_fUnk04;
+    TFLOAT m_fUnk08;
+    TINT m_iUnk0C;
+    TINT m_iUnk10;
+    TINT m_iUnk14;
     TINT m_iUnk18;
     TINT m_iUnk1C;
-    void *m_pUnk20;
+    TUnk7F119B44Frame *m_pFrames;
 };
 
 class ASamPeelerSuit : public ASam {
@@ -63,11 +130,11 @@ public:
     virtual void Vfn_8() __asm__("fn_7F0FF3DC");
     virtual void Unk7F11A834(void *a_pArg);
     virtual void Vfn_10() __asm__("fn_7F0C27FC");
-    virtual void Vfn_11() __asm__("fn_7F10A088");
+    virtual TINT Vfn_11(TINT a_iUnk) __asm__("fn_7F10A088");
     virtual void Vfn_12() __asm__("fn_7F1080C8");
     virtual void Vfn_13() __asm__("fn_7F0C2870");
     virtual void Vfn_14() __asm__("fn_7F0C289C");
-    virtual void Vfn_15() __asm__("fn_7F0CC3F0");
+    virtual TModelInstance *Vfn_15() __asm__("fn_7F0CC3F0");
     virtual void Vfn_16() __asm__("fn_7F0CC3F8");
     virtual void Vfn_17() __asm__("Unk7F0C4A00__11ACharEntity");
     virtual void Vfn_18() __asm__("fn_7F0CC400");
@@ -92,7 +159,7 @@ public:
     virtual TINT Unk7F11B480() const;
     virtual void Vfn_38() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual void Vfn_39() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual void Vfn_40() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual TUnk7F0BE9A4 *Vfn_40() __asm__("Unk7F0C4848__11ACharEntity");
     virtual void Vfn_41() __asm__("Unk7F1171A8__4ASam");
     virtual void Vfn_42() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual void Vfn_43() __asm__("Unk7F0C4A34__11ACharEntity");
@@ -133,7 +200,7 @@ public:
     virtual void Vfn_78() __asm__("Unk7F0C4AD4__11ACharEntity");
     virtual void Vfn_79() __asm__("Unk7F0C4AD8__11ACharEntity");
     virtual void Vfn_80() __asm__("Unk7F11815C__4ASam");
-    virtual void Vfn_81() __asm__("fn_7F11AA68");
+    virtual void Vfn_81(void *a_pArg, TBOOL a_bFlag) __asm__("fn_7F11AA68");
     virtual void Vfn_82() __asm__("Unk7F10C130__13APlayerEntity");
     virtual void Vfn_83() __asm__("fn_7F109268");
     virtual void Vfn_84() __asm__("fn_7F10B7E0");
@@ -156,9 +223,9 @@ public:
     virtual const TINT *Unk7F11B3CC() const;
     virtual void Vfn_102() __asm__("Unk7F10C148__13APlayerEntity");
     virtual TINT Unk7F11B568() const;
-    virtual void Vfn_104() __asm__("fn_7F11B2E0");
+    virtual TINT Vfn_104() __asm__("fn_7F11B2E0");
     virtual TFLOAT Unk7F11B38C() const;
-    virtual void Vfn_106() __asm__("fn_7F11B1F0");
+    virtual TINT Vfn_106() __asm__("fn_7F11B1F0");
     virtual TINT Unk7F11B23C(TINT a_iValue) const;
     virtual TINT Unk7F11B570() const;
     virtual TINT Unk7F11B578() const;
@@ -194,7 +261,7 @@ public:
     virtual void Vfn_139() __asm__("fn_7F105C64");
     virtual void Vfn_140() __asm__("fn_7F105B84");
     virtual TINT Unk7F11B420(TINT a_iValue) const;
-    virtual void Vfn_142() __asm__("fn_7F11B3D8");
+    virtual TBOOL Vfn_142() __asm__("fn_7F11B3D8");
     virtual void Vfn_143() __asm__("fn_7F1064C0");
     virtual void Vfn_144() __asm__("fn_7F106590");
     virtual TINT Unk7F11B1B8(TINT a_iValue) const;
@@ -216,13 +283,36 @@ public:
     TINT16 m_iUnk0C;
     TUINT8 m_aUnk0E[0x74 - 0x0a];
     TUnk7F119B44Mid *m_pUnk78;
-    TUINT8 m_aUnk7C[0x148];
+    TUINT8 m_aUnk7C[0x120 - 0x7c];
+    TINT m_iUnk120;
+    TUINT8 m_aUnk124[0x1B0 - 0x124];
+    TUnk7F11A904Data *m_pUnk1B0;
+    TUINT8 m_aUnk1B4[0x1C4 - 0x1B4];
     TINT8 m_iUnk1C4;
-    TUINT8 m_aUnk1C5[0x510 - 0x1c5];
+    TUINT8 m_aUnk1C5[0x200 - 0x1C5];
+    TINT m_iUnk200;
+    TUINT8 m_aUnk204[0x4E0 - 0x204];
+    TINT m_iUnk4E0;
+    TINT m_iUnk4E4;
+    TUINT8 m_aUnk4E8[0x4EC - 0x4E8];
+    TINT m_iUnk4EC;
+    TUINT8 m_aUnk4F0[0x500 - 0x4F0];
+    ASamPeelerSuit *m_pUnk500;
+    TUINT8 m_aUnk504[0x510 - 0x504];
 };
 
 extern const TINT lbl_80065720[];
 extern const TINT lbl_80065744[];
+extern const TFLOAT lbl_80065698;
+extern const TFLOAT lbl_8006569C;
+extern const TFLOAT lbl_800656A0;
+extern const TFLOAT lbl_800656A8;
+extern const TFLOAT lbl_800656B0;
+extern const TFLOAT lbl_80065714;
+extern const TFLOAT lbl_80136BA8;
+extern const TFLOAT lbl_80136BB0;
+extern const TCHAR lbl_80065708[];
+extern TUnk8013531C *lbl_8013531C;
 
 TDEFINE_CLASS_EXTERN(ASamPeelerSuit, ASam, 0x10000, 16);
 
@@ -279,7 +369,11 @@ const TINT *ASamPeelerSuit::Unk7F11B3CC() const { return lbl_80065720; }
 const TINT *ASamPeelerSuit::Unk7F11B474() const { return lbl_80065744; }
 
 
-TUnk7F119B44::~TUnk7F119B44() { TFree(m_pUnk20); }
+TUnk7F119B44::~TUnk7F119B44() { TFree(m_pFrames); }
+
+TObject *ASamPeelerSuit::CreateTObject() {
+    return new ASamPeelerSuit();
+}
 
 TObject *ASamPeelerSuit::CreateTObjectInPlace(void *a_pPtr) {
     return (TObject *)new (a_pPtr) ASamPeelerSuit();
@@ -319,3 +413,44 @@ TINT ASamPeelerSuit::Unk7F11B23C(TINT a_iValue) const {
 void ASamPeelerSuit::Unk7F11B430() { SetState(0x52); }
 
 TBOOL ASamPeelerSuit::Unk7F11B454() { return Unk7F0C471C(); }
+
+
+void ASamPeelerSuit::Vfn_5() {
+    Unk7F0FF594();
+    m_iUnk4E0 = Vfn_15()->m_pAnim->GetNode(lbl_80065708);
+}
+
+void ASamPeelerSuit::Vfn_6() {
+    Vfn_11(0);
+    Unk7F0C2134(0);
+    Unk7F0FF464();
+}
+
+void ASamPeelerSuit::Vfn_81(void *a_pArg, TBOOL a_bFlag) {
+    if (a_pArg == 0 && a_bFlag != 0) {
+        lbl_8013531C->Unk7F091164(m_pUnk500, 3);
+        lbl_8013531C->Unk7F091164(m_pUnk500, 4);
+        lbl_8013531C->Unk7F091164(this, 3);
+        lbl_8013531C->Unk7F091164(this, 4);
+        m_pUnk500->Unk7F117BFC(0);
+        m_pUnk500->Vfn_81(0, 0);
+    }
+    Unk7F0FF768(a_pArg, a_bFlag);
+}
+
+TINT ASamPeelerSuit::Vfn_106() {
+    TUnk7F119B44Inner *pInner = m_pUnk78->m_pUnk14;
+    if (Unk7F10A0DC(pInner->m_fUnk54, pInner->m_fUnk58, pInner->m_fUnk60,
+                    pInner->m_fUnk5C + pInner->m_fUnk5C) == 1) {
+        return 0x1D;
+    }
+    return 0x17;
+}
+
+TBOOL ASamPeelerSuit::Vfn_142() {
+    TBOOL bResult = 0;
+    if (m_iUnk4E4 != 0 && Unk7F106240()) {
+        bResult = 1;
+    }
+    return bResult;
+}

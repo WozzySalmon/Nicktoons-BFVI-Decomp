@@ -59,11 +59,11 @@ public:
 };
 
 TBOOL fn_7F0C8E44(TUnk7F069E78 *a_pProperties, TFLOAT *a_pOut, const TCHAR *a_szName)
-    __asm__("fn_7F0C8E44");
+    __asm__("Unk7F0C8E44__12TUnk7F069E78PfPCc");
 TBOOL fn_7F0C8D90(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName)
-    __asm__("fn_7F0C8D90");
+    __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
 TBOOL fn_7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName)
-    __asm__("fn_7F0C8EF8");
+    __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
 TBOOL fn_7F0C91C0(TUnk7F069E78 *a_pProperties, void **a_ppOut, const TCHAR *a_szName)
     __asm__("fn_7F0C91C0");
 TINT fn_7F0158A8(void *a_pName) __asm__("fn_7F0158A8");

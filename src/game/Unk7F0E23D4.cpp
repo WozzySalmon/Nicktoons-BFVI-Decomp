@@ -40,7 +40,7 @@ public:
 
 class TUnk7F0E35B8 {
 public:
-    TUnk7F0E35B8(AFuriousFlora *a_pOwner) __asm__("fn_7F0E35B8");
+    TUnk7F0E35B8(AFuriousFlora *a_pOwner) __asm__("__12TUnk7F0E35B8");
     TUINT8 m_aUnk[0x4c];
 };
 

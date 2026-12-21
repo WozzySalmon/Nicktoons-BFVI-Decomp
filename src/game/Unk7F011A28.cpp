@@ -138,3 +138,40 @@ TINT TUnk7F012E98::Unk5()
 {
     return m_iUnk0C;
 }
+
+// Audio manager singleton (lbl_801350BC).
+class TUnk801350BC {
+public:
+    void Unk7F011EB8() __asm__("fn_7F011EB8");
+    void Unk7F01252C(TINT a_iUnk);
+    void Unk7F012614(TINT a_iUnk) __asm__("fn_7F012614");
+    void Unk7F0128FC();
+
+    TINT m_iUnk00;   // 0x0
+    TINT m_iUnk04;   // 0x4
+    TINT m_iUnk08;   // 0x8
+    TINT m_iUnk0C;   // 0xc
+    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fUnk14; // 0x14
+    TINT m_iUnk18;   // 0x18
+    TUINT8 m_aUnk1C[0x38];
+};
+
+TINT fn_7F015AA4(TINT a_iUnk) __asm__("fn_7F015AA4");
+void fn_7F1ADDA8() __asm__("fn_7F1ADDA8");
+
+void TUnk801350BC::Unk7F01252C(TINT a_iUnk)
+{
+    m_iUnk08 = a_iUnk;
+    m_iUnk04 = fn_7F015AA4(a_iUnk);
+    if (m_iUnk04 != -1)
+        m_iUnk18 = 1;
+    else
+        m_iUnk18 = 0;
+}
+void TUnk801350BC::Unk7F0128FC()
+{
+    Unk7F011EB8();
+    Unk7F012614(1);
+    fn_7F1ADDA8();
+}

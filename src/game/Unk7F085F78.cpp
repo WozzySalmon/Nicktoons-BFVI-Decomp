@@ -12,6 +12,8 @@
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
 extern TMatrix44 lbl_800CFD90;
+extern TVector4 lbl_800CFFF0;
+extern const TFLOAT lbl_80136CAC;
 
 class TUnk7F082750;
 
@@ -75,10 +77,16 @@ public:
 
 class TUnk7F086BAC : public TUnk7F07A97C {
 public:
+    TUnk7F086BAC(void *a_pUnk) : m_pUnk4(a_pUnk) {}
     virtual TBOOL Unk6(void *a_pUnk);
 
     void *m_pUnk4;
 };
+
+TINT fn_7F07C420(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
+                 const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
+                 TINT a_i1, TUnk7F07A97C *a_pObj, TINT a_i2, TINT a_i3, TUINT32 a_i4)
+    __asm__("fn_7F07C420");
 
 class AOBBTests : public TObject {
     TDECLARE_CLASS();
@@ -86,6 +94,8 @@ class AOBBTests : public TObject {
 public:
     AOBBTests();
     virtual ~AOBBTests();
+
+    void Unk7F086204();
 
     TUnk7F082750 *m_pUnk;
 };
@@ -111,6 +121,68 @@ AOBBTests::~AOBBTests()
 {
     RemoveNode(m_pUnk);
     delete m_pUnk;
+}
+
+void AOBBTests::Unk7F086204()
+{
+    TUnk7F086BAC unk(m_pUnk);
+    m_pUnk->m_oVec10 = lbl_800CFFF0;
+    TVector4 v4 = lbl_800CFFF0;
+    TFLOAT fOut;
+    TFLOAT fUnk1;
+    fOut = 0.0f;
+    fUnk1 = 0.0f;
+    TMatrix44 mat = lbl_800CFD90;
+    m_pUnk->SetMatrixAndFlags(mat);
+
+    fUnk1 = 2.0f;
+    fn_7F07C420(lbl_80135258, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
+                TVector4(0.5f, 0.5f, 0.5f, 1.0f),
+                TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                0x27);
+
+    for (TINT i = 0; i < 8; i++) {
+        mat.RotateY(lbl_80136CAC * 0.25f);
+        m_pUnk->SetMatrixAndFlags(mat);
+        fUnk1 = 2.0f;
+        fn_7F07C420(lbl_80135258, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
+                    TVector4(0.5f, 0.5f, 0.5f, 1.0f),
+                    TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    0x27);
+    }
+
+    mat = lbl_800CFD90;
+    for (TINT i = 0; i < 8; i++) {
+        mat.RotateX(lbl_80136CAC * 0.25f);
+        m_pUnk->SetMatrixAndFlags(mat);
+        fUnk1 = 2.0f;
+        fn_7F07C420(lbl_80135258, TVector4(0.0f, 3.0f, 0.0f, 1.0f),
+                    TVector4(0.5f, 0.5f, 0.5f, 1.0f),
+                    TVector4(0.0f, -1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    0x27);
+    }
+
+    mat = lbl_800CFD90;
+    for (TINT i = 0; i < 8; i++) {
+        mat.RotateZ(lbl_80136CAC * 0.25f);
+        m_pUnk->SetMatrixAndFlags(mat);
+        fUnk1 = 2.0f;
+        fn_7F07C420(lbl_80135258, TVector4(0.0f, -3.0f, 0.0f, 1.0f),
+                    TVector4(0.5f, 0.5f, 0.5f, 1.0f),
+                    TVector4(0.0f, 1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    0x27);
+    }
+
+    mat = lbl_800CFD90;
+    for (TINT i = 0; i < 8; i++) {
+        mat.RotateZ(lbl_80136CAC * 0.25f);
+        m_pUnk->SetMatrixAndFlags(mat);
+        fUnk1 = 2.0f;
+        fn_7F07C420(lbl_80135258, TVector4(0.0f, 0.0f, 0.0f, 1.0f),
+                    TVector4(0.5f, 0.5f, 0.5f, 1.0f),
+                    TVector4(0.0f, 1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    0x27);
+    }
 }
 TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateTObject, AOBBTests::CreateTObjectInPlace,
                        AOBBTests::InitialiseClass, AOBBTests::DeinitialiseClass, 0x0,
