@@ -30,7 +30,9 @@ struct TUnk80135580 {
     TINT m_iUnk04;
     TUINT8 m_aUnk08[0x30];
     TFLOAT m_fUnk38;
-    TUINT8 m_aUnk3C[0x0C];
+    TFLOAT m_fUnk3C;
+    TFLOAT m_fUnk40;
+    TFLOAT m_fUnk44;
     TFLOAT m_fUnk48;
     TFLOAT m_fUnk4C;
 };
@@ -70,6 +72,8 @@ extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
 class TUnk8013531C {
 public:
     void Unk7F090FCC(void *a_pUnk, TINT a_iArg) __asm__("fn_7F090FCC");
+    void Unk7F091164(void *a_pObj, TINT a_iArg) __asm__("fn_7F091164");
+    void Unk7F0912A0(void *a_pObj) __asm__("fn_7F0912A0");
 };
 
 extern TUnk8013531C *lbl_8013531C __asm__("lbl_8013531C");
@@ -103,6 +107,8 @@ public:
 
     void Unk7F0FE978() __asm__("fn_7F0FE978");
     void Unk7F0FE318() __asm__("fn_7F0FE318");
+    void Unk7F0FE384(TINT a_iDelta) __asm__("fn_7F0FE384");
+    void Unk7F0FE770(TFLOAT a_fDelta) __asm__("fn_7F0FE770");
     void Unk7F0FE990(TINT a_iDelta) __asm__("fn_7F0FE990");
     TFLOAT Unk7F0FED50() __asm__("fn_7F0FED50");
     TFLOAT Unk7F0FEB64() __asm__("fn_7F0FEB64");
@@ -155,6 +161,38 @@ void TUnk7F10E30CEntry::Unk7F0FE978()
 
 TUnk7F10E30CEntry::~TUnk7F10E30CEntry()
 {
+}
+
+void TUnk7F10E30CEntry::Unk7F0FE384(TINT a_iDelta)
+{
+    if (m_fUnk118 > 0.0f)
+        return;
+    m_iUnk18 = TMath::Max(m_iUnk18 - a_iDelta, 0);
+    TFLOAT fUnk1C = m_fUnk1C + (TFLOAT)a_iDelta * lbl_80135580->m_fUnk44;
+    m_fUnk1C = TMath::Min(fUnk1C, Unk7F0FED50());
+    if (m_iUnk18 <= 0)
+        lbl_8013531C->Unk7F0912A0(m_pUnk10);
+}
+
+void TUnk7F10E30CEntry::Unk7F0FE770(TFLOAT a_fDelta)
+{
+    if (!(m_fUnk104 <= 0.0f)) {
+        m_fUnk104 -= a_fDelta;
+        if (!(m_fUnk104 > 0.0f))
+            lbl_8013531C->Unk7F091164(m_pUnk10, 2);
+    }
+    if (!(m_fUnk110 <= 0.0f)) {
+        m_fUnk110 -= a_fDelta;
+        if (!(m_fUnk110 > 0.0f))
+            lbl_8013531C->Unk7F091164(m_pUnk10, 3);
+    }
+    if (!(m_fUnk118 <= 0.0f)) {
+        m_fUnk118 -= a_fDelta;
+        if (!(m_fUnk118 > 0.0f))
+            lbl_8013531C->Unk7F091164(m_pUnk10, 4);
+    }
+    if (!(m_fUnk11C <= 0.0f))
+        m_fUnk11C -= a_fDelta;
 }
 
 void TUnk7F10E30CEntry::Unk7F0FE318()

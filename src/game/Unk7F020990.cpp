@@ -122,7 +122,7 @@ public:
     TUnk7F01F6B4(TINT a_iIndex, const TCHAR *a_szPath, TINT a_iStream) __asm__("fn_7F01F6B4");
     virtual TINT LoadSounds(const TCHAR *a_szPath) __asm__("fn_7F020010");
     virtual TINT UnloadSounds() __asm__("fn_7F020054");
-    virtual void *GetEntry(TINT a_iIndex) __asm__("fn_7F01FD20");
+    virtual void *GetEntry(TINT a_iIndex) __asm__("Unk7F01FD20__12TUnk7F01F6B4i");
     virtual void Unk7F020934() __asm__("Unk7F020934__12TUnk7F01F6B4");
     virtual void Unk7F020064() __asm__("Unk7F020064__12TUnk7F01F6B4");
     virtual ~TUnk7F01F6B4();

@@ -37,8 +37,8 @@ public:
     TINT GetItemCountTotal();
     TINT *GetBuckets();
 
-    static TUINT32 DefaultItemHashFunc(void *a_pMem, TINT a_iSize, TINT a_iMaxValue);
-    static TBOOL DefaultItemCompareFunc(void *a_pMem1, void *a_pMem2, TINT a_iSize);
+    static TUINT32 DefaultItemHashFunc(void *a_pMem, TINT a_iSize, TINT a_iMaxValue) __asm__("fn_7F168FC4");
+    static TBOOL DefaultItemCompareFunc(void *a_pMem1, void *a_pMem2, TINT a_iSize) __asm__("fn_7F169010");
 
 private:
     TINT m_iBucketSize;         // 0x00

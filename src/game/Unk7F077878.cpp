@@ -29,6 +29,8 @@ public:
     const char *Unk7F079A78();
     const char *Unk7F079A88();
     TFLOAT Unk7F077C0C() __asm__("fn_7F077C0C");
+    TINT Unk7F0781AC(TINT a_iArg);
+    TINT Unk7F0781C0(TINT a_iArg);
     TUINT32 m_uiUnk00;
     TUINT8 m_aUnk04[0x58];
     TUnk7F077C0CData *m_pUnk5C;
@@ -44,6 +46,8 @@ const char *TUnk7F077878::Unk7F0782C0() { return lbl_8013524C->m_pUnk5C->m_pUnk1
 const char *TUnk7F077878::Unk7F079A78() { return lbl_8013524C->m_pUnk5C->m_pUnkF8; }
 const char *TUnk7F077878::Unk7F079A88() { return lbl_8013524C->m_pUnk5C->m_pUnkFC; }
 TFLOAT TUnk7F077878::Unk7F077C0C() { return m_pUnk5C->m_fUnk13C; }
+TINT TUnk7F077878::Unk7F0781AC(TINT a_iArg) { return a_iArg == 0 ? 0 : 2; }
+TINT TUnk7F077878::Unk7F0781C0(TINT a_iArg) { return a_iArg == 0 ? 0 : 2; }
 
 void Unk7F07B40C() {}
 void Unk7F07B410() {}
@@ -90,6 +94,12 @@ T2DList<TUnk7F07A048>::Iterator T2DList<TUnk7F07A048>::Begin() const
 }
 
 template <>
+TBOOL T2DList<TUnk7F07A048>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
 TBOOL TStack<TUnk7F082750 *, 32>::IsEmpty() const
 {
     return m_iTop < 0;
@@ -105,6 +115,18 @@ template <>
 TUnk7F082750 *&TStack<TUnk7F082750 *, 32>::AtUnsafe(TINT a_iIndex)
 {
     return m_aItems[a_iIndex];
+}
+
+template <>
+TUnk7F082750 *&TStack<TUnk7F082750 *, 32>::Top()
+{
+    return m_aItems[m_iTop];
+}
+
+template <>
+TBOOL TStack<TUnk7F082750 *, 32>::IsFull() const
+{
+    return m_iTop > 30;
 }
 
 struct TUnk7F07F25CRecord {
@@ -154,9 +176,33 @@ T2Vector<TUnk7F081930Item, 256>::Iterator::Iterator(T2Vector *a_pVector, TINT a_
 }
 
 template <>
+T2Vector<TUnk7F081930Item, 256>::Iterator T2Vector<TUnk7F081930Item, 256>::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <>
+T2Vector<TUnk7F081930Item, 256>::Iterator T2Vector<TUnk7F081930Item, 256>::End()
+{
+    return Iterator(m_iNumElements, this);
+}
+
+template <>
+TUnk7F081930Item &T2Vector<TUnk7F081930Item, 256>::Back()
+{
+    return m_aItems[m_iNumElements - 1];
+}
+
+template <>
 TINT T2Vector<TUnk7F080D24Record, 100>::Size() const
 {
     return m_iNumElements;
+}
+
+template <>
+T2Vector<TUnk7F080D24Record, 100>::Iterator::Iterator(T2Vector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
+{
 }
 
 struct TUnk7F07DDACItem {
@@ -185,3 +231,18 @@ public:
 };
 
 void TUnk7F07E208::Reset() { m_iUnk14 = 0; }
+
+class TUnk7F082750 {
+public:
+    void Unk7F085BA8(TFLOAT a_fValue);
+    TUINT8 m_aUnk00[0x80];
+    TINT m_iFlags80;
+    TUINT8 m_aUnk84[0x10];
+    TFLOAT m_fUnk94;
+};
+
+void TUnk7F082750::Unk7F085BA8(TFLOAT a_fValue)
+{
+    m_fUnk94 = a_fValue;
+    m_iFlags80 &= ~2;
+}

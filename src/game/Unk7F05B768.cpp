@@ -79,6 +79,7 @@ class TUnk7F05CFEC {
 public:
     void fn_7F05D2B0(TINT a_iArg) __asm__("fn_7F05D2B0");
     void fn_7F05D1E8(TINT *a_p1, TINT *a_p2, TINT *a_p3, TFLOAT a_fValue) __asm__("fn_7F05D1E8");
+    void fn_7F05D0C4(TFLOAT a_fValue) __asm__("fn_7F05D0C4");
 
     TUINT8 m_aUnk00[0x54];
     TUnk7F05CF7C m_aUnk54[2];
@@ -187,8 +188,15 @@ class TUnk7F05C2E8 : public TUnk7F18BD34 {
 public:
     void fn_7F05C744(TINT a_iIndex, TINT a_iFlag) __asm__("fn_7F05C744");
     void fn_7F05CB0C(TINT a_iFlag) __asm__("fn_7F05CB0C");
+    void fn_7F05C498(TFLOAT a_fDelta) __asm__("fn_7F05C498");
+    void fn_7F05C878(TFLOAT a_fDelta) __asm__("fn_7F05C878");
     TINT m_iUnk54;
     TINT m_iUnk58;
+    TUINT8 m_aUnk5C[0x1a9c - 0x5c];
+    TUINT8 m_aUnk1A9C[0x1abc - 0x1a9c];
+    TUINT8 m_aUnk1ABC[0x1e60 - 0x1abc];
+    TUINT8 m_aUnk1E60[0x274c - 0x1e60];
+    TINT m_iUnk274C;
 };
 
 class TUnk7F021D00 {
@@ -205,6 +213,13 @@ class TUnk7F06Res {
 public:
     TUINT8 m_aUnk00[0x720];
     TFLOAT m_fUnk720;
+    TUINT8 m_aUnk724[0x54];
+    TFLOAT m_fUnk778;
+    TFLOAT m_fUnk77C;
+    TFLOAT m_fUnk780;
+    TFLOAT m_aUnk784[0x60 / 4];
+    TFLOAT m_aUnk7E4[0x2c * 3];
+    TFLOAT m_aUnk994[0x20 / 4];
 };
 
 class TUnk7F06ResGlobal {
@@ -218,6 +233,58 @@ extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 
 extern const TWCHAR lbl_8004EC04[] __asm__("lbl_8004EC04");
+
+class TUnk7F05B768 : public TUnk7F18BD34 {
+public:
+    void fn_7F05BAF0(TFLOAT a_fDelta) __asm__("fn_7F05BAF0");
+    TINT fn_7F05C6D0(TINT a_iIndex) __asm__("fn_7F05C6D0");
+    void fn_7F05CAA4() __asm__("fn_7F05CAA4");
+    void fn_7F05E7BC() __asm__("fn_7F05E7BC");
+
+    TUnk7F05CFEC m_aUnk54[2];
+};
+
+extern void fn_7F015A34(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015A34");
+
+class TUnk7F086C1C {
+public:
+    TINT Unk7F08B6C0(TINT a_iValue) __asm__("Unk7F08B6C0__12TUnk7F086C1Ci");
+};
+
+extern TINT fn_7F08B5B0(TUnk7F086C1C *a_pThis, TINT a_iArg) __asm__("fn_7F08B5B0");
+
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+
+struct TUnk801354FC {
+    TUINT8 m_aUnk00[0x44];
+    TFLOAT m_fUnk44;
+};
+
+extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
+
+void TUnk7F05B768::fn_7F05BAF0(TFLOAT a_fDelta)
+{
+    m_aUnk54->fn_7F05D0C4(lbl_801354FC->m_fUnk44);
+    Unk7F18BED0(a_fDelta);
+}
+
+void TUnk7F05B768::fn_7F05CAA4()
+{
+    fn_7F015A34(2, -1);
+}
+
+void TUnk7F05B768::fn_7F05E7BC()
+{
+    fn_7F015A34(2, -1);
+}
+
+TINT TUnk7F05B768::fn_7F05C6D0(TINT a_iIndex)
+{
+    TUnk7F086C1C *pObj = lbl_801352C8;
+    TINT iValue = pObj->Unk7F08B6C0(a_iIndex);
+    return fn_7F08B5B0(pObj, iValue);
+}
+
 
 void TUnk7F05ECD4::fn_7F05EF58()
 {
@@ -419,4 +486,19 @@ void TUnk7F05D300::fn_7F05D47C(TINT a_iState)
     fn_7F05D678(b2);
     fn_7F05D79C(b3);
     m_fUnk344 = lbl_8004E984[0];
+}
+
+void TUnk7F05C2E8::fn_7F05C498(TFLOAT a_fDelta)
+{
+    TBOOL bFlag = TFALSE;
+    if (m_uiUnk48 & 1) {
+        TINT iMask = m_iUnk50 & lbl_80135764;
+        if (iMask != 0) {
+            bFlag = TTRUE;
+        }
+    }
+    if (bFlag != TFALSE) {
+        fn_7F05C878(a_fDelta);
+        Unk7F18BED0(a_fDelta);
+    }
 }

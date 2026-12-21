@@ -8,17 +8,32 @@
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2DList.h"
+#include "toshi/T2SList.h"
 #include "toshi/TString8.h"
+#include "toshi/TManagedModel.h"
+#include "toshi/TTRB.h"
 
 extern TUINT8 lbl_8007C404[];
 
+extern const TCHAR lbl_8005416C[];
+extern const TCHAR lbl_8005429C[];
+extern const TCHAR lbl_8005446C[];
+
 extern TINT lbl_801352FC;
 extern TINT lbl_801352E8;
+
+extern TMemory::MemBlock *lbl_801361A0;
+
+class TUnk7F087668;
+extern TUnk7F087668 *lbl_801352C0;
+
+class TUnk7F087270;
 
 class TUnk7F086FC8List {
 public:
     void Unk7F086FC8() __asm__("fn_7F086FC8");
     T2GenericDList::Node *Unk7F086F94();
+    void Unk7F08701C(T2GenericDList::Node *a_pNode);
 
     T2GenericDList::Node m_oRoot;
 };
@@ -29,11 +44,33 @@ public:
     TUnk7F086FC8List m_oUnk04;
 
     void Unk7F086DB0();
+    TUnk7F087270 *Unk7F086DD4(TTRB *a_pTRB, const TCHAR *a_szName);
 };
 
 class TUnk7F087060 {
 public:
     ~TUnk7F087060();
+};
+
+class TUnk7F087270 : public T2GenericDList::Node {
+public:
+    TUnk7F087270() __asm__("fn_7F087270");
+    ~TUnk7F087270();
+    TBOOL Unk7F0873FC(TTRB *a_pTRB) __asm__("fn_7F0873FC");
+
+    TString8 m_oStr08;
+    TINT m_iUnk14;
+    TUINT8 m_aUnk18[8];
+    TTRB m_oUnk20;
+};
+
+class TUnk7F087668 {
+public:
+    TUnk7F087668(const TCHAR *a_szPath);
+
+    void *m_pUnk00;
+    void *m_pLocaleStrings;
+    TTRB *m_pTRB;
 };
 
 class TUnk7F18EC00 {
@@ -114,6 +151,46 @@ public:
     TUINT8 m_aUnk00[0x1c];
 };
 
+class AInGameState {
+public:
+    static TClass ms_oClass;
+};
+
+class TUnk7F08BDB0Arg {
+public:
+    TUINT8 m_aUnk00[0x10];
+    const TCHAR *m_pUnk10;
+};
+
+class TUnk7F04640CManager {
+public:
+    TObject *fn_7F04640C() __asm__("fn_7F04640C");
+    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
+};
+
+extern TUnk7F04640CManager *lbl_801351C8;
+
+class ALoadLevelState {
+public:
+    ALoadLevelState(const TCHAR *a_szName) __asm__("fn_7F040300");
+    TUINT8 m_aUnk00[0x4f0];
+};
+
+class AEndLevelWaitState {
+public:
+    AEndLevelWaitState() __asm__("fn_7F03DC5C");
+    void Unk7F03DEC4(TINT a_iUnk) __asm__("Unk7F03DEC4__18AEndLevelWaitStatei");
+    void Unk7F03DED4(const TCHAR *a_szName, TINT a_iFlag) __asm__("Unk7F03DED4__18AEndLevelWaitStatePCci");
+    TUINT8 m_aUnk00[0x400];
+};
+
+class TUnk7F08CDD8Host {
+public:
+    TINT Unk7F08CDD8() __asm__("fn_7F08CDD8");
+};
+
+extern TUnk7F08CDD8Host *lbl_801352EC;
+
 class TUnk7F089C1CData {
 public:
     TINT m_iUnk00;
@@ -165,9 +242,18 @@ public:
     void Unk7F08AAC8() __asm__("fn_7F08AAC8");
     TINT Unk7F08B6C0(TINT a_iValue);
     void Unk7F08BAE8();
+    void Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue);
+    void Unk7F088770(TString8 &a_rString, TINT a_iValue);
+    void Unk7F087DE8();
+    void Unk7F0894AC(TString8 &a_rString, TINT a_iValue) __asm__("fn_7F0894AC");
+    void Unk7F0897B8() __asm__("fn_7F0897B8");
+    void Unk7F08BC3C(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F08BC3C");
+    void Unk7F08BF9C(TString8 &a_rString) __asm__("fn_7F08BF9C");
+    void Unk7F08C1B0() __asm__("fn_7F08C1B0");
 
     TINT m_iUnk42C;
-    TUINT8 m_aUnk430[0x498 - 0x430];
+    TUINT8 m_aUnk430[0x494 - 0x430];
+    TINT m_iUnk494;
 };
 
 class TUnk7F086D28 {
@@ -228,18 +314,55 @@ public:
     TINT Unk7F08DBB8();
 };
 
-class ATerrainSection {
+class TUnk7F18239C {
+public:
+    TUnk7F18239C() __asm__("fn_7F18239C");
+
+    TUINT8 m_aUnk00[0x3c];
+};
+
+class TUnk7F081F48 {
+public:
+    TUnk7F081F48() __asm__("fn_7F081F48");
+
+    TUINT8 m_aUnk00[0x50];
+};
+
+class TUnk7F082750 {
+public:
+    TUnk7F082750(TObject *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
+
+    TUINT8 m_aUnk00[0xd0];
+};
+
+class ATerrainSection : public TObject, public T2SList<ATerrainSection>::Node {
     TDECLARE_CLASS();
 
 public:
+    ATerrainSection();
+    virtual ~ATerrainSection();
     void Unk7F08EA48(TINT a_iValue);
 
-    TUINT8 m_aUnk[0x174];
+    TManagedModel m_oUnk08;
+    TINT m_iUnk0C;
+    TUnk7F18239C m_oUnk10;
+    TINT m_iUnk4C;
+    TUnk7F081F48 m_oUnk50;
+    TUnk7F082750 m_oUnkA0;
+    TUINT8 m_uiUnk170;
     TINT m_iUnk174;
-    TUINT8 m_aUnk178[4];
+    TUINT8 m_aUnk178[8];
 };
 
+inline ATerrainSection::ATerrainSection()
+    : m_iUnk0C(0), m_iUnk4C(0), m_oUnkA0(this, 0, -1), m_uiUnk170(0), m_iUnk174(0)
+{
+}
+
 TDEFINE_CLASS_EXTERN(ATerrainSection, TObject, 0x0, 16);
+
+TObject *ATerrainSection::CreateTObject() { return (TObject *)new ATerrainSection(); }
+TObject *ATerrainSection::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATerrainSection(); }
 
 void *Unk7F086C60() { return lbl_8007C404; }
 
@@ -291,6 +414,70 @@ void TUnk7F086D6C::Unk7F086DB0()
 }
 
 TUnk7F087060::~TUnk7F087060() {}
+
+TUnk7F087668::TUnk7F087668(const TCHAR *a_szPath)
+{
+    lbl_801352C0 = this;
+    m_pTRB = new TTRB();
+    if (m_pTRB->Load(a_szPath, 0) != 0)
+        delete m_pTRB;
+    m_pLocaleStrings = m_pTRB->GetSymbolAddress(lbl_8005416C);
+}
+
+void TUnk7F086FC8List::Unk7F08701C(T2GenericDList::Node *a_pNode)
+{
+    a_pNode->InsertBefore(&m_oRoot);
+}
+
+TUnk7F087270 *TUnk7F086D6C::Unk7F086DD4(TTRB *a_pTRB, const TCHAR *a_szName)
+{
+    TUnk7F087270 *pEntry = new TUnk7F087270();
+    pEntry->m_oStr08 = a_szName;
+    if (!pEntry->Unk7F0873FC(a_pTRB)) {
+        delete pEntry;
+        pEntry = TNULL;
+    }
+    m_oUnk04.Unk7F08701C(pEntry);
+    return pEntry;
+}
+
+void TUnk7F086C1C::Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue)
+{
+    if (a_iValue == 1) {
+        if (lbl_801351C8->fn_7F04640C()->IsA(&AInGameState::ms_oClass)) {
+            Unk7F0897B8();
+            return;
+        }
+    }
+    ALoadLevelState *pState = new (lbl_801361A0) ALoadLevelState(a_pArg->m_pUnk10);
+    lbl_801351C8->fn_7F0460C0(pState);
+}
+
+void TUnk7F086C1C::Unk7F088770(TString8 &a_rString, TINT a_iValue)
+{
+    Unk7F08BF9C(a_rString);
+    if (lbl_801352EC->Unk7F08CDD8() == 0) {
+        AEndLevelWaitState *pState = new (lbl_801361A0) AEndLevelWaitState();
+        pState->Unk7F03DEC4(2);
+        pState->Unk7F03DED4(a_rString.m_pBuffer, a_iValue);
+        lbl_801351C8->fn_7F0460C0(pState);
+    } else {
+        Unk7F08BC3C(a_rString.m_pBuffer, a_iValue);
+    }
+}
+
+void TUnk7F086C1C::Unk7F087DE8()
+{
+    if (m_iUnk494 != 0)
+        return;
+    Unk7F08C1B0();
+    if (m_oUnk418.Length() <= 0)
+        return;
+    if (lbl_801351C8->fn_7F04640C()->IsA(&AInGameState::ms_oClass)) {
+        Unk7F0894AC(m_oUnk418, 0);
+        m_oUnk418 = lbl_8005429C;
+    }
+}
 
 const TCHAR *TUnk7F18EC00::Unk7F0879DC()
 {

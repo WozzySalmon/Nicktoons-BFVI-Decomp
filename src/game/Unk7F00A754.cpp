@@ -205,11 +205,16 @@ struct TUnkMap2Key {
 };
 
 struct TUnkMap2Value {
-    TINT m_iValue;
+    TINT m_aiUnk[5];
 };
 
 struct TUnkMap2Comparator {
-    static TINT Compare(const TUnkMap2Key &a, const TUnkMap2Key &b) { return a.m_iKey - b.m_iKey; }
+    static TINT Compare(const TUnkMap2Key &a, const TUnkMap2Key &b)
+    {
+        if (a.m_iKey != b.m_iKey)
+            return a.m_iKey < b.m_iKey ? -1 : 1;
+        return 0;
+    }
 };
 
 typedef T2Map<TUnkMap2Key, TUnkMap2Value, TUnkMap2Comparator> TUnkMap2;
@@ -231,6 +236,10 @@ template <>
 TUnkMap2Tree::~T2RedBlackTree();
 template <>
 TUnkMap2::~T2Map();
+template <>
+TUnkMapTree::Iterator TUnkMapTree::Insert(const TUnkMap::Pair &a_rValue);
+template <>
+TUnkMap2Tree::Iterator TUnkMap2Tree::Insert(const TUnkMap2::Pair &a_rValue);
 
 template <>
 TUnkMap::Iterator TUnkMap::Begin()
@@ -282,6 +291,56 @@ TUnkMap2Tree::~T2RedBlackTree()
 template <>
 TUnkMap2::~T2Map()
 {
+}
+
+template <>
+TUnkMapTree::Iterator TUnkMapTree::Insert(const TUnkMap::Pair &a_rValue)
+{
+    Node *pNode = m_pAllocator->New<Node>(a_rValue);
+    pNode->m_pRight = &ms_oNil;
+    pNode->m_pLeft = &ms_oNil;
+
+    Node *pCurrent = static_cast<Node *>(m_oRoot.m_pLeft);
+    Node *pInsertTo = static_cast<Node *>(&m_oRoot);
+    while (pCurrent != &ms_oNil) {
+        pInsertTo = pCurrent;
+        if (TUnkMap::Pair::Compare(pCurrent->m_Value, a_rValue) > 0)
+            pCurrent = static_cast<Node *>(pCurrent->m_pLeft);
+        else
+            pCurrent = static_cast<Node *>(pCurrent->m_pRight);
+    }
+    pNode->m_pParent = pInsertTo;
+    if (pInsertTo == &m_oRoot || TUnkMap::Pair::Compare(pInsertTo->m_Value, a_rValue) > 0)
+        pInsertTo->m_pLeft = pNode;
+    else
+        pInsertTo->m_pRight = pNode;
+    T2GenericRedBlackTree::Insert(pNode);
+    return pNode;
+}
+
+template <>
+TUnkMap2Tree::Iterator TUnkMap2Tree::Insert(const TUnkMap2::Pair &a_rValue)
+{
+    Node *pNode = m_pAllocator->New<Node>(a_rValue);
+    pNode->m_pRight = &ms_oNil;
+    pNode->m_pLeft = &ms_oNil;
+
+    Node *pCurrent = static_cast<Node *>(m_oRoot.m_pLeft);
+    Node *pInsertTo = static_cast<Node *>(&m_oRoot);
+    while (pCurrent != &ms_oNil) {
+        pInsertTo = pCurrent;
+        if (TUnkMap2::Pair::Compare(pCurrent->m_Value, a_rValue) > 0)
+            pCurrent = static_cast<Node *>(pCurrent->m_pLeft);
+        else
+            pCurrent = static_cast<Node *>(pCurrent->m_pRight);
+    }
+    pNode->m_pParent = pInsertTo;
+    if (pInsertTo == &m_oRoot || TUnkMap2::Pair::Compare(pInsertTo->m_Value, a_rValue) > 0)
+        pInsertTo->m_pLeft = pNode;
+    else
+        pInsertTo->m_pRight = pNode;
+    T2GenericRedBlackTree::Insert(pNode);
+    return pNode;
 }
 
 template <>

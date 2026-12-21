@@ -56,6 +56,8 @@ inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 // around a_rcCenter: 2 and the two distances if it hits it, else 0.
 TINT RayVsCircle3D(const TVector3 &a_rcRayOrigin, const TVector3 &a_rcRayDir, const TVector3 &a_rcCenter,
                    TFLOAT a_fRadius, TFLOAT &a_rfNear, TFLOAT &a_rfFar) __asm__("RayVsCircle3D__5TMathRC8TVector3N21fRfT5");
+TINT RayVsCircle3D(const TVector4 &a_rcRayOrigin, const TVector4 &a_rcRayDir, const TVector4 &a_rcCenter,
+                   TFLOAT a_fRadius, TFLOAT &a_rfNear, TFLOAT &a_rfFar);
 
 // TTRUE if the line from a_rcStart1 to a_rcEnd1 crosses the one from
 // a_rcStart2 to a_rcEnd2 (not parallel); a_rfT is where, along the first.
@@ -90,6 +92,7 @@ void Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax);
 void Clip(TINT &a_riValue, TINT a_iMin, TINT a_iMax);
 // Above a_iMax becomes a_iMin, below a_iMin becomes a_iMax (Wrap<TINT>).
 void Wrap(TINT &a_riValue, TINT a_iMin, TINT a_iMax);
+TFLOAT Gain075(TFLOAT a_fValue);
 // 1.0f, -1.0f or 0.0f.
 TFLOAT Sign(TFLOAT a_fVal);
 // 1, -1 or 0 (sorts by a float difference).

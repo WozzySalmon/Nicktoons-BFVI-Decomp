@@ -48,7 +48,7 @@ public:
 class TUnk7F082750 : public TUnk7F082750Base {
 public:
     TUnk7F082750(TObject *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
-    void Unk7F085BA8(TFLOAT a_fValue) __asm__("fn_7F085BA8");
+    void Unk7F085BA8(TFLOAT a_fValue) __asm__("Unk7F085BA8__12TUnk7F082750f");
     void SetVec20AndFlags(const TVector4 &a_rcVec)
     {
         m_oVec20 = a_rcVec;

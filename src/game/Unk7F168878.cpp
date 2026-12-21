@@ -14,9 +14,17 @@
 #include "toshi/TDebug.h"
 #include "toshi/TDList.h"
 #include "toshi/TLogFile.h"
+#include "toshi/TFile.h"
+#include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
+
+extern const TCHAR *lbl_8007D620[3] __asm__("lbl_8007D620");
+
+extern "C" TFLOAT fn_7F1E8008(TFLOAT a_fValue);
+extern "C" TFLOAT fn_7F1E8288(TFLOAT a_fBase, TFLOAT a_fExponent);
+extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);
 
 static inline TBOOL IsDestroyed(const TApplication *a_pApp)
 {
@@ -225,3 +233,175 @@ TVector4 TMath::LERPVector4Clip(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fT)
 
 TMatrix44 lbl_800CFD50(2.0f, -2.0f, 1.0f, 1.0f, -3.0f, 3.0f, -2.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f,
                        0.0f, 0.0f);
+
+TBOOL THashTable::Create(TINT a_iItemCountTotal, TINT a_iItemSize, TINT a_iBucketSize, TINT a_iHashNodeCount)
+{
+    if (m_pBuckets != TNULL)
+        return TFALSE;
+
+    if (a_iItemCountTotal > a_iHashNodeCount)
+        a_iHashNodeCount = a_iItemCountTotal;
+
+    m_iItemSize = a_iItemSize;
+    m_iBucketSize = a_iBucketSize;
+    m_iHashNodeCountTotal = a_iHashNodeCount;
+    m_iItemCount = 0;
+    m_iItemCountTotal = a_iItemCountTotal;
+
+    m_pBuckets = new TINT[m_iBucketSize];
+    m_pHashNodes = new HashNode[m_iHashNodeCountTotal];
+    m_pItems = new TUINT8[m_iItemSize * m_iItemCountTotal];
+
+    SetItemHashFunction(DefaultItemHashFunc);
+    SetItemCompareFunction(DefaultItemCompareFunc);
+
+    for (TINT i = 0; i < m_iBucketSize; i++)
+        m_pBuckets[i] = INVALID_BUCKET_ID;
+
+    return TTRUE;
+}
+
+THashTable::HashNode *THashTable::Append(void *a_pData)
+{
+    if (GetBuckets() == TNULL)
+        return TNULL;
+
+    if (m_iHashNodeCount == m_iHashNodeCountTotal || m_iItemCount == m_iItemCountTotal)
+        return TNULL;
+
+    TUINT32 uiHash = m_ItemHashFunc(a_pData, m_iItemSize, m_iBucketSize);
+    HashNode *pNode = &m_pHashNodes[m_iHashNodeCount];
+    pNode->iNext = m_pBuckets[uiHash];
+    pNode->iItemIndex = m_iItemCount;
+
+    TUtil::MemCopy(m_pItems + m_iItemCount * m_iItemSize, a_pData, m_iItemSize);
+
+    m_pBuckets[uiHash] = m_iHashNodeCount;
+    m_iHashNodeCount++;
+    m_iItemCount++;
+
+    return pNode;
+}
+
+void TLogFile::Print(const TCHAR *a_szFormat, ...)
+{
+    if (m_pFile != TNULL) {
+        TCHAR szString[1024];
+        va_list vArgs;
+        va_start(vArgs, a_szFormat);
+
+        TStringManager::String8FormatV(szString, sizeof(szString), a_szFormat, vArgs);
+
+        if (m_bAllowIndentation == TTRUE)
+            m_pFile->CPrintf("%s%s", m_szLevelString, szString);
+        else
+            m_pFile->CPrintf(szString);
+    }
+}
+
+template <class T>
+inline const T *NotNull(const T *a_pString)
+{
+    return a_pString != TNULL ? a_pString : "";
+}
+
+void TLogFile::Log(TUtil::LogType a_eType, const TCHAR *a_szStr1, const TCHAR *a_szStr2, const TCHAR *a_szFormat,
+                   ...)
+{
+    if (m_pFile != TNULL) {
+        va_list vArgs;
+        va_start(vArgs, a_szFormat);
+
+        TCHAR szTime[128];
+        szTime[0] = '\0';
+
+        if (m_bIsSimpleMode == TTRUE) {
+            if (m_bAllowIndentation == TTRUE)
+                m_pFile->CPrintf("%d [%s]: %s", m_iTotalLogCount, lbl_8007D620[a_eType], m_szLevelString);
+        } else {
+            m_pFile->CPrintf("%d [%s] [%s]: %s: %s: %s", m_iTotalLogCount, lbl_8007D620[a_eType], szTime, a_szStr1,
+                             NotNull(a_szStr2), m_bAllowIndentation == TTRUE ? m_szLevelString : NotNull<TCHAR>(TNULL));
+        }
+
+        m_pFile->VCPrintf(a_szFormat, vArgs);
+        m_pFile->CPrintf("\n");
+
+        m_aiTypeCounts[a_eType]++;
+        m_iTotalLogCount++;
+    }
+}
+
+TBOOL TMath::LineVsLine2D(const TVector2 &a_rcStart1, const TVector2 &a_rcEnd1, const TVector2 &a_rcStart2,
+                          const TVector2 &a_rcEnd2, TFLOAT &a_rfT)
+{
+    TVector2 vLine1 = a_rcEnd1;
+    TVector2 vLine2 = a_rcEnd2;
+    vLine1 -= a_rcStart1;
+    vLine2 -= a_rcStart2;
+    TFLOAT fDenom = vLine2.y * vLine1.x - vLine2.x * vLine1.y;
+
+    if (fDenom == 0.0f)
+        return TFALSE;
+
+    TVector2 vDiff = a_rcStart1;
+    vDiff -= a_rcStart2;
+    a_rfT = (vLine2.x * vDiff.y - vLine2.y * vDiff.x) / fDenom;
+    return TTRUE;
+}
+
+TINT TMath::RayVsCircle3D(const TVector4 &a_rcRayOrigin, const TVector4 &a_rcRayDir, const TVector4 &a_rcCenter,
+                          TFLOAT a_fRadius, TFLOAT &a_rfNear, TFLOAT &a_rfFar)
+{
+    TVector4 vecRayToCenter = a_rcCenter;
+    vecRayToCenter -= a_rcRayOrigin;
+    TFLOAT fRadiusSq = a_fRadius * a_fRadius;
+    TFLOAT fDistToCenterSq = vecRayToCenter.MagnitudeSq();
+
+    if (!(fDistToCenterSq < fRadiusSq)) {
+        TFLOAT fDot = vecRayToCenter.Unk7F299154(a_rcRayDir);
+        if (fDot < 0.0f)
+            return 0;
+        if (fDistToCenterSq - fDot * fDot > fRadiusSq)
+            return 0;
+    }
+
+    vecRayToCenter *= -1.0f;
+    TFLOAT fDot = vecRayToCenter.Unk7F299154(a_rcRayDir) * 2.0f;
+    TFLOAT fDisc = fDot * fDot - (fDistToCenterSq - fRadiusSq) * 4.0f;
+
+    if (fDisc < 0.0f)
+        return 0;
+
+    TFLOAT fRoot = fn_7F1E897C(fDisc);
+    a_rfNear = (-fDot - fRoot) * 0.5f;
+    a_rfFar = (-fDot + fRoot) * 0.5f;
+    return 2;
+}
+
+static TFLOAT lbl_8013630C __asm__("lbl_8013630C");
+static TINT lbl_80136310 __asm__("lbl_80136310");
+static TFLOAT lbl_80136314 __asm__("lbl_80136314");
+static TINT lbl_80136318 __asm__("lbl_80136318");
+static TFLOAT lbl_8013631C __asm__("lbl_8013631C");
+static TINT lbl_80136320 __asm__("lbl_80136320");
+
+TFLOAT TMath::Gain075(TFLOAT a_fValue)
+{
+    if (!lbl_80136310) {
+        lbl_8013630C = fn_7F1E8008(0.25f);
+        lbl_80136310 = 1;
+    }
+    if (!lbl_80136318) {
+        lbl_80136314 = 1.0f / fn_7F1E8008(0.5f);
+        lbl_80136318 = 1;
+    }
+    if (!lbl_80136320) {
+        lbl_8013631C = lbl_8013630C * lbl_80136314;
+        lbl_80136320 = 1;
+    }
+
+    if (a_fValue < 0.5f)
+        return fn_7F1E8288(a_fValue * 2.0f, lbl_8013631C) * 0.5f;
+
+    return 1.0f - fn_7F1E8288(2.0f - a_fValue * 2.0f, lbl_8013631C) * 0.5f;
+}

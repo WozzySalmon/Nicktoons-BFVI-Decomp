@@ -6,6 +6,7 @@
 #include "toshi/Defines.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2Vector.h"
+#include "toshi/T2ObjectPool.h"
 
 class TUnk801350D0 {
 public:
@@ -59,9 +60,18 @@ TINT fn_7F016018()
     return 0x11;
 }
 
+struct TUnk7F014E24 {
+    TINT m_iUnk00; // 0x0
+};
+
 struct TUnk7F014E10Entry {
-    TINT m_iUnk00;       // 0x0
-    TUINT8 m_aUnk04[0x54]; // 0x4
+    TINT m_iUnk00;          // 0x0
+    TINT m_iUnk04;          // 0x4
+    TINT m_iUnk08;          // 0x8
+    TINT m_iUnk0C;          // 0xC
+    TUINT8 m_aUnk10[0x14];  // 0x10
+    TUnk7F014E24 *m_pUnk24; // 0x24
+    TUINT8 m_aUnk28[0x30];  // 0x28
 };
 
 struct TUnk7F014E10 {
@@ -72,28 +82,62 @@ struct TUnk7F014E10 {
 // The sound data holder at the audio manager's 0x7b04.
 class TUnk7F014BB4 {
 public:
+    TINT Unk7F014E1C(TINT a_iIndex);
     TINT Unk7F014E34(TINT a_iIndex);
+    TINT Unk7F01564C(TINT a_iIndex);
     void Unk7F014CA8();
 
     TUINT8 m_aUnk00[0x3c0]; // 0x0
     TUnk7F014E10 *m_pUnk3C0; // 0x3c0
 };
 
+TINT TUnk7F014BB4::Unk7F014E1C(TINT a_iIndex)
+{
+    return m_pUnk3C0->m_pEntries[a_iIndex].m_iUnk0C;
+}
+
 TINT TUnk7F014BB4::Unk7F014E34(TINT a_iIndex)
 {
     return m_pUnk3C0->m_pEntries[a_iIndex].m_iUnk00;
+}
+
+TINT TUnk7F014BB4::Unk7F01564C(TINT a_iIndex)
+{
+    TUnk7F014E10Entry &rEntry = m_pUnk3C0->m_pEntries[a_iIndex];
+    return rEntry.m_pUnk24->m_iUnk00;
 }
 
 void TUnk7F014BB4::Unk7F014CA8()
 {
 }
 
+struct ASoundBankEntry {
+    TUINT32 m_uiFlags; // 0x0
+    TINT m_iHandle;    // 0x4
+    TINT m_iIndex;     // 0x8
+};
+
 // The sound stream base whose vtable is lbl_80045C50.
 class TUnk7F01F6B4 {
 public:
+    TINT Unk7F01FD0C(TINT a_iIndex);
+    TINT Unk7F01FD20(TINT a_iIndex);
     void Unk7F020064();
     void Unk7F020934();
+
+    TUINT8 m_aUnk00[0x30];   // 0x0
+    ASoundBankEntry *m_pEntries; // 0x30
 };
+
+TINT TUnk7F01F6B4::Unk7F01FD0C(TINT a_iIndex)
+{
+    return m_pEntries[a_iIndex].m_iIndex;
+}
+
+TINT TUnk7F01F6B4::Unk7F01FD20(TINT a_iIndex)
+{
+    return m_pEntries[a_iIndex].m_iHandle;
+}
 
 void TUnk7F01F6B4::Unk7F020064()
 {
@@ -108,6 +152,7 @@ class ASoundStream : public T2DList<ASoundStream>::Node {};
 class ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {};
 class ASoundVoice : public T2DList<ASoundVoice>::Node {};
 class ASoundCallback : public T2DList<ASoundCallback>::Node {};
+class ASoundCommand : public T2DList<ASoundCommand>::Node {};
 
 template <>
 TINT T2Vector<TINT, 12>::Size() const
@@ -164,6 +209,24 @@ TBOOL T2DList<ASoundStream>::IsEmpty() const
 }
 
 template <>
+TBOOL T2DList<ASoundVoiceBuffer>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+TBOOL T2DList<ASoundCallback>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+TBOOL T2DList<ASoundVoicePart>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
 T2DList<ASoundCallback>::Iterator T2DList<ASoundCallback>::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
@@ -173,4 +236,22 @@ template <>
 T2DList<ASoundCallback>::Iterator T2DList<ASoundCallback>::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+}
+
+template <>
+TBOOL T2DynamicObjectPool<ASoundVoicePart>::CanAllocate(TUINT a_uiSize) const
+{
+    return m_pHead != TNULL;
+}
+
+template <>
+TBOOL T2DynamicObjectPool<ASoundStream>::CanAllocate(TUINT a_uiSize) const
+{
+    return m_pHead != TNULL;
+}
+
+template <>
+TBOOL T2DynamicObjectPool<ASoundCommand>::CanAllocate(TUINT a_uiSize) const
+{
+    return m_pHead != TNULL;
 }
