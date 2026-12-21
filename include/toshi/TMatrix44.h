@@ -104,7 +104,7 @@ public:
     // and 1.0f twice, 0.0f, then 0.0f and the double 1.0, then OpenToshi's
     // IsOrthonormal's and IsOrthogonal's; and 0.0f, 1.0f after it. Invert
     // and the two Is functions are OpenToshi's; the others are made up.
-    TBOOL Invert(const TMatrix44 &a_rcMatrix) TSTRIPPED;
+    TBOOL Invert(const TMatrix44 &a_rcMatrix);
     TBOOL Invert2(const TMatrix44 &a_rcMatrix) TSTRIPPED;
     TBOOL IsZero() const TSTRIPPED;
     TFLOAT InverseDeterminant() const TSTRIPPED;
@@ -130,10 +130,14 @@ public:
     void Unk7F293358(TFLOAT a_fAngle);
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
+    void LookAtTarget(const TVector4 &a_rcTarget, const TVector4 &a_rcUp);
     void LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp);
     // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
     static void TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
+    // Batched transforms (arrays of pointers / contiguous arrays).
+    static void TransformVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix,
+                                       const TVector4 *const *a_ppVectors, TINT a_iBatchSize);
     // Transforms a_rVector in place (an inline over the static one; see
     // AWeaponWaterSpray, whose call forms the matrix address at the call).
     void TransformVector(TVector4 &a_rVector) const { TransformVector(a_rVector, *this, a_rVector); }
@@ -141,6 +145,8 @@ public:
     // RotateVector; the TVector4 one keeps the vector's w).
     static void RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
     static void RotateVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
+    static void RotateVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix, const TVector4 *a_pVectors,
+                                    TINT a_iBatchSize);
     // Rotates a_rVector in place (an inline over the static one; see
     // AProjectileAirBlastVortex::Unk03).
     void RotateVector(TVector4 &a_rVector) const { RotateVector(a_rVector, *this, a_rVector); }

@@ -93,22 +93,37 @@ void TMatrix44::InvertOrthogonal()
     RotateVector(vTranslation, *this, vTranslation);
 }
 
-// Stand-ins for the stripped functions (see TMatrix44.h): only their
-// constants are left.
-TBOOL TMatrix44::Invert(const TMatrix44 &a_rcMatrix)
+TBOOL TMatrix44::Invert(const TMatrix44 &a_rRight)
 {
-    TFLOAT fCof11 = a_rcMatrix.m_f22 * a_rcMatrix.m_f33 - a_rcMatrix.m_f23 * a_rcMatrix.m_f32;
-    TFLOAT fCof12 = a_rcMatrix.m_f13 * a_rcMatrix.m_f32 - a_rcMatrix.m_f12 * a_rcMatrix.m_f33;
-    TFLOAT fCof13 = a_rcMatrix.m_f12 * a_rcMatrix.m_f23 - a_rcMatrix.m_f13 * a_rcMatrix.m_f22;
-    TFLOAT fDet = a_rcMatrix.m_f11 * fCof11 + a_rcMatrix.m_f21 * fCof12 + a_rcMatrix.m_f31 * fCof13;
-    if (fDet == 0.0f)
+    TFLOAT fVar1;
+    TFLOAT fVar2;
+    TFLOAT fVar3;
+    TFLOAT fVar4;
+
+    fVar1 = a_rRight.m_f22 * a_rRight.m_f33 - a_rRight.m_f32 * a_rRight.m_f23;
+    fVar4 = -(a_rRight.m_f33 * a_rRight.m_f12 - a_rRight.m_f32 * a_rRight.m_f13);
+    fVar3 = a_rRight.m_f23 * a_rRight.m_f12 - a_rRight.m_f22 * a_rRight.m_f13;
+    fVar2 = fVar4 * a_rRight.m_f21 + fVar1 * a_rRight.m_f11 + fVar3 * a_rRight.m_f31;
+
+    if (fVar2 == 0.0f)
         return TFALSE;
-    fDet = 1.0f / fDet;
-    m_f11 = fCof11 * fDet;
-    m_f12 = fCof12 * fDet;
-    m_f13 = fCof13 * fDet;
+
+    fVar2 = 1.0f / fVar2;
+    Set(fVar2 * fVar1, fVar4 * fVar2, fVar3 * fVar2, a_rRight.m_f14,
+        -((a_rRight.m_f33 * a_rRight.m_f21 - a_rRight.m_f31 * a_rRight.m_f23) * fVar2),
+        (a_rRight.m_f11 * a_rRight.m_f33 - a_rRight.m_f31 * a_rRight.m_f13) * fVar2,
+        -((a_rRight.m_f11 * a_rRight.m_f23 - a_rRight.m_f21 * a_rRight.m_f13) * fVar2), a_rRight.m_f24,
+        (a_rRight.m_f32 * a_rRight.m_f21 - a_rRight.m_f31 * a_rRight.m_f22) * fVar2,
+        -((a_rRight.m_f32 * a_rRight.m_f11 - a_rRight.m_f31 * a_rRight.m_f12) * fVar2),
+        (a_rRight.m_f22 * a_rRight.m_f11 - a_rRight.m_f21 * a_rRight.m_f12) * fVar2, a_rRight.m_f34,
+        -a_rRight.m_f41, -a_rRight.m_f42, -a_rRight.m_f43, a_rRight.m_f44);
+    RotateVector(AsBasisVector4(BASISVECTOR_TRANSLATION), *this, AsBasisVector4(BASISVECTOR_TRANSLATION));
+
     return TTRUE;
 }
+
+// Stand-ins for the stripped functions (see TMatrix44.h): only their
+// constants are left.
 
 TBOOL TMatrix44::Invert2(const TMatrix44 &a_rcMatrix)
 {
@@ -269,6 +284,16 @@ void TMatrix44::Unk7F293358(TFLOAT a_fAngle)
     m_f23 = f13 * -fSin + f23 * fCos;
 }
 
+void TMatrix44::LookAtTarget(const TVector4 &a_rcTarget, const TVector4 &a_rcUp)
+{
+    TVector3 &vForward = AsBasisVector3(BASISVECTOR_FORWARD);
+    vForward.Substract(a_rcTarget.AsVector3(), a_rcUp.AsVector3());
+    vForward.Normalize();
+    AsBasisVector3(BASISVECTOR_RIGHT).Set(m_f33, 0.0f, -m_f31);
+    AsBasisVector3(BASISVECTOR_RIGHT).Normalize();
+    AsBasisVector3(BASISVECTOR_UP).CrossProduct(vForward, AsBasisVector3(BASISVECTOR_RIGHT));
+}
+
 void TMatrix44::LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
 {
     TVector4 vProjection;
@@ -331,6 +356,35 @@ void TMatrix44::RotateVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, cons
     a_rOut.y = fY;
     a_rOut.z = fZ;
     a_rOut.w = fW;
+}
+
+void TMatrix44::RotateVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix, const TVector4 *a_pVectors,
+                                    TINT a_iBatchSize)
+{
+    for (TINT i = 0; i < a_iBatchSize; i++) {
+        a_pOutVectors[i].x = a_rcMatrix.m_f11 * a_pVectors[i].x + a_rcMatrix.m_f21 * a_pVectors[i].y +
+                             a_rcMatrix.m_f31 * a_pVectors[i].z;
+        a_pOutVectors[i].y = a_rcMatrix.m_f12 * a_pVectors[i].x + a_rcMatrix.m_f22 * a_pVectors[i].y +
+                             a_rcMatrix.m_f32 * a_pVectors[i].z;
+        a_pOutVectors[i].z = a_rcMatrix.m_f13 * a_pVectors[i].x + a_rcMatrix.m_f23 * a_pVectors[i].y +
+                             a_rcMatrix.m_f33 * a_pVectors[i].z;
+        a_pOutVectors[i].w = a_pVectors[i].w;
+    }
+}
+
+void TMatrix44::TransformVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix,
+                                       const TVector4 *const *a_ppVectors, TINT a_iBatchSize)
+{
+    for (TINT i = 0; i < a_iBatchSize; i++) {
+        a_pOutVectors[i].x = a_rcMatrix.m_f11 * a_ppVectors[i]->x + a_rcMatrix.m_f21 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f31 * a_ppVectors[i]->z + a_rcMatrix.m_f41 * a_ppVectors[i]->w;
+        a_pOutVectors[i].y = a_rcMatrix.m_f12 * a_ppVectors[i]->x + a_rcMatrix.m_f22 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f32 * a_ppVectors[i]->z + a_rcMatrix.m_f42 * a_ppVectors[i]->w;
+        a_pOutVectors[i].z = a_rcMatrix.m_f13 * a_ppVectors[i]->x + a_rcMatrix.m_f23 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f33 * a_ppVectors[i]->z + a_rcMatrix.m_f43 * a_ppVectors[i]->w;
+        a_pOutVectors[i].w = a_rcMatrix.m_f14 * a_ppVectors[i]->x + a_rcMatrix.m_f24 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f34 * a_ppVectors[i]->z + a_rcMatrix.m_f44 * a_ppVectors[i]->w;
+    }
 }
 
 void TMatrix44::TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane)

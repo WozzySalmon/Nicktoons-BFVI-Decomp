@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TMatrix44.h"
 
 class APlayerEntity {
 public:
@@ -111,6 +112,22 @@ TObject *ASandy::CreateTObject() { return (TObject *)new ASandy(); }
 TObject *ASandy::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASandy(); }
 void ASandy::InitialiseClass() {}
 void ASandy::DeinitialiseClass() {}
+TMatrix44 lbl_800CE1D0(1.0f, 0.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, -1.0f, 0.0f,
+                      0.0f, 1.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_800CE210(-1.0f, 0.0f, 0.0f, 0.0f,
+                      0.0f, 1.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, -1.0f, 0.0f,
+                      0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_800CE250(1.0f, 0.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, 1.0f, 0.0f,
+                      0.0f, -1.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_800CE290(-1.0f, 0.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, 1.0f, 0.0f,
+                      0.0f, -1.0f, 0.0f, 0.0f,
+                      0.0f, 0.0f, 0.0f, 1.0f);
 TClass ASandy::ms_oClass("ASandy", &APlayerEntity::ms_oClass, ASandy::CreateTObject, ASandy::CreateTObjectInPlace,
                        ASandy::InitialiseClass, ASandy::DeinitialiseClass, 0x10000,
                        sizeof(ASandy), 16);

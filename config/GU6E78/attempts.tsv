@@ -4471,3 +4471,7 @@ fn_7F0A7B44	game/Unk7F0A75D8	7F0A7B44	deepseek-v4.1-flash	2026-12-21	matched	job
 fn_7F0A7E18	game/Unk7F0A75D8	7F0A7E18	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A75D8_ds5 landed
 fn_7F0A7FC4	game/Unk7F0A75D8	7F0A7FC4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A75D8_ds5 landed
 fn_7F0A8074	game/Unk7F0A75D8	7F0A8074	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0A75D8_ds5 landed
+LookAtTarget__9TMatrix44RC8TVector4T1	game/Unk7F16C6FC	7F16D0E4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16C6FC_ds5 landed
+TransformVectorBatched__9TMatrix44P8TVector4RC9TMatrix44PCPC8TVector4i	game/Unk7F16C6FC	7F16D418	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16C6FC_ds5 landed
+RotateVectorBatched__9TMatrix44P8TVector4RC9TMatrix44PC8TVector4i	game/Unk7F16C6FC	7F16D5E8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16C6FC_ds5 landed
+__static_initialization_and_destruction_0	game/Unk7F115954	1300	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F115954_ds5 landed
