@@ -82,6 +82,7 @@ public:
     TBOOL m_bBlockNPC;
     TBOOL m_bBlockEnemies;
     TUINT8 m_aUnkA8[8];
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TBOOL fn_7F0C8EF8(const AEntityParams &a_rParams, TBOOL &a_rOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
@@ -118,3 +119,5 @@ void APropAIBarrier::ProcessParams(const AEntityParams &a_rParams)
 }
 
 void APropAIBarrier::HandleEntityIO(ABaseEntity *, const AEntityIOPacket &) {}
+
+TFLOAT APropAIBarrier::UnkStripped() { return -1.0f; }

@@ -182,6 +182,7 @@ public:
 
     TINT m_iUnk1F0;        // 0x1F0
     TUINT8 m_aUnk1F4[0xc]; // 0x1F4..0x1FF
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TDEFINE_CLASS_NORUNTIME(ATurfGrunt, AEnemy, 0x10000, 1);
@@ -279,3 +280,5 @@ TBOOL ATurfGrunt::Unk7F0DD2C4()
 {
     return TFALSE;
 }
+
+TFLOAT ATurfGrunt::UnkStripped() { return -1.0f; }

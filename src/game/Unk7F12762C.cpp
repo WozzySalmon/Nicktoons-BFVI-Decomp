@@ -101,6 +101,7 @@ public:
     TINT m_iUnk140;
     TINT m_iUnk144;
     TUINT8 m_aUnk148[8];
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 void Unk7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
@@ -155,3 +156,5 @@ TBOOL APropSwitch::Unk7F0C2990()
 {
     return TTRUE;
 }
+
+TFLOAT APropSwitch::UnkStripped() { return -1.0f; }

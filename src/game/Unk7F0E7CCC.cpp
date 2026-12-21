@@ -309,6 +309,7 @@ public:
     virtual void Unk7F0E7E90();
     virtual TFLOAT Unk7F0E7FA8();
     virtual void Unk7F0E7ED8();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TDEFINE_CLASS_EXTERN(AOozeSandGrunt, ASandGruntMissile, 0x10000, 16);
@@ -360,3 +361,5 @@ TFLOAT AOozeSandGrunt::Unk7F0E7FA8()
     return f * f;
 }
 TINT AOozeSandGrunt::Unk7F0E8084() { return 0xd; }
+
+TFLOAT AOozeSandGrunt::UnkStripped() { return -1.0f; }

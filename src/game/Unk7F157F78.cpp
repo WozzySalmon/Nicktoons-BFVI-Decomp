@@ -51,6 +51,7 @@ public:
     TUnk7F15CD84 *m_pUnk08;
     TUINT8 m_aUnk0C[0x2d4];
     TVector4 m_oUnk2E0;
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *AProjectileGenOoze::GetClass() const { return &ms_oClass; }
@@ -76,3 +77,5 @@ void AProjectileGenOoze::Unk7F1580B8()
     fn_7F137BBC(m_pUnk08->m_pUnk178, vUnk);
     Unk7F15D2D4(1);
 }
+
+TFLOAT AProjectileGenOoze::UnkStripped() { return -1.0f; }

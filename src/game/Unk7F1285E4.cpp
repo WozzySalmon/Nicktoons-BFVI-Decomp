@@ -141,6 +141,7 @@ public:
     TINT m_iAnimActivate;            // 0x14c
     TUnk7F166FE4 *m_pUnk150;         // 0x150
     TUINT8 m_aUnk[0xc];              // 0x154..0x15f
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *APropTramp::GetClass() const { return &ms_oClass; }
@@ -209,3 +210,5 @@ void APropTramp::Unk7F128938(TFLOAT a_fUnk)
         }
     }
 }
+
+TFLOAT APropTramp::UnkStripped() { return -1.0f; }

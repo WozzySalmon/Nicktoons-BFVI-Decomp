@@ -37,6 +37,7 @@ public:
     virtual void OnRemoval() __asm__("fn_7F03C908");
 
     TUINT8 m_aUnk[0x28];
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 class TUnk7F04229C : public AGameState {
@@ -484,3 +485,5 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
     lbl_80135138->Unk7F030B7C(0, 0, 0);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
+
+TFLOAT AAppInitState::UnkStripped() { return -1.0f; }
