@@ -61,7 +61,7 @@ public:
 
     virtual void Unk13() __asm__("fn_7F0C9724");
     virtual void Unk15() __asm__("fn_7F0C97F4");
-    virtual ACollisionObject *GetCollisionObject() __asm__("fn_7F0C9A40");
+    virtual ACollisionObject *GetCollisionObject() __asm__("Unk7F0C9A40__16AInvisibleEntity");
     virtual void Unk27() __asm__("fn_7F0C9684");
 
     ACollisionObject *m_pCollisionObject;

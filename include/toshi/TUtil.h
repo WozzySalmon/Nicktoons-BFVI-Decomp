@@ -45,7 +45,7 @@ public:
 
     static void *MemCopy(void *a_pDst, const void *a_pSrc, TUINT a_uiSize);
     static void *MemMove(void *a_pDst, const void *a_pSrc, TUINT a_uiSize);
-    static void *MemSet(void *a_pDst, TINT a_iValue, TUINT a_uiSize);
+    static void *MemSet(void *a_pDst, TINT a_iValue, TUINT a_uiSize) __asm__("fn_7F171B44");
     // Returns memset's result: callers load the size before the address,
     // as for a call whose value is used.
     static void *MemClear(void *a_pDst, TUINT a_uiSize);
@@ -56,7 +56,7 @@ public:
     static TLogFile *GetCurrentLogFile();
     // Formats the text, writes it to the current log file and throws it to
     // the log emitter's listeners.
-    static void Log(const TCHAR *a_szFormat, ...);
+    static void Log(const TCHAR *a_szFormat, ...) __asm__("fn_7F171C30");
 
     void CRCInitialise();
     static TUINT32 CRC32(void *a_pBuffer, TUINT32 a_uiLength);

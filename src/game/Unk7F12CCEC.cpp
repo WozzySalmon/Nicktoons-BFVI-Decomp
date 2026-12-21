@@ -52,7 +52,7 @@ public:
     virtual void Slot20() __asm__("fn_7F0C293C");
     virtual void Slot21() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Slot22() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual void Slot23() __asm__("fn_7F0C9A40");
+    virtual void Slot23() __asm__("Unk7F0C9A40__16AInvisibleEntity");
     virtual void Slot24() __asm__("fn_7F0C297C");
     virtual void Slot25() __asm__("fn_7F0C2988");
     virtual void Slot26() __asm__("fn_7F0C9684");

@@ -34,7 +34,7 @@ public:
     virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual void Unk7F0C9A40() __asm__("fn_7F0C9A40");
+    virtual void Unk7F0C9A40() __asm__("Unk7F0C9A40__16AInvisibleEntity");
     virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
     virtual void Unk7F0C2988() __asm__("fn_7F0C2988");
     virtual void Unk7F0C9684() __asm__("fn_7F0C9684");

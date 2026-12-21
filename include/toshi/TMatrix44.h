@@ -66,7 +66,7 @@ public:
     static TMatrix44 IDENTITY;
     static TMatrix44 ZERO;
 
-    void Identity();
+    void Identity() __asm__("fn_7F16C6FC");
     // this = the inverse of a_rcMatrix, which has no scale.
     void InvertOrthogonal(const TMatrix44 &a_rcMatrix);
     void Transpose(const TMatrix44 &a_rcMatrix);

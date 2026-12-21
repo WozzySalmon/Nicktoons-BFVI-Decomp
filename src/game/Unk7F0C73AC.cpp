@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/T2DList.h"
 
 class ABaseEntity {
 public:
@@ -15,7 +16,57 @@ public:
 class AInvisibleEntity {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x9c];
+public:
+    void *Unk7F0C9A40();
+
+private:
+    TUINT8 m_aUnk90[0x90];
+    void *m_pUnk90;
+    TUINT8 m_aUnk94[0x8];
 };
 
 TDEFINE_CLASS_NORUNTIME(AInvisibleEntity, ABaseEntity, 0x0, 1);
+
+class TUnk7F0C73AC0;
+class TUnk7F0C73AC1;
+
+template <>
+void T2DList<TUnk7F0C73AC0>::Unk7F05EC1C()
+{
+    T2GenericDList::Clear();
+}
+
+template <>
+void T2DList<TUnk7F0C73AC1>::Unk7F05EC1C()
+{
+    T2GenericDList::Clear();
+}
+
+template <>
+TBOOL T2DList<TUnk7F0C73AC0>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+T2DList<TUnk7F0C73AC0>::Iterator::Iterator(const T2DList *a_pList)
+    : m_pNode(a_pList->m_oRoot.m_pNext)
+{
+}
+
+template <>
+TBOOL T2DList<TUnk7F0C73AC1>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+T2DList<TUnk7F0C73AC1>::Iterator::Iterator(const T2DList *a_pList)
+    : m_pNode(a_pList->m_oRoot.m_pNext)
+{
+}
+
+void *AInvisibleEntity::Unk7F0C9A40()
+{
+    return m_pUnk90;
+}

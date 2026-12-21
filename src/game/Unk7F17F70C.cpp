@@ -1,34 +1,75 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// classes TResource and TNullResource: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// TResource and TNullResource (include/toshi/TResource.h), as in
+// OpenBarnyard / Nicktoons Unite!.
+
 #include <new>
-#include "toshi/TObject.h"
+#include "toshi/TResource.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TRenderName.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
 
-class TResource {
-    TDECLARE_CLASS();
+TDEFINE_CLASS(TResource, TObject, 0x10000, 4);
+TDEFINE_CLASS(TNullResource, TResource, 0x10000, 4);
 
-public:
-    TResource() __asm__("fn_7F17F824");
+TResource::TResource()
+{
+    m_eState = 0;
+    m_uiUId = 0;
+    m_szName[0] = '\0';
+}
 
-    TUINT8 m_aUnk[0x28];
-};
+TResource::~TResource()
+{
+    m_eState |= STATE_DEAD;
+}
 
-class TNullResource {
-    TDECLARE_CLASS();
+TBOOL TResource::Create()
+{
+    m_eState |= STATE_CREATED;
+    return TTRUE;
+}
 
-    TUINT8 m_aUnk[0x28];
-};
+void TResource::OnDestroy()
+{
+    m_eState &= ~STATE_CREATED;
+    m_eState |= STATE_DYING;
+}
 
-TClass *TResource::GetClass() const { return &ms_oClass; }
-TObject *TResource::CreateTObject() { return (TObject *)new TResource(); }
-TObject *TResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TResource(); }
-void TResource::InitialiseClass() {}
-void TResource::DeinitialiseClass() {}
-TClass TResource::ms_oClass("TResource", &TObject::ms_oClass, TResource::CreateTObject, TResource::CreateTObjectInPlace,
-                       TResource::InitialiseClass, TResource::DeinitialiseClass, 0x10000,
-                       sizeof(TResource), 4);
+TBOOL TResource::Validate()
+{
+    if (m_eState & STATE_DYING)
+        return TFALSE;
+    m_eState |= STATE_VALID;
+    return TTRUE;
+}
 
-TDEFINE_CLASS_EXTERN(TNullResource, TResource, 0x10000, 4);
+TRenderInterface *TResource::GetRenderer() const
+{
+    return TRenderInterface::GetSingleton();
+}
+
+void TResource::SetName(const TCHAR *a_szName)
+{
+    TCHAR szName[16];
+    if (a_szName == TNULL) {
+        a_szName = szName;
+        szName[0] = 'r';
+        szName[1] = 'e';
+        szName[2] = 's';
+        szName[3] = ':';
+        TStringManager::String8IntToString(m_uiUId, szName + 4, 10);
+    }
+    if (TStringManager::String8Length(a_szName) > MAXNAMELEN)
+        TUtil::Log("[ERROR] %s is to long, needs to be less then %d characters\n", a_szName, MAXNAMELEN);
+    TStringManager::String8Copy(m_szName, a_szName, -1);
+}
+
+void TResource::DestroyResource()
+{
+    GetRenderer()->DestroyResource(this);
+}
+
+inline void TResource::Invalidate()
+{
+    m_eState &= ~STATE_VALID;
+}

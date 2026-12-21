@@ -1,28 +1,7 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class TVertexPoolResource: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// TVertexPoolResource (include/toshi/TVertexPoolResource.h).
 #include <new>
-#include "toshi/TObject.h"
-
-class TVertexPoolResourceInterface : public TObject {
-public:
-    virtual ~TVertexPoolResourceInterface();
-    static TClass ms_oClass;
-};
-
-class TVertexPoolResource : public TVertexPoolResourceInterface {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~TVertexPoolResource();
-
-    TVertexPoolResource() __asm__("fn_7F186E7C");
-
-    TUINT8 m_aUnk[0x5c];
-};
+#include "toshi/TVertexPoolResource.h"
+#include "toshi/TUtil.h"
 
 TClass *TVertexPoolResource::GetClass() const { return &ms_oClass; }
 TObject *TVertexPoolResource::CreateTObject() { return (TObject *)new TVertexPoolResource(); }
@@ -33,4 +12,138 @@ TClass TVertexPoolResource::ms_oClass("TVertexPoolResource", &TVertexPoolResourc
                        TVertexPoolResource::InitialiseClass, TVertexPoolResource::DeinitialiseClass, 0x10000,
                        sizeof(TVertexPoolResource), 4);
 
+TVertexPoolResource::TVertexPoolResource()
+{
+    for (TUINT i = 0; i < 8; i++)
+        m_aUnk3C[i] = 0;
+}
+
 TVertexPoolResource::~TVertexPoolResource() {}
+
+TBOOL TVertexPoolResource::Create(TVertexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxVertices,
+                                  TUINT16 a_uiFlags)
+{
+    if (!TVertexPoolResourceInterface::Create(a_pFactory, a_uiMaxVertices, a_uiFlags))
+        return TFALSE;
+
+    TBOOL bFlag = TFALSE;
+    TVertexFactoryResourceInterface *pFactory = Unk7F187370();
+    TUINT uiNumStreams = pFactory->m_VertexFormat.m_uiNumStreams;
+    TUINT32 uiSize = 0;
+    for (TUINT i = 0; i < uiNumStreams; i++) {
+        m_aUnk3C[i] = uiSize;
+        uiSize += (pFactory->m_VertexFormat.m_aStreamFormats[i].m_uiVertexSize * a_uiMaxVertices + 0x1F) & ~0x1F;
+    }
+
+    if (a_uiFlags & 0x8)
+        bFlag |= TTRUE;
+    TUINT uiType = m_uiFlags & 7;
+
+    switch (uiType) {
+        case 1:
+            m_pUnk5C = new TUnk7F1843AC(uiSize, 0x20, bFlag);
+            break;
+        case 2:
+            m_pUnk5C = new TUnk7F184500(uiSize, 0x20, bFlag);
+            break;
+        case 4:
+            m_pUnk5C = new TUnk7F184738(uiSize, 0x20, bFlag);
+            break;
+    }
+
+    return TTRUE;
+}
+
+void TVertexPoolResource::OnDestroy()
+{
+    if (m_pUnk5C) {
+        m_pUnk5C->Unk20();
+    }
+    TVertexPoolResourceInterface::OnDestroy();
+}
+
+TBOOL TVertexPoolResource::Validate()
+{
+    TUINT8 eState = m_eState;
+    TUINT32 bValid;
+    if ((eState & 2) == 0)
+        bValid = 0;
+    else
+        bValid = eState & 1;
+    TBOOL bResult = TTRUE;
+    if (bValid != 1)
+        bResult = TResource::Validate();
+    return bResult;
+}
+
+void TVertexPoolResource::Invalidate()
+{
+    TUINT8 eState = m_eState;
+    TUINT32 bValid;
+    if ((eState & 2) == 0)
+        bValid = 0;
+    else
+        bValid = eState & 1;
+    if (bValid == 1)
+        m_eState &= ~STATE_VALID;
+}
+
+TBOOL TVertexPoolResource::Lock(LockBuffer *a_pLockBuffer)
+{
+    TINT iLockCount = m_uiLockCount + 1;
+    m_uiLockCount = (TUINT16)iLockCount;
+    if ((TUINT16)iLockCount == 1) {
+        TUINT uiType = m_uiFlags & 7;
+        switch (uiType) {
+            case 1:
+                break;
+            case 2:
+                Validate();
+                break;
+            case 4:
+                Validate();
+                break;
+        }
+
+        TUINT8 *pBase = (TUINT8 *)m_pUnk5C->Unk08();
+        TUINT uiNumStreams = Unk7F187370()->m_VertexFormat.m_uiNumStreams;
+        a_pLockBuffer->uiNumStreams = uiNumStreams;
+        for (TUINT i = 0; i < uiNumStreams; i++)
+            a_pLockBuffer->apStreams[i] = pBase + m_aUnk3C[i];
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void TVertexPoolResource::Unlock(TUINT16 a_uiNewNumVertices)
+{
+    if (m_uiLockCount == 0)
+        return;
+    if (--m_uiLockCount != 0)
+        return;
+
+    m_uiNumVertices = a_uiNewNumVertices;
+
+    TUINT8 *pBase = (TUINT8 *)m_pUnk5C->Unk18();
+    TVertexFactoryFormat *pFormat = &Unk7F187370()->m_VertexFormat;
+    TUINT uiNumStreams = pFormat->m_uiNumStreams;
+    for (TUINT i = 0; i < uiNumStreams; i++) {
+        TUINT32 uiSize = m_uiNumVertices * pFormat->m_aStreamFormats[i].m_uiVertexSize;
+        TUINT32 uiPad = ((uiSize + 0x1F) & ~0x1F) - uiSize;
+
+        if (uiPad)
+            TUtil::MemSet(pBase + m_aUnk3C[i] + uiSize, 0, uiPad);
+    }
+
+    m_pUnk5C->Unk10();
+}
+
+TUINT8 *TVertexPoolResource::Unk7F187318(TUINT a_uiStream)
+{
+    return (TUINT8 *)m_pUnk5C->Unk18() + m_aUnk3C[a_uiStream];
+}
+
+TVertexFactoryResourceInterface *TVertexPoolResource::Unk7F187370() const
+{
+    return m_pFactory;
+}

@@ -188,7 +188,7 @@ int fn_7F07235C(void *) __asm__("fn_7F07235C");
 void *fn_7F0676B4(int) __asm__("Unk7F0676B4__12TUnk7F067140");
 void *fn_7F18ECE0(int, int) __asm__("fn_7F18ECE0");
 void fn_7F177B28(void *, const char *, int) __asm__("fn_7F177B28");
-void fn_7F177BE8(void *, int) __asm__("fn_7F177BE8");
+void fn_7F177BE8(void *, int) __asm__("_._8TString8");
 void fn_7F08B2A8(void *, void *) __asm__("fn_7F08B2A8");
 void fn_7F08A550(void *, int, int, int, int) __asm__("fn_7F08A550");
 

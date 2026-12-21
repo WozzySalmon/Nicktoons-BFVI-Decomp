@@ -16,18 +16,18 @@ class TScene;
 class TSceneObject : public TObject {
 public:
     virtual ~TSceneObject();
-    TSceneObject() __asm__("fn_7F17FF3C");
+    TSceneObject() __asm__("__12TSceneObject");
     static TClass ms_oClass;
 
-    virtual TBOOL Create() __asm__("fn_7F17F8C4");
-    virtual TBOOL Validate() __asm__("fn_7F17F8F0");
-    virtual void Invalidate() __asm__("fn_7F17FB14");
-    virtual void DestroyResource() __asm__("fn_7F17F9BC");
-    virtual void OnDestroy() __asm__("fn_7F17F8DC");
-    virtual TBOOL Update(TScene &a_rScene) __asm__("fn_7F17FFBC");
-    virtual TBOOL Render(TScene &a_rScene) __asm__("fn_7F180034");
-    virtual TBOOL Unk7F1800C4(void *a_pUnk) __asm__("fn_7F1800C4");
-    virtual void Unk7F18014C(TMatrix44 *a_pMatrix) __asm__("fn_7F18014C");
+    virtual TBOOL Create() __asm__("Create__9TResource");
+    virtual TBOOL Validate() __asm__("Validate__9TResource");
+    virtual void Invalidate() __asm__("Invalidate__9TResource");
+    virtual void DestroyResource() __asm__("DestroyResource__9TResource");
+    virtual void OnDestroy() __asm__("OnDestroy__9TResource");
+    virtual TBOOL Update(TScene &a_rScene) __asm__("Update__12TSceneObjectR6TScene");
+    virtual TBOOL Render(TScene &a_rScene) __asm__("Render__12TSceneObjectR6TScene");
+    virtual TBOOL Unk7F1800C4(void *a_pUnk) __asm__("Unk7F1800C4__12TSceneObjectP12TUnk7F1800C4");
+    virtual void Unk7F18014C(TMatrix44 *a_pMatrix) __asm__("Unk7F18014C__12TSceneObjectP9TMatrix44");
 
     TUINT8 m_aUnk[0x2c];
 };

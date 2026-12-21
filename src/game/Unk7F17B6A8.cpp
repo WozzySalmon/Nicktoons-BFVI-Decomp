@@ -6,6 +6,8 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TCameraObject.h"
+#include "toshi/TManagedModel.h"
 
 class TResource : public TObject {
 public:
@@ -25,3 +27,63 @@ public:
 TDEFINE_CLASS_NORUNTIME(TIndexFactoryResourceInterface, TResource, 0x10000, 1);
 
 TIndexFactoryResourceInterface::~TIndexFactoryResourceInterface() {}
+
+TFLOAT TCameraObject::SetNear(TFLOAT a_fNear)
+{
+    TFLOAT fOld = m_fNear;
+    m_fNear = a_fNear;
+    return fOld;
+}
+
+TFLOAT TCameraObject::SetFar(TFLOAT a_fFar)
+{
+    TFLOAT fOld = m_fFar;
+    m_fFar = a_fFar;
+    return fOld;
+}
+
+TFLOAT TCameraObject::GetNear()
+{
+    return m_fNear;
+}
+
+TFLOAT TCameraObject::GetFar()
+{
+    return m_fFar;
+}
+
+TINT TCameraObject::GetScaling()
+{
+    return m_eScaling;
+}
+
+TFLOAT TCameraObject::GetFOV()
+{
+    return m_fFOV;
+}
+
+TFLOAT TCameraObject::GetProjectionCentreX()
+{
+    return m_fCentreX;
+}
+
+TFLOAT TCameraObject::GetProjectionCentreY()
+{
+    return m_fCentreY;
+}
+
+TTransformObject &TCameraObject::GetTransformObject()
+{
+    return m_TransformObject;
+}
+
+TManagedModel::TManagedModel()
+{
+    m_pModel = TNULL;
+}
+
+TBOOL TManagedModel::SetModel(TModel *a_pModel)
+{
+    m_pModel = a_pModel;
+    return TTRUE;
+}

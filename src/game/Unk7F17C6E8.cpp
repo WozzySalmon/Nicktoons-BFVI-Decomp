@@ -1,27 +1,35 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class TIndexPoolResourceInterface: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F17C6E8..0x7F17C8E0: TIndexPoolResourceInterface
+// (include/toshi/TIndexPoolResourceInterface.h), as in OpenBarnyard.
 #include <new>
-#include "toshi/TObject.h"
-
-class TResource : public TObject {
-public:
-    virtual ~TResource();
-    static TClass ms_oClass;
-};
-
-class TIndexPoolResourceInterface : public TResource {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~TIndexPoolResourceInterface();
-
-    TUINT8 m_aUnk[0x34];
-};
+#include "toshi/TIndexPoolResourceInterface.h"
+#include "toshi/TIndexFactoryResourceInterface.h"
 
 TDEFINE_CLASS_NORUNTIME(TIndexPoolResourceInterface, TResource, 0x10000, 1);
 
-TIndexPoolResourceInterface::~TIndexPoolResourceInterface() {}
+TIndexPoolResourceInterface::TIndexPoolResourceInterface()
+{
+    m_pFactory = TNULL;
+    m_uiFlags = 0;
+    m_uiMaxIndices = 0;
+    m_uiNumIndices = 0;
+    m_uiLockCount = 0;
+}
+
+TIndexPoolResourceInterface::~TIndexPoolResourceInterface()
+{
+}
+
+TBOOL TIndexPoolResourceInterface::Create(TIndexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxIndices,
+                                         TUINT16 a_uiFlags)
+{
+    m_pFactory = a_pFactory;
+    m_uiMaxIndices = a_uiMaxIndices;
+    m_uiFlags = a_uiFlags;
+    return TResource::Create();
+}
+
+void TIndexPoolResourceInterface::OnDestroy()
+{
+    m_pFactory->m_uiNumPools -= 1;
+    TResource::OnDestroy();
+}

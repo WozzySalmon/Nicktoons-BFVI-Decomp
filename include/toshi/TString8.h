@@ -12,7 +12,7 @@ public:
     static T2Allocator *GetDefaultAllocatorCB(); // fn_7F29FF84
     static T2Allocator *GetAllocator();          // fn_7F29FF8C
 
-    TString8(T2Allocator *a_pAllocator = TNULL);                                  // fn_7F29FFB4
+    TString8(T2Allocator *a_pAllocator = TNULL) __asm__("fn_7F177A4C");           // fn_7F177A4C
     TString8(TINT a_iLength, T2Allocator *a_pAllocator = TNULL);                  // fn_7F2A0020
     TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL);            // fn_7F2A0090
     TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A00F0
@@ -33,7 +33,7 @@ public:
     void Copy(const TCHAR *a_szSrc, TINT a_iSize = -1);   // fn_7F2A04E4
     void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1); // fn_7F2A0578
     void Copy(const TString8 &a_rSrc, TINT a_iSize = -1); // fn_7F2A0604
-    TString8 &Format(const TCHAR *a_szFormat, ...);       // fn_7F2A0684
+    TString8 &Format(const TCHAR *a_szFormat, ...) __asm__("fn_7F178030"); // fn_7F178030
 
     TINT Compare(const TCHAR *a_szString, TINT a_iLength = -1) const;       // fn_7F2A0744
     TINT CompareNoCase(const TCHAR *a_szString, TINT a_iLength = -1) const; // fn_7F2A077C

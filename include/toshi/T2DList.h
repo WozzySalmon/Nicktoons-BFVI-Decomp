@@ -32,7 +32,7 @@ public:
     Node *PopBack();
 
     // Unlinks every node.
-    void Clear();
+    void Clear() __asm__("fn_7F1733FC");
     TUINT Size() const;
 
     Node m_oRoot; // 0x0

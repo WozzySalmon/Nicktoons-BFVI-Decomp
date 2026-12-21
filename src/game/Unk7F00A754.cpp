@@ -6,6 +6,8 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AMoviePlayer.h"
+#include "game/TUnk80135098.h"
 
 class ARandom {
     TDECLARE_CLASS();
@@ -24,3 +26,15 @@ void ARandom::DeinitialiseClass() {}
 TClass ARandom::ms_oClass("ARandom", &TObject::ms_oClass, ARandom::CreateTObject, ARandom::CreateTObjectInPlace,
                        ARandom::InitialiseClass, ARandom::DeinitialiseClass, 0x10000,
                        sizeof(ARandom), 4);
+
+void AMoviePlayer::OnActivate() {}
+void AMoviePlayer::OnDeactivate() {}
+TBOOL AMoviePlayer::OnUpdate(TFLOAT a_fDeltaTime) { return TTRUE; }
+void AMoviePlayer::Mute(TBOOL a_bMute) { m_bIsMuted = a_bMute; }
+TBOOL AMoviePlayer::IsFullScreen() { return m_bIsFullscreen; }
+TINT AMoviePlayer::Unk1() { return 0; }
+TINT AMoviePlayer::Unk2() { return 0; }
+TINT AMoviePlayer::Unk3() { return 0; }
+void AMoviePlayer::SetHideMovie(TBOOL a_bHide) { m_bIsHidden = a_bHide; }
+
+TBOOL TUnk80135098::Unk7F00A9E4() { return TFALSE; }

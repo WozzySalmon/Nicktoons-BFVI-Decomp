@@ -13,20 +13,20 @@ void PADReset(TUINT a_uiMask) __asm__("fn_800269D4");
 
 class TInputInterface : public TObject {
 public:
-    TInputInterface() __asm__("fn_7F18A078");
+    TInputInterface() __asm__("__15TInputInterface");
     virtual ~TInputInterface() = 0;
 
     virtual TBOOL Initialise() = 0;
     virtual TBOOL Deinitialise() = 0;
-    virtual TBOOL AcquireAll() __asm__("fn_7F18A324");
-    virtual TBOOL UnacquireAll() __asm__("fn_7F18A3CC");
+    virtual TBOOL AcquireAll() __asm__("AcquireAll__15TInputInterface");
+    virtual TBOOL UnacquireAll() __asm__("UnacquireAll__15TInputInterface");
     virtual TBOOL FlushAll() __asm__("fn_7F18A474");
-    virtual void SetExclusiveMode(TBOOL a_bIsExclusive) __asm__("fn_7F18A638");
-    virtual TBOOL GetExclusiveMode() const __asm__("fn_7F18A640");
+    virtual void SetExclusiveMode(TBOOL a_bIsExclusive) __asm__("SetExclusiveMode__15TInputInterfacei");
+    virtual TBOOL GetExclusiveMode() const __asm__("GetExclusiveMode__C15TInputInterface");
     virtual TINT ProcessEvents(TFLOAT a_fDeltaTime) __asm__("fn_7F18A51C");
-    virtual void StopAllRepeats() __asm__("fn_7F18A5C4");
+    virtual void StopAllRepeats() __asm__("StopAllRepeats__15TInputInterface");
 
-    void AddDevice(TInputDevice *a_pDevice) __asm__("fn_7F18A648");
+    void AddDevice(TInputDevice *a_pDevice) __asm__("AddDevice__15TInputInterfaceP12TInputDevice");
     TBOOL ReleaseAllDevices() __asm__("fn_7F18A1F8");
 
     static TClass ms_oClass;

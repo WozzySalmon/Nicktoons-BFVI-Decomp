@@ -1,57 +1,76 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// classes TSceneObject and TNullSceneResource: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F17FE5C-END: TSceneObject.
 #include <new>
-#include "toshi/TObject.h"
+#include "toshi/TNullSceneResource.h"
 
-class TResource : public TObject {
-public:
-    virtual ~TResource();
-    static TClass ms_oClass;
-};
+TDEFINE_CLASS(TSceneObject, TResource, 0x10000, 4);
 
-class TSceneObject : public TResource {
-    TDECLARE_CLASS();
+TDEFINE_CLASS(TNullSceneResource, TSceneObject, 0x10000, 4);
 
-public:
-    virtual ~TSceneObject();
+TSceneObject::TSceneObject()
+{
+    m_uiFlags = 2;
+    m_eState |= STATE_SCENEOBJECT;
+}
 
-    TSceneObject() __asm__("fn_7F17FF3C");
+TSceneObject::~TSceneObject()
+{
+}
 
-    TUINT8 m_aUnk[0x2c];
-};
+TBOOL TSceneObject::Update(TScene &a_rScene)
+{
+    TResource *pFirst = Child();
+    TResource *pNext = TNULL;
+    for (TResource *p = pFirst; p != TNULL; p = pNext) {
+        pNext = p->Next();
+        if (pNext == pFirst)
+            pNext = TNULL;
+        if (p->m_eState & STATE_SCENEOBJECT)
+            ((TSceneObject *)p)->Update(a_rScene);
+    }
+    return TTRUE;
+}
 
-class TNullSceneResource : public TSceneObject {
-    TDECLARE_CLASS();
+TBOOL TSceneObject::Render(TScene &a_rScene)
+{
+    if (m_uiFlags & 2) {
+        TResource *pFirst = Child();
+        TResource *pNext = TNULL;
+        for (TResource *p = pFirst; p != TNULL; p = pNext) {
+            pNext = p->Next();
+            if (pNext == pFirst)
+                pNext = TNULL;
+            if ((p->m_eState & STATE_SCENEOBJECT) && ((TSceneObject *)p)->m_uiFlags & 2)
+                ((TSceneObject *)p)->Render(a_rScene);
+        }
+    }
+    return TTRUE;
+}
 
-public:
-    virtual ~TNullSceneResource();
+TBOOL TSceneObject::Unk7F1800C4(TUnk7F1800C4 *a_pUnk)
+{
+    TResource *pFirst = Child();
+    TResource *pNext = TNULL;
+    for (TResource *p = pFirst; p != TNULL; p = pNext) {
+        pNext = p->Next();
+        if (pNext == pFirst)
+            pNext = TNULL;
+        if (p->m_eState & STATE_SCENEOBJECT)
+            ((TSceneObject *)p)->Unk7F1800C4(a_pUnk);
+        else
+            a_pUnk->m_uiFlags += 1;
+    }
+    return TTRUE;
+}
 
-    TNullSceneResource() __asm__("fn_7F180170");
+void TSceneObject::Unk7F18014C(TMatrix44 *a_pMatrix)
+{
+    a_pMatrix->Identity();
+}
 
-};
+TNullSceneResource::TNullSceneResource()
+{
+}
 
-TClass *TSceneObject::GetClass() const { return &ms_oClass; }
-TObject *TSceneObject::CreateTObject() { return (TObject *)new TSceneObject(); }
-TObject *TSceneObject::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TSceneObject(); }
-void TSceneObject::InitialiseClass() {}
-void TSceneObject::DeinitialiseClass() {}
-TClass TSceneObject::ms_oClass("TSceneObject", &TResource::ms_oClass, TSceneObject::CreateTObject, TSceneObject::CreateTObjectInPlace,
-                       TSceneObject::InitialiseClass, TSceneObject::DeinitialiseClass, 0x10000,
-                       sizeof(TSceneObject), 4);
-
-TSceneObject::~TSceneObject() {}
-
-TClass *TNullSceneResource::GetClass() const { return &ms_oClass; }
-TObject *TNullSceneResource::CreateTObject() { return (TObject *)new TNullSceneResource(); }
-TObject *TNullSceneResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TNullSceneResource(); }
-void TNullSceneResource::InitialiseClass() {}
-void TNullSceneResource::DeinitialiseClass() {}
-TClass TNullSceneResource::ms_oClass("TNullSceneResource", &TSceneObject::ms_oClass, TNullSceneResource::CreateTObject, TNullSceneResource::CreateTObjectInPlace,
-                       TNullSceneResource::InitialiseClass, TNullSceneResource::DeinitialiseClass, 0x10000,
-                       sizeof(TNullSceneResource), 4);
-
-TNullSceneResource::~TNullSceneResource() {}
+TNullSceneResource::~TNullSceneResource()
+{
+}
