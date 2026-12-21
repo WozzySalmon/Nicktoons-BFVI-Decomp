@@ -107,7 +107,7 @@ void fn_7F016050(void *a_pThis) __asm__("fn_7F016050");
 TBOOL fn_7F00AA84(void *a_pObj) __asm__("fn_7F00AA84");
 void fn_7F18BD10(T2GenericDList::Node *a_pNode) __asm__("fn_7F18BD10");
 void fn_7F18BE50(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("fn_7F18BE50");
-void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("fn_7F06F528");
+void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Unk7F06F528__12TUnk7F06F378");
 void Unk7F04E248();
 
 class AHealthMenuState : public AGameState {

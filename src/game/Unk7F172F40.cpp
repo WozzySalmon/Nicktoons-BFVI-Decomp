@@ -7,6 +7,8 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2RedBlackTree.h"
 #include "toshi/T2SList.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2ObjectPool.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 
@@ -350,4 +352,88 @@ TUINT T2GenericSList::Size() const
     for (Node *pIt = Begin(); pIt != End(); pIt = pIt->Next())
         uiSize++;
     return uiSize;
+}
+
+void T2GenericDList::Node::InsertBefore(Node *a_pInsertBefore)
+{
+    m_pNext = a_pInsertBefore;
+    m_pPrev = a_pInsertBefore->m_pPrev;
+    a_pInsertBefore->m_pPrev = this;
+    m_pPrev->m_pNext = this;
+}
+
+void T2GenericDList::Node::InsertAfter(Node *a_pInsertAfter)
+{
+    m_pPrev = a_pInsertAfter;
+    m_pNext = a_pInsertAfter->m_pNext;
+    a_pInsertAfter->m_pNext = this;
+    m_pNext->m_pPrev = this;
+}
+
+void T2GenericDList::Node::Remove()
+{
+    m_pPrev->m_pNext = m_pNext;
+    m_pNext->m_pPrev = m_pPrev;
+    m_pNext = this;
+    m_pPrev = this;
+}
+
+class TUnkPointerVector : public T2GenericDynamicVector {
+public:
+    void PushBack(void *const &a_rValue);
+    void *&Back();
+    void PopBack();
+};
+
+class TUnk7F173460 {
+public:
+    TUnk7F173460(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
+    void Push();
+    void Pop();
+    void Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
+
+    T2Allocator *m_pAllocator; // 0x0
+    TINT m_iItemSize;          // 0x4
+    TINT m_iBlockItems;        // 0x8
+    TINT m_iCount;             // 0xC
+    TUnkPointerVector m_vBlocks; // 0x10
+};
+
+void TUnk7F173460::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+{
+    m_pAllocator = a_pAllocator;
+    m_iItemSize = a_iItemSize;
+    m_iBlockItems = a_iBlockItems;
+    m_iCount = 0;
+}
+
+void *&TUnkPointerVector::Back()
+{
+    return ((void **)m_poElements)[m_iNumElements - 1];
+}
+
+void TUnkPointerVector::PopBack()
+{
+    m_iNumElements--;
+}
+
+TUINT T2GenericObjectPool::GetNumFreeObjects() const
+{
+    TUINT uiNumber = 0;
+    for (UnusedObject *pIt = m_pHead; pIt != TNULL; pIt = pIt->pNextObject)
+        uiNumber++;
+    return uiNumber;
+}
+
+T2GenericObjectPool::UnusedObject *T2GenericObjectPool::GetObject()
+{
+    UnusedObject *pNode = m_pHead;
+    m_pHead = pNode->pNextObject;
+    return pNode;
+}
+
+void T2GenericObjectPool::ReturnObject(UnusedObject *a_pObject)
+{
+    a_pObject->pNextObject = m_pHead;
+    m_pHead = a_pObject;
 }

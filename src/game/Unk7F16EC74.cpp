@@ -10,6 +10,18 @@
 #include "toshi/TRandom.h"
 #include "toshi/TScheduler.h"
 #include "toshi/THPTimer.h"
+#include "toshi/TMath.h"
+
+// The kernel's singleton pointer and its update counter (see TKernelInterface).
+class TKernelInterface {
+public:
+    THPTimer *GetSystemTimer() { return &m_oSysTimer; }
+
+    TUINT8 m_aUnk00[0x28];
+    THPTimer m_oSysTimer; // 0x28
+};
+extern TKernelInterface *g_pKernel __asm__("lbl_801356A4");
+extern TBOOL lbl_80135684;
 
 // The C library functions used here (in main.dol's .text).
 extern "C" {
@@ -215,6 +227,104 @@ TINT TRandom::GetInt(TUINT32 a_iUpper)
     return RandRaw() % a_iUpper;
 }
 
+#define ind(mm, x) (*(TUINT32 *)((TUINT8 *)(mm) + ((x) & ((RANDSIZ - 1) << 2))))
+#define rngstep(mix, a, b, mm, m, m2, r, x)            \
+    {                                                  \
+        x = *m;                                        \
+        a = (a ^ (mix)) + *(m2++);                     \
+        *(m++) = y = ind(mm, x) + a + b;               \
+        *(r++) = b = ind(mm, y >> RANDSIZL) + x;       \
+    }
+
+#define mix(a, b, c, d, e, f, g, h) \
+    {                               \
+        a ^= b << 11;               \
+        d += a;                     \
+        b += c;                     \
+        b ^= c >> 2;                \
+        e += b;                     \
+        c += d;                     \
+        c ^= d << 8;                \
+        f += c;                     \
+        d += e;                     \
+        d ^= e >> 16;               \
+        g += d;                     \
+        e += f;                     \
+        e ^= f << 10;               \
+        h += e;                     \
+        f += g;                     \
+        f ^= g >> 4;                \
+        a += f;                     \
+        g += h;                     \
+        g ^= h << 8;                \
+        b += g;                     \
+        h += a;                     \
+        h ^= a >> 9;                \
+        c += h;                     \
+        a += b;                     \
+    }
+
+#define shuffle(a, b, mm, m, m2, r, x)          \
+    {                                           \
+        rngstep(a << 13, a, b, mm, m, m2, r, x); \
+        rngstep(a >> 6, a, b, mm, m, m2, r, x);  \
+        rngstep(a << 2, a, b, mm, m, m2, r, x);  \
+        rngstep(a >> 16, a, b, mm, m, m2, r, x); \
+    }
+
+void TRandom::Isaac()
+{
+    TUINT32 a, b, x, y, *m, *mm, *m2, *r, *mend;
+    mm = m_pRandmem;
+    r = m_pRandrsl;
+    a = m_uiRandA;
+    b = m_uiRandB + (++m_uiRandC);
+
+    m = mm;
+    mend = m2 = m + (RANDSIZ / 2);
+    while (m < mend) {
+        shuffle(a, b, mm, m, m2, r, x);
+    }
+
+    m2 = mm;
+    while (m2 < mend) {
+        shuffle(a, b, mm, m, m2, r, x);
+    }
+
+    m_uiRandB = b;
+    m_uiRandA = a;
+}
+
+void TRandom::RandInit()
+{
+    TUINT32 a, b, c, d, e, f, g, h;
+    TINT i;
+    TUINT32 *m = m_pRandmem;
+
+    m_uiRandA = m_uiRandB = m_uiRandC = 0;
+
+    a = b = c = d = e = f = g = h = 0x9e3779b9 + m_uiSeed;
+
+    for (i = 0; i < RANDSIZL; i++) {
+        mix(a, b, c, d, e, f, g, h);
+    }
+
+    for (i = 0; i < RANDSIZ; i += 8) {
+        mix(a, b, c, d, e, f, g, h);
+        m[i] = a;
+        m[i + 1] = b;
+        m[i + 2] = c;
+        m[i + 3] = d;
+        m[i + 4] = e;
+        m[i + 5] = f;
+        m[i + 6] = g;
+        m[i + 7] = h;
+    }
+
+    Isaac();
+    m_uiRndCnt = RANDSIZ;
+}
+
 TScheduler::TScheduler()
 {
     m_DeltaTime = 0.0f;
@@ -227,6 +337,78 @@ TScheduler::TScheduler()
     m_DebugDeltaTime = 0.01f;
     m_UseDebugDeltaTimeMult = TFALSE;
     m_DebugDeltaTimeMult = 1.0f;
+}
+
+TScheduler::~TScheduler()
+{
+    DestroyAllTasks();
+}
+
+void TScheduler::DestroyAllTasks()
+{
+    if (m_TaskTree.ChildOfRoot() != TNULL) {
+        DestroyTaskRecurse(m_TaskTree.ChildOfRoot());
+        DestroyDyingTasks(m_TaskTree.ChildOfRoot());
+    }
+}
+
+void TScheduler::Update()
+{
+    if (!lbl_80135684)
+        lbl_80135684 = TTRUE;
+
+    TFLOAT fDeltaTime = g_pKernel->GetSystemTimer()->m_fDelta;
+    m_TotalTime += fDeltaTime;
+    m_uiNumFrames += 1;
+    m_DeltaTime = fDeltaTime;
+
+    if (!(fDeltaTime >= 0.0f))
+        m_DeltaTime = 0.0f;
+    else if (!(fDeltaTime <= m_MaxDeltaTime))
+        m_DeltaTime = m_MaxDeltaTime;
+
+    if (m_UseDebugDeltaTime)
+        m_DeltaTime = m_DebugDeltaTime;
+    if (m_UseDebugDeltaTimeMult)
+        m_DeltaTime *= m_DebugDeltaTimeMult;
+
+    DestroyDyingTasks(m_TaskTree.ChildOfRoot());
+    UpdateActiveTasks(m_TaskTree.ChildOfRoot());
+}
+
+void TScheduler::UpdateActiveTasks(TTask *a_pTask)
+{
+    TTask *pTask = a_pTask;
+    while (pTask != TNULL) {
+        TTask *pNext = pTask->Next();
+        if (pNext == a_pTask)
+            pNext = TNULL;
+        TBOOL bRecurse;
+        if (pTask->IsCreated() == TTRUE && pTask->IsActive() == TTRUE)
+            bRecurse = pTask->OnUpdate(m_DeltaTime);
+        else
+            bRecurse = TTRUE;
+        if (pTask->Child() != TNULL && bRecurse == TTRUE)
+            UpdateActiveTasks(pTask->Child());
+        pTask = pNext;
+    }
+}
+
+void TScheduler::SetDebugSlowTime(TBOOL a_bSlowTime)
+{
+    m_MaxDeltaTime = a_bSlowTime ? 0.005f : 0.25f;
+}
+
+void TScheduler::SetDebugDeltaTimeMult(TBOOL a_bUse, TFLOAT a_fMult)
+{
+    m_UseDebugDeltaTimeMult = a_bUse;
+    m_DebugDeltaTimeMult = a_fMult;
+    TMath::Clip(m_DebugDeltaTimeMult, 0.0f, 100.0f);
+}
+
+TBOOL TScheduler::IsDebugSlowTime() const
+{
+    return m_MaxDeltaTime == 0.005f;
 }
 
 void TScheduler::DeleteTask(TTask *a_pTask)
@@ -327,6 +509,39 @@ void TScheduler::DestroyDyingTasks(TTask *a_pTask)
                 DestroyDyingTasks(pTask->Child());
             }
             pTask = pNext;
+        }
+    }
+}
+
+// TTRUE when the task's parent is a task (not the tree's root).
+static inline TBOOL HasParentTask(TScheduler *a_pScheduler, TTask *a_pParent)
+{
+    return a_pParent != TNULL && a_pParent != a_pScheduler->m_TaskTree.GetRoot();
+}
+
+void TScheduler::DeleteTaskAtomic(TTask *a_pTask)
+{
+    if (a_pTask != TNULL) {
+        TBOOL bCanDelete = TTRUE;
+        TNodeTree<TTask>::TNode *pNode = a_pTask;
+        TTask *pParent = ((a_pTask->m_Tree ? a_pTask->m_Tree->GetRoot() : TNULL) == pNode->Parent())
+                             ? TNULL
+                             : pNode->Parent();
+
+        if (HasParentTask(this, pParent) == TTRUE && pParent->IsDying() == TFALSE)
+            bCanDelete = pParent->OnChildDying(a_pTask);
+
+        if (bCanDelete == TTRUE) {
+            if (a_pTask->Child() != TNULL)
+                DeleteTaskRecurse(a_pTask->Child());
+
+            TClass *pClass = a_pTask->GetClass();
+            a_pTask->OnDestroy();
+            m_TaskTree.Remove(a_pTask, TFALSE);
+            delete a_pTask;
+
+            if (HasParentTask(this, pParent) == TTRUE)
+                pParent->OnChildDied(pClass, a_pTask);
         }
     }
 }

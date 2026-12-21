@@ -7,6 +7,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
+#include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TVector4.h"
 
@@ -28,6 +29,52 @@ private:
 };
 
 TDEFINE_CLASS_NORUNTIME(AInvisibleEntity, ABaseEntity, 0x0, 1);
+
+class TTRB {
+public:
+    TTRB() __asm__("fn_7F170644");
+
+    TUINT32 m_aUnk[0x50];
+};
+
+class TUnk7F005200 {
+public:
+    void Unk7F0063A0(TTRB *a_pTRB, const TCHAR *a_szName) __asm__("fn_7F0063A0");
+};
+
+class TUnk80135080 {
+public:
+    TUnk7F005200 *Unk7F005464(TINT a_iType) __asm__("fn_7F005464");
+    void Unk7F005838(TUnk7F005200 *a_pResource) __asm__("fn_7F005838");
+};
+
+extern TUnk80135080 *lbl_80135080;
+
+class TUnk7F0C73AC {
+public:
+    TUnk7F0C73AC(const TCHAR *a_szPath);
+
+    TUnk7F005200 *m_pUnk00;
+    TTRB *m_pTRB04;
+    TINT m_iUnk08;
+    void *m_pUnk0C;
+    TINT m_iUnk10;
+    TINT m_iUnk14;
+};
+
+TUnk7F0C73AC::TUnk7F0C73AC(const TCHAR *a_szPath)
+    : m_pUnk00(TNULL), m_pTRB04(TNULL), m_iUnk08(0), m_pUnk0C(TNULL), m_iUnk10(0), m_iUnk14(0)
+{
+    m_pTRB04 = new TTRB();
+    m_pUnk00 = lbl_80135080->Unk7F005464(3);
+
+    TString8 strPath(a_szPath);
+    strPath += "LevelData.trb";
+
+    TString8 *pPath = &strPath;
+    m_pUnk00->Unk7F0063A0(m_pTRB04, pPath->m_pBuffer);
+    lbl_80135080->Unk7F005838(m_pUnk00);
+}
 
 class TUnk7F0C73AC0;
 class TUnk7F0C73AC1;

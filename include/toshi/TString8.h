@@ -71,7 +71,7 @@ public:
     TString8 &operator=(const TString8 &a_rSrc);             // fn_7F2A0D0C
     TString8 &operator=(const TCHAR *a_szSrc) __asm__("fn_7F1786AC"); // fn_7F1786AC
     TString8 *operator+=(const TString8 &a_rString);         // fn_7F2A0D74
-    TString8 *operator+=(const TCHAR *a_szString);           // fn_7F2A0DA8
+    TString8 *operator+=(const TCHAR *a_szString) __asm__("fn_7F178714"); // fn_7F178714
     TString8 operator+(const TString8 &a_rString) const;     // fn_7F2A0DDC
     TString8 operator+(const TCHAR *a_szString) const;       // fn_7F2A0E40
     friend TString8 operator+(const TCHAR *a_szString, const TString8 &a_rString); // fn_7F2A0EC4

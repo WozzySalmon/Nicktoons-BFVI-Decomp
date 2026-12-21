@@ -143,12 +143,67 @@ void TUnk7F06A4D8::Unk7F06B3EC() {}
 void TUnk7F06A4D8::Unk7F06B3F0() {}
 
 // GUI element class whose vtable is lbl_80052120.
+class TUnk7F06F378 {
+public:
+    void Unk7F06F528();
+    void Unk7F06F54C(void *a_pUnk) __asm__("fn_7F06F54C");
+
+    TUINT8 m_aUnk00[0x2c];
+    void *m_pUnk2C;
+    TUINT8 m_aUnk30[4];
+    TUnk7F0677D4 m_oUnk34;
+};
+
+class TUnk7F070970 {
+public:
+    void Unk7F070A08(void *a_pUnk, TINT a_iValue) __asm__("fn_7F070A08");
+    void Unk7F070B2C(void *a_pUnk) __asm__("fn_7F070B2C");
+
+    TUINT8 m_aUnk00[0x78];
+};
+
+void TUnk7F06F378::Unk7F06F528()
+{
+    m_oUnk34.Unk7F067B28();
+}
+
+// GUI element class whose vtable is lbl_80052120.
 class TUnk7F0701C0 {
 public:
     void Unk7F070358();
+    void Unk7F07021C(void *a_pUnk);
+    void Unk7F070240(void *a_pUnk);
+    void Unk7F070334(void *a_pUnk, TINT a_iValue);
+    void Unk7F070384();
+
+    TUINT8 m_aUnk00[0x68];
+    TUnk7F06F378 m_oUnk68;
+    TUINT8 m_aUnkC4[0x1c];
+    TUnk7F070970 m_oUnkE0;
+    TUINT8 m_uiUnk158;
 };
 
 void TUnk7F0701C0::Unk7F070358() {}
+
+void TUnk7F0701C0::Unk7F07021C(void *a_pUnk)
+{
+    m_oUnk68.Unk7F06F54C(a_pUnk);
+}
+
+void TUnk7F0701C0::Unk7F070240(void *a_pUnk)
+{
+    m_oUnkE0.Unk7F070B2C(a_pUnk);
+}
+
+void TUnk7F0701C0::Unk7F070334(void *a_pUnk, TINT a_iValue)
+{
+    m_oUnkE0.Unk7F070A08(a_pUnk, a_iValue);
+}
+
+void TUnk7F0701C0::Unk7F070384()
+{
+    m_oUnk68.Unk7F06F528();
+}
 
 // Shared GUI element base class (vtable slots inherited by the unit's GUI
 // element classes).
@@ -300,6 +355,29 @@ void TUnk7F06A028::Unk7F06A3E4(void *a_pUnk)
     m_pUnk2C = a_pUnk;
 }
 
+// GUI class whose vtable is lbl_80051710 (constructors fn_7F06B4D4 and fn_7F06B590).
+class TUnk7F06B4D4 {
+public:
+    void Unk7F06BF38(TINT a_iValue);
+    void Unk7F06C534();
+    void Unk7F06C248() __asm__("fn_7F06C248");
+    void Unk7F06C664(TINT a_iValue) __asm__("fn_7F06C664");
+
+    TUINT8 m_aUnk00[0x134];
+    TINT m_iUnk134;
+};
+
+void TUnk7F06B4D4::Unk7F06BF38(TINT a_iValue)
+{
+    m_iUnk134 = a_iValue;
+    Unk7F06C248();
+}
+
+void TUnk7F06B4D4::Unk7F06C534()
+{
+    Unk7F06C664(1);
+}
+
 // Element class of the pointer T2Vector at +0xdc of TUnk7F06B4D4.
 class TUnk7F0683D0;
 
@@ -329,21 +407,29 @@ TUnk7F069934 *TUnk7F06CD00::Unk7F06CE1C()
     return &m_oUnk4BC;
 }
 
+// Subobject constructed at +0x4bc of TUnk7F06F088 (constructor fn_7F0728C4).
+class TUnk7F0728C4 {
+public:
+    void Unk7F06B0BC(void *a_pUnk, TINT a_iValue) __asm__("fn_7F06B0BC");
+
+    TUINT32 m_uiUnk00;
+};
+
 // Large GUI class whose vtable is lbl_80051B50.
 class TUnk7F06E174 {
 public:
-    void **Unk7F06E16C();
+    TUnk7F0728C4 *Unk7F06E16C();
     void *Unk7F06EA6C();
     void Unk7F06E14C();
     void Unk7F06E9DC() __asm__("fn_7F06E9DC");
 
     TUINT8 m_aUnk00[0x4bc];
-    void *m_pUnk4BC;
+    TUnk7F0728C4 m_oUnk4BC;
 };
 
-void **TUnk7F06E174::Unk7F06E16C()
+TUnk7F0728C4 *TUnk7F06E174::Unk7F06E16C()
 {
-    return &m_pUnk4BC;
+    return &m_oUnk4BC;
 }
 
 void *TUnk7F06E174::Unk7F06EA6C()
@@ -372,12 +458,18 @@ void *TUnk7F06EA74::Unk7F06F080()
 // Derived GUI class whose vtable is lbl_80051D70.
 class TUnk7F06F088 : public TUnk7F06E174 {
 public:
-    void **Unk7F06F370();
+    TUnk7F0728C4 *Unk7F06F370();
+    void Unk7F06F2A0(void *a_pUnk, TINT a_iValue);
 };
 
-void **TUnk7F06F088::Unk7F06F370()
+TUnk7F0728C4 *TUnk7F06F088::Unk7F06F370()
 {
-    return &m_pUnk4BC;
+    return &m_oUnk4BC;
+}
+
+void TUnk7F06F088::Unk7F06F2A0(void *a_pUnk, TINT a_iValue)
+{
+    m_oUnk4BC.Unk7F06B0BC(a_pUnk, a_iValue);
 }
 
 // GUI class whose vtable is lbl_80052350.
@@ -516,6 +608,20 @@ void TUnk7F06CE24::Unk7F06DC50(TUINT32 a_uiColor)
 {
     for (TINT i = 4; i >= 0; i--)
         m_aUnk1D4[i].m_uiUnk44 = a_uiColor;
+}
+
+template <>
+void T2Vector<TUnk7F0683D0 *, 10>::PushBack(TUnk7F0683D0 * const &a_rItem)
+{
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
+}
+
+template <>
+void T2Vector<TUnk7F06E174 *, 10>::PushBack(TUnk7F06E174 * const &a_rItem)
+{
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
 }
 
 template <>

@@ -39,7 +39,7 @@ struct TUnk7F0492D8Global {
 
 struct TUnk7F0492D8C0 {
     TUINT8 m_aUnk[0xf4];
-    void fn_7F06F528() __asm__("fn_7F06F528");
+    void fn_7F06F528() __asm__("Unk7F06F528__12TUnk7F06F378");
 };
 
 struct TUnk7F0492D8Big {

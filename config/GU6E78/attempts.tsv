@@ -4696,3 +4696,45 @@ fn_7F17CEF4	game/Unk7F17CE28	7F17CEF4	deepseek-v4.1-flash	2026-12-21	rejected	jo
 fn_7F17E538	game/Unk7F17CE28	7F17E538	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F17CE28_ds5 rejected report got worse
 fn_7F17E114	game/Unk7F17CE28	7F17E114	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F17CE28_ds5 rejected report got worse
 fn_7F182690	game/Unk7F1818E0	7F182690	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F1818E0_ds5
+PushBack__t8T2Vector2ZP12TUnk7F0683D0i10RCP12TUnk7F0683D0	game/Unk7F065C84	7F06CCD4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+PushBack__t8T2Vector2ZP12TUnk7F06E174i10RCP12TUnk7F06E174	game/Unk7F065C84	7F06A1F0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+Unk7F06F528__12TUnk7F06F378	game/Unk7F065C84	7F06F528	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F06BF38	game/Unk7F065C84	7F06BF38	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F06C534	game/Unk7F065C84	7F06C534	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F06F2A0	game/Unk7F065C84	7F06F2A0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F07021C	game/Unk7F065C84	7F07021C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F070240	game/Unk7F065C84	7F070240	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F070334	game/Unk7F065C84	7F070334	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F070384	game/Unk7F065C84	7F070384	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds6 landed
+fn_7F0FF6D8	game/Unk7F0FEF50	7F0FF6D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FEF50_ds6 landed
+fn_7F109114	game/Unk7F0FEF50	7F109114	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FEF50_ds6 landed
+fn_7F109F9C	game/Unk7F0FEF50	7F109F9C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FEF50_ds6 landed
+fn_7F10B95C	game/Unk7F0FEF50	7F10B95C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FEF50_ds6 landed
+fn_7F10C1B8	game/Unk7F0FEF50	7F10C1B8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0FEF50_ds6 landed
+Delete__9TFreeListPv	game/Unk7F168878	7F168FA0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+Destroy__12TApplication	game/Unk7F168878	7F168A84	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+GetBuckets__10THashTable	game/Unk7F168878	7F16942C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+Lerp__5TMathfff	game/Unk7F168878	7F169B94	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+OnCreate__12TApplicationiPPc	game/Unk7F168878	7F168A94	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+OnUpdate__12TApplicationf	game/Unk7F168878	7F168AAC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+SetItemCompareFunction__10THashTablePFPvPvi_i	game/Unk7F168878	7F16921C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+SetItemHashFunction__10THashTablePFPvii_Ul	game/Unk7F168878	7F16920C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+Wrap__5TMathRiii	game/Unk7F168878	7F169D2C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+_._9TFreeList	game/Unk7F168878	7F168F30	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
+Back__17TUnkPointerVector	game/Unk7F172F40	7F173654	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+GetNumFreeObjects__C19T2GenericObjectPool	game/Unk7F172F40	7F173A14	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+GetObject__19T2GenericObjectPool	game/Unk7F172F40	7F173A38	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+Init__12TUnk7F173460P11T2Allocatorii	game/Unk7F172F40	7F1735D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+InsertAfter__Q214T2GenericDList4NodePQ214T2GenericDList4Node	game/Unk7F172F40	7F1733BC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+InsertBefore__Q214T2GenericDList4NodePQ214T2GenericDList4Node	game/Unk7F172F40	7F1733A0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+PopBack__17TUnkPointerVector	game/Unk7F172F40	7F17366C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+Remove__Q214T2GenericDList4Node	game/Unk7F172F40	7F1733D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+ReturnObject__19T2GenericObjectPoolPQ219T2GenericObjectPool12UnusedObject	game/Unk7F172F40	7F173A4C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+DestroyAllTasks__10TScheduler	game/Unk7F16EC74	7F16F368	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+UpdateActiveTasks__10TSchedulerP5TTask	game/Unk7F16EC74	7F16F484	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+Update__10TScheduler	game/Unk7F16EC74	7F16F3AC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+_._10TScheduler	game/Unk7F16EC74	7F16F1A4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+fn_7F16ED30	game/Unk7F16EC74	7F16ED30	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+fn_7F16EF78	game/Unk7F16EC74	7F16EF78	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+fn_7F16F724	game/Unk7F16EC74	7F16F724	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
+__12TUnk7F0C73ACPCc	game/Unk7F0C73AC	7F0C73AC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds6 landed
