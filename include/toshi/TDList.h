@@ -127,7 +127,7 @@ public:
     };
 
     // Inserts the node after the nodes with the same or a lower priority.
-    void Insert(TNode *a_pNode);
+    void Insert(TNode *a_pNode) __asm__("fn_7F168C10");
 };
 
 template <class T>

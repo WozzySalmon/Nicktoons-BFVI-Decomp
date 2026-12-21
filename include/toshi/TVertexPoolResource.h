@@ -29,7 +29,7 @@ public:
 // The single buffer: 0x1C bytes.
 class TUnk7F1843AC : public TUnk7F184240 {
 public:
-    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("fn_7F1843AC");
+    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B39D4UiUii");
     virtual ~TUnk7F1843AC();
 
     virtual TUINT8 *Unk08();
@@ -40,7 +40,7 @@ public:
 // Two buffers, alternating; the pointers are at 0x20 and 0x28.
 class TUnk7F184500 : public TUnk7F184240 {
 public:
-    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("fn_7F184500");
+    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3B28UiUii");
     virtual ~TUnk7F184500();
 
     virtual TUINT8 *Unk08();
@@ -61,7 +61,7 @@ public:
 // One buffer, with a second 0x1C-byte field.
 class TUnk7F184738 : public TUnk7F184240 {
 public:
-    TUnk7F184738(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("fn_7F184738");
+    TUnk7F184738(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3DA0UiUii");
     virtual ~TUnk7F184738();
 
     virtual TUINT8 *Unk08();

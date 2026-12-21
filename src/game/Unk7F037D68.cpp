@@ -68,11 +68,11 @@ public:
 
 class TOrderTable {
 public:
-    TOrderTable() __asm__("fn_7F183824");
+    TOrderTable() __asm__("__11TOrderTable");
     ~TOrderTable();
-    TBOOL Create(TShader *a_pShader, TINT a_iPriority) __asm__("fn_7F183AA4");
-    TRegMaterial *RegisterMaterial(TMaterial *a_pMaterial) __asm__("fn_7F183AE8");
-    void DeregisterMaterial(TRegMaterial *a_pRegMaterial) __asm__("fn_7F183BC4");
+    TBOOL Create(TShader *a_pShader, TINT a_iPriority) __asm__("Create__11TOrderTableP7TShaderi");
+    TRegMaterial *RegisterMaterial(TMaterial *a_pMaterial) __asm__("RegisterMaterial__11TOrderTableP9TMaterial");
+    void DeregisterMaterial(TRegMaterial *a_pRegMaterial) __asm__("DeregisterMaterial__11TOrderTableP12TRegMaterial");
 
     TUINT8 m_aUnk[0x14];
 };
@@ -85,7 +85,7 @@ class TRenderPacket;
 
 class TRegMaterial {
 public:
-    TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("fn_7F183ECC");
+    TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("AddRenderPacket__12TRegMaterialP5TMesh");
 };
 
 class TRenderContext {
@@ -105,7 +105,7 @@ public:
 
 class TRenderPacket {
 public:
-    void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F184038");
+    void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("SetModelViewMatrix__13TRenderPacketRC9TMatrix44");
 
     TUINT8 m_aUnk00[0x50];
     TUINT32 m_uiUnk50;

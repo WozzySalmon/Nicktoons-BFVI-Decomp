@@ -28,7 +28,7 @@ public:
 
 class TUnk7F184240 : public TUnk7F183908 {
 public:
-    TUnk7F184240() __asm__("fn_7F184240");
+    TUnk7F184240() __asm__("__12TUnk7F2B38EC");
     virtual void *Unk08();
     virtual void Unk10();
     virtual void *Unk18();
@@ -39,12 +39,12 @@ public:
 
 class TUnk7F1843AC : public TUnk7F184240 {
 public:
-    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("fn_7F1843AC");
+    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B39D4UiUii");
 };
 
 class TUnk7F184500 : public TUnk7F184240 {
 public:
-    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("fn_7F184500");
+    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3B28UiUii");
 
     TINT16 m_uiNumBuffers; // 0x1C
     TINT16 m_uiCurrent;    // 0x1E
@@ -57,7 +57,7 @@ public:
 
 class TUnk7F184738 : public TUnk7F184240 {
 public:
-    TUnk7F184738(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("fn_7F184738");
+    TUnk7F184738(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3DA0UiUii");
 
     TUINT32 m_uiUnk1C; // 0x1C
     TUINT32 m_uiUnk20; // 0x20
