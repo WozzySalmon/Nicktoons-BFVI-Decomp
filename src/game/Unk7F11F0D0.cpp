@@ -74,6 +74,7 @@ public:
 
     TINT m_iType;
     TUINT8 m_aUnkA4[0xc];
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *APropClimbable::GetClass() const { return &ms_oClass; }
@@ -107,3 +108,5 @@ void APropClimbable::Unk7F0C210C(TFLOAT a_fValue) {
 }
 
 void APropClimbable::Unk7F0C2938() {}
+
+TFLOAT APropClimbable::UnkStripped() { return -1.0f; }

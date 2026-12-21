@@ -71,6 +71,7 @@ public:
     virtual ~ATucker();
     virtual void Create();
     virtual const TCHAR *GetModelName();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *ATucker::GetClass() const { return &ms_oClass; }
@@ -96,3 +97,5 @@ const TCHAR *ATucker::GetModelName()
 {
     return m_pTypeData->m_pTRBData->m_szModelName;
 }
+
+TFLOAT ATucker::UnkStripped() { return -1.0f; }

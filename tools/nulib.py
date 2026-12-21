@@ -158,6 +158,10 @@ def function_address(unit, name):
     return resolve_address(_fn_cache["idx"], _fn_cache["code"].get(unit), name)
 
 
+# The comment in configure.py after which it lists class_stubs.txt's units.
+STUB_ANCHOR = "            # Stub sources with only the class registration (tools/gen_class_stubs.py).\n"
+
+
 def configure_status():
     """{unit: "Matching" | "NonMatching" | ...} for every Object(...) in configure.py."""
     text = (ROOT / "configure.py").read_text()
@@ -166,9 +170,16 @@ def configure_status():
 
 def set_matching(unit, matching):
     """Switch `unit` between Object(Matching) and Object(NonMatching) in configure.py.
-    Returns False when the unit isn't there in the other state."""
+    Returns False when the unit isn't there in the other state. A unit that is
+    still in class_stubs.txt moves to configure.py when it becomes Matching."""
     path = ROOT / "configure.py"
     text = path.read_text()
+    stubs = CONFIG / "class_stubs.txt"
+    lines = stubs.read_text().splitlines(keepends=True)
+    if matching and f"{unit}.cpp\n" in lines:
+        path.write_text(text.replace(STUB_ANCHOR, f'            Object(Matching, "{unit}.cpp"),\n' + STUB_ANCHOR, 1))
+        stubs.write_text("".join(l for l in lines if l != f"{unit}.cpp\n"))
+        return True
     a, b = ("NonMatching", "Matching") if matching else ("Matching", "NonMatching")
     # no closing parenthesis: some units carry options (cflags=...)
     pat = re.compile(r'Object\(' + a + r', ("' + re.escape(unit) + r'\.(?:cpp|c|s)")')

@@ -141,6 +141,7 @@ public:
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
 
     TUINT8 m_aUnk[0x9c];
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *APropWaterSoak::GetClass() const { return &ms_oClass; }
@@ -169,3 +170,5 @@ void APropWaterSoak::Unk7F0C2938(TObject *a_pObject, TINT *a_pState)
         }
     }
 }
+
+TFLOAT APropWaterSoak::UnkStripped() { return -1.0f; }

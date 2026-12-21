@@ -113,6 +113,8 @@ TClass AInGameLeaveState::ms_oClass("AInGameLeaveState", &ABaseMenuState::ms_oCl
 
 AInGameLeaveState::AInGameLeaveState() {}
 
+AInGameLeaveState::~AInGameLeaveState() {}
+
 void AInGameLeaveState::OnInsertion()
 {
     void *pText1 = fn_7F18ECE0(lbl_80135774, 0x2e);
@@ -151,5 +153,3 @@ void AInGameLeaveState::OnRemoval()
     }
     ABaseMenuState::OnRemoval();
 }
-
-AInGameLeaveState::~AInGameLeaveState() {}

@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nulib import split_labels  # noqa: E402
+from nulib import STUB_ANCHOR, split_labels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "config/GU6E78"
@@ -51,7 +51,7 @@ SECTIONS = {
     ".sbss": (0x80136180, 0x801369A0),
     ".sdata2": (0x801369A0, 0x80138240),
 }
-GAME_ANCHOR = "            # Stub sources with only the class registration (tools/gen_class_stubs.py).\n"
+GAME_ANCHOR = STUB_ANCHOR
 TOSHI_ANCHOR = "            # Toshi engine units (tools/link_unit.py inserts here).\n"
 
 

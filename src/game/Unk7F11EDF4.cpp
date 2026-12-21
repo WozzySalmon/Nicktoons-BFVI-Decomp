@@ -71,6 +71,7 @@ public:
 
     TINT m_iUnkA0;
     TUINT8 m_aUnkA4[0xc];
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *APropCheckpoint::GetClass() const { return &ms_oClass; }
@@ -90,12 +91,12 @@ APropCheckpoint::APropCheckpoint()
 
 APropCheckpoint::~APropCheckpoint() {}
 
-void APropCheckpoint::Unk7F11EF08() {}
-
 void APropCheckpoint::Unk7F11EEE8(TUnk7F069E78 *a_pProperties)
 {
     AInvisibleEntity::Unk7F11EEE8(a_pProperties);
 }
+
+void APropCheckpoint::Unk7F11EF08() {}
 
 void APropCheckpoint::Unk7F11EF0C(TObject *a_pObject, TINT *a_piState)
 {
@@ -119,3 +120,5 @@ void APropCheckpoint::Unk7F11EF0C(TObject *a_pObject, TINT *a_piState)
         m_iUnkA0 = 0;
     }
 }
+
+TFLOAT APropCheckpoint::UnkStripped() { return -1.0f; }
