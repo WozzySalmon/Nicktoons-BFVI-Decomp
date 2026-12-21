@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/T2SList.h"
 
 class AGameState {
 public:
@@ -34,10 +35,39 @@ TClass ASoundDebugState::ms_oClass("ASoundDebugState", &AGameState::ms_oClass, A
 // base (vptr at 0x8, after two base words) and five concrete subclasses;
 // their real names are unknown, so they are named by their key function's
 // address (TUnk<address>), and unknown virtuals by vtable slot.
-class TUnk7F0129BC {
-public:
-    TUINT8 m_aUnk[8];
+class TUnk7F0129BC;
 
+class TUnk801350BC {
+public:
+    void Unk7F011EB8() __asm__("fn_7F011EB8");
+    TBOOL Unk7F01246C() __asm__("fn_7F01246C");
+    void Unk7F0124D8() __asm__("fn_7F0124D8");
+    void Unk7F01252C(TINT a_iUnk);
+    void Unk7F01259C(TFLOAT a_fUnk) __asm__("fn_7F01259C");
+    TBOOL Unk7F0125FC() __asm__("fn_7F0125FC");
+    void Unk7F012614(TINT a_iUnk) __asm__("fn_7F012614");
+    void Unk7F0128FC();
+    TBOOL Unk7F012960(TINT a_iUnk) __asm__("fn_7F012960");
+    TBOOL Unk7F011D2C(TUnk7F0129BC *a_pObj) __asm__("fn_7F011D2C");
+
+    TINT m_iUnk00;   // 0x0
+    TINT m_iUnk04;   // 0x4
+    TINT m_iUnk08;   // 0x8
+    TINT m_iUnk0C;   // 0xc
+    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fUnk14; // 0x14
+    TINT m_iUnk18;   // 0x18
+    TUINT8 m_aUnk1C[0x38];
+};
+
+class TUnk7F0129BCBase {
+public:
+    T2GenericSList::Node m_oNode; // 0x0
+    TUnk801350BC *m_pUnk04;       // 0x4
+};
+
+class TUnk7F0129BC : public TUnk7F0129BCBase {
+public:
     virtual ~TUnk7F0129BC();                // slot 1
     virtual void Unk2() = 0;                // slot 2
     virtual TBOOL Unk3(TFLOAT) = 0;         // slot 3
@@ -57,11 +87,13 @@ class TUnk7F012ADC : public TUnk7F0129BC {
 public:
     virtual ~TUnk7F012ADC();                // slot 1
     virtual void Unk2();                    // slot 2
-    virtual TBOOL Unk3(TFLOAT);             // slot 3
+    virtual TBOOL Unk3(TFLOAT) __asm__("fn_7F012B8C");             // slot 3
     virtual TINT Unk4();                    // slot 4
     virtual TINT Unk5();                    // slot 5
 
     TINT m_iUnk0C;
+    TFLOAT m_fUnk10;
+    TFLOAT m_fUnk14;
 };
 
 class TUnk7F012C34 : public TUnk7F0129BC {
@@ -70,25 +102,35 @@ public:
     virtual void Unk2();                    // slot 2
     virtual TBOOL Unk3(TFLOAT);             // slot 3
     virtual TINT Unk4();                    // slot 4
+
+    TFLOAT m_fUnk0C;
+    TFLOAT m_fUnk10;
 };
 
 class TUnk7F012D38 : public TUnk7F0129BC {
 public:
     virtual ~TUnk7F012D38();                // slot 1
     virtual void Unk2();                    // slot 2
-    virtual TBOOL Unk3(TFLOAT);             // slot 3
+    virtual TBOOL Unk3(TFLOAT) __asm__("fn_7F012DE8");             // slot 3
     virtual TINT Unk4();                    // slot 4
+
+    TFLOAT m_fUnk0C;
+    TFLOAT m_fUnk10;
 };
 
 class TUnk7F012E98 : public TUnk7F0129BC {
 public:
     virtual ~TUnk7F012E98();                // slot 1
     virtual void Unk2();                    // slot 2
-    virtual TBOOL Unk3(TFLOAT);             // slot 3
+    virtual TBOOL Unk3(TFLOAT) __asm__("fn_7F012F50");             // slot 3
     virtual TINT Unk4();                    // slot 4
     virtual TINT Unk5();                    // slot 5
 
     TINT m_iUnk0C;
+    TINT m_iUnk10;
+    TFLOAT m_fUnk14;
+    TFLOAT m_fUnk18;
+    TINT m_iUnk1C;
 };
 
 TINT TUnk7F0129BC::Unk5()
@@ -140,25 +182,55 @@ TINT TUnk7F012E98::Unk5()
 }
 
 // Audio manager singleton (lbl_801350BC).
-class TUnk801350BC {
-public:
-    void Unk7F011EB8() __asm__("fn_7F011EB8");
-    void Unk7F01252C(TINT a_iUnk);
-    void Unk7F012614(TINT a_iUnk) __asm__("fn_7F012614");
-    void Unk7F0128FC();
-
-    TINT m_iUnk00;   // 0x0
-    TINT m_iUnk04;   // 0x4
-    TINT m_iUnk08;   // 0x8
-    TINT m_iUnk0C;   // 0xc
-    TFLOAT m_fUnk10; // 0x10
-    TFLOAT m_fUnk14; // 0x14
-    TINT m_iUnk18;   // 0x18
-    TUINT8 m_aUnk1C[0x38];
-};
-
 TINT fn_7F015AA4(TINT a_iUnk) __asm__("fn_7F015AA4");
 void fn_7F1ADDA8() __asm__("fn_7F1ADDA8");
+
+TBOOL TUnk7F012ADC::Unk3(TFLOAT a_fDelta)
+{
+    if (m_fUnk14 <= 0.0f)
+        return TTRUE;
+    if (!m_pUnk04->Unk7F0125FC())
+        return TTRUE;
+    m_fUnk10 += a_fDelta;
+    if (m_fUnk10 < m_fUnk14) {
+        m_pUnk04->Unk7F01259C(m_fUnk10 / m_fUnk14);
+        return TFALSE;
+    }
+    m_pUnk04->Unk7F01259C(1.0f);
+    return TTRUE;
+}
+
+TBOOL TUnk7F012D38::Unk3(TFLOAT a_fDelta)
+{
+    if (!m_pUnk04->Unk7F0125FC())
+        return TTRUE;
+    if (m_fUnk10 <= 0.0f)
+        return TTRUE;
+    if (!m_pUnk04->Unk7F0125FC())
+        return TTRUE;
+    m_fUnk0C += a_fDelta;
+    if (m_fUnk0C < m_fUnk10) {
+        m_pUnk04->Unk7F01259C(m_fUnk0C / m_fUnk10);
+        return TFALSE;
+    }
+    m_pUnk04->Unk7F01259C(1.0f);
+    return TTRUE;
+}
+
+TBOOL TUnk7F012E98::Unk3(TFLOAT a_fDelta)
+{
+    if (m_fUnk18 <= 0.0f)
+        return TTRUE;
+    if (!m_pUnk04->Unk7F0125FC())
+        return TTRUE;
+    m_fUnk14 += a_fDelta;
+    if (m_fUnk14 < m_fUnk18) {
+        m_pUnk04->Unk7F01259C(m_fUnk14 / m_fUnk18);
+        return TFALSE;
+    }
+    m_pUnk04->Unk7F01259C(1.0f);
+    return TTRUE;
+}
 
 void TUnk801350BC::Unk7F01252C(TINT a_iUnk)
 {

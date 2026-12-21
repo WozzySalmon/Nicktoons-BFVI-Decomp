@@ -137,7 +137,7 @@ public:
     virtual void UnkSlot12() __asm__("fn_7F15F604");
     virtual void UnkSlot13() __asm__("fn_7F15FD00");
     virtual void UnkSlot14() __asm__("fn_7F15EF58");
-    virtual void UnkSlot15() __asm__("fn_7F15FE18");
+    virtual void UnkSlot15() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
     virtual void UnkSlot16() __asm__("fn_7F0CFCE4");
     virtual void UnkSlot17() __asm__("fn_7F0D00C8");
     virtual void UnkSlot18() __asm__("fn_7F15EFB8");
@@ -194,7 +194,7 @@ public:
     virtual void UnkSlot01() __asm__("fn_7F160544");
     virtual void UnkSlot02() __asm__("fn_7F1604B0");
     virtual void UnkSlot03() __asm__("fn_7F0D4328");
-    virtual void UnkSlot04() __asm__("fn_7F0C4B9C");
+    virtual void UnkSlot04() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void Unk7F0E0EA8();
     virtual void UnkSlot06() __asm__("fn_7F0D41F4");
     virtual void UnkSlot07() __asm__("fn_7F161390");

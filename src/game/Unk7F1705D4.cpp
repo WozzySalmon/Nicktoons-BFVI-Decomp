@@ -9,10 +9,13 @@
 #include "toshi/TString8.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
+#include "game/TUnk800CFEA0.h"
 
 extern "C" {
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 int memcmp(const void *a_pA, const void *a_pB, unsigned int a_uiSize);
+void fn_80013F34(void *a_pData, TUINT a_uiSize);
 }
 
 // --- TMutexLock ---
@@ -79,28 +82,6 @@ TTRB::ERROR TTRB::Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnknown)
     return ERROR_OK;
 }
 
-TTRB::ERROR TTRB::Load(TFile *a_pFile, TUINT32 a_uiUnknown)
-{
-    if (m_oTTSFI.Open(a_pFile) != ERROR_OK)
-        return ERROR_NO_HEADER;
-
-    TFORM *pForm = (TFORM *)&m_oTTSFI.m_uiMagic;
-    if (m_oTTSFI.m_uiMagic != TFOURCC('T', 'R', 'B', 'F')) {
-        m_oTTSFI.Close();
-        return ERROR_NOT_TRBF;
-    }
-
-    m_uiUnk = a_uiUnknown;
-
-    if (!ProcessForm(m_oTTSFI, pForm)) {
-        m_oTTSFI.Close();
-        return ERROR_PARSE_ERROR;
-    }
-
-    m_oTTSFI.Close();
-    return ERROR_OK;
-}
-
 void TTRB::Close()
 {
     if (m_pHeader != TNULL) {
@@ -114,6 +95,7 @@ void TTRB::Close()
     }
 
     DeleteSymbolTable();
+    m_oTTSFI.Close();
 }
 
 TBOOL TTRB::ProcessForm(TTSFI &a_rTTSF, TFORM *a_pForm)
@@ -227,6 +209,12 @@ TBOOL TTRB::ProcessForm(TTSFI &a_rTTSF, TFORM *a_pForm)
             a_rTTSF.SkipHunk();
             break;
         }
+    }
+
+    SecInfo *pSect = (SecInfo *)(m_pHeader + 1);
+    for (TINT i = 0; i < m_pHeader->m_iSectionCount; i++, pSect++) {
+        if (pSect->m_pData != TNULL)
+            fn_80013F34(pSect->m_pData, pSect->m_uiSize);
     }
 
     a_rTTSF.PopForm();
@@ -411,11 +399,9 @@ TUINT32 TTSFI::Open(TFile *a_pFile)
 
 void TTSFI::Close()
 {
-    if (m_pFile != TNULL) {
-        PopForm();
-        if (!m_bExternalFile)
-            m_pFile->Destroy();
-    }
+    PopForm();
+    if (m_pFile != TNULL && !m_bExternalFile)
+        m_pFile->Destroy();
 
     m_pFile = TNULL;
     m_uiFileInfoCount = 0;
@@ -512,3 +498,17 @@ TUINT32 TTSFI::PopForm()
     m_uiReadPos = m_pFile->Tell() - m_aFileInfo[m_uiFileInfoCount].m_uiFileStartOffset;
     return SkipHunk();
 }
+
+// --- TUnk800CFEA0 ---
+
+TUnk800CFEA0::TUnk800CFEA0()
+{
+    m_iUnk00 = 0;
+    TUtil::MemSet(m_aUnk04, 0, sizeof(m_aUnk04));
+}
+
+TUnk800CFEA0::~TUnk800CFEA0()
+{
+}
+
+TUnk800CFEA0 lbl_800CFEA0;

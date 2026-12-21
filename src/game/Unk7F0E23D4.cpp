@@ -34,7 +34,7 @@ class AFuriousFlora;
 
 class TUnk7F0E31D0 {
 public:
-    TUnk7F0E31D0(AFuriousFlora *a_pOwner) __asm__("fn_7F0E31D0");
+    TUnk7F0E31D0(AFuriousFlora *a_pOwner) __asm__("__12TUnk7F0E31D0P18TUnk7F0E31D0Entity");
     TUINT8 m_aUnk[0xf0];
 };
 

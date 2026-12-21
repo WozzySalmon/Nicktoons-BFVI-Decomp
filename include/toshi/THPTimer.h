@@ -14,7 +14,7 @@ public:
     ~THPTimer();
 
     void Reset();
-    void Update();
+    void Update() __asm__("fn_7F1694A8");
     TFLOAT GetDelta() const;
     TUINT32 GetRaw32() { return fn_8001B5F0(); }
 

@@ -46,7 +46,7 @@ public:
     ~TGenericDList() { RemoveAll(); }
 
     // Unlinks every node.
-    void RemoveAll();
+    void RemoveAll() __asm__("fn_7F168BD4");
 
     TNode *Begin() const { return m_oRoot.m_pNext; }
     TNode *End() const { return const_cast<TNode *>(&m_oRoot); }

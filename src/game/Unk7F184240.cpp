@@ -3,6 +3,9 @@
 #include <new>
 #include "toshi/TUnk7F2B38EC.h"
 #include "toshi/TMemory.h"
+#include "toshi/TDList.h"
+
+TGenericDList lbl_801363A0;
 
 extern "C" void fn_80013F34(void *a_pAddr, TUINT a_uiSize); // DCFlushRange
 

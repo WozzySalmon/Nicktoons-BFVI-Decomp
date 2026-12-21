@@ -39,7 +39,7 @@ public:
 
     // How many nodes the tree has. The game has one copy per map type, the
     // first one (at fn_7F0062E4) is called by every user in this game.
-    TINT GetNumElements() const;
+    TINT GetNumElements() const __asm__("fn_7F014A84");
 
     static T2GenericRedBlackTreeNode ms_oNil;
 

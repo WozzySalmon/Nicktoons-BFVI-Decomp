@@ -129,13 +129,13 @@ public:
 class TUnk7F0CA7E8 : public TObject {
 public:
     virtual TBOOL Unk7F0CA81C() __asm__("fn_7F0CA81C");
-    virtual TINT Unk7F07A984() __asm__("fn_7F07A984");
-    virtual TINT Unk7F07A98C() __asm__("fn_7F07A98C");
-    virtual TINT Unk7F07A994() __asm__("fn_7F07A994");
+    virtual TINT Unk7F07A984() __asm__("Unk1__12TUnk7F07A97C");
+    virtual TINT Unk7F07A98C() __asm__("Unk2__12TUnk7F07A97C");
+    virtual TINT Unk7F07A994() __asm__("Unk3__12TUnk7F07A97C");
     virtual TBOOL Unk7F0CA8C4() __asm__("fn_7F0CA8C4");
     virtual void Unk7F0CA89C(const TString8 &a_rName);
     virtual TINT Unk7F086CEC() __asm__("Unk7F086CEC__12TUnk7F086D28");
-    virtual void Unk7F07A9A8() __asm__("fn_7F07A9A8");
+    virtual void Unk7F07A9A8() __asm__("Unk7__12TUnk7F07A97C");
     virtual ~TUnk7F0CA7E8();
 
     TCHAR m_szName[0x4c];   // 0x04

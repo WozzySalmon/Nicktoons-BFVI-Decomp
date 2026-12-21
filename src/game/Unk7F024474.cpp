@@ -5,9 +5,15 @@
 #include "toshi/TVector4.h"
 #include "toshi/TPlane.h"
 #include "toshi/TTransformObject.h"
+#include "toshi/TString8.h"
+#include "toshi/TTRB.h"
 
 class TModelSub44;
 class TModelAnimInterface;
+class TModelInstance;
+class TSkeletonInstance;
+class TUnk7F027CFC;
+class TUnk7F081F48;
 class TUnk7F17BC10;
 
 class TUnk7F028E10 {
@@ -94,14 +100,45 @@ void TUnk7F028E10::Init(const TVector4 &a_rcVec, TFLOAT a_f1, TFLOAT a_f2, TFLOA
 
 class TUnk7F17BC10 {
 public:
-    TUINT8 m_aUnk00[0x10];
+    void *m_pModelRef;                  // 0x0
+    TModelInstance *m_pModelInstance;   // 0x4
+    TUINT8 m_aUnk08[8];                 // 0x8
     TTransformObject m_TransformObject; // 0x10
+};
+
+class TModelInstance {
+public:
+    typedef void (*t_PreRenderCB)(TModelInstance *a_pInstance);
+    typedef void (*t_CustomRenderCB)(TModelInstance *a_pInstance, void *a_pUserData);
+
+    void *m_pModel;                         // 0x0
+    TSkeletonInstance *m_pSkeletonInstance; // 0x4
+    t_PreRenderCB m_fnPreRenderCb;          // 0x8
+    t_CustomRenderCB m_fnCustomRenderCb;    // 0xC
+    void *m_pCustomRenderCbUserData;        // 0x10
+};
+
+class TModelSub44 {
+public:
+    TUINT8 m_aUnk00[0x2C];
+    void *m_pUnk2C;
 };
 
 class TModelAnimInterface {
 public:
     TINT Unk7F028700(const TCHAR *a_szName) __asm__("fn_7F028700");
+    void Unk7F028740(TSkeletonInstance *a_pSkeleton) __asm__("fn_7F028740");
 };
+
+class TUnk7F081F48 {
+public:
+    TUnk7F081F48() __asm__("fn_7F081F48");
+    void Init(void *a_pUnk, void *a_pUnk2) __asm__("fn_7F081F8C");
+
+    TUINT8 m_aUnk[0x50];
+};
+
+void fn_7F0289B8(TModelInstance *a_pInstance, void *a_pUserData) __asm__("fn_7F0289B8");
 
 class AModelInstance {
 public:
@@ -112,12 +149,15 @@ public:
     void Unk7F02688C(TMatrix44 &a_rOut) __asm__("fn_7F02688C");
     void Unk7F026F7C() __asm__("fn_7F026F7C");
     void Unk7F027668(TUnk7F17BC10 *a_pUnk) __asm__("fn_7F027668");
+    void Unk7F026618(TUnk7F17BC10 *a_pUnk);
 
     TUINT8 m_aUnk00[0x44];
     TModelSub44 *m_pUnk44;          // 0x44
     TModelAnimInterface *m_pUnk48;  // 0x48
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C
-    TUINT8 m_aUnk50[0xC];           // 0x50
+    TUnk7F081F48 *m_pUnk50;         // 0x50
+    TUnk7F027CFC *m_pUnk54;         // 0x54
+    TUINT8 m_aUnk58[4];             // 0x58
     TUINT16 m_uiUnk5C;              // 0x5C
 };
 
@@ -204,4 +244,54 @@ void TUnk7F027CFC::Unk7F027C74()
             m_pUnk0C->m_pRecords[i].m_iUnk08 = m_pModel->m_pUnk48->Unk7F028700(m_pUnk0C->m_pRecords[i].m_szUnk0C);
         }
     }
+}
+
+void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
+{
+    m_pUnk4C = a_pUnk;
+    TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
+    pModelInstance->m_fnCustomRenderCb = fn_7F0289B8;
+    pModelInstance->m_pCustomRenderCbUserData = this;
+    m_pUnk48->Unk7F028740(pModelInstance->m_pSkeletonInstance);
+    if (m_pUnk44->m_pUnk2C != TNULL) {
+        m_pUnk50 = new TUnk7F081F48();
+        m_pUnk50->Init(m_pUnk44->m_pUnk2C, a_pUnk);
+    }
+    if (m_pUnk54 != TNULL)
+        m_pUnk54->Unk7F027C74();
+}
+
+class TUnk7F0284C4Base {
+public:
+    ~TUnk7F0284C4Base() { m_iUnk00 = -1; }
+
+    TINT m_iUnk00; // 0x0
+};
+
+class TUnk7F0284C4 : public TUnk7F0284C4Base {
+public:
+    virtual ~TUnk7F0284C4()
+    {
+        if (m_iUnk15C)
+            m_oTTRB1C.Close();
+    }
+    virtual const TCHAR *Unk7F0285D4() = 0;
+
+    TString8 m_oStr04; // 0x4
+    TString8 m_oStr10; // 0x10
+    TTRB m_oTTRB1C;    // 0x1C
+    TINT m_iUnk15C;    // 0x15C
+    TINT m_iUnk160;    // 0x160
+    TINT m_iUnk164;    // 0x164
+};
+
+class TUnk7F02854C : public TUnk7F0284C4 {
+public:
+    virtual ~TUnk7F02854C() {}
+    virtual const TCHAR *Unk7F0285D4() __asm__("fn_7F0285D4");
+};
+
+const TCHAR *TUnk7F02854C::Unk7F0285D4()
+{
+    return "soundBreakpoints.trb";
 }

@@ -567,6 +567,29 @@ public:
     TINT m_iUnk44;                                // 0x44
 };
 
+inline TSingleton<TKernelInterface>::TSingleton()
+{
+    ms_pSingleton = static_cast<TKernelInterface *>(this);
+}
+
+inline TSingleton<TKernelInterface>::~TSingleton()
+{
+    ms_pSingleton = TNULL;
+}
+
+TKernelInterface::TKernelInterface()
+    : m_oEmitter(this), m_pScheduler(TNULL), m_iUnk24(0)
+{
+    m_uiNumFrames = 0;
+    m_iUnk44 = 0;
+    m_fDeltaTime = 0.0f;
+    m_fAvgFPS = 0.0f;
+}
+
+TKernelInterface::~TKernelInterface()
+{
+}
+
 TBOOL TKernelInterface::Create()
 {
     TKernelInterface *pKernel = new TKernelInterface;
@@ -578,6 +601,22 @@ void TKernelInterface::Destroy()
 {
     delete ms_pSingleton->m_pScheduler;
     delete ms_pSingleton;
+}
+
+void TKernelInterface::Update()
+{
+    THPTimer *pTimer = &m_oSysTimer;
+    pTimer->Update();
+    TFLOAT fDelta = pTimer->m_fDelta;
+    m_fDeltaTime += fDelta;
+    TFLOAT fFPS = 1.0f / fDelta;
+    if (!(m_fDeltaTime <= 1.0f)) {
+        m_fAvgFPS += fFPS;
+        m_fAvgFPS *= 0.5f;
+        m_fDeltaTime = 0.0f;
+    }
+    m_uiNumFrames++;
+    m_pScheduler->Update();
 }
 
 TKernelInterfaceDLL *TKernelInterface::LoadInterface(const TString8 &a_rFileName)

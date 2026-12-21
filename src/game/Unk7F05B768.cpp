@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/T2DynamicVector.h"
 
 class ABaseMenuState {
 public:
@@ -33,10 +34,12 @@ public:
     TUINT8 m_aUnk04[8];
     TINT m_iUnk0C;
     TUINT8 m_aUnk10[0x2c];
+    void Unk7F18BED0(TFLOAT a_fUnk) __asm__("fn_7F18BED0");
     TFLOAT m_fUnk3C;
     TUINT8 m_aUnk40[8];
     TUINT32 m_uiUnk48;
-    TUINT8 m_aUnk4C[8];
+    TUINT8 m_aUnk4C[4];
+    TINT m_iUnk50;
 };
 
 class TUnk7F0703CC {
@@ -112,7 +115,7 @@ public:
 
 class TUnk7F16FE6C {
 public:
-    void Unk7F16FE6C(const wchar_t *a_pStr, TINT a_iFlag) __asm__("fn_7F16FE6C");
+    void Unk7F16FE6C(const TWCHAR *a_pStr, TINT a_iFlag) __asm__("fn_7F16FE6C");
 
     TUINT8 m_aUnk[4];
 };
@@ -130,7 +133,7 @@ struct TUnk7F05ECD4Elem {
 
 class TUnk7F05ECD4 : public TUnk7F18BD34 {
 public:
-    void fn_7F05ECD4(TINT a_iIndex, const wchar_t *a_pStr) __asm__("fn_7F05ECD4");
+    void fn_7F05ECD4(TINT a_iIndex, const TWCHAR *a_pStr) __asm__("fn_7F05ECD4");
     void fn_7F05EF58() __asm__("fn_7F05EF58");
     void fn_7F05EFB0() __asm__("fn_7F05EFB0");
     void fn_7F05F0A8() __asm__("fn_7F05F0A8");
@@ -195,7 +198,7 @@ extern TUnk7F021D00 *lbl_801350EC __asm__("lbl_801350EC");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 
-extern const wchar_t lbl_8004EC04[] __asm__("lbl_8004EC04");
+extern const TWCHAR lbl_8004EC04[] __asm__("lbl_8004EC04");
 
 void TUnk7F05ECD4::fn_7F05EF58()
 {
@@ -272,4 +275,78 @@ void TUnk7F05C2E8::fn_7F05CB0C(TINT a_iFlag)
     } else {
         m_uiUnk48 &= ~1u;
     }
+}
+
+extern const TFLOAT lbl_8004F084[] __asm__("lbl_8004F084");
+extern TINT lbl_80135764 __asm__("lbl_80135764");
+
+void fn_7F169C74(TFLOAT *a_pValue) __asm__("fn_7F169C74");
+
+class TUnk7F0602A0 : public TUnk7F18BD34 {
+public:
+    void fn_7F06034C(TFLOAT a_fDelta) __asm__("fn_7F06034C");
+    void fn_7F060D68(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F060D68");
+    void fn_7F060BD0(TFLOAT a_fDelta) __asm__("fn_7F060BD0");
+
+    TINT m_iUnk54;
+    TINT m_iUnk58;
+    TINT m_iUnk5C;
+    TFLOAT m_fUnk60;
+};
+
+void TUnk7F0602A0::fn_7F06034C(TFLOAT a_fDelta)
+{
+    TBOOL bFlag = TFALSE;
+    if (m_uiUnk48 & 1) {
+        TINT iMask = m_iUnk50 & lbl_80135764;
+        if (iMask != 0) {
+            bFlag = TTRUE;
+        }
+    }
+    if (bFlag != TFALSE) {
+        m_fUnk60 = a_fDelta * lbl_8004F084[0] + m_fUnk60;
+        fn_7F169C74(&m_fUnk60);
+        fn_7F060D68(m_iUnk58, m_iUnk5C);
+        fn_7F060BD0(a_fDelta);
+        Unk7F18BED0(a_fDelta);
+    }
+}
+
+class TUnk7F062698 {
+public:
+    TUnk7F062698(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_7F062698");
+    TUINT8 m_aUnk[0x68];
+};
+
+class TUnk7F062D74 : public T2GenericDynamicVector {
+public:
+    TUnk7F062D74() : T2GenericDynamicVector() {}
+    virtual ~TUnk7F062D74() {}
+    void fn_7F062DFC(TUnk7F062698 **a_pItem) __asm__("fn_7F062DFC");
+    TINT fn_7F062DF4() __asm__("fn_7F062DF4");
+};
+
+extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
+
+class TUnk7F062D2C : public TUnk7F18BD34 {
+public:
+    void fn_7F062D2C(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F062D2C");
+    void fn_7F06F6F0(TUnk7F062698 *a_pItem, TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F06F6F0");
+
+    TUINT8 m_aUnk54[8];
+    TINT m_iUnk5C;
+    TUINT8 m_aUnk60[0x14];
+    TUnk7F062D74 m_oUnk74;
+    TINT m_iUnk8C;
+};
+
+void TUnk7F062D2C::fn_7F062D2C(TINT a_iArg1, TINT a_iArg2)
+{
+    TUnk7F062698 *pItem = new (lbl_801361A0) TUnk7F062698(a_iArg1, a_iArg2, m_iUnk8C);
+    TUnk7F062698 *pArg = pItem;
+    m_oUnk74.fn_7F062DFC(&pArg);
+    TINT iCount = (m_oUnk74.fn_7F062DF4() - 1) / m_iUnk5C;
+    TINT iTotal = m_oUnk74.fn_7F062DF4();
+    TINT iOffset = iCount * m_iUnk5C + 1;
+    fn_7F06F6F0(pItem, iCount, iTotal - iOffset);
 }

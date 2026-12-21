@@ -267,7 +267,7 @@ public:
 
 class TUnk7F0940CC {
 public:
-    TUnk7F0940CC() __asm__("fn_7F0940CC");
+    TUnk7F0940CC() __asm__("__12TUnk7F0940CC");
 
     TUINT8 m_aUnk[0x10];
 };

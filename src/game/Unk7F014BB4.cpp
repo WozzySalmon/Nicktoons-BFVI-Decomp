@@ -13,6 +13,9 @@ public:
     TINT Unk7F01AFA0(TINT a_iArg) __asm__("fn_7F01AFA0");
     void Unk7F01B38C(TINT a_iArg) __asm__("fn_7F01B38C");
     void Unk7F01B4C8() __asm__("fn_7F01B4C8");
+
+    TUINT8 m_aUnk00[0x7f38];
+    TINT m_iUnk7F38;
 };
 
 extern TUnk801350D0 *lbl_801350D0 __asm__("lbl_801350D0");
@@ -40,6 +43,13 @@ void fn_7F015CA8(TINT a_iArg)
 void fn_7F016090()
 {
     lbl_801350D0->Unk7F01B4C8();
+}
+
+TINT fn_7F015D4C() __asm__("fn_7F015D4C");
+
+TINT fn_7F015D4C()
+{
+    return lbl_801350D0->m_iUnk7F38;
 }
 
 TINT fn_7F016018() __asm__("fn_7F016018");

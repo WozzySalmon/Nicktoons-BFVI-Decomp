@@ -271,7 +271,7 @@ public:
     virtual void Unk7F15F604() __asm__("fn_7F15F604");
     virtual void Unk7F15FD00() __asm__("fn_7F15FD00");
     virtual void Unk7F15EF58() __asm__("fn_7F15EF58");
-    virtual void Unk7F15FE18() __asm__("fn_7F15FE18");
+    virtual void Unk7F15FE18() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
     virtual void Unk7F0CFCE4() __asm__("fn_7F0CFCE4");
     virtual void Unk7F0D00C8() __asm__("fn_7F0D00C8");
     virtual void Unk7F15EFB8() __asm__("fn_7F15EFB8");
@@ -313,7 +313,7 @@ public:
     virtual void Unk7F160544() __asm__("fn_7F160544");
     virtual void Unk7F1604B0() __asm__("fn_7F1604B0");
     virtual void Unk7F0D4328() __asm__("fn_7F0D4328");
-    virtual void Unk7F0C4B9C() __asm__("fn_7F0C4B9C");
+    virtual void Unk7F0C4B9C() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void *Unk7F0E1688(TINT a_i);
     virtual void Unk7F0D41F4() __asm__("fn_7F0D41F4");
     virtual void Unk7F161390() __asm__("fn_7F161390");

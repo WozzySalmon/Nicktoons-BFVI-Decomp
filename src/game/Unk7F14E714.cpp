@@ -12,3 +12,90 @@ public:
 };
 
 TUINT32 TUnk7F14E714::Unk7F151C88() const { return m_uiUnk08; }
+
+#include "toshi/T2DList.h"
+#include "toshi/T2Vector.h"
+#include "toshi/T2DynamicVector.h"
+
+class AAINode;
+class AAILink;
+
+struct AStarNode : public T2DList<AStarNode>::Node {
+    AAINode *m_pNode;
+    void *m_pParent;
+    TFLOAT m_fCost;
+};
+
+class AAINetwork {
+public:
+    struct SegmentEntry : public T2DList<SegmentEntry>::Node {
+        ~SegmentEntry() {}
+    };
+
+    void Unk7F150830(TFLOAT a_fDeltaTime);
+};
+
+class AAINodeHash {
+public:
+    struct NodeRef {
+        AAINode *m_pNode;
+        TFLOAT m_fDistSq;
+    };
+};
+
+// The local entity subclass created by fn_7F150914 (0xb0 bytes).
+class TUnk7F150914 {
+public:
+    TUINT8 m_aUnk00[0xA4];
+    void *m_pUnkA4;
+    void *Unk7F151EDC();
+};
+
+void AAINetwork::Unk7F150830(TFLOAT a_fDeltaTime)
+{
+}
+
+void *TUnk7F150914::Unk7F151EDC()
+{
+    return m_pUnkA4;
+}
+
+template <>
+TBOOL T2DList<AStarNode>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+T2DList<AStarNode>::Iterator::Iterator(const T2DList *a_pList)
+    : m_pNode(a_pList->m_oRoot.m_pNext)
+{
+}
+
+template T2DList<AStarNode>::Iterator::Iterator(T2GenericDList::Node *a_pNode);
+
+template <>
+T2DList<AAINetwork::SegmentEntry>::Iterator::Iterator(const T2DList *a_pList)
+    : m_pNode(a_pList->m_oRoot.m_pNext)
+{
+}
+
+template T2DList<AAINetwork::SegmentEntry>::Iterator::Iterator(T2GenericDList::Node *a_pNode);
+
+template <>
+T2Vector<AAINodeHash::NodeRef, 500>::Iterator::Iterator(T2Vector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
+{
+}
+
+template <>
+TBOOL T2DynamicVector<AAILink *>::IsEmpty() const
+{
+    return m_iNumElements == 0;
+}
+
+template <>
+void T2DynamicVector<AAILink *>::PopBack()
+{
+    m_iNumElements--;
+}

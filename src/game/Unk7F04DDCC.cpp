@@ -79,7 +79,7 @@ class TUnk7F0703CC : public TUnkNodeObj {
 public:
     TUnk7F0703CC() __asm__("fn_7F0703CC");
     void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("fn_7F070594");
-    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("fn_7F0704C4");
+    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("Unk7F0704C4__12TUnk7F0703CCUli");
     void Unk7F07047C(TBOOL a_bUnk) __asm__("fn_7F07047C");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x24];

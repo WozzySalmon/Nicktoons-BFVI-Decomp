@@ -216,7 +216,7 @@ public:
     virtual void v12() __asm__("fn_7F15F604");
     virtual void v13() __asm__("fn_7F15FD00");
     virtual void v14() __asm__("fn_7F15EF58");
-    virtual void v15() __asm__("fn_7F15FE18");
+    virtual void v15() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
     virtual void v16() __asm__("fn_7F0CFCE4");
     virtual void v17() __asm__("fn_7F0D00C8");
     virtual void v18() __asm__("fn_7F15EFB8");

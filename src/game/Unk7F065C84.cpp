@@ -98,6 +98,7 @@ public:
     void Unk7F06A3F0();
     void Unk7F06A3E4(void *a_pUnk);
     void Unk7F069F70();
+    void Unk7F06A074(void *a_pUnk) __asm__("fn_7F06A074");
 
     TUINT8 m_aUnk00[0x2c];
     void *m_pUnk2C;
@@ -147,6 +148,7 @@ class TUnk7F06F378 {
 public:
     void Unk7F06F528();
     void Unk7F06F54C(void *a_pUnk) __asm__("fn_7F06F54C");
+    void Unk7F06F410(void *a_pUnk, TINT a_iValue) __asm__("fn_7F06F410");
 
     TUINT8 m_aUnk00[0x2c];
     void *m_pUnk2C;
@@ -175,6 +177,8 @@ public:
     void Unk7F070240(void *a_pUnk);
     void Unk7F070334(void *a_pUnk, TINT a_iValue);
     void Unk7F070384();
+    void Unk7F070264(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void Unk7F07035C(TBOOL a_bSet);
 
     TUINT8 m_aUnk00[0x68];
     TUnk7F06F378 m_oUnk68;
@@ -360,11 +364,18 @@ class TUnk7F06B4D4 {
 public:
     void Unk7F06BF38(TINT a_iValue);
     void Unk7F06C534();
+    void Unk7F06C558(void *a_pUnk);
+    void Unk7F06CBB8();
     void Unk7F06C248() __asm__("fn_7F06C248");
     void Unk7F06C664(TINT a_iValue) __asm__("fn_7F06C664");
+    void Unk7F06BD38(TINT a_iValue) __asm__("fn_7F06BD38");
 
-    TUINT8 m_aUnk00[0x134];
+    TUINT8 m_aUnk00[0xD8];
+    void *m_pUnkD8;
+    TUINT8 m_aUnkDC[0x134 - 0xDC];
     TINT m_iUnk134;
+    TUINT8 m_aUnk138[0x1D4 - 0x138];
+    TUnk7F06A028 m_oUnk1D4;
 };
 
 void TUnk7F06B4D4::Unk7F06BF38(TINT a_iValue)
@@ -390,7 +401,13 @@ TINT T2Vector<TUnk7F0683D0 *, 10>::Size() const
 // Subobject constructed at +0x4bc of TUnk7F06CD00.
 class TUnk7F069934 {
 public:
-    TUINT8 m_aUnk[0x40];
+    void Unk7F0699CC(TINT a_iValue);
+    void Unk7F069B30(TINT a_iValue) __asm__("fn_7F069B30");
+
+    TUINT8 m_aUnk00[0x340];
+    TINT m_iUnk340;
+    TINT m_iUnk344;
+    TUINT8 m_aUnk348[0x374 - 0x348];
 };
 
 // Large GUI class whose vtable is lbl_800517F8.
@@ -542,8 +559,12 @@ TFLOAT TUnk7F0677D4::Unk7F067C9C()
 class TUnk7F0683D0 {
 public:
     TBOOL Unk7F068F70();
+    void Unk7F068E54();
+    void Unk7F068F48(TBOOL a_bSet);
+    void Unk7F068D50() __asm__("fn_7F068D50");
 
-    TUINT8 m_aUnk00[0x214];
+    TUINT8 m_aUnk00[0x210];
+    TUINT32 m_uiUnk210;
     TINT m_iUnk214;
 };
 
@@ -646,4 +667,92 @@ template <>
 T2Vector<TUnk7F0683D0 *, 10>::Iterator T2Vector<TUnk7F0683D0 *, 10>::End()
 {
     return Iterator(m_iNumElements, this);
+}
+
+// GUI class whose vtable is lbl_800521D0 (constructors fn_7F0703CC and fn_7F070420).
+class TUnk7F0703CC {
+public:
+    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet);
+
+    TUINT8 m_aUnk00[0x168];
+    TUINT8 m_uiUnk168;
+    TUINT8 m_aUnk169[3];
+};
+
+void TUnk7F0703CC::Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet)
+{
+    if (a_bSet)
+        m_uiUnk168 |= a_uiFlag;
+    else
+        m_uiUnk168 &= ~a_uiFlag;
+}
+
+// GUI class whose vtable is lbl_80052508 (constructors fn_7F071B74 and fn_7F071C4C).
+class TUnk7F071B74 {
+public:
+    void Unk7F072054(void *a_pUnk, TINT a_iValue);
+    void Unk7F072078(void *a_pUnk, TINT a_iValue);
+
+    TUINT8 m_aUnk00[0x80];
+    TUnk7F06F378 m_oUnk80;
+    TUINT8 m_aUnkDC[0x1c];
+    TUnk7F070970 m_oUnkF8;
+    TUINT8 m_uiUnk170;
+};
+
+void TUnk7F071B74::Unk7F072054(void *a_pUnk, TINT a_iValue)
+{
+    m_oUnk80.Unk7F06F410(a_pUnk, a_iValue);
+}
+
+void TUnk7F071B74::Unk7F072078(void *a_pUnk, TINT a_iValue)
+{
+    m_oUnkF8.Unk7F070A08(a_pUnk, a_iValue);
+}
+
+void TUnk7F0701C0::Unk7F070264(TUINT32 a_uiFlag, TBOOL a_bSet)
+{
+    if (a_bSet)
+        m_uiUnk158 |= a_uiFlag;
+    else
+        m_uiUnk158 &= ~a_uiFlag;
+}
+
+void TUnk7F0701C0::Unk7F07035C(TBOOL a_bSet)
+{
+    if (a_bSet)
+        m_uiUnk158 |= 0x20;
+    else
+        m_uiUnk158 &= ~0x20;
+}
+
+void TUnk7F0683D0::Unk7F068E54()
+{
+    m_iUnk214 = 0;
+    Unk7F068D50();
+}
+
+void TUnk7F0683D0::Unk7F068F48(TBOOL a_bSet)
+{
+    if (a_bSet)
+        m_uiUnk210 |= 0x8;
+    else
+        m_uiUnk210 &= ~0x8;
+}
+
+void TUnk7F069934::Unk7F0699CC(TINT a_iValue)
+{
+    m_iUnk344 = a_iValue;
+    Unk7F069B30(m_iUnk340);
+}
+
+void TUnk7F06B4D4::Unk7F06C558(void *a_pUnk)
+{
+    m_pUnkD8 = a_pUnk;
+    Unk7F06BD38(-1);
+}
+
+void TUnk7F06B4D4::Unk7F06CBB8()
+{
+    m_oUnk1D4.Unk7F06A074(this);
 }

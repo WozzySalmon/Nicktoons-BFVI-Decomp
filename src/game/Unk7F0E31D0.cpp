@@ -95,6 +95,7 @@ public:
 
 class TUnk7F0E31D0 : public TUnk7F0CF19C {
 public:
+    TUnk7F0E31D0(TUnk7F0E31D0Entity *a_pOwner);
     virtual ~TUnk7F0E31D0();
     virtual void UnkSlot01() __asm__("fn_7F0CF3C8");
     virtual void UnkSlot02() __asm__("fn_7F0CF254");
@@ -110,7 +111,7 @@ public:
     virtual void UnkSlot12() __asm__("fn_7F0E32A0");
     virtual void UnkSlot13() __asm__("fn_7F15FD00");
     virtual void UnkSlot14() __asm__("fn_7F15EF58");
-    virtual void UnkSlot15() __asm__("fn_7F15FE18");
+    virtual void UnkSlot15() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
     virtual void UnkSlot16() __asm__("fn_7F0CFCE4");
     virtual void UnkSlot17() __asm__("fn_7F0D00C8");
     virtual void UnkSlot18() __asm__("fn_7F15EFB8");
@@ -159,7 +160,7 @@ public:
     virtual void UnkSlot01() __asm__("fn_7F160544");
     virtual void UnkSlot02() __asm__("fn_7F1604B0");
     virtual void UnkSlot03() __asm__("fn_7F0D4328");
-    virtual void UnkSlot04() __asm__("fn_7F0C4B9C");
+    virtual void UnkSlot04() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void Unk7F0E3624();
     virtual void UnkSlot06() __asm__("fn_7F0D41F4");
     virtual void UnkSlot07() __asm__("fn_7F161390");
@@ -259,6 +260,7 @@ TClass ACrustyArmoured::ms_oClass("ACrustyArmoured", &AEnemy::ms_oClass, ACrusty
                        ACrustyArmoured::InitialiseClass, ACrustyArmoured::DeinitialiseClass, 0x10000,
                        sizeof(ACrustyArmoured), 16);
 
+TUnk7F0E31D0::TUnk7F0E31D0(TUnk7F0E31D0Entity *) : TUnk7F0CF19C() {}
 TUnk7F0E31D0::~TUnk7F0E31D0() {}
 TUnk7F0E35B8::TUnk7F0E35B8() {}
 TUnk7F0E35B8::~TUnk7F0E35B8() {}

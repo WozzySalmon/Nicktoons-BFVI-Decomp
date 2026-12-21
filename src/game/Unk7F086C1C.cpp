@@ -123,14 +123,14 @@ public:
 
 class TUnk7F07A97C {
 public:
-    virtual TINT Unk0() __asm__("fn_7F07A97C");
-    virtual TINT Unk1() __asm__("fn_7F07A984");
-    virtual TINT Unk2() __asm__("fn_7F07A98C");
-    virtual TINT Unk3(void *a_pUnk) __asm__("fn_7F07A994");
+    virtual TINT Unk0() __asm__("Unk0__12TUnk7F07A97C");
+    virtual TINT Unk1() __asm__("Unk1__12TUnk7F07A97C");
+    virtual TINT Unk2() __asm__("Unk2__12TUnk7F07A97C");
+    virtual TINT Unk3(void *a_pUnk) __asm__("Unk3__12TUnk7F07A97C");
     virtual TINT Unk4() __asm__("fn_7F07A99C");
-    virtual void Unk5() __asm__("fn_7F07A9A4");
+    virtual void Unk5() __asm__("Unk5__12TUnk7F07A97C");
     virtual TBOOL Unk6() = 0;
-    virtual void Unk7() __asm__("fn_7F07A9A8");
+    virtual void Unk7() __asm__("Unk7__12TUnk7F07A97C");
 };
 
 class TUnk7F089F70 {

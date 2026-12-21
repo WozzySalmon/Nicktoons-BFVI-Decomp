@@ -34,6 +34,8 @@ public:
     // Unlinks every node.
     void Clear() __asm__("fn_7F1733FC");
     TUINT Size() const;
+    TUINT UnkSizeSList() const __asm__("Size__C14T2GenericSList");
+    Node *Unk7F15FD98() const;
 
     Node m_oRoot; // 0x0
 };
@@ -92,6 +94,8 @@ public:
     TUINT Size() const;
     Iterator Begin() const;
     Iterator End() const;
+    Iterator RBegin() const;
+    Iterator REnd() const;
     T *PopFront();
     T *PopBack();
     T *Front() const;
