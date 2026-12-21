@@ -23,8 +23,12 @@ TDEFINE_CLASS_EXTERN(ACheatsEntryMenuState, ABaseMenuState, 0x10000, 4);
 class TUnk7F18BD34 {
 public:
     TUnk7F18BD34() __asm__("fn_7F18BD34");
+    void Unk7F18BE50(TUnk7F18BD34 *a_pNode) __asm__("fn_7F18BE50");
+    void Unk7F18BD10() __asm__("fn_7F18BD10");
 
-    TUINT8 m_aUnk[0x54];
+    TUINT8 m_aUnk00[0x3c];
+    TFLOAT m_fUnk3C;
+    TUINT8 m_aUnk40[0x14];
 };
 
 class TUnk7F0703CC {
@@ -76,11 +80,25 @@ void TUnk7F05CFEC::fn_7F05D2B0(TINT a_iArg)
     }
 }
 
-class TUnk7F071C4C {
+class TUnk7F071C4C : public TUnk7F18BD34 {
 public:
     void Unk7F071E48(void *a_pStr, TINT a_iFlag) __asm__("fn_7F071E48");
 
-    TUINT8 m_aUnk[0x174];
+    TUINT8 m_aUnk54[0x10];
+    void *m_pUnk64;
+    TUINT8 m_aUnk68[0xC];
+    TINT m_iUnk74;
+    TUINT8 m_aUnk78[0x174 - 0x78];
+};
+
+class TUnk7F06F588 : public TUnk7F18BD34 {
+public:
+    TUINT8 m_aUnk54[0x74 - 0x54];
+};
+
+class TUnk7F07347C : public TUnk7F18BD34 {
+public:
+    TUINT8 m_aUnk54[0xd8 - 0x54];
 };
 
 class TUnk7F16FE6C {
@@ -96,19 +114,55 @@ struct TUnk7F05ECD4Item {
     TUnk7F16FE6C m_oUnk178;
 };
 
-class TUnk7F05ECD4 {
+struct TUnk7F05ECD4Elem {
+    TUnk7F071C4C m_oUnk00;
+    TUINT8 m_aUnk174[4];
+};
+
+class TUnk7F05ECD4 : public TUnk7F18BD34 {
 public:
     void fn_7F05ECD4(TINT a_iIndex, const wchar_t *a_pStr) __asm__("fn_7F05ECD4");
     void fn_7F05EF58() __asm__("fn_7F05EF58");
     void fn_7F05EFB0() __asm__("fn_7F05EFB0");
+    void fn_7F05F0A8() __asm__("fn_7F05F0A8");
+    void fn_7F05F0F4(TINT a_iIndex) __asm__("fn_7F05F0F4");
 
-    TUINT8 m_aUnk00[0x54];
-    TUnk7F05ECD4Item m_aUnk54[12];
-    TUINT8 m_aUnk1224[0x28];
+    TUnk7F05ECD4Item m_aUnk54[5];
+    TUnk7F05ECD4Elem m_aUnk7C0[5];
+    TUnk7F06F588 m_oUnkF18;
+    TUnk7F06F588 m_oUnkF8C;
+    TUnk7F07347C m_oUnk1000;
+    TUnk7F071C4C m_oUnk10D8;
     TINT m_iUnk124C;
     TINT m_iUnk1250;
     TINT m_iUnk1254;
 };
+
+class TUnk7F021D00 {
+public:
+    TINT Unk7F021D90(TINT a_iIndex) __asm__("fn_7F021D90");
+};
+
+class TUnk7F18EC00 {
+public:
+    void *Unk7F18ECE0(TINT a_iIndex) __asm__("fn_7F18ECE0");
+};
+
+class TUnk7F06Res {
+public:
+    TUINT8 m_aUnk00[0x720];
+    TFLOAT m_fUnk720;
+};
+
+class TUnk7F06ResGlobal {
+public:
+    TUINT8 m_aUnk00[0x58];
+    TUnk7F06Res *m_pUnk58;
+};
+
+extern TUnk7F021D00 *lbl_801350EC __asm__("lbl_801350EC");
+extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 
 extern const wchar_t lbl_8004EC04[] __asm__("lbl_8004EC04");
 
@@ -119,4 +173,16 @@ void TUnk7F05ECD4::fn_7F05EF58()
         m_iUnk124C--;
         fn_7F05EFB0();
     }
+}
+
+void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)
+{
+    TUnk7F071C4C *pObj = &m_oUnk10D8;
+    TUnk7F06Res *pRes = lbl_80135224->m_pUnk58;
+    TINT iTextId = lbl_801350EC->Unk7F021D90(a_iIndex);
+    void *pText = lbl_80135774->Unk7F18ECE0(iTextId);
+    pObj->Unk7F071E48(pText, 1);
+    m_oUnk1000.Unk7F18BE50(pObj);
+    pObj->m_fUnk3C = pRes->m_fUnk720;
+    pObj->m_iUnk74 = 1;
 }

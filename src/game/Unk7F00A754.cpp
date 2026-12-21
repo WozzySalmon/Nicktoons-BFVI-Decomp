@@ -60,6 +60,17 @@ void AMoviePlayer::ThrowEvent(TBOOL a_bEvent) { m_SomeEmitter.Throw(a_bEvent); }
 
 TBOOL TUnk80135098::Unk7F00A9E4() { return TFALSE; }
 
+AMoviePlayer *ABINKMoviePlayer::Create()
+{
+    return new ABINKMoviePlayer();
+}
+
+void ABINKMoviePlayer::StopMovie()
+{
+    CloseMovie();
+    ThrowEvent(2);
+}
+
 TBOOL ABINKMoviePlayer::IsMoviePlaying() { return m_bIsPlaying; }
 TBOOL ABINKMoviePlayer::IsMoviePaused() { return m_bIsPaused; }
 TBOOL ABINKMoviePlayer::IsLooping() { return m_bLoop; }
@@ -113,14 +124,21 @@ void TUnk80135098::Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
 // declared so far.
 class TUnk7F00A754Entry {
 public:
-    TUINT8 m_aUnk0[4];
+    TUINT32 m_uiFlags;
     TINT m_iUnk4;
     TUINT8 m_aUnk8[0x10];
+};
+
+struct TUnk7F00A754Key {
+    TINT m_iUnk0;
+    TINT m_iUnk4;
 };
 
 class TUnk7F00A754 {
 public:
     void Unk7F00D81C();
+    TINT Unk7F00D318(TUnk7F00A754Key *a_pKey);
+    TUnk7F00A754Entry *Unk7F00D3F4(TINT a_iValue);
     TUnk7F00A754Entry *Unk7F00D430(TINT a_iIndex);
     TBOOL Unk7F00CF24(TINT a_iValue, TINT a_iLimit);
 
@@ -134,6 +152,24 @@ public:
 void TUnk7F00A754::Unk7F00D81C()
 {
     m_iUnk4 = 0;
+}
+
+TINT TUnk7F00A754::Unk7F00D318(TUnk7F00A754Key *a_pKey)
+{
+    for (TINT i = 0; i < 2; i++) {
+        if (m_pEntries[i].m_iUnk4 == a_pKey->m_iUnk0)
+            return i;
+    }
+    return -1;
+}
+
+TUnk7F00A754Entry *TUnk7F00A754::Unk7F00D3F4(TINT a_iValue)
+{
+    for (TINT i = 0; i < m_iNumEntries; i++) {
+        if (a_iValue == m_pEntries[i].m_iUnk4)
+            return &m_pEntries[i];
+    }
+    return TNULL;
 }
 
 TUnk7F00A754Entry *TUnk7F00A754::Unk7F00D430(TINT a_iIndex)
@@ -197,6 +233,12 @@ template <>
 TUnkMap2::~T2Map();
 
 template <>
+TUnkMap::Iterator TUnkMap::Begin()
+{
+    return Tree::Begin();
+}
+
+template <>
 TUnkMap::Iterator TUnkMap::End()
 {
     return Tree::End();
@@ -243,6 +285,14 @@ TUnkMap2::~T2Map()
 }
 
 template <>
+void T2Vector<TINT, 128>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        m_aItems[i] = TINT();
+    m_iNumElements = 0;
+}
+
+template <>
 void T2Vector<TINT, 128>::PushBack(const TINT &a_rItem)
 {
     m_aItems[m_iNumElements] = a_rItem;
@@ -271,3 +321,4 @@ void Unk7F010E98()
 {
     fn_800285D0(TNULL);
 }
+

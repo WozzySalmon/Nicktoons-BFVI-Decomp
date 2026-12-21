@@ -48,6 +48,14 @@ void TVector4::Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar)
     w = a_rcVec.w;
 }
 
+void TVector4::Multiply4(const TVector4 &a_rcVec, TFLOAT a_fScalar)
+{
+    x = a_rcVec.x * a_fScalar;
+    y = a_rcVec.y * a_fScalar;
+    z = a_rcVec.z * a_fScalar;
+    w = a_rcVec.w * a_fScalar;
+}
+
 void TVector4::Divide(const TVector4 &a_rcVec, TFLOAT a_fScalar)
 {
     TFLOAT fInv = 1.0f / a_fScalar;
@@ -173,6 +181,11 @@ TFLOAT TVector4::Unk7F299154(const TVector4 &a_rcVec) const
     return x * a_rcVec.x + y * a_rcVec.y + z * a_rcVec.z;
 }
 
+TFLOAT TVector4::DotProduct4(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+{
+    return a_rcVec1.x * a_rcVec2.x + a_rcVec1.y * a_rcVec2.y + a_rcVec1.z * a_rcVec2.z + a_rcVec1.w * a_rcVec2.w;
+}
+
 TFLOAT TVector4::DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
 {
     TFLOAT fX = a_rcVec2.x - a_rcVec1.x;
@@ -235,6 +248,16 @@ void TVector4::RotateY(TFLOAT a_fAngle)
     z = z * fCos - fX * fSin;
 }
 
+void TVector4::RotateZ(TFLOAT a_fAngle)
+{
+    TFLOAT fSin, fCos;
+    fn_7F16A050(a_fAngle, fSin, fCos);
+    TFLOAT fX = x;
+    TFLOAT fY = y;
+    x = fX * fCos - fY * fSin;
+    y = fX * fSin + fY * fCos;
+}
+
 TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
 {
     TFLOAT fCos = Unk7F299154(a_rcVec) / (Magnitude() * a_rcVec.Magnitude());
@@ -243,6 +266,15 @@ TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
     if (fCos < -1.0f)
         return lbl_80136CAC;
     return fn_7F1E77A8(fCos);
+}
+
+TBOOL TVector4::IsNormalised(TFLOAT a_fVal) const
+{
+    TFLOAT fMagSq = MagnitudeSq();
+    TBOOL bNormalised = TFALSE;
+    if (!(fMagSq <= (1.0f - a_fVal) * (1.0f - a_fVal)))
+        bNormalised = fMagSq < (a_fVal + 1.0f) * (a_fVal + 1.0f);
+    return bNormalised;
 }
 
 void TVector4::ClampLength(TFLOAT a_fMaxLength)
@@ -266,12 +298,6 @@ void TVector4::ClampLengthXZ(TFLOAT a_fMaxLength)
     }
 }
 
-TBOOL TVector4::IsNormalised(TFLOAT a_fVal) const
-{
-    TFLOAT fMagSq = MagnitudeSq();
-    return ((1.0f - a_fVal) * (1.0f - a_fVal)) < fMagSq && fMagSq < ((a_fVal + 1.0f) * (a_fVal + 1.0f));
-}
-
 void TVector4::ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_rcVec2)
 {
     TVector4 oCrossProduct;
@@ -288,4 +314,12 @@ TVector4 TVector4::Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis
     TVector4 vResult(a_rcVec * fn_7F1E8C84(a_fAngle) + oCross * fn_7F1E8E0C(a_fAngle) +
                      a_rcAxis * fDot * (1.0f - fn_7F1E8C84(a_fAngle)));
     return vResult;
+}
+
+void TVector4::MultiplyAdd(const TVector4 &a_rcBase, const TVector4 &a_rcA, const TVector4 &a_rcB)
+{
+    x = a_rcA.x * a_rcB.x + a_rcBase.x;
+    y = a_rcA.y * a_rcB.y + a_rcBase.y;
+    z = a_rcA.z * a_rcB.z + a_rcBase.z;
+    w = a_rcBase.w;
 }

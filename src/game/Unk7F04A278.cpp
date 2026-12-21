@@ -33,7 +33,7 @@ public:
     virtual void fn_7F18C758() __asm__("fn_7F18C758");
     virtual void fn_7F18C740() __asm__("fn_7F18C740");
     virtual void fn_7F18C748() __asm__("fn_7F18C748");
-    virtual void fn_7F0745FC() __asm__("fn_7F0745FC");
+    virtual void fn_7F0745FC() __asm__("Unk7F0745FC__12TUnk7F0741ECff");
     virtual void fn_7F18C4C8() __asm__("fn_7F18C4C8");
     virtual void fn_7F18C534() __asm__("fn_7F18C534");
     virtual void fn_7F18C710() __asm__("fn_7F18C710");

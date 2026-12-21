@@ -7,6 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
+#include "toshi/T2DList.h"
+#include "toshi/TString8.h"
 
 extern TUINT8 lbl_8007C404[];
 
@@ -16,6 +18,9 @@ extern TINT lbl_801352E8;
 class TUnk7F086FC8List {
 public:
     void Unk7F086FC8() __asm__("fn_7F086FC8");
+    T2GenericDList::Node *Unk7F086F94();
+
+    T2GenericDList::Node m_oRoot;
 };
 
 class TUnk7F086D6C {
@@ -68,20 +73,116 @@ public:
     TUnk7F086C1CDataEntry *m_pEntries;
 };
 
-class TUnk7F086C1C {
+class TUnk7F087BD0Entry {
 public:
+    TINT m_iUnk00;
+    TINT m_iUnk04;
+    TUINT8 m_aUnk08[0x14];
+};
+
+class TUnk7F087BD0 {
+public:
+    void Unk7F087BD0();
+
+    TINT m_iUnk00;
+    TUINT8 m_aUnk04[8];
+    TUnk7F087BD0Entry *m_pEntries;
+};
+
+class TUnk7F08B6C0Entry {
+public:
+    TINT m_iUnk00;
+    TINT m_iUnk04;
+    const TCHAR *m_pUnk08;
+    const TCHAR *m_pUnk0C;
+    const TCHAR *m_pUnk10;
+    const TCHAR *m_pUnk14;
+    TINT m_iUnk18;
+    TINT m_iUnk1C;
+    TINT m_iUnk20;
+    TINT m_iUnk24;
+};
+
+class TUnk7F08B6C0Data {
+public:
+    TINT m_iUnk00;
+    TUnk7F08B6C0Entry m_aEntries[8];
+};
+
+class TUnk7F089C1CDataEntry {
+public:
+    TUINT8 m_aUnk00[0x1c];
+};
+
+class TUnk7F089C1CData {
+public:
+    TINT m_iUnk00;
+    TINT m_iUnk04;
+    TUnk7F089C1CDataEntry *m_pEntries;
+};
+
+class TUnk7F07A97C {
+public:
+    virtual TINT Unk0() __asm__("fn_7F07A97C");
+    virtual TINT Unk1() __asm__("fn_7F07A984");
+    virtual TINT Unk2() __asm__("fn_7F07A98C");
+    virtual TINT Unk3(void *a_pUnk) __asm__("fn_7F07A994");
+    virtual TINT Unk4() __asm__("fn_7F07A99C");
+    virtual void Unk5() __asm__("fn_7F07A9A4");
+    virtual TBOOL Unk6() = 0;
+    virtual void Unk7() __asm__("fn_7F07A9A8");
+};
+
+class TUnk7F089F70 {
+public:
+    void Unk7F089F70(TINT a_iValue);
+    TINT Unk7F089FD4();
+    void Unk7F08A040() __asm__("fn_7F08A040");
+
     TUINT8 m_aUnk000[0x144];
     TUnk7F086C1CData *m_pUnk144;
-    TUINT8 m_aUnk148[0x3d8 - 0x148];
+    TUINT8 m_aUnk148[0x288 - 0x148];
+    TUnk7F089C1CData *m_pUnk288;
+    TUINT8 m_aUnk28C[0x3d4 - 0x28c];
+    TUnk7F08B6C0Data *m_pUnk3D4;
     TINT m_iUnk3D8;
     TUINT8 m_aUnk3DC[8];
     TUnk7F0A79E0 m_oUnk3E4;
+    TString8 m_oUnk400;
+    TString8 m_oUnk40C;
+    TString8 m_oUnk418;
+    TINT m_iUnk424;
+    TINT m_iUnk428;
+};
 
+class TUnk7F086C1C : public TUnk7F089F70 {
+public:
     void Unk7F0882F0();
     const TCHAR *Unk7F088DDC();
+    void Unk7F089C1C(TINT a_iValue);
     void Unk7F08A230();
+    void Unk7F08A2F8();
     void Unk7F08AAC8() __asm__("fn_7F08AAC8");
+    TINT Unk7F08B6C0(TINT a_iValue);
+    void Unk7F08BAE8();
+
+    TINT m_iUnk42C;
+    TUINT8 m_aUnk430[0x498 - 0x430];
 };
+
+class TUnk7F086D28 {
+public:
+    TBOOL Unk7F086CEC();
+};
+
+class TUnk80074360 {
+public:
+    virtual void Unk0();
+    virtual void Unk1();
+    virtual void Unk2();
+};
+
+extern TUINT8 lbl_800ADA48[] __asm__("lbl_800ADA48");
 
 class TUnk7F08C688Flag {
 public:
@@ -103,23 +204,12 @@ public:
 };
 
 
-class TUnk7F086D28 {
-public:
-    TBOOL Unk7F086CEC();
-};
+
 
 class TUnk7F086EB4 {
 public:
     void Unk7F087058(void *a_pPtr);
     void *m_pUnk00;
-};
-
-class TUnk7F089F70 {
-public:
-    void Unk7F089F70(TINT a_iValue);
-    TINT Unk7F089FD4();
-    TUINT8 m_aUnk[0x428];
-    TINT m_iUnk428;
 };
 
 class TUnk7F08C21C {
@@ -165,6 +255,29 @@ void TUnk7F086EB4::Unk7F087058(void *a_pPtr) { m_pUnk00 = a_pPtr; }
 void TUnk7F089F70::Unk7F089F70(TINT a_iValue) { m_iUnk428 = a_iValue; }
 TINT TUnk7F089F70::Unk7F089FD4() { return m_iUnk428; }
 
+T2GenericDList::Node *TUnk7F086FC8List::Unk7F086F94()
+{
+    T2GenericDList::Node *pNode = m_oRoot.m_pNext;
+    pNode->Remove();
+    return pNode;
+}
+
+void TUnk7F087BD0::Unk7F087BD0()
+{
+    for (TINT i = 0; i < m_iUnk00; i++)
+        m_pEntries[i].m_iUnk04 = 0;
+}
+
+void Unk7F08802C()
+{
+    reinterpret_cast<TUnk80074360 *>(lbl_800ADA48)->Unk1();
+}
+
+void Unk7F088068()
+{
+    reinterpret_cast<TUnk80074360 *>(lbl_800ADA48)->Unk2();
+}
+
 void TUnk7F08C21C::Unk7F08C310() {}
 
 void TUnk7F08C450::Unk7F08C44C() {}
@@ -202,6 +315,35 @@ const TCHAR *TUnk7F086C1C::Unk7F088DDC()
 void TUnk7F086C1C::Unk7F08A230()
 {
     Unk7F08AAC8();
+}
+
+void TUnk7F086C1C::Unk7F089C1C(TINT a_iValue)
+{
+    Unk7F08A040();
+    m_pUnk288->m_iUnk04 = a_iValue;
+}
+
+
+void TUnk7F086C1C::Unk7F08A2F8()
+{
+    Unk7F08AAC8();
+    m_iUnk424 = 0;
+}
+
+TINT TUnk7F086C1C::Unk7F08B6C0(TINT a_iValue)
+{
+    for (TINT i = 0; i < 8; i++)
+    {
+        if (m_pUnk3D4->m_aEntries[i].m_iUnk04 == a_iValue)
+            return m_pUnk3D4->m_aEntries[i].m_iUnk00;
+    }
+    return -1;
+}
+
+void TUnk7F086C1C::Unk7F08BAE8()
+{
+    static_cast<TUnk7F089F70 *>(this)->Unk7F089F70(0);
+    m_iUnk42C = 0;
 }
 
 void Unk7F08C204()

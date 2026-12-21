@@ -44,6 +44,52 @@ void A2GUIMaterial::Unk7F074CD4(TINT a_iValue)
     m_iUnk4C = a_iValue;
 }
 
+// GUI element whose vtable is lbl_800525C8 and constructor is fn_7F0720E8.
+class TUnk7F0720E8 {
+public:
+    TBOOL Unk7F07235C();
+
+    TUINT8 m_aUnk00[0x80];
+    TFLOAT m_fUnk80;
+};
+
+TBOOL TUnk7F0720E8::Unk7F07235C()
+{
+    return m_fUnk80 <= 0.0f;
+}
+
+// GUI element whose vtable is lbl_80052CC8 and constructor is fn_7F0748AC.
+class TUnk7F0748AC {
+public:
+    void Unk7F074B34();
+    void Unk7F18BDBC() __asm__("fn_7F18BDBC");
+
+    TUINT8 m_aUnk00[0x34];
+    TINT m_iUnk34;
+    TINT m_iUnk38;
+    TUINT8 m_aUnk3C[0x18];
+    void **m_ppUnk54;
+    TINT m_iUnk58;
+};
+
+void TUnk7F0748AC::Unk7F074B34()
+{
+    Unk7F18BDBC();
+}
+
+// Style/animation state object with a float progress value.
+class TUnk7F0677D4 {
+public:
+    TFLOAT Unk7F067C9C();
+    void Unk7F067B28() __asm__("fn_7F067B28");
+
+    TUINT8 m_aUnk00[0x4];
+    TFLOAT m_fUnk04;
+    TUINT8 m_aUnk08[0x18];
+    TFLOAT m_fUnk20;
+    TFLOAT m_fUnk24;
+};
+
 // GUI element class whose vtable is lbl_80051588; only its two empty virtual
 // methods are implemented here.
 class TUnk7F06A028 {
@@ -51,10 +97,20 @@ public:
     void Unk7F06A3EC();
     void Unk7F06A3F0();
     void Unk7F06A3E4(void *a_pUnk);
+    void Unk7F069F70();
 
     TUINT8 m_aUnk00[0x2c];
     void *m_pUnk2C;
+    TUINT8 m_aUnk30[4];
+    TINT m_iUnk34;
+    TINT m_iUnk38;
+    TUnk7F0677D4 m_oUnk3C;
 };
+
+void TUnk7F06A028::Unk7F069F70()
+{
+    m_oUnk3C.Unk7F067B28();
+}
 
 void TUnk7F06A028::Unk7F06A3EC() {}
 void TUnk7F06A028::Unk7F06A3F0() {}
@@ -65,6 +121,23 @@ public:
     void Unk7F06B3EC();
     void Unk7F06B3F0();
 };
+
+// Converts a packed colour word to four float channels.
+void fn_7F0665C8(TUINT32 a_uiColor, TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA) __asm__("fn_7F0665C8");
+
+// GUI element whose methods are fn_7F066688 and fn_7F06676C.
+class TUnk7F066688 {
+public:
+    void Unk7F0665A4(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA);
+
+    TUINT8 m_aUnk00[0x44];
+    TUINT32 m_uiUnk44;
+};
+
+void TUnk7F066688::Unk7F0665A4(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
+{
+    fn_7F0665C8(m_uiUnk44, a_pfR, a_pfG, a_pfB, a_pfA);
+}
 
 void TUnk7F06A4D8::Unk7F06B3EC() {}
 void TUnk7F06A4D8::Unk7F06B3F0() {}
@@ -87,10 +160,17 @@ public:
     TINT Unk7F07489C();
     void Unk7F0748A4();
     void Unk7F0748A8();
+    void Unk7F0745FC(TFLOAT a_fUnk3C, TFLOAT a_fUnk40);
+    void Unk7F18C4BC(TFLOAT a_fUnk3C, TFLOAT a_fUnk40) __asm__("fn_7F18C4BC");
 
     TUINT8 m_aUnk00[0xc8];
     void *m_pUnkC8;
 };
+
+void TUnk7F0741EC::Unk7F0745FC(TFLOAT a_fUnk3C, TFLOAT a_fUnk40)
+{
+    Unk7F18C4BC(a_fUnk3C, a_fUnk40);
+}
 
 void TUnk7F0741EC::Unk7F07488C() {}
 void TUnk7F0741EC::Unk7F074890() {}
@@ -161,6 +241,13 @@ TINT T2Vector<TUnk7F067F80Entry *, 10>::Size() const
     return m_iNumElements;
 }
 
+template <>
+void T2Vector<TUnk7F067F80Entry *, 10>::PushBack(TUnk7F067F80Entry * const &a_rItem)
+{
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
+}
+
 // Entry type of TUnk7F06A4D8's T2DynamicVector at +0x6c.
 struct TUnk7F06A4D8Entry {
     TUINT32 m_uiUnk00;
@@ -175,9 +262,25 @@ TINT T2DynamicVector<TUnk7F06A4D8Entry>::Size() const
 }
 
 template <>
+void T2DynamicVector<TUnk7F06A4D8Entry>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((TUnk7F06A4D8Entry *)m_poElements + i)->~TUnk7F06A4D8Entry();
+    m_iNumElements = 0;
+}
+
+template <>
 TINT T2DynamicVector<TINT>::Size() const
 {
     return m_iNumElements;
+}
+
+template <>
+void T2DynamicVector<TINT>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((TINT *)m_poElements + i)->~TINT();
+    m_iNumElements = 0;
 }
 
 template <>
@@ -231,6 +334,8 @@ class TUnk7F06E174 {
 public:
     void **Unk7F06E16C();
     void *Unk7F06EA6C();
+    void Unk7F06E14C();
+    void Unk7F06E9DC() __asm__("fn_7F06E9DC");
 
     TUINT8 m_aUnk00[0x4bc];
     void *m_pUnk4BC;
@@ -244,6 +349,11 @@ void **TUnk7F06E174::Unk7F06E16C()
 void *TUnk7F06E174::Unk7F06EA6C()
 {
     return TNULL;
+}
+
+void TUnk7F06E174::Unk7F06E14C()
+{
+    Unk7F06E9DC();
 }
 
 // Derived GUI class whose vtable is lbl_80051C68.
@@ -297,6 +407,22 @@ TUnk7F070B68Element *TUnk7F070B68::Unk7F070F00(TINT a_iIndex)
     return &GetElements()[a_iIndex];
 }
 
+// Grid object whose destructor is fn_7F06F694 (vtable lbl_80051EC8).
+class TUnk7F06F694 {
+public:
+    void *Unk7F06F7C4(TINT a_iRow, TINT a_iCol);
+
+    TUINT8 m_aUnk00[0x5c];
+    TINT m_iUnk5C;
+    TUINT8 m_aUnk60[0x10];
+    void **m_ppUnk70;
+};
+
+void *TUnk7F06F694::Unk7F06F7C4(TINT a_iRow, TINT a_iCol)
+{
+    return m_ppUnk70[a_iRow * m_iUnk5C + a_iCol];
+}
+
 // Base GUI class whose vtable is lbl_80052930.
 class TUnk7F0726C4 {
 public:
@@ -314,18 +440,6 @@ void TUnk7F0726C4::Unk7F0728B8(TINT a_iValue)
     m_iUnk20C = a_iValue;
 }
 
-
-// Style/animation state object with a float progress value.
-class TUnk7F0677D4 {
-public:
-    TFLOAT Unk7F067C9C();
-
-    TUINT8 m_aUnk00[0x4];
-    TFLOAT m_fUnk04;
-    TUINT8 m_aUnk08[0x18];
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-};
 
 TFLOAT TUnk7F0677D4::Unk7F067C9C()
 {

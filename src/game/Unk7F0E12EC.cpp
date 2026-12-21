@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
 
 class AEnemy : public TObject {
 public:
@@ -13,6 +14,11 @@ public:
     virtual ~AEnemy();
     void Unk7F0C2090(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
+    TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");
+    TBOOL Unk7F0CE7B0() __asm__("fn_7F0CE7B0");
+    void Unk7F0CC7D0() __asm__("fn_7F0CC7D0");
+    void Unk7F0CCC04(TBOOL a_bUnk) __asm__("fn_7F0CCC04");
+    void Unk7F0CD228(TINT a_iUnk) __asm__("fn_7F0CD228");
     void Unk7F0D9E90(TINT a_iUnk) __asm__("fn_7F0CDC24");
     void Unk7F0D9F10() __asm__("fn_7F0CDD24");
     void Unk7F0CE758() __asm__("fn_7F0CE758");
@@ -24,7 +30,7 @@ public:
     TUINT8 m_aUnk00[0x4];
     TINT m_iUnk04;
     TINT m_iUnk08;
-    TUINT8 m_aUnk0C[0x4];
+    TVector4 *m_pVec0C;
     TFLOAT m_fUnk10;
     TFLOAT m_fUnk14;
     TFLOAT m_fUnk18;
@@ -41,7 +47,12 @@ public:
     TINT m_iUnk44;
     TFLOAT m_fUnk48;
     TINT m_iUnk4C;
-    TUINT8 m_aUnk50[0x18];
+    TFLOAT m_fUnk50;
+    TFLOAT m_fUnk54;
+    TFLOAT m_fUnk58;
+    TFLOAT m_fUnk5C;
+    TFLOAT m_fUnk60;
+    TFLOAT m_fUnk64;
     TINT m_iUnk68;
     TINT m_iUnk6C;
     TINT m_iUnk70;
@@ -93,7 +104,7 @@ public:
     virtual void UnkSlot23() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void UnkSlot24() __asm__("Unk7F0C4A10__11ACharEntity");
     virtual void UnkSlot25() __asm__("fn_7F0CE2BC");
-    virtual void UnkSlot26() __asm__("fn_7F0CED54");
+    virtual void UnkSlot26(TVector4 a_v) __asm__("fn_7F0CED54");
     virtual void UnkSlot27() __asm__("fn_7F0C29C4");
     virtual void UnkSlot28() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void UnkSlot29() __asm__("Unk7F0C2998__11ABaseEntity");
@@ -101,7 +112,7 @@ public:
     virtual void UnkSlot31() __asm__("Unk7F0CF084__6AEnemy");
     virtual void UnkSlot32() __asm__("Unk7F0CF08C__6AEnemy");
     virtual void UnkSlot33() __asm__("fn_7F0C22DC");
-    virtual void UnkSlot34() __asm__("fn_7F0E18B4");
+    virtual void UnkSlot34(TINT a_iUnk) __asm__("fn_7F0E18B4");
     virtual void UnkSlot35() __asm__("fn_7F0E1814");
     virtual void UnkSlot36() __asm__("fn_7F0CC408");
     virtual TINT Unk7F0E1B94();
@@ -140,13 +151,13 @@ public:
     virtual void UnkSlot70() __asm__("fn_7F0CE63C");
     virtual void UnkSlot71() __asm__("Unk7F0CF0CC__6AEnemy");
     virtual void Unk7F0E19C8();
-    virtual void UnkSlot73() __asm__("fn_7F0E19EC");
+    virtual TBOOL UnkSlot73() __asm__("fn_7F0E19EC");
     virtual void UnkSlot74() __asm__("fn_7F0C3380");
     virtual void UnkSlot75() __asm__("fn_7F0C33BC");
     virtual void UnkSlot76() __asm__("Unk7F0C4AC8__11ACharEntity");
     virtual void UnkSlot77() __asm__("Unk7F0C4ACC__11ACharEntity");
     virtual void Unk7F0E1AD4();
-    virtual void UnkSlot79() __asm__("fn_7F0E1B1C");
+    virtual TBOOL UnkSlot79() __asm__("fn_7F0E1B1C");
     virtual TINT Unk7F0E1D4C();
     virtual void UnkSlot81() __asm__("fn_7F0CC864");
     virtual void UnkSlot82() __asm__("Unk7F0CF07C__6AEnemy");
@@ -190,7 +201,11 @@ public:
 
     AInsectGuard();
 
-    TUINT8 m_aUnk04[0x74];
+    TUINT8 m_aUnk04[0x8];
+    TINT16 m_iState;
+    TUINT8 m_aUnk0E[0x54 - 0x0E];
+    TFLOAT m_fUnk54;
+    TUINT8 m_aUnk58[0x78 - 0x58];
     TUnk7F0E1B94 *m_pUnk78;
     TUINT8 m_aUnk7C[0x134 - 0x7C];
     TUINT m_uUnk134;
@@ -227,6 +242,8 @@ public:
     TUnk7F0DC700() __asm__("fn_7F0DC700");
     virtual ~TUnk7F0DC700();
     TFLOAT Unk7F0DC954() __asm__("fn_7F0DC954");
+    TBOOL Unk7F0DC87C(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk) __asm__("fn_7F0DC87C");
+    TBOOL Unk7F0DC8E8(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk) __asm__("fn_7F0DC8E8");
 };
 
 class TUnk7F0DCA70 : public TUnkRootData {
@@ -264,8 +281,8 @@ public:
     virtual TFLOAT Unk7F0E14FC() const;
     virtual void Unk7F0D132C() __asm__("fn_7F0D132C");
     virtual void Unk7F0D0D40() __asm__("fn_7F0D0D40");
-    virtual void Unk7F0E13BC() __asm__("fn_7F0E13BC");
-    virtual void Unk7F0E1428() __asm__("fn_7F0E1428");
+    virtual TBOOL Unk7F0E13BC(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk) __asm__("fn_7F0E13BC");
+    virtual TBOOL Unk7F0E1428(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk) __asm__("fn_7F0E1428");
     virtual TFLOAT Unk7F0E1494();
     virtual void Unk7F15F760() __asm__("fn_7F15F760");
     virtual void Unk7F0D2230() __asm__("fn_7F0D2230");
@@ -278,7 +295,8 @@ public:
     virtual TINT Unk7F0E1358() const;
     virtual TINT Unk7F0E136C() const;
     virtual TINT Unk7F0E1380() const;
-    virtual void Unk7F0E1524() __asm__("fn_7F0E1524");
+    virtual void Unk7F0E1524(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3,
+                             TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6) __asm__("fn_7F0E1524");
     virtual TINT Unk7F0E13A8() const;
     virtual void Unk7F0D06F8() __asm__("fn_7F0D06F8");
     virtual TINT Unk7F0E1510() const;
@@ -415,4 +433,88 @@ void AInsectGuard::Unk7F0E1AD4()
     AEnemy::Unk7F0CE758();
     if (m_uUnk134 + 1 > 1)
         Unk7F0C2090(0xf);
+}
+
+TBOOL TUnk7F0E12EC::Unk7F0E13BC(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk)
+{
+    if (a_iUnk == -1)
+        a_iUnk = m_iUnk24;
+    if (a_iUnk == 1) {
+        *a_pUnk1 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk80;
+        *a_pUnk2 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk84;
+        return TTRUE;
+    }
+    return Unk7F0DC87C(a_pUnk1, a_pUnk2, a_iUnk);
+}
+
+TBOOL TUnk7F0E12EC::Unk7F0E1428(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk)
+{
+    if (a_iUnk == -1)
+        a_iUnk = m_iUnk24;
+    if (a_iUnk == 1) {
+        *a_pUnk1 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk88;
+        *a_pUnk2 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk8C;
+        return TTRUE;
+    }
+    return Unk7F0DC8E8(a_pUnk1, a_pUnk2, a_iUnk);
+}
+
+void TUnk7F0E12EC::Unk7F0E1524(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3,
+                             TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
+{
+    *a_pUnk1 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk50;
+    *a_pUnk2 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk60;
+    *a_pUnk3 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk54;
+    *a_pUnk4 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk64;
+    *a_pUnk5 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk58;
+    *a_pUnk6 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnk5C;
+}
+
+void AInsectGuard::UnkSlot8()
+{
+    UnkSlot26(*m_pUnk78->m_pUnk14->m_pVec0C);
+    Unk7F0CC7D0();
+}
+
+void AInsectGuard::UnkSlot34(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x0F:
+    case 0x10:
+        Unk7F0CCC04(TFALSE);
+        break;
+    case 0x13:
+    case 0x14:
+        Unk7F0CCC04(TFALSE);
+        return;
+    default:
+        break;
+    }
+    Unk7F0CD228(a_iUnk);
+}
+
+
+TBOOL AInsectGuard::UnkSlot73()
+{
+    if (m_iState == 0x13) {
+        if (Unk7F0C21CC() != TFALSE)
+            Unk7F0C2090(m_iState + 1);
+        return TFALSE;
+    }
+    return Unk7F0C21CC();
+}
+
+TBOOL AInsectGuard::UnkSlot79()
+{
+    switch (m_iState) {
+    case 0x0F:
+        if (Unk7F0CE7B0() != TFALSE)
+            Unk7F0C2090(0x10);
+        break;
+    case 0x10:
+        return Unk7F0CE7B0();
+    default:
+        return TTRUE;
+    }
+    return TFALSE;
 }

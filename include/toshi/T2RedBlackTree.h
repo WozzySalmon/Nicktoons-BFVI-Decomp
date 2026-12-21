@@ -33,7 +33,7 @@ public:
     void RightRotate(T2GenericRedBlackTreeNode *a_pNode);
     T2GenericRedBlackTreeNode *Insert(T2GenericRedBlackTreeNode *a_pNode);
     static T2GenericRedBlackTreeNode *GetSuccessorOf(const T2GenericRedBlackTreeNode *a_pNode);
-    T2GenericRedBlackTreeNode *GetFirstNode() const;
+    T2GenericRedBlackTreeNode *GetFirstNode() const __asm__("fn_7F173DA8");
     void DeleteFixUp(T2GenericRedBlackTreeNode *a_pNode);
     T2GenericRedBlackTreeNode *DeleteNode(T2GenericRedBlackTreeNode *a_pNode);
 

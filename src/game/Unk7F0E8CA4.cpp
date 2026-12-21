@@ -10,6 +10,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMatrix44.h"
 
 class AVisibleEntity;
 class TUnkCarapacePart;
@@ -112,6 +113,11 @@ public:
 
 extern const TCHAR *lbl_80135574;
 
+TMatrix44 lbl_800CD9B0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_800CD9F0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_800CDA30(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_800CDA70(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+
 TClass *AGreatCarapace::GetClass() const { return &ms_oClass; }
 TObject *AGreatCarapace::CreateTObject() { return (TObject *)new AGreatCarapace(); }
 TObject *AGreatCarapace::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGreatCarapace(); }
@@ -120,6 +126,14 @@ void AGreatCarapace::DeinitialiseClass() {}
 TClass AGreatCarapace::ms_oClass("AGreatCarapace", &AVisibleEntity::ms_oClass, AGreatCarapace::CreateTObject, AGreatCarapace::CreateTObjectInPlace,
                        AGreatCarapace::InitialiseClass, AGreatCarapace::DeinitialiseClass, 0x10000,
                        sizeof(AGreatCarapace), 16);
+
+TVector4 lbl_800CDAE0[5] = {
+    TVector4(60.5f, 2.7f, -18.0f, 1.0f),
+    TVector4(59.5f, 2.7f, -7.0f, 1.0f),
+    TVector4(59.0f, 2.7f, -11.0f, 1.0f),
+    TVector4(59.5f, 2.7f, -15.0f, 1.0f),
+    TVector4(60.5f, 2.7f, -4.0f, 1.0f),
+};
 
 struct TUnk7F0E8CA4Inner {
     TUINT8 m_aUnk00[0x24];
@@ -158,11 +172,24 @@ struct TUnk7F0E8CA4Mid1 {
     TUnk7F0E8CA4Mid2 *m_pUnk78;
 };
 
-class TUnk7F0DD94C {
+class TUnk7F0E8CA4Mid1;
+
+class TUnkRootData {
 public:
     TUnk7F0E8CA4Mid1 *m_pUnk0;
     TINT m_iUnk04;
-    TUINT8 m_aUnk08[0x24 - 0x08];
+};
+
+class TUnk7F0DD94CBase : public TUnkRootData {
+public:
+    virtual ~TUnk7F0DD94CBase();
+};
+
+class TUnk7F0DD94C : public TUnk7F0DD94CBase {
+public:
+    TUnk7F0DD94C() __asm__("fn_7F0DD94C");
+    virtual ~TUnk7F0DD94C();
+    TUINT8 m_aUnk0C[0x24 - 0x0C];
     TINT m_iUnk24;
 
     TBOOL fn_7F0DDA94(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk) __asm__("fn_7F0DDA94");
@@ -172,22 +199,57 @@ public:
 
 class TUnk7F0E8CA4 : public TUnk7F0DD94C {
 public:
-    TUINT8 m_aUnk[0xEC];
+    TUnk7F0E8CA4();
+    virtual ~TUnk7F0E8CA4();
 
-    TUINT32 Unk7F0E8D10() const;
-    TUINT32 Unk7F0E8D24() const;
-    TUINT32 Unk7F0E8D38() const;
-    TUINT32 Unk7F0E8D4C() const;
-    TUINT32 Unk7F0E8D60() const;
-    TBOOL Unk7F0E8D74(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk);
-    TBOOL Unk7F0E8DE0(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk);
-    TFLOAT Unk7F0E8E4C();
-    TFLOAT Unk7F0E8E8C() const;
-    TFLOAT Unk7F0E8EA0() const;
-    TFLOAT Unk7F0E8EB4() const;
-    TUINT32 Unk7F0E8EC8() const;
-    void Unk7F0E8EDC(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual void v1() __asm__("fn_7F0CF3C8");
+    virtual void v2() __asm__("fn_7F0CF254");
+    virtual void v3() __asm__("fn_7F0D2AA0");
+    virtual void v4() __asm__("fn_7F0CFDD0");
+    virtual void v5() __asm__("fn_7F0D0220");
+    virtual void v6() __asm__("fn_7F0D02F0");
+    virtual void v7() __asm__("fn_7F0D04EC");
+    virtual void v8() __asm__("fn_7F0CF904");
+    virtual void v9() __asm__("fn_7F0D0038");
+    virtual void v10() __asm__("fn_7F0D2ACC");
+    virtual void v11() __asm__("fn_7F0D17C8");
+    virtual void v12() __asm__("fn_7F15F604");
+    virtual void v13() __asm__("fn_7F15FD00");
+    virtual void v14() __asm__("fn_7F15EF58");
+    virtual void v15() __asm__("fn_7F15FE18");
+    virtual void v16() __asm__("fn_7F0CFCE4");
+    virtual void v17() __asm__("fn_7F0D00C8");
+    virtual void v18() __asm__("fn_7F15EFB8");
+    virtual void v19() __asm__("fn_7F0D2B0C");
+    virtual TFLOAT Unk7F0E8E8C() const;
+    virtual TFLOAT Unk7F0E8EA0() const;
+    virtual TFLOAT Unk7F0E8EB4() const;
+    virtual void v23() __asm__("fn_7F0D132C");
+    virtual void v24() __asm__("fn_7F0D0D40");
+    virtual TBOOL Unk7F0E8D74(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk);
+    virtual TBOOL Unk7F0E8DE0(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk);
+    virtual TFLOAT Unk7F0E8E4C();
+    virtual void v28() __asm__("fn_7F15F760");
+    virtual void v29() __asm__("fn_7F0D2230");
+    virtual void v30() __asm__("fn_7F0D0E74");
+    virtual TUINT32 Unk7F0E8D4C() const;
+    virtual void v32() __asm__("fn_7F0D0F08");
+    virtual TINT v33() __asm__("fn_7F0DD9B8");
+    virtual TINT v34() __asm__("fn_7F0DD9F4");
+    virtual void v35() __asm__("fn_7F0D0C30");
+    virtual TUINT32 Unk7F0E8D10() const;
+    virtual TUINT32 Unk7F0E8D24() const;
+    virtual TUINT32 Unk7F0E8D38() const;
+    virtual void Unk7F0E8EDC(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual TUINT32 Unk7F0E8D60() const;
+    virtual void v41() __asm__("fn_7F0D06F8");
+    virtual TUINT32 Unk7F0E8EC8() const;
+
+    TUINT8 m_aUnk[0xEC];
 };
+
+TUnk7F0E8CA4::TUnk7F0E8CA4() {}
+TUnk7F0E8CA4::~TUnk7F0E8CA4() {}
 
 TUINT32 TUnk7F0E8CA4::Unk7F0E8D10() const { return m_pUnk0->m_pUnk78->m_pUnk14->m_iUnk68; }
 TUINT32 TUnk7F0E8CA4::Unk7F0E8D24() const { return m_pUnk0->m_pUnk78->m_pUnk14->m_iUnk6C; }

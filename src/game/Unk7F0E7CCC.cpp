@@ -252,9 +252,9 @@ public:
     virtual ~ASandGruntMissile();
 
     virtual void Unk7F0D9E14(TFLOAT a_fDeltaTime) __asm__("fn_7F0DBCD0");
-    virtual void Unk7F0CCCF0() __asm__("fn_7F0DBE1C");
-    virtual void Unk7F0E7D74() __asm__("fn_7F0DBB1C");
-    virtual void Unk7F0E7DCC() __asm__("fn_7F0DBB74");
+    virtual void Unk7F0CCCF0() __asm__("Unk7F0CCCF0__17ASandGruntMissilei");
+    virtual void Unk7F0E7D74() __asm__("Unk7F0E7D74__17ASandGruntMissile");
+    virtual void Unk7F0E7DCC() __asm__("Unk7F0E7DCC__17ASandGruntMissile");
     virtual void Unk7F0D9F88(TINT a_iUnk) __asm__("fn_7F0DBE88");
     virtual TINT Unk7F0E7F20() __asm__("Unk7F0DC56C__17ASandGruntMissile");
     virtual TFLOAT Unk7F0E7F60() __asm__("Unk7F0DC5AC__17ASandGruntMissile");
@@ -267,12 +267,12 @@ public:
     virtual void Unk7F0D9F10() __asm__("fn_7F0DBFB8");
     virtual TFLOAT Unk7F0E7F90() __asm__("Unk7F0DC5DC__17ASandGruntMissile");
     virtual void Unk7F0CE4F0() __asm__("fn_7F0DBFEC");
-    virtual void Unk7F0CE514() __asm__("fn_7F0DC01C");
+    virtual void Unk7F0CE514() __asm__("Unk7F0CE514__17ASandGruntMissilef");
     virtual void Unk7F0C4ABC() __asm__("Unk7F0DC0D0__17ASandGruntMissile");
-    virtual void Unk7F0C4AC0() __asm__("fn_7F0DC0F4");
+    virtual void Unk7F0C4AC0() __asm__("Unk7F0C4AC0__17ASandGruntMissile");
     virtual void Unk7F0C3380() __asm__("fn_7F0DC1B4");
     virtual TINT Unk7F0E8084() __asm__("Unk7F0DC6A0__17ASandGruntMissile");
-    virtual void Unk7F0CE208() __asm__("fn_7F0DBC80");
+    virtual void Unk7F0CE208() __asm__("Unk7F0CE208__17ASandGruntMissilePv");
     virtual TINT Unk7F0E7F70() __asm__("Unk7F0DC5BC__17ASandGruntMissile");
     virtual TFLOAT Unk7F0E7FA8() __asm__("Unk7F0DC5F4__17ASandGruntMissile");
     virtual TFLOAT Unk7F0E7F80() __asm__("Unk7F0DC5CC__17ASandGruntMissile");

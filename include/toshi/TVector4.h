@@ -57,15 +57,15 @@ public:
     void Abs4(const TVector4 &a_rcVec);
     void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);
+    void Multiply4(const TVector4 &a_rcVec, TFLOAT a_fScalar);
     void Divide(const TVector4 &a_rcVec, TFLOAT a_fScalar);
     void Abs4();
     void Multiply(const TVector4 &a_rcVec);
     void Multiply(TFLOAT a_fScalar);
     void Divide(TFLOAT a_fScalar);
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
-    // their 1.0f constants are in the file's .rodata (one after Divide's,
-    // one after GetAngleBetweenVector's). Divide4 is a guess; IsNormalised
-    // is OpenToshi's, which has only that constant.
+    // their 1.0f constants are in the file's .rodata (one after Divide's).
+    // Divide4 is a guess; IsNormalised is OpenToshi's (its code is present).
     void Divide4(TFLOAT a_fScalar) TSTRIPPED;
     bool IsEqual(const TVector4 &a_rcVec) const;
     // Inline over IsEqual: its this is a copy of the caller's argument (not
@@ -87,6 +87,8 @@ public:
     // local through it makes ProDG form the local's address again at the call
     // instead of reusing a saved register (AProjectileFreezeRayCharged).
     static TFLOAT DotProduct3(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) { return a_rcVec1.Unk7F299154(a_rcVec2); }
+    // Four-component dot product (OpenToshi's DotProduct4).
+    static TFLOAT DotProduct4(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
@@ -102,11 +104,12 @@ public:
     void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
     void RotateX(TFLOAT a_fAngle);
     void RotateY(TFLOAT a_fAngle);
+    void RotateZ(TFLOAT a_fAngle);
     TFLOAT GetAngleBetweenVector(const TVector4 &a_rcVec) const;
     // Scales the vector down to a_fMaxLength if it's longer (in xyz or in xz).
     void ClampLength(TFLOAT a_fMaxLength);
     void ClampLengthXZ(TFLOAT a_fMaxLength);
-    TBOOL IsNormalised(TFLOAT a_fVal) const TSTRIPPED;
+    TBOOL IsNormalised(TFLOAT a_fVal) const;
     void ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_rcVec2);
     // Returns a unit vector perpendicular to a_rcVec, with x or y 0 (the
     // larger of |x| and |y| stays). Static and by value: callers pass the
@@ -115,6 +118,8 @@ public:
     static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
     static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
+    // OpenToshi's MultiplyAdd: base + a * b (xyz), with base's w.
+    void MultiplyAdd(const TVector4 &a_rcBase, const TVector4 &a_rcA, const TVector4 &a_rcB);
 
     TVector4 operator+(const TVector4 &a_rcOther) const
     {

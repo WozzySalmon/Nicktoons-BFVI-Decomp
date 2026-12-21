@@ -103,7 +103,9 @@ public:
     ~TUnk7F119B44();
     void Unk7F11A31C();
     void Unk7F119C9C(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    void Unk7F119D10(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("fn_7F119D10");
+    TINT Unk7F119C54() __asm__("fn_7F119C54");
+    void Unk7F119D10(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    void Unk7F119DE0(TUnk7F119B44Frame *a_pFrame) __asm__("fn_7F119DE0");
 
     void *m_pOwner;
     TFLOAT m_fUnk04;
@@ -306,6 +308,7 @@ extern const TINT lbl_80065744[];
 extern const TFLOAT lbl_80065698;
 extern const TFLOAT lbl_8006569C;
 extern const TFLOAT lbl_800656A0;
+extern const TFLOAT lbl_800656A4[];
 extern const TFLOAT lbl_800656A8;
 extern const TFLOAT lbl_800656B0;
 extern const TFLOAT lbl_80065714;
@@ -453,4 +456,17 @@ TBOOL ASamPeelerSuit::Vfn_142() {
         bResult = 1;
     }
     return bResult;
+}
+
+void TUnk7F119B44::Unk7F119D10(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) {
+    TINT iIndex = Unk7F119C54();
+    if (iIndex != -1) {
+        m_iUnk18 = iIndex;
+        m_iUnk14 = 0;
+        m_pFrames[iIndex].m_oVec00 = a_rcVec2;
+        m_pFrames[iIndex].m_oVec10 = a_rcVec1;
+        m_pFrames[iIndex].m_fUnk20 = lbl_800656A4[0];
+        m_pFrames[iIndex].m_fUnk24 = lbl_800656A4[0];
+        Unk7F119DE0(&m_pFrames[iIndex]);
+    }
 }

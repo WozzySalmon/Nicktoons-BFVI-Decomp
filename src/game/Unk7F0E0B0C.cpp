@@ -220,7 +220,7 @@ public:
     AVolcanicGruntMissile();
 
     virtual void UnkSlot03() __asm__("fn_7F0DBCD0");
-    virtual void UnkSlot04() __asm__("fn_7F0DBE1C");
+    virtual void UnkSlot04() __asm__("Unk7F0CCCF0__17ASandGruntMissilei");
     virtual void Unk7F0E0FAC();
     virtual void UnkSlot06() __asm__("Unk7F0CC7CC__6AEnemy");
     virtual void UnkSlot07() __asm__("Destroy__11ABaseEntity");
@@ -283,13 +283,13 @@ public:
     virtual TFLOAT Unk7F0E11C8();
     virtual void UnkSlot65() __asm__("Unk7F0C4A94__11ACharEntity");
     virtual void UnkSlot66() __asm__("fn_7F0DBFEC");
-    virtual void UnkSlot67() __asm__("fn_7F0DC01C");
+    virtual void UnkSlot67() __asm__("Unk7F0CE514__17ASandGruntMissilef");
     virtual void UnkSlot68() __asm__("fn_7F0CE5BC");
     virtual void UnkSlot69() __asm__("fn_7F0CE5E0");
     virtual void UnkSlot70() __asm__("fn_7F0CE63C");
     virtual void UnkSlot71() __asm__("Unk7F0CF0CC__6AEnemy");
     virtual void UnkSlot72() __asm__("Unk7F0DC0D0__17ASandGruntMissile");
-    virtual void UnkSlot73() __asm__("fn_7F0DC0F4");
+    virtual void UnkSlot73() __asm__("Unk7F0C4AC0__17ASandGruntMissile");
     virtual void UnkSlot74() __asm__("fn_7F0DC1B4");
     virtual void UnkSlot75() __asm__("fn_7F0C33BC");
     virtual void UnkSlot76() __asm__("Unk7F0C4AC8__11ACharEntity");
@@ -299,7 +299,7 @@ public:
     virtual TINT Unk7F0E128C();
     virtual void UnkSlot81() __asm__("fn_7F0D9D4C");
     virtual void UnkSlot82() __asm__("fn_7F0D9E54");
-    virtual void UnkSlot83() __asm__("fn_7F0DBC80");
+    virtual void UnkSlot83() __asm__("Unk7F0CE208__17ASandGruntMissilePv");
     virtual void UnkSlot84() __asm__("Unk7F0CF094__6AEnemy");
     virtual TUINT32 Unk7F0E11A8();
     virtual TFLOAT Unk7F0E11E0();

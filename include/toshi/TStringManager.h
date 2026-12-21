@@ -23,6 +23,8 @@ public:
     // strstr.
     static const TCHAR *String8FindString(const TCHAR *a_szString, const TCHAR *a_szFind);
     static TINT String8Length(const TCHAR *a_szString);
+    // vsprintf without a size; the caller's buffer is large enough.
+    static TINT String8Format(TCHAR *a_szString, const TCHAR *a_szFormat, ...);
     // vsprintf into a_szString, then a 0 in its last byte (a_iSize - 1).
     static TINT String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...); // fn_7F296078
     // The same with a va_list.

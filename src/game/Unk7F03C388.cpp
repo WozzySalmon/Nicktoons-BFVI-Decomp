@@ -356,7 +356,7 @@ void fn_7F015B84(TFLOAT a_fUnk) __asm__("fn_7F015B84");
 void fn_7F015BD8(TFLOAT a_fUnk) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fUnk) __asm__("fn_7F015C48");
 void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
-void fn_7F00FF48() __asm__("fn_7F00FF48");
+void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
 void fn_7F18E2CC(const TCHAR *a_szName) __asm__("fn_7F18E2CC");
 void fn_7F18D388(const TCHAR *a_szName) __asm__("fn_7F18D388");
 void fn_7F0664BC() __asm__("fn_7F0664BC");

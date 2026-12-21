@@ -10,6 +10,15 @@
 
 extern TUINT8 lbl_800CD7C0[0x14];
 extern TFLOAT lbl_8005B6C0[];
+struct TUnk158 {
+    TUINT8 m_aUnk00[0x8c];
+    TINT m_iUnk8C;
+};
+
+struct TUnk3F4 {
+    TUINT8 m_aUnk00[0x40];
+    TFLOAT m_fUnk40;
+};
 
 struct TUnk7F0CFlags {
     TUINT32 m_uFlags;
@@ -86,7 +95,7 @@ public:
     virtual void Unk7F0C457C() __asm__("fn_7F0C457C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
-    virtual void Unk7F0C4A08() __asm__("Unk7F0C4A08__11ACharEntity");
+    virtual TUnk158 *Unk7F0C4A08() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void Unk7F0C4A10() __asm__("Unk7F0C4A10__11ACharEntity");
     virtual void Unk7F0CE2BC() __asm__("fn_7F0CE2BC");
     virtual void Unk7F0CED54(TVector4 a_v) __asm__("fn_7F0CED54");
@@ -103,10 +112,10 @@ public:
     virtual TINT Unk7F0DF388() = 0;
     virtual void Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual void Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual void Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual TUnk3F4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
     virtual void Unk7F0C4A1C() __asm__("Unk7F0C4A1C__11ACharEntity");
     virtual void Unk7F0C4A28() __asm__("Unk7F0C4A28__11ACharEntity");
-    virtual void Unk7F0C4A34() __asm__("Unk7F0C4A34__11ACharEntity");
+    virtual TFLOAT Unk7F0C4A34() __asm__("Unk7F0C4A34__11ACharEntity");
     virtual void Unk7F0CED24() __asm__("Unk7F0CED24__6AEnemy");
     virtual void Unk7F0D9E90(TINT a_iUnk) __asm__("fn_7F0CDC24");
     virtual void Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
@@ -224,6 +233,7 @@ public:
     virtual ~ARockMonster() {};
 
     ARockMonster() __asm__("fn_7F0DE358");
+    virtual void Unk7F0DA12C(TINT a_iUnk) __asm__("fn_7F0DE6C4");
 
     void *Unk7F0DEE04();
     TFLOAT Unk7F0DEF90();
@@ -278,6 +288,26 @@ void ARockMonster::DeinitialiseClass() {}
 TClass ARockMonster::ms_oClass("ARockMonster", &AEnemy::ms_oClass, ARockMonster::CreateTObject, ARockMonster::CreateTObjectInPlace,
                        ARockMonster::InitialiseClass, ARockMonster::DeinitialiseClass, 0x10000,
                        sizeof(ARockMonster), 16);
+
+void ARockMonster::Unk7F0DA12C(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x21: {
+        TUnk3F4 *p = Unk7F0C4848();
+        p->m_fUnk40 = Unk7F0C4A34();
+        break;
+    }
+    case 0x18:
+    case 0x19:
+    case 0x1e:
+        m_uiUnk60 = m_iUnk1F4;
+        Unk7F0C4A08()->m_iUnk8C = m_iUnk1F8;
+        break;
+    default:
+        AEnemy::Unk7F0DA12C(a_iUnk);
+        break;
+    }
+}
 
 void *ARockMonster::Unk7F0DEE04() { return lbl_800CD7C0; }
 TFLOAT ARockMonster::Unk7F0DEF90() { return m_pUnk78->m_pUnk14->m_fUnk2C; }

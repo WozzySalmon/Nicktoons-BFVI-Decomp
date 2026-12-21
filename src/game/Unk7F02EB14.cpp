@@ -9,6 +9,8 @@
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TEvent.h"
+#include "toshi/TMemory.h"
+#include "game/TUnk7F031BE0.h"
 
 class TMesh {
 public:
@@ -39,6 +41,12 @@ public:
     void *Unk7F030D20();
     void Unk7F02F8B8();
 };
+
+TUnk7F031BE0::~TUnk7F031BE0()
+{
+    TFree(m_pUnk18);
+    TFree(m_pUnk1C);
+}
 
 void *TUnk7F02EB14::Unk7F030D20()
 {

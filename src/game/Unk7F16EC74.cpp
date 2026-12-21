@@ -18,6 +18,7 @@ char *strstr(const char *a_szString, const char *a_szFind) __asm__("strstr");
 int atoi(const char *a_szString) __asm__("fn_80008310");
 TWCHAR *fn_800097DC(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc) __asm__("fn_800097DC");
 TWCHAR *fn_800098D4(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength) __asm__("fn_800098D4");
+TINT fn_80008228(TCHAR *a_szString, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_80008228");
 TINT fn_80008284(TWCHAR *a_wszString, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80008284");
 }
 
@@ -264,3 +265,112 @@ void TTask::Activate(TBOOL a_bActivate)
             OnDeactivate();
     }
 }
+
+TBOOL TTask::Create()
+{
+    if (!IsCreated()) {
+        if (!OnCreate()) {
+            OnDestroy();
+            m_Tree->Remove(this, TFALSE);
+            delete this;
+            return TFALSE;
+        }
+        m_State |= State_Created;
+        Activate(TTRUE);
+    }
+    return TTRUE;
+}
+
+TBOOL TTask::CreateFailed()
+{
+    if (!IsCreated()) {
+        m_Tree->Remove(this, TFALSE);
+        delete this;
+    }
+    return TFALSE;
+}
+
+TBOOL TTask::Reset()
+{
+    TTask *pNode = Child();
+    TTask *pFirst = pNode;
+    TBOOL bResult = TTRUE;
+    while (pNode != TNULL) {
+        bResult = (bResult != TFALSE) & (pNode->Reset() != TFALSE);
+        pNode = pNode->Next();
+        if (pNode == pFirst)
+            break;
+    }
+    return bResult;
+}
+
+void TScheduler::DestroyTaskRecurse(TTask *a_pTask)
+{
+    for (TNodeTree<TTask>::Iterator it(a_pTask); it.Get() != TNULL; it.Next()) {
+        it.Get()->m_State |= TTask::State_Dying;
+        if (it.Get()->Child() != TNULL)
+            DestroyTaskRecurse(it.Get()->Child());
+    }
+}
+
+void TScheduler::DestroyDyingTasks(TTask *a_pTask)
+{
+    if (a_pTask != TNULL) {
+        TTask *pTask = a_pTask->Prev();
+        while (pTask != TNULL) {
+            TTask *pNext = pTask->Prev();
+            if (pTask == a_pTask)
+                pNext = TNULL;
+            if (pTask->m_State & TTask::State_Dying) {
+                DeleteTask(pTask);
+            } else if (pTask->Child() != TNULL) {
+                DestroyDyingTasks(pTask->Child());
+            }
+            pTask = pNext;
+        }
+    }
+}
+
+TINT TStringManager::String8Format(TCHAR *a_szString, const TCHAR *a_szFormat, ...)
+{
+    va_list vArgs;
+    va_start(vArgs, a_szFormat);
+    TINT iResult = fn_80008228(a_szString, a_szFormat, vArgs);
+    va_end(vArgs);
+    return iResult;
+}
+
+TINT TStringManager::String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...)
+{
+    va_list vArgs;
+    va_start(vArgs, a_szFormat);
+    TINT iResult = fn_80008228(a_szString, a_szFormat, vArgs);
+    a_szString[a_iSize - 1] = '\0';
+    va_end(vArgs);
+    return iResult;
+}
+
+TINT TStringManager::String16Format(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, ...)
+{
+    va_list vArgs;
+    va_start(vArgs, a_wszFormat);
+    TINT iResult = String16FormatV(a_wszString, a_iSize, a_wszFormat, vArgs);
+    va_end(vArgs);
+    return iResult;
+}
+
+TWCHAR *TStringManager::StringCharToUnicode(TWCHAR *a_wszDst, const TCHAR *a_szSrc, TINT a_iLength)
+{
+    TINT iLength = String8Length(a_szSrc);
+    if (a_iLength > iLength || a_iLength == -1)
+        a_iLength = iLength;
+
+    TINT i;
+    for (i = 0; i < a_iLength; i++)
+        a_wszDst[i] = (TUINT8)a_szSrc[i];
+
+    a_wszDst[i] = 0;
+    return a_wszDst;
+}
+
+template void TNodeTree<TTask>::DeleteRecurse(TTask *node);
