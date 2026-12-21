@@ -58,28 +58,28 @@ TClass AProjectileThrowingStar::ms_oClass("AProjectileThrowingStar", &AGenericPr
                        AProjectileThrowingStar::InitialiseClass, AProjectileThrowingStar::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileThrowingStar), 16);
 
-AProjectileThrowingStar::~AProjectileThrowingStar() {}
-
-void fn_7F15D494(void *a_pThis, void *a_pArg) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
-
 AProjectileThrowingStar::AProjectileThrowingStar()
     : AGenericProjectile(0xa, new TUnk7F15C758(this, 0.1f, 0x140, 0))
 {
 }
+
+void fn_7F15D494(void *a_pThis, void *a_pArg) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
+
+AProjectileThrowingStar::~AProjectileThrowingStar() {}
 
 void AProjectileThrowingStar::Unk03(void *a_pArg)
 {
     AGenericProjectile::Unk03(a_pArg);
 }
 
-void AProjectileThrowingStar::Unk04(TFLOAT a_fDeltaTime)
-{
-    AGenericProjectile::Unk04(a_fDeltaTime);
-}
-
 void AProjectileThrowingStar::Unk7F15B2DC()
 {
     AGenericProjectile::Unk05(1);
+}
+
+void AProjectileThrowingStar::Unk04(TFLOAT a_fDeltaTime)
+{
+    AGenericProjectile::Unk04(a_fDeltaTime);
 }
 
 void AProjectileThrowingStar::Unk06(void *a_pArg)

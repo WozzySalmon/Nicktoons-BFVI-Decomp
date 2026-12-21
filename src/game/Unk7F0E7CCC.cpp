@@ -312,9 +312,14 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-TDEFINE_CLASS_EXTERN(AOozeSandGrunt, ASandGruntMissile, 0x10000, 16);
+TClass *AOozeSandGrunt::GetClass() const { return &ms_oClass; }
 TObject *AOozeSandGrunt::CreateTObject() { return (TObject *)new AOozeSandGrunt(); }
 TObject *AOozeSandGrunt::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AOozeSandGrunt(); }
+void AOozeSandGrunt::InitialiseClass() {}
+void AOozeSandGrunt::DeinitialiseClass() {}
+TClass AOozeSandGrunt::ms_oClass("AOozeSandGrunt", &ASandGruntMissile::ms_oClass, AOozeSandGrunt::CreateTObject, AOozeSandGrunt::CreateTObjectInPlace,
+                       AOozeSandGrunt::InitialiseClass, AOozeSandGrunt::DeinitialiseClass, 0x10000,
+                       sizeof(AOozeSandGrunt), 16);
 
 void AOozeSandGrunt::Unk7F0E7D74()
 {
@@ -360,6 +365,6 @@ TFLOAT AOozeSandGrunt::Unk7F0E7FA8()
     TFLOAT f = m_pUnk78->m_pUnk14->m_fUnk3C;
     return f * f;
 }
-TINT AOozeSandGrunt::Unk7F0E8084() { return 0xd; }
+inline TINT AOozeSandGrunt::Unk7F0E8084() { return 0xd; }
 
 TFLOAT AOozeSandGrunt::UnkStripped() { return -1.0f; }

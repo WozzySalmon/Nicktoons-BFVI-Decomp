@@ -59,26 +59,26 @@ TClass AProjectileWandaStar::ms_oClass("AProjectileWandaStar", &AGenericProjecti
                        AProjectileWandaStar::InitialiseClass, AProjectileWandaStar::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileWandaStar), 16);
 
-AProjectileWandaStar::~AProjectileWandaStar() {}
-
 AProjectileWandaStar::AProjectileWandaStar()
     : AGenericProjectile(8, new TUnk7F15C758(this, 0.1f, 0x140, 0))
 {
 }
+
+AProjectileWandaStar::~AProjectileWandaStar() {}
 
 void AProjectileWandaStar::Unk03(TINT a_iUnk)
 {
     AGenericProjectile::Unk03(a_iUnk);
 }
 
-void AProjectileWandaStar::Unk04(TFLOAT a_fUnk)
-{
-    AGenericProjectile::Unk04(a_fUnk);
-}
-
 void AProjectileWandaStar::Unk7F15C248()
 {
     AGenericProjectile::Unk05(1);
+}
+
+void AProjectileWandaStar::Unk04(TFLOAT a_fUnk)
+{
+    AGenericProjectile::Unk04(a_fUnk);
 }
 
 void AProjectileWandaStar::Unk06()

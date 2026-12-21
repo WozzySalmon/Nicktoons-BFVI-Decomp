@@ -398,22 +398,6 @@ void AAppInitState::OnInsertion()
     AGameState::OnInsertion();
 }
 
-void AAppInitState::OnRemoval()
-{
-    AGameState::OnRemoval();
-
-    if (lbl_800AD5B8[0] != 0)
-        fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) TUnk7F04229C());
-    else
-        fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) AFrontEndMovieState());
-
-    ASaveLoadStartAppState *pState = new (lbl_801361A0) ASaveLoadStartAppState(lbl_800AD584[0], 1);
-    pState->Unk27();
-    fn_7F0460C0(lbl_801351C8, pState);
-
-    fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) AHealthMenuState());
-}
-
 TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (lbl_80135080->Unk7F005708() == 0) {
@@ -484,6 +468,22 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
 
     lbl_80135138->Unk7F030B7C(0, 0, 0);
     return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+void AAppInitState::OnRemoval()
+{
+    AGameState::OnRemoval();
+
+    if (lbl_800AD5B8[0] != 0)
+        fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) TUnk7F04229C());
+    else
+        fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) AFrontEndMovieState());
+
+    ASaveLoadStartAppState *pState = new (lbl_801361A0) ASaveLoadStartAppState(lbl_800AD584[0], 1);
+    pState->Unk27();
+    fn_7F0460C0(lbl_801351C8, pState);
+
+    fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) AHealthMenuState());
 }
 
 TFLOAT AAppInitState::UnkStripped() { return -1.0f; }

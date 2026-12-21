@@ -338,36 +338,6 @@ ASysMaterial *ASysShaderHAL::CreateMaterial(const TCHAR *a_szName)
     return pMaterial;
 }
 
-void ASysShaderHAL::Flush()
-{
-    TRenderInterface::GetSingleton()->GetCurrentContext();
-    m_oOrderTable0.Render();
-    m_oOrderTable1.Render();
-    fn_8003E74C(1);
-}
-
-void ASysShaderHAL::StartFlush()
-{
-    lbl_80135158 = 1;
-    fn_8003E718(1, 3, 0);
-    fn_8003E6C0(1);
-    fn_8003E880(1, 0);
-    fn_8003BAF4(0);
-    fn_8003E0A0(6, 1, 1, 0, 0);
-    fn_8003A55C();
-    fn_80039CD4(9, 3);
-    fn_80039CD4(0xB, 3);
-    fn_80039CD4(0xD, 3);
-    fn_8003A594(0, 9, 1, 4, 0);
-    fn_8003A594(0, 0xB, 1, 5, 0);
-    fn_8003A594(0, 0xD, 1, 4, 0);
-    TRenderInterface::GetSingleton()->GetCurrentContext();
-    fn_8003E66C(1, 4, 5, 0xF);
-    fn_8003C930(1);
-    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
-    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
-}
-
 void ASysShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
@@ -398,6 +368,36 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
         pFIFO->m_oData.m_usValue = pIndices[2];
         pIndices += 3;
     }
+}
+
+void ASysShaderHAL::Flush()
+{
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    m_oOrderTable0.Render();
+    m_oOrderTable1.Render();
+    fn_8003E74C(1);
+}
+
+void ASysShaderHAL::StartFlush()
+{
+    lbl_80135158 = 1;
+    fn_8003E718(1, 3, 0);
+    fn_8003E6C0(1);
+    fn_8003E880(1, 0);
+    fn_8003BAF4(0);
+    fn_8003E0A0(6, 1, 1, 0, 0);
+    fn_8003A55C();
+    fn_80039CD4(9, 3);
+    fn_80039CD4(0xB, 3);
+    fn_80039CD4(0xD, 3);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 0xB, 1, 5, 0);
+    fn_8003A594(0, 0xD, 1, 4, 0);
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    fn_8003E66C(1, 4, 5, 0xF);
+    fn_8003C930(1);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
 }
 
 void ASysShaderHAL::EndFlush()
@@ -541,6 +541,6 @@ void ASysMeshHAL::Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices)
     ASysMesh::Unlock(a_uiNumVertices, a_uiNumIndices);
 }
 
-void ASysMeshHAL::SetZBias(TINT a_iZBias)
+inline void ASysMeshHAL::SetZBias(TINT a_iZBias)
 {
 }

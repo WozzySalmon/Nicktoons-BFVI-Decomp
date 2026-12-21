@@ -76,11 +76,6 @@ AFrontEndNewGameSave::AFrontEndNewGameSave(TINT *a_pAnswer, TUnk7F240314 *a_pMem
     m_pMemory = a_pMemory;
 }
 
-TBOOL AFrontEndNewGameSave::Unk4()
-{
-    return lbl_801354F0->m_iUnk35C != 0;
-}
-
 void AFrontEndNewGameSave::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
@@ -98,4 +93,9 @@ void AFrontEndNewGameSave::OnRemoval()
         *m_pAnswer = 0;
         break;
     }
+}
+
+TBOOL AFrontEndNewGameSave::Unk4()
+{
+    return lbl_801354F0->m_iUnk35C != 0;
 }

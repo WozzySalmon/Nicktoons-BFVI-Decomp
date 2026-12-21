@@ -68,6 +68,8 @@ AProjectilePeeler::~AProjectilePeeler() {}
 
 void AProjectilePeeler::V1(void *a_pArg) { AGenericProjectile::V1(a_pArg); }
 
+void AProjectilePeeler::Reset() { AGenericProjectile::V3(1); }
+
 void AProjectilePeeler::V2(float a_fValue) { AGenericProjectile::V2(a_fValue); }
 
 void AProjectilePeeler::V4() { Reset(); }
@@ -83,5 +85,3 @@ void AProjectilePeeler::V7(void *a_pArg)
     AGenericProjectile::Init(a_pArg);
     Reset();
 }
-
-void AProjectilePeeler::Reset() { AGenericProjectile::V3(1); }
