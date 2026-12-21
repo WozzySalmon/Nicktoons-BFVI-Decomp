@@ -7,6 +7,8 @@
 #include "toshi/T2DList.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2ObjectPool.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/T2Map.h"
 
 class TVector4;
 
@@ -367,4 +369,53 @@ template <>
 TBOOL T2DynamicObjectPool<ASoundCommand>::CanAllocate(TUINT a_uiSize) const
 {
     return m_pHead != TNULL;
+}
+
+template <>
+TUINT T2DList<ASoundVoicePart>::Size() const
+{
+    return T2GenericDList::UnkSizeSList();
+}
+
+template void *T2DynamicObjectPool<ASoundVoicePart>::Malloc(TUINT);
+template void T2DynamicObjectPool<ASoundVoicePart>::Free(void *);
+template void *T2DynamicObjectPool<ASoundStream>::Malloc(TUINT);
+template void T2DynamicObjectPool<ASoundStream>::Free(void *);
+template void *T2DynamicObjectPool<ASoundCommand>::Malloc(TUINT);
+template void T2DynamicObjectPool<ASoundCommand>::Free(void *);
+
+struct TUnk7F01C508Entry {
+    TUINT8 m_aUnk00[0x208]; // 0x00
+};
+
+template <>
+void T2DynamicVector<TUnk7F01C508Entry>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((TUnk7F01C508Entry *)m_poElements + i)->~TUnk7F01C508Entry();
+    m_iNumElements = 0;
+}
+
+struct TUnk7F01F6B4MapKey {
+    TINT m_iUnk00; // 0x00
+};
+
+struct TUnk7F01F6B4MapValue {
+    TINT m_iUnk00; // 0x00
+};
+
+struct TUnk7F01F6B4MapComparator {
+    static TINT Compare(const TUnk7F01F6B4MapKey &a, const TUnk7F01F6B4MapKey &b) { return a.m_iUnk00 - b.m_iUnk00; }
+};
+
+typedef T2Map<TUnk7F01F6B4MapKey, TUnk7F01F6B4MapValue, TUnk7F01F6B4MapComparator> TUnk7F01F6B4Map;
+
+template <>
+T2RedBlackTree<TUnk7F01F6B4Map::Pair, TUnk7F01F6B4Map::Pair>::~T2RedBlackTree()
+{
+}
+
+template <>
+TUnk7F01F6B4Map::~T2Map()
+{
 }

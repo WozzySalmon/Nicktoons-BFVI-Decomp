@@ -274,6 +274,7 @@ public:
         TINT m_iUnk18;
     };
 
+    TUnk7F0B070C();
     ~TUnk7F0B070C();
     TBOOL Unk7F0B08A0(TINT a_iIndex) __asm__("fn_7F0B08A0");
     TINT Unk7F0B09C0(TINT a_iIndex) __asm__("fn_7F0B09C0");
@@ -487,6 +488,55 @@ extern const TCHAR lbl_80056628[] __asm__("lbl_80056628");
 extern const TCHAR lbl_80056634[] __asm__("lbl_80056634");
 extern const TCHAR lbl_80056644[] __asm__("lbl_80056644");
 extern const TCHAR lbl_80056654[] __asm__("lbl_80056654");
+
+
+TUnk7F0B070C::TUnk7F0B070C()
+{
+    lbl_80135504 = this;
+    m_bUnk04 = TFALSE;
+    m_aEntries[1].m_aszUnk[1] = lbl_80056588;
+    m_aEntries[1].m_aszUnk[0] = lbl_8005657C;
+    m_aEntries[1].m_aszUnk[2] = lbl_8005658C;
+    m_aEntries[1].m_iUnk14 = 10;
+    m_aEntries[0].m_aszUnk[0] = lbl_8005659C;
+    m_aEntries[0].m_aszUnk[3] = lbl_800565A4;
+    m_aEntries[0].m_aszUnk[4] = lbl_800565B4;
+    m_aEntries[0].m_aszUnk[2] = lbl_800565C8;
+    m_aEntries[0].m_iUnk14 = 12;
+    m_aEntries[2].m_aszUnk[0] = lbl_800565D8;
+    m_aEntries[2].m_aszUnk[2] = lbl_800565E4;
+    m_aEntries[3].m_aszUnk[0] = lbl_800565F8;
+    m_aEntries[3].m_aszUnk[1] = lbl_80056604;
+    m_aEntries[3].m_aszUnk[2] = lbl_80056618;
+    m_aEntries[3].m_iUnk14 = 2;
+    m_aEntries[5].m_aszUnk[0] = lbl_80056628;
+    m_aEntries[1].m_aszUnk[3] = lbl_80056588;
+    m_aEntries[1].m_aszUnk[4] = lbl_80056588;
+    m_aEntries[1].m_iUnk18 = 0;
+    m_aEntries[0].m_aszUnk[1] = lbl_80056588;
+    m_aEntries[0].m_iUnk18 = 0;
+    m_aEntries[2].m_aszUnk[1] = lbl_80056588;
+    m_aEntries[2].m_aszUnk[3] = lbl_80056588;
+    m_aEntries[2].m_aszUnk[4] = lbl_80056588;
+    m_aEntries[2].m_iUnk14 = 0;
+    m_aEntries[2].m_iUnk18 = 0;
+    m_aEntries[3].m_aszUnk[3] = lbl_80056588;
+    m_aEntries[3].m_aszUnk[4] = lbl_80056588;
+    m_aEntries[3].m_iUnk18 = 0;
+    m_aEntries[5].m_aszUnk[1] = lbl_80056588;
+    m_aEntries[5].m_aszUnk[3] = lbl_80056588;
+    m_aEntries[5].m_aszUnk[4] = lbl_80056588;
+    m_aEntries[5].m_aszUnk[2] = lbl_80056634;
+    m_aEntries[5].m_iUnk14 = 4;
+    m_aEntries[4].m_aszUnk[0] = lbl_80056644;
+    m_aEntries[5].m_iUnk18 = 0;
+    m_aEntries[4].m_aszUnk[1] = lbl_80056588;
+    m_aEntries[4].m_aszUnk[3] = lbl_80056588;
+    m_aEntries[4].m_aszUnk[4] = lbl_80056588;
+    m_aEntries[4].m_aszUnk[2] = lbl_80056654;
+    m_aEntries[4].m_iUnk14 = 6;
+    m_aEntries[4].m_iUnk18 = 0;
+}
 
 const TCHAR *TUnk7F0B070C::Unk7F0B0B0C(const TCHAR *a_szPath)
 {

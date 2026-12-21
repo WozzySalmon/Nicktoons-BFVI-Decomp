@@ -5,6 +5,7 @@
 #include "toshi/T2Vector.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2Map.h"
+#include "toshi/TStringManager.h"
 
 class TUnk7F005200 {
 public:
@@ -36,10 +37,19 @@ class TUnk7F005B34 : public TUnk7F006440 {
 public:
     virtual TINT Unk7F0064B0();
     virtual void Unk7F005B8C();
+    void Unk7F005B64(const TCHAR *a_szName);
+
+    TUINT8 m_aUnk04[0x14];
+    TCHAR m_acUnk18[0x40];
 };
 
 TINT TUnk7F005B34::Unk7F0064B0() { return 1; }
 void TUnk7F005B34::Unk7F005B8C() {}
+
+void TUnk7F005B34::Unk7F005B64(const TCHAR *a_szName)
+{
+    TStringManager::String8Copy(m_acUnk18, a_szName);
+}
 
 class TUnk7F005BDC : public TUnk7F006440 {
 public:
@@ -82,6 +92,19 @@ public:
 
 TINT TUnk7F005FCC::Unk7F00654C() { return 7; }
 TINT TUnk7F005FCC::Unk7F0061D0() { return 1; }
+
+class TUnk7F0061D8 {
+public:
+    void Unk7F006204(const TCHAR *a_szName);
+
+    TUINT8 m_aUnk00[0x10];
+    TCHAR m_acUnk10[0x40];
+};
+
+void TUnk7F0061D8::Unk7F006204(const TCHAR *a_szName)
+{
+    TStringManager::String8Copy(m_acUnk10, a_szName);
+}
 
 class TUnk7F009764Entry {
 public:
@@ -205,6 +228,42 @@ TUnk7F005200 *&TStack<TUnk7F005200 *, 255>::Pop()
 }
 
 template <>
+void TStack<AModelInstance *, 255>::Push(AModelInstance *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop > 255)
+        return;
+    m_aItems[m_iTop] = a_rItem;
+}
+
+template <>
+void TStack<TKeyframeLibrary *, 255>::Push(TKeyframeLibrary *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop > 255)
+        return;
+    m_aItems[m_iTop] = a_rItem;
+}
+
+template <>
+void TStack<TUnk7F031668 *, 255>::Push(TUnk7F031668 *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop > 255)
+        return;
+    m_aItems[m_iTop] = a_rItem;
+}
+
+template <>
+void TStack<TUnk7F005200 *, 255>::Push(TUnk7F005200 *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop > 255)
+        return;
+    m_aItems[m_iTop] = a_rItem;
+}
+
+template <>
 TUnk7F006308 *&TStack<TUnk7F006308 *, 255>::Pop()
 {
     return m_aItems[m_iTop--];
@@ -231,14 +290,16 @@ TUnk80135098Slot *TUnk80135098::Unk7F00A4B0(TINT a_iIndex)
     return &m_aUnk4[a_iIndex];
 }
 
-class TUnk7F008A70 {
-public:
-    TUINT32 Unk7F008D74(TUINT32 a_uiHigh, TUINT32 a_uiLow);
-};
-
-TUINT32 TUnk7F008A70::Unk7F008D74(TUINT32 a_uiHigh, TUINT32 a_uiLow)
+void TUnk80135098::Unk7F00A464()
 {
-    return (a_uiHigh << 16) | a_uiLow;
+    for (TINT i = 0; i < 2; i++) {
+        m_aUnk148[i] = m_iUnk144;
+    }
+}
+
+void TUnk80135098::Unk7F00A0E4()
+{
+    m_aUnk14.Unk7F00A6A0();
 }
 
 struct TUnk7F009764Comparator {
@@ -246,6 +307,47 @@ struct TUnk7F009764Comparator {
 };
 
 typedef T2Map<TINT, T2Vector<TUnk7F009764Entry, 10>, TUnk7F009764Comparator> TUnk7F008A70Map;
+
+template <>
+TUnk7F008A70Map::Iterator TUnk7F008A70Map::Begin();
+template <>
+TUnk7F008A70Map::Iterator TUnk7F008A70Map::End();
+template <>
+TUnk7F008A70Map::~T2Map();
+template <>
+void TUnk7F008A70Map::Clear();
+
+template <>
+T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::~T2RedBlackTree();
+template <>
+void T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::DeleteNodes(
+    TUnk7F008A70Map::Iterator *a_pIt, TUnk7F008A70Map::Iterator *a_pEnd);
+
+class TUnk7F008A70 {
+public:
+    TUINT32 Unk7F008D74(TUINT32 a_uiHigh, TUINT32 a_uiLow);
+    void Unk7F008B20();
+
+    TINT m_iUnk0;
+    TUnk7F008A70Map m_oMap;
+};
+
+TUINT32 TUnk7F008A70::Unk7F008D74(TUINT32 a_uiHigh, TUINT32 a_uiLow)
+{
+    return (a_uiHigh << 16) | a_uiLow;
+}
+
+void TUnk7F008A70::Unk7F008B20()
+{
+    m_oMap.Clear();
+}
+
+template <>
+TUnk7F008A70Map::Iterator TUnk7F008A70Map::Begin()
+{
+    return Tree::Begin();
+}
+
 template <>
 TUnk7F008A70Map::Iterator TUnk7F008A70Map::End()
 {
@@ -253,11 +355,33 @@ TUnk7F008A70Map::Iterator TUnk7F008A70Map::End()
 }
 
 template <>
-T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::~T2RedBlackTree();
+TUnk7F008A70Map::~T2Map()
+{
+}
+
+template <>
+void TUnk7F008A70Map::Clear()
+{
+    Iterator it = Begin();
+    Iterator end = End();
+    DeleteNodes(&it, &end);
+}
 
 template <>
 T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::~T2RedBlackTree()
 {
+}
+
+template <>
+void T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::DeleteNodes(
+    TUnk7F008A70Map::Iterator *a_pIt, TUnk7F008A70Map::Iterator *a_pEnd)
+{
+    Iterator it = *a_pIt;
+    while (it != *a_pEnd) {
+        Node *pNode = it.GetNode();
+        ++it;
+        Delete(pNode);
+    }
 }
 
 struct TUnk7F009968Entry {

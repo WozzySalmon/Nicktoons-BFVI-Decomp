@@ -330,3 +330,6 @@ const TCHAR *TUnk7F02854C::Unk7F0285D4()
 {
     return "soundBreakpoints.trb";
 }
+
+extern "C" void fn_7F024474() {}
+extern "C" void fn_7F024478() {}

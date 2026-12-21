@@ -14,6 +14,15 @@ struct TUnk80135098Slot {
     TINT m_iUnk4;
 };
 
+// The inline array at +0x14 (cleared by fn_7F00A6A0).
+class TUnk801350A0 {
+public:
+    void Unk7F00A6A0() __asm__("fn_7F00A6A0");
+
+    TINT m_iCount;
+    TUINT8 m_aUnk04[0x11c];
+};
+
 class TUnk80135098 {
 public:
     TBOOL Unk7F00A9E4();
@@ -26,10 +35,12 @@ public:
     void Unk7F00A444(TINT a_iIndex, TINT a_iValue);
     TINT Unk7F00A454(TINT a_iIndex);
     TUnk80135098Slot *Unk7F00A4B0(TINT a_iIndex);
+    void Unk7F00A464();
+    void Unk7F00A0E4();
 
     TINT m_iUnk0;
     TUnk80135098Slot m_aUnk4[2];
-    TUINT8 m_aUnk14[0x134 - 0x14];
+    TUnk801350A0 m_aUnk14;
     TINT m_iUnk134;
     TUINT8 m_aUnk138[0x144 - 0x138];
     TINT m_iUnk144;
