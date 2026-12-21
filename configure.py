@@ -353,14 +353,17 @@ config.libs = [
     GameLib(
         "game",
         [
-            # Ported Toshi engine units (kept under game/Unk*.cpp until split/linked).
+            # Ported Toshi engine units and seeded game units (kept under game/Unk*.cpp until split/linked).
+            Object(NonMatching, "game/Unk7F014BB4.cpp"),
             Object(NonMatching, "game/Unk7F168878.cpp"),
             Object(NonMatching, "game/Unk7F16C6FC.cpp"),
             Object(NonMatching, "game/Unk7F16DB28.cpp"),
             Object(NonMatching, "game/Unk7F16E1F4.cpp"),
+            Object(NonMatching, "game/Unk7F171978.cpp"),
             Object(NonMatching, "game/Unk7F171FAC.cpp"),
             Object(NonMatching, "game/Unk7F172254.cpp"),
             Object(NonMatching, "game/Unk7F172F40.cpp"),
+            Object(NonMatching, "game/Unk7F1771F0.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

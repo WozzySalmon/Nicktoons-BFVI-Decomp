@@ -1,0 +1,41 @@
+// Unit 0x7F014BB4: Audio manager and its free wrapper helpers.
+// Seeded with verified free wrapper functions; remaining functions still
+// original bytes until matched.
+
+#include <new>
+#include "toshi/Defines.h"
+
+class TUnk801350D0 {
+public:
+    void Unk7F01AF7C(TINT a_iArg) __asm__("fn_7F01AF7C");
+    TINT Unk7F01AFA0(TINT a_iArg) __asm__("fn_7F01AFA0");
+    void Unk7F01B38C(TINT a_iArg) __asm__("fn_7F01B38C");
+    void Unk7F01B4C8() __asm__("fn_7F01B4C8");
+};
+
+extern TUnk801350D0 *lbl_801350D0 __asm__("lbl_801350D0");
+
+TINT fn_7F015AA4(TINT a_iArg) __asm__("fn_7F015AA4");
+void fn_7F015B5C(TINT a_iArg) __asm__("fn_7F015B5C");
+void fn_7F015CA8(TINT a_iArg) __asm__("fn_7F015CA8");
+void fn_7F016090() __asm__("fn_7F016090");
+
+TINT fn_7F015AA4(TINT a_iArg)
+{
+    return lbl_801350D0->Unk7F01AFA0(a_iArg);
+}
+
+void fn_7F015B5C(TINT a_iArg)
+{
+    lbl_801350D0->Unk7F01AF7C(a_iArg);
+}
+
+void fn_7F015CA8(TINT a_iArg)
+{
+    lbl_801350D0->Unk7F01B38C(a_iArg);
+}
+
+void fn_7F016090()
+{
+    lbl_801350D0->Unk7F01B4C8();
+}

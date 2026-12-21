@@ -43,12 +43,13 @@ public:
     static TBOOL ToshiCreate(const TCHAR *a_szCommandLine, TUINT a_uiHeapSize, TUINT a_uiReservedSize);
     static void ToshiDestroy();
 
-    static void *MemCopy(void *a_pDst, const void *a_pSrc, TUINT a_uiSize) __asm__("fn_7F171B04");
+    static void *MemCopy(void *a_pDst, const void *a_pSrc, TUINT a_uiSize);
     static void *MemMove(void *a_pDst, const void *a_pSrc, TUINT a_uiSize);
-    static void *MemSet(void *a_pDst, TINT a_iValue, TUINT a_uiSize) __asm__("fn_7F171B44");
+    static void *MemSet(void *a_pDst, TINT a_iValue, TUINT a_uiSize);
     // Returns memset's result: callers load the size before the address,
     // as for a call whose value is used.
-    static void *MemClear(void *a_pDst, TUINT a_uiSize) __asm__("fn_7F171B64");
+    static void *MemClear(void *a_pDst, TUINT a_uiSize);
+    static TINT MemCompare(const void *a_pA, const void *a_pB, TUINT a_uiSize);
 
     // Returns TFALSE: there is no log file.
     TBOOL LogInitialise();

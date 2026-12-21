@@ -12,9 +12,9 @@ public:
     static T2Allocator *GetDefaultAllocatorCB(); // fn_7F29FF84
     static T2Allocator *GetAllocator();          // fn_7F29FF8C
 
-    TString8(T2Allocator *a_pAllocator = TNULL) __asm__("fn_7F177A4C");           // fn_7F177A4C
+    TString8(T2Allocator *a_pAllocator = TNULL);
     TString8(TINT a_iLength, T2Allocator *a_pAllocator = TNULL);                  // fn_7F2A0020
-    TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL) __asm__("fn_7F177B28"); // fn_7F177B28
+    TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL);
     TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A00F0
     TString8(const TString8 &a_rSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A0150
     ~TString8();                                                          // fn_7F2A01B0
@@ -33,7 +33,7 @@ public:
     void Copy(const TCHAR *a_szSrc, TINT a_iSize = -1);   // fn_7F2A04E4
     void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1); // fn_7F2A0578
     void Copy(const TString8 &a_rSrc, TINT a_iSize = -1); // fn_7F2A0604
-    TString8 &Format(const TCHAR *a_szFormat, ...) __asm__("fn_7F178030"); // fn_7F178030
+    TString8 &Format(const TCHAR *a_szFormat, ...);
 
     TINT Compare(const TCHAR *a_szString, TINT a_iLength = -1) const;       // fn_7F2A0744
     TINT CompareNoCase(const TCHAR *a_szString, TINT a_iLength = -1) const; // fn_7F2A077C
@@ -69,9 +69,9 @@ public:
     const TCHAR &operator[](TINT a_iIndex) const;            // fn_7F2A0CF0
     TCHAR &operator[](TINT a_iIndex);                        // fn_7F2A0CFC
     TString8 &operator=(const TString8 &a_rSrc);             // fn_7F2A0D0C
-    TString8 &operator=(const TCHAR *a_szSrc) __asm__("fn_7F1786AC"); // fn_7F1786AC
+    TString8 &operator=(const TCHAR *a_szSrc);
     TString8 *operator+=(const TString8 &a_rString);         // fn_7F2A0D74
-    TString8 *operator+=(const TCHAR *a_szString) __asm__("fn_7F178714"); // fn_7F178714
+    TString8 *operator+=(const TCHAR *a_szString);
     TString8 operator+(const TString8 &a_rString) const;     // fn_7F2A0DDC
     TString8 operator+(const TCHAR *a_szString) const;       // fn_7F2A0E40
     friend TString8 operator+(const TCHAR *a_szString, const TString8 &a_rString); // fn_7F2A0EC4
