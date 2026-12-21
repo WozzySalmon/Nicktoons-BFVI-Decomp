@@ -71,10 +71,10 @@ public:
 void Unk7F0C2090(void *a_pThis, TINT a_iUnk) __asm__("fn_7F0C2090");
 void Unk7F0C2284(void *a_pThis, TVector4 a_v) __asm__("fn_7F0C2284");
 void Unk7F026A38(void *a_pUnk, void *a_pLocator, TMatrix44 *a_pOut) __asm__("fn_7F026A38");
-void Unk7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fValue) __asm__("fn_7F16CFA4");
+void Unk7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fValue) __asm__("Unk7F2932B8__9TMatrix44f");
 void Unk7F0F7E6C(void *a_pTentacle) __asm__("fn_7F0F7E6C");
 void Unk7F0F91A8(void *a_pTentacle, const TMatrix44 &a_rcMatrix) __asm__("Unk7F0F91A8__22ASavageCabbageTentacle");
-TFLOAT Unk7F1724A4(const TVector4 &a_rcVec) __asm__("fn_7F1724A4");
+TFLOAT Unk7F1724A4(const TVector4 &a_rcVec) __asm__("Magnitude__C8TVector4");
 extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC");
 
 TClass *ASavageCabbage::GetClass() const { return &ms_oClass; }

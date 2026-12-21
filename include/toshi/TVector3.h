@@ -112,7 +112,7 @@ public:
     TFLOAT Magnitude() const;
     static TFLOAT Distance(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2);
     void Divide(TFLOAT a_fScalar) TSTRIPPED;
-    void Normalize() __asm__("fn_7F171FE4");
+    void Normalize();
     // Normalizes the vector and returns its old magnitude.
     TFLOAT NormalizeMag() TSTRIPPED;
     TBOOL IsNormalised() const TSTRIPPED;

@@ -98,8 +98,8 @@ extern const TCHAR lbl_80068C50[] __asm__("lbl_80068C50");
 
 extern void fn_7F0C90AC(void *a_pUnk, TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90AC");
 extern void *fn_7F0C521C(void *a_pUnk, const TCHAR *a_szName) __asm__("fn_7F0C521C");
-extern TBOOL fn_7F16DD34(TClass *a_pClass, TClass *a_pBase) __asm__("fn_7F16DD34");
-extern TFLOAT fn_7F1724DC(const TVector4 *a_pVec) __asm__("fn_7F1724DC");
+extern TBOOL fn_7F16DD34(TClass *a_pClass, TClass *a_pBase) __asm__("IsA__C6TClassPC6TClass");
+extern TFLOAT fn_7F1724DC(const TVector4 *a_pVec) __asm__("MagnitudeXZ__C8TVector4");
 
 TClass *APropWater::GetClass() const { return &ms_oClass; }
 TObject *APropWater::CreateTObject() { return (TObject *)new APropWater(); }

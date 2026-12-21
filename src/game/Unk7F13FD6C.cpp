@@ -88,7 +88,7 @@ struct TUnk7F0A012CGlobal {
 };
 
 extern TUnk7F0A012CGlobal *lbl_8013547C;
-extern TMatrix44 lbl_800CFD90 __asm__("lbl_800CFD90");
+extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
 
 class APickupDamageBoost : public APickupSolid {
 public:

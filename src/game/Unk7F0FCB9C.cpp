@@ -99,7 +99,7 @@ public:
     TVector4 m_vUnk150;
 };
 
-extern TVector4 lbl_800CFFF0 __asm__("lbl_800CFFF0");
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern TVector4 lbl_800CFE40 __asm__("lbl_800CFE40");
 extern void *lbl_8013558C;
 

@@ -135,7 +135,7 @@ struct TUnk7F12A6A4Target {
     TFLOAT m_fUnk68;
 };
 
-extern TVector4 lbl_800CFFF0;
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern TFLOAT lbl_800686A4;
 extern TFLOAT lbl_800686A8;
 extern TFLOAT lbl_800686AC;

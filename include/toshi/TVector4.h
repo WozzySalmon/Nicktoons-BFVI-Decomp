@@ -56,11 +56,11 @@ public:
     void Unk7F298D20(const TVector4 &a_rcVec);
     void Abs4(const TVector4 &a_rcVec);
     void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar) __asm__("fn_7F1722C4");
+    void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);
     void Divide(const TVector4 &a_rcVec, TFLOAT a_fScalar);
     void Abs4();
     void Multiply(const TVector4 &a_rcVec);
-    void Multiply(TFLOAT a_fScalar) __asm__("fn_7F1723CC");
+    void Multiply(TFLOAT a_fScalar);
     void Divide(TFLOAT a_fScalar);
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
     // their 1.0f constants are in the file's .rodata (one after Divide's,
@@ -74,12 +74,12 @@ public:
     bool operator==(const TVector4 &a_rcVec) const { return IsEqual(a_rcVec); }
     TFLOAT MagnitudeSqXZ() const;
     TFLOAT MagnitudeSq() const;
-    TFLOAT Magnitude() const __asm__("fn_7F1724A4");
+    TFLOAT Magnitude() const;
     TFLOAT MagnitudeXZ() const;
     // Clears y and normalises x and z ((0, 0, 1) if both are 0); returns the
     // length on the XZ plane.
-    TFLOAT NormaliseXZ() __asm__("fn_7F17250C");
-    void Normalise() __asm__("fn_7F172584");
+    TFLOAT NormaliseXZ();
+    void Normalise();
     TFLOAT NormaliseMag();
     // x * x' + y * y' + z * z' (DotProduct3, static or member).
     TFLOAT Unk7F299154(const TVector4 &a_rcVec) const;
@@ -88,7 +88,7 @@ public:
     // instead of reusing a saved register (AProjectileFreezeRayCharged).
     static TFLOAT DotProduct3(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) { return a_rcVec1.Unk7F299154(a_rcVec2); }
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("fn_7F172728");
+    static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     // Squared distance in the XZ plane (inlined by APopperBehaviour's slot 14).
     static TFLOAT DistanceSqXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
@@ -97,9 +97,9 @@ public:
         TFLOAT fDZ = a_rcVec1.z - a_rcVec2.z;
         return fDX * fDX + fDZ * fDZ;
     }
-    void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("fn_7F1727B8");
+    void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Lerp4(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
-    void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT) __asm__("fn_7F172854");
+    void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
     void RotateX(TFLOAT a_fAngle);
     void RotateY(TFLOAT a_fAngle);
     TFLOAT GetAngleBetweenVector(const TVector4 &a_rcVec) const;
@@ -114,7 +114,7 @@ public:
     // (AZombieBase::Unk7F1A5BB0).
     static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
-    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle) __asm__("fn_7F172BDC");
+    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
 
     TVector4 operator+(const TVector4 &a_rcOther) const
     {

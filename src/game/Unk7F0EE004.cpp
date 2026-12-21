@@ -124,7 +124,7 @@ public:
     TUINT8 m_aUnk98[8];
 };
 
-TFLOAT Unk7F1724A4(TVector4 *a_pVec) __asm__("fn_7F1724A4");
+TFLOAT Unk7F1724A4(TVector4 *a_pVec) __asm__("Magnitude__C8TVector4");
 void Unk7F0EBBA8(void *a_pOwner, void *a_pArg) __asm__("fn_7F0EBBA8");
 
 TClass *AGreatCarapaceHead::GetClass() const { return &ms_oClass; }

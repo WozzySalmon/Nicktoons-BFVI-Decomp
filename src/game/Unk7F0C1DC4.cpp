@@ -119,7 +119,7 @@ TFLOAT ABaseEntity::Unk7F0C29A0()
 
 void ABaseEntity::Unk7F0C2870(const TVector4 &a_rFacing)
 {
-    extern const TVector4 lbl_800D0040;
+    extern const TVector4 lbl_800D0040 __asm__("_8TVector4.VEC_NEGY");
     m_oMatrix.LookAtDirection(a_rFacing, lbl_800D0040);
 }
 

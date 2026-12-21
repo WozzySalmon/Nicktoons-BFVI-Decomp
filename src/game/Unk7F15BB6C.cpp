@@ -8,7 +8,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
-extern const TVector4 lbl_800CFFF0 __asm__("lbl_800CFFF0");
+extern const TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
 extern class TUnk7F0C4B38 *lbl_80135530 __asm__("lbl_80135530");
 

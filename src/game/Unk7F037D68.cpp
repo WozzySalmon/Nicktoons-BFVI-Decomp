@@ -143,7 +143,7 @@ public:
     TINT m_iCount;
 };
 
-extern TMatrix44 lbl_800CFD90 __asm__("lbl_800CFD90");
+extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
 TMatrix44 s_oSkinMatrix __asm__("lbl_800CB0C0") = lbl_800CFD90;
 
 void fn_8003E6C0(TINT a_iValue) __asm__("fn_8003E6C0");

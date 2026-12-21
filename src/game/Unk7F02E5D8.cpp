@@ -62,7 +62,7 @@ TBOOL fn_7F028888(TModelAnimInterface *a_pAnim, TINT16 a_iSequence) __asm__("fn_
 void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F02885C");
 void fn_7F17A6B0(TSkeletonInstance *a_pSkeleton, TBOOL a_bFlag) __asm__("fn_7F17A6B0");
 TMatrix44 *fn_7F17AF60(TSkeletonInstance *a_pSkeleton, TINT a_iBone) __asm__("fn_7F17AF60");
-void fn_7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fAngle) __asm__("fn_7F16CFA4");
+void fn_7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
 void fn_7F029068(ACamera *a_pCamera, TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
 
 class AScriptedCamera : public ACamera {

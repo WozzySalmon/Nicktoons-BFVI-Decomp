@@ -18,7 +18,7 @@ public:
 };
 
 extern const TQuaternion lbl_800CFE40 __asm__("lbl_800CFE40");
-extern const TVector3 lbl_800CFF6C __asm__("lbl_800CFF6C");
+extern const TVector3 lbl_800CFF6C __asm__("_8TVector3.VEC_ZERO");
 
 TDEFINE_CLASS_NORUNTIME(TVertexFactoryResourceInterface, TResource, 0x10000, 1);
 

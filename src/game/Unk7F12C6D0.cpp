@@ -46,12 +46,12 @@ struct TUnk7F0CVolumePayload {
 };
 
 extern "C" {
-    extern TVector4 lbl_800CFFF0;
+    extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
     extern TFLOAT lbl_80136C44;
 }
 
-void VectorNormaliseXZ(TVector4 *a_pVec) __asm__("fn_7F17250C");
-void VectorMultiply(TVector4 *a_pOut, const TVector4 *a_pVec, TFLOAT a_fScalar) __asm__("fn_7F1722C4");
+void VectorNormaliseXZ(TVector4 *a_pVec) __asm__("NormaliseXZ__8TVector4");
+void VectorMultiply(TVector4 *a_pOut, const TVector4 *a_pVec, TFLOAT a_fScalar) __asm__("Multiply__8TVector4RC8TVector4f");
 TUnk7F0CVolumePayload fn_7F1636E4(TINT a_iUnk, TUnk7F0CVolumeEventData *a_pData, TINT a_iDamage,
                                  TINT a_iRecoil, const TVector4 &a_rcDirection, TINT a_iLast) __asm__("fn_7F1636E4");
 

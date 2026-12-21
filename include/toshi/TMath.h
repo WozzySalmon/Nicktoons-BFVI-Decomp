@@ -95,7 +95,7 @@ TINT Round(TFLOAT a_fVal);
 TINT FloorToInt(TFLOAT a_fVal);
 TINT CeilToInt(TFLOAT a_fVal);
 // Writes the sine and the cosine of a_fAngle.
-void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos);
+void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F16A050");
 // Signed angle in the XZ plane between two vectors.
 TFLOAT AngleBetweenXZ(const TVector4 &a_rcA, const TVector4 &a_rcB);
 

@@ -11,8 +11,8 @@
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
-extern TMatrix44 lbl_800CFD90;
-extern TVector4 lbl_800CFFF0;
+extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern const TFLOAT lbl_80136CAC;
 
 class TUnk7F082750;

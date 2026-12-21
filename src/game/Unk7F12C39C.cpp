@@ -3,7 +3,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-extern TVector4 lbl_800CFFF0;
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
 struct TAnimChannel {
     char m_szName[16];
@@ -25,7 +25,7 @@ public:
     TAnimation *m_pAnimation;
 };
 
-TBOOL fn_7F172428(const TVector4 &a_rLeft, const TVector4 &a_rRight) __asm__("fn_7F172428");
+TBOOL fn_7F172428(const TVector4 &a_rLeft, const TVector4 &a_rRight) __asm__("IsEqual__C8TVector4RC8TVector4");
 
 class AVisibleEntity : public TObject {
 public:

@@ -94,7 +94,7 @@ struct TUnk7F119B44Frame {
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;
     TUINT8 m_aUnk28[0x18];
-    TFLOAT Unk7F172698(const TVector4 &a_rcVec) __asm__("fn_7F172698");
+    TFLOAT Unk7F172698(const TVector4 &a_rcVec) __asm__("Unk7F299154__C8TVector4RC8TVector4");
 };
 
 class TUnk7F119B44 {

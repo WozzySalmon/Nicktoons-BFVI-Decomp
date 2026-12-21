@@ -126,7 +126,7 @@ public:
     TUINT8 m_aUnk254[0xc];    // 0x254
 };
 
-extern TMatrix44 lbl_800CFD90 __asm__("lbl_800CFD90");
+extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
 
 TClass *APropCoconuke::GetClass() const { return &ms_oClass; }
 TObject *APropCoconuke::CreateTObject() { return (TObject *)new APropCoconuke(); }

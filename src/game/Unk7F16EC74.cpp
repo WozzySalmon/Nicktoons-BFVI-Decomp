@@ -13,8 +13,8 @@
 
 // The C library functions used here (in main.dol's .text).
 extern "C" {
-unsigned int fn_80009404(const char *a_szString) __asm__("fn_80009404");
-char *strstr(const char *a_szString, const char *a_szFind) __asm__("fn_8000971C");
+unsigned int fn_80009404(const char *a_szString) __asm__("strlen");
+char *strstr(const char *a_szString, const char *a_szFind) __asm__("strstr");
 int atoi(const char *a_szString) __asm__("fn_80008310");
 TWCHAR *fn_800097DC(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc) __asm__("fn_800097DC");
 TWCHAR *fn_800098D4(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength) __asm__("fn_800098D4");

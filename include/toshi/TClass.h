@@ -31,7 +31,7 @@ public:
     void Deinitialize();
     TClass *GetParent() const;
     const TCHAR *GetName() const;
-    bool IsA(const TClass *a_pClass) const __asm__("fn_7F16DD34");
+    bool IsA(const TClass *a_pClass) const;
     TBOOL IsAttached() const;
     TBOOL IsInitialized() const;
     TBOOL AttachClassToParent();

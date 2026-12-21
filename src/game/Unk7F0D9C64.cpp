@@ -8,9 +8,9 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
-extern TVector4 lbl_800CFFF0;
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern TUINT8 *lbl_80135258;
-extern TUINT8 lbl_800D0010[];
+extern TUINT8 lbl_800D0010[] __asm__("_8TVector4.VEC_POSY");
 
 struct TUnk80135560 {
     TUINT8 m_aUnk0[0x320];
@@ -55,7 +55,7 @@ public:
 };
 
 void Unk7F0C1170(void *a_pObj, const TVector4 &a_rVec) __asm__("fn_7F0C1170");
-TBOOL Unk7F172428(const TVector4 &a_rA, const TVector4 &a_rB) __asm__("fn_7F172428");
+TBOOL Unk7F172428(const TVector4 &a_rA, const TVector4 &a_rB) __asm__("IsEqual__C8TVector4RC8TVector4");
 TFLOAT Unk7F162694(void *a_pObj, TINT a_iState) __asm__("fn_7F162694");
 TFLOAT Unk7F162534(void *a_pObj, TINT a_iState) __asm__("fn_7F162534");
 TINT Unk7F07C420(void *a_p1, TVector4 *a_p2, void *a_p3, void *a_p4, TFLOAT a_f,

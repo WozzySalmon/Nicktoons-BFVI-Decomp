@@ -19,8 +19,8 @@ public:
 };
 
 extern ARandom *lbl_801350B8;
-extern TVector4 lbl_800CFFF0;
-extern const TVector4 lbl_800D0040;
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
+extern const TVector4 lbl_800D0040 __asm__("_8TVector4.VEC_NEGY");
 
 class TUnk7F142298 {
 public:

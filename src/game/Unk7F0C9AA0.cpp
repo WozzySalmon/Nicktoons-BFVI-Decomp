@@ -164,7 +164,7 @@ public:
 void fn_7F0C211C(void *a_pThis) __asm__("fn_7F0C211C");
 void fn_7F0CB8DC(void *a_pThis) __asm__("fn_7F0CB8DC");
 void fn_7F0CC0A4(void *a_pThis, TFLOAT a_fDelta) __asm__("fn_7F0CC0A4");
-void *fn_80009380(void *a_pDst, const void *a_pSrc) __asm__("fn_80009380");
+void *fn_80009380(void *a_pDst, const void *a_pSrc) __asm__("strcpy");
 
 TDEFINE_CLASS_NORUNTIME(AProp, AVisibleEntity, 0x0, 1);
 

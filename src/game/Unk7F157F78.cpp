@@ -8,7 +8,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
-extern TVector4 lbl_800CFFF0 __asm__("lbl_800CFFF0");
+extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
 void fn_7F137BBC(void *a_pUnk, const TVector4 &a_rVec) __asm__("fn_7F137BBC");
 

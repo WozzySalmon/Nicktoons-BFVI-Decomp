@@ -9,7 +9,7 @@
 #include "toshi/TVector4.h"
 
 void fn_7F0268FC(void *a_pObj, const TVector4 &a_rVec) __asm__("fn_7F0268FC");
-TFLOAT fn_7F1724A4(const TVector4 &a_rVec) __asm__("fn_7F1724A4");
+TFLOAT fn_7F1724A4(const TVector4 &a_rVec) __asm__("Magnitude__C8TVector4");
 
 class TModelAnimInterface {
 public:
