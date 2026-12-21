@@ -59,12 +59,30 @@ TBOOL TUnk7F0720E8::Unk7F07235C()
 }
 
 // GUI element whose vtable is lbl_80052CC8 and constructor is fn_7F0748AC.
-class TUnk7F0748AC {
+class TUnk7F0748ACBase {
+public:
+    virtual void Unk7F0748B0();
+    virtual void Unk7F0748B4();
+    virtual void Unk7F0748B8();
+    virtual void Unk7F0748BC();
+    virtual void Unk7F0748C0();
+    virtual void Unk7F0748C4();
+    virtual void Unk7F0748C8();
+    virtual void Unk7F0748CC();
+    virtual void Unk7F0748D0();
+    virtual void Unk7F0748D4();
+    virtual void Unk7F18C4BC(TFLOAT, TFLOAT) __asm__("fn_7F18C4BC");
+
+    TUINT8 m_aUnk00[8];
+};
+
+class TUnk7F0748AC : public TUnk7F0748ACBase {
 public:
     void Unk7F074B34();
     void Unk7F18BDBC() __asm__("fn_7F18BDBC");
+    void Unk7F074904();
 
-    TUINT8 m_aUnk00[0x34];
+    TUINT8 m_aUnk0C[0x28];
     TINT m_iUnk34;
     TINT m_iUnk38;
     TUINT8 m_aUnk3C[0x18];
@@ -75,6 +93,11 @@ public:
 void TUnk7F0748AC::Unk7F074B34()
 {
     Unk7F18BDBC();
+}
+
+void TUnk7F0748AC::Unk7F074904()
+{
+    Unk7F18C4BC(640.0f, 480.0f);
 }
 
 // Base state block used by TUnk7F0677D4.

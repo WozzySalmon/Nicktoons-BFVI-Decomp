@@ -31,12 +31,48 @@ public:
     T2DList<ASoundVoice> m_oVoices; // 0x14
 };
 
+struct TUnk7F014E24 {
+    TINT m_iUnk00; // 0x0
+};
+
+struct TUnk7F014E10Entry {
+    TINT m_iUnk00;          // 0x0
+    TINT m_iUnk04;          // 0x4
+    TINT m_iUnk08;          // 0x8
+    TINT m_iUnk0C;          // 0xC
+    TUINT8 m_aUnk10[0x14];  // 0x10
+    TUnk7F014E24 *m_pUnk24; // 0x24
+    TUINT8 m_aUnk28[0x30];  // 0x28
+};
+
+struct TUnk7F014E10 {
+    TINT m_iUnk00;                  // 0x0
+    TUnk7F014E10Entry *m_pEntries;  // 0x4
+};
+
+// The sound data holder at the audio manager's 0x7b04.
+class TUnk7F014BB4 {
+public:
+    TINT Unk7F014E1C(TINT a_iIndex);
+    TINT Unk7F014E34(TINT a_iIndex);
+    TINT Unk7F01564C(TINT a_iIndex);
+    void Unk7F014CA8();
+    TFLOAT Unk7F014E48(TINT a_iIndex) __asm__("fn_7F014E48");
+
+    TUINT8 m_aUnk00[0x3c0]; // 0x0
+    TUnk7F014E10 *m_pUnk3C0; // 0x3c0
+};
+
 class TUnk801350D0 {
 public:
     void Unk7F01AF7C(TINT a_iArg) __asm__("fn_7F01AF7C");
     TINT Unk7F01AFA0(TINT a_iArg) __asm__("fn_7F01AFA0");
     void Unk7F01B38C(TINT a_iArg) __asm__("fn_7F01B38C");
     void Unk7F01B4C8() __asm__("fn_7F01B4C8");
+    void Unk7F01B3C4() __asm__("fn_7F01B3C4");
+    TFLOAT Unk7F01B32C(TINT a_iIndex) __asm__("fn_7F01B32C");
+    void Unk7F016730() __asm__("fn_7F016730");
+    void Unk7F0173E4() __asm__("fn_7F0173E4");
     void Unk7F01728C(TINT a_iIndex, TFLOAT a_fUnk) __asm__("fn_7F01728C");
     void Unk7F01753C(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F01753C");
     void Unk7F0179AC(TINT a_iIndex, const TVector4 &a_rcVec, TFLOAT a_fUnk) __asm__("fn_7F0179AC");
@@ -54,7 +90,9 @@ public:
     TUINT8 m_aUnk78B0[0x8];           // 0x78b0
     ASoundGroup m_aGroups[0x10];      // 0x78b8
     TINT m_iUnk7A78;                  // 0x7a78
-    TUINT8 m_aUnk7A7C[0x7f38 - 0x7a7c]; // 0x7a7c
+    TUINT8 m_aUnk7A7C[0x7b04 - 0x7a7c]; // 0x7a7c
+    TUnk7F014BB4 m_oUnk7B04;           // 0x7b04
+    TUINT8 m_aUnk7EC8[0x7f38 - 0x7ec8]; // 0x7ec8
     TINT m_iUnk7F38;                  // 0x7f38
     TUINT8 m_aUnk7F3C[4];             // 0x7f3c
     TINT m_iUnk7F40;                  // 0x7f40
@@ -78,6 +116,10 @@ TINT fn_7F015AA4(TINT a_iArg) __asm__("fn_7F015AA4");
 void fn_7F015B5C(TINT a_iArg) __asm__("fn_7F015B5C");
 void fn_7F015CA8(TINT a_iArg) __asm__("fn_7F015CA8");
 void fn_7F016090() __asm__("fn_7F016090");
+void fn_7F015CF8() __asm__("fn_7F015CF8");
+void fn_7F01602C() __asm__("fn_7F01602C");
+void fn_7F016050() __asm__("fn_7F016050");
+void fn_7F1AD3CC(TINT a_iArg) __asm__("fn_7F1AD3CC");
 
 TINT fn_7F015AA4(TINT a_iArg)
 {
@@ -97,6 +139,21 @@ void fn_7F015CA8(TINT a_iArg)
 void fn_7F016090()
 {
     lbl_801350D0->Unk7F01B4C8();
+}
+
+void fn_7F015CF8()
+{
+    lbl_801350D0->Unk7F01B3C4();
+}
+
+void fn_7F01602C()
+{
+    lbl_801350D0->Unk7F016730();
+}
+
+void fn_7F016050()
+{
+    lbl_801350D0->Unk7F0173E4();
 }
 
 TINT fn_7F015D4C() __asm__("fn_7F015D4C");
@@ -169,6 +226,16 @@ TINT TUnk801350D0::Unk7F01A3C8(TINT a_iIndex)
     return pVoices[a_iIndex].m_iUnk10;
 }
 
+void TUnk801350D0::Unk7F01AF7C(TINT a_iArg)
+{
+    fn_7F1AD3CC(a_iArg);
+}
+
+TFLOAT TUnk801350D0::Unk7F01B32C(TINT a_iIndex)
+{
+    return m_oUnk7B04.Unk7F014E48(a_iIndex);
+}
+
 TINT TUnk7F019A78::Unk7F019D24()
 {
     if (lbl_801350E4 != 0)
@@ -176,36 +243,7 @@ TINT TUnk7F019A78::Unk7F019D24()
     return m_iUnk3C;
 }
 
-struct TUnk7F014E24 {
-    TINT m_iUnk00; // 0x0
-};
-
-struct TUnk7F014E10Entry {
-    TINT m_iUnk00;          // 0x0
-    TINT m_iUnk04;          // 0x4
-    TINT m_iUnk08;          // 0x8
-    TINT m_iUnk0C;          // 0xC
-    TUINT8 m_aUnk10[0x14];  // 0x10
-    TUnk7F014E24 *m_pUnk24; // 0x24
-    TUINT8 m_aUnk28[0x30];  // 0x28
-};
-
-struct TUnk7F014E10 {
-    TINT m_iUnk00;                  // 0x0
-    TUnk7F014E10Entry *m_pEntries;  // 0x4
-};
-
-// The sound data holder at the audio manager's 0x7b04.
-class TUnk7F014BB4 {
-public:
-    TINT Unk7F014E1C(TINT a_iIndex);
-    TINT Unk7F014E34(TINT a_iIndex);
-    TINT Unk7F01564C(TINT a_iIndex);
-    void Unk7F014CA8();
-
-    TUINT8 m_aUnk00[0x3c0]; // 0x0
-    TUnk7F014E10 *m_pUnk3C0; // 0x3c0
-};
+struct TUnk7F014E24;
 
 TINT TUnk7F014BB4::Unk7F014E1C(TINT a_iIndex)
 {
@@ -268,6 +306,8 @@ class ASoundStream : public T2DList<ASoundStream>::Node {};
 class ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {};
 class ASoundCallback : public T2DList<ASoundCallback>::Node {};
 class ASoundCommand : public T2DList<ASoundCommand>::Node {};
+
+template void T2Vector<TINT, 12>::PushBack(const TINT &);
 
 template <>
 TINT T2Vector<TINT, 12>::Size() const
@@ -417,5 +457,53 @@ T2RedBlackTree<TUnk7F01F6B4Map::Pair, TUnk7F01F6B4Map::Pair>::~T2RedBlackTree()
 
 template <>
 TUnk7F01F6B4Map::~T2Map()
+{
+}
+
+struct TUnk7F0207DCKey {
+    TINT m_iUnk00; // 0x00
+};
+
+struct TUnk7F0207DCValue {
+    TINT m_iUnk00; // 0x00
+};
+
+struct TUnk7F0207DCComparator {
+    static TINT Compare(const TUnk7F0207DCKey &a, const TUnk7F0207DCKey &b) { return a.m_iUnk00 - b.m_iUnk00; }
+};
+
+typedef T2Map<TUnk7F0207DCKey, TUnk7F0207DCValue, TUnk7F0207DCComparator> TUnk7F0207DCMap;
+
+template <>
+T2RedBlackTree<TUnk7F0207DCMap::Pair, TUnk7F0207DCMap::Pair>::~T2RedBlackTree()
+{
+}
+
+template <>
+TUnk7F0207DCMap::~T2Map()
+{
+}
+
+struct TUnk7F02087CKey {
+    TINT m_iUnk00; // 0x00
+};
+
+struct TUnk7F02087CValue {
+    TINT m_iUnk00; // 0x00
+};
+
+struct TUnk7F02087CComparator {
+    static TINT Compare(const TUnk7F02087CKey &a, const TUnk7F02087CKey &b) { return a.m_iUnk00 - b.m_iUnk00; }
+};
+
+typedef T2Map<TUnk7F02087CKey, TUnk7F02087CValue, TUnk7F02087CComparator> TUnk7F02087CMap;
+
+template <>
+T2RedBlackTree<TUnk7F02087CMap::Pair, TUnk7F02087CMap::Pair>::~T2RedBlackTree()
+{
+}
+
+template <>
+TUnk7F02087CMap::~T2Map()
 {
 }
