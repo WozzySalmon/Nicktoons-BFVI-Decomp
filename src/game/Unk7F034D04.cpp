@@ -6,12 +6,94 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVertexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResourceInterface.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TRenderInterface.h"
 
 class ASpriteMaterial;
 class ASpriteMesh;
+class ASpriteShader;
 class TShader;
 class TMaterial;
 class TMesh;
+
+template <> class TSingleton<ASpriteShader> {
+public:
+    TSingleton();
+    ~TSingleton();
+
+    static ASpriteShader *ms_pSingleton __asm__("lbl_80135160");
+};
+
+class TUnk7F18585C {
+public:
+    TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
+};
+
+union GXFIFOData {
+    TFLOAT m_fValue;
+    TUINT32 m_uiValue;
+};
+
+struct GXFIFO {
+    TUINT8 m_aUnk[0x8000];
+    GXFIFOData m_oData;
+};
+
+struct GXColor {
+    TUINT8 r, g, b, a;
+};
+
+struct TUnk30 {
+    TFLOAT m_af[3][4];
+};
+
+static inline void GXPosition3f32(const TFLOAT a_fX, const TFLOAT a_fY, const TFLOAT a_fZ)
+{
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_fValue = a_fX;
+    pFIFO->m_oData.m_fValue = a_fY;
+    pFIFO->m_oData.m_fValue = a_fZ;
+}
+
+static inline void GXColor1u32(const TUINT32 a_uiColour)
+{
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_uiValue = a_uiColour;
+}
+
+static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
+{
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_fValue = a_fS;
+    pFIFO->m_oData.m_fValue = a_fT;
+}
+
+void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
+void fn_8003EB54(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003EB54");
+void fn_8003EBF4(TINT a_iUnk) __asm__("fn_8003EBF4");
+void fn_8003BAF4(TINT a_iUnk) __asm__("fn_8003BAF4");
+void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
+void fn_8003A55C() __asm__("fn_8003A55C");
+void fn_80039CD4(TINT a_i0, TINT a_i1) __asm__("fn_80039CD4");
+void fn_8003A594(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003A594");
+void fn_8003E66C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E66C");
+void fn_8003C96C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TINT a_i6)
+    __asm__("fn_8003C96C");
+void fn_8003E6C0(TINT a_i0) __asm__("fn_8003E6C0");
+void fn_8003C930(TINT a_i0) __asm__("fn_8003C930");
+void fn_8003DCDC(TINT a_i0, TINT a_i1) __asm__("fn_8003DCDC");
+void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
+void fn_8003ADCC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+    __asm__("fn_8003ADCC");
+void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E170");
+void fn_8003E74C(TINT a_i0) __asm__("fn_8003E74C");
+void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
+void fn_8003C760(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C760");
+void fn_8003C848(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C848");
+void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
+void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
+
+extern const TVector2 lbl_80136360[] __asm__("lbl_80136360");
 
 class TShader : public TObject {
 public:
@@ -40,6 +122,10 @@ public:
     virtual TBOOL Create() __asm__("Create__9TMaterial");
     virtual void PreRender() __asm__("PreRender__9TMaterial");
     virtual void PostRender() __asm__("PostRender__9TMaterial");
+
+    TUINT8 m_aUnk04[0x10];          // 0x04
+    TUnk7F18585C *m_pTextures[6];   // 0x14
+    TUINT8 m_aUnk2C[0x24];          // 0x2C
 
     static TClass ms_oClass;
 };
@@ -74,6 +160,8 @@ public:
 
 class ASpriteMeshNode : public TNodeList<ASpriteMeshNode>::TNode {
 public:
+    ASpriteMeshNode(ASpriteMesh *a_pMesh) : m_pMesh(a_pMesh) {}
+
     ASpriteMesh *m_pMesh; // 0xC
 };
 
@@ -84,7 +172,7 @@ struct ASpriteShaderFlags {
     TUINT32 m_uiUnk6 : 26;
 };
 
-class ASpriteShader : public TShader {
+class ASpriteShader : public TShader, public TSingleton<ASpriteShader> {
     TDECLARE_CLASS();
 
 public:
@@ -142,7 +230,6 @@ public:
 
     ASpriteMesh *Unk7F036308();
 
-    TUINT8 m_aUnkC[4];                                    // 0x0C
     TUINT32 m_uiFlags;                                    // 0x10
     TUINT8 m_aUnk14[0x18];                                // 0x14
     ASpriteMaterial *m_pMaterial;                         // 0x2C
@@ -164,6 +251,16 @@ public:
     TUINT8 m_aUnkF4[0xC];                                 // 0xF4
 };
 
+inline TSingleton<ASpriteShader>::TSingleton()
+{
+    ms_pSingleton = static_cast<ASpriteShader *>(this);
+}
+
+inline TSingleton<ASpriteShader>::~TSingleton()
+{
+    ms_pSingleton = TNULL;
+}
+
 class ASpriteMaterial : public TMaterial {
     TDECLARE_CLASS();
 
@@ -173,7 +270,6 @@ public:
     virtual void SetBlendMode(TINT a_eBlendMode);
     virtual void SetPrimitiveType(TINT a_ePrimitiveType);
 
-    TUINT8 m_aUnk4[0x4C];     // 0x04
     TINT m_ePrimitiveType;    // 0x50
     TINT m_eBlendMode;        // 0x54
 };
@@ -322,4 +418,322 @@ void ASpriteMesh::Invalidate()
 {
     if (m_State & State_Validated)
         m_State &= ~State_Validated;
+}
+
+ASpriteShader::~ASpriteShader()
+{
+    ASpriteMaterial *pMaterial = m_pLineMaterial;
+    pMaterial->OnDestroy();
+    delete pMaterial;
+    pMaterial = m_pFillMaterial;
+    pMaterial->OnDestroy();
+    delete pMaterial;
+    TFree(m_pInitialMeshAllocation);
+}
+
+TBOOL ASpriteShader::Create()
+{
+    TBOOL bCreated = TShader::Create();
+    if (bCreated) {
+        TUINT32 uiStride;
+        m_pInitialMeshAllocation = CreateMeshPool(256, &uiStride);
+        for (TINT i = 0; i < 256; i++) {
+            ASpriteMesh *pMesh = (ASpriteMesh *)((TUINT8 *)m_pInitialMeshAllocation + i * uiStride);
+            pMesh->Create(m_uiMeshFlags | 0x4000, m_uiMaxVertices, m_uiMaxIndices);
+            m_lMeshes.InsertTail(new ASpriteMeshNode(pMesh));
+        }
+    }
+    return bCreated;
+}
+
+void ASpriteShader::Unk7F035254(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2,
+                                const TFLOAT a_fX3, const TFLOAT a_fY3, const TFLOAT a_fZ, const TFLOAT a_fU1,
+                                const TFLOAT a_fV1, const TFLOAT a_fU2, const TFLOAT a_fV2, const TFLOAT a_fU3,
+                                const TFLOAT a_fV3)
+{
+    TUnk30 oModelView;
+    TMatrix44 oTransform;
+    TUINT32 uiColour = m_uiColour;
+
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    oTransform = m_mTransform;
+    fn_7F1855A4(&oModelView, &oTransform);
+    fn_8003EB54(&oModelView, 0);
+    fn_8003EBF4(0);
+    fn_8003BAF4(0);
+    fn_8003E718(0, 3, 0);
+    fn_8003A55C();
+    fn_80039CD4(9, 1);
+    fn_80039CD4(0xB, 1);
+    fn_80039CD4(0xD, 1);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 0xB, 1, 5, 0);
+    fn_8003A594(0, 0xD, 1, 4, 0);
+    fn_8003E66C(0, 4, 5, 0xF);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+
+    TUnk7F18585C *pTexture = m_pMaterial->m_pTextures[0];
+    fn_8003E6C0(1);
+    if (pTexture != TNULL) {
+        pTexture->Unk7F185DE8(0, 0);
+        fn_8003C930(1);
+        fn_8003DCDC(0, 0);
+        fn_8003B04C(1);
+        fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
+        fn_8003E30C(1);
+        fn_8003E170(0, 0, 0, 4);
+        fn_8003E66C(1, 4, 5, 0xF);
+    } else {
+        fn_8003C930(1);
+        fn_8003B04C(1);
+        fn_8003E30C(1);
+        fn_8003E170(0, 0xFF, 0xFF, 4);
+        fn_8003DCDC(0, 4);
+    }
+
+    fn_8003B8D4(0x98, 0, 3);
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_fValue = a_fX1;
+    pFIFO->m_oData.m_fValue = a_fY1;
+    pFIFO->m_oData.m_fValue = a_fZ;
+    pFIFO->m_oData.m_uiValue = uiColour;
+    pFIFO->m_oData.m_fValue = a_fU1;
+    pFIFO->m_oData.m_fValue = a_fV1;
+    pFIFO->m_oData.m_fValue = a_fX2;
+    pFIFO->m_oData.m_fValue = a_fY2;
+    pFIFO->m_oData.m_fValue = a_fZ;
+    pFIFO->m_oData.m_uiValue = uiColour;
+    pFIFO->m_oData.m_fValue = a_fU2;
+    pFIFO->m_oData.m_fValue = a_fV2;
+    pFIFO->m_oData.m_fValue = a_fX3;
+    pFIFO->m_oData.m_fValue = a_fY3;
+    pFIFO->m_oData.m_fValue = a_fZ;
+    pFIFO->m_oData.m_uiValue = uiColour;
+    pFIFO->m_oData.m_fValue = a_fU3;
+    pFIFO->m_oData.m_fValue = a_fV3;
+    fn_8003E718(1, 3, 0);
+}
+
+void ASpriteShader::Unk7F0355F8(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ,
+                                TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
+{
+    TUnk30 oModelView;
+    TMatrix44 oTransform;
+    TUINT32 uiColour = m_uiColour;
+    a_fZ = -10.0f;
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    oTransform = m_mTransform;
+    GXColor oWhite = { 0xFF, 0xFF, 0xFF, 0xFF };
+    fn_8003C760(4, oWhite);
+    fn_8003C848(5, oWhite);
+    fn_7F1855A4(&oModelView, &oTransform);
+    fn_8003EB54(&oModelView, 0);
+    fn_8003EBF4(0);
+    fn_8003BAF4(0);
+    fn_8003A55C();
+    fn_80039CD4(9, 1);
+    fn_80039CD4(0xB, 1);
+    fn_80039CD4(0xD, 1);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 0xB, 1, 5, 0);
+    fn_8003A594(0, 0xD, 1, 4, 0);
+    fn_8003E74C(0);
+    fn_8003E0A0(6, 0, 1, 0, 0);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+    fn_8003E6C0(1);
+
+    switch (m_pMaterial->m_eBlendMode) {
+    case 6:
+        fn_8003E66C(1, 1, 0, 0xF);
+        break;
+    case 3:
+        fn_8003E66C(1, 4, 1, 0xF);
+        break;
+    default:
+        fn_8003E66C(1, 4, 5, 0xF);
+        break;
+    }
+
+    TUnk7F18585C *pTexture = m_pMaterial->m_pTextures[0];
+    if (pTexture != TNULL) {
+        pTexture->Unk7F185DE8(0, 0);
+        fn_8003C930(1);
+        fn_8003DCDC(0, 0);
+        fn_8003B04C(1);
+        fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
+        fn_8003E170(0, 0, 0, 4);
+    } else {
+        fn_8003C930(1);
+        fn_8003B04C(0);
+        fn_8003E170(0, 0xFF, 0xFF, 4);
+        fn_8003DCDC(0, 4);
+    }
+    fn_8003E718(0, 3, 0);
+    fn_8003B8D4(0x98, 0, 4);
+    GXPosition3f32(a_fX1, a_fY1, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU1, a_fV1);
+    GXPosition3f32(a_fX1, a_fY2, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU1, a_fV2);
+    GXPosition3f32(a_fX2, a_fY1, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU2, a_fV1);
+    GXPosition3f32(a_fX2, a_fY2, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU2, a_fV2);
+    fn_8003E718(1, 3, 0);
+    fn_8003E74C(1);
+}
+
+void ASpriteShader::Unk7F0359E0(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
+{
+    TUnk30 oModelView;
+    TMatrix44 oTransform;
+    TUINT32 uiColour = m_uiColour;
+
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    oTransform = m_mTransform;
+    fn_7F1855A4(&oModelView, &oTransform);
+    fn_8003EB54(&oModelView, 0);
+    fn_8003EBF4(0);
+    fn_8003BAF4(0);
+    fn_8003A55C();
+    fn_80039CD4(9, 1);
+    fn_80039CD4(0xB, 1);
+    fn_80039CD4(0xD, 1);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 0xB, 1, 5, 0);
+    fn_8003A594(0, 0xD, 1, 4, 0);
+    fn_8003E74C(0);
+    fn_8003E0A0(6, 0, 1, 0, 0);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+
+    switch (m_pMaterial->m_eBlendMode) {
+    case 6:
+        fn_8003E66C(1, 1, 0, 0xF);
+        break;
+    case 3:
+        fn_8003E66C(1, 4, 1, 0xF);
+        break;
+    default:
+        fn_8003E66C(1, 4, 5, 0xF);
+        break;
+    }
+
+    TUnk7F18585C *pTexture = m_pMaterial->m_pTextures[0];
+    if (pTexture != TNULL) {
+        pTexture->Unk7F185DE8(0, 0);
+        fn_8003C930(1);
+        fn_8003DCDC(0, 0);
+        fn_8003B04C(1);
+        fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
+        fn_8003E170(0, 0, 0, 4);
+    } else {
+        fn_8003C930(1);
+        fn_8003B04C(0);
+        fn_8003E170(0, 0xFF, 0xFF, 4);
+        fn_8003DCDC(0, 4);
+    }
+    fn_8003E718(0, 3, 0);
+    fn_8003B8D4(0x98, 0, (TUINT16)a_iNumVertices);
+
+    TFLOAT fZ = -10.0f;
+    const TVector2 *pPos = a_pPositions;
+    const TVector2 *pUV = a_pUVs;
+    for (TINT i = 0; i < a_iNumVertices; i++) {
+        GXPosition3f32(pPos->x, pPos->y, fZ);
+        GXColor1u32(uiColour);
+        GXTexCoord2f32(pUV->x, pUV->y);
+        pPos++;
+        pUV++;
+    }
+    fn_8003E718(1, 3, 0);
+    fn_8003E74C(1);
+}
+
+void ASpriteShader::Unk7F035D94(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
+{
+    ASpriteMaterial *pOldMaterial = m_pMaterial;
+    SetMaterial(m_pLineMaterial);
+    Unk7F036010(a_fX1, a_fY1, a_fX2, a_fY2, a_fZ);
+    SetMaterial(pOldMaterial);
+}
+
+void ASpriteShader::Unk7F035E50(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
+{
+    ASpriteMaterial *pOldMaterial = m_pMaterial;
+    SetMaterial(m_pLineMaterial);
+    TFLOAT fMinX = a_rMin.x;
+    TFLOAT fMinY = a_rMin.y;
+    TFLOAT fMaxX = a_rMax.x;
+    TFLOAT fMaxY = a_rMax.y;
+    Unk7F036010(fMinX, fMinY, fMaxX, fMinY, a_fZ);
+    Unk7F036010(fMaxX, fMinY, fMaxX, fMaxY, a_fZ);
+    Unk7F036010(fMaxX, fMaxY, fMinX, fMaxY, a_fZ);
+    Unk7F036010(fMinX, fMaxY, fMinX, fMinY, a_fZ);
+    SetMaterial(pOldMaterial);
+}
+
+void ASpriteShader::Unk7F035F68(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
+{
+    ASpriteMaterial *pOldMaterial = m_pMaterial;
+    SetMaterial(m_pFillMaterial);
+    Unk7F03559C(a_rMin, lbl_80136360[0], a_rMax, lbl_80136360[0], a_fZ);
+    SetMaterial(pOldMaterial);
+}
+
+void ASpriteShader::Unk7F036010(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
+{
+    TUnk30 oModelView;
+    TMatrix44 oTransform;
+    TUINT32 uiColour = m_uiColour;
+
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    oTransform = m_mTransform;
+    fn_7F1855A4(&oModelView, &oTransform);
+    fn_8003EB54(&oModelView, 0);
+    fn_8003EBF4(0);
+    fn_8003BAF4(0);
+    fn_8003A55C();
+    fn_80039CD4(9, 1);
+    fn_80039CD4(0xB, 1);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 0xB, 1, 5, 0);
+    fn_8003E66C(1, 4, 5, 0xF);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+    fn_8003C930(1);
+    fn_8003B04C(0);
+    fn_8003E30C(1);
+    fn_8003E170(0, 0xFF, 0xFF, 4);
+    fn_8003DCDC(0, 4);
+    fn_8003E718(0, 3, 0);
+    fn_8003B8D4(0xB0, 0, 2);
+
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_fValue = a_fX1;
+    pFIFO->m_oData.m_fValue = a_fY1;
+    pFIFO->m_oData.m_fValue = a_fZ;
+    pFIFO->m_oData.m_uiValue = uiColour;
+    pFIFO->m_oData.m_fValue = a_fX2;
+    pFIFO->m_oData.m_fValue = a_fY2;
+    pFIFO->m_oData.m_fValue = a_fZ;
+    pFIFO->m_oData.m_uiValue = uiColour;
+    fn_8003E718(1, 3, 1);
+}
+
+void ASpriteShader::EndMeshGeneration()
+{
+    if (m_itCurrentMesh != m_lMeshes.End()) {
+        ASpriteMesh *pMesh = Unk7F036308();
+        pMesh->Unlock((TUINT16)m_iNumVertices, (TUINT16)m_iNumIndices);
+        if (pMesh->m_uiNumIndices != 0) {
+            pMesh->Validate();
+            pMesh->Render();
+        }
+    }
 }

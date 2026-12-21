@@ -12,14 +12,30 @@ public:
     static TClass ms_oClass;
 };
 
+class TUnk7F14AAB4 {
+public:
+    TUINT8 m_aUnk00[0xC];
+    void *m_pUnk0C;
+};
+
 class ACharEntity {
     TDECLARE_CLASS();
 
 public:
-    virtual TINT Unk7F0C4A00() { return m_iUnk164; }
+    virtual TUnk7F14AAB4 *Unk7F0C4A00() { return m_pUnk164; }
     virtual TINT Unk7F0C4A08() { return m_iUnk158; }
     virtual TINT Unk7F0C49F0() { return m_iUnk160; }
     virtual TINT Unk7F0C49F8() { return m_iUnk15C; }
+    virtual void *Unk7F0C4848() { return m_pUnk164->m_pUnk0C; }
+    virtual TFLOAT Unk7F0C4A10() { return 0.2f; }
+    virtual TFLOAT Unk7F0C4A1C() { return 5.0f; }
+    virtual TFLOAT Unk7F0C4A28() { return 1.5f; }
+    virtual TFLOAT Unk7F0C4A34() { return 4.0f; }
+    virtual TFLOAT Unk7F0C4A40() { return 5.0f; }
+    virtual TINT Unk7F0C4A5C() { return m_iUnk124 <= 0; }
+    virtual TFLOAT Unk7F0C4A88() { return 1.0f; }
+    virtual TINT Unk7F0C4ACC() { return 1; }
+    virtual TINT Unk7F0C4AD8() { return 1; }
     virtual TINT Unk7F0C4A4C() { return 1; }
     virtual TINT Unk7F0C4A54() { return 5; }
     virtual void Unk7F0C4A74() {}
@@ -37,11 +53,13 @@ public:
     virtual void Unk7F0C4AC8() {}
     virtual void Unk7F0C4AD4() {}
 
-    TUINT8 m_aUnk[0x158];
+    TUINT8 m_aUnk[0x124];
+    TINT m_iUnk124;
+    TUINT8 m_aUnk128[0x30];
     TINT m_iUnk158;
     TINT m_iUnk15C;
     TINT m_iUnk160;
-    TINT m_iUnk164;
+    TUnk7F14AAB4 *m_pUnk164;
     TUINT8 m_aUnk168[4];
 };
 

@@ -7,10 +7,21 @@
 #include <new>
 #include "toshi/TObject.h"
 
+struct TUnk7F116E94Params {
+    TUINT8 m_aUnk00[0x18];
+    TINT m_iUnk18;
+    TINT *m_pUnk1C;
+};
+
 class APlayerEntity : public TObject {
 public:
     virtual ~APlayerEntity();
     static TClass ms_oClass;
+
+    void Unk7F0C23A4(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
+    void Unk7F101590(TFLOAT a_fDelta) __asm__("fn_7F101590");
+    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
 };
 
 struct TUnk7F116E94Data {
@@ -26,6 +37,9 @@ struct TUnk7F116E94Data {
     TFLOAT m_fUnk24;
     TUINT8 m_aUnk28[0x54];
     TFLOAT m_fUnk7C;
+    TUINT8 m_aUnk80[0x4];
+    TINT m_iUnk84;
+    TINT m_iUnk88;
 };
 
 struct TUnk7F116E94Holder {
@@ -43,6 +57,17 @@ public:
     virtual ~ASam();
 
     ASam() __asm__("fn_7F116F04");
+
+    virtual void Unk7F11712C(TFLOAT a_fDelta);
+    virtual void Unk7F116F90(TUnk7F116E94Params *a_pParams);
+    virtual TBOOL Unk7F117158();
+    virtual TBOOL Unk7F117178();
+    virtual TINT Unk7F117948(TINT a_iUnk);
+    virtual TBOOL Unk7F117A58();
+    virtual TBOOL Unk7F117A78(TINT a_iUnk);
+    virtual void Unk7F117AE0();
+    virtual TBOOL Unk7F117B04();
+    virtual TINT Unk7F118084(TINT a_iUnk);
 
     virtual TINT Unk7F117198();
     virtual TFLOAT Unk7F1171A8();
@@ -65,9 +90,19 @@ public:
     virtual TINT Unk7F11815C();
     virtual TINT Unk7F118164();
 
-    TUINT8 m_aUnk04[0x74];
+    TUINT8 m_aUnk04[8];
+    TINT16 m_iUnk0C;
+    TUINT8 m_aUnk0E[0x6a];
     TUnk7F116E94Holder *m_pUnk78;
-    TUINT8 m_aUnk7C[0x484];
+    TUINT8 m_aUnk7C[0x148];
+    TINT8 m_iUnk1C4;
+    TUINT8 m_aUnk1C5[0x31b];
+    TINT m_iUnk4E0;
+    TINT m_iUnk4E4;
+    TINT m_iUnk4E8;
+    TINT m_iUnk4EC;
+    TINT m_iUnk4F0;
+    TUINT8 m_aUnk4F4[0xc];
 };
 
 TClass *ASam::GetClass() const { return &ms_oClass; }
@@ -116,3 +151,90 @@ TINT ASam::Unk7F11807C() { return 2; }
 TINT ASam::Unk7F1180B0(TINT a_iValue) { return (TUINT)(a_iValue - 0x54) < 2; }
 TINT ASam::Unk7F11815C() { return 4; }
 TINT ASam::Unk7F118164() { return 1; }
+
+void ASam::Unk7F11712C(TFLOAT a_fDelta)
+{
+    if (m_iUnk4EC == 0)
+        Unk7F101590(a_fDelta);
+}
+
+void ASam::Unk7F116F90(TUnk7F116E94Params *a_pParams)
+{
+    APlayerEntity::Unk7F0C23A4(a_pParams);
+    if (a_pParams->m_iUnk18 > 0)
+        m_iUnk4E8 = a_pParams->m_pUnk1C[0];
+}
+
+TBOOL ASam::Unk7F117158()
+{
+    return m_pUnk78->m_pUnk14->m_iUnk88 != 0;
+}
+
+TBOOL ASam::Unk7F117178()
+{
+    return m_pUnk78->m_pUnk14->m_iUnk84 != 0;
+}
+
+TINT ASam::Unk7F117948(TINT a_iUnk)
+{
+    if (m_iUnk1C4 > 3)
+        return 0x1d;
+    if (a_iUnk == 0x17)
+        return 0x1a;
+    if (a_iUnk == 0x1a)
+        return 0x17;
+    return -1;
+}
+
+TBOOL ASam::Unk7F117A58()
+{
+    switch (m_iUnk0C) {
+    case 0x20:
+    case 0x21:
+    case 0x22:
+    case 0x23:
+    case 0x24:
+    case 0x25:
+    case 0x26:
+    case 0x27:
+    case 0x28:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+TBOOL ASam::Unk7F117A78(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x1f:
+    case 0x22:
+    case 0x25:
+    case 0x28:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+void ASam::Unk7F117AE0()
+{
+    SetState(0x52);
+}
+
+TBOOL ASam::Unk7F117B04()
+{
+    return Unk7F0C471C();
+}
+
+TINT ASam::Unk7F118084(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0:
+        return 0x54;
+    case 1:
+        return 0x55;
+    default:
+        return -1;
+    }
+}

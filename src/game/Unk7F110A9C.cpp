@@ -11,6 +11,11 @@ class APlayerEntity : public TObject {
 public:
     virtual ~APlayerEntity();
     static TClass ms_oClass;
+
+    void Unk7F0FF3DC() __asm__("fn_7F0FF3DC");
+    void Unk7F101138() __asm__("fn_7F101138");
+    void Unk7F0FFA80() __asm__("fn_7F0FFA80");
+    void Unk7F101590() __asm__("fn_7F101590");
 };
 
 struct TUnk7F111884Inner {
@@ -26,6 +31,8 @@ struct TUnk7F111884Inner {
     TUINT8 m_aUnk74[0x4];
     TINT m_iUnk78;
     TINT m_iUnk7C;
+    TINT m_iUnk80;
+    TINT m_iUnk84;
 };
 
 struct TUnk7F111884Outer {
@@ -65,7 +72,19 @@ public:
     TINT Unk7F111B74();
     TINT Unk7F111B7C();
 
-    TUINT8 m_aUnk04[0x74];
+    void Unk7F11108C();
+    void Unk7F111498();
+    void Unk7F1114B8();
+    void Unk7F1114D8();
+    TBOOL Unk7F111894();
+    TBOOL Unk7F1118D4(TINT a_iUnk);
+    TBOOL Unk7F111934();
+    TBOOL Unk7F111954();
+    TINT Unk7F111A44(TINT a_iUnk);
+
+    TUINT8 m_aUnk04[0x8];
+    TINT16 m_iUnk0C;
+    TUINT8 m_aUnk0E[0x78 - 0x0e];
     TUnk7F111884Outer *m_pUnk78;
     TUINT8 m_aUnk7C[0x4f0 - 0x7c];
 };
@@ -115,3 +134,49 @@ TINT ADanny::Unk7F111A34() { return 0; }
 TINT ADanny::Unk7F111A3C() { return 2; }
 TINT ADanny::Unk7F111B74() { return 1; }
 TINT ADanny::Unk7F111B7C() { return 1; }
+
+void ADanny::Unk7F11108C() { APlayerEntity::Unk7F0FF3DC(); }
+void ADanny::Unk7F111498() { APlayerEntity::Unk7F101138(); }
+void ADanny::Unk7F1114B8() { APlayerEntity::Unk7F0FFA80(); }
+void ADanny::Unk7F1114D8() { APlayerEntity::Unk7F101590(); }
+TBOOL ADanny::Unk7F111894()
+{
+    switch (m_iUnk0C) {
+    case 0x20:
+    case 0x21:
+    case 0x22:
+    case 0x23:
+    case 0x24:
+    case 0x25:
+    case 0x26:
+    case 0x27:
+    case 0x28:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ADanny::Unk7F1118D4(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x1f:
+    case 0x22:
+    case 0x25:
+    case 0x28:
+        return 1;
+    }
+    return 0;
+}
+TBOOL ADanny::Unk7F111934() { return m_pUnk78->m_pUnk14->m_iUnk80 != 0; }
+TBOOL ADanny::Unk7F111954() { return m_pUnk78->m_pUnk14->m_iUnk84 != 0; }
+TINT ADanny::Unk7F111A44(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0:
+        return 0x42;
+    case 1:
+        return 0x43;
+    default:
+        return -1;
+    }
+}

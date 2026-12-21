@@ -39,7 +39,7 @@ public:
     virtual void v24() __asm__("Unk7F0CB45C__5AProp");
     virtual void v25() __asm__("fn_7F0C297C");
     virtual void v26() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void v27() __asm__("fn_7F0CACCC");
+    virtual void v27() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void v28() __asm__("fn_7F0CAEA8");
     virtual void v29() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void v30() __asm__("Unk7F0C2998__11ABaseEntity");

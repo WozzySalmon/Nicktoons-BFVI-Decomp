@@ -131,6 +131,7 @@ public:
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp);
+    void LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F16D1B0");
     // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
         __asm__("fn_7F16D28C");

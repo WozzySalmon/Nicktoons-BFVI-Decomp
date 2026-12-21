@@ -74,7 +74,7 @@ public:
     bool operator==(const TVector4 &a_rcVec) const { return IsEqual(a_rcVec); }
     TFLOAT MagnitudeSqXZ() const;
     TFLOAT MagnitudeSq() const;
-    TFLOAT Magnitude() const;
+    TFLOAT Magnitude() const __asm__("fn_7F1724A4");
     TFLOAT MagnitudeXZ() const;
     // Clears y and normalises x and z ((0, 0, 1) if both are 0); returns the
     // length on the XZ plane.

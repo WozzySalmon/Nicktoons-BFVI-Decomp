@@ -7,6 +7,7 @@
 #include <new>
 #include "toshi/TObject.h"
 
+
 class ASandGrunt : public TObject {
 public:
     virtual ~ASandGrunt();
@@ -57,6 +58,11 @@ public:
 
     ASandGruntMissile() __asm__("fn_7F0DBAA0");
 
+    void Unk7F0DC0D0();
+    void Unk7F0DC1FC();
+    TFLOAT Unk7F0DC5F4();
+    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+
     TUINT32 Unk7F0DC56C();
     TUINT32 Unk7F0DC57C();
     TFLOAT Unk7F0DC58C();
@@ -94,6 +100,16 @@ TFLOAT ASandGruntMissile::Unk7F0DC5CC() { return m_pUnk78->m_p14->m_f48; }
 TFLOAT ASandGruntMissile::Unk7F0DC5DC() { return m_pUnk78->m_p14->m_f1C; }
 TBOOL ASandGruntMissile::Unk7F0DC5EC() { return 0; }
 TBOOL ASandGruntMissile::Unk7F0DC6A0() { return 1; }
+
+void ASandGruntMissile::Unk7F0DC0D0()
+{
+    SetState(0x17);
+}
+
+TFLOAT ASandGruntMissile::Unk7F0DC5F4()
+{
+    return m_pUnk78->m_p14->m_f3C * m_pUnk78->m_p14->m_f3C;
+}
 
 class TUnk7F0DB674 {
 public:

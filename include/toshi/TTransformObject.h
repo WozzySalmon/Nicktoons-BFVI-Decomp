@@ -44,6 +44,14 @@ public:
     void SetTranslate(const TVector3 &a_rcTranslation);
     void SetEulerOrder(TINT a_eX, TINT a_eY, TINT a_eZ);
     void GetLocalMatrixImp(TMatrix44 &a_rOutMatrix);
+    TMatrix44 &GetLocalMatrix()
+    {
+        if (m_bChanged) {
+            GetLocalMatrixImp(m_LocalMatrix);
+            m_bChanged = TFALSE;
+        }
+        return m_LocalMatrix;
+    }
     void Push();
     void Pop();
 
@@ -59,7 +67,8 @@ public:
     TUINT8 m_aEulerOrder[3];   // 0x5C
     TUINT8 m_uiPad5F;          // 0x5F
     TBOOL m_bChanged;          // 0x60
-    TMatrix44 m_LocalMatrix;   // 0x64
+    TUINT8 m_aUnk64[0xC];      // 0x64
+    TMatrix44 m_LocalMatrix;   // 0x70
 };
 
 #endif

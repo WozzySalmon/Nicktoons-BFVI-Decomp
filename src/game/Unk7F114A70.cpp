@@ -26,6 +26,9 @@ struct TUnk7F114A70Data {
     TFLOAT m_fUnk28;
     TUINT8 m_aUnk2C[0x54];
     TFLOAT m_fUnk80;
+    TUINT8 m_aUnk84[0x40];
+    TINT m_iUnkC4;
+    TINT m_iUnkC8;
 };
 
 struct TUnk7F114A70Holder {
@@ -41,6 +44,8 @@ class ATimmy {
 
 public:
     ATimmy() __asm__("fn_7F114AE0");
+    TBOOL Unk7F114D44();
+    TBOOL Unk7F114D64();
     TINT UnkD84() __asm__("fn_7F114D84");
     TFLOAT UnkD94() __asm__("fn_7F114D94");
     TFLOAT Unk7F114DA4();
@@ -54,8 +59,18 @@ public:
     TINT Unk7F114E1C();
     TINT Unk533C() __asm__("fn_7F11533C");
     TFLOAT Unk7F115344();
+    void Unk7F101590(TFLOAT a_fDeltaTime) __asm__("fn_7F101590");
+    void Unk7F115208(TFLOAT a_fDeltaTime);
+    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
     TBOOL Unk7F115678(TINT a_iState);
     TBOOL Unk7F115694(TINT a_iState);
+    TBOOL Unk7F1156B0(TINT a_iState);
+    TBOOL Unk7F1156CC(TINT a_iState);
+    TBOOL Unk7F1156E8(TINT a_iState);
+    TBOOL Unk7F115704(TINT a_iState);
+    TBOOL Unk7F115720(TINT a_iState);
+    TBOOL Unk7F11573C(TINT a_iState);
+    TBOOL Unk7F11581C();
     TINT Unk58D4() __asm__("fn_7F1158D4");
     TINT Unk58DC() __asm__("fn_7F1158DC");
     TINT Unk58E4() __asm__("fn_7F1158E4");
@@ -76,6 +91,8 @@ TClass ATimmy::ms_oClass("ATimmy", &APlayerEntity::ms_oClass, ATimmy::CreateTObj
                        ATimmy::InitialiseClass, ATimmy::DeinitialiseClass, 0x10000,
                        sizeof(ATimmy), 16);
 
+TBOOL ATimmy::Unk7F114D44() { return m_pUnk78->m_pUnk14->m_iUnkC8 != TFALSE; }
+TBOOL ATimmy::Unk7F114D64() { return m_pUnk78->m_pUnk14->m_iUnkC4 != TFALSE; }
 TINT ATimmy::UnkD84() { return m_pUnk78->m_pUnk14->m_iUnk04; }
 TFLOAT ATimmy::UnkD94() { return m_pUnk78->m_pUnk14->m_fUnk0C; }
 TFLOAT ATimmy::Unk7F114DA4() { return m_pUnk78->m_pUnk14->m_fUnk14; }
@@ -89,6 +106,7 @@ TINT *ATimmy::UnkE10() { return lbl_80063C5C; }
 TINT ATimmy::Unk7F114E1C() { return m_pUnk78->m_pUnk14->m_iUnk08; }
 TINT ATimmy::Unk533C() { return 0x17; }
 TFLOAT ATimmy::Unk7F115344() { return m_pUnk78->m_pUnk14->m_fUnk80; }
+void ATimmy::Unk7F115208(TFLOAT a_fDeltaTime) { Unk7F101590(a_fDeltaTime); }
 TBOOL ATimmy::Unk7F115678(TINT a_iState) { return a_iState == 0x1a || a_iState == 0x1d; }
 TBOOL ATimmy::Unk7F115694(TINT a_iState)
 {
@@ -107,6 +125,75 @@ TBOOL ATimmy::Unk7F115694(TINT a_iState)
         return TFALSE;
     }
 }
+TBOOL ATimmy::Unk7F1156B0(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x20:
+    case 0x21:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ATimmy::Unk7F1156CC(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x20:
+    case 0x21:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ATimmy::Unk7F1156E8(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x20:
+    case 0x21:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ATimmy::Unk7F115704(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x20:
+    case 0x21:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ATimmy::Unk7F115720(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x20:
+    case 0x21:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ATimmy::Unk7F11573C(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x18:
+    case 0x19:
+    case 0x1a:
+    case 0x1b:
+    case 0x1c:
+    case 0x1d:
+    case 0x1e:
+    case 0x1f:
+    case 0x20:
+    case 0x21:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+TBOOL ATimmy::Unk7F11581C() { return Unk7F0C471C(); }
 TINT ATimmy::Unk58D4() { return 5; }
 TINT ATimmy::Unk58DC() { return 1; }
 TINT ATimmy::Unk58E4() { return 0; }

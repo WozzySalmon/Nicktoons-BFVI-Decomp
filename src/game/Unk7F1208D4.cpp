@@ -64,7 +64,7 @@ public:
     virtual void Unk7F0C2974() __asm__("Unk7F0CB45C__5AProp");
     virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
     virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk7F0C2284() __asm__("fn_7F0CACCC");
+    virtual void Unk7F0C2284() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0C29C4() __asm__("fn_7F0CAEA8");
     virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
@@ -246,6 +246,8 @@ public:
     void Unk7F12390C(TINT a_iUnk);
 
     TBOOL Unk7F123730() __asm__("fn_7F123730");
+    TBOOL Unk7F1222DC(TINT a_iUnk) __asm__("fn_7F1222DC");
+    void Unk7F123184(TINT a_iUnk) __asm__("fn_7F123184");
     void Unk7F1232C0() __asm__("fn_7F1232C0");
 
     TBOOL Unk7F121E18(TUnk7F121E18Event *a_pEvent);
@@ -406,6 +408,24 @@ void APropInteractable::Unk7F123954(TBOOL a_bUnk)
             m_pUnk3CC = TNULL;
         }
     }
+}
+
+TBOOL APropInteractable::Unk7F1222DC(TINT a_iUnk)
+{
+    TBOOL bResult = TFALSE;
+    if (m_oFlags144.IsSet(0x2000)) {
+        Unk7F122390(a_iUnk);
+        bResult = TTRUE;
+    }
+    if (m_oFlags144.IsSet(0x4000)) {
+        Unk7F123184(m_iUnk150);
+        bResult = TTRUE;
+    }
+    if (m_oFlags144.IsSet(0x8000)) {
+        Unk7F12390C(a_iUnk);
+        bResult = TTRUE;
+    }
+    return bResult;
 }
 
 template void T2DynamicVector<const TClass *>::Clear();

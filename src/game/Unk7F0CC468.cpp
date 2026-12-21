@@ -12,6 +12,21 @@ public:
     static TClass ms_oClass;
 };
 
+struct TUnk80135560Inner {
+    TUINT8 m_aUnk00[0x18];
+    TFLOAT m_fUnk18;
+    TFLOAT m_fUnk1C;
+    TUINT8 m_aUnk20[0x34];
+    TFLOAT m_fUnk54;
+};
+
+struct TUnk80135560 {
+    TUINT8 m_aUnk00[0x350];
+    TUnk80135560Inner *m_pUnk350;
+};
+
+extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
+
 class AEnemy {
     TDECLARE_CLASS();
 
@@ -35,10 +50,22 @@ public:
     virtual TBOOL Unk7F0CF12C();
     virtual void Unk7F0CF134();
     virtual void Unk7F0CF140();
+    virtual void Unk7F0CCE74();
+    virtual TFLOAT Unk7F0CED24();
+    virtual TFLOAT Unk7F0CED34();
+    virtual TFLOAT Unk7F0CED44();
+    virtual TFLOAT Unk7F0CF0A0();
+    virtual TFLOAT Unk7F0CF0FC();
+    virtual TFLOAT Unk7F0CF108();
+    virtual TFLOAT Unk7F0CF114();
+    virtual TFLOAT Unk7F0CF120();
+    virtual TBOOL Unk7F0CF138();
 
     void Unk7F0CEFDC(void *a_pUnk);
 
-    TUINT8 m_aUnk[0x1ac];
+    TUINT8 m_aUnk[0x198];
+    TUINT32 m_uiUnk198;
+    TUINT8 m_aUnk19C[0x10];
     void *m_pUnk1AC;
     TUINT8 m_aUnk1B0[0x3c];
 };
@@ -135,4 +162,54 @@ inline void AEnemy::Unk7F0CF134()
 
 inline void AEnemy::Unk7F0CF140()
 {
+}
+
+inline void AEnemy::Unk7F0CCE74()
+{
+    m_uiUnk198 |= 1;
+}
+
+inline TFLOAT AEnemy::Unk7F0CED24()
+{
+    return lbl_80135560->m_pUnk350->m_fUnk18;
+}
+
+inline TFLOAT AEnemy::Unk7F0CED34()
+{
+    return lbl_80135560->m_pUnk350->m_fUnk1C;
+}
+
+inline TFLOAT AEnemy::Unk7F0CED44()
+{
+    return lbl_80135560->m_pUnk350->m_fUnk54;
+}
+
+inline TFLOAT AEnemy::Unk7F0CF0A0()
+{
+    return 0.0f;
+}
+
+inline TFLOAT AEnemy::Unk7F0CF0FC()
+{
+    return 0.0f;
+}
+
+inline TFLOAT AEnemy::Unk7F0CF108()
+{
+    return 0.0f;
+}
+
+inline TFLOAT AEnemy::Unk7F0CF114()
+{
+    return 0.0f;
+}
+
+inline TFLOAT AEnemy::Unk7F0CF120()
+{
+    return 0.0f;
+}
+
+inline TBOOL AEnemy::Unk7F0CF138()
+{
+    return TFALSE;
 }

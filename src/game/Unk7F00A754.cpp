@@ -10,6 +10,7 @@
 #include "game/TUnk80135098.h"
 #include "game/ABINKMoviePlayer.h"
 #include "toshi/T2Map.h"
+#include "toshi/T2Vector.h"
 
 class ARandom {
     TDECLARE_CLASS();
@@ -61,17 +62,41 @@ TUnk80135098Slot *TUnk80135098::Unk7F00A9FC(TINT a_iIndex)
 
 // The manager instance stored in lbl_8013509C; only this method's field is
 // declared so far.
+class TUnk7F00A754Entry {
+public:
+    TUINT8 m_aUnk0[4];
+    TINT m_iUnk4;
+    TUINT8 m_aUnk8[0x10];
+};
+
 class TUnk7F00A754 {
 public:
     void Unk7F00D81C();
+    TUnk7F00A754Entry *Unk7F00D430(TINT a_iIndex);
+    TBOOL Unk7F00CF24(TINT a_iValue, TINT a_iLimit);
 
     TUINT8 m_aUnk0[4];
     TINT m_iUnk4;
+    TUINT8 m_aUnk8[0x480];
+    TUnk7F00A754Entry *m_pEntries;
+    TINT m_iNumEntries;
 };
 
 void TUnk7F00A754::Unk7F00D81C()
 {
     m_iUnk4 = 0;
+}
+
+TUnk7F00A754Entry *TUnk7F00A754::Unk7F00D430(TINT a_iIndex)
+{
+    return &m_pEntries[a_iIndex];
+}
+
+TBOOL TUnk7F00A754::Unk7F00CF24(TINT a_iValue, TINT a_iLimit)
+{
+    if (a_iLimit == 999)
+        return TTRUE;
+    return a_iLimit > a_iValue;
 }
 
 // Iterator End() of a T2Map used by the manager in this unit.
@@ -88,9 +113,79 @@ struct TUnkMapComparator {
 };
 
 typedef T2Map<TUnkMapKey, TUnkMapValue, TUnkMapComparator> TUnkMap;
+typedef TUnkMap::Tree TUnkMapTree;
+
+struct TUnkMap2Key {
+    TINT m_iKey;
+};
+
+struct TUnkMap2Value {
+    TINT m_iValue;
+};
+
+struct TUnkMap2Comparator {
+    static TINT Compare(const TUnkMap2Key &a, const TUnkMap2Key &b) { return a.m_iKey - b.m_iKey; }
+};
+
+typedef T2Map<TUnkMap2Key, TUnkMap2Value, TUnkMap2Comparator> TUnkMap2;
+typedef TUnkMap2::Tree TUnkMap2Tree;
+
+template <>
+TUnkMapTree::~T2RedBlackTree();
+template <>
+TUnkMap::~T2Map();
+template <>
+TUnkMap2Tree::~T2RedBlackTree();
+template <>
+TUnkMap2::~T2Map();
 
 template <>
 TUnkMap::Iterator TUnkMap::End()
 {
     return Tree::End();
+}
+
+template <>
+TUnkMapTree::~T2RedBlackTree()
+{
+}
+
+template <>
+TUnkMap::~T2Map()
+{
+}
+
+template <>
+TUnkMap2Tree::~T2RedBlackTree()
+{
+}
+
+template <>
+TUnkMap2::~T2Map()
+{
+}
+
+template <>
+void T2Vector<TINT, 128>::PushBack(const TINT &a_rItem)
+{
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
+}
+
+void *fn_80028568(TUINT a_uiSize) __asm__("fn_80028568");
+void *fn_800285D0(void *a_pMem) __asm__("fn_800285D0");
+
+void Unk7F010E58(void *a_pMem)
+{
+    TFree(a_pMem);
+}
+
+void *Unk7F010E78(TUINT a_uiSize)
+{
+    return fn_80028568(a_uiSize);
+}
+
+void Unk7F010E98()
+{
+    fn_800285D0(TNULL);
 }

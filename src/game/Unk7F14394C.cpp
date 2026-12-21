@@ -96,7 +96,7 @@ public:
     virtual void UnkSlot12(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
     virtual void UnkSlot14() __asm__("fn_7F0CAF30");
     virtual void *UnkSlot23() __asm__("Unk7F0CB45C__5AProp");
-    virtual void UnkSlot26() __asm__("fn_7F0CACCC");
+    virtual void UnkSlot26() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void UnkSlot27() __asm__("fn_7F0CAEA8");
     virtual void UnkSlot32() __asm__("Unk7F0CB46C__5AProp");
     virtual TINT Unk7F135080() __asm__("Unk7F0CB464__5AProp");

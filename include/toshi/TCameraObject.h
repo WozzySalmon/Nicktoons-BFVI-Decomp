@@ -38,8 +38,7 @@ public:
     TFLOAT m_fCentreX;                  // 0x14
     TFLOAT m_fCentreY;                  // 0x18
     TUINT8 m_aUnk1C[4];                 // 0x1C
-    TTransformObject m_TransformObject; // 0x20..0xC3
-    TUINT8 m_aUnkC4[0xC];               // 0xC4..0xCF
+    TTransformObject m_TransformObject; // 0x20..0xCF
     TBOOL m_bEnabled;                   // 0xD0
     TFLOAT m_fUnkD4;                    // 0xD4
 };

@@ -49,7 +49,7 @@ public:
     virtual void Unk7F0748A4() __asm__("Unk7F0748A4__12TUnk7F0741EC");
     virtual void Unk7F0748A8() __asm__("Unk7F0748A8__12TUnk7F0741EC");
     virtual void fn_7F06E5F4() __asm__("fn_7F06E5F4");
-    virtual void fn_7F06F370() __asm__("fn_7F06F370");
+    virtual void fn_7F06F370() __asm__("Unk7F06F370__12TUnk7F06F088");
     virtual void fn_7F06F30C() __asm__("fn_7F06F30C");
     virtual void fn_7F06F2C4() __asm__("fn_7F06F2C4");
 };

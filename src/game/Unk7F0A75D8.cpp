@@ -6,11 +6,17 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TUtil.h"
 
+
+extern TINT lbl_80135764 __asm__("lbl_80135764");
+void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 
 class AGameState : public TObject {
 public:
     virtual ~AGameState();
+    virtual void OnActivate() __asm__("fn_7F045820");
+    virtual void OnDeactivate() __asm__("fn_7F0458D4");
     static TClass ms_oClass;
 };
 
@@ -19,8 +25,11 @@ class SaveLoad : public AGameState {
 
 public:
     virtual ~SaveLoad() {};
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
-    TUINT8 m_aUnk[0x2c];
+    TUINT8 m_aUnk[0x28];
+    TINT m_iUnk2C;
 };
 
 TDEFINE_CLASS_NORUNTIME(SaveLoad, AGameState, 0x10000, 1);
@@ -67,7 +76,9 @@ public:
 
 class TUnk7F0A7D38 {
 public:
-    TUINT8 m_aUnk[0x420];
+    TUINT8 m_aUnk0[8];
+    TINT m_iUnk8;
+    TUINT8 m_aUnkC[0x414];
     TUnk7F0A7F4C m_oUnk420;
 
     void Unk7F0A7D38();
@@ -75,10 +86,15 @@ public:
 
 class TUnk7F0A7C60 {
 public:
-    TUINT8 m_aUnk0[0xc];
+    TUINT m_uiUnk0;
+    TUINT m_uiUnk4;
+    TUINT8 *m_pUnk8;
     TUnk7F0A7D38 *m_pUnkC;
 
     void Unk7F0A7D5C();
+    void Unk7F0A7DE4();
+    void Unk7F0A7F20(TUnk7F0A7C60 *a_pSrc);
+    TINT Unk7F0A7ED4() __asm__("fn_7F0A7ED4");
 };
 
 class TUnk7F0A7938 {
@@ -88,6 +104,7 @@ public:
     TINT16 m_iUnk6;
     TINT m_iUnk8;
 
+    TUnk7F0A7938();
     void Unk7F0A7968();
 };
 
@@ -101,6 +118,7 @@ public:
     TINT m_iUnk14;
     TINT m_iUnk18;
 
+    TUnk7F0A79E0();
     void Unk7F0A7A10();
     TBOOL Unk7F0A7A38();
 };
@@ -213,4 +231,37 @@ void TUnk7F0A7F4C::Unk7F0A8138(void *a_pValue)
 TINT Unk7F0A8180(TINT a_iIndex1, TINT a_iIndex2)
 {
     return (1 << a_iIndex1) | (1 << a_iIndex2);
+}
+
+TUnk7F0A7938::TUnk7F0A7938()
+{
+    Unk7F0A7968();
+}
+
+TUnk7F0A79E0::TUnk7F0A79E0()
+{
+    Unk7F0A7A10();
+}
+
+void TUnk7F0A7C60::Unk7F0A7DE4()
+{
+    m_pUnkC->m_iUnk8 = Unk7F0A7ED4();
+}
+
+void TUnk7F0A7C60::Unk7F0A7F20(TUnk7F0A7C60 *a_pSrc)
+{
+    TUtil::MemCopy(m_pUnk8, a_pSrc->m_pUnk8, m_uiUnk0);
+}
+
+void SaveLoad::OnActivate()
+{
+    m_iUnk2C = lbl_80135764;
+    Unk7F18C6E4(0x40);
+    AGameState::OnActivate();
+}
+
+void SaveLoad::OnDeactivate()
+{
+    Unk7F18C6E4(m_iUnk2C);
+    AGameState::OnDeactivate();
 }

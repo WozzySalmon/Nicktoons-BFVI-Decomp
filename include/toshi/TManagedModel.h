@@ -19,6 +19,8 @@ public:
     void Destroy();
     TUnk7F2A40E0 *CreateSceneObject();
 
+    TModel *GetModel() const { return m_pModel; }
+
     TModel *m_pModel; // 0x0
 };
 

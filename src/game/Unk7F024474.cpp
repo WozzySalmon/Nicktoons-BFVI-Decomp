@@ -19,3 +19,29 @@ public:
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
 
 ACamera::~ACamera() {}
+
+class AModelInstance {
+public:
+    virtual ~AModelInstance();
+    void Unk7F026FA8(TBOOL a_bFlag);
+    void Unk7F027010(TBOOL a_bFlag);
+
+    TUINT8 m_aUnk[0x5C];
+    TUINT16 m_uiUnk5C;
+};
+
+void AModelInstance::Unk7F026FA8(TBOOL a_bFlag)
+{
+    if (a_bFlag)
+        m_uiUnk5C |= 4;
+    else
+        m_uiUnk5C &= ~4;
+}
+
+void AModelInstance::Unk7F027010(TBOOL a_bFlag)
+{
+    if (a_bFlag)
+        m_uiUnk5C |= 8;
+    else
+        m_uiUnk5C &= ~8;
+}

@@ -7,6 +7,9 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
+#include "toshi/TVector3.h"
 
 class TShader;
 class TMaterial;
@@ -66,12 +69,93 @@ public:
 class TOrderTable {
 public:
     TOrderTable() __asm__("fn_7F183824");
+    ~TOrderTable();
     TBOOL Create(TShader *a_pShader, TINT a_iPriority) __asm__("fn_7F183AA4");
     TRegMaterial *RegisterMaterial(TMaterial *a_pMaterial) __asm__("fn_7F183AE8");
     void DeregisterMaterial(TRegMaterial *a_pRegMaterial) __asm__("fn_7F183BC4");
 
     TUINT8 m_aUnk[0x14];
 };
+
+struct GXColor {
+    TUINT8 r, g, b, a;
+};
+
+class TRenderPacket;
+
+class TRegMaterial {
+public:
+    TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("fn_7F183ECC");
+};
+
+class TRenderContext {
+public:
+    TUINT8 m_aUnk00[0x48];
+    void *m_pUnk48;
+    TUINT8 m_aUnk4C[4];
+    TMatrix44 m_oModelViewMatrix;
+    TMatrix44 m_oWorldViewMatrix;
+    TUINT8 m_aUnkB0[0xA0];
+    TVector4 m_oAmbientColor;
+    TUINT8 m_aUnk160[0x250];
+    TFLOAT m_fUnk3B0;
+    TUINT8 m_aUnk3B4[4];
+    TFLOAT m_fUnk3B8;
+};
+
+class TRenderPacket {
+public:
+    void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F184038");
+
+    TUINT8 m_aUnk00[0x50];
+    TUINT32 m_uiUnk50;
+    TUINT8 m_aUnk54[4];
+    TVector3 m_oUnk58;
+    TVector3 m_oUnk64;
+    TVector3 m_oUnk70;
+    TUINT8 m_auiUnk7C;
+    TUINT8 m_auiUnk7D;
+};
+
+class TRenderInterface {
+public:
+    TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
+
+    TUINT8 m_aUnk00[0xA0];
+    TMatrix44 m_oLightDirection;
+    TMatrix44 m_oLightColour;
+
+    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
+    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
+};
+
+class TUnkMeshEntry {
+public:
+    TUINT32 m_uiUnk00;
+    TUINT32 m_uiUnk04;
+    TUINT8 m_aUnk08[0x10];
+};
+
+class TUnkMeshData {
+public:
+    TUINT8 m_aUnk00[0xC];
+    TUnkMeshEntry *m_pEntries;
+    TINT m_iCount;
+};
+
+extern TMatrix44 lbl_800CFD90 __asm__("lbl_800CFD90");
+TMatrix44 s_oSkinMatrix __asm__("lbl_800CB0C0") = lbl_800CFD90;
+
+void fn_8003E6C0(TINT a_iValue) __asm__("fn_8003E6C0");
+void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
+void fn_8003E6EC(TINT a_iValue) __asm__("fn_8003E6EC");
+void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
+void fn_8003E66C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E66C");
+void fn_8003C848(TINT a_iType, GXColor a_oColour) __asm__("fn_8003C848");
+void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
+void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
+void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
+void fn_80013F34(TUINT32 a_ui0, TUINT32 a_ui1) __asm__("fn_80013F34");
 
 class ASkinShader : public TShader, public TSingleton<ASkinShader> {
 public:
@@ -107,6 +191,7 @@ public:
 
 class ASkinMaterial : public TMaterial {
 public:
+    ASkinMaterial() __asm__("fn_7F037974");
     virtual ~ASkinMaterial();
     virtual TBOOL Create() __asm__("fn_7F037CF0");
     virtual TBOOL Create(TINT a_eBlendMode)
@@ -143,9 +228,9 @@ public:
     virtual ~ASkinShaderHAL();
     virtual void OnDestroy() __asm__("fn_7F038094");
     virtual void Flush() __asm__("fn_7F03813C");
-    virtual void StartFlush() __asm__("fn_7F038140");
-    virtual void EndFlush() __asm__("fn_7F0381D4");
-    virtual TBOOL Create() __asm__("fn_7F037FB0");
+    virtual void StartFlush();
+    virtual void EndFlush();
+    virtual TBOOL Create();
     virtual void Render(void *a_pRenderPacket) __asm__("fn_7F039050");
     virtual ASkinMaterial *CreateMaterial(const TCHAR *a_szName);
     virtual ASkinMesh *CreateMesh(const TCHAR *a_szName);
@@ -154,6 +239,8 @@ public:
     virtual void RemoveLight(TINT a_iIndex) __asm__("fn_7F039A74");
     virtual void Unk30() __asm__("fn_7F039A78");
     virtual TFLOAT Unk31() __asm__("fn_7F039A7C");
+
+    TOrderTable *GetOrderTable(TINT a_iIndex) __asm__("GetOrderTable__14ASkinShaderHALi");
 
     TINT m_iUnk20;
     TOrderTable m_oTable0;
@@ -168,15 +255,16 @@ class ASkinMaterialHAL : public ASkinMaterial {
     TDECLARE_CLASS();
 
 public:
-    ASkinMaterialHAL() __asm__("fn_7F038254");
+    ASkinMaterialHAL();
     virtual void OnDestroy();
     virtual void PreRender() __asm__("fn_7F038550");
     virtual void PostRender() __asm__("fn_7F038E9C");
     virtual TBOOL Create(TINT a_eBlendMode);
-    virtual void SetBlendMode(TINT a_eBlendMode, TINT a_iUnk) __asm__("fn_7F0383EC");
+    virtual void SetBlendMode(TINT a_eBlendMode, TINT a_iUnk);
     virtual void Unk7F037CEC(TINT a_iUnk, TINT a_iIndex) __asm__("fn_7F039AA8");
 
     void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
+    void Unk7F0384AC() __asm__("fn_7F0384AC");
 
     TFLOAT m_aUnk54[4];
     TFLOAT m_aUnk64[4];
@@ -184,8 +272,7 @@ public:
     TUINT8 m_aUnk75[4];
     TUINT8 m_aUnk79[3];
     TOrderTable *m_pOrderTable;
-    TINT m_iUnk80;
-    TINT m_aiUnk84[3];
+    TINT m_aiUnk80[4];
 };
 
 class ASkinMeshHAL : public ASkinMesh {
@@ -196,7 +283,9 @@ public:
     virtual TBOOL Render() __asm__("fn_7F038EE4");
     virtual void OnDestroy();
 
-    void *m_pUnk18;
+    TBOOL Unk7F0397D0(void *a_pData);
+
+    TUnkMeshData *m_pUnk18;
     TUINT32 m_iUnk1C;
 };
 
@@ -279,4 +368,110 @@ void ASkinMeshHAL::OnDestroy()
     ASkinMesh::OnDestroy();
 }
 
+ASkinShaderHAL::~ASkinShaderHAL()
+{
+}
 
+TBOOL ASkinShaderHAL::Create()
+{
+    m_oTable0.Create(this, -390);
+    m_aTables[0].Create(this, 1000);
+    m_aTables[1].Create(this, 4100);
+    m_aTables[2].Create(this, 5100);
+    m_oTable4.Create(this, -400);
+    m_iUnk88 = 0;
+    Validate();
+    TShader::Create();
+    m_pUnk8C = CreateMaterial("no_mat");
+    m_pUnk8C->Create(0);
+    return TTRUE;
+}
+
+void ASkinShaderHAL::StartFlush()
+{
+    fn_8003E6C0(1);
+    fn_8003E880(1, 0);
+    fn_8003E6C0(1);
+    fn_8003E6EC(1);
+    fn_8003E718(1, 3, 1);
+    fn_8003E66C(1, 4, 5, 0xF);
+    GXColor oColour = { 0xFF, 0xFF, 0xFF, 0xFF };
+    fn_8003C848(4, oColour);
+}
+
+void ASkinShaderHAL::EndFlush()
+{
+    fn_8003E30C(1);
+    fn_8003B04C(1);
+    fn_8003E30C(1);
+    fn_8003E718(1, 3, 1);
+    fn_8003E66C(1, 4, 5, 0xF);
+    fn_8003E0A0(6, 0xA, 1, 0, 0);
+    fn_8003E6C0(1);
+    fn_8003E6EC(1);
+}
+
+TOrderTable *ASkinShaderHAL::GetOrderTable(TINT a_iIndex)
+{
+    return &m_aTables[a_iIndex];
+}
+
+ASkinMaterialHAL::ASkinMaterialHAL()
+    : m_pOrderTable(TNULL)
+{
+    for (TINT i = 0; i < 4; i++) {
+        m_aUnk75[i] = 0;
+        m_aUnk54[i] = 0.0f;
+        m_aUnk64[i] = 0.0f;
+        m_aiUnk80[i] = 1;
+    }
+    m_aiUnk80[0] = 0;
+}
+
+void ASkinMaterialHAL::SetBlendMode(TINT a_eBlendMode, TINT a_iUnk)
+{
+    if (a_iUnk == 0) {
+        switch (a_eBlendMode) {
+        case 0:
+            SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable0, 0);
+            break;
+        case 1:
+            Unk7F0384AC();
+            break;
+        case 3:
+            Unk7F0384AC();
+            break;
+        case 2:
+            Unk7F0384AC();
+            break;
+        case 4:
+            Unk7F0384AC();
+            break;
+        case 5:
+            Unk7F0384AC();
+            break;
+        case 6:
+            Unk7F0384AC();
+            break;
+        case 7:
+            SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable4, 0);
+            break;
+        default:
+            break;
+        }
+    }
+    ASkinMaterial::SetBlendMode(a_eBlendMode, 0);
+}
+
+
+TBOOL ASkinMeshHAL::Unk7F0397D0(void *a_pData)
+{
+    Validate();
+    m_pUnk18 = (TUnkMeshData *)a_pData;
+    for (TINT i = 0; i < m_pUnk18->m_iCount; i++) {
+        TUnkMeshEntry *pEntry = &m_pUnk18->m_pEntries[i];
+        fn_80013F34(pEntry->m_uiUnk00, pEntry->m_uiUnk04);
+    }
+    m_State |= 1;
+    return TTRUE;
+}

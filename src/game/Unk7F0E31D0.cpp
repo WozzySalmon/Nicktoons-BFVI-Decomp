@@ -27,7 +27,8 @@ public:
     TFLOAT m_fUnk48;
     TUINT8 m_aUnk4C[0x58];
     TFLOAT m_fUnkA4;
-    TUINT8 m_aUnkA8[0x30];
+    TFLOAT m_fUnkA8;
+    TUINT8 m_aUnkAC[0x2C];
     TFLOAT m_fUnkD8;
     TFLOAT m_fUnkDC;
     TFLOAT m_fUnkE0;
@@ -44,6 +45,51 @@ class TUnk7F0E5470 {
 public:
     TUINT8 m_aUnk00[0x14];
     TUnk7F0E5474 *m_pUnk14;
+};
+
+class TUnk7F0E31D0Data {
+public:
+    TUINT8 m_aUnk00[0x24];
+    TFLOAT m_fUnk24;
+    TFLOAT m_fUnk28;
+    TFLOAT m_fUnk2C;
+    TUINT8 m_aUnk30[0x10];
+    TINT m_iUnk40;
+    TINT m_iUnk44;
+    TUINT8 m_aUnk48[0x4];
+    TINT m_iUnk4C;
+    TUINT8 m_aUnk50[0x18];
+    TINT m_iUnk68;
+    TINT m_iUnk6C;
+    TINT m_iUnk70;
+};
+
+class TUnk7F0E31D0Type {
+public:
+    TUINT8 m_aUnk00[0x14];
+    TUnk7F0E31D0Data *m_pData;
+};
+
+class TUnk7F0E31D0Entity {
+public:
+    TUINT8 m_aUnk00[0x78];
+    TUnk7F0E31D0Type *m_pType;
+};
+
+class TUnk7F0E31D0 {
+public:
+    TUnk7F0E31D0Entity *m_pOwner;
+    TUINT8 m_aUnk04[0xec];
+
+    TINT Unk7F0E323C();
+    TINT Unk7F0E3250();
+    TINT Unk7F0E3264();
+    TINT Unk7F0E3278();
+    TINT Unk7F0E328C();
+    TFLOAT Unk7F0E34DC();
+    TFLOAT Unk7F0E34F0();
+    TFLOAT Unk7F0E3504();
+    TINT Unk7F0E3518();
 };
 
 class ACrustyArmoured {
@@ -74,6 +120,7 @@ public:
     TINT Unk7F0E5560();
     TFLOAT Unk7F0E5570();
     TFLOAT Unk7F0E55E8();
+    TFLOAT Unk7F0E55F8();
     TINT Unk7F0E57B4();
     TFLOAT Unk7F0E57BC();
 };
@@ -107,5 +154,16 @@ TINT ACrustyArmoured::Unk7F0E5550() { return m_pUnk78->m_pUnk14->m_iUnk118; }
 TINT ACrustyArmoured::Unk7F0E5560() { return m_pUnk78->m_pUnk14->m_iUnk11C; }
 TFLOAT ACrustyArmoured::Unk7F0E5570() { return m_pUnk78->m_pUnk14->m_fUnk120; }
 TFLOAT ACrustyArmoured::Unk7F0E55E8() { return m_pUnk78->m_pUnk14->m_fUnkA4; }
+TFLOAT ACrustyArmoured::Unk7F0E55F8() { return m_pUnk78->m_pUnk14->m_fUnkA8; }
 TINT ACrustyArmoured::Unk7F0E57B4() { return 11; }
 TFLOAT ACrustyArmoured::Unk7F0E57BC() { return lbl_8005DB70[0]; }
+
+TINT TUnk7F0E31D0::Unk7F0E323C() { return m_pOwner->m_pType->m_pData->m_iUnk68; }
+TINT TUnk7F0E31D0::Unk7F0E3250() { return m_pOwner->m_pType->m_pData->m_iUnk6C; }
+TINT TUnk7F0E31D0::Unk7F0E3264() { return m_pOwner->m_pType->m_pData->m_iUnk70; }
+TINT TUnk7F0E31D0::Unk7F0E3278() { return m_pOwner->m_pType->m_pData->m_iUnk40; }
+TINT TUnk7F0E31D0::Unk7F0E328C() { return m_pOwner->m_pType->m_pData->m_iUnk44; }
+TFLOAT TUnk7F0E31D0::Unk7F0E34DC() { return m_pOwner->m_pType->m_pData->m_fUnk24; }
+TFLOAT TUnk7F0E31D0::Unk7F0E34F0() { return m_pOwner->m_pType->m_pData->m_fUnk28; }
+TFLOAT TUnk7F0E31D0::Unk7F0E3504() { return m_pOwner->m_pType->m_pData->m_fUnk2C; }
+TINT TUnk7F0E31D0::Unk7F0E3518() { return m_pOwner->m_pType->m_pData->m_iUnk4C; }

@@ -86,6 +86,21 @@ TClass ASavageCabbage::ms_oClass("ASavageCabbage", &ABaseEntity::ms_oClass, ASav
                        ASavageCabbage::InitialiseClass, ASavageCabbage::DeinitialiseClass, 0x10000,
                        sizeof(ASavageCabbage), 16);
 
+TVector4 lbl_800CDBF0[3] = {
+    TVector4(5.0f, 5.0f, 5.0f),
+    TVector4(5.0f, 5.0f, 5.0f),
+    TVector4(5.0f, 5.0f, 5.0f),
+};
+
+TVector4 lbl_800CDC20[4] = {
+    TVector4(-5.3f, -0.2f, -19.0f),
+    TVector4(-12.0f, -0.2f, -16.5f),
+    TVector4(12.0f, -0.2f, -16.5f),
+    TVector4(4.45f, -0.2f, -19.0f),
+};
+
+TVector4 lbl_800CDC60(0.0f, -4.6f, -2.6f);
+
 void ASavageCabbage::Unk7F0F3538()
 {
     for (int i = 0; i < 3; i++) {

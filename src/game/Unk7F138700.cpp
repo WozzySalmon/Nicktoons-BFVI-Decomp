@@ -83,7 +83,7 @@ public:
     virtual void Unk7F0C2838(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
     virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0CAF30");
     virtual TUnk7F13509CData *Unk7F0C2974() __asm__("Unk7F0CB45C__5AProp");
-    virtual void Unk7F0C2284() __asm__("fn_7F0CACCC");
+    virtual void Unk7F0C2284() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0C29C4() __asm__("fn_7F0CAEA8");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
     virtual TINT Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");

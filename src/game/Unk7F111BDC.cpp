@@ -10,6 +10,7 @@
 class APlayerEntity : public TObject {
 public:
     virtual ~APlayerEntity();
+    void Unk7F0FF594() __asm__("fn_7F0FF594");
     static TClass ms_oClass;
 };
 
@@ -38,6 +39,9 @@ public:
     TUINT8 m_aUnk[0x14];
     TUnk7F112648Data *m_pUnk14;
 };
+
+class TUnk7F165BF8;
+class TUnk7F10F4CC;
 
 class APatrick : public APlayerEntity {
     TDECLARE_CLASS();
@@ -68,10 +72,47 @@ public:
     virtual TINT Unk7F112F44();
     virtual TINT Unk7F112F4C();
 
+    void Unk7F111CF4();
+    void Unk7F111D2C();
+    void Unk7F111D74();
+    TINT Unk7F112564(TINT a_iUnk);
+    TBOOL Unk7F1125A0(TINT a_iUnk);
+    TBOOL Unk7F1125BC(TINT a_iUnk);
+    TBOOL Unk7F112608();
+    TBOOL Unk7F112628();
+    TINT Unk7F112E6C(TINT a_iUnk);
+    TBOOL Unk7F112E98(TINT a_iUnk);
+
     TUINT8 m_aUnk[0x74];                // 0x04..0x77
     TUnk7F112648Object *m_pUnk78;       // 0x78
-    TUINT8 m_aUnk7C[0x50c - 0x74 - 4];  // 0x7C..0x50F
+    TUINT8 m_aUnk7C[0x15c - 0x7c];      // 0x7C..0x15B
+    TUnk7F165BF8 *m_pUnk15C;            // 0x15C
+    TUnk7F10F4CC *m_pUnk160;            // 0x160
+    TUINT8 m_aUnk164[0x1c4 - 0x164];    // 0x164..0x1C3
+    TINT8 m_iUnk1C4;                    // 0x1C4
+    TUINT8 m_aUnk1C5[0x510 - 0x1c5];    // 0x1C5..0x50F
 };
+
+class TUnk7F165BF8 {
+public:
+    TUnk7F165BF8(APatrick *a_pOwner) __asm__("fn_7F165BF8");
+
+    TUINT8 m_aUnk[0x1110];
+};
+
+class TUnk7F10F4CC {
+public:
+    TUnk7F10F4CC(APatrick *a_pOwner) __asm__("fn_7F10F4CC");
+
+    TUINT8 m_aUnk[0x70];
+};
+
+class TUnk8013558C {
+public:
+    void Unk7F10D4F4(APlayerEntity *a_pEntity) __asm__("fn_7F10D4F4");
+};
+
+extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
 extern const TINT lbl_80062DE4[] __asm__("lbl_80062DE4");
 extern const TINT lbl_80062EC8[] __asm__("lbl_80062EC8");
@@ -185,4 +226,78 @@ TINT APatrick::Unk7F112F44()
 TINT APatrick::Unk7F112F4C()
 {
     return 1;
+}
+
+void APatrick::Unk7F111CF4()
+{
+    APlayerEntity::Unk7F0FF594();
+    lbl_8013558C->Unk7F10D4F4(this);
+}
+
+void APatrick::Unk7F111D2C()
+{
+    m_pUnk15C = new TUnk7F165BF8(this);
+}
+
+void APatrick::Unk7F111D74()
+{
+    m_pUnk160 = new TUnk7F10F4CC(this);
+}
+
+TINT APatrick::Unk7F112564(TINT a_iUnk)
+{
+    if (m_iUnk1C4 > 3)
+        return 0x28;
+    if (a_iUnk == 0x22)
+        return 0x25;
+    if (a_iUnk == 0x25)
+        return 0x22;
+    return -1;
+}
+
+TBOOL APatrick::Unk7F1125A0(TINT a_iUnk)
+{
+    return a_iUnk == 0x24 || a_iUnk == 0x27;
+}
+
+TBOOL APatrick::Unk7F1125BC(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x22:
+    case 0x23:
+    case 0x24:
+    case 0x25:
+    case 0x26:
+    case 0x27:
+    case 0x28:
+    case 0x29:
+        return 1;
+    }
+    return 0;
+}
+
+TBOOL APatrick::Unk7F112608()
+{
+    return m_pUnk78->m_pUnk14->m_iUnkD8 != 0;
+}
+
+TBOOL APatrick::Unk7F112628()
+{
+    return m_pUnk78->m_pUnk14->m_iUnkD4 != 0;
+}
+
+TINT APatrick::Unk7F112E6C(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0:
+        return 0x4e;
+    case 1:
+        return 0x4f;
+    }
+    return -1;
+}
+
+TBOOL APatrick::Unk7F112E98(TINT a_iUnk)
+{
+    return a_iUnk == 0x4e || a_iUnk == 0x4f;
 }

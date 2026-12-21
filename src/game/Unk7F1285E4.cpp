@@ -37,7 +37,7 @@ public:
     virtual void Unk7F0CB45C() __asm__("Unk7F0CB45C__5AProp");
     virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
     virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk7F0CACCC() __asm__("fn_7F0CACCC");
+    virtual void Unk7F0CACCC() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0CAEA8() __asm__("fn_7F0CAEA8");
     virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");

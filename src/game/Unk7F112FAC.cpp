@@ -26,6 +26,9 @@ public:
     TFLOAT m_fUnk24;
     TUINT8 m_aUnk28[0x5C];
     TFLOAT m_fUnk84;
+    TUINT8 m_aUnk88[0x14];
+    TINT m_iUnk9C;
+    TINT m_iUnkA0;
 };
 
 class TUnkABobView {
@@ -60,10 +63,30 @@ public:
     TBOOL Unk7F114794(TINT a_iValue);
     TBOOL Unk7F114A08();
     TBOOL Unk7F114A10();
+    TBOOL Unk7F114384();
+    TINT Unk7F1143F0(TINT a_iValue);
+    TBOOL Unk7F114438(TINT a_iValue);
+    TBOOL Unk7F114454(TINT a_iValue);
+    TBOOL Unk7F114688();
+    TBOOL Unk7F1146A8();
+    void Unk7F1147A8();
+    TBOOL Unk7F1147CC();
+    void Unk7F1131F8();
+    void Unk7F113948(TFLOAT a_fUnk);
 
-    TUINT8 m_aUnk04[0x78];
+    void Unk7F0FF3DC() __asm__("fn_7F0FF3DC");
+    void Unk7F0C2090(TINT a_iState) __asm__("fn_7F0C2090");
+    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
+    void Unk7F11398C(TFLOAT a_fUnk) __asm__("fn_7F11398C");
+    void Unk7F101590(TFLOAT a_fUnk) __asm__("fn_7F101590");
+
+    TUINT8 m_aUnk00[0x0C];
+    TINT16 m_iUnk0C;
+    TUINT8 m_aUnk0E[0x6A];
     TUnkABobView *m_pUnk78;
-    TUINT8 m_aUnk7C[0x480];
+    TUINT8 m_aUnk7C[0x148];
+    TINT8 m_iUnk1C4;
+    TUINT8 m_aUnk1C5[0x337];
 };
 
 TClass *ABob::GetClass() const { return &ms_oClass; }
@@ -149,3 +172,86 @@ TINT ABob::Unk7F114738() { return 4; }
 TBOOL ABob::Unk7F114794(TINT a_iValue) { return a_iValue >= 0x53 && a_iValue <= 0x56; }
 TBOOL ABob::Unk7F114A08() { return TFALSE; }
 TBOOL ABob::Unk7F114A10() { return TTRUE; }
+
+void ABob::Unk7F1131F8()
+{
+    Unk7F0FF3DC();
+}
+
+void ABob::Unk7F113948(TFLOAT a_fUnk)
+{
+    Unk7F11398C(a_fUnk);
+    Unk7F101590(a_fUnk);
+}
+
+TBOOL ABob::Unk7F114384()
+{
+    switch (m_iUnk0C) {
+    case 0x31:
+    case 0x32:
+    case 0x33:
+    case 0x34:
+    case 0x35:
+    case 0x36:
+    case 0x37:
+    case 0x38:
+    case 0x39:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+
+TINT ABob::Unk7F1143F0(TINT a_iValue)
+{
+    if (m_iUnk1C4 > 3)
+        return 0x2d;
+    switch (a_iValue) {
+    case 0x27:
+        return 0x2a;
+    default:
+        return 0x27;
+    }
+}
+
+TBOOL ABob::Unk7F114438(TINT a_iValue)
+{
+    TBOOL bResult = TFALSE;
+    if (a_iValue == 0x29 || a_iValue == 0x2c)
+        bResult = TTRUE;
+    return bResult;
+}
+
+TBOOL ABob::Unk7F114454(TINT a_iValue)
+{
+    switch (a_iValue) {
+    case 0x2f:
+    case 0x30:
+    case 0x33:
+    case 0x36:
+    case 0x39:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+
+TBOOL ABob::Unk7F114688()
+{
+    return m_pUnk78->m_pUnk14->m_iUnk9C != 0;
+}
+
+TBOOL ABob::Unk7F1146A8()
+{
+    return m_pUnk78->m_pUnk14->m_iUnkA0 != 0;
+}
+
+void ABob::Unk7F1147A8()
+{
+    Unk7F0C2090(0x5a);
+}
+
+TBOOL ABob::Unk7F1147CC()
+{
+    return Unk7F0C471C();
+}

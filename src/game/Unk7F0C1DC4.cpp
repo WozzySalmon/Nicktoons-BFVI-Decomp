@@ -8,10 +8,12 @@
 #include "toshi/TObject.h"
 #include "toshi/T2Map.h"
 #include "toshi/TString8.h"
+#include "toshi/TVector4.h"
+#include "toshi/TMatrix44.h"
 
 struct AEntityIOPacket;
 
-class ABaseEntity {
+class ABaseEntity : public TObject {
     TDECLARE_CLASS();
 
 public:
@@ -37,7 +39,28 @@ public:
     void OnLeaveState(TINT a_iState);
     void OnEnterState(TINT a_iState);
 
-    TUINT8 m_aUnk[0x8c];
+    void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F0C210C");
+    void Unk7F0C211C() __asm__("fn_7F0C211C");
+    TFLOAT Unk7F0C27FC() __asm__("fn_7F0C27FC");
+    TFLOAT Unk7F0C297C() __asm__("fn_7F0C297C");
+    TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
+    void Unk7F0C2870(const TVector4 &a_rFacing) __asm__("fn_7F0C2870");
+
+    struct TUnkFlags {
+        TUINT32 m_uiFlags;
+        void *m_pOwner;
+        TINT m_iUnk8;
+    };
+
+    TUINT8 m_aUnk04[0xc];
+    TMatrix44 m_oMatrix;
+    TVector4 m_oVec50;
+    TINT m_iUnk60;
+    TINT m_iUnk64;
+    TFLOAT m_fUnk68;
+    TFLOAT m_fStateTime;
+    TUnkFlags *m_pFlags;
+    TUINT8 m_aUnk74[0x1c];
 };
 
 TClass *ABaseEntity::GetClass() const { return &ms_oClass; }
@@ -68,6 +91,37 @@ TINT ABaseEntity::Unk7F0C29AC() { return 0; }
 TINT ABaseEntity::Unk7F0C29B4() { return 1; }
 void ABaseEntity::OnLeaveState(TINT a_iState) {}
 void ABaseEntity::OnEnterState(TINT a_iState) {}
+
+void ABaseEntity::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    m_fStateTime += a_fDeltaTime;
+}
+
+void ABaseEntity::Unk7F0C211C()
+{
+    m_pFlags->m_uiFlags |= 0x1;
+}
+
+TFLOAT ABaseEntity::Unk7F0C27FC()
+{
+    return 1.0f;
+}
+
+TFLOAT ABaseEntity::Unk7F0C297C()
+{
+    return 0.3f;
+}
+
+TFLOAT ABaseEntity::Unk7F0C29A0()
+{
+    return 2.5f;
+}
+
+void ABaseEntity::Unk7F0C2870(const TVector4 &a_rFacing)
+{
+    extern const TVector4 lbl_800D0040;
+    m_oMatrix.LookAtDirection(a_rFacing, lbl_800D0040);
+}
 
 struct TUnk7F0C24C8Comparator;
 typedef T2Map<TString8, TINT, TUnk7F0C24C8Comparator> TUnk7F0C1DC4NameMap;

@@ -22,8 +22,10 @@ public:
     virtual ~A2GUIMaterial();
 
     A2GUIMaterial() __asm__("fn_7F074BC4");
+    virtual void Unk7F074CD4(TINT a_iValue);
 
-    TUINT8 m_aUnk[0x4c];
+    TUINT8 m_aUnk[0x48];
+    TINT m_iUnk4C;
 };
 
 TClass *A2GUIMaterial::GetClass() const { return &ms_oClass; }
@@ -36,6 +38,11 @@ TClass A2GUIMaterial::ms_oClass("A2GUIMaterial", &TMaterial::ms_oClass, A2GUIMat
                        sizeof(A2GUIMaterial), 4);
 
 A2GUIMaterial::~A2GUIMaterial() {}
+
+void A2GUIMaterial::Unk7F074CD4(TINT a_iValue)
+{
+    m_iUnk4C = a_iValue;
+}
 
 // GUI element class whose vtable is lbl_80051588; only its two empty virtual
 // methods are implemented here.
@@ -76,12 +83,19 @@ class TUnk7F0741EC {
 public:
     void Unk7F07488C();
     void Unk7F074890();
+    void Unk7F074894(void *a_pUnk);
+    TINT Unk7F07489C();
     void Unk7F0748A4();
     void Unk7F0748A8();
+
+    TUINT8 m_aUnk00[0xc8];
+    void *m_pUnkC8;
 };
 
 void TUnk7F0741EC::Unk7F07488C() {}
 void TUnk7F0741EC::Unk7F074890() {}
+void TUnk7F0741EC::Unk7F074894(void *a_pUnk) { m_pUnkC8 = a_pUnk; }
+TINT TUnk7F0741EC::Unk7F07489C() { return 0; }
 void TUnk7F0741EC::Unk7F0748A4() {}
 void TUnk7F0741EC::Unk7F0748A8() {}
 
@@ -101,6 +115,7 @@ void *TUnk7F067140::Unk7F0676B4() { return m_pUnk50; }
 class TUnk7F067F80 {
 public:
     void Unk7F0682D4(TFLOAT a_fUnk);
+    void Unk7F0682DC(TFLOAT a_fUnkF4, TFLOAT a_fUnkF8);
 
     TUINT8 m_aUnk00[0xec];
     TFLOAT m_fUnkEC;
@@ -121,6 +136,12 @@ public:
 void TUnk7F067F80::Unk7F0682D4(TFLOAT a_fUnk)
 {
     m_fUnkEC = a_fUnk;
+}
+
+void TUnk7F067F80::Unk7F0682DC(TFLOAT a_fUnkF4, TFLOAT a_fUnkF8)
+{
+    m_fUnkF4 = a_fUnkF4;
+    m_fUnkF8 = a_fUnkF8;
 }
 
 void TUnk7F067E14::Unk7F067EF4(void *a_pUnk)
@@ -165,6 +186,12 @@ TINT T2DynamicVector<TINT>::Capacity() const
     return m_iAllocSize;
 }
 
+template <>
+TBOOL T2DynamicVector<TINT>::IsEmpty() const
+{
+    return m_iNumElements == 0;
+}
+
 void TUnk7F06A028::Unk7F06A3E4(void *a_pUnk)
 {
     m_pUnk2C = a_pUnk;
@@ -203,6 +230,7 @@ TUnk7F069934 *TUnk7F06CD00::Unk7F06CE1C()
 class TUnk7F06E174 {
 public:
     void **Unk7F06E16C();
+    void *Unk7F06EA6C();
 
     TUINT8 m_aUnk00[0x4bc];
     void *m_pUnk4BC;
@@ -211,4 +239,64 @@ public:
 void **TUnk7F06E174::Unk7F06E16C()
 {
     return &m_pUnk4BC;
+}
+
+void *TUnk7F06E174::Unk7F06EA6C()
+{
+    return TNULL;
+}
+
+// Derived GUI class whose vtable is lbl_80051C68.
+class TUnk7F06EA74 : public TUnk7F06E174 {
+public:
+    void *Unk7F06F080();
+
+    TUINT8 m_aUnk4C0[0x618];
+};
+
+void *TUnk7F06EA74::Unk7F06F080()
+{
+    return &m_aUnk4C0;
+}
+
+// Derived GUI class whose vtable is lbl_80051D70.
+class TUnk7F06F088 : public TUnk7F06E174 {
+public:
+    void **Unk7F06F370();
+};
+
+void **TUnk7F06F088::Unk7F06F370()
+{
+    return &m_pUnk4BC;
+}
+
+// GUI class whose vtable is lbl_80052350.
+class TUnk7F070B68 {
+public:
+    void Unk7F070EF8(TINT a_iValue);
+
+    TUINT8 m_aUnk00[0x2f4];
+    TINT m_iUnk2F4;
+};
+
+void TUnk7F070B68::Unk7F070EF8(TINT a_iValue)
+{
+    m_iUnk2F4 = a_iValue;
+}
+
+// Base GUI class whose vtable is lbl_80052930.
+class TUnk7F0726C4 {
+public:
+    void Unk7F0728B8(TINT a_iValue);
+
+    TUINT8 m_aUnk00[0x98];
+    TINT m_iUnk98;
+    TUINT8 m_aUnk9C[0x20c - 0x9c];
+    TINT m_iUnk20C;
+};
+
+void TUnk7F0726C4::Unk7F0728B8(TINT a_iValue)
+{
+    m_iUnk98 = a_iValue;
+    m_iUnk20C = a_iValue;
 }

@@ -77,7 +77,7 @@ public:
     virtual void Unk7F0C2838() __asm__("fn_7F0CAD70");
     virtual void Unk7F0C289C() __asm__("fn_7F0CAF30");
     virtual void Unk7F0C2974() __asm__("Unk7F0CB45C__5AProp");
-    virtual void Unk7F0C2284() __asm__("fn_7F0CACCC");
+    virtual void Unk7F0C2284() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0C29C4() __asm__("fn_7F0CAEA8");
     virtual void Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
     virtual void Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");
