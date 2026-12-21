@@ -10,7 +10,8 @@ two kinds of evidence, and prints what it found (--apply writes it):
 - Votes, for every data section. Where a compiled function has the same bytes
   as the original, each of its data references pairs up with the original's
   reference at the same instruction. The original's address minus the compiled
-  object's offset is the address the object's section must start at. A range is
+  object's offset is the address the object's section must start at. A variable
+  or vtable the object defines under its symbols.txt name votes too. A range is
   only used when every vote of the section agrees.
 - Blocks, for .rodata. Every source file that includes <new> starts its
   .rodata with "bad_alloc", and the files' blocks are in the same order as
@@ -107,6 +108,9 @@ def votes(unit, start, fn_index, addr_of):
                 (oname, _, _, _, _), oadd = other
                 if oname in addr_of:
                     found.setdefault(sec, Counter())[addr_of[oname] + oadd - value - add] += 1
+    for name, sec, value, _, kind in mine.syms:
+        if sec in DATA and kind in (0, 1) and name in addr_of:
+            found.setdefault(sec, Counter())[addr_of[name] - value] += 1
     return found, mine
 
 
