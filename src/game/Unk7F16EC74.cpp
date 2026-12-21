@@ -5,12 +5,51 @@
 // right size, not the real one. The rest of the unit is still the
 // original's code.
 #include <new>
-#include "toshi/TObject.h"
-
-class TTask {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1c];
-};
+#include "toshi/TTask.h"
 
 TDEFINE_CLASS_NORUNTIME(TTask, TObject, 0x10000, 1);
+
+TBOOL TTask::IsActive() const
+{
+    return (m_State >> 1) & 1;
+}
+
+TBOOL TTask::IsDying() const
+{
+    return (m_State >> 2) & 1;
+}
+
+TBOOL TTask::OnCreate()
+{
+    return TTRUE;
+}
+
+TBOOL TTask::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    return TTRUE;
+}
+
+void TTask::OnPreDestroy()
+{
+}
+
+void TTask::OnDestroy()
+{
+}
+
+TBOOL TTask::OnChildDying(TTask *a_pChild)
+{
+    return TTRUE;
+}
+
+void TTask::OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask)
+{
+}
+
+void TTask::OnActivate()
+{
+}
+
+void TTask::OnDeactivate()
+{
+}

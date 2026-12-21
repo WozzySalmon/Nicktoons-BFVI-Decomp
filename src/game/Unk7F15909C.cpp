@@ -7,16 +7,26 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AProjectileGroundEruption {
+class AProjectileGroundEruption : public TObject {
 public:
     static TClass ms_oClass;
+    AProjectileGroundEruption(const char *a_pcName, int a_iType) __asm__("fn_7F1582AC");
+    virtual ~AProjectileGroundEruption();
+    virtual void fn_7F1583F4() __asm__("fn_7F1583F4");
+    virtual void fn_7F158508() __asm__("fn_7F158508");
+    virtual void fn_7F158444() __asm__("fn_7F158444");
+    virtual void fn_7F15DC34() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void fn_7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void fn_7F1588B8() __asm__("fn_7F1588B8");
+    virtual void fn_7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void fn_7F15D5C0() __asm__("fn_7F15D5C0");
 };
 
-class AProjectileOozeGroundEruption {
+class AProjectileOozeGroundEruption : public AProjectileGroundEruption {
     TDECLARE_CLASS();
 
 public:
-    AProjectileOozeGroundEruption() __asm__("fn_7F15910C");
+    AProjectileOozeGroundEruption();
 
     TUINT8 m_aUnk[0x70c];
 };
@@ -29,3 +39,8 @@ void AProjectileOozeGroundEruption::DeinitialiseClass() {}
 TClass AProjectileOozeGroundEruption::ms_oClass("AProjectileOozeGroundEruption", &AProjectileGroundEruption::ms_oClass, AProjectileOozeGroundEruption::CreateTObject, AProjectileOozeGroundEruption::CreateTObjectInPlace,
                        AProjectileOozeGroundEruption::InitialiseClass, AProjectileOozeGroundEruption::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileOozeGroundEruption), 16);
+
+AProjectileOozeGroundEruption::AProjectileOozeGroundEruption()
+    : AProjectileGroundEruption("FXC_TurfGruntMelee", 19)
+{
+}

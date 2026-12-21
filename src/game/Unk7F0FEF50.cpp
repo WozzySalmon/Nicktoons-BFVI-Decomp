@@ -15,7 +15,32 @@ public:
 class APlayerEntity {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x4dc];
+public:
+    TUINT8 m_aUnk00[0x208];
+    TINT m_iUnk208;
+    TUINT8 m_aUnk20C[0x2d0];
+
+    TINT Unk7F10C128();
+    TINT Unk7F10C130();
+    TINT Unk7F10C138();
+    TINT Unk7F10C140();
+    TINT Unk7F10C148();
+    TINT Unk7F10C150();
+    TINT Unk7F10C158();
+    TINT Unk7F10BA9C();
+    void Unk7F104BF4();
+    void Unk7F10C1A0();
 };
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ACharEntity, 0x0, 1);
+
+TINT APlayerEntity::Unk7F10C128() { return -1; }
+TINT APlayerEntity::Unk7F10C130() { return m_iUnk208; }
+TINT APlayerEntity::Unk7F10C138() { return 0; }
+TINT APlayerEntity::Unk7F10C140() { return 0; }
+TINT APlayerEntity::Unk7F10C148() { return -1; }
+TINT APlayerEntity::Unk7F10C150() { return 0; }
+TINT APlayerEntity::Unk7F10C158() { return -1; }
+TINT APlayerEntity::Unk7F10BA9C() { return 0x34; }
+void APlayerEntity::Unk7F104BF4() {}
+void APlayerEntity::Unk7F10C1A0() {}

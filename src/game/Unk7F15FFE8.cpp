@@ -7,13 +7,23 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AAIBaseSchedules {
+class AAIBaseSchedules : public TObject {
     TDECLARE_CLASS();
-
 };
 
 TClass *AAIBaseSchedules::GetClass() const { return &ms_oClass; }
+TObject *AAIBaseSchedules::CreateTObject() { return (TObject *)new AAIBaseSchedules(); }
+TObject *AAIBaseSchedules::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIBaseSchedules(); }
 void AAIBaseSchedules::DeinitialiseClass() {}
 TClass AAIBaseSchedules::ms_oClass("AAIBaseSchedules", &TObject::ms_oClass, AAIBaseSchedules::CreateTObject, AAIBaseSchedules::CreateTObjectInPlace,
                        AAIBaseSchedules::InitialiseClass, AAIBaseSchedules::DeinitialiseClass, 0x10000,
                        sizeof(AAIBaseSchedules), 4);
+
+struct TScheduleStorage {
+    TINT m_iStart;
+    TUINT8 m_aData[0xA0];
+
+    TScheduleStorage() : m_iStart(-1) {}
+};
+
+TScheduleStorage s_aSchedules __asm__("lbl_800CF9EC");

@@ -13,6 +13,25 @@ public:
     static TClass ms_oClass;
 };
 
+struct TGruntMissileData {
+    TUINT8 m_aUnk00[0x4];
+    TUINT32 m_u04;
+    TUINT32 m_u08;
+    TUINT8 m_aUnk0C[0x4];
+    TFLOAT m_f10;
+    TFLOAT m_f14;
+    TFLOAT m_f18;
+    TFLOAT m_f1c;
+    TUINT32 m_u20;
+    TUINT8 m_aUnk24[0x24];
+    TFLOAT m_f48;
+};
+
+struct TGruntMissileInner {
+    TUINT8 m_aUnk00[0x14];
+    TGruntMissileData *m_pData;
+};
+
 class AVolcanicGruntMissile : public ASandGruntMissile {
     TDECLARE_CLASS();
 
@@ -21,7 +40,20 @@ public:
 
     AVolcanicGruntMissile() __asm__("fn_7F0E0F38");
 
-    TUINT8 m_aUnk[0x22c];
+    TUINT32 Unk7F0E1158();
+    TUINT32 Unk7F0E1168();
+    TFLOAT Unk7F0E1178();
+    TFLOAT Unk7F0E1188();
+    TFLOAT Unk7F0E1198();
+    TUINT32 Unk7F0E11A8();
+    TFLOAT Unk7F0E11B8();
+    TFLOAT Unk7F0E11C8();
+    TINT Unk7F0E11D8();
+    TINT Unk7F0E128C();
+
+    TUINT8 m_aUnk00[0x74];
+    TGruntMissileInner *m_pInner;
+    TUINT8 m_aUnk7C[0x1b4];
 };
 
 TClass *AVolcanicGruntMissile::GetClass() const { return &ms_oClass; }
@@ -34,3 +66,14 @@ TClass AVolcanicGruntMissile::ms_oClass("AVolcanicGruntMissile", &ASandGruntMiss
                        sizeof(AVolcanicGruntMissile), 16);
 
 AVolcanicGruntMissile::~AVolcanicGruntMissile() {}
+
+TUINT32 AVolcanicGruntMissile::Unk7F0E1158() { return m_pInner->m_pData->m_u04; }
+TUINT32 AVolcanicGruntMissile::Unk7F0E1168() { return m_pInner->m_pData->m_u08; }
+TFLOAT AVolcanicGruntMissile::Unk7F0E1178() { return m_pInner->m_pData->m_f14; }
+TFLOAT AVolcanicGruntMissile::Unk7F0E1188() { return m_pInner->m_pData->m_f18; }
+TFLOAT AVolcanicGruntMissile::Unk7F0E1198() { return m_pInner->m_pData->m_f10; }
+TUINT32 AVolcanicGruntMissile::Unk7F0E11A8() { return m_pInner->m_pData->m_u20; }
+TFLOAT AVolcanicGruntMissile::Unk7F0E11B8() { return m_pInner->m_pData->m_f48; }
+TFLOAT AVolcanicGruntMissile::Unk7F0E11C8() { return m_pInner->m_pData->m_f1c; }
+TINT AVolcanicGruntMissile::Unk7F0E11D8() { return 0xC; }
+TINT AVolcanicGruntMissile::Unk7F0E128C() { return 8; }

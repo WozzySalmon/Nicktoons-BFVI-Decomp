@@ -34,3 +34,59 @@ TClass A2GUIMaterial::ms_oClass("A2GUIMaterial", &TMaterial::ms_oClass, A2GUIMat
                        sizeof(A2GUIMaterial), 4);
 
 A2GUIMaterial::~A2GUIMaterial() {}
+
+// GUI element class whose vtable is lbl_80051588; only its two empty virtual
+// methods are implemented here.
+class TUnk7F06A028 {
+public:
+    void Unk7F06A3EC();
+    void Unk7F06A3F0();
+};
+
+void TUnk7F06A028::Unk7F06A3EC() {}
+void TUnk7F06A028::Unk7F06A3F0() {}
+
+// GUI element class whose vtable is lbl_800515E8.
+class TUnk7F06A4D8 {
+public:
+    void Unk7F06B3EC();
+    void Unk7F06B3F0();
+};
+
+void TUnk7F06A4D8::Unk7F06B3EC() {}
+void TUnk7F06A4D8::Unk7F06B3F0() {}
+
+// GUI element class whose vtable is lbl_80052120.
+class TUnk7F0701C0 {
+public:
+    void Unk7F070358();
+};
+
+void TUnk7F0701C0::Unk7F070358() {}
+
+// Shared GUI element base class (vtable slots inherited by the unit's GUI
+// element classes).
+class TUnk7F0741EC {
+public:
+    void Unk7F07488C();
+    void Unk7F074890();
+    void Unk7F0748A4();
+    void Unk7F0748A8();
+};
+
+void TUnk7F0741EC::Unk7F07488C() {}
+void TUnk7F0741EC::Unk7F074890() {}
+void TUnk7F0741EC::Unk7F0748A4() {}
+void TUnk7F0741EC::Unk7F0748A8() {}
+
+// GUI manager singleton (constructed at fn_7F067140): the object at +0x50 is
+// created by fn_7F067548 and exposed by this getter.
+class TUnk7F067140 {
+public:
+    void *Unk7F0676B4();
+
+    TUINT8 m_aUnk00[0x50];
+    void *m_pUnk50;
+};
+
+void *TUnk7F067140::Unk7F0676B4() { return m_pUnk50; }

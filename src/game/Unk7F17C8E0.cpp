@@ -6,11 +6,30 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
+#include "toshi/TVector3.h"
+#include "toshi/TVector2.h"
+
+class TScene;
 
 class TSceneObject : public TObject {
 public:
     virtual ~TSceneObject();
+    TSceneObject() __asm__("fn_7F17FF3C");
     static TClass ms_oClass;
+
+    virtual TBOOL Create() __asm__("fn_7F17F8C4");
+    virtual TBOOL Validate() __asm__("fn_7F17F8F0");
+    virtual void Invalidate() __asm__("fn_7F17FB14");
+    virtual void DestroyResource() __asm__("fn_7F17F9BC");
+    virtual void OnDestroy() __asm__("fn_7F17F8DC");
+    virtual TBOOL Update(TScene &a_rScene) __asm__("fn_7F17FFBC");
+    virtual TBOOL Render(TScene &a_rScene) __asm__("fn_7F180034");
+    virtual TBOOL Unk7F1800C4(void *a_pUnk) __asm__("fn_7F1800C4");
+    virtual void Unk7F18014C(TMatrix44 *a_pMatrix) __asm__("fn_7F18014C");
+
+    TUINT8 m_aUnk[0x2c];
 };
 
 class TLightingNode : public TSceneObject {
@@ -19,9 +38,17 @@ class TLightingNode : public TSceneObject {
 public:
     virtual ~TLightingNode();
 
-    TLightingNode() __asm__("fn_7F17C950");
+    TLightingNode();
 
-    TUINT8 m_aUnk[0xec];
+    virtual TBOOL Render(TScene &a_rScene) __asm__("fn_7F17CA24");
+
+    TMatrix44 m_oLightDirection; // 0x30
+    TMatrix44 m_oLightColour;    // 0x70
+    TVector4 m_vAmbientColour;   // 0xb0
+    TVector4 m_vUnkC0;           // 0xc0
+    TVector3 m_vUnkD0;           // 0xd0
+    TVector2 m_vUnkDC;           // 0xdc
+    TUINT8 m_aUnkE4[0xC];        // 0xe4..0xf0
 };
 
 TClass *TLightingNode::GetClass() const { return &ms_oClass; }
@@ -32,5 +59,13 @@ void TLightingNode::DeinitialiseClass() {}
 TClass TLightingNode::ms_oClass("TLightingNode", &TSceneObject::ms_oClass, TLightingNode::CreateTObject, TLightingNode::CreateTObjectInPlace,
                        TLightingNode::InitialiseClass, TLightingNode::DeinitialiseClass, 0x10000,
                        sizeof(TLightingNode), 16);
+
+TLightingNode::TLightingNode()
+{
+    m_vAmbientColour.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    m_vUnkC0.Set(0.5f, 0.5f, 0.5f, 1.0f);
+    m_vUnkD0.Set(1.0f, 1.0f, 1.0f);
+    m_vUnkDC.Set(0.6f, 0.4f);
+}
 
 TLightingNode::~TLightingNode() {}

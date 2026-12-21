@@ -7,18 +7,62 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TInputInterface {
+class TInputDevice;
+
+void PADReset(TUINT a_uiMask) __asm__("fn_800269D4");
+
+class TInputInterface : public TObject {
 public:
+    TInputInterface() __asm__("fn_7F18A078");
+    virtual ~TInputInterface() = 0;
+
+    virtual TBOOL Initialise() = 0;
+    virtual TBOOL Deinitialise() = 0;
+    virtual TBOOL AcquireAll() __asm__("fn_7F18A324");
+    virtual TBOOL UnacquireAll() __asm__("fn_7F18A3CC");
+    virtual TBOOL FlushAll() __asm__("fn_7F18A474");
+    virtual void SetExclusiveMode(TBOOL a_bIsExclusive) __asm__("fn_7F18A638");
+    virtual TBOOL GetExclusiveMode() const __asm__("fn_7F18A640");
+    virtual TINT ProcessEvents(TFLOAT a_fDeltaTime) __asm__("fn_7F18A51C");
+    virtual void StopAllRepeats() __asm__("fn_7F18A5C4");
+
+    void AddDevice(TInputDevice *a_pDevice) __asm__("fn_7F18A648");
+    TBOOL ReleaseAllDevices() __asm__("fn_7F18A1F8");
+
     static TClass ms_oClass;
+    TUINT8 m_aUnk[0x30];
 };
 
-class TInputGCInterface {
+class TInputGCInterface : public TInputInterface {
     TDECLARE_CLASS();
 
 public:
-    TInputGCInterface() __asm__("fn_7F18B484");
+    TInputGCInterface();
+    virtual ~TInputGCInterface();
+    virtual TBOOL Initialise();
+    virtual TBOOL Deinitialise();
+};
 
-    TUINT8 m_aUnk[0x30];
+class TInputDevice : public TObject {
+public:
+    virtual TBOOL Acquire() = 0;
+    TUINT8 m_aUnk[0x3C];
+};
+
+class TInputDeviceController : public TInputDevice {
+public:
+    TUINT8 m_aUnk[0x18];
+};
+
+class TInputGCDeviceController : public TInputDeviceController {
+    TDECLARE_CLASS();
+
+public:
+    TInputGCDeviceController() __asm__("fn_7F18A8B4");
+    virtual TBOOL Acquire();
+    TBOOL Initialise(TINT a_iPort) __asm__("fn_7F18A944");
+
+    TUINT8 m_aUnk[0x40];
 };
 
 TClass *TInputGCInterface::GetClass() const { return &ms_oClass; }
@@ -29,3 +73,29 @@ void TInputGCInterface::DeinitialiseClass() {}
 TClass TInputGCInterface::ms_oClass("TInputGCInterface", &TInputInterface::ms_oClass, TInputGCInterface::CreateTObject, TInputGCInterface::CreateTObjectInPlace,
                        TInputGCInterface::InitialiseClass, TInputGCInterface::DeinitialiseClass, 0x10000,
                        sizeof(TInputGCInterface), 4);
+
+TInputGCInterface::TInputGCInterface() {}
+
+TInputGCInterface::~TInputGCInterface()
+{
+    Deinitialise();
+}
+
+TBOOL TInputGCInterface::Initialise()
+{
+    for (TINT i = 0; i < 4; i++)
+    {
+        TInputGCDeviceController *pController = new TInputGCDeviceController();
+        AddDevice(pController);
+        if (pController->Initialise(i))
+            pController->Acquire();
+    }
+    return TTRUE;
+}
+
+TBOOL TInputGCInterface::Deinitialise()
+{
+    PADReset(0xf0000000);
+    return ReleaseAllDevices();
+}
+

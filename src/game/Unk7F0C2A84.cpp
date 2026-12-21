@@ -15,7 +15,24 @@ public:
 class ACharEntity {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x16c];
+public:
+    virtual TINT Unk7F0C49F0() { return m_iUnk160; }
+    virtual TINT Unk7F0C49F8() { return m_iUnk15C; }
+    virtual void Unk7F0C4A74() {}
+    virtual void Unk7F0C4A94() {}
+    virtual void Unk7F0C4A98() {}
+    virtual void Unk7F0C4AA4() {}
+    virtual void Unk7F0C4AB0() {}
+    virtual void Unk7F0C4ABC() {}
+    virtual void Unk7F0C4AC8() {}
+    virtual void Unk7F0C4AD4() {}
+
+    TUINT8 m_aUnk[0x158];
+    TINT m_iUnk158;
+    TINT m_iUnk15C;
+    TINT m_iUnk160;
+    TINT m_iUnk164;
+    TUINT8 m_aUnk168[4];
 };
 
 TDEFINE_CLASS_NORUNTIME(ACharEntity, AVisibleEntity, 0x10000, 1);

@@ -7,9 +7,47 @@
 #include <new>
 #include "toshi/TObject.h"
 
+class TUnkProperties;
+
 class AInvisibleEntity : public TObject {
 public:
+    AInvisibleEntity() __asm__("fn_7F0C95A4");
     virtual ~AInvisibleEntity();
+
+    virtual void Unk7F0C210C() __asm__("fn_7F0C210C");
+    virtual void Unk7F0C27F0() __asm__("OnLODChanging__11ABaseEntityi");
+    virtual void Unk7F0C211C() __asm__("fn_7F0C211C");
+    virtual void Unk7F0C27F4() __asm__("PostCreate__11ABaseEntity");
+    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
+    virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
+    virtual void Unk7F1319B4(TUnkProperties *a_pProperties) __asm__("fn_7F0C23A4");
+    virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
+    virtual void Unk7F0C2808() __asm__("fn_7F0C2808");
+    virtual void Unk7F0C9724() __asm__("fn_7F0C9724");
+    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
+    virtual void Unk7F0C97F4() __asm__("fn_7F0C97F4");
+    virtual void Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
+    virtual void Unk7F0C2920() __asm__("fn_7F0C2920");
+    virtual void Unk7F0C2928() __asm__("fn_7F0C2928");
+    virtual void Unk7F0C2930() __asm__("fn_7F0C2930");
+    virtual void Unk7F0C2938() __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
+    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
+    virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
+    virtual void Unk7F0C9A40() __asm__("fn_7F0C9A40");
+    virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
+    virtual void Unk7F0C2988() __asm__("fn_7F0C2988");
+    virtual void Unk7F0C9684() __asm__("fn_7F0C9684");
+    virtual void Unk7F0C29C4() __asm__("fn_7F0C29C4");
+    virtual void Unk7F0C2990() __asm__("fn_7F0C2990");
+    virtual void Unk7F0C2998() __asm__("fn_7F0C2998");
+    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
+    virtual void Unk7F0C29AC() __asm__("fn_7F0C29AC");
+    virtual void Unk7F0C29B4() __asm__("fn_7F0C29B4");
+    virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+
     static TClass ms_oClass;
 };
 
@@ -21,8 +59,15 @@ public:
 
     APropTeleportBlocker() __asm__("fn_7F131938");
 
-    TUINT8 m_aUnk[0xac];
+    virtual void Unk7F1319B4(TUnkProperties *a_pProperties);
+
+    TUINT8 m_aUnk[0x9c];
+    TINT m_iPreventTeleportIn;
+    TINT m_iPreventTeleportOut;
+    TUINT8 m_aUnk2[8];
 };
+
+TBOOL fn_7F0C8EF8(TUnkProperties *a_pProperties, TINT *a_pValue, const char *a_pName) __asm__("fn_7F0C8EF8");
 
 TClass *APropTeleportBlocker::GetClass() const { return &ms_oClass; }
 TObject *APropTeleportBlocker::CreateTObject() { return (TObject *)new APropTeleportBlocker(); }
@@ -33,4 +78,17 @@ TClass APropTeleportBlocker::ms_oClass("APropTeleportBlocker", &AInvisibleEntity
                        APropTeleportBlocker::InitialiseClass, APropTeleportBlocker::DeinitialiseClass, 0x0,
                        sizeof(APropTeleportBlocker), 16);
 
+APropTeleportBlocker::APropTeleportBlocker()
+    : m_iPreventTeleportIn(1)
+    , m_iPreventTeleportOut(0)
+{
+}
+
 APropTeleportBlocker::~APropTeleportBlocker() {}
+
+void APropTeleportBlocker::Unk7F1319B4(TUnkProperties *a_pProperties)
+{
+    AInvisibleEntity::Unk7F1319B4(a_pProperties);
+    fn_7F0C8EF8(a_pProperties, &m_iPreventTeleportIn, "PreventTeleportIn");
+    fn_7F0C8EF8(a_pProperties, &m_iPreventTeleportOut, "PreventTeleportOut");
+}

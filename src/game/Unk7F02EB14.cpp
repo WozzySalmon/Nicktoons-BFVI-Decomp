@@ -6,6 +6,8 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/T2DList.h"
+#include "toshi/TMatrix44.h"
 
 class TMesh {
 public:
@@ -19,3 +21,110 @@ class AMesh {
 };
 
 TDEFINE_CLASS_NORUNTIME(AMesh, TMesh, 0x10000, 1);
+
+class TUnk7F030D20Data {
+public:
+    void *m_apUnk00[8];
+    TINT m_iUnk20;
+};
+
+class TUnk7F02EB14 {
+public:
+    TUINT8 m_aUnk00[0xC];
+    TUnk7F030D20Data *m_pUnk0C;
+
+    void *Unk7F030D20();
+};
+
+void *TUnk7F02EB14::Unk7F030D20()
+{
+    TUnk7F030D20Data &rData = *m_pUnk0C;
+    return rData.m_apUnk00[rData.m_iUnk20];
+}
+
+class TMatrixStack {
+public:
+    void Unk7F055528();
+    TMatrix44 &Top();
+
+    TINT m_iTop;
+    TUINT8 m_aUnk04[0xC];
+    TMatrix44 m_aMatrices[20];
+};
+
+void TMatrixStack::Unk7F055528()
+{
+    m_iTop = 0;
+}
+
+TMatrix44 &TMatrixStack::Top()
+{
+    return m_aMatrices[m_iTop];
+}
+
+class TTextureNode : public T2GenericDList::Node {
+public:
+    TUINT8 m_aUnk08[0xC];
+};
+
+template <>
+T2DList<TTextureNode>::Iterator T2DList<TTextureNode>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+template <>
+T2DList<TTextureNode>::Iterator T2DList<TTextureNode>::End() const
+{
+    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+}
+
+template <>
+TBOOL T2DList<TTextureNode>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+class TTextureStack {
+public:
+    TUINT8 m_aUnk00[0xC];
+    TINT m_iCount;
+
+    TINT Unk7F05AA38();
+};
+
+TINT TTextureStack::Unk7F05AA38()
+{
+    return m_iCount;
+}
+
+class TMaterialTableEntry {
+public:
+    TUINT8 m_aUnk00[0x28];
+};
+
+class TMaterialLibrary {
+public:
+    TUINT8 m_aUnk00[0xC];
+    TMaterialTableEntry *m_pEntries;
+
+    TMaterialTableEntry &GetEntry(TINT a_iIndex);
+};
+
+TMaterialTableEntry &TMaterialLibrary::GetEntry(TINT a_iIndex)
+{
+    return m_pEntries[a_iIndex];
+}
+
+class TUnk7F033410 {
+public:
+    TUINT8 m_aUnk00[0x160];
+    TINT m_iUnk160;
+
+    void Unk7F03359C(TINT a_iValue);
+};
+
+void TUnk7F033410::Unk7F03359C(TINT a_iValue)
+{
+    m_iUnk160 = a_iValue;
+}

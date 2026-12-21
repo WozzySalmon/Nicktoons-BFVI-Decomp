@@ -7,18 +7,144 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AProp {
+class TPropFlags {
 public:
-    static TClass ms_oClass;
+    TUINT32 m_uiFlags; // 0x0
 };
 
-class APropTramp {
+class APropPrimary : public TObject {
+public:
+    virtual void Unk7F128938(TFLOAT a_fUnk) __asm__("Unk7F0CB0C4__5APropf");
+    virtual void Unk7F0CC204() __asm__("fn_7F0CC204");
+    virtual void Unk7F0CAA60() __asm__("Unk7F0CAA60__5AProp");
+    virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
+    virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
+    virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
+    virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
+    virtual void Unk7F0CC2B0() __asm__("fn_7F0CC2B0");
+    virtual void Unk7F0CAD70() __asm__("fn_7F0CAD70");
+    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
+    virtual void Unk7F0CAF30() __asm__("fn_7F0CAF30");
+    virtual void Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
+    virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
+    virtual void Unk7F0C2928() __asm__("fn_7F0C2928");
+    virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
+    virtual void Unk7F128854(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
+    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
+    virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
+    virtual void Unk7F0CB45C() __asm__("Unk7F0CB45C__5AProp");
+    virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
+    virtual void Unk7F0C2988() __asm__("fn_7F0C2988");
+    virtual void Unk7F0CACCC() __asm__("fn_7F0CACCC");
+    virtual void Unk7F0CAEA8() __asm__("fn_7F0CAEA8");
+    virtual void Unk7F0C2990() __asm__("fn_7F0C2990");
+    virtual void Unk7F0C2998() __asm__("fn_7F0C2998");
+    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
+    virtual void Unk7F0C29AC() __asm__("fn_7F0C29AC");
+    virtual void Unk7F0CB46C() __asm__("Unk7F0CB46C__5AProp");
+    virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
+    virtual void Unk7F0CB464() __asm__("Unk7F0CB464__5AProp");
+    virtual void Unk7F0CAB14() __asm__("fn_7F0CAB14");
+
+    TUINT8 m_aUnk0[0x6c]; // 0x4..0x6f
+    TPropFlags *m_pFlags;  // 0x70
+    TUINT8 m_aUnk1[0xac];  // 0x74..0x11f
+};
+
+class APropSecondary {
+public:
+    virtual ~APropSecondary();
+    virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
+    virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Unk7F0CBAC4() __asm__("fn_7F0CBAC4");
+    virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
+    virtual void Unk7F0CBD18() __asm__("fn_7F0CBD18");
+
+    void *m_pSelf; // 0x0
+};
+
+class AProp : public APropPrimary, public APropSecondary {
+public:
+    static TClass ms_oClass;
+
+    AProp() __asm__("__5AProp");
+    virtual ~AProp();
+    virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
+
+    TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
+    void Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
+    TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
+
+    TUINT8 m_aUnk[0x18]; // 0x128..0x13f
+};
+
+class TUnk7F069E78 {
+public:
+    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C8EF8");
+};
+
+class TWatcherBaseData {
+public:
+    void *m_pOwner; // 0x0
+    TINT m_iCount;  // 0x4
+};
+
+class TWatcherPoly : public TWatcherBaseData {
+public:
+    virtual ~TWatcherPoly();
+    virtual void Unk7F167250(TFLOAT a_fUnk);
+    virtual void Unk7F0C4B90();
+    virtual TINT Unk7F0C4B94();
+    virtual void Unk7F0C4B9C();
+    virtual void Unk7F1670D8();
+};
+
+class TUnk7F166FE4 : public TWatcherPoly {
+public:
+    TUnk7F166FE4(void *a_pParent) __asm__("fn_7F166FE4");
+    void Unk7F167114(void *a_pArg) __asm__("fn_7F167114");
+
+    TUINT8 m_aUnk[0x1c]; // 0xc..0x27
+};
+
+class TCollisionMaterial {
+public:
+    TUINT8 m_aUnk[0x20];
+    const TCHAR *m_szName; // 0x20
+};
+
+class TCollisionEvent {
+public:
+    TINT m_iType; // 0x0
+    TCollisionMaterial *m_pMaterial; // 0x4
+};
+
+TINT CompareName(const TCHAR *a_sz1, const TCHAR *a_sz2, TINT a_iFlag) __asm__("fn_7F16FB0C");
+
+class APropTramp : public AProp {
     TDECLARE_CLASS();
 
 public:
-    APropTramp() __asm__("fn_7F128654");
+    APropTramp();
+    virtual ~APropTramp();
+    virtual void Unk7F128938(TFLOAT a_fUnk);
+    virtual void Unk7F12875C(void *a_pProps);
+    virtual void Unk7F128854(void *a_pArg, void *a_pEvent);
+    virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
 
-    TUINT8 m_aUnk[0x15c];
+    void Unk7F1288D8();
+
+    TINT m_iState;                   // 0x140
+    TINT m_iAnimIdleOff;             // 0x144
+    TINT m_iAnimIdleOn;              // 0x148
+    TINT m_iAnimActivate;            // 0x14c
+    TUnk7F166FE4 *m_pUnk150;         // 0x150
+    TUINT8 m_aUnk[0xc];              // 0x154..0x15f
 };
 
 TClass *APropTramp::GetClass() const { return &ms_oClass; }
@@ -29,3 +155,61 @@ void APropTramp::DeinitialiseClass() {}
 TClass APropTramp::ms_oClass("APropTramp", &AProp::ms_oClass, APropTramp::CreateTObject, APropTramp::CreateTObjectInPlace,
                        APropTramp::InitialiseClass, APropTramp::DeinitialiseClass, 0x10000,
                        sizeof(APropTramp), 16);
+
+APropTramp::APropTramp()
+    : AProp(), m_iState(0), m_iAnimIdleOff(-1), m_iAnimIdleOn(-1), m_iAnimActivate(-1)
+{
+    m_pFlags->m_uiFlags |= 0x100000;
+    m_pUnk150 = new TUnk7F166FE4(this);
+}
+
+APropTramp::~APropTramp()
+{
+    delete m_pUnk150;
+}
+
+void APropTramp::Unk7F12875C(void *a_pProps)
+{
+    AProp::Unk7F12875C(a_pProps);
+
+    TBOOL bTrampolineOn = TFALSE;
+    ((TUnk7F069E78 *)a_pProps)->Unk7F0C8EF8(&bTrampolineOn, "TrampolineOn");
+    m_iState = (bTrampolineOn == TTRUE) ? 2 : 0;
+
+    m_pUnk150->Unk7F1670D8();
+    m_iAnimIdleOff = Unk7F0CB0E4("anim_idleoff");
+    m_iAnimIdleOn = Unk7F0CB0E4("anim_idleon");
+    m_iAnimActivate = Unk7F0CB0E4("anim_activate");
+    Unk7F0CB134(m_iState == 0 ? m_iAnimIdleOff : m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
+}
+
+void APropTramp::Unk7F128854(void *a_pArg, void *a_pEvent)
+{
+    TCollisionEvent *pEvent = (TCollisionEvent *)a_pEvent;
+    if (pEvent->m_iType == 3) {
+        if (CompareName(pEvent->m_pMaterial->m_szName, "mat", -1) == 0 && m_iState == 2)
+            m_pUnk150->Unk7F167114(a_pArg);
+    } else if (pEvent->m_iType == 1) {
+        Unk7F1288D8();
+    }
+}
+
+void APropTramp::Unk7F1288D8()
+{
+    if (m_iState == 0) {
+        Unk7F0CB134(m_iAnimActivate, 0.0f, 0.15f, 1.0f, 1.0f);
+        m_iState = 1;
+    }
+}
+
+void APropTramp::Unk7F128938(TFLOAT a_fUnk)
+{
+    AProp::Unk7F128938(a_fUnk);
+    m_pUnk150->Unk7F167250(a_fUnk);
+    if (m_iState == 1) {
+        if (Unk7F0CB23C(m_iAnimActivate)) {
+            Unk7F0CB134(m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
+            m_iState = 2;
+        }
+    }
+}

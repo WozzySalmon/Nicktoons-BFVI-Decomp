@@ -10,7 +10,75 @@
 class TRenderInterface {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x68c];
+public:
+    void DumpStats();
+    TBOOL IsCreated();
+    TBOOL IsDisplayCreated();
+    void ConnectDefaultViewportHandlers(void *a_pViewport);
+    void RenderIndexPrimitive(TINT a_ePrimitiveType, TINT a_iNumVertices, TINT a_iNumPrimitives,
+                              TINT a_pIndices, TINT a_pVertices, TINT a_iVertexStride);
+    void OnInitializationFailureDevice();
+    void OnInitializationFailureDisplay();
+    TBOOL CreateSystemResources();
+
+    TUINT8 m_aUnk[0x10];     // 0x0
+    TBOOL m_bCreated;        // 0x10
+    TBOOL m_bDisplayCreated; // 0x14
+    TUINT8 m_aUnk18[0x674];  // 0x18
+};
+
+class TModel {
+public:
+    TBOOL Unk7F17D0B4();
+    TBOOL Unk7F17D0BC();
+
+    TUINT8 m_aUnk[0xE0];
 };
 
 TDEFINE_CLASS_NORUNTIME(TRenderInterface, TObject, 0x10000, 1);
+
+TBOOL TRenderInterface::IsCreated()
+{
+    return m_bCreated;
+}
+
+TBOOL TRenderInterface::IsDisplayCreated()
+{
+    return m_bDisplayCreated;
+}
+
+void TRenderInterface::DumpStats()
+{
+}
+
+void TRenderInterface::RenderIndexPrimitive(TINT a_ePrimitiveType, TINT a_iNumVertices, TINT a_iNumPrimitives,
+                                            TINT a_pIndices, TINT a_pVertices, TINT a_iVertexStride)
+{
+}
+
+void TRenderInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
+{
+}
+
+void TRenderInterface::OnInitializationFailureDevice()
+{
+}
+
+void TRenderInterface::OnInitializationFailureDisplay()
+{
+}
+
+TBOOL TRenderInterface::CreateSystemResources()
+{
+    return TTRUE;
+}
+
+TBOOL TModel::Unk7F17D0B4()
+{
+    return TFALSE;
+}
+
+TBOOL TModel::Unk7F17D0BC()
+{
+    return TFALSE;
+}

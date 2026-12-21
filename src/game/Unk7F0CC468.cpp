@@ -15,7 +15,64 @@ public:
 class AEnemy {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x1ec];
+public:
+    virtual void Unk7F0CC7CC();
+    virtual TBOOL Unk7F0CF07C();
+    virtual void Unk7F0CF094();
+    virtual void Unk7F0CF0D4();
+    virtual void Unk7F0CF0E0();
+    virtual void Unk7F0CF0EC();
+    virtual void Unk7F0CF0F8();
+    virtual void Unk7F0CF134();
+    virtual void Unk7F0CF140();
+
+    void Unk7F0CEFDC(void *a_pUnk);
+
+    TUINT8 m_aUnk[0x1ac];
+    void *m_pUnk1AC;
+    TUINT8 m_aUnk1B0[0x3c];
 };
 
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
+
+void AEnemy::Unk7F0CEFDC(void *a_pUnk)
+{
+    m_pUnk1AC = a_pUnk;
+}
+
+inline void AEnemy::Unk7F0CC7CC()
+{
+}
+
+inline TBOOL AEnemy::Unk7F0CF07C()
+{
+    return TFALSE;
+}
+
+inline void AEnemy::Unk7F0CF094()
+{
+}
+
+inline void AEnemy::Unk7F0CF0D4()
+{
+}
+
+inline void AEnemy::Unk7F0CF0E0()
+{
+}
+
+inline void AEnemy::Unk7F0CF0EC()
+{
+}
+
+inline void AEnemy::Unk7F0CF0F8()
+{
+}
+
+inline void AEnemy::Unk7F0CF134()
+{
+}
+
+inline void AEnemy::Unk7F0CF140()
+{
+}

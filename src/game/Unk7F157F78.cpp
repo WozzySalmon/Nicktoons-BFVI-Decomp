@@ -6,11 +6,39 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+
+extern TVector4 lbl_800CFFF0 __asm__("lbl_800CFFF0");
+
+void fn_7F137BBC(void *a_pUnk, const TVector4 &a_rVec) __asm__("fn_7F137BBC");
+
+class TUnk7F15C758 {
+public:
+    TUnk7F15C758(void *a_pUnk, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F15C758");
+
+    TUINT8 m_aUnk[0x14];
+};
 
 class AGenericProjectile : public TObject {
 public:
+    AGenericProjectile(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F15CB5C");
     virtual ~AGenericProjectile();
     static TClass ms_oClass;
+
+    virtual void Unk7F15CD84(void *a_pUnk) __asm__("fn_7F15CD84");
+    virtual void Unk7F15CF50(void *a_pUnk) __asm__("fn_7F15CF50");
+    virtual void Unk7F15D2D4(TINT a_iUnk) __asm__("fn_7F15D2D4");
+    virtual void Unk7F1580B8() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk7F15DC3C() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk7F15D5C0() __asm__("fn_7F15D5C0");
+};
+
+class TUnk7F15CD84 {
+public:
+    TUINT8 m_aUnk[0x178];
+    void *m_pUnk178;
 };
 
 class AProjectileGenOoze : public AGenericProjectile {
@@ -19,9 +47,13 @@ class AProjectileGenOoze : public AGenericProjectile {
 public:
     virtual ~AProjectileGenOoze();
 
-    AProjectileGenOoze() __asm__("fn_7F157FE8");
+    AProjectileGenOoze();
+    virtual void Unk7F1580B8();
 
-    TUINT8 m_aUnk[0x2ec];
+    TUINT8 m_aUnk04[4];
+    TUnk7F15CD84 *m_pUnk08;
+    TUINT8 m_aUnk0C[0x2d4];
+    TVector4 m_oUnk2E0;
 };
 
 TClass *AProjectileGenOoze::GetClass() const { return &ms_oClass; }
@@ -33,4 +65,17 @@ TClass AProjectileGenOoze::ms_oClass("AProjectileGenOoze", &AGenericProjectile::
                        AProjectileGenOoze::InitialiseClass, AProjectileGenOoze::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileGenOoze), 16);
 
+AProjectileGenOoze::AProjectileGenOoze()
+    : AGenericProjectile(0x10, new TUnk7F15C758(this, 0.279f, -0xb1, 0))
+{
+    m_oUnk2E0 = lbl_800CFFF0;
+}
+
 AProjectileGenOoze::~AProjectileGenOoze() {}
+
+void AProjectileGenOoze::Unk7F1580B8()
+{
+    TVector4 vUnk = m_oUnk2E0;
+    fn_7F137BBC(m_pUnk08->m_pUnk178, vUnk);
+    Unk7F15D2D4(1);
+}

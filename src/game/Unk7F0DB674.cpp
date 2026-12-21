@@ -13,6 +13,27 @@ public:
     static TClass ms_oClass;
 };
 
+struct TUnk7F0DB674Data {
+    TUINT8 m_aUnk00[4];
+    TUINT32 m_u04;
+    TUINT32 m_u08;
+    TUINT8 m_aUnk0C[4];
+    TFLOAT m_f10;
+    TFLOAT m_f14;
+    TFLOAT m_f18;
+    TFLOAT m_f1C;
+    TUINT32 m_u20;
+    TUINT8 m_aUnk24[0x18];
+    TFLOAT m_f3C;
+    TUINT8 m_aUnk40[8];
+    TFLOAT m_f48;
+};
+
+struct TUnk7F0DB674Holder {
+    TUINT8 m_aUnk00[0x14];
+    TUnk7F0DB674Data *m_p14;
+};
+
 class ASandGruntMissile : public ASandGrunt {
     TDECLARE_CLASS();
 
@@ -21,7 +42,20 @@ public:
 
     ASandGruntMissile() __asm__("fn_7F0DBAA0");
 
-    TUINT8 m_aUnk[0x22c];
+    TUINT32 Unk7F0DC56C();
+    TUINT32 Unk7F0DC57C();
+    TFLOAT Unk7F0DC58C();
+    TFLOAT Unk7F0DC59C();
+    TFLOAT Unk7F0DC5AC();
+    TUINT32 Unk7F0DC5BC();
+    TFLOAT Unk7F0DC5CC();
+    TFLOAT Unk7F0DC5DC();
+    TBOOL Unk7F0DC5EC();
+    TBOOL Unk7F0DC6A0();
+
+    TUINT8 m_aUnk[0x74];
+    TUnk7F0DB674Holder *m_pUnk78;
+    TUINT8 m_aUnkTail[0x1b4];
 };
 
 TClass *ASandGruntMissile::GetClass() const { return &ms_oClass; }
@@ -34,3 +68,14 @@ TClass ASandGruntMissile::ms_oClass("ASandGruntMissile", &ASandGrunt::ms_oClass,
                        sizeof(ASandGruntMissile), 16);
 
 ASandGruntMissile::~ASandGruntMissile() {}
+
+TUINT32 ASandGruntMissile::Unk7F0DC56C() { return m_pUnk78->m_p14->m_u04; }
+TUINT32 ASandGruntMissile::Unk7F0DC57C() { return m_pUnk78->m_p14->m_u08; }
+TFLOAT ASandGruntMissile::Unk7F0DC58C() { return m_pUnk78->m_p14->m_f14; }
+TFLOAT ASandGruntMissile::Unk7F0DC59C() { return m_pUnk78->m_p14->m_f18; }
+TFLOAT ASandGruntMissile::Unk7F0DC5AC() { return m_pUnk78->m_p14->m_f10; }
+TUINT32 ASandGruntMissile::Unk7F0DC5BC() { return m_pUnk78->m_p14->m_u20; }
+TFLOAT ASandGruntMissile::Unk7F0DC5CC() { return m_pUnk78->m_p14->m_f48; }
+TFLOAT ASandGruntMissile::Unk7F0DC5DC() { return m_pUnk78->m_p14->m_f1C; }
+TBOOL ASandGruntMissile::Unk7F0DC5EC() { return 0; }
+TBOOL ASandGruntMissile::Unk7F0DC6A0() { return 1; }

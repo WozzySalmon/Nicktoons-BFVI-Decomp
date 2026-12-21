@@ -32,6 +32,17 @@ public:
 
     ASpriteShaderHAL() __asm__("fn_7F036804");
 
+    virtual void Unk7F036B5C(TINT a_iUnk);
+    virtual void Unk7F036B60(TINT a_iUnk);
+    virtual void Unk7F036B64(TINT a_iUnk);
+    virtual void Unk7F036B68(TINT a_iUnk);
+    virtual void Unk7F036B6C(TINT a_iUnk);
+    virtual void Unk7F036B70(TINT a_iUnk, TINT a_iUnk2);
+    virtual void Unk7F036B74(TINT a_iUnk, TINT a_iUnk2);
+    virtual void Unk7F036B78(TINT a_iUnk);
+    virtual void Unk7F036B7C(TINT a_iUnk);
+    virtual void Unk7F036BA0();
+
     TUINT8 m_aUnk[0xfc];
 };
 
@@ -85,3 +96,14 @@ void ASpriteMeshHAL::DeinitialiseClass() {}
 TClass ASpriteMeshHAL::ms_oClass("ASpriteMeshHAL", &ASpriteMesh::ms_oClass, ASpriteMeshHAL::CreateTObject, ASpriteMeshHAL::CreateTObjectInPlace,
                        ASpriteMeshHAL::InitialiseClass, ASpriteMeshHAL::DeinitialiseClass, 0x10000,
                        sizeof(ASpriteMeshHAL), 4);
+
+void ASpriteShaderHAL::Unk7F036B5C(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B60(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B64(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B68(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B6C(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B70(TINT a_iUnk, TINT a_iUnk2) {}
+void ASpriteShaderHAL::Unk7F036B74(TINT a_iUnk, TINT a_iUnk2) {}
+void ASpriteShaderHAL::Unk7F036B78(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B7C(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036BA0() {}
