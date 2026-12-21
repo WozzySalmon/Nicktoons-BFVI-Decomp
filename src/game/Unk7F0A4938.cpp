@@ -1,6 +1,7 @@
 // Seeded unit game/Unk7F0A4938.cpp (remaining functions are still original bytes).
 
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
 
 class TUnk7F0A4938Ctx {

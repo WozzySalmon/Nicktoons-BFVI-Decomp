@@ -1,6 +1,7 @@
 // Seeded unit game/Unk7F004000.cpp (remaining functions are still original bytes).
 
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TApplication.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TObject.h"

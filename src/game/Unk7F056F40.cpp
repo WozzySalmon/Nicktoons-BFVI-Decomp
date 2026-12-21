@@ -1,5 +1,6 @@
 // Class AFrontEndNewGameSave: the save state a new game opens.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 
 class TUnk7F240314;

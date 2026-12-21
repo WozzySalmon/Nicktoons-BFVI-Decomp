@@ -1,6 +1,7 @@
 // Registers class AGenericProjectile.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 
 class AProjectile : public TObject {

@@ -3,6 +3,7 @@
 // original bytes until matched.
 
 #include <new>
+#include "toshi/TTextureNames.h"
 #include <stdarg.h>
 #include "toshi/TEvent.h"
 #include "toshi/THPTimer.h"

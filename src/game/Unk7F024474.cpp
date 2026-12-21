@@ -1,5 +1,6 @@
 // Unit 0x7F024474-0x7F029C54: ACamera, AModelInstance and helpers.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"

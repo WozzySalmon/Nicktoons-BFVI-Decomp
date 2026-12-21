@@ -1,5 +1,6 @@
 // Unit game/Unk7F034D04: ASpriteShader, ASpriteMaterial and ASpriteMesh.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TNodeList.h"
 #include "toshi/TMatrix44.h"

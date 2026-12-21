@@ -72,13 +72,16 @@ class Elf:
 
 
 def masked(code, relocs, base):
-    """`code` (at offset `base` of its section) with every relocated word's low bits cleared."""
+    """`code` (at offset `base` of its section) without the parts a linker fills in:
+    every branch's distance (the compiled object relocates branches that the
+    original's object has as plain numbers) and every relocated word's low bits."""
     out = bytearray(code)
-    for off in relocs:
-        o = (off & ~3) - base
-        if 0 <= o < len(out):
-            word, = struct.unpack_from(">I", out, o)
-            keep = 0xFC000003 if word >> 26 in (16, 18) else 0xFFE00000
+    moved = {(off & ~3) - base for off in relocs}
+    for o in range(0, len(out) - 3, 4):
+        word, = struct.unpack_from(">I", out, o)
+        op = word >> 26
+        keep = 0xFFFF0003 if op == 16 else 0xFC000003 if op == 18 else 0xFFE00000 if o in moved else None
+        if keep:
             struct.pack_into(">I", out, o, word & keep)
     return bytes(out)
 

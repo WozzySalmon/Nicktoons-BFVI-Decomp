@@ -1,6 +1,7 @@
 // ASkinShader, ASkinMaterial and ASkinMesh (the skin shader, its material and
 // its mesh), in one file.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
 

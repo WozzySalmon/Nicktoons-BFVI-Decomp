@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TResource.h"
 
 class TTextureResource;

@@ -1,5 +1,6 @@
 // Unit 0x7F0FEF50-0x7F10C694: APlayerEntity.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"

@@ -1,5 +1,6 @@
 // Unit 0x7F02A738-0x7F02E010: AGameCamera.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 

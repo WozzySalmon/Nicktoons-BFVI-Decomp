@@ -1,5 +1,6 @@
 // Unit 0x7F04ACD4-0x7F04C94C: AEndLevelMenuState.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMemory.h"

@@ -1,6 +1,7 @@
 // Registers classes ASpriteShaderHAL, ASpriteMaterialHAL and ASpriteMeshHAL.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TNodeList.h"
 #include "toshi/TMatrix44.h"

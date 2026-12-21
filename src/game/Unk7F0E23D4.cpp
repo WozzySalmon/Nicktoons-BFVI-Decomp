@@ -1,6 +1,7 @@
 // Registers class AFuriousFlora.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 
 extern const TCHAR lbl_8005D070[] __asm__("lbl_8005D070");

@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TRandom.h"
 #include "toshi/TSingleton.h"

@@ -3,7 +3,7 @@
 
 #include "toshi/TResource.h"
 #include "toshi/TNodeList.h"
-#include "toshi/TRenderName.h"
+#include "toshi/TTextureNames.h"
 
 class TTextureResource;
 
@@ -37,12 +37,5 @@ public:
 
     TNodeList<NameEntry> m_aLists[NUM_LISTS]; // 0x2C
 };
-
-// The two texture files (TTextureFactory.cpp, TTextureResource.cpp) have
-// TRenderName.h's two strings and these two after their "bad_alloc", and no
-// code that uses them: a header both include has inline functions with
-// them. What they did is unknown; these are never emitted.
-static inline const TCHAR *TTextureFactory_HALName() { return "TTextureFactoryHAL"; }
-static inline const TCHAR *TTextureResource_HALName() { return "TTextureResourceHAL"; }
 
 #endif

@@ -1,6 +1,7 @@
 // Registers class AMesh.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"

@@ -1,6 +1,7 @@
 // Unit game/Unk7F10C694.cpp.
 
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector4.h"

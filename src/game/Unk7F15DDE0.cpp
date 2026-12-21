@@ -1,6 +1,7 @@
 // Decompiled unit game/Unk7F15DDE0.cpp.
 
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2ObjectPool.h"

@@ -1,5 +1,6 @@
 // ATurfGrunt: a grunt enemy (abstract base of ATurfGruntMelee).
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TDList.h"
 

@@ -5,6 +5,7 @@
 // right size, not the real one. The rest of the unit is still the
 // original's code.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 
 class AModelLoader {
