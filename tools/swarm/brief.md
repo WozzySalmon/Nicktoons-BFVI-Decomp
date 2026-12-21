@@ -17,8 +17,13 @@ Make these functions compile to `VERIFIED` (exact instruction and data match):
 ## Rules (binding; gate.py rejects violations)
 
 - Edit only `src/{UNIT}.cpp`, headers in `include/`, `config/GU6E78/symbols.txt` (renames via `tools/rename.py OLD NEW`), and optionally `docs/units/{UNIT}.md`.
-- Header changes must be additive: a new method, member in padding/unknown bytes, new class, or missing `__asm__` label. Never rename, remove, or retype existing declarations or change a virtual's signature.
+- Header changes must be additive: a new method, member in padding/unknown bytes, new class, or missing `__asm__` label. Never rename, remove, or retype existing declarations, never change a virtual's signature, and never edit an existing inline function body in a shared `include/` header.
 - No codegen hacks: no `volatile`, `register ... asm("rN")`, `noinline`, `__attribute__`, `#pragma`, inline asm, `goto`, `do { } while (0)`, leftover `#if VARIANT` blocks, dummy temporaries, unused stack-padding locals, constants copied into locals (`TINT iFour = 4;`), or local pointer aliases to members (`T *p = &m_oX;` -> use an inline getter/setter on that class instead). Write natural 2006 C++. If a function only matches with a hack, leave it as it was.
+- **No structural shortcuts (rejected in review):**
+  - Never use raw byte-offset casts or pointer arithmetic on objects (`*(T *)((TUINT8 *)p + 0x40)` or `(TUINT8 *)p + 0x58`) — add a typed member at that offset in the class/struct instead.
+  - Never call a constructor or destructor as a plain function with a flag (`Destroy(2)`, `fn_...(p, 2)`, `TMalloc` + ctor call) — use normal `new`/`delete`, member objects, or base classes.
+  - Never declare free functions (`void fn_7F...(Obj *p, ...)`) standing in for class methods — declare them as member functions on the class with `__asm__("fn_...")`.
+  - Never add `static TSTRIPPED` free functions, manual vtable pointer writes, or manual vtable function-pointer calls.
 - Keep address names (`TUnk7F055728`, `lbl_800AD4A0`) unless code, strings, or a reference decomp proves the real name.
 - Call unverified functions/globals via `__asm__("fn_...")` / `__asm__("lbl_...")` (never on destructors). Check `grep` in `include/` before defining any class.
 - **Reuse `include/toshi/` headers:** Never redefine Toshi containers, strings, or math classes (`T2Map`, `T2RedBlackTree`, `T2DList`, `T2DynamicVector`, `TVector4`, `TMatrix44`, `TString8`, `TPString8`, `TRef`, etc.) inline inside a `.cpp` file — `#include` the existing header under `include/toshi/`.
