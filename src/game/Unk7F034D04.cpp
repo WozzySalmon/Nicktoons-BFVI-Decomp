@@ -93,7 +93,7 @@ void fn_8003C848(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C848");
 void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 
-extern const TVector2 lbl_80136360[] __asm__("lbl_80136360");
+extern const TVector2 lbl_80136360[] __asm__("_8TVector2.VEC_ZERO");
 
 class TShader : public TObject {
 public:

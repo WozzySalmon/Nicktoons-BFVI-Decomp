@@ -76,9 +76,9 @@ public:
 
 class TTRB {
 public:
-    TTRB() __asm__("fn_7F170644");
+    TTRB() __asm__("__4TTRB");
     ~TTRB();
-    TINT Load(TFile *a_pFile, TINT a_iFlags) __asm__("fn_7F1706E0");
+    TINT Load(TFile *a_pFile, TINT a_iFlags) __asm__("Load__4TTRBPCcUl");
 
     TUINT32 m_aUnk[0x50];
 };

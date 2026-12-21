@@ -32,7 +32,7 @@ TDEFINE_CLASS_NORUNTIME(AInvisibleEntity, ABaseEntity, 0x0, 1);
 
 class TTRB {
 public:
-    TTRB() __asm__("fn_7F170644");
+    TTRB() __asm__("__4TTRB");
 
     TUINT32 m_aUnk[0x50];
 };

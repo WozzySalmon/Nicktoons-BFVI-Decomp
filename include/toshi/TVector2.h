@@ -70,7 +70,7 @@ public:
     void Divide(TFLOAT a_fScalar) TSTRIPPED;
     void Normalize();
     // Normalizes the vector and returns its old magnitude.
-    TFLOAT NormalizeMag() TSTRIPPED;
+    TFLOAT NormalizeMag();
     void SetUnitX() TSTRIPPED;
     TBOOL IsZero() const TSTRIPPED;
     // Sets the vector to the point a_fT of the way from a_rcStart to a_rcEnd.

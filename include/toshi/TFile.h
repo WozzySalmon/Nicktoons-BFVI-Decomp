@@ -138,7 +138,7 @@ public:
     TUINT32 m_ValidatedCount;           // 0x20
     TDList<TFileSystem> m_Validated;    // 0x24
     TDList<TFileSystem> m_Invalidated;  // 0x2C
-    TMutex m_oMutex;                    // 0x34
+    TMutex *m_pMutex;                   // 0x34
 };
 
 #endif

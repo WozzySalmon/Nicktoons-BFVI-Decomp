@@ -28,7 +28,7 @@ public:
     // vsprintf into a_szString, then a 0 in its last byte (a_iSize - 1).
     static TINT String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...); // fn_7F296078
     // The same with a va_list.
-    static TINT String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs);
+    static TINT String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_7F16FCFC");
     // Writes a_iValue in base a_iRadix (10, 8 or 16) into a_szString.
     static TCHAR *String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix);
     // A hash of the text: hash * 5 + each character.

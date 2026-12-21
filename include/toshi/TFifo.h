@@ -14,10 +14,10 @@ public:
         Flags_PollSemaphore = 1, // don't wait: fail when the queue is full/empty
     };
 
-    TBOOL Create(TCHAR *a_pBuffer, TINT a_iMaxItems, TINT a_iItemSize);
-    TBOOL Destroy();
-    TBOOL Push(void *a_pItem, Flags a_iFlags);
-    TBOOL Pop(void *a_pOut, Flags a_iFlags);
+    TBOOL Create(TCHAR *a_pBuffer, TINT a_iMaxItems, TINT a_iItemSize) __asm__("fn_7F1789F8");
+    TBOOL Destroy() __asm__("fn_7F178A74");
+    TBOOL Push(void *a_pItem, Flags a_iFlags) __asm__("fn_7F178AB4");
+    TBOOL Pop(void *a_pOut, Flags a_iFlags) __asm__("fn_7F178B5C");
 
     TMutex m_oMutex;               // 0x00
     TSemaphore m_semNumFreeItems;  // 0x18

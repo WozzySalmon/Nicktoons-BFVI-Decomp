@@ -27,7 +27,7 @@ public:
     TBOOL SetPriority(TINT a_iPriority);
     static TBOOL SetPriority(void *a_hThreadHnd, TINT a_iPriority);
 
-    TUINT m_oThread[0x318 / 4]; // 0x008, OSThread
+    TUINT m_oThread[0x318 / 4] __attribute__((aligned(8))); // 0x008, OSThread
     void *m_pStack;             // 0x320
     OSThread *m_hThreadHnd;     // 0x324, &m_oThread while the thread exists
 };

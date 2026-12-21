@@ -36,7 +36,6 @@ void fn_8003DDAC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__(
 void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_8003DE58");
 void fn_80013F34(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F34");
 void fn_80013F08(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F08");
-void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock = TNULL) __asm__("fn_7F176B0C");
 
 class TUnk7F1869B0;
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");

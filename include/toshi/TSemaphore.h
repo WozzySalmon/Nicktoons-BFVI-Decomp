@@ -9,7 +9,7 @@ class TSemaphore {
 public:
     TBOOL Create(TINT a_iInitCount, TINT a_iMaxCount); // OSInitSemaphore
     TBOOL Destroy();
-    TBOOL Signal(); // OSSignalSemaphore
+    TBOOL Signal() __asm__("fn_7F1788F4"); // OSSignalSemaphore
     TBOOL Wait();   // OSWaitSemaphore
     TBOOL Poll();   // OSTryWaitSemaphore
 

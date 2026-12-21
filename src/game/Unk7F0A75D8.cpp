@@ -187,7 +187,6 @@ extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 extern TUnk7F021D00 *lbl_801350EC __asm__("lbl_801350EC");
 
-void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize) __asm__("fn_7F176B0C");
 void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");
 void fn_7F015BD8(TFLOAT a_fValue) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fValue) __asm__("fn_7F015C48");

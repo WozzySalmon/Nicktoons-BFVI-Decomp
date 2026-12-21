@@ -13,13 +13,13 @@ public:
         Node *m_pNext;
     };
 
-    TFreeList(TUINT a_uiItemSize, TINT a_iInitialSize, TINT a_iGrowSize, const TCHAR *a_szName);
+    TFreeList(TUINT a_uiItemSize, TINT a_iInitialSize, TINT a_iGrowSize, const TCHAR *a_szName) __asm__("fn_7F168EE8");
     ~TFreeList();
 
     // Calls SetCapacity(m_iCapacity) on every free list. The name is unknown.
     static void Unk7F28E91C();
     // Frees the blocks of every free list (as OpenBarnyard's).
-    static void DeinitialiseAll();
+    static void DeinitialiseAll() __asm__("fn_7F168EA4");
     // Frees the list's blocks. The name is unknown.
     void Unk7F28EA14();
 
