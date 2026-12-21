@@ -24,9 +24,19 @@ public:
     TFLOAT m_fUnk18;
     TFLOAT m_fUnk1C;
     void *m_pUnk20;
-    TUINT8 m_aUnk24[0x24];
+    TFLOAT m_fUnk24;
+    TFLOAT m_fUnk28;
+    TFLOAT m_fUnk2C;
+    TFLOAT m_fUnk30;
+    TUINT8 m_aUnk34[0xC];
+    TINT m_iUnk40;
+    TINT m_iUnk44;
     TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[0x28];
+    TINT m_iUnk4C;
+    TUINT8 m_aUnk50[0x18];
+    TINT m_iUnk68;
+    TINT m_iUnk6C;
+    TINT m_iUnk70;
     TFLOAT m_fUnk74;
 };
 
@@ -59,6 +69,30 @@ public:
     TUINT8 m_aUnk7C[0x174];
 };
 
+class TUnk7F0E12EC {
+public:
+    AInsectGuard *m_pOwner;
+    TUINT8 m_aUnk04[0xEC];
+
+    TINT Unk7F0E1358() const;
+    TINT Unk7F0E136C() const;
+    TINT Unk7F0E1380() const;
+    TINT Unk7F0E1394() const;
+    TINT Unk7F0E13A8() const;
+    TFLOAT Unk7F0E14D4() const;
+    TFLOAT Unk7F0E14E8() const;
+    TFLOAT Unk7F0E14FC() const;
+    TINT Unk7F0E1510() const;
+};
+
+class TUnk7F0E15B0 {
+public:
+    AInsectGuard *m_pOwner;
+    TUINT8 m_aUnk04[0x48];
+
+    TFLOAT Unk7F0E1660() const;
+};
+
 TClass *AInsectGuard::GetClass() const { return &ms_oClass; }
 TObject *AInsectGuard::CreateTObject() { return (TObject *)new AInsectGuard(); }
 TObject *AInsectGuard::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AInsectGuard(); }
@@ -80,3 +114,14 @@ TFLOAT AInsectGuard::Unk7F0E1C70() { return m_pUnk78->m_pUnk14->m_fUnk48; }
 TFLOAT AInsectGuard::Unk7F0E1C80() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
 TFLOAT AInsectGuard::Unk7F0E1C90() { return m_pUnk78->m_pUnk14->m_fUnk74; }
 TINT AInsectGuard::Unk7F0E1D4C() { return 9; }
+
+TINT TUnk7F0E12EC::Unk7F0E1358() const { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk68; }
+TINT TUnk7F0E12EC::Unk7F0E136C() const { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk6C; }
+TINT TUnk7F0E12EC::Unk7F0E1380() const { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk70; }
+TINT TUnk7F0E12EC::Unk7F0E1394() const { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk40; }
+TINT TUnk7F0E12EC::Unk7F0E13A8() const { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk44; }
+TFLOAT TUnk7F0E12EC::Unk7F0E14D4() const { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk24; }
+TFLOAT TUnk7F0E12EC::Unk7F0E14E8() const { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk28; }
+TFLOAT TUnk7F0E12EC::Unk7F0E14FC() const { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk2C; }
+TINT TUnk7F0E12EC::Unk7F0E1510() const { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk4C; }
+TFLOAT TUnk7F0E15B0::Unk7F0E1660() const { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk30; }

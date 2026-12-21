@@ -56,7 +56,7 @@ public:
     void Unk7F298D20(const TVector4 &a_rcVec);
     void Abs4(const TVector4 &a_rcVec);
     void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);
+    void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar) __asm__("fn_7F1722C4");
     void Divide(const TVector4 &a_rcVec, TFLOAT a_fScalar);
     void Abs4();
     void Multiply(const TVector4 &a_rcVec);
@@ -79,7 +79,7 @@ public:
     // Clears y and normalises x and z ((0, 0, 1) if both are 0); returns the
     // length on the XZ plane.
     TFLOAT NormaliseXZ();
-    void Normalise();
+    void Normalise() __asm__("fn_7F172584");
     TFLOAT NormaliseMag();
     // x * x' + y * y' + z * z' (DotProduct3, static or member).
     TFLOAT Unk7F299154(const TVector4 &a_rcVec) const;

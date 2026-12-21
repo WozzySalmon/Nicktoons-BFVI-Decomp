@@ -28,7 +28,7 @@ public:
     virtual void Unk7F0CAF30() __asm__("fn_7F0CAF30");
     virtual void Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
     virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
-    virtual void Unk7F0C2928() __asm__("fn_7F0C2928");
+    virtual void Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
     virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
     virtual void Unk7F128854(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
@@ -36,13 +36,13 @@ public:
     virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
     virtual void Unk7F0CB45C() __asm__("Unk7F0CB45C__5AProp");
     virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
-    virtual void Unk7F0C2988() __asm__("fn_7F0C2988");
+    virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
     virtual void Unk7F0CACCC() __asm__("fn_7F0CACCC");
     virtual void Unk7F0CAEA8() __asm__("fn_7F0CAEA8");
-    virtual void Unk7F0C2990() __asm__("fn_7F0C2990");
-    virtual void Unk7F0C2998() __asm__("fn_7F0C2998");
+    virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
+    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("fn_7F0C29AC");
+    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual void Unk7F0CB46C() __asm__("Unk7F0CB46C__5AProp");
     virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");

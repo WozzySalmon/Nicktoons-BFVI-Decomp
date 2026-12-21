@@ -42,6 +42,13 @@ public:
     virtual void Unk7F036B78(TINT a_iUnk);
     virtual void Unk7F036B7C(TINT a_iUnk);
     virtual void Unk7F036BA0();
+    virtual void Render(void *a_pRenderPacket);
+    virtual void Flush();
+    virtual void StartFlush();
+    virtual void EndFlush();
+    virtual void Unk7F036BA4(TINT a_iUnk);
+    virtual void Unk7F036BA8();
+    virtual void Unk7F036BAC();
 
     TUINT8 m_aUnk[0xfc];
 };
@@ -54,6 +61,9 @@ public:
 
     ASpriteMaterialHAL() __asm__("fn_7F036BF8");
 
+    virtual void PreRender();
+    virtual void PostRender();
+
     TUINT8 m_aUnk[0x54];
 };
 
@@ -62,6 +72,8 @@ class ASpriteMeshHAL {
 
 public:
     ASpriteMeshHAL() __asm__("fn_7F036C88");
+
+    virtual TBOOL Render();
 
     TUINT8 m_aUnk[0x1c];
 };
@@ -107,3 +119,15 @@ void ASpriteShaderHAL::Unk7F036B74(TINT a_iUnk, TINT a_iUnk2) {}
 void ASpriteShaderHAL::Unk7F036B78(TINT a_iUnk) {}
 void ASpriteShaderHAL::Unk7F036B7C(TINT a_iUnk) {}
 void ASpriteShaderHAL::Unk7F036BA0() {}
+void ASpriteShaderHAL::Render(void *a_pRenderPacket) {}
+void ASpriteShaderHAL::Flush() {}
+void ASpriteShaderHAL::StartFlush() {}
+void ASpriteShaderHAL::EndFlush() {}
+void ASpriteShaderHAL::Unk7F036BA4(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036BA8() {}
+void ASpriteShaderHAL::Unk7F036BAC() {}
+
+void ASpriteMaterialHAL::PreRender() {}
+void ASpriteMaterialHAL::PostRender() {}
+
+TBOOL ASpriteMeshHAL::Render() { return TTRUE; }

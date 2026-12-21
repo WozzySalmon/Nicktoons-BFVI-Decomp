@@ -6,9 +6,21 @@
 // The class instance stored in the singleton pointer lbl_80135098 (constructed
 // at 0x7F009D30 in game/Unk7F005200.cpp). Only a few of its methods are
 // defined so far; they keep their address names.
+// One of the input-controller slots at +0x4 (a controller and its index).
+struct TUnk80135098Slot {
+    void *m_pUnk0;
+    TINT m_iUnk4;
+};
+
 class TUnk80135098 {
 public:
     TBOOL Unk7F00A9E4();
+    void Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2);
+    TUnk80135098Slot *Unk7F00A9FC(TINT a_iIndex);
+    TINT Unk7F00A960(TINT a_iUnk) __asm__("fn_7F00A960");
+
+    TINT m_iUnk0;
+    TUnk80135098Slot m_aUnk4[2];
 };
 
 #endif

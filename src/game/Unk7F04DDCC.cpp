@@ -26,14 +26,49 @@ struct TUnkSub78 {
     TUINT8 m_aUnk[0x24];
 };
 
-class TUnkNodeObj : public T2GenericDList::Node {
+class TUnkGUIElement : public T2GenericDList::Node {
+public:
+    virtual ~TUnkGUIElement();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Unk2();
+    virtual void Unk3();
+    virtual void Unk4();
+    virtual void GetDimensions(TFLOAT &a_rWidth, TFLOAT &a_rHeight);
+    virtual TFLOAT GetWidth();
+    virtual TFLOAT GetHeight();
+    virtual void SetWidth(TFLOAT a_fWidth);
+    virtual void SetHeight(TFLOAT a_fHeight);
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void SetColour(TUINT32 a_uiColour);
+    virtual void SetAlpha(TFLOAT a_fAlpha);
+    virtual void SetFocus(TBOOL a_bFocus);
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual TBOOL IsPointInside(const TFLOAT *a_pPoint);
+};
+
+class TUnkNodeObj : public TUnkGUIElement {
 public:
     virtual ~TUnkNodeObj();
+};
+
+struct TUnk7F0676F4 {
+    TUnk7F0676F4() __asm__("fn_7F0676F4");
+    TFLOAT m_f00;
+    TFLOAT m_f04;
+    TFLOAT m_f08;
+    TINT m_i0C;
+    TFLOAT m_f10;
+    TFLOAT m_f14;
+    TINT m_i18;
+    TINT m_i1C;
 };
 
 class TUnk7F065C84 : public TUnkNodeObj {
 public:
     TUnk7F065C84() __asm__("fn_7F065C84");
+    void Unk7F065D24(void *a_pUnk, TINT a_iFlag) __asm__("fn_7F065D24");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x64];
     TUINT32 m_uiUnk74;
@@ -42,15 +77,24 @@ public:
 
 class TUnk7F0703CC : public TUnkNodeObj {
 public:
+    TUnk7F0703CC() __asm__("fn_7F0703CC");
+    void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("fn_7F070594");
+    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("fn_7F0704C4");
+    void Unk7F07047C(TBOOL a_bUnk) __asm__("fn_7F07047C");
     TUINT32 m_uiUnk0C;
-    TUINT8 m_aUnk10[0x68];
+    TUINT8 m_aUnk10[0x24];
+    TINT m_iUnk34;
+    TINT m_iUnk38;
+    TUINT8 m_aUnk3C[0x3C];
     TUnkSub78 m_oUnk78;
-    TUINT8 m_aUnk9C[0xD0];
+    TUINT8 m_aUnk9C[0xCC];
+    TUINT8 m_uiUnk168;
+    TUINT8 m_aUnk169[3];
 };
 
 struct TUnk7F35760 {
     TUINT32 m_uiUnk0;
-    void *m_pUnk4;
+    TUnkGUIElement *m_pUnk4;
 };
 
 extern TUnk7F065C84 *lbl_801351D8 __asm__("lbl_801351D8");
@@ -64,9 +108,7 @@ TBOOL fn_7F00AA84(void *a_pObj) __asm__("fn_7F00AA84");
 void fn_7F18BD10(T2GenericDList::Node *a_pNode) __asm__("fn_7F18BD10");
 void fn_7F18BE50(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("fn_7F18BE50");
 void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("fn_7F06F528");
-void fn_7F07047C(TUnk7F0703CC *a_pObj, TINT a_iFlag) __asm__("fn_7F07047C");
-void fn_7F065D24(TUnk7F065C84 *a_pObj, void *a_pUnk, TINT a_iFlag) __asm__("fn_7F065D24");
-void fn_7F04E248() __asm__("fn_7F04E248");
+void Unk7F04E248();
 
 class AHealthMenuState : public AGameState {
     TDECLARE_CLASS();
@@ -168,13 +210,38 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void Unk7F04E1B8()
 {
     lbl_801351D8 = new TUnk7F065C84();
-    fn_7F065D24(lbl_801351D8, lbl_801351E0, 0);
+    lbl_801351D8->Unk7F065D24(lbl_801351E0, 0);
 }
 
 void Unk7F04E200()
 {
     void *pList = lbl_80135760->m_pUnk4;
     fn_7F18BE50(pList, lbl_801351D8);
-    fn_7F04E248();
+    Unk7F04E248();
     fn_7F18BE50(pList, lbl_801351DC);
+}
+
+void Unk7F04E248()
+{
+    TFLOAT fWidth;
+    TFLOAT fHeight;
+    lbl_80135760->m_pUnk4->GetDimensions(fWidth, fHeight);
+
+    lbl_801351DC = new TUnk7F0703CC();
+    lbl_801351DC->SetDimensions(fWidth + 1.0f, 100.0f);
+    lbl_801351DC->m_iUnk34 = 7;
+    lbl_801351DC->m_iUnk38 = 7;
+
+    TUnk7F0676F4 oStyle;
+    oStyle.m_f00 = 1.0f;
+    oStyle.m_f04 = 0.0f;
+    oStyle.m_f10 = 1.0f;
+    oStyle.m_f14 = 1.0f;
+    oStyle.m_i18 = 3;
+
+    lbl_801351DC->SetColour(0xff);
+    lbl_801351DC->Unk7F070594(&oStyle, lbl_801351DC);
+    lbl_801351DC->Unk7F0704C4(1, TTRUE);
+    lbl_801351DC->m_uiUnk168 |= 0x20;
+    lbl_801351DC->Unk7F07047C(TFALSE);
 }

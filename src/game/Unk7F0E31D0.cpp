@@ -25,6 +25,19 @@ public:
     TINT m_iUnk24;
     TUINT8 m_aUnk28[0x20];
     TFLOAT m_fUnk48;
+    TUINT8 m_aUnk4C[0x58];
+    TFLOAT m_fUnkA4;
+    TUINT8 m_aUnkA8[0x30];
+    TFLOAT m_fUnkD8;
+    TFLOAT m_fUnkDC;
+    TFLOAT m_fUnkE0;
+    TFLOAT m_fUnkE4;
+    TFLOAT m_fUnkE8;
+    TFLOAT m_fUnkEC;
+    TUINT8 m_aUnkF0[0x28];
+    TINT m_iUnk118;
+    TINT m_iUnk11C;
+    TFLOAT m_fUnk120;
 };
 
 class TUnk7F0E5470 {
@@ -51,6 +64,16 @@ public:
     TINT Unk7F0E54C0();
     TFLOAT Unk7F0E54D0();
     TFLOAT Unk7F0E54E0();
+    TFLOAT Unk7F0E54F0();
+    TFLOAT Unk7F0E5500();
+    TFLOAT Unk7F0E5510();
+    TFLOAT Unk7F0E5520();
+    TFLOAT Unk7F0E5530();
+    TFLOAT Unk7F0E5540();
+    TINT Unk7F0E5550();
+    TINT Unk7F0E5560();
+    TFLOAT Unk7F0E5570();
+    TFLOAT Unk7F0E55E8();
     TINT Unk7F0E57B4();
     TFLOAT Unk7F0E57BC();
 };
@@ -74,5 +97,15 @@ TFLOAT ACrustyArmoured::Unk7F0E54B0() { return m_pUnk78->m_pUnk14->m_fUnk14; }
 TINT ACrustyArmoured::Unk7F0E54C0() { return m_pUnk78->m_pUnk14->m_iUnk24; }
 TFLOAT ACrustyArmoured::Unk7F0E54D0() { return m_pUnk78->m_pUnk14->m_fUnk48; }
 TFLOAT ACrustyArmoured::Unk7F0E54E0() { return m_pUnk78->m_pUnk14->m_fUnk20; }
+TFLOAT ACrustyArmoured::Unk7F0E54F0() { return m_pUnk78->m_pUnk14->m_fUnkD8; }
+TFLOAT ACrustyArmoured::Unk7F0E5500() { return m_pUnk78->m_pUnk14->m_fUnkDC; }
+TFLOAT ACrustyArmoured::Unk7F0E5510() { return m_pUnk78->m_pUnk14->m_fUnkE0; }
+TFLOAT ACrustyArmoured::Unk7F0E5520() { return m_pUnk78->m_pUnk14->m_fUnkEC; }
+TFLOAT ACrustyArmoured::Unk7F0E5530() { return m_pUnk78->m_pUnk14->m_fUnkE4; }
+TFLOAT ACrustyArmoured::Unk7F0E5540() { return m_pUnk78->m_pUnk14->m_fUnkE8; }
+TINT ACrustyArmoured::Unk7F0E5550() { return m_pUnk78->m_pUnk14->m_iUnk118; }
+TINT ACrustyArmoured::Unk7F0E5560() { return m_pUnk78->m_pUnk14->m_iUnk11C; }
+TFLOAT ACrustyArmoured::Unk7F0E5570() { return m_pUnk78->m_pUnk14->m_fUnk120; }
+TFLOAT ACrustyArmoured::Unk7F0E55E8() { return m_pUnk78->m_pUnk14->m_fUnkA4; }
 TINT ACrustyArmoured::Unk7F0E57B4() { return 11; }
 TFLOAT ACrustyArmoured::Unk7F0E57BC() { return lbl_8005DB70[0]; }

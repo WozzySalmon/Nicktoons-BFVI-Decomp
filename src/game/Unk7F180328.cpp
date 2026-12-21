@@ -6,6 +6,8 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
 
 class TShader : public TObject {
     TDECLARE_CLASS();
@@ -35,7 +37,10 @@ public:
     virtual TBOOL Create();
     virtual TBOOL Validate();
     virtual void Invalidate();
+    virtual const TCHAR *GetShaderPrefix() = 0;
     virtual void Render(void *a_pRenderPacket) = 0;
+
+    static TShaderList sm_oShaderList __asm__("lbl_80136394");
 
     TUINT32 m_State;
     TShader *m_pNextShader;
@@ -55,6 +60,9 @@ public:
     virtual TBOOL Create();
     virtual void PreRender() {}
     virtual void PostRender() {}
+
+    void SetName(const TCHAR *a_szName);
+    void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable);
 
     TUINT32 m_Flags;
     TShader *m_pShader;
@@ -104,13 +112,68 @@ TMaterial::~TMaterial() {}
 
 TDEFINE_CLASS_NORUNTIME(TMesh, TObject, 0x10000, 1);
 
+TShader::TShaderList TShader::sm_oShaderList;
+
 TShader::TShaderList::TShaderList()
 {
     m_pRoot = TNULL;
 }
 
+void TShader::TShaderList::AddShader(TShader *a_pShader)
+{
+    TShader *pLastShader = TNULL;
+    TShader *pShader = m_pRoot;
+    while (pShader) {
+        pLastShader = pShader;
+        pShader = pShader->m_pNextShader;
+    }
+
+    if (pLastShader == TNULL)
+        m_pRoot = a_pShader;
+    else
+        pLastShader->m_pNextShader = a_pShader;
+
+    a_pShader->m_pNextShader = TNULL;
+}
+
+void TShader::TShaderList::RemoveShader(TShader *a_pShader)
+{
+    TShader *pCurrShader = m_pRoot;
+    TShader *pPrevShader = TNULL;
+
+    while (pCurrShader) {
+        if (pCurrShader == a_pShader) {
+            if (pPrevShader)
+                pPrevShader->m_pNextShader = pCurrShader->m_pNextShader;
+            else
+                m_pRoot = m_pRoot->m_pNextShader;
+            pCurrShader->m_pNextShader = TNULL;
+            break;
+        }
+        pPrevShader = pCurrShader;
+        pCurrShader = pCurrShader->m_pNextShader;
+    }
+}
+
+TShader::TShader()
+{
+    m_State = 0;
+    sm_oShaderList.AddShader(this);
+}
+
+TShader::~TShader()
+{
+    sm_oShaderList.RemoveShader(this);
+}
+
 void TShader::Flush()
 {
+}
+
+TBOOL TShader::Create()
+{
+    m_State |= State_Created;
+    return TTRUE;
 }
 
 void TShader::OnDestroy()
@@ -118,12 +181,53 @@ void TShader::OnDestroy()
     m_State &= ~State_Created;
 }
 
+TBOOL TShader::Validate()
+{
+    m_State |= State_Validated;
+    return TTRUE;
+}
+
 void TShader::Invalidate()
 {
     m_State &= ~State_Validated;
 }
 
+TMaterial::TMaterial()
+{
+    m_Flags = 0;
+    m_pShader = TNULL;
+    m_iNumTex = 0;
+    for (TUINT i = 0; i < 6; i++)
+        m_pTextures[i] = TNULL;
+    m_pRegMaterial = TNULL;
+    m_szName[0] = '\0';
+}
+
+TBOOL TMaterial::Create()
+{
+    m_Flags |= FLAGS_CREATED;
+    return TTRUE;
+}
+
 void TMaterial::OnDestroy()
 {
     m_Flags &= ~FLAGS_CREATED;
+}
+
+void TMaterial::SetName(const TCHAR *a_szName)
+{
+    if (a_szName == TNULL)
+        m_szName[0] = '\0';
+    TINT iNameLen = TStringManager::String8Length(a_szName);
+    if (iNameLen > 0x1E)
+        TUtil::Log("[ERROR] %s is to long, needs to be less then %d characters\n", a_szName, 0x1F);
+    TStringManager::String8Copy(m_szName, a_szName, 0x1F);
+}
+
+void TMaterial::SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable)
+{
+    if (a_bEnable)
+        m_Flags |= a_eFlags;
+    else
+        m_Flags &= ~a_eFlags;
 }

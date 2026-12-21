@@ -14,8 +14,17 @@ public:
 };
 
 struct TUnk7F119B44Inner {
-    TUINT8 m_aUnk[0xc];
+    TUINT8 m_aUnk00[0x04];
+    TINT m_iUnk04;
+    TINT m_iUnk08;
     TFLOAT m_fUnk0C;
+    TFLOAT m_fUnk10;
+    TFLOAT m_fUnk14;
+    TFLOAT m_fUnk18;
+    TFLOAT m_fUnk1C;
+    TFLOAT m_fUnk20;
+    TUINT8 m_aUnk24[0x78 - 0x24];
+    TFLOAT m_fUnk78;
 };
 
 struct TUnk7F119B44Mid {
@@ -46,6 +55,16 @@ public:
     TINT Unk7F11B578() const;
     TINT Unk7F11B580() const;
     TFLOAT Unk7F11B2B0() const;
+    TFLOAT Unk7F11B2C0() const;
+    TFLOAT Unk7F11B2D0() const;
+    TFLOAT Unk7F11B38C() const;
+    TFLOAT Unk7F11B39C() const;
+    TFLOAT Unk7F11B3AC() const;
+    TFLOAT Unk7F11B3BC() const;
+    TINT Unk7F11B480() const;
+    TINT Unk7F11B490() const;
+    TINT Unk7F11B420(TINT a_iValue) const;
+    TINT Unk7F11B278(TINT a_iValue) const;
     const TINT *Unk7F11B3CC() const;
     const TINT *Unk7F11B474() const;
 
@@ -70,6 +89,42 @@ TINT ASamPeelerSuit::Unk7F11B580() const { return 0; }
 
 TFLOAT ASamPeelerSuit::Unk7F11B2B0() const {
     return m_pUnk78->m_pUnk14->m_fUnk0C;
+}
+TFLOAT ASamPeelerSuit::Unk7F11B2C0() const {
+    return m_pUnk78->m_pUnk14->m_fUnk10;
+}
+TFLOAT ASamPeelerSuit::Unk7F11B2D0() const {
+    return m_pUnk78->m_pUnk14->m_fUnk14;
+}
+TFLOAT ASamPeelerSuit::Unk7F11B38C() const {
+    return m_pUnk78->m_pUnk14->m_fUnk78;
+}
+TFLOAT ASamPeelerSuit::Unk7F11B39C() const {
+    return m_pUnk78->m_pUnk14->m_fUnk18;
+}
+TFLOAT ASamPeelerSuit::Unk7F11B3AC() const {
+    return m_pUnk78->m_pUnk14->m_fUnk1C;
+}
+TFLOAT ASamPeelerSuit::Unk7F11B3BC() const {
+    return m_pUnk78->m_pUnk14->m_fUnk20;
+}
+TINT ASamPeelerSuit::Unk7F11B480() const {
+    return m_pUnk78->m_pUnk14->m_iUnk04;
+}
+TINT ASamPeelerSuit::Unk7F11B490() const {
+    return m_pUnk78->m_pUnk14->m_iUnk08;
+}
+TINT ASamPeelerSuit::Unk7F11B420(TINT a_iValue) const {
+    return a_iValue == 0x1f;
+}
+TINT ASamPeelerSuit::Unk7F11B278(TINT a_iValue) const {
+    switch (a_iValue) {
+    case 0x17: case 0x18: case 0x19: case 0x1a:
+    case 0x1b: case 0x1c: case 0x1d: case 0x1e:
+        return 1;
+    default:
+        return 0;
+    }
 }
 
 const TINT *ASamPeelerSuit::Unk7F11B3CC() const { return lbl_80065720; }

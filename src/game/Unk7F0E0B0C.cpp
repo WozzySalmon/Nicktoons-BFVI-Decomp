@@ -23,13 +23,55 @@ struct TGruntMissileData {
     TFLOAT m_f18;
     TFLOAT m_f1c;
     TUINT32 m_u20;
-    TUINT8 m_aUnk24[0x24];
+    TFLOAT m_f24;
+    TFLOAT m_f28;
+    TFLOAT m_f2c;
+    TFLOAT m_f30;
+    TFLOAT m_f34;
+    TUINT8 m_aUnk38[0x8];
+    TUINT32 m_u40;
+    TUINT32 m_u44;
     TFLOAT m_f48;
+    TUINT32 m_u4c;
+    TUINT8 m_aUnk50[0x18];
+    TUINT32 m_u68;
+    TUINT32 m_u6c;
+    TUINT32 m_u70;
 };
 
 struct TGruntMissileInner {
     TUINT8 m_aUnk00[0x14];
     TGruntMissileData *m_pData;
+};
+
+class TGruntMissileEntity {
+public:
+    TUINT8 m_aUnk00[0x78];
+    TGruntMissileInner *m_pTypeData;
+};
+
+class AVolcanicGruntMeleeBehaviour {
+public:
+    TGruntMissileEntity *m_pEntity;
+    TUINT8 m_aUnk04[0xec];
+
+    TUINT32 Unk7F0E0B78();
+    TUINT32 Unk7F0E0B8C();
+    TUINT32 Unk7F0E0BA0();
+    TUINT32 Unk7F0E0BB4();
+    TUINT32 Unk7F0E0BC8();
+    TFLOAT Unk7F0E0CF4();
+    TFLOAT Unk7F0E0D08();
+    TFLOAT Unk7F0E0D1C();
+    TUINT32 Unk7F0E0D30();
+};
+
+class AVolcanicGruntMeleeSchedule {
+public:
+    TGruntMissileEntity *m_pEntity;
+    TUINT8 m_aUnk04[0x48];
+
+    TFLOAT Unk7F0E0E80();
 };
 
 class AVolcanicGruntMissile : public ASandGruntMissile {
@@ -77,3 +119,15 @@ TFLOAT AVolcanicGruntMissile::Unk7F0E11B8() { return m_pInner->m_pData->m_f48; }
 TFLOAT AVolcanicGruntMissile::Unk7F0E11C8() { return m_pInner->m_pData->m_f1c; }
 TINT AVolcanicGruntMissile::Unk7F0E11D8() { return 0xC; }
 TINT AVolcanicGruntMissile::Unk7F0E128C() { return 8; }
+
+TUINT32 AVolcanicGruntMeleeBehaviour::Unk7F0E0B78() { return m_pEntity->m_pTypeData->m_pData->m_u68; }
+TUINT32 AVolcanicGruntMeleeBehaviour::Unk7F0E0B8C() { return m_pEntity->m_pTypeData->m_pData->m_u6c; }
+TUINT32 AVolcanicGruntMeleeBehaviour::Unk7F0E0BA0() { return m_pEntity->m_pTypeData->m_pData->m_u70; }
+TUINT32 AVolcanicGruntMeleeBehaviour::Unk7F0E0BB4() { return m_pEntity->m_pTypeData->m_pData->m_u40; }
+TUINT32 AVolcanicGruntMeleeBehaviour::Unk7F0E0BC8() { return m_pEntity->m_pTypeData->m_pData->m_u44; }
+TFLOAT AVolcanicGruntMeleeBehaviour::Unk7F0E0CF4() { return m_pEntity->m_pTypeData->m_pData->m_f24; }
+TFLOAT AVolcanicGruntMeleeBehaviour::Unk7F0E0D08() { return m_pEntity->m_pTypeData->m_pData->m_f28; }
+TFLOAT AVolcanicGruntMeleeBehaviour::Unk7F0E0D1C() { return m_pEntity->m_pTypeData->m_pData->m_f2c; }
+TUINT32 AVolcanicGruntMeleeBehaviour::Unk7F0E0D30() { return m_pEntity->m_pTypeData->m_pData->m_u4c; }
+
+TFLOAT AVolcanicGruntMeleeSchedule::Unk7F0E0E80() { return m_pEntity->m_pTypeData->m_pData->m_f30; }

@@ -14,7 +14,7 @@ public:
 
     TString8(T2Allocator *a_pAllocator = TNULL) __asm__("fn_7F177A4C");           // fn_7F177A4C
     TString8(TINT a_iLength, T2Allocator *a_pAllocator = TNULL);                  // fn_7F2A0020
-    TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL);            // fn_7F2A0090
+    TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL) __asm__("fn_7F177B28"); // fn_7F177B28
     TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A00F0
     TString8(const TString8 &a_rSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A0150
     ~TString8();                                                          // fn_7F2A01B0
@@ -69,7 +69,7 @@ public:
     const TCHAR &operator[](TINT a_iIndex) const;            // fn_7F2A0CF0
     TCHAR &operator[](TINT a_iIndex);                        // fn_7F2A0CFC
     TString8 &operator=(const TString8 &a_rSrc);             // fn_7F2A0D0C
-    TString8 &operator=(const TCHAR *a_szSrc);               // fn_7F2A0D40
+    TString8 &operator=(const TCHAR *a_szSrc) __asm__("fn_7F1786AC"); // fn_7F1786AC
     TString8 *operator+=(const TString8 &a_rString);         // fn_7F2A0D74
     TString8 *operator+=(const TCHAR *a_szString);           // fn_7F2A0DA8
     TString8 operator+(const TString8 &a_rString) const;     // fn_7F2A0DDC

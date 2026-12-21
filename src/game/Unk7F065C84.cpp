@@ -6,6 +6,8 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/T2Vector.h"
+#include "toshi/T2DynamicVector.h"
 
 class TMaterial : public TObject {
 public:
@@ -41,6 +43,10 @@ class TUnk7F06A028 {
 public:
     void Unk7F06A3EC();
     void Unk7F06A3F0();
+    void Unk7F06A3E4(void *a_pUnk);
+
+    TUINT8 m_aUnk00[0x2c];
+    void *m_pUnk2C;
 };
 
 void TUnk7F06A028::Unk7F06A3EC() {}
@@ -90,3 +96,119 @@ public:
 };
 
 void *TUnk7F067140::Unk7F0676B4() { return m_pUnk50; }
+
+// GUI element base class whose vtable is lbl_80050EF8.
+class TUnk7F067F80 {
+public:
+    void Unk7F0682D4(TFLOAT a_fUnk);
+
+    TUINT8 m_aUnk00[0xec];
+    TFLOAT m_fUnkEC;
+    TUINT8 m_aUnkF0[0x4];
+    TFLOAT m_fUnkF4;
+    TFLOAT m_fUnkF8;
+    TINT m_iUnkFC;
+};
+
+// GUI element class whose vtable is lbl_80050E30.
+class TUnk7F067E14 : public TUnk7F067F80 {
+public:
+    void Unk7F067EF4(void *a_pUnk);
+
+    void *m_pUnk100;
+};
+
+void TUnk7F067F80::Unk7F0682D4(TFLOAT a_fUnk)
+{
+    m_fUnkEC = a_fUnk;
+}
+
+void TUnk7F067E14::Unk7F067EF4(void *a_pUnk)
+{
+    m_pUnk100 = a_pUnk;
+}
+
+// Entry type of the base class's T2Vector at +0x54.
+class TUnk7F067F80Entry {
+public:
+    TUINT8 m_aUnk[0x3c];
+};
+
+template <>
+TINT T2Vector<TUnk7F067F80Entry *, 10>::Size() const
+{
+    return m_iNumElements;
+}
+
+// Entry type of TUnk7F06A4D8's T2DynamicVector at +0x6c.
+struct TUnk7F06A4D8Entry {
+    TUINT32 m_uiUnk00;
+    TUINT32 m_uiUnk04;
+    TUINT32 m_uiUnk08;
+};
+
+template <>
+TINT T2DynamicVector<TUnk7F06A4D8Entry>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <>
+TINT T2DynamicVector<TINT>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <>
+TINT T2DynamicVector<TINT>::Capacity() const
+{
+    return m_iAllocSize;
+}
+
+void TUnk7F06A028::Unk7F06A3E4(void *a_pUnk)
+{
+    m_pUnk2C = a_pUnk;
+}
+
+// Element class of the pointer T2Vector at +0xdc of TUnk7F06B4D4.
+class TUnk7F0683D0;
+
+template <>
+TINT T2Vector<TUnk7F0683D0 *, 10>::Size() const
+{
+    return m_iNumElements;
+}
+
+// Subobject constructed at +0x4bc of TUnk7F06CD00.
+class TUnk7F069934 {
+public:
+    TUINT8 m_aUnk[0x40];
+};
+
+// Large GUI class whose vtable is lbl_800517F8.
+class TUnk7F06CD00 {
+public:
+    TUnk7F069934 *Unk7F06CE1C();
+
+    TUINT8 m_aUnk00[0x4bc];
+    TUnk7F069934 m_oUnk4BC;
+};
+
+TUnk7F069934 *TUnk7F06CD00::Unk7F06CE1C()
+{
+    return &m_oUnk4BC;
+}
+
+// Large GUI class whose vtable is lbl_80051B50.
+class TUnk7F06E174 {
+public:
+    void **Unk7F06E16C();
+
+    TUINT8 m_aUnk00[0x4bc];
+    void *m_pUnk4BC;
+};
+
+void **TUnk7F06E174::Unk7F06E16C()
+{
+    return &m_pUnk4BC;
+}

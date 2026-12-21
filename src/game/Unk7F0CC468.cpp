@@ -18,11 +18,21 @@ class AEnemy {
 public:
     virtual void Unk7F0CC7CC();
     virtual TBOOL Unk7F0CF07C();
+    virtual TBOOL Unk7F0CF084();
+    virtual TBOOL Unk7F0CF08C();
     virtual void Unk7F0CF094();
+    virtual TBOOL Unk7F0CF098();
+    virtual TBOOL Unk7F0CF0BC();
+    virtual TBOOL Unk7F0CF0C4();
+    virtual TBOOL Unk7F0CF0CC();
     virtual void Unk7F0CF0D4();
+    virtual TBOOL Unk7F0CF0D8();
     virtual void Unk7F0CF0E0();
+    virtual TBOOL Unk7F0CF0E4();
     virtual void Unk7F0CF0EC();
+    virtual TBOOL Unk7F0CF0F0();
     virtual void Unk7F0CF0F8();
+    virtual TBOOL Unk7F0CF12C();
     virtual void Unk7F0CF134();
     virtual void Unk7F0CF140();
 
@@ -49,24 +59,74 @@ inline TBOOL AEnemy::Unk7F0CF07C()
     return TFALSE;
 }
 
+inline TBOOL AEnemy::Unk7F0CF084()
+{
+    return TTRUE;
+}
+
+inline TBOOL AEnemy::Unk7F0CF08C()
+{
+    return TTRUE;
+}
+
 inline void AEnemy::Unk7F0CF094()
 {
+}
+
+inline TBOOL AEnemy::Unk7F0CF098()
+{
+    return TFALSE;
+}
+
+inline TBOOL AEnemy::Unk7F0CF0BC()
+{
+    return TFALSE;
+}
+
+inline TBOOL AEnemy::Unk7F0CF0C4()
+{
+    return TTRUE;
+}
+
+inline TBOOL AEnemy::Unk7F0CF0CC()
+{
+    return TFALSE;
 }
 
 inline void AEnemy::Unk7F0CF0D4()
 {
 }
 
+inline TBOOL AEnemy::Unk7F0CF0D8()
+{
+    return TTRUE;
+}
+
 inline void AEnemy::Unk7F0CF0E0()
 {
+}
+
+inline TBOOL AEnemy::Unk7F0CF0E4()
+{
+    return TTRUE;
 }
 
 inline void AEnemy::Unk7F0CF0EC()
 {
 }
 
+inline TBOOL AEnemy::Unk7F0CF0F0()
+{
+    return TTRUE;
+}
+
 inline void AEnemy::Unk7F0CF0F8()
 {
+}
+
+inline TBOOL AEnemy::Unk7F0CF12C()
+{
+    return TFALSE;
 }
 
 inline void AEnemy::Unk7F0CF134()

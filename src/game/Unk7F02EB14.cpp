@@ -8,6 +8,7 @@
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TEvent.h"
 
 class TMesh {
 public:
@@ -32,8 +33,11 @@ class TUnk7F02EB14 {
 public:
     TUINT8 m_aUnk00[0xC];
     TUnk7F030D20Data *m_pUnk0C;
+    TUINT8 m_aUnk10[0x24];
+    TGenericEmitter m_oEmitter;
 
     void *Unk7F030D20();
+    void Unk7F02F8B8();
 };
 
 void *TUnk7F02EB14::Unk7F030D20()
@@ -100,7 +104,9 @@ TINT TTextureStack::Unk7F05AA38()
 
 class TMaterialTableEntry {
 public:
-    TUINT8 m_aUnk00[0x28];
+    TUINT8 m_aUnk00[8];
+    void *m_pUnk08;
+    TUINT8 m_aUnk0C[0x1C];
 };
 
 class TMaterialLibrary {
@@ -109,6 +115,7 @@ public:
     TMaterialTableEntry *m_pEntries;
 
     TMaterialTableEntry &GetEntry(TINT a_iIndex);
+    void *Unk7F032660(TINT a_iIndex);
 };
 
 TMaterialTableEntry &TMaterialLibrary::GetEntry(TINT a_iIndex)
@@ -127,4 +134,43 @@ public:
 void TUnk7F033410::Unk7F03359C(TINT a_iValue)
 {
     m_iUnk160 = a_iValue;
+}
+
+void TUnk7F02EB14::Unk7F02F8B8()
+{
+    TINT iData;
+    m_oEmitter.Throw(&iData);
+}
+
+class ATextureLibraryManager {
+public:
+    void *Unk7F031540(void *a_pArg) __asm__("fn_7F031540");
+    void *Unk7F0313AC(void *a_pArg);
+};
+
+void *ATextureLibraryManager::Unk7F0313AC(void *a_pArg)
+{
+    return Unk7F031540(a_pArg);
+}
+
+void *TMaterialLibrary::Unk7F032660(TINT a_iIndex)
+{
+    return m_pEntries[a_iIndex].m_pUnk08;
+}
+
+class TUnk7F032A38 {
+public:
+    TINT m_iUnk00;
+    TFLOAT m_fUnk04;
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
+    TINT m_iUnk10;
+
+    void Unk7F032A08();
+};
+
+void TUnk7F032A38::Unk7F032A08()
+{
+    m_iUnk0C = 3;
+    m_iUnk10 = 0;
 }

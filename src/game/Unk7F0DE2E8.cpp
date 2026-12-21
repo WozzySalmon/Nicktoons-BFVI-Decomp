@@ -20,9 +20,17 @@ public:
     TFLOAT m_fUnk18;
     TUINT8 m_aUnk1C[0x4];
     TFLOAT m_fUnk20;
-    TUINT8 m_aUnk24[0x8];
+    TFLOAT m_fUnk24;
+    TUINT8 m_aUnk28[0x4];
     TFLOAT m_fUnk2C;
     TINT m_iUnk30;
+    TUINT8 m_aUnk34[0xBC - 0x34];
+    TFLOAT m_fUnkBC;
+    TFLOAT m_fUnkC0;
+    TUINT8 m_aUnkC4[0xC8 - 0xC4];
+    TFLOAT m_fUnkC8;
+    TUINT8 m_aUnkCC[0xD0 - 0xCC];
+    TFLOAT m_fUnkD0;
 };
 
 class TUnk7F0DE2E8Outer {
@@ -34,6 +42,8 @@ public:
 class AEnemy : public TObject {
 public:
     virtual ~AEnemy();
+    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
     static TClass ms_oClass;
 };
 
@@ -54,11 +64,24 @@ public:
     TFLOAT Unk7F0DF444();
     TFLOAT Unk7F0DF454();
     TINT Unk7F0DF464();
+    void Unk7F0DF07C();
+    TBOOL Unk7F0DEED0();
+    void Unk7F0DE968();
+    void Unk7F0DEEAC();
+    void Unk7F0DEEF0();
+    TFLOAT Unk7F0DF474();
+    TFLOAT Unk7F0DF510();
+    TFLOAT Unk7F0DF520();
+    TFLOAT Unk7F0DF530();
+    TFLOAT Unk7F0DF540();
     TINT Unk7F0DF66C();
 
     TUINT8 m_aUnk[0x74];
     TUnk7F0DE2E8Outer *m_pUnk78;
-    TUINT8 m_aUnk7C[0x194];
+    TUINT8 m_aUnk7C[0x1FC - 0x7C];
+    TINT m_iUnk1FC;
+    TFLOAT m_fUnk200;
+    TUINT8 m_aUnk204[0x210 - 0x204];
 };
 
 TClass *ARockMonster::GetClass() const { return &ms_oClass; }
@@ -79,4 +102,18 @@ TFLOAT ARockMonster::Unk7F0DF434() { return m_pUnk78->m_pUnk14->m_fUnk18; }
 TFLOAT ARockMonster::Unk7F0DF444() { return m_pUnk78->m_pUnk14->m_fUnk20; }
 TFLOAT ARockMonster::Unk7F0DF454() { return m_pUnk78->m_pUnk14->m_fUnk10; }
 TINT ARockMonster::Unk7F0DF464() { return m_pUnk78->m_pUnk14->m_iUnk30; }
+void ARockMonster::Unk7F0DF07C()
+{
+    m_iUnk1FC = 0;
+    m_fUnk200 = 0.0f;
+}
+TBOOL ARockMonster::Unk7F0DEED0() { return Unk7F0C471C(); }
+void ARockMonster::Unk7F0DE968() { SetState(0x1e); }
+void ARockMonster::Unk7F0DEEAC() { SetState(0x20); }
+void ARockMonster::Unk7F0DEEF0() { SetState(0x21); }
+TFLOAT ARockMonster::Unk7F0DF474() { return m_pUnk78->m_pUnk14->m_fUnk24; }
+TFLOAT ARockMonster::Unk7F0DF510() { return m_pUnk78->m_pUnk14->m_fUnkD0; }
+TFLOAT ARockMonster::Unk7F0DF520() { return m_pUnk78->m_pUnk14->m_fUnkBC; }
+TFLOAT ARockMonster::Unk7F0DF530() { return m_pUnk78->m_pUnk14->m_fUnkC0; }
+TFLOAT ARockMonster::Unk7F0DF540() { return m_pUnk78->m_pUnk14->m_fUnkC8; }
 TINT ARockMonster::Unk7F0DF66C() { return 6; }

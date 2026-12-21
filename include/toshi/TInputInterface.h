@@ -108,32 +108,32 @@ public:
         TFLOAT fRepeatTime; // 0x8
     };
 
-    TInputDevice() __asm__("fn_7F187A78");
+    TInputDevice();
     virtual ~TInputDevice() = 0;
 
     virtual TBOOL Acquire() = 0;
     virtual TBOOL Unacquire() = 0;
     virtual void Release() = 0;
     virtual void Update(TFLOAT a_fDeltaTime) = 0;
-    virtual TBOOL Flush() __asm__("fn_7F188198");
+    virtual TBOOL Flush();
     virtual TINT ProcessEvents(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime) = 0;
     virtual TINT GetButtonCount() const = 0;
     virtual TINT GetAxisCount() const = 0;
     virtual TBOOL GetDoodadProperties(Doodad a_iDoodad, DoodadProperties &a_rProperties) const = 0;
-    virtual TBOOL StartRepeat(Doodad a_iDoodad, TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime) __asm__("fn_7F187B94");
-    virtual void StopRepeat(Doodad a_iDoodad) __asm__("fn_7F187DE4");
-    virtual void StopAllRepeats() __asm__("fn_7F187F20");
-    virtual TBOOL IsForceFeedbackDevice() __asm__("fn_7F1881A0");
+    virtual TBOOL StartRepeat(Doodad a_iDoodad, TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime);
+    virtual void StopRepeat(Doodad a_iDoodad);
+    virtual void StopAllRepeats();
+    virtual TBOOL IsForceFeedbackDevice();
     virtual const TCHAR *GetButtonFromDoodad(Doodad a_iDoodad) const = 0;
     virtual TBOOL IsDown(Doodad a_iDoodad) const = 0;
     virtual TINT GetAxisInt(Doodad a_iDoodad, TINT a_iAxis) const = 0;
     virtual TFLOAT GetAxisFloat(Doodad a_iDoodad, TINT a_iAxis) const = 0;
     virtual TBOOL IsEnabled() const = 0;
-    virtual void ThrowRepeatEvent(EventEmitter &a_rEmitter, RepeatInfo *a_pRepeatInfo, TFLOAT a_fDeltaTime) __asm__("fn_7F1880B8");
+    virtual void ThrowRepeatEvent(EventEmitter &a_rEmitter, RepeatInfo *a_pRepeatInfo, TFLOAT a_fDeltaTime);
 
     // Stripped from the retail binary (the vtable unit would emit a copy).
     TSTRIPPED TBOOL IsAcquired() const;
-    void SetInputInterface(TInputInterface *a_pInterface) __asm__("fn_7F187B8C");
+    void SetInputInterface(TInputInterface *a_pInterface);
 
 protected:
     TINT ProcessRepeats(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime);

@@ -16,7 +16,7 @@ public:
 struct TUnk7F116E94Data {
     TUINT8 m_aUnk00[0x04];
     TINT m_iUnk04;
-    TUINT8 m_aUnk08[0x04];
+    TINT m_iUnk08;
     TFLOAT m_fUnk0C;
     TFLOAT m_fUnk10;
     TFLOAT m_fUnk14;
@@ -24,6 +24,8 @@ struct TUnk7F116E94Data {
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;
+    TUINT8 m_aUnk28[0x54];
+    TFLOAT m_fUnk7C;
 };
 
 struct TUnk7F116E94Holder {
@@ -47,9 +49,19 @@ public:
     virtual TFLOAT Unk7F1171B8();
     virtual TFLOAT Unk7F1171C8();
     virtual TFLOAT Unk7F1171D8();
+    virtual TFLOAT Unk7F1171E8();
+    virtual TFLOAT Unk7F1171F8();
+    virtual TFLOAT Unk7F117208();
     virtual const TINT *Unk7F117218();
     virtual const TINT *Unk7F117224();
+    virtual TINT Unk7F117984(TINT a_iValue);
+    virtual TINT Unk7F1179A0(TINT a_iValue);
+    virtual TFLOAT Unk7F117A48();
+    virtual TINT Unk7F117AB0(TINT a_iValue);
+    virtual TINT Unk7F117AC0(TINT a_iValue);
+    virtual TINT Unk7F117AD0();
     virtual TINT Unk7F11807C();
+    virtual TINT Unk7F1180B0(TINT a_iValue);
     virtual TINT Unk7F11815C();
     virtual TINT Unk7F118164();
 
@@ -74,8 +86,33 @@ TFLOAT ASam::Unk7F1171A8() { return m_pUnk78->m_pUnk14->m_fUnk0C; }
 TFLOAT ASam::Unk7F1171B8() { return m_pUnk78->m_pUnk14->m_fUnk10; }
 TFLOAT ASam::Unk7F1171C8() { return m_pUnk78->m_pUnk14->m_fUnk14; }
 TFLOAT ASam::Unk7F1171D8() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
+TFLOAT ASam::Unk7F1171E8() { return m_pUnk78->m_pUnk14->m_fUnk20; }
+TFLOAT ASam::Unk7F1171F8() { return m_pUnk78->m_pUnk14->m_fUnk24; }
+TFLOAT ASam::Unk7F117208() { return m_pUnk78->m_pUnk14->m_fUnk18; }
 const TINT *ASam::Unk7F117218() { return lbl_800648C4; }
 const TINT *ASam::Unk7F117224() { return lbl_800649A8; }
+TINT ASam::Unk7F117984(TINT a_iValue) { return a_iValue == 0x19 || a_iValue == 0x1c; }
+TINT ASam::Unk7F1179A0(TINT a_iValue)
+{
+    switch (a_iValue) {
+    case 0x17:
+    case 0x18:
+    case 0x19:
+    case 0x1a:
+    case 0x1b:
+    case 0x1c:
+    case 0x1d:
+    case 0x1e:
+        return 1;
+    default:
+        return 0;
+    }
+}
+TFLOAT ASam::Unk7F117A48() { return m_pUnk78->m_pUnk14->m_fUnk7C; }
+TINT ASam::Unk7F117AB0(TINT a_iValue) { return a_iValue == 0x1f; }
+TINT ASam::Unk7F117AC0(TINT a_iValue) { return a_iValue == 0x1f; }
+TINT ASam::Unk7F117AD0() { return m_pUnk78->m_pUnk14->m_iUnk08; }
 TINT ASam::Unk7F11807C() { return 2; }
+TINT ASam::Unk7F1180B0(TINT a_iValue) { return (TUINT)(a_iValue - 0x54) < 2; }
 TINT ASam::Unk7F11815C() { return 4; }
 TINT ASam::Unk7F118164() { return 1; }

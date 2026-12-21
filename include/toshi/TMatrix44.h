@@ -80,7 +80,7 @@ public:
         return *this;
     }
     // this = a_rcLeft * a_rcRight.
-    void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight);
+    void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight) __asm__("fn_7F16CACC");
     // this = this * a_rcRight (OpenBarnyard's, out of line there; inline
     // here: AModelInstance and TUnk7F059C10 copy the matrix inline).
     void Multiply(const TMatrix44 &a_rcRight)
@@ -114,15 +114,15 @@ public:
     // product points away from the forward row).
     TBOOL Unk7F292E54() const;
     void SetTranslationOnly(const TVector3 &a_rcTranslation) TSTRIPPED;
-    void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
+    void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F16CC20");
     void Scale(const TVector4 &a_rcScalars);
     // Calls RotateX, RotateY and RotateZ in order (OpenToshi's Rotate).
     void Rotate(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     // Rotations about one axis (OpenToshi's; TTransformObject's Euler mode
     // calls them in its axis order).
-    void RotateX(TFLOAT a_fAngle);
-    void RotateY(TFLOAT a_fAngle);
-    void RotateZ(TFLOAT a_fAngle);
+    void RotateX(TFLOAT a_fAngle) __asm__("fn_7F16CD24");
+    void RotateY(TFLOAT a_fAngle) __asm__("fn_7F16CDC4");
+    void RotateZ(TFLOAT a_fAngle) __asm__("fn_7F16CE64");
     // Three more functions with the same code as RotateX, RotateY and
     // RotateZ, in that order; the game's code calls these.
     void Unk7F293218(TFLOAT a_fAngle);
@@ -132,7 +132,8 @@ public:
     // chooses the remaining axis (OpenToshi's LookAtDirection).
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp);
     // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
-    static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
+    static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
+        __asm__("fn_7F16D28C");
     static void TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
     // Transforms a_rVector in place (an inline over the static one; see
     // AWeaponWaterSpray, whose call forms the matrix address at the call).
@@ -151,11 +152,11 @@ public:
     // The rotation of a_rcMatrix as a quaternion (OpenToshi's MatToQuat).
     static void Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix);
     // Sets the rotation part from a quaternion and clears the rest.
-    TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat);
+    TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat) __asm__("fn_7F16D910");
     // this = a_rcParent with the rotation a_rcQuat and the translation
     // a_rcTranslation (OpenToshi's PushQuaternion).
     TMatrix44 &PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent,
-                              const TVector3 &a_rcTranslation);
+                              const TVector3 &a_rcTranslation) __asm__("fn_7F16D9D8");
 
     // A row as a vector (OpenBarnyard's).
     TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) { return *(TVector4 *)((TUINT8 *)this + a_iIndex * 0x10); }
@@ -200,6 +201,7 @@ public:
     const TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) const { return *(const TVector3 *)((const TUINT8 *)this + a_iIndex * 0x10); }
     TVector3 &GetTranslation3() { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
     const TVector3 &GetTranslation3() const { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
+    void SetTranslation3(const TVector3 &a_rTranslation) { GetTranslation3() = a_rTranslation; }
 
     TFLOAT m_f11, m_f12, m_f13, m_f14; // 0x0
     TFLOAT m_f21, m_f22, m_f23, m_f24; // 0x10

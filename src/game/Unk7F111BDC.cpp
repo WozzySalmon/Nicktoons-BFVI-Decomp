@@ -15,8 +15,22 @@ public:
 
 class TUnk7F112648Data {
 public:
-    TUINT8 m_aUnk[0xac];
+    TUINT8 m_aUnk00[0x04];
+    TFLOAT m_fUnk04;
+    TUINT8 m_aUnk08[0x48];
+    TFLOAT m_fUnk50;
+    TUINT8 m_aUnk54[0x58];
     TINT m_iUnkAC;
+    TINT m_iUnkB0;
+    TUINT8 m_aUnkB4[0x08];
+    TFLOAT m_fUnkBC;
+    TFLOAT m_fUnkC0;
+    TFLOAT m_fUnkC4;
+    TFLOAT m_fUnkC8;
+    TFLOAT m_fUnkCC;
+    TFLOAT m_fUnkD0;
+    TINT m_iUnkD4;
+    TINT m_iUnkD8;
 };
 
 class TUnk7F112648Object {
@@ -37,8 +51,18 @@ public:
     virtual TBOOL Unk7F1125E8(TINT a_iUnk);
     virtual TBOOL Unk7F1125F8(TINT a_iUnk);
     virtual TINT Unk7F112648();
+    TFLOAT Unk7F112658();
+    TFLOAT Unk7F112668();
+    TFLOAT Unk7F112678();
+    TFLOAT Unk7F112688();
+    TFLOAT Unk7F112698();
+    TFLOAT Unk7F1126A8();
+    TFLOAT Unk7F1126B8();
     virtual const TINT *Unk7F1126C8();
     virtual const TINT *Unk7F1126D4();
+    TINT Unk7F1126E0();
+    TBOOL Unk7F1126F0(TINT a_iUnk);
+    TFLOAT Unk7F112704();
     virtual TINT Unk7F112714();
     virtual TINT Unk7F112E64();
     virtual TINT Unk7F112F44();
@@ -83,6 +107,41 @@ TINT APatrick::Unk7F112648()
     return m_pUnk78->m_pUnk14->m_iUnkAC;
 }
 
+TFLOAT APatrick::Unk7F112658()
+{
+    return m_pUnk78->m_pUnk14->m_fUnk04;
+}
+
+TFLOAT APatrick::Unk7F112668()
+{
+    return m_pUnk78->m_pUnk14->m_fUnkBC;
+}
+
+TFLOAT APatrick::Unk7F112678()
+{
+    return m_pUnk78->m_pUnk14->m_fUnkC0;
+}
+
+TFLOAT APatrick::Unk7F112688()
+{
+    return m_pUnk78->m_pUnk14->m_fUnkC8;
+}
+
+TFLOAT APatrick::Unk7F112698()
+{
+    return m_pUnk78->m_pUnk14->m_fUnkCC;
+}
+
+TFLOAT APatrick::Unk7F1126A8()
+{
+    return m_pUnk78->m_pUnk14->m_fUnkD0;
+}
+
+TFLOAT APatrick::Unk7F1126B8()
+{
+    return m_pUnk78->m_pUnk14->m_fUnkC4;
+}
+
 const TINT *APatrick::Unk7F1126C8()
 {
     return lbl_80062DE4;
@@ -91,6 +150,21 @@ const TINT *APatrick::Unk7F1126C8()
 const TINT *APatrick::Unk7F1126D4()
 {
     return lbl_80062EC8;
+}
+
+TINT APatrick::Unk7F1126E0()
+{
+    return m_pUnk78->m_pUnk14->m_iUnkB0;
+}
+
+TBOOL APatrick::Unk7F1126F0(TINT a_iUnk)
+{
+    return a_iUnk == 0x20 || a_iUnk == 0x21;
+}
+
+TFLOAT APatrick::Unk7F112704()
+{
+    return m_pUnk78->m_pUnk14->m_fUnk50;
 }
 
 TINT APatrick::Unk7F112714()

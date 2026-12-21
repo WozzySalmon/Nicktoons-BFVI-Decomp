@@ -6,11 +6,22 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
 
-class AEnemy : public TObject {
+class AWildBoar;
+
+class TUnk7F142298 {
 public:
-    virtual ~AEnemy();
-    static TClass ms_oClass;
+    TUnk7F142298(AWildBoar *a_pOwner) __asm__("fn_7F142298");
+
+    TUINT8 m_aUnk[0xF0];
+};
+
+class TUnk7F1424D4 {
+public:
+    TUnk7F1424D4(AWildBoar *a_pOwner) __asm__("fn_7F1424D4");
+
+    TUINT8 m_aUnk[0x50];
 };
 
 struct TUnk7F140DF0Sub {
@@ -30,27 +41,173 @@ struct TUnk7F140DF0Ref {
     TUnk7F140DF0Sub *m_pUnk14;
 };
 
+class AEnemy : public TObject {
+public:
+    virtual ~AEnemy();
+    virtual void Unk7F0D9E14(TFLOAT a_fDeltaTime) __asm__("fn_7F0CCA5C");
+    virtual void Unk7F0CCCF0() __asm__("fn_7F0CCCF0");
+    virtual void Unk7F141710() __asm__("fn_7F0CC740");
+    virtual void Unk7F0CC7CC() __asm__("Unk7F0CC7CC__6AEnemy");
+    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
+    virtual void Unk7F0CC7D0() __asm__("fn_7F0CC7D0");
+    virtual void Unk7F0C23A4() __asm__("fn_7F0C23A4");
+    virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
+    virtual void Unk7F0CCBB0(TBOOL a_bUnk) __asm__("fn_7F0CCBB0");
+    virtual void Unk7F0C4280(const TVector4 &a_rVec) __asm__("fn_7F0C4280");
+    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
+    virtual void Unk7F0C289C() __asm__("fn_7F0C289C");
+    virtual void Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
+    virtual void *Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
+    virtual void Unk7F0C4A00() __asm__("Unk7F0C4A00__11ACharEntity");
+    virtual void *Unk7F0CC400() __asm__("fn_7F0CC400");
+    virtual void Unk7F1419EC(TINT a_iUnk, TINT *a_pState) __asm__("fn_7F0CDE50");
+    virtual void Unk7F0C457C() __asm__("fn_7F0C457C");
+    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
+    virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
+    virtual void *Unk7F0C4A08() __asm__("Unk7F0C4A08__11ACharEntity");
+    virtual void Unk7F0C4A10() __asm__("fn_7F0C4A10");
+    virtual void Unk7F0CE2BC() __asm__("fn_7F0CE2BC");
+    virtual void Unk7F0CED54() __asm__("fn_7F0CED54");
+    virtual void Unk7F0C29C4() __asm__("fn_7F0C29C4");
+    virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
+    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
+    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
+    virtual void Unk7F0CF084() __asm__("Unk7F0CF084__6AEnemy");
+    virtual void Unk7F0CF08C() __asm__("Unk7F0CF08C__6AEnemy");
+    virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual void Unk7F0DA12C(TINT a_iUnk) __asm__("fn_7F0CD228");
+    virtual void Unk7F0D9F88(TINT a_iUnk) __asm__("fn_7F0CCE84");
+    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
+    virtual TINT Unk7F141928() = 0;
+    virtual void *Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
+    virtual void *Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity");
+    virtual void *Unk7F0C4848() __asm__("fn_7F0C4848");
+    virtual TFLOAT Unk7F1419A8() __asm__("fn_7F0C4A1C");
+    virtual TFLOAT Unk7F141948() __asm__("fn_7F0C4A28");
+    virtual TFLOAT Unk7F14197C() __asm__("fn_7F0C4A34");
+    virtual TFLOAT Unk7F1419D0() __asm__("fn_7F0CED24");
+    virtual void Unk7F0D9E90(TINT a_iUnk) __asm__("fn_7F0CDC24");
+    virtual void Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
+    virtual void Unk7F0C3DF0() __asm__("fn_7F0C3DF0");
+    virtual void Unk7F0C3E38() __asm__("fn_7F0C3E38");
+    virtual TINT Unk7F141938() = 0;
+    virtual TINT Unk7F142230() __asm__("fn_7F0C4A5C");
+    virtual void Unk7F142160(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0C431C");
+    virtual void Unk7F0CD290(TINT a_iState) __asm__("fn_7F0CD290");
+    virtual void Unk7F141898() = 0;
+    virtual void Unk7F1418E0() = 0;
+    virtual void Unk7F0C2F78() __asm__("fn_7F0C2F78");
+    virtual void Unk7F0C3440() __asm__("fn_7F0C3440");
+    virtual void Unk7F0CE280() __asm__("fn_7F0CE280");
+    virtual void Unk7F0C3174() __asm__("fn_7F0C3174");
+    virtual void Unk7F0D9F10() __asm__("fn_7F0CDD24");
+    virtual void Unk7F0CE6C0() __asm__("fn_7F0CE6C0");
+    virtual void Unk7F0C3F20() __asm__("fn_7F0C3F20");
+    virtual void Unk7F0C3F50() __asm__("fn_7F0C3F50");
+    virtual void Unk7F0CD31C() __asm__("fn_7F0CD31C");
+    virtual TFLOAT Unk7F1419E0() __asm__("fn_7F0C4A88");
+    virtual void Unk7F0C4A94() __asm__("Unk7F0C4A94__11ACharEntity");
+    virtual void Unk7F0CE4F0() __asm__("fn_7F0CE4F0");
+    virtual TINT Unk7F141F84() __asm__("fn_7F0CE514");
+    virtual void Unk7F0CE5BC() __asm__("fn_7F0CE5BC");
+    virtual void Unk7F0CE5E0() __asm__("fn_7F0CE5E0");
+    virtual void Unk7F141DC4() __asm__("fn_7F0CE63C");
+    virtual void Unk7F0CF0CC() __asm__("Unk7F0CF0CC__6AEnemy");
+    virtual void Unk7F0C4ABC() __asm__("Unk7F0C4ABC__11ACharEntity");
+    virtual void Unk7F0C4AC0() __asm__("Unk7F0C4AC0__11ACharEntity");
+    virtual void Unk7F0C3380() __asm__("fn_7F0C3380");
+    virtual void Unk7F0C33BC() __asm__("fn_7F0C33BC");
+    virtual void Unk7F0C4AC8() __asm__("Unk7F0C4AC8__11ACharEntity");
+    virtual void Unk7F0C4ACC() __asm__("fn_7F0C4ACC");
+    virtual void Unk7F0CE758() __asm__("fn_7F0CE758");
+    virtual void Unk7F0CE7B0() __asm__("fn_7F0CE7B0");
+    virtual TINT Unk7F142238() = 0;
+    virtual void Unk7F0D9D4C(void *a_pUnk1, TBOOL a_bUnk2) __asm__("fn_7F0CC864");
+    virtual TBOOL Unk7F0D9E54() __asm__("Unk7F0CF07C__6AEnemy");
+    virtual void Unk7F0CE208() __asm__("fn_7F0CE208");
+    virtual void Unk7F0CF094() __asm__("Unk7F0CF094__6AEnemy");
+    virtual TINT Unk7F1419B8() __asm__("Unk7F0CF098__6AEnemy");
+    virtual void Unk7F0CF0A0() __asm__("fn_7F0CF0A0");
+    virtual void Unk7F0CED44() __asm__("fn_7F0CED44");
+    virtual void Unk7F0CE184() __asm__("fn_7F0CE184");
+    virtual void Unk7F0CF0AC() __asm__("fn_7F0CF0AC");
+    virtual void Unk7F0CF0BC() __asm__("Unk7F0CF0BC__6AEnemy");
+    virtual void Unk7F0CF0C4() __asm__("Unk7F0CF0C4__6AEnemy");
+    virtual void Unk7F0CCE74() __asm__("fn_7F0CCE74");
+    virtual void Unk7F0CCC30() __asm__("fn_7F0CCC30");
+    virtual void Unk7F0CCC80() __asm__("fn_7F0CCC80");
+    virtual void Unk7F0CE580() __asm__("fn_7F0CE580");
+    virtual void Unk7F0CE5A4() __asm__("fn_7F0CE5A4");
+    virtual void Unk7F0CF0D4() __asm__("Unk7F0CF0D4__6AEnemy");
+    virtual void Unk7F0CF0D8() __asm__("Unk7F0CF0D8__6AEnemy");
+    virtual void Unk7F141F8C() __asm__("Unk7F0CF0E0__6AEnemy");
+    virtual TBOOL Unk7F141FB0() __asm__("Unk7F0CF0E4__6AEnemy");
+    virtual void Unk7F0CF0EC() __asm__("Unk7F0CF0EC__6AEnemy");
+    virtual void Unk7F0CF0F0() __asm__("Unk7F0CF0F0__6AEnemy");
+    virtual void Unk7F0CF0F8() __asm__("Unk7F0CF0F8__6AEnemy");
+    virtual void Unk7F0CEB54() __asm__("fn_7F0CEB54");
+    virtual void Unk7F0CEB78() __asm__("fn_7F0CEB78");
+    virtual void Unk7F0CD4FC() __asm__("fn_7F0CD4FC");
+    virtual void Unk7F0CF0FC() __asm__("fn_7F0CF0FC");
+    virtual void Unk7F0CF108() __asm__("fn_7F0CF108");
+    virtual void Unk7F0CF114() __asm__("fn_7F0CF114");
+    virtual void Unk7F0CF120() __asm__("fn_7F0CF120");
+    virtual void Unk7F0CF12C() __asm__("Unk7F0CF12C__6AEnemy");
+    virtual void Unk7F0CF134() __asm__("Unk7F0CF134__6AEnemy");
+    virtual TFLOAT Unk7F1419C0() __asm__("fn_7F0CED34");
+    virtual void Unk7F0CE474(TFLOAT a_fUnk) __asm__("fn_7F0CE474");
+    virtual void Unk7F0CEC04() __asm__("fn_7F0CEC04");
+    virtual void Unk7F0CF138() __asm__("fn_7F0CF138");
+    virtual void Unk7F0CF140() __asm__("Unk7F0CF140__6AEnemy");
+
+    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+    TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");
+
+    static TClass ms_oClass;
+};
+
 class AWildBoar : public AEnemy {
     TDECLARE_CLASS();
 
 public:
     virtual ~AWildBoar();
+    virtual void Unk7F141710();
+    virtual void Unk7F1419EC(TINT a_iUnk, TINT *a_pState);
     virtual TINT Unk7F141928();
-    virtual TINT Unk7F141938();
     virtual TFLOAT Unk7F1419A8();
-    virtual TINT Unk7F1419B8();
-    virtual TFLOAT Unk7F1419C0();
+    virtual TFLOAT Unk7F141948();
+    virtual TFLOAT Unk7F14197C();
     virtual TFLOAT Unk7F1419D0();
+    virtual TINT Unk7F141938();
+    virtual TINT Unk7F142230();
+    virtual void Unk7F142160(TINT a_iUnk, void *a_pUnk);
+    virtual void Unk7F141898();
+    virtual void Unk7F1418E0();
     virtual TFLOAT Unk7F1419E0();
     virtual TINT Unk7F141F84();
-    virtual TINT Unk7F142230();
+    virtual void Unk7F141DC4();
     virtual TINT Unk7F142238();
+    virtual TINT Unk7F1419B8();
+    virtual void Unk7F141F8C();
+    virtual TBOOL Unk7F141FB0();
+    virtual TFLOAT Unk7F1419C0();
 
     AWildBoar() __asm__("fn_7F141674");
 
     TUINT8 m_aUnk04[0x74];
     TUnk7F140DF0Ref *m_pUnk78;
-    TUINT8 m_aUnk7C[0x194];
+    TUINT8 m_aUnk7C[0x15C - 0x7C];
+    TUnk7F142298 *m_pUnk15C;
+    TUnk7F1424D4 *m_pUnk160;
+    TUINT8 m_aUnk164[0x1F0 - 0x164];
+    TFLOAT m_fUnk1F0;
+    TFLOAT m_fUnk1F4;
+    TFLOAT m_fUnk1F8;
+    TFLOAT m_fUnk1FC;
+    TINT m_iUnk200;
+    TINT m_iUnk204;
+    TFLOAT m_fUnk208;
+    TUINT8 m_aUnk20C[0x4];
 };
 
 TClass *AWildBoar::GetClass() const { return &ms_oClass; }
@@ -112,4 +269,59 @@ TINT AWildBoar::Unk7F142230()
 TINT AWildBoar::Unk7F142238()
 {
     return 0x16;
+}
+
+void AWildBoar::Unk7F141710()
+{
+    AEnemy::Unk7F141710();
+}
+
+void AWildBoar::Unk7F1419EC(TINT a_iUnk, TINT *a_pState)
+{
+    if (*a_pState == 5 || *a_pState == 7) {
+        if (m_fUnk1FC > 0.0f)
+            return;
+        m_fUnk1FC = 2.5f;
+    }
+    AEnemy::Unk7F1419EC(a_iUnk, a_pState);
+}
+
+TFLOAT AWildBoar::Unk7F14197C()
+{
+    return m_pUnk78->m_pUnk14->m_fUnk18 * (1.0f - m_fUnk1F4) + m_pUnk78->m_pUnk14->m_fUnk1C * m_fUnk1F4;
+}
+
+TFLOAT AWildBoar::Unk7F141948()
+{
+    return Unk7F14197C();
+}
+
+void AWildBoar::Unk7F142160(TINT a_iUnk, void *a_pUnk)
+{
+    Unk7F0CD290(1);
+}
+
+void AWildBoar::Unk7F141898()
+{
+    m_pUnk15C = new TUnk7F142298(this);
+}
+
+void AWildBoar::Unk7F1418E0()
+{
+    m_pUnk160 = new TUnk7F1424D4(this);
+}
+
+void AWildBoar::Unk7F141DC4()
+{
+    SetState(3);
+}
+
+void AWildBoar::Unk7F141F8C()
+{
+    SetState(0x12);
+}
+
+TBOOL AWildBoar::Unk7F141FB0()
+{
+    return AEnemy::Unk7F0C21CC();
 }

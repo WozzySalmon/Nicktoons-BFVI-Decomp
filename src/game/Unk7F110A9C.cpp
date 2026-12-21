@@ -14,9 +14,17 @@ public:
 };
 
 struct TUnk7F111884Inner {
-    TUINT8 m_aUnk00[0x70];
+    TUINT8 m_aUnk00[0x4];
+    TFLOAT m_fUnk04;
+    TFLOAT m_fUnk08;
+    TFLOAT m_fUnk0C;
+    TFLOAT m_fUnk10;
+    TFLOAT m_fUnk14;
+    TFLOAT m_fUnk18;
+    TUINT8 m_aUnk1C[0x70 - 0x1c];
     TFLOAT m_fUnk70;
-    TUINT8 m_aUnk74[0x8];
+    TUINT8 m_aUnk74[0x4];
+    TINT m_iUnk78;
     TINT m_iUnk7C;
 };
 
@@ -42,6 +50,16 @@ public:
     const TINT *Unk7F11190C();
     const TINT *Unk7F111918();
     TINT Unk7F111924();
+    TFLOAT Unk7F111974();
+    TFLOAT Unk7F111984();
+    TFLOAT Unk7F111994();
+    TFLOAT Unk7F1119A4();
+    TFLOAT Unk7F1119B4();
+    TFLOAT Unk7F1119C4();
+    TINT Unk7F1119D4();
+    TBOOL Unk7F1117C0(TINT a_iUnk);
+    TBOOL Unk7F1117DC(TINT a_iUnk);
+    TBOOL Unk7F111A70(TINT a_iUnk);
     TINT Unk7F111A34();
     TINT Unk7F111A3C();
     TINT Unk7F111B74();
@@ -69,6 +87,30 @@ TBOOL ADanny::Unk7F1118C4(TINT a_iUnk) { return a_iUnk == 0x1f; }
 const TINT *ADanny::Unk7F11190C() { return lbl_80062770; }
 const TINT *ADanny::Unk7F111918() { return lbl_80062854; }
 TINT ADanny::Unk7F111924() { return m_pUnk78->m_pUnk14->m_iUnk7C; }
+TFLOAT ADanny::Unk7F111974() { return m_pUnk78->m_pUnk14->m_fUnk04; }
+TFLOAT ADanny::Unk7F111984() { return m_pUnk78->m_pUnk14->m_fUnk08; }
+TFLOAT ADanny::Unk7F111994() { return m_pUnk78->m_pUnk14->m_fUnk10; }
+TFLOAT ADanny::Unk7F1119A4() { return m_pUnk78->m_pUnk14->m_fUnk14; }
+TFLOAT ADanny::Unk7F1119B4() { return m_pUnk78->m_pUnk14->m_fUnk18; }
+TFLOAT ADanny::Unk7F1119C4() { return m_pUnk78->m_pUnk14->m_fUnk0C; }
+TINT ADanny::Unk7F1119D4() { return m_pUnk78->m_pUnk14->m_iUnk78; }
+TBOOL ADanny::Unk7F1117C0(TINT a_iUnk) { return a_iUnk == 0x19 || a_iUnk == 0x1c; }
+TBOOL ADanny::Unk7F1117DC(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x17:
+    case 0x18:
+    case 0x19:
+    case 0x1a:
+    case 0x1b:
+    case 0x1c:
+    case 0x1d:
+    case 0x1e:
+        return 1;
+    }
+    return 0;
+}
+TBOOL ADanny::Unk7F111A70(TINT a_iUnk) { return a_iUnk == 0x42 || a_iUnk == 0x43; }
 TINT ADanny::Unk7F111A34() { return 0; }
 TINT ADanny::Unk7F111A3C() { return 2; }
 TINT ADanny::Unk7F111B74() { return 1; }

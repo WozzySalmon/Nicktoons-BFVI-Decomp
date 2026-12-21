@@ -68,7 +68,7 @@ public:
         return a_fMax * GetFloat();
     }
 
-    void Isaac();
+    void Isaac() __asm__("fn_7F16ED30");
     void RandInit();
 
     TUINT32 m_uiSeed;             // 0x0

@@ -18,13 +18,17 @@ public:
     static TINT String8ToInt(const TCHAR *a_szString); // fn_7F2961E4
     // strcpy, or strncpy when a_iLength isn't -1.
     static TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iLength = -1) __asm__("fn_7F16FB3C");
-    static TINT String8Length(const TCHAR *a_szString) __asm__("fn_7F16FB6C");
+    // strchr: the first a_cChar in a_szString, or TNULL.
+    static const TCHAR *String8FindChar(const TCHAR *a_szString, TCHAR a_cChar);
+    // strstr.
+    static const TCHAR *String8FindString(const TCHAR *a_szString, const TCHAR *a_szFind);
+    static TINT String8Length(const TCHAR *a_szString);
     // vsprintf into a_szString, then a 0 in its last byte (a_iSize - 1).
     static TINT String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...); // fn_7F296078
     // The same with a va_list.
     static TINT String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs);
     // Writes a_iValue in base a_iRadix (10, 8 or 16) into a_szString.
-    static TCHAR *String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("fn_7F16FD60");
+    static TCHAR *String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix);
     // A hash of the text: hash * 5 + each character.
     static TINT String8Hash(const TCHAR *a_szString);
     // tolower.

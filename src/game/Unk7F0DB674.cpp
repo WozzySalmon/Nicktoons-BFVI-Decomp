@@ -23,15 +23,30 @@ struct TUnk7F0DB674Data {
     TFLOAT m_f18;
     TFLOAT m_f1C;
     TUINT32 m_u20;
-    TUINT8 m_aUnk24[0x18];
+    TFLOAT m_f24;
+    TFLOAT m_f28;
+    TFLOAT m_f2C;
+    TFLOAT m_f30;
+    TUINT8 m_aUnk34[8];
     TFLOAT m_f3C;
-    TUINT8 m_aUnk40[8];
+    TINT m_i40;
+    TINT m_i44;
     TFLOAT m_f48;
+    TINT m_i4C;
+    TUINT8 m_aUnk50[0x18];
+    TINT m_i68;
+    TINT m_i6C;
+    TINT m_i70;
 };
 
 struct TUnk7F0DB674Holder {
     TUINT8 m_aUnk00[0x14];
     TUnk7F0DB674Data *m_p14;
+};
+
+struct TUnk7F0DB674Owner {
+    TUINT8 m_aUnk00[0x78];
+    TUnk7F0DB674Holder *m_pUnk78;
 };
 
 class ASandGruntMissile : public ASandGrunt {
@@ -79,3 +94,39 @@ TFLOAT ASandGruntMissile::Unk7F0DC5CC() { return m_pUnk78->m_p14->m_f48; }
 TFLOAT ASandGruntMissile::Unk7F0DC5DC() { return m_pUnk78->m_p14->m_f1C; }
 TBOOL ASandGruntMissile::Unk7F0DC5EC() { return 0; }
 TBOOL ASandGruntMissile::Unk7F0DC6A0() { return 1; }
+
+class TUnk7F0DB674 {
+public:
+    TUnk7F0DB674Owner *m_pOwner;
+    TINT m_iUnk04;
+
+    virtual TINT Unk7F0DB6E0();
+    virtual TINT Unk7F0DB6F4();
+    virtual TINT Unk7F0DB708();
+    virtual TINT Unk7F0DB71C();
+    virtual TINT Unk7F0DB730();
+    virtual TFLOAT Unk7F0DB85C();
+    virtual TFLOAT Unk7F0DB870();
+    virtual TFLOAT Unk7F0DB884();
+    virtual TINT Unk7F0DB898();
+};
+
+TINT TUnk7F0DB674::Unk7F0DB6E0() { return m_pOwner->m_pUnk78->m_p14->m_i68; }
+TINT TUnk7F0DB674::Unk7F0DB6F4() { return m_pOwner->m_pUnk78->m_p14->m_i6C; }
+TINT TUnk7F0DB674::Unk7F0DB708() { return m_pOwner->m_pUnk78->m_p14->m_i70; }
+TINT TUnk7F0DB674::Unk7F0DB71C() { return m_pOwner->m_pUnk78->m_p14->m_i40; }
+TINT TUnk7F0DB674::Unk7F0DB730() { return m_pOwner->m_pUnk78->m_p14->m_i44; }
+TFLOAT TUnk7F0DB674::Unk7F0DB85C() { return m_pOwner->m_pUnk78->m_p14->m_f24; }
+TFLOAT TUnk7F0DB674::Unk7F0DB870() { return m_pOwner->m_pUnk78->m_p14->m_f28; }
+TFLOAT TUnk7F0DB674::Unk7F0DB884() { return m_pOwner->m_pUnk78->m_p14->m_f2C; }
+TINT TUnk7F0DB674::Unk7F0DB898() { return m_pOwner->m_pUnk78->m_p14->m_i4C; }
+
+class TUnk7F0DB938 {
+public:
+    TUnk7F0DB674Owner *m_pOwner;
+    TINT m_iUnk04;
+
+    virtual TFLOAT Unk7F0DB9E8();
+};
+
+TFLOAT TUnk7F0DB938::Unk7F0DB9E8() { return m_pOwner->m_pUnk78->m_p14->m_f30; }

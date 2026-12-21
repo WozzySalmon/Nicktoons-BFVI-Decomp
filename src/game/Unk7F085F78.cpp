@@ -6,14 +6,59 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+#include "toshi/TMatrix44.h"
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
-class TUnk7F082750 {
-public:
-    virtual ~TUnk7F082750();
+extern TMatrix44 lbl_800CFD90;
 
-    TUINT8 m_aUnk[0xC0];
+class TUnk7F082750;
+
+class TUnk7F082750Data {
+public:
+    TUINT8 m_aUnk00[0x10];
+    TVector4 m_oVec10;
+    TVector4 m_oVec20;
+    TUINT8 m_aUnk30[0x10];
+    TMatrix44 m_oMatrix;
+    TINT m_iFlags80;
+    TINT m_iUnk84;
+    TObject *m_pOwner88;
+    TINT m_iUnk8C;
+    TINT m_iUnk90;
+    TFLOAT m_fUnk94;
+    TUINT8 m_aUnk98[0x28];
+};
+
+class TUnk7F07DB04 {
+public:
+    void Unk7F07DB04(TUnk7F082750 *a_pUnk) __asm__("fn_7F07DB04");
+};
+
+extern TUnk7F07DB04 *lbl_80135258;
+
+class TUnk7F082750Base : public TUnk7F082750Data {
+public:
+    virtual ~TUnk7F082750Base();
+};
+
+class TUnk7F082750 : public TUnk7F082750Base {
+public:
+    TUnk7F082750(TObject *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
+    void Unk7F085BA8(TFLOAT a_fValue) __asm__("fn_7F085BA8");
+    void SetVec20AndFlags(const TVector4 &a_rcVec)
+    {
+        m_oVec20 = a_rcVec;
+        m_iFlags80 |= 6;
+    }
+    void SetMatrixAndFlags(const TMatrix44 &a_rcMatrix)
+    {
+        m_oMatrix = a_rcMatrix;
+        m_iFlags80 |= 4;
+    }
+
+    TUINT8 m_aPadC4[0xc];
 };
 
 class TUnk7F07A97C {
@@ -39,7 +84,7 @@ class AOBBTests : public TObject {
     TDECLARE_CLASS();
 
 public:
-    AOBBTests() __asm__("fn_7F085FE8");
+    AOBBTests();
     virtual ~AOBBTests();
 
     TUnk7F082750 *m_pUnk;
@@ -50,6 +95,18 @@ TObject *AOBBTests::CreateTObject() { return (TObject *)new AOBBTests(); }
 TObject *AOBBTests::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AOBBTests(); }
 void AOBBTests::InitialiseClass() {}
 void AOBBTests::DeinitialiseClass() {}
+AOBBTests::AOBBTests()
+{
+    m_pUnk = new TUnk7F082750(this, 0, -1);
+    m_pUnk->m_iUnk8C = -1;
+    m_pUnk->m_oVec10 = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    m_pUnk->SetVec20AndFlags(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+    m_pUnk->SetMatrixAndFlags(lbl_800CFD90);
+    m_pUnk->m_iFlags80 |= 1;
+    m_pUnk->Unk7F085BA8(1000.0f);
+    lbl_80135258->Unk7F07DB04(m_pUnk);
+}
+
 AOBBTests::~AOBBTests()
 {
     RemoveNode(m_pUnk);
