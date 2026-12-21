@@ -11,6 +11,12 @@ public:
     void Unk7F0D17C0(TINT a_iUnk);
     void Unk7F0D2794(void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3, TINT a_iUnk4);
     static void Unk7F0D278C(void *a_pUnk);
+    void Unk7F15EF00(TFLOAT a_f) __asm__("fn_7F15EF00");
+    void Unk7F0CF3C8(TFLOAT a_f);
+    TINT Unk7F0D2B04();
+    void *Unk7F0D2B0C();
+    TINT Unk7F0D2B14();
+    TINT Unk7F0D2B1C();
 
     TUINT32 m_uiUnk00;
     TUINT8 m_aUnk04[0xD8];
@@ -18,6 +24,7 @@ public:
 };
 
 extern void *lbl_8013555C __asm__("lbl_8013555C");
+extern void *lbl_80136950 __asm__("lbl_80136950");
 
 class TUnk7F0AEBDCNode : public T2DList<TUnk7F0AEBDCNode>::Node {
 public:
@@ -50,6 +57,61 @@ void TUnk7F0CF19C::Unk7F0D2794(void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3, TINT 
 void TUnk7F0CF19C::Unk7F0D278C(void *a_pUnk)
 {
     lbl_8013555C = a_pUnk;
+}
+
+void TUnk7F0CF19C::Unk7F0CF3C8(TFLOAT a_f)
+{
+    Unk7F15EF00(a_f);
+}
+
+TINT TUnk7F0CF19C::Unk7F0D2B04()
+{
+    return 0;
+}
+
+void *TUnk7F0CF19C::Unk7F0D2B0C()
+{
+    return lbl_80136950;
+}
+
+TINT TUnk7F0CF19C::Unk7F0D2B14()
+{
+    return 5;
+}
+
+TINT TUnk7F0CF19C::Unk7F0D2B1C()
+{
+    return 0;
+}
+
+template <>
+TBOOL T2DList<TUnk7F0AEBDCNode>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+TBOOL T2DList<AEnemyBehaviourTask>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <>
+T2DList<TUnk7F0AEBDCNode>::Iterator T2DList<TUnk7F0AEBDCNode>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+template <>
+T2DList<TUnk7F0AEBDCNode>::Iterator T2DList<TUnk7F0AEBDCNode>::RBegin() const
+{
+    return Iterator(m_oRoot.m_pPrev);
+}
+
+template <>
+T2DList<AEnemyBehaviourTask>::Iterator T2DList<AEnemyBehaviourTask>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
 }
 
 template <>

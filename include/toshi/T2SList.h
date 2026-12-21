@@ -14,6 +14,7 @@ public:
         Node() { m_pNext = this; }
 
         Node *Next() const { return m_pNext; }
+        TBOOL IsLinked() const;
         void InsertAfter(Node *a_pNode);
 
         Node *m_pNext; // 0x0
@@ -33,6 +34,7 @@ public:
     // made up.
     void InsertBefore(Node *a_pWhere, Node *a_pNode);
     Node *Erase(Node *a_pFrom, Node *a_pTo);
+    Node *Transfer(Node *a_pNode, T2GenericSList &a_rList);
     void Clear();
     TUINT Size() const;
 

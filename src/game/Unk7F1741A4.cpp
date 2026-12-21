@@ -4,7 +4,9 @@
 #pragma implementation "TFileStream.h"
 
 #include <new>
+#include "toshi/T2DList.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/T2SList.h"
 #include "toshi/TDebug.h"
 #include "toshi/TFile.h"
 #include "toshi/TFileStream.h"
@@ -31,6 +33,109 @@ public:
 extern "C" void *fn_80013650(TINT a_iHeap, TUINT a_uiSize);
 extern "C" void fn_8001374C(TINT a_iHeap, void *a_pMem);
 extern "C" TINT fn_800138B4(TINT a_iHeap);
+
+// --- T2GenericSList / T2GenericDList ---
+
+TBOOL T2GenericSList::Node::IsLinked() const
+{
+    return m_pNext != this;
+}
+
+void T2GenericSList::Node::InsertAfter(Node *a_pNode)
+{
+    m_pNext = a_pNode->m_pNext;
+    a_pNode->m_pNext = this;
+}
+
+T2GenericSList::Node *T2GenericSList::FindNodeBefore(Node *a_pNode)
+{
+    Node *pResult = &m_oRoot;
+
+    for (Node *pNode = m_oRoot.m_pNext; pNode != a_pNode; pNode = pNode->m_pNext)
+        pResult = pNode;
+
+    return pResult;
+}
+
+void T2GenericSList::PushBack(Node *a_pNode)
+{
+    Node *pBack = &m_oRoot;
+
+    for (Node *pNode = m_oRoot.m_pNext; pNode != &m_oRoot; pNode = pNode->m_pNext)
+        pBack = pNode;
+
+    a_pNode->InsertAfter(pBack);
+}
+
+T2GenericSList::Node *T2GenericSList::PopFront()
+{
+    Node *pNode = m_oRoot.m_pNext;
+    m_oRoot.m_pNext = pNode->m_pNext;
+    pNode->m_pNext = pNode;
+    return pNode;
+}
+
+T2GenericSList::Node *T2GenericSList::PopBack()
+{
+    Node *pNodeBefore = &m_oRoot;
+    Node *pBack = m_oRoot.m_pNext;
+
+    while (pBack->m_pNext != &m_oRoot) {
+        pNodeBefore = pBack;
+        pBack = pBack->m_pNext;
+    }
+
+    pNodeBefore->m_pNext = pBack->m_pNext;
+    pBack->m_pNext = pBack;
+    return pBack;
+}
+
+T2GenericSList::Node *T2GenericSList::Erase(Node *a_pFrom, Node *a_pTo)
+{
+    Node *pNodeBefore = FindNodeBefore(a_pFrom);
+    Node *pNode = a_pFrom;
+
+    while (pNode != a_pTo) {
+        Node *pNext = pNode->m_pNext;
+        pNode->m_pNext = pNode;
+        pNode = pNext;
+    }
+
+    pNodeBefore->m_pNext = a_pTo;
+    return a_pTo;
+}
+
+void T2GenericSList::Clear()
+{
+    Node *pNode = m_oRoot.m_pNext;
+
+    while (pNode != &m_oRoot) {
+        Node *pNext = pNode->m_pNext;
+        pNode->m_pNext = pNode;
+        pNode = pNext;
+    }
+
+    m_oRoot.m_pNext = &m_oRoot;
+}
+
+TUINT T2GenericDList::Size() const
+{
+    TUINT uiSize = 0;
+
+    for (Node *pNode = m_oRoot.m_pNext; pNode != &m_oRoot; pNode = pNode->m_pNext)
+        uiSize++;
+
+    return uiSize;
+}
+
+T2GenericSList::Node *T2GenericSList::Transfer(Node *a_pNode, T2GenericSList &a_rList)
+{
+    Node *pNodeBefore = FindNodeBefore(a_pNode);
+    pNodeBefore->m_pNext = a_pNode->m_pNext;
+    a_pNode->m_pNext = a_pNode;
+    a_rList.PushBack(a_pNode);
+    return pNodeBefore;
+}
 
 // --- TFileManager / TFileSystem / TFile ---
 
@@ -922,7 +1027,7 @@ void *TMalloc(TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock, const TCHAR *a_szF
         a_pMemBlock = pMemory->GetGlobalBlock();
     void *pMem = pMemory->Alloc(a_uiSize, 8, a_pMemBlock, a_szFileName, a_iLineNum);
     if (!pMem)
-        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName);
     return pMem;
 }
 
@@ -932,7 +1037,7 @@ void *TRealloc(void *a_pMem, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock)
         a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
     void *pMem = TMemory::GetSingleton()->Realloc(a_pMem, a_uiSize, a_pMemBlock);
     if (!pMem)
-        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName);
     return pMem;
 }
 
@@ -942,7 +1047,7 @@ void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBl
         a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
     void *pMem = TMemory::GetSingleton()->Alloc(a_uiSize, a_uiAlignment, a_pMemBlock, TNULL, -1);
     if (!pMem)
-        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName);
     return pMem;
 }
 

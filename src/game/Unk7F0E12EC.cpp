@@ -257,7 +257,7 @@ class TUnk7F0E12EC : public TUnk7F0DC700 {
 public:
     TUnk7F0E12EC();
     virtual ~TUnk7F0E12EC();
-    virtual void Unk7F0CF3C8() __asm__("fn_7F0CF3C8");
+    virtual void Unk7F0CF3C8() __asm__("Unk7F0CF3C8__12TUnk7F0CF19Cf");
     virtual void Unk7F0CF254() __asm__("fn_7F0CF254");
     virtual void Unk7F0D2AA0() __asm__("fn_7F0D2AA0");
     virtual void Unk7F0CFDD0() __asm__("fn_7F0CFDD0");
@@ -275,7 +275,7 @@ public:
     virtual void Unk7F0CFCE4() __asm__("fn_7F0CFCE4");
     virtual void Unk7F0D00C8() __asm__("fn_7F0D00C8");
     virtual void Unk7F15EFB8() __asm__("fn_7F15EFB8");
-    virtual void Unk7F0D2B0C() __asm__("fn_7F0D2B0C");
+    virtual void Unk7F0D2B0C() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0E14D4() const;
     virtual TFLOAT Unk7F0E14E8() const;
     virtual TFLOAT Unk7F0E14FC() const;

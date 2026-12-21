@@ -114,7 +114,13 @@ class TMaterialTableEntry {
 public:
     TUINT8 m_aUnk00[8];
     void *m_pUnk08;
-    TUINT8 m_aUnk0C[0x1C];
+    TINT m_iUnk0C;
+    TINT m_iUnk10;
+    TINT m_iUnk14;
+    TFLOAT m_fUnk18;
+    TFLOAT m_fUnk1C;
+    TFLOAT m_fUnk20;
+    TFLOAT m_fUnk24;
 };
 
 class TMaterialLibrary {
@@ -168,13 +174,21 @@ void *TMaterialLibrary::Unk7F032660(TINT a_iIndex)
 
 class TUnk7F032A38 {
 public:
-    TINT m_iUnk00;
+    union {
+        TINT m_iUnk00;
+        TFLOAT m_fUnk00;
+    };
     TFLOAT m_fUnk04;
     TINT m_iUnk08;
     TINT m_iUnk0C;
     TINT m_iUnk10;
 
     void Unk7F032A08();
+    void Unk7F032A78(TMaterialTableEntry &a_rEntry, TFLOAT &a_rU, TFLOAT &a_rV, TUINT a_uiTick, TFLOAT a_fDelta);
+    TFLOAT Unk7F032C14(TFLOAT &a_rValue, TFLOAT a_fDelta) __asm__("fn_7F032C14");
+    TFLOAT Unk7F032C84(TFLOAT &a_rValue, TFLOAT a_fSpeed, TFLOAT a_fAmplitude, TFLOAT a_fDelta) __asm__("fn_7F032C84");
+    TFLOAT Unk7F032CEC(TFLOAT &a_rValue, TFLOAT a_fSpeed, TFLOAT a_fAmplitude, TFLOAT a_fDelta) __asm__("fn_7F032CEC");
+    TFLOAT Unk7F032DD0(TFLOAT &a_rValue, TFLOAT a_fSpeed, TFLOAT a_fAmplitude, TFLOAT a_fDelta) __asm__("fn_7F032DD0");
 };
 
 void TUnk7F032A38::Unk7F032A08()
@@ -182,3 +196,88 @@ void TUnk7F032A38::Unk7F032A08()
     m_iUnk0C = 3;
     m_iUnk10 = 0;
 }
+
+class TRenderDisplayMode {
+public:
+    TINT m_iWidth;
+    TINT m_iHeight;
+    TUINT8 m_aUnk08[4];
+};
+
+class TRenderInterface : public TObject {
+public:
+    virtual TBOOL CreateDisplay(const void *a_pParams) = 0;
+    virtual TBOOL DestroyDisplay() = 0;
+    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;
+    virtual TBOOL BeginScene() = 0;
+    virtual TBOOL EndScene() = 0;
+    virtual void *GetCurrentDevice() = 0;
+    virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0;
+
+    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
+
+    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
+};
+
+class TUnk7F031C38 {
+public:
+    TUINT8 m_aUnk00[0x24];
+    TINT m_iUnk24;
+    TINT m_iUnk28;
+    TINT m_iUnk2C;
+    TINT m_iUnk30;
+
+    void Unk7F0324D4(TFLOAT &a_rX, TFLOAT &a_rY, TFLOAT &a_rWidth, TFLOAT &a_rHeight);
+};
+
+void TUnk7F031C38::Unk7F0324D4(TFLOAT &a_rX, TFLOAT &a_rY, TFLOAT &a_rWidth, TFLOAT &a_rHeight)
+{
+    TRenderDisplayMode *pMode = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
+    a_rWidth = (TFLOAT)pMode->m_iWidth - (TFLOAT)m_iUnk28 - (TFLOAT)m_iUnk24;
+    a_rHeight = (TFLOAT)pMode->m_iHeight - (TFLOAT)m_iUnk30 - (TFLOAT)m_iUnk2C;
+    a_rX = (TFLOAT)m_iUnk24;
+    a_rY = (TFLOAT)m_iUnk2C;
+}
+
+
+void TUnk7F032A38::Unk7F032A78(TMaterialTableEntry &a_rEntry, TFLOAT &a_rU, TFLOAT &a_rV, TUINT a_uiTick, TFLOAT a_fDelta)
+{
+    if (m_iUnk10 == a_uiTick) {
+        a_rU = m_fUnk00;
+        a_rV = m_fUnk04;
+        return;
+    }
+
+    m_iUnk10 = a_uiTick;
+
+    switch (a_rEntry.m_iUnk10) {
+    case 1:
+        a_rU = Unk7F032C14(m_fUnk00, a_rEntry.m_fUnk18 * a_fDelta);
+        break;
+    case 2:
+        a_rU = Unk7F032C84(m_fUnk00, a_rEntry.m_fUnk18, a_rEntry.m_fUnk1C, a_fDelta);
+        break;
+    case 3:
+        a_rU = Unk7F032CEC(m_fUnk00, a_rEntry.m_fUnk18, a_rEntry.m_fUnk1C, a_fDelta);
+        break;
+    case 4:
+        a_rU = Unk7F032DD0(m_fUnk00, a_rEntry.m_fUnk18, a_rEntry.m_fUnk1C, a_fDelta);
+        break;
+    }
+
+    switch (a_rEntry.m_iUnk14) {
+    case 1:
+        a_rV = Unk7F032C14(m_fUnk04, a_rEntry.m_fUnk20 * a_fDelta);
+        break;
+    case 2:
+        a_rV = Unk7F032C84(m_fUnk04, a_rEntry.m_fUnk20, a_rEntry.m_fUnk24, a_fDelta);
+        break;
+    case 3:
+        a_rV = Unk7F032CEC(m_fUnk04, a_rEntry.m_fUnk20, a_rEntry.m_fUnk24, a_fDelta);
+        break;
+    case 4:
+        a_rV = Unk7F032DD0(m_fUnk04, a_rEntry.m_fUnk20, a_rEntry.m_fUnk24, a_fDelta);
+        break;
+    }
+}
+

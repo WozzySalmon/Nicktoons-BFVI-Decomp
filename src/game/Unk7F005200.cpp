@@ -75,3 +75,71 @@ TINT T2Vector<TUnk7F009764Entry, 10>::Size() const
 {
     return m_iNumElements;
 }
+
+class TKeyframeLibrary;
+class AModelInstance;
+class TUnk7F031668;
+
+#include "toshi/TStack.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "game/TUnk80135098.h"
+
+extern TUnk800AEA30 g_aPoolAllocators[2] __asm__("lbl_800ADA48");
+
+T2Allocator *Unk7F00872C()
+{
+    return &g_aPoolAllocators[0];
+}
+
+void TUnk80135098::Unk7F00A374(TINT a_iUnk)
+{
+    m_iUnk134 = a_iUnk;
+}
+
+template <>
+TBOOL TStack<AModelInstance *, 255>::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template <>
+TBOOL TStack<TKeyframeLibrary *, 255>::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template <>
+TBOOL TStack<TUnk7F031668 *, 255>::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template <>
+TINT TStack<TUnk7F005200 *, 255>::Count() const
+{
+    return m_iTop + 1;
+}
+
+template <>
+TINT TStack<TUnk7F006308 *, 255>::Count() const
+{
+    return m_iTop + 1;
+}
+
+template <>
+TINT TStack<AModelInstance *, 255>::Count() const
+{
+    return m_iTop + 1;
+}
+
+template <>
+TBOOL TStack<TUnk7F005200 *, 255>::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template <>
+TBOOL TStack<TUnk7F006308 *, 255>::IsEmpty() const
+{
+    return m_iTop < 0;
+}

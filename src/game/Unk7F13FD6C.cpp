@@ -78,7 +78,7 @@ public:
     void *m_pUnk04;
     TUINT8 m_aUnk08[0x10];
 
-    void *Unk7F0A06AC(TINT a_iIndex) __asm__("fn_7F0A06AC");
+    void *Unk7F0A06AC(TINT a_iIndex) __asm__("Unk7F0A06AC__16TUnk7F0A012CPooli");
     TMatrix44 *Unk7F0A04AC(void *a_pUnk) __asm__("fn_7F0A04AC");
 };
 

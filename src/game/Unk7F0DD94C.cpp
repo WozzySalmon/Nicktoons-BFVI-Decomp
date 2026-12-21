@@ -166,7 +166,7 @@ class TUnk7F0DD94CBase_;
 class TUnk7F0DD94C : public TUnk7F0DD94CBase {
 public:
     virtual ~TUnk7F0DD94C();
-    virtual void v2() __asm__("fn_7F0CF3C8");
+    virtual void v2() __asm__("Unk7F0CF3C8__12TUnk7F0CF19Cf");
     virtual void v3() __asm__("fn_7F0CF254");
     virtual void v4() __asm__("fn_7F0D2AA0");
     virtual void v5() __asm__("fn_7F0CFDD0");
@@ -184,7 +184,7 @@ public:
     virtual void v17() __asm__("fn_7F0CFCE4");
     virtual void v18() __asm__("fn_7F0D00C8");
     virtual void v19() __asm__("fn_7F15EFB8");
-    virtual void v20() __asm__("fn_7F0D2B0C");
+    virtual void v20() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0DDBAC();
     virtual TFLOAT Unk7F0DDBC0();
     virtual TFLOAT Unk7F0DDBD4();

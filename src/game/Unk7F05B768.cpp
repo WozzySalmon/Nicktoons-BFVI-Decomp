@@ -29,12 +29,12 @@ public:
     void Unk7F18BE50(TUnk7F18BD34 *a_pNode) __asm__("fn_7F18BE50");
     void Unk7F18BD10() __asm__("fn_7F18BD10");
     void ClearUnk0C() { Unk7F18BD10(); m_iUnk0C = 0; }
+    void Unk7F18BED0(TFLOAT a_fUnk) __asm__("fn_7F18BED0");
 
     TINT m_iUnk00;
     TUINT8 m_aUnk04[8];
     TINT m_iUnk0C;
     TUINT8 m_aUnk10[0x2c];
-    void Unk7F18BED0(TFLOAT a_fUnk) __asm__("fn_7F18BED0");
     TFLOAT m_fUnk3C;
     TUINT8 m_aUnk40[8];
     TUINT32 m_uiUnk48;
@@ -78,9 +78,28 @@ public:
 class TUnk7F05CFEC {
 public:
     void fn_7F05D2B0(TINT a_iArg) __asm__("fn_7F05D2B0");
+    void fn_7F05D1E8(TINT *a_p1, TINT *a_p2, TINT *a_p3, TFLOAT a_fValue) __asm__("fn_7F05D1E8");
 
     TUINT8 m_aUnk00[0x54];
     TUnk7F05CF7C m_aUnk54[2];
+};
+
+class TUnk7F05D300 : public TUnk7F18BD34 {
+public:
+    void fn_7F05D47C(TINT a_iState) __asm__("fn_7F05D47C");
+    void fn_7F05D540(TBOOL a_bFlag) __asm__("fn_7F05D540");
+    void fn_7F05D678(TBOOL a_bFlag) __asm__("fn_7F05D678");
+    void fn_7F05D79C(TBOOL a_bFlag) __asm__("fn_7F05D79C");
+
+    TUnk7F0703CC m_oUnk54;
+    TUnk7F0703CC m_oUnk1C0;
+    TINT m_iUnk32C;
+    TINT m_iUnk330;
+    TINT m_iUnk334;
+    TINT m_iUnk338;
+    TINT m_iUnk33C;
+    TFLOAT m_fUnk340;
+    TFLOAT m_fUnk344;
 };
 
 void TUnk7F05CFEC::fn_7F05D2B0(TINT a_iArg)
@@ -349,4 +368,55 @@ void TUnk7F062D2C::fn_7F062D2C(TINT a_iArg1, TINT a_iArg2)
     TINT iTotal = m_oUnk74.fn_7F062DF4();
     TINT iOffset = iCount * m_iUnk5C + 1;
     fn_7F06F6F0(pItem, iCount, iTotal - iOffset);
+}
+
+
+extern const TFLOAT lbl_8004E8BC[] __asm__("lbl_8004E8BC");
+extern const TFLOAT lbl_8004E8C8[] __asm__("lbl_8004E8C8");
+extern const TFLOAT lbl_8004E8CC[] __asm__("lbl_8004E8CC");
+extern const TFLOAT lbl_8004E984[] __asm__("lbl_8004E984");
+
+TINT fn_7F169F80(TFLOAT a_fValue) __asm__("fn_7F169F80");
+
+void TUnk7F05CFEC::fn_7F05D1E8(TINT *a_p1, TINT *a_p2, TINT *a_p3, TFLOAT a_fValue)
+{
+    TINT i1 = fn_7F169F80(a_fValue * lbl_8004E8BC[0]);
+    *a_p1 = i1;
+    TFLOAT fRem = a_fValue - (TFLOAT)i1 * lbl_8004E8C8[0];
+    TINT i2 = fn_7F169F80(fRem);
+    *a_p2 = i2;
+    *a_p3 = fn_7F169F80((fRem - (TFLOAT)i2) * lbl_8004E8CC[0]);
+}
+
+void TUnk7F05D300::fn_7F05D47C(TINT a_iState)
+{
+    m_iUnk32C = a_iState;
+    TBOOL b1 = TFALSE;
+    TBOOL b2 = TFALSE;
+    TBOOL b3 = TFALSE;
+    switch (a_iState) {
+    case 1:
+        b1 = TTRUE;
+        break;
+    case 2:
+        b1 = TTRUE;
+        b2 = TTRUE;
+        break;
+    case 3:
+        b3 = TTRUE;
+        break;
+    case 4:
+        b1 = TTRUE;
+        b3 = TTRUE;
+        break;
+    case 5:
+        b1 = TTRUE;
+        b2 = TTRUE;
+        b3 = TTRUE;
+        break;
+    }
+    fn_7F05D540(b1);
+    fn_7F05D678(b2);
+    fn_7F05D79C(b3);
+    m_fUnk344 = lbl_8004E984[0];
 }

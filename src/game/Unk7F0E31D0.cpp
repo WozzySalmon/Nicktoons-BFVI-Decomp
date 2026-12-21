@@ -97,7 +97,7 @@ class TUnk7F0E31D0 : public TUnk7F0CF19C {
 public:
     TUnk7F0E31D0(TUnk7F0E31D0Entity *a_pOwner);
     virtual ~TUnk7F0E31D0();
-    virtual void UnkSlot01() __asm__("fn_7F0CF3C8");
+    virtual void UnkSlot01() __asm__("Unk7F0CF3C8__12TUnk7F0CF19Cf");
     virtual void UnkSlot02() __asm__("fn_7F0CF254");
     virtual void UnkSlot03() __asm__("fn_7F0D2AA0");
     virtual void UnkSlot04() __asm__("fn_7F0CFDD0");
@@ -115,7 +115,7 @@ public:
     virtual void UnkSlot16() __asm__("fn_7F0CFCE4");
     virtual void UnkSlot17() __asm__("fn_7F0D00C8");
     virtual void UnkSlot18() __asm__("fn_7F15EFB8");
-    virtual void UnkSlot19() __asm__("fn_7F0D2B0C");
+    virtual void UnkSlot19() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0E34DC();
     virtual TFLOAT Unk7F0E34F0();
     virtual TFLOAT Unk7F0E3504();

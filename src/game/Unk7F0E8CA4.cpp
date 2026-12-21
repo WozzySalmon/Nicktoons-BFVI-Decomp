@@ -202,7 +202,7 @@ public:
     TUnk7F0E8CA4();
     virtual ~TUnk7F0E8CA4();
 
-    virtual void v1() __asm__("fn_7F0CF3C8");
+    virtual void v1() __asm__("Unk7F0CF3C8__12TUnk7F0CF19Cf");
     virtual void v2() __asm__("fn_7F0CF254");
     virtual void v3() __asm__("fn_7F0D2AA0");
     virtual void v4() __asm__("fn_7F0CFDD0");
@@ -220,7 +220,7 @@ public:
     virtual void v16() __asm__("fn_7F0CFCE4");
     virtual void v17() __asm__("fn_7F0D00C8");
     virtual void v18() __asm__("fn_7F15EFB8");
-    virtual void v19() __asm__("fn_7F0D2B0C");
+    virtual void v19() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0E8E8C() const;
     virtual TFLOAT Unk7F0E8EA0() const;
     virtual TFLOAT Unk7F0E8EB4() const;

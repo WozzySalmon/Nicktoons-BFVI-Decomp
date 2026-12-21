@@ -156,7 +156,7 @@ void TUnk7F09F98C::RotateX(TINT a_iStart, TINT a_iEnd, TFLOAT a_fDelta, TUnk7F09
         TFLOAT fY = v.y;
         TFLOAT fZ = v.z;
         TFLOAT fNewY = fY * fCos - fZ * fSin;
-        TFLOAT fNewZ = fY * fSin + fZ * fCos;
+        TFLOAT fNewZ = fZ * fCos + fY * fSin;
         v.y = fPivotY + fNewY;
         v.z = fPivotZ + fNewZ;
     }

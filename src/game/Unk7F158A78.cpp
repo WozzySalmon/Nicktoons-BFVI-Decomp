@@ -2,6 +2,16 @@
 
 #include <new>
 #include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
+
+TMatrix44 lbl_800CF530(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                       0.0f, 1.0f);
+TMatrix44 lbl_800CF570(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f,
+                       0.0f, 1.0f);
+TMatrix44 lbl_800CF5B0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                       0.0f, 1.0f);
+TMatrix44 lbl_800CF5F0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                       0.0f, 1.0f);
 
 struct TUnk7F158A78Sub {
     TUINT8 m_aPad[0x5C];

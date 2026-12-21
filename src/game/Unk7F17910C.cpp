@@ -6,6 +6,52 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TFile.h"
+#include "toshi/TThread.h"
+#include "toshi/TSingleton.h"
+
+class TUnk7F2AF838;
+class TUnk80196104 : public TSingleton<TUnk80196104> {
+public:
+    void Unk7F1794D0(TBOOL a_bFlag) __asm__("fn_7F1794D0");
+    TBOOL Unk7F179514(TINT a_iUnk);
+
+    void (*m_fnExit)();      // 0x4
+    TUnk7F2AF838 *m_pThread; // 0x8
+};
+
+class TUnk7F2AF838 : public TThread {
+public:
+    TUnk7F2AF838();
+    virtual ~TUnk7F2AF838();
+    virtual void Main();
+    void Start();
+    TBOOL IsReset();
+
+    TBOOL m_bPressed; // 0x330
+    TBOOL m_bReset;   // 0x334
+};
+
+void *fn_7F179344(TUINT a_uiSize) __asm__("fn_7F179344");
+void *fn_7F179344(TUINT a_uiSize)
+{
+    return TMalloc(a_uiSize, TNULL, TNULL, -1);
+}
+
+TBOOL TUnk80196104::Unk7F179514(TINT a_iUnk)
+{
+    return m_pThread->IsReset();
+}
+
+TUnk7F2AF838::TUnk7F2AF838()
+{
+    m_bPressed = TFALSE;
+    m_bReset = TFALSE;
+}
+
+TBOOL TUnk7F2AF838::IsReset()
+{
+    return m_bReset;
+}
 
 class TKernelInterface {
 public:

@@ -154,8 +154,8 @@ public:
 TUnk7F0DDC88Base::TUnk7F0DDC88Base()
     : TUnk7F1603B0()
 {
-    m_iUnk48 = 0;
     m_pUnk40 = TNULL;
+    m_iUnk48 = 0;
     m_pUnk40 = Unk7F0D41BC()->UnkSlot40();
 }
 
