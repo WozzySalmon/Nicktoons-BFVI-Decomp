@@ -8,13 +8,27 @@
 #include "toshi/TObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TViewport.h"
+#include "toshi/TIndexPoolResourceInterface.h"
 
 class TIndexFactoryFormat;
+class TIndexFactoryResourceInterface;
+class TIndexPoolResource {
+public:
+    static TClass ms_oClass;
+};
+
+class TRenderInterface {
+public:
+    TIndexPoolResourceInterface *CreateResource(const TClass *a_pClass, const TCHAR *a_szName,
+                                                TIndexFactoryResourceInterface *a_pParent)
+        __asm__("fn_7F17EC9C");
+};
 
 class TIndexFactoryResourceInterface : public TObject {
 public:
     virtual ~TIndexFactoryResourceInterface();
     virtual TBOOL Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags) __asm__("fn_7F17C5AC");
+    TIndexPoolResourceInterface *CreatePool(TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags) __asm__("fn_7F17C5E0");
     static TClass ms_oClass;
 };
 
@@ -26,6 +40,9 @@ public:
     virtual TBOOL Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags);
 
     TIndexFactoryResource() __asm__("fn_7F183094");
+
+    TRenderInterface *GetRenderer() const __asm__("GetRenderer__C9TResource");
+    TIndexPoolResourceInterface *CreatePoolResource(TUINT16 a_uiMaxStaticIndices, TUINT16 a_uiFlags);
 
     TUINT8 m_aUnk[0x38];
 };
@@ -44,6 +61,15 @@ TIndexFactoryResource::~TIndexFactoryResource() {}
 TBOOL TIndexFactoryResource::Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags)
 {
     return TIndexFactoryResourceInterface::Create(a_pIndexFormat, a_uiMaxStaticIndices, a_uiFlags);
+}
+
+TIndexPoolResourceInterface *TIndexFactoryResource::CreatePoolResource(TUINT16 a_uiMaxStaticIndices,
+                                                                        TUINT16 a_uiFlags)
+{
+    TIndexPoolResourceInterface *pPool = GetRenderer()->CreateResource(&TIndexPoolResource::ms_oClass, TNULL, this);
+    pPool->Create(this, a_uiMaxStaticIndices, a_uiFlags);
+    CreatePool(a_uiMaxStaticIndices, a_uiFlags);
+    return pPool;
 }
 
 TFLOAT TViewport::GetX() { return m_pRenderCtx->m_oParams.fX; }

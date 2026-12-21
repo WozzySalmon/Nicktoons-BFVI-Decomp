@@ -6,6 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TString8.h"
 
 struct TUnk7F1353C8Float {
     TUINT8 m_aUnk[4];
@@ -32,6 +33,75 @@ extern void *lbl_8013558C __asm__("lbl_8013558C");
 extern void *fn_7F10E1D4(void *, void *, TFLOAT, TINT) __asm__("fn_7F10E1D4");
 extern void fn_7F0765B8(void *, TINT, TFLOAT) __asm__("fn_7F0765B8");
 
+struct AEntityIOPacket {
+    TINT m_iType;
+    void *m_pData;
+};
+
+class ABaseEntity;
+
+class TUnk7F046B4D4StateMgr {
+public:
+    void *fn_7F04640C() __asm__("fn_7F04640C");
+    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
+};
+
+class TUnk7F004000 {
+public:
+    void fn_7F004CA0(TINT a_iArg) __asm__("fn_7F004CA0");
+
+    TUINT8 m_aUnk[0x40];
+};
+
+class ABaseMenuState : public TObject {
+public:
+    void Unk7F050CE4(TINT a_iKind) __asm__("Unk7F050CE4__14ABaseMenuStatei");
+};
+
+class AArtMenuState : public ABaseMenuState {
+public:
+    AArtMenuState() __asm__("fn_7F046CF4");
+
+    TUINT8 m_aUnk[0x1678];
+};
+
+class ACutSceneBrowserState : public ABaseMenuState {
+public:
+    ACutSceneBrowserState() __asm__("fn_7F04A2E8");
+
+    TUINT8 m_aUnk[0x15d0];
+};
+
+class ATrophyViewerState : public ABaseMenuState {
+public:
+    ATrophyViewerState() __asm__("fn_7F05275C");
+
+    TUINT8 m_aUnk[0x108];
+};
+
+class AConfirmLoadLevelState : public ABaseMenuState {
+public:
+    AConfirmLoadLevelState(const TCHAR *a_szName) __asm__("fn_7F03D4BC");
+
+    TUINT8 m_aUnk[0x15d4];
+};
+
+extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
+extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
+extern const TCHAR lbl_8006AA7C[] __asm__("lbl_8006AA7C");
+extern const TCHAR lbl_8006AA84[] __asm__("lbl_8006AA84");
+extern const TCHAR lbl_8006AA8C[] __asm__("lbl_8006AA8C");
+extern const TCHAR lbl_8006AA94[] __asm__("lbl_8006AA94");
+extern const TCHAR lbl_8006AA9C[] __asm__("lbl_8006AA9C");
+extern const TCHAR lbl_8006AAA4[] __asm__("lbl_8006AAA4");
+extern const TCHAR lbl_8006AAAC[] __asm__("lbl_8006AAAC");
+extern const TCHAR lbl_8006AAB4[] __asm__("lbl_8006AAB4");
+extern const TCHAR lbl_8006AABC[] __asm__("lbl_8006AABC");
+extern const TCHAR lbl_8006AAC4[] __asm__("lbl_8006AAC4");
+extern const TCHAR lbl_8006AACC[] __asm__("lbl_8006AACC");
+extern const TCHAR lbl_8006AAD4[] __asm__("lbl_8006AAD4");
+
 class AVisibleEntity : public TObject {
 public:
     virtual ~AVisibleEntity();
@@ -51,7 +121,7 @@ public:
     virtual void UnkSlot16() __asm__("fn_7F0CC3F8");
     virtual void UnkSlot17() __asm__("Unk7F0C2928__11ABaseEntity");
     virtual void UnkSlot18() __asm__("fn_7F0CC400");
-    virtual void Unk7F13511C() __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual void Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void UnkSlot20() __asm__("fn_7F0C293C");
     virtual void UnkSlot21() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void UnkSlot22() __asm__("fn_7F0CC1B8");
@@ -129,7 +199,7 @@ public:
     virtual void Unk7F135488(TINT);
     virtual void Unk7F13509C();
     virtual void Unk7F134E44(void *) __asm__("fn_7F134E44");
-    virtual void Unk7F13511C() __asm__("fn_7F13511C");
+    virtual void Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
     virtual TBOOL Unk7F135524();
     virtual TFLOAT Unk7F13554C();
     virtual TINT Unk7F135080();
@@ -214,4 +284,49 @@ void APropHUBBuilding::Unk7F13509C() {
         UnkSlot23()->m_iUnk8C = 0;
     }
     AProp::Unk7F13509C();
+}
+
+void APropHUBBuilding::Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
+{
+    if (a_rPacket.m_iType != 2)
+        return;
+
+    lbl_801351C8->fn_7F04640C();
+    TString8 oName;
+    switch (m_iInteractionType160) {
+    case 0: oName = lbl_8006AA7C; break;
+    case 1: oName = lbl_8006AA84; break;
+    case 2: oName = lbl_8006AA8C; break;
+    case 3: oName = lbl_8006AA94; break;
+    case 4: oName = lbl_8006AA9C; break;
+    case 5: oName = lbl_8006AAA4; break;
+    case 6: oName = lbl_8006AAAC; break;
+    case 7: oName = lbl_8006AAB4; break;
+    case 8: oName = lbl_8006AABC; break;
+    case 9: oName = lbl_8006AAC4; break;
+    case 10: oName = lbl_8006AACC; break;
+    case 11: oName = lbl_8006AAD4; break;
+    case 12: {
+        lbl_800AD55C.fn_7F004CA0(1);
+        AArtMenuState *pState = new (lbl_801361A0) AArtMenuState();
+        pState->Unk7F050CE4(0x11);
+        return;
+    }
+    case 13: {
+        lbl_800AD55C.fn_7F004CA0(1);
+        ACutSceneBrowserState *pState = new (lbl_801361A0) ACutSceneBrowserState();
+        pState->Unk7F050CE4(0x13);
+        return;
+    }
+    case 14: {
+        lbl_800AD55C.fn_7F004CA0(1);
+        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ATrophyViewerState());
+        return;
+    }
+    default:
+        return;
+    }
+    TString8 &rName = oName;
+    lbl_800AD55C.fn_7F004CA0(1);
+    lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) AConfirmLoadLevelState(rName.m_pBuffer));
 }

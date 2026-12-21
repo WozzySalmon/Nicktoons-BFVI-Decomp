@@ -8,6 +8,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "toshi/TRenderInterface.h"
 
 class TShader : public TObject {
     TDECLARE_CLASS();
@@ -98,6 +99,8 @@ public:
     virtual void OnDestroy() { m_State &= ~State_Created; }
 
     virtual ~TMesh() {}
+
+    void DestroyResource();
 
     void *m_pMaterial;
     void *m_pOwnerShader;
@@ -230,4 +233,12 @@ void TMaterial::SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable)
         m_Flags |= a_eFlags;
     else
         m_Flags &= ~a_eFlags;
+}
+
+void TMesh::DestroyResource()
+{
+    Invalidate();
+    OnDestroy();
+    delete this;
+    TRenderInterface::GetSingleton()->FlushDyingResources();
 }

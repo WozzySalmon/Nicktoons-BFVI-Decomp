@@ -8,6 +8,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TIndexPoolResourceInterface.h"
+#include "toshi/TVertexPoolResource.h"
 
 class TRegMaterial;
 class TRenderContext;
@@ -16,6 +18,20 @@ class TShader;
 class TMaterial;
 class ASysMaterial;
 class ASysMesh;
+
+class TUnk7F18585C {
+public:
+    TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
+
+    TUINT8 m_aUnk00[0x70]; // 0x00
+    TINT m_iUnk70;         // 0x70
+    TINT m_iUnk74;         // 0x74
+};
+
+class TIndexPoolResource : public TIndexPoolResourceInterface {
+public:
+    void *Unk7F1836F4();
+};
 
 class TOrderTable {
 public:
@@ -76,7 +92,7 @@ public:
     TShader *m_pShader;           // 0x8
     TRegMaterial *m_pRegMaterial; // 0xc
     TUINT32 m_iNumTex;            // 0x10
-    void *m_pTextures[6];         // 0x14
+    TUnk7F18585C *m_pTextures[6]; // 0x14
     TCHAR m_szName[0x20];         // 0x2c
 };
 
@@ -135,12 +151,12 @@ public:
 
     virtual void OnDestroy();
     virtual void Flush();
-    virtual void StartFlush() __asm__("fn_7F03453C");
+    virtual void StartFlush();
     virtual void EndFlush();
     virtual TBOOL Create();
     virtual TBOOL Validate();
     virtual void Invalidate();
-    virtual void Render(void *a_pRenderPacket) __asm__("fn_7F0343B8");
+    virtual void Render(void *a_pRenderPacket);
     virtual ASysMaterial *CreateMaterial(const TCHAR *a_szName);
     virtual ASysMesh *CreateMesh(const TCHAR *a_szName);
 
@@ -156,7 +172,7 @@ class ASysMaterialHAL : public ASysMaterial {
 public:
     ASysMaterialHAL() __asm__("fn_7F0346F8");
     virtual ~ASysMaterialHAL();
-    virtual void PreRender() __asm__("fn_7F0348D8");
+    virtual void PreRender();
     virtual void PostRender();
     virtual TBOOL Create(TINT a_eBlendMode);
     virtual void SetBlendMode(TINT a_eBlendMode);
@@ -193,10 +209,31 @@ public:
 class TRenderPacket {
 public:
     void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F184038");
+
+    TRenderPacket *m_pNextPacket; // 0x00
+    TUINT8 m_aUnk04[4];           // 0x04
+    TMesh *m_pMesh;               // 0x08
+    TUINT8 m_aUnk0C[4];           // 0x0c
+    TMatrix44 m_oModelViewMatrix; // 0x10
 };
 
 struct GXColor {
     TUINT8 r, g, b, a;
+};
+
+struct TUnk30 {
+    TFLOAT m_af[3][4];
+};
+
+union GXFIFOData {
+    TFLOAT m_fValue;
+    TUINT32 m_uiValue;
+    TUINT16 m_usValue;
+};
+
+struct GXFIFO {
+    TUINT8 m_aUnk[0x8000];
+    GXFIFOData m_oData;
 };
 
 void fn_8003E334(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ,
@@ -206,6 +243,26 @@ void fn_8003E74C(TINT a_iValue) __asm__("fn_8003E74C");
 void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
 void fn_8003E66C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E66C");
 extern TINT lbl_8013515C __asm__("lbl_8013515C");
+extern TINT lbl_80135158 __asm__("lbl_80135158");
+
+void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
+void fn_8003BAF4(TINT a_i0) __asm__("fn_8003BAF4");
+void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
+void fn_8003A55C() __asm__("fn_8003A55C");
+void fn_80039CD4(TINT a_i0, TINT a_i1) __asm__("fn_80039CD4");
+void fn_8003A594(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003A594");
+void fn_8003C930(TINT a_i0) __asm__("fn_8003C930");
+void fn_8003C96C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TINT a_i6)
+    __asm__("fn_8003C96C");
+void fn_8003DCDC(TINT a_i0, TINT a_i1) __asm__("fn_8003DCDC");
+void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
+void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
+void fn_8003ADCC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_8003ADCC");
+void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E170");
+void fn_8003AD78(TINT a_i0, void *a_p1, TINT a_i2) __asm__("fn_8003AD78");
+void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
+void fn_8003EB54(TUnk30 *a_p0, TINT a_i1) __asm__("fn_8003EB54");
+void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
 
 TClass *ASysShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *ASysShaderHAL::CreateTObject() { return (TObject *)new ASysShaderHAL(); }
@@ -292,6 +349,60 @@ void ASysShaderHAL::Flush()
     fn_8003E74C(1);
 }
 
+void ASysShaderHAL::StartFlush()
+{
+    lbl_80135158 = 1;
+    fn_8003E718(1, 3, 0);
+    fn_8003E6C0(1);
+    fn_8003E880(1, 0);
+    fn_8003BAF4(0);
+    fn_8003E0A0(6, 1, 1, 0, 0);
+    fn_8003A55C();
+    fn_80039CD4(9, 3);
+    fn_80039CD4(0xB, 3);
+    fn_80039CD4(0xD, 3);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 0xB, 1, 5, 0);
+    fn_8003A594(0, 0xD, 1, 4, 0);
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    fn_8003E66C(1, 4, 5, 0xF);
+    fn_8003C930(1);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+}
+
+void ASysShaderHAL::Render(void *a_pRenderPacket)
+{
+    TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
+    ASysMesh *pMesh = static_cast<ASysMesh *>(pPacket->m_pMesh);
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+
+    TUnk30 oModelView;
+    TVertexPoolResource *pVertexPool = static_cast<TVertexPoolResource *>(pMesh->GetVertexPool());
+    TIndexPoolResource *pIndexPool = static_cast<TIndexPoolResource *>(pMesh->GetIndexPool());
+
+    TUINT8 *pStream0 = pVertexPool->Unk7F187318(0);
+    TUINT8 *pStream1 = pVertexPool->Unk7F187318(1);
+    TUINT8 *pStream2 = pVertexPool->Unk7F187318(2);
+    fn_8003AD78(9, pStream0, 0xC);
+    fn_8003AD78(0xB, pStream1, 4);
+    fn_8003AD78(0xD, pStream2, 8);
+    fn_7F1855A4(&oModelView, &pPacket->m_oModelViewMatrix);
+    fn_8003EB54(&oModelView, 0);
+    fn_8003B8D4(0x98, 0, pIndexPool->m_uiNumIndices);
+
+    TUINT8 *pIndices = (TUINT8 *)pIndexPool->Unk7F1836F4();
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    TUINT32 i = 0;
+    while (i < pIndexPool->m_uiNumIndices) {
+        pFIFO->m_oData.m_usValue = pIndices[0];
+        i++;
+        pFIFO->m_oData.m_usValue = pIndices[1];
+        pFIFO->m_oData.m_usValue = pIndices[2];
+        pIndices += 3;
+    }
+}
+
 void ASysShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
@@ -347,6 +458,63 @@ void ASysMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable)
         if (a_pOrderTable)
             a_pOrderTable->RegisterMaterial(this);
         m_pAssignedOrderTable = a_pOrderTable;
+    }
+}
+
+void ASysMaterialHAL::PreRender()
+{
+    TUnk7F18585C *pTexture = m_pTextures[0];
+    lbl_80135158 = 1;
+
+    if (pTexture) {
+        fn_8003DCDC(0, 0);
+        fn_8003E30C(1);
+        pTexture->Unk7F185DE8(0, 0);
+        fn_8003B04C(1);
+        fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
+    } else {
+        fn_8003B04C(0);
+        fn_8003E30C(1);
+        fn_8003E170(0, 0xFF, 0xFF, 4);
+        fn_8003DCDC(0, 4);
+    }
+
+    fn_8003E66C(1, 4, 5, 0xF);
+    switch (m_eBlendMode) {
+    case 0:
+        if (!pTexture)
+            fn_8003E74C(1);
+        else if (pTexture->m_iUnk70 == 5)
+            fn_8003E74C(0);
+        else if (pTexture->m_iUnk70 == 6)
+            fn_8003E74C(0);
+        else if (pTexture->m_iUnk74 != 2)
+            fn_8003E74C(1);
+        else if (pTexture->m_iUnk70 == 8)
+            fn_8003E74C(0);
+        else if (pTexture->m_iUnk70 == 9)
+            fn_8003E74C(0);
+        else if (pTexture->m_iUnk70 == 10)
+            fn_8003E74C(0);
+        else
+            fn_8003E74C(1);
+        break;
+    case 1:
+        fn_8003E74C(0);
+        break;
+    case 2:
+        fn_8003E74C(0);
+        break;
+    case 3:
+        fn_8003E74C(0);
+        fn_8003E66C(1, 4, 1, 1);
+        break;
+    case 4:
+        fn_8003E74C(0);
+        break;
+    case 5:
+        fn_8003E74C(0);
+        break;
     }
 }
 

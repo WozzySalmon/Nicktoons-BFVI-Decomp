@@ -17,6 +17,7 @@ public:
     void DestroyResource(TResource *a_pResource) __asm__("fn_7F17EDC8");
     TResource *GetSystemResource(TINT a_eResource) __asm__("fn_7F17F1C0");
     TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
+    void FlushDyingResources() __asm__("fn_7F17EEDC");
 
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
 

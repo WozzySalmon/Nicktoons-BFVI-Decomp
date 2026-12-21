@@ -1,5 +1,8 @@
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TRandom.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TVector4.h"
 
 class TClass;
 class TObject;
@@ -10,7 +13,7 @@ public:
     TUINT8 m_aUnk00[0x4];
     TUINT32 m_uiUnk04;
     TUINT32 m_uiUnk08;
-    TUINT8 m_aUnk0C[0x4];
+    TVector4 *m_pVec0C;
     TFLOAT m_fUnk10;
     TFLOAT m_fUnk14;
     TFLOAT m_fUnk18;
@@ -20,9 +23,22 @@ public:
     TFLOAT m_fUnk3C;
     TUINT8 m_aUnk40[0x8];
     TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[0xa0 - 0x4c];
+    TUINT8 m_aUnk4C[0x78 - 0x4c];
+    TINT m_iUnk78;
+    TINT m_iUnk7C;
+    TUINT8 m_aUnk80[0xa0 - 0x80];
     TFLOAT m_fUnkA0;
+    TUINT8 m_aUnkA4[0x4];
+    TFLOAT m_fUnkA8;
+    TFLOAT m_fUnkAC;
 };
+
+class ARandom : public TObject, public TSingleton<ARandom> {
+public:
+    TRandom m_oRandom;
+};
+
+extern ARandom *lbl_801350B8;
 
 class TUnk7F0DD324Ref {
 public:
@@ -81,7 +97,7 @@ public:
     virtual void UnkSlot24() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void UnkSlot25() __asm__("Unk7F0C4A10__11ACharEntity");
     virtual void UnkSlot26() __asm__("fn_7F0CE2BC");
-    virtual void UnkSlot27() __asm__("fn_7F0CED54");
+    virtual void UnkSlot27(TVector4 a_v) __asm__("fn_7F0CED54");
     virtual void UnkSlot28() __asm__("fn_7F0C29C4");
     virtual void UnkSlot29() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void UnkSlot30() __asm__("Unk7F0C2998__11ABaseEntity");
@@ -111,7 +127,7 @@ public:
     virtual void Unk7F0DD4E8() = 0;
     virtual void Unk7F0DD530() = 0;
     virtual void UnkSlot56() __asm__("fn_7F0C2F78");
-    virtual void UnkSlot57() __asm__("fn_7F0C3440");
+    virtual void UnkSlot57(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk3, TINT a_iUnk4, TFLOAT a_fUnk4, TFLOAT a_fUnk5) __asm__("fn_7F0C3440");
     virtual void UnkSlot58() __asm__("fn_7F0CE280");
     virtual void UnkSlot59() __asm__("fn_7F0C3174");
     virtual void Unk7F0DD0A8() __asm__("fn_7F0CDD24");
@@ -122,7 +138,7 @@ public:
     virtual TFLOAT Unk7F0DD5E8() __asm__("Unk7F0C4A88__11ACharEntity");
     virtual void UnkSlot66() __asm__("Unk7F0C4A94__11ACharEntity");
     virtual void Unk7F0DD654() __asm__("fn_7F0CE4F0");
-    virtual void UnkSlot68() __asm__("fn_7F0CE514");
+    virtual TBOOL UnkSlot68(TFLOAT a_fUnk) __asm__("fn_7F0CE514");
     virtual void UnkSlot69() __asm__("fn_7F0CE5BC");
     virtual void UnkSlot70() __asm__("fn_7F0CE5E0");
     virtual void UnkSlot71() __asm__("fn_7F0CE63C");
@@ -184,7 +200,9 @@ public:
 
     TUINT8 m_aUnk04[8];
     TINT16 m_iUnk0C;
-    TUINT8 m_aUnk0E[0x78 - 0x0E];
+    TUINT8 m_aUnk0E[0x54 - 0x0E];
+    TFLOAT m_fUnk54;
+    TUINT8 m_aUnk58[0x78 - 0x58];
     TUnk7F0DD324Ref *m_pUnk78;
     TUINT8 m_aUnk7C[0x150 - 0x7C];
     TINT m_iUnk150;
@@ -215,10 +233,12 @@ public:
     virtual ~ATurfGruntMelee();
 
     virtual void Unk7F0DD414();
+    virtual void Unk7F0CC7D0();
     virtual void Unk7F0DD4E8();
     virtual void Unk7F0DD530();
     virtual void Unk7F0DD0F4(TINT a_iUnk);
     virtual void Unk7F0DD654();
+    virtual TBOOL UnkSlot68(TFLOAT a_fUnk);
     virtual void Unk7F0DD74C();
     virtual TFLOAT Unk7F0DD840();
     virtual void Unk7F0DD7D8();
@@ -262,6 +282,31 @@ void ATurfGruntMelee::Unk7F0DD414()
     m_iUnk200 = Unk7F0CC3F0()->m_pUnk0C->GetNode("CB_HandR");
 }
 
+void ATurfGruntMelee::Unk7F0CC7D0()
+{
+    UnkSlot27(*m_pUnk78->m_pUnk14->m_pVec0C);
+    AEnemy::Unk7F0CC7D0();
+}
+
+TBOOL ATurfGruntMelee::UnkSlot68(TFLOAT a_fUnk)
+{
+    if (m_iUnk0C == 0) {
+        m_fUnk174 -= a_fUnk;
+        if (!(m_fUnk174 > 0.0f)) {
+            TINT iState;
+            if (lbl_801350B8->m_oRandom.GetInt(2) == 0)
+                iState = 1;
+            else
+                iState = 0x18;
+            Unk7F0C2090(iState);
+        }
+    } else if (Unk7F0C21CC()) {
+        m_fUnk174 = 1.0f;
+        Unk7F0C2090(0);
+    }
+    return TFALSE;
+}
+
 void ATurfGruntMelee::Unk7F0DD4E8()
 {
     m_pUnk15C = new TUnk7F0DD94C(this);
@@ -301,6 +346,13 @@ void ATurfGruntMelee::Unk7F0DD654()
 void ATurfGruntMelee::Unk7F0DD74C()
 {
     Unk7F0C2090(0x15);
+}
+
+void ATurfGruntMelee::Unk7F0DD7D8()
+{
+    UnkSlot57(6, 0x1a, 0.0f, m_pUnk78->m_pUnk14->m_fUnkAC, m_pUnk78->m_pUnk14->m_fUnkA8,
+              m_pUnk78->m_pUnk14->m_iUnk78, m_pUnk78->m_pUnk14->m_iUnk7C,
+              m_fUnk54 * 2.0f, 0.0f);
 }
 
 TFLOAT ATurfGruntMelee::Unk7F0DD840()

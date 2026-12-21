@@ -12,7 +12,7 @@ class TStringManager {
 public:
 
     // strcmp, or strncmp when a_iLength isn't -1.
-    static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FC8
+    static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1) __asm__("fn_7F16FADC");
     // stricmp, or strnicmp when a_iLength isn't -1 (case-insensitive).
     static TINT String8CompareNoCase(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FF8
     static TINT String8ToInt(const TCHAR *a_szString); // fn_7F2961E4
@@ -40,10 +40,10 @@ public:
     static TINT String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1); // fn_7F296258
     static TINT String16Length(const TWCHAR *a_wszString); // fn_7F296334, 0 for TNULL
     // The 16-bit String8Copy: wcscpy, or wcsncpy when a_iLength isn't -1.
-    static TWCHAR *String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength = -1); // fn_7F296288
+    static TWCHAR *String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength = -1) __asm__("fn_7F16FE6C");
     // Copies at most a_iSize - 1 characters and ends a_wszDst.
     static TWCHAR *String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iSize); // fn_7F2962B8
-    static TINT String16Format(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, ...); // fn_7F296364
+    static TINT String16Format(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, ...) __asm__("fn_7F16FF48");
     // vswprintf (a_iSize isn't used). A format that starts with '%' is
     // written with a space before it, and the space is taken off again.
     static TINT String16FormatV(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, va_list a_vArgs);

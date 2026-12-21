@@ -60,7 +60,7 @@ public:
     void Divide(const TVector4 &a_rcVec, TFLOAT a_fScalar);
     void Abs4();
     void Multiply(const TVector4 &a_rcVec);
-    void Multiply(TFLOAT a_fScalar);
+    void Multiply(TFLOAT a_fScalar) __asm__("fn_7F1723CC");
     void Divide(TFLOAT a_fScalar);
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
     // their 1.0f constants are in the file's .rodata (one after Divide's,
@@ -78,7 +78,7 @@ public:
     TFLOAT MagnitudeXZ() const;
     // Clears y and normalises x and z ((0, 0, 1) if both are 0); returns the
     // length on the XZ plane.
-    TFLOAT NormaliseXZ();
+    TFLOAT NormaliseXZ() __asm__("fn_7F17250C");
     void Normalise() __asm__("fn_7F172584");
     TFLOAT NormaliseMag();
     // x * x' + y * y' + z * z' (DotProduct3, static or member).
@@ -99,7 +99,7 @@ public:
     }
     void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Lerp4(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
-    void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
+    void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT) __asm__("fn_7F172854");
     void RotateX(TFLOAT a_fAngle);
     void RotateY(TFLOAT a_fAngle);
     TFLOAT GetAngleBetweenVector(const TVector4 &a_rcVec) const;
@@ -114,7 +114,7 @@ public:
     // (AZombieBase::Unk7F1A5BB0).
     static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
-    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
+    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle) __asm__("fn_7F172BDC");
 
     TVector4 operator+(const TVector4 &a_rcOther) const
     {

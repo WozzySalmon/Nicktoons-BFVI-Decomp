@@ -13,7 +13,7 @@ class TRandom {
 public:
     TRandom();
 
-    TINT GetInt(TUINT32 a_iUpper);
+    TINT GetInt(TUINT32 a_iUpper) __asm__("fn_7F16ECC4");
 
     void SetSeed(TUINT a_uiSeed)
     {
