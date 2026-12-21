@@ -27,6 +27,47 @@ struct TUnk80135560 {
 
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 
+class TUnk7F170644 {
+public:
+    ~TUnk7F170644();
+};
+
+class TUnk7F0CC468 {
+public:
+    ~TUnk7F0CC468();
+
+    TUINT8 m_aUnk00[0x4];
+    void *m_pUnk04;
+    void *m_pUnk08;
+    TUnk7F170644 *m_pUnk0C;
+};
+
+extern TUnk7F0CC468 *lbl_80135554 __asm__("lbl_80135554");
+
+class TUnk7F090298 {
+public:
+    void SetFlag2(TBOOL a_bUnk)
+    {
+        if (a_bUnk)
+            m_ucFlags |= 2;
+        else
+            m_ucFlags &= ~2;
+    }
+
+    void SetFlag4(TBOOL a_bUnk)
+    {
+        if (a_bUnk)
+            m_ucFlags |= 4;
+        else
+            m_ucFlags &= ~4;
+    }
+
+    TUINT8 m_aUnk00[0x20];
+    TINT16 m_iUnk20;
+    TUINT8 m_ucFlags;
+    TUINT8 m_aUnk23[0x9];
+};
+
 class AEnemy {
     TDECLARE_CLASS();
 
@@ -73,16 +114,28 @@ public:
 
     void Unk7F0CC808() __asm__("fn_7F0CC808");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+    void Unk7F0CC2B0(TBOOL a_bUnk) __asm__("fn_7F0CC2B0");
+
+    void Unk7F0CCBB0(TBOOL a_bUnk);
+    void Unk7F0CCC04(TBOOL a_bUnk);
+    void Unk7F0CEF04();
 
     TUINT8 m_aUnk00[0xc];
     TINT16 m_iState;
     TUINT8 m_aUnk0E[0x116];
     TINT m_iUnk124;
-    TUINT8 m_aUnk128[0x70];
+    TUINT8 m_aUnk128[0xc];
+    TINT m_iUnk134;
+    TUINT8 m_aUnk138[0x8];
+    TUINT8 m_aUnk140[0x58];
     TUINT32 m_uiUnk198;
     TUINT8 m_aUnk19C[0x10];
     void *m_pUnk1AC;
-    TUINT8 m_aUnk1B0[0x3c];
+    TINT m_iUnk1B0;
+    TINT m_iUnk1B4;
+    TINT m_iUnk1B8;
+    TINT m_iUnk1BC;
+    TUnk7F090298 m_oUnk1C0;
 };
 
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
@@ -90,6 +143,36 @@ TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 void AEnemy::Unk7F0CEFDC(void *a_pUnk)
 {
     m_pUnk1AC = a_pUnk;
+}
+
+void AEnemy::Unk7F0CCBB0(TBOOL a_bUnk)
+{
+    Unk7F0CC2B0(a_bUnk);
+    m_oUnk1C0.SetFlag2(a_bUnk);
+}
+
+void AEnemy::Unk7F0CCC04(TBOOL a_bUnk)
+{
+    m_oUnk1C0.SetFlag4(a_bUnk);
+}
+
+void AEnemy::Unk7F0CEF04()
+{
+    if (m_iUnk1B0 == 0)
+        return;
+    if (--m_iUnk1B8 >= 0)
+        return;
+    if (m_iUnk1BC != 0)
+        m_iUnk1B8 = m_iUnk1B4;
+    else
+        m_iUnk1B8 = -1;
+}
+
+TUnk7F0CC468::~TUnk7F0CC468()
+{
+    delete m_pUnk0C;
+    m_pUnk0C = TNULL;
+    lbl_80135554 = TNULL;
 }
 
 TBOOL AEnemy::Unk7F0CE2BC()

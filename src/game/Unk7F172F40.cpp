@@ -11,6 +11,11 @@
 #include "toshi/T2ObjectPool.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TNodeList.h"
+#include "toshi/THPTimer.h"
+#include "toshi/TScheduler.h"
+#include "toshi/TString8.h"
 
 template <class T>
 static inline const T &TMin(const T &a_rA, const T &a_rB)
@@ -378,8 +383,19 @@ void T2GenericDList::Node::Remove()
     m_pPrev = this;
 }
 
+void T2GenericDList::Clear()
+{
+    for (Node *pNode = m_oRoot.m_pNext; pNode != &m_oRoot; pNode = m_oRoot.m_pNext)
+        pNode->Remove();
+}
+
 class TUnkPointerVector : public T2GenericDynamicVector {
 public:
+    TUnkPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
+        : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(void *))
+    {
+    }
+
     void PushBack(void *const &a_rValue);
     void *&Back();
     void PopBack();
@@ -399,12 +415,59 @@ public:
     TUnkPointerVector m_vBlocks; // 0x10
 };
 
+class T2GlobalAllocator : public T2Allocator {
+public:
+    virtual void *Malloc(TUINT a_uiSize);
+    virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment);
+    virtual void Free(void *a_pMem);
+    virtual TUINT GetUsedSize() const;
+    virtual TUINT GetCapacity() const;
+    virtual TBOOL CanAllocate(TUINT a_uiSize) const;
+    virtual void *TryMalloc(TUINT a_uiSize);
+    virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment);
+};
+
+extern T2GlobalAllocator lbl_80136388;
+
+TUnk7F173460::TUnk7F173460(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+    : m_pAllocator(a_pAllocator), m_iItemSize(0), m_iBlockItems(0), m_iCount(0),
+      m_vBlocks(&lbl_80136388, 0x40, 0x40)
+{
+    Init(a_pAllocator, a_iBlockItems, a_iItemSize);
+}
+
+void TUnk7F173460::Push()
+{
+    if (m_iCount == (m_iCount / m_iBlockItems) * m_iBlockItems) {
+        void *pBlock = m_pAllocator->Malloc(m_iBlockItems * m_iItemSize);
+        m_vBlocks.PushBack(pBlock);
+    }
+    m_iCount++;
+}
+
+void TUnk7F173460::Pop()
+{
+    m_iCount--;
+    if (m_iCount == (m_iCount / m_iBlockItems) * m_iBlockItems) {
+        void *pBlock = m_vBlocks.Back();
+        m_vBlocks.PopBack();
+        m_pAllocator->Free(pBlock);
+    }
+}
+
 void TUnk7F173460::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
 {
     m_pAllocator = a_pAllocator;
     m_iItemSize = a_iItemSize;
     m_iBlockItems = a_iBlockItems;
     m_iCount = 0;
+}
+
+void TUnkPointerVector::PushBack(void *const &a_rValue)
+{
+    Grow(1, sizeof(void *));
+    new (&((void **)m_poElements)[m_iNumElements]) (void *)(a_rValue);
+    m_iNumElements++;
 }
 
 void *&TUnkPointerVector::Back()
@@ -417,7 +480,20 @@ void TUnkPointerVector::PopBack()
     m_iNumElements--;
 }
 
-TUINT T2GenericObjectPool::GetNumFreeObjects() const
+void T2GenericObjectPool::Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize)
+{
+    m_pHead = a_pObjects;
+    if ((TINT)a_uiMaxNumber > 1) {
+        TUINT uiCount = a_uiMaxNumber - 1;
+        UnusedObject *pNext = (UnusedObject *)((TUINT)a_uiObjectSize + (TUINT)a_pObjects);
+        do {
+            a_pObjects->pNextObject = pNext;
+            a_pObjects = pNext;
+            pNext = (UnusedObject *)((TUINT8 *)a_pObjects + a_uiObjectSize);
+        } while (--uiCount);
+    }
+    a_pObjects->pNextObject = TNULL;
+}TUINT T2GenericObjectPool::GetNumFreeObjects() const
 {
     TUINT uiNumber = 0;
     for (UnusedObject *pIt = m_pHead; pIt != TNULL; pIt = pIt->pNextObject)
@@ -436,4 +512,96 @@ void T2GenericObjectPool::ReturnObject(UnusedObject *a_pObject)
 {
     a_pObject->pNextObject = m_pHead;
     m_pHead = a_pObject;
+}
+
+class TKernelInterface;
+template <> class TSingleton<TKernelInterface> {
+public:
+    TSingleton();
+    ~TSingleton();
+
+    static TKernelInterface *ms_pSingleton __asm__("lbl_801356A4");
+};
+
+class TScheduler;
+
+class TDLL {
+public:
+    TDLL();
+    virtual ~TDLL();
+
+    TBOOL Load(const TString8 &a_rFileName) __asm__("fn_7F190260");
+    const TString8 &GetFileName() const __asm__("fn_7F19026C");
+
+    TString8 m_oFileName; // 0x0
+    TINT m_iUnk0C;        // 0xC
+};
+
+class TKernelInterfaceDLL : public TDLL, public TNodeList<TKernelInterfaceDLL>::TNode {
+public:
+    TKernelInterfaceDLL() {}
+    virtual ~TKernelInterfaceDLL() {}
+};
+
+class TKernelInterface : public TSingleton<TKernelInterface> {
+public:
+    TKernelInterface();
+    ~TKernelInterface();
+
+    static TBOOL Create();
+    static void Destroy();
+    void Update();
+    TKernelInterfaceDLL *LoadInterface(const TString8 &a_rFileName);
+    TKernelInterfaceDLL *FindInterface(const TString8 &a_rFileName);
+
+    THPTimer *GetSystemTimer() { return &m_oSysTimer; }
+
+    TGenericEmitter m_oEmitter;                   // 0x4
+    TScheduler *m_pScheduler;                     // 0x10
+    TNodeList<TKernelInterfaceDLL> m_Interfaces;  // 0x14
+    TINT m_iUnk24;                                // 0x24
+    THPTimer m_oSysTimer;                         // 0x28
+    TFLOAT m_fDeltaTime;                          // 0x38
+    TFLOAT m_fAvgFPS;                             // 0x3C
+    TUINT m_uiNumFrames;                          // 0x40
+    TINT m_iUnk44;                                // 0x44
+};
+
+TBOOL TKernelInterface::Create()
+{
+    TKernelInterface *pKernel = new TKernelInterface;
+    pKernel->m_pScheduler = new TScheduler;
+    return TTRUE;
+}
+
+void TKernelInterface::Destroy()
+{
+    delete ms_pSingleton->m_pScheduler;
+    delete ms_pSingleton;
+}
+
+TKernelInterfaceDLL *TKernelInterface::LoadInterface(const TString8 &a_rFileName)
+{
+    TKernelInterfaceDLL *pDLL = FindInterface(a_rFileName);
+    if (pDLL)
+        return pDLL;
+
+    pDLL = new TKernelInterfaceDLL;
+    if (!pDLL->Load(a_rFileName)) {
+        delete pDLL;
+        return TNULL;
+    }
+    m_Interfaces.InsertHead(pDLL);
+    return pDLL;
+}
+
+TKernelInterfaceDLL *TKernelInterface::FindInterface(const TString8 &a_rFileName)
+{
+    TNodeList<TKernelInterfaceDLL>::Iterator it = m_Interfaces.Begin();
+    while (it != m_Interfaces.End()) {
+        if (it->GetFileName() == a_rFileName)
+            return it;
+        it++;
+    }
+    return TNULL;
 }

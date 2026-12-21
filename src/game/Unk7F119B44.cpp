@@ -210,7 +210,7 @@ public:
     virtual void Vfn_86() __asm__("Unk7F117178__4ASam");
     virtual void Vfn_87() __asm__("fn_7F10A41C");
     virtual void Vfn_88() __asm__("fn_7F10A030");
-    virtual void Vfn_89() __asm__("fn_7F10C414");
+    virtual void Vfn_89() __asm__("Vfn90__13APlayerEntity");
     virtual void Vfn_90() __asm__("fn_7F10BA34");
     virtual TFLOAT Unk7F11B2B0() const;
     virtual TINT Unk7F11B490() const;

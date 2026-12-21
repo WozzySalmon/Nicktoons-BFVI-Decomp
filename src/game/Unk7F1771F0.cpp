@@ -7,6 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TThread.h"
 #include "toshi/TUtil.h"
 #include <stdarg.h>
 #include <string.h>
@@ -769,3 +770,65 @@ TBOOL TString8::operator==(const TCHAR *a_szString) const
 struct OSAlarm;
 // The bus clock, which the SDK keeps at 0x800000F8.
 // Declared without a size so that it isn't reached through r13.
+extern "C" TUINT __OSBusClock[];
+extern "C" TINT fn_8001AC80(OSThread *a_pThread, TINT a_iPriority); // OSSetThreadPriority
+extern "C" TINT fn_8001A4DC(OSThread *a_pThread); // OSCancelThread
+extern "C" OSThread *fn_80019C3C(); // OSGetCurrentThread
+extern "C" TINT fn_8001A698(OSThread *a_pThread); // OSResumeThread
+
+TBOOL TThread::Destroy()
+{
+    TThreadManager::ms_pSingleton->RemoveThread(this);
+    m_hThreadHnd = TNULL;
+    fn_8001A4DC((OSThread *)m_oThread);
+    return TTRUE;
+}
+
+void TThread::ExitCurrent()
+{
+    Exit(TThreadManager::ms_pSingleton->FindThread(fn_80019C3C()));
+}
+
+void TThread::Exit(TThread *a_pThread)
+{
+    TThreadManager::ms_pSingleton->RemoveThread(a_pThread);
+    a_pThread->m_hThreadHnd = TNULL;
+    fn_8001A4DC((OSThread *)a_pThread->m_oThread);
+}
+
+struct TThreadSleepAlarm {
+    TUINT m_oAlarm[0x28 / 4];
+    OSThread *m_pThread;
+};
+
+void TThreadSleepAlarmHandler(OSAlarm *a_pAlarm, void *a_pContext)
+{
+    fn_8001A698(((TThreadSleepAlarm *)a_pAlarm)->m_pThread);
+}
+
+TBOOL TThread::SetPriority(TINT a_iPriority)
+{
+    return SetPriority(m_oThread, a_iPriority);
+}
+
+TBOOL TThread::SetPriority(void *a_hThreadHnd, TINT a_iPriority)
+{
+    if (fn_8001AC80((OSThread *)a_hThreadHnd, a_iPriority) == 0)
+        return TFALSE;
+    return TTRUE;
+}
+
+void TThreadManager::Create()
+{
+    ms_pSingleton = this;
+    m_oMutex.Create();
+}
+
+void TThreadManager::Delete()
+{
+    m_oMutex.Destroy();
+    ms_pSingleton = TNULL;
+}
+
+TThreadManager *TThreadManager::ms_pSingleton;
+TThreadManager g_oThreadManager __asm__("lbl_800D00C0");

@@ -20,15 +20,23 @@ class ACheatsEntryMenuState {
 
 TDEFINE_CLASS_EXTERN(ACheatsEntryMenuState, ABaseMenuState, 0x10000, 4);
 
+class TUnk7F05ECD4;
+
 class TUnk7F18BD34 {
 public:
     TUnk7F18BD34() __asm__("fn_7F18BD34");
     void Unk7F18BE50(TUnk7F18BD34 *a_pNode) __asm__("fn_7F18BE50");
     void Unk7F18BD10() __asm__("fn_7F18BD10");
+    void ClearUnk0C() { Unk7F18BD10(); m_iUnk0C = 0; }
 
-    TUINT8 m_aUnk00[0x3c];
+    TINT m_iUnk00;
+    TUINT8 m_aUnk04[8];
+    TINT m_iUnk0C;
+    TUINT8 m_aUnk10[0x2c];
     TFLOAT m_fUnk3C;
-    TUINT8 m_aUnk40[0x14];
+    TUINT8 m_aUnk40[8];
+    TUINT32 m_uiUnk48;
+    TUINT8 m_aUnk4C[8];
 };
 
 class TUnk7F0703CC {
@@ -93,6 +101,7 @@ public:
 
 class TUnk7F06F588 : public TUnk7F18BD34 {
 public:
+    void fn_7F06F738(TUnk7F071C4C *a_pObj) __asm__("fn_7F06F738");
     TUINT8 m_aUnk54[0x74 - 0x54];
 };
 
@@ -109,7 +118,7 @@ public:
 };
 
 struct TUnk7F05ECD4Item {
-    TUINT8 m_aUnk00[4];
+    TINT m_iUnk00;
     TUnk7F071C4C m_oUnk04;
     TUnk7F16FE6C m_oUnk178;
 };
@@ -126,6 +135,9 @@ public:
     void fn_7F05EFB0() __asm__("fn_7F05EFB0");
     void fn_7F05F0A8() __asm__("fn_7F05F0A8");
     void fn_7F05F0F4(TINT a_iIndex) __asm__("fn_7F05F0F4");
+    void fn_7F05E3C0(TINT a_iIndex, TINT a_iFlag) __asm__("fn_7F05E3C0");
+    void fn_7F05E824(TINT a_iFlag) __asm__("fn_7F05E824");
+    void fn_7F05EA9C() __asm__("fn_7F05EA9C");
 
     TUnk7F05ECD4Item m_aUnk54[5];
     TUnk7F05ECD4Elem m_aUnk7C0[5];
@@ -136,6 +148,25 @@ public:
     TINT m_iUnk124C;
     TINT m_iUnk1250;
     TINT m_iUnk1254;
+};
+
+class TUnk7F05DADC : public TUnk7F18BD34 {
+public:
+    void fn_7F05DC3C() __asm__("fn_7F05DC3C");
+    TUnk7F0703CC m_oUnk54;
+    TUnk7F071C4C m_oUnk1C0;
+    TUnk7F071C4C m_oUnk334;
+    TUnk7F071C4C m_oUnk4A8;
+    TUnk7F071C4C m_oUnk61C;
+    TUnk7F18BD34 m_oUnk790;
+};
+
+class TUnk7F05C2E8 : public TUnk7F18BD34 {
+public:
+    void fn_7F05C744(TINT a_iIndex, TINT a_iFlag) __asm__("fn_7F05C744");
+    void fn_7F05CB0C(TINT a_iFlag) __asm__("fn_7F05CB0C");
+    TINT m_iUnk54;
+    TINT m_iUnk58;
 };
 
 class TUnk7F021D00 {
@@ -185,4 +216,60 @@ void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)
     m_oUnk1000.Unk7F18BE50(pObj);
     pObj->m_fUnk3C = pRes->m_fUnk720;
     pObj->m_iUnk74 = 1;
+}
+
+void TUnk7F05DADC::fn_7F05DC3C()
+{
+    void *p1 = lbl_80135774->Unk7F18ECE0(0x16d);
+    void *p2 = lbl_80135774->Unk7F18ECE0(0x16e);
+    void *p3 = lbl_80135774->Unk7F18ECE0(0x16f);
+    m_oUnk1C0.Unk7F071E48(p1, 1);
+    m_oUnk4A8.Unk7F071E48(p2, 1);
+    m_oUnk61C.Unk7F071E48(p3, 1);
+}
+
+void TUnk7F05ECD4::fn_7F05EA9C()
+{
+    for (TINT i = 0; i < 5; i++) {
+        m_oUnkF18.fn_7F06F738(&m_aUnk54[i].m_oUnk04);
+        m_oUnkF8C.fn_7F06F738(&m_aUnk7C0[i].m_oUnk00);
+    }
+    m_oUnkF18.ClearUnk0C();
+    m_oUnkF8C.ClearUnk0C();
+    m_oUnk10D8.ClearUnk0C();
+    m_oUnk1000.ClearUnk0C();
+}
+
+void TUnk7F05ECD4::fn_7F05E824(TINT a_iFlag)
+{
+    if (a_iFlag == 1) {
+        for (TINT i = 0; i <= 5; i++) {
+            fn_7F05E3C0(i, 0);
+        }
+        fn_7F05E3C0(0, 1);
+        m_aUnk54[0].m_oUnk04.m_iUnk00 = 0;
+        m_aUnk54[0].m_iUnk00 = 0;
+    }
+    if (a_iFlag == 1) {
+        m_uiUnk48 = (m_uiUnk48 & ~1u) | 1u;
+    } else {
+        m_uiUnk48 &= ~1u;
+    }
+}
+
+void TUnk7F05C2E8::fn_7F05CB0C(TINT a_iFlag)
+{
+    if (a_iFlag == 1) {
+        for (TINT i = 0; i <= 7; i++) {
+            fn_7F05C744(i, 0);
+        }
+        fn_7F05C744(0, 1);
+        m_iUnk58 = 0;
+        m_iUnk54 = 0;
+    }
+    if (a_iFlag == 1) {
+        m_uiUnk48 = (m_uiUnk48 & ~1u) | 1u;
+    } else {
+        m_uiUnk48 &= ~1u;
+    }
 }
