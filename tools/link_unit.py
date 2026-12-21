@@ -32,6 +32,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nulib import split_labels  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "config/GU6E78"
 SPLITS = CFG / "splits.txt"
@@ -145,11 +148,11 @@ def main():
     block = blocks[unit]
     new_block = block.replace(f"{unit}:\n", f"{name}:\n", 1)
     for sec, (s, e) in new_ranges.items():
-        line = f"\t{sec:<11} start:0x{s:08X} end:0x{e:08X}\n"
+        line = f"\t{sec:<11} start:0x{s:08X} end:0x{e:08X}{' align:4' if s % 8 and sec in SECTIONS else ''}\n"
         if sec not in units[unit]:
             new_block += line
         else:
-            new_block = re.sub(rf"\t{re.escape(sec)}\s+start:\S+ end:\S+\n", line, new_block, count=1)
+            new_block = re.sub(rf"\t{re.escape(sec)}\s+start:\S+ end:\S+(?: align:\d+)?\n", line, new_block, count=1)
     SPLITS.write_text(splits.replace(block, new_block, 1))
 
     # class_stubs.txt
@@ -173,25 +176,7 @@ def main():
         die(f"{unit} is neither listed in configure.py nor a class stub")
     CONFIGURE.write_text(conf)
 
-    # Label splits.
-    lines = SYMBOLS.read_text().splitlines(keepends=True)
-    for a in splits_at:
-        for i, l in enumerate(lines):
-            m = re.match(r"(\S+) = (\.\w+):0x([0-9A-Fa-f]+); // type:object size:0x([0-9A-Fa-f]+)(.*)", l)
-            if not m:
-                continue
-            start, size = int(m.group(3), 16), int(m.group(4), 16)
-            if start == a:
-                break  # already starts here
-            if start < a < start + size:
-                rest = m.group(5)
-                head = re.sub(r"size:0x[0-9A-Fa-f]+", f"size:0x{a - start:X}", l, count=1)
-                tail = f"lbl_{a:08X} = {m.group(2)}:0x{a:08X}; // type:object size:0x{start + size - a:X}\n"
-                lines[i:i + 1] = [head, tail]
-                break
-        else:
-            pass  # nothing crosses it
-    SYMBOLS.write_text("".join(lines))
+    SYMBOLS.write_text(split_labels(SYMBOLS.read_text(), splits_at))
 
     for old, new in renames.items():
         r = subprocess.run([sys.executable, str(ROOT / "tools/rename.py"), old, new], capture_output=True, text=True)

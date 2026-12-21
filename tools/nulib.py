@@ -4,6 +4,7 @@ Paths, the original game's bytes, splits.txt ranges, symbols.txt entries,
 configure.py's Matching/NonMatching switch, a build-and-check helper, and the
 per-unit fncmp snapshots in build/GU6E78/fncmp/ (tools/fncmp_snapshot.py).
 """
+import bisect
 import json
 import re
 import struct
@@ -175,6 +176,26 @@ def set_matching(unit, matching):
         return False
     path.write_text(pat.sub(lambda m: f"Object({b}, {m.group(1)}", text, count=1))
     return True
+
+
+def split_labels(text, addresses):
+    """symbols.txt `text` with every data label that runs across one of
+    `addresses` cut in two there (dtk refuses a label that runs out of its unit)."""
+    cuts = sorted(addresses)
+    out = []
+    for line in text.splitlines(keepends=True):
+        m = re.match(r"(\S+) = (\.\w+):0x([0-9A-Fa-f]+); // type:object size:0x([0-9A-Fa-f]+)", line)
+        if m:
+            start = int(m.group(3), 16)
+            end = start + int(m.group(4), 16)
+            inside = [c for c in cuts[bisect.bisect_right(cuts, start):] if c < end]
+            if inside:
+                out.append(re.sub(r"size:0x[0-9A-Fa-f]+", f"size:0x{inside[0] - start:X}", line, count=1))
+                for c, e in zip(inside, inside[1:] + [end]):
+                    out.append(f"lbl_{c:08X} = {m.group(2)}:0x{c:08X}; // type:object size:0x{e - c:X}\n")
+                continue
+        out.append(line)
+    return "".join(out)
 
 
 # --- building ----------------------------------------------------------------
