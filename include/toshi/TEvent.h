@@ -26,12 +26,12 @@ public:
 class TGenericEmitter {
 public:
     TGenericEmitter() {}
-    TGenericEmitter(void *a_pOwner) __asm__("fn_7F168CAC");
+    TGenericEmitter(void *a_pOwner);
     ~TGenericEmitter();
 
     void Create(void *a_pOwner);
     void Destroy();
-    void Throw(void *a_pData) __asm__("fn_7F168D78");
+    void Throw(void *a_pData);
 
     TPriList<TGenericListener> m_Listeners; // 0x0
     void *m_pOwner;                         // 0x8

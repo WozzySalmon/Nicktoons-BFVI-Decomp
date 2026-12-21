@@ -10,7 +10,7 @@ extern "C" TUINT32 fn_8001B5F0();
 // OS's time base (the bus clock / 4).
 class THPTimer {
 public:
-    THPTimer() __asm__("fn_7F169434");
+    THPTimer();
     ~THPTimer();
 
     void Reset();

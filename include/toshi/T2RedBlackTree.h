@@ -26,14 +26,14 @@ class T2GenericRedBlackTree {
 public:
     // For wrappers whose allocator is supplied by a later placement new.
     T2GenericRedBlackTree() {}
-    T2GenericRedBlackTree(T2Allocator *a_pAllocator) __asm__("fn_7F173AA4");
+    T2GenericRedBlackTree(T2Allocator *a_pAllocator);
     ~T2GenericRedBlackTree();
 
     void LeftRotate(T2GenericRedBlackTreeNode *a_pNode);
     void RightRotate(T2GenericRedBlackTreeNode *a_pNode);
     T2GenericRedBlackTreeNode *Insert(T2GenericRedBlackTreeNode *a_pNode);
     static T2GenericRedBlackTreeNode *GetSuccessorOf(const T2GenericRedBlackTreeNode *a_pNode);
-    T2GenericRedBlackTreeNode *GetFirstNode() const __asm__("fn_7F173DA8");
+    T2GenericRedBlackTreeNode *GetFirstNode() const;
     void DeleteFixUp(T2GenericRedBlackTreeNode *a_pNode);
     T2GenericRedBlackTreeNode *DeleteNode(T2GenericRedBlackTreeNode *a_pNode);
 
