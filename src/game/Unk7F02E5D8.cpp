@@ -71,6 +71,10 @@ public:
     TBOOL PlayAnimation(const TCHAR *a_szName);
     TBOOL IsAnimating();
     void StopAnimation();
+    // Removed by the linker; only their 0.0f are left.
+    TFLOAT UnkStripped1() TSTRIPPED;
+    TFLOAT UnkStripped2() TSTRIPPED;
+    TFLOAT UnkStripped3() TSTRIPPED;
 
     AModelInstance *m_pModelInstance; // 0x300
     TBOOL m_bUnk304;                  // 0x304
@@ -163,11 +167,16 @@ TBOOL AScriptedCamera::IsAnimating()
     return fn_7F0286CC(m_pModelInstance->m_pUnk48, (TINT16)m_iSequence) != 0;
 }
 
+TFLOAT AScriptedCamera::UnkStripped1() { return 0.0f; }
+TFLOAT AScriptedCamera::UnkStripped2() { return 0.0f; }
+
 void AScriptedCamera::StopAnimation()
 {
     fn_7F02885C(m_pModelInstance->m_pUnk48, 0.0f);
     m_pAnimation = TNULL;
 }
+
+inline TFLOAT AScriptedCamera::UnkStripped3() { return 0.0f; }
 
 TClass AScriptedCamera::ms_oClass("AScriptedCamera", &TObject::ms_oClass, AScriptedCamera::CreateTObject, AScriptedCamera::CreateTObjectInPlace,
                        AScriptedCamera::InitialiseClass, AScriptedCamera::DeinitialiseClass, 0x10000,

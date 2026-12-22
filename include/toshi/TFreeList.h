@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // Toshi's free list (as in OpenJPOG, without its counters): a pool of
-// fixed-size items, 0x18 bytes. The code is in src/toshi/TFreeList.cpp. The
+// fixed-size items, 0x1C bytes. The code is in src/toshi/TFreeList.cpp. The
 // constructor links the list into a global chain (ms_pLastList) and doesn't
 // keep the name.
 class TFreeList {
@@ -39,6 +39,7 @@ public:
     Node *m_pFreeHead;      // 0xC
     Node *m_pBlocks;        // 0x10
     TINT m_iGrowSize;       // 0x14
+    TINT m_iUnk18;          // 0x18, set to 0 (Nicktoons Unite!'s ends before it)
 };
 
 // The class's own operator new and delete use its free list. The placement

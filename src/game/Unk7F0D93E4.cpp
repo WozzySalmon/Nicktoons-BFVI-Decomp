@@ -8,7 +8,7 @@
 #include "toshi/TScheduleTable.h"
 #include "game/TUnkObjBase.h"
 
-extern TScheduleTable lbl_800CD624 __asm__("lbl_800CD624");
+extern TScheduleTable<2> lbl_800CD624 __asm__("lbl_800CD624");
 extern const TUINT32 lbl_80136B80[] __asm__("lbl_80136B80");
 extern const TUINT32 lbl_80136B88[] __asm__("lbl_80136B88");
 extern const TCHAR lbl_8005957C[] __asm__("lbl_8005957C");
@@ -358,7 +358,7 @@ void TUnk7F0D93E4::UnkSlot39(TFLOAT *a_p0, TFLOAT *a_p1, TFLOAT *a_p2,
 
 void Unk7F0D9920()
 {
-    TScheduleTable *pTable = &lbl_800CD624;
+    TScheduleTable<2> *pTable = &lbl_800CD624;
     TScheduleEntry *pEntries = &pTable->m_aEntries[0];
     pTable->m_iBase = 0x2b;
     pEntries[0].Set(0x2b, (const TScheduleTask *)lbl_80136B80, 1, 6, lbl_8005957C);

@@ -49,16 +49,20 @@ game/Unk7F014BB4.cpp:
 	.rodata     start:0x80044F50 end:0x80045C90
 
 game/Unk7F020990.cpp:
-	.vmtext     start:0x7F020990 end:0x7F021144
-	.ctors      start:0x7F1EB23C end:0x7F1EB240
+	.vmtext     start:0x7F020990 end:0x7F020FAC
 	.rodata     start:0x80045C90 end:0x80045D28
+
+game/Unk7F020FAC.cpp:
+	.vmtext     start:0x7F020FAC end:0x7F021144
+	.ctors      start:0x7F1EB23C end:0x7F1EB240
+	.rodata     start:0x80045E24 end:0x80045E7C
 	.bss        start:0x800ADA3C end:0x800ADA58 align:4
 	.sbss       start:0x801361A0 end:0x801361A8
 
 game/Unk7F021144.cpp:
 	.vmtext     start:0x7F021144 end:0x7F021F64
 	.ctors      start:0x7F1EB240 end:0x7F1EB244
-	.rodata     start:0x80045E24 end:0x800462DC align:4
+	.rodata     start:0x80045E7C end:0x800462DC align:4
 	.bss        start:0x800ADA60 end:0x800ADB60
 
 game/Unk7F021F64.cpp:
@@ -801,6 +805,7 @@ game/Unk7F0A103C.cpp:
 	.vmtext     start:0x7F0A103C end:0x7F0A10D4
 	.ctors      start:0x7F1EB3F0 end:0x7F1EB3F4
 	.dtors      start:0x7F1EB92C end:0x7F1EB930
+	.rodata     start:0x800550C0 end:0x800550F0
 	.bss        start:0x800CCF4C end:0x800CCFE0 align:4
 
 game/Unk7F0A10D4.cpp:
@@ -2128,12 +2133,14 @@ game/Unk7F176DF4.cpp:
 	.ctors      start:0x7F1EB6E0 end:0x7F1EB6E4
 	.dtors      start:0x7F1EBBC8 end:0x7F1EBBCC
 	.rodata     start:0x80074408 end:0x8007444C
+	.bss        start:0x800D0070 end:0x800D0098 align:4
 
 game/Unk7F176ED8.cpp:
 	.vmtext     start:0x7F176ED8 end:0x7F1771F0
 	.ctors      start:0x7F1EB6E4 end:0x7F1EB6E8
 	.dtors      start:0x7F1EBBCC end:0x7F1EBBD0
 	.rodata     start:0x8007444C end:0x8007446C align:4
+	.bss        start:0x800D0098 end:0x800D00C0 align:4
 
 game/Unk7F1771F0.cpp:
 	.vmtext     start:0x7F1771F0 end:0x7F17910C
@@ -2255,6 +2262,7 @@ game/Unk7F183824.cpp:
 	.vmtext     start:0x7F183824 end:0x7F184240
 	.ctors      start:0x7F1EB728 end:0x7F1EB72C
 	.dtors      start:0x7F1EBC0C end:0x7F1EBC10
+	.rodata     start:0x80075488 end:0x800754B8
 	.bss        start:0x800D3800 end:0x800D3820
 	.sdata      start:0x80135730 end:0x80135748
 

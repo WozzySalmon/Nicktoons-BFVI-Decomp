@@ -10,7 +10,7 @@ extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
 extern const TUINT32 lbl_80136B90[] __asm__("lbl_80136B90");
 
-TScheduleTable lbl_800CD678;
+TScheduleTable<1> lbl_800CD678;
 
 class TUnkRootData {
 public:

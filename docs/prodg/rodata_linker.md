@@ -508,6 +508,8 @@ float literals unless the original's `.rodata` ends with them
 
 - **`""`, `"TTextureFactoryHAL"`, `"TTextureResourceHAL"` right after `"bad_alloc"`** (BFVI: 176 of 731 source files, always at +0xC): include `toshi/TTextureNames.h` right after `<new>`. Without it every later constant is 48 bytes off, so finished functions don't count. No BFVI file has TRenderName.h's `"[ERROR]"` text next to them, unlike Unite.
 - **A lone `-1.0f` before the vtables that no function reads** (props, characters, projectiles): a stripped function's constant. Give the class a stand-in, `TFLOAT UnkStripped() TSTRIPPED;`, defined at the end of the file (not `inline`: that puts the constant after the vtables).
+- **`""` (four zero bytes) alone at +0xC, with no texture names after it** (BFVI: TScene, TShader, TTransformObject, TLightingNode, TOrderTable, menu states): include `toshi/TRenderName.h`, whose inline `SetName` leaves it. A second `"bad_alloc"` inside the unit's range means two source files: split it (`tools/splitunit.py`), and look for unclaimed blocks next to it.
+- **8-byte constant tables in `.sdata2` read with `lis`/`addi`, not `li rX, sym@sda21`:** the compiler first saw the table without a size. Declare it as a static class member with empty brackets (`static const TScheduleTask ms_aIdle[];`) and define it after the class (AAIBaseSchedules).
 - **Vtable entries that point at the wrong function of the unit:** the definitions are in another order than the original's; `tools/autoorder.py UNIT`.
 
 <!-- archive: L2643-L2647 -->

@@ -6,6 +6,7 @@
 #include "toshi/T2Map.h"
 #include "toshi/TScheduleTask.h"
 #include "toshi/TScheduleEntry.h"
+#include "toshi/TScheduleTable.h"
 
 class TUnk7F1603B0 {
 public:
@@ -15,15 +16,8 @@ public:
 
 TUINT32 TUnk7F1603B0::Unk7F161A20() const { return m_uiUnk00; }
 
-class TScheduleTable {
-public:
-    TINT m_iBase;
-    TScheduleEntry m_aEntries[10];
-
-    TScheduleEntry *Get(TINT a_iId) { return m_aEntries + (a_iId - m_iBase); }
-};
-
-TScheduleTable s_aSchedules __asm__("lbl_800CF9EC");
+// AAIBaseSchedules' table (game/Unk7F15FFE8.cpp).
+extern TScheduleTable<10> s_aSchedules __asm__("lbl_800CF9EC");
 
 class AAIScheduleManager {
 public:

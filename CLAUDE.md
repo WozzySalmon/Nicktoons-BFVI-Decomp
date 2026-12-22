@@ -124,6 +124,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    - `tools/trylink.py UNIT...` switches each fully matched unit to `Matching`
      and keeps it only if the build is OK, `check_link` passes, and
      `tools/report_diff.py` shows no regressions.
+   - `tools/linktry.py UNIT...` tests many links at once in RAM copies (the
+     working tree stays untouched) and says why a unit fails; try there first.
    - Link diagnostics: `tools/linkdiag.py`, `tools/secdiff.py`, `tools/fnorder.py`,
      `tools/reorder_defs.py`, `tools/secgaps.py`, `tools/outline.py`,
      `tools/trimincs.py`, `tools/poolmap.py`, `tools/headertry.py`,

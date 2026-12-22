@@ -24,7 +24,7 @@ struct TUnk7F0D2C6CAd908 {
 };
 extern TUnk7F0D2C6CAd908 lbl_800AD908 __asm__("lbl_800AD908");
 
-TScheduleTable lbl_800CD530 __asm__("lbl_800CD530");
+TScheduleTable<10> lbl_800CD530 __asm__("lbl_800CD530");
 
 class ACharEntity : public TObject {
 public:

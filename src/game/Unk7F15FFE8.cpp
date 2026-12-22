@@ -26,7 +26,7 @@ public:
 TClass *AAIBaseSchedules::GetClass() const { return &ms_oClass; }
 TObject *AAIBaseSchedules::CreateTObject() { return (TObject *)new AAIBaseSchedules(); }
 TObject *AAIBaseSchedules::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIBaseSchedules(); }
-extern TScheduleTable s_aSchedules __asm__("lbl_800CF9EC");
+extern TScheduleTable<10> s_aSchedules __asm__("lbl_800CF9EC");
 
 // Each schedule's tasks: the task's number and its time (-1: no limit).
 const TScheduleTask AAIBaseSchedules::ms_aIdle[] = { { 13, 0.3f } };
@@ -60,4 +60,4 @@ TClass AAIBaseSchedules::ms_oClass("AAIBaseSchedules", &TObject::ms_oClass, AAIB
                        AAIBaseSchedules::InitialiseClass, AAIBaseSchedules::DeinitialiseClass, 0x10000,
                        sizeof(AAIBaseSchedules), 4);
 
-TScheduleTable s_aSchedules;
+TScheduleTable<10> s_aSchedules;

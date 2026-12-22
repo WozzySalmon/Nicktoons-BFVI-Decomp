@@ -2,6 +2,7 @@
 // ported from Nicktoons Unite.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderPacket.h"
 #include "toshi/TMemory.h"
@@ -235,4 +236,17 @@ void TRenderPacket::SetMesh(TMesh *a_pMesh)
 void TRenderPacket::SetModelViewMatrix(const TMatrix44 &a_rMatrix)
 {
     m_oModelViewMatrix = a_rMatrix;
+}
+
+// Removed by the linker: only its constants are left. What it did is unknown
+// (they look like a rectangle's corners and a colour).
+static TSTRIPPED void UnkStripped(TFLOAT *a_pfValues)
+{
+    a_pfValues[0] = 0.24f;
+    a_pfValues[1] = 1.0f;
+    a_pfValues[2] = 0.65f;
+    a_pfValues[3] = -0.47f;
+    a_pfValues[4] = 0.74f;
+    a_pfValues[5] = 0.47f;
+    a_pfValues[6] = 0.0f;
 }

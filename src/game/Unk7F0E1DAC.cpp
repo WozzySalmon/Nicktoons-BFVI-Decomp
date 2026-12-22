@@ -41,7 +41,7 @@ struct TUnk7F0E1DACL1 { TUINT8 m_aPad[0x78]; TUnk7F0E1DACL2 *m_pUnk78; };
 extern const TScheduleTask lbl_8005CF64[] __asm__("lbl_8005CF64");
 extern const TCHAR lbl_8005CF7C[] __asm__("lbl_8005CF7C");
 
-extern TScheduleTable lbl_800CD864;
+extern TScheduleTable<1> lbl_800CD864;
 
 struct TUnkRootData {
     TUnk7F0E1DACL1 *m_pUnk00;
