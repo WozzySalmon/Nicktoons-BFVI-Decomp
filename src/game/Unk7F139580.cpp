@@ -3,23 +3,11 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AInvisibleEntity.h"
 
 struct TUnk7F139580Node {
     TUINT32 m_uiFlags;
     TUINT8 m_aUnk[8];
-};
-
-class AInvisibleEntity : public TObject {
-public:
-    AInvisibleEntity() __asm__("fn_7F0C95A4");
-    virtual ~AInvisibleEntity();
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk04[0x3c];
-    TVector4 m_vUnk40;
-    TUINT8 m_aUnk50[0x20];
-    TUnk7F139580Node *m_pUnk70;
-    TUINT8 m_aUnk74[0x2c];
 };
 
 void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("fn_7F10D620");

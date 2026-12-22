@@ -1,6 +1,9 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TScheduleTask.h"
+#include "toshi/TScheduleEntry.h"
+#include "toshi/TScheduleTable.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
@@ -10,27 +13,6 @@ extern const TFLOAT lbl_80059C5C __asm__("lbl_80059C5C");
 extern const TFLOAT lbl_80059C60 __asm__("lbl_80059C60");
 extern const TFLOAT lbl_80059C64 __asm__("lbl_80059C64");
 extern const TUINT32 lbl_80136B90[] __asm__("lbl_80136B90");
-
-struct TScheduleTask {
-    TINT m_iTask;
-    TFLOAT m_fTime;
-};
-
-struct TScheduleEntry {
-    const TScheduleTask *m_pTasks;
-    TINT m_iNumTasks;
-    TINT m_iUnk8;
-    const TCHAR *m_pName;
-
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks,
-             TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
-};
-
-struct TScheduleTable {
-    TINT m_iBase;
-    TScheduleEntry m_aEntries[1];
-    TScheduleTable() : m_iBase(-1) {}
-};
 
 TScheduleTable lbl_800CD678;
 

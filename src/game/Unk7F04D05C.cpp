@@ -2,6 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AInGameDisableAutosaveState.h"
 
 class ABaseMenuState : public TObject {
 public:
@@ -92,13 +93,6 @@ public:
     virtual void Unk16();
 
     TUINT8 m_aUnk[0x2D0];
-};
-
-class AInGameDisableAutosaveState : public TObject {
-public:
-    AInGameDisableAutosaveState() __asm__("fn_7F065428");
-
-    TUINT8 m_aUnk[0x15CC];
 };
 
 TClass *AFailedAutosaveMenuState::GetClass() const { return &ms_oClass; }

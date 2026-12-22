@@ -4,6 +4,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
+#include "game/TUnk7F07A97C.h"
+#include "game/TUnk7F07DB04.h"
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
@@ -29,11 +31,6 @@ public:
     TUINT8 m_aUnk98[0x28];
 };
 
-class TUnk7F07DB04 {
-public:
-    void Unk7F07DB04(TUnk7F082750 *a_pUnk) __asm__("fn_7F07DB04");
-};
-
 extern TUnk7F07DB04 *lbl_80135258;
 
 class TUnk7F082750Base : public TUnk7F082750Data {
@@ -57,18 +54,6 @@ public:
     }
 
     TUINT8 m_aPadC4[0xc];
-};
-
-class TUnk7F07A97C {
-public:
-    virtual TINT Unk0() __asm__("Unk0__12TUnk7F07A97C");
-    virtual TINT Unk1() __asm__("Unk1__12TUnk7F07A97C");
-    virtual TINT Unk2() __asm__("Unk2__12TUnk7F07A97C");
-    virtual TINT Unk3() __asm__("Unk3__12TUnk7F07A97C");
-    virtual TINT Unk4() __asm__("fn_7F07A99C");
-    virtual void Unk5() __asm__("Unk5__12TUnk7F07A97C");
-    virtual TBOOL Unk6(void *a_pUnk) = 0;
-    virtual void Unk7() __asm__("Unk7__12TUnk7F07A97C");
 };
 
 class TUnk7F086BAC : public TUnk7F07A97C {

@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
+#include "game/AModelInstance.h"
 
 class AModelInstance;
 class TSkeletonInstance;
@@ -30,14 +31,6 @@ public:
 class TModelAnimInterface {
 public:
     TSkeletonInstance *m_pSkeleton;
-};
-
-class AModelInstance {
-public:
-    TUINT8 m_aUnk[0x44];
-    TModelSub44 *m_pUnk44;
-    TModelAnimInterface *m_pUnk48;
-    void *m_pUnk4C;
 };
 
 class TSkeletonInstance {

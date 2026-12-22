@@ -5,21 +5,8 @@
 #include "toshi/TCameraObject.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TStringManager.h"
-
-class TResource : public TObject {
-public:
-    virtual ~TResource();
-    static TClass ms_oClass;
-};
-
-class TIndexFactoryResourceInterface : public TResource {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~TIndexFactoryResourceInterface();
-
-    TUINT8 m_aUnk[0x38];
-};
+#include "toshi/TModel.h"
+#include "toshi/TIndexFactoryResourceInterface.h"
 
 TDEFINE_CLASS_NORUNTIME(TIndexFactoryResourceInterface, TResource, 0x10000, 1);
 
@@ -114,18 +101,6 @@ public:
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-};
-
-class TModel {
-public:
-    virtual void Unk0();
-    virtual void Unk1();
-    virtual void Delete();
-    virtual void Unk3();
-
-    TModelInstance *CreateInstance() __asm__("fn_7F17D58C");
-
-    TUINT8 m_aUnk[0xE0];
 };
 
 class TUnk7F17BC10 {

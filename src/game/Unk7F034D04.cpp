@@ -9,6 +9,8 @@
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "toshi/TSingleton.h"
 #include "toshi/TRenderInterface.h"
+#include "game/GXColor.h"
+#include "game/TUnk7F18585C.h"
 
 class ASpriteMaterial;
 class ASpriteMesh;
@@ -25,11 +27,6 @@ public:
     static ASpriteShader *ms_pSingleton __asm__("lbl_80135160");
 };
 
-class TUnk7F18585C {
-public:
-    TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
-};
-
 union GXFIFOData {
     TFLOAT m_fValue;
     TUINT32 m_uiValue;
@@ -38,10 +35,6 @@ union GXFIFOData {
 struct GXFIFO {
     TUINT8 m_aUnk[0x8000];
     GXFIFOData m_oData;
-};
-
-struct GXColor {
-    TUINT8 r, g, b, a;
 };
 
 struct TUnk30 {

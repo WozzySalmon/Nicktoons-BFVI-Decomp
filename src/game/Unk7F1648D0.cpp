@@ -6,12 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class AGenericProjectile : public TObject {
-public:
-    virtual ~AGenericProjectile();
-    static TClass ms_oClass;
-};
+#include "game/AGenericProjectile.h"
 
 class AProjectileOozeSpit : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -21,7 +16,6 @@ public:
 
     AProjectileOozeSpit() __asm__("fn_7F167D98");
 
-    TUINT8 m_aUnk[0x2dc];
 };
 
 TClass *AProjectileOozeSpit::GetClass() const { return &ms_oClass; }

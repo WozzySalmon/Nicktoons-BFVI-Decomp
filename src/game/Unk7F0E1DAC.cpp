@@ -2,6 +2,9 @@
 
 #include <new>
 #include "toshi/Defines.h"
+#include "toshi/TScheduleTask.h"
+#include "toshi/TScheduleEntry.h"
+#include "toshi/TScheduleTable.h"
 
 struct TUnk7F0E1DACL3 {
     TUINT8 m_aPad00[0x24];
@@ -34,26 +37,6 @@ struct TUnk7F0E1DACL3 {
 };
 struct TUnk7F0E1DACL2 { TUINT8 m_aPad[0x14]; TUnk7F0E1DACL3 *m_pUnk14; };
 struct TUnk7F0E1DACL1 { TUINT8 m_aPad[0x78]; TUnk7F0E1DACL2 *m_pUnk78; };
-
-struct TScheduleTask {
-    TINT m_iTask;
-    TFLOAT m_fTime;
-};
-
-struct TScheduleEntry {
-    const TScheduleTask *m_pTasks;
-    TINT m_iNumTasks;
-    TINT m_iUnk8;
-    const TCHAR *m_pName;
-
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
-};
-
-struct TScheduleTable {
-    TINT m_iBase;
-    TScheduleEntry m_aEntries[1];
-
-};
 
 extern const TScheduleTask lbl_8005CF64[] __asm__("lbl_8005CF64");
 extern const TCHAR lbl_8005CF7C[] __asm__("lbl_8005CF7C");

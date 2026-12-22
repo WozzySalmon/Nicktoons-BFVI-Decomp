@@ -12,18 +12,7 @@
 #include "toshi/TUtil.h"
 #include <stdarg.h>
 #include <string.h>
-
-class T2GlobalAllocator : public T2Allocator {
-public:
-    virtual void *Malloc(TUINT a_uiSize);
-    virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment);
-    virtual void Free(void *a_pMem);
-    virtual TUINT GetUsedSize() const;
-    virtual TUINT GetCapacity() const;
-    virtual TBOOL CanAllocate(TUINT a_uiSize) const;
-    virtual void *TryMalloc(TUINT a_uiSize);
-    virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment);
-};
+#include "toshi/T2GlobalAllocator.h"
 
 extern T2GlobalAllocator lbl_80136388;
 extern TCHAR lbl_801356E8[4];

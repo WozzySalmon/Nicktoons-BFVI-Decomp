@@ -3,11 +3,10 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
-
-class AEnemy {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AEnemy.h"
+#include "game/TUnkRootData.h"
+#include "game/TUnk7F0DDC88Base.h"
+#include "game/AModelInstance.h"
 
 class TUnk7F0E5474 {
 public:
@@ -137,18 +136,6 @@ public:
     virtual TINT Unk7F0E3518();
 };
 
-class TUnkRootData {
-public:
-    TUnk7F0E31D0Entity *m_pOwner;
-    TUINT32 m_uUnk04;
-};
-
-class TUnk7F0DDC88Base : public TUnkRootData {
-public:
-    TUnk7F0DDC88Base();
-    virtual ~TUnk7F0DDC88Base();
-};
-
 class TUnk7F0E35B8 : public TUnk7F0DDC88Base {
 public:
     TUnk7F0E35B8();
@@ -172,11 +159,6 @@ public:
     void fn_7F0D429C() __asm__("fn_7F0D429C");
 
     TUINT8 m_aUnk0C[0x40];
-};
-
-class AModelInstance {
-public:
-    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
 };
 
 class ACrustyArmouredBase {

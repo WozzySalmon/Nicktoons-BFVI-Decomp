@@ -25,6 +25,13 @@ public:
     TMatrixStack m_oMatrixStack; // 0x180
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
+    void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("ConnectDefaultViewportHandlers__16TRenderInterfacePv");
+    TBOOL DestroyDisplay() __asm__("fn_7F17EBD4");
+    TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F17EBE4");
+    void DestroyResourceRecurse(TResource *a_pResource) __asm__("fn_7F17EE34");
+    void DestroyDyingResources(TResource *a_pResource) __asm__("fn_7F17EF34");
+    void DeleteResourceRecurse(TResource *a_pResource) __asm__("fn_7F17EFFC");
+    void DeleteResourceAtomic(TResource *a_pResource) __asm__("fn_7F17F04C");
 };
 
 #endif

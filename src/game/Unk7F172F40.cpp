@@ -16,6 +16,7 @@
 #include "toshi/THPTimer.h"
 #include "toshi/TScheduler.h"
 #include "toshi/TString8.h"
+#include "toshi/T2GlobalAllocator.h"
 
 template <class T>
 static inline const T &TMin(const T &a_rA, const T &a_rB)
@@ -413,18 +414,6 @@ public:
     TINT m_iBlockItems;        // 0x8
     TINT m_iCount;             // 0xC
     TUnkPointerVector m_vBlocks; // 0x10
-};
-
-class T2GlobalAllocator : public T2Allocator {
-public:
-    virtual void *Malloc(TUINT a_uiSize);
-    virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment);
-    virtual void Free(void *a_pMem);
-    virtual TUINT GetUsedSize() const;
-    virtual TUINT GetCapacity() const;
-    virtual TBOOL CanAllocate(TUINT a_uiSize) const;
-    virtual void *TryMalloc(TUINT a_uiSize);
-    virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment);
 };
 
 extern T2GlobalAllocator lbl_80136388;

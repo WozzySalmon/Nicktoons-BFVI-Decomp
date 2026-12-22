@@ -2,6 +2,8 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/TUnkStateMgr.h"
+#include "game/ALoadLevelState.h"
 
 class ABaseMenuState : public TObject {
 public:
@@ -22,18 +24,6 @@ public:
     TUINT8 m_aUnkRest[0x2c];
 
     void fn_7F0524A0() __asm__("fn_7F0524A0");
-};
-
-class ALoadLevelState {
-public:
-    ALoadLevelState(const TCHAR *a_szName) __asm__("fn_7F040300");
-
-    TUINT8 m_aUnk[0x4f0];
-};
-
-class TUnkStateMgr {
-public:
-    void fn_7F0460C0(ALoadLevelState *a_pState) __asm__("fn_7F0460C0");
 };
 
 extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");

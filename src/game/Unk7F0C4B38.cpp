@@ -6,16 +6,7 @@
 #include "toshi/T2Map.h"
 #include "toshi/TStack.h"
 #include "toshi/TTRB.h"
-
-class TUnk7F0C4B38 {
-public:
-    TUINT32 Unk7F0C4B94() const __asm__("fn_7F0C4B94");
-    void Unk7F0C4B8C();
-    void Unk7F0C4B90();
-    void Unk7F0C4B9C();
-    TUINT32 m_uiUnk00;
-    TUINT32 m_uiUnk04;
-};
+#include "game/TUnk7F0C4B38.h"
 
 void TUnk7F0C4B38::Unk7F0C4B8C() {}
 void TUnk7F0C4B38::Unk7F0C4B90() {}

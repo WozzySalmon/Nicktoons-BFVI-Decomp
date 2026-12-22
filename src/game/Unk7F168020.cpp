@@ -7,11 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AProjectileTurretMissile {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AProjectileTurretMissile.h"
 
 class AProjectileTurretCrystal {
     TDECLARE_CLASS();

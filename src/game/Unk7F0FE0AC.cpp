@@ -5,24 +5,12 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMath.h"
+#include "game/TUnk7F12385CPair.h"
+#include "game/TUnk7F005200.h"
 
 struct TUnk7F0FE0ACSub {
     TUINT8 m_aPad[0x78];
     TINT m_iUnk78;
-};
-
-class TUnk7F12385CPair {
-public:
-    void *m_pUnk0;
-    void *m_pUnk4;
-
-    TBOOL IsValid() const
-    {
-        TBOOL bValid = TTRUE;
-        if (m_pUnk0 == TNULL)
-            bValid = TFALSE;
-        return bValid;
-    }
 };
 
 struct TUnk80135580 {
@@ -45,12 +33,6 @@ struct TUnk801354FC {
 };
 
 extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
-
-class TUnk7F005200 {
-public:
-    TINT Unk7F00A454(TINT a_iIndex) __asm__("Unk7F00A454__12TUnk80135098i");
-    void Unk7F00A444(TINT a_iIndex, TINT a_iValue) __asm__("Unk7F00A444__12TUnk80135098ii");
-};
 
 extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 

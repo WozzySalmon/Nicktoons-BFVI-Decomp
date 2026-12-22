@@ -1,0 +1,58 @@
+#ifndef GAME_TUNK7F18585C_H
+#define GAME_TUNK7F18585C_H
+
+#include "toshi/Defines.h"
+
+class TUnk7F18585C {
+public:
+    TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+                 TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1)
+        __asm__("fn_7F18585C");
+
+    TUINT Unk7F185CBC(TINT a_iFormat) const;
+    void Unk7F185D64(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
+    TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
+    void Unk7F185EC8(TINT a_iUnk0);
+    void Unk7F185F90(TINT a_iUnk0);
+    void Unk7F185FE0(TUINT a_ui0) __asm__("fn_7F185FE0");
+    void Unk7F1863CC();
+    void Unk7F186488();
+    void Unk7F18659C();
+    void Unk7F1866C0();
+    void Unk7F1867D0() __asm__("fn_7F1867D0");
+
+    void Unk7F185B6C() __asm__("fn_7F185B6C");
+    void Unk7F185830(TUINT a_ui0, TUINT a_ui1) __asm__("fn_7F185830");
+    void Unk7F1861FC() __asm__("fn_7F1861FC");
+    void *Unk7F186904() __asm__("fn_7F186904");
+    void Unk7F18694C() __asm__("fn_7F18694C");
+
+    TUINT8 m_aObj00[0x20]; // 0x0
+    TUINT8 m_aObj20[0x20]; // 0x20
+    TUINT8 *m_pData;       // 0x40
+    TUINT32 m_uiFlags;     // 0x44
+    TUINT8 m_aObj48[0x0C]; // 0x48
+    TUINT8 m_aObj54[0x0C]; // 0x54
+    TUINT32 m_uiUnk60;     // 0x60
+    void *m_pUnk64;        // 0x64
+    void *m_pUnk68;        // 0x68
+    TUINT16 m_uiUnk6C;     // 0x6C
+    TUINT32 m_iUnk70;      // 0x70
+    TUINT32 m_iUnk74;      // 0x74
+    TUINT32 m_uiUnk78;     // 0x78
+    TUINT32 m_uiUnk7C;     // 0x7C
+    TUINT32 m_uiUnk80;     // 0x80
+    TUINT32 m_uiUnk84;     // 0x84
+    TUINT32 m_uiUnk88;     // 0x88
+    TFLOAT m_fUnk8C;       // 0x8C
+    TFLOAT m_fUnk90;       // 0x90
+    TFLOAT m_fUnk94;       // 0x94
+    union {
+        TUINT32 m_uiUnk98;      // 0x98
+        TUINT16 m_auiSize98[2]; // 0x98
+    };
+    TUINT32 m_uiUnk9C; // 0x9C
+    TUINT32 m_uiSize;  // 0xA0
+};
+
+#endif

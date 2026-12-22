@@ -4,17 +4,16 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
 #include "toshi/TObject.h"
+#include "toshi/TScheduleTask.h"
+#include "toshi/TScheduleEntry.h"
+#include "toshi/TScheduleTable.h"
+#include "game/TUnk80135560.h"
 
 struct TUnk80135560Inner {
     TUINT8 m_aUnk00[0x48];
     TFLOAT m_fUnk48;
     TFLOAT m_fUnk4C;
     TFLOAT m_fUnk50;
-};
-
-struct TUnk80135560 {
-    TUINT8 m_aUnk00[0x350];
-    TUnk80135560Inner *m_pUnk350;
 };
 
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
@@ -24,30 +23,6 @@ struct TUnk7F0D2C6CAd908 {
     TUINT8 m_aUnk08[0x38];
 };
 extern TUnk7F0D2C6CAd908 lbl_800AD908 __asm__("lbl_800AD908");
-
-struct TScheduleTask {
-    TINT m_iTask;
-    TFLOAT m_fTime;
-};
-
-struct TScheduleEntry {
-    const TScheduleTask *m_pTasks;
-    TINT m_iNumTasks;
-    TINT m_iUnk8;
-    const TCHAR *m_pName;
-
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
-};
-
-class TScheduleTable {
-public:
-    TINT m_iBase;
-    TScheduleEntry m_aEntries[10];
-
-    TScheduleTable() : m_iBase(-1) {}
-
-    TScheduleEntry *Get(TINT a_iId) { return &m_aEntries[a_iId - m_iBase]; }
-};
 
 TScheduleTable lbl_800CD530 __asm__("lbl_800CD530");
 

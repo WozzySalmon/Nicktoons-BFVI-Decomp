@@ -5,6 +5,9 @@
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F07A97C.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk80135580.h"
 
 extern const TFLOAT lbl_80136CAC;
 extern const TFLOAT lbl_80062310[6];
@@ -23,23 +26,6 @@ class TUnk7F10C694Info;
 class TUnk7F10C694Filter;
 class TUnk7F10C694Owner;
 class TUnk7F0C1964;
-
-class TUnk80135580 {
-public:
-    TUINT8 m_aUnk00[0x10C];
-    TFLOAT m_fUnk10C;
-    TFLOAT m_fUnk110;
-    TUINT8 m_aUnk114[0x04];
-    TFLOAT m_fUnk118;
-};
-
-class TUnk7F07DB04 {
-public:
-    TUnk7F0C1964 *Unk7F07D228(const TVector4 &a_rcPos, const TVector4 &a_rcDir,
-                              TFLOAT *a_pfRange, TUnk7F10C694Info *a_pInfo,
-                              TUnk7F10C694Filter *a_pFilter, TINT a_iUnk,
-                              TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F07D228");
-};
 
 extern TUnk80135580 *lbl_80135580;
 extern TUnk7F07DB04 *lbl_80135258;
@@ -135,18 +121,6 @@ public:
     TUINT8 m_aUnk04[0x0C];              // 0x04
     TUnk7F10C694Entry m_aEntries[3];    // 0x10
     void *m_pOwner;                     // 0x70
-};
-
-class TUnk7F07A97C {
-public:
-    virtual TINT Unk0() __asm__("Unk0__12TUnk7F07A97C");
-    virtual TINT Unk1() __asm__("Unk1__12TUnk7F07A97C");
-    virtual TINT Unk2() __asm__("Unk2__12TUnk7F07A97C");
-    virtual TINT Unk3() __asm__("Unk3__12TUnk7F07A97C");
-    virtual TINT Unk4() __asm__("fn_7F07A99C");
-    virtual void Unk5() __asm__("Unk5__12TUnk7F07A97C");
-    virtual TBOOL Unk6(void *a_pUnk) = 0;
-    virtual void Unk7() __asm__("Unk7__12TUnk7F07A97C");
 };
 
 class TUnk7F10C694Filter : public TUnk7F07A97C {

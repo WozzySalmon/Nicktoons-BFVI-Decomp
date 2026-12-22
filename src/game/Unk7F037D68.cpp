@@ -7,6 +7,13 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
+#include "toshi/TMesh.h"
+#include "toshi/TMaterial.h"
+#include "toshi/TShader.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TViewport.h"
+#include "game/GXColor.h"
+#include "toshi/TRenderPacket.h"
 
 class TShader;
 class TMaterial;
@@ -15,53 +22,6 @@ class TOrderTable;
 class TVector3;
 class ASkinMaterial;
 class ASkinMesh;
-
-class TShader : public TObject {
-public:
-    virtual ~TShader();
-    virtual void OnDestroy() __asm__("OnDestroy__7TShader");
-    virtual void Flush() __asm__("Flush__7TShader");
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create() __asm__("Create__7TShader");
-    virtual TBOOL Validate() __asm__("Validate__7TShader");
-    virtual void Invalidate() __asm__("Invalidate__7TShader");
-    virtual const TCHAR *GetShaderPrefix() = 0;
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    TUINT32 m_State;
-    TShader *m_pNextShader;
-};
-
-class TMaterial : public TObject {
-public:
-    virtual ~TMaterial();
-    virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");
-    virtual TBOOL Create() __asm__("Create__9TMaterial");
-    virtual void PreRender() __asm__("PreRender__9TMaterial");
-    virtual void PostRender() __asm__("PostRender__9TMaterial");
-
-    TUINT32 m_Flags;
-    TShader *m_pShader;
-    TRegMaterial *m_pRegMaterial;
-    TUINT32 m_iNumTextures;
-    void *m_pTextures[6];
-    TCHAR m_szName[0x20];
-};
-
-class TMesh : public TObject {
-public:
-    virtual ~TMesh();
-    virtual TBOOL Validate() __asm__("Validate__5TMesh");
-    virtual void Invalidate() __asm__("Invalidate__5TMesh");
-    virtual TBOOL Create() __asm__("Create__5TMesh");
-    virtual TBOOL Render() __asm__("Render__5TMesh");
-    virtual void OnDestroy() __asm__("OnDestroy__5TMesh");
-
-    TMaterial *m_pMaterial;
-    TShader *m_pOwnerShader;
-    TUINT32 m_State;
-};
 
 class TOrderTable {
 public:
@@ -74,56 +34,11 @@ public:
     TUINT8 m_aUnk[0x14];
 };
 
-struct GXColor {
-    TUINT8 r, g, b, a;
-};
-
 class TRenderPacket;
 
 class TRegMaterial {
 public:
     TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("AddRenderPacket__12TRegMaterialP5TMesh");
-};
-
-class TRenderContext {
-public:
-    TUINT8 m_aUnk00[0x48];
-    void *m_pUnk48;
-    TUINT8 m_aUnk4C[4];
-    TMatrix44 m_oModelViewMatrix;
-    TMatrix44 m_oWorldViewMatrix;
-    TUINT8 m_aUnkB0[0xA0];
-    TVector4 m_oAmbientColor;
-    TUINT8 m_aUnk160[0x250];
-    TFLOAT m_fUnk3B0;
-    TUINT8 m_aUnk3B4[4];
-    TFLOAT m_fUnk3B8;
-};
-
-class TRenderPacket {
-public:
-    void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("SetModelViewMatrix__13TRenderPacketRC9TMatrix44");
-
-    TUINT8 m_aUnk00[0x50];
-    TUINT32 m_uiUnk50;
-    TUINT8 m_aUnk54[4];
-    TVector3 m_oUnk58;
-    TVector3 m_oUnk64;
-    TVector3 m_oUnk70;
-    TUINT8 m_auiUnk7C;
-    TUINT8 m_auiUnk7D;
-};
-
-class TRenderInterface {
-public:
-    TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
-
-    TUINT8 m_aUnk00[0xA0];
-    TMatrix44 m_oLightDirection;
-    TMatrix44 m_oLightColour;
-
-    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
 };
 
 class TUnkMeshEntry {

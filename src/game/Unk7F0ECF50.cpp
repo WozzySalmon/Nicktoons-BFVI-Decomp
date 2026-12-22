@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class ABaseEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ABaseEntity.h"
 
 class AGreatCarapaceBack {
     TDECLARE_CLASS();

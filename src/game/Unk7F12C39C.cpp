@@ -2,6 +2,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
+#include "toshi/TModelInstance.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
@@ -17,12 +18,6 @@ public:
     void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
     TINT GetNode(const TAnimChannel *a_pChannel) __asm__("fn_7F0269B4");
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
-};
-
-class TModelInstance {
-public:
-    TUINT8 m_aUnk0[0xc];
-    TAnimation *m_pAnimation;
 };
 
 TBOOL fn_7F172428(const TVector4 &a_rLeft, const TVector4 &a_rRight) __asm__("IsEqual__C8TVector4RC8TVector4");

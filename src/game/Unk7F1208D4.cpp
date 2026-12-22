@@ -5,31 +5,11 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
 #include "toshi/TClass.h"
-
-struct TPropFlags {
-    TUINT32 m_uiFlags;
-
-    TBOOL IsSet(TUINT32 a_uiMask) const
-    {
-        TBOOL bSet = TTRUE;
-        if (!(m_uiFlags & a_uiMask))
-            bSet = TFALSE;
-        return bSet;
-    }
-};
+#include "game/TUnk7F0CB7D4.h"
+#include "toshi/TPropFlags.h"
+#include "game/TUnk7F12385CPair.h"
 
 class TUnk7F069E78;
-
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0;
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C27F4() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F0CBAC4(void *a_pUnk) __asm__("fn_7F0CBAC4");
-    virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
-    virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");
-};
 
 class TUnk7F12165CInner;
 class TUnk7F12165CObj;
@@ -158,20 +138,6 @@ class TUnk7F12165CObj {
 public:
     TUINT8 m_aUnk[0xc];
     TUnk7F12165CInner *m_pUnk0C;
-};
-
-class TUnk7F12385CPair {
-public:
-    void *m_pUnk0;
-    void *m_pUnk4;
-
-    TBOOL IsValid() const
-    {
-        TBOOL bValid = TTRUE;
-        if (m_pUnk0 == TNULL)
-            bValid = TFALSE;
-        return bValid;
-    }
 };
 
 class TUnk7F12385CData {

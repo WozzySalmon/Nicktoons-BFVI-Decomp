@@ -11,34 +11,11 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMesh.h"
+#include "toshi/TShader.h"
 
 class TRegMaterial;
 class TTexture;
-
-class TShader : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        State_Created = 1,
-        State_Validated = 2,
-    };
-
-    TShader() __asm__("__7TShader");
-    virtual ~TShader();
-    virtual void OnDestroy();
-    virtual void Flush();
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual const TCHAR *GetShaderPrefix() = 0;
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    TUINT32 m_State;
-    TShader *m_pNextShader;
-};
 
 class TMaterial : public TObject {
     TDECLARE_CLASS();
@@ -62,37 +39,6 @@ public:
     TUINT32 m_iNumTex;
     TTexture *m_pTextures[6];
     TCHAR m_szName[0x20];
-};
-
-class TMesh : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        State_Created = 1,
-        State_Validated = 2,
-    };
-
-    TMesh() TSTRIPPED;
-
-    virtual ~TMesh() {}
-    virtual TBOOL Validate()
-    {
-        m_State |= State_Validated;
-        return TTRUE;
-    }
-    virtual void Invalidate() { m_State &= ~State_Validated; }
-    virtual TBOOL Create()
-    {
-        m_State |= State_Created;
-        return TTRUE;
-    }
-    virtual TBOOL Render() { return TTRUE; }
-    virtual void OnDestroy() { m_State &= ~State_Created; }
-
-    TMaterial *m_pMaterial;
-    TShader *m_pOwnerShader;
-    TUINT32 m_State;
 };
 
 inline TMesh::TMesh()

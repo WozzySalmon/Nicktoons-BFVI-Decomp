@@ -11,11 +11,8 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TDList.h"
 #include "game/TUnk7F031BE0.h"
-
-class TMesh {
-public:
-    static TClass ms_oClass;
-};
+#include "toshi/TMesh.h"
+#include "toshi/TTransformObject.h"
 
 class AMesh {
     TDECLARE_CLASS();
@@ -113,16 +110,6 @@ void *TUnk7F02EB14::Unk7F030D20()
     TUnk7F030D20Data &rData = *m_pUnk0C;
     return rData.m_apUnk00[rData.m_iUnk20];
 }
-
-class TMatrixStack {
-public:
-    void Unk7F055528();
-    TMatrix44 &Top();
-
-    TINT m_iTop;
-    TUINT8 m_aUnk04[0xC];
-    TMatrix44 m_aMatrices[20];
-};
 
 void TMatrixStack::Unk7F055528()
 {

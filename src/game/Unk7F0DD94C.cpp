@@ -1,5 +1,7 @@
 #include <new>
 #include "toshi/TObject.h"
+#include "game/TUnkRootData.h"
+#include "game/TUnk7F0DDC88Base.h"
 
 // ---------------------------------------------------------------------------
 // APropPlatform / ATurfMonster
@@ -150,12 +152,6 @@ public:
     TINT m_iUnk1f0;
 };
 
-class TUnkRootData {
-public:
-    TUnk7F0DD94COwner *m_pOwner;
-    TINT m_iUnk04;
-};
-
 class TUnk7F0DD94CBase : public TUnkRootData {
 public:
     virtual ~TUnk7F0DD94CBase();
@@ -253,12 +249,6 @@ TFLOAT TUnk7F0DD94C::fn_7F0DDB6C()
 // ---------------------------------------------------------------------------
 // TUnk7F0DDC88
 // ---------------------------------------------------------------------------
-
-class TUnk7F0DDC88Base : public TUnkRootData {
-public:
-    TUnk7F0DDC88Base();
-    virtual ~TUnk7F0DDC88Base();
-};
 
 class TUnk7F0DDC88 : public TUnk7F0DDC88Base {
 public:

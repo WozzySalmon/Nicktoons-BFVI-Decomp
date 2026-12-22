@@ -6,12 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class ABaseMenuState : public TObject {
-public:
-    virtual ~ABaseMenuState();
-    static TClass ms_oClass;
-};
+#include "game/ABaseMenuState.h"
 
 class AInGameDisableAutosaveState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -21,7 +16,7 @@ public:
 
     AInGameDisableAutosaveState() __asm__("fn_7F065428");
 
-    TUINT8 m_aUnk[0x15cc];
+    TUINT8 m_aUnk[0x4];
 };
 
 TClass *AInGameDisableAutosaveState::GetClass() const { return &ms_oClass; }

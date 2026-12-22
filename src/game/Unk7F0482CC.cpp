@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class ABaseMenuState {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ABaseMenuState.h"
 
 class ACollectiblesMenuState {
     TDECLARE_CLASS();

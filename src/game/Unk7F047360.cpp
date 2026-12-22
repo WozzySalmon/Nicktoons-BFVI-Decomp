@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F008A70.h"
+#include "game/TUnk801350BC.h"
 
 class TUnk7F06Entry {
 public:
@@ -65,10 +67,6 @@ struct TUnk800AD584 {
     TUnkAD584C *m_pC;
 };
 
-struct TUnk801350BC {
-    void fn_7F0121C8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3) __asm__("fn_7F0121C8");
-};
-
 struct TUnk80135138 {
     TUINT8 m_aUnk[0x74];
     TBOOL m_b74;
@@ -77,14 +75,6 @@ struct TUnk80135138 {
 class TUnk801351C8 {
 public:
     void fn_7F0460C0(TObject *a_pState) __asm__("fn_7F0460C0");
-};
-
-class TUnk7F008A70 {
-public:
-    void fn_7F008E50(TFLOAT a_fDeltaTime) __asm__("fn_7F008E50");
-    TINT fn_7F0097D0(TINT a_iArg) __asm__("fn_7F0097D0");
-
-    TUINT8 m_aUnk[0x20];
 };
 
 extern TUnk800AD584 *lbl_800AD584[] __asm__("lbl_800AD584");
@@ -102,7 +92,7 @@ void fn_7F015BD8(TFLOAT a_fValue) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fValue) __asm__("fn_7F015C48");
 void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
 TINT fn_7F01246C(void *a_pObj) __asm__("fn_7F01246C");
-void fn_7F0121C8(void *a_pObj, TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3) __asm__("fn_7F0121C8");
+void Unk7F0121C8(void *a_pObj, TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3) __asm__("fn_7F0121C8");
 void fn_7F0A815C(void *a_pObj, TUINT8 a_uiValue) __asm__("Unk7F0A815C__12TUnk7F0A7F4CUc");
 void fn_7F0A86A8(void *a_pThis) __asm__("fn_7F0A86A8");
 void fn_7F044DEC(void *a_pThis) __asm__("fn_7F044DEC");
@@ -296,13 +286,13 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 m_f15f8 = 0.0f;
             } else {
                 m_f15f8 = -1.0f;
-                pAudio->fn_7F0121C8(1, 0, 0.0f);
+                pAudio->Unk7F0121C8(1, 0, 0.0f);
             }
         }
         if (m_f15f8 != -1.0f) {
             m_f15f8 += a_fDeltaTime;
             if (!(m_f15f8 <= 0.5f)) {
-                pAudio->fn_7F0121C8(0, 0, 1.0f);
+                pAudio->Unk7F0121C8(0, 0, 1.0f);
                 m_f15f8 = -1.0f;
             }
         }
@@ -322,8 +312,8 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         return TFALSE;
     }
 
-    m_oDisplay.fn_7F008E50(a_fDeltaTime);
-    if (m_i15c0 == 0 && m_oDisplay.fn_7F0097D0(0) != 0) {
+    m_oDisplay.Unk7F008E50(a_fDeltaTime);
+    if (m_i15c0 == 0 && m_oDisplay.Unk7F0097D0(0) != 0) {
         GetMenu().fn_7F06C534();
         return TTRUE;
     }

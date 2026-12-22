@@ -4,14 +4,13 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/ABaseEntity.h"
+#include "game/TUnk7F082750.h"
+#include "toshi/TModelAnimInterface.h"
+#include "game/TUnk7F081F48.h"
 
 void fn_7F0268FC(void *a_pObj, const TVector4 &a_rVec) __asm__("fn_7F0268FC");
 TFLOAT fn_7F1724A4(const TVector4 &a_rVec) __asm__("Magnitude__C8TVector4");
-
-class TModelAnimInterface {
-public:
-    TINT Unk7F028700(const TCHAR *a_szName) __asm__("fn_7F028700");
-};
 
 class TUnk7F028700Sub44 {
 public:
@@ -41,34 +40,6 @@ public:
     void Load(const TCHAR *a_szFile, TUnk7F161E30 *a_pComp) __asm__("fn_7F164A04");
 
     TUINT8 m_aUnk00[0x88];
-};
-
-class TUnk7F081F48 {
-public:
-    TUnk7F081F48() __asm__("fn_7F081F48");
-    void Init(void *a_pUnk, void *a_pUnk2) __asm__("fn_7F081F8C");
-
-    TUINT8 m_aUnk00[0x08];
-    void *m_pUnk08;
-    void *m_pUnk0C;
-    TUINT8 m_aUnk10[0x40];
-};
-
-class TUnk7F082750 {
-public:
-    TUnk7F082750(TObject *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
-
-    TUINT8 m_aUnk00[0x80];
-    TUINT32 m_uiFlags80;
-    TUnk7F081F48 *m_pUnk84;
-    TUINT8 m_aUnk88[0x04];
-    TINT m_iUnk8C;
-    TUINT8 m_aUnk90[0x40];
-};
-
-class ABaseEntity {
-public:
-    static TClass ms_oClass;
 };
 
 class ASavageCabbageLeaves : public TObject {

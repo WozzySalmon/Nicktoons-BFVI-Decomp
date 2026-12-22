@@ -7,15 +7,8 @@
 #include "toshi/TScheduler.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TMath.h"
+#include "toshi/TKernelInterface.h"
 
-// The kernel's singleton pointer and its update counter (see TKernelInterface).
-class TKernelInterface {
-public:
-    THPTimer *GetSystemTimer() { return &m_oSysTimer; }
-
-    TUINT8 m_aUnk00[0x28];
-    THPTimer m_oSysTimer; // 0x28
-};
 extern TKernelInterface *g_pKernel __asm__("lbl_801356A4");
 extern TBOOL lbl_80135684;
 

@@ -7,6 +7,8 @@
 #include "toshi/T2ObjectPool.h"
 #include "toshi/TVector4.h"
 #include "toshi/TTRB.h"
+#include "game/TUnk7F005200.h"
+#include "game/TUnk80135080.h"
 
 class TUnk7F15EB88 {
 public:
@@ -36,17 +38,6 @@ TUnk7F15EB88 *TUnk7F15EB28::Unk7F15EAFC(TINT a_iIndex)
 {
     return m_apUnk[a_iIndex]->Unk7F15ECDC();
 }
-
-class TUnk7F005200 {
-public:
-    void Unk7F0063A0(TTRB *a_pResource, const TCHAR *a_szName) __asm__("fn_7F0063A0");
-};
-
-class TUnk80135080 {
-public:
-    TUnk7F005200 *Unk7F005464(TINT a_iUnk) __asm__("fn_7F005464");
-    void Unk7F005838(TUnk7F005200 *a_pUnk) __asm__("fn_7F005838");
-};
 
 extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 

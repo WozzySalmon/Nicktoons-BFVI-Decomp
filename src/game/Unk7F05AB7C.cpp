@@ -1,6 +1,8 @@
 // Unit 0x7F05AB7C-0x7F05B768: ABonusLevelSucceedTimeMenuState.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/TUnkStateMgr.h"
+#include "game/TUnk7F05CF2C.h"
 
 class TUnk7F008A70 {
 public:
@@ -23,11 +25,6 @@ struct TUnk7F009830Result {
 
 class ABaseMenuState;
 
-class TUnkStateMgr {
-public:
-    void Unk7F0460C0(ABaseMenuState *a_pState) __asm__("fn_7F0460C0");
-};
-
 class TUnkTextMgr {
 public:
     void *Unk7F18ECE0(TINT a_iId) __asm__("fn_7F18ECE0");
@@ -45,13 +42,6 @@ class TUnkMgr8013558C {
 public:
     TUINT8 m_aUnk[4];
     TUnkCount m_oUnk4;
-};
-
-class TUnk7F05CF2C {
-public:
-    TUINT8 m_aUnk[0xa9c - 0x4e4];
-
-    void Unk7F05CF2C() __asm__("fn_7F05CF2C");
 };
 
 class TUnk7F05AB7CItem {
@@ -151,14 +141,14 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                         &m_iUnk2D30, 0);
                     TUnkPair oPair = oResult.m_oPair;
                     pState->Unk7F03D2F0(oPair);
-                    lbl_801351C8->Unk7F0460C0(pState);
+                    lbl_801351C8->fn_7F0460C0(pState);
                 } else {
                     Unk7F044C88(0);
                 }
             }
             if (lbl_8013558C->m_oUnk4.Unk7F0050A8() > 1) {
                 for (TINT i = 0; i < 2; i++) {
-                    m_aItems[i].m_oUnk4E4.Unk7F05CF2C();
+                    m_aItems[i].m_oUnk4E4.fn_7F05CF2C();
                 }
             }
         }

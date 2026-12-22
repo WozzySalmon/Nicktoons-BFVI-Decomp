@@ -2,11 +2,8 @@
 // the functions the TClass is built from and the destructor.
 #include <new>
 #include "toshi/TObject.h"
-
-class TUnk7F06B4D4 {
-public:
-    TUINT8 m_aUnk[0x1570];
-};
+#include "game/TUnk7F06B4D4.h"
+#include "game/ABaseMenuState.h"
 
 class TUnk7F04E544Key {
 public:
@@ -62,34 +59,6 @@ void fn_7F06BD38(TUnk7F06B4D4 *a_pUI, TINT a_iArg) __asm__("fn_7F06BD38");
 TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("fn_7F10E30C");
 void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("fn_7F10DF60");
 void fn_7F044DEC(void *a_pThis) __asm__("fn_7F044DEC");
-
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("fn_7F044A50");
-    virtual ~ABaseMenuState();
-
-    virtual void Unk7F045094() __asm__("fn_7F045094");
-    virtual TBOOL Unk7F04516C() __asm__("fn_7F04516C");
-    virtual void Unk7F044B78() __asm__("fn_7F044B78");
-    virtual void OnInsertion() __asm__("fn_7F044C28");
-    virtual void OnRemoval() __asm__("fn_7F044C90");
-    virtual void Unk7F045748() __asm__("fn_7F045748");
-    virtual void Unk7F04568C() __asm__("fn_7F04568C");
-    virtual void Unk7F044D04() __asm__("fn_7F044D04");
-    virtual void Unk7F044D98() __asm__("fn_7F044D98");
-    virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TBOOL Unk7F045064() __asm__("fn_7F045064");
-    virtual TBOOL Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT Unk7F045174() __asm__("fn_7F045174");
-
-    TUINT8 m_aUnk04[0x28];
-    TUnk7F06B4D4 m_oUnk2C;
-    TINT m_iUnk159C;
-    TUINT8 m_aUnk15A0[0x28];
-    TINT m_iUnk15C8;
-
-    static TClass ms_oClass;
-};
 
 class AInGameLeaveState : public ABaseMenuState {
     TDECLARE_CLASS();

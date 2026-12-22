@@ -4,26 +4,14 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
+#include "game/ACharEntity.h"
+#include "game/AEntityIOPacket.h"
+#include "game/TUnk7F12385CPair.h"
+#include "game/TUnk80135580.h"
 
 class APropClimbable {
 public:
     static TClass ms_oClass;
-};
-
-class TUnk80135580 {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TFLOAT m_fUnk14;
-    TUINT8 m_aUnk18[0x0C];
-    TFLOAT m_fUnk24;
-    TUINT8 m_aUnk28[0x30];
-    TFLOAT m_fUnk58;
-    TUINT8 m_aUnk5C[0x124 - 0x5C];
-    TFLOAT m_fUnk124;
-    TFLOAT m_fUnk128;
-    TFLOAT m_fUnk12C;
-    TFLOAT m_fUnk130;
-    TFLOAT m_fUnk134;
 };
 
 static TUnk80135580 *ms_pUnk80135580 __asm__("lbl_80135580");
@@ -99,20 +87,6 @@ struct TUnkSlot102 {
     TINT m_iUnk20;
 };
 
-class TUnk7F12385CPair {
-public:
-    void *m_pUnk0;
-    void *m_pUnk4;
-
-    TBOOL IsValid() const
-    {
-        TBOOL bValid = TTRUE;
-        if (m_pUnk0 == TNULL)
-            bValid = TFALSE;
-        return bValid;
-    }
-};
-
 struct TUnk1B0 {
     TUINT8 m_aUnk00[0x08];
     TUnk7F12385CPair m_oPair;
@@ -172,11 +146,6 @@ public:
 
 extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 
-struct AEntityIOPacket {
-    TINT m_iUnk0;
-    void *m_pUnk4;
-};
-
 extern AEntityIOPacket lbl_80136260 __asm__("lbl_80136260");
 
 extern TFLOAT lbl_8011F850[5] __asm__("lbl_8011F850");
@@ -208,26 +177,6 @@ public:
     virtual void Unk18();
     virtual void Unk19();
     virtual void HandleEntityIO(TObject *a_pCaller, const AEntityIOPacket &a_rPacket);
-};
-
-class ACharEntity : public TObject {
-public:
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk04[0x08];
-    TINT16 m_iUnk0C;
-    TUINT8 m_aUnk0E[0x02];
-    TMatrix44 m_mUnk10;
-    TUINT8 m_aUnk50[0x6C - 0x50];
-    TFLOAT m_fUnk6C;
-    TUINT32 *m_pUnk70;
-    TUINT8 m_aUnk74[0x120 - 0x74];
-    TINT m_iUnk120;
-    TUINT8 m_aUnk124[0x10];
-    TINT m_iUnk134;
-    TUINT8 m_aUnk138[0x08];
-    TVector4 m_vUnk140;
-    TUINT8 m_aUnk150[0x20];
 };
 
 class APlayerEntity : public ACharEntity {

@@ -8,24 +8,13 @@
 #include "toshi/TString8.h"
 #include "toshi/TPlane.h"
 #include "toshi/TUtil.h"
+#include "toshi/T2GlobalAllocator.h"
 
 class TTRB;
 class TFile;
 class TSkeleton;
 class TModelInstance;
 struct TTMD;
-
-class T2GlobalAllocator : public T2Allocator {
-public:
-    virtual void *Malloc(TUINT a_uiSize);
-    virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment);
-    virtual void Free(void *a_pMem);
-    virtual TBOOL CanAllocate(TUINT a_uiSize) const;
-    virtual void *TryMalloc(TUINT a_uiSize);
-    virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment);
-    virtual TUINT GetUsedSize() const;
-    virtual TUINT GetCapacity() const;
-};
 
 extern T2GlobalAllocator lbl_80136388;
 

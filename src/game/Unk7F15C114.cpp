@@ -3,15 +3,9 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F15C758.h"
 
 class AProjectileWandaStar;
-
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(AProjectileWandaStar *a_pOwner, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F15C758");
-
-    TUINT8 m_aUnk[0x14];
-};
 
 class AGenericProjectile : public TObject {
 public:

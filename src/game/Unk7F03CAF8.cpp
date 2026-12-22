@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class AGameState {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AGameState.h"
 
 class AAutosaveWaitState {
     TDECLARE_CLASS();

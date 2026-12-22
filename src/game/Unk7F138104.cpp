@@ -7,27 +7,14 @@
 #include "toshi/TVector4.h"
 #include "toshi/TRandom.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TModelInstance.h"
+#include "game/ARandom.h"
+#include "toshi/TSkeleton.h"
+#include "game/TUnk7F0CB7D4.h"
 
 class APropCoconuke;
 
-class ARandom : public TObject, public TSingleton<ARandom> {
-public:
-    TRandom m_oRandom;
-};
-
 extern ARandom *lbl_801350B8;
-
-class TAnimation {
-public:
-    TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
-    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
-};
-
-class TModelInstance {
-public:
-    TUINT8 m_aUnk00[0xc];
-    TAnimation *m_pAnimation;
-};
 
 class AVisibleEntity : public TObject {
 public:
@@ -53,17 +40,6 @@ public:
     TUINT8 m_aUnk74[4];            // 0x74..0x77
     TModelInstance *m_pUnk78;      // 0x78
     TUINT8 m_aUnk7C[0x120 - 0x7c]; // 0x7c..0x11f
-};
-
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0;
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(void *a_pUnk);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0CBAC4(void *a_pUnk);
-    virtual void Unk7F0CBC24();
-    virtual TBOOL Unk7F0CBD18();
 };
 
 class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {

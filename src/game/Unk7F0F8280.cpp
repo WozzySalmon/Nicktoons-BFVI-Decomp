@@ -4,6 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/ABaseEntity.h"
 
 void fn_7F165344(void *a_pObj) __asm__("fn_7F165344");
 void fn_7F161F18(void *a_pObj) __asm__("fn_7F161F18");
@@ -29,11 +30,6 @@ struct TUnk7F0F8280Obj5C {
 struct TUnk7F0F8280Ref94 {
     TUINT8 m_aUnk[0x0c];
     TUnk7F0F8280Obj5C *m_pUnk0C;
-};
-
-class ABaseEntity {
-public:
-    static TClass ms_oClass;
 };
 
 class ASavageCabbageTentacle {

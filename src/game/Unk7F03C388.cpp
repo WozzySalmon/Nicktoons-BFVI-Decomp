@@ -4,26 +4,10 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AMoviePlayer.h"
-
-class AGameState : public TObject {
-public:
-    AGameState() __asm__("fn_7F045304");
-    virtual ~AGameState();
-    virtual void Unk3() __asm__("Unk7F045AF8__10AGameState");
-    virtual TBOOL Unk4() __asm__("Unk7F045AFC__10AGameState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
-    virtual void OnInsertion() __asm__("fn_7F045518");
-    virtual void OnRemoval() __asm__("fn_7F0455CC");
-    virtual void OnSuspend() __asm__("fn_7F045748");
-    virtual void OnResume(AGameState *a_pPreviousState) __asm__("fn_7F04568C");
-    virtual void OnActivate() __asm__("fn_7F045820");
-    virtual void OnDeactivate() __asm__("fn_7F0458D4");
-    virtual TBOOL Unk12() __asm__("Unk7F045B04__10AGameState");
-    virtual TBOOL Unk13() __asm__("Unk7F045B0C__10AGameState");
-    virtual TBOOL Unk14() __asm__("Unk7F045B14__10AGameState");
-
-    static TClass ms_oClass;
-};
+#include "game/TUnk7F18EC00.h"
+#include "game/AGameState.h"
+#include "game/TUnk7F02EB14.h"
+#include "game/TUnk80135080.h"
 
 class AAppInitState : public AGameState {
     TDECLARE_CLASS();
@@ -36,7 +20,6 @@ public:
     virtual void OnInsertion() __asm__("fn_7F03C4C0");
     virtual void OnRemoval() __asm__("fn_7F03C908");
 
-    TUINT8 m_aUnk[0x28];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
@@ -44,14 +27,14 @@ class TUnk7F04229C : public AGameState {
 public:
     TUnk7F04229C() __asm__("fn_7F04229C");
 
-    TUINT8 m_aUnk[0x48];
+    TUINT8 m_aUnk[0x20];
 };
 
 class AFrontEndMovieState : public AGameState {
 public:
     AFrontEndMovieState() __asm__("fn_7F04D43C");
 
-    TUINT8 m_aUnk[0x154];
+    TUINT8 m_aUnk[0x12c];
 };
 
 class ASaveLoadStartAppState : public AGameState {
@@ -59,14 +42,14 @@ public:
     ASaveLoadStartAppState(void *a_pData, TBOOL a_bFlag) __asm__("__22ASaveLoadStartAppStateP12TUnk7F240314i");
     virtual void Unk27();
 
-    TUINT8 m_aUnk[0x2d0];
+    TUINT8 m_aUnk[0x2a8];
 };
 
 class AHealthMenuState : public AGameState {
 public:
     AHealthMenuState() __asm__("__16AHealthMenuState");
 
-    TUINT8 m_aUnk[0x30];
+    TUINT8 m_aUnk[0x8];
 };
 
 class TUnk800AD55C {
@@ -89,11 +72,6 @@ public:
 struct TUnk80135134 {
     TUINT8 m_aUnk[8];
     TUnk7F02AAD8Target *m_pUnk8;
-};
-
-class TUnk80135080 {
-public:
-    TBOOL Unk7F005708() __asm__("fn_7F005708");
 };
 
 class TUnk7F00A754 {
@@ -226,12 +204,6 @@ public:
     TUINT8 m_aUnk[0x160];
 };
 
-class TUnk7F18EC00 {
-public:
-    TUINT8 m_aUnk[0x14c];
-    TINT m_iUnk14C;
-};
-
 class ARandom {
 public:
     ARandom() __asm__("fn_7F010F44");
@@ -317,11 +289,6 @@ public:
     TUnk7F0AF39C() __asm__("fn_7F0AF39C");
 
     TUINT8 m_aUnk[0xb40];
-};
-
-class TUnk7F02EB14 {
-public:
-    void Unk7F030B7C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_7F030B7C");
 };
 
 extern TUnk7F067140 *lbl_80135224;

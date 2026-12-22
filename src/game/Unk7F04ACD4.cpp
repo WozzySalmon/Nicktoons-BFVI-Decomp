@@ -4,28 +4,13 @@
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMemory.h"
-
-class TUnk7F18BD34Node : public T2GenericDList::Node {
-public:
-    virtual ~TUnk7F18BD34Node();
-    virtual void Unk7F18BED0() __asm__("fn_7F18BED0");
-    virtual void Unk7F18BF44() __asm__("fn_7F18BF44");
-    virtual void Unk7F18C320() __asm__("fn_7F18C320");
-    virtual void Unk7F18C3F0() __asm__("fn_7F18C3F0");
-    virtual void Unk7F18C4A8() __asm__("fn_7F18C4A8");
-    virtual void Unk7F18C750() __asm__("fn_7F18C750");
-    virtual void Unk7F18C758() __asm__("fn_7F18C758");
-    virtual void Unk7F18C740() __asm__("fn_7F18C740");
-    virtual void Unk7F18C748() __asm__("fn_7F18C748");
-    virtual void Unk7F18C4BC() __asm__("fn_7F18C4BC");
-    virtual void Unk7F18C4C8() __asm__("fn_7F18C4C8");
-    virtual void Unk7F18C534() __asm__("fn_7F18C534");
-    virtual void Unk7F18C710() __asm__("fn_7F18C710");
-    virtual void Unk7F18C67C() __asm__("fn_7F18C67C");
-    virtual void Unk7F18C718() __asm__("fn_7F18C718");
-    virtual void Unk7F18C654() __asm__("fn_7F18C654");
-    virtual void Unk7F18C5A0() __asm__("fn_7F18C5A0");
-};
+#include "game/AGameState.h"
+#include "game/TUnk7F02EB14.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F18BD34Node.h"
+#include "game/ABaseMenuState.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk801350BC.h"
 
 class TUnk7F18BD34 : public TUnk7F18BD34Node {
 public:
@@ -40,26 +25,6 @@ class TUnk7F0694B0 : public TUnk7F18BD34 {
 public:
     virtual ~TUnk7F0694B0();
     virtual void Unk7F069764() __asm__("fn_7F069764");
-};
-
-class AGameState : public TObject {
-public:
-    virtual ~AGameState();
-    virtual void Unk7F045AF8() __asm__("Unk7F045AF8__10AGameState");
-    virtual TBOOL Unk7F045AFC() __asm__("Unk7F045AFC__10AGameState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
-    virtual void OnInsertion() __asm__("fn_7F045518");
-    virtual void OnRemoval() __asm__("fn_7F0455CC");
-    virtual void Unk7F045748() __asm__("fn_7F045748");
-    virtual void OnResume(AGameState *a_pPrev) __asm__("fn_7F04568C");
-    virtual void OnActivate() __asm__("fn_7F045820");
-    virtual void OnDeactivate() __asm__("fn_7F0458D4");
-    virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TINT Unk7F045B0C() __asm__("Unk7F045B0C__10AGameState");
-    virtual TINT Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
-
-    static TClass ms_oClass;
-    TUINT8 m_aUnk[0x28];
 };
 
 class AEndLevelMenuState : public AGameState {
@@ -102,48 +67,15 @@ public:
     TUnk7F18BD34 m_oUnkCC;
 };
 
-class ABaseMenuState : public TObject {
-public:
-    virtual ~ABaseMenuState();
-    void Unk7F050CE4(TINT a_iUnk) __asm__("Unk7F050CE4__14ABaseMenuStatei");
-};
-
 class AMainMenuState : public ABaseMenuState {
 public:
     AMainMenuState() __asm__("fn_7F04FD6C");
 
-    TUINT8 m_aUnk[0x15C8];
-};
-
-class TUnk7F05023C {
-public:
-    void Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8) __asm__("Unk7F050D14__12TUnk7F05023Cii");
-
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-};
-
-class TUnk7F02EB14 {
-public:
-    TUINT8 m_aUnk[0x74];
-    TINT m_iUnk74;
-};
-
-class TUnk7F086C1C {
-public:
-    void Unk7F088808() __asm__("fn_7F088808");
-    void Unk7F089424() __asm__("fn_7F089424");
 };
 
 class TUnk7F067140 {
 public:
     void Unk7F0674FC(TINT a_iUnk) __asm__("fn_7F0674FC");
-};
-
-class TUnk801350BC {
-public:
-    void Unk7F0128C0() __asm__("fn_7F0128C0");
 };
 
 extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");

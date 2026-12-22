@@ -10,6 +10,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TVector2.h"
 #include <string.h>
+#include "toshi/TKernelInterface.h"
 
 extern "C" {
 void *memmove(void *a_pDst, const void *a_pSrc, unsigned int a_uiSize);
@@ -17,12 +18,6 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 int memcmp(const void *a_pA, const void *a_pB, unsigned int a_uiSize);
 TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
 }
-
-class TKernelInterface {
-public:
-    static TBOOL Create();
-    static void Destroy();
-};
 
 class TUnk80135688 {
 public:

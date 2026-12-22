@@ -3,35 +3,10 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F15C758.h"
+#include "game/AGenericProjectile.h"
 
 class AProjectilePeeler;
-
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(AProjectilePeeler *a_pOwner, float a_fValue, TINT a_iValue, TINT a_iOther)
-        __asm__("fn_7F15C758");
-
-    TUINT8 m_aUnk[0x14];
-};
-
-class AGenericProjectile : public TObject {
-public:
-    AGenericProjectile(TINT a_iType, TUnk7F15C758 *a_pChild) __asm__("fn_7F15CB5C");
-    virtual ~AGenericProjectile();
-
-    virtual void V1(void *a_pArg) __asm__("fn_7F15CD84");
-    virtual void V2(float a_fValue) __asm__("fn_7F15CF50");
-    virtual void V3(int a_iValue) __asm__("fn_7F15D2D4");
-    virtual void V4() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void V5(void *a_pArg) __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void V6() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void V7(void *a_pArg) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual int V8() __asm__("fn_7F15D5C0");
-
-    void Init(void *a_pArg) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
-
-    static TClass ms_oClass;
-};
 
 class AProjectilePeeler : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -41,15 +16,14 @@ public:
 
     AProjectilePeeler() __asm__("fn_7F1592D4");
 
-    virtual void V1(void *a_pArg) __asm__("fn_7F159378");
-    virtual void V2(float a_fValue) __asm__("fn_7F1593BC");
-    virtual void V4() __asm__("fn_7F1593DC");
-    virtual void V5(void *a_pArg) __asm__("fn_7F1593FC");
-    virtual void V7(void *a_pArg) __asm__("fn_7F159430");
+    virtual void Unk03(void *a_pArg) __asm__("fn_7F159378");
+    virtual void Unk04(float a_fValue) __asm__("fn_7F1593BC");
+    virtual void Unk06() __asm__("fn_7F1593DC");
+    virtual void Unk07(void *a_pArg) __asm__("fn_7F1593FC");
+    virtual void Unk09(void *a_pArg) __asm__("fn_7F159430");
 
     void Reset() __asm__("fn_7F159398");
 
-    TUINT8 m_aUnk[0x2dc];
 };
 
 TClass *AProjectilePeeler::GetClass() const { return &ms_oClass; }
@@ -66,22 +40,22 @@ AProjectilePeeler::AProjectilePeeler()
 
 AProjectilePeeler::~AProjectilePeeler() {}
 
-void AProjectilePeeler::V1(void *a_pArg) { AGenericProjectile::V1(a_pArg); }
+void AProjectilePeeler::Unk03(void *a_pArg) { AGenericProjectile::Unk03(a_pArg); }
 
-void AProjectilePeeler::Reset() { AGenericProjectile::V3(1); }
+void AProjectilePeeler::Reset() { AGenericProjectile::Unk05(1); }
 
-void AProjectilePeeler::V2(float a_fValue) { AGenericProjectile::V2(a_fValue); }
+void AProjectilePeeler::Unk04(float a_fValue) { AGenericProjectile::Unk04(a_fValue); }
 
-void AProjectilePeeler::V4() { Reset(); }
+void AProjectilePeeler::Unk06() { Reset(); }
 
-void AProjectilePeeler::V5(void *a_pArg)
+void AProjectilePeeler::Unk07(void *a_pArg)
 {
-    AGenericProjectile::Init(a_pArg);
+    AGenericProjectile::Unk7F15D494(a_pArg);
     Reset();
 }
 
-void AProjectilePeeler::V7(void *a_pArg)
+void AProjectilePeeler::Unk09(void *a_pArg)
 {
-    AGenericProjectile::Init(a_pArg);
+    AGenericProjectile::Unk7F15D494(a_pArg);
     Reset();
 }

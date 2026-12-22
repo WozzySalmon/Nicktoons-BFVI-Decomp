@@ -3,35 +3,11 @@
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
-
-class TUnk7F069E78 {
-public:
-    TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
-    TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8E44__12TUnk7F069E78PfPCc");
-    TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("Unk7F0C910C__12TUnk7F069E78PPCcPCc");
-};
-
-class TAnimation {
-public:
-    TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
-};
-
-class TModelInstance {
-public:
-    TUINT8 m_aUnk00[0xc];
-    TAnimation *m_pAnimation;
-};
-
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0;
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C27F4() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F0CBAC4(void *a_pUnk) __asm__("fn_7F0CBAC4");
-    virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
-    virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");
-};
+#include "toshi/TModelInstance.h"
+#include "game/TUnk7F0CB7D4.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F13509CData.h"
+#include "toshi/TSkeleton.h"
 
 class AVisibleEntity : public TObject {
 public:
@@ -79,12 +55,6 @@ public:
     TUINT8 m_aUnk6C[4];
     TUnk7F0CB7D4 *m_pUnk70;
     TUINT8 m_aUnk74[0xac];
-};
-
-class TUnk7F13509CData {
-public:
-    TUINT8 m_aUnk[0x8c];
-    TINT m_iUnk8C;
 };
 
 class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {

@@ -4,6 +4,10 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
+#include "game/TUnk7F008A70.h"
+#include "game/TUnk7F00A754.h"
+#include "game/TUnk7F02EB14.h"
+#include "game/TUnk7F06B4D4.h"
 
 struct TUnk8 {
     void *GetPointer() const { return m_pUnk0; }
@@ -32,21 +36,6 @@ struct TUnk7F005200 {
     void Unk7F00A3E4(TINT a_iValue) __asm__("fn_7F00A3E4");
     TUnk7F005200Pair *Unk7F00A484(TINT a_iId) __asm__("fn_7F00A484");
     TINT Unk7F00A454(TINT a_iIndex) __asm__("Unk7F00A454__12TUnk80135098i");
-};
-
-struct TUnk7F00A754 {
-    TUINT8 m_aUnk[0x490];
-    TUINT32 m_uiFlags490;
-
-    void Unk7F00D180(TINT a_iA) __asm__("fn_7F00D180");
-    TINT Unk7F00D258(TUnk8 *a_pKey) __asm__("fn_7F00D258");
-    void Unk7F00D2D4(TINT a_iA, TUnk8 *a_pKey) __asm__("fn_7F00D2D4");
-    void Unk7F00CE40(TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD, TINT a_iE) __asm__("fn_7F00CE40");
-};
-
-struct TUnk7F02EB14 {
-    TUINT8 m_aUnk[0x74];
-    TINT m_iUnk74;
 };
 
 class TUnk7F10E30CEntry {
@@ -107,34 +96,6 @@ public:
     void Unk7F06B25C(TINT a_iValue) __asm__("fn_7F06B25C");
 
     TUINT8 m_aUnk[0x64];
-};
-
-class TUnk7F06B4D4 {
-public:
-    void Unk7F06BA6C(const TWCHAR *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
-    TUnk7F06ListItem *Unk7F06BB7C(const TWCHAR *a_pText, TBOOL a_bFlag, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BB7C");
-    void Unk7F06BF5C(TBOOL a_bUnk) __asm__("fn_7F06BF5C");
-    void Unk7F06B808() __asm__("fn_7F06B808");
-    void Unk7F06C580(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-    void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
-    TBOOL Unk7F06CBE0() __asm__("fn_7F06CBE0");
-    void Unk7F06C534() __asm__("fn_7F06C534");
-    void Hide() { m_uiFlags &= ~1u; }
-    TINT GetUnk140() const { return m_iUnk140; }
-
-    TUINT8 m_aUnk[0x48];
-    TUINT32 m_uiFlags;
-    TUINT8 m_aUnk4C[0x140 - 0x4c];
-    TINT m_iUnk140;
-    TUINT8 m_aUnk144[0x264 - 0x144];
-};
-
-class TUnk7F008A70 {
-public:
-    void Unk7F008E50(TFLOAT a_fDeltaTime) __asm__("fn_7F008E50");
-    TINT Unk7F0097D0(TINT a_iArg) __asm__("fn_7F0097D0");
-
-    TUINT8 m_aUnk[0x20];
 };
 
 class TUnk7F06ListItem {

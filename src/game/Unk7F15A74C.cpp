@@ -7,12 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AGenericProjectile : public TObject {
-public:
-    virtual ~AGenericProjectile();
-    static TClass ms_oClass;
-};
+#include "game/AGenericProjectile.h"
 
 class AProjectileSavageCabbageOoze : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -22,7 +17,7 @@ public:
 
     AProjectileSavageCabbageOoze() __asm__("fn_7F15A7BC");
 
-    TUINT8 m_aUnk[0x2ec];
+    TUINT8 m_aUnk[0x10];
 };
 
 TClass *AProjectileSavageCabbageOoze::GetClass() const { return &ms_oClass; }

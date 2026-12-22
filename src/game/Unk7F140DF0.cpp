@@ -6,13 +6,10 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMath.h"
+#include "game/ARandom.h"
+#include "game/TUnk3F4.h"
 
 class AWildBoar;
-
-class ARandom : public TObject, public TSingleton<ARandom> {
-public:
-    TRandom m_oRandom;
-};
 
 extern ARandom *lbl_801350B8;
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
@@ -52,14 +49,6 @@ struct TUnk7F140DF0Sub {
     TFLOAT m_fUnk4C;
     TFLOAT m_fUnk50;
     TFLOAT m_fUnk54;
-};
-
-class TUnk3F4 {
-public:
-    void Unk7F0C11A0(const TVector4 &a_rVec, TFLOAT a_f1, TFLOAT a_f2, TINT a_iNormalise) __asm__("fn_7F0C11A0");
-
-    TUINT8 m_aUnk0[0x3f4];
-    TUINT32 m_uiUnk3F4;
 };
 
 struct TUnk7F140DF0Ref {

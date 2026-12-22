@@ -4,6 +4,8 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/TUnk7F004000.h"
+#include "game/TUnk7F13509CData.h"
 
 struct TUnk7F1353C8Float {
     TUINT8 m_aUnk[4];
@@ -13,11 +15,6 @@ struct TUnk7F1353C8Float {
 struct TUnk7F1353C8Obj {
     TUINT8 m_aUnk[0x14];
     TUnk7F1353C8Float *m_pUnk14;
-};
-
-struct TUnk7F13509CData {
-    TUINT8 m_aUnk[0x8c];
-    TINT m_iUnk8C;
 };
 
 struct TUnk7F1353C8Global {
@@ -41,13 +38,6 @@ class TUnk7F046B4D4StateMgr {
 public:
     void *fn_7F04640C() __asm__("fn_7F04640C");
     void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
-};
-
-class TUnk7F004000 {
-public:
-    void fn_7F004CA0(TINT a_iArg) __asm__("fn_7F004CA0");
-
-    TUINT8 m_aUnk[0x40];
 };
 
 class ABaseMenuState : public TObject {
@@ -304,19 +294,19 @@ void APropHUBBuilding::Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 10: oName = lbl_8006AACC; break;
     case 11: oName = lbl_8006AAD4; break;
     case 12: {
-        lbl_800AD55C.fn_7F004CA0(1);
+        lbl_800AD55C.Unk7F004CA0(1);
         AArtMenuState *pState = new (lbl_801361A0) AArtMenuState();
         pState->Unk7F050CE4(0x11);
         return;
     }
     case 13: {
-        lbl_800AD55C.fn_7F004CA0(1);
+        lbl_800AD55C.Unk7F004CA0(1);
         ACutSceneBrowserState *pState = new (lbl_801361A0) ACutSceneBrowserState();
         pState->Unk7F050CE4(0x13);
         return;
     }
     case 14: {
-        lbl_800AD55C.fn_7F004CA0(1);
+        lbl_800AD55C.Unk7F004CA0(1);
         lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ATrophyViewerState());
         return;
     }
@@ -324,6 +314,6 @@ void APropHUBBuilding::Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket
         return;
     }
     TString8 &rName = oName;
-    lbl_800AD55C.fn_7F004CA0(1);
+    lbl_800AD55C.Unk7F004CA0(1);
     lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) AConfirmLoadLevelState(rName.m_pBuffer));
 }

@@ -8,6 +8,11 @@
 #include "toshi/TString8.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TTRB.h"
+#include "game/TUnk7F18EC00.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F081F48.h"
+#include "game/TUnk7F07A97C.h"
+#include "game/ALoadLevelState.h"
 
 extern TUINT8 lbl_8007C404[];
 
@@ -67,17 +72,6 @@ public:
     void *m_pUnk00;
     void *m_pLocaleStrings;
     TTRB *m_pTRB;
-};
-
-class TUnk7F18EC00 {
-public:
-    TUINT8 m_aUnk00[0x14c];
-    TINT m_iUnk14C;
-
-    const TCHAR *Unk7F0879DC();
-    TINT Unk7F087A40();
-    const TCHAR *Unk7F087960(TINT a_iValue) __asm__("fn_7F087960");
-    TINT Unk7F087A00(TINT a_iValue) __asm__("fn_7F087A00");
 };
 
 class TUnk7F0A79E0 {
@@ -166,12 +160,6 @@ public:
 
 extern TUnk7F04640CManager *lbl_801351C8;
 
-class ALoadLevelState {
-public:
-    ALoadLevelState(const TCHAR *a_szName) __asm__("fn_7F040300");
-    TUINT8 m_aUnk00[0x4f0];
-};
-
 class AEndLevelWaitState {
 public:
     AEndLevelWaitState() __asm__("fn_7F03DC5C");
@@ -192,18 +180,6 @@ public:
     TINT m_iUnk00;
     TINT m_iUnk04;
     TUnk7F089C1CDataEntry *m_pEntries;
-};
-
-class TUnk7F07A97C {
-public:
-    virtual TINT Unk0() __asm__("Unk0__12TUnk7F07A97C");
-    virtual TINT Unk1() __asm__("Unk1__12TUnk7F07A97C");
-    virtual TINT Unk2() __asm__("Unk2__12TUnk7F07A97C");
-    virtual TINT Unk3(void *a_pUnk) __asm__("Unk3__12TUnk7F07A97C");
-    virtual TINT Unk4() __asm__("fn_7F07A99C");
-    virtual void Unk5() __asm__("Unk5__12TUnk7F07A97C");
-    virtual TBOOL Unk6() = 0;
-    virtual void Unk7() __asm__("Unk7__12TUnk7F07A97C");
 };
 
 class TUnk7F089F70 {
@@ -315,20 +291,6 @@ public:
     TUnk7F18239C() __asm__("fn_7F18239C");
 
     TUINT8 m_aUnk00[0x3c];
-};
-
-class TUnk7F081F48 {
-public:
-    TUnk7F081F48() __asm__("fn_7F081F48");
-
-    TUINT8 m_aUnk00[0x50];
-};
-
-class TUnk7F082750 {
-public:
-    TUnk7F082750(TObject *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
-
-    TUINT8 m_aUnk00[0xd0];
 };
 
 class ATerrainSection : public TObject, public T2SList<ATerrainSection>::Node {

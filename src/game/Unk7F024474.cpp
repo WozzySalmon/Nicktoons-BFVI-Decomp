@@ -8,6 +8,9 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/AModelInstance.h"
+#include "toshi/TModelAnimInterface.h"
+#include "game/TUnk7F081F48.h"
 
 class TModelSub44;
 class TModelAnimInterface;
@@ -159,42 +162,7 @@ public:
     void *m_pUnk2C;
 };
 
-class TModelAnimInterface {
-public:
-    TINT Unk7F028700(const TCHAR *a_szName) __asm__("fn_7F028700");
-    void Unk7F028740(TSkeletonInstance *a_pSkeleton) __asm__("fn_7F028740");
-};
-
-class TUnk7F081F48 {
-public:
-    TUnk7F081F48() __asm__("fn_7F081F48");
-    void Init(void *a_pUnk, void *a_pUnk2) __asm__("fn_7F081F8C");
-
-    TUINT8 m_aUnk[0x50];
-};
-
 void fn_7F0289B8(TModelInstance *a_pInstance, void *a_pUserData) __asm__("fn_7F0289B8");
-
-class AModelInstance {
-public:
-    virtual ~AModelInstance();
-
-    void Unk7F026FA8(TBOOL a_bFlag);
-    void Unk7F027010(TBOOL a_bFlag);
-    void Unk7F02688C(TMatrix44 &a_rOut) __asm__("fn_7F02688C");
-    void Unk7F026F7C() __asm__("fn_7F026F7C");
-    void Unk7F027668(TUnk7F17BC10 *a_pUnk) __asm__("fn_7F027668");
-    void Unk7F026618(TUnk7F17BC10 *a_pUnk);
-
-    TUINT8 m_aUnk00[0x44];
-    TModelSub44 *m_pUnk44;          // 0x44
-    TModelAnimInterface *m_pUnk48;  // 0x48
-    TUnk7F17BC10 *m_pUnk4C;         // 0x4C
-    TUnk7F081F48 *m_pUnk50;         // 0x50
-    TUnk7F027CFC *m_pUnk54;         // 0x54
-    TUINT8 m_aUnk58[4];             // 0x58
-    TUINT16 m_uiUnk5C;              // 0x5C
-};
 
 extern AModelInstance *lbl_80135130 __asm__("lbl_80135130");
 

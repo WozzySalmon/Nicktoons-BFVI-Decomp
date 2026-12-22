@@ -4,17 +4,11 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F15C758.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
 void fn_7F137BBC(void *a_pUnk, const TVector4 &a_rVec) __asm__("fn_7F137BBC");
-
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(void *a_pUnk, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F15C758");
-
-    TUINT8 m_aUnk[0x14];
-};
 
 class AGenericProjectile : public TObject {
 public:

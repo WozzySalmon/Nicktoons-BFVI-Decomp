@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AEntityIOPacket.h"
 
 class TUnk7F069E78;
 class TUnk7F12165CObj;
@@ -13,11 +14,6 @@ struct TUnk7F12FC9CInner {
 struct TUnk7F12FC9C {
     TUINT8 m_aUnk14[0x14];
     TUnk7F12FC9CInner *m_pUnk14;
-};
-
-struct AEntityIOPacket {
-    TINT m_iUnk0;
-    void *m_pUnk4;
 };
 
 class TUnk7F0CB7D4;

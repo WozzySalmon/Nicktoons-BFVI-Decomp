@@ -3,21 +3,15 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk158.h"
+#include "game/TUnk7F0CFlags.h"
 
 extern TUINT8 lbl_800CD7C0[0x14];
 extern TFLOAT lbl_8005B6C0[];
-struct TUnk158 {
-    TUINT8 m_aUnk00[0x8c];
-    TINT m_iUnk8C;
-};
 
 struct TUnk3F4 {
     TUINT8 m_aUnk00[0x40];
     TFLOAT m_fUnk40;
-};
-
-struct TUnk7F0CFlags {
-    TUINT32 m_uFlags;
 };
 
 struct TUnk7F1269CMsg {

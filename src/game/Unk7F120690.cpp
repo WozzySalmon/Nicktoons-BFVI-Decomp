@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class AInvisibleEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AInvisibleEntity.h"
 
 class APropHUBCheckpoint {
     TDECLARE_CLASS();

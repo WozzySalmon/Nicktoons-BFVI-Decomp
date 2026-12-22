@@ -7,20 +7,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AGameState {
-public:
-    static TClass ms_oClass;
-};
-
-class ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ABaseMenuState() __asm__("fn_7F044A50");
-
-    TUINT8 m_aUnk[0x15c8];
-};
+#include "game/AGameState.h"
+#include "game/ABaseMenuState.h"
 
 TClass *ABaseMenuState::GetClass() const { return &ms_oClass; }
 TObject *ABaseMenuState::CreateTObject() { return (TObject *)new ABaseMenuState(); }

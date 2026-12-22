@@ -2,27 +2,18 @@
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
+#include "game/TUnkObj.h"
+#include "toshi/TModelManager.h"
+#include "game/AModelInstance.h"
 
 struct TUnk158;
 class TUnkObj;
 class AModelInstance;
 
-class AModelInstance {
-public:
-    TINT GetNode(const TCHAR *a_pName) __asm__("fn_7F0269B4");
-    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
-    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
-};
-
 class TModelInstance {
 public:
     TUINT8 m_aUnk00[0xC];
     AModelInstance *m_pAnimation;
-};
-
-class TUnkObj {
-public:
-    void Unk7F0D2400(TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk3) __asm__("fn_7F0D2400");
 };
 
 class TUnk7F0DB4E8 {
@@ -184,11 +175,6 @@ extern const TCHAR lbl_80059D0C[] __asm__("lbl_80059D0C");
 extern const TCHAR lbl_80059D1C[] __asm__("lbl_80059D1C");
 extern const TCHAR lbl_80059D2C[] __asm__("lbl_80059D2C");
 extern const TCHAR lbl_80059D44[] __asm__("lbl_80059D44");
-
-class TModelManager {
-public:
-    AModelInstance *CreateModelInstance(const TCHAR *a_szName, TINT a_iFlags) __asm__("fn_7F025B30");
-};
 
 extern TModelManager *lbl_80135124;
 

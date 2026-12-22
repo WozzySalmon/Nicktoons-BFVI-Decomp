@@ -10,6 +10,8 @@ class TMaterial;
 class TMesh;
 class TOrderTable;
 
+class TRenderPacket;
+
 class TRegMaterial : public TNodeList<TRegMaterial>::TNode {
 public:
     enum {

@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0ADD3C.h"
 
 class TUnk7F086C1C;
 
@@ -31,20 +33,6 @@ public:
     TUINT8 m_aUnk[0x28];
     TUnk800AD55CNode *m_pUnk28;
     TUnk7F0A7A10 *m_pUnk2C;
-};
-
-class TUnk7F0ADD3C {
-public:
-    TUINT8 m_aUnk[0x35c];
-    TINT m_iUnk35C;
-};
-
-class TUnk7F086C1C {
-public:
-    void fn_7F0894AC(const TString8 &a_rString, TINT a_iArg) __asm__("fn_7F0894AC");
-
-    TUINT8 m_aUnk00[0x494];
-    TINT m_iUnk494;
 };
 
 extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
@@ -145,7 +133,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
             TUnk800AD55CEntry *pEntry = lbl_800AD55C.m_pUnk28->m_pUnkC;
             pEntry->m_oUnk10.fn_7F0A7AB4();
             pEntry->m_iUnkC = iState;
-            lbl_801352C8->fn_7F0894AC(TString8("A1L1-001"), 0);
+            lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
             AInGameDisableAutosaveState *pState = new (lbl_801361A0) AInGameDisableAutosaveState();
             pState->m_iUnk15CC = bFlag;
             pState->fn_7F050CE4(0xa);

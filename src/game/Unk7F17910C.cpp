@@ -8,6 +8,7 @@
 #include "toshi/TFile.h"
 #include "toshi/TThread.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TKernelInterface.h"
 
 class TUnk7F2AF838;
 class TUnk80196104 : public TSingleton<TUnk80196104> {
@@ -159,11 +160,6 @@ void TUnk7F2AF838::Main()
     }
 }
 
-class TKernelInterface {
-public:
-    TUINT8 m_aPad[0x40];
-    TUINT32 m_uiNumFrames; // 0x40
-};
 extern TKernelInterface *g_pKernel __asm__("lbl_801356A4");
 
 // TMath::FloorToInt and TQuaternion::Lerp (fast slerp)

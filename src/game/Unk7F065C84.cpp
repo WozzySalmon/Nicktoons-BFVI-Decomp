@@ -5,6 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2DynamicVector.h"
+#include "game/TUnk7F0703CC.h"
 
 class TMaterial : public TObject {
 public:
@@ -833,16 +834,6 @@ T2Vector<TUnk7F0683D0 *, 10>::Iterator T2Vector<TUnk7F0683D0 *, 10>::End()
 {
     return Iterator(m_iNumElements, this);
 }
-
-// GUI class whose vtable is lbl_800521D0 (constructors fn_7F0703CC and fn_7F070420).
-class TUnk7F0703CC {
-public:
-    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet);
-
-    TUINT8 m_aUnk00[0x168];
-    TUINT8 m_uiUnk168;
-    TUINT8 m_aUnk169[3];
-};
 
 void TUnk7F0703CC::Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet)
 {

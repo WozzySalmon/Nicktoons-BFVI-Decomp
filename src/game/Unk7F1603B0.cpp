@@ -4,6 +4,8 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
 #include "toshi/T2Map.h"
+#include "toshi/TScheduleTask.h"
+#include "toshi/TScheduleEntry.h"
 
 class TUnk7F1603B0 {
 public:
@@ -12,20 +14,6 @@ public:
 };
 
 TUINT32 TUnk7F1603B0::Unk7F161A20() const { return m_uiUnk00; }
-
-struct TScheduleTask {
-    TINT m_iTask;
-    TFLOAT m_fTime;
-};
-
-struct TScheduleEntry {
-    const TScheduleTask *m_pTasks;
-    TINT m_iNumTasks;
-    TINT m_iUnk8;
-    const TCHAR *m_pName;
-
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
-};
 
 class TScheduleTable {
 public:

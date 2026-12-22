@@ -5,32 +5,15 @@
 #include "toshi/TRandom.h"
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
+#include "toshi/TModelInstance.h"
+#include "game/ARandom.h"
+#include "game/TUnkObj.h"
+#include "toshi/TSkeleton.h"
 
 class TUnkObj;
 class ASandGruntMissile;
 
-class ARandom : public TObject, public TSingleton<ARandom> {
-public:
-    TRandom m_oRandom;
-};
-
 extern ARandom *lbl_801350B8;
-
-class TAnimation {
-public:
-    TINT GetNode(const TCHAR *a_pName) __asm__("fn_7F0269B4");
-};
-
-class TModelInstance {
-public:
-    TUINT8 m_aUnk00[0xC];
-    TAnimation *m_pAnimation;
-};
-
-class TUnkObj {
-public:
-    void Unk7F0D2400(TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk3) __asm__("fn_7F0D2400");
-};
 
 class TUnk7F0DB674Target {
 public:

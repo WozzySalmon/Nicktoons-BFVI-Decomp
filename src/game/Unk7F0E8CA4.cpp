@@ -7,14 +7,10 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
+#include "game/AEntityIOPacket.h"
 
 class AVisibleEntity;
 class TUnkCarapacePart;
-
-struct AEntityIOPacket {
-    TINT m_iUnk0;
-    void *m_pUnk4;
-};
 
 class AVisibleEntity : public TObject {
 public:

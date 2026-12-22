@@ -1,0 +1,40 @@
+#ifndef GAME_AGENERICPROJECTILE_H
+#define GAME_AGENERICPROJECTILE_H
+
+#include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+
+class TUnk7F15C758;
+
+class AGenericProjectile : public TObject {
+public:
+    AGenericProjectile(TINT a_iUnk, TUnk7F15C758 *a_pUnk) __asm__("fn_7F15CB5C");
+    virtual ~AGenericProjectile();
+    virtual void Unk03(void *a_pUnk) __asm__("fn_7F15CD84");
+    virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F15CF50");
+    virtual void Unk05(TINT a_iUnk) __asm__("fn_7F15D2D4");
+    virtual void Unk06() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk07(void *a_pUnk) __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk08(void *a_pUnk) __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual void Unk09(void *a_pUnk) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
+    virtual TINT Unk10() __asm__("fn_7F15D5C0");
+
+    void Unk7F15D494(void *a_pUnk) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
+    void Unk7F15D4B8(void *a_pActor) __asm__("fn_7F15D4B8");
+
+    static TClass ms_oClass;
+
+    TUINT8 m_bUnk04;
+    TUINT8 m_aUnk05[3];
+    void *m_pUnk08;
+    TFLOAT m_fUnk0C;
+    TFLOAT m_fUnk10;
+    TUINT8 m_aUnk14[0xC];
+    TVector4 m_vUnk20;
+    TVector4 m_vUnk30;
+    TVector4 m_vUnk40;
+    void *m_pUnk50;
+    TUINT8 m_aUnk54[0x28c];
+};
+
+#endif

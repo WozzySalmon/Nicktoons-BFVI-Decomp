@@ -4,15 +4,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
-
-class TUnk7F06B4D4 {
-public:
-    void Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
-    void Unk7F06C580(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-    void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
-
-    TUINT8 m_aUnk[0x1570];
-};
+#include "game/TUnk7F06B4D4.h"
+#include "game/ABaseMenuState.h"
 
 class TUnk7F043934Res {
 public:
@@ -27,30 +20,6 @@ class TUnk7F043934Global {
 public:
     TUINT8 m_aUnk[0x58];
     TUnk7F043934Res *m_pUnk58;
-};
-
-class AGameState : public TObject {
-public:
-    AGameState() __asm__("fn_7F045304");
-    virtual ~AGameState();
-
-    TUINT8 m_aUnk[0x28];
-};
-
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("fn_7F044A50");
-    virtual ~ABaseMenuState();
-
-    virtual void OnInsertion() __asm__("fn_7F044C28");
-    virtual void OnRemoval() __asm__("fn_7F044C90");
-    void Unk7F044DEC() __asm__("fn_7F044DEC");
-    void Unk7F050CE4(TINT a_iArg) __asm__("Unk7F050CE4__14ABaseMenuStatei");
-
-    TUINT8 m_aUnk04[0x28];
-    TUnk7F06B4D4 m_oUnk2C;
-    TINT m_iUnk159C;
-    TUINT8 m_aUnk15A0[0x2c];
 };
 
 class TUnk7F043934 : public ABaseMenuState {

@@ -6,6 +6,9 @@
 // The render context's viewport parameters (the part TViewport reads).
 // The full TRenderContext is 0x3D0 bytes; only the parameters at 0x14 are
 // needed here.
+class TMatrix44;
+class TPlane;
+
 class TRenderContext {
 public:
     struct VIEWPORTPARAMS {
@@ -16,6 +19,11 @@ public:
         TFLOAT fMinZ;   // 0x10
         TFLOAT fMaxZ;   // 0x14
     };
+
+    void SetCameraMode(TINT a_eMode) __asm__("SetCameraMode__14TRenderContexti");
+    const TMatrix44 &GetViewWorldMatrix() __asm__("fn_7F17E064");
+    void SetViewportParameters(const VIEWPORTPARAMS &a_rParams) __asm__("fn_7F17E0B4");
+    const TPlane *GetUnkPlanes() __asm__("fn_7F17E254");
 
     TUINT8 m_aUnk00[0x14];
     VIEWPORTPARAMS m_oParams; // 0x14

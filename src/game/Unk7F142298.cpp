@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class AProp {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AProp.h"
 
 class APropHunting {
     TDECLARE_CLASS();

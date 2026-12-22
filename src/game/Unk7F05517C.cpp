@@ -3,16 +3,7 @@
 // insertion/removal handlers.
 #include <new>
 #include "toshi/TObject.h"
-
-class TUnk7F06B4D4 {
-public:
-    void Unk7F06BA6C(const TWCHAR *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
-    void Unk7F06B9DC(const TWCHAR *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
-    void Unk7F06C580(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-    void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
-
-    TUINT8 m_aUnk[0x1570];
-};
+#include "game/ABaseMenuState.h"
 
 struct TUnk7F05517CMenuData {
     TUINT8 m_aUnk00[0x34];
@@ -36,37 +27,6 @@ extern const TWCHAR lbl_8004D1F8[] __asm__("lbl_8004D1F8");
 extern const TWCHAR lbl_8004D204[] __asm__("lbl_8004D204");
 extern const TWCHAR lbl_8004D210[] __asm__("lbl_8004D210");
 extern const TWCHAR lbl_8004D220[] __asm__("lbl_8004D220");
-
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("fn_7F044A50");
-    virtual ~ABaseMenuState();
-
-    virtual void Unk7F045094() __asm__("fn_7F045094");
-    virtual TBOOL Unk7F04516C() __asm__("fn_7F04516C");
-    virtual void Unk7F044B78() __asm__("fn_7F044B78");
-    virtual void OnInsertion() __asm__("fn_7F044C28");
-    virtual void OnRemoval() __asm__("fn_7F044C90");
-    virtual void Unk7F045748() __asm__("fn_7F045748");
-    virtual void Unk7F04568C() __asm__("fn_7F04568C");
-    virtual void Unk7F044D04() __asm__("fn_7F044D04");
-    virtual void Unk7F044D98() __asm__("fn_7F044D98");
-    virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TBOOL Unk7F045064() __asm__("fn_7F045064");
-    virtual TBOOL Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT Unk7F045174() __asm__("fn_7F045174");
-
-    void Unk7F044DEC() __asm__("fn_7F044DEC");
-    void Unk7F050CE4(TINT a_iUnk) __asm__("Unk7F050CE4__14ABaseMenuStatei");
-
-    TUINT8 m_aUnk04[0x28];
-    TUnk7F06B4D4 m_oUnk2C;
-    TINT m_iUnk159C;
-    TUINT8 m_aUnk15A0[0x28];
-    TINT m_iUnk15C8;
-
-    static TClass ms_oClass;
-};
 
 class AArtistMenuState : public ABaseMenuState {
     TDECLARE_CLASS();

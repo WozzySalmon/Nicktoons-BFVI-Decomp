@@ -7,11 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class APropCatapult {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APropCatapult.h"
 
 class APropRipZipper {
     TDECLARE_CLASS();

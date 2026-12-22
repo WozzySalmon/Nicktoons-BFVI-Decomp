@@ -3,11 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AVisibleEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AVisibleEntity.h"
 
 class TUnk7F14AAB4 {
 public:

@@ -7,16 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class ABaseEntity {
-public:
-    static TClass ms_oClass;
-};
-
-class APickup {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x12c];
-};
+#include "game/ABaseEntity.h"
+#include "game/APickup.h"
 
 TDEFINE_CLASS_NORUNTIME(APickup, ABaseEntity, 0x10000, 1);

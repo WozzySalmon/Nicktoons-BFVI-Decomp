@@ -4,6 +4,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F13509CData.h"
+#include "game/TUnk7F0CB7D4.h"
 
 class TUnk7F069E78;
 class TUnk7F13509CData;
@@ -54,17 +56,6 @@ public:
     TUINT8 m_aUnk78[0xa8];
 };
 
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0;
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0CBAC4(void *a_pUnk);
-    virtual void Unk7F0CBC24();
-    virtual TBOOL Unk7F0CBD18();
-};
-
 class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
 public:
     static TClass ms_oClass;
@@ -92,12 +83,6 @@ public:
     TINT m_iUnk134;
     TUnk7F13509CData *m_pUnk138;
     TINT m_iUnk13c;
-};
-
-class TUnk7F13509CData {
-public:
-    TUINT8 m_aUnk[0x8c];
-    TINT m_iUnk8C;
 };
 
 class APropCoconuke : public AProp {

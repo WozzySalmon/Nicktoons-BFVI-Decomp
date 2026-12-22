@@ -4,6 +4,9 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnkObjBase.h"
+#include "game/TUnk158.h"
+#include "game/TUnk3F4.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern TUINT8 *lbl_80135258;
@@ -14,24 +17,6 @@ struct TUnk80135560 {
     TUINT32 m_uiUnk320;
 };
 extern TUnk80135560 *lbl_80135560;
-
-struct TUnk158 {
-    TUINT8 m_aUnk0[0x20];
-    TVector4 m_vUnk20;
-    TUINT8 m_aUnk30[0x8c - 0x30];
-    TINT m_iUnk8C;
-};
-
-struct TUnk3F4 {
-    TUINT8 m_aUnk0[0x3f4];
-    TUINT32 m_uiUnk3F4;
-};
-
-class TUnkObjBase {
-public:
-    TUINT32 m_uiUnk0;
-    TUINT32 m_uiUnk4;
-};
 
 class TUnkObj : public TUnkObjBase {
 public:

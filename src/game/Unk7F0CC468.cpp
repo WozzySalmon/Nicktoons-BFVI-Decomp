@@ -3,11 +3,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class ACharEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/TUnk80135560.h"
+#include "game/ACharEntity.h"
 
 struct TUnk80135560Inner {
     TUINT8 m_aUnk00[0x18];
@@ -15,11 +12,6 @@ struct TUnk80135560Inner {
     TFLOAT m_fUnk1C;
     TUINT8 m_aUnk20[0x34];
     TFLOAT m_fUnk54;
-};
-
-struct TUnk80135560 {
-    TUINT8 m_aUnk00[0x350];
-    TUnk80135560Inner *m_pUnk350;
 };
 
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");

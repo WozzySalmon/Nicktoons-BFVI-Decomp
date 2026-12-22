@@ -2,31 +2,15 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-
-class TUnk7F008A70 {
-public:
-    TUINT8 m_aUnk[0x20];
-
-    void fn_7F008E50(TFLOAT a_fDeltaTime) __asm__("fn_7F008E50");
-    TINT fn_7F0097D0(TINT a_iArg) __asm__("fn_7F0097D0");
-};
-
-class TUnk7F05CF2C {
-public:
-    void fn_7F05CF2C() __asm__("fn_7F05CF2C");
-
-    TUINT8 m_aUnk[0x5b8];
-};
+#include "game/TUnk7F008A70.h"
+#include "game/TUnkStateMgr.h"
+#include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F05CF2C.h"
 
 class TUnk7F05A1608 {
 public:
     TUINT8 m_aUnk180[0x180];
     TUnk7F05CF2C m_oUnk180;
-};
-
-class TUnk7F18BD34 {
-public:
-    TUINT8 m_aUnk[0x54];
 };
 
 class ABaseMenuState {
@@ -53,11 +37,6 @@ public:
     TUINT32 m_uiUnk15DC;
     TINT m_iUnk15E0;
     TINT m_iUnk15E4;
-};
-
-class TUnkStateMgr {
-public:
-    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
 };
 
 class TUnkResMgr {
@@ -95,9 +74,9 @@ TBOOL ABonusLevelResultsMenuState::Unk7F044B78(TFLOAT a_fDeltaTime)
     } else if (iState == 2) {
         fn_7F044C88(0);
     } else {
-        m_oDisplay.fn_7F008E50(a_fDeltaTime);
+        m_oDisplay.Unk7F008E50(a_fDeltaTime);
         if (m_iUnk288 == 3) {
-            if (m_oDisplay.fn_7F0097D0(1) == 1) {
+            if (m_oDisplay.Unk7F0097D0(1) == 1) {
                 AConfirmationState *pState =
                     new (lbl_801361A0) AConfirmationState(
                         lbl_80135774->fn_7F18ECE0(0x90),

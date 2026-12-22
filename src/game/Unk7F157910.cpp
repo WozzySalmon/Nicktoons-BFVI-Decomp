@@ -4,41 +4,13 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AGenericProjectile.h"
 
 class TUnk7F15C758 {
 public:
     TUnk7F15C758(void *a_pOwner, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk) __asm__("fn_7F15C758");
 
     TUINT8 m_aUnk[0x14];
-};
-
-class AGenericProjectile : public TObject {
-public:
-    AGenericProjectile(TINT a_iUnk, TUnk7F15C758 *a_pUnk) __asm__("fn_7F15CB5C");
-    virtual ~AGenericProjectile();
-
-    virtual void Unk03(void *a_pUnk) __asm__("fn_7F15CD84");
-    virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F15CF50");
-    virtual void Unk05(TINT a_iUnk) __asm__("fn_7F15D2D4");
-    virtual void Unk06() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk07() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk08() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk09() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual TINT Unk0A() __asm__("fn_7F15D5C0");
-
-    TUINT8 m_bUnk04;
-    TUINT8 m_aUnk05[3];
-    void *m_pUnk08;
-    TFLOAT m_fUnk0C;
-    TFLOAT m_fUnk10;
-    TUINT8 m_aUnk14[0xC];
-    TVector4 m_vUnk20;
-    TVector4 m_vUnk30;
-    TVector4 m_vUnk40;
-    TUnk7F15C758 *m_pUnk50;
-    TUINT8 m_aUnk54[0x2e0 - 0x54];
-
-    static TClass ms_oClass;
 };
 
 class AProjectileDebris : public AGenericProjectile {

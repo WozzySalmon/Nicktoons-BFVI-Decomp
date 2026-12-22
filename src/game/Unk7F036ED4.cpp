@@ -6,20 +6,12 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class TShader {
-public:
-    static TClass ms_oClass;
-};
+#include "toshi/TMesh.h"
+#include "toshi/TShader.h"
 
 class TMaterial : public TObject {
 public:
     virtual ~TMaterial();
-    static TClass ms_oClass;
-};
-
-class TMesh {
-public:
     static TClass ms_oClass;
 };
 

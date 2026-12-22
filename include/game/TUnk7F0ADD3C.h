@@ -1,0 +1,12 @@
+#ifndef GAME_TUNK7F0ADD3C_H
+#define GAME_TUNK7F0ADD3C_H
+
+#include "toshi/Defines.h"
+
+struct TUnk7F0ADD3C {
+    void Unk7F0ADFA8() __asm__("fn_7F0ADFA8");
+    TUINT8 m_aUnk[0x35c];
+    TINT m_iUnk35C;
+};
+
+#endif

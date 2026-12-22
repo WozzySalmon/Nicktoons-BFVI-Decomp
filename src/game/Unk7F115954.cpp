@@ -4,11 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
-
-class APlayerEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APlayerEntity.h"
 
 struct TUnk7F115D00;
 

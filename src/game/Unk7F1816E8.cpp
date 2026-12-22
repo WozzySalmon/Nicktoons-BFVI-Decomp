@@ -2,34 +2,8 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TResource.h"
-
-class TVertexFactoryResourceInterface : public TResource {
-public:
-    TUINT m_uiNumPools; // 0x2C
-    TUINT8 m_aUnk[0x4C];
-};
-
-class TVertexPoolResourceInterface : public TResource {
-    TDECLARE_CLASS();
-
-public:
-    struct LockBuffer;
-
-    TVertexPoolResourceInterface();
-    virtual ~TVertexPoolResourceInterface();
-
-    virtual void OnDestroy();
-    virtual TBOOL Lock(LockBuffer *a_pLockBuffer) = 0;
-    virtual void Unlock(TUINT16 a_uiNewNumVertices) = 0;
-    virtual TBOOL Create(TVertexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxVertices,
-                         TUINT16 a_uiFlags);
-
-    TVertexFactoryResourceInterface *m_pFactory; // 0x2C
-    TUINT16 m_uiFlags;                           // 0x30
-    TUINT16 m_uiMaxVertices;                     // 0x32
-    TUINT16 m_uiNumVertices;                     // 0x34
-    TUINT16 m_uiLockCount;                       // 0x36
-};
+#include "toshi/TVertexFactoryResourceInterface.h"
+#include "toshi/TVertexPoolResourceInterface.h"
 
 TDEFINE_CLASS_NORUNTIME(TVertexPoolResourceInterface, TResource, 0x10000, 1);
 

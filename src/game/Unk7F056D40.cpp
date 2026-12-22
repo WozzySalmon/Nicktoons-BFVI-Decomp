@@ -1,13 +1,9 @@
 // AFrontEndNewGameLoad and SaveLoadSKU.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/TUnk7F0ADD3C.h"
 
 class APreNewGameMenuState;
-
-struct TUnk7F0ADD3C {
-    TUINT8 m_aUnk[0x35c];
-    TINT m_iUnk35C;
-};
 
 extern TUnk7F0ADD3C *lbl_801354F0;
 

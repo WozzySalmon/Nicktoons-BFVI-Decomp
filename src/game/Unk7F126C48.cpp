@@ -7,11 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AProp {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AProp.h"
 
 class APropStamper {
     TDECLARE_CLASS();

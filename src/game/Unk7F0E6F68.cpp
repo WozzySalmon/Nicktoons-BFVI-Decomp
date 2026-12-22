@@ -2,12 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-
-class ABaseEntity : public TObject {
-public:
-    virtual ~ABaseEntity();
-    static TClass ms_oClass;
-};
+#include "game/ABaseEntity.h"
 
 class AEnemyWrapper : public ABaseEntity {
     TDECLARE_CLASS();
@@ -17,7 +12,7 @@ public:
 
     AEnemyWrapper() __asm__("fn_7F0E7900");
 
-    TUINT8 m_aUnk[0xac];
+    TUINT8 m_aUnk[0x20];
 };
 
 TClass *AEnemyWrapper::GetClass() const { return &ms_oClass; }

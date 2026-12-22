@@ -3,6 +3,9 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F0CFlags.h"
+#include "game/ASandMonster.h"
+#include "game/TUnk7F0CB7D4.h"
 
 struct TUnk7F1269CMsg {
     TINT m_iType;
@@ -15,18 +18,9 @@ struct TUnk7F1269CMsg {
     }
 };
 
-struct TUnk7F0CFlags {
-    TUINT32 m_uFlags;
-};
-
 class TUnk7F0CB7D4Base {
 public:
     void *m_pUnk0;
-};
-
-class TUnk7F0CB7D4 : public TUnk7F0CB7D4Base {
-public:
-    virtual ~TUnk7F0CB7D4();
 };
 
 class AInvisibleEntity : public TObject {
@@ -61,14 +55,6 @@ public:
     TFLOAT m_fUnk6C;
     TUnk7F0CFlags *m_pUnk70;
     TUINT8 m_aUnk74[0x2c];
-};
-
-class ASandMonster : public AInvisibleEntity {
-public:
-    static TClass ms_oClass;
-
-    TFLOAT Unk7F0D7D38() const;
-    void Unk7F0D8BD4();
 };
 
 class ARockMonster : public AInvisibleEntity {

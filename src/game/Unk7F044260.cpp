@@ -6,12 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class AGameState : public TObject {
-public:
-    virtual ~AGameState();
-    static TClass ms_oClass;
-};
+#include "game/AGameState.h"
 
 class ATestState : public AGameState {
     TDECLARE_CLASS();
@@ -21,7 +16,6 @@ public:
 
     ATestState() __asm__("fn_7F044728");
 
-    TUINT8 m_aUnk[0x28];
 };
 
 TClass *ATestState::GetClass() const { return &ms_oClass; }

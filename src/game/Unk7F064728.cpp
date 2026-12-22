@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F18EC00.h"
 
 class ABaseMenuState : public TObject {
 public:
@@ -121,11 +122,6 @@ public:
     TINT Unk7F021DA0(TINT a_iIndex) __asm__("fn_7F021DA0");
     TINT Unk7F021DB0(TINT a_iIndex) __asm__("fn_7F021DB0");
     void Unk7F021D1C(TINT a_iIndex, TINT a_iValue) __asm__("fn_7F021D1C");
-};
-
-class TUnk7F18EC00 {
-public:
-    void *Unk7F18ECE0(TINT a_iIndex) __asm__("fn_7F18ECE0");
 };
 
 class TUnk7F06Res {

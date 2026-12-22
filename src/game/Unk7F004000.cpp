@@ -6,6 +6,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TObject.h"
 #include "toshi/TClass.h"
+#include "game/TUnk801350BC.h"
+#include "game/SaveLoad.h"
 
 class TUnk7F004000;
 
@@ -13,11 +15,6 @@ class TUnk80135148 {
 public:
     TUINT8 m_aUnk00[0x14c];
     TINT m_iUnk14C;
-};
-
-class TUnk801350BC {
-public:
-    void Unk7F0121C8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3) __asm__("fn_7F0121C8");
 };
 
 class TUnk801350C0 {
@@ -45,11 +42,6 @@ public:
 class TUnk801350D0 {
 public:
     void Unk7F01B6A0() __asm__("fn_7F01B6A0");
-};
-
-class SaveLoad {
-public:
-    static TClass ms_oClass;
 };
 
 extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");

@@ -4,6 +4,8 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F15C758.h"
+#include "game/TUnk7F0C4B38.h"
 
 extern const TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
@@ -150,26 +152,10 @@ public:
     TFLOAT m_fUnk04;
 };
 
-class TUnk7F0C4B38 {
-public:
-    TUnk7F0C4B38Result *Unk7F0C6D70(const TVector4 *a_pPos, TUINT32 *a_pCount,
-                                   TFLOAT a_fRadius, void *a_pCallback,
-                                   TINT a_iUnk, TINT a_iMax, TINT a_iUnk2,
-                                   TINT a_iUnk3) __asm__("fn_7F0C6D70");
-};
-
 inline TUnk7F0C4B38Result &TUnk7F0C4B38ResultAt(TUnk7F0C4B38Result *a_pResults, TUINT32 a_uiIndex)
 {
     return *(TUnk7F0C4B38Result *)(a_uiIndex * sizeof(TUnk7F0C4B38Result) + (TUINT)a_pResults);
 }
-
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(void *a_pOwner, TFLOAT a_fValue, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F15C758");
-
-    TUINT8 m_aUnk00[0x10];
-    TFLOAT m_fUnk10;
-};
 
 class AGenericProjectile : public TObject {
 public:

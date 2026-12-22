@@ -2,6 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/ABaseMenuState.h"
 
 extern void *lbl_80135774 __asm__("lbl_80135774");
 extern void *lbl_801351C8 __asm__("lbl_801351C8");
@@ -66,36 +67,6 @@ public:
     TUINT8 m_aUnk[0x264];
 };
 
-class ABaseMenuState : public TObject {
-public:
-    static TClass ms_oClass;
-    ABaseMenuState() __asm__("fn_7F044A50");
-    virtual ~ABaseMenuState();
-
-    virtual void Unk3() __asm__("fn_7F045094");
-    virtual void Unk4() __asm__("fn_7F04516C");
-    virtual void Unk5() __asm__("fn_7F044B78");
-    virtual void Unk6() __asm__("fn_7F044C28");
-    virtual void Unk7() __asm__("fn_7F044C90");
-    virtual void Unk8() __asm__("fn_7F045748");
-    virtual void Unk9() __asm__("fn_7F04568C");
-    virtual void Unk10() __asm__("fn_7F044D04");
-    virtual void Unk11() __asm__("fn_7F044D98");
-    virtual void Unk12() __asm__("Unk7F045B04__10AGameState");
-    virtual void Unk13() __asm__("fn_7F045064");
-    virtual void Unk14() __asm__("Unk7F045B14__10AGameState");
-    virtual void Unk15() __asm__("fn_7F045174");
-
-    void Unk7F044DEC() __asm__("fn_7F044DEC");
-
-    TUINT8 m_aUnk04[0x28];
-    TUnk7F06UI m_oUnk2C;
-    TUINT8 m_aUnk290[0x130c];
-    TINT m_iUnk159C;
-    TUINT8 m_aUnk15A0[0x28];
-    TINT m_iUnk15C8;
-};
-
 class AInGameQuitState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -104,8 +75,8 @@ public:
 
     AInGameQuitState() __asm__("fn_7F04F9BC");
 
-    virtual void Unk6();
-    virtual void Unk7();
+    virtual void OnInsertion();
+    virtual void OnRemoval();
 };
 
 TClass *AInGameQuitState::GetClass() const { return &ms_oClass; }
@@ -121,7 +92,7 @@ AInGameQuitState::AInGameQuitState() {}
 
 AInGameQuitState::~AInGameQuitState() {}
 
-void AInGameQuitState::Unk6()
+void AInGameQuitState::OnInsertion()
 {
     void *p1 = fn_7F18ECE0(lbl_80135774, 0x2f);
     void *p2 = fn_7F18ECE0(lbl_80135774, 0x30);
@@ -134,10 +105,10 @@ void AInGameQuitState::Unk6()
     m_oUnk2C.Unk7F06B9DC(p4, lbl_80135224->m_pUnk58->m_oUnk374, lbl_80135224->m_pUnk58->m_oUnk10C);
     m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_oUnk374, lbl_80135224->m_pUnk58->m_oUnk3EC, lbl_80135224->m_pUnk58->m_oUnk580);
     m_oUnk2C.Unk7F06BD38(1);
-    ABaseMenuState::Unk6();
+    ABaseMenuState::OnInsertion();
 }
 
-void AInGameQuitState::Unk7()
+void AInGameQuitState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0: {
@@ -147,7 +118,7 @@ void AInGameQuitState::Unk7()
             fn_7F050D14(lbl_801351E8, 1, 0);
         fn_7F08A7E8(pUnk, 0);
         fn_7F08826C(pUnk);
-        ABaseMenuState::Unk7();
+        ABaseMenuState::OnRemoval();
         fn_7F046234(lbl_801351C8);
         lbl_801352C8->m_iUnk494 = 0;
         return;
@@ -159,5 +130,5 @@ void AInGameQuitState::Unk7()
         Unk7F044DEC();
         break;
     }
-    ABaseMenuState::Unk7();
+    ABaseMenuState::OnRemoval();
 }

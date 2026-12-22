@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class APropTrigger {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APropTrigger.h"
 
 class APropTriggerVO {
     TDECLARE_CLASS();

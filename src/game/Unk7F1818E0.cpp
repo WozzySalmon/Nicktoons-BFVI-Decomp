@@ -4,15 +4,13 @@
 #include "toshi/TObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TIndexPoolResourceInterface.h"
+#include "toshi/TIndexPoolResource.h"
+#include "toshi/TModel.h"
 
 class TIndexFactoryFormat;
 class TIndexFactoryResourceInterface;
 class TMatrix44;
 class TModel;
-class TIndexPoolResource {
-public:
-    static TClass ms_oClass;
-};
 
 class TRenderContext {
 public:
@@ -104,14 +102,6 @@ public:
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-};
-
-class TModel {
-public:
-    virtual void Unk0();
-    virtual void Unk1();
-    virtual void Delete();
-    virtual void Unk3();
 };
 
 class TUnk7F2B3F60 : public TRenderContext {

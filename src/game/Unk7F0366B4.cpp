@@ -8,6 +8,8 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVertexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResourceInterface.h"
+#include "toshi/TMesh.h"
+#include "toshi/TMaterial.h"
 
 class ASpriteMaterial;
 class ASpriteMesh;
@@ -37,52 +39,6 @@ public:
 
     TUINT32 m_State;        // 0x4
     TShader *m_pNextShader; // 0x8
-
-    static TClass ms_oClass;
-};
-
-class TMaterial : public TObject {
-public:
-    TMaterial() __asm__("__9TMaterial");
-    virtual ~TMaterial();
-    virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");
-    virtual TBOOL Create() __asm__("Create__9TMaterial");
-    virtual void PreRender() __asm__("PreRender__9TMaterial");
-    virtual void PostRender() __asm__("PostRender__9TMaterial");
-
-    void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable) __asm__("SetFlags__9TMaterialUli");
-
-    TUINT32 m_Flags;       // 0x04
-    TShader *m_pShader;    // 0x08
-    TUINT8 m_aUnk0C[0x40]; // 0x0C
-
-    static TClass ms_oClass;
-};
-
-class TMesh : public TObject {
-public:
-    enum {
-        State_Created = 1,
-        State_Validated = 2,
-    };
-
-    TMesh()
-    {
-        m_pMaterial = TNULL;
-        m_pOwnerShader = TNULL;
-        m_State = 0;
-    }
-    virtual ~TMesh() {}
-
-    virtual TBOOL Validate() __asm__("Validate__5TMesh");
-    virtual void Invalidate() __asm__("Invalidate__5TMesh");
-    virtual TBOOL Create() __asm__("Create__5TMesh");
-    virtual TBOOL Render() __asm__("Render__5TMesh");
-    virtual void OnDestroy() __asm__("OnDestroy__5TMesh");
-
-    TMaterial *m_pMaterial;  // 0x4
-    TShader *m_pOwnerShader; // 0x8
-    TUINT32 m_State;         // 0xC
 
     static TClass ms_oClass;
 };

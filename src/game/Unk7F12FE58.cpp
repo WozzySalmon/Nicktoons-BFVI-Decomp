@@ -6,12 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class AInvisibleEntity : public TObject {
-public:
-    virtual ~AInvisibleEntity();
-    static TClass ms_oClass;
-};
+#include "game/AInvisibleEntity.h"
 
 class APropSky : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -21,7 +16,6 @@ public:
 
     APropSky() __asm__("fn_7F12FEC8");
 
-    TUINT8 m_aUnk[0x9c];
 };
 
 TClass *APropSky::GetClass() const { return &ms_oClass; }

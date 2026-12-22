@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "toshi/TModelManager.h"
 
 class APlayerEntity : public TObject {
 public:
@@ -68,12 +69,6 @@ public:
 
 extern TFLOAT lbl_80136BB0;
 extern TFLOAT lbl_80136BA8;
-
-class TModelManager {
-public:
-    AModelInstance *CreateModelInstance(const TCHAR *a_szName, TINT a_iFlags) __asm__("fn_7F025B30");
-    void DestroyModelInstance(AModelInstance *a_pModel) __asm__("fn_7F025DB0");
-};
 
 extern TModelManager *lbl_80135124;
 

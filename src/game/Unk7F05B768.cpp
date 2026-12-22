@@ -3,11 +3,12 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/T2DynamicVector.h"
-
-class ABaseMenuState {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ABaseMenuState.h"
+#include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F0703CC.h"
+#include "game/TUnk7F05CF2C.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F18EC00.h"
 
 class ACheatsEntryMenuState {
     TDECLARE_CLASS();
@@ -19,47 +20,12 @@ TDEFINE_CLASS_EXTERN(ACheatsEntryMenuState, ABaseMenuState, 0x10000, 4);
 
 class TUnk7F05ECD4;
 
-class TUnk7F18BD34 {
-public:
-    TUnk7F18BD34() __asm__("fn_7F18BD34");
-    void Unk7F18BE50(TUnk7F18BD34 *a_pNode) __asm__("fn_7F18BE50");
-    void Unk7F18BD10() __asm__("fn_7F18BD10");
-    void ClearUnk0C() { Unk7F18BD10(); m_iUnk0C = 0; }
-    void Unk7F18BED0(TFLOAT a_fUnk) __asm__("fn_7F18BED0");
-
-    TINT m_iUnk00;
-    TUINT8 m_aUnk04[8];
-    TINT m_iUnk0C;
-    TUINT8 m_aUnk10[0x2c];
-    TFLOAT m_fUnk3C;
-    TUINT8 m_aUnk40[8];
-    TUINT32 m_uiUnk48;
-    TUINT8 m_aUnk4C[4];
-    TINT m_iUnk50;
-};
-
-class TUnk7F0703CC {
-public:
-    TUnk7F0703CC() __asm__("fn_7F0703CC");
-    void Unk7F0704A0(TINT a_iArg) __asm__("fn_7F0704A0");
-
-    TUINT8 m_aUnk[0x16c];
-};
-
 class TUnk7F05CBA8 : public TUnk7F0703CC {
 public:
     TUnk7F18BD34 m_oUnk16C;
     TFLOAT m_fUnk1C0;
     TFLOAT m_fUnk1C4;
     TINT m_iUnk1C8;
-};
-
-class TUnk7F05CF2C {
-public:
-    void fn_7F05CF2C() __asm__("fn_7F05CF2C");
-
-    TUINT8 m_aUnk00[0x54];
-    TUnk7F05CBA8 m_aUnk54[3];
 };
 
 class TUnk7F05CF7C {
@@ -201,11 +167,6 @@ public:
     TINT Unk7F021D90(TINT a_iIndex) __asm__("fn_7F021D90");
 };
 
-class TUnk7F18EC00 {
-public:
-    void *Unk7F18ECE0(TINT a_iIndex) __asm__("fn_7F18ECE0");
-};
-
 class TUnk7F06Res {
 public:
     TUINT8 m_aUnk00[0x720];
@@ -245,11 +206,6 @@ public:
 };
 
 extern void fn_7F015A34(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015A34");
-
-class TUnk7F086C1C {
-public:
-    TINT Unk7F08B6C0(TINT a_iValue) __asm__("Unk7F08B6C0__12TUnk7F086C1Ci");
-};
 
 extern TINT fn_7F08B5B0(TUnk7F086C1C *a_pThis, TINT a_iArg) __asm__("fn_7F08B5B0");
 

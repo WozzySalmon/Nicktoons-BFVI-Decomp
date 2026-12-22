@@ -3,13 +3,8 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnkObjBase.h"
 
-
-class TUnkObjBase {
-public:
-    TUINT32 m_uiUnk0;
-    TUINT32 m_uiUnk4;
-};
 
 class TUnkObj : public TUnkObjBase {
 public:

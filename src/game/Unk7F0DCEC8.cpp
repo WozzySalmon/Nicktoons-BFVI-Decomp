@@ -3,13 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TDList.h"
-
-class TUnk158 {
-public:
-    TUINT8 m_aUnk[0x8c]; // 0x0
-    TINT m_iUnk8C;       // 0x8c
-    TUINT8 m_aUnk90[4];  // 0x90
-};
+#include "game/TUnk158.h"
 
 // A list node with a polymorphic part at 0x8. Only slot 7 is called here.
 class TUnk160 : public TGenericDList::TNode {

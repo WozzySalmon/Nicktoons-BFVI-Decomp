@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TMesh.h"
+#include "toshi/TMaterial.h"
 
 class TVector3;
 class TRegMaterial;
@@ -22,36 +24,6 @@ public:
 
     TUINT32 m_State;
     TShader *m_pNextShader;
-};
-
-class TMaterial : public TObject {
-public:
-    virtual ~TMaterial();
-    virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");
-    virtual TBOOL Create() __asm__("Create__9TMaterial");
-    virtual void PreRender() __asm__("PreRender__9TMaterial");
-    virtual void PostRender() __asm__("PostRender__9TMaterial");
-
-    TUINT32 m_eFlags;
-    TShader *m_pShader;
-    TRegMaterial *m_pRegMaterial;
-    TUINT32 m_iNumTextures;
-    void *m_pTextures[6];
-    TCHAR m_szName[0x20];
-};
-
-class TMesh : public TObject {
-public:
-    virtual ~TMesh();
-    virtual TBOOL Validate() __asm__("Validate__5TMesh");
-    virtual void Invalidate() __asm__("Invalidate__5TMesh");
-    virtual TBOOL Create() __asm__("Create__5TMesh");
-    virtual TBOOL Render() __asm__("Render__5TMesh");
-    virtual void OnDestroy() __asm__("OnDestroy__5TMesh");
-
-    TMaterial *m_pMaterial;
-    TShader *m_pOwnerShader;
-    TUINT32 m_State;
 };
 
 class ALineShader : public TShader, public TSingleton<ALineShader> {

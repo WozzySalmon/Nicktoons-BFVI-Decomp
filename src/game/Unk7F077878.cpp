@@ -8,6 +8,7 @@
 #include "toshi/TStack.h"
 #include "toshi/TSingleton.h"
 #include "toshi/TMemory.h"
+#include "game/TUnk7F07A97C.h"
 
 TINT fn_7F00AA0C(void *a_pUnk) __asm__("fn_7F00AA0C");
 
@@ -74,18 +75,6 @@ void TUnk7F077878::Unk7F078E98()
 }
 void Unk7F07B40C() {}
 void Unk7F07B410() {}
-
-class TUnk7F07A97C {
-public:
-    virtual TINT Unk0();
-    virtual TINT Unk1();
-    virtual TINT Unk2();
-    virtual TINT Unk3();
-    virtual TINT Unk4() __asm__("fn_7F07A99C");
-    virtual void Unk5();
-    virtual TBOOL Unk6() = 0;
-    virtual void Unk7();
-};
 
 TINT TUnk7F07A97C::Unk0() { return 0; }
 TINT TUnk7F07A97C::Unk1() { return 0; }

@@ -7,57 +7,11 @@
 #include "toshi/TMemory.h"
 #include "toshi/TDebug.h"
 #include "toshi/TObject.h"
+#include "toshi/TMesh.h"
+#include "toshi/TMaterial.h"
+#include "toshi/TShader.h"
 
 class TTexture;
-
-class TShader : public TObject {
-public:
-    static TClass ms_oClass;
-    virtual ~TShader();
-    virtual void OnDestroy();
-    virtual void Flush();
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual const TCHAR *GetShaderPrefix() = 0;
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    TUINT32 m_State;
-    TShader *m_pNextShader;
-};
-
-class TMaterial : public TObject {
-public:
-    static TClass ms_oClass;
-    virtual ~TMaterial();
-    virtual void OnDestroy();
-    virtual TBOOL Create();
-    virtual void PreRender();
-    virtual void PostRender();
-
-    TUINT32 m_Flags;
-    TShader *m_pShader;
-    TRegMaterial *m_pRegMaterial;
-    TUINT32 m_iNumTex;
-    TTexture *m_pTextures[6];
-    TCHAR m_szName[0x20];
-};
-
-class TMesh : public TObject {
-public:
-    virtual ~TMesh();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual TBOOL Create();
-    virtual TBOOL Render();
-    virtual void OnDestroy();
-
-    TMaterial *m_pMaterial;
-    TShader *m_pOwnerShader;
-    TUINT32 m_State;
-};
 
 class TRenderGCInterface {
 public:

@@ -3,11 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class APlayerEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APlayerEntity.h"
 
 struct TUnk7F114A70Data {
     TUINT8 m_aUnk00[4];

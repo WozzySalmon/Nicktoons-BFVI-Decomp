@@ -7,11 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class ABaseMenuState {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ABaseMenuState.h"
 
 class AInGamePopUpState {
     TDECLARE_CLASS();

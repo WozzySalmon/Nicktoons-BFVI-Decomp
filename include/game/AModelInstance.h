@@ -1,0 +1,37 @@
+#ifndef GAME_AMODELINSTANCE_H
+#define GAME_AMODELINSTANCE_H
+
+#include "toshi/Defines.h"
+
+class TMatrix44;
+class TModelAnimInterface;
+class TModelSub44;
+class TUnk7F027CFC;
+class TUnk7F081F48;
+class TUnk7F17BC10;
+
+class AModelInstance {
+public:
+    virtual ~AModelInstance();
+
+    void Unk7F026FA8(TBOOL a_bFlag);
+    void Unk7F027010(TBOOL a_bFlag);
+    void Unk7F02688C(TMatrix44 &a_rOut) __asm__("fn_7F02688C");
+    void Unk7F026F7C() __asm__("fn_7F026F7C");
+    void Unk7F027668(TUnk7F17BC10 *a_pUnk) __asm__("fn_7F027668");
+    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
+    TINT GetNode(const TCHAR *a_szBone) __asm__("fn_7F0269B4");
+    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
+    void Unk7F026618(TUnk7F17BC10 *a_pUnk);
+
+    TUINT8 m_aUnk00[0x44];
+    TModelSub44 *m_pUnk44;          // 0x44
+    TModelAnimInterface *m_pUnk48;  // 0x48
+    TUnk7F17BC10 *m_pUnk4C;         // 0x4C
+    TUnk7F081F48 *m_pUnk50;         // 0x50
+    TUnk7F027CFC *m_pUnk54;         // 0x54
+    TUINT8 m_aUnk58[4];             // 0x58
+    TUINT16 m_uiUnk5C;              // 0x5C
+};
+
+#endif

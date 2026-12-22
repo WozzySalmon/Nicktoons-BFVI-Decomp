@@ -1,5 +1,6 @@
 #include <new>
 #include "toshi/TObject.h"
+#include "game/TUnk7F0CB7D4.h"
 
 class TUnk7F069E78;
 
@@ -51,17 +52,6 @@ private:
 };
 
 class APropSwitch;
-
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0; // 0x00
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CB868");
-    virtual void Unk7F0C27F4() __asm__("fn_7F0CB8DC");
-    virtual void Unk7F0CBAC4(APropSwitch *a_pUnk) __asm__("fn_7F0CBAC4");
-    virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
-    virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");
-};
 
 class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
 public:

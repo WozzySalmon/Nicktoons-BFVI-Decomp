@@ -6,16 +6,8 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 #include "toshi/TStringManager.h"
-
-class APickupSolid {
-public:
-    static TClass ms_oClass;
-};
-
-class ARandom : public TObject, public TSingleton<ARandom> {
-public:
-    TRandom m_oRandom;
-};
+#include "game/APickupSolid.h"
+#include "game/ARandom.h"
 
 extern ARandom *lbl_801350B8;
 

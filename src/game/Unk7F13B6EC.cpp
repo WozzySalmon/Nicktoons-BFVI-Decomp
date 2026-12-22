@@ -3,11 +3,9 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TUtil.h"
-
-class APickup {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APickupSolid.h"
+#include "game/TUnk7F13B6EC.h"
+#include "game/APickup.h"
 
 class TUnk800AD588 {
 public:
@@ -18,50 +16,9 @@ public:
 extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 extern TINT lbl_8006C400[23][22] __asm__("lbl_8006C400");
 
-class TUnk7F13B6EC {
-public:
-    void Unk7F13BA4C(TINT a_iIndex);
-    TUINT16 Unk7F13BA64(TINT a_iIndex);
-    void Unk7F13BC4C(TFLOAT a_fDelta);
-    void Unk7F13BC6C(TFLOAT a_fDelta) __asm__("fn_7F13BC6C");
-    void Unk7F13B96C() __asm__("fn_7F13B96C");
-    void Unk7F13B994() __asm__("fn_7F13B994");
-    void Unk7F13B9BC() __asm__("fn_7F13B9BC");
-    void Unk7F13B9EC(TUnk800AD588 *a_pOther) __asm__("fn_7F13B9EC");
-    void Unk7F13BA24() __asm__("fn_7F13BA24");
-
-    TUINT8 m_aUnk[4];
-    TUINT8 m_aUnk4[0xb0];
-    TUINT8 m_aUnkB4[0xb0];
-    TUINT8 m_aUnk164[0x20c];
-    TUINT16 m_au16Unk370[4];
-    TUINT8 m_aUnk378[0xc];
-};
-
 class TUnk7F13BCD0 {
 public:
     void Unk7F13BD6C();
-};
-
-class APickupSolid {
-    TDECLARE_CLASS();
-
-public:
-    void Unk7F13AD08() __asm__("fn_7F13AD08");
-    void Unk7F13AA98() __asm__("fn_7F13AA98");
-    void Unk7F13C7E8() __asm__("fn_7F13C7E8");
-    void Unk7F13C81C() __asm__("fn_7F13C81C");
-    void Unk7F13C850() __asm__("fn_7F13C850");
-    void Unk7F13CA20();
-    void Unk7F13CA24();
-    TINT Unk7F13CAF8();
-    TFLOAT Unk7F13CB00();
-    TINT Unk7F13CB0C();
-    void Unk7F13CB14(TFLOAT a_fValue);
-
-    TUINT8 m_aUnk[0xc8];
-    TFLOAT m_fUnkC8;
-    TUINT8 m_aUnkCC[0x70];
 };
 
 TDEFINE_CLASS_NORUNTIME(APickupSolid, APickup, 0x10000, 1);

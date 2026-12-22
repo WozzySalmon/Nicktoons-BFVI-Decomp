@@ -3,28 +3,16 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/AGenericProjectile.h"
+#include "game/AModelInstance.h"
 
 extern const TCHAR lbl_8005D070[] __asm__("lbl_8005D070");
 extern TFLOAT lbl_8005D084[] __asm__("lbl_8005D084");
-
-class AModelInstance {
-public:
-    TINT GetNode(const TCHAR *a_szBone) __asm__("fn_7F0269B4");
-};
 
 class TUnkModelRef {
 public:
     TUINT8 m_aUnk00[0xc];
     AModelInstance *m_pModel;
-};
-
-class AGenericProjectile : public TObject {
-public:
-    virtual ~AGenericProjectile();
-    virtual void Unk03(TFLOAT a_fDeltaTime) __asm__("fn_7F15CD84");
-    virtual void Unk04() __asm__("fn_7F15CF50");
-    virtual void Unk05(TINT a_iUnk) __asm__("fn_7F15D2D4");
-    TUINT8 m_aUnk04[0x2dc];
 };
 
 class AFuriousFlora;

@@ -1,10 +1,7 @@
 #include <new>
 #include "toshi/TObject.h"
-
-class TUnk7F0CFlags {
-public:
-    TUINT32 m_uFlags;
-};
+#include "game/TUnk7F0CFlags.h"
+#include "game/TUnk7F0CB7D4.h"
 
 class AInvisibleEntity : public TObject {
 public:
@@ -50,18 +47,6 @@ public:
     TUINT8 m_aUnk04[0x6c];
     TUnk7F0CFlags *m_pUnk70;
     TUINT8 m_aUnk74[0x2c];
-};
-
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0;
-
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(void *a_pProps) __asm__("fn_7F0CB868");
-    virtual void Unk7F0C27F4() __asm__("fn_7F0CB8DC");
-    virtual void Unk7F0CBAC4(void *a_pTrigger) __asm__("fn_7F0CBAC4");
-    virtual void Unk7F0CBC24(void *a_pTrigger) __asm__("fn_7F0CBC24");
-    virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");
 };
 
 class APropTrigger : public AInvisibleEntity, public TUnk7F0CB7D4 {

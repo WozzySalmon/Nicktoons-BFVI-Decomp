@@ -7,11 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AGenericProjectile {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AGenericProjectile.h"
 
 class AProjectileCoconutNuke {
     TDECLARE_CLASS();

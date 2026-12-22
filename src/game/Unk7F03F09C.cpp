@@ -7,11 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-
-class AGameState {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AGameState.h"
 
 class AInGameState {
     TDECLARE_CLASS();

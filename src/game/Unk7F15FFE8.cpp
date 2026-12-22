@@ -2,6 +2,9 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TScheduleTask.h"
+#include "toshi/TScheduleEntry.h"
+#include "toshi/TScheduleTable.h"
 
 class AAIBaseSchedules : public TObject {
     TDECLARE_CLASS();
@@ -14,30 +17,6 @@ void AAIBaseSchedules::DeinitialiseClass() {}
 TClass AAIBaseSchedules::ms_oClass("AAIBaseSchedules", &TObject::ms_oClass, AAIBaseSchedules::CreateTObject, AAIBaseSchedules::CreateTObjectInPlace,
                        AAIBaseSchedules::InitialiseClass, AAIBaseSchedules::DeinitialiseClass, 0x10000,
                        sizeof(AAIBaseSchedules), 4);
-
-struct TScheduleTask {
-    TINT m_iTask;
-    TFLOAT m_fTime;
-};
-
-struct TScheduleEntry {
-    const TScheduleTask *m_pTasks;
-    TINT m_iNumTasks;
-    TINT m_iUnk8;
-    const TCHAR *m_pName;
-
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
-};
-
-class TScheduleTable {
-public:
-    TINT m_iBase;
-    TScheduleEntry m_aEntries[10];
-
-    TScheduleTable() : m_iBase(-1) {}
-
-    TScheduleEntry *Get(TINT a_iId) { return &m_aEntries[a_iId - m_iBase]; }
-};
 
 TScheduleTable s_aSchedules __asm__("lbl_800CF9EC");
 

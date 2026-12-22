@@ -3,17 +3,8 @@
 
 #include <new>
 #include "toshi/TScene.h"
-
-class TNullSceneResource {
-public:
-    static TClass ms_oClass;
-};
-
-class TRenderInterface {
-public:
-    TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent)
-        __asm__("fn_7F17EC9C");
-};
+#include "toshi/TRenderInterface.h"
+#include "toshi/TNullSceneResource.h"
 
 TClass *TScene::GetClass() const { return &ms_oClass; }
 TObject *TScene::CreateTObject() { return (TObject *)new TScene(); }

@@ -4,36 +4,13 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TShader.h"
+#include "game/AModelLoader.h"
 
 class TVector3;
 class TTexture;
 class TRegMaterial;
 class TMaterial;
-
-class AModelLoader {
-public:
-    static void DestroyMaterial(TMaterial *a_pMaterial);
-};
-
-class TShader : public TObject {
-public:
-    static TClass ms_oClass;
-
-    TShader() __asm__("__7TShader");
-    virtual ~TShader();
-    virtual void OnDestroy();
-    virtual void Flush();
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual const TCHAR *GetShaderPrefix() = 0;
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    TUINT32 m_State;
-    TShader *m_pNextShader;
-};
 
 class TMaterial : public TObject {
 public:

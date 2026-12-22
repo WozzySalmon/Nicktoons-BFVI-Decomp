@@ -7,6 +7,11 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "toshi/TVertexPoolResource.h"
+#include "toshi/TMesh.h"
+#include "game/GXColor.h"
+#include "game/TUnk7F18585C.h"
+#include "toshi/TIndexPoolResource.h"
+#include "toshi/TRenderPacket.h"
 
 class TRegMaterial;
 class TRenderContext;
@@ -15,20 +20,6 @@ class TShader;
 class TMaterial;
 class ASysMaterial;
 class ASysMesh;
-
-class TUnk7F18585C {
-public:
-    TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
-
-    TUINT8 m_aUnk00[0x70]; // 0x00
-    TINT m_iUnk70;         // 0x70
-    TINT m_iUnk74;         // 0x74
-};
-
-class TIndexPoolResource : public TIndexPoolResourceInterface {
-public:
-    void *Unk7F1836F4();
-};
 
 class TOrderTable {
 public:
@@ -105,20 +96,6 @@ public:
     TUINT8 m_aUnk4C[0x10]; // 0x4c
     TINT m_eBlendMode;     // 0x5c
     TUINT8 m_aUnk60[0x10]; // 0x60
-};
-
-class TMesh : public TObject {
-public:
-    virtual ~TMesh();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual TBOOL Create();
-    virtual TBOOL Render();
-    virtual void OnDestroy();
-
-    TMaterial *m_pMaterial;  // 0x4
-    TShader *m_pOwnerShader; // 0x8
-    TUINT32 m_State;         // 0xc
 };
 
 class ASysMesh : public TMesh {
@@ -201,21 +178,6 @@ class TRenderContext {
 public:
     TUINT8 m_aUnk00[0x50];     // 0x00
     TMatrix44 m_oModelViewMatrix; // 0x50
-};
-
-class TRenderPacket {
-public:
-    void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("SetModelViewMatrix__13TRenderPacketRC9TMatrix44");
-
-    TRenderPacket *m_pNextPacket; // 0x00
-    TUINT8 m_aUnk04[4];           // 0x04
-    TMesh *m_pMesh;               // 0x08
-    TUINT8 m_aUnk0C[4];           // 0x0c
-    TMatrix44 m_oModelViewMatrix; // 0x10
-};
-
-struct GXColor {
-    TUINT8 r, g, b, a;
 };
 
 struct TUnk30 {

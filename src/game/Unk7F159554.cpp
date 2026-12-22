@@ -3,16 +3,9 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F15C758.h"
 
 class AProjectileRipZipper;
-
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(AProjectileRipZipper *a_pOwner, TFLOAT a_fUnk, TINT a_iUnk, TINT a_iUnk2) __asm__("fn_7F15C758");
-
-    TUINT8 m_aUnk0[0x10];
-    TFLOAT m_fUnk10;
-};
 
 class TUnk7F159554Arg {
 public:

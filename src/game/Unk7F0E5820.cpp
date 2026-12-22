@@ -3,6 +3,9 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
+#include "toshi/TScheduleTask.h"
+#include "toshi/TScheduleEntry.h"
+#include "game/TUnk7F0DDC88Base.h"
 
 struct TUnk7F0E5820L3 {
     TUINT8 m_aPad00[0x28];
@@ -125,20 +128,6 @@ void TUnk7F0E5820::Unk7F0E5CC4()
     fn_7F0D06F8();
 }
 
-struct TScheduleTask {
-    TINT m_iTask;
-    TFLOAT m_fTime;
-};
-
-struct TScheduleEntry {
-    const TScheduleTask *m_pTasks;
-    TINT m_iNumTasks;
-    TINT m_iUnk8;
-    const TCHAR *m_pName;
-
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
-};
-
 struct TScheduleTable1 {
     TINT m_iBase;
     TScheduleEntry m_aEntries[1];
@@ -150,12 +139,6 @@ extern const TScheduleTask lbl_80136BA0[] __asm__("lbl_80136BA0");
 extern const TCHAR lbl_8005DD60[] __asm__("lbl_8005DD60");
 
 TScheduleTable1 lbl_800CD8D8;
-
-class TUnk7F0DDC88Base {
-public:
-    TUnk7F0DDC88Base();
-    virtual ~TUnk7F0DDC88Base();
-};
 
 class TUnk7F0E5E88 : public TUnk7F0DDC88Base {
 public:

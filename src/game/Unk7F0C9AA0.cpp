@@ -5,6 +5,9 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
+#include "toshi/TModelAnimInterface.h"
+#include "toshi/TPropFlags.h"
+#include "toshi/TSkeleton.h"
 
 class TAnimation;
 class TModelAnimInterface;
@@ -28,27 +31,6 @@ struct TAnimData {
     TAnimData2 *m_pUnk08;
 };
 
-class TAnimation {
-public:
-    void Unk7F17B4FC(TFLOAT a_fTime) __asm__("fn_7F17B4FC");
-
-    TUINT8 m_aUnk0[8];
-    TAnimData *m_pUnk08;
-    TINT16 m_iUnk0C;
-    TUINT8 m_aUnk0E[6];
-    TINT m_iUnk14;
-    TUINT8 m_aUnk18[0xc];
-    TFLOAT m_fUnk24;
-};
-
-class TModelAnimInterface {
-public:
-    TAnimation *Unk7F0286CC(TINT16 a_iAnim) __asm__("fn_7F0286CC");
-    TAnimation *Unk7F028614(TINT16 a_iAnim, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("fn_7F028614");
-    void Unk7F028674(TINT16 a_iAnim, TFLOAT a_fTime) __asm__("fn_7F028674");
-    void Unk7F02885C(TFLOAT a_fTime) __asm__("fn_7F02885C");
-};
-
 class TUnk7F12165CInner {
 public:
     TUINT8 m_aUnk[0x48];
@@ -59,10 +41,6 @@ class TUnk7F12165CObj {
 public:
     TUINT8 m_aUnk[0xc];
     TUnk7F12165CInner *m_pUnk0C;
-};
-
-struct TPropFlags {
-    TUINT32 m_uiFlags;
 };
 
 class AVisibleEntity : public TObject {

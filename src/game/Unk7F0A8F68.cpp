@@ -2,11 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-
-class AGameState {
-public:
-    static TClass ms_oClass;
-};
+#include "game/AGameState.h"
 
 class GCSaveLoadState {
     TDECLARE_CLASS();

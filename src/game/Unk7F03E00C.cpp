@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "game/TUnk80135098.h"
+#include "game/TUnk7F13B6EC.h"
+#include "game/TUnkStateMgr.h"
 
 extern const TFLOAT lbl_80049438[] __asm__("lbl_80049438");
 
@@ -16,12 +18,6 @@ class TUnkCameraManager {
 public:
     TUINT8 m_aUnk[0xC];
     AScriptedCamera *m_pCamera;
-};
-
-class TUnkStateMgr {
-public:
-    TBOOL Unk7F046690() __asm__("fn_7F046690");
-    void Unk7F0465E4(TFLOAT a_fValue) __asm__("fn_7F0465E4");
 };
 
 class TUnk7F0C54F4 {
@@ -54,11 +50,6 @@ public:
 class TUnk7F090230 {
 public:
     void Unk7F090230(TFLOAT a_fDelta) __asm__("fn_7F090230");
-};
-
-class TUnk7F13B6EC {
-public:
-    void Unk7F13BC4C(TFLOAT a_fDelta);
 };
 
 class TUnk7F14500C {

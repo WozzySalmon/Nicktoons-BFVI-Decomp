@@ -130,6 +130,7 @@ public:
 
 class TSkeleton {
 public:
+    void *CreateInstance(TBOOL a_bFlag) __asm__("fn_7F179CB4");
     TINT GetAutoBoneCount() const { return (TINT16)(m_iBoneCount - m_iManualBoneCount); }
     TSkeletonBone *GetBone(TINT a_iBone) { return &m_pBones[a_iBone]; }
 
@@ -156,8 +157,14 @@ struct TSkeletonInstanceBone {
     TMatrix44 m_Transform;  // 0x20
 };
 
+class TMatrix44;
+
 class TAnimation : public TQList<TAnimation>::TNode {
 public:
+    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
+    TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
+    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
+    void Unk7F17B4FC(TFLOAT a_fTime) __asm__("fn_7F17B4FC");
     enum {
         Flags_Active = 1,
         Flags_Managed = 2,

@@ -1,11 +1,6 @@
 #include <new>
 #include "toshi/TObject.h"
-
-class TUnk7F082750 {
-public:
-    TUINT8 m_aUnk[0x8c];
-    TINT m_iUnk8C;
-};
+#include "game/TUnk7F082750.h"
 
 class TUnk7F0C23A4;
 

@@ -3,6 +3,9 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
+#include "game/TUnk7F008A70.h"
+#include "game/TUnk7F18BD34Node.h"
+#include "game/TUnk801350BC.h"
 
 class AGameState {
 public:
@@ -10,11 +13,6 @@ public:
     virtual void OnRemoval() __asm__("fn_7F0455CC");
 
     TUINT8 m_aUnk[0x28];
-};
-
-class TUnk7F18BD34Node : public T2GenericDList::Node {
-public:
-    virtual ~TUnk7F18BD34Node();
 };
 
 class TUnk7F18BD34 : public TUnk7F18BD34Node {
@@ -25,21 +23,10 @@ public:
     TUINT8 m_aUnk10[0x44];
 };
 
-class TUnk7F008A70 {
-public:
-    TUINT8 m_aUnk[0x20];
-};
-
 struct TUnk7F0526ECEntry {
     TINT m_iUnk0;
     TINT m_iUnk4;
     TUnk7F18BD34 *m_pUnk8;
-};
-
-class TUnk801350BC {
-public:
-    void Unk7F0128C0() __asm__("fn_7F0128C0");
-    void Unk7F01276C(TFLOAT a_fValue) __asm__("fn_7F01276C");
 };
 
 class TUnk800AD55C {

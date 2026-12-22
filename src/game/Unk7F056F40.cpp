@@ -2,14 +2,9 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F02EB14.h"
 
 class TUnk7F240314;
-
-class TUnk7F02EB14 {
-public:
-    TUINT8 m_aUnk[0x74];
-    TINT m_iUnk74;
-};
 
 class AAutosaveState {
 public:

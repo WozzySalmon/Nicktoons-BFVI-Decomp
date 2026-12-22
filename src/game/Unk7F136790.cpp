@@ -4,13 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
-
-class TUnk7F069E78 {
-public:
-    TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
-    TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8E44__12TUnk7F069E78PfPCc");
-    TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("Unk7F0C910C__12TUnk7F069E78PPCcPCc");
-};
+#include "game/TUnk7F069E78.h"
 
 class TUnk7F0933C8 {
 public:

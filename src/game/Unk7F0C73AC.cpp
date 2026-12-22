@@ -6,11 +6,11 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TVector4.h"
-
-class ABaseEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ABaseEntity.h"
+#include "game/TUnk7F005200.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk80135080.h"
+#include "toshi/TTRB.h"
 
 class AInvisibleEntity {
     TDECLARE_CLASS();
@@ -25,24 +25,6 @@ private:
 };
 
 TDEFINE_CLASS_NORUNTIME(AInvisibleEntity, ABaseEntity, 0x0, 1);
-
-class TTRB {
-public:
-    TTRB() __asm__("__4TTRB");
-
-    TUINT32 m_aUnk[0x50];
-};
-
-class TUnk7F005200 {
-public:
-    void Unk7F0063A0(TTRB *a_pTRB, const TCHAR *a_szName) __asm__("fn_7F0063A0");
-};
-
-class TUnk80135080 {
-public:
-    TUnk7F005200 *Unk7F005464(TINT a_iType) __asm__("fn_7F005464");
-    void Unk7F005838(TUnk7F005200 *a_pResource) __asm__("fn_7F005838");
-};
 
 extern TUnk80135080 *lbl_80135080;
 
@@ -115,34 +97,6 @@ void *AInvisibleEntity::Unk7F0C9A40()
 {
     return m_pUnk90;
 }
-
-class TUnk7F069E78 {
-public:
-    struct TEntry {
-        const TCHAR *m_szName; // 0x0
-        TINT m_iNameLength;    // 0x4
-        TINT m_iType;          // 0x8
-        union {
-            TINT m_iValue;
-            TFLOAT m_fValue;
-            TBOOL m_bValue;
-            const TCHAR *m_szValue;
-            void *m_pValue;
-        } m_uValue; // 0xc
-    };
-
-    TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName);
-    TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName);
-    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);
-    TBOOL Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName);
-    TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName);
-
-private:
-    TUINT8 m_aUnk00[4]; // 0x0
-    TINT m_iCount;      // 0x4
-    TEntry *m_pEntries; // 0x8
-    TUINT8 m_aUnk0C[4]; // 0xc
-};
 
 TBOOL TUnk7F069E78::Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName)
 {

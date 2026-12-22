@@ -3,41 +3,12 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TMemory.h"
-
-class ABaseMenuState : public TObject {
-public:
-    static TClass ms_oClass;
-
-    ABaseMenuState() __asm__("fn_7F044A50");
-    virtual ~ABaseMenuState();
-    virtual void v4() __asm__("fn_7F045094");
-    virtual void v5() __asm__("fn_7F04516C");
-    virtual int v6(float);
-    virtual void v7();
-    virtual void v8();
-    virtual void v9() __asm__("fn_7F045748");
-    virtual void v10() __asm__("fn_7F04568C");
-    virtual void v11();
-    virtual void v12() __asm__("fn_7F044D98");
-    virtual void v13() __asm__("Unk7F045B04__10AGameState");
-    virtual void v14() __asm__("fn_7F045064");
-    virtual void v15() __asm__("Unk7F045B14__10AGameState");
-    virtual void v16() __asm__("fn_7F045174");
-
-    TUINT8 m_aUnk00[0x2c];
-    TUINT8 m_aUnk2C[0xc];
-    int m_iField38;
-    TUINT8 m_aUnk3C[0x254];
-    TUINT8 m_aUnk290[0x1338];
-};
+#include "game/ABaseMenuState.h"
+#include "game/TUnk7F008A70.h"
+#include "game/TUnkObjBase.h"
 
 void fn_7F008A70(void *) __asm__("fn_7F008A70");
 void fn_7F008AC0(void *, int) __asm__("fn_7F008AC0");
-
-class TUnk7F008A70 {
-public:
-    TUINT8 m_aUnk[0x20];
-};
 
 class TUnkItemBase {
 public:
@@ -87,17 +58,6 @@ struct SCreditsStyle {
     float m_fUnk4;
     TUINT32 m_uColor;
     float m_fUnkC;
-};
-
-class TUnkObjBase {
-public:
-    TUINT8 m_aUnk[8];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void GetSize(float *, float *);
 };
 
 class TUnkObjHolder {

@@ -2,11 +2,8 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-
-class TPropFlags {
-public:
-    TUINT32 m_uiFlags; // 0x0
-};
+#include "game/TUnk7F069E78.h"
+#include "toshi/TPropFlags.h"
 
 class APropPrimary : public TObject {
 public:
@@ -77,11 +74,6 @@ public:
     TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
 
     TUINT8 m_aUnk[0x18]; // 0x128..0x13f
-};
-
-class TUnk7F069E78 {
-public:
-    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
 };
 
 class TWatcherBaseData {

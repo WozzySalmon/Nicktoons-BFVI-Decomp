@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class APickupSolid {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APickupSolid.h"
 
 class APickupAmmo {
     TDECLARE_CLASS();

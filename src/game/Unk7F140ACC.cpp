@@ -2,6 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/APickupSolid.h"
 
 class TUnk7F140D58Inner {
 public:
@@ -31,11 +32,6 @@ public:
 };
 
 extern TUnk7F140D58Global *lbl_801355B4;
-
-class APickupSolid {
-public:
-    static TClass ms_oClass;
-};
 
 class APickupSamPowerSuit {
     TDECLARE_CLASS();

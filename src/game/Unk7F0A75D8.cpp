@@ -6,18 +6,13 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F00A754.h"
+#include "game/AGameState.h"
+#include "game/TUnk7F005200.h"
 
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
-
-class AGameState : public TObject {
-public:
-    virtual ~AGameState();
-    virtual void OnActivate() __asm__("fn_7F045820");
-    virtual void OnDeactivate() __asm__("fn_7F0458D4");
-    static TClass ms_oClass;
-};
 
 class SaveLoad : public AGameState {
     TDECLARE_CLASS();
@@ -27,7 +22,6 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TUINT8 m_aUnk[0x28];
     TINT m_iUnk2C;
 };
 
@@ -163,16 +157,6 @@ public:
     TVector3 *m_pUnk3C;
 
     void Unk7F0A75D8(TINT a_iOffset, TINT a_iUnk, const TVector3 &a_rPos) __asm__("fn_7F0A75D8");
-};
-
-class TUnk7F005200 {
-public:
-    void Unk7F00A3B4(TINT a_iValue) __asm__("fn_7F00A3B4");
-};
-
-class TUnk7F00A754 {
-public:
-    void Unk7F00D180(TINT a_iValue) __asm__("fn_7F00D180");
 };
 
 class TUnk7F021D00 {

@@ -5,11 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
-
-class ABaseEntity {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ABaseEntity.h"
 
 class TUnk7F0F0AC {
 public:

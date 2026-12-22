@@ -2,6 +2,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TModelInstance.h"
 
 struct TUnk158;
 class TUnkObj;
@@ -10,12 +11,6 @@ class AOozeSandGrunt;
 class TAnimation {
 public:
     TINT GetNode(const TCHAR *a_pName) __asm__("fn_7F0269B4");
-};
-
-class TModelInstance {
-public:
-    TUINT8 m_aUnk00[0xC];
-    TAnimation *m_pAnimation;
 };
 
 class TUnk7F0E7CCCInner {

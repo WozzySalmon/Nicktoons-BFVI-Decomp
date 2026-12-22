@@ -4,32 +4,15 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TMesh.h"
+#include "toshi/TShader.h"
+#include "game/AModelLoader.h"
 
 class AWorldShader;
 class AWorldMaterial;
 class AWorldMesh;
 class TTexture;
 class TRegMaterial;
-
-class TShader : public TObject {
-public:
-    static TClass ms_oClass;
-
-    TShader() __asm__("__7TShader");
-    virtual ~TShader();
-    virtual void OnDestroy() __asm__("OnDestroy__7TShader");
-    virtual void Flush() __asm__("Flush__7TShader");
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create() __asm__("Create__7TShader");
-    virtual TBOOL Validate() __asm__("Validate__7TShader");
-    virtual void Invalidate() __asm__("Invalidate__7TShader");
-    virtual const TCHAR *GetShaderPrefix() = 0;
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    TUINT32 m_State;
-    TShader *m_pNextShader;
-};
 
 class TMaterial : public TObject {
 public:
@@ -55,25 +38,6 @@ public:
     TCHAR m_szName[0x20];
 };
 
-class TMesh : public TObject {
-public:
-    enum {
-        State_Created = 1,
-        State_Validated = 2,
-    };
-
-    virtual ~TMesh();
-    virtual TBOOL Validate() __asm__("Validate__5TMesh");
-    virtual void Invalidate() __asm__("Invalidate__5TMesh");
-    virtual TBOOL Create() __asm__("Create__5TMesh");
-    virtual TBOOL Render() __asm__("Render__5TMesh");
-    virtual void OnDestroy() __asm__("OnDestroy__5TMesh");
-
-    TMaterial *m_pMaterial;
-    TShader *m_pOwnerShader;
-    TUINT32 m_State;
-};
-
 class AMesh : public TMesh {
 public:
     static TClass ms_oClass;
@@ -83,11 +47,6 @@ public:
 
     TUINT32 m_uiUnk10;
     TUINT32 m_uiUnk14;
-};
-
-class AModelLoader {
-public:
-    static void DestroyMaterial(TMaterial *a_pMaterial);
 };
 
 class AWorldShader : public TShader, public TSingleton<AWorldShader> {
