@@ -506,6 +506,10 @@ float literals unless the original's `.rodata` ends with them
 
 ## Fixing `.rodata` when a fully matched unit won't link
 
+- **`""`, `"TTextureFactoryHAL"`, `"TTextureResourceHAL"` right after `"bad_alloc"`** (BFVI: 176 of 731 source files, always at +0xC): include `toshi/TTextureNames.h` right after `<new>`. Without it every later constant is 48 bytes off, so finished functions don't count. No BFVI file has TRenderName.h's `"[ERROR]"` text next to them, unlike Unite.
+- **A lone `-1.0f` before the vtables that no function reads** (props, characters, projectiles): a stripped function's constant. Give the class a stand-in, `TFLOAT UnkStripped() TSTRIPPED;`, defined at the end of the file (not `inline`: that puts the constant after the vtables).
+- **Vtable entries that point at the wrong function of the unit:** the definitions are in another order than the original's; `tools/autoorder.py UNIT`.
+
 <!-- archive: L2643-L2647 -->
 When every function of a unit verifies but the unit can't link, compare
 its sections word by word with the original (relocated words masked) and

@@ -12,7 +12,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 |---|---:|---:|---:|---|
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 357 | 22.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 747 | 45.9 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 751 | 46.6 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 533 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 402 | 25.7 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
@@ -237,38 +237,41 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:478` (L2554-L2557) — A 4-byte `.sdata2` object followed by another unit's data
 - `rodata_linker.md:485` (L2628-L2641) — An inline function's strings are written where it is defined
 - `rodata_linker.md:425` — an unused inline's float literals go to the END of `.rodata` in every unit that sees its definition
-- `rodata_linker.md:510` (L2643-L2647) — Fixing `.rodata` when a fully matched unit won't link
-- `rodata_linker.md:515` (L2648-L2657) — The strings after `"bad_alloc"`
-- `rodata_linker.md:527` (L2658-L2660) — A function-local `static const TCHAR *p = "..."`
-- `rodata_linker.md:532` (L2661-L2663) — An unreferenced constant first in the unit
-- `rodata_linker.md:537` (L2664-L2666) — A second `"bad_alloc"` inside one unit's range
-- `rodata_linker.md:542` (L2667-L2674) — An out-of-line copy the original lacks
-- `rodata_linker.md:552` (L2675-L2679) — A header's strings sit where it is included.
-- `rodata_linker.md:559` (L2680-L2682) — An inline destructor in the `.cpp`
-- `rodata_linker.md:564` (L2683-L2690) — A constant that sits too early in a function's pool
-- `rodata_linker.md:574` (L2691-L2695) — A GUI translation changed in place
-- `rodata_linker.md:581` (L2696-L2698) — dtk can miss a relocation
-- `rodata_linker.md:586` (L2699-L2701) — A missing `toshi/TMemory.h`
-- `rodata_linker.md:591` (L2702-L2713) — Function order
-- `rodata_linker.md:605` (L2714-L2717) — **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
-- `rodata_linker.md:611` (L2718-L2721) — Functions after the static initialiser
-- `rodata_linker.md:621` (L2722-L2723) — Deferred inline order
-- `rodata_linker.md:623` — An implicit constructor counts from its first use (write order)
-- `rodata_linker.md:633` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
-- `rodata_linker.md:638` (L2727-L2730) — A `static const` table
-- `rodata_linker.md:644` (L2731-L2735) — An inline getter that converts an int to a float
-- `rodata_linker.md:644` — A dropped function's strings stay where it was defined: TGUIWindow's pool opens with its stripped copy constructor's strings
-- `rodata_linker.md:662` — A literal a dropped function shared with a later one sits at the dropped function's place (strings go out once per unit, at first use)
-- `rodata_linker.md:527` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
-- `rodata_linker.md:682` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
-- `rodata_linker.md:691` — `.bss`/`.sbss` order: constructed objects first, then PODs, each in definition order
-- `rodata_linker.md:698` — bare `li r0,N; mtctr; bdnz` in the static initialiser: an N-entry array of a class with an empty constructor
-- `rodata_linker.md:701` — a `stw`/`stwu` chain of constant addresses into a `.bss` array in the static initialiser: an initializer list with function calls (inline accessors) or of a class with a constructor
-- `rodata_linker.md:698` — a 12-byte `.sdata` label is several objects (`.sdata` takes 8 bytes or less)
+- `rodata_linker.md:509` — `""`, `"TTextureFactoryHAL"`, `"TTextureResourceHAL"` right after `"bad_alloc"`: include `toshi/TTextureNames.h`
+- `rodata_linker.md:510` — A lone `-1.0f` before the vtables that no function reads: `UnkStripped() TSTRIPPED` at the end of the file
+- `rodata_linker.md:511` — Vtable entries that point at the wrong function of the unit: definition order, `tools/autoorder.py`
+- `rodata_linker.md:514` (L2643-L2647) — Fixing `.rodata` when a fully matched unit won't link
+- `rodata_linker.md:519` (L2648-L2657) — The strings after `"bad_alloc"`
+- `rodata_linker.md:531` (L2658-L2660) — A function-local `static const TCHAR *p = "..."`
+- `rodata_linker.md:536` (L2661-L2663) — An unreferenced constant first in the unit
+- `rodata_linker.md:541` (L2664-L2666) — A second `"bad_alloc"` inside one unit's range
+- `rodata_linker.md:546` (L2667-L2674) — An out-of-line copy the original lacks
+- `rodata_linker.md:556` (L2675-L2679) — A header's strings sit where it is included.
+- `rodata_linker.md:563` (L2680-L2682) — An inline destructor in the `.cpp`
+- `rodata_linker.md:568` (L2683-L2690) — A constant that sits too early in a function's pool
+- `rodata_linker.md:578` (L2691-L2695) — A GUI translation changed in place
+- `rodata_linker.md:585` (L2696-L2698) — dtk can miss a relocation
+- `rodata_linker.md:590` (L2699-L2701) — A missing `toshi/TMemory.h`
+- `rodata_linker.md:595` (L2702-L2713) — Function order
+- `rodata_linker.md:609` (L2714-L2717) — **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
+- `rodata_linker.md:615` (L2718-L2721) — Functions after the static initialiser
+- `rodata_linker.md:625` (L2722-L2723) — Deferred inline order
+- `rodata_linker.md:627` — An implicit constructor counts from its first use (write order)
+- `rodata_linker.md:637` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
+- `rodata_linker.md:642` (L2727-L2730) — A `static const` table
+- `rodata_linker.md:648` (L2731-L2735) — An inline getter that converts an int to a float
+- `rodata_linker.md:648` — A dropped function's strings stay where it was defined: TGUIWindow's pool opens with its stripped copy constructor's strings
+- `rodata_linker.md:666` — A literal a dropped function shared with a later one sits at the dropped function's place (strings go out once per unit, at first use)
+- `rodata_linker.md:531` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
+- `rodata_linker.md:686` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
+- `rodata_linker.md:695` — `.bss`/`.sbss` order: constructed objects first, then PODs, each in definition order
+- `rodata_linker.md:702` — bare `li r0,N; mtctr; bdnz` in the static initialiser: an N-entry array of a class with an empty constructor
+- `rodata_linker.md:705` — a `stw`/`stwu` chain of constant addresses into a `.bss` array in the static initialiser: an initializer list with function calls (inline accessors) or of a class with a constructor
+- `rodata_linker.md:702` — a 12-byte `.sdata` label is several objects (`.sdata` takes 8 bytes or less)
 - `rodata_linker.md:716` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
-- `rodata_linker.md:722` — template copies in the original order: template members in the header, not explicit specialisations in the unit
-- `rodata_linker.md:732` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
-- `rodata_linker.md:739` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
+- `rodata_linker.md:726` — template copies in the original order: template members in the header, not explicit specialisations in the unit
+- `rodata_linker.md:736` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
+- `rodata_linker.md:743` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

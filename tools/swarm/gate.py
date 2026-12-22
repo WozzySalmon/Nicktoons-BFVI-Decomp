@@ -9,9 +9,12 @@ Checks, in order:
 1. Paths: only src/UNIT.cpp, include/, config/GU6E78/symbols.txt and
    docs/units/UNIT.md (or docs/unit_notes.md). Other paths are reverted (noted).
 2. Hack scan of added lines (volatile, register pins, asm other than
-   `__asm__("label")`, pragma, noinline, goto, do-while(0), VARIANT blocks).
+   `__asm__("label")`, pragma, noinline, goto, do-while(0), VARIANT blocks,
+   functions that take the object as a_pThis).
 3. Build: both OKs; tools/check_link.py.
-4. report_diff.py base vs new: nothing at 100% got worse.
+4. report_diff.py base vs new: nothing at 100% got worse (the unit's own gains may
+   move a finished function's constants). If it did, tries again without the
+   job's header changes.
 5. The unit's fncmp --all -q: nothing VERIFIED at the start is lost; count
    functions newly VERIFIED.
 6. If headers changed: fncmp --all -q of every other unit that includes
@@ -24,6 +27,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA as F  # noqa: E402
 from nulib import build, code_ranges, function_index, resolve_address  # noqa: E402
+# this repo's copy, not the slot's: the job must not be judged by its own tools
+REPORT_DIFF = Path(__file__).resolve().parent.parent / 'report_diff.py'
 WT = Path(sys.argv[1])
 JID = sys.argv[2]
 D = F / 'jobs' / JID
@@ -102,6 +107,7 @@ HACKS = [
     (r'\bgoto\b', 'goto'),
     (r'while\s*\(\s*0\s*\)', 'do-while(0)'),
     (r'\bVARIANT\b', 'leftover VARIANT block'),
+    (r'\ba_pThis\b', 'free function standing in for a method'),
 ]
 CONTROL = {'if', 'else', 'while', 'for', 'do', 'return', 'switch', 'case', 'goto'}
 # a declaration's symbol name: `void Init() __asm__("fn_7F0115C4");` or
@@ -182,10 +188,33 @@ rc, out = sh(['python3', 'tools/check_link.py'])
 if rc:
     print(out[-1500:])
     verdict('rejected check_link')
-rc, out = sh(['python3', 'tools/report_diff.py', str(D / 'report_base.json'), 'build/GU6E78/report.json'])
-print(out.strip()[-1500:])
-if rc:
-    verdict('rejected report got worse')
+
+
+def report_worse():
+    rc, out = sh(['python3', str(REPORT_DIFF), str(D / 'report_base.json'), 'build/GU6E78/report.json',
+                  '--moved-ok', UNIT])
+    print(out.strip()[-1500:])
+    return rc != 0
+
+
+if report_worse():
+    # Half of these jobs broke another unit through a shared header. Keep the
+    # unit's own work when it builds and passes without the header changes.
+    changed = [p for p in code_paths if p.startswith('include/')]
+    if not changed:
+        verdict('rejected report got worse')
+    print('trying again without the header changes:', ' '.join(changed))
+    kept = sh(['git', 'diff', '--cached', '--binary', base, '--'] + changed)[1]
+    for p in changed:
+        if sh(['git', 'cat-file', '-e', f'{base}:{p}'])[0] == 0:
+            sh(['git', 'checkout', base, '--', p])
+        else:
+            sh(['git', 'rm', '-q', '-f', p])
+    stage()
+    if not build(WT)[0] or sh(['python3', 'tools/check_link.py'])[0] or report_worse():
+        subprocess.run(['git', 'apply', '--index', '-'], cwd=WT, input=kept, text=True)  # saved with the rejected patch
+        verdict('rejected report got worse')
+    code_paths = [p for p in code_paths if p not in changed]
 
 _, after = sh(['python3', 'tools/fncmp.py', f'src/{UNIT}.cpp', '--all', '-q'])
 (D / 'allq_after.txt').write_text(after)

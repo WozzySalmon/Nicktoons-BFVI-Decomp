@@ -40,6 +40,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   it finds address labels (`lbl_...`) that matching functions use where the
   compiled object has a vtable or static name, and renames the one-to-one,
   same-size ones.
+- `tools/dataranges.py [UNIT...] [--apply]` (after `ninja`) finds each unit's
+  data ranges (`.rodata`, `.bss`, ...) and writes them to `splits.txt`; without
+  them finished functions don't count and units can't link. Run it again after
+  a batch of new matches: each match is evidence for more ranges.
 - Log every real try at a function in the attempts log, including failures:
   `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
   (`parked` = given up for now; the note says why and what was tried).
@@ -168,6 +172,9 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
 - **Unique symbol names:** every symbol in `symbols.txt` must be unique
   (duplicate names send linker branches to the wrong copy). The one exception
   is a template vtable the original has twice (see `docs/prodg_notes.md`).
+- **One definition per class:** before writing a class in a `.cpp`, look for it
+  in `include/` and add what's missing there. A header must compile when it is
+  the only include.
 - **Evidence-based naming:** rename a symbol in `symbols.txt` only once its own
   code proves what it is — never from caller guesses alone. Name C library
   functions only from a byte-for-byte newlib 1.8.2 match (`tools/libc_match.py`)

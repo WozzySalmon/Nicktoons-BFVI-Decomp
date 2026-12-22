@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run the tools' tests when a commit changes something in tools/ (under a second).
+git diff --cached --quiet -- tools && exit 0
+cd "$(git rev-parse --show-toplevel)" || exit 1
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+if ! out=$(python3 -m unittest discover -s tools/tests 2>&1); then
+    echo "$out" | tail -30
+    echo "pre-commit: the tools' tests fail (python3 -m unittest discover -s tools/tests)"
+    exit 1
+fi

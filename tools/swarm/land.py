@@ -13,7 +13,7 @@ Steps:
    that includes a changed header.
 2. Apply the change, build (configure.py and ninja must exit 0 and print both
    OKs), tools/check_link.py, tools/report_diff.py against the baseline
-   (nothing at 100% got worse).
+   (nothing at 100% got worse, except constants moved by the unit's own gains).
 3. fncmp again: no function of the unit or of a header user that was
    VERIFIED in the baseline may be lost, and at least one function must be
    newly VERIFIED. Functions are compared by original address, so renames
@@ -182,7 +182,8 @@ try:
     rc, out = sh(['python3', 'tools/check_link.py'])
     if rc:
         fail('check_link: ' + out[-600:], paths)
-    rc, out = sh(['python3', 'tools/report_diff.py', str(TMP / 'land_report_base.json'), 'build/GU6E78/report.json'])
+    rc, out = sh(['python3', 'tools/report_diff.py', str(TMP / 'land_report_base.json'), 'build/GU6E78/report.json',
+                  '--moved-ok', UNIT])
     if rc:
         fail('report got worse: ' + out[-800:], paths)
     after, after_text = {}, {}

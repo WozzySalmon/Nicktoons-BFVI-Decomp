@@ -61,10 +61,14 @@ land and aren't logged as attempts.
 2. Hack scan of added lines (comments and strings left out): `volatile`,
    `register`, any `asm`/`__asm__` except a declaration's `__asm__("label")`,
    `#pragma`, `noinline`/`__attribute__`, `goto`, `do { } while (0)`, leftover
-   `VARIANT` blocks.
+   `VARIANT` blocks, functions that take the object as `a_pThis`.
 3. Build: `configure.py` and `ninja` exit 0 and both `: OK` lines print, then
    `tools/check_link.py`.
-4. `tools/report_diff.py`: no function that was at 100% got worse.
+4. `tools/report_diff.py`: no function that was at 100% got worse. In the job's
+   own unit a function may stop counting when the unit's matched code goes up
+   (new code moved its constants; step 5 checks its code). If another unit got
+   worse and the job changed headers, the gate tries again without the header
+   changes and keeps the rest of the patch.
 5. The unit's `fncmp --all -q`, compared by original address: nothing that was
    VERIFIED is lost, and at least one function is newly VERIFIED.
 6. When headers changed: `fncmp --all -q` of every other unit that includes
