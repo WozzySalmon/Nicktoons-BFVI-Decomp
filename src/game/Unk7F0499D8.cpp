@@ -8,7 +8,7 @@
 #include "game/TUnkObjBase.h"
 
 void fn_7F008A70(void *) __asm__("fn_7F008A70");
-void fn_7F008AC0(void *, int) __asm__("fn_7F008AC0");
+void fn_7F008AC0(void *, int) __asm__("_._12TUnk7F008A70");
 
 class TUnkItemBase {
 public:

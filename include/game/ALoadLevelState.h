@@ -5,7 +5,7 @@
 
 class ALoadLevelState {
 public:
-    ALoadLevelState(const TCHAR *a_szName) __asm__("fn_7F040300");
+    ALoadLevelState(const TCHAR *a_szName) __asm__("__15ALoadLevelStatePCc");
 
     TUINT8 m_aUnk[0x4f0];
 };

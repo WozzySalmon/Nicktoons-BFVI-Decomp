@@ -6,6 +6,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/AVisibleEntity.h"
 #include "string.h"
 
 class TUnk80136258 {
@@ -33,15 +34,17 @@ extern TTRB *lbl_8013551C __asm__("lbl_8013551C");
 
 class TUnk7F0BE9A4 {
 public:
-    TUINT32 Unk7F0C1A90() const __asm__("fn_7F0C1A90");
+    AVisibleEntity *Unk7F0C1A90() const __asm__("fn_7F0C1A90");
     TBOOL Unk7F0BF3E0(TFLOAT a_fUnk) __asm__("fn_7F0BF3E0");
     void Unk7F0BF408(TFLOAT a_fDelta) __asm__("fn_7F0BF408");
     void Unk7F0C0690(TFLOAT a_fDelta) __asm__("fn_7F0C0690");
     void Unk7F0C1148(const TVector4 &a_rcVec) __asm__("fn_7F0C1148");
     void Unk7F0C1170(const TVector4 &a_rcVec) __asm__("fn_7F0C1170");
     TFLOAT Unk7F0C1214() __asm__("fn_7F0C1214");
+    void Unk7F0C11A0(const TVector4 &a_rcDirection, TBOOL a_bNormalise, TFLOAT a_fUnk2B0, TFLOAT a_fUnk2B4) __asm__("fn_7F0C11A0");
+    void Unk7F0C000C(const TVector4 &a_rcVec) __asm__("fn_7F0C000C");
 
-    TUINT32 m_uiUnk00;
+    AVisibleEntity *m_pOwner; // 0x0
     TUINT8 m_aUnk04[0x1c];
     TVector4 m_oVec20;
     TVector4 m_oVec30;
@@ -50,9 +53,12 @@ public:
     TFLOAT m_fUnk4C;
     TUINT8 m_aUnk50[0x230];
     TFLOAT m_fUnk280;
-    TUINT8 m_aUnk284[0x2c];
+    TUINT8 m_aUnk284[0xc];
+    TVector4 m_oVec290;
+    TVector4 m_oVec2A0;
     TFLOAT m_fUnk2B0;
-    TUINT8 m_aUnk2B4[0x114];
+    TFLOAT m_fUnk2B4;
+    TUINT8 m_aUnk2B8[0x110];
     TFLOAT m_fUnk3C8;
     TUINT8 m_aUnk3CC[4];
     TVector4 m_oVec3D0;
@@ -61,7 +67,7 @@ public:
     TINT m_iUnk3F4;
 };
 
-TUINT32 TUnk7F0BE9A4::Unk7F0C1A90() const { return m_uiUnk00; }
+AVisibleEntity *TUnk7F0BE9A4::Unk7F0C1A90() const { return m_pOwner; }
 
 TBOOL TUnk7F0BE9A4::Unk7F0BF3E0(TFLOAT a_fUnk)
 {
@@ -95,6 +101,25 @@ TFLOAT TUnk7F0BE9A4::Unk7F0C1214()
     if (bUnk == TTRUE)
         return m_fUnk3C8;
     return lbl_80135518->m_fUnk04;
+}
+
+void TUnk7F0BE9A4::Unk7F0C11A0(const TVector4 &a_rcDirection, TBOOL a_bNormalise, TFLOAT a_fUnk2B0, TFLOAT a_fUnk2B4)
+{
+    m_fUnk2B4 = a_fUnk2B4;
+    m_fUnk2B0 = a_fUnk2B0;
+    if (a_bNormalise != TFALSE) {
+        m_oVec290 = a_rcDirection;
+        m_oVec290.NormaliseXZ();
+    }
+    Unk7F0C1170(a_rcDirection);
+}
+
+void TUnk7F0BE9A4::Unk7F0C000C(const TVector4 &a_rcVec)
+{
+    TVector4 vDirection = a_rcVec - m_pOwner->m_oTransform.GetTranslation();
+    m_oVec2A0 = vDirection;
+    m_oVec2A0.NormaliseXZ();
+    m_pOwner->Unk7F0C2838(a_rcVec);
 }
 
 void Unk7F0BEC6C() __asm__("fn_7F0BEC6C");

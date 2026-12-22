@@ -38,6 +38,7 @@ public:
     void Unk7F01259C(TFLOAT a_fUnk) __asm__("fn_7F01259C");
     TBOOL Unk7F0125FC() __asm__("fn_7F0125FC");
     void Unk7F012614(TINT a_iUnk) __asm__("fn_7F012614");
+    TBOOL Unk7F0127EC(TINT a_iUnk) __asm__("fn_7F0127EC");
     void Unk7F0128FC();
     TBOOL Unk7F012960(TINT a_iUnk) __asm__("fn_7F012960");
     TBOOL Unk7F011D2C(TUnk7F0129BC *a_pObj) __asm__("fn_7F011D2C");
@@ -49,13 +50,16 @@ public:
     TFLOAT m_fUnk10; // 0x10
     TFLOAT m_fUnk14; // 0x14
     TINT m_iUnk18;   // 0x18
-    TUINT8 m_aUnk1C[0x38];
+    TUnk7F0129BC *m_pUnk1C; // 0x1c
+    TINT m_iUnk20;   // 0x20
+    T2SList<TUnk7F0129BC> m_oList24; // 0x24
+    T2SList<TUnk7F0129BC> m_oList28; // 0x28
+    TUINT8 m_aUnk2C[0x28];
 };
 
 
-class TUnk7F0129BCBase {
+class TUnk7F0129BCBase : public T2GenericSList::Node {
 public:
-    T2GenericSList::Node m_oNode; // 0x0
     TUnk801350BC *m_pUnk04;       // 0x4
 };
 
@@ -128,6 +132,29 @@ public:
 
 inline TUnk7F0129BC::~TUnk7F0129BC()
 {
+}
+
+void TUnk801350BC::Unk7F011EB8()
+{
+    m_oList24.DeleteAll();
+    m_oList28.DeleteAll();
+    if (m_pUnk1C)
+        delete m_pUnk1C;
+    m_pUnk1C = TNULL;
+}
+
+TBOOL TUnk801350BC::Unk7F0127EC(TINT a_iUnk)
+{
+    TBOOL bFound = TFALSE;
+    if (m_iUnk04 != -1)
+        bFound = (m_iUnk08 == a_iUnk);
+    T2SList<TUnk7F0129BC>::Iterator it = m_oList24.Begin();
+    T2SList<TUnk7F0129BC>::Iterator itEnd = m_oList24.End();
+    for (; it != itEnd; it++) {
+        if (it->Unk4() == 0 && it->Unk5() == a_iUnk)
+            bFound = TTRUE;
+    }
+    return bFound;
 }
 
 TUnk7F0129F8::~TUnk7F0129F8()

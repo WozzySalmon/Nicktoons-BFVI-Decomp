@@ -7,7 +7,10 @@ class TUnk7F072E50;
 
 class TUnk7F05023C {
 public:
+    void Unk7F050E54() __asm__("fn_7F050E54");
+    void Unk7F050EAC() __asm__("fn_7F050EAC");
     void Unk7F050F04() __asm__("fn_7F050F04");
+    void Unk7F051010(TINT a_iUnk) __asm__("fn_7F051010");
     TINT m_iUnk0;             // 0x00
     TINT m_iUnk4;             // 0x04
     TINT m_iUnk8;             // 0x08

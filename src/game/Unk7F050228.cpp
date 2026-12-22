@@ -31,7 +31,7 @@ public:
 
 class AInGamePauseState : public ABaseMenuState {
 public:
-    AInGamePauseState() __asm__("fn_7F04EB24");
+    AInGamePauseState() __asm__("__17AInGamePauseState");
     TUINT8 m_aUnkPad[0x7e4];
 };
 

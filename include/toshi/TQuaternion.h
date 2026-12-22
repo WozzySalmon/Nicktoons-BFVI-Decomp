@@ -55,6 +55,8 @@ public:
     // Reads a matrix and writes a quaternion (TMatrix44::Unk7F293890 in
     // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
     void Unk7F293890(const TMatrix44 &a_rMatrix);
+    // OpenToshi's: Euler angles (x, y, z) from the rotation matrix.
+    void GetEulerXYZ(TVector3 &a_rOutVec) const;
     // q * v * conjugate(q). Neither matches yet: four registers of the
     // vector's loads differ.
     static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec);

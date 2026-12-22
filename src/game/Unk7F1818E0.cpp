@@ -106,7 +106,7 @@ public:
 
 class TUnk7F2B3F60 : public TRenderContext {
 public:
-    TUnk7F2B3F60(TRenderInterface *a_pRenderer) __asm__("fn_7F18499C");
+    TUnk7F2B3F60(TRenderInterface *a_pRenderer) __asm__("__12TUnk7F2B3F60P16TRenderInterface");
     virtual ~TUnk7F2B3F60();
     virtual void Update();
 

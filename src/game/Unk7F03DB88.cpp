@@ -2,20 +2,26 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-
-class AGameState : public TObject {
-public:
-    static TClass ms_oClass;
-    TUINT8 m_aUnk[0x28];
-};
+#include "game/AGameState.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F071B74.h"
+#include "game/TUnk7F086C1C.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("fn_7F16FB3C");
 void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
-void Unk7F050E54(void *a_pUnk) __asm__("fn_7F050E54");
 TINT Unk7F08CDD8(void *a_pUnk) __asm__("fn_7F08CDD8");
 
-extern void *lbl_801351E8;
+extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern void *lbl_801352EC;
+extern TINT lbl_80135764;
+
+struct TUnk80135760 {
+    TUINT32 m_uiUnk0;
+    TUnk7F18BD34 *m_pUnk4;
+};
+
+extern TUnk80135760 *lbl_80135760 __asm__("lbl_80135760");
 
 struct TUnk7F03DBF8 {
     TCHAR m_szName[0x40]; // 0x0
@@ -33,34 +39,29 @@ struct TUnk7F03DC3C {
     void Set(TINT a_iUnk00, TINT a_iUnk04);
 };
 
-class TUnk7F06FFA8 {
+class TUnk7F06FFA8 : public TUnk7F071B74 {
 public:
-    TUINT8 m_aUnk00[0xc]; // 0x0
-    TINT m_iUnk0C;        // 0xc
-    TUINT8 m_aUnk10[0x36c]; // 0x10
+    TUnk7F06FFA8() __asm__("fn_7F06FFA8");
+    virtual ~TUnk7F06FFA8();
 
-    void Unk7F18BD10() __asm__("fn_7F18BD10");
-    void Reset()
-    {
-        Unk7F18BD10();
-        m_iUnk0C = 0;
-    }
+    TUINT8 m_aUnk174[0x208]; // 0x174
 };
 
 class AEndLevelWaitState : public AGameState {
     TDECLARE_CLASS();
 
 public:
-    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
-    void Unk7F0458D4() __asm__("fn_7F0458D4");
     AEndLevelWaitState() __asm__("fn_7F03DC5C");
+    virtual ~AEndLevelWaitState();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     void Unk7F03DEC4(TINT a_iUnk);
     void Unk7F03DECC(TINT a_iUnk);
     void Unk7F03DED4(const TCHAR *a_szName, TINT a_iFlag);
     void Unk7F03DEF8(TINT a_iUnk00, TINT a_iUnk04);
-    void Unk7F03DD98();
-    TBOOL Unk7F03DE70(TFLOAT a_fDeltaTime);
 
     TUnk7F06FFA8 m_oUnk2C;   // 0x2c
     TINT m_iUnk3A8;          // 0x3a8
@@ -102,6 +103,53 @@ void TUnk7F03DC3C::Set(TINT a_iUnk00, TINT a_iUnk04)
     m_iUnk04 = a_iUnk04;
 }
 
+AEndLevelWaitState::~AEndLevelWaitState()
+{
+    m_oUnk2C.ClearUnk0C();
+}
+
+void AEndLevelWaitState::OnActivate()
+{
+    m_iUnk3FC = lbl_80135764;
+    Unk7F18C6E4(0x80);
+    lbl_80135760->m_pUnk4->Unk7F18BE50(&m_oUnk2C);
+    AGameState::OnActivate();
+    lbl_801351E8->Unk7F051010(0x41);
+    lbl_801351E8->Unk7F050EAC();
+}
+
+void AEndLevelWaitState::OnDeactivate()
+{
+    Unk7F18C6E4(m_iUnk3FC);
+    lbl_801351E8->Unk7F050E54();
+    m_oUnk2C.ClearUnk0C();
+    AGameState::OnDeactivate();
+}
+
+void AEndLevelWaitState::OnRemoval()
+{
+    TUnk7F086C1C *pUnk = lbl_801352C8;
+    switch (m_iUnk3A8) {
+    case 1:
+        pUnk->Unk7F08BB84(m_iUnk3AC);
+        break;
+    case 2:
+        pUnk->Unk7F08BC3C(m_oUnk3B0.m_szName, m_oUnk3B0.m_iFlag);
+        break;
+    case 0:
+        pUnk->Unk7F08BDB0(m_oUnk3F4.m_iUnk00, m_oUnk3F4.m_iUnk04);
+        break;
+    }
+    AGameState::OnRemoval();
+}
+
+TBOOL AEndLevelWaitState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (Unk7F08CDD8(lbl_801352EC) != 0)
+        return TTRUE;
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
 void AEndLevelWaitState::Unk7F03DEC4(TINT a_iUnk)
 {
     m_iUnk3A8 = a_iUnk;
@@ -120,19 +168,4 @@ void AEndLevelWaitState::Unk7F03DED4(const TCHAR *a_szName, TINT a_iFlag)
 void AEndLevelWaitState::Unk7F03DEF8(TINT a_iUnk00, TINT a_iUnk04)
 {
     m_oUnk3F4.Set(a_iUnk00, a_iUnk04);
-}
-
-void AEndLevelWaitState::Unk7F03DD98()
-{
-    Unk7F18C6E4(m_iUnk3FC);
-    Unk7F050E54(lbl_801351E8);
-    m_oUnk2C.Reset();
-    Unk7F0458D4();
-}
-
-TBOOL AEndLevelWaitState::Unk7F03DE70(TFLOAT a_fDeltaTime)
-{
-    if (Unk7F08CDD8(lbl_801352EC) != 0)
-        return TTRUE;
-    return Unk7F0453F4(a_fDeltaTime);
 }

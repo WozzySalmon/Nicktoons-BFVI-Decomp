@@ -6,55 +6,10 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F13509CData.h"
 #include "game/TUnk7F0CB7D4.h"
+#include "game/AVisibleEntity.h"
 
 class TUnk7F069E78;
 class TUnk7F13509CData;
-
-class AVisibleEntity : public TObject {
-public:
-    virtual ~AVisibleEntity();
-    virtual void Unk7F0CC0A4(TFLOAT a_fUnk);
-    virtual void Unk7F0CC204(TINT a_iUnk);
-    virtual void Unk7F0CBEE0();
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C2130();
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk);
-    virtual void Unk7F0C27FC();
-    virtual void Unk7F0CC2B0(TBOOL a_bFlag);
-    virtual void Unk7F0C2838(const TVector4 &a_rcVec);
-    virtual void Unk7F0C2870();
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix);
-    virtual void Unk7F0CC3F0();
-    virtual void Unk7F0CC3F8();
-    virtual void Unk7F0C2928();
-    virtual void Unk7F0CC400();
-    virtual void Unk7F0C2938(void *a_pUnk, void *a_pUnk2);
-    virtual void Unk7F0C293C();
-    virtual void Unk7F0C296C();
-    virtual void Unk7F0CC1B8();
-    virtual TUnk7F13509CData *Unk7F0C2974();
-    virtual void Unk7F0C297C();
-    virtual void Unk7F0C2988();
-    virtual void Unk7F0C2284();
-    virtual void Unk7F0C29C4();
-    virtual TBOOL Unk7F0C2990();
-    virtual void Unk7F0C2998();
-    virtual TFLOAT Unk7F0C29A0();
-    virtual void Unk7F0C29AC();
-    virtual TINT Unk7F0C29B4();
-    virtual void Unk7F0C22DC();
-    virtual void Unk7F0C29BC();
-    virtual void Unk7F0C29C0();
-    virtual void Unk7F0CC408();
-    virtual TINT Unk7F0C29C8() = 0;
-
-    TUINT8 m_aUnk04[0x5c];
-    TINT m_iUnk60;
-    TUINT8 m_aUnk64[0x10];
-    void *m_pUnk74;
-    TUINT8 m_aUnk78[0xa8];
-};
 
 class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
 public:

@@ -33,11 +33,13 @@ class AFairy : public AVisibleEntity {
     TDECLARE_CLASS();
 
 public:
-    void Unk7F0CBEE0() __asm__("fn_7F0CBEE0");
     AFairy(TFLOAT a_f) __asm__("fn_7F0FCBC0");
     virtual ~AFairy();
 
-    virtual void Unk7F0FCCC8();
+    virtual void Unk7F0CC0A4(TFLOAT a_fDeltaTime) __asm__("fn_7F0FD10C");
+    virtual void Unk7F0CBEE0() __asm__("Unk7F0FCCC8__6AFairy");
+    virtual void Unk7F0C29BC(TINT a_iState) __asm__("fn_7F0FD08C");
+    virtual void Unk7F0C29C0(TINT a_iState) __asm__("fn_7F0FCDB8");
     virtual void UnkPure39() = 0;
 
     TUnkAFairyData *Unk7F0FCDA8();
@@ -70,9 +72,9 @@ AFairy::AFairy(TFLOAT a_f)
 
 AFairy::~AFairy() {}
 
-void AFairy::Unk7F0FCCC8()
+void AFairy::Unk7F0CBEE0()
 {
-    Unk7F0CBEE0();
+    AVisibleEntity::Unk7F0CBEE0();
     m_pUnk120 = (TUnkAFairyModel *)fn_7F10E378(lbl_8013558C, 5);
     TVector4 v = m_pUnk120->m_vUnk40;
     v.y -= Unk7F0FCDA8()->m_fUnk88;

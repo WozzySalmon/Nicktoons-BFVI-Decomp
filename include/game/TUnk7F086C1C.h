@@ -18,9 +18,23 @@ public:
     void Unk7F0897B8() __asm__("fn_7F0897B8");
     TBOOL fn_7F08A194(const TCHAR *a_pName) __asm__("fn_7F08A194");
     void Unk7F08AAC8() __asm__("fn_7F08AAC8");
+    void Unk7F08826C() __asm__("fn_7F08826C");
+    void Unk7F088770(TString8 &a_rString, TINT a_iValue) __asm__("Unk7F088770__12TUnk7F086C1CR8TString8i");
+    const TCHAR *Unk7F088DF8(TINT a_iIndex) __asm__("fn_7F088DF8");
+    TBOOL Unk7F089108(const TString8 &a_rString) __asm__("fn_7F089108");
+    TBOOL Unk7F089E9C() __asm__("fn_7F089E9C");
+    TBOOL Unk7F08A040() __asm__("fn_7F08A040");
+    void Unk7F08A7E8(TINT a_iValue) __asm__("fn_7F08A7E8");
+    void Unk7F08BAA8() __asm__("fn_7F08BAA8");
+    void Unk7F08BAE8() __asm__("Unk7F08BAE8__12TUnk7F086C1C");
+    void Unk7F08BB84(TINT a_iValue) __asm__("fn_7F08BB84");
+    void Unk7F08BDB0(TINT a_iValue1, TINT a_iValue2) __asm__("fn_7F08BDB0");
     void Unk7F08BC3C(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F08BC3C");
     void Unk7F08BF9C(TString8 &a_rString) __asm__("fn_7F08BF9C");
     void Unk7F08C1B0() __asm__("fn_7F08C1B0");
+
+    TUINT8 m_aUnk00[0x494];
+    TINT m_iUnk494; // 0x494
 };
 
 #endif

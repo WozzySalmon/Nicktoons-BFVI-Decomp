@@ -7,11 +7,6 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "game/ABaseEntity.h"
-
-class AVisibleEntity {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x11c];
-};
+#include "game/AVisibleEntity.h"
 
 TDEFINE_CLASS_NORUNTIME(AVisibleEntity, ABaseEntity, 0x0, 1);

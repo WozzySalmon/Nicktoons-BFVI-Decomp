@@ -133,7 +133,7 @@ void GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVecto
 void GetSweptSegmentTriangleEdgeDirs(const TVector4 *const *a_ppVertices, TVector4 *a_pOutEdgeDirs);
 // The triangle's normal (counter-clockwise), normalised.
 void TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2,
-                                    const TVector3 &a_rcVertex3);
+                                    const TVector3 &a_rcVertex3) __asm__("fn_7F16B3CC");
 // The same, not normalised.
 void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices);
 void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector4 *const *a_ppVertices);

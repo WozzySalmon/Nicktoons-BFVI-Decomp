@@ -33,7 +33,9 @@ public:
     TUINT32 m_uiFlags; // 0x48
     TUINT8 m_aUnk4C[0x140 - 0x4C];
     TINT m_iUnk140;    // 0x140
-    TUINT8 m_aUnk144[0x264 - 0x144];
+    TUINT8 m_aUnk144[0x25C - 0x144];
+    TINT m_iUnk25C;    // 0x25C
+    TUINT8 m_aUnk260[0x4];
 };
 
 #endif

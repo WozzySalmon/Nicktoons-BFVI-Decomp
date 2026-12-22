@@ -68,7 +68,7 @@ public:
 
 class AConfirmLoadLevelState : public ABaseMenuState {
 public:
-    AConfirmLoadLevelState(const TCHAR *a_szName) __asm__("fn_7F03D4BC");
+    AConfirmLoadLevelState(const TCHAR *a_szName) __asm__("__22AConfirmLoadLevelStatePCc");
 
     TUINT8 m_aUnk[0x15d4];
 };

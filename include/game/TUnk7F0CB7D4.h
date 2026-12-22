@@ -5,12 +5,13 @@
 
 class TUnk7F069E78;
 
+// The animation part of a prop: AProp's second parent, at 0x120.
 class TUnk7F0CB7D4 {
 public:
     void *m_pUnk0;
     virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C27F4() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0CB868");
+    virtual void Unk7F0C27F4() __asm__("fn_7F0CB8DC");
     virtual void Unk7F0CBAC4(void *a_pUnk) __asm__("fn_7F0CBAC4");
     virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
     virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");

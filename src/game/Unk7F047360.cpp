@@ -102,6 +102,15 @@ public:
     static TClass ms_oClass;
 
     TBOOL fn_7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+    TUnkMenu &GetMenu() { return m_oMenu; }
+
+    TUINT8 m_aUnk0[0x28];
+    TUnkMenu m_oMenu;
+    TUINT8 m_aUnk1[0x159c - 0x18c];
+    TINT m_i159c;
+    TUnk7F008A70 m_oDisplay;
+    TINT m_i15c0;
+    TUINT8 m_aUnk15c4[8];
 };
 
 class SaveLoadSKU : public TObject {
@@ -138,15 +147,7 @@ public:
     void fn_7F047BAC(TBOOL a_bFlag) __asm__("fn_7F047BAC");
     void Unk7F047C24();
     void Unk7F047C80();
-    TUnkMenu &GetMenu() { return m_oMenu; }
 
-    TUINT8 m_aUnk0[0x28];
-    TUnkMenu m_oMenu;
-    TUINT8 m_aUnk1[0x159c - 0x18c];
-    TINT m_i159c;
-    TUnk7F008A70 m_oDisplay;
-    TINT m_i15c0;
-    TUINT8 m_aUnk15c4[8];
     TUnk7F06Entry *m_p15cc;
     TUnk7F06Entry *m_p15d0;
     TUnk7F06SliderItem *m_p15d4;
