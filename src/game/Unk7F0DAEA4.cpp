@@ -171,10 +171,6 @@ public:
     AModelInstance *m_pUnk22C;
 };
 
-extern const TCHAR lbl_80059D0C[] __asm__("lbl_80059D0C");
-extern const TCHAR lbl_80059D1C[] __asm__("lbl_80059D1C");
-extern const TCHAR lbl_80059D2C[] __asm__("lbl_80059D2C");
-extern const TCHAR lbl_80059D44[] __asm__("lbl_80059D44");
 
 extern TModelManager *lbl_80135124;
 
@@ -190,10 +186,10 @@ TClass ASandGruntMelee::ms_oClass("ASandGruntMelee", &ASandGrunt::ms_oClass, ASa
 void ASandGruntMelee::Unk7F0E7D74()
 {
     AEnemy::Unk7F0E7D74();
-    m_iUnk220 = Unk7F0CC3F0()->m_pAnimation->GetNode(lbl_80059D0C);
-    m_iUnk224 = Unk7F0CC3F0()->m_pAnimation->GetNode(lbl_80059D1C);
-    m_pUnk228 = lbl_80135124->CreateModelInstance(lbl_80059D2C, 1);
-    m_pUnk22C = lbl_80135124->CreateModelInstance(lbl_80059D44, 1);
+    m_iUnk220 = Unk7F0CC3F0()->m_pAnimation->GetNode("Locator_L_Fist");
+    m_iUnk224 = Unk7F0CC3F0()->m_pAnimation->GetNode("Locator_R_Fist");
+    m_pUnk228 = lbl_80135124->CreateModelInstance("sandgrunt_L_fist.trb", 1);
+    m_pUnk22C = lbl_80135124->CreateModelInstance("sandgrunt_R_fist.trb", 1);
 }
 
 void ASandGruntMelee::Unk7F0E7DCC()

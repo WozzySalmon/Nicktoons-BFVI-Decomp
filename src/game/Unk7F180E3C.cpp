@@ -1,11 +1,11 @@
+// Unit 0x7F180E3C-0x7F181474: TTransformObject (include/toshi/TTransformObject.h), as in Nicktoons Unite!.
+
 #include <new>
-#include "toshi/TResource.h"
-#include "toshi/TMatrix44.h"
-#include "toshi/TQuaternion.h"
-#include "toshi/TVector3.h"
+#include "toshi/TMemory.h"
+#include "toshi/TRenderName.h"
 #include "toshi/TTransformObject.h"
+#include "toshi/TQuaternion.h"
 #include "toshi/TRenderInterface.h"
-#include "toshi/TVertexFactoryResourceInterface.h"
 
 class TRenderContext {
 public:
@@ -17,10 +17,8 @@ public:
     TUINT8 m_aUnk[0x3c8];
 };
 
+// TQuaternion's identity (in game/Unk7F16E1F4.cpp).
 extern const TQuaternion lbl_800CFE40 __asm__("lbl_800CFE40");
-extern const TVector3 lbl_800CFF6C __asm__("_8TVector3.VEC_ZERO");
-
-TDEFINE_CLASS_NORUNTIME(TVertexFactoryResourceInterface, TResource, 0x10000, 1);
 
 TTransformObject::TTransformObject()
 {
@@ -28,7 +26,7 @@ TTransformObject::TTransformObject()
     SetEulerOrder(2, 1, 0);
     SetMode(MODE_QUAT);
     SetQuat(lbl_800CFE40);
-    SetTranslate(lbl_800CFF6C);
+    SetTranslate(TVector3::VEC_ZERO);
     m_vScale.Set(1.0f, 1.0f, 1.0f);
 }
 
@@ -139,27 +137,4 @@ void TTransformObject::Pop()
 void TMatrixStack::PushNull()
 {
     m_iTop++;
-}
-
-TVertexFactoryResourceInterface::TVertexFactoryResourceInterface()
-    : m_uiNumPools(0), m_uiMaxStaticVertices(0), m_uiFlags(0)
-{
-}
-
-TVertexFactoryResourceInterface::~TVertexFactoryResourceInterface() {}
-
-TBOOL TVertexFactoryResourceInterface::Create(TVertexFactoryFormat *a_pVertexFormat,
-                                               TUINT16 a_uiMaxStaticVertices, TUINT32 a_uiFlags)
-{
-    m_VertexFormat = *a_pVertexFormat;
-    m_uiMaxStaticVertices = a_uiMaxStaticVertices;
-    m_uiFlags = a_uiFlags;
-    return TResource::Create();
-}
-
-TVertexPoolResourceInterface *TVertexFactoryResourceInterface::CreatePool(TUINT16 a_uiMaxStaticVertices,
-                                                                          TUINT32 a_uiFlags)
-{
-    m_uiNumPools += 1;
-    return TNULL;
 }

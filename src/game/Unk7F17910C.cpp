@@ -160,8 +160,6 @@ void TUnk7F2AF838::Main()
     }
 }
 
-extern TKernelInterface *g_pKernel __asm__("lbl_801356A4");
-
 // TMath::FloorToInt and TQuaternion::Lerp (fast slerp)
 TINT fn_7F169F80(TFLOAT a_fValue) __asm__("fn_7F169F80");
 void fn_7F16E704(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress) __asm__("fn_7F16E704");
@@ -215,6 +213,14 @@ TKeyframeLibrary::TKeyframeLibrary()
     m_pTranslations = TNULL;
     m_pQuaternions = TNULL;
     m_pScales = TNULL;
+}
+
+inline void TKeyframeLibrary::SetName(const TCHAR *a_szName)
+{
+    m_iNameLength = TStringManager::String8Length(a_szName);
+    if (m_iNameLength > 0x1C)
+        TUtil::Log("[ERROR] %s is to long, needs to be less then %d characters\n", a_szName, 0x1C);
+    TStringManager::String8Copy(m_szName, a_szName, -1);
 }
 
 TKeyframeLibrary *TKeyframeLibrary::CreateFromData(const TCHAR *a_szName, TINT a_iNumTranslations, TINT a_iNumQuaternions, TINT a_iNumScales, const TVector3 &a_rcSomeVector)
@@ -541,10 +547,10 @@ void TSkeletonInstance::UpdateTime(TFLOAT a_fDeltaTime)
     TBOOL bBaseEmpty = m_BaseAnimations.IsEmpty();
     if (bBaseEmpty == TTRUE && m_OverlayAnimations.IsEmpty())
         return;
-    if (m_iLastUpdateTimeFrame == g_pKernel->m_uiNumFrames)
+    if (m_iLastUpdateTimeFrame == TKernelInterface::GetSingleton()->m_uiNumFrames)
         return;
 
-    m_iLastUpdateTimeFrame = g_pKernel->m_uiNumFrames;
+    m_iLastUpdateTimeFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
 
     TAnimation *pAnimation;
     {
@@ -577,10 +583,10 @@ void TSkeletonInstance::UpdateState()
 {
     if (m_BaseAnimations.IsEmpty() && m_OverlayAnimations.IsEmpty())
         return;
-    if (m_iLastUpdateStateFrame == g_pKernel->m_uiNumFrames)
+    if (m_iLastUpdateStateFrame == TKernelInterface::GetSingleton()->m_uiNumFrames)
         return;
 
-    m_iLastUpdateStateFrame = g_pKernel->m_uiNumFrames;
+    m_iLastUpdateStateFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
 
     TQuaternion rotation;
     TVector4 position;

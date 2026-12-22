@@ -118,7 +118,7 @@ void T2GenericSList::Clear()
     m_oRoot.m_pNext = &m_oRoot;
 }
 
-TUINT T2GenericDList::Size() const
+TUINT T2GenericSList::Size() const
 {
     TUINT uiSize = 0;
 

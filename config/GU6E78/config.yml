@@ -14,3 +14,11 @@ splits: config/GU6E78/splits.txt
 detect_objects: true
 detect_strings: true
 write_asm: true
+
+# Words in data blobs that dtk would read as pointers. A label they make
+# inside a unit's data leaves nothing to define it once the unit is linked
+# from source (ngcld then exits 99 with no message).
+block_relocations:
+# In a table of 16-bit values (8004 800B 8012 8018...): equals 0x8004800B,
+# inside ASpriteShaderHAL's vtable.
+- source: .data:0x800A4A60

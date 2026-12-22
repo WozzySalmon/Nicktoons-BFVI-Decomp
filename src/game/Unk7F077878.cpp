@@ -119,7 +119,7 @@ TBOOL T2DList<TUnk7F07A048>::IsEmpty() const
 template <>
 TUINT T2DList<TUnk7F07A048>::Size() const
 {
-    return UnkSizeSList();
+    return T2GenericDList::Size();
 }
 
 template <>

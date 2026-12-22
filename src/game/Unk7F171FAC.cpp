@@ -1,4 +1,4 @@
-// Unit 0x7F29890C-0x7F298D20: TVector3 (include/toshi/TVector3.h), as in
+// Unit 0x7F171FAC-0x7F172254: TVector3 (include/toshi/TVector3.h), as in
 // OpenBarnyard's TVector3.
 
 #include <new>
@@ -80,6 +80,15 @@ void TVector3::Lerp(const TVector3 &a_rcFinish, TFLOAT a_fT)
     x = (a_rcFinish.x - fX) * a_fT + fX;
     y = (a_rcFinish.y - fY) * a_fT + fY;
     z = (a_rcFinish.z - fZ) * a_fT + fZ;
+}
+
+TFLOAT TVector3::GetAngleBetweenVector(const TVector3 &a_rcVec) const
+{
+    TFLOAT fDot = x * a_rcVec.x + y * a_rcVec.y + z * a_rcVec.z;
+    TFLOAT fCos = fDot / (Magnitude() * a_rcVec.Magnitude());
+    if (1.0f < fCos)
+        return 0.0f;
+    return fn_7F1E77A8(fCos);
 }
 
 TBOOL TVector3::IsZero() const

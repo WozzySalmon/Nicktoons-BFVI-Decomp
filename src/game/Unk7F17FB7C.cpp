@@ -2,6 +2,7 @@
 // as in Nicktoons Unite! and OpenJPOG.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TScene.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TNullSceneResource.h"
@@ -14,8 +15,6 @@ void TScene::DeinitialiseClass() {}
 TClass TScene::ms_oClass("TScene", &TResource::ms_oClass, TScene::CreateTObject, TScene::CreateTObjectInPlace,
                        TScene::InitialiseClass, TScene::DeinitialiseClass, 0x10000,
                        sizeof(TScene), 16);
-
-TFLOAT TScene::UnkStripped() { return 0.0f; }
 
 TScene::TScene()
     : m_bInScene(TFALSE), m_uiSceneStamp(0), m_uiUnk34(0), m_uiUnk38(0), m_uiUnk3C(0), m_uiUnk40(0),

@@ -10,14 +10,6 @@
 #include "game/TUnk80135580.h"
 
 extern const TFLOAT lbl_80136CAC;
-extern const TFLOAT lbl_80062310[6];
-extern const TFLOAT lbl_80062290;
-extern const TFLOAT lbl_800622A0;
-extern const TFLOAT lbl_800622A4;
-extern const TFLOAT lbl_800622A8;
-extern const TFLOAT lbl_800622AC;
-extern const TFLOAT lbl_800622B0;
-extern const TFLOAT lbl_800622B4;
 extern TFLOAT lbl_801362B8;
 
 class TUnk7F10C694;
@@ -134,7 +126,7 @@ class TUnk7F10D260Init {
 public:
     TUnk7F10D260Init()
     {
-        lbl_801362B8 = lbl_80136CAC * lbl_80062310[0];
+        lbl_801362B8 = lbl_80136CAC * 0.8f;
     }
 };
 

@@ -2,6 +2,7 @@
 // the functions the TClass is built from, the destructor and the menu
 // insertion/removal handlers.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
 
@@ -21,12 +22,6 @@ struct TUnk7F05517CGlobal {
 
 extern TUnk7F05517CGlobal *lbl_80135224 __asm__("lbl_80135224");
 extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
-extern const TWCHAR lbl_8004D1D0[] __asm__("lbl_8004D1D0");
-extern const TWCHAR lbl_8004D1EC[] __asm__("lbl_8004D1EC");
-extern const TWCHAR lbl_8004D1F8[] __asm__("lbl_8004D1F8");
-extern const TWCHAR lbl_8004D204[] __asm__("lbl_8004D204");
-extern const TWCHAR lbl_8004D210[] __asm__("lbl_8004D210");
-extern const TWCHAR lbl_8004D220[] __asm__("lbl_8004D220");
 
 class AArtistMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -80,12 +75,12 @@ AArtistMenuState::~AArtistMenuState() {}
 
 void AArtistMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(lbl_8004D1D0, &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004D1EC, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004D1F8, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004D204, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004D210, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004D220, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\000c\000t\000 \0001\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\000c\000t\000 \0002\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\000c\000t\000 \0003\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000B\000o\000n\000u\000s\000 \0001\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000B\000o\000n\000u\000s\000 \0002\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();

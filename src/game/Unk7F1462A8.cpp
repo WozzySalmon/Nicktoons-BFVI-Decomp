@@ -180,5 +180,5 @@ T2DList<TUnk7F1462A8Item>::Iterator T2DList<TUnk7F1462A8Item>::Begin() const
 template <>
 TUINT T2DList<TUnk7F1462A8Item>::Size() const
 {
-    return T2GenericDList::UnkSizeSList();
+    return T2GenericDList::Size();
 }

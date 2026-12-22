@@ -9,7 +9,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TKernelInterface.h"
 
-extern TKernelInterface *g_pKernel __asm__("lbl_801356A4");
 extern TBOOL lbl_80135684;
 
 // The C library functions used here (in main.dol's .text).
@@ -346,7 +345,7 @@ void TScheduler::Update()
     if (!lbl_80135684)
         lbl_80135684 = TTRUE;
 
-    TFLOAT fDeltaTime = g_pKernel->GetSystemTimer()->m_fDelta;
+    TFLOAT fDeltaTime = TKernelInterface::GetSingleton()->GetSystemTimer()->m_fDelta;
     m_TotalTime += fDeltaTime;
     m_uiNumFrames += 1;
     m_DeltaTime = fDeltaTime;

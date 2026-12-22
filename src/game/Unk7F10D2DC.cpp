@@ -42,7 +42,7 @@ void TUnk7F10D2DC::Unk7F10EBF4()
 template <>
 TUINT T2DList<TUnk7F10E30CEntry>::Size() const
 {
-    return T2GenericDList::UnkSizeSList();
+    return T2GenericDList::Size();
 }
 
 template void T2DynamicVector<TUnk7F10E30CEntry *>::Clear();

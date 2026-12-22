@@ -1,6 +1,7 @@
 // Registers class TLightingNode.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TSceneObject.h"
 #include "toshi/TMatrix44.h"

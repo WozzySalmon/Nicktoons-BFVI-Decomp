@@ -1,6 +1,7 @@
 // Registers classes TShader, TMaterial and TMesh.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
@@ -71,12 +72,6 @@ TDEFINE_CLASS_NORUNTIME(TShader, TObject, 0x10000, 1);
 
 TDEFINE_CLASS_NORUNTIME(TMaterial, TObject, 0x10000, 1);
 
-TShader::TShader()
-{
-    m_State = 0;
-    sm_oShaderList.AddShader(this);
-}
-
 TDEFINE_CLASS_NORUNTIME(TMesh, TObject, 0x10000, 1);
 
 TShader::TShaderList TShader::sm_oShaderList;
@@ -120,6 +115,12 @@ void TShader::TShaderList::RemoveShader(TShader *a_pShader)
         pPrevShader = pCurrShader;
         pCurrShader = pCurrShader->m_pNextShader;
     }
+}
+
+TShader::TShader()
+{
+    m_State = 0;
+    sm_oShaderList.AddShader(this);
 }
 
 TShader::~TShader()

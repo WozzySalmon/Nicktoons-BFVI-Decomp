@@ -1,7 +1,5 @@
-// Unit 0x7F298D20-0x7F29999C: TVector4 (include/toshi/TVector4.h), as in
-// OpenToshi's TVector4. All functions but fn_7F299680 match, so the unit
-// isn't linked: the original has one more stack slot that also gets the
-// result, which no form tried gives.
+// Unit 0x7F172254-0x7F172F40: TVector4 (include/toshi/TVector4.h), as in
+// OpenToshi's TVector4.
 
 #include <new>
 #include "toshi/TVector4.h"
@@ -296,6 +294,11 @@ void TVector4::ClampLengthXZ(TFLOAT a_fMaxLength)
         x *= fScale;
         z *= fScale;
     }
+}
+
+void TVector4::UnkStripped()
+{
+    Set(0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 void TVector4::ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_rcVec2)

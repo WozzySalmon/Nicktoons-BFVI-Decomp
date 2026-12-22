@@ -176,8 +176,8 @@ public:
 
     virtual void OnDestroy();
     virtual void Flush();
-    virtual void StartFlush();
-    virtual void EndFlush();
+    virtual void StartFlush() {}
+    virtual void EndFlush() {}
     virtual TBOOL Create();
     virtual TBOOL Validate();
     virtual void Invalidate();
@@ -235,8 +235,6 @@ TClass ASpriteShaderHAL::ms_oClass("ASpriteShaderHAL", &ASpriteShader::ms_oClass
                        ASpriteShaderHAL::InitialiseClass, ASpriteShaderHAL::DeinitialiseClass, 0x10000,
                        sizeof(ASpriteShaderHAL), 16);
 
-ASpriteShaderHAL::~ASpriteShaderHAL() {}
-
 TClass *ASpriteMaterialHAL::GetClass() const { return &ms_oClass; }
 TObject *ASpriteMaterialHAL::CreateTObject() { return (TObject *)new ASpriteMaterialHAL(); }
 TObject *ASpriteMaterialHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASpriteMaterialHAL(); }
@@ -245,8 +243,6 @@ void ASpriteMaterialHAL::DeinitialiseClass() {}
 TClass ASpriteMaterialHAL::ms_oClass("ASpriteMaterialHAL", &ASpriteMaterial::ms_oClass, ASpriteMaterialHAL::CreateTObject, ASpriteMaterialHAL::CreateTObjectInPlace,
                        ASpriteMaterialHAL::InitialiseClass, ASpriteMaterialHAL::DeinitialiseClass, 0x10000,
                        sizeof(ASpriteMaterialHAL), 4);
-
-ASpriteMaterialHAL::~ASpriteMaterialHAL() {}
 
 TClass *ASpriteMeshHAL::GetClass() const { return &ms_oClass; }
 TObject *ASpriteMeshHAL::CreateTObject() { return (TObject *)new ASpriteMeshHAL(); }
@@ -257,30 +253,23 @@ TClass ASpriteMeshHAL::ms_oClass("ASpriteMeshHAL", &ASpriteMesh::ms_oClass, ASpr
                        ASpriteMeshHAL::InitialiseClass, ASpriteMeshHAL::DeinitialiseClass, 0x10000,
                        sizeof(ASpriteMeshHAL), 4);
 
-void ASpriteShaderHAL::Unk7F036B5C(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036B60(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036B64(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036B68(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036B6C(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036B70(TINT a_iUnk, TINT a_iUnk2) {}
-void ASpriteShaderHAL::Unk7F036B74(TINT a_iUnk, TINT a_iUnk2) {}
-void ASpriteShaderHAL::Unk7F036B78(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036B7C(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036BA0() {}
-void ASpriteShaderHAL::Render(void *a_pRenderPacket) {}
-void ASpriteShaderHAL::Flush() {}
-void ASpriteShaderHAL::StartFlush() {}
-void ASpriteShaderHAL::EndFlush() {}
-void ASpriteShaderHAL::Unk7F036BA4(TINT a_iUnk) {}
-void ASpriteShaderHAL::Unk7F036BA8() {}
-void ASpriteShaderHAL::Unk7F036BAC() {}
-
-void ASpriteMaterialHAL::PreRender() {}
-void ASpriteMaterialHAL::PostRender() {}
-
-TBOOL ASpriteMeshHAL::Render() { return TTRUE; }
-
 ASpriteShaderHAL::ASpriteShaderHAL() {}
+ASpriteShaderHAL::~ASpriteShaderHAL() {}
+
+TBOOL ASpriteShaderHAL::Create()
+{
+    TBOOL bCreated = ASpriteShader::Create();
+    if (bCreated) {
+        m_pLineMaterial = (ASpriteMaterial *)CreateMaterial("LineMat");
+        m_pFillMaterial = (ASpriteMaterial *)CreateMaterial("FillMat");
+        m_pLineMaterial->Create();
+        m_pFillMaterial->Create();
+        m_pLineMaterial->SetPrimitiveType(1);
+        m_pLineMaterial->SetBlendMode(1);
+        m_pFillMaterial->SetBlendMode(1);
+    }
+    return bCreated;
+}
 
 void ASpriteShaderHAL::OnDestroy()
 {
@@ -298,50 +287,6 @@ void ASpriteShaderHAL::Invalidate()
 {
     if (IsValidated())
         TShader::Invalidate();
-}
-
-void ASpriteShaderHAL::SetMaterial(ASpriteMaterial *a_pMaterial)
-{
-    ASpriteShader::SetMaterial(a_pMaterial);
-}
-
-void ASpriteShaderHAL::BeginMeshGeneration()
-{
-    ASpriteShader::BeginMeshGeneration();
-}
-
-void ASpriteShaderHAL::EndMeshGeneration()
-{
-    ASpriteShader::EndMeshGeneration();
-}
-
-ASpriteMeshHAL::ASpriteMeshHAL() {}
-
-ASpriteMeshHAL::~ASpriteMeshHAL() {}
-
-TBOOL ASpriteMeshHAL::Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices)
-{
-    m_iUnk10 = a_uiFlags;
-    m_State |= State_Created;
-    return TTRUE;
-}
-
-extern const TCHAR lbl_80047EC8[] __asm__("lbl_80047EC8");
-extern const TCHAR lbl_80047ED0[] __asm__("lbl_80047ED0");
-
-TBOOL ASpriteShaderHAL::Create()
-{
-    TBOOL bCreated = ASpriteShader::Create();
-    if (bCreated) {
-        m_pLineMaterial = (ASpriteMaterial *)CreateMaterial(lbl_80047EC8);
-        m_pFillMaterial = (ASpriteMaterial *)CreateMaterial(lbl_80047ED0);
-        m_pLineMaterial->Create();
-        m_pFillMaterial->Create();
-        m_pLineMaterial->SetPrimitiveType(1);
-        m_pLineMaterial->SetBlendMode(1);
-        m_pFillMaterial->SetBlendMode(1);
-    }
-    return bCreated;
 }
 
 ASpriteMesh *ASpriteShaderHAL::CreateMesh(TINT a_iUnk)
@@ -374,8 +319,56 @@ TMaterial *ASpriteShaderHAL::CreateMaterial(const TCHAR *a_szName)
     return pMaterial;
 }
 
+void ASpriteShaderHAL::Unk7F036B5C(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B60(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B64(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B68(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B6C(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B70(TINT a_iUnk, TINT a_iUnk2) {}
+void ASpriteShaderHAL::Unk7F036B74(TINT a_iUnk, TINT a_iUnk2) {}
+void ASpriteShaderHAL::Unk7F036B78(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036B7C(TINT a_iUnk) {}
+
+void ASpriteShaderHAL::SetMaterial(ASpriteMaterial *a_pMaterial)
+{
+    ASpriteShader::SetMaterial(a_pMaterial);
+}
+
+void ASpriteShaderHAL::Unk7F036BA0() {}
+void ASpriteShaderHAL::Unk7F036BA4(TINT a_iUnk) {}
+void ASpriteShaderHAL::Unk7F036BA8() {}
+void ASpriteShaderHAL::Unk7F036BAC() {}
+
+void ASpriteShaderHAL::BeginMeshGeneration()
+{
+    ASpriteShader::BeginMeshGeneration();
+}
+
+void ASpriteShaderHAL::EndMeshGeneration()
+{
+    ASpriteShader::EndMeshGeneration();
+}
+
+void ASpriteShaderHAL::Render(void *a_pRenderPacket) {}
+void ASpriteShaderHAL::Flush() {}
+
 ASpriteMaterialHAL::ASpriteMaterialHAL()
 {
     for (TUINT32 i = 0; i < 1; i++)
         m_auiUnk48[i] = 0;
 }
+
+ASpriteMaterialHAL::~ASpriteMaterialHAL() {}
+void ASpriteMaterialHAL::PreRender() {}
+void ASpriteMaterialHAL::PostRender() {}
+ASpriteMeshHAL::ASpriteMeshHAL() {}
+ASpriteMeshHAL::~ASpriteMeshHAL() {}
+
+TBOOL ASpriteMeshHAL::Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices)
+{
+    m_iUnk10 = a_uiFlags;
+    m_State |= State_Created;
+    return TTRUE;
+}
+
+TBOOL ASpriteMeshHAL::Render() { return TTRUE; }

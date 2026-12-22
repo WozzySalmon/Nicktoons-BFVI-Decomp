@@ -16,6 +16,8 @@ class APropCatapult : public TObject {
 public:
     static TClass ms_oClass;
 
+    const TCHAR *Unk7F11E8DC() { return "ALL_coconuke.trb"; } // its string is in every file with this class
+
     TUINT8 m_aUnk4[0x29c];
     TObject *m_pUnk2A0;
 };
@@ -66,6 +68,7 @@ public:
     virtual void Unk7F15DC40(TUnk7F159554Arg *a_pArg);
 
     void Unk7F159668(TObject *a_pOwner, TFLOAT a_fUnk);
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *AProjectileRipZipper::GetClass() const { return &ms_oClass; }
@@ -130,3 +133,5 @@ void AProjectileRipZipper::Unk7F15DC40(TUnk7F159554Arg *a_pArg)
         Unk7F15D2D4(1);
     }
 }
+
+TFLOAT AProjectileRipZipper::UnkStripped() { return -1.0f; }

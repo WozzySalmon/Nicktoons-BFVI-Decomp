@@ -105,13 +105,6 @@ public:
 };
 
 extern int lbl_8004B300[] __asm__("lbl_8004B300");
-extern float lbl_8004B780 __asm__("lbl_8004B780");
-extern float lbl_8004B784 __asm__("lbl_8004B784");
-extern float lbl_8004B788 __asm__("lbl_8004B788");
-extern float lbl_8004B78C __asm__("lbl_8004B78C");
-extern float lbl_8004B790 __asm__("lbl_8004B790");
-extern float lbl_8004B794 __asm__("lbl_8004B794");
-extern char lbl_8004B798[] __asm__("lbl_8004B798");
 extern int lbl_80135098 __asm__("lbl_80135098");
 extern int lbl_801351B4 __asm__("lbl_801351B4");
 extern int lbl_80135214 __asm__("lbl_80135214");

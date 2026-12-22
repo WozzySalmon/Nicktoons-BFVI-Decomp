@@ -17,8 +17,6 @@ public:
 
     virtual TBOOL Create();
 
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its 0.0f is left
-
     TBOOL m_bInScene;                    // 0x2C
     TUINT m_uiSceneStamp;                // 0x30
     TUINT m_uiUnk34;                     // 0x34

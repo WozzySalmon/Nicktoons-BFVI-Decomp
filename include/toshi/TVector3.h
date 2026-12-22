@@ -121,7 +121,7 @@ public:
     void Lerp(const TVector3 &a_rcStart, const TVector3 &a_rcFinish, TFLOAT a_fT);
     void Lerp(const TVector3 &a_rcFinish, TFLOAT a_fT);
     void RotateZ(TFLOAT a_fRotation);
-    TFLOAT GetAngleBetweenVector(const TVector3 &a_rcVec) const;
+    TFLOAT GetAngleBetweenVector(const TVector3 &a_rcVec) const TSTRIPPED;
     TBOOL IsZero() const TSTRIPPED;
 
     static const TVector3 VEC_ZERO;

@@ -324,11 +324,10 @@ void ASpriteShader::Unk7F036648(TINT a_iUnk)
     m_uiColour = a_iUnk;
 }
 
-extern const TCHAR lbl_80047BFC[] __asm__("lbl_80047BFC");
 
 const TCHAR *ASpriteShader::Unk7F036650()
 {
-    return lbl_80047BFC;
+    return "";
 }
 
 void ASpriteMaterial::SetBlendMode(TINT a_eBlendMode)

@@ -35,13 +35,8 @@ public:
     static TKeyframeLibrary *CreateFromData(const TCHAR *a_szName, TINT a_iNumTranslations, TINT a_iNumQuaternions, TINT a_iNumScales, const TVector3 &a_rcSomeVector);
     void Delete();
 
-    void SetName(const TCHAR *a_szName)
-    {
-        m_iNameLength = TStringManager::String8Length(a_szName);
-        if (m_iNameLength > 0x1C)
-            TUtil::Log("[ERROR] %s is to long, needs to be less then %d characters\n", a_szName, 0x1C);
-        TStringManager::String8Copy(m_szName, a_szName, -1);
-    }
+    // Defined in the file that uses it: no other has its "[ERROR]" text.
+    void SetName(const TCHAR *a_szName);
 
     static TVector4 ms_vTranslationScale __asm__("lbl_8007D630");
 

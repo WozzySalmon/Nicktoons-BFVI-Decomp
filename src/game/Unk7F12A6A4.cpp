@@ -107,19 +107,6 @@ struct TUnk7F12A6A4Target {
 };
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-extern TFLOAT lbl_800686A4;
-extern TFLOAT lbl_800686A8;
-extern TFLOAT lbl_800686AC;
-extern TFLOAT lbl_800686D4;
-extern TFLOAT lbl_800686D8;
-extern TFLOAT lbl_800686DC;
-extern TFLOAT lbl_800686E0;
-extern TFLOAT lbl_800686E8;
-extern TFLOAT lbl_800686EC;
-extern TFLOAT lbl_800686F0;
-extern TFLOAT lbl_800686F4;
-extern TFLOAT lbl_800686F8;
-extern TFLOAT lbl_800686FC;
 extern TFLOAT lbl_80136CAC;
 extern TINT lbl_8007D604[];
 extern TBOOL lbl_801362CC;

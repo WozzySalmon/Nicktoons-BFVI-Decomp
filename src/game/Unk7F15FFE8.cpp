@@ -8,51 +8,56 @@
 
 class AAIBaseSchedules : public TObject {
     TDECLARE_CLASS();
+
+public:
+    // Named after the schedules' own names ("BASE_Idle"...).
+    static const TScheduleTask ms_aIdle[];
+    static const TScheduleTask ms_aFidget[];
+    static const TScheduleTask ms_aPatrol[];
+    static const TScheduleTask ms_aRecoil[];
+    static const TScheduleTask ms_aAttack[];
+    static const TScheduleTask ms_aBlock[];
+    static const TScheduleTask ms_aGotoLeader[];
+    static const TScheduleTask ms_aGotoGoal[];
+    static const TScheduleTask ms_aFlee[];
+    static const TScheduleTask ms_aDeath[];
 };
 
 TClass *AAIBaseSchedules::GetClass() const { return &ms_oClass; }
 TObject *AAIBaseSchedules::CreateTObject() { return (TObject *)new AAIBaseSchedules(); }
 TObject *AAIBaseSchedules::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIBaseSchedules(); }
+extern TScheduleTable s_aSchedules __asm__("lbl_800CF9EC");
+
+// Each schedule's tasks: the task's number and its time (-1: no limit).
+const TScheduleTask AAIBaseSchedules::ms_aIdle[] = { { 13, 0.3f } };
+const TScheduleTask AAIBaseSchedules::ms_aFidget[] = { { 15, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aPatrol[] = { { 0, 0.0f }, { 4, 2.0f }, { 13, 2.3f } };
+const TScheduleTask AAIBaseSchedules::ms_aRecoil[] = { { 5, 0.0f }, { 6, -1.0f }, { 7, 0.5f } };
+const TScheduleTask AAIBaseSchedules::ms_aAttack[] = { { 10, 0.0f }, { 8, -1.0f }, { 9, 0.05f }, { 11, -1.0f }, { 12, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aBlock[] = { { 5, 0.0f }, { 16, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aGotoLeader[] = { { 1, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aGotoGoal[] = { { 4, 2.5f } };
+const TScheduleTask AAIBaseSchedules::ms_aFlee[] = { { 2, 3.0f }, { 12, 0.5f } };
+const TScheduleTask AAIBaseSchedules::ms_aDeath[] = { { 5, 0.0f }, { 17, -1.0f } };
+
+void AAIBaseSchedules::InitialiseClass()
+{
+    s_aSchedules.m_iBase = 1;
+    s_aSchedules.m_aEntries[1 - s_aSchedules.m_iBase].Set(1, ms_aIdle, 1, 0, "BASE_Idle");
+    s_aSchedules.m_aEntries[2 - s_aSchedules.m_iBase].Set(2, ms_aFidget, 1, 0, "BASE_Fidget");
+    s_aSchedules.m_aEntries[3 - s_aSchedules.m_iBase].Set(3, ms_aPatrol, 3, 1, "BASE_Patrol");
+    s_aSchedules.m_aEntries[4 - s_aSchedules.m_iBase].Set(4, ms_aRecoil, 3, 4, "BASE_Recoil");
+    s_aSchedules.m_aEntries[5 - s_aSchedules.m_iBase].Set(5, ms_aAttack, 5, 2, "BASE_Attack");
+    s_aSchedules.m_aEntries[6 - s_aSchedules.m_iBase].Set(6, ms_aBlock, 2, 5, "BASE_Block");
+    s_aSchedules.m_aEntries[7 - s_aSchedules.m_iBase].Set(7, ms_aGotoLeader, 1, 1, "BASE_GotoLeader");
+    s_aSchedules.m_aEntries[8 - s_aSchedules.m_iBase].Set(8, ms_aGotoGoal, 1, 1, "BASE_GotoGoal");
+    s_aSchedules.m_aEntries[9 - s_aSchedules.m_iBase].Set(9, ms_aFlee, 2, 1, "BASE_Flee");
+    s_aSchedules.m_aEntries[10 - s_aSchedules.m_iBase].Set(10, ms_aDeath, 2, 6, "BASE_Death");
+}
+
 void AAIBaseSchedules::DeinitialiseClass() {}
 TClass AAIBaseSchedules::ms_oClass("AAIBaseSchedules", &TObject::ms_oClass, AAIBaseSchedules::CreateTObject, AAIBaseSchedules::CreateTObjectInPlace,
                        AAIBaseSchedules::InitialiseClass, AAIBaseSchedules::DeinitialiseClass, 0x10000,
                        sizeof(AAIBaseSchedules), 4);
 
-TScheduleTable s_aSchedules __asm__("lbl_800CF9EC");
-
-extern const TScheduleTask lbl_80136C88[] __asm__("lbl_80136C88");
-extern const TScheduleTask lbl_80136C90[] __asm__("lbl_80136C90");
-extern const TScheduleTask lbl_80072154[] __asm__("lbl_80072154");
-extern const TScheduleTask lbl_8007216C[] __asm__("lbl_8007216C");
-extern const TScheduleTask lbl_80072184[] __asm__("lbl_80072184");
-extern const TScheduleTask lbl_800721AC[] __asm__("lbl_800721AC");
-extern const TScheduleTask lbl_80136C98[] __asm__("lbl_80136C98");
-extern const TScheduleTask lbl_80136CA0[] __asm__("lbl_80136CA0");
-extern const TScheduleTask lbl_800721BC[] __asm__("lbl_800721BC");
-extern const TScheduleTask lbl_800721CC[] __asm__("lbl_800721CC");
-
-extern const TCHAR lbl_800721DC[] __asm__("lbl_800721DC");
-extern const TCHAR lbl_800721E8[] __asm__("lbl_800721E8");
-extern const TCHAR lbl_800721F4[] __asm__("lbl_800721F4");
-extern const TCHAR lbl_80072200[] __asm__("lbl_80072200");
-extern const TCHAR lbl_8007220C[] __asm__("lbl_8007220C");
-extern const TCHAR lbl_80072218[] __asm__("lbl_80072218");
-extern const TCHAR lbl_80072224[] __asm__("lbl_80072224");
-extern const TCHAR lbl_80072234[] __asm__("lbl_80072234");
-extern const TCHAR lbl_80072244[] __asm__("lbl_80072244");
-extern const TCHAR lbl_80072250[] __asm__("lbl_80072250");
-
-void AAIBaseSchedules::InitialiseClass()
-{
-    s_aSchedules.m_iBase = 1;
-    s_aSchedules.m_aEntries[1 - s_aSchedules.m_iBase].Set(1, lbl_80136C88, 1, 0, lbl_800721DC);
-    s_aSchedules.m_aEntries[2 - s_aSchedules.m_iBase].Set(2, lbl_80136C90, 1, 0, lbl_800721E8);
-    s_aSchedules.m_aEntries[3 - s_aSchedules.m_iBase].Set(3, lbl_80072154, 3, 1, lbl_800721F4);
-    s_aSchedules.m_aEntries[4 - s_aSchedules.m_iBase].Set(4, lbl_8007216C, 3, 4, lbl_80072200);
-    s_aSchedules.m_aEntries[5 - s_aSchedules.m_iBase].Set(5, lbl_80072184, 5, 2, lbl_8007220C);
-    s_aSchedules.m_aEntries[6 - s_aSchedules.m_iBase].Set(6, lbl_800721AC, 2, 5, lbl_80072218);
-    s_aSchedules.m_aEntries[7 - s_aSchedules.m_iBase].Set(7, lbl_80136C98, 1, 1, lbl_80072224);
-    s_aSchedules.m_aEntries[8 - s_aSchedules.m_iBase].Set(8, lbl_80136CA0, 1, 1, lbl_80072234);
-    s_aSchedules.m_aEntries[9 - s_aSchedules.m_iBase].Set(9, lbl_800721BC, 2, 1, lbl_80072244);
-    s_aSchedules.m_aEntries[10 - s_aSchedules.m_iBase].Set(10, lbl_800721CC, 2, 6, lbl_80072250);
-}
+TScheduleTable s_aSchedules;

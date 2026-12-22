@@ -144,6 +144,8 @@ public:
     virtual void UnkSlot37();
     virtual void UnkSlot38();
     virtual void UnkSlot39();
+
+    const TCHAR *Unk7F11E8DC() { return "ALL_coconuke.trb"; } // its string is in every file with this class
 };
 
 class TUnk7F0C4B38Result {
@@ -190,6 +192,7 @@ public:
     virtual void Unk7F15DC3C() __asm__("fn_7F15BE88");
     AProjectileVortexOozeBall() __asm__("fn_7F15BBDC");
     void Unk7F15BCAC(TFLOAT a_fValue);
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TVector4 m_vUnk2E0;
 };
@@ -284,3 +287,5 @@ void AProjectileVortexOozeBall::Unk7F15DC3C()
 
     Unk7F15D2D4(1);
 }
+
+TFLOAT AProjectileVortexOozeBall::UnkStripped() { return -1.0f; }

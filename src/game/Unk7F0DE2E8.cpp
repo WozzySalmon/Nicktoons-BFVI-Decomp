@@ -7,7 +7,6 @@
 #include "game/TUnk7F0CFlags.h"
 
 extern TUINT8 lbl_800CD7C0[0x14];
-extern TFLOAT lbl_8005B6C0[];
 
 struct TUnk3F4 {
     TUINT8 m_aUnk00[0x40];
@@ -326,7 +325,7 @@ TINT ARockMonster::Unk7F0DF66C() { return 6; }
 
 TINT ARockMonster::Unk7F0DF058()
 {
-    m_fUnk200 = lbl_8005B6C0[0];
+    m_fUnk200 = 3.5f;
     m_iUnk1FC++;
     return 0;
 }

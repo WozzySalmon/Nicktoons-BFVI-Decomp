@@ -5,10 +5,28 @@
 #include "toshi/THPTimer.h"
 #include "toshi/TNodeList.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TString8.h"
 
-class TKernelInterfaceDLL;
 class TScheduler;
-class TString8;
+
+// Toshi's DLL (OpenJPOG's TDLL). The code is in lib/vmtext_libs.
+class TDLL {
+public:
+    TDLL();
+    virtual ~TDLL();
+
+    TBOOL Load(const TString8 &a_rFileName) __asm__("fn_7F190260");
+    const TString8 &GetFileName() const __asm__("fn_7F19026C");
+
+    TString8 m_oFileName; // 0x0
+    TINT m_iUnk0C;        // 0xC
+};
+
+class TKernelInterfaceDLL : public TDLL, public TNodeList<TKernelInterfaceDLL>::TNode {
+public:
+    TKernelInterfaceDLL() {}
+    virtual ~TKernelInterfaceDLL() {}
+};
 
 class TKernelInterface : public TSingleton<TKernelInterface> {
 public:

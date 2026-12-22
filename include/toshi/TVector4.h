@@ -110,6 +110,9 @@ public:
     void ClampLength(TFLOAT a_fMaxLength);
     void ClampLengthXZ(TFLOAT a_fMaxLength);
     TBOOL IsNormalised(TFLOAT a_fVal) const;
+    // Removed by the linker; only its 0.0f and 1.0f are left. What it did is
+    // unknown.
+    void UnkStripped() TSTRIPPED;
     void ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_rcVec2);
     // Returns a unit vector perpendicular to a_rcVec, with x or y 0 (the
     // larger of |x| and |y| stays). Static and by value: callers pass the

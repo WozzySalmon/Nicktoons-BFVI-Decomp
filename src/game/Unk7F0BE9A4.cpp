@@ -27,9 +27,6 @@ struct TUnk80135518 {
 };
 
 extern TUnk80135518 *lbl_80135518 __asm__("lbl_80135518");
-extern const TCHAR lbl_8005720C[] __asm__("lbl_8005720C");
-extern const TFLOAT lbl_80057280 __asm__("lbl_80057280");
-extern const TFLOAT lbl_800572F0 __asm__("lbl_800572F0");
 extern TTRB *lbl_8013551C __asm__("lbl_8013551C");
 
 class TUnk7F0BE9A4 {
@@ -184,7 +181,7 @@ TBOOL TUnk7F0C1BE8::Unk7F0C1D40(const TVector4 &a_rcVec)
 TINT TUnk7F0C1BE8::Unk7F0C1C1C(TINT a_iId)
 {
     if (m_pUnk04 != TNULL)
-        m_pUnk04->Unk7F0C9FFC(a_iId, TVector4::VEC_ZERO, lbl_8005720C);
+        m_pUnk04->Unk7F0C9FFC(a_iId, TVector4::VEC_ZERO, "");
     return 0;
 }
 
@@ -207,7 +204,7 @@ public:
 TINT TUnk7F0C1B4C::Unk7F0C1B80(TINT a_iId)
 {
     if (m_pUnk04 != TNULL)
-        m_pUnk04->Unk7F0C9FFC(a_iId, TVector4::VEC_ZERO, lbl_8005720C);
+        m_pUnk04->Unk7F0C9FFC(a_iId, TVector4::VEC_ZERO, "");
     return 0;
 }
 

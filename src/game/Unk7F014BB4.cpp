@@ -414,7 +414,7 @@ TBOOL T2DynamicObjectPool<ASoundCommand>::CanAllocate(TUINT a_uiSize) const
 template <>
 TUINT T2DList<ASoundVoicePart>::Size() const
 {
-    return T2GenericDList::UnkSizeSList();
+    return T2GenericDList::Size();
 }
 
 template void *T2DynamicObjectPool<ASoundVoicePart>::Malloc(TUINT);
