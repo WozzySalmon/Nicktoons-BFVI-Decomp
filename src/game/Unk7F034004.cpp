@@ -55,13 +55,13 @@ public:
 
 class ASysShader : public TShader {
 public:
-    ASysShader() __asm__("fn_7F0337A8");
+    ASysShader() __asm__("__10ASysShader");
     virtual ~ASysShader();
-    virtual void *Unk7F033F60() __asm__("fn_7F033F60");
+    virtual void *Unk7F033F60() __asm__("GetShaderPrefix__10ASysShader");
     virtual ASysMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual ASysMesh *CreateMesh(const TCHAR *a_szName) = 0;
-    virtual TBOOL IsLightScattering() __asm__("fn_7F033F54");
-    virtual void SetLightScattering(TBOOL a_bEnabled) __asm__("fn_7F033F5C");
+    virtual TBOOL IsLightScattering() __asm__("IsLightScattering__10ASysShader");
+    virtual void SetLightScattering(TBOOL a_bEnabled) __asm__("SetLightScattering__10ASysShaderi");
 
     static TClass ms_oClass;
 
@@ -86,11 +86,11 @@ public:
 
 class ASysMaterial : public TMaterial {
 public:
-    ASysMaterial() __asm__("fn_7F03381C");
+    ASysMaterial() __asm__("__12ASysMaterial");
     virtual ~ASysMaterial();
-    virtual TBOOL Create() __asm__("fn_7F033F8C");
-    virtual TBOOL Create(TINT a_eBlendMode) __asm__("fn_7F033F6C");
-    virtual void SetBlendMode(TINT a_eBlendMode) __asm__("fn_7F0338AC");
+    virtual TBOOL Create() __asm__("Create__12ASysMaterial");
+    virtual TBOOL Create(TINT a_eBlendMode) __asm__("Create__12ASysMateriali");
+    virtual void SetBlendMode(TINT a_eBlendMode) __asm__("SetBlendMode__12ASysMateriali");
     static TClass ms_oClass;
 
     TUINT8 m_aUnk4C[0x10]; // 0x4c
@@ -100,16 +100,16 @@ public:
 
 class ASysMesh : public TMesh {
 public:
-    ASysMesh() __asm__("fn_7F0338B4");
+    ASysMesh() __asm__("__8ASysMesh");
     virtual ~ASysMesh();
-    virtual TBOOL Validate() __asm__("fn_7F033984");
-    virtual void Invalidate() __asm__("fn_7F033A44");
-    virtual TBOOL CreatePools(TUINT32 a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices) __asm__("fn_7F033A88");
-    virtual TBOOL Create(void *a_pUnk, const TCHAR *a_szName) __asm__("fn_7F033AE0");
-    virtual TBOOL Lock(void *a_pLockBuffer) __asm__("fn_7F033CC0");
-    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices) __asm__("fn_7F033D50");
-    virtual void *GetVertexPool() __asm__("fn_7F033DEC");
-    virtual void *GetIndexPool() __asm__("fn_7F033DF4");
+    virtual TBOOL Validate() __asm__("Validate__8ASysMesh");
+    virtual void Invalidate() __asm__("Invalidate__8ASysMesh");
+    virtual TBOOL CreatePools(TUINT32 a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices) __asm__("CreatePools__8ASysMeshUlUsUs");
+    virtual TBOOL Create(void *a_pUnk, const TCHAR *a_szName) __asm__("Create__8ASysMeshPvPCc");
+    virtual TBOOL Lock(void *a_pLockBuffer) __asm__("Lock__8ASysMeshRQ28ASysMesh10LockBuffer");
+    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices) __asm__("Unlock__8ASysMeshUsUs");
+    virtual void *GetVertexPool() __asm__("GetVertexPool__8ASysMesh");
+    virtual void *GetIndexPool() __asm__("GetIndexPool__8ASysMesh");
     virtual void SetZBias(TINT a_iZBias) = 0;
     static TClass ms_oClass;
 

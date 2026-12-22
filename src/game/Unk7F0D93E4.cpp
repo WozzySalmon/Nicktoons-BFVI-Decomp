@@ -251,10 +251,10 @@ public:
 class TUnk7F0DA93C : public TUnk7F0DDC88Base {
 public:
     virtual ~TUnk7F0DA93C();
-    virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("fn_7F0DADEC");
+    virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("UnkSlot05__12TUnk7F0DA93Ci");
     virtual TBOOL UnkSlot8(TINT a_iState) __asm__("UnkSlot08__12TUnk7F0DA93Ci");
     virtual void UnkSlot9(TINT a_iState, TFLOAT a_fDelta) __asm__("UnkSlot09__12TUnk7F0DA93Cif");
-    virtual void UnkSlot11(TINT a_iState, TBOOL a_bUnk) __asm__("fn_7F0DADB8");
+    virtual void UnkSlot11(TINT a_iState, TBOOL a_bUnk) __asm__("UnkSlot11__12TUnk7F0DA93Cii");
 };
 
 class TUnk7F0D98B4 : public TUnk7F0DA93C {

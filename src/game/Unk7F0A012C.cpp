@@ -32,7 +32,7 @@ public:
     TUnk7F09FD08() __asm__("fn_7F09FD08");
     void Init(TUnk7F09FC5C *a_pDesc) __asm__("fn_7F09FD40");
     TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F09FDBC");
-    void Unk7F09FFF4() __asm__("fn_7F09FFF4");
+    void Unk7F09FFF4() __asm__("Unk7F09FFF4__12TUnk7F09FD08");
 
     TUINT8 m_aUnk00[0x40];
     TUnk7F09FC5C *m_pDesc;      // 0x40

@@ -18,7 +18,7 @@ public:
     void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
     void Unk7F06BF5C(TBOOL a_bUnk) __asm__("fn_7F06BF5C");
     void Unk7F06C248() __asm__("fn_7F06C248");
-    void Unk7F06C534() __asm__("fn_7F06C534");
+    void Unk7F06C534() __asm__("Unk7F06C534__12TUnk7F06B4D4");
     void Unk7F06C580(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
     void Unk7F06C664(TINT a_iValue) __asm__("fn_7F06C664");
     void Unk7F06C818() __asm__("fn_7F06C818");

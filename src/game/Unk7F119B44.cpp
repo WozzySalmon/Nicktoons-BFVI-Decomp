@@ -171,8 +171,8 @@ public:
     virtual void Vfn_50() __asm__("Unk7F0C4A5C__11ACharEntity");
     virtual void Vfn_51() __asm__("fn_7F1078A0");
     virtual void Vfn_52() __asm__("fn_7F107AE4");
-    virtual void Vfn_53() __asm__("fn_7F11709C");
-    virtual void Vfn_54() __asm__("fn_7F1170E4");
+    virtual void Vfn_53() __asm__("Unk7F11709C__4ASam");
+    virtual void Vfn_54() __asm__("Unk7F1170E4__4ASam");
     virtual void Vfn_55() __asm__("fn_7F0C2F78");
     virtual void Vfn_56() __asm__("fn_7F0C3440");
     virtual void Vfn_57() __asm__("fn_7F1073D8");

@@ -63,7 +63,7 @@ public:
 
 class TUnk7F0DDC88 {
 public:
-    TUnk7F0DDC88(ATurfGruntMelee *a_pOwner) __asm__("fn_7F0DDC88");
+    TUnk7F0DDC88(ATurfGruntMelee *a_pOwner) __asm__("__12TUnk7F0DDC88");
     TUINT8 m_aUnk[0x4c];
 };
 

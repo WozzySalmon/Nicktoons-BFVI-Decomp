@@ -71,9 +71,9 @@ void fn_80013F34(TUINT32 a_ui0, TUINT32 a_ui1) __asm__("fn_80013F34");
 
 class ASkinShader : public TShader, public TSingleton<ASkinShader> {
 public:
-    ASkinShader() __asm__("fn_7F0378E0");
+    ASkinShader() __asm__("__11ASkinShader");
     virtual ~ASkinShader();
-    virtual const TCHAR *GetShaderPrefix() __asm__("fn_7F037C94");
+    virtual const TCHAR *GetShaderPrefix() __asm__("GetShaderPrefix__11ASkinShader");
     virtual void EnableRenderEnvMap(TBOOL a_bEnable) __asm__("EnableRenderEnvMap__11ASkinShaderi");
     virtual TBOOL IsHighEndSkinning() __asm__("IsHighEndSkinning__11ASkinShader");
     virtual void EnableHighEndSkinning(TBOOL a_bEnable) __asm__("EnableHighEndSkinning__11ASkinShaderi");
@@ -103,15 +103,15 @@ public:
 
 class ASkinMaterial : public TMaterial {
 public:
-    ASkinMaterial() __asm__("fn_7F037974");
+    ASkinMaterial() __asm__("__13ASkinMaterial");
     virtual ~ASkinMaterial();
-    virtual TBOOL Create() __asm__("fn_7F037CF0");
+    virtual TBOOL Create() __asm__("Create__13ASkinMaterial");
     virtual TBOOL Create(TINT a_eBlendMode)
     {
         SetBlendMode(a_eBlendMode, 0);
         return TMaterial::Create();
     }
-    virtual void SetBlendMode(TINT a_eBlendMode, TINT a_iUnk) __asm__("fn_7F0379F0");
+    virtual void SetBlendMode(TINT a_eBlendMode, TINT a_iUnk) __asm__("SetBlendMode__13ASkinMaterialii");
     virtual void Unk7F037CEC(TINT a_iUnk, TINT a_iIndex) __asm__("fn_7F037CEC");
 
     TINT m_eBlendMode;
@@ -122,9 +122,9 @@ public:
 
 class ASkinMesh : public TMesh {
 public:
-    ASkinMesh() __asm__("fn_7F037A1C");
+    ASkinMesh() __asm__("__9ASkinMesh");
     virtual ~ASkinMesh();
-    virtual void OnDestroy() __asm__("fn_7F037AA0");
+    virtual void OnDestroy() __asm__("OnDestroy__9ASkinMesh");
 
     TUINT32 m_uiUnk10;
     TMaterial *m_pUnk14;

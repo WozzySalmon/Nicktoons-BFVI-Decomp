@@ -114,7 +114,7 @@ public:
     virtual void Unk7F0E7DCC() __asm__("fn_7F0CC7D0");
     virtual void Unk7F0C23A4() __asm__("fn_7F0C23A4");
     virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0CCBB0() __asm__("fn_7F0CCBB0");
+    virtual void Unk7F0CCBB0() __asm__("Unk7F0CCBB0__6AEnemyi");
     virtual void Unk7F0C4280() __asm__("fn_7F0C4280");
     virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
     virtual void Unk7F0C289C() __asm__("fn_7F0C289C");
@@ -128,7 +128,7 @@ public:
     virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
     virtual void Unk7F0C4A08() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void Unk7F0C4A10() __asm__("Unk7F0C4A10__11ACharEntity");
-    virtual void Unk7F0CE2BC() __asm__("fn_7F0CE2BC");
+    virtual void Unk7F0CE2BC() __asm__("Unk7F0CE2BC__6AEnemy");
     virtual void Unk7F0CED54() __asm__("fn_7F0CED54");
     virtual void Unk7F0C29C4() __asm__("fn_7F0C29C4");
     virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
@@ -161,7 +161,7 @@ public:
 
 class ASandGrunt : public AEnemy {
 public:
-    TBOOL Unk7F0DA534() __asm__("fn_7F0DA534");
+    TBOOL Unk7F0DA534() __asm__("Unk7F0DA534__10ASandGrunt");
     TBOOL Unk7F0DA53C(const TVector4 &a_rVec) __asm__("fn_7F0DA53C");
 
     TFLOAT m_fUnk1F0;

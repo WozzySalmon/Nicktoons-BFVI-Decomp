@@ -129,6 +129,34 @@ public:
     TMaterial *m_pUnk14;
 };
 
+inline void ASkinShader::EnableRenderEnvMap(TBOOL a_bEnable) {}
+inline TBOOL ASkinShader::IsHighEndSkinning() { return TTRUE; }
+inline void ASkinShader::EnableHighEndSkinning(TBOOL a_bEnable) {}
+inline TBOOL ASkinShader::IsCapableHighEndSkinning() { return TTRUE; }
+inline TBOOL ASkinShader::IsLightScattering() { return TFALSE; }
+inline void ASkinShader::SetLightScattering(TBOOL a_bEnable) {}
+inline TBOOL ASkinShader::IsAlphaBlendMaterial() { return TFALSE; }
+inline void ASkinShader::SetAlphaBlendMaterial(TBOOL a_bEnable) {}
+inline void ASkinShader::EnableClouds(TBOOL a_bEnable) {}
+inline TBOOL ASkinShader::IsEnabledClouds() { return TFALSE; }
+inline TBOOL ASkinShader::IsCapablePointLights() { return TFALSE; }
+inline void ASkinShader::SetPointLights(TBOOL a_bEnable) {}
+inline TBOOL ASkinShader::IsPointLightsEnabled() { return TFALSE; }
+inline const TCHAR *ASkinShader::GetShaderPrefix() { return "ss_"; }
+
+inline TBOOL ASkinMaterial::Create(BLENDMODE a_eBlendMode)
+{
+    SetBlendMode(a_eBlendMode, TFALSE);
+    return TMaterial::Create();
+}
+
+inline void ASkinMaterial::Unk7F037CEC(TINT, TINT) {}
+
+inline TBOOL ASkinMaterial::Create()
+{
+    return TMaterial::Create();
+}
+
 TDEFINE_CLASS_NORUNTIME(ASkinShader, TShader, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ASkinMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ASkinMesh, TMesh, 0x10000, 1);
@@ -177,32 +205,4 @@ void ASkinMesh::OnDestroy()
     if (m_pUnk14 != TNULL)
         AModelLoader::DestroyMaterial(m_pUnk14);
     TMesh::OnDestroy();
-}
-
-inline const TCHAR *ASkinShader::GetShaderPrefix() { return "ss_"; }
-inline void ASkinShader::EnableRenderEnvMap(TBOOL a_bEnable) {}
-inline TBOOL ASkinShader::IsHighEndSkinning() { return TTRUE; }
-inline void ASkinShader::EnableHighEndSkinning(TBOOL a_bEnable) {}
-inline TBOOL ASkinShader::IsCapableHighEndSkinning() { return TTRUE; }
-inline TBOOL ASkinShader::IsLightScattering() { return TFALSE; }
-inline void ASkinShader::SetLightScattering(TBOOL a_bEnable) {}
-inline TBOOL ASkinShader::IsAlphaBlendMaterial() { return TFALSE; }
-inline void ASkinShader::SetAlphaBlendMaterial(TBOOL a_bEnable) {}
-inline void ASkinShader::EnableClouds(TBOOL a_bEnable) {}
-inline TBOOL ASkinShader::IsEnabledClouds() { return TFALSE; }
-inline TBOOL ASkinShader::IsCapablePointLights() { return TFALSE; }
-inline void ASkinShader::SetPointLights(TBOOL a_bEnable) {}
-inline TBOOL ASkinShader::IsPointLightsEnabled() { return TFALSE; }
-
-inline TBOOL ASkinMaterial::Create(BLENDMODE a_eBlendMode)
-{
-    SetBlendMode(a_eBlendMode, TFALSE);
-    return TMaterial::Create();
-}
-
-inline void ASkinMaterial::Unk7F037CEC(TINT, TINT) {}
-
-inline TBOOL ASkinMaterial::Create()
-{
-    return TMaterial::Create();
 }

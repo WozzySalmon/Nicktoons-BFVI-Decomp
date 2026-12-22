@@ -37,7 +37,7 @@ class TUnkMenu {
 public:
     void fn_7F06BF5C(TBOOL a_bFlag) __asm__("fn_7F06BF5C");
     TBOOL fn_7F06CBE0() __asm__("fn_7F06CBE0");
-    void fn_7F06C534() __asm__("fn_7F06C534");
+    void fn_7F06C534() __asm__("Unk7F06C534__12TUnk7F06B4D4");
     void Hide() { m_uiFlags &= ~1u; }
     TINT GetUnk140() const { return m_iUnk140; }
 

@@ -15,6 +15,8 @@ TClass TScene::ms_oClass("TScene", &TResource::ms_oClass, TScene::CreateTObject,
                        TScene::InitialiseClass, TScene::DeinitialiseClass, 0x10000,
                        sizeof(TScene), 16);
 
+TFLOAT TScene::UnkStripped() { return 0.0f; }
+
 TScene::TScene()
     : m_bInScene(TFALSE), m_uiSceneStamp(0), m_uiUnk34(0), m_uiUnk38(0), m_uiUnk3C(0), m_uiUnk40(0),
       m_fDeltaTime(0.0f), m_fAbsTime(0.0f)

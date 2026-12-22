@@ -30,7 +30,7 @@ public:
     virtual void UnkSlot9() __asm__("fn_7F0CC7D0");
     virtual void UnkSlot10() __asm__("fn_7F0C23A4");
     virtual void UnkSlot11() __asm__("fn_7F0C27FC");
-    virtual void Unk12(TBOOL a_bUnk) __asm__("fn_7F0CCBB0");
+    virtual void Unk12(TBOOL a_bUnk) __asm__("Unk7F0CCBB0__6AEnemyi");
     virtual void UnkSlot13() __asm__("fn_7F0C4280");
     virtual void UnkSlot14() __asm__("fn_7F0C2870");
     virtual void UnkSlot15() __asm__("fn_7F0C289C");
@@ -44,7 +44,7 @@ public:
     virtual void UnkSlot23() __asm__("fn_7F0CC1B8");
     virtual void UnkSlot24() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void UnkSlot25() __asm__("Unk7F0C4A10__11ACharEntity");
-    virtual void UnkSlot26() __asm__("fn_7F0CE2BC");
+    virtual void UnkSlot26() __asm__("Unk7F0CE2BC__6AEnemy");
     virtual void UnkSlot27() __asm__("fn_7F0CED54");
     virtual void UnkSlot28() __asm__("fn_7F0C29C4");
     virtual void UnkSlot29() __asm__("Unk7F0C2990__11ABaseEntity");
@@ -85,9 +85,9 @@ public:
     virtual void UnkSlot64() __asm__("fn_7F0CD31C");
     virtual void UnkSlot65() __asm__("Unk7F0C4A88__11ACharEntity");
     virtual void UnkSlot66() __asm__("Unk7F0C4A94__11ACharEntity");
-    virtual void UnkSlot67() __asm__("fn_7F0CE4F0");
+    virtual void UnkSlot67() __asm__("Unk7F0CE4F0__6AEnemy");
     virtual void UnkSlot68() __asm__("fn_7F0CE514");
-    virtual void UnkSlot69() __asm__("fn_7F0CE5BC");
+    virtual void UnkSlot69() __asm__("Unk7F0CE5BC__6AEnemy");
     virtual void UnkSlot70() __asm__("fn_7F0CE5E0");
     virtual void UnkSlot71() __asm__("fn_7F0CE63C");
     virtual void UnkSlot72() __asm__("Unk7F0CF0CC__6AEnemy");
@@ -108,14 +108,14 @@ public:
     virtual void UnkSlot87() __asm__("Unk7F0CF0A0__6AEnemy");
     virtual void UnkSlot88() __asm__("Unk7F0CED44__6AEnemy");
     virtual void UnkSlot89() __asm__("fn_7F0CE184");
-    virtual void UnkSlot90() __asm__("fn_7F0CF0AC");
+    virtual void UnkSlot90() __asm__("Unk7F0CF0AC__6AEnemyi");
     virtual void UnkSlot91() __asm__("Unk7F0CF0BC__6AEnemy");
     virtual void UnkSlot92() __asm__("Unk7F0CF0C4__6AEnemy");
     virtual void UnkSlot93() __asm__("Unk7F0CCE74__6AEnemy");
     virtual void UnkSlot94() __asm__("fn_7F0CCC30");
     virtual void UnkSlot95() __asm__("fn_7F0CCC80");
-    virtual void UnkSlot96() __asm__("fn_7F0CE580");
-    virtual void UnkSlot97() __asm__("fn_7F0CE5A4");
+    virtual void UnkSlot96() __asm__("Unk7F0CE580__6AEnemy");
+    virtual void UnkSlot97() __asm__("Unk7F0CE5A4__6AEnemy");
     virtual void UnkSlot98() __asm__("Unk7F0CF0D4__6AEnemy");
     virtual void UnkSlot99() __asm__("Unk7F0CF0D8__6AEnemy");
     virtual void Unk7F0DD1C4();
@@ -123,7 +123,7 @@ public:
     virtual void UnkSlot102() __asm__("Unk7F0CF0EC__6AEnemy");
     virtual void UnkSlot103() __asm__("Unk7F0CF0F0__6AEnemy");
     virtual void UnkSlot104() __asm__("Unk7F0CF0F8__6AEnemy");
-    virtual void UnkSlot105() __asm__("fn_7F0CEB54");
+    virtual void UnkSlot105() __asm__("Unk7F0CEB54__6AEnemy");
     virtual void UnkSlot106() __asm__("fn_7F0CEB78");
     virtual void UnkSlot107() __asm__("fn_7F0CD4FC");
     virtual void UnkSlot108() __asm__("Unk7F0CF0FC__6AEnemy");

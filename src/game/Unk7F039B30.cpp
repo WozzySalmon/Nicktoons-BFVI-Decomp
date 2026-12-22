@@ -55,15 +55,15 @@ class AWorldShader : public TShader, public TSingleton<AWorldShader> {
 public:
     AWorldShader();
     virtual ~AWorldShader();
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable);
-    virtual TBOOL IsHighEndSkinning();
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable);
-    virtual TBOOL IsCapableHighEndSkinning();
-    virtual TBOOL IsLightScattering();
-    virtual void SetLightScattering(TBOOL a_bEnable);
-    virtual TBOOL IsAlphaBlendMaterial();
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial);
-    virtual const TCHAR *GetShaderPrefix();
+    virtual void EnableRenderEnvMap(TBOOL a_bEnable) {}
+    virtual TBOOL IsHighEndSkinning() { return TTRUE; }
+    virtual void EnableHighEndSkinning(TBOOL a_bEnable) {}
+    virtual TBOOL IsCapableHighEndSkinning() { return TTRUE; }
+    virtual TBOOL IsLightScattering() { return TFALSE; }
+    virtual void SetLightScattering(TBOOL a_bEnable) {}
+    virtual TBOOL IsAlphaBlendMaterial() { return TFALSE; }
+    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) {}
+    virtual const TCHAR *GetShaderPrefix() { return "ws_"; }
     virtual AWorldMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual AWorldMesh *CreateMesh(const TCHAR *a_szName) = 0;
 
@@ -83,10 +83,14 @@ public:
 
     AWorldMaterial();
     virtual ~AWorldMaterial();
-    virtual TBOOL Create();
-    virtual TBOOL Create(BLENDMODE a_eBlendMode);
+    virtual TBOOL Create(BLENDMODE a_eBlendMode)
+    {
+        SetBlendMode(a_eBlendMode, 0);
+        return TMaterial::Create();
+    }
     virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
-    virtual void Unk7F039FC4(TINT a_iStage);
+    virtual void Unk7F039FC4(TINT a_iStage) {}
+    virtual TBOOL Create() { return TMaterial::Create(); }
 
     void Unk7F039CD8(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     void Unk7F039CF0(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex);
@@ -173,35 +177,4 @@ void AWorldMesh::OnDestroy()
 {
     AModelLoader::DestroyMaterial(m_pMaterial);
     m_State &= ~State_Created;
-}
-
-TBOOL AWorldMaterial::Create(BLENDMODE a_eBlendMode)
-{
-    SetBlendMode(a_eBlendMode, 0);
-    return TMaterial::Create();
-}
-
-void AWorldShader::EnableRenderEnvMap(TBOOL a_bEnable) {}
-
-TBOOL AWorldShader::IsHighEndSkinning() { return TTRUE; }
-
-void AWorldShader::EnableHighEndSkinning(TBOOL a_bEnable) {}
-
-TBOOL AWorldShader::IsCapableHighEndSkinning() { return TTRUE; }
-
-TBOOL AWorldShader::IsLightScattering() { return TFALSE; }
-
-void AWorldShader::SetLightScattering(TBOOL a_bEnable) {}
-
-TBOOL AWorldShader::IsAlphaBlendMaterial() { return TFALSE; }
-
-void AWorldShader::SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) {}
-
-const TCHAR *AWorldShader::GetShaderPrefix() { return "ws_"; }
-
-void AWorldMaterial::Unk7F039FC4(TINT a_iStage) {}
-
-TBOOL AWorldMaterial::Create()
-{
-    return TMaterial::Create();
 }

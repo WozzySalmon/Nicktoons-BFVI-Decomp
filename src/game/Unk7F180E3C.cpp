@@ -22,8 +22,6 @@ extern const TVector3 lbl_800CFF6C __asm__("_8TVector3.VEC_ZERO");
 
 TDEFINE_CLASS_NORUNTIME(TVertexFactoryResourceInterface, TResource, 0x10000, 1);
 
-TVertexFactoryResourceInterface::~TVertexFactoryResourceInterface() {}
-
 TTransformObject::TTransformObject()
 {
     m_bChanged = TTRUE;
@@ -147,6 +145,8 @@ TVertexFactoryResourceInterface::TVertexFactoryResourceInterface()
     : m_uiNumPools(0), m_uiMaxStaticVertices(0), m_uiFlags(0)
 {
 }
+
+TVertexFactoryResourceInterface::~TVertexFactoryResourceInterface() {}
 
 TBOOL TVertexFactoryResourceInterface::Create(TVertexFactoryFormat *a_pVertexFormat,
                                                TUINT16 a_uiMaxStaticVertices, TUINT32 a_uiFlags)

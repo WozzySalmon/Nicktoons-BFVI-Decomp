@@ -18,7 +18,7 @@ class ACamera : public TObject {
     TDECLARE_CLASS();
 
 public:
-    ACamera() __asm__("fn_7F028EC8");
+    ACamera() __asm__("__7ACamera");
     virtual ~ACamera();
     virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
     virtual void Unk7F029BF0(TINT a_iValue) __asm__("fn_7F029BF0");

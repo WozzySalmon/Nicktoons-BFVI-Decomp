@@ -13,12 +13,12 @@ class APropSwitch : public AProp {
 
 public:
     void Unk7F0C2360() __asm__("fn_7F0C2360");
-    APropSwitch() __asm__("fn_7F12769C");
+    APropSwitch();
     virtual ~APropSwitch();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F127728");
-    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F12776C");
-    virtual TBOOL Unk7F0C2990() __asm__("fn_7F127904");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    virtual TBOOL Unk7F0C2990() { return TTRUE; }
 
     TINT m_iUnk140;
     TINT m_iUnk144;
@@ -71,11 +71,6 @@ void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             Unk7F0C2360();
         }
     }
-}
-
-TBOOL APropSwitch::Unk7F0C2990()
-{
-    return TTRUE;
 }
 
 TFLOAT APropSwitch::UnkStripped() { return -1.0f; }

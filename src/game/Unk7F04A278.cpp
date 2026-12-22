@@ -56,7 +56,7 @@ public:
 
 class TUnk7F06E174 : public TUnk7F06E174Base {
 public:
-    void fn_7F06F2A0(void *a_pRes, TINT a_iArg) __asm__("fn_7F06F2A0");
+    void fn_7F06F2A0(void *a_pRes, TINT a_iArg) __asm__("Unk7F06F2A0__12TUnk7F06F088Pvi");
 
     TUINT8 m_aUnk0C[0x4bc - 0x0c];
     TUnk7F06B25C m_oUnk4BC;

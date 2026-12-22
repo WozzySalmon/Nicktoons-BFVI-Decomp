@@ -169,7 +169,7 @@ TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateT
                        AOBBTests::InitialiseClass, AOBBTests::DeinitialiseClass, 0x0,
                        sizeof(AOBBTests), 4);
 
-TBOOL TUnk7F086BAC::Unk6(void *a_pUnk)
+inline TBOOL TUnk7F086BAC::Unk6(void *a_pUnk)
 {
     return a_pUnk != m_pUnk4;
 }

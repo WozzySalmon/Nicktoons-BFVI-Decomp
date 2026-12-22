@@ -62,7 +62,7 @@ public:
     static TClass ms_oClass;
 
     TFLOAT Unk7F0DEF90();
-    void Unk7F0DEFA0() __asm__("fn_7F0DEFA0");
+    void Unk7F0DEFA0() __asm__("Unk7F0DEFA0__12ARockMonster");
 };
 
 class APropQuicksand : public AInvisibleEntity, public TUnk7F0CB7D4 {

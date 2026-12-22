@@ -151,7 +151,7 @@ class ASpriteMesh : public TMesh {
     TDECLARE_CLASS();
 
 public:
-    ASpriteMesh() __asm__("fn_7F03639C");
+    ASpriteMesh() __asm__("__11ASpriteMesh");
     virtual ~ASpriteMesh();
 
     virtual TBOOL Validate();

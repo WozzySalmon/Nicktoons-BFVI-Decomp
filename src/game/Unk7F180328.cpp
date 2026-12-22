@@ -71,7 +71,11 @@ TDEFINE_CLASS_NORUNTIME(TShader, TObject, 0x10000, 1);
 
 TDEFINE_CLASS_NORUNTIME(TMaterial, TObject, 0x10000, 1);
 
-TMaterial::~TMaterial() {}
+TShader::TShader()
+{
+    m_State = 0;
+    sm_oShaderList.AddShader(this);
+}
 
 TDEFINE_CLASS_NORUNTIME(TMesh, TObject, 0x10000, 1);
 
@@ -118,12 +122,6 @@ void TShader::TShaderList::RemoveShader(TShader *a_pShader)
     }
 }
 
-TShader::TShader()
-{
-    m_State = 0;
-    sm_oShaderList.AddShader(this);
-}
-
 TShader::~TShader()
 {
     sm_oShaderList.RemoveShader(this);
@@ -165,6 +163,8 @@ TMaterial::TMaterial()
     m_pRegMaterial = TNULL;
     m_szName[0] = '\0';
 }
+
+TMaterial::~TMaterial() {}
 
 TBOOL TMaterial::Create()
 {
