@@ -207,8 +207,6 @@ public:
 
 extern void fn_7F015A34(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015A34");
 
-extern TINT fn_7F08B5B0(TUnk7F086C1C *a_pThis, TINT a_iArg) __asm__("fn_7F08B5B0");
-
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 struct TUnk801354FC {
@@ -238,9 +236,8 @@ TINT TUnk7F05B768::fn_7F05C6D0(TINT a_iIndex)
 {
     TUnk7F086C1C *pObj = lbl_801352C8;
     TINT iValue = pObj->Unk7F08B6C0(a_iIndex);
-    return fn_7F08B5B0(pObj, iValue);
+    return pObj->Unk7F08B5B0(iValue);
 }
-
 
 void TUnk7F05ECD4::fn_7F05EF58()
 {
@@ -416,7 +413,6 @@ void TUnk7F062D2C::fn_7F062D2C(TINT a_iArg1, TINT a_iArg2)
     TINT iOffset = iCount * m_iUnk5C + 1;
     fn_7F06F6F0(pItem, iCount, iTotal - iOffset);
 }
-
 
 extern const TFLOAT lbl_8004E8BC[] __asm__("lbl_8004E8BC");
 extern const TFLOAT lbl_8004E8C8[] __asm__("lbl_8004E8C8");

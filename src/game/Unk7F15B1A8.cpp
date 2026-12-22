@@ -9,6 +9,7 @@ class AProjectileThrowingStar;
 
 class AGenericProjectile : public TObject {
 public:
+    void Unk7F15D494(void *a_pArg) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
     AGenericProjectile(TINT a_iType, void *a_pObject) __asm__("fn_7F15CB5C");
     virtual ~AGenericProjectile();
 
@@ -56,8 +57,6 @@ AProjectileThrowingStar::AProjectileThrowingStar()
 {
 }
 
-void fn_7F15D494(void *a_pThis, void *a_pArg) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
-
 AProjectileThrowingStar::~AProjectileThrowingStar() {}
 
 void AProjectileThrowingStar::Unk03(void *a_pArg)
@@ -82,12 +81,12 @@ void AProjectileThrowingStar::Unk06(void *a_pArg)
 
 void AProjectileThrowingStar::Unk07(void *a_pArg)
 {
-    fn_7F15D494(this, a_pArg);
+    AGenericProjectile::Unk7F15D494(a_pArg);
     Unk7F15B2DC();
 }
 
 void AProjectileThrowingStar::Unk09(void *a_pArg)
 {
-    fn_7F15D494(this, a_pArg);
+    AGenericProjectile::Unk7F15D494(a_pArg);
     Unk7F15B2DC();
 }

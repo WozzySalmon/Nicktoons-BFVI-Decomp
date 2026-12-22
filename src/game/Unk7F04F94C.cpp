@@ -9,10 +9,6 @@ extern void *lbl_801351C8 __asm__("lbl_801351C8");
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
 void *fn_7F18ECE0(void *a_pUnk, TINT a_iIndex) __asm__("fn_7F18ECE0");
-void fn_7F06BA6C(void *a_pThis, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BA6C");
-void fn_7F06B9DC(void *a_pThis, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06B9DC");
-void fn_7F06C580(void *a_pThis, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-void fn_7F06BD38(void *a_pThis, TINT a_iArg) __asm__("fn_7F06BD38");
 TINT fn_7F089E9C(void *a_pUnk) __asm__("fn_7F089E9C");
 TINT fn_7F08A040(void *a_pUnk) __asm__("fn_7F08A040");
 void fn_7F08A7E8(void *a_pUnk, TINT a_iArg) __asm__("fn_7F08A7E8");

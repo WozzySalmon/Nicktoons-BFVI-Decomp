@@ -54,7 +54,7 @@ public:
 class TUnk7F0A3350 {
 public:
     static void Link(TParticleKeyframe *a_pKey) __asm__("fn_7F0A3350");
-    static void Unk7F0A3378(TUnk7F0A3350 *a_pThis, TUINT32 a_uiVal) __asm__("fn_7F0A3378");
+    static void Unk7F0A3378(TUnk7F0A3350 *a_pEvaluator, TUINT32 a_uiVal) __asm__("fn_7F0A3378");
     static void Unk7F0A3480(TFLOAT a_fA, TFLOAT a_fB, void *a_pData);
     static void Unk7F0A3380(TParticleKeyframe *a_pKey, void *a_pData, TINT a_iIndex)
         __asm__("fn_7F0A3380");
@@ -164,4 +164,4 @@ TUnk7F0A42D4::~TUnk7F0A42D4() {}
 
 TINT TUnk7F0A42D4::Unk7F0A48C8(TINT a_iIndex) { return a_iIndex << 2; }
 
-void TUnk7F0A3350::Unk7F0A3378(TUnk7F0A3350 *a_pThis, TUINT32 a_uiVal) { a_pThis->m_uiUnk04 = a_uiVal; }
+void TUnk7F0A3350::Unk7F0A3378(TUnk7F0A3350 *a_pEvaluator, TUINT32 a_uiVal) { a_pEvaluator->m_uiUnk04 = a_uiVal; }

@@ -12,8 +12,6 @@ public:
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("fn_7F16FB3C");
 void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 void Unk7F050E54(void *a_pUnk) __asm__("fn_7F050E54");
-void Unk7F0458D4(void *a_pThis) __asm__("fn_7F0458D4");
-TBOOL Unk7F0453F4(void *a_pThis, TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
 TINT Unk7F08CDD8(void *a_pUnk) __asm__("fn_7F08CDD8");
 
 extern void *lbl_801351E8;
@@ -53,6 +51,8 @@ class AEndLevelWaitState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+    void Unk7F0458D4() __asm__("fn_7F0458D4");
     AEndLevelWaitState() __asm__("fn_7F03DC5C");
 
     void Unk7F03DEC4(TINT a_iUnk);
@@ -127,12 +127,12 @@ void AEndLevelWaitState::Unk7F03DD98()
     Unk7F18C6E4(m_iUnk3FC);
     Unk7F050E54(lbl_801351E8);
     m_oUnk2C.Reset();
-    Unk7F0458D4(this);
+    Unk7F0458D4();
 }
 
 TBOOL AEndLevelWaitState::Unk7F03DE70(TFLOAT a_fDeltaTime)
 {
     if (Unk7F08CDD8(lbl_801352EC) != 0)
         return TTRUE;
-    return Unk7F0453F4(this, a_fDeltaTime);
+    return Unk7F0453F4(a_fDeltaTime);
 }

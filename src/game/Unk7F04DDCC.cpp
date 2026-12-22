@@ -84,7 +84,6 @@ extern void *lbl_801351E0 __asm__("lbl_801351E0");
 extern void *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
-void fn_7F016050(void *a_pThis) __asm__("fn_7F016050");
 TBOOL fn_7F00AA84(void *a_pObj) __asm__("fn_7F00AA84");
 void fn_7F18BD10(T2GenericDList::Node *a_pNode) __asm__("fn_7F18BD10");
 void fn_7F18BE50(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("fn_7F18BE50");
@@ -95,6 +94,7 @@ class AHealthMenuState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    void Unk7F016050() __asm__("fn_7F016050");
     AHealthMenuState();
     virtual ~AHealthMenuState();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -128,7 +128,7 @@ AHealthMenuState::~AHealthMenuState() {}
 
 void AHealthMenuState::OnInsertion()
 {
-    fn_7F016050(this);
+    Unk7F016050();
     AGameState::OnInsertion();
 }
 
@@ -156,7 +156,7 @@ void AHealthMenuState::OnDeactivate()
 
 void AHealthMenuState::OnRemoval()
 {
-    fn_7F016050(this);
+    Unk7F016050();
     AGameState::OnRemoval();
 }
 

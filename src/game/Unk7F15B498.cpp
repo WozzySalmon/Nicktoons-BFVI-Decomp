@@ -13,8 +13,6 @@ class TModelManager;
 class TModelAnimInterface;
 
 void fn_7F02885C(void *a_pUnk, TFLOAT a_fUnk) __asm__("fn_7F02885C");
-void fn_7F15B7CC(void *a_pThis) __asm__("fn_7F15B7CC");
-void fn_7F15D494(void *a_pThis, void *a_pUnk) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
 
 class TUnk7F15C758 {
 public:
@@ -80,7 +78,7 @@ void AProjectileTurretMissile::Unk04(TFLOAT a_fDeltaTime)
     else
     {
         AGenericProjectile::Unk04(a_fDeltaTime);
-        fn_7F15B7CC(this);
+        Unk7F15B7CC();
     }
 }
 

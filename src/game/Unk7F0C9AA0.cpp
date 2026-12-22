@@ -47,7 +47,7 @@ class AVisibleEntity : public TObject {
 public:
     static TClass ms_oClass;
     virtual ~AVisibleEntity();
-    virtual void Unk7F0CC0A4(TFLOAT a_fUnk);
+    virtual void Unk7F0CC0A4(TFLOAT a_fUnk) __asm__("fn_7F0CC0A4");
     virtual void Unk7F0CC204(TINT a_iUnk);
     virtual void Unk7F0CBEE0();
     virtual void Unk7F0C27F4();
@@ -60,6 +60,7 @@ public:
     virtual void Unk7F0C2870();
     virtual void Unk7F0C289C(const TVector4 &a_rcVec);
     virtual TUnk7F12165CObj *Unk7F0CC3F0();
+    void Unk7F0C211C() __asm__("fn_7F0C211C");
     void Unk7F0C2284(TVector4 a_oVec) __asm__("fn_7F0C2284");
 
     TUINT8 m_aUnk04[0x3c];
@@ -116,11 +117,19 @@ public:
     TCHAR m_szName[0x4c];   // 0x04
 };
 
+// Part of AProp, at 0x120.
+class TUnk7F0CB8DC {
+public:
+    void Unk7F0CB8DC() __asm__("fn_7F0CB8DC");
+
+    TUINT8 m_aUnk00[0x10];
+};
+
 class AProp : public AVisibleEntity {
     TDECLARE_CLASS();
 
 public:
-    TUINT8 m_aUnk120[0x10];  // 0x120
+    TUnk7F0CB8DC m_oUnk120;  // 0x120
     TUINT8 *m_pUnk130;       // 0x130
     TINT m_iUnk134;          // 0x134
     TUnk7F0CB138 *m_pUnk138; // 0x138
@@ -136,9 +145,6 @@ public:
     virtual void Unk7F0CACCC(TVector4 a_oVec);
 };
 
-void fn_7F0C211C(void *a_pThis) __asm__("fn_7F0C211C");
-void fn_7F0CB8DC(void *a_pThis) __asm__("fn_7F0CB8DC");
-void fn_7F0CC0A4(void *a_pThis, TFLOAT a_fDelta) __asm__("fn_7F0CC0A4");
 void *fn_80009380(void *a_pDst, const void *a_pSrc) __asm__("strcpy");
 
 TDEFINE_CLASS_NORUNTIME(AProp, AVisibleEntity, 0x0, 1);
@@ -160,17 +166,17 @@ void TUnk7F0CA7E8::Unk7F0CA89C(const TString8 &a_rName)
 
 void AProp::Unk7F0CAA60()
 {
-    fn_7F0C211C(this);
+    AVisibleEntity::Unk7F0C211C();
 }
 
 void AProp::Unk7F0CAAF0()
 {
-    fn_7F0CB8DC(m_aUnk120);
+    m_oUnk120.Unk7F0CB8DC();
 }
 
 void AProp::Unk7F0CB0C4(TFLOAT a_fDelta)
 {
-    fn_7F0CC0A4(this, a_fDelta);
+    AVisibleEntity::Unk7F0CC0A4(a_fDelta);
 }
 
 void AProp::Unk7F0CACCC(TVector4 a_oVec)

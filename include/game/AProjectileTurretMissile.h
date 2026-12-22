@@ -10,6 +10,7 @@ class AProjectileTurretMissile : public AGenericProjectile {
     TDECLARE_CLASS();
 
 public:
+    void Unk7F15B7CC() __asm__("fn_7F15B7CC");
     AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk) __asm__("fn_7F15B530");
     virtual ~AProjectileTurretMissile();
     virtual void Unk03(void *a_pUnk) __asm__("fn_7F15B648");

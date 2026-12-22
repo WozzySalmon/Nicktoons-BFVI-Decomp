@@ -25,7 +25,7 @@ public:
     virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CAA80");
     virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0CC2B0() __asm__("fn_7F0CC2B0");
+    virtual void Unk7F0CC2B0(TBOOL a_bUnk) __asm__("fn_7F0CC2B0");
     virtual void Unk7F0C2838() __asm__("fn_7F0CAD70");
     virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
     virtual void Unk7F0C289C() __asm__("fn_7F0CAF30");
@@ -255,12 +255,9 @@ TObject *APropInteractable::CreateTObjectInPlace(void *a_pPtr) { return (TObject
 void APropInteractable::InitialiseClass() {}
 void APropInteractable::DeinitialiseClass() {}
 
-void fn_7F0CC2B0(APropInteractable *a_pThis, TBOOL a_bUnk) __asm__("fn_7F0CC2B0");
-TBOOL fn_7F0C22DC(APropInteractable *a_pThis) __asm__("fn_7F0C22DC");
-
 void APropInteractable::Unk7F122E38(TBOOL a_bUnk)
 {
-    fn_7F0CC2B0(this, a_bUnk);
+    AVisibleEntity::Unk7F0CC2B0(a_bUnk);
     if (m_pUnk3C8 != TNULL) {
         if (a_bUnk)
             m_pUnk3C8->m_ucUnk22 |= 0x2;
@@ -279,7 +276,7 @@ TFLOAT APropInteractable::Unk7F1236F4()
 TBOOL APropInteractable::Unk7F1238E4()
 {
     m_iUnk3BC = 1;
-    return fn_7F0C22DC(this);
+    return AVisibleEntity::Unk7F0C22DC();
 }
 
 void APropInteractable::Unk7F12390C(TINT a_iUnk)

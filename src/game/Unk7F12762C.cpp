@@ -81,6 +81,7 @@ class APropSwitch : public AProp {
     TDECLARE_CLASS();
 
 public:
+    void Unk7F0C2360() __asm__("fn_7F0C2360");
     APropSwitch() __asm__("fn_7F12769C");
     virtual ~APropSwitch();
 
@@ -95,7 +96,6 @@ public:
 };
 
 void Unk7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
-void Unk7F0C2360(APropSwitch *a_pThis) __asm__("fn_7F0C2360");
 
 TClass *APropSwitch::GetClass() const { return &ms_oClass; }
 TObject *APropSwitch::CreateTObject() { return (TObject *)new APropSwitch(); }
@@ -137,7 +137,7 @@ void APropSwitch::Unk7F0C2938(void *a_pUnk, void *a_pUnk2)
         if (m_iUnk140 == 0 || m_iUnk144 == 0) {
             m_iUnk140 = 1;
             Unk7F0CBAC4(this);
-            Unk7F0C2360(this);
+            Unk7F0C2360();
         }
     }
 }

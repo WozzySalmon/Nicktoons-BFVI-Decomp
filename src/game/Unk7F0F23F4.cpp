@@ -31,6 +31,8 @@ class ASavageCabbage {
     TDECLARE_CLASS();
 
 public:
+    void Unk7F0C2284(TVector4 a_v) __asm__("fn_7F0C2284");
+    void Unk7F0C2090(TINT a_iUnk) __asm__("fn_7F0C2090");
     ASavageCabbage() __asm__("fn_7F0F2464");
 
     void Unk7F0F3538();
@@ -61,8 +63,6 @@ public:
     TUINT8 m_aUnk300[0x2CC];
 };
 
-void Unk7F0C2090(void *a_pThis, TINT a_iUnk) __asm__("fn_7F0C2090");
-void Unk7F0C2284(void *a_pThis, TVector4 a_v) __asm__("fn_7F0C2284");
 void Unk7F026A38(void *a_pUnk, void *a_pLocator, TMatrix44 *a_pOut) __asm__("fn_7F026A38");
 void Unk7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fValue) __asm__("Unk7F2932B8__9TMatrix44f");
 void Unk7F0F7E6C(void *a_pTentacle) __asm__("fn_7F0F7E6C");
@@ -116,7 +116,7 @@ TINT ASavageCabbage::Unk7F0F35A0()
 
 void ASavageCabbage::Unk7F0F369C()
 {
-    Unk7F0C2090(this, 2);
+    Unk7F0C2090(2);
     for (int i = 0; i < 3; i++)
         Unk7F0F7E6C(m_apTentacle[i]);
 }
@@ -132,7 +132,7 @@ void ASavageCabbage::Unk7F0F5354(TINT a_iUnk)
 
 void ASavageCabbage::Unk7F0F6408(const TVector4 &a_rcVec)
 {
-    Unk7F0C2284(this, a_rcVec);
+    Unk7F0C2284(a_rcVec);
     m_fUnk68 = Unk7F1724A4(a_rcVec);
 }
 

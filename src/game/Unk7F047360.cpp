@@ -94,9 +94,6 @@ void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __a
 TINT fn_7F01246C(void *a_pObj) __asm__("fn_7F01246C");
 void Unk7F0121C8(void *a_pObj, TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3) __asm__("fn_7F0121C8");
 void fn_7F0A815C(void *a_pObj, TUINT8 a_uiValue) __asm__("Unk7F0A815C__12TUnk7F0A7F4CUc");
-void fn_7F0A86A8(void *a_pThis) __asm__("fn_7F0A86A8");
-void fn_7F044DEC(void *a_pThis) __asm__("fn_7F044DEC");
-void fn_7F044C90(void *a_pThis) __asm__("fn_7F044C90");
 
 class ABaseMenuState : public TObject {
 public:
@@ -170,6 +167,7 @@ class InGameOptionsTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
+    void Unk7F0A86A8() __asm__("fn_7F0A86A8");
     virtual ~InGameOptionsTrySavingState() {};
     InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu);
 
@@ -232,7 +230,7 @@ void InGameOptionsTrySavingState::Unk7F047444()
         break;
     }
     m_pMenuState->fn_7F047BAC(bFlag);
-    fn_7F0A86A8(this);
+    Unk7F0A86A8();
 }
 
 AAudioSettingsMenuState::AAudioSettingsMenuState()

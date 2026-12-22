@@ -58,7 +58,6 @@ void fn_7F06C580(TUnk7F06B4D4 *a_pUI, void *a_pArg1, void *a_pArg2, void *a_pArg
 void fn_7F06BD38(TUnk7F06B4D4 *a_pUI, TINT a_iArg) __asm__("fn_7F06BD38");
 TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("fn_7F10E30C");
 void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("fn_7F10DF60");
-void fn_7F044DEC(void *a_pThis) __asm__("fn_7F044DEC");
 
 class AInGameLeaveState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -114,10 +113,10 @@ void AInGameLeaveState::OnRemoval()
         break;
     }
     case 1:
-        fn_7F044DEC(this);
+        ABaseMenuState::Unk7F044DEC();
         break;
     default:
-        fn_7F044DEC(this);
+        ABaseMenuState::Unk7F044DEC();
         break;
     }
     ABaseMenuState::OnRemoval();
