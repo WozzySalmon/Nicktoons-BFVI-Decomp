@@ -7468,3 +7468,17 @@ CreateModelTRB__18TRenderGCInterfacePvi	game/Unk7F18499C	7F185520	claude	2026-12
 Unk7F185628__18TRenderGCInterface	game/Unk7F18499C	7F185628	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 fn_7F04F6C8	game/Unk7F04EAB4	7F04F6C8	claude	2026-12-21	closer	63 vs 63 insns, 11 differ: only float register numbers (f11/f12/f13)
 _._17AInGamePauseState	game/Unk7F04EAB4	7F04EBD0	claude	2026-12-21	closer	one extra mr before the array destructor loop (r0 copied to r29)
+__13AAmbientSound	game/Unk7F14584C	7F1458BC	claude	2026-12-22	matched	members in the initialiser list
+HandleEntityIO__13AAmbientSoundP11ABaseEntityRC15AEntityIOPacket	game/Unk7F14584C	7F145B24	claude	2026-12-22	matched	the on test repeated in the else-if
+fn_7F0C210C__13AAmbientSoundf	game/Unk7F14584C	7F145A0C	claude	2026-12-22	matched	function-local static const float
+fn_7F0C23A4__13AAmbientSoundPv	game/Unk7F14584C	7F1459A8	claude	2026-12-22	matched	uninitialised local
+__12TUnk7F043934	game/Unk7F043934	7F043934	claude	2026-12-22	matched	written
+_._12TUnk7F043934	game/Unk7F043934	7F043970	claude	2026-12-22	matched	written
+CreateTObject__22AScriptedSequenceState	game/Unk7F043B3C	7F043B48	claude	2026-12-22	matched	written
+CreateTObjectInPlace__22AScriptedSequenceStatePv	game/Unk7F043B3C	7F043B84	claude	2026-12-22	matched	written
+OnUpdate__22AScriptedSequenceStatef	game/Unk7F043B3C	7F043C64	claude	2026-12-22	matched	written
+OnInsertion__22AScriptedSequenceState	game/Unk7F043B3C	7F043C84	claude	2026-12-22	matched	written
+OnRemoval__22AScriptedSequenceState	game/Unk7F043B3C	7F043C88	claude	2026-12-22	matched	written
+OnActivate__22AScriptedSequenceState	game/Unk7F043B3C	7F043C8C	claude	2026-12-22	matched	written
+OnDeactivate__22AScriptedSequenceState	game/Unk7F043B3C	7F043C90	claude	2026-12-22	matched	written
+Unk7F045B0C__22AScriptedSequenceState	game/Unk7F043B3C	7F043D2C	claude	2026-12-22	matched	written

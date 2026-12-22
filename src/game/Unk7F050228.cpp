@@ -146,7 +146,7 @@ public:
 
 class TUnk7F043934 : public ABaseMenuState {
 public:
-    TUnk7F043934() __asm__("fn_7F043934");
+    TUnk7F043934() __asm__("__12TUnk7F043934");
 };
 
 class ANewGameMenuState : public ABaseMenuState {

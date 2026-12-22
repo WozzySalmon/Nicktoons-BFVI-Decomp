@@ -16,16 +16,16 @@ No game files are included. You need your own copy of the game.
 
 ## Status
 
-- The build splits the game into 362 objects (348 game/Toshi `.vmtext` units,
+- The build splits the game into 363 objects (349 game/Toshi `.vmtext` units,
   `lib/opcode`, `lib/vmtext_libs`, and 12 `main.dol` objects), relinks them
   with the original SN linker, and both `main.dol` and `vmtext.bin` come out
   byte-identical.
-- All 348 game/Toshi units have a source file. 98 of them are still untouched
+- All 349 game/Toshi units have a source file. 98 of them are still untouched
   generated class stubs, listed in `config/GU6E78/class_stubs.txt`
   (`tools/gen_class_stubs.py`).
-- 5,205 of 13,116 functions match in objdiff's strict mode (269,800 bytes;
-  11.98% overall, 17.35% of configured game code), and 87 units are linked
-  from source (89,460 bytes).
+- 5,222 of 13,116 functions match in objdiff's strict mode (271,152 bytes;
+  12.04% overall, 17.43% of configured game code), and 90 units are linked
+  from source (91,900 bytes).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as
   matching only in objdiff's strict mode (`functionRelocDiffs=all`).

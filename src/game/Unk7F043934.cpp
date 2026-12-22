@@ -1,9 +1,9 @@
-// Original code for class AScriptedSequenceState and the menu state whose
-// OnInsertion/OnRemoval live in this unit.
+// Unit 0x7F043934-0x7F043B3C: a menu state (level select, test level select, main menu).
+
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TMemory.h"
-#include "toshi/TString8.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
 
@@ -24,7 +24,9 @@ public:
 
 class TUnk7F043934 : public ABaseMenuState {
 public:
+    TUnk7F043934();
     virtual ~TUnk7F043934();
+
     virtual void OnInsertion();
     virtual void OnRemoval();
 };
@@ -44,44 +46,29 @@ public:
     AMainMenuState() __asm__("fn_7F04FD6C");
 };
 
-class AScriptedSequenceState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    AScriptedSequenceState(const TCHAR *a_szName = "") __asm__("fn_7F043BBC");
-    virtual ~AScriptedSequenceState();
-
-    TString8 m_oString; // 0x2c
-    TINT m_iUnk38;      // 0x38
-};
-
 extern TUnk7F043934Global *lbl_80135224 __asm__("lbl_80135224");
+
 extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
-extern TUINT16 lbl_8004A470[] __asm__("lbl_8004A470");
-extern TUINT16 lbl_8004A48C[] __asm__("lbl_8004A48C");
-extern TUINT16 lbl_8004A4B0[] __asm__("lbl_8004A4B0");
 
 void fn_7F044EB0() __asm__("fn_7F044EB0");
+
 void fn_7F045014() __asm__("fn_7F045014");
 
-TDEFINE_CLASS_EXTERN(AScriptedSequenceState, TObject, 0x10000, 4);
-
-AScriptedSequenceState::AScriptedSequenceState(const TCHAR *a_szName)
-    : AGameState(), m_oString(a_szName), m_iUnk38(0)
+TUnk7F043934::TUnk7F043934()
 {
 }
 
-AScriptedSequenceState::~AScriptedSequenceState()
+TUnk7F043934::~TUnk7F043934()
 {
 }
 
 void TUnk7F043934::OnInsertion()
 {
-    m_oUnk2C.Unk7F06B9DC(lbl_8004A470, &lbl_80135224->m_pUnk58->m_aUnk374,
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &lbl_80135224->m_pUnk58->m_aUnk374,
                           &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004A48C, &lbl_80135224->m_pUnk58->m_aUnk374,
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &lbl_80135224->m_pUnk58->m_aUnk374,
                           &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(lbl_8004A4B0, &lbl_80135224->m_pUnk58->m_aUnk374,
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &lbl_80135224->m_pUnk58->m_aUnk374,
                           &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374,
                           &lbl_80135224->m_pUnk58->m_aUnk3EC,

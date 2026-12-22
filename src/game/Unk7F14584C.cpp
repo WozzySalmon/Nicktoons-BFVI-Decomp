@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AEntityIOPacket.h"
 
 class TUnkCamera {
 public:
@@ -30,9 +31,9 @@ public:
     virtual ~ABaseEntity();
 
     virtual void fn_7F0C210C(TFLOAT a_fDelta) __asm__("fn_7F0C210C");
-    virtual void fn_7F0C27F0() __asm__("OnLODChanging__11ABaseEntityi");
+    virtual void OnLODChanging(TINT a_iLOD) __asm__("OnLODChanging__11ABaseEntityi");
     virtual void fn_7F0C211C() __asm__("fn_7F0C211C");
-    virtual void fn_7F0C27F4() __asm__("PostCreate__11ABaseEntity");
+    virtual void PostCreate() __asm__("PostCreate__11ABaseEntity");
     virtual void fn_7F0C2130() __asm__("Destroy__11ABaseEntity");
     virtual void fn_7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
     virtual void fn_7F0C23A4(void *a_pProperties) __asm__("fn_7F0C23A4");
@@ -45,7 +46,7 @@ public:
     virtual TINT fn_7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
     virtual TINT fn_7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
     virtual TINT fn_7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
-    virtual void fn_7F0C2938(TINT, void *) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void fn_7F0C293C(void *a_pOut) __asm__("fn_7F0C293C");
     virtual void fn_7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void fn_7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
@@ -75,13 +76,13 @@ class AAmbientSound : public ABaseEntity {
 
 public:
     virtual ~AAmbientSound();
-    AAmbientSound() __asm__("fn_7F1458BC");
+    AAmbientSound();
 
-    virtual void fn_7F145A0C(TFLOAT a_fDelta) __asm__("fn_7F145A0C");
-    virtual void fn_7F145A98(TINT a_iArg) __asm__("fn_7F145A98");
-    virtual void fn_7F14594C() __asm__("fn_7F14594C");
-    virtual void fn_7F1459A8(void *a_pProperties) __asm__("fn_7F1459A8");
-    virtual void fn_7F145B24(TINT a_iArg, void *a_pEvent) __asm__("fn_7F145B24");
+    virtual void fn_7F0C210C(TFLOAT a_fDelta);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void PostCreate();
+    virtual void fn_7F0C23A4(void *a_pProperties);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
 
     TINT m_iSoundID;
     TINT m_iHandle;
@@ -99,35 +100,35 @@ TClass AAmbientSound::ms_oClass("AAmbientSound", &ABaseEntity::ms_oClass, AAmbie
                        sizeof(AAmbientSound), 16);
 
 AAmbientSound::AAmbientSound()
+    : m_iSoundID(-1), m_iHandle(-1), m_bOn(TTRUE)
 {
-    m_iHandle = -1;
-    m_bOn = TTRUE;
-    m_iSoundID = -1;
     *m_puiFlags |= 0x4000;
 }
 
 AAmbientSound::~AAmbientSound() {}
 
-void AAmbientSound::fn_7F14594C()
+void AAmbientSound::PostCreate()
 {
     TVector4 oPosition(0.05f, 0.05f, 0.05f, 1.0f);
     fn_7F0C2284(oPosition);
 }
 
-void AAmbientSound::fn_7F1459A8(void *a_pProperties)
+void AAmbientSound::fn_7F0C23A4(void *a_pProperties)
 {
     ABaseEntity::fn_7F0C23A4(a_pProperties);
-    void *pSoundID = TNULL;
+    void *pSoundID;
     fn_7F0C91C0(a_pProperties, &pSoundID, "SoundID");
     m_iSoundID = fn_7F0158A8(pSoundID);
     fn_7F0C90CC(a_pProperties, m_bOn, "On");
 }
 
-void AAmbientSound::fn_7F145A0C(TFLOAT a_fDelta)
+void AAmbientSound::fn_7F0C210C(TFLOAT a_fDelta)
 {
+    static const TFLOAT s_fMaxDistanceSq = 2500.0f;
+
     ABaseEntity::fn_7F0C210C(a_fDelta);
     TUnkCamera *pCamera = fn_7F029DBC(lbl_80135134);
-    if (fn_7F1726F4(pCamera->m_vPosition, m_vPosition) > 2500.0f) {
+    if (!(fn_7F1726F4(pCamera->m_vPosition, m_vPosition) <= s_fMaxDistanceSq)) {
         fn_7F015B04(m_iHandle, 0.0f);
         m_iHandle = -1;
         *m_puiFlags |= 0x4000;
@@ -135,9 +136,9 @@ void AAmbientSound::fn_7F145A0C(TFLOAT a_fDelta)
     }
 }
 
-void AAmbientSound::fn_7F145A98(TINT a_iArg)
+void AAmbientSound::OnLODChanging(TINT a_iLOD)
 {
-    if (m_bOn != 0 && a_iArg != 0x200 && m_iHandle < 0) {
+    if (m_bOn != 0 && a_iLOD != 0x200 && m_iHandle < 0) {
         m_iHandle = fn_7F0159FC(m_iSoundID, m_vPosition, -1, -1.0f);
         if (m_iHandle >= 0) {
             *m_puiFlags &= ~0x4000;
@@ -146,18 +147,16 @@ void AAmbientSound::fn_7F145A98(TINT a_iArg)
     }
 }
 
-void AAmbientSound::fn_7F145B24(TINT a_iArg, void *a_pEvent)
+void AAmbientSound::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
 {
-    TINT iEvent = *(TINT *)a_pEvent;
+    TINT iEvent = a_rPacket.m_iUnk0;
     if (iEvent == 1) {
-        if (m_bOn != 0) {
-            if (m_iHandle >= 0) {
-                fn_7F015B04(m_iHandle, 0.0f);
+        if (m_bOn != 0 && m_iHandle >= 0) {
+            fn_7F015B04(m_iHandle, 0.0f);
                 m_iHandle = -1;
                 *m_puiFlags |= 0x4000;
                 *m_puiFlags &= ~0x100;
-            }
-        } else if ((*m_puiFlags & 0xE00) != 0x200) {
+        } else if (m_bOn == 0 && (*m_puiFlags & 0xE00) != 0x200) {
             m_iHandle = fn_7F0159FC(m_iSoundID, m_vPosition, -1, -1.0f);
             if (m_iHandle >= 0) {
                 *m_puiFlags &= ~0x4000;
