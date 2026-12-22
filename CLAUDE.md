@@ -67,7 +67,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    `.rodata` starts with `"bad_alloc"`. Unknown classes and globals keep
    address names (`TUnk7F055728`, `lbl_800AD4A0`) so they still link. If the
    unit has a generated class stub in `config/GU6E78/class_stubs.txt`, replace
-   it and remove its line (see [`docs/toshi_engine.md`](docs/toshi_engine.md)).
+   it and run `tools/unstub.py UNIT` (see [`docs/toshi_engine.md`](docs/toshi_engine.md)).
 4. **Verify:** `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX`
    (add `-v all` to try every ProDG version, `-q` for one line, `--all -q` to
    check every function of the unit in one compile, or `--variants 0..15` /

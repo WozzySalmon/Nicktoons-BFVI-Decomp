@@ -56,7 +56,8 @@ Toshi-class units; remaining stubs are tracked in `config/GU6E78/class_stubs.txt
 Use `--regen` to regenerate existing stubs.
 
 When replacing a stub with real source:
-1. Remove the unit's line from `config/GU6E78/class_stubs.txt`.
+1. Take the unit off the list with `tools/unstub.py UNIT` (`land.py` does it for
+   swarm patches, and the pre-commit hook stops a commit that forgets it).
 2. Fix stub limitations before linking:
    - Stub vtables only declare stubbed slots.
    - Stub `_GLOBAL_.I/.D` names assume `GetClass` is the unit's first global

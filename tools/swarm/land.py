@@ -18,7 +18,8 @@ Steps:
    VERIFIED in the baseline may be lost, and at least one function must be
    newly VERIFIED. Functions are compared by original address, so renames
    during review don't count as losses or gains.
-4. Log the matches in config/GU6E78/attempts.tsv and commit everything.
+4. Log the matches in config/GU6E78/attempts.tsv and commit everything. A unit
+   that was on the class stub list comes off it (tools/unstub.py).
 
 On any failure the default mode backs the patch out (main is clean again);
 --as-is leaves the hand edits in the working tree (unstaged) so they can be
@@ -37,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA as F, REPO  # noqa: E402
 import attempts  # noqa: E402
 from nulib import build, function_address, parse_fncmp, snapshot_path  # noqa: E402
+from unstub import STUBS, listed, unstub  # noqa: E402
 
 JID = sys.argv[1]
 AS_IS = '--as-is' in sys.argv
@@ -176,6 +178,13 @@ try:
         rc, out = sh(['git', 'apply', '-3', '--recount', '--index', str(patch)])
         if rc:
             fail('patch does not apply: ' + out[-600:], paths)
+    # A landed unit has real code: take it off the class stub list, or
+    # gen_class_stubs.py --regen would overwrite it.
+    if UNIT in listed(STUBS.read_text()):
+        if sh(['git', 'status', '--porcelain', '--', 'configure.py'])[1].strip():
+            fail('configure.py has other changes; commit them first', paths)
+        unstub([UNIT])
+        paths = sorted(set(paths) | {'configure.py', 'config/GU6E78/class_stubs.txt', f'src/{UNIT}.cpp'})
     ok, out = build()
     if not ok:
         fail('build not OK: ' + ' | '.join(out[-8:]), paths)
