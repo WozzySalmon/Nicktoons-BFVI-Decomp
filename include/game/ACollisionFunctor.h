@@ -12,6 +12,18 @@ class TVector4;
 // accepted ones. All but HitIgnorableObject are in game/Unk7F07A4C8.cpp.
 class ACollisionFunctor {
 public:
+#ifdef ACOLLISIONFUNCTOR_DEFINE_INLINES
+    // As in the original: all inline, so the first file whose table needs them
+    // has their code, after its own.
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return TFALSE; }
+    virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+    virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return TFALSE; }
+    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject) { return TFALSE; }
+    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) {}
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject) TSTRIPPED;
+    virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance) {}
+#else
     // TTRUE rejects the polygon (a_pTriangle: its corners, TNULL when it
     // isn't from a mesh).
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
@@ -23,6 +35,14 @@ public:
     // TTRUE skips the object (in game/Unk7F086CEC.cpp).
     virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance);
+#endif
 };
+
+#ifdef ACOLLISIONFUNCTOR_DEFINE_INLINES
+inline TBOOL ACollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
+{
+    return TFALSE;
+}
+#endif
 
 #endif

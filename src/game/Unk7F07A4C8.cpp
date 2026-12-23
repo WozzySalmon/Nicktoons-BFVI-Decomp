@@ -1,4 +1,6 @@
 // TUnk80135250, the pictures of the button that uses an entity.
+#define ACOLLISIONFUNCTOR_DEFINE_INLINES
+
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/ABaseEntity.h"
@@ -6,8 +8,10 @@
 #include "game/TUnk80135250.h"
 #include "toshi/TMemory.h"
 
-// The button of each kind of use.
-static const TINT s_aiButtons[] = { 15 };
+// The button of each kind of use. (Not static: the original has it before
+// MAX_PICTURES.)
+extern const TINT s_aiButtons[1];
+const TINT s_aiButtons[] = { 15 };
 
 inline void TUnk7F07A048::Show(TINT a_iKind)
 {
@@ -71,21 +75,6 @@ TBOOL TUnk80135250::Functor::HitIgnorableObject(TUnk7F082750 *a_pObject)
         return TFALSE;
     return !((ABaseEntity *)a_pObject->GetOwner())->IsFlagged(4);
 }
-
-// The original has these after the list's functions (docs/units).
-TBOOL ACollisionFunctor::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return TFALSE; }
-
-TBOOL ACollisionFunctor::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
-
-TBOOL ACollisionFunctor::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
-
-TBOOL ACollisionFunctor::PreFilterAABBPoly(const TVector4 &a_rcNormal) { return TFALSE; }
-
-TBOOL ACollisionFunctor::HitNonSolidObject(TUnk7F082750 *a_pObject) { return TFALSE; }
-
-void ACollisionFunctor::HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) {}
-
-void ACollisionFunctor::AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance) {}
 
 // Left out by the linker; its constant is still there.
 static TSTRIPPED TFLOAT TUnk80135250_Stripped() { return -1.0f; }
