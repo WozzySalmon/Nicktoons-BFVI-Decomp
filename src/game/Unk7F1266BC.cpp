@@ -5,7 +5,7 @@
 #include "game/APropQuicksand.h"
 #include "game/ARockMonster.h"
 #include "game/ASandMonster.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0CFlags.h"
 
@@ -25,23 +25,23 @@ APropQuicksand::APropQuicksand()
 
 APropQuicksand::~APropQuicksand() {}
 
-void APropQuicksand::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
-    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
+    TUnk7F0CB7D4::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fSolidTime, "SolidTime");
     m_iUnk60 = 2;
-    Unk7F0C2974()->m_iUnk8C = 2;
+    GetCollisionObject()->m_iUnk8C = 2;
 }
 
-void APropQuicksand::Unk7F0C27F4()
+void APropQuicksand::PostCreate()
 {
-    TUnk7F0CB7D4::Unk7F0C27F4();
+    TUnk7F0CB7D4::PostCreate();
 }
 
-void APropQuicksand::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropQuicksand::Tick(TFLOAT a_fDeltaTime)
 {
-    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    AInvisibleEntity::Tick(a_fDeltaTime);
     if (m_bSolid == TTRUE && m_fTimeLeft > 0.0f) {
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft <= 0.0f)

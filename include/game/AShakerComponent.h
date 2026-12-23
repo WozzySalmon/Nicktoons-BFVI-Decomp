@@ -1,21 +1,21 @@
 #ifndef GAME_ASHAKERCOMPONENT_H
 #define GAME_ASHAKERCOMPONENT_H
 
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 
 // Shakes its entity when it is hit (OpenToshi's), 0x44 bytes. Code in
 // game/Unk7F11B5E0.cpp.
-class AShakerComponent : public TUnk7F0C4B38 {
+class AShakerComponent : public AEntityComponent {
 public:
     struct Swing {
         TINT m_iDirection;
         TFLOAT m_fAngle;
     };
 
-    AShakerComponent(void *a_pEntity) __asm__("fn_7F11C058");
+    AShakerComponent(ABaseEntity *a_pEntity) __asm__("fn_7F11C058");
     virtual ~AShakerComponent();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime) __asm__("fn_7F11C548"); // OpenToshi's Tick
-    virtual void Unk7F0C4B9C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F11C204");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F11C548"); // OpenToshi's Tick
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F11C204");
 
     // Ends the swing and the bounce.
     void Stop();

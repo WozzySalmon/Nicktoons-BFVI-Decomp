@@ -11,7 +11,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropCoconuke.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 
 class APropCoconukeTree : public AProp {
@@ -21,9 +21,9 @@ public:
     APropCoconukeTree();
     virtual ~APropCoconukeTree();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL Unk7F0C29AC() { return TTRUE; }
     virtual TBOOL Unk7F1386A0() { return TTRUE; }
@@ -59,25 +59,25 @@ APropCoconukeTree::APropCoconukeTree()
 
 APropCoconukeTree::~APropCoconukeTree() {}
 
-void APropCoconukeTree::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropCoconukeTree::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fAttackTimeout, "AttackTimeout");
 }
 
-void APropCoconukeTree::Unk7F0C27F4()
+void APropCoconukeTree::PostCreate()
 {
-    AProp::Unk7F0C27F4();
+    AProp::PostCreate();
     m_pCoconuke = (APropCoconuke *)TUnk7F0CB7D4::Unk7F0CB934(0);
     m_iAnimInteract = Unk7F0CB0E4("anim_interact");
-    m_iCocoNode = Unk7F0C2918()->m_pModelInstance->GetNode("cocolocator");
+    m_iCocoNode = GetModelComponent()->m_pModelInstance->GetNode("cocolocator");
 }
 
-void APropCoconukeTree::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropCoconukeTree::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fTimeLeft > 0.0f)
         m_fTimeLeft -= a_fDeltaTime;
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
 }
 
 void APropCoconukeTree::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
@@ -96,7 +96,7 @@ void APropCoconukeTree::Unk7F138374()
         return;
 
     TMatrix44 oMatrix;
-    Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iCocoNode, &oMatrix);
+    GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iCocoNode, &oMatrix);
     TVector4 vPos = oMatrix.GetTranslation();
     TFLOAT fRandX = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TFLOAT fRandY = ARandom::GetSingleton()->m_oRandom.GetFloat() * 2.0f - 1.0f;

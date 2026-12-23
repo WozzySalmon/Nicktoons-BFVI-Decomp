@@ -54,19 +54,19 @@ public:
     AEnemy();
     virtual ~AEnemy();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F0(TINT a_iLOD);
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C2808(TBOOL a_bVisible);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void OnDataLoad();
+    virtual void SetVisible(TBOOL a_bVisible);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C2988(); // OpenToshi's HandleFallenThroughWorld
-    virtual void Unk7F0C2284(TVector4 a_vHalfSize);
+    virtual TINT HandleFallenThroughWorld(); // OpenToshi's HandleFallenThroughWorld
+    virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TINT Unk7F0C29AC();
     virtual TINT Unk7F0C29B4();
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual TFLOAT GetFleeRange();
     virtual void StartStatesForTask(TINT a_eTask);
     virtual void OnRecoil(TINT a_iRecoil);

@@ -6,10 +6,10 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityTouch.h"
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 
 extern TFLOAT lbl_80136C44;
 
@@ -20,9 +20,9 @@ public:
     APropVolume();
     virtual ~APropVolume();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps);
+    virtual void ProcessParams(AEntityParams *a_pProps);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -58,22 +58,22 @@ APropVolume::APropVolume()
 
 APropVolume::~APropVolume() {}
 
-void APropVolume::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
+void APropVolume::ProcessParams(AEntityParams *a_pProps)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProps);
+    AInvisibleEntity::ProcessParams(a_pProps);
     a_pProps->Unk7F0C8EF8(&m_iUnkA0, "SwitchBlockOnTriggered");
     a_pProps->Unk7F0C8EF8(&m_iUnkA4, "SwitchAttackOnTriggered");
     a_pProps->Unk7F0C8EF8(&m_iUnkA8, "Block");
     a_pProps->Unk7F0C8EF8(&m_iUnkAC, "Attack");
     if (m_iUnkA8 == 1 || m_iUnkAC == 1) {
-        Unk7F0C2974()->m_iUnk8C = -1;
+        GetCollisionObject()->m_iUnk8C = -1;
     }
     a_pProps->Unk7F0C8D90(&m_iUnkB0, "Damage");
     a_pProps->Unk7F0C8D90(&m_iUnkB4, "Recoil");
     a_pProps->Unk7F0C8EF8(&m_iUnkB8, "AffectEnemies");
 }
 
-TVector4 APropVolume::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropVolume::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 {
     if (m_iUnkAC == 1) {
         TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
@@ -111,7 +111,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             vDirection = pTouch->m_vPosition - GetPosition();
         }
         vDirection.NormaliseXZ();
-        TUnk7F1636E4 oHit(0, pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
+        AAttackMessage oHit(0, pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
         AEntityIOPacket oPacket(7, &oHit);
         pSender->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
     } else if (a_rPacket.m_iUnk0 == 1) {
@@ -122,9 +122,9 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             m_iUnkA8 ^= 1;
         }
         if (m_iUnkA8 != 0 || m_iUnkAC != 0)
-            Unk7F0C2974()->m_iUnk8C = -1;
+            GetCollisionObject()->m_iUnk8C = -1;
         else
-            Unk7F0C2974()->m_iUnk8C = 0;
+            GetCollisionObject()->m_iUnk8C = 0;
     }
 }
 

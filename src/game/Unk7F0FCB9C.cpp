@@ -24,15 +24,15 @@ AFairy::AFairy(TFLOAT a_f)
 
 AFairy::~AFairy() {}
 
-void AFairy::Unk7F0C211C()
+void AFairy::Create()
 {
-    AVisibleEntity::Unk7F0C211C();
+    AVisibleEntity::Create();
     m_pUnk120 = (TUnkAFairyModel *)fn_7F10E378(lbl_8013558C, 5);
     TVector4 v = m_pUnk120->m_vUnk40;
     v.y -= Unk7F0FCDA8()->m_fUnk88;
     v.x += Unk7F0FCDA8()->m_fUnk90;
-    Unk7F0C2838(v);
-    Unk7F0C2918()->SetTransform(m_oMatrix);
+    SetPosition(v);
+    GetModelComponent()->SetTransform(m_oMatrix);
     AVisibleEntity::SetState(0);
 }
 

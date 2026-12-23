@@ -13,12 +13,12 @@
 #include "toshi/T2Map.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 class TUnk7F082750;
 class APathfindingComponent;
 class AEntityModelComponent;
-class TUnk7F162148;
-class TUnk7F162610;
+class AEntityPoseController;
+class AEntityStateComponent;
 struct TUnk7F0C6A88Item;
 
 class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
@@ -28,41 +28,41 @@ public:
     ABaseEntity() __asm__("fn_7F0C1E34");
     virtual ~ABaseEntity();
 
-    virtual void Unk7F0C210C(TFLOAT a_fValue) __asm__("fn_7F0C210C");
-    virtual void Unk7F0C27F0(TINT a_iUnk) __asm__("OnLODChanging__11ABaseEntityi");
-    virtual void Unk7F0C211C() __asm__("fn_7F0C211C");
-    virtual void Unk7F0C27F4() __asm__("PostCreate__11ABaseEntity");
-    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
-    virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0C23A4");
-    virtual TFLOAT Unk7F0C27FC() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0C2808(TBOOL a_bValue) __asm__("fn_7F0C2808");
-    virtual void Unk7F0C2838(const TVector4 &a_rVec) __asm__("fn_7F0C2838");
-    virtual void Unk7F0C2870(const TVector4 &a_rcFacing) __asm__("fn_7F0C2870");
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
+    virtual void Tick(TFLOAT a_fValue) __asm__("fn_7F0C210C");
+    virtual void OnLODChanging(TINT a_iUnk) __asm__("OnLODChanging__11ABaseEntityi");
+    virtual void Create() __asm__("fn_7F0C211C");
+    virtual void PostCreate() __asm__("PostCreate__11ABaseEntity");
+    virtual void Destroy() __asm__("Destroy__11ABaseEntity");
+    virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0C23A4");
+    virtual TFLOAT GetAnimationSpeed() __asm__("fn_7F0C27FC");
+    virtual void SetVisible(TBOOL a_bValue) __asm__("fn_7F0C2808");
+    virtual void SetPosition(const TVector4 &a_rVec) __asm__("fn_7F0C2838");
+    virtual void SetFacing(const TVector4 &a_rcFacing) __asm__("fn_7F0C2870");
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
     // The entity's components: its model, ...
-    virtual AEntityModelComponent *Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
-    virtual TUnk7F162148 *Unk7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
+    virtual AEntityModelComponent *GetModelComponent() __asm__("GetModelComponent__11ABaseEntity");
+    virtual AEntityPoseController *GetPoseController() __asm__("GetPoseController__11ABaseEntity");
     // The path finding (OpenToshi's GetPathfinding), or TNULL.
-    virtual APathfindingComponent *Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual TUnk7F162610 *Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
+    virtual APathfindingComponent *GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
+    virtual AEntityStateComponent *GetStateComponent() __asm__("GetStateComponent__11ABaseEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C293C");
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C293C");
     virtual void OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal);
-    virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual TUnk7F082750 *Unk7F0C2974() __asm__("Unk7F0C2974__11ABaseEntity");
-    virtual TFLOAT Unk7F0C297C() __asm__("fn_7F0C297C");
-    virtual TINT Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk7F0C2284(TVector4 a_oVec) __asm__("fn_7F0C2284");
-    virtual TVector4 Unk7F0C29C4() __asm__("fn_7F0C29C4");
+    virtual void PreRenderUpdate() __asm__("PreRenderUpdate__11ABaseEntity");
+    virtual TUnk7F082750 *GetCollisionObject() __asm__("GetCollisionObject__11ABaseEntity");
+    virtual TFLOAT GetStepUpHeight() __asm__("fn_7F0C297C");
+    virtual TINT HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
+    virtual void SetBBox(TVector4 a_oVec) __asm__("fn_7F0C2284");
+    virtual TVector4 GetBasePosition() __asm__("fn_7F0C29C4");
     virtual TINT Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual TINT Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
     virtual TINT Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void Unk7F0C29BC(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Unk7F0C29C0(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
+    virtual void OnLeaveState(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void OnEnterState(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
 
     TINT GetState() const TSTRIPPED;
     // How long it has been in the state.
@@ -132,7 +132,7 @@ inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
 inline void ABaseEntity::SetLOD(TINT a_iLOD)
 {
     if ((GetFlags() & 0xE00) != a_iLOD)
-        Unk7F0C27F0(a_iLOD);
+        OnLODChanging(a_iLOD);
     m_pFlags->m_uFlags &= ~0xE00;
     m_pFlags->m_uFlags |= a_iLOD | 0x1000;
 }
@@ -148,12 +148,12 @@ inline void ABaseEntity::SetID(TINT a_iID)
 // The inline virtual functions. The compiler writes them out in
 // ABaseEntity's own file only, in this order; the last one can't be inside the
 // class, or it would come between the others.
-inline void ABaseEntity::Unk7F0C27F0(TINT a_iLOD) {}
-inline void ABaseEntity::Unk7F0C27F4() {}
-inline void ABaseEntity::Unk7F0C27F8() {}
-inline TFLOAT ABaseEntity::Unk7F0C27FC() { return 1.0f; }
+inline void ABaseEntity::OnLODChanging(TINT a_iLOD) {}
+inline void ABaseEntity::PostCreate() {}
+inline void ABaseEntity::OnDataLoad() {}
+inline TFLOAT ABaseEntity::GetAnimationSpeed() { return 1.0f; }
 
-inline void ABaseEntity::Unk7F0C2808(TBOOL a_bValue)
+inline void ABaseEntity::SetVisible(TBOOL a_bValue)
 {
     if (a_bValue)
         m_pFlags->m_uFlags |= 0x4;
@@ -161,43 +161,43 @@ inline void ABaseEntity::Unk7F0C2808(TBOOL a_bValue)
         m_pFlags->m_uFlags &= ~0x4;
 }
 
-inline void ABaseEntity::Unk7F0C2838(const TVector4 &a_rcPosition)
+inline void ABaseEntity::SetPosition(const TVector4 &a_rcPosition)
 {
     (TVector4 &)m_oMatrix.m_f41 = a_rcPosition;
     m_pFlags->m_uFlags |= 0x8000;
 }
 
-inline void ABaseEntity::Unk7F0C2870(const TVector4 &a_rcFacing)
+inline void ABaseEntity::SetFacing(const TVector4 &a_rcFacing)
 {
     m_oMatrix.LookAtDirection(a_rcFacing, TVector4::VEC_NEGY);
 }
 
-inline void ABaseEntity::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
+inline void ABaseEntity::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
     m_oMatrix = a_rcMatrix;
     m_pFlags->m_uFlags |= 0x8000;
 }
 
-inline AEntityModelComponent *ABaseEntity::Unk7F0C2918() { return TNULL; }
-inline TUnk7F162148 *ABaseEntity::Unk7F0C2920() { return TNULL; }
-inline APathfindingComponent *ABaseEntity::Unk7F0C2928() { return TNULL; }
-inline TUnk7F162610 *ABaseEntity::Unk7F0C2930() { return TNULL; }
+inline AEntityModelComponent *ABaseEntity::GetModelComponent() { return TNULL; }
+inline AEntityPoseController *ABaseEntity::GetPoseController() { return TNULL; }
+inline APathfindingComponent *ABaseEntity::GetPathfinding() { return TNULL; }
+inline AEntityStateComponent *ABaseEntity::GetStateComponent() { return TNULL; }
 inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {}
-inline TVector4 ABaseEntity::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
+inline TVector4 ABaseEntity::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
 inline void ABaseEntity::OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal) {}
-inline void ABaseEntity::Unk7F0C2970() {}
-inline TUnk7F082750 *ABaseEntity::Unk7F0C2974() { return TNULL; }
-inline TFLOAT ABaseEntity::Unk7F0C297C() { return 0.3f; }
-inline TINT ABaseEntity::Unk7F0C2988() { return 0; }
+inline void ABaseEntity::PreRenderUpdate() {}
+inline TUnk7F082750 *ABaseEntity::GetCollisionObject() { return TNULL; }
+inline TFLOAT ABaseEntity::GetStepUpHeight() { return 0.3f; }
+inline TINT ABaseEntity::HandleFallenThroughWorld() { return 0; }
 inline TINT ABaseEntity::Unk7F0C2990() { return 0; }
 inline TINT ABaseEntity::Unk7F0C2998() { return 1; }
 inline TFLOAT ABaseEntity::Unk7F0C29A0() { return 2.5f; }
 inline TINT ABaseEntity::Unk7F0C29AC() { return 0; }
 inline TINT ABaseEntity::Unk7F0C29B4() { return 1; }
-inline void ABaseEntity::Unk7F0C29BC(TINT a_iState) {}
-inline void ABaseEntity::Unk7F0C29C0(TINT a_iState) {}
+inline void ABaseEntity::OnLeaveState(TINT a_iState) {}
+inline void ABaseEntity::OnEnterState(TINT a_iState) {}
 
-inline TVector4 ABaseEntity::Unk7F0C29C4()
+inline TVector4 ABaseEntity::GetBasePosition()
 {
     TVector4 vPosition = GetPosition();
     vPosition.y -= m_oVec50.y;

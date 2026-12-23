@@ -12,16 +12,16 @@
 
 TDEFINE_CLASS(AOozeTurfGrunt, ATurfGruntMelee, 0x10000, 16);
 
-void AOozeTurfGrunt::Unk7F0C211C()
+void AOozeTurfGrunt::Create()
 {
-    ATurfGruntMelee::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("CB_HandR");
+    ATurfGruntMelee::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("CB_HandR");
 }
 
-void AOozeTurfGrunt::Unk7F0C27F8()
+void AOozeTurfGrunt::OnDataLoad()
 {
-    ATurfGruntMelee::Unk7F0C27F8();
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
+    ATurfGruntMelee::OnDataLoad();
+    SetBBox(*GetData()->m_pvHalfSize);
 }
 
 void AOozeTurfGrunt::CreateBehaviour() { m_pBehaviour = new AOozeTurfGruntBehaviour(this); }
@@ -36,7 +36,7 @@ void AOozeTurfGrunt::Attack()
         (AProjectileGroundEruption *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_OozeGroundEruption);
     if (pProjectile) {
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();
         pProjectile->SetPosition(vPosition);
         pProjectile->Activate(this);

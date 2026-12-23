@@ -33,15 +33,15 @@ public:
     virtual void UnkSlot14() __asm__("fn_7F0C289C");
     virtual void UnkSlot15() __asm__("fn_7F0CC3F0");
     virtual void UnkSlot16() __asm__("fn_7F0CC3F8");
-    virtual void UnkSlot17() __asm__("Unk7F0C2928__11ABaseEntity");
+    virtual void UnkSlot17() __asm__("GetPathfinding__11ABaseEntity");
     virtual void UnkSlot18() __asm__("fn_7F0CC400");
     virtual void Unk7F13511C() __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void UnkSlot20() __asm__("fn_7F0C293C");
     virtual void UnkSlot21() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void UnkSlot22() __asm__("fn_7F0CC1B8");
-    virtual void *UnkSlot23() __asm__("Unk7F0C2974__11ABaseEntity");
+    virtual void *UnkSlot23() __asm__("GetCollisionObject__11ABaseEntity");
     virtual void UnkSlot24() __asm__("fn_7F0C297C");
-    virtual void UnkSlot25() __asm__("Unk7F0C2988__11ABaseEntity");
+    virtual void UnkSlot25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void UnkSlot26() __asm__("fn_7F0C2284");
     virtual void UnkSlot27() __asm__("fn_7F0C29C4");
     virtual TBOOL Unk7F135524() __asm__("Unk7F0C2990__11ABaseEntity");

@@ -12,8 +12,8 @@ void APathfindingComponent::Obstruction::Reset()
     m_vNormal = TVector4::VEC_ZERO;
 }
 
-APathfindingComponent::APathfindingComponent(void *a_pEntity, TUnk7F0BE9A4 *a_pMotor)
-    : TUnk7F0C4B38(a_pEntity), m_pMotor(a_pMotor), m_iCollisionFlags(0), m_uiFlags(0), m_fUnk28(0.0f)
+APathfindingComponent::APathfindingComponent(ABaseEntity *a_pEntity, TUnk7F0BE9A4 *a_pMotor)
+    : AEntityComponent(a_pEntity), m_pMotor(a_pMotor), m_iCollisionFlags(0), m_uiFlags(0), m_fUnk28(0.0f)
 {
     m_pMoveProbe = new AAIMoveProbe(a_pEntity);
     m_pSteer = new AAISteer(a_pEntity);
@@ -34,20 +34,20 @@ APathfindingComponent::~APathfindingComponent()
         delete m_pNavigator;
 }
 
-void APathfindingComponent::Unk7F0C4B90()
+void APathfindingComponent::ResetComponent()
 {
-    m_pMoveProbe->Unk7F0C4B90();
-    m_pSteer->Unk7F0C4B90();
-    m_pPathFinder->Unk7F0C4B90();
-    m_pNavigator->Unk7F0C4B90();
+    m_pMoveProbe->ResetComponent();
+    m_pSteer->ResetComponent();
+    m_pPathFinder->ResetComponent();
+    m_pNavigator->ResetComponent();
 }
 
-void APathfindingComponent::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void APathfindingComponent::Tick(TFLOAT a_fDeltaTime)
 {
-    m_pMoveProbe->Unk7F0C4B8C(a_fDeltaTime);
-    m_pSteer->Unk7F0C4B8C(a_fDeltaTime);
-    m_pPathFinder->Unk7F0C4B8C(a_fDeltaTime);
-    m_pNavigator->Unk7F0C4B8C(a_fDeltaTime);
+    m_pMoveProbe->Tick(a_fDeltaTime);
+    m_pSteer->Tick(a_fDeltaTime);
+    m_pPathFinder->Tick(a_fDeltaTime);
+    m_pNavigator->Tick(a_fDeltaTime);
 }
 
 // The original's last constant, -1.0f, is read by no code: a constant of a

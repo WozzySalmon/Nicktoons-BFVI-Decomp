@@ -27,8 +27,8 @@ public:
     APropDecoration() __asm__("fn_7F134564");
     virtual ~APropDecoration();
 
-    virtual void Unk7F0C27F0(TINT a_iLOD) __asm__("fn_7F1349F4");
-    virtual void Unk7F0C27F4() __asm__("fn_7F1345F0");
+    virtual void OnLODChanging(TINT a_iLOD) __asm__("fn_7F1349F4");
+    virtual void PostCreate() __asm__("fn_7F1345F0");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F134660");
     virtual TINT Unk7F0C2990() __asm__("fn_7F134CD4");
 
@@ -69,9 +69,9 @@ APropDecoration::~APropDecoration() {}
 
 TFLOAT APropDecoration::UnkStripped0() { return 0.0f; }
 
-void APropDecoration::Unk7F0C27F4()
+void APropDecoration::PostCreate()
 {
-    AProp::Unk7F0C27F4();
+    AProp::PostCreate();
     if (lbl_801352C8->Unk7F08AE44(m_pUnk74->m_pBuffer))
         m_bFound = TTRUE;
     UpdateVisibility(m_bFound);
@@ -94,7 +94,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             }
             m_bFound = TTRUE;
             Unk7F0C22DC();
-            Unk7F0C2808(TFALSE);
+            SetVisible(TFALSE);
             Unk7F0C2134(0);
             AEntityIOPacket oPacket;
             oPacket.m_iUnk0 = 34;
@@ -118,13 +118,13 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
 void APropDecoration::UpdateVisibility(TBOOL a_bFound)
 {
     if (lbl_801352C8->Unk7F089E9C()) {
-        Unk7F0C2808(a_bFound);
+        SetVisible(a_bFound);
         Unk7F0C2134(a_bFound);
         if (!a_bFound)
-            Unk7F0C2974()->m_iUnk8C = 0;
+            GetCollisionObject()->m_iUnk8C = 0;
     } else {
         a_bFound ^= TTRUE;
-        Unk7F0C2808(a_bFound);
+        SetVisible(a_bFound);
         Unk7F0C2134(a_bFound);
     }
 }
@@ -139,7 +139,7 @@ void APropDecoration::SetFound(TBOOL a_bFound)
     }
 }
 
-void APropDecoration::Unk7F0C27F0(TINT a_iLOD)
+void APropDecoration::OnLODChanging(TINT a_iLOD)
 {
     if (IsFlagged(0x4) && !m_bFound) {
         if (a_iLOD == 0x800)

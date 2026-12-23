@@ -77,7 +77,7 @@ void ASavageCabbage::Unk7F0F5354(TINT a_iUnk)
 
 void ASavageCabbage::Unk7F0F6408(const TVector4 &a_rcVec)
 {
-    Unk7F0C2284(a_rcVec);
+    SetBBox(a_rcVec);
     m_fUnk68 = Unk7F1724A4(a_rcVec);
 }
 

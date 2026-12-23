@@ -12,7 +12,7 @@ public:
     APropDestination();
     virtual ~APropDestination();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT Unk7F13663C(ABaseEntity *a_pEntity);
@@ -56,9 +56,9 @@ APropDestination::APropDestination()
 
 APropDestination::~APropDestination() {}
 
-void APropDestination::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropDestination::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
 }
 
 void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

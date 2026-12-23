@@ -6,7 +6,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/APropTriggerEnemyGroup.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0C54F4.h"
 #include "game/TUnk80135560.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -35,9 +35,9 @@ APropTriggerEnemyGroup::APropTriggerEnemyGroup()
 
 APropTriggerEnemyGroup::~APropTriggerEnemyGroup() { m_oEnemyInfos.Clear(); }
 
-void APropTriggerEnemyGroup::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropTriggerEnemyGroup::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0C23A4(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8D90(&m_iNumWaves, "EnemyWavesCount");
     a_pProperties->Unk7F0C8E44(&m_fConstantDelayTime, "ConstantDelayTime");
     a_pProperties->Unk7F0C8E44(&m_fWaveDelay, "Delay");
@@ -56,9 +56,9 @@ void APropTriggerEnemyGroup::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
         m_fHealthChance = ((TFLOAT *)GetTypeData())[2];
 }
 
-void APropTriggerEnemyGroup::Unk7F0C27F4()
+void APropTriggerEnemyGroup::PostCreate()
 {
-    APropTrigger::Unk7F0C27F4();
+    APropTrigger::PostCreate();
     TINT i = 0;
     for (List::Iterator it = m_oList.Begin(); it != m_oList.End(); i++, it++) {
         ABaseEntity *pTarget = it->m_pEntity;
@@ -78,9 +78,9 @@ void APropTriggerEnemyGroup::AddEnemyInfo(TINT a_iTarget, TINT a_iEnemyType, con
     m_iNumEnemies++;
 }
 
-void APropTriggerEnemyGroup::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropTriggerEnemyGroup::Tick(TFLOAT a_fDeltaTime)
 {
-    APropTrigger::Unk7F0C210C(a_fDeltaTime);
+    APropTrigger::Tick(a_fDeltaTime);
     if (m_eState == TRIGGERSTATE_Spawn) {
         if (!m_bNoSpawn)
             SpawnEnemyGroup(a_fDeltaTime);

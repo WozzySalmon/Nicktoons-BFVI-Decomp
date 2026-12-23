@@ -15,7 +15,7 @@ void AInsectGuard::CreateBehaviour() { m_pBehaviour = new AInsectGuardBehaviour(
 
 void AInsectGuard::CreateSchedule() { m_pSchedule = new AInsectGuardSchedule(this); }
 
-void AInsectGuard::Unk7F0C29C0(TINT a_iState)
+void AInsectGuard::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackEnd:
@@ -29,12 +29,12 @@ void AInsectGuard::Unk7F0C29C0(TINT a_iState)
     case STATE_Dead15:
     case STATE_Dead:
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
 
-void AInsectGuard::Unk7F0C29BC(TINT a_iState)
+void AInsectGuard::OnLeaveState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Dead15:
@@ -48,7 +48,7 @@ void AInsectGuard::Unk7F0C29BC(TINT a_iState)
     default:
         break;
     }
-    AEnemy::Unk7F0C29BC(a_iState);
+    AEnemy::OnLeaveState(a_iState);
 }
 
 void AInsectGuard::StartStatesForTask(TINT a_eTask)
@@ -118,10 +118,10 @@ const TCHAR *AInsectGuard::GetModelName() { return GetData()->m_szModelName; }
 
 TINT AInsectGuard::GetMaxLife() { return GetData()->m_iMaxLife; }
 
-void AInsectGuard::Unk7F0C27F8()
+void AInsectGuard::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 TFLOAT AInsectGuard::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }

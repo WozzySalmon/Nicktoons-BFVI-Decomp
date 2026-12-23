@@ -46,7 +46,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
 {
     TINT iNumTouched = a_pTouched ? a_pTouched->Size() : 0;
     TVector4 vMove = a_rcMove;
-    TVector4 vStart = a_pEntity->Unk7F0C29C4();
+    TVector4 vStart = a_pEntity->GetBasePosition();
     TVector4 vEnd;
     TVector4 vDirection;
     TVector4 vNormal;
@@ -59,13 +59,13 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
     }
     TFLOAT fLeft = fDistance;
     vDirection.Divide(fDistance);
-    TFLOAT fStepHeight = a_pEntity->Unk7F0C297C();
+    TFLOAT fStepHeight = a_pEntity->GetStepUpHeight();
     if (!a_pEntity->GetMotor()->IsOnGround(g_fOnGroundTime))
         fStepHeight = 0.0f;
 
     TINT iFlags = 0;
-    if (a_pEntity->Unk7F0C2928()) {
-        TINT iCollisionFlags = a_pEntity->Unk7F0C2928()->m_iCollisionFlags;
+    if (a_pEntity->GetPathfinding()) {
+        TINT iCollisionFlags = a_pEntity->GetPathfinding()->m_iCollisionFlags;
         if (HasFlag(iCollisionFlags, 2))
             iFlags |= 8;
         if (HasFlag(iCollisionFlags, 0x20))
@@ -79,7 +79,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
     TUnk7F0CA710 oFunctor(a_pTouched);
     TFLOAT fStep;
     if (!TUnk7F07DB04::GetSingleton()->Unk7F07C420(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
-                                   a_pEntity->Unk7F0C2974(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
+                                   a_pEntity->GetCollisionObject(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
         Unk7F0CA7B4(a_pEntity, vEnd, a_rvPosition);
         return a_rcMove;
     }
@@ -101,7 +101,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
         }
     }
 
-    Unk7F0CA7B4(a_pEntity, a_pEntity->Unk7F0C29C4(), a_rvPosition);
+    Unk7F0CA7B4(a_pEntity, a_pEntity->GetBasePosition(), a_rvPosition);
     if (a_pTouched) {
         while (a_pTouched->Size() > iNumTouched)
             a_pTouched->PopBack();
@@ -179,7 +179,7 @@ TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a
         vDirection.Divide(fLength);
         TFLOAT fStep;
         TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(a_rvPosition, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
-                                                       a_pEntity->Unk7F0C2974(), &oFunctor, 0, a_pEntity->GetCollisionMask(), 4);
+                                                       a_pEntity->GetCollisionObject(), &oFunctor, 0, a_pEntity->GetCollisionMask(), 4);
         a_rvPosition.Add(vDirection * fDistance);
         if (!pHit)
             break;

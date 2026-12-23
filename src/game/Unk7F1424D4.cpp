@@ -33,7 +33,7 @@ TBOOL AWildBoarSchedule::StartTask(TINT a_eTask)
             } else {
                 TBOOL bFound = GetFleePoint(vPoint);
                 if (bFound)
-                    m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                    m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
                                                                                          TNULL, 0, 0);
                 return bFound;
             }
@@ -66,7 +66,7 @@ void AWildBoarSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         } else {
             TVector4 vPoint;
             if (GetFleePoint(vPoint))
-                m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
                                                                                          TNULL, 0, 0);
         }
         AEnemySchedule::UpdateTask(a_eTask, a_fDeltaTime);
@@ -89,7 +89,7 @@ void AWildBoarSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                 TVector4 vPoint;
                 if (GetFleePoint(vPoint)) {
                     CancelPathBuildJob();
-                    m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                    m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
                                                                                          TNULL, 0, 0);
                     break;
                 }
@@ -189,7 +189,7 @@ TBOOL AWildBoarSchedule::GetFleePoint(TVector4 &a_rvOut)
     TVector4 vGround = a_rvOut;
     vGround.y -= GetEnemy()->GetHalfSize().y * 4.0f;
     TFLOAT fHeight = GetEnemy()->GetHalfSize().y * 8.0f;
-    if (m_pEnemyBehaviour->EntityGroundPosition(&vGround, fHeight, GetEntity()->Unk7F0C2974(), 0))
+    if (m_pEnemyBehaviour->EntityGroundPosition(&vGround, fHeight, GetEntity()->GetCollisionObject(), 0))
         a_rvOut = vGround;
     return TTRUE;
 }

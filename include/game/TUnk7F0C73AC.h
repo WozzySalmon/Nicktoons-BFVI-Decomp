@@ -3,7 +3,7 @@
 
 #include "game/ABaseEntity.h"
 #include "game/TUnk7F005200.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TTRB.h"
 
 // Loads a level's LevelData.trb and makes its entities, a few each frame
@@ -24,7 +24,7 @@ public:
 
     // What the file has.
     struct Data {
-        TUnk7F069E78 *m_pEntities;
+        AEntityParams *m_pEntities;
         TINT m_iNumEntities;
     };
 

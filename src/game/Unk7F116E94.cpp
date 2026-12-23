@@ -15,7 +15,7 @@ public:
     virtual ~APlayerEntity();
     static TClass ms_oClass;
 
-    void Unk7F0C23A4(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
+    void ProcessParams(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
     void Unk7F101590(TFLOAT a_fDelta) __asm__("fn_7F101590");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
@@ -193,7 +193,7 @@ void ASam::Unk7F11712C(TFLOAT a_fDelta)
 
 void ASam::Unk7F116F90(TUnk7F116E94Params *a_pParams)
 {
-    APlayerEntity::Unk7F0C23A4(a_pParams);
+    APlayerEntity::ProcessParams(a_pParams);
     if (a_pParams->m_iUnk18 > 0)
         m_iUnk4E8 = a_pParams->m_pUnk1C[0];
 }

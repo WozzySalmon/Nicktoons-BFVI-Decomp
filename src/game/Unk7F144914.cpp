@@ -6,7 +6,7 @@
 #include "game/ABaseEntity.h"
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk80135530.h"
 
@@ -31,18 +31,18 @@ ALight::~ALight()
     }
 }
 
-void ALight::Unk7F0C27F4()
+void ALight::PostCreate()
 {
     lbl_801355BC->AddLight(this);
     TFLOAT fRadius = powf(m_fRadius * m_fRadius * (1.0f / 3.0f), 0.5f);
     TVector4 vec(fRadius, fRadius, fRadius, 1.0f);
-    Unk7F0C2284(vec);
+    SetBBox(vec);
     Unk38();
 }
 
-void ALight::Unk7F0C23A4(TUnk7F069E78 *a_pBlock)
+void ALight::ProcessParams(AEntityParams *a_pBlock)
 {
-    ABaseEntity::Unk7F0C23A4(a_pBlock);
+    ABaseEntity::ProcessParams(a_pBlock);
     TVector4 vec;
     fn_7F0C90EC(a_pBlock, vec, "Colour");
     m_uiColour = ((TUINT32)(TUINT8)(vec.x * 255.0f) << 24) |
@@ -66,7 +66,7 @@ void ALight::Unk36()
     ALightNode *pNode;
     while (!m_oList.IsEmpty()) {
         pNode = m_oList.PopBack();
-        AModelInstance *pModel = ((TUnkModelComponent *)pNode->m_pEntity->Unk7F0C2918())->m_pModel;
+        AModelInstance *pModel = ((TUnkModelComponent *)pNode->m_pEntity->GetModelComponent())->m_pModel;
         pModel->Unk7F026FA8(TFALSE);
         pModel->Unk7F027010(TFALSE);
         pManager->FreeNode(pNode);
@@ -87,7 +87,7 @@ void ALight::Unk36()
     }
 }
 
-void ALight::Unk7F0C2970()
+void ALight::PreRenderUpdate()
 {
     T2DList<ALightNode>::Iterator it = m_oList.Begin();
     T2DList<ALightNode>::Iterator end = m_oList.End();

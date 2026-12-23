@@ -96,7 +96,7 @@ public:
 
 class TUnk7F10C694 {
 public:
-    TUnk7F10C694(void *a_pOwner);
+    TUnk7F10C694(ABaseEntity *a_pOwner);
     ~TUnk7F10C694();
 
     TINT GetCount() __asm__("fn_7F0050A0");
@@ -142,7 +142,7 @@ TUnk7F10C694Iterator::TUnk7F10C694Iterator(TUnk7F10C694 *a_pContainer, TINT a_iI
 {
 }
 
-TUnk7F10C694::TUnk7F10C694(void *a_pOwner)
+TUnk7F10C694::TUnk7F10C694(ABaseEntity *a_pOwner)
     : m_iCount(0), m_pOwner(a_pOwner)
 {
 }

@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk801355B4.h"
@@ -27,11 +27,11 @@ public:
     APickupBonusLevelTime();
     virtual ~APickupBonusLevelTime();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F0(TINT a_iUnk);
-    virtual void Unk7F0C2808(TBOOL a_bValue);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void SetVisible(TBOOL a_bValue);
     virtual void Unk7F139FBC();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void Unk7F13C81C();
     virtual TINT Unk7F13B5C4() { return ((TPickupData *)GetTypeData())->m_iUnk04; }
 
@@ -76,16 +76,16 @@ APickupBonusLevelTime::~APickupBonusLevelTime()
         m_oEffect.StopInstant();
 }
 
-void APickupBonusLevelTime::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APickupBonusLevelTime::ProcessParams(AEntityParams *a_pProperties)
 {
-    APickup::Unk7F0C23A4(a_pProperties);
+    APickup::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fTimeChange, "TimeChange");
 }
 
 // Keeps the effect at the pickup while it is on the screen.
-void APickupBonusLevelTime::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APickupBonusLevelTime::Tick(TFLOAT a_fDeltaTime)
 {
-    APickupSolid::Unk7F0C210C(a_fDeltaTime);
+    APickupSolid::Tick(a_fDeltaTime);
     if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlag4()) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
@@ -113,12 +113,12 @@ void APickupBonusLevelTime::Unk7F139FBC()
             }
         }
     }
-    Unk7F0C2808(TFALSE);
+    SetVisible(TFALSE);
 }
 
-void APickupBonusLevelTime::Unk7F0C2808(TBOOL a_bValue)
+void APickupBonusLevelTime::SetVisible(TBOOL a_bValue)
 {
-    APickup::Unk7F0C2808(a_bValue);
+    APickup::SetVisible(a_bValue);
     if (a_bValue == TTRUE) {
         if (m_oEffect.IsFinished()) {
             TMatrix44 oMatrix = TMatrix44::IDENTITY;
@@ -137,9 +137,9 @@ void APickupBonusLevelTime::Unk7F13C81C()
     lbl_801354FC->Unk7F0AF8CC(m_fTimeChange);
 }
 
-void APickupBonusLevelTime::Unk7F0C27F0(TINT a_iUnk)
+void APickupBonusLevelTime::OnLODChanging(TINT a_iUnk)
 {
-    APickup::Unk7F0C27F0(a_iUnk);
+    APickup::OnLODChanging(a_iUnk);
     if (a_iUnk == 0x200 || a_iUnk == 0x400) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();

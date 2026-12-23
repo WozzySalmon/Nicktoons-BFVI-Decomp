@@ -10,9 +10,9 @@ ARockMonsterBehaviour::ARockMonsterBehaviour(ABaseEntity *a_pEntity)
 
 ARockMonsterBehaviour::~ARockMonsterBehaviour() {}
 
-void ARockMonsterBehaviour::Unk7F0C4B90()
+void ARockMonsterBehaviour::ResetComponent()
 {
-    AEnemyBehaviour::Unk7F0C4B90();
+    AEnemyBehaviour::ResetComponent();
     m_iNumRecoils = 0;
 }
 

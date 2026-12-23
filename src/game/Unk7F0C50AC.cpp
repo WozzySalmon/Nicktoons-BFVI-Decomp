@@ -5,7 +5,7 @@
 #include "game/ABaseEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F0C4BA0.h"
+#include "game/AEntityData.h"
 #include "game/TUnk7F0C54F4.h"
 #include "game/TUnk80135530.h"
 #include "game/TUnk80135560.h"
@@ -44,8 +44,8 @@ ABaseEntity *TUnk7F0C54F4::Unk7F0C521C(const TCHAR *a_szName)
     TUnk7F0C57D4Type *pType = Unk7F0C5730(strPath.GetBuffer());
     ABaseEntity *pEntity = (ABaseEntity *)pType->m_pClass->CreateObject();
     pEntity->m_pUnk78 = pType;
-    pEntity->Unk7F0C211C();
-    pEntity->Unk7F0C27F8();
+    pEntity->Create();
+    pEntity->OnDataLoad();
     Unk7F0C52E8(pEntity);
     lbl_80135530->Unk7F0C6A88(pEntity, 0);
     return pEntity;
@@ -80,7 +80,7 @@ void TUnk7F0C54F4::Unk7F0C538C(ABaseEntity *a_pEntity)
 void TUnk7F0C54F4::Unk7F0C5438(ABaseEntity *a_pEntity)
 {
     Unk7F0C538C(a_pEntity);
-    a_pEntity->Unk7F0C2130();
+    a_pEntity->Destroy();
     delete a_pEntity;
 }
 
@@ -104,12 +104,12 @@ void TUnk7F0C54F4::Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags)
             continue;
         if (!(rFlags.m_uFlags & 0x1000)) {
             if (!(rFlags.m_uFlags & 0x200))
-                pEntity->Unk7F0C27F0(0x200);
+                pEntity->OnLODChanging(0x200);
             rFlags.m_uFlags = (rFlags.m_uFlags & ~0xE00) | 0x1200;
         }
         if (rFlags.m_uFlags & 0xD00) {
             if (!(rFlags.m_uFlags & 0x4000))
-                pEntity->Unk7F0C210C(a_fDelta);
+                pEntity->Tick(a_fDelta);
             if (pEntity->IsFlagged(0x2) && pEntity->IsFlagged(0x8000))
                 pGrid->Unk7F0C6A88(pEntity, 0);
         }
@@ -124,7 +124,7 @@ void TUnk7F0C54F4::Unk7F0C5674()
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (pFlags[i].m_iUnk08) {
             if (pFlags[i].m_uFlags & 0x800)
-                pFlags[i].m_pOwner->Unk7F0C2970();
+                pFlags[i].m_pOwner->PreRenderUpdate();
             if (pFlags[i].m_uFlags & 0x8000)
                 m_oOctree.Update(pFlags[i].m_pOwner);
             pFlags[i].m_uFlags &= ~0x9000;
@@ -138,7 +138,7 @@ TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C5730(const TCHAR *a_szName)
         if (m_oTypes.AtUnsafe(i)->m_strName.CompareNoCase(a_szName, -1) == 0)
             return m_oTypes.AtUnsafe(i);
     }
-    return Unk7F0C57D4(a_szName, TUnk7F0C4BA0::ms_pSingleton->Unk7F0C4FF8(a_szName));
+    return Unk7F0C57D4(a_szName, AEntityData::ms_pSingleton->Unk7F0C4FF8(a_szName));
 }
 
 TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB)
@@ -218,7 +218,7 @@ void TUnk7F0C54F4::Unk7F0C5C00()
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->IsFlagged(0x1000))
             continue;
-        TVector4 vPosition = pEntity->Unk7F0C29C4();
+        TVector4 vPosition = pEntity->GetBasePosition();
         if (TVector4::DistanceSq(vCentre, vPosition) > 1024.0f)
             pEntity->SetLOD(0x200);
         else if (!pEntity->IsFlagged(0x1000))

@@ -38,7 +38,7 @@ void fn_7F11B76C()
     lbl_8013697C = TNULL;
 }
 
-void TUnk7F11B5E0::Unk7F0C4B90()
+void TUnk7F11B5E0::ResetComponent()
 {
     m_iState = State_Idle;
     m_fUnk40 = 0.0f;

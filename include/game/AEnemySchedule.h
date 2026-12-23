@@ -27,7 +27,7 @@ public:
 
     AEnemySchedule(ABaseEntity *a_pEntity);
     virtual ~AEnemySchedule();
-    virtual TUINT32 Unk7F0C4B94() const __asm__("fn_7F0D4328"); // OpenToshi's IsEnabled
+    virtual TUINT32 IsEnabled() const __asm__("fn_7F0D4328"); // OpenToshi's IsEnabled
     virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule) __asm__("fn_7F0D429C");
     virtual TBOOL StartSchedule(TINT a_eSchedule) __asm__("fn_7F0D41F4");
     virtual TBOOL StartTask(TINT a_eTask) __asm__("fn_7F0D2F14");

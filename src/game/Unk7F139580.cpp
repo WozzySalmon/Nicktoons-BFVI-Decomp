@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0CFlags.h"
 
@@ -14,8 +14,8 @@ public:
     APropSpawnPoint();
     virtual ~APropSpawnPoint();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
 
     TBOOL m_bActive; // 0xA0
 };
@@ -43,7 +43,7 @@ APropSpawnPoint::APropSpawnPoint()
 APropSpawnPoint::~APropSpawnPoint() {}
 
 // Active when the players come from the level named in "ActivateAfterLevel".
-void APropSpawnPoint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropSpawnPoint::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szLevel;
     a_pProperties->Unk7F0C91C0(&szLevel, "ActivateAfterLevel");
@@ -51,7 +51,7 @@ void APropSpawnPoint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     m_bActive = pUnk->Unk7F08BE50() == pUnk->Unk7F08B0C0(TString8(szLevel));
 }
 
-void APropSpawnPoint::Unk7F0C27F4()
+void APropSpawnPoint::PostCreate()
 {
     if (m_bActive == TTRUE)
         fn_7F10D620(lbl_8013558C, &GetPosition());

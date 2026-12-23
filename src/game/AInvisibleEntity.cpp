@@ -15,26 +15,26 @@ AInvisibleEntity::~AInvisibleEntity()
     delete m_pCollision;
 }
 
-void AInvisibleEntity::Unk7F0C2284(TVector4 a_vHalfSize)
+void AInvisibleEntity::SetBBox(TVector4 a_vHalfSize)
 {
-    ABaseEntity::Unk7F0C2284(a_vHalfSize);
-    Unk7F0C2974()->SetHalfSize(a_vHalfSize);
+    ABaseEntity::SetBBox(a_vHalfSize);
+    GetCollisionObject()->SetHalfSize(a_vHalfSize);
 }
 
-void AInvisibleEntity::Unk7F0C2838(const TVector4 &a_rcPosition)
+void AInvisibleEntity::SetPosition(const TVector4 &a_rcPosition)
 {
-    ABaseEntity::Unk7F0C2838(a_rcPosition);
+    ABaseEntity::SetPosition(a_rcPosition);
     TVector4 vCenter = a_rcPosition;
-    vCenter.y -= Unk7F0C2974()->GetHalfSize().y;
+    vCenter.y -= GetCollisionObject()->GetHalfSize().y;
     m_pCollision->SetCenter(vCenter);
 }
 
-void AInvisibleEntity::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
+void AInvisibleEntity::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    ABaseEntity::Unk7F0C289C(a_rcMatrix);
+    ABaseEntity::SetMatrix(a_rcMatrix);
     TMatrix44 oMatrix = a_rcMatrix;
     oMatrix.ClearTranslation();
-    Unk7F0C2974()->SetMatrix(oMatrix);
+    GetCollisionObject()->SetMatrix(oMatrix);
 }
 
 // Left out by the original linker; only its constant is left.

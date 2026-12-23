@@ -11,16 +11,16 @@
 
 TDEFINE_CLASS(AOozeSandGrunt, ASandGruntMissile, 0x10000, 16);
 
-void AOozeSandGrunt::Unk7F0C211C()
+void AOozeSandGrunt::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_Ball");
+    AEnemy::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_Ball");
 }
 
-void AOozeSandGrunt::Unk7F0C27F8()
+void AOozeSandGrunt::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 void AOozeSandGrunt::CreateBehaviour() { m_pBehaviour = new AOozeSandGruntBehaviour(this); }

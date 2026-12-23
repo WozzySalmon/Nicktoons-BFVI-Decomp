@@ -34,15 +34,15 @@ public:
     ACrustyArmoured();
     virtual ~ACrustyArmoured();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C27F8();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void OnDataLoad();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity);
-    virtual void Unk7F0C2970();
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual void PreRenderUpdate();
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

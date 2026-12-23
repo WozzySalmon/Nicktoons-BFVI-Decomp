@@ -60,7 +60,7 @@ class ARockMonsterBehaviour : public AEnemyBehaviour {
 public:
     ARockMonsterBehaviour(ABaseEntity *a_pEntity);
     virtual ~ARockMonsterBehaviour();
-    virtual void Unk7F0C4B90();
+    virtual void ResetComponent();
     virtual void OnScheduleFinished(TINT a_eSchedule, TINT a_iResult);
     virtual TINT ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange);
     virtual void JustBeenAttacked(ABaseEntity *a_pAttacker);

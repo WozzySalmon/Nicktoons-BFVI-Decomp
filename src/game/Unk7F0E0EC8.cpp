@@ -18,16 +18,16 @@ AVolcanicGruntMissile::AVolcanicGruntMissile()
 
 AVolcanicGruntMissile::~AVolcanicGruntMissile() {}
 
-void AVolcanicGruntMissile::Unk7F0C211C()
+void AVolcanicGruntMissile::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_Ball");
+    AEnemy::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_Ball");
 }
 
-void AVolcanicGruntMissile::Unk7F0C27F8()
+void AVolcanicGruntMissile::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 void AVolcanicGruntMissile::CreateBehaviour() { m_pBehaviour = new AVolcanicGruntMissileBehaviour(this); }

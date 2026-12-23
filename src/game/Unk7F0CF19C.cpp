@@ -59,16 +59,16 @@ void AEnemyBehaviour::Unk7F0CF250()
 {
 }
 
-void AEnemyBehaviour::Unk7F0C4B90()
+void AEnemyBehaviour::ResetComponent()
 {
-    AAIBehaviour::Unk7F0C4B90();
+    AAIBehaviour::ResetComponent();
     m_pLeader = TNULL;
     m_iNumFollowers = -1;
     m_iAttackType = -1;
     m_pUnkDC = TNULL;
     m_iSurroundResult = SURROUNDRESULT_None;
     m_pSchedule = GetEnemyOwner()->GetSchedule();
-    m_pNavigator = GetEnemyOwner()->Unk7F0C2928()->GetNavigator();
+    m_pNavigator = GetEnemyOwner()->GetPathfinding()->GetNavigator();
     ClearTasks();
 }
 
@@ -87,9 +87,9 @@ void AEnemyBehaviour::DeinitialiseStatic()
     ms_pLOSCollisionFunctor = TNULL;
 }
 
-void AEnemyBehaviour::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void AEnemyBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    AAIBehaviour::Unk7F0C4B8C(a_fDeltaTime);
+    AAIBehaviour::Tick(a_fDeltaTime);
 }
 
 void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
@@ -102,7 +102,7 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
     TFLOAT fMaxFrustration = 0.0f;
     TFLOAT fRange = pOwner->GetVisualRange();
     // Not used.
-    pOwner->Unk7F0C2974();
+    pOwner->GetCollisionObject();
 
     EnemyList::Iterator it;
     EnemyList oUpdated;
@@ -252,7 +252,7 @@ void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
     }
 }
 
-void AEnemyBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iUnk0) {
     case 0xE: {
@@ -801,7 +801,7 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
     vDirection.NormaliseXZ();
     vDirection.Multiply(a_fDistance);
 
-    TUnk7F082750 *pCollision = pOwner->Unk7F0C2974();
+    TUnk7F082750 *pCollision = pOwner->GetCollisionObject();
     TFLOAT fHalfHeight = pOwner->GetHalfSize().y;
     TVector4 vOffset;
     TVector4 vPoint;
@@ -850,18 +850,18 @@ TBOOL AEnemyBehaviour::Unk7F0D1F7C(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, c
     TVector4 vPoint = a_rvPoint;
     vPoint.y -= fHeight * 2.0f;
     vStart = vPoint;
-    if (!EntityGroundPosition(&vPoint, fHeight * 4.0f + lbl_80136C48 * 2.0f, GetEntity()->Unk7F0C2974(), 0)) {
+    if (!EntityGroundPosition(&vPoint, fHeight * 4.0f + lbl_80136C48 * 2.0f, GetEntity()->GetCollisionObject(), 0)) {
         Unk7F0D2794(&TVector4(a_pEnemy->GetPosition()), &a_rvPoint, 0, 0);
         return TFALSE;
     }
 
     if (a_bCheckView == TTRUE) {
         TVector4 vEnemy = a_pEnemy->GetPosition();
-        vEnemy.y -= a_pEnemy->Unk7F0C2974()->GetHalfSize().y;
+        vEnemy.y -= a_pEnemy->GetCollisionObject()->GetHalfSize().y;
         TVector4 vDirection = vEnemy - vStart;
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection /= fDistance;
-        if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, vDirection, fDistance, GetEntity()->Unk7F0C2974(), TNULL, 1,
+        if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, vDirection, fDistance, GetEntity()->GetCollisionObject(), TNULL, 1,
                                                       -0xB1, 0x27) != TNULL) {
             Unk7F0D2794(&TVector4(a_pEnemy->GetPosition()), &vPoint, 0, 1);
             return TFALSE;
@@ -878,7 +878,7 @@ TBOOL AEnemyBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint
         const TVector4 &rcPosition = a_pEntity->GetPosition();
         *a_pPoint = rcPosition;
         if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(rcPosition, TVector4::VEC_POSY, a_fGroundDistance,
-                                                      a_pEntity->Unk7F0C2974(), TNULL, 1, a_pEntity->GetCollisionMask(),
+                                                      a_pEntity->GetCollisionObject(), TNULL, 1, a_pEntity->GetCollisionMask(),
                                                       4) != TNULL) {
             a_pPoint->y += a_fGroundDistance;
             return TTRUE;
@@ -913,19 +913,19 @@ TBOOL AEnemyBehaviour::FaceEnemyPredictedPosition(TFLOAT a_fTime, TBOOL a_bInsta
         GetEnemyOwner()->GetMotor()->SetFacing(vFacing);
         return TTRUE;
     }
-    return !GetEnemyOwner()->Unk7F0C2928()->GetNavigator()->FaceDirection(vFacing);
+    return !GetEnemyOwner()->GetPathfinding()->GetNavigator()->FaceDirection(vFacing);
 }
 
 TBOOL AEnemyBehaviour::CanSeeEnemy(ABaseEntity *a_pEnemy)
 {
     TVector4 vEye = GetEnemyOwner()->GetEyePosition();
     TVector4 vTarget = a_pEnemy->GetPosition();
-    vTarget.y -= a_pEnemy->Unk7F0C2974()->GetHalfSize().y * 2.0f;
+    vTarget.y -= a_pEnemy->GetCollisionObject()->GetHalfSize().y * 2.0f;
     TVector4 vDirection = vTarget - vEye;
     TFLOAT fDistance = TVector4::Distance(vEye, vTarget);
     vDirection /= fDistance;
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(
-        vEye, vDirection, fDistance, GetEnemyOwner()->Unk7F0C2974(), GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
+        vEye, vDirection, fDistance, GetEnemyOwner()->GetCollisionObject(), GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
     if (pHit == TNULL || pHit->m_pOwner == a_pEnemy)
         return TTRUE;
     return TFALSE;
@@ -966,10 +966,10 @@ void AEnemyBehaviour::Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_p
 }
 
 // Inline (only the vtables need them), so GCC writes them last.
-inline TUINT32 AEnemyBehaviour::Unk7F0C4B94() const
+inline TUINT32 AEnemyBehaviour::IsEnabled() const
 {
     TBOOL bEnabled = TFALSE;
-    if (!AStaticCVars::cvDisableEnemyAI.GetBool() && m_uiUnk04)
+    if (!AStaticCVars::cvDisableEnemyAI.GetBool() && m_bEnabled)
         bEnabled = TTRUE;
     return bEnabled;
 }

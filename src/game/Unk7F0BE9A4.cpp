@@ -86,8 +86,8 @@ public:
     TVector4 m_avTriangle[3]; // 0x50
 };
 
-TUnk7F0BE9A4::TUnk7F0BE9A4(void *a_pOwner)
-    : TUnk7F0C4B38(a_pOwner), m_vAcceleration(TVector4::VEC_ZERO), m_vVelocity(TVector4::VEC_ZERO), m_fSpeed(3.0f),
+TUnk7F0BE9A4::TUnk7F0BE9A4(ABaseEntity *a_pOwner)
+    : AEntityComponent(a_pOwner), m_vAcceleration(TVector4::VEC_ZERO), m_vVelocity(TVector4::VEC_ZERO), m_fSpeed(3.0f),
       m_fTerminalVelocity(20.0f), m_iState(STATE_InAir), m_fGroundDistance(0.0f), m_vGroundNormal(TVector4::VEC_NEGY),
       m_pGroundObject(TNULL), m_bHasReactionForce(TFALSE), m_fCurrentSpeed(0.0f), m_vFacing(TVector4::VEC_POSZ),
       m_vDesiredFacing(TVector4::VEC_POSZ), m_fLaunchTime(0.0f), m_fLaunchDrag(0.0f), m_iMoveType(MOVETYPE_Walk),
@@ -119,7 +119,7 @@ void TUnk7F0BE9A4::DeinitialiseData()
     sm_pData = TNULL;
 }
 
-void TUnk7F0BE9A4::Unk7F0C4B90()
+void TUnk7F0BE9A4::ResetComponent()
 {
     m_vVelocity = TVector4::VEC_ZERO;
     m_fCurrentSpeed = 0.0f;
@@ -132,19 +132,19 @@ void TUnk7F0BE9A4::Unk7F0C4B90()
 void TUnk7F0BE9A4::UpdateTouches(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fRange = 0.05f;
-    TVector4 vPosition = GetEntity()->Unk7F0C29C4();
+    TVector4 vPosition = GetEntity()->GetBasePosition();
     TVector4 vNormal;
     TFLOAT fDistance = fRange;
     EntityContactFunctor oFunctor(&m_oTouched);
     TFLOAT fStep;
     TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
-        vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep, GetEntity()->Unk7F0C2974(),
+        vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(),
         &oFunctor, 2, GetEntity()->GetCollisionMask(), 0x27);
     if (pObject)
         m_oTouched.Add(pObject, vNormal, oFunctor.m_szGroup);
     fDistance = fRange;
     pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
-        vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_NEGY, fDistance, vNormal, 0.0f, fStep, GetEntity()->Unk7F0C2974(),
+        vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_NEGY, fDistance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(),
         &oFunctor, 2, GetEntity()->GetCollisionMask(), 0x27);
     if (pObject)
         m_oTouched.Add(pObject, vNormal, oFunctor.m_szGroup);
@@ -211,12 +211,12 @@ TBOOL TUnk7F0BE9A4::FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_
     // A flat box from the bottom of the entity, swept down.
     const TFLOAT fHeight = 0.2f;
     TVector4 vHalfSize = GetEntity()->GetHalfSize();
-    TVector4 vStart = GetEntity()->Unk7F0C29C4();
+    TVector4 vStart = GetEntity()->GetBasePosition();
     vStart.y = vStart.y + vHalfSize.y - fHeight;
     vHalfSize.y = fHeight;
     TFLOAT fStep;
     TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
-        vStart, vHalfSize, TVector4::VEC_POSY, a_fTolerance, vNormal, 0.0f, fStep, GetEntity()->Unk7F0C2974(), &oFunctor, 0,
+        vStart, vHalfSize, TVector4::VEC_POSY, a_fTolerance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(), &oFunctor, 0,
         GetEntity()->GetCollisionMask(), 4);
     if (pObject) {
         if (a_pContact) {
@@ -264,15 +264,15 @@ TBOOL TUnk7F0BE9A4::IsOnGround(TFLOAT a_fDistance)
 
 void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
 {
-    GetEntity()->Unk7F0C2928()->GetObstruction().Reset();
+    GetEntity()->GetPathfinding()->GetObstruction().Reset();
     m_iMoveResult = 3;
     TVector4 vGroundVelocity = TVector4::VEC_ZERO;
     // Nothing moves it.
     TBOOL bFreeMove;
-    if (!GetEntity()->Unk7F0C2928()->Unk7F0C4B94())
+    if (!GetEntity()->GetPathfinding()->IsEnabled())
         bFreeMove = m_vAcceleration.MagnitudeSq() < g_fEpsilon;
     else
-        bFreeMove = !GetEntity()->Unk7F0C2928()->GetNavigator()->IsMoving();
+        bFreeMove = !GetEntity()->GetPathfinding()->GetNavigator()->IsMoving();
     if (!IsOnGround(0.03f))
         m_vAcceleration.y += GetGravity();
     else if (m_vVelocity.y >= -g_fEpsilon)
@@ -307,7 +307,7 @@ void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
                         m_vVelocity[i] = 0.0f;
                 }
             }
-        } else if (!GetEntity()->Unk7F0C2928()->Unk7F0C4B94()) {
+        } else if (!GetEntity()->GetPathfinding()->IsEnabled()) {
             m_vFacing = m_vVelocity;
             m_vFacing.NormaliseXZ();
         }
@@ -330,14 +330,14 @@ void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
             ABaseEntity *pOwner = (ABaseEntity *)pObject->m_pOwner;
             if (pObject->IsInGroup(iMask) == TTRUE) {
                 if (m_fGroundDistance <= 0.03f) {
-                    TVector4 vForce = pOwner->Unk7F0C293C(&m_vVelocity, GetEntity());
+                    TVector4 vForce = pOwner->GetReactionForce(&m_vVelocity, GetEntity());
                     if (!pOwner->IsA(&APropPlatform::ms_oClass) || TMath::Abs(vForce.y) < 30.0f)
                         vGroundVelocity += vForce;
                 }
                 bOnEntity = TTRUE;
             } else {
                 m_bHasReactionForce = TTRUE;
-                TVector4 vForce = pOwner->Unk7F0C293C(&m_vVelocity, GetEntity());
+                TVector4 vForce = pOwner->GetReactionForce(&m_vVelocity, GetEntity());
                 vGroundVelocity += vForce;
             }
         }
@@ -376,8 +376,8 @@ void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
     AEntityTouch oTouch(vNewPosition);
     AEntityIOPacket oTouchedPacket(3, &oTouch);
     AEntityIOPacket oTouchPacket(4, &oTouch);
-    TBOOL bPathfinding = GetEntity()->Unk7F0C2928()->Unk7F0C4B94();
-    APathfindingComponent::Obstruction &rObstruction = GetEntity()->Unk7F0C2928()->GetObstruction();
+    TBOOL bPathfinding = GetEntity()->GetPathfinding()->IsEnabled();
+    APathfindingComponent::Obstruction &rObstruction = GetEntity()->GetPathfinding()->GetObstruction();
     for (TINT i = 0; i < m_oTouched.Size(); i++) {
         TUnk7F082750 *pObject = m_oTouched.GetArray()[i].m_pObject;
         const TVector4 &rNormal = m_oTouched.GetArray()[i].m_vNormal;
@@ -409,10 +409,10 @@ void TUnk7F0BE9A4::MoveTo(const TVector4 &a_rcPosition)
 {
     m_vDesiredFacing = a_rcPosition - GetEntity()->GetPosition();
     m_vDesiredFacing.NormaliseXZ();
-    GetEntity()->Unk7F0C2838(a_rcPosition);
+    GetEntity()->SetPosition(a_rcPosition);
 }
 
-void TUnk7F0BE9A4::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void TUnk7F0BE9A4::Tick(TFLOAT a_fDeltaTime)
 {
     m_oTouched.Clear();
     m_uiFlags &= ~FLAG_AtRest;
@@ -434,7 +434,7 @@ void TUnk7F0BE9A4::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
         UpdateTouches(a_fDeltaTime);
     if (!IsFlagged(FLAG_AtRest) || m_bHasReactionForce == TTRUE)
         UpdateGroundContact(a_fDeltaTime);
-    if (GetEntity()->Unk7F0C2928()->Unk7F0C4B94() == TTRUE) {
+    if (GetEntity()->GetPathfinding()->IsEnabled() == TTRUE) {
         switch (m_iMoveType) {
         case MOVETYPE_Walk:
             UpdateAIWalk(a_fDeltaTime);
@@ -454,10 +454,10 @@ void TUnk7F0BE9A4::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
         UpdateCharacterMovement(a_fDeltaTime);
     }
     // It has fallen out of the world: back in at the top.
-    if (GetEntity()->GetPosition().y > 200.0f && !GetEntity()->Unk7F0C2988()) {
+    if (GetEntity()->GetPosition().y > 200.0f && !GetEntity()->HandleFallenThroughWorld()) {
         TVector4 vPosition = GetEntity()->GetPosition();
         vPosition.y = -200.0f;
-        GetEntity()->Unk7F0C2838(vPosition);
+        GetEntity()->SetPosition(vPosition);
         m_vVelocity = TVector4::VEC_ZERO;
     }
     m_vLastPosition = GetEntity()->GetPosition();
@@ -497,7 +497,7 @@ void TUnk7F0BE9A4::UpdateAIJump(TFLOAT a_fDeltaTime)
         TVector4 vPosition;
         m_oJump.GetPosition(vPosition, 0.0f);
         m_oJump.GetVelocity(m_vVelocity);
-        GetEntity()->Unk7F0C2838(vPosition);
+        GetEntity()->SetPosition(vPosition);
     }
 }
 
@@ -523,7 +523,7 @@ void TUnk7F0BE9A4::UpdateAIClimb(TFLOAT a_fDeltaTime)
 
 void TUnk7F0BE9A4::StopImmediate()
 {
-    if (!GetEntity()->Unk7F0C2928()->Unk7F0C4B94()) {
+    if (!GetEntity()->GetPathfinding()->IsEnabled()) {
         m_vVelocity.x = 0.0f;
         m_vVelocity.z = 0.0f;
         m_fCurrentSpeed = 0.0f;
@@ -586,7 +586,7 @@ TINT TUnk7F0BE9A4::ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime
         ABaseEntity *pEntity = GetEntity();
         const TVector4 &rPosition = pEntity->GetPosition();
         const TVector4 &rGoal = a_rcGoal.GetGoal();
-        TUINT uiFlags = GetEntity()->Unk7F0C2928()->GetCollisionFlags();
+        TUINT uiFlags = GetEntity()->GetPathfinding()->GetCollisionFlags();
         return m_oClimb.Unk7F14AEC4(pEntity, rPosition, rGoal, a_rcGoal.m_fRadius, uiFlags, TNULL) == TTRUE ? 3 : 0;
     }
     TVector4 vVelocity;
@@ -637,7 +637,7 @@ TINT TUnk7F0BE9A4::FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
         m_vFacing.NormaliseXZ();
     }
     if (m_fCurrentSpeed < m_fSpeed) {
-        GetEntity()->Unk7F0C2928();
+        GetEntity()->GetPathfinding();
         TFLOAT fDifference = m_fSpeed - m_fCurrentSpeed;
         TFLOAT fMax = a_fDeltaTime * 10000.0f;
         m_fCurrentSpeed += TMath::Min(fMax, fDifference);
@@ -724,16 +724,16 @@ void TUnk7F0BE9A4::ResolveAABBCollisions()
         { 0.0f, 1.0f, 0.0f, 1.0f },
         { 0.0f, 0.0f, 1.0f, 1.0f },
     };
-    TVector4 vPosition = GetEntity()->Unk7F0C29C4();
+    TVector4 vPosition = GetEntity()->GetBasePosition();
     // FRAMEGAP: 16 bytes at 0x18 of the frame: an unused `TVector4 vNormal;` here
     // (which OpenToshi has) makes the function match.
     TVector4 vHalfSize = GetEntity()->GetHalfSize();
-    TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vPosition, vHalfSize, GetEntity()->Unk7F0C2974(), TNULL, 2,
+    TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vPosition, vHalfSize, GetEntity()->GetCollisionObject(), TNULL, 2,
                                                                      GetEntity()->GetCollisionMask(), 0x27);
     if (pObject && pObject->IsAxisAligned() == TTRUE) {
         ABaseEntity *pOther = (ABaseEntity *)pObject->m_pOwner;
-        TVector4 vOwnPosition = GetEntity()->Unk7F0C29C4();
-        TVector4 vOtherPosition = pOther->Unk7F0C29C4();
+        TVector4 vOwnPosition = GetEntity()->GetBasePosition();
+        TVector4 vOtherPosition = pOther->GetBasePosition();
         const TVector4 &rOtherHalfSize = pOther->GetHalfSize();
         // The smallest overlap of the two boxes.
         TINT iAxis = -1;
@@ -757,13 +757,13 @@ void TUnk7F0BE9A4::ResolveAABBCollisions()
             fBest = TMath::Max(fBest, 0.001f);
             // A bit further than the overlap.
             TVector4 vCentre =
-                GetEntity()->Unk7F0C29C4() + *(const TVector4 *)s_aafAxes[iAxis] * fBest * 1.1f * (TFLOAT)iDirection;
+                GetEntity()->GetBasePosition() + *(const TVector4 *)s_aafAxes[iAxis] * fBest * 1.1f * (TFLOAT)iDirection;
             TVector4 vNewPosition = vCentre;
             const TVector4 &rHalfSize = GetEntity()->GetHalfSize();
             vNewPosition.y += rHalfSize.y;
-            if (!TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->Unk7F0C2974(), TNULL, 0,
+            if (!TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
                                                           GetEntity()->GetCollisionMask(), 4)) {
-                GetEntity()->Unk7F0C2838(vNewPosition);
+                GetEntity()->SetPosition(vNewPosition);
                 m_iStuckCount = -1;
             } else {
                 m_iStuckCount++;
@@ -807,13 +807,13 @@ void TUnk7F0BE9A4::TryUnStick(TINT &a_riAttempt)
     const TVector4 &rHalfSize = GetEntity()->GetHalfSize();
     TVector4 vCentre;
     TVector4 vNewPosition;
-    vCentre = GetEntity()->Unk7F0C29C4() + *(const TVector4 *)s_aafUnStickDirections[iDirection] *
+    vCentre = GetEntity()->GetBasePosition() + *(const TVector4 *)s_aafUnStickDirections[iDirection] *
                                              s_afUnStickDistances[iDistance];
     vNewPosition = vCentre;
     vNewPosition.y += rHalfSize.y;
-    if (!TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->Unk7F0C2974(), TNULL, 0,
+    if (!TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
                                                   GetEntity()->GetCollisionMask(), 4)) {
-        GetEntity()->Unk7F0C2838(vNewPosition);
+        GetEntity()->SetPosition(vNewPosition);
         a_riAttempt = -1;
     }
 }

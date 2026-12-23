@@ -17,9 +17,9 @@ public:
     APropTriggerConstantEnemy() __asm__("fn_7F1375E8");
     virtual ~APropTriggerConstantEnemy();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F1378A8");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F13767C");
-    virtual void Unk7F0C27F4() __asm__("fn_7F1376F8");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1378A8");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F13767C");
+    virtual void PostCreate() __asm__("fn_7F1376F8");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F137C68");
     virtual void Trigger() __asm__("fn_7F137D2C");
     virtual void ReleaseEnemy(AEnemy *a_pEnemy) __asm__("fn_7F137B84");

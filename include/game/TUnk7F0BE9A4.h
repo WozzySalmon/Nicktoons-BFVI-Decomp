@@ -3,7 +3,7 @@
 
 #include "game/AAIJumpTrajectory.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "game/TUnk7F0C9FFC.h"
 #include "game/TUnk7F14ADCC.h"
 #include "toshi/T2DList.h"
@@ -19,7 +19,7 @@ struct AIMoveGoal_t;
 // An AI character's ground motor (OpenToshi's AGndMotorComponent), 0x400
 // bytes: its velocity and facing, the ground it stands on, and the walk, jump,
 // fly and climb moves of the path finding. Code in game/Unk7F0BE9A4.cpp.
-class TUnk7F0BE9A4 : public TUnk7F0C4B38, public T2DList<TUnk7F0BE9A4>::Node {
+class TUnk7F0BE9A4 : public AEntityComponent, public T2DList<TUnk7F0BE9A4>::Node {
 public:
     // m_uiFlags
     enum {
@@ -81,10 +81,10 @@ public:
         TUINT m_uiFlags;                                 // 0x28
     };
 
-    TUnk7F0BE9A4(void *a_pOwner) __asm__("fn_7F0BE9A4");
+    TUnk7F0BE9A4(ABaseEntity *a_pOwner) __asm__("fn_7F0BE9A4");
     virtual ~TUnk7F0BE9A4();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime) __asm__("fn_7F0C00E4"); // OpenToshi's Tick
-    virtual void Unk7F0C4B90() __asm__("fn_7F0BECA8");                    // OpenToshi's ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0C00E4"); // OpenToshi's Tick
+    virtual void ResetComponent() __asm__("fn_7F0BECA8");                    // OpenToshi's ResetComponent
 
     // Load and free sm_pData.
     static void InitialiseData() __asm__("fn_7F0BEBB0");

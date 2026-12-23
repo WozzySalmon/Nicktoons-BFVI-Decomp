@@ -4,7 +4,7 @@
 #include "toshi/T2SList.h"
 
 class ABaseEntity;
-class TUnk7F069E78;
+class AEntityParams;
 
 // An entity that another one is linked to (0xC bytes): the entity once the
 // level has loaded, and its ID.
@@ -25,9 +25,9 @@ public:
     TUnk7F0CB7D4() __asm__("fn_7F0CB7D4");
     virtual ~TUnk7F0CB7D4();
     // Reads the IDs.
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0CB868");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0CB868");
     // Looks the entities up.
-    virtual void Unk7F0C27F4() __asm__("fn_7F0CB8DC");
+    virtual void PostCreate() __asm__("fn_7F0CB8DC");
     // Sends them the packet of type Unk7F0CBD18().
     virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity) __asm__("fn_7F0CBAC4");
     // Sends them a packet of type 10.

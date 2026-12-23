@@ -22,11 +22,11 @@ static TFLOAT s_fTurnBackWeight = 0.1f;
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
 {
-    return a_pEntity->Unk7F0C2928();
+    return a_pEntity->GetPathfinding();
 }
 
-AAISteer::AAISteer(void *a_pEntity)
-    : TUnk7F0C4B38(a_pEntity), m_lSuggestions(&lbl_80136388, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL),
+AAISteer::AAISteer(ABaseEntity *a_pEntity)
+    : AEntityComponent(a_pEntity), m_lSuggestions(&lbl_80136388, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL),
       m_fLastSolution(-10000.0f)
 {
 }
@@ -64,11 +64,11 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
         ABaseEntity *pBlocker = (ABaseEntity *)pObject->m_pOwner;
 
         if (!IsSolveable(pBlocker, a_rcGoal)) {
-            Unk7F0C4B90();
+            ResetComponent();
             return TNULL;
         }
 
-        fDistance += TMath::Max(pBlocker->Unk7F0C2974()->GetHalfSize().x, pBlocker->Unk7F0C2974()->GetHalfSize().z) *
+        fDistance += TMath::Max(pBlocker->GetCollisionObject()->GetHalfSize().x, pBlocker->GetCollisionObject()->GetHalfSize().z) *
                      s_fBlockerDiagonal;
 
         TVector4 vToBlocker = pBlocker->GetPosition() - GetEntity()->GetPosition();
@@ -107,7 +107,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
         return pWaypoint;
     }
 
-    Unk7F0C4B90();
+    ResetComponent();
     return TNULL;
 }
 
@@ -120,7 +120,7 @@ TBOOL AAISteer::IsSolveable(ABaseEntity *a_pBlocker, const AIMoveGoal_t &a_rcGoa
     TFLOAT fDistSq = fX * fX + fZ * fZ;
 
     // Solveable when the goal isn't inside both of us.
-    const TVector4 &rcBlocker = a_pBlocker->Unk7F0C2974()->GetHalfSize();
+    const TVector4 &rcBlocker = a_pBlocker->GetCollisionObject()->GetHalfSize();
     const TVector4 &rcBBox = GetPathfinding(GetEntity())->GetEntity()->GetHalfSize();
     TFLOAT fMinDist = TMath::Max(rcBlocker.x, rcBlocker.z) * 1.414f;
     fMinDist += TMath::Max(rcBBox.x, rcBBox.z) * 1.414f;
@@ -285,7 +285,7 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
         m_lMovingBlockers.Push(pBlocker);
 }
 
-void AAISteer::Unk7F0C4B90()
+void AAISteer::ResetComponent()
 {
     m_pLastBlocker = TNULL;
     m_pBlocker = TNULL;

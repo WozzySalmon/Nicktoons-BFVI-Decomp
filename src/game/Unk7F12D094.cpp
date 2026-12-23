@@ -3,9 +3,9 @@
 #include "game/AEntityIOPacket.h"
 #include "game/APlayerEntity.h"
 #include "game/APropWindZone.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector3.h"
 
@@ -48,10 +48,10 @@ APropWindZone::~APropWindZone()
         ms_oFreeVictims.PushBack(m_oVictims.PopBack());
 }
 
-void APropWindZone::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropWindZone::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
-    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
+    TUnk7F0CB7D4::ProcessParams(a_pProperties);
     TINT iType;
     a_pProperties->Unk7F0C8D90(&iType, "Type");
     m_iType = iType;
@@ -60,29 +60,29 @@ void APropWindZone::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F0C8E44(&m_fOffDuration, "OffDuration");
 }
 
-void APropWindZone::Unk7F0C27F4()
+void APropWindZone::PostCreate()
 {
-    TUnk7F0CB7D4::Unk7F0C27F4();
+    TUnk7F0CB7D4::PostCreate();
 }
 
-void APropWindZone::Unk7F0C2838(const TVector4 &a_rcPosition)
+void APropWindZone::SetPosition(const TVector4 &a_rcPosition)
 {
-    AInvisibleEntity::Unk7F0C2838(a_rcPosition);
+    AInvisibleEntity::SetPosition(a_rcPosition);
     TVector4 vOffset;
-    vOffset.Set(GetTransform().AsBasisVector3(BASISVECTOR_UP) * Unk7F0C2974()->m_vHalfSize.y);
+    vOffset.Set(GetTransform().AsBasisVector3(BASISVECTOR_UP) * GetCollisionObject()->m_vHalfSize.y);
     m_pCollision->SetCenter(a_rcPosition - vOffset);
 }
 
-TVector4 APropWindZone::Unk7F0C29C4()
+TVector4 APropWindZone::GetBasePosition()
 {
     if (m_pCollision)
         return m_pCollision->m_vCenter;
-    return AInvisibleEntity::Unk7F0C29C4();
+    return AInvisibleEntity::GetBasePosition();
 }
 
-void APropWindZone::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
+void APropWindZone::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    AInvisibleEntity::Unk7F0C289C(a_rcMatrix);
+    AInvisibleEntity::SetMatrix(a_rcMatrix);
     if (m_pCollision->IsOriented()) {
         TMatrix44 oMatrix = a_rcMatrix;
         oMatrix.SetTranslation3(0.0f, 0.0f, 0.0f);
@@ -90,7 +90,7 @@ void APropWindZone::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
     }
 }
 
-void APropWindZone::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropWindZone::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_bWindOn && m_fOnDuration > 0.0f) {
         m_fTimer -= a_fDeltaTime;
@@ -115,7 +115,7 @@ void APropWindZone::Unk7F0C210C(TFLOAT a_fDeltaTime)
             }
         }
     }
-    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    AInvisibleEntity::Tick(a_fDeltaTime);
 }
 
 void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -129,7 +129,7 @@ void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 Wind *pWind = &oWind;
                 TVector4 vForward;
                 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
-                TVector4 vPlayer = a_pCaller->GetPosition() - Unk7F0C29C4();
+                TVector4 vPlayer = a_pCaller->GetPosition() - GetBasePosition();
                 oWind.m_bAtEnd = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD).Unk7F299154(vPlayer) > GetHalfSize().z - 1.0f;
                 AEntityIOPacket oPacket(26, pWind);
                 a_pCaller->HandleEntityIO(this, oPacket);
@@ -138,7 +138,7 @@ void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 TVector4 vDirection;
                 vDirection = a_pCaller->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
-                TUnk7F1636E4 oHit(0, rcPosition, 0, 3, vDirection, 0);
+                AAttackMessage oHit(0, rcPosition, 0, 3, vDirection, 0);
                 AEntityIOPacket oPacket(7, &oHit);
                 a_pCaller->HandleEntityIO(this, oPacket);
             }
@@ -160,7 +160,7 @@ void APropWindZone::SetWindOn(TBOOL a_bOn)
     }
 }
 
-TVector4 APropWindZone::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 {
     if ((a_pEntity->GetFlags() & 0x10) && m_bWindOn == TTRUE && m_bBlowing == TTRUE) {
         Victim *pVictim = TNULL;
@@ -197,7 +197,7 @@ TVector4 APropWindZone::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
                 pVictim->m_pPlayer->GetMotor()->SetVelocity(vVelocity);
             }
         }
-        TFLOAT fAlong = TVector4::DotProduct3(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD), a_pEntity->GetPosition() - Unk7F0C29C4());
+        TFLOAT fAlong = TVector4::DotProduct3(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD), a_pEntity->GetPosition() - GetBasePosition());
         TFLOAT fMaxSpeed = GetMaxSpeed(GetWindType(pVictim->m_pPlayer));
         if (fAlong > GetHalfSize().z - 1.0f && pVictim->m_pPlayer->GetMotor()->m_fTerminalVelocity < fMaxSpeed) {
             // It gets slower towards the end.

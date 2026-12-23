@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk801350BC.h"
 
@@ -14,7 +14,7 @@ public:
     APropMusic();
     virtual ~APropMusic();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT Unk7F1343A0(ABaseEntity *a_pEntity);
@@ -51,9 +51,9 @@ APropMusic::APropMusic()
 
 APropMusic::~APropMusic() {}
 
-void APropMusic::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropMusic::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
     const TCHAR *szMusic;
     a_pProperties->Unk7F0C910C(&szMusic, "MusicID");
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");

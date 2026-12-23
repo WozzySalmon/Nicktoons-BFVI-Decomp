@@ -40,7 +40,7 @@ TBOOL ASandGruntSchedule::StartTask(TINT a_eTask)
             return TTRUE;
         }
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, -1.0f, TTRUE, TTRUE, TTRUE, TTRUE, TVector4::VEC_ZERO) == 0) {
-            m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+            m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
                                                                                      TNULL, 0, 0);
             return TTRUE;
         }

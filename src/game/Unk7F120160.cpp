@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropDoor.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TClass *APropDoor::GetClass() const { return &ms_oClass; }
 TObject *APropDoor::CreateTObject() { return (TObject *)new APropDoor(); }
@@ -24,9 +24,9 @@ APropDoor::APropDoor()
 
 APropDoor::~APropDoor() {}
 
-void APropDoor::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropDoor::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bStartOpen, "StartOpen");
     m_iAnimOpen = Unk7F0CB0E4("anim_open");
     m_iAnimClose = Unk7F0CB0E4("anim_close");
@@ -39,9 +39,9 @@ void APropDoor::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     }
 }
 
-void APropDoor::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropDoor::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     if (m_eState == State_Opening) {
         if (Unk7F0CB23C(m_iAnimOpen) == TFALSE)
             m_eState = State_Open;

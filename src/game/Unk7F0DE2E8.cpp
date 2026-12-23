@@ -7,7 +7,7 @@
 #include "game/ARockMonsterBehaviour.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
@@ -33,9 +33,9 @@ void ARockMonster::CreateBehaviour() { m_pBehaviour = new ARockMonsterBehaviour(
 
 void ARockMonster::CreateSchedule() { m_pSchedule = new ARockMonsterSchedule(this); }
 
-void ARockMonster::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ARockMonster::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     if (m_fBadJumpTimer > 0.0f) {
         m_fBadJumpTimer -= a_fDeltaTime;
         if (m_fBadJumpTimer <= 0.0f)
@@ -43,7 +43,7 @@ void ARockMonster::Unk7F0C210C(TFLOAT a_fDeltaTime)
     }
 }
 
-void ARockMonster::Unk7F0C29C0(TINT a_iState)
+void ARockMonster::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_SwingStart:
@@ -57,9 +57,9 @@ void ARockMonster::Unk7F0C29C0(TINT a_iState)
     case STATE_JumpFly:
     case STATE_Appear:
         m_iOldCollisionMask = m_iUnk60;
-        m_iOldCollisionGroup = Unk7F0C2974()->m_iUnk8C;
+        m_iOldCollisionGroup = GetCollisionObject()->m_iUnk8C;
         m_iUnk60 = m_iOldCollisionGroup & ~0x101;
-        Unk7F0C2974()->m_iUnk8C = m_iOldCollisionGroup & ~0x101;
+        GetCollisionObject()->m_iUnk8C = m_iOldCollisionGroup & ~0x101;
         break;
     case STATE_JumpLand:
         UpdateJump(0.0f);
@@ -71,12 +71,12 @@ void ARockMonster::Unk7F0C29C0(TINT a_iState)
     case STATE_JumpEnd:
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
 
-void ARockMonster::Unk7F0C29BC(TINT a_iState)
+void ARockMonster::OnLeaveState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_JumpBack:
@@ -86,10 +86,10 @@ void ARockMonster::Unk7F0C29BC(TINT a_iState)
     case STATE_JumpFly:
     case STATE_Appear:
         m_iUnk60 = m_iOldCollisionMask;
-        Unk7F0C2974()->m_iUnk8C = m_iOldCollisionGroup;
+        GetCollisionObject()->m_iUnk8C = m_iOldCollisionGroup;
         break;
     default:
-        AEnemy::Unk7F0C29BC(a_iState);
+        AEnemy::OnLeaveState(a_iState);
         break;
     }
 }
@@ -107,7 +107,7 @@ void ARockMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
             if (a_pCaller && ((a_pCaller->GetFlags() & 0x8) || (a_pCaller->GetFlags() & 0x10))) {
                 TVector4 vDirection = a_pCaller->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
-                TUnk7F1636E4 oHit(31, GetPosition(), GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, vDirection, 0);
+                AAttackMessage oHit(31, GetPosition(), GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, vDirection, 0);
                 AdjustAttackMessage(a_pCaller, &oHit);
                 AEntityIOPacket oPacket(6, &oHit);
                 a_pCaller->HandleEntityIO(this, oPacket);
@@ -326,8 +326,8 @@ void ARockMonster::Unk118()
 
 void ARockMonster::AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage)
 {
-    TUnk7F1636E4 *pHit = (TUnk7F1636E4 *)a_pMessage;
-    if (pHit->m_iUnk00 == 31) {
+    AAttackMessage *pHit = (AAttackMessage *)a_pMessage;
+    if (pHit->m_eType == 31) {
         // Away to the side of its jump that the target is on.
         const TVector4 &rvRight = m_oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         TVector4 vPosition = GetPosition();
@@ -382,10 +382,10 @@ const TCHAR *ARockMonster::GetModelName() { return GetData()->m_szModelName; }
 
 TINT ARockMonster::GetMaxLife() { return GetData()->m_iMaxLife; }
 
-void ARockMonster::Unk7F0C27F8()
+void ARockMonster::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 TFLOAT ARockMonster::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }
@@ -407,7 +407,7 @@ TFLOAT ARockMonster::GetFidgetFreq()
     return GetData()->m_fFidgetFreq;
 }
 
-TFLOAT ARockMonster::Unk7F0C297C()
+TFLOAT ARockMonster::GetStepUpHeight()
 {
     switch (m_iUnk0C) {
     case STATE_JumpStart:

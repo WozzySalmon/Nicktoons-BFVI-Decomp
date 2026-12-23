@@ -132,7 +132,7 @@ struct TUnk7F0C49F8 {
 };
 
 struct TUnk7F0CC3F8 {
-    TFLOAT Unk7F162534(TINT a_iState) __asm__("fn_7F162534");
+    TFLOAT GetPoseLength(TINT a_iState) __asm__("GetPoseLength__21AEntityPoseControlleri");
 };
 
 struct TUnk7F10E2B8Result {
@@ -194,7 +194,7 @@ public:
     virtual void Vfn23() __asm__("fn_7F101A4C");
     virtual void *Vfn24() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual TFLOAT Unk7F10C1AC();
-    virtual void Vfn26() __asm__("Unk7F0C2988__11ABaseEntity");
+    virtual void Vfn26() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void Vfn27() __asm__("fn_7F0C2284");
     virtual void Vfn28() __asm__("fn_7F0C29C4");
     virtual void Vfn29() __asm__("Unk7F0C2990__11ABaseEntity");
@@ -507,7 +507,7 @@ void APlayerEntity::Unk7F109D0C()
 {
     TINT iState = UnkSlot96()->m_iUnkD4;
     SetState(iState);
-    m_fUnk170 = Vfn17()->Unk7F162534(iState);
+    m_fUnk170 = Vfn17()->GetPoseLength(iState);
     m_pUnk1B8->HandleEntityIO((ABaseEntity *)(TObject *)this, lbl_80136260);
 }
 

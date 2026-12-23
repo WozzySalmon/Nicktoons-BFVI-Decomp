@@ -2,7 +2,7 @@
 #define GAME_APATHFINDINGCOMPONENT_H
 
 #include "game/AAIMoveProbe.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/TVector4.h"
 
 class ABaseEntity;
@@ -14,8 +14,8 @@ class TUnk7F0BE9A4;
 
 // The path finding of an AI character (OpenToshi's), 0x50 bytes: ticks its
 // move probe, steering, path finder and navigator. ABaseEntity's
-// Unk7F0C2928 returns it. Code in game/Unk7F14AA7C.cpp.
-class APathfindingComponent : public TUnk7F0C4B38 {
+// GetPathfinding returns it. Code in game/Unk7F14AA7C.cpp.
+class APathfindingComponent : public AEntityComponent {
 public:
     // m_uiFlags: how the character can move
     enum {
@@ -37,10 +37,10 @@ public:
         TVector4 m_vNormal; // 0x10
     };
 
-    APathfindingComponent(void *a_pEntity, TUnk7F0BE9A4 *a_pMotor);
+    APathfindingComponent(ABaseEntity *a_pEntity, TUnk7F0BE9A4 *a_pMotor);
     virtual ~APathfindingComponent();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime); // OpenToshi's Tick
-    virtual void Unk7F0C4B90();                    // OpenToshi's ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void ResetComponent();                    // OpenToshi's ResetComponent
 
     TBOOL IsFlagged(TUINT8 a_uiFlag) const TSTRIPPED;
     void SetFlag(TUINT8 a_uiFlag) TSTRIPPED;

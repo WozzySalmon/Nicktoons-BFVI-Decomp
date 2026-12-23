@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CB7D4.h"
 
 class APropBonusLevelFinish : public AInvisibleEntity, public TUnk7F0CB7D4 {
@@ -13,8 +13,8 @@ public:
     APropBonusLevelFinish();
     virtual ~APropBonusLevelFinish();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT m_iSection;  // 0xB0
@@ -45,16 +45,16 @@ APropBonusLevelFinish::APropBonusLevelFinish()
 
 APropBonusLevelFinish::~APropBonusLevelFinish() {}
 
-void APropBonusLevelFinish::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropBonusLevelFinish::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
-    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
+    TUnk7F0CB7D4::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8D90(&m_iSection, "Section");
 }
 
-void APropBonusLevelFinish::Unk7F0C27F4()
+void APropBonusLevelFinish::PostCreate()
 {
-    TUnk7F0CB7D4::Unk7F0C27F4();
+    TUnk7F0CB7D4::PostCreate();
 }
 
 void APropBonusLevelFinish::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

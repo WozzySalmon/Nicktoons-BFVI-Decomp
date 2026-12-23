@@ -2,7 +2,7 @@
 #define GAME_AAISCHEDULE_H
 
 #include "game/AAIScheduleManager.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/T2Map.h"
 #include "toshi/T2Vector.h"
 #include "toshi/TVector4.h"
@@ -33,7 +33,7 @@ struct AAIScheduleComparator {
 // The base of the AI schedules (OpenToshi's; abstract), 0x40 bytes: runs the
 // tasks of the current schedule and asks the behaviour for the next schedule
 // once it's finished. Code in game/Unk7F1603B0.cpp.
-class AAISchedule : public TUnk7F0C4B38 {
+class AAISchedule : public AEntityComponent {
 public:
     // Schedules that may interrupt a schedule besides those of a higher
     // priority.
@@ -47,8 +47,8 @@ public:
 
     AAISchedule(ABaseEntity *a_pEntity);
     virtual ~AAISchedule();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime); // OpenToshi's Tick
-    virtual void Unk7F0C4B90();                    // OpenToshi's ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void ResetComponent();                    // OpenToshi's ResetComponent
     virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
     virtual TBOOL StartSchedule(TINT a_eSchedule);
     virtual TBOOL CanScheduleInterrupt(TINT a_eSchedule);

@@ -46,12 +46,12 @@ public:
     ATurretBob();
     virtual ~ATurretBob();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F4();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
 
     // Its controller's buttons.

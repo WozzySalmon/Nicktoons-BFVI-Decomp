@@ -4,7 +4,7 @@
 #include "game/AEntityModelComponent.h"
 #include "game/AModelInstance.h"
 #include "game/AProp.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80135250.h"
 #include "toshi/TModelAnimInterface.h"
 
@@ -15,8 +15,8 @@ public:
     APropLever() __asm__("fn_7F12F788");
     virtual ~APropLever();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F12F8F8");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F12F82C");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F12F8F8");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F12F82C");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
     virtual TINT Unk7F0C2990() __asm__("fn_7F12FDF0");
     virtual TINT Unk7F0C2998() __asm__("fn_7F12FDF8");
@@ -68,18 +68,18 @@ APropLever::~APropLever() {}
 
 TFLOAT APropLever::UnkStripped0() { return 0.0f; }
 
-void APropLever::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropLever::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
-    m_iIdleAnim = Unk7F0C2918()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_IDLE");
-    m_iPullAnim = Unk7F0C2918()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_PULL");
+    m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_IDLE");
+    m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_PULL");
     Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
-void APropLever::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropLever::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     if (m_bPulling == TTRUE && Unk7F0CB23C(m_iPullAnim)) {
         m_bPulling = TFALSE;
         Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);

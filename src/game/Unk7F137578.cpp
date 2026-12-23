@@ -4,7 +4,7 @@
 #include "game/APropGenerator.h"
 #include "game/APropTriggerConstantEnemy.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80135554.h"
 
 TClass *APropTriggerConstantEnemy::GetClass() const { return &ms_oClass; }
@@ -23,9 +23,9 @@ APropTriggerConstantEnemy::APropTriggerConstantEnemy()
 
 APropTriggerConstantEnemy::~APropTriggerConstantEnemy() {}
 
-void APropTriggerConstantEnemy::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropTriggerConstantEnemy::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTriggerEnemyGroup::Unk7F0C23A4(a_pProperties);
+    APropTriggerEnemyGroup::ProcessParams(a_pProperties);
     if (a_pProperties->m_iPairCount > 0) {
         m_iNumPaths = a_pProperties->m_iPairCount;
         for (TINT i = 0; i < a_pProperties->m_iPairCount; i++)
@@ -52,9 +52,9 @@ inline TINT APropTriggerConstantEnemy::GetEnemyKind()
     return iKind;
 }
 
-void APropTriggerConstantEnemy::Unk7F0C27F4()
+void APropTriggerConstantEnemy::PostCreate()
 {
-    APropTriggerEnemyGroup::Unk7F0C27F4();
+    APropTriggerEnemyGroup::PostCreate();
     for (List::Iterator it = m_oList.Begin(); it != m_oList.End(); it++) {
         if (it->m_pEntity->IsA(&APropGenerator::ms_oClass)) {
             m_pGenerator = (APropGenerator *)it->m_pEntity;
@@ -66,9 +66,9 @@ void APropTriggerConstantEnemy::Unk7F0C27F4()
         m_pGenerator->m_iUnk32C = GetEnemyKind();
 }
 
-void APropTriggerConstantEnemy::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropTriggerConstantEnemy::Tick(TFLOAT a_fDeltaTime)
 {
-    APropTrigger::Unk7F0C210C(a_fDeltaTime);
+    APropTrigger::Tick(a_fDeltaTime);
     if (m_eState == TRIGGERSTATE_Spawn && (!m_pGenerator || m_pGenerator->IsWorking())) {
         m_fSpawnTimer -= a_fDeltaTime;
         if (m_fSpawnTimer <= 0.0f) {

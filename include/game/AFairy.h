@@ -36,10 +36,10 @@ public:
     AFairy(TFLOAT a_f) __asm__("fn_7F0FCBC0");
     virtual ~AFairy();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F0FD10C");
-    virtual void Unk7F0C211C() __asm__("Unk7F0FCCC8__6AFairy");
-    virtual void Unk7F0C29BC(TINT a_iState) __asm__("fn_7F0FD08C");
-    virtual void Unk7F0C29C0(TINT a_iState) __asm__("fn_7F0FCDB8");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0FD10C");
+    virtual void Create() __asm__("Unk7F0FCCC8__6AFairy");
+    virtual void OnLeaveState(TINT a_iState) __asm__("fn_7F0FD08C");
+    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0FCDB8");
     virtual TINT Unk7F1186DC() = 0;
 
     TUnkAFairyData *Unk7F0FCDA8();

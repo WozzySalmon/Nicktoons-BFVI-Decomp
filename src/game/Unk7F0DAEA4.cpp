@@ -26,28 +26,28 @@ ASandGruntMelee::~ASandGruntMelee()
         lbl_80135124->DestroyModelInstance(m_pRightFist);
 }
 
-void ASandGruntMelee::Unk7F0C211C()
+void ASandGruntMelee::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iLeftFistNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_L_Fist");
-    m_iRightFistNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_R_Fist");
+    AEnemy::Create();
+    m_iLeftFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_L_Fist");
+    m_iRightFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_R_Fist");
     m_pLeftFist = lbl_80135124->CreateModelInstance("sandgrunt_L_fist.trb", 1);
     m_pRightFist = lbl_80135124->CreateModelInstance("sandgrunt_R_fist.trb", 1);
 }
 
-void ASandGruntMelee::Unk7F0C27F8()
+void ASandGruntMelee::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
-void ASandGruntMelee::Unk7F0C2808(TBOOL a_bVisible)
+void ASandGruntMelee::SetVisible(TBOOL a_bVisible)
 {
     if (m_pLeftFist && m_pRightFist) {
         m_pRightFist->SetVisible(a_bVisible);
         m_pLeftFist->SetVisible(a_bVisible);
     }
-    AEnemy::Unk7F0C2808(a_bVisible);
+    AEnemy::SetVisible(a_bVisible);
 }
 
 void ASandGruntMelee::SetAlpha(TFLOAT a_fAlpha)
@@ -63,9 +63,9 @@ void ASandGruntMelee::CreateBehaviour() { m_pBehaviour = new ASandGruntMeleeBeha
 
 void ASandGruntMelee::CreateSchedule() { m_pSchedule = new ASandGruntMeleeSchedule(this); }
 
-void ASandGruntMelee::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ASandGruntMelee::Tick(TFLOAT a_fDeltaTime)
 {
-    ASandGrunt::Unk7F0C210C(a_fDeltaTime);
+    ASandGrunt::Tick(a_fDeltaTime);
     UpdateFists();
 }
 
@@ -73,9 +73,9 @@ void ASandGruntMelee::UpdateFists()
 {
     if ((GetFlags() & 0xE00) == 0x800) {
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iLeftFistNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iLeftFistNode, &oMatrix);
         m_pLeftFist->SetMatrix(oMatrix);
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iRightFistNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iRightFistNode, &oMatrix);
         m_pRightFist->SetMatrix(oMatrix);
     } else {
         m_pLeftFist->SetMatrix(m_oMatrix);
@@ -83,7 +83,7 @@ void ASandGruntMelee::UpdateFists()
     }
 }
 
-void ASandGruntMelee::Unk7F0C29C0(TINT a_iState)
+void ASandGruntMelee::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack:
@@ -91,7 +91,7 @@ void ASandGruntMelee::Unk7F0C29C0(TINT a_iState)
         HitMelee();
         break;
     default:
-        ASandGrunt::Unk7F0C29C0(a_iState);
+        ASandGrunt::OnEnterState(a_iState);
         break;
     }
 }

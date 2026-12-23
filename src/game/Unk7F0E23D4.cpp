@@ -19,10 +19,10 @@ AFuriousFlora::AFuriousFlora()
 
 AFuriousFlora::~AFuriousFlora() {}
 
-void AFuriousFlora::Unk7F0C211C()
+void AFuriousFlora::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_locatorlhand");
+    AEnemy::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_locatorlhand");
 }
 
 void AFuriousFlora::CreateBehaviour() { m_pBehaviour = new AFuriousFloraBehaviour(this); }
@@ -33,10 +33,10 @@ const TCHAR *AFuriousFlora::GetModelName() { return GetData()->m_szModelName; }
 
 TINT AFuriousFlora::GetMaxLife() { return GetData()->m_iMaxLife; }
 
-void AFuriousFlora::Unk7F0C27F8()
+void AFuriousFlora::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 TFLOAT AFuriousFlora::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }
@@ -53,7 +53,7 @@ TFLOAT AFuriousFlora::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
 
 TFLOAT AFuriousFlora::GetSeedPodRadius() { return GetData()->m_fSeedPodRadius; }
 
-void AFuriousFlora::Unk7F0C29C0(TINT a_iState)
+void AFuriousFlora::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Bite:
@@ -72,7 +72,7 @@ void AFuriousFlora::Unk7F0C29C0(TINT a_iState)
         }
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
@@ -153,11 +153,11 @@ void AFuriousFlora::OnRecoil(TINT a_iRecoil)
     AEnemy::OnRecoil(a_iRecoil);
 }
 
-void AFuriousFlora::Unk7F0C27F0(TINT a_iLOD)
+void AFuriousFlora::OnLODChanging(TINT a_iLOD)
 {
     if ((GetFlags() & 0xE00) != a_iLOD && a_iLOD == 0x200)
         RemoveProjectile();
-    AEnemy::Unk7F0C27F0(a_iLOD);
+    AEnemy::OnLODChanging(a_iLOD);
 }
 
 void AFuriousFlora::OnDeath(const AEntityIOPacket &a_rcPacket)
@@ -166,9 +166,9 @@ void AFuriousFlora::OnDeath(const AEntityIOPacket &a_rcPacket)
     AEnemy::OnDeath(a_rcPacket);
 }
 
-void AFuriousFlora::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void AFuriousFlora::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     UpdateProjectile();
 }
 
@@ -182,7 +182,7 @@ void AFuriousFlora::ThrowProjectile()
 {
     if (m_pProjectile) {
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();
         TVector4 vTarget = ((AEnemyBehaviour *)GetBehaviour())->GetEnemyPredictedPosition(TNULL, 1.5f, TNULL);
         if (GetBehaviour()->GetSelectedEnemy()) {
@@ -219,7 +219,7 @@ void AFuriousFlora::UpdateProjectile()
 {
     if (m_pProjectile) {
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();
         m_pProjectile->SetPosition(vPosition);
         m_pProjectile->Tick(0.0f);

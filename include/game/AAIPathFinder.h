@@ -1,7 +1,7 @@
 #ifndef GAME_AAIPATHFINDER_H
 #define GAME_AAIPATHFINDER_H
 
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/TVector4.h"
 
 class AAINode;
@@ -22,7 +22,7 @@ struct AAINodeCache {
 // the probes allow (walk, jump, fly; around the obstruction with
 // Triangulate) or a route through the AI network. Code in
 // game/Unk7F1476D4.cpp.
-class AAIPathFinder : public TUnk7F0C4B38 {
+class AAIPathFinder : public AEntityComponent {
 public:
     // The moves of PathFindLocal_Imp
     enum MOVEKIND {
@@ -32,9 +32,9 @@ public:
         MOVEKIND_Climb
     };
 
-    AAIPathFinder(void *a_pEntity);
+    AAIPathFinder(ABaseEntity *a_pEntity);
     virtual ~AAIPathFinder();
-    virtual void Unk7F0C4B90(); // OpenToshi's ResetComponent
+    virtual void ResetComponent(); // OpenToshi's ResetComponent
 
     // Always TFALSE here; Nicktoons Unite!'s tests if the obstruction, an AI
     // character, has room to step aside.

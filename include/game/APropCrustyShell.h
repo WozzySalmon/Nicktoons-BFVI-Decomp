@@ -31,13 +31,13 @@ public:
     APropCrustyShell();
     virtual ~APropCrustyShell();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual void Unk7F0C2284(TVector4 a_vHalfSize);
+    virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TINT Unk7F0C2990() { return 1; }
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
 
     // For the crabs' shells, which are kept for all of them.

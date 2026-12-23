@@ -13,14 +13,14 @@ public:
     AInvisibleEntity() __asm__("fn_7F0C95A4");
     virtual ~AInvisibleEntity();
 
-    virtual void Unk7F0C2838(const TVector4 &a_rcPosition) __asm__("fn_7F0C9724");
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C97F4");
-    virtual TUnk7F082750 *Unk7F0C2974();
-    virtual void Unk7F0C2284(TVector4 a_vHalfSize) __asm__("fn_7F0C9684");
+    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0C9724");
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C97F4");
+    virtual TUnk7F082750 *GetCollisionObject();
+    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F0C9684");
 
     TUnk7F082750 *m_pCollision; // 0x90
 };
 
-inline TUnk7F082750 *AInvisibleEntity::Unk7F0C2974() { return m_pCollision; }
+inline TUnk7F082750 *AInvisibleEntity::GetCollisionObject() { return m_pCollision; }
 
 #endif

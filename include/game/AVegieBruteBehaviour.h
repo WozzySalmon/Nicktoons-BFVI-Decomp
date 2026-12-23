@@ -62,7 +62,7 @@ class AVegieBruteBehaviour : public AFuriousFloraBehaviour {
 public:
     AVegieBruteBehaviour(ABaseEntity *a_pEntity);
     virtual ~AVegieBruteBehaviour();
-    virtual void Unk7F0C4B90();
+    virtual void ResetComponent();
     virtual TINT ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange);
     virtual void JustBeenAttacked(ABaseEntity *a_pAttacker);
     virtual void BeenAttackedTimedout();

@@ -12,18 +12,18 @@ public:
     virtual void Unk7F0FD10C(TFLOAT a_fDelta) __asm__("fn_7F0FD10C");
     virtual void Unk7F0CC204();
     virtual void Unk7F0FCCC8();
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C2130();
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C23A4();
-    virtual void Unk7F0C27FC();
+    virtual void PostCreate();
+    virtual void Destroy();
+    virtual void OnDataLoad();
+    virtual void ProcessParams();
+    virtual void GetAnimationSpeed();
     virtual void Unk7F0CC2B0();
-    virtual void Unk7F0C2838();
-    virtual void Unk7F0C2870();
-    virtual void Unk7F0C289C();
+    virtual void SetPosition();
+    virtual void SetFacing();
+    virtual void SetMatrix();
     virtual void Unk7F0CC3F0();
     virtual void Unk7F0CC3F8();
-    virtual void Unk7F0C2928();
+    virtual void GetPathfinding();
     virtual void *Unk7F0CC400();
     static TClass ms_oClass;
 
@@ -54,7 +54,7 @@ public:
     void Unk7F118DC8(TFLOAT a_fDelta);
 };
 
-extern TFLOAT fn_7F162694(void *, TINT) __asm__("fn_7F162694");
+extern TFLOAT fn_7F162694(void *, TINT) __asm__("GetStateLength__21AEntityStateComponenti");
 extern TINT fn_7F0C21CC(void *) __asm__("fn_7F0C21CC");
 extern void fn_7F0C2090(void *, TINT) __asm__("fn_7F0C2090");
 extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC");

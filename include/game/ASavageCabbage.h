@@ -40,7 +40,7 @@ public:
         TFLOAT m_fUnk08; // 0x8
     };
 
-    void Unk7F0C2284(TVector4 a_v) __asm__("fn_7F0C2284");
+    void SetBBox(TVector4 a_v) __asm__("fn_7F0C2284");
     void Unk7F0C2090(TINT a_iUnk) __asm__("fn_7F0C2090");
     ASavageCabbage() __asm__("fn_7F0F2464");
 

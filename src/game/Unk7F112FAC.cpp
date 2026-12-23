@@ -115,7 +115,7 @@ public:
     virtual void Vfn_22() __asm__("fn_7F101A4C");
     virtual void Vfn_23() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void Vfn_24() __asm__("Unk7F10C1AC__13APlayerEntity");
-    virtual void Vfn_25() __asm__("Unk7F0C2988__11ABaseEntity");
+    virtual void Vfn_25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void Vfn_26() __asm__("fn_7F0C2284");
     virtual void Vfn_27() __asm__("fn_7F0C29C4");
     virtual void Vfn_28() __asm__("Unk7F0C2990__11ABaseEntity");

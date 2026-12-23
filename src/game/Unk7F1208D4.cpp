@@ -10,7 +10,7 @@
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk80135250.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 class TUnk7F12165CInner;
 class TUnk7F12165CObj;
@@ -21,36 +21,36 @@ public:
     virtual void Unk7F0CC0A4() __asm__("Unk7F0CB0C4__5APropf");
     virtual void Unk7F0CC204(TINT a_iUnk) __asm__("fn_7F0CC204");
     virtual void Unk7F0CBEE0() __asm__("Unk7F0CAA60__5AProp");
-    virtual void Unk7F0C27F4() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
-    virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
+    virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Destroy() __asm__("Destroy__11ABaseEntity");
+    virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
+    virtual void ProcessParams(AEntityParams *a_pUnk) __asm__("fn_7F0CAA80");
+    virtual void GetAnimationSpeed() __asm__("fn_7F0C27FC");
     virtual void Unk7F0CC2B0(TBOOL a_bUnk) __asm__("fn_7F0CC2B0");
-    virtual void Unk7F0C2838() __asm__("fn_7F0CAD70");
-    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
-    virtual void Unk7F0C289C() __asm__("fn_7F0CAF30");
+    virtual void SetPosition() __asm__("fn_7F0CAD70");
+    virtual void SetFacing() __asm__("fn_7F0C2870");
+    virtual void SetMatrix() __asm__("fn_7F0CAF30");
     virtual TUnk7F12165CObj *Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
     virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
-    virtual void Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
+    virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
     virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
     virtual void Unk7F0C2938(void *a_pUnk, void *a_pUnk2) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
+    virtual void GetReactionForce() __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
-    virtual void Unk7F0C2974() __asm__("Unk7F0CB45C__5AProp");
-    virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
-    virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk7F0C2284() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void Unk7F0C29C4() __asm__("fn_7F0CAEA8");
+    virtual void GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
+    virtual void GetStepUpHeight() __asm__("fn_7F0C297C");
+    virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
+    virtual void SetBBox() __asm__("Unk7F0CACCC__5APropG8TVector4");
+    virtual void GetBasePosition() __asm__("fn_7F0CAEA8");
     virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
     virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual void Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+    virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
     virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
     virtual void Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");
 

@@ -93,7 +93,7 @@ void TUnk7F158A78::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 void TUnk7F158A78::OnHitEntity(TUnk7F15C448Result *a_pHit)
 {
     ABaseEntity *pEntity = a_pHit->m_pEntity;
-    if (pEntity && pEntity->Unk7F0C2974() && (pEntity->Unk7F0C2974()->m_iUnk8C & m_pOwner->GetCollisionMask()))
+    if (pEntity && pEntity->GetCollisionObject() && (pEntity->GetCollisionObject()->m_iUnk8C & m_pOwner->GetCollisionMask()))
         Stop();
 }
 

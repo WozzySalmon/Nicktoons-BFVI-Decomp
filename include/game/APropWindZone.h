@@ -46,14 +46,14 @@ public:
     APropWindZone();
     virtual ~APropWindZone();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C2838(const TVector4 &a_rcPosition);
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity);
-    virtual TVector4 Unk7F0C29C4();
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetBasePosition();
 
     static void InitialiseStatic();
     static void AddFreeVictims() TSTRIPPED;

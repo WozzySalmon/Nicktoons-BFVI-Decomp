@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 
@@ -14,9 +14,9 @@ public:
     APropFX();
     virtual ~APropFX();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F0(TINT a_iUnk);
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     void StopEffect();
@@ -56,9 +56,9 @@ APropFX::~APropFX()
     StopEffect();
 }
 
-void APropFX::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropFX::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
 
     TBOOL bOnce = TFALSE;
     a_pProperties->Unk7F0C8EF8(&bOnce, "StopAfterTriggered");
@@ -80,9 +80,9 @@ void APropFX::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
         m_iSoundID = fn_7F0158A8(szSound);
 }
 
-void APropFX::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropFX::Tick(TFLOAT a_fDeltaTime)
 {
-    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    AInvisibleEntity::Tick(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
 
     TUINT32 uiFlags = m_pFlags->m_uFlags & 0xE00;
@@ -104,7 +104,7 @@ void APropFX::Unk7F0C210C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropFX::Unk7F0C27F0(TINT a_iUnk)
+void APropFX::OnLODChanging(TINT a_iUnk)
 {
     if (a_iUnk & 0x200) {
         StopEffect();

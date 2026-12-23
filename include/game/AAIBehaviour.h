@@ -2,7 +2,7 @@
 #define GAME_AAIBEHAVIOUR_H
 
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2ObjectPool.h"
 #include "toshi/T2SortedList.h"
@@ -16,7 +16,7 @@ class TUnk7F082750;
 // known enemies of the character (m_oEnemies), the selected one and the
 // timers of the last attack; picks the next schedule (AAISchedule). Code in
 // game/Unk7F15ED1C.cpp.
-class AAIBehaviour : public TUnk7F0C4B38 {
+class AAIBehaviour : public AEntityComponent {
 public:
     enum {
         MAX_ENEMIES = 5
@@ -56,13 +56,13 @@ public:
     AAIBehaviour(ABaseEntity *a_pEntity);
     virtual ~AAIBehaviour();
 
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime); // OpenToshi's Tick
-    virtual void Unk7F0C4B90();                    // OpenToshi's ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void ResetComponent();                    // OpenToshi's ResetComponent
     virtual void OnScheduleStarted(TINT a_eSchedule) {}
     virtual void OnScheduleFinished(TINT a_eSchedule, TINT a_iResult);
     virtual void SelectSchedule() = 0;
     virtual void UpdateEnvironment() {}
-    virtual void Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) {} // HandleEntityIO
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) {} // HandleEntityIO
     virtual void OnDeath() {}
     virtual void SetSelectedEnemy(ABaseEntity *a_pEnemy) { m_pSelectedEnemy = a_pEnemy; }
     virtual TBOOL IsEnemy(ABaseEntity *a_pEntity) = 0;

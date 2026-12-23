@@ -3,7 +3,7 @@
 
 #include "game/AIMoveGoal.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/TVector4.h"
 
 class AAILink;
@@ -17,7 +17,7 @@ class ABuildPathJob;
 // (BuildPathCheckGround), the local probes (BuildPathLocal) or the AI
 // network (BuildPathNetwork); the tick then pushes the ground motor to each
 // waypoint in turn. Code in game/Unk7F1462A8.cpp.
-class AAINavigator : public TUnk7F0C4B38 {
+class AAINavigator : public AEntityComponent {
 public:
     enum STATE {
         STATE_None,
@@ -50,10 +50,10 @@ public:
         TVector4 m_vGoal;  // 0x10
     };
 
-    AAINavigator(void *a_pEntity);
+    AAINavigator(ABaseEntity *a_pEntity);
     virtual ~AAINavigator();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime); // OpenToshi's Tick
-    virtual void Unk7F0C4B90();                    // OpenToshi's ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void ResetComponent();                    // OpenToshi's ResetComponent
 
     void ClearGoal(TBOOL a_bStopMotor);
     TBOOL BuildPathCheckGround(BuildPathState &a_rState, const TVector4 &a_rvGoal, TINT a_eGroundGoal);

@@ -22,11 +22,11 @@ public:
     ATurfMonster();
     virtual ~ATurfMonster();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F0(TINT a_iLOD);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void PostCreate();
+    virtual void OnDataLoad();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
 
     // Hits what touches it, except what stands on top of it.
     void HitEntities();

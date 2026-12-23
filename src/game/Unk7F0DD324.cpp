@@ -18,16 +18,16 @@ ATurfGruntMelee::ATurfGruntMelee()
 
 ATurfGruntMelee::~ATurfGruntMelee() {}
 
-void ATurfGruntMelee::Unk7F0C211C()
+void ATurfGruntMelee::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("CB_HandR");
+    AEnemy::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("CB_HandR");
 }
 
-void ATurfGruntMelee::Unk7F0C27F8()
+void ATurfGruntMelee::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 void ATurfGruntMelee::CreateBehaviour() { m_pBehaviour = new ATurfGruntMeleeBehaviour(this); }
@@ -44,12 +44,12 @@ TFLOAT ATurfGruntMelee::GetWidthScale() { return GetData()->m_fWidthScale; }
 TFLOAT ATurfGruntMelee::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
 TFLOAT ATurfGruntMelee::Unk7F0DD5F8() { return GetData()->m_fUnkA0; }
 
-void ATurfGruntMelee::Unk7F0C29C0(TINT a_iState)
+void ATurfGruntMelee::OnEnterState(TINT a_iState)
 {
     if (a_iState == STATE_Attack)
         Attack();
     else
-        ATurfGrunt::Unk7F0C29C0(a_iState);
+        ATurfGrunt::OnEnterState(a_iState);
 }
 
 void ATurfGruntMelee::InitIdleState()

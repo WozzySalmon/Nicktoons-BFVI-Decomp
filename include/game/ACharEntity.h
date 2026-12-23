@@ -54,17 +54,17 @@ public:
     ACharEntity() __asm__("fn_7F0C2AA8");
     virtual ~ACharEntity();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F0C30D4");
-    virtual void Unk7F0C27F0(TINT a_iLOD) __asm__("fn_7F0C4788");
-    virtual void Unk7F0C211C() __asm__("fn_7F0C2C60");
-    virtual void Unk7F0C2838(const TVector4 &a_rcPosition) __asm__("fn_7F0C4280");
-    virtual APathfindingComponent *Unk7F0C2928() __asm__("Unk7F0C4A00__11ACharEntity");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0C30D4");
+    virtual void OnLODChanging(TINT a_iLOD) __asm__("fn_7F0C4788");
+    virtual void Create() __asm__("fn_7F0C2C60");
+    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0C4280");
+    virtual APathfindingComponent *GetPathfinding() __asm__("Unk7F0C4A00__11ACharEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F0C3324");
     // The push on something that touches it (OpenToshi's GetReactionForce).
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C457C");
-    virtual TUnk7F082750 *Unk7F0C2974() __asm__("Unk7F0C4A08__11ACharEntity");
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C457C");
+    virtual TUnk7F082750 *GetCollisionObject() __asm__("Unk7F0C4A08__11ACharEntity");
     // How high it can step up.
-    virtual TFLOAT Unk7F0C297C() __asm__("Unk7F0C4A10__11ACharEntity");
+    virtual TFLOAT GetStepUpHeight() __asm__("Unk7F0C4A10__11ACharEntity");
 
     virtual AAISchedule *GetSchedule() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual AAIBehaviour *GetBehaviour() __asm__("Unk7F0C49F8__11ACharEntity");
@@ -163,9 +163,9 @@ public:
 // The inline virtual functions, in the original's order.
 inline AAISchedule *ACharEntity::GetSchedule() { return m_pSchedule; }
 inline AAIBehaviour *ACharEntity::GetBehaviour() { return m_pBehaviour; }
-inline APathfindingComponent *ACharEntity::Unk7F0C2928() { return m_pPathfinding; }
-inline TUnk7F082750 *ACharEntity::Unk7F0C2974() { return m_pCollision; }
-inline TFLOAT ACharEntity::Unk7F0C297C() { return 0.2f; }
+inline APathfindingComponent *ACharEntity::GetPathfinding() { return m_pPathfinding; }
+inline TUnk7F082750 *ACharEntity::GetCollisionObject() { return m_pCollision; }
+inline TFLOAT ACharEntity::GetStepUpHeight() { return 0.2f; }
 inline TFLOAT ACharEntity::GetVisualRange() { return 5.0f; }
 inline TFLOAT ACharEntity::GetWalkSpeed() { return 1.5f; }
 inline TFLOAT ACharEntity::GetRunSpeed() { return 4.0f; }

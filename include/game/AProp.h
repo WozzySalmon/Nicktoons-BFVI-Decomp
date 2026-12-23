@@ -15,15 +15,15 @@ public:
     AProp() __asm__("__5AProp");
     virtual ~AProp();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void Unk7F0C211C() __asm__("Unk7F0CAA60__5AProp");
-    virtual void Unk7F0C27F4() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C2838(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0CAF30");
-    virtual TUnk7F082750 *Unk7F0C2974() __asm__("Unk7F0CB45C__5AProp");
-    virtual void Unk7F0C2284(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual TVector4 Unk7F0C29C4() __asm__("fn_7F0CAEA8");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Unk7F0CB0C4__5APropf");
+    virtual void Create() __asm__("Unk7F0CAA60__5AProp");
+    virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0CAA80");
+    virtual void SetPosition(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0CAF30");
+    virtual TUnk7F082750 *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
+    virtual void SetBBox(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
+    virtual TVector4 GetBasePosition() __asm__("fn_7F0CAEA8");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
     virtual const TCHAR *GetModelName() __asm__("Unk7F0CB464__5AProp");
     // Gives the prop a mesh, the first time.

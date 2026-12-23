@@ -1,15 +1,15 @@
 #ifndef GAME_TUNK7F166FE4_H
 #define GAME_TUNK7F166FE4_H
 
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 
 // Squashes a mat when something lands on it (0x28 bytes). Code at 0x7F166FE4,
 // not written yet.
-class TUnk7F166FE4 : public TUnk7F0C4B38 {
+class TUnk7F166FE4 : public AEntityComponent {
 public:
-    TUnk7F166FE4(void *a_pOwner) __asm__("fn_7F166FE4");
+    TUnk7F166FE4(ABaseEntity *a_pOwner) __asm__("fn_7F166FE4");
     virtual ~TUnk7F166FE4();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime) __asm__("fn_7F167250");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F167250");
     // Finds the mat in the model.
     virtual void Unk7F1670D8() __asm__("fn_7F1670D8");
 

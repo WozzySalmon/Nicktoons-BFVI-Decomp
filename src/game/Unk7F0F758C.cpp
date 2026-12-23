@@ -28,7 +28,7 @@ public:
 
 class TUnk7F161E30 {
 public:
-    TUnk7F161E30(TObject *a_pOwner, const TCHAR *a_szFile) __asm__("__21AEntityModelComponentPvPCc");
+    TUnk7F161E30(TObject *a_pOwner, const TCHAR *a_szFile) __asm__("__21AEntityModelComponentP11ABaseEntityPCc");
 
     TUINT8 m_aUnk00[0x0c];
     AModelInstance *m_pUnk0C;
@@ -47,8 +47,8 @@ class ASavageCabbageLeaves : public TObject {
 
 public:
     void Unk7F0C2090(TINT a_iState) __asm__("fn_7F0C2090");
-    void Unk7F0C211C() __asm__("fn_7F0C211C");
-    void Unk7F0C2284(TVector4 a_oVec) __asm__("fn_7F0C2284");
+    void Create() __asm__("fn_7F0C211C");
+    void SetBBox(TVector4 a_oVec) __asm__("fn_7F0C2284");
     void Unk7F0F7C00(const TVector4 &a_rVec);
     void Unk7F0F7CD4(TVector4 a_oVec);
     void Unk7F0F7ECC();
@@ -100,7 +100,7 @@ void ASavageCabbageLeaves::Unk7F0F7C00(const TVector4 &a_rVec)
 
 void ASavageCabbageLeaves::Unk7F0F7CD4(TVector4 a_oVec)
 {
-    Unk7F0C2284(a_oVec);
+    SetBBox(a_oVec);
     m_fUnk68 = fn_7F1724A4(a_oVec);
 }
 
@@ -138,7 +138,7 @@ void ASavageCabbageLeaves::Unk7F0F8058()
 void ASavageCabbageLeaves::Unk7F0F7738(TINT a_iUnk)
 {
     m_iUnkBC = a_iUnk;
-    Unk7F0C211C();
+    Create();
     switch (a_iUnk) {
     case 0: {
         m_pUnkC0 = new TUnk7F161E30(this, "InnerLeaves.trb");

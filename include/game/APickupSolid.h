@@ -11,7 +11,7 @@ public:
     APickupSolid(TINT a_iKind, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F13C658");
     virtual ~APickupSolid() {}
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F13C758");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F13C758");
     virtual void Unk7F13C81C() __asm__("fn_7F13C81C");
     virtual TINT Unk7F13CAF8();
     virtual void Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) __asm__("fn_7F13C7E8");

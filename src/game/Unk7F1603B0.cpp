@@ -25,11 +25,11 @@ static AConsoleVar s_cvScheduleShow("schedule_show", false);
 static AConsoleVar s_cvScheduleShowTask("schedule_show_task", false);
 
 AAISchedule::AAISchedule(ABaseEntity *a_pEntity)
-    : TUnk7F0C4B38(a_pEntity), m_pScheduleManager(TNULL), m_bScheduleActive(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL),
+    : AEntityComponent(a_pEntity), m_pScheduleManager(TNULL), m_bScheduleActive(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL),
       m_fTaskTimeOverride(-1.0f), m_fGotoAttackTimer(0.0f), m_oCustomInterrupts(&lbl_80136388), m_pGroundGoalJob(TNULL)
 {
     m_pScheduleManager = new AAIScheduleManager();
-    AAISchedule::Unk7F0C4B90();
+    AAISchedule::ResetComponent();
 }
 
 AAISchedule::~AAISchedule()
@@ -38,16 +38,16 @@ AAISchedule::~AAISchedule()
     delete m_pScheduleManager;
 }
 
-void AAISchedule::Unk7F0C4B90()
+void AAISchedule::ResetComponent()
 {
     m_pBehaviour = GetCharOwner()->GetBehaviour();
-    m_pNavigator = GetCharOwner()->Unk7F0C2928()->GetNavigator();
-    m_uiUnk04 = GetCharOwner()->m_iUnk120 ^ 1;
+    m_pNavigator = GetCharOwner()->GetPathfinding()->GetNavigator();
+    m_bEnabled = GetCharOwner()->m_iUnk120 ^ 1;
     m_bScheduleActive = TFALSE;
     m_pScheduleManager->Reset();
 }
 
-void AAISchedule::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void AAISchedule::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_bScheduleActive) {
         m_pScheduleManager->Update(a_fDeltaTime);
@@ -62,7 +62,7 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
     switch (a_eTask) {
     case 0:
         // Patrol: somewhere around.
-        m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(
+        m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(
             GetEntity()->GetPosition(), GetRandMoveLocation(3.0f, 0.0f), 0.01f, TFALSE, TNULL, 0, 0);
         break;
     case 1:
@@ -91,7 +91,7 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
         vAway.Normalise();
         vAway.Multiply(fRange);
         TVector4 vGoal = m_pBehaviour->GetSelectedEnemy()->GetPosition() + vAway;
-        m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vGoal, 0.01f,
+        m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vGoal, 0.01f,
                                                                                TFALSE, TNULL, 0, 0);
         break;
     }
@@ -113,7 +113,7 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
 
         TVector4 vGoal;
         if (m_pBehaviour->GetOptimalAttackPosition(vGoal))
-            m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vGoal,
+            m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vGoal,
                                                                                    0.01f, TFALSE, TNULL, 0, 0);
         break;
     }
@@ -191,7 +191,7 @@ void AAISchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                 m_fGotoAttackTimer = GetGotoAttackTimeUpdate();
                 TVector4 vGoal;
                 if (m_pBehaviour->GetOptimalAttackPosition(vGoal))
-                    m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(
+                    m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(
                         GetEntity()->GetPosition(), vGoal, 0.01f, TFALSE, TNULL, 0, 0);
                 else
                     OnTaskFailed(8);

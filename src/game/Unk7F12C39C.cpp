@@ -35,12 +35,12 @@ APropTurretBase::APropTurretBase(const TCHAR *a_szModelName)
 TVector4 &APropTurretBase::GetTurretPosition()
 {
     if (m_vTurretPosition.IsEqual(TVector4::VEC_ZERO)) {
-        Unk7F0C2918()->m_pModelInstance->SetMatrix(m_oMatrix);
-        TINT iNode = Unk7F0C2918()->m_pModelInstance->GetNode("CH_TurretNode");
+        GetModelComponent()->m_pModelInstance->SetMatrix(m_oMatrix);
+        TINT iNode = GetModelComponent()->m_pModelInstance->GetNode("CH_TurretNode");
         // FRAMEGAP: the original's frame has an unused 16-byte slot at 0x48
         // (after oMatrix) that no instruction touches.
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(iNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(iNode, &oMatrix);
         m_vTurretPosition = oMatrix.GetTranslation();
     }
     return m_vTurretPosition;

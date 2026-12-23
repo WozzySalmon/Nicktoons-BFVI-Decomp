@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 
+class AAnimationPose;
 class TAnimation;
 class TSkeletonInstance;
 
@@ -15,6 +16,12 @@ public:
     TAnimation *Unk7F0286CC(TINT16 a_iSequence) __asm__("fn_7F0286CC");
     // Blends out what is playing.
     void Unk7F02885C(TFLOAT a_fTime) __asm__("fn_7F02885C");
+    // Plays a pose (OpenToshi's SetPose), or none.
+    void Unk7F028748(AAnimationPose *a_pPose, TFLOAT a_fBlendTime, TFLOAT a_fSpeed) __asm__("fn_7F028748");
+    void Unk7F028814() __asm__("fn_7F028814");
+    // How long an animation or a pose is.
+    TFLOAT Unk7F0288DC(TINT16 a_iSequence) __asm__("fn_7F0288DC");
+    TFLOAT Unk7F028910(AAnimationPose *a_pPose) __asm__("fn_7F028910");
     void Unk7F028740(TSkeletonInstance *a_pSkeleton) __asm__("fn_7F028740");
 
     TSkeletonInstance *m_pSkeleton; // 0x0

@@ -11,7 +11,7 @@
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk7F11B5E0.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -24,7 +24,7 @@ TDEFINE_CLASS(APropCrustyShell, AProp, 0x10000, 16);
 APropCrustyShell::APropCrustyShell()
     : m_pExplosion(TNULL), m_fExplosionRadius(2.0f), m_iExplosionDamage(1), m_iExplosionRecoil(1)
 {
-    Unk7F0C2808(TFALSE);
+    SetVisible(TFALSE);
     Unk7F0C2134(0);
     m_pFlags->m_uFlags |= 0x100;
     m_iUnk60 = 0;
@@ -35,22 +35,22 @@ APropCrustyShell::~APropCrustyShell()
     delete m_pExplosion;
 }
 
-void APropCrustyShell::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropCrustyShell::ProcessParams(AEntityParams *a_pProperties)
 {
-    ABaseEntity::Unk7F0C23A4(a_pProperties);
+    ABaseEntity::ProcessParams(a_pProperties);
     Unk7F0CBFA4();
     CreateCollision();
     SetState(STATE_Idle);
-    Unk7F0C2808(TTRUE);
+    SetVisible(TTRUE);
     CreateExplosion();
 }
 
-void APropCrustyShell::Unk7F0C2284(TVector4 a_vHalfSize)
+void APropCrustyShell::SetBBox(TVector4 a_vHalfSize)
 {
     TVector4 vHalfSize(0.4f, 0.3f, 0.4f, 1.0f);
-    ABaseEntity::Unk7F0C2284(vHalfSize);
+    ABaseEntity::SetBBox(vHalfSize);
     m_fUnk68 = vHalfSize.Magnitude();
-    Unk7F0C2974()->SetHalfSize(vHalfSize);
+    GetCollisionObject()->SetHalfSize(vHalfSize);
 }
 
 void APropCrustyShell::Initialise(ACrustyArmoured *a_pOwner)
@@ -58,7 +58,7 @@ void APropCrustyShell::Initialise(ACrustyArmoured *a_pOwner)
     Unk7F0CBFA4();
     CreateCollision();
     m_pOwner = a_pOwner;
-    Unk7F0C2974()->m_iUnk8C = 0;
+    GetCollisionObject()->m_iUnk8C = 0;
     CreateExplosion();
     SetState(STATE_Free);
 }
@@ -68,7 +68,7 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
     if (a_bActive) {
         SetState(STATE_Idle);
         Unk7F0C2134(1);
-        m_pExplosion->Unk7F0C4B90();
+        m_pExplosion->ResetComponent();
         if (a_bHiding) {
             SetState(STATE_Hiding);
         } else {
@@ -79,8 +79,8 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
             m_iExplosionDamage = pOwner->Unk7F0E5550();
             m_iExplosionRecoil = pOwner->Unk7F0E5560();
         }
-        Unk7F0C2918()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
-        Unk7F0C2808(TTRUE);
+        GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
+        SetVisible(TTRUE);
     } else {
         SetState(STATE_Free);
         SetOwner(TNULL);
@@ -89,9 +89,9 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
 
 void APropCrustyShell::CreateCollision()
 {
-    if (!Unk7F0C2974()) {
+    if (!GetCollisionObject()) {
         m_pUnk138 = new TUnk7F082750(this, 1, -1);
-        Unk7F0C2284(TVector4::VEC_ZERO);
+        SetBBox(TVector4::VEC_ZERO);
     }
 }
 
@@ -114,7 +114,7 @@ void APropCrustyShell::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPac
         break;
     case 14:
     case 24:
-        m_pExplosion->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+        m_pExplosion->HandleEntityIO(a_pCaller, a_rcPacket);
         break;
     }
 }
@@ -124,24 +124,24 @@ void APropCrustyShell::OnHit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
     if (m_pOwner) {
         if (GetState() == STATE_Hiding) {
             m_iUnk60 = 0;
-            Unk7F0C2974()->m_iUnk8C = 0;
+            GetCollisionObject()->m_iUnk8C = 0;
             SetState(STATE_Uncovered);
         }
     } else if (GetState() == STATE_Idle || GetState() == STATE_Targeted) {
         m_pHitter = a_pCaller;
         SetState(STATE_Hit);
-        m_pExplosion->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+        m_pExplosion->HandleEntityIO(a_pCaller, a_rcPacket);
     }
 }
 
-void APropCrustyShell::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
-    m_pExplosion->Unk7F0C4B8C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
+    m_pExplosion->Tick(a_fDeltaTime);
     switch (m_iUnk0C) {
     case STATE_Thrown: {
         TVector4 vGravity(0.0f, m_fGravity, 0.0f, 1.0f);
-        Unk7F0C2838(GetPosition() + m_vVelocity * a_fDeltaTime);
+        SetPosition(GetPosition() + m_vVelocity * a_fDeltaTime);
         m_vVelocity += vGravity * a_fDeltaTime;
         if (m_vVelocity.y > 100.0f) {
             SetState(STATE_Exploding);
@@ -152,10 +152,10 @@ void APropCrustyShell::Unk7F0C210C(TFLOAT a_fDeltaTime)
             TFLOAT fAngle = TMath::Abs(a_fDeltaTime / m_fRiseTime) * g_fPi;
             TMatrix44 oMatrix = GetTransform();
             oMatrix.Unk7F293358(fAngle);
-            Unk7F0C289C(oMatrix);
+            SetMatrix(oMatrix);
         }
         TFLOAT fDistance = 0.2f;
-        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetPosition(), TVector4::VEC_POSY, fDistance, Unk7F0C2974(), TNULL, 0, ~0xB0, 39);
+        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetPosition(), TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
         if (pHit && !pHit->m_pOwner->IsA(&ACrustyArmoured::ms_oClass)) {
             m_pOwner = TNULL;
             if (pHit->m_iType == 1 || pHit->m_iType == 2)
@@ -174,7 +174,7 @@ void APropCrustyShell::Unk7F0C210C(TFLOAT a_fDeltaTime)
         break;
     case STATE_FadeOut: {
         TFLOAT fAlpha = TMath::Max(0.0f, 1.0f - m_fUnk6C);
-        Unk7F0C2918()->m_pModelInstance->m_pUnk4C->SetOpacity(fAlpha);
+        GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fAlpha);
         if (fAlpha == 0.0f)
             SetState(STATE_Free);
         break;
@@ -197,17 +197,17 @@ void APropCrustyShell::Throw(const TVector4 &a_rcVelocity)
     m_fRiseTime = TMath::Abs(m_vVelocity.y / m_fGravity);
 }
 
-void APropCrustyShell::Unk7F0C29BC(TINT a_iState) {}
+void APropCrustyShell::OnLeaveState(TINT a_iState) {}
 
-void APropCrustyShell::Unk7F0C29C0(TINT a_iState)
+void APropCrustyShell::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Hiding:
         m_iUnk60 = 0x200;
-        Unk7F0C2974()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iUnk8C = ~0xB0;
         break;
     case STATE_Exploding: {
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
         Unk7F0C2134(0);
         TMatrix44 oMatrix = GetTransform();
         TVector4 vPosition = oMatrix.GetTranslation();
@@ -221,7 +221,7 @@ void APropCrustyShell::Unk7F0C29C0(TINT a_iState)
             if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
                 TVector4 vDirection = pEntity->GetPosition() - GetPosition();
                 vDirection.Normalise();
-                TUnk7F1636E4 oHit(0, pEntity->GetPosition(), m_iExplosionDamage, m_iExplosionRecoil, vDirection, 0);
+                AAttackMessage oHit(0, pEntity->GetPosition(), m_iExplosionDamage, m_iExplosionRecoil, vDirection, 0);
                 AEntityIOPacket oPacket(7, &oHit);
                 pEntity->HandleEntityIO(this, oPacket);
             }
@@ -230,21 +230,21 @@ void APropCrustyShell::Unk7F0C29C0(TINT a_iState)
     }
     case STATE_Idle:
         m_iUnk60 = 0x200;
-        Unk7F0C2974()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iUnk8C = ~0xB0;
         break;
     case STATE_Thrown:
-        Unk7F0C2974()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iUnk8C = ~0xB0;
         break;
     case STATE_Worn:
-        Unk7F0C2974()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iUnk8C = 0;
         m_iUnk60 = 0;
         break;
     case STATE_FadeOut:
-        Unk7F0C2974()->m_iUnk8C = 0x40;
+        GetCollisionObject()->m_iUnk8C = 0x40;
         m_iUnk60 = 0x40;
         break;
     case STATE_Free:
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
         Unk7F0C2134(0);
         SetOwner(TNULL);
         break;

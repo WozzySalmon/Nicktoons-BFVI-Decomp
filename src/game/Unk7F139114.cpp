@@ -6,7 +6,7 @@
 #include "game/AModelInstance.h"
 #include "game/AProjectileRipZipper.h"
 #include "game/APropCatapult.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AProjectileManager.h"
 
 class APropRipZipper : public APropCatapult {
@@ -16,7 +16,7 @@ public:
     APropRipZipper();
     virtual ~APropRipZipper();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual TFLOAT Unk7F11E84C() { return CatapultData(this)->m_fHorizontalRange; }
     virtual TFLOAT Unk7F11E85C() { return CatapultData(this)->m_fHorizontalSpeed; }
     virtual TFLOAT Unk7F11E86C() { return CatapultData(this)->m_fVerticalSpeed; }
@@ -48,9 +48,9 @@ void APropRipZipper::Unk7F11D1F4()
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_RipZipper, 16);
 }
 
-void APropRipZipper::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropRipZipper::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropCatapult::Unk7F0C23A4(a_pProperties);
+    APropCatapult::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fProjectileTimer, "ProjectileTimer");
 }
 
@@ -61,7 +61,7 @@ void APropRipZipper::Fire()
     AProjectileRipZipper *pProjectile = (AProjectileRipZipper *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_RipZipper);
     if (pProjectile != TNULL) {
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
         pProjectile->m_vPosition = oMatrix.GetTranslation();
         pProjectile->m_uiProjectileFlags &= ~1;
         pProjectile->Unk7F159668(this, m_fCollisionRadius);

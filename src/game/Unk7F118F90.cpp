@@ -32,25 +32,25 @@ ATurretBob::~ATurretBob()
 
 const TCHAR *ATurretBob::GetModelName() { return "bobsquirt.trb"; }
 
-void ATurretBob::Unk7F0C211C()
+void ATurretBob::Create()
 {
     m_pBubbles = new TUnk7F119B44(this, GetData()->m_fUnk04, GetData()->m_fUnk08, GetData()->m_iUnk20, GetData()->m_iUnk24);
-    AVisibleEntity::Unk7F0C211C();
+    AVisibleEntity::Create();
 }
 
-void ATurretBob::Unk7F0C27F4()
+void ATurretBob::PostCreate()
 {
-    m_iNozzleNode = Unk7F0C2918()->m_pModelInstance->GetNode("nozzle");
+    m_iNozzleNode = GetModelComponent()->m_pModelInstance->GetNode("nozzle");
     SetState(STATE_Hidden);
 }
 
-void ATurretBob::Unk7F0C29C0(TINT a_iState)
+void ATurretBob::OnEnterState(TINT a_iState)
 {
     if (a_iState == STATE_Hidden)
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
 }
 
-void ATurretBob::Unk7F0C29BC(TINT a_iState)
+void ATurretBob::OnLeaveState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Squirt:
@@ -61,7 +61,7 @@ void ATurretBob::Unk7F0C29BC(TINT a_iState)
         m_pPlayer->HandleEntityIO(this, AEntityIOPacket(30, TNULL));
         break;
     case STATE_Hidden:
-        Unk7F0C2808(TTRUE);
+        SetVisible(TTRUE);
         break;
     }
 }
@@ -123,9 +123,9 @@ TBOOL ATurretBob::ReadStick(TVector4 &a_rvDirection)
     return bResult;
 }
 
-void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ATurretBob::Tick(TFLOAT a_fDeltaTime)
 {
-    AVisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    AVisibleEntity::Tick(a_fDeltaTime);
     m_pBubbles->Update(a_fDeltaTime);
     switch (m_iUnk0C) {
     case STATE_Idle:
@@ -144,7 +144,7 @@ void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
             SetState(STATE_Idle);
         if (m_iUnk0C == STATE_Squirt) {
             TMatrix44 oNozzle;
-            Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iNozzleNode, &oNozzle);
+            GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iNozzleNode, &oNozzle);
             TMatrix44 oMatrix = GetTransform();
             oMatrix.Unk7F293218(m_fPitch);
             TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -170,16 +170,16 @@ void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
                 if (fTurn > fAngle)
                     fTurn = fAngle;
                 oMatrix.RotateY(fTurn);
-                Unk7F0C289C(oMatrix);
-                m_pPlayer->Unk7F0C289C(oMatrix);
+                SetMatrix(oMatrix);
+                m_pPlayer->SetMatrix(oMatrix);
                 m_pPlayer->GetMotor()->SetFacing(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
             } else if (fAngle < -GetData()->m_fMinAngle) {
                 TFLOAT fTurn = -g_fPi * m_fTurnSpeed * a_fDeltaTime;
                 if (fTurn < fAngle)
                     fTurn = fAngle;
                 oMatrix.RotateY(fTurn);
-                Unk7F0C289C(oMatrix);
-                m_pPlayer->Unk7F0C289C(oMatrix);
+                SetMatrix(oMatrix);
+                m_pPlayer->SetMatrix(oMatrix);
                 m_pPlayer->GetMotor()->SetFacing(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
             } else {
                 m_fTurnSpeed = 0.0f;
@@ -188,11 +188,11 @@ void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
         break;
     }
     case STATE_Start:
-        if (GetTimeInState() > Unk7F0C2920()->Unk7F162534(STATE_Start))
+        if (GetTimeInState() > GetPoseController()->GetPoseLength(STATE_Start))
             SetState(STATE_Idle);
         break;
     case STATE_End:
-        if (GetTimeInState() > Unk7F0C2920()->Unk7F162534(STATE_End))
+        if (GetTimeInState() > GetPoseController()->GetPoseLength(STATE_End))
             SetState(STATE_Hidden);
         break;
     case STATE_Thrown:

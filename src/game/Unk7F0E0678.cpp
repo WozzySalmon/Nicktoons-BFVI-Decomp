@@ -18,19 +18,19 @@ AVolcanicGruntMelee::AVolcanicGruntMelee()
 
 AVolcanicGruntMelee::~AVolcanicGruntMelee() {}
 
-void AVolcanicGruntMelee::Unk7F0C211C()
+void AVolcanicGruntMelee::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iLeftFistNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_L_Fist");
-    m_iRightFistNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_R_Fist");
+    AEnemy::Create();
+    m_iLeftFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_L_Fist");
+    m_iRightFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_R_Fist");
     m_pLeftFist = lbl_80135124->CreateModelInstance("volcanicgrunt_L_fist.trb", 1);
     m_pRightFist = lbl_80135124->CreateModelInstance("volcanicgrunt_R_fist.trb", 1);
 }
 
-void AVolcanicGruntMelee::Unk7F0C27F8()
+void AVolcanicGruntMelee::OnDataLoad()
 {
-    ASandGruntMelee::Unk7F0C27F8();
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
+    ASandGruntMelee::OnDataLoad();
+    SetBBox(*GetData()->m_pvHalfSize);
 }
 
 void AVolcanicGruntMelee::CreateBehaviour() { m_pBehaviour = new AVolcanicGruntMeleeBehaviour(this); }

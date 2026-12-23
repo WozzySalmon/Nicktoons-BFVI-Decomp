@@ -8,7 +8,7 @@
 #include "game/AStaticCVars.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
@@ -204,7 +204,7 @@ void AGenericProjectile::Damage(ABaseEntity *a_pEntity)
 {
     TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();
-    TUnk7F1636E4 oHit(m_iAttackType, m_vPosition, m_iDamage, m_iRecoil, vDirection, HasFlag(FLAG_Unk4));
+    AAttackMessage oHit(m_iAttackType, m_vPosition, m_iDamage, m_iRecoil, vDirection, HasFlag(FLAG_Unk4));
     AEntityIOPacket oPacket(GetHitPacket(), &oHit);
     a_pEntity->HandleEntityIO(m_pOwner, oPacket);
 }
@@ -242,9 +242,9 @@ void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
-        if (m_pOwner == pEntity || !pEntity->Unk7F0C2974())
+        if (m_pOwner == pEntity || !pEntity->GetCollisionObject())
             continue;
-        if (!pEntity->Unk7F0C2974()->IsInGroup(m_pOwner->GetCollisionMask()))
+        if (!pEntity->GetCollisionObject()->IsInGroup(m_pOwner->GetCollisionMask()))
             continue;
         if ((m_pOwner->GetFlags() & 0x10) && !pEntity->IsFlagged(0x20) && !pEntity->IsFlagged(0x40))
             continue;
@@ -255,7 +255,7 @@ void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
         if (fDistance > m_fRadius)
             continue;
         vDirection.NormaliseXZ();
-        TUnk7F1636E4 oHit(m_iAttackType, GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, 0);
+        AAttackMessage oHit(m_iAttackType, GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, 0);
         TINT iPacket;
         if (m_pOwner->GetFlags() & 0x10)
             iPacket = 5;

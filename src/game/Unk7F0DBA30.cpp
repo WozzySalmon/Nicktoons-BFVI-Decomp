@@ -20,16 +20,16 @@ ASandGruntMissile::ASandGruntMissile()
 
 ASandGruntMissile::~ASandGruntMissile() {}
 
-void ASandGruntMissile::Unk7F0C211C()
+void ASandGruntMissile::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_Ball");
+    AEnemy::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_Ball");
 }
 
-void ASandGruntMissile::Unk7F0C27F8()
+void ASandGruntMissile::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 void ASandGruntMissile::CreateBehaviour() { m_pBehaviour = new ASandGruntMissileBehaviour(this); }
@@ -50,9 +50,9 @@ void ASandGruntMissile::OnDeath(const AEntityIOPacket &a_rcPacket)
     AEnemy::OnDeath(a_rcPacket);
 }
 
-void ASandGruntMissile::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ASandGruntMissile::Tick(TFLOAT a_fDeltaTime)
 {
-    ASandGrunt::Unk7F0C210C(a_fDeltaTime);
+    ASandGrunt::Tick(a_fDeltaTime);
     UpdateProjectile();
 }
 
@@ -62,7 +62,7 @@ void ASandGruntMissile::UpdateProjectile()
         TVector4 vPosition;
         if ((GetFlags() & 0xE00) == 0x800) {
             TMatrix44 oMatrix;
-            Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+            GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
             vPosition = oMatrix.GetTranslation();
         } else {
             vPosition = GetPosition();
@@ -72,14 +72,14 @@ void ASandGruntMissile::UpdateProjectile()
     }
 }
 
-void ASandGruntMissile::Unk7F0C27F0(TINT a_iLOD)
+void ASandGruntMissile::OnLODChanging(TINT a_iLOD)
 {
     if ((GetFlags() & 0xE00) != a_iLOD && a_iLOD == 0x200)
         RemoveProjectile();
-    AEnemy::Unk7F0C27F0(a_iLOD);
+    AEnemy::OnLODChanging(a_iLOD);
 }
 
-void ASandGruntMissile::Unk7F0C29C0(TINT a_iState)
+void ASandGruntMissile::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack:
@@ -96,7 +96,7 @@ void ASandGruntMissile::Unk7F0C29C0(TINT a_iState)
         }
         break;
     default:
-        ASandGrunt::Unk7F0C29C0(a_iState);
+        ASandGrunt::OnEnterState(a_iState);
         break;
     }
 }
@@ -197,7 +197,7 @@ TBOOL ASandGruntMissile::UpdateReloadState(TFLOAT a_fDeltaTime)
 void ASandGruntMissile::ThrowProjectile()
 {
     TMatrix44 oMatrix;
-    Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+    GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     TVector4 vTarget = ((AEnemyBehaviour *)GetBehaviour())->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
     TVector4 vDirection = vTarget - vPosition;

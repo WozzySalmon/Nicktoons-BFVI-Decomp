@@ -5,13 +5,13 @@
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 class AProp : public TObject {
 public:
     static TClass ms_oClass;
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0CAA80");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0CAA80");
 
     TUINT8 m_aUnk04[0x13c];
 };
@@ -27,7 +27,7 @@ class APropStamper2 : public AProp {
 public:
     APropStamper2() __asm__("fn_7F131B6C");
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
 
     TINT m_iUnk140;
     TINT m_iUnk144;
@@ -55,13 +55,13 @@ public:
     TINT m_iSoundIDOut;
 };
 
-TBOOL fn_7F0C8E44(TUnk7F069E78 *a_pProperties, TFLOAT *a_pOut, const TCHAR *a_szName)
-    __asm__("Unk7F0C8E44__12TUnk7F069E78PfPCc");
-TBOOL fn_7F0C8D90(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName)
-    __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
-TBOOL fn_7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName)
-    __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
-TBOOL fn_7F0C91C0(TUnk7F069E78 *a_pProperties, void **a_ppOut, const TCHAR *a_szName)
+TBOOL fn_7F0C8E44(AEntityParams *a_pProperties, TFLOAT *a_pOut, const TCHAR *a_szName)
+    __asm__("Unk7F0C8E44__13AEntityParamsPfPCc");
+TBOOL fn_7F0C8D90(AEntityParams *a_pProperties, TINT *a_pOut, const TCHAR *a_szName)
+    __asm__("Unk7F0C8D90__13AEntityParamsPiPCc");
+TBOOL fn_7F0C8EF8(AEntityParams *a_pProperties, TINT *a_pOut, const TCHAR *a_szName)
+    __asm__("Unk7F0C8EF8__13AEntityParamsPiPCc");
+TBOOL fn_7F0C91C0(AEntityParams *a_pProperties, void **a_ppOut, const TCHAR *a_szName)
     __asm__("fn_7F0C91C0");
 TINT fn_7F0158A8(void *a_pName) __asm__("fn_7F0158A8");
 
@@ -74,9 +74,9 @@ TClass APropStamper2::ms_oClass("APropStamper2", &AProp::ms_oClass, APropStamper
                        APropStamper2::InitialiseClass, APropStamper2::DeinitialiseClass, 0x10000,
                        sizeof(APropStamper2), 16);
 
-void APropStamper2::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropStamper2::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     fn_7F0C8E44(a_pProperties, &m_fInitDelay, "InitDelay");
     fn_7F0C8E44(a_pProperties, &m_fGapDelay, "GapDelay");
     fn_7F0C8D90(a_pProperties, &m_iDamage, "Damage");

@@ -17,9 +17,9 @@ public:
     APropTrigger() __asm__("fn_7F128B40");
     virtual ~APropTrigger();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDelta);
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F128C84");
-    virtual void Unk7F0C27F4() __asm__("fn_7F128DB4");
+    virtual void Tick(TFLOAT a_fDelta);
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F128C84");
+    virtual void PostCreate() __asm__("fn_7F128DB4");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1290CC");
     virtual TINT Unk7F0CBD18() __asm__("fn_7F129420");
     virtual TBOOL CanObjectTrigger(TObject *a_pObject) __asm__("fn_7F129278");

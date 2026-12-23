@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
 
 class ABob {
@@ -34,9 +34,9 @@ class APropWater : public AInvisibleEntity {
 public:
     APropWater();
     virtual ~APropWater();
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProps);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
     virtual TFLOAT Unk7F0C29A0();
@@ -68,7 +68,7 @@ APropWater::~APropWater()
     lbl_801355A0 = TNULL;
 }
 
-void APropWater::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
+void APropWater::ProcessParams(AEntityParams *a_pProps)
 {
     TFLOAT fElevation;
     a_pProps->Unk7F0C90AC(&fElevation, "Elevation");
@@ -76,15 +76,15 @@ void APropWater::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
     m_pFlags->m_uFlags |= 0x200000;
 }
 
-void APropWater::Unk7F0C27F4()
+void APropWater::PostCreate()
 {
     if (lbl_801355A0 == TNULL)
         lbl_801355A0 = lbl_8013552C->Unk7F0C521C("ATurretBob");
 }
 
-void APropWater::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropWater::Tick(TFLOAT a_fDeltaTime)
 {
-    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    AInvisibleEntity::Tick(a_fDeltaTime);
 }
 
 void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

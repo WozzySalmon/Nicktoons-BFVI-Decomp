@@ -85,11 +85,11 @@ public:
     APropPlatform();
     virtual ~APropPlatform();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
 
     void UpdateSpeedScale(TINT a_iPoint1, TINT a_iPoint2);
     void Damage(ABaseEntity *a_pEntity);

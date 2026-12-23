@@ -6,7 +6,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CB7D4.h"
 
 extern T2GlobalAllocator lbl_80136388;
@@ -17,8 +17,8 @@ class ACounter : public ABaseEntity, public TUnk7F0CB7D4 {
 public:
     ACounter();
     virtual ~ACounter();
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
     TINT m_iUnkA0;                  // 0xA0
@@ -44,15 +44,15 @@ ACounter::ACounter()
 
 ACounter::~ACounter() {}
 
-void ACounter::Unk7F0C27F4()
+void ACounter::PostCreate()
 {
-    TUnk7F0CB7D4::Unk7F0C27F4();
+    TUnk7F0CB7D4::PostCreate();
 }
 
-void ACounter::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void ACounter::ProcessParams(AEntityParams *a_pProperties)
 {
-    ABaseEntity::Unk7F0C23A4(a_pProperties);
-    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    ABaseEntity::ProcessParams(a_pProperties);
+    TUnk7F0CB7D4::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8D90(&m_iCount, "Count");
 }
 

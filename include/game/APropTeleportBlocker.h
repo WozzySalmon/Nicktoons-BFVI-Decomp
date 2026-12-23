@@ -13,7 +13,7 @@ public:
 
     APropTeleportBlocker() __asm__("fn_7F131938");
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
 
     TINT m_iPreventTeleportIn;  // 0xA0
     TINT m_iPreventTeleportOut; // 0xA4

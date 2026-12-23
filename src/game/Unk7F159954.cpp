@@ -12,7 +12,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ASavageCabbage.h"
 #include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMath.h"
 #include "toshi/TModelManager.h"

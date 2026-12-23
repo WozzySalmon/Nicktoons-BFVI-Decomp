@@ -2,11 +2,11 @@
 #define GAME_TUNK7F11B5E0_H
 
 #include "toshi/TVector4.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 
 // The explosion an entity owns (0x50 bytes): who set it off, and how it hurts
 // what is near (code in game/Unk7F11B5E0.cpp).
-class TUnk7F11B5E0 : public TUnk7F0C4B38 {
+class TUnk7F11B5E0 : public AEntityComponent {
 public:
     // m_iState
     enum {
@@ -18,9 +18,9 @@ public:
 
     TUnk7F11B5E0(void *a_pOwner, TFLOAT a_fRadius, TINT a_iDamage, TINT a_iRecoil) __asm__("fn_7F11B5E0");
     virtual ~TUnk7F11B5E0();
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime) __asm__("fn_7F11B9C4");
-    virtual void Unk7F0C4B90() __asm__("fn_7F11B7A8");
-    virtual void Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F11B7C4");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F11B9C4");
+    virtual void ResetComponent() __asm__("fn_7F11B7A8");
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F11B7C4");
 
     TBOOL IsExploding() const { return m_iState == State_Exploding; }
     TBOOL IsBusy() const { return m_iState == State_Triggered || m_iState == State_Exploding; }

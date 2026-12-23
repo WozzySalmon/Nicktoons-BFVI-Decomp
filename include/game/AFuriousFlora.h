@@ -24,11 +24,11 @@ public:
     AFuriousFlora();
     virtual ~AFuriousFlora();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F0(TINT a_iLOD);
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void Create();
+    virtual void OnDataLoad();
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

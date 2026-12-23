@@ -4,7 +4,7 @@
 #include "game/ABaseEntity.h"
 #include "game/AEntityComponents.h"
 #include "game/GameWorld.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk80135530.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -54,24 +54,24 @@ ABaseEntity::~ABaseEntity()
 void ABaseEntity::SetState(TINT a_iState)
 {
     if (a_iState != m_iUnk0C) {
-        Unk7F0C29BC(m_iUnk0C);
+        OnLeaveState(m_iUnk0C);
         m_iUnk0C = a_iState;
         m_fUnk6C = 0.0f;
-        Unk7F0C29C0((TINT16)a_iState);
+        OnEnterState((TINT16)a_iState);
     }
 }
 
-void ABaseEntity::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ABaseEntity::Tick(TFLOAT a_fDeltaTime)
 {
     m_fUnk6C += a_fDeltaTime;
 }
 
-void ABaseEntity::Unk7F0C211C()
+void ABaseEntity::Create()
 {
     m_pFlags->m_uFlags |= 0x1;
 }
 
-void ABaseEntity::Unk7F0C2130()
+void ABaseEntity::Destroy()
 {
 }
 
@@ -90,15 +90,15 @@ void ABaseEntity::Unk7F0C2134(TBOOL a_bUnk)
 
 TBOOL ABaseEntity::Unk7F0C21CC()
 {
-    return m_fUnk6C >= Unk7F0C2930()->Unk7F162694(m_iUnk0C);
+    return m_fUnk6C >= GetStateComponent()->GetStateLength(m_iUnk0C);
 }
 
 TBOOL ABaseEntity::Unk7F0C2228()
 {
-    return m_fUnk6C >= Unk7F0C2920()->Unk7F162534(m_iUnk0C);
+    return m_fUnk6C >= GetPoseController()->GetPoseLength(m_iUnk0C);
 }
 
-void ABaseEntity::Unk7F0C2284(TVector4 a_oHalfSize)
+void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
 {
     m_oVec50 = a_oHalfSize;
     m_fUnk68 = a_oHalfSize.Magnitude();
@@ -121,7 +121,7 @@ void ABaseEntity::Unk7F0C2360()
     }
 }
 
-void ABaseEntity::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void ABaseEntity::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szName;
     if (a_pProperties->Unk7F0C910C(&szName, "IDName")) {

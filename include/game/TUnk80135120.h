@@ -4,6 +4,7 @@
 #include "game/TUnkSingletonBase.h"
 #include "toshi/TStack.h"
 
+class AAnimationPoseList;
 class TModelSub44;
 class TUnk7F024C54;
 
@@ -14,7 +15,7 @@ public:
     TUnk80135120() __asm__("fn_7F024C54");
     virtual ~TUnk80135120();
 
-    void *Unk7F024D3C(const TCHAR *a_szType, TModelSub44 *a_pUnk) __asm__("fn_7F024D3C");
+    AAnimationPoseList *Unk7F024D3C(const TCHAR *a_szType, TModelSub44 *a_pUnk) __asm__("fn_7F024D3C");
 
     static TUnk80135120 *ms_pSingleton __asm__("lbl_80135120");
 

@@ -20,8 +20,8 @@ public:
 
     APropDoor();
     virtual ~APropDoor();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     void Unk7F1203C4();

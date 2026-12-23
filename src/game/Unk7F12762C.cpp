@@ -4,7 +4,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AProp.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 class APropSwitch;
 
@@ -16,7 +16,7 @@ public:
     APropSwitch();
     virtual ~APropSwitch();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
 
@@ -25,7 +25,7 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-void Unk7F0C8EF8(TUnk7F069E78 *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
+void Unk7F0C8EF8(AEntityParams *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__13AEntityParamsPiPCc");
 
 TClass *APropSwitch::GetClass() const { return &ms_oClass; }
 TObject *APropSwitch::CreateTObject() { return (TObject *)new APropSwitch(); }
@@ -44,9 +44,9 @@ APropSwitch::APropSwitch()
 
 APropSwitch::~APropSwitch() {}
 
-void APropSwitch::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     Unk7F0C8EF8(a_pProperties, &m_iUnk144, "TriggerOnce");
 }
 

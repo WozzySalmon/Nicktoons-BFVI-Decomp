@@ -8,11 +8,11 @@
 #include "game/AShakerComponent.h"
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F013714.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F13B6EC.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
@@ -41,9 +41,9 @@ APropGenerator::APropGenerator()
 
 APropGenerator::~APropGenerator() { delete m_pShaker; }
 
-void APropGenerator::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropGenerator::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     m_iSpawnAnim = Unk7F0CB0E4("anim_spawn");
     m_iIdleAnim = Unk7F0CB0E4("anim_idle");
     m_iFireAnim = Unk7F0CB0E4("anim_fire");
@@ -73,16 +73,16 @@ void APropGenerator::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F0C910C(&m_szLevelEndDependency, "LevelEndDependency");
 }
 
-void APropGenerator::Unk7F0C27F4()
+void APropGenerator::PostCreate()
 {
-    AProp::Unk7F0C27F4();
+    AProp::PostCreate();
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_GenOoze, 5);
     TUnk7F086C1C *pGame = lbl_801352C8;
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->Unk7F089064(m_szLevelEndDependency, 4) == TTRUE || !pGame->Unk7F089064(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.
-        Unk7F0C2974()->m_iUnk8C = 0;
-        Unk7F0C2808(TFALSE);
+        GetCollisionObject()->m_iUnk8C = 0;
+        SetVisible(TFALSE);
         Unk7F0C2134(0);
         m_pFlags->m_uFlags |= 0x4000;
     }
@@ -93,7 +93,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
     if (a_rcPacket.m_iUnk0 == 5) {
         if (GetState() == STATE_Idle || GetState() == STATE_Firing) {
             if (!m_bInvulnerable) {
-                m_iHitPoints -= ((TUnk7F1636E4 *)a_rcPacket.m_pUnk4)->m_iDamage;
+                m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pUnk4)->m_iDamage;
                 if (m_oImpactFX.IsFinished()) {
                     m_oImpactFX.TriggerEffect(m_oMatrix);
                     fn_7F0159FC(m_iImpactSound, GetPosition(), -1, -1.0f);
@@ -103,7 +103,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
             }
             if (m_eState != STATE_Dying) {
                 if (m_iHitAnim == -1)
-                    m_pShaker->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+                    m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
                 else
                     Unk7F0CB134(m_iHitAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                 SetState(STATE_Hit);
@@ -113,7 +113,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         m_pFlags->m_uFlags &= ~0x4000;
         m_iHitPoints = m_iMaxHitPoints;
         SetState(STATE_Idle);
-        Unk7F0C2808(TTRUE);
+        SetVisible(TTRUE);
         Unk7F0C2134(1);
     }
 }
@@ -145,13 +145,13 @@ void APropGenerator::Fire(const TVector4 &a_rcTarget)
     }
 }
 
-void APropGenerator::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropGenerator::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     switch (m_eState) {
     case STATE_Dying:
         if (Unk7F0CB23C(m_iDestroyAnim)) {
-            Unk7F0C2808(TFALSE);
+            SetVisible(TFALSE);
             Unk7F0C2134(0);
             m_pShaker->Stop();
             if (m_oExplosionFX.IsFinished()) {
@@ -172,7 +172,7 @@ void APropGenerator::Unk7F0C210C(TFLOAT a_fDeltaTime)
     case STATE_Dead:
         m_fRespawnTimer -= a_fDeltaTime;
         if (m_fRespawnTimer < 0.0f) {
-            Unk7F0C2808(TTRUE);
+            SetVisible(TTRUE);
             Unk7F0C2134(1);
             m_iHitPoints = m_iMaxHitPoints;
             SetState(STATE_Spawning);
@@ -188,7 +188,7 @@ void APropGenerator::Unk7F0C210C(TFLOAT a_fDeltaTime)
         break;
     case STATE_Hit:
         if (m_iHitAnim == -1) {
-            m_pShaker->Unk7F0C4B8C(a_fDeltaTime);
+            m_pShaker->Tick(a_fDeltaTime);
             if (m_pShaker->HasFinished()) {
                 SetState(STATE_Idle);
                 m_pShaker->Stop();

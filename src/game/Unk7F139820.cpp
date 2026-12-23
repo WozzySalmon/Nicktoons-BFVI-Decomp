@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/APlayerEntity.h"
 #include "game/APropTrigger.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk8013558C.h"
 
@@ -15,7 +15,7 @@ public:
     APropPlayerTeleport();
     virtual ~APropPlayerTeleport();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual TBOOL CanObjectTrigger(TObject *a_pObject);
     virtual void Trigger();
 
@@ -41,9 +41,9 @@ APropPlayerTeleport::APropPlayerTeleport() {}
 APropPlayerTeleport::~APropPlayerTeleport() {}
 
 // The first marked point of the path is one place, the point after it the other.
-void APropPlayerTeleport::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0C23A4(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
 
     TUnk80135554Path &rPath = lbl_80135554->m_pUnk08->m_pUnk04[a_pProperties->m_pPairs[0].m_iUnk0];
     TUnk80135554Point &rPoint = rPath.GetPoint(rPath.FindStart());
@@ -60,14 +60,14 @@ void APropPlayerTeleport::Trigger()
     if (pSlot1) {
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {
-            pPlayer->Unk7F0C2838(m_avDestinations[0]);
+            pPlayer->SetPosition(m_avDestinations[0]);
             fn_7F0C08B0(pPlayer->GetMotor());
         }
     }
     if (pSlot2) {
         APlayerEntity *pPlayer = pSlot2->m_pPlayer;
         if (pPlayer) {
-            pPlayer->Unk7F0C2838(m_avDestinations[1]);
+            pPlayer->SetPosition(m_avDestinations[1]);
             fn_7F0C08B0(pPlayer->GetMotor());
         }
     }

@@ -10,7 +10,7 @@ public:
     ASquidward();
     virtual ~ASquidward();
 
-    virtual void Unk7F0C211C();
+    virtual void Create();
     virtual const TCHAR *GetModelName();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
@@ -33,9 +33,9 @@ ASquidward::ASquidward() {}
 
 ASquidward::~ASquidward() {}
 
-void ASquidward::Unk7F0C211C()
+void ASquidward::Create()
 {
-    AVisibleEntity::Unk7F0C211C();
+    AVisibleEntity::Create();
     SetState(0);
 }
 

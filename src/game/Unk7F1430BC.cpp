@@ -5,7 +5,7 @@
 #include "game/ARandom.h"
 #include "game/AShakerComponent.h"
 #include "game/TUnk7F013714.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F13509CData.h"
 #include "toshi/TStringManager.h"
 
@@ -26,9 +26,9 @@ APropHunting::~APropHunting()
     delete m_pShaker;
 }
 
-void APropHunting::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropHunting::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bCodedAnimation, "CodedAnimation");
     m_bCodedAnimation = TTRUE;
     if (!m_bCodedAnimation) {
@@ -49,10 +49,10 @@ void APropHunting::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     SetState(STATE_Idle);
 }
 
-void APropHunting::Unk7F0C27F4()
+void APropHunting::PostCreate()
 {
-    AProp::Unk7F0C27F4();
-    ((TUnk7F13509CData *)Unk7F0C2974())->m_iUnk8C = ~0xB0;
+    AProp::PostCreate();
+    ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = ~0xB0;
 }
 
 void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -76,7 +76,7 @@ void APropHunting::Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket
     }
     if (GetState() == STATE_Idle) {
         if (m_bCodedAnimation)
-            m_pShaker->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+            m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
         else
             Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         if (m_oEffect.IsFinished() && m_oEffect.HasEffect() == TTRUE) {
@@ -87,14 +87,14 @@ void APropHunting::Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket
     }
 }
 
-void APropHunting::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropHunting::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     switch (m_iUnk0C) {
     case STATE_Rustle:
     case STATE_Hit:
         if (m_bCodedAnimation) {
-            m_pShaker->Unk7F0C4B8C(a_fDeltaTime);
+            m_pShaker->Tick(a_fDeltaTime);
             if (m_pShaker->HasFinished()) {
                 SetState(STATE_Idle);
                 m_pShaker->Stop();
@@ -116,7 +116,7 @@ void APropHunting::Unk7F0C210C(TFLOAT a_fDeltaTime)
     m_oEffect.Update(a_fDeltaTime);
 }
 
-void APropHunting::Unk7F0C29C0(TINT a_iState)
+void APropHunting::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Idle:
@@ -124,7 +124,7 @@ void APropHunting::Unk7F0C29C0(TINT a_iState)
         break;
     case STATE_Rustle:
         if (m_bCodedAnimation)
-            m_pShaker->Unk7F0C4B9C(TNULL, AEntityIOPacket::ms_oPacket1);
+            m_pShaker->HandleEntityIO(TNULL, AEntityIOPacket::ms_oPacket1);
         else
             Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         break;

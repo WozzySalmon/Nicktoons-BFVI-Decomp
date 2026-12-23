@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk801355B4.h"
 
 // The type's data (APickup::GetTypeData).
@@ -21,8 +21,8 @@ public:
     APickupGeneric();
 
     virtual TINT Unk7F13CAF8();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
     virtual TINT Unk7F13B5C4();
     virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk08; }
     virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk0C; }
@@ -51,17 +51,17 @@ APickupGeneric::APickupGeneric()
     m_iUnkCC = 0;
 }
 
-void APickupGeneric::Unk7F0C27F4()
+void APickupGeneric::PostCreate()
 {
-    APickup::Unk7F0C27F4();
+    APickup::PostCreate();
 }
 
-void APickupGeneric::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APickupGeneric::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szType;
     a_pProperties->Unk7F0C910C(&szType, "PickupType");
     m_uiType = Unk7F13CB74(szType);
-    APickup::Unk7F0C23A4(a_pProperties);
+    APickup::ProcessParams(a_pProperties);
 }
 
 TINT APickupGeneric::Unk7F13CAF8()

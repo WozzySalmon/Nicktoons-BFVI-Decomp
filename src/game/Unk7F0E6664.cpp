@@ -32,9 +32,9 @@ void ADamnBird::CreateBehaviour() { m_pBehaviour = new ADamnBirdBehaviour(this);
 
 void ADamnBird::CreateSchedule() { m_pSchedule = new ADamnBirdSchedule(this); }
 
-void ADamnBird::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ADamnBird::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     m_pEgg->Update(a_fDeltaTime);
 }
 
@@ -46,20 +46,20 @@ TBOOL ADamnBird::CanPlayFallSchedule()
     return bResult;
 }
 
-void ADamnBird::Unk7F0C29C0(TINT a_iState)
+void ADamnBird::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_InEgg:
-        GetMotor()->m_uiUnk04 = TFALSE;
-        Unk7F0C2808(TFALSE);
+        GetMotor()->m_bEnabled = TFALSE;
+        SetVisible(TFALSE);
         m_pEgg->SetState(ADamnBirdEgg::STATE_Shake);
         break;
     case STATE_Hatch: {
-        GetMotor()->m_uiUnk04 = TTRUE;
+        GetMotor()->m_bEnabled = TTRUE;
         TVector4 vPosition;
         m_pEgg->GetBirdPosition(vPosition);
-        Unk7F0C2838(vPosition);
-        Unk7F0C2808(TTRUE);
+        SetPosition(vPosition);
+        SetVisible(TTRUE);
         m_pEgg->SetState(ADamnBirdEgg::STATE_Hatch);
         break;
     }
@@ -71,7 +71,7 @@ void ADamnBird::Unk7F0C29C0(TINT a_iState)
                             0.0f, GetData()->m_iAttackRecoil, GetData()->m_iPeckRecoil);
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
@@ -125,10 +125,10 @@ const TCHAR *ADamnBird::GetModelName() { return GetData()->m_szModelName; }
 
 TINT ADamnBird::GetMaxLife() { return GetData()->m_iMaxLife; }
 
-void ADamnBird::Unk7F0C27F8()
+void ADamnBird::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 TFLOAT ADamnBird::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }

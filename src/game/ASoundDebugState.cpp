@@ -81,7 +81,7 @@ void fn_7F013B88()
     T2DList<ABaseEntity> *pEntities = &lbl_8013552C->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = pEntities->Begin(); it != pEntities->End(); ++it) {
         if (it->IsA(&AVisibleEntity::ms_oClass))
-            fn_7F027BC0(((TUnkModelComponent *)it->Unk7F0C2918())->m_pModel->m_pUnk54);
+            fn_7F027BC0(((TUnkModelComponent *)it->GetModelComponent())->m_pModel->m_pUnk54);
     }
 
     TUnk80135560 *pManager = lbl_80135560;
@@ -90,7 +90,7 @@ void fn_7F013B88()
         pSquad = pManager->Unk7F0D6DAC(i);
         if (pManager->Unk7F0D6E54(i) > 0) {
             ABaseEntity *pEnemy = pManager->Unk7F0D4CE0(i, TVector4::VEC_ZERO, TVector4::VEC_POSX, 0, 1, 0, -1, 0, -1);
-            fn_7F027BC0(((TUnkModelComponent *)pEnemy->Unk7F0C2918())->m_pModel->m_pUnk54);
+            fn_7F027BC0(((TUnkModelComponent *)pEnemy->GetModelComponent())->m_pModel->m_pUnk54);
             pManager->Unk7F0D508C(pEnemy);
         }
     }

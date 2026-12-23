@@ -58,7 +58,7 @@ void TUnk80135530::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
 {
     Unk7F0C6964(a_pEntity);
     TVector4 vPosition;
-    vPosition = a_pEntity->Unk7F0C29C4();
+    vPosition = a_pEntity->GetBasePosition();
     TFLOAT fRadius = a_pEntity->m_fUnk68;
     TFLOAT fMinX = vPosition.x - fRadius;
     TFLOAT fMaxX = vPosition.x + fRadius;
@@ -148,7 +148,7 @@ TBOOL TUnk80135530::Unk7F0C7064(TUnk7F0C6A88Item *a_pList, const TVector4 &a_rcP
         if (a_pFilter && !a_pFilter->Accept(pEntity))
             continue;
         TVector4 vOffset;
-        vOffset = pEntity->Unk7F0C29C4();
+        vOffset = pEntity->GetBasePosition();
         TFLOAT fRadius = pEntity->m_fUnk68;
         vOffset -= a_rcPosition;
         TFLOAT fDistanceSq;

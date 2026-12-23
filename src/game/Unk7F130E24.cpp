@@ -8,7 +8,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerEntity.h"
 #include "game/APropWalkTo.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135554.h"
@@ -40,9 +40,9 @@ APropWalkTo::APropWalkTo()
 
 APropWalkTo::~APropWalkTo() {}
 
-void APropWalkTo::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropWalkTo::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0C23A4(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     m_iNumCharacters = a_pProperties->m_iPairCount;
     a_pProperties->Unk7F0C8D90(&m_aiCharacters[0], "Character1");
     a_pProperties->Unk7F0C8D90(&m_aiCharacters[1], "Character2");
@@ -55,14 +55,14 @@ void APropWalkTo::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     }
 }
 
-void APropWalkTo::Unk7F0C27F4()
+void APropWalkTo::PostCreate()
 {
-    APropTrigger::Unk7F0C27F4();
+    APropTrigger::PostCreate();
 }
 
-void APropWalkTo::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropWalkTo::Tick(TFLOAT a_fDeltaTime)
 {
-    APropTrigger::Unk7F0C210C(a_fDeltaTime);
+    APropTrigger::Tick(a_fDeltaTime);
     if (m_bActive) {
         TINT iNumDone = 0;
         for (TINT i = 0; i < m_iNumCharacters; i++) {
@@ -79,7 +79,7 @@ void APropWalkTo::Unk7F0C210C(TFLOAT a_fDeltaTime)
                         m_apPlayers[i]->Unk7F0FF9CC(4);
                         ((APlayerBehaviour *)m_apPlayers[i]->GetBehaviour())->Unk7F166AFC(4);
                         if (!m_apPlayers[i]->m_pEntry)
-                            m_apPlayers[i]->Unk7F0C2928()->m_pNavigator->ClearGoal(TTRUE);
+                            m_apPlayers[i]->GetPathfinding()->m_pNavigator->ClearGoal(TTRUE);
                         iNumDone++;
                         m_apPlayers[i]->StopMoved();
                         m_apPlayers[i]->Unk7F10B9E8();
@@ -121,7 +121,7 @@ void APropWalkTo::Trigger()
             m_apPlayers[i]->StartMoved(m_bWalk);
             TUnk80135554Path *pPath = m_apPaths[i];
             TVector4 vPosition = pPath->GetPoint(m_aiPoints[i]).m_pUnk08->m_vUnk30;
-            m_apPlayers[i]->Unk7F0C2838(vPosition);
+            m_apPlayers[i]->SetPosition(vPosition);
             StartPoint(i);
         }
     }
@@ -194,13 +194,13 @@ void APropWalkTo::MovePlayer(TINT a_iCharacter)
     TVector4 vFrom = rFrom.m_pUnk08->m_vUnk30;
     TVector4 vTo = rTo.m_pUnk08->m_vUnk30;
     TVector4::Lerp3(vTo, vTo, vFrom, m_afTimesLeft[a_iCharacter] / m_afTimes[a_iCharacter]);
-    m_apPlayers[a_iCharacter]->Unk7F0C2838(vTo);
+    m_apPlayers[a_iCharacter]->SetPosition(vTo);
     m_apPlayers[a_iCharacter]->Unk7F1019BC();
     vTo -= vFrom;
     if (vTo.MagnitudeSq() > g_fEpsilon) {
         vTo.y = 0.0f;
         vTo.NormaliseXZ();
-        m_apPlayers[a_iCharacter]->Unk7F0C2870(vTo);
+        m_apPlayers[a_iCharacter]->SetFacing(vTo);
     }
 }
 

@@ -1,48 +1,148 @@
 #ifndef GAME_AENTITYCOMPONENTS_H
 #define GAME_AENTITYCOMPONENTS_H
 
+#include "game/AEntityComponent.h"
 #include "game/AEntityModelComponent.h"
-#include "game/TUnk7F0C4B38.h"
 
-class TModelAnimInterface;
+class AAnimationPose;
+class AAnimationPoseList;
+class AFXCompositionInstance;
+class TMatrix44;
+class TTRB;
 
-// The other components of a visible entity. Code in game/Unk7F162148.cpp.
+// The other components of a visible entity, OpenToshi's.
 
-// Its animations (0x24 bytes): made from what lbl_80135120 finds for the
-// entity's type.
-class TUnk7F162148 : public TUnk7F0C4B38 {
+// Plays the pose or animation of the entity's state (0x24 bytes): follows its
+// state and starts what the pose map ("Main") has for it. Code in
+// game/Unk7F162148.cpp.
+class AEntityPoseController : public AEntityComponent {
 public:
-    TUnk7F162148(ABaseEntity *a_pEntity, void *a_pUnk) __asm__("fn_7F162148");
-    virtual ~TUnk7F162148();
+    enum POSETYPE {
+        POSETYPE_Anim,
+        POSETYPE_Pose,
+        POSETYPE_None
+    };
 
+    // What a state plays (0x10 bytes).
+    struct StatePose {
+        TINT m_iPose;             // 0x0: a pose, < 0 for an animation
+        TFLOAT m_fMult;           // 0x4: the speed
+        TINT m_iAnim;             // 0x8: found when it is first used
+        const TCHAR *m_szAnimName; // 0xC
+    };
+
+    struct PoseMap {
+        TINT m_iNumStates;     // 0x0
+        StatePose *m_pStates;  // 0x4
+    };
+
+    AEntityPoseController(ABaseEntity *a_pEntity, AAnimationPoseList *a_pPoseInformation);
+    virtual ~AEntityPoseController();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+
+    void SetPoseForState(TINT a_iCurState, TINT a_iNewState);
+    TINT GetPoseForState(TINT a_iState, TINT &a_rOutID, TFLOAT &a_rOutMult);
     // How long the animation of a state is.
-    TFLOAT Unk7F162534(TINT a_iState) __asm__("fn_7F162534");
+    TFLOAT GetPoseLength(TINT a_iState);
+    void SetStateDirty();
 
-    TUINT8 m_aUnk0C[0x18];
+    TINT m_iCurrentState;                   // 0xC: the state the pose was set for
+    TINT m_iCurrentPose;                    // 0x10
+    TINT m_iCurrentAnim;                    // 0x14
+    AAnimationPoseList *m_pPoseInformation; // 0x18
+    TTRB *m_pPoseMap;                       // 0x1C
+    TBOOL m_bNoBlend;                       // 0x20
 };
 
-// 0x10 bytes.
-class TUnk7F162610 : public TUnk7F0C4B38 {
+// The lengths of an entity's states and how long their animations blend (0x10
+// bytes). Code in game/Unk7F162610.cpp.
+class AEntityStateComponent : public AEntityComponent {
 public:
-    TUnk7F162610(ABaseEntity *a_pEntity) __asm__("fn_7F162610");
-    virtual ~TUnk7F162610();
+    struct BlendTime {
+        TINT m_iNewState; // 0x0
+        TFLOAT m_fTime;   // 0x4
+    };
 
-    TFLOAT Unk7F162694(TINT a_iState) __asm__("fn_7F162694");
+    struct StateData {
+        TFLOAT m_fLength;           // 0x0
+        BlendTime *m_pBlendTimes;   // 0x4: from this state to others
+        TINT m_iNumBlendTimes;      // 0x8
+        TFLOAT m_fDefaultBlendTime; // 0xC
+    };
 
-    TUINT8 m_aUnk0C[0x4];
+    struct Header {
+        StateData *m_pData; // 0x0
+    };
+
+    AEntityStateComponent(ABaseEntity *a_pEntity);
+    virtual ~AEntityStateComponent();
+
+    TFLOAT GetStateLength(TINT a_iState);
+    TFLOAT GetStateAnimBlendTime(TINT a_iCurState, TINT a_iNewState);
+
+    TTRB *m_pStateData; // 0xC
 };
 
-// 0x7C bytes: part of every visible entity.
-class TUnk7F162774 : public TUnk7F0C4B38 {
+// Plays the effects of the breakpoints in a model's animations (0x7C bytes).
+// Code in game/Unk7F162774.cpp.
+class AFXBreakpointComponent : public AEntityComponent {
 public:
-    TUnk7F162774(ABaseEntity *a_pEntity) __asm__("fn_7F162774");
-    virtual ~TUnk7F162774();
+    enum {
+        MAX_ACTIVE_FX = 5,
+        MAX_ATTACHED_FX = 10
+    };
 
-    void Unk7F162890(const TCHAR *a_szModelName) __asm__("fn_7F162890");
-    void Unk7F162A64(TFLOAT a_fDeltaTime) __asm__("fn_7F162A64");
-    void Unk7F1632BC(TBOOL a_bVisible) __asm__("fn_7F1632BC");
+    // m_uiFlags
+    enum {
+        FXFLAG_Attached = 0x1, // follows the bone
+        FXFLAG_Climbing = 0x2, // only for a kind of thing to climb
+        FXFLAG_NoRotation = 0x4,
+        FXFLAG_Surface = 0x8,  // only for a kind of ground
+        FXFLAG_Decal = 0x10    // on the ground
+    };
 
-    TUINT8 m_aUnk0C[0x70];
+    // A breakpoint (0x18 bytes).
+    struct FX {
+        TINT16 m_iAnimationID;      // 0x0
+        TINT16 m_iIndex;            // 0x2: in m_pCompositions
+        const TCHAR *m_szAnimation; // 0x4
+        TFLOAT m_fTime;             // 0x8
+        const TCHAR *m_szComposition; // 0xC
+        TINT m_iBone;               // 0x10: -1: where the owner is
+        TUINT16 m_uiFlags;          // 0x14
+        TINT16 m_iVariant;          // 0x16
+    };
+
+    // The "Main" symbol, or one with the model's name.
+    struct Data {
+        TINT m_iNumFX; // 0x0
+        FX *m_pFX;     // 0x4
+    };
+
+    struct AttachedFX {
+        AttachedFX() : m_pFX(TNULL), m_pComposition(TNULL) {}
+
+        FX *m_pFX;                              // 0x0
+        AFXCompositionInstance *m_pComposition; // 0x4
+    };
+
+    AFXBreakpointComponent(ABaseEntity *a_pEntity);
+    virtual ~AFXBreakpointComponent();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ResetComponent();
+    virtual void SetVisible(TBOOL a_bVisible);
+
+    void Initialize(const TCHAR *a_szModelName);
+    void TriggerBreakpoint(FX *a_pFX);
+    void UpdateBoneAttachedFX();
+    // Turns a_rMatrix to the ground under it.
+    void ComputeDecalMatrix(TMatrix44 &a_rMatrix);
+
+    TTRB *m_pTRB;                            // 0xC
+    AFXCompositionInstance *m_pCompositions; // 0x10: one for each FX
+    Data *m_pData;                           // 0x14
+    FX *m_apActiveFX[MAX_ACTIVE_FX];         // 0x18
+    AttachedFX m_aAttached[MAX_ATTACHED_FX]; // 0x2C
 };
 
 #endif

@@ -71,9 +71,9 @@ public:
     APropTriggerEnemyGroup() __asm__("fn_7F1294F0");
     virtual ~APropTriggerEnemyGroup();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F12996C");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F129680");
-    virtual void Unk7F0C27F4() __asm__("fn_7F1297A8");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F12996C");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F129680");
+    virtual void PostCreate() __asm__("fn_7F1297A8");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F129F70");
     virtual TBOOL CanObjectTrigger(TObject *a_pObject) __asm__("fn_7F12A1C0");
     virtual void Trigger() __asm__("fn_7F12A174");

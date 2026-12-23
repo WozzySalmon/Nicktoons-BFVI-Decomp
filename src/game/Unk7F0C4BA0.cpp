@@ -1,26 +1,26 @@
 // Unit 0x7F0C4BA0-0x7F0C50AC: the level's table of entity types
-// (include/game/TUnk7F0C4BA0.h).
+// (include/game/AEntityData.h).
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0C4BA0.h"
+#include "game/AEntityData.h"
 #include "toshi/TStringManager.h"
 
 extern "C" TINT strcmp(const TCHAR *a_szA, const TCHAR *a_szB);
 extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
 
-TUnk7F0C4BA0::TUnk7F0C4BA0()
+AEntityData::AEntityData()
 {
     m_pTable = TNULL;
     m_pTRB = TNULL;
     ms_pSingleton = this;
 }
 
-TUnk7F0C4BA0::~TUnk7F0C4BA0()
+AEntityData::~AEntityData()
 {
     ms_pSingleton = TNULL;
 }
 
-TTRB *TUnk7F0C4BA0::LoadFile(const TCHAR *a_szName)
+TTRB *AEntityData::LoadFile(const TCHAR *a_szName)
 {
     TCHAR szPath[128];
     fn_80007FF0(szPath, "data/entities/%s", a_szName);
@@ -29,7 +29,7 @@ TTRB *TUnk7F0C4BA0::LoadFile(const TCHAR *a_szName)
     return pTRB;
 }
 
-void TUnk7F0C4BA0::Load(const TCHAR *a_szPath)
+void AEntityData::Load(const TCHAR *a_szPath)
 {
     if (m_pTRB)
         delete m_pTRB;
@@ -63,7 +63,7 @@ void TUnk7F0C4BA0::Load(const TCHAR *a_szPath)
     }
 }
 
-void TUnk7F0C4BA0::Unload()
+void AEntityData::Unload()
 {
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
@@ -84,7 +84,7 @@ void TUnk7F0C4BA0::Unload()
     m_pTRB = TNULL;
 }
 
-TUnk7F0C4BA0::Entry *TUnk7F0C4BA0::Find(const TCHAR *a_szName)
+AEntityData::Entry *AEntityData::Find(const TCHAR *a_szName)
 {
     TINT iStart;
     for (iStart = TStringManager::String8Length(a_szName) - 1; iStart >= 0; iStart--) {
@@ -102,27 +102,27 @@ TUnk7F0C4BA0::Entry *TUnk7F0C4BA0::Find(const TCHAR *a_szName)
     return TNULL;
 }
 
-TTRB *TUnk7F0C4BA0::Unk7F0C4FF8(const TCHAR *a_szName)
+TTRB *AEntityData::Unk7F0C4FF8(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk18;
 }
 
-TTRB *TUnk7F0C4BA0::Unk7F0C501C(const TCHAR *a_szName)
+TTRB *AEntityData::GetFXBreakpointData(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk28;
 }
 
-TTRB *TUnk7F0C4BA0::Unk7F0C5040(const TCHAR *a_szName)
+TTRB *AEntityData::GetPoseMapData(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk1C;
 }
 
-TTRB *TUnk7F0C4BA0::Unk7F0C5064(const TCHAR *a_szName)
+TTRB *AEntityData::Unk7F0C5064(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk20;
 }
 
-TTRB *TUnk7F0C4BA0::Unk7F0C5088(const TCHAR *a_szName)
+TTRB *AEntityData::GetStateData(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk24;
 }

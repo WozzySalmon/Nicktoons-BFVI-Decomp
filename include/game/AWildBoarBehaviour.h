@@ -35,7 +35,7 @@ class AWildBoarBehaviour : public AEnemyBehaviour {
 public:
     AWildBoarBehaviour(ABaseEntity *a_pEntity);
     virtual ~AWildBoarBehaviour();
-    virtual void Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual void SelectSchedule();
     virtual TBOOL IsEnemy(ABaseEntity *a_pEntity);
     virtual ABaseEntity *SelectEnemy();

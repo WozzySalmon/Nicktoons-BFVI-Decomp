@@ -13,8 +13,8 @@ public:
     AVolcanicGruntMelee();
     virtual ~AVolcanicGruntMelee();
 
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F8();
+    virtual void Create();
+    virtual void OnDataLoad();
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

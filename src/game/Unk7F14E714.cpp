@@ -534,7 +534,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEn
     AAILink *pLink = a_pFrom->GetLinkTo(a_pTo);
 
     if (a_pEntity && pLink->m_uiMoveType == AAILink::MOVETYPE_Jump) {
-        if (!a_pEntity->Unk7F0C2928()->IsFlagged(APathfindingComponent::FLAG_Jump))
+        if (!a_pEntity->GetPathfinding()->IsFlagged(APathfindingComponent::FLAG_Jump))
             fCost += 10000.0f;
         else
             fCost *= s_fJumpCostFactor;
@@ -750,7 +750,7 @@ public:
 
     AAINetworkProbeEntity()
     {
-        AInvisibleEntity::Unk7F0C2284(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
+        AInvisibleEntity::SetBBox(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
         m_pMoveProbe = new AAIMoveProbe(this);
         m_pMotor = new TUnk7F0BE9A4(this);
         m_pPathfinding = new APathfindingComponent(this, m_pMotor);
@@ -758,7 +758,7 @@ public:
     }
 
     virtual ~AAINetworkProbeEntity();
-    virtual APathfindingComponent *Unk7F0C2928();
+    virtual APathfindingComponent *GetPathfinding();
 
     AAIMoveProbe *m_pMoveProbe;            // 0xA0
     APathfindingComponent *m_pPathfinding; // 0xA4
@@ -812,7 +812,7 @@ void AAINetwork::Unk7F150914()
             // Only the nodes the probe entity can stand at.
             TVector4 vPosition = pNode->m_vPosition;
             vPosition.y -= pEntity->GetHalfSize().y;
-            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), pEntity->Unk7F0C2974(), &oFilter, 8, pEntity->m_iUnk60,
+            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), pEntity->GetCollisionObject(), &oFilter, 8, pEntity->m_iUnk60,
                                     0x27) != TNULL)
                 continue;
 
@@ -1120,7 +1120,7 @@ AAINetworkProbeEntity::~AAINetworkProbeEntity()
         delete m_pPathfinding;
 }
 
-APathfindingComponent *AAINetworkProbeEntity::Unk7F0C2928()
+APathfindingComponent *AAINetworkProbeEntity::GetPathfinding()
 {
     return m_pPathfinding;
 }

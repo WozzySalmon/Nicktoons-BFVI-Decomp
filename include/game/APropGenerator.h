@@ -26,9 +26,9 @@ public:
     APropGenerator() __asm__("fn_7F136800");
     virtual ~APropGenerator();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F1370B0");
-    virtual void Unk7F0C27F4() __asm__("fn_7F136B7C");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("Unk7F136998__14APropGeneratorPv");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1370B0");
+    virtual void PostCreate() __asm__("fn_7F136B7C");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("Unk7F136998__14APropGeneratorPv");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F136CCC");
     virtual TINT Unk7F0C29AC() __asm__("fn_7F1374F8");
     virtual TINT Unk7F0C29B4() __asm__("fn_7F1374F0");

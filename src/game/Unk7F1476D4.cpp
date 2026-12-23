@@ -13,11 +13,11 @@
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
 {
-    return a_pEntity->Unk7F0C2928();
+    return a_pEntity->GetPathfinding();
 }
 
-AAIPathFinder::AAIPathFinder(void *a_pEntity)
-    : TUnk7F0C4B38(a_pEntity), m_iStaleFlags(0xFF)
+AAIPathFinder::AAIPathFinder(ABaseEntity *a_pEntity)
+    : AEntityComponent(a_pEntity), m_iStaleFlags(0xFF)
 {
 }
 
@@ -406,6 +406,6 @@ TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
     }
 }
 
-void AAIPathFinder::Unk7F0C4B90()
+void AAIPathFinder::ResetComponent()
 {
 }

@@ -35,7 +35,7 @@ void TUnk7F0C7868::Init(T2DList<ABaseEntity> &a_rEntities)
     TINT iCount = a_rEntities.Size();
     if (iCount > 0) {
         ABaseEntity *pFirst = a_rEntities.Begin();
-        TVector4 vPosition = pFirst->Unk7F0C29C4();
+        TVector4 vPosition = pFirst->GetBasePosition();
         const TVector4 &rHalfSize = pFirst->GetHalfSize();
         fMinX = vPosition.x - rHalfSize.x;
         fMaxX = vPosition.x + rHalfSize.x;
@@ -48,7 +48,7 @@ void TUnk7F0C7868::Init(T2DList<ABaseEntity> &a_rEntities)
         for (; it != itEnd; ++it) {
             if (it->IsFlagged(0x2000))
                 continue;
-            vPosition = it->Unk7F0C29C4();
+            vPosition = it->GetBasePosition();
             if (vPosition.x - it->GetHalfSize().x < fMinX)
                 fMinX = vPosition.x - it->GetHalfSize().x;
             if (vPosition.x + it->GetHalfSize().x > fMaxX)
@@ -163,7 +163,7 @@ void TUnk7F0C7868::DebugDraw()
 TINT TUnk7F0C7868::GetChildIndex(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
     if (a_pCube->m_iSize != m_iMinSize) {
-        TVector4 vPosition = a_pEntity->Unk7F0C29C4();
+        TVector4 vPosition = a_pEntity->GetBasePosition();
         TVector4 vHalfSize = a_pEntity->GetHalfSize();
         TFLOAT fMinX = vPosition.x - vHalfSize.x;
         TFLOAT fMaxX = vPosition.x + vHalfSize.x;
@@ -234,7 +234,7 @@ void TUnk7F0C7868::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlane
         T2DList<Item>::Iterator itEnd = a_pCube->m_oItems.End();
         for (; it != itEnd; ++it) {
             ABaseEntity *pEntity = it->m_pEntity;
-            TSphere oSphere(pEntity->Unk7F0C29C4().AsVector3(), pEntity->m_fUnk68);
+            TSphere oSphere(pEntity->GetBasePosition().AsVector3(), pEntity->m_fUnk68);
             if (a_iClipFlags == 0 || TRenderContext::Unk7F17E3D8(oSphere, a_pPlanes, a_iClipFlags) == TTRUE) {
                 pEntity->SetLOD(0x800);
             }
@@ -298,7 +298,7 @@ void TUnk7F0C7868::DebugDraw(Cube *a_pCube, TINT a_iDepth)
 // the unit.
 inline TBOOL TUnk7F0C7868::Contains(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
-    TVector4 vPosition = a_pEntity->Unk7F0C29C4();
+    TVector4 vPosition = a_pEntity->GetBasePosition();
     TVector4 vHalfSize = a_pEntity->GetHalfSize();
     TFLOAT fHalf = a_pCube->m_iSize >> 1;
     TFLOAT fMinX = vPosition.x - vHalfSize.x;

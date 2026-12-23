@@ -13,8 +13,8 @@
 #include "game/AProjectileManager.h"
 #include "game/APropPlatform.h"
 #include "game/APropExplosionFilter.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AEntityParams.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk7F166FE4.h"
 #include "game/TUnk80135530.h"
 #include "game/TUnk80135554.h"
@@ -108,9 +108,9 @@ APropPlatform::~APropPlatform()
     delete m_pMat;
 }
 
-void APropPlatform::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     TBOOL bValue;
     m_pMat->Unk7F1670D8();
     a_pProperties->Unk7F0C8E44(&m_fSpeed, "Speed");
@@ -169,14 +169,14 @@ void APropPlatform::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     }
 }
 
-void APropPlatform::Unk7F0C27F4()
+void APropPlatform::PostCreate()
 {
-    AProp::Unk7F0C27F4();
+    AProp::PostCreate();
     m_vStart = GetPosition();
     if (m_pPath) {
         TVector4 vUp = TVector4::VEC_NEGY;
         FaceAlong(m_oCurve.m_vStart, m_oCurve.m_vStart + m_oCurve.m_vStartTangent, 0.0f, vUp);
-        Unk7F0C2838(m_oCurve.m_vStart);
+        SetPosition(m_oCurve.m_vStart);
     }
 }
 
@@ -191,12 +191,12 @@ void APropPlatform::UpdateSpeedScale(TINT a_iPoint1, TINT a_iPoint2)
 void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     if (a_rcPacket.m_iUnk0 == 5 && !HasPlatformFlag(PLATFORMFLAG_Unbreakable)) {
-        m_iHitPoints -= ((TUnk7F1636E4 *)a_rcPacket.m_pUnk4)->m_iDamage;
+        m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pUnk4)->m_iDamage;
         if (m_iHitPoints <= 0) {
             if (m_fDamageRadius > 0.0f)
                 DamageAround();
             Shatter();
-            Unk7F0C2808(TFALSE);
+            SetVisible(TFALSE);
             Unk7F0C2134(0);
         }
     } else if (a_rcPacket.m_iUnk0 == 3) {
@@ -229,7 +229,7 @@ void APropPlatform::Damage(ABaseEntity *a_pEntity)
 {
     TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();
-    TUnk7F1636E4 oHit(0, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+    AAttackMessage oHit(0, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
     AEntityIOPacket oPacket(7, &oHit);
     a_pEntity->HandleEntityIO(this, oPacket);
 }
@@ -252,7 +252,7 @@ void APropPlatform::Shatter()
         AProjectileDebris *pDebris = (AProjectileDebris *)AProjectileManager::GetSingleton()->CreateProjectile(7);
         if (pDebris) {
             pDebris->Activate(this);
-            pDebris->SetPosition(Unk7F0C29C4());
+            pDebris->SetPosition(GetBasePosition());
             pDebris->SetVelocity(vVelocity);
             pDebris->SetAcceleration(TVector4(0.0f, fGravity, 0.0f, 1.0f));
             pDebris->m_uiProjectileFlags |= 3;
@@ -273,11 +273,11 @@ void APropPlatform::WaitAtPoint(TINT a_iPoint)
     }
 }
 
-void APropPlatform::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropPlatform::Tick(TFLOAT a_fDeltaTime)
 {
     m_fAngularSpeed = 0.0f;
     m_vVelocity.Set(0.0f, 0.0f, 0.0f, 1.0f);
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     if (m_fTouchTimer > 0.0f)
         m_fTouchTimer -= a_fDeltaTime;
     TUINT uiLOD = GetFlags() & 0xE00;
@@ -319,7 +319,7 @@ void APropPlatform::Unk7F0C210C(TFLOAT a_fDeltaTime)
         }
         if (m_uiPlatformFlags & PLATFORMFLAG_Oscillate)
             vNew.y += m_oOscillator.Update(a_fDeltaTime);
-        Unk7F0C2838(vNew);
+        SetPosition(vNew);
         if (m_pPath) {
             if (!bReversing ? m_fProgress >= 1.0f : m_fProgress <= 0.0f) {
                 TINT iNext;
@@ -372,19 +372,19 @@ void APropPlatform::Unk7F0C210C(TFLOAT a_fDeltaTime)
         break;
     }
     }
-    m_pMat->Unk7F0C4B8C(a_fDeltaTime);
+    m_pMat->Tick(a_fDeltaTime);
     Unk7F12573C();
 }
 
 // How it moves something that stands on it; it also turns it.
-TVector4 APropPlatform::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropPlatform::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 {
     TVector4 vVelocity = m_vVelocity;
     if (TMath::Abs(m_fAngularSpeed) > g_fEpsilon) {
         TVector4 vOffset = a_pEntity->GetPosition() - GetPosition();
         TVector4 vRotated = vOffset;
         vRotated.RotateY(-m_fAngularSpeed * TKernelInterface::GetSingleton()->GetSystemTimer()->GetDelta());
-        a_pEntity->Unk7F0C2838(GetPosition() + vRotated);
+        a_pEntity->SetPosition(GetPosition() + vRotated);
     }
     return m_vVelocity;
 }
@@ -491,7 +491,7 @@ void APropPlatform::FaceAlong(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, 
             m_fAngularSpeed = fAngle / a_fDeltaTime;
         else
             m_fAngularSpeed = 0.0f;
-        Unk7F0C289C(oMatrix);
+        SetMatrix(oMatrix);
     }
 }
 

@@ -2,7 +2,7 @@
 #define GAME_AAIMOVEPROBE_H
 
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/TVector4.h"
 
 class ABaseEntity;
@@ -20,7 +20,7 @@ public:
 // walking (the box is swept along the ground step by step), jumping, flying
 // and climbing. What blocks the move goes to the path finding component's
 // obstruction. Code in game/Unk7F14D294.cpp.
-class AAIMoveProbe : public TUnk7F0C4B38, public TUnk800704C8 {
+class AAIMoveProbe : public AEntityComponent, public TUnk800704C8 {
 public:
     // 0-4 block the move.
     enum PROBERESULT {
@@ -39,9 +39,9 @@ public:
         FLAG_Unk20 = 0x20
     };
 
-    AAIMoveProbe(void *a_pEntity);
+    AAIMoveProbe(ABaseEntity *a_pEntity);
     virtual ~AAIMoveProbe();
-    virtual void Unk7F0C4B90(); // OpenToshi's ResetComponent
+    virtual void ResetComponent(); // OpenToshi's ResetComponent
 
     // Make and delete the pool of hit lists.
     static void Init();

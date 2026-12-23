@@ -1,6 +1,7 @@
 // Unit 0x7F0D78AC-0x7F0D93E4: ASandMonster.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/APlayerEntity.h"
 #include "game/AAIJumpTrajectory.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityModelComponent.h"
@@ -12,7 +13,7 @@
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk7F163804.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMath.h"
@@ -37,23 +38,23 @@ ASandMonster::~ASandMonster()
     delete m_pBreath;
 }
 
-void ASandMonster::Unk7F0C27F8()
+void ASandMonster::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
+    SetBBox(*GetData()->m_pvHalfSize);
     // How fast it must jump to get that high, and how fast to get far enough.
     TFLOAT fSpeed = fn_7F1E897C(2.0f * GetData()->m_fJumpHeight * GetData()->m_fJumpGravity);
-    Unk7F0C2928()->m_fUnk28 = fSpeed;
+    GetPathfinding()->m_fUnk28 = fSpeed;
     m_fJumpSpeed = GetData()->m_fAttackRange0Max / (fSpeed / GetData()->m_fJumpGravity);
-    AEnemy::Unk7F0C27F8();
+    AEnemy::OnDataLoad();
 }
 
-void ASandMonster::Unk7F0C211C()
+void ASandMonster::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iMouthNode = Unk7F0C2918()->m_pModelInstance->GetNode("locator_mouth");
+    AEnemy::Create();
+    m_iMouthNode = GetModelComponent()->m_pModelInstance->GetNode("locator_mouth");
     SetStunned(TFALSE);
     m_iUnk304 = 0;
-    Unk7F0C2928()->m_fUnk28 = 0.0f;
+    GetPathfinding()->m_fUnk28 = 0.0f;
 }
 
 void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
@@ -103,8 +104,8 @@ void ASandMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
         return;
     if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
         if (!Unk91()) {
-            TUnk7F1636E4 *pHit = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
-            if (m_iNumHits > GetData()->m_iMaxHits || m_bBlocking || pHit->m_iUnk00 == 14) {
+            AAttackMessage *pHit = (AAttackMessage *)a_rcPacket.m_pUnk4;
+            if (m_iNumHits > GetData()->m_iMaxHits || m_bBlocking || pHit->m_eType == 14) {
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetPosition() - pHit->m_vPosition;
                     pHit->m_vDirection.NormaliseXZ();
@@ -160,7 +161,7 @@ void ASandMonster::PushBack(const TVector4 &a_rcDirection)
         GetMotor()->Launch(vVelocity, GetData()->m_fPushTime, 0.0f, TFALSE);
 }
 
-void ASandMonster::Unk7F0C29C0(TINT a_iState)
+void ASandMonster::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_JumpStart:
@@ -194,21 +195,21 @@ void ASandMonster::Unk7F0C29C0(TINT a_iState)
         m_bCanJump = TTRUE;
         break;
     default:
-        ASandGrunt::Unk7F0C29C0(a_iState);
+        ASandGrunt::OnEnterState(a_iState);
         break;
     }
 }
 
-void ASandMonster::Unk7F0C29BC(TINT a_iState)
+void ASandMonster::OnLeaveState(TINT a_iState)
 {
-    ASandGrunt::Unk7F0C29BC(a_iState);
+    ASandGrunt::OnLeaveState(a_iState);
 }
 
-void ASandMonster::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ASandMonster::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pBreath)
         m_pBreath->Unk7F163BA0(a_fDeltaTime);
-    ASandGrunt::Unk7F0C210C(a_fDeltaTime);
+    ASandGrunt::Tick(a_fDeltaTime);
 }
 
 void ASandMonster::InitAttackState()
@@ -235,7 +236,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
             if (m_oTrajectory.Update(a_fDeltaTime * GetData()->m_fJumpTimeScale)) {
                 TVector4 vPosition;
                 m_oTrajectory.GetPosition(vPosition, 0.0f);
-                Unk7F0C2838(vPosition);
+                SetPosition(vPosition);
             }
             TVector4 vVelocity;
             m_oTrajectory.GetVelocity(vVelocity);
@@ -252,7 +253,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
             SetState(m_iUnk0C + 1);
             m_oTrajectory.SetActive(TFALSE);
         } else {
-            Unk7F0C2838(m_vLanding);
+            SetPosition(m_vLanding);
         }
         return TFALSE;
     case STATE_JumpFall:
@@ -452,7 +453,7 @@ void ASandMonster::InitJump()
     vStart.y -= 10.0f;
     TVector4 vGoal = GetPosition() + vDirection * 2.0f * fDistance;
     TFLOAT fRange = 10.0f;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, TVector4::VEC_POSY, fRange, Unk7F0C2974(), TNULL, 0, ~0xB0, 39);
+    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, TVector4::VEC_POSY, fRange, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
     if (pHit && pHit->m_pOwner->IsA(&APropQuicksand::ms_oClass)) {
         m_bAttackFailed = TTRUE;
         return;
@@ -460,8 +461,8 @@ void ASandMonster::InitJump()
     GetMotor()->SetCustomGravity(GetData()->m_fJumpGravity);
     GetMotor()->m_fSpeed = m_fJumpSpeed;
     m_bCanJump = TFALSE;
-    m_bAttackFailed = TTRUE ^ m_oTrajectory.CheckValidJump(this, GetPosition(), vGoal, Unk7F0C2928()->m_iCollisionFlags | 0x20,
-                                                    &Unk7F0C2928()->GetObstruction(), AAIJumpTrajectory::JUMPTYPE_JumpAndMove, TFALSE, TTRUE);
+    m_bAttackFailed = TTRUE ^ m_oTrajectory.CheckValidJump(this, GetPosition(), vGoal, GetPathfinding()->m_iCollisionFlags | 0x20,
+                                                    &GetPathfinding()->GetObstruction(), AAIJumpTrajectory::JUMPTYPE_JumpAndMove, TFALSE, TTRUE);
 }
 
 void ASandMonster::HitGround(const TVector4 &a_rcPosition)
@@ -469,7 +470,7 @@ void ASandMonster::HitGround(const TVector4 &a_rcPosition)
     TUINT32 uiCount;
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AEntityIOPacket oPacket(6, TNULL);
-    TUnk7F1636E4 oHit(20, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
+    AAttackMessage oHit(20, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if ((pEntity->GetFlags() & 0x8) || (pEntity->GetFlags() & 0x10)) {

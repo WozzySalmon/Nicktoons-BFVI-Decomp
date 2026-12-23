@@ -29,7 +29,7 @@ public:
 
     void Unk7F0FF9CC(TINT a_iState) __asm__("Unk7F0FF9CC__13APlayerEntity");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
-    void Unk7F0C23A4(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
+    void ProcessParams(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
     void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("HandleTaskFinished__11ACharEntityii");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
     void Unk7F0FF3DC() __asm__("fn_7F0FF3DC");
@@ -57,7 +57,7 @@ public:
     virtual TINT Unk80();
     virtual void Unk81();
     virtual TINT Unk82(); // m_iUnk208
-    virtual void Unk83();
+    virtual TBOOL Unk83();
     // Teleports there.
     virtual void Unk84(const TVector4 &a_rcPosition);
     virtual TINT Unk85();
@@ -82,6 +82,36 @@ public:
     virtual void Unk100();
     // More numbers of states.
     virtual const TUnk101 *Unk101();
+    virtual void Unk102();
+    virtual void Unk103();
+    virtual void Unk104();
+    virtual void Unk105();
+    virtual void Unk106();
+    virtual void Unk107();
+    virtual void Unk108();
+    virtual void Unk109();
+    virtual void Unk110();
+    virtual void Unk111();
+    virtual void Unk112();
+    virtual void Unk113();
+    virtual void Unk114();
+    virtual void Unk115();
+    virtual void Unk116();
+    virtual void Unk117();
+    virtual void Unk118();
+    virtual void Unk119();
+    virtual void Unk120();
+    virtual void Unk121();
+    virtual void Unk122();
+    virtual void Unk123();
+    virtual void Unk124();
+    virtual void Unk125();
+    virtual void Unk126();
+    virtual void Unk127();
+    virtual void Unk128();
+    virtual void Unk129();
+    // Whether it can't be caught in this state.
+    virtual TBOOL Unk130(TINT a_iState);
 
     // Is it in one of the two states where enemies see it all the time?
     TBOOL IsInUnk68State() TSTRIPPED;
@@ -98,7 +128,9 @@ public:
     TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
     TUINT8 m_aUnk1B4[0x8];
     TUINT m_uiFlags1BC;          // 0x1BC: 0x1000 for the light ones in the wind?
-    TUINT8 m_aUnk1C0[0x30];
+    TUINT8 m_aUnk1C0[0x20];
+    ABaseEntity *m_pClimbable;   // 0x1E0: what it climbs
+    TUINT8 m_aUnk1E4[0xC];
     TVector4 m_vRespawnPoint;   // 0x1F0
     TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
     TUINT8 m_aUnk204[0x2AC];

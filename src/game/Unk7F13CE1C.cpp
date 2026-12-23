@@ -42,16 +42,16 @@ APickupParrotFeather::APickupParrotFeather(TINT a_iKind)
     m_iUnkCC = 0;
 }
 
-void APickupParrotFeather::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APickupParrotFeather::Tick(TFLOAT a_fDeltaTime)
 {
-    APickupSolid::Unk7F0C210C(a_fDeltaTime);
+    APickupSolid::Tick(a_fDeltaTime);
     if (m_uiState == 5) {
         TFLOAT fFade = m_fTimeLeft / GetLifeTime();
         TMath::Clip(fFade, 0.0f, 1.0f);
         Unk7F13CB14(fFade);
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft < 0.0f) {
-            Unk7F0C2808(TFALSE);
+            SetVisible(TFALSE);
             Unk7F0C2134(0);
             Unk7F139FBC();
         }
@@ -96,7 +96,7 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(Unk7F0C29C4(), m_oVec50, m_pUnkD4->Unk7F0C2974(), 0, 0, -177, 39);
+    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(GetBasePosition(), m_oVec50, m_pUnkD4->GetCollisionObject(), 0, 0, -177, 39);
     if (pHit) {
         m_uiState = 5;
         m_fTimeLeft = GetLifeTime();
@@ -107,7 +107,7 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
             }
         }
     }
-    Unk7F0C2838(vPosition);
+    SetPosition(vPosition);
 }
 
 TFLOAT APickupParrotFeather::UnkStripped() { return -1.0f; }

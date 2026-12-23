@@ -15,7 +15,7 @@ public:
     AEnemyWrapper() __asm__("fn_7F0E7900");
     virtual ~AEnemyWrapper();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0E79B4");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0E79B4");
 
     // Puts the enemy into the level, with what it drops. With a_pPath it
     // comes from the path's start.

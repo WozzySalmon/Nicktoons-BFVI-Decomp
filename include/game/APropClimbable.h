@@ -11,9 +11,9 @@ public:
     APropClimbable();
     virtual ~APropClimbable();
 
-    virtual void Unk7F0C210C(TFLOAT a_fValue);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pReader);
+    virtual void Tick(TFLOAT a_fValue);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pReader);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT m_iType;

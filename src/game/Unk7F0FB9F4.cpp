@@ -15,23 +15,23 @@ AVegieBrute::AVegieBrute() {}
 
 AVegieBrute::~AVegieBrute() {}
 
-void AVegieBrute::Unk7F0C211C()
+void AVegieBrute::Create()
 {
-    AFuriousFlora::Unk7F0C211C();
-    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_LocatorRHand");
+    AFuriousFlora::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_LocatorRHand");
 }
 
-void AVegieBrute::Unk7F0C27F8()
+void AVegieBrute::OnDataLoad()
 {
-    AFuriousFlora::Unk7F0C27F8();
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
+    AFuriousFlora::OnDataLoad();
+    SetBBox(*GetData()->m_pvHalfSize);
 }
 
 void AVegieBrute::CreateBehaviour() { m_pBehaviour = new AVegieBruteBehaviour(this); }
 
 void AVegieBrute::CreateSchedule() { m_pSchedule = new AVegieBruteSchedule(this); }
 
-void AVegieBrute::Unk7F0C29C0(TINT a_iState)
+void AVegieBrute::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Counter:
@@ -39,7 +39,7 @@ void AVegieBrute::Unk7F0C29C0(TINT a_iState)
         HitCounter();
         break;
     default:
-        AFuriousFlora::Unk7F0C29C0(a_iState);
+        AFuriousFlora::OnEnterState(a_iState);
         break;
     }
 }
@@ -112,7 +112,7 @@ void AVegieBrute::HitMelee()
 void AVegieBrute::ThrowProjectile()
 {
     TMatrix44 oMatrix;
-    Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+    GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     TVector4 vTarget = ((AEnemyBehaviour *)GetBehaviour())->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
     TVector4 vDirection = vTarget - vPosition;

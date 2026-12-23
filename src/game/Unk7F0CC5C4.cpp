@@ -14,7 +14,7 @@
 #include "game/APropTriggerEnemyGroup.h"
 #include "game/AStaticCVars.h"
 #include "game/TUnk7F082750.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk80135560.h"
@@ -59,17 +59,17 @@ AEnemy::AEnemy()
 
 AEnemy::~AEnemy() {}
 
-void AEnemy::Unk7F0C211C()
+void AEnemy::Create()
 {
-    ACharEntity::Unk7F0C211C();
-    Unk7F0C2918()->m_pModelInstance->m_pUnk4C->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
-    Unk7F0C2928()->m_fUnk28 = 0.0f;
+    ACharEntity::Create();
+    GetModelComponent()->m_pModelInstance->m_pUnk4C->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
+    GetPathfinding()->m_fUnk28 = 0.0f;
     SetUseNetwork(TTRUE);
 }
 
-void AEnemy::Unk7F0C27F4() {}
+void AEnemy::PostCreate() {}
 
-void AEnemy::Unk7F0C27F8() { ((AEnemyBehaviour *)GetBehaviour())->Unk7F0CF250(); }
+void AEnemy::OnDataLoad() { ((AEnemyBehaviour *)GetBehaviour())->Unk7F0CF250(); }
 
 void AEnemy::ReleaseToWrapper()
 {
@@ -82,7 +82,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
     SetEnemyFlag(ENEMYFLAG_Active, a_bActive);
     Unk7F0C2134(a_bActive);
-    Unk7F0C2808(a_bActive);
+    SetVisible(a_bActive);
     if (a_bActive == TTRUE) {
         SetState(STATE_Idle);
         InitialiseComponents();
@@ -93,16 +93,16 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         SetAlpha(1.0f);
         ResetCollisionFlags();
     } else {
-        GetMotor()->Unk7F0C4B90();
-        Unk7F0C2928()->Unk7F0C4B90();
-        GetBehaviour()->Unk7F0C4B90();
-        GetSchedule()->Unk7F0C4B90();
-        Unk7F0CC408()->Unk7F0C4B90();
+        GetMotor()->ResetComponent();
+        GetPathfinding()->ResetComponent();
+        GetBehaviour()->ResetComponent();
+        GetSchedule()->ResetComponent();
+        Unk7F0CC408()->ResetComponent();
         m_pUnk178 = TNULL;
     }
 }
 
-void AEnemy::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void AEnemy::Tick(TFLOAT a_fDeltaTime)
 {
     if (HasEnemyFlag(ENEMYFLAG_Active)) {
         UpdateActiveTime(a_fDeltaTime);
@@ -114,17 +114,17 @@ void AEnemy::Unk7F0C210C(TFLOAT a_fDeltaTime)
             UpdateMediumLOD(a_fDeltaTime);
             break;
         }
-        ACharEntity::Unk7F0C210C(a_fDeltaTime);
+        ACharEntity::Tick(a_fDeltaTime);
         UpdateFacing(a_fDeltaTime);
         if (IsFlagged(0x4))
-            m_oShadow.Unk7F09037C(GetPosition(), Unk7F0C2974(), IsFlagged(0x8000));
+            m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
         UpdateFallTime(a_fDeltaTime);
     }
 }
 
-void AEnemy::Unk7F0C2808(TBOOL a_bVisible)
+void AEnemy::SetVisible(TBOOL a_bVisible)
 {
-    ACharEntity::Unk7F0C2808(a_bVisible);
+    ACharEntity::SetVisible(a_bVisible);
     m_oShadow.SetFlag2(a_bVisible);
 }
 
@@ -138,12 +138,12 @@ void AEnemy::UpdateLowLOD(TFLOAT a_fDeltaTime)
 
 void AEnemy::UpdateMediumLOD(TFLOAT a_fDeltaTime)
 {
-    Unk7F0C2918()->SetTransform(m_oMatrix);
+    GetModelComponent()->SetTransform(m_oMatrix);
     if (IsDead())
         ReleaseToWrapper();
 }
 
-void AEnemy::Unk7F0C27F0(TINT a_iLOD)
+void AEnemy::OnLODChanging(TINT a_iLOD)
 {
     if ((GetFlags() & 0xE00) != a_iLOD) {
         switch (a_iLOD) {
@@ -155,7 +155,7 @@ void AEnemy::Unk7F0C27F0(TINT a_iLOD)
             break;
         }
     }
-    ACharEntity::Unk7F0C27F0(a_iLOD);
+    ACharEntity::OnLODChanging(a_iLOD);
 }
 
 void AEnemy::UpdateActiveTime(TFLOAT a_fDeltaTime)
@@ -186,13 +186,13 @@ void AEnemy::OnInactiveTimeOut() { m_uiFlags198 |= FLAG198_InactiveTimedOut; }
             TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(iEffect));              \
             if (pEffect) {                                                                                       \
                 TMatrix44 oTransform = TMatrix44::IDENTITY;                                                      \
-                oTransform.SetTranslation(Unk7F0C2974()->m_vCenter);                                             \
+                oTransform.SetTranslation(GetCollisionObject()->m_vCenter);                                             \
                 pEffect->SetTransform(oTransform);                                                               \
             }                                                                                                    \
         }                                                                                                        \
     }
 
-void AEnemy::Unk7F0C29C0(TINT a_iState)
+void AEnemy::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Walk:
@@ -212,7 +212,7 @@ void AEnemy::Unk7F0C29C0(TINT a_iState)
     }
 }
 
-void AEnemy::Unk7F0C29BC(TINT a_iState)
+void AEnemy::OnLeaveState(TINT a_iState)
 {
     if (a_iState == STATE_Walk)
         GetMotor()->m_fSpeed = GetRunSpeed();
@@ -284,7 +284,7 @@ TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
     if (TVector4::VEC_ZERO.IsEqual(a_rcTarget)) {
         if (pBehaviour->GetSelectedEnemy()) {
             vTarget = pBehaviour->GetEnemyPredictedPosition(TNULL, 0.2f, TNULL);
-            pBehaviour->EntityGroundPosition(&vTarget, 5.0f, pBehaviour->GetSelectedEnemy()->Unk7F0C2974(), 0);
+            pBehaviour->EntityGroundPosition(&vTarget, 5.0f, pBehaviour->GetSelectedEnemy()->GetCollisionObject(), 0);
             vDirection = vTarget - GetPosition();
             fDistance = vDirection.Magnitude();
             vDirection.Divide(fDistance);
@@ -302,8 +302,8 @@ TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
         fDistance = TVector4::Distance(GetPosition(), a_rcTarget);
         vGoal = a_rcTarget;
     }
-    Unk7F0C2928()->m_iCollisionFlags = Unk7F0C2928()->GetCollisionFlags() | 0x20;
-    TINT iResult = Unk7F0C2928()->GetMoveProbe()->CheckGroundMove(GetPosition(), vGoal, Unk7F0C2928()->GetCollisionFlags());
+    GetPathfinding()->m_iCollisionFlags = GetPathfinding()->GetCollisionFlags() | 0x20;
+    TINT iResult = GetPathfinding()->GetMoveProbe()->CheckGroundMove(GetPosition(), vGoal, GetPathfinding()->GetCollisionFlags());
     switch (iResult) {
     case 0:
     case 2:
@@ -344,7 +344,7 @@ void AEnemy::LaunchJump(TBOOL a_bUnk)
         GetMotor()->Launch(m_vJump, m_fJumpTime, 0.0f, TTRUE);
 }
 
-void AEnemy::ResetCollisionFlags() { Unk7F0C2928()->m_iCollisionFlags = 0; }
+void AEnemy::ResetCollisionFlags() { GetPathfinding()->m_iCollisionFlags = 0; }
 
 void AEnemy::StartStatesForTask(TINT a_eTask)
 {
@@ -408,7 +408,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
             return;
         if (GetSchedule()->GetActiveSchedule() == BASESCHEDULE_Recoil)
             return;
-        TUnk7F1636E4 *pAttack = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
+        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
         if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
@@ -419,7 +419,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
     case 5: {
         if (IsInvulnerable())
             return;
-        TUnk7F1636E4 *pAttack = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
+        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
         if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
@@ -450,8 +450,8 @@ void AEnemy::Unk89(ABaseEntity *a_pEntity)
 void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
 {
     m_iUnk60 = 0x10;
-    Unk7F0C2974()->m_iUnk8C = 0x40;
-    TUnk7F1636E4 *pAttack = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
+    GetCollisionObject()->m_iUnk8C = 0x40;
+    AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
     if (pAttack) {
         SetRecoil(5, pAttack->m_vDirection);
         SpawnPickups();
@@ -482,7 +482,7 @@ TBOOL AEnemy::IsRecoilState(TINT a_iState)
     }
 }
 
-TINT AEnemy::Unk7F0C2988()
+TINT AEnemy::HandleFallenThroughWorld()
 {
     ReleaseToWrapper();
     return TTRUE;
@@ -494,10 +494,10 @@ void AEnemy::SpawnPickups()
         TVector4 vVelocity = Fn7F141030(2, 4.0f, 10.0f, 4);
         APickup *pPickup = lbl_801355B4->CreatePickup(m_iPickupType);
         if (pPickup) {
-            pPickup->Unk7F0C2838(GetPosition());
-            pPickup->Unk7F0C289C(m_oMatrix);
+            pPickup->SetPosition(GetPosition());
+            pPickup->SetMatrix(m_oMatrix);
             pPickup->Unk7F13C7E8(this, vVelocity);
-            pPickup->Unk7F0C2808(TTRUE);
+            pPickup->SetVisible(TTRUE);
             if (pPickup->IsA(&APickupSolid::ms_oClass))
                 ((APickupSolid *)pPickup)->Unk7F13C870();
         }
@@ -519,7 +519,7 @@ void AEnemy::SetTimeRatio(TFLOAT a_fTime, TFLOAT a_fMaxTime)
 void AEnemy::SetAlpha(TFLOAT a_fAlpha)
 {
     SetShadowHidden(a_fAlpha == 0.0f);
-    Unk7F0C2918()->m_pModelInstance->m_pUnk4C->SetOpacity(a_fAlpha);
+    GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(a_fAlpha);
 }
 
 void AEnemy::InitIdleState() { SetState(STATE_Idle); }
@@ -596,17 +596,17 @@ TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
         }
         break;
     case STATE_Dead15:
-        if (GetMotor()->Unk7F0C4B94() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
-            GetMotor()->m_uiUnk04 = TFALSE;
+        if (GetMotor()->IsEnabled() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
+            GetMotor()->m_bEnabled = TFALSE;
             Unk7F0C2134(TFALSE);
         }
         return Unk7F0C21CC();
     case STATE_Dead:
-        if (GetMotor()->Unk7F0C4B94() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
-            GetMotor()->m_uiUnk04 = TFALSE;
+        if (GetMotor()->IsEnabled() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
+            GetMotor()->m_bEnabled = TFALSE;
             Unk7F0C2134(TFALSE);
         }
-        SetTimeRatio(m_fUnk6C, Unk7F0C2930()->Unk7F162694(m_iUnk0C));
+        SetTimeRatio(m_fUnk6C, GetStateComponent()->GetStateLength(m_iUnk0C));
         return Unk7F0C21CC();
     default:
         return TTRUE;
@@ -645,7 +645,7 @@ TBOOL AEnemy::CanPlayFallSchedule() { return GetSchedule()->GetActiveSchedule() 
 
 TVector4 AEnemy::GetScaledHalfSize()
 {
-    TVector4 vHalfSize = Unk7F0C2974()->GetHalfSize();
+    TVector4 vHalfSize = GetCollisionObject()->GetHalfSize();
     vHalfSize.x *= GetWidthScale();
     vHalfSize.z *= GetWidthScale();
     return vHalfSize;
@@ -655,10 +655,10 @@ TFLOAT AEnemy::GetFleeRange() { return lbl_80135560->m_pUnk350->m_fUnk18; }
 TFLOAT AEnemy::GetWidthScale() { return lbl_80135560->m_pUnk350->m_fUnk1C; }
 TFLOAT AEnemy::GetFidgetFreq() { return lbl_80135560->m_pUnk350->m_fUnk54; }
 
-void AEnemy::Unk7F0C2284(TVector4 a_vHalfSize)
+void AEnemy::SetBBox(TVector4 a_vHalfSize)
 {
-    ACharEntity::Unk7F0C2284(a_vHalfSize);
-    Unk7F0C2974()->SetHalfSize(a_vHalfSize);
+    ACharEntity::SetBBox(a_vHalfSize);
+    GetCollisionObject()->SetHalfSize(a_vHalfSize);
 }
 
 void AEnemy::SetPath(TUnk80135554Path *a_pPath, TINT a_iPoint)

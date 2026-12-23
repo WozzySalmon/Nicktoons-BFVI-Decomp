@@ -57,29 +57,29 @@ TBOOL ATurfGrunt::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
     }
 }
 
-void ATurfGrunt::Unk7F0C29C0(TINT a_iState)
+void ATurfGrunt::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Hidden:
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
         m_pCollision->m_iUnk8C = 0;
         break;
     case STATE_Appear:
-        Unk7F0C2808(TTRUE);
+        SetVisible(TTRUE);
         m_pCollision->m_iUnk8C = ~0xB0;
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
 
-void ATurfGrunt::Unk7F0C29BC(TINT a_iState)
+void ATurfGrunt::OnLeaveState(TINT a_iState)
 {
     if (a_iState == STATE_Appear)
         m_bHidden = TFALSE;
     else
-        AEnemy::Unk7F0C29BC(a_iState);
+        AEnemy::OnLeaveState(a_iState);
 }
 
 void ATurfGrunt::InitTask28State() { SetState(STATE_Appear); }

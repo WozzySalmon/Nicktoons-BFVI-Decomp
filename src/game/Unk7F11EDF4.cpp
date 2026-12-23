@@ -23,12 +23,12 @@ APropCheckpoint::APropCheckpoint()
 
 APropCheckpoint::~APropCheckpoint() {}
 
-void APropCheckpoint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropCheckpoint::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
 }
 
-void APropCheckpoint::Unk7F0C27F4() {}
+void APropCheckpoint::PostCreate() {}
 
 void APropCheckpoint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {

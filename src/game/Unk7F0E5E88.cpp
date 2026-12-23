@@ -36,7 +36,7 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
         vDirection.NormaliseXZ();
         if (fDistance > GetData()->m_fShellDistance) {
             vTarget -= vDirection * GetData()->m_fShellDistance;
-            m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vTarget, 0.01f, TFALSE,
+            m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vTarget, 0.01f, TFALSE,
                                                                                      TNULL, 0, 0);
         }
         break;

@@ -5,8 +5,8 @@
 #include "game/AModelInstance.h"
 #include "game/AProjectileManager.h"
 #include "game/ATurfMonster.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AEntityParams.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMemory.h"
 
@@ -19,11 +19,11 @@ ATurfMonster::ATurfMonster()
 
 ATurfMonster::~ATurfMonster() {}
 
-void ATurfMonster::Unk7F0C27F8() {}
+void ATurfMonster::OnDataLoad() {}
 
-void ATurfMonster::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void ATurfMonster::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropPlatform::Unk7F0C23A4(a_pProperties);
+    APropPlatform::ProcessParams(a_pProperties);
     AProjectileManager::GetSingleton()->InitPool(6, 4);
     TBOOL bPlantTurret = TFALSE;
     a_pProperties->Unk7F0C8EF8(&bPlantTurret, "PlantTurret");
@@ -31,17 +31,17 @@ void ATurfMonster::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     m_uiPlatformFlags |= PLATFORMFLAG_UnbalancePlayers;
 }
 
-void ATurfMonster::Unk7F0C27F4()
+void ATurfMonster::PostCreate()
 {
-    APropPlatform::Unk7F0C27F4();
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    m_iPlatformNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_PlatformLocator");
+    APropPlatform::PostCreate();
+    SetBBox(*GetData()->m_pvHalfSize);
+    m_iPlatformNode = GetModelComponent()->m_pModelInstance->GetNode("ch_PlatformLocator");
     Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
-void ATurfMonster::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ATurfMonster::Tick(TFLOAT a_fDeltaTime)
 {
-    APropPlatform::Unk7F0C210C(a_fDeltaTime);
+    APropPlatform::Tick(a_fDeltaTime);
     if ((GetFlags() & 0xE00) == 0x800)
         HitEntities();
 }
@@ -55,8 +55,8 @@ void ATurfMonster::HitEntities()
         if ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20) || pEntity->IsFlagged(0x10000)) {
             // y points down.
             if (pEntity->GetPosition().y - GetPosition().y > -1.5f) {
-                TUnk7F1636E4 oHit;
-                oHit.m_iUnk00 = 27;
+                AAttackMessage oHit;
+                oHit.m_eType = 27;
                 oHit.m_iDamage = GetData()->m_iDamage;
                 oHit.m_iRecoil = GetData()->m_iRecoil;
                 oHit.m_vPosition = GetPosition();
@@ -69,9 +69,9 @@ void ATurfMonster::HitEntities()
     }
 }
 
-void ATurfMonster::Unk7F0C27F0(TINT a_iLOD)
+void ATurfMonster::OnLODChanging(TINT a_iLOD)
 {
-    APropPlatform::Unk7F0C27F0(a_iLOD);
+    APropPlatform::OnLODChanging(a_iLOD);
 }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

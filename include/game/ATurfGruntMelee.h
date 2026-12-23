@@ -21,9 +21,9 @@ public:
     ATurfGruntMelee();
     virtual ~ATurfGruntMelee();
 
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void Create();
+    virtual void OnDataLoad();
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

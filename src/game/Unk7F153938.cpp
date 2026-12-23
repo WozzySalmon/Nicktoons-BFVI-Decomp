@@ -299,7 +299,7 @@ TBOOL AAINetworkCreationState::OnQuit(Button *a_pButton, CallbackData *a_pData)
 {
     if (m_bEntitiesHidden) {
         for (TINT i = 0; i < m_oHiddenEntities.Size(); i++) {
-            m_oHiddenEntities.At(i).m_pEntity->Unk7F0C2808(m_oHiddenEntities.At(i).m_bFlag4);
+            m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_bFlag4);
             m_oHiddenEntities.At(i).m_pEntity->Unk7F0C2134(m_oHiddenEntities.At(i).m_bFlag2);
         }
         m_bEntitiesHidden = TFALSE;
@@ -471,7 +471,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
 {
     if ((*a_pData)->m_bEntitiesHidden) {
         for (TINT i = 0; i < (*a_pData)->m_oHiddenEntities.Size(); i++) {
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->Unk7F0C2808((*a_pData)->m_oHiddenEntities.At(i).m_bFlag4);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_bFlag4);
             (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->Unk7F0C2134((*a_pData)->m_oHiddenEntities.At(i).m_bFlag2);
         }
         (*a_pData)->m_bEntitiesHidden = TFALSE;
@@ -490,7 +490,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
             oHidden.m_bFlag4 = pEntity->IsFlagged(4);
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
             pEntity->Unk7F0C2134(TFALSE);
-            pEntity->Unk7F0C2808(TFALSE);
+            pEntity->SetVisible(TFALSE);
         }
         (*a_pData)->m_bEntitiesHidden = TTRUE;
     }

@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class APropSky : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -11,9 +11,9 @@ public:
     APropSky();
     virtual ~APropSky();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C2130();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
+    virtual void Destroy();
 };
 
 // The meshes the sky is made of.
@@ -55,9 +55,9 @@ APropSky::APropSky() {}
 
 APropSky::~APropSky() {}
 
-void APropSky::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropSky::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
 
     TBOOL bFixed = TTRUE;
     a_pProperties->Unk7F0C8EF8(&bFixed, "Fixed");
@@ -80,14 +80,14 @@ void APropSky::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     pSky->Unk7F033020(oMeshes, bFixed);
 }
 
-void APropSky::Unk7F0C27F4()
+void APropSky::PostCreate()
 {
     lbl_8013514C->m_fUnk14 = GetPosition().y;
 }
 
-void APropSky::Unk7F0C2130()
+void APropSky::Destroy()
 {
     if (lbl_8013514C)
         delete lbl_8013514C;
-    AInvisibleEntity::Unk7F0C2130();
+    AInvisibleEntity::Destroy();
 }

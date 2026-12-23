@@ -2,7 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TPropFlags.h"
 
 class APropPrimary : public TObject {
@@ -11,25 +11,25 @@ public:
     virtual void Unk7F0CC204() __asm__("fn_7F0CC204");
     virtual void Unk7F0CAA60() __asm__("Unk7F0CAA60__5AProp");
     virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
-    virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
+    virtual void Destroy() __asm__("Destroy__11ABaseEntity");
+    virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
     virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
+    virtual void GetAnimationSpeed() __asm__("fn_7F0C27FC");
     virtual void Unk7F0CC2B0() __asm__("fn_7F0CC2B0");
     virtual void Unk7F0CAD70() __asm__("fn_7F0CAD70");
-    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
+    virtual void SetFacing() __asm__("fn_7F0C2870");
     virtual void Unk7F0CAF30() __asm__("fn_7F0CAF30");
     virtual void Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
     virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
-    virtual void Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
+    virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
     virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
     virtual void Unk7F128854(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
+    virtual void GetReactionForce() __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
     virtual void Unk7F0CB45C() __asm__("Unk7F0CB45C__5AProp");
-    virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
-    virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
+    virtual void GetStepUpHeight() __asm__("fn_7F0C297C");
+    virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void Unk7F0CACCC() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0CAEA8() __asm__("fn_7F0CAEA8");
     virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
@@ -38,8 +38,8 @@ public:
     virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual void Unk7F0CB46C() __asm__("Unk7F0CB46C__5AProp");
     virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+    virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
     virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
     virtual void Unk7F0CB464() __asm__("Unk7F0CB464__5AProp");
     virtual void Unk7F0CAB14() __asm__("fn_7F0CAB14");
@@ -82,13 +82,15 @@ public:
     TINT m_iCount;  // 0x4
 };
 
+class ABaseEntity;
+
 class TWatcherPoly : public TWatcherBaseData {
 public:
     virtual ~TWatcherPoly();
     virtual void Unk7F167250(TFLOAT a_fUnk);
-    virtual void Unk7F0C4B90();
-    virtual TINT Unk7F0C4B94();
-    virtual void Unk7F0C4B9C();
+    virtual void ResetComponent();
+    virtual TINT IsEnabled();
+    virtual void HandleEntityIO();
     virtual void Unk7F1670D8();
 };
 
@@ -162,7 +164,7 @@ void APropTramp::Unk7F12875C(void *a_pProps)
     AProp::Unk7F12875C(a_pProps);
 
     TBOOL bTrampolineOn = TFALSE;
-    ((TUnk7F069E78 *)a_pProps)->Unk7F0C8EF8(&bTrampolineOn, "TrampolineOn");
+    ((AEntityParams *)a_pProps)->Unk7F0C8EF8(&bTrampolineOn, "TrampolineOn");
     m_iState = (bTrampolineOn == TTRUE) ? 2 : 0;
 
     m_pUnk150->Unk7F1670D8();

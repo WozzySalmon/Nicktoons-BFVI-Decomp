@@ -10,8 +10,8 @@ public:
     ACosmo();
     virtual ~ACosmo();
 
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TINT Unk7F1186DC();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
@@ -43,19 +43,19 @@ TINT ACosmo::Unk7F1186DC()
     return 0;
 }
 
-void ACosmo::Unk7F0C29C0(TINT a_iState)
+void ACosmo::OnEnterState(TINT a_iState)
 {
-    AFairy::Unk7F0C29C0(a_iState);
+    AFairy::OnEnterState(a_iState);
     if (a_iState == 8)
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
 }
 
-void ACosmo::Unk7F0C29BC(TINT a_iState)
+void ACosmo::OnLeaveState(TINT a_iState)
 {
-    AFairy::Unk7F0C29BC(a_iState);
+    AFairy::OnLeaveState(a_iState);
     if (a_iState == 8) {
-        Unk7F0C2838(Unk7F0FD5DC(m_fUnk124));
-        Unk7F0C2808(TTRUE);
+        SetPosition(Unk7F0FD5DC(m_fUnk124));
+        SetVisible(TTRUE);
     }
 }
 

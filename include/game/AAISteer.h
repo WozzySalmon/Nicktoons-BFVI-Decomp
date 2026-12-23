@@ -5,7 +5,7 @@
 #include "game/AAIWaypoint.h"
 #include "game/AIMoveGoal.h"
 #include "game/AStack.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 #include "toshi/TVector4.h"
 
 class ABaseEntity;
@@ -14,11 +14,11 @@ class ABaseEntity;
 // 0xE0 bytes). Free directions (suggestions) and blocked ones (constraints)
 // around the wanted facing are probed and handed to an AAIMoveSolver; the
 // solution becomes a temporary waypoint. Code in game/Unk7F148E00.cpp.
-class AAISteer : public TUnk7F0C4B38 {
+class AAISteer : public AEntityComponent {
 public:
-    AAISteer(void *a_pEntity);
+    AAISteer(ABaseEntity *a_pEntity);
     virtual ~AAISteer();
-    virtual void Unk7F0C4B90(); // OpenToshi's ResetComponent
+    virtual void ResetComponent(); // OpenToshi's ResetComponent
 
     // A waypoint that steers around what blocks the move to a_rcGoal
     // (TNULL when nothing does).

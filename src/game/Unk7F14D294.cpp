@@ -106,7 +106,7 @@ public:
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
 {
-    return a_pEntity->Unk7F0C2928();
+    return a_pEntity->GetPathfinding();
 }
 
 // TTRUE for an entity's collision object (a static or a moving one).
@@ -128,7 +128,7 @@ void AAIMoveProbe::Destroy()
     s_pProbeHitsPool = TNULL;
 }
 
-AAIMoveProbe::AAIMoveProbe(void *a_pEntity) : TUnk7F0C4B38(a_pEntity), m_pMotor(TNULL)
+AAIMoveProbe::AAIMoveProbe(ABaseEntity *a_pEntity) : AEntityComponent(a_pEntity), m_pMotor(TNULL)
 {
 }
 
@@ -144,7 +144,7 @@ TINT AAIMoveProbe::CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal
         return PROBERESULT_Clear;
 
     TFLOAT fHeight = GetEntity()->GetHalfSize().z * 2.0f;
-    TFLOAT fStepHeight = GetEntity()->Unk7F0C297C();
+    TFLOAT fStepHeight = GetEntity()->GetStepUpHeight();
     return SteppedGroundTest(a_rvStart, a_rvGoal, fHeight, fStepHeight, fStepHeight, a_uiFlags);
 }
 
@@ -222,7 +222,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         TFLOAT fDistance = a_fStepHeight;
         oFunctor.Reset();
         if (!pWorld->Unk7F07C420(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                 GetEntity()->Unk7F0C2974(), &oFunctor, iFlags,
+                                 GetEntity()->GetCollisionObject(), &oFunctor, iFlags,
                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1) ||
             vNormal.y > g_fGroundCos || !oFunctor.m_bHasTriangle)
             return PROBERESULT_NoGround;
@@ -308,7 +308,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
 
         // The step along the slope.
         TUnk7F082750 *pHit = pWorld->Unk7F07C420(vPosition, rcBBox, vSlope, fStepDistance, vNormal, a_fStepHeight, fStep,
-                                                 GetEntity()->Unk7F0C2974(), TNULL, iFlags,
+                                                 GetEntity()->GetCollisionObject(), TNULL, iFlags,
                                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
         fRemaining -= fStepDistance;
         vPosition = vPosition + vSlope * fStepDistance;
@@ -341,7 +341,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         TFLOAT fDistance = a_fStepHeight;
         oFunctor.Reset();
         if (!pWorld->Unk7F07C420(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                 GetEntity()->Unk7F0C2974(), &oFunctor, iFlags,
+                                 GetEntity()->GetCollisionObject(), &oFunctor, iFlags,
                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1) ||
             vNormal.y > g_fGroundCos || !oFunctor.m_bHasTriangle)
             return PROBERESULT_NoGround;
@@ -350,7 +350,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     return PROBERESULT_Clear;
 }
 
-void AAIMoveProbe::Unk7F0C4B90()
+void AAIMoveProbe::ResetComponent()
 {
     m_pMotor = GetPathfinding(GetEntity())->GetMotor();
 }
@@ -432,7 +432,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, const TVector4 &a_rvG
     TFLOAT fStep;
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
         GetEntity()->GetPosition(), GetEntity()->GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep,
-        GetEntity()->Unk7F0C2974(), TNULL, iFlags, GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
+        GetEntity()->GetCollisionObject(), TNULL, iFlags, GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
     if (pHit == TNULL)
         return PROBERESULT_Clear;
 

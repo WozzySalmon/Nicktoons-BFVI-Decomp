@@ -2,7 +2,7 @@
 // (include/game/TUnk7F0CB7D4.h), and the free list of their nodes.
 #include <new>
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CB7D4.h"
 #include "toshi/TMemory.h"
 
@@ -22,7 +22,7 @@ TUnk7F0CB7D4::~TUnk7F0CB7D4()
         lbl_801362A0.PushBack(m_oList.PopBack());
 }
 
-void TUnk7F0CB7D4::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void TUnk7F0CB7D4::ProcessParams(AEntityParams *a_pProperties)
 {
     for (TINT i = 0; i < a_pProperties->m_iNumLinks; i++) {
         TUnk7F0CBA8CNode *pNode = fn_7F0CBA8C();
@@ -31,7 +31,7 @@ void TUnk7F0CB7D4::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     }
 }
 
-void TUnk7F0CB7D4::Unk7F0C27F4()
+void TUnk7F0CB7D4::PostCreate()
 {
     for (List::Iterator it(m_oList.Begin()); it != List::Iterator(m_oList.End()); it++)
         it->m_pEntity = ABaseEntity::sm_EntityHash[it->m_iID];

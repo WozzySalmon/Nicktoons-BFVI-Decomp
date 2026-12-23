@@ -38,11 +38,11 @@ void ASandGrunt::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
     }
 }
 
-void ASandGrunt::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ASandGrunt::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fTeleportTime > 0.0f)
         m_fTeleportTime -= a_fDeltaTime;
-    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
 }
 
 TBOOL ASandGrunt::IsInvulnerable()
@@ -83,15 +83,15 @@ TBOOL ASandGrunt::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
     }
 }
 
-void ASandGrunt::Unk7F0C29C0(TINT a_iState)
+void ASandGrunt::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Hidden:
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
         m_pCollision->m_iUnk8C = 0;
         break;
     case STATE_Appear:
-        Unk7F0C2808(TTRUE);
+        SetVisible(TTRUE);
         SetAlpha(0.0f);
         m_pCollision->m_iUnk8C = ~0xB0;
         break;
@@ -103,16 +103,16 @@ void ASandGrunt::Unk7F0C29C0(TINT a_iState)
         SetAlpha(0.0f);
         GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         if (m_vTeleport.IsEqual(TVector4::VEC_ZERO) != TTRUE)
-            Unk7F0C2838(m_vTeleport);
+            SetPosition(m_vTeleport);
         m_fTeleportTime = 3.0f;
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
 
-void ASandGrunt::Unk7F0C29BC(TINT a_iState)
+void ASandGrunt::OnLeaveState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_TeleportOut:
@@ -128,7 +128,7 @@ void ASandGrunt::Unk7F0C29BC(TINT a_iState)
         GetMotor()->m_uiFlags |= 0x40;
         break;
     default:
-        AEnemy::Unk7F0C29BC(a_iState);
+        AEnemy::OnLeaveState(a_iState);
         break;
     }
 }
@@ -161,10 +161,10 @@ TBOOL ASandGrunt::UpdateTeleportState(TFLOAT a_fDeltaTime)
         bResult = Unk7F0C21CC();
         if (!bResult) {
             TFLOAT fTime;
-            if (Unk7F0C2930()->Unk7F162694(m_iUnk0C) > 0.0f)
-                fTime = Unk7F0C2930()->Unk7F162694(m_iUnk0C);
+            if (GetStateComponent()->GetStateLength(m_iUnk0C) > 0.0f)
+                fTime = GetStateComponent()->GetStateLength(m_iUnk0C);
             else
-                fTime = Unk7F0C2920()->Unk7F162534(m_iUnk0C);
+                fTime = GetPoseController()->GetPoseLength(m_iUnk0C);
             SetAlpha(m_fUnk6C / fTime);
         }
         break;
@@ -182,16 +182,16 @@ TBOOL ASandGrunt::SetTeleport(const TVector4 &a_rcPosition)
     TVector4 vNormal;
     lbl_80135560->m_bCanSearchPoint = TFALSE;
     TVector4 vPoint = a_rcPosition;
-    TFLOAT fHeight = Unk7F0C2974()->GetHalfSize().y;
+    TFLOAT fHeight = GetCollisionObject()->GetHalfSize().y;
     vPoint.y -= fHeight * 2.0f;
-    if (GetBehaviour()->EntityGroundPosition(&vPoint, fHeight * 4.0f, Unk7F0C2974(), 0) == TFALSE)
+    if (GetBehaviour()->EntityGroundPosition(&vPoint, fHeight * 4.0f, GetCollisionObject(), 0) == TFALSE)
         return TFALSE;
     TVector4 vFrom = vPoint;
     vFrom.y -= fHeight;
     TFLOAT fDistance = 0.1f;
     TFLOAT fStep;
-    if (TUnk7F07DB04::GetSingleton()->Unk7F07C420(vFrom, Unk7F0C2974()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                                  Unk7F0C2974(), TNULL, 2, m_iUnk60, 0x27) != TNULL)
+    if (TUnk7F07DB04::GetSingleton()->Unk7F07C420(vFrom, GetCollisionObject()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
+                                                  GetCollisionObject(), TNULL, 2, m_iUnk60, 0x27) != TNULL)
         return TFALSE;
     m_vTeleport = vPoint;
     return TTRUE;

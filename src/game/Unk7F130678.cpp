@@ -4,7 +4,7 @@
 #include "game/ASimpleVOManager.h"
 #include "game/APlayerEntity.h"
 #include "game/APropTrigger.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class APropTriggerVO : public APropTrigger {
     TDECLARE_CLASS();
@@ -13,8 +13,8 @@ public:
     APropTriggerVO();
     virtual ~APropTriggerVO();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
     virtual TBOOL CanObjectTrigger(TObject *a_pObject);
     virtual void Trigger();
 
@@ -43,9 +43,9 @@ APropTriggerVO::APropTriggerVO() {}
 
 APropTriggerVO::~APropTriggerVO() {}
 
-void APropTriggerVO::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropTriggerVO::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0C23A4(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     const TCHAR *szVoice;
     a_pProperties->Unk7F0C910C(&szVoice, "VO_ID");
     TUnk7F014BB4 *pUnk = fn_7F016020();
@@ -53,9 +53,9 @@ void APropTriggerVO::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     pUnk->Unk7F014E1C(m_iVoiceID);
 }
 
-void APropTriggerVO::Unk7F0C27F4()
+void APropTriggerVO::PostCreate()
 {
-    APropTrigger::Unk7F0C27F4();
+    APropTrigger::PostCreate();
 }
 
 void APropTriggerVO::Trigger()

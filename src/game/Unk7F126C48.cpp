@@ -3,9 +3,9 @@
 #include "toshi/TTextureNames.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AProp.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 
 class APropStamper : public AProp {
@@ -22,13 +22,13 @@ public:
     APropStamper() __asm__("fn_7F126CB8");
     virtual ~APropStamper();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F126E4C");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F126D80");
-    virtual void Unk7F0C2838(const TVector4 &a_rcPosition) __asm__("fn_7F1272F0");
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F1273D4");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F126E4C");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F126D80");
+    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F1272F0");
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F1273D4");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1271C0");
-    virtual void Unk7F0C2284(TVector4 a_vHalfSize) __asm__("fn_7F127224");
-    virtual TVector4 Unk7F0C29C4() __asm__("fn_7F12737C");
+    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F127224");
+    virtual TVector4 GetBasePosition() __asm__("fn_7F12737C");
 
     // Hits the characters in its box.
     void Stamp() __asm__("fn_7F126F44");
@@ -64,9 +64,9 @@ APropStamper::APropStamper()
 
 APropStamper::~APropStamper() {}
 
-void APropStamper::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fInitDelay, "InitDelay");
     a_pProperties->Unk7F0C8E44(&m_fGapDelay, "GapDelay");
     a_pProperties->Unk7F0C8D90(&m_iDamage, "Damage");
@@ -78,7 +78,7 @@ void APropStamper::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     m_fTimer = m_fInitDelay;
 }
 
-void APropStamper::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropStamper::Tick(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_Waiting:
@@ -98,7 +98,7 @@ void APropStamper::Unk7F0C210C(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     Unk7F127220();
 }
 
@@ -109,8 +109,8 @@ void APropStamper::Stamp()
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
-        if (pEntity->Unk7F0C2974() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
-            Unk7F0C2974()->Unk7F083D00(pEntity->Unk7F0C2974()->m_vCenter, pEntity->Unk7F0C2974()->GetHalfSize(), 1, TNULL) == TTRUE) {
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+            GetCollisionObject()->Unk7F083D00(pEntity->GetCollisionObject()->m_vCenter, pEntity->GetCollisionObject()->GetHalfSize(), 1, TNULL) == TTRUE) {
             TVector4 vDirection;
             const TVector4 &rUp = GetTransform().AsBasisVector4(BASISVECTOR_UP);
             if (TVector4::DotProduct3(TVector4::VEC_POSY, rUp) == 1.0f)
@@ -118,7 +118,7 @@ void APropStamper::Stamp()
             else
                 vDirection.Set(rUp.x, rUp.y, rUp.z, 1.0f);
             vDirection.Normalise();
-            TUnk7F1636E4 oHit(0, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+            AAttackMessage oHit(0, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
             AEntityIOPacket oPacket;
             oPacket.m_iUnk0 = 7;
             oPacket.m_pUnk4 = &oHit;
@@ -147,32 +147,32 @@ void APropStamper::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
 
 void APropStamper::Unk7F127220() {}
 
-void APropStamper::Unk7F0C2284(TVector4 a_vHalfSize)
+void APropStamper::SetBBox(TVector4 a_vHalfSize)
 {
-    AProp::Unk7F0C2284(a_vHalfSize);
+    AProp::SetBBox(a_vHalfSize);
     m_fUnk68 = a_vHalfSize.Magnitude();
-    Unk7F0C2974()->SetHalfSize(a_vHalfSize);
-    Unk7F0C2974()->m_iUnk8C = -0xb1;
+    GetCollisionObject()->SetHalfSize(a_vHalfSize);
+    GetCollisionObject()->m_iUnk8C = -0xb1;
 }
 
-void APropStamper::Unk7F0C2838(const TVector4 &a_rcPosition)
+void APropStamper::SetPosition(const TVector4 &a_rcPosition)
 {
-    AProp::Unk7F0C2838(a_rcPosition);
-    Unk7F0C2974()->SetCenter(Unk7F0C29C4());
+    AProp::SetPosition(a_rcPosition);
+    GetCollisionObject()->SetCenter(GetBasePosition());
 }
 
-TVector4 APropStamper::Unk7F0C29C4()
+TVector4 APropStamper::GetBasePosition()
 {
-    return ABaseEntity::Unk7F0C29C4();
+    return ABaseEntity::GetBasePosition();
 }
 
-void APropStamper::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
+void APropStamper::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    AProp::Unk7F0C289C(a_rcMatrix);
-    if (Unk7F0C2974()->IsOriented()) {
+    AProp::SetMatrix(a_rcMatrix);
+    if (GetCollisionObject()->IsOriented()) {
         TMatrix44 oMatrix = a_rcMatrix;
         oMatrix.ClearTranslation();
-        Unk7F0C2974()->SetMatrix(oMatrix);
+        GetCollisionObject()->SetMatrix(oMatrix);
     }
 }
 

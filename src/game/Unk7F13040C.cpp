@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class APropWaterSoak : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -12,7 +12,7 @@ public:
 
     APropWaterSoak();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT Unk7F0C2990() { return TTRUE; }
 
@@ -32,9 +32,9 @@ APropWaterSoak::APropWaterSoak() {}
 
 APropWaterSoak::~APropWaterSoak() {}
 
-void APropWaterSoak::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropWaterSoak::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
 }
 
 void APropWaterSoak::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)

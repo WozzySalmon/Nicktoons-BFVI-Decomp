@@ -40,7 +40,7 @@ public:
     ASam() __asm__("fn_7F116F04");
     virtual ~ASam();
 
-    void Unk7F0C23A4(void *a_pArg) __asm__("fn_7F0C23A4");
+    void ProcessParams(void *a_pArg) __asm__("fn_7F0C23A4");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
 
@@ -108,7 +108,7 @@ public:
     virtual void Vfn_22() __asm__("fn_7F101A4C");
     virtual void Vfn_23() __asm__("Unk7F0C4A08__11ACharEntity");
     virtual void Vfn_24() __asm__("Unk7F10C1AC__13APlayerEntity");
-    virtual void Vfn_25() __asm__("Unk7F0C2988__11ABaseEntity");
+    virtual void Vfn_25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void Vfn_26() __asm__("fn_7F0C2284");
     virtual void Vfn_27() __asm__("fn_7F0C29C4");
     virtual void Vfn_28() __asm__("Unk7F0C2990__11ABaseEntity");
@@ -341,7 +341,7 @@ TObject *ASamPeelerSuit::CreateTObjectInPlace(void *a_pPtr) {
     return (TObject *)new (a_pPtr) ASamPeelerSuit();
 }
 
-void ASamPeelerSuit::Unk7F11A834(void *a_pArg) { Unk7F0C23A4(a_pArg); }
+void ASamPeelerSuit::Unk7F11A834(void *a_pArg) { ProcessParams(a_pArg); }
 
 TINT ASamPeelerSuit::Unk7F11B294(TINT a_iValue) const {
     return a_iValue == 0x19 || a_iValue == 0x1c;

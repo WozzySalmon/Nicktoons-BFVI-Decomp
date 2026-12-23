@@ -20,9 +20,9 @@ public:
     AInsectGuard();
     virtual ~AInsectGuard();
 
-    virtual void Unk7F0C27F8();
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void OnDataLoad();
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

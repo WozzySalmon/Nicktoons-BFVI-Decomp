@@ -19,7 +19,7 @@ extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 static AConsoleVar s_cvBehaviourShowEnemy("behaviour_show_enemy", false);
 
 AAIBehaviour::AAIBehaviour(ABaseEntity *a_pEntity)
-    : TUnk7F0C4B38(a_pEntity), m_fScheduleTimer(0.0f), m_pSelectedEnemy(TNULL), m_iAttackType(-1), m_fAttackedTimer(0.0f)
+    : AEntityComponent(a_pEntity), m_fScheduleTimer(0.0f), m_pSelectedEnemy(TNULL), m_iAttackType(-1), m_fAttackedTimer(0.0f)
 {
 }
 
@@ -32,9 +32,9 @@ AAIBehaviour::~AAIBehaviour()
     }
 }
 
-void AAIBehaviour::Unk7F0C4B90()
+void AAIBehaviour::ResetComponent()
 {
-    m_uiUnk04 = GetCharOwner()->m_iUnk120 ^ 1;
+    m_bEnabled = GetCharOwner()->m_iUnk120 ^ 1;
     m_uiUnk10 = 0;
     m_uiFlags = 0;
     m_pSelectedEnemy = TNULL;
@@ -49,7 +49,7 @@ void AAIBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
         m_fScheduleTimer = GetAttackedTimeOut();
 }
 
-void AAIBehaviour::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void AAIBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fScheduleTimer > 0.0f)
         m_fScheduleTimer -= a_fDeltaTime;
@@ -302,7 +302,7 @@ TBOOL AAIBehaviour::FaceEntity(ABaseEntity *a_pEntity, TBOOL a_bInstant)
         GetCharOwner()->GetMotor()->SetFacing(vFacing);
         return TTRUE;
     }
-    return !GetCharOwner()->Unk7F0C2928()->GetNavigator()->FaceDirection(vFacing);
+    return !GetCharOwner()->GetPathfinding()->GetNavigator()->FaceDirection(vFacing);
 }
 
 TBOOL AAIBehaviour::GetOptimalAttackPosition(TVector4 &a_rvOutPosition)
@@ -336,7 +336,7 @@ TBOOL AAIBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, T
     // A character in the air: the ground under it.
     TBOOL bOnGround = ((ACharEntity *)a_pEntity)->GetMotor()->IsOnGround(g_fOnGroundTime);
     *a_pPoint = a_pEntity->GetPosition();
-    if (!bOnGround && !EntityGroundPosition(a_pPoint, a_fGroundDistance, a_pEntity->Unk7F0C2974(), 0))
+    if (!bOnGround && !EntityGroundPosition(a_pPoint, a_fGroundDistance, a_pEntity->GetCollisionObject(), 0))
         return TFALSE;
     return TTRUE;
 }

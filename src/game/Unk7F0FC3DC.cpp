@@ -11,9 +11,9 @@ AVegieBruteBehaviour::AVegieBruteBehaviour(ABaseEntity *a_pEntity)
 
 AVegieBruteBehaviour::~AVegieBruteBehaviour() {}
 
-void AVegieBruteBehaviour::Unk7F0C4B90()
+void AVegieBruteBehaviour::ResetComponent()
 {
-    AEnemyBehaviour::Unk7F0C4B90();
+    AEnemyBehaviour::ResetComponent();
     m_iNumRecoils = 0;
 }
 

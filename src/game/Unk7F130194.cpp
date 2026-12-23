@@ -1,7 +1,7 @@
 // Unit game/Unk7F130194: class APropAIBarrier.
 #include <new>
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class APropAIBarrier : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -11,7 +11,7 @@ public:
 
     APropAIBarrier();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
 
     TBOOL m_bBlockNPC;
@@ -35,9 +35,9 @@ APropAIBarrier::APropAIBarrier()
 
 APropAIBarrier::~APropAIBarrier() {}
 
-void APropAIBarrier::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropAIBarrier::ProcessParams(AEntityParams *a_pProperties)
 {
-    ABaseEntity::Unk7F0C23A4(a_pProperties);
+    ABaseEntity::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bBlockNPC, "BlockNPC");
     a_pProperties->Unk7F0C8EF8(&m_bBlockEnemies, "BlockEnemies");
 
@@ -47,7 +47,7 @@ void APropAIBarrier::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     if (m_bBlockEnemies != TFALSE)
         iFlags |= 2;
 
-    Unk7F0C2974()->m_iUnk8C = iFlags;
+    GetCollisionObject()->m_iUnk8C = iFlags;
 }
 
 void APropAIBarrier::HandleEntityIO(ABaseEntity *, const AEntityIOPacket &) {}

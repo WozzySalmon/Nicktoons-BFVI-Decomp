@@ -44,18 +44,18 @@ void ACrustyArmoured::CreateBehaviour() { m_pBehaviour = new ACrustyArmouredBeha
 
 void ACrustyArmoured::CreateSchedule() { m_pSchedule = new ACrustyArmouredSchedule(this); }
 
-void ACrustyArmoured::Unk7F0C211C()
+void ACrustyArmoured::Create()
 {
-    AEnemy::Unk7F0C211C();
-    m_iArmNode = Unk7F0C2918()->m_pModelInstance->GetNode("CB_ArmForeR");
-    m_iShellNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_ShellLocator");
+    AEnemy::Create();
+    m_iArmNode = GetModelComponent()->m_pModelInstance->GetNode("CB_ArmForeR");
+    m_iShellNode = GetModelComponent()->m_pModelInstance->GetNode("ch_ShellLocator");
 }
 
 void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     if (a_bActive) {
-        GetSchedule()->Unk7F0C4B90();
+        GetSchedule()->ResetComponent();
         m_pTargetShell = TNULL;
         m_iUnk1F8 = 0;
         APropCrustyShell *pShell = GetFreeShell();
@@ -71,18 +71,18 @@ void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
                 vFacing.w = 1.0f;
                 m_bHiding = TTRUE;
                 SetState(STATE_Hide);
-                GetMotor()->m_uiUnk04 = 0;
-                m_pShell->Unk7F0C2838(GetPosition());
-                m_pShell->Unk7F0C2870(vFacing);
+                GetMotor()->m_bEnabled = 0;
+                m_pShell->SetPosition(GetPosition());
+                m_pShell->SetFacing(vFacing);
                 m_pEyes->m_uiUnk5C |= 1;
             } else {
                 TMatrix44 oMatrix;
-                Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
+                GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
                 TVector4 vPosition = oMatrix.GetTranslation();
-                m_pShell->Unk7F0C2838(vPosition);
+                m_pShell->SetPosition(vPosition);
                 TVector4 vFacing = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
                 vFacing.w = 1.0f;
-                m_pShell->Unk7F0C2870(vFacing);
+                m_pShell->SetFacing(vFacing);
                 m_bHiding = TFALSE;
                 SetState(STATE_Appear);
             }
@@ -92,21 +92,21 @@ void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
     }
 }
 
-void ACrustyArmoured::Unk7F0C27F8()
+void ACrustyArmoured::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
-void ACrustyArmoured::Unk7F0C27F4()
+void ACrustyArmoured::PostCreate()
 {
-    AEnemy::Unk7F0C27F4();
+    AEnemy::PostCreate();
     m_iLookAnim = m_pEyes->m_pUnk48->Unk7F028700("Look");
 }
 
-void ACrustyArmoured::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->Unk7F0286CC(m_iLookAnim))
         m_pEyes->m_pUnk48->Unk7F028614(m_iLookAnim, 0.15f, 1.0f, 1.0f);
     if (m_pShell) {
@@ -115,21 +115,21 @@ void ACrustyArmoured::Unk7F0C210C(TFLOAT a_fDeltaTime)
                 GetSchedule()->StartSchedule(25);
                 m_bHiding = TFALSE;
             }
-            Unk7F0C2838(m_pShell->GetPosition());
+            SetPosition(m_pShell->GetPosition());
         } else {
             TVector4 vPosition;
             if ((GetFlags() & 0xE00) == 0x800) {
                 TMatrix44 oMatrix;
-                Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
+                GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
                 oMatrix.RotateY(-g_fHalfPi);
                 oMatrix.RotateZ(g_fHalfPi);
-                m_pShell->Unk7F0C289C(oMatrix);
+                m_pShell->SetMatrix(oMatrix);
                 vPosition = oMatrix.GetTranslation();
             } else {
                 vPosition = GetPosition();
                 vPosition.y -= GetHalfSize().y * 2.0f;
             }
-            m_pShell->Unk7F0C2838(vPosition);
+            m_pShell->SetPosition(vPosition);
         }
     }
     if (!m_pShell && !m_pTargetShell && !IsDead()) {
@@ -147,9 +147,9 @@ void ACrustyArmoured::Unk7F0C210C(TFLOAT a_fDeltaTime)
     }
 }
 
-void ACrustyArmoured::Unk7F0C2970()
+void ACrustyArmoured::PreRenderUpdate()
 {
-    AEnemy::Unk7F0C2970();
+    AEnemy::PreRenderUpdate();
     m_pEyes->SetMatrix(m_oMatrix);
 }
 
@@ -157,12 +157,12 @@ void ACrustyArmoured::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case ACrustyArmouredSchedule::TASK_GotoShell:
-        Unk7F0C2974()->m_iUnk8C = ~0x2B0;
+        GetCollisionObject()->m_iUnk8C = ~0x2B0;
         SetState(STATE_Run);
         break;
     case ACrustyArmouredSchedule::TASK_PickUpShell:
         SetState(STATE_PickUpStart);
-        Unk7F0C2974()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iUnk8C = ~0xB0;
         break;
     }
     AEnemy::StartStatesForTask(a_eTask);
@@ -180,22 +180,22 @@ TBOOL ACrustyArmoured::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
     }
 }
 
-void ACrustyArmoured::Unk7F0C29C0(TINT a_iState)
+void ACrustyArmoured::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Throw:
         Unk118();
         break;
     case STATE_Hide:
-        Unk7F0C2808(TFALSE);
+        SetVisible(TFALSE);
         m_iUnk60 = 0;
         m_pCollision->m_iUnk8C = 0;
         break;
     case STATE_Appear:
-        Unk7F0C2808(TTRUE);
+        SetVisible(TTRUE);
         m_iUnk60 = 2;
         m_pCollision->m_iUnk8C = ~0xB0;
-        GetMotor()->m_uiUnk04 = 1;
+        GetMotor()->m_bEnabled = 1;
         CheckMeleeCollision(0.0f, 6, 23, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
         break;
@@ -204,13 +204,13 @@ void ACrustyArmoured::Unk7F0C29C0(TINT a_iState)
         UpdateJump(0.0f);
         break;
     case STATE_PickUp: {
-        m_pTargetShell->Unk7F0C2974()->m_iUnk8C = 0;
+        m_pTargetShell->GetCollisionObject()->m_iUnk8C = 0;
         m_pTargetShell->m_iUnk60 = 0;
-        Unk7F0C2838(m_pTargetShell->GetPosition());
+        SetPosition(m_pTargetShell->GetPosition());
         TVector4 vFacing = m_pTargetShell->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
         vFacing.w = 1.0f;
         vFacing.NormaliseXZ();
-        Unk7F0C2870(vFacing);
+        SetFacing(vFacing);
         break;
     }
     case STATE_PickUpEnd:
@@ -224,12 +224,12 @@ void ACrustyArmoured::Unk7F0C29C0(TINT a_iState)
         LaunchJump(TFALSE);
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
 
-void ACrustyArmoured::Unk7F0C29BC(TINT a_iState)
+void ACrustyArmoured::OnLeaveState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Hide:
@@ -239,7 +239,7 @@ void ACrustyArmoured::Unk7F0C29BC(TINT a_iState)
         ThrowBoomerang();
         break;
     default:
-        AEnemy::Unk7F0C29BC(a_iState);
+        AEnemy::OnLeaveState(a_iState);
         break;
     }
 }
@@ -353,7 +353,7 @@ void ACrustyArmoured::ThrowBoomerang()
         m_pBoomerang->m_uiProjectileFlags |= 1;
         m_pBoomerang->m_uiProjectileFlags |= 2;
         TMatrix44 oMatrix;
-        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iArmNode, &oMatrix);
+        GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iArmNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();
         m_pBoomerang->SetPosition(vPosition);
         m_pBoomerang->Launch();
@@ -470,7 +470,7 @@ void ACrustyArmoured::FindShell()
                 TVector4 vDirection;
                 vDirection = ms_ppShells[i]->GetPosition() - GetEyePosition();
                 vDirection.Normalise();
-                TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetEyePosition(), vDirection, fHitDistance, Unk7F0C2974(), TNULL, 0, ~0xB0, 39);
+                TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetEyePosition(), vDirection, fHitDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
                 if (!pHit || pHit->m_pOwner == ms_ppShells[i]) {
                     fClosest = fDistance;
                     pClosest = ms_ppShells[i];
@@ -511,11 +511,11 @@ void ACrustyArmoured::FindOtherShell()
     FindShell();
 }
 
-TVector4 ACrustyArmoured::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 ACrustyArmoured::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 {
     if (m_bHiding)
         return TVector4::VEC_ZERO;
-    return AEnemy::Unk7F0C293C(a_pUnk, a_pEntity);
+    return AEnemy::GetReactionForce(a_pUnk, a_pEntity);
 }
 
 const TCHAR *ACrustyArmoured::GetModelName() { return GetData()->m_szModelName; }

@@ -10,8 +10,8 @@ public:
     APropCheckpoint();
     virtual ~APropCheckpoint();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT m_iUnkA0; // 0xA0: whether it has been reached

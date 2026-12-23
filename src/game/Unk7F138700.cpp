@@ -6,7 +6,7 @@
 #include "game/TUnk7F013714.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropCoconuke.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F11B5E0.h"
 #include "game/TUnk7F13509CData.h"
 #include "game/TUnk80135250.h"
@@ -33,9 +33,9 @@ APropCoconuke::~APropCoconuke()
     delete m_pExplosion;
 }
 
-void APropCoconuke::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropCoconuke::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fDamageRadius, "DamageRadius");
     a_pProperties->Unk7F0C8D90(&m_iDamage, "Damage");
     a_pProperties->Unk7F0C8D90(&m_iRecoil, "Recoil");
@@ -50,19 +50,19 @@ void APropCoconuke::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
         m_iSoundID = 84;
 }
 
-void APropCoconuke::Unk7F0C27F4()
+void APropCoconuke::PostCreate()
 {
-    AProp::Unk7F0C27F4();
+    AProp::PostCreate();
     m_pExplosion = new TUnk7F11B5E0(this, m_fDamageRadius, m_iDamage, m_iRecoil);
     m_iUnk60 = 0;
-    ((TUnk7F13509CData *)Unk7F0C2974())->m_iUnk8C = 0;
-    Unk7F0C2808(TFALSE);
+    ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;
+    SetVisible(TFALSE);
     Unk7F0C2134(0);
 }
 
-void APropCoconuke::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     if (!m_bActive)
         return;
     if (m_pExplosion->m_iState == TUnk7F11B5E0::State_Done)
@@ -89,11 +89,11 @@ void APropCoconuke::Unk7F0C210C(TFLOAT a_fDeltaTime)
             m_eState = State_Idle;
             fn_7F0159FC(58, vPosition, -1, -1.0f);
         }
-        Unk7F0C2838(vPosition);
+        SetPosition(vPosition);
         break;
     }
     }
-    m_pExplosion->Unk7F0C4B8C(a_fDeltaTime);
+    m_pExplosion->Tick(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
     TBOOL bShow = TFALSE;
     if (m_eState == State_Idle && IsFlagged(1 << 2) && (m_pFlags->m_uFlags & 0xE00) == 0x800)
@@ -104,19 +104,19 @@ void APropCoconuke::Unk7F0C210C(TFLOAT a_fDeltaTime)
 void APropCoconuke::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     if (m_eState != State_Falling)
-        m_pExplosion->Unk7F0C4B9C(a_pEntity, a_rPacket);
+        m_pExplosion->HandleEntityIO(a_pEntity, a_rPacket);
 }
 
 void APropCoconuke::Unk7F138CD8()
 {
     m_pFlags->m_uFlags &= ~0x100;
     m_eState = State_Idle;
-    Unk7F0C2808(TFALSE);
+    SetVisible(TFALSE);
     Unk7F0C2134(0);
     TVector4 vPosition = m_oMatrix.GetTranslation();
     vPosition.y -= m_oVec50.y;
     Unk7F138DA4(vPosition);
-    m_pExplosion->Unk7F0C4B90();
+    m_pExplosion->ResetComponent();
     m_bActive = TFALSE;
 }
 
@@ -132,13 +132,13 @@ void APropCoconuke::Unk7F138DA4(const TVector4 &a_rcPosition)
 
 void APropCoconuke::Unk7F138EA0(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOAT a_fTime)
 {
-    Unk7F0C289C(TMatrix44::IDENTITY);
-    Unk7F0C2838(a_rcPos);
-    Unk7F0C2808(TTRUE);
+    SetMatrix(TMatrix44::IDENTITY);
+    SetPosition(a_rcPos);
+    SetVisible(TTRUE);
     Unk7F0C2134(1);
     m_vVelocity = a_rcDir;
     m_iUnk60 = 0;
-    ((TUnk7F13509CData *)Unk7F0C2974())->m_iUnk8C = 0;
+    ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;
     m_bActive = TTRUE;
     m_fGroundY = a_fTime;
     m_eState = State_Falling;

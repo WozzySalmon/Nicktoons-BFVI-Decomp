@@ -20,9 +20,9 @@ public:
     ASandGrunt();
     virtual ~ASandGrunt();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual void StartStatesForTask(TINT a_eTask);
     virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime);
     // a_bUnk: it stays hidden.
@@ -50,9 +50,9 @@ public:
 
 inline TFLOAT ASandGrunt::GetStateTime(TINT a_iState)
 {
-    if (Unk7F0C2930()->Unk7F162694(a_iState) > 0.0f)
-        return Unk7F0C2930()->Unk7F162694(a_iState);
-    return Unk7F0C2920()->Unk7F162534(a_iState);
+    if (GetStateComponent()->GetStateLength(a_iState) > 0.0f)
+        return GetStateComponent()->GetStateLength(a_iState);
+    return GetPoseController()->GetPoseLength(a_iState);
 }
 
 #endif

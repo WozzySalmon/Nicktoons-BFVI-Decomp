@@ -1,7 +1,7 @@
 // Unit 0x7F0E7890-0x7F0E7CCC: AEnemyWrapper, a place in the level where an enemy comes from.
 #include <new>
 #include "game/AEnemyWrapper.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk80135560.h"
 
@@ -24,9 +24,9 @@ AEnemyWrapper::AEnemyWrapper()
 
 AEnemyWrapper::~AEnemyWrapper() {}
 
-void AEnemyWrapper::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void AEnemyWrapper::ProcessParams(AEntityParams *a_pProperties)
 {
-    ABaseEntity::Unk7F0C23A4(a_pProperties);
+    ABaseEntity::ProcessParams(a_pProperties);
     TINT iType;
     a_pProperties->Unk7F0C8D90(&iType, "EnemyType");
     m_iEnemyType = iType;

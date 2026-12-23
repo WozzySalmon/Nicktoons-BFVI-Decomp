@@ -61,19 +61,19 @@ APlayerBehaviour::~APlayerBehaviour()
 {
 }
 
-void APlayerBehaviour::Unk7F0C4B90()
+void APlayerBehaviour::ResetComponent()
 {
     m_pSchedule = GetPlayer()->GetSchedule();
     TUnk7F14A068 *pTeleport = &m_oTeleport;
     if (pTeleport->m_bActive)
         pTeleport->Unk7F14A220();
-    AAIBehaviour::Unk7F0C4B90();
+    AAIBehaviour::ResetComponent();
 }
 
-void APlayerBehaviour::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     m_fTeleportTimer = !IsPlaying(GetEntity()) ? m_fTeleportTimer - a_fDeltaTime : lbl_80135580->m_fUnkEC;
-    AAIBehaviour::Unk7F0C4B8C(a_fDeltaTime);
+    AAIBehaviour::Tick(a_fDeltaTime);
 }
 
 void APlayerBehaviour::UpdateEnvironment()
@@ -149,7 +149,7 @@ TFLOAT APlayerBehaviour::Unk7F16609C()
     return lbl_80135580->m_fUnkE8;
 }
 
-void APlayerBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iUnk0) {
     case 5:
@@ -448,10 +448,10 @@ TBOOL APlayerBehaviour::Unk7F166F64()
     return Unk7F166E50(m_pSelectedEnemy->GetPosition(), 0);
 }
 
-TUINT32 APlayerBehaviour::Unk7F0C4B94() const
+TUINT32 APlayerBehaviour::IsEnabled() const
 {
     TBOOL bEnabled = TFALSE;
-    if (!AStaticCVars::cvDisablePlayerAI.GetBool() && m_uiUnk04)
+    if (!AStaticCVars::cvDisablePlayerAI.GetBool() && m_bEnabled)
         bEnabled = TTRUE;
     return bEnabled;
 }

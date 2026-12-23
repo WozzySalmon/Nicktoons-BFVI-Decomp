@@ -6,7 +6,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AInvisibleEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk80135554.h"
 
@@ -22,11 +22,11 @@ AAIHint::AAIHint()
 
 AAIHint::~AAIHint() {}
 
-void AAIHint::Unk7F0C27F4() {}
+void AAIHint::PostCreate() {}
 
-void AAIHint::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
+void AAIHint::ProcessParams(AEntityParams *a_pProps)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProps);
+    AInvisibleEntity::ProcessParams(a_pProps);
 
     TINT iCondition;
     a_pProps->Unk7F0C908C(&iCondition, "Condition");

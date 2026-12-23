@@ -25,8 +25,8 @@ TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
                                                 TVector4::VEC_ZERO) != 0)
             return TFALSE;
         ACharEntity *pOwner = (ACharEntity *)m_pOwner;
-        APathfindingComponent *pPathfinding = pOwner->Unk7F0C2928();
-        pPathfinding->m_iCollisionFlags = pOwner->Unk7F0C2928()->GetCollisionFlags() | 0x20;
+        APathfindingComponent *pPathfinding = pOwner->GetPathfinding();
+        pPathfinding->m_iCollisionFlags = pOwner->GetPathfinding()->GetCollisionFlags() | 0x20;
         switch (pPathfinding->GetMoveProbe()->CheckGroundMove(pOwner->GetPosition(), vPoint, pPathfinding->GetCollisionFlags())) {
         case 0:
         case 2:
@@ -88,7 +88,7 @@ void ARockMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
             break;
         }
         ABaseEntity *pOwner = GetEntity();
-        pOwner->Unk7F0C2838(pOwner->GetPosition() + m_vVelocity * a_fDeltaTime);
+        pOwner->SetPosition(pOwner->GetPosition() + m_vVelocity * a_fDeltaTime);
         break;
     }
     case 2:

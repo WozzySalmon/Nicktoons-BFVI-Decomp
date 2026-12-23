@@ -5,7 +5,7 @@
 #include "toshi/TObject.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropDoor.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class APropSwitchPressure : public AProp {
     TDECLARE_CLASS();
@@ -23,8 +23,8 @@ public:
     APropSwitchPressure() __asm__("fn_7F1279D4");
     virtual ~APropSwitchPressure();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F127B78");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F127AA0");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F127B78");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F127AA0");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F127CE4");
     virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity) __asm__("fn_7F127E50");
 
@@ -63,9 +63,9 @@ APropSwitchPressure::APropSwitchPressure()
 
 APropSwitchPressure::~APropSwitchPressure() {}
 
-void APropSwitchPressure::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropSwitchPressure::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
     a_pProperties->Unk7F0C8E44(&m_fDeactivationDelay, "DeactivationDelay");
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnRelease, "TriggerOnRelease");
@@ -77,9 +77,9 @@ void APropSwitchPressure::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     m_iReleaseAnim = Unk7F0CB0E4("anim_release");
 }
 
-void APropSwitchPressure::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     m_fPressTimer -= a_fDeltaTime;
     if (m_fPressTimer < 0.0f) {
         if (m_eState == STATE_Pressed) {

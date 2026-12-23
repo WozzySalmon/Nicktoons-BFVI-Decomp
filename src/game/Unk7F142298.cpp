@@ -4,7 +4,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AWildBoar.h"
 #include "game/AWildBoarBehaviour.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 
 AWildBoarBehaviour::AWildBoarBehaviour(ABaseEntity *a_pEntity)
     : AEnemyBehaviour(a_pEntity)
@@ -13,13 +13,13 @@ AWildBoarBehaviour::AWildBoarBehaviour(ABaseEntity *a_pEntity)
 
 AWildBoarBehaviour::~AWildBoarBehaviour() {}
 
-void AWildBoarBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+void AWildBoarBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iUnk0) {
     case 5:
     case 7:
         JustBeenAttacked(a_pEntity);
-        ((ACharEntity *)m_pOwner)->SetRecoil(1, ((TUnk7F1636E4 *)a_rPacket.m_pUnk4)->m_vDirection);
+        ((ACharEntity *)m_pOwner)->SetRecoil(1, ((AAttackMessage *)a_rPacket.m_pUnk4)->m_vDirection);
         ((ACharEntity *)m_pOwner)->GetSchedule()->StartSchedule(BASESCHEDULE_Recoil);
         break;
     }

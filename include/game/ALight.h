@@ -54,9 +54,9 @@ class ALight : public ABaseEntity {
 public:
     ALight();
     virtual ~ALight();
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C2970();
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PreRenderUpdate();
     virtual void Unk36();                          // looks for the entities in range
     virtual void Unk37(ABaseEntity *a_pEntity) = 0; // lights an entity
     virtual void Unk38() = 0;

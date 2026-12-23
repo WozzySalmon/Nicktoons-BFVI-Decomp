@@ -4,9 +4,9 @@
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0CFlags.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
-void fn_7F0C8D90(TUnk7F069E78 *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
+void fn_7F0C8D90(AEntityParams *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("Unk7F0C8D90__13AEntityParamsPiPCc");
 
 TClass *APropClimbable::GetClass() const { return &ms_oClass; }
 TObject *APropClimbable::CreateTObject() { return (TObject *)new APropClimbable(); }
@@ -24,18 +24,18 @@ APropClimbable::APropClimbable() {
 
 APropClimbable::~APropClimbable() {}
 
-void APropClimbable::Unk7F0C23A4(TUnk7F069E78 *a_pReader) {
-    AInvisibleEntity::Unk7F0C23A4(a_pReader);
+void APropClimbable::ProcessParams(AEntityParams *a_pReader) {
+    AInvisibleEntity::ProcessParams(a_pReader);
     m_iType = 0;
     fn_7F0C8D90(a_pReader, &m_iType, "Type");
 }
 
-void APropClimbable::Unk7F0C27F4() {
-    Unk7F0C2974()->m_iUnk8C = -1;
+void APropClimbable::PostCreate() {
+    GetCollisionObject()->m_iUnk8C = -1;
 }
 
-void APropClimbable::Unk7F0C210C(TFLOAT a_fValue) {
-    AInvisibleEntity::Unk7F0C210C(a_fValue);
+void APropClimbable::Tick(TFLOAT a_fValue) {
+    AInvisibleEntity::Tick(a_fValue);
 }
 
 void APropClimbable::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) {}

@@ -7,7 +7,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AProjectileSeedPod.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 
 TClass *AProjectileSeedPod::GetClass() const { return &ms_oClass; }
@@ -34,7 +34,7 @@ void AProjectileSeedPod::OnHitWorld(TUnk7F15C448Result *a_pHit)
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         ABaseEntity *pOwner = m_pOwner;
-        if (pOwner == pEntity || pEntity->Unk7F0C2974() == TNULL)
+        if (pOwner == pEntity || pEntity->GetCollisionObject() == TNULL)
             continue;
         // A player's pod bursts on enemies, an enemy's on players.
         if ((m_pOwner->GetFlags() & 0x10) && !pEntity->IsFlagged(0x20) && !pEntity->IsFlagged(0x40))

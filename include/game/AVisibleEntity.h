@@ -12,15 +12,15 @@ public:
     AVisibleEntity() __asm__("fn_7F0CBD9C");
     virtual ~AVisibleEntity();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F0CC0A4");
-    virtual void Unk7F0C27F0(TINT a_iUnk) __asm__("fn_7F0CC204");
-    virtual void Unk7F0C211C() __asm__("fn_7F0CBEE0");
-    virtual void Unk7F0C2808(TBOOL a_bVisible) __asm__("fn_7F0CC2B0");
-    virtual AEntityModelComponent *Unk7F0C2918() __asm__("fn_7F0CC3F0");
-    virtual TUnk7F162148 *Unk7F0C2920() __asm__("fn_7F0CC3F8");
-    virtual TUnk7F162610 *Unk7F0C2930() __asm__("fn_7F0CC400");
-    virtual void Unk7F0C2970() __asm__("fn_7F0CC1B8");
-    virtual TUnk7F162774 *Unk7F0CC408() __asm__("fn_7F0CC408");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0CC0A4");
+    virtual void OnLODChanging(TINT a_iUnk) __asm__("fn_7F0CC204");
+    virtual void Create() __asm__("fn_7F0CBEE0");
+    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F0CC2B0");
+    virtual AEntityModelComponent *GetModelComponent() __asm__("fn_7F0CC3F0");
+    virtual AEntityPoseController *GetPoseController() __asm__("fn_7F0CC3F8");
+    virtual AEntityStateComponent *GetStateComponent() __asm__("fn_7F0CC400");
+    virtual void PreRenderUpdate() __asm__("fn_7F0CC1B8");
+    virtual AFXBreakpointComponent *Unk7F0CC408() __asm__("fn_7F0CC408");
     virtual const TCHAR *GetModelName() = 0;
 
     void Unk7F0CBF2C() __asm__("fn_7F0CBF2C");
@@ -29,9 +29,9 @@ public:
     void Unk7F0CC058() __asm__("fn_7F0CC058");
 
     AEntityModelComponent *m_pModelComponent; // 0x90
-    TUnk7F162148 *m_pUnk94;                   // 0x94
-    TUnk7F162610 *m_pUnk98;                   // 0x98
-    TUnk7F162774 m_oUnk9C;                    // 0x9C
+    AEntityPoseController *m_pUnk94;                   // 0x94
+    AEntityStateComponent *m_pUnk98;                   // 0x98
+    AFXBreakpointComponent m_oUnk9C;                    // 0x9C
     // Set while the model still has to be shown or hidden.
     TBOOL m_bVisibilityChanged;               // 0x118
 };

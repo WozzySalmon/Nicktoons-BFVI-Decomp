@@ -18,12 +18,12 @@ public:
     AGreatCarapaceHead() __asm__("fn_7F0EE074");
     virtual ~AGreatCarapaceHead();
 
-    virtual void Unk7F0C2838(const TVector4 &a_rVec);
-    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
+    virtual void SetPosition(const TVector4 &a_rVec);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TUnk7F082750 *Unk7F0C2974();
-    virtual void Unk7F0C2284(TVector4 a_oVec);
-    virtual TVector4 Unk7F0C29C4();
+    virtual TUnk7F082750 *GetCollisionObject();
+    virtual void SetBBox(TVector4 a_oVec);
+    virtual TVector4 GetBasePosition();
 
     void Unk7F0EE1A0(ABaseEntity *a_pOwner);
 
@@ -55,6 +55,6 @@ void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOP
     }
 }
 
-TUnk7F082750 *AGreatCarapaceHead::Unk7F0C2974() {
+TUnk7F082750 *AGreatCarapaceHead::GetCollisionObject() {
     return m_pEffect94;
 }

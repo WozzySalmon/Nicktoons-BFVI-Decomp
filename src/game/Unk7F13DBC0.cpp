@@ -26,9 +26,9 @@ public:
     APickupAmmo();
     virtual ~APickupAmmo();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F0(TINT a_iUnk);
-    virtual void Unk7F0C2808(TBOOL a_bValue);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void SetVisible(TBOOL a_bValue);
     virtual void Unk7F139FBC();
     virtual TINT Unk7F13CAF8() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
     virtual TINT Unk7F13B5C4() { return ((TPickupData *)GetTypeData())->m_iUnk04; }
@@ -64,9 +64,9 @@ APickupAmmo::~APickupAmmo()
 }
 
 // Keeps the effect at the pickup while it is on the screen.
-void APickupAmmo::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APickupAmmo::Tick(TFLOAT a_fDeltaTime)
 {
-    APickupSolid::Unk7F0C210C(a_fDeltaTime);
+    APickupSolid::Tick(a_fDeltaTime);
     if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlag4()) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
@@ -94,12 +94,12 @@ void APickupAmmo::Unk7F139FBC()
             }
         }
     }
-    Unk7F0C2808(TFALSE);
+    SetVisible(TFALSE);
 }
 
-void APickupAmmo::Unk7F0C2808(TBOOL a_bValue)
+void APickupAmmo::SetVisible(TBOOL a_bValue)
 {
-    APickup::Unk7F0C2808(a_bValue);
+    APickup::SetVisible(a_bValue);
     if (a_bValue == TTRUE) {
         if (m_oEffect.IsFinished()) {
             TMatrix44 oMatrix = TMatrix44::IDENTITY;
@@ -112,11 +112,11 @@ void APickupAmmo::Unk7F0C2808(TBOOL a_bValue)
     }
 }
 
-void APickupAmmo::Unk7F0C27F0(TINT a_iUnk)
+void APickupAmmo::OnLODChanging(TINT a_iUnk)
 {
     if (a_iUnk != 0x800) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();
     }
-    APickup::Unk7F0C27F0(a_iUnk);
+    APickup::OnLODChanging(a_iUnk);
 }

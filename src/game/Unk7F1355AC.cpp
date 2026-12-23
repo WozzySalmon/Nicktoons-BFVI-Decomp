@@ -3,7 +3,7 @@
 #include "game/ACharEntity.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropFXSurface.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUnk7F18EDFC.h"
@@ -26,9 +26,9 @@ APropFXSurface::~APropFXSurface()
     RemoveAllVisitors();
 }
 
-void APropFXSurface::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropFXSurface::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
     const TCHAR *szEffect = TNULL;
     a_pProperties->Unk7F0C910C(&szEffect, "EnterEffectName");
     if (szEffect && TStringManager::String8Length(szEffect)) {
@@ -60,8 +60,8 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         return;
     if (!a_pCaller->IsA(&ACharEntity::ms_oClass))
         return;
-    if (!fn_7F18F8C0(a_pCaller->Unk7F0C29C4(), a_pCaller->GetHalfSize(), Unk7F0C2974()->GetCenter(), Unk7F0C2974()->m_oMatrix,
-                     Unk7F0C2974()->GetHalfSize()))
+    if (!fn_7F18F8C0(a_pCaller->GetBasePosition(), a_pCaller->GetHalfSize(), GetCollisionObject()->GetCenter(), GetCollisionObject()->m_oMatrix,
+                     GetCollisionObject()->GetHalfSize()))
         return;
     if (a_pCaller->IsFlagged(4)) {
         T2DList<Visitor>::Iterator it = m_oVisitors.Begin();
@@ -95,9 +95,9 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
     }
 }
 
-void APropFXSurface::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropFXSurface::Tick(TFLOAT a_fDeltaTime)
 {
-    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    AInvisibleEntity::Tick(a_fDeltaTime);
     TBOOL bBusy = TFALSE;
     for (TINT i = 0; i < NUM_SLOTS; i++) {
         if (m_aSlots[i].m_aEffects[EFFECT_Enter].Update(a_fDeltaTime) == TTRUE)
@@ -114,8 +114,8 @@ void APropFXSurface::Unk7F0C210C(TFLOAT a_fDeltaTime)
             ++it;
             TMatrix44 oMatrix;
             if (!(pVisitor->m_pEntity->GetFlags() & 0x2) || !pVisitor->m_pEntity->IsFlagged(4) ||
-                !fn_7F18F8C0(pVisitor->m_pEntity->Unk7F0C29C4(), pVisitor->m_pEntity->GetHalfSize(), Unk7F0C2974()->GetCenter(),
-                             Unk7F0C2974()->m_oMatrix, Unk7F0C2974()->GetHalfSize())) {
+                !fn_7F18F8C0(pVisitor->m_pEntity->GetBasePosition(), pVisitor->m_pEntity->GetHalfSize(), GetCollisionObject()->GetCenter(),
+                             GetCollisionObject()->m_oMatrix, GetCollisionObject()->GetHalfSize())) {
                 if (pVisitor->m_pSlot->m_aEffects[EFFECT_Exit].HasEffect() == TTRUE) {
                     GetEffectMatrix(pVisitor->m_pEntity, oMatrix);
                     pVisitor->m_pSlot->m_aEffects[EFFECT_Exit].TriggerEffect(oMatrix);
@@ -128,9 +128,9 @@ void APropFXSurface::Unk7F0C210C(TFLOAT a_fDeltaTime)
                 ms_oFreeVisitors.PushBack(pVisitor);
             } else {
                 const TVector4 &rcHalfSize = pVisitor->m_pEntity->GetHalfSize();
-                TVector4 vEntity = pVisitor->m_pEntity->Unk7F0C29C4();
+                TVector4 vEntity = pVisitor->m_pEntity->GetBasePosition();
                 // y points down.
-                if (vEntity.y - rcHalfSize.y > Unk7F0C2974()->GetCenter().y - Unk7F0C2974()->GetHalfSize().y) {
+                if (vEntity.y - rcHalfSize.y > GetCollisionObject()->GetCenter().y - GetCollisionObject()->GetHalfSize().y) {
                     // It is all below the surface.
                     if (!pVisitor->m_pSlot->m_aEffects[EFFECT_Inside].IsFinished())
                         pVisitor->m_pSlot->m_aEffects[EFFECT_Inside].Stop();
@@ -169,7 +169,7 @@ void APropFXSurface::GetEffectMatrix(const TVector4 &a_rcPosition, TMatrix44 &a_
 {
     a_rOut = GetTransform();
     TVector4 vPosition = a_rcPosition;
-    vPosition.y = Unk7F0C2974()->GetCenter().y - Unk7F0C2974()->GetHalfSize().y;
+    vPosition.y = GetCollisionObject()->GetCenter().y - GetCollisionObject()->GetHalfSize().y;
     a_rOut.GetTranslation() = vPosition;
 }
 

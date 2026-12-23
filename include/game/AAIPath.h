@@ -2,11 +2,11 @@
 #define GAME_AAIPATH_H
 
 #include "game/AAIWaypoint.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/AEntityComponent.h"
 
 // An AI character's path (OpenToshi's), 0x14 bytes. Code in
 // game/Unk7F152F7C.cpp.
-class AAIPath : public TUnk7F0C4B38 {
+class AAIPath : public AEntityComponent {
 public:
     struct OptimiseParams {
         TFLOAT m_fShortcutDistance;  // 0x0
@@ -15,7 +15,7 @@ public:
         TINT m_iMaxSteps;            // 0xC
     };
 
-    AAIPath(void *a_pOwner);
+    AAIPath(ABaseEntity *a_pOwner);
     virtual ~AAIPath();
 
     void ClearPath();

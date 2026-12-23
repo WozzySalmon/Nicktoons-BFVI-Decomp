@@ -33,12 +33,12 @@ public:
     ARockMonster();
     virtual ~ARockMonster() {}
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F8();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnDataLoad();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TFLOAT Unk7F0C297C();
-    virtual void Unk7F0C29BC(TINT a_iState);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual TFLOAT GetStepUpHeight();
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

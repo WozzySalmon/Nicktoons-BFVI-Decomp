@@ -9,7 +9,7 @@
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F004000.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F087668.h"
@@ -39,14 +39,14 @@ APropHint::~APropHint() {}
 
 inline void APropHint::Hide()
 {
-    Unk7F0C2808(TFALSE);
+    SetVisible(TFALSE);
     Unk7F0C2134(0);
     m_pFlags->m_uFlags |= 0x4000;
 }
 
-void APropHint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropHint::ProcessParams(AEntityParams *a_pProperties)
 {
-    AProp::Unk7F0C23A4(a_pProperties);
+    AProp::ProcessParams(a_pProperties);
     const TCHAR *szText;
     a_pProperties->Unk7F0C910C(&szText, "TextID");
     m_iText = lbl_801352C0->GetStringID(szText);
@@ -81,9 +81,9 @@ void APropHint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
         m_iQuestion = lbl_801352C0->GetStringID(szQuestion);
 }
 
-void APropHint::Unk7F0C27F4()
+void APropHint::PostCreate()
 {
-    AProp::Unk7F0C27F4();
+    AProp::PostCreate();
     TUnk7F086C1C *pGame = lbl_801352C8;
     TBOOL bHidden = m_bStartHidden;
     if (TStringManager::String8Compare(m_szLevelEnd, "") != 0) {
@@ -99,7 +99,7 @@ void APropHint::Unk7F0C27F4()
     if (m_pUnk74 && pGame->Unk7F08AE44(m_pUnk74->m_pBuffer))
         bHidden = TTRUE;
     if (bHidden == TTRUE) {
-        Unk7F0C2974()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iUnk8C = 0;
         Hide();
     }
     m_bCanShowInteractIcon = m_bCanShowInteractIcon && !bHidden;
@@ -121,8 +121,8 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
             m_pFlags->m_uFlags &= ~0x4000;
         }
     } else if (a_rcPacket.m_iUnk0 == 1 && m_bStartHidden == TTRUE && !IsFlagged(4)) {
-        Unk7F0C2974()->m_iUnk8C = ~0xB0;
-        Unk7F0C2808(TTRUE);
+        GetCollisionObject()->m_iUnk8C = ~0xB0;
+        SetVisible(TTRUE);
         Unk7F0C2134(1);
         m_eState = HINTSTATE_Spawn;
         Unk7F0CB134(m_iAnimSpawn, 0.0f, 0.15f, 1.0f, 1.0f);
@@ -147,9 +147,9 @@ void APropHint::StartHint()
         Unk7F0C22DC();
 }
 
-void APropHint::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void APropHint::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0C210C(a_fDeltaTime);
+    AProp::Tick(a_fDeltaTime);
     if (m_bAsking && m_iAnswer) {
         lbl_800AD55C.Unk7F004CA0(0);
         m_bAsking = TFALSE;
@@ -193,20 +193,20 @@ void APropHint::Unk7F0C210C(TFLOAT a_fDeltaTime)
         m_pIcon = TNULL;
     }
     if (IsFlagged(4))
-        m_oShadow.Unk7F09037C(GetPosition(), Unk7F0C2974(), IsFlagged(0x8000));
+        m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
     ShowInteractIcon(m_bCanShowInteractIcon == TTRUE && (GetFlags() & 0xE00) == 0x800 && IsFlagged(4));
     Unk7F134088();
 }
 
-void APropHint::Unk7F0C2808(TBOOL a_bVisible)
+void APropHint::SetVisible(TBOOL a_bVisible)
 {
-    AProp::Unk7F0C2808(a_bVisible);
+    AProp::SetVisible(a_bVisible);
     m_oShadow.SetFlag2(a_bVisible);
 }
 
-void APropHint::Unk7F0C27F0(TINT a_iLOD)
+void APropHint::OnLODChanging(TINT a_iLOD)
 {
-    AProp::Unk7F0C27F0(a_iLOD);
+    AProp::OnLODChanging(a_iLOD);
     if (IsFlagged(4) && m_bHasNews)
         ShowIcon(a_iLOD != 0x800);
 }

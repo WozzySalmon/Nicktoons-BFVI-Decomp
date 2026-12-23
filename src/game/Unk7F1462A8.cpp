@@ -36,10 +36,10 @@ extern const TFLOAT g_fLocalRangeSq __asm__("lbl_80136C3C");
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
 {
-    return a_pEntity->Unk7F0C2928();
+    return a_pEntity->GetPathfinding();
 }
 
-AAINavigator::AAINavigator(void *a_pEntity) : TUnk7F0C4B38(a_pEntity)
+AAINavigator::AAINavigator(ABaseEntity *a_pEntity) : AEntityComponent(a_pEntity)
 {
     m_eState = STATE_None;
     m_pCurrentWaypoint = TNULL;
@@ -93,7 +93,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
         m_fSteerEndTime = fNow + 1.2f;
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
-        GetPathfinding(GetEntity())->GetSteer()->Unk7F0C4B90();
+        GetPathfinding(GetEntity())->GetSteer()->ResetComponent();
     } else if (m_fSteerEndTime < lbl_800AD5A0.m_fTime) {
         m_uiFlags &= ~1;
         m_fSteerEndTime = 0.0f;
@@ -143,7 +143,7 @@ void AAINavigator::CheckProgress()
     }
 }
 
-void AAINavigator::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void AAINavigator::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_eState == STATE_Moving) {
         if (AStaticCVars::cvShowWaypoints.GetBool())
@@ -231,7 +231,7 @@ TBOOL AAINavigator::BuildPathCheckGround(BuildPathState &a_rState, const TVector
         TVector4 vRayStart = a_rvGoal;
         vRayStart.y -= 0.5f;
         TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vRayStart, TVector4::VEC_POSY, fDistance,
-                                                                         GetEntity()->Unk7F0C2974(), TNULL, 0, -0xB1, 0x27);
+                                                                         GetEntity()->GetCollisionObject(), TNULL, 0, -0xB1, 0x27);
         if (pGround == TNULL) {
             Unk7F146AB4(a_rvGoal, 2);
             return TFALSE;
@@ -301,12 +301,12 @@ TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState, TFLOAT a_fRadius,
     return TFALSE;
 }
 
-void AAINavigator::Unk7F0C4B90()
+void AAINavigator::ResetComponent()
 {
     m_pPathFinder = GetPathfinding(GetEntity())->GetPathFinder();
     m_pMotor = GetPathfinding(GetEntity())->GetMotor();
-    m_apPaths[0]->Unk7F0C4B90();
-    m_apPaths[1]->Unk7F0C4B90();
+    m_apPaths[0]->ResetComponent();
+    m_apPaths[1]->ResetComponent();
     ClearGoal(TTRUE);
 }
 

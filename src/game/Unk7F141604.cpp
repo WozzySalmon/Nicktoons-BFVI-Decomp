@@ -38,7 +38,7 @@ AWildBoar::AWildBoar()
 
 AWildBoar::~AWildBoar() {}
 
-void AWildBoar::Unk7F0C211C() { AEnemy::Unk7F0C211C(); }
+void AWildBoar::Create() { AEnemy::Create(); }
 
 void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
@@ -51,16 +51,16 @@ void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         m_bDroppedAll = TFALSE;
         m_pSchedule->StartSchedule(25);
         SetAlpha(1.0f);
-        Unk7F0C2928()->m_iCollisionFlags = 4;
+        GetPathfinding()->m_iCollisionFlags = 4;
         m_iUnk60 = 0x10;
-        Unk7F0C2974()->m_iUnk8C = ~0x2B0;
+        GetCollisionObject()->m_iUnk8C = ~0x2B0;
     }
 }
 
-void AWildBoar::Unk7F0C27F8()
+void AWildBoar::OnDataLoad()
 {
-    Unk7F0C2284(*GetData()->m_pvHalfSize);
-    AEnemy::Unk7F0C27F8();
+    SetBBox(*GetData()->m_pvHalfSize);
+    AEnemy::OnDataLoad();
 }
 
 void AWildBoar::CreateBehaviour() { m_pBehaviour = new AWildBoarBehaviour(this); }
@@ -89,9 +89,9 @@ void AWildBoar::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
     AEnemy::HandleEntityIO(a_pCaller, a_rcPacket);
 }
 
-void AWildBoar::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void AWildBoar::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     if (m_fHitTimer > 0.0f)
         m_fHitTimer -= a_fDeltaTime;
     if ((GetFlags() & 0xE00) != 0x800 && m_iUnk0C != STATE_Appear) {
@@ -119,13 +119,13 @@ void AWildBoar::Unk7F0C210C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWildBoar::Unk7F0C29C0(TINT a_iState)
+void AWildBoar::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Run:
         if (m_iNumDropped < GetData()->m_iNumPickups)
             m_fTimer = 0.0f;
-        AEnemy::Unk7F0C29C0(STATE_Run);
+        AEnemy::OnEnterState(STATE_Run);
         break;
     case STATE_Recoil1:
         if (!m_bDroppedAll) {
@@ -133,14 +133,14 @@ void AWildBoar::Unk7F0C29C0(TINT a_iState)
             m_bDroppedAll = TTRUE;
         }
         GetMotor()->Launch(TVector4::VEC_NEGY * GetData()->m_fRecoilSpeed, 0.0f, 0.0f, TTRUE);
-        AEnemy::Unk7F0C29C0(STATE_Recoil1);
+        AEnemy::OnEnterState(STATE_Recoil1);
         break;
     case STATE_Appear:
         m_fHitTimer = 2.5f;
         GetMotor()->Launch(TVector4::VEC_NEGY * GetData()->m_fAppearSpeed, 0.0f, 0.0f, TTRUE);
         break;
     default:
-        AEnemy::Unk7F0C29C0(a_iState);
+        AEnemy::OnEnterState(a_iState);
         break;
     }
 }
@@ -195,10 +195,10 @@ void AWildBoar::DropPickup(TINT a_iType)
         TVector4 vVelocity = Fn7F141030(2, GetData()->m_fDropSpeed, GetData()->m_fDropSpeedUp, 4);
         APickup *pPickup = lbl_801355B4->CreatePickup(a_iType);
         if (pPickup) {
-            pPickup->Unk7F0C2838(GetPosition());
-            pPickup->Unk7F0C289C(m_oMatrix);
+            pPickup->SetPosition(GetPosition());
+            pPickup->SetMatrix(m_oMatrix);
             pPickup->Unk7F13C7E8(this, vVelocity);
-            pPickup->Unk7F0C2808(TTRUE);
+            pPickup->SetVisible(TTRUE);
             if (pPickup->IsA(&APickupSolid::ms_oClass))
                 ((APickupSolid *)pPickup)->Unk7F13C870();
             m_iNumDropped++;

@@ -29,10 +29,10 @@ public:
     APlayerBehaviour(ABaseEntity *a_pEntity);
     virtual ~APlayerBehaviour();
 
-    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C4B90();
-    virtual TUINT32 Unk7F0C4B94() const;
-    virtual void Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ResetComponent();
+    virtual TUINT32 IsEnabled() const;
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual void OnScheduleFinished(TINT a_eSchedule, TINT a_iResult);
     virtual void SelectSchedule();
     virtual void UpdateEnvironment();

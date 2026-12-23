@@ -47,15 +47,15 @@ TBOOL TUnk7F0C73AC::Update(TFLOAT a_fDeltaTime)
         do {
             if (lbl_80135080->Unk7F005708())
                 break;
-            TUnk7F069E78 *pProperties = &m_pData->m_pEntities[m_iNumCreated++];
+            AEntityParams *pProperties = &m_pData->m_pEntities[m_iNumCreated++];
             ABaseEntity *pEntity = lbl_8013552C->Unk7F0C521C(pProperties->m_szClass);
             pEntity->SetID(pProperties->m_iID);
-            pEntity->Unk7F0C23A4(pProperties);
-            pEntity->Unk7F0C2284(*pProperties->m_pvHalfSize);
-            pEntity->Unk7F0C289C(*pProperties->m_pMatrix);
-            pEntity->Unk7F0C2838(pProperties->m_pMatrix->GetTranslation());
+            pEntity->ProcessParams(pProperties);
+            pEntity->SetBBox(*pProperties->m_pvHalfSize);
+            pEntity->SetMatrix(*pProperties->m_pMatrix);
+            pEntity->SetPosition(pProperties->m_pMatrix->GetTranslation());
             lbl_80135530->Unk7F0C6A88(pEntity, 0);
-            pEntity->Unk7F0C2970();
+            pEntity->PreRenderUpdate();
             oTimer.Update();
             fTime += oTimer.GetDelta();
             if (m_iNumCreated >= m_pData->m_iNumEntities) {
@@ -75,7 +75,7 @@ TBOOL TUnk7F0C73AC::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDelta;
         do {
             ABaseEntity *pEntity = m_itEntity;
-            m_itEntity->Unk7F0C27F4();
+            m_itEntity->PostCreate();
             if (m_itEntity->GetFlags() & 0x2)
                 lbl_80135530->Unk7F0C6A88(pEntity, 0);
             lbl_8013552C->m_oOctree.Insert(pEntity);

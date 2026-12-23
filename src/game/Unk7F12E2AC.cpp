@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "game/APlayerEntity.h"
 #include "game/APropTrigger.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class APropTriggerReverb : public APropTrigger {
     TDECLARE_CLASS();
@@ -12,7 +12,7 @@ public:
     APropTriggerReverb();
     virtual ~APropTriggerReverb();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual TBOOL CanObjectTrigger(TObject *a_pObject);
     virtual void Trigger();
 
@@ -38,9 +38,9 @@ APropTriggerReverb::APropTriggerReverb() {}
 
 APropTriggerReverb::~APropTriggerReverb() {}
 
-void APropTriggerReverb::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropTriggerReverb::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0C23A4(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     TINT iType;
     a_pProperties->Unk7F0C8D90(&iType, "ReverbType");
     SetReverbType(iType);

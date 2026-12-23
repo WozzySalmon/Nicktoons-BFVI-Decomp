@@ -18,11 +18,11 @@ public:
     AWildBoar();
     virtual ~AWildBoar();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C211C();
-    virtual void Unk7F0C27F8();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void OnDataLoad();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
     virtual TFLOAT GetVisualRange();
     virtual TFLOAT GetWalkSpeed();

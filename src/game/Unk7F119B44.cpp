@@ -7,7 +7,7 @@
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F119B44.h"
-#include "game/TUnk7F1636E4.h"
+#include "game/AAttackMessage.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMemory.h"
 
@@ -71,7 +71,7 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
         TVector4 vNormal;
         TFLOAT fStep;
         TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D674(vPosition, 0.1f, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
-                                                                      m_pOwner->Unk7F0C2974(), 0x140, 0, 39);
+                                                                      m_pOwner->GetCollisionObject(), 0x140, 0, 39);
         if (!pHit) {
             vPosition = vNext;
         } else {
@@ -90,7 +90,7 @@ void TUnk7F119B44::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bAllEnded == TTRUE)
         return;
-    TUnk7F1636E4 oHit(5, TVector4::VEC_ZERO, m_iDamage, m_iRecoil, TVector4::VEC_POSZ, 0);
+    AAttackMessage oHit(5, TVector4::VEC_ZERO, m_iDamage, m_iRecoil, TVector4::VEC_POSZ, 0);
     AEntityIOPacket oPacket(5, &oHit);
     m_bAllEnded = TTRUE;
     Stream *pStream = m_pStreams;

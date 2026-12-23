@@ -587,9 +587,9 @@ Unk7F11E8AC__13APropCatapult	game/Unk7F11B5E0	7F11E8AC	deepseek-v4.1-flash	2026-
 Unk7F11E8DC__13APropCatapult	game/Unk7F11B5E0	7F11E8DC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11B5E0_ds1 landed
 __14APropClimbable	game/Unk7F11F0D0	7F11F140	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
 _._14APropClimbable	game/Unk7F11F0D0	7F11F194	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
-Unk7F0C23A4__14APropClimbableP12TUnk7F0C23A4	game/Unk7F11F0D0	7F11F1C4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
-Unk7F0C27F4__14APropClimbable	game/Unk7F11F0D0	7F11F210	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
-Unk7F0C210C__14APropClimbablef	game/Unk7F11F0D0	7F11F24C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
+ProcessParams__14APropClimbableP12TUnk7F0C23A4	game/Unk7F11F0D0	7F11F1C4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
+PostCreate__14APropClimbable	game/Unk7F11F0D0	7F11F210	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
+Tick__14APropClimbablef	game/Unk7F11F0D0	7F11F24C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
 Unk7F0C2938__14APropClimbable	game/Unk7F11F0D0	7F11F26C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11F0D0_ds1 landed
 Unk7F122E38__17APropInteractablei	game/Unk7F1208D4	7F122E38	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1208D4_ds1 landed
 Unk7F1236F4__17APropInteractable	game/Unk7F1208D4	7F1236F4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1208D4_ds1 landed
@@ -873,12 +873,12 @@ Unk7F05EC1C__t7T2DList1Z13TUnk7F0C73AC1	game/Unk7F0C73AC	7F0C8B0C	deepseek-v4.1-
 Unk7F0C9A40__16AInvisibleEntity	game/Unk7F0C73AC	7F0C9A40	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C73AC_ds1 landed
 __Q2t7T2DList1Z13TUnk7F0C73AC0_8IteratorPCt7T2DList1Z13TUnk7F0C73AC0	game/Unk7F0C73AC	7F0C8BE0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C73AC_ds1 landed
 __Q2t7T2DList1Z13TUnk7F0C73AC1_8IteratorPCt7T2DList1Z13TUnk7F0C73AC1	game/Unk7F0C73AC	7F0C951C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C73AC_ds1 landed
-Unk7F11EEE8__15APropCheckpointP12TUnk7F069E78	game/Unk7F11EDF4	7F11EEE8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
+Unk7F11EEE8__15APropCheckpointP13AEntityParams	game/Unk7F11EDF4	7F11EEE8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
 Unk7F11EF08__15APropCheckpoint	game/Unk7F11EDF4	7F11EF08	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
 Unk7F11EF0C__15APropCheckpointP7TObjectPi	game/Unk7F11EDF4	7F11EF0C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
 _._15APropCheckpoint	game/Unk7F11EDF4	7F11EEB8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
 __15APropCheckpoint	game/Unk7F11EDF4	7F11EE64	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
-Unk7F0C23A4__14APropWaterSoakPv	game/Unk7F13040C	7F1304E8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
+ProcessParams__14APropWaterSoakPv	game/Unk7F13040C	7F1304E8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 Unk7F0C2938__14APropWaterSoakP7TObjectPi	game/Unk7F13040C	7F130508	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 Unk7F0C2990__14APropWaterSoak	game/Unk7F13040C	7F130618	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 _._14APropWaterSoak	game/Unk7F13040C	7F1304B8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
@@ -2261,11 +2261,11 @@ fn_7F0A8FA0	game/Unk7F0A8F68	7F0A8FA0	deepseek-v4.1-flash	2026-12-20	matched	job
 fn_7F0A8FA8	game/Unk7F0A8F68	7F0A8FA8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0A8F68_ds2 landed
 fn_7F0A8FE0	game/Unk7F0A8F68	7F0A8FE0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0A8F68_ds2 landed
 End__t5T2Map3Z8TString8ZiZ22TUnk7F0C24C8Comparator	game/Unk7F0C1DC4	7F0C24C8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2920__11ABaseEntity	game/Unk7F0C1DC4	7F0C2920	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2928__11ABaseEntity	game/Unk7F0C1DC4	7F0C2928	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2930__11ABaseEntity	game/Unk7F0C1DC4	7F0C2930	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2974__11ABaseEntity	game/Unk7F0C1DC4	7F0C2974	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2988__11ABaseEntity	game/Unk7F0C1DC4	7F0C2988	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+GetPoseController__11ABaseEntity	game/Unk7F0C1DC4	7F0C2920	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+GetPathfinding__11ABaseEntity	game/Unk7F0C1DC4	7F0C2928	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+GetStateComponent__11ABaseEntity	game/Unk7F0C1DC4	7F0C2930	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+GetCollisionObject__11ABaseEntity	game/Unk7F0C1DC4	7F0C2974	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+HandleFallenThroughWorld__11ABaseEntity	game/Unk7F0C1DC4	7F0C2988	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
 Unk7F0C2990__11ABaseEntity	game/Unk7F0C1DC4	7F0C2990	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
 Unk7F0C2998__11ABaseEntity	game/Unk7F0C1DC4	7F0C2998	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
 Unk7F0C29AC__11ABaseEntity	game/Unk7F0C1DC4	7F0C29AC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
@@ -2558,7 +2558,7 @@ fn_7F0D9D4C	game/Unk7F0D9C64	7F0D9D4C	deepseek-v4.1-flash	2026-12-20	matched	job
 fn_7F0D9F88	game/Unk7F0D9C64	7F0D9F88	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0D9C64_ds2 landed
 fn_7F0DA270	game/Unk7F0D9C64	7F0DA270	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0D9C64_ds2 landed
 fn_7F0DA374	game/Unk7F0D9C64	7F0DA374	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0D9C64_ds2 landed
-Unk7F0C210C__12APropTriggerf	game/Unk7F128AD0	7F128FCC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F128AD0_ds2 landed
+Tick__12APropTriggerf	game/Unk7F128AD0	7F128FCC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F128AD0_ds2 landed
 fn_7F0439A0	game/Unk7F043934	7F0439A0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F043934_ds2 landed
 fn_7F043A60	game/Unk7F043934	7F043A60	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F043934_ds2 landed
 _._24AControllerHelpMenuState	game/Unk7F04872C	7F0488EC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F04872C_ds2 landed
@@ -2590,7 +2590,7 @@ fn_7F04A930	game/Unk7F04A278	7F04A930	deepseek-v4.1-flash	2026-12-20	matched	job
 fn_7F15B530	game/Unk7F15B498	7F15B530	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F15B498_ds2 landed
 OnRemoval__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C674	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F04ACD4_ds2 landed
 Unk7F04C470__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C470	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F04ACD4_ds2 landed
-Unk7F0C23A4__13APropStamper2P12TUnk7F069E78	game/Unk7F131AFC	7F131CA4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F131AFC_ds2 landed
+ProcessParams__13APropStamper2P13AEntityParams	game/Unk7F131AFC	7F131CA4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F131AFC_ds2 landed
 __static_initialization_and_destruction_0	game/Unk7F131AFC	7F18B5D0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F131AFC_ds2 landed
 fn_7F13FEF0	game/Unk7F13FD6C	7F13FEF0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13FD6C_ds2 landed
 fn_7F140010	game/Unk7F13FD6C	7F140010	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13FD6C_ds2 landed
@@ -3988,11 +3988,11 @@ __t14T2RedBlackTree2Zt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorZt
 __t14T2RedBlackTree2Zt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorZt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorP11T2Allocator	game/Unk7F00A754	7F00B064	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
 __t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorP11T2Allocator	game/Unk7F00A754	7F00B154	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
 __t5T2Map3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorP11T2Allocator	game/Unk7F00A754	7F00B0B4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-Unk7F0C8D90__12TUnk7F069E78PiPCc	game/Unk7F0C73AC	7F0C8D90	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
-Unk7F0C8E44__12TUnk7F069E78PfPCc	game/Unk7F0C73AC	7F0C8E44	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
-Unk7F0C8EF8__12TUnk7F069E78PiPCc	game/Unk7F0C73AC	7F0C8EF8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
-Unk7F0C8FBC__12TUnk7F069E78P8TVector4PCc	game/Unk7F0C73AC	7F0C8FBC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
-Unk7F0C910C__12TUnk7F069E78PPCcPCc	game/Unk7F0C73AC	7F0C910C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
+Unk7F0C8D90__13AEntityParamsPiPCc	game/Unk7F0C73AC	7F0C8D90	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
+Unk7F0C8E44__13AEntityParamsPfPCc	game/Unk7F0C73AC	7F0C8E44	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
+Unk7F0C8EF8__13AEntityParamsPiPCc	game/Unk7F0C73AC	7F0C8EF8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
+Unk7F0C8FBC__13AEntityParamsP8TVector4PCc	game/Unk7F0C73AC	7F0C8FBC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
+Unk7F0C910C__13AEntityParamsPPCcPCc	game/Unk7F0C73AC	7F0C910C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
 fn_7F16EC74	game/Unk7F16EC74	7F16EC74	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds4 landed
 fn_7F16ECC4	game/Unk7F16EC74	7F16ECC4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds4 landed
 fn_7F16F128	game/Unk7F16EC74	7F16F128	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds4 landed
@@ -5311,9 +5311,9 @@ fn_7F0C1D24	game/Unk7F0BE9A4	7F0C1D24	deepseek-v4.1-flash	2026-12-21	matched	job
 fn_7F0C1D40	game/Unk7F0BE9A4	7F0C1D40	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0BE9A4_ds8 landed 8f8c778
 fn_7F0C1B28	game/Unk7F0BE9A4	7F0C1B28	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0BE9A4_ds8
 fn_7F0C1D98	game/Unk7F0BE9A4	7F0C1D98	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F0BE9A4_ds8
-Unk7F0C4B8C__12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C4B8C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
-Unk7F0C4B90__12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C4B90	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
-Unk7F0C4B9C__12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C4B9C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
+Tick__16AEntityComponent	game/Unk7F0C4B38	7F0C4B8C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
+ResetComponent__16AEntityComponent	game/Unk7F0C4B38	7F0C4B90	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
+HandleEntityIO__16AEntityComponent	game/Unk7F0C4B38	7F0C4B9C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
 End__t5T2Map3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14Comparator	game/Unk7F0C4B38	7F0C5F14	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
 IsEmpty__Ct7T2DList1Z12TUnk7F0C6010	game/Unk7F0C4B38	7F0C6010	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
 Count__Ct6TStack2ZP12TUnk7F0C603Ci128	game/Unk7F0C4B38	7F0C603C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C4B38_ds8 landed 8f8c778
@@ -6381,11 +6381,11 @@ fn_7F0BEBB0	game/Unk7F0BE9A4	7F0BEBB0	deepseek-v4.1-flash	2026-12-21	rejected	jo
 fn_7F0C08B0	game/Unk7F0BE9A4	7F0C08B0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
 fn_7F0C000C	game/Unk7F0BE9A4	7F0C000C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
 fn_7F0BEE94	game/Unk7F0BE9A4	7F0BEE94	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0BE9A4_ds10 rejected report got worse
-_._12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C4B58	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
-_._12TUnk7F0C4BA0	game/Unk7F0C4B38	7F0C4BB8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+_._16AEntityComponent	game/Unk7F0C4B38	7F0C4B58	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+_._11AEntityData	game/Unk7F0C4B38	7F0C4BB8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
 __t14T2RedBlackTree2Zt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorZt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorP11T2Allocator	game/Unk7F0C4B38	7F0C5E3C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
 __t5T2Map3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorP11T2Allocator	game/Unk7F0C4B38	7F0C5E8C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
-Unk7F0C66E0__12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C66E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
+Unk7F0C66E0__16AEntityComponent	game/Unk7F0C4B38	7F0C66E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
 PopBack__t7T2DList1Z12TUnk7F0C6710	game/Unk7F0C4B38	7F0C6724	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
 PushBack__t7T2DList1Z12TUnk7F0C6710P12TUnk7F0C6710	game/Unk7F0C4B38	7F0C6758	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
 PopFront__t7T2DList1Z12TUnk7F0C6710	game/Unk7F0C4B38	7F0C6784	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0C4B38_ds10 rejected in review: hand-written compiler-generated _GLOBAL_.I (fn_7F0C7380) as manual free function
@@ -7444,7 +7444,7 @@ fn_7F11C1B8	game/Unk7F11B5E0	7F11C1B8	claude	2026-12-21	matched	reworked from a 
 fn_7F11C494	game/Unk7F11B5E0	7F11C494	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 __9APropDoor	game/Unk7F120160	7F1201D0	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 _._9APropDoor	game/Unk7F120160	7F120234	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
-Unk7F0C23A4__9APropDoorP12TUnk7F069E78	game/Unk7F120160	7F12026C	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
+ProcessParams__9APropDoorP13AEntityParams	game/Unk7F120160	7F12026C	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 Unk7F0CC0A4__9APropDoorf	game/Unk7F120160	7F120344	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 Unk7F1203C4__9APropDoor	game/Unk7F120160	7F1203C4	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 HandleEntityIO__9APropDoorP11ABaseEntityRC15AEntityIOPacket	game/Unk7F120160	7F1203C8	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
@@ -7634,42 +7634,42 @@ GetModelName__10ASquidward	game/Unk7F1181C4	7F1182D8	claude	2026-12-22	matched	w
 __6ACosmo	game/Unk7F1185EC	7F11865C	claude	2026-12-22	matched	written with the shared entity and menu headers
 GetModelName__6ACosmo	game/Unk7F1185EC	7F1186D0	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F1186DC__6ACosmo	game/Unk7F1185EC	7F1186DC	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C29C0__6ACosmoi	game/Unk7F1185EC	7F1186E4	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C29BC__6ACosmoi	game/Unk7F1185EC	7F118738	claude	2026-12-22	matched	written with the shared entity and menu headers
+OnEnterState__6ACosmoi	game/Unk7F1185EC	7F1186E4	claude	2026-12-22	matched	written with the shared entity and menu headers
+OnLeaveState__6ACosmoi	game/Unk7F1185EC	7F118738	claude	2026-12-22	matched	written with the shared entity and menu headers
 __18APropHUBCheckpoint	game/Unk7F120690	7F120700	claude	2026-12-22	matched	written with the shared entity and menu headers
 _._18APropHUBCheckpoint	game/Unk7F120690	7F12073C	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F0C22DC__18APropHUBCheckpoint	game/Unk7F120690	7F12076C	claude	2026-12-22	matched	written with the shared entity and menu headers
 __18APropTriggerReverb	game/Unk7F12E2AC	7F12E31C	claude	2026-12-22	matched	written with the shared entity and menu headers
 _._18APropTriggerReverb	game/Unk7F12E2AC	7F12E364	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__18APropTriggerReverbP12TUnk7F069E78	game/Unk7F12E2AC	7F12E39C	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__18APropTriggerReverbP13AEntityParams	game/Unk7F12E2AC	7F12E39C	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F128DD8__18APropTriggerReverb	game/Unk7F12E2AC	7F12E3EC	claude	2026-12-22	matched	written with the shared entity and menu headers
 SetReverbType__18APropTriggerReverbi	game/Unk7F12E2AC	7F12E42C	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F129278__18APropTriggerReverbPv	game/Unk7F12E2AC	7F12E4A0	claude	2026-12-22	matched	written with the shared entity and menu headers
 __8APropSky	game/Unk7F12FE58	7F12FEC8	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__8APropSkyP12TUnk7F069E78	game/Unk7F12FE58	7F12FF34	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C27F4__8APropSky	game/Unk7F12FE58	7F13004C	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C2130__8APropSky	game/Unk7F12FE58	7F13005C	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__8APropSkyP13AEntityParams	game/Unk7F12FE58	7F12FF34	claude	2026-12-22	matched	written with the shared entity and menu headers
+PostCreate__8APropSky	game/Unk7F12FE58	7F13004C	claude	2026-12-22	matched	written with the shared entity and menu headers
+Destroy__8APropSky	game/Unk7F12FE58	7F13005C	claude	2026-12-22	matched	written with the shared entity and menu headers
 __14APropTriggerVO	game/Unk7F130678	7F1306E8	claude	2026-12-22	matched	written with the shared entity and menu headers
 _._14APropTriggerVO	game/Unk7F130678	7F130730	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__14APropTriggerVOP12TUnk7F069E78	game/Unk7F130678	7F130768	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C27F4__14APropTriggerVO	game/Unk7F130678	7F1307CC	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__14APropTriggerVOP13AEntityParams	game/Unk7F130678	7F130768	claude	2026-12-22	matched	written with the shared entity and menu headers
+PostCreate__14APropTriggerVO	game/Unk7F130678	7F1307CC	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F128DD8__14APropTriggerVO	game/Unk7F130678	7F1307EC	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F129278__14APropTriggerVOPv	game/Unk7F130678	7F130814	claude	2026-12-22	matched	written with the shared entity and menu headers
 __10APropMusic	game/Unk7F134184	7F1341F4	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__10APropMusicP12TUnk7F069E78	game/Unk7F134184	7F134280	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__10APropMusicP13AEntityParams	game/Unk7F134184	7F134280	claude	2026-12-22	matched	written with the shared entity and menu headers
 HandleEntityIO__10APropMusicP11ABaseEntityRC15AEntityIOPacket	game/Unk7F134184	7F1342F8	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F1343A0__10APropMusicP11ABaseEntity	game/Unk7F134184	7F1343A0	claude	2026-12-22	matched	written with the shared entity and menu headers
 __16APropDestination	game/Unk7F136474	7F1364E4	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__16APropDestinationP12TUnk7F069E78	game/Unk7F136474	7F136568	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__16APropDestinationP13AEntityParams	game/Unk7F136474	7F136568	claude	2026-12-22	matched	written with the shared entity and menu headers
 HandleEntityIO__16APropDestinationP11ABaseEntityRC15AEntityIOPacket	game/Unk7F136474	7F136588	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F13663C__16APropDestinationP11ABaseEntity	game/Unk7F136474	7F13663C	claude	2026-12-22	matched	written with the shared entity and menu headers
 __21APropBonusLevelFinish	game/Unk7F137E34	7F137EA4	claude	2026-12-22	matched	written with the shared entity and menu headers
 _._21APropBonusLevelFinish	game/Unk7F137E34	7F137F00	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__21APropBonusLevelFinishP12TUnk7F069E78	game/Unk7F137E34	7F137F5C	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C27F4__21APropBonusLevelFinish	game/Unk7F137E34	7F137FAC	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__21APropBonusLevelFinishP13AEntityParams	game/Unk7F137E34	7F137F5C	claude	2026-12-22	matched	written with the shared entity and menu headers
+PostCreate__21APropBonusLevelFinish	game/Unk7F137E34	7F137FAC	claude	2026-12-22	matched	written with the shared entity and menu headers
 HandleEntityIO__21APropBonusLevelFinishP11ABaseEntityRC15AEntityIOPacket	game/Unk7F137E34	7F137FD0	claude	2026-12-22	matched	written with the shared entity and menu headers
 __15APropSpawnPoint	game/Unk7F139580	7F1395F0	claude	2026-12-22	matched	written with the shared entity and menu headers
-Unk7F0C23A4__15APropSpawnPointP12TUnk7F069E78	game/Unk7F139580	7F139674	claude	2026-12-22	matched	written with the shared entity and menu headers
+ProcessParams__15APropSpawnPointP13AEntityParams	game/Unk7F139580	7F139674	claude	2026-12-22	matched	written with the shared entity and menu headers
 fn_7F16E24C	game/Unk7F16E1F4	7F16E24C	claude	2026-12-22	closer	TQuaternion::operator*=: 35 vs 35 insns, 28 differ, scheduling only; Unite's operand order used (its 24 statement orders gave no match either)
 fn_7F16E8B4	game/Unk7F16E1F4	7F16E8B4	claude	2026-12-22	closer	TQuaternion::RotateVector(TVector4): 66 vs 66 insns, 8 differ, registers of the vector loads (same as Unite)
 fn_7F16EB1C	game/Unk7F16E1F4	7F16EB1C	claude	2026-12-22	closer	TQuaternion::SetFromEulerYX: 47 vs 47 insns, 16 differ with member-wise sets; all 576 member orders swept
@@ -7683,8 +7683,8 @@ GetEulerXYZ__C11TQuaternionR8TVector3	game/Unk7F16E1F4	7F16E9BC	claude	2026-12-2
 fn_7F140B9C	game/Unk7F140ACC	7F140B9C	claude	2026-12-22	closer	Unk7F13A920 of APickupSamPowerSuit: 55 vs 55 insns, 5 differ: the array's address is worked out again for the loop in the original, copied from the call's argument here; loop shapes, struct and reference wrappers tried
 _._12APickupSolid	game/Unk7F13B6EC	7F13CAC0	claude	2026-12-22	matched	written with the shared pickup classes
 __14APickupGeneric	game/Unk7F13D8F8	7F13D968	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F4__14APickupGeneric	game/Unk7F13D8F8	7F13D9C8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C23A4__14APickupGenericP12TUnk7F069E78	game/Unk7F13D8F8	7F13D9E8	claude	2026-12-22	matched	written with the shared pickup classes
+PostCreate__14APickupGeneric	game/Unk7F13D8F8	7F13D9C8	claude	2026-12-22	matched	written with the shared pickup classes
+ProcessParams__14APickupGenericP13AEntityParams	game/Unk7F13D8F8	7F13D9E8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CAF8__14APickupGeneric	game/Unk7F13D8F8	7F13DA40	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13B5C4__14APickupGeneric	game/Unk7F13D8F8	7F13DA50	claude	2026-12-22	matched	written with the shared pickup classes
 _._14APickupGeneric	game/Unk7F13D8F8	7F13DB10	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7692,46 +7692,46 @@ Unk7F13CB00__14APickupGeneric	game/Unk7F13D8F8	7F13DB48	claude	2026-12-22	matche
 Unk7F13CB0C__14APickupGeneric	game/Unk7F13D8F8	7F13DB58	claude	2026-12-22	matched	written with the shared pickup classes
 __11APickupAmmo	game/Unk7F13DBC0	7F13DC30	claude	2026-12-22	matched	written with the shared pickup classes
 _._11APickupAmmo	game/Unk7F13DBC0	7F13DCB8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C210C__11APickupAmmof	game/Unk7F13DBC0	7F13DD44	claude	2026-12-22	matched	written with the shared pickup classes
+Tick__11APickupAmmof	game/Unk7F13DBC0	7F13DD44	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F139FBC__11APickupAmmo	game/Unk7F13DBC0	7F13DE64	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__11APickupAmmoi	game/Unk7F13DBC0	7F13DFE4	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__11APickupAmmoi	game/Unk7F13DBC0	7F13E0DC	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__11APickupAmmoi	game/Unk7F13DBC0	7F13DFE4	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__11APickupAmmoi	game/Unk7F13DBC0	7F13E0DC	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CAF8__11APickupAmmo	game/Unk7F13DBC0	7F13E1C8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13B5C4__11APickupAmmo	game/Unk7F13DBC0	7F13E1D8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__11APickupAmmo	game/Unk7F13DBC0	7F13E1E8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__11APickupAmmo	game/Unk7F13DBC0	7F13E1F8	claude	2026-12-22	matched	written with the shared pickup classes
 __13APickupHealth	game/Unk7F13E260	7F13E2D0	claude	2026-12-22	matched	written with the shared pickup classes
 _._13APickupHealth	game/Unk7F13E260	7F13E358	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C210C__13APickupHealthf	game/Unk7F13E260	7F13E3E4	claude	2026-12-22	matched	written with the shared pickup classes
+Tick__13APickupHealthf	game/Unk7F13E260	7F13E3E4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F139FBC__13APickupHealth	game/Unk7F13E260	7F13E528	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__13APickupHealthi	game/Unk7F13E260	7F13E6A8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__13APickupHealthi	game/Unk7F13E260	7F13E7A0	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__13APickupHealthi	game/Unk7F13E260	7F13E6A8	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__13APickupHealthi	game/Unk7F13E260	7F13E7A0	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CAF8__13APickupHealth	game/Unk7F13E260	7F13E88C	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13B5C4__13APickupHealth	game/Unk7F13E260	7F13E89C	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__13APickupHealth	game/Unk7F13E260	7F13E8AC	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__13APickupHealth	game/Unk7F13E260	7F13E8BC	claude	2026-12-22	matched	written with the shared pickup classes
 __17APickupBonusLevel	game/Unk7F13E924	7F13E994	claude	2026-12-22	matched	written with the shared pickup classes
 _._17APickupBonusLevel	game/Unk7F13E924	7F13EA1C	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C210C__17APickupBonusLevelf	game/Unk7F13E924	7F13EAA8	claude	2026-12-22	matched	written with the shared pickup classes
+Tick__17APickupBonusLevelf	game/Unk7F13E924	7F13EAA8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F139FBC__17APickupBonusLevel	game/Unk7F13E924	7F13EBEC	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__17APickupBonusLeveli	game/Unk7F13E924	7F13ED6C	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__17APickupBonusLeveli	game/Unk7F13E924	7F13EE64	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__17APickupBonusLeveli	game/Unk7F13E924	7F13ED6C	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__17APickupBonusLeveli	game/Unk7F13E924	7F13EE64	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13B5C4__17APickupBonusLevel	game/Unk7F13E924	7F13EF50	claude	2026-12-22	matched	written with the shared pickup classes
 __21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F028	claude	2026-12-22	matched	written with the shared pickup classes
 _._21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F0B8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C23A4__21APickupBonusLevelTimeP12TUnk7F069E78	game/Unk7F13EFB8	7F13F144	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C210C__21APickupBonusLevelTimef	game/Unk7F13EFB8	7F13F188	claude	2026-12-22	matched	written with the shared pickup classes
+ProcessParams__21APickupBonusLevelTimeP13AEntityParams	game/Unk7F13EFB8	7F13F144	claude	2026-12-22	matched	written with the shared pickup classes
+Tick__21APickupBonusLevelTimef	game/Unk7F13EFB8	7F13F188	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F139FBC__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F2A8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__21APickupBonusLevelTimei	game/Unk7F13EFB8	7F13F428	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__21APickupBonusLevelTimei	game/Unk7F13EFB8	7F13F428	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13C81C__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F520	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__21APickupBonusLevelTimei	game/Unk7F13EFB8	7F13F558	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__21APickupBonusLevelTimei	game/Unk7F13EFB8	7F13F558	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13B5C4__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F644	claude	2026-12-22	matched	written with the shared pickup classes
 __17APickupSpeedBoost	game/Unk7F13F6AC	7F13F71C	claude	2026-12-22	matched	written with the shared pickup classes
 _._17APickupSpeedBoost	game/Unk7F13F6AC	7F13F7A4	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C210C__17APickupSpeedBoostf	game/Unk7F13F6AC	7F13F830	claude	2026-12-22	matched	written with the shared pickup classes
+Tick__17APickupSpeedBoostf	game/Unk7F13F6AC	7F13F830	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F139FBC__17APickupSpeedBoost	game/Unk7F13F6AC	7F13F950	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__17APickupSpeedBoosti	game/Unk7F13F6AC	7F13FAD0	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__17APickupSpeedBoosti	game/Unk7F13F6AC	7F13FB24	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__17APickupSpeedBoosti	game/Unk7F13F6AC	7F13FAD0	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__17APickupSpeedBoosti	game/Unk7F13F6AC	7F13FB24	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CAF8__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCB4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F140384__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCC4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F140394__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCD4	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7740,31 +7740,31 @@ Unk7F13CB00__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCF4	claude	2026-12-22	mat
 Unk7F13CB0C__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FD04	claude	2026-12-22	matched	written with the shared pickup classes
 __18APickupDamageBoost	game/Unk7F13FD6C	7F13FDDC	claude	2026-12-22	matched	written with the shared pickup classes
 _._18APickupDamageBoost	game/Unk7F13FD6C	7F13FE64	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__18APickupDamageBoosti	game/Unk7F13FD6C	7F140190	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__18APickupDamageBoosti	game/Unk7F13FD6C	7F140288	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__18APickupDamageBoosti	game/Unk7F13FD6C	7F140190	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__18APickupDamageBoosti	game/Unk7F13FD6C	7F140288	claude	2026-12-22	matched	written with the shared pickup classes
 __22APickupInvulnerability	game/Unk7F14042C	7F14049C	claude	2026-12-22	matched	written with the shared pickup classes
 _._22APickupInvulnerability	game/Unk7F14042C	7F140524	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C210C__22APickupInvulnerabilityf	game/Unk7F14042C	7F1405B0	claude	2026-12-22	matched	written with the shared pickup classes
+Tick__22APickupInvulnerabilityf	game/Unk7F14042C	7F1405B0	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F139FBC__22APickupInvulnerability	game/Unk7F14042C	7F1406D0	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C2808__22APickupInvulnerabilityi	game/Unk7F14042C	7F140850	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F0C27F0__22APickupInvulnerabilityi	game/Unk7F14042C	7F140948	claude	2026-12-22	matched	written with the shared pickup classes
+SetVisible__22APickupInvulnerabilityi	game/Unk7F14042C	7F140850	claude	2026-12-22	matched	written with the shared pickup classes
+OnLODChanging__22APickupInvulnerabilityi	game/Unk7F14042C	7F140948	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CAF8__22APickupInvulnerability	game/Unk7F14042C	7F140A34	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13B5C4__22APickupInvulnerability	game/Unk7F14042C	7F140A44	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__22APickupInvulnerability	game/Unk7F14042C	7F140A54	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__22APickupInvulnerability	game/Unk7F14042C	7F140A64	claude	2026-12-22	matched	written with the shared pickup classes
 __19APickupSamPowerSuit	game/Unk7F140ACC	7F140B3C	claude	2026-12-22	matched	written with the shared pickup classes
 _._19APickupSamPowerSuit	game/Unk7F140ACC	7F140D10	claude	2026-12-22	matched	written with the shared pickup classes
-fn_7F139920	game/Unk7F139820	7F139920	claude	2026-12-22	closer	APropPlayerTeleport::Unk7F0C23A4: 65 vs 65 insns, 11 differ, registers only (the points' addresses share a register with the loaded index here); about 40 forms swept
+fn_7F139920	game/Unk7F139820	7F139920	claude	2026-12-22	closer	APropPlayerTeleport::ProcessParams: 65 vs 65 insns, 11 differ, registers only (the points' addresses share a register with the loaded index here); about 40 forms swept
 __14APropQuicksand	game/Unk7F1266BC	7F12672C	claude	2026-12-22	matched	written with the shared entity headers
 _._14APropQuicksand	game/Unk7F1266BC	7F126794	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C23A4__14APropQuicksandP12TUnk7F069E78	game/Unk7F1266BC	7F1267F0	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C27F4__14APropQuicksand	game/Unk7F1266BC	7F126864	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C210C__14APropQuicksandf	game/Unk7F1266BC	7F126888	claude	2026-12-22	matched	written with the shared entity headers
+ProcessParams__14APropQuicksandP13AEntityParams	game/Unk7F1266BC	7F1267F0	claude	2026-12-22	matched	written with the shared entity headers
+PostCreate__14APropQuicksand	game/Unk7F1266BC	7F126864	claude	2026-12-22	matched	written with the shared entity headers
+Tick__14APropQuicksandf	game/Unk7F1266BC	7F126888	claude	2026-12-22	matched	written with the shared entity headers
 Unk7F1268FC__14APropQuicksandP16AInvisibleEntityf	game/Unk7F1266BC	7F1268FC	claude	2026-12-22	matched	written with the shared entity headers
 __13APropTeleport	game/Unk7F128080	7F1280F0	claude	2026-12-22	matched	written with the shared entity headers
 _._13APropTeleport	game/Unk7F128080	7F128178	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C211C__13APropTeleport	game/Unk7F128080	7F1281B0	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C210C__13APropTeleportf	game/Unk7F128080	7F128280	claude	2026-12-22	matched	written with the shared entity headers
+Create__13APropTeleport	game/Unk7F128080	7F1281B0	claude	2026-12-22	matched	written with the shared entity headers
+Tick__13APropTeleportf	game/Unk7F128080	7F128280	claude	2026-12-22	matched	written with the shared entity headers
 Unk7F128DD8__13APropTeleport	game/Unk7F128080	7F1282C8	claude	2026-12-22	matched	written with the shared entity headers
 Unk7F128350__13APropTeleportfi	game/Unk7F128080	7F128350	claude	2026-12-22	matched	written with the shared entity headers
 Size__Ct8T2Vector2ZQ213APropTeleport7Waitingi5	game/Unk7F128080	7F128438	claude	2026-12-22	matched	written with the shared entity headers
@@ -7773,9 +7773,9 @@ GetIterator__t8T2Vector2ZQ213APropTeleport7Waitingi5i	game/Unk7F128080	7F128460	
 Erase__t8T2Vector2ZQ213APropTeleport7Waitingi5RCQ2t8T2Vector2ZQ213APropTeleport7Waitingi5_8Iterator	game/Unk7F128080	7F128470	claude	2026-12-22	matched	written with the shared entity headers
 __7APropFX	game/Unk7F130970	7F1309E0	claude	2026-12-22	matched	written with the shared entity headers
 _._7APropFX	game/Unk7F130970	7F130A44	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C23A4__7APropFXP12TUnk7F069E78	game/Unk7F130970	7F130A98	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C210C__7APropFXf	game/Unk7F130970	7F130B80	claude	2026-12-22	matched	written with the shared entity headers
-Unk7F0C27F0__7APropFXi	game/Unk7F130970	7F130C64	claude	2026-12-22	matched	written with the shared entity headers
+ProcessParams__7APropFXP13AEntityParams	game/Unk7F130970	7F130A98	claude	2026-12-22	matched	written with the shared entity headers
+Tick__7APropFXf	game/Unk7F130970	7F130B80	claude	2026-12-22	matched	written with the shared entity headers
+OnLODChanging__7APropFXi	game/Unk7F130970	7F130C64	claude	2026-12-22	matched	written with the shared entity headers
 HandleEntityIO__7APropFXP11ABaseEntityRC15AEntityIOPacket	game/Unk7F130970	7F130CA4	claude	2026-12-22	matched	written with the shared entity headers
 StopEffect__7APropFX	game/Unk7F130970	7F130D00	claude	2026-12-22	matched	written with the shared entity headers
 __19APropPlayerTeleport	game/Unk7F139820	7F139890	claude	2026-12-22	matched	written with the shared entity headers
@@ -7838,8 +7838,8 @@ Unk7F11E8CC__13APropCatapult	game/Unk7F11B5E0	7F11E8CC	claude	2026-12-22	matched
 HandleEntityIO__10APropWaterP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12CCEC	7F12CE9C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __17APropCoconukeTree	game/Unk7F138104	7F138174	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._17APropCoconukeTree	game/Unk7F138104	7F1381EC	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C23A4__17APropCoconukeTreeP12TUnk7F069E78	game/Unk7F138104	7F138224	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C27F4__17APropCoconukeTree	game/Unk7F138104	7F138268	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+ProcessParams__17APropCoconukeTreeP13AEntityParams	game/Unk7F138104	7F138224	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+PostCreate__17APropCoconukeTree	game/Unk7F138104	7F138268	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F0CC0A4__17APropCoconukeTreef	game/Unk7F138104	7F1382E4	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 HandleEntityIO__17APropCoconukeTreeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F138104	7F138324	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F138374__17APropCoconukeTree	game/Unk7F138104	7F138374	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -7847,8 +7847,8 @@ Unk7F0C29AC__17APropCoconukeTree	game/Unk7F138104	7F138698	claude	2026-12-22	mat
 Unk7F1386A0__17APropCoconukeTree	game/Unk7F138104	7F1386A0	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __13APropCoconuke	game/Unk7F138700	7F138770	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._13APropCoconuke	game/Unk7F138700	7F1387DC	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C23A4__13APropCoconukeP12TUnk7F069E78	game/Unk7F138700	7F138860	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C27F4__13APropCoconuke	game/Unk7F138700	7F138930	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+ProcessParams__13APropCoconukeP13AEntityParams	game/Unk7F138700	7F138860	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+PostCreate__13APropCoconuke	game/Unk7F138700	7F138930	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F0CC0A4__13APropCoconukef	game/Unk7F138700	7F1389D4	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 HandleEntityIO__13APropCoconukeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F138700	7F138C94	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F138CD8__13APropCoconuke	game/Unk7F138700	7F138CD8	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -7859,7 +7859,7 @@ Unk7F0C29A0__13APropCoconuke	game/Unk7F138700	7F1390A8	claude	2026-12-22	matched
 __14APropRipZipper	game/Unk7F139114	7F139184	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._14APropRipZipper	game/Unk7F139114	7F1391D8	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F11D1F4__14APropRipZipper	game/Unk7F139114	7F139210	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C23A4__14APropRipZipperP12TUnk7F069E78	game/Unk7F139114	7F13923C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+ProcessParams__14APropRipZipperP13AEntityParams	game/Unk7F139114	7F13923C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Fire__14APropRipZipper	game/Unk7F139114	7F139280	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F11E84C__14APropRipZipper	game/Unk7F139114	7F13948C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F11E85C__14APropRipZipper	game/Unk7F139114	7F13949C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -7874,7 +7874,7 @@ Unk7F11E8DC__14APropRipZipper	game/Unk7F139114	7F13951C	claude	2026-12-22	matche
 Unk7F13CB74__FPCc	game/Unk7F13CB74	7F13CB74	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __20APickupParrotFeather	game/Unk7F13CE1C	7F13CE8C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __20APickupParrotFeatheri	game/Unk7F13CE1C	7F13CF4C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C210C__20APickupParrotFeatherf	game/Unk7F13CE1C	7F13D008	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+Tick__20APickupParrotFeatherf	game/Unk7F13CE1C	7F13D008	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F13C7E8__20APickupParrotFeather	game/Unk7F13CE1C	7F13D100	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F13AD5C__20APickupParrotFeatherf	game/Unk7F13CE1C	7F13D268	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._20APickupParrotFeather	game/Unk7F13CE1C	7F13D5B4	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -7960,8 +7960,8 @@ OnDeactivate__25ATerrainLoadingStallState	game/Unk7F043F4C	7F0440C8	claude	2026-
 OnUpdate__25ATerrainLoadingStallStatef	game/Unk7F043F4C	7F04411C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 __8ACounter	game/Unk7F11E940	7F11E9B0	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 _._8ACounter	game/Unk7F11E940	7F11EA40	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
-Unk7F0C27F4__8ACounter	game/Unk7F11E940	7F11EAD8	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
-Unk7F0C23A4__8ACounterP12TUnk7F069E78	game/Unk7F11E940	7F11EAFC	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+PostCreate__8ACounter	game/Unk7F11E940	7F11EAD8	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+ProcessParams__8ACounterP13AEntityParams	game/Unk7F11E940	7F11EAFC	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 Unk7F0EE25C__8ACounterPvP9TUnkEvent	game/Unk7F11E940	7F11EB4C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 Size__Ct15T2DynamicVector1ZUi	game/Unk7F11E940	7F11EC28	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 PushBack__t15T2DynamicVector1ZUiRCUi	game/Unk7F11E940	7F11EC30	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
@@ -7970,9 +7970,9 @@ __13ASpriteShader	game/Unk7F034D04	7F034D70	claude	2026-12-22	matched	GX FIFO vo
 fn_7F0355F8	game/Unk7F034D04	7F0355F8	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
 fn_7F0359E0	game/Unk7F034D04	7F0359E0	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
 __13AAmbientLight	game/Unk7F144148	7F1441B8	claude	2026-12-22	matched	written with game/ALight.h
-Unk7F0C210C__13AAmbientLightf	game/Unk7F144148	7F144224	claude	2026-12-22	matched	written with game/ALight.h
-Unk7F0C27F4__13AAmbientLight	game/Unk7F144148	7F144244	claude	2026-12-22	matched	written with game/ALight.h
-Unk7F0C23A4__13AAmbientLightP12TUnk7F069E78	game/Unk7F144148	7F144264	claude	2026-12-22	matched	written with game/ALight.h
+Tick__13AAmbientLightf	game/Unk7F144148	7F144224	claude	2026-12-22	matched	written with game/ALight.h
+PostCreate__13AAmbientLight	game/Unk7F144148	7F144244	claude	2026-12-22	matched	written with game/ALight.h
+ProcessParams__13AAmbientLightP13AEntityParams	game/Unk7F144148	7F144264	claude	2026-12-22	matched	written with game/ALight.h
 Unk37__13AAmbientLightP11ABaseEntity	game/Unk7F144148	7F144284	claude	2026-12-22	matched	written with game/ALight.h
 GetColour__13AAmbientLightRC8TVector4fRUcN23	game/Unk7F144148	7F144410	claude	2026-12-22	matched	written with game/ALight.h
 Unk38__13AAmbientLight	game/Unk7F144148	7F1445A4	claude	2026-12-22	matched	written with game/ALight.h
@@ -7986,10 +7986,10 @@ AllocNode__12TUnk7F144F04	game/Unk7F144F04	7F14509C	claude	2026-12-22	matched	wr
 FreeNode__12TUnk7F144F04P10ALightNode	game/Unk7F144F04	7F1450E4	claude	2026-12-22	matched	written with game/ALight.h
 Unk7F05EC1C__t7T2DList1Z10ALightNode	game/Unk7F144F04	7F145108	claude	2026-12-22	matched	written with game/ALight.h
 __11APointLight	game/Unk7F145128	7F145198	claude	2026-12-22	matched	written with game/ALight.h
-Unk7F0C27F4__11APointLight	game/Unk7F145128	7F145214	claude	2026-12-22	matched	written with game/ALight.h
+PostCreate__11APointLight	game/Unk7F145128	7F145214	claude	2026-12-22	matched	written with game/ALight.h
 Unk38__11APointLight	game/Unk7F145128	7F145234	claude	2026-12-22	matched	written with game/ALight.h
-Unk7F0C23A4__11APointLightP12TUnk7F069E78	game/Unk7F145128	7F145238	claude	2026-12-22	matched	written with game/ALight.h
-Unk7F0C210C__11APointLightf	game/Unk7F145128	7F145258	claude	2026-12-22	matched	written with game/ALight.h
+ProcessParams__11APointLightP13AEntityParams	game/Unk7F145128	7F145238	claude	2026-12-22	matched	written with game/ALight.h
+Tick__11APointLightf	game/Unk7F145128	7F145258	claude	2026-12-22	matched	written with game/ALight.h
 Unk37__11APointLightP11ABaseEntity	game/Unk7F145128	7F145278	claude	2026-12-22	matched	written with game/ALight.h
 GetLight__11APointLightRC8TVector4fRUcN23R8TVector4	game/Unk7F145128	7F145410	claude	2026-12-22	matched	written with game/ALight.h
 __22AProjectileCoconutNuke	game/Unk7F156850	7F1568C0	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
@@ -8029,13 +8029,13 @@ OnUpdate__17APlayerDeathStatef	game/Unk7F043448	7F043620	claude	2026-12-22	match
 Unk7F045AFC__17APlayerDeathState	game/Unk7F043448	7F0438C4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 Unk7F045B04__17APlayerDeathState	game/Unk7F043448	7F0438CC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 Unk7F045B0C__17APlayerDeathState	game/Unk7F043448	7F0438D4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
-Unk7F0C23A4__11APropVolumeP12TUnk7F069E78	game/Unk7F12C6D0	7F12C7DC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
-Unk7F0C293C__11APropVolumePvP20TUnk7F0CVolumeEntity	game/Unk7F12C6D0	7F12C8D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+ProcessParams__11APropVolumeP13AEntityParams	game/Unk7F12C6D0	7F12C7DC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+GetReactionForce__11APropVolumePvP20TUnk7F0CVolumeEntity	game/Unk7F12C6D0	7F12C8D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 HandleEntityIO__11APropVolumeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12C6D0	7F12C9D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 __7AAIHint	game/Unk7F145D7C	7F145DEC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 _._7AAIHint	game/Unk7F145D7C	7F145E50	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
-Unk7F0C27F4__7AAIHint	game/Unk7F145D7C	7F145EA0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
-Unk7F0C23A4__7AAIHintP12TUnk7F069E78	game/Unk7F145D7C	7F145EA4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+PostCreate__7AAIHint	game/Unk7F145D7C	7F145EA0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+ProcessParams__7AAIHintP13AEntityParams	game/Unk7F145D7C	7F145EA4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 GetAnimation__C7AAIHint	game/Unk7F145D7C	7F1460CC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 Unk7F1460D4__7AAIHint	game/Unk7F145D7C	7F1460D4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 HandleEntityIO__7AAIHintP11ABaseEntityRC15AEntityIOPacket	game/Unk7F145D7C	7F1460F8	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
@@ -9387,15 +9387,15 @@ End__Ct7T2DList1ZQ212TUnk7F0C78684Item	game/Unk7F0C7868	7F0C8BF0	claude	2026-12-
 PopFront__t7T2DList1ZQ212TUnk7F0C78684Cube	game/Unk7F0C7868	7F0C8BF8	claude	2026-12-23	matched	whole unit written
 InsertAfter__t7T2DList1ZQ212TUnk7F0C78684ItemPQ212TUnk7F0C78684Item	game/Unk7F0C7868	7F0C8C2C	claude	2026-12-23	matched	whole unit written
 Contains__12TUnk7F0C7868P11ABaseEntityPQ212TUnk7F0C78684Cube	game/Unk7F0C7868	7F0C8C58	claude	2026-12-23	matched	whole unit written
-Unk7F0C8D90__12TUnk7F069E78PiPCc	game/Unk7F0C8D90	7F0C8D90	claude	2026-12-23	matched	whole unit written
-Unk7F0C8E44__12TUnk7F069E78PfPCc	game/Unk7F0C8D90	7F0C8E44	claude	2026-12-23	matched	whole unit written
-Unk7F0C8EF8__12TUnk7F069E78PiPCc	game/Unk7F0C8D90	7F0C8EF8	claude	2026-12-23	matched	whole unit written
-Unk7F0C8FBC__12TUnk7F069E78P8TVector4PCc	game/Unk7F0C8D90	7F0C8FBC	claude	2026-12-23	matched	whole unit written
+Unk7F0C8D90__13AEntityParamsPiPCc	game/Unk7F0C8D90	7F0C8D90	claude	2026-12-23	matched	whole unit written
+Unk7F0C8E44__13AEntityParamsPfPCc	game/Unk7F0C8D90	7F0C8E44	claude	2026-12-23	matched	whole unit written
+Unk7F0C8EF8__13AEntityParamsPiPCc	game/Unk7F0C8D90	7F0C8EF8	claude	2026-12-23	matched	whole unit written
+Unk7F0C8FBC__13AEntityParamsP8TVector4PCc	game/Unk7F0C8D90	7F0C8FBC	claude	2026-12-23	matched	whole unit written
 fn_7F0C908C	game/Unk7F0C8D90	7F0C908C	claude	2026-12-23	matched	whole unit written
 fn_7F0C90AC	game/Unk7F0C8D90	7F0C90AC	claude	2026-12-23	matched	whole unit written
 fn_7F0C90CC	game/Unk7F0C8D90	7F0C90CC	claude	2026-12-23	matched	whole unit written
 fn_7F0C90EC	game/Unk7F0C8D90	7F0C90EC	claude	2026-12-23	matched	whole unit written
-Unk7F0C910C__12TUnk7F069E78PPCcPCc	game/Unk7F0C8D90	7F0C910C	claude	2026-12-23	matched	whole unit written
+Unk7F0C910C__13AEntityParamsPPCcPCc	game/Unk7F0C8D90	7F0C910C	claude	2026-12-23	matched	whole unit written
 fn_7F0C91C0	game/Unk7F0C8D90	7F0C91C0	claude	2026-12-23	matched	whole unit written
 fn_7F0C91E0	game/Unk7F0C91E0	7F0C91E0	claude	2026-12-23	matched	whole unit written
 _._12TUnk80135548	game/Unk7F0C91E0	7F0C9200	claude	2026-12-23	matched	whole unit written
@@ -9418,19 +9418,19 @@ _._16AInvisibleEntity	game/AInvisibleEntity	7F0C9618	claude	2026-12-23	matched	w
 fn_7F0C9684	game/AInvisibleEntity	7F0C9684	claude	2026-12-23	matched	whole unit written
 fn_7F0C9724	game/AInvisibleEntity	7F0C9724	claude	2026-12-23	matched	whole unit written
 fn_7F0C97F4	game/AInvisibleEntity	7F0C97F4	claude	2026-12-23	matched	whole unit written
-Unk7F0C2974__16AInvisibleEntity	game/AInvisibleEntity	7F0C9A40	claude	2026-12-23	matched	whole unit written
+GetCollisionObject__16AInvisibleEntity	game/AInvisibleEntity	7F0C9A40	claude	2026-12-23	matched	whole unit written
 fn_7F0C4B38	game/Unk7F0C4B38	7F0C4B38	claude	2026-12-23	matched	whole unit written
-_._12TUnk7F0C4B38	game/Unk7F0C4B38	7F0C4B58	claude	2026-12-23	matched	whole unit written
-_._12TUnk7F0C4BA0	game/Unk7F0C4BA0	7F0C4BB8	claude	2026-12-23	matched	written
+_._16AEntityComponent	game/Unk7F0C4B38	7F0C4B58	claude	2026-12-23	matched	whole unit written
+_._11AEntityData	game/Unk7F0C4BA0	7F0C4BB8	claude	2026-12-23	matched	written
 fn_7F0C4BE8	game/Unk7F0C4BA0	7F0C4BE8	claude	2026-12-23	matched	written
 fn_7F0C4C50	game/Unk7F0C4BA0	7F0C4C50	claude	2026-12-23	matched	written
 fn_7F0C4E5C	game/Unk7F0C4BA0	7F0C4E5C	claude	2026-12-23	matched	written
 fn_7F0C4F40	game/Unk7F0C4BA0	7F0C4F40	claude	2026-12-23	matched	written
-Unk7F0C4FF8__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C4FF8	claude	2026-12-23	matched	written
-Unk7F0C501C__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C501C	claude	2026-12-23	matched	written
-Unk7F0C5040__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C5040	claude	2026-12-23	matched	written
-Unk7F0C5064__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C5064	claude	2026-12-23	matched	written
-Unk7F0C5088__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C5088	claude	2026-12-23	matched	written
+Unk7F0C4FF8__11AEntityDataPCc	game/Unk7F0C4BA0	7F0C4FF8	claude	2026-12-23	matched	written
+GetFXBreakpointData__11AEntityDataPCc	game/Unk7F0C4BA0	7F0C501C	claude	2026-12-23	matched	written
+GetPoseMapData__11AEntityDataPCc	game/Unk7F0C4BA0	7F0C5040	claude	2026-12-23	matched	written
+Unk7F0C5064__11AEntityDataPCc	game/Unk7F0C4BA0	7F0C5064	claude	2026-12-23	matched	written
+GetStateData__11AEntityDataPCc	game/Unk7F0C4BA0	7F0C5088	claude	2026-12-23	matched	written
 fn_7F0C6A88	game/Unk7F0C6820	7F0C6A88	claude	2026-12-23	parked	15 differ, registers only: the entity's first item is in r3 (ours r5), x*K1 in r0 and the sum in r9; tried hash forms, search loop forms, statement orders, inline helpers, permuter 45 s
 fn_7F0C6D70	game/Unk7F0C6820	7F0C6D70	claude	2026-12-23	parked	FRAMEGAP 16 bytes at 0x8; besides that only the load of the search number is 2 insns later in the original
 fn_7F0C538C	game/Unk7F0C50AC	7F0C538C	claude	2026-12-23	parked	4 insns: the original keeps a separate zero (r11) for the loop's first test (0 < count) and the stored 0, besides i (r10); its twin fn_7F0C52E8 needs an inline TBOOL test (IsValidFlags), which gives the test's zero but not the shared store. Permuter 100 s
@@ -9537,7 +9537,7 @@ fn_7F128DD8	game/Unk7F128AD0	7F128DD8	claude	2026-12-23	matched	Written with Ope
 fn_7F128E28	game/Unk7F128AD0	7F128E28	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
 fn_7F128E68	game/Unk7F128AD0	7F128E68	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
 fn_7F128EF8	game/Unk7F128AD0	7F128EF8	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
-Unk7F0C210C__12APropTriggerf	game/Unk7F128AD0	7F128FCC	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+Tick__12APropTriggerf	game/Unk7F128AD0	7F128FCC	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
 fn_7F129084	game/Unk7F128AD0	7F129084	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
 fn_7F1290A8	game/Unk7F128AD0	7F1290A8	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
 fn_7F1290CC	game/Unk7F128AD0	7F1290CC	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
@@ -9730,7 +9730,7 @@ GetGotoAttackTimeUpdate__20ASandMonsterSchedule	game/Unk7F0D98B4	7F0D9B38	claude
 CanScheduleInterrupt__20ASandMonsterSchedulei	game/Unk7F0D98B4	7F0D9B4C	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 __21ARockMonsterBehaviourP11ABaseEntity	game/Unk7F0DF6CC	7F0DF6CC	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 _._21ARockMonsterBehaviour	game/Unk7F0DF6CC	7F0DF710	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
-Unk7F0C4B90__21ARockMonsterBehaviour	game/Unk7F0DF6CC	7F0DF740	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
+ResetComponent__21ARockMonsterBehaviour	game/Unk7F0DF6CC	7F0DF740	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 OnScheduleFinished__21ARockMonsterBehaviourii	game/Unk7F0DF6CC	7F0DF774	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 JustBeenAttacked__21ARockMonsterBehaviourP11ABaseEntity	game/Unk7F0DF6CC	7F0DF804	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 BeenAttackedTimedout__21ARockMonsterBehaviour	game/Unk7F0DF6CC	7F0DF89C	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
@@ -9777,7 +9777,7 @@ GetAttackRecoverTime__23ACrustyArmouredSchedule	game/Unk7F0E5E88	7F0E64FC	claude
 TranslateSchedule__23ACrustyArmouredSchedulei	game/Unk7F0E5E88	7F0E65AC	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 __20AVegieBruteBehaviourP11ABaseEntity	game/Unk7F0FC3DC	7F0FC3DC	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 _._20AVegieBruteBehaviour	game/Unk7F0FC3DC	7F0FC420	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
-Unk7F0C4B90__20AVegieBruteBehaviour	game/Unk7F0FC3DC	7F0FC450	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
+ResetComponent__20AVegieBruteBehaviour	game/Unk7F0FC3DC	7F0FC450	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 JustBeenAttacked__20AVegieBruteBehaviourP11ABaseEntity	game/Unk7F0FC3DC	7F0FC484	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 BeenAttackedTimedout__20AVegieBruteBehaviour	game/Unk7F0FC3DC	7F0FC51C	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
 GetIdleType__20AVegieBruteBehaviour	game/Unk7F0FC3DC	7F0FC550	claude	2026-12-23	matched	real classes on ADamnBirdBehaviour's pattern; operator== / DotProduct3 / SetFacing inline over the members keep addresses in registers
@@ -9806,17 +9806,17 @@ _._12TUnk80135554	game/Unk7F0CC468	7F0CC4F4	claude	2026-12-23	matched	from OpenT
 Update__12TUnk80135554	game/Unk7F0CC468	7F0CC550	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 __6AEnemy	game/Unk7F0CC5C4	7F0CC5E8	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 _._6AEnemy	game/Unk7F0CC5C4	7F0CC6F0	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C211C__6AEnemy	game/Unk7F0CC5C4	7F0CC740	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C27F8__6AEnemy	game/Unk7F0CC5C4	7F0CC7D0	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+Create__6AEnemy	game/Unk7F0CC5C4	7F0CC740	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+OnDataLoad__6AEnemy	game/Unk7F0CC5C4	7F0CC7D0	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 ReleaseToWrapper__6AEnemy	game/Unk7F0CC5C4	7F0CC808	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 SetActive__6AEnemyii	game/Unk7F0CC5C4	7F0CC864	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C210C__6AEnemyf	game/Unk7F0CC5C4	7F0CCA5C	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+Tick__6AEnemyf	game/Unk7F0CC5C4	7F0CCA5C	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 UpdateLowLOD__6AEnemyf	game/Unk7F0CC5C4	7F0CCC30	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 UpdateMediumLOD__6AEnemyf	game/Unk7F0CC5C4	7F0CCC80	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C27F0__6AEnemyi	game/Unk7F0CC5C4	7F0CCCF0	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+OnLODChanging__6AEnemyi	game/Unk7F0CC5C4	7F0CCCF0	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 UpdateActiveTime__6AEnemyf	game/Unk7F0CC5C4	7F0CCD94	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C29C0__6AEnemyi	game/Unk7F0CC5C4	7F0CCE84	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C29BC__6AEnemyi	game/Unk7F0CC5C4	7F0CD228	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+OnEnterState__6AEnemyi	game/Unk7F0CC5C4	7F0CCE84	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+OnLeaveState__6AEnemyi	game/Unk7F0CC5C4	7F0CD228	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 OnRecoil__6AEnemyi	game/Unk7F0CC5C4	7F0CD290	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 UpdateKnock__6AEnemyf	game/Unk7F0CC5C4	7F0CD31C	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 StartJump__6AEnemyRC8TVector4i	game/Unk7F0CC5C4	7F0CD4FC	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
@@ -9843,7 +9843,7 @@ UpdateFallTime__6AEnemyf	game/Unk7F0CC5C4	7F0CEA28	claude	2026-12-23	matched	fro
 UpdateFallState__6AEnemyf	game/Unk7F0CC5C4	7F0CEB78	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 CanPlayFallSchedule__6AEnemy	game/Unk7F0CC5C4	7F0CEC04	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 GetScaledHalfSize__6AEnemy	game/Unk7F0CC5C4	7F0CEC4C	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C2284__6AEnemyG8TVector4	game/Unk7F0CC5C4	7F0CED54	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
+SetBBox__6AEnemyG8TVector4	game/Unk7F0CC5C4	7F0CED54	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 SetPath__6AEnemyP16TUnk80135554Pathi	game/Unk7F0CC5C4	7F0CEDF4	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 GetPathPoint__6AEnemy	game/Unk7F0CC5C4	7F0CEE68	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 IsAtLastPathPoint__6AEnemy	game/Unk7F0CC5C4	7F0CEF48	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
@@ -9853,34 +9853,34 @@ GetJumpSpeed__6AEnemy	game/Unk7F0CC5C4	7F0CF0FC	claude	2026-12-23	matched	from O
 GetJumpMin__6AEnemy	game/Unk7F0CC5C4	7F0CF108	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 GetJumpMax__6AEnemy	game/Unk7F0CC5C4	7F0CF114	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
 GetJumpExtra__6AEnemy	game/Unk7F0CC5C4	7F0CF120	claude	2026-12-23	matched	from OpenToshi's AEnemy; real class in include/game/AEnemy.h
-Unk7F0C210C__10ASandGruntf	game/Unk7F0D9C64	7F0D9E14	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+Tick__10ASandGruntf	game/Unk7F0D9C64	7F0D9E14	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 IsInvulnerable__10ASandGrunt	game/Unk7F0D9C64	7F0D9E54	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 StartStatesForTask__10ASandGrunti	game/Unk7F0D9C64	7F0D9E90	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 UpdateCurrentStateTask__10ASandGruntf	game/Unk7F0D9C64	7F0D9F10	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C29C0__10ASandGrunti	game/Unk7F0D9C64	7F0D9F88	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C29BC__10ASandGrunti	game/Unk7F0D9C64	7F0DA12C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+OnEnterState__10ASandGrunti	game/Unk7F0D9C64	7F0D9F88	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+OnLeaveState__10ASandGrunti	game/Unk7F0D9C64	7F0DA12C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 UpdateTask28State__10ASandGruntf	game/Unk7F0D9C64	7F0DA270	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 UpdateTeleportState__10ASandGruntf	game/Unk7F0D9C64	7F0DA374	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 SetTeleport__10ASandGruntRC8TVector4	game/Unk7F0D9C64	7F0DA53C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 __15ASandGruntMelee	game/Unk7F0DAEA4	7F0DAF14	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 _._15ASandGruntMelee	game/Unk7F0DAEA4	7F0DAF68	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C2808__15ASandGruntMeleei	game/Unk7F0DAEA4	7F0DB108	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+SetVisible__15ASandGruntMeleei	game/Unk7F0DAEA4	7F0DB108	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 SetAlpha__15ASandGruntMeleef	game/Unk7F0DAEA4	7F0DB180	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 CreateBehaviour__15ASandGruntMelee	game/Unk7F0DAEA4	7F0DB1E4	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 CreateSchedule__15ASandGruntMelee	game/Unk7F0DAEA4	7F0DB22C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C210C__15ASandGruntMeleef	game/Unk7F0DAEA4	7F0DB274	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C29C0__15ASandGruntMeleei	game/Unk7F0DAEA4	7F0DB36C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+Tick__15ASandGruntMeleef	game/Unk7F0DAEA4	7F0DB274	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+OnEnterState__15ASandGruntMeleei	game/Unk7F0DAEA4	7F0DB36C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 InitAttackState__15ASandGruntMelee	game/Unk7F0DAEA4	7F0DB3C0	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 HitMelee__15ASandGruntMelee	game/Unk7F0DAEA4	7F0DB480	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 __17ASandGruntMissile	game/Unk7F0DBA30	7F0DBAA0	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 CreateBehaviour__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBBF0	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 CreateSchedule__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBC38	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C210C__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DBCD0	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C29C0__17ASandGruntMissilei	game/Unk7F0DBA30	7F0DBE88	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+Tick__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DBCD0	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+OnEnterState__17ASandGruntMissilei	game/Unk7F0DBA30	7F0DBE88	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 StartStatesForTask__17ASandGruntMissilei	game/Unk7F0DBA30	7F0DBF74	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 UpdateCurrentStateTask__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DBFB8	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 InitRecoilState__17ASandGruntMissile	game/Unk7F0DBA30	7F0DC1B4	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-Unk7F0C211C__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBB1C	claude	2026-12-23	matched	real AEnemy subclass
+Create__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBB1C	claude	2026-12-23	matched	real AEnemy subclass
 UpdateProjectile__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBD04	claude	2026-12-23	matched	real AEnemy subclass
 InitIdleState__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBFEC	claude	2026-12-23	matched	real AEnemy subclass
 UpdateIdleState__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DC01C	claude	2026-12-23	matched	real AEnemy subclass
@@ -9888,27 +9888,27 @@ UpdateAttackState__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DC0F4	claude	2026-12
 ThrowProjectile__17ASandGruntMissile	game/Unk7F0DBA30	7F0DC2A0	claude	2026-12-23	matched	real AEnemy subclass
 SetupProjectile__17ASandGruntMissile	game/Unk7F0DBA30	7F0DC524	claude	2026-12-23	matched	real AEnemy subclass
 __19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E06E8	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C211C__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E075C	claude	2026-12-23	matched	real AEnemy subclass
+Create__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E075C	claude	2026-12-23	matched	real AEnemy subclass
 CreateBehaviour__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E0888	claude	2026-12-23	matched	real AEnemy subclass
 CreateSchedule__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E08D0	claude	2026-12-23	matched	real AEnemy subclass
 HitMelee__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E0918	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C27F8__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E0810	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
-Unk7F0C27F8__13AFuriousFlora	game/Unk7F0E23D4	7F0E25D4	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
-Unk7F0C29C0__13AFuriousFlorai	game/Unk7F0E23D4	7F0E26C0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+OnDataLoad__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E0810	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+OnDataLoad__13AFuriousFlora	game/Unk7F0E23D4	7F0E25D4	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+OnEnterState__13AFuriousFlorai	game/Unk7F0E23D4	7F0E26C0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 InitAttackState__13AFuriousFlora	game/Unk7F0E23D4	7F0E27C0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 UpdateAttackState__13AFuriousFloraf	game/Unk7F0E23D4	7F0E2844	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 UpdateIdleState__13AFuriousFloraf	game/Unk7F0E23D4	7F0E2944	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
-Unk7F0C27F0__13AFuriousFlorai	game/Unk7F0E23D4	7F0E2AA0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+OnLODChanging__13AFuriousFlorai	game/Unk7F0E23D4	7F0E2AA0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 OnDeath__13AFuriousFloraRC15AEntityIOPacket	game/Unk7F0E23D4	7F0E2B24	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 HitMelee__13AFuriousFlora	game/Unk7F0E23D4	7F0E2BC0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 ThrowProjectile__13AFuriousFlora	game/Unk7F0E23D4	7F0E2C28	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 UpdateProjectile__13AFuriousFlora	game/Unk7F0E23D4	7F0E3000	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 __11AVegieBrute	game/Unk7F0FB9F4	7F0FBA64	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
-Unk7F0C211C__11AVegieBrute	game/Unk7F0FB9F4	7F0FBAD0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
-Unk7F0C27F8__11AVegieBrute	game/Unk7F0FB9F4	7F0FBB28	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+Create__11AVegieBrute	game/Unk7F0FB9F4	7F0FBAD0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+OnDataLoad__11AVegieBrute	game/Unk7F0FB9F4	7F0FBB28	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 CreateBehaviour__11AVegieBrute	game/Unk7F0FB9F4	7F0FBBA0	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 CreateSchedule__11AVegieBrute	game/Unk7F0FB9F4	7F0FBBE8	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
-Unk7F0C29C0__11AVegieBrutei	game/Unk7F0FB9F4	7F0FBC30	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+OnEnterState__11AVegieBrutei	game/Unk7F0FB9F4	7F0FBC30	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 StartStatesForTask__11AVegieBrutei	game/Unk7F0FB9F4	7F0FBC94	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 UpdateCurrentStateTask__11AVegieBrutef	game/Unk7F0FB9F4	7F0FBCD8	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 InitCounterState__11AVegieBrute	game/Unk7F0FB9F4	7F0FBD0C	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
@@ -9941,22 +9941,22 @@ Unk104__12ARockMonsterf	game/Unk7F0DE2E8	7F0DEE10	claude	2026-12-23	matched	real
 Unk112__12ARockMonsterP11ABaseEntity	game/Unk7F0DE2E8	7F0DEFE8	claude	2026-12-23	matched	real AEnemy subclass
 CanHit__12ARockMonsterP11ABaseEntity	game/Unk7F0DE2E8	7F0DF34C	claude	2026-12-23	matched	real AEnemy subclass
 __12ARockMonster	game/Unk7F0DE2E8	7F0DE358	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-Unk7F0C210C__12ARockMonsterf	game/Unk7F0DE2E8	7F0DE4BC	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-Unk7F0C29C0__12ARockMonsteri	game/Unk7F0DE2E8	7F0DE534	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+Tick__12ARockMonsterf	game/Unk7F0DE2E8	7F0DE4BC	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+OnEnterState__12ARockMonsteri	game/Unk7F0DE2E8	7F0DE534	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 UpdateJumpAttackState__12ARockMonsterf	game/Unk7F0DE2E8	7F0DEBBC	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 UpdateJumpBackState__12ARockMonsterf	game/Unk7F0DE2E8	7F0DEF14	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 Unk117__12ARockMonsterR8TVector4i	game/Unk7F0DE2E8	7F0DF058	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 Unk118__12ARockMonster	game/Unk7F0DE2E8	7F0DF07C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 AdjustAttackMessage__12ARockMonsterP11ABaseEntityPv	game/Unk7F0DE2E8	7F0DF094	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 GetFidgetFreq__12ARockMonster	game/Unk7F0DE2E8	7F0DF484	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-Unk7F0C297C__12ARockMonster	game/Unk7F0DE2E8	7F0DF4D4	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+GetStepUpHeight__12ARockMonster	game/Unk7F0DE2E8	7F0DF4D4	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 __9ADamnBird	game/Unk7F0E6664	7F0E66D4	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 _._9ADamnBird	game/Unk7F0E6664	7F0E673C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 CreateBehaviour__9ADamnBird	game/Unk7F0E6664	7F0E6830	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 CreateSchedule__9ADamnBird	game/Unk7F0E6664	7F0E6878	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-Unk7F0C210C__9ADamnBirdf	game/Unk7F0E6664	7F0E68C0	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+Tick__9ADamnBirdf	game/Unk7F0E6664	7F0E68C0	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 CanPlayFallSchedule__9ADamnBird	game/Unk7F0E6664	7F0E6904	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-Unk7F0C29C0__9ADamnBirdi	game/Unk7F0E6664	7F0E696C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+OnEnterState__9ADamnBirdi	game/Unk7F0E6664	7F0E696C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 InitAttackState__9ADamnBird	game/Unk7F0E6664	7F0E6AE8	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 UpdateAttackState__9ADamnBirdf	game/Unk7F0E6664	7F0E6B0C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 InitTask28State__9ADamnBird	game/Unk7F0E6664	7F0E6B78	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
@@ -9971,38 +9971,38 @@ GetBirdPosition__12ADamnBirdEggR8TVector4	game/Unk7F0E722C	7F0E77A8	claude	2026-
 Attack__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E86A8	claude	2026-12-23	parked	6 instructions: order of the argument moves for the first CrossProduct; tried operand/scope/inline variants and a permuter run
 CreateTObject__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E84AC	claude	2026-12-23	matched	real AEnemy subclass
 CreateTObjectInPlace__14AOozeTurfGruntPv	game/Unk7F0E84A0	7F0E84FC	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C211C__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	real AEnemy subclass
+Create__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	real AEnemy subclass
+OnDataLoad__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	real AEnemy subclass
 CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	real AEnemy subclass
 CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	real AEnemy subclass
 GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	real AEnemy subclass
 CreateTObject__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E84AC	claude	2026-12-23	matched	x
 CreateTObjectInPlace__14AOozeTurfGruntPv	game/Unk7F0E84A0	7F0E84FC	claude	2026-12-23	matched	x
-Unk7F0C211C__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	x
-Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	x
+Create__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	x
+OnDataLoad__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	x
 CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	x
 CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	x
 GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	x
 CreateTObject__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E84AC	claude	2026-12-23	matched	real AEnemy subclass
 CreateTObjectInPlace__14AOozeTurfGruntPv	game/Unk7F0E84A0	7F0E84FC	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C211C__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	real AEnemy subclass
+Create__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	real AEnemy subclass
+OnDataLoad__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	real AEnemy subclass
 CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	real AEnemy subclass
 CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	real AEnemy subclass
 GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	real AEnemy subclass
-Unk7F0C210C__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	parked	3 insns: order of the argument moves (fmr f1,f31 first) for CheckMeleeCollision; ~45 rewrites of the condition/locals/switch and the permuter don't move it
+Tick__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	parked	3 insns: order of the argument moves (fmr f1,f31 first) for CheckMeleeCollision; ~45 rewrites of the condition/locals/switch and the permuter don't move it
 fn_7F140DF0	game/Unk7F140DF0	7F140DF0	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 fn_7F141030	game/Unk7F140DF0	7F141030	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 MovePlayersTo__FRC8TVector4	game/Unk7F1413B4	7F1413B4	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 MovePlayersToEntity__FP11ABaseEntity	game/Unk7F1413B4	7F1414FC	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 GetPlayerPlace__FiRC8TVector4	game/Unk7F1413B4	7F14158C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
-Unk7F0C27F8__9AWildBoar	game/Unk7F141604	7F14181C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+OnDataLoad__9AWildBoar	game/Unk7F141604	7F14181C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 GetClosestPlayer__9AWildBoar	game/Unk7F141604	7F141EA8	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 DropPickup__9AWildBoari	game/Unk7F141604	7F141FD0	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 DropAllPickups__9AWildBoar	game/Unk7F141604	7F142104	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 __18AWildBoarBehaviourP11ABaseEntity	game/Unk7F142298	7F142298	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 _._18AWildBoarBehaviour	game/Unk7F142298	7F1422D4	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
-Unk7F0C4B9C__18AWildBoarBehaviourP11ABaseEntityRC15AEntityIOPacket	game/Unk7F142298	7F142304	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+HandleEntityIO__18AWildBoarBehaviourP11ABaseEntityRC15AEntityIOPacket	game/Unk7F142298	7F142304	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 SelectSchedule__18AWildBoarBehaviour	game/Unk7F142298	7F1423A8	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 SelectEnemy__18AWildBoarBehaviour	game/Unk7F142298	7F14243C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 IsEnemy__18AWildBoarBehaviourP11ABaseEntity	game/Unk7F142298	7F142460	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
@@ -10016,7 +10016,7 @@ SetActive__9AWildBoarii	game/Unk7F141604	7F141730	claude	2026-12-23	matched	APro
 GetRunSpeed__9AWildBoar	game/Unk7F141604	7F14197C	claude	2026-12-23	matched	AProp subclass
 GetRecoilFactor__9AWildBoar	game/Unk7F141604	7F1419E0	claude	2026-12-23	matched	AProp subclass
 HandleEntityIO__9AWildBoarP11ABaseEntityRC15AEntityIOPacket	game/Unk7F141604	7F1419EC	claude	2026-12-23	matched	AProp subclass
-Unk7F0C29C0__9AWildBoari	game/Unk7F141604	7F141C18	claude	2026-12-23	matched	AProp subclass
+OnEnterState__9AWildBoari	game/Unk7F141604	7F141C18	claude	2026-12-23	matched	AProp subclass
 UpdateMoveState__9AWildBoarf	game/Unk7F141604	7F141DE8	claude	2026-12-23	matched	AProp subclass
 __17AWildBoarScheduleP11ABaseEntity	game/Unk7F1424D4	7F1424D4	claude	2026-12-23	matched	AProp subclass
 _._17AWildBoarSchedule	game/Unk7F1424D4	7F142518	claude	2026-12-23	matched	AProp subclass
@@ -10025,26 +10025,26 @@ UpdateTask__17AWildBoarScheduleif	game/Unk7F1424D4	7F1426E8	claude	2026-12-23	ma
 GetFleePoint__17AWildBoarScheduleR8TVector4	game/Unk7F1424D4	7F142BC0	claude	2026-12-23	matched	AProp subclass
 __12APropHunting	game/Unk7F1430BC	7F14312C	claude	2026-12-23	matched	AProp subclass
 _._12APropHunting	game/Unk7F1430BC	7F1431D8	claude	2026-12-23	matched	AProp subclass
-Unk7F0C27F4__12APropHunting	game/Unk7F1430BC	7F1433D4	claude	2026-12-23	matched	AProp subclass
+PostCreate__12APropHunting	game/Unk7F1430BC	7F1433D4	claude	2026-12-23	matched	AProp subclass
 HandleEntityIO__12APropHuntingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1430BC	7F143420	claude	2026-12-23	matched	AProp subclass
 Hit__12APropHuntingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1430BC	7F1434B8	claude	2026-12-23	matched	AProp subclass
-Unk7F0C210C__12APropHuntingf	game/Unk7F1430BC	7F1435E4	claude	2026-12-23	matched	AProp subclass
-Unk7F0C29C0__12APropHuntingi	game/Unk7F1430BC	7F14371C	claude	2026-12-23	matched	AProp subclass
+Tick__12APropHuntingf	game/Unk7F1430BC	7F1435E4	claude	2026-12-23	matched	AProp subclass
+OnEnterState__12APropHuntingi	game/Unk7F1430BC	7F14371C	claude	2026-12-23	matched	AProp subclass
 Unk7F0C29AC__12APropHunting	game/Unk7F1430BC	7F1438EC	claude	2026-12-23	matched	AProp subclass
 FindShell__15ACrustyArmoured	game/Unk7F0E36A4	7F0E50F0	claude	2026-12-23	parked	FRAMEGAP: all instructions match; 16 unused bytes of stack before vDirection
 __15ACrustyArmoured	game/Unk7F0E36A4	7F0E3714	claude	2026-12-23	matched	real class, from the asm
 _._15ACrustyArmoured	game/Unk7F0E36A4	7F0E37C0	claude	2026-12-23	matched	real class, from the asm
 CreateBehaviour__15ACrustyArmoured	game/Unk7F0E36A4	7F0E3810	claude	2026-12-23	matched	real class, from the asm
 CreateSchedule__15ACrustyArmoured	game/Unk7F0E36A4	7F0E3858	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C211C__15ACrustyArmoured	game/Unk7F0E36A4	7F0E38A0	claude	2026-12-23	matched	real class, from the asm
+Create__15ACrustyArmoured	game/Unk7F0E36A4	7F0E38A0	claude	2026-12-23	matched	real class, from the asm
 SetActive__15ACrustyArmouredii	game/Unk7F0E36A4	7F0E3924	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F8__15ACrustyArmoured	game/Unk7F0E36A4	7F0E3B88	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__15ACrustyArmoured	game/Unk7F0E36A4	7F0E3C04	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__15ACrustyArmouredf	game/Unk7F0E36A4	7F0E3C48	claude	2026-12-23	matched	real class, from the asm
+OnDataLoad__15ACrustyArmoured	game/Unk7F0E36A4	7F0E3B88	claude	2026-12-23	matched	real class, from the asm
+PostCreate__15ACrustyArmoured	game/Unk7F0E36A4	7F0E3C04	claude	2026-12-23	matched	real class, from the asm
+Tick__15ACrustyArmouredf	game/Unk7F0E36A4	7F0E3C48	claude	2026-12-23	matched	real class, from the asm
 StartStatesForTask__15ACrustyArmouredi	game/Unk7F0E36A4	7F0E3F58	claude	2026-12-23	matched	real class, from the asm
 UpdateCurrentStateTask__15ACrustyArmouredf	game/Unk7F0E36A4	7F0E4000	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29C0__15ACrustyArmouredi	game/Unk7F0E36A4	7F0E4048	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29BC__15ACrustyArmouredi	game/Unk7F0E36A4	7F0E42D0	claude	2026-12-23	matched	real class, from the asm
+OnEnterState__15ACrustyArmouredi	game/Unk7F0E36A4	7F0E4048	claude	2026-12-23	matched	real class, from the asm
+OnLeaveState__15ACrustyArmouredi	game/Unk7F0E36A4	7F0E42D0	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__15ACrustyArmouredP11ABaseEntityRC15AEntityIOPacket	game/Unk7F0E36A4	7F0E4324	claude	2026-12-23	matched	real class, from the asm
 InitAttackState__15ACrustyArmoured	game/Unk7F0E36A4	7F0E467C	claude	2026-12-23	matched	real class, from the asm
 UpdateAttackState__15ACrustyArmouredf	game/Unk7F0E36A4	7F0E47B8	claude	2026-12-23	matched	real class, from the asm
@@ -10058,14 +10058,14 @@ UpdateTask28State__15ACrustyArmouredf	game/Unk7F0E36A4	7F0E5024	claude	2026-12-2
 Unk104__15ACrustyArmouredf	game/Unk7F0E36A4	7F0E5080	claude	2026-12-23	matched	real class, from the asm
 UpdatePickUpState__15ACrustyArmoured	game/Unk7F0E36A4	7F0E531C	claude	2026-12-23	matched	real class, from the asm
 ForgetShell__15ACrustyArmoured	game/Unk7F0E36A4	7F0E5384	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C293C__15ACrustyArmouredPvP11ABaseEntity	game/Unk7F0E36A4	7F0E5404	claude	2026-12-23	matched	real class, from the asm
+GetReactionForce__15ACrustyArmouredPvP11ABaseEntity	game/Unk7F0E36A4	7F0E5404	claude	2026-12-23	matched	real class, from the asm
 GetJumpSpeed__15ACrustyArmoured	game/Unk7F0E36A4	7F0E5580	claude	2026-12-23	matched	real class, from the asm
 CreateShells__15ACrustyArmouredi	game/Unk7F0E36A4	7F0E5608	claude	2026-12-23	matched	real class, from the asm
 GetFreeShell__15ACrustyArmoured	game/Unk7F0E36A4	7F0E56DC	claude	2026-12-23	matched	real class, from the asm
 __16APropCrustyShell	game/Unk7F12E5FC	7F12E66C	claude	2026-12-23	matched	real class, from the asm
 _._16APropCrustyShell	game/Unk7F12E5FC	7F12E708	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__16APropCrustyShellP12TUnk7F069E78	game/Unk7F12E5FC	7F12E78C	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C2284__16APropCrustyShellG8TVector4	game/Unk7F12E5FC	7F12E7F8	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__16APropCrustyShellP13AEntityParams	game/Unk7F12E5FC	7F12E78C	claude	2026-12-23	matched	real class, from the asm
+SetBBox__16APropCrustyShellG8TVector4	game/Unk7F12E5FC	7F12E7F8	claude	2026-12-23	matched	real class, from the asm
 Initialise__16APropCrustyShellP15ACrustyArmoured	game/Unk7F12E5FC	7F12E8C8	claude	2026-12-23	matched	real class, from the asm
 SetActive__16APropCrustyShellii	game/Unk7F12E5FC	7F12E938	claude	2026-12-23	matched	real class, from the asm
 CreateCollision__16APropCrustyShell	game/Unk7F12E5FC	7F12EA5C	claude	2026-12-23	matched	real class, from the asm
@@ -10073,10 +10073,10 @@ CreateExplosion__16APropCrustyShell	game/Unk7F12E5FC	7F12EB14	claude	2026-12-23	
 GetModelName__16APropCrustyShell	game/Unk7F12E5FC	7F12EB7C	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__16APropCrustyShellP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12E5FC	7F12EB88	claude	2026-12-23	matched	real class, from the asm
 OnHit__16APropCrustyShellP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12E5FC	7F12EC1C	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__16APropCrustyShellf	game/Unk7F12E5FC	7F12ECE0	claude	2026-12-23	matched	real class, from the asm
+Tick__16APropCrustyShellf	game/Unk7F12E5FC	7F12ECE0	claude	2026-12-23	matched	real class, from the asm
 Throw__16APropCrustyShellRC8TVector4	game/Unk7F12E5FC	7F12F190	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29BC__16APropCrustyShelli	game/Unk7F12E5FC	7F12F228	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29C0__16APropCrustyShelli	game/Unk7F12E5FC	7F12F22C	claude	2026-12-23	matched	real class, from the asm
+OnLeaveState__16APropCrustyShelli	game/Unk7F12E5FC	7F12F228	claude	2026-12-23	matched	real class, from the asm
+OnEnterState__16APropCrustyShelli	game/Unk7F12E5FC	7F12F22C	claude	2026-12-23	matched	real class, from the asm
 SetOwner__16APropCrustyShellP15ACrustyArmoured	game/Unk7F12E5FC	7F12F594	claude	2026-12-23	matched	real class, from the asm
 PutOn__16APropCrustyShellP15ACrustyArmoured	game/Unk7F12E5FC	7F12F59C	claude	2026-12-23	matched	real class, from the asm
 SetTargeted__16APropCrustyShelli	game/Unk7F12E5FC	7F12F5D4	claude	2026-12-23	matched	real class, from the asm
@@ -10093,15 +10093,15 @@ GetSpeed__26AProjectileCrustyBoomerang	game/Unk7F156D28	7F157748	claude	2026-12-
 GetEnemyClass__Fi	game/Unk7F0D7710	7F0D7710	claude	2026-12-23	matched	real class, from the asm
 __12ASandMonster	game/Unk7F0D78AC	7F0D791C	claude	2026-12-23	matched	real class, from the asm
 _._12ASandMonster	game/Unk7F0D78AC	7F0D79B8	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F8__12ASandMonster	game/Unk7F0D78AC	7F0D7A30	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C211C__12ASandMonster	game/Unk7F0D78AC	7F0D7B0C	claude	2026-12-23	matched	real class, from the asm
+OnDataLoad__12ASandMonster	game/Unk7F0D78AC	7F0D7A30	claude	2026-12-23	matched	real class, from the asm
+Create__12ASandMonster	game/Unk7F0D78AC	7F0D7B0C	claude	2026-12-23	matched	real class, from the asm
 SetActive__12ASandMonsterii	game/Unk7F0D78AC	7F0D7B9C	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__12ASandMonsterP11ABaseEntityRC15AEntityIOPacket	game/Unk7F0D78AC	7F0D7D88	claude	2026-12-23	matched	real class, from the asm
 ApplyRecoil__12ASandMonsteriRC8TVector4	game/Unk7F0D78AC	7F0D7F4C	claude	2026-12-23	matched	real class, from the asm
 IsInvulnerable__12ASandMonster	game/Unk7F0D78AC	7F0D7FC8	claude	2026-12-23	matched	real class, from the asm
 CanHit__12ASandMonsterP11ABaseEntity	game/Unk7F0D78AC	7F0D8008	claude	2026-12-23	matched	real class, from the asm
 PushBack__12ASandMonsterRC8TVector4	game/Unk7F0D78AC	7F0D8044	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29C0__12ASandMonsteri	game/Unk7F0D78AC	7F0D8100	claude	2026-12-23	matched	real class, from the asm
+OnEnterState__12ASandMonsteri	game/Unk7F0D78AC	7F0D8100	claude	2026-12-23	matched	real class, from the asm
 InitAttackState__12ASandMonster	game/Unk7F0D78AC	7F0D831C	claude	2026-12-23	matched	real class, from the asm
 UpdateAttackState__12ASandMonsterf	game/Unk7F0D78AC	7F0D83A8	claude	2026-12-23	matched	real class, from the asm
 StartStatesForTask__12ASandMonsteri	game/Unk7F0D78AC	7F0D86D8	claude	2026-12-23	matched	real class, from the asm
@@ -10113,20 +10113,20 @@ GetTurnSettings__12ASandMonster	game/Unk7F0D78AC	7F0D8A60	claude	2026-12-23	matc
 Unk104__12ASandMonsterf	game/Unk7F0D78AC	7F0D8AEC	claude	2026-12-23	matched	real class, from the asm
 InitJump__12ASandMonster	game/Unk7F0D78AC	7F0D8BD8	claude	2026-12-23	matched	real class, from the asm
 HitGround__12ASandMonsterRC8TVector4	game/Unk7F0D78AC	7F0D9080	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision takes the angle first
+Tick__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision takes the angle first
 Finish__11APropWalkTo	game/Unk7F130E24	7F131508	claude	2026-12-23	parked	6 insns, order only: the load of the camera manager comes after the flag store in the original; an empty do-while does it, so something there is a scheduling barrier
 MovePlayer__11APropWalkToi	game/Unk7F130E24	7F131660	claude	2026-12-23	parked	11 insns, registers r28/r29 and mr chain for the address of vTo; permuter 45 s kept nothing
 Trigger__11APropWalkTo	game/Unk7F130E24	7F131208	claude	2026-12-23	parked	5 insns: m_apPaths isn't strength-reduced in the original's loop
 __12ATurfMonster	game/Unk7F0DDD48	7F0DDDB8	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__12ATurfMonsterP12TUnk7F069E78	game/Unk7F0DDD48	7F0DDE44	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__12ATurfMonster	game/Unk7F0DDD48	7F0DDEB0	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__12ATurfMonsterf	game/Unk7F0DDD48	7F0DDF7C	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__12ATurfMonsterP13AEntityParams	game/Unk7F0DDD48	7F0DDE44	claude	2026-12-23	matched	real class, from the asm
+PostCreate__12ATurfMonster	game/Unk7F0DDD48	7F0DDEB0	claude	2026-12-23	matched	real class, from the asm
+Tick__12ATurfMonsterf	game/Unk7F0DDD48	7F0DDF7C	claude	2026-12-23	matched	real class, from the asm
 HitEntities__12ATurfMonster	game/Unk7F0DDD48	7F0DDFC4	claude	2026-12-23	matched	real class, from the asm
 __11APropWalkTo	game/Unk7F130E24	7F130E94	claude	2026-12-23	matched	real class, from the asm
 _._11APropWalkTo	game/Unk7F130E24	7F130F20	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__11APropWalkToP12TUnk7F069E78	game/Unk7F130E24	7F130F58	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__11APropWalkTo	game/Unk7F130E24	7F131058	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__11APropWalkTof	game/Unk7F130E24	7F131078	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__11APropWalkToP13AEntityParams	game/Unk7F130E24	7F130F58	claude	2026-12-23	matched	real class, from the asm
+PostCreate__11APropWalkTo	game/Unk7F130E24	7F131058	claude	2026-12-23	matched	real class, from the asm
+Tick__11APropWalkTof	game/Unk7F130E24	7F131078	claude	2026-12-23	matched	real class, from the asm
 CanObjectTrigger__11APropWalkToP7TObject	game/Unk7F130E24	7F1313A0	claude	2026-12-23	matched	real class, from the asm
 GetNextPoint__11APropWalkToiiPi	game/Unk7F130E24	7F1313D8	claude	2026-12-23	matched	real class, from the asm
 FindPlayers__11APropWalkTo	game/Unk7F130E24	7F1314A8	claude	2026-12-23	matched	real class, from the asm
@@ -10134,16 +10134,16 @@ StartPoint__11APropWalkToi	game/Unk7F130E24	7F131558	claude	2026-12-23	matched	r
 __10ATurretBob	game/Unk7F118F90	7F119000	claude	2026-12-23	matched	real class, from the asm
 _._10ATurretBob	game/Unk7F118F90	7F119068	claude	2026-12-23	matched	real class, from the asm
 GetModelName__10ATurretBob	game/Unk7F118F90	7F1190C0	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__10ATurretBob	game/Unk7F118F90	7F119134	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29C0__10ATurretBobi	game/Unk7F118F90	7F119194	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29BC__10ATurretBobi	game/Unk7F118F90	7F1191D8	claude	2026-12-23	matched	real class, from the asm
+PostCreate__10ATurretBob	game/Unk7F118F90	7F119134	claude	2026-12-23	matched	real class, from the asm
+OnEnterState__10ATurretBobi	game/Unk7F118F90	7F119194	claude	2026-12-23	matched	real class, from the asm
+OnLeaveState__10ATurretBobi	game/Unk7F118F90	7F1191D8	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__10ATurretBobP11ABaseEntityRC15AEntityIOPacket	game/Unk7F118F90	7F119288	claude	2026-12-23	matched	real class, from the asm
 IsLeavePressed__10ATurretBob	game/Unk7F118F90	7F11932C	claude	2026-12-23	matched	real class, from the asm
 IsSquirtPressed__10ATurretBob	game/Unk7F118F90	7F119358	claude	2026-12-23	matched	real class, from the asm
 ReadStick__10ATurretBobR8TVector4	game/Unk7F118F90	7F1193D4	claude	2026-12-23	matched	real class, from the asm
 FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	claude	2026-12-23	parked	FRAMEGAP: 2 unused vectors (0x48, 0x58) before the loop; with them 15 differ: li r3,0 for the hit entity and r23/r24
-Unk7F0C211C__10ATurretBob	game/Unk7F118F90	7F1190CC	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__10ATurretBobf	game/Unk7F118F90	7F1194DC	claude	2026-12-23	matched	real class, from the asm
+Create__10ATurretBob	game/Unk7F118F90	7F1190CC	claude	2026-12-23	matched	real class, from the asm
+Tick__10ATurretBobf	game/Unk7F118F90	7F1194DC	claude	2026-12-23	matched	real class, from the asm
 __12TUnk7F119B44P11ABaseEntityffii	game/Unk7F119B44	7F119B44	claude	2026-12-23	matched	real class, from the asm
 GetFreeStream__12TUnk7F119B44	game/Unk7F119B44	7F119C54	claude	2026-12-23	matched	real class, from the asm
 Squirt__12TUnk7F119B44RC8TVector4T1	game/Unk7F119B44	7F119C9C	claude	2026-12-23	matched	real class, from the asm
@@ -10151,7 +10151,7 @@ Update__12TUnk7F119B44f	game/Unk7F119B44	7F11A328	claude	2026-12-23	matched	real
 InitialiseStatic__13APropWindZone	game/Unk7F12D094	7F12D188	claude	2026-12-23	matched	real class, from the asm
 DeinitialiseStatic__13APropWindZone	game/Unk7F12D094	7F12D1E0	claude	2026-12-23	matched	real class, from the asm
 _._13APropWindZone	game/Unk7F12D094	7F12D204	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__13APropWindZone	game/Unk7F12D094	7F12D320	claude	2026-12-23	matched	real class, from the asm
+PostCreate__13APropWindZone	game/Unk7F12D094	7F12D320	claude	2026-12-23	matched	real class, from the asm
 SetWindOn__13APropWindZonei	game/Unk7F12D094	7F12DAA4	claude	2026-12-23	matched	real class, from the asm
 GetWindType__13APropWindZoneP13APlayerEntity	game/Unk7F12D094	7F12DFFC	claude	2026-12-23	matched	real class, from the asm
 PushBack__t7T2DList1ZQ213APropWindZone6VictimPQ213APropWindZone6Victim	game/Unk7F12D094	7F12E0A0	claude	2026-12-23	matched	real class, from the asm
@@ -10160,7 +10160,7 @@ PopFront__t7T2DList1ZQ213APropWindZone6Victim	game/Unk7F12D094	7F12E0E0	claude	2
 PopBack__t7T2DList1ZQ213APropWindZone6Victim	game/Unk7F12D094	7F12E164	claude	2026-12-23	matched	real class, from the asm
 Begin__Ct7T2DList1ZQ213APropWindZone6Victim	game/Unk7F12D094	7F12E198	claude	2026-12-23	matched	real class, from the asm
 End__Ct7T2DList1ZQ213APropWindZone6Victim	game/Unk7F12D094	7F12E1A8	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__14APropFXSurfaceP12TUnk7F069E78	game/Unk7F1355AC	7F135768	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__14APropFXSurfaceP13AEntityParams	game/Unk7F1355AC	7F135768	claude	2026-12-23	matched	real class, from the asm
 RemoveAllVisitors__14APropFXSurface	game/Unk7F1355AC	7F136044	claude	2026-12-23	matched	real class, from the asm
 InitialiseStatic__14APropFXSurface	game/Unk7F1355AC	7F136094	claude	2026-12-23	matched	real class, from the asm
 DeinitialiseStatic__14APropFXSurface	game/Unk7F1355AC	7F1360FC	claude	2026-12-23	matched	real class, from the asm
@@ -10175,15 +10175,15 @@ __13APropWindZone	game/Unk7F12D094	7F12D104	claude	2026-12-23	matched	real class
 InitialiseStatic__13APropWindZone	game/Unk7F12D094	7F12D188	claude	2026-12-23	matched	real class, from the asm
 DeinitialiseStatic__13APropWindZone	game/Unk7F12D094	7F12D1E0	claude	2026-12-23	matched	real class, from the asm
 _._13APropWindZone	game/Unk7F12D094	7F12D204	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__13APropWindZoneP12TUnk7F069E78	game/Unk7F12D094	7F12D28C	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__13APropWindZone	game/Unk7F12D094	7F12D320	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C2838__13APropWindZoneRC8TVector4	game/Unk7F12D094	7F12D344	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C29C4__13APropWindZone	game/Unk7F12D094	7F12D44C	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C289C__13APropWindZoneRC9TMatrix44	game/Unk7F12D094	7F12D4D4	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__13APropWindZonef	game/Unk7F12D094	7F12D614	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__13APropWindZoneP13AEntityParams	game/Unk7F12D094	7F12D28C	claude	2026-12-23	matched	real class, from the asm
+PostCreate__13APropWindZone	game/Unk7F12D094	7F12D320	claude	2026-12-23	matched	real class, from the asm
+SetPosition__13APropWindZoneRC8TVector4	game/Unk7F12D094	7F12D344	claude	2026-12-23	matched	real class, from the asm
+GetBasePosition__13APropWindZone	game/Unk7F12D094	7F12D44C	claude	2026-12-23	matched	real class, from the asm
+SetMatrix__13APropWindZoneRC9TMatrix44	game/Unk7F12D094	7F12D4D4	claude	2026-12-23	matched	real class, from the asm
+Tick__13APropWindZonef	game/Unk7F12D094	7F12D614	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__13APropWindZoneP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12D094	7F12D824	claude	2026-12-23	matched	real class, from the asm
 SetWindOn__13APropWindZonei	game/Unk7F12D094	7F12DAA4	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C293C__13APropWindZonePvP11ABaseEntity	game/Unk7F12D094	7F12DB1C	claude	2026-12-23	matched	real class, from the asm
+GetReactionForce__13APropWindZonePvP11ABaseEntity	game/Unk7F12D094	7F12DB1C	claude	2026-12-23	matched	real class, from the asm
 GetWindType__13APropWindZoneP13APlayerEntity	game/Unk7F12D094	7F12DFFC	claude	2026-12-23	matched	real class, from the asm
 GetAcceleration__13APropWindZonei	game/Unk7F12D094	7F12E028	claude	2026-12-23	matched	real class, from the asm
 GetMaxSpeed__13APropWindZonei	game/Unk7F12D094	7F12E064	claude	2026-12-23	matched	real class, from the asm
@@ -10196,9 +10196,9 @@ Begin__Ct7T2DList1ZQ213APropWindZone6Victim	game/Unk7F12D094	7F12E198	claude	202
 End__Ct7T2DList1ZQ213APropWindZone6Victim	game/Unk7F12D094	7F12E1A8	claude	2026-12-23	matched	real class, from the asm
 __14APropFXSurface	game/Unk7F1355AC	7F13561C	claude	2026-12-23	matched	real class, from the asm
 _._14APropFXSurface	game/Unk7F1355AC	7F1356D4	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__14APropFXSurfaceP12TUnk7F069E78	game/Unk7F1355AC	7F135768	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__14APropFXSurfaceP13AEntityParams	game/Unk7F1355AC	7F135768	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__14APropFXSurfaceP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1355AC	7F135948	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__14APropFXSurfacef	game/Unk7F1355AC	7F135C60	claude	2026-12-23	matched	real class, from the asm
+Tick__14APropFXSurfacef	game/Unk7F1355AC	7F135C60	claude	2026-12-23	matched	real class, from the asm
 RemoveAllVisitors__14APropFXSurface	game/Unk7F1355AC	7F136044	claude	2026-12-23	matched	real class, from the asm
 InitialiseStatic__14APropFXSurface	game/Unk7F1355AC	7F136094	claude	2026-12-23	matched	real class, from the asm
 DeinitialiseStatic__14APropFXSurface	game/Unk7F1355AC	7F1360FC	claude	2026-12-23	matched	real class, from the asm
@@ -10217,13 +10217,13 @@ Finish__11APropWalkTo	game/Unk7F130E24	7F131508	claude	2026-12-23	matched	inline
 MovePlayer__11APropWalkToi	game/Unk7F130E24	7F131660	claude	2026-12-23	matched	inline wrappers with reference parameters
 __9APropHint	game/Unk7F133234	7F1332A4	claude	2026-12-23	matched	inline wrappers with reference parameters
 _._9APropHint	game/Unk7F133234	7F13335C	claude	2026-12-23	matched	inline wrappers with reference parameters
-Unk7F0C23A4__9APropHintP12TUnk7F069E78	game/Unk7F133234	7F1333B8	claude	2026-12-23	matched	inline wrappers with reference parameters
-Unk7F0C27F4__9APropHint	game/Unk7F133234	7F1335D0	claude	2026-12-23	matched	inline wrappers with reference parameters
+ProcessParams__9APropHintP13AEntityParams	game/Unk7F133234	7F1333B8	claude	2026-12-23	matched	inline wrappers with reference parameters
+PostCreate__9APropHint	game/Unk7F133234	7F1335D0	claude	2026-12-23	matched	inline wrappers with reference parameters
 HandleEntityIO__9APropHintP11ABaseEntityRC15AEntityIOPacket	game/Unk7F133234	7F1337D4	claude	2026-12-23	matched	inline wrappers with reference parameters
 StartHint__9APropHint	game/Unk7F133234	7F13396C	claude	2026-12-23	matched	inline wrappers with reference parameters
-Unk7F0C210C__9APropHintf	game/Unk7F133234	7F133A5C	claude	2026-12-23	matched	inline wrappers with reference parameters
-Unk7F0C2808__9APropHinti	game/Unk7F133234	7F133DE4	claude	2026-12-23	matched	inline wrappers with reference parameters
-Unk7F0C27F0__9APropHinti	game/Unk7F133234	7F133E38	claude	2026-12-23	matched	inline wrappers with reference parameters
+Tick__9APropHintf	game/Unk7F133234	7F133A5C	claude	2026-12-23	matched	inline wrappers with reference parameters
+SetVisible__9APropHinti	game/Unk7F133234	7F133DE4	claude	2026-12-23	matched	inline wrappers with reference parameters
+OnLODChanging__9APropHinti	game/Unk7F133234	7F133E38	claude	2026-12-23	matched	inline wrappers with reference parameters
 ShowIcon__9APropHinti	game/Unk7F133234	7F133EAC	claude	2026-12-23	matched	inline wrappers with reference parameters
 SetHasNews__9APropHinti	game/Unk7F133234	7F133F24	claude	2026-12-23	matched	inline wrappers with reference parameters
 ShowInteractIcon__9APropHinti	game/Unk7F133234	7F133F54	claude	2026-12-23	matched	inline wrappers with reference parameters
@@ -10236,16 +10236,16 @@ AddPlatform__12TUnk8013559CP13APropPlatformP16TUnk80135554Path	game/Unk7F123C34	
 Update__12TUnk8013559C	game/Unk7F123C34	7F123E20	claude	2026-12-23	matched	real class, from the asm
 __13APropPlatform	game/Unk7F123C34	7F123FA4	claude	2026-12-23	matched	real class, from the asm
 _._13APropPlatform	game/Unk7F123C34	7F124118	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C23A4__13APropPlatformP12TUnk7F069E78	game/Unk7F123C34	7F124190	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C27F4__13APropPlatform	game/Unk7F123C34	7F124654	claude	2026-12-23	matched	real class, from the asm
+ProcessParams__13APropPlatformP13AEntityParams	game/Unk7F123C34	7F124190	claude	2026-12-23	matched	real class, from the asm
+PostCreate__13APropPlatform	game/Unk7F123C34	7F124654	claude	2026-12-23	matched	real class, from the asm
 UpdateSpeedScale__13APropPlatformii	game/Unk7F123C34	7F124778	claude	2026-12-23	matched	real class, from the asm
 HandleEntityIO__13APropPlatformP11ABaseEntityRC15AEntityIOPacket	game/Unk7F123C34	7F124800	claude	2026-12-23	matched	real class, from the asm
 Damage__13APropPlatformP11ABaseEntity	game/Unk7F123C34	7F124A74	claude	2026-12-23	matched	real class, from the asm
 DamageAround__13APropPlatform	game/Unk7F123C34	7F124B58	claude	2026-12-23	matched	real class, from the asm
 Shatter__13APropPlatform	game/Unk7F123C34	7F124BF0	claude	2026-12-23	matched	real class, from the asm
 WaitAtPoint__13APropPlatformi	game/Unk7F123C34	7F124DC4	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C210C__13APropPlatformf	game/Unk7F123C34	7F124E24	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C293C__13APropPlatformPvP11ABaseEntity	game/Unk7F123C34	7F1255BC	claude	2026-12-23	matched	real class, from the asm
+Tick__13APropPlatformf	game/Unk7F123C34	7F124E24	claude	2026-12-23	matched	real class, from the asm
+GetReactionForce__13APropPlatformPvP11ABaseEntity	game/Unk7F123C34	7F1255BC	claude	2026-12-23	matched	real class, from the asm
 Unk7F12573C__13APropPlatform	game/Unk7F123C34	7F12573C	claude	2026-12-23	matched	real class, from the asm
 PlanForward__13APropPlatformiiRQ213APropPlatform5CurvePi	game/Unk7F123C34	7F125740	claude	2026-12-23	matched	real class, from the asm
 PlanReverse__13APropPlatformiiRQ213APropPlatform5CurvePi	game/Unk7F123C34	7F125A24	claude	2026-12-23	matched	real class, from the asm
@@ -10349,3 +10349,46 @@ OnHitEnemy__17AProjectileBubbleP18TUnk7F15C448Result	game/AProjectileBubble	7F15
 OnHitEntity__17AProjectileBubbleP18TUnk7F15C448Result	game/AProjectileBubble	7F156718	claude	2026-12-23	matched	real class, from the asm and OpenToshi
 _._4AJob	game/AJob	7F022080	claude	2026-12-23	matched	real class, from the asm and OpenToshi
 _._9AJobQueue	game/AJobQueue	7F022114	claude	2026-12-23	matched	real class, from the asm and OpenToshi
+__21AEntityPoseControllerP11ABaseEntityP18AAnimationPoseList	game/Unk7F162148	7F162148	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._21AEntityPoseController	game/Unk7F162148	7F1621BC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Tick__21AEntityPoseControllerf	game/Unk7F162148	7F1621EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetPoseForState__21AEntityPoseControllerii	game/Unk7F162148	7F162240	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetPoseForState__21AEntityPoseControlleriRiRf	game/Unk7F162148	7F162418	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetPoseLength__21AEntityPoseControlleri	game/Unk7F162148	7F162534	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetStateDirty__21AEntityPoseController	game/Unk7F162148	7F1625FC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__21AEntityStateComponentP11ABaseEntity	game/Unk7F162610	7F162610	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._21AEntityStateComponent	game/Unk7F162610	7F162664	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetStateLength__21AEntityStateComponenti	game/Unk7F162610	7F162694	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetStateAnimBlendTime__21AEntityStateComponentii	game/Unk7F162610	7F1626D8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__22AFXBreakpointComponentP11ABaseEntity	game/Unk7F162774	7F162774	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._22AFXBreakpointComponent	game/Unk7F162774	7F1627FC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Initialize__22AFXBreakpointComponentPCc	game/Unk7F162774	7F162890	claude	2026-12-23	matched	ported from OpenToshi and the asm
+TriggerBreakpoint__22AFXBreakpointComponentPQ222AFXBreakpointComponent2FX	game/Unk7F162774	7F162EAC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateBoneAttachedFX__22AFXBreakpointComponent	game/Unk7F162774	7F163154	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetVisible__22AFXBreakpointComponenti	game/Unk7F162774	7F1632BC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+ComputeDecalMatrix__22AFXBreakpointComponentR9TMatrix44	game/Unk7F162774	7F163384	claude	2026-12-23	matched	ported from OpenToshi and the asm
+ResetComponent__22AFXBreakpointComponent	game/Unk7F162774	7F163634	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__14AAttackMessageiRC8TVector4iiT2i	game/Unk7F1636E4	7F1636E4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F163754__Fi	game/Unk7F163754	7F163754	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__12TUnk7F163804P12ASandMonster	game/Unk7F163754	7F163804	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._12TUnk7F163804	game/Unk7F163754	7F163940	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F1639E0__12TUnk7F163804	game/Unk7F163754	7F1639E0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F1639F8__12TUnk7F163804	game/Unk7F163754	7F1639F8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F163B80__12TUnk7F163804	game/Unk7F163754	7F163B80	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F163BA0__12TUnk7F163804f	game/Unk7F163754	7F163BA0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+CatchPlayers__12TUnk7F163804RC8TVector4f	game/Unk7F163754	7F163E9C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F164048__12TUnk7F163804RC8TVector4	game/Unk7F163754	7F164048	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F1640E8__12TUnk7F163804	game/Unk7F163754	7F1640E8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+IsEffectPlaying__12TUnk7F163804	game/Unk7F163754	7F164124	claude	2026-12-23	matched	ported from OpenToshi and the asm
+IsVictim__12TUnk7F163804P13APlayerEntity	game/Unk7F163754	7F16416C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateVictims__12TUnk7F163804f	game/Unk7F163754	7F16419C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Release__12TUnk7F163804RQ212TUnk7F1638046Victim	game/Unk7F163754	7F1644A0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetFreeVictim__12TUnk7F163804	game/Unk7F163754	7F1644F4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Unk7F164524__12TUnk7F163804	game/Unk7F163754	7F164524	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__12TUnk7F164580P11ABaseEntity	game/Unk7F164580	7F164580	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._12TUnk7F164580	game/Unk7F164580	7F1645BC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SelectIdleSchedule__12TUnk7F164580	game/Unk7F164580	7F1645EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SelectAttackSchedule__12TUnk7F164580	game/Unk7F164580	7F164628	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__13AVortexLookAt	game/AVortexLookAt	7F1646D4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._13AVortexLookAt	game/AVortexLookAt	7F164730	claude	2026-12-23	matched	ported from OpenToshi and the asm
+ProcessParams__13AVortexLookAtP13AEntityParams	game/AVortexLookAt	7F16478C	claude	2026-12-23	matched	ported from OpenToshi and the asm

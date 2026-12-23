@@ -30,16 +30,16 @@ public:
     virtual void v13() __asm__("fn_7F0C2870");
     virtual void v14() __asm__("fn_7F0C289C");
     virtual void v15() __asm__("GetModelComponent__11ABaseEntity");
-    virtual void v16() __asm__("Unk7F0C2920__11ABaseEntity");
-    virtual void v17() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual void v18() __asm__("Unk7F0C2930__11ABaseEntity");
+    virtual void v16() __asm__("GetPoseController__11ABaseEntity");
+    virtual void v17() __asm__("GetPathfinding__11ABaseEntity");
+    virtual void v18() __asm__("GetStateComponent__11ABaseEntity");
     virtual void v19() __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void v20() __asm__("fn_7F0C293C");
     virtual void v21() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void v22() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual void v23() __asm__("Unk7F0C2974__11ABaseEntity");
+    virtual void v23() __asm__("GetCollisionObject__11ABaseEntity");
     virtual void v24() __asm__("fn_7F0C297C");
-    virtual void v25() __asm__("Unk7F0C2988__11ABaseEntity");
+    virtual void v25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void v26() __asm__("fn_7F0C2284");
     virtual void v27() __asm__("fn_7F0C29C4");
     virtual void v28() __asm__("Unk7F0C2990__11ABaseEntity");
@@ -65,9 +65,9 @@ public:
     ALight() __asm__("__6ALight");
     virtual ~ALight();
 
-    virtual void v6() __asm__("Unk7F0C27F4__6ALight");
-    virtual void v9() __asm__("Unk7F0C23A4__6ALightP12TUnk7F069E78");
-    virtual void v22() __asm__("Unk7F0C2970__6ALight");
+    virtual void v6() __asm__("PostCreate__6ALight");
+    virtual void v9() __asm__("ProcessParams__6ALightP13AEntityParams");
+    virtual void v22() __asm__("PreRenderUpdate__6ALight");
     virtual void v36() __asm__("Unk36__6ALight");
     virtual void v37() = 0;
     virtual void v38() = 0;

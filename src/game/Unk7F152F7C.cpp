@@ -9,7 +9,7 @@
 
 AAIPath::OptimiseParams AAIPath::ms_oOptimiseParams = {16.0f, 32.0f, 1.0f, 64};
 
-AAIPath::AAIPath(void *a_pOwner) : TUnk7F0C4B38(a_pOwner) {}
+AAIPath::AAIPath(ABaseEntity *a_pOwner) : AEntityComponent(a_pOwner) {}
 
 AAIPath::~AAIPath()
 {
@@ -119,7 +119,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
 
 TBOOL AAIPath::CanShortcut(const TVector4 &a_rcPosition) const
 {
-    AAIMoveProbe *pProbe = ((ABaseEntity *)m_pOwner)->Unk7F0C2928()->m_pMoveProbe;
+    AAIMoveProbe *pProbe = ((ABaseEntity *)m_pOwner)->GetPathfinding()->m_pMoveProbe;
     TVector4 vGoal = a_rcPosition;
     return pProbe->CheckGroundMove(((ABaseEntity *)m_pOwner)->m_oMatrix.GetTranslation(), vGoal, 2) == AAIMoveProbe::PROBERESULT_Clear;
 }

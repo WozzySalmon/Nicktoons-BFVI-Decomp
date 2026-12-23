@@ -14,9 +14,9 @@ class AAmbientLight : public ALight {
 public:
     AAmbientLight();
     virtual ~AAmbientLight();
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void Unk37(ABaseEntity *a_pEntity);
     virtual void Unk38();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
@@ -56,26 +56,26 @@ AAmbientLight::AAmbientLight() {}
 
 AAmbientLight::~AAmbientLight() {}
 
-void AAmbientLight::Unk7F0C210C(TFLOAT a_fDeltaTime)
+void AAmbientLight::Tick(TFLOAT a_fDeltaTime)
 {
-    ALight::Unk7F0C210C(a_fDeltaTime);
+    ALight::Tick(a_fDeltaTime);
 }
 
-void AAmbientLight::Unk7F0C27F4()
+void AAmbientLight::PostCreate()
 {
-    ALight::Unk7F0C27F4();
+    ALight::PostCreate();
 }
 
-void AAmbientLight::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void AAmbientLight::ProcessParams(AEntityParams *a_pProperties)
 {
-    ALight::Unk7F0C23A4(a_pProperties);
+    ALight::ProcessParams(a_pProperties);
 }
 
 void AAmbientLight::Unk37(ABaseEntity *a_pEntity)
 {
     const TVector4 &rcPosition = a_pEntity->m_oMatrix.GetTranslation();
     TFLOAT fRadiusSq = m_fUnk68 * m_fUnk68;
-    AModelInstance *pModel = ((TUnkModelComponent *)a_pEntity->Unk7F0C2918())->m_pModel;
+    AModelInstance *pModel = ((TUnkModelComponent *)a_pEntity->GetModelComponent())->m_pModel;
     TFLOAT fDistanceSq = TVector4::DistanceSq(m_oMatrix.GetTranslation(), rcPosition);
     if (fDistanceSq > fRadiusSq) {
         pModel->Unk7F027010(TFALSE);

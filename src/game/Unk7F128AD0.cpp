@@ -3,7 +3,7 @@
 #include "game/ACharEntity.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropTrigger.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80135554.h"
 #include "toshi/T2GlobalAllocator.h"
 
@@ -29,10 +29,10 @@ APropTrigger::APropTrigger()
 
 APropTrigger::~APropTrigger() {}
 
-void APropTrigger::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
-    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    AInvisibleEntity::ProcessParams(a_pProperties);
+    TUnk7F0CB7D4::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
     a_pProperties->Unk7F0C8E44(&m_fDelay, "Delay");
     m_iNumWaypoints = a_pProperties->m_iPairCount;
@@ -62,7 +62,7 @@ void APropTrigger::SetMessageID(TINT a_iMessageID)
     }
 }
 
-void APropTrigger::Unk7F0C27F4() { TUnk7F0CB7D4::Unk7F0C27F4(); }
+void APropTrigger::PostCreate() { TUnk7F0CB7D4::PostCreate(); }
 
 void APropTrigger::Trigger()
 {
@@ -99,9 +99,9 @@ void APropTrigger::Untrigger()
     }
 }
 
-void APropTrigger::Unk7F0C210C(TFLOAT a_fDelta)
+void APropTrigger::Tick(TFLOAT a_fDelta)
 {
-    AInvisibleEntity::Unk7F0C210C(a_fDelta);
+    AInvisibleEntity::Tick(a_fDelta);
     if (m_bDelayed) {
         m_fTimer -= a_fDelta;
         if (m_fTimer < 0.0f) {

@@ -1,27 +1,117 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AVortexLookAt: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// AEntityPoseController, OpenToshi's component that plays the animations of an
+// entity's states.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/AInvisibleEntity.h"
+#include "game/ABaseEntity.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityData.h"
+#include "game/AModelInstance.h"
+#include "game/AAnimationPoseList.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModelAnimInterface.h"
 
-class AVortexLookAt {
-    TDECLARE_CLASS();
+AEntityPoseController::AEntityPoseController(ABaseEntity *a_pEntity, AAnimationPoseList *a_pPoseInformation)
+    : AEntityComponent(a_pEntity), m_iCurrentState(-1), m_iCurrentPose(-1), m_iCurrentAnim(-1), m_pPoseInformation(a_pPoseInformation), m_bNoBlend(TFALSE)
+{
+    m_pPoseMap = AEntityData::ms_pSingleton->GetPoseMapData(a_pEntity->m_pUnk78->m_strName.GetBuffer());
+}
 
-public:
-    AVortexLookAt() __asm__("fn_7F1646D4");
+AEntityPoseController::~AEntityPoseController() {}
 
-    TUINT8 m_aUnk[0xbc];
-};
+void AEntityPoseController::Tick(TFLOAT a_fDeltaTime)
+{
+    if (m_iCurrentState != m_pOwner->GetState()) {
+        SetPoseForState(m_iCurrentState, m_pOwner->GetState());
+        m_iCurrentState = m_pOwner->GetState();
+        m_bNoBlend = TFALSE;
+    }
+}
 
-TClass *AVortexLookAt::GetClass() const { return &ms_oClass; }
-TObject *AVortexLookAt::CreateTObject() { return (TObject *)new AVortexLookAt(); }
-TObject *AVortexLookAt::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVortexLookAt(); }
-void AVortexLookAt::InitialiseClass() {}
-void AVortexLookAt::DeinitialiseClass() {}
-TClass AVortexLookAt::ms_oClass("AVortexLookAt", &AInvisibleEntity::ms_oClass, AVortexLookAt::CreateTObject, AVortexLookAt::CreateTObjectInPlace,
-                       AVortexLookAt::InitialiseClass, AVortexLookAt::DeinitialiseClass, 0x10000,
-                       sizeof(AVortexLookAt), 16);
+void AEntityPoseController::SetPoseForState(TINT a_iCurState, TINT a_iNewState)
+{
+    TINT iID;
+    TFLOAT fMult;
+    TINT eType = GetPoseForState(a_iNewState, iID, fMult);
+    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
+
+    if (eType == POSETYPE_None) {
+        pAnimInterface->Unk7F028814();
+        m_iCurrentPose = -1;
+        m_iCurrentAnim = -1;
+    } else if (eType == POSETYPE_Pose) {
+        AAnimationPose *pPose = m_pPoseInformation->GetPose(iID);
+        if (!pPose) {
+            pAnimInterface->Unk7F028814();
+            m_iCurrentPose = -1;
+            m_iCurrentAnim = -1;
+        } else {
+            if (m_iCurrentPose != iID) {
+                TFLOAT fBlendTime;
+                if (m_bNoBlend)
+                    fBlendTime = 0.0f;
+                else
+                    fBlendTime = m_pOwner->GetStateComponent()->GetStateAnimBlendTime(a_iCurState, a_iNewState);
+                pAnimInterface->Unk7F028748(pPose, fBlendTime, fMult);
+            }
+            m_iCurrentAnim = -1;
+            m_iCurrentPose = iID;
+        }
+    } else if (eType == POSETYPE_Anim) {
+        if (iID >= 0 && m_iCurrentAnim != iID) {
+            TFLOAT fBlendTime;
+            if (m_bNoBlend)
+                fBlendTime = 0.0f;
+            else
+                fBlendTime = m_pOwner->GetStateComponent()->GetStateAnimBlendTime(a_iCurState, a_iNewState);
+            pAnimInterface->Unk7F02885C(fBlendTime);
+            pAnimInterface->Unk7F028614(iID, fBlendTime, 1.0f, fMult);
+        } else if (iID < 0)
+            pAnimInterface->Unk7F028814();
+        m_iCurrentPose = -1;
+        m_iCurrentAnim = iID;
+    }
+}
+
+TINT AEntityPoseController::GetPoseForState(TINT a_iState, TINT &a_rOutID, TFLOAT &a_rOutMult)
+{
+    PoseMap *pPoseMap = (PoseMap *)m_pPoseMap->GetSymbolAddress("Main");
+    a_rOutID = -1;
+    a_rOutMult = 1.0f;
+    if (a_iState >= pPoseMap->m_iNumStates)
+        return POSETYPE_None;
+    a_rOutID = pPoseMap->m_pStates[a_iState].m_iPose;
+    a_rOutMult = pPoseMap->m_pStates[a_iState].m_fMult;
+    if (a_rOutID < 0) {
+        const TCHAR *szAnimName = pPoseMap->m_pStates[a_iState].m_szAnimName;
+        if (!szAnimName)
+            pPoseMap->m_pStates[a_iState].m_iAnim = -1;
+        else if (pPoseMap->m_pStates[a_iState].m_iAnim < 0)
+            pPoseMap->m_pStates[a_iState].m_iAnim = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700(szAnimName);
+        a_rOutID = pPoseMap->m_pStates[a_iState].m_iAnim;
+        return POSETYPE_Anim;
+    }
+    return POSETYPE_Pose;
+}
+
+TFLOAT AEntityPoseController::GetPoseLength(TINT a_iState)
+{
+    TINT iID;
+    TFLOAT fMult;
+    TINT eType = GetPoseForState(a_iState, iID, fMult);
+    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
+    if (eType != POSETYPE_None) {
+        if (eType == POSETYPE_Pose) {
+            AAnimationPose *pPose = m_pPoseInformation->GetPose(iID);
+            if (pPose)
+                return pAnimInterface->Unk7F028910(pPose) / fMult;
+        } else if (eType == POSETYPE_Anim && iID >= 0)
+            return pAnimInterface->Unk7F0288DC(iID) / fMult;
+    }
+    return 0.0f;
+}
+
+void AEntityPoseController::SetStateDirty()
+{
+    m_iCurrentState = -1;
+    m_iCurrentAnim = -1;
+    m_iCurrentPose = -1;
+}

@@ -23,8 +23,8 @@ TMatrix44 lbl_800CFAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.
 TMatrix44 lbl_800CFB30(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 TMatrix44 lbl_800CFB70(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
-AEntityModelComponent::AEntityModelComponent(void *a_pEntity, const TCHAR *a_szModelName)
-    : TUnk7F0C4B38(a_pEntity)
+AEntityModelComponent::AEntityModelComponent(ABaseEntity *a_pEntity, const TCHAR *a_szModelName)
+    : AEntityComponent(a_pEntity)
 {
     m_pModelInstance = lbl_80135124->CreateModelInstance(a_szModelName, 1);
     m_bModelLoaded = m_pModelInstance->m_pUnk44->IsLoaded();
@@ -35,7 +35,7 @@ AEntityModelComponent::~AEntityModelComponent()
     lbl_80135124->DestroyModelInstance(m_pModelInstance);
 }
 
-void AEntityModelComponent::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+void AEntityModelComponent::Tick(TFLOAT a_fDeltaTime)
 {
     m_pModelInstance->Update(a_fDeltaTime);
 }

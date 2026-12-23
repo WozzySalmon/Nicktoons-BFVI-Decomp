@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F069E78_H
-#define GAME_TUNK7F069E78_H
+#ifndef GAME_AENTITYPARAMS_H
+#define GAME_AENTITYPARAMS_H
 
 #include "toshi/Defines.h"
 
@@ -8,7 +8,7 @@ class TVector4;
 
 // An entity in a level's data file (0x28 bytes): its class, where it is, and
 // its properties by name. Code in game/Unk7F0C8D90.cpp.
-class TUnk7F069E78 {
+class AEntityParams {
 public:
     struct TEntry {
         const TCHAR *m_szName; // 0x0

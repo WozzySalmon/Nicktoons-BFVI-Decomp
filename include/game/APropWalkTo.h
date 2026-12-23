@@ -18,9 +18,9 @@ public:
     APropWalkTo();
     virtual ~APropWalkTo();
 
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C27F4();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
     virtual TBOOL CanObjectTrigger(TObject *a_pObject);
     virtual void Trigger();
 
