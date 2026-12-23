@@ -30,7 +30,7 @@ extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 PROJECTILE_CLASS(TUnk7F168020, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileCoconutNuke, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileEctoBolt, 0x2e0, ());
-PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, () __asm__("fn_7F156D98"));
+PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, () __asm__("__26AProjectileCrustyBoomerang"));
 PROJECTILE_CLASS(AProjectileBubble, 0x2e0, () __asm__("fn_7F156590"));
 PROJECTILE_CLASS(AProjectileGroundEruption, 0x710, (const TCHAR *a_szEffect, TINT a_iUnk));
 PROJECTILE_CLASS(AProjectileOozeSpit, 0x2e0, () __asm__("fn_7F167D98"));

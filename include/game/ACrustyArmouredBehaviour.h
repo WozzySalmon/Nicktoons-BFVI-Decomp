@@ -3,38 +3,21 @@
 
 #include "game/AEnemyBehaviour.h"
 #include "game/AEnemySchedule.h"
-
-// A shell for an ACrustyArmoured as its behaviour and schedule need it.
-class ACrustyShellTarget : public ABaseEntity {
-public:
-    TBOOL IsState6Or7() const TSTRIPPED;
-    TBOOL IsState8Or9() const TSTRIPPED;
-};
-
-inline TBOOL ACrustyShellTarget::IsState6Or7() const { return GetState() == 6 || GetState() == 7; }
-inline TBOOL ACrustyShellTarget::IsState8Or9() const { return GetState() == 8 || GetState() == 9; }
-
-// The crusty as its behaviour and schedule need it.
-class ACrustyArmouredOwner : public AEnemy {
-public:
-    void Unk7F0E5384() __asm__("fn_7F0E5384");
-    void Unk7F0E53D0() __asm__("Unk7F0E53D0__15ACrustyArmoured");
-    TBOOL HasShell() const TSTRIPPED;
-
-    TUINT8 m_aUnk1F0[0x4];
-    TINT m_iUnk1F4;               // 0x1F4: it's still hidden or on guard
-    TUINT8 m_aUnk1F8[0x8];
-    ACrustyShellTarget *m_pShell; // 0x200: the one it goes to
-    TINT m_iUnk204;               // 0x204: it charges
-    TUINT8 m_aUnk208[0x40];
-    TINT m_iUnk248;               // 0x248
-};
-
-inline TBOOL ACrustyArmouredOwner::HasShell() const { return m_pShell != TNULL; }
+#include "game/ACrustyArmoured.h"
+#include "game/APropCrustyShell.h"
 
 // The data of an ACrustyArmoured.
 struct ACrustyArmouredData {
-    TUINT8 m_aUnk00[0x28];
+    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szModelName;   // 0x04
+    TINT m_iMaxLife;              // 0x08
+    TINT m_iShellLife;            // 0x0C
+    const TVector4 *m_pvHalfSize; // 0x10
+    TFLOAT m_fVisualRange;        // 0x14
+    TFLOAT m_fWalkSpeed;          // 0x18
+    TFLOAT m_fRunSpeed;           // 0x1C
+    TFLOAT m_fRecoilFactor;       // 0x20
+    TINT m_iMaxTasks;             // 0x24
     TFLOAT m_fLOSMemoryTime; // 0x28
     TFLOAT m_fAttackedTimeOut; // 0x2C
     TFLOAT m_fBeenAttackedTime; // 0x30
@@ -43,32 +26,63 @@ struct ACrustyArmouredData {
     TFLOAT m_fUnk3C; // 0x3C
     TINT m_iSelectEnemyType; // 0x40
     TINT m_iMaxMobSquadSize; // 0x44
-    TUINT8 m_aUnk48[0x4];
+    TFLOAT m_fWidthScale; // 0x48
     TINT m_iMobBehaviourType; // 0x4C
     TFLOAT m_afThreat[6]; // 0x50
     TINT m_iIdleType; // 0x68
     TINT m_iAttackType; // 0x6C
     TINT m_iAttackedType; // 0x70
-    TUINT8 m_aUnk74[0x8];
+    TFLOAT m_fShellRange; // 0x74: how far it looks for a shell
+    TFLOAT m_fShellTime; // 0x78: until it looks for one again
     TFLOAT m_fShellDistance; // 0x7C
     TFLOAT m_fThrowChance; // 0x80
-    TUINT8 m_aUnk84[0x8];
+    TINT m_iAttackDamage; // 0x84
+    TINT m_iAttackRecoil; // 0x88
     TFLOAT m_fChooseAttackRange0Min; // 0x8C
     TFLOAT m_fChooseAttackRange0Max; // 0x90
     TFLOAT m_fAttackRange0Min; // 0x94
     TFLOAT m_fAttackRange0Max; // 0x98
     TFLOAT m_fAttackRangeOptimal0; // 0x9C
     TFLOAT m_fAttackRecoverTime0; // 0xA0
-    TUINT8 m_aUnkA4[0x1C];
+    TFLOAT m_fJumpMin; // 0xA4
+    TFLOAT m_fJumpMax; // 0xA8
+    TFLOAT m_fJumpSpeed; // 0xAC
+    TFLOAT m_fAttackRadius; // 0xB0
+    TFLOAT m_fAttackMinDot; // 0xB4
+    // The boomerang (AProjectileCrustyBoomerang).
+    TINT m_iBoomerangDamage; // 0xB8
+    TINT m_iBoomerangRecoil; // 0xBC
     TFLOAT m_fChooseAttackRange1Min; // 0xC0
     TFLOAT m_fChooseAttackRange1Max; // 0xC4
     TFLOAT m_fAttackRange1Min; // 0xC8
     TFLOAT m_fAttackRange1Max; // 0xCC
     TFLOAT m_fAttackRangeOptimal1; // 0xD0
     TFLOAT m_fAttackRecoverTime1; // 0xD4
-    TUINT8 m_aUnkD8[0x20];
+    TFLOAT m_fUnkD8; // 0xD8: how fast it turns
+    TFLOAT m_fUnkDC; // 0xDC
+    TFLOAT m_fUnkE0; // 0xE0
+    TFLOAT m_fUnkE4; // 0xE4: how high it flies
+    TFLOAT m_fUnkE8; // 0xE8: its lowest speed
+    TFLOAT m_fUnkEC; // 0xEC: its highest speed
+    // The charge.
+    TINT m_iChargeDamage; // 0xF0
+    TINT m_iChargeRecoil; // 0xF4
     TINT m_iMaxCharges; // 0xF8
     TFLOAT m_fAttackRecoverTime2; // 0xFC
+    TFLOAT m_fChargeDistanceMin; // 0x100
+    TFLOAT m_fChargeDistanceMax; // 0x104
+    TFLOAT m_fChargeSpeed; // 0x108
+    TFLOAT m_fChargeAngle; // 0x10C: at most, to either side
+    TFLOAT m_fChargeRadius; // 0x110
+    TFLOAT m_fChargeMinDot; // 0x114
+    // The shell when it explodes and when it is thrown off.
+    TINT m_iShellDamage; // 0x118
+    TINT m_iShellRecoil; // 0x11C
+    TFLOAT m_fShellRadius; // 0x120
+    TFLOAT m_fShellSpeedMin; // 0x124
+    TFLOAT m_fShellSpeedMax; // 0x128
+    TFLOAT m_fShellAngle; // 0x12C
+    TFLOAT m_fShellLift; // 0x130
 };
 
 // Its behaviour (code in game/Unk7F0E5820.cpp).

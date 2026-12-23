@@ -29,8 +29,8 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case TASK_GotoShell: {
-        ACrustyArmouredOwner *pEnemy = (ACrustyArmouredOwner *)GetEnemy();
-        TVector4 vTarget = pEnemy->m_pShell->GetPosition();
+        ACrustyArmoured *pEnemy = (ACrustyArmoured *)GetEnemy();
+        TVector4 vTarget = pEnemy->m_pTargetShell->GetPosition();
         TVector4 vDirection = vTarget - pEnemy->GetPosition();
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection.NormaliseXZ();
@@ -42,10 +42,10 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
         break;
     }
     case TASK_PickUpShell: {
-        ACrustyArmouredOwner *pOwner = (ACrustyArmouredOwner *)m_pOwner;
-        ACrustyShellTarget *pShell = pOwner->m_pShell;
+        ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
+        APropCrustyShell *pShell = pOwner->m_pTargetShell;
         if (pShell->IsState6Or7() || pShell->IsState8Or9()) {
-            pOwner->Unk7F0E5384();
+            pOwner->ForgetShell();
             return TFALSE;
         }
         GetEnemy()->StartStatesForTask(a_eTask);
@@ -78,19 +78,19 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
                 CancelPathBuildJob();
-                ACrustyArmouredOwner *pEnemy = (ACrustyArmouredOwner *)GetEnemy();
+                ACrustyArmoured *pEnemy = (ACrustyArmoured *)GetEnemy();
                 if (bSuccessful) {
                     pEnemy->StartStatesForTask(a_eTask);
                 } else {
-                    pEnemy->Unk7F0E53D0();
+                    pEnemy->FindOtherShell();
                     OnTaskFailed(a_eTask);
                 }
             }
         } else {
-            ACrustyArmouredOwner *pOwner = (ACrustyArmouredOwner *)m_pOwner;
-            ACrustyShellTarget *pShell = pOwner->m_pShell;
+            ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
+            APropCrustyShell *pShell = pOwner->m_pTargetShell;
             if (pShell->IsState6Or7() || pShell->IsState8Or9()) {
-                pOwner->Unk7F0E5384();
+                pOwner->ForgetShell();
                 OnTaskFailed(a_eTask);
             } else {
                 UpdateNavigatorGoal(a_fDeltaTime, TTRUE, TFALSE);
@@ -101,10 +101,10 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     case TASK_PickUpShell: {
-        ACrustyArmouredOwner *pOwner = (ACrustyArmouredOwner *)m_pOwner;
-        ACrustyShellTarget *pShell = pOwner->m_pShell;
+        ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
+        APropCrustyShell *pShell = pOwner->m_pTargetShell;
         if (pShell && (pShell->IsState6Or7() || pShell->IsState8Or9())) {
-            pOwner->Unk7F0E5384();
+            pOwner->ForgetShell();
             OnTaskFailed(a_eTask);
         } else if (GetEnemy()->HasFinishedTask(a_eTask)) {
             OnTaskFinished(a_eTask, TFALSE);
@@ -112,7 +112,7 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         break;
     }
     case 35:
-        if (((ACrustyArmouredOwner *)m_pOwner)->m_iUnk1F4 == 0)
+        if (((ACrustyArmoured *)m_pOwner)->m_bHiding == 0)
             OnTaskFinished(35, TFALSE);
         break;
     default:

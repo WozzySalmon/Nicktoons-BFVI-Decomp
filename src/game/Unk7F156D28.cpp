@@ -1,32 +1,164 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AProjectileCrustyBoomerang: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F156D28-0x7F157910: AProjectileCrustyBoomerang, the claw that the
+// armoured crabs throw.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "game/AGenericProjectile.h"
+#include "game/AAIBehaviour.h"
+#include "game/ACrustyArmoured.h"
+#include "game/AEnemyBehaviour.h"
+#include "game/AProjectileCrustyBoomerang.h"
+#include "game/TUnk7F15C758.h"
+#include "toshi/TMemory.h"
 
-class AProjectileCrustyBoomerang : public AGenericProjectile {
-    TDECLARE_CLASS();
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
+extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 
-public:
-    virtual ~AProjectileCrustyBoomerang();
+TDEFINE_CLASS(AProjectileCrustyBoomerang, AGenericProjectile, 0x10000, 16);
 
-    AProjectileCrustyBoomerang() __asm__("fn_7F156D98");
-
-    TUINT8 m_aUnk[0x60];
-};
-
-TClass *AProjectileCrustyBoomerang::GetClass() const { return &ms_oClass; }
-TObject *AProjectileCrustyBoomerang::CreateTObject() { return (TObject *)new AProjectileCrustyBoomerang(); }
-TObject *AProjectileCrustyBoomerang::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AProjectileCrustyBoomerang(); }
-void AProjectileCrustyBoomerang::InitialiseClass() {}
-void AProjectileCrustyBoomerang::DeinitialiseClass() {}
-TClass AProjectileCrustyBoomerang::ms_oClass("AProjectileCrustyBoomerang", &AGenericProjectile::ms_oClass, AProjectileCrustyBoomerang::CreateTObject, AProjectileCrustyBoomerang::CreateTObjectInPlace,
-                       AProjectileCrustyBoomerang::InitialiseClass, AProjectileCrustyBoomerang::DeinitialiseClass, 0x10000,
-                       sizeof(AProjectileCrustyBoomerang), 16);
+AProjectileCrustyBoomerang::AProjectileCrustyBoomerang()
+    : AGenericProjectile(3, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_fBest(0.0f)
+{
+}
 
 AProjectileCrustyBoomerang::~AProjectileCrustyBoomerang() {}
+
+void AProjectileCrustyBoomerang::SetOwner(void *a_pOwner)
+{
+    AGenericProjectile::Unk03(a_pOwner);
+}
+
+// Plans the way: to one side of the target, around it and back on the other.
+void AProjectileCrustyBoomerang::Launch()
+{
+    m_vStart = GetPosition();
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pUnk08;
+    AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pOwner->GetBehaviour();
+    if (pBehaviour->GetSelectedEnemy())
+        m_vTarget = pBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
+    else
+        m_vTarget = pOwner->GetPosition() + pOwner->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD) * 7.0f;
+    TFLOAT fDistance = TVector4::DistanceXZ(m_vTarget, m_vUnk20);
+    TVector4 vHalfWay = m_vTarget - m_vStart;
+    vHalfWay.NormaliseXZ();
+    vHalfWay *= fDistance * 0.5f;
+    SetState(STATE_Out);
+    TVector4 vSide = vHalfWay * pOwner->Unk7F0E54F0();
+    vSide.RotateY(g_fHalfPi);
+    m_vOutPoint = m_vTarget - vHalfWay + vSide;
+    m_vOutPoint.y = m_vStart.y;
+    m_vOutPoint.y -= pOwner->Unk7F0E5530();
+    vSide.RotateY(g_fPi);
+    m_vBackPoint = m_vTarget - vHalfWay + vSide;
+    m_vBackPoint.y = m_vStart.y;
+    TVector4 vVelocity = m_vOutPoint - m_vStart;
+    vVelocity.Normalise();
+    m_vFacing = vVelocity;
+    vVelocity.Multiply(pOwner->Unk7F0E5520());
+    SetVelocity(vVelocity);
+}
+
+void AProjectileCrustyBoomerang::Stop()
+{
+    SetState(STATE_None);
+    AGenericProjectile::Unk05(1);
+}
+
+void AProjectileCrustyBoomerang::Unk04(TFLOAT a_fDeltaTime)
+{
+    AGenericProjectile::Unk04(a_fDeltaTime);
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pUnk08;
+    m_vFacing.RotateY(a_fDeltaTime * g_fTwoPi * pOwner->Unk7F0E5510());
+    switch (m_eState) {
+    case STATE_None:
+        break;
+    case STATE_Out: {
+        TFLOAT fDistance = TVector4::DistanceSq(m_vUnk20, m_vOutPoint);
+        if (fDistance > m_fBest) {
+            // It has passed the point.
+            SetState(STATE_Turn);
+        } else {
+            TVector4 vVelocity = GetVelocity();
+            vVelocity.Normalise();
+            vVelocity.Multiply(GetSpeed());
+            SetVelocity(vVelocity);
+            m_fBest = fDistance;
+        }
+        break;
+    }
+    case STATE_Turn: {
+        TVector4 vVelocity = GetVelocity();
+        vVelocity.RotateY(-pOwner->Unk7F0E5520() * pOwner->Unk7F0E54F0() * a_fDeltaTime);
+        SetVelocity(vVelocity);
+        TVector4 vDirection = m_vTarget - GetPosition();
+        vDirection.y = m_vStart.y - GetPosition().y;
+        vDirection.Normalise();
+        TFLOAT fAngle = vDirection.GetAngleBetweenVector(GetVelocity());
+        if (fAngle > m_fBest) {
+            // It faces the target again.
+            vDirection.Multiply(GetVelocity().Magnitude());
+            SetVelocity(vDirection);
+            SetState(STATE_Back);
+        } else {
+            m_fBest = fAngle;
+        }
+        break;
+    }
+    case STATE_Back:
+        if (TVector4::DistanceSq(m_vUnk20, m_vOutPoint) > 0.5f)
+            SetState(STATE_Curve);
+        break;
+    case STATE_Curve: {
+        TVector4 vVelocity = GetVelocity();
+        vVelocity.RotateY(-pOwner->Unk7F0E5500() * a_fDeltaTime);
+        vVelocity.Normalise();
+        vVelocity.Multiply(GetSpeed());
+        SetVelocity(vVelocity);
+        break;
+    }
+    }
+}
+
+void AProjectileCrustyBoomerang::Unk06(void *a_pHit)
+{
+    Unk7F15D7C0((const TVector4 *)((TUINT8 *)a_pHit + 0x10));
+    Stop();
+}
+
+void AProjectileCrustyBoomerang::Unk08(void *a_pHit)
+{
+    AGenericProjectile::Unk7F15D494(a_pHit);
+    Stop();
+}
+
+void AProjectileCrustyBoomerang::SetState(TINT a_eState)
+{
+    switch (a_eState) {
+    case STATE_Out:
+    case STATE_Turn:
+        m_fBest = g_fMaxFloat;
+        break;
+    }
+    m_eState = a_eState;
+}
+
+// Slower the higher it is.
+TFLOAT AProjectileCrustyBoomerang::GetSpeed()
+{
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pUnk08;
+    TFLOAT fRange = pOwner->Unk7F0E5520() - pOwner->Unk7F0E5540();
+    TFLOAT fHeight = m_vStart.y - m_vUnk20.y;
+    TFLOAT fSpeed = pOwner->Unk7F0E5520() - fRange * (fHeight / (pOwner->Unk7F0E5530() - 0.05f));
+    if (fSpeed > pOwner->Unk7F0E5520())
+        fSpeed = pOwner->Unk7F0E5520();
+    else if (fSpeed < pOwner->Unk7F0E5540())
+        fSpeed = pOwner->Unk7F0E5540();
+    return fSpeed;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AProjectileCrustyBoomerang_Stripped()
+{
+    return -1.0f;
+}

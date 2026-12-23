@@ -23,10 +23,10 @@ void ACrustyArmouredBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResu
                     m_pSchedule->StartSchedule(BASESCHEDULE_Attack);
                     return;
                 }
-                ((ACrustyArmouredOwner *)m_pOwner)->m_iUnk204 = 0;
+                ((ACrustyArmoured *)m_pOwner)->m_bLostShell = 0;
                 m_iNumCharges = 0;
             } else {
-                ((ACrustyArmouredOwner *)m_pOwner)->m_iUnk204 = 0;
+                ((ACrustyArmoured *)m_pOwner)->m_bLostShell = 0;
                 m_iNumCharges = 0;
             }
         }
@@ -46,13 +46,13 @@ TINT ACrustyArmouredBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMaxMo
 
 TINT ACrustyArmouredBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange)
 {
-    ACrustyArmouredOwner *pOwner = (ACrustyArmouredOwner *)m_pOwner;
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
     TINT iType;
-    if (pOwner->m_iUnk204 && m_iNumCharges < GetData()->m_iMaxCharges)
+    if (pOwner->m_bLostShell && m_iNumCharges < GetData()->m_iMaxCharges)
         iType = 2;
     else {
         iType = AAIBehaviour::ChooseAttack(a_rcPosition, a_bSet, a_bChooseRange);
-        if (iType == 0 && pOwner->m_iUnk248 > 1)
+        if (iType == 0 && pOwner->m_iNumBadJumps > 1)
             iType = 1;
     }
     if (a_bSet)
@@ -136,9 +136,9 @@ TINT ACrustyArmouredBehaviour::GetSituation()
 void ACrustyArmouredBehaviour::SelectSchedule()
 {
     if (Unk7F0D0668()) {
-        if (((ACrustyArmouredOwner *)m_pOwner)->m_iUnk1F4 != 0)
+        if (((ACrustyArmoured *)m_pOwner)->m_bHiding != 0)
             GetEnemyOwner()->GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Hidden);
-        else if (((ACrustyArmouredOwner *)m_pOwner)->HasShell())
+        else if (((ACrustyArmoured *)m_pOwner)->HasTargetShell())
             GetEnemyOwner()->GetSchedule()->StartSchedule(ACrustyArmouredSchedule::CRUSTYARMOUREDSCHEDULE_FindShell);
         else
             AEnemyBehaviour::SelectSchedule();

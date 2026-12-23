@@ -1,183 +1,605 @@
-// Registers class ACrustyArmoured.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0E36A4-0x7F0E5820: ACrustyArmoured.
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TMatrix44.h"
-#include "game/AEnemyStandIn.h"
-#include "game/TUnkRootData.h"
-#include "game/AEnemyScheduleStandIn.h"
+#include "toshi/TTextureNames.h"
+#include "game/ACrustyArmoured.h"
+#include "game/ACrustyArmouredBehaviour.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityModelComponent.h"
 #include "game/AModelInstance.h"
+#include "game/APlayerEntity.h"
+#include "game/AProjectileCrustyBoomerang.h"
+#include "game/AProjectileManager.h"
+#include "game/APropCrustyShell.h"
+#include "game/ARandom.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F0C54F4.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModelAnimInterface.h"
+#include "toshi/TModelManager.h"
 
-class TUnk7F0E5474 {
-public:
-    TUINT8 m_aUnk00[0x04];
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    TUINT8 m_aUnk0C[0x08];
-    TFLOAT m_fUnk14;
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TFLOAT m_fUnk20;
-    TINT m_iUnk24;
-    TUINT8 m_aUnk28[0x20];
-    TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[0x58];
-    TFLOAT m_fUnkA4;
-    TFLOAT m_fUnkA8;
-    TUINT8 m_aUnkAC[0x2C];
-    TFLOAT m_fUnkD8;
-    TFLOAT m_fUnkDC;
-    TFLOAT m_fUnkE0;
-    TFLOAT m_fUnkE4;
-    TFLOAT m_fUnkE8;
-    TFLOAT m_fUnkEC;
-    TUINT8 m_aUnkF0[0x28];
-    TINT m_iUnk118;
-    TINT m_iUnk11C;
-    TFLOAT m_fUnk120;
-};
+extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
+extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 
-class TUnk7F0E5470 {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F0E5474 *m_pUnk14;
-};
+TDEFINE_CLASS(ACrustyArmoured, AEnemy, 0x10000, 16);
 
-class ACrustyArmouredBase {
-public:
-    virtual TClass *GetClass() const;
-};
+APropCrustyShell **ACrustyArmoured::ms_ppShells = TNULL;
+TINT ACrustyArmoured::ms_iNumShells = 0;
 
-class ACrustyArmoured : public ACrustyArmouredBase {
-    TDECLARE_CLASS();
-
-public:
-    ACrustyArmoured() __asm__("fn_7F0E3714");
-
-    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
-    void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
-    void Unk7F0E5384() __asm__("fn_7F0E5384");
-    void Unk7F0E50F0() __asm__("fn_7F0E50F0");
-
-    TMatrix44 m_oMatrix;
-    TUINT8 m_aUnk50[0x28];
-    TUnk7F0E5470 *m_pUnk78;
-    TUINT8 m_aUnk7C[0xA8];
-    TINT m_iUnk124;
-    TUINT8 m_aUnk128[0xC8];
-    TINT m_iUnk1F0;
-    TUINT8 m_aUnk1F4[0x8];
-    TINT m_iUnk1FC;
-    TUINT8 *m_pUnk200;
-    TUINT8 m_aUnk204[0x2C];
-    AModelInstance *m_pUnk230;
-    TUINT8 m_aUnk234[0xC];
-    TFLOAT m_fUnk240;
-    TUINT8 m_aUnk244[0x4];
-    TINT m_iUnk248;
-    TFLOAT m_fUnk24C;
-
-    TINT Unk7F0E5470();
-    TINT Unk7F0E5480();
-    TFLOAT Unk7F0E5490();
-    TFLOAT Unk7F0E54A0();
-    TFLOAT Unk7F0E54B0();
-    TINT Unk7F0E54C0();
-    TFLOAT Unk7F0E54D0();
-    TFLOAT Unk7F0E54E0();
-    TFLOAT Unk7F0E54F0();
-    TFLOAT Unk7F0E5500();
-    TFLOAT Unk7F0E5510();
-    TFLOAT Unk7F0E5520();
-    TFLOAT Unk7F0E5530();
-    TFLOAT Unk7F0E5540();
-    TINT Unk7F0E5550();
-    TINT Unk7F0E5560();
-    TFLOAT Unk7F0E5570();
-    TFLOAT Unk7F0E55E8();
-    TFLOAT Unk7F0E55F8();
-    TINT Unk7F0E57B4();
-    TFLOAT Unk7F0E57BC();
-
-    void Unk7F0E4FE8();
-    void Unk7F0E5000();
-    void Unk7F0E4650(TINT a_iDelta);
-    void Unk7F0E3F20();
-    void Unk7F0E53D0();
-};
-
-extern TFLOAT lbl_8005DB70[];
-extern void *lbl_8013556C;
-extern TINT lbl_80135570;
-
-TClass *ACrustyArmoured::GetClass() const { return &ms_oClass; }
-TObject *ACrustyArmoured::CreateTObject() { return (TObject *)new ACrustyArmoured(); }
-TObject *ACrustyArmoured::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ACrustyArmoured(); }
-void ACrustyArmoured::InitialiseClass() {}
-void ACrustyArmoured::DeinitialiseClass() {}
-TClass ACrustyArmoured::ms_oClass("ACrustyArmoured", &AEnemy::ms_oClass, ACrustyArmoured::CreateTObject, ACrustyArmoured::CreateTObjectInPlace,
-                       ACrustyArmoured::InitialiseClass, ACrustyArmoured::DeinitialiseClass, 0x10000,
-                       sizeof(ACrustyArmoured), 16);
-
-void ACrustyArmoured::Unk7F0E4FE8()
+ACrustyArmoured::ACrustyArmoured()
+    : m_iUnk1F8(0), m_pShell(TNULL), m_pTargetShell(TNULL), m_bLostShell(TFALSE), m_pEyes(TNULL), m_iArmNode(-1), m_iShellNode(-1),
+      m_pBoomerang(TNULL), m_fShellTimer(-1.0f), m_iLookAnim(-1), m_iNumBadJumps(0), m_fBadJumpTimer(0.0f)
 {
-    m_iUnk248 = 0;
-    m_fUnk24C = 0.0f;
+    m_pEyes = lbl_80135124->CreateModelInstance("CrustyEyes.trb", 1);
+    m_pEyes->m_uiUnk5C &= ~1;
 }
 
-void ACrustyArmoured::Unk7F0E5000()
+ACrustyArmoured::~ACrustyArmoured()
 {
-    SetState(0x14);
+    lbl_80135124->DestroyModelInstance(m_pEyes);
 }
 
-void ACrustyArmoured::Unk7F0E4650(TINT a_iDelta)
+void ACrustyArmoured::CreateBehaviour() { m_pBehaviour = new ACrustyArmouredBehaviour(this); }
+
+void ACrustyArmoured::CreateSchedule() { m_pSchedule = new ACrustyArmouredSchedule(this); }
+
+void ACrustyArmoured::Unk7F0C211C()
 {
-    if (m_iUnk1FC != 0)
-        m_iUnk1F0 -= a_iDelta;
-    else
-        m_iUnk124 -= a_iDelta;
+    AEnemy::Unk7F0C211C();
+    m_iArmNode = Unk7F0C2918()->m_pModelInstance->GetNode("CB_ArmForeR");
+    m_iShellNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_ShellLocator");
 }
 
-void ACrustyArmoured::Unk7F0E3F20()
+void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
-    Unk7F0CC1B8();
-    m_pUnk230->SetMatrix(m_oMatrix);
-}
-
-void ACrustyArmoured::Unk7F0E53D0()
-{
-    Unk7F0E5384();
-    Unk7F0E50F0();
-}
-
-void Unk7F0E56A0()
-{
-    if (lbl_8013556C != TNULL) {
-        TFree(lbl_8013556C);
-        lbl_8013556C = TNULL;
+    AEnemy::SetActive(a_bActive, TFALSE);
+    if (a_bActive) {
+        GetSchedule()->Unk7F0C4B90();
+        m_pTargetShell = TNULL;
+        m_iUnk1F8 = 0;
+        APropCrustyShell *pShell = GetFreeShell();
+        m_bLostShell = TFALSE;
+        m_pShell = pShell;
+        if (m_pShell) {
+            m_pShell->SetOwner(this);
+            m_pShell->SetActive(a_bActive, a_bUnk);
+            m_iShellHealth = GetData()->m_iShellLife;
+            if (a_bUnk) {
+                // It waits under the shell.
+                TVector4 vFacing = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+                vFacing.w = 1.0f;
+                m_bHiding = TTRUE;
+                SetState(STATE_Hide);
+                GetMotor()->m_uiUnk04 = 0;
+                m_pShell->Unk7F0C2838(GetPosition());
+                m_pShell->Unk7F0C2870(vFacing);
+                m_pEyes->m_uiUnk5C |= 1;
+            } else {
+                TMatrix44 oMatrix;
+                Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
+                TVector4 vPosition = oMatrix.GetTranslation();
+                m_pShell->Unk7F0C2838(vPosition);
+                TVector4 vFacing = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+                vFacing.w = 1.0f;
+                m_pShell->Unk7F0C2870(vFacing);
+                m_bHiding = TFALSE;
+                SetState(STATE_Appear);
+            }
+        }
+    } else if (m_pShell) {
+        m_pShell->SetActive(TFALSE, TFALSE);
     }
-    lbl_80135570 = 0;
 }
 
-TINT ACrustyArmoured::Unk7F0E5470() { return m_pUnk78->m_pUnk14->m_iUnk04; }
-TINT ACrustyArmoured::Unk7F0E5480() { return m_pUnk78->m_pUnk14->m_iUnk08; }
-TFLOAT ACrustyArmoured::Unk7F0E5490() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT ACrustyArmoured::Unk7F0E54A0() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TFLOAT ACrustyArmoured::Unk7F0E54B0() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TINT ACrustyArmoured::Unk7F0E54C0() { return m_pUnk78->m_pUnk14->m_iUnk24; }
-TFLOAT ACrustyArmoured::Unk7F0E54D0() { return m_pUnk78->m_pUnk14->m_fUnk48; }
-TFLOAT ACrustyArmoured::Unk7F0E54E0() { return m_pUnk78->m_pUnk14->m_fUnk20; }
-TFLOAT ACrustyArmoured::Unk7F0E54F0() { return m_pUnk78->m_pUnk14->m_fUnkD8; }
-TFLOAT ACrustyArmoured::Unk7F0E5500() { return m_pUnk78->m_pUnk14->m_fUnkDC; }
-TFLOAT ACrustyArmoured::Unk7F0E5510() { return m_pUnk78->m_pUnk14->m_fUnkE0; }
-TFLOAT ACrustyArmoured::Unk7F0E5520() { return m_pUnk78->m_pUnk14->m_fUnkEC; }
-TFLOAT ACrustyArmoured::Unk7F0E5530() { return m_pUnk78->m_pUnk14->m_fUnkE4; }
-TFLOAT ACrustyArmoured::Unk7F0E5540() { return m_pUnk78->m_pUnk14->m_fUnkE8; }
-TINT ACrustyArmoured::Unk7F0E5550() { return m_pUnk78->m_pUnk14->m_iUnk118; }
-TINT ACrustyArmoured::Unk7F0E5560() { return m_pUnk78->m_pUnk14->m_iUnk11C; }
-TFLOAT ACrustyArmoured::Unk7F0E5570() { return m_pUnk78->m_pUnk14->m_fUnk120; }
-TFLOAT ACrustyArmoured::Unk7F0E55E8() { return m_pUnk78->m_pUnk14->m_fUnkA4; }
-TFLOAT ACrustyArmoured::Unk7F0E55F8() { return m_pUnk78->m_pUnk14->m_fUnkA8; }
-TINT ACrustyArmoured::Unk7F0E57B4() { return 11; }
-TFLOAT ACrustyArmoured::Unk7F0E57BC() { return lbl_8005DB70[0]; }
+void ACrustyArmoured::Unk7F0C27F8()
+{
+    Unk7F0C2284(*GetData()->m_pvHalfSize);
+    AEnemy::Unk7F0C27F8();
+}
 
+void ACrustyArmoured::Unk7F0C27F4()
+{
+    AEnemy::Unk7F0C27F4();
+    m_iLookAnim = m_pEyes->m_pUnk48->Unk7F028700("Look");
+}
+
+void ACrustyArmoured::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AEnemy::Unk7F0C210C(a_fDeltaTime);
+    if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->Unk7F0286CC(m_iLookAnim))
+        m_pEyes->m_pUnk48->Unk7F028614(m_iLookAnim, 0.15f, 1.0f, 1.0f);
+    if (m_pShell) {
+        if (m_iUnk0C == STATE_Hide) {
+            if (m_pShell->GetState() == APropCrustyShell::STATE_Uncovered) {
+                GetSchedule()->StartSchedule(25);
+                m_bHiding = TFALSE;
+            }
+            Unk7F0C2838(m_pShell->GetPosition());
+        } else {
+            TVector4 vPosition;
+            if ((GetFlags() & 0xE00) == 0x800) {
+                TMatrix44 oMatrix;
+                Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
+                oMatrix.RotateY(-g_fHalfPi);
+                oMatrix.RotateZ(g_fHalfPi);
+                m_pShell->Unk7F0C289C(oMatrix);
+                vPosition = oMatrix.GetTranslation();
+            } else {
+                vPosition = GetPosition();
+                vPosition.y -= GetHalfSize().y * 2.0f;
+            }
+            m_pShell->Unk7F0C2838(vPosition);
+        }
+    }
+    if (!m_pShell && !m_pTargetShell && !IsDead()) {
+        if (m_fShellTimer < 0.0f)
+            FindShell();
+        else
+            m_fShellTimer -= a_fDeltaTime;
+    }
+    if (m_pTargetShell && m_pTargetShell->GetState() != APropCrustyShell::STATE_Targeted)
+        m_pTargetShell->SetTargeted(TFALSE);
+    if (m_fBadJumpTimer > 0.0f) {
+        m_fBadJumpTimer -= a_fDeltaTime;
+        if (m_fBadJumpTimer <= 0.0f)
+            Unk118();
+    }
+}
+
+void ACrustyArmoured::Unk7F0C2970()
+{
+    AEnemy::Unk7F0C2970();
+    m_pEyes->SetMatrix(m_oMatrix);
+}
+
+void ACrustyArmoured::StartStatesForTask(TINT a_eTask)
+{
+    switch (a_eTask) {
+    case ACrustyArmouredSchedule::TASK_GotoShell:
+        Unk7F0C2974()->m_iUnk8C = ~0x2B0;
+        SetState(STATE_Run);
+        break;
+    case ACrustyArmouredSchedule::TASK_PickUpShell:
+        SetState(STATE_PickUpStart);
+        Unk7F0C2974()->m_iUnk8C = ~0xB0;
+        break;
+    }
+    AEnemy::StartStatesForTask(a_eTask);
+}
+
+TBOOL ACrustyArmoured::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
+{
+    switch (m_eCurrentTask) {
+    case ACrustyArmouredSchedule::TASK_GotoShell:
+        return TFALSE;
+    case ACrustyArmouredSchedule::TASK_PickUpShell:
+        return UpdatePickUpState();
+    default:
+        return AEnemy::UpdateCurrentStateTask(a_fDeltaTime);
+    }
+}
+
+void ACrustyArmoured::Unk7F0C29C0(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Throw:
+        Unk118();
+        break;
+    case STATE_Hide:
+        Unk7F0C2808(TFALSE);
+        m_iUnk60 = 0;
+        m_pCollision->m_iUnk8C = 0;
+        break;
+    case STATE_Appear:
+        Unk7F0C2808(TTRUE);
+        m_iUnk60 = 2;
+        m_pCollision->m_iUnk8C = ~0xB0;
+        GetMotor()->m_uiUnk04 = 1;
+        CheckMeleeCollision(6, 23, 0.0f, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f, GetData()->m_iAttackDamage,
+                            GetData()->m_iAttackRecoil);
+        break;
+    case STATE_JumpLand:
+    case STATE_ChargeLand:
+        UpdateJump(0.0f);
+        break;
+    case STATE_PickUp: {
+        m_pTargetShell->Unk7F0C2974()->m_iUnk8C = 0;
+        m_pTargetShell->m_iUnk60 = 0;
+        Unk7F0C2838(m_pTargetShell->GetPosition());
+        TVector4 vFacing = m_pTargetShell->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+        vFacing.w = 1.0f;
+        vFacing.NormaliseXZ();
+        Unk7F0C2870(vFacing);
+        break;
+    }
+    case STATE_PickUpEnd:
+        if (!m_pShell && m_pTargetShell) {
+            m_pShell = m_pTargetShell;
+            m_pShell->PutOn(this);
+            m_pTargetShell = TNULL;
+            m_iShellHealth = GetData()->m_iShellLife;
+        }
+    case STATE_Charge:
+        LaunchJump(TFALSE);
+        break;
+    default:
+        AEnemy::Unk7F0C29C0(a_iState);
+        break;
+    }
+}
+
+void ACrustyArmoured::Unk7F0C29BC(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Hide:
+        if (m_pEyes)
+            m_pEyes->m_uiUnk5C &= ~1;
+    case STATE_ThrowEnd:
+        ThrowBoomerang();
+        break;
+    default:
+        AEnemy::Unk7F0C29BC(a_iState);
+        break;
+    }
+}
+
+void ACrustyArmoured::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (m_bHiding || m_eCurrentTask == ACrustyArmouredSchedule::TASK_PickUpShell)
+        return;
+    AEnemy::HandleEntityIO(a_pCaller, a_rcPacket);
+    if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
+        if (m_pShell && m_iShellHealth <= 0) {
+            // It loses its shell, which flies away from the one who hit it.
+            m_bLostShell = TTRUE;
+            TVector4 vVelocity = GetPosition() - a_pCaller->GetPosition();
+            TFLOAT fAngle = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetData()->m_fShellAngle, GetData()->m_fShellAngle + g_fHalfPi);
+            if (ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f) > 0.0f)
+                vVelocity.RotateY(fAngle);
+            else
+                vVelocity.RotateY(-fAngle);
+            TFLOAT fSpeed = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetData()->m_fShellSpeedMin, GetData()->m_fShellSpeedMax);
+            vVelocity.NormaliseXZ();
+            TFLOAT fLift = GetData()->m_fShellLift * 0.4f;
+            vVelocity *= fSpeed * fLift;
+            vVelocity.y = -GetData()->m_fShellLift;
+            m_pShell->Throw(vVelocity);
+            m_pShell = TNULL;
+        }
+        if (m_pTargetShell)
+            ForgetShell();
+    }
+}
+
+void ACrustyArmoured::TakeDamage(TINT a_iDamage)
+{
+    if (m_pShell)
+        m_iShellHealth -= a_iDamage;
+    else
+        m_iHealth -= a_iDamage;
+}
+
+void ACrustyArmoured::InitAttackState()
+{
+    switch (GetBehaviour()->GetCurrentAttackType()) {
+    case 2:
+        if (StartJump(TVector4::VEC_ZERO, TTRUE)) {
+            TVector4 vFacing = m_vJump;
+            vFacing.NormaliseXZ();
+            GetMotor()->SetFacing(vFacing);
+            SetState(STATE_ChargeStart);
+        }
+        break;
+    case 0:
+        SetState(STATE_JumpStart);
+        break;
+    case 1:
+        SetState(STATE_Throw);
+        break;
+    default:
+        SetState(STATE_JumpStart);
+        break;
+    }
+}
+
+TBOOL ACrustyArmoured::UpdateAttackState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+    case STATE_JumpStart:
+        ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
+        if (Unk7F0C21CC()) {
+            if (!StartJump(TVector4::VEC_ZERO, TFALSE))
+                return TTRUE;
+            SetState(m_iUnk0C + 1);
+        }
+        return TFALSE;
+    default:
+        return TTRUE;
+    case STATE_ChargeStart:
+        if (Unk7F0C471C())
+            SetState(m_iUnk0C + 1);
+        return TFALSE;
+    case STATE_Jump:
+    case STATE_Charge:
+        if (Unk7F0C21CC() || !UpdateJump(a_fDeltaTime))
+            SetState(m_iUnk0C + 1);
+        return TFALSE;
+    case STATE_JumpLand:
+    case STATE_ThrowRecover:
+    case STATE_ChargeLand:
+        return Unk7F0C21CC();
+    case STATE_Throw:
+        ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
+        if (Unk7F0C21CC())
+            SetState(m_iUnk0C + 1);
+        return TFALSE;
+    case STATE_ThrowEnd:
+        if (Unk7F0C21CC())
+            SetState(m_iUnk0C + 1);
+        return TFALSE;
+    }
+}
+
+void ACrustyArmoured::ThrowBoomerang()
+{
+    m_pBoomerang = (AProjectileCrustyBoomerang *)AProjectileManager::GetSingleton()->CreateProjectile(3);
+    if (m_pBoomerang) {
+        m_pBoomerang->m_fUnk60 = 1.0f;
+        m_pBoomerang->m_iUnk54 = 24;
+        m_pBoomerang->m_iUnk58 = GetData()->m_iBoomerangDamage;
+        m_pBoomerang->m_iUnk5C = GetData()->m_iBoomerangRecoil;
+        m_pBoomerang->SetOwner(this);
+        m_pBoomerang->m_uiUnk64 |= 1;
+        m_pBoomerang->m_uiUnk64 |= 2;
+        TMatrix44 oMatrix;
+        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iArmNode, &oMatrix);
+        TVector4 vPosition = oMatrix.GetTranslation();
+        m_pBoomerang->SetPosition(vPosition);
+        m_pBoomerang->Launch();
+        m_pBoomerang = TNULL;
+    }
+}
+
+TBOOL ACrustyArmoured::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
+{
+    TVector4 vTarget = TVector4::VEC_ZERO;
+    if (GetBehaviour()->GetCurrentAttackType() == 2) {
+        // It charges to a point beside its enemy.
+        TFLOAT fDistance = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetData()->m_fChargeDistanceMin, GetData()->m_fChargeDistanceMax);
+        TVector4 vDirection;
+        if (GetBehaviour()->GetSelectedEnemy())
+            vDirection = GetBehaviour()->GetSelectedEnemy()->GetPosition() - GetPosition();
+        else
+            vDirection = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+        vDirection.NormaliseXZ();
+        vDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-GetData()->m_fChargeAngle, GetData()->m_fChargeAngle));
+        if (((AEnemyBehaviour *)GetBehaviour())->GetSurroundPoint(vTarget, this, fDistance, TTRUE, TFALSE, TFALSE, TTRUE, vDirection) != 0)
+            return TFALSE;
+    }
+    return AEnemy::StartJump(vTarget, a_bUnk);
+}
+
+TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
+{
+    if (a_pEntity->GetFlags() & 0x10) {
+        TBOOL bResult = TFALSE;
+        if (((APlayerEntity *)a_pEntity)->Unk86() || ((APlayerEntity *)a_pEntity)->Unk85())
+            bResult = TTRUE;
+        return bResult;
+    }
+    return a_pEntity->IsA(&AVisibleEntity::ms_oClass);
+}
+
+void ACrustyArmoured::Unk113()
+{
+    if (GetBehaviour()->GetCurrentAttackType() == 0)
+        CheckMeleeCollision(6, 23, 0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
+                            GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
+    else
+        CheckMeleeCollision(6, 23, 0.0f, GetData()->m_fChargeMinDot, GetData()->m_fChargeRadius, GetHalfSize().y * 2.0f, 0.0f,
+                            GetData()->m_iChargeDamage, GetData()->m_iChargeRecoil);
+}
+
+TBOOL ACrustyArmoured::Unk117(TVector4 &a_rvGoal, TINT a_iResult)
+{
+    TFLOAT fRadius = m_fUnk68;
+    if (GetBehaviour()->GetSelectedEnemy())
+        fRadius += GetBehaviour()->GetSelectedEnemy()->m_fUnk68;
+    fRadius *= fRadius;
+    TBOOL bResult = a_iResult != 4 && TVector4::DistanceSq(GetPosition(), a_rvGoal) <= fRadius;
+    if (!bResult) {
+        m_iNumBadJumps++;
+        m_fBadJumpTimer = 2.5f;
+    }
+    return bResult;
+}
+
+void ACrustyArmoured::Unk118()
+{
+    m_iNumBadJumps = 0;
+    m_fBadJumpTimer = 0.0f;
+}
+
+void ACrustyArmoured::InitTask28State() { SetState(STATE_Appear); }
+
+TBOOL ACrustyArmoured::UpdateTask28State(TFLOAT a_fDeltaTime)
+{
+    TBOOL bResult = TFALSE;
+    switch (m_iUnk0C) {
+    case STATE_Appear:
+        if (Unk7F0C21CC())
+            SetState(STATE_Idle);
+        break;
+    default:
+        bResult = TTRUE;
+        break;
+    }
+    return bResult;
+}
+
+void ACrustyArmoured::Unk104(TFLOAT a_fDeltaTime)
+{
+    if (GetState() == STATE_Idle) {
+        switch (m_iTurnFlags) {
+        case 0:
+            SetState(STATE_Idle);
+            break;
+        case 1:
+            SetState(STATE_Walk);
+            break;
+        case 2:
+            SetState(STATE_Walk);
+            break;
+        }
+    }
+}
+
+void ACrustyArmoured::FindShell()
+{
+    APropCrustyShell *pClosest = TNULL;
+    TFLOAT fRange = GetData()->m_fShellRange;
+    TFLOAT fClosest = fRange * fRange;
+    for (TINT i = 0; i < ms_iNumShells; i++) {
+        if (ms_ppShells[i]->IsFlagged(4) && ms_ppShells[i]->GetState() == APropCrustyShell::STATE_Idle && !ms_ppShells[i]->IsState6Or7() &&
+            !ms_ppShells[i]->IsState8Or9()) {
+            TFLOAT fDistance = TVector4::DistanceSq(GetPosition(), ms_ppShells[i]->GetPosition());
+            if (fDistance < fClosest) {
+                // FRAMEGAP: 16 bytes before vDirection's slot that nothing uses.
+                TFLOAT fHitDistance = fRange;
+                TVector4 vDirection;
+                vDirection = ms_ppShells[i]->GetPosition() - GetEyePosition();
+                vDirection.Normalise();
+                TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetEyePosition(), vDirection, fHitDistance, Unk7F0C2974(), TNULL, 0, ~0xB0, 39);
+                if (!pHit || pHit->m_pOwner == ms_ppShells[i]) {
+                    fClosest = fDistance;
+                    pClosest = ms_ppShells[i];
+                }
+            }
+        }
+    }
+    if (pClosest) {
+        m_pTargetShell = pClosest;
+        pClosest->SetTargeted(TTRUE);
+    }
+}
+
+TBOOL ACrustyArmoured::UpdatePickUpState()
+{
+    switch (GetState()) {
+    case STATE_PickUpStart:
+    case STATE_PickUp:
+        if (Unk7F0C21CC())
+            SetState(m_iUnk0C + 1);
+        return TFALSE;
+    case STATE_PickUpEnd:
+    default:
+        return Unk7F0C21CC();
+    }
+}
+
+void ACrustyArmoured::ForgetShell()
+{
+    m_pTargetShell->SetTargeted(TFALSE);
+    m_pTargetShell = TNULL;
+    m_fShellTimer = GetData()->m_fShellTime;
+}
+
+void ACrustyArmoured::FindOtherShell()
+{
+    ForgetShell();
+    FindShell();
+}
+
+TVector4 ACrustyArmoured::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+{
+    if (m_bHiding)
+        return TVector4::VEC_ZERO;
+    return AEnemy::Unk7F0C293C(a_pUnk, a_pEntity);
+}
+
+const TCHAR *ACrustyArmoured::GetModelName() { return GetData()->m_szModelName; }
+
+TINT ACrustyArmoured::GetMaxLife() { return GetData()->m_iMaxLife; }
+
+TFLOAT ACrustyArmoured::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }
+
+TFLOAT ACrustyArmoured::GetRunSpeed() { return GetData()->m_fRunSpeed; }
+
+TFLOAT ACrustyArmoured::GetVisualRange() { return GetData()->m_fVisualRange; }
+
+TINT ACrustyArmoured::GetMaxTasks() { return GetData()->m_iMaxTasks; }
+
+TFLOAT ACrustyArmoured::GetWidthScale() { return GetData()->m_fWidthScale; }
+
+TFLOAT ACrustyArmoured::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
+
+TFLOAT ACrustyArmoured::Unk7F0E54F0() { return GetData()->m_fUnkD8; }
+
+TFLOAT ACrustyArmoured::Unk7F0E5500() { return GetData()->m_fUnkDC; }
+
+TFLOAT ACrustyArmoured::Unk7F0E5510() { return GetData()->m_fUnkE0; }
+
+TFLOAT ACrustyArmoured::Unk7F0E5520() { return GetData()->m_fUnkEC; }
+
+TFLOAT ACrustyArmoured::Unk7F0E5530() { return GetData()->m_fUnkE4; }
+
+TFLOAT ACrustyArmoured::Unk7F0E5540() { return GetData()->m_fUnkE8; }
+
+TINT ACrustyArmoured::Unk7F0E5550() { return GetData()->m_iShellDamage; }
+
+TINT ACrustyArmoured::Unk7F0E5560() { return GetData()->m_iShellRecoil; }
+
+TFLOAT ACrustyArmoured::Unk7F0E5570() { return GetData()->m_fShellRadius; }
+
+TFLOAT ACrustyArmoured::GetJumpSpeed()
+{
+    if (GetBehaviour()->GetCurrentAttackType() == 2)
+        return GetData()->m_fChargeSpeed;
+    return GetData()->m_fJumpSpeed;
+}
+
+TFLOAT ACrustyArmoured::GetJumpMin() { return GetData()->m_fJumpMin; }
+
+TFLOAT ACrustyArmoured::GetJumpMax() { return GetData()->m_fJumpMax; }
+
+void ACrustyArmoured::CreateShells(TINT a_iNumCrabs)
+{
+    if (a_iNumCrabs > 0) {
+        ms_iNumShells = a_iNumCrabs + 3;
+        ms_ppShells = new APropCrustyShell *[ms_iNumShells];
+        for (TINT i = 0; i < ms_iNumShells; i++) {
+            ms_ppShells[i] = (APropCrustyShell *)lbl_8013552C->Unk7F0C521C("APropCrustyShell");
+            ms_ppShells[i]->Initialise(TNULL);
+        }
+    }
+}
+
+void ACrustyArmoured::DestroyShells()
+{
+    if (ms_ppShells) {
+        delete[] ms_ppShells;
+        ms_ppShells = TNULL;
+    }
+    ms_iNumShells = 0;
+}
+
+APropCrustyShell *ACrustyArmoured::GetFreeShell()
+{
+    for (TINT i = 0; i < ms_iNumShells; i++) {
+        if (ms_ppShells[i]->GetState() == APropCrustyShell::STATE_Free)
+            return ms_ppShells[i];
+    }
+    return TNULL;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ACrustyArmoured_Stripped()
+{
+    return -1.0f;
+}
+
+inline TINT ACrustyArmoured::GetSquad() { return 11; }
+
+inline TFLOAT ACrustyArmoured::GetJumpExtra() { return 0.0f; }
