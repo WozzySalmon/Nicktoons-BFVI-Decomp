@@ -43,7 +43,7 @@ void ALight::Unk7F0C27F4()
     lbl_801355BC->AddLight(this);
     TFLOAT fRadius = powf(m_fRadius * m_fRadius * (1.0f / 3.0f), 0.5f);
     TVector4 vec(fRadius, fRadius, fRadius, 1.0f);
-    Unk7F0EE484(vec);
+    Unk7F0C2284(vec);
     Unk38();
 }
 

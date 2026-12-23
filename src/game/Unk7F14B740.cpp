@@ -302,7 +302,7 @@ TBOOL AAIJumpTrajectory::IsValidPosition(TVector4 &a_rvPosition, TFLOAT a_fHeigh
     TFLOAT fDistance = a_fHeight;
     a_rvPosition.y -= a_fHeight * 0.5f;
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(a_rvPosition, TVector4::VEC_POSY, fDistance,
-                                                                   m_pOwner->Unk7F0EE788(), TNULL, 0, -0xB1, 4);
+                                                                   m_pOwner->Unk7F0C2974(), TNULL, 0, -0xB1, 4);
     if (TUnk7F0BE9A4::Unk7F0C1964(pHit, TVector4::VEC_ZERO)) {
         a_rvPosition.y += fDistance;
         return TTRUE;
@@ -314,10 +314,10 @@ TBOOL AAIJumpTrajectory::CheckJumpCollision(TFLOAT a_fTime)
 {
     TVector4 vPosition;
     GetPosition(vPosition, a_fTime);
-    vPosition.y -= m_pOwner->Unk7F0EE788()->GetHalfSize().y;
+    vPosition.y -= m_pOwner->Unk7F0C2974()->GetHalfSize().y;
 
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(
-        vPosition, m_pOwner->Unk7F0EE788()->GetHalfSize(), m_pOwner->Unk7F0EE788(), TNULL, 2, m_pOwner->GetCollisionMask(), 0x27);
+        vPosition, m_pOwner->Unk7F0C2974()->GetHalfSize(), m_pOwner->Unk7F0C2974(), TNULL, 2, m_pOwner->GetCollisionMask(), 0x27);
     if (pHit != TNULL && (!m_bUnk50 || !Unk7F14B670(pHit->m_pOwner))) {
         m_bActive = TFALSE;
         return m_fTime > m_oTrajectory.m_fTotalTime * 0.98f;
@@ -422,7 +422,7 @@ void AAIJumpTrajectory::Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner
     oQuery.m_vExtents = vExtents;
     oQuery.m_iMask = GetPathfinding(a_pOwner)->GetEntity()->GetCollisionMask();
     oQuery.m_iFlags = iFlags;
-    oQuery.m_pIgnored = a_pOwner->Unk7F0EE788();
+    oQuery.m_pIgnored = a_pOwner->Unk7F0C2974();
     oQuery.m_iMask |= 4;
     TUnk7F07DB04::GetSingleton()->Unk7F07DB28(a_pHits, &oQuery, 1);
 }

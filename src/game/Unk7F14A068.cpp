@@ -106,7 +106,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
     TUnk7F07DB04 *pWorld = TUnk7F07DB04::GetSingleton();
     TVector4 vMax;
     TVector4 vMin;
-    TVector4 vHalfSize = m_pEntity->Unk7F0EE788()->GetHalfSize();
+    TVector4 vHalfSize = m_pEntity->Unk7F0C2974()->GetHalfSize();
     for (; m_itCandidate != itEnd; ++m_itCandidate, iTries++) {
         if (iTries >= s_iMaxTries)
             return TTRUE;
@@ -143,8 +143,8 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
         oFunctor.m_bBlocked = TFALSE;
         oFunctor.m_bIn = TFALSE;
         oFunctor.m_bOut = TTRUE;
-        TUnk7F082750 *pHit = pWorld->Unk7F07C0D8(pNode->m_vPosition, m_pEntity->Unk7F0EE788()->GetHalfSize(),
-                                                 m_pEntity->Unk7F0EE788(), &oFunctor, 2, -0xB1, 0x27);
+        TUnk7F082750 *pHit = pWorld->Unk7F07C0D8(pNode->m_vPosition, m_pEntity->Unk7F0C2974()->GetHalfSize(),
+                                                 m_pEntity->Unk7F0C2974(), &oFunctor, 2, -0xB1, 0x27);
         if (!oFunctor.m_bBlocked && pHit == TNULL) {
             m_pBestNode = pNode;
             m_fBestCost = fCost;
@@ -166,8 +166,8 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
     oFunctor.m_bBlocked = TFALSE;
     oFunctor.m_bOut = TFALSE;
     oFunctor.m_bIn = TTRUE;
-    TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(a_pEntity->Unk7F0EE788()->m_vCenter, a_pEntity->Unk7F0EE788()->GetHalfSize(),
-                                              a_pEntity->Unk7F0EE788(), &oFunctor, 2, -0xB1, 0x27);
+    TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(a_pEntity->Unk7F0C2974()->m_vCenter, a_pEntity->Unk7F0C2974()->GetHalfSize(),
+                                              a_pEntity->Unk7F0C2974(), &oFunctor, 2, -0xB1, 0x27);
     if (oFunctor.m_bBlocked)
         return 0;
     if ((a_pEntity->GetFlags() & 0xE00) == 0x800)

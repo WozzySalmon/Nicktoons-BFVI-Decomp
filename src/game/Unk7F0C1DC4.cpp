@@ -2,6 +2,7 @@
 // stands in a level.
 #include <new>
 #include "game/ABaseEntity.h"
+#include "game/AEntityComponents.h"
 #include "game/GameWorld.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F086C1C.h"
@@ -12,9 +13,6 @@
 
 extern T2GlobalAllocator lbl_80136388;
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-
-TFLOAT Unk7F162694(void *a_pObj, TINT a_iState) __asm__("fn_7F162694");
-TFLOAT Unk7F162534(void *a_pObj, TINT a_iState) __asm__("fn_7F162534");
 
 TDEFINE_CLASS(ABaseEntity, TObject, 0x0, 16);
 
@@ -92,15 +90,15 @@ void ABaseEntity::Unk7F0C2134(TBOOL a_bUnk)
 
 TBOOL ABaseEntity::Unk7F0C21CC()
 {
-    return m_fUnk6C >= Unk7F162694((void *)Unk7F0C2930(), m_iUnk0C);
+    return m_fUnk6C >= Unk7F0C2930()->Unk7F162694(m_iUnk0C);
 }
 
 TBOOL ABaseEntity::Unk7F0C2228()
 {
-    return m_fUnk6C >= Unk7F162534((void *)Unk7F0C2920(), m_iUnk0C);
+    return m_fUnk6C >= Unk7F0C2920()->Unk7F162534(m_iUnk0C);
 }
 
-void ABaseEntity::Unk7F0EE484(TVector4 a_oHalfSize)
+void ABaseEntity::Unk7F0C2284(TVector4 a_oHalfSize)
 {
     m_oVec50 = a_oHalfSize;
     m_fUnk68 = a_oHalfSize.Magnitude();
@@ -153,7 +151,7 @@ inline void ABaseEntity::Unk7F0C2808(TBOOL a_bValue)
         m_pFlags->m_uFlags &= ~0x4;
 }
 
-inline void ABaseEntity::Unk7F0EE530(const TVector4 &a_rcPosition)
+inline void ABaseEntity::Unk7F0C2838(const TVector4 &a_rcPosition)
 {
     (TVector4 &)m_oMatrix.m_f41 = a_rcPosition;
     m_pFlags->m_uFlags |= 0x8000;
@@ -164,21 +162,21 @@ inline void ABaseEntity::Unk7F0C2870(const TVector4 &a_rcFacing)
     m_oMatrix.LookAtDirection(a_rcFacing, TVector4::VEC_NEGY);
 }
 
-inline void ABaseEntity::Unk7F0EE29C(const TMatrix44 &a_rcMatrix)
+inline void ABaseEntity::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
 {
     m_oMatrix = a_rcMatrix;
     m_pFlags->m_uFlags |= 0x8000;
 }
 
-inline TINT ABaseEntity::Unk7F0C2918() { return 0; }
-inline TINT ABaseEntity::Unk7F0C2920() { return 0; }
+inline AEntityModelComponent *ABaseEntity::Unk7F0C2918() { return TNULL; }
+inline TUnk7F162148 *ABaseEntity::Unk7F0C2920() { return TNULL; }
 inline APathfindingComponent *ABaseEntity::Unk7F0C2928() { return TNULL; }
-inline TINT ABaseEntity::Unk7F0C2930() { return 0; }
-inline void ABaseEntity::Unk7F0EE25C(void *a_pCaller, TUnkEvent *a_pEvent) {}
+inline TUnk7F162610 *ABaseEntity::Unk7F0C2930() { return TNULL; }
+inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {}
 inline TVector4 ABaseEntity::Unk7F0C293C() { return TVector4::VEC_ZERO; }
 inline void ABaseEntity::Unk7F0C296C() {}
 inline void ABaseEntity::Unk7F0C2970() {}
-inline TUnk7F082750 *ABaseEntity::Unk7F0EE788() { return TNULL; }
+inline TUnk7F082750 *ABaseEntity::Unk7F0C2974() { return TNULL; }
 inline TFLOAT ABaseEntity::Unk7F0C297C() { return 0.3f; }
 inline TINT ABaseEntity::Unk7F0C2988() { return 0; }
 inline TINT ABaseEntity::Unk7F0C2990() { return 0; }
@@ -189,7 +187,7 @@ inline TINT ABaseEntity::Unk7F0C29B4() { return 1; }
 inline void ABaseEntity::Unk7F0C29BC(TINT a_iState) {}
 inline void ABaseEntity::Unk7F0C29C0(TINT a_iState) {}
 
-inline TVector4 ABaseEntity::Unk7F0EE668()
+inline TVector4 ABaseEntity::Unk7F0C29C4()
 {
     TVector4 vPosition = GetPosition();
     vPosition.y -= m_oVec50.y;

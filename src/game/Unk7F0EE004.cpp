@@ -5,15 +5,6 @@
 #include "game/ABaseEntity.h"
 #include "game/TUnk7F082750.h"
 
-struct TUnkEventData {
-    TINT m_iUnk0;
-};
-
-struct TUnkEvent {
-    TINT m_iUnk0;
-    TUnkEventData *m_pUnk4;
-};
-
 struct TUnkFlagEntry {
     TINT m_iFlags;
     TINT m_iUnk4;
@@ -27,12 +18,12 @@ public:
     AGreatCarapaceHead() __asm__("fn_7F0EE074");
     virtual ~AGreatCarapaceHead();
 
-    virtual void Unk7F0EE530(const TVector4 &a_rVec);
-    virtual void Unk7F0EE29C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
-    virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent);
-    virtual TUnk7F082750 *Unk7F0EE788();
-    virtual void Unk7F0EE484(TVector4 a_oVec);
-    virtual TVector4 Unk7F0EE668();
+    virtual void Unk7F0C2838(const TVector4 &a_rVec);
+    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual TUnk7F082750 *Unk7F0C2974();
+    virtual void Unk7F0C2284(TVector4 a_oVec);
+    virtual TVector4 Unk7F0C29C4();
 
     void Unk7F0EE1A0(ABaseEntity *a_pOwner);
 
@@ -59,12 +50,12 @@ AGreatCarapaceHead::~AGreatCarapaceHead() {
     }
 }
 
-void AGreatCarapaceHead::Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent) {
-    if (a_pEvent->m_iUnk0 == 5 && a_pEvent->m_pUnk4->m_iUnk0 == 0x10) {
-        Unk7F0EBBA8(m_pOwner90, a_pArg1);
+void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {
+    if (a_rcPacket.m_iUnk0 == 5 && *(TINT *)a_rcPacket.m_pUnk4 == 0x10) {
+        Unk7F0EBBA8(m_pOwner90, a_pCaller);
     }
 }
 
-TUnk7F082750 *AGreatCarapaceHead::Unk7F0EE788() {
+TUnk7F082750 *AGreatCarapaceHead::Unk7F0C2974() {
     return m_pEffect94;
 }

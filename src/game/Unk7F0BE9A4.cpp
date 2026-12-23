@@ -79,7 +79,7 @@ void TUnk7F0BE9A4::Unk7F0C11A0(const TVector4 &a_rcDirection, TBOOL a_bNormalise
 
 void TUnk7F0BE9A4::Unk7F0C000C(const TVector4 &a_rcVec)
 {
-    TVector4 vDirection = a_rcVec - ((AVisibleEntity *)m_pOwner)->m_oTransform.GetTranslation();
+    TVector4 vDirection = a_rcVec - ((AVisibleEntity *)m_pOwner)->m_oMatrix.GetTranslation();
     m_oVec2A0 = vDirection;
     m_oVec2A0.NormaliseXZ();
     ((AVisibleEntity *)m_pOwner)->Unk7F0C2838(a_rcVec);

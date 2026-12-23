@@ -70,13 +70,13 @@ void APropCoconuke::Unk7F0C27F4()
     m_pExplosion = new TUnk7F11B5E0(this, m_fDamageRadius, m_iDamage, m_iRecoil);
     m_iUnk60 = 0;
     ((TUnk7F13509CData *)Unk7F0C2974())->m_iUnk8C = 0;
-    Unk7F0CC2B0(TFALSE);
+    Unk7F0C2808(TFALSE);
     Unk7F0C2134(0);
 }
 
-void APropCoconuke::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
+void APropCoconuke::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0CC0A4(a_fDeltaTime);
+    AProp::Unk7F0C210C(a_fDeltaTime);
     if (!m_bActive)
         return;
     if (m_pExplosion->m_iState == TUnk7F11B5E0::State_Done)
@@ -85,7 +85,7 @@ void APropCoconuke::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
     case State_Triggered:
         if (m_pExplosion->IsExploding() == TTRUE) {
             m_eState = State_Exploding;
-            m_pUnk70->m_Values[0] |= 0x100;
+            m_pFlags->m_uFlags |= 0x100;
         }
         break;
     case State_Idle:
@@ -97,7 +97,7 @@ void APropCoconuke::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
             TVector4 vGravity = TVector4(0.0f, 19.6f, 0.0f) * a_fDeltaTime;
             m_vVelocity += vGravity;
         }
-        TVector4 vPosition = m_oTransform.GetTranslation() + m_vVelocity * a_fDeltaTime;
+        TVector4 vPosition = m_oMatrix.GetTranslation() + m_vVelocity * a_fDeltaTime;
         if (!(vPosition.y <= m_fGroundY)) {
             vPosition.y = m_fGroundY;
             m_eState = State_Idle;
@@ -110,7 +110,7 @@ void APropCoconuke::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
     m_pExplosion->Unk7F0C4B8C(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
     TBOOL bShow = TFALSE;
-    if (m_eState == State_Idle && m_pUnk70->IsSet(2) && (m_pUnk70->m_Values[0] & 0xE00) == 0x800)
+    if (m_eState == State_Idle && IsFlagged(1 << 2) && (m_pFlags->m_uFlags & 0xE00) == 0x800)
         bShow = TTRUE;
     Unk7F138F9C(bShow);
 }
@@ -123,12 +123,12 @@ void APropCoconuke::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket
 
 void APropCoconuke::Unk7F138CD8()
 {
-    m_pUnk70->m_Values[0] &= ~0x100;
+    m_pFlags->m_uFlags &= ~0x100;
     m_eState = State_Idle;
-    Unk7F0CC2B0(TFALSE);
+    Unk7F0C2808(TFALSE);
     Unk7F0C2134(0);
-    TVector4 vPosition = m_oTransform.GetTranslation();
-    vPosition.y -= m_vUnk50.y;
+    TVector4 vPosition = m_oMatrix.GetTranslation();
+    vPosition.y -= m_oVec50.y;
     Unk7F138DA4(vPosition);
     m_pExplosion->Unk7F0C4B90();
     m_bActive = TFALSE;
@@ -140,7 +140,7 @@ void APropCoconuke::Unk7F138DA4(const TVector4 &a_rcPosition)
     oMatrix.GetTranslation() = a_rcPosition;
     if (m_bHasEffect && m_oEffect.IsFinished()) {
         m_oEffect.TriggerEffect(oMatrix);
-        fn_7F0159FC(m_iSoundID, m_oTransform.GetTranslation(), -1, -1.0f);
+        fn_7F0159FC(m_iSoundID, m_oMatrix.GetTranslation(), -1, -1.0f);
     }
 }
 
@@ -148,7 +148,7 @@ void APropCoconuke::Unk7F138EA0(const TVector4 &a_rcPos, const TVector4 &a_rcDir
 {
     Unk7F0C289C(TMatrix44::IDENTITY);
     Unk7F0C2838(a_rcPos);
-    Unk7F0CC2B0(TTRUE);
+    Unk7F0C2808(TTRUE);
     Unk7F0C2134(1);
     m_vVelocity = a_rcDir;
     m_iUnk60 = 0;

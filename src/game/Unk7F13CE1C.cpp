@@ -96,7 +96,7 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(Unk7F0EE668(), m_oVec50, m_pUnkD4->Unk7F0EE788(), 0, 0, -177, 39);
+    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(Unk7F0C29C4(), m_oVec50, m_pUnkD4->Unk7F0C2974(), 0, 0, -177, 39);
     if (pHit) {
         m_uiState = 5;
         m_fTimeLeft = GetLifeTime();
@@ -107,7 +107,7 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
             }
         }
     }
-    Unk7F0EE530(vPosition);
+    Unk7F0C2838(vPosition);
 }
 
 TFLOAT APickupParrotFeather::UnkStripped() { return -1.0f; }

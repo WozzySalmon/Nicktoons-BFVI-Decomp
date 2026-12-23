@@ -51,7 +51,7 @@ void AProjectileSavageCabbageOoze::Unk06(void *a_pUnk)
     for (TUINT32 i = 0; i < uiCount; i++) {
         TUnk7F1636E4 oHit(0, &m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
         oPacket.m_pUnk4 = &oHit;
-        pResults[i].m_pEntity->Unk7F0EE25C(m_pUnk08, (TUnkEvent *)&oPacket);
+        pResults[i].m_pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
     }
 }
 
@@ -64,7 +64,7 @@ void AProjectileSavageCabbageOoze::Unk08(void *a_pUnk)
     for (TUINT32 i = 0; i < uiCount; i++) {
         TUnk7F1636E4 oHit(0, &m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
         oPacket.m_pUnk4 = &oHit;
-        pResults[i].m_pEntity->Unk7F0EE25C(m_pUnk08, (TUnkEvent *)&oPacket);
+        pResults[i].m_pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
     }
 }
 

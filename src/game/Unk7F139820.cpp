@@ -60,14 +60,14 @@ void APropPlayerTeleport::Unk7F128DD8()
     if (pSlot1) {
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {
-            pPlayer->Unk7F0EE530(m_avDestinations[0]);
+            pPlayer->Unk7F0C2838(m_avDestinations[0]);
             fn_7F0C08B0(pPlayer->GetMotor());
         }
     }
     if (pSlot2) {
         APlayerEntity *pPlayer = pSlot2->m_pPlayer;
         if (pPlayer) {
-            pPlayer->Unk7F0EE530(m_avDestinations[1]);
+            pPlayer->Unk7F0C2838(m_avDestinations[1]);
             fn_7F0C08B0(pPlayer->GetMotor());
         }
     }

@@ -133,7 +133,7 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fUnk;
     if (pWorld->Unk7F07C420(GetPosition(), s_vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fUnk,
-                                  ((ABaseEntity *)m_pUnk08)->Unk7F0EE788(), 0, 0, 64, 39) &&
+                                  ((ABaseEntity *)m_pUnk08)->Unk7F0C2974(), 0, 0, 64, 39) &&
         !(vNormal.y > -lbl_80136C44)) {
         TVector4 vVelocity = m_vUnk30;
         TFLOAT fSpeed = vVelocity.Magnitude();

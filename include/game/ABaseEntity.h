@@ -1,6 +1,7 @@
 #ifndef GAME_ABASEENTITY_H
 #define GAME_ABASEENTITY_H
 
+#include "game/AEntityIOPacket.h"
 #include "game/TUnk7F0CFlags.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
@@ -12,7 +13,9 @@
 class TUnk7F069E78;
 class TUnk7F082750;
 class APathfindingComponent;
-struct TUnkEvent;
+class AEntityModelComponent;
+class TUnk7F162148;
+class TUnk7F162610;
 
 class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
     TDECLARE_CLASS();
@@ -30,23 +33,24 @@ public:
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0C23A4");
     virtual TFLOAT Unk7F0C27FC() __asm__("fn_7F0C27FC");
     virtual void Unk7F0C2808(TBOOL a_bValue) __asm__("fn_7F0C2808");
-    virtual void Unk7F0EE530(const TVector4 &a_rVec) __asm__("fn_7F0C2838");
+    virtual void Unk7F0C2838(const TVector4 &a_rVec) __asm__("fn_7F0C2838");
     virtual void Unk7F0C2870(const TVector4 &a_rcFacing) __asm__("fn_7F0C2870");
-    virtual void Unk7F0EE29C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
-    virtual TINT Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
-    virtual TINT Unk7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
+    virtual void Unk7F0C289C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
+    // The entity's components: its model, ...
+    virtual AEntityModelComponent *Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
+    virtual TUnk7F162148 *Unk7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
     // The path finding (OpenToshi's GetPathfinding), or TNULL.
     virtual APathfindingComponent *Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual TINT Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
-    virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual TUnk7F162610 *Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual TVector4 Unk7F0C293C() __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual TUnk7F082750 *Unk7F0EE788() __asm__("Unk7F0C2974__11ABaseEntity");
+    virtual TUnk7F082750 *Unk7F0C2974() __asm__("Unk7F0C2974__11ABaseEntity");
     virtual TFLOAT Unk7F0C297C() __asm__("fn_7F0C297C");
     virtual TINT Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk7F0EE484(TVector4 a_oVec) __asm__("fn_7F0C2284");
-    virtual TVector4 Unk7F0EE668() __asm__("fn_7F0C29C4");
+    virtual void Unk7F0C2284(TVector4 a_oVec) __asm__("fn_7F0C2284");
+    virtual TVector4 Unk7F0C29C4() __asm__("fn_7F0C29C4");
     virtual TINT Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual TINT Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
@@ -56,6 +60,7 @@ public:
     virtual void Unk7F0C29BC(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
 
+    const TMatrix44 &GetTransform() const TSTRIPPED;
     const TVector4 &GetPosition() const TSTRIPPED;
     const TVector4 &GetHalfSize() const TSTRIPPED;
     // The entity's flags (their table is somewhere else). Read as a plain
@@ -94,13 +99,18 @@ public:
     TUnk7F0CFlags *m_pFlags;
     // The event that must have happened before it can be used.
     TString8 *m_pUnk74;
-    void *m_pUnk78;
+    // Its type's data; each class has its own layout at +0x14.
+    struct TUnk78 {
+        TUINT8 m_aUnk00[0x14];
+        void *m_pUnk14;
+    } *m_pUnk78;
     void *m_pUnk7C;
     TINT m_iUnk80;
     TUINT8 m_aUnk84[0xc];
 };
 
-inline const TVector4 &ABaseEntity::GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
+inline const TMatrix44 &ABaseEntity::GetTransform() const { return m_oMatrix; }
+inline const TVector4 &ABaseEntity::GetPosition() const { return GetTransform().GetTranslation(); }
 inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }

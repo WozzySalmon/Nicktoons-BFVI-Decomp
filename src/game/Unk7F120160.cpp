@@ -20,7 +20,7 @@ public:
     APropDoor();
     virtual ~APropDoor();
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0CC0A4(TFLOAT a_fDeltaTime);
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     void Unk7F1203C4();
@@ -69,9 +69,9 @@ void APropDoor::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     }
 }
 
-void APropDoor::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
+void APropDoor::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
-    AProp::Unk7F0CC0A4(a_fDeltaTime);
+    AProp::Unk7F0C210C(a_fDeltaTime);
     if (m_eState == State_Opening) {
         if (Unk7F0CB23C(m_iAnimOpen) == TFALSE)
             m_eState = State_Open;

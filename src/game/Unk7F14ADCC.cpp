@@ -58,7 +58,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
     }
 
     TUnk7F07DB04 *pWorld = TUnk7F07DB04::GetSingleton();
-    const TVector4 &rcHalfSize = m_pOwner->Unk7F0EE788()->GetHalfSize();
+    const TVector4 &rcHalfSize = m_pOwner->Unk7F0C2974()->GetHalfSize();
     TVector4 vStart = a_rcStart;
     TVector4 vGoal = a_rcGoal;
     TVector4 vNormal = TVector4::VEC_ZERO;
@@ -75,7 +75,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
     TUnk7F14B6D8 oFunctor;
     TFLOAT fStep;
     TUnk7F082750 *pHit = pWorld->Unk7F07C420(vStart, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
-                                             m_pOwner->Unk7F0EE788(), &oFunctor, iFlags,
+                                             m_pOwner->Unk7F0C2974(), &oFunctor, iFlags,
                                              m_pOwner->Unk7F0C2928()->GetEntity()->GetCollisionMask(), 0x27);
     if (pHit != TNULL) {
         if (a_pObstruction != TNULL) {
@@ -133,9 +133,9 @@ TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOA
         vStart += vDirection * a_fDistance * 0.5f;
         vDirection.Negate3();
         TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, vDirection, a_fDistance,
-                                                                       pOwner->Unk7F0EE788(), TNULL, 0, 2, 0x27);
+                                                                       pOwner->Unk7F0C2974(), TNULL, 0, 2, 0x27);
         if (pHit != TNULL && Unk7F14B670(pHit->m_pOwner)) {
-            a_rvGoal = vStart + vDirection * (a_fDistance + pOwner->Unk7F0EE788()->GetHalfSize().x);
+            a_rvGoal = vStart + vDirection * (a_fDistance + pOwner->Unk7F0C2974()->GetHalfSize().x);
             return TTRUE;
         }
     }

@@ -73,7 +73,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4
                 continue;
             if ((a_iUnk2 & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
                 continue;
-            pObject = pResults[i].m_pEntity->Unk7F0EE788();
+            pObject = pResults[i].m_pEntity->Unk7F0C2974();
             if (a_pUnk == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -112,7 +112,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
                 continue;
             if ((a_iFlags & 0x20) && (pEntity->GetFlags() & 0x10))
                 continue;
-            TUnk7F082750 *pObject = pEntity->Unk7F0EE788();
+            TUnk7F082750 *pObject = pEntity->Unk7F0C2974();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -216,7 +216,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C9F4(const TVector4 &a_rcStart, const TVector
                 continue;
             if ((a_iUnk & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
                 continue;
-            TUnk7F082750 *pObject = pResults[i].m_pEntity->Unk7F0EE788();
+            TUnk7F082750 *pObject = pResults[i].m_pEntity->Unk7F0C2974();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -231,10 +231,10 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C9F4(const TVector4 &a_rcStart, const TVector
             if (pObject->Unk7F082BC4(a_rcStart, a_rcDirection, a_rfDistance, a_pHits, a_iUnk2)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
-                        return pResults[i].m_pEntity->Unk7F0EE788();
+                        return pResults[i].m_pEntity->Unk7F0C2974();
                     if (a_rfDistance >= fBest)
                         continue;
-                    pResult = pResults[i].m_pEntity->Unk7F0EE788();
+                    pResult = pResults[i].m_pEntity->Unk7F0C2974();
                     fBest = a_rfDistance;
                     if (fBest > 0.0f)
                         continue;
@@ -331,7 +331,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector
                 continue;
             if ((a_iUnk & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
                 continue;
-            TUnk7F082750 *pObject = pResults[i].m_pEntity->Unk7F0EE788();
+            TUnk7F082750 *pObject = pResults[i].m_pEntity->Unk7F0C2974();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TFLOAT fNear, fFar;
@@ -347,7 +347,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector
                 if (pObject->IsInGroup(a_iMask)) {
                     if (a_rfDistance >= fBest)
                         continue;
-                    pResult = pResults[i].m_pEntity->Unk7F0EE788();
+                    pResult = pResults[i].m_pEntity->Unk7F0C2974();
                     fBest = a_rfDistance;
                     if (fBest > 0.0f)
                         continue;
@@ -404,7 +404,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRad
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fRadius, &uiCount, TNULL, 0, 500, 0, 1);
     if ((a_iFlags & 1) == 0) {
         for (TUINT32 i = 0; i < uiCount; i++) {
-            TUnk7F082750 *pObject = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity->Unk7F0EE788();
+            TUnk7F082750 *pObject = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity->Unk7F0C2974();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -509,7 +509,7 @@ void TUnk7F07DB04::Unk7F07DB28(TUnk7F07B414 *a_pHits, const TUnk7F07DB04BoxQuery
                 continue;
             if ((a_pQuery->m_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
                 continue;
-            pObject = pResults[i].m_pEntity->Unk7F0EE788();
+            pObject = pResults[i].m_pEntity->Unk7F0C2974();
             if (a_pQuery->m_pIgnored == pObject || pObject == TNULL)
                 continue;
             if (!pObject->IsInGroup(a_pQuery->m_iMask))

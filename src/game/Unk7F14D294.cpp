@@ -223,7 +223,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         TFLOAT fDistance = a_fStepHeight;
         oFunctor.Reset();
         if (!pWorld->Unk7F07C420(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                 GetEntity()->Unk7F0EE788(), &oFunctor, iFlags,
+                                 GetEntity()->Unk7F0C2974(), &oFunctor, iFlags,
                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1) ||
             vNormal.y > g_fGroundCos || !oFunctor.m_bHasTriangle)
             return PROBERESULT_NoGround;
@@ -309,7 +309,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
 
         // The step along the slope.
         TUnk7F082750 *pHit = pWorld->Unk7F07C420(vPosition, rcBBox, vSlope, fStepDistance, vNormal, a_fStepHeight, fStep,
-                                                 GetEntity()->Unk7F0EE788(), TNULL, iFlags,
+                                                 GetEntity()->Unk7F0C2974(), TNULL, iFlags,
                                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
         fRemaining -= fStepDistance;
         vPosition = vPosition + vSlope * fStepDistance;
@@ -343,7 +343,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         TFLOAT fDistance = a_fStepHeight;
         oFunctor.Reset();
         if (!pWorld->Unk7F07C420(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                 GetEntity()->Unk7F0EE788(), &oFunctor, iFlags,
+                                 GetEntity()->Unk7F0C2974(), &oFunctor, iFlags,
                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1) ||
             vNormal.y > g_fGroundCos || !oFunctor.m_bHasTriangle)
             return PROBERESULT_NoGround;
@@ -434,7 +434,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, const TVector4 &a_rvG
     TFLOAT fStep;
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
         GetEntity()->GetPosition(), GetEntity()->GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep,
-        GetEntity()->Unk7F0EE788(), TNULL, iFlags, GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
+        GetEntity()->Unk7F0C2974(), TNULL, iFlags, GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
     if (pHit == TNULL)
         return PROBERESULT_Clear;
 

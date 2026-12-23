@@ -37,14 +37,14 @@ public:
     APropCatapult() __asm__("fn_7F11C8F8");
     virtual ~APropCatapult();
 
-    virtual void Unk7F0CC0A4(TFLOAT a_fDeltaTime) __asm__("fn_7F11D220");
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F11D220");
     virtual void Unk7F0C27F4() __asm__("fn_7F11CF7C");
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F11CB54");
-    virtual void Unk7F0CC2B0(TBOOL a_bFlag) __asm__("fn_7F11D3C0");
+    virtual void Unk7F0C2808(TBOOL a_bFlag) __asm__("fn_7F11D3C0");
     virtual void Unk7F0C2838(const TVector4 &a_rcVec) __asm__("fn_7F11D384");
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F11D94C");
-    virtual void Unk7F0C293C() __asm__("fn_7F11DFFC");
-    virtual void Unk7F0CC1B8() __asm__("fn_7F11D89C");
+    virtual TVector4 Unk7F0C293C() __asm__("fn_7F11DFFC");
+    virtual void Unk7F0C2970() __asm__("fn_7F11D89C");
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
     virtual void Unk7F11DD1C() __asm__("fn_7F11DD1C");
     virtual TFLOAT Unk7F11E84C() { return CatapultData(this)->m_fHorizontalRange; }

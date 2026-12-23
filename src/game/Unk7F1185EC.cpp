@@ -47,7 +47,7 @@ void ACosmo::Unk7F0C29C0(TINT a_iState)
 {
     AFairy::Unk7F0C29C0(a_iState);
     if (a_iState == 8)
-        Unk7F0CC2B0(TFALSE);
+        Unk7F0C2808(TFALSE);
 }
 
 void ACosmo::Unk7F0C29BC(TINT a_iState)
@@ -55,7 +55,7 @@ void ACosmo::Unk7F0C29BC(TINT a_iState)
     AFairy::Unk7F0C29BC(a_iState);
     if (a_iState == 8) {
         Unk7F0C2838(Unk7F0FD5DC(m_fUnk124));
-        Unk7F0CC2B0(TTRUE);
+        Unk7F0C2808(TTRUE);
     }
 }
 

@@ -67,7 +67,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
             return TNULL;
         }
 
-        fDistance += TMath::Max(pBlocker->Unk7F0EE788()->GetHalfSize().x, pBlocker->Unk7F0EE788()->GetHalfSize().z) *
+        fDistance += TMath::Max(pBlocker->Unk7F0C2974()->GetHalfSize().x, pBlocker->Unk7F0C2974()->GetHalfSize().z) *
                      s_fBlockerDiagonal;
 
         TVector4 vToBlocker = pBlocker->GetPosition() - GetEntity()->GetPosition();
@@ -119,7 +119,7 @@ TBOOL AAISteer::IsSolveable(ABaseEntity *a_pBlocker, const AIMoveGoal_t &a_rcGoa
     TFLOAT fDistSq = fX * fX + fZ * fZ;
 
     // Solveable when the goal isn't inside both of us.
-    const TVector4 &rcBlocker = a_pBlocker->Unk7F0EE788()->GetHalfSize();
+    const TVector4 &rcBlocker = a_pBlocker->Unk7F0C2974()->GetHalfSize();
     const TVector4 &rcBBox = GetPathfinding(GetEntity())->GetEntity()->GetHalfSize();
     TFLOAT fMinDist = TMath::Max(rcBlocker.x, rcBlocker.z) * 1.414f;
     fMinDist += TMath::Max(rcBBox.x, rcBBox.z) * 1.414f;

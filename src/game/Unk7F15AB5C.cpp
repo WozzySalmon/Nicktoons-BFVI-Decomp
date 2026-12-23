@@ -67,7 +67,7 @@ void AProjectileSeedPod::Unk06(void *a_pUnk)
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         ABaseEntity *pOwner = (ABaseEntity *)m_pUnk08;
-        if (pOwner == pEntity || pEntity->Unk7F0EE788() == TNULL)
+        if (pOwner == pEntity || pEntity->Unk7F0C2974() == TNULL)
             continue;
         // A player's pod bursts on enemies, an enemy's on players.
         if ((((TUnk7F0CFlags *)((ABaseEntity *)m_pUnk08)->m_pFlags)->m_uFlags & 0x10) && !HasFlag(pEntity, 0x20) && !HasFlag(pEntity, 0x40))
@@ -81,7 +81,7 @@ void AProjectileSeedPod::Unk06(void *a_pUnk)
         vDirection.NormaliseXZ();
         TUnk7F15AC88Hit oHit(GetPosition() + vDirection * fDistance, m_iUnk58, m_iUnk5C, vDirection, m_fUnk2E0);
         AEntityIOPacket oPacket(32, &oHit);
-        pEntity->Unk7F0EE25C(m_pUnk08, (TUnkEvent *)&oPacket);
+        pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
     }
     Unk05(1);
 }
@@ -93,7 +93,7 @@ void AProjectileSeedPod::Unk08(void *a_pUnk)
     vDirection.NormaliseXZ();
     TUnk7F15AC88Hit oHit(GetPosition(), m_iUnk58, m_iUnk5C, vDirection, m_fUnk2E0);
     AEntityIOPacket oPacket(32, &oHit);
-    pHit->m_pEntity->Unk7F0EE25C(m_pUnk08, (TUnkEvent *)&oPacket);
+    pHit->m_pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
     Unk05(1);
 }
 

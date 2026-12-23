@@ -26,7 +26,7 @@ public:
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
     virtual void Unk7F0C27F4();
-    virtual void Unk7F0CC0A4(TFLOAT a_fDeltaTime);
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
     virtual TFLOAT Unk7F0C29A0() { return m_fUnk68 + 0.3f; }

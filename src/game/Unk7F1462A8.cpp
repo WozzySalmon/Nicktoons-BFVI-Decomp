@@ -231,7 +231,7 @@ TBOOL AAINavigator::BuildPathCheckGround(BuildPathState &a_rState, const TVector
         TVector4 vRayStart = a_rvGoal;
         vRayStart.y -= 0.5f;
         TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vRayStart, TVector4::VEC_POSY, fDistance,
-                                                                         GetEntity()->Unk7F0EE788(), TNULL, 0, -0xB1, 0x27);
+                                                                         GetEntity()->Unk7F0C2974(), TNULL, 0, -0xB1, 0x27);
         if (pGround == TNULL) {
             Unk7F146AB4(a_rvGoal, 2);
             return TFALSE;

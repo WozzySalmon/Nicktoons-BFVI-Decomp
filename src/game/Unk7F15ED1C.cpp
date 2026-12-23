@@ -336,7 +336,7 @@ TBOOL AAIBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, T
     // A character in the air: the ground under it.
     TBOOL bOnGround = ((ACharEntity *)a_pEntity)->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime);
     *a_pPoint = a_pEntity->GetPosition();
-    if (!bOnGround && !EntityGroundPosition(a_pPoint, a_fGroundDistance, a_pEntity->Unk7F0EE788(), 0))
+    if (!bOnGround && !EntityGroundPosition(a_pPoint, a_fGroundDistance, a_pEntity->Unk7F0C2974(), 0))
         return TFALSE;
     return TTRUE;
 }

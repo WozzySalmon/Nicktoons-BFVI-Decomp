@@ -2,8 +2,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "toshi/TModelInstance.h"
 #include "toshi/TSkeleton.h"
+#include "game/AModelInstance.h"
 #include "game/AProjectileRipZipper.h"
 #include "game/APropCatapult.h"
 #include "game/TUnk7F069E78.h"
@@ -57,12 +57,12 @@ void APropRipZipper::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 
 void APropRipZipper::Fire()
 {
-    TVector4 vVelocity = m_oTransform.AsBasisVector4(BASISVECTOR_FORWARD) * m_fFireSpeed;
+    TVector4 vVelocity = m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * m_fFireSpeed;
     vVelocity.w = 1.0f;
     AProjectileRipZipper *pProjectile = (AProjectileRipZipper *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_RipZipper);
     if (pProjectile != TNULL) {
         TMatrix44 oMatrix;
-        Unk7F0CC3F0()->m_pAnimation->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
+        Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
         pProjectile->m_vUnk20 = oMatrix.GetTranslation();
         pProjectile->m_uiUnk64 &= ~1;
         pProjectile->Unk7F159668(this, m_fCollisionRadius);

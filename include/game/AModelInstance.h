@@ -38,6 +38,7 @@ public:
     TINT GetNode(const TCHAR *a_szBone) __asm__("fn_7F0269B4");
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
     void Unk7F026618(TUnk7F17BC10 *a_pUnk);
+    void SetVisible(TBOOL a_bVisible) TSTRIPPED;
 
     TUINT8 m_aUnk00[0x20];
     TVector4 m_vScale;              // 0x20 (w 1.0f)
@@ -50,5 +51,13 @@ public:
     TUINT8 m_aUnk58[4];             // 0x58
     TUINT16 m_uiUnk5C;              // 0x5C
 };
+
+inline void AModelInstance::SetVisible(TBOOL a_bVisible)
+{
+    if (a_bVisible)
+        m_uiUnk5C |= FLAG_Visible;
+    else
+        m_uiUnk5C &= ~FLAG_Visible;
+}
 
 #endif

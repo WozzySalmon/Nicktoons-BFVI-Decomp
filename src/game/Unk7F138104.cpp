@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TRandom.h"
 #include "toshi/TSingleton.h"
-#include "toshi/TModelInstance.h"
+#include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "toshi/TSkeleton.h"
 #include "game/AEntityIOPacket.h"
@@ -23,7 +23,7 @@ public:
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
     virtual void Unk7F0C27F4();
-    virtual void Unk7F0CC0A4(TFLOAT a_fDeltaTime);
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL Unk7F0C29AC() { return TTRUE; }
     virtual TBOOL Unk7F1386A0() { return TTRUE; }
@@ -54,7 +54,7 @@ TClass APropCoconukeTree::ms_oClass("APropCoconukeTree", &AProp::ms_oClass, APro
 APropCoconukeTree::APropCoconukeTree()
     : m_iAnimInteract(-1), m_fAttackTimeout(0.0f), m_fTimeLeft(0.0f), m_pCoconuke(TNULL)
 {
-    m_pUnk70->m_Values[0] |= 0x40;
+    m_pFlags->m_uFlags |= 0x40;
 }
 
 APropCoconukeTree::~APropCoconukeTree() {}
@@ -70,14 +70,14 @@ void APropCoconukeTree::Unk7F0C27F4()
     AProp::Unk7F0C27F4();
     m_pCoconuke = (APropCoconuke *)TUnk7F0CB7D4::Unk7F0CB934(0);
     m_iAnimInteract = Unk7F0CB0E4("anim_interact");
-    m_iCocoNode = Unk7F0CC3F0()->m_pAnimation->GetNode("cocolocator");
+    m_iCocoNode = Unk7F0C2918()->m_pModelInstance->GetNode("cocolocator");
 }
 
-void APropCoconukeTree::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
+void APropCoconukeTree::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
     if (!(m_fTimeLeft <= 0.0f))
         m_fTimeLeft -= a_fDeltaTime;
-    AProp::Unk7F0CC0A4(a_fDeltaTime);
+    AProp::Unk7F0C210C(a_fDeltaTime);
 }
 
 void APropCoconukeTree::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
@@ -96,7 +96,7 @@ void APropCoconukeTree::Unk7F138374()
         return;
 
     TMatrix44 oMatrix;
-    Unk7F0CC3F0()->m_pAnimation->GetBoneMatrix(m_iCocoNode, &oMatrix);
+    Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iCocoNode, &oMatrix);
     TVector4 vPos = oMatrix.GetTranslation();
     TFLOAT fRandX = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TFLOAT fRandY = ARandom::GetSingleton()->m_oRandom.GetFloat() * 2.0f - 1.0f;
@@ -105,7 +105,7 @@ void APropCoconukeTree::Unk7F138374()
     vDir.Add(vDirY);
     vDir.NormaliseXZ();
     vDir *= 2.0f;
-    m_pCoconuke->Unk7F138EA0(vPos, vDir, m_oTransform.GetTranslation().y);
+    m_pCoconuke->Unk7F138EA0(vPos, vDir, m_oMatrix.GetTranslation().y);
     fn_7F0159FC(0x3a, vPos, -1, -1.0f);
 }
 

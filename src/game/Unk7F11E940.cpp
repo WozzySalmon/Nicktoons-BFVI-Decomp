@@ -19,7 +19,7 @@ public:
     virtual ~ACounter();
     virtual void Unk7F0C27F4();
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
     TUINT8 m_aUnk98[0x8];
     TINT m_iUnkA0;                  // 0xA0
@@ -58,20 +58,19 @@ void ACounter::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F0C8D90(&m_iCount, "Count");
 }
 
-void ACounter::Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent)
+void ACounter::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    ABaseEntity *pEntity = (ABaseEntity *)a_pArg1;
-    switch (((AEntityIOPacket *)a_pEvent)->m_iUnk0) {
+    switch (a_rcPacket.m_iUnk0) {
     case 16:
         m_bActive = TTRUE;
         break;
     case 1:
         if (m_bActive == TTRUE) {
             for (TINT i = 0; i < m_oSeen.Size(); i++) {
-                if (m_oSeen.At(i) == pEntity->m_iUnk0E)
+                if (m_oSeen.At(i) == a_pCaller->m_iUnk0E)
                     return;
             }
-            m_oSeen.PushBack(pEntity->m_iUnk0E);
+            m_oSeen.PushBack(a_pCaller->m_iUnk0E);
             m_iNumTriggers++;
             if (m_iNumTriggers >= m_iCount)
                 Unk7F0CBAC4(this);

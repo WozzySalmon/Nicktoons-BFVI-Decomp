@@ -9279,3 +9279,18 @@ InsertBefore__t8T2Vector2Z18TUnk7F080D24Recordi100GQ2t8T2Vector2Z18TUnk7F080D24R
 Clear__t8T2Vector2ZP12TUnk7F07E208i32	game/Unk7F07DE98	7F081DC0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 Size__Ct8T2Vector2Z16TUnk7F081930Itemi256	game/Unk7F004000	7F004FE4	claude	2026-12-23	matched	T2Vector Size
 fn_7F07F25C	game/Unk7F07DE98	7F07F25C	claude	2026-12-23	parked	FRAMEGAP: exact except for 16 bytes of the frame before vWorld (sp+0xC8) that nothing touches; with a dummy TVector4 there it is VERIFIED
+fn_7F0CBD9C	game/Unk7F0CBD78	7F0CBD9C	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+_._14AVisibleEntity	game/Unk7F0CBD78	7F0CBE18	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CBEE0	game/Unk7F0CBD78	7F0CBEE0	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CBF2C	game/Unk7F0CBD78	7F0CBF2C	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CBFA4	game/Unk7F0CBD78	7F0CBFA4	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC010	game/Unk7F0CBD78	7F0CC010	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC058	game/Unk7F0CBD78	7F0CC058	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC0A4	game/Unk7F0CBD78	7F0CC0A4	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC1B8	game/Unk7F0CBD78	7F0CC1B8	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC204	game/Unk7F0CBD78	7F0CC204	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC2B0	game/Unk7F0CBD78	7F0CC2B0	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC3F0	game/Unk7F0CBD78	7F0CC3F0	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC3F8	game/Unk7F0CBD78	7F0CC3F8	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC400	game/Unk7F0CBD78	7F0CC400	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0CC408	game/Unk7F0CBD78	7F0CC408	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
