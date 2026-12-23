@@ -9,13 +9,15 @@
 
 class TScheduler;
 
-// Toshi's DLL (OpenJPOG's TDLL). The code is in lib/vmtext_libs.
+// Toshi's DLL (OpenJPOG's TDLL). On the GameCube
+// it does nothing. The code is in game/Unk7F1901C0.cpp.
 class TDLL {
 public:
     TDLL();
     virtual ~TDLL();
 
     TBOOL Load(const TString8 &a_rFileName) __asm__("fn_7F190260");
+    void Unload() __asm__("fn_7F190268");
     const TString8 &GetFileName() const __asm__("fn_7F19026C");
 
     TString8 m_oFileName; // 0x0

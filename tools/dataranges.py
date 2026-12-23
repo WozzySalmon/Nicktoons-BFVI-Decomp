@@ -158,6 +158,8 @@ def find(units, wanted, verbose=False):
         unit = file.rsplit(".", 1)[0]
         if unit not in read or (wanted and unit not in wanted) or CODE not in have:
             continue
+        if not (ROOT / "build/GU6E78/src" / f"{unit}.o").exists():
+            continue  # no source file yet
         got, obj = votes(unit, have[CODE][0], fn_index, addr_of)
         for sec in DATA:
             if sec in have or (unit, sec) in SKIP:

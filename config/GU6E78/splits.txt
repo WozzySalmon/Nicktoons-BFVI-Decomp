@@ -2645,8 +2645,26 @@ game/Unk7F18ED8C.cpp:
 	.sdata      start:0x80135778 end:0x8013577C
 
 game/Unk7F18EDFC.cpp:
-	.vmtext     start:0x7F18EDFC end:0x7F191AE0
-	.rodata     start:0x80076DB0 end:0x80077280
+	.vmtext     start:0x7F18EDFC end:0x7F18FCB0
+	.rodata     start:0x80076DB0 end:0x80076FF0
+
+game/Unk7F18FCB0.cpp:
+	.vmtext     start:0x7F18FCB0 end:0x7F1901C0
+	.rodata     start:0x80076FF0 end:0x80077000
+	.sdata      start:0x8013577C end:0x8013578C
+
+game/Unk7F1901C0.cpp:
+	.vmtext     start:0x7F1901C0 end:0x7F190270
+	.rodata     start:0x80077000 end:0x80077028
+
+game/Unk7F190270.cpp:
+	.vmtext     start:0x7F190270 end:0x7F1906D8
+	.rodata     start:0x80077028 end:0x80077110
+	.sdata      start:0x8013578C end:0x80135790
+
+game/Unk7F1906D8.cpp:
+	.vmtext     start:0x7F1906D8 end:0x7F191AE0
+	.rodata     start:0x80077110 end:0x80077280
 
 game/Unk7F191AE0.cpp:
 	.vmtext     start:0x7F191AE0 end:0x7F192538

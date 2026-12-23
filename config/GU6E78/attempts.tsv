@@ -8534,3 +8534,35 @@ Open__12TUnk7F192BF0iiPv	game/Unk7F192BF0	7F192CA4	claude	2026-12-22	matched	por
 Close__12TUnk7F192BF0	game/Unk7F192BF0	7F192CD4	claude	2026-12-22	matched	ported from Unite, adapted
 Read__12TUnk7F192BF0Pvi	game/Unk7F192BF0	7F192D38	claude	2026-12-22	matched	ported from Unite, adapted
 Tell__12TUnk7F192BF0	game/Unk7F192BF0	7F192ED0	claude	2026-12-22	matched	ported from Unite, adapted
+fn_7F18FCB0	game/Unk7F18FCB0	7F18FCB0	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F18FDC4	game/Unk7F18FCB0	7F18FDC4	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F18FE28	game/Unk7F18FCB0	7F18FE28	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F18FE78	game/Unk7F18FCB0	7F18FE78	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F19004C	game/Unk7F18FCB0	7F19004C	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F190148	game/Unk7F18FCB0	7F190148	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F190180	game/Unk7F18FCB0	7F190180	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+__4TDLL	game/Unk7F1901C0	7F1901C0	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+_._4TDLL	game/Unk7F1901C0	7F190208	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F190260	game/Unk7F1901C0	7F190260	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F190268	game/Unk7F1901C0	7F190268	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F19026C	game/Unk7F1901C0	7F19026C	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+_._15TNullFileSystem	game/Unk7F190270	7F190270	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+CreateFile__15TNullFileSystemRC8TString8Us	game/Unk7F190270	7F1902C8	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+DestroyFile__15TNullFileSystemP5TFile	game/Unk7F190270	7F190360	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+MakeInternalPath__15TNullFileSystemRC8TString8	game/Unk7F190270	7F1903B0	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+__9TNullFileP15TNullFileSystem	game/Unk7F190270	7F190404	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+_._9TNullFile	game/Unk7F190270	7F190448	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+Open__9TNullFileRC8TString8Us	game/Unk7F190270	7F190478	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+Close__9TNullFile	game/Unk7F190270	7F190480	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+Read__9TNullFilePvUi	game/Unk7F190270	7F190484	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+Write__9TNullFilePCvUi	game/Unk7F190270	7F19048C	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+Seek__9TNullFilei5TSEEK	game/Unk7F190270	7F1904A4	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+GetSize__9TNullFile	game/Unk7F190270	7F1904AC	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+GetCChar__9TNullFile	game/Unk7F190270	7F1904B4	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+GetWChar__9TNullFile	game/Unk7F190270	7F190500	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+PutCChar__9TNullFilec	game/Unk7F190270	7F19054C	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+PutWChar__9TNullFileUs	game/Unk7F190270	7F1905A4	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+Tell__9TNullFile	game/Unk7F190270	7F1905F4	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+VCPrintf__9TNullFilePCcP13__va_list_tag	game/Unk7F190270	7F1905FC	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+VWPrintf__9TNullFilePCUsP13__va_list_tag	game/Unk7F190270	7F190664	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+fn_7F18FF50	game/Unk7F18FCB0	7F18FF50	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
