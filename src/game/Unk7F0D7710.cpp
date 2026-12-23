@@ -67,3 +67,10 @@ TClass *GetEnemyClass(TINT a_iSquad)
         return TNULL;
     }
 }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT Unk7F0D7710_Stripped()
+{
+    return -1.0f;
+}
