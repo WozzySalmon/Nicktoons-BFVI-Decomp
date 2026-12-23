@@ -1652,3 +1652,36 @@ code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
 - **`add rX,index,base` against `add rX,base,index`** for `items[i]` read twice: the items come from an inline getter, `m_oTouched.GetArray()[i]`; `At(i)` with a pointer local gives the other order.
 - **`x == 1 || x == 2` kept as two compares** (ours: `addi; cmplwi 1`): `x` comes from an inline getter, `GetState() == 1 || GetState() == 2` (APropGenerator).
 - **`beq` to the call of the base version, the class's own case after it:** `switch (type) { case 0: ...; default: return Base::F(); }`; an `if` gives the other order (the enemies' GetAttackRange).
+
+## Found while finishing this game
+
+- **A constant inside a loop is hoisted to another loop than ours: count the
+  loop's insns:** a constant is moved out of a loop when `threshold * savings *
+  lifetime >= real insns` (`tools/loopdump.sh`), and the threshold drops by 3
+  for each one moved. Equal constants in an outer and an inner loop are only
+  shared when the inner loop doesn't move its own first, so the inner loop has
+  to be big enough (`TUnk7F07E208::Unk7F080D24`: 69 insns, not 68). A float
+  passed as an argument (`Set(x, y, z, 1.0f)`) lives longer than one stored
+  directly.
+
+- **A `while (A && B)` loop with only `A` tested at the bottom:** GCC rolls the
+  exit test down when it is up to 30 insns: a short `B` goes along with `A`, a
+  long one stays in the loop. Repeating an expression in the comparison (`a - b
+  > 0.0f`, `a - b < 0.0f`) or not is enough to change it.
+
+- **Two copies of a tail shared, but the registers of two locals swapped:**
+  write the tail in each branch (`if (x) { r = f(); if (r) g(); } else { r =
+  h(); if (r) g(); }`) and let cross-jumping merge them
+  (`TUnk7F082750::Unk7F082BC4`).
+
+- **`li r3,0` as a block of its own at the end:** the result is kept in a
+  variable (`TBOOL bResult; ... bResult = TFALSE; return bResult;`). `return
+  TFALSE;` in the branch is moved before the branch (`AInGameState::OnUpdate`).
+
+- **Switch cases: the order of the blocks is the source's, the comparison tree
+  is balanced by value:** a case whose body is merged into another one's still
+  counts for the tree's shape (`ABob::UpdateAttack`).
+
+- **`iNext == 3` or `i == 2`:** the test that wraps an index is on the variable
+  that is changed; the other one is merged with the loop's own test
+  (`TMath::SweptSphereVsTriangle`).

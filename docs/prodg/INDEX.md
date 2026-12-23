@@ -10,14 +10,14 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
-| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 393 | 24.8 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 34 | 404 | 25.3 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 778 | 48.8 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
-| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 541 | 36.9 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1654 | 104.1 KB | Loops, branches, switches, and instruction scheduling |
+| [`rodata_linker.md`](rodata_linker.md) | 95 | 798 | 49.7 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 552 | 37.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1687 | 105.8 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1272 | 79.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1392 | 88.4 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1285 | 80.0 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1425 | 90.2 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -63,6 +63,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:348` — a small function before a unit's static initialiser that another unit calls: a `-frepo` template instance (TGUIScreen/TGUIWidget widget stack)
 - `class_vtables_templates.md:374` (new) — The order of inline virtual functions at a unit's end is the class's
 - `class_vtables_templates.md:380` (new) — An inline function's constant in the wrong unit
+- `class_vtables_templates.md:397` — Inline virtual functions after the template functions, without the class's own vtable
+- `class_vtables_templates.md:403` — Order of template members in the file
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 
@@ -275,6 +277,11 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:738` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
 - `rodata_linker.md:745` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
 - `rodata_linker.md:755` (new) — A static in `.sbss` far from the unit's others is a common symbol
+- `rodata_linker.md:782` — Constants written once more or less than used
+- `rodata_linker.md:787` — A table 4 or 12 bytes late
+- `rodata_linker.md:790` — A file's small `.sbss` hole between two statics
+- `rodata_linker.md:793` — Two numbers multiplied by a static initialiser
+- `rodata_linker.md:796` — An `extern const` array needs its size in the declaration
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 
@@ -340,6 +347,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:492` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
 - `stack_frames_temps.md:523` — An object whose slot comes after variables declared later is a local of an inline (build a key item inside a `FindKey` helper)
 - `stack_frames_temps.md:501` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
+- `stack_frames_temps.md:545` — A braced list cleared with `memset` although all members are given
+- `stack_frames_temps.md:550` — Order of the slots of one statement's temporaries
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 
@@ -495,6 +504,12 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1600` (new) — Which arm of an `if` with two returns comes first
 - `loops_branches_sched.md:1615` (new) — A `switch` where every handled case returns the same value
 - `loops_branches_sched.md:1623` (new) — A comparison with no branch after it
+- `loops_branches_sched.md:1658` — A constant inside a loop is hoisted to another loop than ours: count the loop's insns
+- `loops_branches_sched.md:1667` — A `while (A && B)` loop with only `A` tested at the bottom
+- `loops_branches_sched.md:1672` — Two copies of a tail shared, but the registers of two locals swapped
+- `loops_branches_sched.md:1677` — `li r3,0` as a block of its own at the end
+- `loops_branches_sched.md:1681` — Switch cases: the order of the blocks is the source's, the comparison tree is balanced by value
+- `loops_branches_sched.md:1685` — `iNext == 3` or `i == 2`
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
@@ -714,6 +729,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1224` — a value the loop pass hoists later than the original: an inline's parameter copies come after all its arguments' code (`process_reg_param`); pass the object (camera), not the computed row, so the copy comes first
 - `inlines_calls_args.md:1248` (new) — `fmr f1` before or after an `mr` for an integer argument: the parameter order
 - `inlines_calls_args.md:1255` (new) — `li 1; andi.; bne; li 0; cmpwi` for a flag test
+- `inlines_calls_args.md:1276` — An argument register loaded first or last
+- `inlines_calls_args.md:1280` — An extra argument stored for a function that never reads it
+- `inlines_calls_args.md:1284` — Out-parameter getter
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
@@ -878,6 +896,11 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1364` (new) — Set the fields one by one
 - `regs_loads_stores.md:1370` (new) — A shared flag word reads differently through a struct
 - `regs_loads_stores.md:1377` (new) — `Trajectory::Reset()`: fields reached through a member's address
+- `regs_loads_stores.md:1396` — Two hoisted constants (`lis`) in each other's registers: the label's text decides
+- `regs_loads_stores.md:1404` — A local's address is formed again at the call (`addi rN,r1,X`) instead of coming from a saved register
+- `regs_loads_stores.md:1413` — Fields of a local read through a pointer (`lfs f0,0(r31)`) in one half of a function and from the stack in the other
+- `regs_loads_stores.md:1419` — All float registers of a vector step are one lower than ours
+- `regs_loads_stores.md:1423` — Pointer of a loop reduced or not
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

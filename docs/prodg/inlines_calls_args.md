@@ -1270,3 +1270,16 @@ change the kind of call, not the variables: `a.Unk7F299154(b)` against
 register only through a reference local (`Hits &rHits = oHits;`).
 TUnk7F07E208::Unk7F080414 (580 instructions) went from 295 differing to 0 with
 those two changes; fn_7F0CA0B8 with the first.
+
+## Found while finishing this game
+
+- **An argument register loaded first or last:** a member that makes the object
+  (`v.GetIterator(i)`) loads `r3` first; a constructor call (`Iterator(&v, i)`)
+  last.
+
+- **An extra argument stored for a function that never reads it:** look at the
+  caller: a stack argument (`stw r11,8(r1)`) stored before a second call means
+  that function has the parameter too.
+
+- **Out-parameter getter:** `oMatrix.GetTranslation(vOut)` stores straight to
+  the local; `vOut = oMatrix.GetTranslation()` may go through its address.

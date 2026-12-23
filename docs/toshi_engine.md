@@ -23,13 +23,11 @@ See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
   source for this game. Its classes often match function for function, in the
   same order, with the same names. Two trees:
   - `Toshi/Source/`: the engine (particles, `TParticleSystem`).
-  - `OpenBlob/Source/`: the game classes. Used so far: `Entities/PathFinding/`
-    (all of it), `Entities/AI/Behaviour` and `Schedule`, `Entities/Projectiles`
-    (the manager and pools), `Entities/AEntityModelComponent`,
-    `Entities/Enemies/AEnemyBehaviour`, `JobSystem/`. Not used yet:
-    `Entities/Enemies/AEnemySchedule`, `AEnemyManager`, `AEnemyTarget`,
-    `AGndMotorComponent`, `PathFinding/ABuildPathJob*`, `Animation`, `Cameras`,
-    `GameInterface`, `MemoryCard`.
+  - `OpenBlob/Source/`: the game classes: entities, components, AI, enemies,
+    pickups, platforms, jobs, animation, sounds, cameras, menus and memory
+    card. Every file it shares with this game has been used.
+- **OpenBarnyard** also has the terrain (`ATerrainInterface`, `ATerrainVIS`),
+  the world (`World/`), `T2Array`, `T2SortedVector` and the asset jobs.
   What differs here: squads and leaders of enemies, climbing and teleporting
   are only in this game (or in Nicktoons Unite!).
 

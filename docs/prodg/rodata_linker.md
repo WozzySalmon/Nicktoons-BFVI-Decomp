@@ -776,3 +776,23 @@ their file or to one between them, even if only a later file reads it
 the range in the reader's file dtk stops on the order).
 
 - **A constant table right before its function's floats in `.rodata`** (not at the unit's end): it is a `static const` inside that function. A table at a multiple of 16 that is read as vectors is `TFLOAT s_aaf[N][4] __attribute__((aligned(16)))`: `TVector4` has constructors, so an array of them would be filled at startup.
+
+## Found while finishing this game
+
+- **Constants written once more or less than used:** each function has its own
+  pool, in the order in which the code is generated, also for branches that are
+  merged later: `if (!a || !b) { x = -1.0f; } else {...}` puts the -1 first, a
+  `const TFLOAT` local puts its value at its declaration.
+
+- **A table 4 or 12 bytes late:** a constant table of vectors is aligned to 16
+  (`__attribute__((aligned(16)))`), like `TVector4`.
+
+- **A file's small `.sbss` hole between two statics:** it belongs to a static
+  of a function the linker removed.
+
+- **Two numbers multiplied by a static initialiser:** an inline function on a
+  literal: `static const TFLOAT s_f = DegToRad(50.0f);`.
+
+- **An `extern const` array needs its size in the declaration:** without it the
+  array isn't reached through r13. `extern const T a[1]; const T a[] = {...};`
+  writes it out at once, `static const` only at the end.

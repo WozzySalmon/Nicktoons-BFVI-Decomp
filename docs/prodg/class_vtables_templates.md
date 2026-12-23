@@ -391,3 +391,14 @@ virtual function, wherever the function is declared. When fields come after the
 pointer, the ones before it belong to a base class (and the constructor calls
 that base's first): `TUnk7F06F378` has the pointer at 0x30 and its own data at
 0x34, so 0x00-0x33 is `TUnk7F069FD0`.
+
+## Found while finishing this game
+
+- **Inline virtual functions after the template functions, without the class's
+  own vtable:** all virtual functions of the class are inline in the class: the
+  first file whose vtable needs them writes them out last. The other files must
+  see them declared only (a macro, see `ACollisionFunctor.h`), and
+  `tools/prodg_cc.py` makes the copies global.
+
+- **Order of template members in the file:** explicit instantiations (`template
+  T C<X>::F();`) before the first use set it.

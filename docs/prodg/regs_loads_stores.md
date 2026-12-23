@@ -1390,3 +1390,36 @@ Stores through `addi r6,rTHIS,0x60` instead of `rTHIS+0x90...`: those statements
 are an inline member function of the nested struct.
 
 - **A global loaded after the stores before it, where ours loads it first:** one of the stores goes through a reference (`T2Array`'s `operator[]`), not a plain member array, so the compiler has to keep the order (APropTriggerConstantEnemy::PickPath).
+
+## Found while finishing this game
+
+- **Two hoisted constants (`lis`) in each other's registers: the label's text
+  decides:** GCSE hashes `.LCn` by its text, so two constants numbered 109 and
+  110 come out in the other order than 108 and 109. The number counts every
+  constant made before in the file, also those of inline functions that are
+  never written out: one helper with a constant more or less before the
+  function fixes it (`APlayerEntity::FindFreePosition`). Print the numbers with
+  `tools/rtlinspect.py SRC FUNC --pass gcse --grep 'LC[0-9]+'`.
+
+- **A local's address is formed again at the call (`addi rN,r1,X`) instead of
+  coming from a saved register:** the argument goes through an inline function
+  whose body uses the reference directly or with a cast (`(const TVector3
+  &)a_rcPoint`). With an accessor in between (`a_rcPoint.AsVector3()`) GCC
+  keeps the address in a register for the whole function
+  (`TMath::SweptSphereVsTriangle`, `SetPlane`; the same blocker as in Nicktoons
+  Unite!). `TVector4::DotProduct3(a, b)` and `oMatrix.TransformVector(v)` do it
+  too.
+
+- **Fields of a local read through a pointer (`lfs f0,0(r31)`) in one half of a
+  function and from the stack in the other:** the second half uses a `const T
+  &` to the local (`TUnk7F07E208::Unk7F080D24`). Where the reference is
+  declared also sets the order of the hoisted addresses: they are inserted in
+  the order of their first uses.
+
+- **All float registers of a vector step are one lower than ours:** a dead copy
+  of the fourth component takes one for a while: `v.x = -v.x; ... v.w = v.w`
+  written through an inline `Negate(v, v)` (`APlayerEntity::HandleEntityIO`).
+
+- **Pointer of a loop reduced or not:** the loop pass makes a pointer of its
+  own for an address when `lifetime * threshold * (benefit - 2) >= insns of the
+  loop`; `&pItems[j].m_x` has benefit 10, `&pItem->m_x` with `pItem++` 2.
