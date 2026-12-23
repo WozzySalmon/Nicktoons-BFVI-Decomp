@@ -18,7 +18,6 @@ public:
     virtual void Unk7F0C27F4();
 
     TBOOL m_bActive; // 0xA0
-    TUINT8 m_aUnkA4[0xc];
 };
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");

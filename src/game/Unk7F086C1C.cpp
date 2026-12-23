@@ -268,7 +268,6 @@ public:
     TUnk7F082750 m_oUnkA0;
     TUINT8 m_uiUnk170;
     TINT m_iUnk174;
-    TUINT8 m_aUnk178[8];
 };
 
 inline ATerrainSection::ATerrainSection()

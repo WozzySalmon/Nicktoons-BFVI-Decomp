@@ -33,7 +33,6 @@ public:
     TINT m_iUnkB0; // 0xb0
     TINT m_iUnkB4; // 0xb4
     TINT m_iUnkB8; // 0xb8
-    TUINT8 m_aUnkBC[4]; // 0xbc..0xbf
 };
 
 TClass *APropVolume::GetClass() const { return &ms_oClass; }

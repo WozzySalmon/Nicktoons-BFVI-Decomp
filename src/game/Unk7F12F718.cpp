@@ -110,7 +110,6 @@ public:
     TINT m_iUnk14c;
     TINT m_iUnk150;
     void *m_pUnk154;
-    TUINT8 m_aUnk158[8];
 };
 
 TClass *APropLever::GetClass() const { return &ms_oClass; }

@@ -20,7 +20,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     const TCHAR *m_szModelName;  // 0x120
-    TUINT8 m_aUnk124[0xC];
     TVector4 m_vTurretPosition;  // 0x130: where the turret's node is, once asked for
 };
 

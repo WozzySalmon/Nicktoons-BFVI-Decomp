@@ -22,7 +22,6 @@ public:
 
     TINT m_iUnk140;
     TINT m_iUnk144;
-    TUINT8 m_aUnk148[8];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

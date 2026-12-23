@@ -117,7 +117,6 @@ public:
 
     TINT m_iUnk140;         // 0x140
     TFLOAT m_fUnk144;       // 0x144
-    TUINT8 m_aUnk148[8];    // 0x148..0x14f
     TVector4 m_vUnk150;     // 0x150..0x15f
     TINT m_iUnk160;         // 0x160
     TINT m_iUnk164;         // 0x164

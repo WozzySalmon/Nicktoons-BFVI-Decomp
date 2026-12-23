@@ -177,7 +177,6 @@ public:
     void Unk7F0E5384() __asm__("fn_7F0E5384");
     void Unk7F0E50F0() __asm__("fn_7F0E50F0");
 
-    TUINT8 m_aUnk04[0xC];
     TMatrix44 m_oMatrix;
     TUINT8 m_aUnk50[0x28];
     TUnk7F0E5470 *m_pUnk78;

@@ -14,7 +14,6 @@
 // What a projectile hit.
 struct TUnk7F15AB5CHit {
     ABaseEntity *m_pEntity;
-    TUINT8 m_aUnk04[0xC];
     TVector4 m_vPosition; // 0x10
 };
 
@@ -39,7 +38,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TFLOAT m_fUnk2E0;      // 0x2E0
-    TUINT8 m_aUnk2E4[0xC]; // 0x2E4
 };
 
 TClass *AProjectileSeedPod::GetClass() const { return &ms_oClass; }

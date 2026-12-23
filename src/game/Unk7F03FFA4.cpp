@@ -64,7 +64,6 @@ public:
     TUINT8 m_aUnk350[0x100];
     TFLOAT m_fUnk450;        // 0x450
     TUnk7F18DC14 m_oUnk454;  // 0x454
-    TUINT8 m_aUnk4CC[0x4];
     TVector4 m_oUnk4D0;      // 0x4D0
     TVector4 m_oUnk4E0;      // 0x4E0
 };

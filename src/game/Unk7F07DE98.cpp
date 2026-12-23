@@ -55,9 +55,9 @@ public:
     TUINT m_uiRayCache;                       // 0xC0
     Opcode::SphereCollider m_oSphereCollider __attribute__((aligned(16))); // 0xD0
     Opcode::SphereCache m_oSphereCache;       // 0x140
-    Opcode::AABBCollider m_oBoxCollider __attribute__((aligned(16))); // 0x180
+    Opcode::AABBCollider m_oBoxCollider; // 0x180
     Opcode::AABBCache m_oBoxCache;            // 0x240
-    Opcode::LSSCollider m_oCapsuleCollider __attribute__((aligned(16))); // 0x290
+    Opcode::LSSCollider m_oCapsuleCollider; // 0x290
     Opcode::LSSCache m_oCapsuleCache;         // 0x310
 };
 

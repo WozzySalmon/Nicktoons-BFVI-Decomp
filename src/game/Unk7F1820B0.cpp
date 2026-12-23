@@ -7,7 +7,6 @@
 struct TUnk7F1820B0Plane {
     TPlane m_oPlane;
     TINT m_iUnk10;
-    TUINT8 m_aUnk14[0xC];
     TUnk7F1820B0Plane() : m_iUnk10(0) {}
 };
 

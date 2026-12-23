@@ -44,7 +44,6 @@ public:
 
     TBOOL m_bOn;         // 0xA0
     TFLOAT m_fElevation; // 0xA4
-    TUINT8 m_aUnkA8[8];
 };
 
 extern void *lbl_801355A0 __asm__("lbl_801355A0");

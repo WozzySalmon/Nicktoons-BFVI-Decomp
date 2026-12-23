@@ -32,7 +32,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TFLOAT m_fProjectileTimer; // 0x370
-    TUINT8 m_aUnk374[0xC];
 };
 
 TDEFINE_CLASS(APropRipZipper, APropCatapult, 0x10000, 16);

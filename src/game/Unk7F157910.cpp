@@ -33,7 +33,6 @@ public:
     TFLOAT m_fUnk2E8;
     TFLOAT m_fUnk2EC;
     TFLOAT m_fUnk2F0;
-    TUINT8 m_aUnk2F4[0xC];
 };
 
 TClass *AProjectileDebris::GetClass() const { return &ms_oClass; }

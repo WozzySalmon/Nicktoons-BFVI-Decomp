@@ -16,7 +16,6 @@ public:
 
     TBOOL m_bBlockNPC;
     TBOOL m_bBlockEnemies;
-    TUINT8 m_aUnkA8[8];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

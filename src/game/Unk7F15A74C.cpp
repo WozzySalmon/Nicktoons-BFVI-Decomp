@@ -29,7 +29,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TFLOAT m_fRadius; // 0x2E0
-    TUINT8 m_aUnk2E4[0xC];
 };
 
 TDEFINE_CLASS(AProjectileSavageCabbageOoze, AGenericProjectile, 0x10000, 16);

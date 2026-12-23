@@ -32,7 +32,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     AModelInstance *m_pModel; // 0x2E0
-    TUINT8 m_aUnk2E4[0xC];
 };
 
 extern TModelManager *lbl_80135124 __asm__("lbl_80135124");

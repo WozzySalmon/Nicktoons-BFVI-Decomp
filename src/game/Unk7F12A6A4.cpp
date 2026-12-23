@@ -83,7 +83,6 @@ public:
 
     TUINT8 m_aUnk130[0x4];
     TINT m_iUnk134;
-    TUINT8 m_aUnk138[8];
 };
 
 class APropTurretBase : public AVisibleEntity {
@@ -95,7 +94,6 @@ public:
     TVector4 &Unk7F12C4C4() __asm__("fn_7F12C4C4");
 
     void *m_pUnk120;
-    TUINT8 m_aUnk124[0xc];
     TVector4 m_vUnk130;
 };
 
@@ -147,7 +145,6 @@ public:
     TVector4 m_vUnk190;             // 0x190
     TFLOAT m_fUnk1A0;               // 0x1a0
     TUnk7F12A6A4Target *m_pUnk1A4;  // 0x1a4
-    TUINT8 m_aUnk1A8[8];            // 0x1a8..0x1af
     TVector4 m_vUnk1B0;             // 0x1b0
     TFLOAT m_fUnk1C0;               // 0x1c0
     TFLOAT m_fUnk1C4;               // 0x1c4

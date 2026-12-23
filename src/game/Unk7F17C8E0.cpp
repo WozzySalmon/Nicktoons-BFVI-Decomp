@@ -28,7 +28,6 @@ public:
     TVector4 m_vUnkC0;           // 0xc0
     TVector3 m_vUnkD0;           // 0xd0
     TVector2 m_vUnkDC;           // 0xdc
-    TUINT8 m_aUnkE4[0xC];        // 0xe4..0xf0
 };
 
 TClass *TLightingNode::GetClass() const { return &ms_oClass; }

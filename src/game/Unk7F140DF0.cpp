@@ -239,7 +239,6 @@ public:
     TINT m_iUnk200;
     TINT m_iUnk204;
     TFLOAT m_fUnk208;
-    TUINT8 m_aUnk20C[0x4];
 };
 
 TClass *AWildBoar::GetClass() const { return &ms_oClass; }

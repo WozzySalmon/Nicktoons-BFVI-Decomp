@@ -22,7 +22,6 @@ public:
     TINT m_iMusicID;     // 0xA0
     TBOOL m_bTriggered;  // 0xA4
     TBOOL m_bTriggerOnce; // 0xA8
-    TUINT8 m_aUnkAC[0x4];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

@@ -78,7 +78,6 @@ class TUnk7F17BC10 {
 public:
     void *m_pModelRef;                  // 0x0
     TModelInstance *m_pModelInstance;   // 0x4
-    TUINT8 m_aUnk08[8];                 // 0x8
     TTransformObject m_TransformObject; // 0x10
 };
 

@@ -29,7 +29,6 @@ public:
 
     ABaseEntity *m_pOwner90;
     TUnk7F082750 *m_pEffect94;
-    TUINT8 m_aUnk98[8];
 };
 
 TFLOAT Unk7F1724A4(TVector4 *a_pVec) __asm__("Magnitude__C8TVector4");

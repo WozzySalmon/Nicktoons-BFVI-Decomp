@@ -87,7 +87,6 @@ public:
     TINT m_iSoundID;
     TINT m_iHandle;
     TBOOL m_bOn;
-    TUINT8 m_aUnk9C[4];
 };
 
 TClass *AAmbientSound::GetClass() const { return &ms_oClass; }

@@ -18,7 +18,6 @@ public:
     TINT Unk7F13663C(ABaseEntity *a_pEntity);
 
     TBOOL m_bReached; // 0xA0
-    TUINT8 m_aUnkA4[0xc];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

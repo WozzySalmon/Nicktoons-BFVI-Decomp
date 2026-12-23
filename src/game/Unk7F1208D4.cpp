@@ -74,7 +74,6 @@ public:
 
     TUINT8 m_aUnk130[0x4];
     TINT m_iUnk134;
-    TUINT8 m_aUnk138[8];
 };
 
 class TUnk7F122E38 {

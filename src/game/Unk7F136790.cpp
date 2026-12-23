@@ -48,7 +48,6 @@ public:
     TFLOAT m_fUnk170; // 0x170
     TFLOAT m_fUnk174; // 0x174
     TINT m_iUnk178;   // 0x178
-    TUINT8 m_aUnk17C[4];          // 0x17c..0x17f
     AFXCompositionInstance m_oUnk180;       // 0x180..0x24f
     AFXCompositionInstance m_oUnk250;       // 0x250..0x31f
     TINT m_iUnk320;               // 0x320
@@ -57,7 +56,6 @@ public:
     TINT m_iUnk32C;               // 0x32c
     const TCHAR *m_szUnk330;      // 0x330
     const TCHAR *m_szUnk334;      // 0x334
-    TUINT8 m_aUnk338[8];          // 0x338..0x33f
 };
 
 TClass *APropGenerator::GetClass() const { return &ms_oClass; }

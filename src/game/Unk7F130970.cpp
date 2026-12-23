@@ -29,10 +29,8 @@ public:
     };
 
     TUINT32 m_uiState;        // 0xA0
-    TUINT8 m_aUnkA4[0xc];
     AFXCompositionInstance m_oEffect;   // 0xB0
     TINT m_iSoundID;          // 0x180
-    TUINT8 m_aUnk184[0xc];
 };
 
 TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
