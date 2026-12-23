@@ -1,255 +1,512 @@
-// Registers class ASandy.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F115954-0x7F116E94: ASandy (include/game/ASandy.h).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TMatrix44.h"
-#include "game/APlayerEntity.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AGenericProjectile.h"
+#include "game/AModelFactory.h"
+#include "game/AModelInstance.h"
+#include "game/APlayerBehaviour.h"
+#include "game/APlayerSchedule.h"
+#include "game/AProjectileManager.h"
+#include "game/ASandy.h"
+#include "game/TUnk7F0B070C.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk8013558C.h"
 
-struct TUnk7F115D00;
+extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
+extern const TFLOAT g_fNearGround __asm__("lbl_80136BB0");
+extern const TFLOAT g_fLanded __asm__("lbl_80136BC0");
 
-struct TUnk7F115C00 {
-    TUINT8 m_aUnk00[0xC];
-    TINT m_iUnk0C;
-    TFLOAT m_fUnk10;
-    TUINT8 m_aUnk14[0x4];
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;
-    TUINT8 m_aUnk30[0x54];
-    TFLOAT m_fUnk84;
-    TUINT8 m_aUnk88[0x4];
-    TINT m_iUnk8C;
-    TINT m_iUnk90;
+// Turns between the axes of the models' bones.
+static const TMatrix44 s_oGloveRotateX90(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+static const TMatrix44 s_oGloveRotateY180(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+static const TMatrix44 s_oGloveRotateX270(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+static const TMatrix44 s_oGloveRotateY180X270(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+
+TDEFINE_CLASS(ASandy, APlayerEntity, 0x10000, 16);
+
+ASandy::ASandy()
+    : m_iRightHandNode(-1), m_iLeftHandNode(-1), m_pLeftGlove(TNULL), m_pRightGlove(TNULL), m_bCanDoubleJump(TTRUE), m_fAttackEndTime(-1.0f)
+{
+}
+
+ASandy::~ASandy()
+{
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pLeftGlove);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pRightGlove);
+}
+
+void ASandy::Create()
+{
+    lbl_80135504->Unk7F0B08A0(3);
+    APlayerEntity::Create();
+    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_ThrowingStar, 20);
+    m_iRightHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
+    m_iLeftHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_l_locator");
+    m_pLeftGlove = AModelFactory::ms_pSingleton->CreateInstance("data/common/sandy_glove_l.trb", TTRUE);
+    m_pLeftGlove->SetVisible(TFALSE);
+    m_pRightGlove = AModelFactory::ms_pSingleton->CreateInstance("data/common/sandy_glove_r.trb", TTRUE);
+    m_pRightGlove->SetVisible(TFALSE);
+}
+
+void ASandy::CreateBehaviour() { m_pBehaviour = new APlayerBehaviour(this); }
+
+void ASandy::CreateSchedule() { m_pSchedule = new APlayerSchedule(this); }
+
+TINT ASandy::Unk85() { return GetData()->m_bUnk90 != TFALSE; }
+TINT ASandy::Unk86() { return GetData()->m_bUnk8C != TFALSE; }
+
+const TCHAR *ASandy::GetModelName()
+{
+    if (m_pUnk78->m_strName.Find("DivingSuit") >= 0)
+        return GetData()->m_szSuitModel;
+    return GetData()->m_szModel;
+}
+
+TFLOAT ASandy::GetVisualRange() { return GetData()->m_fVisualRange; }
+TFLOAT ASandy::GetTargetRange() { return GetData()->m_fTargetRange; }
+TFLOAT ASandy::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
+TFLOAT ASandy::GetSpecialRange() { return GetData()->m_fSpecialRange; }
+TFLOAT ASandy::GetSpecialMinDot() { return GetData()->m_fSpecialMinDot; }
+TFLOAT ASandy::GetSpecialAngle() { return GetData()->m_fSpecialAngle; }
+TFLOAT ASandy::GetTargetAngle() { return GetData()->m_fTargetAngle; }
+
+const APlayerEntity::States ASandy::ms_oStates = {
+    STATE_Idle,
+    STATE_Walk,
+    STATE_Run,
+    STATE_RunStop,
+    STATE_AltIdle,
+    STATE_Jump,
+    STATE_JumpFall,
+    STATE_JumpLand,
+    STATE_RunJump,
+    STATE_RunJumpFall,
+    STATE_RunJumpLand,
+    STATE_DoubleJump,
+    STATE_DoubleJumpFall,
+    STATE_DoubleJumpLand,
+    STATE_RunDoubleJump,
+    STATE_RunDoubleJumpFall,
+    STATE_RunDoubleJumpLand,
+    STATE_Pound,
+    STATE_PoundFall,
+    STATE_PoundLand,
+    STATE_Bounce,
+    STATE_BounceFall,
+    STATE_RunBounce,
+    STATE_RunBounceFall,
+    STATE_Fall,
+    STATE_FallLand,
+    STATE_Catapult,
+    STATE_CatapultFire,
+    STATE_Recoil1,
+    STATE_Recoil2,
+    STATE_Recoil3,
+    STATE_KnockUp,
+    STATE_KnockLand,
+    STATE_KnockGetUp,
+    STATE_BlownUp,
+    STATE_KnockLand,
+    STATE_BlownGetUp,
+    STATE_Die,
+    STATE_Dead,
+    STATE_Revive,
+    STATE_AllDead,
+    STATE_Restart,
+    STATE_Float,
+    STATE_WadeIdle,
+    STATE_Wade,
+    STATE_WadeJump,
+    STATE_ShellPickUp,
+    STATE_ShellReady,
+    STATE_ShellIdle,
+    STATE_ShellRun,
+    STATE_ShellThrow,
+    STATE_ShellDrop,
+    STATE_Attack3,
+    STATE_Use,
+    -1,
+    -1,
+    STATE_Celebrate,
 };
 
-struct TUnk7F115D00 {
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F115C00 *m_pUnk14;
+const APlayerEntity::States *ASandy::GetStates() { return &ms_oStates; }
+
+const APlayerEntity::ClimbStates ASandy::ms_oClimbStates = {
+    STATE_ClimbIdle,
+    STATE_ClimbLeft,
+    STATE_ClimbRight,
+    STATE_ClimbDown,
+    STATE_ClimbUp,
+    STATE_ClimbDownFrom,
+    STATE_ClimbOff,
+    STATE_ClimbLeap,
+    STATE_ClimbLeapFall,
 };
 
-extern const TINT lbl_80064248[] __asm__("lbl_80064248");
-extern const TINT lbl_8006432C[] __asm__("lbl_8006432C");
+const APlayerEntity::ClimbStates *ASandy::GetClimbStates() { return &ms_oClimbStates; }
 
-class ASandy;
+const TCHAR *ASandy::GetIconSection() { return GetData()->m_szIcon; }
 
-class TUnk7F165BF8 {
-public:
-    TUnk7F165BF8(ASandy *a_pOwner) __asm__("__16APlayerBehaviourP11ABaseEntity");
-    TUINT8 m_aUnk[0x1110];
-};
-
-class TUnk7F10F4CC {
-public:
-    TUnk7F10F4CC(ASandy *a_pOwner) __asm__("__15APlayerScheduleP11ABaseEntity");
-    TUINT8 m_aUnk[0x70];
-};
-
-class ASandy {
-    TDECLARE_CLASS();
-
-public:
-    ASandy() __asm__("fn_7F1159C4");
-
-    TFLOAT Unk7F115CB8();
-    TFLOAT Unk7F115CC8();
-    TFLOAT Unk7F115CD8();
-    TFLOAT Unk7F115CE8();
-    TFLOAT Unk7F115CF8();
-    TFLOAT Unk7F115D08();
-    TFLOAT Unk7F115D18();
-    const TINT *Unk7F115D28();
-    const TINT *Unk7F115D34();
-    TINT Unk7F115D40();
-    TBOOL Unk7F116640(TINT a_iUnk);
-    TBOOL Unk7F11665C(TINT a_iUnk);
-    TBOOL Unk7F116678(TINT a_iUnk);
-    TBOOL Unk7F116694(TINT a_iUnk);
-    TBOOL Unk7F1166B0(TINT a_iUnk);
-    TFLOAT Unk7F1167B4();
-    TINT Unk7F116C0C();
-    TBOOL Unk7F116C40(TINT a_iUnk);
-    TINT Unk7F116E2C();
-    TINT Unk7F116E34();
-    void Unk7F115B84();
-    void Unk7F115BCC();
-    TBOOL Unk7F115C14();
-    TBOOL Unk7F115C34();
-    TBOOL Unk7F116248();
-    TINT Unk7F116604(TINT a_iUnk);
-    TBOOL Unk7F1166CC(TINT a_iUnk);
-    TBOOL Unk7F1166E8(TINT a_iUnk);
-    TBOOL Unk7F1167C4();
-    TINT Unk7F116C14(TINT a_iUnk);
-    TBOOL Unk7F106240() __asm__("CanDoubleJump__13APlayerEntity");
-
-    TUINT8 m_aUnk00[0xC];
-    TINT16 m_iUnk0C;
-    TUINT8 m_aUnk0E[0x78 - 0x0E];
-    TUnk7F115D00 *m_pUnk78;
-    TUINT8 m_aUnk7C[0x15C - 0x7C];
-    TUnk7F165BF8 *m_pUnk15C;
-    TUnk7F10F4CC *m_pUnk160;
-    TUINT8 m_aUnk164[0x1C4 - 0x164];
-    TINT8 m_i8Unk1C4;
-    TUINT8 m_aUnk1C5[0x4F0 - 0x1C5];
-    TINT m_iUnk4F0;
-    TUINT8 m_aUnk4F4[0x4FC - 0x4F4];
-};
-
-TClass *ASandy::GetClass() const { return &ms_oClass; }
-TObject *ASandy::CreateTObject() { return (TObject *)new ASandy(); }
-TObject *ASandy::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASandy(); }
-void ASandy::InitialiseClass() {}
-void ASandy::DeinitialiseClass() {}
-TMatrix44 lbl_800CE1D0(1.0f, 0.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, -1.0f, 0.0f,
-                      0.0f, 1.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CE210(-1.0f, 0.0f, 0.0f, 0.0f,
-                      0.0f, 1.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, -1.0f, 0.0f,
-                      0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CE250(1.0f, 0.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, 1.0f, 0.0f,
-                      0.0f, -1.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CE290(-1.0f, 0.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, 1.0f, 0.0f,
-                      0.0f, -1.0f, 0.0f, 0.0f,
-                      0.0f, 0.0f, 0.0f, 1.0f);
-TClass ASandy::ms_oClass("ASandy", &APlayerEntity::ms_oClass, ASandy::CreateTObject, ASandy::CreateTObjectInPlace,
-                       ASandy::InitialiseClass, ASandy::DeinitialiseClass, 0x10000,
-                       sizeof(ASandy), 16);
-
-TFLOAT ASandy::Unk7F115CB8() { return m_pUnk78->m_pUnk14->m_fUnk10; }
-TFLOAT ASandy::Unk7F115CC8() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT ASandy::Unk7F115CD8() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TFLOAT ASandy::Unk7F115CE8() { return m_pUnk78->m_pUnk14->m_fUnk24; }
-TFLOAT ASandy::Unk7F115CF8() { return m_pUnk78->m_pUnk14->m_fUnk28; }
-TFLOAT ASandy::Unk7F115D08() { return m_pUnk78->m_pUnk14->m_fUnk2C; }
-TFLOAT ASandy::Unk7F115D18() { return m_pUnk78->m_pUnk14->m_fUnk20; }
-const TINT *ASandy::Unk7F115D28() { return lbl_80064248; }
-const TINT *ASandy::Unk7F115D34() { return lbl_8006432C; }
-TINT ASandy::Unk7F115D40() { return m_pUnk78->m_pUnk14->m_iUnk0C; }
-TBOOL ASandy::Unk7F116640(TINT a_iUnk) { return a_iUnk == 0x19 || a_iUnk == 0x1c; }
-TBOOL ASandy::Unk7F11665C(TINT a_iUnk) {
-    switch (a_iUnk) {
-    case 0x17: case 0x18: case 0x19: case 0x1a:
-    case 0x1b: case 0x1c: case 0x1d: case 0x1e:
-        return 1;
-    default:
-        return 0;
+void ASandy::OnEnterState(TINT a_iState)
+{
+    APlayerEntity::OnEnterState(a_iState);
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack2: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(a_iState) + GetStateComponent()->GetStateLength(a_iState + 1);
+        Lunge(fTime, GetData()->m_fLungeSpeed, GetData()->m_fLungeDrag);
+        ShowGloves(TTRUE);
+        UpdateGloves();
+        break;
+    }
+    case STATE_Attack1Hit:
+    case STATE_Attack2Hit:
+        Attack(GetData()->m_fAttackAngle, 5, 10, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+               GetData()->m_iDamage, GetData()->m_iRecoil);
+        ShowGloves(TTRUE);
+        UpdateGloves();
+        break;
+    case STATE_Attack3: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(STATE_Attack3) + GetStateComponent()->GetStateLength(STATE_Attack3Hit);
+        Lunge(fTime, GetData()->m_fLunge3Speed, GetData()->m_fLunge3Drag);
+        ShowGloves(TTRUE);
+        UpdateGloves();
+        break;
+    }
+    case STATE_Attack3Hit:
+        Attack(GetData()->m_fAttack3Angle, 5, 10, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+               GetData()->m_iDamage3, GetData()->m_iRecoil3);
+        ShowGloves(TTRUE);
+        UpdateGloves();
+        break;
+    case STATE_Attack1End:
+    case STATE_Attack2End:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+        ShowGloves(TTRUE);
+        UpdateGloves();
+        break;
+    case STATE_Shoot:
+    case STATE_RunShoot:
+    case STATE_AirShoot:
+        GetPoseController()->ClearPose();
+        break;
+    case STATE_ShootHit:
+    case STATE_RunShootHit:
+    case STATE_AirShootHit: {
+        AGenericProjectile *pStar = (AGenericProjectile *)AProjectileManager::ms_pSingleton->CreateProjectile(PROJECTILETYPE_ThrowingStar);
+        if (pStar) {
+            TMatrix44 oMatrix;
+            GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iRightHandNode, &oMatrix);
+            pStar->SetPosition(oMatrix.GetTranslation());
+            {
+                TVector4 vVelocity = GetAimDirection() * GetData()->m_fStarSpeed;
+                pStar->SetVelocity(vVelocity);
+            }
+            TVector4 vAcceleration = GetAimDirection();
+            vAcceleration.NormaliseXZ();
+            vAcceleration.Negate3(vAcceleration);
+            vAcceleration *= GetData()->m_fStarDeceleration;
+            vAcceleration.y = GetData()->m_fStarGravity;
+            pStar->SetAcceleration(vAcceleration);
+            pStar->SetAttackType(11);
+            pStar->m_iDamage = GetData()->m_iStarDamage;
+            pStar->m_iRecoil = GetData()->m_iStarRecoil;
+            pStar->m_fLifetime = GetData()->m_fStarLifetime;
+            pStar->Activate(this);
+        }
+        break;
+    }
+    case STATE_Jump:
+    case STATE_RunJump:
+        m_bCanDoubleJump = TTRUE;
+        break;
+    case STATE_Pound:
+    case STATE_PoundFall:
+    case STATE_PoundLand:
+        m_pRightGlove->SetVisible(TTRUE);
+        UpdateGloves();
+        break;
+    case STATE_LightFloat:
+        m_uiPlayerFlags |= FLAG_Light;
+        break;
     }
 }
-TBOOL ASandy::Unk7F116678(TINT a_iUnk) {
-    switch (a_iUnk) {
-    case 0x1f: case 0x20:
-        return 1;
-    default:
-        return 0;
+
+void ASandy::OnLeaveState(TINT a_iState)
+{
+    APlayerEntity::OnLeaveState(a_iState);
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack1End:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack2End:
+    case STATE_Attack3:
+    case STATE_Attack3Hit:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+    case STATE_Pound:
+    case STATE_PoundFall:
+    case STATE_PoundLand:
+        ShowGloves(TFALSE);
+        break;
+    case STATE_LightFloat:
+        m_uiPlayerFlags &= ~FLAG_Light;
+        break;
     }
 }
-TBOOL ASandy::Unk7F116694(TINT a_iUnk) {
-    switch (a_iUnk) {
-    case 0x1f: case 0x20:
-        return 1;
-    default:
-        return 0;
-    }
-}
-TBOOL ASandy::Unk7F1166B0(TINT a_iUnk) {
-    switch (a_iUnk) {
-    case 0x1f: case 0x20:
-        return 1;
-    default:
-        return 0;
-    }
-}
-TFLOAT ASandy::Unk7F1167B4() { return m_pUnk78->m_pUnk14->m_fUnk84; }
-TINT ASandy::Unk7F116C0C() { return 2; }
-TBOOL ASandy::Unk7F116C40(TINT a_iUnk) { return a_iUnk == 0x57 || a_iUnk == 0x58; }
-TINT ASandy::Unk7F116E2C() { return 3; }
-TINT ASandy::Unk7F116E34() { return 1; }
 
-void ASandy::Unk7F115B84()
-{
-    m_pUnk15C = new TUnk7F165BF8(this);
-}
-
-void ASandy::Unk7F115BCC()
-{
-    m_pUnk160 = new TUnk7F10F4CC(this);
-}
-
-TBOOL ASandy::Unk7F115C14()
-{
-    return m_pUnk78->m_pUnk14->m_iUnk90 != 0;
-}
-
-TBOOL ASandy::Unk7F115C34()
-{
-    return m_pUnk78->m_pUnk14->m_iUnk8C != 0;
-}
-
-TBOOL ASandy::Unk7F116248()
+TBOOL ASandy::CanDoubleJump()
 {
     TBOOL bResult = TFALSE;
-    if (m_iUnk4F0 != 0 && Unk7F106240())
+    if (m_bCanDoubleJump && APlayerEntity::CanDoubleJump())
         bResult = TTRUE;
     return bResult;
 }
 
-TINT ASandy::Unk7F116604(TINT a_iUnk)
+void ASandy::UpdateAttack(TFLOAT a_fDeltaTime)
 {
-    if (m_i8Unk1C4 > 3)
-        return 0x1d;
-    if (a_iUnk == 0x17)
-        return 0x1a;
-    if (a_iUnk == 0x1a)
-        return 0x17;
+    APlayerEntity::UpdateAttack(a_fDeltaTime);
+    switch (m_iUnk0C) {
+    case STATE_ShootEnd:
+    case STATE_RunShootEnd:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(GetMoveState());
+        break;
+    case STATE_AirShootHit:
+    case STATE_AirShootEnd:
+        if (Unk7F0C21CC() == TTRUE) {
+            if (m_iUnk0C == STATE_AirShootHit) {
+                SetState(STATE_AirShootEnd);
+            } else {
+                m_bCanDoubleJump = TFALSE;
+                SetState(GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunJumpFall : STATE_JumpFall);
+            }
+        } else if (GetMotor()->IsOnGround(g_fLanded) == TTRUE) {
+            SetState(GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunJumpLand : STATE_JumpLand);
+        }
+        break;
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack3:
+    case STATE_Shoot:
+    case STATE_ShootHit:
+    case STATE_RunShoot:
+    case STATE_RunShootHit:
+    case STATE_AirShoot:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(m_iUnk0C + 1);
+        break;
+    case STATE_Attack1End:
+    case STATE_Attack2End:
+    case STATE_Attack3Hit:
+        if (Unk7F0C21CC() == TTRUE) {
+            m_fAttackEndTime = GetData()->m_fAttackEndTime;
+            SetState(STATE_AttackIdle);
+        }
+        break;
+    case STATE_AttackIdle:
+        if (m_fAttackEndTime < 0.0f)
+            SetState(GetMoveState());
+        else if (GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
+            SetState(STATE_AttackRun);
+        break;
+    case STATE_AttackRun:
+        if (m_fAttackEndTime < 0.0f)
+            SetState(GetMoveState());
+        else if (GetMotor()->GetCurrentSpeed() <= g_fMinSpeed)
+            SetState(STATE_AttackIdle);
+        break;
+    }
+    if (m_fAttackEndTime >= 0.0f)
+        m_fAttackEndTime -= a_fDeltaTime;
+    if (m_pLeftGlove->IsVisible() || m_pRightGlove->IsVisible())
+        UpdateGloves();
+    else
+        m_fAttackEndTime = -1.0f;
+}
+
+TINT ASandy::GetFirstAttackState()
+{
+    // One she has blown up gets the last attack at once.
+    if (HasBlownUpEnemy(GetData()->m_fAttack3Angle, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius,
+                        GetData()->m_fAttack3Height * 2.0f) == TTRUE)
+        return STATE_Attack3;
+    return STATE_Attack1;
+}
+
+TINT ASandy::GetNextAttackState(TINT a_iState)
+{
+    if (m_iNumAttacks > 3)
+        return STATE_Attack3;
+    if (a_iState == STATE_Attack1)
+        return STATE_Attack2;
+    if (a_iState == STATE_Attack2)
+        return STATE_Attack1;
     return -1;
 }
 
-TBOOL ASandy::Unk7F1166CC(TINT a_iUnk)
+TBOOL ASandy::Unk147(TINT a_iState)
 {
-    switch (a_iUnk) {
-    case 0x1f: case 0x20:
-        return 1;
-    default:
-        return 0;
-    }
+    TBOOL bResult = TFALSE;
+    if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
+        bResult = TTRUE;
+    return bResult;
 }
 
-TBOOL ASandy::Unk7F1166E8(TINT a_iUnk)
+TBOOL ASandy::Unk129(TINT a_iState)
 {
-    switch (a_iUnk) {
-    case 0x1f: case 0x20: case 0x23: case 0x26: case 0x29:
-        return 1;
-    default:
-        return 0;
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack1End:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack2End:
+    case STATE_Attack3:
+    case STATE_Attack3Hit:
+        return TTRUE;
     }
+    return TFALSE;
 }
 
-TBOOL ASandy::Unk7F1167C4()
+TBOOL ASandy::Unk141(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL ASandy::Unk151(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL ASandy::Unk149(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL ASandy::Unk153(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL ASandy::Unk145(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+    case STATE_ShootEnd:
+    case STATE_RunShootEnd:
+    case STATE_AirShootEnd:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TINT ASandy::GetSpecialState()
+{
+    if (GetMotor()->IsOnGround(g_fNearGround) != TTRUE)
+        return STATE_AirShoot;
+    return GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunShoot : STATE_Shoot;
+}
+
+TFLOAT ASandy::GetSpecialCost() { return GetData()->m_fSpecialCost; }
+
+TBOOL ASandy::Unk128(TINT a_iState)
 {
     switch (m_iUnk0C) {
-    case 0x21: case 0x22: case 0x23: case 0x24: case 0x25:
-    case 0x26: case 0x27: case 0x28: case 0x29:
-        return 1;
+    case STATE_Shoot:
+    case STATE_ShootHit:
+    case STATE_ShootEnd:
+    case STATE_RunShoot:
+    case STATE_RunShootHit:
+    case STATE_RunShootEnd:
+    case STATE_AirShoot:
+    case STATE_AirShootHit:
+    case STATE_AirShootEnd:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void ASandy::ShowGloves(TBOOL a_bShow)
+{
+    m_pRightGlove->SetVisible(a_bShow);
+    m_pLeftGlove->SetVisible(a_bShow);
+}
+
+void ASandy::UpdateGloves()
+{
+    TMatrix44 oMatrix;
+    TMatrix44 oBone;
+    GetModelComponent()->m_pModelInstance->Unk7F0269EC(m_iLeftHandNode, &oBone);
+    oMatrix = GetTransform();
+    oMatrix.Multiply(s_oGloveRotateY180);
+    oMatrix.Multiply(oBone);
+    m_pLeftGlove->SetMatrix(oMatrix);
+
+    GetModelComponent()->m_pModelInstance->Unk7F0269EC(m_iRightHandNode, &oBone);
+    oMatrix = GetTransform();
+    oMatrix.Multiply(s_oGloveRotateY180);
+    oMatrix.Multiply(oBone);
+    m_pRightGlove->SetMatrix(oMatrix);
+}
+
+TBOOL ASandy::IsFloatState(TINT a_iState)
+{
+    TBOOL bResult = TFALSE;
+    if (a_iState == STATE_LightFloat || GetStates()->m_iFloat == a_iState)
+        bResult = TTRUE;
+    return bResult;
+}
+
+TINT ASandy::GetNumFidgets() { return 2; }
+
+TINT ASandy::GetFidgetState(TINT a_iIndex)
+{
+    switch (a_iIndex) {
+    case 0:
+        return STATE_Fidget1;
+    case 1:
+        return STATE_Fidget2;
     default:
-        return 0;
+        return -1;
     }
 }
 
-TINT ASandy::Unk7F116C14(TINT a_iUnk)
+TBOOL ASandy::IsFidgetState(TINT a_iState) { return a_iState == STATE_Fidget1 || a_iState == STATE_Fidget2; }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ASandy_Stripped()
 {
-    switch (a_iUnk) {
-    case 0: return 0x57;
-    case 1: return 0x58;
-    default: return -1;
-    }
+    return -1.0f;
 }

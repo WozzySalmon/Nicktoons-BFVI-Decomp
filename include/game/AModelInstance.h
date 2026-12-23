@@ -64,6 +64,7 @@ public:
     void Unk7F026618(TUnk7F17BC10 *a_pUnk);
     void Unk7F0266B4();
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
+    TBOOL IsVisible() const TSTRIPPED;
     void SetScale(TFLOAT a_fScale) TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
     TBOOL IsRenderable() const TSTRIPPED;
@@ -99,6 +100,7 @@ inline void AModelInstance::SetVisible(TBOOL a_bVisible)
 
 inline void AModelInstance::SetScale(TFLOAT a_fScale) { m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
 inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiUnk5C & a_uiFlag) != 0; }
+inline TBOOL AModelInstance::IsVisible() const { return IsFlagged(FLAG_Visible); }
 inline TBOOL AModelInstance::IsRenderable() const { return m_pUnk4C != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_Unk1000); }
 
 #endif
