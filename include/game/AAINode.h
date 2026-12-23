@@ -97,7 +97,7 @@ public:
 
     T2DynamicVector<AAILink *> m_oLinks; // 0x4
     AStarNode *m_pAStarNode;             // 0x1C: its entry in the path search's lists
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0x20: the node takes 0x40 bytes
+    TVector4 m_vPosition; // 0x20: the node takes 0x40 bytes
     TUINT16 m_uiID;                      // 0x30
     TUINT16 m_uiFlags;                   // 0x32
     TUINT8 m_uiSegmentID;                // 0x34: nodes of different segments aren't connected

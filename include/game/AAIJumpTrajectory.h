@@ -47,7 +47,7 @@ public:
         TFLOAT m_fHorizontalTime;       // 0x3C: -1 for none
         TVector4 m_vHorizontalVelocity; // 0x40
         TINT m_eJumpType;               // 0x50: JUMPTYPE
-    } __attribute__((aligned(16)));
+    };
 
     AAIJumpTrajectory();
     ~AAIJumpTrajectory();
@@ -68,6 +68,9 @@ public:
                          APathfindingComponent::Obstruction *a_pObstruction, TINT a_eJumpType, TBOOL a_bCheckGoal,
                          TBOOL a_bForce);
 
+    TBOOL IsActive() const TSTRIPPED;
+    void SetActive(TBOOL a_bActive) TSTRIPPED;
+    TBOOL HasEnded() const TSTRIPPED;
     // Advances the jump; TFALSE once it's over.
     TBOOL Update(TFLOAT a_fDeltaTime);
     // The position a_fTime after the current time (at most the end).
@@ -85,7 +88,7 @@ public:
     void Unk7F14D1D8(TBOOL a_bClear);
 
     ABaseEntity *m_pOwner; // 0x00
-    TVector4 m_vCreateAcceleration __attribute__((aligned(16))); // 0x10
+    TVector4 m_vCreateAcceleration; // 0x10
     TVector4 m_vCreateVelocity;     // 0x20
     TVector4 m_vCreateStart;        // 0x30
     TFLOAT m_fCreateTotalTime;      // 0x40
@@ -95,5 +98,9 @@ public:
     TBOOL m_bUnk50;                 // 0x50
     Trajectory m_oTrajectory;       // 0x60
 };
+
+inline TBOOL AAIJumpTrajectory::IsActive() const { return m_bActive; }
+inline TBOOL AAIJumpTrajectory::HasEnded() const { return m_fTime > m_oTrajectory.m_fTotalTime; }
+inline void AAIJumpTrajectory::SetActive(TBOOL a_bActive) { m_bActive = a_bActive; }
 
 #endif

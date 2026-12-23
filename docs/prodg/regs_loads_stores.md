@@ -359,13 +359,23 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   member `__attribute__((aligned(16)))` instead of a padding array
   (ASSeqController `Unk7F23BF64`, 20 -> 0; reference, pointer and `a + i`
   spellings of the store don't help).
-- **`TVector4` itself is not 16-aligned.** Every `TVector4` member in the
-  headers sits at a 16-aligned offset, but `} __attribute__((aligned(16)));`
-  on the class breaks 214 units (AEnemy grows from 0x400 to 0x410, so
-  AEnemyBoss's size check fails, and class sizes and base offsets move
-  everywhere). Align single members or element types instead. APlankton's
-  `m_avUnk470[i]` stores (`(this + i*16) + 0x470` in the original) are still
-  open.
+- **`TVector4`, `TMatrix44` and `TPlane` are 16-aligned in this game**
+  (`} __attribute__((aligned(16)));` on the class, in `include/toshi/`). A note
+  from Nicktoons Unite! said the opposite, because its headers had the padding
+  written by hand and so grew. The proof here: every class that has one
+  registers alignment 16 in its `TClass`, the others 4; a class with two bases
+  starts its own fields at the next multiple of 16 (AProp's at 0x130 after
+  0x128 bytes of bases); all linked units stay the same without the hand-made
+  padding. So never write `TUINT8 m_aUnk128[8];` before a vector, before a
+  derived class's first field or at the end of a class to reach a multiple of
+  16, and no `aligned(16)` on such a member: the compiler does it. Stack slots
+  stay 8-aligned, so frames don't change.
+- **A vector at an offset that isn't a multiple of 16 isn't a `TVector4`:** it
+  is part of a file's record, four floats that the code reads one by one
+  (`AAINetwork::NodeData`, 0x1C bytes) or casts (`TUnk7F02CameraElem`).
+- **`array[i].x` on a stack object as `add r9,frame,i*16; lfs f0,off(r9)`**
+  instead of `lfsx` with a register for each field: the element type is
+  16-aligned (see above).
 
 ## Findings from ATimmy
 

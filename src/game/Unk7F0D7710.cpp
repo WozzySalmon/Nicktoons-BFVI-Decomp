@@ -62,7 +62,7 @@ public:
 
 class TUnkObj;
 struct TUnk158;
-struct TUnk3F4;
+class TUnk7F0BE9A4;
 
 TClass *ASandMonster::GetClass() const { return &ms_oClass; }
 TObject *ASandMonster::CreateTObject() { return (TObject *)new ASandMonster(); }

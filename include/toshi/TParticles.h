@@ -48,7 +48,7 @@ public:
     // The default index writer.
     static TINT SetQuadIndices(TParticleMesh *a_pMesh, TINT a_iNumParticles, TParticles *a_pParticles);
 
-    TVector4 m_oBoundingSphere __attribute__((aligned(16))); // 0x0: the centre and the radius
+    TVector4 m_oBoundingSphere; // 0x0: the centre and the radius
     TINT m_iNumParticles;                                    // 0x10
     TINT m_iNumRenderingParticles;                           // 0x14
     TINT m_iMaterial;                                        // 0x18: the material's number, or -1

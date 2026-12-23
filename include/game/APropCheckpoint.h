@@ -15,7 +15,6 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT m_iUnkA0; // 0xA0: whether it has been reached
-    TUINT8 m_aUnkA4[0xc];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

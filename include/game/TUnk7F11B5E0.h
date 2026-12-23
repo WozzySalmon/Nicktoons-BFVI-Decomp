@@ -27,7 +27,6 @@ public:
 
     TINT m_iState;          // 0xC
     void *m_pUnk10;         // 0x10
-    TUINT8 m_aUnk14[0xC];
     TVector4 m_vUnk20;      // 0x20
     TUINT8 m_aUnk30[0x10];
     TFLOAT m_fUnk40;        // 0x40

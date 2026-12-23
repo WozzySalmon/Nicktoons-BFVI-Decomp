@@ -156,7 +156,6 @@ public:
 
     TFLOAT m_fUnk1F0;
     TINT m_iUnk1F4;
-    TUINT8 m_aUnk1F8[8];
     TVector4 m_vUnk200;
 };
 

@@ -217,7 +217,7 @@ void AAINavigator::ClearGoal(TBOOL a_bStopMotor)
 
 TBOOL AAINavigator::BuildPathCheckGround(BuildPathState &a_rState, const TVector4 &a_rvGoal, TINT a_eGroundGoal)
 {
-    if (!GetPathfinding(GetEntity())->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime)) {
+    if (!GetPathfinding(GetEntity())->GetMotor()->IsOnGround(g_fOnGroundTime)) {
         Unk7F146AB4(a_rvGoal, 0);
         return TFALSE;
     }

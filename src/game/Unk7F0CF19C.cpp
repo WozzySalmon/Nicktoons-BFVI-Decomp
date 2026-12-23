@@ -38,10 +38,10 @@ static AConsoleVar s_cvEnemyShowEnemyList("enemy_show_enemy_list", false);
 // The data of the packets 5 to 7: a hit.
 struct TUnk7F0CFF18Hit {
     TINT m_eType;                                       // 0x00
-    TVector4 m_vPosition __attribute__((aligned(16)));  // 0x10
+    TVector4 m_vPosition;  // 0x10
     TINT m_iUnk20;                                      // 0x20
     TINT m_iUnk24;                                      // 0x24
-    TVector4 m_vDirection __attribute__((aligned(16))); // 0x30
+    TVector4 m_vDirection; // 0x30
 };
 
 AEnemyBehaviour::AEnemyBehaviour(ABaseEntity *a_pEntity)

@@ -65,7 +65,6 @@ public:
     TUINT32 m_uiFlags;           // 0x94
     TFLOAT m_fRadius;            // 0x98
     T2DList<ALightNode> m_oList; // 0x9C: the entities it shines on
-    TUINT8 m_aUnkA4[0xc];
 };
 
 inline TUINT32 LightColour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)

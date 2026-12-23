@@ -38,7 +38,7 @@ private:
 
     AAIMoveSolver m_oSolver;                      // 0xC
     AAIMoveSolver::ConstraintList m_lSuggestions; // 0x3C
-    TVector4 m_vToGoal __attribute__((aligned(16))); // 0x60
+    TVector4 m_vToGoal; // 0x60
     TUINT8 m_uiBlockerSide;                       // 0x70: AAIMoveSolver::SIDE of m_pBlocker
     ABaseEntity *m_pBlocker;                      // 0x74: the entity that blocks the move
     ABaseEntity *m_pLastBlocker;                  // 0x78: m_pBlocker of the last solution

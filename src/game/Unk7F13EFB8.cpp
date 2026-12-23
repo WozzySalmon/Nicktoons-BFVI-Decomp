@@ -37,7 +37,6 @@ public:
 
     AFXCompositionInstance m_oEffect; // 0x140
     TFLOAT m_fTimeChange;   // 0x210
-    TUINT8 m_aUnk214[0xC];
 };
 
 extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");

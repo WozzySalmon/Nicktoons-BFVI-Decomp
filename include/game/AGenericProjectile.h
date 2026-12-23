@@ -49,7 +49,6 @@ public:
     void *m_pUnk08;
     TFLOAT m_fUnk0C;
     TFLOAT m_fUnk10;
-    TUINT8 m_aUnk14[0xC];
     TVector4 m_vUnk20;
     TVector4 m_vUnk30;
     TVector4 m_vUnk40;

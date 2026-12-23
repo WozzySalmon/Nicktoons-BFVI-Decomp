@@ -2,7 +2,6 @@
 #define GAME_APATHFINDINGCOMPONENT_H
 
 #include "game/AAIMoveProbe.h"
-#include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk7F0C4B38.h"
 #include "toshi/TVector4.h"
 
@@ -11,6 +10,7 @@ class AAINavigator;
 class AAIPathFinder;
 class AAISteer;
 class TUnk7F082750;
+class TUnk7F0BE9A4;
 
 // The path finding of an AI character (OpenToshi's), 0x50 bytes: ticks its
 // move probe, steering, path finder and navigator. ABaseEntity's
@@ -34,7 +34,7 @@ public:
         void Reset();
 
         TUnk7F082750 *m_pObject; // 0x0
-        TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+        TVector4 m_vNormal; // 0x10
     };
 
     APathfindingComponent(void *a_pEntity, TUnk7F0BE9A4 *a_pMotor);

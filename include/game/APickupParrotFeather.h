@@ -34,7 +34,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TFLOAT m_fUnk140;       // 0x140
-    TUINT8 m_aUnk144[0xC];
     TVector4 m_vOrigin;     // 0x150: where it fell from
     TFLOAT m_fSwayX;        // 0x160
     TFLOAT m_fSwayZ;        // 0x164
@@ -42,7 +41,6 @@ public:
     TBOOL m_bSwayBack;      // 0x16C
     TFLOAT m_fSwaySpeed;    // 0x170
     TFLOAT m_fTimeLeft;     // 0x174
-    TUINT8 m_aUnk178[0x8];
 };
 
 #endif

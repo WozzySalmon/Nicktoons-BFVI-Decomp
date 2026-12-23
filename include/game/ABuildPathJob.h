@@ -22,16 +22,16 @@ public:
     TBOOL IsSuccessful() const TSTRIPPED;
 
     AAINavigator *m_pNavigator;                      // 0x10
-    TVector4 m_vGoal __attribute__((aligned(16)));   // 0x20
+    TVector4 m_vGoal;   // 0x20
     TFLOAT m_fRadius;                                // 0x30
     TBOOL m_bUnk34;                                  // 0x34
     TINT m_eGroundGoal;                              // 0x38
     TBOOL m_bHasFacing;                              // 0x3C
     TINT m_eDoubleBuffer;                            // 0x40
-    TVector4 m_vFacing __attribute__((aligned(16))); // 0x50
+    TVector4 m_vFacing; // 0x50
     TINT m_eResult;                                  // 0x60: RESULT
     TINT m_eStage;                                   // 0x64
-    AAINavigator::BuildPathState m_oState __attribute__((aligned(16))); // 0x70
+    AAINavigator::BuildPathState m_oState; // 0x70
 };
 
 inline TBOOL ABuildPathJob::IsSuccessful() const

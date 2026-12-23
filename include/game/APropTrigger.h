@@ -24,7 +24,6 @@ public:
 
     void Unk7F128E28(TINT a_iUnk) __asm__("fn_7F128E28");
 
-    TUINT8 m_aUnkA8[8];
     TINT m_iUnkB0;
     TUINT8 m_aUnkB4[0x0c];
     TFLOAT m_fUnkC0;
@@ -32,7 +31,6 @@ public:
     void *m_pUnkDC; // 0xDC: what set it off
     TUINT8 m_aUnkE0[0x44];
     TINT m_iUnk124;
-    TUINT8 m_aUnk128[8];
 };
 
 #endif

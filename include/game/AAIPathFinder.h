@@ -14,7 +14,7 @@ struct AAINodeCache {
     AAINodeCache() : m_iFilledSize(0) {}
 
     AAINode *m_apNodes[3];                             // 0x00
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0x10: what the nodes were found for
+    TVector4 m_vPosition; // 0x10: what the nodes were found for
     TINT m_iFilledSize;                                // 0x20
 };
 

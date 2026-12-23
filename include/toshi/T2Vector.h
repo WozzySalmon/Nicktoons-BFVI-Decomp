@@ -77,6 +77,7 @@ public:
         T *pItems = m_aItems;
         return pItems[a_iIndex];
     }
+    T *GetArray() { return m_aItems; }
     Iterator GetIterator(TINT a_iIndex);
     Iterator Erase(const Iterator &a_rIterator);
     // Puts a_rItem at a_itInsertBefore, moving the items from there on up.

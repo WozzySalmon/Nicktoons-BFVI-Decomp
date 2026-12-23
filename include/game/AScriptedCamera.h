@@ -30,7 +30,6 @@ public:
     TINT m_iSequence;                 // 0x30C
     TFLOAT m_fUnk310;                 // 0x310
     TAnimation *m_pAnimation;         // 0x314
-    TUINT8 m_aUnk318[8];              // 0x318
 };
 
 #endif

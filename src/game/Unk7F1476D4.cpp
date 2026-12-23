@@ -7,6 +7,7 @@
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
 #include "game/TUnk7F082750.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "toshi/TMath.h"
 
 // An entity's path finding component (a helper in OpenToshi's file too).
@@ -44,7 +45,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     TBOOL bFly = pPathfinding->IsFlagged(APathfindingComponent::FLAG_Fly);
     TBOOL bJump = pPathfinding->CanJump();
     TBOOL bClimb = TFALSE;
-    TBOOL bOnGround = pPathfinding->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime);
+    TBOOL bOnGround = pPathfinding->GetMotor()->IsOnGround(g_fOnGroundTime);
 
     TINT iResult = -1;
     if (bWalk && bOnGround) {

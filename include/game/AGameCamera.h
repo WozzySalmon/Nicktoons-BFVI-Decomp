@@ -18,7 +18,11 @@ struct TUnk7F02CameraElem {
     TFLOAT m_fUnk0C;
     TFLOAT m_fUnk10;
     TFLOAT m_fUnk14;
-    TVector4 m_vUnk18;
+    // Not a TVector4: those are 16-byte aligned, and these records are 0x28
+    // bytes in the level file.
+    const TVector4 &GetPosition() const { return *(const TVector4 *)m_afPosition; }
+
+    TFLOAT m_afPosition[4]; // 0x18
 };
 
 struct TUnk7F02CameraList {
@@ -42,7 +46,6 @@ public:
     void Unk7F02AFE0() __asm__("fn_7F02AFE0");
 
     TINT m_iUnk300;                    // 0x300
-    TUINT8 m_aUnk304[0xC];             // 0x304
     TVector4 m_vUnk310;                // 0x310
     TVector4 m_vUnk320;                // 0x320
     TUINT8 m_aUnk330[0x44];            // 0x330
@@ -68,7 +71,6 @@ public:
     TUINT8 *m_pUnk55C;                 // 0x55c
     TUnk7F02CameraList *m_pUnk560;     // 0x560
     TINT m_aUnk564[5];                 // 0x564
-    TUINT8 m_aUnk578[8];               // 0x578
 };
 
 #endif

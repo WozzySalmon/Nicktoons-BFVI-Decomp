@@ -70,7 +70,7 @@ public:
 
     // A sphere around the mesh. OPCODE's points are aligned to 16, which gives
     // the class its size.
-    TVector4 m_vCenter __attribute__((aligned(16))); // 0x0
+    TVector4 m_vCenter; // 0x0
     TFLOAT m_fRadius;                 // 0x10
     TModel *m_pModel;                 // 0x14
     TINT m_iMesh;                     // 0x18

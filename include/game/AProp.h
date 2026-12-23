@@ -40,7 +40,6 @@ public:
     // Makes the collision object, from the model's meshes if it has any.
     void Unk7F0CAB64() __asm__("fn_7F0CAB64");
 
-    TUINT8 m_aUnk128[0x8];
     const TCHAR *m_szMesh;       // 0x130: only while the mesh is loaded
     TINT m_iUnk134;              // 0x134: the animation played last
     TUnk7F082750 *m_pUnk138;     // 0x138: its collision object

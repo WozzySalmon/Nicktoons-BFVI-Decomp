@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnkObjBase.h"
 #include "game/TUnk158.h"
-#include "game/TUnk3F4.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk80135560.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
@@ -84,7 +84,7 @@ public:
     virtual void UnkPure38() = 0;
     virtual TUnkObj *Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual TUnkObj *Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual TUnk3F4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual TUnk7F0BE9A4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
     virtual void Unk7F0C4A1C() __asm__("Unk7F0C4A1C__11ACharEntity");
     virtual void Unk7F0C4A28() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual void Unk7F0C4A34() __asm__("Unk7F0C4A34__11ACharEntity");
@@ -300,7 +300,7 @@ void ASandGrunt::Unk7F0DA12C(TINT a_iUnk) {
         AEnemy::Unk7F0DA12C(a_iUnk);
         return;
     }
-    Unk7F0C4848()->m_uiUnk3F4 |= 0x40;
+    Unk7F0C4848()->m_uiFlags |= 0x40;
 }
 
 void ASandGrunt::Unk7F0D9F88(TINT a_iUnk) {

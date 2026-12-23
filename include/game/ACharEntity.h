@@ -149,7 +149,7 @@ public:
     TINT m_iTurnFlags;                  // 0x12C
     TUINT8 m_aUnk130[0x4];
     TINT m_iRecoil;                     // 0x134: -1 for none
-    TVector4 m_vRecoilDirection __attribute__((aligned(16))); // 0x140
+    TVector4 m_vRecoilDirection; // 0x140
     TINT m_eCurrentTask;                // 0x150: -1 for none
     TUnk7F0BE9A4 *m_pMotor;             // 0x154
     TUnk7F082750 *m_pCollision;         // 0x158

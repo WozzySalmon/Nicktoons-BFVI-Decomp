@@ -29,7 +29,7 @@ struct TUnk7F07DB04BoxQuery {
     }
 
     TINT m_iUnk00;                                    // 0x0
-    TVector4 m_vCentre __attribute__((aligned(16)));  // 0x10
+    TVector4 m_vCentre;  // 0x10
     TVector4 m_vExtents;                              // 0x20
     TINT m_iFlags;                                    // 0x30
     TINT m_iMask;                                     // 0x34

@@ -80,7 +80,7 @@ public:
     static TParticleEffectSystem *s_pActiveEffectSys;
     static TParticleEffectInstance *s_pActiveEffectInstance;
 
-    TMatrix44 m_oTransform __attribute__((aligned(16))); // 0x0
+    TMatrix44 m_oTransform; // 0x0
     TParticleEffect *m_pEffect;       // 0x40
     t_FinishedCallback m_fnFinished;  // 0x44
     void *m_pFinishedUserData;        // 0x48

@@ -8,6 +8,7 @@
 #include "game/TUnk7F14ADCC.h"
 #include "game/TUnk7F07B414.h"
 #include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk7F082750.h"
 #include "toshi/TMath.h"
 
@@ -192,7 +193,7 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
 
     // The start has to be on the ground.
     TUnk7F0BE9A4 *pMotor = GetPathfinding(m_pOwner)->GetMotor();
-    if (!m_pOwner->GetPosition().IsEqual(a_vStart) || !pMotor->Unk7F0BF3E0(g_fOnGroundTime)) {
+    if (!m_pOwner->GetPosition().IsEqual(a_vStart) || !pMotor->IsOnGround(g_fOnGroundTime)) {
         if (!IsValidPosition(a_vStart, m_pOwner->m_fUnk68 * 1.1917535f))
             return TFALSE;
     }
@@ -200,12 +201,12 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
     if (a_bCheckGoal == TTRUE && !IsValidPosition(a_vGoal, -1.0f))
         return TFALSE;
 
-    TFLOAT fSpeed = pMotor->m_fUnk40;
+    TFLOAT fSpeed = pMotor->m_fSpeed;
     TFLOAT fJumpSpeed = GetPathfinding(m_pOwner)->m_fUnk28;
-    TFLOAT fGravity = TMath::Abs(pMotor->Unk7F0C1214());
+    TFLOAT fGravity = TMath::Abs(pMotor->GetGravity());
 
     m_oTrajectory.m_vAcceleration.x = 0.0f;
-    m_oTrajectory.m_vAcceleration.y = pMotor->Unk7F0C1214() * 0.5f;
+    m_oTrajectory.m_vAcceleration.y = pMotor->GetGravity() * 0.5f;
     m_oTrajectory.m_vAcceleration.z = 0.0f;
     m_oTrajectory.m_vStart = a_vStart;
     m_fTime = 0.0f;
@@ -303,7 +304,7 @@ TBOOL AAIJumpTrajectory::IsValidPosition(TVector4 &a_rvPosition, TFLOAT a_fHeigh
     a_rvPosition.y -= a_fHeight * 0.5f;
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(a_rvPosition, TVector4::VEC_POSY, fDistance,
                                                                    m_pOwner->Unk7F0C2974(), TNULL, 0, -0xB1, 4);
-    if (TUnk7F0BE9A4::Unk7F0C1964(pHit, TVector4::VEC_ZERO)) {
+    if (TUnk7F0BE9A4::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
         a_rvPosition.y += fDistance;
         return TTRUE;
     }
@@ -358,7 +359,7 @@ TBOOL AAIJumpTrajectory::CheckFullJumpCollision(TUINT a_uiFlags, APathfindingCom
 
         // Only landing at the end of the jump on standable ground is fine.
         if (pHit != TNULL && (m_fTime < m_oTrajectory.m_fTotalTime * 0.98f || fDistance <= fLength * 0.5f ||
-                              !TUnk7F0BE9A4::Unk7F0C1964(pHit, TVector4::VEC_ZERO))) {
+                              !TUnk7F0BE9A4::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO))) {
             a_pObstruction->m_pObject = pHit;
             a_pObstruction->m_vNormal = vNormal;
             return TFALSE;

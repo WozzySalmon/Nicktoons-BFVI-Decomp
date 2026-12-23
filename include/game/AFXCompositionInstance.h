@@ -76,7 +76,7 @@ public:
     AFXCompositionData *m_pFXData;                                    // 0x4
     TINT m_iNextCommand;                                              // 0x8
     TFLOAT m_fTime;                                                   // 0xC
-    TMatrix44 m_oTransform __attribute__((aligned(16)));              // 0x10
+    TMatrix44 m_oTransform;              // 0x10
     AModelInstance *m_apModels[MAX_MODELS];                           // 0x50
     ParticleEffect m_aParticleEffects[MAX_PARTICLEEFFECTS];           // 0x64
     AFXCompositionCommand *m_apRunningCommands[MAX_RUNNING_COMMANDS]; // 0x8C

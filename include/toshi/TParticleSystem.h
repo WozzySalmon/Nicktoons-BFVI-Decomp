@@ -105,9 +105,9 @@ public:
     TParticles *m_apParticles[PARTICLES_NUMOF];   // 0x68: the arrays of each type
     TParticlesNode *m_pAllocedParticleNodes;      // 0x70
     // The frustum's planes, facing in.
-    TPlane m_aWorldPlanes[6] __attribute__((aligned(16))); // 0x80
+    TPlane m_aWorldPlanes[6]; // 0x80
     TINT m_iNumWorldPlanes;                       // 0xE0
-    TVector4 m_vOffsetBL __attribute__((aligned(16))); // 0xF0
+    TVector4 m_vOffsetBL; // 0xF0
     TVector4 m_vOffsetBR;                         // 0x100
     TVector4 m_vOffsetTL;                         // 0x110
     TVector4 m_vOffsetTR;                         // 0x120

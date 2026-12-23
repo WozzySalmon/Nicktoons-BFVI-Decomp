@@ -47,7 +47,7 @@ public:
     virtual TUnk7F162610 *Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C293C");
-    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
+    virtual void OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal);
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
     virtual TUnk7F082750 *Unk7F0C2974() __asm__("Unk7F0C2974__11ABaseEntity");
     virtual TFLOAT Unk7F0C297C() __asm__("fn_7F0C297C");
@@ -109,7 +109,6 @@ public:
     TUnk7F0C57D4Type *m_pUnk78; // its type
     TUnk7F0C6A88Item *m_pGridItems; // the first of its places in the grid
     TUnk7F0C7868::Cube *m_pOctreeCube; // where it is in the octree
-    TUINT8 m_aUnk84[0xc];
 };
 
 inline const TMatrix44 &ABaseEntity::GetTransform() const { return m_oMatrix; }
@@ -173,7 +172,7 @@ inline APathfindingComponent *ABaseEntity::Unk7F0C2928() { return TNULL; }
 inline TUnk7F162610 *ABaseEntity::Unk7F0C2930() { return TNULL; }
 inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {}
 inline TVector4 ABaseEntity::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
-inline void ABaseEntity::Unk7F0C296C() {}
+inline void ABaseEntity::OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal) {}
 inline void ABaseEntity::Unk7F0C2970() {}
 inline TUnk7F082750 *ABaseEntity::Unk7F0C2974() { return TNULL; }
 inline TFLOAT ABaseEntity::Unk7F0C297C() { return 0.3f; }

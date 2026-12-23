@@ -27,7 +27,6 @@ public:
     AModelInstance *m_pUnk2E0;
     TINT m_iUnk2E4;
     TFLOAT m_fUnk2E8;
-    TUINT8 m_aUnk2EC[4];
 };
 
 #endif

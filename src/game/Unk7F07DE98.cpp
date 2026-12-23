@@ -78,7 +78,7 @@ struct TUnk7F07F25CRecord {
     TUnk7F07F25CRecord() {}
 
     TINT m_iGroup;                                   // 0x0
-    TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    TVector4 m_vNormal; // 0x10
     TFLOAT m_fUnk20;                                 // 0x20
     const TVector4 *m_apVertices[3];                 // 0x24
 };
@@ -892,7 +892,7 @@ struct TUnk7F080D24Record {
     }
 
     TINT m_iGroup;                                  // 0x0
-    TPlane m_oPlane __attribute__((aligned(16)));   // 0x10
+    TPlane m_oPlane;   // 0x10
     TFLOAT m_fDistance;                             // 0x20
     const TVector4 *m_apVertices[3];                // 0x24
 };

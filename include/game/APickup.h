@@ -60,7 +60,7 @@ public:
         void *m_pUnk14;
     };
 
-    TUINT8 m_aUnk98[0x30];
+    TUINT8 m_aUnkA0[0x28];
     TFLOAT m_fUnkC8;       // 0xC8
     TINT m_iUnkCC;         // 0xCC
     TUINT8 m_aUnkD0[0x4];

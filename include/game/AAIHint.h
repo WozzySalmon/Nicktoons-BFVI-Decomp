@@ -45,7 +45,6 @@ public:
     TUnk80135554Path *m_pPath; // 0xA8
     TString8 m_strAnimation;   // 0xAC
     TFLOAT m_fRepeatDelay;     // 0xB8
-    TUINT8 m_aUnkBC[0x4];
 };
 
 inline TBOOL AAIHint::IsFlagged(TUINT32 a_uiFlag) const

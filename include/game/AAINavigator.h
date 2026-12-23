@@ -103,7 +103,7 @@ private:
     TUINT8 m_aUnk90[0x30];            // 0x90
     TFLOAT m_fSteerEndTime;           // 0xC0
     TUINT8 m_uiFlags;                 // 0xC4: 1 while steering
-    TVector4 m_vLastPosition __attribute__((aligned(16))); // 0xD0
+    TVector4 m_vLastPosition; // 0xD0
     TFLOAT m_fStuckTime;              // 0xE0
     AAIPath *m_apPaths[2];            // 0xE4
     TINT m_iCurrentPath;              // 0xEC

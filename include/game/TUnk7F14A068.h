@@ -32,7 +32,7 @@ public:
     ABaseEntity *m_pEntity;                           // 0xFB4: who teleports
     TBOOL m_bActive;                                  // 0xFB8
     TBOOL m_bFound;                                   // 0xFBC
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0xFC0: the place found
+    TVector4 m_vPosition; // 0xFC0: the place found
     AAINode *m_pBestNode;                             // 0xFD0
     TFLOAT m_fBestCost;                               // 0xFD4
 };

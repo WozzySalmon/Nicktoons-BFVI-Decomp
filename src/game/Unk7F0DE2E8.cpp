@@ -3,15 +3,11 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk158.h"
 #include "game/TUnk7F0CFlags.h"
 
 extern TUINT8 lbl_800CD7C0[0x14];
-
-struct TUnk3F4 {
-    TUINT8 m_aUnk00[0x40];
-    TFLOAT m_fUnk40;
-};
 
 struct TUnk7F1269CMsg {
     TINT m_iType;
@@ -101,7 +97,7 @@ public:
     virtual TINT Unk7F0DF388() = 0;
     virtual void Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual void Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual TUnk3F4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual TUnk7F0BE9A4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
     virtual void Unk7F0C4A1C() __asm__("Unk7F0C4A1C__11ACharEntity");
     virtual void Unk7F0C4A28() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual TFLOAT Unk7F0C4A34() __asm__("Unk7F0C4A34__11ACharEntity");
@@ -282,8 +278,8 @@ void ARockMonster::Unk7F0DA12C(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x21: {
-        TUnk3F4 *p = Unk7F0C4848();
-        p->m_fUnk40 = Unk7F0C4A34();
+        TUnk7F0BE9A4 *p = Unk7F0C4848();
+        p->m_fSpeed = Unk7F0C4A34();
         break;
     }
     case 0x18:

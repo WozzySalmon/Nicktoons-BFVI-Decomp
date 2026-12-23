@@ -67,7 +67,7 @@ public:
         m_fDistance = g_fMaxFloat;
     }
 
-    TVector4 m_avTriangle[3] __attribute__((aligned(16))); // 0x10
+    TVector4 m_avTriangle[3]; // 0x10
     TBOOL m_bHasTriangle;                                  // 0x40
     TFLOAT m_fDistance;                                    // 0x44
 };
@@ -100,7 +100,7 @@ public:
     }
 
     TBOOL m_bHasTriangle;                                  // 0x4
-    TVector4 m_avTriangle[3] __attribute__((aligned(16))); // 0x10
+    TVector4 m_avTriangle[3]; // 0x10
 };
 
 // An entity's path finding component (a helper in OpenToshi's file too).

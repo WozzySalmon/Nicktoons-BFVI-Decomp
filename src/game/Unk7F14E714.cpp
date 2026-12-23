@@ -681,8 +681,7 @@ void AAINetwork::LoadNodes(NodeData *a_pNodes, TINT a_iCount, AAINode **a_ppNode
     TUINT8 uiFlags = a_uiVersion;
 
     for (TINT i = a_iStart; i < a_iEnd; i++) {
-        const TVector4 &rvFilePosition = a_pNodes[i].m_vPosition;
-        TVector4 vPosition(rvFilePosition.x, rvFilePosition.y, rvFilePosition.z, rvFilePosition.w);
+        TVector4 vPosition(a_pNodes[i].m_fX, a_pNodes[i].m_fY, a_pNodes[i].m_fZ, a_pNodes[i].m_fW);
         TUINT32 uiID = a_pNodes[i].m_uiID;
         TUINT32 uiNodeFlags = a_pNodes[i].m_uiFlags;
         TUINT8 uiNumLinks = 16;
@@ -744,7 +743,7 @@ public:
         m_pPathfinding->SetFlag(APathfindingComponent::FLAG_Jump);
         m_pPathfinding->SetFlag(APathfindingComponent::FLAG_DoubleJump);
         m_pPathfinding->m_fUnk28 = pMain[9];
-        m_pMotor->m_fUnk40 = pMain[4];
+        m_pMotor->m_fSpeed = pMain[4];
         if (pTRB)
             delete pTRB;
     }

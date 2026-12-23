@@ -19,7 +19,6 @@ public:
     virtual void Unk7F128DD8();
 
     TINT m_iVoiceID; // 0x130
-    TUINT8 m_aUnk134[0xc];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

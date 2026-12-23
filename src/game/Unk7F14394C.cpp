@@ -102,7 +102,7 @@ public:
     TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
     void Unk7F0C2134(TINT a_iArg) __asm__("fn_7F0C2134");
 
-    TUINT8 m_aUnk128[0x18]; // 0x128..0x13f
+    TUINT8 m_aUnk130[0x10]; // 0x130..0x13f
 };
 
 class AParrot : public AProp {

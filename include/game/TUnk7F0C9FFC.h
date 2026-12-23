@@ -13,7 +13,7 @@ struct TUnk7F0C9FFCItem {
     TUnk7F0C9FFCItem() {}
 
     TUnk7F082750 *m_pObject;                         // 0x0
-    TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    TVector4 m_vNormal; // 0x10
     TCHAR m_szGroup[0x40];                           // 0x20: the collision group it hit
 };
 

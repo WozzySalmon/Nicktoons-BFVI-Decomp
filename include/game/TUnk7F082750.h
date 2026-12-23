@@ -43,6 +43,8 @@ public:
     TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083D00");
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
+    // A box that isn't turned.
+    TBOOL IsAxisAligned() const TSTRIPPED;
     void SetCenter(const TVector4 &a_rcCenter) TSTRIPPED;
     void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;
     // Whether it is in one of the groups of a query's mask.
@@ -65,10 +67,9 @@ public:
                              TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
                              const TMatrix44 &a_rcMatrix, const TVector4 &a_rcBoxHalf) __asm__("fn_7F083EA8");
 
-    TUINT8 m_aUnk08[8];
     // The object is allocated with 0xD0 bytes, so something in it is aligned
     // to 16.
-    TVector4 m_vCenter __attribute__((aligned(16))); // 0x10
+    TVector4 m_vCenter; // 0x10
     TVector4 m_vHalfSize;  // 0x20
     TVector4 m_vBounds;    // 0x30: the half size of the box around the turned box
     TMatrix44 m_oMatrix;   // 0x40
@@ -78,7 +79,6 @@ public:
     TINT m_iUnk8C;         // 0x8C: groups?
     TINT m_iType;          // 0x90
     TFLOAT m_fUnk94;       // 0x94: the radius around the centre
-    TUINT8 m_aUnk98[8];    // 0x98
     TVector4 m_vMin;       // 0xA0: the box around it in the world
     TVector4 m_vMax;       // 0xB0
 };
@@ -91,6 +91,11 @@ inline const TVector4 &TUnk7F082750::GetHalfSize() const
 inline TBOOL TUnk7F082750::IsOriented() const
 {
     return m_uiFlags80 & FLAG_ORIENTED;
+}
+
+inline TBOOL TUnk7F082750::IsAxisAligned() const
+{
+    return !m_pUnk84 && !IsOriented();
 }
 
 inline TBOOL TUnk7F082750::IsInGroup(TINT a_iMask) const

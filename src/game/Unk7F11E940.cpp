@@ -21,7 +21,6 @@ public:
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
-    TUINT8 m_aUnk98[0x8];
     TINT m_iUnkA0;                  // 0xA0
     TINT m_iCount;                  // 0xA4: how many it takes
     TINT m_iNumTriggers;            // 0xA8
@@ -30,7 +29,6 @@ public:
     // (those vectors have their own functions in game/Unk7F065C84.cpp); TUINT
     // is a guess.
     T2DynamicVector<TUINT> m_oSeen;  // 0xB0
-    TUINT8 m_aUnkC8[0x8];
 };
 
 TClass *ACounter::GetClass() const { return &ms_oClass; }

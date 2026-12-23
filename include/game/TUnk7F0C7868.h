@@ -56,7 +56,7 @@ public:
         Cube *m_pParent;        // 0x10
         // Bit 0: the high x half, bit 1: the high z half, bit 2: the low y half.
         Cube *m_apChildren[8];  // 0x14
-        TVector4 m_vCentre __attribute__((aligned(16))); // 0x40
+        TVector4 m_vCentre; // 0x40
         TINT m_iSize;           // 0x50: a side's length
     };
 

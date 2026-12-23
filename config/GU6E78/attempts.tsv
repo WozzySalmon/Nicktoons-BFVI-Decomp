@@ -9493,3 +9493,38 @@ Unk7F0C4A28__11ACharEntity	game/Unk7F0C2A84	7F0C4A28	claude	2026-12-23	matched	w
 Unk7F0C4A34__11ACharEntity	game/Unk7F0C2A84	7F0C4A34	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
 Unk7F0C4A40__11ACharEntity	game/Unk7F0C2A84	7F0C4A40	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
 Unk7F0C4A88__11ACharEntity	game/Unk7F0C2A84	7F0C4A88	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0BE9A4	game/Unk7F0BE9A4	7F0BE9A4	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+_._12TUnk7F0BE9A4	game/Unk7F0BE9A4	7F0BEB54	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BEBB0	game/Unk7F0BE9A4	7F0BEBB0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BECA8	game/Unk7F0BE9A4	7F0BECA8	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BECF8	game/Unk7F0BE9A4	7F0BECF8	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BEE94	game/Unk7F0BE9A4	7F0BEE94	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BEF88	game/Unk7F0BE9A4	7F0BEF88	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BF0B0	game/Unk7F0BE9A4	7F0BF0B0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0BF408	game/Unk7F0BE9A4	7F0BF408	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C00E4	game/Unk7F0BE9A4	7F0C00E4	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C04B0	game/Unk7F0BE9A4	7F0C04B0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C06B0	game/Unk7F0BE9A4	7F0C06B0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C0738	game/Unk7F0BE9A4	7F0C0738	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C08B0	game/Unk7F0BE9A4	7F0C08B0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C0980	game/Unk7F0BE9A4	7F0C0980	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C0BB0	game/Unk7F0BE9A4	7F0C0BB0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C0CAC	game/Unk7F0BE9A4	7F0C0CAC	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C0E70	game/Unk7F0BE9A4	7F0C0E70	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C10C0	game/Unk7F0BE9A4	7F0C10C0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C1244	game/Unk7F0BE9A4	7F0C1244	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C12AC	game/Unk7F0BE9A4	7F0C12AC	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C1758	game/Unk7F0BE9A4	7F0C1758	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C1964	game/Unk7F0BE9A4	7F0C1964	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+Clear__t8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0BE9A4	7F0C1A98	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+_._20EntityContactFunctor	game/Unk7F0BE9A4	7F0C1B4C	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+HitNonSolidObject__20EntityContactFunctorP12TUnk7F082750	game/Unk7F0BE9A4	7F0C1B80	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+HitGroup__20EntityContactFunctorRC8TString8i	game/Unk7F0BE9A4	7F0C1BC0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+_._26GroundProbeCollideFunctor2	game/Unk7F0BE9A4	7F0C1BE8	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+HitNonSolidObject__26GroundProbeCollideFunctor2P12TUnk7F082750	game/Unk7F0BE9A4	7F0C1C1C	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+PreFilterSweptAABBPoly__26GroundProbeCollideFunctor2RC8TVector4PC8TVector4	game/Unk7F0BE9A4	7F0C1C5C	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+PreFilterSweptSpherePoly__26GroundProbeCollideFunctor2RC8TVector4	game/Unk7F0BE9A4	7F0C1D08	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+PreFilterSpherePoly__26GroundProbeCollideFunctor2RC8TVector4	game/Unk7F0BE9A4	7F0C1D24	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+PreFilterAABBPoly__26GroundProbeCollideFunctor2RC8TVector4	game/Unk7F0BE9A4	7F0C1D40	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+HitGroup__26GroundProbeCollideFunctor2RC8TString8i	game/Unk7F0BE9A4	7F0C1D5C	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+fn_7F0C1314	game/Unk7F0BE9A4	7F0C1314	claude	2026-12-23	parked	FRAMEGAP 16 bytes at 0x18: an unused TVector4 vNormal (OpenToshi has it) makes it match

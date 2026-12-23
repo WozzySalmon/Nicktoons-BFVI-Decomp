@@ -46,6 +46,7 @@ public:
     // the base plus the offset (`lfsx f, rBase, rIndex`;
     // TMath::SweptSegmentVsTriangle).
     const TFLOAT &operator[](TINT a_iIndex) const { return AsArray()[a_iIndex]; }
+    TFLOAT &operator[](TINT a_iIndex) { return AsArray()[a_iIndex]; }
     // User-declared, as in the original: with it, functions in AAIBehaviour,
     // AParticleDrag, APlayerBehaviour, AWeaponBubbleWand, Unk7F1522BC and
     // TVector4.cpp match (GCC no longer merges two copies of one vector).
@@ -246,6 +247,6 @@ public:
     TFLOAT y; // 0x4
     TFLOAT z; // 0x8
     TFLOAT w; // 0xC
-};
+} __attribute__((aligned(16)));
 
 #endif

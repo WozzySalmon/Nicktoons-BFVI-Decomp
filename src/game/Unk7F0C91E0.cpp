@@ -44,7 +44,7 @@ void TUnk80135548::Update(TFLOAT a_fDeltaTime)
         for (it++; it != m_itTurn; it++) {
             if (it != m_oMotors.End()) {
                 if (it->IsFlagged(TUnk7F0BE9A4::FLAG_WantsTurn)) {
-                    it->m_iUnk3F4 |= TUnk7F0BE9A4::FLAG_HasTurn;
+                    it->m_uiFlags |= TUnk7F0BE9A4::FLAG_HasTurn;
                     break;
                 }
             }

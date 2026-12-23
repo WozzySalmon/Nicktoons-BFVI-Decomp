@@ -94,7 +94,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
     return TTRUE;
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14B188(TVector4 &a_rvVelocity)
+TBOOL TUnk7F14ADCC::Unk7F14B188(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
 {
     TVector4 vToGoal = m_vGoal - m_pOwner->GetPosition();
     vToGoal.w = 1.0f;
@@ -102,11 +102,11 @@ TBOOL TUnk7F14ADCC::Unk7F14B188(TVector4 &a_rvVelocity)
         return TTRUE;
     a_rvVelocity = vToGoal;
     a_rvVelocity.Normalise();
-    a_rvVelocity.Multiply(m_pOwner->Unk7F0C2928()->GetMotor()->m_fUnk40);
+    a_rvVelocity.Multiply(m_pOwner->Unk7F0C2928()->GetMotor()->m_fSpeed);
     return TFALSE;
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14B2A0(const TVector4 &a_rcVelocity, TFLOAT a_fDeltaTime, TVector4 &a_rvPosition)
+TBOOL TUnk7F14ADCC::Unk7F14B2A0(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition)
 {
     if (TVector4::VEC_ZERO.IsEqual(a_rcVelocity))
         return TFALSE;

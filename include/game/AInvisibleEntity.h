@@ -19,7 +19,6 @@ public:
     virtual void Unk7F0C2284(TVector4 a_vHalfSize) __asm__("fn_7F0C9684");
 
     TUnk7F082750 *m_pCollision; // 0x90
-    TUINT8 m_aUnk94[0xc];
 };
 
 inline TUnk7F082750 *AInvisibleEntity::Unk7F0C2974() { return m_pCollision; }

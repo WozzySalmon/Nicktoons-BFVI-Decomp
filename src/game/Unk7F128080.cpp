@@ -25,10 +25,8 @@ public:
     };
 
     TFLOAT m_fDelay;                // 0x130
-    TUINT8 m_aUnk134[0xc];
     TVector4 m_vDestination;        // 0x140
     T2Vector<Waiting, 5> m_oWaiting; // 0x150
-    TUINT8 m_aUnk17C[0x4];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

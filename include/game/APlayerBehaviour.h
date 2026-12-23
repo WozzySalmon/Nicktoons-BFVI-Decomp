@@ -79,7 +79,7 @@ public:
     TVector4 m_vHintFacing;        // 0xF0
     TUnk7F14A068 m_oTeleport;      // 0x100
     TFLOAT m_fTeleportTimer;       // 0x10E0
-    TVector4 m_vFollowedPosition __attribute__((aligned(16))); // 0x10F0
+    TVector4 m_vFollowedPosition; // 0x10F0
     TINT m_iUnk1100;               // 0x1100
     AAIHint *m_pHint;              // 0x1104
 };

@@ -17,7 +17,6 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT m_iType;
-    TUINT8 m_aUnkA4[0xc];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

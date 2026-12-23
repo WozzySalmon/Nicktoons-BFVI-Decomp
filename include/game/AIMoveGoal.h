@@ -7,7 +7,7 @@
 // aligned to 16. Assignments (bitwise) copy all 0x30 bytes
 // (AAINavigator::AttemptSteer); a copy construction copies the members only
 // (AAISteer::AttemptSteer). Code in game/Unk7F14E61C.cpp.
-struct __attribute__((aligned(16))) AIMoveGoal_t {
+struct AIMoveGoal_t {
     const TVector4 &GetGoal() const;
     void Reset();
 

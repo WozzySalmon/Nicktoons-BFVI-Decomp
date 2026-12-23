@@ -47,7 +47,6 @@ public:
 
     TUnkAFairyModel *m_pUnk120;
     TFLOAT m_fUnk124;
-    TUINT8 m_aUnk128[8];
     TVector4 m_vUnk130;
     TVector4 m_vUnk140;
     TVector4 m_vUnk150;

@@ -51,7 +51,7 @@ void ACharEntity::Unk7F0C211C()
     SetCanWalk(TTRUE);
     m_iHealth = GetMaxLife();
     TUnk7F0BE9A4 *pMotor = GetMotor();
-    pMotor->m_fUnk40 = GetRunSpeed();
+    pMotor->m_fSpeed = GetRunSpeed();
     m_fUnk68 = rHalfSize.Magnitude();
     Unk7F0C2974()->SetHalfSize(rHalfSize);
     if (IsFlagged(0x100)) {
@@ -316,7 +316,7 @@ void ACharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
 
 TVector4 ACharEntity::GetDesiredFacing()
 {
-    return m_pMotor->m_oVec290;
+    return m_pMotor->m_vFacing;
 }
 
 const ACharEntity::TurnSettings *ACharEntity::GetTurnSettings()
@@ -419,7 +419,7 @@ void ACharEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
     vForce *= fForce * GetRecoilFactor();
     vForce.y = -fLift * GetRecoilFactor();
     if (vForce.MagnitudeSq() > 0.0f)
-        GetMotor()->Unk7F0C11A0(vForce, TFALSE, fUnk08, fUnk0C);
+        GetMotor()->Launch(vForce, fUnk08, fUnk0C, TFALSE);
     OnRecoil(a_iRecoil);
 }
 

@@ -60,7 +60,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
     TFLOAT fLeft = fDistance;
     vDirection.Divide(fDistance);
     TFLOAT fStepHeight = a_pEntity->Unk7F0C297C();
-    if (!a_pEntity->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime))
+    if (!a_pEntity->GetMotor()->IsOnGround(g_fOnGroundTime))
         fStepHeight = 0.0f;
 
     TINT iFlags = 0;

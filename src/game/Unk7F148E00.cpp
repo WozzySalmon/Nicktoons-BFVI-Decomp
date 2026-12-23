@@ -6,6 +6,7 @@
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
 #include "game/TUnk7F082750.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
 

@@ -4,17 +4,12 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "game/AEntityIOPacket.h"
+#include "game/AEntityTouch.h"
 #include "game/AInvisibleEntity.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F1636E4.h"
-
-// What packet 3 carries.
-struct TUnk7F12C9D0Touch {
-    TVector4 m_vPosition; // 0x0
-    TVector4 m_vNormal;   // 0x10
-};
 
 extern TFLOAT lbl_80136C44;
 
@@ -93,7 +88,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
 {
     AInvisibleEntity *pSender = (AInvisibleEntity *)a_pEntity;
     if (a_rPacket.m_iUnk0 == 3) {
-        TUnk7F12C9D0Touch *pTouch = (TUnk7F12C9D0Touch *)a_rPacket.m_pUnk4;
+        AEntityTouch *pTouch = (AEntityTouch *)a_rPacket.m_pUnk4;
         if (m_iUnkAC == 0) {
             return;
         }

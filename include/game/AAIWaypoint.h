@@ -33,7 +33,7 @@ public:
 
     TFLOAT m_fRadius;     // 0x8
     AAINode *m_pNode;     // 0xC
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0x10
+    TVector4 m_vPosition; // 0x10
     TUINT8 m_uiFlags;     // 0x20
     // 0x24: vtable
 };

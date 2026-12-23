@@ -70,13 +70,10 @@ public:
         TFLOAT m_fProjectionCentreY;  // 0x90
     };
 
-    TUINT8 m_aUnk04[0xC];          // 0x4
     CameraMatrix m_oMatrix;        // 0x10
-    TUINT8 m_aUnkA4[0xC];          // 0xA4
     TPlane m_aViewPlanes[6];       // 0xB0
     TUnk7F028E10 m_aUnk110[10];    // 0x110
     TINT m_iUnk2F0;                // 0x2F0
-    TUINT8 m_aUnk2F4[0xC];         // 0x2F4
 };
 
 #endif

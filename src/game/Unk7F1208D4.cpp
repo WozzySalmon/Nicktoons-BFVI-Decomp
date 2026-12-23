@@ -72,7 +72,7 @@ public:
 
     TBOOL Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
 
-    TUINT8 m_aUnk128[0xc];
+    TUINT8 m_aUnk130[0x4];
     TINT m_iUnk134;
     TUINT8 m_aUnk138[8];
 };

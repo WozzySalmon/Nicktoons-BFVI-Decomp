@@ -20,7 +20,6 @@ public:
     TBOOL IsEmpty();
 
     TINT m_iTop;               // 0x0
-    TUINT8 m_aUnk04[0xC];      // 0x4
     TMatrix44 m_aMatrices[20]; // 0x10
 };
 
@@ -67,7 +66,6 @@ public:
     TUINT8 m_aEulerOrder[3];   // 0x5C
     TUINT8 m_uiPad5F;          // 0x5F
     TBOOL m_bChanged;          // 0x60
-    TUINT8 m_aUnk64[0xC];      // 0x64
     TMatrix44 m_LocalMatrix;   // 0x70
 };
 

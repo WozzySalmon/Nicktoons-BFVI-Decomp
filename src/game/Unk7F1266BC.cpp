@@ -24,11 +24,9 @@ public:
     TINT Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TUINT8 m_aUnkA8[0x8];
     TBOOL m_bSolid;       // 0xB0
     TFLOAT m_fSolidTime;  // 0xB4
     TFLOAT m_fTimeLeft;   // 0xB8
-    TUINT8 m_aUnkBC[0x4];
 };
 
 class ARockMonster : public AInvisibleEntity {

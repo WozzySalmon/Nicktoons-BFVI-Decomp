@@ -16,7 +16,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   - **The store that fills an address-taken scalar stays where it is declared:** `TFLOAT fDistance = a_fDistance;` (passed by reference to a call) stores its slot at the declaration, so when the original stores it before an inline constructor's loop (`TUnk7F063540Hits oHits;` clearing 256 entries) and the build after it, declare the scalar before the object (TUnk7F1E16F0 `Unk7F1E194C`, 36 to 20 differing).
 
 <!-- archive: L1011-L1011 -->
-- **Padding that the copies skip is alignment:** if the original's compiler-generated `operator=` copies only some words of a struct (gaps at 0x4-0xF before a vector), the gap is alignment, not a padding member (a `TUINT8 m_aUnk[0xC]` member is copied too). `TVector4 m_v __attribute__((aligned(16)));` reproduces it; ProDG doesn't align stack locals past 8, so frames don't change.
+- **Padding that the copies skip is alignment:** if the original's compiler-generated `operator=` copies only some words of a struct (gaps at 0x4-0xF before a vector), the gap is alignment, not a padding member (a `TUINT8 m_aUnk[0xC]` member is copied too). `TVector4`, `TMatrix44` and `TPlane` are 16-aligned types and give it by themselves; ProDG doesn't align stack locals past 8, so frames don't change.
 
 ## Idioms found in the Unk7F21863C pieces
 

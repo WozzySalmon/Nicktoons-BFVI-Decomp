@@ -125,7 +125,7 @@ public:
 
     TINT m_iMode;                                             // 0x2C
     ACamera *m_pCamera;                                       // 0x30
-    TVector4 m_vCameraForward __attribute__((aligned(16)));   // 0x40
+    TVector4 m_vCameraForward;   // 0x40
     AAINode *m_pHoverNode;                                    // 0x50
     AAILink *m_pHoverLink;                                    // 0x54
     AAINode *m_pSelectedNode;                                 // 0x58

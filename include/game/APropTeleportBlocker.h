@@ -17,7 +17,6 @@ public:
 
     TINT m_iPreventTeleportIn;  // 0xA0
     TINT m_iPreventTeleportOut; // 0xA4
-    TUINT8 m_aUnkA8[8];
 };
 
 #endif

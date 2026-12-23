@@ -42,6 +42,10 @@ add_relocations:
 - source: .vmtext:0x7F178DEC
   type: l
   target: __OSBusClock
+# The ground probe functor's vtable: two branches load this half and share the other.
+- source: .vmtext:0x7F0BF3AC
+  type: ha
+  target: _vt.26GroundProbeCollideFunctor2
 # TGenericParticles::RenderVertsMesh loads this half before a branch, too far
 # from its other half for dtk to pair them.
 - source: .vmtext:0x7F09E0AC

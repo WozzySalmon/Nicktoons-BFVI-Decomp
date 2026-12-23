@@ -9,7 +9,7 @@
 class TUnk7F14B3F0Owner : public ABaseEntity {
 public:
     TUINT8 m_aUnk90[0x140];                          // 0x90
-    TVector4 m_vUnk1D0 __attribute__((aligned(16))); // 0x1D0: away from the wall
+    TVector4 m_vUnk1D0; // 0x1D0: away from the wall
     TINT m_iUnk1E0;                                  // 0x1E0: set while climbing is possible
 };
 
@@ -27,10 +27,11 @@ public:
     // a_pObstruction.
     TBOOL Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
                       TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction);
-    // The velocity to the goal; TTRUE when the owner is there.
-    TBOOL Unk7F14B188(TVector4 &a_rvVelocity);
+    // The velocity to the goal; TTRUE when the owner is there. The time isn't
+    // used.
+    TBOOL Unk7F14B188(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime);
     // Where a_rcVelocity takes the owner; TFALSE if it doesn't move.
-    TBOOL Unk7F14B2A0(const TVector4 &a_rcVelocity, TFLOAT a_fDeltaTime, TVector4 &a_rvPosition);
+    TBOOL Unk7F14B2A0(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition);
     void Unk7F14B3AC();
     // Moves a_rvGoal onto the climbable wall in front of it; TFALSE if
     // there's none within a_fDistance.
@@ -39,7 +40,7 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     ABaseEntity *m_pOwner;                         // 0x00
-    TVector4 m_vGoal __attribute__((aligned(16))); // 0x10: on the wall
+    TVector4 m_vGoal; // 0x10: on the wall
     TVector4 m_vRequestedGoal;                     // 0x20
     TINT m_iUnk30;                                 // 0x30
     TFLOAT m_fUnk34;                               // 0x34

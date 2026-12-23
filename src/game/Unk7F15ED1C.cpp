@@ -334,7 +334,7 @@ TBOOL AAIBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, T
     }
 
     // A character in the air: the ground under it.
-    TBOOL bOnGround = ((ACharEntity *)a_pEntity)->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime);
+    TBOOL bOnGround = ((ACharEntity *)a_pEntity)->GetMotor()->IsOnGround(g_fOnGroundTime);
     *a_pPoint = a_pEntity->GetPosition();
     if (!bOnGround && !EntityGroundPosition(a_pPoint, a_fGroundDistance, a_pEntity->Unk7F0C2974(), 0))
         return TFALSE;
@@ -345,7 +345,7 @@ TBOOL AAIBehaviour::EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistan
 {
     TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(
         *a_pPosition, TVector4::VEC_POSY, a_fDistance, a_pIgnore, TNULL, 0, GetCharOwner()->GetCollisionMask(), 4);
-    if (TUnk7F0BE9A4::Unk7F0C1964(pHit, TVector4::VEC_ZERO)) {
+    if (TUnk7F0BE9A4::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
         a_pPosition->y += a_fDistance;
         return TTRUE;
     }

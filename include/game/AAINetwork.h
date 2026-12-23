@@ -99,7 +99,10 @@ public:
     struct NodeData {
         TUINT32 m_uiID;       // 0x00
         TUINT32 m_uiFlags;    // 0x04
-        TVector4 m_vPosition; // 0x08
+        TFLOAT m_fX;          // 0x08: the position
+        TFLOAT m_fY;          // 0x0C
+        TFLOAT m_fZ;          // 0x10
+        TFLOAT m_fW;          // 0x14
         TUINT8 m_uiSegmentID; // 0x18
         TUINT8 m_uiNumLinks;  // 0x19: in version 1 with a flag, and later
     };

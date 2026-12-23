@@ -311,7 +311,6 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ASoundDef *m_pSound;               // 0x18
     TFLOAT m_fUnk1C;                   // 0x1C, when it was paused
     TINT m_iUnk20;                     // 0x20: a stream's position, kept while paused
-    TUINT8 m_aUnk24[0xC];              // 0x24
     TVector4 m_vPosition;              // 0x30
     TFLOAT m_fVolume;                  // 0x40
     TFLOAT m_fPitch;                   // 0x44
@@ -324,7 +323,6 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TINT m_iUnkA8;                     // 0xA8
     TINT m_iUnkAC;                     // 0xAC: its reserved channel
     TSoundIntArray m_oPlayed;          // 0xB0: the samples its tracks played
-    TUINT8 m_aUnkE4[0xC];              // 0xE4
 };
 
 // The manager's 128 voices. A struct of their own: the manager's destructor
@@ -341,7 +339,7 @@ struct ASoundCameraData {
     {
     }
 
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0x0
+    TVector4 m_vPosition; // 0x0
     TVector4 m_vVelocity;                              // 0x10
     TVector4 m_vForward;                               // 0x20
     TVector4 m_vUp;                                    // 0x30

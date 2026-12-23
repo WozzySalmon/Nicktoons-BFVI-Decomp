@@ -34,7 +34,6 @@ public:
     TUnk7F162774 m_oUnk9C;                    // 0x9C
     // Set while the model still has to be shown or hidden.
     TBOOL m_bVisibilityChanged;               // 0x118
-    TUINT8 m_aUnk11C[4];
 };
 
 #endif

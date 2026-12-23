@@ -2576,6 +2576,7 @@ game/Unk7F16E1F4.cpp:
 	.vmtext     start:0x7F16E1F4 end:0x7F16EC74
 	.ctors      start:0x7F1EB6C0 end:0x7F1EB6C4
 	.rodata     start:0x80073C28 end:0x80073CB4
+	.bss        start:0x800CFE40 end:0x800CFE70
 
 game/Unk7F16EC74.cpp:
 	.vmtext     start:0x7F16EC74 end:0x7F16F128

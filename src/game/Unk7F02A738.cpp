@@ -23,16 +23,16 @@ void AGameCamera::Unk7F02D7FC(TFLOAT *a_pfOut, TBOOL a_bFlag)
     }
 
     m_vUnk310 = m_vUnk320;
-    m_vUnk310.y = m_pUnk3E0->m_vUnk18.y;
-    m_vUnk310.Substract(m_pUnk3E0->m_vUnk18);
+    m_vUnk310.y = m_pUnk3E0->m_afPosition[1];
+    m_vUnk310.Substract(m_pUnk3E0->GetPosition());
     m_vUnk310.NormaliseXZ();
     m_vUnk310.Multiply(m_iUnk3FC != 0 ? -m_pUnk3E0->m_fUnk10 : m_pUnk3E0->m_fUnk10);
     m_vUnk310.y += m_pUnk3E0->m_fUnk14;
 
     if (m_pUnk3F8 != TNULL) {
         TVector4 vLocal = m_vUnk320;
-        vLocal.y = m_pUnk3F8->m_vUnk18.y;
-        vLocal.Substract(m_pUnk3F8->m_vUnk18);
+        vLocal.y = m_pUnk3F8->m_afPosition[1];
+        vLocal.Substract(m_pUnk3F8->GetPosition());
         vLocal.NormaliseXZ();
         vLocal.Multiply(m_iUnk3FC != 0 ? -m_pUnk3F8->m_fUnk10 : m_pUnk3F8->m_fUnk10);
         vLocal.y += m_pUnk3F8->m_fUnk14;

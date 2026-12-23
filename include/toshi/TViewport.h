@@ -18,7 +18,6 @@ public:
     void Unk7F184E44();
     void Unk7F184F34();
 
-    TUINT8 m_aUnk3CC[4];  // 0x3CC
     // The projection matrix (transposed from the one the two projection
     // functions build; passed to fn_8003E9DC with 0 or 1).
     TMatrix44 m_oUnk3D0; // 0x3D0

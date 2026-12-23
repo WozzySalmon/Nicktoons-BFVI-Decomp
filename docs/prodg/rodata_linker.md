@@ -774,3 +774,5 @@ in another order (`TUnk7F07DB04::Unk7F07C420`).
 their file or to one between them, even if only a later file reads it
 (`g_iSaveFileBytes`, read by `game/Unk7F0AA100`, is in `game/Unk7F0A9044`; with
 the range in the reader's file dtk stops on the order).
+
+- **A constant table right before its function's floats in `.rodata`** (not at the unit's end): it is a `static const` inside that function. A table at a multiple of 16 that is read as vectors is `TFLOAT s_aaf[N][4] __attribute__((aligned(16)))`: `TVector4` has constructors, so an array of them would be filled at startup.

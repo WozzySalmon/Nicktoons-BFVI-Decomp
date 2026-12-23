@@ -77,7 +77,6 @@ public:
     TINT m_aiNodes[3];              // 0x1B8
     TINT m_iUnk1C4;                 // 0x1C4
     TINT m_iUnk1C8;                 // 0x1C8
-    TUINT8 m_aUnk1CC[0x4];
     AFXCompositionInstance m_oEffect;         // 0x1D0
     TObject *m_pUnk2A0;             // 0x2A0: the player in it
     TINT m_iUnk2A4;                 // 0x2A4

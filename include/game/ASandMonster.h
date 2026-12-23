@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 
 struct TUnk158;
-struct TUnk3F4;
+class TUnk7F0BE9A4;
 struct TUnk7F0D7CD8Mid;
 struct TUnk7F0D7CFlags;
 class TUnk7F0D93E4;
@@ -26,7 +26,7 @@ public:
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21"); virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8"); virtual TUnk158 * Unk7F0C4A08() __asm__("Unk7F0C4A08__11ACharEntity"); virtual void Unk7F0C4A10() __asm__("Unk7F0C4A10__11ACharEntity"); virtual void Unk7F0CE2BC() __asm__("Unk7F0CE2BC__6AEnemy"); virtual void Unk7F0CED54() __asm__("fn_7F0CED54");
     virtual void Unk7F0C29C4() __asm__("fn_7F0C29C4"); virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity"); virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity"); virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0"); virtual void Unk7F0CF084() __asm__("Unk7F0CF084__6AEnemy"); virtual void Unk7F0CF08C() __asm__("Unk7F0CF08C__6AEnemy");
     virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC"); virtual void Unk7F0D82AC(TINT a_iState); virtual void Unk7F0D9F88(TINT a_iUnk) __asm__("fn_7F0CCE84"); virtual void Unk7F0CC408() __asm__("fn_7F0CC408"); virtual TINT Unk7F0D7CD8() const; virtual TUnkObj * Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
-    virtual TUnkObj * Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity"); virtual TUnk3F4 * Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity"); virtual TFLOAT Unk7F0D7D18() const; virtual TFLOAT Unk7F0D7CF8() const; virtual TFLOAT Unk7F0D7D08() const; virtual void Unk7F0CED24() __asm__("Unk7F0CED24__6AEnemy");
+    virtual TUnkObj * Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity"); virtual TUnk7F0BE9A4 * Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity"); virtual TFLOAT Unk7F0D7D18() const; virtual TFLOAT Unk7F0D7CF8() const; virtual TFLOAT Unk7F0D7D08() const; virtual void Unk7F0CED24() __asm__("Unk7F0CED24__6AEnemy");
     virtual void Unk7F0D9E90(TINT a_iUnk) __asm__("fn_7F0CDC24"); virtual void Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity"); virtual void Unk7F0C3DF0() __asm__("HandleTaskFailed__11ACharEntityi"); virtual void Unk7F0C3E38() __asm__("HandleTaskFinished__11ACharEntityii"); virtual TINT Unk7F0D7CE8() const; virtual TBOOL Unk7F0D8BBC();
     virtual void Unk7F0C431C() __asm__("fn_7F0C431C"); virtual void Unk7F0CD290() __asm__("fn_7F0CD290"); virtual void Unk7F0D7C48(); virtual void Unk7F0D7C90(); virtual void Unk7F0C2F78() __asm__("fn_7F0C2F78"); virtual void Unk7F0C3440() __asm__("fn_7F0C3440");
     virtual TBOOL Unk7F0D8008(ASandMonster *a_pEntity); virtual void Unk7F0C3174() __asm__("fn_7F0C3174"); virtual void Unk7F0D9F10() __asm__("fn_7F0CDD24"); virtual void Unk7F0CE6C0() __asm__("fn_7F0CE6C0"); virtual void Unk7F0C3F20() __asm__("fn_7F0C3F20"); virtual void Unk7F0C3F50() __asm__("fn_7F0C3F50");

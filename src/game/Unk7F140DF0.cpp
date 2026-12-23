@@ -7,7 +7,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk3F4.h"
+#include "game/TUnk7F0BE9A4.h"
 
 class AWildBoar;
 
@@ -95,7 +95,7 @@ public:
     virtual TINT Unk7F141928() = 0;
     virtual void *Unk7F0C49F0() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual void *Unk7F0C49F8() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual TUnk3F4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual TUnk7F0BE9A4 *Unk7F0C4848() __asm__("Unk7F0C4848__11ACharEntity");
     virtual TFLOAT Unk7F1419A8() __asm__("Unk7F0C4A1C__11ACharEntity");
     virtual TFLOAT Unk7F141948() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual TFLOAT Unk7F14197C() __asm__("Unk7F0C4A34__11ACharEntity");
@@ -455,18 +455,18 @@ void AWildBoar::Unk7F0D9F88(TINT a_iUnk)
             m_iUnk204 = 1;
         }
         {
-            TUnk3F4 *pObj = Unk7F0C4848();
+            TUnk7F0BE9A4 *pObj = Unk7F0C4848();
             TVector4 vDir = lbl_800D0040 * m_pUnk78->m_pUnk14->m_fUnk54;
-            pObj->Unk7F0C11A0(vDir, 0.0f, 0.0f, 1);
+            pObj->Launch(vDir, 0.0f, 0.0f, TTRUE);
         }
         AEnemy::Unk7F0D9F88(4);
         break;
     case 0x12:
         m_fUnk1FC = 2.5f;
         {
-            TUnk3F4 *pObj = Unk7F0C4848();
+            TUnk7F0BE9A4 *pObj = Unk7F0C4848();
             TVector4 vDir = lbl_800D0040 * m_pUnk78->m_pUnk14->m_fUnk50;
-            pObj->Unk7F0C11A0(vDir, 0.0f, 0.0f, 1);
+            pObj->Launch(vDir, 0.0f, 0.0f, TTRUE);
         }
         break;
     default:

@@ -28,10 +28,10 @@ TFLOAT fn_7F14A924(const TVector4 &a_rcPosition);
 // The data of the packets 5 to 7: a hit.
 struct TUnk7F1660A8Hit {
     TINT m_eType;                                       // 0x00
-    TVector4 m_vPosition __attribute__((aligned(16)));  // 0x10
+    TVector4 m_vPosition;  // 0x10
     TINT m_iUnk20;                                      // 0x20
     TINT m_iUnk24;                                      // 0x24
-    TVector4 m_vDirection __attribute__((aligned(16))); // 0x30
+    TVector4 m_vDirection; // 0x30
 };
 
 // The data of the packet 0x20: another hit.
@@ -39,7 +39,7 @@ struct TUnk7F1660A8Hit2 {
     TVector4 m_vPosition;                               // 0x00
     TINT m_iUnk10;                                      // 0x10
     TINT m_iUnk14;                                      // 0x14
-    TVector4 m_vDirection __attribute__((aligned(16))); // 0x20
+    TVector4 m_vDirection; // 0x20
     TFLOAT m_fUnk30;                                    // 0x30
 };
 
@@ -174,7 +174,7 @@ void APlayerBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket
                 m_pSchedule->StartSchedule(BASESCHEDULE_Block);
             } else {
                 JustBeenAttacked(a_pEntity);
-                if (pHit->m_eType == 0x25 && GetPlayer()->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime))
+                if (pHit->m_eType == 0x25 && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime))
                     break;
                 GetPlayer()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
                 m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
@@ -184,7 +184,7 @@ void APlayerBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket
     }
     case 0x20: {
         TUnk7F1660A8Hit2 *pHit = (TUnk7F1660A8Hit2 *)a_rPacket.m_pUnk4;
-        if (GetPlayer()->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime)) {
+        if (GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetPlayer()->Unk7F108890(1, pHit->m_fUnk30);
         } else if (GetPlayer()->Unk86()) {
             FaceEntity(a_pEntity, TTRUE);

@@ -21,10 +21,8 @@ struct TUnk7F15AC88Hit {
     TVector4 m_vPosition;  // 0x0
     TINT m_iDamage;        // 0x10
     TINT m_iRecoil;        // 0x14
-    TUINT8 m_aUnk18[0x8];
     TVector4 m_vDirection; // 0x20
     TFLOAT m_fUnk30;       // 0x30
-    TUINT8 m_aUnk34[0xC];
 };
 
 #endif

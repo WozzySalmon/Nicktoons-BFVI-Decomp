@@ -113,7 +113,6 @@ public:
     TUINT32 m_uiColour;                                   // 0x30
     TVector2 m_vUnk34;                                    // 0x34
     TVector2 m_vUnk3C;                                    // 0x3C
-    TUINT8 m_aUnk44[0xC];                                 // 0x44
     TMatrix44 m_mTransform;                               // 0x50
     TBOOL m_bTransformChanged;                            // 0x90
     TNodeList<ASpriteMeshNode> m_lMeshes;                 // 0x94
@@ -127,7 +126,6 @@ public:
     TUINT16 m_uiMaxVertices;                              // 0xEC
     TUINT16 m_uiMaxIndices;                               // 0xEE
     ASpriteMesh *m_pInitialMeshAllocation;                // 0xF0
-    TUINT8 m_aUnkF4[0xC];                                 // 0xF4
 };
 
 inline TSingleton<ASpriteShader>::TSingleton()

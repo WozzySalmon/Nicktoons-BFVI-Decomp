@@ -40,7 +40,6 @@ public:
     TINT m_eState;              // 0x140
     TBOOL m_bHasEffect;         // 0x144
     TBOOL m_bActive;            // 0x148
-    TUINT8 m_aUnk14C[0x4];
     TVector4 m_vVelocity;       // 0x150
     TINT m_iDamage;             // 0x160
     TINT m_iRecoil;             // 0x164
@@ -48,10 +47,8 @@ public:
     TUnk7F11B5E0 *m_pExplosion; // 0x16C
     TFLOAT m_fGroundY;          // 0x170
     TINT m_iSoundID;            // 0x174
-    TUINT8 m_aUnk178[0x8];
     AFXCompositionInstance m_oEffect;     // 0x180
     TUnk7F07A63C *m_pUnk250;    // 0x250
-    TUINT8 m_aUnk254[0xC];
 };
 
 #endif

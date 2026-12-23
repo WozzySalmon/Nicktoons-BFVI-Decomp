@@ -141,7 +141,7 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
         }
         break;
     case 14:
-        if (GetCharOwner()->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime))
+        if (GetCharOwner()->GetMotor()->IsOnGround(g_fOnGroundTime))
             OnTaskFinished(14, TFALSE);
         break;
     default:
@@ -254,7 +254,7 @@ void AAISchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_eTask, TFALSE);
         break;
     case 14:
-        if (GetCharOwner()->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime))
+        if (GetCharOwner()->GetMotor()->IsOnGround(g_fOnGroundTime))
             OnTaskFinished(14, TFALSE);
         break;
     }

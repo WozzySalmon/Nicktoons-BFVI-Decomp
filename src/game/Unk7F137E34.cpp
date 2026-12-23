@@ -17,10 +17,8 @@ public:
     virtual void Unk7F0C27F4();
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
-    TUINT8 m_aUnkA8[0x8];
     TINT m_iSection;  // 0xB0
     TINT m_iUnkB4;    // 0xB4
-    TUINT8 m_aUnkB8[0x8];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
