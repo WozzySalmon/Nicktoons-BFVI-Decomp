@@ -1,77 +1,53 @@
-// Registers class TInputGCDeviceController.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F18A844-0x7F18B414: TInputGCDeviceController
+// (include/toshi/TInputGCDeviceController.h), the GameCube pad.
+
 #include <new>
-#include "toshi/TObject.h"
+#include "toshi/TInputGCDeviceController.h"
 
-struct PADStatus {
-    TUINT16 button;     // 0x0
-    TINT8 stickX;       // 0x2
-    TINT8 stickY;       // 0x3
-    TINT8 substickX;    // 0x4
-    TINT8 substickY;    // 0x5
-    TUINT8 triggerLeft; // 0x6
-    TUINT8 triggerRight; // 0x7
-    TUINT8 analogA;     // 0x8
-    TUINT8 analogB;     // 0x9
-    TINT8 err;          // 0xA
-};
+TDEFINE_CLASS(TInputGCDeviceController, TInputDeviceController, 0x10000, 4);
 
-class TInputDevice : public TObject {
-public:
-    TUINT8 m_aUnk0[0x34];
-    TBOOL m_bIsAcquired; // 0x38
-    TUINT8 m_aUnk1[0x4];
-};
+PADStatus TInputGCDeviceController::ms_aPadStatus[PAD_MAX_CONTROLLERS];
+TUINT TInputGCDeviceController::ms_uiResetMask = 0;
 
-class TInputDeviceController : public TInputDevice {
-public:
-    static TClass ms_oClass;
-    TUINT8 m_aUnk[0x18];
-};
-
-class TInputGCDeviceController : public TInputDeviceController {
-    TDECLARE_CLASS();
-
-public:
-    typedef TINT Doodad;
-
-    TInputGCDeviceController() __asm__("fn_7F18A8B4");
-
-    virtual TBOOL Acquire();
-    virtual TBOOL Unacquire();
-    virtual void Release() {}
-    virtual TINT GetButtonCount() const { return 12; }
-    virtual TINT GetAxisCount() const { return 4; }
-    virtual TBOOL IsForceFeedbackDevice() { return TTRUE; }
-    virtual TINT GetAxisInt(Doodad a_iDoodad, TINT a_iAxis) const;
-    virtual TINT GetPortIndex() { return m_iPort; }
-    virtual TBOOL Unknown2();
-    virtual TBOOL IsEnabled() const;
-
-    TINT m_iPort;       // 0x58
-    TUINT8 m_aUnk2[0x3C];
-
-    static PADStatus ms_aPadStatus[4] __asm__("lbl_8011F7E0");
-};
-
-inline TBOOL TInputGCDeviceController::Unknown2()
+TInputGCDeviceController::TInputGCDeviceController()
 {
-    return ms_aPadStatus[m_iPort].err == 0;
+    m_fUnk94 = 0.0f;
 }
 
-inline TBOOL TInputGCDeviceController::IsEnabled() const
+TInputGCDeviceController::~TInputGCDeviceController()
 {
-    return ms_aPadStatus[m_iPort].err == 0;
+    Deinitialise();
 }
 
-TClass *TInputGCDeviceController::GetClass() const { return &ms_oClass; }
-TObject *TInputGCDeviceController::CreateTObject() { return (TObject *)new TInputGCDeviceController(); }
-TObject *TInputGCDeviceController::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TInputGCDeviceController(); }
-void TInputGCDeviceController::InitialiseClass() {}
-void TInputGCDeviceController::DeinitialiseClass() {}
-TClass TInputGCDeviceController::ms_oClass("TInputGCDeviceController", &TInputDeviceController::ms_oClass, TInputGCDeviceController::CreateTObject, TInputGCDeviceController::CreateTObjectInPlace,
-                       TInputGCDeviceController::InitialiseClass, TInputGCDeviceController::DeinitialiseClass, 0x10000,
-                       sizeof(TInputGCDeviceController), 4);
+TBOOL TInputGCDeviceController::Initialise(TINT a_iPort)
+{
+    m_uiPressed = 0;
+    m_fSubStickY = 0.0f;
+    m_oStatus.button = 0;
+    m_uiButtons = 0;
+    m_fSubStickX = 0.0f;
+    m_oStatus.stickY = 0;
+    m_uiOldButtons = 0;
+    m_iPort = a_iPort;
+    m_fStickY = 0.0f;
+    m_fStickX = 0.0f;
+    m_oStatus.substickX = 0;
+    m_oStatus.triggerRight = 0;
+    m_oStatus.stickX = 0;
+    m_oStatus.triggerLeft = 0;
+    m_oStatus.analogB = 0;
+    m_uiReleased = 0;
+    m_oStatus.analogA = 0;
+    m_oStatus.err = PAD_ERR_NO_CONTROLLER;
+    m_oOldStatus = m_oStatus;
+    return TTRUE;
+}
+
+TBOOL TInputGCDeviceController::Deinitialise()
+{
+    PADControlMotor(m_iPort, PAD_MOTOR_STOP);
+    return TTRUE;
+}
 
 TBOOL TInputGCDeviceController::Acquire()
 {
@@ -85,7 +61,220 @@ TBOOL TInputGCDeviceController::Unacquire()
     return TTRUE;
 }
 
+TBOOL TInputGCDeviceController::IsDown(Doodad a_iDoodad) const
+{
+    TINT iButton = GetButtonMask(a_iDoodad);
+    if (iButton >= 0)
+        return (m_uiButtons & iButton) != 0;
+
+    return TInputDeviceController::IsDown(a_iDoodad);
+}
+
+TBOOL TInputGCDeviceController::WasDown(Doodad a_iDoodad) const
+{
+    TINT iButton = GetButtonMask(a_iDoodad);
+    if (iButton >= 0)
+        return (m_uiOldButtons & iButton) != 0;
+
+    return TInputDeviceController::WasDown(a_iDoodad);
+}
+
 TINT TInputGCDeviceController::GetAxisInt(Doodad a_iDoodad, TINT a_iAxis) const
 {
     return 0;
+}
+
+TFLOAT TInputGCDeviceController::GetAxisFloat(Doodad a_iDoodad, TINT a_iAxis) const
+{
+    if (a_iDoodad == STICK_LEFT) {
+        if (a_iAxis == 0)
+            return m_fStickX;
+        if (a_iAxis == 1)
+            return m_fStickY;
+    }
+
+    if (a_iDoodad == STICK_RIGHT) {
+        if (a_iAxis == 0)
+            return m_fSubStickX;
+        if (a_iAxis == 1)
+            return m_fSubStickY;
+    }
+
+    return 0.0f;
+}
+
+void TInputGCDeviceController::Update(TFLOAT a_fDeltaTime)
+{
+    m_oOldStatus = m_oStatus;
+
+    TINT8 iError = ms_aPadStatus[m_iPort].err;
+    switch (iError) {
+    case PAD_ERR_NO_CONTROLLER:
+        ms_uiResetMask |= PAD_CHAN0_BIT >> m_iPort;
+        if (m_oOldStatus.err != PAD_ERR_NO_CONTROLLER) {
+            TInputInterface::DeviceStatusEvent oEvent(this, TInputInterface::DEVICESTATUS_DISCONNECTED);
+            m_pInputInterface->m_DeviceStatusEmitter.Throw(oEvent);
+        }
+        m_oStatus.button = 0;
+        m_oStatus.stickX = m_oStatus.stickY = 0;
+        m_oStatus.substickX = 0;
+        m_oStatus.triggerLeft = m_oStatus.triggerRight = 0;
+        m_oStatus.analogA = m_oStatus.analogB = 0;
+        m_oStatus.err = iError;
+        break;
+    case PAD_ERR_NOT_READY:
+    case PAD_ERR_TRANSFER:
+        m_oStatus = m_oOldStatus;
+        break;
+    default:
+        if (m_oOldStatus.err == PAD_ERR_NO_CONTROLLER) {
+            TInputInterface::DeviceStatusEvent oEvent(this, TInputInterface::DEVICESTATUS_CONNECTED);
+            m_pInputInterface->m_DeviceStatusEmitter.Throw(oEvent);
+        }
+        m_oStatus = ms_aPadStatus[m_iPort];
+        break;
+    }
+
+    m_uiOldButtons = m_uiButtons;
+    // PADClamp's largest values are 72 and 59.
+    m_fStickY = -m_oStatus.stickY * (1.0f / 72.0f);
+    m_fStickX = m_oStatus.stickX * (1.0f / 72.0f);
+    m_fSubStickX = m_oStatus.substickX * (1.0f / 59.0f);
+    m_fSubStickY = -m_oStatus.substickY * (1.0f / 59.0f);
+    m_uiButtons = m_oStatus.button;
+
+    TUINT uiChanged = m_uiButtons ^ m_uiOldButtons;
+    m_uiReleased = uiChanged & ~m_uiButtons;
+    m_uiPressed = uiChanged & m_uiButtons;
+
+    UpdateVirtualButtons();
+}
+
+TINT TInputGCDeviceController::ProcessEvents(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime)
+{
+    TINT iNumEvents = ProcessVirtualButtons(a_rEmitter, a_fDeltaTime);
+    iNumEvents += ProcessRepeats(a_rEmitter, a_fDeltaTime);
+
+    for (TINT i = 0; i < 16; i++) {
+        TUINT uiButton = 1 << i;
+        if (m_uiPressed & uiButton) {
+            a_rEmitter.Throw(TInputInterface::InputEvent(this, GetDoodadFromButton(uiButton), TInputInterface::EVENT_TYPE_GONE_DOWN));
+            iNumEvents++;
+        } else if (m_uiReleased & uiButton) {
+            a_rEmitter.Throw(TInputInterface::InputEvent(this, GetDoodadFromButton(uiButton), TInputInterface::EVENT_TYPE_GONE_UP));
+            iNumEvents++;
+        }
+    }
+
+    a_rEmitter.Throw(TInputInterface::InputEvent(this, STICK_LEFT, TInputInterface::EVENT_TYPE_VIRTUAL, m_fStickX, m_fStickY));
+    iNumEvents++;
+    a_rEmitter.Throw(TInputInterface::InputEvent(this, STICK_RIGHT, TInputInterface::EVENT_TYPE_VIRTUAL, m_fSubStickX, m_fSubStickY));
+    iNumEvents++;
+
+    return iNumEvents;
+}
+
+TInputDevice::Doodad TInputGCDeviceController::GetDoodadFromButton(TINT a_iButton) const
+{
+    switch (a_iButton) {
+    case PAD_BUTTON_Y:
+        return BUTTON_CONTEXT_1;
+    case PAD_BUTTON_B:
+        return BUTTON_CONTEXT_2;
+    case PAD_BUTTON_A:
+        return BUTTON_CONTEXT_3;
+    case PAD_BUTTON_X:
+        return BUTTON_CONTEXT_4;
+    case PAD_TRIGGER_L:
+        return BUTTON_SHOULDER_LEFT_1;
+    case PAD_TRIGGER_R:
+        return BUTTON_SHOULDER_RIGHT_1;
+    case PAD_TRIGGER_Z:
+        return BUTTON_SHOULDER_RIGHT_2;
+    case PAD_BUTTON_START:
+        return BUTTON_START;
+    case PAD_BUTTON_UP:
+        return BUTTON_DPAD_UP;
+    case PAD_BUTTON_RIGHT:
+        return BUTTON_DPAD_RIGHT;
+    case PAD_BUTTON_DOWN:
+        return BUTTON_DPAD_DOWN;
+    case PAD_BUTTON_LEFT:
+        return BUTTON_DPAD_LEFT;
+    default:
+        return 0;
+    }
+}
+
+TINT TInputGCDeviceController::GetButtonMask(Doodad a_iDoodad) const
+{
+    switch (a_iDoodad) {
+    case BUTTON_CONTEXT_1:
+        return PAD_BUTTON_Y;
+    case BUTTON_CONTEXT_2:
+        return PAD_BUTTON_B;
+    case BUTTON_CONTEXT_3:
+        return PAD_BUTTON_A;
+    case BUTTON_CONTEXT_4:
+        return PAD_BUTTON_X;
+    case BUTTON_SHOULDER_LEFT_1:
+        return PAD_TRIGGER_L;
+    case BUTTON_SHOULDER_RIGHT_1:
+        return PAD_TRIGGER_R;
+    case BUTTON_SHOULDER_RIGHT_2:
+        return PAD_TRIGGER_Z;
+    case BUTTON_START:
+        return PAD_BUTTON_START;
+    case BUTTON_DPAD_UP:
+        return PAD_BUTTON_UP;
+    case BUTTON_DPAD_RIGHT:
+        return PAD_BUTTON_RIGHT;
+    case BUTTON_DPAD_DOWN:
+        return PAD_BUTTON_DOWN;
+    case BUTTON_DPAD_LEFT:
+        return PAD_BUTTON_LEFT;
+    default:
+        return -1;
+    }
+}
+
+void TInputGCDeviceController::SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown)
+{
+    if (!(a_fValue <= 0.0f))
+        PADControlMotor(m_iPort, PAD_MOTOR_RUMBLE);
+    else
+        PADControlMotor(m_iPort, PAD_MOTOR_STOP);
+}
+
+void TInputGCDeviceController::SetMotor(const MotorCommand &a_rCommand)
+{
+    switch (a_rCommand.m_uiCommand) {
+    case MotorCommand::COMMAND_RUMBLE:
+        PADControlMotor(m_iPort, PAD_MOTOR_RUMBLE);
+        break;
+    case MotorCommand::COMMAND_STOP:
+        PADControlMotor(m_iPort, PAD_MOTOR_STOP);
+        break;
+    case MotorCommand::COMMAND_STOP_HARD:
+        PADControlMotor(m_iPort, PAD_MOTOR_STOP_HARD);
+        break;
+    }
+}
+
+void TInputGCDeviceController::StopMotorHard()
+{
+    PADControlMotor(m_iPort, PAD_MOTOR_STOP_HARD);
+}
+
+void TInputGCDeviceController::ReadPads()
+{
+    PADRead(ms_aPadStatus);
+    PADClamp(ms_aPadStatus);
+}
+
+void TInputGCDeviceController::ResetPads()
+{
+    if (ms_uiResetMask != 0)
+        PADReset(ms_uiResetMask);
+    ms_uiResetMask = 0;
 }

@@ -8,6 +8,7 @@
 #include "toshi/TViewport.h"
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F18BD34.h"
+#include "game/TUnk80135760.h"
 
 class TMaterial : public TObject {
 public:
@@ -58,44 +59,6 @@ TBOOL TUnk7F0720E8::Unk7F07235C()
     return m_fUnk80 <= 0.0f;
 }
 
-// The GUI's renderer. Only the calls used here have a known meaning.
-class TUnk7F18BAC4Base {
-public:
-    TUINT8 m_aUnk00[8];
-};
-
-class TUnk7F18BAC4 : public TUnk7F18BAC4Base {
-public:
-    virtual ~TUnk7F18BAC4();
-    virtual void UnkSlot2();
-    virtual void UnkSlot3();
-    virtual void UnkSlot4();
-    virtual void UnkSlot5();
-    virtual void UnkSlot6();
-    virtual void UnkSlot7();
-    virtual void UnkSlot8();
-    virtual void UnkSlot9();
-    virtual void UnkSlot10();
-    virtual void UnkSlot11();
-    virtual void UnkSlot12();
-    virtual void UnkSlot13();
-    virtual void SetColour(TUINT32 a_uiColour);
-    virtual void UnkSlot15();
-    virtual void UnkSlot16();
-    virtual void DrawLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2);
-    virtual void UnkSlot18();
-    virtual void UnkSlot19();
-    virtual void UnkSlot20();
-    virtual void ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY);
-};
-
-class TUnk80135760 {
-public:
-    TUnk7F18BAC4 *Unk7F18BAC4() const __asm__("fn_7F18BAC4");
-};
-
-extern TUnk80135760 *lbl_80135760 __asm__("lbl_80135760");
-
 // The game's four viewports.
 class TUnkViewports {
 public:
@@ -129,7 +92,7 @@ void TUnk7F0748AC::Unk7F18BED0(TFLOAT a_fDeltaTime)
 
 void TUnk7F0748AC::Unk7F18C320()
 {
-    TUnk7F18BAC4 *pRenderer = lbl_80135760->Unk7F18BAC4();
+    T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
 
     for (TINT i = 0; i < 4; i++) {
         TViewport *pViewport = m_pViewports->GetViewport(i);
@@ -144,10 +107,10 @@ void TUnk7F0748AC::Unk7F18C320()
         fY1 -= 240.0f;
         fY2 -= 240.0f;
         pRenderer->SetColour(0xFFFFFFFF);
-        pRenderer->DrawLine(fX1, fY1, fX2, fY1);
-        pRenderer->DrawLine(fX1, fY2, fX2, fY2);
-        pRenderer->DrawLine(fX1, fY1, fX1, fY2);
-        pRenderer->DrawLine(fX2, fY1, fX2, fY2);
+        pRenderer->RenderLine(fX1, fY1, fX2, fY1);
+        pRenderer->RenderLine(fX1, fY2, fX2, fY2);
+        pRenderer->RenderLine(fX1, fY1, fX1, fY2);
+        pRenderer->RenderLine(fX2, fY1, fX2, fY2);
     }
 }
 

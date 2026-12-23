@@ -10,7 +10,7 @@
 class AGameState {
 public:
     static TClass ms_oClass;
-    virtual void OnRemoval() __asm__("fn_7F0455CC");
+    virtual void OnRemoval() __asm__("OnRemoval__10AGameState");
 
     TUINT8 m_aUnk[0x28];
 };

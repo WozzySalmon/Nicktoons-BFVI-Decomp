@@ -32,10 +32,10 @@ public:
         InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad, EVENT_TYPE a_eEventType, TFLOAT a_fMagnitude1,
                    TFLOAT a_fMagnitude2);
 
-        TINT GetMagnitudeInt(TINT a_iAxis) const;
-        TFLOAT GetMagnitudeFloat(TINT a_iAxis) const;
-        TBOOL StartRepeat(TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime) const;
-        TBOOL StartRepeat() const;
+        TSTRIPPED TINT GetMagnitudeInt(TINT a_iAxis) const;
+        TSTRIPPED TFLOAT GetMagnitudeFloat(TINT a_iAxis) const;
+        TSTRIPPED TBOOL StartRepeat(TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime) const;
+        TSTRIPPED TBOOL StartRepeat() const;
 
         TINT m_iDoodad;            // 0x00
         EVENT_TYPE m_eEventType;   // 0x04

@@ -1,30 +1,19 @@
-// Registers class AGameState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0451D4-0x7F045B74: AGameState, the base of the game's states.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "toshi/T2DList.h"
+#include "toshi/TInputDeviceKeyboard.h"
+#include "toshi/TInputInterface.h"
+#include "game/AGameState.h"
+#include "game/TUnk7F18BD34.h"
+#include "game/TUnk80135080.h"
+#include "game/TUnk80135140.h"
+#include "game/TUnk80135760.h"
+#include "game/TUnkStateMgr.h"
 
-extern void *lbl_801351C8 __asm__("lbl_801351C8");
-extern void fn_7F046234(void *a_pUnk) __asm__("fn_7F046234");
-
-class AGameState : public TObject, public T2DList<AGameState>::Node {
-    TDECLARE_CLASS();
-
-public:
-    AGameState() __asm__("fn_7F045304");
-
-    virtual void Unk7F045AF8();
-    virtual TBOOL Unk7F045AFC();
-    virtual TBOOL Unk7F045B04();
-    virtual TINT Unk7F045B0C();
-    virtual TINT Unk7F045B14();
-
-    void Unk7F0457FC();
-
-    T2DList<AGameState> m_ChildStates; // 0xC
-    TUINT8 m_aUnk[0x18];               // 0x14
-};
+extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
+extern TUnk80135140 *lbl_80135140 __asm__("lbl_80135140");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AGameState::GetClass() const { return &ms_oClass; }
 TObject *AGameState::CreateTObject() { return (TObject *)new AGameState(); }
@@ -35,15 +24,105 @@ TClass AGameState::ms_oClass("AGameState", &TObject::ms_oClass, AGameState::Crea
                        AGameState::InitialiseClass, AGameState::DeinitialiseClass, 0x10000,
                        sizeof(AGameState), 4);
 
-template TBOOL T2DList<AGameState>::IsEmpty() const;
-template AGameState *T2DList<AGameState>::PopFront();
-template T2DList<AGameState>::Iterator T2DList<AGameState>::Begin() const;
-template T2DList<AGameState>::Iterator T2DList<AGameState>::End() const;
+void *lbl_801351BC = TNULL;         // the picture's texture
+TUnk7F18BD34 *lbl_801351C0 = TNULL; // the element over the screen
+T2GUIMaterial *lbl_801351C4 = TNULL; // its material
 
-void AGameState::Unk7F045AF8() {}
-TBOOL AGameState::Unk7F045AFC() { return TFALSE; }
-TBOOL AGameState::Unk7F045B04() { return TTRUE; }
-TINT AGameState::Unk7F045B0C() { return 0; }
-TINT AGameState::Unk7F045B14() { return 0; }
+// Stripped from the retail binary, which only keeps its two constants: made
+// the loading icon.
+static TSTRIPPED void SetupLoadIcon()
+{
+    lbl_801351C4 = lbl_80135760->Unk7F18BAC4()->CreateMaterial("loadicon.tga");
+    lbl_801351C0->Unk7F18C4BC(50.0f, 50.0f);
+}
 
-void AGameState::Unk7F0457FC() { fn_7F046234(lbl_801351C8); }
+void AGameState::Unk7F045244()
+{
+    if (lbl_801351C0) {
+        lbl_801351C0->ClearUnk0C();
+        delete lbl_801351C0;
+        lbl_801351C0 = TNULL;
+    }
+    if (lbl_801351C4) {
+        lbl_80135760->Unk7F18BAC4()->DestroyMaterial(lbl_801351C4);
+        lbl_801351C4 = TNULL;
+    }
+    if (lbl_801351BC) {
+        lbl_80135140->Unk7F031668(lbl_801351BC);
+        lbl_801351BC = TNULL;
+    }
+}
+
+AGameState::AGameState()
+    : m_oUnk14(1, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0))
+{
+    m_iUnk24 = 0;
+    m_bUnk28 = TFALSE;
+    m_oUnk14.Unk7F009A88(TInputDeviceKeyboard::KEY_GRAVE);
+}
+
+AGameState::~AGameState()
+{
+    m_ChildStates.DeleteAll();
+}
+
+TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (lbl_801351C0 && !lbl_80135080->Unk7F005708())
+        lbl_801351C0->SetVisible(TFALSE);
+
+    for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(); it != m_ChildStates.End();) {
+        AGameState *pState = it;
+        ++it;
+        pState->OnUpdate(a_fDeltaTime);
+    }
+
+    if (Unk7F045B04() == TTRUE)
+        m_oUnk14.Unk7F009C40(TInputDeviceKeyboard::KEY_GRAVE);
+    return TFALSE;
+}
+
+void AGameState::OnInsertion()
+{
+    T2DList<AGameState>::Iterator it;
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
+        it->OnInsertion();
+}
+
+void AGameState::OnRemoval()
+{
+    T2DList<AGameState>::Iterator it;
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
+        it->OnRemoval();
+    m_ChildStates.DeleteAll();
+}
+
+void AGameState::OnResume(AGameState *a_pPrev)
+{
+    T2DList<AGameState>::Iterator it;
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
+        it->OnResume(a_pPrev);
+}
+
+void AGameState::OnSuspend()
+{
+    T2DList<AGameState>::Iterator it;
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
+        it->OnDeactivate();
+}
+
+void AGameState::Unk7F0457FC() { lbl_801351C8->Unk7F046234(); }
+
+void AGameState::OnActivate()
+{
+    T2DList<AGameState>::Iterator it;
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
+        it->OnActivate();
+}
+
+void AGameState::OnDeactivate()
+{
+    T2DList<AGameState>::Iterator it;
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
+        it->OnDeactivate();
+}

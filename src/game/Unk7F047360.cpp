@@ -101,7 +101,7 @@ public:
     virtual ~ABaseMenuState();
     static TClass ms_oClass;
 
-    TBOOL fn_7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+    TBOOL fn_7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
     TUnkMenu &GetMenu() { return m_oMenu; }
 
     TUINT8 m_aUnk0[0x28];
@@ -135,8 +135,8 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void fn_7F047580() __asm__("fn_7F047580");
     virtual void fn_7F047824() __asm__("fn_7F047824");
-    virtual void fn_7F045748() __asm__("fn_7F045748");
-    virtual void fn_7F04568C() __asm__("fn_7F04568C");
+    virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
+    virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
     virtual void fn_7F044D04() __asm__("OnActivate__14ABaseMenuState");
     virtual void fn_7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
     virtual void fn_7F045B04() __asm__("Unk7F045B04__10AGameState");
@@ -177,8 +177,8 @@ public:
     virtual void fn_7F0A8AC0() __asm__("fn_7F0A8AC0");
     virtual void fn_7F0A8688() __asm__("fn_7F0A8688");
     virtual void Unk7F047444();
-    virtual void fn_7F045748() __asm__("fn_7F045748");
-    virtual void fn_7F04568C() __asm__("fn_7F04568C");
+    virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
+    virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
     virtual void fn_7F0A8D14() __asm__("fn_7F0A8D14");
     virtual void fn_7F0A8D6C() __asm__("fn_7F0A8D6C");
     virtual void fn_7F045B04() __asm__("Unk7F045B04__10AGameState");

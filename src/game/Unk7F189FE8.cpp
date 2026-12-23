@@ -1,6 +1,16 @@
+// Unit 0x7F189FE8-0x7F18A844: TInputInterface and its events, as in Nicktoons
+// Unite!. Unlike there, ProcessEvents only updates the devices.
+
 #include <new>
 #include "toshi/TInputInterface.h"
+#include "toshi/TInputGCDeviceController.h"
 
+// The loops keep their end in a named iterator: the original tests the two
+// pointers once before the loop and then at its end (a test against End()
+// builds a temporary each time, and GCC then jumps to a test at the end).
+// The `(a != 0) & (b != 0)` of
+// AcquireAll and the others is OpenBarnyard's `bResult &= ...` with
+// C++ bools.
 typedef TNodeList<TInputDevice>::Iterator DeviceIterator;
 
 TDEFINE_CLASS_NORUNTIME(TInputInterface, TObject, 0x10000, 1);
@@ -34,9 +44,72 @@ TInputInterface::InputEvent::InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad,
     m_wszString[0] = 0;
 }
 
+TINT TInputInterface::InputEvent::GetMagnitudeInt(TINT a_iAxis) const
+{
+    if (m_bIsMagnitudeFloat) {
+        if (!(m_Magnitude.Floats[a_iAxis] < -0.5f))
+            return m_Magnitude.Floats[a_iAxis] > 0.5f;
+
+        return -1;
+    }
+
+    return m_Magnitude.Ints[a_iAxis];
+}
+
+TFLOAT TInputInterface::InputEvent::GetMagnitudeFloat(TINT a_iAxis) const
+{
+    if (m_bIsMagnitudeFloat)
+        return m_Magnitude.Floats[a_iAxis];
+
+    return (TFLOAT)m_Magnitude.Ints[a_iAxis];
+}
+
+// The original has a function here that nothing calls, so the linker left it
+// out; its strings are still in .rodata (TSTRIPPED in include/toshi/Defines.h).
+// They look like an event's description: the button, the event type and the
+// magnitudes.
+TSTRIPPED void TInputInterface_StrippedStrings(const TCHAR **a_ppOut)
+{
+    a_ppOut[0] = "%s - %s";
+    a_ppOut[1] = " (";
+    a_ppOut[2] = "%f";
+    a_ppOut[3] = "%d";
+    a_ppOut[4] = ")";
+    a_ppOut[5] = ", ";
+    a_ppOut[6] = "GONEDOWN";
+    a_ppOut[7] = "GONEUP";
+    a_ppOut[8] = "REPEAT";
+    a_ppOut[9] = "MOVEDABS";
+    a_ppOut[10] = "MOVEDREL";
+    a_ppOut[11] = "UNKNOWN";
+}
+
 TInputInterface::TInputInterface()
     : m_bIsExclusiveMode(TFALSE), m_InputEventEmitter(this), m_DeviceStatusEmitter(this)
 {
+}
+
+TInputInterface::~TInputInterface()
+{
+}
+
+// The current device's iterator starts at TNULL (a dead store in the
+// original) and is the one used throughout the loop's body.
+TBOOL TInputInterface::ReleaseAllDevices()
+{
+    DeviceIterator it = TNULL;
+    DeviceIterator end = m_DeviceList.End();
+    DeviceIterator next = m_DeviceList.Begin();
+    for (it = next; it != end; it = next) {
+        next++;
+
+        it->Unacquire();
+        it->Release();
+        if (it->IsLinked())
+            it->Remove();
+        delete (TInputDevice *)it;
+    }
+    return TTRUE;
 }
 
 TBOOL TInputInterface::AcquireAll()
@@ -53,6 +126,25 @@ TBOOL TInputInterface::UnacquireAll()
     for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++)
         bResult = (bResult != TFALSE) & (it->Unacquire() != TFALSE);
     return bResult;
+}
+
+TBOOL TInputInterface::FlushAll()
+{
+    TBOOL bResult = TTRUE;
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++)
+        bResult = (bResult != TFALSE) & (it->Flush() != TFALSE);
+    return bResult;
+}
+
+TINT TInputInterface::ProcessEvents(TFLOAT a_fDeltaTime)
+{
+    TInputGCDeviceController::ReadPads();
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++) {
+        if (it->IsAcquired())
+            it->Update(a_fDeltaTime);
+    }
+    TInputGCDeviceController::ResetPads();
+    return 0;
 }
 
 void TInputInterface::StopAllRepeats()
@@ -77,4 +169,26 @@ void TInputInterface::AddDevice(TInputDevice *a_pDevice)
         m_DeviceList.InsertTail(a_pDevice);
         a_pDevice->SetInputInterface(this);
     }
+}
+
+TBOOL TInputInterface::InputEvent::StartRepeat(TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime) const
+{
+    return m_pSource->StartRepeat(m_iDoodad, a_fFirstRepeatTime, a_fRepeatTime);
+}
+
+TBOOL TInputInterface::InputEvent::StartRepeat() const
+{
+    return m_pSource->StartRepeat(m_iDoodad, 0.0f, 0.0f);
+}
+
+TInputDevice *TInputInterface::GetDeviceByIndex(const TClass *a_pClass, TUINT a_uiIndex)
+{
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++) {
+        TInputDevice *pDevice = it;
+        if (pDevice->GetClass()->IsA(a_pClass)) {
+            if (a_uiIndex-- == 0)
+                return pDevice;
+        }
+    }
+    return TNULL;
 }

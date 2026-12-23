@@ -30,7 +30,7 @@ public:
     void Unk7F044EFC(TBOOL a_bUnk);
     void Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4);
     void Unk7F050CE4(TINT a_iArg) __asm__("Unk7F050CE4__14ABaseMenuStatei");
-    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
 
     TUnk7F06B4D4 m_oUnk2C;   // 0x2C: the list of texts
     TUnk7F0694B0 m_oUnk290;  // 0x290: the button prompts

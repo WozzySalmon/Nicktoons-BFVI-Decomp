@@ -20,8 +20,8 @@ public:
     virtual void Unk7F18C534() __asm__("fn_7F18C534");
     virtual void Unk7F18C710() __asm__("fn_7F18C710");
     virtual void Unk7F18C67C(TFLOAT a_fUnk) __asm__("fn_7F18C67C");
-    virtual void Unk7F18C718() __asm__("fn_7F18C718");
-    virtual void Unk7F18C654() __asm__("fn_7F18C654");
+    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F18C718");
+    virtual void SetFocus(TBOOL a_bFocused) __asm__("fn_7F18C654");
     virtual void Unk7F18C5A0() __asm__("fn_7F18C5A0");
 };
 

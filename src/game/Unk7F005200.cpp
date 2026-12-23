@@ -7,6 +7,9 @@
 #include "toshi/T2DList.h"
 #include "toshi/T2Map.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
+#include "game/PoolBlocks.h"
+#include "game/TUnk7F009968.h"
 
 class TUnk7F005200 {
 public:
@@ -385,28 +388,26 @@ void T2RedBlackTree<TUnk7F008A70Map::Pair, TUnk7F008A70Map::Pair>::DeleteNodes(
     }
 }
 
-struct TUnk7F009968Entry {
-    TINT m_iDoodad;
-    TINT m_iState;
-};
-
-class TUnk7F009968 {
-public:
-    TUnk7F009968() __asm__("fn_7F009968");
-    void Unk7F009A88(TINT a_iDoodad) __asm__("fn_7F009A88");
-
-    TUnk7F009968Entry *m_pEntries;
-    TINT m_iCount;
-    TINT m_iCapacity;
-    void *m_pDevice;
-};
-
 TUnk7F009968::TUnk7F009968()
 {
     m_pEntries = TNULL;
     m_iCount = 0;
     m_iCapacity = 0;
     m_pDevice = TNULL;
+}
+
+TUnk7F009968::TUnk7F009968(TINT a_iCapacity, TInputDevice *a_pDevice)
+{
+    m_iCount = 0;
+    m_iCapacity = a_iCapacity;
+    m_pDevice = a_pDevice;
+    m_pEntries = (Entry *)TMalloc(sizeof(Entry) * a_iCapacity, g_apPoolBlocks[0], TNULL, -1);
+    TUtil::MemSet(m_pEntries, 0, sizeof(Entry) * a_iCapacity);
+}
+
+TUnk7F009968::~TUnk7F009968()
+{
+    TFree(m_pEntries);
 }
 
 void TUnk7F009968::Unk7F009A88(TINT a_iDoodad)

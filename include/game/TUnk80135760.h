@@ -2,12 +2,15 @@
 #define GAME_TUNK80135760_H
 
 #include "toshi/Defines.h"
+#include "toshi/T2GUIRenderer.h"
 
 class TUnk7F18BD34;
 
 // The object at lbl_80135760: the GUI.
 struct TUnk80135760 {
-    TUINT32 m_uiUnk00;
+    T2GUIRenderer *Unk7F18BAC4() const __asm__("fn_7F18BAC4");
+
+    T2GUIRenderer *m_pRenderer;
     TUnk7F18BD34 *m_pRoot; // 0x4: the element the others are added to
 };
 

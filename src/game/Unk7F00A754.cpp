@@ -8,19 +8,10 @@
 #include "toshi/T2Map.h"
 #include "toshi/T2Vector.h"
 #include "toshi/TVector2.h"
-#include "toshi/TInputDeviceController.h"
+#include "toshi/TInputGCDeviceController.h"
 
 extern AMoviePlayer *lbl_801350A8 __asm__("lbl_801350A8");
 void BinkSetSoundOnOff(void *a_hBink, TINT a_iOnOff) __asm__("fn_7F1972D8");
-
-class TInputGCDeviceController : public TInputDeviceController {
-public:
-    TUINT8 m_aUnk58[0x14];
-    TFLOAT m_fStickX;    // 0x6c
-    TFLOAT m_fStickY;    // 0x70
-    TFLOAT m_fSubStickX; // 0x74
-    TFLOAT m_fSubStickY; // 0x78
-};
 
 class ARandom {
     TDECLARE_CLASS();

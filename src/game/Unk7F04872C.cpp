@@ -123,8 +123,8 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__14ABaseMenuStatef");
     virtual void OnInsertion() __asm__("OnInsertion__14ABaseMenuState");
     virtual void OnRemoval() __asm__("OnRemoval__14ABaseMenuState");
-    virtual void Unk7F045748() __asm__("fn_7F045748");
-    virtual void Unk7F04568C() __asm__("fn_7F04568C");
+    virtual void Unk7F045748() __asm__("OnSuspend__10AGameState");
+    virtual void Unk7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
     virtual void Unk7F044D04() __asm__("OnActivate__14ABaseMenuState");
     virtual void Unk7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
     virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
@@ -133,7 +133,7 @@ public:
     virtual TINT Unk7F045174() __asm__("Unk7F045174__14ABaseMenuState");
 
     void Unk7F044DEC() __asm__("Unk7F044DEC__14ABaseMenuState");
-    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
 
     TUINT8 m_aUnk04[0x28];
     TUnk7F06B4D4 m_oUnk2C;
@@ -156,8 +156,8 @@ public:
     virtual void OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F0A8AC0");
     virtual void OnInsertion() __asm__("fn_7F0A8688");
     virtual void OnRemoval() __asm__("fn_7F0A86A8");
-    virtual void Unk8() __asm__("fn_7F045748");
-    virtual void Unk9() __asm__("fn_7F04568C");
+    virtual void Unk8() __asm__("OnSuspend__10AGameState");
+    virtual void Unk9() __asm__("OnResume__10AGameStateP10AGameState");
     virtual void Unk10() __asm__("fn_7F0A8D14");
     virtual void Unk11() __asm__("fn_7F0A8D6C");
     virtual void Unk12() __asm__("Unk7F045B04__10AGameState");

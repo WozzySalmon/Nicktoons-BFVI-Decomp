@@ -8076,3 +8076,37 @@ Unk7F045B0C__14ABaseMenuState	game/Unk7F0449E0	7F045064	claude	2026-12-22	matche
 Unk7F045AF8__14ABaseMenuState	game/Unk7F0449E0	7F045094	claude	2026-12-22	matched	rewritten, linked
 Unk7F045AFC__14ABaseMenuState	game/Unk7F0449E0	7F04516C	claude	2026-12-22	matched	rewritten, linked
 Unk7F045174__14ABaseMenuState	game/Unk7F0449E0	7F045174	claude	2026-12-22	matched	rewritten, linked
+__12TUnk7F009968iP12TInputDevice	game/Unk7F005200	7F009984	claude	2026-12-22	matched	ported or rewritten, linked
+_._12TUnk7F009968	game/Unk7F005200	7F0099EC	claude	2026-12-22	matched	ported or rewritten, linked
+Unk7F045244__10AGameState	game/Unk7F0451D4	7F045244	claude	2026-12-22	matched	ported or rewritten, linked
+__10AGameState	game/Unk7F0451D4	7F045304	claude	2026-12-22	matched	ported or rewritten, linked
+_._10AGameState	game/Unk7F0451D4	7F04539C	claude	2026-12-22	matched	ported or rewritten, linked
+OnUpdate__10AGameStatef	game/Unk7F0451D4	7F0453F4	claude	2026-12-22	matched	ported or rewritten, linked
+OnInsertion__10AGameState	game/Unk7F0451D4	7F045518	claude	2026-12-22	matched	ported or rewritten, linked
+OnRemoval__10AGameState	game/Unk7F0451D4	7F0455CC	claude	2026-12-22	matched	ported or rewritten, linked
+OnResume__10AGameStateP10AGameState	game/Unk7F0451D4	7F04568C	claude	2026-12-22	matched	ported or rewritten, linked
+OnSuspend__10AGameState	game/Unk7F0451D4	7F045748	claude	2026-12-22	matched	ported or rewritten, linked
+OnActivate__10AGameState	game/Unk7F0451D4	7F045820	claude	2026-12-22	matched	ported or rewritten, linked
+OnDeactivate__10AGameState	game/Unk7F0451D4	7F0458D4	claude	2026-12-22	matched	ported or rewritten, linked
+DeleteAll__t7T2DList1Z10AGameState	game/Unk7F0451D4	7F0459E0	claude	2026-12-22	matched	ported or rewritten, linked
+_._15TInputInterface	game/Unk7F189FE8	7F18A0F0	claude	2026-12-22	matched	ported or rewritten, linked
+ReleaseAllDevices__15TInputInterface	game/Unk7F189FE8	7F18A1F8	claude	2026-12-22	matched	ported or rewritten, linked
+FlushAll__15TInputInterface	game/Unk7F189FE8	7F18A474	claude	2026-12-22	matched	ported or rewritten, linked
+ProcessEvents__15TInputInterfacef	game/Unk7F189FE8	7F18A51C	claude	2026-12-22	matched	ported or rewritten, linked
+GetDeviceByIndex__15TInputInterfacePC6TClassUi	game/Unk7F189FE8	7F18A6A8	claude	2026-12-22	matched	ported or rewritten, linked
+__24TInputGCDeviceController	game/Unk7F18A844	7F18A8B4	claude	2026-12-22	matched	ported or rewritten, linked
+_._24TInputGCDeviceController	game/Unk7F18A844	7F18A8FC	claude	2026-12-22	matched	ported or rewritten, linked
+Initialise__24TInputGCDeviceControlleri	game/Unk7F18A844	7F18A944	claude	2026-12-22	matched	ported or rewritten, linked
+Deinitialise__24TInputGCDeviceController	game/Unk7F18A844	7F18A9CC	claude	2026-12-22	matched	ported or rewritten, linked
+IsDown__C24TInputGCDeviceControlleri	game/Unk7F18A844	7F18AA18	claude	2026-12-22	matched	ported or rewritten, linked
+WasDown__C24TInputGCDeviceControlleri	game/Unk7F18A844	7F18AA78	claude	2026-12-22	matched	ported or rewritten, linked
+GetAxisFloat__C24TInputGCDeviceControllerii	game/Unk7F18A844	7F18AAE0	claude	2026-12-22	matched	ported or rewritten, linked
+Update__24TInputGCDeviceControllerf	game/Unk7F18A844	7F18AB4C	claude	2026-12-22	matched	ported or rewritten, linked
+ProcessEvents__24TInputGCDeviceControllerRt8TEmitter2Z15TInputInterfaceZQ215TInputInterface10InputEventf	game/Unk7F18A844	7F18ADB0	claude	2026-12-22	matched	ported or rewritten, linked
+GetDoodadFromButton__C24TInputGCDeviceControlleri	game/Unk7F18A844	7F18AF08	claude	2026-12-22	matched	ported or rewritten, linked
+GetButtonMask__C24TInputGCDeviceControlleri	game/Unk7F18A844	7F18B024	claude	2026-12-22	matched	ported or rewritten, linked
+SetVibration__24TInputGCDeviceControllerQ222TInputDeviceController18VIBRATION_ACTUATORfi	game/Unk7F18A844	7F18B170	claude	2026-12-22	matched	ported or rewritten, linked
+SetMotor__24TInputGCDeviceControllerRCQ224TInputGCDeviceController12MotorCommand	game/Unk7F18A844	7F18B1BC	claude	2026-12-22	matched	ported or rewritten, linked
+StopMotorHard__24TInputGCDeviceController	game/Unk7F18A844	7F18B224	claude	2026-12-22	matched	ported or rewritten, linked
+ReadPads__24TInputGCDeviceController	game/Unk7F18A844	7F18B24C	claude	2026-12-22	matched	ported or rewritten, linked
+ResetPads__24TInputGCDeviceController	game/Unk7F18A844	7F18B284	claude	2026-12-22	matched	ported or rewritten, linked

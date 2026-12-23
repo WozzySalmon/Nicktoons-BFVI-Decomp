@@ -2,22 +2,9 @@
 
 #include <new>
 #include "toshi/Defines.h"
-#include "toshi/TInputDeviceController.h"
+#include "toshi/TInputGCDeviceController.h"
 #include "toshi/T2DList.h"
 #include "toshi/TVector2.h"
-
-class TInputGCDeviceController : public TInputDeviceController {
-public:
-    struct MotorCommand {
-        union {
-            TINT m_iUnk0;
-            TFLOAT m_fTime;
-        };
-        TUINT m_uiCommand;
-    };
-
-    virtual void SetMotor(const MotorCommand &a_rCommand) __asm__("fn_7F18B1BC");
-};
 
 class TUnk7F18B994 {
 public:

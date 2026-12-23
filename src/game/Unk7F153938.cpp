@@ -9,8 +9,8 @@ class AGameState {
 public:
     virtual TClass *GetClass() const;
     static TClass ms_oClass;
-    void OnRemoval() __asm__("fn_7F0455CC");
-    void OnDeactivate() __asm__("fn_7F0458D4");
+    void OnRemoval() __asm__("OnRemoval__10AGameState");
+    void OnDeactivate() __asm__("OnDeactivate__10AGameState");
 };
 
 class TUnk7F203068;

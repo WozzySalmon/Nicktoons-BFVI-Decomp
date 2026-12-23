@@ -2,27 +2,39 @@
 #define GAME_AGAMESTATE_H
 
 #include "toshi/TObject.h"
+#include "toshi/T2DList.h"
+#include "game/TUnk7F009968.h"
 
-class AGameState : public TObject {
+// The base of the game's states, as in OpenBarnyard. The states are kept in a
+// stack (game/TUnkStateMgr.h), and each can have child states.
+class AGameState : public TObject, public T2DList<AGameState>::Node {
     TDECLARE_CLASS();
 
 public:
-    AGameState() __asm__("fn_7F045304");
+    AGameState();
     virtual ~AGameState();
-    virtual void Unk7F045AF8() __asm__("Unk7F045AF8__10AGameState");
-    virtual TBOOL Unk7F045AFC() __asm__("Unk7F045AFC__10AGameState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
-    virtual void OnInsertion() __asm__("fn_7F045518");
-    virtual void OnRemoval() __asm__("fn_7F0455CC");
-    virtual void Unk7F045748() __asm__("fn_7F045748");
-    virtual void OnResume(AGameState *a_pPrev) __asm__("fn_7F04568C");
-    virtual void OnActivate() __asm__("fn_7F045820");
-    virtual void OnDeactivate() __asm__("fn_7F0458D4");
-    virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TINT Unk7F045B0C() __asm__("Unk7F045B0C__10AGameState");
-    virtual TINT Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
+    virtual void Unk7F045AF8() {}
+    virtual TBOOL Unk7F045AFC() { return TFALSE; }
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnSuspend();
+    virtual void OnResume(AGameState *a_pPrev);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TBOOL Unk7F045B04() { return TTRUE; }
+    virtual TINT Unk7F045B0C() { return 0; }
+    virtual TINT Unk7F045B14() { return 0; }
 
-    TUINT8 m_aUnk[0x28];
+    // Takes the element over the screen away and frees its picture.
+    static void Unk7F045244();
+    // Leaves the state on top of the stack.
+    void Unk7F0457FC();
+
+    T2DList<AGameState> m_ChildStates; // 0xC
+    TUnk7F009968 m_oUnk14;             // 0x14: the keyboard key it watches
+    TINT m_iUnk24;                     // 0x24
+    TUINT8 m_bUnk28;                   // 0x28
 };
 
 #endif

@@ -120,11 +120,11 @@ public:
     virtual ~ABaseMenuState();
     virtual void fn_7F045094() __asm__("Unk7F045AF8__14ABaseMenuState");
     virtual TBOOL fn_7F04516C() __asm__("Unk7F045AFC__14ABaseMenuState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
     virtual void OnInsertion() __asm__("OnInsertion__14ABaseMenuState");
     virtual void OnRemoval() __asm__("OnRemoval__14ABaseMenuState");
-    virtual void fn_7F045748() __asm__("fn_7F045748");
-    virtual void fn_7F04568C() __asm__("fn_7F04568C");
+    virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
+    virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
     virtual void fn_7F044D04() __asm__("OnActivate__14ABaseMenuState");
     virtual void fn_7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
     virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
