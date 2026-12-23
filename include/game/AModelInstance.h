@@ -39,6 +39,8 @@ public:
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
     void Unk7F026618(TUnk7F17BC10 *a_pUnk);
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
+    void SetScale(TFLOAT a_fScale) TSTRIPPED;
+    TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
 
     TUINT8 m_aUnk00[0x20];
     TVector4 m_vScale;              // 0x20 (w 1.0f)
@@ -59,5 +61,8 @@ inline void AModelInstance::SetVisible(TBOOL a_bVisible)
     else
         m_uiUnk5C &= ~FLAG_Visible;
 }
+
+inline void AModelInstance::SetScale(TFLOAT a_fScale) { m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
+inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiUnk5C & a_uiFlag) != 0; }
 
 #endif

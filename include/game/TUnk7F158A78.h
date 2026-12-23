@@ -3,28 +3,28 @@
 
 #include "game/AGenericProjectile.h"
 
-struct TUnk7F158A78Sub {
-    TUINT8 m_aPad[0x5C];
-    TUINT16 m_usFlags;
-};
+class AModelInstance;
 
-// A projectile with a model (0x2E0: its instance).
+// A projectile with a model (0x2F0 bytes). Code in game/Unk7F158A78.cpp.
 class TUnk7F158A78 : public AGenericProjectile {
 public:
-    TUnk7F158A78(TINT a_iUnk, const TCHAR *a_szModel) __asm__("fn_7F158A78");
+    TUnk7F158A78(TINT a_iType, const TCHAR *a_szModel);
     virtual ~TUnk7F158A78();
 
-    virtual void Activate(ABaseEntity *a_pUnk) __asm__("fn_7F158BA4");
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F158CC4");
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk) __asm__("fn_7F158E28");
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk) __asm__("fn_7F158E60");
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pUnk) __asm__("fn_7F158E94");
+    virtual void Activate(ABaseEntity *a_pOwner);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
 
     // Takes it out of the game.
-    void Unk7F158C30() __asm__("fn_7F158C30");
-    void Unk7F158C90(TBOOL a_bEnable) __asm__("fn_7F158C90");
+    void Stop();
+    void SetModelVisible(TBOOL a_bVisible);
+    // Puts the model where the projectile is.
+    void UpdateModel();
 
-    TUnk7F158A78Sub *m_pUnk2E0; // 0x2E0
+    AModelInstance *m_pModel; // 0x2E0: or TNULL
+    TINT m_iSequence;         // 0x2E4: "anim_loop"
 };
 
 #endif

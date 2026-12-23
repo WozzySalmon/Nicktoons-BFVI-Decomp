@@ -39,7 +39,7 @@ void ASandGruntMissile::CreateSchedule() { m_pSchedule = new ASandGruntMissileSc
 inline void ASandGruntMissile::RemoveProjectile()
 {
     if (m_pProjectile) {
-        m_pProjectile->Unk7F158C30();
+        m_pProjectile->Stop();
         m_pProjectile = TNULL;
     }
 }
@@ -89,7 +89,7 @@ void ASandGruntMissile::Unk7F0C29C0(TINT a_iState)
         m_pProjectile = (TUnk7F158A78 *)AProjectileManager::GetSingleton()->CreateProjectile(GetProjectileType());
         if (m_pProjectile) {
             UpdateProjectile();
-            m_pProjectile->Unk7F158C90(TTRUE);
+            m_pProjectile->SetModelVisible(TTRUE);
             m_pProjectile->m_uiProjectileFlags &= ~1;
             m_pProjectile->m_uiProjectileFlags &= ~2;
             m_pProjectile->Activate(this);
