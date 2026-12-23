@@ -1,12 +1,12 @@
 // The vibration of the controllers (Unite's game/Unk7F02E34C.cpp).
 #include <new>
+#include "game/AApplication.h"
 #include "game/TUnk7F00C870.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMemory.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 
 TUnk7F00C870 *TUnk7F00C870::ms_pSingleton = TNULL;
 
@@ -65,7 +65,7 @@ void TUnk7F00C870::Update(TFLOAT a_fDeltaTime)
     TINT aiRequests[NUM_MOTORS];
     TINT aiPriorities[NUM_MOTORS];
     TINT aiPlayers[NUM_MOTORS];
-    TUnk80135098Slot *apControllers[NUM_MOTORS];
+    TUnk80135098Controller *apControllers[NUM_MOTORS];
     for (TINT i = 0; i < NUM_MOTORS; i++) {
         aiRequests[i] = -1;
         aiPriorities[i] = -1;
@@ -246,7 +246,7 @@ void TUnk7F00C870::CreateMotors()
 {
     m_pMotors = new TUnk7F18B6C0[NUM_MOTORS];
     m_iNumMotors = NUM_MOTORS;
-    if (lbl_800AD584[0]->m_pUnkC->m_oUnk420.m_uiUnkD == 1)
+    if (g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkD == 1)
         m_uiFlags |= FLAG_ENABLED;
     else
         m_uiFlags &= ~FLAG_ENABLED;
@@ -254,7 +254,7 @@ void TUnk7F00C870::CreateMotors()
 
 void TUnk7F00C870::SetEnabled(TBOOL a_bEnabled)
 {
-    lbl_800AD584[0]->m_pUnkC->m_oUnk420.Unk7F0A8138((void *)a_bEnabled);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8138((void *)a_bEnabled);
     for (TINT i = 0; i < m_iNumMotors; i++) {
         if (m_pMotors[i].m_pController)
             m_pMotors[i].Unk7F18B7A8(a_bEnabled);
@@ -272,7 +272,7 @@ TBOOL TUnk7F00C870::IsMotorEnabled(TINT a_iMotor)
     return m_pMotors[a_iMotor].m_uiFlags & TUnk7F18B6C0::FLAG_ENABLED;
 }
 
-TBOOL TUnk7F00C870::IsMotorEnabled(TUnk80135098::TUnk138 *a_pController)
+TBOOL TUnk7F00C870::IsMotorEnabled(TUnk80135098Controller *a_pController)
 {
     return IsMotorEnabled(FindMotor(a_pController));
 }
@@ -286,12 +286,12 @@ TBOOL TUnk7F00C870::SetMotorEnabled(TBOOL a_bEnabled, TINT a_iMotor)
     return TFALSE;
 }
 
-TBOOL TUnk7F00C870::SetMotorEnabled(TBOOL a_bEnabled, TUnk80135098::TUnk138 *a_pController)
+TBOOL TUnk7F00C870::SetMotorEnabled(TBOOL a_bEnabled, TUnk80135098Controller *a_pController)
 {
     return SetMotorEnabled(a_bEnabled, FindMotor(a_pController));
 }
 
-TINT TUnk7F00C870::FindMotor(TUnk80135098::TUnk138 *a_pController)
+TINT TUnk7F00C870::FindMotor(TUnk80135098Controller *a_pController)
 {
     for (TINT i = 0; i < NUM_MOTORS; i++) {
         if (m_pMotors[i].m_pController == a_pController->GetPointer())
@@ -339,11 +339,11 @@ void TUnk7F00C870::PlayForPlayers(TINT a_iEffect)
         pPlayer = pPlayers->Unk7F10E2B8(i);
         if (pPlayer) {
             if ((m_iPlayers == 0 || m_iPlayers == 2) && i == 0) {
-                TUnk80135098::TUnk138 oController = pPlayer->m_oController;
+                TUnk80135098Controller oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }
             if ((m_iPlayers == 1 || m_iPlayers == 2) && lbl_8013558C->m_oUnk04.Unk7F0050A8() == 2 && i == 1) {
-                TUnk80135098::TUnk138 oController = pPlayer->m_oController;
+                TUnk80135098Controller oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }
         }

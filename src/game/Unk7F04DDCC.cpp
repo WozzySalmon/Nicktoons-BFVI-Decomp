@@ -2,6 +2,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
+#include "game/TUnk80135098.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F0676F4.h"
 
@@ -73,10 +74,9 @@ static TUnk7F065C84 *s_pPicture = TNULL;
 static TUnk7F0703CC *s_pText = TNULL;
 static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 
-extern void *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
-TBOOL fn_7F00AA84(void *a_pObj) __asm__("Unk7F00AA84__12TUnk80135098");
 void fn_7F18BD10(T2GenericDList::Node *a_pNode) __asm__("fn_7F18BD10");
 void fn_7F18BE50(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("fn_7F18BE50");
 void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Unk7F06F528__12TUnk7F06F378");
@@ -196,7 +196,7 @@ TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
 // Waits for a button or the end of the timer, then takes the text away.
 TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
 {
-    if (fn_7F00AA84(lbl_80135098) == TTRUE || m_fTimer < 0.0f) {
+    if (lbl_80135098->Unk7F00AA84() == TTRUE || m_fTimer < 0.0f) {
         TUnk7F0703CC *pText = s_pText;
         fn_7F18BD10(pText);
         pText->m_uiUnk0C = 0;

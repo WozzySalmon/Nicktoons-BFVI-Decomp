@@ -7,7 +7,6 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F00C870.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk7F005200.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"
 
@@ -69,8 +68,8 @@ void TUnk7F0A7A5C::Unk7F0A7AB4()
     for (TINT i = 0; i < 13; i++)
         m_auiUnkD8[i] = 0;
     m_uiUnk154 = 0;
-    TUtil::MemClear(m_aiUnk1C, sizeof(m_aiUnk1C));
-    TUtil::MemClear(m_aUnkCC, sizeof(m_aUnkCC));
+    TUtil::MemClear(m_aaiCounts, sizeof(m_aaiCounts));
+    TUtil::MemClear(m_au16UnkCC, sizeof(m_au16UnkCC));
     m_iUnkD4 = 0;
 }
 
@@ -81,7 +80,7 @@ TBOOL TUnk7F0A7A5C::Unk7F0A7B44()
 
     for (TINT i = 0; i < 22; i++) {
         for (TINT j = 0; j < 2; j++) {
-            if (m_aiUnk1C[i * 2 + j] < 0)
+            if (m_aaiCounts[0][i * 2 + j] < 0)
                 return TFALSE;
         }
     }

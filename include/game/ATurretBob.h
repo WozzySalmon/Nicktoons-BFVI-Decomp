@@ -25,7 +25,7 @@ struct ATurretBobData {
 struct ATurretBobStart {
     TUINT8 m_aUnk00[0x4];
     TFLOAT m_fPitch;                     // 0x4
-    TUnk80135098::TUnk138 m_oController; // 0x8
+    TUnk80135098Controller m_oController; // 0x8
 };
 
 // SpongeBob as a turret that squirts bubbles (0x140 bytes). Code in

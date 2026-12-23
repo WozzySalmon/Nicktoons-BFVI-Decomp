@@ -3,14 +3,9 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
+#include "game/TUnk80135098.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
-
-class TUnk7F04E544Key {
-public:
-    TUINT32 m_uiUnk0;
-    TUINT32 m_uiUnk4;
-};
 
 class TUnk7F04E544Res {
 public:
@@ -34,12 +29,6 @@ public:
     void *m_pUnk10;
 };
 
-class TUnk7F04E620Global {
-public:
-    TUINT8 m_aUnk[0x138];
-    TUnk7F04E544Key m_oKey;
-};
-
 class TUnk7F04E620State {
 public:
     TUINT8 m_aUnk[0x494];
@@ -48,7 +37,7 @@ public:
 
 extern TUnk7F04E544Global *lbl_80135224 __asm__("lbl_80135224");
 extern void *lbl_8013558C __asm__("lbl_8013558C");
-extern TUnk7F04E620Global *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
 
 void fn_7F06BA6C(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
@@ -99,15 +88,13 @@ void AInGameLeaveState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0: {
-        TUnk7F04E620Global *pGlobal = lbl_80135098;
+        TUnk80135098 *pGlobal = lbl_80135098;
         void *pManager = lbl_8013558C;
-        TUnk7F04E544Key oKey = pGlobal->m_oKey;
+        TUnk80135098Controller oKey = pGlobal->m_oUnk138;
         TUnk7F04E620Entry *pEntry = fn_7F10E30C(pManager, &oKey);
         fn_7F10DF60(pManager, pEntry->m_pUnk10);
-        TUnk7F04E544Key oZero;
-        oZero.m_uiUnk0 = 0;
-        oZero.m_uiUnk4 = 0;
-        pGlobal->m_oKey = oZero;
+        TUnk80135098Controller oZero;
+        pGlobal->m_oUnk138 = oZero;
         lbl_801352C8->m_iUnk494 = 0;
         break;
     }

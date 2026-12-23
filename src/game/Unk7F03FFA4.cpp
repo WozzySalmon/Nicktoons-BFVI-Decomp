@@ -27,7 +27,7 @@ public:
 
 class TUnk7F006D18 {
 public:
-    TBOOL Unk7F006D18() __asm__("fn_7F006D18");
+    TBOOL Unk7F006D18() __asm__("IsLoading__12TUnk80135084");
 };
 
 class ALoadLevelState : public AGameState {

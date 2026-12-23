@@ -4,11 +4,10 @@
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TMemory.h"
 
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 TUnk7F0ABE3C::TUnk7F0ABE3C(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage)
 {
@@ -66,7 +65,7 @@ GCSaveLoadState *TUnk7F0ABE3C::Run(TFLOAT a_fDeltaTime)
         return new TUnk7F0A9044();
     case 3:
         if (m_bCanQuit) {
-            lbl_800AD55C.Unk7F00412C(TTRUE);
+            g_oTheApp.Exit(TTRUE);
         } else if (m_iUnk135C) {
             m_pSKU->UnmountIfNeeded();
             delete this;

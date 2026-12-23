@@ -6,7 +6,7 @@
 #include "game/AFrontEndMovieState.h"
 #include "game/AMoviePlayer.h"
 #include "game/ASplashScreenState.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "toshi/T2Locale.h"
 #include "game/ALocaleManager.h"
 #include "game/TUnk80135090.h"
@@ -16,7 +16,6 @@
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 TDEFINE_CLASS(AFrontEndMovieState, AGameState, 0x10000, 4);
 
@@ -149,7 +148,7 @@ void AFrontEndMovieState::OnActivate()
     TFLOAT fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_oBackground.SetDimensions(fWidth, fHeight);
-    lbl_800AD55C.Unk7F004C54(TFALSE);
+    g_oTheApp.SetRenderWorld(TFALSE);
 }
 
 void AFrontEndMovieState::OnDeactivate()
@@ -159,7 +158,7 @@ void AFrontEndMovieState::OnDeactivate()
     if (AMoviePlayer::GetSingleton()->IsMoviePlaying())
         AMoviePlayer::GetSingleton()->StopMovie();
     m_oBackground.RemoveSelf();
-    lbl_800AD55C.Unk7F004C54(TTRUE);
+    g_oTheApp.SetRenderWorld(TTRUE);
 }
 
 void AFrontEndMovieState::UpdateInput()

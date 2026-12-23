@@ -27,7 +27,7 @@ void TUnk80135098::Unk7F00A754()
     }
 }
 
-void TUnk80135098::Unk7F00A854(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
+void TUnk80135098::Unk7F00A854(TVector2 *a_pOut, TUnk80135098Controller *a_pSlot)
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
@@ -38,7 +38,7 @@ void TUnk80135098::Unk7F00A854(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
     }
 }
 
-void TUnk80135098::Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
+void TUnk80135098::Unk7F00A884(TVector2 *a_pOut, TUnk80135098Controller *a_pSlot)
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
@@ -49,7 +49,7 @@ void TUnk80135098::Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot)
     }
 }
 
-void TUnk80135098::Unk7F00A8B8(TVector2 *a_pOut, TUnk138 *a_pController)
+void TUnk80135098::Unk7F00A8B8(TVector2 *a_pOut, TUnk80135098Controller *a_pController)
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
@@ -62,7 +62,7 @@ void TUnk80135098::Unk7F00A8B8(TVector2 *a_pOut, TUnk138 *a_pController)
     }
 }
 
-TBOOL TUnk80135098::Unk7F00A8F8(TINT a_iAction, TUnk138 *a_pController)
+TBOOL TUnk80135098::Unk7F00A8F8(TINT a_iAction, TUnk80135098Controller *a_pController)
 {
     if (!Unk7F00A37C(a_pController))
         return TFALSE;
@@ -72,7 +72,7 @@ TBOOL TUnk80135098::Unk7F00A8F8(TINT a_iAction, TUnk138 *a_pController)
 TBOOL TUnk80135098::Unk7F00A960(TINT a_iAction)
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk4[i].IsUsed() && Unk7F00A8F8(a_iAction, (TUnk138 *)&m_aUnk4[i]))
+        if (m_aUnk4[i].IsUsed() && Unk7F00A8F8(a_iAction, &m_aUnk4[i]))
             return TTRUE;
     }
     return TFALSE;
@@ -86,7 +86,7 @@ void TUnk80135098::Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2)
     *a_pOut1 = 0;
 }
 
-TUnk80135098Slot *TUnk80135098::Unk7F00A9FC(TINT a_iIndex)
+TUnk80135098Controller *TUnk80135098::Unk7F00A9FC(TINT a_iIndex)
 {
     return &m_aUnk4[a_iIndex];
 }
@@ -103,7 +103,7 @@ TBOOL TUnk80135098::Unk7F00AA84()
     for (TINT i = 0; i < 2; i++) {
         if (m_aUnk4[i].IsUsed() == TTRUE) {
             for (TINT iButton = 0x10000; iButton <= TInputDeviceController::VIRTSTK_DPAD; iButton++) {
-                if (((TInputGCDeviceController *)m_aUnk4[i].GetController())->IsDown(iButton) == TTRUE)
+                if (((TInputGCDeviceController *)m_aUnk4[i].GetPointer())->IsDown(iButton) == TTRUE)
                     return TTRUE;
             }
         }

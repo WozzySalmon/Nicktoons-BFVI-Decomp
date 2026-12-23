@@ -1,0 +1,239 @@
+// The input manager.
+#include <new>
+#include "game/TUnk80135098.h"
+#include "game/AApplication.h"
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnk80196104.h"
+#include "toshi/TInputGCDeviceController.h"
+#include "toshi/TInputInterface.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TThread.h"
+#include "toshi/TUtil.h"
+
+typedef TUnk7F00AB2C::ActionMap ActionMap;
+typedef TUnk7F00AB2C::Buttons Buttons;
+
+
+TUnk80135098 *TUnk80135098::ms_pSingleton = TNULL;
+
+template <> TUnk801350A0::Iterator TUnk801350A0::End();
+template <> TUnk801350A0::Iterator TUnk801350A0::Begin();
+template <> TUnk801350A0::Iterator TUnk801350A0::Find(const TUnk80135098Controller &a_rItem);
+template <> void TUnk801350A0::PushBack(const TUnk80135098Controller &a_rItem);
+template <> TUnk801350A0::Iterator TUnk801350A0::Erase(const Iterator &a_rIterator);
+template <> void TUnk801350A0::Clear();
+template <> ActionMap::Iterator ActionMap::End();
+template <> Buttons::Iterator Buttons::Begin();
+template <> Buttons::Iterator Buttons::End();
+
+// No controller.
+TUnk80135098Controller g_oNoController __asm__("lbl_8013618C");
+
+TUnk80135098::TUnk80135098() : m_iUnk134(MODE_None), m_oUnk138(), m_pLastController(TNULL), m_iUnk144(0)
+{
+    TUtil::MemClear(m_aUnk4, sizeof(m_aUnk4[0]));
+
+    TKernelInterface::GetSingleton()->LoadInterface(TString8("TInputGCInterface"));
+    const TClass *pClass = TClass::Find("TInputGCInterface", TNULL);
+    TObject *pInterface = pClass->CreateObject();
+    if (pInterface)
+        pInterface->IsA(&TInputInterface::ms_oClass);
+    TInputInterface::GetSingleton()->Initialise();
+
+    // The pads need a second before they are found.
+    for (TINT i = 0; i < 5; i++) {
+        Update(0.1f);
+        TThread::Sleep(200);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+    }
+    Update(0.1f);
+    GetNumPads();
+}
+
+TUnk80135098::~TUnk80135098()
+{
+    delete TInputInterface::GetSingleton();
+}
+
+void TUnk80135098::Update(TFLOAT a_fDeltaTime)
+{
+    TInputInterface::GetSingleton()->AcquireAll();
+    TInputInterface::GetSingleton()->ProcessEvents(a_fDeltaTime);
+    Unk7F00A754();
+}
+
+void TUnk80135098::AddController(const TUnk80135098Controller &a_rcController)
+{
+    if (m_aUnk14.End() == m_aUnk14.Find(a_rcController))
+        m_aUnk14.PushBack(a_rcController);
+}
+
+void TUnk80135098::RemoveController(const TUnk80135098Controller &a_rcController)
+{
+    TUnk801350A0::Iterator it = m_aUnk14.Find(a_rcController);
+    if (m_aUnk14.End() != it)
+        m_aUnk14.Erase(TUnk801350A0::Iterator(it));
+}
+
+void TUnk80135098::Unk7F00A0E4()
+{
+    m_aUnk14.Clear();
+}
+
+// The name of a controller, for messages.
+TSTRIPPED const TCHAR *GetControllerName(TINT a_iController)
+{
+    switch (a_iController) {
+    case 0:
+        return "Input Device 1";
+    case 1:
+        return "Input Device 2";
+    default:
+        return "Invalid Device Name";
+    }
+}
+
+TINT TUnk80135098::GetNumPads()
+{
+    TInputInterface *pInterface = TInputInterface::GetSingleton();
+    const TClass *pClass = &TInputGCDeviceController::ms_oClass;
+    if (pClass == TNULL)
+        return 1;
+
+    TINT iDevice = 0;
+    TINT iCount = 0;
+    TInputDevice *pDevice;
+    while ((pDevice = pInterface->GetDeviceByIndex(pClass, iDevice++)) != TNULL) {
+        if (pDevice->IsEnabled())
+            iCount++;
+    }
+    return iCount;
+}
+
+TINT TUnk80135098::Unk7F00A198()
+{
+    TINT iCount = 0;
+    for (TINT i = 0; i < NUM_CONTROLLERS; i++) {
+        if (m_aUnk4[i].IsUsed() == TTRUE)
+            iCount++;
+    }
+    return iCount;
+}
+
+TBOOL TUnk80135098::Unk7F00A1D8(TINT a_iAction, ActionMap *a_pActions, void *a_pController)
+{
+    ActionMap::Iterator it = a_pActions->Find(a_iAction);
+    if (it != a_pActions->End()) {
+        Buttons oButtons = it->GetSecond();
+        Buttons::Iterator itButton = oButtons.Begin();
+        Buttons::Iterator itEnd = oButtons.End();
+        for (; itButton != itEnd; ++itButton) {
+            if (((TInputDevice *)a_pController)->IsDown(itButton.Value()) == TTRUE) {
+                m_pLastController = a_pController;
+                return TTRUE;
+            }
+        }
+    }
+    return TFALSE;
+}
+
+void TUnk80135098::Unk7F00A374(TINT a_iUnk)
+{
+    m_iUnk134 = a_iUnk;
+}
+
+TBOOL TUnk80135098::Unk7F00A37C(TUnk80135098Controller *a_pController)
+{
+    TBOOL bOnlyOne = m_oUnk138.GetPointer() != TNULL;
+    if (!bOnlyOne)
+        return TTRUE;
+    return a_pController->GetPointer() == m_oUnk138.GetPointer();
+}
+
+void TUnk80135098::Unk7F00A3B4(TINT a_iValue)
+{
+    Unk7F00A3E4(a_iValue ? TTRUE : TFALSE);
+}
+
+void TUnk80135098::Unk7F00A3E4(TINT a_iValue)
+{
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8154(a_iValue);
+    m_iUnk144 = a_iValue;
+    for (TINT i = 0; i < NUM_CONTROLLERS; i++)
+        m_aUnk148[i] = a_iValue;
+}
+
+void TUnk80135098::Unk7F00A444(TINT a_iIndex, TINT a_iValue)
+{
+    m_aUnk148[a_iIndex] = a_iValue;
+}
+
+TINT TUnk80135098::Unk7F00A454(TINT a_iIndex)
+{
+    return m_aUnk148[a_iIndex];
+}
+
+void TUnk80135098::Unk7F00A464()
+{
+    for (TINT i = 0; i < NUM_CONTROLLERS; i++)
+        m_aUnk148[i] = m_iUnk144;
+}
+
+TUnk80135098Controller *TUnk80135098::Unk7F00A484(void *a_pDevice)
+{
+    TUnk80135098Controller *pController = m_aUnk4;
+    for (TINT i = 0; i < NUM_CONTROLLERS; i++, pController++) {
+        if (a_pDevice == pController->GetPointer())
+            return pController;
+    }
+    return TNULL;
+}
+
+TUnk80135098Controller *TUnk80135098::Unk7F00A4B0(TINT a_iIndex)
+{
+    return &m_aUnk4[a_iIndex];
+}
+
+template <> TUnk801350A0::Iterator TUnk801350A0::End()
+{
+    return Iterator(m_iNumElements, this);
+}
+
+template <> TUnk801350A0::Iterator TUnk801350A0::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <> TUnk801350A0::Iterator TUnk801350A0::Find(const TUnk80135098Controller &a_rItem)
+{
+    Iterator it;
+    for (it = Begin(); it != End(); ++it) {
+        if (it.Value() == a_rItem)
+            return it;
+    }
+    return End();
+}
+
+template <> void TUnk801350A0::PushBack(const TUnk80135098Controller &a_rItem)
+{
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
+}
+
+template <> TUnk801350A0::Iterator TUnk801350A0::Erase(const Iterator &a_rIterator)
+{
+    for (TINT i = a_rIterator.m_iIndex; i < m_iNumElements - 1; i++)
+        m_aItems[i] = m_aItems[i + 1];
+
+    m_aItems[m_iNumElements - 1] = TUnk80135098Controller();
+    m_iNumElements--;
+    return Iterator(a_rIterator.m_iIndex, this);
+}
+
+template <> void TUnk801350A0::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        m_aItems[i] = TUnk80135098Controller();
+
+    m_iNumElements = 0;
+}

@@ -3,6 +3,7 @@
 
 #pragma interface
 
+#include "toshi/TMemory.h"
 #include "toshi/TThread.h"
 #include "toshi/TFifo.h"
 #include "toshi/TSemaphore.h"
@@ -31,8 +32,8 @@ public:
 
     void Init(TTRB *a_pTRB, const TCHAR *a_szFileName);
 
-    TTRB *m_pTRB;           // 0xC
-    TCHAR m_szFileName[64]; // 0x10
+    TTRB *m_pTRB;            // 0xC
+    TCHAR m_szFileName[128]; // 0x10
 };
 
 class TFileStream : public TThread {

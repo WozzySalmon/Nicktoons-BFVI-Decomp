@@ -8,7 +8,7 @@
 #include "game/ASoundManager.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F086C1C.h"
@@ -22,7 +22,6 @@
 #include "toshi/TStringManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TDEFINE_CLASS(APropHint, AProp, 0x10000, 16);
@@ -151,7 +150,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
     if (m_bAsking && m_iAnswer) {
-        lbl_800AD55C.Unk7F004CA0(0);
+        g_oTheApp.SetPaused(0);
         m_bAsking = TFALSE;
         if (m_iAnswer == 1) {
             TUnk7F0CB7D4::Unk7F0CBAC4(this);
@@ -248,7 +247,7 @@ void APropHint::Unk7F0CBAC4(ABaseEntity *a_pEntity)
     if (m_iQuestion < 0) {
         TUnk7F0CB7D4::Unk7F0CBAC4(a_pEntity);
     } else {
-        lbl_800AD55C.Unk7F004CA0(1);
+        g_oTheApp.SetPaused(1);
         lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),
                                                                            T2Locale::ms_pSingleton->GetString(50), &m_iAnswer, TTRUE));
         m_bAsking = TTRUE;

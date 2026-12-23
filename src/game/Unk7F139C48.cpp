@@ -1,6 +1,7 @@
 // APickup, the base of what the players can pick up (OpenToshi's).
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AApplication.h"
 #include "game/ACollisionFunctor.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityParams.h"
@@ -19,12 +20,6 @@
 #include "game/TUnk8013558C.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
-
-struct TUnk800AD594 {
-    TBOOL m_bGamePaused; // 0x0
-    TUINT8 m_aUnk04[0x8];
-};
-extern TUnk800AD594 g_oUnk800AD594 __asm__("lbl_800AD594");
 
 inline TUnk7F082750 *APickup::GetCollisionObject() { return m_pCollision; }
 inline void APickup::OnDropFinished() {}
@@ -155,7 +150,7 @@ TVector4 APickup::GetBasePosition()
 
 void APickup::Tick(TFLOAT a_fDeltaTime)
 {
-    if (!g_oUnk800AD594.m_bGamePaused) {
+    if (!g_oTheApp.m_bPaused) {
         switch (m_uiPickupState) {
         case PICKUPSTATE_Dropping:
             UpdateDrop(a_fDeltaTime);

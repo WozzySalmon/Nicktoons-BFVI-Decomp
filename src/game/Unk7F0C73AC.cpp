@@ -3,28 +3,27 @@
 #include <new>
 #include "game/GameWorld.h"
 #include "game/TUnk7F0C73AC.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 #include "game/TUnk80135530.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TString8.h"
 
-extern TUnk80135080 *lbl_80135080;
 
 TUnk7F0C73AC::TUnk7F0C73AC(const TCHAR *a_szPath)
     : m_pUnk00(TNULL), m_pTRB04(TNULL), m_eState(STATE_Loading), m_pData(TNULL), m_iNumCreated(0)
 {
     m_pTRB04 = new TTRB();
-    m_pUnk00 = lbl_80135080->Unk7F005464(3);
+    m_pUnk00 = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
 
     TString8 strPath(a_szPath);
     strPath += "LevelData.trb";
-    m_pUnk00->Unk7F0063A0(m_pTRB04, strPath.GetBuffer());
-    lbl_80135080->Unk7F005838(m_pUnk00);
+    m_pUnk00->InitJob(m_pTRB04, strPath.GetBuffer());
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pUnk00);
 }
 
 TUnk7F0C73AC::~TUnk7F0C73AC()
 {
-    lbl_80135080->Unk7F005490(m_pUnk00);
+    AAssetStreaming::ms_pSingleton->FreeJob(m_pUnk00);
     delete m_pTRB04;
 }
 
@@ -32,7 +31,7 @@ TBOOL TUnk7F0C73AC::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_Loading:
-        if (m_pUnk00->m_pUnk08) {
+        if (m_pUnk00->IsFinished()) {
             m_eState = STATE_Creating;
             m_pData = (Data *)m_pTRB04->GetSymbolAddress("Main");
             if (m_pData->m_iNumEntities == 0)
@@ -45,7 +44,7 @@ TBOOL TUnk7F0C73AC::Update(TFLOAT a_fDeltaTime)
         oTimer.Update();
         TFLOAT fTime = 0.0f;
         do {
-            if (lbl_80135080->Unk7F005708())
+            if (AAssetStreaming::ms_pSingleton->HasActiveJobs())
                 break;
             AEntityParams *pProperties = &m_pData->m_pEntities[m_iNumCreated++];
             ABaseEntity *pEntity = lbl_8013552C->Unk7F0C521C(pProperties->m_szClass);

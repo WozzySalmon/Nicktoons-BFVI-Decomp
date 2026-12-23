@@ -7,7 +7,7 @@
 #include "toshi/TMath.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F12385CPair.h"
-#include "game/TUnk7F005200.h"
+#include "game/TUnk80135098.h"
 #include "game/TUnk7F090D4C.h"
 #include "game/APickupData.h"
 #include "game/TUnk7F10E30CEntry.h"
@@ -26,9 +26,8 @@ struct TUnk80135580 {
 
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
 
-extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
-TINT fn_7F00AA0C(void *a_pUnk) __asm__("Unk7F00AA0C__12TUnk80135098P12TInputDevice");
 TFLOAT fn_7F0FE5D0() __asm__("fn_7F0FE5D0");
 
 extern TINT lbl_800CDD60[] __asm__("lbl_800CDD60");
@@ -151,7 +150,7 @@ void TUnk7F10E30CEntry::Unk7F0FEBB0(TFLOAT a_fUnk)
 void TUnk7F10E30CEntry::Unk7F0FEC44()
 {
     if (m_oPair.IsValid() == TTRUE)
-        Unk7F0FECA8(lbl_80135098->Unk7F00A454(fn_7F00AA0C(m_oPair.m_pUnk0)));
+        Unk7F0FECA8(lbl_80135098->Unk7F00A454(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oPair.m_pUnk0)));
 }
 
 void TUnk7F10E30CEntry::Unk7F0FE470()
@@ -175,7 +174,7 @@ void TUnk7F10E30CEntry::Unk7F0FE55C(TFLOAT a_fUnk)
 
 void TUnk7F10E30CEntry::Unk7F0FECA8(TINT a_iValue)
 {
-    lbl_80135098->Unk7F00A444(fn_7F00AA0C(m_oPair.m_pUnk0), a_iValue);
+    lbl_80135098->Unk7F00A444(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oPair.m_pUnk0), a_iValue);
     if (a_iValue == 0) {
         m_iUnk124 = 0xe;
         m_iUnk120 = 0xd;

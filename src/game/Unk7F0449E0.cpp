@@ -167,7 +167,7 @@ void fn_7F045014()
 
 TINT ABaseMenuState::Unk7F045B0C()
 {
-    return !lbl_80135098->m_aUnk14.Unk7F005090();
+    return !lbl_80135098->m_aUnk14.IsEmpty();
 }
 
 void ABaseMenuState::Unk7F045AF8()

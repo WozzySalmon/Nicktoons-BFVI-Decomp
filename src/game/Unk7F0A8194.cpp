@@ -7,7 +7,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F00C870.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk7F005200.h"
+#include "game/TUnk80135098.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"
 
@@ -17,7 +17,7 @@ void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 
 TDEFINE_CLASS_NORUNTIME(SaveLoad, AGameState, 0x10000, 1);
 
-extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 SaveLoad::SaveLoad()
     : m_iUnk2C(0)

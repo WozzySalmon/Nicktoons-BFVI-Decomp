@@ -2,6 +2,7 @@
 // CheatTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AApplication.h"
 #include "game/ACheatsEntryMenuState.h"
 #include "game/ACheatsMenuState.h"
 #include "game/PoolBlocks.h"
@@ -17,7 +18,6 @@
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 
 class CheatTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -34,7 +34,7 @@ public:
 TDEFINE_CLASS(ACheatsMenuState, ABaseMenuState, 0x10000, 4);
 TDEFINE_CLASS_NORUNTIME(CheatTrySavingState, SaveLoadSKU, 0x10000, 1);
 
-CheatTrySavingState::CheatTrySavingState(ACheatsMenuState *a_pMenu) : SaveLoadSKU(lbl_800AD584[0], TTRUE)
+CheatTrySavingState::CheatTrySavingState(ACheatsMenuState *a_pMenu) : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
 {
     m_pMenu = a_pMenu;
 }

@@ -1,6 +1,8 @@
 // APickupManager, what the players have collected and the spin of the pickups.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AApplication.h"
+#include "game/TUnk7F0A7C60.h"
 #include "game/APickupData.h"
 #include "game/APickupManager.h"
 #include "game/TUnk7F0B070C.h"
@@ -9,15 +11,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 
-// The game that is saved.
-class TUnk800AD588 {
-public:
-    TUINT8 m_aUnk[0x1c];
-    TINT m_aaiCounts[APickupManager::NUM_PICKUP_TYPES][APickupManager::NUM_PLAYERS]; // 0x1C
-    TUINT16 m_au16UnkCC[4];
-};
-
-extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
 
 APickupManager::APickupManager()
@@ -41,17 +34,17 @@ APickupManager::~APickupManager()
 
 void APickupManager::LoadCounts()
 {
-    TUnk800AD588 *pOther = lbl_800AD588[0];
+    TUnk7F0A7A5C *pOther = g_oTheApp.m_pUnk2C;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++) {
         for (TINT j = 0; j < NUM_PLAYERS; j++)
             m_aaiCounts[i][j] = pOther->m_aaiCounts[i][j];
     }
 }
 
-void APickupManager::SaveCounts(TUnk800AD588 *a_pOther)
+void APickupManager::SaveCounts(TUnk7F0A7A5C *a_pOther)
 {
     if (a_pOther == TNULL)
-        a_pOther = lbl_800AD588[0];
+        a_pOther = g_oTheApp.m_pUnk2C;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++) {
         for (TINT j = 0; j < NUM_PLAYERS; j++)
             a_pOther->m_aaiCounts[i][j] = m_aaiCounts[i][j];
@@ -70,16 +63,16 @@ void APickupManager::ClearLevelCounts()
 
 void APickupManager::Unk7F13B9BC()
 {
-    TUnk800AD588 *pOther = lbl_800AD588[0];
+    TUnk7F0A7A5C *pOther = g_oTheApp.m_pUnk2C;
     for (TINT i = 0; i < 4; i++) {
         m_au16Unk370[i] = pOther->m_au16UnkCC[i];
     }
 }
 
-void APickupManager::Unk7F13B9EC(TUnk800AD588 *a_pOther)
+void APickupManager::Unk7F13B9EC(TUnk7F0A7A5C *a_pOther)
 {
     if (a_pOther == TNULL) {
-        a_pOther = lbl_800AD588[0];
+        a_pOther = g_oTheApp.m_pUnk2C;
     }
     for (TINT i = 0; i < 4; i++) {
         a_pOther->m_au16UnkCC[i] = m_au16Unk370[i];

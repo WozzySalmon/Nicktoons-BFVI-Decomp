@@ -6,14 +6,13 @@
 #include "toshi/TUtil.h"
 #include "game/AFrontEndSaveStates.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AAutosaveManager.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -43,7 +42,7 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         Unk7F0569BC();
         Unk7F056AB0();
-        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, lbl_800AD55C.m_pUnk28);
+        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
         pSave->Unk24();
         lbl_801351C8->fn_7F0460C0(pSave);
         break;
@@ -62,11 +61,11 @@ void ACreateSaveGameMenuState::Unk7F0569BC()
     rSlot.m_iUnk0 = 1;
     lbl_801352C8->Unk7F08A550(0, &rSlot.m_oUnk4, 1, 0);
     // The file in memory becomes this one, but keeps its settings.
-    TUnk7F0A7F4C oSettings = lbl_800AD55C.m_pUnk28->m_pUnkC->m_oUnk420;
-    lbl_800AD55C.m_pUnk28->Unk7F0A7F20(m_pFile);
-    lbl_800AD55C.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-    TUtil::MemCopy(lbl_800AD55C.m_pUnk2C, &rSlot.m_oUnk4, sizeof(TUnk7F0A7A5C));
-    lbl_800AD55C.Unk7F004F50(0);
+    TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+    g_oTheApp.m_pUnk28->Unk7F0A7F20(m_pFile);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
+    TUtil::MemCopy(g_oTheApp.m_pUnk2C, &rSlot.m_oUnk4, sizeof(TUnk7F0A7A5C));
+    g_oTheApp.SetSlot(0);
 }
 
 void ACreateSaveGameMenuState::Unk7F056AB0()

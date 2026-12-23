@@ -4,7 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F008A70.h"
 #include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
@@ -23,20 +23,19 @@ public:
     TINT m_iUnk2D4; // 0x2D4
 };
 
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 
 TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);
 
 AEndLevelSaveState::AEndLevelSaveState()
-    : SaveLoadSKU(lbl_800AD55C.m_pUnk28, TTRUE), m_iUnk2D4(0)
+    : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE), m_iUnk2D4(0)
 {
 }
 
 void AEndLevelSaveState::OnActivate()
 {
     SaveLoadSKU::OnActivate();
-    lbl_800AD55C.Unk7F004CA0(1);
+    g_oTheApp.SetPaused(1);
 }
 
 void AEndLevelSaveState::OnRemoval()

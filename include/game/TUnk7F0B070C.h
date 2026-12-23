@@ -22,6 +22,7 @@ public:
     TINT Unk7F0B095C(TINT a_iIndex) __asm__("fn_7F0B095C");
     TINT Unk7F0B098C(TINT a_iIndex) __asm__("fn_7F0B098C");
     TINT Unk7F0B09D0(TINT a_iValue) __asm__("fn_7F0B09D0");
+    TBOOL Unk7F0B0A08(const TCHAR *a_szFile) __asm__("fn_7F0B0A08");
     const TCHAR *Unk7F0B0BAC(const TCHAR *a_szPath) __asm__("fn_7F0B0BAC");
     const TCHAR *Unk7F0B0B0C(const TCHAR *a_szPath) __asm__("fn_7F0B0B0C");
 

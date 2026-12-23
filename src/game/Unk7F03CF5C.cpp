@@ -72,7 +72,7 @@ void AConfirmationState::OnDeactivate()
     lbl_80135098->m_oUnk138 = TUnk80135098Controller();
 }
 
-void AConfirmationState::Unk7F03D2F0(const TUnk80135098::TUnk138 &a_rcController)
+void AConfirmationState::Unk7F03D2F0(const TUnk80135098Controller &a_rcController)
 {
     m_oController = a_rcController;
 }

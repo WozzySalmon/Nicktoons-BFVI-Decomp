@@ -6,7 +6,7 @@
 class ABaseEntity;
 class ABaseMenuState;
 class TTRB;
-struct TUnk7F005200;
+class ATRBLoaderJob;
 
 struct TUnk7F0AF39CRecord {
     TINT m_aiUnk[4];
@@ -43,7 +43,7 @@ public:
     void Unk7F0B036C() __asm__("fn_7F0B036C");
 
     TUINT8 m_aUnk00[4];
-    TUnk7F005200 *m_pUnk04;
+    ATRBLoaderJob *m_pUnk04;
     TTRB *m_pUnk08;
     void *m_pMain0C;
     TUnk7F0AF39CRecord *m_pUnk10;

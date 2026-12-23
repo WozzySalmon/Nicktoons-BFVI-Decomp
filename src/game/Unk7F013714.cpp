@@ -1,15 +1,13 @@
 // Unit 0x7F013714-0x7F013A94: TUnk7F013714, the sounds of the debris.
 #include <new>
-#include "game/TUnk7F005200.h"
 #include "game/TUnk7F013714.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 
-extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TUnk7F013714::TUnk7F013714()
@@ -26,20 +24,20 @@ TUnk7F013714::~TUnk7F013714()
 void TUnk7F013714::Load()
 {
     TString8 strPath("data/sound/DebrisSoundData.trb");
-    TUnk7F005200 *pJob = lbl_80135080->Unk7F005464(3);
+    ATRBLoaderJob *pJob = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
     m_pLoadJob = pJob;
-    pJob->Unk7F0063A0(new TTRB(), strPath);
-    lbl_80135080->Unk7F005838(m_pLoadJob);
+    pJob->InitJob(new TTRB(), strPath);
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pLoadJob);
 }
 
 TBOOL TUnk7F013714::IsLoaded()
 {
-    if (m_pLoadJob && m_pLoadJob->m_pUnk08) {
-        m_pTRB = m_pLoadJob->m_pUnk20;
+    if (m_pLoadJob && m_pLoadJob->IsFinished()) {
+        m_pTRB = m_pLoadJob->GetTRB();
         m_pData = static_cast<Data *>(m_pTRB->GetSymbolAddress("DebrisNamesData"));
         if (!m_pData)
             return TFALSE;
-        lbl_80135080->Unk7F005490(m_pLoadJob);
+        AAssetStreaming::ms_pSingleton->FreeJob(m_pLoadJob);
         m_pLoadJob = TNULL;
         CreateTable();
         return TTRUE;

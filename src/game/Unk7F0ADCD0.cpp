@@ -8,7 +8,8 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
 #include "game/T2GUIFont.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
+#include "game/TUnk7F0A7C60.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "toshi/T2Locale.h"
@@ -18,9 +19,7 @@
 
 // The HUD, as far as it is used here.
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 // Its m_pUnk28, the save file.
-extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern TUnk80135098 *lbl_80135098;
 extern TUnk80135224 *lbl_80135224;
 
@@ -35,7 +34,7 @@ public:
 
 TDEFINE_CLASS_NORUNTIME(AAutosaveState, SaveLoadSKU, 0x10000, 1);
 
-AAutosaveState::AAutosaveState() : SaveLoadSKU(lbl_800AD584[0], TTRUE)
+AAutosaveState::AAutosaveState() : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
 {
 }
 
@@ -82,7 +81,7 @@ void AAutosaveManager::OnSaveFinished(TINT a_iResult)
 
 void AAutosaveManager::RestoreSlot()
 {
-    TUtil::MemCopy(&lbl_800AD55C.m_pUnk28->m_pUnkC->GetSlot(lbl_800AD55C.m_iIndex), &m_oBackup, sizeof(m_oBackup));
+    TUtil::MemCopy(&g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex), &m_oBackup, sizeof(m_oBackup));
 }
 
 void AAutosaveManager::CancelSave()
@@ -123,7 +122,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         case -7: {
             RestoreSlot();
             m_eState = STATE_Idle;
-            lbl_800AD55C.Unk7F004CA0(1);
+            g_oTheApp.SetPaused(1);
             GetSingleton()->m_iUnk35C = 1;
             AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
             pMenu->Unk7F050CE4(0x22);
@@ -131,7 +130,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         }
         default: {
             m_eState = STATE_Failed;
-            lbl_800AD55C.Unk7F004CA0(1);
+            g_oTheApp.SetPaused(1);
             AFailedAutosaveMenuState *pMenu = new (g_apPoolBlocks[0]) AFailedAutosaveMenuState();
             pMenu->Unk7F050CE4(0x27);
             break;
@@ -162,10 +161,10 @@ void AAutosaveManager::Save()
     if (m_bEnabled && !AMoviePlayer::GetSingleton()->IsMoviePlaying() && m_eState == STATE_Idle) {
         m_eState = STATE_Start;
         StartFade(ICONSTATE_FadeIn);
-        TUnk7F0A7C28Record &rSlot = lbl_800AD55C.m_pUnk28->m_pUnkC->GetSlot(lbl_800AD55C.m_iIndex);
+        TUnk7F0A7C28Record &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
         TUtil::MemCopy(&m_oBackup, &rSlot, sizeof(m_oBackup));
         rSlot.m_iUnk0 = 1;
-        TUtil::MemCopy(&rSlot.m_oUnk4, lbl_800AD55C.m_pUnk2C, sizeof(rSlot.m_oUnk4));
+        TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(rSlot.m_oUnk4));
     }
 }
 

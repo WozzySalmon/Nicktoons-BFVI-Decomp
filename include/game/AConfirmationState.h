@@ -21,7 +21,7 @@ public:
     virtual void OnDeactivate();
     virtual TINT Unk7F045B0C() { return TTRUE; }
 
-    void Unk7F03D2F0(const TUnk80135098::TUnk138 &a_rcController);
+    void Unk7F03D2F0(const TUnk80135098Controller &a_rcController);
 
     TINT *m_pAnswer;           // 0x15CC
     void *m_pQuestion;         // 0x15D0

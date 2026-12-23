@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TUtil.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
@@ -12,7 +12,6 @@
 #include "game/TUnk80135224.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ALoadGameMenuState::GetClass() const { return &ms_oClass; }
@@ -55,11 +54,11 @@ void ALoadGameMenuState::SetFile(TUnk7F0A7C60 *a_pFile)
 void ALoadGameMenuState::Unk7F05895C(TINT a_iSlot)
 {
     // The file in memory becomes this one, but keeps its settings.
-    TUnk7F0A7F4C oSettings = lbl_800AD55C.m_pUnk28->m_pUnkC->m_oUnk420;
-    lbl_800AD55C.m_pUnk28->Unk7F0A7F20(m_pFile);
-    lbl_800AD55C.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-    TUtil::MemCopy(lbl_800AD55C.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(a_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
-    lbl_800AD55C.Unk7F004F50(a_iSlot);
+    TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+    g_oTheApp.m_pUnk28->Unk7F0A7F20(m_pFile);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
+    TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(a_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
+    g_oTheApp.SetSlot(a_iSlot);
     Unk7F058A40();
     lbl_801352C8->Unk7F08A32C();
 }

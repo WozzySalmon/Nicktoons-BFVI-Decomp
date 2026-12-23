@@ -2,23 +2,12 @@
 // (include/game/ASoundManager.h), which the rest of the game calls.
 
 #include <new>
+#include "game/AApplication.h"
 #include "game/ASimpleVOManager.h"
 #include "game/ASoundManager.h"
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F0A7C60.h"
 
-// The game's save data, with the options at 0x420.
-struct TUnk7F0158A8Save {
-    TUINT8 m_aUnk000[0x420];
-    TUnk7F0A7F4C m_oOptions; // 0x420
-};
-
-struct TUnk7F0158A8App {
-    TUINT8 m_aUnk00[0xC];
-    TUnk7F0158A8Save *m_pSave; // 0xC
-};
-
-extern TUnk7F0158A8App *lbl_800AD584[];
 
 TINT fn_7F0158A8(const TCHAR *a_szName)
 {
@@ -92,14 +81,14 @@ void fn_7F015B5C(TINT a_iUnk)
 // The volumes of the options menu: the music's...
 void fn_7F015B84(TFLOAT a_fVolume)
 {
-    lbl_800AD584[0]->m_pSave->m_oOptions.Unk7F0A8128(a_fVolume);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8128(a_fVolume);
     ASoundManager::GetSingleton()->Unk7F0177F0(2, a_fVolume, 0.0f);
 }
 
 // ...the effects'...
 void fn_7F015BD8(TFLOAT a_fVolume)
 {
-    lbl_800AD584[0]->m_pSave->m_oOptions.Unk7F0A8118(a_fVolume);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8118(a_fVolume);
     ASoundManager::GetSingleton()->Unk7F0177F0(3, a_fVolume, 0.0f);
     ASoundManager::GetSingleton()->Unk7F0177F0(0, a_fVolume, 0.0f);
 }
@@ -107,7 +96,7 @@ void fn_7F015BD8(TFLOAT a_fVolume)
 // ...and the speech's.
 void fn_7F015C48(TFLOAT a_fVolume)
 {
-    lbl_800AD584[0]->m_pSave->m_oOptions.Unk7F0A8120(a_fVolume);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8120(a_fVolume);
     ASoundManager::GetSingleton()->Unk7F0177F0(4, a_fVolume, 0.0f);
     ASimpleVOManager::ms_pSingleton->SetVolume(a_fVolume);
 }
@@ -222,7 +211,7 @@ void fn_7F015F7C(TINT a_iMode)
         pManager->Unk7F019E24(4);
         break;
     }
-    lbl_800AD584[0]->m_pSave->m_oOptions.Unk7F0A8130(a_iMode);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8130(a_iMode);
 }
 
 TINT fn_7F015FEC()

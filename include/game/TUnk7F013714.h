@@ -6,7 +6,7 @@
 #include "toshi/THashTable.h"
 
 class TTRB;
-class TUnk7F005200;
+class ATRBLoaderJob;
 
 // The sounds of the debris, from data/sound/DebrisSoundData.trb: a list of
 // names with one sound for each bonus level.
@@ -38,7 +38,7 @@ public:
 
     static TUnk7F013714 *ms_pSingleton __asm__("lbl_801350C8");
 
-    TUnk7F005200 *m_pLoadJob; // 0x4
+    ATRBLoaderJob *m_pLoadJob; // 0x4
     TTRB *m_pTRB;             // 0x8
     Data *m_pData;            // 0xC
     THashTable m_oNames;      // 0x10

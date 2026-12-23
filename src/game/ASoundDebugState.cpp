@@ -13,7 +13,7 @@
 #include "game/GameWorld.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUIFont.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
@@ -25,7 +25,6 @@
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 // The time since the sound test last made its texts.
 extern TFLOAT lbl_801350CC __asm__("lbl_801350CC");
@@ -336,7 +335,7 @@ static TFLOAT UnkStripped2()
 void ASoundDebugState::OnRemoval()
 {
     m_oList.RemoveSelf();
-    lbl_800AD55C.Unk7F004CA0(0);
+    g_oTheApp.SetPaused(0);
     AGameState::OnRemoval();
 }
 

@@ -1,6 +1,8 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/AApplication.h"
+#include "game/TUnk7F0A7C60.h"
 #include "game/TUnk7F00C870.h"
 #include "game/ACutSceneBrowserState.h"
 #include "game/AFrontEndMovieState.h"
@@ -15,30 +17,16 @@
 #include "game/ASoundManager.h"
 #include "game/AMoviePlayer.h"
 #include "game/ALocaleManager.h"
-#include "game/AGameState.h"
+#include "game/AAppInitState.h"
 #include "game/ARenderer.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk80196104.h"
 #include "game/T2GUIFontManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk7F05023C.h"
-
-class AAppInitState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AAppInitState();
-
-    AAppInitState() __asm__("fn_7F03C3F8");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F03C508");
-    virtual void OnInsertion() __asm__("fn_7F03C4C0");
-    virtual void OnRemoval() __asm__("fn_7F03C908");
-
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-};
 
 class TUnk7F04229C : public AGameState {
 public:
@@ -60,13 +48,6 @@ public:
     AHealthMenuState() __asm__("__16AHealthMenuState");
 
     TUINT8 m_aUnk[0x8];
-};
-
-class TUnk800AD55C {
-public:
-    void Unk7F004F58() __asm__("fn_7F004F58");
-
-    TUINT8 m_aUnk[0x28];
 };
 
 class TUnk7F067140 {
@@ -133,12 +114,6 @@ public:
     TUINT8 m_aUnk[0x20];
 };
 
-class TUnk800AD584 {
-public:
-    TUINT8 m_aUnk[0xc];
-    TUnk7F0A7D38 *m_pC;
-};
-
 class TUnk7F0AED7C {
 public:
     TUnk7F0AED7C() __asm__("fn_7F0AED7C");
@@ -193,10 +168,6 @@ public:
 extern TUnk7F067140 *lbl_80135224;
 extern ATextureLibrary *lbl_80135190;
 extern void *lbl_801351C8;
-extern TUnk800AD584 *lbl_800AD584[];
-extern TINT lbl_800AD5B8[];
-extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
-extern TUnk80135080 *lbl_80135080;
 extern TUnk80135134 *lbl_80135134;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F05023C *lbl_801351E8;
@@ -253,9 +224,9 @@ void AAppInitState::OnInsertion()
 
 TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_80135080->Unk7F005708() == 0) {
+    if (AAssetStreaming::ms_pSingleton->HasActiveJobs() == 0) {
         fn_7F0110B0();
-        lbl_800AD55C.Unk7F004F58();
+        g_oTheApp.CreateSaveData();
         lbl_80135224->Unk7F067318();
         lbl_80135134->m_pUnk8->Unk7F02AAD8();
 
@@ -285,7 +256,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
             TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         } while (fn_7F016074() == 1);
         fn_7F015B5C(0xff);
-        TUnk7F0A7F4C &rObj = lbl_800AD584[0]->m_pC->m_oUnk420;
+        TUnk7F0A7F4C &rObj = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
         fn_7F015B84(rObj.m_fUnk8);
         fn_7F015BD8(rObj.m_fUnk0);
         fn_7F015C48(rObj.m_fUnk4);
@@ -327,12 +298,12 @@ void AAppInitState::OnRemoval()
 {
     AGameState::OnRemoval();
 
-    if (lbl_800AD5B8[0] != 0)
+    if (g_oTheApp.m_bModelView != 0)
         fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) TUnk7F04229C());
     else
         fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) AFrontEndMovieState());
 
-    ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(lbl_800AD584[0], 1);
+    ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(g_oTheApp.m_pUnk28, 1);
     pState->Unk27();
     fn_7F0460C0(lbl_801351C8, pState);
 

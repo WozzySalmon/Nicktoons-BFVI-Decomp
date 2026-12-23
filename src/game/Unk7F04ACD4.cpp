@@ -7,7 +7,7 @@
 #include "toshi/TMemory.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F008A70.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 #include "game/TUnk80135098.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F05023C.h"
@@ -81,7 +81,6 @@ extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
-extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 TDEFINE_CLASS_NORUNTIME(AEndLevelMenuState, AGameState, 0x10000, 1);
@@ -99,7 +98,7 @@ TBOOL AEndLevelMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk3C.Unk7F008E50(a_fDeltaTime);
     if (m_iState == 0) {
-        if (lbl_80135080->Unk7F005708())
+        if (AAssetStreaming::ms_pSingleton->HasActiveJobs())
             return AGameState::OnUpdate(a_fDeltaTime);
         Unk7F04AF44();
         Unk7F04AF90();

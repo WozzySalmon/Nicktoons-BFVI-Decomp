@@ -10,7 +10,7 @@
 #include "game/AProp.h"
 #include "game/ATrophyViewerState.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F087668.h"
@@ -22,7 +22,6 @@
 #include "toshi/TString8.h"
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropHUBBuilding : public AProp {
@@ -173,26 +172,26 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     case 10: strLevel = "A2L4"; break;
     case 11: strLevel = "A3L3"; break;
     case INTERACTIONTYPE_Art: {
-        lbl_800AD55C.Unk7F004CA0(1);
+        g_oTheApp.SetPaused(1);
         AArtMenuState *pState = new (g_apPoolBlocks[0]) AArtMenuState();
         pState->Unk7F050CE4(0x11);
         return;
     }
     case INTERACTIONTYPE_CutScenes: {
-        lbl_800AD55C.Unk7F004CA0(1);
+        g_oTheApp.SetPaused(1);
         ACutSceneBrowserState *pState = new (g_apPoolBlocks[0]) ACutSceneBrowserState();
         pState->Unk7F050CE4(0x13);
         return;
     }
     case INTERACTIONTYPE_Trophies:
-        lbl_800AD55C.Unk7F004CA0(1);
+        g_oTheApp.SetPaused(1);
         lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ATrophyViewerState());
         return;
     default:
         return;
     }
     TString8 &rLevel = strLevel;
-    lbl_800AD55C.Unk7F004CA0(1);
+    g_oTheApp.SetPaused(1);
     lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rLevel.m_pBuffer));
 }
 

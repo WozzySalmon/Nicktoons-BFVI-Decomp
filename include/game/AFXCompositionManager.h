@@ -4,7 +4,7 @@
 #include "toshi/TSingleton.h"
 
 class TTRB;
-struct TUnk7F005200;
+class ATRBLoaderJob;
 
 class AFXCompositionManager;
 
@@ -35,7 +35,7 @@ public:
 
     TTRB *GetTRB() const { return m_pTRB; }
 
-    TUnk7F005200 *m_pLoadJob; // 0x4
+    ATRBLoaderJob *m_pLoadJob; // 0x4
     TTRB *m_pTRB;             // 0x8
     void *m_pFXDataList;      // 0xC: "FXData"
 };

@@ -6,7 +6,7 @@
 class AProjectile;
 class AProjectilePool;
 class TTRB;
-class TUnk7F005200;
+class ATRBLoaderJob;
 
 // The projectile types, named after the classes AProjectileManager makes for
 // them.
@@ -72,7 +72,7 @@ public:
     void Tick(TFLOAT a_fDeltaTime);
 
     AProjectilePool *m_apPools[PROJECTILETYPE_Count]; // 0x04
-    TUnk7F005200 *m_pResource;                        // 0x64: while loading
+    ATRBLoaderJob *m_pResource;                        // 0x64: while loading
     TTRB *m_pTRB;                                     // 0x68
     Data *m_pData;                                    // 0x6C
     // 0x70: vtable

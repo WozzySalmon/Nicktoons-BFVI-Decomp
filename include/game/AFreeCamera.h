@@ -16,7 +16,7 @@ public:
     virtual void Unk7F029BF0(TBOOL a_bDisabled) { m_bDisabled = a_bDisabled; }
     virtual TBOOL Unk7F029BF4() { return m_bDisabled; }
     // The controller it listens to.
-    virtual TUnk80135098Slot GetController() { return m_oController; }
+    virtual TUnk80135098Controller GetController() { return m_oController; }
 
     void MoveBackward(TFLOAT a_fDeltaTime);
     void MoveForward(TFLOAT a_fDeltaTime);
@@ -28,7 +28,7 @@ public:
 
     TBOOL m_bDisabled;              // 0x300
     TFLOAT m_fSpeed;                // 0x304
-    TUnk80135098Slot m_oController; // 0x308
+    TUnk80135098Controller m_oController; // 0x308
 };
 
 #endif

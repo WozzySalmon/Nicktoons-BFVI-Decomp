@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk80135224.h"
@@ -24,7 +24,6 @@ public:
 };
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -56,7 +55,7 @@ void AAct3MenuState::OnRemoval()
 {
     TBOOL bLeft = TFALSE;
     if (m_iUnk159C != -1)
-        lbl_800AD55C.m_pUnk28->m_pUnkC->GetSlot(lbl_800AD55C.m_iIndex).m_iUnk0 = 1;
+        g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_iUnk0 = 1;
     switch (m_iUnk159C) {
     case 0:
         bLeft = Unk7F055028();

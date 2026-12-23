@@ -212,13 +212,13 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oInput.Unk7F008E50(a_fDeltaTime);
         if (m_oUnk2C.m_iUnk25C == 3) {
             TUnk7F009830Result oResult = m_oInput.Unk7F009830(1);
-            TBOOL bSamePlayer = oResult.m_oController.m_uiUnk0 == m_oController.m_uiUnk0;
+            TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
             if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {
                 if (m_bLast == TTRUE) {
                     AConfirmationState *pState =
                         new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
                                                                    T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
-                    TUnk80135098::TUnk138 oController = oResult.m_oController;
+                    TUnk80135098Controller oController = oResult.m_oController;
                     pState->Unk7F03D2F0(oController);
                     lbl_801351C8->fn_7F0460C0(pState);
                 } else {

@@ -9,9 +9,8 @@
 #include "game/GameWorld.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F0B070C.h"
-#include "game/TUnk7F005200.h"
-#include "game/TUnk7F004000.h"
-#include "game/TUnk80135080.h"
+#include "game/AApplication.h"
+#include "game/AAssetStreaming.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F086C1C.h"
@@ -117,7 +116,6 @@ void *TUnk7F0AED7C::Unk7F0AF374(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT1
     return static_cast<TUnk7F0AED7C *>(a_pUserData)->Unk7F0AF360(a_uiSize);
 }
 
-extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 
 void TUnk7F0AF39C::Unk7F0AF8CC(TFLOAT a_fValue)
 {
@@ -146,9 +144,7 @@ public:
     TUINT8 m_uiUnk154;
 };
 
-extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 
 TUnk7F0B070C::~TUnk7F0B070C()
@@ -158,7 +154,7 @@ TUnk7F0B070C::~TUnk7F0B070C()
 
 TBOOL TUnk7F0B070C::Unk7F0B08A0(TINT a_iIndex)
 {
-    return (lbl_800AD588[0]->m_uiUnk154 >> a_iIndex) & 1;
+    return (((TUnk800AD588 *)g_oTheApp.m_pUnk2C)->m_uiUnk154 >> a_iIndex) & 1;
 }
 
 TINT TUnk7F0B070C::Unk7F0B09C0(TINT a_iIndex)
@@ -168,7 +164,7 @@ TINT TUnk7F0B070C::Unk7F0B09C0(TINT a_iIndex)
 
 void TUnk7F0B070C::Unk7F0B0C28()
 {
-    lbl_800AD55C.m_pUnk28->m_pUnkC->GetSlot(lbl_800AD55C.m_iIndex).m_oUnk4.m_uiUnk154 = lbl_800AD55C.m_pUnk2C->m_uiUnk154;
+    g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_uiUnk154 = g_oTheApp.m_pUnk2C->m_uiUnk154;
 }
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -189,7 +185,7 @@ TBOOL TUnk7F0AE88C::Unk7F0AEC4C(TFLOAT a_fDelta)
 
 void TUnk7F0AF39C::Unk7F0B0324(ABaseMenuState *a_pState, TINT a_iValue)
 {
-    lbl_800AD55C.Unk7F004CA0(1);
+    g_oTheApp.SetPaused(1);
     a_pState->Unk7F050CE4(a_iValue);
 }
 
@@ -203,9 +199,9 @@ void TUnk7F0AF39C::Unk7F0B0604()
 void TUnk7F0B070C::Unk7F0B08B8(TINT a_iIndex, TBOOL a_bValue)
 {
     if (a_bValue == 1) {
-        lbl_800AD588[0]->m_uiUnk154 |= (1 << a_iIndex);
+        ((TUnk800AD588 *)g_oTheApp.m_pUnk2C)->m_uiUnk154 |= (1 << a_iIndex);
     } else {
-        lbl_800AD588[0]->m_uiUnk154 &= ~(1 << a_iIndex);
+        ((TUnk800AD588 *)g_oTheApp.m_pUnk2C)->m_uiUnk154 &= ~(1 << a_iIndex);
     }
 }
 

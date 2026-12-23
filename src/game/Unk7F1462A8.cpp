@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
+#include "game/AApplication.h"
 #include "game/AAINavigator.h"
 #include "game/ABuildPathJobQueue.h"
 #include "game/AAINode.h"
@@ -15,13 +16,6 @@
 #include "game/TUnk7F0CFlags.h"
 #include "toshi/TMath.h"
 
-// The game's time (0x18 bytes in all).
-struct TUnk800AD5A0 {
-    TFLOAT m_fTime; // 0x0
-    TUINT8 m_aUnk04[0x14];
-};
-
-extern TUnk800AD5A0 lbl_800AD5A0;
 
 // The smallest goal radius of a jump and a climb (squared).
 static TFLOAT s_fMinRadius = 0.1f * 0.1f;
@@ -88,13 +82,13 @@ void AAINavigator::OnReachedGoal()
 TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
 {
     if ((m_uiFlags & 1) == 0) {
-        TFLOAT fNow = lbl_800AD5A0.m_fTime;
+        TFLOAT fNow = g_oTheApp.m_fTime;
         APathfindingComponent *pPathfinding = GetPathfinding(GetEntity());
         m_fSteerEndTime = fNow + 1.2f;
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
         GetPathfinding(GetEntity())->GetSteer()->ResetComponent();
-    } else if (m_fSteerEndTime < lbl_800AD5A0.m_fTime) {
+    } else if (m_fSteerEndTime < g_oTheApp.m_fTime) {
         m_uiFlags &= ~1;
         m_fSteerEndTime = 0.0f;
         return TFALSE;

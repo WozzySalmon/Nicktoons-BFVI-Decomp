@@ -6,12 +6,11 @@
 #include "toshi/TInputInterface.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F18BD34.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AGameState::GetClass() const { return &ms_oClass; }
@@ -67,7 +66,7 @@ AGameState::~AGameState()
 
 TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801351C0 && !lbl_80135080->Unk7F005708())
+    if (lbl_801351C0 && !AAssetStreaming::ms_pSingleton->HasActiveJobs())
         lbl_801351C0->SetVisible(TFALSE);
 
     for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(); it != m_ChildStates.End();) {

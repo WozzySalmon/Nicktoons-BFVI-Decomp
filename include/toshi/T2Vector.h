@@ -78,6 +78,8 @@ public:
         return pItems[a_iIndex];
     }
     T *GetArray() { return m_aItems; }
+    // The first item that equals a_rItem, or the end.
+    Iterator Find(const T &a_rItem);
     Iterator GetIterator(TINT a_iIndex);
     Iterator Erase(const Iterator &a_rIterator);
     // Puts a_rItem at a_itInsertBefore, moving the items from there on up.

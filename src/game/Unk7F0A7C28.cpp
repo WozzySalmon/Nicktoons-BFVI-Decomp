@@ -9,11 +9,11 @@
 #include "game/TUnk7F021D00.h"
 #include "game/TUnk7F00C870.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk7F005200.h"
+#include "game/TUnk80135098.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"
 
-extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 
 void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");

@@ -7,7 +7,7 @@
 
 // A path in the level's data: points with the numbers of the next ones.
 class TTRB;
-class TUnk7F005200;
+class ATRBLoaderJob;
 
 struct TUnk80135554Node {
     TUINT8 m_aUnk00[0x30];
@@ -60,7 +60,7 @@ struct TUnk80135554 {
     void ToggleFlag(TINT a_iPoint, TINT a_iPath) TSTRIPPED;
 
     TUINT8 m_aUnk00[0x4];
-    TUnk7F005200 *m_pJob;       // 0x4: while it is loading
+    ATRBLoaderJob *m_pJob;       // 0x4: while it is loading
     TUnk80135554Data *m_pUnk08;
     TTRB *m_pTRB;               // 0xC
 };

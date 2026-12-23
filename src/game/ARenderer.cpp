@@ -1,6 +1,7 @@
 // The game's renderer (OpenToshi's ARenderer; Unite's game/TUnk7F055728.cpp).
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AApplication.h"
 #include "game/ASkinShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/ASpriteShaderHAL.h"
@@ -38,7 +39,6 @@ extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
 void fn_7F0907A8() __asm__("fn_7F0907A8");
 
-extern TBOOL lbl_800AD590[]; // the application's flag: draw the world
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TModelManager *lbl_80135124;
@@ -106,7 +106,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TBOOL bRenderWorld = lbl_800AD590[0];
+    TBOOL bRenderWorld = g_oTheApp.m_bRenderWorld;
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
     TBOOL bCreated = TTRUE;
     AMoviePlayer *pSingleton = AMoviePlayer::GetSingleton();
@@ -361,7 +361,7 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
 
 void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 {
-    if (lbl_800AD590[0]) {
+    if (g_oTheApp.m_bRenderWorld) {
         lbl_80135128 = 0;
         if (IsCreated(TUnk7F0C54F4::ms_pSingleton))
             TUnk7F0C54F4::ms_pSingleton->Unk7F0C5674();
@@ -390,7 +390,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 
 void ARenderer::RenderFocusModel(TFLOAT a_fDeltaTime)
 {
-    if (lbl_800AD590[0])
+    if (g_oTheApp.m_bRenderWorld)
         lbl_80135130->Unk7F027668(lbl_80135130->m_pUnk4C);
 }
 

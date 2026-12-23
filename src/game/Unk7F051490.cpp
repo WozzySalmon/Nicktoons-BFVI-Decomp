@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
@@ -29,7 +29,6 @@ extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 TClass *AReturnToBaseCampState::GetClass() const { return &ms_oClass; }
 TObject *AReturnToBaseCampState::CreateTObject() { return (TObject *)new AReturnToBaseCampState(); }
@@ -64,9 +63,7 @@ void AReturnToBaseCampState::OnRemoval()
     case 0: {
         ABaseMenuState::OnRemoval();
 
-        TUnk80135098::TUnk138 oZero;
-        oZero.m_uiUnk0 = 0;
-        oZero.m_uiUnk4 = 0;
+        TUnk80135098Controller oZero;
         lbl_80135098->m_oUnk138 = oZero;
 
         TUnk7F086C1C *pUnk = lbl_801352C8;
@@ -75,7 +72,7 @@ void AReturnToBaseCampState::OnRemoval()
         } else {
             lbl_801352C8->Unk7F088B4C();
             lbl_801351E8->Unk7F050D14(0, 0);
-            lbl_800AD55C.Unk7F004CA0(0);
+            g_oTheApp.SetPaused(0);
             return;
         }
         pUnk->Unk7F08A550(pUnk->Unk7F08BEAC(), TNULL, 1, 0);

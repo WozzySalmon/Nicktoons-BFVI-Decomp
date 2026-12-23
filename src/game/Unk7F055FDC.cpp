@@ -5,7 +5,7 @@
 #include "toshi/TString8.h"
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AAutosaveManager.h"
@@ -14,7 +14,6 @@
 #include "game/PoolBlocks.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AConfirmCreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
@@ -65,9 +64,9 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
                 pMenu->m_iUnk15CC = 0;
             pMenu->Unk7F050CE4(0xa);
         } else {
-            lbl_800AD55C.Unk7F004F50(0);
-            lbl_800AD55C.m_pUnk2C->Unk7F0A7AB4();
-            TUnk7F0A7D38 *pData = lbl_800AD55C.m_pUnk28->m_pUnkC;
+            g_oTheApp.SetSlot(0);
+            g_oTheApp.m_pUnk2C->Unk7F0A7AB4();
+            TUnk7F0A7D38 *pData = g_oTheApp.m_pUnk28->m_pUnkC;
             pData->GetSlot(0).m_oUnk4.Unk7F0A7AB4();
             pData->GetSlot(0).m_iUnk0 = iChoice;
             lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);

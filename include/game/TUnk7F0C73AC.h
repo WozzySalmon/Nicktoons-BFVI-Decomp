@@ -2,7 +2,7 @@
 #define GAME_TUNK7F0C73AC_H
 
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F005200.h"
+#include "game/AMainThreadJob.h"
 #include "game/AEntityParams.h"
 #include "toshi/TTRB.h"
 
@@ -28,7 +28,7 @@ public:
         TINT m_iNumEntities;
     };
 
-    TUnk7F005200 *m_pUnk00; // 0x0: the loading of the file
+    ATRBLoaderJob *m_pUnk00; // 0x0: the loading of the file
     TTRB *m_pTRB04;         // 0x4
     TINT m_eState;          // 0x8
     Data *m_pData;          // 0xC

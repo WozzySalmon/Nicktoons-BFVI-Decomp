@@ -8,7 +8,6 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F00C870.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk7F005200.h"
 #include "toshi/TParticleMesh.h"
 #include "toshi/TParticles.h"
 #include "toshi/TTestParticles.h"

@@ -2,6 +2,7 @@
 // InGameOptionsTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AApplication.h"
 #include "game/AAudioSettingsMenuState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/SoundFunctions.h"
@@ -14,7 +15,6 @@
 #include "game/TUnkStateMgr.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 class InGameOptionsTrySavingState : public SaveLoadSKU {
@@ -32,7 +32,7 @@ public:
 TDEFINE_CLASS(AAudioSettingsMenuState, ABaseMenuState, 0x10000, 4);
 TDEFINE_CLASS_NORUNTIME(InGameOptionsTrySavingState, SaveLoadSKU, 0x10000, 1);
 
-InGameOptionsTrySavingState::InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu) : SaveLoadSKU(lbl_800AD584[0], TTRUE)
+InGameOptionsTrySavingState::InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu) : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
 {
     m_pMenu = a_pMenu;
 }
@@ -97,7 +97,7 @@ void AAudioSettingsMenuState::OnInsertion()
     m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[0], TTRUE);
     m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[1], TTRUE);
     m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[2], TTRUE);
-    m_pSubtitlesItem->m_oUnk4BC.Unk7F06B25C(lbl_800AD584[0]->m_pUnkC->m_oUnk420.m_uiUnkF);
+    m_pSubtitlesItem->m_oUnk4BC.Unk7F06B25C(g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF);
 
     m_pVolumeItem1 = m_oUnk2C.Unk7F06BAE8(pVolume1, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
     m_pVolumeItem1->m_oUnk4C0.SetValue(m_fOldVolume1);
@@ -146,7 +146,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F015F7C(iMode);
 
     TINT iSubtitles = m_pSubtitlesItem->GetCurrent();
-    TUnk7F0A7F4C &rSettings = lbl_800AD584[0]->m_pUnkC->m_oUnk420;
+    TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
     if (rSettings.m_uiUnkF != iSubtitles)
         rSettings.Unk7F0A815C(iSubtitles);
 
@@ -220,7 +220,7 @@ void AAudioSettingsMenuState::OnSaved(TBOOL a_bDone)
 void AAudioSettingsMenuState::KeepSettings()
 {
     m_iOldMode = fn_7F015FEC();
-    m_uiOldSubtitles = lbl_800AD584[0]->m_pUnkC->m_oUnk420.m_uiUnkF;
+    m_uiOldSubtitles = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF;
     m_fOldVolume1 = fn_7F015E80();
     m_fOldVolume2 = fn_7F015EA8();
     m_fOldVolume3 = fn_7F015EDC();
@@ -229,7 +229,7 @@ void AAudioSettingsMenuState::KeepSettings()
 void AAudioSettingsMenuState::RestoreSettings()
 {
     fn_7F015F7C(m_iOldMode);
-    lbl_800AD584[0]->m_pUnkC->m_oUnk420.Unk7F0A815C(m_uiOldSubtitles);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A815C(m_uiOldSubtitles);
     fn_7F015B84(m_fOldVolume1);
     fn_7F015BD8(m_fOldVolume2);
     fn_7F015C48(m_fOldVolume3);

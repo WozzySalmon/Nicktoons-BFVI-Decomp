@@ -4,7 +4,7 @@
 #include "game/ACutSceneBrowserState.h"
 #include "game/AMovieState.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F06ListItem.h"
 #include "game/TUnk7F086C1C.h"
@@ -32,7 +32,6 @@ extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TCutsceneData *lbl_801351D0 __asm__("lbl_801351D0");
 extern TTRB *lbl_801351D4 __asm__("lbl_801351D4");
 
@@ -149,7 +148,7 @@ void ACutSceneBrowserState::OnDeactivate()
 
 void ACutSceneBrowserState::OnRemoval()
 {
-    lbl_800AD55C.Unk7F004CA0(0);
+    g_oTheApp.SetPaused(0);
     ABaseMenuState::OnRemoval();
 }
 

@@ -4,7 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F008A70.h"
 #include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"

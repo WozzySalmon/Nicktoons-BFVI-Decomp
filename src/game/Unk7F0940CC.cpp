@@ -2,11 +2,9 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/AFXCompositionManager.h"
-#include "game/TUnk7F005200.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 #include "toshi/TTRB.h"
 
-extern TUnk80135080 *lbl_80135080;
 
 AFXCompositionManager::AFXCompositionManager()
 {
@@ -22,20 +20,20 @@ AFXCompositionManager::~AFXCompositionManager()
 
 TBOOL AFXCompositionManager::Load(const TCHAR *a_szFileName)
 {
-    m_pLoadJob = lbl_80135080->Unk7F005464(3);
-    m_pLoadJob->Unk7F0063A0(new TTRB(), a_szFileName);
-    lbl_80135080->Unk7F005838(m_pLoadJob);
+    m_pLoadJob = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
+    m_pLoadJob->InitJob(new TTRB(), a_szFileName);
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pLoadJob);
     return TTRUE;
 }
 
 TBOOL AFXCompositionManager::IsDoneLoading()
 {
-    if (m_pLoadJob && m_pLoadJob->m_pUnk08) {
-        m_pTRB = m_pLoadJob->m_pUnk20;
+    if (m_pLoadJob && m_pLoadJob->IsFinished()) {
+        m_pTRB = m_pLoadJob->GetTRB();
         m_pFXDataList = m_pTRB->GetSymbolAddress("FXData");
         if (m_pFXDataList == TNULL)
             return TFALSE;
-        lbl_80135080->Unk7F005490(m_pLoadJob);
+        AAssetStreaming::ms_pSingleton->FreeJob(m_pLoadJob);
         m_pLoadJob = TNULL;
         return TTRUE;
     }

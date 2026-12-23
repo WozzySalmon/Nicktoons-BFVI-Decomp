@@ -53,7 +53,7 @@ public:
             m_iNumSteps = 0;
         }
 
-        TUnk80135098Slot *m_pController; // 0x0
+        TUnk80135098Controller *m_pController; // 0x0
         TINT m_iPlayer;                  // 0x4: or -1
         TFLOAT m_fTime;                  // 0x8: what is left; below 0 when it isn't used
         TFLOAT m_fLength;                // 0xC
@@ -82,10 +82,10 @@ public:
     // Whether the controllers can vibrate: all of them, or one.
     void SetEnabled(TBOOL a_bEnabled);
     TBOOL IsMotorEnabled(TINT a_iMotor);
-    TBOOL IsMotorEnabled(TUnk80135098::TUnk138 *a_pController);
+    TBOOL IsMotorEnabled(TUnk80135098Controller *a_pController);
     TBOOL SetMotorEnabled(TBOOL a_bEnabled, TINT a_iMotor);
-    TBOOL SetMotorEnabled(TBOOL a_bEnabled, TUnk80135098::TUnk138 *a_pController);
-    TINT FindMotor(TUnk80135098::TUnk138 *a_pController);
+    TBOOL SetMotorEnabled(TBOOL a_bEnabled, TUnk80135098Controller *a_pController);
+    TINT FindMotor(TUnk80135098Controller *a_pController);
     TUnk7F18B6C0 *AddController(TInputGCDeviceController *a_pController);
     TUnk7F18B6C0 *GetMotor(TInputGCDeviceController *a_pController);
     TUnk7F18B6C0 *GetMotor(TINT a_iMotor);

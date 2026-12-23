@@ -64,9 +64,7 @@ void AConfirmLoadLevelState::OnRemoval()
     case 0: {
         ABaseMenuState::OnRemoval();
 
-        TUnk80135098::TUnk138 oZero;
-        oZero.m_uiUnk0 = 0;
-        oZero.m_uiUnk4 = 0;
+        TUnk80135098Controller oZero;
         lbl_80135098->m_oUnk138 = oZero;
 
         TUnk7F086C1C *pUnk = lbl_801352C8;

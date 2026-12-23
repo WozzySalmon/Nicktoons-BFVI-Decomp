@@ -4,7 +4,7 @@
 #include "game/ASimpleVOManager.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
-#include "toshi/TApplication.h"
+#include "game/AApplication.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TObject.h"
 #include "toshi/TClass.h"
@@ -12,8 +12,6 @@
 #include "game/SaveLoad.h"
 #include "game/AMaterialManager.h"
 #include "game/TUnk7F081788.h"
-
-class TUnk7F004000;
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 
@@ -43,33 +41,6 @@ void fn_7F1ADBA4() __asm__("fn_7F1ADBA4");
 void fn_8002A3C0() __asm__("fn_8002A3C0");
 void fn_80018700(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_80018700");
 
-// The game's application class.
-class TUnk7F004000 : public TApplication {
-public:
-    void Unk7F004CA0(TINT a_iArg) __asm__("fn_7F004CA0");
-    void Unk7F004D68(TINT a_iArgc, TCHAR **a_pszArgv) __asm__("fn_7F004D68");
-    void Unk7F00412C(TBOOL a_bArg) __asm__("fn_7F00412C");
-
-    TINT m_iUnk1C;      // 0x1c
-    TUnk7F004000 *m_pUnk20; // 0x20
-    TUINT8 *m_pUnk24;   // 0x24
-    TUINT8 *m_pUnk28;   // 0x28
-    TUINT8 *m_pUnk2C;   // 0x2c
-    TUINT8 *m_pUnk30;   // 0x30
-    TINT m_iUnk34;      // 0x34
-    TINT m_iUnk38;      // 0x38
-    TINT m_iUnk3C;      // 0x3c
-    TFLOAT m_fUnk40;    // 0x40
-    TFLOAT m_fUnk44;    // 0x44
-    TINT m_iUnk48;      // 0x48
-    TINT m_iUnk4C;      // 0x4c
-    TINT m_iUnk50;      // 0x50
-    TINT m_iUnk54;      // 0x54
-    TINT m_iUnk58;      // 0x58
-    TINT m_iUnk5C;      // 0x5c
-    TINT m_iUnk60;      // 0x60
-};
-
 template <>
 TINT T2Vector<TUnk7F07E208 *, 32>::Size() const
 {
@@ -88,9 +59,9 @@ TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
     return &m_aItems[m_iNumElements++];
 }
 
-void TUnk7F004000::Unk7F004CA0(TINT a_iArg)
+void AApplication::SetPaused(TBOOL a_iArg)
 {
-    m_iUnk38 = a_iArg;
+    m_bPaused = a_iArg;
     TBOOL bCreated = AMaterialManager::ms_pSingleton != TNULL;
     if (bCreated)
         AMaterialManager::ms_pSingleton->m_bPaused = a_iArg;
@@ -114,26 +85,26 @@ void TUnk7F004000::Unk7F004CA0(TINT a_iArg)
     fn_7F015B2C(3, a_iArg);
 }
 
-void TUnk7F004000::Unk7F004D68(TINT a_iArgc, TCHAR **a_pszArgv)
+void AApplication::ParseCommandLine(TINT a_iArgc, TCHAR **a_pszArgv)
 {
     for (TINT i = 0; i < a_iArgc; i++) {
         if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-width") && i + 1 < a_iArgc) {
-            m_iUnk4C = TStringManager::String8ToInt(a_pszArgv[i + 1]);
+            m_iWidth = TStringManager::String8ToInt(a_pszArgv[i + 1]);
         } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-height") && i + 1 < a_iArgc) {
-            m_iUnk50 = TStringManager::String8ToInt(a_pszArgv[i + 1]);
+            m_iHeight = TStringManager::String8ToInt(a_pszArgv[i + 1]);
         } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-fullscreen")) {
-            m_iUnk54 = 1;
+            m_bFullScreen = 1;
         } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-leveleditor")) {
-            m_iUnk58 = 1;
+            m_bLevelEditor = 1;
         } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-modelview")) {
-            m_iUnk5C = 1;
+            m_bModelView = 1;
         } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-fxview")) {
-            m_iUnk60 = 1;
+            m_bFXView = 1;
         }
     }
 }
 
-void TUnk7F004000::Unk7F00412C(TBOOL a_bArg)
+void AApplication::Exit(TBOOL a_bArg)
 {
     TBOOL bStateMgr = lbl_801351C8 != TNULL;
     if (bStateMgr && lbl_801351C8->Unk7F04640C()->IsA(&SaveLoad::ms_oClass) == TTRUE) {

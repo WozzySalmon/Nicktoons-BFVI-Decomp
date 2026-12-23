@@ -2,31 +2,12 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AApplication.h"
+#include "game/TUnk80135098.h"
 #include "game/ATrophyViewerState.h"
 #include "game/TUnk801350BC.h"
 
-class TUnk800AD55C {
-public:
-    void fn_7F004CA0(TINT a_iValue) __asm__("fn_7F004CA0");
-
-    TUINT8 m_aUnk[0x40];
-};
-
-struct TUnk8 {
-    TUnk8(TINT a_iUnk0, TINT a_iUnk4)
-        : m_iUnk0(a_iUnk0), m_iUnk4(a_iUnk4) {}
-
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-};
-
-struct TUnk7F005200 {
-    TUINT8 m_aUnk[0x138];
-    TUnk8 m_oUnk138;
-};
-
-extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
-extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 
 void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
@@ -112,8 +93,8 @@ void ATrophyViewerState::OnRemoval()
         delete m_pUnkA8;
     }
 
-    lbl_800AD55C.fn_7F004CA0(0);
+    g_oTheApp.SetPaused(0);
     Unk7F18C6E4(lbl_80135764 | 9);
-    lbl_80135098->m_oUnk138 = TUnk8(0, 0);
+    lbl_80135098->m_oUnk138 = TUnk80135098Controller();
     AGameState::OnRemoval();
 }

@@ -11,7 +11,7 @@ struct TUnk7F10E30CEntry;
 // What the game keeps of each player.
 struct TUnk7F10E2B8Player {
     TUINT8 m_aUnk00[0x8];
-    TUnk80135098::TUnk138 m_oController; // 0x8
+    TUnk80135098Controller m_oController; // 0x8
     APlayerEntity *m_pPlayer;            // 0x10
     TINT m_iUnk14;                       // 0x14
     TINT m_iUnk18;                       // 0x18
@@ -27,7 +27,7 @@ public:
     // The players' entities, TNULL for those not playing.
     void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("fn_7F10E480");
     // The player with this controller.
-    TUnk7F10E30CEntry *Unk7F10E30C(TUnk80135098::TUnk138 *a_pController) __asm__("fn_7F10E30C");
+    TUnk7F10E30CEntry *Unk7F10E30C(TUnk80135098Controller *a_pController) __asm__("fn_7F10E30C");
     // The player closest to a_rcPosition; only those a human plays with
     // a_bHuman.
     APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman) __asm__("fn_7F10E0E8");

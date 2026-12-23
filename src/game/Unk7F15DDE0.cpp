@@ -8,11 +8,9 @@
 #include "game/AProjectile.h"
 #include "game/AProjectileManager.h"
 #include "game/AProjectilePool.h"
-#include "game/TUnk7F005200.h"
-#include "game/TUnk80135080.h"
+#include "game/AAssetStreaming.h"
 
 // The resource loader.
-extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 
 // The projectile classes, only their sizes and constructors: each is written
 // in its own file.
@@ -77,15 +75,15 @@ AProjectileManager::~AProjectileManager()
 
 void AProjectileManager::Unk7F15DEC8(const TCHAR *a_szFileName)
 {
-    m_pResource = lbl_80135080->Unk7F005464(3);
-    m_pResource->Unk7F0063A0(new TTRB(), a_szFileName);
-    lbl_80135080->Unk7F005838(m_pResource);
+    m_pResource = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
+    m_pResource->InitJob(new TTRB(), a_szFileName);
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pResource);
 }
 
 TBOOL AProjectileManager::Unk7F15DF3C()
 {
-    if (m_pResource != TNULL && m_pResource->m_pUnk08 != TNULL) {
-        m_pTRB = m_pResource->m_pUnk20;
+    if (m_pResource != TNULL && m_pResource->IsFinished()) {
+        m_pTRB = m_pResource->GetTRB();
         m_pData = (Data *)m_pTRB->GetSymbolAddress("Main");
         if (m_pData != TNULL) {
             TParticleEffectManager *pEffectManager = TParticleSystem::GetSingleton()->GetEffectManager();
@@ -94,7 +92,7 @@ TBOOL AProjectileManager::Unk7F15DF3C()
                     m_pData->m_aTypes[i].m_iParticleEffect =
                         pEffectManager->FindEffect(m_pData->m_aTypes[i].m_szParticleEffect);
             }
-            lbl_80135080->Unk7F005490(m_pResource);
+            AAssetStreaming::ms_pSingleton->FreeJob(m_pResource);
             m_pResource = TNULL;
             return TTRUE;
         }

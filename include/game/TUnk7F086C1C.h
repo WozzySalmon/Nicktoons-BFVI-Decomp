@@ -29,6 +29,7 @@ public:
     TINT GetLevelIndex(const TString8 &a_rcLevel) { return Unk7F08B0C0(a_rcLevel); }
     TBOOL Unk7F08BE50() __asm__("fn_7F08BE50");
     TINT Unk7F08BEAC() __asm__("fn_7F08BEAC");
+    TBOOL Unk7F089F78() __asm__("fn_7F089F78");
     void Unk7F08A32C() __asm__("fn_7F08A32C");
     void Unk7F08A550(TINT a_iArg1, TUnk7F0A7A5C *a_pGame, TINT a_iArg3, TINT a_iArg4) __asm__("fn_7F08A550");
     void Unk7F08AAC8() __asm__("fn_7F08AAC8");
@@ -57,7 +58,9 @@ public:
 
     TUINT8 m_aUnk00[0x3D8];
     TINT m_iUnk3D8; // 0x3D8: the bonus level
-    TUINT8 m_aUnk3DC[0x494 - 0x3DC];
+    TUINT8 m_aUnk3DC[0x42C - 0x3DC];
+    TINT m_iUnk42C; // 0x42C: 1 in a level
+    TUINT8 m_aUnk430[0x494 - 0x430];
     TINT m_iUnk494; // 0x494
 };
 

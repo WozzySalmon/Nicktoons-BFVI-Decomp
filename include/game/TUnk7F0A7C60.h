@@ -61,8 +61,8 @@ class TUnk7F0A7A5C : public TUnk7F0A79E0 {
 public:
     TUnk7F0A7A5C() __asm__("fn_7F0A7A5C");
 
-    TINT m_aiUnk1C[44];     // 0x1C
-    TUINT8 m_aUnkCC[8];     // 0xCC
+    TINT m_aaiCounts[22][2]; // 0x1C: the pickups of each type that each player has
+    TUINT16 m_au16UnkCC[4]; // 0xCC
     TINT m_iUnkD4;          // 0xD4
     TUINT8 m_auiUnkD8[13];  // 0xD8
     TUINT8 m_aUnkE5[3];     // 0xE5

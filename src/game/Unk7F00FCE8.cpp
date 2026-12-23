@@ -1,5 +1,6 @@
 // The game's start.
 #include <new>
+#include "game/AApplication.h"
 #include "game/PoolBlocks.h"
 #include "toshi/TApplication.h"
 #include "toshi/TFreeList.h"
@@ -19,7 +20,6 @@ extern void (*lbl_801356C0)(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUIN
 extern T2Allocator *(*lbl_801356E4)();
 extern T2Allocator *(*lbl_801356EC)();
 
-extern TApplication lbl_800AD55C __asm__("lbl_800AD55C"); // the game's application
 
 TBOOL fn_7F00FCE8(TClass *a_pClass, void *a_pData) __asm__("fn_7F00FCE8");
 TBOOL fn_7F00FCE8(TClass *a_pClass, void *a_pData)
@@ -37,9 +37,9 @@ int fn_7F00FD28(int argc, char **argv)
     TUtil::ToshiCreate("", 0, 0);
     lbl_801356C0 = fn_7F021144;
     fn_7F00DAF8();
-    if (lbl_800AD55C.Create("NickToons06 - (c) Blue Tongue Software", argc, argv) == TTRUE) {
+    if (g_oTheApp.Create("NickToons06 - (c) Blue Tongue Software", argc, argv) == TTRUE) {
         TMemory::DebugPrintHALMemInfo(TNULL);
-        lbl_800AD55C.Execute();
+        g_oTheApp.Execute();
     }
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, fn_7F00FCE8, TNULL);
     TFreeList::DeinitialiseAll();

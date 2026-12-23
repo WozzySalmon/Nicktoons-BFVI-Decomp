@@ -17,10 +17,55 @@ game/Unk7F004000.cpp:
 	.dtors      start:0x7F1EB784 end:0x7F1EB788
 	.rodata     start:0x800437F8 end:0x800438C0
 
-game/Unk7F005200.cpp:
-	.vmtext     start:0x7F005200 end:0x7F00A754
+game/AAssetStreaming.cpp:
+	.vmtext     start:0x7F005200 end:0x7F005B34
+	.rodata     start:0x800438C0 end:0x80043910
+	.sdata      start:0x80135080 end:0x80135084
+
+game/AMainThreadJob.cpp:
+	.vmtext     start:0x7F005B34 end:0x7F006554
+	.rodata     start:0x80043910 end:0x80043AF0
+
+game/Unk7F006554.cpp:
+	.vmtext     start:0x7F006554 end:0x7F0065B4
+	.rodata     start:0x80043AF0 end:0x80043B00
+
+game/TUnk7F0065B4.cpp:
+	.vmtext     start:0x7F0065B4 end:0x7F0079CC
+	.rodata     start:0x80043B00 end:0x80043BE8
+	.sdata      start:0x80135084 end:0x8013508C
+
+game/TUnk7F0079CC.cpp:
+	.vmtext     start:0x7F0079CC end:0x7F00872C
+	.rodata     start:0x80043BE8 end:0x80043CE0
+	.bss        start:0x800AD5C0 end:0x800AD6C0
+	.sdata      start:0x8013508C end:0x80135094
+
+game/Unk7F00872C.cpp:
+	.vmtext     start:0x7F00872C end:0x7F008A70
+	.rodata     start:0x80043CE0 end:0x80043D30
+
+game/Unk80043D30.cpp:
+	.rodata     start:0x80043D30 end:0x80043D40
+
+game/TUnk7F008A70.cpp:
+	.vmtext     start:0x7F008A70 end:0x7F00976C
+	.rodata     start:0x80043D40 end:0x80043D70
+
+game/Unk7F00976C.cpp:
+	.vmtext     start:0x7F00976C end:0x7F009968
+	.rodata     start:0x80043D70 end:0x80043D7C
+
+game/TUnk7F009968.cpp:
+	.vmtext     start:0x7F009968 end:0x7F009D30
+	.rodata     start:0x80043D7C end:0x80043D88
+
+game/TUnk80135098.cpp:
+	.vmtext     start:0x7F009D30 end:0x7F00A754
 	.ctors      start:0x7F1EB228 end:0x7F1EB22C
-	.rodata     start:0x800438C0 end:0x80043DF8
+	.rodata     start:0x80043D88 end:0x80043DF8
+	.sdata      start:0x80135098 end:0x8013509C
+	.sbss       start:0x8013618C end:0x80136194
 
 game/Unk7F00A754.cpp:
 	.vmtext     start:0x7F00A754 end:0x7F00AB2C

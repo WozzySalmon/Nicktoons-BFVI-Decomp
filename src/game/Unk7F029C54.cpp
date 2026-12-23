@@ -59,11 +59,8 @@ void TUnk80135134::Unk7F029E38()
 
 TDEFINE_CLASS(AFreeCamera, ACamera, 0x10001, 16);
 
-AFreeCamera::AFreeCamera()
+AFreeCamera::AFreeCamera() : m_bDisabled(TFALSE), m_fSpeed(6.0f), m_oController(lbl_80135098->m_aUnk4[0])
 {
-    m_bDisabled = TFALSE;
-    m_fSpeed = 6.0f;
-    m_oController = lbl_80135098->m_aUnk4[0];
 }
 
 AFreeCamera::~AFreeCamera()

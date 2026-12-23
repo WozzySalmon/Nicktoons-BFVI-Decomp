@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
+#include "game/TUnk80135098.h"
 #include "game/ABaseMenuState.h"
 
 extern void *lbl_801351C8 __asm__("lbl_801351C8");
@@ -35,22 +36,9 @@ struct TUnk7F086C1C {
     TINT m_iUnk494;
 };
 
-struct TUnk7F00A3E4Pair {
-    TUnk7F00A3E4Pair(TINT a_iUnk00, TINT a_iUnk04)
-        : m_iUnk00(a_iUnk00), m_iUnk04(a_iUnk04) {}
-
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-};
-
-struct TUnk7F00A3E4 {
-    TUINT8 m_aUnk00[0x138];
-    TUnk7F00A3E4Pair m_oUnk138;
-};
-
 extern TUnk7F065C84Holder *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F00A3E4 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 class TUnk7F06UI {
 public:
@@ -107,7 +95,7 @@ void AInGameQuitState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0: {
-        lbl_80135098->m_oUnk138 = TUnk7F00A3E4Pair(0, 0);
+        lbl_80135098->m_oUnk138 = TUnk80135098Controller();
         TUnk7F086C1C *pUnk = lbl_801352C8;
         if (fn_7F089E9C(pUnk) == 0 && fn_7F08A040(pUnk) == 0)
             fn_7F050D14(lbl_801351E8, 1, 0);

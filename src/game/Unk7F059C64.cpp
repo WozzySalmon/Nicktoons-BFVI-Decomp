@@ -96,7 +96,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
     m_oUnk15EC.Unk7F008E50(a_fDeltaTime);
     if (m_oUnk2C.m_iUnk25C == 3) {
         TUnk7F009830Result oResult = m_oUnk15EC.Unk7F009830(1);
-        TBOOL bSamePlayer = oResult.m_oController.m_uiUnk0 == m_oController.m_uiUnk0;
+        TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
             Unk7F044C88(0);
     }

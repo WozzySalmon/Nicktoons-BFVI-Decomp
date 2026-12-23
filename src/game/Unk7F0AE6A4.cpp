@@ -1,11 +1,11 @@
 // Class ASyncAutosaveState: the TClass object, GetClass, the functions
 // the TClass is built from, the constructor and the two virtual overrides.
 #include <new>
+#include "game/AApplication.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TObject.h"
 #include "game/SaveLoadSKU.h"
 
-extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 
 class ASyncAutosaveState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -19,7 +19,7 @@ public:
 
 TDEFINE_CLASS_NORUNTIME(ASyncAutosaveState, SaveLoadSKU, 0x10000, 1);
 
-ASyncAutosaveState::ASyncAutosaveState() : SaveLoadSKU(lbl_800AD584[0], TTRUE)
+ASyncAutosaveState::ASyncAutosaveState() : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
 {
 }
 

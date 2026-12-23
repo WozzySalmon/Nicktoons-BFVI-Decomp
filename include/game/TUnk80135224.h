@@ -55,6 +55,11 @@ struct TUnk80135224Data {
 };
 
 struct TUnk80135224 {
+    TUnk80135224() __asm__("fn_7F067140");
+    virtual ~TUnk80135224();
+
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F067404");
+    void Unk7F0674FC(TINT a_iUnk) __asm__("fn_7F0674FC");
     // The element the screens are added to.
     TUnk7F18BD34 *Unk7F0676B4() __asm__("Unk7F0676B4__12TUnk7F067140");
     void Unk7F0676BC(TBOOL a_bUnk) __asm__("fn_7F0676BC");

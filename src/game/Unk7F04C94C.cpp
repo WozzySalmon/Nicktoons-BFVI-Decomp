@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AEndOfGameState.h"
-#include "game/TUnk7F004000.h"
+#include "game/AApplication.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
@@ -14,7 +14,6 @@
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 TClass *AEndOfGameState::GetClass() const { return &ms_oClass; }
 TObject *AEndOfGameState::CreateTObject() { return (TObject *)new AEndOfGameState(); }
@@ -48,7 +47,7 @@ void AEndOfGameState::OnRemoval()
 {
     ABaseMenuState::OnRemoval();
     lbl_801352C8->Unk7F08BB20();
-    lbl_800AD55C.Unk7F004CA0(0);
+    g_oTheApp.SetPaused(0);
 }
 
 void AEndOfGameState::OnActivate()
