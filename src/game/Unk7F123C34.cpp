@@ -2,6 +2,7 @@
 // breaks.
 // A copy of the table of APropExplosionFilter is here too.
 #pragma implementation "APropExplosionFilter.h"
+#pragma implementation "TUnk80135554.h"
 
 #include <new>
 #include "toshi/TTextureNames.h"
@@ -598,7 +599,7 @@ TFLOAT APlatformOscillator::Update(TFLOAT a_fDeltaTime)
     return 0.0f;
 }
 
-TUnk80135554Point *TUnk80135554Path::Unk7F126654(TINT a_iIndex)
+inline TUnk80135554Point *TUnk80135554Path::Unk7F126654(TINT a_iIndex)
 {
     return &m_pPoints[a_iIndex];
 }

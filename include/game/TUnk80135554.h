@@ -1,6 +1,8 @@
 #ifndef GAME_TUNK80135554_H
 #define GAME_TUNK80135554_H
 
+#pragma interface
+
 #include "toshi/TVector4.h"
 
 // A path in the level's data: points with the numbers of the next ones.
@@ -13,21 +15,9 @@ struct TUnk80135554Node {
 };
 
 struct TUnk80135554Point {
-    TBOOL IsMarked() const
-    {
-        TBOOL bMarked = TFALSE;
-        if (m_uiFlags & 1)
-            bMarked = TTRUE;
-        return bMarked;
-    }
+    TBOOL IsMarked() const TSTRIPPED;
     // OpenToshi's.
-    void ToggleFlag()
-    {
-        if (!IsMarked())
-            m_uiFlags |= 1;
-        else
-            m_uiFlags &= ~1;
-    }
+    void ToggleFlag() TSTRIPPED;
 
     TUINT32 m_uiFlags;
     TFLOAT m_fWaitTime; // 0x4: how long a platform waits there; negative: until it gets a packet
@@ -43,17 +33,9 @@ struct TUnk80135554Point {
 
 struct TUnk80135554Path {
     // The first marked point, or the first one.
-    TINT FindStart() const
-    {
-        for (TINT i = 0; i < m_iCount; i++) {
-            if (m_pPoints[i].m_uiFlags & 2)
-                return i;
-        }
-        return 0;
-    }
-
-    TUnk80135554Point &GetPoint(TINT a_iIndex) const { return m_pPoints[a_iIndex]; }
-    // The same, not inline.
+    TINT FindStart() const TSTRIPPED;
+    TUnk80135554Point &GetPoint(TINT a_iIndex) const TSTRIPPED;
+    // The same, but never inlined: its one copy is in game/Unk7F123C34.cpp.
     TUnk80135554Point *Unk7F126654(TINT a_iIndex);
 
     TINT m_iCount;
@@ -74,14 +56,43 @@ struct TUnk80135554 {
     // Whether the file is loaded now.
     TBOOL Update();
 
-    TUnk80135554Path &GetPath(TINT a_iIndex) const { return m_pUnk08->m_pUnk04[a_iIndex]; }
-    void ToggleFlag(TINT a_iPoint, TINT a_iPath) { GetPath(a_iPath).GetPoint(a_iPoint).ToggleFlag(); }
+    TUnk80135554Path &GetPath(TINT a_iIndex) const TSTRIPPED;
+    void ToggleFlag(TINT a_iPoint, TINT a_iPath) TSTRIPPED;
 
     TUINT8 m_aUnk00[0x4];
     TUnk7F005200 *m_pJob;       // 0x4: while it is loading
     TUnk80135554Data *m_pUnk08;
     TTRB *m_pTRB;               // 0xC
 };
+
+inline TBOOL TUnk80135554Point::IsMarked() const
+{
+    TBOOL bMarked = TFALSE;
+    if (m_uiFlags & 1)
+        bMarked = TTRUE;
+    return bMarked;
+}
+
+inline void TUnk80135554Point::ToggleFlag()
+{
+    if (!IsMarked())
+        m_uiFlags |= 1;
+    else
+        m_uiFlags &= ~1;
+}
+
+inline TINT TUnk80135554Path::FindStart() const
+{
+    for (TINT i = 0; i < m_iCount; i++) {
+        if (m_pPoints[i].m_uiFlags & 2)
+            return i;
+    }
+    return 0;
+}
+
+inline TUnk80135554Point &TUnk80135554Path::GetPoint(TINT a_iIndex) const { return m_pPoints[a_iIndex]; }
+inline TUnk80135554Path &TUnk80135554::GetPath(TINT a_iIndex) const { return m_pUnk08->m_pUnk04[a_iIndex]; }
+inline void TUnk80135554::ToggleFlag(TINT a_iPoint, TINT a_iPath) { GetPath(a_iPath).GetPoint(a_iPoint).ToggleFlag(); }
 
 extern TUnk80135554 *lbl_80135554 __asm__("lbl_80135554");
 
