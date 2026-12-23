@@ -3,11 +3,34 @@
 
 #include "game/ABaseMenuState.h"
 
-class ACheatsMenuState : public ABaseMenuState {
-public:
-    ACheatsMenuState() __asm__("fn_7F064888");
+class TUnk7F06ListItem;
 
-    TUINT8 m_aUnk15CC[0x18];
+// The menu that turns the cheats on and off (0x15E4 bytes). Code in
+// game/Unk7F064728.cpp.
+class ACheatsMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    enum {
+        NUM_CHEATS = 5
+    };
+
+    ACheatsMenuState();
+    virtual ~ACheatsMenuState();
+
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void ClearItems();
+    // The choice for a cheat that is on or not, and back.
+    TINT GetChoice(TINT a_iOn);
+    TINT GetOn(TINT a_iChoice);
+    // After trying to save.
+    void OnSaved(TBOOL a_bDone);
+
+    TUnk7F06ListItem *m_apItems[NUM_CHEATS]; // 0x15CC: TNULL for a cheat not found yet
+    TINT m_iSaveState;                       // 0x15E0: 1 done, 2 under way
 };
 
 #endif

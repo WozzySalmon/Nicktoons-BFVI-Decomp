@@ -35,6 +35,8 @@ public:
     TINT Unk7F00A198() __asm__("fn_7F00A198");
     TINT Unk7F00A960(TINT a_iUnk) __asm__("fn_7F00A960");
     void Unk7F00A374(TINT a_iUnk);
+    void Unk7F00A3E4(TINT a_iValue) __asm__("fn_7F00A3E4");
+    TUnk80135098Slot *Unk7F00A484(TINT a_iUnk) __asm__("fn_7F00A484");
     void Unk7F00A444(TINT a_iIndex, TINT a_iValue);
     TINT Unk7F00A454(TINT a_iIndex);
     TUnk80135098Slot *Unk7F00A4B0(TINT a_iIndex);
@@ -42,6 +44,10 @@ public:
     void Unk7F00A0E4();
 
     struct TUnk138 {
+        // The controller (TNULL for none), and its index.
+        void *GetPointer() const { return (void *)m_uiUnk0; }
+        TINT GetIndex() const { return m_uiUnk4; }
+
         TUINT32 m_uiUnk0;
         TUINT32 m_uiUnk4;
     };

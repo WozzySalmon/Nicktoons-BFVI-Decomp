@@ -2,24 +2,8 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-#include "toshi/T2DList.h"
-#include "game/TUnk7F008A70.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/ATrophyViewerState.h"
 #include "game/TUnk801350BC.h"
-
-class AGameState {
-public:
-    static TClass ms_oClass;
-    virtual void OnRemoval() __asm__("OnRemoval__10AGameState");
-
-    TUINT8 m_aUnk[0x28];
-};
-
-struct TUnk7F0526ECEntry {
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TUnk7F18BD34 *m_pUnk8;
-};
 
 class TUnk800AD55C {
 public:
@@ -39,32 +23,6 @@ struct TUnk8 {
 struct TUnk7F005200 {
     TUINT8 m_aUnk[0x138];
     TUnk8 m_oUnk138;
-};
-
-class ATrophyViewerState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    ATrophyViewerState() __asm__("fn_7F05275C");
-    virtual void OnRemoval();
-
-    TUINT8 m_aUnk2C[8];
-    TUnk7F18BD34 *m_pUnk34;
-    TUnk7F18BD34 *m_pUnk38;
-    TUnk7F18BD34 m_oUnk3C;
-    TUnk7F18BD34 *m_pUnk90;
-    TUnk7F18BD34 *m_pUnk94;
-    TUnk7F18BD34 *m_pUnk98;
-    TUnk7F18BD34 *m_pUnk9C;
-    TUnk7F18BD34 *m_pUnkA0;
-    TUnk7F18BD34 *m_pUnkA4;
-    TUnk7F18BD34 *m_pUnkA8;
-    TUnk7F18BD34 *m_pUnkAC;
-    TUnk7F0526ECEntry m_aUnkB0[4];
-    TINT m_iUnkE0;
-    TINT m_iUnkE4;
-    TUnk7F008A70 m_oUnkE8;
-    TFLOAT m_fUnk108;
 };
 
 extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");

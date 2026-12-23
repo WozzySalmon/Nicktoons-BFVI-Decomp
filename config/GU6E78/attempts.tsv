@@ -10484,3 +10484,20 @@ Tick__12APickupSolidf	game/APickupSolid	7F13C758	claude	2026-12-23	matched	porte
 StartDying__12APickupSolid	game/APickupSolid	7F13C870	claude	2026-12-23	matched	ported from OpenToshi and the asm
 UpdateFlashes__12APickupSolidf	game/APickupSolid	7F13C8EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
 GetDyingTime__12APickupSolid	game/APickupSolid	7F13CB00	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__28ControllerHelpTrySavingStateP24AControllerHelpMenuState	game/Unk7F04872C	7F0487C0	claude	2026-12-23	matched	written with the real headers
+__24AControllerHelpMenuState	game/Unk7F04872C	7F04888C	claude	2026-12-23	matched	written with the real headers
+OnRemoval__24AControllerHelpMenuState	game/Unk7F04872C	7F048BB4	claude	2026-12-23	matched	written with the real headers
+OnSaved__24AControllerHelpMenuStatei	game/Unk7F04872C	7F048DDC	claude	2026-12-23	matched	written with the real headers
+GetVibrationOn__24AControllerHelpMenuStatei	game/Unk7F04872C	7F048EB0	claude	2026-12-23	matched	written with the real headers
+GetVibration__24AControllerHelpMenuState	game/Unk7F04872C	7F049014	claude	2026-12-23	matched	written with the real headers
+GetLayout__24AControllerHelpMenuState	game/Unk7F04872C	7F049084	claude	2026-12-23	matched	written with the real headers
+__19CheatTrySavingStateP16ACheatsMenuState	game/Unk7F064728	7F0647BC	claude	2026-12-23	matched	written with the real headers
+OnRemoval__19CheatTrySavingState	game/Unk7F064728	7F06480C	claude	2026-12-23	matched	written with the real headers
+__16ACheatsMenuState	game/Unk7F064728	7F064888	claude	2026-12-23	matched	written with the real headers
+OnRemoval__16ACheatsMenuState	game/Unk7F064728	7F064AD4	claude	2026-12-23	matched	written with the real headers
+ClearItems__16ACheatsMenuState	game/Unk7F064728	7F064BAC	claude	2026-12-23	matched	written with the real headers
+GetChoice__16ACheatsMenuStatei	game/Unk7F064728	7F064BD4	claude	2026-12-23	matched	written with the real headers
+GetOn__16ACheatsMenuStatei	game/Unk7F064728	7F064BE8	claude	2026-12-23	matched	written with the real headers
+OnUpdate__16ACheatsMenuStatef	game/Unk7F064728	7F064C14	claude	2026-12-23	matched	written with the real headers
+OnSaved__16ACheatsMenuStatei	game/Unk7F064728	7F064D30	claude	2026-12-23	matched	written with the real headers
+ProcessParams__16APropHUBBuildingP13AEntityParams	game/Unk7F134D3C	7F134E44	claude	2026-12-23	matched	written with the real headers

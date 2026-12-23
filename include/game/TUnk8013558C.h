@@ -6,6 +6,7 @@
 #include "toshi/TVector4.h"
 
 class APlayerEntity;
+struct TUnk7F10E30CEntry;
 
 // What the game keeps of each player.
 struct TUnk7F10E2B8Player {
@@ -25,6 +26,8 @@ public:
     TUnk7F10E2B8Player *Unk7F10E2B8(TINT a_iPlayer) __asm__("fn_7F10E2B8");
     // The players' entities, TNULL for those not playing.
     void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("fn_7F10E480");
+    // The player with this controller.
+    TUnk7F10E30CEntry *Unk7F10E30C(TUnk80135098::TUnk138 *a_pController) __asm__("fn_7F10E30C");
     // The player closest to a_rcPosition; only those a human plays with
     // a_bHuman.
     APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman) __asm__("fn_7F10E0E8");

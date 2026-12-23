@@ -1,0 +1,26 @@
+#ifndef GAME_ACONFIRMLOADLEVELSTATE_H
+#define GAME_ACONFIRMLOADLEVELSTATE_H
+
+#include "game/ABaseMenuState.h"
+#include "toshi/TString8.h"
+
+// Asks whether to go to a level. Code in game/Unk7F03D404.cpp.
+class AConfirmLoadLevelState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AConfirmLoadLevelState();
+    AConfirmLoadLevelState(const TCHAR *a_szLevel);
+    virtual ~AConfirmLoadLevelState();
+
+    virtual TBOOL Unk7F045AFC();
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TINT Unk7F045B0C();
+
+    TString8 m_oUnk15CC; // 0x15CC: the level's name
+};
+
+#endif

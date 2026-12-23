@@ -1,356 +1,141 @@
-// Registers classes AControllerHelpMenuState and ControllerHelpTrySavingState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// AControllerHelpMenuState, the menu with a controller's layout and whether it
+// vibrates, and ControllerHelpTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TStringManager.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AControllerHelpMenuState.h"
+#include "game/SaveLoadSKU.h"
 #include "game/TUnk7F00A754.h"
 #include "game/TUnk7F02EB14.h"
-#include "game/TUnk7F06B4D4.h"
+#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F10E30CEntry.h"
+#include "game/TUnk7F18EC00.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnkStateMgr.h"
+#include "toshi/TStringManager.h"
 
-struct TUnk8 {
-    void *GetPointer() const { return m_pUnk0; }
-    TINT GetValue() const { return m_iUnk4; }
-
-    void *m_pUnk0;
-    TINT m_iUnk4;
-};
-
-struct TUnk800AD584;
-extern TUnk800AD584 *lbl_800AD584 __asm__("lbl_800AD584");
-
-struct TUnk7F005200Pair {
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-};
-
-struct TUnk7F005200 {
-    TUINT8 m_aUnk00[0x4];
-    TUnk7F005200Pair m_aPairs04[2];
-    TUINT8 m_aUnk14[0x138 - 0x14];
-    TUnk8 m_oUnk138;
-    TINT m_iUnk140;
-    TINT m_iUnk144;
-
-    void Unk7F00A3E4(TINT a_iValue) __asm__("fn_7F00A3E4");
-    TUnk7F005200Pair *Unk7F00A484(TINT a_iId) __asm__("fn_7F00A484");
-    TINT Unk7F00A454(TINT a_iIndex) __asm__("Unk7F00A454__12TUnk80135098i");
-};
-
-class TUnk7F10E30CEntry {
-public:
-    void Unk7F0FECA8(TINT a_iValue) __asm__("fn_7F0FECA8");
-
-    TUINT8 m_aUnk[0x120];
-    TINT m_iUnk120;
-    TINT m_iUnk124;
-};
-
-class TUnk7F10E30CManager {
-public:
-    TUnk7F10E30CEntry *Unk7F10E30C(TUnk8 *a_pKey) __asm__("fn_7F10E30C");
-};
-
-class TUnk801351C8 {
-public:
-    void Unk7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
-};
-
-extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
-extern TUnk7F10E30CManager *lbl_8013558C __asm__("lbl_8013558C");
-extern TUnk801351C8 *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
-
-TINT fn_7F00AA0C(void *a_pUnk) __asm__("fn_7F00AA0C");
-
-class TUnk7F18EC00 {
-public:
-    const TWCHAR *Unk7F18ECE0(TINT a_iIndex) __asm__("fn_7F18ECE0");
-};
-
+extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
-struct TUnk7F04872CRes {
-    TUINT8 m_aUnk00[0x34];
-    TUINT8 m_aUnk34[0x1e4 - 0x34];
-    TUINT8 m_aUnk1E4[0x33c - 0x1e4];
-    TUINT8 m_aUnk33C[0x374 - 0x33c];
-    TUINT8 m_aUnk374[0x3ec - 0x374];
-    TUINT8 m_aUnk3EC[0x590 - 0x3ec];
-    TUINT8 m_aUnk590[4];
-};
-
-struct TUnk7F04872CResGlobal {
-    TUINT8 m_aUnk00[0x58];
-    TUnk7F04872CRes *m_pUnk58;
-};
-
-extern TUnk7F04872CResGlobal *lbl_80135224 __asm__("lbl_80135224");
-
-class TUnk7F06ListItem;
-
-class TUnk7F06Slider {
-public:
-    void Unk7F06B25C(TINT a_iValue) __asm__("fn_7F06B25C");
-
-    TUINT8 m_aUnk[0x64];
-};
-
-class TUnk7F06ListItem {
-public:
-    TINT GetCurrent() const { return m_pItems[m_iIndex]; }
-    void Unk7F06E0F8(const TWCHAR *a_pText1, const TWCHAR *a_pText2, TBOOL a_bFlag) __asm__("fn_7F06E0F8");
-    void Unk7F06E0A4(const TWCHAR *a_pText, TBOOL a_bFlag) __asm__("fn_7F06E0A4");
-
-    TUINT8 m_aUnk00[0x4bc];
-    TUnk7F06Slider m_oUnk4BC;
-    TINT *m_pItems;
-    TUINT8 m_aUnk524[0x870 - 0x524];
-    TINT m_iIndex;
-    TINT m_iUnk874;
-};
-
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("__14ABaseMenuState");
-    virtual ~ABaseMenuState();
-    static TClass ms_oClass;
-
-    virtual void Unk7F045094() __asm__("Unk7F045AF8__14ABaseMenuState");
-    virtual void Unk7F04516C() __asm__("Unk7F045AFC__14ABaseMenuState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__14ABaseMenuStatef");
-    virtual void OnInsertion() __asm__("OnInsertion__14ABaseMenuState");
-    virtual void OnRemoval() __asm__("OnRemoval__14ABaseMenuState");
-    virtual void Unk7F045748() __asm__("OnSuspend__10AGameState");
-    virtual void Unk7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void Unk7F044D04() __asm__("OnActivate__14ABaseMenuState");
-    virtual void Unk7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
-    virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TBOOL Unk7F045064() __asm__("Unk7F045B0C__14ABaseMenuState");
-    virtual TINT Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT Unk7F045174() __asm__("Unk7F045174__14ABaseMenuState");
-
-    void Unk7F044DEC() __asm__("Unk7F044DEC__14ABaseMenuState");
-    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
-
-    TUINT8 m_aUnk04[0x28];
-    TUnk7F06B4D4 m_oUnk2C;
-    TUINT8 m_aUnk290[0x130c];
-    TINT m_iUnk159C;
-    TUnk7F008A70 m_oUnk15A0;
-    TINT m_iUnk15C0;
-    TINT m_iUnk15C4;
-    TINT m_iUnk15C8;
-};
-
-class SaveLoadSKU : public TObject {
-public:
-    SaveLoadSKU(TUnk800AD584 *a_pUnk, TBOOL a_bUnk) __asm__("__11SaveLoadSKUP12TUnk7F0A7C60i");
-    virtual ~SaveLoadSKU();
-    static TClass ms_oClass;
-
-    virtual void Unk3() __asm__("Unk7F045AF8__10AGameState");
-    virtual TBOOL Unk4() __asm__("Unk7F045AFC__10AGameState");
-    virtual void OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__11SaveLoadSKUf");
-    virtual void OnInsertion() __asm__("OnInsertion__11SaveLoadSKU");
-    virtual void OnRemoval() __asm__("OnRemoval__11SaveLoadSKU");
-    virtual void Unk8() __asm__("OnSuspend__10AGameState");
-    virtual void Unk9() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void Unk10() __asm__("OnActivate__11SaveLoadSKU");
-    virtual void Unk11() __asm__("OnDeactivate__11SaveLoadSKU");
-    virtual void Unk12() __asm__("Unk7F045B04__10AGameState");
-    virtual void Unk13() __asm__("Unk7F045B0C__10AGameState");
-    virtual void Unk14() __asm__("Unk7F045B14__10AGameState");
-    virtual void Unk15() __asm__("Unk16__11SaveLoadSKU");
-    virtual void Unk16() __asm__("Unk17__11SaveLoadSKU");
-    virtual void Unk17() __asm__("Unk18__11SaveLoadSKU");
-    virtual void Unk18() __asm__("Unk19__11SaveLoadSKU");
-    virtual void Unk19() __asm__("Unk20__11SaveLoadSKU");
-    virtual void Unk20() __asm__("Unk21__11SaveLoadSKU");
-    virtual void Unk21() __asm__("Unk22__11SaveLoadSKU");
-    virtual void Unk22() __asm__("Unk23__11SaveLoadSKU");
-    virtual void Unk23() __asm__("Unk24__11SaveLoadSKU");
-    virtual void Unk24() __asm__("Unk25__11SaveLoadSKU");
-    virtual TINT Unk35() __asm__("Unk26__11SaveLoadSKU");
-
-    TUINT8 m_aUnk[0x2d0];
-};
-
-class AControllerHelpMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AControllerHelpMenuState();
-
-    AControllerHelpMenuState() __asm__("fn_7F04888C");
-
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F048C10");
-    virtual void OnInsertion();
-    virtual void OnRemoval() __asm__("fn_7F048BB4");
-
-    void Unk7F048DDC(TBOOL a_bUnk) __asm__("fn_7F048DDC");
-    void Unk7F048E54() __asm__("fn_7F048E54");
-    TBOOL Unk7F048E9C(TINT a_iValue) __asm__("fn_7F048E9C");
-    TBOOL Unk7F048EB0(TINT a_iValue) __asm__("fn_7F048EB0");
-    void Unk7F048EDC() __asm__("fn_7F048EDC");
-    TINT Unk7F049014() __asm__("fn_7F049014");
-    TINT Unk7F049084() __asm__("fn_7F049084");
-    void Unk7F048F2C(TINT a_iA, TINT a_iB, TINT a_iC) __asm__("fn_7F048F2C");
-    void Unk7F0490E0(TINT a_iValue) __asm__("fn_7F0490E0");
-
-    TUnk7F06ListItem *m_pUnk15CC;
-    TUnk7F06ListItem *m_pUnk15D0;
-    TINT m_iUnk15D4;
-    TINT m_iUnk15D8;
-    TINT m_iUnk15DC;
-    TWCHAR m_awsz15E0[0x80];
-    TWCHAR m_awsz16E0[0x80];
-};
+// The index of a controller.
+TINT fn_7F00AA0C(void *a_pController) __asm__("fn_7F00AA0C");
 
 class ControllerHelpTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    ControllerHelpTrySavingState(AControllerHelpMenuState *a_pMenu) __asm__("fn_7F0487C0");
-    virtual ~ControllerHelpTrySavingState() {};
-    virtual void OnRemoval() __asm__("fn_7F048810");
+    ControllerHelpTrySavingState(AControllerHelpMenuState *a_pMenu);
+    virtual ~ControllerHelpTrySavingState() {}
 
-    AControllerHelpMenuState *m_pMenu;
+    virtual void OnRemoval();
+
+    AControllerHelpMenuState *m_pMenu; // 0x2D4
 };
 
-TClass *AControllerHelpMenuState::GetClass() const { return &ms_oClass; }
-TObject *AControllerHelpMenuState::CreateTObject() { return (TObject *)new AControllerHelpMenuState(); }
-TObject *AControllerHelpMenuState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AControllerHelpMenuState(); }
-void AControllerHelpMenuState::InitialiseClass() {}
-void AControllerHelpMenuState::DeinitialiseClass() {}
-TClass AControllerHelpMenuState::ms_oClass("AControllerHelpMenuState", &ABaseMenuState::ms_oClass, AControllerHelpMenuState::CreateTObject, AControllerHelpMenuState::CreateTObjectInPlace,
-                       AControllerHelpMenuState::InitialiseClass, AControllerHelpMenuState::DeinitialiseClass, 0x10000,
-                       sizeof(AControllerHelpMenuState), 4);
-
-AControllerHelpMenuState::~AControllerHelpMenuState() {}
-
+TDEFINE_CLASS(AControllerHelpMenuState, ABaseMenuState, 0x10000, 4);
 TDEFINE_CLASS_NORUNTIME(ControllerHelpTrySavingState, SaveLoadSKU, 0x10000, 1);
 
-void AControllerHelpMenuState::OnInsertion()
+ControllerHelpTrySavingState::ControllerHelpTrySavingState(AControllerHelpMenuState *a_pMenu) : SaveLoadSKU(lbl_800AD584[0], TTRUE)
 {
-    const TWCHAR *pText;
-    if (Unk7F045174() == 8) {
-        pText = lbl_80135774->Unk7F18ECE0(0x21b);
-        TINT iIndex = fn_7F00AA0C(lbl_80135098->m_oUnk138.GetPointer());
-        TStringManager::String16Format(m_awsz15E0, 0x80, lbl_80135774->Unk7F18ECE0(0x21e), iIndex + 1);
-        TStringManager::String16Format(m_awsz16E0, 0x80, lbl_80135774->Unk7F18ECE0(0x21d), iIndex + 1);
-    } else {
-        pText = lbl_80135774->Unk7F18ECE0(0x21b);
-        TStringManager::String16Copy(m_awsz15E0, lbl_80135774->Unk7F18ECE0(0x21f), 0x80);
-        TStringManager::String16Copy(m_awsz16E0, lbl_80135774->Unk7F18ECE0(0x21c), 0x80);
-    }
-
-    const TWCHAR *apText[4];
-    apText[0] = lbl_80135774->Unk7F18ECE0(0x217);
-    apText[1] = lbl_80135774->Unk7F18ECE0(0x218);
-    apText[2] = lbl_80135774->Unk7F18ECE0(0x219);
-    apText[3] = lbl_80135774->Unk7F18ECE0(0x21a);
-    const TWCHAR *pText4 = lbl_80135774->Unk7F18ECE0(0x42);
-    const TWCHAR *pText5 = lbl_80135774->Unk7F18ECE0(0x3f);
-
-    m_oUnk2C.Unk7F06BA6C(pText, &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_pUnk15CC = m_oUnk2C.Unk7F06BB7C(m_awsz15E0, TTRUE,
-                                      &lbl_80135224->m_pUnk58->m_aUnk1E4,
-                                      &lbl_80135224->m_pUnk58->m_aUnk33C);
-    m_pUnk15CC->Unk7F06E0F8(apText[0], apText[1], TTRUE);
-    m_pUnk15CC->Unk7F06E0F8(apText[2], apText[3], TTRUE);
-    TINT iValue = Unk7F049084();
-    m_pUnk15CC->m_oUnk4BC.Unk7F06B25C(iValue);
-    m_pUnk15D0 = m_oUnk2C.Unk7F06BB7C(m_awsz16E0, TTRUE,
-                                      &lbl_80135224->m_pUnk58->m_aUnk1E4,
-                                      &lbl_80135224->m_pUnk58->m_aUnk33C);
-    m_pUnk15D0->Unk7F06E0A4(pText4, TTRUE);
-    m_pUnk15D0->Unk7F06E0A4(pText5, TTRUE);
-    TINT iValue2 = Unk7F048E9C(Unk7F049014());
-    m_pUnk15D0->m_oUnk4BC.Unk7F06B25C(iValue2);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374,
-                         &lbl_80135224->m_pUnk58->m_aUnk3EC,
-                         &lbl_80135224->m_pUnk58->m_aUnk590);
-    m_oUnk2C.Unk7F06BD38(0);
-    ABaseMenuState::OnInsertion();
-}
-
-void AControllerHelpMenuState::Unk7F048E54()
-{
-    m_iUnk15D4 = Unk7F049084();
-    m_iUnk15D8 = Unk7F048E9C(Unk7F049014());
-}
-
-TBOOL AControllerHelpMenuState::Unk7F048E9C(TINT a_iValue)
-{
-    if (a_iValue == 1)
-        return TFALSE;
-    return TTRUE;
-}
-
-void AControllerHelpMenuState::Unk7F048EDC()
-{
-    Unk7F048F2C(Unk7F048EB0(m_iUnk15D8), TFALSE, 4);
-    Unk7F0490E0(m_iUnk15D4);
+    m_pMenu = a_pMenu;
 }
 
 void ControllerHelpTrySavingState::OnRemoval()
 {
-    TBOOL bFlag = TFALSE;
-    TINT iResult = Unk35();
-    switch (iResult) {
+    TBOOL bDone = TFALSE;
+    switch (Unk26()) {
     case -1:
     case -4:
     case 1:
-        bFlag = TTRUE;
+        bDone = TTRUE;
         break;
     }
-    m_pMenu->Unk7F048DDC(bFlag);
+    m_pMenu->OnSaved(bDone);
     SaveLoadSKU::OnRemoval();
 }
 
-void AControllerHelpMenuState::Unk7F0490E0(TINT a_iValue)
+AControllerHelpMenuState::AControllerHelpMenuState()
 {
-    TUnk7F005200 *pGlobal = lbl_80135098;
-    TUnk8 oKey = pGlobal->m_oUnk138;
-    TBOOL bHasKey = oKey.GetPointer() != TNULL;
-    if (!bHasKey) {
-        pGlobal->Unk7F00A3E4(a_iValue);
-    } else {
-        TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E30C(&oKey);
-        pEntry->Unk7F0FECA8(a_iValue);
-    }
+    m_pLayoutItem = TNULL;
+    m_pVibrationItem = TNULL;
+    m_iOldLayout = 2;
+    m_iOldVibration = 2;
+    m_iSaved = 0;
+    KeepSettings();
 }
 
-void AControllerHelpMenuState::Unk7F048F2C(TINT a_iA, TINT a_iB, TINT a_iC)
+AControllerHelpMenuState::~AControllerHelpMenuState() {}
+
+void AControllerHelpMenuState::OnInsertion()
 {
-    TUnk8 oKey = lbl_80135098->m_oUnk138;
-    TUnk7F00A754 *pUnk = lbl_8013509C;
-    TBOOL bHasKey = oKey.GetPointer() != TNULL;
-    if (!bHasKey) {
-        pUnk->Unk7F00D180(a_iA);
-        if (a_iA == 1 && a_iB == 1 && a_iC != 4)
-            pUnk->Unk7F00CE40(a_iC, 7, -1, 0, 0);
+    void *pText;
+    if (Unk7F045174() == 8) {
+        pText = lbl_80135774->Unk7F18ECE0(0x21b);
+        TINT iIndex = fn_7F00AA0C(lbl_80135098->m_oUnk138.GetPointer());
+        TStringManager::String16Format(m_awszLayout, 0x80, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21e), iIndex + 1);
+        TStringManager::String16Format(m_awszVibration, 0x80, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21d), iIndex + 1);
     } else {
-        pUnk->Unk7F00D2D4(a_iA, &oKey);
-        if (a_iA == 1 && a_iB == 1)
-            pUnk->Unk7F00CE40(oKey.GetValue(), 7, -1, 0, 0);
+        pText = lbl_80135774->Unk7F18ECE0(0x21b);
+        TStringManager::String16Copy(m_awszLayout, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21f), 0x80);
+        TStringManager::String16Copy(m_awszVibration, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21c), 0x80);
     }
+
+    void *apText[4];
+    apText[0] = lbl_80135774->Unk7F18ECE0(0x217);
+    apText[1] = lbl_80135774->Unk7F18ECE0(0x218);
+    apText[2] = lbl_80135774->Unk7F18ECE0(0x219);
+    apText[3] = lbl_80135774->Unk7F18ECE0(0x21a);
+    void *pText4 = lbl_80135774->Unk7F18ECE0(0x42);
+    void *pText5 = lbl_80135774->Unk7F18ECE0(0x3f);
+
+    m_oUnk2C.Unk7F06BA6C(pText, lbl_80135224->m_pUnk58->m_aUnk34);
+    m_pLayoutItem = m_oUnk2C.Unk7F06BB7C(m_awszLayout, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pLayoutItem->Unk7F06E0F8(apText[0], apText[1], TTRUE);
+    m_pLayoutItem->Unk7F06E0F8(apText[2], apText[3], TTRUE);
+    TINT iLayout = GetLayout();
+    m_pLayoutItem->m_oUnk4BC.Unk7F06B25C(iLayout);
+    m_pVibrationItem = m_oUnk2C.Unk7F06BB7C(m_awszVibration, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVibrationItem->Unk7F06E0A4(pText4, TTRUE);
+    m_pVibrationItem->Unk7F06E0A4(pText5, TTRUE);
+    TINT iVibration = GetVibrationChoice(GetVibration());
+    m_pVibrationItem->m_oUnk4BC.Unk7F06B25C(iVibration);
+    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk590);
+    m_oUnk2C.Unk7F06BD38(0);
+    ABaseMenuState::OnInsertion();
+}
+
+void AControllerHelpMenuState::OnRemoval()
+{
+    switch (m_iUnk159C) {
+    case 0:
+    case 1:
+        Unk7F044DEC();
+        break;
+    default:
+        Unk7F044DEC();
+        RestoreSettings();
+        break;
+    }
+    ABaseMenuState::OnRemoval();
 }
 
 TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15DC == 1)
+    if (m_iSaved == 1)
         return TTRUE;
-    TINT iCurrent = m_pUnk15CC->GetCurrent();
-    if (Unk7F049084() != iCurrent)
-        Unk7F0490E0(iCurrent);
-    TINT iCurrent2 = m_pUnk15D0->GetCurrent();
-    if (Unk7F048E9C(Unk7F049014()) != iCurrent2) {
-        TUnk7F005200Pair *pPair = lbl_80135098->Unk7F00A484(m_pUnk15D0->m_iUnk874);
-        Unk7F048F2C(Unk7F048EB0(iCurrent2), TTRUE, pPair->m_iUnk04);
+    TINT iLayout = m_pLayoutItem->GetCurrent();
+    if (GetLayout() != iLayout)
+        SetLayout(iLayout);
+    TINT iVibration = m_pVibrationItem->GetCurrent();
+    if (GetVibrationChoice(GetVibration()) != iVibration) {
+        TUnk80135098Slot *pSlot = lbl_80135098->Unk7F00A484(m_pVibrationItem->m_iUnk874);
+        SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iUnk4);
     }
     if (m_oUnk2C.Unk7F06CBE0() == 1)
         m_iUnk159C = m_oUnk2C.GetUnk140();
@@ -360,8 +145,8 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.Hide();
         m_oUnk2C.Unk7F06BF5C(TFALSE);
         ControllerHelpTrySavingState *pState = new ControllerHelpTrySavingState(this);
-        pState->Unk16();
-        lbl_801351C8->Unk7F0460C0(pState);
+        pState->Unk17();
+        lbl_801351C8->fn_7F0460C0(pState);
         return TFALSE;
     }
     m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
@@ -369,5 +154,98 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.Unk7F06C534();
         return TTRUE;
     }
-    return Unk7F0453F4(a_fDeltaTime);
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+void AControllerHelpMenuState::OnSaved(TBOOL a_bDone)
+{
+    m_oUnk2C.Show();
+    m_oUnk2C.Unk7F06BF5C(TTRUE);
+    if (a_bDone == TTRUE) {
+        lbl_80135138->m_iUnk74 = a_bDone;
+        m_iSaved = a_bDone;
+    } else {
+        m_iSaved = 0;
+        m_iUnk159C = -1;
+        m_oUnk2C.Unk7F06B808();
+    }
+}
+
+void AControllerHelpMenuState::KeepSettings()
+{
+    m_iOldLayout = GetLayout();
+    m_iOldVibration = GetVibrationChoice(GetVibration());
+}
+
+TINT AControllerHelpMenuState::GetVibrationChoice(TINT a_iOn)
+{
+    if (a_iOn == 1)
+        return 0;
+    return 1;
+}
+
+TINT AControllerHelpMenuState::GetVibrationOn(TINT a_iChoice)
+{
+    switch (a_iChoice) {
+    case 0:
+        return 1;
+    case 1:
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+void AControllerHelpMenuState::RestoreSettings()
+{
+    SetVibration(GetVibrationOn(m_iOldVibration), TFALSE, 4);
+    SetLayout(m_iOldLayout);
+}
+
+void AControllerHelpMenuState::SetVibration(TINT a_iOn, TBOOL a_bTry, TINT a_iController)
+{
+    TUnk80135098::TUnk138 oController = lbl_80135098->m_oUnk138;
+    TUnk7F00A754 *pVibration = lbl_8013509C;
+    TBOOL bHasController = oController.GetPointer() != TNULL;
+    if (!bHasController) {
+        pVibration->Unk7F00D180(a_iOn);
+        if (a_iOn == 1 && a_bTry == 1 && a_iController != 4)
+            pVibration->Unk7F00CE40(a_iController, 7, -1, 0, 0);
+    } else {
+        pVibration->Unk7F00D2D4(a_iOn, &oController);
+        if (a_iOn == 1 && a_bTry == 1)
+            pVibration->Unk7F00CE40(oController.GetIndex(), 7, -1, 0, 0);
+    }
+}
+
+TINT AControllerHelpMenuState::GetVibration()
+{
+    TUnk80135098::TUnk138 oController = lbl_80135098->m_oUnk138;
+    TUnk7F00A754 *pVibration = lbl_8013509C;
+    TBOOL bHasController = oController.GetPointer() != TNULL;
+    if (!bHasController)
+        return pVibration->IsFlagged(1);
+    return pVibration->Unk7F00D258(&oController);
+}
+
+TINT AControllerHelpMenuState::GetLayout()
+{
+    TUnk80135098 *pInput = lbl_80135098;
+    TBOOL bHasController = pInput->m_oUnk138.GetPointer() != TNULL;
+    if (!bHasController)
+        return pInput->m_iUnk144;
+    return pInput->Unk7F00A454(fn_7F00AA0C(pInput->m_oUnk138.GetPointer()));
+}
+
+void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
+{
+    TUnk80135098 *pInput = lbl_80135098;
+    TUnk80135098::TUnk138 oController = pInput->m_oUnk138;
+    TBOOL bHasController = oController.GetPointer() != TNULL;
+    if (!bHasController) {
+        pInput->Unk7F00A3E4(a_iLayout);
+    } else {
+        TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E30C(&oController);
+        pEntry->Unk7F0FECA8(a_iLayout);
+    }
 }

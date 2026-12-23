@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
-#include "game/ABaseMenuState.h"
+#include "game/AConfirmLoadLevelState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
@@ -11,24 +11,6 @@
 class AInGameState {
 public:
     static TClass ms_oClass;
-};
-
-class AConfirmLoadLevelState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AConfirmLoadLevelState();
-    AConfirmLoadLevelState(const TCHAR *a_szLevel);
-    virtual ~AConfirmLoadLevelState();
-
-    virtual TBOOL Unk7F045AFC();
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C();
-
-    TString8 m_oUnk15CC; // 0x15CC: the level's name
 };
 
 // The localised texts.

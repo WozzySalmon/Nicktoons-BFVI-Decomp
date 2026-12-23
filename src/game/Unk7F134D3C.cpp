@@ -1,313 +1,229 @@
-// Registers class APropHUBBuilding.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// APropHUBBuilding, a building of the base camp: it shows what it is when a
+// player comes near, and opens a menu or a level.
 #include <new>
+#include "toshi/TStringManager.h"
+
+// The compiler puts this string before those of the files below.
+inline TBOOL IsStringEmpty(const TCHAR *a_szString) { return TStringManager::String8Compare(a_szString, "", -1) == 0; }
+
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TString8.h"
-#include "game/TUnk7F004000.h"
-#include "game/TUnk7F13509CData.h"
+#include "game/AArtMenuState.h"
+#include "game/AConfirmLoadLevelState.h"
+#include "game/ACutSceneBrowserState.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityParams.h"
+#include "game/AProp.h"
+#include "game/ATrophyViewerState.h"
 #include "game/PoolBlocks.h"
+#include "game/TUnk7F004000.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F087668.h"
 #include "game/TUnk80135248.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnkStateMgr.h"
+#include "toshi/TMath.h"
+#include "toshi/TString8.h"
 
-struct TUnk7F1353C8Float {
-    TUINT8 m_aUnk[4];
-    TFLOAT m_fUnk4;
-};
-
-struct TUnk7F1353C8Obj {
-    TUINT8 m_aUnk[0x14];
-    TUnk7F1353C8Float *m_pUnk14;
-};
-
-extern void *lbl_8013558C __asm__("lbl_8013558C");
-extern void *fn_7F10E1D4(void *, void *, TFLOAT, TINT) __asm__("fn_7F10E1D4");
-
-struct AEntityIOPacket {
-    TINT m_iType;
-    void *m_pData;
-};
-
-class ABaseEntity;
-
-class TUnk7F046B4D4StateMgr {
-public:
-    void *fn_7F04640C() __asm__("fn_7F04640C");
-    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
-};
-
-class ABaseMenuState : public TObject {
-public:
-    void Unk7F050CE4(TINT a_iKind) __asm__("Unk7F050CE4__14ABaseMenuStatei");
-};
-
-class AArtMenuState : public ABaseMenuState {
-public:
-    AArtMenuState() __asm__("fn_7F046CF4");
-
-    TUINT8 m_aUnk[0x1678];
-};
-
-class ACutSceneBrowserState : public ABaseMenuState {
-public:
-    ACutSceneBrowserState() __asm__("fn_7F04A2E8");
-
-    TUINT8 m_aUnk[0x15d0];
-};
-
-class ATrophyViewerState : public ABaseMenuState {
-public:
-    ATrophyViewerState() __asm__("fn_7F05275C");
-
-    TUINT8 m_aUnk[0x108];
-};
-
-class AConfirmLoadLevelState : public ABaseMenuState {
-public:
-    AConfirmLoadLevelState(const TCHAR *a_szName) __asm__("__22AConfirmLoadLevelStatePCc");
-
-    TUINT8 m_aUnk[0x15d4];
-};
-
-extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
-extern const TCHAR lbl_8006AA7C[] __asm__("lbl_8006AA7C");
-extern const TCHAR lbl_8006AA84[] __asm__("lbl_8006AA84");
-extern const TCHAR lbl_8006AA8C[] __asm__("lbl_8006AA8C");
-extern const TCHAR lbl_8006AA94[] __asm__("lbl_8006AA94");
-extern const TCHAR lbl_8006AA9C[] __asm__("lbl_8006AA9C");
-extern const TCHAR lbl_8006AAA4[] __asm__("lbl_8006AAA4");
-extern const TCHAR lbl_8006AAAC[] __asm__("lbl_8006AAAC");
-extern const TCHAR lbl_8006AAB4[] __asm__("lbl_8006AAB4");
-extern const TCHAR lbl_8006AABC[] __asm__("lbl_8006AABC");
-extern const TCHAR lbl_8006AAC4[] __asm__("lbl_8006AAC4");
-extern const TCHAR lbl_8006AACC[] __asm__("lbl_8006AACC");
-extern const TCHAR lbl_8006AAD4[] __asm__("lbl_8006AAD4");
-
-class AVisibleEntity : public TObject {
-public:
-    virtual ~AVisibleEntity();
-    virtual void Unk7F1353C8(TFLOAT) __asm__("fn_7F0CC0A4");
-    virtual void Unk7F135488(TINT) __asm__("fn_7F0CC204");
-    virtual void UnkSlot5() __asm__("fn_7F0CBEE0");
-    virtual void Unk7F13509C() __asm__("PostCreate__11ABaseEntity");
-    virtual void UnkSlot7() __asm__("Destroy__11ABaseEntity");
-    virtual void UnkSlot8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F134E44(void *) __asm__("fn_7F0C23A4");
-    virtual void UnkSlot10() __asm__("fn_7F0C27FC");
-    virtual void UnkSlot11(TINT) __asm__("fn_7F0CC2B0");
-    virtual void UnkSlot12() __asm__("fn_7F0C2838");
-    virtual void UnkSlot13() __asm__("fn_7F0C2870");
-    virtual void UnkSlot14() __asm__("fn_7F0C289C");
-    virtual void UnkSlot15() __asm__("fn_7F0CC3F0");
-    virtual void UnkSlot16() __asm__("fn_7F0CC3F8");
-    virtual void UnkSlot17() __asm__("GetPathfinding__11ABaseEntity");
-    virtual void UnkSlot18() __asm__("fn_7F0CC400");
-    virtual void Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void UnkSlot20() __asm__("fn_7F0C293C");
-    virtual void UnkSlot21() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void UnkSlot22() __asm__("fn_7F0CC1B8");
-    virtual TUnk7F13509CData *UnkSlot23() __asm__("GetCollisionObject__11ABaseEntity");
-    virtual void UnkSlot24() __asm__("fn_7F0C297C");
-    virtual void UnkSlot25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void UnkSlot26() __asm__("fn_7F0C2284");
-    virtual void UnkSlot27() __asm__("fn_7F0C29C4");
-    virtual TBOOL Unk7F135524() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void UnkSlot29() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual TFLOAT Unk7F13554C() __asm__("fn_7F0C29A0");
-    virtual void UnkSlot31() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void UnkSlot32() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual void UnkSlot33() __asm__("fn_7F0C22DC");
-    virtual void UnkSlot34() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void UnkSlot35() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void UnkSlot36() __asm__("fn_7F0CC408");
-    virtual TINT Unk7F135080();
-
-    TUINT8 m_aUnk04[0x3c];
-    TUINT8 m_aUnk40[0x38];
-    TUnk7F1353C8Obj *m_pUnk78;
-    TUINT8 m_aUnk7C[0x120 - 0x7c];
-};
-
-class TUnk7F0CB4CCBase {
-public:
-    void *m_pUnk0;
-};
-
-class TUnk7F0CB4CC : public TUnk7F0CB4CCBase {
-public:
-    virtual ~TUnk7F0CB4CC();
-    virtual void Unk7F134E44(void *) __asm__("fn_7F0CB868");
-    virtual void Unk7F13509C() __asm__("fn_7F0CB8DC");
-    virtual void UnkSlot3() __asm__("fn_7F0CBAC4");
-    virtual void UnkSlot4() __asm__("fn_7F0CBC24");
-    virtual void UnkTUnk7F0CBD18() __asm__("fn_7F0CBD18");
-};
-
-class AProp : public AVisibleEntity, public TUnk7F0CB4CC {
-public:
-    static TClass ms_oClass;
-    AProp();
-    virtual ~AProp();
-    virtual void Unk7F1353C8(TFLOAT) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void UnkSlot5() __asm__("Unk7F0CAA60__5AProp");
-    virtual void Unk7F13509C() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F134E44(void *) __asm__("fn_7F0CAA80");
-    virtual void UnkSlot12() __asm__("fn_7F0CAD70");
-    virtual void UnkSlot14() __asm__("fn_7F0CAF30");
-    virtual TUnk7F13509CData *UnkSlot23() __asm__("Unk7F0CB45C__5AProp");
-    virtual void UnkSlot26() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void UnkSlot27() __asm__("fn_7F0CAEA8");
-    virtual void UnkSlot32() __asm__("Unk7F0CB46C__5AProp");
-    virtual TINT Unk7F135080() __asm__("Unk7F0CB464__5AProp");
-    virtual void UnkSlot38() __asm__("fn_7F0CAB14");
-
-    TUINT8 m_aUnk128[0x8];
-    TINT m_iUnk130;
-    TINT m_iUnk134;
-    TUnk7F13509CData *m_pUnk138;
-    TINT m_iUnk13c;
-
-    void Unk7F0C2134(TINT) __asm__("fn_7F0C2134");
-};
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropHUBBuilding : public AProp {
     TDECLARE_CLASS();
 
 public:
+    enum {
+        STATE_Hidden = 0,
+        STATE_Normal = 1,
+        STATE_Upgraded = 2,
+
+        NUM_EVENTS = 4
+    };
+
+    enum INTERACTIONTYPE {
+        INTERACTIONTYPE_Bonus1 = 0, // to 8 for the ninth
+        INTERACTIONTYPE_Art = 12,
+        INTERACTIONTYPE_CutScenes = 13,
+        INTERACTIONTYPE_Trophies = 14
+    };
+
+    // The building's settings.
+    struct Data {
+        TINT m_iUnk00;
+        TFLOAT m_fDescriptionTime; // 0x4
+    };
+
     APropHUBBuilding();
     virtual ~APropHUBBuilding();
-    virtual void Unk7F1353C8(TFLOAT);
-    virtual void Unk7F135488(TINT);
-    virtual void Unk7F13509C();
-    virtual void Unk7F134E44(void *) __asm__("fn_7F134E44");
-    virtual void Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
-    virtual TBOOL Unk7F135524();
-    virtual TFLOAT Unk7F13554C();
-    virtual TINT Unk7F135080();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    virtual TBOOL Unk7F0C2990();
+    virtual TFLOAT Unk7F0C29A0();
+    virtual const TCHAR *GetModelName();
 
-    TINT m_iState140;
-    TINT m_iMesh144;
-    TINT m_iUnk148;
-    TINT m_iUnk14c;
-    TINT m_iUnk150;
-    TINT m_iUnk154;
-    TINT m_iUnk158;
-    TFLOAT m_fInteractionRadius15c;
-    TINT m_iInteractionType160;
-    TINT m_iDescriptionID164;
-    TINT m_iUpgradedDescriptionID168;
-    TINT m_iUnk16c;
+    Data *GetData() const TSTRIPPED;
+
+    TINT m_iBuildingState;                   // 0x140
+    const TCHAR *m_szUpgradedMesh;           // 0x144
+    const TCHAR *m_aszEvents[NUM_EVENTS];    // 0x148: all of them upgrade it
+    const TCHAR *m_szLevelDependency;        // 0x158: the level that must be done
+    TFLOAT m_fInteractionRadius;             // 0x15C
+    TINT m_iInteractionType;                 // 0x160
+    TINT m_iDescription;                     // 0x164
+    TINT m_iUpgradedDescription;             // 0x168
+    TBOOL m_bPlayerNear;                     // 0x16C
 };
 
-TClass *APropHUBBuilding::GetClass() const { return &ms_oClass; }
-TObject *APropHUBBuilding::CreateTObject() { return (TObject *)new APropHUBBuilding(); }
-TObject *APropHUBBuilding::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropHUBBuilding(); }
-void APropHUBBuilding::InitialiseClass() {}
-void APropHUBBuilding::DeinitialiseClass() {}
-TClass APropHUBBuilding::ms_oClass("APropHUBBuilding", &AProp::ms_oClass, APropHUBBuilding::CreateTObject, APropHUBBuilding::CreateTObjectInPlace,
-                       APropHUBBuilding::InitialiseClass, APropHUBBuilding::DeinitialiseClass, 0x10000,
-                       sizeof(APropHUBBuilding), 16);
+inline APropHUBBuilding::Data *APropHUBBuilding::GetData() const { return (Data *)GetTypeData(); }
 
-APropHUBBuilding::APropHUBBuilding() {
-    m_iState140 = 1;
-    m_iDescriptionID164 = 0;
-    m_iUpgradedDescriptionID168 = 0;
-    m_iUnk16c = 0;
+inline TBOOL APropHUBBuilding::Unk7F0C2990()
+{
+    return m_iBuildingState == STATE_Upgraded || m_iInteractionType == INTERACTIONTYPE_Trophies;
+}
+
+inline TFLOAT APropHUBBuilding::Unk7F0C29A0()
+{
+    return m_fInteractionRadius;
+}
+
+TDEFINE_CLASS(APropHUBBuilding, AProp, 0x10000, 16);
+
+APropHUBBuilding::APropHUBBuilding()
+{
+    m_iBuildingState = STATE_Normal;
+    m_iDescription = 0;
+    m_iUpgradedDescription = 0;
+    m_bPlayerNear = TFALSE;
 }
 
 APropHUBBuilding::~APropHUBBuilding() {}
 
-void APropHUBBuilding::Unk7F135488(TINT) {}
-
-TINT APropHUBBuilding::Unk7F135080() {
-    if (m_iState140 == 2) {
-        return m_iMesh144;
-    }
-    return m_iUnk130;
-}
-
-TBOOL APropHUBBuilding::Unk7F135524() {
-    return m_iState140 == 2 || m_iInteractionType160 == 0xe;
-}
-
-TFLOAT APropHUBBuilding::Unk7F13554C() {
-    return m_fInteractionRadius15c;
-}
-
-void APropHUBBuilding::Unk7F1353C8(TFLOAT a_f) {
-    AProp::Unk7F1353C8(a_f);
-    if (m_iState140 != 0) {
-        void *pResult = fn_7F10E1D4(lbl_8013558C, &m_aUnk40, m_fInteractionRadius15c, 1);
-        if (pResult != TNULL) {
-            if (m_iUnk16c == 0) {
-                TINT desc;
-                TUnk80135248 *pGlobal = lbl_80135248;
-                if (m_iState140 == 1 && m_iInteractionType160 != 0xe) {
-                    desc = m_iDescriptionID164;
-                } else {
-                    desc = m_iUpgradedDescriptionID168;
-                }
-                pGlobal->Unk7F0765B8(desc, m_pUnk78->m_pUnk14->m_fUnk4);
-            } else {
-                lbl_80135248->m_fUnk26C = m_pUnk78->m_pUnk14->m_fUnk4;
-            }
-            m_iUnk16c = 1;
-        } else {
-            m_iUnk16c = 0;
-        }
-    }
-}
-
-void APropHUBBuilding::Unk7F13509C() {
-    if (m_iState140 == 0) {
-        UnkSlot11(0);
-        AProp::Unk7F0C2134(0);
-        UnkSlot23()->m_iUnk8C = 0;
-    }
-    AProp::Unk7F13509C();
-}
-
-void APropHUBBuilding::Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
+void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
 {
-    if (a_rPacket.m_iType != 2)
+    a_pProperties->Unk7F0C91C0(&m_szUpgradedMesh, "Mesh2");
+    a_pProperties->Unk7F0C91C0(&m_aszEvents[0], "GameEvent1");
+    a_pProperties->Unk7F0C91C0(&m_aszEvents[1], "GameEvent2");
+    a_pProperties->Unk7F0C91C0(&m_aszEvents[2], "GameEvent3");
+    a_pProperties->Unk7F0C91C0(&m_aszEvents[3], "GameEvent4");
+    a_pProperties->Unk7F0C91C0(&m_szLevelDependency, "LevelCompleteDependency");
+    a_pProperties->Unk7F0C908C(&m_iInteractionType, "InteractionType");
+    a_pProperties->Unk7F0C90AC(&m_fInteractionRadius, "InteractionRadius");
+    const TCHAR *szID;
+    if (a_pProperties->Unk7F0C910C(&szID, "DescriptionID")) {
+        m_iDescription = lbl_801352C0->GetStringID(szID);
+        m_iDescription = TMath::Max(0, m_iDescription);
+    }
+    if (a_pProperties->Unk7F0C910C(&szID, "UpgradedDescriptionID")) {
+        m_iUpgradedDescription = lbl_801352C0->GetStringID(szID);
+        m_iUpgradedDescription = TMath::Max(1, m_iUpgradedDescription);
+    }
+
+    TUnk7F086C1C *pLevels = lbl_801352C8;
+    if (!IsStringEmpty(m_szLevelDependency)) {
+        if (!pLevels->IsLevelDone(TString8(m_szLevelDependency)))
+            m_iBuildingState = STATE_Hidden;
+    } else {
+        m_iBuildingState = STATE_Normal;
+    }
+
+    TBOOL bUpgraded = TTRUE;
+    for (TINT i = 0; i < NUM_EVENTS; i++)
+        bUpgraded = bUpgraded && pLevels->Unk7F08AE44(m_aszEvents[i]);
+    if (bUpgraded)
+        m_iBuildingState = STATE_Upgraded;
+
+    AProp::ProcessParams(a_pProperties);
+}
+
+const TCHAR *APropHUBBuilding::GetModelName()
+{
+    if (m_iBuildingState == STATE_Upgraded)
+        return m_szUpgradedMesh;
+    return m_szMesh;
+}
+
+void APropHUBBuilding::PostCreate()
+{
+    if (m_iBuildingState == STATE_Hidden) {
+        SetVisible(TFALSE);
+        Unk7F0C2134(0);
+        GetCollisionObject()->m_iUnk8C = 0;
+    }
+    AProp::PostCreate();
+}
+
+void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    if (a_rPacket.m_iUnk0 != 2)
         return;
 
-    lbl_801351C8->fn_7F04640C();
-    TString8 oName;
-    switch (m_iInteractionType160) {
-    case 0: oName = lbl_8006AA7C; break;
-    case 1: oName = lbl_8006AA84; break;
-    case 2: oName = lbl_8006AA8C; break;
-    case 3: oName = lbl_8006AA94; break;
-    case 4: oName = lbl_8006AA9C; break;
-    case 5: oName = lbl_8006AAA4; break;
-    case 6: oName = lbl_8006AAAC; break;
-    case 7: oName = lbl_8006AAB4; break;
-    case 8: oName = lbl_8006AABC; break;
-    case 9: oName = lbl_8006AAC4; break;
-    case 10: oName = lbl_8006AACC; break;
-    case 11: oName = lbl_8006AAD4; break;
-    case 12: {
+    lbl_801351C8->Unk7F04640C();
+    TString8 strLevel;
+    switch (m_iInteractionType) {
+    case 0: strLevel = "BON1"; break;
+    case 1: strLevel = "BON2"; break;
+    case 2: strLevel = "BON3"; break;
+    case 3: strLevel = "BON4"; break;
+    case 4: strLevel = "BON5"; break;
+    case 5: strLevel = "BON6"; break;
+    case 6: strLevel = "BON7"; break;
+    case 7: strLevel = "BON8"; break;
+    case 8: strLevel = "BON9"; break;
+    case 9: strLevel = "A1L5"; break;
+    case 10: strLevel = "A2L4"; break;
+    case 11: strLevel = "A3L3"; break;
+    case INTERACTIONTYPE_Art: {
         lbl_800AD55C.Unk7F004CA0(1);
         AArtMenuState *pState = new (g_apPoolBlocks[0]) AArtMenuState();
         pState->Unk7F050CE4(0x11);
         return;
     }
-    case 13: {
+    case INTERACTIONTYPE_CutScenes: {
         lbl_800AD55C.Unk7F004CA0(1);
         ACutSceneBrowserState *pState = new (g_apPoolBlocks[0]) ACutSceneBrowserState();
         pState->Unk7F050CE4(0x13);
         return;
     }
-    case 14: {
+    case INTERACTIONTYPE_Trophies:
         lbl_800AD55C.Unk7F004CA0(1);
         lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ATrophyViewerState());
         return;
-    }
     default:
         return;
     }
-    TString8 &rName = oName;
+    TString8 &rLevel = strLevel;
     lbl_800AD55C.Unk7F004CA0(1);
-    lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rName.m_pBuffer));
+    lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rLevel.m_pBuffer));
 }
+
+void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)
+{
+    AProp::Tick(a_fDeltaTime);
+    if (m_iBuildingState != STATE_Hidden) {
+        if (lbl_8013558C->Unk7F10E1D4(GetPosition(), m_fInteractionRadius, TTRUE) != TNULL) {
+            if (!m_bPlayerNear) {
+                TINT iDescription;
+                TUnk80135248 *pPopup = lbl_80135248;
+                if (m_iBuildingState == STATE_Normal && m_iInteractionType != INTERACTIONTYPE_Trophies)
+                    iDescription = m_iDescription;
+                else
+                    iDescription = m_iUpgradedDescription;
+                pPopup->Unk7F0765B8(iDescription, GetData()->m_fDescriptionTime);
+            } else {
+                lbl_80135248->m_fUnk26C = GetData()->m_fDescriptionTime;
+            }
+            m_bPlayerNear = TTRUE;
+        } else {
+            m_bPlayerNear = TFALSE;
+        }
+    }
+}
+
+void APropHUBBuilding::OnLODChanging(TINT a_iUnk) {}
+
+// Left out by the linker; its constant is still there.
+static TSTRIPPED TFLOAT APropHUBBuilding_Stripped() { return -1.0f; }

@@ -3,7 +3,10 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TString8.h"
+#include "game/AArtMenuState.h"
+#include "game/ACheatsEntryMenuState.h"
 #include "game/ACheatsMenuState.h"
+#include "game/AControllerHelpMenuState.h"
 #include "game/ACreditsMenuState.h"
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/AMoviePlayer.h"
@@ -52,24 +55,6 @@ class AAudioSettingsMenuState : public ABaseMenuState {
 public:
     AAudioSettingsMenuState() __asm__("__23AAudioSettingsMenuState");
     TUINT8 m_aUnkPad[0x34];
-};
-
-class AControllerHelpMenuState : public ABaseMenuState {
-public:
-    AControllerHelpMenuState() __asm__("fn_7F04888C");
-    TUINT8 m_aUnkPad[0x214];
-};
-
-class AArtMenuState : public ABaseMenuState {
-public:
-    AArtMenuState() __asm__("fn_7F046CF4");
-    TUINT8 m_aUnkPad[0xb0];
-};
-
-class ACheatsEntryMenuState : public ABaseMenuState {
-public:
-    ACheatsEntryMenuState() __asm__("fn_7F064410");
-    TUINT8 m_aUnkPad[0x9ca8];
 };
 
 class AArtistMenuState : public ABaseMenuState {

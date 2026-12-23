@@ -15,10 +15,14 @@ struct TUnk80135224Data {
     TUINT8 m_aUnk4C[0xAC - 0x4C];
     TUINT8 m_aUnkAC[0x10C - 0xAC];
     TUINT8 m_aUnk10C[0x148 - 0x10C];
-    TUINT8 m_aUnk148[0x374 - 0x148]; // 0x148: a button's text
+    TUINT8 m_aUnk148[0x1E4 - 0x148]; // 0x148: a button's text
+    TUINT8 m_aUnk1E4[0x244 - 0x1E4];
+    TUINT8 m_aUnk244[0x33C - 0x244];
+    TUINT8 m_aUnk33C[0x374 - 0x33C];
     TUINT8 m_aUnk374[0x3EC - 0x374];
     TUINT8 m_aUnk3EC[0x580 - 0x3EC]; // 0x3EC: a button's frame
-    TUINT8 m_aUnk580[0x5B0 - 0x580];
+    TUINT8 m_aUnk580[0x590 - 0x580];
+    TUINT8 m_aUnk590[0x5B0 - 0x590];
     struct TUnk5B0 {
         TUINT8 m_aUnk00[0x4];
         TFLOAT m_fUnk04;

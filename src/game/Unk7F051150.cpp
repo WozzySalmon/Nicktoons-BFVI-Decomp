@@ -14,7 +14,7 @@ public:
 
 class AControllerHelpMenuState : public ABaseMenuState {
 public:
-    AControllerHelpMenuState() __asm__("fn_7F04888C");
+    AControllerHelpMenuState() __asm__("__24AControllerHelpMenuState");
     TUINT8 m_aUnkPad[0x214];
 };
 
