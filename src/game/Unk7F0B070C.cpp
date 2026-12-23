@@ -5,6 +5,7 @@
 #include "game/APickupManager.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk7F0B070C.h"
+#include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
 TUnk7F0B070C *TUnk7F0B070C::ms_pSingleton = TNULL;

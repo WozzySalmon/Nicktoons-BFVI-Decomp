@@ -4,6 +4,7 @@
 #include "game/T2GUIFontManager.h"
 #include "game/TUnk7F0AED7C.h"
 #include "game/TUnk80135760.h"
+#include "toshi/TMemory.h"
 
 TUnk7F0AE88C::TUnk7F0AE88C()
 {

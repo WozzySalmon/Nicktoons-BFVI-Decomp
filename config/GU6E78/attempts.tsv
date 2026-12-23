@@ -12758,3 +12758,5 @@ HasTime__12TUnk7F0AF39Cii	game/Unk7F0AF39C	7F0B047C	claude	2026-12-23	matched	wr
 GetRoundWinner__12TUnk7F0AF39Ci	game/Unk7F0AF39C	7F0B0518	claude	2026-12-23	matched	written from the disassembly
 ResetPlayers__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0B064C	claude	2026-12-23	matched	written from the disassembly
 IsModelUsed__12TUnk7F0B070CPCc	game/Unk7F0B070C	7F0B0A08	claude	2026-12-23	matched	written from the disassembly
+_._12TUnk7F0AE88C	game/Unk7F0AE88C	7F0AE8F8	claude	2026-12-23	matched	TMemory.h for operator delete
+_._12TUnk7F0B070C	game/Unk7F0B070C	7F0B0870	claude	2026-12-23	matched	TMemory.h for operator delete
