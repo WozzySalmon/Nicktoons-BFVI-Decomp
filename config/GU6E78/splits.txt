@@ -1443,6 +1443,7 @@ game/Unk80054508.cpp:
 game/Unk7F08C21C.cpp:
 	.vmtext     start:0x7F08C21C end:0x7F08C314
 	.rodata     start:0x80054528 end:0x80054808
+	.data       start:0x8007C480 end:0x8007C4A8 align:4
 
 game/Unk7F08C314.cpp:
 	.vmtext     start:0x7F08C314 end:0x7F08EB40
