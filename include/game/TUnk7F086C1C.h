@@ -32,6 +32,12 @@ public:
     void Unk7F088770(TString8 &a_rString, TINT a_iValue) __asm__("Unk7F088770__12TUnk7F086C1CR8TString8i");
     const TCHAR *Unk7F088DF8(TINT a_iIndex) __asm__("fn_7F088DF8");
     TBOOL Unk7F089108(const TString8 &a_rString) __asm__("fn_7F089108");
+    TBOOL Unk7F08AE44(const TCHAR *a_szName) __asm__("fn_7F08AE44");
+    void Unk7F08AA40() __asm__("fn_7F08AA40");
+    // The level that something belongs to, or -1, and which of its four it is.
+    TINT Unk7F08B878(const TCHAR *a_szName, TINT *a_piKind) __asm__("fn_7F08B878");
+    // Whether that one is found.
+    void Unk7F08B984(TINT a_iLevel, TINT a_iKind, TBOOL *a_pbFound) __asm__("fn_7F08B984");
     TBOOL Unk7F089E9C() __asm__("fn_7F089E9C");
     TBOOL Unk7F08A040() __asm__("fn_7F08A040");
     void Unk7F08A7E8(TINT a_iValue) __asm__("fn_7F08A7E8");
