@@ -22,8 +22,10 @@ class AOptionsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
-    AOptionsMenuState() __asm__("fn_7F0511C0");
+    AOptionsMenuState();
     virtual ~AOptionsMenuState();
+    virtual void OnInsertion();
+    virtual void OnRemoval();
 };
 
 // The extras menu (code in game/Unk7F04CD1C.cpp).

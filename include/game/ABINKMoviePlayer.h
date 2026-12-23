@@ -10,7 +10,7 @@ class ABINKMoviePlayer : public AMoviePlayer {
 public:
     ABINKMoviePlayer() __asm__("fn_7F00FF7C");
     static AMoviePlayer *Create();
-    virtual TBOOL PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFLOAT a_fVolume);
+    virtual TBOOL PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFLOAT a_fVolume, TINT a_iUnk);
     virtual void StopMovie();
     virtual void PauseMovie(TBOOL a_bPause);
     virtual void Render(TFLOAT a_fDeltaTime);

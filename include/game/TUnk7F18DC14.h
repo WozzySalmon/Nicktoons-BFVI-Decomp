@@ -9,6 +9,8 @@ public:
     TUnk7F18DC14() __asm__("fn_7F18DC14");
     virtual ~TUnk7F18DC14();
 
+    void Unk7F18DC94(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18DC94");
+
     TUINT8 m_aUnk54[0x24];
 };
 

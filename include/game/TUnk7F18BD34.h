@@ -21,6 +21,7 @@ public:
         m_iUnk34 = a_iUnk34;
         m_iUnk38 = a_iUnk38;
     }
+    void SetColour(TUINT32 a_uiColour) { m_uiColour = a_uiColour; }
     void SetUnk50(TINT a_iUnk) { m_iUnk50 = a_iUnk; }
 
     TINT m_iUnk0C;      // 0xC
@@ -40,7 +41,8 @@ public:
     TINT m_iUnk34;      // 0x34
     TINT m_iUnk38;      // 0x38
     TFLOAT m_fUnk3C;    // 0x3C
-    TUINT8 m_aUnk40[8];
+    TUINT8 m_aUnk40[4];
+    TUINT32 m_uiColour; // 0x44
     TUINT32 m_uiUnk48;  // 0x48
     TUINT8 m_aUnk4C[4];
     TINT m_iUnk50;      // 0x50

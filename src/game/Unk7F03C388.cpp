@@ -9,6 +9,7 @@
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk80135080.h"
 #include "game/PoolBlocks.h"
+#include "game/TUnk7F05023C.h"
 
 class AAppInitState : public AGameState {
     TDECLARE_CLASS();
@@ -80,14 +81,6 @@ public:
     TUnk7F00A754() __asm__("fn_7F00C870");
 
     TUINT8 m_aUnk[0x49c];
-};
-
-class TUnk7F05023C {
-public:
-    TUnk7F05023C() __asm__("fn_7F05023C");
-    void Unk7F050F04() __asm__("fn_7F050F04");
-
-    TUINT8 m_aUnk[0xa0];
 };
 
 class TUnk7F0697A0 {

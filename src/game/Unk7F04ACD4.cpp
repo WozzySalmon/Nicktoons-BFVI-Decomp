@@ -337,15 +337,15 @@ void AEndLevelMenuState::OnRemoval()
     lbl_80135224->Unk7F0674FC(4);
 
     TUnk7F086C1C *pMgr = lbl_801352C8;
-    if (lbl_801351E8->m_iUnk8 == 2) {
+    if (lbl_801351E8->m_oUnk04.m_iUnk8 == 2) {
         lbl_80135138->m_iUnk74 = 1;
         pMgr->Unk7F088808();
         lbl_80135138->m_iUnk74 = 1;
-    } else if (lbl_801351E8->m_iUnk8 == 1) {
+    } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 1) {
         lbl_80135138->m_iUnk74 = 1;
         pMgr->Unk7F089424();
         lbl_80135138->m_iUnk74 = 1;
-    } else if (lbl_801351E8->m_iUnk8 == 0) {
+    } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 0) {
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
         pState->Unk7F050CE4(0);
     }

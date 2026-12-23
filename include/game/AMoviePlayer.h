@@ -15,7 +15,7 @@ public:
     AMoviePlayer();
     virtual ~AMoviePlayer();
 
-    virtual TBOOL PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFLOAT a_fVolume) = 0; // slot 1
+    virtual TBOOL PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFLOAT a_fVolume, TINT a_iUnk) = 0; // slot 1
     virtual void StopMovie() = 0;                                                             // slot 2
     virtual void PauseMovie(TBOOL a_bPause) = 0;                                              // slot 3
     virtual void Mute(TBOOL a_bMute);                                                         // slot 4

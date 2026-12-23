@@ -8042,3 +8042,19 @@ HandleEntityIO__7AAIHintP11ABaseEntityRC15AEntityIOPacket	game/Unk7F145D7C	7F146
 GetPosition__7AAIHint	game/Unk7F145D7C	7F146154	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 Unk06__18AProjectileSeedPodPv	game/Unk7F15AB5C	7F15AC88	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 Unk08__18AProjectileSeedPodPv	game/Unk7F15AB5C	7F15AF70	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+__12TUnk7F05023C	game/Unk7F050228	7F05023C	claude	2026-12-22	matched	written with TUnk7F05023C.h
+_._12TUnk7F05023C	game/Unk7F050228	7F0502AC	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F05030C__12TUnk7F05023C	game/Unk7F050228	7F05030C	claude	2026-12-22	matched	written with TUnk7F05023C.h
+LoadData__12TUnk7F05023C	game/Unk7F050228	7F050350	claude	2026-12-22	matched	written with TUnk7F05023C.h
+FreeData__12TUnk7F05023C	game/Unk7F050228	7F0503F4	claude	2026-12-22	matched	written with TUnk7F05023C.h
+fn_7F050AAC	game/Unk7F050228	7F050AAC	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F050D80__12TUnk7F05023C	game/Unk7F050228	7F050D80	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F050E08__12TUnk7F05023C	game/Unk7F050228	7F050E08	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F050E54__12TUnk7F05023C	game/Unk7F050228	7F050E54	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F050EAC__12TUnk7F05023C	game/Unk7F050228	7F050EAC	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F050F04__12TUnk7F05023C	game/Unk7F050228	7F050F04	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F051010__12TUnk7F05023Ci	game/Unk7F050228	7F051010	claude	2026-12-22	matched	written with TUnk7F05023C.h
+Unk7F0510CC__12TUnk7F05023Ci	game/Unk7F050228	7F0510CC	claude	2026-12-22	matched	written with TUnk7F05023C.h
+__17AOptionsMenuState	game/Unk7F051150	7F0511C0	claude	2026-12-22	matched	written with TUnk7F05023C.h
+OnInsertion__17AOptionsMenuState	game/Unk7F051150	7F05122C	claude	2026-12-22	matched	written with TUnk7F05023C.h
+OnRemoval__17AOptionsMenuState	game/Unk7F051150	7F051308	claude	2026-12-22	matched	written with TUnk7F05023C.h
