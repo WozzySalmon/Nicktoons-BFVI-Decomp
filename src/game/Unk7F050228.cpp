@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TString8.h"
 #include "game/AArtMenuState.h"
+#include "game/AAudioSettingsMenuState.h"
 #include "game/ACheatsEntryMenuState.h"
 #include "game/ACheatsMenuState.h"
 #include "game/AControllerHelpMenuState.h"
@@ -15,6 +16,7 @@
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/SaveGameMenuStates.h"
+#include "game/TUnk7F043934.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
@@ -51,12 +53,6 @@ public:
     AReturnToBaseCampState() __asm__("__22AReturnToBaseCampState");
 };
 
-class AAudioSettingsMenuState : public ABaseMenuState {
-public:
-    AAudioSettingsMenuState() __asm__("__23AAudioSettingsMenuState");
-    TUINT8 m_aUnkPad[0x34];
-};
-
 class AArtistMenuState : public ABaseMenuState {
 public:
     AArtistMenuState() __asm__("fn_7F0551EC");
@@ -90,11 +86,6 @@ public:
 class ABonus2MenuState : public ABaseMenuState {
 public:
     ABonus2MenuState() __asm__("__16ABonus2MenuState");
-};
-
-class TUnk7F043934 : public ABaseMenuState {
-public:
-    TUnk7F043934() __asm__("__12TUnk7F043934");
 };
 
 class AChoosePlayersState : public ABaseMenuState {

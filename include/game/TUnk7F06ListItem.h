@@ -58,4 +58,26 @@ public:
     TUINT8 m_aUnk874[0x9f0 - 0x874];
 };
 
+// A value from 0 to 1 and the bar that shows it.
+class TUnk7F071A88 {
+public:
+    void SetValue(TFLOAT a_fValue) __asm__("fn_7F071AF8");
+    TFLOAT GetValue() const { return m_fValue; }
+    void SetSound(TBOOL a_bSound) { m_bSound = a_bSound; }
+
+    TUINT8 m_aUnk[0x610];
+    TFLOAT m_fValue; // 0x610
+    TBOOL m_bSound;  // 0x614: made-up name
+};
+
+// An entry of a menu's list of texts with such a value (made by
+// TUnk7F06B4D4::Unk7F06BAE8).
+class TUnk7F06SliderItem {
+public:
+    void SetSound(TBOOL a_bSound) { m_oUnk4C0.SetSound(a_bSound); }
+
+    TUINT8 m_aUnk[0x4c0];
+    TUnk7F071A88 m_oUnk4C0; // 0x4C0
+};
+
 #endif

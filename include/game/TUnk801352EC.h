@@ -7,6 +7,7 @@
 class TUnk801352EC {
 public:
     TBOOL Unk7F08CDD8() __asm__("fn_7F08CDD8");
+    void Unk7F08D3A4() __asm__("fn_7F08D3A4");
     TBOOL Unk7F08DA14() __asm__("fn_7F08DA14");
     TBOOL Unk7F08DA74() __asm__("fn_7F08DA74");
 };

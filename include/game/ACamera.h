@@ -38,6 +38,8 @@ public:
     virtual void Unk7F029BF0(TBOOL a_bEnabled) __asm__("fn_7F029BF0");
     virtual TBOOL Unk7F029BF4() __asm__("fn_7F029BF4");
 
+    // From a point, at a point.
+    void LookAt(const TVector4 &a_rcFrom, const TVector4 &a_rcAt) __asm__("fn_7F02915C");
     void LookAtDirection(const TVector4 &a_rcVec) __asm__("fn_7F029218");
     void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F029530");
     void SetShakeMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02959C");

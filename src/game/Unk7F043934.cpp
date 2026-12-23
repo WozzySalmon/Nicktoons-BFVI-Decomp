@@ -8,6 +8,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/PoolBlocks.h"
 #include "game/MainMenuStates.h"
+#include "game/TUnk7F043934.h"
 
 class TUnk7F043934Res {
 public:
@@ -22,15 +23,6 @@ class TUnk7F043934Global {
 public:
     TUINT8 m_aUnk[0x58];
     TUnk7F043934Res *m_pUnk58;
-};
-
-class TUnk7F043934 : public ABaseMenuState {
-public:
-    TUnk7F043934();
-    virtual ~TUnk7F043934();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
 };
 
 class ATestLevelSelectState : public ABaseMenuState {

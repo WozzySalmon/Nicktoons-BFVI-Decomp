@@ -1,337 +1,238 @@
-// Registers classes AAudioSettingsMenuState and InGameOptionsTrySavingState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// AAudioSettingsMenuState, the menu with the volumes and the subtitles, and
+// InGameOptionsTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AAudioSettingsMenuState.h"
+#include "game/SaveLoadSKU.h"
+#include "game/SoundFunctions.h"
+#include "game/TUnk7F02EB14.h"
+#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnk7F18EC00.h"
 #include "game/TUnk801350BC.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnkStateMgr.h"
 
-class TUnk7F06Entry {
-public:
-    TINT GetCurrent() const { return m_pItems[m_iIndex]; }
-
-    TUINT8 m_aUnk520[0x520];
-    TINT *m_pItems;
-    TUINT8 m_aUnk524[0x870 - 0x524];
-    TINT m_iIndex;
-    TINT m_iUnk874;
-    TUINT8 m_aUnk878[0x9f0 - 0x878];
-};
-
-class TUnk7F071A88 {
-public:
-    TFLOAT GetValue() const { return m_fUnk610; }
-
-    TUINT8 m_aUnk[0x610];
-    TFLOAT m_fUnk610;
-    TINT m_iUnk614;
-};
-
-class TUnk7F06SliderItem {
-public:
-    TUINT8 m_aUnk[0x4c0];
-    TUnk7F071A88 m_oUnk4C0;
-};
-
-class TUnkMenu {
-public:
-    void fn_7F06BF5C(TBOOL a_bFlag) __asm__("fn_7F06BF5C");
-    TBOOL fn_7F06CBE0() __asm__("fn_7F06CBE0");
-    void fn_7F06C534() __asm__("Unk7F06C534__12TUnk7F06B4D4");
-    void Hide() { m_uiFlags &= ~1u; }
-    TINT GetUnk140() const { return m_iUnk140; }
-
-    TUINT8 m_aUnk[0x48];
-    TUINT32 m_uiFlags;
-    TUINT8 m_aUnk4C[0x134 - 0x4c];
-    TINT m_iUnk134;
-    TUINT8 m_aUnk138[0x140 - 0x138];
-    TINT m_iUnk140;
-    TUINT8 m_aUnk144[0x160 - 0x144];
-};
-
-struct TUnkObj420 {
-    TUINT8 m_aUnk0[0xf];
-    TUINT8 m_uiUnkF;
-};
-
-struct TUnkAD584C {
-    TUnkObj420 &GetObj420() { return m_o420; }
-
-    TUINT8 m_aUnk0[0x420];
-    TUnkObj420 m_o420;
-};
-
-struct TUnk800AD584 {
-    TUINT8 m_aUnk[0xc];
-    TUnkAD584C *m_pC;
-};
-
-struct TUnk80135138 {
-    TUINT8 m_aUnk[0x74];
-    TBOOL m_b74;
-};
-
-class TUnk801351C8 {
-public:
-    void fn_7F0460C0(TObject *a_pState) __asm__("fn_7F0460C0");
-};
-
-extern TUnk800AD584 *lbl_800AD584[] __asm__("lbl_800AD584");
-extern TUnk80135138 *lbl_80135138 __asm__("lbl_80135138");
-extern TUnk801351C8 *lbl_801351C8 __asm__("lbl_801351C8");
-
-TINT fn_7F015FEC() __asm__("fn_7F015FEC");
-void fn_7F015F7C(TINT a_iValue) __asm__("fn_7F015F7C");
-TFLOAT fn_7F015E80() __asm__("fn_7F015E80");
-TFLOAT fn_7F015EA8() __asm__("fn_7F015EA8");
-TFLOAT fn_7F015EDC() __asm__("fn_7F015EDC");
-void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");
-void fn_7F015BD8(TFLOAT a_fValue) __asm__("fn_7F015BD8");
-void fn_7F015C48(TFLOAT a_fValue) __asm__("fn_7F015C48");
-void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
-TINT fn_7F01246C(void *a_pObj) __asm__("fn_7F01246C");
-void fn_7F0A815C(void *a_pObj, TUINT8 a_uiValue) __asm__("Unk7F0A815C__12TUnk7F0A7F4CUc");
-
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("__14ABaseMenuState");
-    virtual ~ABaseMenuState();
-    static TClass ms_oClass;
-
-    TBOOL fn_7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
-    TUnkMenu &GetMenu() { return m_oMenu; }
-
-    TUINT8 m_aUnk0[0x28];
-    TUnkMenu m_oMenu;
-    TUINT8 m_aUnk1[0x159c - 0x18c];
-    TINT m_i159c;
-    TUnk7F008A70 m_oDisplay;
-    TINT m_i15c0;
-    TUINT8 m_aUnk15c4[8];
-};
-
-class SaveLoadSKU : public TObject {
-public:
-    SaveLoadSKU(TUnk800AD584 *a_pData, TBOOL a_bFlag) __asm__("__11SaveLoadSKUP12TUnk7F0A7C60i");
-    virtual ~SaveLoadSKU();
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk[0x2d0 - 4];
-};
-
-class AAudioSettingsMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AAudioSettingsMenuState();
-
-    AAudioSettingsMenuState();
-
-    virtual void fn_7F045094() __asm__("Unk7F045AF8__14ABaseMenuState");
-    virtual void fn_7F04516C() __asm__("Unk7F045AFC__14ABaseMenuState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void fn_7F047580() __asm__("fn_7F047580");
-    virtual void fn_7F047824() __asm__("fn_7F047824");
-    virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
-    virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void fn_7F044D04() __asm__("OnActivate__14ABaseMenuState");
-    virtual void fn_7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
-    virtual void fn_7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual void fn_7F045064() __asm__("Unk7F045B0C__14ABaseMenuState");
-    virtual void fn_7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT fn_7F045174() __asm__("Unk7F045174__14ABaseMenuState");
-
-    void fn_7F047BAC(TBOOL a_bFlag) __asm__("fn_7F047BAC");
-    void Unk7F047C24();
-    void Unk7F047C80();
-
-    TUnk7F06Entry *m_p15cc;
-    TUnk7F06Entry *m_p15d0;
-    TUnk7F06SliderItem *m_p15d4;
-    TUnk7F06SliderItem *m_p15d8;
-    TUnk7F06SliderItem *m_p15dc;
-    TINT m_i15e0;
-    TUINT8 m_b15e4;
-    TUINT8 m_aPad15e5[3];
-    TFLOAT m_f15e8;
-    TFLOAT m_f15ec;
-    TFLOAT m_f15f0;
-    TINT m_i15f4;
-    TFLOAT m_f15f8;
-    TINT m_i15fc;
-};
+extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
+extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
+extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 class InGameOptionsTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    void Unk7F0A86A8() __asm__("OnRemoval__11SaveLoadSKU");
-    virtual ~InGameOptionsTrySavingState() {};
     InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu);
+    virtual ~InGameOptionsTrySavingState() {}
 
-    virtual void fn_7F045AF8() __asm__("Unk7F045AF8__10AGameState");
-    virtual void fn_7F045AFC() __asm__("Unk7F045AFC__10AGameState");
-    virtual void fn_7F0A8AC0() __asm__("OnUpdate__11SaveLoadSKUf");
-    virtual void fn_7F0A8688() __asm__("OnInsertion__11SaveLoadSKU");
-    virtual void Unk7F047444();
-    virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
-    virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void fn_7F0A8D14() __asm__("OnActivate__11SaveLoadSKU");
-    virtual void fn_7F0A8D6C() __asm__("OnDeactivate__11SaveLoadSKU");
-    virtual void fn_7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual void fn_7F045B0C() __asm__("Unk7F045B0C__10AGameState");
-    virtual void fn_7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual void fn_7F0A874C() __asm__("Unk16__11SaveLoadSKU");
-    virtual void fn_7F0A87B0() __asm__("Unk17__11SaveLoadSKU");
-    virtual void fn_7F0A8810() __asm__("Unk18__11SaveLoadSKU");
-    virtual void fn_7F0A8870() __asm__("Unk19__11SaveLoadSKU");
-    virtual void fn_7F0A88D0() __asm__("Unk20__11SaveLoadSKU");
-    virtual void fn_7F0A8930() __asm__("Unk21__11SaveLoadSKU");
-    virtual void fn_7F0A89DC() __asm__("Unk22__11SaveLoadSKU");
-    virtual void fn_7F0A8A28() __asm__("Unk23__11SaveLoadSKU");
-    virtual void fn_7F0A897C() __asm__("Unk24__11SaveLoadSKU");
-    virtual void fn_7F0A8A74() __asm__("Unk25__11SaveLoadSKU");
-    virtual TINT fn_7F0A8F08() __asm__("Unk26__11SaveLoadSKU");
+    virtual void OnRemoval();
 
-    TUINT8 m_aUnk2d0[4];
-    AAudioSettingsMenuState *m_pMenuState;
+    AAudioSettingsMenuState *m_pMenu; // 0x2D4
 };
 
-TClass *AAudioSettingsMenuState::GetClass() const { return &ms_oClass; }
-TObject *AAudioSettingsMenuState::CreateTObject() { return (TObject *)new AAudioSettingsMenuState(); }
-TObject *AAudioSettingsMenuState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAudioSettingsMenuState(); }
-void AAudioSettingsMenuState::InitialiseClass() {}
-void AAudioSettingsMenuState::DeinitialiseClass() {}
-TClass AAudioSettingsMenuState::ms_oClass("AAudioSettingsMenuState", &ABaseMenuState::ms_oClass, AAudioSettingsMenuState::CreateTObject, AAudioSettingsMenuState::CreateTObjectInPlace,
-                       AAudioSettingsMenuState::InitialiseClass, AAudioSettingsMenuState::DeinitialiseClass, 0x10000,
-                       sizeof(AAudioSettingsMenuState), 4);
-
-AAudioSettingsMenuState::~AAudioSettingsMenuState() {}
-
+TDEFINE_CLASS(AAudioSettingsMenuState, ABaseMenuState, 0x10000, 4);
 TDEFINE_CLASS_NORUNTIME(InGameOptionsTrySavingState, SaveLoadSKU, 0x10000, 1);
 
-InGameOptionsTrySavingState::InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu)
-    : SaveLoadSKU(lbl_800AD584[0], TTRUE)
+InGameOptionsTrySavingState::InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu) : SaveLoadSKU(lbl_800AD584[0], TTRUE)
 {
-    m_pMenuState = a_pMenu;
+    m_pMenu = a_pMenu;
 }
 
-void InGameOptionsTrySavingState::Unk7F047444()
+void InGameOptionsTrySavingState::OnRemoval()
 {
-    TBOOL bFlag = TFALSE;
-    TINT iResult = fn_7F0A8F08();
-    switch (iResult) {
+    TBOOL bDone = TFALSE;
+    switch (Unk26()) {
     case -1:
     case -4:
     case 1:
-        bFlag = TTRUE;
+        bDone = TTRUE;
         break;
     }
-    m_pMenuState->fn_7F047BAC(bFlag);
-    Unk7F0A86A8();
+    m_pMenu->OnSaved(bDone);
+    SaveLoadSKU::OnRemoval();
 }
 
 AAudioSettingsMenuState::AAudioSettingsMenuState()
 {
-    m_p15cc = TNULL;
-    m_p15d0 = TNULL;
-    m_p15d4 = TNULL;
-    m_p15d8 = TNULL;
-    m_p15dc = TNULL;
-    m_i15e0 = 2;
-    m_f15e8 = 0.0f;
-    m_f15ec = 0.0f;
-    m_f15f0 = 0.0f;
-    m_i15f4 = -1;
-    m_f15f8 = -1.0f;
-    m_i15fc = 0;
-    Unk7F047C24();
+    m_pModeItem = TNULL;
+    m_pSubtitlesItem = TNULL;
+    m_pVolumeItem1 = TNULL;
+    m_pVolumeItem2 = TNULL;
+    m_pVolumeItem3 = TNULL;
+    m_iOldMode = 2;
+    m_fOldVolume1 = 0.0f;
+    m_fOldVolume2 = 0.0f;
+    m_fOldVolume3 = 0.0f;
+    m_iMarked = -1;
+    m_fMusicTimer = -1.0f;
+    m_iSaved = 0;
+    KeepSettings();
+}
+
+AAudioSettingsMenuState::~AAudioSettingsMenuState() {}
+
+void AAudioSettingsMenuState::OnInsertion()
+{
+    void *pTitle = lbl_80135774->Unk7F18ECE0(0x1f);
+    void *pMode = lbl_80135774->Unk7F18ECE0(0x23);
+    void *pSubtitles = lbl_80135774->Unk7F18ECE0(0x24);
+    void *pVolume1 = lbl_80135774->Unk7F18ECE0(0x25);
+    void *pVolume2 = lbl_80135774->Unk7F18ECE0(0x26);
+    void *pVolume3 = lbl_80135774->Unk7F18ECE0(0x27);
+    void *pMode0 = lbl_80135774->Unk7F18ECE0(0x3a);
+    void *pMode1 = lbl_80135774->Unk7F18ECE0(0x3b);
+    void *apSubtitles[3];
+    apSubtitles[0] = lbl_80135774->Unk7F18ECE0(0x3d);
+    apSubtitles[1] = lbl_80135774->Unk7F18ECE0(0x3e);
+    apSubtitles[2] = lbl_80135774->Unk7F18ECE0(0x3f);
+
+    m_oUnk2C.Unk7F06BA6C(pTitle, lbl_80135224->m_pUnk58->m_aUnk34);
+
+    m_pModeItem = m_oUnk2C.Unk7F06BB7C(pMode, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pModeItem->Unk7F06E0A4(pMode0, TTRUE);
+    m_pModeItem->Unk7F06E0A4(pMode1, TTRUE);
+    TINT iMode = fn_7F015FEC();
+    m_pModeItem->m_oUnk4BC.Unk7F06B25C(iMode);
+
+    m_pSubtitlesItem = m_oUnk2C.Unk7F06BB7C(pSubtitles, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[0], TTRUE);
+    m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[1], TTRUE);
+    m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[2], TTRUE);
+    m_pSubtitlesItem->m_oUnk4BC.Unk7F06B25C(lbl_800AD584[0]->m_pUnkC->m_oUnk420.m_uiUnkF);
+
+    m_pVolumeItem1 = m_oUnk2C.Unk7F06BAE8(pVolume1, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVolumeItem1->m_oUnk4C0.SetValue(m_fOldVolume1);
+    m_pVolumeItem1->SetSound(TFALSE);
+    m_pVolumeItem2 = m_oUnk2C.Unk7F06BAE8(pVolume2, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVolumeItem2->m_oUnk4C0.SetValue(m_fOldVolume2);
+    m_pVolumeItem3 = m_oUnk2C.Unk7F06BAE8(pVolume3, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVolumeItem3->m_oUnk4C0.SetValue(m_fOldVolume3);
+    m_pVolumeItem3->SetSound(TFALSE);
+
+    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BD38(0);
+    ABaseMenuState::OnInsertion();
+}
+
+void AAudioSettingsMenuState::OnRemoval()
+{
+    if (Unk7F045174() == 7) {
+        TUnk801350BC *pAudio = TUnk801350BC::ms_pSingleton;
+        if (!pAudio->IsPaused())
+            pAudio->Unk7F0121C8(1, 1.0f, 0);
+    }
+    switch (m_iUnk159C) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        Unk7F044DEC();
+        break;
+    default:
+        Unk7F044DEC();
+        RestoreSettings();
+        break;
+    }
+    ABaseMenuState::OnRemoval();
 }
 
 TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_i15fc == 1)
+    if (m_iSaved == 1)
         return TTRUE;
 
-    TINT iCurrent = m_p15cc->GetCurrent();
-    if (fn_7F015FEC() != iCurrent)
-        fn_7F015F7C(iCurrent);
+    TINT iMode = m_pModeItem->GetCurrent();
+    if (fn_7F015FEC() != iMode)
+        fn_7F015F7C(iMode);
 
-    TINT iCurrent2 = m_p15d0->GetCurrent();
-    if (lbl_800AD584[0]->m_pC->GetObj420().m_uiUnkF != iCurrent2)
-        fn_7F0A815C(&lbl_800AD584[0]->m_pC->GetObj420(), iCurrent2);
+    TINT iSubtitles = m_pSubtitlesItem->GetCurrent();
+    TUnk7F0A7F4C &rSettings = lbl_800AD584[0]->m_pUnkC->m_oUnk420;
+    if (rSettings.m_uiUnkF != iSubtitles)
+        rSettings.Unk7F0A815C(iSubtitles);
 
-    TFLOAT fValue1 = m_p15d4->m_oUnk4C0.GetValue();
-    TFLOAT fValue2 = m_p15d8->m_oUnk4C0.GetValue();
-    TFLOAT fValue3 = m_p15dc->m_oUnk4C0.GetValue();
-    if (fn_7F015E80() != fValue1)
-        fn_7F015B84(fValue1);
-    if (fn_7F015EA8() != fValue2)
-        fn_7F015BD8(fValue2);
-    if (fn_7F015EDC() != fValue3) {
-        fn_7F015C48(fValue3);
-        fn_7F015A64(5, 0, fValue3, 0.0f);
+    TFLOAT fVolume1 = m_pVolumeItem1->m_oUnk4C0.GetValue();
+    TFLOAT fVolume2 = m_pVolumeItem2->m_oUnk4C0.GetValue();
+    TFLOAT fVolume3 = m_pVolumeItem3->m_oUnk4C0.GetValue();
+    if (fn_7F015E80() != fVolume1)
+        fn_7F015B84(fVolume1);
+    if (fn_7F015EA8() != fVolume2)
+        fn_7F015BD8(fVolume2);
+    if (fn_7F015EDC() != fVolume3) {
+        fn_7F015C48(fVolume3);
+        fn_7F015A64(5, 0, fVolume3, 0.0f);
     }
 
-    if (fn_7F045174() == 7) {
-        TINT iValue = GetMenu().m_iUnk134;
+    if (Unk7F045174() == 7) {
+        TINT iMarked = m_oUnk2C.GetUnk134();
         TUnk801350BC *pAudio = TUnk801350BC::ms_pSingleton;
-        if (m_i15f4 != iValue) {
-            m_i15f4 = iValue;
-            if (iValue == 2) {
-                m_f15f8 = 0.0f;
+        if (m_iMarked != iMarked) {
+            m_iMarked = iMarked;
+            if (iMarked == 2) {
+                m_fMusicTimer = 0.0f;
             } else {
-                m_f15f8 = -1.0f;
+                m_fMusicTimer = -1.0f;
                 pAudio->Unk7F0121C8(1, 0.0f, 0);
             }
         }
-        if (m_f15f8 != -1.0f) {
-            m_f15f8 += a_fDeltaTime;
-            if (m_f15f8 > 0.5f) {
+        if (m_fMusicTimer != -1.0f) {
+            m_fMusicTimer += a_fDeltaTime;
+            if (m_fMusicTimer > 0.5f) {
                 pAudio->Unk7F0121C8(0, 1.0f, 0);
-                m_f15f8 = -1.0f;
+                m_fMusicTimer = -1.0f;
             }
         }
     }
 
-    if (GetMenu().fn_7F06CBE0() == 1)
-        m_i159c = GetMenu().GetUnk140();
-
-    if (m_i159c > -1) {
-        if (fn_7F045174() == 7)
+    if (m_oUnk2C.Unk7F06CBE0() == 1)
+        m_iUnk159C = m_oUnk2C.GetUnk140();
+    if (m_iUnk159C > -1) {
+        if (Unk7F045174() == 7)
             return TTRUE;
-        GetMenu().Hide();
-        GetMenu().fn_7F06BF5C(TFALSE);
+        m_oUnk2C.Hide();
+        m_oUnk2C.Unk7F06BF5C(TFALSE);
         InGameOptionsTrySavingState *pState = new InGameOptionsTrySavingState(this);
-        pState->fn_7F0A87B0();
+        pState->Unk17();
         lbl_801351C8->fn_7F0460C0(pState);
         return TFALSE;
     }
-
-    m_oDisplay.Unk7F008E50(a_fDeltaTime);
-    if (m_i15c0 == 0 && m_oDisplay.Unk7F0097D0(0) != 0) {
-        GetMenu().fn_7F06C534();
+    m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
+    if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0) != 0) {
+        m_oUnk2C.Unk7F06C534();
         return TTRUE;
     }
-    return ABaseMenuState::fn_7F0453F4(a_fDeltaTime);
+    return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-void AAudioSettingsMenuState::Unk7F047C24()
+void AAudioSettingsMenuState::OnSaved(TBOOL a_bDone)
 {
-    m_i15e0 = fn_7F015FEC();
-    m_b15e4 = lbl_800AD584[0]->m_pC->m_o420.m_uiUnkF;
-    m_f15e8 = fn_7F015E80();
-    m_f15ec = fn_7F015EA8();
-    m_f15f0 = fn_7F015EDC();
+    m_oUnk2C.Show();
+    m_oUnk2C.Unk7F06BF5C(TTRUE);
+    if (a_bDone == TTRUE) {
+        lbl_80135138->m_iUnk74 = a_bDone;
+        m_iSaved = a_bDone;
+    } else {
+        m_iSaved = 0;
+        m_iUnk159C = -1;
+        m_oUnk2C.Unk7F06B808();
+    }
 }
 
-void AAudioSettingsMenuState::Unk7F047C80()
+void AAudioSettingsMenuState::KeepSettings()
 {
-    fn_7F015F7C(m_i15e0);
-    fn_7F0A815C(&lbl_800AD584[0]->m_pC->m_o420, m_b15e4);
-    fn_7F015B84(m_f15e8);
-    fn_7F015BD8(m_f15ec);
-    fn_7F015C48(m_f15f0);
+    m_iOldMode = fn_7F015FEC();
+    m_uiOldSubtitles = lbl_800AD584[0]->m_pUnkC->m_oUnk420.m_uiUnkF;
+    m_fOldVolume1 = fn_7F015E80();
+    m_fOldVolume2 = fn_7F015EA8();
+    m_fOldVolume3 = fn_7F015EDC();
 }
 
+void AAudioSettingsMenuState::RestoreSettings()
+{
+    fn_7F015F7C(m_iOldMode);
+    lbl_800AD584[0]->m_pUnkC->m_oUnk420.Unk7F0A815C(m_uiOldSubtitles);
+    fn_7F015B84(m_fOldVolume1);
+    fn_7F015BD8(m_fOldVolume2);
+    fn_7F015C48(m_fOldVolume3);
+}

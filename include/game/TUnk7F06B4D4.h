@@ -4,6 +4,7 @@
 #include "game/TUnk7F18BD34.h"
 
 class TUnk7F06ListItem;
+class TUnk7F06SliderItem;
 class TUnk7F0683D0;
 
 // A menu screen's list of texts (0x264 bytes; ABaseMenuState holds one).
@@ -29,6 +30,7 @@ public:
     void Unk7F06BA6C(const void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
     TUnk7F06ListItem *Unk7F06BB7C(const void *a_pText, TBOOL a_bFlag, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BB7C");
     TUnk7F0683D0 *Unk7F06BCA4(TINT a_iNumber, void *a_pSlot, const void *a_pText, TBOOL a_bFlag) __asm__("fn_7F06BCA4");
+    TUnk7F06SliderItem *Unk7F06BAE8(const void *a_pText, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06BAE8");
     void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
     void Unk7F06C248() __asm__("fn_7F06C248");
     void Unk7F06C534() __asm__("Unk7F06C534__12TUnk7F06B4D4");
@@ -41,12 +43,15 @@ public:
     void Unk7F06BF38(TINT a_iArg);
     void Unk7F06C0E4(TINT a_iArg) __asm__("fn_7F06C0E4");
     void Unk7F0745FC(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("Unk7F0745FC__12TUnk7F0741ECff");
+    TINT GetUnk134() const { return m_iUnk134; }
     TINT GetUnk140() const { return m_iUnk140; }
     TINT GetUnk25C() const { return m_iUnk25C; }
 
     TUINT8 m_aUnk54[0xB0 - 0x54];
     TUnk7F18BD34 *m_pUnkB0; // 0xB0
-    TUINT8 m_aUnkB4[0x140 - 0xB4];
+    TUINT8 m_aUnkB4[0x134 - 0xB4];
+    TINT m_iUnk134;    // 0x134: the entry that is marked
+    TUINT8 m_aUnk138[0x140 - 0x138];
     TINT m_iUnk140;    // 0x140
     TUINT8 m_aUnk144[0x25C - 0x144];
     TINT m_iUnk25C;    // 0x25C
