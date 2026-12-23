@@ -8566,3 +8566,26 @@ Tell__9TNullFile	game/Unk7F190270	7F1905F4	claude	2026-12-22	matched	engine left
 VCPrintf__9TNullFilePCcP13__va_list_tag	game/Unk7F190270	7F1905FC	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
 VWPrintf__9TNullFilePCUsP13__va_list_tag	game/Unk7F190270	7F190664	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
 fn_7F18FF50	game/Unk7F18FCB0	7F18FF50	claude	2026-12-22	matched	engine leftovers: decompressor, DLL, null files
+_._Q214TRenderAdapter4Mode	game/Unk7F192538	7F192538	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+_._Q314TRenderAdapter4Mode6Device	game/Unk7F192538	7F19256C	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+_._14TRenderAdapter	game/Unk7F192538	7F1925A0	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+__9TModelHAL	game/Unk7F192660	7F192660	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+_._9TModelHAL	game/Unk7F192660	7F19269C	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Create__9TModelHALPCci	game/Unk7F192660	7F1926CC	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Create__9TModelHALP4TTMDi	game/Unk7F192660	7F192740	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+CreateTRB__9TModelHALPCci	game/Unk7F192660	7F1927B4	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+LoadFromFile__9TModelHALPCc	game/Unk7F192660	7F192828	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+LoadFromTMD__9TModelHALP4TTMD	game/Unk7F192660	7F192888	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+LoadFromTRB__9TModelHALPCc	game/Unk7F192660	7F1928E8	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Unload__9TModelHAL	game/Unk7F192660	7F192948	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Delete__9TModelHAL	game/Unk7F192660	7F192A4C	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+GetUnknownFlag__9TModelHAL	game/Unk7F192660	7F192AB0	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+__12TUnk7F192AB8	game/Unk7F192AB8	7F192AB8	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Create__12TUnk7F192AB8iii	game/Unk7F192AB8	7F192B34	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Destroy__12TUnk7F192AB8	game/Unk7F192AB8	7F192B4C	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Request__12TUnk7F192AB8	game/Unk7F192AB8	7F192B80	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Wait__12TUnk7F192AB8	game/Unk7F192AB8	7F192B88	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+Poll__12TUnk7F192AB8	game/Unk7F192AB8	7F192B90	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+ObtainBuffer__12TUnk7F192AB8	game/Unk7F192AB8	7F192BA8	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+ReleaseBuffer__12TUnk7F192AB8	game/Unk7F192AB8	7F192BB0	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+_._14TRenderCapture	game/Unk7F192FC0	7F192FC0	claude	2026-12-22	matched	render adapter, model HAL, screen capture files

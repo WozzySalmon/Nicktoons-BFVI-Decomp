@@ -5,19 +5,11 @@
 #include "toshi/TDList.h"
 #include "toshi/TEvent.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TModelHAL.h"
 #include "toshi/TOrderTable.h"
+#include "toshi/TUnk7F192AB8.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TViewport.h"
-
-struct TRenderGCMode {
-    TRenderGCMode() : m_ui00(640), m_ui04(480), m_ui08(32), m_ui0C(0), m_ui10(1) {}
-
-    TUINT32 m_ui00;
-    TUINT32 m_ui04;
-    TUINT32 m_ui08;
-    TUINT32 m_ui0C;
-    TUINT32 m_ui10;
-};
 
 class TUnk7F1869B0 {
 public:
@@ -39,13 +31,13 @@ public:
     virtual TINT Update(TFLOAT a_fDeltaTime);
     virtual TINT BeginScene();
     virtual TINT EndScene();
-    virtual TRenderDevice *GetCurrentDevice();
-    virtual TRenderDisplayMode *GetCurrentDisplayParams();
+    virtual TRenderAdapter::Mode::Device *GetCurrentDevice();
+    virtual DisplayParams *GetCurrentDisplayParams();
     virtual TINT Create();
     virtual TINT Destroy();
     virtual TRenderContext *CreateRenderContext();
-    virtual void *CreateCapture();
-    virtual void DestroyCapture(void *a_pCapture);
+    virtual TRenderCapture *CreateCapture();
+    virtual void DestroyCapture(TRenderCapture *a_pCapture);
     virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
     virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
     virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
@@ -55,42 +47,9 @@ public:
     void Unk7F18522C();
     void Unk7F185628();
 
-    TRenderGCMode m_oMode690;     // 0x690
+    DisplayParams m_oDisplayParams; // 0x690
     TUnk7F1869B0 *m_pUnk6A4;      // 0x6A4
     TGenericDList m_oOrderTables; // 0x6A8
-};
-
-class TUnk7F2BD170 {
-public:
-    TUnk7F2BD170() __asm__("fn_7F192AB8");
-
-    TUINT8 m_aUnk[0x1c];
-};
-
-// What CreateCapture() makes, as DestroyCapture() uses it.
-class TUnk7F185330 {
-public:
-    virtual ~TUnk7F185330();
-    virtual void Unk2();
-    virtual void Unk3();
-};
-
-// A model being created (0xF0 bytes, the vtable pointer at 0xE0).
-class TUnk7F192660Base {
-public:
-    TUINT8 m_aUnk00[0xE0];
-    virtual TBOOL Unk1(const TCHAR *a_szName, TINT a_iUnk);
-    virtual TBOOL Unk2(void *a_pUnk, TINT a_iUnk);
-    virtual void Unk3();
-};
-
-class TUnk7F192660 : public TUnk7F192660Base {
-public:
-    TUnk7F192660() __asm__("fn_7F192660");
-
-    TBOOL Unk7F1927B4(void *a_pTRB, TINT a_iUnk) __asm__("fn_7F1927B4");
-
-    TUINT8 m_aUnkE4[0xC];
 };
 
 struct TUnk30 {
@@ -159,8 +118,8 @@ TINT TRenderGCInterface::Destroy()
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oMode690.m_ui04 = lbl_800AD4F0.m_uUnk1C;
-    m_oMode690.m_ui00 = lbl_800AD4F0.m_uUnk18;
+    m_oDisplayParams.m_iHeight = lbl_800AD4F0.m_uUnk1C;
+    m_oDisplayParams.m_iWidth = lbl_800AD4F0.m_uUnk18;
     m_bDisplayCreated = TTRUE;
     return 1;
 }
@@ -205,23 +164,22 @@ TINT TRenderGCInterface::EndScene()
     return 1;
 }
 
-TRenderDevice *TRenderGCInterface::GetCurrentDevice() { return TNULL; }
+TRenderAdapter::Mode::Device *TRenderGCInterface::GetCurrentDevice() { return TNULL; }
 
-TRenderDisplayMode *TRenderGCInterface::GetCurrentDisplayParams()
+TRenderInterface::DisplayParams *TRenderGCInterface::GetCurrentDisplayParams()
 {
-    return (TRenderDisplayMode *)&m_oMode690;
+    return &m_oDisplayParams;
 }
 
-void *TRenderGCInterface::CreateCapture()
+TRenderCapture *TRenderGCInterface::CreateCapture()
 {
-    return new TUnk7F2BD170;
+    return new TUnk7F192AB8;
 }
 
-void TRenderGCInterface::DestroyCapture(void *a_pCapture)
+void TRenderGCInterface::DestroyCapture(TRenderCapture *a_pCapture)
 {
-    TUnk7F185330 *pCapture = (TUnk7F185330 *)a_pCapture;
-    pCapture->Unk3();
-    delete pCapture;
+    a_pCapture->Destroy();
+    delete a_pCapture;
 }
 
 TRenderContext *TRenderGCInterface::CreateRenderContext()
@@ -236,32 +194,32 @@ void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 
 TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TUnk7F192660 *pModel = new TUnk7F192660();
-    if (pModel && !pModel->Unk1(a_szName, a_iUnk)) {
-        pModel->Unk3();
+    TModelHAL *pModel = new TModelHAL();
+    if (pModel && !pModel->Create(a_szName, a_iUnk)) {
+        pModel->Delete();
         return TNULL;
     }
-    return (TModel *)pModel;
+    return pModel;
 }
 
 TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
 {
-    TUnk7F192660 *pModel = new TUnk7F192660();
-    if (!pModel->Unk2(a_pUnk, a_iUnk)) {
-        pModel->Unk3();
+    TModelHAL *pModel = new TModelHAL();
+    if (!pModel->Create((TTMD *)a_pUnk, a_iUnk)) {
+        pModel->Delete();
         pModel = TNULL;
     }
-    return (TModel *)pModel;
+    return pModel;
 }
 
 TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TUnk7F192660 *pModel = new TUnk7F192660();
-    if (!pModel->Unk7F1927B4((void *)a_szName, a_iUnk)) {
-        pModel->Unk3();
+    TModelHAL *pModel = new TModelHAL();
+    if (!pModel->CreateTRB(a_szName, a_iUnk)) {
+        pModel->Delete();
         pModel = TNULL;
     }
-    return (TModel *)pModel;
+    return pModel;
 }
 
 void TRenderGCInterface::CreateDebugText() {}

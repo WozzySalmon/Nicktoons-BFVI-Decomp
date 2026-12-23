@@ -16,7 +16,7 @@
   builds) was built by Nintendo with Metrowerks CodeWarrior.
 - **FMOD** (`C:/pc/src/sound/fmod/...`, with Ogg Vorbis), **Bink**, and
   **OPCODE / Ice** came as prebuilt libraries. FMOD and Bink live in
-  `lib/vmtext_libs` (`0x7F192FC0`–`0x7F1EB220`), and OPCODE/Ice is split out as
+  `lib/vmtext_libs` (`0x7F192FF4`–`0x7F1EB220`), and OPCODE/Ice is split out as
   `lib/opcode` (`0x7F0B0C54`–`0x7F0BE9A4`).
 
 ## Which ProDG version

@@ -9,46 +9,14 @@
 #include "toshi/TKeyframeLibraryManager.h"
 #include "toshi/TRefCounted.h"
 #include "toshi/TNodeList.h"
+#include "toshi/TRenderAdapter.h"
 #include "toshi/TResource.h"
 #include "toshi/TEvent.h"
 
 class TCameraObject;
 class TModel;
 class TPlane;
-
-// A display mode of the render device, with only what TRenderContext's
-// constructor uses: its vtable pointer is at 0xC.
-class TRenderDisplayMode {
-public:
-    TINT m_iWidth;        // 0x0
-    TINT m_iHeight;       // 0x4
-    TUINT8 m_aUnk08[0x4]; // 0x8
-
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual TUINT32 GetWidth();
-    virtual TUINT32 GetHeight();
-};
-
-// The render device, with only GetMode: its vtable pointer is at 0xC.
-class TRenderDevice {
-public:
-    TUINT8 m_aUnk00[0xC]; // 0x0
-
-    virtual void Unk00();
-    virtual TRenderDisplayMode *GetMode();
-};
-
-// One display adapter (OpenBarnyard's TRenderAdapter), with only what the
-// renderer's destructor uses: a list node, then data, then the vtable
-// pointer (0x1C).
-class TRenderAdapter : public TNodeList<TRenderAdapter>::TNode {
-public:
-    virtual ~TRenderAdapter();
-
-    TUINT8 m_aUnkC[0x10]; // 0xC
-};
+class TRenderCapture;
 
 // The renderer (OpenBarnyard's TRenderInterface), with
 // OpenBarnyard's virtual functions in the same order. Its one instance is in
@@ -60,9 +28,17 @@ class TRenderInterface : public TObject, public TRefCounted {
 public:
     enum { SYSRESOURCE_NUMOF = 28 };
 
-    // OpenJPOG's display settings; the GameCube renderer ignores them (the
-    // game passes TNULL).
-    struct DisplayParams;
+    // The display's settings, as in OpenBarnyard. The GameCube renderer ignores
+    // the ones CreateDisplay is given (the game passes TNULL).
+    struct DisplayParams {
+        DisplayParams() : m_iWidth(640), m_iHeight(480), m_uiColourDepth(32), m_eDepthStencilFormat(0), m_bWindowed(TTRUE) {}
+
+        TINT m_iWidth;                 // 0x0
+        TINT m_iHeight;                // 0x4
+        TUINT32 m_uiColourDepth;       // 0x8
+        TUINT32 m_eDepthStencilFormat; // 0xC
+        TBOOL m_bWindowed;             // 0x10
+    };
 
     TRenderInterface();
     virtual ~TRenderInterface() = 0;
@@ -74,8 +50,8 @@ public:
     virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;        // 0x30
     virtual TBOOL BeginScene() = 0;                       // 0x38
     virtual TBOOL EndScene() = 0;                         // 0x40
-    virtual TRenderDevice *GetCurrentDevice() = 0;        // 0x48
-    virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0; // 0x50
+    virtual TRenderAdapter::Mode::Device *GetCurrentDevice() = 0; // 0x48
+    virtual DisplayParams *GetCurrentDisplayParams() = 0; // 0x50
     virtual TBOOL Create();                               // 0x58
     virtual TBOOL Destroy();                              // 0x60
 #ifdef TRENDERINTERFACE_DEFINE_INLINES
@@ -105,8 +81,8 @@ public:
 #endif
     // The pointer is stored in TViewport at 0x4 (slot 0xB0).
     virtual TRenderContext *CreateRenderContext() = 0;    // 0xB0
-    virtual void *CreateCapture() = 0;                    // 0xB8
-    virtual void DestroyCapture(void *a_pCapture) = 0;    // 0xC0
+    virtual TRenderCapture *CreateCapture() = 0;          // 0xB8
+    virtual void DestroyCapture(TRenderCapture *a_pCapture) = 0; // 0xC0
 #ifdef TRENDERINTERFACE_DEFINE_INLINES
     virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) { m_LightDirection = a_rMatrix; }
     virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) { m_LightColour = a_rMatrix; }

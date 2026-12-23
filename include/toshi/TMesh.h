@@ -32,6 +32,8 @@ public:
     virtual TBOOL Render() { return TTRUE; }
     virtual void OnDestroy() { m_State &= ~State_Created; }
 
+    void DestroyResource();
+
     TMaterial *m_pMaterial;
     TShader *m_pOwnerShader;
     TUINT32 m_State;

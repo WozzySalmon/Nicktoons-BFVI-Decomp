@@ -2672,12 +2672,24 @@ game/Unk7F191AE0.cpp:
 	.bss        start:0x800D3C60 end:0x800D3C80
 
 game/Unk7F192538.cpp:
-	.vmtext     start:0x7F192538 end:0x7F192BF0
-	.rodata     start:0x80077378 end:0x80077558
+	.vmtext     start:0x7F192538 end:0x7F192660
+	.rodata     start:0x80077378 end:0x80077490
+
+game/Unk7F192660.cpp:
+	.vmtext     start:0x7F192660 end:0x7F192AB8
+	.rodata     start:0x80077490 end:0x800774F8
+
+game/Unk7F192AB8.cpp:
+	.vmtext     start:0x7F192AB8 end:0x7F192BF0
+	.rodata     start:0x800774F8 end:0x80077558
 
 game/Unk7F192BF0.cpp:
 	.vmtext     start:0x7F192BF0 end:0x7F192FC0
 	.rodata     start:0x80077558 end:0x80077568
 
+game/Unk7F192FC0.cpp:
+	.vmtext     start:0x7F192FC0 end:0x7F192FF4
+	.rodata     start:0x80077568 end:0x800775C8
+
 lib/vmtext_libs:
-	.vmtext     start:0x7F192FC0 end:0x7F1EB220
+	.vmtext     start:0x7F192FF4 end:0x7F1EB220

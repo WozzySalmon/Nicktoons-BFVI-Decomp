@@ -300,7 +300,7 @@ public:
 
 void TUnk7F031C38::Unk7F0324D4(TFLOAT &a_rX, TFLOAT &a_rY, TFLOAT &a_rWidth, TFLOAT &a_rHeight)
 {
-    TRenderDisplayMode *pMode = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
+    TRenderInterface::DisplayParams *pMode = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     a_rWidth = (TFLOAT)pMode->m_iWidth - (TFLOAT)m_iUnk28 - (TFLOAT)m_iUnk24;
     a_rHeight = (TFLOAT)pMode->m_iHeight - (TFLOAT)m_iUnk30 - (TFLOAT)m_iUnk2C;
     a_rX = (TFLOAT)m_iUnk24;
