@@ -26,11 +26,6 @@ struct TUnk7F0CVolumeEventData {
     TVector4 m_vUnk10;
 };
 
-struct TUnk7F0CVolumeEvent {
-    TINT m_iType;
-    TUnk7F0CVolumeEventData *m_pData;
-};
-
 struct TUnk7F0CVolumePayload {
     TINT m_iUnk00;
     TINT m_aUnk04[3];
@@ -68,7 +63,7 @@ public:
     virtual ~APropVolume();
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps) __asm__("fn_7F12C7DC");
-    virtual void Unk7F0C2938(AInvisibleEntity *a_pSender, TUnk7F0CVolumeEvent *a_pEvent) __asm__("fn_7F12C9D0");
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F12C9D0");
     virtual TVector4 Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity) __asm__("fn_7F12C8D0");
 
     TINT m_iUnkA0; // 0xa0
@@ -132,14 +127,15 @@ TVector4 APropVolume::Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity)
     return lbl_800CFFF0;
 }
 
-void APropVolume::Unk7F0C2938(AInvisibleEntity *a_pSender, TUnk7F0CVolumeEvent *a_pEvent)
+void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_pEvent->m_iType == 3) {
-        TUnk7F0CVolumeEventData *pData = a_pEvent->m_pData;
+    AInvisibleEntity *pSender = (AInvisibleEntity *)a_pEntity;
+    if (a_rPacket.m_iUnk0 == 3) {
+        TUnk7F0CVolumeEventData *pData = (TUnk7F0CVolumeEventData *)a_rPacket.m_pUnk4;
         if (m_iUnkAC == 0) {
             return;
         }
-        TUINT32 uiFlags = a_pSender->m_pUnk70->m_uFlags;
+        TUINT32 uiFlags = pSender->m_pUnk70->m_uFlags;
         if ((uiFlags & 0x10) == 0) {
             if (m_iUnkB8 == 0) {
                 return;
@@ -160,11 +156,11 @@ void APropVolume::Unk7F0C2938(AInvisibleEntity *a_pSender, TUnk7F0CVolumeEvent *
         }
         VectorNormaliseXZ(&vDirection);
         TUnk7F0CVolumePayload payload = fn_7F1636E4(0, pData, m_iUnkB0, m_iUnkB4, vDirection, 0);
-        TUnk7F0CVolumeEvent event;
-        event.m_iType = 7;
-        event.m_pData = (TUnk7F0CVolumeEventData *)&payload;
-        a_pSender->Unk7F0C2938(this, &event);
-    } else if (a_pEvent->m_iType == 1) {
+        AEntityIOPacket event;
+        event.m_iUnk0 = 7;
+        event.m_pUnk4 = &payload;
+        pSender->HandleEntityIO((ABaseEntity *)this, event);
+    } else if (a_rPacket.m_iUnk0 == 1) {
         if (m_iUnkA4 != 0) {
             m_iUnkAC ^= 1;
         }

@@ -20,7 +20,7 @@ public:
 
 class AExtrasMenuState : public ABaseMenuState {
 public:
-    AExtrasMenuState() __asm__("fn_7F04CD8C");
+    AExtrasMenuState() __asm__("__16AExtrasMenuState");
 };
 
 class ACreditsMenuState : public ABaseMenuState {
@@ -43,12 +43,12 @@ public:
 
 class AInGameEnableAutosaveState : public ABaseMenuState {
 public:
-    AInGameEnableAutosaveState() __asm__("fn_7F0656F8");
+    AInGameEnableAutosaveState() __asm__("__26AInGameEnableAutosaveState");
 };
 
 class AInGameDisableAutosaveState : public ABaseMenuState {
 public:
-    AInGameDisableAutosaveState() __asm__("fn_7F065428");
+    AInGameDisableAutosaveState() __asm__("__27AInGameDisableAutosaveState");
     TUINT8 m_aUnkPad[0x4];
 };
 
@@ -70,7 +70,7 @@ public:
 
 class AReturnToBaseCampState : public ABaseMenuState {
 public:
-    AReturnToBaseCampState() __asm__("fn_7F051500");
+    AReturnToBaseCampState() __asm__("__22AReturnToBaseCampState");
 };
 
 class AAudioSettingsMenuState : public ABaseMenuState {
@@ -169,7 +169,7 @@ public:
 
 class AChangedMemCardConfirmSaveMenuState : public ABaseMenuState {
 public:
-    AChangedMemCardConfirmSaveMenuState() __asm__("fn_7F0659B4");
+    AChangedMemCardConfirmSaveMenuState() __asm__("__35AChangedMemCardConfirmSaveMenuState");
 };
 
 class AConfirmSaveGameMenuState : public ABaseMenuState {

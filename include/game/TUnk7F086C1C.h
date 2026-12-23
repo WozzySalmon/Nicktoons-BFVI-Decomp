@@ -18,6 +18,10 @@ public:
     void Unk7F089424() __asm__("fn_7F089424");
     void Unk7F0897B8() __asm__("fn_7F0897B8");
     TBOOL fn_7F08A194(const TCHAR *a_pName) __asm__("fn_7F08A194");
+    void Unk7F088B4C() __asm__("fn_7F088B4C");
+    TBOOL Unk7F08B0C0(const TString8 &a_rString) __asm__("fn_7F08B0C0");
+    TBOOL Unk7F08BE50() __asm__("fn_7F08BE50");
+    TINT Unk7F08BEAC() __asm__("fn_7F08BEAC");
     void Unk7F08A32C() __asm__("fn_7F08A32C");
     void Unk7F08A550(TINT a_iArg1, TUnk7F0A7A5C *a_pGame, TINT a_iArg3, TINT a_iArg4) __asm__("fn_7F08A550");
     void Unk7F08AAC8() __asm__("fn_7F08AAC8");

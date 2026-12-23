@@ -24,7 +24,7 @@ public:
     virtual void Unk7F0C2284(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0C29C4() __asm__("fn_7F0CAEA8");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
-    virtual TINT Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");
+    virtual const TCHAR *GetModelName() __asm__("Unk7F0CB464__5AProp");
     virtual void Unk7F0CAB14() __asm__("fn_7F0CAB14");
 
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");

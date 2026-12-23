@@ -42,7 +42,11 @@ public:
     TUnk80135098Slot m_aUnk4[2];
     TUnk801350A0 m_aUnk14;
     TINT m_iUnk134;
-    TUINT8 m_aUnk138[0x144 - 0x138];
+    struct TUnk138 {
+        TUINT32 m_uiUnk0;
+        TUINT32 m_uiUnk4;
+    } m_oUnk138;
+    TUINT8 m_aUnk140[0x4];
     TINT m_iUnk144;
     TINT m_aUnk148[2];
 };

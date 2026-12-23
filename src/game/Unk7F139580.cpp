@@ -1,31 +1,30 @@
-// Registers class APropSpawnPoint.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F139580-0x7F139820: APropSpawnPoint, a point where the players start.
 #include <new>
 #include "toshi/TObject.h"
-#include "toshi/TVector4.h"
+#include "toshi/TString8.h"
 #include "game/AInvisibleEntity.h"
-
-struct TUnk7F139580Node {
-    TUINT32 m_uiFlags;
-    TUINT8 m_aUnk[8];
-};
-
-void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("fn_7F10D620");
-
-static void *lbl_8013558C __asm__("lbl_8013558C");
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0CFlags.h"
 
 class APropSpawnPoint : public AInvisibleEntity {
     TDECLARE_CLASS();
 
 public:
+    APropSpawnPoint();
     virtual ~APropSpawnPoint();
-    APropSpawnPoint() __asm__("fn_7F1395F0");
 
-    void Unk7F1396F8();
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0C27F4();
 
-    bool m_bUnkA0;
+    TBOOL m_bActive; // 0xA0
     TUINT8 m_aUnkA4[0xc];
 };
+
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern void *lbl_8013558C __asm__("lbl_8013558C");
+
+void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("fn_7F10D620");
 
 TClass *APropSpawnPoint::GetClass() const { return &ms_oClass; }
 TObject *APropSpawnPoint::CreateTObject() { return (TObject *)new APropSpawnPoint(); }
@@ -36,10 +35,25 @@ TClass APropSpawnPoint::ms_oClass("APropSpawnPoint", &AInvisibleEntity::ms_oClas
                        APropSpawnPoint::InitialiseClass, APropSpawnPoint::DeinitialiseClass, 0x10000,
                        sizeof(APropSpawnPoint), 16);
 
+APropSpawnPoint::APropSpawnPoint()
+    : m_bActive(TFALSE)
+{
+    m_pUnk70->m_uFlags |= 0x4000;
+}
+
 APropSpawnPoint::~APropSpawnPoint() {}
 
-void APropSpawnPoint::Unk7F1396F8()
+// Active when the players come from the level named in "ActivateAfterLevel".
+void APropSpawnPoint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 {
-    if (m_bUnkA0 == 1)
+    const TCHAR *szLevel;
+    a_pProperties->Unk7F0C91C0(&szLevel, "ActivateAfterLevel");
+    TUnk7F086C1C *pUnk = lbl_801352C8;
+    m_bActive = pUnk->Unk7F08BE50() == pUnk->Unk7F08B0C0(TString8(szLevel));
+}
+
+void APropSpawnPoint::Unk7F0C27F4()
+{
+    if (m_bActive == TTRUE)
         fn_7F10D620(lbl_8013558C, &m_vUnk40);
 }

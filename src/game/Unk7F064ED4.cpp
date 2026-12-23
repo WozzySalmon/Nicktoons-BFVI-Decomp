@@ -39,7 +39,7 @@ public:
 
 class AInGameEnableAutosaveState : public ABaseMenuState {
 public:
-    AInGameEnableAutosaveState() __asm__("fn_7F0656F8");
+    AInGameEnableAutosaveState() __asm__("__26AInGameEnableAutosaveState");
 };
 
 TClass *ACheckAutosaveMenuState::GetClass() const { return &ms_oClass; }

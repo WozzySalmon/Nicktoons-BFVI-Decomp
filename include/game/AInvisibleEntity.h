@@ -3,12 +3,14 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AEntityIOPacket.h"
 
+class ABaseEntity;
+class TString8;
 class TUnk7F069E78;
 struct TUnk7F0C9A40Target;
 struct TUnk7F0CFlags;
 class TUnk7F0CVolumeEntity;
-struct TUnk7F0CVolumeEvent;
 
 class AInvisibleEntity : public TObject {
 public:
@@ -17,7 +19,7 @@ public:
     AInvisibleEntity() __asm__("fn_7F0C95A4");
     virtual ~AInvisibleEntity();
 
-    virtual void Unk7F0C210C() __asm__("fn_7F0C210C");
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F0C210C");
     virtual void Unk7F0C27F0() __asm__("OnLODChanging__11ABaseEntityi");
     virtual void Unk7F0C211C() __asm__("fn_7F0C211C");
     virtual void Unk7F0C27F4() __asm__("PostCreate__11ABaseEntity");
@@ -33,7 +35,7 @@ public:
     virtual void Unk7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
     virtual void Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
     virtual void Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
-    virtual void Unk7F0C2938(AInvisibleEntity *a_pSender, TUnk7F0CVolumeEvent *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual TVector4 Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity) __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
@@ -47,7 +49,7 @@ public:
     virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
     virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual void Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
 
@@ -56,7 +58,8 @@ public:
     TUINT8 m_aUnk50[0x1c];      // 0x50..0x6b
     TFLOAT m_fUnk6C;            // 0x6c
     TUnk7F0CFlags *m_pUnk70;    // 0x70
-    TUINT8 m_aUnk74[0x1c];      // 0x74..0x8f
+    TString8 *m_pUnk74;         // 0x74
+    TUINT8 m_aUnk78[0x18];      // 0x78..0x8f
     TUnk7F0C9A40Target *m_pUnk90; // 0x90
     TUINT8 m_aUnk94[0x0c];      // 0x94..0x9f
 };

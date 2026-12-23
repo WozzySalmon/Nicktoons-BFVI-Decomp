@@ -17,6 +17,7 @@ public:
     TBOOL Unk7F0125FC() __asm__("fn_7F0125FC");
     void Unk7F012614(TINT a_iUnk) __asm__("fn_7F012614");
     void Unk7F01276C(TFLOAT a_fValue) __asm__("fn_7F01276C");
+    TBOOL Unk7F0127EC(TINT a_iUnk) __asm__("fn_7F0127EC");
     void Unk7F0128C0() __asm__("fn_7F0128C0");
     TBOOL Unk7F012960(TINT a_iUnk) __asm__("fn_7F012960");
 

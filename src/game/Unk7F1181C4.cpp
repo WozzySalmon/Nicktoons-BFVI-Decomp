@@ -1,27 +1,23 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class ASquidward: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F1181C4-0x7F1183D8: ASquidward, Squidward standing in the base camp.
 #include <new>
 #include "toshi/TObject.h"
-
-class AVisibleEntity : public TObject {
-public:
-    virtual ~AVisibleEntity();
-    static TClass ms_oClass;
-};
+#include "game/AVisibleEntity.h"
 
 class ASquidward : public AVisibleEntity {
     TDECLARE_CLASS();
 
 public:
+    ASquidward();
     virtual ~ASquidward();
 
-    ASquidward() __asm__("fn_7F118234");
+    virtual void Unk7F0CBEE0();
+    virtual const TCHAR *GetModelName();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
+};
 
-    TUINT8 m_aUnk[0x11c];
+struct ASquidwardData {
+    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szModelName; // 0x4
 };
 
 TClass *ASquidward::GetClass() const { return &ms_oClass; }
@@ -33,4 +29,19 @@ TClass ASquidward::ms_oClass("ASquidward", &AVisibleEntity::ms_oClass, ASquidwar
                        ASquidward::InitialiseClass, ASquidward::DeinitialiseClass, 0x10000,
                        sizeof(ASquidward), 16);
 
+ASquidward::ASquidward() {}
+
 ASquidward::~ASquidward() {}
+
+void ASquidward::Unk7F0CBEE0()
+{
+    AVisibleEntity::Unk7F0CBEE0();
+    SetState(0);
+}
+
+const TCHAR *ASquidward::GetModelName()
+{
+    return ((ASquidwardData *)m_pUnk78->m_pUnk14)->m_szModelName;
+}
+
+TFLOAT ASquidward::UnkStripped() { return -1.0f; }

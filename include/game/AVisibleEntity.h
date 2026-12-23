@@ -54,7 +54,7 @@ public:
     virtual void Unk7F0C29BC(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
     virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
-    virtual TINT Unk7F0C29C8() = 0;
+    virtual const TCHAR *GetModelName() = 0;
 
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     void Unk7F0CBFA4() __asm__("fn_7F0CBFA4");
@@ -68,7 +68,12 @@ public:
     TUINT8 m_aUnk6C[0x4];
     TBitField<32> *m_pUnk70; // 0x70
     void *m_pUnk74;         // 0x74
-    TUINT8 m_aUnk78[0xA8];
+    // Its type's data; each class has its own layout at +0x14.
+    struct TUnk78 {
+        TUINT8 m_aUnk00[0x14];
+        void *m_pUnk14;
+    } *m_pUnk78;            // 0x78
+    TUINT8 m_aUnk7C[0xA4];
 };
 
 #endif

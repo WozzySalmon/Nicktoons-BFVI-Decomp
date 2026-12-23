@@ -112,6 +112,9 @@ public:
     virtual void Unk78();
     virtual void Unk79();
     virtual void Unk80();
+
+    TUINT8 m_aUnk04[0x11C];
+    TINT m_iUnk120; // 0x120
 };
 
 #endif

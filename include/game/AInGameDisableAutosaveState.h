@@ -3,11 +3,18 @@
 
 #include "game/ABaseMenuState.h"
 
+// Says that autosave is now off.
 class AInGameDisableAutosaveState : public ABaseMenuState {
-public:
-    AInGameDisableAutosaveState() __asm__("fn_7F065428");
+    TDECLARE_CLASS();
 
-    TINT m_iUnk15CC; // 0x15CC
+public:
+    AInGameDisableAutosaveState();
+    virtual ~AInGameDisableAutosaveState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    TINT m_iUnk15CC; // 0x15CC: whether to call Unk7F044DEC on leaving
 };
 
 #endif

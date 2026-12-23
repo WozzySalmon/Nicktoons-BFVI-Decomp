@@ -4,25 +4,11 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/AMovieState.h"
-#include "game/ABaseMenuState.h"
+#include "game/AVideoMenuState.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
-
-class AVideoMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AVideoMenuState();
-    virtual ~AVideoMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-
-    TCHAR m_szUnk15CC[0x40]; // 0x15CC: the name of the movie to play
-};
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");

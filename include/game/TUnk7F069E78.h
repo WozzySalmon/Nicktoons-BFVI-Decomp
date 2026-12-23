@@ -24,6 +24,7 @@ public:
     TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName);
     TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);
     TBOOL Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName);
+    TBOOL Unk7F0C91C0(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("fn_7F0C91C0");
     TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName);
 
 private:

@@ -1,27 +1,20 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class ACosmo: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F1185EC-0x7F1188B0: ACosmo, Cosmo, one of the two fairies.
 #include <new>
 #include "toshi/TObject.h"
-
-class AFairy : public TObject {
-public:
-    virtual ~AFairy();
-    static TClass ms_oClass;
-};
+#include "game/AFairy.h"
 
 class ACosmo : public AFairy {
     TDECLARE_CLASS();
 
 public:
+    ACosmo();
     virtual ~ACosmo();
 
-    ACosmo() __asm__("fn_7F11865C");
-
-    TUINT8 m_aUnk[0x15c];
+    virtual void Unk7F0C29BC(TINT a_iState);
+    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual const TCHAR *GetModelName();
+    virtual TINT Unk7F1186DC();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
 TClass *ACosmo::GetClass() const { return &ms_oClass; }
@@ -33,4 +26,37 @@ TClass ACosmo::ms_oClass("ACosmo", &AFairy::ms_oClass, ACosmo::CreateTObject, AC
                        ACosmo::InitialiseClass, ACosmo::DeinitialiseClass, 0x10000,
                        sizeof(ACosmo), 16);
 
+ACosmo::ACosmo()
+    : AFairy(0.0f)
+{
+}
+
 ACosmo::~ACosmo() {}
+
+const TCHAR *ACosmo::GetModelName()
+{
+    return "cosmo.trb";
+}
+
+TINT ACosmo::Unk7F1186DC()
+{
+    return 0;
+}
+
+void ACosmo::Unk7F0C29C0(TINT a_iState)
+{
+    AFairy::Unk7F0C29C0(a_iState);
+    if (a_iState == 8)
+        Unk7F0CC2B0(TFALSE);
+}
+
+void ACosmo::Unk7F0C29BC(TINT a_iState)
+{
+    AFairy::Unk7F0C29BC(a_iState);
+    if (a_iState == 8) {
+        Unk7F0C2838(Unk7F0FD5DC(m_fUnk124));
+        Unk7F0CC2B0(TTRUE);
+    }
+}
+
+TFLOAT ACosmo::UnkStripped() { return -1.0f; }
