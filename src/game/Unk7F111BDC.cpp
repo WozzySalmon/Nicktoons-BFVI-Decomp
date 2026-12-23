@@ -106,7 +106,7 @@ public:
 
 class TUnk8013558C {
 public:
-    void Unk7F10D4F4(APlayerEntity *a_pEntity) __asm__("fn_7F10D4F4");
+    void Unk7F10D4F4(APlayerEntity *a_pEntity) __asm__("AddCharacter__12TUnk8013558CP13APlayerEntity");
 };
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");

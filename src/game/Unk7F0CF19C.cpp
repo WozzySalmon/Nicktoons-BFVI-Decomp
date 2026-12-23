@@ -677,7 +677,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
 
     if (lbl_8013558C->m_oUnk04.Size() == 2 && pPlayer->m_iUnk120) {
         TUnk8013558C *pPlayers = lbl_8013558C;
-        TUnk7F10E2B8Player *pData = pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(pPlayer));
+        TUnk7F10E30CEntry *pData = pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(pPlayer));
         fHits = fHitFactor * ((TFLOAT)pData->m_iUnk18 / (TFLOAT)lbl_80135580->m_iUnk04);
         fHealth = fHealthFactor * (pData->m_fUnk1C / lbl_80135580->m_fUnk38);
     }

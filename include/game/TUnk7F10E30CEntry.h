@@ -2,10 +2,11 @@
 #define GAME_TUNK7F10E30CENTRY_H
 
 #include "game/TUnk7F10C694.h"
-#include "game/TUnk7F12385CPair.h"
+#include "game/TUnk80135098.h"
 #include "game/TUnk7F165750.h"
 #include "toshi/T2DList.h"
 
+class APlayerEntity;
 class AVisibleEntity;
 
 struct TUnk7F0FE0ACSub {
@@ -17,7 +18,14 @@ struct TUnk7F0FE0ACSub {
 // game/Unk7F0FE0AC.cpp.
 class TUnk7F10E30CEntry : public T2DList<TUnk7F10E30CEntry>::Node {
 public:
+    TUnk7F10E30CEntry() __asm__("fn_7F0FE0AC");
     ~TUnk7F10E30CEntry();
+
+    // Forgets the player, and takes one.
+    void Unk7F0FE1D8() __asm__("fn_7F0FE1D8");
+    void Unk7F0FE270(APlayerEntity *a_pPlayer) __asm__("fn_7F0FE270");
+    void Unk7F0FE5F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0FE5F4");
+    TUnk80135098Controller GetController() const { return m_oController; }
 
     void Unk7F0FE978() __asm__("fn_7F0FE978");
     void Unk7F0FE318() __asm__("fn_7F0FE318");
@@ -28,7 +36,8 @@ public:
     TFLOAT Unk7F0FEB64() __asm__("fn_7F0FEB64");
     void Unk7F0FEB14(TFLOAT a_fA, TFLOAT a_fB) __asm__("fn_7F0FEB14");
     void Unk7F0FEC08(TFLOAT a_fUnk) __asm__("fn_7F0FEC08");
-    void Unk7F0FED1C(const TUnk7F12385CPair &a_rcPair) __asm__("fn_7F0FED1C");
+    // Gives it a controller.
+    void Unk7F0FED1C(TUnk80135098Controller a_oController) __asm__("fn_7F0FED1C");
     void Unk7F0FE354() __asm__("fn_7F0FE354");
     void Unk7F0FEC44() __asm__("fn_7F0FEC44");
     void Unk7F0FEA50(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC) __asm__("fn_7F0FEA50");
@@ -41,8 +50,8 @@ public:
     void Unk7F0FE4D8() __asm__("fn_7F0FE4D8");
     void Unk7F0FE9CC(TINT a_iValue) __asm__("fn_7F0FE9CC");
 
-    TUnk7F12385CPair m_oPair;
-    AVisibleEntity *m_pUnk10; // 0x10: the player
+    TUnk80135098Controller m_oController; // 0x8
+    APlayerEntity *m_pPlayer; // 0x10
     TINT m_iUnk14;
     TINT m_iUnk18;
     TFLOAT m_fUnk1C;

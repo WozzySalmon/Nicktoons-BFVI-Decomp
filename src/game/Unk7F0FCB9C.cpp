@@ -9,7 +9,7 @@
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern void *lbl_8013558C;
 
-void *fn_7F10E378(void *a_pArg, TINT a_iArg) __asm__("fn_7F10E378");
+void *fn_7F10E378(void *a_pArg, TINT a_iArg) __asm__("Unk7F10E378__12TUnk8013558Ci");
 
 TDEFINE_CLASS_NORUNTIME(AFairy, AVisibleEntity, 0x10000, 1);
 

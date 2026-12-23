@@ -44,8 +44,8 @@ void fn_7F06BA6C(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg) __asm__("fn_7
 void fn_7F06B9DC(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
 void fn_7F06C580(TUnk7F06B4D4 *a_pUI, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
 void fn_7F06BD38(TUnk7F06B4D4 *a_pUI, TINT a_iArg) __asm__("fn_7F06BD38");
-TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("fn_7F10E30C");
-void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("fn_7F10DF60");
+TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("Unk7F10E30C__12TUnk8013558CP22TUnk80135098Controller");
+void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__12TUnk8013558CP13APlayerEntity");
 
 class AInGameLeaveState : public ABaseMenuState {
     TDECLARE_CLASS();

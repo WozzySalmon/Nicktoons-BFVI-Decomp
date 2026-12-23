@@ -102,7 +102,7 @@ void TUnk7F00C870::Update(TFLOAT a_fDeltaTime)
             pPlayers = lbl_8013558C;
         for (TINT k = 0; k < NUM_MOTORS; k++) {
             if (aiPlayers[k] != -1 && pPlayers) {
-                TUnk7F10E2B8Player *pPlayer = pPlayers->Unk7F10E2B8(aiPlayers[k]);
+                TUnk7F10E30CEntry *pPlayer = pPlayers->Unk7F10E2B8(aiPlayers[k]);
                 if (!pPlayer || !pPlayer->m_pPlayer)
                     continue;
             }
@@ -334,7 +334,7 @@ void TUnk7F00C870::PlayForPlayers(TINT a_iEffect)
 {
     TUnk8013558C *pPlayers = lbl_8013558C;
     TINT iNumPlayers = pPlayers->m_oUnk04.Size();
-    TUnk7F10E2B8Player *pPlayer;
+    TUnk7F10E30CEntry *pPlayer;
     for (TINT i = 0; i < iNumPlayers; i++) {
         pPlayer = pPlayers->Unk7F10E2B8(i);
         if (pPlayer) {

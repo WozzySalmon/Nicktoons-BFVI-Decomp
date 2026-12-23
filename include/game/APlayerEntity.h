@@ -2,9 +2,9 @@
 #define GAME_APLAYERENTITY_H
 
 #include "game/ACharEntity.h"
+#include "toshi/TVector4.h"
 
 struct TUnk7F116E94Params;
-class TVector4;
 
 // A player (or the companion). Its real class hierarchy, with the slots in
 // order, is in game/Unk7F0FEF50.cpp.
@@ -55,7 +55,7 @@ public:
     static TClass ms_oClass;
 
     virtual TINT Unk80();
-    virtual void Unk81();
+    virtual void Unk81(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk);
     virtual TINT Unk82(); // m_iUnk208
     virtual TBOOL Unk83();
     // Teleports there.
@@ -117,14 +117,18 @@ public:
     TBOOL IsInUnk68State() TSTRIPPED;
     TBOOL IsInUnk94State() TSTRIPPED;
     TBOOL IsInUnk101State() TSTRIPPED;
+    TBOOL IsInUnk98State() TSTRIPPED;
     void Unk7F10B9E8() __asm__("fn_7F10B9E8");
+    void Unk7F10B058() __asm__("fn_7F10B058");
     // Something else moves it from now on (APropWalkTo).
     void StartMoved(TBOOL a_bWalk) TSTRIPPED;
     void StopMoved() TSTRIPPED;
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
-    TUINT8 m_aUnk170[0x40];
+    TUINT8 m_aUnk170[0x4];
+    TINT m_iUnk174;             // 0x174
+    TUINT8 m_aUnk178[0x38];
     TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
     TUINT8 m_aUnk1B4[0x8];
     TUINT m_uiFlags1BC;          // 0x1BC: 0x1000 for the light ones in the wind?
@@ -136,6 +140,8 @@ public:
     TUINT8 m_aUnk204[0x2AC];
     TINT m_iUnk4B0; // 0x4B0: something else moves it (APropWalkTo)
     TINT m_iUnk4B4; // 0x4B4: walking, not running
+    TUINT8 m_aUnk4B8[0x18];
+    TVector4 m_vUnk4D0; // 0x4D0
 };
 
 inline void APlayerEntity::StartMoved(TBOOL a_bWalk)
@@ -158,6 +164,12 @@ inline TBOOL APlayerEntity::IsInUnk68State()
     if (pStates->m_iUnk68 == iState || pStates->m_iUnk6C == iState)
         bIn = TTRUE;
     return bIn;
+}
+
+inline TBOOL APlayerEntity::IsInUnk98State()
+{
+    TINT iState = m_iUnk0C;
+    return iState == Unk95()->m_iUnk98;
 }
 
 inline TBOOL APlayerEntity::IsInUnk94State()

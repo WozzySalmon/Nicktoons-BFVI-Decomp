@@ -20,7 +20,8 @@ public:
     TUINT8 m_aUnk5C[0xE8 - 0x5C];
     TFLOAT m_fUnkE8;
     TFLOAT m_fUnkEC;
-    TUINT8 m_aUnkF0[0x114 - 0xF0];
+    TFLOAT m_fUnkF0;
+    TUINT8 m_aUnkF4[0x114 - 0xF4];
     TFLOAT m_fUnk114;
     TFLOAT m_fUnk118;
     TFLOAT m_fUnk11C;

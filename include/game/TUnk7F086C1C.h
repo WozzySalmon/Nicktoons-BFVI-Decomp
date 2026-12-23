@@ -32,6 +32,7 @@ public:
     TINT GetLevelIndex(const TString8 &a_rcLevel) { return Unk7F08B0C0(a_rcLevel); }
     TBOOL Unk7F08BE50() __asm__("fn_7F08BE50");
     TINT Unk7F08BEAC() __asm__("fn_7F08BEAC");
+    void Unk7F08A230();
     TBOOL Unk7F089F78() __asm__("fn_7F089F78");
     void Unk7F08A32C() __asm__("fn_7F08A32C");
     void Unk7F08A550(TINT a_iArg1, TUnk7F0A7A5C *a_pGame, TINT a_iArg3, TINT a_iArg4) __asm__("fn_7F08A550");

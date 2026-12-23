@@ -19,6 +19,13 @@ struct TUnk80135098Controller {
         m_iUnk4 = 0;
     }
     TBOOL IsUsed() const { return m_pUnk0 != TNULL; }
+    TBOOL IsValid() const
+    {
+        TBOOL bValid = TTRUE;
+        if (m_pUnk0 == TNULL)
+            bValid = TFALSE;
+        return bValid;
+    }
     void *GetPointer() const { return m_pUnk0; }
     TINT GetIndex() const { return m_iUnk4; }
     // The same device.
@@ -27,6 +34,9 @@ struct TUnk80135098Controller {
     void *m_pUnk0;
     TINT m_iUnk4;
 };
+
+// No controller.
+extern TUnk80135098Controller g_oNoController __asm__("lbl_8013618C");
 
 // The controllers that somebody has taken.
 typedef T2Vector<TUnk80135098Controller, 2> TUnk801350A0;

@@ -27,8 +27,7 @@ template <> ActionMap::Iterator ActionMap::End();
 template <> Buttons::Iterator Buttons::Begin();
 template <> Buttons::Iterator Buttons::End();
 
-// No controller.
-TUnk80135098Controller g_oNoController __asm__("lbl_8013618C");
+TUnk80135098Controller g_oNoController;
 
 TUnk80135098::TUnk80135098() : m_iUnk134(MODE_None), m_oUnk138(), m_pLastController(TNULL), m_iUnk144(0)
 {

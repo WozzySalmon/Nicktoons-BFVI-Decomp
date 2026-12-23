@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMath.h"
+#include "game/APlayerEntity.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk80135098.h"
@@ -54,7 +55,7 @@ void TUnk7F10E30CEntry::Unk7F0FE384(TINT a_iDelta)
     TFLOAT fUnk1C = m_fUnk1C + (TFLOAT)a_iDelta * lbl_80135580->m_fUnk44;
     m_fUnk1C = TMath::Min(fUnk1C, Unk7F0FED50());
     if (m_iUnk18 <= 0)
-        TUnk7F090D4C::GetSingleton()->Unk7F0912A0(m_pUnk10);
+        TUnk7F090D4C::GetSingleton()->Unk7F0912A0(m_pPlayer);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FE770(TFLOAT a_fDelta)
@@ -62,17 +63,17 @@ void TUnk7F10E30CEntry::Unk7F0FE770(TFLOAT a_fDelta)
     if (m_fUnk104 > 0.0f) {
         m_fUnk104 -= a_fDelta;
         if (m_fUnk104 <= 0.0f)
-            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOST);
+            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOST);
     }
     if (m_fUnk110 > 0.0f) {
         m_fUnk110 -= a_fDelta;
         if (m_fUnk110 <= 0.0f)
-            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOST);
+            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOST);
     }
     if (m_fUnk118 > 0.0f) {
         m_fUnk118 -= a_fDelta;
         if (m_fUnk118 <= 0.0f)
-            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITY);
+            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITY);
     }
     if (m_fUnk11C > 0.0f)
         m_fUnk11C -= a_fDelta;
@@ -109,8 +110,8 @@ void TUnk7F10E30CEntry::Unk7F0FEB14(TFLOAT a_fA, TFLOAT a_fB)
 {
     m_fUnk110 = a_fA;
     m_fUnk114 = a_fB;
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOSTPICKUP);
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOST);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOSTPICKUP);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOST);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FEC08(TFLOAT a_fUnk)
@@ -119,9 +120,9 @@ void TUnk7F10E30CEntry::Unk7F0FEC08(TFLOAT a_fUnk)
     m_fUnk11C = a_fUnk;
 }
 
-void TUnk7F10E30CEntry::Unk7F0FED1C(const TUnk7F12385CPair &a_rcPair)
+void TUnk7F10E30CEntry::Unk7F0FED1C(TUnk80135098Controller a_oController)
 {
-    m_oPair = a_rcPair;
+    m_oController = a_oController;
     Unk7F0FEC44();
 }
 
@@ -130,8 +131,8 @@ void TUnk7F10E30CEntry::Unk7F0FEA50(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
     m_fUnk104 = a_fA;
     m_fUnk108 = a_fB;
     m_fUnk10C = a_fC;
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOSTPICKUP);
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOST);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOSTPICKUP);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOST);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FED84()
@@ -143,14 +144,14 @@ void TUnk7F10E30CEntry::Unk7F0FEBB0(TFLOAT a_fUnk)
 {
     m_iUnk18 = lbl_80135580->m_iUnk04;
     m_fUnk118 = a_fUnk;
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITYPICKUP);
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITY);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITYPICKUP);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITY);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FEC44()
 {
-    if (m_oPair.IsValid() == TTRUE)
-        Unk7F0FECA8(lbl_80135098->Unk7F00A454(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oPair.m_pUnk0)));
+    if (m_oController.IsValid() == TTRUE)
+        Unk7F0FECA8(lbl_80135098->Unk7F00A454(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0)));
 }
 
 void TUnk7F10E30CEntry::Unk7F0FE470()
@@ -174,7 +175,7 @@ void TUnk7F10E30CEntry::Unk7F0FE55C(TFLOAT a_fUnk)
 
 void TUnk7F10E30CEntry::Unk7F0FECA8(TINT a_iValue)
 {
-    lbl_80135098->Unk7F00A444(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oPair.m_pUnk0), a_iValue);
+    lbl_80135098->Unk7F00A444(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0), a_iValue);
     if (a_iValue == 0) {
         m_iUnk124 = 0xe;
         m_iUnk120 = 0xd;

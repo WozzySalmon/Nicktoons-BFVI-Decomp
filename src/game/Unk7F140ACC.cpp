@@ -35,7 +35,7 @@ public:
 
 class TUnk8013558C {
 public:
-    void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("fn_7F10E480");
+    void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("Unk7F10E480__12TUnk8013558CPP13APlayerEntity");
 };
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");

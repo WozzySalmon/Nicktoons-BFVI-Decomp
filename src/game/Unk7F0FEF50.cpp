@@ -143,8 +143,8 @@ struct TUnk7F10E2B8Result {
 
 class TUnk8013558C {
 public:
-    TINT Unk7F10EB48(void *a_pObject) __asm__("fn_7F10EB48");
-    TUnk7F10E2B8Result *Unk7F10E2B8(TINT a_iKey) __asm__("fn_7F10E2B8");
+    TINT Unk7F10EB48(void *a_pObject) __asm__("Unk7F10EB48__12TUnk8013558CPv");
+    TUnk7F10E2B8Result *Unk7F10E2B8(TINT a_iKey) __asm__("Unk7F10E2B8__12TUnk8013558Ci");
 };
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");

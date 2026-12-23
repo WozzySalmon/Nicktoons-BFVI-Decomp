@@ -23,7 +23,7 @@ public:
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern void *lbl_8013558C __asm__("lbl_8013558C");
 
-void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("fn_7F10D620");
+void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("SetPosition__12TUnk8013558CRC8TVector4");
 
 TClass *APropSpawnPoint::GetClass() const { return &ms_oClass; }
 TObject *APropSpawnPoint::CreateTObject() { return (TObject *)new APropSpawnPoint(); }

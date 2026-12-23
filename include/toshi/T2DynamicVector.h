@@ -110,6 +110,7 @@ public:
     Iterator Begin();
     Iterator End();
     Iterator Insert(const Iterator &a_rIt, const T &a_rItem);
+    Iterator InsertAfter(const Iterator &a_rIt, const T &a_rItem);
     Iterator Find(const T &a_rValue);
     // Takes the iterator by value: callers copy it to their stack first.
     Iterator Erase(Iterator a_It);
@@ -135,6 +136,14 @@ typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Insert(const Iterator 
     T *pElement = (T *)(a_rIt.m_iIndex * sizeof(T) + (TUINT)m_poElements);
     if (pElement != TNULL)
         *pElement = a_rItem;
+    return a_rIt;
+}
+
+template <class T>
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::InsertAfter(const Iterator &a_rIt, const T &a_rItem)
+{
+    InsertGap(a_rIt.m_iIndex + 1, 1, sizeof(T));
+    new ((T *)(a_rIt.m_iIndex * sizeof(T) + (TUINT)m_poElements) + 1) T(a_rItem);
     return a_rIt;
 }
 

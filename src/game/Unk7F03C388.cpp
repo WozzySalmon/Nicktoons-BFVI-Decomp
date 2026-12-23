@@ -96,7 +96,7 @@ public:
 
 class TUnk7F10D2DC {
 public:
-    TUnk7F10D2DC() __asm__("fn_7F10D2DC");
+    TUnk7F10D2DC() __asm__("__12TUnk8013558C");
 
     TUINT8 m_aUnk[0x54];
 };

@@ -244,7 +244,7 @@ APlayerEntity *APickup::FindPlayer(TFLOAT a_fRangeSq)
 void APickup::ReachPlayer()
 {
     APlayerEntity *pPlayer = TNULL;
-    TUnk7F10E2B8Player *pEntry = lbl_8013558C->Unk7F10E2B8(m_uiPlayer);
+    TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E2B8(m_uiPlayer);
     if (pEntry)
         pPlayer = pEntry->m_pPlayer;
     if (pPlayer) {

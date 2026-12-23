@@ -1,6 +1,6 @@
 // TUnk7F165750, which way a player goes.
 #include <new>
-#include "game/AVisibleEntity.h"
+#include "game/APlayerEntity.h"
 #include "game/TUnk7F10E30CEntry.h"
 #include "game/TUnk7F165750.h"
 #include "toshi/TKernelInterface.h"
@@ -24,12 +24,12 @@ TUnk7F165750::~TUnk7F165750()
 
 void TUnk7F165750::Update(TFLOAT a_fDeltaTime)
 {
-    if (!m_pOwner->m_pUnk10)
+    if (!m_pOwner->m_pPlayer)
         return;
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer > 0.0f)
         return;
-    AVisibleEntity *pPlayer = m_pOwner->m_pUnk10;
+    AVisibleEntity *pPlayer = m_pOwner->m_pPlayer;
     m_fTimer = 0.5f;
     TINT iCount = 0;
     Sample *pSample = static_cast<Sample *>(m_oSamples.PopBack());

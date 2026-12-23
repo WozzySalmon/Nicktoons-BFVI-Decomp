@@ -55,8 +55,8 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 void APropPlayerTeleport::Trigger()
 {
     APropTrigger::Trigger();
-    TUnk7F10E2B8Player *pSlot1 = lbl_8013558C->Unk7F10E2B8(0);
-    TUnk7F10E2B8Player *pSlot2 = lbl_8013558C->Unk7F10E2B8(1);
+    TUnk7F10E30CEntry *pSlot1 = lbl_8013558C->Unk7F10E2B8(0);
+    TUnk7F10E30CEntry *pSlot2 = lbl_8013558C->Unk7F10E2B8(1);
     if (pSlot1) {
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {

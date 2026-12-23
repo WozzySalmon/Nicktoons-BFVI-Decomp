@@ -27,6 +27,7 @@ public:
     void Unk7F10C860();
     TBOOL Unk7F10C8BC(void *a_pUnk);
     void Unk7F10C924() __asm__("fn_7F10C924");
+    void Unk7F10C7C8(void *a_pUnk) __asm__("fn_7F10C7C8");
     void Unk7F10D020() __asm__("fn_7F10D020");
     void Unk7F10D19C() __asm__("fn_7F10D19C");
 
