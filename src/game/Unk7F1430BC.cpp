@@ -39,8 +39,7 @@ void APropHunting::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F0C8E44(&m_fMaxTime, "MaxTime");
     TFLOAT fProbability;
     a_pProperties->Unk7F0C8E44(&fProbability, "BoarProbability");
-    TFLOAT fNoBoar = 1.0f - fProbability;
-    if (ARandom::GetSingleton()->m_oRandom.GetFloat() < fNoBoar)
+    if (ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f) < 1.0f - fProbability)
         m_bNoBoar = TTRUE;
     const TCHAR *szEffect = TNULL;
     a_pProperties->Unk7F0C910C(&szEffect, "ImpactFX");

@@ -864,7 +864,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F0FB9F4.cpp"),
             Object(Matching, "game/Unk7F142298.cpp"),
             Object(Matching, "game/Unk7F1424D4.cpp"),
-            Object(NonMatching, "game/Unk7F1430BC.cpp"),
+            Object(Matching, "game/Unk7F1430BC.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
