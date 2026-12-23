@@ -3,30 +3,13 @@
 #include "toshi/TClass.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/ABob.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
+#include "game/ATurretBob.h"
+#include "game/TUnk7F0C54F4.h"
 #include "game/TUnk7F0CFlags.h"
-
-class ABob {
-public:
-    static TClass ms_oClass;
-};
-
-class TUnk7F0C54F4 {
-public:
-    void *Unk7F0C521C(const TCHAR *a_szName) __asm__("fn_7F0C521C");
-};
-
-// What packet 28 carries.
-struct TUnk7F12CE9CData {
-    TUnk7F12CE9CData() : m_iUnk08(0), m_iUnk0C(0) {}
-
-    void *m_pUnk00;
-    TFLOAT m_fUnk04;
-    TINT m_iUnk08;
-    TINT m_iUnk0C;
-};
 
 class APropWater : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -46,8 +29,8 @@ public:
     TFLOAT m_fElevation; // 0xA4
 };
 
-extern void *lbl_801355A0 __asm__("lbl_801355A0");
-extern TUnk7F0C54F4 *lbl_8013552C __asm__("lbl_8013552C");
+// The turret that SpongeBob turns into.
+extern ABaseEntity *lbl_801355A0 __asm__("lbl_801355A0");
 
 TClass *APropWater::GetClass() const { return &ms_oClass; }
 TObject *APropWater::CreateTObject() { return (TObject *)new APropWater(); }
@@ -79,7 +62,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProps)
 void APropWater::PostCreate()
 {
     if (lbl_801355A0 == TNULL)
-        lbl_801355A0 = lbl_8013552C->Unk7F0C521C("ATurretBob");
+        lbl_801355A0 = TUnk7F0C54F4::ms_pSingleton->Unk7F0C521C("ATurretBob");
 }
 
 void APropWater::Tick(TFLOAT a_fDeltaTime)
@@ -92,9 +75,9 @@ void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
     if (a_rPacket.m_iUnk0 == 2) {
         if (pEntity->IsA(&ABob::ms_oClass) && m_bOn == TTRUE) {
-            TUnk7F12CE9CData oData;
-            oData.m_fUnk04 = m_fElevation;
-            oData.m_pUnk00 = lbl_801355A0;
+            ATurretBobStart oData;
+            oData.m_fPitch = m_fElevation;
+            oData.m_pTurret = lbl_801355A0;
             pEntity->HandleEntityIO((ABaseEntity *)(TObject *)this, AEntityIOPacket(28, &oData));
         }
     } else if (a_rPacket.m_iUnk0 == 1) {

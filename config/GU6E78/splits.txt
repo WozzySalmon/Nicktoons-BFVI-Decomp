@@ -2330,7 +2330,7 @@ game/Unk7F112FAC.cpp:
 	.ctors      start:0x7F1EB4F0 end:0x7F1EB4F4
 	.dtors      start:0x7F1EBA00 end:0x7F1EBA04
 	.rodata     start:0x80063418 end:0x80063AF8
-	.bss        start:0x800CE170 end:0x800CE1A0
+	.bss        start:0x800CE070 end:0x800CE1A0
 
 game/Unk7F114A70.cpp:
 	.vmtext     start:0x7F114A70 end:0x7F115954

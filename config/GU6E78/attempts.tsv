@@ -12700,3 +12700,13 @@ GetSpecialState__6ASandy	game/Unk7F115954	7F116728	claude	2026-12-23	matched	wri
 ShowGloves__6ASandyi	game/Unk7F115954	7F1167E4	claude	2026-12-23	matched	written from the disassembly, after Danny
 UpdateGloves__6ASandy	game/Unk7F115954	7F116834	claude	2026-12-23	matched	written from the disassembly, after Danny
 IsFloatState__6ASandyi	game/Unk7F115954	7F116BA8	claude	2026-12-23	matched	written from the disassembly, after Danny
+Create__4ABob	game/Unk7F112FAC	7F1130E0	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+OnEnterState__4ABobi	game/Unk7F112FAC	7F1132A8	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+OnLeaveState__4ABobi	game/Unk7F112FAC	7F113724	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+HandleEntityIO__4ABobP11ABaseEntityRC15AEntityIOPacket	game/Unk7F112FAC	7F1137D0	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+UpdateTurret__4ABob	game/Unk7F112FAC	7F11398C	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+IsRecoilState__4ABobi	game/Unk7F112FAC	7F113A70	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+UpdateAttack__4ABobf	game/Unk7F112FAC	7F113BB8	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+UpdateGloves__4ABob	game/Unk7F112FAC	7F113F24	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+CanMove__4ABob	game/Unk7F112FAC	7F114494	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+ApplyRecoil__4ABobiRC8TVector4	game/Unk7F112FAC	7F1144E4	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy

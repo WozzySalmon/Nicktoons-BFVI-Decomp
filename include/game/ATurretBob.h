@@ -23,7 +23,7 @@ struct ATurretBobData {
 
 // What packet 28 tells it.
 struct ATurretBobStart {
-    TUINT8 m_aUnk00[0x4];
+    ABaseEntity *m_pTurret;              // 0x0: itself
     TFLOAT m_fPitch;                     // 0x4
     TUnk80135098Controller m_oController; // 0x8
 };

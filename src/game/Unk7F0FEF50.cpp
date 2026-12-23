@@ -2461,16 +2461,6 @@ inline TBOOL APlayerEntity::CanClimb()
     return TFALSE;
 }
 
-inline TBOOL APlayerEntity::IsRecoilState(TINT a_iState)
-{
-    const States *pStates = GetStates();
-    if (pStates->m_iRecoil1 == a_iState || pStates->m_iRecoil2 == a_iState || pStates->m_iRecoil3 == a_iState || pStates->m_iKnockUp == a_iState ||
-        pStates->m_iKnockLand == a_iState || pStates->m_iKnockGetUp == a_iState || pStates->m_iBlownUp == a_iState ||
-        pStates->m_iBlownLand == a_iState || pStates->m_iBlownGetUp == a_iState)
-        return TTRUE;
-    return TFALSE;
-}
-
 inline TBOOL APlayerEntity::IsFloatState(TINT a_iState) { return GetStates()->m_iFloat == a_iState; }
 
 inline TBOOL ANotClimbableFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
