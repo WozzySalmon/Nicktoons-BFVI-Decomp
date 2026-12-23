@@ -345,7 +345,7 @@ public:
     ABaseEntity *m_pUsable;      // 0x1B8: what it can use, or the catapult it is in
     TUINT m_uiPlayerFlags;       // 0x1BC
     TINT m_iAttackState;         // 0x1C0
-    TUINT8 m_uiNumAttacks;       // 0x1C4: in this combo
+    TINT8 m_iNumAttacks;         // 0x1C4: in this combo
     TFLOAT m_fFallTime;          // 0x1C8
     TVector4 m_vClimbNormal;     // 0x1D0: of what it climbs
     ABaseEntity *m_pClimbable;   // 0x1E0: what it climbs

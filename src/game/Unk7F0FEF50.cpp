@@ -1240,7 +1240,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         if (!m_pTarget || (m_pTarget->IsA(&ACharEntity::ms_oClass) && ((ACharEntity *)m_pTarget)->IsDead()))
             FindTarget(GetTargetRange(), GetTargetMinDot(), GetTargetAngle());
         m_iAttackState = GetNextAttackState(m_iAttackState);
-        m_uiNumAttacks++;
+        m_iNumAttacks++;
         SetState(m_iAttackState);
     }
     if (IsAttackPressed(this) == TTRUE && Unk129(m_iUnk0C) == TTRUE) {
@@ -1251,7 +1251,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         m_uiButtons |= BUTTON_Attack;
         FindTarget(GetTargetRange(), GetTargetMinDot(), GetTargetAngle());
         m_iAttackState = GetFirstAttackState();
-        m_uiNumAttacks = 1;
+        m_iNumAttacks = 1;
         m_uiPlayerFlags &= ~FLAG_NextAttack;
         m_uiPlayerFlags |= FLAG_Attacking;
         SetState(m_iAttackState);
@@ -2003,7 +2003,7 @@ void APlayerEntity::InitAttackState()
         m_uiPlayerFlags |= FLAG_Attacking;
         m_iAttackState = GetFirstAttackState();
         m_pTarget = GetBehaviour()->GetSelectedEnemy();
-        m_uiNumAttacks = 1;
+        m_iNumAttacks = 1;
         SetState(m_iAttackState);
     }
 }
