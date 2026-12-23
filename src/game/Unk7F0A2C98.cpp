@@ -2,6 +2,7 @@
 // (include/toshi/TParticleKeyframe.h).
 
 #include <new>
+#include "toshi/TEmptyName.h"
 #include "toshi/TGenericParticles.h"
 #include "toshi/TMath.h"
 #include "toshi/TRandom.h"

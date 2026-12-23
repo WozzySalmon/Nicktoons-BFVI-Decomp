@@ -100,6 +100,8 @@ public:
     void Create(TTRB *a_pTRB);
     void ClearInstanceLists();
     void StopAllEffects();
+    // Not in the game (the linker left it out).
+    void StopAllEffects(TParticleEffect *a_pEffect) TSTRIPPED;
     // Stops a running effect that may be stopped for another one.
     void StopStealableEffectInstance();
     void AddToEndOfUsedList(TParticleEffectInstance *a_pInstance);
