@@ -62,6 +62,7 @@ public:
     void SetPosition(const TVector4 &a_rcPosition) TSTRIPPED;
     void SetVelocity(const TVector4 &a_rcVelocity) TSTRIPPED;
     void SetAcceleration(const TVector4 &a_rcAcceleration) TSTRIPPED;
+    void SetAttackType(TINT a_iType) TSTRIPPED;
 
     ABaseEntity *m_pOwner;                  // 0x8
     TFLOAT m_fTime;                         // 0xC: how long it flies; negative: it doesn't
@@ -87,6 +88,8 @@ inline TBOOL AGenericProjectile::HasFlag(TUINT a_uiFlag) const { return (m_uiPro
 inline void AGenericProjectile::SetPosition(const TVector4 &a_rcPosition) { m_vPosition = a_rcPosition; }
 inline void AGenericProjectile::SetVelocity(const TVector4 &a_rcVelocity) { m_vVelocity = a_rcVelocity; }
 inline void AGenericProjectile::SetAcceleration(const TVector4 &a_rcAcceleration) { m_vAcceleration = a_rcAcceleration; }
+
+inline void AGenericProjectile::SetAttackType(TINT a_iType) { m_iAttackType = a_iType; }
 
 inline void AGenericProjectile::GetMatrix(TMatrix44 &a_rMatrix) const
 {

@@ -130,7 +130,8 @@ public:
     TINT m_iUnk174;             // 0x174
     TUINT8 m_aUnk178[0x38];
     TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
-    TUINT8 m_aUnk1B4[0x8];
+    TUINT8 m_aUnk1B4[0x4];
+    TObject *m_pUnk1B8;          // 0x1B8: the prop it is in (a catapult)
     TUINT m_uiFlags1BC;          // 0x1BC: 0x1000 for the light ones in the wind?
     TUINT8 m_aUnk1C0[0x20];
     ABaseEntity *m_pClimbable;   // 0x1E0: what it climbs

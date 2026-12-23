@@ -50,6 +50,8 @@ public:
     void Unk7F10E048();
 
     TUnk7F10E30CEntry *Unk7F10E2B8(TINT a_iPlayer);
+    // The main player, or the other one.
+    TUnk7F10E30CEntry *GetPlayer(TINT a_iOther) TSTRIPPED;
     // The players' entities, TNULL for those not playing.
     void Unk7F10E480(APlayerEntity **a_ppOut);
     // The player with this controller.
@@ -92,6 +94,11 @@ public:
     TINT m_iUnk4C;                                 // 0x4C
     TINT m_iUnk50;                                 // 0x50: the main player's index
 };
+
+inline TUnk7F10E30CEntry *TUnk8013558C::GetPlayer(TINT a_iOther)
+{
+    return Unk7F10E2B8(a_iOther == 0 ? m_iUnk50 : GetOtherPlayer());
+}
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 

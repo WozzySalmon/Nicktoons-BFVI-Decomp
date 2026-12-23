@@ -64,6 +64,20 @@ public:
 };
 
 template <class T>
+void TUnk7F173460Stack<T>::PopBack()
+{
+    Back().~T();
+    Pop();
+}
+
+template <class T>
+void TUnk7F173460Stack<T>::Clear()
+{
+    while (m_iCount != 0)
+        PopBack();
+}
+
+template <class T>
 T &TUnk7F173460Stack<T>::Back()
 {
     TINT iIndex = m_iCount - 1;

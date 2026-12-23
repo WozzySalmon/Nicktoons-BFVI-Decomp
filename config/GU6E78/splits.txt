@@ -2223,6 +2223,7 @@ game/Unk7F0EE7E8.cpp:
 	.dtors      start:0x7F1EB9D4 end:0x7F1EB9D8
 	.rodata     start:0x8005FC30 end:0x8005FFA8
 	.bss        start:0x800CDB90 end:0x800CDBC0
+	.sdata      start:0x80135578 end:0x8013557C
 
 game/Unk7F0F23F4.cpp:
 	.vmtext     start:0x7F0F23F4 end:0x7F0F758C
