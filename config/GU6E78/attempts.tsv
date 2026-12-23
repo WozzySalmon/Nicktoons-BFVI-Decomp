@@ -12828,3 +12828,7 @@ Update__13AMovePCCameraf	game/Unk7F02E010	7F02E100	claude	2026-12-23	matched	wri
 Release__13AMovePCCamera	game/Unk7F02E010	7F02E1C8	claude	2026-12-23	matched	written from the disassembly
 GetTarget__13AMovePCCameraR8TVector4	game/Unk7F02E010	7F02E354	claude	2026-12-23	matched	written from the disassembly
 UpdateSpeed__13AMovePCCamera	game/Unk7F02E010	7F02E4C0	claude	2026-12-23	matched	written from the disassembly
+fn_7F07B6C0	game/Unk7F07B6C0	7F07B6C0	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files
+fn_7F07B898	game/Unk7F07B6C0	7F07B898	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files
+fn_7F07B8EC	game/Unk7F07B6C0	7F07B8EC	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files
+fn_7F07ECB8	game/Unk7F07DE98	7F07ECB8	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files

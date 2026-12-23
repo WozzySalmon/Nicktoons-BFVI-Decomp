@@ -1,6 +1,7 @@
 // Unit 0x7F07B6C0-0x7F07BFFC: a box that moves against the lists of what it
 // touches (TUnk7F07B414), and the step it can climb.
 #include <new>
+#include "toshi/TEmptyName.h"
 #include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07B414.h"
 #include "toshi/TMath.h"
@@ -33,6 +34,13 @@ static TFLOAT fn_7F07B898(const TVector4 &a_rcStart, const TVector4 &a_rcEnd) __
 // How high the box has to step to stand on a triangle, or -1.0f if that is
 // more than a_fMaxStep.
 static void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize) __asm__("fn_7F07B8EC");
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT Unk7F07B6C0_Stripped1()
+{
+    return 1.0f;
+}
 
 TBOOL fn_7F07B6C0(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut)
 {
@@ -108,7 +116,9 @@ void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const T
             fSlope2 = fn_7F07B898(*a_ppVertices[2], *a_ppVertices[1]);
         break;
     }
-    if (bPoint1 && bPoint2) {
+    if (!bPoint1 || !bPoint2) {
+        a_rfStep = -1.0f;
+    } else {
         TFLOAT fRadius = a_rcHalfSize.MagnitudeXZ();
         TFLOAT fRise = fRadius * fSlope1;
         TFLOAT fY = vPoint1.y;
@@ -121,10 +131,10 @@ void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const T
         fStep = a_rcPosition.y - fY;
         if (fStep <= a_fMaxStep && fRise <= a_fMaxStep - fStep) {
             a_rfStep = fStep - fRise + 0.05f;
-            return;
+        } else {
+            a_rfStep = -1.0f;
         }
     }
-    a_rfStep = -1.0f;
 }
 
 static inline void GetVertices(const TUnk7F07B414Hits::Item *a_pItem, const TVector4 **a_ppVertices)
@@ -152,10 +162,10 @@ TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize
                           TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
                           TFLOAT &a_rfStep)
 {
+    TFLOAT fBest = 1.0f;
     a_rfStep = -1.0f;
     TUnk7F082750 *pObject = TNULL;
     TUnk7F07B414Hits::Item *pHit = TNULL;
-    TFLOAT fBest = 1.0f;
     for (TINT i = 0; i < a_pHits->m_oInUse.Count(); i++) {
         TUnk7F07B414Hits::Item *pItems = a_pHits->m_oInUse.AtUnsafe(i)->m_aItems;
         TINT iNumItems = a_pHits->m_oInUse.AtUnsafe(i)->m_iCount;
@@ -173,20 +183,21 @@ TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize
             } else if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItem->m_vCenter)) {
                 TFLOAT fDot = a_rcDirection.Unk7F299154(pItem->m_vCenter);
                 if (fDot < 0.0f) {
+                    TUnk7F07B414Hits::Item *pTriangle = pItem;
                     fDistance = a_rfDistance;
                     TBOOL bHit;
-                    if (pItem->m_uiUnk4C) {
-                        bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_apVertices, fDistance);
+                    if (pTriangle->m_uiUnk4C) {
+                        bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, pTriangle->m_apVertices, fDistance);
                     } else {
-                        const TVector4 *apVertices[3] = { &pItem->m_vHalfSize, &pItem->m_vCorner2, &pItem->m_vCorner3 };
+                        const TVector4 *apVertices[3] = { &pTriangle->m_vHalfSize, &pTriangle->m_vCorner2, &pTriangle->m_vCorner3 };
                         bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, apVertices, fDistance);
                     }
                     // The one that faces the box the most.
                     if (bHit && fDistance <= a_rfDistance && fDot < fBest) {
                         fBest = fDot;
-                        pHit = pItem;
+                        pHit = pTriangle;
                         pObject = (TUnk7F082750 *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
-                        a_rvNormal = pItem->m_vCenter;
+                        a_rvNormal = pTriangle->m_vCenter;
                         a_rfDistance = fDistance;
                     }
                 }
@@ -211,4 +222,10 @@ TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize
         }
     }
     return pObject;
+}
+
+// Another one.
+static TSTRIPPED TFLOAT Unk7F07B6C0_Stripped2()
+{
+    return -1.0f;
 }

@@ -351,7 +351,7 @@ TBOOL TUnk7F07E208::Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
             if (a_pHits) {
                 for (TINT j = 0; j < a_pHits->Size(); j++) {
                     if (a_pHits->m_aItems[j].m_fDistance > fBest)
-                        a_pHits->Erase(TUnk7F081930Items::Iterator(a_pHits, j));
+                        a_pHits->Erase(a_pHits->GetIterator(j));
                 }
             }
         } else {
@@ -677,11 +677,11 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
 void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom, TFLOAT a_fMaxStep, TFLOAT &a_rfStep,
                  const TVector4 &a_rcHalfSize)
 {
-    TINT iTop = 0;
-    TFLOAT fTop = a_ppVertices[0]->y;
-    TFLOAT fHeight = 0.0f;
+    TFLOAT fStep = 0.0f;
     TFLOAT fSlope1 = 0.0f;
     TFLOAT fSlope2 = 0.0f;
+    TINT iTop = 0;
+    TFLOAT fTop = a_ppVertices[0]->y;
     TBOOL bOnEdge1 = TFALSE;
     TBOOL bOnEdge2 = TFALSE;
     if (a_ppVertices[1]->y < fTop) {
@@ -725,7 +725,7 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
 
     if (bOnEdge1 && bOnEdge2) {
         TFLOAT fLength = a_rcHalfSize.MagnitudeXZ();
-        fHeight = vEdge1.y;
+        TFLOAT fHeight = vEdge1.y;
         TFLOAT fRise = fLength * fSlope1;
         if (vEdge2.y < fHeight) {
             fRise = fLength * fSlope2;
@@ -733,7 +733,7 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
         }
         if (fHeight < fTop)
             fHeight = fTop;
-        TFLOAT fStep = a_rcBottom.y - fHeight;
+        fStep = a_rcBottom.y - fHeight;
         if (fStep <= a_fMaxStep && fRise <= a_fMaxStep - fStep) {
             a_rfStep = fStep - fRise + 0.05f;
             return;
