@@ -1,9 +1,9 @@
 #ifndef TOSHI_TMODELMANAGER_H
 #define TOSHI_TMODELMANAGER_H
 
-#include "game/AModelInstance.h"
 #include "toshi/T2DList.h"
 
+class AModelInstance;
 class TUnk7F025898;
 class TTRB;
 

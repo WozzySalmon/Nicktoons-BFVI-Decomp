@@ -360,7 +360,7 @@ config.libs = [
             Object(Matching, "game/Unk7F01C5A0.cpp"),
             Object(Matching, "game/Unk7F01C6B8.cpp"),
             Object(Matching, "game/Unk7F01F6B4.cpp"),
-            Object(NonMatching, "game/Unk7F004000.cpp"),
+            Object(Matching, "game/Unk7F004000.cpp"),
             Object(Matching, "game/AAssetStreaming.cpp"),
             Object(Matching, "game/AMainThreadJob.cpp"),
             Object(Matching, "game/Unk7F006554.cpp"),

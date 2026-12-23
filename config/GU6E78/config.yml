@@ -51,3 +51,9 @@ add_relocations:
 - source: .vmtext:0x7F09E0AC
   type: ha
   target: lbl_80054EA4
+# The C runtime's list of destructors, from its second entry: the first one is
+# the start of the list, and this one belongs to game/Unk7F004000.
+- source: .data:0x800926D4
+  type: abs
+  target: _dtors
+  addend: 4
