@@ -36,8 +36,8 @@ public:
     virtual TINT Unk7F140384() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
     virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pData->m_fUnk98; }
     virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
+    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
+    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 
     AFXCompositionInstance m_oEffect; // 0x140
 };
@@ -89,7 +89,7 @@ void APickupSpeedBoost::Tick(TFLOAT a_fDeltaTime)
 void APickupSpeedBoost::Hide()
 {
     APickup::Hide();
-    if (m_uiUnk13C == 0) {
+    if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
         TINT iIndex = lbl_801355B4->m_iUnk14;
         if (iIndex >= 0) {

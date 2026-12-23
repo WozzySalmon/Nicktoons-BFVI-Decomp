@@ -20,7 +20,7 @@ public:
         PICKUPSTATE_Idle,
         PICKUPSTATE_Collected,
         PICKUPSTATE_Dropping,
-        PICKUPSTATE_Unk3,
+        PICKUPSTATE_Fading,
         PICKUPSTATE_Respawning
     };
 
@@ -32,7 +32,8 @@ public:
         PICKUPFLAG_NoMesh = 0x10
     };
 
-    APickup(TUINT8 a_uiPickupType, TBOOL a_bShadow);
+    // Nothing uses a_iUnused (APickupSolid gives 0).
+    APickup(TINT a_iPickupType, TBOOL a_bShadow, TINT a_iUnused);
     virtual ~APickup();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
@@ -94,7 +95,7 @@ public:
     void CreateCollision();
     // It fell into a death zone.
     void Splash();
-    void SetPickupType(TUINT8 a_uiPickupType, TBOOL a_bLoadModel);
+    void SetPickupType(TINT a_iPickupType, TBOOL a_bLoadModel);
 
     static TFLOAT ms_fRangeSq __asm__("lbl_801355A8");
     static TINT ms_iNextRotationIndex __asm__("lbl_801355AC");

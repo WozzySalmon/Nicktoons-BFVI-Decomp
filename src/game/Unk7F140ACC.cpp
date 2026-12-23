@@ -29,8 +29,8 @@ public:
     virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
     virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pData->m_fUnk94; }
     virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
+    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
+    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 };
 
 class TUnk8013558C {

@@ -1,6 +1,7 @@
 // Unit 0x7F0CC5C4-0x7F0CF19C: AEnemy (OpenToshi's is a later version).
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/APickupData.h"
 #include "game/AAISchedule.h"
 #include "game/AEnemy.h"
 #include "game/AEnemyBehaviour.h"
@@ -36,13 +37,6 @@ public:
 
 // What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).
 TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
-
-class TUnk7F13BD70 {
-public:
-    APickup *CreatePickup(TINT a_iType) __asm__("fn_7F13BFB0");
-};
-
-extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
 
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 
@@ -492,14 +486,14 @@ void AEnemy::SpawnPickups()
 {
     for (TINT i = 0; i < m_iNumPickups; i++) {
         TVector4 vVelocity = Fn7F141030(2, 4.0f, 10.0f, 4);
-        APickup *pPickup = lbl_801355B4->CreatePickup(m_iPickupType);
+        APickup *pPickup = lbl_801355B4->GetPickup(m_iPickupType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());
             pPickup->SetMatrix(m_oMatrix);
             pPickup->Drop(this, vVelocity);
             pPickup->SetVisible(TTRUE);
             if (pPickup->IsA(&APickupSolid::ms_oClass))
-                ((APickupSolid *)pPickup)->Unk7F13C870();
+                ((APickupSolid *)pPickup)->StartDying();
         }
     }
 }

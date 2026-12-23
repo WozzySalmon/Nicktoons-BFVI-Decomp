@@ -2139,11 +2139,23 @@ game/Unk7F139C48.cpp:
 	.bss        start:0x800CEE40 end:0x800CEE70
 	.sdata      start:0x801355A8 end:0x801355B0
 
-game/Unk7F13B6EC.cpp:
-	.vmtext     start:0x7F13B6EC end:0x7F13CB74
+game/APickupManager.cpp:
+	.vmtext     start:0x7F13B6EC end:0x7F13BCD0
+	.rodata     start:0x8006C2F0 end:0x8006C330
+
+game/Unk7F13BCD0.cpp:
+	.vmtext     start:0x7F13BCD0 end:0x7F13BD70
+	.rodata     start:0x8006C330 end:0x8006C3F0
+
+game/APickupData.cpp:
+	.vmtext     start:0x7F13BD70 end:0x7F13C634
+	.rodata     start:0x8006C3F0 end:0x8006CD08
+
+game/APickupSolid.cpp:
+	.vmtext     start:0x7F13C634 end:0x7F13CB74
 	.ctors      start:0x7F1EB5D8 end:0x7F1EB5DC
 	.dtors      start:0x7F1EBAE8 end:0x7F1EBAEC
-	.rodata     start:0x8006C2F0 end:0x8006CD08
+	.rodata     start:0x8006CD08 end:0x8006CF60
 	.bss        start:0x800CEE70 end:0x800CEEA0
 
 game/Unk7F13CB74.cpp:

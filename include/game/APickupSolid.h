@@ -8,29 +8,35 @@ class APickupSolid : public APickup {
     TDECLARE_CLASS();
 
 public:
-    APickupSolid(TINT a_iKind, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F13C658");
+    // m_uiPickupFlags
+    enum {
+        SOLIDFLAG_Dying = 0x2,
+        SOLIDFLAG_Opaque = 0x4
+    };
+
+    APickupSolid(TINT a_iPickupType, TINT a_iUnk, TFLOAT a_fUnk);
     virtual ~APickupSolid() {}
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F13C758");
-    virtual void OnCollected() __asm__("fn_7F13C81C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnCollected();
     virtual TINT GetAmount();
-    virtual void Drop(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) __asm__("fn_7F13C7E8");
-    virtual void OnDropFinished() __asm__("fn_7F13C850");
-    virtual void Show() __asm__("fn_7F13C6D4");
-    virtual TFLOAT Unk7F13CB00();
-    virtual TINT Unk7F13CB0C();
-    virtual void Unk7F13CB14(TFLOAT a_fValue);
+    virtual void Drop(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity);
+    virtual void OnDropFinished();
+    virtual void Show();
+    virtual TFLOAT GetDyingTime();
+    virtual TINT GetNumFlashes();
+    virtual void SetAlpha(TFLOAT a_fAlpha);
 
-    void Unk7F13AD08(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) { APickup::Drop(a_pEntity, a_rcVelocity); }
-    void Unk7F13AA98() { APickup::OnCollected(); }
-    void Unk7F13C870() __asm__("fn_7F13C870");
+    // It goes away after GetDyingTime, with GetNumFlashes flashes.
+    void StartDying();
+    void UpdateFlashes(TFLOAT a_fDeltaTime);
     void Unk7F13CA20();
     void Unk7F13CA24();
 
-    TFLOAT m_fUnk130; // 0x130
-    TFLOAT m_fUnk134; // 0x134
-    TFLOAT m_fUnk138; // 0x138
-    TUINT8 m_uiUnk13C; // 0x13C
+    TFLOAT m_fDyingTime;  // 0x130
+    TFLOAT m_fDyingTimer; // 0x134
+    TFLOAT m_fFlashTimer; // 0x138
+    TUINT8 m_uiFlashes;   // 0x13C
     TUINT8 m_aUnk13D[0x3];
 };
 

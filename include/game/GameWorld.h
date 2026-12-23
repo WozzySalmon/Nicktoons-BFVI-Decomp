@@ -7,11 +7,11 @@
 #include "game/ALight.h"
 #include "game/TUnk7F090230.h"
 #include "game/TUnk7F0C54F4.h"
-#include "game/TUnk7F13B6EC.h"
+#include "game/APickupManager.h"
 #include "game/TUnk80135560.h"
 #include "game/TUnk8013558C.h"
 
-extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
+extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
 #endif

@@ -97,7 +97,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
     lbl_80135560->Unk2(a_fDeltaTime);
     lbl_8013530C->Unk7F090230(a_fDeltaTime);
-    lbl_801355B0->Unk7F13BC4C(a_fDeltaTime);
+    lbl_801355B0->Update(a_fDeltaTime);
     lbl_801355BC->Unk7F14500C(a_fDeltaTime);
     AJobQueue::GetInstance()->Update(a_fDeltaTime);
     lbl_80135248->Unk7F0767AC(a_fDeltaTime);

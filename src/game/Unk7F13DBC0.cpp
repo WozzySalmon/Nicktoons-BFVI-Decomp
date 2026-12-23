@@ -32,8 +32,8 @@ public:
     virtual void Hide();
     virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
     virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
+    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
+    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 
     AFXCompositionInstance m_oEffect; // 0x140
 };
@@ -82,7 +82,7 @@ void APickupAmmo::Tick(TFLOAT a_fDeltaTime)
 void APickupAmmo::Hide()
 {
     APickup::Hide();
-    if (m_uiUnk13C == 0) {
+    if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
         TINT iIndex = lbl_801355B4->m_iUnk14;
         if (iIndex >= 0) {

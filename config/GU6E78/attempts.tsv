@@ -646,16 +646,16 @@ fn_7F1374F0	game/Unk7F136790	7F1374F0	deepseek-v4.1-flash	2026-12-20	matched	job
 fn_7F1374F8	game/Unk7F136790	7F1374F8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F136790_ds1 landed
 fn_7F13750C	game/Unk7F136790	7F13750C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F136790_ds1 landed
 Unk7F1396F8__15APropSpawnPoint	game/Unk7F139580	7F1396F8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F139580_ds1 landed
-Unk7F13BA4C__12TUnk7F13B6ECi	game/Unk7F13B6EC	7F13BA4C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
-Unk7F13BA64__12TUnk7F13B6ECi	game/Unk7F13B6EC	7F13BA64	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
-Unk7F13BC4C__12TUnk7F13B6ECf	game/Unk7F13B6EC	7F13BC4C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+Unk7F13BA4C__14APickupManageri	game/Unk7F13B6EC	7F13BA4C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+Unk7F13BA64__14APickupManageri	game/Unk7F13B6EC	7F13BA64	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+Update__14APickupManagerf	game/Unk7F13B6EC	7F13BC4C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13BD6C__12TUnk7F13BCD0	game/Unk7F13B6EC	7F13BD6C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CA20__12APickupSolid	game/Unk7F13B6EC	7F13CA20	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CA24__12APickupSolid	game/Unk7F13B6EC	7F13CA24	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 GetAmount__12APickupSolid	game/Unk7F13B6EC	7F13CAF8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
-Unk7F13CB00__12APickupSolid	game/Unk7F13B6EC	7F13CB00	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
-Unk7F13CB0C__12APickupSolid	game/Unk7F13B6EC	7F13CB0C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
-Unk7F13CB14__12APickupSolidf	game/Unk7F13B6EC	7F13CB14	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+GetDyingTime__12APickupSolid	game/Unk7F13B6EC	7F13CB00	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+GetNumFlashes__12APickupSolid	game/Unk7F13B6EC	7F13CB0C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+SetAlpha__12APickupSolidf	game/Unk7F13B6EC	7F13CB14	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 GetUnk8__C26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D850	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13D6BC_ds1 landed
 GetUnk4__C26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D860	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13D6BC_ds1 landed
 GetUnkC__C26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D870	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13D6BC_ds1 landed
@@ -3767,7 +3767,7 @@ fn_7F13A044	game/Unk7F139C48	7F13A044	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F13A9E8	game/Unk7F139C48	7F13A9E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F139C48_ds3
 fn_7F13A154	game/Unk7F139C48	7F13A154	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F139C48_ds3
 fn_7F13A2A0	game/Unk7F139C48	7F13A2A0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F139C48_ds3
-_._12TUnk7F13B6EC	game/Unk7F13B6EC	7F13B8A8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F13B6EC_ds3 rejected in review: free function standing in for TMatrix44 method (fn_7F16CFA4)
+_._14APickupManager	game/Unk7F13B6EC	7F13B8A8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F13B6EC_ds3 rejected in review: free function standing in for TMatrix44 method (fn_7F16CFA4)
 fn_7F13B8E4	game/Unk7F13B6EC	7F13B8E4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F13B6EC_ds3 rejected in review: free function standing in for TMatrix44 method (fn_7F16CFA4)
 fn_7F13B924	game/Unk7F13B6EC	7F13B924	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F13B6EC_ds3 rejected in review: free function standing in for TMatrix44 method (fn_7F16CFA4)
 fn_7F13BA74	game/Unk7F13B6EC	7F13BA74	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F13B6EC_ds3 rejected in review: free function standing in for TMatrix44 method (fn_7F16CFA4)
@@ -7688,8 +7688,8 @@ ProcessParams__14APickupGenericP13AEntityParams	game/Unk7F13D8F8	7F13D9E8	claude
 GetAmount__14APickupGeneric	game/Unk7F13D8F8	7F13DA40	claude	2026-12-22	matched	written with the shared pickup classes
 GetModelName__14APickupGeneric	game/Unk7F13D8F8	7F13DA50	claude	2026-12-22	matched	written with the shared pickup classes
 _._14APickupGeneric	game/Unk7F13D8F8	7F13DB10	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB00__14APickupGeneric	game/Unk7F13D8F8	7F13DB48	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB0C__14APickupGeneric	game/Unk7F13D8F8	7F13DB58	claude	2026-12-22	matched	written with the shared pickup classes
+GetDyingTime__14APickupGeneric	game/Unk7F13D8F8	7F13DB48	claude	2026-12-22	matched	written with the shared pickup classes
+GetNumFlashes__14APickupGeneric	game/Unk7F13D8F8	7F13DB58	claude	2026-12-22	matched	written with the shared pickup classes
 __11APickupAmmo	game/Unk7F13DBC0	7F13DC30	claude	2026-12-22	matched	written with the shared pickup classes
 _._11APickupAmmo	game/Unk7F13DBC0	7F13DCB8	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__11APickupAmmof	game/Unk7F13DBC0	7F13DD44	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7698,8 +7698,8 @@ SetVisible__11APickupAmmoi	game/Unk7F13DBC0	7F13DFE4	claude	2026-12-22	matched	w
 OnLODChanging__11APickupAmmoi	game/Unk7F13DBC0	7F13E0DC	claude	2026-12-22	matched	written with the shared pickup classes
 GetAmount__11APickupAmmo	game/Unk7F13DBC0	7F13E1C8	claude	2026-12-22	matched	written with the shared pickup classes
 GetModelName__11APickupAmmo	game/Unk7F13DBC0	7F13E1D8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB00__11APickupAmmo	game/Unk7F13DBC0	7F13E1E8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB0C__11APickupAmmo	game/Unk7F13DBC0	7F13E1F8	claude	2026-12-22	matched	written with the shared pickup classes
+GetDyingTime__11APickupAmmo	game/Unk7F13DBC0	7F13E1E8	claude	2026-12-22	matched	written with the shared pickup classes
+GetNumFlashes__11APickupAmmo	game/Unk7F13DBC0	7F13E1F8	claude	2026-12-22	matched	written with the shared pickup classes
 __13APickupHealth	game/Unk7F13E260	7F13E2D0	claude	2026-12-22	matched	written with the shared pickup classes
 _._13APickupHealth	game/Unk7F13E260	7F13E358	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__13APickupHealthf	game/Unk7F13E260	7F13E3E4	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7708,8 +7708,8 @@ SetVisible__13APickupHealthi	game/Unk7F13E260	7F13E6A8	claude	2026-12-22	matched
 OnLODChanging__13APickupHealthi	game/Unk7F13E260	7F13E7A0	claude	2026-12-22	matched	written with the shared pickup classes
 GetAmount__13APickupHealth	game/Unk7F13E260	7F13E88C	claude	2026-12-22	matched	written with the shared pickup classes
 GetModelName__13APickupHealth	game/Unk7F13E260	7F13E89C	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB00__13APickupHealth	game/Unk7F13E260	7F13E8AC	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB0C__13APickupHealth	game/Unk7F13E260	7F13E8BC	claude	2026-12-22	matched	written with the shared pickup classes
+GetDyingTime__13APickupHealth	game/Unk7F13E260	7F13E8AC	claude	2026-12-22	matched	written with the shared pickup classes
+GetNumFlashes__13APickupHealth	game/Unk7F13E260	7F13E8BC	claude	2026-12-22	matched	written with the shared pickup classes
 __17APickupBonusLevel	game/Unk7F13E924	7F13E994	claude	2026-12-22	matched	written with the shared pickup classes
 _._17APickupBonusLevel	game/Unk7F13E924	7F13EA1C	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__17APickupBonusLevelf	game/Unk7F13E924	7F13EAA8	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7736,8 +7736,8 @@ GetAmount__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCB4	claude	2026-12-22	match
 Unk7F140384__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCC4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F140394__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCD4	claude	2026-12-22	matched	written with the shared pickup classes
 GetModelName__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCE4	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB00__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCF4	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB0C__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FD04	claude	2026-12-22	matched	written with the shared pickup classes
+GetDyingTime__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCF4	claude	2026-12-22	matched	written with the shared pickup classes
+GetNumFlashes__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FD04	claude	2026-12-22	matched	written with the shared pickup classes
 __18APickupDamageBoost	game/Unk7F13FD6C	7F13FDDC	claude	2026-12-22	matched	written with the shared pickup classes
 _._18APickupDamageBoost	game/Unk7F13FD6C	7F13FE64	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__18APickupDamageBoosti	game/Unk7F13FD6C	7F140190	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7750,8 +7750,8 @@ SetVisible__22APickupInvulnerabilityi	game/Unk7F14042C	7F140850	claude	2026-12-2
 OnLODChanging__22APickupInvulnerabilityi	game/Unk7F14042C	7F140948	claude	2026-12-22	matched	written with the shared pickup classes
 GetAmount__22APickupInvulnerability	game/Unk7F14042C	7F140A34	claude	2026-12-22	matched	written with the shared pickup classes
 GetModelName__22APickupInvulnerability	game/Unk7F14042C	7F140A44	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB00__22APickupInvulnerability	game/Unk7F14042C	7F140A54	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CB0C__22APickupInvulnerability	game/Unk7F14042C	7F140A64	claude	2026-12-22	matched	written with the shared pickup classes
+GetDyingTime__22APickupInvulnerability	game/Unk7F14042C	7F140A54	claude	2026-12-22	matched	written with the shared pickup classes
+GetNumFlashes__22APickupInvulnerability	game/Unk7F14042C	7F140A64	claude	2026-12-22	matched	written with the shared pickup classes
 __19APickupSamPowerSuit	game/Unk7F140ACC	7F140B3C	claude	2026-12-22	matched	written with the shared pickup classes
 _._19APickupSamPowerSuit	game/Unk7F140ACC	7F140D10	claude	2026-12-22	matched	written with the shared pickup classes
 fn_7F139920	game/Unk7F139820	7F139920	claude	2026-12-22	closer	APropPlayerTeleport::ProcessParams: 65 vs 65 insns, 11 differ, registers only (the points' addresses share a register with the loaded index here); about 40 forms swept
@@ -7881,8 +7881,8 @@ _._20APickupParrotFeather	game/Unk7F13CE1C	7F13D5B4	claude	2026-12-22	matched	wr
 SetOrigin__20APickupParrotFeatherRC8TVector4	game/Unk7F13CE1C	7F13D5EC	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 GetAmount__20APickupParrotFeather	game/Unk7F13CE1C	7F13D614	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 GetModelName__20APickupParrotFeather	game/Unk7F13CE1C	7F13D624	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F13CB00__20APickupParrotFeather	game/Unk7F13CE1C	7F13D634	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F13CB0C__20APickupParrotFeather	game/Unk7F13CE1C	7F13D644	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+GetDyingTime__20APickupParrotFeather	game/Unk7F13CE1C	7F13D634	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+GetNumFlashes__20APickupParrotFeather	game/Unk7F13CE1C	7F13D644	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 GetLifeTime__20APickupParrotFeather	game/Unk7F13CE1C	7F13D654	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D72C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D818	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -10458,3 +10458,29 @@ HitNonSolidObject__23APickupCollisionFunctorP12TUnk7F082750	game/Unk7F139C48	7F1
 HitIgnorableObject__23APickupCollisionFunctorP12TUnk7F082750	game/Unk7F139C48	7F13B678	claude	2026-12-23	matched	ported from OpenToshi and the asm
 UpdateDrop__7APickupf	game/Unk7F139C48	7F13AD5C	claude	2026-12-23	matched	ported from OpenToshi and the asm
 Collect__7APickupP11ABaseEntity	game/Unk7F139C48	7F13B088	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__14APickupManager	game/APickupManager	7F13B6EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._14APickupManager	game/APickupManager	7F13B8A8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+LoadCounts__14APickupManager	game/APickupManager	7F13B8E4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SaveCounts__14APickupManagerP12TUnk800AD588	game/APickupManager	7F13B924	claude	2026-12-23	matched	ported from OpenToshi and the asm
+AddPickups__14APickupManageriii	game/APickupManager	7F13BA74	claude	2026-12-23	matched	ported from OpenToshi and the asm
+CheckUnlock__14APickupManageri	game/APickupManager	7F13BAC0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetCount__14APickupManageri	game/APickupManager	7F13BB6C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetLevelCount__14APickupManagerii	game/APickupManager	7F13BBEC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateRotations__14APickupManagerf	game/APickupManager	7F13BC6C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._12TUnk7F13BCD0	game/Unk7F13BCD0	7F13BCD0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__11APickupData	game/APickupData	7F13BD70	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._11APickupData	game/APickupData	7F13BDB8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+CreatePickups__11APickupData	game/APickupData	7F13BE08	claude	2026-12-23	matched	ported from OpenToshi and the asm
+FreePickups__11APickupData	game/APickupData	7F13BF70	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetPickup__11APickupDatai	game/APickupData	7F13BFB0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+CreatePickup__11APickupDataii	game/APickupData	7F13C0CC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+LoadData__11APickupData	game/APickupData	7F13C244	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UnloadData__11APickupData	game/APickupData	7F13C2E8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetModelName__11APickupDataUc	game/APickupData	7F13C330	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetPrice__11APickupDataii	game/APickupData	7F13C444	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__12APickupSolidiif	game/APickupSolid	7F13C658	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Show__12APickupSolid	game/APickupSolid	7F13C6D4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Tick__12APickupSolidf	game/APickupSolid	7F13C758	claude	2026-12-23	matched	ported from OpenToshi and the asm
+StartDying__12APickupSolid	game/APickupSolid	7F13C870	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateFlashes__12APickupSolidf	game/APickupSolid	7F13C8EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetDyingTime__12APickupSolid	game/APickupSolid	7F13CB00	claude	2026-12-23	matched	ported from OpenToshi and the asm

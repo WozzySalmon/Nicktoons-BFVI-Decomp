@@ -9,6 +9,8 @@ public:
     void Unk7F0765B8(TINT a_iDescription, TFLOAT a_fUnk) __asm__("fn_7F0765B8");
     void Unk7F076694() __asm__("fn_7F076694");
     void Unk7F0766A8() __asm__("fn_7F0766A8");
+    // How many more of a type something still costs.
+    void Unk7F076604(TINT a_iLeft, TINT a_iType, TINT a_iEntry) __asm__("fn_7F076604");
     void Unk7F0766BC(const TWCHAR *a_wszText, TFLOAT a_fUnk) __asm__("fn_7F0766BC");
     void Unk7F0767AC(TFLOAT a_fDelta) __asm__("fn_7F0767AC");
     TFLOAT Unk7F076A70() __asm__("fn_7F076A70");

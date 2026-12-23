@@ -101,7 +101,7 @@ void APickupBonusLevelTime::Tick(TFLOAT a_fDeltaTime)
 void APickupBonusLevelTime::Hide()
 {
     APickup::Hide();
-    if (m_uiUnk13C == 0) {
+    if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
         TINT iIndex = lbl_801355B4->m_iUnk14;
         if (iIndex >= 0) {

@@ -15,7 +15,7 @@
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F081F48.h"
 #include "game/TUnk7F082750.h"
-#include "game/TUnk7F13B6EC.h"
+#include "game/APickupManager.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
@@ -55,10 +55,10 @@ TDEFINE_CLASS_NORUNTIME(APickup, ABaseEntity, 0x10000, 1);
 TFLOAT APickup::ms_fRangeSq = -1.0f;
 TINT APickup::ms_iNextRotationIndex = 0;
 
-APickup::APickup(TUINT8 a_uiPickupType, TBOOL a_bShadow)
+APickup::APickup(TINT a_iPickupType, TBOOL a_bShadow, TINT a_iUnused)
     : m_vVelocity(TVector4::VEC_ZERO), m_vSpawnPosition(TVector4::VEC_ZERO), m_fRespawnTime(-1.0f), m_fRespawnTimer(0.0f), m_fAlpha(1.0f),
       m_iSound(-1), m_pPlayer(TNULL), m_pIgnoredEntity(TNULL), m_pCollision(TNULL), m_fSpeed(0.0f), m_fSearchTimer(0.0f), m_iModel(-1),
-      m_fDelay(0.0f), m_uiPickupType(a_uiPickupType), m_uiPlayer(255), m_uiPickupState(PICKUPSTATE_Idle), m_uiPickupFlags(0),
+      m_fDelay(0.0f), m_uiPickupType(a_iPickupType), m_uiPlayer(255), m_uiPickupState(PICKUPSTATE_Idle), m_uiPickupFlags(0),
       m_oShadow(a_bShadow, 1.0f)
 {
     ABaseEntity::SetMatrix(TMatrix44::IDENTITY);
@@ -415,9 +415,9 @@ void APickup::Splash()
     Despawn();
 }
 
-void APickup::SetPickupType(TUINT8 a_uiPickupType, TBOOL a_bLoadModel)
+void APickup::SetPickupType(TINT a_iPickupType, TBOOL a_bLoadModel)
 {
-    m_uiPickupType = a_uiPickupType;
+    m_uiPickupType = a_iPickupType;
     if (a_bLoadModel == TTRUE)
         LoadModel();
 }

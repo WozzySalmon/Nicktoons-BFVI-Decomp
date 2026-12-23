@@ -11,13 +11,13 @@
 #include "game/AEntityParams.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F13B6EC.h"
+#include "game/APickupManager.h"
 #include "game/AAttackMessage.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
+extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
 
 TClass *APropGenerator::GetClass() const { return &ms_oClass; }
 TObject *APropGenerator::CreateTObject() { return (TObject *)new APropGenerator(); }

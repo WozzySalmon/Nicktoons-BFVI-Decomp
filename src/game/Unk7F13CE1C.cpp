@@ -48,7 +48,7 @@ void APickupParrotFeather::Tick(TFLOAT a_fDeltaTime)
     if (m_uiPickupState == 5) {
         TFLOAT fFade = m_fTimeLeft / GetLifeTime();
         TMath::Clip(fFade, 0.0f, 1.0f);
-        Unk7F13CB14(fFade);
+        SetAlpha(fFade);
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft < 0.0f) {
             SetVisible(TFALSE);

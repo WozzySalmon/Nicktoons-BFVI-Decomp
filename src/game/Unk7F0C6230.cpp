@@ -82,7 +82,7 @@ void Unk7F0C6230()
     new TUnk7F144F04();
     new TUnk80135548();
     new TUnk8013559C();
-    lbl_801355B0->Unk7F13B8E4();
+    lbl_801355B0->LoadCounts();
     lbl_801355B0->Unk7F13B9BC();
     new TUnk7F077878();
     new TUnk7F013714();
@@ -96,7 +96,7 @@ void Unk7F0C647C()
     delete lbl_80135250;
     delete TUnk7F013714::ms_pSingleton;
     delete lbl_8013524C;
-    lbl_801355B0->Unk7F13B924(TNULL);
+    lbl_801355B0->SaveCounts(TNULL);
     lbl_801355B0->Unk7F13B9EC(TNULL);
     delete AProjectileManager::ms_pSingleton;
     AAIJumpTrajectory::Destroy();

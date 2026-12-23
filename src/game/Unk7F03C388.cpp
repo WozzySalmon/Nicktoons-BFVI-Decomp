@@ -1,6 +1,7 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/APickupManager.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
@@ -104,13 +105,6 @@ public:
     TUnk7F087C0C() __asm__("fn_7F087C0C");
 
     TUINT8 m_aUnk[0x498];
-};
-
-class TUnk7F13B6EC {
-public:
-    TUnk7F13B6EC() __asm__("fn_7F13B6EC");
-
-    TUINT8 m_aUnk[0x390];
 };
 
 class TUnk7F0B070C {
@@ -292,7 +286,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F05023C();
         new TUnk7F0697A0();
         new TUnk7F087C0C();
-        new TUnk7F13B6EC();
+        new APickupManager();
         new TUnk7F0B070C();
         new TUnk7F0214AC();
         new TUnk7F10D2DC();

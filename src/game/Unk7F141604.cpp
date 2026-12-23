@@ -1,5 +1,6 @@
 // Unit 0x7F141604-0x7F142298: AWildBoar.
 #include <new>
+#include "game/APickupData.h"
 #include "game/APathfindingComponent.h"
 #include "game/APickupSolid.h"
 #include "game/APlayerEntity.h"
@@ -14,13 +15,6 @@
 
 // A random speed for something that is dropped (game/Unk7F140DF0.cpp).
 TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
-
-class TUnk7F13BD70 {
-public:
-    APickup *CreatePickup(TINT a_iType) __asm__("fn_7F13BFB0");
-};
-
-extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
 
 TDEFINE_CLASS(AWildBoar, AEnemy, 0x10000, 16);
 
@@ -193,14 +187,14 @@ void AWildBoar::DropPickup(TINT a_iType)
 {
     if (m_iNumDropped < GetData()->m_iNumPickups || a_iType == 1) {
         TVector4 vVelocity = Fn7F141030(2, GetData()->m_fDropSpeed, GetData()->m_fDropSpeedUp, 4);
-        APickup *pPickup = lbl_801355B4->CreatePickup(a_iType);
+        APickup *pPickup = lbl_801355B4->GetPickup(a_iType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());
             pPickup->SetMatrix(m_oMatrix);
             pPickup->Drop(this, vVelocity);
             pPickup->SetVisible(TTRUE);
             if (pPickup->IsA(&APickupSolid::ms_oClass))
-                ((APickupSolid *)pPickup)->Unk7F13C870();
+                ((APickupSolid *)pPickup)->StartDying();
             m_iNumDropped++;
         }
     }

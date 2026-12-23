@@ -1,0 +1,61 @@
+#ifndef GAME_APICKUPMANAGER_H
+#define GAME_APICKUPMANAGER_H
+
+#include "game/TUnkSingletonBase.h"
+#include "toshi/TMatrix44.h"
+
+class TUnk800AD588;
+
+// What the players have collected, and the spin of the pickups (OpenToshi's
+// APickupManager has that): 0x390 bytes, the object at lbl_801355B0. Code in
+// game/APickupManager.cpp.
+class APickupManager : public TUnkSingletonBase<APickupManager> {
+public:
+    static APickupManager *ms_pSingleton __asm__("lbl_801355B0");
+
+    enum {
+        ROTATION_COUNT = 4,
+        NUM_PICKUP_TYPES = 22,
+        NUM_PLAYERS = 2
+    };
+
+    APickupManager();
+    virtual ~APickupManager();
+
+    // Copy the counts from and to a_pOther (TNULL: the main saved game).
+    void LoadCounts();
+    void SaveCounts(TUnk800AD588 *a_pOther);
+    void ClearCounts();
+    void ClearLevelCounts();
+    void Unk7F13B9BC();
+    void Unk7F13B9EC(TUnk800AD588 *a_pOther);
+    void Unk7F13BA24();
+    void Unk7F13BA4C(TINT a_iIndex);
+    TUINT16 Unk7F13BA64(TINT a_iIndex);
+    // A player got some of a type.
+    void AddPickups(TINT a_iType, TINT a_iPlayer, TINT a_iCount);
+    // Unlocks what enough of a type gives.
+    void CheckUnlock(TINT a_iType);
+    // How many of a type and the next one (worth 5) the players have, at most
+    // 999.
+    TINT GetCount(TINT a_iType);
+    // The same of one player in this level.
+    TINT GetLevelCount(TINT a_iType, TINT a_iPlayer);
+    void Update(TFLOAT a_fDeltaTime);
+    void UpdateRotations(TFLOAT a_fDeltaTime);
+
+    // The spin of the pickups with this index (0-3).
+    const TMatrix44 *GetRotation(TINT a_iIndex) const TSTRIPPED;
+
+    TINT m_aaiCounts[NUM_PICKUP_TYPES][NUM_PLAYERS];      // 0x4
+    TINT m_aaiLevelCounts[NUM_PICKUP_TYPES][NUM_PLAYERS]; // 0xB4
+    TMatrix44 m_aRotations[ROTATION_COUNT];               // 0x170
+    TMatrix44 m_aRotations2[ROTATION_COUNT];              // 0x270: the other way round
+    TUINT16 m_au16Unk370[4];                              // 0x370
+    TUINT8 m_aUnk378[8];
+    // 0x380: vtable
+};
+
+inline const TMatrix44 *APickupManager::GetRotation(TINT a_iIndex) const { return &m_aRotations[a_iIndex]; }
+
+#endif

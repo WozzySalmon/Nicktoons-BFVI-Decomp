@@ -1,30 +1,70 @@
 #ifndef GAME_APICKUPDATA_H
 #define GAME_APICKUPDATA_H
 
+#include "game/TUnkSingletonBase.h"
 #include "toshi/Defines.h"
 
-// What all pickups share (OpenToshi's), 0x18 bytes: the object at lbl_801355B4.
-class APickupData {
+class APickup;
+class TTRB;
+
+// What all pickups share (OpenToshi's), 0x18 bytes: their settings, and the
+// ones that a level needs, made when it loads. The object at lbl_801355B4.
+// Code in game/APickupData.cpp.
+class APickupData : public TUnkSingletonBase<APickupData> {
 public:
-    struct Data {
-        TFLOAT m_fUnk00;
-        TFLOAT m_fRange;        // 0x4: how near a player has to come
-        TFLOAT m_fAcceleration; // 0x8
-        TUINT8 m_aUnk0C[0x94 - 0xC];
-        TFLOAT m_fUnk94;
-        TFLOAT m_fUnk98;
-        TFLOAT m_fDropDelay;    // 0x9C: until a dropped one looks for a player
+    static APickupData *ms_pSingleton __asm__("lbl_801355B4");
+
+    enum {
+        NUM_LEVELS = 23,
+        NUM_PICKUP_TYPES = 22
     };
 
-    APickupData() __asm__("fn_7F13BD70");
+    // data/entities/Pickups/data.trb
+    struct Data {
+        // Of the pickups that things are bought with (0x14 bytes).
+        struct Currency {
+            const TCHAR *m_aszModels[2]; // 0x0: worth 1 and 5
+            TINT m_aiPrices[3];          // 0x8
+        };
+
+        TFLOAT m_fUnk00;
+        TFLOAT m_fRange;            // 0x4: how near a player has to come
+        TFLOAT m_fAcceleration;     // 0x8
+        TFLOAT m_fUnk0C;
+        Currency m_aCurrencies[6];  // 0x10
+        TINT m_aiFeatherPrices[3];  // 0x88
+        TFLOAT m_fUnk94;
+        TFLOAT m_fUnk98;
+        TFLOAT m_fDropDelay;        // 0x9C: until a dropped one looks for a player
+        TINT m_iUnkA0;              // 0xA0
+    };
+
+    APickupData();
     ~APickupData();
 
+    // Makes the pickups of the level, and lets go of them.
+    void CreatePickups();
+    void FreePickups();
+    // One of those that isn't in use, or TNULL.
+    APickup *GetPickup(TINT a_iType);
+    APickup *CreatePickup(TINT a_iType, TBOOL a_bUnk);
+    void LoadData();
+    void UnloadData();
     // The model of a pickup type.
-    const TCHAR *Unk7F13C330(TUINT8 a_uiType) __asm__("fn_7F13C330");
+    const TCHAR *GetModelName(TUINT8 a_uiType);
+    // How many of a type things cost (1 to 3).
+    TINT GetPrice(TINT a_iType, TINT a_iPrice);
+    // Whether a level has pickups of a type.
+    static TBOOL HasPickups(TINT a_iType, TINT a_iLevel);
 
-    TUINT8 m_aUnk00[0x10];
-    Data *m_pData;
-    TINT m_iUnk14; // the particle a picked-up thing gives off
+    // How many of each type a level needs; the last row is for no level.
+    static const TINT s_aaiNumPickups[NUM_LEVELS][NUM_PICKUP_TYPES];
+
+    APickup **m_ppPickups; // 0x4: by type
+    TINT m_iNumPickups;    // 0x8
+    TTRB *m_pTRB;          // 0xC
+    Data *m_pData;         // 0x10
+    TINT m_iUnk14;         // 0x14: the particle effect a picked-up thing gives off
 };
 
 extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");

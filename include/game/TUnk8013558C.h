@@ -46,7 +46,14 @@ public:
         TINT m_iCount; // 0x8
     };
 
-    TUINT8 m_aUnk00[0x24];
+    struct TUnk4 {
+        TINT Unk7F0050A8() __asm__("fn_7F0050A8");
+
+        TUINT8 m_aUnk00[0x20];
+    };
+
+    TUINT8 m_aUnk00[0x4];
+    TUnk4 m_oUnk04;        // 0x4
     TUnk24 m_oUnk24;       // 0x24
     TUINT8 m_aUnk30[0x20];
     TINT m_iUnk50; // 0x50: the main player's index

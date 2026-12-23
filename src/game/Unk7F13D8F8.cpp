@@ -24,8 +24,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void PostCreate();
     virtual const TCHAR *GetModelName();
-    virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk08; }
-    virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk0C; }
+    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk08; }
+    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk0C; }
 };
 
 
@@ -71,5 +71,5 @@ TINT APickupGeneric::GetAmount()
 
 const TCHAR *APickupGeneric::GetModelName()
 {
-    return lbl_801355B4->Unk7F13C330(m_uiPickupType);
+    return lbl_801355B4->GetModelName(m_uiPickupType);
 }

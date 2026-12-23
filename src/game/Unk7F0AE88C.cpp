@@ -5,13 +5,16 @@
 #include "toshi/TMemory.h"
 #include "toshi/TTRB.h"
 #include "toshi/TStringManager.h"
+#include "game/APickupData.h"
+#include "game/GameWorld.h"
+#include "game/TUnk7F0B070C.h"
 #include "game/TUnk7F005200.h"
 #include "game/TUnk7F004000.h"
 #include "game/TUnk80135080.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F13B6EC.h"
+#include "game/APickupManager.h"
 
 class TUnk7F18DF4C {
 public:
@@ -115,19 +118,6 @@ void *TUnk7F0AED7C::Unk7F0AF374(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT1
 
 extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 
-class TUnk7F0AF39CCount {
-public:
-    TINT Unk7F0050A8() __asm__("fn_7F0050A8");
-};
-
-class TUnk7F0AF39CMgr {
-public:
-    TUINT8 m_aUnk[4];
-    TUnk7F0AF39CCount m_oCount;
-};
-
-extern TUnk7F0AF39CMgr *lbl_8013558C __asm__("lbl_8013558C");
-
 struct TUnk7F0AF39CRecord {
     TINT m_aiUnk[4];
 };
@@ -201,41 +191,6 @@ extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
-class TUnk7F13BD70 {
-public:
-    TINT Unk7F13C444(TINT a_iValue, TINT a_iMode) __asm__("fn_7F13C444");
-};
-
-extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
-extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
-
-class TUnk7F0B070C {
-public:
-    struct Entry {
-        const TCHAR *m_aszUnk[5];
-        TINT m_iUnk14;
-        TINT m_iUnk18;
-    };
-
-    TUnk7F0B070C();
-    ~TUnk7F0B070C();
-    TBOOL Unk7F0B08A0(TINT a_iIndex) __asm__("fn_7F0B08A0");
-    TINT Unk7F0B09C0(TINT a_iIndex) __asm__("fn_7F0B09C0");
-    void Unk7F0B0C28() __asm__("fn_7F0B0C28");
-    void Unk7F0B08B8(TINT a_iIndex, TBOOL a_bValue) __asm__("fn_7F0B08B8");
-    TBOOL Unk7F0B08FC(TINT a_iIndex) __asm__("fn_7F0B08FC");
-    TINT Unk7F0B095C(TINT a_iIndex) __asm__("fn_7F0B095C");
-    TINT Unk7F0B098C(TINT a_iIndex) __asm__("fn_7F0B098C");
-    TINT Unk7F0B09D0(TINT a_iValue) __asm__("fn_7F0B09D0");
-    const TCHAR *Unk7F0B0BAC(const TCHAR *a_szPath) __asm__("fn_7F0B0BAC");
-    const TCHAR *Unk7F0B0B0C(const TCHAR *a_szPath) __asm__("fn_7F0B0B0C");
-
-    TUINT8 m_aUnk00[4];
-    TBOOL m_bUnk04;
-    Entry m_aEntries[6];
-};
-
-extern TUnk7F0B070C *lbl_80135504 __asm__("lbl_80135504");
 
 TUnk7F0B070C::~TUnk7F0B070C()
 {
@@ -307,12 +262,12 @@ TBOOL TUnk7F0B070C::Unk7F0B08FC(TINT a_iIndex)
 
 TINT TUnk7F0B070C::Unk7F0B095C(TINT a_iIndex)
 {
-    return lbl_801355B0->Unk7F13BB6C(m_aEntries[a_iIndex].m_iUnk14);
+    return lbl_801355B0->GetCount(m_aEntries[a_iIndex].m_iUnk14);
 }
 
 TINT TUnk7F0B070C::Unk7F0B098C(TINT a_iIndex)
 {
-    return lbl_801355B4->Unk7F13C444(m_aEntries[a_iIndex].m_iUnk14, 3);
+    return lbl_801355B4->GetPrice(m_aEntries[a_iIndex].m_iUnk14, 3);
 }
 
 TINT TUnk7F0B070C::Unk7F0B09D0(TINT a_iValue)
@@ -354,7 +309,7 @@ void TUnk7F0AE88C::Unk7F0AE94C()
 
 void TUnk7F0AF39C::Unk7F0AFF8C()
 {
-    if (lbl_8013558C->m_oCount.Unk7F0050A8() > 1) {
+    if (lbl_8013558C->m_oUnk04.Unk7F0050A8() > 1) {
         TINT iValue = 1;
         if (m_iUnk28 == 1)
             iValue = 0;

@@ -8,7 +8,7 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/AAutosaveManager.h"
-#include "game/TUnk7F13B6EC.h"
+#include "game/APickupManager.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
@@ -18,7 +18,7 @@ extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
+extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
 void fn_7F045014() __asm__("fn_7F045014");
@@ -71,7 +71,7 @@ void AMainMenuState::OnInsertion()
     fn_7F045014();
     lbl_80135098->Unk7F00A464();
     lbl_801352C8->Unk7F088314();
-    lbl_801355B0->Unk7F13B96C();
+    lbl_801355B0->ClearCounts();
     lbl_801355B0->Unk7F13BA24();
     lbl_8013558C->Unk7F10E048();
     lbl_80135098->Unk7F00A0E4();
