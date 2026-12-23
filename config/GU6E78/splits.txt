@@ -34,6 +34,7 @@ game/Unk7F0110B0.cpp:
 	.ctors      start:0x7F1EB230 end:0x7F1EB234
 	.dtors      start:0x7F1EB78C end:0x7F1EB790
 	.rodata     start:0x80044204 end:0x80044698 align:4
+	.bss        start:0x800AD730 end:0x800AD9AC
 
 game/Unk7F011A28.cpp:
 	.vmtext     start:0x7F011A28 end:0x7F014BB4

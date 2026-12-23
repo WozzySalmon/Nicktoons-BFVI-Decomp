@@ -4,6 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DynamicVector.h"
+#include "game/AStaticCVars.h"
 
 class AGameState {
 public:
@@ -25,7 +26,6 @@ public:
 };
 
 extern TUnk7F029C54 *lbl_80135134;
-extern TINT lbl_800AD77C[];
 
 class AAINetwork {
 public:
@@ -162,7 +162,7 @@ void AAINetworkCreationState::OnDeactivate()
 {
     m_pCamera = TNULL;
     AGameState::OnDeactivate();
-    lbl_800AD77C[0] = m_iOldNetworkShow;
+    AStaticCVars::cvNetworkRender.SetBool(m_iOldNetworkShow);
 }
 
 TBOOL AAINetworkCreationState::OnNewNode(TUnk7F203068 *a_pButton, CallbackData *a_pData)

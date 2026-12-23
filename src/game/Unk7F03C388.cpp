@@ -284,7 +284,7 @@ extern AMoviePlayer *lbl_801350A8;
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
 void fn_7F0878A8() __asm__("fn_7F0878A8");
-void fn_7F011128() __asm__("fn_7F011128");
+void fn_7F011128() __asm__("RegisterStaticCVars__12AStaticCVars");
 void fn_7F015CA8(TINT a_iUnk) __asm__("fn_7F015CA8");
 void fn_7F016090() __asm__("fn_7F016090");
 TINT fn_7F016074() __asm__("fn_7F016074");

@@ -8841,3 +8841,9 @@ RemoveTexts__12TUnk7F01C094	game/Unk7F01C094	7F01C44C	claude	2026-12-22	matched	
 Size__Ct15T2DynamicVector1ZQ212TUnk7F01C0945Entry	game/Unk7F01C094	7F01C528	claude	2026-12-22	matched	sound list
 _._t15T2DynamicVector1ZQ212TUnk7F01C0945Entry	game/Unk7F01C094	7F01C530	claude	2026-12-22	matched	sound list
 Tick__12TUnk7F01C094f	game/Unk7F01C094	7F01C1B0	claude	2026-12-22	matched	sound list
+fn_7F00DAF8	game/Unk7F00A754	7F00DAF8	claude	2026-12-22	matched	class list, console variables
+fn_7F0110B4	game/Unk7F0110B0	7F0110B4	claude	2026-12-22	matched	class list, console variables
+__11AConsoleVarPCcf	game/Unk7F0110B0	7F0110B8	claude	2026-12-22	matched	class list, console variables
+__11AConsoleVarPCci	game/Unk7F0110B0	7F0110D0	claude	2026-12-22	matched	class list, console variables
+__11AConsoleVarPCcb	game/Unk7F0110B0	7F0110E8	claude	2026-12-22	matched	class list, console variables
+RegisterStaticCVars__12AStaticCVars	game/Unk7F0110B0	7F011128	claude	2026-12-22	matched	class list, console variables

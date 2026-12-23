@@ -8,6 +8,7 @@
 #include "toshi/TScheduleEntry.h"
 #include "toshi/TScheduleTable.h"
 #include "game/TUnk80135560.h"
+#include "game/AStaticCVars.h"
 
 struct TUnk80135560Inner {
     TUINT8 m_aUnk00[0x48];
@@ -17,12 +18,6 @@ struct TUnk80135560Inner {
 };
 
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
-struct TUnk7F0D2C6CAd908 {
-    void *m_pUnk00;
-    TINT m_iUnk04;
-    TUINT8 m_aUnk08[0x38];
-};
-extern TUnk7F0D2C6CAd908 lbl_800AD908 __asm__("lbl_800AD908");
 
 TScheduleTable<10> lbl_800CD530 __asm__("lbl_800CD530");
 
@@ -141,7 +136,7 @@ ACharEntity *TUnk7F0DDC88Base::Unk7F0D41BC() const { return m_pOwner; }
 
 TBOOL TUnk7F0DDC88Base::UnkSlot3()
 {
-    return lbl_800AD908.m_pUnk00 == TNULL && m_uiUnk04 != 0;
+    return AStaticCVars::cvDisableEnemyAI.GetBool() == TFALSE && m_uiUnk04 != 0;
 }
 
 TScheduleEntry *TUnk7F0DDC88Base::UnkSlot5(TINT a_iId)

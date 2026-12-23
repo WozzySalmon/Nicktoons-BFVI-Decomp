@@ -6,8 +6,8 @@
 
 class TUnk7F02CameraParam {
 public:
-    void SetFloat(const TCHAR *a_szName, TFLOAT a_fValue) __asm__("fn_7F0110B8");
-    void SetInt(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F0110E8");
+    void SetFloat(const TCHAR *a_szName, TFLOAT a_fValue) __asm__("__11AConsoleVarPCcf");
+    void SetInt(const TCHAR *a_szName, TINT a_iValue) __asm__("__11AConsoleVarPCcb");
 
     TINT m_iType;          // 0x0
     TFLOAT m_fValue;       // 0x4
