@@ -948,17 +948,18 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
     lbl_801352B4->m_oCapsuleCollider.mFlags &= ~3;
     Ice::LSS oCapsule;
-    oCapsule.mP0 = vStart;
-    TVector4 vNormal = vStart + vDirection * a_rfTime;
-    oCapsule.mP1 = vNormal;
+    const TVector4 &rcStart = vStart;
+    const TVector4 &rcDirection = vDirection;
+    oCapsule.mP0 = rcStart;
+    oCapsule.mP1 = rcStart + rcDirection * a_rfTime;
     oCapsule.mRadius = a_fRadius;
-    TVector4 vWorld;
-    TVector4 vPlaneNormal;
     lbl_801352B4->m_oCapsuleCollider.Collide(lbl_801352B4->m_oCapsuleCache, oCapsule, *m_pTree, TNULL, TNULL);
 
     TUnk7F080D24Hits oHits;
     if (lbl_801352B4->m_oCapsuleCollider.GetContactStatus()) {
-        vNormal.Set(0.0f, 0.0f, 0.0f, 1.0f);
+        TVector4 vNormal(0.0f, 0.0f, 0.0f, 1.0f);
+        TVector4 vWorld;
+        TVector4 vPlaneNormal;
         TFLOAT fStep = -1.0f;
         TINT iCount = lbl_801352B4->m_oCapsuleCollider.GetNbTouchedPrimitives();
         const TUINT *pFaces = lbl_801352B4->m_oCapsuleCollider.GetTouchedPrimitives();
@@ -977,15 +978,15 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             if (!(rGroup.uiUnk3 & a_uiMask))
                 continue;
             if (a_pFunctor) {
-                vPlaneNormal.Set(oHit.m_oPlane.m_Normal.x, oHit.m_oPlane.m_Normal.y, oHit.m_oPlane.m_Normal.z, 1.0f);
+                vPlaneNormal = oHit.m_oPlane.m_Normal;
                 TMatrix44::RotateVector(vWorld, oMatrix, vPlaneNormal);
                 vWorld.Normalise();
                 if (a_pFunctor->PreFilterSweptSpherePoly(vWorld))
                     continue;
             }
-            if (oHit.m_oPlane.AsVector4().Unk7F299154(vDirection) >= 0.0f)
+            if (oHit.m_oPlane.AsVector4().Unk7F299154(rcDirection) >= 0.0f)
                 continue;
-            oHit.m_fDistance = TVector3::DotProduct(vStart.AsVector3(), oHit.m_oPlane.m_Normal) - oHit.m_oPlane.m_fDistance;
+            oHit.m_fDistance = TVector3::DotProduct(rcStart.AsVector3(), oHit.m_oPlane.m_Normal) - oHit.m_oPlane.m_fDistance;
             oHits.Push(oHit);
         }
 
@@ -993,14 +994,17 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
         TFLOAT fNearest = g_fMaxFloat;
         TFLOAT fClosest = fNearest;
         iCount = oHits.Size();
+        TFLOAT fBottom = rcStart.y + a_fRadius;
         for (TINT j = 0; j < iCount; j++) {
             TUnk7F080D24Record &rHit = oHits.m_aItems[j];
-            TVector4 vFrom = vStart;
+            TVector4 vFrom;
+            vFrom = rcStart;
             TVector4 vHitNormal;
-            vHitNormal.Set(rHit.m_oPlane.GetNormal());
-            TVector4 vAlong = vDirection;
+            TVector4 vAlong;
+            vAlong = rcDirection;
+            vHitNormal = rHit.m_oPlane.m_Normal;
             TFLOAT fOldTime = a_rfTime;
-            if (!TMath::SweptSphereVsTriangle(vStart, a_fRadius, vDirection, rHit.m_apVertices, fTime, rHit.m_oPlane,
+            if (!TMath::SweptSphereVsTriangle(rcStart, a_fRadius, rcDirection, rHit.m_apVertices, fTime, rHit.m_oPlane,
                                               vHitNormal))
                 continue;
             a_rfTime = fTime;
@@ -1013,7 +1017,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
                 continue;
 
             vNormal.Add(vHitNormal);
-            TVector4 vPoint = vStart + vDirection * a_rfTime;
+            TVector4 vPoint = rcStart + rcDirection * a_rfTime;
             TFLOAT fDistance = rHit.m_oPlane.GetDistance(vPoint);
             if (fClosest > fDistance)
                 fClosest = fDistance;
@@ -1024,10 +1028,15 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             bHit = TTRUE;
             iGroup = rHit.m_iGroup;
             if (a_fMaxStep > 0.0f) {
-                fStep = (vStart.y + a_fRadius) -
-                        TMath::Min(TMath::Min(rHit.m_apVertices[0]->y, rHit.m_apVertices[1]->y), rHit.m_apVertices[2]->y);
-                if (fStep > a_fMaxStep)
-                    fStep = -1.0f;
+                const TVector4 *pVertex3 = rHit.m_apVertices[2];
+                const TVector4 *pVertex2 = rHit.m_apVertices[1];
+                TFLOAT fTop = rHit.m_apVertices[0]->y;
+                if (fTop > pVertex2->y)
+                    fTop = pVertex2->y;
+                if (fTop > pVertex3->y)
+                    fTop = pVertex3->y;
+                TFLOAT fHeight = fBottom - fTop;
+                fStep = fHeight > a_fMaxStep ? -1.0f : fHeight;
             }
         }
 

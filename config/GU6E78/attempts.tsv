@@ -12855,3 +12855,4 @@ fn_7F083EA8	game/Unk7F082750	7F083EA8	claude	2026-12-23	matched	rows as referenc
 fn_7F0852FC	game/Unk7F082750	7F0852FC	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
 fn_7F085BBC	game/Unk7F082750	7F085BBC	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
 SweptSphereVsTriangle__5TMathRC8TVector4fT1PCPC8TVector4RfRC6TPlaneR8TVector4	game/Unk7F16995C	7F16BAB8	claude	2026-12-23	matched	SweptSphereVsTriangle: a wrapper with casts makes GCC form the addresses again; iNext == 3; the plane distance is changed in place
+fn_7F080D24	game/Unk7F07DE98	7F080D24	claude	2026-12-23	matched	sorted list's equality as a function of its own; vectors through references; pool of the loop's constants decided by the loop's insn count
