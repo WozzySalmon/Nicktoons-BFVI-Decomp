@@ -39,6 +39,8 @@ public:
         return TVector3::DotProduct(a_rcPoint.AsVector3(), m_Normal) - m_fDistance;
     }
 
+    const TVector3 &GetNormal() const { return m_Normal; }
+
     // The plane as a vector: the normal, then the distance (OpenToshi's).
     TVector4 &AsVector4() { return *(TVector4 *)this; }
     const TVector4 &AsVector4() const { return *(const TVector4 *)this; }

@@ -30,7 +30,7 @@ TBOOL TUnk7F082750::Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rc
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->Unk7F082084((TINT)&a_rcOrigin, (TINT)&a_rcDirection, (TINT)&a_rfDistance, a_iUnk);
+        bResult = m_pUnk84->Unk7F082084(a_rcOrigin, a_rcDirection, a_rfDistance, a_iUnk);
     } else if (!IsOriented()) {
         bResult = TMath::RayVsAABB(a_rcOrigin, a_rcDirection, m_vCenter, m_vHalfSize, a_rfDistance);
     } else {
@@ -44,7 +44,7 @@ TBOOL TUnk7F082750::Unk7F082BC4(const TVector4 &a_rcOrigin, const TVector4 &a_rc
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->Unk7F081FC8((TINT)&a_rcOrigin, (TINT)&a_rcDirection, (TINT)&a_rfDistance, (TINT)a_pHits, a_iUnk);
+        bResult = m_pUnk84->Unk7F081FC8(a_rcOrigin, a_rcDirection, a_rfDistance, a_pHits, a_iUnk);
         if (bResult && (m_iType == 1 || m_iType == 2))
             a_pHits->Back().m_pOwner = m_pOwner;
     } else {
@@ -163,12 +163,12 @@ TBOOL TUnk7F082750::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius, con
 }
 
 TBOOL TUnk7F082750::Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
-                                TVector4 *a_pvNormal, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+                                TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask)
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->Unk7F0822AC((TINT)&a_rcCenter, a_fRadius, (TINT)&a_rcDirection, (TINT)a_pfDistance,
-                                        (TINT)a_pvNormal, a_fUnk, a_iUnk1, a_iUnk3, a_iUnk2);
+        bResult = m_pUnk84->Unk7F0822AC(a_rcCenter, a_fRadius, a_rcDirection, *a_pfDistance, *a_pvNormal, a_fMaxStep, *a_pfStep, a_uiMask,
+                                        a_pFunctor);
     } else if (!IsOriented()) {
         bResult = Unk7F082CC0(a_rcCenter, a_fRadius, a_rcDirection, a_pfDistance, a_pvNormal, m_vCenter, m_vHalfSize);
     } else {
@@ -210,10 +210,10 @@ TBOOL TUnk7F082750::Unk7F083A34(const TVector4 &a_rSphere, const TVector4 &a_rCe
     }
 }
 
-TBOOL TUnk7F082750::Unk7F083B64(const TVector4 &a_rcSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL TUnk7F082750::Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     if (m_pUnk84 != TNULL)
-        return m_pUnk84->Unk7F08211C((TINT)&a_rcSphere, a_i2, a_i3, a_i4, a_i5);
+        return m_pUnk84->Unk7F08211C(a_rcSphere, a_rfDepth, a_rvNormal, a_uiMask, a_pFunctor);
     if (IsOriented()) {
         TVector4 vSphere = a_rcSphere;
         vSphere -= m_vCenter;
@@ -226,7 +226,7 @@ TBOOL TUnk7F082750::Unk7F083B64(const TVector4 &a_rcSphere, TINT a_i2, TINT a_i3
 void TUnk7F082750::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
 {
     if (m_pUnk84 != TNULL) {
-        m_pUnk84->Unk7F0826D0((TINT)&a_rcCenter, (TINT)&a_rcHalfSize, (TINT)a_pHits, a_iUnk);
+        m_pUnk84->Unk7F0826D0(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
     } else if (fn_7F18EDFC(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize)) {
         TUnk7F07B414Hits::Item *pItem = &a_pHits->m_aItems[a_pHits->m_iCount++];
         pItem->m_uiType = 1;
@@ -235,11 +235,11 @@ void TUnk7F082750::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcH
     }
 }
 
-TBOOL TUnk7F082750::Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TINT a_i3, TINT a_i4)
+TBOOL TUnk7F082750::Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->Unk7F082624((TINT)&a_rcCenter, (TINT)&a_rcHalfSize, a_i3, a_i4);
+        bResult = m_pUnk84->Unk7F082624(a_rcCenter, a_rcHalfSize, a_uiMask, a_pFunctor);
     } else if (!IsOriented()) {
         bResult = fn_7F18EDFC(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize);
     } else {

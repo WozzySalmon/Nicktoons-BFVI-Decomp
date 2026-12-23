@@ -58,7 +58,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4
                 bSkip = a_pFilter->HitIgnorableObject(pObject) == TTRUE;
             if (bSkip)
                 continue;
-            if (pObject->Unk7F083D00(a_rcFrom, a_rcTo, a_iUnk3, (TINT)a_pFilter)) {
+            if (pObject->Unk7F083D00(a_rcFrom, a_rcTo, a_iUnk3, a_pFilter)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject)))
                     return pObject;
             }
@@ -81,7 +81,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4
                 bSkip = a_pFilter->HitIgnorableObject(pObject) == TTRUE;
             if (bSkip)
                 continue;
-            if (pObject->Unk7F083D00(a_rcFrom, a_rcTo, a_iUnk3, (TINT)a_pFilter)) {
+            if (pObject->Unk7F083D00(a_rcFrom, a_rcTo, a_iUnk3, a_pFilter)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject)))
                     return pObject;
             }
@@ -390,9 +390,9 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector
 }
 
 TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
-                                        TFLOAT &a_rfDistance, TVector4 *a_pvNormal, TFLOAT a_fUnk, TINT a_iUnk1,
+                                        TFLOAT &a_rfDistance, TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
                                         ACollisionFunctor *a_pFunctor, TUnk7F082750 *a_pIgnore, TINT a_iMask, TINT a_iFlags,
-                                        TINT a_iUnk2)
+                                        TUINT a_uiGroupMask)
 {
     TUnk7F082750 *pResult = TNULL;
     TFLOAT fBest = a_rfDistance;
@@ -413,8 +413,8 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRad
             if (bSkip)
                 continue;
             a_rfDistance = fBest;
-            if (pObject->Unk7F083978(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fUnk, a_iUnk1,
-                                     (TINT)a_pFunctor, a_iUnk2)) {
+            if (pObject->Unk7F083978(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fMaxStep, a_pfStep,
+                                     a_pFunctor, a_uiGroupMask)) {
                 if (a_rfDistance >= fBest)
                     continue;
                 if (pObject->IsInGroup(a_iMask)) {
@@ -446,8 +446,8 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRad
             if (bSkip)
                 continue;
             a_rfDistance = fBest;
-            if (pObject->Unk7F083978(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fUnk, a_iUnk1,
-                                     (TINT)a_pFunctor, a_iUnk2)) {
+            if (pObject->Unk7F083978(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fMaxStep, a_pfStep,
+                                     a_pFunctor, a_uiGroupMask)) {
                 if (a_rfDistance >= fBest)
                     continue;
                 if (pObject->IsInGroup(a_iMask)) {

@@ -68,50 +68,53 @@ TModelCollisionData *TUnk7F081F48::Unk7F081F98(TINT a_iMesh)
     return MESH(a_iMesh)->Unk7F081608();
 }
 
-TBOOL TUnk7F081F48::Unk7F081FC8(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL TUnk7F081F48::Unk7F081FC8(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TUnk7F081930Items *a_pHits,
+                               TUINT a_uiMask)
 {
     TINT iFirst = m_pMeshes->m_iFirstMesh;
     TBOOL bResult = TFALSE;
     TINT iEnd = m_pMeshes->Size();
     for (TINT i = iFirst; i < iEnd; i++)
-        bResult = (bResult != 0) | (MESH(i)->Unk7F07ECB8(this, a_i1, a_i2, a_i3, a_i4, a_i5) != 0);
+        bResult = (bResult != 0) | (MESH(i)->Unk7F07ECB8(this, a_rcOrigin, a_rcDirection, a_rfDistance, a_pHits, a_uiMask) != 0);
     return bResult;
 }
 
-TBOOL TUnk7F081F48::Unk7F082084(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL TUnk7F081F48::Unk7F082084(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TUINT a_uiMask)
 {
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++) {
-        if (MESH(i)->Unk7F07F01C(this, a_i1, a_i2, a_i3, a_i4))
+        if (MESH(i)->Unk7F07F01C(this, a_rcOrigin, a_rcDirection, a_rfDistance, a_uiMask))
             return TTRUE;
     }
     return TFALSE;
 }
 
-TBOOL TUnk7F081F48::Unk7F08211C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL TUnk7F081F48::Unk7F08211C(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->Unk7F07F25C(this, a_i1, a_i2, a_i3, a_i4, a_i5) != 0);
+        bResult = (bResult != 0) | (MESH(i)->Unk7F07F25C(this, a_rcSphere, a_rfDepth, a_rvNormal, a_uiMask, a_pFunctor) != 0);
     return bResult;
 }
 
-TBOOL TUnk7F081F48::Unk7F0821D0(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8)
+TBOOL TUnk7F081F48::Unk7F0821D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfTime,
+                               TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->Unk7F080414(this, a_i1, a_i2, a_i3, a_i4, a_i5, a_f1, a_i6, a_i7, a_i8) != 0);
+        bResult = (bResult != 0) | (MESH(i)->Unk7F080414(this, a_rcCenter, a_rcHalfSize, a_rcDirection, a_rfTime, a_rvNormal, a_fMaxStep, a_rfStep, a_uiMask, a_pFunctor) != 0);
     return bResult;
 }
 
-TBOOL TUnk7F081F48::Unk7F0822AC(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
+TBOOL TUnk7F081F48::Unk7F0822AC(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT &a_rfTime,
+                               TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++) {
-        bResult = (bResult != 0) | (MESH(i)->Unk7F080D24(this, a_i1, a_f1, a_i2, a_i3, a_i4, a_f2, a_i5, a_i6, a_i7) != 0);
+        bResult = (bResult != 0) | (MESH(i)->Unk7F080D24(this, a_rcCenter, a_fRadius, a_rcDirection, a_rfTime, a_rvNormal, a_fMaxStep, a_rfStep, a_uiMask, a_pFunctor) != 0);
         if (bResult)
             break;
     }
@@ -142,18 +145,18 @@ void TUnk7F081F48::Unk7F0824D4(TINT a_iBone, TMatrix44 &a_rOutMatrix)
     a_rOutMatrix.Multiply(oBone);
 }
 
-TBOOL TUnk7F081F48::Unk7F082624(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL TUnk7F081F48::Unk7F082624(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->Unk7F07FC6C(this, a_i1, a_i2, a_i3, a_i4) != 0);
+        bResult = (bResult != 0) | (MESH(i)->Unk7F07FC6C(this, a_rcCenter, a_rcHalfSize, a_uiMask, a_pFunctor) != 0);
     return bResult;
 }
 
-void TUnk7F081F48::Unk7F0826D0(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+void TUnk7F081F48::Unk7F0826D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TUINT a_uiMask)
 {
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        MESH(i)->Unk7F07F940(this, a_i1, a_i2, a_i3, a_i4);
+        MESH(i)->Unk7F07F940(this, a_rcCenter, a_rcHalfSize, a_pHits, a_uiMask);
 }

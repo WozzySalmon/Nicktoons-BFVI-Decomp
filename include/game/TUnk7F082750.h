@@ -34,13 +34,13 @@ public:
                       TUnk7F081930Items *a_pHits, TINT a_iUnk) __asm__("fn_7F082BC4");
     // A moving sphere.
     TBOOL Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
-                      TVector4 *a_pvNormal, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F083978");
+                      TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask) __asm__("fn_7F083978");
     // A sphere (radius in w).
-    TBOOL Unk7F083B64(const TVector4 &a_rcSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F083B64");
+    TBOOL Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083B64");
     // A box, with the list of what it touches.
     void Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
         __asm__("fn_7F083C38");
-    TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TINT a_i3, TINT a_i4) __asm__("fn_7F083D00");
+    TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083D00");
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
     void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;

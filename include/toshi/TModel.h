@@ -113,6 +113,8 @@ public:
     TINT Unk7F17CF58(TINT a_iFace);
     // The three vertices of a triangle.
     void GetTriangle(TINT a_iTriangle, const TVector4 **a_ppVertices) const TSTRIPPED;
+    // The group of a triangle.
+    TINT GetGroup(TINT a_iTriangle) TSTRIPPED;
 
     TINT m_iBoneID;              // 0x0
     TVector4 *m_pVertices;       // 0x4
@@ -129,6 +131,13 @@ inline void TModelCollisionData::GetTriangle(TINT a_iTriangle, const TVector4 **
     a_ppVertices[0] = &m_pVertices[pIndices[0]];
     a_ppVertices[1] = &m_pVertices[pIndices[1]];
     a_ppVertices[2] = &m_pVertices[pIndices[2]];
+}
+
+inline TINT TModelCollisionData::GetGroup(TINT a_iTriangle)
+{
+    if (m_bUnk28)
+        return 0;
+    return Unk7F17CF58(a_iTriangle);
 }
 
 // One level of detail (0x20 bytes).

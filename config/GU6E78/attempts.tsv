@@ -9260,3 +9260,22 @@ End__Ct7T2DList1Z11ABaseEntity	game/ASoundDebugState	7F014A9C	claude	2026-12-23	
 Begin__Ct7T2DList1ZQ212TUnk8013556011SquadMember	game/ASoundDebugState	7F014AA4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
 End__Ct7T2DList1ZQ212TUnk8013556011SquadMember	game/ASoundDebugState	7F014AB4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
 Unk7F045AFC__16ASoundDebugState	game/ASoundDebugState	7F014B54	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F07DE98	game/Unk7F07DE98	7F07DE98	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F07DFF8	game/Unk7F07DE98	7F07DFF8	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+_._12TUnk7F07DFF8	game/Unk7F07DE98	7F07E16C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F07E208	game/Unk7F07DE98	7F07E208	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+_._12TUnk7F07E208	game/Unk7F07DE98	7F07E280	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F07E4B8	game/Unk7F07DE98	7F07E4B8	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F07F01C	game/Unk7F07DE98	7F07F01C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F07F940	game/Unk7F07DE98	7F07F940	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F07FC6C	game/Unk7F07DE98	7F07FC6C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F08014C	game/Unk7F07DE98	7F08014C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+_._12TUnk7F081788	game/Unk7F07DE98	7F0817B0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+fn_7F08184C	game/Unk7F07DE98	7F08184C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+InsertGap__t8T2Vector2Z18TUnk7F07F25CRecordi100iii	game/Unk7F07DE98	7F081A38	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+InsertBefore__t8T2Vector2Z18TUnk7F07F25CRecordi100GQ2t8T2Vector2Z18TUnk7F07F25CRecordi100_8IteratorRC18TUnk7F07F25CRecordi	game/Unk7F07DE98	7F081B2C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+InsertGap__t8T2Vector2Z18TUnk7F080D24Recordi100iii	game/Unk7F07DE98	7F081BF4	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+InsertBefore__t8T2Vector2Z18TUnk7F080D24Recordi100GQ2t8T2Vector2Z18TUnk7F080D24Recordi100_8IteratorRC18TUnk7F080D24Recordi	game/Unk7F07DE98	7F081CFC	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+Clear__t8T2Vector2ZP12TUnk7F07E208i32	game/Unk7F07DE98	7F081DC0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+Size__Ct8T2Vector2Z16TUnk7F081930Itemi256	game/Unk7F004000	7F004FE4	claude	2026-12-23	matched	T2Vector Size
+fn_7F07F25C	game/Unk7F07DE98	7F07F25C	claude	2026-12-23	parked	FRAMEGAP: exact except for 16 bytes of the frame before vWorld (sp+0xC8) that nothing touches; with a dummy TVector4 there it is VERIFIED

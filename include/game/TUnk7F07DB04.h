@@ -82,9 +82,9 @@ public:
     // Moves a sphere along a direction: the object it hits, with the distance
     // (the range goes in).
     TUnk7F082750 *Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
-                              TFLOAT &a_rfDistance, TVector4 *a_pvNormal, TFLOAT a_fUnk, TINT a_iUnk1,
+                              TFLOAT &a_rfDistance, TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
                               ACollisionFunctor *a_pFunctor, TUnk7F082750 *a_pIgnore, TINT a_iMask, TINT a_iFlags,
-                              TINT a_iUnk2) __asm__("fn_7F07D674");
+                              TUINT a_uiGroupMask) __asm__("fn_7F07D674");
     // Puts what a box touches in a_pHits.
     void Unk7F07DB28(TUnk7F07B414 *a_pHits, const TUnk7F07DB04BoxQuery *a_pQuery, TINT a_iUnk) __asm__("fn_7F07DB28");
     void Unk7F07DB04(TUnk7F082750 *a_pUnk) __asm__("fn_7F07DB04");

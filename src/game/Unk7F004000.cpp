@@ -83,6 +83,12 @@ TINT T2Vector<TUnk7F07E208 *, 32>::Size() const
 }
 
 template <>
+TINT T2Vector<TUnk7F081930Item, 256>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <>
 TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
 {
     return &m_aItems[m_iNumElements++];

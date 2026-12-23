@@ -18,15 +18,21 @@ public:
     TModelCollisionData *Unk7F081F98(TINT a_iMesh) __asm__("fn_7F081F98");
 
     // These pass their arguments on to every mesh (TUnk7F07E208).
-    TBOOL Unk7F081FC8(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F081FC8");
-    TBOOL Unk7F082084(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F082084");
-    TBOOL Unk7F08211C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F08211C");
-    TBOOL Unk7F0821D0(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8)
+    TBOOL Unk7F081FC8(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TUnk7F081930Items *a_pHits,
+                      TUINT a_uiMask) __asm__("fn_7F081FC8");
+    TBOOL Unk7F082084(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TUINT a_uiMask) __asm__("fn_7F082084");
+    TBOOL Unk7F08211C(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
+        __asm__("fn_7F08211C");
+    TBOOL Unk7F0821D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfTime,
+                      TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
         __asm__("fn_7F0821D0");
-    TBOOL Unk7F0822AC(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
+    TBOOL Unk7F0822AC(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT &a_rfTime,
+                      TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
         __asm__("fn_7F0822AC");
-    TBOOL Unk7F082624(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F082624");
-    void Unk7F0826D0(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F0826D0");
+    TBOOL Unk7F082624(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
+        __asm__("fn_7F082624");
+    void Unk7F0826D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TUINT a_uiMask)
+        __asm__("fn_7F0826D0");
 
     // The matrix of a bone in the world, or the instance's own for a bone below 0.
     void Unk7F082398(TINT a_iBone, TMatrix44 &a_rOutMatrix) __asm__("fn_7F082398");

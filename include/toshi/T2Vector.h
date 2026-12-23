@@ -172,6 +172,17 @@ void T2Vector<T, MaxSize>::PushBack(const T &a_rItem)
 }
 
 template <class T, TINT MaxSize>
+typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::Erase(const Iterator &a_rIterator)
+{
+    for (TINT i = a_rIterator.m_iIndex; i < m_iNumElements - 1; i++)
+        m_aItems[i] = m_aItems[i + 1];
+
+    m_aItems[m_iNumElements - 1] = T();
+    m_iNumElements--;
+    return Iterator(a_rIterator.m_iIndex, this);
+}
+
+template <class T, TINT MaxSize>
 typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::InsertBefore(Iterator a_itInsertBefore, const T &a_rItem,
                                                                             TBOOL a_bUseMemMove)
 {

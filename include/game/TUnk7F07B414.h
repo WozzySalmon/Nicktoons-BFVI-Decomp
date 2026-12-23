@@ -7,9 +7,12 @@
 // What a box touches (0x4C30 bytes): boxes, and triangles from the meshes.
 struct TUnk7F07B414Hits {
     struct Item {
-        TVector4 m_vCenter;   // 0x0
-        TVector4 m_vHalfSize; // 0x10
-        TUINT8 m_aUnk20[0x30];
+        TVector4 m_vCenter;   // 0x0: a triangle's normal
+        TVector4 m_vHalfSize; // 0x10: the first of its three corners in the world
+        TUINT8 m_aUnk20[0x20];
+        const TVector4 *m_apVertices[3]; // 0x40: the corners in the mesh
+        TUINT8 m_uiUnk4C;     // 0x4C: 1 if the corners in the mesh are the ones in the world
+        TUINT8 m_aUnk4D[3];
         TUINT8 m_uiType;      // 0x50: 1 for a box
         TUINT8 m_aUnk51[0xF];
     };
