@@ -1576,3 +1576,12 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `Unk7F0828CC`: nine different ones verify). TGUIDeserialisable::Deserialise
   matched instead with `TGUIPropertySpec::GetEnumCount` written as an `if`
   with two returns rather than `?:` (Neon's review 6).
+
+## Hardware registers
+
+- **Repeated stores to the GX FIFO (`-0x8000(rN)` after `lis rN,0xCC01`) need
+  a `volatile` member read through a pointer variable to 0xCC000000**
+  (`game/GXDraw.h`). Without `volatile` GCC drops all but the last store of a
+  run; with a constant pointer to 0xCC008000 it builds the address with
+  `lis`/`ori` instead. This matched four ASpriteShader drawing functions.
+

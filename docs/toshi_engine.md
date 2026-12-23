@@ -110,3 +110,14 @@ When replacing a stub with real source:
   `TQList`, `T2RedBlackTree`, `TPString8`, `TBitField`, `TSortedArray`,
   `T2Vector`), check `/root/projects/Nicktoons_Unite_Decomp/docs/toshi_engine.md`
   and `/root/projects/decomp-vault`.
+
+## Entity packets
+
+- `HandleEntityIO` takes an `AEntityIOPacket` (a type and a data pointer). It
+  has a constructor, and callers pass a temporary:
+  `pEntity->HandleEntityIO(this, AEntityIOPacket(28, &oData))`. A named packet
+  that is filled in field by field orders the stores differently
+  (APropWater, APropQuicksand).
+- `g_apPoolBlocks` (`game/PoolBlocks.h`) is an array; as a plain pointer its
+  load moves above the store before it.
+

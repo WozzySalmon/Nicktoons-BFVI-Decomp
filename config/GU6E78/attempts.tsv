@@ -7966,3 +7966,6 @@ Unk7F0EE25C__8ACounterPvP9TUnkEvent	game/Unk7F11E940	7F11EB4C	claude	2026-12-22	
 Size__Ct15T2DynamicVector1ZUi	game/Unk7F11E940	7F11EC28	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 PushBack__t15T2DynamicVector1ZUiRCUi	game/Unk7F11E940	7F11EC30	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
 _._t15T2DynamicVector1ZUi	game/Unk7F11E940	7F11ED2C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__13ASpriteShader	game/Unk7F034D04	7F034D70	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
+fn_7F0355F8	game/Unk7F034D04	7F0355F8	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
+fn_7F0359E0	game/Unk7F034D04	7F0359E0	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite

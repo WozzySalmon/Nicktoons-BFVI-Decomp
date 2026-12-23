@@ -355,3 +355,18 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   calls TGUIScreen's `IsEmpty`. Written as free functions and a struct
   with members, they came out in source order and TGUIWidget could not
   link.
+
+## Copies of inline members in the class's own unit
+
+- **An inline member (constructor, getter) of a class whose vtable a unit
+  emits is also written out of line there.** The original's linker dropped
+  the copy when nothing called it, so the original has no code for it and our
+  unit comes out too long (`tools/linktry.py` shows a longer `vmtext.bin`).
+  Declare the member `TSTRIPPED` in the class and define it `inline` after
+  the class (`AConfirmationState()`, `ALineMaterialHAL()`), or, for a helper
+  that is ours anyway, use a plain inline function that takes the object
+  (`GuardData(m_pOwner)` in `game/AInsectGuard.h`): those get no copy.
+- **Chosen instances of a class template need only their names:** name the
+  vtable, destructor and functions in `symbols.txt` and the build emits them
+  (ACounter's `T2DynamicVector`). `template class X<T>;` emits every member.
+
