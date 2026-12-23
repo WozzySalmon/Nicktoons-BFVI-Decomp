@@ -69,3 +69,13 @@ add_relocations:
   type: abs
   target: _dtors
   addend: 4
+# AModelLoader's static constructor stops at the end of the material nodes,
+# which is also where the camera's class object starts.
+- source: .vmtext:0x7F0243E0
+  type: ha
+  target: lbl_800B8930
+  addend: 0x12000
+- source: .vmtext:0x7F0243E4
+  type: l
+  target: lbl_800B8930
+  addend: 0x12000
