@@ -50,7 +50,7 @@ void ARockMonster::Unk7F0C29C0(TINT a_iState)
         Unk118();
         break;
     case STATE_SwingHit:
-        CheckMeleeCollision(6, 30, 0.0f, -1.0f, GetData()->m_fSwingRadius, 0.2f, 0.0f, GetData()->m_iAttackDamage,
+        CheckMeleeCollision(0.0f, 6, 30, -1.0f, GetData()->m_fSwingRadius, 0.2f, 0.0f, GetData()->m_iAttackDamage,
                             GetData()->m_iAttackRecoil);
         break;
     case STATE_JumpUp:

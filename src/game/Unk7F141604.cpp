@@ -103,7 +103,7 @@ void AWildBoar::Unk7F0C210C(TFLOAT a_fDeltaTime)
     }
     m_fHiddenTime = 0.0f;
     if (m_iUnk0C == STATE_Run) {
-        CheckMeleeCollision(6, 29, 0.0f, GetData()->m_fHitMinDot, GetData()->m_fHitRadius, GetHalfSize().y * 2.0f, 0.0f,
+        CheckMeleeCollision(0.0f, 6, 29, GetData()->m_fHitMinDot, GetData()->m_fHitRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iDamage, GetData()->m_iRecoil);
         if (IsAtLastPathPoint()) {
             // It fades out on the way to the end.

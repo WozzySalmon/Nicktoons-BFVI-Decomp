@@ -99,13 +99,13 @@ TBOOL AVegieBrute::UpdateBlockState(TFLOAT a_fDeltaTime)
 
 void AVegieBrute::HitCounter()
 {
-    CheckMeleeCollision(6, 42, 0.0f, GetData()->m_fCounterMinDot, GetData()->m_fCounterRange, GetHalfSize().y, 0.0f,
+    CheckMeleeCollision(0.0f, 6, 42, GetData()->m_fCounterMinDot, GetData()->m_fCounterRange, GetHalfSize().y, 0.0f,
                         GetData()->m_iCounterDamage, GetData()->m_iCounterRecoil);
 }
 
 void AVegieBrute::HitMelee()
 {
-    CheckMeleeCollision(6, 40, 0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
+    CheckMeleeCollision(0.0f, 6, 40, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
                         GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 

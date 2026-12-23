@@ -196,8 +196,8 @@ void ACrustyArmoured::Unk7F0C29C0(TINT a_iState)
         m_iUnk60 = 2;
         m_pCollision->m_iUnk8C = ~0xB0;
         GetMotor()->m_uiUnk04 = 1;
-        CheckMeleeCollision(6, 23, 0.0f, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f, GetData()->m_iAttackDamage,
-                            GetData()->m_iAttackRecoil);
+        CheckMeleeCollision(0.0f, 6, 23, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
+                            GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
         break;
     case STATE_JumpLand:
     case STATE_ChargeLand:
@@ -394,11 +394,11 @@ TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
 void ACrustyArmoured::Unk113()
 {
     if (GetBehaviour()->GetCurrentAttackType() == 0)
-        CheckMeleeCollision(6, 23, 0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
-                            GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
+        CheckMeleeCollision(0.0f, 6, 23, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f,
+                            0.0f, GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
     else
-        CheckMeleeCollision(6, 23, 0.0f, GetData()->m_fChargeMinDot, GetData()->m_fChargeRadius, GetHalfSize().y * 2.0f, 0.0f,
-                            GetData()->m_iChargeDamage, GetData()->m_iChargeRecoil);
+        CheckMeleeCollision(0.0f, 6, 23, GetData()->m_fChargeMinDot, GetData()->m_fChargeRadius, GetHalfSize().y * 2.0f,
+                            0.0f, GetData()->m_iChargeDamage, GetData()->m_iChargeRecoil);
 }
 
 TBOOL ACrustyArmoured::Unk117(TVector4 &a_rvGoal, TINT a_iResult)

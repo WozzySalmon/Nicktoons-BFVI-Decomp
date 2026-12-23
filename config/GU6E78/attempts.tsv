@@ -10113,3 +10113,4 @@ GetTurnSettings__12ASandMonster	game/Unk7F0D78AC	7F0D8A60	claude	2026-12-23	matc
 Unk104__12ASandMonsterf	game/Unk7F0D78AC	7F0D8AEC	claude	2026-12-23	matched	real class, from the asm
 InitJump__12ASandMonster	game/Unk7F0D78AC	7F0D8BD8	claude	2026-12-23	matched	real class, from the asm
 HitGround__12ASandMonsterRC8TVector4	game/Unk7F0D78AC	7F0D9080	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C210C__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision takes the angle first

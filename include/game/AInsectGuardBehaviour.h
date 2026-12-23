@@ -7,13 +7,15 @@
 
 // The data of an AInsectGuard.
 struct AInsectGuardData : public AEnemyTypeData {
-    TUINT8 m_aUnk80[0x4];
+    // This one keeps its damage where the others have the recoil.
+    TINT m_iMeleeRecoil; // 0x80
     TFLOAT m_fChooseAttackRangeMin; // 0x84
     TFLOAT m_fChooseAttackRangeMax; // 0x88
     TFLOAT m_fAttackRangeMin; // 0x8C
     TFLOAT m_fAttackRangeMax; // 0x90
     TFLOAT m_fAttackRangeOptimal; // 0x94
     TFLOAT m_fAttackRecoverTime; // 0x98
+    TFLOAT m_fAttackMinDot; // 0x9C
 };
 
 // Its behaviour (code in game/Unk7F0E1DAC.cpp).

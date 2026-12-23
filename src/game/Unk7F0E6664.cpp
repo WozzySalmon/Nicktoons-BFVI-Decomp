@@ -67,8 +67,8 @@ void ADamnBird::Unk7F0C29C0(TINT a_iState)
         m_pEgg->SetState(ADamnBirdEgg::STATE_None);
         break;
     case STATE_Peck:
-        CheckMeleeCollision(6, 17, 0.0f, GetData()->m_fPeckMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f, 0.0f,
-                            GetData()->m_iAttackRecoil, GetData()->m_iPeckRecoil);
+        CheckMeleeCollision(0.0f, 6, 17, GetData()->m_fPeckMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
+                            0.0f, GetData()->m_iAttackRecoil, GetData()->m_iPeckRecoil);
         break;
     default:
         AEnemy::Unk7F0C29C0(a_iState);

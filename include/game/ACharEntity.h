@@ -89,7 +89,7 @@ public:
     // Hits what is in front of it with a_iMessage: within a_fRadius of the
     // point a_fForward ahead, and in front of its facing turned by a_fAngle.
     // Returns how many things it hit.
-    virtual TINT CheckMeleeCollision(TINT a_iMessage, TINT a_iAttackType, TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRadius,
+    virtual TINT CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_iAttackType, TFLOAT a_fMinDot, TFLOAT a_fRadius,
                                      TFLOAT a_fHeight, TFLOAT a_fForward, TINT a_iDamage, TINT a_iRecoil) __asm__("fn_7F0C3440");
     // Whether its melee attacks hit this one.
     virtual TBOOL CanHit(ABaseEntity *a_pEntity) __asm__("Unk7F0C4A78__11ACharEntity");

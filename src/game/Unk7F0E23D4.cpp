@@ -174,7 +174,7 @@ void AFuriousFlora::Unk7F0C210C(TFLOAT a_fDeltaTime)
 
 void AFuriousFlora::HitMelee()
 {
-    CheckMeleeCollision(6, 36, 0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
+    CheckMeleeCollision(0.0f, 6, 36, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
                         GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 
