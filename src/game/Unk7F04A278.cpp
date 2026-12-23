@@ -1,184 +1,171 @@
-// Registers class ACutSceneBrowserState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// ACutSceneBrowserState, the menu that shows the films again.
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TMemory.h"
-#include "game/TUnk7F008A70.h"
-#include "game/TUnk801350BC.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F06B4D4.h"
+#include "toshi/TEmptyName.h"
+#include "game/ACutSceneBrowserState.h"
+#include "game/AMovieState.h"
 #include "game/PoolBlocks.h"
+#include "game/TUnk7F004000.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F18EC00.h"
+#include "game/TUnk801350BC.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnk80135760.h"
+#include "game/TUnkStateMgr.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TTRB.h"
 
-class TUnk7F06B25C {
-public:
-    void fn_7F06B25C(TINT a_iValue) __asm__("fn_7F06B25C");
+// data/GEMData/Cutscenes.trb
+struct TCutsceneData {
+    struct Entry {
+        const TCHAR *m_szMovie;
+        const TCHAR *m_szLevel; // the level it belongs to
+    };
 
-    TUINT8 m_aUnk00[0x64];
-    TINT *m_pUnk64;
-    TUINT8 m_aUnk68[0x3b4 - 0x68];
-    TINT m_iUnk3B4;
-    TUINT8 m_aUnk3B8[0x3c0 - 0x3b8];
-};
-
-class TUnk7F06E174Base {
-public:
-    TUINT8 m_aUnk[8];
-
-    virtual void fn_7F06F100() __asm__("fn_7F06F100");
-    virtual void fn_7F06E314() __asm__("fn_7F06E314");
-    virtual void fn_7F18BF44() __asm__("fn_7F18BF44");
-    virtual void fn_7F0741EC() __asm__("fn_7F0741EC");
-    virtual void fn_7F18C3F0() __asm__("fn_7F18C3F0");
-    virtual void fn_7F18C4A8() __asm__("fn_7F18C4A8");
-    virtual void fn_7F18C750() __asm__("fn_7F18C750");
-    virtual void fn_7F18C758() __asm__("fn_7F18C758");
-    virtual void fn_7F18C740() __asm__("fn_7F18C740");
-    virtual void fn_7F18C748() __asm__("fn_7F18C748");
-    virtual void fn_7F0745FC() __asm__("Unk7F0745FC__12TUnk7F0741ECff");
-    virtual void fn_7F18C4C8() __asm__("fn_7F18C4C8");
-    virtual void fn_7F18C534() __asm__("fn_7F18C534");
-    virtual void fn_7F18C710() __asm__("fn_7F18C710");
-    virtual void fn_7F0747E0() __asm__("fn_7F0747E0");
-    virtual void fn_7F18C718() __asm__("fn_7F18C718");
-    virtual void fn_7F18C654() __asm__("fn_7F18C654");
-    virtual void fn_7F18C5A0() __asm__("fn_7F18C5A0");
-    virtual void fn_7F06E920() __asm__("fn_7F06E920");
-    virtual void fn_7F06F228() __asm__("fn_7F06F228");
-    virtual void fn_7F06F264() __asm__("fn_7F06F264");
-    virtual void fn_7F06F1E8() __asm__("fn_7F06F1E8");
-    virtual void fn_7F06EA30() __asm__("fn_7F06EA30");
-    virtual void Unk7F0748A4() __asm__("Unk7F0748A4__12TUnk7F0741EC");
-    virtual void Unk7F0748A8() __asm__("Unk7F0748A8__12TUnk7F0741EC");
-    virtual void fn_7F06E5F4() __asm__("fn_7F06E5F4");
-    virtual void fn_7F06F370() __asm__("Unk7F06F370__12TUnk7F06F088");
-    virtual void fn_7F06F30C() __asm__("fn_7F06F30C");
-    virtual void fn_7F06F2C4() __asm__("fn_7F06F2C4");
-};
-
-class TUnk7F06E174 : public TUnk7F06E174Base {
-public:
-    void fn_7F06F2A0(void *a_pRes, TINT a_iArg) __asm__("Unk7F06F2A0__12TUnk7F06F088Pvi");
-
-    TUINT8 m_aUnk0C[0x4bc - 0x0c];
-    TUnk7F06B25C m_oUnk4BC;
-    TUINT8 m_aUnk87C[0x9f0 - 0x87c];
-};
-
-struct TUnk7F04A278Entry {
-    void *m_pUnk0;
-    const TCHAR *m_pUnk4;
-};
-
-struct TUnk7F04A278List {
     TINT m_iCount;
-    TUnk7F04A278Entry *m_pEntries;
+    Entry *m_pEntries;
 };
 
-struct TUnk7F04A278Res {
-    TUINT8 m_aUnk00[0x34];
-    TUINT8 m_aUnk34[0x2a4 - 0x34];
-    TUINT8 m_aUnk2A4[0x33c - 0x2a4];
-    TUINT8 m_aUnk33C[0x374 - 0x33c];
-    TUINT8 m_aUnk374[0x3ec - 0x374];
-    TUINT8 m_aUnk3EC[0x580 - 0x3ec];
-    TUINT8 m_aUnk580[0x10];
-};
-
-struct TUnk7F04A278Global {
-    TUINT8 m_aUnk00[0x58];
-    TUnk7F04A278Res *m_pUnk58;
-};
-
-class TUnk7F04A278ResMgr {
-public:
-    void *fn_7F18ECE0(TINT a_iIndex) __asm__("fn_7F18ECE0");
-};
-
-class TUnk7F04A278StateMgr {
-public:
-    void *fn_7F04640C() __asm__("fn_7F04640C");
-    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
-};
-
-class AMovieState {
-public:
-    AMovieState(void *a_pUnk, TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_7F0427A4");
-
-    TUINT8 m_aUnk[0x48c];
-};
-
-extern TUnk7F04A278ResMgr *lbl_80135774 __asm__("lbl_80135774");
-extern TUnk7F04A278Global *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F04A278List *lbl_801351D0 __asm__("lbl_801351D0");
+extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F04A278StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
+extern TCutsceneData *lbl_801351D0 __asm__("lbl_801351D0");
+extern TTRB *lbl_801351D4 __asm__("lbl_801351D4");
 
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("__14ABaseMenuState");
-    virtual ~ABaseMenuState();
-    virtual void fn_7F045094() __asm__("Unk7F045AF8__14ABaseMenuState");
-    virtual TBOOL fn_7F04516C() __asm__("Unk7F045AFC__14ABaseMenuState");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
-    virtual void OnInsertion() __asm__("OnInsertion__14ABaseMenuState");
-    virtual void OnRemoval() __asm__("OnRemoval__14ABaseMenuState");
-    virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
-    virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void fn_7F044D04() __asm__("OnActivate__14ABaseMenuState");
-    virtual void fn_7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
-    virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TBOOL fn_7F045064() __asm__("Unk7F045B0C__14ABaseMenuState");
-    virtual TBOOL Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT fn_7F045174() __asm__("Unk7F045174__14ABaseMenuState");
+TDEFINE_CLASS(ACutSceneBrowserState, ABaseMenuState, 0x10000, 4);
 
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk04[0x28];
-    TUnk7F06B4D4 m_oUnk2C;
-    TUINT8 m_aUnk290[0x130c];
-    TINT m_iUnk159C;
-    TUnk7F008A70 m_oDisplay;
-    TINT m_iUnk15C0;
-    TINT m_iUnk15C4;
-    TINT m_iUnk15C8;
-};
-
-class ACutSceneBrowserState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~ACutSceneBrowserState();
-
-    ACutSceneBrowserState() __asm__("fn_7F04A2E8");
-
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F04A5EC");
-    virtual void OnInsertion() __asm__("fn_7F04A454");
-    virtual void OnRemoval() __asm__("fn_7F04A88C");
-    virtual void fn_7F044D04() __asm__("fn_7F04A8CC");
-    virtual void fn_7F044D98() __asm__("fn_7F04A854");
-    virtual TBOOL fn_7F04A7F8(const TCHAR *a_pName) __asm__("fn_7F04A7F8");
-
-    TINT fn_7F04A930(TINT a_iValue) __asm__("fn_7F04A930");
-    TCHAR *fn_7F04AB4C(TINT a_iIndex) __asm__("fn_7F04AB4C");
-
-    TUnk7F06E174 *m_pUnk15CC;
-    TINT m_iUnk15D0;
-};
-
-TClass *ACutSceneBrowserState::GetClass() const { return &ms_oClass; }
-TObject *ACutSceneBrowserState::CreateTObject() { return (TObject *)new ACutSceneBrowserState(); }
-TObject *ACutSceneBrowserState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ACutSceneBrowserState(); }
-void ACutSceneBrowserState::InitialiseClass() {}
-void ACutSceneBrowserState::DeinitialiseClass() {}
-TClass ACutSceneBrowserState::ms_oClass("ACutSceneBrowserState", &ABaseMenuState::ms_oClass, ACutSceneBrowserState::CreateTObject, ACutSceneBrowserState::CreateTObjectInPlace,
-                       ACutSceneBrowserState::InitialiseClass, ACutSceneBrowserState::DeinitialiseClass, 0x10000,
-                       sizeof(ACutSceneBrowserState), 4);
+ACutSceneBrowserState::ACutSceneBrowserState()
+{
+    m_pList = TNULL;
+    m_bButtonHeld = TFALSE;
+    m_oUnk15A0.Unk7F00976C(1, 0, -1.0f);
+}
 
 ACutSceneBrowserState::~ACutSceneBrowserState() {}
 
-TINT ACutSceneBrowserState::fn_7F04A930(TINT a_iValue)
+void ACutSceneBrowserState::LoadData()
 {
-    switch (a_iValue) {
+    TString8 strFile("data/GEMData/Cutscenes.trb");
+    lbl_801351D4 = new TTRB;
+    if (lbl_801351D4->Load(strFile.GetBuffer(), 0) != 0)
+        return;
+    lbl_801351D0 = (TCutsceneData *)lbl_801351D4->GetSymbolAddress("CutsceneData");
+}
+
+void ACutSceneBrowserState::FreeData()
+{
+    if (lbl_801351D4)
+        delete lbl_801351D4;
+    lbl_801351D4 = TNULL;
+    lbl_801351D0 = TNULL;
+}
+
+void ACutSceneBrowserState::OnInsertion()
+{
+    TUnk7F18EC00 *pLocale = lbl_80135774;
+    m_oUnk2C.Unk7F06BA6C(pLocale->Unk7F18ECE0(0x98), lbl_80135224->m_pUnk58->m_aUnk34);
+    m_pList = m_oUnk2C.fn_7F06BC10(0, 4, lbl_80135224->m_pUnk58->m_aUnk2A4, lbl_80135224->m_pUnk58->m_aUnk33C);
+
+    for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
+        TINT iMovie = GetMovie(i);
+        if (iMovie != -1) {
+            const TCHAR *szLevel;
+            if (lbl_801352C8->fn_7F08A194(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
+                szLevel = GetLevel(iMovie);
+            else
+                szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
+            if (IsLevelDone(szLevel) == 1)
+                m_pList->Unk7F06F2A0(pLocale->Unk7F18ECE0(iMovie + 0x99), TTRUE);
+        }
+    }
+
+    m_pList->Unk7F06F2C4();
+    m_pList->m_oUnk4BC.Unk7F06B25C(0);
+    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BD38(0);
+    ABaseMenuState::OnInsertion();
+}
+
+TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (lbl_801351C8->Unk7F04640C() == this) {
+        m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
+        if (m_iUnk15C0 == 0) {
+            if (m_oUnk15A0.Unk7F0097D0(0) != 0) {
+                m_oUnk2C.Unk7F06C534();
+                return TTRUE;
+            }
+        }
+        if (m_bButtonHeld == TTRUE) {
+            if (m_oUnk15A0.Unk7F0097D0(1) == 0)
+                m_bButtonHeld = TFALSE;
+        }
+        TINT iSelected = -1;
+        if (!m_bButtonHeld) {
+            if (m_oUnk15A0.Unk7F0097D0(1) == 1)
+                iSelected = m_pList->GetCurrent();
+        }
+        if (iSelected > -1) {
+            TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);
+            const TCHAR *szMovie = TNULL;
+            for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
+                TINT iMovie = GetMovie(i);
+                if (iMovie != -1) {
+                    const TCHAR *szLevel;
+                    if (lbl_801352C8->fn_7F08A194(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
+                        szLevel = GetLevel(iMovie);
+                    else
+                        szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
+                    if (IsLevelDone(szLevel) == 1) {
+                        if (--iSelected < 0) {
+                            szMovie = lbl_801351D0->m_pEntries[iMovie].m_szMovie;
+                            break;
+                        }
+                    }
+                }
+            }
+            lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AMovieState(szMovie, 1, 0, TNULL));
+        }
+    }
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+TBOOL ACutSceneBrowserState::IsLevelDone(const TCHAR *a_szLevel)
+{
+    TUnk7F086C1C *pLevels = lbl_801352C8;
+    TString8 strLevel(a_szLevel);
+    return pLevels->IsLevelDone(strLevel);
+}
+
+void ACutSceneBrowserState::OnDeactivate()
+{
+    lbl_801351E8->Unk7F050E54();
+    ABaseMenuState::OnDeactivate();
+}
+
+void ACutSceneBrowserState::OnRemoval()
+{
+    lbl_800AD55C.Unk7F004CA0(0);
+    ABaseMenuState::OnRemoval();
+}
+
+void ACutSceneBrowserState::OnActivate()
+{
+    lbl_801351E8->Unk7F050EAC();
+    m_bButtonHeld = TTRUE;
+    Unk7F18C6E4(lbl_80135764 & ~1);
+    TUnk801350BC::ms_pSingleton->Unk7F0121C8(0, 0.0f, 0);
+    ABaseMenuState::OnActivate();
+}
+
+TINT ACutSceneBrowserState::GetMovie(TINT a_iLine)
+{
+    switch (a_iLine) {
     case 0: return 0;
     case 1: return 1;
     case 2: return 2;
@@ -217,74 +204,16 @@ TINT ACutSceneBrowserState::fn_7F04A930(TINT a_iValue)
     }
 }
 
-void ACutSceneBrowserState::OnInsertion()
+const TCHAR *ACutSceneBrowserState::GetLevel(TINT a_iMovie)
 {
-    TUnk7F04A278ResMgr *pMgr = lbl_80135774;
-    void *pRes = pMgr->fn_7F18ECE0(0x98);
-    m_oUnk2C.Unk7F06BA6C(pRes, &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_pUnk15CC = m_oUnk2C.fn_7F06BC10(0, 4, &lbl_80135224->m_pUnk58->m_aUnk2A4, &lbl_80135224->m_pUnk58->m_aUnk33C);
-
-    for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
-        TINT iIndex = fn_7F04A930(i);
-        if (iIndex != -1) {
-            const TCHAR *pName;
-            if (lbl_801352C8->fn_7F08A194(lbl_801351D0->m_pEntries[iIndex].m_pUnk4))
-                pName = fn_7F04AB4C(iIndex);
-            else
-                pName = lbl_801351D0->m_pEntries[iIndex].m_pUnk4;
-            if (fn_7F04A7F8(pName) == 1)
-                m_pUnk15CC->fn_7F06F2A0(pMgr->fn_7F18ECE0(iIndex + 0x99), 1);
-        }
+    switch (a_iMovie) {
+    case 27: return "A1L3";
+    case 28: return "A1L4";
+    case 29: return "A1L5";
+    case 30: return "A2L1";
+    case 31: return "A2L2";
+    case 32: return "A2L4";
+    case 33: return "A3L2";
     }
-
-    m_pUnk15CC->fn_7F06F2C4();
-    m_pUnk15CC->m_oUnk4BC.fn_7F06B25C(0);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
-    ABaseMenuState::OnInsertion();
-}
-
-TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
-{
-    if (lbl_801351C8->fn_7F04640C() == this) {
-        m_oDisplay.Unk7F008E50(a_fDeltaTime);
-        if (m_iUnk15C0 == 0) {
-            if (m_oDisplay.Unk7F0097D0(0) != 0) {
-                m_oUnk2C.Unk7F06C534();
-                return 1;
-            }
-        }
-        if (m_iUnk15D0 == 1) {
-            if (m_oDisplay.Unk7F0097D0(1) == 0)
-                m_iUnk15D0 = 0;
-        }
-        TINT iSelected = -1;
-        if (m_iUnk15D0 == 0) {
-            if (m_oDisplay.Unk7F0097D0(1) == 1) {
-                iSelected = m_pUnk15CC->m_oUnk4BC.m_pUnk64[m_pUnk15CC->m_oUnk4BC.m_iUnk3B4];
-            }
-        }
-        if (iSelected > -1) {
-            TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);
-            void *pSelected = 0;
-            for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
-                TINT iIndex = fn_7F04A930(i);
-                if (iIndex != -1) {
-                    const TCHAR *pName;
-                    if (lbl_801352C8->fn_7F08A194(lbl_801351D0->m_pEntries[iIndex].m_pUnk4))
-                        pName = fn_7F04AB4C(iIndex);
-                    else
-                        pName = lbl_801351D0->m_pEntries[iIndex].m_pUnk4;
-                    if (fn_7F04A7F8(pName) == 1) {
-                        if (--iSelected < 0) {
-                            pSelected = lbl_801351D0->m_pEntries[iIndex].m_pUnk0;
-                            break;
-                        }
-                    }
-                }
-            }
-            lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AMovieState(pSelected, 1, 0, 0));
-        }
-    }
-    return ABaseMenuState::OnUpdate(a_fDeltaTime);
+    return TNULL;
 }

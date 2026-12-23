@@ -17,7 +17,8 @@ struct TUnk80135224Data {
     TUINT8 m_aUnk10C[0x148 - 0x10C];
     TUINT8 m_aUnk148[0x1E4 - 0x148]; // 0x148: a button's text
     TUINT8 m_aUnk1E4[0x244 - 0x1E4];
-    TUINT8 m_aUnk244[0x33C - 0x244];
+    TUINT8 m_aUnk244[0x2A4 - 0x244];
+    TUINT8 m_aUnk2A4[0x33C - 0x2A4];
     TUINT8 m_aUnk33C[0x374 - 0x33C];
     TUINT8 m_aUnk374[0x3EC - 0x374];
     TUINT8 m_aUnk3EC[0x580 - 0x3EC]; // 0x3EC: a button's frame

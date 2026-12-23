@@ -1,11 +1,6 @@
 // APropHUBBuilding, a building of the base camp: it shows what it is when a
 // player comes near, and opens a menu or a level.
 #include <new>
-#include "toshi/TStringManager.h"
-
-// The compiler puts this string before those of the files below.
-inline TBOOL IsStringEmpty(const TCHAR *a_szString) { return TStringManager::String8Compare(a_szString, "", -1) == 0; }
-
 #include "toshi/TTextureNames.h"
 #include "game/AArtMenuState.h"
 #include "game/AConfirmLoadLevelState.h"
@@ -23,6 +18,7 @@ inline TBOOL IsStringEmpty(const TCHAR *a_szString) { return TStringManager::Str
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TMath.h"
+#include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
@@ -123,7 +119,7 @@ void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
     }
 
     TUnk7F086C1C *pLevels = lbl_801352C8;
-    if (!IsStringEmpty(m_szLevelDependency)) {
+    if (TStringManager::String8Compare(m_szLevelDependency, "", -1) != 0) {
         if (!pLevels->IsLevelDone(TString8(m_szLevelDependency)))
             m_iBuildingState = STATE_Hidden;
     } else {

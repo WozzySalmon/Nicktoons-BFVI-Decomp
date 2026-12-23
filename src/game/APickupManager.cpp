@@ -1,5 +1,6 @@
 // APickupManager, what the players have collected and the spin of the pickups.
 #include <new>
+#include "toshi/TEmptyName.h"
 #include "game/APickupData.h"
 #include "game/APickupManager.h"
 #include "game/TUnk7F0B070C.h"
@@ -18,9 +19,6 @@ public:
 
 extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
-
-// Left out by the linker; its string is still there.
-static TSTRIPPED const TCHAR *APickupManager_Stripped0() { return ""; }
 
 APickupManager::APickupManager()
 {

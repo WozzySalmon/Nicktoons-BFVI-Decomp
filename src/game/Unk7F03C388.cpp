@@ -1,6 +1,7 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/ACutSceneBrowserState.h"
 #include "game/APickupManager.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
@@ -235,7 +236,6 @@ void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
 void fn_7F0664BC() __asm__("fn_7F0664BC");
 void fn_7F07E308() __asm__("fn_7F07E308");
-void fn_7F04A378() __asm__("fn_7F04A378");
 
 void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("fn_7F067474");
 void *fn_7F03142C(void *a_pManager, void *a_pArg) __asm__("fn_7F03142C");
@@ -334,7 +334,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F032684();
         new AModelLoader();
         new TUnk7F025AD4();
-        fn_7F04A378();
+        ACutSceneBrowserState::LoadData();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         lbl_801351E8->Unk7F050F04();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);

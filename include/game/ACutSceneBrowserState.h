@@ -17,13 +17,19 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TBOOL Unk7F04A7F8(const TCHAR *a_szName);
+    virtual TBOOL IsLevelDone(const TCHAR *a_szLevel);
 
-    TINT Unk7F04A930(TINT a_iValue);
-    TCHAR *Unk7F04AB4C(TINT a_iIndex);
+    // The films' data, and freeing it.
+    static void LoadData();
+    static void FreeData();
 
-    TUnk7F06E174 *m_pUnk15CC; // 0x15CC
-    TINT m_iUnk15D0;          // 0x15D0
+    // The film on a line of the list, or -1.
+    TINT GetMovie(TINT a_iLine);
+    // The level that must be done for a film that belongs to no level itself.
+    const TCHAR *GetLevel(TINT a_iMovie);
+
+    TUnk7F06E174 *m_pList;  // 0x15CC
+    TBOOL m_bButtonHeld;    // 0x15D0: until it is let go of, it chooses nothing
 };
 
 #endif
