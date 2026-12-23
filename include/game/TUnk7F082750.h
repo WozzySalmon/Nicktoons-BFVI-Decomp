@@ -7,6 +7,7 @@
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F07B414.h"
 
+class ABaseEntity;
 class TObject;
 class TUnk7F081F48;
 
@@ -52,6 +53,9 @@ public:
     void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;
     // Whether it is in one of the groups of a query's mask.
     TBOOL IsInGroup(TINT a_iMask) const TSTRIPPED;
+    TObject *GetOwner() const TSTRIPPED;
+    // The entity it belongs to, or TNULL (types 1 and 2).
+    ABaseEntity *GetEntity() const TSTRIPPED;
     TFLOAT GetRadius() TSTRIPPED;
     void SetMatrix(const TMatrix44 &a_rcMatrix) TSTRIPPED;
     void Unk7F085B8C();
@@ -94,6 +98,18 @@ inline const TVector4 &TUnk7F082750::GetCenter() const
 inline const TVector4 &TUnk7F082750::GetHalfSize() const
 {
     return m_vHalfSize;
+}
+
+inline TObject *TUnk7F082750::GetOwner() const
+{
+    return m_pOwner;
+}
+
+inline ABaseEntity *TUnk7F082750::GetEntity() const
+{
+    if (m_iType == 1 || m_iType == 2)
+        return (ABaseEntity *)GetOwner();
+    return TNULL;
 }
 
 inline TBOOL TUnk7F082750::IsOriented() const

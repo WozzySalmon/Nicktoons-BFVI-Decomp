@@ -4,7 +4,6 @@
 #include "game/AProjectileGenOoze.h"
 #include "game/APropGenerator.h"
 #include "game/APropTriggerConstantEnemy.h"
-#include "game/TUnk7F15C758.h"
 
 TClass *AProjectileGenOoze::GetClass() const { return &ms_oClass; }
 TObject *AProjectileGenOoze::CreateTObject() { return (TObject *)new AProjectileGenOoze(); }
@@ -23,11 +22,11 @@ AProjectileGenOoze::AProjectileGenOoze()
 
 AProjectileGenOoze::~AProjectileGenOoze() {}
 
-void AProjectileGenOoze::Unk06(void *a_pUnk)
+void AProjectileGenOoze::OnHitWorld(TUnk7F15C448Result *a_pUnk)
 {
     TVector4 vTarget = m_vTarget;
-    ((APropGenerator *)m_pUnk08)->m_pTrigger->OnLanded(vTarget);
-    Unk05(1);
+    ((APropGenerator *)m_pOwner)->m_pTrigger->OnLanded(vTarget);
+    Deactivate(1);
 }
 
 TFLOAT AProjectileGenOoze::UnkStripped() { return -1.0f; }

@@ -3,10 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F15C758.h"
 #include "game/AGenericProjectile.h"
-
-class AProjectilePeeler;
 
 class AProjectilePeeler : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -14,15 +11,15 @@ class AProjectilePeeler : public AGenericProjectile {
 public:
     virtual ~AProjectilePeeler();
 
-    AProjectilePeeler() __asm__("fn_7F1592D4");
+    AProjectilePeeler();
 
-    virtual void Unk03(void *a_pArg) __asm__("fn_7F159378");
-    virtual void Unk04(float a_fValue) __asm__("fn_7F1593BC");
-    virtual void Unk06(void *a_pUnk) __asm__("fn_7F1593DC");
-    virtual void Unk07(void *a_pArg) __asm__("fn_7F1593FC");
-    virtual void Unk09(void *a_pArg) __asm__("fn_7F159430");
+    virtual void Activate(ABaseEntity *a_pOwner);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
 
-    void Reset() __asm__("fn_7F159398");
+    void Reset();
 
 };
 
@@ -40,22 +37,22 @@ AProjectilePeeler::AProjectilePeeler()
 
 AProjectilePeeler::~AProjectilePeeler() {}
 
-void AProjectilePeeler::Unk03(void *a_pArg) { AGenericProjectile::Unk03(a_pArg); }
+void AProjectilePeeler::Activate(ABaseEntity *a_pOwner) { AGenericProjectile::Activate(a_pOwner); }
 
-void AProjectilePeeler::Reset() { AGenericProjectile::Unk05(1); }
+void AProjectilePeeler::Reset() { AGenericProjectile::Deactivate(TTRUE); }
 
-void AProjectilePeeler::Unk04(float a_fValue) { AGenericProjectile::Unk04(a_fValue); }
+void AProjectilePeeler::Tick(TFLOAT a_fDeltaTime) { AGenericProjectile::Tick(a_fDeltaTime); }
 
-void AProjectilePeeler::Unk06(void *a_pUnk) { Reset(); }
+void AProjectilePeeler::OnHitWorld(TUnk7F15C448Result *a_pHit) { Reset(); }
 
-void AProjectilePeeler::Unk07(void *a_pArg)
+void AProjectilePeeler::OnHitEnemy(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pArg);
+    AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }
 
-void AProjectilePeeler::Unk09(void *a_pArg)
+void AProjectilePeeler::OnHitEntity(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pArg);
+    AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }

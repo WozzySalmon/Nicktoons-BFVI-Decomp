@@ -345,13 +345,13 @@ void ACrustyArmoured::ThrowBoomerang()
 {
     m_pBoomerang = (AProjectileCrustyBoomerang *)AProjectileManager::GetSingleton()->CreateProjectile(3);
     if (m_pBoomerang) {
-        m_pBoomerang->m_fUnk60 = 1.0f;
-        m_pBoomerang->m_iUnk54 = 24;
-        m_pBoomerang->m_iUnk58 = GetData()->m_iBoomerangDamage;
-        m_pBoomerang->m_iUnk5C = GetData()->m_iBoomerangRecoil;
+        m_pBoomerang->m_fRadius = 1.0f;
+        m_pBoomerang->m_iAttackType = 24;
+        m_pBoomerang->m_iDamage = GetData()->m_iBoomerangDamage;
+        m_pBoomerang->m_iRecoil = GetData()->m_iBoomerangRecoil;
         m_pBoomerang->SetOwner(this);
-        m_pBoomerang->m_uiUnk64 |= 1;
-        m_pBoomerang->m_uiUnk64 |= 2;
+        m_pBoomerang->m_uiProjectileFlags |= 1;
+        m_pBoomerang->m_uiProjectileFlags |= 2;
         TMatrix44 oMatrix;
         Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iArmNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();

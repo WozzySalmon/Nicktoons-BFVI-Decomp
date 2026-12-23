@@ -6,12 +6,6 @@
 #include "toshi/TVector4.h"
 #include "game/AProjectileDebris.h"
 
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(void *a_pOwner, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk) __asm__("fn_7F15C758");
-
-    TUINT8 m_aUnk[0x14];
-};
 
 TClass *AProjectileDebris::GetClass() const { return &ms_oClass; }
 TObject *AProjectileDebris::CreateTObject() { return (TObject *)new AProjectileDebris(); }
@@ -23,7 +17,7 @@ TClass AProjectileDebris::ms_oClass("AProjectileDebris", &AGenericProjectile::ms
                        sizeof(AProjectileDebris), 16);
 
 AProjectileDebris::AProjectileDebris()
-    : AGenericProjectile(7, new TUnk7F15C758(this, -0xB1, 1, 0.3f))
+    : AGenericProjectile(7, new TUnk7F15C758(this, 0.3f, -0xB1, 1))
 {
     m_iUnk2E0 = 0;
     m_fUnk2E4 = 0.0f;
@@ -34,9 +28,9 @@ AProjectileDebris::AProjectileDebris()
 
 AProjectileDebris::~AProjectileDebris() {}
 
-void AProjectileDebris::Unk03(void *a_pUnk)
+void AProjectileDebris::Activate(ABaseEntity *a_pUnk)
 {
-    AGenericProjectile::Unk03(a_pUnk);
+    AGenericProjectile::Activate(a_pUnk);
     m_iUnk2E0 = 0;
     m_fUnk2E4 = 0.0f;
     m_fUnk2E8 = 0.0f;
@@ -51,20 +45,20 @@ void AProjectileDebris::Unk7F157AA0(TINT a_iUnk)
 void AProjectileDebris::Unk7F157AA4()
 {
     Unk7F157AA0(0);
-    AGenericProjectile::Unk05(1);
+    AGenericProjectile::Deactivate(1);
 }
 
-void AProjectileDebris::Unk04(TFLOAT a_fDeltaTime)
+void AProjectileDebris::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Unk04(a_fDeltaTime);
+    AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileDebris::Unk06(void *a_pUnk)
+void AProjectileDebris::OnHitWorld(TUnk7F15C448Result *a_pUnk)
 {
     if (m_iUnk2E0 <= 1) {
-        TVector4 vDirection = m_vUnk30;
+        TVector4 vDirection = m_vVelocity;
         vDirection.y *= -0.25f;
-        m_vUnk30 = vDirection;
+        m_vVelocity = vDirection;
         m_iUnk2E0++;
     } else {
         Unk7F157AA4();

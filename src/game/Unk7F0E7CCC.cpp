@@ -29,10 +29,10 @@ void AOozeSandGrunt::CreateSchedule() { m_pSchedule = new AOozeSandGruntSchedule
 
 void AOozeSandGrunt::SetupProjectile()
 {
-    m_pProjectile->m_iUnk58 = GetData()->m_iAttackDamage;
-    m_pProjectile->m_iUnk54 = 38;
-    m_pProjectile->m_iUnk5C = GetData()->m_iAttackRecoil;
-    m_pProjectile->m_fUnk60 = 1.0f;
+    m_pProjectile->m_iDamage = GetData()->m_iAttackDamage;
+    m_pProjectile->m_iAttackType = 38;
+    m_pProjectile->m_iRecoil = GetData()->m_iAttackRecoil;
+    m_pProjectile->m_fRadius = 1.0f;
 }
 
 const TCHAR *AOozeSandGrunt::GetModelName() { return GetData()->m_szModelName; }

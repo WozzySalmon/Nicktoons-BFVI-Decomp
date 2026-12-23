@@ -3,12 +3,11 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/AGenericProjectile.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F15C758.h"
 #include "game/TUnk80135530.h"
 
 extern const TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-
 
 class ACollisionObject;
 
@@ -147,38 +146,14 @@ public:
     const TCHAR *Unk7F11E8DC() { return "ALL_coconuke.trb"; } // its string is in every file with this class
 };
 
-class AGenericProjectile : public TObject {
-public:
-    virtual ~AGenericProjectile();
-    virtual void Unk7F15CD84() __asm__("fn_7F15CD84");
-    virtual void Unk7F15CF50() __asm__("fn_7F15CF50");
-    virtual void Unk7F15D2D4(TINT a_iUnk) __asm__("fn_7F15D2D4");
-    virtual void Unk7F15DC34() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15DC3C() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15D5C0() __asm__("fn_7F15D5C0");
-    AGenericProjectile(TINT a_iType, TUnk7F15C758 *a_pHelper) __asm__("fn_7F15CB5C");
-    void Unk7F15D4B8(void *a_pActor) __asm__("fn_7F15D4B8");
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk04[4];
-    AVortexMonster *m_pUnk08;
-    TUINT8 m_aUnk0C[0x14];
-    TVector4 m_vUnk20;
-    TUINT8 m_aUnk30[0x20];
-    TUnk7F15C758 *m_pUnk50;
-    TUINT8 m_aUnk54[0x28c];
-};
-
 class AProjectileVortexOozeBall : public AGenericProjectile {
     TDECLARE_CLASS();
 
 public:
     virtual ~AProjectileVortexOozeBall();
-    virtual void Unk7F15DC34() __asm__("fn_7F15BCB8");
-    virtual void Unk7F15DC3C() __asm__("fn_7F15BE88");
-    AProjectileVortexOozeBall() __asm__("fn_7F15BBDC");
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    AProjectileVortexOozeBall();
     void Unk7F15BCAC(TFLOAT a_fValue);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -204,17 +179,17 @@ AProjectileVortexOozeBall::~AProjectileVortexOozeBall() {}
 
 void AProjectileVortexOozeBall::Unk7F15BCAC(TFLOAT a_fValue)
 {
-    m_pUnk50->m_fUnk10 = a_fValue;
+    ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fValue;
 }
 
-void AProjectileVortexOozeBall::Unk7F15DC34()
+void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     TVector4 vUnk = m_vUnk2E0;
-    m_pUnk08->Unk7F0F1120(vUnk);
+    ((AVortexMonster *)m_pOwner)->Unk7F0F1120(vUnk);
 
     TUINT32 uiCount;
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(
-        m_vUnk20, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
+        m_vPosition, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
@@ -237,17 +212,17 @@ void AProjectileVortexOozeBall::Unk7F15DC34()
                     ((APropCatapult *)pProp)->UnkSlot39();
             }
         }
-        Unk7F15D4B8(pEntity);
+        Damage(pEntity);
     }
 
-    Unk7F15D2D4(1);
+    Deactivate(1);
 }
 
-void AProjectileVortexOozeBall::Unk7F15DC3C()
+void AProjectileVortexOozeBall::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
     TUINT32 uiCount;
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(
-        m_vUnk20, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
+        m_vPosition, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
@@ -270,10 +245,10 @@ void AProjectileVortexOozeBall::Unk7F15DC3C()
                     ((APropCatapult *)pProp)->UnkSlot39();
             }
         }
-        Unk7F15D4B8(pEntity);
+        Damage(pEntity);
     }
 
-    Unk7F15D2D4(1);
+    Deactivate(1);
 }
 
 TFLOAT AProjectileVortexOozeBall::UnkStripped() { return -1.0f; }

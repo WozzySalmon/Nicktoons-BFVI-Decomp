@@ -66,9 +66,9 @@ void AFuriousFlora::Unk7F0C29C0(TINT a_iState)
         m_pProjectile = (AProjectileSeedPod *)AProjectileManager::GetSingleton()->CreateProjectile(GetProjectileType());
         if (m_pProjectile) {
             UpdateProjectile();
-            m_pProjectile->m_uiUnk64 &= ~1;
-            m_pProjectile->m_uiUnk64 &= ~2;
-            m_pProjectile->Unk03(this);
+            m_pProjectile->m_uiProjectileFlags &= ~1;
+            m_pProjectile->m_uiProjectileFlags &= ~2;
+            m_pProjectile->Activate(this);
         }
         break;
     default:
@@ -142,7 +142,7 @@ void AFuriousFlora::InitDeathState() { SetState(16); }
 inline void AFuriousFlora::RemoveProjectile()
 {
     if (m_pProjectile) {
-        m_pProjectile->Unk05(0);
+        m_pProjectile->Deactivate(0);
         m_pProjectile = TNULL;
     }
 }
@@ -202,15 +202,15 @@ void AFuriousFlora::ThrowProjectile()
         vVelocity.w = 1.0f;
         m_pProjectile->SetPosition(vPosition);
         m_pProjectile->SetVelocity(vVelocity);
-        m_pProjectile->SetUnk40(vGravity);
-        m_pProjectile->m_uiUnk64 |= 1;
-        m_pProjectile->m_uiUnk64 |= 2;
+        m_pProjectile->SetAcceleration(vGravity);
+        m_pProjectile->m_uiProjectileFlags |= 1;
+        m_pProjectile->m_uiProjectileFlags |= 2;
         m_pProjectile->m_fUnk2E0 = GetSeedPodRadius();
-        m_pProjectile->m_iUnk58 = GetData()->m_iProjectileDamage;
-        m_pProjectile->m_iUnk54 = 37;
-        m_pProjectile->m_iUnk5C = GetData()->m_iProjectileRecoil;
+        m_pProjectile->m_iDamage = GetData()->m_iProjectileDamage;
+        m_pProjectile->m_iAttackType = 37;
+        m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
         m_pProjectile->m_fUnk2E0 = GetData()->m_fSeedPodRadius;
-        m_pProjectile->m_fUnk60 = GetData()->m_fUnkB4;
+        m_pProjectile->m_fRadius = GetData()->m_fUnkB4;
         m_pProjectile = TNULL;
     }
 }
@@ -222,7 +222,7 @@ void AFuriousFlora::UpdateProjectile()
         Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();
         m_pProjectile->SetPosition(vPosition);
-        m_pProjectile->Unk04(0.0f);
+        m_pProjectile->Tick(0.0f);
     }
 }
 

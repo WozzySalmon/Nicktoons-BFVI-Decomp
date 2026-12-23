@@ -39,8 +39,8 @@ void AOozeTurfGrunt::Attack()
         Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
         TVector4 vPosition = oMatrix.GetTranslation();
         pProjectile->SetPosition(vPosition);
-        pProjectile->Unk03(this);
-        pProjectile->m_uiUnk64 |= 3;
+        pProjectile->Activate(this);
+        pProjectile->m_uiProjectileFlags |= 3;
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         TVector4 vTarget = ((AEnemyBehaviour *)GetBehaviour())->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
         TVector4 vDirection = vTarget - vPosition;
@@ -64,10 +64,10 @@ void AOozeTurfGrunt::Attack()
         pProjectile->SetTarget(vTarget);
         pProjectile->m_fTimeLeft = fTime + 0.02f;
         pProjectile->SetVelocity(vVelocity);
-        pProjectile->SetUnk40(TVector4::VEC_ZERO);
-        pProjectile->m_iUnk54 = 39;
-        pProjectile->m_iUnk58 = GetData()->m_iAttackDamage;
-        pProjectile->m_iUnk5C = GetData()->m_iAttackRecoil;
+        pProjectile->SetAcceleration(TVector4::VEC_ZERO);
+        pProjectile->m_iAttackType = 39;
+        pProjectile->m_iDamage = GetData()->m_iAttackDamage;
+        pProjectile->m_iRecoil = GetData()->m_iAttackRecoil;
     }
 }
 

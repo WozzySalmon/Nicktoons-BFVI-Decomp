@@ -10,14 +10,14 @@ class AProjectileDebris : public AGenericProjectile {
 public:
     virtual ~AProjectileDebris();
 
-    AProjectileDebris() __asm__("fn_7F157980");
+    AProjectileDebris();
 
-    virtual void Unk03(void *a_pUnk) __asm__("fn_7F157A4C");
-    virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F157AE0");
-    virtual void Unk06(void *a_pUnk) __asm__("fn_7F157B00");
+    virtual void Activate(ABaseEntity *a_pUnk);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk);
 
-    void Unk7F157AA0(TINT a_iUnk) __asm__("fn_7F157AA0");
-    void Unk7F157AA4() __asm__("fn_7F157AA4");
+    void Unk7F157AA0(TINT a_iUnk);
+    void Unk7F157AA4();
 
     TINT m_iUnk2E0;
     TFLOAT m_fUnk2E4;

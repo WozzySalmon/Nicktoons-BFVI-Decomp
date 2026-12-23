@@ -12,15 +12,15 @@ class AProjectileTurretMissile : public AGenericProjectile {
 public:
     void Unk7F15B7CC();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-    AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk) __asm__("fn_7F15B530");
+    AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk);
     virtual ~AProjectileTurretMissile();
-    virtual void Unk03(void *a_pUnk);
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk06(void *a_pUnk);
-    virtual void Unk07(void *a_pUnk);
-    virtual void Unk08(void *a_pUnk);
-    virtual void Unk09(void *a_pUnk);
-    virtual TINT Unk10() { return 6; }
+    virtual void Activate(ABaseEntity *a_pUnk);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pUnk);
+    virtual TINT GetHitPacket() { return 6; }
     virtual void Unk11();
 
 

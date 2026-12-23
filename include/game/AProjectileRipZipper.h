@@ -11,13 +11,13 @@ public:
     AProjectileRipZipper();
     virtual ~AProjectileRipZipper();
 
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk06(void *a_pUnk);
-    virtual void Unk07(void *a_pUnk);
-    virtual void Unk08(void *a_pUnk);
-    virtual void Unk09(void *a_pUnk);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pUnk);
 
-    void Unk7F159668(TObject *a_pOwner, TFLOAT a_fUnk);
+    void Unk7F159668(ABaseEntity *a_pOwner, TFLOAT a_fUnk);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

@@ -2,24 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-
-class AProjectileSeedPod : public TObject {
-public:
-    AProjectileSeedPod(TUINT a_iType) __asm__("__18AProjectileSeedPodi");
-    virtual ~AProjectileSeedPod();
-
-    virtual void vfn_7F15CD84() __asm__("fn_7F15CD84");
-    virtual void vfn_7F15CF50() __asm__("fn_7F15CF50");
-    virtual void vfn_7F15D2D4() __asm__("fn_7F15D2D4");
-    virtual void vfn_7F15AC88() __asm__("Unk06__18AProjectileSeedPodPv");
-    virtual void vfn_7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void vfn_7F15AF70() __asm__("Unk08__18AProjectileSeedPodPv");
-    virtual void vfn_7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void vfn_7F15D5C0() __asm__("fn_7F15D5C0");
-
-    static TClass ms_oClass;
-};
+#include "game/AProjectileSeedPod.h"
 
 class AProjectileVegieBruteSeedPod : public AProjectileSeedPod {
     TDECLARE_CLASS();
@@ -28,8 +11,6 @@ public:
     virtual ~AProjectileVegieBruteSeedPod();
 
     AProjectileVegieBruteSeedPod();
-
-    TUINT8 m_aUnk[0x2ec];
 };
 
 TClass *AProjectileVegieBruteSeedPod::GetClass() const { return &ms_oClass; }

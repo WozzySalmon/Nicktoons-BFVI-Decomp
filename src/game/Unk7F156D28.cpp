@@ -6,7 +6,6 @@
 #include "game/ACrustyArmoured.h"
 #include "game/AEnemyBehaviour.h"
 #include "game/AProjectileCrustyBoomerang.h"
-#include "game/TUnk7F15C758.h"
 #include "toshi/TMemory.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
@@ -23,22 +22,22 @@ AProjectileCrustyBoomerang::AProjectileCrustyBoomerang()
 
 AProjectileCrustyBoomerang::~AProjectileCrustyBoomerang() {}
 
-void AProjectileCrustyBoomerang::SetOwner(void *a_pOwner)
+void AProjectileCrustyBoomerang::SetOwner(ABaseEntity *a_pOwner)
 {
-    AGenericProjectile::Unk03(a_pOwner);
+    AGenericProjectile::Activate(a_pOwner);
 }
 
 // Plans the way: to one side of the target, around it and back on the other.
 void AProjectileCrustyBoomerang::Launch()
 {
     m_vStart = GetPosition();
-    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pUnk08;
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pOwner->GetBehaviour();
     if (pBehaviour->GetSelectedEnemy())
         m_vTarget = pBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
     else
         m_vTarget = pOwner->GetPosition() + pOwner->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD) * 7.0f;
-    TFLOAT fDistance = TVector4::DistanceXZ(m_vTarget, m_vUnk20);
+    TFLOAT fDistance = TVector4::DistanceXZ(m_vTarget, m_vPosition);
     TVector4 vHalfWay = m_vTarget - m_vStart;
     vHalfWay.NormaliseXZ();
     vHalfWay *= fDistance * 0.5f;
@@ -61,19 +60,19 @@ void AProjectileCrustyBoomerang::Launch()
 void AProjectileCrustyBoomerang::Stop()
 {
     SetState(STATE_None);
-    AGenericProjectile::Unk05(1);
+    AGenericProjectile::Deactivate(1);
 }
 
-void AProjectileCrustyBoomerang::Unk04(TFLOAT a_fDeltaTime)
+void AProjectileCrustyBoomerang::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Unk04(a_fDeltaTime);
-    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pUnk08;
+    AGenericProjectile::Tick(a_fDeltaTime);
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
     m_vFacing.RotateY(a_fDeltaTime * g_fTwoPi * pOwner->Unk7F0E5510());
     switch (m_eState) {
     case STATE_None:
         break;
     case STATE_Out: {
-        TFLOAT fDistance = TVector4::DistanceSq(m_vUnk20, m_vOutPoint);
+        TFLOAT fDistance = TVector4::DistanceSq(m_vPosition, m_vOutPoint);
         if (fDistance > m_fBest) {
             // It has passed the point.
             SetState(STATE_Turn);
@@ -105,7 +104,7 @@ void AProjectileCrustyBoomerang::Unk04(TFLOAT a_fDeltaTime)
         break;
     }
     case STATE_Back:
-        if (TVector4::DistanceSq(m_vUnk20, m_vOutPoint) > 0.5f)
+        if (TVector4::DistanceSq(m_vPosition, m_vOutPoint) > 0.5f)
             SetState(STATE_Curve);
         break;
     case STATE_Curve: {
@@ -119,15 +118,15 @@ void AProjectileCrustyBoomerang::Unk04(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileCrustyBoomerang::Unk06(void *a_pHit)
+void AProjectileCrustyBoomerang::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    Unk7F15D7C0((const TVector4 *)((TUINT8 *)a_pHit + 0x10));
+    DamageAround(a_pHit->m_vPosition);
     Stop();
 }
 
-void AProjectileCrustyBoomerang::Unk08(void *a_pHit)
+void AProjectileCrustyBoomerang::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pHit);
+    AGenericProjectile::HitEntity(a_pHit);
     Stop();
 }
 
@@ -145,9 +144,9 @@ void AProjectileCrustyBoomerang::SetState(TINT a_eState)
 // Slower the higher it is.
 TFLOAT AProjectileCrustyBoomerang::GetSpeed()
 {
-    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pUnk08;
+    ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
     TFLOAT fRange = pOwner->Unk7F0E5520() - pOwner->Unk7F0E5540();
-    TFLOAT fHeight = m_vStart.y - m_vUnk20.y;
+    TFLOAT fHeight = m_vStart.y - m_vPosition.y;
     TFLOAT fSpeed = pOwner->Unk7F0E5520() - fRange * (fHeight / (pOwner->Unk7F0E5530() - 0.05f));
     if (fSpeed > pOwner->Unk7F0E5520())
         fSpeed = pOwner->Unk7F0E5520();

@@ -251,11 +251,11 @@ void APropPlatform::Shatter()
         vVelocity = Fn7F141030(2, GetHalfSize().x + 5.0f, GetHalfSize().y + 7.0f, 4);
         AProjectileDebris *pDebris = (AProjectileDebris *)AProjectileManager::GetSingleton()->CreateProjectile(7);
         if (pDebris) {
-            pDebris->Unk03(this);
+            pDebris->Activate(this);
             pDebris->SetPosition(Unk7F0C29C4());
             pDebris->SetVelocity(vVelocity);
-            pDebris->SetUnk40(TVector4(0.0f, fGravity, 0.0f, 1.0f));
-            pDebris->m_uiUnk64 |= 3;
+            pDebris->SetAcceleration(TVector4(0.0f, fGravity, 0.0f, 1.0f));
+            pDebris->m_uiProjectileFlags |= 3;
             pDebris->Unk7F157AA0(1);
         }
     }

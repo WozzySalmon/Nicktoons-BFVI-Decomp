@@ -12,8 +12,8 @@ public:
     AProjectileSeedPod(TINT a_iUnk);
     virtual ~AProjectileSeedPod();
 
-    virtual void Unk06(void *a_pUnk);
-    virtual void Unk08(void *a_pUnk);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

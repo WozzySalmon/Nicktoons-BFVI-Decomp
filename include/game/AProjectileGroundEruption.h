@@ -14,16 +14,16 @@ public:
 
     AProjectileGroundEruption(const TCHAR *a_szEffect = "FXC_TurfGruntMelee", TINT a_iType = 5);
     virtual ~AProjectileGroundEruption();
-    virtual void Unk03(void *a_pOwner);
-    virtual void Unk05(TINT a_iUnk);
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk08(void *a_pHit);
+    virtual void Activate(ABaseEntity *a_pOwner);
+    virtual void Deactivate(TBOOL a_bExplode);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
 
     void SetTarget(const TVector4 &a_rcTarget) TSTRIPPED;
 
     TBOOL FollowGround(TFLOAT a_fDeltaTime);
     void Erupt();
-    void Stop(TINT a_iUnk);
+    void Stop(TBOOL a_bExplode);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     AFXCompositionInstance m_aEffects[NUM_EFFECTS]; // 0x2E0

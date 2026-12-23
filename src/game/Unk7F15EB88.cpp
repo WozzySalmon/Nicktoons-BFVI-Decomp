@@ -22,7 +22,7 @@ void AProjectilePool::Tick(TFLOAT a_fDeltaTime)
 {
     for (TUINT i = 0; i < m_uiSize; i++) {
         if (m_ppProjectiles[i]->IsActive())
-            m_ppProjectiles[i]->Unk7F15CF50(a_fDeltaTime);
+            m_ppProjectiles[i]->Tick(a_fDeltaTime);
     }
 }
 

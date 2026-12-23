@@ -6,7 +6,6 @@
 #include "game/AGenericProjectile.h"
 #include "game/AModelInstance.h"
 #include "game/AProjectileTurretMissile.h"
-#include "game/TUnk7F15C758.h"
 #include "toshi/TModelManager.h"
 
 class AModelInstance;
@@ -61,9 +60,9 @@ AProjectileTurretMissile::~AProjectileTurretMissile()
         lbl_80135124->DestroyModelInstance(m_pUnk2E0);
 }
 
-void AProjectileTurretMissile::Unk03(void *a_pUnk)
+void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)
 {
-    AGenericProjectile::Unk03(a_pUnk);
+    AGenericProjectile::Activate(a_pUnk);
     if (m_pUnk2E0 != TNULL) {
         m_pUnk2E0->m_uiUnk5C |= 1;
         if (m_iUnk2E4 != -1)
@@ -82,17 +81,17 @@ void AProjectileTurretMissile::Unk11()
             fn_7F02885C(m_pUnk2E0->m_pUnk48, 0.0f);
         m_pUnk2E0->m_uiUnk5C &= ~1;
     }
-    AGenericProjectile::Unk05(1);
+    AGenericProjectile::Deactivate(1);
 }
 
-void AProjectileTurretMissile::Unk04(TFLOAT a_fDeltaTime)
+void AProjectileTurretMissile::Tick(TFLOAT a_fDeltaTime)
 {
     m_fUnk2E8 -= a_fDeltaTime;
     if (m_fUnk2E8 < 0.0f)
         Unk11();
     else
     {
-        AGenericProjectile::Unk04(a_fDeltaTime);
+        AGenericProjectile::Tick(a_fDeltaTime);
         Unk7F15B7CC();
     }
 }
@@ -108,26 +107,26 @@ void AProjectileTurretMissile::Unk7F15B7CC()
     }
 }
 
-void AProjectileTurretMissile::Unk06(void *a_pUnk)
+void AProjectileTurretMissile::OnHitWorld(TUnk7F15C448Result *a_pUnk)
 {
     Unk11();
 }
 
-void AProjectileTurretMissile::Unk08(void *a_pUnk)
+void AProjectileTurretMissile::OnHitPlayer(TUnk7F15C448Result *a_pUnk)
 {
-    Unk7F15D494(a_pUnk);
+    HitEntity(a_pUnk);
     Unk11();
 }
 
-void AProjectileTurretMissile::Unk07(void *a_pUnk)
+void AProjectileTurretMissile::OnHitEnemy(TUnk7F15C448Result *a_pUnk)
 {
-    Unk7F15D494(a_pUnk);
+    HitEntity(a_pUnk);
     Unk11();
 }
 
-void AProjectileTurretMissile::Unk09(void *a_pUnk)
+void AProjectileTurretMissile::OnHitEntity(TUnk7F15C448Result *a_pUnk)
 {
-    Unk7F15D494(a_pUnk);
+    HitEntity(a_pUnk);
     Unk11();
 }
 

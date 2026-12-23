@@ -62,14 +62,14 @@ void APropRipZipper::Fire()
     if (pProjectile != TNULL) {
         TMatrix44 oMatrix;
         Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
-        pProjectile->m_vUnk20 = oMatrix.GetTranslation();
-        pProjectile->m_uiUnk64 &= ~1;
+        pProjectile->m_vPosition = oMatrix.GetTranslation();
+        pProjectile->m_uiProjectileFlags &= ~1;
         pProjectile->Unk7F159668(this, m_fCollisionRadius);
-        pProjectile->m_vUnk30 = vVelocity;
-        pProjectile->SetUnk40(TVector4(0.0f, m_fGravity, 0.0f));
-        pProjectile->m_uiUnk64 |= 3;
-        pProjectile->Unk7F15D600();
-        pProjectile->m_fUnk10 = m_fProjectileTimer;
+        pProjectile->m_vVelocity = vVelocity;
+        pProjectile->SetAcceleration(TVector4(0.0f, m_fGravity, 0.0f));
+        pProjectile->m_uiProjectileFlags |= 3;
+        pProjectile->StartParticleEffect();
+        pProjectile->m_fLifetime = m_fProjectileTimer;
     }
 }
 

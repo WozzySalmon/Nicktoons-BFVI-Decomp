@@ -3,27 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F15C758.h"
-
-class AProjectileThrowingStar;
-
-class AGenericProjectile : public TObject {
-public:
-    void Unk7F15D494(void *a_pArg) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
-    AGenericProjectile(TINT a_iType, void *a_pObject) __asm__("fn_7F15CB5C");
-    virtual ~AGenericProjectile();
-
-    virtual void Unk03(void *a_pArg) __asm__("fn_7F15CD84");
-    virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F15CF50");
-    virtual void Unk05(TINT a_iFlag) __asm__("fn_7F15D2D4");
-    virtual void Unk06(void *a_pArg) __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk07(void *a_pArg) __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk08() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk09(void *a_pArg) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual TINT Unk0A() __asm__("fn_7F15D5C0");
-
-    static TClass ms_oClass;
-};
+#include "game/AGenericProjectile.h"
 
 class AProjectileThrowingStar : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -32,15 +12,14 @@ public:
     AProjectileThrowingStar();
     virtual ~AProjectileThrowingStar();
 
-    virtual void Unk03(void *a_pArg);
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk06(void *a_pArg);
-    virtual void Unk07(void *a_pArg);
-    virtual void Unk09(void *a_pArg);
+    virtual void Activate(ABaseEntity *a_pOwner);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
 
-    void Unk7F15B2DC();
+    void Reset();
 
-    TUINT8 m_aUnk[0x2dc];
 };
 
 TClass *AProjectileThrowingStar::GetClass() const { return &ms_oClass; }
@@ -59,34 +38,34 @@ AProjectileThrowingStar::AProjectileThrowingStar()
 
 AProjectileThrowingStar::~AProjectileThrowingStar() {}
 
-void AProjectileThrowingStar::Unk03(void *a_pArg)
+void AProjectileThrowingStar::Activate(ABaseEntity *a_pOwner)
 {
-    AGenericProjectile::Unk03(a_pArg);
+    AGenericProjectile::Activate(a_pOwner);
 }
 
-void AProjectileThrowingStar::Unk7F15B2DC()
+void AProjectileThrowingStar::Reset()
 {
-    AGenericProjectile::Unk05(1);
+    AGenericProjectile::Deactivate(TTRUE);
 }
 
-void AProjectileThrowingStar::Unk04(TFLOAT a_fDeltaTime)
+void AProjectileThrowingStar::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Unk04(a_fDeltaTime);
+    AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileThrowingStar::Unk06(void *a_pArg)
+void AProjectileThrowingStar::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    Unk7F15B2DC();
+    Reset();
 }
 
-void AProjectileThrowingStar::Unk07(void *a_pArg)
+void AProjectileThrowingStar::OnHitEnemy(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pArg);
-    Unk7F15B2DC();
+    AGenericProjectile::HitEntity(a_pHit);
+    Reset();
 }
 
-void AProjectileThrowingStar::Unk09(void *a_pArg)
+void AProjectileThrowingStar::OnHitEntity(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pArg);
-    Unk7F15B2DC();
+    AGenericProjectile::HitEntity(a_pHit);
+    Reset();
 }

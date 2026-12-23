@@ -3,28 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F15C758.h"
-
-class AProjectileWandaStar;
-
-class AGenericProjectile : public TObject {
-public:
-    AGenericProjectile(TINT a_iUnk, TUnk7F15C758 *a_pUnk) __asm__("fn_7F15CB5C");
-    virtual ~AGenericProjectile();
-
-    virtual void Unk03(TINT a_iUnk) __asm__("fn_7F15CD84");
-    virtual void Unk04(TFLOAT a_fUnk) __asm__("fn_7F15CF50");
-    virtual void Unk05(TINT a_iFlag) __asm__("fn_7F15D2D4");
-    virtual void Unk06() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk07(void *a_pUnk) __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk08() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk09(void *a_pUnk) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk0A() __asm__("fn_7F15D5C0");
-
-    void Unk7F15D494(void *a_pUnk) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
-
-    static TClass ms_oClass;
-};
+#include "game/AGenericProjectile.h"
 
 class AProjectileWandaStar : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -33,15 +12,14 @@ public:
     AProjectileWandaStar();
     virtual ~AProjectileWandaStar();
 
-    virtual void Unk03(TINT a_iUnk);
-    virtual void Unk04(TFLOAT a_fUnk);
-    virtual void Unk06();
-    virtual void Unk07(void *a_pUnk);
-    virtual void Unk09(void *a_pUnk);
+    virtual void Activate(ABaseEntity *a_pOwner);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
 
-    void Unk7F15C248();
+    void Reset();
 
-    TUINT8 m_aUnk[0x2dc];
 };
 
 TClass *AProjectileWandaStar::GetClass() const { return &ms_oClass; }
@@ -60,34 +38,34 @@ AProjectileWandaStar::AProjectileWandaStar()
 
 AProjectileWandaStar::~AProjectileWandaStar() {}
 
-void AProjectileWandaStar::Unk03(TINT a_iUnk)
+void AProjectileWandaStar::Activate(ABaseEntity *a_pOwner)
 {
-    AGenericProjectile::Unk03(a_iUnk);
+    AGenericProjectile::Activate(a_pOwner);
 }
 
-void AProjectileWandaStar::Unk7F15C248()
+void AProjectileWandaStar::Reset()
 {
-    AGenericProjectile::Unk05(1);
+    AGenericProjectile::Deactivate(TTRUE);
 }
 
-void AProjectileWandaStar::Unk04(TFLOAT a_fUnk)
+void AProjectileWandaStar::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Unk04(a_fUnk);
+    AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileWandaStar::Unk06()
+void AProjectileWandaStar::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    Unk7F15C248();
+    Reset();
 }
 
-void AProjectileWandaStar::Unk07(void *a_pUnk)
+void AProjectileWandaStar::OnHitEnemy(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pUnk);
-    Unk7F15C248();
+    AGenericProjectile::HitEntity(a_pHit);
+    Reset();
 }
 
-void AProjectileWandaStar::Unk09(void *a_pUnk)
+void AProjectileWandaStar::OnHitEntity(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pUnk);
-    Unk7F15C248();
+    AGenericProjectile::HitEntity(a_pHit);
+    Reset();
 }

@@ -19,11 +19,11 @@ public:
 
     AProjectileCrustyBoomerang();
     virtual ~AProjectileCrustyBoomerang();
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk06(void *a_pHit);
-    virtual void Unk08(void *a_pHit);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
 
-    void SetOwner(void *a_pOwner);
+    void SetOwner(ABaseEntity *a_pOwner);
     void Launch();
     void Stop();
     void SetState(TINT a_eState);

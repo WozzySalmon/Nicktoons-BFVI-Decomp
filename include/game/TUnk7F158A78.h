@@ -14,11 +14,11 @@ public:
     TUnk7F158A78(TINT a_iUnk, const TCHAR *a_szModel) __asm__("fn_7F158A78");
     virtual ~TUnk7F158A78();
 
-    virtual void Unk03(void *a_pUnk) __asm__("fn_7F158BA4");
-    virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F158CC4");
-    virtual void Unk06(void *a_pUnk) __asm__("fn_7F158E28");
-    virtual void Unk08(void *a_pUnk) __asm__("fn_7F158E60");
-    virtual void Unk09(void *a_pUnk) __asm__("fn_7F158E94");
+    virtual void Activate(ABaseEntity *a_pUnk) __asm__("fn_7F158BA4");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F158CC4");
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk) __asm__("fn_7F158E28");
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk) __asm__("fn_7F158E60");
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pUnk) __asm__("fn_7F158E94");
 
     // Takes it out of the game.
     void Unk7F158C30() __asm__("fn_7F158C30");

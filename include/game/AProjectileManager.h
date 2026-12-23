@@ -44,18 +44,17 @@ class AProjectileManager : public TSingleton<AProjectileManager> {
 public:
     // The "Main" symbol of the data file.
     struct Data {
-        // The data of one type (0x14 bytes).
+        // The data of one type (0x14 bytes); the names are TNULL if it has none.
         struct Type {
-            TINT m_iUnk00;
-            const TCHAR *m_szParticleEffect; // 0x04: or TNULL
-            TINT m_iUnk08;
-            TINT m_iParticleEffect;          // 0x0C: its number, set after loading
-            TINT m_iUnk10;
+            const TCHAR *m_szFlyingFX;       // 0x00: compositions
+            const TCHAR *m_szLaunchFX;       // 0x04
+            const TCHAR *m_szParticleEffect; // 0x08
+            const TCHAR *m_szHitFX;          // 0x0C
+            TINT m_iParticleEffect;          // 0x10: its number, set after loading
         };
 
         TINT m_iUnk00;
-        TINT m_iUnk04;
-        Type m_aTypes[PROJECTILETYPE_Count]; // 0x08
+        Type m_aTypes[PROJECTILETYPE_Count]; // 0x04
     };
 
     AProjectileManager();

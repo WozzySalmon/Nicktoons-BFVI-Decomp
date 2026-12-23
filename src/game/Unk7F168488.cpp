@@ -10,7 +10,7 @@ class AProjectileTurretOoze : public AProjectileTurretMissile {
 public:
     AProjectileTurretOoze();
 
-    virtual void Unk06(void *a_pUnk);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
 };
 
 TClass *AProjectileTurretOoze::GetClass() const { return &ms_oClass; }
@@ -27,9 +27,9 @@ AProjectileTurretOoze::AProjectileTurretOoze()
 {
 }
 
-void AProjectileTurretOoze::Unk06(void *a_pUnk)
+void AProjectileTurretOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    m_fUnk60 = 0.5f;
-    Unk7F15D7C0((TVector4 *)((TUINT8 *)a_pUnk + 0x10));
+    m_fRadius = 0.5f;
+    DamageAround(a_pHit->m_vPosition);
     Unk11();
 }

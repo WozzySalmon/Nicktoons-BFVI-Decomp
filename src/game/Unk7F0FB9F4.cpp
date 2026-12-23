@@ -126,15 +126,15 @@ void AVegieBrute::ThrowProjectile()
     vVelocity.w = 1.0f;
     m_pProjectile->SetPosition(vPosition);
     m_pProjectile->SetVelocity(vVelocity);
-    m_pProjectile->SetUnk40(vGravity);
-    m_pProjectile->m_uiUnk64 |= 1;
-    m_pProjectile->m_uiUnk64 |= 2;
+    m_pProjectile->SetAcceleration(vGravity);
+    m_pProjectile->m_uiProjectileFlags |= 1;
+    m_pProjectile->m_uiProjectileFlags |= 2;
     m_pProjectile->m_fUnk2E0 = GetSeedPodRadius();
-    m_pProjectile->m_iUnk58 = GetData()->m_iProjectileDamage;
-    m_pProjectile->m_iUnk54 = 41;
-    m_pProjectile->m_iUnk5C = GetData()->m_iProjectileRecoil;
+    m_pProjectile->m_iDamage = GetData()->m_iProjectileDamage;
+    m_pProjectile->m_iAttackType = 41;
+    m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
     m_pProjectile->m_fUnk2E0 = GetData()->m_fSeedPodRadius;
-    m_pProjectile->m_fUnk60 = GetData()->m_fUnkB8;
+    m_pProjectile->m_fRadius = GetData()->m_fUnkB8;
     m_pProjectile = TNULL;
 }
 

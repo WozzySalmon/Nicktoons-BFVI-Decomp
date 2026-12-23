@@ -76,10 +76,7 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
             vPosition = vNext;
         } else {
             a_pStream->m_fHitTime = fTime - (1.0f - fDistance / TVector4::Distance(vNext, vPosition)) * 0.25f;
-            ABaseEntity *pEntity = TNULL;
-            if (pHit->m_iType == 1 || pHit->m_iType == 2)
-                pEntity = (ABaseEntity *)pHit->m_pOwner;
-            a_pStream->m_pHit = pEntity;
+            a_pStream->m_pHit = pHit->GetEntity();
             return;
         }
     }

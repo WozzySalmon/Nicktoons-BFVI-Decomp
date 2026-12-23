@@ -9,7 +9,6 @@
 #include "game/ATurfGruntMelee.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F15C758.h"
 #include "game/TUnk8013558C.h"
 
 inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
@@ -42,41 +41,41 @@ AProjectileGroundEruption::AProjectileGroundEruption(const TCHAR *a_szEffect, TI
 
 AProjectileGroundEruption::~AProjectileGroundEruption() {}
 
-void AProjectileGroundEruption::Unk03(void *a_pOwner)
+void AProjectileGroundEruption::Activate(ABaseEntity *a_pOwner)
 {
-    AGenericProjectile::Unk03(a_pOwner);
-    m_bUnk04 |= 1;
+    AGenericProjectile::Activate(a_pOwner);
+    m_uiFlags |= 1;
     m_fDistance = 1.0f;
     m_bStopped = TFALSE;
     m_iEffect = 0;
 }
 
-void AProjectileGroundEruption::Unk05(TINT a_iUnk)
+void AProjectileGroundEruption::Deactivate(TBOOL a_bExplode)
 {
-    if (a_iUnk) {
+    if (a_bExplode) {
         APlayerEntity *apPlayers[4];
-        ATurfGruntMelee *pOwner = (ATurfGruntMelee *)m_pUnk08;
+        ATurfGruntMelee *pOwner = (ATurfGruntMelee *)m_pOwner;
         lbl_8013558C->Unk7F10E480(apPlayers);
         TFLOAT fRange = pOwner->Unk7F0DD5F8();
         TFLOAT fRangeSq = fRange * fRange;
         for (TINT i = 0; i < 4; i++) {
             if (apPlayers[i] != TNULL && IsFlag4((ABaseEntity *)apPlayers[i])) {
-                if (TVector4::DistanceSq(m_vUnk20, ((ABaseEntity *)apPlayers[i])->m_oMatrix.GetTranslation()) <= fRangeSq)
-                    Unk7F15D4B8(apPlayers[i]);
+                if (TVector4::DistanceSq(m_vPosition, ((ABaseEntity *)apPlayers[i])->m_oMatrix.GetTranslation()) <= fRangeSq)
+                    Damage((ABaseEntity *)apPlayers[i]);
             }
         }
     }
-    AGenericProjectile::Unk05(a_iUnk);
+    AGenericProjectile::Deactivate(a_bExplode);
 }
 
-void AProjectileGroundEruption::Unk04(TFLOAT a_fDeltaTime)
+void AProjectileGroundEruption::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Unk04(a_fDeltaTime);
+    AGenericProjectile::Tick(a_fDeltaTime);
     TBOOL bFinished = m_aEffects[m_iEffect].IsPlaying();
-    if ((m_bUnk04 & 1) || bFinished)
-        m_bUnk04 |= 1;
+    if ((m_uiFlags & 1) || bFinished)
+        m_uiFlags |= 1;
     else
-        m_bUnk04 &= ~1;
+        m_uiFlags &= ~1;
     for (TINT i = 0; i < NUM_EFFECTS; i++)
         m_aEffects[i].Update(a_fDeltaTime);
     if (!m_bStopped) {
@@ -101,9 +100,9 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fUnk;
     if (pWorld->Unk7F07C420(GetPosition(), s_vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fUnk,
-                                  ((ABaseEntity *)m_pUnk08)->Unk7F0C2974(), 0, 0, 64, 39) &&
+                                  (m_pOwner)->Unk7F0C2974(), 0, 0, 64, 39) &&
         vNormal.y <= -lbl_80136C44) {
-        TVector4 vVelocity = m_vUnk30;
+        TVector4 vVelocity = m_vVelocity;
         TFLOAT fSpeed = vVelocity.Magnitude();
         m_fDistance += fSpeed * a_fDeltaTime;
         TVector4 vRight;
@@ -131,19 +130,19 @@ void AProjectileGroundEruption::Erupt()
     }
 }
 
-void AProjectileGroundEruption::Unk08(void *a_pHit)
+void AProjectileGroundEruption::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pHit);
+    AGenericProjectile::HitEntity(a_pHit);
     if (!m_bStopped)
         Stop(1);
 }
 
-void AProjectileGroundEruption::Stop(TINT a_iUnk)
+void AProjectileGroundEruption::Stop(TBOOL a_bExplode)
 {
     m_bStopped = TTRUE;
-    m_vUnk30 = TVector4::VEC_ZERO;
-    m_vUnk40 = TVector4::VEC_ZERO;
-    Unk05(a_iUnk);
+    m_vVelocity = TVector4::VEC_ZERO;
+    m_vAcceleration = TVector4::VEC_ZERO;
+    Deactivate(a_bExplode);
 }
 
 TFLOAT AProjectileGroundEruption::UnkStripped() { return -1.0f; }

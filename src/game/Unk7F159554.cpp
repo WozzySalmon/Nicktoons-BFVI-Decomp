@@ -5,12 +5,6 @@
 #include "toshi/TObject.h"
 #include "game/AProjectileRipZipper.h"
 #include "game/APropCatapult.h"
-#include "game/TUnk7F15C758.h"
-
-// What a projectile hit.
-struct TUnk7F159554Hit {
-    TObject *m_pObject;
-};
 
 TClass *AProjectileRipZipper::GetClass() const { return &ms_oClass; }
 TObject *AProjectileRipZipper::CreateTObject() { return (TObject *)new AProjectileRipZipper(); }
@@ -28,50 +22,50 @@ AProjectileRipZipper::AProjectileRipZipper()
 
 AProjectileRipZipper::~AProjectileRipZipper() {}
 
-void AProjectileRipZipper::Unk7F159668(TObject *a_pOwner, TFLOAT a_fUnk)
+void AProjectileRipZipper::Unk7F159668(ABaseEntity *a_pOwner, TFLOAT a_fUnk)
 {
-    m_iUnk54 = 0;
-    m_iUnk58 = 4;
-    m_iUnk5C = 5;
-    m_uiUnk64 |= 0xe;
-    AGenericProjectile::Unk03(a_pOwner);
-    ((TUnk7F15C758 *)m_pUnk50)->m_fUnk10 = a_fUnk;
+    m_iAttackType = 0;
+    m_iDamage = 4;
+    m_iRecoil = 5;
+    m_uiProjectileFlags |= 0xe;
+    AGenericProjectile::Activate(a_pOwner);
+    ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fUnk;
 }
 
-void AProjectileRipZipper::Unk04(TFLOAT a_fUnk)
+void AProjectileRipZipper::Tick(TFLOAT a_fUnk)
 {
-    AGenericProjectile::Unk04(a_fUnk);
+    AGenericProjectile::Tick(a_fUnk);
 }
 
-void AProjectileRipZipper::Unk06(void *a_pUnk)
+void AProjectileRipZipper::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    Unk05(1);
+    Deactivate(TTRUE);
 }
 
-void AProjectileRipZipper::Unk07(void *a_pHit)
+void AProjectileRipZipper::OnHitEnemy(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pHit);
-    Unk05(1);
+    AGenericProjectile::HitEntity(a_pHit);
+    Deactivate(TTRUE);
 }
 
-void AProjectileRipZipper::Unk08(void *a_pHit)
+void AProjectileRipZipper::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
-    APropCatapult *pCatapult = (APropCatapult *)m_pUnk08;
+    APropCatapult *pCatapult = (APropCatapult *)m_pOwner;
     if (pCatapult->IsA(&APropCatapult::ms_oClass) &&
-        ((TUnk7F159554Hit *)a_pHit)->m_pObject == pCatapult->m_pUnk2A0)
+        a_pHit->m_pEntity == pCatapult->m_pUnk2A0)
         return;
 
-    m_iUnk58 = 0;
-    AGenericProjectile::Unk7F15D494(a_pHit);
-    Unk05(1);
+    m_iDamage = 0;
+    AGenericProjectile::HitEntity(a_pHit);
+    Deactivate(TTRUE);
 }
 
-void AProjectileRipZipper::Unk09(void *a_pHit)
+void AProjectileRipZipper::OnHitEntity(TUnk7F15C448Result *a_pHit)
 {
-    if (((TUnk7F159554Hit *)a_pHit)->m_pObject != GetUnk08())
+    if (a_pHit->m_pEntity != GetOwner())
     {
-        AGenericProjectile::Unk7F15D494(a_pHit);
-        Unk05(1);
+        AGenericProjectile::HitEntity(a_pHit);
+        Deactivate(TTRUE);
     }
 }
 

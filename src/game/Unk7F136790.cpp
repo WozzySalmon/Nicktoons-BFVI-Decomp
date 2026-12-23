@@ -133,14 +133,14 @@ void APropGenerator::Fire(const TVector4 &a_rcTarget)
     vVelocity.y = -(vPosition.y - a_rcTarget.y + fDrop) / fTime;
     AProjectileGenOoze *pOoze = (AProjectileGenOoze *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_GenOoze);
     if (pOoze) {
-        pOoze->m_vUnk20 = vPosition;
+        pOoze->m_vPosition = vPosition;
         pOoze->SetVelocity(vVelocity);
-        pOoze->SetUnk40(TVector4(0.0f, fGravity, 0.0f, 1.0f));
-        pOoze->m_iUnk54 = 0;
-        pOoze->m_iUnk58 = 0;
-        pOoze->m_iUnk5C = 0;
-        pOoze->Unk03(this);
-        pOoze->m_uiUnk64 |= 3;
+        pOoze->SetAcceleration(TVector4(0.0f, fGravity, 0.0f, 1.0f));
+        pOoze->m_iAttackType = 0;
+        pOoze->m_iDamage = 0;
+        pOoze->m_iRecoil = 0;
+        pOoze->Activate(this);
+        pOoze->m_uiProjectileFlags |= 3;
         pOoze->SetTarget(a_rcTarget);
     }
 }

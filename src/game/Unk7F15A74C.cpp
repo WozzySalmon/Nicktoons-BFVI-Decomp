@@ -6,7 +6,6 @@
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AGenericProjectile.h"
-#include "game/TUnk7F15C758.h"
 #include "game/TUnk7F1636E4.h"
 #include "game/TUnk80135530.h"
 
@@ -24,11 +23,11 @@ class AProjectileSavageCabbageOoze : public AGenericProjectile {
 public:
     AProjectileSavageCabbageOoze();
     virtual ~AProjectileSavageCabbageOoze();
-    virtual void Unk06(void *a_pUnk);
-    virtual void Unk08(void *a_pUnk);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TFLOAT m_fRadius; // 0x2E0
+    TFLOAT m_fBlastRadius; // 0x2E0
 };
 
 TDEFINE_CLASS(AProjectileSavageCabbageOoze, AGenericProjectile, 0x10000, 16);
@@ -36,34 +35,34 @@ TDEFINE_CLASS(AProjectileSavageCabbageOoze, AGenericProjectile, 0x10000, 16);
 AProjectileSavageCabbageOoze::AProjectileSavageCabbageOoze()
     : AGenericProjectile(22, new TUnk7F15C758(this, 0.279f, -0x93, 0))
 {
-    m_fRadius = 2.0f;
+    m_fBlastRadius = 2.0f;
 }
 
 AProjectileSavageCabbageOoze::~AProjectileSavageCabbageOoze() {}
 
-void AProjectileSavageCabbageOoze::Unk06(void *a_pUnk)
+void AProjectileSavageCabbageOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    Unk05(1);
+    Deactivate(1);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        TUnk7F1636E4 oHit(0, m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
+        TUnk7F1636E4 oHit(0, m_vPosition, ((TUnk7F15A74COwner *)m_pOwner)->m_iDamage, ((TUnk7F15A74COwner *)m_pOwner)->m_iRecoil, TVector4::VEC_ZERO, 0);
         oPacket.m_pUnk4 = &oHit;
-        pResults[i].m_pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
+        pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
 }
 
-void AProjectileSavageCabbageOoze::Unk08(void *a_pUnk)
+void AProjectileSavageCabbageOoze::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
-    Unk05(1);
+    Deactivate(1);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        TUnk7F1636E4 oHit(0, m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
+        TUnk7F1636E4 oHit(0, m_vPosition, ((TUnk7F15A74COwner *)m_pOwner)->m_iDamage, ((TUnk7F15A74COwner *)m_pOwner)->m_iRecoil, TVector4::VEC_ZERO, 0);
         oPacket.m_pUnk4 = &oHit;
-        pResults[i].m_pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
+        pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
 }
 

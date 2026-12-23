@@ -7,23 +7,8 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AProjectileSeedPod.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F15C758.h"
 #include "game/TUnk7F1636E4.h"
 #include "game/TUnk80135530.h"
-
-// What a projectile hit.
-struct TUnk7F15AB5CHit {
-    ABaseEntity *m_pEntity;
-    TVector4 m_vPosition; // 0x10
-};
-
-inline TBOOL HasFlag(const ABaseEntity *a_pEntity, TUINT32 a_uiFlag)
-{
-    TBOOL bFlag = TTRUE;
-    if (!(((TUnk7F0CFlags *)a_pEntity->m_pFlags)->m_uFlags & a_uiFlag))
-        bFlag = TFALSE;
-    return bFlag;
-}
 
 TClass *AProjectileSeedPod::GetClass() const { return &ms_oClass; }
 TObject *AProjectileSeedPod::CreateTObject() { return new AProjectileSeedPod(0xB); }
@@ -42,42 +27,40 @@ AProjectileSeedPod::AProjectileSeedPod(TINT a_iUnk)
 
 AProjectileSeedPod::~AProjectileSeedPod() {}
 
-void AProjectileSeedPod::Unk06(void *a_pUnk)
+void AProjectileSeedPod::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    TUnk7F15AB5CHit *pHit = (TUnk7F15AB5CHit *)a_pUnk;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fUnk60, &uiCount, TNULL, 1, 500, 0, 1);
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
-        ABaseEntity *pOwner = (ABaseEntity *)m_pUnk08;
+        ABaseEntity *pOwner = m_pOwner;
         if (pOwner == pEntity || pEntity->Unk7F0C2974() == TNULL)
             continue;
         // A player's pod bursts on enemies, an enemy's on players.
-        if ((((TUnk7F0CFlags *)((ABaseEntity *)m_pUnk08)->m_pFlags)->m_uFlags & 0x10) && !HasFlag(pEntity, 0x20) && !HasFlag(pEntity, 0x40))
+        if ((m_pOwner->GetFlags() & 0x10) && !pEntity->IsFlagged(0x20) && !pEntity->IsFlagged(0x40))
             continue;
-        if (HasFlag((ABaseEntity *)m_pUnk08, 0x20) && !(((TUnk7F0CFlags *)pEntity->m_pFlags)->m_uFlags & 0x10))
+        if (m_pOwner->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10))
             continue;
-        TVector4 vDirection = pEntity->m_oMatrix.GetTranslation() - pHit->m_vPosition;
+        TVector4 vDirection = pEntity->m_oMatrix.GetTranslation() - a_pHit->m_vPosition;
         TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fUnk68;
-        if (fDistance > m_fUnk60)
+        if (fDistance > m_fRadius)
             continue;
         vDirection.NormaliseXZ();
-        TUnk7F15AC88Hit oHit(GetPosition() + vDirection * fDistance, m_iUnk58, m_iUnk5C, vDirection, m_fUnk2E0);
+        TUnk7F15AC88Hit oHit(GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
         AEntityIOPacket oPacket(32, &oHit);
-        pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
+        pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
-    Unk05(1);
+    Deactivate(1);
 }
 
-void AProjectileSeedPod::Unk08(void *a_pUnk)
+void AProjectileSeedPod::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
-    TUnk7F15AB5CHit *pHit = (TUnk7F15AB5CHit *)a_pUnk;
-    TVector4 vDirection = pHit->m_pEntity->m_oMatrix.GetTranslation() - GetPosition();
+    TVector4 vDirection = a_pHit->m_pEntity->m_oMatrix.GetTranslation() - GetPosition();
     vDirection.NormaliseXZ();
-    TUnk7F15AC88Hit oHit(GetPosition(), m_iUnk58, m_iUnk5C, vDirection, m_fUnk2E0);
+    TUnk7F15AC88Hit oHit(GetPosition(), m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
     AEntityIOPacket oPacket(32, &oHit);
-    pHit->m_pEntity->HandleEntityIO((ABaseEntity *)m_pUnk08, (const AEntityIOPacket &)oPacket);
-    Unk05(1);
+    a_pHit->m_pEntity->HandleEntityIO(m_pOwner, oPacket);
+    Deactivate(1);
 }
 
 TFLOAT AProjectileSeedPod::UnkStripped() { return -1.0f; }

@@ -1,65 +1,99 @@
 #ifndef GAME_AGENERICPROJECTILE_H
 #define GAME_AGENERICPROJECTILE_H
 
-#include "toshi/TObject.h"
+#include "game/AFXCompositionInstance.h"
+#include "game/AProjectile.h"
+#include "game/AProjectileManager.h"
+#include "game/TUnk7F15C428.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F15C758;
+class TParticleEffectInstance;
 
-class AGenericProjectile : public TObject {
+// The projectile most others are made from (0x2E0 bytes): it flies with a
+// speed, hits what its collision finds, and plays the effects of its type.
+// Code in game/Unk7F15C404.cpp.
+class AGenericProjectile : public AProjectile {
     TDECLARE_CLASS();
 
 public:
-    AGenericProjectile(TINT a_iUnk, TUnk7F15C758 *a_pUnk) __asm__("fn_7F15CB5C");
+    enum FLAG {
+        FLAG_Collides = 0x1,
+        FLAG_HasLifetime = 0x2,
+        FLAG_Unk4 = 0x4,       // sent with its hits
+        FLAG_NoParticles = 0x8
+    };
+
+    enum FX {
+        FX_Flying,
+        FX_Launch,
+        FX_Hit,
+        FX_Count
+    };
+
+    AGenericProjectile(TINT a_iType, TUnk7F15C428 *a_pCollision);
     virtual ~AGenericProjectile();
-    virtual void Unk03(void *a_pUnk) __asm__("fn_7F15CD84");
-    virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F15CF50");
-    virtual void Unk05(TINT a_iUnk) __asm__("fn_7F15D2D4");
-    virtual void Unk06(void *a_pUnk) __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk07(void *a_pUnk) __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk08(void *a_pUnk) __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk09(void *a_pUnk) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual TINT Unk10() __asm__("fn_7F15D5C0");
+    virtual void Activate(ABaseEntity *a_pOwner);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Deactivate(TBOOL a_bExplode);
+    // What it hits.
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit) {}
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit) {}
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit) {}
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit) {}
+    // The packet its hits are sent with; it depends on who fired it.
+    virtual TINT GetHitPacket();
 
-    const TVector4 &GetPosition() const { return m_vUnk20; }
-    const TVector4 &GetVelocity() const { return m_vUnk30; }
+    // Hurts an entity.
+    void HitEntity(TUnk7F15C448Result *a_pHit);
+    void Damage(ABaseEntity *a_pEntity);
+    // Hurts everything in its radius.
+    void DamageAround(const TVector4 &a_rcPosition);
+    void StartParticleEffect();
+    // The particle effect's callback when it ends.
+    static void ParticleEffectFinished(TParticleEffectInstance *a_pEffect, AGenericProjectile *a_pProjectile);
 
+    ABaseEntity *GetOwner() const TSTRIPPED;
+    const TVector4 &GetPosition() const TSTRIPPED;
+    const TVector4 &GetVelocity() const TSTRIPPED;
+    TBOOL HasFlag(TUINT a_uiFlag) const TSTRIPPED;
     // Its position, turned to where it flies.
-    void GetMatrix(TMatrix44 &a_rMatrix) const
-    {
-        a_rMatrix.GetTranslation() = GetPosition();
-        TVector4 vDirection = GetVelocity();
-        vDirection.Normalise();
-        a_rMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
-    }
+    void GetMatrix(TMatrix44 &a_rMatrix) const TSTRIPPED;
+    void SetPosition(const TVector4 &a_rcPosition) TSTRIPPED;
+    void SetVelocity(const TVector4 &a_rcVelocity) TSTRIPPED;
+    void SetAcceleration(const TVector4 &a_rcAcceleration) TSTRIPPED;
 
-    void SetPosition(const TVector4 &a_rcVec) { m_vUnk20 = a_rcVec; }
-    void SetVelocity(const TVector4 &a_rcVec) { m_vUnk30 = a_rcVec; }
-    void SetUnk40(const TVector4 &a_rcVec) { m_vUnk40 = a_rcVec; }
-    TObject *GetUnk08() const { return (TObject *)m_pUnk08; }
-
-    void Unk7F15D494(void *a_pUnk) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
-    void Unk7F15D4B8(void *a_pActor) __asm__("fn_7F15D4B8");
-
-    void Unk7F15D600() __asm__("fn_7F15D600");
-    void Unk7F15D7C0(const TVector4 *a_pUnk) __asm__("fn_7F15D7C0");
-
-    TUINT8 m_bUnk04;
-    TUINT8 m_aUnk05[3];
-    void *m_pUnk08;
-    TFLOAT m_fUnk0C;
-    TFLOAT m_fUnk10;
-    TVector4 m_vUnk20;
-    TVector4 m_vUnk30;
-    TVector4 m_vUnk40;
-    void *m_pUnk50;
-    TINT m_iUnk54;
-    TINT m_iUnk58;
-    TINT m_iUnk5C;
-    TFLOAT m_fUnk60;
-    TUINT32 m_uiUnk64;
-    TUINT8 m_aUnk68[0x278];
+    ABaseEntity *m_pOwner;                  // 0x8
+    TFLOAT m_fTime;                         // 0xC: how long it flies; negative: it doesn't
+    TFLOAT m_fLifetime;                     // 0x10
+    TVector4 m_vPosition;                   // 0x20
+    TVector4 m_vVelocity;                   // 0x30
+    TVector4 m_vAcceleration;               // 0x40
+    TUnk7F15C428 *m_pCollision;             // 0x50
+    TINT m_iAttackType;                     // 0x54
+    TINT m_iDamage;                         // 0x58
+    TINT m_iRecoil;                         // 0x5C
+    TFLOAT m_fRadius;                       // 0x60: of DamageAround
+    TUINT m_uiProjectileFlags;              // 0x64
+    AProjectileManager::Data::Type *m_pData; // 0x68
+    TParticleEffectInstance *m_pEffect;     // 0x6C
+    AFXCompositionInstance m_aFX[FX_Count]; // 0x70
 };
+
+inline ABaseEntity *AGenericProjectile::GetOwner() const { return m_pOwner; }
+inline const TVector4 &AGenericProjectile::GetPosition() const { return m_vPosition; }
+inline const TVector4 &AGenericProjectile::GetVelocity() const { return m_vVelocity; }
+inline TBOOL AGenericProjectile::HasFlag(TUINT a_uiFlag) const { return (m_uiProjectileFlags & a_uiFlag) != 0; }
+inline void AGenericProjectile::SetPosition(const TVector4 &a_rcPosition) { m_vPosition = a_rcPosition; }
+inline void AGenericProjectile::SetVelocity(const TVector4 &a_rcVelocity) { m_vVelocity = a_rcVelocity; }
+inline void AGenericProjectile::SetAcceleration(const TVector4 &a_rcAcceleration) { m_vAcceleration = a_rcAcceleration; }
+
+inline void AGenericProjectile::GetMatrix(TMatrix44 &a_rMatrix) const
+{
+    a_rMatrix.GetTranslation() = GetPosition();
+    TVector4 vDirection = GetVelocity();
+    vDirection.Normalise();
+    a_rMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
+}
 
 #endif

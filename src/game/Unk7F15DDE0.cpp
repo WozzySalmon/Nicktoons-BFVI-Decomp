@@ -21,22 +21,22 @@ extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
     public:                                             \
         CLASS CONSTRUCTOR;                              \
         virtual ~CLASS();                               \
-        virtual void Unk7F15CD84(TObject *a_pUnk);      \
-        virtual void Unk7F15CF50(TFLOAT a_fDeltaTime);  \
-        virtual void Unk7F15D2D4(TINT a_iUnk);          \
+        virtual void Activate(ABaseEntity *a_pUnk);      \
+        virtual void Tick(TFLOAT a_fDeltaTime);  \
+        virtual void Deactivate(TBOOL a_bExplode);          \
         TUINT8 m_aUnk08[SIZE - 0x8];                    \
     }
 
 PROJECTILE_CLASS(TUnk7F168020, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileCoconutNuke, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileEctoBolt, 0x2e0, ());
-PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, () __asm__("__26AProjectileCrustyBoomerang"));
+PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, ());
 PROJECTILE_CLASS(AProjectileBubble, 0x2e0, () __asm__("fn_7F156590"));
 PROJECTILE_CLASS(AProjectileGroundEruption, 0x710, (const TCHAR *a_szEffect, TINT a_iUnk));
 PROJECTILE_CLASS(AProjectileOozeSpit, 0x2e0, () __asm__("fn_7F167D98"));
-PROJECTILE_CLASS(AProjectileDebris, 0x300, () __asm__("fn_7F157980"));
+PROJECTILE_CLASS(AProjectileDebris, 0x300, ());
 PROJECTILE_CLASS(AProjectileWandaStar, 0x2e0, ());
-PROJECTILE_CLASS(AProjectilePeeler, 0x2e0, () __asm__("fn_7F1592D4"));
+PROJECTILE_CLASS(AProjectilePeeler, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileThrowingStar, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileSeedPod, 0x2f0, (TINT a_eType));
 PROJECTILE_CLASS(TUnk7F168878, 0x2f0, ());
@@ -48,7 +48,7 @@ PROJECTILE_CLASS(AProjectileSavageCabbage, 0x300, () __asm__("fn_7F1599C4"));
 PROJECTILE_CLASS(TUnk7F167CB0, 0x2f0, () __asm__("fn_7F167CB0"));
 PROJECTILE_CLASS(AProjectileOozeGroundEruption, 0x710, ());
 PROJECTILE_CLASS(AProjectileVegieBruteSeedPod, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileVortexOozeBall, 0x2f0, () __asm__("fn_7F15BBDC"));
+PROJECTILE_CLASS(AProjectileVortexOozeBall, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileSavageCabbageOoze, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileRipZipper, 0x2e0, ());
 

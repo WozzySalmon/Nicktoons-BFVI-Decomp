@@ -1,101 +1,274 @@
-// Registers class AGenericProjectile.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// AGenericProjectile, the projectile most others are made from, and the
+// collisions it can have: a ray, a box or a sphere.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
+#include "game/ABaseEntity.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AGenericProjectile.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F1636E4.h"
+#include "game/TUnk80135530.h"
+#include "toshi/TParticleEffect.h"
+#include "toshi/TParticleSystem.h"
 
-class AProjectile : public TObject {
-public:
-    static TClass ms_oClass;
-};
-
-class AGenericProjectile;
-class TUnk7F15C448Result {
-public:
-    void *m_pUnk0;
-    TUINT8 m_aUnk4[0x2c];
-};
-
-class AGenericProjectile : public AProjectile {
-    TDECLARE_CLASS();
-
-public:
-    virtual void Unk7F15DC34(TUnk7F15C448Result *a_pResult);
-    virtual void Unk7F15DC38(TUnk7F15C448Result *a_pResult);
-    virtual void Unk7F15DC3C(TUnk7F15C448Result *a_pResult);
-    virtual void Unk7F15DC40(TUnk7F15C448Result *a_pResult);
-    void Unk7F15D4B8(void *a_pActor) __asm__("fn_7F15D4B8");
-    void Unk7F15D494(TUnk7F15C448Result *a_pResult);
-    static void Unk7F15D7A8(void *a_pEvent, AGenericProjectile *a_pOwner);
-
-    TUINT8 m_aUnk4[0x68];
-    void *m_pUnk6C;
-    TUINT8 m_aUnk70[0x270];
-};
-
-class TUnk7F15C428 {
-public:
-    TUnk7F15C428(AGenericProjectile *a_pOwner, TINT a_iUnk8, TINT a_iUnk4);
-    virtual ~TUnk7F15C428() {}
-    virtual TBOOL Unk7F15C7A4(const void *a_pPos, const void *a_pDir,
-                              TUnk7F15C448Result *a_pResult) = 0;
-
-    AGenericProjectile *m_pUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-};
-
-class TUnk7F15C758 : public TUnk7F15C428 {
-public:
-    TUnk7F15C758(AGenericProjectile *a_pOwner, TINT a_iUnk8, TINT a_iUnk4);
-    virtual ~TUnk7F15C758();
-    virtual TBOOL Unk7F15C7A4(const void *a_pPos, const void *a_pDir,
-                              TUnk7F15C448Result *a_pResult) = 0;
-
-    TFLOAT m_fUnk10;
-};
-
-class TUnk7F15C568 : public TUnk7F15C428 {
-public:
-    TUnk7F15C568(AGenericProjectile *a_pOwner, TINT a_iUnk8, TINT a_iUnk4);
-    virtual ~TUnk7F15C568();
-    virtual TBOOL Unk7F15C7A4(const void *a_pPos, const void *a_pDir,
-                              TUnk7F15C448Result *a_pResult) = 0;
-};
-
-class TUnk7F15C994 : public TUnk7F15C428 {
-public:
-    TUnk7F15C994(AGenericProjectile *a_pOwner, TINT a_iUnk8, TINT a_iUnk4);
-    virtual ~TUnk7F15C994();
-    virtual TBOOL Unk7F15C7A4(const void *a_pPos, const void *a_pDir,
-                              TUnk7F15C448Result *a_pResult) = 0;
-};
+extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 TDEFINE_CLASS_NORUNTIME(AGenericProjectile, AProjectile, 0x0, 1);
 
-void AGenericProjectile::Unk7F15DC34(TUnk7F15C448Result *a_pResult) {}
-void AGenericProjectile::Unk7F15DC38(TUnk7F15C448Result *a_pResult) {}
-void AGenericProjectile::Unk7F15DC3C(TUnk7F15C448Result *a_pResult) {}
-void AGenericProjectile::Unk7F15DC40(TUnk7F15C448Result *a_pResult) {}
-
-void AGenericProjectile::Unk7F15D494(TUnk7F15C448Result *a_pResult)
+TUnk7F15C428::TUnk7F15C428(AGenericProjectile *a_pOwner, TINT a_iMask, TINT a_iFlags)
 {
-    Unk7F15D4B8(a_pResult->m_pUnk0);
+    m_pOwner = a_pOwner;
+    m_iFlags = a_iFlags;
+    m_iMask = a_iMask;
 }
 
-void AGenericProjectile::Unk7F15D7A8(void *a_pEvent, AGenericProjectile *a_pOwner)
+void TUnk7F15C428::Unk7F15C448(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
 {
-    if (a_pOwner->m_pUnk6C == a_pEvent)
-        a_pOwner->m_pUnk6C = TNULL;
+    if (TVector4::DistanceSq(a_rcFrom, a_rcTo) < g_fEpsilon)
+        return;
+    TUnk7F15C448Result oResult;
+    if (Unk7F15C7A4(a_rcFrom, a_rcTo, oResult)) {
+        if (oResult.m_pEntity) {
+            if (oResult.m_pEntity->GetFlags() & 0x10)
+                m_pOwner->OnHitPlayer(&oResult);
+            else if (oResult.m_pEntity->IsFlagged(0x20) == TTRUE)
+                m_pOwner->OnHitEnemy(&oResult);
+            else
+                m_pOwner->OnHitEntity(&oResult);
+        } else
+            m_pOwner->OnHitWorld(&oResult);
+    }
 }
 
-TUnk7F15C428::TUnk7F15C428(AGenericProjectile *a_pOwner, TINT a_iUnk8, TINT a_iUnk4)
+TBOOL TUnk7F15C568::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
 {
-    m_pUnk0 = a_pOwner;
-    m_iUnk4 = a_iUnk4;
-    m_iUnk8 = a_iUnk8;
+    TVector4 vDirection = a_rcTo - a_rcFrom;
+    TFLOAT fDistance = vDirection.NormaliseMag();
+    TVector4 vNormal;
+    TFLOAT fStep = 0.0f;
+    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(a_rcFrom, m_vHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep, TNULL,
+                                                                 TNULL, m_iMask, m_iFlags, 0x27);
+    if (pHit) {
+        a_rResult.m_pEntity = pHit->GetEntity();
+        a_rResult.m_vPosition = a_rcFrom + vDirection * fDistance;
+        a_rResult.m_vDirection = vNormal;
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
-TUnk7F15C758::~TUnk7F15C758() {}
-TUnk7F15C568::~TUnk7F15C568() {}
-TUnk7F15C994::~TUnk7F15C994() {}
+TUnk7F15C758::TUnk7F15C758(AGenericProjectile *a_pOwner, TFLOAT a_fRadius, TINT a_iMask, TINT a_iFlags)
+    : TUnk7F15C428(a_pOwner, a_iMask, a_iFlags), m_fRadius(a_fRadius)
+{
+}
+
+TBOOL TUnk7F15C758::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+{
+    TVector4 vDirection = a_rcTo - a_rcFrom;
+    TFLOAT fDistance = vDirection.NormaliseMag();
+    TVector4 vNormal;
+    TFLOAT fStep = 0.0f;
+    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D674(a_rcFrom, m_fRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
+                                                                 TNULL, m_iMask, m_iFlags, 0x27);
+    if (pHit) {
+        a_rResult.m_pEntity = pHit->GetEntity();
+        a_rResult.m_vPosition = a_rcFrom + vDirection * fDistance;
+        a_rResult.m_vDirection = vNormal;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F15C994::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+{
+    TVector4 vDirection = a_rcTo - a_rcFrom;
+    TFLOAT fDistance = vDirection.NormaliseMag();
+    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(a_rcFrom, vDirection, fDistance, TNULL, TNULL, m_iFlags, m_iMask, 0x27);
+    if (pHit) {
+        a_rResult.m_pEntity = pHit->GetEntity();
+        a_rResult.m_vPosition = a_rcFrom + vDirection * fDistance;
+        a_rResult.m_vDirection = TVector4::VEC_POSZ;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+AGenericProjectile::AGenericProjectile(TINT a_iType, TUnk7F15C428 *a_pCollision)
+    : m_fTime(-1.0f), m_fLifetime(8.0f), m_vPosition(TVector4::VEC_ZERO), m_vVelocity(TVector4::VEC_ZERO), m_vAcceleration(TVector4::VEC_ZERO),
+      m_pCollision(a_pCollision), m_iAttackType(0), m_iDamage(0), m_iRecoil(0), m_fRadius(0.0f),
+      m_uiProjectileFlags(FLAG_Collides | FLAG_HasLifetime), m_pEffect(TNULL)
+{
+    m_pData = &AProjectileManager::GetSingleton()->m_pData->m_aTypes[a_iType];
+    if (m_pData->m_szFlyingFX)
+        m_aFX[FX_Flying].Initialize(m_pData->m_szFlyingFX);
+    if (m_pData->m_szLaunchFX)
+        m_aFX[FX_Launch].Initialize(m_pData->m_szLaunchFX);
+    if (m_pData->m_szHitFX)
+        m_aFX[FX_Hit].Initialize(m_pData->m_szHitFX);
+}
+
+AGenericProjectile::~AGenericProjectile()
+{
+    if (m_pCollision)
+        delete m_pCollision;
+}
+
+void AGenericProjectile::Activate(ABaseEntity *a_pOwner)
+{
+    m_pOwner = a_pOwner;
+    m_fTime = 0.0f;
+    TMatrix44 oTransform = TMatrix44::IDENTITY;
+    if ((m_vVelocity == TVector4::VEC_ZERO) != TTRUE) {
+        TVector4 vDirection = m_vVelocity;
+        vDirection.Normalise();
+        if (TVector4::DotProduct3(vDirection, TVector4::VEC_NEGY) < 0.9f)
+            oTransform.LookAtDirection(vDirection, TVector4::VEC_NEGY);
+    }
+    oTransform.SetTranslation(m_vPosition);
+    if (m_pData->m_szLaunchFX)
+        m_aFX[FX_Launch].TriggerEffect(oTransform);
+    if (m_pData->m_szFlyingFX)
+        m_aFX[FX_Flying].TriggerEffect(oTransform);
+    if (m_pData->m_szParticleEffect && !HasFlag(FLAG_NoParticles))
+        StartParticleEffect();
+    m_uiFlags |= 1;
+}
+
+void AGenericProjectile::Tick(TFLOAT a_fDeltaTime)
+{
+    TBOOL bActive = TFALSE;
+    if (m_fTime >= 0.0f || !m_aFX[FX_Hit].IsFinished() || !m_aFX[FX_Flying].IsFinished() || !m_aFX[FX_Launch].IsFinished())
+        bActive = TTRUE;
+    if (bActive)
+        m_uiFlags |= 1;
+    else
+        m_uiFlags &= ~1;
+    if (m_fTime < 0.0f) {
+        m_aFX[FX_Hit].Update(a_fDeltaTime);
+        m_aFX[FX_Flying].Update(a_fDeltaTime);
+        m_aFX[FX_Launch].Update(a_fDeltaTime);
+        return;
+    }
+    if (HasFlag(FLAG_HasLifetime) == TTRUE) {
+        m_fTime += a_fDeltaTime;
+        if (m_fTime > m_fLifetime)
+            Deactivate(TTRUE);
+    }
+    m_vVelocity += m_vAcceleration * a_fDeltaTime;
+    TVector4 vOld = m_vPosition;
+    m_vPosition += m_vVelocity * a_fDeltaTime;
+    if (m_pCollision && HasFlag(FLAG_Collides) == TTRUE)
+        m_pCollision->Unk7F15C448(vOld, m_vPosition);
+    TMatrix44 oTransform = TMatrix44::IDENTITY;
+    oTransform.SetTranslation(m_vPosition);
+    m_aFX[FX_Flying].SetTransform(oTransform);
+    if (m_pEffect)
+        m_pEffect->SetTransform(oTransform);
+    m_aFX[FX_Flying].Update(a_fDeltaTime);
+    m_aFX[FX_Launch].Update(a_fDeltaTime);
+}
+
+void AGenericProjectile::Deactivate(TBOOL a_bExplode)
+{
+    if (a_bExplode && m_fTime >= 0.0f && m_pData->m_szHitFX) {
+        TMatrix44 oTransform = TMatrix44::IDENTITY;
+        oTransform.SetTranslation(m_vPosition);
+        m_aFX[FX_Hit].TriggerEffect(oTransform);
+    }
+    if (m_pData->m_szFlyingFX)
+        m_aFX[FX_Flying].StopInterrupt();
+    if (m_pEffect) {
+        m_pEffect->StopLooping();
+        m_pEffect->Stop();
+        m_pEffect = TNULL;
+    }
+    m_fTime = -1.0f;
+    m_fLifetime = 8.0f;
+    m_vVelocity = TVector4::VEC_ZERO;
+    m_vAcceleration = TVector4::VEC_ZERO;
+    m_iDamage = 0;
+    m_iRecoil = 0;
+    m_fRadius = 0.0f;
+    m_iAttackType = 0;
+    m_uiProjectileFlags &= ~FLAG_Unk4;
+}
+
+void AGenericProjectile::HitEntity(TUnk7F15C448Result *a_pHit)
+{
+    Damage(a_pHit->m_pEntity);
+}
+
+void AGenericProjectile::Damage(ABaseEntity *a_pEntity)
+{
+    TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
+    vDirection.NormaliseXZ();
+    TUnk7F1636E4 oHit(m_iAttackType, m_vPosition, m_iDamage, m_iRecoil, vDirection, HasFlag(FLAG_Unk4));
+    AEntityIOPacket oPacket(GetHitPacket(), &oHit);
+    a_pEntity->HandleEntityIO(m_pOwner, oPacket);
+}
+
+TINT AGenericProjectile::GetHitPacket()
+{
+    if (m_pOwner->GetFlags() & 0x10)
+        return 5;
+    return m_pOwner->IsFlagged(0x20) ? 6 : 7;
+}
+
+void AGenericProjectile::StartParticleEffect()
+{
+    if (m_pData->m_szParticleEffect && !m_pEffect && m_pData->m_iParticleEffect >= 0 && AStaticCVars::cvEnableParticles.GetBool() == TTRUE) {
+        TMatrix44 oTransform = TMatrix44::IDENTITY;
+        oTransform.SetTranslation(m_vPosition);
+        TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();
+        m_pEffect = pManager->StartEffect(pManager->GetEffect(m_pData->m_iParticleEffect));
+        if (m_pEffect) {
+            m_pEffect->SetFinishedCallback((TParticleEffectInstance::t_FinishedCallback)ParticleEffectFinished, this);
+            m_pEffect->SetTransform(oTransform);
+        }
+    }
+}
+
+void AGenericProjectile::ParticleEffectFinished(TParticleEffectInstance *a_pEffect, AGenericProjectile *a_pProjectile)
+{
+    if (a_pProjectile->m_pEffect == a_pEffect)
+        a_pProjectile->m_pEffect = TNULL;
+}
+
+void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
+{
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        if (m_pOwner == pEntity || !pEntity->Unk7F0C2974())
+            continue;
+        if (!pEntity->Unk7F0C2974()->IsInGroup(m_pOwner->GetCollisionMask()))
+            continue;
+        if ((m_pOwner->GetFlags() & 0x10) && !pEntity->IsFlagged(0x20) && !pEntity->IsFlagged(0x40))
+            continue;
+        if (m_pOwner->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10))
+            continue;
+        TVector4 vDirection = pEntity->GetPosition() - a_rcPosition;
+        TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fUnk68;
+        if (fDistance > m_fRadius)
+            continue;
+        vDirection.NormaliseXZ();
+        TUnk7F1636E4 oHit(m_iAttackType, GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, 0);
+        TINT iPacket;
+        if (m_pOwner->GetFlags() & 0x10)
+            iPacket = 5;
+        else
+            iPacket = m_pOwner->IsFlagged(0x20) ? 6 : 7;
+        AEntityIOPacket oPacket(iPacket, &oHit);
+        pEntity->HandleEntityIO(m_pOwner, oPacket);
+    }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AGenericProjectile_Stripped()
+{
+    return -1.0f;
+}

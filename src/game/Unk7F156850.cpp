@@ -8,12 +8,6 @@
 #include "game/AGenericProjectile.h"
 #include "game/AModelInstance.h"
 #include "game/APropCatapult.h"
-#include "game/TUnk7F15C758.h"
-
-// What a projectile hit.
-struct TUnk7F156850Hit {
-    TObject *m_pObject;
-};
 
 class AProjectileCoconutNuke : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -21,14 +15,14 @@ class AProjectileCoconutNuke : public AGenericProjectile {
 public:
     AProjectileCoconutNuke();
     virtual ~AProjectileCoconutNuke();
-    virtual void Unk05(TINT a_iUnk);
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk06(void *a_pUnk);
-    virtual void Unk07(void *a_pHit);
-    virtual void Unk08(void *a_pHit);
-    virtual void Unk09(void *a_pHit);
+    virtual void Deactivate(TBOOL a_bExplode);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
 
-    void Fire(TObject *a_pOwner, TFLOAT a_fRadius);
+    void Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     AModelInstance *m_pModel; // 0x2E0
@@ -52,56 +46,56 @@ AProjectileCoconutNuke::~AProjectileCoconutNuke()
     m_pModel = TNULL;
 }
 
-void AProjectileCoconutNuke::Fire(TObject *a_pOwner, TFLOAT a_fRadius)
+void AProjectileCoconutNuke::Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
 {
-    m_iUnk54 = 0;
-    m_iUnk58 = 4;
-    m_iUnk5C = 5;
-    m_uiUnk64 |= 0xC;
-    AGenericProjectile::Unk03(a_pOwner);
-    ((TUnk7F15C758 *)m_pUnk50)->m_fUnk10 = a_fRadius;
+    m_iAttackType = 0;
+    m_iDamage = 4;
+    m_iRecoil = 5;
+    m_uiProjectileFlags |= 0xC;
+    AGenericProjectile::Activate(a_pOwner);
+    ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fRadius;
     m_pModel->m_uiUnk5C |= 1;
     m_pModel->Update(0.1f);
-    m_pModel->Unk7F0268FC(m_vUnk20);
+    m_pModel->Unk7F0268FC(m_vPosition);
 }
 
-void AProjectileCoconutNuke::Unk05(TINT a_iUnk)
+void AProjectileCoconutNuke::Deactivate(TBOOL a_bExplode)
 {
     m_pModel->m_uiUnk5C &= ~1;
-    AGenericProjectile::Unk05(a_iUnk);
+    AGenericProjectile::Deactivate(a_bExplode);
 }
 
-void AProjectileCoconutNuke::Unk04(TFLOAT a_fDeltaTime)
+void AProjectileCoconutNuke::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Unk04(a_fDeltaTime);
-    m_pModel->Unk7F0268FC(m_vUnk20);
+    AGenericProjectile::Tick(a_fDeltaTime);
+    m_pModel->Unk7F0268FC(m_vPosition);
 }
 
-void AProjectileCoconutNuke::Unk06(void *a_pUnk)
+void AProjectileCoconutNuke::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
-    Unk05(1);
+    Deactivate(TTRUE);
 }
 
-void AProjectileCoconutNuke::Unk07(void *a_pHit)
+void AProjectileCoconutNuke::OnHitEnemy(TUnk7F15C448Result *a_pHit)
 {
-    AGenericProjectile::Unk7F15D494(a_pHit);
-    Unk05(1);
+    AGenericProjectile::HitEntity(a_pHit);
+    Deactivate(TTRUE);
 }
 
-void AProjectileCoconutNuke::Unk08(void *a_pHit)
+void AProjectileCoconutNuke::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
-    if (((TUnk7F156850Hit *)a_pHit)->m_pObject != GetUnk08()) {
-        m_iUnk58 = 0;
-        AGenericProjectile::Unk7F15D494(a_pHit);
-        Unk05(1);
+    if (a_pHit->m_pEntity != GetOwner()) {
+        m_iDamage = 0;
+        AGenericProjectile::HitEntity(a_pHit);
+        Deactivate(TTRUE);
     }
 }
 
-void AProjectileCoconutNuke::Unk09(void *a_pHit)
+void AProjectileCoconutNuke::OnHitEntity(TUnk7F15C448Result *a_pHit)
 {
-    if (!((TUnk7F156850Hit *)a_pHit)->m_pObject->IsA(&APropCatapult::ms_oClass)) {
-        AGenericProjectile::Unk7F15D494(a_pHit);
-        Unk05(1);
+    if (!a_pHit->m_pEntity->IsA(&APropCatapult::ms_oClass)) {
+        AGenericProjectile::HitEntity(a_pHit);
+        Deactivate(TTRUE);
     }
 }
 
