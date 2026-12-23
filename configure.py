@@ -591,7 +591,7 @@ config.libs = [
             Object(Matching, "game/AModel.cpp"),
             Object(Matching, "game/AModelFactory.cpp"),
             Object(NonMatching, "game/AModelInstance.cpp"),
-            Object(NonMatching, "game/Unk7F0278BC.cpp"),
+            Object(Matching, "game/Unk7F0278BC.cpp"),
             Object(Matching, "game/Unk7F0285E0.cpp"),
             Object(NonMatching, "game/Unk7F0289B8.cpp"),
             Object(Matching, "game/ACamera.cpp"),

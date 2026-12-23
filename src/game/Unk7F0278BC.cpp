@@ -37,6 +37,7 @@ ASoundBreakpointComponent::Sound::Sound(TINT a_iBreakpoint, TINT a_iEntry, TINT 
 typedef ASoundBreakpointComponent::Sounds Sounds;
 
 // Here, so that they come in this order.
+template void ATRBResourceFactory::Files::Push(ATRBResource *const &a_rcItem);
 template TINT Sounds::Size() const;
 template TINT Sounds::GetMaxSize() const;
 template void Sounds::PushBack(const ASoundBreakpointComponent::Sound &a_rItem);
