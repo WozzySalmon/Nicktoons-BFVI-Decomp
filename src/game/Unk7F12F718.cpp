@@ -25,7 +25,9 @@ public:
     void Pull() __asm__("fn_7F12F9BC");
     // Whether it can be aimed at.
     void SetTargetable(TBOOL a_bTargetable) __asm__("fn_7F12FCEC");
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
+    // Removed by the linker; their 0.0f and -1.0f are left.
+    TFLOAT UnkStripped0() TSTRIPPED;
+    TFLOAT UnkStripped() TSTRIPPED;
 
     // Its type's data.
     struct Data {
@@ -63,6 +65,8 @@ APropLever::APropLever()
 }
 
 APropLever::~APropLever() {}
+
+TFLOAT APropLever::UnkStripped0() { return 0.0f; }
 
 void APropLever::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 {
