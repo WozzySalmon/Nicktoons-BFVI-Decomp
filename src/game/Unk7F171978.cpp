@@ -27,7 +27,7 @@ public:
 
 class TMath {
 public:
-    static void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F16A050");
+    static void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 };
 
 TUINT32 TUtil::s_aiCRC32LUT[256];

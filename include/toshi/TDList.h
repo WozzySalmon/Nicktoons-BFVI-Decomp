@@ -46,7 +46,7 @@ public:
     ~TGenericDList() { RemoveAll(); }
 
     // Unlinks every node.
-    void RemoveAll() __asm__("fn_7F168BD4");
+    void RemoveAll();
 
     TNode *Begin() const { return m_oRoot.m_pNext; }
     TNode *End() const { return const_cast<TNode *>(&m_oRoot); }
@@ -127,7 +127,7 @@ public:
     };
 
     // Inserts the node after the nodes with the same or a lower priority.
-    void Insert(TNode *a_pNode) __asm__("fn_7F168C10");
+    void Insert(TNode *a_pNode);
 };
 
 template <class T>

@@ -398,7 +398,7 @@ TINT APlayerEntity::Unk7F10BA9C() { return 0x34; }
 void APlayerEntity::Unk7F104BF4() {}
 void APlayerEntity::Unk7F10C1A0() {}
 
-TINT fn_7F169F80(TFLOAT a_fValue) __asm__("fn_7F169F80");
+TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 void APlayerEntity::VfnUnk7F0FF3DC()
 {

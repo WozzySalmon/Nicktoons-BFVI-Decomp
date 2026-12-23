@@ -194,7 +194,7 @@ extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 extern const TWCHAR lbl_8004EC04[] __asm__("lbl_8004EC04");
 extern const TFLOAT lbl_8004EC30[] __asm__("lbl_8004EC30");
 extern TFLOAT powf(TFLOAT a_fBase, TFLOAT a_fExponent) __asm__("fn_7F1E8288");
-TINT fn_7F169F40(TFLOAT a_fValue) __asm__("fn_7F169F40");
+TINT fn_7F169F40(TFLOAT a_fValue) __asm__("Round__5TMathf");
 
 class TUnk7F05B768 : public TUnk7F18BD34 {
 public:
@@ -344,7 +344,7 @@ void TUnk7F05C2E8::fn_7F05CB0C(TINT a_iFlag)
 extern const TFLOAT lbl_8004F084[] __asm__("lbl_8004F084");
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 
-void fn_7F169C74(TFLOAT *a_pValue) __asm__("fn_7F169C74");
+void fn_7F169C74(TFLOAT *a_pValue) __asm__("NormaliseAngle__5TMathRf");
 
 class TUnk7F0602A0 : public TUnk7F18BD34 {
 public:
@@ -418,7 +418,7 @@ extern const TFLOAT lbl_8004E8C8[] __asm__("lbl_8004E8C8");
 extern const TFLOAT lbl_8004E8CC[] __asm__("lbl_8004E8CC");
 extern const TFLOAT lbl_8004E984[] __asm__("lbl_8004E984");
 
-TINT fn_7F169F80(TFLOAT a_fValue) __asm__("fn_7F169F80");
+TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 void TUnk7F05CFEC::fn_7F05D1E8(TINT *a_p1, TINT *a_p2, TINT *a_p3, TFLOAT a_fValue)
 {

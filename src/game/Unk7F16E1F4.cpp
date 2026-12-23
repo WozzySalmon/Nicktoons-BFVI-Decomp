@@ -19,7 +19,7 @@ extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F1E7C20(TFLOAT a_fY, TFLOAT a_fX);
 extern "C" TFLOAT fn_7F1E79F4(TFLOAT a_fValue);
-void fn_7F16A050(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F16A050");
+void fn_7F16A050(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // Three globals built in the file's static initialiser. The first is
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the

@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 753 | 47.3 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 533 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1587 | 98.9 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1598 | 99.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 402 | 25.7 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1246 | 78.1 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1333 | 85.2 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
@@ -455,40 +455,40 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1056` — loop tested at the top and ending `b top` (not rotated): put the exit in the body's `else break;`
 - `loops_branches_sched.md:1065` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read
 - `loops_branches_sched.md:1065` — A constant hoisted out of a loop in the original: an inline sets it into a local early (longer lifetime); a global stored in a loop: through an inline setter (lifetime 3) it is hoisted
-- `loops_branches_sched.md:1094` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
-- `loops_branches_sched.md:1096` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
-- `loops_branches_sched.md:1103` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
-- `loops_branches_sched.md:1118` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
-- `loops_branches_sched.md:1136` — Registers of values live across a loop swapped, same code: the loop was longer before cross-jumping (duplicate `else if` bodies); global-alloc priority is cut to an integer, ties go by pseudo number
-- `loops_branches_sched.md:1161` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
-- `loops_branches_sched.md:1182` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
-- `loops_branches_sched.md:1197` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie; a constructor counts as non-`void`, a struct returned through the hidden `r3` pointer does not
-- `loops_branches_sched.md:1223` — stores through a pointer before loads of a local: the pointer had no alias base in sched1 (set twice, loaded, or a call result); `this`-based pointers let the stack loads go first
-- `loops_branches_sched.md:1241` — the natural no-base pointer: an inline member called on a member object (`m_oX.SetAttachment(7, 7)`, `m_v == a` through an inline `operator==`): the inline's `this` copy has no pointer flag, so accesses through it stay in order with stack loads/stores; the reverse (load moved above stack stores in the original): use a reference local to the member (`T &r = m_oX;`)
-- `loops_branches_sched.md:1278` — A loop field store with its own pointer register (`addi r28,r1,0x3c`, `stfs f,0(r28)`) next to the `&a[i]` argument: written `(a + i)->w = x` (`a[i].w` gives `stfsx` with a counter, a reference folds it into `12(rP)`)
+- `loops_branches_sched.md:1105` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
+- `loops_branches_sched.md:1107` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
+- `loops_branches_sched.md:1114` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
+- `loops_branches_sched.md:1129` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
+- `loops_branches_sched.md:1147` — Registers of values live across a loop swapped, same code: the loop was longer before cross-jumping (duplicate `else if` bodies); global-alloc priority is cut to an integer, ties go by pseudo number
+- `loops_branches_sched.md:1172` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
+- `loops_branches_sched.md:1193` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
+- `loops_branches_sched.md:1208` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie; a constructor counts as non-`void`, a struct returned through the hidden `r3` pointer does not
+- `loops_branches_sched.md:1234` — stores through a pointer before loads of a local: the pointer had no alias base in sched1 (set twice, loaded, or a call result); `this`-based pointers let the stack loads go first
+- `loops_branches_sched.md:1252` — the natural no-base pointer: an inline member called on a member object (`m_oX.SetAttachment(7, 7)`, `m_v == a` through an inline `operator==`): the inline's `this` copy has no pointer flag, so accesses through it stay in order with stack loads/stores; the reverse (load moved above stack stores in the original): use a reference local to the member (`T &r = m_oX;`)
+- `loops_branches_sched.md:1289` — A loop field store with its own pointer register (`addi r28,r1,0x3c`, `stfs f,0(r28)`) next to the `&a[i]` argument: written `(a + i)->w = x` (`a[i].w` gives `stfsx` with a counter, a reference folds it into `12(rP)`)
 - `loops_branches_sched.md:1280` (new) — The next vertex `i == 2 ? 0 : i + 1`: `iNext = i + 1; if (i == 2) iNext = 0;` gives the index select + `lwzx`; inside the subscript it becomes a pointer select
-- `loops_branches_sched.md:1295` — a compare nothing uses: a jump deleted by the last jump pass (after sched2 `delete_computation` keeps the compare); identical if/else calls were not cross-jumped
+- `loops_branches_sched.md:1306` — a compare nothing uses: a jump deleted by the last jump pass (after sched2 `delete_computation` keeps the compare); identical if/else calls were not cross-jumped
 - `loops_branches_sched.md:1306` — A loop keeping every `lis` inside and tests sharing one body (`beq` into it): `Size()` in the test and the vector read through its owner (phony loop); a three-way `||` ends CSE's block at its body (label with two uses), write each test its own `else if`
-- `loops_branches_sched.md:1325` — A second `p ? p->a : 0` test reuses the first's load and compare (no reload): CSE skip-blocks; read the field through one more inline accessor (OPCODE's `Container::GetNbEntries()`)
+- `loops_branches_sched.md:1336` — A second `p ? p->a : 0` test reuses the first's load and compare (no reload): CSE skip-blocks; read the field through one more inline accessor (OPCODE's `Container::GetNbEntries()`)
 - `loops_branches_sched.md:1336` — Pointer copy before a counted loop's entry test instead of after: `p[i]` instead of `*p++` (strength reduction sets it in the preheader)
 - `loops_branches_sched.md:1336` — Early test's `return TFALSE` placed after the final return's code: `if (x) { ...; return y; } return TFALSE;`
-- `loops_branches_sched.md:1348` — An assignment's `this != &other` test hoisted out of a loop into a saved CR (`mfcr` before, `mtcrf` inside): `Iterator itNext = ++it;`, not `++it; Iterator itNext = it;`
-- `loops_branches_sched.md:1361` — Original enters a `while` loop with `b TEST`, here the test is copied to the top: compute other values before the test so the copy gets the bottom test's registers (the last jump pass merges it back)
+- `loops_branches_sched.md:1359` — An assignment's `this != &other` test hoisted out of a loop into a saved CR (`mfcr` before, `mtcrf` inside): `Iterator itNext = ++it;`, not `++it; Iterator itNext = it;`
+- `loops_branches_sched.md:1372` — Original enters a `while` loop with `b TEST`, here the test is copied to the top: compute other values before the test so the copy gets the bottom test's registers (the last jump pass merges it back)
 - `loops_branches_sched.md:1372` — One lock release, result in a saved register, failures as `beq NEXT; b FAIL`: `{ bResult = TFALSE; goto end; }` at each failure
-- `loops_branches_sched.md:1380` — A later loop's pointer in an earlier loop's register and allocated last: the source reused the earlier variable
-- `loops_branches_sched.md:1380` — Calls before `return 1` merged into one (cross-jumped) where the original has `bl X; b L` each and one `li r3,1` at the end: make the success return the last statement (`if (blocked) { ...; return -1; } return 1;`); a struct copy from a local read straight from the frame came from an inline helper
-- `loops_branches_sched.md:1402` — A store after an in-loop `if`/`else` whose constant the original hoists and whose branches share their last call: write the store at the end of each branch (PRE's multi-set high half blocks loop motion and cross-jumping)
-- `loops_branches_sched.md:1417` — Local addresses kept in a count-down loop (`subic.; bne`): plain `for (i = 0; i < n; i++)` with no `if (n > 0)` guard (the guard gives PRE a preheader to hoist them into)
-- `loops_branches_sched.md:1432` — Two `fsubs` of the same difference, constant reloaded later: `x = 1.0f; x -= t;` for each (the self-assignment invalidates CSE's entry)
-- `loops_branches_sched.md:1440` — Two count-down loops where you have one loop with an invariant `if` inside: the `if` was outside two loops (no unswitching in ProDG)
+- `loops_branches_sched.md:1391` — A later loop's pointer in an earlier loop's register and allocated last: the source reused the earlier variable
+- `loops_branches_sched.md:1391` — Calls before `return 1` merged into one (cross-jumped) where the original has `bl X; b L` each and one `li r3,1` at the end: make the success return the last statement (`if (blocked) { ...; return -1; } return 1;`); a struct copy from a local read straight from the frame came from an inline helper
+- `loops_branches_sched.md:1413` — A store after an in-loop `if`/`else` whose constant the original hoists and whose branches share their last call: write the store at the end of each branch (PRE's multi-set high half blocks loop motion and cross-jumping)
+- `loops_branches_sched.md:1428` — Local addresses kept in a count-down loop (`subic.; bne`): plain `for (i = 0; i < n; i++)` with no `if (n > 0)` guard (the guard gives PRE a preheader to hoist them into)
+- `loops_branches_sched.md:1443` — Two `fsubs` of the same difference, constant reloaded later: `x = 1.0f; x -= t;` for each (the self-assignment invalidates CSE's entry)
+- `loops_branches_sched.md:1451` — Two count-down loops where you have one loop with an invariant `if` inside: the `if` was outside two loops (no unswitching in ProDG)
 - `loops_branches_sched.md:1451` — Guard before a `for` loop: write it as the loop's own test (same operands and order) so the duplicated top test folds into it and invariant compares are hoisted
-- `loops_branches_sched.md:1463` — Early exits all branching to one `mr r3,rN` before the epilogue: `goto done;` to the one `return bHit;` (a `return` loads the constant CSE knows), later code in one block
-- `loops_branches_sched.md:1473` — `li r3,K` before a null test, then the call, in a loop: `iResult = K; if (p) iResult = f(p); return iResult;`
-- `loops_branches_sched.md:1473` — The last if's block first in the original, swapped here: jump.c swaps two return arms; assign a result variable in both arms instead
-- `loops_branches_sched.md:1489` — a condition re-tested from its saved CR between sibling blocks: flat `if (a && b)` / `if (a && c)` tests, not nested ifs
-- `loops_branches_sched.md:1489` — an index multiply recomputed in the loop for one statement, taken from before the loop for another: a built-in subscript (`v.Data()[k]`), not an inline `operator[]` (one register set twice blocks CSE and loop motion)
-- `loops_branches_sched.md:1514` — a compare kept in cr3 across calls and early returns jumping to one shared `li r3,1`: several `return TTRUE` checks written as one `||` condition (CSE follows into the next test)
-- `loops_branches_sched.md:1537` — an empty `do {} while (0)` or a dead test (`if (!s.IsEmpty()) {}`) ends CSE's path and matches some near misses, but this build's release TASSERT is compiled out completely (calls too): a hint about the pass, not source
+- `loops_branches_sched.md:1474` — Early exits all branching to one `mr r3,rN` before the epilogue: `goto done;` to the one `return bHit;` (a `return` loads the constant CSE knows), later code in one block
+- `loops_branches_sched.md:1484` — `li r3,K` before a null test, then the call, in a loop: `iResult = K; if (p) iResult = f(p); return iResult;`
+- `loops_branches_sched.md:1484` — The last if's block first in the original, swapped here: jump.c swaps two return arms; assign a result variable in both arms instead
+- `loops_branches_sched.md:1500` — a condition re-tested from its saved CR between sibling blocks: flat `if (a && b)` / `if (a && c)` tests, not nested ifs
+- `loops_branches_sched.md:1500` — an index multiply recomputed in the loop for one statement, taken from before the loop for another: a built-in subscript (`v.Data()[k]`), not an inline `operator[]` (one register set twice blocks CSE and loop motion)
+- `loops_branches_sched.md:1525` — a compare kept in cr3 across calls and early returns jumping to one shared `li r3,1`: several `return TTRUE` checks written as one `||` condition (CSE follows into the next test)
+- `loops_branches_sched.md:1548` — an empty `do {} while (0)` or a dead test (`if (!s.IsEmpty()) {}`) ends CSE's path and matches some near misses, but this build's release TASSERT is compiled out completely (calls too): a hint about the pass, not source
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

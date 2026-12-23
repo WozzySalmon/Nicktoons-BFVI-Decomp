@@ -75,7 +75,7 @@ void TUnk7F0A29F4::Unk7F0A2A0C()
 }
 
 TFLOAT fn_7F169D50(TFLOAT a_fValue) __asm__("Gain075__5TMathf");
-TFLOAT fn_7F169E44(TFLOAT a_fA, TFLOAT a_fB) __asm__("fn_7F169E44");
+TFLOAT fn_7F169E44(TFLOAT a_fA, TFLOAT a_fB) __asm__("Gain__5TMathff");
 
 TFLOAT TUnk7F0A29F4::Unk7F0A2AD8(TFLOAT a_fValue)
 {

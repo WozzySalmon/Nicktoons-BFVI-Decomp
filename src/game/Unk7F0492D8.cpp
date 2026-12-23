@@ -39,7 +39,7 @@ extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 
 void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
-TINT fn_7F169F80(TFLOAT a_fValue) __asm__("fn_7F169F80");
+TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 class ACountdownState : public AGameState {
     TDECLARE_CLASS();

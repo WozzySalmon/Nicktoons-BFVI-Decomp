@@ -161,7 +161,7 @@ void TUnk7F2AF838::Main()
 }
 
 // TMath::FloorToInt and TQuaternion::Lerp (fast slerp)
-TINT fn_7F169F80(TFLOAT a_fValue) __asm__("fn_7F169F80");
+TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 void fn_7F16E704(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress) __asm__("Nlerp__11TQuaternionR11TQuaternionRC11TQuaternionT2f");
 
 template <class T>

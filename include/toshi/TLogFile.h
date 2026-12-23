@@ -14,13 +14,13 @@ public:
     ~TLogFile();
 
     // Writes the type counts ("%s count = %d\n") and closes the file.
-    void Close() __asm__("fn_7F169594");
+    void Close();
     // Sets the indentation string from m_iLevel (0 to 30 tabs).
     void RecalcLevel();
     void Print(const TCHAR *a_szFormat, ...);
     // Writes one line: the line number, the type and the two strings, then
     // the formatted text.
-    void Log(TUtil::LogType a_eType, const TCHAR *a_szStr1, const TCHAR *a_szStr2, const TCHAR *a_szFormat, ...) __asm__("fn_7F169710");
+    void Log(TUtil::LogType a_eType, const TCHAR *a_szStr1, const TCHAR *a_szStr2, const TCHAR *a_szFormat, ...);
 
     // Left out of the game (see above); only their strings are left.
     void Create(const TCHAR *a_szFileName, const TCHAR *a_szStr2);

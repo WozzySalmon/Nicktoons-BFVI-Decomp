@@ -22,3 +22,13 @@ block_relocations:
 # In a table of 16-bit values (8004 800B 8012 8018...): equals 0x8004800B,
 # inside ASpriteShaderHAL's vtable.
 - source: .data:0x800A4A60
+
+# The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
+# through a symbol; dtk only finds relocations into sections.
+add_relocations:
+- source: .vmtext:0x7F1694D0
+  type: ha
+  target: __OSBusClock
+- source: .vmtext:0x7F1694E4
+  type: l
+  target: __OSBusClock

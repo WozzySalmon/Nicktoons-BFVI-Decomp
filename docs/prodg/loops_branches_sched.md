@@ -1068,6 +1068,17 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   into the variable. Reading `a_rString.m_pBuffer[iPos]` directly loads
   into the variable's register.
 
+## A loop with two exits where only the first exit is at the bottom
+
+- **`b start` into the loop, the second exit's test at the top, the first
+  exit's at the bottom (`TApplication::Execute`):** the same rotation, but
+  the scan for the last exit stops after 30 insns, so the second exit has to
+  come later than that. Inline calls count (each adds copies), so the
+  accessor matters: `TKernelInterface::GetSingleton()->...` twice pushes the
+  second exit past the limit; a plain global `g_pKernel` leaves both within
+  it and the loop isn't rotated. Unite's file has the odd
+  `while (Update(), OnUpdate(...))` form because it uses the plain global.
+
 ## A constant hoisted out of a loop because an inline sets it early
 
 - **The original keeps a constant (`lis r18,0xFF00; ori r18,r18,0xFF`)

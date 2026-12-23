@@ -14,12 +14,9 @@ public:
     ~THPTimer();
 
     void Reset();
-    void Update() __asm__("fn_7F1694A8");
-    TFLOAT GetDelta() const;
+    void Update();
+    TFLOAT GetDelta() const { return m_fDelta; }
     TUINT32 GetRaw32() { return fn_8001B5F0(); }
-
-    static TBOOL ms_bUseFixedDelta;
-    static TFLOAT ms_fFixedDelta;
 
     TFLOAT m_fCurrent;       // 0x0: seconds since the time base started
     TUINT32 m_uiOldTime;     // 0x4

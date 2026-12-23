@@ -8110,3 +8110,56 @@ SetMotor__24TInputGCDeviceControllerRCQ224TInputGCDeviceController12MotorCommand
 StopMotorHard__24TInputGCDeviceController	game/Unk7F18A844	7F18B224	claude	2026-12-22	matched	ported or rewritten, linked
 ReadPads__24TInputGCDeviceController	game/Unk7F18A844	7F18B24C	claude	2026-12-22	matched	ported or rewritten, linked
 ResetPads__24TInputGCDeviceController	game/Unk7F18A844	7F18B284	claude	2026-12-22	matched	ported or rewritten, linked
+fn_7F16BAB8	game/Unk7F16995C	7F16BAB8	claude	2026-12-22	parked	TMath::SweptSphereVsTriangle: 735 vs 735 insns, 536 differ, registers only. Same blocker as Unite's: GCSE puts &oEdgePlane and &vecCircleCenter in saved registers before the vertex loop; the original forms them at each call. Tried: distance written out/inline, late rcEdgeNormal, TVector4 overload, named end point (228 variants).
+__12TUnk7F168878	game/Unk7F168878	7F168878	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F168878	game/Unk7F168878	7F1688BC	claude	2026-12-22	matched	ported from Unite or rewritten
+__12TApplication	game/Unk7F1688EC	7F1688EC	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TApplication	game/Unk7F1688EC	7F168940	claude	2026-12-22	matched	ported from Unite or rewritten
+Execute__12TApplication	game/Unk7F1688EC	7F168990	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__12TApplicationPCciPPc	game/Unk7F1688EC	7F168A20	claude	2026-12-22	matched	ported from Unite or rewritten
+OnDestroy__12TApplication	game/Unk7F1688EC	7F168AC0	claude	2026-12-22	matched	ported from Unite or rewritten
+TDebug_FinalPrintf__FPCce	game/Unk7F168B10	7F168B10	claude	2026-12-22	matched	ported from Unite or rewritten
+RemoveAll__13TGenericDList	game/Unk7F168BD4	7F168BD4	claude	2026-12-22	matched	ported from Unite or rewritten
+Insert__15TGenericPriListPQ215TGenericPriList5TNode	game/Unk7F168BD4	7F168C10	claude	2026-12-22	matched	ported from Unite or rewritten
+DeinitialiseAll__9TFreeList	game/Unk7F168EA4	7F168EA4	claude	2026-12-22	matched	ported from Unite or rewritten
+__9TFreeListUiiiPCc	game/Unk7F168EA4	7F168EE8	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F28EA14__9TFreeList	game/Unk7F168EA4	7F168F58	claude	2026-12-22	matched	ported from Unite or rewritten
+DefaultItemHashFunc__10THashTablePvii	game/Unk7F168FC4	7F168FC4	claude	2026-12-22	matched	ported from Unite or rewritten
+DefaultItemCompareFunc__10THashTablePvT1i	game/Unk7F168FC4	7F169010	claude	2026-12-22	matched	ported from Unite or rewritten
+__10THashTable	game/Unk7F168FC4	7F169038	claude	2026-12-22	matched	ported from Unite or rewritten
+_._10THashTable	game/Unk7F168FC4	7F169070	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__10THashTable	game/Unk7F168FC4	7F1691A8	claude	2026-12-22	matched	ported from Unite or rewritten
+Find__10THashTablePv	game/Unk7F168FC4	7F16922C	claude	2026-12-22	matched	ported from Unite or rewritten
+Insert__10THashTablePv	game/Unk7F168FC4	7F1693D0	claude	2026-12-22	matched	ported from Unite or rewritten
+Reset__8THPTimer	game/Unk7F169434	7F16948C	claude	2026-12-22	matched	ported from Unite or rewritten
+Update__8THPTimer	game/Unk7F169434	7F1694A8	claude	2026-12-22	matched	ported from Unite or rewritten
+_._8TLogFile	game/Unk7F169554	7F169554	claude	2026-12-22	matched	ported from Unite or rewritten
+Close__8TLogFile	game/Unk7F169554	7F169594	claude	2026-12-22	matched	ported from Unite or rewritten
+Print__8TLogFilePCce	game/Unk7F169554	7F16961C	claude	2026-12-22	matched	ported from Unite or rewritten
+Log__8TLogFileQ25TUtil7LogTypePCcN22e	game/Unk7F169554	7F169710	claude	2026-12-22	matched	ported from Unite or rewritten
+RecalcLevel__8TLogFile	game/Unk7F169554	7F1698B4	claude	2026-12-22	matched	ported from Unite or rewritten
+RayVsCircle3D__5TMathRC8TVector4N21fRfT5	game/Unk7F16995C	7F16995C	claude	2026-12-22	matched	ported from Unite or rewritten
+LineVsLine2D__5TMathRC8TVector2N31Rf	game/Unk7F16995C	7F169ABC	claude	2026-12-22	matched	ported from Unite or rewritten
+LerpTowards__5TMathfff	game/Unk7F16995C	7F169BA0	claude	2026-12-22	matched	ported from Unite or rewritten
+NormaliseAngle__5TMathRf	game/Unk7F16995C	7F169C74	claude	2026-12-22	matched	ported from Unite or rewritten
+Clip__5TMathRfff	game/Unk7F16995C	7F169D00	claude	2026-12-22	matched	ported from Unite or rewritten
+Gain075__5TMathf	game/Unk7F16995C	7F169D50	claude	2026-12-22	matched	ported from Unite or rewritten
+Gain__5TMathff	game/Unk7F16995C	7F169E44	claude	2026-12-22	matched	ported from Unite or rewritten
+Bias__5TMathff	game/Unk7F16995C	7F169EC8	claude	2026-12-22	matched	ported from Unite or rewritten
+Round__5TMathf	game/Unk7F16995C	7F169F40	claude	2026-12-22	matched	ported from Unite or rewritten
+FloorToInt__5TMathf	game/Unk7F16995C	7F169F80	claude	2026-12-22	matched	ported from Unite or rewritten
+CeilToInt__5TMathf	game/Unk7F16995C	7F169FE8	claude	2026-12-22	matched	ported from Unite or rewritten
+SinCos__5TMathfRfT2	game/Unk7F16995C	7F16A050	claude	2026-12-22	matched	ported from Unite or rewritten
+AngleBetweenXZ__5TMathRC8TVector4T1	game/Unk7F16995C	7F16A09C	claude	2026-12-22	matched	ported from Unite or rewritten
+HermitePosition__5TMathR8TVector4RC8TVector4N32f	game/Unk7F16995C	7F16A0E0	claude	2026-12-22	matched	ported from Unite or rewritten
+ConeVsSphere__5TMathRC8TVector4N21fff	game/Unk7F16995C	7F16A354	claude	2026-12-22	matched	ported from Unite or rewritten
+RayVsAABB__5TMathRC8TVector4N31Rf	game/Unk7F16995C	7F16A4B4	claude	2026-12-22	matched	ported from Unite or rewritten
+RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector4Rf	game/Unk7F16995C	7F16A5FC	claude	2026-12-22	matched	ported from Unite or rewritten
+SweptAABBVsTriangle__5TMathRC8TVector4N21PCPC8TVector4Rf	game/Unk7F16995C	7F16A7B8	claude	2026-12-22	matched	ported from Unite or rewritten
+GetSweptSegmentTriangleEdgeDirs__5TMathPCPC8TVector4P8TVector4	game/Unk7F16995C	7F16AE58	claude	2026-12-22	matched	ported from Unite or rewritten
+SweptSegmentVsTriangle__5TMathRC8TVector4T1fT1PCPC8TVector4T5Rf	game/Unk7F16995C	7F16AF00	claude	2026-12-22	matched	ported from Unite or rewritten
+TriangleNormalCounterClockwise__5TMathR8TVector3RC8TVector3N22	game/Unk7F16995C	7F16B3CC	claude	2026-12-22	matched	ported from Unite or rewritten
+TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector4	game/Unk7F16995C	7F16B478	claude	2026-12-22	matched	ported from Unite or rewritten
+IsPointInTriangle__5TMathRC8TVector4N31	game/Unk7F16995C	7F16B524	claude	2026-12-22	matched	ported from Unite or rewritten
+SphereVsLine__5TMathRC8TVector4fT1T1PiPfT6	game/Unk7F16995C	7F16B718	claude	2026-12-22	matched	ported from Unite or rewritten
+DistancePointToLineSq__5TMathRC8TVector4N21R8TVector4	game/Unk7F16995C	7F16B8E4	claude	2026-12-22	matched	ported from Unite or rewritten
