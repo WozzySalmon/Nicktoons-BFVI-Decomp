@@ -54,7 +54,7 @@ void ATurretBob::Unk7F0C29BC(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Squirt:
-        m_pBubbles->Unk7F11A31C();
+        m_pBubbles->EndStream();
         break;
     case STATE_End:
     case STATE_Thrown:
@@ -126,7 +126,7 @@ TBOOL ATurretBob::ReadStick(TVector4 &a_rvDirection)
 void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
     AVisibleEntity::Unk7F0C210C(a_fDeltaTime);
-    m_pBubbles->Unk7F11A328(a_fDeltaTime);
+    m_pBubbles->Update(a_fDeltaTime);
     switch (m_iUnk0C) {
     case STATE_Idle:
         if (IsLeavePressed() == TTRUE) {
@@ -149,7 +149,7 @@ void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
             oMatrix.Unk7F293218(m_fPitch);
             TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
-            m_pBubbles->Unk7F119C9C(oNozzle.GetTranslation(), vDirection);
+            m_pBubbles->Squirt(oNozzle.GetTranslation(), vDirection);
         }
         TVector4 vDirection = TVector4::VEC_ZERO;
         if (ReadStick(vDirection) == TTRUE) {

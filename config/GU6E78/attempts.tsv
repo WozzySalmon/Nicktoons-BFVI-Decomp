@@ -10141,3 +10141,10 @@ HandleEntityIO__10ATurretBobP11ABaseEntityRC15AEntityIOPacket	game/Unk7F118F90	7
 IsLeavePressed__10ATurretBob	game/Unk7F118F90	7F11932C	claude	2026-12-23	matched	real class, from the asm
 IsSquirtPressed__10ATurretBob	game/Unk7F118F90	7F119358	claude	2026-12-23	matched	real class, from the asm
 ReadStick__10ATurretBobR8TVector4	game/Unk7F118F90	7F1193D4	claude	2026-12-23	matched	real class, from the asm
+FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	claude	2026-12-23	parked	FRAMEGAP: 2 unused vectors (0x48, 0x58) before the loop; with them 15 differ: li r3,0 for the hit entity and r23/r24
+Unk7F0C211C__10ATurretBob	game/Unk7F118F90	7F1190CC	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C210C__10ATurretBobf	game/Unk7F118F90	7F1194DC	claude	2026-12-23	matched	real class, from the asm
+__12TUnk7F119B44P11ABaseEntityffii	game/Unk7F119B44	7F119B44	claude	2026-12-23	matched	real class, from the asm
+GetFreeStream__12TUnk7F119B44	game/Unk7F119B44	7F119C54	claude	2026-12-23	matched	real class, from the asm
+Squirt__12TUnk7F119B44RC8TVector4T1	game/Unk7F119B44	7F119C9C	claude	2026-12-23	matched	real class, from the asm
+Update__12TUnk7F119B44f	game/Unk7F119B44	7F11A328	claude	2026-12-23	matched	real class, from the asm

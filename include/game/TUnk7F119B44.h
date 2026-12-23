@@ -3,39 +3,52 @@
 
 #include "toshi/TVector4.h"
 
-class ATurretBob;
+class ABaseEntity;
 
-// The bubbles that ATurretBob squirts (0x24 bytes). Code in
-// game/Unk7F119B44.cpp.
-struct TUnk7F119B44Frame {
-    TVector4 m_oVec00;
-    TVector4 m_oVec10;
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-    TUINT8 m_aUnk28[0x18];
-    TFLOAT Unk7F172698(const TVector4 &a_rcVec) __asm__("Unk7F299154__C8TVector4RC8TVector4");
-};
-
+// The streams of bubbles that ATurretBob squirts (0x24 bytes): each is a piece
+// of a parabola that flies on. Code in game/Unk7F119B44.cpp.
 class TUnk7F119B44 {
 public:
-    TUnk7F119B44(ATurretBob *a_pOwner, TFLOAT a_fUnk04, TFLOAT a_fUnk08, TINT a_iUnk0C, TINT a_iUnk10);
-    ~TUnk7F119B44();
-    void Unk7F11A31C();
-    void Unk7F119C9C(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    TINT Unk7F119C54() __asm__("fn_7F119C54");
-    void Unk7F119D10(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
-    void Unk7F11A328(TFLOAT a_fDeltaTime) __asm__("fn_7F11A328"); // its Tick
-    void Unk7F119DE0(TUnk7F119B44Frame *a_pFrame) __asm__("fn_7F119DE0");
+    enum {
+        NUM_STREAMS = 30,
+        NO_STREAM = 255
+    };
 
-    void *m_pOwner;
-    TFLOAT m_fUnk04;
-    TFLOAT m_fUnk08;
-    TINT m_iUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-    TINT m_iUnk18;
-    TINT m_iUnk1C;
-    TUnk7F119B44Frame *m_pFrames;
+    // A stream (0x40 bytes).
+    struct Stream {
+        Stream() {}
+
+        TVector4 m_vDirection; // 0x00
+        TVector4 m_vStart;     // 0x10
+        TFLOAT m_fFront;       // 0x20: how long the first bubble has flown
+        TFLOAT m_fBack;        // 0x24: and the last one
+        TFLOAT m_fHitTime;     // 0x28: when the front hits something
+        TFLOAT m_fTimer;       // 0x2C: until it looks again what it will hit
+        ABaseEntity *m_pHit;   // 0x30: what it hits, or TNULL
+    };
+
+    TUnk7F119B44(ABaseEntity *a_pOwner, TFLOAT a_fSpeed, TFLOAT a_fGravity, TINT a_iDamage, TINT a_iRecoil);
+    ~TUnk7F119B44();
+
+    // The index of a stream that has ended, or -1.
+    TINT GetFreeStream();
+    // Goes on with the stream, or starts another one if it turned.
+    void Squirt(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection);
+    void StartStream(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection);
+    // Works out what a stream will hit, and when.
+    void FindHit(Stream *a_pStream);
+    void EndStream();
+    void Update(TFLOAT a_fDeltaTime);
+
+    ABaseEntity *m_pOwner; // 0x00
+    TFLOAT m_fSpeed;       // 0x04
+    TFLOAT m_fGravity;     // 0x08
+    TINT m_iDamage;        // 0x0C
+    TINT m_iRecoil;        // 0x10
+    TBOOL m_bAllEnded;     // 0x14
+    TINT m_iCurrent;       // 0x18: the one it squirts now, or NO_STREAM
+    TINT m_iNumStreams;    // 0x1C
+    Stream *m_pStreams;    // 0x20
 };
 
 #endif
