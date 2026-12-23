@@ -178,7 +178,7 @@ TBOOL TUnk8013558C::HasController(const TUnk80135098Controller &a_rcController)
 
 APlayerEntity *TUnk8013558C::GetFreeCharacter()
 {
-    for (Characters::Iterator it = m_oUnk24.Begin(); it != m_oUnk24.End(); ++it) {
+    for (CharacterIterator it = m_oUnk24.Begin(); it != m_oUnk24.End(); ++it) {
         if (it.Value()->m_pEntry == TNULL)
             return it.Value();
     }
@@ -197,7 +197,7 @@ void TUnk8013558C::ChangeCharacter(APlayerEntity *a_pFrom, APlayerEntity *a_pTo)
 
 void TUnk8013558C::ReplaceCharacter(APlayerEntity *a_pOld, APlayerEntity *a_pNew)
 {
-    Characters::Iterator it = m_oUnk24.Find(a_pOld);
+    CharacterIterator it = m_oUnk24.Find(a_pOld);
     m_oUnk24.Erase(it);
     AddCharacter(a_pNew);
     ChangeCharacter(a_pOld, a_pNew);

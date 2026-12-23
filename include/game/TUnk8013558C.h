@@ -15,8 +15,9 @@ class APlayerEntity;
 // game/Unk7F10D2DC.cpp.
 class TUnk8013558C : public TUnkSingletonBase<TUnk8013558C> {
 public:
-    typedef T2DynamicVector<TUnk7F10E30CEntry *> Players;
     typedef T2DynamicVector<APlayerEntity *> Characters;
+    typedef Characters::Iterator CharacterIterator;
+    typedef T2DynamicVector<TUnk7F10E30CEntry *> Players;
 
     enum {
         MAX_PLAYERS = 2,
