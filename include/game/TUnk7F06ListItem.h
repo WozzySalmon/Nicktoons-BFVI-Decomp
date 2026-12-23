@@ -38,8 +38,8 @@ public:
     virtual void Unk7F06F264() __asm__("fn_7F06F264");
     virtual void Unk7F06F1E8() __asm__("fn_7F06F1E8");
     virtual void Unk7F06EA30() __asm__("fn_7F06EA30");
-    virtual void Unk7F0748A4() __asm__("Unk7F0748A4__12TUnk7F0741EC");
-    virtual void Unk7F0748A8() __asm__("Unk7F0748A8__12TUnk7F0741EC");
+    virtual void Unk7F0748A4() __asm__("Unk7F0748A4__12TUnk7F07347C");
+    virtual void Unk7F0748A8() __asm__("Unk7F0748A8__12TUnk7F07347C");
     virtual void Unk7F06E5F4() __asm__("fn_7F06E5F4");
     virtual void Unk7F06F370() __asm__("Unk7F06F370__12TUnk7F06F088");
     virtual void Unk7F06F30C() __asm__("fn_7F06F30C");

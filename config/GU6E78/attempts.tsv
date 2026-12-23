@@ -11280,3 +11280,25 @@ ShowCurrentSection__12TUnk7F067F80	game/Unk7F067F80	7F068148	claude	2026-12-23	m
 Tick__12TUnk7F0748ACf	game/Unk7F0748AC	7F074904	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 Render__12TUnk7F0748AC	game/Unk7F0748AC	7F074948	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 __13A2GUIMaterial	game/Unk7F074B54	7F074BC4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+UpdateHorizontal__12TUnk7F07347Ciiiiif	game/Unk7F07347C	7F073920	claude	2026-12-23	parked	5 registers: the load of m_bSmallSections is in r0 and the index in r11 in the original (swapped here); 14 forms and a permuter run tried
+UpdateVertical__12TUnk7F07347Ciiiiif	game/Unk7F07347C	7F073BBC	claude	2026-12-23	parked	5 registers: the load of m_bSmallSections is in r0 and the index in r11 in the original (swapped here); 14 forms and a permuter run tried
+UpdateCorner__12TUnk7F07347Ciiiiii	game/Unk7F07347C	7F073E70	claude	2026-12-23	parked	FRAMEGAP: 8 unused bytes after avUVs, the same as in Unite's Unk7F21ACAC (matches there only with an unused TVector2)
+__12TUnk7F0720E8	game/Unk7F07209C	7F07209C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk7F0720E8	game/Unk7F07209C	7F0720E8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Init__12TUnk7F0720E8ff	game/Unk7F07209C	7F072138	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Show__12TUnk7F0720E8PCUsP9T2GUIFontf	game/Unk7F07209C	7F072198	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Tick__12TUnk7F0720E8f	game/Unk7F07209C	7F072280	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+IsOnScreen__12TUnk7F0720E8	game/Unk7F07209C	7F07235C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk7F07347C	game/Unk7F07347C	7F07375C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+ShowFrame__12TUnk7F07347Ci	game/Unk7F07347C	7F073868	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+GetCornerSize__12TUnk7F07347CRfT1	game/Unk7F07347C	7F074150	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Render__12TUnk7F07347C	game/Unk7F07347C	7F0741EC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetDimensions__12TUnk7F07347Cff	game/Unk7F07347C	7F0745FC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetStyle__12TUnk7F07347CPC17TUnk7F07347CStyle	game/Unk7F07347C	7F07461C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetAlpha__12TUnk7F07347Cf	game/Unk7F07347C	7F0747E0	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F07488C__12TUnk7F07347C	game/Unk7F07347C	7F07488C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F074890__12TUnk7F07347C	game/Unk7F07347C	7F074890	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetEnabled__12TUnk7F07347Ci	game/Unk7F07347C	7F074894	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F07489C__12TUnk7F07347C	game/Unk7F07347C	7F07489C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F0748A4__12TUnk7F07347C	game/Unk7F07347C	7F0748A4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F0748A8__12TUnk7F07347C	game/Unk7F07347C	7F0748A8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference

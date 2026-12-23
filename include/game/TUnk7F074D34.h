@@ -33,8 +33,8 @@ public:
     virtual void UnkSlot19();
     virtual void UnkSlot20();
     virtual void ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY);
-    virtual void UnkSlot22();
-    virtual void UnkSlot23();
+    virtual void SetClip(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TFLOAT a_fBottom);
+    virtual void ResetClip();
 
     TUINT8 m_aUnkC[0x18];
 };

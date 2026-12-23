@@ -14,9 +14,9 @@ class TUnk7F06B4D4 : public TUnk7F18BD34 {
 public:
     TUnk7F06B4D4() __asm__("fn_7F06B4D4");
     virtual ~TUnk7F06B4D4();
-    virtual void Unk7F07461C(void *a_pArg) __asm__("fn_7F07461C");
-    virtual void Unk7F07488C() __asm__("Unk7F07488C__12TUnk7F0741EC");
-    virtual void Unk7F074890() __asm__("Unk7F074890__12TUnk7F0741EC");
+    virtual void Unk7F07461C(void *a_pArg) __asm__("SetStyle__12TUnk7F07347CPC17TUnk7F07347CStyle");
+    virtual void Unk7F07488C() __asm__("Unk7F07488C__12TUnk7F07347C");
+    virtual void Unk7F074890() __asm__("Unk7F074890__12TUnk7F07347C");
     virtual void Unk7F06BF5C(TBOOL a_bUnk) __asm__("fn_7F06BF5C");
     // Whether an answer has been chosen (GetUnk140 is which).
     virtual TBOOL Unk7F06CBE0() __asm__("fn_7F06CBE0");
@@ -42,7 +42,7 @@ public:
     TUnk7F06E174 *fn_7F06BC10(TINT a_iArg1, TINT a_iArg2, void *a_pArg3, void *a_pArg4) __asm__("fn_7F06BC10");
     void Unk7F06BF38(TINT a_iArg);
     void Unk7F06C0E4(TINT a_iArg) __asm__("fn_7F06C0E4");
-    void Unk7F0745FC(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("Unk7F0745FC__12TUnk7F0741ECff");
+    void Unk7F0745FC(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetDimensions__12TUnk7F07347Cff");
     TINT GetUnk134() const { return m_iUnk134; }
     TINT GetUnk140() const { return m_iUnk140; }
     TINT GetUnk25C() const { return m_iUnk25C; }

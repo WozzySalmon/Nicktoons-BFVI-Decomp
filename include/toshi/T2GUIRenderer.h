@@ -34,8 +34,8 @@ public:
     virtual void UnkSlot19() = 0;
     virtual void UnkSlot20() = 0;
     virtual void ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY) = 0;
-    virtual void UnkSlot22() = 0;
-    virtual void UnkSlot23() = 0;
+    virtual void SetClip(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TFLOAT a_fBottom) = 0;
+    virtual void ResetClip() = 0;
 
     // The characters T2GUIFont draws white, because they have colours of their
     // own (button pictures?): a bit for each.

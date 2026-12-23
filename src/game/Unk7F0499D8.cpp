@@ -114,12 +114,12 @@ void ACreditsMenuState::OnInsertion()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     for (TINT i = 0; i < NUM_LINES; i++) {
-        m_aLines[i].Unk7F072138(fWidth, fScreenHeight);
+        m_aLines[i].Init(fWidth, fScreenHeight);
         pRoot->AddChildTail(&m_aLines[i]);
     }
 
     TINT iStyle = *m_oStyles.GetNext();
-    m_aLines[m_iLine].Unk7F072198(T2Locale::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fGap);
+    m_aLines[m_iLine].Show(T2Locale::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fGap);
     m_aLines[m_iLine].SetColour(m_aStyles[iStyle].m_uiColour);
     m_aLines[m_iLine].SetScale(m_aStyles[iStyle].m_fScale);
     m_aLines[m_iLine].GetDimensions(m_fWidth, m_fHeight);
@@ -157,10 +157,10 @@ TBOOL ACreditsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     } else if (m_oStyles.IsAtEnd()) {
         if (!m_aLines[m_iLine].IsVisible())
             bDone = TTRUE;
-    } else if (m_aLines[m_iLine].Unk7F07235C()) {
+    } else if (m_aLines[m_iLine].IsOnScreen()) {
         m_iLine = (m_iLine + 1) % NUM_LINES;
         TINT iStyle = *m_oStyles.GetNext();
-        m_aLines[m_iLine].Unk7F072198(T2Locale::ms_pSingleton->GetString(++m_iText), m_aStyles[iStyle].m_pFont, m_fHeight - m_aStyles[iStyle].m_fGap);
+        m_aLines[m_iLine].Show(T2Locale::ms_pSingleton->GetString(++m_iText), m_aStyles[iStyle].m_pFont, m_fHeight - m_aStyles[iStyle].m_fGap);
         m_aLines[m_iLine].SetColour(m_aStyles[iStyle].m_uiColour);
         m_aLines[m_iLine].SetScale(m_aStyles[iStyle].m_fScale);
         m_aLines[m_iLine].GetDimensions(m_fWidth, m_fHeight);
