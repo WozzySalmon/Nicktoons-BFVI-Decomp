@@ -3,12 +3,6 @@
 
 #include "game/AEnemyBehaviour.h"
 
-// A turf grunt as its behaviour and schedule need it.
-class TUnk7F164580Owner : public AEnemy {
-public:
-    TINT m_iUnk1F0; // 0x1F0: it's still hidden or on guard
-};
-
 // The base of the turf grunts' behaviour (code in game/Unk7F162148.cpp).
 class TUnk7F164580 : public AEnemyBehaviour {
 public:

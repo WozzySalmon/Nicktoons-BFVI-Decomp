@@ -9968,3 +9968,25 @@ _._12ADamnBirdEgg	game/Unk7F0E722C	7F0E734C	claude	2026-12-23	matched	real AEnem
 Update__12ADamnBirdEggf	game/Unk7F0E722C	7F0E73A0	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 SetState__12ADamnBirdEggi	game/Unk7F0E722C	7F0E7588	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 GetBirdPosition__12ADamnBirdEggR8TVector4	game/Unk7F0E722C	7F0E77A8	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+Attack__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E86A8	claude	2026-12-23	parked	6 instructions: order of the argument moves for the first CrossProduct; tried operand/scope/inline variants and a permuter run
+CreateTObject__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E84AC	claude	2026-12-23	matched	real AEnemy subclass
+CreateTObjectInPlace__14AOozeTurfGruntPv	game/Unk7F0E84A0	7F0E84FC	claude	2026-12-23	matched	real AEnemy subclass
+Unk7F0C211C__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	real AEnemy subclass
+Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	real AEnemy subclass
+CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	real AEnemy subclass
+CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	real AEnemy subclass
+GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	real AEnemy subclass
+CreateTObject__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E84AC	claude	2026-12-23	matched	x
+CreateTObjectInPlace__14AOozeTurfGruntPv	game/Unk7F0E84A0	7F0E84FC	claude	2026-12-23	matched	x
+Unk7F0C211C__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	x
+Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	x
+CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	x
+CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	x
+GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	x
+CreateTObject__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E84AC	claude	2026-12-23	matched	real AEnemy subclass
+CreateTObjectInPlace__14AOozeTurfGruntPv	game/Unk7F0E84A0	7F0E84FC	claude	2026-12-23	matched	real AEnemy subclass
+Unk7F0C211C__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8548	claude	2026-12-23	matched	real AEnemy subclass
+Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matched	real AEnemy subclass
+CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	real AEnemy subclass
+CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	real AEnemy subclass
+GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	real AEnemy subclass

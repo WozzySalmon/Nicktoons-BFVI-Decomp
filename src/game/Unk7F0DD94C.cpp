@@ -1,5 +1,6 @@
 // An ATurfGruntMelee: its behaviour (ATurfGruntMeleeBehaviour).
 #include <new>
+#include "game/ATurfGrunt.h"
 #include "game/ATurfGruntMeleeBehaviour.h"
 
 ATurfGruntMeleeBehaviour::ATurfGruntMeleeBehaviour(ABaseEntity *a_pEntity)
@@ -11,14 +12,14 @@ ATurfGruntMeleeBehaviour::~ATurfGruntMeleeBehaviour() {}
 
 TINT ATurfGruntMeleeBehaviour::SelectIdleSchedule()
 {
-    if (((TUnk7F164580Owner *)m_pOwner)->m_iUnk1F0 == 0)
+    if (((ATurfGrunt *)m_pOwner)->m_bHidden == TFALSE)
         return TUnk7F164580::SelectIdleSchedule();
     return AEnemySchedule::ENEMYSCHEDULE_Hidden;
 }
 
 TINT ATurfGruntMeleeBehaviour::SelectAttackSchedule()
 {
-    if (((TUnk7F164580Owner *)m_pOwner)->m_iUnk1F0 == 0)
+    if (((ATurfGrunt *)m_pOwner)->m_bHidden == TFALSE)
         return TUnk7F164580::SelectAttackSchedule();
     return AEnemySchedule::ENEMYSCHEDULE_Spawn;
 }

@@ -1,30 +1,36 @@
 #ifndef GAME_ATURFGRUNT_H
 #define GAME_ATURFGRUNT_H
 
-#include "game/AEnemyStandIn.h"
+#include "game/AEnemy.h"
 
-// A grunt enemy (abstract base of ATurfGruntMelee); its code is in
-// game/Unk7F0DCEC8.cpp.
+// The base of the grunts that come out of the turf (0x200 bytes, abstract):
+// hidden until something wakes it up. Code in game/Unk7F0DCEC8.cpp.
 class ATurfGrunt : public AEnemy {
     TDECLARE_CLASS();
 
 public:
+    enum {
+        STATE_Hidden = 19,
+        STATE_Appear = 20
+    };
+
     ATurfGrunt();
     virtual ~ATurfGrunt();
 
-    virtual void Unk7F0DD190(TINT a_iUnk);
-    virtual void Unk7F0DD0F4(TINT a_iUnk);
-    virtual void Unk7F0DD050(TINT a_iUnk);
-    virtual void Unk7F0DD0A8();
-    virtual void Unk7F0DCF60(TINT a_iUnk, TBOOL a_bUnk);
-    virtual TBOOL Unk7F0DD01C();
-    virtual void Unk7F0DD1C4();
-    virtual TBOOL Unk7F0DD1E8();
-    virtual void Unk7F0DD208();
-    virtual TBOOL Unk7F0DD2C4();
+    virtual void Unk7F0C29BC(TINT a_iState);
+    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual void StartStatesForTask(TINT a_eTask);
+    virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime);
+    // a_bUnk: it stays hidden.
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual TBOOL IsInvulnerable();
+    virtual void InitTask28State();
+    virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
+    virtual void InitHiddenState();
+    virtual TBOOL UpdateHiddenState(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk1F0;        // 0x1F0
-    TUINT8 m_aUnk1F4[0xc]; // 0x1F4..0x1FF
+    TBOOL m_bHidden;       // 0x1F0: it's still hidden
+    TUINT8 m_aUnk1F4[0xC];
 };
 
 #endif

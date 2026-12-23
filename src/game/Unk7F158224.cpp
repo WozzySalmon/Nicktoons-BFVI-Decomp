@@ -5,18 +5,12 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "game/ABaseEntity.h"
-#include "game/AGenericProjectile.h"
+#include "game/AProjectileGroundEruption.h"
+#include "game/ATurfGruntMelee.h"
 #include "game/TUnk7F07DB04.h"
-#include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F15C758.h"
 #include "game/TUnk8013558C.h"
-
-class ATurfGruntMelee : public ABaseEntity {
-public:
-    // How far its eruption reaches.
-    TFLOAT Unk7F0DD5F8();
-};
 
 inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
 {
@@ -25,32 +19,6 @@ inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
         bFlag = TFALSE;
     return bFlag;
 }
-
-class AProjectileGroundEruption : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    enum { NUM_EFFECTS = 5 };
-
-    AProjectileGroundEruption(const TCHAR *a_szEffect = "FXC_TurfGruntMelee", TINT a_iType = 5);
-    virtual ~AProjectileGroundEruption();
-    virtual void Unk03(void *a_pOwner);
-    virtual void Unk05(TINT a_iUnk);
-    virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk08(void *a_pHit);
-
-    TBOOL FollowGround(TFLOAT a_fDeltaTime);
-    void Erupt();
-    void Stop(TINT a_iUnk);
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-
-    AFXCompositionInstance m_aEffects[NUM_EFFECTS]; // 0x2E0
-    TINT m_iEffect;                       // 0x6F0: the last one started
-    TFLOAT m_fTimeLeft;                   // 0x6F4
-    TFLOAT m_fDistance;                   // 0x6F8: since the last eruption
-    TBOOL m_bStopped;                     // 0x6FC
-    TUINT8 m_aUnk700[0x10];
-};
 
 extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");

@@ -1,5 +1,6 @@
 // An ATurfGruntMelee: its schedules (ATurfGruntMeleeSchedule).
 #include <new>
+#include "game/ATurfGrunt.h"
 #include "game/ATurfGruntMeleeBehaviour.h"
 
 ATurfGruntMeleeSchedule::ATurfGruntMeleeSchedule(ABaseEntity *a_pEntity)
@@ -12,7 +13,7 @@ ATurfGruntMeleeSchedule::~ATurfGruntMeleeSchedule() {}
 void ATurfGruntMeleeSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     if (a_eTask == 28)
-        ((TUnk7F164580Owner *)m_pOwner)->m_iUnk1F0 = 0;
+        ((ATurfGrunt *)m_pOwner)->m_bHidden = TFALSE;
     AEnemySchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
 }
 
