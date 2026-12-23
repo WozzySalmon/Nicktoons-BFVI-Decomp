@@ -11,6 +11,7 @@
 #include "toshi/TRenderInterface.h"
 #include "game/GXColor.h"
 #include "game/TUnk7F18585C.h"
+#include "game/GXDraw.h"
 
 class ASpriteMaterial;
 class ASpriteMesh;
@@ -26,66 +27,6 @@ public:
 
     static ASpriteShader *ms_pSingleton __asm__("lbl_80135160");
 };
-
-union GXFIFOData {
-    TFLOAT m_fValue;
-    TUINT32 m_uiValue;
-};
-
-struct GXFIFO {
-    TUINT8 m_aUnk[0x8000];
-    GXFIFOData m_oData;
-};
-
-struct TUnk30 {
-    TFLOAT m_af[3][4];
-};
-
-static inline void GXPosition3f32(const TFLOAT a_fX, const TFLOAT a_fY, const TFLOAT a_fZ)
-{
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX;
-    pFIFO->m_oData.m_fValue = a_fY;
-    pFIFO->m_oData.m_fValue = a_fZ;
-}
-
-static inline void GXColor1u32(const TUINT32 a_uiColour)
-{
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_uiValue = a_uiColour;
-}
-
-static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
-{
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fS;
-    pFIFO->m_oData.m_fValue = a_fT;
-}
-
-void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
-void fn_8003EB54(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003EB54");
-void fn_8003EBF4(TINT a_iUnk) __asm__("fn_8003EBF4");
-void fn_8003BAF4(TINT a_iUnk) __asm__("fn_8003BAF4");
-void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
-void fn_8003A55C() __asm__("fn_8003A55C");
-void fn_80039CD4(TINT a_i0, TINT a_i1) __asm__("fn_80039CD4");
-void fn_8003A594(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003A594");
-void fn_8003E66C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E66C");
-void fn_8003C96C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TINT a_i6)
-    __asm__("fn_8003C96C");
-void fn_8003E6C0(TINT a_i0) __asm__("fn_8003E6C0");
-void fn_8003C930(TINT a_i0) __asm__("fn_8003C930");
-void fn_8003DCDC(TINT a_i0, TINT a_i1) __asm__("fn_8003DCDC");
-void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
-void fn_8003ADCC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
-    __asm__("fn_8003ADCC");
-void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E170");
-void fn_8003E74C(TINT a_i0) __asm__("fn_8003E74C");
-void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
-void fn_8003C760(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C760");
-void fn_8003C848(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C848");
-void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
-void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 
 extern const TVector2 lbl_80136360[] __asm__("_8TVector2.VEC_ZERO");
 
@@ -486,25 +427,25 @@ void ASpriteShader::Unk7F035254(const TFLOAT a_fX1, const TFLOAT a_fY1, const TF
     }
 
     fn_8003B8D4(0x98, 0, 3);
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX1;
-    pFIFO->m_oData.m_fValue = a_fY1;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fU1;
-    pFIFO->m_oData.m_fValue = a_fV1;
-    pFIFO->m_oData.m_fValue = a_fX2;
-    pFIFO->m_oData.m_fValue = a_fY2;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fU2;
-    pFIFO->m_oData.m_fValue = a_fV2;
-    pFIFO->m_oData.m_fValue = a_fX3;
-    pFIFO->m_oData.m_fValue = a_fY3;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fU3;
-    pFIFO->m_oData.m_fValue = a_fV3;
+    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
+    pRegisters->m_oFIFO.m_fValue = a_fX1;
+    pRegisters->m_oFIFO.m_fValue = a_fY1;
+    pRegisters->m_oFIFO.m_fValue = a_fZ;
+    pRegisters->m_oFIFO.m_uiValue = uiColour;
+    pRegisters->m_oFIFO.m_fValue = a_fU1;
+    pRegisters->m_oFIFO.m_fValue = a_fV1;
+    pRegisters->m_oFIFO.m_fValue = a_fX2;
+    pRegisters->m_oFIFO.m_fValue = a_fY2;
+    pRegisters->m_oFIFO.m_fValue = a_fZ;
+    pRegisters->m_oFIFO.m_uiValue = uiColour;
+    pRegisters->m_oFIFO.m_fValue = a_fU2;
+    pRegisters->m_oFIFO.m_fValue = a_fV2;
+    pRegisters->m_oFIFO.m_fValue = a_fX3;
+    pRegisters->m_oFIFO.m_fValue = a_fY3;
+    pRegisters->m_oFIFO.m_fValue = a_fZ;
+    pRegisters->m_oFIFO.m_uiValue = uiColour;
+    pRegisters->m_oFIFO.m_fValue = a_fU3;
+    pRegisters->m_oFIFO.m_fValue = a_fV3;
     fn_8003E718(1, 3, 0);
 }
 
@@ -707,15 +648,15 @@ void ASpriteShader::Unk7F036010(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
     fn_8003E718(0, 3, 0);
     fn_8003B8D4(0xB0, 0, 2);
 
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX1;
-    pFIFO->m_oData.m_fValue = a_fY1;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fX2;
-    pFIFO->m_oData.m_fValue = a_fY2;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
+    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
+    pRegisters->m_oFIFO.m_fValue = a_fX1;
+    pRegisters->m_oFIFO.m_fValue = a_fY1;
+    pRegisters->m_oFIFO.m_fValue = a_fZ;
+    pRegisters->m_oFIFO.m_uiValue = uiColour;
+    pRegisters->m_oFIFO.m_fValue = a_fX2;
+    pRegisters->m_oFIFO.m_fValue = a_fY2;
+    pRegisters->m_oFIFO.m_fValue = a_fZ;
+    pRegisters->m_oFIFO.m_uiValue = uiColour;
     fn_8003E718(1, 3, 1);
 }
 

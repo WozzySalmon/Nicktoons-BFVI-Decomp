@@ -2,11 +2,11 @@
 #define TOSHI_TVIEWPORT_H
 
 #include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
 
 // The render context's viewport parameters (the part TViewport reads).
 // The full TRenderContext is 0x3D0 bytes; only the parameters at 0x14 are
 // needed here.
-class TMatrix44;
 class TPlane;
 
 class TRenderContext {
@@ -27,6 +27,8 @@ public:
 
     TUINT8 m_aUnk00[0x14];
     VIEWPORTPARAMS m_oParams; // 0x14
+    TUINT8 m_aUnk2C[0x24];
+    TMatrix44 m_oModelView;   // 0x50
 };
 
 class TViewport {

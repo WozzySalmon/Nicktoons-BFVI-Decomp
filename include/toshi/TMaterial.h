@@ -7,7 +7,10 @@ class TRegMaterial;
 class TShader;
 
 class TMaterial : public TObject {
+    TDECLARE_CLASS();
+
 public:
+    TMaterial();
     virtual ~TMaterial();
     virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");
     virtual TBOOL Create() __asm__("Create__9TMaterial");

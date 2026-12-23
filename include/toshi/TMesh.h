@@ -37,4 +37,11 @@ public:
     TUINT32 m_State;
 };
 
+inline TMesh::TMesh()
+{
+    m_pMaterial = TNULL;
+    m_pOwnerShader = TNULL;
+    m_State = 0;
+}
+
 #endif

@@ -7930,3 +7930,39 @@ OnUpdate__27ABonusLevelPlayerReadyStatef	game/Unk7F059C64	7F05A068	claude	2026-1
 OnActivate__27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F05A104	claude	2026-12-22	matched	written with the shared menu state headers
 OnDeactivate__27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F05A16C	claude	2026-12-22	matched	written with the shared menu state headers
 Unk7F1842D4__12TUnk7F2B38EC	game/Unk7F184240	7F1842D4	claude	2026-12-22	matched	written with the shared menu state headers
+fn_7F035254	game/Unk7F034D04	7F035254	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+fn_7F036010	game/Unk7F034D04	7F036010	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__11ALineShader	game/Unk7F036ED4	7F036F40	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+_._11ALineShader	game/Unk7F036ED4	7F036F80	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Create__11ALineShader	game/Unk7F036ED4	7F036FB4	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__13ALineMaterial	game/Unk7F036ED4	7F036FD4	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__9ALineMesh	game/Unk7F036ED4	7F037040	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+_._9ALineMesh	game/Unk7F036ED4	7F03708C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+FlushLines__11ALineShader	game/Unk7F036ED4	7F037210	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Unk18__11ALineShader	game/Unk7F036ED4	7F037214	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+GetShaderPrefix__11ALineShader	game/Unk7F036ED4	7F037218	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Render__9ALineMesh	game/Unk7F036ED4	7F037224	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+CreateTObject__16ALineMaterialHAL	game/Unk7F037284	7F037300	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+CreateTObjectInPlace__16ALineMaterialHALPv	game/Unk7F037284	7F037350	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+CreateTObject__12ALineMeshHAL	game/Unk7F037284	7F0373A8	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+CreateTObjectInPlace__12ALineMeshHALPv	game/Unk7F037284	7F0373F8	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__14ALineShaderHAL	game/Unk7F037284	7F037444	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Create__14ALineShaderHAL	game/Unk7F037284	7F037480	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+AddLineDirect__14ALineShaderHALRC8TVector3T1UlUl	game/Unk7F037284	7F0374E4	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__12TUnk7F043D8CiPCciiP10AGameState	game/Unk7F043D8C	7F043D8C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+_._12TUnk7F043D8C	game/Unk7F043D8C	7F043DF0	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Unk7F042DC0__12TUnk7F043D8Ci	game/Unk7F043D8C	7F043E54	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+SetText__12TUnk7F043D8Ci	game/Unk7F043D8C	7F043E9C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__25ATerrainLoadingStallState	game/Unk7F043F4C	7F043FBC	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+_._25ATerrainLoadingStallState	game/Unk7F043F4C	7F044014	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+OnActivate__25ATerrainLoadingStallState	game/Unk7F043F4C	7F044064	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+OnDeactivate__25ATerrainLoadingStallState	game/Unk7F043F4C	7F0440C8	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+OnUpdate__25ATerrainLoadingStallStatef	game/Unk7F043F4C	7F04411C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+__8ACounter	game/Unk7F11E940	7F11E9B0	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+_._8ACounter	game/Unk7F11E940	7F11EA40	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Unk7F0C27F4__8ACounter	game/Unk7F11E940	7F11EAD8	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Unk7F0C23A4__8ACounterP12TUnk7F069E78	game/Unk7F11E940	7F11EAFC	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Unk7F0EE25C__8ACounterPvP9TUnkEvent	game/Unk7F11E940	7F11EB4C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+Size__Ct15T2DynamicVector1ZUi	game/Unk7F11E940	7F11EC28	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+PushBack__t15T2DynamicVector1ZUiRCUi	game/Unk7F11E940	7F11EC30	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile
+_._t15T2DynamicVector1ZUi	game/Unk7F11E940	7F11ED2C	claude	2026-12-22	matched	written with shared headers; GX FIFO writes are volatile

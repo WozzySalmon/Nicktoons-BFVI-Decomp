@@ -1,0 +1,73 @@
+#ifndef GAME_GXDRAW_H
+#define GAME_GXDRAW_H
+
+#include "toshi/TMatrix44.h"
+#include "game/GXColor.h"
+
+// What the drawing code needs of Nintendo's GX library: writing vertices to
+// the graphics FIFO, and the functions of main.dol it calls (they keep their
+// address names).
+union GXFIFOData {
+    TFLOAT m_fValue;
+    TUINT32 m_uiValue;
+};
+
+// The hardware registers from 0xCC000000. The write-gather pipe is one, so
+// every write to it counts.
+struct GXRegisters {
+    TUINT8 m_aUnk0000[0x8000];
+    volatile GXFIFOData m_oFIFO; // 0x8000
+};
+
+
+struct TUnk30 {
+    TFLOAT m_af[3][4];
+};
+
+static inline void GXPosition3f32(const TFLOAT a_fX, const TFLOAT a_fY, const TFLOAT a_fZ)
+{
+    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
+    pRegisters->m_oFIFO.m_fValue = a_fX;
+    pRegisters->m_oFIFO.m_fValue = a_fY;
+    pRegisters->m_oFIFO.m_fValue = a_fZ;
+}
+
+static inline void GXColor1u32(const TUINT32 a_uiColour)
+{
+    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
+    pRegisters->m_oFIFO.m_uiValue = a_uiColour;
+}
+
+static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
+{
+    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
+    pRegisters->m_oFIFO.m_fValue = a_fS;
+    pRegisters->m_oFIFO.m_fValue = a_fT;
+}
+
+void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
+void fn_8003EB54(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003EB54");
+void fn_8003EBF4(TINT a_iUnk) __asm__("fn_8003EBF4");
+void fn_8003BAF4(TINT a_iUnk) __asm__("fn_8003BAF4");
+void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
+void fn_8003A55C() __asm__("fn_8003A55C");
+void fn_80039CD4(TINT a_i0, TINT a_i1) __asm__("fn_80039CD4");
+void fn_8003A594(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003A594");
+void fn_8003E66C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E66C");
+void fn_8003C96C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TINT a_i6)
+    __asm__("fn_8003C96C");
+void fn_8003E6C0(TINT a_i0) __asm__("fn_8003E6C0");
+void fn_8003C930(TINT a_i0) __asm__("fn_8003C930");
+void fn_8003DCDC(TINT a_i0, TINT a_i1) __asm__("fn_8003DCDC");
+void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
+void fn_8003ADCC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+    __asm__("fn_8003ADCC");
+void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E170");
+void fn_8003E74C(TINT a_i0) __asm__("fn_8003E74C");
+void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
+void fn_8003C760(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C760");
+void fn_8003C848(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C848");
+void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
+void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
+
+#endif

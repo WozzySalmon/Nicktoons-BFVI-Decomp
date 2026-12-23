@@ -1,67 +1,10 @@
-// Registers classes ALineShaderHAL, ALineMaterialHAL and ALineMeshHAL.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F037284-0x7F037874: ALineShaderHAL, ALineMaterialHAL and ALineMeshHAL.
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TSingleton.h"
-#include "toshi/TMesh.h"
-#include "toshi/TMaterial.h"
-
-class TVector3;
-class TRegMaterial;
-
-class TShader : public TObject {
-public:
-    virtual ~TShader();
-    virtual void OnDestroy() __asm__("OnDestroy__7TShader");
-    virtual void Flush() __asm__("Flush__7TShader");
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create() __asm__("Create__7TShader");
-    virtual TBOOL Validate() __asm__("Validate__7TShader");
-    virtual void Invalidate() __asm__("Invalidate__7TShader");
-    virtual void *Unk10() __asm__("fn_7F037218");
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    TUINT32 m_State;
-    TShader *m_pNextShader;
-};
-
-class ALineShader : public TShader, public TSingleton<ALineShader> {
-public:
-    virtual ~ALineShader();
-    virtual TBOOL Create() __asm__("fn_7F036FB4");
-    virtual TMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
-    virtual TMesh *CreateMesh(const TCHAR *a_szName) = 0;
-    virtual void FlushLines() __asm__("fn_7F037210");
-    virtual void AddLines(const TVector3 *a_pStarts, const TVector3 *a_pEnds, const TUINT32 *a_pStartColours,
-                          const TUINT32 *a_pEndColours, TINT a_iNumLines) = 0;
-    virtual void AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
-                               TUINT32 a_uiEndColour) = 0;
-    virtual void AddTriangle(const TVector3 *a_pVertices, TUINT32 a_uiColour) = 0;
-    virtual void Unk18() __asm__("fn_7F037214");
-
-    ALineShader() __asm__("fn_7F036F40");
-
-    static TClass ms_oClass;
-};
-
-class ALineMaterial : public TMaterial {
-public:
-    virtual ~ALineMaterial();
-    ALineMaterial() __asm__("fn_7F036FD4");
-
-    static TClass ms_oClass;
-};
-
-class ALineMesh : public TMesh {
-public:
-    virtual ~ALineMesh();
-    virtual TBOOL Render() __asm__("fn_7F037224");
-
-    ALineMesh() __asm__("fn_7F037040");
-
-    static TClass ms_oClass;
-};
+#include "toshi/TRenderInterface.h"
+#include "toshi/TVector3.h"
+#include "toshi/TViewport.h"
+#include "game/ALineShader.h"
+#include "game/GXDraw.h"
 
 class ALineShaderHAL : public ALineShader {
     TDECLARE_CLASS();
@@ -69,7 +12,7 @@ class ALineShaderHAL : public ALineShader {
 public:
     virtual ~ALineShaderHAL() {};
 
-    ALineShaderHAL() __asm__("fn_7F037444");
+    ALineShaderHAL();
 
     virtual void StartFlush();
     virtual void EndFlush();
@@ -94,11 +37,20 @@ inline void ALineShaderHAL::AddLines(const TVector3 *a_pStarts, const TVector3 *
 
 class ALineMaterialHAL : public ALineMaterial {
     TDECLARE_CLASS();
+
+public:
+    ALineMaterialHAL() TSTRIPPED; // only used inline
 };
 
 class ALineMeshHAL : public ALineMesh {
     TDECLARE_CLASS();
+
+public:
+    ALineMeshHAL() TSTRIPPED; // only used inline
 };
+
+inline ALineMaterialHAL::ALineMaterialHAL() {}
+inline ALineMeshHAL::ALineMeshHAL() {}
 
 TClass *ALineShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *ALineShaderHAL::CreateTObject() { return (TObject *)new ALineShaderHAL(); }
@@ -109,9 +61,18 @@ TClass ALineShaderHAL::ms_oClass("ALineShaderHAL", &ALineShader::ms_oClass, ALin
                        ALineShaderHAL::InitialiseClass, ALineShaderHAL::DeinitialiseClass, 0x10000,
                        sizeof(ALineShaderHAL), 4);
 
-TDEFINE_CLASS_EXTERN(ALineMaterialHAL, ALineMaterial, 0x10000, 4);
+TDEFINE_CLASS(ALineMaterialHAL, ALineMaterial, 0x10000, 4);
 
-TDEFINE_CLASS_EXTERN(ALineMeshHAL, ALineMesh, 0x10000, 4);
+TDEFINE_CLASS(ALineMeshHAL, ALineMesh, 0x10000, 4);
+
+ALineShaderHAL::ALineShaderHAL() {}
+
+TBOOL ALineShaderHAL::Create()
+{
+    if (!ALineShader::Create())
+        return TFALSE;
+    return TTRUE;
+}
 
 void ALineShaderHAL::OnDestroy()
 {
@@ -130,4 +91,29 @@ void ALineShaderHAL::Render(void *a_pRenderPacket)
 TMesh *ALineShaderHAL::CreateMesh(const TCHAR *a_szName)
 {
     return TNULL;
+}
+
+void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
+                                   TUINT32 a_uiEndColour)
+{
+    TUnk30 oModelView;
+    fn_7F1855A4(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelView);
+    fn_8003EB54(&oModelView, 0);
+    fn_8003A55C();
+    fn_80039CD4(9, 1);
+    fn_80039CD4(11, 1);
+    fn_8003A594(0, 9, 1, 4, 0);
+    fn_8003A594(0, 11, 1, 5, 0);
+    fn_8003C930(1);
+    fn_8003B04C(0);
+    fn_8003E170(0, 0xFF, 0xFF, 4);
+    fn_8003DCDC(0, 4);
+    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
+    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+    fn_8003BAF4(0);
+    fn_8003B8D4(0xB0, 0, 2);
+    GXPosition3f32(a_rcStart.x, a_rcStart.y, a_rcStart.z);
+    GXColor1u32(a_uiStartColour);
+    GXPosition3f32(a_rcEnd.x, a_rcEnd.y, a_rcEnd.z);
+    GXColor1u32(a_uiEndColour);
 }

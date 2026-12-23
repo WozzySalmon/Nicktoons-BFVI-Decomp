@@ -1,27 +1,40 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class ATerrainLoadingStallState: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F043D8C-0x7F043F4C: TUnk7F043D8C, a movie with a text over it.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/AGameState.h"
+#include "game/TUnk7F043D8C.h"
+#include "game/TUnk7F18EC00.h"
+#include "game/TUnk80135224.h"
 
-class ATerrainLoadingStallState {
-    TDECLARE_CLASS();
+extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
-public:
-    ATerrainLoadingStallState() __asm__("fn_7F043FBC");
+TUnk7F043D8C::TUnk7F043D8C(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext)
+    : AMovieState(a_szName, a_iArg1, a_iArg2, a_pNext)
+{
+    SetText(a_iText);
+}
 
-    TUINT8 m_aUnk[0x3a8];
-};
+TUnk7F043D8C::~TUnk7F043D8C()
+{
+    m_oText.ClearUnk0C();
+}
 
-TClass *ATerrainLoadingStallState::GetClass() const { return &ms_oClass; }
-TObject *ATerrainLoadingStallState::CreateTObject() { return (TObject *)new ATerrainLoadingStallState(); }
-TObject *ATerrainLoadingStallState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATerrainLoadingStallState(); }
-void ATerrainLoadingStallState::InitialiseClass() {}
-void ATerrainLoadingStallState::DeinitialiseClass() {}
-TClass ATerrainLoadingStallState::ms_oClass("ATerrainLoadingStallState", &AGameState::ms_oClass, ATerrainLoadingStallState::CreateTObject, ATerrainLoadingStallState::CreateTObjectInPlace,
-                       ATerrainLoadingStallState::InitialiseClass, ATerrainLoadingStallState::DeinitialiseClass, 0x10000,
-                       sizeof(ATerrainLoadingStallState), 4);
+void TUnk7F043D8C::Unk7F042DC0(TINT a_iFlags)
+{
+    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oText);
+    AMovieState::Unk7F042DC0(a_iFlags | 8);
+}
+
+void TUnk7F043D8C::SetText(TINT a_iText)
+{
+    TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
+    m_oText.Unk7F06867C(lbl_80135774->Unk7F18ECE0(a_iText));
+    m_oText.Unk7F068644(&lbl_80135224->m_pUnk58->m_aUnk3EC);
+    m_oText.Unk7F0685EC(&lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oText.Unk7F068848(TTRUE);
+    m_oText.Unk7F068A18();
+    m_oText.SetUnk50(16);
+    m_oText.SetAnchors(7, 7);
+    m_oText.m_oUnk10.Set(pData->m_fUnkA08, -pData->m_fUnkA0C);
+}

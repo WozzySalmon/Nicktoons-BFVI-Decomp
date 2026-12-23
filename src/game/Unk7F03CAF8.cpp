@@ -8,6 +8,7 @@
 #include "game/TUnk7F18BD34.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
+#include "game/TUnk80135760.h"
 
 class AAutosaveWaitState : public AGameState {
     TDECLARE_CLASS();
@@ -37,19 +38,11 @@ public:
     TINT m_iOldMask; // 0x294
 };
 
-struct TUnk80135760 {
-    TUINT32 m_uiUnk0;
-    TUnk7F18BD34 *m_pUnk4;
-};
-
-extern TINT lbl_80135764 __asm__("lbl_80135764");
-extern TUnk80135760 *lbl_80135760 __asm__("lbl_80135760");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
-void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 
 TClass *AAutosaveWaitState::GetClass() const { return &ms_oClass; }
 TObject *AAutosaveWaitState::CreateTObject() { return (TObject *)new AAutosaveWaitState(); }
@@ -95,7 +88,7 @@ void AAutosaveWaitState::OnActivate()
     Unk7F18C6E4(0x40);
     lbl_801351E8->Unk7F051010(0x42);
     lbl_801351E8->Unk7F050EAC();
-    lbl_80135760->m_pUnk4->Unk7F18BE50(&m_oText);
+    lbl_80135760->m_pRoot->Unk7F18BE50(&m_oText);
     AGameState::OnActivate();
 }
 

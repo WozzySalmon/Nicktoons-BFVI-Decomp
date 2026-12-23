@@ -41,13 +41,6 @@ public:
     TCHAR m_szName[0x20];
 };
 
-inline TMesh::TMesh()
-{
-    m_pMaterial = TNULL;
-    m_pOwnerShader = TNULL;
-    m_State = 0;
-}
-
 class ASysMaterial;
 class ASysMesh;
 

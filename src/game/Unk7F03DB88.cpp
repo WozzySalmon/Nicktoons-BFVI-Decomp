@@ -6,23 +6,16 @@
 #include "game/AGameState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F071B74.h"
+#include "game/TUnk7F06FFA8.h"
 #include "game/TUnk7F086C1C.h"
+#include "game/TUnk80135760.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("fn_7F16FB3C");
-void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 TINT Unk7F08CDD8(void *a_pUnk) __asm__("fn_7F08CDD8");
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern void *lbl_801352EC;
-extern TINT lbl_80135764;
-
-struct TUnk80135760 {
-    TUINT32 m_uiUnk0;
-    TUnk7F18BD34 *m_pUnk4;
-};
-
-extern TUnk80135760 *lbl_80135760 __asm__("lbl_80135760");
 
 struct TUnk7F03DBF8 {
     TCHAR m_szName[0x40]; // 0x0
@@ -38,14 +31,6 @@ struct TUnk7F03DC3C {
 
     TUnk7F03DC3C();
     void Set(TINT a_iUnk00, TINT a_iUnk04);
-};
-
-class TUnk7F06FFA8 : public TUnk7F071B74 {
-public:
-    TUnk7F06FFA8() __asm__("fn_7F06FFA8");
-    virtual ~TUnk7F06FFA8();
-
-    TUINT8 m_aUnk174[0x208]; // 0x174
 };
 
 class AEndLevelWaitState : public AGameState {
@@ -123,7 +108,7 @@ void AEndLevelWaitState::OnActivate()
 {
     m_iUnk3FC = lbl_80135764;
     Unk7F18C6E4(0x80);
-    lbl_80135760->m_pUnk4->Unk7F18BE50(&m_oUnk2C);
+    lbl_80135760->m_pRoot->Unk7F18BE50(&m_oUnk2C);
     AGameState::OnActivate();
     lbl_801351E8->Unk7F051010(0x41);
     lbl_801351E8->Unk7F050EAC();
