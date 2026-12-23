@@ -9335,3 +9335,25 @@ Unk7F0CB46C__5AProp	game/AProp	7F0CB46C	claude	2026-12-23	matched	Written from t
 fn_7F07FF74	game/Unk7F07DE98	7F07FF74	claude	2026-12-23	matched	Direct call against inline helper decides whether a local's address is kept in a register
 fn_7F080414	game/Unk7F07DE98	7F080414	claude	2026-12-23	matched	Direct call against inline helper decides whether a local's address is kept in a register
 fn_7F080D24	game/Unk7F07DE98	7F080D24	claude	2026-12-23	closer	578 vs 569 insns; see docs/units/Unk7F07DE98.md
+fn_7F0CB4CC	game/game/Unk7F0CB4CC	7F0CB4CC	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+_._12TUnk80135550	game/game/Unk7F0CB4CC	7F0CB4E8	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+fn_7F0CB598	game/game/Unk7F0CB4CC	7F0CB598	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+fn_7F0CB650	game/game/Unk7F0CB4CC	7F0CB650	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+fn_7F0CB69C	game/game/Unk7F0CB4CC	7F0CB69C	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+fn_7F0CB75C	game/game/Unk7F0CB4CC	7F0CB75C	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+Count__Ct6TStack2ZP12TUnk7F0CB69Ci128	game/game/Unk7F0CB4CC	7F0CB7AC	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+AtUnsafe__t6TStack2ZP12TUnk7F0CB69Ci128i	game/game/Unk7F0CB4CC	7F0CB7B8	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+Reset__t6TStack2ZP12TUnk7F0CB69Ci128	game/game/Unk7F0CB4CC	7F0CB7C8	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+fn_7F0CB7D4	game/game/Unk7F0CB7D4	7F0CB7D4	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+_._12TUnk7F0CB7D4	game/game/Unk7F0CB7D4	7F0CB7EC	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CB868	game/game/Unk7F0CB7D4	7F0CB868	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CB8DC	game/game/Unk7F0CB7D4	7F0CB8DC	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CB934	game/game/Unk7F0CB7D4	7F0CB934	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CB9B4	game/game/Unk7F0CB7D4	7F0CB9B4	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CB9D4	game/game/Unk7F0CB7D4	7F0CB9D4	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CBA3C	game/game/Unk7F0CB7D4	7F0CBA3C	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CBA8C	game/game/Unk7F0CB7D4	7F0CBA8C	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CBAC4	game/game/Unk7F0CB7D4	7F0CBAC4	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CBB80	game/game/Unk7F0CB7D4	7F0CBB80	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CBC24	game/game/Unk7F0CB7D4	7F0CBC24	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration
+fn_7F0CBD18	game/game/Unk7F0CB7D4	7F0CBD18	claude	2026-12-23	matched	whole unit written; packet fields set after its declaration

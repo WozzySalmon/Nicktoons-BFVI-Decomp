@@ -1250,10 +1250,15 @@ game/AProp.cpp:
 	.bss        start:0x800CD47C end:0x800CD4AC align:4
 
 game/Unk7F0CB4CC.cpp:
-	.vmtext     start:0x7F0CB4CC end:0x7F0CBD78
+	.vmtext     start:0x7F0CB4CC end:0x7F0CB7D4
+	.rodata     start:0x80058110 end:0x80058140
+
+game/Unk7F0CB7D4.cpp:
+	.vmtext     start:0x7F0CB7D4 end:0x7F0CBD78
 	.ctors      start:0x7F1EB43C end:0x7F1EB440
 	.dtors      start:0x7F1EB970 end:0x7F1EB974
-	.rodata     start:0x80058110 end:0x80058190
+	.rodata     start:0x80058140 end:0x80058190
+	.sbss       start:0x801362A0 end:0x801362A4
 
 game/Unk7F0CBD78.cpp:
 	.vmtext     start:0x7F0CBD78 end:0x7F0CC468

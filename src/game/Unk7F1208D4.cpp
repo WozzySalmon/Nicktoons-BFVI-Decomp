@@ -336,7 +336,7 @@ void APropInteractable::Unk7F123238()
 {
     if (m_oFlags144.IsSet(0x00100000) && m_oFlags144.IsSet(0x00800000))
         return;
-    Unk7F0CBAC4(this);
+    Unk7F0CBAC4((ABaseEntity *)this);
     m_oFlags144.m_uiFlags |= 0x00800000;
 }
 

@@ -35,9 +35,13 @@ private:
     TUINT8 m_aUnk00[4]; // 0x0
     TINT m_iCount;      // 0x4
     TEntry *m_pEntries; // 0x8
-    TUINT8 m_aUnk0C[0x14]; // 0xc
+    TUINT8 m_aUnk0C[0xC]; // 0xc
 
 public:
+    // The IDs of the entities this one is linked to.
+    TINT m_iNumLinks; // 0x18
+    TINT *m_piLinks;  // 0x1c
+
     struct TPair {
         TINT m_iUnk0;
         TINT m_iUnk4;

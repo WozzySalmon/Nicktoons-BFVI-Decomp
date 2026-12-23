@@ -87,7 +87,7 @@ TINT APropQuicksand::Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
     TFLOAT fX = TMath::Abs(m_vUnk40.x - a_pEntity->m_vUnk40.x);
     TFLOAT fZ = TMath::Abs(m_vUnk40.z - a_pEntity->m_vUnk40.z);
     if (!(fX >= rSize.x - a_fScale * rOther.x) && !(fZ >= rSize.z - a_fScale * rOther.z)) {
-        Unk7F0CBAC4(this);
+        Unk7F0CBAC4((ABaseEntity *)this);
         m_bSolid = TTRUE;
         m_fTimeLeft = m_fSolidTime;
         return TTRUE;
