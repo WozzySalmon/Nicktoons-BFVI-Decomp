@@ -12710,3 +12710,10 @@ UpdateAttack__4ABobf	game/Unk7F112FAC	7F113BB8	claude	2026-12-23	matched	written
 UpdateGloves__4ABob	game/Unk7F112FAC	7F113F24	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
 CanMove__4ABob	game/Unk7F112FAC	7F114494	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
 ApplyRecoil__4ABobiRC8TVector4	game/Unk7F112FAC	7F1144E4	claude	2026-12-23	matched	written from the disassembly, after Danny and Sandy
+__4ASam	game/Unk7F116E94	7F116F04	claude	2026-12-23	matched	written from the disassembly, after Sandy
+Create__4ASam	game/Unk7F116E94	7F116FD8	claude	2026-12-23	matched	written from the disassembly, after Sandy
+OnEnterState__4ASami	game/Unk7F116E94	7F117230	claude	2026-12-23	matched	written from the disassembly, after Sandy
+UpdateAttack__4ASamf	game/Unk7F116E94	7F1176B4	claude	2026-12-23	matched	written from the disassembly, after Sandy
+GetSpecialState__4ASam	game/Unk7F116E94	7F1179BC	claude	2026-12-23	matched	written from the disassembly, after Sandy
+HandleEntityIO__4ASamP11ABaseEntityRC15AEntityIOPacket	game/Unk7F116E94	7F117B24	claude	2026-12-23	matched	written from the disassembly, after Sandy
+SetInSuit__4ASami	game/Unk7F116E94	7F117BFC	claude	2026-12-23	matched	written from the disassembly, after Sandy

@@ -2,9 +2,10 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/APickupSolid.h"
+#include "game/APickupSamPowerSuit.h"
 #include "game/APlayerEntity.h"
 #include "game/APickupData.h"
+#include "game/TUnk8013558C.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
@@ -18,27 +19,11 @@ struct TPickupData {
 
 extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
-class APickupSamPowerSuit : public APickupSolid {
-    TDECLARE_CLASS();
-
-public:
-    APickupSamPowerSuit();
-
-    virtual APlayerEntity *FindPlayer(TFLOAT a_fRange);
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-    virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-    virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pData->m_fUnk94; }
-    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
-};
-
-class TUnk8013558C {
-public:
-    void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("Unk7F10E480__12TUnk8013558CPP13APlayerEntity");
-};
-
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+inline TINT APickupSamPowerSuit::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
+inline TFLOAT APickupSamPowerSuit::GetFactor() { return lbl_801355B4->m_pData->m_fUnk94; }
+inline const TCHAR *APickupSamPowerSuit::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
+inline TFLOAT APickupSamPowerSuit::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
+inline TINT APickupSamPowerSuit::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 
 TClass *APickupSamPowerSuit::GetClass() const { return &ms_oClass; }
 TObject *APickupSamPowerSuit::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupSamPowerSuit(); }
@@ -59,7 +44,7 @@ APlayerEntity *APickupSamPowerSuit::FindPlayer(TFLOAT a_fRange)
 {
     TFLOAT fRangeSq = a_fRange * a_fRange;
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->Unk7F10E480(apPlayers);
+    TUnk8013558C::ms_pSingleton->Unk7F10E480(apPlayers);
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && apPlayers[i]->GetCharacter() == 4 && apPlayers[i]->m_iUnk120 != 0 && !apPlayers[i]->IsTrapped()) {
             if (TVector4::DistanceSq(m_oMatrix.GetTranslation(), apPlayers[i]->m_oMatrix.GetTranslation()) <= fRangeSq)

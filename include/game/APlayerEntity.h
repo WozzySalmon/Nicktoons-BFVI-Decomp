@@ -331,6 +331,7 @@ public:
     // Something else moves it from now on (APropWalkTo).
     void StartMoved(TBOOL a_bWalk) TSTRIPPED;
     void StopMoved() TSTRIPPED;
+    void SetRespawnPoint(const TVector4 &a_rcPosition) TSTRIPPED;
 
     // What all characters share.
     static TUnk80135580 *ms_pData __asm__("lbl_80135580");
@@ -388,6 +389,8 @@ inline void APlayerEntity::StopMoved()
     m_bMoved = TFALSE;
     m_bMovedWalking = TFALSE;
 }
+
+inline void APlayerEntity::SetRespawnPoint(const TVector4 &a_rcPosition) { m_vRespawnPoint = a_rcPosition; }
 
 inline TBOOL APlayerEntity::IsCatapultState(TINT a_iState)
 {

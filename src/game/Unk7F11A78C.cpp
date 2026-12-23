@@ -37,7 +37,7 @@ struct TUnk7F11A904Data {
 
 class ASam : public TObject {
 public:
-    ASam() __asm__("fn_7F116F04");
+    ASam() __asm__("__4ASam");
     virtual ~ASam();
 
     void ProcessParams(void *a_pArg) __asm__("fn_7F0C23A4");
@@ -51,7 +51,7 @@ public:
     void Unk7F0FF594() __asm__("Create__13APlayerEntity");
     TBOOL Unk7F106240() __asm__("CanDoubleJump__13APlayerEntity");
     TINT Unk7F10A0DC(TFLOAT, TFLOAT, TFLOAT, TFLOAT) __asm__("HasBlownUpEnemy__13APlayerEntityffff");
-    void Unk7F117BFC(TINT a_iUnk) __asm__("fn_7F117BFC");
+    void Unk7F117BFC(TINT a_iUnk) __asm__("SetSwapped__4ASami");
 
     static TClass ms_oClass;
 };
@@ -124,7 +124,7 @@ public:
     virtual void Vfn_38() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual void Vfn_39() __asm__("Unk7F0C49F8__11ACharEntity");
     virtual TUnk7F0BE9A4 *Vfn_40() __asm__("Unk7F0C4848__11ACharEntity");
-    virtual void Vfn_41() __asm__("Unk7F1171A8__4ASam");
+    virtual void Vfn_41() __asm__("GetVisualRange__4ASam");
     virtual void Vfn_42() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual void Vfn_43() __asm__("Unk7F0C4A34__11ACharEntity");
     virtual void Vfn_44() __asm__("Unk7F0C4A40__11ACharEntity");
@@ -136,8 +136,8 @@ public:
     virtual void Vfn_50() __asm__("Unk7F0C4A5C__11ACharEntity");
     virtual void Vfn_51() __asm__("ApplyRecoil__13APlayerEntityiRC8TVector4");
     virtual void Vfn_52() __asm__("OnRecoil__13APlayerEntityi");
-    virtual void Vfn_53() __asm__("Unk7F11709C__4ASam");
-    virtual void Vfn_54() __asm__("Unk7F1170E4__4ASam");
+    virtual void Vfn_53() __asm__("CreateBehaviour__4ASam");
+    virtual void Vfn_54() __asm__("CreateSchedule__4ASam");
     virtual void Vfn_55() __asm__("fn_7F0C2F78");
     virtual void Vfn_56() __asm__("fn_7F0C3440");
     virtual void Vfn_57() __asm__("CanHit__13APlayerEntityP11ABaseEntity");
@@ -163,13 +163,13 @@ public:
     virtual TBOOL Unk7F11B454();
     virtual void Vfn_78() __asm__("Unk7F0C4AD4__11ACharEntity");
     virtual void Vfn_79() __asm__("Unk7F0C4AD8__11ACharEntity");
-    virtual void Vfn_80() __asm__("Unk7F11815C__4ASam");
+    virtual void Vfn_80() __asm__("GetCharacter__4ASam");
     virtual void Vfn_81(void *a_pArg, TBOOL a_bFlag) __asm__("fn_7F11AA68");
     virtual void Vfn_82() __asm__("IsTrapped__13APlayerEntity");
     virtual void Vfn_83() __asm__("IsStruggling__13APlayerEntity");
     virtual void Vfn_84() __asm__("Teleport__13APlayerEntityRC8TVector4");
-    virtual void Vfn_85() __asm__("Unk7F117158__4ASam");
-    virtual void Vfn_86() __asm__("Unk7F117178__4ASam");
+    virtual void Vfn_85() __asm__("Unk85__4ASam");
+    virtual void Vfn_86() __asm__("Unk86__4ASam");
     virtual void Vfn_87() __asm__("SetInDeathZone__13APlayerEntityi");
     virtual void Vfn_88() __asm__("Restart__13APlayerEntity");
     virtual void Vfn_89() __asm__("IsRecoilState__13APlayerEntityi");
