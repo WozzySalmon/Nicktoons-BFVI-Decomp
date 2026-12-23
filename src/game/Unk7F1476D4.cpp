@@ -179,6 +179,13 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     return 1;
 }
 
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped0() TSTRIPPED;
+static TFLOAT UnkStripped0()
+{
+    return 0.01f;
+}
+
 TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStart, AAINode *a_pEnd, AAIPath *a_pPath)
 {
     TINT iPathLength;
@@ -269,7 +276,7 @@ extern const TFLOAT g_fNodeRange __asm__("lbl_80136C38");
 AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AAINodeCache &a_rCache, TINT &a_rMoveKind,
                                                 TBOOL a_bFromNode, TUINT32 a_uiProbeFlags)
 {
-    if (a_rCache.m_iFilledSize == 0 || TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) > 0.04f) {
+    if (a_rCache.m_iFilledSize == 0 || TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) > 0.2f * 0.2f) {
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 1, g_fNodeRange, 0xFF);
         for (TINT i = 0; i < rNodes.Size(); i++)
             a_rCache.m_apNodes[i] = rNodes.At(i).m_pNode;
@@ -408,4 +415,11 @@ TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
 
 void AAIPathFinder::ResetComponent()
 {
+}
+
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped1() TSTRIPPED;
+static TFLOAT UnkStripped1()
+{
+    return -1.0f;
 }

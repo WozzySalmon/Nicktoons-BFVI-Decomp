@@ -43,6 +43,12 @@ const TCHAR *s_szMaterialMetal = "coll_metal";
 const TCHAR *s_szMaterialGrass = "coll_grass";
 const TCHAR *s_szMaterialWood = "coll_wood";
 
+// Nothing in the game reads or writes these four.
+TINT lbl_801352A4 = -1;
+TINT lbl_801352A8 = -1;
+TINT lbl_801352AC = 0;
+TINT lbl_801352B0 = 0;
+
 // The colliders that all the queries share, and what they found (0x370
 // bytes).
 class TUnk7F07DFF8 {
@@ -296,6 +302,13 @@ TBOOL TUnk7F07E208::Unk7F07E4F0(TINT a_iMesh, TModel *a_pModel)
         }
     }
     return bBuilt;
+}
+
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped1() TSTRIPPED;
+static TFLOAT UnkStripped1()
+{
+    return 0.0f;
 }
 
 void TUnk7F07E208::Reset()
@@ -723,7 +736,9 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
         break;
     }
 
-    if (bOnEdge1 && bOnEdge2) {
+    if (!bOnEdge1 || !bOnEdge2) {
+        a_rfStep = -1.0f;
+    } else {
         TFLOAT fLength = a_rcHalfSize.MagnitudeXZ();
         TFLOAT fHeight = vEdge1.y;
         TFLOAT fRise = fLength * fSlope1;
@@ -736,10 +751,10 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
         fStep = a_rcBottom.y - fHeight;
         if (fStep <= a_fMaxStep && fRise <= a_fMaxStep - fStep) {
             a_rfStep = fStep - fRise + 0.05f;
-            return;
+        } else {
+            a_rfStep = -1.0f;
         }
     }
-    a_rfStep = -1.0f;
 }
 
 TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
@@ -1030,6 +1045,13 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
     return bHit;
 }
 
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped2() TSTRIPPED;
+static TFLOAT UnkStripped2()
+{
+    return 0.0f;
+}
+
 TModelCollisionData *TUnk7F07E208::Unk7F081608()
 {
     return &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -1056,6 +1078,13 @@ TVector4 TUnk7F07E208::Unk7F0816D4(TUnk7F081F48 *a_pList)
     TVector4 vTurned;
     fn_7F07DE98(vTurned, vHalfSize, oMatrix);
     return vTurned;
+}
+
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped3() TSTRIPPED;
+static TFLOAT UnkStripped3()
+{
+    return -1.0f;
 }
 
 TUnk7F081788::TUnk7F081788() : m_pModel(TNULL), m_iNumMeshes(0), m_iFirstMesh(0)

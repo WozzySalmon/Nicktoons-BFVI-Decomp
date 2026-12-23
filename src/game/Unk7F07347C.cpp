@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/Helpers.h"
 #include "toshi/TMemory.h"
+#include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"

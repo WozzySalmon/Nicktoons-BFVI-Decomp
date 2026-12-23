@@ -12832,3 +12832,16 @@ fn_7F07B6C0	game/Unk7F07B6C0	7F07B6C0	claude	2026-12-23	matched	iterator call an
 fn_7F07B898	game/Unk7F07B6C0	7F07B898	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files
 fn_7F07B8EC	game/Unk7F07B6C0	7F07B8EC	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files
 fn_7F07ECB8	game/Unk7F07DE98	7F07ECB8	claude	2026-12-23	matched	iterator call and step locals, rules from the summary of the collision files
+CreatePictures__12TUnk7F065C84	game/Unk7F065C84	7F0660D4	claude	2026-12-23	matched	data labels and leftover constants
+__12TUnk7F07347CiiPC17TUnk7F07347CStyle	game/Unk7F07347C	7F07347C	claude	2026-12-23	matched	data labels and leftover constants
+fn_7F07E4F0	game/Unk7F07DE98	7F07E4F0	claude	2026-12-23	matched	data labels and leftover constants
+fn_7F0801A0	game/Unk7F07DE98	7F0801A0	claude	2026-12-23	matched	data labels and leftover constants
+fn_7F081620	game/Unk7F07DE98	7F081620	claude	2026-12-23	matched	data labels and leftover constants
+fn_7F0816D4	game/Unk7F07DE98	7F0816D4	claude	2026-12-23	matched	data labels and leftover constants
+Erase__t8T2Vector2Z16TUnk7F081930Itemi256RCQ2t8T2Vector2Z16TUnk7F081930Itemi256_8Iterator	game/Unk7F07DE98	7F081930	claude	2026-12-23	matched	data labels and leftover constants
+InitCubeSurface__15TParticleInitV4Pt13TSharedBuffer2Z8TVector4i32iiPQ215TParticleInitV49FloatData	game/Unk7F0A116C	7F0A1D80	claude	2026-12-23	matched	data labels and leftover constants
+fn_7F0FD720	game/Unk7F0FCB9C	7F0FD720	claude	2026-12-23	matched	data labels and leftover constants
+UpdateFloating__13APlayerEntityf	game/Unk7F0FEF50	7F10A698	claude	2026-12-23	matched	data labels and leftover constants
+PathFindNetwork__13AAIPathFinderP7AAINodeT1P7AAIPath	game/Unk7F1476D4	7F1480D8	claude	2026-12-23	matched	data labels and leftover constants
+PathFindNetwork__13AAIPathFinderRC8TVector4T1P7AAIPathf	game/Unk7F1476D4	7F148224	claude	2026-12-23	matched	data labels and leftover constants
+Triangulate__13AAIPathFinderRC8TVector4T1R8TVector4fi	game/Unk7F1476D4	7F148998	claude	2026-12-23	matched	data labels and leftover constants

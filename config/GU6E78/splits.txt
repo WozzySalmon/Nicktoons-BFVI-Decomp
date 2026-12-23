@@ -1390,6 +1390,7 @@ game/Unk7F07BFFC.cpp:
 game/Unk7F07DE98.cpp:
 	.vmtext     start:0x7F07DE98 end:0x7F081E20
 	.rodata     start:0x80053AC0 end:0x80053CE0
+	.sdata      start:0x8013525C end:0x801352B8
 
 game/Unk7F081E20.cpp:
 	.vmtext     start:0x7F081E20 end:0x7F082750
@@ -2296,6 +2297,7 @@ game/Unk7F0FCB9C.cpp:
 	.dtors      start:0x7F1EB9E8 end:0x7F1EB9EC
 	.rodata     start:0x80061650 end:0x80061800
 	.bss        start:0x800CDD14 end:0x800CDD44 align:4
+	.sbss       start:0x801362B0 end:0x801362B8
 
 game/Unk7F0FE0AC.cpp:
 	.vmtext     start:0x7F0FE0AC end:0x7F0FEF50
