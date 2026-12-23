@@ -1,32 +1,71 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AProjectileSavageCabbageOoze: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F15A74C-0x7F15AB5C: AProjectileSavageCabbageOoze, which hurts
+// everything around the place it hits.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/ABaseEntity.h"
+#include "game/AEntityIOPacket.h"
 #include "game/AGenericProjectile.h"
+#include "game/TUnk7F15C758.h"
+#include "game/TUnk7F1636E4.h"
+#include "game/TUnk80135530.h"
+
+// The entity that fires it.
+class TUnk7F15A74COwner : public ABaseEntity {
+public:
+    TUINT8 m_aUnk90[0x478 - 0x90];
+    TINT m_iDamage; // 0x478
+    TINT m_iRecoil; // 0x47C
+};
 
 class AProjectileSavageCabbageOoze : public AGenericProjectile {
     TDECLARE_CLASS();
 
 public:
+    AProjectileSavageCabbageOoze();
     virtual ~AProjectileSavageCabbageOoze();
+    virtual void Unk06(void *a_pUnk);
+    virtual void Unk08(void *a_pUnk);
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    AProjectileSavageCabbageOoze() __asm__("fn_7F15A7BC");
-
-    TUINT8 m_aUnk[0x10];
+    TFLOAT m_fRadius; // 0x2E0
+    TUINT8 m_aUnk2E4[0xC];
 };
 
-TClass *AProjectileSavageCabbageOoze::GetClass() const { return &ms_oClass; }
-TObject *AProjectileSavageCabbageOoze::CreateTObject() { return (TObject *)new AProjectileSavageCabbageOoze(); }
-TObject *AProjectileSavageCabbageOoze::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AProjectileSavageCabbageOoze(); }
-void AProjectileSavageCabbageOoze::InitialiseClass() {}
-void AProjectileSavageCabbageOoze::DeinitialiseClass() {}
-TClass AProjectileSavageCabbageOoze::ms_oClass("AProjectileSavageCabbageOoze", &AGenericProjectile::ms_oClass, AProjectileSavageCabbageOoze::CreateTObject, AProjectileSavageCabbageOoze::CreateTObjectInPlace,
-                       AProjectileSavageCabbageOoze::InitialiseClass, AProjectileSavageCabbageOoze::DeinitialiseClass, 0x10000,
-                       sizeof(AProjectileSavageCabbageOoze), 16);
+TDEFINE_CLASS(AProjectileSavageCabbageOoze, AGenericProjectile, 0x10000, 16);
+
+AProjectileSavageCabbageOoze::AProjectileSavageCabbageOoze()
+    : AGenericProjectile(22, new TUnk7F15C758(this, 0.279f, -0x93, 0))
+{
+    m_fRadius = 2.0f;
+}
 
 AProjectileSavageCabbageOoze::~AProjectileSavageCabbageOoze() {}
+
+void AProjectileSavageCabbageOoze::Unk06(void *a_pUnk)
+{
+    Unk05(1);
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, &uiCount, m_fRadius, TNULL, 1, 500, 0, 1);
+    AEntityIOPacket oPacket(6, TNULL);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        TUnk7F1636E4 oHit(0, &m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
+        oPacket.m_pUnk4 = &oHit;
+        pResults[i].m_pEntity->Unk7F0EE25C(m_pUnk08, (TUnkEvent *)&oPacket);
+    }
+}
+
+void AProjectileSavageCabbageOoze::Unk08(void *a_pUnk)
+{
+    Unk05(1);
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, &uiCount, m_fRadius, TNULL, 1, 500, 0, 1);
+    AEntityIOPacket oPacket(6, TNULL);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        TUnk7F1636E4 oHit(0, &m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
+        oPacket.m_pUnk4 = &oHit;
+        pResults[i].m_pEntity->Unk7F0EE25C(m_pUnk08, (TUnkEvent *)&oPacket);
+    }
+}
+
+TFLOAT AProjectileSavageCabbageOoze::UnkStripped() { return -1.0f; }

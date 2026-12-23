@@ -7,14 +7,14 @@
 class AProjectileGroundEruption : public TObject {
 public:
     static TClass ms_oClass;
-    AProjectileGroundEruption(const char *a_pcName, int a_iType) __asm__("fn_7F1582AC");
+    AProjectileGroundEruption(const char *a_pcName, int a_iType) __asm__("__25AProjectileGroundEruptionPCci");
     virtual ~AProjectileGroundEruption();
-    virtual void fn_7F1583F4() __asm__("fn_7F1583F4");
-    virtual void fn_7F158508() __asm__("fn_7F158508");
-    virtual void fn_7F158444() __asm__("fn_7F158444");
+    virtual void fn_7F1583F4() __asm__("Unk03__25AProjectileGroundEruptionPv");
+    virtual void fn_7F158508() __asm__("Unk04__25AProjectileGroundEruptionf");
+    virtual void fn_7F158444() __asm__("Unk05__25AProjectileGroundEruptioni");
     virtual void fn_7F15DC34() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
     virtual void fn_7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void fn_7F1588B8() __asm__("fn_7F1588B8");
+    virtual void fn_7F1588B8() __asm__("Unk08__25AProjectileGroundEruptionPv");
     virtual void fn_7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
     virtual void fn_7F15D5C0() __asm__("fn_7F15D5C0");
 };

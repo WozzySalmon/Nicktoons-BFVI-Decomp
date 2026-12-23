@@ -18,6 +18,13 @@ public:
     void Unk7F026FA8(TBOOL a_bFlag);
     void Unk7F027010(TBOOL a_bFlag);
     void Unk7F02688C(TMatrix44 &a_rOut) __asm__("fn_7F02688C");
+    void Unk7F0267A0(TFLOAT a_fDeltaTime) __asm__("fn_7F0267A0");
+    void Update(TFLOAT a_fDeltaTime)
+    {
+        if (m_pUnk4C != TNULL)
+            Unk7F0267A0(a_fDeltaTime);
+    }
+    void Unk7F0268FC(const TVector4 &a_rcPosition) __asm__("fn_7F0268FC");
     void Unk7F026F7C() __asm__("fn_7F026F7C");
     void Unk7F026FD0(const TVector4 &a_rcDirection) __asm__("fn_7F026FD0");
     void Unk7F027008(TUINT32 a_uiColour) __asm__("fn_7F027008");

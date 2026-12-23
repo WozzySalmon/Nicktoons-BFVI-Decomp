@@ -17,6 +17,7 @@ public:
     void Unk7F093CCC(TFLOAT a_fDeltaTime) __asm__("fn_7F093CCC");
 
     TBOOL IsActive() const { return m_uiFlags & 1; }
+    TBOOL IsFinished() const { return (m_uiFlags & 1) ^ 1; }
 
     TUINT32 m_uiFlags; // 0x0
     TUINT8 m_aUnk04[0xCC];

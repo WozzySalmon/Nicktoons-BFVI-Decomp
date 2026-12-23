@@ -6,21 +6,10 @@
 #include "game/APickupParrotFeather.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
+#include "game/TUnk7F07DB04.h"
 #include "game/TUnk8013558C.h"
+#include "game/TUnk7F07DB04.h"
 #include "game/TUnk8013558C.h"
-
-struct TUnk7F07C0D8Hit {
-    TUINT8 m_aUnk00[0x88];
-    TObject *m_pObject; // 0x88
-    TUINT8 m_aUnk8C[0x4];
-    TINT m_iType;       // 0x90
-};
-
-class TUnk7F07DB04 {
-public:
-    TUnk7F07C0D8Hit *Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnkEffect *a_pUnk, TINT a_iUnk1,
-                                 TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3) __asm__("fn_7F07C0D8");
-};
 
 extern ARandom *lbl_801350B8;
 extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");

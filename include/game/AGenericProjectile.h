@@ -2,6 +2,7 @@
 #define GAME_AGENERICPROJECTILE_H
 
 #include "toshi/TObject.h"
+#include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
 class TUnk7F15C758;
@@ -21,6 +22,19 @@ public:
     virtual void Unk09(void *a_pUnk) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
     virtual TINT Unk10() __asm__("fn_7F15D5C0");
 
+    const TVector4 &GetPosition() const { return m_vUnk20; }
+    const TVector4 &GetVelocity() const { return m_vUnk30; }
+
+    // Its position, turned to where it flies.
+    void GetMatrix(TMatrix44 &a_rMatrix) const
+    {
+        a_rMatrix.GetTranslation() = GetPosition();
+        TVector4 vDirection = GetVelocity();
+        vDirection.Normalise();
+        a_rMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
+    }
+
+    void SetVelocity(const TVector4 &a_rcVec) { m_vUnk30 = a_rcVec; }
     void SetUnk40(const TVector4 &a_rcVec) { m_vUnk40 = a_rcVec; }
     TObject *GetUnk08() const { return (TObject *)m_pUnk08; }
 

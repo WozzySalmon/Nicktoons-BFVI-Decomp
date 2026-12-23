@@ -8,16 +8,12 @@
 #include "game/AModelInstance.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F0CFlags.h"
+#include "game/TUnk80135530.h"
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
 void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("fn_7F0C90EC");
 void fn_7F0C90CC(void *, TBOOL *, const char *) __asm__("fn_7F0C90CC");
 void fn_7F0C90AC(void *, TFLOAT *, const char *) __asm__("fn_7F0C90AC");
-
-struct TUnk7F0C4B38Result {
-    ABaseEntity *m_pEntity;
-    TFLOAT m_fUnk04;
-};
 
 // Which entities the search takes (its code is in game/Unk7F0C4B38.cpp).
 class TUnk7F0C726C {
@@ -25,14 +21,6 @@ public:
     TUnk7F0C726C() {}
     virtual TBOOL Unk1(ABaseEntity *a_pEntity) __asm__("fn_7F0C726C");
 };
-
-class TUnk80135530 {
-public:
-    TUnk7F0C4B38Result *Unk7F0C6D70(const TVector4 &a_rcPosition, TUINT32 *a_puiCount, TFLOAT a_fRadius, void *a_pFilter,
-                                    TINT a_iUnk1, TINT a_iMax, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0C6D70");
-};
-
-extern TUnk80135530 *lbl_80135530 __asm__("lbl_80135530");
 
 TDEFINE_CLASS_NORUNTIME(ALight, ABaseEntity, 0x0, 1);
 

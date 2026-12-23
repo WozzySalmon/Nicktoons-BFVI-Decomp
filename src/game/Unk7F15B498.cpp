@@ -6,30 +6,24 @@
 #include "game/AGenericProjectile.h"
 #include "game/AModelInstance.h"
 #include "game/AProjectileTurretMissile.h"
+#include "game/TUnk7F15C758.h"
 #include "toshi/TModelManager.h"
 
 class AModelInstance;
+
 class TModelManager;
+
+class TAnimation;
+
 class TModelAnimInterface;
 
-void fn_7F02885C(void *a_pUnk, TFLOAT a_fUnk) __asm__("fn_7F02885C");
+TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("fn_7F028614");
 
-class TUnk7F15C758 {
-public:
-    TUnk7F15C758(void *a_pOwner, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk) __asm__("fn_7F15C758");
-    TUINT8 m_aUnk[0x14];
-};
+void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F02885C");
 
 extern TModelManager *lbl_80135124;
 
 TClass *AProjectileTurretMissile::GetClass() const { return &ms_oClass; }
-
-void AProjectileTurretMissile::InitialiseClass() {}
-void AProjectileTurretMissile::DeinitialiseClass() {}
-
-TClass AProjectileTurretMissile::ms_oClass("AProjectileTurretMissile", &AGenericProjectile::ms_oClass, AProjectileTurretMissile::CreateTObject, AProjectileTurretMissile::CreateTObjectInPlace,
-                       AProjectileTurretMissile::InitialiseClass, AProjectileTurretMissile::DeinitialiseClass, 0x10000,
-                       sizeof(AProjectileTurretMissile), 16);
 
 TObject *AProjectileTurretMissile::CreateTObject()
 {
@@ -41,8 +35,16 @@ TObject *AProjectileTurretMissile::CreateTObjectInPlace(void *a_pPtr)
     return new (a_pPtr) AProjectileTurretMissile(0xD, "fishfood.trb", 0.15f);
 }
 
+void AProjectileTurretMissile::InitialiseClass() {}
+
+void AProjectileTurretMissile::DeinitialiseClass() {}
+
+TClass AProjectileTurretMissile::ms_oClass("AProjectileTurretMissile", &AGenericProjectile::ms_oClass, AProjectileTurretMissile::CreateTObject, AProjectileTurretMissile::CreateTObjectInPlace,
+                       AProjectileTurretMissile::InitialiseClass, AProjectileTurretMissile::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileTurretMissile), 16);
+
 AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk)
-    : AGenericProjectile(a_iUnk, new TUnk7F15C758(this, -0x93, 0, a_fUnk)),
+    : AGenericProjectile(a_iUnk, new TUnk7F15C758(this, a_fUnk, -0x93, 0)),
       m_pUnk2E0(TNULL),
       m_iUnk2E4(-1)
 {
@@ -57,6 +59,19 @@ AProjectileTurretMissile::~AProjectileTurretMissile()
 {
     if (m_pUnk2E0 != TNULL)
         lbl_80135124->DestroyModelInstance(m_pUnk2E0);
+}
+
+void AProjectileTurretMissile::Unk03(void *a_pUnk)
+{
+    AGenericProjectile::Unk03(a_pUnk);
+    if (m_pUnk2E0 != TNULL) {
+        m_pUnk2E0->m_uiUnk5C |= 1;
+        if (m_iUnk2E4 != -1)
+            fn_7F028614(m_pUnk2E0->m_pUnk48, m_iUnk2E4, 0.0f, 1.0f, 1.0f);
+        m_pUnk2E0->Update(0.1f);
+        Unk7F15B7CC();
+    }
+    m_fUnk2E8 = 10.5f;
 }
 
 void AProjectileTurretMissile::Unk11()
@@ -82,18 +97,29 @@ void AProjectileTurretMissile::Unk04(TFLOAT a_fDeltaTime)
     }
 }
 
+// Turns the model to where the missile flies.
+void AProjectileTurretMissile::Unk7F15B7CC()
+{
+    if (m_pUnk2E0 != TNULL) {
+        TMatrix44 oMatrix;
+        GetMatrix(oMatrix);
+        static TMatrix44 s_oTurn(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        m_pUnk2E0->SetMatrix(oMatrix * s_oTurn);
+    }
+}
+
 void AProjectileTurretMissile::Unk06(void *a_pUnk)
 {
     Unk11();
 }
 
-void AProjectileTurretMissile::Unk07(void *a_pUnk)
+void AProjectileTurretMissile::Unk08(void *a_pUnk)
 {
     Unk7F15D494(a_pUnk);
     Unk11();
 }
 
-void AProjectileTurretMissile::Unk08(void *a_pUnk)
+void AProjectileTurretMissile::Unk07(void *a_pUnk)
 {
     Unk7F15D494(a_pUnk);
     Unk11();
@@ -105,7 +131,4 @@ void AProjectileTurretMissile::Unk09(void *a_pUnk)
     Unk11();
 }
 
-TINT AProjectileTurretMissile::Unk10()
-{
-    return 6;
-}
+TFLOAT AProjectileTurretMissile::UnkStripped() { return -1.0f; }

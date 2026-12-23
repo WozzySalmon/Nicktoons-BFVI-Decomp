@@ -7992,3 +7992,30 @@ Unk7F0C23A4__11APointLightP12TUnk7F069E78	game/Unk7F145128	7F145238	claude	2026-
 Unk7F0C210C__11APointLightf	game/Unk7F145128	7F145258	claude	2026-12-22	matched	written with game/ALight.h
 Unk37__11APointLightP11ABaseEntity	game/Unk7F145128	7F145278	claude	2026-12-22	matched	written with game/ALight.h
 GetLight__11APointLightRC8TVector4fRUcN23R8TVector4	game/Unk7F145128	7F145410	claude	2026-12-22	matched	written with game/ALight.h
+__22AProjectileCoconutNuke	game/Unk7F156850	7F1568C0	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+_._22AProjectileCoconutNuke	game/Unk7F156850	7F156974	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Fire__22AProjectileCoconutNukeP7TObjectf	game/Unk7F156850	7F1569CC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk05__22AProjectileCoconutNukei	game/Unk7F156850	7F156A68	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk04__22AProjectileCoconutNukef	game/Unk7F156850	7F156A98	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk06__22AProjectileCoconutNukePv	game/Unk7F156850	7F156AD0	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk07__22AProjectileCoconutNukePv	game/Unk7F156850	7F156B08	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk08__22AProjectileCoconutNukePv	game/Unk7F156850	7F156B50	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk09__22AProjectileCoconutNukePv	game/Unk7F156850	7F156BB0	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+CreateTObject__25AProjectileGroundEruption	game/Unk7F158224	7F158230	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+CreateTObjectInPlace__25AProjectileGroundEruptionPv	game/Unk7F158224	7F158270	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+__25AProjectileGroundEruptionPCci	game/Unk7F158224	7F1582AC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+_._25AProjectileGroundEruption	game/Unk7F158224	7F158380	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk03__25AProjectileGroundEruptionPv	game/Unk7F158224	7F1583F4	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk05__25AProjectileGroundEruptioni	game/Unk7F158224	7F158444	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk04__25AProjectileGroundEruptionf	game/Unk7F158224	7F158508	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+FollowGround__25AProjectileGroundEruptionf	game/Unk7F158224	7F158608	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Erupt__25AProjectileGroundEruption	game/Unk7F158224	7F1587C0	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk08__25AProjectileGroundEruptionPv	game/Unk7F158224	7F1588B8	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Stop__25AProjectileGroundEruptioni	game/Unk7F158224	7F1588FC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+__28AProjectileSavageCabbageOoze	game/Unk7F15A74C	7F15A7BC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk06__28AProjectileSavageCabbageOozePv	game/Unk7F15A74C	7F15A86C	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk08__28AProjectileSavageCabbageOozePv	game/Unk7F15A74C	7F15A96C	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk03__24AProjectileTurretMissilePv	game/Unk7F15B498	7F15B648	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk11__24AProjectileTurretMissile	game/Unk7F15B498	7F15B6EC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk04__24AProjectileTurretMissilef	game/Unk7F15B498	7F15B758	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+Unk7F15B7CC__24AProjectileTurretMissile	game/Unk7F15B498	7F15B7CC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
