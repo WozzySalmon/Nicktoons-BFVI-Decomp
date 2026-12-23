@@ -36,7 +36,7 @@ void AVideoMenuState::OnInsertion()
     const void *pText2 = pTexts->GetString(0x4a);
     const void *pText3 = pTexts->GetString(0x4b);
     const void *pText4 = pTexts->GetString(0x4c);
-    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_oUnk2C.Unk7F06B9DC(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText3, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);

@@ -33,7 +33,7 @@ void AConfirmationState::OnInsertion()
 {
     lbl_80135248->Unk7F076694();
     m_oUnk2C.Unk7F06C0E4(1);
-    m_oUnk2C.Unk7F06BA6C(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_oUnk2C.Unk7F06B9DC(m_pYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(m_pNo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);

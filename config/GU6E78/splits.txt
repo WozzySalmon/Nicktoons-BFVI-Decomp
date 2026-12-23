@@ -1069,7 +1069,10 @@ game/Unk7F069CF4.cpp:
 
 game/Unk7F069FD0.cpp:
 	.vmtext     start:0x7F069FD0 end:0x7F06A3F4
-	.rodata     start:0x80051578 end:0x800515D0
+	.rodata     start:0x80051578 end:0x800515B8
+
+game/Unk800515B8.cpp:
+	.rodata     start:0x800515B8 end:0x800515D0
 
 game/Unk7F06A3F4.cpp:
 	.vmtext     start:0x7F06A3F4 end:0x7F06B4D4

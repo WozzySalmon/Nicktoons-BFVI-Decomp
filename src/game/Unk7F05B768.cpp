@@ -59,7 +59,7 @@ void TUnk7F05CFEC::fn_7F05D2B0(TINT a_iArg)
 
 class TUnk7F071C4C : public TUnk7F18BD34 {
 public:
-    void Unk7F071E48(void *a_pStr, TINT a_iFlag) __asm__("fn_7F071E48");
+    void Unk7F071E48(void *a_pStr, TINT a_iFlag) __asm__("ShowText__12TUnk7F071B74PCUsi");
 
     TUINT8 m_aUnk54[0x10];
     void *m_pUnk64;

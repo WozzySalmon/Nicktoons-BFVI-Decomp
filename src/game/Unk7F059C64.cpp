@@ -40,7 +40,7 @@ extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 TDEFINE_CLASS_NORUNTIME(ABonusLevelPlayerReadyState, ABaseMenuState, 0x10000, 1);
 
 ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_iPlayer)
-    : m_oPrompt(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnkAC)
+    : m_oPrompt(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnkAC)
 {
     m_iUnk15C0 = 1;
     lbl_80135098->Unk7F00A374(0);
@@ -59,26 +59,26 @@ ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 
 void ABonusLevelPlayerReadyState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
     m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, pBox);
     m_oUnk2C.Unk7F06BD38(0);
     TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
     m_oText.SetAnchors(7, 4);
-    m_oText.Unk7F071E48(m_strText.GetString(), TTRUE);
+    m_oText.ShowText(m_strText.GetString(), TTRUE);
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
     m_oUnk2C.GetDimensions(fWidth, fHeight);
     TFLOAT fTextWidth;
     TFLOAT fTextHeight;
-    m_oText.Unk7F18E044(&fTextWidth, &fTextHeight);
+    m_oText.GetDimensions(fTextWidth, fTextHeight);
     TFLOAT fNewWidth = fWidth;
     if (fTextWidth > fWidth - pBox->m_fUnk0C)
         fNewWidth = fTextWidth + pBox->m_fUnk0C;
     m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
     TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
-    m_oPrompt.Unk7F071E48(T2Locale::ms_pSingleton->GetString(127), TTRUE);
+    m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
     ABaseMenuState::OnInsertion();

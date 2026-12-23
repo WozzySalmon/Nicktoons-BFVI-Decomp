@@ -70,7 +70,7 @@ void ACheatsMenuState::OnInsertion()
     void *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
     void *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oUnk2C.Unk7F06BA6C(pText0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pText0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->Unk7F021DA0(i) == 1) {

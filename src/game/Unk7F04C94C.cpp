@@ -35,8 +35,8 @@ AEndOfGameState::~AEndOfGameState() {}
 
 void AEndOfGameState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x76), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x77), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk04);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x76), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x77), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();

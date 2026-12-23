@@ -2,51 +2,57 @@
 #define GAME_TUNK7F0703CC_H
 
 #include "game/TUnk7F06F378.h"
-#include "game/TUnk7F0676F4.h"
+#include "game/TUnk7F070970.h"
+#include "game/TUnk7F18D968.h"
 #include "game/TUnk7F18DC14.h"
 
-// Two GUI elements that can be animated, and their animations. Code in game/Unk7F065C84.cpp.
-
-class TUnk7F070970 {
-public:
-    void Unk7F070A08(void *a_pUnk, TINT a_iValue) __asm__("fn_7F070A08");
-    void Unk7F070B2C(void *a_pUnk) __asm__("fn_7F070B2C");
-
-    TUINT8 m_aUnk00[0x78];
-};
-
-// 0x16C bytes.
+// A picture that can fade and change its size (0x16C bytes). Code in
+// game/Unk7F0703CC.cpp.
 class TUnk7F0703CC : public TUnk7F18DC14 {
 public:
-    TUnk7F0703CC() __asm__("fn_7F0703CC");
+    TUnk7F0703CC();
     virtual ~TUnk7F0703CC();
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void PlayFade(TBOOL a_bPlaying);
+    void PlayScaling(TBOOL a_bPlaying);
+    // The flags are TUnk7F071B74's.
+    void SetFlag168(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void StartFade(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
+    void StartScaling(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
 
-    TUINT8 m_aUnk78[0x168 - 0x78];
-    TUINT8 m_uiUnk168; // 0x168
-    TUINT8 m_aUnk169[3];
+    TBOOL IsFlag168(TUINT8 a_uiFlag) const TSTRIPPED;
+
+    TUnk7F06F378 m_oFade;    // 0x78
+    TUnk7F070970 m_oScaling; // 0xF0
+    TUINT8 m_uiFlags168;     // 0x168
 };
 
-// 0x15C bytes.
-class TUnk7F0701C0 : public TUnk7F18BD34 {
+inline TBOOL TUnk7F0703CC::IsFlag168(TUINT8 a_uiFlag) const { return (m_uiFlags168 & a_uiFlag) != 0; }
+
+// A textured polygon that can (0x15C bytes). Code in game/Unk7F07016C.cpp.
+class TUnk7F0701C0 : public TUnk7F18D968 {
 public:
-    TUnk7F0701C0() __asm__("fn_7F07016C");
+    TUnk7F0701C0();
     virtual ~TUnk7F0701C0();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
 
-    void Unk7F070358();
-    void Unk7F07021C(TBOOL a_bPlaying);
-    void Unk7F070240(void *a_pUnk);
-    void Unk7F070334(void *a_pUnk, TINT a_iValue);
-    void Unk7F070384();
-    void Unk7F070264(TUINT32 a_uiFlag, TBOOL a_bSet);
-    void Unk7F07035C(TBOOL a_bSet);
+    void PlayFade(TBOOL a_bPlaying);
+    void PlayScaling(TBOOL a_bPlaying);
+    void SetFlag158(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void StartScaling(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
+    void SetAnimated(TBOOL a_bAnimated);
+    void ResetFade();
+    void ResetScaling();
 
-    TUINT8 m_aUnk54[0x68 - 0x54];
-    TUnk7F06F378 m_oUnk68;  // 0x68
-    TUnk7F070970 m_oUnkE0;  // 0xE0
-    TUINT8 m_uiUnk158; // 0x158
-    TUINT8 m_aUnk159[3];
+    TBOOL IsFlag158(TUINT8 a_uiFlag) const TSTRIPPED;
+
+    TUnk7F06F378 m_oFade;    // 0x68
+    TUnk7F070970 m_oScaling; // 0xE0
+    TUINT8 m_uiFlags158;     // 0x158
 };
+
+inline TBOOL TUnk7F0701C0::IsFlag158(TUINT8 a_uiFlag) const { return (m_uiFlags158 & a_uiFlag) != 0; }
 
 #endif

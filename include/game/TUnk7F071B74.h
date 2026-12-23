@@ -1,31 +1,53 @@
 #ifndef GAME_TUNK7F071B74_H
 #define GAME_TUNK7F071B74_H
 
-#include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F06F378.h"
+#include "game/TUnk7F070970.h"
+#include "game/TUnk7F18DF4C.h"
 
-// A GUI text element (0x174 bytes). fn_7F06FFA8's class derives from it.
-class TUnk7F071B74 : public TUnk7F18BD34 {
-public:
-    TUnk7F071B74() __asm__("fn_7F071B74");
-    TUnk7F071B74(void *a_pFont) __asm__("fn_7F071C4C");
-    virtual ~TUnk7F071B74();
-
-    void Unk7F071E48(const TWCHAR *a_wszText, TBOOL a_bUnk) __asm__("fn_7F071E48");
-    void Unk7F071E7C(TBOOL a_bUnk) __asm__("fn_7F071E7C");
-    void Unk7F066BF0(TFLOAT a_fUnk) __asm__("SetElementScale__FP12TUnk7F18BD34f");
-    void Unk7F071EA0(TBOOL a_bUnk) __asm__("fn_7F071EA0");
-    void Unk7F071EC4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("fn_7F071EC4");
-    // The size its text needs.
-    void Unk7F18E044(TFLOAT *a_pfWidth, TFLOAT *a_pfHeight) __asm__("fn_7F18E044");
-    void Unk7F18DFF8(void *a_pFont) __asm__("fn_7F18DFF8");
-    void SetFont(void *a_pFont, TFLOAT a_fWidth) __asm__("fn_7F18DFF8");
-    void Unk7F072054(void *a_pAnim, void *a_pTarget) __asm__("Unk7F072054__12TUnk7F071B74Pvi");
-    void Unk7F072078(void *a_pAnim, void *a_pTarget) __asm__("Unk7F072078__12TUnk7F071B74Pvi");
-
-    TUINT8 m_aUnk54[0x2C];
-    TUINT8 m_aUnk80[0x78];  // 0x80: a TUnk7F06F378
-    TUINT8 m_aUnkF8[0x78];  // 0xF8: a TUnk7F070970
-    TUINT8 m_uiUnk170;      // 0x170
+// How a text looks.
+struct TUnk7F071B74Style {
+    TINT m_iFont;         // 0x0: of Unk7F066560
+    TFLOAT m_afColour[3]; // 0x4
+    TFLOAT m_fWidth;      // 0x10: a part of the screen's, or -1 for what the text needs
+    TFLOAT m_fScale;      // 0x14
 };
+
+// A text that can fade and change its size (0x174 bytes). Code in
+// game/Unk7F071B74.cpp.
+class TUnk7F071B74 : public TUnk7F18DF4C {
+public:
+    // m_uiFlags170
+    enum {
+        FLAG170_Fades = 1,
+        FLAG170_Scales = 4,
+        FLAG170_Animated = 0x20
+    };
+
+    TUnk7F071B74();
+    TUnk7F071B74(const TUnk7F071B74Style *a_pStyle);
+    virtual ~TUnk7F071B74();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+
+    // Takes the font, the width and the scale from the style.
+    void ApplyStyle();
+    void ShowText(const TWCHAR *a_wszText, TBOOL a_bApplyStyle);
+    void PlayFade(TBOOL a_bPlaying);
+    void PlayScaling(TBOOL a_bPlaying);
+    void SetFlag170(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void SetStyle(const TUnk7F071B74Style *a_pStyle);
+    void ResetColour();
+    void StartFade(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
+    void StartScaling(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
+
+    TBOOL IsFlag170(TUINT8 a_uiFlag) const TSTRIPPED;
+
+    const TUnk7F071B74Style *m_pStyle; // 0x7C
+    TUnk7F06F378 m_oFade;              // 0x80
+    TUnk7F070970 m_oScaling;           // 0xF8
+    TUINT8 m_uiFlags170;               // 0x170
+};
+
+inline TBOOL TUnk7F071B74::IsFlag170(TUINT8 a_uiFlag) const { return (m_uiFlags170 & a_uiFlag) != 0; }
 
 #endif

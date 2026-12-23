@@ -40,7 +40,7 @@ AAct2MenuState::~AAct2MenuState() {}
 
 void AAct2MenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000A\000c\000t\000 \0002\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000A\000c\000t\000 \0002\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0002\000H\0000\0001\000:\000 \000H\000u\000b\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0002\000L\0000\0001\000:\000 \000R\000u\000i\000n\000F\000o\000r\000e\000s\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0002\000L\0000\0002\000:\000 \000V\000e\000g\000T\000o\000w\000n\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);

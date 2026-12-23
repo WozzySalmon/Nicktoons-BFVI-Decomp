@@ -28,7 +28,8 @@
 #include "game/TUnk7F00D5F8.h"
 #include "game/TUnk7F021D00.h"
 #include "game/TUnk7F05023C.h"
-#include "game/TUnk7F06A108.h"
+#include "game/TUnk7F18BD34.h"
+#include "toshi/T2Vector.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F086C1C.h"
@@ -499,7 +500,7 @@ template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() con
     return Iterator(m_oRoot.m_pNext);
 }
 
-TINT TUnk7F06A108::Size() const
+template <> TINT T2Vector<TUnk7F18BD34 *, 10>::Size() const
 {
-    return m_iCount;
+    return m_iNumElements;
 }

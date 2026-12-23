@@ -64,7 +64,7 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oUnk2C.Unk7F06BA6C(pLocale->GetString(0x98), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pLocale->GetString(0x98), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pList = m_oUnk2C.fn_7F06BC10(0, 4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk2A4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {

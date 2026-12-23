@@ -85,7 +85,7 @@ void TUnk7F044260::OnInsertion()
     lbl_80135134->Unk7F029DBC()->Unk7F029BF0(TFALSE);
 
     m_oText.SetFont(lbl_80135214, 200.0f);
-    m_oText.Unk7F071E48(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
     m_oPanel.Show();

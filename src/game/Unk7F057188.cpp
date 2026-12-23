@@ -29,7 +29,7 @@ ANewGameMenuState::~ANewGameMenuState() {}
 void ANewGameMenuState::OnInsertion()
 {
     TINT iFirstFree = -1;
-    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x47), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x47), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     for (TINT i = 0; i < 3; i++) {
         TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);
         m_oUnk2C.Unk7F06BCA4(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);

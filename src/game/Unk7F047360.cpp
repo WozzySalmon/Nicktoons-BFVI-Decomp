@@ -83,7 +83,7 @@ void AAudioSettingsMenuState::OnInsertion()
     apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
     apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oUnk2C.Unk7F06BA6C(pTitle, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
 
     m_pModeItem = m_oUnk2C.Unk7F06BB7C(pMode, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pModeItem->Unk7F06E0A4(pMode0, TTRUE);

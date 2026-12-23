@@ -49,10 +49,10 @@ public:
 
 class TUnk7F0703CC : public TUnkNodeObj {
 public:
-    TUnk7F0703CC() __asm__("fn_7F0703CC");
-    void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("fn_7F070594");
-    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("Unk7F0704C4__12TUnk7F0703CCUli");
-    void Unk7F07047C(TBOOL a_bUnk) __asm__("fn_7F07047C");
+    TUnk7F0703CC() __asm__("__12TUnk7F0703CC");
+    void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("StartFade__12TUnk7F0703CCRC12TUnk7F0676F4P12TUnk7F18BD34");
+    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("SetFlag168__12TUnk7F0703CCUli");
+    void Unk7F07047C(TBOOL a_bUnk) __asm__("PlayFade__12TUnk7F0703CCi");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x24];
     TINT m_iUnk34;
@@ -79,7 +79,7 @@ extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
 void fn_7F18BD10(T2GenericDList::Node *a_pNode) __asm__("fn_7F18BD10");
 void fn_7F18BE50(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("fn_7F18BE50");
-void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Unk7F06F528__12TUnk7F06F378");
+void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__12TUnk7F06F378");
 void Unk7F04E248();
 
 class AHealthMenuState : public AGameState {

@@ -17,6 +17,7 @@ public:
     void Reset();
     void Update(TFLOAT a_fDeltaTime);
     TFLOAT GetValue();
+    TBOOL IsFinished() const TSTRIPPED;
     void SetSettings(const TUnk7F0676F4 &a_rcSettings);
 
     TUnk7F0676F4 m_oSettings; // 0x0
@@ -29,5 +30,7 @@ public:
     TBOOL m_bPlaying;    // 0x38
     TBOOL m_bFinished;   // 0x3C
 };
+
+inline TBOOL TUnk7F0677D4::IsFinished() const { return m_bFinished; }
 
 #endif

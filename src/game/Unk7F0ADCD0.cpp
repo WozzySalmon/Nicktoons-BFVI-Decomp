@@ -54,7 +54,7 @@ void AAutosaveManager::SetUpText()
     T2GUIFont *pFont = lbl_80135214;
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x19);
     m_oText.SetFont(pFont, pFont->GetTextWidth(wszText, 1.0f));
-    m_oText.Unk7F071E48(wszText, TTRUE);
+    m_oText.ShowText(wszText, TTRUE);
     m_oText.SetAnchors(8, 8);
 }
 
@@ -211,16 +211,16 @@ void AAutosaveManager::StartFade(TINT a_iIconState)
         TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     TUnk7F0676F4 oParams;
     GetFade(a_iIconState, oParams);
-    m_oFade.Unk7F06A154(&m_oText);
-    m_oFade.Unk7F06F410(&oParams, &m_oText);
-    m_oFade.Unk7F06F528();
-    m_oFade.Unk7F06F54C(TTRUE);
+    m_oFade.RemoveElement(&m_oText);
+    m_oFade.Start(oParams, &m_oText);
+    m_oFade.Reset();
+    m_oFade.SetPlaying(TTRUE);
     m_iIconState = a_iIconState;
 }
 
 void AAutosaveManager::UpdateFade(TFLOAT a_fDeltaTime)
 {
-    m_oFade.Unk7F06F464(a_fDeltaTime);
+    m_oFade.Update(a_fDeltaTime);
     switch (m_iIconState) {
     case ICONSTATE_FadeIn:
         if (!m_oFade.IsPlaying())
@@ -229,7 +229,7 @@ void AAutosaveManager::UpdateFade(TFLOAT a_fDeltaTime)
     case ICONSTATE_FadeOut:
         if (!m_oFade.IsPlaying()) {
             m_oText.RemoveSelf();
-            m_oFade.Unk7F06F54C(TFALSE);
+            m_oFade.SetPlaying(TFALSE);
             m_iIconState = ICONSTATE_Hidden;
         }
         break;

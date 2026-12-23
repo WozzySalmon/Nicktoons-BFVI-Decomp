@@ -8,8 +8,8 @@
 class TUnk7F05CF7C {
 public:
     TUnk7F05CF7C() __asm__("fn_7F05CF7C");
-    void Unk7F071F94(TINT a_iArg) __asm__("fn_7F071F94");
-    void Unk7F071FB8() __asm__("fn_7F071FB8");
+    void Unk7F071F94(TINT a_iArg) __asm__("SetStyle__12TUnk7F071B74PC17TUnk7F071B74Style");
+    void Unk7F071FB8() __asm__("ResetColour__12TUnk7F071B74");
 
     TUINT8 m_aUnk[0x188];
 };

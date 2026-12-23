@@ -94,8 +94,8 @@ void AInGamePauseState::OnDeactivate()
 TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_oUnk2C.m_iUnk25C == 3) {
-        m_oUnk1BC4.Unk7F06F464(a_fDeltaTime);
-        m_oUnk1B4C.Unk7F06F464(a_fDeltaTime);
+        m_oUnk1BC4.Update(a_fDeltaTime);
+        m_oUnk1B4C.Update(a_fDeltaTime);
     }
     m_oUnk15CC.Unk7F008E50(a_fDeltaTime);
     if (m_oUnk15CC.Unk7F0097D0(6) == 1) {
@@ -146,7 +146,7 @@ void AInGamePauseState::Unk7F04F7C4()
     oParams.m_fUnk04 = 0.0f;
     oParams.m_fUnk10 = 0.0f;
     oParams.m_fUnk08 = 1.0f;
-    m_oUnk1B4C.Unk7F06F410(&oParams, 0);
+    m_oUnk1B4C.Start(oParams, TNULL);
     oParams.m_fUnk08 = pData->m_fUnk878;
-    m_oUnk1BC4.Unk7F06F410(&oParams, 0);
+    m_oUnk1BC4.Start(oParams, TNULL);
 }

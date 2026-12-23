@@ -33,7 +33,7 @@ void ALoadGameMenuState::OnInsertion()
 {
     const void *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
     T2Locale::ms_pSingleton->GetString(0x48); // not used
-    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
         TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);

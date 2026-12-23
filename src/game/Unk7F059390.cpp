@@ -58,20 +58,20 @@ ABonusLevelFailMenuState::~ABonusLevelFailMenuState()
 
 void ABonusLevelFailMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
     m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, pBox);
     m_oUnk2C.Unk7F06BD38(0);
     TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
     m_oText.SetAnchors(7, 4);
-    m_oText.Unk7F071E48(m_strText.GetString(), TTRUE);
+    m_oText.ShowText(m_strText.GetString(), TTRUE);
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
     m_oUnk2C.GetDimensions(fWidth, fHeight);
     TFLOAT fTextWidth;
     TFLOAT fTextHeight;
-    m_oText.Unk7F18E044(&fTextWidth, &fTextHeight);
+    m_oText.GetDimensions(fTextWidth, fTextHeight);
     TFLOAT fNewWidth = fWidth;
     if (fTextWidth > fWidth - pBox->m_fUnk0C)
         fNewWidth = fTextWidth + pBox->m_fUnk0C;

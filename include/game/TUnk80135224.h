@@ -2,6 +2,7 @@
 #define GAME_TUNK80135224_H
 
 #include "game/TUnkSingletonBase.h"
+#include "game/TUnk7F071B74.h"
 #include "toshi/TVector2.h"
 
 class AMatLibLoaderJob;
@@ -15,10 +16,12 @@ class TUnk7F18BD34;
 // 0x34 and 0x4C go with titles, 0x374 and 0x10C with the entries.
 struct TUnk80135224Data {
     TUINT8 m_aUnk00[0x4];
-    TUINT8 m_aUnk04[0x34 - 0x4];
-    TUINT8 m_aUnk34[0x4C - 0x34];
+    TUnk7F071B74Style m_oUnk04;       // 0x4: the style texts have at first
+    TUINT8 m_aUnk1C[0x34 - 0x1C];
+    TUnk7F071B74Style m_oUnk34;       // 0x34
     TUINT8 m_aUnk4C[0xAC - 0x4C];
-    TUINT8 m_aUnkAC[0x10C - 0xAC];
+    TUnk7F071B74Style m_oUnkAC;       // 0xAC
+    TUINT8 m_aUnkC4[0x10C - 0xC4];
     TUINT8 m_aUnk10C[0x148 - 0x10C];
     TUINT8 m_aUnk148[0x1E4 - 0x148]; // 0x148: a button's text
     TUINT8 m_aUnk1E4[0x244 - 0x1E4];
@@ -48,7 +51,12 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk60C;          // 0x60C: and its height
     TUINT8 m_aUnk610[0x894 - 0x610];
     TFLOAT m_fUnk894;          // 0x894
-    TUINT8 m_aUnk898[0x8E4 - 0x898];
+    TUINT8 m_aUnk898[0x8CC - 0x898];
+    TFLOAT m_fUnk8CC;          // 0x8CC: the countdown: how long its number fades,
+    TFLOAT m_fUnk8D0;          // 0x8D0: how long it changes its size,
+    TFLOAT m_fUnk8D4;          // 0x8D4: its largest size,
+    TFLOAT m_fUnk8D8;          // 0x8D8: and the one it stops at
+    TUINT8 m_aUnk8DC[0x8E4 - 0x8DC];
     TFLOAT m_fUnk8E4;          // 0x8E4
     TUINT8 m_aUnk8E8[0x8];
     TVector2 m_avUnk8F0[7];    // 0x8F0: where the parts of the bonus levels' result

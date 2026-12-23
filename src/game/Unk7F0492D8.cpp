@@ -4,38 +4,10 @@
 #include "toshi/TObject.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F0676F4.h"
+#include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071B74.h"
+#include "game/TUnk80135224.h"
 #include "toshi/T2Locale.h"
-
-struct TUnk7F0492D8Data {
-    TUINT8 m_aUnk[0x34];
-    TUINT8 m_aUnk34[0x898]; // 0x34: the text element's font
-    TFLOAT m_f8CC;          // 0x8CC: how long the number grows
-    TFLOAT m_f8D0;          // 0x8D0: how long it fades
-    TFLOAT m_f8D4;
-    TFLOAT m_f8D8;
-};
-
-class TUnk7F067140 {
-public:
-    TUnk7F18BD34 *Unk7F0676B4() __asm__("GetRootElement__12TUnk80135224");
-
-    TUINT8 m_aUnk[0x58];
-    TUnk7F0492D8Data *m_pUnk58;
-};
-
-class TUnk7F070970 {
-public:
-    void Unk7F070B08() __asm__("fn_7F070B08");
-};
-
-class TUnk7F06F378 {
-public:
-    void Unk7F06F528();
-};
-
-extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
-
 
 void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
 TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
@@ -70,7 +42,7 @@ public:
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
 
 ACountdownState::ACountdownState(TFLOAT a_fTime)
-    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oUnk40(lbl_80135224->m_pUnk58->m_aUnk34)
+    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oUnk40(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34)
 {
 }
 
@@ -80,11 +52,11 @@ void ACountdownState::OnInsertion()
 {
     TUnk7F0676F4 oAnim1 = Unk7F049744();
     TUnk7F0676F4 oAnim2 = Unk7F04981C();
-    GetUnk40().Unk7F072078(&oAnim1, &m_oUnk40);
-    GetUnk40().Unk7F072054(&oAnim2, &m_oUnk40);
-    GetUnk40().Unk7F071EC4(4, TTRUE);
-    GetUnk40().Unk7F071EC4(1, TTRUE);
-    GetUnk40().m_uiUnk170 |= 0x20;
+    GetUnk40().StartScaling(oAnim1, &m_oUnk40);
+    GetUnk40().StartFade(oAnim2, &m_oUnk40);
+    GetUnk40().SetFlag170(TUnk7F071B74::FLAG170_Scales, TTRUE);
+    GetUnk40().SetFlag170(TUnk7F071B74::FLAG170_Fades, TTRUE);
+    GetUnk40().m_uiFlags170 |= TUnk7F071B74::FLAG170_Animated;
     m_iCount = fn_7F169F80(m_fTime + 1.0f);
     Unk7F049644();
     AGameState::OnInsertion();
@@ -96,12 +68,12 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fTime < -1.0f)
         return TTRUE;
 
-    TUnk7F0492D8Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     TINT iCount = fn_7F169F80(m_fTime + 1.0f);
-    if (pData->m_f8D0 < (TFLOAT)iCount - m_fTime) {
+    if (pData->m_fUnk8D0 < (TFLOAT)iCount - m_fTime) {
         if (m_iState == 1) {
-            ((TUnk7F06F378 *)GetUnk40().m_aUnk80)->Unk7F06F528();
-            GetUnk40().Unk7F071E7C(1);
+            GetUnk40().m_oFade.Reset();
+            GetUnk40().PlayFade(TTRUE);
             m_iState = 0;
         }
     }
@@ -122,36 +94,36 @@ void ACountdownState::Unk7F049644()
         fn_7F015A64(12, 0, 1.0f, 0.25f);
         TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), T2Locale::ms_pSingleton->GetString(0x84));
     }
-    GetUnk40().Unk7F071E48(m_wszText, TTRUE);
-    GetUnk40().Unk7F066BF0(0.0f);
-    ((TUnk7F070970 *)m_oUnk40.m_aUnkF8)->Unk7F070B08();
-    GetUnk40().Unk7F071EA0(TTRUE);
+    GetUnk40().ShowText(m_wszText, TTRUE);
+    SetElementScale(&GetUnk40(), 0.0f);
+    m_oUnk40.m_oScaling.Reset();
+    GetUnk40().PlayScaling(TTRUE);
     GetUnk40().TUnk7F18BD34::SetAlpha(1.0f);
     m_iState = 1;
 }
 
 TUnk7F0676F4 ACountdownState::Unk7F049744()
 {
-    TUnk7F0492D8Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oAnim;
     oAnim.m_iUnk0C = 1;
     oAnim.m_iUnk18 = 0;
-    oAnim.m_fUnk00 = pData->m_f8D4;
-    oAnim.m_fUnk14 = pData->m_f8D0;
+    oAnim.m_fUnk00 = pData->m_fUnk8D4;
+    oAnim.m_fUnk14 = pData->m_fUnk8D0;
     oAnim.m_fUnk04 = 0.0f;
     oAnim.m_fUnk10 = 0.0f;
-    oAnim.m_fUnk08 = pData->m_f8D8;
+    oAnim.m_fUnk08 = pData->m_fUnk8D8;
     oAnim.m_iUnk1C = 2;
     return oAnim;
 }
 
 TUnk7F0676F4 ACountdownState::Unk7F04981C()
 {
-    TUnk7F0492D8Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oAnim;
     oAnim.m_fUnk00 = 1.0f;
     oAnim.m_iUnk18 = 1;
-    oAnim.m_fUnk14 = pData->m_f8CC;
+    oAnim.m_fUnk14 = pData->m_fUnk8CC;
     oAnim.m_fUnk04 = 0.0f;
     oAnim.m_fUnk10 = 1.0f;
     return oAnim;
@@ -165,7 +137,7 @@ void ACountdownState::OnRemoval()
 
 void ACountdownState::OnActivate()
 {
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk40);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk40);
     AGameState::OnActivate();
 }
 

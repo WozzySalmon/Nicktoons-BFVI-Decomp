@@ -3,13 +3,17 @@
 
 #include "game/TUnk7F071B74.h"
 
-// A GUI text element with more parts (0x37C bytes).
+// The "loading" text with up to three dots that come one by one (0x37C
+// bytes). Code in game/Unk7F06FFA8.cpp.
 class TUnk7F06FFA8 : public TUnk7F071B74 {
 public:
-    TUnk7F06FFA8() __asm__("fn_7F06FFA8");
+    TUnk7F06FFA8();
     virtual ~TUnk7F06FFA8();
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
-    TUINT8 m_aUnk174[0x208]; // 0x174
+    TWCHAR m_awText[0x100]; // 0x174
+    TINT m_iNumDots;        // 0x374
+    TFLOAT m_fTime;         // 0x378
 };
 
 #endif

@@ -122,11 +122,11 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
             m_apElements[i]->SetAnchors(0, 4);
     }
 
-    m_oRound.m_oText.Unk7F071E48(m_oRound.m_strText.GetString(), TTRUE);
+    m_oRound.m_oText.ShowText(m_oRound.m_strText.GetString(), TTRUE);
     if (lbl_8013558C->m_oUnk04.Size() > 1) {
         for (TINT i = 0; i < NUM_PLAYERS; i++) {
             m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
-            m_aPlayers[i].m_oText.Unk7F071E48(m_aPlayers[i].m_strText.GetString(), TTRUE);
+            m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
             TFLOAT fTime = pBonus->Unk7F0B0464(i, a_iRound);
             m_aPlayers[i].m_oTime.fn_7F05D0C4(fTime);
             TBOOL abWon[NUM_ROUNDS];
@@ -141,7 +141,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
         }
     } else {
         m_aPlayers[0].m_strText.Format(TS16_LITERAL("\000P\000l\000a\000y\000e\000r\000 \000%\000d\000"), a_iPlayer + 1);
-        m_aPlayers[0].m_oText.Unk7F071E48(m_aPlayers[0].m_strText.GetString(), TTRUE);
+        m_aPlayers[0].m_oText.ShowText(m_aPlayers[0].m_strText.GetString(), TTRUE);
         m_aPlayers[0].m_oTime.fn_7F05D0C4(a_fTime);
     }
     if (a_iRound == 2 && lbl_8013558C->m_oUnk04.Size() == 1)
@@ -150,7 +150,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
     m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, pBox);
     m_oUnk2C.Unk7F06BD38(0);

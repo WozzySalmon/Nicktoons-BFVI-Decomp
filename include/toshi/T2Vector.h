@@ -189,6 +189,17 @@ void T2Vector<T, MaxSize>::PushBack(const T &a_rItem)
 }
 
 template <class T, TINT MaxSize>
+typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::Find(const T &a_rItem)
+{
+    Iterator it;
+    for (it = Begin(); it != End(); ++it) {
+        if (it.Value() == a_rItem)
+            return it;
+    }
+    return End();
+}
+
+template <class T, TINT MaxSize>
 typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::Erase(const Iterator &a_rIterator)
 {
     for (TINT i = a_rIterator.m_iIndex; i < m_iNumElements - 1; i++)
