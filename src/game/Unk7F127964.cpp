@@ -54,14 +54,10 @@ TClass APropSwitchPressure::ms_oClass("APropSwitchPressure", &AProp::ms_oClass, 
                        sizeof(APropSwitchPressure), 16);
 
 APropSwitchPressure::APropSwitchPressure()
-    : m_bTriggered(TFALSE), m_bTriggerOnce(TFALSE), m_bTriggerOnRelease(TTRUE), m_iPressAnim(-1), m_fDeactivationTimer(0.0f)
+    : m_eState(STATE_Idle), m_bTriggered(TFALSE), m_bTriggerOnce(TFALSE), m_bTriggerOnRelease(TTRUE),
+      m_bStateDependent(TTRUE), m_iPressAnim(-1), m_iReleaseAnim(-1), m_fDeactivationDelay(3.0f),
+      m_fDeactivationTimer(0.0f), m_fPressTimer(0.0f), m_bSlam(TFALSE)
 {
-    m_eState = STATE_Idle;
-    m_bStateDependent = TTRUE;
-    m_iReleaseAnim = -1;
-    m_fDeactivationDelay = 3.0f;
-    m_fPressTimer = 0.0f;
-    m_bSlam = TFALSE;
 
 }
 
