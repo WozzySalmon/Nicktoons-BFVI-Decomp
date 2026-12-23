@@ -56,6 +56,8 @@ public:
     virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
     virtual const TCHAR *GetModelName() = 0;
 
+    const TMatrix44 &GetTransform() const TSTRIPPED;
+    const TVector4 &GetPosition() const TSTRIPPED;
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     void Unk7F0CBFA4() __asm__("fn_7F0CBFA4");
 
@@ -75,5 +77,15 @@ public:
     } *m_pUnk78;            // 0x78
     TUINT8 m_aUnk7C[0xA4];
 };
+
+inline const TMatrix44 &AVisibleEntity::GetTransform() const
+{
+    return m_oTransform;
+}
+
+inline const TVector4 &AVisibleEntity::GetPosition() const
+{
+    return GetTransform().GetTranslation();
+}
 
 #endif

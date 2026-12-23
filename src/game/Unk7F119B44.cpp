@@ -4,6 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F090D4C.h"
 
 class ATurretBob;
 class ASamPeelerSuit;
@@ -33,11 +34,6 @@ struct TUnk7F11A904Data {
     TFLOAT m_fUnk110;
     TFLOAT m_fUnk114;
     TFLOAT m_fUnk118;
-};
-
-class TUnk8013531C {
-public:
-    void Unk7F091164(void *a_pObj, TINT a_iArg) __asm__("fn_7F091164");
 };
 
 class ASam : public TObject {
@@ -312,7 +308,6 @@ extern const TFLOAT lbl_80065714;
 extern const TFLOAT lbl_80136BA8;
 extern const TFLOAT lbl_80136BB0;
 extern const TCHAR lbl_80065708[];
-extern TUnk8013531C *lbl_8013531C;
 
 TDEFINE_CLASS_EXTERN(ASamPeelerSuit, ASam, 0x10000, 16);
 
@@ -428,10 +423,10 @@ void ASamPeelerSuit::Vfn_6() {
 
 void ASamPeelerSuit::Vfn_81(void *a_pArg, TBOOL a_bFlag) {
     if (a_pArg == 0 && a_bFlag != 0) {
-        lbl_8013531C->Unk7F091164(m_pUnk500, 3);
-        lbl_8013531C->Unk7F091164(m_pUnk500, 4);
-        lbl_8013531C->Unk7F091164(this, 3);
-        lbl_8013531C->Unk7F091164(this, 4);
+        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)m_pUnk500, TUnk7F090D4C::TYPE_DAMAGEBOOST);
+        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)m_pUnk500, TUnk7F090D4C::TYPE_INVULNERABILITY);
+        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)this, TUnk7F090D4C::TYPE_DAMAGEBOOST);
+        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)this, TUnk7F090D4C::TYPE_INVULNERABILITY);
         m_pUnk500->Unk7F117BFC(0);
         m_pUnk500->Vfn_81(0, 0);
     }

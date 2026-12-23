@@ -8,6 +8,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk80135580.h"
+#include "game/AFXCompositionInstance.h"
 
 class APropClimbable {
 public:
@@ -15,15 +16,6 @@ public:
 };
 
 static TUnk80135580 *ms_pUnk80135580 __asm__("lbl_80135580");
-
-struct TUnk7F0933C8 {
-    TINT m_iUnk00;
-    TUINT8 m_aUnk04[0xCC];
-
-    TBOOL IsActive() const { return m_iUnk00 & 1; }
-    void Unk7F093670(const TMatrix44 &a_rcMatrix) __asm__("fn_7F093670");
-    void Unk7F093A6C() __asm__("fn_7F093A6C");
-};
 
 struct TUnkSlot96 {
     TINT m_iUnk00;
@@ -367,9 +359,9 @@ public:
     TUINT8 m_aUnk1C5[0x208 - 0x1C5];
     TINT m_iUnk208;
     TUINT8 m_aUnk20C[0x34];
-    TUnk7F0933C8 m_oUnk240;
-    TUnk7F0933C8 m_oUnk310;
-    TUnk7F0933C8 m_oUnk3E0;
+    AFXCompositionInstance m_oUnk240;
+    AFXCompositionInstance m_oUnk310;
+    AFXCompositionInstance m_oUnk3E0;
     TUINT8 m_aUnk4B0[0x0C];
     TFLOAT m_fUnk4BC;
     TUINT8 m_aUnk4C0[0x20];
@@ -413,9 +405,9 @@ void APlayerEntity::Unk7F108814(TINT a_iUnk)
     if (a_iUnk != 0) {
         Vfn41()->Unk7F0C1170(TVector4::VEC_ZERO);
     }
-    if (!m_oUnk240.IsActive()) {
-        m_oUnk3E0.Unk7F093670(m_mUnk10);
-        m_oUnk240.Unk7F093A6C();
+    if (!m_oUnk240.IsFinished()) {
+        m_oUnk3E0.TriggerEffect(m_mUnk10);
+        m_oUnk240.StopInstant();
     }
 }
 

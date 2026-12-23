@@ -873,12 +873,24 @@ game/Unk7F090A98.cpp:
 	.sbss       start:0x80136250 end:0x80136254
 
 game/Unk7F090B58.cpp:
-	.vmtext     start:0x7F090B58 end:0x7F091798
+	.vmtext     start:0x7F090B58 end:0x7F090D4C
+	.rodata     start:0x80054C30 end:0x80054C90
+
+game/Unk7F090D4C.cpp:
+	.vmtext     start:0x7F090D4C end:0x7F091798
 	.rodata     start:0x80054C90 end:0x80054D68
 
 game/Unk7F091798.cpp:
-	.vmtext     start:0x7F091798 end:0x7F09427C
-	.rodata     start:0x80054D68 end:0x80054DC8
+	.vmtext     start:0x7F091798 end:0x7F0933C8
+	.rodata     start:0x80054D68 end:0x80054D98
+
+game/Unk7F0933C8.cpp:
+	.vmtext     start:0x7F0933C8 end:0x7F0940CC
+	.rodata     start:0x80054D98 end:0x80054DB0
+
+game/Unk7F0940CC.cpp:
+	.vmtext     start:0x7F0940CC end:0x7F09427C
+	.rodata     start:0x80054DB0 end:0x80054DC8
 
 game/Unk7F09427C.cpp:
 	.vmtext     start:0x7F09427C end:0x7F09E480

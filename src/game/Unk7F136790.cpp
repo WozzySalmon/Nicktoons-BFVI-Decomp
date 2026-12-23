@@ -5,14 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk7F069E78.h"
-
-class TUnk7F0933C8 {
-public:
-    TBOOL Unk7F09350C(const TCHAR *a_szName) __asm__("fn_7F09350C");
-
-    TINT m_iUnk00;         // 0x0
-    TUINT8 m_aUnk04[0xcc]; // 0x4..0xcf
-};
+#include "game/AFXCompositionInstance.h"
 
 class TUnk7F013714 {
 public:
@@ -61,8 +54,8 @@ public:
     TFLOAT m_fUnk174; // 0x174
     TINT m_iUnk178;   // 0x178
     TUINT8 m_aUnk17C[4];          // 0x17c..0x17f
-    TUnk7F0933C8 m_oUnk180;       // 0x180..0x24f
-    TUnk7F0933C8 m_oUnk250;       // 0x250..0x31f
+    AFXCompositionInstance m_oUnk180;       // 0x180..0x24f
+    AFXCompositionInstance m_oUnk250;       // 0x250..0x31f
     TINT m_iUnk320;               // 0x320
     TINT m_iUnk324;               // 0x324
     void *m_pUnk328;              // 0x328
@@ -99,12 +92,12 @@ void APropGenerator::Unk7F136998(void *a_pProps)
     } else {
         pProps->Unk7F0C910C(&pStr, "ExplosionFX");
         if (TStringManager::String8Length(pStr) != 0)
-            m_oUnk180.Unk7F09350C(pStr);
+            m_oUnk180.Initialize(pStr);
         m_iUnk320 = fn_7F0158A8(lbl_801350C8->Unk7F013948(pStr));
     }
     pProps->Unk7F0C910C(&pStr, "ImpactFX");
     if (TStringManager::String8Length(pStr) != 0)
-        m_oUnk250.Unk7F09350C(pStr);
+        m_oUnk250.Initialize(pStr);
     m_iUnk324 = fn_7F0158A8(lbl_801350C8->Unk7F013948(pStr));
     pProps->Unk7F0C8E44(&m_fUnk168, "DelayRespawn");
     if (!(m_fUnk168 >= 0.0f))

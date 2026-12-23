@@ -7,6 +7,7 @@
 #include "toshi/TMath.h"
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk7F005200.h"
+#include "game/TUnk7F090D4C.h"
 
 struct TUnk7F0FE0ACSub {
     TUINT8 m_aPad[0x78];
@@ -50,15 +51,6 @@ struct TUnk801355B4 {
 };
 
 extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
-
-class TUnk8013531C {
-public:
-    void Unk7F090FCC(void *a_pUnk, TINT a_iArg) __asm__("fn_7F090FCC");
-    void Unk7F091164(void *a_pObj, TINT a_iArg) __asm__("fn_7F091164");
-    void Unk7F0912A0(void *a_pObj) __asm__("fn_7F0912A0");
-};
-
-extern TUnk8013531C *lbl_8013531C __asm__("lbl_8013531C");
 
 extern TINT lbl_800CDD60[] __asm__("lbl_800CDD60");
 extern TINT lbl_800CDD6C[] __asm__("lbl_800CDD6C");
@@ -110,7 +102,7 @@ public:
     void Unk7F0FE9CC(TINT a_iValue) __asm__("fn_7F0FE9CC");
 
     TUnk7F12385CPair m_oPair;
-    void *m_pUnk10;
+    AVisibleEntity *m_pUnk10;
     TINT m_iUnk14;
     TINT m_iUnk18;
     TFLOAT m_fUnk1C;
@@ -153,7 +145,7 @@ void TUnk7F10E30CEntry::Unk7F0FE384(TINT a_iDelta)
     TFLOAT fUnk1C = m_fUnk1C + (TFLOAT)a_iDelta * lbl_80135580->m_fUnk44;
     m_fUnk1C = TMath::Min(fUnk1C, Unk7F0FED50());
     if (m_iUnk18 <= 0)
-        lbl_8013531C->Unk7F0912A0(m_pUnk10);
+        TUnk7F090D4C::GetSingleton()->Unk7F0912A0(m_pUnk10);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FE770(TFLOAT a_fDelta)
@@ -161,17 +153,17 @@ void TUnk7F10E30CEntry::Unk7F0FE770(TFLOAT a_fDelta)
     if (!(m_fUnk104 <= 0.0f)) {
         m_fUnk104 -= a_fDelta;
         if (!(m_fUnk104 > 0.0f))
-            lbl_8013531C->Unk7F091164(m_pUnk10, 2);
+            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOST);
     }
     if (!(m_fUnk110 <= 0.0f)) {
         m_fUnk110 -= a_fDelta;
         if (!(m_fUnk110 > 0.0f))
-            lbl_8013531C->Unk7F091164(m_pUnk10, 3);
+            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOST);
     }
     if (!(m_fUnk118 <= 0.0f)) {
         m_fUnk118 -= a_fDelta;
         if (!(m_fUnk118 > 0.0f))
-            lbl_8013531C->Unk7F091164(m_pUnk10, 4);
+            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITY);
     }
     if (!(m_fUnk11C <= 0.0f))
         m_fUnk11C -= a_fDelta;
@@ -208,8 +200,8 @@ void TUnk7F10E30CEntry::Unk7F0FEB14(TFLOAT a_fA, TFLOAT a_fB)
 {
     m_fUnk110 = a_fA;
     m_fUnk114 = a_fB;
-    lbl_8013531C->Unk7F090FCC(m_pUnk10, 6);
-    lbl_8013531C->Unk7F090FCC(m_pUnk10, 3);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOSTPICKUP);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOST);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FEC08(TFLOAT a_fUnk)
@@ -229,8 +221,8 @@ void TUnk7F10E30CEntry::Unk7F0FEA50(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
     m_fUnk104 = a_fA;
     m_fUnk108 = a_fB;
     m_fUnk10C = a_fC;
-    lbl_8013531C->Unk7F090FCC(m_pUnk10, 5);
-    lbl_8013531C->Unk7F090FCC(m_pUnk10, 2);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOSTPICKUP);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOST);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FED84()
@@ -242,8 +234,8 @@ void TUnk7F10E30CEntry::Unk7F0FEBB0(TFLOAT a_fUnk)
 {
     m_iUnk18 = lbl_80135580->m_iUnk04;
     m_fUnk118 = a_fUnk;
-    lbl_8013531C->Unk7F090FCC(m_pUnk10, 7);
-    lbl_8013531C->Unk7F090FCC(m_pUnk10, 4);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITYPICKUP);
+    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITY);
 }
 
 void TUnk7F10E30CEntry::Unk7F0FEC44()

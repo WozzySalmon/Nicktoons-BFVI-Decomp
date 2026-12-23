@@ -1,7 +1,7 @@
 #ifndef GAME_AMODELINSTANCE_H
 #define GAME_AMODELINSTANCE_H
 
-#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
 
 class TMatrix44;
 class TModelAnimInterface;
@@ -9,10 +9,14 @@ class TModelSub44;
 class TUnk7F027CFC;
 class TUnk7F081F48;
 class TUnk7F17BC10;
-class TVector4;
 
 class AModelInstance {
 public:
+    // m_uiUnk5C
+    enum {
+        FLAG_Visible = 1
+    };
+
     virtual ~AModelInstance();
 
     void Unk7F026FA8(TBOOL a_bFlag);
@@ -35,7 +39,9 @@ public:
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
     void Unk7F026618(TUnk7F17BC10 *a_pUnk);
 
-    TUINT8 m_aUnk00[0x44];
+    TUINT8 m_aUnk00[0x20];
+    TVector4 m_vScale;              // 0x20 (w 1.0f)
+    TUINT8 m_aUnk30[0x14];          // 0x30
     TModelSub44 *m_pUnk44;          // 0x44
     TModelAnimInterface *m_pUnk48;  // 0x48
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C

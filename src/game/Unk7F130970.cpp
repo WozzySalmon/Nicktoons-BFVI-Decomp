@@ -4,7 +4,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AInvisibleEntity.h"
 #include "game/TUnk7F069E78.h"
-#include "game/TUnk7F0933C8.h"
+#include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 
 class APropFX : public AInvisibleEntity {
@@ -30,7 +30,7 @@ public:
 
     TUINT32 m_uiState;        // 0xA0
     TUINT8 m_aUnkA4[0xc];
-    TUnk7F0933C8 m_oEffect;   // 0xB0
+    AFXCompositionInstance m_oEffect;   // 0xB0
     TINT m_iSoundID;          // 0x180
     TUINT8 m_aUnk184[0xc];
 };
@@ -74,7 +74,7 @@ void APropFX::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 
     const TCHAR *szEffect;
     a_pProperties->Unk7F0C91C0(&szEffect, "EffectName");
-    m_oEffect.Unk7F09350C(szEffect);
+    m_oEffect.Initialize(szEffect);
 
     const TCHAR *szSound = TNULL;
     a_pProperties->Unk7F0C910C(&szSound, "FXSoundID");
@@ -85,14 +85,14 @@ void APropFX::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 void APropFX::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
     AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
-    m_oEffect.Unk7F093CCC(a_fDeltaTime);
+    m_oEffect.Update(a_fDeltaTime);
 
     TUINT32 uiFlags = m_pUnk70->m_uFlags & 0xE00;
     if (uiFlags == 0x400 || uiFlags == 0x800) {
         if (m_uiState & STATE_ON) {
-            if (m_oEffect.IsActive()) {
+            if (m_oEffect.IsFinished()) {
                 if ((m_uiState & (STATE_PLAYED | STATE_ONCE)) != (STATE_PLAYED | STATE_ONCE)) {
-                    m_oEffect.Unk7F093670(GetMatrix());
+                    m_oEffect.TriggerEffect(GetMatrix());
                     m_uiState |= STATE_PLAYED;
                     if (m_iSoundID != -1)
                         fn_7F0159FC(m_iSoundID, &m_vUnk40, -1.0f, -1);
@@ -100,8 +100,8 @@ void APropFX::Unk7F0C210C(TFLOAT a_fDeltaTime)
                     m_uiState &= ~(STATE_PLAYED | STATE_ON);
                 }
             }
-        } else if (!m_oEffect.IsActive()) {
-            m_oEffect.Unk7F0939D0();
+        } else if (!m_oEffect.IsFinished()) {
+            m_oEffect.Stop();
         }
     }
 }
@@ -134,6 +134,6 @@ void APropFX::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rP
 
 void APropFX::StopEffect()
 {
-    if (!m_oEffect.IsActive())
-        m_oEffect.Unk7F093A6C();
+    if (!m_oEffect.IsFinished())
+        m_oEffect.StopInstant();
 }

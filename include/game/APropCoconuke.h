@@ -3,7 +3,7 @@
 
 #include "toshi/TVector4.h"
 #include "game/AProp.h"
-#include "game/TUnk7F0933C8.h"
+#include "game/AFXCompositionInstance.h"
 
 class TUnk7F07A63C;
 class TUnk7F11B5E0;
@@ -49,7 +49,7 @@ public:
     TFLOAT m_fGroundY;          // 0x170
     TINT m_iSoundID;            // 0x174
     TUINT8 m_aUnk178[0x8];
-    TUnk7F0933C8 m_oEffect;     // 0x180
+    AFXCompositionInstance m_oEffect;     // 0x180
     TUnk7F07A63C *m_pUnk250;    // 0x250
     TUINT8 m_aUnk254[0xC];
 };

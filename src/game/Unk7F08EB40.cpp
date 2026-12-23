@@ -6,6 +6,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector4.h"
 #include "toshi/TTRB.h"
+#include "game/TUnk7F090D4C.h"
 
 class TUnk7F08EB40 {
 public:
@@ -138,21 +139,6 @@ class TUnk7F090230;
 
 extern TUnk7F090230 *lbl_8013530C __asm__("lbl_8013530C");
 
-class TUnk7F090D4CVirtual {
-public:
-    TUINT8 m_aUnk00[0x41a0];
-    virtual ~TUnk7F090D4CVirtual();
-};
-
-extern TUnk7F090D4CVirtual *lbl_8013531C __asm__("lbl_8013531C");
-
-class TUnk7F090D4C {
-public:
-    TUnk7F090D4C() __asm__("fn_7F090D4C");
-
-    TUINT8 m_aUnk00[0x41b0];
-};
-
 class TUnk7F090230 {
 public:
     TUnk7F090230() __asm__("fn_7F090168");
@@ -167,7 +153,7 @@ TUnk7F090230::TUnk7F090230()
 
 void TUnk7F090230::Unk7F090254()
 {
-    delete lbl_8013531C;
+    delete TUnk7F090D4C::GetSingleton();
 }
 
 class TUnk7F0227B4Mgr {

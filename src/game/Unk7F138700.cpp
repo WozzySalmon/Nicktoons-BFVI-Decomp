@@ -61,7 +61,7 @@ void APropCoconuke::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     const TCHAR *szEffect = TNULL;
     a_pProperties->Unk7F0C910C(&szEffect, "ExplosionFX");
     if (TStringManager::String8Length(szEffect) != 0) {
-        m_oEffect.Unk7F09350C(szEffect);
+        m_oEffect.Initialize(szEffect);
         m_bHasEffect = TTRUE;
     }
     m_iSoundID = fn_7F0158A8(lbl_801350C8->Unk7F013948(szEffect));
@@ -113,7 +113,7 @@ void APropCoconuke::Unk7F0CC0A4(TFLOAT a_fDeltaTime)
     }
     }
     m_pExplosion->Unk7F0C4B8C(a_fDeltaTime);
-    m_oEffect.Unk7F093CCC(a_fDeltaTime);
+    m_oEffect.Update(a_fDeltaTime);
     TBOOL bShow = TFALSE;
     if (m_eState == State_Idle && m_pUnk70->IsSet(2) && (m_pUnk70->m_Values[0] & 0xE00) == 0x800)
         bShow = TTRUE;
@@ -143,8 +143,8 @@ void APropCoconuke::Unk7F138DA4(const TVector4 &a_rcPosition)
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.GetTranslation() = a_rcPosition;
-    if (m_bHasEffect && m_oEffect.IsActive()) {
-        m_oEffect.Unk7F093670(oMatrix);
+    if (m_bHasEffect && m_oEffect.IsFinished()) {
+        m_oEffect.TriggerEffect(oMatrix);
         fn_7F0159FC(m_iSoundID, m_oTransform.GetTranslation(), -1, -1.0f);
     }
 }

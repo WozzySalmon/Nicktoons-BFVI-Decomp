@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
-#include "game/TUnk7F0933C8.h"
+#include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk801355B4.h"
 #include "toshi/TParticleEffect.h"
@@ -35,7 +35,7 @@ public:
     virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
     virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 
-    TUnk7F0933C8 m_oEffect; // 0x140
+    AFXCompositionInstance m_oEffect; // 0x140
 };
 
 extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
@@ -54,13 +54,13 @@ APickupInvulnerability::APickupInvulnerability()
 {
     m_iUnkCC = 8;
     m_uiUnkF0 |= 0x18;
-    m_oEffect.Unk7F09350C("FXC_ModelPickUp_Invulnerability");
+    m_oEffect.Initialize("FXC_ModelPickUp_Invulnerability");
 }
 
 APickupInvulnerability::~APickupInvulnerability()
 {
-    if (!m_oEffect.IsActive())
-        m_oEffect.Unk7F093A6C();
+    if (!m_oEffect.IsFinished())
+        m_oEffect.StopInstant();
 }
 
 // Keeps the effect at the pickup while it is on the screen.
@@ -70,12 +70,12 @@ void APickupInvulnerability::Unk7F0C210C(TFLOAT a_fDeltaTime)
     if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlag4()) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
-        if (m_oEffect.IsActive())
-            m_oEffect.Unk7F093670(oMatrix);
+        if (m_oEffect.IsFinished())
+            m_oEffect.TriggerEffect(oMatrix);
         else
-            m_oEffect.Unk7F0938E0(oMatrix);
+            m_oEffect.SetTransform(oMatrix);
     }
-    m_oEffect.Unk7F093CCC(a_fDeltaTime);
+    m_oEffect.Update(a_fDeltaTime);
 }
 
 // Picked up: gives off a particle and goes away.
@@ -101,22 +101,22 @@ void APickupInvulnerability::Unk7F0C2808(TBOOL a_bValue)
 {
     APickup::Unk7F0C2808(a_bValue);
     if (a_bValue == TTRUE) {
-        if (m_oEffect.IsActive()) {
+        if (m_oEffect.IsFinished()) {
             TMatrix44 oMatrix = TMatrix44::IDENTITY;
             oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
-            m_oEffect.Unk7F093670(oMatrix);
+            m_oEffect.TriggerEffect(oMatrix);
         }
     } else {
-        if (!m_oEffect.IsActive())
-            m_oEffect.Unk7F093A6C();
+        if (!m_oEffect.IsFinished())
+            m_oEffect.StopInstant();
     }
 }
 
 void APickupInvulnerability::Unk7F0C27F0(TINT a_iUnk)
 {
     if (a_iUnk != 0x800) {
-        if (!m_oEffect.IsActive())
-            m_oEffect.Unk7F093A6C();
+        if (!m_oEffect.IsFinished())
+            m_oEffect.StopInstant();
     }
     APickup::Unk7F0C27F0(a_iUnk);
 }

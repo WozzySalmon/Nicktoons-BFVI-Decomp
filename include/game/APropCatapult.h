@@ -4,7 +4,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 #include "game/AProp.h"
-#include "game/TUnk7F0933C8.h"
+#include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F18DC14.h"
 
 class AModelInstance;
@@ -78,7 +78,7 @@ public:
     TINT m_iUnk1C4;                 // 0x1C4
     TINT m_iUnk1C8;                 // 0x1C8
     TUINT8 m_aUnk1CC[0x4];
-    TUnk7F0933C8 m_oEffect;         // 0x1D0
+    AFXCompositionInstance m_oEffect;         // 0x1D0
     TObject *m_pUnk2A0;             // 0x2A0: the player in it
     TINT m_iUnk2A4;                 // 0x2A4
     TINT m_iUnk2A8;                 // 0x2A8

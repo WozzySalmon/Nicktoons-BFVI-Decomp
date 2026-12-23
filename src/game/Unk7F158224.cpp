@@ -7,7 +7,7 @@
 #include "game/ABaseEntity.h"
 #include "game/AGenericProjectile.h"
 #include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F0933C8.h"
+#include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F15C758.h"
 #include "game/TUnk8013558C.h"
@@ -44,7 +44,7 @@ public:
     void Stop(TINT a_iUnk);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TUnk7F0933C8 m_aEffects[NUM_EFFECTS]; // 0x2E0
+    AFXCompositionInstance m_aEffects[NUM_EFFECTS]; // 0x2E0
     TINT m_iEffect;                       // 0x6F0: the last one started
     TFLOAT m_fTimeLeft;                   // 0x6F4
     TFLOAT m_fDistance;                   // 0x6F8: since the last eruption
@@ -69,7 +69,7 @@ AProjectileGroundEruption::AProjectileGroundEruption(const TCHAR *a_szEffect, TI
     : AGenericProjectile(a_iType, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_iEffect(0), m_fDistance(0.0f), m_bStopped(TFALSE)
 {
     for (TINT i = 0; i < NUM_EFFECTS; i++)
-        m_aEffects[i].Unk7F09350C(a_szEffect);
+        m_aEffects[i].Initialize(a_szEffect);
 }
 
 AProjectileGroundEruption::~AProjectileGroundEruption() {}
@@ -104,13 +104,13 @@ void AProjectileGroundEruption::Unk05(TINT a_iUnk)
 void AProjectileGroundEruption::Unk04(TFLOAT a_fDeltaTime)
 {
     AGenericProjectile::Unk04(a_fDeltaTime);
-    TBOOL bFinished = m_aEffects[m_iEffect].IsFinished();
+    TBOOL bFinished = m_aEffects[m_iEffect].IsPlaying();
     if ((m_bUnk04 & 1) || bFinished)
         m_bUnk04 |= 1;
     else
         m_bUnk04 &= ~1;
     for (TINT i = 0; i < NUM_EFFECTS; i++)
-        m_aEffects[i].Unk7F093CCC(a_fDeltaTime);
+        m_aEffects[i].Update(a_fDeltaTime);
     if (!m_bStopped) {
         if (!(m_fTimeLeft >= 0.0f)) {
             Stop(1);
@@ -158,7 +158,7 @@ void AProjectileGroundEruption::Erupt()
         m_iEffect++;
         if (m_iEffect >= NUM_EFFECTS)
             m_iEffect = 0;
-        m_aEffects[m_iEffect].Unk7F093670(oMatrix);
+        m_aEffects[m_iEffect].TriggerEffect(oMatrix);
         m_fDistance -= 1.0f;
     }
 }

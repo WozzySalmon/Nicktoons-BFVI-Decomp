@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/AFXCompositionManager.h"
 #include "game/TUnk7F086D6C.h"
 #include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
@@ -189,13 +190,6 @@ public:
     TUINT8 m_aUnk[0x9c];
 };
 
-class TUnk7F0940CC {
-public:
-    TUnk7F0940CC() __asm__("__12TUnk7F0940CC");
-
-    TUINT8 m_aUnk[0x10];
-};
-
 class TUnk7F0ADD3C {
 public:
     TUnk7F0ADD3C() __asm__("fn_7F0ADD3C");
@@ -363,7 +357,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         TParticleSystem *pParticleSystem = new TParticleSystem(oConfig);
         pParticleSystem->m_fnTexturesLoaded = fn_7F03C464;
         pParticleSystem->m_fnTexturesDestroyed = fn_7F03C490;
-        new TUnk7F0940CC();
+        new AFXCompositionManager();
         T2GUIFontManager::Open("data/gui/fonts.trb");
         fn_7F0664BC();
         new TUnk7F0ADD3C();

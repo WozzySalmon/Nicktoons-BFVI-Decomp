@@ -66,6 +66,12 @@ public:
     void StopLooping();
     void Stop();
     void StopInstant();
+    void SetTransform(const TMatrix44 &a_rcTransform) { m_oTransform = a_rcTransform; }
+    void SetFinishedCallback(t_FinishedCallback a_fnFinished, void *a_pUserData)
+    {
+        m_fnFinished = a_fnFinished;
+        m_pFinishedUserData = a_pUserData;
+    }
     // The particles' callback when they finish.
     static void GenericParticleFinished(TGenericParticles *a_pParticles, TParticleEffectInstance *a_pInstance);
 
