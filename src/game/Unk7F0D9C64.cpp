@@ -7,16 +7,12 @@
 #include "game/TUnkObjBase.h"
 #include "game/TUnk158.h"
 #include "game/TUnk3F4.h"
+#include "game/TUnk80135560.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern TUINT8 *lbl_80135258;
 extern TUINT8 lbl_800D0010[] __asm__("_8TVector4.VEC_POSY");
 
-struct TUnk80135560 {
-    TUINT8 m_aUnk0[0x320];
-    TUINT32 m_uiUnk320;
-};
-extern TUnk80135560 *lbl_80135560;
 
 class TUnkObj : public TUnkObjBase {
 public:
@@ -372,7 +368,7 @@ TBOOL ASandGrunt::Unk7F0DA374() {
 }
 
 TBOOL ASandGrunt::Unk7F0DA53C(const TVector4 &a_rVec) {
-    lbl_80135560->m_uiUnk320 = 0;
+    lbl_80135560->m_bCanSearchPoint = TFALSE;
     TVector4 vVec = a_rVec;
     TFLOAT fUnk = Unk7F0C4A08()->m_vUnk20.y;
     vVec.y -= fUnk * 2.0f;

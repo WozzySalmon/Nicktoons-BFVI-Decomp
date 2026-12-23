@@ -29,7 +29,6 @@ public:
     TUINT8 m_aUnk150[0x20];
 };
 
-extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 
 class TUnk7F170644 {
 public:

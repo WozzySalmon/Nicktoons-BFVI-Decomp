@@ -37,9 +37,8 @@ public:
     void DeleteFixUp(T2GenericRedBlackTreeNode *a_pNode);
     T2GenericRedBlackTreeNode *DeleteNode(T2GenericRedBlackTreeNode *a_pNode);
 
-    // How many nodes the tree has. The game has one copy per map type, the
-    // first one (at fn_7F0062E4) is called by every user in this game.
-    TINT GetNumElements() const __asm__("fn_7F014A84");
+    // How many nodes the tree has. The only copy is in game/ASoundDebugState.cpp.
+    TINT GetNumElements() const;
 
     static T2GenericRedBlackTreeNode ms_oNil;
 

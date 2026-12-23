@@ -537,7 +537,7 @@ config.libs = [
             Object(Matching, "game/Unk7F011A28.cpp"),
             Object(Matching, "game/ASimpleVOManager.cpp"),
             Object(Matching, "game/Unk7F013714.cpp"),
-            Object(NonMatching, "game/ASoundDebugState.cpp"),
+            Object(Matching, "game/ASoundDebugState.cpp"),
             Object(NonMatching, "game/Unk7F024474.cpp"),
             Object(NonMatching, "game/Unk7F02A738.cpp"),
             Object(Matching, "game/Unk7F02E5D8.cpp"),

@@ -26,6 +26,7 @@ public:
     // Draws the text, and first its shadow if it has one.
     void Unk7F18E198(T2GUIFont::CharCallback a_fnCallback) __asm__("fn_7F18E198");
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;
+    void SetAlign(TINT a_iAlign) TSTRIPPED;
 
     TBOOL m_bShadow;          // 0x54
     TFLOAT m_fShadowX;        // 0x58
@@ -49,6 +50,11 @@ inline void TUnk7F18DF4C::SetText(const TWCHAR *a_wszText)
 {
     m_wszText = a_wszText;
     m_bDimensionsDirty = TTRUE;
+}
+
+inline void TUnk7F18DF4C::SetAlign(TINT a_iAlign)
+{
+    m_iAlign = a_iAlign;
 }
 
 #endif

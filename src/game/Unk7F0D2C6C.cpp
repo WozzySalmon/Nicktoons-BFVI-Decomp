@@ -10,7 +10,6 @@
 #include "game/TUnk80135560.h"
 #include "game/AStaticCVars.h"
 
-extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 
 TScheduleTable<10> lbl_800CD530 __asm__("lbl_800CD530");
 

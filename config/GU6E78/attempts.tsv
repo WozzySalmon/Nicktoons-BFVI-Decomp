@@ -9235,3 +9235,28 @@ fn_7F013900	game/Unk7F013714	7F013900	claude	2026-12-23	matched	Written from the
 fn_7F013948	game/Unk7F013714	7F013948	claude	2026-12-23	matched	Written from the asm; the music is Unite's TUnk80195710 with a pause check
 fn_7F0139CC	game/Unk7F013714	7F0139CC	claude	2026-12-23	matched	Written from the asm; the music is Unite's TUnk80195710 with a pause check
 fn_7F013A68	game/Unk7F013714	7F013A68	claude	2026-12-23	matched	Written from the asm; the music is Unite's TUnk80195710 with a pause check
+_._12TUnk7F013A94	game/ASoundDebugState	7F013A94	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F013B08	game/ASoundDebugState	7F013B08	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F013B50	game/ASoundDebugState	7F013B50	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F013B88	game/ASoundDebugState	7F013B88	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F013D50	game/ASoundDebugState	7F013D50	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+_._12TUnk7F013D50	game/ASoundDebugState	7F013DEC	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F013EA4	game/ASoundDebugState	7F013EA4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F0140A4	game/ASoundDebugState	7F0140A4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F01436C	game/ASoundDebugState	7F01436C	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F0143B0	game/ASoundDebugState	7F0143B0	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F014630	game/ASoundDebugState	7F014630	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F014698	game/ASoundDebugState	7F014698	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F0147C8	game/ASoundDebugState	7F0147C8	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+fn_7F014870	game/ASoundDebugState	7F014870	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+_._16ASoundDebugState	game/ASoundDebugState	7F0148D0	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+OnUpdate__16ASoundDebugStatef	game/ASoundDebugState	7F014938	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+OnInsertion__16ASoundDebugState	game/ASoundDebugState	7F01499C	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+OnRemoval__16ASoundDebugState	game/ASoundDebugState	7F0149F4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+OnActivate__16ASoundDebugState	game/ASoundDebugState	7F014A48	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+GetNumElements__C21T2GenericRedBlackTree	game/ASoundDebugState	7F014A84	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+Begin__Ct7T2DList1Z11ABaseEntity	game/ASoundDebugState	7F014A8C	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+End__Ct7T2DList1Z11ABaseEntity	game/ASoundDebugState	7F014A9C	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+Begin__Ct7T2DList1ZQ212TUnk8013556011SquadMember	game/ASoundDebugState	7F014AA4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+End__Ct7T2DList1ZQ212TUnk8013556011SquadMember	game/ASoundDebugState	7F014AB4	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
+Unk7F045AFC__16ASoundDebugState	game/ASoundDebugState	7F014B54	claude	2026-12-23	matched	Written from the asm: the sound test's list and state

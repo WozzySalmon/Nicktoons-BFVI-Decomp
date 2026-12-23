@@ -208,14 +208,16 @@ void ASimpleVOManager::Play(TINT a_iSound)
 // Stand-ins for functions the original linker removed. Their strings and
 // constants are still in .rodata: a check of the last FMOD error, with this
 // file's name, and five numbers.
-static void Printf(const TCHAR *a_szFormat, ...) __asm__("printf");
-
-static void UnkStripped0(TINT a_iError) TSTRIPPED;
-static void UnkStripped0(TINT a_iError)
+static const TCHAR *UnkStripped0(TINT a_iError, TINT a_iPart) TSTRIPPED;
+static const TCHAR *UnkStripped0(TINT a_iError, TINT a_iPart)
 {
-    Printf("\nFSOUND_Init: %s\n", FMOD_ErrorString(a_iError));
-    Printf("Z:/Nicktoons06/Source/Sound/ASimpleVOManager.cpp");
-    Printf("\nAborted\n");
+    if (a_iPart == 0)
+        return "\nFSOUND_Init: %s\n";
+    if (a_iPart == 1)
+        return FMOD_ErrorString(a_iError);
+    if (a_iPart == 2)
+        return "Z:/Nicktoons06/Source/Sound/ASimpleVOManager.cpp";
+    return "\nAborted\n";
 }
 
 static TFLOAT UnkStripped1(TFLOAT a_fValue) TSTRIPPED;

@@ -22,7 +22,6 @@
 
 extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC"); // pi
 extern const TFLOAT lbl_80136C48 __asm__("lbl_80136C48");
-extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 extern TUnk80135580 *lbl_80135580;
 
 // How many players are playing.
