@@ -4,19 +4,10 @@
 #include "toshi/TObject.h"
 #include "game/APropCatapult.h"
 #include "game/AProp.h"
+#include "game/AShakerComponent.h"
 #include "game/TUnk7F11B5E0.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
-
-class AShakerComponentData {
-public:
-    TUINT8 m_aUnk00[0xc];
-    TINT m_iUnk0C;
-    TUINT8 m_aUnk10[0x2c];
-    TINT m_iUnk3C;
-
-    void Unk7F11C1F4();
-};
 
 TClass *APropCatapult::GetClass() const { return &ms_oClass; }
 TObject *APropCatapult::CreateTObject() { return (TObject *)new APropCatapult(); }
@@ -82,9 +73,9 @@ TINT TUnk7F11C494::Unk7F11C494(const TVector4 &a_rcDirection)
     return iAxis;
 }
 
-void AShakerComponentData::Unk7F11C1F4()
+void AShakerComponent::Stop()
 {
-    m_iUnk0C = -1;
-    m_iUnk3C = -1;
+    m_iSwing = -1;
+    m_iBounce = -1;
 }
 

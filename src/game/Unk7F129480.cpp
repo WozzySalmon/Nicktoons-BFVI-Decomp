@@ -1,21 +1,18 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class APropTriggerEnemyGroup: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F129480-0x7F12A6A4: APropTriggerEnemyGroup (OpenToshi's is a later version).
 #include <new>
-#include "toshi/TObject.h"
-#include "game/APropTrigger.h"
+#include "game/ACharEntity.h"
+#include "game/AEnemy.h"
+#include "game/AEnemyWrapper.h"
+#include "game/AEntityIOPacket.h"
+#include "game/APropTriggerEnemyGroup.h"
+#include "game/ARandom.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F0C54F4.h"
+#include "game/TUnk80135560.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TUtil.h"
 
-class APropTriggerEnemyGroup {
-    TDECLARE_CLASS();
-
-public:
-    APropTriggerEnemyGroup() __asm__("fn_7F1294F0");
-
-    TUINT8 m_aUnk[0x22c];
-};
+extern T2GlobalAllocator lbl_80136388;
 
 TClass *APropTriggerEnemyGroup::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerEnemyGroup::CreateTObject() { return (TObject *)new APropTriggerEnemyGroup(); }
@@ -25,3 +22,291 @@ void APropTriggerEnemyGroup::DeinitialiseClass() {}
 TClass APropTriggerEnemyGroup::ms_oClass("APropTriggerEnemyGroup", &APropTrigger::ms_oClass, APropTriggerEnemyGroup::CreateTObject, APropTriggerEnemyGroup::CreateTObjectInPlace,
                        APropTriggerEnemyGroup::InitialiseClass, APropTriggerEnemyGroup::DeinitialiseClass, 0x10000,
                        sizeof(APropTriggerEnemyGroup), 16);
+
+APropTriggerEnemyGroup::APropTriggerEnemyGroup()
+    : m_eState(TRIGGERSTATE_Idle), m_iNumEnemies(0), m_iEnemyToSpawn(0), m_fSpawnTimer(0.01f), m_fConstantDelayTime(1.0f),
+      m_oEnemyInfos(&lbl_80136388, 10, 10), m_iNumWaves(1), m_iCurrentWave(0), m_bSpawnOnTriggerOnly(TFALSE), m_iSpawnCount(1),
+      m_fWaveDelay(0.0f), m_fWaveTimer(0.0f), m_bNoSpawn(TFALSE), m_iPickupType(0), m_iPickupCount(1), m_fPickupChance(0.5f),
+      m_fHealthChance(0.5f)
+{
+}
+
+APropTriggerEnemyGroup::~APropTriggerEnemyGroup() { m_oEnemyInfos.Clear(); }
+
+void APropTriggerEnemyGroup::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    APropTrigger::Unk7F0C23A4(a_pProperties);
+    a_pProperties->Unk7F0C8D90(&m_iNumWaves, "EnemyWavesCount");
+    a_pProperties->Unk7F0C8E44(&m_fConstantDelayTime, "ConstantDelayTime");
+    a_pProperties->Unk7F0C8E44(&m_fWaveDelay, "Delay");
+    m_fWaveTimer = m_fWaveDelay;
+    a_pProperties->Unk7F0C8EF8(&m_bSpawnOnTriggerOnly, "SpawnOnTriggerOnly");
+    TINT iPickupType;
+    a_pProperties->Unk7F0C8D90(&iPickupType, "PickupType");
+    m_iPickupType = iPickupType;
+    a_pProperties->Unk7F0C8D90(&m_iPickupCount, "PickupCount");
+    a_pProperties->Unk7F0C8E44(&m_fPickupChance, "PickupChance");
+    a_pProperties->Unk7F0C8E44(&m_fHealthChance, "HealthChance");
+    // A negative chance takes the type's.
+    if (m_fPickupChance < 0.0f)
+        m_fPickupChance = ((TFLOAT *)GetTypeData())[1];
+    if (m_fHealthChance < 0.0f)
+        m_fHealthChance = ((TFLOAT *)GetTypeData())[2];
+}
+
+void APropTriggerEnemyGroup::Unk7F0C27F4()
+{
+    APropTrigger::Unk7F0C27F4();
+    TINT i = 0;
+    for (List::Iterator it = m_oList.Begin(); it != m_oList.End(); i++, it++) {
+        ABaseEntity *pTarget = it->m_pEntity;
+        if (pTarget->IsFlagged(0x80))
+            AddEnemyInfo(i, ((AEnemyWrapper *)pTarget)->m_iEnemyType, pTarget->GetPosition());
+    }
+    ReserveEnemies();
+}
+
+void APropTriggerEnemyGroup::AddEnemyInfo(TINT a_iTarget, TINT a_iEnemyType, const TVector4 &a_rcPosition)
+{
+    EnemyInfo oInfo;
+    oInfo.m_iTarget = a_iTarget;
+    oInfo.m_iEnemyType = a_iEnemyType;
+    oInfo.m_vPosition = a_rcPosition;
+    m_oEnemyInfos.PushBack(oInfo);
+    m_iNumEnemies++;
+}
+
+void APropTriggerEnemyGroup::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    APropTrigger::Unk7F0C210C(a_fDeltaTime);
+    if (m_eState == TRIGGERSTATE_Spawn) {
+        if (!m_bNoSpawn)
+            SpawnEnemyGroup(a_fDeltaTime);
+    } else if (m_eState == TRIGGERSTATE_Spawned) {
+        TBOOL bAllDead = TTRUE;
+        for (TINT i = 0; i < MAX_SPAWNED; i++) {
+            if (m_aSpawned[i].m_pEnemy) {
+                if (m_aSpawned[i].m_pEnemy->HasFlag170(1) == TTRUE) {
+                    bAllDead = TFALSE;
+                } else {
+                    m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
+                    lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+                    m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+                    m_aSpawned[i].m_pEnemy = TNULL;
+                }
+            } else if (m_aSpawned[i].m_pInfo) {
+                if (m_aSpawned[i].m_pInfo->m_eState == EnemyInfo::STATE_Suicider) {
+                    bAllDead = TFALSE;
+                } else if (m_aSpawned[i].m_pInfo->m_eState == EnemyInfo::STATE_Waiting) {
+                    SpawnEnemy(m_aSpawned[i], m_aSpawned[i].m_pInfo);
+                    bAllDead = TFALSE;
+                }
+            }
+        }
+        if (bAllDead == TTRUE)
+            SpawnGroupAllDeadUpdate(a_fDeltaTime);
+    } else if (m_eState == TRIGGERSTATE_Delay) {
+        if (AbleToSpawn(a_fDeltaTime) == TTRUE) {
+            if (m_bSpawnOnTriggerOnly)
+                m_eState = TRIGGERSTATE_Idle;
+            else
+                m_eState = TRIGGERSTATE_Spawn;
+        }
+    }
+}
+
+void APropTriggerEnemyGroup::ReleaseEnemy(AEnemy *a_pEnemy)
+{
+    for (TINT i = 0; i < MAX_SPAWNED; i++) {
+        if (m_aSpawned[i].m_pEnemy == a_pEnemy) {
+            m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
+            lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+            m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+            m_aSpawned[i].m_pEnemy = TNULL;
+            break;
+        }
+    }
+}
+
+void APropTriggerEnemyGroup::SpawnGroupAllDeadUpdate(TFLOAT a_fDeltaTime)
+{
+    if (AbleToSpawn(a_fDeltaTime) == TTRUE) {
+        if (m_bSpawnOnTriggerOnly)
+            m_eState = TRIGGERSTATE_Idle;
+        else
+            m_eState = TRIGGERSTATE_Spawn;
+    } else {
+        m_eState = TRIGGERSTATE_Delay;
+    }
+    if (m_iNumWaves == 0) {
+        Unk7F0CBAC4(this);
+    } else {
+        m_iCurrentWave++;
+        if (m_iCurrentWave >= m_iNumWaves && !m_bSpawnOnTriggerOnly) {
+            m_eState = TRIGGERSTATE_Finished;
+            Unk7F0CBAC4(this);
+            m_pFlags->m_uFlags &= ~0x100;
+            m_pFlags->m_uFlags |= 0x4000;
+        }
+    }
+}
+
+TBOOL APropTriggerEnemyGroup::AbleToSpawn(TFLOAT a_fDeltaTime)
+{
+    m_fWaveTimer -= a_fDeltaTime;
+    if (m_fWaveTimer > 0.0f)
+        return TFALSE;
+        m_fWaveTimer = m_fWaveDelay;
+    return TTRUE;
+}
+
+void APropTriggerEnemyGroup::SpawnEnemyGroup(TFLOAT a_fDeltaTime)
+{
+    m_fSpawnTimer -= a_fDeltaTime;
+    if (m_fSpawnTimer <= 0.0f) {
+        m_fSpawnTimer = m_fConstantDelayTime / m_iSpawnCount;
+        m_iSpawnCount++;
+        if (m_oEnemyInfos.Size()) {
+            EnemyInfo &rInfo = m_oEnemyInfos[m_iEnemyToSpawn];
+            if (rInfo.m_eState != EnemyInfo::STATE_Spawned && (!m_bTriggerOnce || m_iCurrentWave < m_iNumWaves || m_iNumWaves == 0))
+                SpawnEnemy(m_aSpawned[m_iEnemyToSpawn], &rInfo);
+            m_iEnemyToSpawn++;
+            if (m_iEnemyToSpawn >= m_iNumEnemies) {
+                m_eState = TRIGGERSTATE_Spawned;
+                m_fSpawnTimer = 0.01f;
+                m_iSpawnCount = 1;
+                m_iEnemyToSpawn = 0;
+            }
+        }
+    }
+}
+
+void APropTriggerEnemyGroup::SpawnEnemy(SpawnedEnemy &a_rSpawned, EnemyInfo *a_pInfo)
+{
+    AEnemyWrapper *pWrapper = (AEnemyWrapper *)Unk7F0CB934(a_pInfo->m_iTarget);
+    TINT iPickupType;
+    TINT iPickupCount;
+    GetPickupAttribs(iPickupType, iPickupCount);
+    a_rSpawned.m_pEnemy = pWrapper->SpawnEnemy(iPickupType, iPickupCount, a_pInfo->m_pPath);
+    if (!a_rSpawned.m_pInfo)
+        a_rSpawned.m_pInfo = a_pInfo;
+    if (a_rSpawned.m_pEnemy) {
+        a_rSpawned.m_pInfo->m_eState = EnemyInfo::STATE_Spawned;
+        a_rSpawned.m_pEnemy->Unk7F0CEFDC(this);
+    } else {
+        a_rSpawned.m_pInfo->m_eState = EnemyInfo::STATE_Waiting;
+    }
+}
+
+void APropTriggerEnemyGroup::FlagEnemyAsSuicider(AEnemy *a_pEnemy)
+{
+    for (TINT i = 0; i < MAX_SPAWNED; i++) {
+        if (m_aSpawned[i].m_pEnemy == a_pEnemy) {
+            m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Suicider;
+            lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+            m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+            m_aSpawned[i].m_pEnemy = TNULL;
+            break;
+        }
+    }
+}
+
+// How many enemies of each type the group has: cleared when it is made (the
+// original clears it through its own pointer). The name is a guess.
+struct AEnemyTypeCounts {
+    AEnemyTypeCounts() { TUtil::MemClear(m_aiCounts, sizeof(m_aiCounts)); }
+    TINT &operator[](TINT a_iType) { return m_aiCounts[a_iType]; }
+
+    TINT m_aiCounts[APropTriggerEnemyGroup::NUM_ENEMYTYPES];
+};
+
+void APropTriggerEnemyGroup::ReserveEnemies()
+{
+    AEnemyTypeCounts oCounts;
+    for (TINT i = 0; i < m_oEnemyInfos.Size(); i++)
+        oCounts[m_oEnemyInfos.At(i).m_iEnemyType]++;
+    for (TINT i = 0; i < NUM_ENEMYTYPES; i++) {
+        TINT iCount = oCounts[i];
+        if (iCount > 0)
+            lbl_8013552C->Unk7F0C59E0(i, iCount + 4, TFALSE);
+    }
+}
+
+inline void APropTriggerEnemyGroup::ReleaseAllEnemies()
+{
+    for (TINT i = 0; i < MAX_SPAWNED; i++) {
+        if (m_aSpawned[i].m_pEnemy) {
+            m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
+            lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+            m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+            m_aSpawned[i].m_pEnemy = TNULL;
+        }
+    }
+}
+
+void APropTriggerEnemyGroup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 11) {
+        m_bNoSpawn = TTRUE;
+        m_pFlags->m_uFlags &= ~0x4000;
+    } else if (a_rcPacket.m_iUnk0 == 22) {
+        m_pFlags->m_uFlags &= ~0x4000;
+        FlagEnemyAsSuicider((AEnemy *)a_pCaller);
+    } else if (a_rcPacket.m_iUnk0 == 9) {
+        m_pFlags->m_uFlags &= ~0x4000;
+        if (m_eState != TRIGGERSTATE_Idle)
+            ReleaseAllEnemies();
+        m_iCurrentWave = m_iNumWaves;
+        SpawnGroupAllDeadUpdate(0.0f);
+        return;
+    } else if (a_rcPacket.m_iUnk0 == 10) {
+        m_pFlags->m_uFlags &= ~0x4000;
+        if (m_eState != TRIGGERSTATE_Idle)
+            ReleaseAllEnemies();
+        m_iCurrentWave = 0;
+        Untrigger();
+        m_bTriggered = TFALSE;
+        m_eState = TRIGGERSTATE_Idle;
+        return;
+    } else if (a_rcPacket.m_iUnk0 == 3 || a_rcPacket.m_iUnk0 == 1) {
+        m_pFlags->m_uFlags &= ~0x4000;
+        if (m_bNoSpawn == TTRUE)
+            return;
+    }
+    APropTrigger::HandleEntityIO(a_pCaller, a_rcPacket);
+}
+
+void APropTriggerEnemyGroup::Trigger()
+{
+    if ((m_iCurrentWave < m_iNumWaves || m_iNumWaves == 0 || m_bSpawnOnTriggerOnly) && m_eState == TRIGGERSTATE_Idle)
+        m_eState = TRIGGERSTATE_Spawn;
+    m_pFlags->m_uFlags |= 0x100;
+}
+
+TBOOL APropTriggerEnemyGroup::CanObjectTrigger(TObject *a_pObject)
+{
+    TBOOL bCanTrigger = APropTrigger::CanObjectTrigger(a_pObject);
+    // Only the player that is played, not the other one.
+    if (bCanTrigger && a_pObject->IsA(&ACharEntity::ms_oClass))
+        bCanTrigger = ((ACharEntity *)a_pObject)->m_iUnk120;
+    return bCanTrigger;
+}
+
+void APropTriggerEnemyGroup::GetPickupAttribs(TINT &a_riType, TINT &a_riCount)
+{
+    a_riCount = ARandom::GetSingleton()->m_oRandom.GetFloat() <= m_fPickupChance ? m_iPickupCount : 0;
+    a_riType = a_riCount && ARandom::GetSingleton()->m_oRandom.GetFloat() <= m_fHealthChance ? 14 : 15;
+}
+
+template void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear();
+APropTriggerEnemyGroup::EnemyInfo::EnemyInfo(const EnemyInfo &a_rcOther)
+    : m_iTarget(a_rcOther.m_iTarget), m_iEnemyType(a_rcOther.m_iEnemyType), m_vPosition(a_rcOther.m_vPosition),
+      m_qUnk20(a_rcOther.m_qUnk20), m_uiUnk30(a_rcOther.m_uiUnk30), m_strUnk34(a_rcOther.m_strUnk34), m_iUnk38(a_rcOther.m_iUnk38),
+      m_eState(a_rcOther.m_eState), m_pPath(a_rcOther.m_pPath)
+{
+}
+
+template void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::PushBack(const APropTriggerEnemyGroup::EnemyInfo &a_rItem);
+template TINT T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Size() const;
+
+TFLOAT APropTriggerEnemyGroup::UnkStripped() { return -1.0f; }

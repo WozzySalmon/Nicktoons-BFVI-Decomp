@@ -9604,3 +9604,25 @@ fn_7F0E7900	game/Unk7F0E7890	7F0E7900	claude	2026-12-23	matched	Written from the
 _._13AEnemyWrapper	game/Unk7F0E7890	7F0E7984	claude	2026-12-23	matched	Written from the asm
 fn_7F0E79B4	game/Unk7F0E7890	7F0E79B4	claude	2026-12-23	matched	Written from the asm
 fn_7F0E7A64	game/Unk7F0E7890	7F0E7A64	claude	2026-12-23	matched	Written from the asm
+fn_7F1294F0	game/Unk7F129480	7F1294F0	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+_._22APropTriggerEnemyGroup	game/Unk7F129480	7F1295EC	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129680	game/Unk7F129480	7F129680	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F1297A8	game/Unk7F129480	7F1297A8	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129850	game/Unk7F129480	7F129850	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F12996C	game/Unk7F129480	7F12996C	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129AD8	game/Unk7F129480	7F129AD8	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129B50	game/Unk7F129480	7F129B50	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129C40	game/Unk7F129480	7F129C40	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129C78	game/Unk7F129480	7F129C78	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129DA0	game/Unk7F129480	7F129DA0	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129E4C	game/Unk7F129480	7F129E4C	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129EC4	game/Unk7F129480	7F129EC4	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F129F70	game/Unk7F129480	7F129F70	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F12A174	game/Unk7F129480	7F12A174	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F12A1C0	game/Unk7F129480	7F12A1C0	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+fn_7F12A22C	game/Unk7F129480	7F12A22C	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+Clear__t15T2DynamicVector1ZQ222APropTriggerEnemyGroup9EnemyInfo	game/Unk7F129480	7F12A380	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+__Q222APropTriggerEnemyGroup9EnemyInfoRCQ222APropTriggerEnemyGroup9EnemyInfo	game/Unk7F129480	7F12A410	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+PushBack__t15T2DynamicVector1ZQ222APropTriggerEnemyGroup9EnemyInfoRCQ222APropTriggerEnemyGroup9EnemyInfo	game/Unk7F129480	7F12A4DC	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+Size__Ct15T2DynamicVector1ZQ222APropTriggerEnemyGroup9EnemyInfo	game/Unk7F129480	7F12A53C	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions
+_._t15T2DynamicVector1ZQ222APropTriggerEnemyGroup9EnemyInfo	game/Unk7F129480	7F12A5DC	claude	2026-12-23	matched	Guided by OpenToshi's and Unite's versions

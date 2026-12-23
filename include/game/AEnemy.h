@@ -136,6 +136,8 @@ public:
     virtual void Unk7F0DD208();
     virtual TBOOL Unk7F0DD2C4();
 
+    // The trigger that it belongs to.
+    void Unk7F0CEFDC(void *a_pTrigger);
     void UnkInit() __asm__("fn_7F0CC5E8");
     void Unk7F0C2090(TINT a_iUnk) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");
@@ -145,6 +147,8 @@ public:
     void Unk7F0CCC04(TBOOL a_bUnk) __asm__("Unk7F0CCC04__6AEnemyi");
     TVector4 Unk7F0CEE68() __asm__("fn_7F0CEE68");
     TBOOL Unk7F0CEF48() __asm__("fn_7F0CEF48");
+
+    TBOOL HasFlag170(TUINT a_uiFlag) const TSTRIPPED;
 
     static TClass ms_oClass;
 
@@ -162,9 +166,12 @@ public:
     TUINT8 m_aUnk158[4];
     TUnkRootData *m_pUnk15C;
     TUnkRootData *m_pUnk160;
-    TUINT8 m_aUnk164[0x174 - 0x164];
+    TUINT8 m_aUnk164[0x170 - 0x164];
+    TUINT m_uiFlags170; // 0x170: 1: it is in the level
     TFLOAT m_fUnk174;
     TUINT8 m_aUnk178[0x1F0 - 0x178];
 };
+
+inline TBOOL AEnemy::HasFlag170(TUINT a_uiFlag) const { return (m_uiFlags170 & a_uiFlag) != 0; }
 
 #endif

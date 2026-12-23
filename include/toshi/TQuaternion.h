@@ -93,6 +93,8 @@ public:
     static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec);
     static void RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec);
 
+    static const TQuaternion IDENTITY;
+
     TFLOAT x; // 0x0
     TFLOAT y; // 0x4
     TFLOAT z; // 0x8

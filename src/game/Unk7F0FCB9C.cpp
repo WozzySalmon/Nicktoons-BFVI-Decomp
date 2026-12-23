@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TQuaternion.h"
 #include "toshi/TObject.h"
 #include "toshi/TBitField.h"
 #include "toshi/TMatrix44.h"
@@ -6,7 +7,6 @@
 #include "game/AFairy.h"
 
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-extern TVector4 lbl_800CFE40 __asm__("lbl_800CFE40");
 extern void *lbl_8013558C;
 
 void *fn_7F10E378(void *a_pArg, TINT a_iArg) __asm__("fn_7F10E378");
@@ -18,7 +18,7 @@ AFairy::AFairy(TFLOAT a_f)
 {
     m_vUnk130 = lbl_800CFFF0;
     m_vUnk140 = lbl_800CFFF0;
-    m_vUnk150 = lbl_800CFE40;
+    m_vUnk150 = *(const TVector4 *)&TQuaternion::IDENTITY;
     m_pFlags->m_uFlags |= 0x100;
 }
 

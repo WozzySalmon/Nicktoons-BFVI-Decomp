@@ -21,6 +21,8 @@ public:
     // comes from the path's start.
     AEnemy *SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, TUnk80135554Path *a_pPath) __asm__("fn_7F0E7A64");
 
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
+
     TINT m_iEnemyType;         // 0x90
     TBOOL m_bStartHidden;      // 0x94
     TINT m_iLink;              // 0x98: the ID of the entity it is linked to

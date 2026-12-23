@@ -52,3 +52,5 @@ AEnemy *AEnemyWrapper::SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, TUnk8
     return (AEnemy *)lbl_80135560->Unk7F0D4CE0(m_iEnemyType, vPosition, vFacing, a_iPickupType, a_iPickupCount, m_bStartHidden, m_iLink,
                                                m_pPath, m_iPathPoint);
 }
+
+TFLOAT AEnemyWrapper::UnkStripped() { return -1.0f; }

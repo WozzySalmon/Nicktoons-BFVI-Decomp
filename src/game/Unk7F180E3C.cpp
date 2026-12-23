@@ -8,14 +8,13 @@
 #include "toshi/TRenderInterface.h"
 
 // TQuaternion's identity (in game/Unk7F16E1F4.cpp).
-extern const TQuaternion lbl_800CFE40 __asm__("lbl_800CFE40");
 
 TTransformObject::TTransformObject()
 {
     m_bChanged = TTRUE;
     SetEulerOrder(2, 1, 0);
     SetMode(MODE_QUAT);
-    SetQuat(lbl_800CFE40);
+    SetQuat(TQuaternion::IDENTITY);
     SetTranslate(TVector3::VEC_ZERO);
     m_vScale.Set(1.0f, 1.0f, 1.0f);
 }
