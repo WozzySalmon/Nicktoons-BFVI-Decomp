@@ -64,7 +64,7 @@ game/TUnk80135098.cpp:
 	.vmtext     start:0x7F009D30 end:0x7F00A754
 	.ctors      start:0x7F1EB228 end:0x7F1EB22C
 	.rodata     start:0x80043D88 end:0x80043DF8
-	.sdata      start:0x80135098 end:0x8013509C
+	.sdata      start:0x80135094 end:0x8013509C
 	.sbss       start:0x8013618C end:0x80136194
 
 game/Unk7F00A754.cpp:

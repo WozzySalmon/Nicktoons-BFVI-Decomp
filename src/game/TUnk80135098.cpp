@@ -14,6 +14,7 @@ typedef TUnk7F00AB2C::ActionMap ActionMap;
 typedef TUnk7F00AB2C::Buttons Buttons;
 
 
+TINT lbl_80135094 = 0; // nothing uses it
 TUnk80135098 *TUnk80135098::ms_pSingleton = TNULL;
 
 template <> TUnk801350A0::Iterator TUnk801350A0::End();

@@ -1,5 +1,6 @@
 // The jobs of AAssetStreaming (Unite's TUnk80195F10).
 #include <new>
+#pragma implementation "AMainThreadJob.h"
 #include "toshi/TTextureNames.h"
 #include "game/AMainThreadJob.h"
 #include "game/AAssetStreaming.h"

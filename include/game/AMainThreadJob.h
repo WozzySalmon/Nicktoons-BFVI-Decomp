@@ -1,6 +1,8 @@
 #ifndef GAME_AMAINTHREADJOB_H
 #define GAME_AMAINTHREADJOB_H
 
+#pragma interface
+
 #include "toshi/TMemory.h"
 #include "toshi/T2DList.h"
 #include "toshi/TFileStream.h"
@@ -28,7 +30,7 @@ public:
         TYPE_Unk7 = 7
     };
 
-    AMainThreadJob() : m_bIsFinished(TFALSE), m_bCanBeCancelled(TFALSE) {}
+    AMainThreadJob() TSTRIPPED;
     virtual ~AMainThreadJob() {}
     virtual TINT GetType() = 0;
     virtual void BeginJob() = 0;
@@ -36,11 +38,14 @@ public:
     virtual TBOOL RunJob() = 0;
     virtual TBOOL CancelJob() { return TFALSE; }
 
-    TBOOL IsFinished() const { return m_bIsFinished; }
+    TBOOL IsFinished() const TSTRIPPED;
 
     TBOOL m_bIsFinished;     // 0x8
     TBOOL m_bCanBeCancelled; // 0xC
 };
+
+inline AMainThreadJob::AMainThreadJob() : m_bIsFinished(TFALSE), m_bCanBeCancelled(TFALSE) {}
+inline TBOOL AMainThreadJob::IsFinished() const { return m_bIsFinished; }
 
 // Loads a library of animations (0x58 bytes).
 class AKeyframeLibLoaderJob : public AMainThreadJob {
