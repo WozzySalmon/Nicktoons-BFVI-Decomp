@@ -22,7 +22,7 @@ extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
 // The controller of the first player when there are no pads.
 extern void *lbl_80135238;
 
-void Unk7F10F594() __asm__("fn_7F10F594");
+void Unk7F10F594() __asm__("InitialiseStatic__15APlayerSchedule");
 
 TUnk8013558C *TUnk8013558C::ms_pSingleton = TNULL;
 

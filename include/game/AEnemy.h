@@ -134,7 +134,6 @@ public:
     TBOOL HasEnemyFlag(TUINT a_uiFlag) const TSTRIPPED;
     void SetEnemyFlag(TUINT a_uiFlag, TBOOL a_bSet) TSTRIPPED;
     TBOOL HasFlag198(TUINT a_uiFlag) const TSTRIPPED;
-    TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;
 
     // Gives it back to its trigger and to the enemy manager.
     void ReleaseToWrapper();
@@ -192,6 +191,5 @@ inline void AEnemy::SetEnemyFlag(TUINT a_uiFlag, TBOOL a_bSet)
 }
 
 inline TBOOL AEnemy::HasFlag198(TUINT a_uiFlag) const { return (m_uiFlags198 & a_uiFlag) != 0; }
-inline TBOOL AEnemy::HasFinishedTask(TINT a_eTask) const { return m_eCurrentTask != a_eTask; }
 
 #endif

@@ -140,6 +140,9 @@ public:
     void SetFlag10(TBOOL a_bUnk) __asm__("fn_7F0C48D8");
     void SetUseNetwork(TBOOL a_bUseNetwork) __asm__("fn_7F0C4904");
 
+    // Whether the states of this AI task have ended.
+    TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;
+
     static EntityData *ms_pEntityData __asm__("lbl_80135520");
     static TTRB *ms_pTRB __asm__("lbl_80135524");
 
@@ -159,6 +162,8 @@ public:
     TBOOL m_bAttackFailed;              // 0x168
     AAIHint *m_pHint;                   // 0x16C: the hint it touches
 };
+
+inline TBOOL ACharEntity::HasFinishedTask(TINT a_eTask) const { return m_eCurrentTask != a_eTask; }
 
 // The inline virtual functions, in the original's order.
 inline AAISchedule *ACharEntity::GetSchedule() { return m_pSchedule; }

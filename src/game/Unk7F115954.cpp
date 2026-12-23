@@ -44,7 +44,7 @@ public:
 
 class TUnk7F10F4CC {
 public:
-    TUnk7F10F4CC(ASandy *a_pOwner) __asm__("fn_7F10F4CC");
+    TUnk7F10F4CC(ASandy *a_pOwner) __asm__("__15APlayerScheduleP11ABaseEntity");
     TUINT8 m_aUnk[0x70];
 };
 

@@ -11,7 +11,8 @@ public:
     TFLOAT m_fUnk10; // 0x10: how fast a player walks
     TFLOAT m_fUnk14;
     TFLOAT m_fUnk18; // 0x18: how fast a player runs
-    TUINT8 m_aUnk1C[0x08];
+    TFLOAT m_fUnk1C; // 0x1C: how fast the companion catches up
+    TUINT8 m_aUnk20[0x04];
     TFLOAT m_fUnk24;
     TUINT8 m_aUnk28[0x10];
     TFLOAT m_fUnk38;
