@@ -7,6 +7,7 @@
 
 class TUnk7F069E78;
 class TUnkEffect;
+class APathfindingComponent;
 struct TUnkEvent;
 struct TUnkFlagEntry;
 
@@ -31,7 +32,8 @@ public:
     virtual void Unk7F0EE29C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
     virtual TINT Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
     virtual TINT Unk7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
-    virtual TINT Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
+    // The path finding (OpenToshi's GetPathfinding), or TNULL.
+    virtual APathfindingComponent *Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
     virtual TINT Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
     virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual TVector4 Unk7F0C293C() __asm__("fn_7F0C293C");

@@ -2,6 +2,8 @@
 
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AAINetwork.h"
+#include "game/AAIWaypoint.h"
 #include "toshi/Defines.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2Vector.h"
@@ -9,7 +11,6 @@
 
 class TUnk7F1462A8 {
 public:
-    TUINT32 Unk7F147654() const;
     void Unk7F146AAC();
     void Unk7F146AB0();
     void Unk7F146AB4(TVector4 *a_pPosition, TINT a_iState);
@@ -17,7 +18,11 @@ public:
     TUINT32 m_uiUnk04;
 };
 
-TUINT32 TUnk7F1462A8::Unk7F147654() const { return m_uiUnk04; }
+template <>
+AAIWaypoint *T2DList<AAIWaypoint>::Back() const
+{
+    return static_cast<AAIWaypoint *>(m_oRoot.m_pPrev);
+}
 
 void TUnk7F1462A8::Unk7F146AAC() {}
 
@@ -56,25 +61,15 @@ public:
 
 void TUnk7F14BF1C::Unk7F14D1D8(TBOOL a_bUnk) {}
 
-class TUnk7F1462A8Item : public T2DList<TUnk7F1462A8Item>::Node {};
-
 template <>
-T2DList<TUnk7F1462A8Item>::Iterator T2DList<TUnk7F1462A8Item>::Unk7F1BD934(TUnk7F1462A8Item *a_pItem) const
+T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Unk7F1BD934(AAIWaypoint *a_pItem) const
 {
     return Iterator(a_pItem);
 }
 
-class TUnk7F148DF8Item {
-public:
-    TUINT32 m_uiUnk00;
-    TUINT32 m_uiUnk04;
-};
-
-template <>
-TINT T2Vector<TUnk7F148DF8Item, 8>::Size() const
-{
-    return m_iNumElements;
-}
+// AAIPathFinder uses these (not written yet).
+template TINT T2Vector<AAINodeHash::NodeRef, 500>::Size() const;
+template void T2Vector<AAINodeHash::NodeRef, 500>::Clear();
 
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TStack.h"
@@ -172,13 +167,13 @@ void TUnk7F14A068::Unk7F14A220()
 }
 
 template <>
-T2DList<TUnk7F1462A8Item>::Iterator T2DList<TUnk7F1462A8Item>::Begin() const
+T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
 }
 
 template <>
-TUINT T2DList<TUnk7F1462A8Item>::Size() const
+TUINT T2DList<AAIWaypoint>::Size() const
 {
     return T2GenericDList::Size();
 }

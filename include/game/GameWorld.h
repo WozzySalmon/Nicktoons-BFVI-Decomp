@@ -7,8 +7,13 @@
 #include "game/TUnk7F13B6EC.h"
 #include "game/TUnk8013558C.h"
 
+class ABaseEntity;
+
+// The entity system.
 class TUnk7F0C54F4 {
 public:
+    void Unk7F0C52E8(ABaseEntity *a_pEntity) __asm__("fn_7F0C52E8");
+    void Unk7F0C538C(ABaseEntity *a_pEntity) __asm__("fn_7F0C538C");
     void Unk7F0C54F4(TINT a_iUnk, TFLOAT a_fDelta) __asm__("fn_7F0C54F4");
 };
 

@@ -6,6 +6,7 @@
 #include "toshi/T2Map.h"
 #include "toshi/TStack.h"
 #include "toshi/TTRB.h"
+#include "game/AAIWaypoint.h"
 #include "game/TUnk7F0C4B38.h"
 
 void TUnk7F0C4B38::Unk7F0C4B8C(TFLOAT a_fDeltaTime) {}
@@ -150,19 +151,12 @@ T2RedBlackTree<TUnk7F0C5F14Map::Pair, TUnk7F0C5F14Map::Pair>::Insert(const TUnk7
 }
 
 class TUnk7F0C6010;
-class TUnk7F0C6710;
 class TUnk7F0C603C;
 class TUnk7F0C6048;
 class TUnk7F0C6058;
 
 template <>
 TBOOL T2DList<TUnk7F0C6010>::IsEmpty() const
-{
-    return m_oRoot.m_pNext == &m_oRoot;
-}
-
-template <>
-TBOOL T2DList<TUnk7F0C6710>::IsEmpty() const
 {
     return m_oRoot.m_pNext == &m_oRoot;
 }

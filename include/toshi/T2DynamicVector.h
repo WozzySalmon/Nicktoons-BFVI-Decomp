@@ -103,6 +103,8 @@ public:
     // Instantiated out of line by the unit that uses it (AInputMapManager).
     TINT Capacity() const;
     TBOOL IsEmpty() const;
+    // Room for at least a_iSize elements (AAINode).
+    void Reserve(TINT a_iSize);
     T &Back();
     void PopBack();
     Iterator Begin();
@@ -134,6 +136,13 @@ typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Insert(const Iterator 
     if (pElement != TNULL)
         *pElement = a_rItem;
     return a_rIt;
+}
+
+template <class T>
+void T2DynamicVector<T>::Reserve(TINT a_iSize)
+{
+    if (a_iSize > m_iAllocSize)
+        Reallocate(a_iSize, sizeof(T));
 }
 
 // Defined outside the class, so -frepo emits the chosen instances before the
@@ -230,8 +239,10 @@ template <class T>
 typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Erase(Iterator a_It)
 {
     TINT iIndex = a_It.m_iIndex;
-    T *pElement = &(*this)[iIndex];
-    TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(T));
+    if (m_iNumElements > 1) {
+        T *pElement = &(*this)[iIndex];
+        TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(T));
+    }
     m_iNumElements--;
     return Iterator(iIndex, this);
 }

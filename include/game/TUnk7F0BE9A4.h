@@ -1,0 +1,49 @@
+#ifndef GAME_TUNK7F0BE9A4_H
+#define GAME_TUNK7F0BE9A4_H
+
+#include "game/TUnk7F0C4B38.h"
+#include "toshi/TVector4.h"
+
+class AVisibleEntity;
+
+// An AI character's ground motor (OpenToshi's AGndMotorComponent), 0x400
+// bytes. Code in game/Unk7F0BE9A4.cpp (partly written).
+class TUnk7F0BE9A4 : public TUnk7F0C4B38 {
+public:
+    TUnk7F0BE9A4(void *a_pOwner) __asm__("fn_7F0BE9A4");
+    virtual ~TUnk7F0BE9A4();
+
+    AVisibleEntity *Unk7F0C1A90() const __asm__("fn_7F0C1A90");
+    TBOOL Unk7F0BF3E0(TFLOAT a_fUnk) __asm__("fn_7F0BF3E0");
+    void Unk7F0BF408(TFLOAT a_fDelta) __asm__("fn_7F0BF408");
+    void Unk7F0C0690(TFLOAT a_fDelta) __asm__("fn_7F0C0690");
+    void Unk7F0C1148(const TVector4 &a_rcVec) __asm__("fn_7F0C1148");
+    void Unk7F0C1170(const TVector4 &a_rcVec) __asm__("fn_7F0C1170");
+    TFLOAT Unk7F0C1214() __asm__("fn_7F0C1214");
+    void Unk7F0C11A0(const TVector4 &a_rcDirection, TBOOL a_bNormalise, TFLOAT a_fUnk2B0, TFLOAT a_fUnk2B4) __asm__("fn_7F0C11A0");
+    void Unk7F0C000C(const TVector4 &a_rcVec) __asm__("fn_7F0C000C");
+
+    TUINT8 m_aUnk0C[0x14]; // 0xC
+    TVector4 m_oVec20 __attribute__((aligned(16))); // 0x20
+    TVector4 m_oVec30;
+    TFLOAT m_fUnk40; // 0x40
+    TUINT8 m_aUnk44[4];
+    TINT m_iUnk48;
+    TFLOAT m_fUnk4C;
+    TUINT8 m_aUnk50[0x230];
+    TFLOAT m_fUnk280;
+    TUINT8 m_aUnk284[0xc];
+    TVector4 m_oVec290;
+    TVector4 m_oVec2A0;
+    TFLOAT m_fUnk2B0;
+    TFLOAT m_fUnk2B4;
+    TUINT8 m_aUnk2B8[0x110];
+    TFLOAT m_fUnk3C8;
+    TUINT8 m_aUnk3CC[4];
+    TVector4 m_oVec3D0;
+    TVector4 m_oVec3E0;
+    TFLOAT m_fUnk3F0;
+    TINT m_iUnk3F4;
+};
+
+#endif

@@ -4,6 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DynamicVector.h"
+#include "game/AAINetwork.h"
 #include "game/AStaticCVars.h"
 
 class AGameState {
@@ -17,8 +18,6 @@ public:
 class TUnk7F203068;
 class ANTWorldEntity;
 class AFreeCamera;
-class AAINode;
-class AAILink;
 
 class TUnk7F029C54 {
 public:
@@ -26,16 +25,6 @@ public:
 };
 
 extern TUnk7F029C54 *lbl_80135134;
-
-class AAINetwork {
-public:
-    void fn_7F14E920() __asm__("fn_7F14E920");
-    void fn_7F150834() __asm__("fn_7F150834");
-    void fn_7F1508A4() __asm__("fn_7F1508A4");
-    void fn_7F150914() __asm__("fn_7F150914");
-};
-
-extern AAINetwork *lbl_801355F8;
 
 class AAINetworkCreationState : public AGameState {
     TDECLARE_CLASS();
@@ -186,25 +175,25 @@ void AAINetworkCreationState::OnSaveButton(TUnk7F203068 *a_pButton, CallbackData
 
 void AAINetworkCreationState::OnAutoLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    lbl_801355F8->fn_7F150914();
+    AAINetwork::GetSingleton()->Unk7F150914();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearAutoLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    lbl_801355F8->fn_7F150834();
+    AAINetwork::GetSingleton()->Unk7F150834();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    lbl_801355F8->fn_7F1508A4();
+    AAINetwork::GetSingleton()->Unk7F1508A4();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 
 void AAINetworkCreationState::OnDeleteAllNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    lbl_801355F8->fn_7F14E920();
+    AAINetwork::GetSingleton()->Clear();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 

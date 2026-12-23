@@ -7,6 +7,7 @@
 #include "game/TUnk7F082750.h"
 
 class TUnkEffect;
+class TUnk7F07A97C;
 
 class TUnk7F07DB04;
 template <>
@@ -23,8 +24,8 @@ public:
     TUnk7F07DB04();
     virtual ~TUnk7F07DB04();
 
-    TUnk7F082750 *Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnkEffect *a_pUnk, TINT a_iUnk1,
-                                 TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3) __asm__("fn_7F07C0D8");
+    TUnk7F082750 *Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnkEffect *a_pUnk,
+                              TUnk7F07A97C *a_pFilter, TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3) __asm__("fn_7F07C0D8");
     // Moves a box along a direction: TTRUE if it hits something, with the
     // distance and the normal.
     TBOOL Unk7F07C420(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT a_fUnk,
