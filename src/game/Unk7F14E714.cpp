@@ -751,7 +751,7 @@ public:
 
     AAINetworkProbeEntity()
     {
-        AInvisibleEntity::Unk7F0C9684(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
+        AInvisibleEntity::Unk7F0C2284(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
         m_pMoveProbe = new AAIMoveProbe(this);
         m_pMotor = new TUnk7F0BE9A4(this);
         m_pPathfinding = new APathfindingComponent(this, m_pMotor);
@@ -813,7 +813,7 @@ void AAINetwork::Unk7F150914()
             // Only the nodes the probe entity can stand at.
             TVector4 vPosition = pNode->m_vPosition;
             vPosition.y -= pEntity->GetHalfSize().y;
-            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), pEntity->Unk7F0C9A40(), &oFilter, 8, pEntity->m_iUnk60,
+            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), pEntity->Unk7F0C2974(), &oFilter, 8, pEntity->m_iUnk60,
                                     0x27) != TNULL)
                 continue;
 

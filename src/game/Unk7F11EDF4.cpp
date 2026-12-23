@@ -18,7 +18,7 @@ TClass APropCheckpoint::ms_oClass("APropCheckpoint", &AInvisibleEntity::ms_oClas
 APropCheckpoint::APropCheckpoint()
 {
     m_iUnkA0 = 0;
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 APropCheckpoint::~APropCheckpoint() {}

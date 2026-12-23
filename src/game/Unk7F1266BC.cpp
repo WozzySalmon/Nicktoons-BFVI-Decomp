@@ -61,7 +61,7 @@ void APropQuicksand::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fSolidTime, "SolidTime");
     m_iUnk60 = 2;
-    Unk7F0C9A40()->m_iUnk8C = 2;
+    Unk7F0C2974()->m_iUnk8C = 2;
 }
 
 void APropQuicksand::Unk7F0C27F4()
@@ -82,10 +82,10 @@ void APropQuicksand::Unk7F0C210C(TFLOAT a_fDeltaTime)
 // If a_pEntity is well inside the box, the sand goes solid for a while.
 TINT APropQuicksand::Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
 {
-    const TVector4 &rSize = m_vUnk50;
-    const TVector4 &rOther = a_pEntity->m_vUnk50;
-    TFLOAT fX = TMath::Abs(m_vUnk40.x - a_pEntity->m_vUnk40.x);
-    TFLOAT fZ = TMath::Abs(m_vUnk40.z - a_pEntity->m_vUnk40.z);
+    const TVector4 &rSize = m_oVec50;
+    const TVector4 &rOther = a_pEntity->m_oVec50;
+    TFLOAT fX = TMath::Abs(GetPosition().x - a_pEntity->GetPosition().x);
+    TFLOAT fZ = TMath::Abs(GetPosition().z - a_pEntity->GetPosition().z);
     if (!(fX >= rSize.x - a_fScale * rOther.x) && !(fZ >= rSize.z - a_fScale * rOther.z)) {
         Unk7F0CBAC4((ABaseEntity *)this);
         m_bSolid = TTRUE;
@@ -101,7 +101,7 @@ void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacke
         return;
 
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
-    if ((pEntity->m_pUnk70->m_uFlags & 0x10) != 0) {
+    if ((pEntity->m_pFlags->m_uFlags & 0x10) != 0) {
         ABaseEntity *pThis = (ABaseEntity *)(AInvisibleEntity *)this;
         pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x11, TNULL));
         pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x12, TNULL));

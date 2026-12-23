@@ -2,6 +2,7 @@
 #define GAME_ABASEENTITY_H
 
 #include "game/AEntityIOPacket.h"
+#include "game/TUnk7F0C7868.h"
 #include "game/TUnk7F0CFlags.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
@@ -43,7 +44,7 @@ public:
     virtual APathfindingComponent *Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
     virtual TUnk7F162610 *Unk7F0C2930() __asm__("Unk7F0C2930__11ABaseEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual TVector4 Unk7F0C293C() __asm__("fn_7F0C293C");
+    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
     virtual TUnk7F082750 *Unk7F0C2974() __asm__("Unk7F0C2974__11ABaseEntity");
@@ -70,6 +71,8 @@ public:
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
     // What its collision queries look for.
     TINT GetCollisionMask() const TSTRIPPED;
+    // Gives it an ID and enters it in the table.
+    void SetID(TINT a_iID) TSTRIPPED;
 
     // Orders the entities' names (ignoring upper and lower case).
     struct NameComparator {
@@ -105,7 +108,7 @@ public:
         void *m_pUnk14;
     } *m_pUnk78;
     void *m_pUnk7C;
-    TINT m_iUnk80;
+    TUnk7F0C7868::Cube *m_pOctreeCube; // where it is in the octree
     TUINT8 m_aUnk84[0xc];
 };
 
@@ -115,6 +118,13 @@ inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
+inline void ABaseEntity::SetID(TINT a_iID)
+{
+    if (m_iUnk0E >= 0)
+        sm_EntityHash[m_iUnk0E] = TNULL;
+    m_iUnk0E = a_iID;
+    sm_EntityHash[a_iID] = this;
+}
 
 // The inline virtual functions. The compiler writes them out in
 // ABaseEntity's own file only, in this order; the last one can't be inside the
@@ -154,7 +164,7 @@ inline TUnk7F162148 *ABaseEntity::Unk7F0C2920() { return TNULL; }
 inline APathfindingComponent *ABaseEntity::Unk7F0C2928() { return TNULL; }
 inline TUnk7F162610 *ABaseEntity::Unk7F0C2930() { return TNULL; }
 inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {}
-inline TVector4 ABaseEntity::Unk7F0C293C() { return TVector4::VEC_ZERO; }
+inline TVector4 ABaseEntity::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
 inline void ABaseEntity::Unk7F0C296C() {}
 inline void ABaseEntity::Unk7F0C2970() {}
 inline TUnk7F082750 *ABaseEntity::Unk7F0C2974() { return TNULL; }

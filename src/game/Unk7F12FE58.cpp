@@ -82,7 +82,7 @@ void APropSky::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 
 void APropSky::Unk7F0C27F4()
 {
-    lbl_8013514C->m_fUnk14 = m_vUnk40.y;
+    lbl_8013514C->m_fUnk14 = GetPosition().y;
 }
 
 void APropSky::Unk7F0C2130()

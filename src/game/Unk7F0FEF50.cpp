@@ -167,27 +167,6 @@ struct TUnk7F090298 {
     void Unk7F09037C(void *a_pArg1, void *a_pArg2, bool a_bArg3) __asm__("fn_7F09037C");
 };
 
-class ABaseEntity : public TObject {
-public:
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void HandleEntityIO(TObject *a_pCaller, const AEntityIOPacket &a_rPacket);
-};
-
 class APlayerEntity : public ACharEntity {
     TDECLARE_CLASS();
 
@@ -529,7 +508,7 @@ void APlayerEntity::Unk7F109D0C()
     TINT iState = UnkSlot96()->m_iUnkD4;
     SetState(iState);
     m_fUnk170 = Vfn17()->Unk7F162534(iState);
-    m_pUnk1B8->HandleEntityIO(this, lbl_80136260);
+    m_pUnk1B8->HandleEntityIO((ABaseEntity *)(TObject *)this, lbl_80136260);
 }
 
 TBOOL APlayerEntity::Unk7F109F9C()

@@ -69,6 +69,7 @@ public:
         T *operator->() const { return static_cast<T *>(m_pNode); }
         operator T *() const { return static_cast<T *>(m_pNode); }
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+        TBOOL operator==(const Iterator &a_rOther) const { return m_pNode == a_rOther.m_pNode; }
         // Both increments, as in OpenToshi's T2Iterator. The postfix one
         // returns the old position: unused, it still leaves a store of the
         // old node to a stack temporary (AEnemyBehaviour's slot 41 has it;

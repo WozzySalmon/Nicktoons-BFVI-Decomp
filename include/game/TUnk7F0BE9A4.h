@@ -2,6 +2,7 @@
 #define GAME_TUNK7F0BE9A4_H
 
 #include "game/TUnk7F0C4B38.h"
+#include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
 class AVisibleEntity;
@@ -11,7 +12,7 @@ struct AIMoveGoal_t;
 
 // An AI character's ground motor (OpenToshi's AGndMotorComponent), 0x400
 // bytes. Code in game/Unk7F0BE9A4.cpp (partly written).
-class TUnk7F0BE9A4 : public TUnk7F0C4B38 {
+class TUnk7F0BE9A4 : public TUnk7F0C4B38, public T2DList<TUnk7F0BE9A4>::Node {
 public:
     TUnk7F0BE9A4(void *a_pOwner) __asm__("fn_7F0BE9A4");
     virtual ~TUnk7F0BE9A4();
@@ -37,7 +38,14 @@ public:
     TFLOAT GetCurrentSpeed() const { return m_fUnk280; }
     const TVector4 &GetDesiredFacing() const { return m_oVec2A0; }
 
-    TUINT8 m_aUnk0C[0x14]; // 0xC
+    // m_iUnk3F4
+    enum {
+        FLAG_WantsTurn = 0x20, // waits for a turn (TUnk80135548)
+        FLAG_HasTurn = 0x40
+    };
+    TBOOL IsFlagged(TUINT a_uiFlag) const { return (m_iUnk3F4 & a_uiFlag) != 0; }
+
+    TUINT8 m_aUnk14[0xC]; // 0x14
     TVector4 m_oVec20 __attribute__((aligned(16))); // 0x20
     TVector4 m_oVec30;
     TFLOAT m_fUnk40; // 0x40

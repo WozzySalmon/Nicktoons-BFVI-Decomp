@@ -17,7 +17,7 @@ TDEFINE_CLASS(AAIHint, AInvisibleEntity, 0x0, 16);
 AAIHint::AAIHint()
     : m_uiFlags(0), m_pPath(TNULL)
 {
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 AAIHint::~AAIHint() {}
@@ -101,6 +101,6 @@ void AAIHint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rP
 const TVector4 &AAIHint::GetPosition()
 {
     if (m_pPath == TNULL)
-        return m_vUnk40;
+        return ABaseEntity::GetPosition();
     return m_pPath->GetPoint(ARandom::GetSingleton()->m_oRandom.GetInt(m_pPath->m_iCount)).m_pUnk08->m_vUnk30;
 }

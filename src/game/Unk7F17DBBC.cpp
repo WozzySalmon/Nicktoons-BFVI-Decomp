@@ -173,7 +173,7 @@ TINT TRenderContext::CullSphereToFrustum(const TSphere &a_rSphere, const TPlane 
     return a_iClipFlags;
 }
 
-TBOOL TRenderContext::Unk7F17E3D8(const TSphere &a_rSphere, const TPlane *a_pPlanes)
+TBOOL TRenderContext::Unk7F17E3D8(const TSphere &a_rSphere, const TPlane *a_pPlanes, TINT a_iUnk)
 {
     for (TINT i = 0; i < NUM_PLANES; i++) {
         TFLOAT fDist = ((const TVector4 &)a_rSphere).Unk7F299154((const TVector4 &)*a_pPlanes) - a_pPlanes->m_fDistance;

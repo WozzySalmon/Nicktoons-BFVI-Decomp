@@ -38,7 +38,7 @@ TClass APropSpawnPoint::ms_oClass("APropSpawnPoint", &AInvisibleEntity::ms_oClas
 APropSpawnPoint::APropSpawnPoint()
     : m_bActive(TFALSE)
 {
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 APropSpawnPoint::~APropSpawnPoint() {}
@@ -55,5 +55,5 @@ void APropSpawnPoint::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 void APropSpawnPoint::Unk7F0C27F4()
 {
     if (m_bActive == TTRUE)
-        fn_7F10D620(lbl_8013558C, &m_vUnk40);
+        fn_7F10D620(lbl_8013558C, &GetPosition());
 }

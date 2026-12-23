@@ -19,7 +19,7 @@ TClass APropClimbable::ms_oClass("APropClimbable", &AInvisibleEntity::ms_oClass,
 
 APropClimbable::APropClimbable() {
     m_iType = 0;
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 APropClimbable::~APropClimbable() {}
@@ -31,7 +31,7 @@ void APropClimbable::Unk7F0C23A4(TUnk7F069E78 *a_pReader) {
 }
 
 void APropClimbable::Unk7F0C27F4() {
-    Unk7F0C9A40()->m_iUnk8C = -1;
+    Unk7F0C2974()->m_iUnk8C = -1;
 }
 
 void APropClimbable::Unk7F0C210C(TFLOAT a_fValue) {

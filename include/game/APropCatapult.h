@@ -43,7 +43,7 @@ public:
     virtual void Unk7F0C2808(TBOOL a_bFlag) __asm__("fn_7F11D3C0");
     virtual void Unk7F0C2838(const TVector4 &a_rcVec) __asm__("fn_7F11D384");
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F11D94C");
-    virtual TVector4 Unk7F0C293C() __asm__("fn_7F11DFFC");
+    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F11DFFC");
     virtual void Unk7F0C2970() __asm__("fn_7F11D89C");
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
     virtual void Unk7F11DD1C() __asm__("fn_7F11DD1C");

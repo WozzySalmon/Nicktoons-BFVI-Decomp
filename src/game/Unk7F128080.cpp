@@ -58,8 +58,8 @@ APropTeleport::~APropTeleport() {}
 void APropTeleport::Unk7F0C211C()
 {
     APropTrigger::Unk7F0C211C();
-    Unk7F0C9A40()->m_vCenter = m_vUnk40;
-    TUnk7F082750 *pBox = Unk7F0C9A40();
+    Unk7F0C2974()->m_vCenter = GetPosition();
+    TUnk7F082750 *pBox = Unk7F0C2974();
     pBox->m_vHalfSize = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     pBox->m_uiFlags80 |= 6;
 }
@@ -93,7 +93,7 @@ void APropTeleport::Unk7F128350(TFLOAT a_fDeltaTime, TBOOL a_bAll)
     for (TINT i = 0; i < m_oWaiting.Size();) {
         m_oWaiting.At(i).m_fTime -= a_fDeltaTime;
         if (a_bAll == TTRUE || !(m_oWaiting.At(i).m_fTime > 0.0f)) {
-            m_oWaiting.At(i).m_pEntity->Unk7F0C9724(m_vDestination);
+            m_oWaiting.At(i).m_pEntity->Unk7F0C2838(m_vDestination);
             m_oWaiting.Erase(m_oWaiting.GetIterator(i));
         } else {
             i++;

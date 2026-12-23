@@ -3,8 +3,11 @@
 
 #include "toshi/Defines.h"
 
+class TMatrix44;
 class TVector4;
 
+// An entity in a level's data file (0x28 bytes): its class, where it is, and
+// its properties by name. Code in game/Unk7F0C8D90.cpp.
 class TUnk7F069E78 {
 public:
     struct TEntry {
@@ -27,17 +30,17 @@ public:
     TBOOL Unk7F0C90AC(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90AC");
     TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName);
     TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);
+    TBOOL Unk7F0C90EC(TVector4 *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90EC");
     TBOOL Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName);
     TBOOL Unk7F0C91C0(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("fn_7F0C91C0");
     TBOOL Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName);
 
-private:
-    TUINT8 m_aUnk00[4]; // 0x0
-    TINT m_iCount;      // 0x4
-    TEntry *m_pEntries; // 0x8
-    TUINT8 m_aUnk0C[0xC]; // 0xc
-
-public:
+    const TCHAR *m_szClass;       // 0x0
+    TINT m_iCount;                // 0x4
+    TEntry *m_pEntries;           // 0x8
+    const TMatrix44 *m_pMatrix;   // 0xc
+    const TVector4 *m_pvHalfSize; // 0x10
+    TINT m_iID;                   // 0x14
     // The IDs of the entities this one is linked to.
     TINT m_iNumLinks; // 0x18
     TINT *m_piLinks;  // 0x1c

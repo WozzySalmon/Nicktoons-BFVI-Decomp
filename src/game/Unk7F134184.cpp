@@ -47,7 +47,7 @@ TClass APropMusic::ms_oClass("APropMusic", &AInvisibleEntity::ms_oClass, APropMu
 APropMusic::APropMusic()
     : m_iMusicID(-1), m_bTriggered(TFALSE)
 {
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 APropMusic::~APropMusic() {}

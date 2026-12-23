@@ -60,7 +60,10 @@ game code, carried over from *Nicktoons Unite!* (same studio, engine, and `libsn
   file (`game/Unk7F179638`), as in Unite (`TAnimation::UpdateTime`'s threaded
   float tests need it), and AFXCompositionInstance (`game/Unk7F0933C8`:
   `Update`'s command loop has that reversed test; the other 11 functions match
-  with and without it).
+  with and without it), and the entities' octree (`game/Unk7F0C7868`: `Init`'s
+  first size loop has the reversed test, and with the flag every plain `<`/`>`
+  in the file gives the original's `cror`+`bso`). `tools/fpbranches.py`-style
+  sign to look for: a file whose compares only match written as `!(a >= b)`.
 - **Pass-switch flags (`-fno-*`) are not evidence:** never use per-unit
   `-fno-rerun-loop-opt`, `-fno-sched-interblock`, etc. to force a match.
 

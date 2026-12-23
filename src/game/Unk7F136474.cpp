@@ -52,7 +52,7 @@ TClass APropDestination::ms_oClass("APropDestination", &AInvisibleEntity::ms_oCl
 APropDestination::APropDestination()
     : m_bReached(TFALSE)
 {
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 APropDestination::~APropDestination() {}
@@ -67,7 +67,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     if (m_bReached == TTRUE)
         return;
     if ((a_rPacket.m_iUnk0 == 3 && Unk7F13663C(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
-        fn_7F1413B4(&m_vUnk40);
+        fn_7F1413B4(&GetPosition());
         if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
             lbl_80135134->Unk7F029DBC()->m_iUnk300 = 1;
         m_bReached = TTRUE;

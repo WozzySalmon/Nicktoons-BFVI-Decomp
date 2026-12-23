@@ -50,7 +50,7 @@ TClass APropFX::ms_oClass("APropFX", &AInvisibleEntity::ms_oClass, APropFX::Crea
 APropFX::APropFX()
     : m_uiState(0), m_iSoundID(-1)
 {
-    m_pUnk70->m_uFlags |= 0x10000;
+    m_pFlags->m_uFlags |= 0x10000;
 }
 
 APropFX::~APropFX()
@@ -87,15 +87,15 @@ void APropFX::Unk7F0C210C(TFLOAT a_fDeltaTime)
     AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
 
-    TUINT32 uiFlags = m_pUnk70->m_uFlags & 0xE00;
+    TUINT32 uiFlags = m_pFlags->m_uFlags & 0xE00;
     if (uiFlags == 0x400 || uiFlags == 0x800) {
         if (m_uiState & STATE_ON) {
             if (m_oEffect.IsFinished()) {
                 if ((m_uiState & (STATE_PLAYED | STATE_ONCE)) != (STATE_PLAYED | STATE_ONCE)) {
-                    m_oEffect.TriggerEffect(GetMatrix());
+                    m_oEffect.TriggerEffect(GetTransform());
                     m_uiState |= STATE_PLAYED;
                     if (m_iSoundID != -1)
-                        fn_7F0159FC(m_iSoundID, &m_vUnk40, -1.0f, -1);
+                        fn_7F0159FC(m_iSoundID, &GetPosition(), -1.0f, -1);
                 } else {
                     m_uiState &= ~(STATE_PLAYED | STATE_ON);
                 }

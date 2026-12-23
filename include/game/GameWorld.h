@@ -5,6 +5,7 @@
 
 #include "game/AProjectileManager.h"
 #include "game/ALight.h"
+#include "game/TUnk7F0C7868.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F13B6EC.h"
 #include "game/TUnk80135560.h"
@@ -16,9 +17,12 @@ class ABaseEntity;
 // The entity system.
 class TUnk7F0C54F4 {
 public:
+    // A new entity of the class with this name.
+    ABaseEntity *Unk7F0C521C(const TCHAR *a_szClass) __asm__("fn_7F0C521C");
     void Unk7F0C52E8(ABaseEntity *a_pEntity) __asm__("fn_7F0C52E8");
     void Unk7F0C538C(ABaseEntity *a_pEntity) __asm__("fn_7F0C538C");
     void Unk7F0C54F4(TINT a_iUnk, TFLOAT a_fDelta) __asm__("fn_7F0C54F4");
+    void Unk7F0C5B0C() __asm__("fn_7F0C5B0C");
 
     // Takes the next free entry of the table.
     TUnk7F0CFlags *NewFlags(ABaseEntity *a_pOwner)
@@ -31,7 +35,9 @@ public:
 
     TINT m_iUnk00;                    // 0x0
     T2DList<ABaseEntity> m_oEntities; // 0x4
-    TUINT8 m_aUnk0C[0x332B8 - 0xC];
+    TUINT8 m_aUnk0C[0x204];
+    TUnk7F0C7868 m_oOctree;           // 0x210
+    TUINT8 m_aUnk332A0[0x18];
     TUnk7F0CFlags *m_pFlags; // 0x332B8: the entities' flags
     TINT m_iFlagsCount;      // 0x332BC
 };

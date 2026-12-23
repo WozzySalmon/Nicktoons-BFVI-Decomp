@@ -114,7 +114,8 @@ public:
     static TINT CullSphereToFrustum(const TSphere &a_rSphere, const TPlane *a_pPlanes, TINT a_iClipFlags,
                                     TINT a_iClipFlagsMask);
     // TTRUE if no plane of the frustum has the whole sphere outside.
-    static TBOOL Unk7F17E3D8(const TSphere &a_rSphere, const TPlane *a_pPlanes);
+    // a_iUnk isn't used.
+    static TBOOL Unk7F17E3D8(const TSphere &a_rSphere, const TPlane *a_pPlanes, TINT a_iUnk);
     // The same as CullSphereToFrustum for a box.
     static TINT Unk7F17E448(const TVector4 &a_rcCentre, const TVector4 &a_rcHalfExtents, const TPlane *a_pPlanes,
                             TINT a_iClipFlags, TINT a_iClipFlagsMask);

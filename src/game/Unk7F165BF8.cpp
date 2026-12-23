@@ -393,7 +393,7 @@ TBOOL APlayerBehaviour::Unk7F166D5C()
     if (pHint != TNULL && (pHint->m_uiFlags & AAIHint::Flag_Affects0)) {
         if (!Unk7F166CC8(pHint))
             return TFALSE;
-        Unk7F166C7C(pHint->GetPosition(), pHint->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD));
+        Unk7F166C7C(pHint->GetPosition(), pHint->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
         m_pHint = pHint;
         m_pSchedule->StartSchedule(0x14);
         return TTRUE;

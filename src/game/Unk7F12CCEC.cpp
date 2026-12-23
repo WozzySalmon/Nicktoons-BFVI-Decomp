@@ -74,7 +74,7 @@ void APropWater::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
     TFLOAT fElevation;
     a_pProps->Unk7F0C90AC(&fElevation, "Elevation");
     m_fElevation = fElevation * 0.017453294f;
-    m_pUnk70->m_uFlags |= 0x200000;
+    m_pFlags->m_uFlags |= 0x200000;
 }
 
 void APropWater::Unk7F0C27F4()
@@ -105,7 +105,7 @@ void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
 
 TFLOAT APropWater::Unk7F0C29A0()
 {
-    return m_vUnk50.MagnitudeXZ();
+    return m_oVec50.MagnitudeXZ();
 }
 
 TFLOAT APropWater::UnkStripped() { return -1.0f; }

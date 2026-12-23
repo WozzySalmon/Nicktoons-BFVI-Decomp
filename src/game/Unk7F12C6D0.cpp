@@ -10,15 +10,6 @@
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F1636E4.h"
 
-// The entity that touches it.
-class TUnk7F0CVolumeEntity {
-public:
-    const TVector4 &GetPosition() const { return m_vUnk40; }
-
-    TUINT8 m_aUnk00[0x40];
-    TVector4 m_vUnk40;
-};
-
 // What packet 3 carries.
 struct TUnk7F12C9D0Touch {
     TVector4 m_vPosition; // 0x0
@@ -36,7 +27,7 @@ public:
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity);
+    virtual TVector4 Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -68,7 +59,7 @@ APropVolume::APropVolume()
     m_iUnkB0 = 0;
     m_iUnkB4 = 0;
     m_iUnkB8 = 0;
-    m_pUnk70->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= 0x4000;
 }
 
 APropVolume::~APropVolume() {}
@@ -81,14 +72,14 @@ void APropVolume::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
     a_pProps->Unk7F0C8EF8(&m_iUnkA8, "Block");
     a_pProps->Unk7F0C8EF8(&m_iUnkAC, "Attack");
     if (m_iUnkA8 == 1 || m_iUnkAC == 1) {
-        Unk7F0C9A40()->m_iUnk8C = -1;
+        Unk7F0C2974()->m_iUnk8C = -1;
     }
     a_pProps->Unk7F0C8D90(&m_iUnkB0, "Damage");
     a_pProps->Unk7F0C8D90(&m_iUnkB4, "Recoil");
     a_pProps->Unk7F0C8EF8(&m_iUnkB8, "AffectEnemies");
 }
 
-TVector4 APropVolume::Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity)
+TVector4 APropVolume::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
 {
     if (m_iUnkAC == 1) {
         TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
@@ -106,7 +97,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
         if (m_iUnkAC == 0) {
             return;
         }
-        TUINT32 uiFlags = pSender->m_pUnk70->m_uFlags;
+        TUINT32 uiFlags = pSender->m_pFlags->m_uFlags;
         if ((uiFlags & 0x10) == 0) {
             if (m_iUnkB8 == 0) {
                 return;
@@ -137,9 +128,9 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             m_iUnkA8 ^= 1;
         }
         if (m_iUnkA8 != 0 || m_iUnkAC != 0)
-            Unk7F0C9A40()->m_iUnk8C = -1;
+            Unk7F0C2974()->m_iUnk8C = -1;
         else
-            Unk7F0C9A40()->m_iUnk8C = 0;
+            Unk7F0C2974()->m_iUnk8C = 0;
     }
 }
 

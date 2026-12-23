@@ -1232,10 +1232,26 @@ game/Unk7F0C4B38.cpp:
 	.rodata     start:0x80057A50 end:0x80057C20
 
 game/Unk7F0C73AC.cpp:
-	.vmtext     start:0x7F0C73AC end:0x7F0C9AA0
+	.vmtext     start:0x7F0C73AC end:0x7F0C7868
+	.rodata     start:0x80057C2C end:0x80057C58
+
+game/Unk7F0C7868.cpp:
+	.vmtext     start:0x7F0C7868 end:0x7F0C8D90
+	.rodata     start:0x80057C58 end:0x80057CD0
+
+game/Unk7F0C8D90.cpp:
+	.vmtext     start:0x7F0C8D90 end:0x7F0C91E0
+	.rodata     start:0x80057CD0 end:0x80057CDC
+
+game/Unk7F0C91E0.cpp:
+	.vmtext     start:0x7F0C91E0 end:0x7F0C9580
+	.rodata     start:0x80057CDC end:0x80057CE8
+
+game/AInvisibleEntity.cpp:
+	.vmtext     start:0x7F0C9580 end:0x7F0C9AA0
 	.ctors      start:0x7F1EB434 end:0x7F1EB438
 	.dtors      start:0x7F1EB968 end:0x7F1EB96C
-	.rodata     start:0x80057C2C end:0x80057E48 align:4
+	.rodata     start:0x80057CE8 end:0x80057E48
 	.bss        start:0x800CD44C end:0x800CD47C align:4
 
 game/Unk7F0C9AA0.cpp:

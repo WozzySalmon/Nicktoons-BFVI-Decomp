@@ -1,49 +1,8 @@
-// Registers class APropWaterSoak.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit game/Unk7F13040C: class APropWaterSoak.
 #include <new>
-#include "toshi/TObject.h"
+#include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
-
-class AInvisibleEntity : public TObject {
-public:
-    AInvisibleEntity() __asm__("fn_7F0C95A4");
-    virtual ~AInvisibleEntity();
-    static TClass ms_oClass;
-
-    virtual void Unk3() __asm__("fn_7F0C210C");
-    virtual void Unk4() __asm__("OnLODChanging__11ABaseEntityi");
-    virtual void Unk5() __asm__("fn_7F0C211C");
-    virtual void Unk6() __asm__("PostCreate__11ABaseEntity");
-    virtual void Unk7() __asm__("Destroy__11ABaseEntity");
-    virtual void Unk8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F0C23A4(void *a_pArg) __asm__("fn_7F0C23A4");
-    virtual void Unk10() __asm__("fn_7F0C27FC");
-    virtual void Unk11() __asm__("fn_7F0C2808");
-    virtual void Unk12() __asm__("fn_7F0C9724");
-    virtual void Unk13() __asm__("fn_7F0C2870");
-    virtual void Unk14() __asm__("fn_7F0C97F4");
-    virtual void Unk15() __asm__("GetModelComponent__11ABaseEntity");
-    virtual void Unk16() __asm__("Unk7F0C2920__11ABaseEntity");
-    virtual void Unk17() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual void Unk18() __asm__("Unk7F0C2930__11ABaseEntity");
-    virtual void Unk7F0C2938(TObject *a_pObject, TINT *a_pState) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void Unk20() __asm__("fn_7F0C293C");
-    virtual void Unk21() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Unk22() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual void Unk23() __asm__("Unk7F0C9A40__16AInvisibleEntity");
-    virtual void Unk24() __asm__("fn_7F0C297C");
-    virtual void Unk25() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk26() __asm__("fn_7F0C9684");
-    virtual void Unk27() __asm__("fn_7F0C29C4");
-    virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual TBOOL Unk29() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk30() __asm__("fn_7F0C29A0");
-    virtual void Unk31() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void Unk32() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual void Unk33() __asm__("fn_7F0C22DC");
-    virtual void Unk34() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Unk35() __asm__("OnEnterState__11ABaseEntityi");
-};
+#include "game/TUnk7F069E78.h"
 
 class APropWaterSoak : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -53,11 +12,10 @@ public:
 
     APropWaterSoak();
 
-    virtual void Unk7F0C23A4(void *a_pArg);
-    virtual void Unk7F0C2938(TObject *a_pObject, TINT *a_pState);
-    virtual TBOOL Unk7F0C2990() { return TTRUE; }
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual TINT Unk7F0C2990() { return TTRUE; }
 
-    TUINT8 m_aUnk[0x9c];
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
@@ -74,16 +32,16 @@ APropWaterSoak::APropWaterSoak() {}
 
 APropWaterSoak::~APropWaterSoak() {}
 
-void APropWaterSoak::Unk7F0C23A4(void *a_pArg)
+void APropWaterSoak::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 {
-    AInvisibleEntity::Unk7F0C23A4(a_pArg);
+    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
 }
 
-void APropWaterSoak::Unk7F0C2938(TObject *a_pObject, TINT *a_pState)
+void APropWaterSoak::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (*a_pState == 2) {
-        if (a_pObject->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-            ((APlayerEntity *)a_pObject)->Unk80();
+    if (a_rcPacket.m_iUnk0 == 2) {
+        if (a_pCaller->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
+            ((APlayerEntity *)a_pCaller)->Unk80();
         }
     }
 }

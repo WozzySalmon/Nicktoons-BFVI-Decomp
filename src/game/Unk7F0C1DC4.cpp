@@ -31,7 +31,7 @@ ABaseEntity::ABaseEntity()
     m_pUnk74 = TNULL;
     m_pUnk78 = TNULL;
     m_pUnk7C = TNULL;
-    m_iUnk80 = 0;
+    m_pOctreeCube = TNULL;
     m_pFlags = lbl_8013552C->NewFlags(this);
     m_pFlags->m_uFlags = 0x8202;
 }
