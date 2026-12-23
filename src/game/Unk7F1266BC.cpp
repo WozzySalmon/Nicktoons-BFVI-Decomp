@@ -31,14 +31,6 @@ public:
     TUINT8 m_aUnkBC[0x4];
 };
 
-struct TPacket : public AEntityIOPacket {
-    TPacket(TINT a_iType, void *a_pData)
-    {
-        m_iUnk0 = a_iType;
-        m_pUnk4 = a_pData;
-    }
-};
-
 class ARockMonster : public AInvisibleEntity {
 public:
     static TClass ms_oClass;
@@ -111,9 +103,9 @@ void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacke
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
     if ((pEntity->m_pUnk70->m_uFlags & 0x10) != 0) {
         ABaseEntity *pThis = (ABaseEntity *)(AInvisibleEntity *)this;
-        pEntity->HandleEntityIO(pThis, TPacket(0x11, TNULL));
-        pEntity->HandleEntityIO(pThis, TPacket(0x12, TNULL));
-        pEntity->HandleEntityIO(pThis, TPacket(0x1b, TNULL));
+        pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x11, TNULL));
+        pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x12, TNULL));
+        pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x1b, TNULL));
         return;
     }
     if (m_bSolid != 0)

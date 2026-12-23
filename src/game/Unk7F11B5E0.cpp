@@ -4,30 +4,9 @@
 #include "toshi/TObject.h"
 #include "game/APropCatapult.h"
 #include "game/AProp.h"
+#include "game/TUnk7F11B5E0.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
-
-struct APropCatapultFloatData {
-    TUINT8 m_aUnk00[0x4];
-    TFLOAT m_fUnk04;
-    TUINT8 m_aUnk08[0x4];
-    TFLOAT m_fUnk0C;
-    TUINT8 m_aUnk10[0x4];
-    TFLOAT m_fUnk14;
-    TUINT8 m_aUnk18[0x18];
-    TFLOAT m_fUnk30;
-    TFLOAT m_fUnk34;
-    TFLOAT m_fUnk38;
-    TUINT8 m_aUnk3C[0x8];
-    TFLOAT m_fUnk44;
-    TFLOAT m_fUnk48;
-    TFLOAT m_fUnk4C;
-};
-
-struct APropCatapultHolder {
-    TUINT8 m_aUnk00[0x14];
-    APropCatapultFloatData *m_pUnk14;
-};
 
 class AShakerComponentData {
 public:
@@ -53,17 +32,6 @@ extern void *lbl_8013697C __asm__("lbl_8013697C");
 extern TTRB *lbl_80136980 __asm__("lbl_80136980");
 extern void *lbl_80136984 __asm__("lbl_80136984");
 
-class TUnk7F11B7A8 {
-public:
-    void Unk7F11B7A8() __asm__("fn_7F11B7A8");
-
-    TUINT8 m_aUnk00[0xC];
-    TINT m_iUnk0C;
-    void *m_pUnk10;
-    TUINT8 m_aUnk14[0x40 - 0x14];
-    TFLOAT m_fUnk40;
-};
-
 class TUnk7F11C494 {
 public:
     TINT Unk7F11C494(const TVector4 &a_rcDirection) __asm__("fn_7F11C494");
@@ -79,9 +47,9 @@ void fn_7F11B76C()
     lbl_8013697C = TNULL;
 }
 
-void TUnk7F11B7A8::Unk7F11B7A8()
+void TUnk7F11B5E0::Unk7F0C4B90()
 {
-    m_iUnk0C = 0;
+    m_iState = State_Idle;
     m_fUnk40 = 0.0f;
     m_pUnk10 = TNULL;
 }
@@ -120,12 +88,3 @@ void AShakerComponentData::Unk7F11C1F4()
     m_iUnk3C = -1;
 }
 
-TBOOL APropCatapult::Unk7F11E844() { return TTRUE; }
-TFLOAT APropCatapult::Unk7F11E84C() { return m_pUnk78->m_pUnk14->m_fUnk04; }
-TFLOAT APropCatapult::Unk7F11E85C() { return m_pUnk78->m_pUnk14->m_fUnk0C; }
-TFLOAT APropCatapult::Unk7F11E86C() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TFLOAT APropCatapult::Unk7F11E87C() { return m_pUnk78->m_pUnk14->m_fUnk48; }
-TFLOAT APropCatapult::Unk7F11E88C() { return m_pUnk78->m_pUnk14->m_fUnk44; }
-TFLOAT APropCatapult::Unk7F11E89C() { return m_pUnk78->m_pUnk14->m_fUnk4C; }
-TFLOAT APropCatapult::Unk7F11E8AC() { return m_pUnk78->m_pUnk14->m_fUnk30; }
-const TCHAR *APropCatapult::Unk7F11E8DC() { return "ALL_coconuke.trb"; }

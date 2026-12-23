@@ -1,54 +1,36 @@
-// Registers class APickupParrotFeatherGolden.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F13D6BC-0x7F13D8F8: APickupParrotFeatherGolden.
 #include <new>
-#include "toshi/TObject.h"
+#include "game/APickupParrotFeather.h"
 
-class APickupParrotFeather {
-public:
-    static TClass ms_oClass;
-};
-
-struct TUnk7F13D6BCInner {
-    TUINT8 m_aUnk0[4];
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    TFLOAT m_fUnkC;
-    TINT m_iUnk10;
-    TFLOAT m_fUnk14;
-};
-
-struct TUnk7F13D6BCOuter {
-    TUINT8 m_aUnk0[0x14];
-    TUnk7F13D6BCInner *m_pUnk14;
-};
-
-class TUnk7F13D6BCVTable {
-public:
-    virtual TClass *GetClass() const;
-};
-
-class APickupParrotFeatherGolden : public TUnk7F13D6BCVTable {
+class APickupParrotFeatherGolden : public APickupParrotFeather {
     TDECLARE_CLASS();
 
 public:
-    APickupParrotFeatherGolden() __asm__("fn_7F13D72C");
+    APickupParrotFeatherGolden();
 
-    TINT GetUnk8() const { return m_pUnk78->m_pUnk14->m_iUnk8; }
-    TINT GetUnk4() const { return m_pUnk78->m_pUnk14->m_iUnk4; }
-    TFLOAT GetUnkC() const { return m_pUnk78->m_pUnk14->m_fUnkC; }
-    TINT GetUnk10() const { return m_pUnk78->m_pUnk14->m_iUnk10; }
-    TFLOAT GetUnk14() const { return m_pUnk78->m_pUnk14->m_fUnk14; }
-
-    TUINT8 m_aUnk4[0x74];
-    TUnk7F13D6BCOuter *m_pUnk78;
-    TUINT8 m_aUnk7C[0x104];
+    virtual TINT Unk7F13CAF8() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
+    virtual TINT Unk7F13B5C4() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk04; }
+    virtual TFLOAT Unk7F13CB00() { return ((TParrotFeatherData *)GetTypeData())->m_fUnk0C; }
+    virtual TINT Unk7F13CB0C() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk10; }
+    virtual TFLOAT GetLifeTime() { return ((TParrotFeatherData *)GetTypeData())->m_fLifeTime; }
 };
 
 TClass *APickupParrotFeatherGolden::GetClass() const { return &ms_oClass; }
-TObject *APickupParrotFeatherGolden::CreateTObject() { return (TObject *)new APickupParrotFeatherGolden(); }
-TObject *APickupParrotFeatherGolden::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APickupParrotFeatherGolden(); }
+
+TObject *APickupParrotFeatherGolden::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupParrotFeatherGolden(); }
+
+TObject *APickupParrotFeatherGolden::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)(ABaseEntity *)new (a_pPtr) APickupParrotFeatherGolden(); }
+
 void APickupParrotFeatherGolden::InitialiseClass() {}
+
 void APickupParrotFeatherGolden::DeinitialiseClass() {}
+
 TClass APickupParrotFeatherGolden::ms_oClass("APickupParrotFeatherGolden", &APickupParrotFeather::ms_oClass, APickupParrotFeatherGolden::CreateTObject, APickupParrotFeatherGolden::CreateTObjectInPlace,
                        APickupParrotFeatherGolden::InitialiseClass, APickupParrotFeatherGolden::DeinitialiseClass, 0x10000,
                        sizeof(APickupParrotFeatherGolden), 16);
+
+APickupParrotFeatherGolden::APickupParrotFeatherGolden()
+    : APickupParrotFeather(3)
+{
+    m_iUnkCC = 0;
+}

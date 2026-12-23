@@ -1,49 +1,6 @@
-// Registers class APickupParrotFeather.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F13CB74-0x7F13CE1C: turns the name of a pickup type into its number.
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TRandom.h"
-#include "toshi/TSingleton.h"
-#include "toshi/TVector4.h"
 #include "toshi/TStringManager.h"
-#include "game/APickupSolid.h"
-#include "game/ARandom.h"
-
-extern ARandom *lbl_801350B8;
-
-class APickupParrotFeather {
-    TDECLARE_CLASS();
-
-public:
-    APickupParrotFeather() __asm__("fn_7F13CE8C");
-    void Unk7F13C7E8() __asm__("fn_7F13C7E8");
-    virtual void Unk7F13D100();
-
-    TUINT8 m_aUnk[0x160];
-    TFLOAT m_fUnk160;
-    TFLOAT m_fUnk164;
-    TUINT8 m_aUnk168[0x14];
-};
-
-TClass *APickupParrotFeather::GetClass() const { return &ms_oClass; }
-TObject *APickupParrotFeather::CreateTObject() { return (TObject *)new APickupParrotFeather(); }
-TObject *APickupParrotFeather::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APickupParrotFeather(); }
-void APickupParrotFeather::InitialiseClass() {}
-void APickupParrotFeather::DeinitialiseClass() {}
-TClass APickupParrotFeather::ms_oClass("APickupParrotFeather", &APickupSolid::ms_oClass, APickupParrotFeather::CreateTObject, APickupParrotFeather::CreateTObjectInPlace,
-                       APickupParrotFeather::InitialiseClass, APickupParrotFeather::DeinitialiseClass, 0x10000,
-                       sizeof(APickupParrotFeather), 16);
-
-void APickupParrotFeather::Unk7F13D100()
-{
-    Unk7F13C7E8();
-    TFLOAT fX = lbl_801350B8->m_oRandom.GetFloat();
-    TFLOAT fZ = lbl_801350B8->m_oRandom.GetFloat();
-    TVector4 vDirection(fX, 0.0f, fZ);
-    vDirection.Normalise();
-    m_fUnk160 = vDirection.x * 3.0f;
-    m_fUnk164 = vDirection.z * 3.0f;
-}
 
 TINT Unk7F13CB74(const TCHAR *a_szName)
 {

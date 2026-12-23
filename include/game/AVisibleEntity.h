@@ -48,7 +48,7 @@ public:
     virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
+    virtual TBOOL Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void Unk7F0C29BC(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
@@ -61,7 +61,7 @@ public:
 
     TUINT8 m_aUnk04[0xC];
     TMatrix44 m_oTransform; // 0x10
-    TUINT8 m_aUnk50[0x10];
+    TVector4 m_vUnk50;      // 0x50
     TINT m_iUnk60;          // 0x60
     TUINT8 m_aUnk64[0x4];
     TFLOAT m_fUnk68;        // 0x68

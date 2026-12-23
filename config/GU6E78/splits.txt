@@ -1680,11 +1680,16 @@ game/Unk7F13B6EC.cpp:
 	.bss        start:0x800CEE70 end:0x800CEEA0
 
 game/Unk7F13CB74.cpp:
-	.vmtext     start:0x7F13CB74 end:0x7F13D6BC
+	.vmtext     start:0x7F13CB74 end:0x7F13CE1C
+	.rodata     start:0x8006CF60 end:0x8006D148
+
+game/Unk7F13CE1C.cpp:
+	.vmtext     start:0x7F13CE1C end:0x7F13D6BC
 	.ctors      start:0x7F1EB5DC end:0x7F1EB5E0
 	.dtors      start:0x7F1EBAEC end:0x7F1EBAF0
-	.rodata     start:0x8006CF60 end:0x8006D3B0
+	.rodata     start:0x8006D148 end:0x8006D3B0
 	.bss        start:0x800CEEA0 end:0x800CEED0
+	.sbss       start:0x801362E0 end:0x801362E8
 
 game/Unk7F13D6BC.cpp:
 	.vmtext     start:0x7F13D6BC end:0x7F13D8F8

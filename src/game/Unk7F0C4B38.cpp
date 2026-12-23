@@ -8,10 +8,10 @@
 #include "toshi/TTRB.h"
 #include "game/TUnk7F0C4B38.h"
 
-void TUnk7F0C4B38::Unk7F0C4B8C() {}
+void TUnk7F0C4B38::Unk7F0C4B8C(TFLOAT a_fDeltaTime) {}
 void TUnk7F0C4B38::Unk7F0C4B90() {}
 TUINT32 TUnk7F0C4B38::Unk7F0C4B94() const { return m_uiUnk04; }
-void TUnk7F0C4B38::Unk7F0C4B9C() {}
+void TUnk7F0C4B38::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) {}
 
 class TTRB;
 

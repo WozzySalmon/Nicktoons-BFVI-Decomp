@@ -51,6 +51,8 @@ public:
     virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
 
+    void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
+
     TUINT32 m_uiNode04;
     TUINT32 m_uiNode08;
     TINT16 m_iUnk0C;

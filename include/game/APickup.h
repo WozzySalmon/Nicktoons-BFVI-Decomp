@@ -39,8 +39,10 @@ public:
     virtual void Unk7F139FBC() __asm__("fn_7F139FBC");
     virtual void Unk7F13B160() __asm__("fn_7F13B160");
     virtual TINT Unk7F13B5C4() __asm__("fn_7F13B5C4");
-    virtual void Unk7F13AD5C() __asm__("fn_7F13AD5C");
+    virtual void Unk7F13AD5C(TFLOAT a_fDeltaTime) __asm__("fn_7F13AD5C");
     virtual APlayerEntity *Unk7F13A920(TFLOAT a_fRange) __asm__("fn_7F13A920");
+
+    void Unk7F13A94C() __asm__("fn_7F13A94C");
 
     TBOOL IsFlag4() const
     {
@@ -61,9 +63,13 @@ public:
     TUINT8 m_aUnk98[0x30];
     TFLOAT m_fUnkC8;       // 0xC8
     TINT m_iUnkCC;         // 0xCC
-    TUINT8 m_aUnkD0[0x1C];
+    TUINT8 m_aUnkD0[0x4];
+    ABaseEntity *m_pUnkD4; // 0xD4
+    TUINT8 m_aUnkD8[0x14];
     TUINT8 m_uiType;       // 0xEC: what Unk7F13CB74 gives for "PickupType"
-    TUINT8 m_aUnkED[0x3];
+    TUINT8 m_uiPlayer;     // 0xED: the index of the player who picked it up
+    TUINT8 m_uiState;      // 0xEE
+    TUINT8 m_uiUnkEF;
     TUINT8 m_uiUnkF0;      // 0xF0: flags
     TUINT8 m_aUnkF1[0x3F];
 };

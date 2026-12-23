@@ -21,11 +21,14 @@ public:
     virtual void Unk09(void *a_pUnk) __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
     virtual TINT Unk10() __asm__("fn_7F15D5C0");
 
+    void SetUnk40(const TVector4 &a_rcVec) { m_vUnk40 = a_rcVec; }
+    TObject *GetUnk08() const { return (TObject *)m_pUnk08; }
+
     void Unk7F15D494(void *a_pUnk) __asm__("Unk7F15D494__18AGenericProjectileP18TUnk7F15C448Result");
     void Unk7F15D4B8(void *a_pActor) __asm__("fn_7F15D4B8");
 
+    void Unk7F15D600() __asm__("fn_7F15D600");
     void Unk7F15D7C0(const TVector4 *a_pUnk) __asm__("fn_7F15D7C0");
-
 
     TUINT8 m_bUnk04;
     TUINT8 m_aUnk05[3];
@@ -37,9 +40,12 @@ public:
     TVector4 m_vUnk30;
     TVector4 m_vUnk40;
     void *m_pUnk50;
-    TUINT8 m_aUnk54[0xc];
+    TINT m_iUnk54;
+    TINT m_iUnk58;
+    TINT m_iUnk5C;
     TFLOAT m_fUnk60;
-    TUINT8 m_aUnk64[0x27c];
+    TUINT32 m_uiUnk64;
+    TUINT8 m_aUnk68[0x278];
 };
 
 #endif

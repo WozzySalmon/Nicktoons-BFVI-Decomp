@@ -45,9 +45,9 @@ public:
     virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
     virtual void Unk7F0C9684() __asm__("fn_7F0C9684");
     virtual void Unk7F0C29C4() __asm__("fn_7F0C29C4");
-    virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
+    virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
+    virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
     virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual void Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");

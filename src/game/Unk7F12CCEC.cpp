@@ -1,101 +1,54 @@
-// Registers class APropWater.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F12CCEC-0x7F12D094: APropWater, water that harms what touches it.
 #include <new>
+#include "toshi/TClass.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AInvisibleEntity.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F0CFlags.h"
 
 class ABob {
 public:
     static TClass ms_oClass;
 };
 
-struct TUnk7F12CE9CMsg {
-    TINT m_iType;
-    void *m_pData;
-};
-
-struct TUnk7F12CE9CData {
-    void *m_pUnk0;
-    TFLOAT m_fUnk4;
-    TINT m_iUnk8;
-    TINT m_iUnkC;
-};
-
-class AInvisibleEntity : public TObject {
+class TUnk7F0C54F4 {
 public:
-    static TClass ms_oClass;
+    void *Unk7F0C521C(const TCHAR *a_szName) __asm__("fn_7F0C521C");
+};
 
-    AInvisibleEntity() __asm__("fn_7F0C95A4");
-    virtual ~AInvisibleEntity();
+// What packet 28 carries.
+struct TUnk7F12CE9CData {
+    TUnk7F12CE9CData() : m_iUnk08(0), m_iUnk0C(0) {}
 
-    virtual void Slot3(TFLOAT a_fVal) __asm__("fn_7F0C210C");
-    virtual void Slot4() __asm__("OnLODChanging__11ABaseEntityi");
-    virtual void Slot5() __asm__("fn_7F0C211C");
-    virtual void Slot6() __asm__("PostCreate__11ABaseEntity");
-    virtual void Slot7() __asm__("Destroy__11ABaseEntity");
-    virtual void Slot8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Slot9(void *a_pUnk) __asm__("fn_7F0C23A4");
-    virtual void Slot10() __asm__("fn_7F0C27FC");
-    virtual void Slot11() __asm__("fn_7F0C2808");
-    virtual void Slot12() __asm__("fn_7F0C9724");
-    virtual void Slot13() __asm__("fn_7F0C2870");
-    virtual void Slot14() __asm__("fn_7F0C97F4");
-    virtual void Slot15() __asm__("GetModelComponent__11ABaseEntity");
-    virtual void Slot16() __asm__("Unk7F0C2920__11ABaseEntity");
-    virtual void Slot17() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual void Slot18() __asm__("Unk7F0C2930__11ABaseEntity");
-    virtual void Slot19(AInvisibleEntity *a_pEntity, TUnk7F12CE9CMsg *a_pMsg) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void Slot20() __asm__("fn_7F0C293C");
-    virtual void Slot21() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Slot22() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual void Slot23() __asm__("Unk7F0C9A40__16AInvisibleEntity");
-    virtual void Slot24() __asm__("fn_7F0C297C");
-    virtual void Slot25() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Slot26() __asm__("fn_7F0C9684");
-    virtual void Slot27() __asm__("fn_7F0C29C4");
-    virtual TINT Slot28() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Slot29() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual TFLOAT Slot30() __asm__("fn_7F0C29A0");
-    virtual void Slot31() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void Slot32() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual void Slot33() __asm__("fn_7F0C22DC");
-    virtual void Slot34() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Slot35() __asm__("OnEnterState__11ABaseEntityi");
-
-    TUINT8 m_aUnk04[0x50 - 0x04];
-    TVector4 m_vUnk50;
-    TUINT8 m_aUnk60[0x6C - 0x60];
-    TFLOAT m_fUnk6C;
-    TUINT32 *m_pUnk70;
-    TUINT8 m_aUnk74[0xA0 - 0x74];
+    void *m_pUnk00;
+    TFLOAT m_fUnk04;
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
 };
 
 class APropWater : public AInvisibleEntity {
     TDECLARE_CLASS();
 
 public:
-    APropWater() __asm__("fn_7F12CD5C");
+    APropWater();
     virtual ~APropWater();
-    virtual void Slot3(TFLOAT a_fVal) __asm__("fn_7F12CE7C");
-    virtual void Slot6() __asm__("fn_7F12CE40");
-    virtual void Slot9(void *a_pUnk) __asm__("fn_7F12CDE0");
-    virtual void Slot19(AInvisibleEntity *a_pEntity, TUnk7F12CE9CMsg *a_pMsg) __asm__("fn_7F12CE9C");
-    virtual TINT Slot28() __asm__("fn_7F12D034");
-    virtual TFLOAT Slot30() __asm__("fn_7F12CF78");
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F0C27F4();
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps);
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    virtual TBOOL Unk7F0C2990() { return TTRUE; }
+    virtual TFLOAT Unk7F0C29A0();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TINT m_iUnkA0;
-    TFLOAT m_fUnkA4;
+    TBOOL m_bOn;         // 0xA0
+    TFLOAT m_fElevation; // 0xA4
     TUINT8 m_aUnkA8[8];
 };
 
 extern void *lbl_801355A0 __asm__("lbl_801355A0");
-extern void *lbl_8013552C __asm__("lbl_8013552C");
-extern const TCHAR lbl_80068C50[] __asm__("lbl_80068C50");
-
-extern void fn_7F0C90AC(void *a_pUnk, TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90AC");
-extern void *fn_7F0C521C(void *a_pUnk, const TCHAR *a_szName) __asm__("fn_7F0C521C");
-extern TBOOL fn_7F16DD34(TClass *a_pClass, TClass *a_pBase) __asm__("IsA__C6TClassPC6TClass");
-extern TFLOAT fn_7F1724DC(const TVector4 *a_pVec) __asm__("MagnitudeXZ__C8TVector4");
+extern TUnk7F0C54F4 *lbl_8013552C __asm__("lbl_8013552C");
 
 TClass *APropWater::GetClass() const { return &ms_oClass; }
 TObject *APropWater::CreateTObject() { return (TObject *)new APropWater(); }
@@ -107,8 +60,7 @@ TClass APropWater::ms_oClass("APropWater", &AInvisibleEntity::ms_oClass, APropWa
                        sizeof(APropWater), 16);
 
 APropWater::APropWater()
-    : m_iUnkA0(1)
-    , m_fUnkA4(0.0f)
+    : m_bOn(TTRUE), m_fElevation(0.0f)
 {
 }
 
@@ -117,52 +69,43 @@ APropWater::~APropWater()
     lbl_801355A0 = TNULL;
 }
 
-void APropWater::Slot3(TFLOAT a_fVal)
-{
-    AInvisibleEntity::Slot3(a_fVal);
-}
-
-void APropWater::Slot6()
-{
-    if (lbl_801355A0 == TNULL) {
-        lbl_801355A0 = fn_7F0C521C(lbl_8013552C, lbl_80068C50);
-    }
-}
-
-void APropWater::Slot9(void *a_pUnk)
+void APropWater::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
 {
     TFLOAT fElevation;
-    fn_7F0C90AC(a_pUnk, &fElevation, "Elevation");
-    m_fUnkA4 = fElevation * 0.017453294f;
-    *m_pUnk70 |= 0x200000;
+    a_pProps->Unk7F0C90AC(&fElevation, "Elevation");
+    m_fElevation = fElevation * 0.017453294f;
+    m_pUnk70->m_uFlags |= 0x200000;
 }
 
-void APropWater::Slot19(AInvisibleEntity *a_pEntity, TUnk7F12CE9CMsg *a_pMsg)
+void APropWater::Unk7F0C27F4()
 {
-    if (a_pMsg->m_iType == 2) {
-        TClass *pBobClass = &ABob::ms_oClass;
-        if (fn_7F16DD34(a_pEntity->GetClass(), pBobClass) != 0 && m_iUnkA0 == 1) {
+    if (lbl_801355A0 == TNULL)
+        lbl_801355A0 = lbl_8013552C->Unk7F0C521C("ATurretBob");
+}
+
+void APropWater::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+}
+
+void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
+    if (a_rPacket.m_iUnk0 == 2) {
+        if (pEntity->IsA(&ABob::ms_oClass) && m_bOn == TTRUE) {
             TUnk7F12CE9CData oData;
-            oData.m_pUnk0 = lbl_801355A0;
-            oData.m_iUnkC = 0;
-            oData.m_iUnk8 = 0;
-            oData.m_fUnk4 = m_fUnkA4;
-            TUnk7F12CE9CMsg oMsg;
-            oMsg.m_iType = 0x1c;
-            oMsg.m_pData = &oData;
-            a_pEntity->Slot19(this, &oMsg);
+            oData.m_fUnk04 = m_fElevation;
+            oData.m_pUnk00 = lbl_801355A0;
+            pEntity->HandleEntityIO((ABaseEntity *)(TObject *)this, AEntityIOPacket(28, &oData));
         }
-    } else if (a_pMsg->m_iType == 1) {
-        m_iUnkA0 ^= 1;
+    } else if (a_rPacket.m_iUnk0 == 1) {
+        m_bOn ^= 1;
     }
 }
 
-TFLOAT APropWater::Slot30()
+TFLOAT APropWater::Unk7F0C29A0()
 {
-    return fn_7F1724DC(&m_vUnk50);
+    return m_vUnk50.MagnitudeXZ();
 }
 
-TINT APropWater::Slot28()
-{
-    return 1;
-}
+TFLOAT APropWater::UnkStripped() { return -1.0f; }
