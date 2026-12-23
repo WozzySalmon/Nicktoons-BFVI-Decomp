@@ -76,7 +76,6 @@ void CreatePortalFrustum(Frustum &a_rFrustum, const CullBox &a_rcCullBox, const 
 }
 
 AWorldVis::StackValue *AWorldVis::s_pStack = TNULL;
-TINT AWorldVis::s_iUnk8013639C;
 
 AWorldVis::AWorldVis() : m_pWorld(TNULL)
 {
@@ -206,6 +205,14 @@ void AWorldVis::Build(const TMatrix44 &a_rcModelView, const TMatrix44 &a_rcProje
             Build(a_rcModelView, a_rcProjection, pPortal->m_piCells[j], oBox);
     }
     pCell->uiFlags &= ~Cell::FLAGS_BUILDING;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its variable is
+// left: the file's .sbss has 4 more bytes than its code uses.
+static TSTRIPPED TINT AWorldVis_Stripped()
+{
+    static TINT s_iUnk;
+    return s_iUnk++;
 }
 
 void AWorldVis::RenderLeafNodeIntersect(CellSphereTreeBranchNode *a_pNode, RenderData *a_pRenderData)
