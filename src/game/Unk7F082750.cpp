@@ -5,15 +5,9 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPlane.h"
+#include "toshi/TUnk7F18EDFC.h"
 #include "game/TUnk7F081F48.h"
 #include "game/TUnk7F082750.h"
-
-// Whether two boxes touch.
-TBOOL fn_7F18EDFC(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, const TVector4 &a_rcCenter2,
-                  const TVector4 &a_rcHalfSize2) __asm__("fn_7F18EDFC");
-// Whether a box and a turned box touch.
-TBOOL fn_7F18F8C0(const TVector4 &a_rcCenter1, TVector4 a_vHalfSize1, TVector4 a_vCenter2,
-                  const TMatrix44 &a_rcMatrix2, const TVector4 &a_rcHalfSize2) __asm__("fn_7F18F8C0");
 
 TUnk7F082750::TUnk7F082750(TObject *a_pOwner, TINT a_iType, TINT a_iFlags)
 {

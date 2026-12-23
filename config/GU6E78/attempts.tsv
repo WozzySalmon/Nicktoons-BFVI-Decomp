@@ -8617,3 +8617,9 @@ Tell__8TISOFile	game/Unk7F1906D8	7F1919F0	claude	2026-12-22	matched	ISO file sys
 VCPrintf__8TISOFilePCcP13__va_list_tag	game/Unk7F1906D8	7F1919F8	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
 VWPrintf__8TISOFilePCUsP13__va_list_tag	game/Unk7F1906D8	7F191A00	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
 ToNative__14TISOFileSystemRC8TString8R15TNativeFileInfo	game/Unk7F1906D8	7F191A08	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+fn_7F18EDFC	game/Unk7F18EDFC	7F18EDFC	claude	2026-12-22	matched	box collision tests
+fn_7F18F0F0	game/Unk7F18EDFC	7F18F0F0	claude	2026-12-22	matched	box collision tests
+fn_7F18F30C	game/Unk7F18EDFC	7F18F30C	claude	2026-12-22	matched	box collision tests
+fn_7F18F7D0	game/Unk7F18EDFC	7F18F7D0	claude	2026-12-22	matched	box collision tests
+fn_7F18EEA0	game/Unk7F18EDFC	7F18EEA0	claude	2026-12-22	parked	7 insns: 1.0f is loaded after the three zero stores in the original, before them here (lis order 0.0/1.0 too); tried Set, VEC forms, chained and array stores, GetSign shapes, permuter
+fn_7F18F8C0	game/Unk7F18EDFC	7F18F8C0	claude	2026-12-22	parked	14 insns, all in the first loop: a_vHalfSize1[i] is loaded right after the first store in the original; permuter got 10 with a row pointer for one read; tried load positions, const/non-const, parameter types
