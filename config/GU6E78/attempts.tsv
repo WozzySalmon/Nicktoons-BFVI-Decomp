@@ -8909,3 +8909,5 @@ InitState__25TParticleKeyframeTimelineR22TParticleKeyframeState	game/Unk7F0A35B8
 UpdateEvents__25TParticleKeyframeTimelineP17TGenericParticlesii	game/Unk7F0A35B8	7F0A35E4	claude	2026-12-22	matched	particle system
 Create__14TParticleModelPCc	game/Unk7F0A404C	7F0A404C	claude	2026-12-22	matched	particle system
 Create__21TParticleModelManagerPCc	game/Unk7F0A404C	7F0A4128	claude	2026-12-22	matched	particle system
+UpdateRotations__17TGenericParticlesf	game/Unk7F09427C	7F09BBDC	claude	2026-12-22	matched	oBasis.RotateVector(v) (inline member) forms the matrix address at each call; vA, vB declared before assigned
+RenderVerts__10TParticlesPFP13TParticleMeshiiP10TParticles_vN21PFP13TParticleMeshiP10TParticles_iP10TParticles	game/Unk7F0A42D4	7F0A4470	claude	2026-12-22	matched	LockBuffer ctor: plain indexed loop; one uiNumVerts variable reused for the mesh's free vertices and the used ones

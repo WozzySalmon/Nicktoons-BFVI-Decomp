@@ -34,6 +34,16 @@ TUINT32 TGenericParticles::s_uiConstCol1;
 TFLOAT TGenericParticles::s_fConstSize0;
 TFLOAT TGenericParticles::s_fConstSize1;
 
+// This file provides the index constants of the four buffer types.
+template TINT TSharedBuffer<TVector4, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TVector4, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TFLOAT, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TFLOAT, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TUINT32, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TUINT32, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TUINT8, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TUINT8, 32>::ms_iSubIndexMask;
+
 extern TRandom lbl_800CD230;
 extern const TFLOAT lbl_80136CAC; // pi
 
@@ -258,17 +268,16 @@ void TGenericParticles::InitParticles(TINT a_iStart, TINT a_iEnd, TFLOAT a_fTime
             TQuaternion qRotation;
             TMatrix44::Unk7F293890(qRotation, m_oTransform);
             TFLOAT fBlend = a_fBlend;
-            TINT iIndex = 0;
             for (TINT i = a_iStart; i < a_iEnd; i++) {
                 if (!(a_fBlend >= 0.0f))
-                    fBlend = iIndex * fStep;
-                iIndex++;
+                    fBlend = (i - a_iStart) * fStep;
                 TMatrix44 oMatrix;
                 TQuaternion qBlend;
-                TQuaternion::Nlerp(qBlend, m_qPrevRotation, qRotation, fBlend);
+                qBlend.Nlerp(m_qPrevRotation, qRotation, fBlend);
                 oMatrix.SetFromQuaternion(qBlend);
-                oMatrix.GetTranslation().Lerp4(m_vPrevTranslation, m_oTransform.GetTranslation(), fBlend);
-                oMatrix.m_f44 = 1.0f;
+                TVector4 &rTranslation = oMatrix.GetTranslation();
+                rTranslation.Lerp4(m_vPrevTranslation, m_oTransform.GetTranslation(), fBlend);
+                rTranslation.w = 1.0f;
                 TMatrix44::TransformVector(m_avPosition[i], oMatrix, m_avPosition[i]);
                 TMatrix44::RotateVector(m_avVelocity[i], oMatrix, m_avVelocity[i]);
             }
@@ -285,11 +294,12 @@ void TGenericParticles::InitParticles(TINT a_iStart, TINT a_iEnd, TFLOAT a_fTime
                     // The time the particle lived.
                     fTime = m_afLife[i] / m_afLifeLostPerSec[i];
                 } else {
+                    TFLOAT fBlend;
                     if (!(a_fBlend < 0.0f))
-                        fTime = a_fBlend;
+                        fBlend = a_fBlend;
                     else
-                        fTime = (i - a_iStart) * fStep;
-                    fTime = a_fTimeOffset * fTime;
+                        fBlend = (i - a_iStart) * fStep;
+                    fTime = a_fTimeOffset * fBlend;
                     m_afLife[i] += m_afLifeLostPerSec[i] * fTime;
                 }
                 if (m_pSettings->m_pColourKeys)
@@ -432,8 +442,9 @@ void TGenericParticles::UpdateRotations(TFLOAT a_fDeltaTime)
             TFLOAT fAngleX = fTime * pBillboard->m_afRotationsX[i];
             TFLOAT fAngleY = fTime * pBillboard->m_afRotationsY[i];
             TFLOAT fAngleZ = fTime * pBillboard->m_afRotationsZ[i];
-            TVector4 vA = vUp;
-            TVector4 vB = vForward;
+            TVector4 vA, vB;
+            vA = vUp;
+            vB = vForward;
             vA.RotateX(fAngleX);
             vA.RotateY(fAngleY);
             vA.RotateZ(fAngleZ);
@@ -441,8 +452,8 @@ void TGenericParticles::UpdateRotations(TFLOAT a_fDeltaTime)
             vB.RotateY(fAngleY);
             vB.RotateZ(fAngleZ);
             if (bLocal) {
-                TMatrix44::RotateVector(vB, oBasis, vB);
-                TMatrix44::RotateVector(vA, oBasis, vA);
+                oBasis.RotateVector(vB);
+                oBasis.RotateVector(vA);
             }
             SetQuadRotation(i, vA, vB);
         }
