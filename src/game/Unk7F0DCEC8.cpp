@@ -130,7 +130,7 @@ public:
     virtual void UnkSlot109() __asm__("GetJumpMin__6AEnemy");
     virtual void UnkSlot110() __asm__("GetJumpMax__6AEnemy");
     virtual void UnkSlot111() __asm__("GetJumpExtra__6AEnemy");
-    virtual void UnkSlot112() __asm__("Unk112__6AEnemy");
+    virtual void UnkSlot112() __asm__("Unk112__6AEnemyP11ABaseEntity");
     virtual void UnkSlot113() __asm__("Unk113__6AEnemy");
     virtual void UnkSlot114() __asm__("GetWidthScale__6AEnemy");
     virtual void UnkSlot115() __asm__("SetAlpha__6AEnemyf");

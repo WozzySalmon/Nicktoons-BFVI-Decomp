@@ -3,21 +3,23 @@
 
 #include "game/AEnemyBehaviour.h"
 #include "game/AEnemySchedule.h"
-
-// The rock monster as its behaviour and schedule need it.
-class ARockMonsterOwner : public AEnemy {
-public:
-    TUINT8 m_aUnk1F0[0xC];
-    TINT m_iUnk1FC; // 0x1FC
-};
+#include "game/ARockMonster.h"
 
 // The data of the ARockMonster.
 struct ARockMonsterData {
-    TUINT8 m_aUnk00[0x1C];
-    TFLOAT m_fJumpSpeed; // 0x1C
-    TUINT8 m_aUnk20[0x8];
+    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szModelName; // 0x4
+    TINT m_iMaxLife; // 0x8
+    const TVector4 *m_pvHalfSize; // 0xC
+    TFLOAT m_fVisualRange; // 0x10
+    TFLOAT m_fWalkSpeed; // 0x14
+    TFLOAT m_fRunSpeed; // 0x18
+    TFLOAT m_fJumpSpeed; // 0x1C: when it jumps back
+    TFLOAT m_fFleeRange; // 0x20
+    TFLOAT m_fRecoilFactor; // 0x24
     TINT m_iMaxRecoils; // 0x28
-    TUINT8 m_aUnk2C[0x8];
+    TFLOAT m_fUnk2C;
+    TINT m_iMaxTasks; // 0x30
     TFLOAT m_fLOSMemoryTime; // 0x34
     TFLOAT m_fAttackedTimeOut; // 0x38
     TFLOAT m_fBeenAttackedTime; // 0x3C
@@ -29,18 +31,28 @@ struct ARockMonsterData {
     TINT m_iIdleType; // 0x6C
     TINT m_iAttackType; // 0x70
     TINT m_iAttackedType; // 0x74
-    TUINT8 m_aUnk78[0x14];
+    TFLOAT m_fFidgetFreq; // 0x78
+    TUINT8 m_aUnk7C[0x8];
+    TINT m_iAttackDamage; // 0x84
+    TINT m_iAttackRecoil; // 0x88
     TFLOAT m_fChooseAttackRange0Min; // 0x8C
     TFLOAT m_fChooseAttackRange0Max; // 0x90
     TFLOAT m_fAttackRange0Min; // 0x94
     TFLOAT m_fAttackRange0Max; // 0x98
     TFLOAT m_fAttackRangeOptimal0; // 0x9C
-    TUINT8 m_aUnkA0[0x14];
+    TFLOAT m_fSwingRadius; // 0xA0
+    TFLOAT m_fSwingEndTime; // 0xA4
+    TFLOAT m_fSwingStartTime; // 0xA8
+    TINT m_iJumpDamage; // 0xAC
+    TINT m_iJumpRecoil; // 0xB0
     TFLOAT m_fChooseAttackRange2Min; // 0xB4
     TFLOAT m_fChooseAttackRange2Max; // 0xB8
     TFLOAT m_fAttackRange2Min; // 0xBC
     TFLOAT m_fAttackRange2Max; // 0xC0
     TFLOAT m_fAttackRangeOptimal2; // 0xC4
+    TFLOAT m_fJumpExtra; // 0xC8
+    TFLOAT m_fUnkCC;
+    TFLOAT m_fAttackJumpSpeed; // 0xD0
 };
 
 // Its behaviour (code in game/Unk7F0DF6CC.cpp).

@@ -122,7 +122,7 @@ public:
     virtual TFLOAT GetJumpMin();
     virtual TFLOAT GetJumpMax();
     virtual TFLOAT GetJumpExtra(); // how much farther than the enemy
-    virtual TBOOL Unk112();
+    virtual TBOOL Unk112(ABaseEntity *a_pEntity);
     virtual void Unk113();
     virtual TFLOAT GetWidthScale();
     virtual void SetAlpha(TFLOAT a_fAlpha);

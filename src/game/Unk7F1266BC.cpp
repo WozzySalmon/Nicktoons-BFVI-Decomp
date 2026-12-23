@@ -34,7 +34,7 @@ public:
     static TClass ms_oClass;
 
     TFLOAT Unk7F0DEF90();
-    void Unk7F0DEFA0() __asm__("Unk7F0DEFA0__12ARockMonster");
+    void Unk7F0DEFA0() __asm__("Kill__12ARockMonster");
 };
 
 TClass *APropQuicksand::GetClass() const { return &ms_oClass; }

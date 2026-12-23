@@ -9931,3 +9931,12 @@ GetSeedPodRadius__11AVegieBrute	game/Unk7F0FB9F4	7F0FC2B8	claude	2026-12-23	matc
 GetLeaderRange__11AVegieBrute	game/Unk7F0FB9F4	7F0FC2C8	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 GetSquad__11AVegieBrute	game/Unk7F0FB9F4	7F0FC374	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 GetProjectileType__11AVegieBrute	game/Unk7F0FB9F4	7F0FC37C	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
+SetActive__12ARockMonsterii	game/Unk7F0DE2E8	7F0DE3B4	claude	2026-12-23	matched	real AEnemy subclass
+HandleEntityIO__12ARockMonsterP11ABaseEntityRC15AEntityIOPacket	game/Unk7F0DE2E8	7F0DE780	claude	2026-12-23	matched	real AEnemy subclass
+UpdateTask28State__12ARockMonsterf	game/Unk7F0DE2E8	7F0DE98C	claude	2026-12-23	matched	real AEnemy subclass
+InitAttackState__12ARockMonster	game/Unk7F0DE2E8	7F0DEA88	claude	2026-12-23	matched	real AEnemy subclass
+UpdateAttackState__12ARockMonsterf	game/Unk7F0DE2E8	7F0DEB38	claude	2026-12-23	matched	real AEnemy subclass
+UpdateSwingState__12ARockMonster	game/Unk7F0DE2E8	7F0DED30	claude	2026-12-23	matched	real AEnemy subclass
+Unk104__12ARockMonsterf	game/Unk7F0DE2E8	7F0DEE10	claude	2026-12-23	matched	real AEnemy subclass
+Unk112__12ARockMonsterP11ABaseEntity	game/Unk7F0DE2E8	7F0DEFE8	claude	2026-12-23	matched	real AEnemy subclass
+CanHit__12ARockMonsterP11ABaseEntity	game/Unk7F0DE2E8	7F0DF34C	claude	2026-12-23	matched	real AEnemy subclass

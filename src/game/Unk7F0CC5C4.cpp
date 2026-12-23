@@ -14,6 +14,7 @@
 #include "game/APropTriggerEnemyGroup.h"
 #include "game/AStaticCVars.h"
 #include "game/TUnk7F082750.h"
+#include "game/TUnk7F1636E4.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk80135560.h"
@@ -31,14 +32,6 @@ class TUnk7F10E30CEntry {
 public:
     void Unk7F0FE470() __asm__("fn_7F0FE470");
     void Unk7F0FE4D8() __asm__("fn_7F0FE4D8");
-};
-
-// An attack that hits an entity.
-struct AAttackMessage {
-    TUINT8 m_aUnk00[0x10];
-    TVector4 m_vPosition;  // 0x10
-    TINT m_iDamage;        // 0x20
-    TVector4 m_vDirection; // 0x30: from m_vPosition if it isn't normalised
 };
 
 // What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).
@@ -415,7 +408,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
             return;
         if (GetSchedule()->GetActiveSchedule() == BASESCHEDULE_Recoil)
             return;
-        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        TUnk7F1636E4 *pAttack = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
         if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
@@ -426,7 +419,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
     case 5: {
         if (IsInvulnerable())
             return;
-        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        TUnk7F1636E4 *pAttack = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
         if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
@@ -458,7 +451,7 @@ void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
 {
     m_iUnk60 = 0x10;
     Unk7F0C2974()->m_iUnk8C = 0x40;
-    AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+    TUnk7F1636E4 *pAttack = (TUnk7F1636E4 *)a_rcPacket.m_pUnk4;
     if (pAttack) {
         SetRecoil(5, pAttack->m_vDirection);
         SpawnPickups();
@@ -750,7 +743,7 @@ inline TFLOAT AEnemy::GetJumpSpeed() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpMin() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpMax() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpExtra() { return 0.0f; }
-inline TBOOL AEnemy::Unk112() { return TFALSE; }
+inline TBOOL AEnemy::Unk112(ABaseEntity *a_pEntity) { return TFALSE; }
 inline void AEnemy::Unk113() {}
 inline TBOOL AEnemy::Unk117(TVector4 &a_rvGoal, TINT a_iResult) { return TFALSE; }
 inline void AEnemy::Unk118() {}

@@ -167,7 +167,7 @@ public:
     virtual void Unk7F0CF108() __asm__("GetJumpMin__6AEnemy");
     virtual void Unk7F0CF114() __asm__("GetJumpMax__6AEnemy");
     virtual void Unk7F0CF120() __asm__("GetJumpExtra__6AEnemy");
-    virtual void Unk7F0CF12C() __asm__("Unk112__6AEnemy");
+    virtual void Unk7F0CF12C() __asm__("Unk112__6AEnemyP11ABaseEntity");
     virtual void Unk7F0CF134() __asm__("Unk113__6AEnemy");
     virtual TFLOAT Unk7F1419C0() __asm__("GetWidthScale__6AEnemy");
     virtual void Unk7F0CE474(TFLOAT a_fUnk) __asm__("SetAlpha__6AEnemyf");
