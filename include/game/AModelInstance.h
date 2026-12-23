@@ -43,6 +43,8 @@ public:
     void GetPosition(TVector4 &a_rvPosition);
     // Turns it to the camera, if it is one of those.
     void Unk7F026F7C();
+    // Removed by the linker: only its 0.0f is left.
+    TBOOL HasFacingAngle() const TSTRIPPED;
     void Unk7F026B78();
     void Unk7F026FD0(const TVector4 &a_rcDirection);
     void Unk7F027008(TUINT32 a_uiColour);

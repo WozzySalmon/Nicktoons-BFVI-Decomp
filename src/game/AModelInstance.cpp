@@ -165,6 +165,11 @@ void AModelInstance::GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix)
     }
 }
 
+TBOOL AModelInstance::HasFacingAngle() const
+{
+    return m_fFacingAngle != 0.0f;
+}
+
 void AModelInstance::Unk7F026B78()
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
