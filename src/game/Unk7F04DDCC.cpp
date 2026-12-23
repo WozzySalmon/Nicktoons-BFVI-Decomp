@@ -1,7 +1,9 @@
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
 #include "game/AGameState.h"
+#include "game/TUnk7F0676F4.h"
 
 struct TUnkSub78 {
     TUINT8 m_aUnk[0x24];
@@ -34,22 +36,10 @@ public:
     virtual ~TUnkNodeObj();
 };
 
-struct TUnk7F0676F4 {
-    TUnk7F0676F4() __asm__("fn_7F0676F4");
-    TFLOAT m_f00;
-    TFLOAT m_f04;
-    TFLOAT m_f08;
-    TINT m_i0C;
-    TFLOAT m_f10;
-    TFLOAT m_f14;
-    TINT m_i18;
-    TINT m_i1C;
-};
-
 class TUnk7F065C84 : public TUnkNodeObj {
 public:
     TUnk7F065C84() __asm__("fn_7F065C84");
-    void Unk7F065D24(void *a_pUnk, TINT a_iFlag) __asm__("fn_7F065D24");
+    void Unk7F065D24(const TCHAR *a_pUnk, TINT a_iFlag) __asm__("fn_7F065D24");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x64];
     TUINT32 m_uiUnk74;
@@ -78,9 +68,11 @@ struct TUnk7F35760 {
     TUnkGUIElement *m_pUnk4;
 };
 
-extern TUnk7F065C84 *lbl_801351D8 __asm__("lbl_801351D8");
-extern TUnk7F0703CC *lbl_801351DC __asm__("lbl_801351DC");
-extern void *lbl_801351E0 __asm__("lbl_801351E0");
+// The screen's picture and its text.
+static TUnk7F065C84 *s_pPicture = TNULL;
+static TUnk7F0703CC *s_pText = TNULL;
+static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
+
 extern void *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
@@ -139,17 +131,17 @@ void AHealthMenuState::OnActivate()
 
 void AHealthMenuState::OnDeactivate()
 {
-    TUnk7F065C84 *pUnk = lbl_801351D8;
+    TUnk7F065C84 *pUnk = s_pPicture;
     fn_7F18BD10(pUnk);
     pUnk->m_uiUnk0C = 0;
-    delete lbl_801351D8;
-    lbl_801351D8 = TNULL;
+    delete s_pPicture;
+    s_pPicture = TNULL;
 
-    TUnk7F0703CC *pScreen = lbl_801351DC;
+    TUnk7F0703CC *pScreen = s_pText;
     fn_7F18BD10(pScreen);
     pScreen->m_uiUnk0C = 0;
-    delete lbl_801351DC;
-    lbl_801351DC = TNULL;
+    delete s_pText;
+    s_pText = TNULL;
 
     AGameState::OnDeactivate();
 }
@@ -167,7 +159,7 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     switch (m_iState) {
     case 0:
-        if ((lbl_801351D8->m_uiUnk74 == 0) == TTRUE) {
+        if ((s_pPicture->m_uiUnk74 == 0) == TTRUE) {
             m_iState = 1;
         }
         break;
@@ -188,18 +180,43 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
+// Starts showing the text once the timer has run out.
+TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
+{
+    if (!(m_fTimer > 0.0f)) {
+        if (s_pText) {
+            fn_7F06F528(&s_pText->m_oUnk78);
+            s_pText->Unk7F07047C(TTRUE);
+        }
+        return TFALSE;
+    }
+    return TTRUE;
+}
+
+// Waits for a button or the end of the timer, then takes the text away.
+TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
+{
+    if (fn_7F00AA84(lbl_80135098) == TTRUE || !(m_fTimer >= 0.0f)) {
+        TUnk7F0703CC *pText = s_pText;
+        fn_7F18BD10(pText);
+        pText->m_uiUnk0C = 0;
+        return TFALSE;
+    }
+    return TTRUE;
+}
+
 void Unk7F04E1B8()
 {
-    lbl_801351D8 = new TUnk7F065C84();
-    lbl_801351D8->Unk7F065D24(lbl_801351E0, 0);
+    s_pPicture = new TUnk7F065C84();
+    s_pPicture->Unk7F065D24(s_szPicture, 0);
 }
 
 void Unk7F04E200()
 {
     void *pList = lbl_80135760->m_pUnk4;
-    fn_7F18BE50(pList, lbl_801351D8);
+    fn_7F18BE50(pList, s_pPicture);
     Unk7F04E248();
-    fn_7F18BE50(pList, lbl_801351DC);
+    fn_7F18BE50(pList, s_pText);
 }
 
 void Unk7F04E248()
@@ -208,21 +225,21 @@ void Unk7F04E248()
     TFLOAT fHeight;
     lbl_80135760->m_pUnk4->GetDimensions(fWidth, fHeight);
 
-    lbl_801351DC = new TUnk7F0703CC();
-    lbl_801351DC->SetDimensions(fWidth + 1.0f, 100.0f);
-    lbl_801351DC->m_iUnk34 = 7;
-    lbl_801351DC->m_iUnk38 = 7;
+    s_pText = new TUnk7F0703CC();
+    s_pText->SetDimensions(fWidth + 1.0f, 100.0f);
+    s_pText->m_iUnk34 = 7;
+    s_pText->m_iUnk38 = 7;
 
     TUnk7F0676F4 oStyle;
-    oStyle.m_f00 = 1.0f;
-    oStyle.m_f04 = 0.0f;
-    oStyle.m_f10 = 1.0f;
-    oStyle.m_f14 = 1.0f;
-    oStyle.m_i18 = 3;
+    oStyle.m_fUnk00 = 1.0f;
+    oStyle.m_fUnk04 = 0.0f;
+    oStyle.m_fUnk10 = 1.0f;
+    oStyle.m_fUnk14 = 1.0f;
+    oStyle.m_iUnk18 = 3;
 
-    lbl_801351DC->SetColour(0xff);
-    lbl_801351DC->Unk7F070594(&oStyle, lbl_801351DC);
-    lbl_801351DC->Unk7F0704C4(1, TTRUE);
-    lbl_801351DC->m_uiUnk168 |= 0x20;
-    lbl_801351DC->Unk7F07047C(TFALSE);
+    s_pText->SetColour(0xff);
+    s_pText->Unk7F070594(&oStyle, s_pText);
+    s_pText->Unk7F0704C4(1, TTRUE);
+    s_pText->m_uiUnk168 |= 0x20;
+    s_pText->Unk7F07047C(TFALSE);
 }

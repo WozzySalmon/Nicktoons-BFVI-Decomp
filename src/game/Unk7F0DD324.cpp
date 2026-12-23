@@ -1,3 +1,4 @@
+// game/Unk7F0DD324
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
@@ -6,9 +7,12 @@
 #include "toshi/TVector4.h"
 #include "game/AEnemy.h"
 #include "game/ARandom.h"
+#include "game/ATurfGrunt.h"
 
 class TClass;
+
 class TObject;
+
 class ATurfGruntMelee;
 
 class TUnk7F0DD324Data {
@@ -67,16 +71,6 @@ public:
     TUINT8 m_aUnk[0x4c];
 };
 
-class ATurfGrunt : public AEnemy {
-public:
-    ATurfGrunt();
-    virtual ~ATurfGrunt();
-    virtual void Unk7F0DD0F4(TINT a_iUnk);
-
-    TINT m_iUnk1F0;
-    TUINT8 m_aUnk1F4[0xc];
-};
-
 class ATurfGruntMelee : public ATurfGrunt {
     TDECLARE_CLASS();
 
@@ -92,6 +86,7 @@ public:
     virtual void Unk7F0DD654();
     virtual TBOOL UnkSlot68(TFLOAT a_fUnk);
     virtual void Unk7F0DD74C();
+    virtual TBOOL Unk7F0DD770();
     virtual TFLOAT Unk7F0DD840();
     virtual void Unk7F0DD7D8();
 
@@ -103,22 +98,28 @@ public:
     virtual TUINT32 Unk7F0DD5C8();
     virtual TFLOAT Unk7F0DD5D8();
     virtual TFLOAT Unk7F0DD5E8();
-    virtual TINT Unk7F0DD8EC();
+    virtual TINT Unk7F0DD8EC() { return 3; }
     TFLOAT Unk7F0DD5F8();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TINT m_iUnk200;
     TFLOAT m_fUnk204;
     TUINT8 m_aUnk208[0x8];
 };
 
-TClass *ATurfGruntMelee::GetClass() const { return &ms_oClass; }
-TObject *ATurfGruntMelee::CreateTObject() { return (TObject *)new ATurfGruntMelee(); }
-TObject *ATurfGruntMelee::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATurfGruntMelee(); }
-void ATurfGruntMelee::InitialiseClass() {}
-void ATurfGruntMelee::DeinitialiseClass() {}
 TClass ATurfGruntMelee::ms_oClass("ATurfGruntMelee", &AEnemy::ms_oClass, ATurfGruntMelee::CreateTObject, ATurfGruntMelee::CreateTObjectInPlace,
                        ATurfGruntMelee::InitialiseClass, ATurfGruntMelee::DeinitialiseClass, 0x10000,
                        sizeof(ATurfGruntMelee), 16);
+
+TClass *ATurfGruntMelee::GetClass() const { return &ms_oClass; }
+
+TObject *ATurfGruntMelee::CreateTObject() { return (TObject *)new ATurfGruntMelee(); }
+
+TObject *ATurfGruntMelee::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATurfGruntMelee(); }
+
+void ATurfGruntMelee::InitialiseClass() {}
+
+void ATurfGruntMelee::DeinitialiseClass() {}
 
 ATurfGruntMelee::ATurfGruntMelee()
 {
@@ -140,6 +141,50 @@ void ATurfGruntMelee::Unk7F0CC7D0()
     AEnemy::Unk7F0CC7D0();
 }
 
+void ATurfGruntMelee::Unk7F0DD4E8()
+{
+    m_pUnk15C = new TUnk7F0DD94C(this);
+}
+
+void ATurfGruntMelee::Unk7F0DD530()
+{
+    m_pUnk160 = new TUnk7F0DDC88(this);
+}
+
+TUINT32 ATurfGruntMelee::Unk7F0DD578() { return m_pUnk78->m_pUnk14->m_uiUnk04; }
+
+TUINT32 ATurfGruntMelee::Unk7F0DD588() { return m_pUnk78->m_pUnk14->m_uiUnk08; }
+
+TFLOAT ATurfGruntMelee::Unk7F0DD598() { return m_pUnk78->m_pUnk14->m_fUnk14; }
+
+TFLOAT ATurfGruntMelee::Unk7F0DD5A8() { return m_pUnk78->m_pUnk14->m_fUnk18; }
+
+TFLOAT ATurfGruntMelee::Unk7F0DD5B8() { return m_pUnk78->m_pUnk14->m_fUnk10; }
+
+TUINT32 ATurfGruntMelee::Unk7F0DD5C8() { return m_pUnk78->m_pUnk14->m_uiUnk20; }
+
+TFLOAT ATurfGruntMelee::Unk7F0DD5D8() { return m_pUnk78->m_pUnk14->m_fUnk48; }
+
+TFLOAT ATurfGruntMelee::Unk7F0DD5E8() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
+
+TFLOAT ATurfGruntMelee::Unk7F0DD5F8() { return m_pUnk78->m_pUnk14->m_fUnkA0; }
+
+void ATurfGruntMelee::Unk7F0DD0F4(TINT a_iUnk)
+{
+    if (a_iUnk == 0x16)
+        Unk7F0DD7D8();
+    else
+        ATurfGrunt::Unk7F0DD0F4(a_iUnk);
+}
+
+void ATurfGruntMelee::Unk7F0DD654()
+{
+    if (m_iUnk0C < 0 || (m_iUnk0C > 1 && m_iUnk0C != 0x18)) {
+        m_fUnk174 = 1.0f;
+        AEnemy::Unk7F0DD654();
+    }
+}
+
 TBOOL ATurfGruntMelee::UnkSlot68(TFLOAT a_fUnk)
 {
     if (m_iUnk0C == 0) {
@@ -159,45 +204,22 @@ TBOOL ATurfGruntMelee::UnkSlot68(TFLOAT a_fUnk)
     return TFALSE;
 }
 
-void ATurfGruntMelee::Unk7F0DD4E8()
-{
-    m_pUnk15C = new TUnk7F0DD94C(this);
-}
-
-void ATurfGruntMelee::Unk7F0DD530()
-{
-    m_pUnk160 = new TUnk7F0DDC88(this);
-}
-
-TUINT32 ATurfGruntMelee::Unk7F0DD578() { return m_pUnk78->m_pUnk14->m_uiUnk04; }
-TUINT32 ATurfGruntMelee::Unk7F0DD588() { return m_pUnk78->m_pUnk14->m_uiUnk08; }
-TFLOAT ATurfGruntMelee::Unk7F0DD598() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TFLOAT ATurfGruntMelee::Unk7F0DD5A8() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT ATurfGruntMelee::Unk7F0DD5B8() { return m_pUnk78->m_pUnk14->m_fUnk10; }
-TUINT32 ATurfGruntMelee::Unk7F0DD5C8() { return m_pUnk78->m_pUnk14->m_uiUnk20; }
-TFLOAT ATurfGruntMelee::Unk7F0DD5D8() { return m_pUnk78->m_pUnk14->m_fUnk48; }
-TFLOAT ATurfGruntMelee::Unk7F0DD5E8() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TFLOAT ATurfGruntMelee::Unk7F0DD5F8() { return m_pUnk78->m_pUnk14->m_fUnkA0; }
-
-void ATurfGruntMelee::Unk7F0DD0F4(TINT a_iUnk)
-{
-    if (a_iUnk == 0x16)
-        Unk7F0DD7D8();
-    else
-        ATurfGrunt::Unk7F0DD0F4(a_iUnk);
-}
-
-void ATurfGruntMelee::Unk7F0DD654()
-{
-    if (m_iUnk0C < 0 || (m_iUnk0C > 1 && m_iUnk0C != 0x18)) {
-        m_fUnk174 = 1.0f;
-        AEnemy::Unk7F0DD654();
-    }
-}
-
 void ATurfGruntMelee::Unk7F0DD74C()
 {
     Unk7F0C2090(0x15);
+}
+
+TBOOL ATurfGruntMelee::Unk7F0DD770()
+{
+    switch (m_iUnk0C) {
+    case 21:
+    case 22:
+        if (Unk7F0C21CC())
+            Unk7F0C2090(m_iUnk0C + 1);
+        return TFALSE;
+    default:
+        return Unk7F0C21CC();
+    }
 }
 
 void ATurfGruntMelee::Unk7F0DD7D8()
@@ -207,9 +229,9 @@ void ATurfGruntMelee::Unk7F0DD7D8()
               m_fUnk54 * 2.0f, 0.0f);
 }
 
+TFLOAT ATurfGruntMelee::UnkStripped() { return -1.0f; }
+
 TFLOAT ATurfGruntMelee::Unk7F0DD840()
 {
     return m_pUnk78->m_pUnk14->m_fUnk3C * m_pUnk78->m_pUnk14->m_fUnk3C;
 }
-
-TINT ATurfGruntMelee::Unk7F0DD8EC() { return 3; }

@@ -7541,3 +7541,24 @@ fn_7F0A7ED4	game/Unk7F0A7C28	7F0A7ED4	claude	2026-12-22	matched	written or linke
 fn_7F0A7F4C	game/Unk7F0A7C28	7F0A7F4C	claude	2026-12-22	matched	written or linked
 fn_7F0A8074	game/Unk7F0A7C28	7F0A8074	claude	2026-12-22	matched	written or linked
 __8SaveLoad	game/Unk7F0A8194	7F0A81B8	claude	2026-12-22	matched	written or linked
+fn_7F049644	game/Unk7F0492D8	7F049644	claude	2026-12-22	closer	64 vs 64 insns, 4 differ: only li r3/li r4 swapped before the two fn_7F015A64 calls; argument orders, types, inline wrappers tried
+fn_7F171E04	game/Unk7F171978	7F171E04	claude	2026-12-22	closer	35 vs 35 insns, 16 differ: float register choice only (f1 holds the 0.0f in the original); 108 shapes swept
+__18AEndLevelWaitState	game/Unk7F03DB88	7F03DC5C	claude	2026-12-22	matched	written; unit linked or near
+OnRemoval__18AEndLevelWaitState	game/Unk7F03DB88	7F03DDEC	claude	2026-12-22	matched	written; unit linked or near
+OnInsertion__15ACountdownState	game/Unk7F0492D8	7F0493BC	claude	2026-12-22	matched	written; unit linked or near
+OnUpdate__15ACountdownStatef	game/Unk7F0492D8	7F049478	claude	2026-12-22	matched	written; unit linked or near
+fn_7F049744	game/Unk7F0492D8	7F049744	claude	2026-12-22	matched	written; unit linked or near
+fn_7F04981C	game/Unk7F0492D8	7F04981C	claude	2026-12-22	matched	written; unit linked or near
+__16AHealthMenuState	game/Unk7F04DDCC	7F04DE3C	claude	2026-12-22	matched	written; unit linked or near
+OnUpdate__16AHealthMenuStatef	game/Unk7F04DDCC	7F04DFF0	claude	2026-12-22	matched	written; unit linked or near
+fn_7F04E0EC	game/Unk7F04DDCC	7F04E0EC	claude	2026-12-22	matched	written; unit linked or near
+fn_7F04E148	game/Unk7F04DDCC	7F04E148	claude	2026-12-22	matched	written; unit linked or near
+Unk7F04E248__Fv	game/Unk7F04DDCC	7F04E248	claude	2026-12-22	matched	written; unit linked or near
+Unk7F0DD654__15ATurfGruntMelee	game/Unk7F0DD324	7F0DD654	claude	2026-12-22	matched	written; unit linked or near
+UnkSlot68__15ATurfGruntMeleef	game/Unk7F0DD324	7F0DD6A4	claude	2026-12-22	matched	written; unit linked or near
+Unk7F0DD770__15ATurfGruntMelee	game/Unk7F0DD324	7F0DD770	claude	2026-12-22	matched	written; unit linked or near
+Invert__9TMatrix44RC9TMatrix44	game/Unk7F16C6FC	7F16C76C	claude	2026-12-22	matched	written; unit linked or near
+LookAtDirection__9TMatrix44RC8TVector4T1	game/Unk7F16C6FC	7F16D1B0	claude	2026-12-22	matched	written; unit linked or near
+Unk7F16D3AC__9TMatrix44R8TVector4RC9TMatrix44RC8TVector4	game/Unk7F16C6FC	7F16D3AC	claude	2026-12-22	matched	written; unit linked or near
+Unk7F293890__9TMatrix44R11TQuaternionRC9TMatrix44	game/Unk7F16C6FC	7F16D6D0	claude	2026-12-22	matched	written; unit linked or near
+SetFromQuaternion__9TMatrix44RC11TQuaternion	game/Unk7F16C6FC	7F16D910	claude	2026-12-22	matched	written; unit linked or near

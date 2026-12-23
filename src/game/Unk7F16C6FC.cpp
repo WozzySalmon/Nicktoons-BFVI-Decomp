@@ -15,12 +15,82 @@ extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);
 
 TMatrix44 TMatrix44::IDENTITY(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                               0.0f, 1.0f);
+
 TMatrix44 TMatrix44::ZERO(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                           0.0f);
 
 void TMatrix44::Identity()
 {
     *this = IDENTITY;
+}
+
+// Stand-ins for the stripped functions (see TMatrix44.h): only their
+// constants are left.
+
+TBOOL TMatrix44::Invert2(const TMatrix44 &a_rcMatrix)
+{
+    TFLOAT fDet = a_rcMatrix.m_f11 * a_rcMatrix.m_f22 - a_rcMatrix.m_f12 * a_rcMatrix.m_f21;
+    if (fDet == 0.0f)
+        return TFALSE;
+    m_f11 = 1.0f / fDet;
+    return TTRUE;
+}
+
+TBOOL TMatrix44::Invert(const TMatrix44 &a_rcMatrix)
+{
+    TFLOAT fCof11 = a_rcMatrix.m_f22 * a_rcMatrix.m_f33 - a_rcMatrix.m_f23 * a_rcMatrix.m_f32;
+    TFLOAT fCof31 = a_rcMatrix.m_f12 * a_rcMatrix.m_f23 - a_rcMatrix.m_f13 * a_rcMatrix.m_f22;
+    TFLOAT fCof21 = a_rcMatrix.m_f13 * a_rcMatrix.m_f32 - a_rcMatrix.m_f12 * a_rcMatrix.m_f33;
+    TFLOAT fDet = a_rcMatrix.m_f11 * fCof11 + a_rcMatrix.m_f21 * fCof21 + a_rcMatrix.m_f31 * fCof31;
+    if (fDet == 0.0f)
+        return TFALSE;
+
+    fDet = 1.0f / fDet;
+    Set(fCof11 * fDet, fCof21 * fDet, fCof31 * fDet, a_rcMatrix.m_f14,
+        (a_rcMatrix.m_f23 * a_rcMatrix.m_f31 - a_rcMatrix.m_f21 * a_rcMatrix.m_f33) * fDet, (a_rcMatrix.m_f11 * a_rcMatrix.m_f33 - a_rcMatrix.m_f13 * a_rcMatrix.m_f31) * fDet,
+        (a_rcMatrix.m_f13 * a_rcMatrix.m_f21 - a_rcMatrix.m_f11 * a_rcMatrix.m_f23) * fDet, a_rcMatrix.m_f24,
+        (a_rcMatrix.m_f21 * a_rcMatrix.m_f32 - a_rcMatrix.m_f22 * a_rcMatrix.m_f31) * fDet, (a_rcMatrix.m_f12 * a_rcMatrix.m_f31 - a_rcMatrix.m_f11 * a_rcMatrix.m_f32) * fDet,
+        (a_rcMatrix.m_f11 * a_rcMatrix.m_f22 - a_rcMatrix.m_f12 * a_rcMatrix.m_f21) * fDet, a_rcMatrix.m_f34,
+        -a_rcMatrix.m_f41, -a_rcMatrix.m_f42, -a_rcMatrix.m_f43, a_rcMatrix.m_f44);
+    RotateVector(AsBasisVector4(BASISVECTOR_TRANSLATION), *this, AsBasisVector4(BASISVECTOR_TRANSLATION));
+    return TTRUE;
+}
+
+TBOOL TMatrix44::IsZero() const
+{
+    return m_f11 == 0.0f;
+}
+
+TFLOAT TMatrix44::InverseDeterminant() const
+{
+    TFLOAT fDet = m_f11 * m_f22 - m_f12 * m_f21;
+    if (fDet == 0.0f)
+        return fDet;
+    return 1.0 / fDet;
+}
+
+TBOOL TMatrix44::IsOrthonormal() const
+{
+    TFLOAT fDot12 = m_f22 * m_f12 + m_f11 * m_f21 + m_f23 * m_f13;
+    TFLOAT fDot13 = m_f32 * m_f12 + m_f11 * m_f31 + m_f33 * m_f13;
+    TFLOAT fMag1 = (m_f11 * m_f11 + m_f12 * m_f12 + m_f13 * m_f13) - 1.0f;
+    TFLOAT fDot23 = m_f22 * m_f32 + m_f21 * m_f31 + m_f23 * m_f33;
+    TFLOAT fMag2 = (m_f22 * m_f22 + m_f21 * m_f21 + m_f23 * m_f23) - 1.0f;
+    TFLOAT fMag3 = (m_f32 * m_f32 + m_f31 * m_f31 + m_f33 * m_f33) - 1.0f;
+    return fMag2 * fMag2 + fMag1 * fMag1 + fMag3 * fMag3 + fDot13 * fDot13 + fDot12 * fDot12 + fDot23 * fDot23 <
+               0.01f &&
+           m_f14 == 0.0f && m_f24 == 0.0f && m_f34 == 0.0f && m_f44 == 1.0f;
+}
+
+// Nicktoons Unite!'s version only has the 0.01f; here a 1.0f comes before it
+// and a 0.0f after it.
+TBOOL TMatrix44::IsOrthogonal() const
+{
+    TFLOAT fDot12 = m_f11 * m_f21 + m_f12 * m_f22 + m_f13 * m_f23;
+    TFLOAT fDot13 = m_f11 * m_f31 + m_f12 * m_f32 + m_f13 * m_f33;
+    TFLOAT fDot23 = m_f21 * m_f31 + m_f22 * m_f32 + m_f23 * m_f33;
+    TFLOAT fW = m_f44 - 1.0f;
+    return fDot13 * fDot13 + fDot12 * fDot12 + fDot23 * fDot23 + fW * fW < 0.01f && m_f14 == 0.0f;
 }
 
 void TMatrix44::InvertOrthogonal(const TMatrix44 &a_rcMatrix)
@@ -91,87 +161,6 @@ void TMatrix44::InvertOrthogonal()
     vTranslation.y = -vTranslation.y;
     vTranslation.z = -vTranslation.z;
     RotateVector(vTranslation, *this, vTranslation);
-}
-
-TBOOL TMatrix44::Invert(const TMatrix44 &a_rRight)
-{
-    TFLOAT fVar1;
-    TFLOAT fVar2;
-    TFLOAT fVar3;
-    TFLOAT fVar4;
-
-    fVar1 = a_rRight.m_f22 * a_rRight.m_f33 - a_rRight.m_f32 * a_rRight.m_f23;
-    fVar4 = -(a_rRight.m_f33 * a_rRight.m_f12 - a_rRight.m_f32 * a_rRight.m_f13);
-    fVar3 = a_rRight.m_f23 * a_rRight.m_f12 - a_rRight.m_f22 * a_rRight.m_f13;
-    fVar2 = fVar4 * a_rRight.m_f21 + fVar1 * a_rRight.m_f11 + fVar3 * a_rRight.m_f31;
-
-    if (fVar2 == 0.0f)
-        return TFALSE;
-
-    fVar2 = 1.0f / fVar2;
-    Set(fVar2 * fVar1, fVar4 * fVar2, fVar3 * fVar2, a_rRight.m_f14,
-        -((a_rRight.m_f33 * a_rRight.m_f21 - a_rRight.m_f31 * a_rRight.m_f23) * fVar2),
-        (a_rRight.m_f11 * a_rRight.m_f33 - a_rRight.m_f31 * a_rRight.m_f13) * fVar2,
-        -((a_rRight.m_f11 * a_rRight.m_f23 - a_rRight.m_f21 * a_rRight.m_f13) * fVar2), a_rRight.m_f24,
-        (a_rRight.m_f32 * a_rRight.m_f21 - a_rRight.m_f31 * a_rRight.m_f22) * fVar2,
-        -((a_rRight.m_f32 * a_rRight.m_f11 - a_rRight.m_f31 * a_rRight.m_f12) * fVar2),
-        (a_rRight.m_f22 * a_rRight.m_f11 - a_rRight.m_f21 * a_rRight.m_f12) * fVar2, a_rRight.m_f34,
-        -a_rRight.m_f41, -a_rRight.m_f42, -a_rRight.m_f43, a_rRight.m_f44);
-    RotateVector(AsBasisVector4(BASISVECTOR_TRANSLATION), *this, AsBasisVector4(BASISVECTOR_TRANSLATION));
-
-    return TTRUE;
-}
-
-// Stand-ins for the stripped functions (see TMatrix44.h): only their
-// constants are left.
-
-TBOOL TMatrix44::Invert2(const TMatrix44 &a_rcMatrix)
-{
-    TFLOAT fDet = a_rcMatrix.m_f11 * a_rcMatrix.m_f22 - a_rcMatrix.m_f12 * a_rcMatrix.m_f21;
-    if (fDet == 0.0f)
-        return TFALSE;
-    m_f11 = 1.0f / fDet;
-    return TTRUE;
-}
-
-TBOOL TMatrix44::IsZero() const
-{
-    return m_f11 == 0.0f;
-}
-
-TFLOAT TMatrix44::InverseDeterminant() const
-{
-    TFLOAT fDet = m_f11 * m_f22 - m_f12 * m_f21;
-    if (fDet == 0.0f)
-        return fDet;
-    return 1.0 / fDet;
-}
-
-TBOOL TMatrix44::IsOrthonormal() const
-{
-    TFLOAT fDot12 = m_f22 * m_f12 + m_f11 * m_f21 + m_f23 * m_f13;
-    TFLOAT fDot13 = m_f32 * m_f12 + m_f11 * m_f31 + m_f33 * m_f13;
-    TFLOAT fMag1 = (m_f11 * m_f11 + m_f12 * m_f12 + m_f13 * m_f13) - 1.0f;
-    TFLOAT fDot23 = m_f22 * m_f32 + m_f21 * m_f31 + m_f23 * m_f33;
-    TFLOAT fMag2 = (m_f22 * m_f22 + m_f21 * m_f21 + m_f23 * m_f23) - 1.0f;
-    TFLOAT fMag3 = (m_f32 * m_f32 + m_f31 * m_f31 + m_f33 * m_f33) - 1.0f;
-    return fMag2 * fMag2 + fMag1 * fMag1 + fMag3 * fMag3 + fDot13 * fDot13 + fDot12 * fDot12 + fDot23 * fDot23 <
-               0.01f &&
-           m_f14 == 0.0f && m_f24 == 0.0f && m_f34 == 0.0f && m_f44 == 1.0f;
-}
-
-TBOOL TMatrix44::IsOrthogonal() const
-{
-    TFLOAT fDot12 = m_f11 * m_f21 + m_f12 * m_f22 + m_f13 * m_f23;
-    TFLOAT fDot13 = m_f11 * m_f31 + m_f12 * m_f32 + m_f13 * m_f33;
-    TFLOAT fDot23 = m_f21 * m_f31 + m_f22 * m_f32 + m_f23 * m_f33;
-    return fDot13 * fDot13 + fDot12 * fDot12 + fDot23 * fDot23 < 0.01f;
-}
-
-void TMatrix44::SetTranslationOnly(const TVector3 &a_rcTranslation)
-{
-    Set(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, a_rcTranslation.x, a_rcTranslation.y,
-        a_rcTranslation.z, 1.0f);
 }
 
 void TMatrix44::Scale(TFLOAT a_fScalar1, TFLOAT a_fScalar2, TFLOAT a_fScalar3)
@@ -294,6 +283,12 @@ void TMatrix44::LookAtTarget(const TVector4 &a_rcTarget, const TVector4 &a_rcUp)
     AsBasisVector3(BASISVECTOR_UP).CrossProduct(vForward, AsBasisVector3(BASISVECTOR_RIGHT));
 }
 
+// A stripped function between the two: only its 1.0f is left.
+TFLOAT TMatrix44::UnkStripped() const
+{
+    return 1.0f;
+}
+
 void TMatrix44::LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
 {
     TVector4 vProjection;
@@ -305,6 +300,12 @@ void TMatrix44::LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a
     SetBasisVector(BASISVECTOR_UP, vProjection);
     SetBasisVector(BASISVECTOR_FORWARD, a_rcDirection);
 
+}
+
+void TMatrix44::SetTranslationOnly(const TVector3 &a_rcTranslation)
+{
+    Set(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, a_rcTranslation.x, a_rcTranslation.y,
+        a_rcTranslation.z, 1.0f);
 }
 
 void TMatrix44::TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
@@ -334,6 +335,34 @@ void TMatrix44::TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, c
     a_rOut.y = fY;
     a_rOut.z = fZ;
     a_rOut.w = fW;
+}
+
+// The same code as the RotateVector below it.
+void TMatrix44::Unk7F16D3AC(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
+{
+    TFLOAT fX = a_rcMatrix.m_f11 * a_rcVector.x + a_rcMatrix.m_f21 * a_rcVector.y + a_rcMatrix.m_f31 * a_rcVector.z;
+    TFLOAT fY = a_rcMatrix.m_f12 * a_rcVector.x + a_rcMatrix.m_f22 * a_rcVector.y + a_rcMatrix.m_f32 * a_rcVector.z;
+    TFLOAT fZ = a_rcMatrix.m_f13 * a_rcVector.x + a_rcMatrix.m_f23 * a_rcVector.y + a_rcMatrix.m_f33 * a_rcVector.z;
+    TFLOAT fW = a_rcVector.w;
+    a_rOut.x = fX;
+    a_rOut.y = fY;
+    a_rOut.z = fZ;
+    a_rOut.w = fW;
+}
+
+void TMatrix44::TransformVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix,
+                                       const TVector4 *const *a_ppVectors, TINT a_iBatchSize)
+{
+    for (TINT i = 0; i < a_iBatchSize; i++) {
+        a_pOutVectors[i].x = a_rcMatrix.m_f11 * a_ppVectors[i]->x + a_rcMatrix.m_f21 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f31 * a_ppVectors[i]->z + a_rcMatrix.m_f41 * a_ppVectors[i]->w;
+        a_pOutVectors[i].y = a_rcMatrix.m_f12 * a_ppVectors[i]->x + a_rcMatrix.m_f22 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f32 * a_ppVectors[i]->z + a_rcMatrix.m_f42 * a_ppVectors[i]->w;
+        a_pOutVectors[i].z = a_rcMatrix.m_f13 * a_ppVectors[i]->x + a_rcMatrix.m_f23 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f33 * a_ppVectors[i]->z + a_rcMatrix.m_f43 * a_ppVectors[i]->w;
+        a_pOutVectors[i].w = a_rcMatrix.m_f14 * a_ppVectors[i]->x + a_rcMatrix.m_f24 * a_ppVectors[i]->y +
+                             a_rcMatrix.m_f34 * a_ppVectors[i]->z + a_rcMatrix.m_f44 * a_ppVectors[i]->w;
+    }
 }
 
 void TMatrix44::RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
@@ -369,21 +398,6 @@ void TMatrix44::RotateVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_
         a_pOutVectors[i].z = a_rcMatrix.m_f13 * a_pVectors[i].x + a_rcMatrix.m_f23 * a_pVectors[i].y +
                              a_rcMatrix.m_f33 * a_pVectors[i].z;
         a_pOutVectors[i].w = a_pVectors[i].w;
-    }
-}
-
-void TMatrix44::TransformVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix,
-                                       const TVector4 *const *a_ppVectors, TINT a_iBatchSize)
-{
-    for (TINT i = 0; i < a_iBatchSize; i++) {
-        a_pOutVectors[i].x = a_rcMatrix.m_f11 * a_ppVectors[i]->x + a_rcMatrix.m_f21 * a_ppVectors[i]->y +
-                             a_rcMatrix.m_f31 * a_ppVectors[i]->z + a_rcMatrix.m_f41 * a_ppVectors[i]->w;
-        a_pOutVectors[i].y = a_rcMatrix.m_f12 * a_ppVectors[i]->x + a_rcMatrix.m_f22 * a_ppVectors[i]->y +
-                             a_rcMatrix.m_f32 * a_ppVectors[i]->z + a_rcMatrix.m_f42 * a_ppVectors[i]->w;
-        a_pOutVectors[i].z = a_rcMatrix.m_f13 * a_ppVectors[i]->x + a_rcMatrix.m_f23 * a_ppVectors[i]->y +
-                             a_rcMatrix.m_f33 * a_ppVectors[i]->z + a_rcMatrix.m_f43 * a_ppVectors[i]->w;
-        a_pOutVectors[i].w = a_rcMatrix.m_f14 * a_ppVectors[i]->x + a_rcMatrix.m_f24 * a_ppVectors[i]->y +
-                             a_rcMatrix.m_f34 * a_ppVectors[i]->z + a_rcMatrix.m_f44 * a_ppVectors[i]->w;
     }
 }
 

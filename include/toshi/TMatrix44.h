@@ -110,6 +110,7 @@ public:
     TFLOAT InverseDeterminant() const TSTRIPPED;
     TBOOL IsOrthonormal() const TSTRIPPED;
     TBOOL IsOrthogonal() const TSTRIPPED;
+    TFLOAT UnkStripped() const TSTRIPPED;
     // TTRUE if the basis is left-handed (the right and up rows' cross
     // product points away from the forward row).
     TBOOL Unk7F292E54() const;
@@ -144,6 +145,7 @@ public:
     // a_rOut = a_rcMatrix * a_rcVector, without the translation (OpenToshi's
     // RotateVector; the TVector4 one keeps the vector's w).
     static void RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
+    static void Unk7F16D3AC(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
     static void RotateVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
     static void RotateVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix, const TVector4 *a_pVectors,
                                     TINT a_iBatchSize);

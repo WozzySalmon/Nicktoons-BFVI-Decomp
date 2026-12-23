@@ -162,7 +162,7 @@ extern TUnk7F04640CManager *lbl_801351C8;
 
 class AEndLevelWaitState {
 public:
-    AEndLevelWaitState() __asm__("fn_7F03DC5C");
+    AEndLevelWaitState() __asm__("__18AEndLevelWaitState");
     void Unk7F03DEC4(TINT a_iUnk) __asm__("Unk7F03DEC4__18AEndLevelWaitStatei");
     void Unk7F03DED4(const TCHAR *a_szName, TINT a_iFlag) __asm__("Unk7F03DED4__18AEndLevelWaitStatePCci");
     TUINT8 m_aUnk00[0x400];

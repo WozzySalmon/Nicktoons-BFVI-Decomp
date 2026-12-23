@@ -424,6 +424,7 @@ game/Unk7F04DDCC.cpp:
 	.dtors      start:0x7F1EB85C end:0x7F1EB860
 	.rodata     start:0x8004BEB8 end:0x8004BFA0
 	.bss        start:0x800CBA38 end:0x800CBA68
+	.sdata      start:0x801351D8 end:0x801351E4
 
 game/Unk7F04E468.cpp:
 	.vmtext     start:0x7F04E468 end:0x7F04E7C0

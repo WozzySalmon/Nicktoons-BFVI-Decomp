@@ -12,6 +12,8 @@ public:
 
     void Unk7F071E48(const TWCHAR *a_wszText, TBOOL a_bUnk) __asm__("fn_7F071E48");
     void Unk7F071E7C(TBOOL a_bUnk) __asm__("fn_7F071E7C");
+    void Unk7F066BF0(TFLOAT a_fUnk) __asm__("fn_7F066BF0");
+    void Unk7F071EA0(TBOOL a_bUnk) __asm__("fn_7F071EA0");
     void Unk7F071EC4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("fn_7F071EC4");
     void Unk7F072054(void *a_pAnim, void *a_pTarget) __asm__("Unk7F072054__12TUnk7F071B74Pvi");
     void Unk7F072078(void *a_pAnim, void *a_pTarget) __asm__("Unk7F072078__12TUnk7F071B74Pvi");

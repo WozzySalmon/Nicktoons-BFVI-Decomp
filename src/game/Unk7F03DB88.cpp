@@ -1,6 +1,7 @@
 // Registers class AEndLevelWaitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F05023C.h"
@@ -51,7 +52,7 @@ class AEndLevelWaitState : public AGameState {
     TDECLARE_CLASS();
 
 public:
-    AEndLevelWaitState() __asm__("fn_7F03DC5C");
+    AEndLevelWaitState();
     virtual ~AEndLevelWaitState();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnRemoval();
@@ -62,6 +63,8 @@ public:
     void Unk7F03DECC(TINT a_iUnk);
     void Unk7F03DED4(const TCHAR *a_szName, TINT a_iFlag);
     void Unk7F03DEF8(TINT a_iUnk00, TINT a_iUnk04);
+
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TUnk7F06FFA8 m_oUnk2C;   // 0x2c
     TINT m_iUnk3A8;          // 0x3a8
@@ -101,6 +104,14 @@ void TUnk7F03DC3C::Set(TINT a_iUnk00, TINT a_iUnk04)
 {
     m_iUnk00 = a_iUnk00;
     m_iUnk04 = a_iUnk04;
+}
+
+TFLOAT AEndLevelWaitState::UnkStripped() { return -1.0f; }
+
+AEndLevelWaitState::AEndLevelWaitState()
+    : m_iUnk3A8(3), m_iUnk3AC(0), m_iUnk3FC(0)
+{
+    m_oUnk2C.SetUnk50(0x80);
 }
 
 AEndLevelWaitState::~AEndLevelWaitState()

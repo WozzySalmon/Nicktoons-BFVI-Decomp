@@ -27,13 +27,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = Path("/dev/shm/bfvi_linktry")
-SKIP = ["/.git", "/.venv", "/build/dtk-src", "/BFVI_Extracted_files"]
+# The disc image and the extracted files are big and the build doesn't read them.
+SKIP = ["/.git", "/.venv", "/build/dtk-src", "/BFVI_Extracted_files", "/*.iso", "/IPL.bin"]
 
 
 def prepare(slot):
     copy = WORK / f"copy{slot}"
     copy.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["rsync", "-a", "--delete", *(f"--exclude={s}" for s in SKIP), f"{ROOT}/", f"{copy}/"], check=True)
+    subprocess.run(["rsync", "-a", "--delete", "--delete-excluded", *(f"--exclude={s}" for s in SKIP), f"{ROOT}/", f"{copy}/"], check=True)
     disc = copy / "BFVI_Extracted_files"
     if not disc.is_symlink():
         disc.symlink_to(ROOT / "BFVI_Extracted_files")

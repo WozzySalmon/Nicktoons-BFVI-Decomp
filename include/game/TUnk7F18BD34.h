@@ -13,6 +13,8 @@ public:
     void Unk7F18BD10() __asm__("fn_7F18BD10");
     void ClearUnk0C() { Unk7F18BD10(); m_iUnk0C = 0; }
 
+    void SetUnk50(TINT a_iUnk) { m_iUnk50 = a_iUnk; }
+
     TINT m_iUnk0C;      // 0xC
     // The position's part of the layout, at 0x10.
     struct TUnk10 {
