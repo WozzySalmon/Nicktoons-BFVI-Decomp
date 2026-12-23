@@ -5,6 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
+#include "game/PoolBlocks.h"
 
 struct TUnk7F05517CMenuData {
     TUINT8 m_aUnk00[0x34];
@@ -21,7 +22,6 @@ struct TUnk7F05517CGlobal {
 };
 
 extern TUnk7F05517CGlobal *lbl_80135224 __asm__("lbl_80135224");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 class AArtistMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -93,7 +93,7 @@ void AArtistMenuState::OnRemoval()
         TINT iId = 0x2e;
         if (Unk7F045174() == 0x16)
             iId = 0x17;
-        AAct1MenuState *pState = new (lbl_801361A0) AAct1MenuState();
+        AAct1MenuState *pState = new (g_apPoolBlocks[0]) AAct1MenuState();
         pState->Unk7F050CE4(iId);
         break;
     }
@@ -101,7 +101,7 @@ void AArtistMenuState::OnRemoval()
         TINT iId = 0x2f;
         if (Unk7F045174() == 0x16)
             iId = 0x18;
-        AAct2MenuState *pState = new (lbl_801361A0) AAct2MenuState();
+        AAct2MenuState *pState = new (g_apPoolBlocks[0]) AAct2MenuState();
         pState->Unk7F050CE4(iId);
         break;
     }
@@ -109,7 +109,7 @@ void AArtistMenuState::OnRemoval()
         TINT iId = 0x30;
         if (Unk7F045174() == 0x16)
             iId = 0x19;
-        AAct3MenuState *pState = new (lbl_801361A0) AAct3MenuState();
+        AAct3MenuState *pState = new (g_apPoolBlocks[0]) AAct3MenuState();
         pState->Unk7F050CE4(iId);
         break;
     }
@@ -117,7 +117,7 @@ void AArtistMenuState::OnRemoval()
         TINT iId = 0x31;
         if (Unk7F045174() == 0x16)
             iId = 0x1a;
-        ABonus1MenuState *pState = new (lbl_801361A0) ABonus1MenuState();
+        ABonus1MenuState *pState = new (g_apPoolBlocks[0]) ABonus1MenuState();
         pState->Unk7F050CE4(iId);
         break;
     }
@@ -125,7 +125,7 @@ void AArtistMenuState::OnRemoval()
         TINT iId = 0x32;
         if (Unk7F045174() == 0x16)
             iId = 0x1b;
-        ABonus2MenuState *pState = new (lbl_801361A0) ABonus2MenuState();
+        ABonus2MenuState *pState = new (g_apPoolBlocks[0]) ABonus2MenuState();
         pState->Unk7F050CE4(iId);
         break;
     }

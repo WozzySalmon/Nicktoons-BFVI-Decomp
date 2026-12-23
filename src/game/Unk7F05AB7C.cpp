@@ -3,6 +3,7 @@
 #include "toshi/TObject.h"
 #include "game/TUnkStateMgr.h"
 #include "game/TUnk7F05CF2C.h"
+#include "game/PoolBlocks.h"
 
 class TUnk7F008A70 {
 public:
@@ -114,7 +115,6 @@ public:
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnkMgr8013558C *lbl_8013558C __asm__("lbl_8013558C");
 extern TUnkTextMgr *lbl_80135774 __asm__("lbl_80135774");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelSucceedTimeMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -134,7 +134,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             TBOOL bSame = (oResult.m_oPair.m_iUnk0 == m_iUnk15CC);
             if (oResult.m_iUnk0 == 1 && bSame == TTRUE) {
                 if (m_iUnk2D28 == 1) {
-                    AConfirmationState *pState = new (lbl_801361A0) AConfirmationState(
+                    AConfirmationState *pState = new (g_apPoolBlocks[0]) AConfirmationState(
                         lbl_80135774->Unk7F18ECE0(0x90),
                         lbl_80135774->Unk7F18ECE0(0x31),
                         lbl_80135774->Unk7F18ECE0(0x32),

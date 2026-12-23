@@ -1,25 +1,36 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AEndLevelSaveState: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F03D8DC-0x7F03D944: TUnk7F03D8DC, which holds the pickups' statistics (its other functions are inline).
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TSingleton.h"
+#include "game/SaveGameMenuStates.h"
+#include "game/SaveLoadSKU.h"
+#include "game/TUnk7F004000.h"
+#include "game/TUnk7F008A70.h"
+#include "game/TUnk7F0ADD3C.h"
+#include "game/PoolBlocks.h"
+#include "game/TUnk7F13BCD0.h"
 
-class SaveLoadSKU : public TObject {
+class TUnk7F03D8DC;
+
+// Its pointer is lbl_80135198.
+template <> class TSingleton<TUnk7F03D8DC> {
 public:
-    virtual ~SaveLoadSKU();
-    static TClass ms_oClass;
+    ~TSingleton();
+    static TUnk7F03D8DC *ms_pSingleton __asm__("lbl_80135198");
 };
 
-class AEndLevelSaveState : public SaveLoadSKU {
-    TDECLARE_CLASS();
-
+class TUnk7F03D8DC : public TSingleton<TUnk7F03D8DC> {
 public:
-    virtual ~AEndLevelSaveState() {};
+    TUnk7F008A70 m_oUnk04; // 0x4
+    TUINT8 m_aUnk24[0xC];
+    TUnk7F13BCD0 m_oUnk30; // 0x30
 
-    TUINT8 m_aUnk[0x2d4];
+    virtual ~TUnk7F03D8DC();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);
+inline TSingleton<TUnk7F03D8DC>::~TSingleton() { ms_pSingleton = TNULL; }
+
+TFLOAT TUnk7F03D8DC::UnkStripped() { return -1.0f; }
+
+TUnk7F03D8DC::~TUnk7F03D8DC() {}

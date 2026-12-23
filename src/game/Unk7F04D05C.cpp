@@ -7,6 +7,7 @@
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
+#include "game/PoolBlocks.h"
 
 // Asks whether to try again or to turn autosave off.
 class AFailedAutosaveMenuState : public ABaseMenuState {
@@ -46,7 +47,6 @@ public:
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *AFailedAutosaveMenuState::GetClass() const { return &ms_oClass; }
@@ -86,7 +86,7 @@ void AFailedAutosaveMenuState::OnRemoval()
     }
     case 1: {
         lbl_801354F0->Unk7F0ADED8(-6);
-        AInGameDisableAutosaveState *pMenu = new (lbl_801361A0) AInGameDisableAutosaveState();
+        AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         pMenu->Unk7F050CE4(0xa);
         break;
     }

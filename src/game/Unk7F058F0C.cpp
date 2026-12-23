@@ -7,9 +7,9 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnkStateMgr.h"
+#include "game/PoolBlocks.h"
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 TClass *APreLoadGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *APreLoadGameMenuState::CreateTObject() { return (TObject *)new APreLoadGameMenuState(); }
@@ -64,13 +64,13 @@ void APreLoadGameMenuState::OnRemoval()
 {
     switch (m_iState) {
     case 3: {
-        ALoadGameMenuState *pMenu = new (lbl_801361A0) ALoadGameMenuState();
+        ALoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) ALoadGameMenuState();
         pMenu->SetFile(m_pFile);
         pMenu->Unk7F050CE4(0x1);
         break;
     }
     case 4: {
-        ANoUsedSlotsMenuState *pMenu = new (lbl_801361A0) ANoUsedSlotsMenuState();
+        ANoUsedSlotsMenuState *pMenu = new (g_apPoolBlocks[0]) ANoUsedSlotsMenuState();
         pMenu->Unk7F050CE4(0x2b);
         Unk7F059098();
         break;

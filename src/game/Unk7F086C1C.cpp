@@ -13,6 +13,7 @@
 #include "game/TUnk7F081F48.h"
 #include "game/TUnk7F07A97C.h"
 #include "game/ALoadLevelState.h"
+#include "game/PoolBlocks.h"
 
 extern TUINT8 lbl_8007C404[];
 
@@ -23,7 +24,6 @@ extern const TCHAR lbl_8005446C[];
 extern TINT lbl_801352FC;
 extern TINT lbl_801352E8;
 
-extern TMemory::MemBlock *lbl_801361A0;
 
 class TUnk7F087668;
 extern TUnk7F087668 *lbl_801352C0;
@@ -407,7 +407,7 @@ void TUnk7F086C1C::Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue)
             return;
         }
     }
-    ALoadLevelState *pState = new (lbl_801361A0) ALoadLevelState(a_pArg->m_pUnk10);
+    ALoadLevelState *pState = new (g_apPoolBlocks[0]) ALoadLevelState(a_pArg->m_pUnk10);
     lbl_801351C8->fn_7F0460C0(pState);
 }
 
@@ -415,7 +415,7 @@ void TUnk7F086C1C::Unk7F088770(TString8 &a_rString, TINT a_iValue)
 {
     Unk7F08BF9C(a_rString);
     if (lbl_801352EC->Unk7F08CDD8() == 0) {
-        AEndLevelWaitState *pState = new (lbl_801361A0) AEndLevelWaitState();
+        AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
         pState->Unk7F03DEC4(2);
         pState->Unk7F03DED4(a_rString.m_pBuffer, a_iValue);
         lbl_801351C8->fn_7F0460C0(pState);

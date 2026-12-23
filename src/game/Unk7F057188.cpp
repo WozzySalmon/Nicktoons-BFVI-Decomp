@@ -7,10 +7,10 @@
 #include "game/TUnk7F0ADD3C.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
+#include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *ANewGameMenuState::GetClass() const { return &ms_oClass; }
@@ -49,11 +49,11 @@ void ANewGameMenuState::OnInsertion()
 void ANewGameMenuState::Unk7F057360(TINT a_iSlot)
 {
     if (m_pFile->m_pUnkC->GetSlot(a_iSlot).m_iUnk0) {
-        AConfirmSaveGameMenuState *pMenu = new (lbl_801361A0) AConfirmSaveGameMenuState();
+        AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TTRUE);
         pMenu->Unk7F050CE4(0x23);
     } else {
-        AConfirmSaveGameMenuState *pMenu = new (lbl_801361A0) AConfirmSaveGameMenuState();
+        AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TFALSE);
         pMenu->Unk7F050CE4(0x23);
     }

@@ -6,6 +6,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnkObjBase.h"
+#include "game/PoolBlocks.h"
 
 void fn_7F008A70(void *) __asm__("fn_7F008A70");
 void fn_7F008AC0(void *, int) __asm__("_._12TUnk7F008A70");
@@ -77,7 +78,7 @@ class AEndOfGameState {
 public:
     TUnk7F008A70 *m_pDummy;
     TUINT8 m_aUnk[0x15e4];
-    AEndOfGameState() __asm__("fn_7F04C9BC");
+    AEndOfGameState() __asm__("__15AEndOfGameState");
     void fn_7F050CE4(int) __asm__("Unk7F050CE4__14ABaseMenuStatei");
 };
 
@@ -114,7 +115,6 @@ extern void *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkObjHolder *lbl_80135760 __asm__("lbl_80135760");
 extern int lbl_80135764 __asm__("lbl_80135764");
 extern int lbl_80135774 __asm__("lbl_80135774");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern int lbl_80136A78 __asm__("lbl_80136A78");
 extern int lbl_800AD588 __asm__("lbl_800AD588");
 

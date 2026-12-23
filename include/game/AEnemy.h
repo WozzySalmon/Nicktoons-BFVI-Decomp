@@ -2,12 +2,16 @@
 #define GAME_AENEMY_H
 
 #include "toshi/TObject.h"
+#include "game/TUnkRootData.h"
 
 class TModelInstance;
-class TUnk7F0DD324Ref;
-class TUnk7F0DD94C;
-class TUnk7F0DDC88;
 class TVector4;
+
+class TUnk7F0DD324Ref {
+public:
+    TUINT8 m_aUnk00[0x14];
+    void *m_pUnk14; // the enemy's attributes; each enemy has its own class for them
+};
 
 class AEnemy : public TObject {
 public:
@@ -80,7 +84,7 @@ public:
     virtual void Unk7F0DD654() __asm__("Unk7F0CE4F0__6AEnemy");
     virtual TBOOL UnkSlot68(TFLOAT a_fUnk) __asm__("fn_7F0CE514");
     virtual void UnkSlot69() __asm__("Unk7F0CE5BC__6AEnemy");
-    virtual void UnkSlot70() __asm__("fn_7F0CE5E0");
+    virtual TBOOL UnkSlot70() __asm__("fn_7F0CE5E0");
     virtual void UnkSlot71() __asm__("fn_7F0CE63C");
     virtual void UnkSlot72() __asm__("Unk7F0CF0CC__6AEnemy");
     virtual void Unk7F0DD74C() __asm__("Unk7F0C4ABC__11ACharEntity");
@@ -90,15 +94,15 @@ public:
     virtual void UnkSlot77() __asm__("Unk7F0C4AC8__11ACharEntity");
     virtual void UnkSlot78() __asm__("Unk7F0C4ACC__11ACharEntity");
     virtual void UnkSlot79() __asm__("fn_7F0CE758");
-    virtual void UnkSlot80() __asm__("fn_7F0CE7B0");
+    virtual TBOOL UnkSlot80() __asm__("fn_7F0CE7B0");
     virtual TINT Unk7F0DD8EC() = 0;
     virtual void Unk7F0DCF60(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0CC864");
-    virtual TBOOL Unk7F0DD01C();
+    virtual TBOOL Unk7F0DD01C() __asm__("Unk7F0CF07C__6AEnemy");
     virtual void UnkSlot84() __asm__("fn_7F0CE208");
     virtual void UnkSlot85() __asm__("Unk7F0CF094__6AEnemy");
     virtual TUINT32 Unk7F0DD5C8() __asm__("Unk7F0CF098__6AEnemy");
     virtual TFLOAT Unk7F0DD840() __asm__("Unk7F0CF0A0__6AEnemy");
-    virtual void UnkSlot88() __asm__("Unk7F0CED44__6AEnemy");
+    virtual TFLOAT UnkSlot88() __asm__("Unk7F0CED44__6AEnemy");
     virtual void UnkSlot89() __asm__("fn_7F0CE184");
     virtual void UnkSlot90() __asm__("Unk7F0CF0AC__6AEnemyi");
     virtual void UnkSlot91() __asm__("Unk7F0CF0BC__6AEnemy");
@@ -110,8 +114,8 @@ public:
     virtual void UnkSlot97() __asm__("Unk7F0CE5A4__6AEnemy");
     virtual void UnkSlot98() __asm__("Unk7F0CF0D4__6AEnemy");
     virtual void UnkSlot99() __asm__("Unk7F0CF0D8__6AEnemy");
-    virtual void Unk7F0DD1C4();
-    virtual TBOOL Unk7F0DD1E8() __asm__("fn_7F0C21CC");
+    virtual void Unk7F0DD1C4() __asm__("Unk7F0CF0E0__6AEnemy");
+    virtual TBOOL Unk7F0DD1E8() __asm__("Unk7F0CF0E4__6AEnemy");
     virtual void UnkSlot102() __asm__("Unk7F0CF0EC__6AEnemy");
     virtual void UnkSlot103() __asm__("Unk7F0CF0F0__6AEnemy");
     virtual void UnkSlot104() __asm__("Unk7F0CF0F8__6AEnemy");
@@ -150,12 +154,14 @@ public:
     TFLOAT m_fUnk54;
     TUINT8 m_aUnk58[0x78 - 0x58];
     TUnk7F0DD324Ref *m_pUnk78;
-    TUINT8 m_aUnk7C[0x150 - 0x7C];
+    TUINT8 m_aUnk7C[0x134 - 0x7C];
+    TUINT m_uUnk134;
+    TUINT8 m_aUnk138[0x150 - 0x138];
     TINT m_iUnk150;
     TUINT8 m_aUnk154[4];
     TUINT8 m_aUnk158[4];
-    TUnk7F0DD94C *m_pUnk15C;
-    TUnk7F0DDC88 *m_pUnk160;
+    TUnkRootData *m_pUnk15C;
+    TUnkRootData *m_pUnk160;
     TUINT8 m_aUnk164[0x174 - 0x164];
     TFLOAT m_fUnk174;
     TUINT8 m_aUnk178[0x1F0 - 0x178];

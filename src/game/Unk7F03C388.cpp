@@ -8,6 +8,7 @@
 #include "game/AGameState.h"
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk80135080.h"
+#include "game/PoolBlocks.h"
 
 class AAppInitState : public AGameState {
     TDECLARE_CLASS();
@@ -295,7 +296,6 @@ extern TUnk7F067140 *lbl_80135224;
 extern TUnk7F02EB14 *lbl_80135138;
 extern void *lbl_80135140;
 extern void *lbl_80135190;
-extern TMemory::MemBlock *lbl_801361A0;
 extern void *lbl_801351C8;
 extern TUnk800AD584 *lbl_800AD584[];
 extern TINT lbl_800AD5B8[];
@@ -442,15 +442,15 @@ void AAppInitState::OnRemoval()
     AGameState::OnRemoval();
 
     if (lbl_800AD5B8[0] != 0)
-        fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) TUnk7F04229C());
+        fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) TUnk7F04229C());
     else
-        fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) AFrontEndMovieState());
+        fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) AFrontEndMovieState());
 
-    ASaveLoadStartAppState *pState = new (lbl_801361A0) ASaveLoadStartAppState(lbl_800AD584[0], 1);
+    ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(lbl_800AD584[0], 1);
     pState->Unk27();
     fn_7F0460C0(lbl_801351C8, pState);
 
-    fn_7F0460C0(lbl_801351C8, new (lbl_801361A0) AHealthMenuState());
+    fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) AHealthMenuState());
 }
 
 TFLOAT AAppInitState::UnkStripped() { return -1.0f; }

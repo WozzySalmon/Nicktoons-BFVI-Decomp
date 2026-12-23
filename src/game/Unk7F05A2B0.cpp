@@ -6,6 +6,7 @@
 #include "game/TUnkStateMgr.h"
 #include "game/TUnk7F18BD34.h"
 #include "game/TUnk7F05CF2C.h"
+#include "game/PoolBlocks.h"
 
 class TUnk7F05A1608 {
 public:
@@ -44,7 +45,6 @@ public:
     void *fn_7F18ECE0(TINT a_iId) __asm__("fn_7F18ECE0");
 };
 
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnkResMgr *lbl_80135774 __asm__("lbl_80135774");
 
@@ -78,7 +78,7 @@ TBOOL ABonusLevelResultsMenuState::Unk7F044B78(TFLOAT a_fDeltaTime)
         if (m_iUnk288 == 3) {
             if (m_oDisplay.Unk7F0097D0(1) == 1) {
                 AConfirmationState *pState =
-                    new (lbl_801361A0) AConfirmationState(
+                    new (g_apPoolBlocks[0]) AConfirmationState(
                         lbl_80135774->fn_7F18ECE0(0x90),
                         lbl_80135774->fn_7F18ECE0(0x31),
                         lbl_80135774->fn_7F18ECE0(0x32),

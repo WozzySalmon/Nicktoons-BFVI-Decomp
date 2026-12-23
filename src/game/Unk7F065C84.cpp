@@ -5,7 +5,9 @@
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2DynamicVector.h"
+#include "toshi/TViewport.h"
 #include "game/TUnk7F0703CC.h"
+#include "game/TUnk7F18BD34.h"
 
 class TMaterial : public TObject {
 public:
@@ -56,46 +58,97 @@ TBOOL TUnk7F0720E8::Unk7F07235C()
     return m_fUnk80 <= 0.0f;
 }
 
-// GUI element whose vtable is lbl_80052CC8 and constructor is fn_7F0748AC.
-class TUnk7F0748ACBase {
+// The GUI's renderer. Only the calls used here have a known meaning.
+class TUnk7F18BAC4Base {
 public:
-    virtual void Unk7F0748B0();
-    virtual void Unk7F0748B4();
-    virtual void Unk7F0748B8();
-    virtual void Unk7F0748BC();
-    virtual void Unk7F0748C0();
-    virtual void Unk7F0748C4();
-    virtual void Unk7F0748C8();
-    virtual void Unk7F0748CC();
-    virtual void Unk7F0748D0();
-    virtual void Unk7F0748D4();
-    virtual void Unk7F18C4BC(TFLOAT, TFLOAT) __asm__("fn_7F18C4BC");
-
     TUINT8 m_aUnk00[8];
 };
 
-class TUnk7F0748AC : public TUnk7F0748ACBase {
+class TUnk7F18BAC4 : public TUnk7F18BAC4Base {
 public:
-    void Unk7F074B34();
-    void Unk7F18BDBC() __asm__("fn_7F18BDBC");
-    void Unk7F074904();
-
-    TUINT8 m_aUnk0C[0x28];
-    TINT m_iUnk34;
-    TINT m_iUnk38;
-    TUINT8 m_aUnk3C[0x18];
-    void **m_ppUnk54;
-    TINT m_iUnk58;
+    virtual ~TUnk7F18BAC4();
+    virtual void UnkSlot2();
+    virtual void UnkSlot3();
+    virtual void UnkSlot4();
+    virtual void UnkSlot5();
+    virtual void UnkSlot6();
+    virtual void UnkSlot7();
+    virtual void UnkSlot8();
+    virtual void UnkSlot9();
+    virtual void UnkSlot10();
+    virtual void UnkSlot11();
+    virtual void UnkSlot12();
+    virtual void UnkSlot13();
+    virtual void SetColour(TUINT32 a_uiColour);
+    virtual void UnkSlot15();
+    virtual void UnkSlot16();
+    virtual void DrawLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2);
+    virtual void UnkSlot18();
+    virtual void UnkSlot19();
+    virtual void UnkSlot20();
+    virtual void ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY);
 };
 
-void TUnk7F0748AC::Unk7F074B34()
+class TUnk80135760 {
+public:
+    TUnk7F18BAC4 *Unk7F18BAC4() const __asm__("fn_7F18BAC4");
+};
+
+extern TUnk80135760 *lbl_80135760 __asm__("lbl_80135760");
+
+// The game's four viewports.
+class TUnkViewports {
+public:
+    TViewport *GetViewport(TINT a_iIndex) { return m_apViewports[a_iIndex]; }
+
+    TViewport *m_apViewports[4];
+};
+
+// GUI element that draws a line around each of the four viewports.
+class TUnk7F0748AC : public TUnk7F18BD34 {
+public:
+    TUnk7F0748AC(TUnkViewports *a_pViewports);
+    virtual void Unk7F18BED0(TFLOAT a_fDeltaTime);
+    virtual void Unk7F18C320();
+
+    TUnkViewports *m_pViewports; // 0x54
+    TINT m_iUnk58;               // 0x58
+};
+
+TUnk7F0748AC::TUnk7F0748AC(TUnkViewports *a_pViewports)
+    : m_pViewports(a_pViewports), m_iUnk58(1)
 {
-    Unk7F18BDBC();
+    m_iUnk34 = 0;
+    m_iUnk38 = 0;
 }
 
-void TUnk7F0748AC::Unk7F074904()
+void TUnk7F0748AC::Unk7F18BED0(TFLOAT a_fDeltaTime)
 {
     Unk7F18C4BC(640.0f, 480.0f);
+}
+
+void TUnk7F0748AC::Unk7F18C320()
+{
+    TUnk7F18BAC4 *pRenderer = lbl_80135760->Unk7F18BAC4();
+
+    for (TINT i = 0; i < 4; i++) {
+        TViewport *pViewport = m_pViewports->GetViewport(i);
+        TFLOAT fX1 = pViewport->GetX();
+        TFLOAT fY1 = pViewport->GetY();
+        TFLOAT fX2 = fX1 + pViewport->GetWidth();
+        TFLOAT fY2 = fY1 + pViewport->GetHeight();
+        pRenderer->ScaleCoords(fX1, fY1);
+        pRenderer->ScaleCoords(fX2, fY2);
+        fX1 -= 320.0f;
+        fX2 -= 320.0f;
+        fY1 -= 240.0f;
+        fY2 -= 240.0f;
+        pRenderer->SetColour(0xFFFFFFFF);
+        pRenderer->DrawLine(fX1, fY1, fX2, fY1);
+        pRenderer->DrawLine(fX1, fY2, fX2, fY2);
+        pRenderer->DrawLine(fX1, fY1, fX1, fY2);
+        pRenderer->DrawLine(fX2, fY1, fX2, fY2);
+    }
 }
 
 // Base state block used by TUnk7F0677D4.

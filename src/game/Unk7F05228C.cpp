@@ -6,6 +6,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
+#include "game/PoolBlocks.h"
 
 class ATestLevelSelectState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -20,7 +21,6 @@ public:
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 TClass *ATestLevelSelectState::GetClass() const { return &ms_oClass; }
 TObject *ATestLevelSelectState::CreateTObject() { return (TObject *)new ATestLevelSelectState(); }
@@ -53,22 +53,22 @@ void ATestLevelSelectState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0:
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ALoadLevelState("Level1"));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     case 1:
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ALoadLevelState("Testlevel01"));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel01"));
         break;
     case 2:
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ALoadLevelState("Testlevel02"));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel02"));
         break;
     case 3:
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ALoadLevelState("Testlevel03"));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel03"));
         break;
     case 4:
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ALoadLevelState("Testlevel04"));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel04"));
         break;
     case 5:
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ALoadLevelState("Testlevel05"));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel05"));
         break;
     default:
         Unk7F044DEC();

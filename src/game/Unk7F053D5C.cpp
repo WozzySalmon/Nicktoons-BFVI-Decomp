@@ -9,11 +9,11 @@
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
+#include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 
 TClass *AVideoMenuState::GetClass() const { return &ms_oClass; }
@@ -59,11 +59,11 @@ void AVideoMenuState::OnRemoval()
     case 3: {
         TCHAR *szName = m_szUnk15CC;
         lbl_801350BC->Unk7F0121C8(1, 0, 0.0f);
-        AVideoMenuState *pMenu = new (lbl_801361A0) AVideoMenuState();
+        AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
         pMenu->m_iUnk15C8 = 0x12;
         TString8 strName(s_aszMovies[m_iUnk159C]);
         TStringManager::String8Copy(szName, strName.GetBuffer(), sizeof(m_szUnk15CC));
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) AMovieState(szName, 1, 0, pMenu));
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AMovieState(szName, 1, 0, pMenu));
         break;
     }
     default:

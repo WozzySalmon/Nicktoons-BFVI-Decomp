@@ -11,10 +11,10 @@
 #include "game/TUnk7F0ADD3C.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
+#include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -53,7 +53,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     TINT iChoice = m_iUnk159C;
     switch (iChoice) {
     case 0: {
-        ACreateSaveGameMenuState *pMenu = new (lbl_801361A0) ACreateSaveGameMenuState();
+        ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
         pMenu->Unk7F050CE4(0x24);
         break;
@@ -62,7 +62,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
         Unk7F056338();
         TBOOL bFlag = lbl_801354F0->IsUnk35C();
         if (bFlag) {
-            AInGameDisableAutosaveState *pMenu = new (lbl_801361A0) AInGameDisableAutosaveState();
+            AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             if (lbl_801354F0->m_iUnk35C == 2)
                 pMenu->m_iUnk15CC = 0;
             pMenu->Unk7F050CE4(0xa);
@@ -73,7 +73,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
             pData->GetSlot(0).m_oUnk4.Unk7F0A7AB4();
             pData->GetSlot(0).m_iUnk0 = iChoice;
             lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
-            AInGameDisableAutosaveState *pMenu = new (lbl_801361A0) AInGameDisableAutosaveState();
+            AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             pMenu->m_iUnk15CC = bFlag;
             pMenu->Unk7F050CE4(0xa);
         }

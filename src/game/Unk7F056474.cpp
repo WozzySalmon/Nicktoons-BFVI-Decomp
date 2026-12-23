@@ -5,10 +5,10 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
+#include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 TClass *AConfirmSaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmSaveGameMenuState::CreateTObject() { return (TObject *)new AConfirmSaveGameMenuState(); }
@@ -42,11 +42,11 @@ void AConfirmSaveGameMenuState::OnInsertion()
 void AConfirmSaveGameMenuState::OnRemoval()
 {
     if (m_iUnk159C == 0) {
-        ANewGameSaveMenuState *pMenu = new (lbl_801361A0) ANewGameSaveMenuState();
+        ANewGameSaveMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameSaveMenuState();
         pMenu->SetSlot(m_pFile, m_iSlot);
         pMenu->Unk7F050CE4(0x25);
     } else {
-        ANewGameMenuState *pMenu = new (lbl_801361A0) ANewGameMenuState();
+        ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);
         pMenu->Unk7F050CE4(0x1f);
     }

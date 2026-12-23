@@ -11,11 +11,11 @@
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk7F0ADD3C.h"
 #include "game/TUnkStateMgr.h"
+#include "game/PoolBlocks.h"
 
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *ACreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
@@ -92,7 +92,7 @@ void ACreateSaveGameMenuState::OnRemoval()
             Unk7F044DEC();
         break;
     case 2: {
-        ANewGameRestartMenuState *pMenu = new (lbl_801361A0) ANewGameRestartMenuState();
+        ANewGameRestartMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
         pMenu->Unk7F050CE4(0x26);
         break;
     }

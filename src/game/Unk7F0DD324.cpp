@@ -40,13 +40,9 @@ public:
     TFLOAT m_fUnkAC;
 };
 
-extern ARandom *lbl_801350B8;
+inline TUnk7F0DD324Data *MeleeData(const AEnemy *a_pGrunt) { return (TUnk7F0DD324Data *)a_pGrunt->m_pUnk78->m_pUnk14; }
 
-class TUnk7F0DD324Ref {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F0DD324Data *m_pUnk14;
-};
+extern ARandom *lbl_801350B8;
 
 class TAnim {
 public:
@@ -59,16 +55,16 @@ public:
     TAnim *m_pUnk0C;
 };
 
-class TUnk7F0DD94C {
+class TUnk7F0DD94C : public TUnkRootData {
 public:
     TUnk7F0DD94C(ATurfGruntMelee *a_pOwner) __asm__("fn_7F0DD94C");
-    TUINT8 m_aUnk[0xf0];
+    TUINT8 m_aUnk08[0xf0 - 0x8];
 };
 
-class TUnk7F0DDC88 {
+class TUnk7F0DDC88 : public TUnkRootData {
 public:
     TUnk7F0DDC88(ATurfGruntMelee *a_pOwner) __asm__("__12TUnk7F0DDC88");
-    TUINT8 m_aUnk[0x4c];
+    TUINT8 m_aUnk08[0x4c - 0x8];
 };
 
 class ATurfGruntMelee : public ATurfGrunt {
@@ -137,7 +133,7 @@ void ATurfGruntMelee::Unk7F0DD414()
 
 void ATurfGruntMelee::Unk7F0CC7D0()
 {
-    UnkSlot27(*m_pUnk78->m_pUnk14->m_pVec0C);
+    UnkSlot27(*MeleeData(this)->m_pVec0C);
     AEnemy::Unk7F0CC7D0();
 }
 
@@ -151,23 +147,23 @@ void ATurfGruntMelee::Unk7F0DD530()
     m_pUnk160 = new TUnk7F0DDC88(this);
 }
 
-TUINT32 ATurfGruntMelee::Unk7F0DD578() { return m_pUnk78->m_pUnk14->m_uiUnk04; }
+TUINT32 ATurfGruntMelee::Unk7F0DD578() { return MeleeData(this)->m_uiUnk04; }
 
-TUINT32 ATurfGruntMelee::Unk7F0DD588() { return m_pUnk78->m_pUnk14->m_uiUnk08; }
+TUINT32 ATurfGruntMelee::Unk7F0DD588() { return MeleeData(this)->m_uiUnk08; }
 
-TFLOAT ATurfGruntMelee::Unk7F0DD598() { return m_pUnk78->m_pUnk14->m_fUnk14; }
+TFLOAT ATurfGruntMelee::Unk7F0DD598() { return MeleeData(this)->m_fUnk14; }
 
-TFLOAT ATurfGruntMelee::Unk7F0DD5A8() { return m_pUnk78->m_pUnk14->m_fUnk18; }
+TFLOAT ATurfGruntMelee::Unk7F0DD5A8() { return MeleeData(this)->m_fUnk18; }
 
-TFLOAT ATurfGruntMelee::Unk7F0DD5B8() { return m_pUnk78->m_pUnk14->m_fUnk10; }
+TFLOAT ATurfGruntMelee::Unk7F0DD5B8() { return MeleeData(this)->m_fUnk10; }
 
-TUINT32 ATurfGruntMelee::Unk7F0DD5C8() { return m_pUnk78->m_pUnk14->m_uiUnk20; }
+TUINT32 ATurfGruntMelee::Unk7F0DD5C8() { return MeleeData(this)->m_uiUnk20; }
 
-TFLOAT ATurfGruntMelee::Unk7F0DD5D8() { return m_pUnk78->m_pUnk14->m_fUnk48; }
+TFLOAT ATurfGruntMelee::Unk7F0DD5D8() { return MeleeData(this)->m_fUnk48; }
 
-TFLOAT ATurfGruntMelee::Unk7F0DD5E8() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
+TFLOAT ATurfGruntMelee::Unk7F0DD5E8() { return MeleeData(this)->m_fUnk1C; }
 
-TFLOAT ATurfGruntMelee::Unk7F0DD5F8() { return m_pUnk78->m_pUnk14->m_fUnkA0; }
+TFLOAT ATurfGruntMelee::Unk7F0DD5F8() { return MeleeData(this)->m_fUnkA0; }
 
 void ATurfGruntMelee::Unk7F0DD0F4(TINT a_iUnk)
 {
@@ -224,8 +220,8 @@ TBOOL ATurfGruntMelee::Unk7F0DD770()
 
 void ATurfGruntMelee::Unk7F0DD7D8()
 {
-    UnkSlot57(6, 0x1a, 0.0f, m_pUnk78->m_pUnk14->m_fUnkAC, m_pUnk78->m_pUnk14->m_fUnkA8,
-              m_pUnk78->m_pUnk14->m_iUnk78, m_pUnk78->m_pUnk14->m_iUnk7C,
+    UnkSlot57(6, 0x1a, 0.0f, MeleeData(this)->m_fUnkAC, MeleeData(this)->m_fUnkA8,
+              MeleeData(this)->m_iUnk78, MeleeData(this)->m_iUnk7C,
               m_fUnk54 * 2.0f, 0.0f);
 }
 
@@ -233,5 +229,5 @@ TFLOAT ATurfGruntMelee::UnkStripped() { return -1.0f; }
 
 TFLOAT ATurfGruntMelee::Unk7F0DD840()
 {
-    return m_pUnk78->m_pUnk14->m_fUnk3C * m_pUnk78->m_pUnk14->m_fUnk3C;
+    return MeleeData(this)->m_fUnk3C * MeleeData(this)->m_fUnk3C;
 }

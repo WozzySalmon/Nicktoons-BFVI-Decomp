@@ -9,6 +9,7 @@
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F18EC00.h"
+#include "game/PoolBlocks.h"
 
 class ACheatsEntryMenuState {
     TDECLARE_CLASS();
@@ -389,8 +390,6 @@ public:
     TINT fn_7F062DF4() __asm__("fn_7F062DF4");
 };
 
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
-
 class TUnk7F062D2C : public TUnk7F18BD34 {
 public:
     void fn_7F062D2C(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F062D2C");
@@ -405,7 +404,7 @@ public:
 
 void TUnk7F062D2C::fn_7F062D2C(TINT a_iArg1, TINT a_iArg2)
 {
-    TUnk7F062698 *pItem = new (lbl_801361A0) TUnk7F062698(a_iArg1, a_iArg2, m_iUnk8C);
+    TUnk7F062698 *pItem = new (g_apPoolBlocks[0]) TUnk7F062698(a_iArg1, a_iArg2, m_iUnk8C);
     TUnk7F062698 *pArg = pItem;
     m_oUnk74.fn_7F062DFC(&pArg);
     TINT iCount = (m_oUnk74.fn_7F062DF4() - 1) / m_iUnk5C;

@@ -7,6 +7,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
+#include "game/PoolBlocks.h"
 
 // The extras menu.
 class AExtrasMenuState : public ABaseMenuState {
@@ -22,7 +23,6 @@ public:
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 TClass *AExtrasMenuState::GetClass() const { return &ms_oClass; }
 TObject *AExtrasMenuState::CreateTObject() { return (TObject *)new AExtrasMenuState(); }
@@ -54,12 +54,12 @@ void AExtrasMenuState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0: {
-        AVideoMenuState *pMenu = new (lbl_801361A0) AVideoMenuState();
+        AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
         pMenu->Unk7F050CE4(0x12);
         break;
     }
     case 1: {
-        ACheatsMenuState *pMenu = new (lbl_801361A0) ACheatsMenuState();
+        ACheatsMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsMenuState();
         pMenu->Unk7F050CE4(0x14);
         break;
     }

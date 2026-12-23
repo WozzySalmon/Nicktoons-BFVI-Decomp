@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TUnk7F18BD34;
+
 // The text styles the menu screens pass with each text (at +0x58 of the
 // object at lbl_80135224). What each style is for is only known from use:
 // 0x34 and 0x4C go with titles, 0x374 and 0x10C with the entries.
@@ -18,6 +20,9 @@ struct TUnk80135224Data {
 };
 
 struct TUnk80135224 {
+    // The element the screens are added to.
+    TUnk7F18BD34 *Unk7F0676B4() __asm__("Unk7F0676B4__12TUnk7F067140");
+
     TUINT8 m_aUnk[0x58];
     TUnk80135224Data *m_pUnk58;
 };

@@ -3,11 +3,11 @@
 
 #include "toshi/Defines.h"
 
-class TUnk7F0DD94COwner;
+class AEnemy;
 
 class TUnkRootData {
 public:
-    TUnk7F0DD94COwner *m_pOwner;
+    AEnemy *m_pOwner; // each class using it knows which enemy this is
     TINT m_iUnk04;
 };
 

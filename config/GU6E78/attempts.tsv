@@ -7790,3 +7790,46 @@ _._24AProjectileTurretCrystal	game/Unk7F168098	7F168240	claude	2026-12-22	matche
 __21AProjectileTurretOoze	game/Unk7F168488	7F1684F8	claude	2026-12-22	matched	written with the shared entity headers
 Unk06__21AProjectileTurretOozePv	game/Unk7F168488	7F168544	claude	2026-12-22	matched	written with the shared entity headers
 _._21AProjectileTurretOoze	game/Unk7F168488	7F168630	claude	2026-12-22	matched	written with the shared entity headers
+fn_7F048468	game/Unk7F0482CC	7F048468	claude	2026-12-22	closer	ACollectiblesMenuState::OnInsertion: 87 vs 87 insns, 5 differ: the 1.0f load is scheduled before the string addresses instead of after; locals, helper and font forms tried
+_._12TUnk7F021F64	game/Unk7F021F64	7F021F64	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+__18AAutosaveWaitState	game/Unk7F03CAF8	7F03CB68	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+_._18AAutosaveWaitState	game/Unk7F03CAF8	7F03CBB4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnUpdate__18AAutosaveWaitStatef	game/Unk7F03CAF8	7F03CC04	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnInsertion__18AAutosaveWaitState	game/Unk7F03CAF8	7F03CC40	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__18AAutosaveWaitState	game/Unk7F03CAF8	7F03CCB4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnActivate__18AAutosaveWaitState	game/Unk7F03CAF8	7F03CCF8	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnDeactivate__18AAutosaveWaitState	game/Unk7F03CAF8	7F03CD5C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+Unk7F045AFC__18AAutosaveWaitState	game/Unk7F03CAF8	7F03CE48	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+_._12TUnk7F03D8DC	game/Unk7F03D8DC	7F03D8DC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+Unk11__18AEndLevelSaveState	game/Unk7F03D944	7F03D9B8	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__18AEndLevelSaveState	game/Unk7F03D944	7F03D9E8	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+Unk5__18AEndLevelSaveState	game/Unk7F03D944	7F03DB28	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+CreateTObject__16AFlythroughState	game/Unk7F03E00C	7F03E018	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+CreateTObjectInPlace__16AFlythroughStatePv	game/Unk7F03E00C	7F03E054	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+__16AFlythroughStatePCc	game/Unk7F03E00C	7F03E08C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+_._16AFlythroughState	game/Unk7F03E00C	7F03E0E8	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnInsertion__16AFlythroughState	game/Unk7F03E00C	7F03E2E4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__16AFlythroughState	game/Unk7F03E00C	7F03E378	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnActivate__16AFlythroughState	game/Unk7F03E00C	7F03E3FC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnDeactivate__16AFlythroughState	game/Unk7F03E00C	7F03E41C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+Unk7F045AFC__16AFlythroughState	game/Unk7F03E00C	7F03E4D4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+Unk7F045B0C__16AFlythroughState	game/Unk7F03E00C	7F03E4DC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+__19AChoosePlayersState	game/Unk7F047E60	7F047ED0	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnInsertion__19AChoosePlayersState	game/Unk7F047E60	7F047F44	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__19AChoosePlayersState	game/Unk7F047E60	7F04806C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnUpdate__19AChoosePlayersStatef	game/Unk7F047E60	7F04812C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+__22ACollectiblesMenuState	game/Unk7F0482CC	7F04833C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+_._22ACollectiblesMenuState	game/Unk7F0482CC	7F0483B0	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnUpdate__22ACollectiblesMenuStatef	game/Unk7F0482CC	7F048430	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__22ACollectiblesMenuState	game/Unk7F0482CC	7F0485C4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnActivate__22ACollectiblesMenuState	game/Unk7F0482CC	7F048610	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+_._18AEndLevelMenuState	game/Unk7F04ACD4	7F04AD8C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+__15AEndOfGameState	game/Unk7F04C94C	7F04C9BC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+_._15AEndOfGameState	game/Unk7F04C94C	7F04CA40	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnInsertion__15AEndOfGameState	game/Unk7F04C94C	7F04CA90	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__15AEndOfGameState	game/Unk7F04C94C	7F04CB34	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnActivate__15AEndOfGameState	game/Unk7F04C94C	7F04CB6C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnUpdate__15AEndOfGameStatef	game/Unk7F04C94C	7F04CBB4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+OnRemoval__21ANewGameSaveMenuState	game/Unk7F0578C4	7F057C88	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+Unk7F0DD0F4__12AInsectGuardi	game/Unk7F0E16A8	7F0E1814	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+__12TUnk7F0748ACP13TUnkViewports	game/Unk7F065C84	7F0748AC	claude	2026-12-22	matched	wrote the viewport border element

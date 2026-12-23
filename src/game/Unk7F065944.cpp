@@ -7,22 +7,10 @@
 #include "game/TUnk7F0ADD3C.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
-
-// Asks before saving when the memory card has changed.
-class AChangedMemCardConfirmSaveMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AChangedMemCardConfirmSaveMenuState();
-    virtual ~AChangedMemCardConfirmSaveMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
+#include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *AChangedMemCardConfirmSaveMenuState::GetClass() const { return &ms_oClass; }
@@ -54,10 +42,10 @@ void AChangedMemCardConfirmSaveMenuState::OnInsertion()
 void AChangedMemCardConfirmSaveMenuState::OnRemoval()
 {
     if (m_iUnk159C == 0) {
-        APreNewGameMenuState *pMenu = new (lbl_801361A0) APreNewGameMenuState();
+        APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         pMenu->Unk7F050CE4(0x20);
     } else {
-        AInGameDisableAutosaveState *pMenu = new (lbl_801361A0) AInGameDisableAutosaveState();
+        AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         if (lbl_801354F0->m_iUnk35C == 2)
             pMenu->m_iUnk15CC = 0;
         pMenu->Unk7F050CE4(0xa);

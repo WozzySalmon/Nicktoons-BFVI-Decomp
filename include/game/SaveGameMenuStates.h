@@ -176,4 +176,16 @@ public:
     TUnk7F0A7C60 *m_pFile; // 0x1BCC
 };
 
+// Asks before saving when the memory card has changed.
+class AChangedMemCardConfirmSaveMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AChangedMemCardConfirmSaveMenuState();
+    virtual ~AChangedMemCardConfirmSaveMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
 #endif

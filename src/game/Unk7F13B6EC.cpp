@@ -5,6 +5,7 @@
 #include "toshi/TUtil.h"
 #include "game/APickupSolid.h"
 #include "game/TUnk7F13B6EC.h"
+#include "game/TUnk7F13BCD0.h"
 #include "game/APickup.h"
 
 class TUnk800AD588 {
@@ -15,11 +16,6 @@ public:
 
 extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 extern TINT lbl_8006C400[23][22] __asm__("lbl_8006C400");
-
-class TUnk7F13BCD0 {
-public:
-    void Unk7F13BD6C();
-};
 
 TDEFINE_CLASS_NORUNTIME(APickupSolid, APickup, 0x10000, 1);
 

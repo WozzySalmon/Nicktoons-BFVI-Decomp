@@ -6,6 +6,7 @@
 #include "toshi/TString8.h"
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F13509CData.h"
+#include "game/PoolBlocks.h"
 
 struct TUnk7F1353C8Float {
     TUINT8 m_aUnk[4];
@@ -75,7 +76,6 @@ public:
 
 extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 extern const TCHAR lbl_8006AA7C[] __asm__("lbl_8006AA7C");
 extern const TCHAR lbl_8006AA84[] __asm__("lbl_8006AA84");
 extern const TCHAR lbl_8006AA8C[] __asm__("lbl_8006AA8C");
@@ -295,19 +295,19 @@ void APropHUBBuilding::Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 11: oName = lbl_8006AAD4; break;
     case 12: {
         lbl_800AD55C.Unk7F004CA0(1);
-        AArtMenuState *pState = new (lbl_801361A0) AArtMenuState();
+        AArtMenuState *pState = new (g_apPoolBlocks[0]) AArtMenuState();
         pState->Unk7F050CE4(0x11);
         return;
     }
     case 13: {
         lbl_800AD55C.Unk7F004CA0(1);
-        ACutSceneBrowserState *pState = new (lbl_801361A0) ACutSceneBrowserState();
+        ACutSceneBrowserState *pState = new (g_apPoolBlocks[0]) ACutSceneBrowserState();
         pState->Unk7F050CE4(0x13);
         return;
     }
     case 14: {
         lbl_800AD55C.Unk7F004CA0(1);
-        lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) ATrophyViewerState());
+        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ATrophyViewerState());
         return;
     }
     default:
@@ -315,5 +315,5 @@ void APropHUBBuilding::Unk7F13511C(ABaseEntity *a_pCaller, const AEntityIOPacket
     }
     TString8 &rName = oName;
     lbl_800AD55C.Unk7F004CA0(1);
-    lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) AConfirmLoadLevelState(rName.m_pBuffer));
+    lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rName.m_pBuffer));
 }

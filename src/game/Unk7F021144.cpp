@@ -5,6 +5,7 @@
 #include "toshi/TString16.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMatrix44.h"
+#include "game/PoolBlocks.h"
 
 TMatrix44 lbl_800ADA60(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 TMatrix44 lbl_800ADAA0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -45,7 +46,6 @@ public:
     TUnk7F0211C4Entry m_aEntries[12]; // 0x6c
 };
 
-extern TMemory::MemBlock *g_apPoolBlocks[2] __asm__("lbl_801361A0");
 extern const TWCHAR lbl_80045EEC[] __asm__("lbl_80045EEC");
 extern const TWCHAR lbl_80045F08[] __asm__("lbl_80045F08");
 extern const TWCHAR lbl_80045F34[] __asm__("lbl_80045F34");

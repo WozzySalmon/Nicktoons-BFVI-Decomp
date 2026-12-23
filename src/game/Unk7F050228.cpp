@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/TUnk7F05023C.h"
 #include "game/ABaseMenuState.h"
+#include "game/PoolBlocks.h"
 
 class TUnk7F072E50;
 
@@ -213,7 +214,7 @@ public:
 
 class AChoosePlayersState : public ABaseMenuState {
 public:
-    AChoosePlayersState() __asm__("fn_7F047ED0");
+    AChoosePlayersState() __asm__("__19AChoosePlayersState");
     TUINT8 m_aUnkPad[0xc];
 };
 
@@ -233,7 +234,6 @@ public:
 };
 
 extern void *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 void fn_7F0460C0(void *a_pUnk, void *a_pState) __asm__("fn_7F0460C0");
 void fn_7F073294(TUnk7F072E50 *a_pUnk) __asm__("fn_7F073294");
 void fn_7F05043C(TINT a_iId) __asm__("fn_7F05043C");
@@ -313,132 +313,132 @@ void fn_7F05043C(TINT a_iId)
     ABaseMenuState *pState = TNULL;
     switch (a_iId) {
     case 0x00:
-        pState = new (lbl_801361A0) AMainMenuState();
+        pState = new (g_apPoolBlocks[0]) AMainMenuState();
         break;
     case 0x02:
-        pState = new (lbl_801361A0) AOptionsMenuState();
+        pState = new (g_apPoolBlocks[0]) AOptionsMenuState();
         break;
     case 0x03:
-        pState = new (lbl_801361A0) AExtrasMenuState();
+        pState = new (g_apPoolBlocks[0]) AExtrasMenuState();
         break;
     case 0x04:
-        pState = new (lbl_801361A0) ACreditsMenuState();
+        pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
         break;
     case 0x06:
-        pState = new (lbl_801361A0) AInGamePauseState();
+        pState = new (g_apPoolBlocks[0]) AInGamePauseState();
         break;
     case 0x01:
     case 0x08:
-        pState = new (lbl_801361A0) ALoadGameMenuState();
+        pState = new (g_apPoolBlocks[0]) ALoadGameMenuState();
         break;
     case 0x09:
-        pState = new (lbl_801361A0) AInGameEnableAutosaveState();
+        pState = new (g_apPoolBlocks[0]) AInGameEnableAutosaveState();
         break;
     case 0x0a:
-        pState = new (lbl_801361A0) AInGameDisableAutosaveState();
+        pState = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         break;
     case 0x0b:
-        pState = new (lbl_801361A0) ACheckAutosaveMenuState();
+        pState = new (g_apPoolBlocks[0]) ACheckAutosaveMenuState();
         break;
     case 0x0c:
-        pState = new (lbl_801361A0) AInGameQuitState();
+        pState = new (g_apPoolBlocks[0]) AInGameQuitState();
         break;
     case 0x0d:
-        pState = new (lbl_801361A0) AInGameLeaveState();
+        pState = new (g_apPoolBlocks[0]) AInGameLeaveState();
         break;
     case 0x0e:
-        pState = new (lbl_801361A0) AReturnToBaseCampState();
+        pState = new (g_apPoolBlocks[0]) AReturnToBaseCampState();
         break;
     case 0x07:
     case 0x0f:
-        pState = new (lbl_801361A0) AAudioSettingsMenuState();
+        pState = new (g_apPoolBlocks[0]) AAudioSettingsMenuState();
         break;
     case 0x10:
-        pState = new (lbl_801361A0) AControllerHelpMenuState();
+        pState = new (g_apPoolBlocks[0]) AControllerHelpMenuState();
         break;
     case 0x11:
-        pState = new (lbl_801361A0) AArtMenuState();
+        pState = new (g_apPoolBlocks[0]) AArtMenuState();
         break;
     case 0x12:
-        pState = new (lbl_801361A0) AVideoMenuState();
+        pState = new (g_apPoolBlocks[0]) AVideoMenuState();
         break;
     case 0x15:
-        pState = new (lbl_801361A0) ACheatsEntryMenuState();
+        pState = new (g_apPoolBlocks[0]) ACheatsEntryMenuState();
         break;
     case 0x14:
     case 0x16:
-        pState = new (lbl_801361A0) ACheatsMenuState();
+        pState = new (g_apPoolBlocks[0]) ACheatsMenuState();
         break;
     case 0x1c:
-        pState = new (lbl_801361A0) AArtistMenuState();
+        pState = new (g_apPoolBlocks[0]) AArtistMenuState();
         break;
     case 0x1d:
-        pState = new (lbl_801361A0) ATestLevelSelectState();
+        pState = new (g_apPoolBlocks[0]) ATestLevelSelectState();
         break;
     case 0x17:
     case 0x2e:
-        pState = new (lbl_801361A0) AAct1MenuState();
+        pState = new (g_apPoolBlocks[0]) AAct1MenuState();
         break;
     case 0x18:
     case 0x2f:
-        pState = new (lbl_801361A0) AAct2MenuState();
+        pState = new (g_apPoolBlocks[0]) AAct2MenuState();
         break;
     case 0x19:
     case 0x30:
-        pState = new (lbl_801361A0) AAct3MenuState();
+        pState = new (g_apPoolBlocks[0]) AAct3MenuState();
         break;
     case 0x1a:
     case 0x31:
-        pState = new (lbl_801361A0) ABonus1MenuState();
+        pState = new (g_apPoolBlocks[0]) ABonus1MenuState();
         break;
     case 0x1b:
     case 0x32:
-        pState = new (lbl_801361A0) ABonus2MenuState();
+        pState = new (g_apPoolBlocks[0]) ABonus2MenuState();
         break;
     case 0x33:
-        pState = new (lbl_801361A0) TUnk7F043934();
+        pState = new (g_apPoolBlocks[0]) TUnk7F043934();
         break;
     case 0x1f:
-        pState = new (lbl_801361A0) ANewGameMenuState();
+        pState = new (g_apPoolBlocks[0]) ANewGameMenuState();
         break;
     case 0x20:
-        pState = new (lbl_801361A0) APreNewGameMenuState();
+        pState = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         break;
     case 0x21:
-        pState = new (lbl_801361A0) AConfirmCreateSaveGameMenuState();
+        pState = new (g_apPoolBlocks[0]) AConfirmCreateSaveGameMenuState();
         break;
     case 0x22:
-        pState = new (lbl_801361A0) AChangedMemCardConfirmSaveMenuState();
+        pState = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
         break;
     case 0x23:
-        pState = new (lbl_801361A0) AConfirmSaveGameMenuState();
+        pState = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         break;
     case 0x26:
-        pState = new (lbl_801361A0) ANewGameRestartMenuState();
+        pState = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
         break;
     case 0x24:
-        pState = new (lbl_801361A0) ACreateSaveGameMenuState();
+        pState = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         break;
     case 0x25:
-        pState = new (lbl_801361A0) ANewGameSaveMenuState();
+        pState = new (g_apPoolBlocks[0]) ANewGameSaveMenuState();
         break;
     case 0x27:
-        pState = new (lbl_801361A0) AFailedAutosaveMenuState();
+        pState = new (g_apPoolBlocks[0]) AFailedAutosaveMenuState();
         break;
     case 0x28:
-        pState = new (lbl_801361A0) APreLoadGameMenuState();
+        pState = new (g_apPoolBlocks[0]) APreLoadGameMenuState();
         break;
     case 0x2b:
-        pState = new (lbl_801361A0) ANoUsedSlotsMenuState();
+        pState = new (g_apPoolBlocks[0]) ANoUsedSlotsMenuState();
         break;
     case 0x2c:
-        pState = new (lbl_801361A0) AChoosePlayersState();
+        pState = new (g_apPoolBlocks[0]) AChoosePlayersState();
         break;
     case 0x2d:
-        pState = new (lbl_801361A0) AChoosePlayersState();
+        pState = new (g_apPoolBlocks[0]) AChoosePlayersState();
         break;
     case 0x35:
-        pState = new (lbl_801361A0) ABonusLevelObjectiveMenuState();
+        pState = new (g_apPoolBlocks[0]) ABonusLevelObjectiveMenuState();
         break;
     }
     pState->Unk7F050CE4(a_iId);

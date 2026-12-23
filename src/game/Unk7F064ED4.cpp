@@ -5,9 +5,9 @@
 #include "game/SaveLoadSKU.h"
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/TUnkStateMgr.h"
+#include "game/PoolBlocks.h"
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 class ACheckAutosaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -118,10 +118,10 @@ void ACheckAutosaveMenuState::OnInsertion()
 void ACheckAutosaveMenuState::OnRemoval()
 {
     if (m_iState == 3) {
-        AInGameEnableAutosaveState *pState = new (lbl_801361A0) AInGameEnableAutosaveState();
+        AInGameEnableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameEnableAutosaveState();
         pState->Unk7F050CE4(9);
     } else {
-        AInGameDisableAutosaveState *pState = new (lbl_801361A0) AInGameDisableAutosaveState();
+        AInGameDisableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         pState->Unk7F050CE4(10);
     }
     m_oUnk2C.Show();

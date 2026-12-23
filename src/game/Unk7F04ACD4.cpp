@@ -15,6 +15,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk801350BC.h"
+#include "game/PoolBlocks.h"
 
 class TUnk7F0694B0 : public TUnk7F18BD34 {
 public:
@@ -91,7 +92,6 @@ extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
@@ -351,7 +351,7 @@ void AEndLevelMenuState::OnRemoval()
         pMgr->Unk7F089424();
         lbl_80135138->m_iUnk74 = 1;
     } else if (lbl_801351E8->m_iUnk8 == 0) {
-        AMainMenuState *pState = new (lbl_801361A0) AMainMenuState();
+        AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
         pState->Unk7F050CE4(0);
     }
 

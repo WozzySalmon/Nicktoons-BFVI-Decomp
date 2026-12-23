@@ -30,6 +30,8 @@ public:
     TUnk80135098Slot *Unk7F00A9FC(TINT a_iIndex);
     void Unk7F00A854(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot);
     void Unk7F00A884(TVector2 *a_pOut, TUnk80135098Slot *a_pSlot);
+    // The number of controllers in use.
+    TINT Unk7F00A198() __asm__("fn_7F00A198");
     TINT Unk7F00A960(TINT a_iUnk) __asm__("fn_7F00A960");
     void Unk7F00A374(TINT a_iUnk);
     void Unk7F00A444(TINT a_iIndex, TINT a_iValue);

@@ -7,6 +7,7 @@
 #include "game/TUnk801350BC.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F06B4D4.h"
+#include "game/PoolBlocks.h"
 
 class TUnk7F06B25C {
 public:
@@ -112,7 +113,6 @@ extern TUnk7F04A278List *lbl_801351D0 __asm__("lbl_801351D0");
 extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F04A278StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
 
 class ABaseMenuState : public TObject {
 public:
@@ -284,7 +284,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
                     }
                 }
             }
-            lbl_801351C8->fn_7F0460C0(new (lbl_801361A0) AMovieState(pSelected, 1, 0, 0));
+            lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AMovieState(pSelected, 1, 0, 0));
         }
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);

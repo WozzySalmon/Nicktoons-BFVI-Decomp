@@ -6,6 +6,7 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
+#include "game/PoolBlocks.h"
 
 class TUnk7F043934Res {
 public:
@@ -48,8 +49,6 @@ public:
 
 extern TUnk7F043934Global *lbl_80135224 __asm__("lbl_80135224");
 
-extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
-
 void fn_7F044EB0() __asm__("fn_7F044EB0");
 
 void fn_7F045014() __asm__("fn_7F045014");
@@ -83,15 +82,15 @@ void TUnk7F043934::OnRemoval()
     switch (m_iUnk159C) {
     case 1:
         fn_7F044EB0();
-        (new (lbl_801361A0) ATestLevelSelectState())->Unk7F050CE4(0x1d);
+        (new (g_apPoolBlocks[0]) ATestLevelSelectState())->Unk7F050CE4(0x1d);
         break;
     case 0:
         fn_7F044EB0();
-        (new (lbl_801361A0) AArtistMenuState())->Unk7F050CE4(0x1c);
+        (new (g_apPoolBlocks[0]) AArtistMenuState())->Unk7F050CE4(0x1c);
         break;
     case 2:
         fn_7F044EB0();
-        (new (lbl_801361A0) AMainMenuState())->Unk7F050CE4(0);
+        (new (g_apPoolBlocks[0]) AMainMenuState())->Unk7F050CE4(0);
         break;
     default:
         fn_7F044EB0();
