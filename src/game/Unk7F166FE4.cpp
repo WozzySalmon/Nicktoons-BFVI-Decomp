@@ -41,3 +41,10 @@ void TUnk7F166FE4::Tick(TFLOAT a_fDeltaTime)
     }
     m_oEntities.Clear();
 }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT TUnk7F166FE4_Stripped()
+{
+    return -1.0f;
+}

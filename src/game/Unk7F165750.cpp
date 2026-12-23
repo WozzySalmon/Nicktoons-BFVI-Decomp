@@ -61,3 +61,10 @@ void TUnk7F165750::Update(TFLOAT a_fDeltaTime)
         }
     }
 }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT TUnk7F165750_Stripped()
+{
+    return -1.0f;
+}
