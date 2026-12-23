@@ -198,7 +198,7 @@ public:
 
 class TUnk7F0DF6CC {
 public:
-    TUnk7F0DF6CC(ARockMonster *a_pOwner) __asm__("fn_7F0DF6CC");
+    TUnk7F0DF6CC(ARockMonster *a_pOwner) __asm__("__21ARockMonsterBehaviourP11ABaseEntity");
     TBOOL Unk7F15FBAC() __asm__("HasEnemies__C12AAIBehaviour");
 
     TUINT8 m_aUnk[0x100];
@@ -206,7 +206,7 @@ public:
 
 class TUnk7F0DFC54 {
 public:
-    TUnk7F0DFC54(ARockMonster *a_pOwner) __asm__("fn_7F0DFC54");
+    TUnk7F0DFC54(ARockMonster *a_pOwner) __asm__("__20ARockMonsterScheduleP11ABaseEntity");
 
     TUINT8 m_aUnk[0x60];
 };

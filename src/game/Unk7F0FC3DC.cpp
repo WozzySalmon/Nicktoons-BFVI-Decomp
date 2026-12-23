@@ -1,12 +1,127 @@
-// Seeded unit game/Unk7F0FC3DC.cpp (remaining functions are still original bytes).
-
+// An AVegieBrute: its behaviour (AVegieBruteBehaviour).
 #include <new>
-#include "toshi/Defines.h"
+#include "game/AVegieBruteBehaviour.h"
+#include "game/APlayerEntity.h"
 
-class TUnk7F0FC3DC {
-public:
-    TUINT32 Unk7F0FCA54() const __asm__("fn_7F0FCA54");
-    TUINT32 m_uiUnk00;
-};
+AVegieBruteBehaviour::AVegieBruteBehaviour(ABaseEntity *a_pEntity)
+    : AFuriousFloraBehaviour(a_pEntity),
+      m_iNumRecoils(0)
+{
+}
 
-TUINT32 TUnk7F0FC3DC::Unk7F0FCA54() const { return m_uiUnk00; }
+AVegieBruteBehaviour::~AVegieBruteBehaviour() {}
+
+void AVegieBruteBehaviour::Unk7F0C4B90()
+{
+    AEnemyBehaviour::Unk7F0C4B90();
+    m_iNumRecoils = 0;
+}
+
+void AVegieBruteBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
+{
+    AEnemyBehaviour::JustBeenAttacked(a_pAttacker);
+    if ((a_pAttacker->GetFlags() & 0x10) && m_pSchedule->GetActiveSchedule() == BASESCHEDULE_Recoil) {
+        m_iNumRecoils++;
+        if (m_iNumRecoils + 1 >= GetData()->m_iMaxRecoils)
+            m_pSchedule->StartSchedule(AVegieBruteSchedule::VEGIEBRUTESCHEDULE_BlockCounter);
+    }
+}
+
+void AVegieBruteBehaviour::BeenAttackedTimedout()
+{
+    AAIBehaviour::BeenAttackedTimedout();
+    m_iNumRecoils = 0;
+}
+
+TINT AVegieBruteBehaviour::GetIdleType() { return GetData()->m_iIdleType; }
+
+TINT AVegieBruteBehaviour::GetAttackType() { return GetData()->m_iAttackType; }
+
+TINT AVegieBruteBehaviour::GetAttackedType() { return GetData()->m_iAttackedType; }
+
+TINT AVegieBruteBehaviour::GetSelectEnemyType() { return GetData()->m_iSelectEnemyType; }
+
+TINT AVegieBruteBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMaxMobSquadSize; }
+
+TINT AVegieBruteBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange)
+{
+    if (m_pSelectedEnemy && ((APlayerEntity *)m_pSelectedEnemy)->Unk82()) {
+        if (a_bSet)
+            m_iAttackType = 0;
+        return m_iAttackType;
+    }
+    return AFuriousFloraBehaviour::ChooseAttack(a_rcPosition, a_bSet, a_bChooseRange);
+}
+
+TBOOL AVegieBruteBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
+{
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 0:
+        *a_pMin = GetData()->m_fChooseAttackRange0Min;
+        *a_pMax = GetData()->m_fChooseAttackRange0Max;
+        return TTRUE;
+    case 1:
+        *a_pMin = GetData()->m_fChooseAttackRange1Min;
+        *a_pMax = GetData()->m_fChooseAttackRange1Max;
+        return TTRUE;
+    default:
+        return AFuriousFloraBehaviour::GetChooseAttackRange(a_pMin, a_pMax, a_iAttackType);
+    }
+}
+
+TBOOL AVegieBruteBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
+{
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 0:
+        *a_pMin = GetData()->m_fAttackRange0Min;
+        *a_pMax = GetData()->m_fAttackRange0Max;
+        return TTRUE;
+    case 1:
+        *a_pMin = GetData()->m_fAttackRange1Min;
+        *a_pMax = GetData()->m_fAttackRange1Max;
+        return TTRUE;
+    default:
+        return AFuriousFloraBehaviour::GetAttackRange(a_pMin, a_pMax, a_iAttackType);
+    }
+}
+
+TFLOAT AVegieBruteBehaviour::GetAttackRangeOptimal()
+{
+    switch (m_iAttackType) {
+    case 0:
+        return GetData()->m_fAttackRangeOptimal0;
+    case 1:
+        return GetData()->m_fAttackRangeOptimal1;
+    default:
+        return AFuriousFloraBehaviour::GetAttackRangeOptimal();
+    }
+}
+
+TFLOAT AVegieBruteBehaviour::GetLOSMemoryTime() { return GetData()->m_fLOSMemoryTime; }
+
+TFLOAT AVegieBruteBehaviour::GetAttackedTimeOut() { return GetData()->m_fAttackedTimeOut; }
+
+TFLOAT AVegieBruteBehaviour::GetBeenAttackedTime() { return GetData()->m_fBeenAttackedTime; }
+
+TINT AVegieBruteBehaviour::GetMobBehaviourType() { return GetData()->m_iMobBehaviourType; }
+
+void AVegieBruteBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
+{
+    *a_pUnk1 = GetData()->m_afThreat[0];
+    *a_pUnk2 = GetData()->m_afThreat[4];
+    *a_pUnk3 = GetData()->m_afThreat[1];
+    *a_pUnk4 = GetData()->m_afThreat[5];
+    *a_pUnk5 = GetData()->m_afThreat[2];
+    *a_pUnk6 = GetData()->m_afThreat[3];
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AVegieBruteBehaviour_Stripped()
+{
+    return -1.0f;
+}

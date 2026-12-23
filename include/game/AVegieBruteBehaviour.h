@@ -1,0 +1,99 @@
+#ifndef GAME_AVEGIEBRUTEBEHAVIOUR_H
+#define GAME_AVEGIEBRUTEBEHAVIOUR_H
+
+#include "game/AFuriousFloraBehaviour.h"
+
+// The data of an AVegieBrute.
+struct AVegieBruteData {
+    TUINT8 m_aUnk00[0x20];
+    TINT m_iMaxRecoils; // 0x20
+    TUINT8 m_aUnk24[0x4];
+    TFLOAT m_fLOSMemoryTime; // 0x28
+    TFLOAT m_fAttackedTimeOut; // 0x2C
+    TFLOAT m_fBeenAttackedTime; // 0x30
+    TUINT8 m_aUnk34[0x10];
+    TINT m_iSelectEnemyType; // 0x44
+    TINT m_iMaxMobSquadSize; // 0x48
+    TUINT8 m_aUnk4C[0x4];
+    TINT m_iMobBehaviourType; // 0x50
+    TFLOAT m_afThreat[6]; // 0x54
+    TINT m_iIdleType; // 0x6C
+    TINT m_iAttackType; // 0x70
+    TINT m_iAttackedType; // 0x74
+    TUINT8 m_aUnk78[0xC];
+    TFLOAT m_fChooseAttackRange0Min; // 0x84
+    TFLOAT m_fChooseAttackRange0Max; // 0x88
+    TFLOAT m_fAttackRange0Min; // 0x8C
+    TFLOAT m_fAttackRange0Max; // 0x90
+    TFLOAT m_fAttackRangeOptimal0; // 0x94
+    TFLOAT m_fAttackRecoverTime0; // 0x98
+    TUINT8 m_aUnk9C[0x4];
+    TFLOAT m_fChooseAttackRange1Min; // 0xA0
+    TFLOAT m_fChooseAttackRange1Max; // 0xA4
+    TFLOAT m_fAttackRange1Min; // 0xA8
+    TFLOAT m_fAttackRange1Max; // 0xAC
+    TFLOAT m_fAttackRangeOptimal1; // 0xB0
+    TFLOAT m_fAttackRecoverTime1; // 0xB4
+    TUINT8 m_aUnkB8[0x24];
+    TFLOAT m_fAttackRecoverTime2; // 0xDC
+};
+
+// Its behaviour (code in game/Unk7F0FC3DC.cpp).
+class AVegieBruteBehaviour : public AFuriousFloraBehaviour {
+public:
+    AVegieBruteBehaviour(ABaseEntity *a_pEntity);
+    virtual ~AVegieBruteBehaviour();
+    virtual void Unk7F0C4B90();
+    virtual TINT ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange);
+    virtual void JustBeenAttacked(ABaseEntity *a_pAttacker);
+    virtual void BeenAttackedTimedout();
+    virtual TFLOAT GetLOSMemoryTime();
+    virtual TFLOAT GetAttackedTimeOut();
+    virtual TFLOAT GetBeenAttackedTime();
+    virtual TBOOL GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TBOOL GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TFLOAT GetAttackRangeOptimal();
+    virtual TINT GetSelectEnemyType();
+    virtual TINT GetIdleType();
+    virtual TINT GetAttackType();
+    virtual TINT GetAttackedType();
+    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual TINT GetMaxMobSquadSize();
+    virtual TINT GetMobBehaviourType();
+
+    TINT m_iNumRecoils; // 0xF0: since it was last left alone
+
+    AVegieBruteData *GetData() const TSTRIPPED;
+};
+
+inline AVegieBruteData *AVegieBruteBehaviour::GetData() const { return (AVegieBruteData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+// Its schedules (code in game/Unk7F0FC8CC.cpp).
+class AVegieBruteSchedule : public AFuriousFloraSchedule {
+public:
+    enum {
+        VEGIEBRUTESCHEDULE_BlockCounter = 50
+    };
+
+    enum {
+        TASK_BlockCounter = 44
+    };
+
+    AVegieBruteSchedule(ABaseEntity *a_pEntity);
+    virtual ~AVegieBruteSchedule();
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
+    virtual TBOOL StartTask(TINT a_eTask);
+    virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime);
+    virtual TFLOAT GetAttackRecoverTime();
+
+    ACharEntity *GetVegieBrute() const;
+    static void InitialiseStatic();
+
+    static const TScheduleTask ms_aBlockCounter[];
+
+    AVegieBruteData *GetData() const TSTRIPPED;
+};
+
+inline AVegieBruteData *AVegieBruteSchedule::GetData() const { return (AVegieBruteData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+#endif

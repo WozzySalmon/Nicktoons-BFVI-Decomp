@@ -19,13 +19,13 @@ class AFuriousFlora;
 
 class TUnk7F0E31D0 {
 public:
-    TUnk7F0E31D0(AFuriousFlora *a_pOwner) __asm__("__12TUnk7F0E31D0P18TUnk7F0E31D0Entity");
+    TUnk7F0E31D0(AFuriousFlora *a_pOwner) __asm__("__22AFuriousFloraBehaviourP11ABaseEntity");
     TUINT8 m_aUnk[0xf0];
 };
 
 class TUnk7F0E35B8 {
 public:
-    TUnk7F0E35B8(AFuriousFlora *a_pOwner) __asm__("__12TUnk7F0E35B8");
+    TUnk7F0E35B8(AFuriousFlora *a_pOwner) __asm__("__21AFuriousFloraScheduleP11ABaseEntity");
     TUINT8 m_aUnk[0x4c];
 };
 

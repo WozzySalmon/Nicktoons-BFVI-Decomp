@@ -64,6 +64,7 @@ public:
     virtual void Unk7F0C29BC(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
 
+    TINT GetState() const TSTRIPPED;
     const TMatrix44 &GetTransform() const TSTRIPPED;
     const TVector4 &GetPosition() const TSTRIPPED;
     const TVector4 &GetHalfSize() const TSTRIPPED;
@@ -116,6 +117,7 @@ public:
     TUnk7F0C7868::Cube *m_pOctreeCube; // where it is in the octree
 };
 
+inline TINT ABaseEntity::GetState() const { return m_iUnk0C; }
 inline const TMatrix44 &ABaseEntity::GetTransform() const { return m_oMatrix; }
 inline const TVector4 &ABaseEntity::GetPosition() const { return GetTransform().GetTranslation(); }
 inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }

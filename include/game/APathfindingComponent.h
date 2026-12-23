@@ -49,6 +49,8 @@ public:
     // Can it jump now?
     TBOOL CanJump() const TSTRIPPED;
     TINT GetCollisionFlags() const TSTRIPPED;
+    // AAIMoveProbe's, with a_iFlags from now on.
+    TINT CheckGroundMove(const TVector4 &a_rcStart, TVector4 &a_rvGoal, TINT a_iFlags) TSTRIPPED;
     TUnk7F0BE9A4 *GetMotor() const TSTRIPPED;
     AAIMoveProbe *GetMoveProbe() const TSTRIPPED;
     AAISteer *GetSteer() const TSTRIPPED;
@@ -90,6 +92,12 @@ inline TBOOL APathfindingComponent::CanJump() const
 inline TINT APathfindingComponent::GetCollisionFlags() const
 {
     return m_iCollisionFlags;
+}
+
+inline TINT APathfindingComponent::CheckGroundMove(const TVector4 &a_rcStart, TVector4 &a_rvGoal, TINT a_iFlags)
+{
+    m_iCollisionFlags = a_iFlags;
+    return m_pMoveProbe->CheckGroundMove(a_rcStart, a_rvGoal, a_iFlags);
 }
 
 inline TUnk7F0BE9A4 *APathfindingComponent::GetMotor() const

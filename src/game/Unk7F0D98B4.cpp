@@ -1,0 +1,92 @@
+// The ASandMonster: its schedules (ASandMonsterSchedule).
+#include <new>
+#include "game/ASandMonsterBehaviour.h"
+
+TScheduleTable<2> lbl_800CD624;
+
+ASandMonsterSchedule::ASandMonsterSchedule(ABaseEntity *a_pEntity)
+    : ASandGruntSchedule(a_pEntity)
+{
+}
+
+ASandMonsterSchedule::~ASandMonsterSchedule() {}
+
+const TScheduleTask ASandMonsterSchedule::ms_aStunned[] = { { TASK_Stunned, -1.0f } };
+const TScheduleTask ASandMonsterSchedule::ms_aBlockMelee[] = { { TASK_BlockMelee, -1.0f } };
+
+void ASandMonsterSchedule::InitialiseStatic()
+{
+    lbl_800CD624.m_iBase = SANDMONSTERSCHEDULE_Stunned;
+    lbl_800CD624.m_aEntries[SANDMONSTERSCHEDULE_Stunned - lbl_800CD624.m_iBase].Set(SANDMONSTERSCHEDULE_Stunned, ms_aStunned, 1, 6,
+        "SANDMONSTERSCHEDULE_Stunned");
+    lbl_800CD624.m_aEntries[SANDMONSTERSCHEDULE_BlockMelee - lbl_800CD624.m_iBase].Set(SANDMONSTERSCHEDULE_BlockMelee, ms_aBlockMelee, 1, 5,
+        "SANDMONSTERSCHEDULE_BlockMelee");
+}
+
+TBOOL ASandMonsterSchedule::StartTask(TINT a_eTask)
+{
+    switch (a_eTask) {
+    case TASK_Stunned:
+    case TASK_BlockMelee:
+        GetEnemy()->StartStatesForTask(a_eTask);
+        break;
+    case 9:
+        OverrideTaskTime(GetData()->m_fUnk44);
+        return ASandGruntSchedule::StartTask(9);
+    default:
+        return ASandGruntSchedule::StartTask(a_eTask);
+    }
+    return TTRUE;
+}
+
+void ASandMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
+{
+    switch (a_eTask) {
+    case TASK_Stunned:
+    case TASK_BlockMelee:
+        if (GetEnemy()->HasFinishedTask(a_eTask))
+            OnTaskFinished(a_eTask, TFALSE);
+        break;
+    default:
+        ASandGruntSchedule::UpdateTask(a_eTask, a_fDeltaTime);
+        break;
+    }
+}
+
+TFLOAT ASandMonsterSchedule::GetAttackRecoverTime()
+{
+    switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
+    case 0:
+        return GetData()->m_fAttackRecoverTime;
+    default:
+        return ASandGruntSchedule::GetAttackRecoverTime();
+    }
+}
+
+TFLOAT ASandMonsterSchedule::GetGotoAttackTimeLimit() { return GetData()->m_fGotoAttackTimeLimit; }
+
+TFLOAT ASandMonsterSchedule::GetGotoAttackTimeUpdate() { return GetData()->m_fGotoAttackTimeUpdate; }
+
+TBOOL ASandMonsterSchedule::CanScheduleInterrupt(TINT a_eSchedule)
+{
+    if (a_eSchedule == ENEMYSCHEDULE_Fall && GetActiveSchedule() == BASESCHEDULE_Attack && m_pEnemyBehaviour->GetCurrentAttackType() == 0)
+        return TFALSE;
+    return AAISchedule::CanScheduleInterrupt(a_eSchedule);
+}
+
+TScheduleEntry *ASandMonsterSchedule::TranslateSchedule(TINT a_eSchedule)
+{
+    TBOOL bInRange = TFALSE;
+    if (a_eSchedule >= lbl_800CD624.m_iBase)
+        bInRange = a_eSchedule < lbl_800CD624.m_iBase + 2;
+    if (bInRange)
+        return &lbl_800CD624.m_aEntries[a_eSchedule - lbl_800CD624.m_iBase];
+    return ASandGruntSchedule::TranslateSchedule(a_eSchedule);
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ASandMonsterSchedule_Stripped()
+{
+    return -1.0f;
+}

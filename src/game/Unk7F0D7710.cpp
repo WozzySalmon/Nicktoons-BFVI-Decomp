@@ -50,13 +50,13 @@ class ASandMonster;
 
 class TUnk7F0D93E4 {
 public:
-    TUnk7F0D93E4(ASandMonster *a_pOwner) __asm__("fn_7F0D93E4");
+    TUnk7F0D93E4(ASandMonster *a_pOwner) __asm__("__21ASandMonsterBehaviourP11ABaseEntity");
     TUINT8 m_aUnk[0xF0];
 };
 
 class TUnk7F0D98B4 {
 public:
-    TUnk7F0D98B4(ASandMonster *a_pOwner) __asm__("fn_7F0D98B4");
+    TUnk7F0D98B4(ASandMonster *a_pOwner) __asm__("__20ASandMonsterScheduleP11ABaseEntity");
     TUINT8 m_aUnk[0x4C];
 };
 

@@ -1,0 +1,78 @@
+// An AVegieBrute: its schedules (AVegieBruteSchedule).
+#include <new>
+#include "game/AVegieBruteBehaviour.h"
+
+TScheduleTable<1> lbl_800CDD00;
+
+AVegieBruteSchedule::AVegieBruteSchedule(ABaseEntity *a_pEntity)
+    : AFuriousFloraSchedule(a_pEntity)
+{
+}
+
+AVegieBruteSchedule::~AVegieBruteSchedule() {}
+
+const TScheduleTask AVegieBruteSchedule::ms_aBlockCounter[] = { { 5, 0.0f }, { 16, -1.0f }, { TASK_BlockCounter, -1.0f }, { 12, -1.0f } };
+
+void AVegieBruteSchedule::InitialiseStatic()
+{
+    lbl_800CDD00.m_iBase = VEGIEBRUTESCHEDULE_BlockCounter;
+    lbl_800CDD00.m_aEntries[VEGIEBRUTESCHEDULE_BlockCounter - lbl_800CDD00.m_iBase].Set(VEGIEBRUTESCHEDULE_BlockCounter, ms_aBlockCounter, 4, 5,
+        "VEGIEBRUTESCHEDULE_BlockCounter");
+}
+
+TBOOL AVegieBruteSchedule::StartTask(TINT a_eTask)
+{
+    switch (a_eTask) {
+    case TASK_BlockCounter:
+        GetVegieBrute()->StartStatesForTask(TASK_BlockCounter);
+        return TTRUE;
+    default:
+        return AEnemySchedule::StartTask(a_eTask);
+    }
+}
+
+void AVegieBruteSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
+{
+    switch (a_eTask) {
+    case TASK_BlockCounter:
+        if (((AEnemyBehaviourOwner *)GetVegieBrute())->HasFinishedTask(TASK_BlockCounter))
+            OnTaskFinished(TASK_BlockCounter, TFALSE);
+        break;
+    default:
+        AFuriousFloraSchedule::UpdateTask(a_eTask, a_fDeltaTime);
+        break;
+    }
+}
+
+ACharEntity *AVegieBruteSchedule::GetVegieBrute() const { return (ACharEntity *)m_pOwner; }
+
+TFLOAT AVegieBruteSchedule::GetAttackRecoverTime()
+{
+    switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
+    case 0:
+        return GetData()->m_fAttackRecoverTime0;
+    case 1:
+        return GetData()->m_fAttackRecoverTime1;
+    case 2:
+        return GetData()->m_fAttackRecoverTime2;
+    default:
+        return AFuriousFloraSchedule::GetAttackRecoverTime();
+    }
+}
+
+TScheduleEntry *AVegieBruteSchedule::TranslateSchedule(TINT a_eSchedule)
+{
+    TBOOL bInRange = TFALSE;
+    if (a_eSchedule >= lbl_800CDD00.m_iBase)
+        bInRange = a_eSchedule < lbl_800CDD00.m_iBase + 1;
+    if (bInRange)
+        return &lbl_800CDD00.m_aEntries[a_eSchedule - lbl_800CDD00.m_iBase];
+    return AFuriousFloraSchedule::TranslateSchedule(a_eSchedule);
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AVegieBruteSchedule_Stripped()
+{
+    return -1.0f;
+}

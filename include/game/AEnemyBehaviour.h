@@ -56,6 +56,22 @@ public:
     virtual void Unk89();
     virtual TBOOL Unk90();
     virtual TBOOL CanChangeEnemy();
+    virtual void Unk93();
+    virtual void Unk94();
+    virtual void Unk95();
+    virtual void Unk96();
+    virtual void Unk97();
+    virtual void Unk98();
+    virtual void Unk99();
+    virtual void Unk100();
+    virtual void Unk101();
+    virtual void Unk102();
+    virtual void Unk103();
+    virtual void Unk104();
+    virtual void Unk105();
+    virtual void Unk106();
+    virtual void Unk107();
+    virtual TFLOAT Unk108(); // how fast it comes out
 
     TVector4 Unk7F0CEC4C() __asm__("fn_7F0CEC4C");
     // Where it should go back to, VEC_ZERO for nowhere.
@@ -66,9 +82,12 @@ public:
     // Whether it is on the way to the last point of its path; goes on to the next.
     TBOOL Unk7F0CEF48() __asm__("fn_7F0CEF48");
     void Unk7F0CEF04() __asm__("Unk7F0CEF04__6AEnemy");
+    void Unk7F0CDBE8() __asm__("fn_7F0CDBE8");
     TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;
 
-    TUINT8 m_aUnk170[0x2C];
+    TUINT8 m_aUnk170[0x20];
+    TFLOAT m_fJumpTime; // 0x190
+    TUINT8 m_aUnk194[0x8];
     TFLOAT m_fClosestEnemyDist; // 0x19C
 };
 

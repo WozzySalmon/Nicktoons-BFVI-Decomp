@@ -1,92 +1,147 @@
-// Registers class AVolcanicGruntMelee.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// The ARockMonster: its behaviour (ARockMonsterBehaviour).
 #include <new>
-#include "toshi/TObject.h"
+#include "game/ARockMonsterBehaviour.h"
 
-class ASandGruntMelee : public TObject {
-public:
-    virtual ~ASandGruntMelee();
-    static TClass ms_oClass;
-};
+ARockMonsterBehaviour::ARockMonsterBehaviour(ABaseEntity *a_pEntity)
+    : AEnemyBehaviour(a_pEntity),
+      m_iNumRecoils(0)
+{
+}
 
-class TUnk7F0E0980;
+ARockMonsterBehaviour::~ARockMonsterBehaviour() {}
 
-class TUnk7F0E09A0 {
-public:
-    TUINT8 m_aUnk00[0x4];
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    TUINT8 m_aUnk0C[0x4];
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TUINT8 *m_pUnk20;
-    TUINT8 m_aUnk24[0x18];
-    TFLOAT m_fUnk3C;
-    TUINT8 m_aUnk40[0x8];
-    TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[0x20];
-    TINT m_iUnk6C;
-};
+void ARockMonsterBehaviour::Unk7F0C4B90()
+{
+    AEnemyBehaviour::Unk7F0C4B90();
+    m_iNumRecoils = 0;
+}
 
-class TUnk7F0E0980 {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F0E09A0 *m_pUnk14;
-};
+void ARockMonsterBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
+{
+    switch (a_eSchedule) {
+    case BASESCHEDULE_Attack:
+        GetEnemyOwner()->Unk7F0CDBE8();
+        AEnemyBehaviour::OnScheduleFinished(BASESCHEDULE_Attack, a_iResult);
+        break;
+    case BASESCHEDULE_Block:
+        m_pSchedule->StartSchedule(BASESCHEDULE_Flee);
+        break;
+    default:
+        AAIBehaviour::OnScheduleFinished(a_eSchedule, a_iResult);
+        break;
+    }
+}
 
-class AVolcanicGruntMelee : public ASandGruntMelee {
-    TDECLARE_CLASS();
+void ARockMonsterBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
+{
+    AEnemyBehaviour::JustBeenAttacked(a_pAttacker);
+    if ((a_pAttacker->GetFlags() & 0x10) && m_pSchedule->GetActiveSchedule() == BASESCHEDULE_Recoil) {
+        m_iNumRecoils++;
+        if (m_iNumRecoils + 1 >= GetData()->m_iMaxRecoils)
+            m_pSchedule->StartSchedule(BASESCHEDULE_Block);
+    }
+}
 
-public:
-    virtual ~AVolcanicGruntMelee();
+void ARockMonsterBehaviour::BeenAttackedTimedout()
+{
+    AAIBehaviour::BeenAttackedTimedout();
+    m_iNumRecoils = 0;
+}
 
-    AVolcanicGruntMelee() __asm__("fn_7F0E06E8");
+TINT ARockMonsterBehaviour::GetIdleType() { return GetData()->m_iIdleType; }
 
-    virtual TINT Unk7F0E0980();
-    virtual TINT Unk7F0E0990();
-    virtual TFLOAT Unk7F0E09A0();
-    virtual TFLOAT Unk7F0E09B0();
-    virtual TFLOAT Unk7F0E09C0();
-    virtual TINT Unk7F0E09D0();
-    virtual TFLOAT Unk7F0E09E0();
-    virtual TFLOAT Unk7F0E09F0();
-    virtual TFLOAT Unk7F0E0A00();
-    virtual TINT Unk7F0E0AAC();
+TINT ARockMonsterBehaviour::GetAttackType() { return GetData()->m_iAttackType; }
 
-    TUINT8 m_aUnk04[0x74];
-    TUnk7F0E0980 *m_pUnk78;
-    TUINT8 m_aUnk7C[0x1b4];
-};
+TINT ARockMonsterBehaviour::GetAttackedType() { return GetData()->m_iAttackedType; }
 
-class TUnk7F0DF6CC {
-public:
-    TINT Unk7F0DF8D0();
+TINT ARockMonsterBehaviour::GetSelectEnemyType() { return GetData()->m_iSelectEnemyType; }
 
-    AVolcanicGruntMelee *m_pUnk00;
-};
+TBOOL ARockMonsterBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
+{
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 0:
+        *a_pMin = GetData()->m_fChooseAttackRange0Min;
+        *a_pMax = GetData()->m_fChooseAttackRange0Max;
+        return TTRUE;
+    case 2:
+        *a_pMin = GetData()->m_fChooseAttackRange2Min;
+        *a_pMax = GetData()->m_fChooseAttackRange2Max;
+        return TTRUE;
+    default:
+        return AAIBehaviour::GetChooseAttackRange(a_pMin, a_pMax, a_iAttackType);
+    }
+}
 
-TClass *AVolcanicGruntMelee::GetClass() const { return &ms_oClass; }
-TObject *AVolcanicGruntMelee::CreateTObject() { return (TObject *)new AVolcanicGruntMelee(); }
-TObject *AVolcanicGruntMelee::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVolcanicGruntMelee(); }
-void AVolcanicGruntMelee::InitialiseClass() {}
-void AVolcanicGruntMelee::DeinitialiseClass() {}
-TClass AVolcanicGruntMelee::ms_oClass("AVolcanicGruntMelee", &ASandGruntMelee::ms_oClass, AVolcanicGruntMelee::CreateTObject, AVolcanicGruntMelee::CreateTObjectInPlace,
-                       AVolcanicGruntMelee::InitialiseClass, AVolcanicGruntMelee::DeinitialiseClass, 0x10000,
-                       sizeof(AVolcanicGruntMelee), 16);
+TBOOL ARockMonsterBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
+{
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 0:
+        *a_pMin = GetData()->m_fAttackRange0Min;
+        *a_pMax = GetData()->m_fAttackRange0Max;
+        return TTRUE;
+    case 2:
+        *a_pMin = GetData()->m_fAttackRange2Min;
+        *a_pMax = GetData()->m_fAttackRange2Max;
+        return TTRUE;
+    default:
+        return AAIBehaviour::GetAttackRange(a_pMin, a_pMax, a_iAttackType);
+    }
+}
 
-AVolcanicGruntMelee::~AVolcanicGruntMelee() {}
+TFLOAT ARockMonsterBehaviour::GetAttackRangeOptimal()
+{
+    switch (m_iAttackType) {
+    case 0:
+        return GetData()->m_fAttackRangeOptimal0;
+    case 2:
+        return GetData()->m_fAttackRangeOptimal2;
+    default:
+        return AAIBehaviour::GetAttackRangeOptimal();
+    }
+}
 
-TINT AVolcanicGruntMelee::Unk7F0E0980() { return m_pUnk78->m_pUnk14->m_iUnk04; }
-TINT AVolcanicGruntMelee::Unk7F0E0990() { return m_pUnk78->m_pUnk14->m_iUnk08; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09A0() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09B0() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09C0() { return m_pUnk78->m_pUnk14->m_fUnk10; }
-TINT AVolcanicGruntMelee::Unk7F0E09D0() { return (TINT)m_pUnk78->m_pUnk14->m_pUnk20; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09E0() { return m_pUnk78->m_pUnk14->m_fUnk48; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09F0() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E0A00() { return m_pUnk78->m_pUnk14->m_fUnk3C * m_pUnk78->m_pUnk14->m_fUnk3C; }
-TINT AVolcanicGruntMelee::Unk7F0E0AAC() { return 7; }
+TFLOAT ARockMonsterBehaviour::GetLOSMemoryTime() { return GetData()->m_fLOSMemoryTime; }
 
-TINT TUnk7F0DF6CC::Unk7F0DF8D0() { return m_pUnk00->m_pUnk78->m_pUnk14->m_iUnk6C; }
+TFLOAT ARockMonsterBehaviour::GetAttackedTimeOut() { return GetData()->m_fAttackedTimeOut; }
+
+TFLOAT ARockMonsterBehaviour::GetBeenAttackedTime() { return GetData()->m_fBeenAttackedTime; }
+
+TINT ARockMonsterBehaviour::GetMobBehaviourType() { return GetData()->m_iMobBehaviourType; }
+
+void ARockMonsterBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
+{
+    *a_pUnk1 = GetData()->m_afThreat[0];
+    *a_pUnk2 = GetData()->m_afThreat[4];
+    *a_pUnk3 = GetData()->m_afThreat[1];
+    *a_pUnk4 = GetData()->m_afThreat[5];
+    *a_pUnk5 = GetData()->m_afThreat[2];
+    *a_pUnk6 = GetData()->m_afThreat[3];
+}
+
+TINT ARockMonsterBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange)
+{
+    TINT iType = AAIBehaviour::ChooseAttack(a_rcPosition, a_bSet, a_bChooseRange);
+    TBOOL bMelee = TFALSE;
+    if (iType == 2) {
+        if (Unk7F0D0410(BASESCHEDULE_Attack, TNULL) > 0 && m_iSurroundResult != SURROUNDRESULT_Found)
+            bMelee = TTRUE;
+        bMelee = bMelee || ((ARockMonsterOwner *)m_pOwner)->m_iUnk1FC > 3;
+    }
+    if (bMelee) {
+        iType = 0;
+        if (a_bSet)
+            m_iAttackType = 0;
+    }
+    return iType;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ARockMonsterBehaviour_Stripped()
+{
+    return -1.0f;
+}
