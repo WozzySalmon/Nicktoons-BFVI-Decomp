@@ -16,6 +16,7 @@
 #include "game/ALoadLevelState.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk801352EC.h"
+#include "game/TUnk7F087668.h"
 
 extern TUINT8 lbl_8007C404[];
 
@@ -27,22 +28,12 @@ extern TINT lbl_801352FC;
 extern TINT lbl_801352E8;
 
 
-class TUnk7F087668;
-extern TUnk7F087668 *lbl_801352C0;
 
 class TUnk7F087060 {
 public:
     ~TUnk7F087060();
 };
 
-class TUnk7F087668 {
-public:
-    TUnk7F087668(const TCHAR *a_szPath);
-
-    void *m_pUnk00;
-    void *m_pLocaleStrings;
-    TTRB *m_pTRB;
-};
 
 class TUnk7F0A79E0 {
 public:

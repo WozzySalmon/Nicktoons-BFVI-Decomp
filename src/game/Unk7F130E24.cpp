@@ -19,6 +19,9 @@
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
+// The camera manager. As an array (like g_apPoolBlocks): the compiler then
+// keeps the read in Finish after the store before it, as in the original.
+extern TUnk80135134 *g_apCameraManager[1] __asm__("lbl_80135134");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 TDEFINE_CLASS(APropWalkTo, APropTrigger, 0x10000, 16);
@@ -116,7 +119,8 @@ void APropWalkTo::Trigger()
                     m_apPlayers[i]->Unk7F0FF9CC(2);
             }
             m_apPlayers[i]->StartMoved(m_bWalk);
-            TVector4 vPosition = m_apPaths[i]->GetPoint(m_aiPoints[i]).m_pUnk08->m_vUnk30;
+            TUnk80135554Path *pPath = m_apPaths[i];
+            TVector4 vPosition = pPath->GetPoint(m_aiPoints[i]).m_pUnk08->m_vUnk30;
             m_apPlayers[i]->Unk7F0C2838(vPosition);
             StartPoint(i);
         }
@@ -162,7 +166,7 @@ void APropWalkTo::Finish()
 {
     m_bActive = TFALSE;
     m_pFlags->m_uFlags &= ~0x100;
-    if (TUnk80135134::ms_pSingleton->GetCameraIndex() != TUnk80135134::CAMERA_Scripted)
+    if (g_apCameraManager[0]->m_iUnk04 != TUnk80135134::CAMERA_Scripted)
         lbl_80135098->Unk7F00A374(2);
 }
 
@@ -189,7 +193,7 @@ void APropWalkTo::MovePlayer(TINT a_iCharacter)
     TUnk80135554Point &rTo = pPath->GetPoint(m_aiNextPoints[a_iCharacter]);
     TVector4 vFrom = rFrom.m_pUnk08->m_vUnk30;
     TVector4 vTo = rTo.m_pUnk08->m_vUnk30;
-    vTo.Lerp3(vTo, vFrom, m_afTimesLeft[a_iCharacter] / m_afTimes[a_iCharacter]);
+    TVector4::Lerp3(vTo, vTo, vFrom, m_afTimesLeft[a_iCharacter] / m_afTimes[a_iCharacter]);
     m_apPlayers[a_iCharacter]->Unk7F0C2838(vTo);
     m_apPlayers[a_iCharacter]->Unk7F1019BC();
     vTo -= vFrom;

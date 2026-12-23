@@ -10,6 +10,8 @@ class TUnk7F0A7A5C;
 class TUnk7F086C1C {
 public:
     TBOOL Unk7F089064(const TString8 &a_rcLevel, TINT a_iUnk) __asm__("fn_7F089064");
+    // Whether a level is done.
+    TBOOL IsLevelDone(const TString8 &a_rcLevel) { return Unk7F089064(a_rcLevel, 4); }
     void Unk7F08B2A8(const TString8 &a_rString) __asm__("fn_7F08B2A8");
     void Unk7F0883C0(const TCHAR *a_szName, ABaseEntity *a_pEntity) __asm__("fn_7F0883C0");
     void Unk7F08B1D4(const TString8 &a_rString) __asm__("fn_7F08B1D4");
@@ -23,6 +25,8 @@ public:
     TBOOL fn_7F08A194(const TCHAR *a_pName) __asm__("fn_7F08A194");
     void Unk7F088B4C() __asm__("fn_7F088B4C");
     TBOOL Unk7F08B0C0(const TString8 &a_rString) __asm__("fn_7F08B0C0");
+    // The number of a level by its name.
+    TINT GetLevelIndex(const TString8 &a_rcLevel) { return Unk7F08B0C0(a_rcLevel); }
     TBOOL Unk7F08BE50() __asm__("fn_7F08BE50");
     TINT Unk7F08BEAC() __asm__("fn_7F08BEAC");
     void Unk7F08A32C() __asm__("fn_7F08A32C");

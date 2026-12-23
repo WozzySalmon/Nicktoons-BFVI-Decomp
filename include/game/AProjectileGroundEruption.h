@@ -19,6 +19,8 @@ public:
     virtual void Unk04(TFLOAT a_fDeltaTime);
     virtual void Unk08(void *a_pHit);
 
+    void SetTarget(const TVector4 &a_rcTarget) TSTRIPPED;
+
     TBOOL FollowGround(TFLOAT a_fDeltaTime);
     void Erupt();
     void Stop(TINT a_iUnk);
@@ -31,5 +33,7 @@ public:
     TBOOL m_bStopped;                     // 0x6FC
     TVector4 m_vTarget;                   // 0x700: of the ooze turf grunt's
 };
+
+inline void AProjectileGroundEruption::SetTarget(const TVector4 &a_rcTarget) { m_vTarget = a_rcTarget; }
 
 #endif

@@ -103,6 +103,9 @@ public:
     void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Lerp4(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
     void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
+    // The same as a static function: through its references the compiler copies
+    // the output's address for the calls after it (APropWalkTo's MovePlayer).
+    static void Lerp3(TVector4 &a_rvOut, const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT) { a_rvOut.Lerp3(a_rcStart, a_rcFinish, a_fT); }
     void RotateX(TFLOAT a_fAngle);
     void RotateY(TFLOAT a_fAngle);
     void RotateZ(TFLOAT a_fAngle);

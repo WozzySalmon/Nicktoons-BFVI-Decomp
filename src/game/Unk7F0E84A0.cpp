@@ -28,8 +28,6 @@ void AOozeTurfGrunt::CreateBehaviour() { m_pBehaviour = new AOozeTurfGruntBehavi
 
 void AOozeTurfGrunt::CreateSchedule() { m_pSchedule = new AOozeTurfGruntSchedule(this); }
 
-// NonMatching: the original passes the arguments of the first CrossProduct in
-// another order (6 instructions).
 void AOozeTurfGrunt::Attack()
 {
     CheckMeleeCollision(0.0f, 6, 39, GetData()->m_fMeleeMinDot, GetData()->m_fMeleeRange, GetHalfSize().y * 2.0f, 0.0f,
@@ -63,7 +61,7 @@ void AOozeTurfGrunt::Attack()
         vVelocity.Multiply(GetData()->m_fEruptionSpeed);
         TFLOAT fTime = fDistance / GetData()->m_fEruptionSpeed;
         pProjectile->SetPosition(vPosition);
-        pProjectile->m_vTarget = vTarget;
+        pProjectile->SetTarget(vTarget);
         pProjectile->m_fTimeLeft = fTime + 0.02f;
         pProjectile->SetVelocity(vVelocity);
         pProjectile->SetUnk40(TVector4::VEC_ZERO);
