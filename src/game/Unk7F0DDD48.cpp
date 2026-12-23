@@ -27,8 +27,8 @@ void ATurfMonster::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     AProjectileManager::GetSingleton()->InitPool(6, 4);
     TBOOL bPlantTurret = TFALSE;
     a_pProperties->Unk7F0C8EF8(&bPlantTurret, "PlantTurret");
-    m_uiFlags140 &= ~0x30000;
-    m_uiFlags140 |= 0x8000;
+    m_uiPlatformFlags &= ~(PLATFORMFLAG_Mat | PLATFORMFLAG_Oscillate);
+    m_uiPlatformFlags |= PLATFORMFLAG_UnbalancePlayers;
 }
 
 void ATurfMonster::Unk7F0C27F4()

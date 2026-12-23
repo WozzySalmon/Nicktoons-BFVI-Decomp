@@ -30,7 +30,7 @@ struct TUnk80135554Point {
     }
 
     TUINT32 m_uiFlags;
-    TUINT8 m_aUnk04[0x4];
+    TFLOAT m_fWaitTime; // 0x4: how long a platform waits there; negative: until it gets a packet
     TUnk80135554Node *m_pUnk08;
     TINT m_iNumNext;
     // The points after it.
@@ -54,7 +54,7 @@ struct TUnk80135554Path {
 
     TUnk80135554Point &GetPoint(TINT a_iIndex) const { return m_pPoints[a_iIndex]; }
     // The same, not inline.
-    TUnk80135554Point *Unk7F126654(TINT a_iIndex) __asm__("fn_7F126654");
+    TUnk80135554Point *Unk7F126654(TINT a_iIndex);
 
     TINT m_iCount;
     TUnk80135554Point *m_pPoints;

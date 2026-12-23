@@ -128,7 +128,7 @@ void Unk7F0C647C()
 
 void Unk7F0C66E0()
 {
-    lbl_8013559C->Unk7F123E20();
+    lbl_8013559C->Update();
     lbl_80135310 = 0;
     lbl_80135314 = 0;
 }
