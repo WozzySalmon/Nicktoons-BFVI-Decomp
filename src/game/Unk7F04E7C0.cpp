@@ -1,22 +1,26 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AInGameMenuState: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F04E7C0-0x7F04EAB4: AInGameMenuState, an in-game test menu.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnkStateMgr.h"
 
 class AInGameMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    AInGameMenuState();
     virtual ~AInGameMenuState();
 
-    AInGameMenuState() __asm__("fn_7F04E830");
-
+    virtual void OnInsertion();
+    virtual void OnRemoval();
 };
+
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 TClass *AInGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *AInGameMenuState::CreateTObject() { return (TObject *)new AInGameMenuState(); }
@@ -27,4 +31,25 @@ TClass AInGameMenuState::ms_oClass("AInGameMenuState", &ABaseMenuState::ms_oClas
                        AInGameMenuState::InitialiseClass, AInGameMenuState::DeinitialiseClass, 0x10000,
                        sizeof(AInGameMenuState), 4);
 
+AInGameMenuState::AInGameMenuState() {}
+
 AInGameMenuState::~AInGameMenuState() {}
+
+void AInGameMenuState::OnInsertion()
+{
+    m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000I\000n\000 \000G\000a\000m\000e\000 \000M\000e\000n\000u\000"), &lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000D\000o\000 \000N\000o\000t\000h\000i\000n\000g\0002\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000D\000o\000 \000N\000o\000t\000h\000i\000n\000g\0003\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BD38(0);
+    ABaseMenuState::OnInsertion();
+}
+
+void AInGameMenuState::OnRemoval()
+{
+    lbl_80135098->Unk7F00A374(2);
+    ABaseMenuState::OnRemoval();
+    if (m_iUnk159C == 0)
+        lbl_801351C8->Unk7F046234();
+}

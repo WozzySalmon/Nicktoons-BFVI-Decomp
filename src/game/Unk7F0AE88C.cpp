@@ -8,7 +8,7 @@
 #include "game/TUnk7F005200.h"
 #include "game/TUnk7F004000.h"
 #include "game/TUnk80135080.h"
-#include "game/TUnk7F004000Array.h"
+#include "game/TUnk7F0A7C60.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F13B6EC.h"
@@ -199,26 +199,6 @@ public:
 
 extern TUnk800AD588 *lbl_800AD588[] __asm__("lbl_800AD588");
 
-class TUnk7F004000Elem {
-public:
-    TUINT8 m_aUnk00[0x158];
-    TUINT8 m_iUnk158;
-    TUINT8 m_aUnk159[0x15c - 0x159];
-};
-
-class TUnk7F004000Data {
-public:
-    TUINT8 m_aUnk00[0xc];
-    TUnk7F004000Elem m_aElems[0x100];
-    TUnk7F004000Elem &At(TINT a_iIndex) { return m_aElems[a_iIndex]; }
-};
-
-class TUnk7F0A7A5C {
-public:
-    TUINT8 m_aUnk[0x154];
-    TUINT8 m_uiUnk154;
-};
-
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 class TUnk7F13BD70 {
@@ -274,7 +254,7 @@ TINT TUnk7F0B070C::Unk7F0B09C0(TINT a_iIndex)
 
 void TUnk7F0B070C::Unk7F0B0C28()
 {
-    lbl_800AD55C.m_pArray->m_pData->At(lbl_800AD55C.m_iIndex).m_iUnk158 = lbl_800AD55C.m_pUnk2C->m_uiUnk154;
+    lbl_800AD55C.m_pUnk28->m_pUnkC->GetSlot(lbl_800AD55C.m_iIndex).m_oUnk4.m_uiUnk154 = lbl_800AD55C.m_pUnk2C->m_uiUnk154;
 }
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");

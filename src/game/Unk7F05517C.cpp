@@ -37,7 +37,7 @@ public:
 
 class AAct1MenuState : public ABaseMenuState {
 public:
-    AAct1MenuState() __asm__("fn_7F054210");
+    AAct1MenuState() __asm__("__14AAct1MenuState");
 };
 
 class AAct2MenuState : public ABaseMenuState {
@@ -47,17 +47,17 @@ public:
 
 class AAct3MenuState : public ABaseMenuState {
 public:
-    AAct3MenuState() __asm__("fn_7F054D3C");
+    AAct3MenuState() __asm__("__14AAct3MenuState");
 };
 
 class ABonus1MenuState : public ABaseMenuState {
 public:
-    ABonus1MenuState() __asm__("fn_7F05569C");
+    ABonus1MenuState() __asm__("__16ABonus1MenuState");
 };
 
 class ABonus2MenuState : public ABaseMenuState {
 public:
-    ABonus2MenuState() __asm__("fn_7F055D0C");
+    ABonus2MenuState() __asm__("__16ABonus2MenuState");
 };
 
 TClass *AArtistMenuState::GetClass() const { return &ms_oClass; }

@@ -5,6 +5,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMemory.h"
+#include "game/TUnk7F0A42D4.h"
 
 extern const TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern const TFLOAT lbl_800553B0[] __asm__("lbl_800553B0");
@@ -73,32 +74,6 @@ public:
         __asm__("fn_7F0A3AC0");
 
     TUINT8 m_aUnk00[8];
-};
-
-// Base fields of the class whose vtable is lbl_800553B8 (constructor fn_7F0A42D4).
-class TUnk7F0A42D4Base {
-public:
-    TVector4 m_vUnk00;   // 0x00
-    TINT m_iUnk10;       // 0x10
-    TINT m_iUnk14;       // 0x14
-    TINT m_iUnk18;       // 0x18
-    TFLOAT m_fUnk1C;     // 0x1C
-    TINT m_iUnk20;       // 0x20
-};
-
-class TUnk7F0A42D4 : public TUnk7F0A42D4Base {
-public:
-    TUnk7F0A42D4();
-    virtual ~TUnk7F0A42D4();
-    virtual void Unk1() = 0;
-    virtual void Unk2() __asm__("fn_7F0A4380");
-    virtual TINT Unk7F0A48C8(TINT a_iIndex);
-    virtual TINT Unk4() __asm__("fn_7F0A48D0");
-    virtual void Unk5(TINT a_iVal) __asm__("fn_7F0A48D8");
-    virtual void Unk6(TINT a_iVal) __asm__("fn_7F0A4368");
-    virtual void Unk7() __asm__("fn_7F0A43B8");
-    virtual void Unk8() = 0;
-    virtual void Unk9() = 0;
 };
 
 void TUnk7F0A2F8C::Link(TParticleKeyframe *a_pKey)

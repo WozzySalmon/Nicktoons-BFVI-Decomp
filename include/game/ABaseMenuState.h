@@ -23,6 +23,7 @@ public:
 
     void Unk7F044C88(TINT a_iState) __asm__("fn_7F044C88");
     void Unk7F044DEC() __asm__("fn_7F044DEC");
+    void Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F044FA8");
     void Unk7F050CE4(TINT a_iArg) __asm__("Unk7F050CE4__14ABaseMenuStatei");
     TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
 

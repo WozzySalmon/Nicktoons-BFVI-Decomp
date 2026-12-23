@@ -54,6 +54,9 @@ public:
     TString8 &MakeLower();                                       // fn_7F2A0BF4
     void Truncate(TINT a_iLength);                               // fn_7F2A0C34
 
+    // Always inlined (AVideoMenuState::OnRemoval keeps the string's address in
+    // a register for it), so its real name is unknown.
+    const TCHAR *GetBuffer() const { return m_pBuffer; }
     TINT Length() const { return m_iStrLen; }
     TBOOL IsEmpty() const { return m_iStrLen == 0; }
     // The last a_iCount characters (inline: the call is to Mid). Toshi 2.0's

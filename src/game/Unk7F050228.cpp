@@ -93,7 +93,7 @@ public:
 
 class AVideoMenuState : public ABaseMenuState {
 public:
-    AVideoMenuState() __asm__("fn_7F053DCC");
+    AVideoMenuState() __asm__("__15AVideoMenuState");
     TUINT8 m_aUnkPad[0x40];
 };
 
@@ -116,12 +116,12 @@ public:
 
 class ATestLevelSelectState : public ABaseMenuState {
 public:
-    ATestLevelSelectState() __asm__("fn_7F0522FC");
+    ATestLevelSelectState() __asm__("__21ATestLevelSelectState");
 };
 
 class AAct1MenuState : public ABaseMenuState {
 public:
-    AAct1MenuState() __asm__("fn_7F054210");
+    AAct1MenuState() __asm__("__14AAct1MenuState");
 };
 
 class AAct2MenuState : public ABaseMenuState {
@@ -131,17 +131,17 @@ public:
 
 class AAct3MenuState : public ABaseMenuState {
 public:
-    AAct3MenuState() __asm__("fn_7F054D3C");
+    AAct3MenuState() __asm__("__14AAct3MenuState");
 };
 
 class ABonus1MenuState : public ABaseMenuState {
 public:
-    ABonus1MenuState() __asm__("fn_7F05569C");
+    ABonus1MenuState() __asm__("__16ABonus1MenuState");
 };
 
 class ABonus2MenuState : public ABaseMenuState {
 public:
-    ABonus2MenuState() __asm__("fn_7F055D0C");
+    ABonus2MenuState() __asm__("__16ABonus2MenuState");
 };
 
 class TUnk7F043934 : public ABaseMenuState {
@@ -208,7 +208,7 @@ public:
 
 class ANoUsedSlotsMenuState : public ABaseMenuState {
 public:
-    ANoUsedSlotsMenuState() __asm__("fn_7F058C7C");
+    ANoUsedSlotsMenuState() __asm__("__21ANoUsedSlotsMenuState");
 };
 
 class AChoosePlayersState : public ABaseMenuState {
@@ -219,7 +219,7 @@ public:
 
 class ABonusLevelObjectiveMenuState : public ABaseMenuState {
 public:
-    ABonusLevelObjectiveMenuState() __asm__("fn_7F0599C8");
+    ABonusLevelObjectiveMenuState() __asm__("__29ABonusLevelObjectiveMenuState");
     TUINT8 m_aUnkPad[0x8];
 };
 

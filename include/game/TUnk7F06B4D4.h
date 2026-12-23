@@ -12,7 +12,7 @@ class TUnk7F06B4D4 {
 public:
     void Unk7F06B7C4() __asm__("fn_7F06B7C4");
     void Unk7F06B808() __asm__("fn_7F06B808");
-    void Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
+    TUnk7F06ListItem *Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
     void Unk7F06BA6C(const void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
     TUnk7F06ListItem *Unk7F06BB7C(const void *a_pText, TBOOL a_bFlag, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BB7C");
     void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
