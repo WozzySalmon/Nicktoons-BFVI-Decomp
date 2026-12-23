@@ -28,6 +28,8 @@ public:
     // The player closest to a_rcPosition; only those a human plays with
     // a_bHuman.
     APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman) __asm__("fn_7F10E0E8");
+    // The entity of a character (its number in the level's data), or TNULL.
+    APlayerEntity *Unk7F10E378(TINT a_iCharacter) __asm__("fn_7F10E378");
     TVector4 Unk7F10EA28(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower) __asm__("fn_7F10EA28");
     // The index of the player with this entity.
     TINT Unk7F10EB48(void *a_pEntity) __asm__("fn_7F10EB48");

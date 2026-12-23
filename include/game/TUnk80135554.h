@@ -53,6 +53,8 @@ struct TUnk80135554Path {
     }
 
     TUnk80135554Point &GetPoint(TINT a_iIndex) const { return m_pPoints[a_iIndex]; }
+    // The same, not inline.
+    TUnk80135554Point *Unk7F126654(TINT a_iIndex) __asm__("fn_7F126654");
 
     TINT m_iCount;
     TUnk80135554Point *m_pPoints;

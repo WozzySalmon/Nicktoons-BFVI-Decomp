@@ -36,6 +36,8 @@ public:
     void Unk7F029DD0(TINT a_iIndex);
     void Unk7F029E38();
 
+    TINT GetCameraIndex() const TSTRIPPED;
+
     // 0x0 is TSingleton (an empty base takes a word here).
     TINT m_iUnk04;                      // 0x4: the camera in use
     ACamera *m_apCameras[NUM_CAMERAS]; // 0x8
@@ -49,6 +51,11 @@ inline TSingleton<TUnk80135134>::TSingleton()
 inline TSingleton<TUnk80135134>::~TSingleton()
 {
     ms_pSingleton = TNULL;
+}
+
+inline TINT TUnk80135134::GetCameraIndex() const
+{
+    return m_iUnk04;
 }
 
 extern TUnk80135134 *lbl_80135134;

@@ -10114,3 +10114,20 @@ Unk104__12ASandMonsterf	game/Unk7F0D78AC	7F0D8AEC	claude	2026-12-23	matched	real
 InitJump__12ASandMonster	game/Unk7F0D78AC	7F0D8BD8	claude	2026-12-23	matched	real class, from the asm
 HitGround__12ASandMonsterRC8TVector4	game/Unk7F0D78AC	7F0D9080	claude	2026-12-23	matched	real class, from the asm
 Unk7F0C210C__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision takes the angle first
+Finish__11APropWalkTo	game/Unk7F130E24	7F131508	claude	2026-12-23	parked	6 insns, order only: the load of the camera manager comes after the flag store in the original; an empty do-while does it, so something there is a scheduling barrier
+MovePlayer__11APropWalkToi	game/Unk7F130E24	7F131660	claude	2026-12-23	parked	11 insns, registers r28/r29 and mr chain for the address of vTo; permuter 45 s kept nothing
+Trigger__11APropWalkTo	game/Unk7F130E24	7F131208	claude	2026-12-23	parked	5 insns: m_apPaths isn't strength-reduced in the original's loop
+__12ATurfMonster	game/Unk7F0DDD48	7F0DDDB8	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C23A4__12ATurfMonsterP12TUnk7F069E78	game/Unk7F0DDD48	7F0DDE44	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C27F4__12ATurfMonster	game/Unk7F0DDD48	7F0DDEB0	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C210C__12ATurfMonsterf	game/Unk7F0DDD48	7F0DDF7C	claude	2026-12-23	matched	real class, from the asm
+HitEntities__12ATurfMonster	game/Unk7F0DDD48	7F0DDFC4	claude	2026-12-23	matched	real class, from the asm
+__11APropWalkTo	game/Unk7F130E24	7F130E94	claude	2026-12-23	matched	real class, from the asm
+_._11APropWalkTo	game/Unk7F130E24	7F130F20	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C23A4__11APropWalkToP12TUnk7F069E78	game/Unk7F130E24	7F130F58	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C27F4__11APropWalkTo	game/Unk7F130E24	7F131058	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C210C__11APropWalkTof	game/Unk7F130E24	7F131078	claude	2026-12-23	matched	real class, from the asm
+CanObjectTrigger__11APropWalkToP7TObject	game/Unk7F130E24	7F1313A0	claude	2026-12-23	matched	real class, from the asm
+GetNextPoint__11APropWalkToiiPi	game/Unk7F130E24	7F1313D8	claude	2026-12-23	matched	real class, from the asm
+FindPlayers__11APropWalkTo	game/Unk7F130E24	7F1314A8	claude	2026-12-23	matched	real class, from the asm
+StartPoint__11APropWalkToi	game/Unk7F130E24	7F131558	claude	2026-12-23	matched	real class, from the asm

@@ -1,112 +1,82 @@
+// Unit 0x7F0DDD48-0x7F0DE2E8: ATurfMonster, a platform that hurts.
 #include <new>
-#include "toshi/TObject.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/AProjectileManager.h"
+#include "game/ATurfMonster.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F1636E4.h"
+#include "game/TUnk80135530.h"
+#include "toshi/TMemory.h"
 
-// ---------------------------------------------------------------------------
-// APropPlatform / ATurfMonster
-// ---------------------------------------------------------------------------
+TDEFINE_CLASS(ATurfMonster, APropPlatform, 0x10000, 16);
 
-class TUnkPrimaryRoot {
-public:
-    virtual TClass *GetClass() const __asm__("GetClass__C13APropPlatform");
-    virtual void Delete() __asm__("Delete__7TObject");
-    virtual ~TUnkPrimaryRoot();
-};
-
-class TUnkPrimary : public TUnkPrimaryRoot {
-public:
-    TUINT8 m_aUnk4[0x11c]; // 0x04..0x11f, primary base size 0x120
-
-    virtual void v4() __asm__("fn_7F124E24");
-    virtual TINT v5() __asm__("fn_7F0CC204");
-    virtual void v6() __asm__("Unk7F0CAA60__5AProp");
-    virtual void v7() __asm__("fn_7F124654");
-    virtual void v8() __asm__("Destroy__11ABaseEntity");
-    virtual void Unk7F0DDE40() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void v10() __asm__("fn_7F124190");
-    virtual void v11() __asm__("fn_7F0C27FC");
-    virtual void v12() __asm__("fn_7F0CC2B0");
-    virtual void v13() __asm__("fn_7F0CAD70");
-    virtual void v14() __asm__("fn_7F0C2870");
-    virtual void v15() __asm__("fn_7F0CAF30");
-    virtual void v16() __asm__("fn_7F0CC3F0");
-    virtual void v17() __asm__("fn_7F0CC3F8");
-    virtual void v18() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual void v19() __asm__("fn_7F0CC400");
-    virtual void v20() __asm__("fn_7F124800");
-    virtual void v21() __asm__("fn_7F1255BC");
-    virtual void v22() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void v23() __asm__("fn_7F0CC1B8");
-    virtual void v24() __asm__("Unk7F0CB45C__5AProp");
-    virtual void v25() __asm__("fn_7F0C297C");
-    virtual void v26() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void v27() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void v28() __asm__("fn_7F0CAEA8");
-    virtual void v29() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void v30() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void v31() __asm__("fn_7F0C29A0");
-    virtual void v32() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void v33() __asm__("Unk7F0CB46C__5AProp");
-    virtual void v34() __asm__("fn_7F0C22DC");
-    virtual void v35() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void v36() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void v37() __asm__("fn_7F0CC408");
-    virtual void v38() __asm__("Unk7F0CB464__5AProp");
-    virtual void v39() __asm__("fn_7F0CAB14");
-};
-
-class TUnkSecondaryData {
-public:
-    TUINT8 m_aUnk[4];
-};
-
-class TUnkSecondary : public TUnkSecondaryData {
-public:
-    virtual ~TUnkSecondary();
-    virtual void v10() __asm__("fn_7F124190");
-    virtual void v7() __asm__("fn_7F124654");
-    virtual void s4() __asm__("fn_7F0CBAC4");
-    virtual void s5() __asm__("fn_7F0CBC24");
-    virtual void s6() __asm__("fn_7F0CBD18");
-};
-
-class APropPlatform : public TUnkPrimary, public TUnkSecondary {
-public:
-    static TClass ms_oClass;
-    virtual ~APropPlatform();
-    TUINT8 m_aUnk128[0x23c - 0x128];
-};
-
-class ATurfMonster : public APropPlatform {
-    TDECLARE_CLASS();
-
-public:
-    ATurfMonster() __asm__("fn_7F0DDDB8");
-    virtual ~ATurfMonster();
-    virtual void v4() __asm__("fn_7F0DDF7C");
-    virtual TINT v5() __asm__("fn_7F0DE1D8");
-    virtual void v7() __asm__("fn_7F0DDEB0");
-    virtual void Unk7F0DDE40();
-    virtual void v10() __asm__("fn_7F0DDE44");
-
-    TUINT8 m_aUnk23c[4];
-    TINT m_iUnk240;
-    TUINT8 m_aUnk244[0xc];
-};
-
-TClass *ATurfMonster::GetClass() const { return &ms_oClass; }
-TObject *ATurfMonster::CreateTObject() { return (TObject *)new ATurfMonster(); }
-TObject *ATurfMonster::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATurfMonster(); }
-void ATurfMonster::InitialiseClass() {}
-void ATurfMonster::DeinitialiseClass() {}
-TClass ATurfMonster::ms_oClass("ATurfMonster", &APropPlatform::ms_oClass, ATurfMonster::CreateTObject, ATurfMonster::CreateTObjectInPlace,
-                       ATurfMonster::InitialiseClass, ATurfMonster::DeinitialiseClass, 0x10000,
-                       sizeof(ATurfMonster), 16);
+ATurfMonster::ATurfMonster()
+    : m_iPlatformNode(-1)
+{
+}
 
 ATurfMonster::~ATurfMonster() {}
 
-void ATurfMonster::Unk7F0DDE40() {}
+void ATurfMonster::Unk7F0C27F8() {}
 
-TINT ATurfMonster::v5()
+void ATurfMonster::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
 {
-    return TUnkPrimary::v5();
+    APropPlatform::Unk7F0C23A4(a_pProperties);
+    AProjectileManager::GetSingleton()->InitPool(6, 4);
+    TBOOL bPlantTurret = TFALSE;
+    a_pProperties->Unk7F0C8EF8(&bPlantTurret, "PlantTurret");
+    m_uiFlags140 &= ~0x30000;
+    m_uiFlags140 |= 0x8000;
+}
+
+void ATurfMonster::Unk7F0C27F4()
+{
+    APropPlatform::Unk7F0C27F4();
+    Unk7F0C2284(*GetData()->m_pvHalfSize);
+    m_iPlatformNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_PlatformLocator");
+    Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
+}
+
+void ATurfMonster::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    APropPlatform::Unk7F0C210C(a_fDeltaTime);
+    if ((GetFlags() & 0xE00) == 0x800)
+        HitEntities();
+}
+
+void ATurfMonster::HitEntities()
+{
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetData()->m_fHitRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        if ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20) || pEntity->IsFlagged(0x10000)) {
+            // y points down.
+            if (pEntity->GetPosition().y - GetPosition().y > -1.5f) {
+                TUnk7F1636E4 oHit;
+                oHit.m_iUnk00 = 27;
+                oHit.m_iDamage = GetData()->m_iDamage;
+                oHit.m_iRecoil = GetData()->m_iRecoil;
+                oHit.m_vPosition = GetPosition();
+                oHit.m_vDirection = GetPosition() - pEntity->GetPosition();
+                AEntityIOPacket oPacket(7);
+                oPacket.m_pUnk4 = &oHit;
+                pEntity->HandleEntityIO(this, oPacket);
+            }
+        }
+    }
+}
+
+void ATurfMonster::Unk7F0C27F0(TINT a_iLOD)
+{
+    APropPlatform::Unk7F0C27F0(a_iLOD);
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ATurfMonster_Stripped()
+{
+    return -1.0f;
 }

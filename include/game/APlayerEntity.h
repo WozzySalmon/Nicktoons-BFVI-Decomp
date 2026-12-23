@@ -81,6 +81,9 @@ public:
     TBOOL IsInUnk68State() TSTRIPPED;
     TBOOL IsInUnk101State() TSTRIPPED;
     void Unk7F10B9E8() __asm__("fn_7F10B9E8");
+    // Something else moves it from now on (APropWalkTo).
+    void StartMoved(TBOOL a_bWalk) TSTRIPPED;
+    void StopMoved() TSTRIPPED;
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
@@ -90,8 +93,21 @@ public:
     TVector4 m_vRespawnPoint;   // 0x1F0
     TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
     TUINT8 m_aUnk204[0x2AC];
-    TINT m_iUnk4B0; // 0x4B0
+    TINT m_iUnk4B0; // 0x4B0: something else moves it (APropWalkTo)
+    TINT m_iUnk4B4; // 0x4B4: walking, not running
 };
+
+inline void APlayerEntity::StartMoved(TBOOL a_bWalk)
+{
+    m_iUnk4B0 = 1;
+    m_iUnk4B4 = a_bWalk;
+}
+
+inline void APlayerEntity::StopMoved()
+{
+    m_iUnk4B0 = 0;
+    m_iUnk4B4 = 0;
+}
 
 inline TBOOL APlayerEntity::IsInUnk68State()
 {

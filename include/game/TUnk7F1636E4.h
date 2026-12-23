@@ -5,8 +5,8 @@
 
 // What a hit does to an entity (0x50 bytes), sent with packet 6.
 struct TUnk7F1636E4 {
-    TUnk7F1636E4(TINT a_iUnk1, const TVector4 &a_rcPosition, TINT a_iDamage, TINT a_iRecoil, const TVector4 &a_rcDirection,
-                 TINT a_iUnk2) __asm__("fn_7F1636E4");
+    TUnk7F1636E4(TINT a_iUnk1 = 0, const TVector4 &a_rcPosition = TVector4::VEC_ZERO, TINT a_iDamage = 0, TINT a_iRecoil = 1,
+                 const TVector4 &a_rcDirection = TVector4::VEC_ZERO, TINT a_iUnk2 = 0) __asm__("fn_7F1636E4");
 
     TINT m_iUnk00;           // 0x00: the kind of attack
     TVector4 m_vPosition;    // 0x10

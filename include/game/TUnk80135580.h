@@ -7,9 +7,11 @@ class TUnk80135580 {
 public:
     TINT m_iUnk00;
     TINT m_iUnk04;
-    TUINT8 m_aUnk08[0xC];
+    TUINT8 m_aUnk08[0x8];
+    TFLOAT m_fUnk10; // 0x10: how fast a player walks
     TFLOAT m_fUnk14;
-    TUINT8 m_aUnk18[0x0C];
+    TFLOAT m_fUnk18; // 0x18: how fast a player runs
+    TUINT8 m_aUnk1C[0x08];
     TFLOAT m_fUnk24;
     TUINT8 m_aUnk28[0x10];
     TFLOAT m_fUnk38;

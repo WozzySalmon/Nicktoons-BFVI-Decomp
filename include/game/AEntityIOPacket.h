@@ -5,6 +5,7 @@
 
 struct AEntityIOPacket {
     AEntityIOPacket() {}
+    AEntityIOPacket(TINT a_iUnk0) { m_iUnk0 = a_iUnk0; }
     AEntityIOPacket(TINT a_iUnk0, void *a_pUnk4)
     {
         m_iUnk0 = a_iUnk0;
