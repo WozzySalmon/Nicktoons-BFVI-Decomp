@@ -1,9 +1,11 @@
 // Unit 0x7F136474-0x7F136790: APropDestination, a level's end point.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AGameCamera.h"
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk7F0CFlags.h"
+#include "game/TUnk80135134.h"
 
 class APropDestination : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -20,22 +22,6 @@ public:
     TBOOL m_bReached; // 0xA0
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
-
-// The camera in use, as far as this file uses it.
-class AGameCamera : public TObject {
-public:
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk04[0x2FC];
-    TINT m_iUnk300; // 0x300
-};
-
-class TUnk80135134 {
-public:
-    AGameCamera *Unk7F029DBC() __asm__("Unk7F029DBC__12TUnk80135134");
-};
-
-extern TUnk80135134 *lbl_80135134 __asm__("lbl_80135134");
 
 void fn_7F1413B4(const TVector4 *a_pPosition) __asm__("MovePlayersTo__FRC8TVector4");
 
@@ -68,7 +54,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     if ((a_rPacket.m_iUnk0 == 3 && Unk7F13663C(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
         fn_7F1413B4(&GetPosition());
         if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-            lbl_80135134->Unk7F029DBC()->m_iUnk300 = 1;
+            ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_bReset = TTRUE;
         m_bReached = TTRUE;
     }
 }

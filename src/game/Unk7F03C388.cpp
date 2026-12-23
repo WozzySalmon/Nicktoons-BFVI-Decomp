@@ -31,6 +31,8 @@
 #include "game/TUnk7F04229C.h"
 #include "game/TUnk7F021D00.h"
 #include "game/ATerrainInterface.h"
+#include "game/AGameCamera.h"
+#include "game/TUnk80135134.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F05023C.h"
 
@@ -52,16 +54,6 @@ public:
 class TUnk7F067140 {
 public:
     void Unk7F067318() __asm__("LoadTRB__12TUnk80135224");
-};
-
-class TUnk7F02AAD8Target {
-public:
-    void Unk7F02AAD8() __asm__("fn_7F02AAD8");
-};
-
-struct TUnk80135134 {
-    TUINT8 m_aUnk[8];
-    TUnk7F02AAD8Target *m_pUnk8;
 };
 
 class TUnk7F0B070C {
@@ -138,7 +130,6 @@ public:
 
 extern TUnk7F067140 *lbl_80135224;
 extern ATextureLibrary *lbl_80135190;
-extern TUnk80135134 *lbl_80135134;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F05023C *lbl_801351E8;
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
@@ -197,7 +188,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F0110B0();
         g_oTheApp.CreateSaveData();
         lbl_80135224->Unk7F067318();
-        lbl_80135134->m_pUnk8->Unk7F02AAD8();
+        static_cast<AGameCamera *>(lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game])->LoadSettings();
 
         new TUnk7F00C870();
         new TUnk7F05023C();

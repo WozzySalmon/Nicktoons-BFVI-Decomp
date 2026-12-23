@@ -590,7 +590,7 @@ config.libs = [
             Object(NonMatching, "game/AModelInstance.cpp"),
             Object(NonMatching, "game/Unk7F0278BC.cpp"),
             Object(Matching, "game/ACamera.cpp"),
-            Object(NonMatching, "game/Unk7F02A738.cpp"),
+            Object(Matching, "game/Unk7F02A738.cpp"),
             Object(Matching, "game/Unk7F02E5D8.cpp"),
             Object(Matching, "game/ARenderer.cpp"),
             Object(Matching, "game/TMatrixStack.cpp"),

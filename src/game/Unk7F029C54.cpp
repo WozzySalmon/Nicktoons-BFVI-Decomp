@@ -43,7 +43,7 @@ void TUnk80135134::Unk7F029DD0(TINT a_iIndex)
 {
     if (m_iUnk04 != a_iIndex) {
         if (a_iIndex == CAMERA_Game) {
-            static_cast<AGameCamera *>(m_apCameras[a_iIndex])->m_iUnk300 = 1;
+            static_cast<AGameCamera *>(m_apCameras[a_iIndex])->m_bReset = TTRUE;
             if (m_iUnk04 == CAMERA_MovePC)
                 static_cast<AMovePCCamera *>(m_apCameras[m_iUnk04])->Unk7F02E1C8();
         }
@@ -53,7 +53,7 @@ void TUnk80135134::Unk7F029DD0(TINT a_iIndex)
 
 void TUnk80135134::Unk7F029E38()
 {
-    static_cast<AGameCamera *>(m_apCameras[CAMERA_Game])->Unk7F02AFE0();
+    static_cast<AGameCamera *>(m_apCameras[CAMERA_Game])->Unload();
     static_cast<AScriptedCamera *>(m_apCameras[CAMERA_Scripted])->DeinitialiseActor();
 }
 

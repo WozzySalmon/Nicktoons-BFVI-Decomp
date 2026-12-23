@@ -454,7 +454,7 @@ void ALoadLevelState::LoadCameras(TFLOAT a_fDeltaTime)
     TCHAR szPath[0x80];
     AGameCamera *pCamera = (AGameCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game];
     TStringManager::String8Format(szPath, sizeof(szPath), "Data/%s/Camera.trb", m_strLevel.GetBuffer());
-    pCamera->Unk7F02ADA0(szPath);
+    pCamera->Load(szPath);
     AScriptedCamera *pScripted = (AScriptedCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Scripted];
     TStringManager::String8Format(szPath, sizeof(szPath), "%s_cam.trb", m_strLevel.GetBuffer());
     pScripted->InitialiseActor(szPath);

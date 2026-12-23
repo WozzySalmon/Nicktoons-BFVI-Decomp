@@ -100,7 +100,7 @@ void APropWalkTo::Trigger()
     APropTrigger::Trigger();
     if (m_bBlackOnTrigger) {
         TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
-        ((AGameCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game])->m_iUnk300 = 1;
+        ((AGameCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game])->m_bReset = TTRUE;
     }
     FindPlayers();
     lbl_80135098->Unk7F00A374(3);

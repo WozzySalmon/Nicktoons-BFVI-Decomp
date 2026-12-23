@@ -548,7 +548,7 @@ void TUnk7F086C1C::MoveTo(const TVector4 &a_rcPosition)
     if (!IsInBaseCamp()) {
         MovePlayersTo(a_rcPosition);
         if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-            ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_iUnk300 = 1;
+            ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_bReset = TTRUE;
     }
 }
 
@@ -1041,7 +1041,7 @@ void TUnk7F086C1C::MoveToStart()
 {
     TUnk8013558C::ms_pSingleton->Unk7F10D6F8();
     if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-        ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_iUnk300 = 1;
+        ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_bReset = TTRUE;
 }
 
 const TVector4 &TUnk7F086C1C::GetStartPosition()

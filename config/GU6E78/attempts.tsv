@@ -12190,3 +12190,25 @@ RenderLeafNodeIntersect__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game
 RenderLeafNode__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182C44	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
 RenderTreeIntersectNonRecurse__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182CC4	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
 Render__9AWorldVisRC9TMatrix44T1	game/Unk7F1820B0	7F182E8C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+fn_7F02A7A8	game/Unk7F02A738	7F02A7A8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+LoadSettings__11AGameCamera	game/Unk7F02A738	7F02AAD8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+_._11AGameCamera	game/Unk7F02A738	7F02AC08	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Load__11AGameCameraPCc	game/Unk7F02A738	7F02ADA0	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Unload__11AGameCamera	game/Unk7F02A738	7F02AFE0	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+fn_7F02B068	game/Unk7F02A738	7F02B068	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+UpdateTarget__11AGameCamerafR8TVector4RfT2T2	game/Unk7F02A738	7F02B68C	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+UpdateOneCamera__11AGameCameraffiiRf	game/Unk7F02A738	7F02C140	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+UpdateTwoCameras__11AGameCamerafffiiiRf	game/Unk7F02A738	7F02C22C	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+UpdateRegionCamera__11AGameCamerafiRf	game/Unk7F02A738	7F02C344	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Smooth__11AGameCamerafR8TVector4Rf	game/Unk7F02A738	7F02C4D4	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+FindRegion__11AGameCameraRC8TVector4	game/Unk7F02A738	7F02C6E0	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+IsInRegion__11AGameCameraiRC8TVector4	game/Unk7F02A738	7F02C774	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+IsInSideScroll__11AGameCameraRC8TVector4	game/Unk7F02A738	7F02C89C	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Spring__11AGameCamerafffR8TVector4RC8TVector4T4	game/Unk7F02A738	7F02C9FC	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+FindCameras__11AGameCameraRC8TVector4PiRf	game/Unk7F02A738	7F02CAF4	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+SetViews__11AGameCameraiii	game/Unk7F02A738	7F02D018	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+UpdateZoom__11AGameCamerafif	game/Unk7F02A738	7F02D618	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+FindCylinder__11AGameCameraRC8TVector4	game/Unk7F02A738	7F02D6E8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+UpdateCatapult__11AGameCamera	game/Unk7F02A738	7F02DAA8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Unk7F029BF0__11AGameCamerai	game/Unk7F02A738	7F02DFA8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Unk7F029BF4__11AGameCamera	game/Unk7F02A738	7F02DFB0	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
