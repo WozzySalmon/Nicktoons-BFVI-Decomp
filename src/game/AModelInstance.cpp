@@ -5,7 +5,7 @@
 #include "game/AModelInstance.h"
 #include "game/AModel.h"
 #include "game/TUnk7F024FD4.h"
-#include "game/TUnk7F027CFC.h"
+#include "game/ASoundBreakpointComponent.h"
 #include "game/TUnk7F081F48.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk7F033410.h"
@@ -49,7 +49,7 @@ AModelInstance::AModelInstance(AModel *a_pModel, TBOOL a_bSounds)
 {
     m_pUnk48 = new TModelAnimInterface();
     if (a_bSounds)
-        m_pUnk54 = new TUnk7F027CFC(this);
+        m_pUnk54 = new ASoundBreakpointComponent(this);
     m_pUnk58 = new TUnk7F024FD4(this);
     m_uiLightColour = 0xA3A3A300;
     m_uiAmbientColour = 0xA3A3A300;
@@ -75,7 +75,7 @@ void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
         m_pUnk50->Init(m_pUnk44->m_pCollision, a_pUnk);
     }
     if (m_pUnk54 != TNULL)
-        m_pUnk54->Unk7F027C74();
+        m_pUnk54->PatchAnimIDs();
 }
 
 void AModelInstance::Unk7F0266B4()
@@ -102,8 +102,8 @@ void AModelInstance::Unk7F026718()
 void AModelInstance::Unk7F0267A0(TFLOAT a_fDeltaTime)
 {
     if (!IsFlagged(FLAG_NoAnimation) && m_pUnk48->GetAnimationCount() > 0) {
-        if (m_pUnk54 && m_pUnk54->m_pUnk0C)
-            m_pUnk54->Unk7F027CFC();
+        if (m_pUnk54 && m_pUnk54->m_pTable)
+            m_pUnk54->Update();
         if (!m_pUnk58->m_oList.IsEmpty())
             m_pUnk58->Unk7F0250EC();
     }

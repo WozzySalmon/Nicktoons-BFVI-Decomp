@@ -36,7 +36,7 @@ void fn_7F013B08(TINT &a_riCurrent, TINT &a_riMax) __asm__("fn_7F013B08");
 TINT fn_7F013B50() __asm__("fn_7F013B50");
 void fn_7F013B88() __asm__("fn_7F013B88");
 // Whether the sounds of a model's animations are loaded.
-void fn_7F027BC0(TUnk7F027CFC *a_pSounds) __asm__("fn_7F027BC0");
+void fn_7F027BC0(ASoundBreakpointComponent *a_pSounds) __asm__("LoadSounds__25ASoundBreakpointComponent");
 
 // The linker left the constructor out; its console variable's name and two
 // numbers are left (what the numbers were for is a guess).

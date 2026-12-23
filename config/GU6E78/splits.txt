@@ -288,8 +288,16 @@ game/AModelInstance.cpp:
 	.rodata     start:0x800467C8 end:0x80046890
 
 game/Unk7F0278BC.cpp:
-	.vmtext     start:0x7F027890 end:0x7F028DEC
-	.rodata     start:0x80046890 end:0x800469A8
+	.vmtext     start:0x7F027890 end:0x7F0285E0
+	.rodata     start:0x80046890 end:0x80046940
+
+game/Unk7F0285E0.cpp:
+	.vmtext     start:0x7F0285E0 end:0x7F0289B8
+	.rodata     start:0x80046940 end:0x80046960
+
+game/Unk7F0289B8.cpp:
+	.vmtext     start:0x7F0289B8 end:0x7F028DEC
+	.rodata     start:0x80046960 end:0x800469A8
 
 game/ACamera.cpp:
 	.vmtext     start:0x7F028DEC end:0x7F029C54

@@ -8,7 +8,7 @@
 #include "game/AConsoleVar.h"
 #include "game/AModelInstance.h"
 #include "game/APathfindingComponent.h"
-#include "game/TUnk7F027CFC.h"
+#include "game/ASoundBreakpointComponent.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"

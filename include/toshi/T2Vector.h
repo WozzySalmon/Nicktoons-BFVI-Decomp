@@ -137,6 +137,12 @@ typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::End()
 }
 
 template <class T, TINT MaxSize>
+typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::GetIterator(TINT a_iIndex)
+{
+    return Iterator(a_iIndex, this);
+}
+
+template <class T, TINT MaxSize>
 void T2Vector<T, MaxSize>::Copy(const T2Vector &a_rOther)
 {
     TINT i;

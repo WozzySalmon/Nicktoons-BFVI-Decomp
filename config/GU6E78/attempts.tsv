@@ -12760,3 +12760,52 @@ ResetPlayers__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0B064C	claude	2026-12-23	matched
 IsModelUsed__12TUnk7F0B070CPCc	game/Unk7F0B070C	7F0B0A08	claude	2026-12-23	matched	written from the disassembly
 _._12TUnk7F0AE88C	game/Unk7F0AE88C	7F0AE8F8	claude	2026-12-23	matched	TMemory.h for operator delete
 _._12TUnk7F0B070C	game/Unk7F0B070C	7F0B0870	claude	2026-12-23	matched	TMemory.h for operator delete
+fn_7F0289B8	game/Unk7F0289B8	7F0289B8	claude	2026-12-23	closer	3 of 269 differ: the test of bSkin (mr r0,r28; cmpwi r0,0 where ours tests r28 against 1); permuter and about 60 forms of the condition no better
+__Q225ASoundBreakpointComponent5Sound	game/Unk7F0278BC	7F027890	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__Q225ASoundBreakpointComponent5Soundiii	game/Unk7F0278BC	7F0278A8	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+FindTable__25ASoundBreakpointComponent	game/Unk7F0278BC	7F027A98	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+LoadSounds__25ASoundBreakpointComponent	game/Unk7F0278BC	7F027BC0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+UpdateTrackingSounds__25ASoundBreakpointComponentiii	game/Unk7F0278BC	7F0281B4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+PushBack__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ225ASoundBreakpointComponent5Sound	game/Unk7F0278BC	7F0283B0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Erase__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ2t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5_8Iterator	game/Unk7F0278BC	7F0283F4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__19TModelAnimInterface	game/Unk7F0285E0	7F0285E0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+_._19TModelAnimInterface	game/Unk7F0285E0	7F0285EC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028614__19TModelAnimInterfacesfff	game/Unk7F0285E0	7F028614	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028674__19TModelAnimInterfacesf	game/Unk7F0285E0	7F028674	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F0286CC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0286CC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028700__19TModelAnimInterfacePCc	game/Unk7F0285E0	7F028700	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028740__19TModelAnimInterfaceP17TSkeletonInstance	game/Unk7F0285E0	7F028740	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028748__19TModelAnimInterfaceP14AAnimationPoseff	game/Unk7F0285E0	7F028748	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028814__19TModelAnimInterface	game/Unk7F0285E0	7F028814	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F02885C__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028888__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F0288DC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028910__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__Q225ASoundBreakpointComponent5Sound	game/Unk7F0278BC	7F027890	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__Q225ASoundBreakpointComponent5Soundiii	game/Unk7F0278BC	7F0278A8	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__25ASoundBreakpointComponentP14AModelInstance	game/Unk7F0278BC	7F0278BC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+_._25ASoundBreakpointComponent	game/Unk7F0278BC	7F0279F8	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+FindTable__25ASoundBreakpointComponent	game/Unk7F0278BC	7F027A98	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+LoadSounds__25ASoundBreakpointComponent	game/Unk7F0278BC	7F027BC0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Update__25ASoundBreakpointComponent	game/Unk7F0278BC	7F027CFC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+UpdateTrackingSounds__25ASoundBreakpointComponentii	game/Unk7F0278BC	7F02812C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+UpdateTrackingSounds__25ASoundBreakpointComponentiii	game/Unk7F0278BC	7F0281B4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Push__t6TStack2ZP12ATRBResourcei128RCP12ATRBResource	game/Unk7F0278BC	7F028378	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Size__Ct8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5	game/Unk7F0278BC	7F0283A0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetMaxSize__Ct8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5	game/Unk7F0278BC	7F0283A8	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+PushBack__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ225ASoundBreakpointComponent5Sound	game/Unk7F0278BC	7F0283B0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetIterator__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5i	game/Unk7F0278BC	7F0283E4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Erase__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ2t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5_8Iterator	game/Unk7F0278BC	7F0283F4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__19TModelAnimInterface	game/Unk7F0285E0	7F0285E0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+_._19TModelAnimInterface	game/Unk7F0285E0	7F0285EC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028614__19TModelAnimInterfacesfff	game/Unk7F0285E0	7F028614	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028674__19TModelAnimInterfacesf	game/Unk7F0285E0	7F028674	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F0286CC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0286CC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028700__19TModelAnimInterfacePCc	game/Unk7F0285E0	7F028700	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028740__19TModelAnimInterfaceP17TSkeletonInstance	game/Unk7F0285E0	7F028740	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028748__19TModelAnimInterfaceP14AAnimationPoseff	game/Unk7F0285E0	7F028748	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028814__19TModelAnimInterface	game/Unk7F0285E0	7F028814	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F02885C__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028888__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F0288DC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+Unk7F028910__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly

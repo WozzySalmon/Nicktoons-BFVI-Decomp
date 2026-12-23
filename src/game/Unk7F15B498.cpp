@@ -15,9 +15,9 @@ class TAnimation;
 
 class TModelAnimInterface;
 
-TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("fn_7F028614");
+TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("Unk7F028614__19TModelAnimInterfacesfff");
 
-void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F02885C");
+void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F02885C__19TModelAnimInterfacef");
 
 
 TClass *AProjectileTurretMissile::GetClass() const { return &ms_oClass; }

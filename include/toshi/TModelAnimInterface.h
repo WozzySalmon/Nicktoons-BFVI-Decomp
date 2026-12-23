@@ -9,25 +9,25 @@ class TSkeletonInstance;
 
 class TModelAnimInterface {
 public:
-    TModelAnimInterface() __asm__("fn_7F0285E0");
+    TModelAnimInterface();
     ~TModelAnimInterface();
 
-    TINT Unk7F028700(const TCHAR *a_szName) __asm__("fn_7F028700");
-    TAnimation *Unk7F028614(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk) __asm__("fn_7F028614");
-    void Unk7F028674(TINT16 a_iSequence, TFLOAT a_fTime) __asm__("fn_7F028674");
+    TINT Unk7F028700(const TCHAR *a_szName);
+    TAnimation *Unk7F028614(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
+    void Unk7F028674(TINT16 a_iSequence, TFLOAT a_fTime);
     // The animation that plays this sequence, or TNULL.
-    TAnimation *Unk7F0286CC(TINT16 a_iSequence) __asm__("fn_7F0286CC");
+    TAnimation *Unk7F0286CC(TINT16 a_iSequence);
     // Has it ended?
-    TBOOL Unk7F028888(TINT16 a_iSequence) __asm__("fn_7F028888");
+    TBOOL Unk7F028888(TINT16 a_iSequence);
     // Blends out what is playing.
-    void Unk7F02885C(TFLOAT a_fTime) __asm__("fn_7F02885C");
+    void Unk7F02885C(TFLOAT a_fTime);
     // Plays a pose (OpenToshi's SetPose), or none.
-    void Unk7F028748(AAnimationPose *a_pPose, TFLOAT a_fBlendTime, TFLOAT a_fSpeed) __asm__("fn_7F028748");
-    void Unk7F028814() __asm__("fn_7F028814");
+    void Unk7F028748(AAnimationPose *a_pPose, TFLOAT a_fBlendTime, TFLOAT a_fSpeed);
+    void Unk7F028814();
     // How long an animation or a pose is.
-    TFLOAT Unk7F0288DC(TINT16 a_iSequence) __asm__("fn_7F0288DC");
-    TFLOAT Unk7F028910(AAnimationPose *a_pPose) __asm__("fn_7F028910");
-    void Unk7F028740(TSkeletonInstance *a_pSkeleton) __asm__("fn_7F028740");
+    TFLOAT Unk7F0288DC(TINT16 a_iSequence);
+    TFLOAT Unk7F028910(AAnimationPose *a_pPose);
+    void Unk7F028740(TSkeletonInstance *a_pSkeleton);
 
     // How many animations it is playing.
     TINT GetAnimationCount() const TSTRIPPED;

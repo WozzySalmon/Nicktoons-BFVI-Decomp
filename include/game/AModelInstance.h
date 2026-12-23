@@ -7,7 +7,7 @@
 class TMatrix44;
 class TModelAnimInterface;
 class AModel;
-class TUnk7F027CFC;
+class ASoundBreakpointComponent;
 class TUnk7F081F48;
 class TUnk7F024FD4;
 class TUnk7F17BC10;
@@ -24,6 +24,10 @@ public:
         FLAG_OwnLight = 0x4,    // m_uiLightColour and m_vLightDirection
         FLAG_OwnAmbient = 0x8,  // m_uiAmbientColour
         FLAG_RenderOnLoadingScreen = 0x10,
+        FLAG_WorldShader = 0x20,
+        FLAG_SkinShader = 0x40,
+        FLAG_FindShader = 0x100, // which of the two it is
+        FLAG_OtherMaterial = 0x200,
         FLAG_NoAnimation = 0x800,
         FLAG_Unk1000 = 0x1000,
         FLAG_DrawnLater = 0x2000
@@ -79,7 +83,7 @@ public:
     TModelAnimInterface *m_pUnk48;  // 0x48
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C
     TUnk7F081F48 *m_pUnk50;         // 0x50
-    TUnk7F027CFC *m_pUnk54;         // 0x54
+    ASoundBreakpointComponent *m_pUnk54;         // 0x54
     TUnk7F024FD4 *m_pUnk58;         // 0x58
     TUINT16 m_uiUnk5C;              // 0x5C
 };

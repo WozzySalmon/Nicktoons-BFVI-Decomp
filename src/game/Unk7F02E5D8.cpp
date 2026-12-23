@@ -12,10 +12,10 @@ extern const TFLOAT lbl_80136CB0;
 
 TINT fn_7F0269B4(AModelInstance *a_pModel, const TCHAR *a_szBone) __asm__("GetNode__14AModelInstancePCc");
 void fn_7F0267A0(AModelInstance *a_pModel, TFLOAT a_fDeltaTime) __asm__("Unk7F0267A0__14AModelInstancef");
-TINT fn_7F028700(TModelAnimInterface *a_pAnim, const TCHAR *a_szName) __asm__("fn_7F028700");
-TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("fn_7F028614");
-TBOOL fn_7F0286CC(TModelAnimInterface *a_pAnim, TINT16 a_iSequence) __asm__("fn_7F0286CC");
-void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F02885C");
+TINT fn_7F028700(TModelAnimInterface *a_pAnim, const TCHAR *a_szName) __asm__("Unk7F028700__19TModelAnimInterfacePCc");
+TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("Unk7F028614__19TModelAnimInterfacesfff");
+TBOOL fn_7F0286CC(TModelAnimInterface *a_pAnim, TINT16 a_iSequence) __asm__("Unk7F0286CC__19TModelAnimInterfaces");
+void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F02885C__19TModelAnimInterfacef");
 void fn_7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
 void fn_7F029068(ACamera *a_pCamera, TFLOAT a_fDeltaTime) __asm__("Update__7ACameraf");
 
