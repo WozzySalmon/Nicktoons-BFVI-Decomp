@@ -5,9 +5,8 @@
 #include "game/AVolcanicGruntMelee.h"
 #include "game/AVolcanicGruntMeleeBehaviour.h"
 #include "toshi/TMemory.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 
-extern TModelManager *lbl_80135124;
 
 TDEFINE_CLASS(AVolcanicGruntMelee, ASandGruntMelee, 0x10000, 16);
 
@@ -23,8 +22,8 @@ void AVolcanicGruntMelee::Create()
     AEnemy::Create();
     m_iLeftFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_L_Fist");
     m_iRightFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_R_Fist");
-    m_pLeftFist = lbl_80135124->CreateModelInstance("volcanicgrunt_L_fist.trb", 1);
-    m_pRightFist = lbl_80135124->CreateModelInstance("volcanicgrunt_R_fist.trb", 1);
+    m_pLeftFist = AModelFactory::ms_pSingleton->CreateInstance("volcanicgrunt_L_fist.trb", 1);
+    m_pRightFist = AModelFactory::ms_pSingleton->CreateInstance("volcanicgrunt_R_fist.trb", 1);
 }
 
 void AVolcanicGruntMelee::OnDataLoad()

@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMatrix44.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TObject.h"
 #include "game/AGenericProjectile.h"
 #include "game/AModelInstance.h"
@@ -28,21 +28,20 @@ public:
     AModelInstance *m_pModel; // 0x2E0
 };
 
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 
 TDEFINE_CLASS(AProjectileCoconutNuke, AGenericProjectile, 0x10000, 16);
 
 AProjectileCoconutNuke::AProjectileCoconutNuke()
     : AGenericProjectile(1, new TUnk7F15C758(this, 0.0f, 320, 0)), m_pModel(TNULL)
 {
-    m_pModel = lbl_80135124->CreateModelInstance("ALL_coconuke.trb", 1);
+    m_pModel = AModelFactory::ms_pSingleton->CreateInstance("ALL_coconuke.trb", 1);
     m_pModel->SetMatrix(TMatrix44::IDENTITY);
     m_pModel->m_uiUnk5C &= ~1;
 }
 
 AProjectileCoconutNuke::~AProjectileCoconutNuke()
 {
-    lbl_80135124->DestroyModelInstance(m_pModel);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
     m_pModel = TNULL;
 }
 

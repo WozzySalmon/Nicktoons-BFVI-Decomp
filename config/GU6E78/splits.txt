@@ -225,16 +225,45 @@ game/AKeyFrameLibraryManager.cpp:
 	.bss        start:0x800ADB60 end:0x800ADB90
 	.sdata      start:0x801350F8 end:0x801350FC
 
-game/Unk7F0232E0.cpp:
+game/AModelLoader.cpp:
 	.vmtext     start:0x7F0232E0 end:0x7F024474
 	.ctors      start:0x7F1EB24C end:0x7F1EB250
 	.dtors      start:0x7F1EB79C end:0x7F1EB7A0
 	.rodata     start:0x800464B8 end:0x800465E0
-	.bss        start:0x800ADB90 end:0x800ADBC0
+	.bss        start:0x800ADB90 end:0x800CA930
+	.sdata      start:0x801350FC end:0x80135120
+	.sbss       start:0x801361AC end:0x801361BC
 
 game/Unk7F024474.cpp:
-	.vmtext     start:0x7F024474 end:0x7F02643C
-	.rodata     start:0x800465E0 end:0x800467C8
+	.vmtext     start:0x7F024474 end:0x7F0245EC
+	.rodata     start:0x800465E0 end:0x80046630
+
+game/Unk7F0245EC.cpp:
+	.vmtext     start:0x7F0245EC end:0x7F024790
+	.rodata     start:0x80046630 end:0x8004667C
+
+game/Unk7F024790.cpp:
+	.vmtext     start:0x7F024790 end:0x7F024A3C
+	.rodata     start:0x8004667C end:0x800466C8
+	.sbss       start:0x801361BC end:0x801361C0
+
+game/AAnimationPose.cpp:
+	.vmtext     start:0x7F024A3C end:0x7F024FD4
+	.rodata     start:0x800466C8 end:0x800466F8
+	.sdata      start:0x80135120 end:0x80135124
+
+game/TUnk7F024FD4.cpp:
+	.vmtext     start:0x7F024FD4 end:0x7F025234
+	.rodata     start:0x800466F8 end:0x80046720
+
+game/AModel.cpp:
+	.vmtext     start:0x7F025234 end:0x7F025AD4
+	.rodata     start:0x80046720 end:0x800467A0
+
+game/AModelFactory.cpp:
+	.vmtext     start:0x7F025AD4 end:0x7F02643C
+	.rodata     start:0x800467A0 end:0x800467C8
+	.sdata      start:0x80135124 end:0x80135128
 
 game/AModelInstance.cpp:
 	.vmtext     start:0x7F02643C end:0x7F027890

@@ -6,11 +6,10 @@
 #include "game/AGenericProjectile.h"
 #include "game/AModelInstance.h"
 #include "game/AProjectileTurretMissile.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 
 class AModelInstance;
 
-class TModelManager;
 
 class TAnimation;
 
@@ -20,7 +19,6 @@ TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT
 
 void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F02885C");
 
-extern TModelManager *lbl_80135124;
 
 TClass *AProjectileTurretMissile::GetClass() const { return &ms_oClass; }
 
@@ -49,7 +47,7 @@ AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_s
 {
     if (a_szName != TNULL)
     {
-        m_pUnk2E0 = lbl_80135124->CreateModelInstance(a_szName, 1);
+        m_pUnk2E0 = AModelFactory::ms_pSingleton->CreateInstance(a_szName, 1);
         m_pUnk2E0->m_uiUnk5C &= ~1;
     }
 }
@@ -57,7 +55,7 @@ AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_s
 AProjectileTurretMissile::~AProjectileTurretMissile()
 {
     if (m_pUnk2E0 != TNULL)
-        lbl_80135124->DestroyModelInstance(m_pUnk2E0);
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pUnk2E0);
 }
 
 void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)

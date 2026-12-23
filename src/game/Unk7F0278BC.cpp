@@ -14,7 +14,7 @@
 #include "game/ATRBResource.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F027CFC.h"
-#include "game/TModelSub44.h"
+#include "game/AModel.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/TUnk7F081F48.h"
 

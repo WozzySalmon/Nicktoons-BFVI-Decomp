@@ -3,18 +3,8 @@
 #include "game/AEntityModelComponent.h"
 #include "game/AModelInstance.h"
 #include "toshi/TMatrix44.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 
-// The model of an AModelInstance, as far as this file uses it.
-class TModelSub44 {
-public:
-    TBOOL IsLoaded() const { return (m_uiFlags >> 1) & 1; }
-
-    TUINT8 m_aUnk00[0x34];
-    TUINT8 m_uiFlags; // 0x34
-};
-
-extern TModelManager *lbl_80135124;
 
 // The corrections of models. Only the second one is used: it turns the
 // entity's matrix into the model's (x and z negated).
@@ -26,13 +16,13 @@ TMatrix44 lbl_800CFB70(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1
 AEntityModelComponent::AEntityModelComponent(ABaseEntity *a_pEntity, const TCHAR *a_szModelName)
     : AEntityComponent(a_pEntity)
 {
-    m_pModelInstance = lbl_80135124->CreateModelInstance(a_szModelName, 1);
+    m_pModelInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szModelName, 1);
     m_bModelLoaded = m_pModelInstance->m_pUnk44->IsLoaded();
 }
 
 AEntityModelComponent::~AEntityModelComponent()
 {
-    lbl_80135124->DestroyModelInstance(m_pModelInstance);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pModelInstance);
 }
 
 void AEntityModelComponent::Tick(TFLOAT a_fDeltaTime)

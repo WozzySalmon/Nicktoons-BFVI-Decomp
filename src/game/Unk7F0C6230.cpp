@@ -13,7 +13,7 @@
 #include "game/TUnk7F077878.h"
 #include "game/TUnk7F0CB7D4.h"
 #include "game/ABuildPathJobQueue.h"
-#include "game/TUnk80135120.h"
+#include "game/AAnimationPoseFactory.h"
 #include "game/TUnk80135250.h"
 #include "game/TUnk80135254.h"
 #include "game/TUnk80135530.h"
@@ -56,7 +56,7 @@ void Unk7F0C6230()
     const TFLOAT fMin = -1200.0f, fMax = 1200.0f;
     new ATRBResourceFactory();
     new TUnk80135530();
-    new TUnk80135120();
+    new AAnimationPoseFactory();
     new AAINetwork();
     new ABuildPathJobQueue();
     Unk7F07B40C();
@@ -116,7 +116,7 @@ void Unk7F0C647C()
     delete AJobQueue::ms_Instance;
     Unk7F07B410();
     delete lbl_8013552C;
-    delete lbl_80135120;
+    delete AAnimationPoseFactory::ms_pSingleton;
     delete lbl_80135530;
     delete ATRBResourceFactory::ms_pSingleton;
     delete lbl_801355B4;

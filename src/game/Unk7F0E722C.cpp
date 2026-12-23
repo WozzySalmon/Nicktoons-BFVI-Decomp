@@ -6,16 +6,15 @@
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TModelAnimInterface.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/Unk7F17BC10.h"
 
-extern TModelManager *lbl_80135124;
 
 ADamnBirdEgg::ADamnBirdEgg(ADamnBird *a_pBird)
     : m_pBird(a_pBird), m_pModel(TNULL), m_eState(STATE_None), m_vVelocity(TVector4::VEC_ZERO), m_vStart(TVector4::VEC_ZERO), m_iBirdNode(-1)
 {
-    m_pModel = lbl_80135124->CreateModelInstance("damnbirdEgg.trb", 1);
+    m_pModel = AModelFactory::ms_pSingleton->CreateInstance("damnbirdEgg.trb", 1);
     m_pModel->SetVisible(TFALSE);
     m_pModel->m_pUnk4C->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
     m_iBirdNode = m_pModel->GetNode("locator_bird");
@@ -23,7 +22,7 @@ ADamnBirdEgg::ADamnBirdEgg(ADamnBird *a_pBird)
     m_aiAnims[STATE_Hatch] = m_pModel->m_pUnk48->Unk7F028700("hatch");
 }
 
-ADamnBirdEgg::~ADamnBirdEgg() { lbl_80135124->DestroyModelInstance(m_pModel); }
+ADamnBirdEgg::~ADamnBirdEgg() { AModelFactory::ms_pSingleton->DestroyInstance(m_pModel); }
 
 void ADamnBirdEgg::Update(TFLOAT a_fDeltaTime)
 {

@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 
 class APlayerEntity : public TObject {
 public:
@@ -70,7 +70,6 @@ public:
 extern TFLOAT lbl_80136BB0;
 extern TFLOAT lbl_80136BA8;
 
-extern TModelManager *lbl_80135124;
 
 class ABob;
 
@@ -460,8 +459,8 @@ ABob::ABob()
 
 ABob::~ABob()
 {
-    lbl_80135124->DestroyModelInstance(m_pUnk4EC);
-    lbl_80135124->DestroyModelInstance(m_pUnk4F0);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pUnk4EC);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pUnk4F0);
 }
 
 void ABob::Unk7F113218()

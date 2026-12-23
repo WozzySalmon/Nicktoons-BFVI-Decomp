@@ -4,13 +4,12 @@
 #include "game/AFXCompositionManager.h"
 #include "game/AModelInstance.h"
 #include "game/AStaticCVars.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TTRB.h"
 #include "toshi/Unk7F17BC10.h"
 
-extern TModelManager *lbl_80135124;
 
 AFXCompositionInstance::AFXCompositionInstance()
 {
@@ -46,7 +45,7 @@ TBOOL AFXCompositionInstance::Initialize(const TCHAR *a_szName)
     }
     if (m_pFXData->m_pModels->m_iNumModels > 0) {
         for (TINT i = 0; i < m_pFXData->m_pModels->m_iNumModels; i++) {
-            m_apModels[i] = lbl_80135124->CreateModelInstance(m_pFXData->m_pModels->m_aszNames[i], 1);
+            m_apModels[i] = AModelFactory::ms_pSingleton->CreateInstance(m_pFXData->m_pModels->m_aszNames[i], 1);
             m_apModels[i]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
         }
     }
@@ -151,7 +150,7 @@ void AFXCompositionInstance::Destroy()
     }
     if (m_pFXData) {
         for (TINT i = 0; i < m_pFXData->m_pModels->m_iNumModels; i++) {
-            lbl_80135124->DestroyModelInstance(m_apModels[i]);
+            AModelFactory::ms_pSingleton->DestroyInstance(m_apModels[i]);
             m_apModels[i] = TNULL;
         }
         for (TINT i = 0; i < m_pFXData->m_pParticleSystems->m_iNumParticles; i++) {

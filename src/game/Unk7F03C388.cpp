@@ -154,14 +154,14 @@ public:
 
 class AModelLoader {
 public:
-    AModelLoader() __asm__("fn_7F023388");
+    AModelLoader() __asm__("__12AModelLoader");
 
     TUINT8 m_aUnk[0x148];
 };
 
 class TUnk7F025AD4 {
 public:
-    TUnk7F025AD4() __asm__("fn_7F025AD4");
+    TUnk7F025AD4() __asm__("__13AModelFactory");
 
     TUINT8 m_aUnk[0x10];
 };

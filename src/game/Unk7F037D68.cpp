@@ -12,24 +12,11 @@
 #include "toshi/TShader.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TViewport.h"
+#include "game/ASkinMeshHAL.h"
 #include "game/ASkinShaderHAL.h"
 #include "game/GXColor.h"
 #include "toshi/TRenderPacket.h"
 
-
-class TUnkMeshEntry {
-public:
-    TUINT32 m_uiUnk00;
-    TUINT32 m_uiUnk04;
-    TUINT8 m_aUnk08[0x10];
-};
-
-class TUnkMeshData {
-public:
-    TUINT8 m_aUnk00[0xC];
-    TUnkMeshEntry *m_pEntries;
-    TINT m_iCount;
-};
 
 extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
 TMatrix44 s_oSkinMatrix __asm__("lbl_800CB0C0") = lbl_800CFD90;
@@ -67,20 +54,6 @@ public:
     TUINT8 m_aUnk79[3];
     TOrderTable *m_pOrderTable;
     TINT m_aiUnk80[4];
-};
-
-class ASkinMeshHAL : public ASkinMesh {
-    TDECLARE_CLASS();
-
-public:
-    ASkinMeshHAL();
-    virtual TBOOL Render() __asm__("fn_7F038EE4");
-    virtual void OnDestroy();
-
-    TBOOL Unk7F0397D0(void *a_pData);
-
-    TUnkMeshData *m_pUnk18;
-    TUINT32 m_iUnk1C;
 };
 
 TClass *ASkinShaderHAL::GetClass() const { return &ms_oClass; }

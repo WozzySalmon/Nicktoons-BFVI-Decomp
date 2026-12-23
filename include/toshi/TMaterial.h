@@ -21,6 +21,9 @@ public:
     virtual TBOOL Create() __asm__("Create__9TMaterial");
     virtual void PreRender() __asm__("PreRender__9TMaterial");
     virtual void PostRender() __asm__("PostRender__9TMaterial");
+    void SetName(const TCHAR *a_szName);
+    void SetTexture(TINT a_iStage, void *a_pTexture) { m_pTextures[a_iStage] = a_pTexture; }
+    void SetTextureNum(TINT a_iNum) { m_iNumTextures = a_iNum; }
     void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable) __asm__("SetFlags__9TMaterialUli");
 
     TUINT32 m_eFlags;

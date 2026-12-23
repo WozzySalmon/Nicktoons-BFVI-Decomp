@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AModelInstance.h"
 #include "game/AVisibleEntity.h"
-#include "game/TUnk80135120.h"
+#include "game/AAnimationPoseFactory.h"
 #include "toshi/TString8.h"
 
 TDEFINE_CLASS_NORUNTIME(AVisibleEntity, ABaseEntity, 0x0, 1);
@@ -39,7 +39,7 @@ void AVisibleEntity::Create()
 
 void AVisibleEntity::Unk7F0CBF2C()
 {
-    AAnimationPoseList *pPoses = lbl_80135120->Unk7F024D3C(m_pUnk78->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
+    AAnimationPoseList *pPoses = AAnimationPoseFactory::ms_pSingleton->GetPoseList(m_pUnk78->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
     m_pUnk94 = new AEntityPoseController(this, pPoses);
 }
 

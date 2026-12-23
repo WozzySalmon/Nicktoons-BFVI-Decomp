@@ -6,8 +6,8 @@
 // The settings of one texture stage (0x28 bytes).
 struct TMaterialTableEntry {
     TINT m_iUnk00;          // 0x0
-    TINT m_iUnk04;          // 0x4
-    void *m_pUnk08;         // 0x8
+    TINT m_eBlendMode;      // 0x4: names in AMaterialManager::GetBlendModeName
+    const TCHAR *m_szTexture; // 0x8
     TINT m_eAnimation;      // 0xC: 1 moves, 2 and 3 go through pictures (3 at random)
     TINT m_iUFunction;      // 0x10: or the number of columns
     TINT m_iVFunction;      // 0x14: or the number of rows
@@ -21,13 +21,15 @@ struct TMaterialTableEntry {
 // game/Unk7F032660.cpp.
 class TMaterialLibrary {
 public:
-    void *Unk7F032660(TINT a_iIndex);
+    // The name of a stage's texture.
+    const TCHAR *GetTextureName(TINT a_iIndex);
     TMaterialTableEntry &GetEntry(TINT a_iIndex);
 
     const TCHAR *m_szName;           // 0x0
-    TUINT8 m_aUnk04[0x8];            // 0x4
+    TINT m_eOrderTable;              // 0x4: AMaterialManager::GetOrderTableName
+    TINT m_eCullMode;                // 0x8: AMaterialManager::GetCullModeName
     TMaterialTableEntry *m_pEntries; // 0xC
-    TINT m_iUnk10;                   // 0x10
+    TINT m_iNumEntries;              // 0x10
 };
 
 #endif

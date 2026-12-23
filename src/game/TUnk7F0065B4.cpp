@@ -9,8 +9,8 @@
 #include "game/TUnk7F0B070C.h"
 #include "toshi/TFile.h"
 #include "toshi/TKeyframeLibraryManager.h"
-#include "toshi/TModelManager.h"
-#include "game/TModelSub44.h"
+#include "game/AModelFactory.h"
+#include "game/AModel.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -18,7 +18,6 @@
 
 extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
 extern T2GlobalAllocator lbl_80136388;
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 
 TUnk80135084 *lbl_80135084 = TNULL;
 TUnk80135084 *lbl_80135088 = TNULL;
@@ -127,7 +126,7 @@ TBOOL TUnk80135084::Load()
         return TFALSE;
 
     AAssetStreaming *pStreaming = AAssetStreaming::ms_pSingleton;
-    TModelManager *pModelManager = lbl_80135124;
+    AModelFactory *pModelManager = AModelFactory::ms_pSingleton;
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         TUnk7F0065B4 &rCharacter = m_aCharacters[i];
         if (!rCharacter.m_oKeyLibrary.m_bLoading) {
@@ -147,9 +146,9 @@ TBOOL TUnk80135084::Load()
             if (!rCharacter.m_aModels.At(j).m_bLoading) {
                 if (Unk7F007474(rCharacter.m_oKeyLibrary.m_szName)) {
                     const TCHAR *szModel = lbl_80135504->Unk7F0B0B0C(rCharacter.m_aModels.At(j).m_szName);
-                    m_oModels.Push(pModelManager->CreateModelInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
+                    m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
                 } else {
-                    m_oModels.Push(pModelManager->CreateModelInstance(rCharacter.m_aModels.At(j).m_szName, 0));
+                    m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, 0));
                 }
                 m_oModels.Top()->SetVisible(TFALSE);
                 rCharacter.m_aModels.At(j).m_bLoading = TTRUE;
@@ -161,9 +160,9 @@ TBOOL TUnk80135084::Load()
 
 void TUnk80135084::Unk7F006C50()
 {
-    TModelManager *pModelManager = lbl_80135124;
+    AModelFactory *pModelManager = AModelFactory::ms_pSingleton;
     while (!m_oModels.IsEmpty())
-        pModelManager->DestroyModelInstance(m_oModels.Pop());
+        pModelManager->DestroyInstance(m_oModels.Pop());
 
     TKeyframeLibraryManager *pKeyLibraries = &TRenderInterface::ms_pSingleton->m_oKeyframeLibraryManager;
     while (!m_oKeyLibraries.IsEmpty())
@@ -188,7 +187,7 @@ TBOOL TUnk80135084::IsLoading()
             return TTRUE;
     }
     for (i = 0; i < m_oModels.Count(); i++) {
-        if (!(m_oModels.AtUnsafe(i)->m_pUnk44->m_uiUnk34 & 2))
+        if (!(m_oModels.AtUnsafe(i)->m_pUnk44->m_uiFlags & 2))
             return TTRUE;
     }
 
@@ -229,7 +228,7 @@ TBOOL TUnk80135084::IsModel(const TCHAR *a_szFile)
 TBOOL TUnk80135084::LoadModel(const TCHAR *a_szModel)
 {
     AAssetStreaming *pStreaming = AAssetStreaming::ms_pSingleton;
-    TModelManager *pModelManager = lbl_80135124;
+    AModelFactory *pModelManager = AModelFactory::ms_pSingleton;
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         TUnk7F0065B4 &rCharacter = m_aCharacters.At(i);
         TINT iNumModels = rCharacter.m_iNumModels;
@@ -250,7 +249,7 @@ TBOOL TUnk80135084::LoadModel(const TCHAR *a_szModel)
                 }
                 if (!rCharacter.m_aModels.At(j).m_bLoading) {
                     const TCHAR *szModel = lbl_80135504->Unk7F0B0B0C(rCharacter.m_aModels.At(j).m_szName);
-                    m_oModels.Push(pModelManager->CreateModelInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
+                    m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
                     m_oModels.Top()->SetVisible(TFALSE);
                     rCharacter.m_aModels.At(j).m_bLoading = bFound;
                 }

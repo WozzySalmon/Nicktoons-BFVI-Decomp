@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ACamera.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSub44.h"
+#include "game/AModel.h"
 #include "game/TUnk7F024FD4.h"
 #include "game/TUnk7F027CFC.h"
 #include "game/TUnk7F081F48.h"
@@ -43,7 +43,7 @@ static inline void SetRow(TMatrix44 &a_rMatrix, BASISVECTOR a_eRow, const TVecto
     a_rMatrix.AsBasisVector4(a_eRow) = a_rcVec;
 }
 
-AModelInstance::AModelInstance(TModelSub44 *a_pModel, TBOOL a_bSounds)
+AModelInstance::AModelInstance(AModel *a_pModel, TBOOL a_bSounds)
     : m_vFacing(0.0f, 0.0f, 0.0f, 0.0f), m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_vLightDirection(1.0f, 0.0f, 0.0f, 0.0f), m_fFacingAngle(0.0f),
       m_pUnk44(a_pModel), m_pUnk48(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL), m_pUnk54(TNULL), m_pUnk58(TNULL), m_uiUnk5C(0x1101)
 {
@@ -70,9 +70,9 @@ void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
     pModelInstance->m_fnCustomRenderCb = fn_7F0289B8;
     pModelInstance->m_pCustomRenderCbUserData = this;
     m_pUnk48->Unk7F028740(pModelInstance->m_pSkeletonInstance);
-    if (m_pUnk44->m_pUnk2C != TNULL) {
+    if (m_pUnk44->m_pCollision != TNULL) {
         m_pUnk50 = new TUnk7F081F48();
-        m_pUnk50->Init(m_pUnk44->m_pUnk2C, a_pUnk);
+        m_pUnk50->Init(m_pUnk44->m_pCollision, a_pUnk);
     }
     if (m_pUnk54 != TNULL)
         m_pUnk54->Unk7F027C74();

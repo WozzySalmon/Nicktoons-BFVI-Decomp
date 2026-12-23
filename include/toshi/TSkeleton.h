@@ -184,6 +184,12 @@ public:
 
     TAnimation() { m_eFlags = 0; }
 
+    TSkeletonInstance *GetSkeletonInstance() const { return m_pSkeletonInstance; }
+    TINT GetSequence() const { return m_iSeqID; }
+    TFLOAT GetSpeed() const { return m_fSpeed; }
+    TFLOAT GetTotalTime() const { return m_fTotalTime; }
+    TFLOAT GetSeqTime() const { return m_fSeqTime; }
+
     TSkeletonSequence *GetSequencePtr() const;
     // How long its sequence is.
     TFLOAT GetDuration() const;
@@ -225,6 +231,8 @@ public:
     }
 
     void Delete();
+
+    TSkeleton *GetSkeleton() const { return m_pSkeleton; }
 
     TAnimation *AddAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed);
     TAnimation *AddManagedAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed);

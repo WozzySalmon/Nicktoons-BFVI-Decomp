@@ -42,7 +42,7 @@
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk80135090.h"
 #include "game/TUnk80135098.h"
-#include "game/TUnk80135120.h"
+#include "game/AAnimationPoseFactory.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013523C.h"
@@ -56,17 +56,15 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModel.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TScheduler.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUnk7F173460.h"
 
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern AModelLoader *lbl_801350FC __asm__("lbl_801350FC");
 
 // The console's library.
 void fn_8003B2E4() __asm__("fn_8003B2E4");
@@ -90,7 +88,7 @@ template <> TINT T2Vector<TUnk7F07E208 *, 32>::Size() const;
 template <> TINT T2Vector<TUnk7F081930Item, 256>::Size() const;
 template <> TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack();
 template <> TBOOL T2DList<AModelInstance>::IsEmpty() const;
-template <> TBOOL T2DList<TUnk7F025898>::IsEmpty() const;
+template <> TBOOL T2DList<AModel>::IsEmpty() const;
 template <> void TUnk7F173460Stack<AT2TextureNode *>::PopBack();
 template <> void TUnk7F173460Stack<AT2TextureNode *>::Clear();
 template <> TINT T2DynamicVector<TUnk7F10E30CEntry *>::Size() const;
@@ -179,11 +177,11 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_80135760->Tick(a_fDeltaTime);
         if (IsCreated(AAssetStreaming::ms_pSingleton))
             AAssetStreaming::ms_pSingleton->Update(a_fDeltaTime);
-        TModelManager *pModels = lbl_80135124;
+        AModelFactory *pModels = AModelFactory::ms_pSingleton;
         if (IsCreated(pModels) && !pModels->m_lModels.IsEmpty())
             pModels->Update();
-        if (IsCreated(TUnk80135120::ms_pSingleton))
-            TUnk80135120::ms_pSingleton->Unk7F024E84();
+        if (IsCreated(AAnimationPoseFactory::ms_pSingleton))
+            AAnimationPoseFactory::ms_pSingleton->Update();
         if (IsCreated(TUnk80135098::ms_pSingleton))
             TUnk80135098::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(TUnk7F00C870::ms_pSingleton))
@@ -261,8 +259,8 @@ TBOOL AApplication::OnDestroy()
         delete lbl_80135090;
         delete TUnk7F07DB04::ms_pSingleton;
         delete lbl_80135134;
-        delete lbl_80135124;
-        delete lbl_801350FC;
+        delete AModelFactory::ms_pSingleton;
+        delete AModelLoader::ms_pSingleton;
         delete AMaterialManager::ms_pSingleton;
         ACutSceneBrowserState::FreeData();
         AEntityData::ms_pSingleton->Unload();
@@ -427,7 +425,7 @@ template <> TBOOL T2DList<AModelInstance>::IsEmpty() const
     return m_oRoot.m_pNext == &m_oRoot;
 }
 
-template <> TBOOL T2DList<TUnk7F025898>::IsEmpty() const
+template <> TBOOL T2DList<AModel>::IsEmpty() const
 {
     return m_oRoot.m_pNext == &m_oRoot;
 }

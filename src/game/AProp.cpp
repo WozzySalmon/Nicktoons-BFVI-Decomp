@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AModelInstance.h"
 #include "game/AProp.h"
-#include "game/TModelSub44.h"
+#include "game/AModel.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F081F48.h"
 #include "game/TUnk7F082750.h"
@@ -60,7 +60,7 @@ void AProp::Unk7F0CAB64()
 {
     if (!GetCollisionObject()) {
         m_pUnk138 = new TUnk7F082750(this, 1, -1);
-        TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pUnk2C;
+        TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
             TUnk7F081F48 *pInstance = new TUnk7F081F48();
             pInstance->Init(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);

@@ -8,13 +8,12 @@
 #include "game/TUnk80135084.h"
 #include "toshi/TFile.h"
 #include "toshi/TKeyframeLibraryManager.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TStringManager.h"
 #include "string.h"
 
 extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 
 TUnk80135090 *lbl_8013508C = TNULL;
 TUnk80135090 *lbl_80135090 = TNULL;
@@ -92,7 +91,7 @@ void TUnk80135090::Unload()
                 szModel = lbl_80135504->Unk7F0B0B0C(rCharacter.m_astrModels[j]);
             else
                 szModel = rCharacter.m_astrModels[j].GetBuffer();
-            lbl_80135124->Unk7F0262DC(szModel);
+            AModelFactory::ms_pSingleton->RemoveModel(szModel);
         }
         rCharacter.m_iNumModels = 0;
         pKeyLibraries->UnloadLibrary(rCharacter.m_pKeyLibrary);
@@ -172,7 +171,7 @@ TBOOL TUnk80135090::Unk7F007FEC(TFLOAT a_fDeltaTime)
                 szModel = lbl_80135504->Unk7F0B0B0C(m_aCharacters[m_iCurrent].m_astrModels[i]);
             else
                 szModel = m_aCharacters[m_iCurrent].m_astrModels[i].GetBuffer();
-            lbl_80135124->Unk7F026248(GetName(m_aCharacters[m_iCurrent].m_astrModels[i]), szModel, m_aCharacters[m_iCurrent].m_pTRB);
+            AModelFactory::ms_pSingleton->AddModel(GetName(m_aCharacters[m_iCurrent].m_astrModels[i]), szModel, m_aCharacters[m_iCurrent].m_pTRB);
         }
 
         m_iCurrent++;

@@ -6,10 +6,9 @@
 #include "game/TUnk80135134.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TStringManager.h"
 
-extern TModelManager *lbl_80135124;
 
 TUnk7F032FE4 *TUnk7F032FE4::ms_pSingleton = TNULL;
 
@@ -35,14 +34,14 @@ void TUnk7F032FE4::Create(const TCHAR *const *a_ppszMeshes, TBOOL a_bFixed)
     m_bFixed = a_bFixed;
 
     if (a_ppszMeshes[0] && TStringManager::String8Length(a_ppszMeshes[0]) != 0) {
-        m_pDome = lbl_80135124->CreateModelInstance(a_ppszMeshes[0], 1);
+        m_pDome = AModelFactory::ms_pSingleton->CreateInstance(a_ppszMeshes[0], 1);
         m_pDome->SetMatrix(TMatrix44::IDENTITY);
         m_pDome->SetVisible(TFALSE);
     }
 
     for (TINT i = 0; i < NUM_BREEZES; i++) {
         if (TStringManager::String8Length(a_ppszMeshes[i + 1]) != 0) {
-            m_apBreezes[i] = lbl_80135124->CreateModelInstance(a_ppszMeshes[i + 1], 1);
+            m_apBreezes[i] = AModelFactory::ms_pSingleton->CreateInstance(a_ppszMeshes[i + 1], 1);
             m_apBreezes[i]->SetMatrix(TMatrix44::IDENTITY);
             m_apBreezes[i]->SetScale(0.65f);
             m_apBreezes[i]->SetVisible(TFALSE);
@@ -54,12 +53,12 @@ TUnk7F032FE4::~TUnk7F032FE4()
 {
     for (TINT i = 0; i < NUM_BREEZES; i++) {
         if (m_apBreezes[i]) {
-            lbl_80135124->DestroyModelInstance(m_apBreezes[i]);
+            AModelFactory::ms_pSingleton->DestroyInstance(m_apBreezes[i]);
             m_apBreezes[i] = TNULL;
         }
     }
     if (m_pDome) {
-        lbl_80135124->DestroyModelInstance(m_pDome);
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pDome);
         m_pDome = TNULL;
     }
     m_bFixed = TTRUE;

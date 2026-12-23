@@ -15,9 +15,8 @@
 #include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMath.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
@@ -70,17 +69,17 @@ AProjectileSavageCabbage::AProjectileSavageCabbage()
     : AGenericProjectile(17, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_fBlastRadius(2.0f), m_pModel(TNULL), m_pShadow(TNULL),
       m_vShadow(TVector4::VEC_ZERO)
 {
-    m_pModel = lbl_80135124->CreateModelInstance("seedped.trb", 1);
+    m_pModel = AModelFactory::ms_pSingleton->CreateInstance("seedped.trb", 1);
     m_pModel->SetVisible(TFALSE);
-    m_pShadow = lbl_80135124->CreateModelInstance("data/common/Fx_Shadow.trb", 1);
+    m_pShadow = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", 1);
     m_pShadow->SetScale(1.5f);
     m_pShadow->SetVisible(TFALSE);
 }
 
 AProjectileSavageCabbage::~AProjectileSavageCabbage()
 {
-    lbl_80135124->DestroyModelInstance(m_pModel);
-    lbl_80135124->DestroyModelInstance(m_pShadow);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pShadow);
     m_pModel = TNULL;
 }
 

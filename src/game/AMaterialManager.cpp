@@ -43,13 +43,13 @@ AMaterialManager::~AMaterialManager()
     m_pRoot = TNULL;
 }
 
-void AMaterialManager::Find(const TCHAR *const &a_rcName, TMaterialLibrary *&a_rpMaterial, AUVAnimation *&a_rpAnimation)
+void AMaterialManager::Find(const TString8 &a_rcName, TMaterialLibrary *&a_rpMaterial, AUVAnimation *&a_rpAnimation)
 {
     a_rpMaterial = TNULL;
     a_rpAnimation = TNULL;
     for (TINT i = 0; i < m_pRoot->m_iCount; i++) {
         TMaterialLibrary *pMaterial = &m_pRoot->m_pMaterials[i];
-        if (TStringManager::String8CompareNoCase(pMaterial->m_szName, a_rcName) == 0) {
+        if (TStringManager::String8CompareNoCase(pMaterial->m_szName, a_rcName.GetBuffer()) == 0) {
             a_rpMaterial = pMaterial;
             if (m_pAnimations[i].GetType() != AUVAnimation::TYPE_NONE)
                 a_rpAnimation = &m_pAnimations[i];

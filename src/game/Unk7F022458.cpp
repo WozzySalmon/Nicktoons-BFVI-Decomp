@@ -8,11 +8,10 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMesh.h"
 #include "toshi/TModel.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/Unk7F17BC10.h"
 #include <string.h>
 
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 
 TUnk7F022458 *TUnk7F022458::ms_pSingleton = TNULL;
 
@@ -61,7 +60,7 @@ TINT TUnk7F022458::AddModel(const TCHAR *a_szName)
             iModel = i;
     }
     Model &rModel = m_aModels[iModel];
-    rModel.m_pInstance = lbl_80135124->CreateModelInstance(a_szName, 1);
+    rModel.m_pInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szName, 1);
     rModel.m_pInstance->m_uiUnk5C &= ~0x1000;
     strcpy(rModel.m_szName, a_szName);
     rModel.m_uiMaxCount = SMALL_BUFFER_SIZE;
@@ -76,7 +75,7 @@ void TUnk7F022458::RemoveModel(TINT a_iModel)
 {
     Model &rModel = m_aModels[a_iModel];
     if (--rModel.m_uiNumRefs == 0) {
-        lbl_80135124->DestroyModelInstance(rModel.m_pInstance);
+        AModelFactory::ms_pSingleton->DestroyInstance(rModel.m_pInstance);
         rModel.m_uiMaxCount = 0;
         FreeBuffer(rModel.m_pBuffer);
         rModel.m_pBuffer = TNULL;
@@ -186,7 +185,7 @@ void TUnk7F022458::SetMaterials(TINT a_iModel)
         for (TINT j = 0; j < iNumMeshes; j++) {
             TMaterial *pMaterial = rLOD.ppMeshes[j]->m_pMaterial;
             if (pMaterial->GetClass()->IsA(&AWorldMaterialHAL::ms_oClass))
-                ((AWorldMaterialHAL *)pMaterial)->m_iUnk7C = 6;
+                ((AWorldMaterialHAL *)pMaterial)->m_aiUnk7C[0] = 6;
         }
     }
 }

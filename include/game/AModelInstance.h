@@ -6,7 +6,7 @@
 
 class TMatrix44;
 class TModelAnimInterface;
-class TModelSub44;
+class AModel;
 class TUnk7F027CFC;
 class TUnk7F081F48;
 class TUnk7F024FD4;
@@ -23,11 +23,13 @@ public:
         FLAG_FacesCamera = 0x2,
         FLAG_OwnLight = 0x4,    // m_uiLightColour and m_vLightDirection
         FLAG_OwnAmbient = 0x8,  // m_uiAmbientColour
+        FLAG_RenderOnLoadingScreen = 0x10,
         FLAG_NoAnimation = 0x800,
+        FLAG_Unk1000 = 0x1000,
         FLAG_DrawnLater = 0x2000
     };
 
-    AModelInstance(TModelSub44 *a_pModel, TBOOL a_bSounds);
+    AModelInstance(AModel *a_pModel, TBOOL a_bSounds);
     virtual ~AModelInstance();
 
     void Unk7F026FA8(TBOOL a_bFlag);
@@ -62,6 +64,7 @@ public:
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
     void SetScale(TFLOAT a_fScale) TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
+    TBOOL IsRenderable() const TSTRIPPED;
 
     TUINT32 m_uiLightColour;        // 0x8
     TUINT32 m_uiAmbientColour;      // 0xC
@@ -69,7 +72,7 @@ public:
     TVector4 m_vScale;              // 0x20 (w 1.0f)
     TVector4 m_vLightDirection;     // 0x30
     TFLOAT m_fFacingAngle;          // 0x40
-    TModelSub44 *m_pUnk44;          // 0x44
+    AModel *m_pUnk44;          // 0x44
     TModelAnimInterface *m_pUnk48;  // 0x48
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C
     TUnk7F081F48 *m_pUnk50;         // 0x50
@@ -94,5 +97,6 @@ inline void AModelInstance::SetVisible(TBOOL a_bVisible)
 
 inline void AModelInstance::SetScale(TFLOAT a_fScale) { m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
 inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiUnk5C & a_uiFlag) != 0; }
+inline TBOOL AModelInstance::IsRenderable() const { return m_pUnk4C != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_Unk1000); }
 
 #endif

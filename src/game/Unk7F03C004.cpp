@@ -4,15 +4,12 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TMaterial.h"
 #include "toshi/TMesh.h"
 #include "toshi/TShader.h"
 #include "game/AModelLoader.h"
 
-class TShader;
-class TMaterial;
 class TTexture;
-class TRegMaterial;
-class AModelLoader;
 class AStaticInstanceMesh;
 
 class AStaticInstanceShader : public TShader, public TSingleton<AStaticInstanceShader> {
@@ -23,29 +20,6 @@ public:
     virtual const TCHAR *GetShaderPrefix() { return "si_"; }
     virtual TMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual AStaticInstanceMesh *CreateMesh(const TCHAR *a_szName) = 0;
-};
-
-class TMaterial : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        FLAGS_BLENDING = 8,
-        FLAGS_CREATED = 0x10,
-    };
-
-    virtual ~TMaterial();
-    virtual void OnDestroy();
-    virtual TBOOL Create();
-    virtual void PreRender();
-    virtual void PostRender();
-
-    TUINT32 m_Flags;
-    TShader *m_pShader;
-    TRegMaterial *m_pRegMaterial;
-    TUINT32 m_iNumTex;
-    TTexture *m_pTextures[6];
-    TCHAR m_szName[0x20];
 };
 
 class AStaticInstanceMaterial : public TMaterial {
@@ -102,9 +76,9 @@ AStaticInstanceMaterial::~AStaticInstanceMaterial()
 void AStaticInstanceMaterial::SetBlendMode(BLENDMODE a_eBlendMode)
 {
     m_eBlendMode = a_eBlendMode;
-    m_Flags &= ~FLAGS_BLENDING;
+    m_eFlags &= ~FLAGS_BLENDING;
     if (a_eBlendMode != BLENDMODE_DEFAULT)
-        m_Flags |= FLAGS_BLENDING;
+        m_eFlags |= FLAGS_BLENDING;
 }
 
 AStaticInstanceMesh::~AStaticInstanceMesh()

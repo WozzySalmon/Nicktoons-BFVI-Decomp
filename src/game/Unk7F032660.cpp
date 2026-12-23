@@ -3,9 +3,9 @@
 #include "toshi/TEmptyName.h"
 #include "game/TMaterialLibrary.h"
 
-void *TMaterialLibrary::Unk7F032660(TINT a_iIndex)
+const TCHAR *TMaterialLibrary::GetTextureName(TINT a_iIndex)
 {
-    return m_pEntries[a_iIndex].m_pUnk08;
+    return m_pEntries[a_iIndex].m_szTexture;
 }
 
 TMaterialTableEntry &TMaterialLibrary::GetEntry(TINT a_iIndex)

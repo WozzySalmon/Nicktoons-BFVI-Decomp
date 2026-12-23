@@ -25,6 +25,7 @@ public:
     // collision cache's stack with them).
     TINT Count() const;
     T &AtUnsafe(TINT a_iIndex);
+    T &operator[](TINT a_iIndex) { return AtUnsafe(a_iIndex); }
     void Reset();
 
     TINT m_iTop;   // 0x0

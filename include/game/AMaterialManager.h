@@ -3,6 +3,7 @@
 
 #include "game/TMaterialLibrary.h"
 #include "game/TUnkSingletonBase.h"
+#include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
 class AUVAnimation;
@@ -25,7 +26,7 @@ public:
 
     void InitAnimations();
     // The settings with a_rcName's name and their animation, or TNULLs.
-    void Find(const TCHAR *const &a_rcName, TMaterialLibrary *&a_rpMaterial, AUVAnimation *&a_rpAnimation);
+    void Find(const TString8 &a_rcName, TMaterialLibrary *&a_rpMaterial, AUVAnimation *&a_rpAnimation);
     // Moves the texture coordinates of a model's meshes.
     void UpdateUVs(TModelInstance *a_pInstance);
 

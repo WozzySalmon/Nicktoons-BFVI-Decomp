@@ -17,9 +17,8 @@
 #include "game/TUnk7F0C54F4.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 
-extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 
 TDEFINE_CLASS(ACrustyArmoured, AEnemy, 0x10000, 16);
@@ -31,13 +30,13 @@ ACrustyArmoured::ACrustyArmoured()
     : m_iUnk1F8(0), m_pShell(TNULL), m_pTargetShell(TNULL), m_bLostShell(TFALSE), m_pEyes(TNULL), m_iArmNode(-1), m_iShellNode(-1),
       m_pBoomerang(TNULL), m_fShellTimer(-1.0f), m_iLookAnim(-1), m_iNumBadJumps(0), m_fBadJumpTimer(0.0f)
 {
-    m_pEyes = lbl_80135124->CreateModelInstance("CrustyEyes.trb", 1);
+    m_pEyes = AModelFactory::ms_pSingleton->CreateInstance("CrustyEyes.trb", 1);
     m_pEyes->m_uiUnk5C &= ~1;
 }
 
 ACrustyArmoured::~ACrustyArmoured()
 {
-    lbl_80135124->DestroyModelInstance(m_pEyes);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pEyes);
 }
 
 void ACrustyArmoured::CreateBehaviour() { m_pBehaviour = new ACrustyArmouredBehaviour(this); }

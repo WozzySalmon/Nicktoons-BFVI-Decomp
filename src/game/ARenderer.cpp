@@ -26,7 +26,7 @@
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/TOrderTable.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TRenderInterface.h"
@@ -40,7 +40,6 @@ extern "C" void fn_7F024478();
 void fn_7F0907A8() __asm__("fn_7F0907A8");
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TModelManager *lbl_80135124;
 extern TINT lbl_80135128;            // the models drawn in this frame
 extern AModelInstance *lbl_80135130; // the one to draw later
 extern const TFLOAT lbl_80136A54;    // 1.0f
@@ -348,8 +347,8 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
     TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
     if (lbl_80135240)
         lbl_80135240->Unk7F0730CC(14.0f);
-    if (IsCreated(lbl_80135124))
-        lbl_80135124->Unk7F026074();
+    if (IsCreated(AModelFactory::ms_pSingleton))
+        AModelFactory::ms_pSingleton->RenderLoadingScreenInstances();
 
     pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
     pStack->Pop();
@@ -367,9 +366,9 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
         if (IsCreated(AMaterialManager::ms_pSingleton)) {
             AMaterialManager::ms_pSingleton->SetTime(a_fDeltaTime, TKernelInterface::GetSingleton()->m_uiNumFrames);
         }
-        if (IsCreated(lbl_80135124)) {
+        if (IsCreated(AModelFactory::ms_pSingleton)) {
             lbl_80135130 = TNULL;
-            lbl_80135124->Unk7F025FCC();
+            AModelFactory::ms_pSingleton->Render();
         }
         TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
         fn_7F0907A8();

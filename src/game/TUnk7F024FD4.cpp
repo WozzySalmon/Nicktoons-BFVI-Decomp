@@ -1,0 +1,53 @@
+// Calls functions at times of a model's animations.
+#include <new>
+#include "toshi/TMemory.h"
+#include "game/TUnk7F024FD4.h"
+#include "game/AModelInstance.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TModelAnimInterface.h"
+#include "toshi/TScheduler.h"
+#include "toshi/TSkeleton.h"
+
+TUnk7F024FD4::TUnk7F024FD4(AModelInstance *a_pModel) : m_pModel(a_pModel)
+{
+}
+
+TUnk7F024FD4::~TUnk7F024FD4()
+{
+    T2SList<Sequence>::Iterator it = m_oList.Begin();
+    T2SList<Sequence>::Iterator itEnd = m_oList.End();
+    for (; it != itEnd; it++) {
+        T2GenericSList &rBreakpoints = it->m_oBreakpoints;
+        while (!rBreakpoints.IsEmpty())
+            delete static_cast<Breakpoint *>(rBreakpoints.PopFront());
+    }
+    m_oList.DeleteAll();
+}
+
+void TUnk7F024FD4::Unk7F0250EC()
+{
+    TModelAnimInterface *pAnimInterface = m_pModel->m_pUnk48;
+    T2SList<Sequence>::Iterator it = m_oList.Begin();
+    T2SList<Sequence>::Iterator itEnd = m_oList.End();
+    for (; it != itEnd; it++) {
+        if (it->m_iSequence < 0)
+            continue;
+        TAnimation *pAnimation = pAnimInterface->Unk7F0286CC(it->m_iSequence);
+        if (pAnimation == TNULL)
+            continue;
+
+        TFLOAT fDeltaTime = TKernelInterface::GetSingleton()->m_pScheduler->m_DeltaTime;
+        T2SList<Breakpoint>::Iterator itPoint = it->m_oBreakpoints.Begin();
+        T2SList<Breakpoint>::Iterator itPointEnd = it->m_oBreakpoints.End();
+        for (; itPoint != itPointEnd; itPoint++) {
+            TFLOAT fDuration = pAnimation->GetSkeletonInstance()->GetSkeleton()->GetSequence(pAnimation->GetSequence())->GetDuration();
+            if (itPoint->m_bUnk8 || pAnimation->GetTotalTime() <= fDuration) {
+                TFLOAT fStart = pAnimation->GetSeqTime();
+                TFLOAT fTime = itPoint->m_fTime;
+                TFLOAT fEnd = pAnimation->GetSeqTime() + fDeltaTime * pAnimation->GetSpeed();
+                if (fTime >= fStart && fTime <= fEnd)
+                    itPoint->m_fnCallback(it->m_iSequence, fTime, itPoint->m_pUserData);
+            }
+        }
+    }
+}

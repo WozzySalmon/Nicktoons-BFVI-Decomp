@@ -6,14 +6,10 @@
 #include "toshi/TModelAnimInterface.h"
 #include "game/AScriptedCamera.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSub44.h"
+#include "game/AModelFactory.h"
 
-extern void *lbl_80135124;
 extern const TFLOAT lbl_80136CB0;
 
-TBOOL fn_7F025ECC(void *a_pManager, const TCHAR *a_szName) __asm__("fn_7F025ECC");
-AModelInstance *fn_7F025B30(void *a_pManager, const TCHAR *a_szName, TINT a_iFlags) __asm__("fn_7F025B30");
-void fn_7F025DB0(void *a_pManager, AModelInstance *a_pModel) __asm__("fn_7F025DB0");
 TINT fn_7F0269B4(AModelInstance *a_pModel, const TCHAR *a_szBone) __asm__("GetNode__14AModelInstancePCc");
 void fn_7F0267A0(AModelInstance *a_pModel, TFLOAT a_fDeltaTime) __asm__("Unk7F0267A0__14AModelInstancef");
 TINT fn_7F028700(TModelAnimInterface *a_pAnim, const TCHAR *a_szName) __asm__("fn_7F028700");
@@ -43,9 +39,9 @@ AScriptedCamera::~AScriptedCamera()
 
 TBOOL AScriptedCamera::InitialiseActor(const TCHAR *a_szFileName)
 {
-    if (fn_7F025ECC(lbl_80135124, a_szFileName)) {
-        m_pModelInstance = fn_7F025B30(lbl_80135124, a_szFileName, 1);
-        m_bUnk304 = (m_pModelInstance->m_pUnk44->m_uiUnk34 >> 1) & 1;
+    if (AModelFactory::ms_pSingleton->HasModel(a_szFileName)) {
+        m_pModelInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szFileName, 1);
+        m_bUnk304 = m_pModelInstance->m_pUnk44->IsLoaded();
         m_iBone = fn_7F0269B4(m_pModelInstance, "ss_cam_pos");
     }
     return m_bUnk304;
@@ -54,7 +50,7 @@ TBOOL AScriptedCamera::InitialiseActor(const TCHAR *a_szFileName)
 void AScriptedCamera::DeinitialiseActor()
 {
     if (m_pModelInstance != TNULL) {
-        fn_7F025DB0(lbl_80135124, m_pModelInstance);
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pModelInstance);
         m_pModelInstance = TNULL;
     }
 }

@@ -6,10 +6,9 @@
 #include "game/ASandGruntMelee.h"
 #include "game/ASandGruntMeleeBehaviour.h"
 #include "toshi/TMemory.h"
-#include "toshi/TModelManager.h"
+#include "game/AModelFactory.h"
 #include "toshi/Unk7F17BC10.h"
 
-extern TModelManager *lbl_80135124;
 
 TDEFINE_CLASS(ASandGruntMelee, ASandGrunt, 0x10000, 16);
 
@@ -21,9 +20,9 @@ ASandGruntMelee::ASandGruntMelee()
 ASandGruntMelee::~ASandGruntMelee()
 {
     if (m_pLeftFist)
-        lbl_80135124->DestroyModelInstance(m_pLeftFist);
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pLeftFist);
     if (m_pRightFist)
-        lbl_80135124->DestroyModelInstance(m_pRightFist);
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pRightFist);
 }
 
 void ASandGruntMelee::Create()
@@ -31,8 +30,8 @@ void ASandGruntMelee::Create()
     AEnemy::Create();
     m_iLeftFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_L_Fist");
     m_iRightFistNode = GetModelComponent()->m_pModelInstance->GetNode("Locator_R_Fist");
-    m_pLeftFist = lbl_80135124->CreateModelInstance("sandgrunt_L_fist.trb", 1);
-    m_pRightFist = lbl_80135124->CreateModelInstance("sandgrunt_R_fist.trb", 1);
+    m_pLeftFist = AModelFactory::ms_pSingleton->CreateInstance("sandgrunt_L_fist.trb", 1);
+    m_pRightFist = AModelFactory::ms_pSingleton->CreateInstance("sandgrunt_R_fist.trb", 1);
 }
 
 void ASandGruntMelee::OnDataLoad()
