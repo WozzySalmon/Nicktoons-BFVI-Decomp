@@ -112,6 +112,11 @@ public:
     virtual void Unk129();
     // Whether it can't be caught in this state.
     virtual TBOOL Unk130(TINT a_iState);
+    virtual void Unk131();
+    virtual void Unk132();
+    virtual void Unk133();
+    // A direction: where it aims.
+    virtual TVector4 Unk134();
 
     // Is it in one of the two states where enemies see it all the time?
     TBOOL IsInUnk68State() TSTRIPPED;
@@ -130,10 +135,11 @@ public:
     TINT m_iUnk174;             // 0x174
     TUINT8 m_aUnk178[0x38];
     TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
-    TUINT8 m_aUnk1B4[0x4];
+    ABaseEntity *m_pUnk1B4;      // 0x1B4: its target
     TObject *m_pUnk1B8;          // 0x1B8: the prop it is in (a catapult)
     TUINT m_uiFlags1BC;          // 0x1BC: 0x1000 for the light ones in the wind?
-    TUINT8 m_aUnk1C0[0x20];
+    TUINT8 m_aUnk1C0[0x10];
+    TVector4 m_vUnk1D0;          // 0x1D0: a direction
     ABaseEntity *m_pClimbable;   // 0x1E0: what it climbs
     TUINT8 m_aUnk1E4[0xC];
     TVector4 m_vRespawnPoint;   // 0x1F0

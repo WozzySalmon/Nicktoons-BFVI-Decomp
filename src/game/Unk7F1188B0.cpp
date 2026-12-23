@@ -1,110 +1,103 @@
-// Registers class AWanda.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F1188B0-0x7F118F90: AWanda, Wanda, one of the two fairies.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+#include "game/AFairy.h"
+#include "game/AGenericProjectile.h"
+#include "game/APlayerEntity.h"
 #include "game/AProjectileManager.h"
+#include "game/TUnk7F082750.h"
 
-class AFairy : public TObject {
-public:
-    AFairy(TFLOAT a_fUnk) __asm__("fn_7F0FCBC0");
-    virtual ~AFairy();
-    virtual void Unk7F0FD10C(TFLOAT a_fDelta) __asm__("fn_7F0FD10C");
-    virtual void Unk7F0CC204();
-    virtual void Unk7F0FCCC8();
-    virtual void PostCreate();
-    virtual void Destroy();
-    virtual void OnDataLoad();
-    virtual void ProcessParams();
-    virtual void GetAnimationSpeed();
-    virtual void Unk7F0CC2B0();
-    virtual void SetPosition();
-    virtual void SetFacing();
-    virtual void SetMatrix();
-    virtual void Unk7F0CC3F0();
-    virtual void Unk7F0CC3F8();
-    virtual void GetPathfinding();
-    virtual void *Unk7F0CC400();
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk4[0x8];
-    TINT16 m_iStateC;
-    TUINT8 m_aUnkE[0x5e];
-    TFLOAT m_fUnk6C;
-    TUINT32 *m_pUnk70;
-    TUINT8 m_aUnk74[0xac];
-    void *m_pUnk120;
-    TFLOAT m_fUnk124;
-    TUINT8 m_aUnk128[0x38];
-};
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
 class AWanda : public AFairy {
     TDECLARE_CLASS();
 
 public:
-    virtual ~AWanda();
-
     AWanda() __asm__("fn_7F118920");
+    virtual ~AWanda();
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Unk7F118DC8__6AWandaf");
+    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F1189F4");
+    virtual const TCHAR *GetModelName() __asm__("Unk7F1189AC__6AWanda");
+    virtual TBOOL CanAttack() __asm__("fn_7F1189B8");
 
-    TFLOAT m_fUnk160;
-    TUINT8 m_aUnk164[0xc];
-
-    const TCHAR *Unk7F1189AC();
-    TBOOL Unk7F1189B8();
-    void Unk7F118DC8(TFLOAT a_fDelta);
+    TFLOAT m_fNoAttackTime; // 0x160
 };
 
-extern TFLOAT fn_7F162694(void *, TINT) __asm__("GetStateLength__21AEntityStateComponenti");
-extern TINT fn_7F0C21CC(void *) __asm__("fn_7F0C21CC");
-extern void fn_7F0C2090(void *, TINT) __asm__("fn_7F0C2090");
-extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC");
+TDEFINE_CLASS(AWanda, AFairy, 0x10000, 16);
 
-TClass *AWanda::GetClass() const { return &ms_oClass; }
-TObject *AWanda::CreateTObject() { return (TObject *)new AWanda(); }
-TObject *AWanda::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWanda(); }
-void AWanda::InitialiseClass() {}
-void AWanda::DeinitialiseClass() {}
-TClass AWanda::ms_oClass("AWanda", &AFairy::ms_oClass, AWanda::CreateTObject, AWanda::CreateTObjectInPlace,
-                       AWanda::InitialiseClass, AWanda::DeinitialiseClass, 0x10000,
-                       sizeof(AWanda), 16);
-
-AWanda::AWanda() : AFairy(lbl_80136CAC), m_fUnk160(-1.0f)
+AWanda::AWanda() : AFairy(g_fPi), m_fNoAttackTime(-1.0f)
 {
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_WandaStar, 10);
 }
 
 AWanda::~AWanda() {}
 
-const TCHAR *AWanda::Unk7F1189AC()
+const TCHAR *AWanda::GetModelName()
 {
     return "wanda.trb";
 }
 
-TBOOL AWanda::Unk7F1189B8()
+TBOOL AWanda::CanAttack()
 {
-    TBOOL bResult = TFALSE;
-    if (m_iStateC == 0 || m_iStateC == 1) {
-        if (m_fUnk160 < 0.0f) {
-            bResult = TTRUE;
-        }
-    }
-    return bResult;
+    return (GetState() == STATE_Orbit || GetState() == STATE_Follow) && m_fNoAttackTime < 0.0f;
 }
 
-void AWanda::Unk7F118DC8(TFLOAT a_fDelta)
+void AWanda::OnEnterState(TINT a_iState)
 {
-    if (m_iStateC == 8) {
-        if ((*m_pUnk70 & 0xe00) != 0x800) {
-            m_fUnk160 = fn_7F162694(Unk7F0CC400(), 8) - m_fUnk6C;
-            fn_7F0C2090(this, 1);
-        } else {
-            if (fn_7F0C21CC(this) == 1) {
-                fn_7F0C2090(this, 1);
-            }
+    if (a_iState == STATE_Attack) {
+        TVector4 vTarget;
+        if (m_pPlayer->m_pUnk1B4)
+            vTarget = m_pPlayer->m_pUnk1B4->GetCollisionObject()->GetCenter();
+        else
+            vTarget = m_pPlayer->GetPosition() + m_pPlayer->Unk134() * GetFairyData()->m_fUnk20;
+        TVector4 vDirection = vTarget - GetPosition();
+        vDirection.Normalise();
+        TVector4 vFacing = vDirection;
+        vFacing.NormaliseXZ();
+        TMatrix44 oMatrix;
+        oMatrix.LookAtDirection(vFacing, TVector4::VEC_NEGY);
+        oMatrix.SetTranslation(GetPosition());
+        SetMatrix(oMatrix);
+        AGenericProjectile *pStar = (AGenericProjectile *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_WandaStar);
+        if (pStar) {
+            pStar->SetPosition(GetPosition());
+            pStar->SetVelocity(vDirection * GetFairyData()->m_fStarSpeed);
+            // It slows down.
+            TVector4 vAcceleration = vDirection;
+            vAcceleration.NormaliseXZ();
+            vAcceleration.Negate3(vAcceleration);
+            vAcceleration.Multiply(GetFairyData()->m_fStarDeceleration);
+            vAcceleration.y = GetFairyData()->m_fStarGravity;
+            pStar->SetAcceleration(vAcceleration);
+            pStar->m_iAttackType = 13;
+            pStar->m_iDamage = GetFairyData()->m_iStarDamage;
+            pStar->m_iRecoil = GetFairyData()->m_iStarRecoil;
+            pStar->m_fLifetime = GetFairyData()->m_fStarLifetime;
+            pStar->Activate(m_pPlayer);
         }
     }
-    if (m_fUnk160 > 0.0f) {
-        m_fUnk160 -= a_fDelta;
-    }
-    AFairy::Unk7F0FD10C(a_fDelta);
+    AFairy::OnEnterState(a_iState);
 }
+
+void AWanda::Tick(TFLOAT a_fDeltaTime)
+{
+    if (GetState() == STATE_Attack) {
+        if ((GetFlags() & 0xE00) != 0x800) {
+            // It isn't animated from this far.
+            m_fNoAttackTime = GetStateComponent()->GetStateLength(STATE_Attack) - GetTimeInState();
+            SetState(STATE_Follow);
+        } else if (Unk7F0C21CC() == TTRUE) {
+            SetState(STATE_Follow);
+        }
+    }
+    if (m_fNoAttackTime > 0.0f)
+        m_fNoAttackTime -= a_fDeltaTime;
+    AFairy::Tick(a_fDeltaTime);
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AWanda_Stripped() { return -1.0f; }

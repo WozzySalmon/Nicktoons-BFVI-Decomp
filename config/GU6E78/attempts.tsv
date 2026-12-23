@@ -12444,3 +12444,12 @@ Unk7F1236F4__17APropInteractable	game/Unk7F1208D4	7F1236F4	claude	2026-12-23	mat
 fn_7F123730	game/Unk7F1208D4	7F123730	claude	2026-12-23	matched	written from the disassembly with the full class
 Unk7F12390C__17APropInteractablei	game/Unk7F1208D4	7F12390C	claude	2026-12-23	matched	written from the disassembly with the full class
 Accept__20APropExplosionFilterP11ABaseEntity	game/Unk7F1208D4	7F123AD8	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F0FCDB8	game/Unk7F0FCB9C	7F0FCDB8	claude	2026-12-23	parked	DUMMYLOCAL: matches with an unused fForward = 1.0f - fUp - fSide after the second random number; the pool wants a 1.0f before the first one, so some other use of 1.0f is missing
+fn_7F0FD08C	game/Unk7F0FCB9C	7F0FD08C	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F0FD10C	game/Unk7F0FCB9C	7F0FD10C	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F0FD4AC	game/Unk7F0FCB9C	7F0FD4AC	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F0FD5DC	game/Unk7F0FCB9C	7F0FD5DC	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F0FDC00	game/Unk7F0FCB9C	7F0FDC00	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F0FDEF4	game/Unk7F0FCB9C	7F0FDEF4	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F1189B8	game/Unk7F1188B0	7F1189B8	claude	2026-12-23	matched	written with the shared AFairy class
+fn_7F1189F4	game/Unk7F1188B0	7F1189F4	claude	2026-12-23	matched	written with the shared AFairy class

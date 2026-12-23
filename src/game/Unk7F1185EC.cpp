@@ -13,7 +13,7 @@ public:
     virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
-    virtual TINT Unk7F1186DC();
+    virtual TBOOL CanAttack();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
@@ -38,23 +38,23 @@ const TCHAR *ACosmo::GetModelName()
     return "cosmo.trb";
 }
 
-TINT ACosmo::Unk7F1186DC()
+TBOOL ACosmo::CanAttack()
 {
-    return 0;
+    return TFALSE;
 }
 
 void ACosmo::OnEnterState(TINT a_iState)
 {
     AFairy::OnEnterState(a_iState);
-    if (a_iState == 8)
+    if (a_iState == STATE_Attack)
         SetVisible(TFALSE);
 }
 
 void ACosmo::OnLeaveState(TINT a_iState)
 {
     AFairy::OnLeaveState(a_iState);
-    if (a_iState == 8) {
-        SetPosition(Unk7F0FD5DC(m_fUnk124));
+    if (a_iState == STATE_Attack) {
+        SetPosition(GetOrbitPosition(m_fAngle));
         SetVisible(TTRUE);
     }
 }
