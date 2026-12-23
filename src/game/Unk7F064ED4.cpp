@@ -6,22 +6,8 @@
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
+#include "game/InGameMenuStates.h"
 
-
-class ACheckAutosaveMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ACheckAutosaveMenuState() __asm__("fn_7F065014");
-    virtual ~ACheckAutosaveMenuState();
-
-    void SetResult(TBOOL a_bResult) __asm__("fn_7F065088");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F0650A8");
-    virtual void OnInsertion() __asm__("fn_7F065148");
-    virtual void OnRemoval() __asm__("fn_7F065190");
-
-    TINT m_iState; // 0x15CC
-};
 
 class ACheckAutosave : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -33,11 +19,6 @@ public:
     virtual TBOOL Unk7F045AFC() __asm__("fn_7F065358");
 
     ACheckAutosaveMenuState *m_pScreen; // 0x2D4
-};
-
-class AInGameEnableAutosaveState : public ABaseMenuState {
-public:
-    AInGameEnableAutosaveState() __asm__("__26AInGameEnableAutosaveState");
 };
 
 TClass *ACheckAutosaveMenuState::GetClass() const { return &ms_oClass; }

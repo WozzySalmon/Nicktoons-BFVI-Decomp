@@ -128,8 +128,9 @@ struct TUnk80135224Data {
     TUINT8 m_aUnk854[0x864 - 0x854];
     TFLOAT m_fUnk864;          // 0x864: the scale of a level's pictures
     TFLOAT m_fUnk868;          // 0x868: and their distance from the bottom
-    TUINT8 m_aUnk86C[0x874 - 0x86C];
-    TFLOAT m_fUnk874;          // 0x874: the pause menu: the gap between its elements,
+    TFLOAT m_fUnk86C;          // 0x86C: the pause menu: the pictures' distance from the sides,
+    TFLOAT m_fUnk870;          // 0x870: and the text's from the top
+    TFLOAT m_fUnk874;          // 0x874: the gap between its elements,
     TFLOAT m_fUnk878;          // 0x878: and the fades of two of them
     TFLOAT m_fUnk87C;          // 0x87C
     TFLOAT m_fUnk880;          // 0x880: a player's name over a counter: the scale of their picture

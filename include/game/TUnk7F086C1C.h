@@ -33,7 +33,9 @@ public:
     TBOOL Unk7F08B0C0(const TString8 &a_rString) __asm__("fn_7F08B0C0");
     // The number of a level by its name.
     TINT GetLevelIndex(const TString8 &a_rcLevel) { return Unk7F08B0C0(a_rcLevel); }
-    TBOOL Unk7F08BE50() __asm__("fn_7F08BE50");
+    // The name of the current level.
+    const TCHAR *Unk7F088DDC();
+    TINT Unk7F08BE50() __asm__("fn_7F08BE50");
     TINT Unk7F08BEAC() __asm__("fn_7F08BEAC");
     void Unk7F08A230();
     TBOOL Unk7F089F78() __asm__("fn_7F089F78");

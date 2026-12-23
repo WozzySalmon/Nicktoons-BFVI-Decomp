@@ -3,6 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
+#include "game/InGameMenuStates.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F086C1C.h"
@@ -11,18 +12,6 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
-
-// Asks before going back to the base camp.
-class AReturnToBaseCampState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AReturnToBaseCampState();
-    virtual ~AReturnToBaseCampState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");

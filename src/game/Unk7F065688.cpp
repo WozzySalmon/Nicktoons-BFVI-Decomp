@@ -3,22 +3,10 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
+#include "game/InGameMenuStates.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
-
-// Says that autosave is now on.
-class AInGameEnableAutosaveState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AInGameEnableAutosaveState();
-    virtual ~AInGameEnableAutosaveState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
-
 
 TClass *AInGameEnableAutosaveState::GetClass() const { return &ms_oClass; }
 TObject *AInGameEnableAutosaveState::CreateTObject() { return (TObject *)new AInGameEnableAutosaveState(); }

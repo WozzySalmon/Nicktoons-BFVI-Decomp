@@ -13,6 +13,7 @@
 #include "game/AMoviePlayer.h"
 #include "game/ANoUsedSlotsMenuState.h"
 #include "game/AVideoMenuState.h"
+#include "game/InGameMenuStates.h"
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/SaveGameMenuStates.h"
@@ -20,38 +21,6 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
-
-class AInGamePauseState : public ABaseMenuState {
-public:
-    AInGamePauseState() __asm__("__17AInGamePauseState");
-    TUINT8 m_aUnkPad[0x7e4];
-};
-
-class AInGameEnableAutosaveState : public ABaseMenuState {
-public:
-    AInGameEnableAutosaveState() __asm__("__26AInGameEnableAutosaveState");
-};
-
-class ACheckAutosaveMenuState : public ABaseMenuState {
-public:
-    ACheckAutosaveMenuState() __asm__("fn_7F065014");
-    TUINT8 m_aUnkPad[0x4];
-};
-
-class AInGameQuitState : public ABaseMenuState {
-public:
-    AInGameQuitState() __asm__("fn_7F04F9BC");
-};
-
-class AInGameLeaveState : public ABaseMenuState {
-public:
-    AInGameLeaveState() __asm__("__17AInGameLeaveState");
-};
-
-class AReturnToBaseCampState : public ABaseMenuState {
-public:
-    AReturnToBaseCampState() __asm__("__22AReturnToBaseCampState");
-};
 
 class AArtistMenuState : public ABaseMenuState {
 public:

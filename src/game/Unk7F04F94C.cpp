@@ -7,6 +7,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk80135098.h"
 #include "game/ABaseMenuState.h"
+#include "game/InGameMenuStates.h"
 #include "game/TUnk80135224.h"
 
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
@@ -19,18 +20,6 @@ void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14_
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-
-class AInGameQuitState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AInGameQuitState();
-
-    AInGameQuitState() __asm__("fn_7F04F9BC");
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
 
 TClass *AInGameQuitState::GetClass() const { return &ms_oClass; }
 TObject *AInGameQuitState::CreateTObject() { return (TObject *)new AInGameQuitState(); }

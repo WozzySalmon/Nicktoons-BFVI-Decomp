@@ -11808,3 +11808,8 @@ Unk7F04AF44__18AEndLevelMenuState	game/Unk7F04ACD4	7F04AF44	claude	2026-12-23	ma
 CreatePickups__18AEndLevelMenuState	game/Unk7F04ACD4	7F04AF90	claude	2026-12-23	matched	written with the GUI's classes
 CreateFinds__18AEndLevelMenuState	game/Unk7F04ACD4	7F04BF3C	claude	2026-12-23	matched	written with the GUI's classes
 Size__Ct8T2Vector2Zii11	game/Unk7F04ACD4	7F04C84C	claude	2026-12-23	matched	written with the GUI's classes
+OnInsertion__17AInGamePauseState	game/Unk7F04EAB4	7F04ECA0	claude	2026-12-23	matched	written with the GUI's classes
+OnRemoval__17AInGamePauseState	game/Unk7F04EAB4	7F04F1A4	claude	2026-12-23	matched	written with the GUI's classes
+ShowFinds__17AInGamePauseStatei	game/Unk7F04EAB4	7F04F3A0	claude	2026-12-23	matched	written with the GUI's classes
+AddBelow__17AInGamePauseStateP12TUnk7F18BD34T1	game/Unk7F04EAB4	7F04F6C8	claude	2026-12-23	matched	written with the GUI's classes
+StartFades__17AInGamePauseState	game/Unk7F04EAB4	7F04F7C4	claude	2026-12-23	matched	written with the GUI's classes

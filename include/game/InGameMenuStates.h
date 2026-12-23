@@ -1,0 +1,121 @@
+#ifndef GAME_INGAMEMENUSTATES_H
+#define GAME_INGAMEMENUSTATES_H
+
+#include "game/ABaseMenuState.h"
+#include "game/TUnk7F008A70.h"
+#include "game/TUnk7F06F378.h"
+#include "game/TUnk7F071B74.h"
+#include "game/TUnk7F18DC14.h"
+#include "toshi/T2Array.h"
+
+// The menus of a running game.
+
+// The pause menu, with what has been found in the level. Code in
+// game/Unk7F04EAB4.cpp.
+class AInGamePauseState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    enum {
+        ENTRY_Continue,
+        ENTRY_BaseCamp,
+        ENTRY_Audio,
+        ENTRY_Controls,
+        ENTRY_Autosave, // only while autosave is off
+        ENTRY_Leave,
+
+        MAX_FINDS = 10
+    };
+
+    AInGamePauseState();
+    virtual ~AInGamePauseState();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+
+    // Puts the pictures on the screen and takes them away.
+    void ShowFinds(TBOOL a_bShow);
+    void Unk7F04F5D0();
+    void Unk7F04F624();
+    void AddBelow(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pParent);
+    void StartFades();
+
+    TUnk7F008A70 m_oInput;                  // 0x15CC
+    TBOOL m_bQuit;                          // 0x15EC: the last entry quits the game, or only one player leaves
+    TBOOL m_bBaseCamp;                      // 0x15F0: whether the entry for the base camp works
+    TUnk7F18BD34 m_oLeft;                   // 0x15F4: the pictures' two columns
+    TUnk7F18BD34 m_oRight;                  // 0x1648
+    T2Array<TUnk7F18DC14, MAX_FINDS> m_aFinds; // 0x169C
+    TUnk7F06F378 m_oFade;                   // 0x1B4C: of the pictures and the text
+    TUnk7F06F378 m_oUnk1BC4;                // 0x1BC4
+    TUnk7F071B74 m_oHint;                   // 0x1C3C: what to do
+};
+
+// Asks before leaving the game for the main menu. Code in game/Unk7F04F94C.cpp.
+class AInGameQuitState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    virtual ~AInGameQuitState();
+
+    AInGameQuitState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
+// Asks before a player leaves a game of two. Code in game/Unk7F04E468.cpp.
+class AInGameLeaveState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    virtual ~AInGameLeaveState();
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    AInGameLeaveState();
+};
+
+// Asks before going back to the base camp. Code in game/Unk7F051490.cpp.
+class AReturnToBaseCampState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AReturnToBaseCampState();
+    virtual ~AReturnToBaseCampState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
+// Checks the memory card before autosave is turned on. Code in game/Unk7F064ED4.cpp.
+class ACheckAutosaveMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    ACheckAutosaveMenuState();
+    virtual ~ACheckAutosaveMenuState();
+
+    void SetResult(TBOOL a_bResult);
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    TINT m_iState; // 0x15CC
+};
+
+// Says that autosave is now on. Code in game/Unk7F065688.cpp.
+class AInGameEnableAutosaveState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AInGameEnableAutosaveState();
+    virtual ~AInGameEnableAutosaveState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
+#endif

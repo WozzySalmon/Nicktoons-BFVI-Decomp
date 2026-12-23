@@ -6,6 +6,7 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
+#include "game/InGameMenuStates.h"
 #include "game/TUnk80135224.h"
 
 class TUnk7F04E620Entry {
@@ -26,17 +27,6 @@ extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
 
 TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("Unk7F10E30C__12TUnk8013558CP22TUnk80135098Controller");
 void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__12TUnk8013558CP13APlayerEntity");
-
-class AInGameLeaveState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AInGameLeaveState();
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-
-    AInGameLeaveState();
-};
 
 TClass *AInGameLeaveState::GetClass() const { return &ms_oClass; }
 TObject *AInGameLeaveState::CreateTObject() { return (TObject *)new AInGameLeaveState(); }
