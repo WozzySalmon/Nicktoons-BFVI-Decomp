@@ -9,9 +9,8 @@
 
 // The original linker left out the functions nothing calls (TSTRIPPED in
 // include/toshi/Defines.h), but their float constants are still in the
-// file's .rodata: 0.0f after SetRotation's; 0.0f and 1.0f after Slerp's;
-// and fifteen after RotateVector's (OpenToshi's SetVectorDirection has some
-// of them: 0.95f, the degrees to radians, 0.001f). The TQuaternion_Stripped
+// file's .rodata (OpenToshi's SetVectorDirection has some of the ones after
+// RotateVector: 0.95f and the degrees to radians). The TQuaternion_Stripped
 // functions only give those constants, in the original's order.
 
 // acosf, sinf, sqrtf, atan2f, asinf and TMath::SinCos (not identified yet).
@@ -39,6 +38,16 @@ void TPlane::Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2,
     m_fDistance = a_rcPoint1.x * m_Normal.x + a_rcPoint1.y * m_Normal.y + a_rcPoint1.z * m_Normal.z;
 }
 
+TQuaternion &TQuaternion::operator*=(const TQuaternion &a_rcQuat)
+{
+    TFLOAT fX = x * a_rcQuat.w + w * a_rcQuat.x + y * a_rcQuat.z - z * a_rcQuat.y;
+    TFLOAT fY = y * a_rcQuat.w + w * a_rcQuat.y + z * a_rcQuat.x - x * a_rcQuat.z;
+    TFLOAT fZ = z * a_rcQuat.w + w * a_rcQuat.z + x * a_rcQuat.y - y * a_rcQuat.x;
+    TFLOAT fW = w * a_rcQuat.w - x * a_rcQuat.x - y * a_rcQuat.y - z * a_rcQuat.z;
+    Set(fX, fY, fZ, fW);
+    return *this;
+}
+
 TQuaternion &TQuaternion::operator*=(TFLOAT a_fScalar)
 {
     x *= a_fScalar;
@@ -53,6 +62,11 @@ TQuaternion &TQuaternion::operator/=(TFLOAT a_fScalar)
     if (a_fScalar != 0.0f)
         *this *= 1.0f / a_fScalar;
     return *this;
+}
+
+TSTRIPPED void TQuaternion_Stripped1(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 0.5f;
 }
 
 TQuaternion TQuaternion::operator*(const TQuaternion &a_rcQuat) const
@@ -86,7 +100,18 @@ void TQuaternion::SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
     w = fCos;
 }
 
-TSTRIPPED void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress)
+void TQuaternion::Multiply(TQuaternion &a_rOut, const TQuaternion &a_rcQuat1, const TQuaternion &a_rcQuat2)
+{
+    a_rOut = a_rcQuat1;
+    a_rOut *= a_rcQuat2;
+}
+
+TSTRIPPED void TQuaternion_Stripped2(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 0.0f;
+}
+
+void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress)
 {
     if (a_fProgress == 0.0f) {
         a_rOut.x = a_rStart.x;
@@ -130,6 +155,54 @@ TSTRIPPED void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rSta
     a_rOut.w = fScale0 * a_rStart.w + fScale1 * vEnd.w;
 }
 
+// Goes the short way round, then makes the result a unit quaternion.
+void TQuaternion::Nlerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress)
+{
+    if (!(TVector4::DotProduct4(a_rStart.AsVector4(), a_rEnd.AsVector4()) >= 0.0f)) {
+        TQuaternion qStep;
+        Add(qStep, a_rEnd, a_rStart);
+        qStep.AsVector4().Multiply4(qStep.AsVector4(), a_fProgress);
+        Subtract(a_rOut, qStep, a_rStart);
+    } else {
+        TQuaternion qStep;
+        Subtract(qStep, a_rEnd, a_rStart);
+        qStep.AsVector4().Multiply4(qStep.AsVector4(), a_fProgress);
+        Add(a_rOut, qStep, a_rStart);
+    }
+    a_rOut /= fn_7F1E897C(a_rOut.x * a_rOut.x + a_rOut.y * a_rOut.y + a_rOut.z * a_rOut.z + a_rOut.w * a_rOut.w);
+}
+
+TSTRIPPED void TQuaternion_Stripped3(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 0.0f;
+    a_pfOut[1] = 1.0f;
+}
+
+TSTRIPPED void TQuaternion_Stripped4(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 0.0f;
+}
+
+void TQuaternion::RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec)
+{
+    TQuaternion qConjugate = a_rcQuat;
+    qConjugate.SetConjugate();
+    TQuaternion qVec(a_rcVec.x, a_rcVec.y, a_rcVec.z, 0.0f);
+    TQuaternion qResult;
+    qResult = a_rcQuat * qVec * qConjugate;
+    a_rOut.Set(qResult.x, qResult.y, qResult.z, 1.0f);
+}
+
+TSTRIPPED void TQuaternion_Stripped5(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 1.0f;
+    a_pfOut[1] = 0.0f;
+    a_pfOut[2] = 0.95f;
+    a_pfOut[3] = 90.0f;
+    a_pfOut[4] = 0.017453294f;
+    a_pfOut[5] = 180.0f;
+}
+
 void TQuaternion::GetEulerXYZ(TVector3 &a_rOutVec) const
 {
     TMatrix44 matrix;
@@ -155,4 +228,29 @@ void TQuaternion::GetEulerXYZ(TVector3 &a_rOutVec) const
         a_rOutVec.y = -fn_7F1E79F4(fVal1);
         a_rOutVec.z = 0.0f;
     }
+}
+
+void TQuaternion::SetFromEulerYX(const TFLOAT *a_pfAngles)
+{
+    TFLOAT fSin;
+    TFLOAT fCos;
+    fn_7F16A050(a_pfAngles[0] * 0.5f, fSin, fCos);
+    TQuaternion qX;
+    qX.x = fSin;
+    qX.y = 0.0f;
+    qX.z = 0.0f;
+    qX.w = fCos;
+    fn_7F16A050(a_pfAngles[1] * 0.5f, fSin, fCos);
+    TQuaternion qY;
+    qY.x = 0.0f;
+    qY.y = fSin;
+    qY.z = 0.0f;
+    qY.w = fCos;
+    Multiply(*this, qY, qX);
+}
+
+TSTRIPPED void TQuaternion_Stripped6(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 0.5f;
+    a_pfOut[1] = 1.0f;
 }

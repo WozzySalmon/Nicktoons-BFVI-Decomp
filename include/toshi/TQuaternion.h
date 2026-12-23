@@ -48,6 +48,25 @@ public:
     void Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle);
     void SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle);
     static void Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress);
+    // OpenToshi's, inlined into Nlerp.
+    static void Add(TQuaternion &a_rOut, const TQuaternion &a_rcQuat1, const TQuaternion &a_rcQuat2)
+    {
+        a_rOut.x = a_rcQuat1.x + a_rcQuat2.x;
+        a_rOut.y = a_rcQuat1.y + a_rcQuat2.y;
+        a_rOut.z = a_rcQuat1.z + a_rcQuat2.z;
+        a_rOut.w = a_rcQuat1.w + a_rcQuat2.w;
+    }
+    static void Subtract(TQuaternion &a_rOut, const TQuaternion &a_rcQuat1, const TQuaternion &a_rcQuat2)
+    {
+        a_rOut.x = a_rcQuat1.x - a_rcQuat2.x;
+        a_rOut.y = a_rcQuat1.y - a_rcQuat2.y;
+        a_rOut.z = a_rcQuat1.z - a_rcQuat2.z;
+        a_rOut.w = a_rcQuat1.w - a_rcQuat2.w;
+    }
+    // OpenToshi's names for the next three.
+    static void Multiply(TQuaternion &a_rOut, const TQuaternion &a_rcQuat1, const TQuaternion &a_rcQuat2);
+    static void Nlerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress);
+    void SetFromEulerYX(const TFLOAT *a_pfAngles);
     // Slerps this quaternion toward a_rEnd in place: AWeaponWaterSpray's
     // call passes the same quaternion as output and start and forms the
     // end's address at the call, as an inline wrapper does.

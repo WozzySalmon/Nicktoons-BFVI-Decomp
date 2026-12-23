@@ -7670,3 +7670,13 @@ Unk7F0C27F4__21APropBonusLevelFinish	game/Unk7F137E34	7F137FAC	claude	2026-12-22
 HandleEntityIO__21APropBonusLevelFinishP11ABaseEntityRC15AEntityIOPacket	game/Unk7F137E34	7F137FD0	claude	2026-12-22	matched	written with the shared entity and menu headers
 __15APropSpawnPoint	game/Unk7F139580	7F1395F0	claude	2026-12-22	matched	written with the shared entity and menu headers
 Unk7F0C23A4__15APropSpawnPointP12TUnk7F069E78	game/Unk7F139580	7F139674	claude	2026-12-22	matched	written with the shared entity and menu headers
+fn_7F16E24C	game/Unk7F16E1F4	7F16E24C	claude	2026-12-22	closer	TQuaternion::operator*=: 35 vs 35 insns, 28 differ, scheduling only; Unite's operand order used (its 24 statement orders gave no match either)
+fn_7F16E8B4	game/Unk7F16E1F4	7F16E8B4	claude	2026-12-22	closer	TQuaternion::RotateVector(TVector4): 66 vs 66 insns, 8 differ, registers of the vector loads (same as Unite)
+fn_7F16EB1C	game/Unk7F16E1F4	7F16EB1C	claude	2026-12-22	closer	TQuaternion::SetFromEulerYX: 47 vs 47 insns, 16 differ with member-wise sets; all 576 member orders swept
+__ml__C11TQuaternionRC11TQuaternion	game/Unk7F16E1F4	7F16E360	claude	2026-12-22	matched	written from OpenToshi's names
+Multiply__11TQuaternionR11TQuaternionRC11TQuaternionT2	game/Unk7F16E1F4	7F16E4D4	claude	2026-12-22	matched	written from OpenToshi's names
+RotateAroundAxis__11TQuaternionRC8TVector3f	game/Unk7F16E1F4	7F16E3E0	claude	2026-12-22	matched	written; constants completed
+SetRotation__11TQuaternionRC8TVector3f	game/Unk7F16E1F4	7F16E460	claude	2026-12-22	matched	written; constants completed
+Slerp__11TQuaternionR11TQuaternionRC11TQuaternionT2f	game/Unk7F16E1F4	7F16E520	claude	2026-12-22	matched	written; constants completed
+Nlerp__11TQuaternionR11TQuaternionRC11TQuaternionT2f	game/Unk7F16E1F4	7F16E704	claude	2026-12-22	matched	written; constants completed
+GetEulerXYZ__C11TQuaternionR8TVector3	game/Unk7F16E1F4	7F16E9BC	claude	2026-12-22	matched	written; constants completed
