@@ -12823,3 +12823,8 @@ Load__12TUnk7F072E50	game/Unk7F072E50	7F072EC0	claude	2026-12-23	matched	written
 Unload__12TUnk7F072E50	game/Unk7F072E50	7F073054	claude	2026-12-23	matched	written from the disassembly
 Render__12TUnk7F072E50f	game/Unk7F072E50	7F0730CC	claude	2026-12-23	matched	written from the disassembly
 Update__12TUnk7F072E50f	game/Unk7F072E50	7F073294	claude	2026-12-23	matched	written from the disassembly
+__13AMovePCCamera	game/Unk7F02E010	7F02E080	claude	2026-12-23	matched	written from the disassembly
+Update__13AMovePCCameraf	game/Unk7F02E010	7F02E100	claude	2026-12-23	matched	written from the disassembly
+Release__13AMovePCCamera	game/Unk7F02E010	7F02E1C8	claude	2026-12-23	matched	written from the disassembly
+GetTarget__13AMovePCCameraR8TVector4	game/Unk7F02E010	7F02E354	claude	2026-12-23	matched	written from the disassembly
+UpdateSpeed__13AMovePCCamera	game/Unk7F02E010	7F02E4C0	claude	2026-12-23	matched	written from the disassembly

@@ -3,18 +3,27 @@
 
 #include "game/AFreeCamera.h"
 
-// A free camera that moves the players (0x320 bytes). Code in
-// game/Unk7F02E010.cpp.
+class ACharEntity;
+
+// A free camera that moves a character to where it points (0x320 bytes). Code
+// in game/Unk7F02E010.cpp.
 class AMovePCCamera : public AFreeCamera {
     TDECLARE_CLASS();
 
 public:
-    AMovePCCamera() __asm__("fn_7F02E080");
+    AMovePCCamera();
     virtual ~AMovePCCamera();
+    virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F02E1C8() __asm__("fn_7F02E1C8");
+    // Drops the character there, and lets it go.
+    void Release();
+    // The place on the ground that it points to.
+    TBOOL GetTarget(TVector4 &a_rvPosition);
+    void UpdateSpeed();
 
-    TUINT8 m_aUnk310[0x10];
+    ACharEntity *m_pCharacter; // 0x310
+    TBOOL m_bWasVisible;       // 0x314
+    TUINT32 m_bMotorEnabled;   // 0x318
 };
 
 #endif

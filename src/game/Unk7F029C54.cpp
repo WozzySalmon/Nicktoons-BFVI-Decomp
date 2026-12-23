@@ -45,7 +45,7 @@ void TUnk80135134::Unk7F029DD0(TINT a_iIndex)
         if (a_iIndex == CAMERA_Game) {
             static_cast<AGameCamera *>(m_apCameras[a_iIndex])->m_bReset = TTRUE;
             if (m_iUnk04 == CAMERA_MovePC)
-                static_cast<AMovePCCamera *>(m_apCameras[m_iUnk04])->Unk7F02E1C8();
+                static_cast<AMovePCCamera *>(m_apCameras[m_iUnk04])->Release();
         }
         m_iUnk04 = a_iIndex;
     }

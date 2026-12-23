@@ -1,15 +1,69 @@
-// Registers class AMovePCCamera.
-// Partly decompiled: its fields are still placeholders of the right size.
+// Unit 0x7F02E010-0x7F02E5D8: AMovePCCamera (include/game/AMovePCCamera.h).
 #include <new>
+#include "game/ACharEntity.h"
 #include "game/AMovePCCamera.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk8013558C.h"
+#include "toshi/TMemory.h"
 
-TClass *AMovePCCamera::GetClass() const { return &ms_oClass; }
-TObject *AMovePCCamera::CreateTObject() { return (TObject *)new AMovePCCamera(); }
-TObject *AMovePCCamera::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AMovePCCamera(); }
-void AMovePCCamera::InitialiseClass() {}
-void AMovePCCamera::DeinitialiseClass() {}
-TClass AMovePCCamera::ms_oClass("AMovePCCamera", &AFreeCamera::ms_oClass, AMovePCCamera::CreateTObject, AMovePCCamera::CreateTObjectInPlace,
-                       AMovePCCamera::InitialiseClass, AMovePCCamera::DeinitialiseClass, 0x10000,
-                       sizeof(AMovePCCamera), 16);
+TDEFINE_CLASS(AMovePCCamera, AFreeCamera, 0x10000, 16);
+
+AMovePCCamera::AMovePCCamera() : m_pCharacter(TNULL), m_bWasVisible(TTRUE), m_bMotorEnabled(TTRUE) {}
 
 AMovePCCamera::~AMovePCCamera() {}
+
+void AMovePCCamera::Update(TFLOAT a_fDeltaTime)
+{
+    UpdateSpeed();
+    AFreeCamera::Update(a_fDeltaTime);
+    if (m_pCharacter) {
+        TVector4 vPosition;
+        if (GetTarget(vPosition)) {
+            m_pCharacter->SetPosition(vPosition);
+            m_pCharacter->SetVisible(TTRUE);
+        } else {
+            m_pCharacter->SetVisible(TFALSE);
+        }
+    }
+}
+
+void AMovePCCamera::Release()
+{
+    if (TUnk8013558C::IsSingletonCreated() == TTRUE) {
+        TVector4 vPosition;
+        if (GetTarget(vPosition))
+            m_pCharacter->SetPosition(vPosition);
+        else
+            m_pCharacter->SetPosition(GetMatrix().GetTranslation() + GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD) * 1.0f);
+        TUnk8013558C::ms_pSingleton->Unk7F10E4EC(0);
+        m_pCharacter->GetMotor()->m_bEnabled = m_bMotorEnabled;
+        m_pCharacter->SetVisible(m_bWasVisible);
+        m_pCharacter = TNULL;
+    }
+}
+
+TBOOL AMovePCCamera::GetTarget(TVector4 &a_rvPosition)
+{
+    const TVector4 &rcDirection = GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    const TVector4 &rcPosition = GetMatrix().GetTranslation();
+    TFLOAT fDistance = 100.0f;
+    TBOOL bHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(rcPosition, rcDirection, fDistance, m_pCharacter->GetCollisionObject(), TNULL, 0, -0xB1, 0x27) != TNULL;
+    if (bHit) {
+    TVector4 vTarget = rcPosition + rcDirection * fDistance;
+    a_rvPosition = vTarget;
+    a_rvPosition.y -= 0.2f;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AMovePCCamera::UpdateSpeed() { SetSpeed(AStaticCVars::cvMovePCCameraSpeed.GetFloat()); }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AMovePCCamera_Stripped()
+{
+    return -1.0f;
+}
