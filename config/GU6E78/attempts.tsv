@@ -9595,3 +9595,12 @@ fn_7F1349F4	game/Unk7F1344F4	7F1349F4	claude	2026-12-23	matched	Written from the
 fn_7F134A64	game/Unk7F1344F4	7F134A64	claude	2026-12-23	matched	Written from the asm
 fn_7F134AC4	game/Unk7F1344F4	7F134AC4	claude	2026-12-23	matched	Written from the asm
 fn_7F134CD4	game/Unk7F1344F4	7F134CD4	claude	2026-12-23	matched	Written from the asm
+GetClass__C13AEnemyWrapper	game/Unk7F0E7890	7F0E7890	claude	2026-12-23	matched	Written from the asm
+CreateTObject__13AEnemyWrapper	game/Unk7F0E7890	7F0E789C	claude	2026-12-23	matched	Written from the asm
+CreateTObjectInPlace__13AEnemyWrapperPv	game/Unk7F0E7890	7F0E78D0	claude	2026-12-23	matched	Written from the asm
+InitialiseClass__13AEnemyWrapper	game/Unk7F0E7890	7F0E78F8	claude	2026-12-23	matched	Written from the asm
+DeinitialiseClass__13AEnemyWrapper	game/Unk7F0E7890	7F0E78FC	claude	2026-12-23	matched	Written from the asm
+fn_7F0E7900	game/Unk7F0E7890	7F0E7900	claude	2026-12-23	matched	Written from the asm
+_._13AEnemyWrapper	game/Unk7F0E7890	7F0E7984	claude	2026-12-23	matched	Written from the asm
+fn_7F0E79B4	game/Unk7F0E7890	7F0E79B4	claude	2026-12-23	matched	Written from the asm
+fn_7F0E7A64	game/Unk7F0E7890	7F0E7A64	claude	2026-12-23	matched	Written from the asm

@@ -6,6 +6,7 @@
 class ABaseEntity;
 class ACharEntity;
 class TVector4;
+struct TUnk80135554Path;
 
 // The values all enemies share.
 struct TUnk80135560Inner {
@@ -43,7 +44,7 @@ public:
     TINT Unk7F0D6E54(TINT a_iSquad) __asm__("fn_7F0D6E54");
     // Takes an enemy of a squad, and gives it back.
     ABaseEntity *Unk7F0D4CE0(TINT a_iSquad, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
-                             TINT a_iUnk4, TINT a_iUnk5, TINT a_iUnk6) __asm__("fn_7F0D4CE0");
+                             TINT a_iUnk4, TUnk80135554Path *a_pPath, TINT a_iPathPoint) __asm__("fn_7F0D4CE0");
     void Unk7F0D508C(ABaseEntity *a_pEnemy) __asm__("fn_7F0D508C");
     void Unk7F0D7094(TINT a_iUnk) __asm__("fn_7F0D7094");
     // Makes a_iCount enemies of a kind.

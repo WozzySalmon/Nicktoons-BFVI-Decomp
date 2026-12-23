@@ -1,30 +1,7 @@
-// Registers class AEnemyWrapper.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0E6F68-0x7F0E722C: ADamnBirdBehaviour.
 #include <new>
 #include "toshi/TObject.h"
 #include "game/ABaseEntity.h"
-
-class AEnemyWrapper : public ABaseEntity {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AEnemyWrapper();
-
-    AEnemyWrapper() __asm__("fn_7F0E7900");
-
-    TUINT8 m_aUnk[0x20];
-};
-
-TClass *AEnemyWrapper::GetClass() const { return &ms_oClass; }
-TObject *AEnemyWrapper::CreateTObject() { return (TObject *)new AEnemyWrapper(); }
-TObject *AEnemyWrapper::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AEnemyWrapper(); }
-void AEnemyWrapper::InitialiseClass() {}
-void AEnemyWrapper::DeinitialiseClass() {}
-TClass AEnemyWrapper::ms_oClass("AEnemyWrapper", &ABaseEntity::ms_oClass, AEnemyWrapper::CreateTObject, AEnemyWrapper::CreateTObjectInPlace,
-                       AEnemyWrapper::InitialiseClass, AEnemyWrapper::DeinitialiseClass, 0x10000,
-                       sizeof(AEnemyWrapper), 16);
-
-AEnemyWrapper::~AEnemyWrapper() {}
 
 class AEnemyData {
 public:
@@ -72,23 +49,19 @@ public:
 };
 
 TINT ADamnBirdBehaviour::Unk7F0E6FD4() { return m_pEntity->m_pTypeData->m_pEnemyData->m_iUnk68; }
+
 TINT ADamnBirdBehaviour::Unk7F0E6FE8() { return m_pEntity->m_pTypeData->m_pEnemyData->m_iUnk6C; }
+
 TINT ADamnBirdBehaviour::Unk7F0E6FFC() { return m_pEntity->m_pTypeData->m_pEnemyData->m_iUnk70; }
+
 TINT ADamnBirdBehaviour::GetSelectEnemyType() { return m_pEntity->m_pTypeData->m_pEnemyData->m_iUnk40; }
+
 TINT ADamnBirdBehaviour::GetMaxMobSquadSize() { return m_pEntity->m_pTypeData->m_pEnemyData->m_iMaxMobSquadSize; }
+
 TFLOAT ADamnBirdBehaviour::GetLOSMemoryTime() { return m_pEntity->m_pTypeData->m_pEnemyData->m_fLOSMemoryTime; }
+
 TFLOAT ADamnBirdBehaviour::GetAttackedTimeOut() { return m_pEntity->m_pTypeData->m_pEnemyData->m_fAttackedTimeOut; }
+
 TFLOAT ADamnBirdBehaviour::GetBeenAttackedTime() { return m_pEntity->m_pTypeData->m_pEnemyData->m_fBeenAttackedTime; }
+
 TINT ADamnBirdBehaviour::Unk7F0E718C() { return m_pEntity->m_pTypeData->m_pEnemyData->m_iUnk4C; }
-
-class TUnk7F0E7804 {
-public:
-    TINT Unk7F0E7870(TINT a_iIndex);
-};
-
-TINT fn_7F0D429C(void *a_pSelf, TINT a_iIndex) __asm__("fn_7F0D429C");
-
-TINT TUnk7F0E7804::Unk7F0E7870(TINT a_iIndex)
-{
-    return fn_7F0D429C(this, a_iIndex);
-}
