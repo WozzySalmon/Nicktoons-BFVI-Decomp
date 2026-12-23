@@ -141,11 +141,24 @@ game/Unk7F0232E0.cpp:
 	.bss        start:0x800ADB90 end:0x800ADBC0
 
 game/Unk7F024474.cpp:
-	.vmtext     start:0x7F024474 end:0x7F029C54
+	.vmtext     start:0x7F024474 end:0x7F02643C
+	.rodata     start:0x800465E0 end:0x800467C8
+
+game/AModelInstance.cpp:
+	.vmtext     start:0x7F02643C end:0x7F0278BC
+	.rodata     start:0x800467C8 end:0x80046890
+
+game/Unk7F0278BC.cpp:
+	.vmtext     start:0x7F0278BC end:0x7F028DEC
+	.rodata     start:0x80046890 end:0x800469A8
+
+game/ACamera.cpp:
+	.vmtext     start:0x7F028DEC end:0x7F029C54
 	.ctors      start:0x7F1EB250 end:0x7F1EB254
 	.dtors      start:0x7F1EB7A0 end:0x7F1EB7A4
-	.rodata     start:0x800465E0 end:0x80046A80
-	.bss        start:0x800CA930 end:0x800CA960
+	.rodata     start:0x800469A8 end:0x80046A80
+	.bss        start:0x800CA930 end:0x800CA980
+	.sbss       start:0x801361C0 end:0x801361C4 align:4
 
 game/Unk7F029C54.cpp:
 	.vmtext     start:0x7F029C54 end:0x7F02A738

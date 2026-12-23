@@ -9,47 +9,62 @@
 // The default field of view.
 extern TFLOAT lbl_801361C0 __asm__("lbl_801361C0");
 
+class ACamera;
+
 // One of a camera's shakes.
 class TUnk7F028E10 {
 public:
     TUnk7F028E10() {}
-    void Init(const TVector4 &a_rcVec, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TINT a_iUnk) __asm__("fn_7F028E10");
+    void Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TFLOAT a_fNear, TFLOAT a_fFar, TINT a_iMode);
+    // Lets the time pass; TFALSE when it is over.
+    TBOOL Update(TFLOAT a_fDeltaTime);
 
-    TVector4 m_vUnk00;      // 0x0
-    TFLOAT m_fUnk10;        // 0x10
-    TFLOAT m_fUnk14;        // 0x14
-    TFLOAT m_fUnk18;        // 0x18
-    TFLOAT m_fUnk1C;        // 0x1C
-    TFLOAT m_fUnk20;        // 0x20
-    TINT m_iUnk24;          // 0x24
-    TFLOAT m_fUnk28;        // 0x28
-    TFLOAT m_fUnk2C;        // 0x2C
+    TVector4 m_vPosition;   // 0x0
+    TFLOAT m_fStart;        // 0x10: how strong it is at first
+    TFLOAT m_fNear;         // 0x14: it is full until this distance,
+    TFLOAT m_fFar;          // 0x18: and not felt from this one on
+    TFLOAT m_fFarSq;        // 0x1C
+    TFLOAT m_fDuration;     // 0x20
+    TINT m_iMode;           // 0x24: 0 stays, 1 and 2 get weaker
+    TFLOAT m_fValue;        // 0x28: how strong it is now
+    TFLOAT m_fTime;         // 0x2C
 };
 
-// A game camera (0x300 bytes). Code in game/Unk7F024474.cpp.
+// A game camera (0x300 bytes). Code in game/ACamera.cpp.
 class ACamera : public TObject {
     TDECLARE_CLASS();
 
 public:
+    enum {
+        MAX_SHAKES = 10
+    };
+
     ACamera();
     virtual ~ACamera();
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
+    virtual void Update(TFLOAT a_fDeltaTime);
     // Switches the camera on or off.
-    virtual void Unk7F029BF0(TBOOL a_bEnabled) __asm__("fn_7F029BF0");
-    virtual TBOOL Unk7F029BF4() __asm__("fn_7F029BF4");
+    virtual void Unk7F029BF0(TBOOL a_bEnabled);
+    virtual TBOOL Unk7F029BF4();
 
     // From a point, at a point.
-    void LookAt(const TVector4 &a_rcFrom, const TVector4 &a_rcAt) __asm__("fn_7F02915C");
-    void LookAtDirection(const TVector4 &a_rcVec) __asm__("fn_7F029218");
-    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F029530");
-    void SetShakeMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02959C");
-    TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint) __asm__("fn_7F02965C");
-    void RotateAroundWorldUp(TFLOAT a_fAngle) __asm__("fn_7F029244");
+    void LookAt(const TVector4 &a_rcFrom, const TVector4 &a_rcAt);
+    void LookAtDirection(const TVector4 &a_rcVec);
+    void SetMatrix(const TMatrix44 &a_rcMatrix);
+    void SetShakeMatrix(const TMatrix44 &a_rcMatrix);
+    TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint);
+    void RotateAroundWorldUp(TFLOAT a_fAngle);
     // At most a_fLimit away from straight up or down.
-    void RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit) __asm__("fn_7F02926C");
-    void Unk7F0296C0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F0296C0");
+    void RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit);
+    void RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle);
+    // Whether a sphere is in the cone that the camera sees, a_fLength long.
+    TBOOL Unk7F02948C(const TVector4 &a_rcCenter, TFLOAT a_fRadius, TFLOAT a_fLength);
+    void SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes);
+    // Starts a shake.
+    void Unk7F0296C0(TINT a_iMode, TFLOAT a_fStart, TFLOAT a_fDuration);
+    // Moves the shake matrix by all shakes together.
+    void UpdateShake();
 
-    const TMatrix44 &GetMatrix() const { return m_oMatrix.m_mMatrix; }
+    const TMatrix44 &GetMatrix() const TSTRIPPED;
 
     struct CameraMatrix {
         CameraMatrix()
@@ -74,8 +89,10 @@ public:
 
     CameraMatrix m_oMatrix;        // 0x10
     TPlane m_aViewPlanes[6];       // 0xB0
-    TUnk7F028E10 m_aUnk110[10];    // 0x110
-    TINT m_iUnk2F0;                // 0x2F0
+    TUnk7F028E10 m_aShakes[MAX_SHAKES]; // 0x110
+    TINT m_iNumShakes;             // 0x2F0
 };
+
+inline const TMatrix44 &ACamera::GetMatrix() const { return m_oMatrix.m_mMatrix; }
 
 #endif

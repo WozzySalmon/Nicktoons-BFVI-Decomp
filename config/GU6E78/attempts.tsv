@@ -10594,3 +10594,20 @@ _._12TUnk80135254	game/Unk7F07B17C	7F07B1EC	claude	2026-12-23	matched	written wi
 Update__12TUnk80135254f	game/Unk7F07B17C	7F07B270	claude	2026-12-23	matched	written with the location icon's forms
 Unk7F07B2E0__12TUnk80135254P11ABaseEntityii	game/Unk7F07B17C	7F07B2E0	claude	2026-12-23	matched	written with the location icon's forms
 Unk7F07B38C__12TUnk80135254P12TUnk7F07A9E0	game/Unk7F07B17C	7F07B38C	claude	2026-12-23	matched	written with the location icon's forms
+fn_7F0285D4	game/Unk7F0278BC	7F0285D4	claude	2026-12-23	matched	ported from Nicktoons Unite
+Init__12TUnk7F028E10RC8TVector4ffffi	game/ACamera	7F028E10	claude	2026-12-23	matched	ported from Nicktoons Unite
+Update__12TUnk7F028E10f	game/ACamera	7F028E60	claude	2026-12-23	matched	ported from Nicktoons Unite
+__7ACamera	game/ACamera	7F028EC8	claude	2026-12-23	matched	ported from Nicktoons Unite
+Update__7ACameraf	game/ACamera	7F029068	claude	2026-12-23	matched	ported from Nicktoons Unite
+LookAt__7ACameraRC8TVector4T1	game/ACamera	7F02915C	claude	2026-12-23	matched	ported from Nicktoons Unite
+LookAtDirection__7ACameraRC8TVector4	game/ACamera	7F029218	claude	2026-12-23	matched	ported from Nicktoons Unite
+RotateAroundWorldUp__7ACameraf	game/ACamera	7F029244	claude	2026-12-23	matched	ported from Nicktoons Unite
+RotateAroundRight__7ACameraff	game/ACamera	7F02926C	claude	2026-12-23	matched	ported from Nicktoons Unite
+RotateAroundAxis__7ACameraRC8TVector4f	game/ACamera	7F029400	claude	2026-12-23	matched	ported from Nicktoons Unite
+Unk7F02948C__7ACameraRC8TVector4ff	game/ACamera	7F02948C	claude	2026-12-23	matched	ported from Nicktoons Unite
+SetViewPlanes__7ACameraPC6TPlanei	game/ACamera	7F029608	claude	2026-12-23	matched	ported from Nicktoons Unite
+IsPointInsideFrustum__7ACameraRC8TVector4	game/ACamera	7F02965C	claude	2026-12-23	matched	ported from Nicktoons Unite
+Unk7F0296C0__7ACameraiff	game/ACamera	7F0296C0	claude	2026-12-23	matched	ported from Nicktoons Unite
+UpdateShake__7ACamera	game/ACamera	7F029728	claude	2026-12-23	matched	ported from Nicktoons Unite
+Unk7F029BF0__7ACamerai	game/ACamera	7F029BF0	claude	2026-12-23	matched	ported from Nicktoons Unite
+Unk7F029BF4__7ACamera	game/ACamera	7F029BF4	claude	2026-12-23	matched	ported from Nicktoons Unite
