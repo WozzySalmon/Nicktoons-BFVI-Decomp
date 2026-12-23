@@ -11,11 +11,12 @@ public:
         UnusedObject *pNextObject; // 0x0
     };
 
+    // Users test this, not the virtual CanAllocate (the sound manager).
+    TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
     TUINT GetNumFreeObjects() const;
     virtual TBOOL IsAddressInPool(const void *a_pAddress) const = 0;
 
 protected:
-    TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
     void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize);
     UnusedObject *GetObject();
     void ReturnObject(UnusedObject *a_pObject);

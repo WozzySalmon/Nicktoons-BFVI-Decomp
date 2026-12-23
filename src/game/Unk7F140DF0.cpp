@@ -11,7 +11,6 @@
 
 class AWildBoar;
 
-extern ARandom *lbl_801350B8;
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern const TVector4 lbl_800D0040 __asm__("_8TVector4.VEC_NEGY");
 
@@ -363,7 +362,7 @@ TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TI
 TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TVector4 oVec;
-    TRandom *pRandom = &lbl_801350B8->m_oRandom;
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     oVec = lbl_800CFFF0;
 
     TFLOAT fMin = a_fUnk1 / a_iUnk2;
@@ -385,7 +384,7 @@ TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) 
 TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     TVector4 oVec = lbl_800CFFF0;
-    TRandom *pRandom = &lbl_801350B8->m_oRandom;
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     TFLOAT fMin, fMax;
 
     if (pRandom->GetInt(2) == 0) {

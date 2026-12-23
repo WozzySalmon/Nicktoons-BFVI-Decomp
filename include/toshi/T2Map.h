@@ -60,6 +60,22 @@ public:
         }
         return static_cast<Node *>(&this->m_oRoot);
     }
+    // The same with a key of another type, which is converted for each
+    // comparison (~ASoundBank looks for its TString8 name).
+    template <class K2>
+    Iterator FindAs(const K2 &a_rKey)
+    {
+        Node *pNode = static_cast<Node *>(this->m_oRoot.m_pLeft);
+        while (pNode != &this->ms_oNil) {
+            TINT iCmp = C::Compare(pNode->m_Value.m_First, a_rKey);
+            if (iCmp == 0) {
+                Iterator it(pNode);
+                return it;
+            }
+            pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
+        }
+        return static_cast<Node *>(&this->m_oRoot);
+    }
     Iterator FindLast(const K &a_rKey) { return Tree::FindLast(Pair(a_rKey)); }
     TBOOL IsValid(const Iterator &a_rIt) { return a_rIt != End(); }
 };

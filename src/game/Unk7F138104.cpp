@@ -13,7 +13,6 @@
 #include "game/APropCoconuke.h"
 #include "game/TUnk7F069E78.h"
 
-extern ARandom *lbl_801350B8;
 
 class APropCoconukeTree : public AProp {
     TDECLARE_CLASS();
@@ -99,8 +98,8 @@ void APropCoconukeTree::Unk7F138374()
     TMatrix44 oMatrix;
     Unk7F0CC3F0()->m_pAnimation->GetBoneMatrix(m_iCocoNode, &oMatrix);
     TVector4 vPos = oMatrix.GetTranslation();
-    TFLOAT fRandX = lbl_801350B8->m_oRandom.GetFloat();
-    TFLOAT fRandY = lbl_801350B8->m_oRandom.GetFloat() * 2.0f - 1.0f;
+    TFLOAT fRandX = ARandom::GetSingleton()->m_oRandom.GetFloat();
+    TFLOAT fRandY = ARandom::GetSingleton()->m_oRandom.GetFloat() * 2.0f - 1.0f;
     TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT) * fRandX;
     TVector4 vDirY = oMatrix.AsBasisVector4(BASISVECTOR_UP) * fRandY;
     vDir.Add(vDirY);

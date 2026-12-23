@@ -13,7 +13,6 @@
 class TUnkObj;
 class ASandGruntMissile;
 
-extern ARandom *lbl_801350B8;
 
 class TUnk7F0DB674Target {
 public:
@@ -311,7 +310,7 @@ TBOOL ASandGruntMissile::Unk7F0CE514(TFLOAT a_fDelta)
         if (!(m_fUnk174 > 0.0f)) {
             if (m_pUnk224 != TNULL) {
                 TINT iState;
-                if (lbl_801350B8->m_oRandom.GetInt(1) == 0)
+                if (ARandom::GetSingleton()->m_oRandom.GetInt(1) == 0)
                     iState = 1;
                 else
                     iState = 0x1b;

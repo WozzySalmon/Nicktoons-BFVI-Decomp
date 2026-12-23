@@ -25,7 +25,7 @@ public:
 class TUnk7F014BB4 {
 public:
     TINT Unk7F014E1C(TINT a_iIndex);
-    TINT Unk7F0156F0(const TCHAR *a_szName) __asm__("fn_7F0156F0");
+    TINT Unk7F0156F0(const TCHAR *a_szName) __asm__("Unk7F0156F0__12TUnk7F014BB4PCc");
 };
 
 class TUnk801350C0 {

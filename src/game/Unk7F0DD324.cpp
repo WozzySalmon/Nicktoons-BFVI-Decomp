@@ -42,7 +42,6 @@ public:
 
 inline TUnk7F0DD324Data *MeleeData(const AEnemy *a_pGrunt) { return (TUnk7F0DD324Data *)a_pGrunt->m_pUnk78->m_pUnk14; }
 
-extern ARandom *lbl_801350B8;
 
 class TAnim {
 public:
@@ -187,7 +186,7 @@ TBOOL ATurfGruntMelee::UnkSlot68(TFLOAT a_fUnk)
         m_fUnk174 -= a_fUnk;
         if (!(m_fUnk174 > 0.0f)) {
             TINT iState;
-            if (lbl_801350B8->m_oRandom.GetInt(2) == 0)
+            if (ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0)
                 iState = 1;
             else
                 iState = 0x18;

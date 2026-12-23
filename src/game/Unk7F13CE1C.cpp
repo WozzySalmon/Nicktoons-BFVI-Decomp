@@ -11,7 +11,6 @@
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk8013558C.h"
 
-extern ARandom *lbl_801350B8;
 extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
@@ -62,8 +61,8 @@ void APickupParrotFeather::Unk7F0C210C(TFLOAT a_fDeltaTime)
 void APickupParrotFeather::Unk7F13C7E8()
 {
     APickupSolid::Unk7F13C7E8();
-    TFLOAT fX = lbl_801350B8->m_oRandom.GetFloat();
-    TFLOAT fZ = lbl_801350B8->m_oRandom.GetFloat();
+    TFLOAT fX = ARandom::GetSingleton()->m_oRandom.GetFloat();
+    TFLOAT fZ = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TVector4 vDirection(fX, 0.0f, fZ);
     vDirection.Normalise();
     m_fSwayX = vDirection.x * 3.0f;

@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/ASoundManager.h"
 #include "game/AMoviePlayer.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/AGameState.h"
@@ -127,19 +128,6 @@ public:
     TUnk7F10D2DC() __asm__("fn_7F10D2DC");
 
     TUINT8 m_aUnk[0x54];
-};
-
-class TUnk7F01610C {
-public:
-    TUnk7F01610C() __asm__("fn_7F01610C");
-
-    TUINT8 m_aUnk[0x7f50];
-};
-
-class TUnk801350D0 {
-public:
-    void Unk7F016854() __asm__("fn_7F016854");
-    void Unk7F016814() __asm__("fn_7F016814");
 };
 
 class TUnk7F011A28 {
@@ -289,7 +277,6 @@ extern TINT lbl_800AD5B8[];
 extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk80135080 *lbl_80135080;
 extern TUnk80135134 *lbl_80135134;
-extern TUnk801350D0 *lbl_801350D0;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F18EC00 *lbl_80135774;
 extern TUnk7F05023C *lbl_801351E8;
@@ -366,8 +353,8 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F10D2DC();
         fn_7F0878A8();
         fn_7F011128();
-        new TUnk7F01610C();
-        TUnk801350D0 *pUnkD0 = lbl_801350D0;
+        new ASoundManager();
+        ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
         pUnkD0->Unk7F016854();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         pUnkD0->Unk7F016814();

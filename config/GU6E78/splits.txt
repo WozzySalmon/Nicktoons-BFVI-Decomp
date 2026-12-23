@@ -43,10 +43,36 @@ game/Unk7F011A28.cpp:
 	.bss        start:0x800AD9AC end:0x800AD9DC align:4
 
 game/Unk7F014BB4.cpp:
-	.vmtext     start:0x7F014BB4 end:0x7F020990
+	.vmtext     start:0x7F014BB4 end:0x7F0158A8
+	.rodata     start:0x80044F50 end:0x80044FF8
+
+game/Unk7F0158A8.cpp:
+	.vmtext     start:0x7F0158A8 end:0x7F01610C
+	.rodata     start:0x80044FF8 end:0x80045018
+
+game/Unk7F01610C.cpp:
+	.vmtext     start:0x7F01610C end:0x7F01C094
+	.rodata     start:0x80045018 end:0x80045550
+	.sdata      start:0x801350D0 end:0x801350E8
+
+game/Unk7F01C094.cpp:
+	.vmtext     start:0x7F01C094 end:0x7F01C5A0
+	.rodata     start:0x80045550 end:0x80045740
+
+game/Unk7F01C5A0.cpp:
+	.vmtext     start:0x7F01C5A0 end:0x7F01C6B8
+	.rodata     start:0x80045740 end:0x800457C0
+
+game/Unk7F01C6B8.cpp:
+	.vmtext     start:0x7F01C6B8 end:0x7F01F6B4
+	.rodata     start:0x800457C0 end:0x80045C08
+
+game/Unk7F01F6B4.cpp:
+	.vmtext     start:0x7F01F6B4 end:0x7F020990
 	.ctors      start:0x7F1EB238 end:0x7F1EB23C
 	.dtors      start:0x7F1EB794 end:0x7F1EB798
-	.rodata     start:0x80044F50 end:0x80045C90
+	.rodata     start:0x80045C08 end:0x80045C90
+	.bss        start:0x800AD9FC end:0x800ADA38 align:4
 
 game/Unk7F020990.cpp:
 	.vmtext     start:0x7F020990 end:0x7F020FAC

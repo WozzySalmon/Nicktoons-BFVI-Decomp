@@ -47,7 +47,7 @@ public:
 
 extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
-extern TUnk801350D0 *lbl_801350D0 __asm__("lbl_801350D0");
+extern TUnk801350D0 *lbl_801350D0 __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 
 void fn_7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 void fn_7F015B2C(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015B2C");

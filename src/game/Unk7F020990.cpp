@@ -5,16 +5,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TFile.h"
 #include "toshi/TMemory.h"
-#include "toshi/T2RedBlackTree.h"
 #include "toshi/TThread.h"
+#include "game/ASoundBankFSB.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk80196104.h"
-
-struct ASoundBankEntry {
-    TUINT32 m_uiFlags; // 0x0
-    TINT m_iHandle;    // 0x4
-    TINT m_iIndex;     // 0x8
-};
 
 TINT Unk7F1AD210(TINT a_iFSB) __asm__("fn_7F1AD210");
 
@@ -50,54 +44,8 @@ struct ASoundFileInfo : public TNativeFileInfo {
     }
 };
 
-class ASoundBankBase {
-public:
-    TINT m_iUnk00;                     // 0x00
-    TINT m_iIndex;                     // 0x04
-    TString8 m_strName;                // 0x08
-    TString8 m_strPath;                // 0x14
-    TString8 m_strExtension;           // 0x20
-    TINT m_iStream;                    // 0x2C
-    ASoundBankEntry *m_pEntries;       // 0x30
-    TINT m_iFSB;                       // 0x34
-    T2GenericRedBlackTree m_oNames;    // 0x38
-    TINT m_iFlags;                     // 0x50
-};
-
-class TUnk7F01F6B4 : public ASoundBankBase {
-public:
-    TUnk7F01F6B4(TINT a_iIndex, const TCHAR *a_szPath, TINT a_iStream) __asm__("fn_7F01F6B4");
-    virtual TINT LoadSounds(const TCHAR *a_szPath) __asm__("fn_7F020010");
-    virtual TINT UnloadSounds() __asm__("fn_7F020054");
-    virtual void *GetEntry(TINT a_iIndex) __asm__("Unk7F01FD20__12TUnk7F01F6B4i");
-    virtual void Unk7F020934() __asm__("Unk7F020934__12TUnk7F01F6B4");
-    virtual void Unk7F020064() __asm__("Unk7F020064__12TUnk7F01F6B4");
-    virtual ~TUnk7F01F6B4();
-    ASoundBankEntry &GetEntryRef(TINT a_iIndex) __asm__("fn_7F01FD84");
-    TString8 GetPath() const __asm__("fn_7F01FF44");
-};
-
-class ASoundBankFile : public TUnk7F01F6B4 {
-public:
-    ASoundBankFile(TINT a_iIndex, const TCHAR *a_szPath);
-    virtual TINT LoadSounds(const TCHAR *a_szPath);
-    virtual TINT UnloadSounds();
-    virtual void Unk7F020064();
-    virtual ~ASoundBankFile();
-    TINT m_iUnk58; // 0x58
-};
-
-class ASoundBankStream : public TUnk7F01F6B4 {
-public:
-    ASoundBankStream(TINT a_iIndex, const TCHAR *a_szPath);
-    virtual TINT LoadSounds(const TCHAR *a_szPath);
-    virtual TINT UnloadSounds();
-    virtual void Unk7F020064() __asm__("fn_7F020FAC");
-    virtual ~ASoundBankStream();
-};
-
 ASoundBankFile::ASoundBankFile(TINT a_iIndex, const TCHAR *a_szPath)
-    : TUnk7F01F6B4(a_iIndex, a_szPath, 0), m_iUnk58(0)
+    : ASoundBank(a_iIndex, a_szPath, 0), m_iUnk58(0)
 {
 }
 
@@ -127,7 +75,7 @@ TINT ASoundBankFile::LoadSounds(const TCHAR *a_szPath)
 TINT ASoundBankFile::UnloadSounds()
 {
     for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
-        ASoundBankEntry &rEntry = GetEntryRef(i);
+        ASoundBankEntry &rEntry = GetEntry(i);
         rEntry.m_iHandle = 0;
         rEntry.m_iIndex = -1;
         rEntry.m_uiFlags &= ~0xC;
@@ -142,7 +90,7 @@ TINT ASoundBankFile::UnloadSounds()
     }
     Unk7F1AC980(iFSB);
     m_iFSB = 0;
-    TUnk7F01F6B4::UnloadSounds();
+    ASoundBank::UnloadSounds();
     return 0;
 }
 
@@ -165,7 +113,7 @@ void ASoundBankFile::Unk7F020064()
         for (TINT i = 0; i < iCount; i++) {
             TINT iSample = Unk7F1ACEA4(m_iUnk58, i);
             if (i != -1) {
-                ASoundBankEntry &rEntry = GetEntryRef(i);
+                ASoundBankEntry &rEntry = GetEntry(i);
                 rEntry.m_iIndex = i;
                 rEntry.m_iHandle = iSample;
                 rEntry.m_uiFlags |= 0xC;
@@ -174,14 +122,14 @@ void ASoundBankFile::Unk7F020064()
                 Unk7F1B3028(iSample, iFreq, iVol, iPan, iPrio > 0x80 ? 0x80 : iPrio);
             }
         }
-        TUnk7F01F6B4::LoadSounds(TNULL);
+        ASoundBank::LoadSounds(TNULL);
         m_iUnk58 = 0;
         m_iUnk00 = 0;
     }
 }
 
 ASoundBankStream::ASoundBankStream(TINT a_iIndex, const TCHAR *a_szPath)
-    : TUnk7F01F6B4(a_iIndex, a_szPath, 1)
+    : ASoundBank(a_iIndex, a_szPath, 1)
 {
 }
 
@@ -198,13 +146,13 @@ TINT ASoundBankStream::LoadSounds(const TCHAR *a_szPath)
     strFile.Concat("fsb");
     ASoundFileInfo oInfo;
     pFileManager->GetFileInfo(strFile, oInfo);
-    TUINT uiMode = (GetEntryRef(0).m_uiFlags & 2) ? 0x1001130 : 0x1080130;
+    TUINT uiMode = (GetEntry(0).m_uiFlags & 2) ? 0x1001130 : 0x1080130;
     TINT iFSB = Unk7F1B6098(oInfo.InternalPath.m_pBuffer, uiMode, oInfo.Offset, oInfo.Length);
     Unk7F1AE030();
     if (iFSB != 0) {
         m_iFSB = iFSB;
         for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
-            ASoundBankEntry &rEntry = GetEntryRef(i);
+            ASoundBankEntry &rEntry = GetEntry(i);
             rEntry.m_iIndex = i;
             rEntry.m_uiFlags |= 0xC;
             rEntry.m_iHandle = iFSB;
@@ -212,14 +160,14 @@ TINT ASoundBankStream::LoadSounds(const TCHAR *a_szPath)
     } else {
         iResult = -1;
     }
-    TUnk7F01F6B4::LoadSounds(TNULL);
+    ASoundBank::LoadSounds(TNULL);
     return iResult;
 }
 
 TINT ASoundBankStream::UnloadSounds()
 {
     for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
-        ASoundBankEntry &rEntry = GetEntryRef(i);
+        ASoundBankEntry &rEntry = GetEntry(i);
         rEntry.m_iHandle = 0;
         rEntry.m_iIndex = -1;
         rEntry.m_uiFlags &= ~0xC;
@@ -237,6 +185,6 @@ TINT ASoundBankStream::UnloadSounds()
         Unk7F1B6208(iFSB);
         m_iFSB = 0;
     }
-    TUnk7F01F6B4::UnloadSounds();
+    ASoundBank::UnloadSounds();
     return 0;
 }

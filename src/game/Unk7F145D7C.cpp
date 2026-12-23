@@ -46,7 +46,6 @@ public:
     TUINT8 m_aUnkBC[0x4];
 };
 
-extern ARandom *lbl_801350B8;
 
 void fn_7F0C2134(AAIHint *a_pHint, TINT a_iUnk) __asm__("fn_7F0C2134");
 
@@ -140,5 +139,5 @@ const TVector4 &AAIHint::GetPosition()
 {
     if (m_pPath == TNULL)
         return m_vUnk40;
-    return m_pPath->GetPoint(lbl_801350B8->m_oRandom.GetInt(m_pPath->m_iCount)).m_pUnk08->m_vUnk30;
+    return m_pPath->GetPoint(ARandom::GetSingleton()->m_oRandom.GetInt(m_pPath->m_iCount)).m_pUnk08->m_vUnk30;
 }
