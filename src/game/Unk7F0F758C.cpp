@@ -15,7 +15,7 @@ TFLOAT fn_7F1724A4(const TVector4 &a_rVec) __asm__("Magnitude__C8TVector4");
 class TUnk7F028700Sub44 {
 public:
     TUINT8 m_aUnk00[0x2c];
-    void *m_pUnk2C;
+    TUnk7F081788 *m_pUnk2C;
 };
 
 class AModelInstance {
@@ -23,7 +23,7 @@ public:
     TUINT8 m_aUnk00[0x44];
     TUnk7F028700Sub44 *m_pUnk44;
     TModelAnimInterface *m_pUnk48;
-    void *m_pUnk4C;
+    TUnk7F17BC10 *m_pUnk4C;
 };
 
 class TUnk7F161E30 {
@@ -191,7 +191,7 @@ void ASavageCabbageLeaves::Unk7F0F7738(TINT a_iUnk)
     }
     if (m_pUnkC4 == TNULL) {
         m_pUnkC4 = new TUnk7F082750(this, 1, -1);
-        void *pUnk = m_pUnkC0->m_pUnk0C->m_pUnk44->m_pUnk2C;
+        TUnk7F081788 *pUnk = m_pUnkC0->m_pUnk0C->m_pUnk44->m_pUnk2C;
         TUnk7F081F48 *pData = new TUnk7F081F48();
         pData->Init(pUnk, m_pUnkC0->m_pUnk0C->m_pUnk4C);
         m_pUnkC4->m_pUnk84 = pData;

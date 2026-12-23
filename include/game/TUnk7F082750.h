@@ -1,22 +1,96 @@
 #ifndef GAME_TUNK7F082750_H
 #define GAME_TUNK7F082750_H
 
-#include "toshi/Defines.h"
+#include "toshi/T2DList.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F081788.h"
+#include "game/TUnk7F07B414.h"
 
 class TObject;
 class TUnk7F081F48;
 
-class TUnk7F082750 {
+// A collision object (0xD0 bytes; TUnk7F068444 in Nicktoons Unite!): a box,
+// which here can be turned, or the meshes of a model. Code in
+// game/Unk7F082750.cpp.
+class TUnk7F082750 : public T2DList<TUnk7F082750>::Node {
 public:
-    TUnk7F082750(TObject *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
-    void Unk7F085BA8(TFLOAT a_fValue) __asm__("Unk7F085BA8__12TUnk7F082750f");
+    enum {
+        FLAG_ORIENTED = 1,     // the box is turned by m_oMatrix
+        FLAG_UNK2 = 2,
+        FLAG_BOUNDS_DIRTY = 4, // Unk7F085BBC works out m_vBounds
+    };
 
-    TUINT8 m_aUnk00[0x80];
-    TUINT32 m_uiFlags80;
-    TUnk7F081F48 *m_pUnk84;
-    TUINT8 m_aUnk88[0x04];
-    TINT m_iUnk8C;
-    TUINT8 m_aUnk90[0x40];
+    TUnk7F082750(TObject *a_pOwner, TINT a_iType, TINT a_iFlags) __asm__("fn_7F082750");
+    virtual ~TUnk7F082750();
+
+    TBOOL Unk7F0828A4(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+                      TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fUnk, TFLOAT *a_pfUnk, TINT a_iUnk1,
+                      TINT a_iUnk2) __asm__("fn_7F0828A4");
+    // A ray; the last argument is for the meshes.
+    TBOOL Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
+        __asm__("fn_7F082B14");
+    TBOOL Unk7F082BC4(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                      TUnk7F081930Items *a_pHits, TINT a_iUnk) __asm__("fn_7F082BC4");
+    // A moving sphere.
+    TBOOL Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
+                      TVector4 *a_pvNormal, TINT a_iUnk1, TFLOAT a_fUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F083978");
+    // A sphere (radius in w).
+    TBOOL Unk7F083B64(const TVector4 &a_rcSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F083B64");
+    // A box, with the list of what it touches.
+    void Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
+        __asm__("fn_7F083C38");
+    TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TINT a_i3, TINT a_i4) __asm__("fn_7F083D00");
+    TBOOL IsOriented() const TSTRIPPED;
+    void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;
+    void SetMatrix(const TMatrix44 &a_rcMatrix) TSTRIPPED;
+    void Unk7F085B8C();
+    void Unk7F085BA8(TFLOAT a_fValue);
+    void Unk7F085BBC() __asm__("fn_7F085BBC");
+
+    static TBOOL Unk7F082CC0(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+                             TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
+                             TVector4 a_vBoxHalf) __asm__("fn_7F082CC0");
+    static TBOOL Unk7F083A34(const TVector4 &a_rcSphere, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize)
+        __asm__("fn_7F083A34");
+    static TBOOL Unk7F083DC0(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
+                             const TMatrix44 &a_rcMatrix, TVector4 a_vHalfSize, TFLOAT &a_rfDistance)
+        __asm__("fn_7F083DC0");
+    static TBOOL Unk7F083EA8(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+                             TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
+                             const TMatrix44 &a_rcMatrix, const TVector4 &a_rcBoxHalf) __asm__("fn_7F083EA8");
+
+    TUINT8 m_aUnk08[8];
+    // The object is allocated with 0xD0 bytes, so something in it is aligned
+    // to 16.
+    TVector4 m_vCenter __attribute__((aligned(16))); // 0x10
+    TVector4 m_vHalfSize;  // 0x20
+    TVector4 m_vBounds;    // 0x30: the half size of the box around the turned box
+    TMatrix44 m_oMatrix;   // 0x40
+    TUINT32 m_uiFlags80;   // 0x80
+    TUnk7F081F48 *m_pUnk84; // 0x84: the meshes, or TNULL for a box
+    TObject *m_pOwner;     // 0x88
+    TINT m_iUnk8C;         // 0x8C: groups?
+    TINT m_iType;          // 0x90
+    TFLOAT m_fUnk94;       // 0x94
+    TUINT8 m_aUnk98[0x28]; // 0x98
 };
+
+inline TBOOL TUnk7F082750::IsOriented() const
+{
+    return m_uiFlags80 & FLAG_ORIENTED;
+}
+
+inline void TUnk7F082750::SetHalfSize(const TVector4 &a_rcHalfSize)
+{
+    m_vHalfSize = a_rcHalfSize;
+    m_uiFlags80 |= FLAG_UNK2 | FLAG_BOUNDS_DIRTY;
+}
+
+inline void TUnk7F082750::SetMatrix(const TMatrix44 &a_rcMatrix)
+{
+    m_oMatrix = a_rcMatrix;
+    m_uiFlags80 |= FLAG_BOUNDS_DIRTY;
+}
 
 #endif

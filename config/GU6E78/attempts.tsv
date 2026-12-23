@@ -8409,3 +8409,42 @@ fn_7F18C748	game/Unk7F18BC70	7F18C748	claude	2026-12-22	matched	ported from Unit
 fn_7F18C750	game/Unk7F18BC70	7F18C750	claude	2026-12-22	matched	ported from Unite, adapted
 fn_7F18C758	game/Unk7F18BC70	7F18C758	claude	2026-12-22	matched	ported from Unite, adapted
 fn_7F18C760	game/Unk7F18BC70	7F18C760	claude	2026-12-22	matched	ported from Unite, adapted
+fn_7F082BC4	Unk7F082750	7F082BC4	claude	2026-12-22	closer	63 vs 63 insns, r29/r30 swapped (6): bResult needs one more use or a_pHits one fewer; ~20 structures tried. The permuter matches with the first if in do { } while (0), a macro form of that gives 3 differ
+PushBack__t8T2Vector2Z16TUnk7F081930Itemi256	game/Unk7F004000	7F004FEC	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F079A98	game/Unk7F079A98	7F079A98	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F079B34	game/Unk7F079B34	7F079B34	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F079B34	game/Unk7F079B34	7F079BAC	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F079D68	game/Unk7F079B34	7F079D68	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07A048	game/Unk7F07A048	7F07A048	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F07A048	game/Unk7F07A048	7F07A0D4	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07A128	game/Unk7F07A048	7F07A128	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07B414	game/Unk7F07B414	7F07B414	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F07B414	game/Unk7F07B414	7F07B49C	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07B508	game/Unk7F07B414	7F07B508	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07B590	game/Unk7F07B414	7F07B590	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07B5E0	game/Unk7F07B414	7F07B5E0	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F07B650	game/Unk7F07B414	7F07B650	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F081E20	game/Unk7F081E20	7F081E20	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F081EA4	game/Unk7F081E20	7F081EA4	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F081F48	game/Unk7F081E20	7F081F48	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F081F8C	game/Unk7F081E20	7F081F8C	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F081F98	game/Unk7F081E20	7F081F98	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F081FC8	game/Unk7F081E20	7F081FC8	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F082084	game/Unk7F081E20	7F082084	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F08211C	game/Unk7F081E20	7F08211C	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F0821D0	game/Unk7F081E20	7F0821D0	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F0822AC	game/Unk7F081E20	7F0822AC	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F082398	game/Unk7F081E20	7F082398	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F082468	game/Unk7F081E20	7F082468	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F0824D4	game/Unk7F081E20	7F0824D4	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F082624	game/Unk7F081E20	7F082624	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F0826D0	game/Unk7F081E20	7F0826D0	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F082750	game/Unk7F082750	7F082750	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F082750	game/Unk7F082750	7F082870	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F082B14	game/Unk7F082750	7F082B14	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F083978	game/Unk7F082750	7F083978	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F083A34	game/Unk7F082750	7F083A34	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F083B64	game/Unk7F082750	7F083B64	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F083C38	game/Unk7F082750	7F083C38	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F083D00	game/Unk7F082750	7F083D00	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F083DC0	game/Unk7F082750	7F083DC0	claude	2026-12-22	matched	ported from Unite or rewritten

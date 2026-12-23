@@ -39,7 +39,7 @@ struct TTMDCollisionGroup {
 
 struct TTMDCollisionMesh {
     TINT m_iBoneID;            // 0x0
-    TUINT8 *m_pVertices;       // 0x4
+    TVector4 *m_pVertices;     // 0x4
     TUINT32 m_uiNumVertices;   // 0x8
     TUINT16 *m_pIndices;       // 0xC
     TUINT32 m_uiNumIndices;    // 0x10

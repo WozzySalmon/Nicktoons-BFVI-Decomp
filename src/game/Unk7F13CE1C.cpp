@@ -97,13 +97,13 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    TUnk7F07C0D8Hit *pHit = lbl_80135258->Unk7F07C0D8(Unk7F0EE668(), m_oVec50, m_pUnkD4->Unk7F0EE788(), 0, 0, -177, 39);
+    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(Unk7F0EE668(), m_oVec50, m_pUnkD4->Unk7F0EE788(), 0, 0, -177, 39);
     if (pHit) {
         m_uiState = 5;
         m_fTimeLeft = GetLifeTime();
         if (pHit->m_iType == 1 || pHit->m_iType == 2) {
-            if (pHit->m_pObject->IsA(&APlayerEntity::ms_oClass)) {
-                m_uiPlayer = lbl_8013558C->Unk7F10EB48(pHit->m_pObject);
+            if (pHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
+                m_uiPlayer = lbl_8013558C->Unk7F10EB48(pHit->m_pOwner);
                 Unk7F13A94C();
             }
         }

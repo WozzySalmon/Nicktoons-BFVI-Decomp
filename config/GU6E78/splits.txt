@@ -759,9 +759,65 @@ game/Unk7F074D34.cpp:
 	.rodata     start:0x80052DD8 end:0x80053170
 
 game/Unk7F077878.cpp:
-	.vmtext     start:0x7F077878 end:0x7F085F78
+	.vmtext     start:0x7F077878 end:0x7F0785C0
+	.rodata     start:0x80053170 end:0x80053260
+
+game/Unk7F0785C0.cpp:
+	.vmtext     start:0x7F0785C0 end:0x7F078F7C
+	.rodata     start:0x80053260 end:0x800533A0
+
+game/Unk7F078F7C.cpp:
+	.vmtext     start:0x7F078F7C end:0x7F079A98
+	.rodata     start:0x800533A0 end:0x80053488
+
+game/Unk7F079A98.cpp:
+	.vmtext     start:0x7F079A98 end:0x7F079B34
+	.rodata     start:0x80053488 end:0x800535B0
+
+game/Unk7F079B34.cpp:
+	.vmtext     start:0x7F079B34 end:0x7F07A048
+	.rodata     start:0x800535B0 end:0x80053698
+
+game/Unk7F07A048.cpp:
+	.vmtext     start:0x7F07A048 end:0x7F07A4C8
+	.rodata     start:0x80053698 end:0x80053718
+
+game/Unk7F07A4C8.cpp:
+	.vmtext     start:0x7F07A4C8 end:0x7F07A9E0
+	.rodata     start:0x80053718 end:0x80053788
+
+game/Unk7F07A9E0.cpp:
+	.vmtext     start:0x7F07A9E0 end:0x7F07B17C
+	.rodata     start:0x80053788 end:0x80053898
+
+game/Unk7F07B17C.cpp:
+	.vmtext     start:0x7F07B17C end:0x7F07B414
+	.rodata     start:0x80053898 end:0x80053910
+
+game/Unk7F07B414.cpp:
+	.vmtext     start:0x7F07B414 end:0x7F07B6C0
+	.rodata     start:0x80053910 end:0x80053950
+
+game/Unk7F07B6C0.cpp:
+	.vmtext     start:0x7F07B6C0 end:0x7F07BFFC
+	.rodata     start:0x80053950 end:0x80053A38
+
+game/Unk7F07BFFC.cpp:
+	.vmtext     start:0x7F07BFFC end:0x7F07DE98
+	.rodata     start:0x80053A38 end:0x80053AC0
+
+game/Unk7F07DE98.cpp:
+	.vmtext     start:0x7F07DE98 end:0x7F081E20
+	.rodata     start:0x80053AC0 end:0x80053CE0
+
+game/Unk7F081E20.cpp:
+	.vmtext     start:0x7F081E20 end:0x7F082750
+	.rodata     start:0x80053CE0 end:0x80053D38
+
+game/Unk7F082750.cpp:
+	.vmtext     start:0x7F082750 end:0x7F085F78
 	.ctors      start:0x7F1EB3C4 end:0x7F1EB3C8
-	.rodata     start:0x80053170 end:0x80053E08
+	.rodata     start:0x80053D38 end:0x80053E08
 
 game/Unk7F085F78.cpp:
 	.vmtext     start:0x7F085F78 end:0x7F086C1C

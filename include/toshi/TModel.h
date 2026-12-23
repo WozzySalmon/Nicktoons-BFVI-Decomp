@@ -7,6 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TSphere.h"
+#include "toshi/TVector4.h"
 
 class TFile;
 class TModelInstance;
@@ -110,15 +111,25 @@ public:
     void Unk7F17CEF4();
     // The group that a_iFace is in (OpenBarnyard's?).
     TINT Unk7F17CF58(TINT a_iFace);
+    // The three vertices of a triangle.
+    void GetTriangle(TINT a_iTriangle, const TVector4 **a_ppVertices) const TSTRIPPED;
 
     TINT m_iBoneID;              // 0x0
-    TUINT8 *m_pVertices;         // 0x4: 0xC bytes each
+    TVector4 *m_pVertices;       // 0x4
     TUINT32 m_uiNumVertices;     // 0x8
     TUINT16 *m_pIndices;         // 0xC: three per triangle
     TUINT32 m_uiNumIndices;      // 0x10
     CollGroupVector m_vecCollGroups; // 0x14
     TBOOL m_bUnk28;              // 0x28: whether it has only one group
 };
+
+inline void TModelCollisionData::GetTriangle(TINT a_iTriangle, const TVector4 **a_ppVertices) const
+{
+    const TUINT16 *pIndices = &m_pIndices[a_iTriangle * 3];
+    a_ppVertices[0] = &m_pVertices[pIndices[0]];
+    a_ppVertices[1] = &m_pVertices[pIndices[1]];
+    a_ppVertices[2] = &m_pVertices[pIndices[2]];
+}
 
 // One level of detail (0x20 bytes).
 struct TModelLOD {

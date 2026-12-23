@@ -26,7 +26,9 @@ struct TUnk80135224Data {
     } m_oUnk5B0;               // 0x5B0
     TUINT8 m_aUnk5C0[0x8E4 - 0x5C0];
     TFLOAT m_fUnk8E4;          // 0x8E4
-    TUINT8 m_aUnk8E8[0xA08 - 0x8E8];
+    TUINT8 m_aUnk8E8[0x970 - 0x8E8];
+    TFLOAT m_fUnk970;          // 0x970: the bonus timer's text scale
+    TUINT8 m_aUnk974[0xA08 - 0x974];
     TFLOAT m_fUnkA08;          // 0xA08
     TFLOAT m_fUnkA0C;          // 0xA0C
 };

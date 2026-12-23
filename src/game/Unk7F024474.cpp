@@ -159,7 +159,7 @@ public:
 class TModelSub44 {
 public:
     TUINT8 m_aUnk00[0x2C];
-    void *m_pUnk2C;
+    TUnk7F081788 *m_pUnk2C;
 };
 
 void fn_7F0289B8(TModelInstance *a_pInstance, void *a_pUserData) __asm__("fn_7F0289B8");

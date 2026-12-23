@@ -114,40 +114,8 @@ void TUnk7F0748AC::Render()
     }
 }
 
-// Base state block used by TUnk7F0677D4.
-class TUnk7F0676F4 {
-public:
-    TFLOAT m_fUnk00;
-    TFLOAT m_fUnk04;
-    TFLOAT m_fUnk08;
-    TINT m_iUnk0C;
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TINT m_iUnk18;
-    TINT m_iUnk1C;
-};
-
-void fn_7F067734(TUnk7F0676F4 *a_pOut, TUnk7F0676F4 *a_pDest, const TUnk7F0676F4 *a_pSrc) __asm__("fn_7F067734");
-
-// Style/animation state object with a float progress value.
-class TUnk7F0677D4 : public TUnk7F0676F4 {
-public:
-    TFLOAT Unk7F067C9C();
-    void Unk7F067B28() __asm__("fn_7F067B28");
-    void Unk7F067AE4(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F067AE4");
-    void Unk7F067CB0(TUnk7F0676F4 *a_pSrc) __asm__("fn_7F067CB0");
-    void Unk7F067878(TUnk7F0676F4 *a_pSrc) __asm__("fn_7F067878");
-
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;
-    TFLOAT m_fUnk30;
-    TFLOAT m_fUnk34;
-    TINT m_iUnk38;
-    TINT m_iUnk3C;
-    TUINT8 m_aUnk40[4];
-};
+// Copies a_pSrc to a_pDest and returns a copy, it seems.
+TUnk7F0676F4 fn_7F067734(TUnk7F0676F4 *a_pDest, const TUnk7F0676F4 *a_pSrc) __asm__("fn_7F067734");
 
 void TUnk7F0677D4::Unk7F067AE4(TINT a_iArg1, TINT a_iArg2)
 {
@@ -159,8 +127,7 @@ void TUnk7F0677D4::Unk7F067AE4(TINT a_iArg1, TINT a_iArg2)
 
 void TUnk7F0677D4::Unk7F067CB0(TUnk7F0676F4 *a_pSrc)
 {
-    TUnk7F0676F4 local;
-    fn_7F067734(&local, this, a_pSrc);
+    fn_7F067734(this, a_pSrc);
     Unk7F067878(this);
 }
 
@@ -228,49 +195,12 @@ void TUnk7F066688::Unk7F0665A4(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLO
 void TUnk7F06A4D8::Unk7F06B3EC() {}
 void TUnk7F06A4D8::Unk7F06B3F0() {}
 
-// GUI element class whose vtable is lbl_80052120.
-class TUnk7F06F378 {
-public:
-    void Unk7F06F528();
-    void Unk7F06F54C(void *a_pUnk) __asm__("fn_7F06F54C");
-    void Unk7F06F410(void *a_pUnk, TINT a_iValue) __asm__("fn_7F06F410");
-
-    TUINT8 m_aUnk00[0x2c];
-    void *m_pUnk2C;
-    TUINT8 m_aUnk30[4];
-    TUnk7F0677D4 m_oUnk34;
-};
-
-class TUnk7F070970 {
-public:
-    void Unk7F070A08(void *a_pUnk, TINT a_iValue) __asm__("fn_7F070A08");
-    void Unk7F070B2C(void *a_pUnk) __asm__("fn_7F070B2C");
-
-    TUINT8 m_aUnk00[0x78];
-};
-
 void TUnk7F06F378::Unk7F06F528()
 {
     m_oUnk34.Unk7F067B28();
 }
 
 // GUI element class whose vtable is lbl_80052120.
-class TUnk7F0701C0 {
-public:
-    void Unk7F070358();
-    void Unk7F07021C(void *a_pUnk);
-    void Unk7F070240(void *a_pUnk);
-    void Unk7F070334(void *a_pUnk, TINT a_iValue);
-    void Unk7F070384();
-    void Unk7F070264(TUINT32 a_uiFlag, TBOOL a_bSet);
-    void Unk7F07035C(TBOOL a_bSet);
-
-    TUINT8 m_aUnk00[0x68];
-    TUnk7F06F378 m_oUnk68;
-    TUnk7F070970 m_oUnkE0;
-    TUINT8 m_uiUnk158;
-};
-
 void TUnk7F0701C0::Unk7F070358() {}
 
 void TUnk7F0701C0::Unk7F07021C(void *a_pUnk)

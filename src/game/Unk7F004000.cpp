@@ -8,6 +8,7 @@
 #include "toshi/TClass.h"
 #include "game/TUnk801350BC.h"
 #include "game/SaveLoad.h"
+#include "game/TUnk7F081788.h"
 
 class TUnk7F004000;
 
@@ -64,7 +65,6 @@ void fn_80018700(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_80018700"
 // The game's application class.
 class TUnk7F004000 : public TApplication {
 public:
-    TUINT32 Unk7F004FDC() const __asm__("fn_7F004FDC");
     void Unk7F004CA0(TINT a_iArg) __asm__("fn_7F004CA0");
     void Unk7F004D68(TINT a_iArgc, TCHAR **a_pszArgv) __asm__("fn_7F004D68");
     void Unk7F00412C(TBOOL a_bArg) __asm__("fn_7F00412C");
@@ -89,7 +89,17 @@ public:
     TINT m_iUnk60;      // 0x60
 };
 
-TUINT32 TUnk7F004000::Unk7F004FDC() const { return (TUINT32)m_oName.m_pBuffer; }
+template <>
+TINT T2Vector<TUnk7F07E208 *, 32>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <>
+TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
+{
+    return &m_aItems[m_iNumElements++];
+}
 
 void TUnk7F004000::Unk7F004CA0(TINT a_iArg)
 {
