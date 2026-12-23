@@ -77,19 +77,19 @@ void TUnk7F13BCD0::Unk7F13BD6C()
 {
 }
 
-void APickupSolid::Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity)
+void APickupSolid::Drop(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity)
 {
     Unk7F13AD08(a_pEntity, a_rcVelocity);
     Unk7F13CA20();
 }
 
-void APickupSolid::Unk7F13C81C()
+void APickupSolid::OnCollected()
 {
     Unk7F13AA98();
     Unk7F13CA24();
 }
 
-void APickupSolid::Unk7F13C850()
+void APickupSolid::OnDropFinished()
 {
     Unk7F13CA24();
 }
@@ -102,7 +102,7 @@ void APickupSolid::Unk7F13CA24()
 {
 }
 
-TINT APickupSolid::Unk7F13CAF8()
+TINT APickupSolid::GetAmount()
 {
     return 0;
 }
@@ -119,5 +119,5 @@ TINT APickupSolid::Unk7F13CB0C()
 
 void APickupSolid::Unk7F13CB14(TFLOAT a_fValue)
 {
-    m_fUnkC8 = a_fValue;
+    m_fAlpha = a_fValue;
 }

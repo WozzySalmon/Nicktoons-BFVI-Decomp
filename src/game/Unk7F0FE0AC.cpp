@@ -8,6 +8,7 @@
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk7F005200.h"
 #include "game/TUnk7F090D4C.h"
+#include "game/APickupData.h"
 #include "game/TUnk7F10E30CEntry.h"
 
 struct TUnk80135580 {
@@ -35,18 +36,6 @@ extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 
 TINT fn_7F00AA0C(void *a_pUnk) __asm__("fn_7F00AA0C");
 TFLOAT fn_7F0FE5D0() __asm__("fn_7F0FE5D0");
-
-struct TUnk801355B4Inner {
-    TUINT8 m_aUnk00[0x94];
-    TFLOAT m_fUnk94;
-};
-
-struct TUnk801355B4 {
-    TUINT8 m_aUnk00[0x10];
-    TUnk801355B4Inner *m_pUnk10;
-};
-
-extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
 
 extern TINT lbl_800CDD60[] __asm__("lbl_800CDD60");
 extern TINT lbl_800CDD6C[] __asm__("lbl_800CDD6C");
@@ -117,7 +106,7 @@ TFLOAT TUnk7F10E30CEntry::Unk7F0FED50()
 TFLOAT TUnk7F10E30CEntry::Unk7F0FEB64()
 {
     if (lbl_800CDD60[0] == 1)
-        return lbl_801355B4->m_pUnk10->m_fUnk94;
+        return lbl_801355B4->m_pData->m_fUnk94;
     if (m_fUnk110 <= 0.0f)
         return 1.0f;
     return m_fUnk114;

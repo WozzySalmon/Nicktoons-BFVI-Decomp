@@ -5,14 +5,14 @@
 #include "game/APickupSolid.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk801355B4.h"
+#include "game/APickupData.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
     TINT m_iUnk00;
-    TINT m_iUnk04;
+    const TCHAR *m_szModel;
     TINT m_iUnk08;
     TFLOAT m_fUnk0C;
     TINT m_iUnk10;
@@ -29,16 +29,16 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnLODChanging(TINT a_iUnk);
     virtual void SetVisible(TBOOL a_bValue);
-    virtual void Unk7F139FBC();
-    virtual TINT Unk7F13CAF8() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-    virtual TINT Unk7F13B5C4() { return ((TPickupData *)GetTypeData())->m_iUnk04; }
+    virtual void Hide();
+    virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
+    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
     virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
     virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 
     AFXCompositionInstance m_oEffect; // 0x140
 };
 
-extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
+extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 TClass *APickupAmmo::GetClass() const { return &ms_oClass; }
 TObject *APickupAmmo::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupAmmo(); }
@@ -52,8 +52,8 @@ TClass APickupAmmo::ms_oClass("APickupAmmo", &APickupSolid::ms_oClass, APickupAm
 APickupAmmo::APickupAmmo()
     : APickupSolid(15, 2, 0.0f)
 {
-    m_iUnkCC = 9;
-    m_uiUnkF0 |= 0x18;
+    m_iSound = 9;
+    m_uiPickupFlags |= 0x18;
     m_oEffect.Initialize("FXC_ModelPickUp_Power");
 }
 
@@ -67,7 +67,7 @@ APickupAmmo::~APickupAmmo()
 void APickupAmmo::Tick(TFLOAT a_fDeltaTime)
 {
     APickupSolid::Tick(a_fDeltaTime);
-    if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlag4()) {
+    if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlagged(0x4)) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
         if (m_oEffect.IsFinished())
@@ -79,9 +79,9 @@ void APickupAmmo::Tick(TFLOAT a_fDeltaTime)
 }
 
 // Picked up: gives off a particle and goes away.
-void APickupAmmo::Unk7F139FBC()
+void APickupAmmo::Hide()
 {
-    APickup::Unk7F139FBC();
+    APickup::Hide();
     if (m_uiUnk13C == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
         TINT iIndex = lbl_801355B4->m_iUnk14;

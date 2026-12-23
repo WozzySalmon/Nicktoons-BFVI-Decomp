@@ -30,6 +30,10 @@ public:
     APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman) __asm__("fn_7F10E0E8");
     // The entity of a character (its number in the level's data), or TNULL.
     APlayerEntity *Unk7F10E378(TINT a_iCharacter) __asm__("fn_7F10E378");
+    // The two players' entities, TNULL for one that isn't playing.
+    void Unk7F10E410(APlayerEntity **a_ppOut) __asm__("fn_7F10E410");
+    // The player closest to a_rcPosition within a range.
+    APlayerEntity *Unk7F10E1D4(const TVector4 &a_rcPosition, TFLOAT a_fRangeSq, TBOOL a_bUnk) __asm__("fn_7F10E1D4");
     TVector4 Unk7F10EA28(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower) __asm__("fn_7F10EA28");
     // The index of the player with this entity.
     TINT Unk7F10EB48(void *a_pEntity) __asm__("fn_7F10EB48");

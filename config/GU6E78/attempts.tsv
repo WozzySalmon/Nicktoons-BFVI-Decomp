@@ -652,7 +652,7 @@ Unk7F13BC4C__12TUnk7F13B6ECf	game/Unk7F13B6EC	7F13BC4C	deepseek-v4.1-flash	2026-
 Unk7F13BD6C__12TUnk7F13BCD0	game/Unk7F13B6EC	7F13BD6C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CA20__12APickupSolid	game/Unk7F13B6EC	7F13CA20	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CA24__12APickupSolid	game/Unk7F13B6EC	7F13CA24	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
-Unk7F13CAF8__12APickupSolid	game/Unk7F13B6EC	7F13CAF8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
+GetAmount__12APickupSolid	game/Unk7F13B6EC	7F13CAF8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CB00__12APickupSolid	game/Unk7F13B6EC	7F13CB00	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CB0C__12APickupSolid	game/Unk7F13B6EC	7F13CB0C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
 Unk7F13CB14__12APickupSolidf	game/Unk7F13B6EC	7F13CB14	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13B6EC_ds1 landed
@@ -1905,14 +1905,14 @@ fn_7F139B08	game/Unk7F139820	7F139B08	deepseek-v4.1-flash	2026-12-20	nochange	jo
 fn_7F139890	game/Unk7F139820	7F139890	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F139820_ds1
 fn_7F139A24	game/Unk7F139820	7F139A24	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F139820_ds1
 fn_7F139920	game/Unk7F139820	7F139920	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F139820_ds1
-Unk7F139FBC__7APickup	game/Unk7F139C48	7F139FBC	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
-Unk7F13A920__7APickup	game/Unk7F139C48	7F13A920	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
+Hide__7APickup	game/Unk7F139C48	7F139FBC	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
+FindPlayer__7APickup	game/Unk7F139C48	7F13A920	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B1FC__7APickup	game/Unk7F139C48	7F13B1FC	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B2C8__7APickup	game/Unk7F139C48	7F13B2C8	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B4F4__7APickupUci	game/Unk7F139C48	7F13B4F4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B5B8__C7APickup	game/Unk7F139C48	7F13B5B8	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B5C0__7APickup	game/Unk7F139C48	7F13B5C0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
-Unk7F13B5C4__C7APickup	game/Unk7F139C48	7F13B5C4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
+GetModelName__C7APickup	game/Unk7F139C48	7F13B5C4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B5D0__C7APickup	game/Unk7F139C48	7F13B5D0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 Unk7F13B678__12TUnk7F13B5D8Pv	game/Unk7F139C48	7F13B678	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F139C48_ds1 rejected in review: byte-offset casts on lbl_801355B4 and a_pUnk
 fn_7F13D614	game/Unk7F13CB74	7F13D614	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F13CB74_ds1
@@ -7680,62 +7680,62 @@ SetRotation__11TQuaternionRC8TVector3f	game/Unk7F16E1F4	7F16E460	claude	2026-12-
 Slerp__11TQuaternionR11TQuaternionRC11TQuaternionT2f	game/Unk7F16E1F4	7F16E520	claude	2026-12-22	matched	written; constants completed
 Nlerp__11TQuaternionR11TQuaternionRC11TQuaternionT2f	game/Unk7F16E1F4	7F16E704	claude	2026-12-22	matched	written; constants completed
 GetEulerXYZ__C11TQuaternionR8TVector3	game/Unk7F16E1F4	7F16E9BC	claude	2026-12-22	matched	written; constants completed
-fn_7F140B9C	game/Unk7F140ACC	7F140B9C	claude	2026-12-22	closer	Unk7F13A920 of APickupSamPowerSuit: 55 vs 55 insns, 5 differ: the array's address is worked out again for the loop in the original, copied from the call's argument here; loop shapes, struct and reference wrappers tried
+fn_7F140B9C	game/Unk7F140ACC	7F140B9C	claude	2026-12-22	closer	FindPlayer of APickupSamPowerSuit: 55 vs 55 insns, 5 differ: the array's address is worked out again for the loop in the original, copied from the call's argument here; loop shapes, struct and reference wrappers tried
 _._12APickupSolid	game/Unk7F13B6EC	7F13CAC0	claude	2026-12-22	matched	written with the shared pickup classes
 __14APickupGeneric	game/Unk7F13D8F8	7F13D968	claude	2026-12-22	matched	written with the shared pickup classes
 PostCreate__14APickupGeneric	game/Unk7F13D8F8	7F13D9C8	claude	2026-12-22	matched	written with the shared pickup classes
 ProcessParams__14APickupGenericP13AEntityParams	game/Unk7F13D8F8	7F13D9E8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CAF8__14APickupGeneric	game/Unk7F13D8F8	7F13DA40	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__14APickupGeneric	game/Unk7F13D8F8	7F13DA50	claude	2026-12-22	matched	written with the shared pickup classes
+GetAmount__14APickupGeneric	game/Unk7F13D8F8	7F13DA40	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__14APickupGeneric	game/Unk7F13D8F8	7F13DA50	claude	2026-12-22	matched	written with the shared pickup classes
 _._14APickupGeneric	game/Unk7F13D8F8	7F13DB10	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__14APickupGeneric	game/Unk7F13D8F8	7F13DB48	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__14APickupGeneric	game/Unk7F13D8F8	7F13DB58	claude	2026-12-22	matched	written with the shared pickup classes
 __11APickupAmmo	game/Unk7F13DBC0	7F13DC30	claude	2026-12-22	matched	written with the shared pickup classes
 _._11APickupAmmo	game/Unk7F13DBC0	7F13DCB8	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__11APickupAmmof	game/Unk7F13DBC0	7F13DD44	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F139FBC__11APickupAmmo	game/Unk7F13DBC0	7F13DE64	claude	2026-12-22	matched	written with the shared pickup classes
+Hide__11APickupAmmo	game/Unk7F13DBC0	7F13DE64	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__11APickupAmmoi	game/Unk7F13DBC0	7F13DFE4	claude	2026-12-22	matched	written with the shared pickup classes
 OnLODChanging__11APickupAmmoi	game/Unk7F13DBC0	7F13E0DC	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CAF8__11APickupAmmo	game/Unk7F13DBC0	7F13E1C8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__11APickupAmmo	game/Unk7F13DBC0	7F13E1D8	claude	2026-12-22	matched	written with the shared pickup classes
+GetAmount__11APickupAmmo	game/Unk7F13DBC0	7F13E1C8	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__11APickupAmmo	game/Unk7F13DBC0	7F13E1D8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__11APickupAmmo	game/Unk7F13DBC0	7F13E1E8	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__11APickupAmmo	game/Unk7F13DBC0	7F13E1F8	claude	2026-12-22	matched	written with the shared pickup classes
 __13APickupHealth	game/Unk7F13E260	7F13E2D0	claude	2026-12-22	matched	written with the shared pickup classes
 _._13APickupHealth	game/Unk7F13E260	7F13E358	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__13APickupHealthf	game/Unk7F13E260	7F13E3E4	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F139FBC__13APickupHealth	game/Unk7F13E260	7F13E528	claude	2026-12-22	matched	written with the shared pickup classes
+Hide__13APickupHealth	game/Unk7F13E260	7F13E528	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__13APickupHealthi	game/Unk7F13E260	7F13E6A8	claude	2026-12-22	matched	written with the shared pickup classes
 OnLODChanging__13APickupHealthi	game/Unk7F13E260	7F13E7A0	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CAF8__13APickupHealth	game/Unk7F13E260	7F13E88C	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__13APickupHealth	game/Unk7F13E260	7F13E89C	claude	2026-12-22	matched	written with the shared pickup classes
+GetAmount__13APickupHealth	game/Unk7F13E260	7F13E88C	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__13APickupHealth	game/Unk7F13E260	7F13E89C	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__13APickupHealth	game/Unk7F13E260	7F13E8AC	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__13APickupHealth	game/Unk7F13E260	7F13E8BC	claude	2026-12-22	matched	written with the shared pickup classes
 __17APickupBonusLevel	game/Unk7F13E924	7F13E994	claude	2026-12-22	matched	written with the shared pickup classes
 _._17APickupBonusLevel	game/Unk7F13E924	7F13EA1C	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__17APickupBonusLevelf	game/Unk7F13E924	7F13EAA8	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F139FBC__17APickupBonusLevel	game/Unk7F13E924	7F13EBEC	claude	2026-12-22	matched	written with the shared pickup classes
+Hide__17APickupBonusLevel	game/Unk7F13E924	7F13EBEC	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__17APickupBonusLeveli	game/Unk7F13E924	7F13ED6C	claude	2026-12-22	matched	written with the shared pickup classes
 OnLODChanging__17APickupBonusLeveli	game/Unk7F13E924	7F13EE64	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__17APickupBonusLevel	game/Unk7F13E924	7F13EF50	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__17APickupBonusLevel	game/Unk7F13E924	7F13EF50	claude	2026-12-22	matched	written with the shared pickup classes
 __21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F028	claude	2026-12-22	matched	written with the shared pickup classes
 _._21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F0B8	claude	2026-12-22	matched	written with the shared pickup classes
 ProcessParams__21APickupBonusLevelTimeP13AEntityParams	game/Unk7F13EFB8	7F13F144	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__21APickupBonusLevelTimef	game/Unk7F13EFB8	7F13F188	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F139FBC__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F2A8	claude	2026-12-22	matched	written with the shared pickup classes
+Hide__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F2A8	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__21APickupBonusLevelTimei	game/Unk7F13EFB8	7F13F428	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13C81C__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F520	claude	2026-12-22	matched	written with the shared pickup classes
+OnCollected__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F520	claude	2026-12-22	matched	written with the shared pickup classes
 OnLODChanging__21APickupBonusLevelTimei	game/Unk7F13EFB8	7F13F558	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F644	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__21APickupBonusLevelTime	game/Unk7F13EFB8	7F13F644	claude	2026-12-22	matched	written with the shared pickup classes
 __17APickupSpeedBoost	game/Unk7F13F6AC	7F13F71C	claude	2026-12-22	matched	written with the shared pickup classes
 _._17APickupSpeedBoost	game/Unk7F13F6AC	7F13F7A4	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__17APickupSpeedBoostf	game/Unk7F13F6AC	7F13F830	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F139FBC__17APickupSpeedBoost	game/Unk7F13F6AC	7F13F950	claude	2026-12-22	matched	written with the shared pickup classes
+Hide__17APickupSpeedBoost	game/Unk7F13F6AC	7F13F950	claude	2026-12-22	matched	written with the shared pickup classes
 OnLODChanging__17APickupSpeedBoosti	game/Unk7F13F6AC	7F13FAD0	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__17APickupSpeedBoosti	game/Unk7F13F6AC	7F13FB24	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CAF8__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCB4	claude	2026-12-22	matched	written with the shared pickup classes
+GetAmount__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCB4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F140384__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCC4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F140394__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCD4	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCE4	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCE4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FCF4	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__17APickupSpeedBoost	game/Unk7F13F6AC	7F13FD04	claude	2026-12-22	matched	written with the shared pickup classes
 __18APickupDamageBoost	game/Unk7F13FD6C	7F13FDDC	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7745,11 +7745,11 @@ OnLODChanging__18APickupDamageBoosti	game/Unk7F13FD6C	7F140288	claude	2026-12-22
 __22APickupInvulnerability	game/Unk7F14042C	7F14049C	claude	2026-12-22	matched	written with the shared pickup classes
 _._22APickupInvulnerability	game/Unk7F14042C	7F140524	claude	2026-12-22	matched	written with the shared pickup classes
 Tick__22APickupInvulnerabilityf	game/Unk7F14042C	7F1405B0	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F139FBC__22APickupInvulnerability	game/Unk7F14042C	7F1406D0	claude	2026-12-22	matched	written with the shared pickup classes
+Hide__22APickupInvulnerability	game/Unk7F14042C	7F1406D0	claude	2026-12-22	matched	written with the shared pickup classes
 SetVisible__22APickupInvulnerabilityi	game/Unk7F14042C	7F140850	claude	2026-12-22	matched	written with the shared pickup classes
 OnLODChanging__22APickupInvulnerabilityi	game/Unk7F14042C	7F140948	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13CAF8__22APickupInvulnerability	game/Unk7F14042C	7F140A34	claude	2026-12-22	matched	written with the shared pickup classes
-Unk7F13B5C4__22APickupInvulnerability	game/Unk7F14042C	7F140A44	claude	2026-12-22	matched	written with the shared pickup classes
+GetAmount__22APickupInvulnerability	game/Unk7F14042C	7F140A34	claude	2026-12-22	matched	written with the shared pickup classes
+GetModelName__22APickupInvulnerability	game/Unk7F14042C	7F140A44	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB00__22APickupInvulnerability	game/Unk7F14042C	7F140A54	claude	2026-12-22	matched	written with the shared pickup classes
 Unk7F13CB0C__22APickupInvulnerability	game/Unk7F14042C	7F140A64	claude	2026-12-22	matched	written with the shared pickup classes
 __19APickupSamPowerSuit	game/Unk7F140ACC	7F140B3C	claude	2026-12-22	matched	written with the shared pickup classes
@@ -7875,12 +7875,12 @@ Unk7F13CB74__FPCc	game/Unk7F13CB74	7F13CB74	claude	2026-12-22	matched	written wi
 __20APickupParrotFeather	game/Unk7F13CE1C	7F13CE8C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __20APickupParrotFeatheri	game/Unk7F13CE1C	7F13CF4C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Tick__20APickupParrotFeatherf	game/Unk7F13CE1C	7F13D008	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F13C7E8__20APickupParrotFeather	game/Unk7F13CE1C	7F13D100	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F13AD5C__20APickupParrotFeatherf	game/Unk7F13CE1C	7F13D268	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+Drop__20APickupParrotFeather	game/Unk7F13CE1C	7F13D100	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+UpdateDrop__20APickupParrotFeatherf	game/Unk7F13CE1C	7F13D268	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._20APickupParrotFeather	game/Unk7F13CE1C	7F13D5B4	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 SetOrigin__20APickupParrotFeatherRC8TVector4	game/Unk7F13CE1C	7F13D5EC	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F13CAF8__20APickupParrotFeather	game/Unk7F13CE1C	7F13D614	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F13B5C4__20APickupParrotFeather	game/Unk7F13CE1C	7F13D624	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+GetAmount__20APickupParrotFeather	game/Unk7F13CE1C	7F13D614	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+GetModelName__20APickupParrotFeather	game/Unk7F13CE1C	7F13D624	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F13CB00__20APickupParrotFeather	game/Unk7F13CE1C	7F13D634	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F13CB0C__20APickupParrotFeather	game/Unk7F13CE1C	7F13D644	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 GetLifeTime__20APickupParrotFeather	game/Unk7F13CE1C	7F13D654	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -10418,3 +10418,41 @@ End__t15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F16731C	claude	2026-12
 PushBack__t15T2DynamicVector1ZP11ABaseEntityRCP11ABaseEntity	game/Unk7F166FE4	7F167330	claude	2026-12-23	matched	real class, from the asm
 Size__Ct15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F167394	claude	2026-12-23	matched	real class, from the asm
 _._t15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F16739C	claude	2026-12-23	matched	real class, from the asm
+Collect__7APickupP11ABaseEntity	game/Unk7F139C48	7F13B088	claude	2026-12-23	parked	only the stack order of the packet and its 8-byte data is swapped (data at 8, packet at 16); ctors, inline setters, declaration orders and the permuter tried
+__7APickupUci	game/Unk7F139C48	7F139C6C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._7APickup	game/Unk7F139C48	7F139E28	claude	2026-12-23	matched	ported from OpenToshi and the asm
+DeleteCollision__7APickup	game/Unk7F139C48	7F139EB0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Show__7APickup	game/Unk7F139C48	7F139F20	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Hide__7APickup	game/Unk7F139C48	7F139FBC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+ProcessParams__7APickupP13AEntityParams	game/Unk7F139C48	7F139FEC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+PostCreate__7APickup	game/Unk7F139C48	7F13A044	claude	2026-12-23	matched	ported from OpenToshi and the asm
+LoadModel__7APickup	game/Unk7F139C48	7F13A0EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+InitCollision__7APickup	game/Unk7F139C48	7F13A154	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetBBox__7APickupG8TVector4	game/Unk7F139C48	7F13A208	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetBasePosition__7APickup	game/Unk7F139C48	7F13A2A0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Tick__7APickupf	game/Unk7F139C48	7F13A360	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnLODChanging__7APickupi	game/Unk7F139C48	7F13A444	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Render__7APickup	game/Unk7F139C48	7F13A520	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateRespawn__7APickupf	game/Unk7F139C48	7F13A5C4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateMagnet__7APickupf	game/Unk7F139C48	7F13A648	claude	2026-12-23	matched	ported from OpenToshi and the asm
+FindPlayer__7APickupf	game/Unk7F139C48	7F13A920	claude	2026-12-23	matched	ported from OpenToshi and the asm
+ReachPlayer__7APickup	game/Unk7F139C48	7F13A94C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetPosition__7APickupRC8TVector4	game/Unk7F139C48	7F13A9E8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnCollected__7APickup	game/Unk7F139C48	7F13AA98	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Despawn__7APickup	game/Unk7F139C48	7F13AC38	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Drop__7APickupP11ABaseEntityRC8TVector4	game/Unk7F139C48	7F13AD08	claude	2026-12-23	matched	ported from OpenToshi and the asm
+HandleEntityIO__7APickupP11ABaseEntityRC15AEntityIOPacket	game/Unk7F139C48	7F13B018	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetDisabled__7APickupi	game/Unk7F139C48	7F13B160	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Create__7APickup	game/Unk7F139C48	7F13B1FC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+CreateCollision__7APickup	game/Unk7F139C48	7F13B230	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnDataLoad__7APickup	game/Unk7F139C48	7F13B2C8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetVisible__7APickupi	game/Unk7F139C48	7F13B2E0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Splash__7APickup	game/Unk7F139C48	7F13B334	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetPickupType__7APickupUci	game/Unk7F139C48	7F13B4F4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetCollisionObject__7APickup	game/Unk7F139C48	7F13B5B8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnDropFinished__7APickup	game/Unk7F139C48	7F13B5C0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetModelName__7APickup	game/Unk7F139C48	7F13B5C4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetModelComponent__7APickup	game/Unk7F139C48	7F13B5D0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._23APickupCollisionFunctor	game/Unk7F139C48	7F13B5D8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+HitNonSolidObject__23APickupCollisionFunctorP12TUnk7F082750	game/Unk7F139C48	7F13B60C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+HitIgnorableObject__23APickupCollisionFunctorP12TUnk7F082750	game/Unk7F139C48	7F13B678	claude	2026-12-23	matched	ported from OpenToshi and the asm

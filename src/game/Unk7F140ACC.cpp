@@ -4,19 +4,19 @@
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk801355B4.h"
+#include "game/APickupData.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
     TINT m_iUnk00;
-    TINT m_iUnk04;
+    const TCHAR *m_szModel;
     TINT m_iUnk08;
     TFLOAT m_fUnk0C;
     TINT m_iUnk10;
     TINT m_iUnk14;
 };
 
-extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
+extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 class APickupSamPowerSuit : public APickupSolid {
     TDECLARE_CLASS();
@@ -24,11 +24,11 @@ class APickupSamPowerSuit : public APickupSolid {
 public:
     APickupSamPowerSuit();
 
-    virtual APlayerEntity *Unk7F13A920(TFLOAT a_fRange);
+    virtual APlayerEntity *FindPlayer(TFLOAT a_fRange);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-    virtual TINT Unk7F13CAF8() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-    virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pUnk10->m_fUnk94; }
-    virtual TINT Unk7F13B5C4() { return ((TPickupData *)GetTypeData())->m_iUnk04; }
+    virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
+    virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pData->m_fUnk94; }
+    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
     virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
     virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 };
@@ -52,10 +52,10 @@ TClass APickupSamPowerSuit::ms_oClass("APickupSamPowerSuit", &APickupSolid::ms_o
 APickupSamPowerSuit::APickupSamPowerSuit()
     : APickupSolid(19, 0, 0.0f)
 {
-    m_iUnkCC = 8;
+    m_iSound = 8;
 }
 
-APlayerEntity *APickupSamPowerSuit::Unk7F13A920(TFLOAT a_fRange)
+APlayerEntity *APickupSamPowerSuit::FindPlayer(TFLOAT a_fRange)
 {
     TFLOAT fRangeSq = a_fRange * a_fRange;
     APlayerEntity *apPlayers[4];

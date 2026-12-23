@@ -32,20 +32,20 @@ APickupParrotFeather::APickupParrotFeather()
     : APickupSolid(2, 0, 0.3f), m_fUnk140(0.0f), m_vOrigin(TVector4::VEC_ZERO), m_fSwayX(0.0f), m_fSwayZ(0.0f),
       m_fSwayTime(0.0f), m_bSwayBack(TFALSE), m_fSwaySpeed(1.0f), m_fTimeLeft(2.0f)
 {
-    m_iUnkCC = 0;
+    m_iSound = 0;
 }
 
 APickupParrotFeather::APickupParrotFeather(TINT a_iKind)
     : APickupSolid(a_iKind, 0, 0.3f), m_fUnk140(0.0f), m_vOrigin(TVector4::VEC_ZERO), m_fSwayX(0.0f), m_fSwayZ(0.0f),
       m_fSwayTime(0.0f), m_bSwayBack(TFALSE), m_fSwaySpeed(1.0f), m_fTimeLeft(2.0f)
 {
-    m_iUnkCC = 0;
+    m_iSound = 0;
 }
 
 void APickupParrotFeather::Tick(TFLOAT a_fDeltaTime)
 {
     APickupSolid::Tick(a_fDeltaTime);
-    if (m_uiState == 5) {
+    if (m_uiPickupState == 5) {
         TFLOAT fFade = m_fTimeLeft / GetLifeTime();
         TMath::Clip(fFade, 0.0f, 1.0f);
         Unk7F13CB14(fFade);
@@ -53,14 +53,14 @@ void APickupParrotFeather::Tick(TFLOAT a_fDeltaTime)
         if (m_fTimeLeft < 0.0f) {
             SetVisible(TFALSE);
             Unk7F0C2134(0);
-            Unk7F139FBC();
+            Hide();
         }
     }
 }
 
-void APickupParrotFeather::Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity)
+void APickupParrotFeather::Drop(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity)
 {
-    APickupSolid::Unk7F13C7E8(a_pEntity, a_rcVelocity);
+    APickupSolid::Drop(a_pEntity, a_rcVelocity);
     TFLOAT fX = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TFLOAT fZ = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TVector4 vDirection(fX, 0.0f, fZ);
@@ -69,7 +69,7 @@ void APickupParrotFeather::Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a
     m_fSwayZ = vDirection.z * 3.0f;
 }
 
-void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
+void APickupParrotFeather::UpdateDrop(TFLOAT a_fDeltaTime)
 {
     static TFLOAT s_fDrop = a_fDeltaTime * 2.0f;
 
@@ -96,14 +96,14 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(GetBasePosition(), m_oVec50, m_pUnkD4->GetCollisionObject(), 0, 0, -177, 39);
+    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
     if (pHit) {
-        m_uiState = 5;
+        m_uiPickupState = 5;
         m_fTimeLeft = GetLifeTime();
         if (pHit->m_iType == 1 || pHit->m_iType == 2) {
             if (pHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
                 m_uiPlayer = lbl_8013558C->Unk7F10EB48(pHit->m_pOwner);
-                Unk7F13A94C();
+                ReachPlayer();
             }
         }
     }

@@ -6,7 +6,7 @@
 // The type's data (APickup::GetTypeData) of both feathers.
 struct TParrotFeatherData {
     TUINT8 m_aUnk00[0x4];
-    TINT m_iUnk04;
+    const TCHAR *m_szModel;
     TINT m_iUnk08;
     TFLOAT m_fUnk0C;
     TINT m_iUnk10;
@@ -22,11 +22,11 @@ public:
     APickupParrotFeather(TINT a_iKind);
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity);
-    virtual void Unk7F13AD5C(TFLOAT a_fDeltaTime);
+    virtual void Drop(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity);
+    virtual void UpdateDrop(TFLOAT a_fDeltaTime);
     virtual void SetOrigin(const TVector4 &a_rcOrigin) { m_vOrigin = a_rcOrigin; }
-    virtual TINT Unk7F13CAF8() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
-    virtual TINT Unk7F13B5C4() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk04; }
+    virtual TINT GetAmount() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
+    virtual const TCHAR *GetModelName() { return ((TParrotFeatherData *)GetTypeData())->m_szModel; }
     virtual TFLOAT Unk7F13CB00() { return ((TParrotFeatherData *)GetTypeData())->m_fUnk0C; }
     virtual TINT Unk7F13CB0C() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk10; }
     virtual TFLOAT GetLifeTime() { return ((TParrotFeatherData *)GetTypeData())->m_fLifeTime; }

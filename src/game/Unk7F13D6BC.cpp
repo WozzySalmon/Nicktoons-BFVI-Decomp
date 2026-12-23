@@ -8,8 +8,8 @@ class APickupParrotFeatherGolden : public APickupParrotFeather {
 public:
     APickupParrotFeatherGolden();
 
-    virtual TINT Unk7F13CAF8() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
-    virtual TINT Unk7F13B5C4() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk04; }
+    virtual TINT GetAmount() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
+    virtual const TCHAR *GetModelName() { return ((TParrotFeatherData *)GetTypeData())->m_szModel; }
     virtual TFLOAT Unk7F13CB00() { return ((TParrotFeatherData *)GetTypeData())->m_fUnk0C; }
     virtual TINT Unk7F13CB0C() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk10; }
     virtual TFLOAT GetLifeTime() { return ((TParrotFeatherData *)GetTypeData())->m_fLifeTime; }
@@ -32,5 +32,5 @@ TClass APickupParrotFeatherGolden::ms_oClass("APickupParrotFeatherGolden", &APic
 APickupParrotFeatherGolden::APickupParrotFeatherGolden()
     : APickupParrotFeather(3)
 {
-    m_iUnkCC = 0;
+    m_iSound = 0;
 }

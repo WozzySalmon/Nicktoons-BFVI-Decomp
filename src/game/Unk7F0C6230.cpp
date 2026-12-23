@@ -21,7 +21,7 @@
 #include "game/ATRBResourceFactory.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk8013559C.h"
-#include "game/TUnk801355B4.h"
+#include "game/APickupData.h"
 #include "toshi/TMath.h"
 
 void Unk7F07B40C();
@@ -78,7 +78,7 @@ void Unk7F0C6230()
     Unk7F12D188();
     Unk7F136094();
     new TUnk7F090230();
-    new TUnk801355B4();
+    new APickupData();
     new TUnk7F144F04();
     new TUnk80135548();
     new TUnk8013559C();

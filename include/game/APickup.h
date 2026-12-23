@@ -2,68 +2,122 @@
 #define GAME_APICKUP_H
 
 #include "game/ABaseEntity.h"
+#include "game/TUnk7F090298.h"
 #include "game/TUnk7F0CB7D4.h"
 #include "game/TUnk7F0CFlags.h"
 
 class APlayerEntity;
 class AEntityParams;
 
-// Something the players can pick up (0x130 bytes): an entity with the
-// animation part TUnk7F0CB7D4 at 0x90. Its virtual functions have the names
-// of the overrides that were found first.
+// Something the players can pick up (OpenToshi's; 0x130 bytes): a model, a
+// shadow and a box; it flies to a player that comes near. Code in
+// game/Unk7F139C48.cpp.
 class APickup : public ABaseEntity, public TUnk7F0CB7D4 {
     TDECLARE_CLASS();
 
 public:
+    enum PICKUPSTATE {
+        PICKUPSTATE_Idle,
+        PICKUPSTATE_Collected,
+        PICKUPSTATE_Dropping,
+        PICKUPSTATE_Unk3,
+        PICKUPSTATE_Respawning
+    };
+
+    // m_uiPickupFlags
+    enum {
+        PICKUPFLAG_Disabled = 0x1,
+        PICKUPFLAG_CollectFar = 0x2, // collected when it is far away
+        PICKUPFLAG_NoEffect = 0x8,
+        PICKUPFLAG_NoMesh = 0x10
+    };
+
+    APickup(TUINT8 a_uiPickupType, TBOOL a_bShadow);
     virtual ~APickup();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F13A360");
-    virtual void OnLODChanging(TINT a_iUnk) __asm__("fn_7F13A444");
-    virtual void Create() __asm__("fn_7F13B1FC");
-    virtual void PostCreate() __asm__("fn_7F13A044");
-    virtual void OnDataLoad() __asm__("fn_7F13B2C8");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F139FEC");
-    virtual void SetVisible(TBOOL a_bValue) __asm__("fn_7F13B2E0");
-    virtual void SetPosition(const TVector4 &a_rVec) __asm__("fn_7F13A9E8");
-    virtual AEntityModelComponent *GetModelComponent() __asm__("fn_7F13B5D0");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F13B018");
-    virtual TUnk7F082750 *GetCollisionObject() __asm__("fn_7F13B5B8");
-    virtual void SetBBox(TVector4 a_oVec) __asm__("fn_7F13A208");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F13A2A0");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void OnDataLoad();
+    virtual void ProcessParams(AEntityParams *a_pParams);
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual AEntityModelComponent *GetModelComponent();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual TUnk7F082750 *GetCollisionObject();
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
 
-    virtual void Unk7F13C81C() __asm__("fn_7F13AA98");
-    virtual TINT Unk7F13CAF8() = 0;
-    virtual void Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) __asm__("fn_7F13AD08");
-    virtual void Unk7F13C850() __asm__("fn_7F13B5C0");
-    virtual void Unk7F13C6D4() __asm__("fn_7F139F20");
-    virtual void Unk7F139FBC() __asm__("fn_7F139FBC");
-    virtual void Unk7F13B160() __asm__("fn_7F13B160");
-    virtual TINT Unk7F13B5C4() __asm__("fn_7F13B5C4");
-    virtual void Unk7F13AD5C(TFLOAT a_fDeltaTime) __asm__("fn_7F13AD5C");
-    virtual APlayerEntity *Unk7F13A920(TFLOAT a_fRange) __asm__("fn_7F13A920");
+    virtual void OnCollected();
+    // How much of something it is.
+    virtual TINT GetAmount() = 0;
+    virtual void Drop(ABaseEntity *a_pDropper, const TVector4 &a_rcVelocity);
+    virtual void OnDropFinished();
+    virtual void Show();
+    virtual void Hide();
+    virtual void SetDisabled(TBOOL a_bDisabled);
+    virtual const TCHAR *GetModelName();
+    virtual void UpdateDrop(TFLOAT a_fDeltaTime);
+    // The player it flies to.
+    virtual APlayerEntity *FindPlayer(TFLOAT a_fRangeSq);
 
-    void Unk7F13A94C() __asm__("fn_7F13A94C");
+    // What a player gets.
+    struct CollectData {
+        TINT m_iPickupType; // 0x0
+        TINT m_iAmount;     // 0x4
+    };
 
-    TBOOL IsFlag4() const
-    {
-        TBOOL bFlag = TTRUE;
-        if (!(((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 4))
-            bFlag = TFALSE;
-        return bFlag;
-    }
+    // Whether it hasn't been picked up.
+    TBOOL IsThere() const TSTRIPPED;
+    void DeleteCollision();
+    void LoadModel();
+    void InitCollision();
+    void Render();
+    void UpdateRespawn(TFLOAT a_fDeltaTime);
+    // Looks for a player, or flies to it.
+    void UpdateMagnet(TFLOAT a_fDeltaTime);
+    // It has reached the player.
+    void ReachPlayer();
+    // Hides it, and waits to respawn or removes it.
+    void Despawn();
+    void Collect(ABaseEntity *a_pCollector);
+    void CreateCollision();
+    // It fell into a death zone.
+    void Splash();
+    void SetPickupType(TUINT8 a_uiPickupType, TBOOL a_bLoadModel);
 
-    TUINT8 m_aUnkA0[0x28];
-    TFLOAT m_fUnkC8;       // 0xC8
-    TINT m_iUnkCC;         // 0xCC
-    TUINT8 m_aUnkD0[0x4];
-    ABaseEntity *m_pUnkD4; // 0xD4
-    TUINT8 m_aUnkD8[0x14];
-    TUINT8 m_uiType;       // 0xEC: what Unk7F13CB74 gives for "PickupType"
-    TUINT8 m_uiPlayer;     // 0xED: the index of the player who picked it up
-    TUINT8 m_uiState;      // 0xEE
-    TUINT8 m_uiUnkEF;
-    TUINT8 m_uiUnkF0;      // 0xF0: flags
-    TUINT8 m_aUnkF1[0x3F];
+    static TFLOAT ms_fRangeSq __asm__("lbl_801355A8");
+    static TINT ms_iNextRotationIndex __asm__("lbl_801355AC");
+
+    TVector4 m_vVelocity;          // 0xA0
+    TVector4 m_vSpawnPosition;     // 0xB0
+    TFLOAT m_fRespawnTime;         // 0xC0: -1 if it doesn't
+    TFLOAT m_fRespawnTimer;        // 0xC4
+    TFLOAT m_fAlpha;               // 0xC8
+    TINT m_iSound;                 // 0xCC: a playing sound
+    APlayerEntity *m_pPlayer;      // 0xD0: the one it flies to
+    ABaseEntity *m_pIgnoredEntity; // 0xD4: what dropped it
+    TUnk7F082750 *m_pCollision;    // 0xD8
+    TFLOAT m_fSpeed;               // 0xDC
+    TFLOAT m_fSearchTimer;         // 0xE0: until it looks for a player again
+    TINT m_iModel;                 // 0xE4: of TUnk7F022458
+    TFLOAT m_fDelay;               // 0xE8: until it can look for a player
+    TUINT8 m_uiPickupType;         // 0xEC
+    TUINT8 m_uiPlayer;             // 0xED: the index of m_pPlayer
+    TUINT8 m_uiPickupState;        // 0xEE: PICKUPSTATE
+    TUINT8 m_uiRotationIndex;      // 0xEF
+    TUINT8 m_uiPickupFlags;        // 0xF0
+    TUINT8 m_aUnkF1[0xF];
+    TUnk7F090298 m_oShadow;        // 0x100
 };
+
+inline TBOOL APickup::IsThere() const
+{
+    TBOOL bThere = TFALSE;
+    if (m_uiPickupState != PICKUPSTATE_Respawning && m_uiPickupState != PICKUPSTATE_Collected)
+        bThere = TTRUE;
+    return bThere;
+}
 
 #endif

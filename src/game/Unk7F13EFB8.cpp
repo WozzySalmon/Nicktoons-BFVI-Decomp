@@ -6,14 +6,14 @@
 #include "game/AEntityParams.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk801355B4.h"
+#include "game/APickupData.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
     TINT m_iUnk00;
-    TINT m_iUnk04;
+    const TCHAR *m_szModel;
     TINT m_iUnk08;
     TFLOAT m_fUnk0C;
     TINT m_iUnk10;
@@ -30,16 +30,16 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnLODChanging(TINT a_iUnk);
     virtual void SetVisible(TBOOL a_bValue);
-    virtual void Unk7F139FBC();
+    virtual void Hide();
     virtual void ProcessParams(AEntityParams *a_pProperties);
-    virtual void Unk7F13C81C();
-    virtual TINT Unk7F13B5C4() { return ((TPickupData *)GetTypeData())->m_iUnk04; }
+    virtual void OnCollected();
+    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
 
     AFXCompositionInstance m_oEffect; // 0x140
     TFLOAT m_fTimeChange;   // 0x210
 };
 
-extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
+extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 class TUnk801354FC {
 public:
@@ -65,8 +65,8 @@ TClass APickupBonusLevelTime::ms_oClass("APickupBonusLevelTime", &APickupSolid::
 APickupBonusLevelTime::APickupBonusLevelTime()
     : APickupSolid(21, 0, 0.0f), m_fTimeChange(0.0f)
 {
-    m_iUnkCC = 0;
-    m_uiUnkF0 |= 0x10;
+    m_iSound = 0;
+    m_uiPickupFlags |= 0x10;
     m_oEffect.Initialize("FXC_ModelPickUp_Time");
 }
 
@@ -86,7 +86,7 @@ void APickupBonusLevelTime::ProcessParams(AEntityParams *a_pProperties)
 void APickupBonusLevelTime::Tick(TFLOAT a_fDeltaTime)
 {
     APickupSolid::Tick(a_fDeltaTime);
-    if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlag4()) {
+    if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlagged(0x4)) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
         if (m_oEffect.IsFinished())
@@ -98,9 +98,9 @@ void APickupBonusLevelTime::Tick(TFLOAT a_fDeltaTime)
 }
 
 // Picked up: gives off a particle and goes away.
-void APickupBonusLevelTime::Unk7F139FBC()
+void APickupBonusLevelTime::Hide()
 {
-    APickup::Unk7F139FBC();
+    APickup::Hide();
     if (m_uiUnk13C == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
         TINT iIndex = lbl_801355B4->m_iUnk14;
@@ -131,9 +131,9 @@ void APickupBonusLevelTime::SetVisible(TBOOL a_bValue)
     }
 }
 
-void APickupBonusLevelTime::Unk7F13C81C()
+void APickupBonusLevelTime::OnCollected()
 {
-    APickupSolid::Unk7F13C81C();
+    APickupSolid::OnCollected();
     lbl_801354FC->Unk7F0AF8CC(m_fTimeChange);
 }
 

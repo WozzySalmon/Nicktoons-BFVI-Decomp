@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 
+class TMatrix44;
 class TUnk800AD588;
 
 class TUnk7F13B6EC {
@@ -21,12 +22,19 @@ public:
     void Unk7F13BA24() __asm__("fn_7F13BA24");
     TINT Unk7F13BB6C(TINT a_iValue) __asm__("fn_7F13BB6C");
 
+    // The spin of the pickups with this index (0-3).
+    const TMatrix44 *GetRotation(TINT a_iIndex) const TSTRIPPED;
+
     TUINT8 m_aUnk[4];
     TUINT8 m_aUnk4[0xb0];
     TUINT8 m_aUnkB4[0xb0];
-    TUINT8 m_aUnk164[0x20c];
+    TUINT8 m_aUnk164[0xc];
+    TUINT8 m_aRotations[4 * 0x40]; // 0x170: TMatrix44s
+    TUINT8 m_aUnk270[0x100];
     TUINT16 m_au16Unk370[4];
     TUINT8 m_aUnk378[0xc];
 };
+
+inline const TMatrix44 *TUnk7F13B6EC::GetRotation(TINT a_iIndex) const { return (const TMatrix44 *)&m_aRotations[a_iIndex * 0x40]; }
 
 #endif

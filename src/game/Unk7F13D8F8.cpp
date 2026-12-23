@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk801355B4.h"
+#include "game/APickupData.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
@@ -20,10 +20,10 @@ class APickupGeneric : public APickupSolid {
 public:
     APickupGeneric();
 
-    virtual TINT Unk7F13CAF8();
+    virtual TINT GetAmount();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void PostCreate();
-    virtual TINT Unk7F13B5C4();
+    virtual const TCHAR *GetModelName();
     virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk08; }
     virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk0C; }
 };
@@ -48,7 +48,7 @@ TClass APickupGeneric::ms_oClass("APickupGeneric", &APickupSolid::ms_oClass, APi
 APickupGeneric::APickupGeneric()
     : APickupSolid(23, 0, 0.0f)
 {
-    m_iUnkCC = 0;
+    m_iSound = 0;
 }
 
 void APickupGeneric::PostCreate()
@@ -60,16 +60,16 @@ void APickupGeneric::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szType;
     a_pProperties->Unk7F0C910C(&szType, "PickupType");
-    m_uiType = Unk7F13CB74(szType);
+    m_uiPickupType = Unk7F13CB74(szType);
     APickup::ProcessParams(a_pProperties);
 }
 
-TINT APickupGeneric::Unk7F13CAF8()
+TINT APickupGeneric::GetAmount()
 {
     return ((TPickupData *)GetTypeData())->m_iUnk04;
 }
 
-TINT APickupGeneric::Unk7F13B5C4()
+const TCHAR *APickupGeneric::GetModelName()
 {
-    return lbl_801355B4->Unk7F13C330(m_uiType);
+    return lbl_801355B4->Unk7F13C330(m_uiPickupType);
 }

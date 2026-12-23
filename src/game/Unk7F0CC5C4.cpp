@@ -496,7 +496,7 @@ void AEnemy::SpawnPickups()
         if (pPickup) {
             pPickup->SetPosition(GetPosition());
             pPickup->SetMatrix(m_oMatrix);
-            pPickup->Unk7F13C7E8(this, vVelocity);
+            pPickup->Drop(this, vVelocity);
             pPickup->SetVisible(TTRUE);
             if (pPickup->IsA(&APickupSolid::ms_oClass))
                 ((APickupSolid *)pPickup)->Unk7F13C870();
