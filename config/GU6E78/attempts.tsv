@@ -12717,3 +12717,10 @@ UpdateAttack__4ASamf	game/Unk7F116E94	7F1176B4	claude	2026-12-23	matched	written
 GetSpecialState__4ASam	game/Unk7F116E94	7F1179BC	claude	2026-12-23	matched	written from the disassembly, after Sandy
 HandleEntityIO__4ASamP11ABaseEntityRC15AEntityIOPacket	game/Unk7F116E94	7F117B24	claude	2026-12-23	matched	written from the disassembly, after Sandy
 SetInSuit__4ASami	game/Unk7F116E94	7F117BFC	claude	2026-12-23	matched	written from the disassembly, after Sandy
+Tick__14ASamPeelerSuitf	game/Unk7F11A78C	7F11A904	claude	2026-12-23	matched	a copy of ASam's code with its own data
+HandleEntityIO__14ASamPeelerSuitP11ABaseEntityRC15AEntityIOPacket	game/Unk7F11A78C	7F11A990	claude	2026-12-23	matched	a copy of ASam's code with its own data
+SetPlayer__14ASamPeelerSuitP17TUnk7F10E30CEntryi	game/Unk7F11A78C	7F11AA68	claude	2026-12-23	matched	a copy of ASam's code with its own data
+OnEnterState__14ASamPeelerSuiti	game/Unk7F11A78C	7F11AB34	claude	2026-12-23	matched	a copy of ASam's code with its own data
+UpdateAttack__14ASamPeelerSuitf	game/Unk7F11A78C	7F11AF70	claude	2026-12-23	matched	a copy of ASam's code with its own data
+GetSpecialState__14ASamPeelerSuit	game/Unk7F11A78C	7F11B2E0	claude	2026-12-23	matched	a copy of ASam's code with its own data
+Unk128__14ASamPeelerSuiti	game/Unk7F11A78C	7F11B36C	claude	2026-12-23	matched	a copy of ASam's code with its own data

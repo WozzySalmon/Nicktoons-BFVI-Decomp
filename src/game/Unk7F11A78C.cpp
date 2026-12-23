@@ -1,419 +1,376 @@
-// Unit 0x7F11A78C-0x7F11B5E0: registers class ASamPeelerSuit.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F11A78C-0x7F11B5E0: ASamPeelerSuit (include/game/ASamPeelerSuit.h).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TVector4.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AEntityParams.h"
+#include "game/AGenericProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/APickupSamPowerSuit.h"
+#include "game/AProjectileManager.h"
+#include "game/ASamPeelerSuit.h"
 #include "game/TUnk7F090D4C.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F10E30CEntry.h"
 
-class ASamPeelerSuit;
+extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
+extern const TFLOAT g_fNearGround __asm__("lbl_80136BB0");
+extern const TFLOAT g_fLanded __asm__("lbl_80136BC0");
 
-struct TUnk7F0BE9A4 {
-    TUINT8 m_aUnk00[0x48];
-    TINT m_iUnk48;
-    TFLOAT m_fUnk4C;
-    TUINT8 m_aUnk50[0x280 - 0x50];
-    TFLOAT m_fUnk280;
-    TBOOL Unk7F0BF3E0(TFLOAT a_fUnk) __asm__("fn_7F0BF3E0");
-};
+TDEFINE_CLASS(ASamPeelerSuit, ASam, 0x10000, 16);
 
-class TAnim {
-public:
-    TINT GetNode(const TCHAR *a_szName) __asm__("GetNode__14AModelInstancePCc");
-};
+void ASamPeelerSuit::ProcessParams(AEntityParams *a_pParams) { APlayerEntity::ProcessParams(a_pParams); }
 
-class TModelInstance {
-public:
-    TUINT8 m_aUnk00[0x0C];
-    TAnim *m_pAnim;
-};
-
-struct TUnk7F11A904Data {
-    TUINT8 m_aUnk00[0x110];
-    TFLOAT m_fUnk110;
-    TFLOAT m_fUnk114;
-    TFLOAT m_fUnk118;
-};
-
-class ASam : public TObject {
-public:
-    ASam() __asm__("__4ASam");
-    virtual ~ASam();
-
-    void ProcessParams(void *a_pArg) __asm__("fn_7F0C23A4");
-    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
-    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
-
-    void Unk7F0FF768(void *a_pArg, TBOOL a_bFlag) __asm__("SetPlayer__13APlayerEntityP17TUnk7F10E30CEntryi");
-    void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
-    void Unk7F101590() __asm__("Tick__13APlayerEntityf");
-    void Unk7F0FF464() __asm__("PostCreate__13APlayerEntity");
-    void Unk7F0FF594() __asm__("Create__13APlayerEntity");
-    TBOOL Unk7F106240() __asm__("CanDoubleJump__13APlayerEntity");
-    TINT Unk7F10A0DC(TFLOAT, TFLOAT, TFLOAT, TFLOAT) __asm__("HasBlownUpEnemy__13APlayerEntityffff");
-    void Unk7F117BFC(TINT a_iUnk) __asm__("SetSwapped__4ASami");
-
-    static TClass ms_oClass;
-};
-
-struct TUnk7F119B44Inner {
-    TUINT8 m_aUnk00[0x04];
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TFLOAT m_fUnk20;
-    TUINT8 m_aUnk24[0x54 - 0x24];
-    TFLOAT m_fUnk54;
-    TFLOAT m_fUnk58;
-    TFLOAT m_fUnk5C;
-    TFLOAT m_fUnk60;
-    TUINT8 m_aUnk64[0x78 - 0x64];
-    TFLOAT m_fUnk78;
-};
-
-struct TUnk7F119B44Mid {
-    TUINT8 m_aUnk[0x14];
-    TUnk7F119B44Inner *m_pUnk14;
-};
-
-class ASamPeelerSuit : public ASam {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~ASamPeelerSuit() {};
-
-    virtual void Vfn_3() __asm__("fn_7F11A904");
-    virtual void Vfn_4() __asm__("fn_7F0C4788");
-    virtual void Vfn_5() __asm__("fn_7F11A854");
-    virtual void Vfn_6() __asm__("fn_7F11A8AC");
-    virtual void Vfn_7() __asm__("Destroy__11ABaseEntity");
-    virtual void Vfn_8() __asm__("OnDataLoad__13APlayerEntity");
-    virtual void Unk7F11A834(void *a_pArg);
-    virtual void Vfn_10() __asm__("fn_7F0C27FC");
-    virtual TINT Vfn_11(TINT a_iUnk) __asm__("SetVisible__13APlayerEntityi");
-    virtual void Vfn_12() __asm__("SetPosition__13APlayerEntityRC8TVector4");
-    virtual void Vfn_13() __asm__("fn_7F0C2870");
-    virtual void Vfn_14() __asm__("fn_7F0C289C");
-    virtual TModelInstance *Vfn_15() __asm__("fn_7F0CC3F0");
-    virtual void Vfn_16() __asm__("fn_7F0CC3F8");
-    virtual void Vfn_17() __asm__("Unk7F0C4A00__11ACharEntity");
-    virtual void Vfn_18() __asm__("fn_7F0CC400");
-    virtual void Vfn_19() __asm__("fn_7F11A990");
-    virtual void Vfn_20() __asm__("fn_7F0C457C");
-    virtual void Vfn_21() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Vfn_22() __asm__("PreRenderUpdate__13APlayerEntity");
-    virtual void Vfn_23() __asm__("Unk7F0C4A08__11ACharEntity");
-    virtual void Vfn_24() __asm__("GetStepUpHeight__13APlayerEntity");
-    virtual void Vfn_25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void Vfn_26() __asm__("fn_7F0C2284");
-    virtual void Vfn_27() __asm__("fn_7F0C29C4");
-    virtual void Vfn_28() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Vfn_29() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Vfn_30() __asm__("fn_7F0C29A0");
-    virtual void Vfn_31() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void Vfn_32() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual void Vfn_33() __asm__("fn_7F0C22DC");
-    virtual void Vfn_34() __asm__("OnLeaveState__13APlayerEntityi");
-    virtual void Vfn_35() __asm__("fn_7F11AB34");
-    virtual void Vfn_36() __asm__("fn_7F0CC408");
-    virtual TINT Unk7F11B480() const;
-    virtual void Vfn_38() __asm__("Unk7F0C49F0__11ACharEntity");
-    virtual void Vfn_39() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual TUnk7F0BE9A4 *Vfn_40() __asm__("Unk7F0C4848__11ACharEntity");
-    virtual void Vfn_41() __asm__("GetVisualRange__4ASam");
-    virtual void Vfn_42() __asm__("Unk7F0C4A28__11ACharEntity");
-    virtual void Vfn_43() __asm__("Unk7F0C4A34__11ACharEntity");
-    virtual void Vfn_44() __asm__("Unk7F0C4A40__11ACharEntity");
-    virtual void Vfn_45() __asm__("StartStatesForTask__13APlayerEntityi");
-    virtual void Vfn_46() __asm__("Unk7F0C4A4C__11ACharEntity");
-    virtual void Vfn_47() __asm__("HandleTaskFailed__13APlayerEntityi");
-    virtual void Vfn_48() __asm__("HandleTaskFinished__13APlayerEntityii");
-    virtual void Vfn_49() __asm__("Unk7F0C4A54__11ACharEntity");
-    virtual void Vfn_50() __asm__("Unk7F0C4A5C__11ACharEntity");
-    virtual void Vfn_51() __asm__("ApplyRecoil__13APlayerEntityiRC8TVector4");
-    virtual void Vfn_52() __asm__("OnRecoil__13APlayerEntityi");
-    virtual void Vfn_53() __asm__("CreateBehaviour__4ASam");
-    virtual void Vfn_54() __asm__("CreateSchedule__4ASam");
-    virtual void Vfn_55() __asm__("fn_7F0C2F78");
-    virtual void Vfn_56() __asm__("fn_7F0C3440");
-    virtual void Vfn_57() __asm__("CanHit__13APlayerEntityP11ABaseEntity");
-    virtual void Vfn_58() __asm__("fn_7F0C3174");
-    virtual void Vfn_59() __asm__("UpdateCurrentStateTask__13APlayerEntityf");
-    virtual void Vfn_60() __asm__("fn_7F0C3EA4");
-    virtual void Vfn_61() __asm__("GetDesiredFacing__13APlayerEntity");
-    virtual void Vfn_62() __asm__("GetTurnSettings__13APlayerEntity");
-    virtual void Vfn_63() __asm__("UpdateKnock__13APlayerEntityf");
-    virtual void Vfn_64() __asm__("Unk7F0C4A88__11ACharEntity");
-    virtual void Vfn_65() __asm__("AdjustAttackMessage__13APlayerEntityP11ABaseEntityPv");
-    virtual void Vfn_66() __asm__("InitIdleState__13APlayerEntity");
-    virtual void Vfn_67() __asm__("Unk7F0C4A9C__11ACharEntity");
-    virtual void Vfn_68() __asm__("Unk7F0C4AA4__11ACharEntity");
-    virtual void Vfn_69() __asm__("Unk7F0C4AA8__11ACharEntity");
-    virtual void Vfn_70() __asm__("InitMoveState__13APlayerEntity");
-    virtual void Vfn_71() __asm__("UpdateMoveState__13APlayerEntityf");
-    virtual void Vfn_72() __asm__("InitAttackState__13APlayerEntity");
-    virtual void Vfn_73() __asm__("UpdateAttackState__13APlayerEntityf");
-    virtual void Vfn_74() __asm__("fn_7F0C3380");
-    virtual void Vfn_75() __asm__("fn_7F0C33BC");
-    virtual void Unk7F11B430();
-    virtual TBOOL Unk7F11B454();
-    virtual void Vfn_78() __asm__("Unk7F0C4AD4__11ACharEntity");
-    virtual void Vfn_79() __asm__("Unk7F0C4AD8__11ACharEntity");
-    virtual void Vfn_80() __asm__("GetCharacter__4ASam");
-    virtual void Vfn_81(void *a_pArg, TBOOL a_bFlag) __asm__("fn_7F11AA68");
-    virtual void Vfn_82() __asm__("IsTrapped__13APlayerEntity");
-    virtual void Vfn_83() __asm__("IsStruggling__13APlayerEntity");
-    virtual void Vfn_84() __asm__("Teleport__13APlayerEntityRC8TVector4");
-    virtual void Vfn_85() __asm__("Unk85__4ASam");
-    virtual void Vfn_86() __asm__("Unk86__4ASam");
-    virtual void Vfn_87() __asm__("SetInDeathZone__13APlayerEntityi");
-    virtual void Vfn_88() __asm__("Restart__13APlayerEntity");
-    virtual void Vfn_89() __asm__("IsRecoilState__13APlayerEntityi");
-    virtual void Vfn_90() __asm__("GetNumSpecials__13APlayerEntity");
-    virtual TFLOAT Unk7F11B2B0() const;
-    virtual TINT Unk7F11B490() const;
-    virtual void Vfn_93() __asm__("Unk93__13APlayerEntity");
-    virtual void Vfn_94() __asm__("CanBeHit__13APlayerEntityi");
-    virtual const TINT *Unk7F11B474() const;
-    virtual TFLOAT Unk7F11B2C0() const;
-    virtual TFLOAT Unk7F11B2D0() const;
-    virtual TFLOAT Unk7F11B39C() const;
-    virtual TFLOAT Unk7F11B3AC() const;
-    virtual TFLOAT Unk7F11B3BC() const;
-    virtual const TINT *Unk7F11B3CC() const;
-    virtual void Vfn_102() __asm__("Unk102__13APlayerEntity");
-    virtual TINT Unk7F11B568() const;
-    virtual TINT Vfn_104() __asm__("fn_7F11B2E0");
-    virtual TFLOAT Unk7F11B38C() const;
-    virtual TINT Vfn_106() __asm__("fn_7F11B1F0");
-    virtual TINT Unk7F11B23C(TINT a_iValue) const;
-    virtual TINT Unk7F11B570() const;
-    virtual TINT Unk7F11B578() const;
-    virtual TINT Unk7F11B580() const;
-    virtual void Vfn_111() __asm__("UpdateMovement__13APlayerEntityf");
-    virtual void Vfn_112() __asm__("UpdateCatapult__13APlayerEntityf");
-    virtual void Vfn_113() __asm__("UpdateClimbing__13APlayerEntityf");
-    virtual void Vfn_114() __asm__("UpdateJumping__13APlayerEntityf");
-    virtual void Vfn_115() __asm__("Unk115__13APlayerEntityf");
-    virtual void Vfn_116() __asm__("fn_7F11AF70");
-    virtual void Vfn_117() __asm__("UpdateUse__13APlayerEntityf");
-    virtual void Vfn_118() __asm__("UpdateSwap__13APlayerEntityf");
-    virtual void Vfn_119() __asm__("UpdateDeath__13APlayerEntityf");
-    virtual void Vfn_120() __asm__("Unk120__13APlayerEntityf");
-    virtual void Vfn_121() __asm__("UpdateFidget__13APlayerEntityf");
-    virtual void Vfn_122() __asm__("UpdatePound__13APlayerEntityf");
-    virtual void Vfn_123() __asm__("UpdateFloating__13APlayerEntityf");
-    virtual void Vfn_124() __asm__("UpdateShell__13APlayerEntityf");
-    virtual void Vfn_125() __asm__("GetMoveState__13APlayerEntity");
-    virtual void Vfn_126() __asm__("IsMoveState__13APlayerEntityi");
-    virtual void Vfn_127() __asm__("IsAttackState__13APlayerEntityi");
-    virtual void Vfn_128() __asm__("fn_7F11B36C");
-    virtual TINT Unk7F11B278(TINT a_iValue) const;
-    virtual void Vfn_130() __asm__("IsJumpState__13APlayerEntityi");
-    virtual void Vfn_131() __asm__("IsPoundState__13APlayerEntityi");
-    virtual void Vfn_132() __asm__("FindTarget__13APlayerEntityfff");
-    virtual void Vfn_133() __asm__("GetAttackDirection__13APlayerEntity");
-    virtual void Vfn_134() __asm__("GetAimDirection__13APlayerEntity");
-    virtual void Vfn_135() __asm__("FindUsable__13APlayerEntity");
-    virtual void Vfn_136() __asm__("Attack__13APlayerEntityfiifffii");
-    virtual void Vfn_137() __asm__("FindOtherCharacter__13APlayerEntity");
-    virtual void Vfn_138() __asm__("CanMove__13APlayerEntity");
-    virtual void Vfn_139() __asm__("CanJump__13APlayerEntity");
-    virtual void Vfn_140() __asm__("CanBounce__13APlayerEntity");
-    virtual TINT Unk7F11B420(TINT a_iValue) const;
-    virtual TBOOL Vfn_142() __asm__("fn_7F11B3D8");
-    virtual void Vfn_143() __asm__("CanAttack__13APlayerEntity");
-    virtual void Vfn_144() __asm__("CanUseSpecial__13APlayerEntity");
-    virtual TINT Unk7F11B1B8(TINT a_iValue) const;
-    virtual void Vfn_146() __asm__("CanGoOnAttacking__13APlayerEntity");
-    virtual TINT Unk7F11B294(TINT a_iValue) const;
-    virtual void Vfn_148() __asm__("CanUse__13APlayerEntity");
-    virtual void Vfn_149() __asm__("Unk149__13APlayerEntityi");
-    virtual TINT Unk7F11AB24() const;
-    virtual TINT Unk7F11AB2C() const;
-    virtual void Vfn_152() __asm__("CanClimb__13APlayerEntity");
-    virtual void Vfn_153() __asm__("Unk153__13APlayerEntityi");
-    virtual void Vfn_154() __asm__("CanPound__13APlayerEntity");
-    virtual void Vfn_155() __asm__("InitCowerState__13APlayerEntity");
-    virtual void Vfn_156() __asm__("UpdateCowerState__13APlayerEntity");
-    virtual void Vfn_157() __asm__("IsFloatState__13APlayerEntityi");
-    virtual void Vfn_158() __asm__("ResetMotor__13APlayerEntityi");
-
-    TUINT8 m_aUnk04[0x08];
-    TINT16 m_iUnk0C;
-    TUINT8 m_aUnk0E[0x74 - 0x0a];
-    TUnk7F119B44Mid *m_pUnk78;
-    TUINT8 m_aUnk7C[0x120 - 0x7c];
-    TINT m_iUnk120;
-    TUINT8 m_aUnk124[0x1B0 - 0x124];
-    TUnk7F11A904Data *m_pUnk1B0;
-    TUINT8 m_aUnk1B4[0x1C4 - 0x1B4];
-    TINT8 m_iUnk1C4;
-    TUINT8 m_aUnk1C5[0x200 - 0x1C5];
-    TINT m_iUnk200;
-    TUINT8 m_aUnk204[0x4E0 - 0x204];
-    TINT m_iUnk4E0;
-    TINT m_iUnk4E4;
-    TUINT8 m_aUnk4E8[0x4EC - 0x4E8];
-    TINT m_iUnk4EC;
-    TUINT8 m_aUnk4F0[0x500 - 0x4F0];
-    ASamPeelerSuit *m_pUnk500;
-    TUINT8 m_aUnk504[0x510 - 0x504];
-};
-
-extern const TINT lbl_80065720[];
-extern const TINT lbl_80065744[];
-extern const TFLOAT lbl_80065698;
-extern const TFLOAT lbl_8006569C;
-extern const TFLOAT lbl_800656A0;
-extern const TFLOAT lbl_800656A4[];
-extern const TFLOAT lbl_800656A8;
-extern const TFLOAT lbl_800656B0;
-extern const TFLOAT lbl_80065714;
-extern const TFLOAT lbl_80136BA8;
-extern const TFLOAT lbl_80136BB0;
-extern const TCHAR lbl_80065708[];
-
-TDEFINE_CLASS_EXTERN(ASamPeelerSuit, ASam, 0x10000, 16);
-
-
-TINT ASamPeelerSuit::Unk7F11AB24() const { return 0; }
-TINT ASamPeelerSuit::Unk7F11AB2C() const { return 0; }
-TINT ASamPeelerSuit::Unk7F11B568() const { return 1; }
-TINT ASamPeelerSuit::Unk7F11B570() const { return 0; }
-TINT ASamPeelerSuit::Unk7F11B578() const { return -1; }
-TINT ASamPeelerSuit::Unk7F11B580() const { return 0; }
-
-TFLOAT ASamPeelerSuit::Unk7F11B2B0() const {
-    return m_pUnk78->m_pUnk14->m_fUnk0C;
+void ASamPeelerSuit::Create()
+{
+    APlayerEntity::Create();
+    m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("cb_handr");
 }
-TFLOAT ASamPeelerSuit::Unk7F11B2C0() const {
-    return m_pUnk78->m_pUnk14->m_fUnk10;
+
+void ASamPeelerSuit::PostCreate()
+{
+    SetVisible(TFALSE);
+    Unk7F0C2134(0);
+    APlayerEntity::PostCreate();
 }
-TFLOAT ASamPeelerSuit::Unk7F11B2D0() const {
-    return m_pUnk78->m_pUnk14->m_fUnk14;
-}
-TFLOAT ASamPeelerSuit::Unk7F11B38C() const {
-    return m_pUnk78->m_pUnk14->m_fUnk78;
-}
-TFLOAT ASamPeelerSuit::Unk7F11B39C() const {
-    return m_pUnk78->m_pUnk14->m_fUnk18;
-}
-TFLOAT ASamPeelerSuit::Unk7F11B3AC() const {
-    return m_pUnk78->m_pUnk14->m_fUnk1C;
-}
-TFLOAT ASamPeelerSuit::Unk7F11B3BC() const {
-    return m_pUnk78->m_pUnk14->m_fUnk20;
-}
-TINT ASamPeelerSuit::Unk7F11B480() const {
-    return m_pUnk78->m_pUnk14->m_iUnk04;
-}
-TINT ASamPeelerSuit::Unk7F11B490() const {
-    return m_pUnk78->m_pUnk14->m_iUnk08;
-}
-TINT ASamPeelerSuit::Unk7F11B420(TINT a_iValue) const {
-    return a_iValue == 0x1f;
-}
-TINT ASamPeelerSuit::Unk7F11B278(TINT a_iValue) const {
-    switch (a_iValue) {
-    case 0x17: case 0x18: case 0x19: case 0x1a:
-    case 0x1b: case 0x1c: case 0x1d: case 0x1e:
-        return 1;
-    default:
-        return 0;
+
+void ASamPeelerSuit::Tick(TFLOAT a_fDeltaTime)
+{
+    if (m_pSam->m_bInSuit) {
+        APlayerEntity::Tick(a_fDeltaTime);
+        // Out of it when both boosts are over.
+        if (m_pEntry && m_iUnk120 && !m_bInDeathZone && !(m_pEntry->m_fDamageTime > 0.0f) && !(m_pEntry->m_fInvulnerableTime > 0.0f))
+            m_pSam->SetInSuit(TFALSE);
     }
 }
 
-const TINT *ASamPeelerSuit::Unk7F11B3CC() const { return lbl_80065720; }
-const TINT *ASamPeelerSuit::Unk7F11B474() const { return lbl_80065744; }
-
-
-
-TObject *ASamPeelerSuit::CreateTObject() {
-    return new ASamPeelerSuit();
-}
-
-TObject *ASamPeelerSuit::CreateTObjectInPlace(void *a_pPtr) {
-    return (TObject *)new (a_pPtr) ASamPeelerSuit();
-}
-
-void ASamPeelerSuit::Unk7F11A834(void *a_pArg) { ProcessParams(a_pArg); }
-
-TINT ASamPeelerSuit::Unk7F11B294(TINT a_iValue) const {
-    return a_iValue == 0x19 || a_iValue == 0x1c;
-}
-
-TINT ASamPeelerSuit::Unk7F11B1B8(TINT a_iValue) const {
-    switch (a_iValue) {
-    case 0x1f:
-    case 0x22:
-    case 0x25:
-    case 0x28:
-        return 1;
-    default:
-        return 0;
+void ASamPeelerSuit::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 21 && ((TINT *)a_rcPacket.m_pUnk4)[0] == 19) {
+        TFLOAT fTime = ((TINT *)a_rcPacket.m_pUnk4)[1];
+        m_pEntry->StartInvulnerability(fTime);
+        m_pEntry->StartDamageBoost(fTime, ((APickupSamPowerSuit *)a_pCaller)->GetFactor());
+        m_pEntry->StartUnlimitedEnergy(fTime);
+        m_pSam->SetInSuit(TTRUE);
+    } else {
+        APlayerEntity::HandleEntityIO(a_pCaller, a_rcPacket);
     }
 }
 
-TINT ASamPeelerSuit::Unk7F11B23C(TINT a_iValue) const {
-    if (m_iUnk1C4 > 3) {
-        return 0x1d;
+void ASamPeelerSuit::SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk)
+{
+    if (!a_pEntry && a_bUnk) {
+        TUnk7F090D4C::ms_pSingleton->Unk7F091164(m_pSam, 3);
+        TUnk7F090D4C::ms_pSingleton->Unk7F091164(m_pSam, 4);
+        TUnk7F090D4C::ms_pSingleton->Unk7F091164(this, 3);
+        TUnk7F090D4C::ms_pSingleton->Unk7F091164(this, 4);
+        m_pSam->SetInSuit(TFALSE);
+        m_pSam->SetPlayer(TNULL, TFALSE);
     }
-    if (a_iValue == 0x17) {
-        return 0x1a;
+    APlayerEntity::SetPlayer(a_pEntry, a_bUnk);
+}
+
+TBOOL ASamPeelerSuit::CanSwap() { return TFALSE; }
+
+TBOOL ASamPeelerSuit::Unk151(TINT a_iState) { return TFALSE; }
+
+void ASamPeelerSuit::OnEnterState(TINT a_iState)
+{
+    APlayerEntity::OnEnterState(a_iState);
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack2: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(a_iState) + GetStateComponent()->GetStateLength(a_iState + 1);
+        Lunge(fTime, GetData()->m_fLungeSpeed, GetData()->m_fLungeDrag);
+        break;
     }
-    if (a_iValue == 0x1a) {
-        return 0x17;
+    case STATE_Attack1Hit:
+    case STATE_Attack2Hit:
+        Attack(GetData()->m_fAttackAngle, 5, 8, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+               GetData()->m_iDamage, GetData()->m_iRecoil);
+        break;
+    case STATE_Attack3: {
+        GetPoseController()->ClearPose();
+        TFLOAT fTime = GetStateComponent()->GetStateLength(STATE_Attack3) + GetStateComponent()->GetStateLength(STATE_Attack3Hit);
+        Lunge(fTime, GetData()->m_fLunge3Speed, GetData()->m_fLunge3Drag);
+        break;
     }
+    case STATE_Attack3Hit:
+        Attack(GetData()->m_fAttack3Angle, 5, 8, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+               GetData()->m_iDamage3, GetData()->m_iRecoil3);
+        break;
+    case STATE_Shoot:
+    case STATE_RunShoot:
+    case STATE_AirShoot:
+        GetPoseController()->ClearPose();
+        break;
+    case STATE_ShootHit:
+    case STATE_RunShootHit:
+    case STATE_AirShootHit: {
+        AGenericProjectile *pPeeler = (AGenericProjectile *)AProjectileManager::ms_pSingleton->CreateProjectile(PROJECTILETYPE_Peeler);
+        if (pPeeler) {
+            TMatrix44 oMatrix;
+            GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+            pPeeler->SetPosition(oMatrix.GetTranslation());
+            {
+                TVector4 vVelocity = GetAimDirection() * GetData()->m_fPeelerSpeed;
+                pPeeler->SetVelocity(vVelocity);
+            }
+            TVector4 vAcceleration = GetAimDirection();
+            vAcceleration.NormaliseXZ();
+            vAcceleration.Negate3(vAcceleration);
+            vAcceleration *= GetData()->m_fPeelerDeceleration;
+            vAcceleration.y = GetData()->m_fPeelerGravity;
+            pPeeler->SetAcceleration(vAcceleration);
+            pPeeler->SetAttackType(9);
+            pPeeler->m_iDamage = GetData()->m_iPeelerDamage;
+            pPeeler->m_iRecoil = GetData()->m_iPeelerRecoil;
+            pPeeler->m_fLifetime = GetData()->m_fPeelerLifetime;
+            pPeeler->Activate(this);
+        }
+        break;
+    }
+    case STATE_Jump:
+    case STATE_RunJump:
+        m_bCanDoubleJump = TTRUE;
+        break;
+    }
+}
+
+void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
+{
+    APlayerEntity::UpdateAttack(a_fDeltaTime);
+    switch (m_iUnk0C) {
+    case STATE_AirShootHit:
+    case STATE_AirShootEnd:
+        if (Unk7F0C21CC() == TTRUE) {
+            if (m_iUnk0C == STATE_AirShootHit) {
+                SetState(STATE_AirShootEnd);
+            } else {
+                m_bCanDoubleJump = TFALSE;
+                SetState(GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunJumpFall : STATE_JumpFall);
+            }
+        } else if (GetMotor()->IsOnGround(g_fLanded) == TTRUE) {
+            SetState(GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunDoubleJumpLand : STATE_DoubleJumpLand);
+        }
+        break;
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack3:
+    case STATE_Shoot:
+    case STATE_ShootHit:
+    case STATE_RunShoot:
+    case STATE_RunShootHit:
+    case STATE_AirShoot:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(m_iUnk0C + 1);
+        break;
+    case STATE_Attack1End:
+    case STATE_Attack2End:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(STATE_AttackEnd);
+        break;
+    case STATE_Attack3Hit:
+    case STATE_ShootEnd:
+    case STATE_RunShootEnd:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(GetMoveState());
+        break;
+    case STATE_AttackEnd:
+        if (Unk7F0C21CC() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
+            SetState(GetMoveState());
+        break;
+    }
+}
+
+TBOOL ASamPeelerSuit::Unk145(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_AttackEnd:
+    case STATE_ShootEnd:
+    case STATE_RunShootEnd:
+    case STATE_AirShootEnd:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TINT ASamPeelerSuit::GetFirstAttackState()
+{
+    // One she has blown up gets the last attack at once.
+    if (HasBlownUpEnemy(GetData()->m_fAttack3Angle, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius,
+                        GetData()->m_fAttack3Height * 2.0f) == TTRUE)
+        return STATE_Attack3;
+    return STATE_Attack1;
+}
+
+TINT ASamPeelerSuit::GetNextAttackState(TINT a_iState)
+{
+    if (m_iNumAttacks > 3)
+        return STATE_Attack3;
+    if (a_iState == STATE_Attack1)
+        return STATE_Attack2;
+    if (a_iState == STATE_Attack2)
+        return STATE_Attack1;
     return -1;
 }
 
-void ASamPeelerSuit::Unk7F11B430() { SetState(0x52); }
-
-TBOOL ASamPeelerSuit::Unk7F11B454() { return Unk7F0C471C(); }
-
-
-void ASamPeelerSuit::Vfn_5() {
-    Unk7F0FF594();
-    m_iUnk4E0 = Vfn_15()->m_pAnim->GetNode(lbl_80065708);
-}
-
-void ASamPeelerSuit::Vfn_6() {
-    Vfn_11(0);
-    Unk7F0C2134(0);
-    Unk7F0FF464();
-}
-
-void ASamPeelerSuit::Vfn_81(void *a_pArg, TBOOL a_bFlag) {
-    if (a_pArg == 0 && a_bFlag != 0) {
-        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)m_pUnk500, TUnk7F090D4C::TYPE_DAMAGEBOOST);
-        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)m_pUnk500, TUnk7F090D4C::TYPE_INVULNERABILITY);
-        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)this, TUnk7F090D4C::TYPE_DAMAGEBOOST);
-        TUnk7F090D4C::GetSingleton()->Unk7F091164((AVisibleEntity *)this, TUnk7F090D4C::TYPE_INVULNERABILITY);
-        m_pUnk500->Unk7F117BFC(0);
-        m_pUnk500->Vfn_81(0, 0);
+TBOOL ASamPeelerSuit::Unk129(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack1End:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack2End:
+    case STATE_Attack3:
+    case STATE_Attack3Hit:
+        return TTRUE;
     }
-    Unk7F0FF768(a_pArg, a_bFlag);
+    return TFALSE;
 }
 
-TINT ASamPeelerSuit::Vfn_106() {
-    TUnk7F119B44Inner *pInner = m_pUnk78->m_pUnk14;
-    if (Unk7F10A0DC(pInner->m_fUnk54, pInner->m_fUnk58, pInner->m_fUnk60,
-                    pInner->m_fUnk5C + pInner->m_fUnk5C) == 1) {
-        return 0x1D;
-    }
-    return 0x17;
-}
-
-TBOOL ASamPeelerSuit::Vfn_142() {
-    TBOOL bResult = 0;
-    if (m_iUnk4E4 != 0 && Unk7F106240()) {
-        bResult = 1;
-    }
+TBOOL ASamPeelerSuit::Unk147(TINT a_iState)
+{
+    TBOOL bResult = TFALSE;
+    if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
+        bResult = TTRUE;
     return bResult;
 }
 
+TFLOAT ASamPeelerSuit::GetTargetRange() { return GetData()->m_fTargetRange; }
+TFLOAT ASamPeelerSuit::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
+TFLOAT ASamPeelerSuit::GetTargetAngle() { return GetData()->m_fTargetAngle; }
+
+TINT ASamPeelerSuit::GetSpecialState()
+{
+    if (GetMotor()->IsOnGround(g_fNearGround) != TTRUE)
+        return STATE_AirShoot;
+    return GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunShoot : STATE_Shoot;
+}
+
+TBOOL ASamPeelerSuit::Unk128(TINT a_iState)
+{
+    switch (m_iUnk0C) {
+    case STATE_Shoot:
+    case STATE_ShootHit:
+    case STATE_ShootEnd:
+    case STATE_RunShoot:
+    case STATE_RunShootHit:
+    case STATE_RunShootEnd:
+    case STATE_AirShoot:
+    case STATE_AirShootHit:
+    case STATE_AirShootEnd:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TFLOAT ASamPeelerSuit::GetSpecialCost() { return GetData()->m_fSpecialCost; }
+TFLOAT ASamPeelerSuit::GetSpecialRange() { return GetData()->m_fSpecialRange; }
+TFLOAT ASamPeelerSuit::GetSpecialMinDot() { return GetData()->m_fSpecialMinDot; }
+TFLOAT ASamPeelerSuit::GetSpecialAngle() { return GetData()->m_fSpecialAngle; }
+
+const APlayerEntity::ClimbStates ASamPeelerSuit::ms_oClimbStates = {
+    STATE_ClimbIdle,
+    STATE_ClimbLeft,
+    STATE_ClimbRight,
+    STATE_ClimbDown,
+    STATE_ClimbUp,
+    STATE_ClimbDownFrom,
+    STATE_ClimbOff,
+    STATE_ClimbLeap,
+    STATE_ClimbLeapFall,
+};
+
+const APlayerEntity::ClimbStates *ASamPeelerSuit::GetClimbStates() { return &ms_oClimbStates; }
+
+TBOOL ASamPeelerSuit::CanDoubleJump()
+{
+    TBOOL bResult = TFALSE;
+    if (m_bCanDoubleJump && APlayerEntity::CanDoubleJump())
+        bResult = TTRUE;
+    return bResult;
+}
+
+TBOOL ASamPeelerSuit::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+
+void ASamPeelerSuit::InitBlockState() { SetState(STATE_Block); }
+
+TBOOL ASamPeelerSuit::UpdateBlockState(TFLOAT a_fDeltaTime) { return Unk7F0C471C(); }
+
+const APlayerEntity::States ASamPeelerSuit::ms_oStates = {
+    STATE_Idle,
+    STATE_Walk,
+    STATE_Run,
+    STATE_RunStop,
+    STATE_AltIdle,
+    STATE_Jump,
+    STATE_JumpFall,
+    STATE_JumpLand,
+    STATE_RunJump,
+    STATE_RunJumpFall,
+    STATE_RunJumpLand,
+    STATE_DoubleJump,
+    STATE_DoubleJumpFall,
+    STATE_DoubleJumpLand,
+    STATE_RunDoubleJump,
+    STATE_RunDoubleJumpFall,
+    STATE_RunDoubleJumpLand,
+    STATE_Pound,
+    STATE_PoundFall,
+    STATE_PoundLand,
+    STATE_Bounce,
+    STATE_BounceFall,
+    STATE_RunBounce,
+    STATE_RunBounceFall,
+    STATE_Fall,
+    STATE_FallLand,
+    STATE_Catapult,
+    STATE_CatapultFire,
+    STATE_Recoil1,
+    STATE_Recoil2,
+    STATE_Recoil3,
+    STATE_KnockUp,
+    STATE_KnockLand,
+    STATE_KnockGetUp,
+    STATE_BlownUp,
+    STATE_KnockLand,
+    STATE_BlownGetUp,
+    STATE_Die,
+    STATE_Dead,
+    STATE_Revive,
+    STATE_AllDead,
+    STATE_Restart,
+    STATE_Float,
+    STATE_WadeIdle,
+    STATE_Wade,
+    STATE_WadeJump,
+    STATE_ShellPickUp,
+    STATE_ShellReady,
+    STATE_ShellIdle,
+    STATE_ShellRun,
+    STATE_ShellThrow,
+    STATE_ShellDrop,
+    STATE_Attack3,
+    STATE_Use,
+    STATE_Unk80,
+    STATE_Unk81,
+    STATE_SuitCelebrate,
+};
+
+const APlayerEntity::States *ASamPeelerSuit::GetStates() { return &ms_oStates; }
+
+const TCHAR *ASamPeelerSuit::GetModelName() { return GetData()->m_szModel; }
+const TCHAR *ASamPeelerSuit::GetIconSection() { return GetData()->m_szIcon; }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ASamPeelerSuit_Stripped()
+{
+    return -1.0f;
+}
