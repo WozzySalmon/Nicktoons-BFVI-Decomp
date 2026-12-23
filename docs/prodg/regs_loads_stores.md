@@ -1388,3 +1388,5 @@ everywhere it was tried.
 
 Stores through `addi r6,rTHIS,0x60` instead of `rTHIS+0x90...`: those statements
 are an inline member function of the nested struct.
+
+- **A global loaded after the stores before it, where ours loads it first:** one of the stores goes through a reference (`T2Array`'s `operator[]`), not a plain member array, so the compiler has to keep the order (APropTriggerConstantEnemy::PickPath).

@@ -749,3 +749,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   but inlining maps the parameter's address back to the caller's constant
   frame address. AGUISoundFactory's two lookups went from 143 differing
   to matching.
+
+- **A constructor whose field stores have an odd order:** put every field in the initialiser list. All the props written so far (APropLever, APropStamper, APropSwitchPressure, APropGenerator) match that way, and a split between the list and the body changes the order of the stores or of the constants.
+- **`TPString8` member of a struct: `m_str(TNULL)` against the default constructor:** with the explicit `TNULL` the following zero stores use a new `li r10,0`; with the default constructor they share the string's zero register (APropTriggerEnemyGroup::EnemyInfo).
+- **An `if (p) ...` before each delete in `T2DList::DeleteAll`** (`mr. r3,r3; beq; bl TFree`): the item class has a destructor, also an empty one (APropDeathZone::Victim).
