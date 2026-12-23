@@ -15,8 +15,8 @@ public:
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
     virtual void Unk7F0C27F4();
-    virtual TINT Unk7F129278(void *a_pObject);
-    virtual void Unk7F128DD8();
+    virtual TBOOL CanObjectTrigger(TObject *a_pObject);
+    virtual void Trigger();
 
     TINT m_iVoiceID; // 0x130
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
@@ -58,14 +58,14 @@ void APropTriggerVO::Unk7F0C27F4()
     APropTrigger::Unk7F0C27F4();
 }
 
-void APropTriggerVO::Unk7F128DD8()
+void APropTriggerVO::Trigger()
 {
     ASimpleVOManager::ms_pSingleton->Play(m_iVoiceID);
 }
 
-TINT APropTriggerVO::Unk7F129278(void *a_pObject)
+TBOOL APropTriggerVO::CanObjectTrigger(TObject *a_pObject)
 {
-    TINT iPlayer = APropTrigger::Unk7F129278(a_pObject);
+    TINT iPlayer = APropTrigger::CanObjectTrigger(a_pObject);
     if (iPlayer != 0 && ((TObject *)a_pObject)->IsA(&APlayerEntity::ms_oClass))
         iPlayer = ((APlayerEntity *)a_pObject)->m_iUnk120;
     return iPlayer;

@@ -71,6 +71,8 @@ public:
     // differently from the original.
     TUINT GetFlags() const TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
+    // Whether it waits for an event (m_pUnk74).
+    TBOOL HasUnlockEvent() const TSTRIPPED;
     // What its collision queries look for.
     TINT GetCollisionMask() const TSTRIPPED;
     // How detailed it is, by how far away it is: 0x200, 0x400 or 0x800.
@@ -116,6 +118,7 @@ inline const TVector4 &ABaseEntity::GetPosition() const { return GetTransform().
 inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
+inline TBOOL ABaseEntity::HasUnlockEvent() const { return m_pUnk74 != TNULL; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
 inline void ABaseEntity::SetLOD(TINT a_iLOD)
 {

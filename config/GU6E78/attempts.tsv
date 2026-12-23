@@ -9528,3 +9528,18 @@ PreFilterSpherePoly__26GroundProbeCollideFunctor2RC8TVector4	game/Unk7F0BE9A4	7F
 PreFilterAABBPoly__26GroundProbeCollideFunctor2RC8TVector4	game/Unk7F0BE9A4	7F0C1D40	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 HitGroup__26GroundProbeCollideFunctor2RC8TString8i	game/Unk7F0BE9A4	7F0C1D5C	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 fn_7F0C1314	game/Unk7F0BE9A4	7F0C1314	claude	2026-12-23	parked	FRAMEGAP 16 bytes at 0x18: an unused TVector4 vNormal (OpenToshi has it) makes it match
+fn_7F128B40	game/Unk7F128AD0	7F128B40	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+_._12APropTrigger	game/Unk7F128AD0	7F128BEC	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128C84	game/Unk7F128AD0	7F128C84	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128D6C	game/Unk7F128AD0	7F128D6C	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128DB4	game/Unk7F128AD0	7F128DB4	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128DD8	game/Unk7F128AD0	7F128DD8	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128E28	game/Unk7F128AD0	7F128E28	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128E68	game/Unk7F128AD0	7F128E68	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F128EF8	game/Unk7F128AD0	7F128EF8	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+Unk7F0C210C__12APropTriggerf	game/Unk7F128AD0	7F128FCC	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F129084	game/Unk7F128AD0	7F129084	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F1290A8	game/Unk7F128AD0	7F1290A8	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F1290CC	game/Unk7F128AD0	7F1290CC	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F129278	game/Unk7F128AD0	7F129278	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger
+fn_7F129420	game/Unk7F128AD0	7F129420	claude	2026-12-23	matched	Written with OpenToshi's APropTrigger

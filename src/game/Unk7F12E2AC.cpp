@@ -13,8 +13,8 @@ public:
     virtual ~APropTriggerReverb();
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual TINT Unk7F129278(void *a_pObject);
-    virtual void Unk7F128DD8();
+    virtual TBOOL CanObjectTrigger(TObject *a_pObject);
+    virtual void Trigger();
 
     void SetReverbType(TINT a_iType);
 
@@ -46,7 +46,7 @@ void APropTriggerReverb::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     SetReverbType(iType);
 }
 
-void APropTriggerReverb::Unk7F128DD8()
+void APropTriggerReverb::Trigger()
 {
     if (fn_7F015D4C() != m_iReverbType)
         fn_7F015D1C(TTRUE, m_iReverbType);
@@ -88,9 +88,9 @@ void APropTriggerReverb::SetReverbType(TINT a_iType)
     }
 }
 
-TINT APropTriggerReverb::Unk7F129278(void *a_pObject)
+TBOOL APropTriggerReverb::CanObjectTrigger(TObject *a_pObject)
 {
-    TINT iPlayer = APropTrigger::Unk7F129278(a_pObject);
+    TINT iPlayer = APropTrigger::CanObjectTrigger(a_pObject);
     if (iPlayer != 0 && ((TObject *)a_pObject)->IsA(&APlayerEntity::ms_oClass))
         iPlayer = ((APlayerEntity *)a_pObject)->m_iUnk120;
     return iPlayer;

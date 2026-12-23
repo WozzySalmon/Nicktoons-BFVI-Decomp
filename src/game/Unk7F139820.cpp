@@ -16,8 +16,8 @@ public:
     virtual ~APropPlayerTeleport();
 
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual TINT Unk7F129278(void *a_pObject);
-    virtual void Unk7F128DD8();
+    virtual TBOOL CanObjectTrigger(TObject *a_pObject);
+    virtual void Trigger();
 
     TVector4 m_avDestinations[2]; // 0x130
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
@@ -52,9 +52,9 @@ void APropPlayerTeleport::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
     m_avDestinations[1] = rNext.m_pUnk08->m_vUnk30;
 }
 
-void APropPlayerTeleport::Unk7F128DD8()
+void APropPlayerTeleport::Trigger()
 {
-    APropTrigger::Unk7F128DD8();
+    APropTrigger::Trigger();
     TUnk7F10E2B8Player *pSlot1 = lbl_8013558C->Unk7F10E2B8(0);
     TUnk7F10E2B8Player *pSlot2 = lbl_8013558C->Unk7F10E2B8(1);
     if (pSlot1) {
@@ -73,12 +73,12 @@ void APropPlayerTeleport::Unk7F128DD8()
     }
 }
 
-TINT APropPlayerTeleport::Unk7F129278(void *a_pObject)
+TBOOL APropPlayerTeleport::CanObjectTrigger(TObject *a_pObject)
 {
     APlayerEntity *pPlayer = (APlayerEntity *)a_pObject;
     if (pPlayer && (pPlayer->GetFlags() & 0x10) && pPlayer->m_iUnk120 != 0)
         return TTRUE;
-    return APropTrigger::Unk7F129278(a_pObject);
+    return APropTrigger::CanObjectTrigger(a_pObject);
 }
 
 TFLOAT APropPlayerTeleport::UnkStripped() { return -1.0f; }

@@ -1,5 +1,13 @@
+// Unit 0x7F128AD0-0x7F129480: APropTrigger (OpenToshi's Entities/APropTrigger.cpp is a later version).
 #include <new>
+#include "game/ACharEntity.h"
+#include "game/AEntityIOPacket.h"
 #include "game/APropTrigger.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk80135554.h"
+#include "toshi/T2GlobalAllocator.h"
+
+extern T2GlobalAllocator lbl_80136388;
 
 TClass *APropTrigger::GetClass() const { return &ms_oClass; }
 TObject *APropTrigger::CreateTObject() { return (TObject *)new APropTrigger(); }
@@ -10,20 +18,176 @@ TClass APropTrigger::ms_oClass("APropTrigger", &AInvisibleEntity::ms_oClass, APr
                        APropTrigger::InitialiseClass, APropTrigger::DeinitialiseClass, 0x10000,
                        sizeof(APropTrigger), 16);
 
+APropTrigger::APropTrigger()
+    : m_bDelayed(TFALSE), m_bTriggered(TFALSE), m_bTriggerOnce(TFALSE), m_fDelay(0.0f), m_fTimer(0.0f), m_oClasses(&lbl_80136388, 4, 4)
+{
+    m_iMessage = 1;
+    m_pTriggeredBy = TNULL;
+    m_iNumWaypoints = 0;
+    m_iDelayedMessage = 0;
+}
+
+APropTrigger::~APropTrigger() {}
+
+void APropTrigger::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->Unk7F0C8E44(&m_fDelay, "Delay");
+    m_iNumWaypoints = a_pProperties->m_iPairCount;
+    for (TINT i = 0; i < a_pProperties->m_iPairCount; i++) {
+        Waypoint &rWaypoint = m_aWaypoints[i];
+        rWaypoint.m_iPath = a_pProperties->m_pPairs[i].m_iUnk0;
+        rWaypoint.m_iPoint = a_pProperties->m_pPairs[i].m_iUnk4;
+        rWaypoint.m_bToggled = TFALSE;
+    }
+    TINT iMessageID;
+    if (a_pProperties->Unk7F0C8D90(&iMessageID, "MessageID") == TTRUE)
+        SetMessageID(iMessageID);
+}
+
+void APropTrigger::SetMessageID(TINT a_iMessageID)
+{
+    switch (a_iMessageID) {
+    case 0:
+        m_iMessage = 1;
+        break;
+    case 1:
+        m_iMessage = 11;
+        break;
+    case 2:
+        m_iMessage = 16;
+        break;
+    }
+}
+
+void APropTrigger::Unk7F0C27F4() { TUnk7F0CB7D4::Unk7F0C27F4(); }
+
+void APropTrigger::Trigger()
+{
+    Unk7F0CBAC4(this);
+    ToggleWaypoints();
+}
+
+void APropTrigger::Trigger(TINT a_iMessage)
+{
+    Unk7F0CBB80(this, a_iMessage);
+    ToggleWaypoints();
+}
+
+void APropTrigger::ToggleWaypoints()
+{
+    for (TINT i = 0; i < m_iNumWaypoints; i++) {
+        Waypoint &rWaypoint = m_aWaypoints[i];
+        if (!rWaypoint.m_bToggled) {
+            lbl_80135554->ToggleFlag(rWaypoint.m_iPoint, rWaypoint.m_iPath);
+            rWaypoint.m_bToggled = TTRUE;
+        }
+    }
+}
+
+void APropTrigger::Untrigger()
+{
+    Unk7F0CBC24(this);
+    for (TINT i = 0; i < m_iNumWaypoints; i++) {
+        Waypoint &rWaypoint = m_aWaypoints[i];
+        if (rWaypoint.m_bToggled) {
+            lbl_80135554->ToggleFlag(rWaypoint.m_iPoint, rWaypoint.m_iPath);
+            rWaypoint.m_bToggled = TFALSE;
+        }
+    }
+}
+
 void APropTrigger::Unk7F0C210C(TFLOAT a_fDelta)
 {
     AInvisibleEntity::Unk7F0C210C(a_fDelta);
-    if (m_iUnkB0 != 0) {
-        m_fUnkC0 -= a_fDelta;
-        if (m_fUnkC0 < 0.0f) {
-            if (m_iUnk124 == 8 || m_iUnk124 == 9) {
-                Unk7F128E28(m_iUnk124);
-                m_iUnk124 = 0;
+    if (m_bDelayed) {
+        m_fTimer -= a_fDelta;
+        if (m_fTimer < 0.0f) {
+            if (m_iDelayedMessage == 8 || m_iDelayedMessage == 9) {
+                Trigger(m_iDelayedMessage);
+                m_iDelayedMessage = 0;
             } else {
-                Unk7F128DD8();
+                Trigger();
             }
-            m_iUnkB0 = 0;
+            m_bDelayed = TFALSE;
             m_pFlags->m_uFlags &= ~0x100;
         }
     }
 }
+
+// It uses m_fDelay, not a_fDelay.
+void APropTrigger::StartDelay(TFLOAT a_fDelay)
+{
+    m_fTimer = m_fDelay;
+    m_bDelayed = TTRUE;
+    m_pFlags->m_uFlags |= 0x100;
+}
+
+void APropTrigger::StartDelay(TINT a_iMessage, TFLOAT a_fDelay)
+{
+    m_iDelayedMessage = a_iMessage;
+    StartDelay(a_fDelay);
+}
+
+void APropTrigger::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 3 || a_rcPacket.m_iUnk0 == 1) {
+        if ((!m_bTriggered || !m_bTriggerOnce) && CanObjectTrigger(a_pCaller)) {
+            if (HasUnlockEvent()) {
+                Unk7F0C22DC();
+            } else if (m_fDelay <= 0.0f) {
+                m_pTriggeredBy = a_pCaller;
+                Trigger();
+                m_bTriggered = TTRUE;
+            } else {
+                StartDelay(m_fDelay);
+                m_bTriggered = TTRUE;
+            }
+        }
+    } else if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
+        if (m_fDelay <= 0.0f) {
+            m_pTriggeredBy = a_pCaller;
+            if (a_rcPacket.m_iUnk0 == 9)
+                Trigger(9);
+            else
+                Trigger();
+            m_bTriggered = TTRUE;
+        } else {
+            if (a_rcPacket.m_iUnk0 == 9)
+                StartDelay(9, m_fDelay);
+            else
+                StartDelay(m_fDelay);
+            m_bTriggered = TTRUE;
+        }
+    } else if (a_rcPacket.m_iUnk0 == 10) {
+        Untrigger();
+        m_bTriggered = TFALSE;
+    }
+}
+
+TBOOL APropTrigger::CanObjectTrigger(TObject *a_pObject)
+{
+    TBOOL bResult = TFALSE;
+    if (a_pObject->IsA(&ACharEntity::ms_oClass)) {
+        ACharEntity *pEntity = (ACharEntity *)a_pObject;
+        if ((pEntity->GetFlags() & 0x10) && !pEntity->m_iUnk120)
+            return TFALSE;
+        if (pEntity->IsFlagged(0x20))
+            return TFALSE;
+    }
+    if (m_oClasses.IsEmpty()) {
+        bResult = TTRUE;
+    } else {
+        for (TINT i = 0; i < m_oClasses.Size(); i++) {
+            if (a_pObject->IsExactly(m_oClasses.At(i))) {
+                bResult = TTRUE;
+                break;
+            }
+        }
+    }
+    return bResult;
+}
+
+TFLOAT APropTrigger::UnkStripped() { return -1.0f; }

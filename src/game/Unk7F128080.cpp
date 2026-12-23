@@ -14,7 +14,7 @@ public:
 
     virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
     virtual void Unk7F0C211C();
-    virtual void Unk7F128DD8();
+    virtual void Trigger();
 
     void Unk7F128350(TFLOAT a_fDeltaTime, TBOOL a_bAll);
 
@@ -68,11 +68,11 @@ void APropTeleport::Unk7F0C210C(TFLOAT a_fDeltaTime)
     Unk7F128350(a_fDeltaTime, TFALSE);
 }
 
-void APropTeleport::Unk7F128DD8()
+void APropTeleport::Trigger()
 {
     TBOOL bFound = TFALSE;
     for (TINT i = 0; i < m_oWaiting.Size(); i++) {
-        void *pEntity = m_pUnkDC;
+        ABaseEntity *pEntity = m_pTriggeredBy;
         if (m_oWaiting.m_aItems[i].m_pEntity == pEntity) {
             bFound = TTRUE;
             break;
@@ -80,7 +80,7 @@ void APropTeleport::Unk7F128DD8()
     }
     if (!bFound) {
         Waiting *pWaiting = m_oWaiting.PushBack();
-        pWaiting->m_pEntity = (AInvisibleEntity *)m_pUnkDC;
+        pWaiting->m_pEntity = (AInvisibleEntity *)m_pTriggeredBy;
         pWaiting->m_fTime = m_fDelay;
     }
 }

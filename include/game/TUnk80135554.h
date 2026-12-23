@@ -10,6 +10,22 @@ struct TUnk80135554Node {
 };
 
 struct TUnk80135554Point {
+    TBOOL IsMarked() const
+    {
+        TBOOL bMarked = TFALSE;
+        if (m_uiFlags & 1)
+            bMarked = TTRUE;
+        return bMarked;
+    }
+    // OpenToshi's.
+    void ToggleFlag()
+    {
+        if (!IsMarked())
+            m_uiFlags |= 1;
+        else
+            m_uiFlags &= ~1;
+    }
+
     TUINT32 m_uiFlags;
     TUINT8 m_aUnk04[0x4];
     TUnk80135554Node *m_pUnk08;
@@ -41,6 +57,9 @@ struct TUnk80135554Data {
 
 struct TUnk80135554 {
     ~TUnk80135554();
+
+    TUnk80135554Path &GetPath(TINT a_iIndex) const { return m_pUnk08->m_pUnk04[a_iIndex]; }
+    void ToggleFlag(TINT a_iPoint, TINT a_iPath) { GetPath(a_iPath).GetPoint(a_iPoint).ToggleFlag(); }
 
     TUINT8 m_aUnk00[0x8];
     TUnk80135554Data *m_pUnk08;
