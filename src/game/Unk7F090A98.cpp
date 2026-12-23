@@ -1,17 +1,14 @@
-// Seeded unit game/Unk7F090A98.cpp (remaining functions are still original bytes).
+// Unit 0x7F090A98-0x7F090B58: a shadow: only its destructor and an angle are
+// left of it.
+#pragma implementation "TUnk7F0909E0.h"
 
 #include <new>
 #include "game/AModelFactory.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT lbl_80054C28[];
-extern const TFLOAT lbl_80054C2C[];
-TFLOAT lbl_80136250 = lbl_80054C28[0] * lbl_80054C2C[0];
-
-
 struct TUnk7F090A98Base {
     TUINT32 m_uiUnk00;
-    AModelInstance *m_pUnk04;
+    AModelInstance *m_pModelInstance;
     TUINT8 m_aUnk08[0x18];
 };
 
@@ -20,8 +17,23 @@ public:
     virtual ~TUnk7F090A98();
 };
 
+// After the class: the original has their tables in this order.
+#include "game/TUnk7F0909E0.h"
+
+static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
+{
+    return a_fDegrees * 0.017453294f;
+}
+
+// As in game/Unk7F159954.cpp; nothing that is left uses it.
+static const TFLOAT s_fMaxSlope = DegToRad(50.0f);
+
+// Left out by the original linker; only their constants are left.
+static TSTRIPPED void Unk7F090A98_Stripped1(TFLOAT *a_pOut) { a_pOut[0] = 6.0f; a_pOut[1] = -1.0f; a_pOut[2] = 0.1f; }
+static TSTRIPPED void Unk7F090A98_Stripped2(TFLOAT *a_pOut) { a_pOut[0] = 0.1f; a_pOut[1] = -0.1f; a_pOut[2] = -1.0f; }
+
 TUnk7F090A98::~TUnk7F090A98()
 {
-    if (m_pUnk04)
-        AModelFactory::ms_pSingleton->DestroyInstance(m_pUnk04);
+    if (m_pModelInstance)
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pModelInstance);
 }
