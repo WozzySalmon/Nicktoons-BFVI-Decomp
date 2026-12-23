@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/ASplashScreenState.h"
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F043D8C.h"
@@ -14,30 +15,6 @@
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
-
-class ASplashScreenState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    // m_iNext
-    enum {
-        Next_None = 0,
-        Next_MainMenu = 1,
-        Next_Movie = 2
-    };
-
-    ASplashScreenState();
-    virtual ~ASplashScreenState() {}
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    TINT m_iNext;         // 0x15CC
-    TUnk7F0683D0 m_oText; // 0x15D0
-    TFLOAT m_fTime;       // 0x1934
-};
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");

@@ -10553,3 +10553,21 @@ OnActivate__31ABonusLevelSucceedTimeMenuState	game/Unk7F05AB7C	7F05B364	claude	2
 OnDeactivate__31ABonusLevelSucceedTimeMenuState	game/Unk7F05AB7C	7F05B420	claude	2026-12-23	matched	written with the real headers
 GetElementPosition__31ABonusLevelSucceedTimeMenuStateiRfT2	game/Unk7F05AB7C	7F05B5F0	claude	2026-12-23	matched	written with the real headers
 RemoveElements__31ABonusLevelSucceedTimeMenuState	game/Unk7F05AB7C	7F05B618	claude	2026-12-23	matched	written with the real headers
+__19AFrontEndMovieState	game/Unk7F04D3CC	7F04D43C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._19AFrontEndMovieState	game/Unk7F04D3CC	7F04D4A8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnInsertion__19AFrontEndMovieState	game/Unk7F04D3CC	7F04D504	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnRemoval__19AFrontEndMovieState	game/Unk7F04D3CC	7F04D560	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnUpdate__19AFrontEndMovieStatef	game/Unk7F04D3CC	7F04D5B8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+HasBackgroundStoppedShowing__19AFrontEndMovieState	game/Unk7F04D3CC	7F04D7D4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+HasMovieStopped__19AFrontEndMovieState	game/Unk7F04D3CC	7F04D82C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GoToNextMovie__19AFrontEndMovieStateQ219AFrontEndMovieState5STATE	game/Unk7F04D3CC	7F04D880	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GoToNextBackground__19AFrontEndMovieStateQ219AFrontEndMovieState5STATE	game/Unk7F04D3CC	7F04D910	claude	2026-12-23	matched	ported from OpenToshi and the asm
+InitState__19AFrontEndMovieStateQ219AFrontEndMovieState5STATE	game/Unk7F04D3CC	7F04D96C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnActivate__19AFrontEndMovieState	game/Unk7F04D3CC	7F04D9F0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+OnDeactivate__19AFrontEndMovieState	game/Unk7F04D3CC	7F04DAB0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateInput__19AFrontEndMovieState	game/Unk7F04D3CC	7F04DB4C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+StopMovieIfPlaying__19AFrontEndMovieState	game/Unk7F04D3CC	7F04DBB4	claude	2026-12-23	matched	ported from OpenToshi and the asm
+IsSkipped__19AFrontEndMovieState	game/Unk7F04D3CC	7F04DC10	claude	2026-12-23	matched	ported from OpenToshi and the asm
+IsShowing__19AFrontEndMovieState	game/Unk7F04D3CC	7F04DC64	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._27ABonusLevelResultsMenuState	game/Unk7F05A2B0	7F05A3EC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._31ABonusLevelSucceedTimeMenuState	game/Unk7F05AB7C	7F05ACF8	claude	2026-12-23	matched	ported from OpenToshi and the asm

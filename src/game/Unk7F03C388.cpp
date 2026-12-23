@@ -2,6 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "game/ACutSceneBrowserState.h"
+#include "game/AFrontEndMovieState.h"
 #include "game/APickupManager.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
@@ -42,13 +43,6 @@ public:
     TUnk7F04229C() __asm__("fn_7F04229C");
 
     TUINT8 m_aUnk[0x20];
-};
-
-class AFrontEndMovieState : public AGameState {
-public:
-    AFrontEndMovieState() __asm__("fn_7F04D43C");
-
-    TUINT8 m_aUnk[0x12c];
 };
 
 class ASaveLoadStartAppState : public AGameState {

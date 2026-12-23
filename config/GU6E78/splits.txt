@@ -489,6 +489,7 @@ game/Unk7F04D3CC.cpp:
 	.ctors      start:0x7F1EB308 end:0x7F1EB30C
 	.dtors      start:0x7F1EB858 end:0x7F1EB85C
 	.rodata     start:0x8004BD50 end:0x8004BEB8
+	.data       start:0x8007C378 end:0x8007C390
 	.bss        start:0x800CBA08 end:0x800CBA38
 
 game/Unk7F04DDCC.cpp:
