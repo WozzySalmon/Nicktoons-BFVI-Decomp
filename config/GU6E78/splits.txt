@@ -2514,7 +2514,8 @@ game/Unk7F12A6A4.cpp:
 	.ctors      start:0x7F1EB55C end:0x7F1EB560
 	.dtors      start:0x7F1EBA6C end:0x7F1EBA70
 	.rodata     start:0x80068548 end:0x80068908
-	.bss        start:0x800CE794 end:0x800CE7C4 align:4
+	.data       start:0x8007D604 end:0x8007D610
+	.bss        start:0x800CE780 end:0x800CE7C4 align:4
 	.sbss       start:0x801362CC end:0x801362D0
 
 game/Unk7F12C39C.cpp:

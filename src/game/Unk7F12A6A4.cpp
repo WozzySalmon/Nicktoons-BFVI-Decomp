@@ -1,209 +1,463 @@
+// Unit 0x7F12A6A4-0x7F12C39C: APropTurret.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TModelAnimInterface.h"
 #include "toshi/TVector4.h"
-#include "toshi/TModelInstance.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "toshi/Unk7F17BC10.h"
+#include "game/ACollisionFunctor.h"
+#include "game/AEntityModelComponent.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F13509CData.h"
-#include "toshi/TSkeleton.h"
+#include "game/AGenericProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/APlayerEntity.h"
+#include "game/AProjectileManager.h"
+#include "game/APropTurret.h"
+#include "game/APropTurretBase.h"
+#include "game/ARandom.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0CFlags.h"
+#include "game/TUnk8013558C.h"
 
-class AVisibleEntity : public TObject {
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+
+// Skips the enemies and the things that aren't visible when a turret looks for
+// a player.
+class TurretViewFunctor : public ACollisionFunctor {
 public:
-    virtual ~AVisibleEntity();
-    virtual void Unk7F0CC0A4(TFLOAT a_fUnk) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void Unk7F0CC204(TINT a_iUnk) __asm__("fn_7F0CC204");
-    virtual void Unk7F0CBEE0() __asm__("Unk7F0CAA60__5AProp");
-    virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Destroy() __asm__("Destroy__11ABaseEntity");
-    virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void ProcessParams(AEntityParams *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void GetAnimationSpeed() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0CC2B0(TBOOL a_bUnk) __asm__("fn_7F0CC2B0");
-    virtual void SetPosition(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
-    virtual void SetFacing() __asm__("fn_7F0C2870");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0CAF30");
-    virtual TModelInstance *Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
-    virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
-    virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
-    virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
-    virtual void Unk7F0C2938(void *a_pUnk, void *a_pUnk2) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void GetReactionForce() __asm__("fn_7F0C293C");
-    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
-    virtual void *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
-    virtual void GetStepUpHeight() __asm__("fn_7F0C297C");
-    virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void SetBBox() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void GetBasePosition() __asm__("fn_7F0CAEA8");
-    virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
-    virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
-    virtual TINT Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");
-
-    TUINT8 m_aUnk04[0x3c];
-    TVector4 m_oPos40;
-    TUINT8 m_aUnk50[0x18];
-    TFLOAT m_fUnk68;
-    TUINT8 m_aUnk6C[4];
-    TUnk7F0CB7D4 *m_pUnk70;
-    TUINT8 m_aUnk74[0xac];
-};
-
-class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
-public:
-    static TClass ms_oClass;
-
-    AProp() __asm__("__5AProp");
-    virtual ~AProp();
-
-    virtual void Unk7F0CC0A4(TFLOAT a_fUnk) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void Unk7F0CBEE0() __asm__("Unk7F0CAA60__5AProp");
-    virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void ProcessParams(AEntityParams *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void SetPosition(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0CAF30");
-    virtual TUnk7F13509CData *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
-    virtual void SetBBox() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void GetBasePosition() __asm__("fn_7F0CAEA8");
-    virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
-    virtual TINT Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");
-    virtual void Unk7F0CAB14();
-
-    TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
-    void Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
-    void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
-
-    TUINT8 m_aUnk130[0x4];
-    TINT m_iUnk134;
-};
-
-class APropTurretBase : public AVisibleEntity {
-public:
-    APropTurretBase() {}
-    APropTurretBase(const TCHAR *a_pName) __asm__("__15APropTurretBasePCc");
-    virtual ~APropTurretBase() {}
-
-    TVector4 &Unk7F12C4C4() __asm__("fn_7F12C4C4");
-
-    void *m_pUnk120;
-    TVector4 m_vUnk130;
-};
-
-struct TUnk7F12A6A4Target {
-    TUINT8 m_aUnk00[0x54];
-    TFLOAT m_fUnk54;
-    TUINT8 m_aUnk58[0x10];
-    TFLOAT m_fUnk68;
-};
-
-extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-extern TFLOAT lbl_80136CAC;
-extern TINT lbl_8007D604[];
-extern TBOOL lbl_801362CC;
-
-class APropTurret : public AProp {
-    TDECLARE_CLASS();
-
-public:
-    APropTurret() __asm__("fn_7F12A714");
-    virtual ~APropTurret();
-
-    virtual void Unk7F12AC48(TFLOAT a_fDelta);
-    virtual void Unk7F12A8CC(AEntityParams *a_pProperties);
-    virtual void Unk7F12BF5C(TBOOL a_bVisible) __asm__("fn_7F12BF5C");
-    virtual void Unk7F12B3F8(const TVector4 &a_rcVec) __asm__("fn_7F12B3F8");
-
-    void Unk7F12AD44(TFLOAT a_fDelta);
-    void Unk7F12B464(const TVector4 &a_rcVec);
-    void Unk7F12BA5C(TFLOAT a_fDelta);
-
-    TBOOL Unk7F12B050() __asm__("fn_7F12B050");
-    void Unk7F12B270(TINT a_iState) __asm__("fn_7F12B270");
-    TFLOAT Unk7F12BF00() __asm__("fn_7F12BF00");
-    void Unk7F12BE48() __asm__("fn_7F12BE48");
-
-    TINT m_iState;                  // 0x140
-    TINT m_aiAnim[8];               // 0x144..0x160
-    TINT m_iTurnLAnim;              // 0x164
-    TINT m_iTurnRAnim;              // 0x168
-    TFLOAT m_fVisualRange;          // 0x16c
-    APropTurretBase *m_pTurretBase; // 0x170
-    TINT m_iMissileType;            // 0x174
-    TINT m_iBone;                   // 0x178
-    TFLOAT m_fMissileVelocity;      // 0x17c
-    TFLOAT m_fMissileMass;          // 0x180
-    TUINT8 m_aUnk184[8];            // 0x184..0x18b
-    TFLOAT m_fMissileLag;           // 0x18c
-    TVector4 m_vUnk190;             // 0x190
-    TFLOAT m_fUnk1A0;               // 0x1a0
-    TUnk7F12A6A4Target *m_pUnk1A4;  // 0x1a4
-    TVector4 m_vUnk1B0;             // 0x1b0
-    TFLOAT m_fUnk1C0;               // 0x1c0
-    TFLOAT m_fUnk1C4;               // 0x1c4
-    TINT m_iDamage;                 // 0x1c8
-    TINT m_iRecoil;                 // 0x1cc
-    TINT m_iBurstShots;             // 0x1d0
-    TINT m_iBurstCount;             // 0x1d4
-    TFLOAT m_fBurstTiming;          // 0x1d8
-    TFLOAT m_fUnk1DC;               // 0x1dc
-    TFLOAT m_fUnk1E0;               // 0x1e0
-    TINT m_iUnk1E4;                 // 0x1e4
-    TINT m_iUnk1E8;                 // 0x1e8
-    TFLOAT m_fDeathFlyDelay;        // 0x1ec
-    TFLOAT m_fDeathYVelocity;       // 0x1f0
-    TUINT8 m_aUnk1F4[0xc];          // 0x1f4..0x1ff
-    TUINT8 m_aUnk200[0x30];         // 0x200..0x22f
-};
-
-TClass *APropTurret::GetClass() const { return &ms_oClass; }
-TObject *APropTurret::CreateTObject() { return (TObject *)new APropTurret(); }
-TObject *APropTurret::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropTurret(); }
-void APropTurret::InitialiseClass() {}
-void APropTurret::DeinitialiseClass() {}
-TClass APropTurret::ms_oClass("APropTurret", &AProp::ms_oClass, APropTurret::CreateTObject, APropTurret::CreateTObjectInPlace,
-                       APropTurret::InitialiseClass, APropTurret::DeinitialiseClass, 0x10000,
-                       sizeof(APropTurret), 16);
-
-void APropTurret::Unk7F12A8CC(AEntityParams *a_pProperties)
-{
-    AProp::ProcessParams(a_pProperties);
-    m_aiAnim[0] = Unk7F0CB0E4("idle");
-    m_aiAnim[1] = Unk7F0CB0E4("Fidget");
-    m_aiAnim[2] = Unk7F0CB0E4("Attack_St");
-    m_aiAnim[3] = Unk7F0CB0E4("Attack_Ed");
-    m_aiAnim[6] = Unk7F0CB0E4("K-Down_St");
-    m_iTurnLAnim = Unk7F0CB0E4("Turn_L");
-    m_iTurnRAnim = Unk7F0CB0E4("Turn_R");
-    a_pProperties->Unk7F0C8E44(&m_fVisualRange, "VisualRange");
-    m_iBone = Unk7F0CC3F0()->m_pAnimation->GetNode("CH_Fish_Locator");
-    a_pProperties->Unk7F0C8E44(&m_fMissileVelocity, "MissileVelocity");
-    a_pProperties->Unk7F0C8E44(&m_fMissileMass, "MissileMass");
-    a_pProperties->Unk7F0C8E44(&m_fMissileLag, "MissileLag");
-    TINT iMissileType;
-    a_pProperties->Unk7F0C8D90(&iMissileType, "MissileType");
-    m_iMissileType = iMissileType;
-    lbl_8007D604[m_iMissileType]++;
-    a_pProperties->Unk7F0C8D90(&m_iDamage, "Damage");
-    a_pProperties->Unk7F0C8D90(&m_iRecoil, "Recoil");
-    a_pProperties->Unk7F0C8D90(&m_iBurstShots, "BurstShots");
-    a_pProperties->Unk7F0C8E44(&m_fBurstTiming, "BurstTiming");
-    if (m_iBurstShots > 1) {
-        m_aiAnim[4] = Unk7F0CB0E4("Attack2_St");
-        m_aiAnim[5] = Unk7F0CB0E4("Attack2_Ed");
+    virtual ~TurretViewFunctor() {}
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject)
+    {
+        if (a_pObject && a_pObject->m_pOwner && a_pObject->m_pOwner->IsA(&ABaseEntity::ms_oClass)) {
+            ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
+            return pEntity->IsFlagged(0x20) || !pEntity->IsFlagged(0x4);
+        }
+        return TFALSE;
     }
-    a_pProperties->Unk7F0C8E44(&m_fDeathFlyDelay, "DeathFlyDelay");
-    a_pProperties->Unk7F0C8E44(&m_fDeathYVelocity, "DeathYVelocity");
+};
+
+// How many turrets there are for each kind of missile.
+static TINT s_aiNumTurrets[APropTurret::NUM_MISSILES] = { 0, 0, 0 };
+
+TDEFINE_CLASS(APropTurret, AProp, 0x10000, 16);
+
+APropTurret::APropTurret()
+    : m_iState(-1), m_fVisualRange(0.0f), m_pBase(TNULL), m_iMissileNode(-1), m_fMissileLag(0.0f), m_vDirection(TVector4::VEC_ZERO),
+      m_fTurnSpeed(0.0f), m_pTarget(TNULL), m_vTarget(TVector4::VEC_ZERO), m_fReloadTime(1.0f), m_fNoAttackTime(0.0f), m_iDamage(0),
+      m_iRecoil(0), m_iBurstShots(1), m_iBurstCount(0), m_fBurstTiming(0.5f), m_fBurstTime(0.0f), m_fIdleTime(0.0f),
+      m_bUnk1E4(TFALSE), m_bUnk1E8(TFALSE), m_fDeathFlyDelay(-1.0f), m_fDeathYVelocity(-1.0f), m_oShadow(0, 1.0f)
+{
+    m_pFlags->m_uFlags |= 0x40;
+}
+
+APropTurret::~APropTurret() { delete m_pBase; }
+
+void APropTurret::ProcessParams(AEntityParams *a_pParams)
+{
+    AProp::ProcessParams(a_pParams);
+    m_aiAnims[STATE_Idle] = Unk7F0CB0E4("idle");
+    m_aiAnims[STATE_Fidget] = Unk7F0CB0E4("Fidget");
+    m_aiAnims[STATE_StartAttack] = Unk7F0CB0E4("Attack_St");
+    m_aiAnims[STATE_EndAttack] = Unk7F0CB0E4("Attack_Ed");
+    m_aiAnims[STATE_Destroyed] = Unk7F0CB0E4("K-Down_St");
+    m_iTurnLeftAnim = Unk7F0CB0E4("Turn_L");
+    m_iTurnRightAnim = Unk7F0CB0E4("Turn_R");
+    a_pParams->Unk7F0C8E44(&m_fVisualRange, "VisualRange");
+    m_iMissileNode = GetModelComponent()->m_pModelInstance->GetNode("CH_Fish_Locator");
+    a_pParams->Unk7F0C8E44(&m_fMissileVelocity, "MissileVelocity");
+    a_pParams->Unk7F0C8E44(&m_fMissileMass, "MissileMass");
+    a_pParams->Unk7F0C8E44(&m_fMissileLag, "MissileLag");
+    TINT iMissileType;
+    a_pParams->Unk7F0C8D90(&iMissileType, "MissileType");
+    m_iMissileType = iMissileType;
+    s_aiNumTurrets[m_iMissileType]++;
+    a_pParams->Unk7F0C8D90(&m_iDamage, "Damage");
+    a_pParams->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    a_pParams->Unk7F0C8D90(&m_iBurstShots, "BurstShots");
+    a_pParams->Unk7F0C8E44(&m_fBurstTiming, "BurstTiming");
+    if (m_iBurstShots > 1) {
+        m_aiAnims[STATE_StartBurst] = Unk7F0CB0E4("Attack2_St");
+        m_aiAnims[STATE_EndBurst] = Unk7F0CB0E4("Attack2_Ed");
+    }
+    a_pParams->Unk7F0C8E44(&m_fDeathFlyDelay, "DeathFlyDelay");
+    a_pParams->Unk7F0C8E44(&m_fDeathYVelocity, "DeathYVelocity");
     const TCHAR *szTurretBaseMesh;
-    a_pProperties->Unk7F0C910C(&szTurretBaseMesh, "TurretBaseMesh");
+    a_pParams->Unk7F0C910C(&szTurretBaseMesh, "TurretBaseMesh");
     if (szTurretBaseMesh[0] != '\0') {
-        m_pTurretBase = new APropTurretBase(szTurretBaseMesh);
+        m_pBase = new APropTurretBase(szTurretBaseMesh);
     }
 }
+
+void APropTurret::PostCreate()
+{
+    SetBBox(TVector4(0.5f, 0.8f, 0.5f));
+    GetCollisionObject()->m_uiFlags80 &= ~TUnk7F082750::FLAG_ORIENTED;
+    TINT iType = PROJECTILETYPE_TurretFish;
+    for (TINT i = 0; i < NUM_MISSILES; i++) {
+        if (s_aiNumTurrets[i] > 0) {
+            switch (i) {
+                case MISSILE_Fish:
+                    iType = PROJECTILETYPE_TurretFish;
+                    break;
+                case MISSILE_Ooze:
+                    iType = PROJECTILETYPE_TurretOoze;
+                    break;
+                case MISSILE_Crystal:
+                    iType = PROJECTILETYPE_TurretCrystal;
+                    break;
+            }
+            AProjectileManager::GetSingleton()->InitPool(iType, s_aiNumTurrets[i] * 2);
+            s_aiNumTurrets[i] = 0;
+        }
+    }
+    AProp::PostCreate();
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropTurret_Stripped1() { return 1.0f; }
+
+void APropTurret::Tick(TFLOAT a_fDeltaTime)
+{
+    if ((GetFlags() & 0xE00) != 0x800 || m_bUnk1E8 == TTRUE || m_iState == STATE_Hidden)
+        return;
+    AProp::Tick(a_fDeltaTime);
+    m_fNoAttackTime -= a_fDeltaTime;
+    UpdateAnimation(a_fDeltaTime);
+    Turn(a_fDeltaTime);
+    UpdateState(a_fDeltaTime);
+    if (IsFlagged(0x4))
+        m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+}
+
+void APropTurret::UpdateState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iState) {
+        case STATE_StartAttack:
+        case STATE_StartBurst:
+            if (GetTimeInState() + m_fMissileLag <= GetAnimationLength())
+                FindTarget();
+            break;
+        case STATE_Destroyed: {
+            TFLOAT fTime = GetTimeInState();
+            if (fTime > 1.0f) {
+                TFLOAT fOpacity = 1.0f - (fTime - 1.0f) / (GetAnimationLength() - 1.0f);
+                GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fOpacity);
+            }
+            if (m_fDeathFlyDelay != -1.0f && m_fDeathYVelocity != -1.0f && fTime > m_fDeathFlyDelay) {
+                TVector4 vPosition = m_oMatrix.GetTranslation();
+                TVector4 vUp = m_oMatrix.AsBasisVector4(BASISVECTOR_UP);
+                vUp.Normalise();
+                vUp.Multiply(m_fDeathYVelocity * a_fDeltaTime);
+                vPosition -= vUp;
+                SetPosition(vPosition);
+            }
+            break;
+        }
+        case STATE_EndBurst:
+            if (m_iBurstCount < m_iBurstShots) {
+                if (m_fBurstTime + m_fMissileLag <= m_fBurstTiming)
+                    FindTarget();
+                m_fBurstTime += a_fDeltaTime;
+                if (m_fBurstTime >= m_fBurstTiming) {
+                    TMatrix44 oMatrix;
+                    GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iMissileNode, &oMatrix);
+                    TVector4 vPosition = oMatrix.GetTranslation();
+                    Shoot(vPosition);
+                    m_iBurstCount++;
+                    m_fBurstTime = 0.0f;
+                }
+            }
+            break;
+        case STATE_EndAttack:
+        case STATE_Hidden:
+            break;
+        default:
+            if (FindTarget()) {
+                UpdateDirection();
+                if (m_fNoAttackTime <= 0.0f) {
+                    if (m_iBurstShots > 1)
+                        SetState(STATE_StartBurst);
+                    else
+                        SetState(STATE_StartAttack);
+                }
+            }
+            break;
+    }
+}
+
+TBOOL APropTurret::FindTarget()
+{
+    m_pTarget = TUnk8013558C::ms_pSingleton->Unk7F10E0E8(GetPosition(), TTRUE);
+    if (!m_pTarget)
+        return TFALSE;
+    if (TVector4::DistanceSq(m_pTarget->GetPosition(), GetPosition()) > m_fVisualRange * m_fVisualRange) {
+        m_pTarget = TNULL;
+        return TFALSE;
+    }
+    TVector4 vEye = GetPosition();
+    vEye.y -= GetCollisionObject()->m_vHalfSize.y * 2.0f;
+    TVector4 vDirection = m_pTarget->GetEyePosition() - vEye;
+    vDirection.Normalise();
+    TurretViewFunctor oFunctor;
+    TFLOAT fDistance = m_fVisualRange;
+    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vEye, vDirection, fDistance, GetCollisionObject(), &oFunctor, 0, -0xB1, 0x27);
+    if (pHit && pHit->m_pOwner != m_pTarget) {
+        m_pTarget = TNULL;
+        return TFALSE;
+    }
+    m_vTarget = m_pTarget->GetCollisionObject()->GetCenter();
+    return TTRUE;
+}
+
+void APropTurret::SetState(TINT a_iState)
+{
+    if (a_iState == m_iState)
+        return;
+    m_iState = a_iState;
+    TINT iAnim = m_aiAnims[a_iState];
+    if (iAnim == -1 && !m_bUnk1E4) {
+        m_iState = STATE_Idle;
+        iAnim = m_aiAnims[m_iState];
+    }
+    Unk7F0CB134(iAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+    ABaseEntity::SetState(m_iState);
+    switch (m_iState) {
+        case STATE_StartAttack:
+        case STATE_StartBurst:
+        case STATE_EndBurst:
+            FindTarget();
+        case STATE_Idle:
+            m_fIdleTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(4.0f, 7.0f);
+            break;
+        case STATE_Destroyed:
+            if (!m_bUnk1E4)
+                Unk7F0C2134(0);
+            break;
+    }
+}
+
+void APropTurret::SetPosition(const TVector4 &a_rcPosition)
+{
+    if (m_pBase) {
+        m_pBase->SetPosition(a_rcPosition);
+        AProp::SetPosition(m_pBase->GetTurretPosition());
+    } else {
+        AProp::SetPosition(a_rcPosition);
+    }
+}
+
+void APropTurret::Shoot(const TVector4 &a_rcPosition)
+{
+    TINT iType = PROJECTILETYPE_TurretFish;
+    switch (m_iMissileType) {
+        case MISSILE_Fish:
+            iType = PROJECTILETYPE_TurretFish;
+            break;
+        case MISSILE_Ooze:
+            iType = PROJECTILETYPE_TurretOoze;
+            break;
+        case MISSILE_Crystal:
+            iType = PROJECTILETYPE_TurretCrystal;
+            break;
+    }
+    if (m_iMissileType != MISSILE_Fish && m_pTarget) {
+        // At the side of the target that is closer.
+        TVector4 vToTurret = GetPosition() - m_vTarget;
+        vToTurret.NormaliseXZ();
+        vToTurret.Multiply(m_pTarget->m_fUnk68);
+        vToTurret.y += m_pTarget->GetHalfSize().y;
+        m_vTarget += vToTurret;
+    }
+    TFLOAT fTime = TVector4::DistanceXZ(a_rcPosition, m_vTarget) / m_fMissileVelocity;
+    TFLOAT fGravity = m_fMissileMass * 9.8f;
+    TFLOAT fHalf = fTime * 0.5f;
+    TFLOAT fDrop = fGravity * fHalf * fTime;
+    TVector4 vVelocity = m_vDirection;
+    vVelocity.Multiply(m_fMissileVelocity);
+    vVelocity.y = (m_vTarget.y - a_rcPosition.y - fDrop) / fTime;
+    vVelocity.y = TMath::Max(vVelocity.y, -m_fMissileVelocity);
+    vVelocity.y = TMath::Min(vVelocity.y, m_fMissileVelocity);
+    AGenericProjectile *pMissile = (AGenericProjectile *)AProjectileManager::GetSingleton()->CreateProjectile(iType);
+    if (pMissile) {
+        pMissile->SetPosition(a_rcPosition);
+        pMissile->SetVelocity(vVelocity);
+        pMissile->SetAcceleration(TVector4(0.0f, fGravity, 0.0f));
+        pMissile->SetAttackType(43);
+        pMissile->m_iDamage = m_iDamage;
+        pMissile->m_iRecoil = m_iRecoil;
+        pMissile->Activate(this);
+        pMissile->m_uiProjectileFlags |= AGenericProjectile::FLAG_Collides | AGenericProjectile::FLAG_HasLifetime;
+    }
+}
+
+void APropTurret::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 5)
+        SetState(STATE_Destroyed);
+}
+
+void APropTurret::UpdateAnimation(TFLOAT a_fDeltaTime)
+{
+    if (m_pTarget && m_iState != STATE_Destroyed)
+        UpdateDirection();
+    if (Unk7F0CB328())
+        return;
+    switch (m_iState) {
+        case STATE_Idle:
+            m_fIdleTime -= a_fDeltaTime;
+            if (m_fIdleTime < 0.0f)
+                SetState(STATE_Fidget);
+            break;
+        case STATE_Fidget:
+            if (Unk7F0CB23C(m_aiAnims[STATE_Fidget]))
+                SetState(STATE_Idle);
+            break;
+        case STATE_StartAttack: {
+            SetState(STATE_EndAttack);
+            TMatrix44 oMatrix;
+            GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iMissileNode, &oMatrix);
+            TVector4 vPosition = oMatrix.GetTranslation();
+            Shoot(vPosition);
+            break;
+        }
+        case STATE_Destroyed:
+            Hide();
+            break;
+        case STATE_StartBurst: {
+            SetState(STATE_EndBurst);
+            TMatrix44 oMatrix;
+            GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iMissileNode, &oMatrix);
+            TVector4 vPosition = oMatrix.GetTranslation();
+            Shoot(vPosition);
+            m_iBurstCount = 1;
+            m_fBurstTime = 0.0f;
+            break;
+        }
+        case STATE_Hidden:
+            break;
+        case STATE_EndAttack:
+        case STATE_EndBurst:
+            m_fNoAttackTime = m_fReloadTime;
+            m_iBurstCount = 0;
+            m_fTurnSpeed = 0.0f;
+            m_fBurstTime = 0.0f;
+        default:
+            SetState(STATE_Idle);
+            break;
+    }
+}
+
+void APropTurret::Hide()
+{
+    m_iState = STATE_Hidden;
+    m_vTarget = TVector4::VEC_ZERO;
+    Unk7F0C2134(0);
+    SetVisible(TFALSE);
+    if (m_pBase) {
+        m_pBase->Unk7F0C2134(0);
+        m_pBase->SetVisible(TFALSE);
+    }
+}
+
+void APropTurret::Turn(TFLOAT a_fDeltaTime)
+{
+    if (TVector4::VEC_ZERO.IsEqual(m_vDirection))
+        return;
+    static ACharEntity::TurnSettings s_oSettings = { 0.05f, g_fPi * 2.0f, 0.1f, 18.0f, 18.0f };
+    TMatrix44 oMatrix = GetTransform();
+    TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    TFLOAT fAngle = TMath::AngleBetweenXZ(vForward, m_vDirection);
+    if (TMath::Abs(fAngle) > 0.08f && m_fTurnSpeed < s_oSettings.m_fMaxTurnSpeed)
+        m_fTurnSpeed += s_oSettings.m_fAcceleration * a_fDeltaTime;
+    else if (TMath::Abs(fAngle) <= 0.3f && m_fTurnSpeed > s_oSettings.m_fMinTurnSpeed)
+        m_fTurnSpeed -= s_oSettings.m_fDeceleration * a_fDeltaTime;
+    if (m_fTurnSpeed < s_oSettings.m_fMinTurnSpeed)
+        m_fTurnSpeed = s_oSettings.m_fMinTurnSpeed;
+    if (m_fTurnSpeed > s_oSettings.m_fMaxTurnSpeed)
+        m_fTurnSpeed = s_oSettings.m_fMaxTurnSpeed;
+    if (fAngle > s_oSettings.m_fMinAngle) {
+        TFLOAT fTurn = g_fPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fTurn > fAngle)
+            fTurn = fAngle;
+        oMatrix.RotateY(fTurn);
+        SetMatrix(oMatrix);
+    } else if (fAngle < -s_oSettings.m_fMinAngle) {
+        TFLOAT fTurn = -g_fPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fTurn < fAngle)
+            fTurn = fAngle;
+        oMatrix.RotateY(fTurn);
+        SetMatrix(oMatrix);
+    } else {
+        m_fTurnSpeed = 0.0f;
+    }
+    PlayTurnAnimation(fAngle, s_oSettings);
+}
+
+void APropTurret::PlayTurnAnimation(TFLOAT a_fAngle, const ACharEntity::TurnSettings &a_rcSettings)
+{
+    TModelAnimInterface *pAnim = GetModelComponent()->m_pModelInstance->m_pUnk48;
+    if (a_fAngle < 0.0f && a_fAngle < -a_rcSettings.m_fMinAngle) {
+        if (!pAnim->Unk7F0286CC(m_iTurnLeftAnim))
+            pAnim->Unk7F028614(m_iTurnLeftAnim, 0.15f, 1.0f, 1.0f);
+    } else if (a_fAngle > 0.0f && a_fAngle > a_rcSettings.m_fMinAngle) {
+        if (!pAnim->Unk7F0286CC(m_iTurnRightAnim))
+            pAnim->Unk7F028614(m_iTurnRightAnim, 0.15f, 1.0f, 1.0f);
+    } else {
+        pAnim->Unk7F028674(m_iTurnLeftAnim, 0.15f);
+        pAnim->Unk7F028674(m_iTurnRightAnim, 0.15f);
+    }
+}
+
+void APropTurret::UpdateDirection()
+{
+    if (m_pTarget) {
+        m_vDirection = m_vTarget - GetPosition();
+        m_vDirection.NormaliseXZ();
+    }
+}
+
+TFLOAT APropTurret::GetAnimationLength()
+{
+    return GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnims[m_iState]);
+}
+
+void APropTurret::SetVisible(TBOOL a_bVisible)
+{
+    if (m_iState == STATE_Hidden)
+        a_bVisible = TFALSE;
+    Unk7F0C2134(a_bVisible);
+    AProp::SetVisible(a_bVisible);
+    if (m_pBase) {
+        m_pBase->Unk7F0C2134(a_bVisible);
+        m_pBase->SetVisible(a_bVisible);
+    }
+    m_oShadow.SetFlag2(a_bVisible);
+}
+
+void APropTurret::Reset()
+{
+    m_iState = STATE_Idle;
+    m_vTarget = TVector4::VEC_ZERO;
+    Unk7F0C2134(1);
+    SetVisible(TTRUE);
+    GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
+    if (m_pBase) {
+        m_pBase->Unk7F0C2134(1);
+        m_pBase->SetVisible(TTRUE);
+    }
+}
+
+TVector4 APropTurret::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+{
+    TVector4 vForce = a_pEntity->GetPosition() - GetPosition();
+    vForce.NormaliseXZ();
+    return vForce * 4.5f;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropTurret_Stripped() { return -1.0f; }

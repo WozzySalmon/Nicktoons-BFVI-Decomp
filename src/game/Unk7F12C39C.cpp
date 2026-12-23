@@ -5,23 +5,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TVector4.h"
 #include "game/AModelInstance.h"
-#include "game/AVisibleEntity.h"
-
-class APropTurretBase : public AVisibleEntity {
-    TDECLARE_CLASS();
-
-public:
-    APropTurretBase() {}
-    APropTurretBase(const TCHAR *a_szModelName);
-    virtual ~APropTurretBase() {}
-    virtual const TCHAR *GetModelName() { return m_szModelName; }
-
-    TVector4 &GetTurretPosition();
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-
-    const TCHAR *m_szModelName;  // 0x120
-    TVector4 m_vTurretPosition;  // 0x130: where the turret's node is, once asked for
-};
+#include "game/APropTurretBase.h"
 
 TDEFINE_CLASS(APropTurretBase, AVisibleEntity, 0x10000, 16);
 
