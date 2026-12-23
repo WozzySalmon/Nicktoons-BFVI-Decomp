@@ -1,17 +1,288 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class SaveLoadSKU: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F0A83A0-0x7F0A8F68: SaveLoadSKU, the GameCube's save/load state
+// (include/game/SaveLoadSKU.h), from Nicktoons Unite!'s.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/SaveLoad.h"
+#include "toshi/TRenderName.h"
+#include "game/SaveLoadSKU.h"
+#include "game/SaveLoadJobs.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnk7F0A8F68.h"
+#include "game/TUnk7F0ADAC0.h"
+#include "game/TUnk80135224.h"
+#include "toshi/T2Locale.h"
+#include "toshi/TFile.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
 
-class SaveLoadSKU {
-    TDECLARE_CLASS();
+extern TUnk80135224 *lbl_80135224;
 
-    TUINT8 m_aUnk[0x2d0];
-};
+extern "C" {
+// The memory-card library's set-up and the unmount of a slot (CARDInit and
+// CARDUnmount).
+void fn_8003295C();
+TINT fn_80034D04(TINT a_iChannel);
+}
 
 TDEFINE_CLASS_NORUNTIME(SaveLoadSKU, SaveLoad, 0x10000, 1);
+
+SaveLoadSKU *SaveLoadSKU::ms_pSingleton = TNULL;
+const TCHAR *SaveLoadSKU::ms_szFileName = "NToons06";
+void *SaveLoadSKU::ms_pIcon = TNULL;
+void *SaveLoadSKU::ms_pBanner = TNULL;
+
+SaveLoadSKU::SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_None), m_pJob(TNULL)
+{
+    m_fTextTime = 0.0f;
+    m_iFileNo = -1;
+    m_iCardResult = -3;
+    m_iResult = 0;
+    m_bUnmount = TFALSE;
+    m_iCardSize = 0;
+    m_iSectorSize = 0;
+    m_iBytesFree = 0;
+    m_iFilesFree = 0;
+    m_pSaveData = a_pSaveData;
+    ms_pSingleton = this;
+    fn_8003295C();
+
+    TUnk7F18BD34 *pRoot = lbl_80135224->Unk7F0676B4();
+    TFLOAT fWidth, fHeight;
+    pRoot->GetDimensions(fWidth, fHeight);
+    m_fTextWidth = fWidth * 0.9f;
+    m_oText.SetUnk50(0x40);
+    m_oText.Unk7F0724E8(lbl_80135224->m_pUnk58->m_aUnk04);
+    m_oText.Hide();
+    m_oText.SetAnchors(4, 4);
+    pRoot->AddChildHead(&m_oText);
+}
+
+void SaveLoadSKU::LoadIcons()
+{
+    TUINT uiIconSize = 0;
+    LoadFile("Data/Icons/icon.tpl", &ms_pIcon, &uiIconSize);
+    TUINT uiBannerSize = 0;
+    LoadFile("Data/Icons/banner.tpl", &ms_pBanner, &uiBannerSize);
+}
+
+void SaveLoadSKU::FreeIcons()
+{
+    TFree(ms_pBanner);
+    TFree(ms_pIcon);
+}
+
+void SaveLoadSKU::LoadFile(const TCHAR *a_szFileName, void **a_ppData, TUINT *a_puiSize)
+{
+    TFile *pFile = TFile::Create(TString8(a_szFileName), TFILEMODE_READ);
+    *a_puiSize = pFile->GetSize();
+    *a_ppData = TMemalign(0x20, *a_puiSize);
+    pFile->Read(*a_ppData, *a_puiSize);
+    pFile->Destroy();
+}
+
+SaveLoadSKU::~SaveLoadSKU()
+{
+    ms_pSingleton = TNULL;
+    m_oText.RemoveSelf();
+}
+
+void SaveLoadSKU::OnInsertion()
+{
+    AGameState::OnInsertion();
+}
+
+void SaveLoadSKU::OnRemoval()
+{
+    AGameState::OnRemoval();
+}
+
+void SaveLoadSKU::CancelJob()
+{
+    if (m_pJob) {
+        m_pJob->Cancel();
+        delete m_pJob;
+        m_pJob = TNULL;
+    }
+    UnmountIfNeeded();
+}
+
+void SaveLoadSKU::Unk16()
+{
+    m_iMode = MODE_Load;
+    m_pJob = new TUnk7F0ADAC0(0x1CE, 0, 5.0f, 30.0f);
+}
+
+void SaveLoadSKU::Unk17()
+{
+    FillFileHeader();
+    m_pSaveData->Unk7F0A7D80();
+    m_pSaveData->Unk7F0A7DE4();
+    m_iMode = MODE_Unk4;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk18()
+{
+    FillFileHeader();
+    m_pSaveData->Unk7F0A7D80();
+    m_pSaveData->Unk7F0A7DE4();
+    m_iMode = MODE_Unk5;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk19()
+{
+    FillFileHeader();
+    m_pSaveData->Unk7F0A7D80();
+    m_pSaveData->Unk7F0A7DE4();
+    m_iMode = MODE_Unk6;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk20()
+{
+    FillFileHeader();
+    m_pSaveData->Unk7F0A7D80();
+    m_pSaveData->Unk7F0A7DE4();
+    m_iMode = MODE_Autosave;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk21()
+{
+    m_iMode = MODE_Unk8;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk24()
+{
+    FillFileHeader();
+    m_pSaveData->Unk7F0A7D80();
+    m_pSaveData->Unk7F0A7DE4();
+    m_iMode = MODE_Unk3;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk22()
+{
+    m_iMode = MODE_Unk2;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk23()
+{
+    m_iMode = MODE_Unk1;
+    m_pJob = new TUnk7F0A9044();
+}
+
+void SaveLoadSKU::Unk25()
+{
+    m_iMode = MODE_Unk9;
+    m_pJob = new TUnk7F0A9044();
+}
+
+// TTRUE when the operation is over.
+TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    AGameState::OnUpdate(a_fDeltaTime);
+    if (!(m_fTextTime <= 0.0f)) {
+        if (m_oText.GetUnk25C() == 3)
+            m_fTextTime -= a_fDeltaTime;
+        if (m_fTextTime > 0.0f)
+            return TFALSE;
+        m_oText.Hide();
+    }
+    if (m_pJob) {
+        m_pJob = m_pJob->Run(a_fDeltaTime);
+        return TFALSE;
+    }
+    UnmountIfNeeded();
+    return TTRUE;
+}
+
+void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk)
+{
+    if (!a_wszText) {
+        m_oText.Hide();
+        m_fTextTime = 0.0f;
+        return;
+    }
+    m_oText.Unk7F072418(a_wszText);
+    m_oText.Show();
+    m_oText.Unk7F06C698(2);
+    m_oText.SetTextUnk70(a_iUnk);
+    m_fTextTime = a_fTime;
+}
+
+void SaveLoadSKU::FillFileHeader()
+{
+    TCHAR *pComment = (TCHAR *)m_pSaveData->m_pUnk8;
+    TCHAR *pComment2 = pComment + 0x20;
+    TWCHAR wszText[0x20];
+    TWCHAR wszText2[0x20];
+    TUtil::MemSet(pComment, 0, 0x20);
+    TUtil::MemSet(pComment2, 0, 0x20);
+    T2Locale::ms_pSingleton->GetString(wszText, 0x40, 0x1F6);
+    TStringManager::StringUnicodeToChar(pComment, wszText, -1);
+    T2Locale::ms_pSingleton->GetString(wszText2, 0x40, 0x1F7);
+    TStringManager::StringUnicodeToChar(pComment2, wszText2, -1);
+    TUnk7F0A8F68 oBanner;
+    oBanner.m_pFile = ms_pBanner;
+    void *pBannerData = oBanner.GetImageData(oBanner.GetImageHeader(0));
+    TUtil::MemCopy(pComment + 0x40, pBannerData, 0x1800);
+    TUnk7F0A8F68 oIcon;
+    oIcon.m_pFile = ms_pIcon;
+    void *pIconData = oIcon.GetImageData(oIcon.GetImageHeader(0));
+    TUtil::MemCopy(pComment + 0x1840, pIconData, 0x800);
+}
+
+void SaveLoadSKU::OnActivate()
+{
+    TUnk7F05023C *pBackground = TSingleton<TUnk7F05023C>::ms_pSingleton;
+    pBackground->Unk7F051010(0x3C);
+    pBackground->Unk7F050EAC();
+    m_oText.Show();
+    SaveLoad::OnActivate();
+}
+
+void SaveLoadSKU::OnDeactivate()
+{
+    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050E54();
+    m_oText.Hide();
+    SaveLoad::OnDeactivate();
+}
+
+void SaveLoadSKU::UnmountIfNeeded()
+{
+    if (m_bUnmount) {
+        m_iCardResult = fn_80034D04(0);
+        m_bUnmount = TFALSE;
+    }
+}
+
+void SaveLoadSKU::OnCardMounted(TINT a_iChannel, TINT a_iResult)
+{
+    switch (a_iResult) {
+    case 0:
+    case -6:
+    case -13:
+        ms_pSingleton->m_bUnmount = TTRUE;
+        break;
+    }
+}
+
+void SaveLoadSKU::OnCardRemoved()
+{
+    ms_pSingleton->m_bUnmount = TFALSE;
+}
+
+void SaveLoadSKU::SetTextVisible(TBOOL a_bVisible)
+{
+    m_oText.TUnk7F18BD34::SetVisible(a_bVisible);
+}
+
+void SaveLoadSKU::SetTextTime(TFLOAT a_fTime)
+{
+    m_fTextTime = a_fTime;
+}

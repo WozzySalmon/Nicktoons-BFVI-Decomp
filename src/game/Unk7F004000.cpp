@@ -51,7 +51,7 @@ extern TUnk801350D0 *lbl_801350D0 __asm__("_t10TSingleton1Z13ASoundManager.ms_pS
 
 void fn_7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 void fn_7F015B2C(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015B2C");
-void fn_7F0A86C8(TObject *a_pState) __asm__("fn_7F0A86C8");
+void fn_7F0A86C8(TObject *a_pState) __asm__("CancelJob__11SaveLoadSKU");
 void fn_8003B2E4() __asm__("fn_8003B2E4");
 void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");
 void fn_8002583C() __asm__("fn_8002583C");

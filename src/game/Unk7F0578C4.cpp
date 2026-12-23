@@ -62,7 +62,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         lbl_800AD55C.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
         TUtil::MemCopy(lbl_800AD55C.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
         lbl_800AD55C.Unk7F004F50(m_iSlot);
-        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, (TUnk7F240314 *)lbl_800AD55C.m_pUnk28);
+        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, lbl_800AD55C.m_pUnk28);
         pSave->Unk24();
         lbl_801351C8->fn_7F0460C0(pSave);
         break;

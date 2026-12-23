@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F05023C.h"
+#include "game/TUnk7F07237C.h"
 #include "game/TUnk7F0ADD3C.h"
 #include "game/TUnk7F18BD34.h"
 #include "game/TUnk7F18EC00.h"
@@ -24,17 +25,7 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    // The text, a GUI element of 0x268 bytes.
-    class TUnk7F07237C : public TUnk7F18BD34 {
-    public:
-        TUnk7F07237C() __asm__("fn_7F07237C");
-        virtual ~TUnk7F07237C();
-
-        void Unk7F0724E8(void *a_pStyle) __asm__("fn_7F0724E8");
-        void Unk7F072418(const void *a_pText) __asm__("fn_7F072418");
-
-        TUINT8 m_aUnk54[0x214];
-    } m_oText;       // 0x2C
+    TUnk7F07237C m_oText; // 0x2C
     TINT m_iOldMask; // 0x294
 };
 

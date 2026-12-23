@@ -5,34 +5,46 @@
 
 class APreLoadGameMenuState;
 class APreNewGameMenuState;
-class TUnk7F240314;
 
 // The states that load or save while a front end menu waits. Each one's code
 // is in its own file (game/Unk7F056D40.cpp, Unk7F056F40.cpp, Unk7F058590.cpp).
 
 // Loads for APreNewGameMenuState and gives it the result.
 class AFrontEndNewGameLoad : public SaveLoadSKU {
-public:
-    AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, void *a_pData);
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x2D0];
+public:
+    AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, TUnk7F0A7C60 *a_pSaveData);
+    virtual ~AFrontEndNewGameLoad() {};
+    virtual TBOOL Unk7F045AFC();
+    virtual void OnRemoval();
+
     APreNewGameMenuState *m_pOwner; // 0x2D4
 };
 
 // Saves for a new game menu and writes the result to *a_piResult.
 class AFrontEndNewGameSave : public SaveLoadSKU {
-public:
-    AFrontEndNewGameSave(TINT *a_piResult, TUnk7F240314 *a_pData);
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x2D8];
+public:
+    AFrontEndNewGameSave(TINT *a_piResult, TUnk7F0A7C60 *a_pSaveData);
+    virtual ~AFrontEndNewGameSave() {};
+    virtual TBOOL Unk7F045AFC();
+    virtual void OnRemoval();
+
+    TINT *m_piResult;               // 0x2D4
+    TUnk7F0A7C60 *m_pGivenSaveData; // 0x2D8
 };
 
 // Loads for APreLoadGameMenuState and tells it whether that worked.
 class AFrontEndLoadGameLoad : public SaveLoadSKU {
-public:
-    AFrontEndLoadGameLoad(APreLoadGameMenuState *a_pMenuState, void *a_pSaveData);
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x2D0];
+public:
+    virtual ~AFrontEndLoadGameLoad() {};
+    AFrontEndLoadGameLoad(APreLoadGameMenuState *a_pMenuState, TUnk7F0A7C60 *a_pSaveData);
+    virtual void OnRemoval();
+
     APreLoadGameMenuState *m_pMenuState; // 0x2D4
 };
 

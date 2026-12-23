@@ -49,7 +49,7 @@ public:
 
 class ASaveLoadStartAppState : public AGameState {
 public:
-    ASaveLoadStartAppState(void *a_pData, TBOOL a_bFlag) __asm__("__22ASaveLoadStartAppStateP12TUnk7F240314i");
+    ASaveLoadStartAppState(void *a_pData, TBOOL a_bFlag) __asm__("__22ASaveLoadStartAppStateP12TUnk7F0A7C60i");
     virtual void Unk27();
 
     TUINT8 m_aUnk[0x2a8];

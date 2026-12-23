@@ -44,7 +44,7 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         Unk7F0569BC();
         Unk7F056AB0();
-        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, (TUnk7F240314 *)lbl_800AD55C.m_pUnk28);
+        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, lbl_800AD55C.m_pUnk28);
         pSave->Unk24();
         lbl_801351C8->fn_7F0460C0(pSave);
         break;

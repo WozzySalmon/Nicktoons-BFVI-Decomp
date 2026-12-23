@@ -124,6 +124,14 @@ When replacing a stub with real source:
   `T2Vector`), check `/root/projects/Nicktoons_Unite_Decomp/docs/toshi_engine.md`
   and `/root/projects/decomp-vault`.
 
+## Memory card
+
+- `SaveLoadSKU` runs one `GCSaveLoadState` job at a time (`game/SaveLoadJobs.h`);
+  a job's `Run` returns the next one. Each job is its own file, as in Nicktoons
+  Unite!, whose sources differ in the text numbers, the modes and the menus.
+- Subclasses of a menu or save state that keep a placeholder `m_aUnk[0x2D0]`
+  for `SaveLoadSKU`'s fields must drop it: the base has its real size now.
+
 ## Entity packets
 
 - `HandleEntityIO` takes an `AEntityIOPacket` (a type and a data pointer). It

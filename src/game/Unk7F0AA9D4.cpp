@@ -1,0 +1,144 @@
+// Unit 0x7F0AA9D4-0x7F0AAF6C: TUnk7F0AA9D4, the memory-card job that
+// deletes a save file it can't read (include/game/SaveLoadJobs.h).
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/SaveLoadJobs.h"
+#include "game/SaveLoadSKU.h"
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnk7F0ADD3C.h"
+#include "toshi/T2Locale.h"
+#include "toshi/TMemory.h"
+
+extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
+
+TUnk7F0AA9D4::TUnk7F0AA9D4()
+{
+    m_iStep = 0;
+    for (TINT i = 0; i < 3; i++) {
+        TUnk7F0A7D38 *pData = m_pSKU->m_pSaveData->m_pUnkC;
+        pData->GetSlot(i).m_oUnk4.Unk7F0A7AB4();
+        pData->GetSlot(i).m_iUnk0 = 0;
+    }
+    m_pSKU->m_pSaveData->Unk7F0A7D5C();
+    SetStep(1);
+}
+
+TUnk7F0AA9D4::~TUnk7F0AA9D4()
+{
+}
+
+void TUnk7F0AA9D4::Cancel()
+{
+    if (m_iStep == 2) {
+        while (m_iStep != 4)
+            Run(0.0f);
+    }
+}
+
+GCSaveLoadState *TUnk7F0AA9D4::Run(TFLOAT a_fDeltaTime)
+{
+    GCSaveLoadState::Run(a_fDeltaTime);
+
+    switch (m_iStep) {
+    case 1:
+        if (m_iChoice == 0)
+            break;
+        switch (m_iChoice) {
+        case 1:
+            if (m_pSKU->GetMode() == SaveLoadSKU::MODE_Load || m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk1 ||
+                m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk9) {
+                delete this;
+                lbl_801354F0->m_iUnk0C = 0;
+                return new TUnk7F0AA8D4(0x1CF);
+            }
+            m_pSKU->m_iResult = -3;
+            delete this;
+            return TNULL;
+        case 2:
+            delete this;
+            return new TUnk7F0A9044();
+        case 3:
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1) {
+                m_pSKU->m_iResult = -6;
+                delete this;
+                return TNULL;
+            }
+        case 4:
+            SetStep(2);
+            break;
+        }
+        break;
+    case 2:
+        if (m_pSKU->m_oText.IsVisible() == TTRUE)
+            break;
+        m_pSKU->m_iCardResult = CARDGetResultCode(0);
+        if (m_pSKU->m_iCardResult == -1)
+            break;
+        if (IsResetPressed()) {
+            m_iStep = 4;
+            break;
+        }
+        if (m_pSKU->m_iCardResult == 0) {
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1 || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk9)
+                m_pSKU->m_iResult = -2;
+            else
+                m_pSKU->m_iResult = -3;
+            delete this;
+            return TNULL;
+        }
+        SetStep(3);
+        break;
+    case 3:
+        if (m_iChoice == 0)
+            break;
+        switch (m_iChoice) {
+        case 1:
+            m_pSKU->m_iResult = -3;
+            switch (m_pSKU->m_iMode) {
+            case SaveLoadSKU::MODE_Load:
+            case SaveLoadSKU::MODE_Unk1:
+            case SaveLoadSKU::MODE_Unk9:
+                delete this;
+                lbl_801354F0->m_iUnk0C = 0;
+                return new TUnk7F0AA8D4(0x1CF);
+            }
+            delete this;
+            return TNULL;
+        case 2:
+            delete this;
+            return new TUnk7F0A9044();
+        }
+        break;
+    }
+    return this;
+}
+
+void TUnk7F0AA9D4::SetStep(TINT a_iStep)
+{
+    m_iStep = a_iStep;
+    switch (a_iStep) {
+    case 1:
+        m_pSKU->ShowText(TNULL, 5.0f);
+        switch (m_pSKU->m_iMode) {
+        case SaveLoadSKU::MODE_Unk1:
+            Ask4(0x1F0, 0x60, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x61, 0x1F1);
+            break;
+        case SaveLoadSKU::MODE_Unk2:
+            Ask3(0x1F0, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x5F, 0x1F1);
+            break;
+        default:
+            Ask3(0x1F0, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x1F1);
+            break;
+        }
+        break;
+    case 2:
+        m_pSKU->m_iCardResult = CARDFastDeleteAsync(0, m_pSKU->m_iFileNo, TNULL);
+        DeleteMenu();
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1F2), 5.0f);
+        break;
+    case 3:
+        m_pSKU->ShowText(TNULL, 5.0f);
+        Ask2(0x1F3, 0x60, 0x60, 0x60, -1, 0x66, 0x5F);
+        break;
+    }
+}

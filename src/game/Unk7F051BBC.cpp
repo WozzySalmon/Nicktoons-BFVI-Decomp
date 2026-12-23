@@ -4,22 +4,18 @@
 #include "toshi/TObject.h"
 #include "game/SaveLoadSKU.h"
 
-class TUnk7F240314;
-
 class ASaveLoadStartAppState : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    ASaveLoadStartAppState(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground);
+    ASaveLoadStartAppState(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bBackground);
     virtual ~ASaveLoadStartAppState() {};
     virtual void OnRemoval();
-
-    TUINT8 m_aUnk[0x2d0];
 };
 
 TDEFINE_CLASS_NORUNTIME(ASaveLoadStartAppState, SaveLoadSKU, 0x10000, 1);
 
-ASaveLoadStartAppState::ASaveLoadStartAppState(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground)
+ASaveLoadStartAppState::ASaveLoadStartAppState(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bBackground)
     : SaveLoadSKU(a_pSaveData, a_bBackground)
 {
 }

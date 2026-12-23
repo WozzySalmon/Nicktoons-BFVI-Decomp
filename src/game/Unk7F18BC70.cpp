@@ -182,11 +182,6 @@ void TUnk7F18BD34::PreRender()
     lbl_80135760->Unk7F18BAC4()->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
 }
 
-inline TBOOL TUnk7F18BD34::IsVisible() const
-{
-    return (m_uiFlags & FLAG_VISIBLE) && (m_iUnk50 & lbl_80135764);
-}
-
 void TUnk7F18BD34::Render()
 {
     TUnk7F18BD34 *pChild = GetFirstChild();

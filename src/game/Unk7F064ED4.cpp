@@ -31,10 +31,9 @@ public:
     ACheckAutosave(ACheckAutosaveMenuState *a_pScreen) __asm__("fn_7F064F68");
     virtual ~ACheckAutosave() {};
     virtual void OnRemoval() __asm__("fn_7F064FB4");
-    virtual TBOOL Unk5() __asm__("fn_7F065358");
+    virtual TBOOL Unk7F045AFC() __asm__("fn_7F065358");
 
-    TUINT8 m_aUnk[0x2d0];
-    ACheckAutosaveMenuState *m_pScreen;
+    ACheckAutosaveMenuState *m_pScreen; // 0x2D4
 };
 
 class AInGameEnableAutosaveState : public ABaseMenuState {
@@ -129,4 +128,4 @@ void ACheckAutosaveMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-inline TBOOL ACheckAutosave::Unk5() { return TTRUE; }
+inline TBOOL ACheckAutosave::Unk7F045AFC() { return TTRUE; }

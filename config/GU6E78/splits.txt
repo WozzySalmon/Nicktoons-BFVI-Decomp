@@ -1109,12 +1109,63 @@ game/Unk7F0A83A0.cpp:
 	.dtors      start:0x7F1EB94C end:0x7F1EB950
 	.rodata     start:0x800556B0 end:0x80055800
 	.bss        start:0x800CD2F4 end:0x800CD324 align:4
+	.sdata      start:0x801354D8 end:0x801354E8
 
 game/Unk7F0A8F68.cpp:
-	.vmtext     start:0x7F0A8F68 end:0x7F0ADAC0
+	.vmtext     start:0x7F0A8F68 end:0x7F0A9044
+
+game/Unk7F0A9044.cpp:
+	.vmtext     start:0x7F0A9044 end:0x7F0AA100
+	.rodata     start:0x80055810 end:0x800558C0
+	.sdata      start:0x801354E8 end:0x801354F0
+	.sdata2     start:0x80136B20 end:0x80136B30
+
+game/Unk7F0AA100.cpp:
+	.vmtext     start:0x7F0AA100 end:0x7F0AA8D4
+	.rodata     start:0x800558C0 end:0x80055968
+
+game/Unk7F0AA8D4.cpp:
+	.vmtext     start:0x7F0AA8D4 end:0x7F0AA9D4
+	.rodata     start:0x80055968 end:0x80055A18
+
+game/Unk7F0AA9D4.cpp:
+	.vmtext     start:0x7F0AA9D4 end:0x7F0AAF6C
+	.rodata     start:0x80055A18 end:0x80055AC8
+
+game/Unk7F0AAF6C.cpp:
+	.vmtext     start:0x7F0AAF6C end:0x7F0AB6AC
+	.rodata     start:0x80055AC8 end:0x80055B78
+
+game/Unk7F0AB6AC.cpp:
+	.vmtext     start:0x7F0AB6AC end:0x7F0ABB1C
+	.rodata     start:0x80055B78 end:0x80055C28
+	.sdata2     start:0x80136B30 end:0x80136B38
+
+game/Unk7F0ABB1C.cpp:
+	.vmtext     start:0x7F0ABB1C end:0x7F0ABE3C
+	.rodata     start:0x80055C28 end:0x80055CE8
+
+game/Unk7F0ABE3C.cpp:
+	.vmtext     start:0x7F0ABE3C end:0x7F0AC1E4
+	.rodata     start:0x80055CE8 end:0x80055D98
+
+game/Unk7F0AC1E4.cpp:
+	.vmtext     start:0x7F0AC1E4 end:0x7F0AC32C
+	.rodata     start:0x80055D98 end:0x80055E48
+
+game/Unk7F0AC32C.cpp:
+	.vmtext     start:0x7F0AC32C end:0x7F0ACA44
+	.rodata     start:0x80055E48 end:0x80055F00
+
+game/Unk7F0ACA44.cpp:
+	.vmtext     start:0x7F0ACA44 end:0x7F0ACCE0
+	.rodata     start:0x80055F00 end:0x80055FB8
+
+game/Unk7F0ACCE0.cpp:
+	.vmtext     start:0x7F0ACCE0 end:0x7F0ADAC0
 	.ctors      start:0x7F1EB414 end:0x7F1EB418
 	.dtors      start:0x7F1EB950 end:0x7F1EB954
-	.rodata     start:0x80055810 end:0x80056078
+	.rodata     start:0x80055FB8 end:0x80056078
 	.bss        start:0x800CD324 end:0x800CD354 align:4
 
 game/Unk7F0ADAC0.cpp:

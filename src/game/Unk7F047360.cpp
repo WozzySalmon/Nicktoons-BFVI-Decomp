@@ -115,7 +115,7 @@ public:
 
 class SaveLoadSKU : public TObject {
 public:
-    SaveLoadSKU(TUnk800AD584 *a_pData, TBOOL a_bFlag) __asm__("fn_7F0A83C4");
+    SaveLoadSKU(TUnk800AD584 *a_pData, TBOOL a_bFlag) __asm__("__11SaveLoadSKUP12TUnk7F0A7C60i");
     virtual ~SaveLoadSKU();
     static TClass ms_oClass;
 
@@ -168,33 +168,33 @@ class InGameOptionsTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    void Unk7F0A86A8() __asm__("fn_7F0A86A8");
+    void Unk7F0A86A8() __asm__("OnRemoval__11SaveLoadSKU");
     virtual ~InGameOptionsTrySavingState() {};
     InGameOptionsTrySavingState(AAudioSettingsMenuState *a_pMenu);
 
     virtual void fn_7F045AF8() __asm__("Unk7F045AF8__10AGameState");
     virtual void fn_7F045AFC() __asm__("Unk7F045AFC__10AGameState");
-    virtual void fn_7F0A8AC0() __asm__("fn_7F0A8AC0");
-    virtual void fn_7F0A8688() __asm__("fn_7F0A8688");
+    virtual void fn_7F0A8AC0() __asm__("OnUpdate__11SaveLoadSKUf");
+    virtual void fn_7F0A8688() __asm__("OnInsertion__11SaveLoadSKU");
     virtual void Unk7F047444();
     virtual void fn_7F045748() __asm__("OnSuspend__10AGameState");
     virtual void fn_7F04568C() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void fn_7F0A8D14() __asm__("fn_7F0A8D14");
-    virtual void fn_7F0A8D6C() __asm__("fn_7F0A8D6C");
+    virtual void fn_7F0A8D14() __asm__("OnActivate__11SaveLoadSKU");
+    virtual void fn_7F0A8D6C() __asm__("OnDeactivate__11SaveLoadSKU");
     virtual void fn_7F045B04() __asm__("Unk7F045B04__10AGameState");
     virtual void fn_7F045B0C() __asm__("Unk7F045B0C__10AGameState");
     virtual void fn_7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual void fn_7F0A874C() __asm__("fn_7F0A874C");
-    virtual void fn_7F0A87B0() __asm__("fn_7F0A87B0");
-    virtual void fn_7F0A8810() __asm__("fn_7F0A8810");
-    virtual void fn_7F0A8870() __asm__("fn_7F0A8870");
-    virtual void fn_7F0A88D0() __asm__("fn_7F0A88D0");
-    virtual void fn_7F0A8930() __asm__("fn_7F0A8930");
-    virtual void fn_7F0A89DC() __asm__("fn_7F0A89DC");
-    virtual void fn_7F0A8A28() __asm__("fn_7F0A8A28");
-    virtual void fn_7F0A897C() __asm__("fn_7F0A897C");
-    virtual void fn_7F0A8A74() __asm__("fn_7F0A8A74");
-    virtual TINT fn_7F0A8F08() __asm__("fn_7F0A8F08");
+    virtual void fn_7F0A874C() __asm__("Unk16__11SaveLoadSKU");
+    virtual void fn_7F0A87B0() __asm__("Unk17__11SaveLoadSKU");
+    virtual void fn_7F0A8810() __asm__("Unk18__11SaveLoadSKU");
+    virtual void fn_7F0A8870() __asm__("Unk19__11SaveLoadSKU");
+    virtual void fn_7F0A88D0() __asm__("Unk20__11SaveLoadSKU");
+    virtual void fn_7F0A8930() __asm__("Unk21__11SaveLoadSKU");
+    virtual void fn_7F0A89DC() __asm__("Unk22__11SaveLoadSKU");
+    virtual void fn_7F0A8A28() __asm__("Unk23__11SaveLoadSKU");
+    virtual void fn_7F0A897C() __asm__("Unk24__11SaveLoadSKU");
+    virtual void fn_7F0A8A74() __asm__("Unk25__11SaveLoadSKU");
+    virtual TINT fn_7F0A8F08() __asm__("Unk26__11SaveLoadSKU");
 
     TUINT8 m_aUnk2d0[4];
     AAudioSettingsMenuState *m_pMenuState;

@@ -1,37 +1,105 @@
 #ifndef GAME_SAVELOADSKU_H
 #define GAME_SAVELOADSKU_H
 
-#include "toshi/TObject.h"
+#include "game/GCSaveLoadState.h"
+#include "game/SaveLoad.h"
+#include "game/TUnk7F07237C.h"
 
-class SaveLoadSKU : public TObject {
+class TUnk7F0A7C60;
+
+// The GameCube's save/load state (0x2D4 bytes; Nicktoons Unite! has it too):
+// it shows the save messages and runs the memory-card jobs. Its virtual
+// functions after SaveLoad's each start one operation. Code in
+// game/Unk7F0A83A0.cpp.
+class SaveLoadSKU : public SaveLoad {
+    TDECLARE_CLASS();
+
 public:
-    SaveLoadSKU(void *a_pSaveData, TBOOL a_bBackground) __asm__("fn_7F0A83C4");
-    virtual ~SaveLoadSKU();
-    static TClass ms_oClass;
+    // m_iMode, by the function that starts it
+    enum MODE {
+        MODE_Load = 0,       // Unk16
+        MODE_Unk1 = 1,       // Unk23
+        MODE_Unk2 = 2,       // Unk22
+        MODE_Unk3 = 3,       // Unk24
+        MODE_Unk4 = 4,       // Unk17
+        MODE_Unk5 = 5,       // Unk18
+        MODE_Unk6 = 6,       // Unk19
+        MODE_Autosave = 7,   // Unk20: shows nothing
+        MODE_Unk8 = 8,       // Unk21
+        MODE_Unk9 = 9,       // Unk25
+        MODE_None = 10
+    };
 
-    virtual void Unk4() __asm__("Unk7F045AF8__10AGameState");
-    virtual TBOOL Unk5() __asm__("Unk7F045AFC__10AGameState");
-    virtual void Unk6() __asm__("fn_7F0A8AC0");
-    virtual void Unk7() __asm__("fn_7F0A8688");
-    virtual void OnRemoval() __asm__("fn_7F0A86A8");
-    virtual void Unk9() __asm__("OnSuspend__10AGameState");
-    virtual void Unk10() __asm__("OnResume__10AGameStateP10AGameState");
-    virtual void Unk11() __asm__("fn_7F0A8D14");
-    virtual void Unk12() __asm__("fn_7F0A8D6C");
-    virtual void Unk13() __asm__("Unk7F045B04__10AGameState");
-    virtual void Unk14() __asm__("Unk7F045B0C__10AGameState");
-    virtual void Unk15() __asm__("Unk7F045B14__10AGameState");
-    virtual void Unk16() __asm__("fn_7F0A874C");
-    virtual void Unk17() __asm__("fn_7F0A87B0");
-    virtual void Unk18() __asm__("fn_7F0A8810");
-    virtual void Unk19() __asm__("fn_7F0A8870");
-    virtual void Unk20() __asm__("fn_7F0A88D0");
-    virtual void Unk21() __asm__("fn_7F0A8930");
-    virtual void Unk22() __asm__("fn_7F0A89DC");
-    virtual void Unk23() __asm__("fn_7F0A8A28");
-    virtual void Unk24() __asm__("fn_7F0A897C");
-    virtual void Unk25() __asm__("fn_7F0A8A74");
-    virtual TINT Unk26() __asm__("fn_7F0A8F08");
+    SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk);
+    virtual ~SaveLoadSKU();
+
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    // The operation's result.
+    virtual TINT Unk26() { return m_iResult; }
+
+    // Loads the memory card file's icon and banner pictures, and frees them.
+    static void LoadIcons();
+    static void FreeIcons();
+    // Loads a whole file into an aligned buffer.
+    static void LoadFile(const TCHAR *a_szFileName, void **a_ppData, TUINT *a_puiSize);
+
+    // Cancels and deletes the job.
+    void CancelJob();
+    // Shows a message for a_fTime seconds (TNULL hides it).
+    void ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk = 1);
+    // Fills the save file's comment and its icon and banner pictures.
+    void FillFileHeader();
+    // Unmounts the card if the callbacks said so.
+    void UnmountIfNeeded();
+    void SetTextVisible(TBOOL a_bVisible);
+    void SetTextTime(TFLOAT a_fTime);
+    TINT GetMode() const TSTRIPPED;
+
+    // The memory-card library's callbacks: they ask for the card to be
+    // unmounted, or not any more.
+    static void OnCardMounted(TINT a_iChannel, TINT a_iResult);
+    static void OnCardRemoved();
+
+    TINT m_iMode;                // 0x30
+    GCSaveLoadState *m_pJob;     // 0x34
+    TUnk7F07237C m_oText;        // 0x38
+    TUINT8 m_aUnk2A0[0x4];       // 0x2A0
+    TFLOAT m_fTextWidth;         // 0x2A4
+    TFLOAT m_fTextTime;          // 0x2A8
+    TUnk7F0A7C60 *m_pSaveData;   // 0x2AC
+    TINT m_iResult;              // 0x2B0
+    TBOOL m_bUnmount;            // 0x2B4
+    TINT m_iCardResult;          // 0x2B8: the memory-card library's last result
+    TINT m_iCardSize;            // 0x2BC
+    TINT m_iSectorSize;          // 0x2C0
+    TINT m_iFileNo;              // 0x2C4: the save file, or -1
+    TINT m_iBytesFree;           // 0x2C8
+    TINT m_iFilesFree;           // 0x2CC
+    TUINT8 m_aUnk2D0[0x4];       // 0x2D0
+
+    static SaveLoadSKU *ms_pSingleton;
+    static const TCHAR *ms_szFileName; // the save file's name
+    static void *ms_pIcon;
+    static void *ms_pBanner;
 };
+
+inline TINT SaveLoadSKU::GetMode() const
+{
+    return m_iMode;
+}
 
 #endif

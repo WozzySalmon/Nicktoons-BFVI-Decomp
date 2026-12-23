@@ -7,24 +7,14 @@
 #include "game/TUnk7F065C84.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk801350BC.h"
+#include "game/TUnk8013523C.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
-
-struct TUnk8013523C {
-    struct TUnk8 {
-        TUINT8 m_aUnk00[0x8];
-        TFLOAT m_fUnk08;
-    };
-
-    TUINT8 m_aUnk00[0x8];
-    TUnk8 *m_pUnk08;
-};
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
-extern TUnk8013523C *lbl_8013523C __asm__("lbl_8013523C");
 
 void fn_7F050AAC(TINT a_iId) __asm__("fn_7F050AAC");
 

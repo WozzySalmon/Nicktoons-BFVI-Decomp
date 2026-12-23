@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/SaveLoadSKU.h"
 
-extern void *lbl_800AD584[] __asm__("lbl_800AD584");
+extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern void *lbl_801354F0 __asm__("lbl_801354F0");
 
 void fn_7F0ADED8(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F0ADED8");
@@ -15,10 +15,8 @@ class ASyncAutosaveState : public SaveLoadSKU {
 public:
     ASyncAutosaveState();
     virtual ~ASyncAutosaveState() {};
-    virtual TBOOL Unk5() { return TTRUE; }
+    virtual TBOOL Unk7F045AFC() { return TTRUE; }
     virtual void OnRemoval();
-
-    TUINT8 m_aUnk[0x2d0];
 };
 
 TDEFINE_CLASS_NORUNTIME(ASyncAutosaveState, SaveLoadSKU, 0x10000, 1);

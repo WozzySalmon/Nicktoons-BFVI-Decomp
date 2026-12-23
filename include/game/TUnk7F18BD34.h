@@ -91,6 +91,9 @@ public:
     TINT m_iUnk50;                // 0x50: the groups it is in
 };
 
+// The groups of elements that are drawn now.
+extern TINT lbl_80135764 __asm__("lbl_80135764");
+
 // Inline: they come after the static initialiser in the original, and calls on
 // objects are inlined.
 inline void TUnk7F18BD34::SetColour(TUINT32 a_uiColour)
@@ -156,6 +159,11 @@ inline T2GUITransform &TUnk7F18BD34::GetTransform()
 inline void TUnk7F18BD34::SetUnk50(TINT a_iUnk)
 {
     m_iUnk50 = a_iUnk;
+}
+
+inline TBOOL TUnk7F18BD34::IsVisible() const
+{
+    return (m_uiFlags & FLAG_VISIBLE) && (m_iUnk50 & lbl_80135764);
 }
 
 #endif

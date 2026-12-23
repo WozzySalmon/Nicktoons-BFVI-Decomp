@@ -16,11 +16,10 @@ class AEndLevelSaveState : public SaveLoadSKU {
 public:
     AEndLevelSaveState();
     virtual ~AEndLevelSaveState() {};
-    virtual TBOOL Unk5() { return TTRUE; }
+    virtual TBOOL Unk7F045AFC() { return TTRUE; }
     virtual void OnRemoval();
-    virtual void Unk11();
+    virtual void OnActivate();
 
-    TUINT8 m_aUnk04[0x2D0];
     TINT m_iUnk2D4; // 0x2D4
 };
 
@@ -35,9 +34,9 @@ AEndLevelSaveState::AEndLevelSaveState()
 {
 }
 
-void AEndLevelSaveState::Unk11()
+void AEndLevelSaveState::OnActivate()
 {
-    SaveLoadSKU::Unk11();
+    SaveLoadSKU::OnActivate();
     lbl_800AD55C.Unk7F004CA0(1);
 }
 
