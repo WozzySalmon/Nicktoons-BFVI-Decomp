@@ -11973,3 +11973,7 @@ Mirror__12TUnk7F078F7C	game/Unk7F078F7C	7F0797B0	claude	2026-12-23	matched	writt
 ShowSection__12TUnk7F078F7CP12TUnk7F0701C0P19T2GUITextureSection	game/Unk7F078F7C	7F0798F4	claude	2026-12-23	matched	written from its disassembly
 GetPicture__12TUnk7F078F7Ci	game/Unk7F079A38	7F079A38	claude	2026-12-23	matched	written from its disassembly
 GetPosition__12TUnk7F078F7CiRfT2	game/Unk7F079A38	7F079A50	claude	2026-12-23	matched	written from its disassembly
+SetElementScale__FP12TUnk7F18BD34f	game/Unk7F0665A4	7F066BF0	claude	2026-12-23	matched	the numbers of a removed function added
+SetElementScale__FP12TUnk7F18BD34ff	game/Unk7F0665A4	7F066CA4	claude	2026-12-23	matched	the numbers of a removed function added
+GetLongestLineWidth__FPCUsP9T2GUIFontff	game/Unk7F0665A4	7F066E24	claude	2026-12-23	matched	the numbers of a removed function added
+AddChildRight__FP12TUnk7F18BD34T0ff	game/Unk7F0665A4	7F066FFC	claude	2026-12-23	matched	the numbers of a removed function added

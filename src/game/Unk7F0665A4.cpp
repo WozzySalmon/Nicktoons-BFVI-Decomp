@@ -97,6 +97,17 @@ TBOOL StepColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 &a_ruiOut, TBOO
     return TFALSE;
 }
 
+// Removed by the linker: only its numbers are left.
+TUINT32 ScaleColour(TUINT32 a_uiColour, TFLOAT a_fScale) TSTRIPPED;
+TUINT32 ScaleColour(TUINT32 a_uiColour, TFLOAT a_fScale)
+{
+    TFLOAT fR = (TFLOAT)(TINT)(a_uiColour >> 24) / 255.0f;
+    TFLOAT fG = (TFLOAT)(TINT)((a_uiColour >> 16) & 0xFF) / 255.0f;
+    TFLOAT fB = (TFLOAT)(TINT)((a_uiColour >> 8) & 0xFF) / 255.0f;
+    TFLOAT fA = (TFLOAT)(TINT)(a_uiColour & 0xFF) / 255.0f;
+    return PackColour(fR * a_fScale, fG * a_fScale, fB * a_fScale, fA);
+}
+
 void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScale)
 {
     T2GUITransform &rTransform = a_pElement->GetTransform();
