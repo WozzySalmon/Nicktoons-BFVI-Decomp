@@ -84,7 +84,8 @@ public:
     virtual void Unk89();
     virtual void Unk90();
     virtual void Unk91();
-    virtual void Unk92();
+    // The texture section of its icon (TUnk7F0785C0).
+    virtual const TCHAR *Unk92();
     virtual void Unk93();
     // Can it be hit (by a_iType) now?
     virtual TBOOL Unk94(TINT a_iType);
@@ -96,7 +97,9 @@ public:
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
-    TUINT8 m_aUnk170[0x340];
+    TUINT8 m_aUnk170[0x90];
+    TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
+    TUINT8 m_aUnk204[0x2AC];
     TINT m_iUnk4B0; // 0x4B0
 };
 

@@ -8993,3 +8993,14 @@ fn_7F07DB04	game/Unk7F07BFFC	7F07DB04	claude	2026-12-22	matched	from Unite's gam
 fn_7F07DB28	game/Unk7F07BFFC	7F07DB28	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
 Push__t6TStack2Z16TUnk7F07DDACItemi64RC16TUnk7F07DDACItem	game/Unk7F07BFFC	7F07DDAC	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
 Unk7F07DE4C__12TUnk7F07DB04PCce	game/Unk7F07BFFC	7F07DE4C	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+__12TUnk7F0785C0	game/Unk7F0785C0	7F0785C0	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+_._12TUnk7F0785C0	game/Unk7F0785C0	7F078730	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+SetIcon__12TUnk7F0785C0PCc	game/Unk7F0785C0	7F0787F4	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+SetOwner__12TUnk7F0785C0P13APlayerEntity	game/Unk7F0785C0	7F078930	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+UpdateShape__12TUnk7F0785C0f	game/Unk7F0785C0	7F078994	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+Tick__12TUnk7F0785C0f	game/Unk7F0785C0	7F078B08	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+UpdatePosition__12TUnk7F0785C0	game/Unk7F0785C0	7F078C18	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+Unk7F078E60__12TUnk7F0785C0f	game/Unk7F0785C0	7F078E60	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+Unk7F078E98__12TUnk7F0785C0f	game/Unk7F0785C0	7F078E98	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+SetArrowColour__12TUnk7F0785C0Ul	game/Unk7F0785C0	7F078EDC	claude	2026-12-22	matched	from Unite's game/Unk7F21B410
+ShowPictures__12TUnk7F0785C0i	game/Unk7F0785C0	7F078F14	claude	2026-12-22	matched	from Unite's game/Unk7F21B410

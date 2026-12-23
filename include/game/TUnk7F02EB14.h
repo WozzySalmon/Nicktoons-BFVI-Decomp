@@ -6,10 +6,17 @@
 #include "toshi/TSingleton.h"
 
 class TUnk7F030D20Data;
+class TVector2;
+class TVector4;
 
 class TUnk7F02EB14 : public TSingleton<TUnk7F02EB14> {
 public:
     void Unk7F030B7C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_7F030B7C");
+    // Where a point of the world is on the screen, kept within the margins.
+    // The result: 0 on the screen, 1 to 8 for the side or corner it is
+    // behind.
+    TINT Unk7F0303D8(const TVector4 &a_rcPosition, TVector2 &a_rvScreen, TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight,
+                     TFLOAT a_fBottom) __asm__("fn_7F0303D8");
     TUnk7F02EB14();
     virtual ~TUnk7F02EB14();
 

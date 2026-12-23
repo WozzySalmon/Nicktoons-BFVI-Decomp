@@ -35,8 +35,6 @@ public:
     TINT Unk7F0781AC(TINT a_iArg);
     TINT Unk7F0781C0(TINT a_iArg);
     TINT Unk7F077E4C(TUnk7F10E2B8Result *a_pResult);
-    void Unk7F078E98();
-    void Unk7F078F14(TINT a_iArg) __asm__("fn_7F078F14");
     TUINT32 m_uiUnk00;
     TUINT8 m_aUnk04[0x58];
     TUnk7F077C0CData *m_pUnk5C;
