@@ -7,6 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TTRB.h"
+#include "game/AInGameState.h"
 #include "game/AGameState.h"
 #include "game/TUnkStateMgr.h"
 #include "game/TUnk7F082750.h"
@@ -92,11 +93,6 @@ public:
 class TUnk7F089C1CDataEntry {
 public:
     TUINT8 m_aUnk00[0x1c];
-};
-
-class AInGameState {
-public:
-    static TClass ms_oClass;
 };
 
 class TUnk7F08BDB0Arg {

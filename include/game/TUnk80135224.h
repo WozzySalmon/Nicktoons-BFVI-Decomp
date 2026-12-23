@@ -20,7 +20,9 @@ struct TUnk80135224Data {
     TUnk7F071B74Style m_oUnk1C;       // 0x1C: a button in a prompt
     TUnk7F071B74Style m_oUnk34;       // 0x34
     TUnk7F071B74Style m_oUnk4C;       // 0x4C
-    TUINT8 m_aUnk64[0xAC - 0x64];
+    TUINT8 m_aUnk64[0x7C - 0x64];
+    TUnk7F071B74Style m_oUnk7C;       // 0x7C: the loading screen: the level's name,
+    TUnk7F071B74Style m_oUnk94;       // 0x94: and the hint
     TUnk7F071B74Style m_oUnkAC;       // 0xAC
     TUnk7F071B74Style m_oUnkC4;       // 0xC4
     TUnk7F071B74Style m_oUnkDC;       // 0xDC: the times of a bonus level
@@ -105,7 +107,9 @@ struct TUnk80135224Data {
     TBOOL m_bUnk75C;           // 0x75C: the other way round
     TFLOAT m_fUnk760;          // 0x760: how long a menu stays closed,
     TFLOAT m_fUnk764;          // 0x764: and open
-    TUINT8 m_aUnk768[0x778 - 0x768];
+    TUINT8 m_aUnk768[0x770 - 0x768];
+    TFLOAT m_fUnk770;          // 0x770: the loading screen: the level's name and
+    TFLOAT m_fUnk774;          // 0x774: the hint, from the bottom
     TFLOAT m_fUnk778;          // 0x778: the trophy viewer: the alpha of a trophy that isn't selected
     TFLOAT m_fUnk77C;          // 0x77C: and its scale,
     TFLOAT m_fUnk780;          // 0x780: and the scale of the selected one

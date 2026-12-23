@@ -40,6 +40,8 @@ public:
     void Unk7F0B0604() __asm__("fn_7F0B0604");
     void Unk7F0AFF8C() __asm__("fn_7F0AFF8C");
     void Unk7F0AF5E8(const TCHAR *a_szPath) __asm__("fn_7F0AF5E8");
+    // Whether the file has loaded.
+    TBOOL Unk7F0AF65C() __asm__("fn_7F0AF65C");
     void Unk7F0AF6E4(TINT a_iIndex) __asm__("fn_7F0AF6E4");
     TBOOL Unk7F0B04AC(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B04AC");
     // The player who won a round, or -1.

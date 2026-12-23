@@ -3,17 +3,13 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/AInGameState.h"
 #include "game/TUnkStateMgr.h"
 #include "game/AConfirmLoadLevelState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk7F086C1C.h"
-
-class AInGameState {
-public:
-    static TClass ms_oClass;
-};
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");

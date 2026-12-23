@@ -11813,3 +11813,28 @@ OnRemoval__17AInGamePauseState	game/Unk7F04EAB4	7F04F1A4	claude	2026-12-23	match
 ShowFinds__17AInGamePauseStatei	game/Unk7F04EAB4	7F04F3A0	claude	2026-12-23	matched	written with the GUI's classes
 AddBelow__17AInGamePauseStateP12TUnk7F18BD34T1	game/Unk7F04EAB4	7F04F6C8	claude	2026-12-23	matched	written with the GUI's classes
 StartFades__17AInGamePauseState	game/Unk7F04EAB4	7F04F7C4	claude	2026-12-23	matched	written with the GUI's classes
+OnInsertion__15ALoadLevelState	game/Unk7F040280	7F041170	claude	2026-12-23	parked	105 of 105 insns, about 63 differ: frame 8 bytes smaller (FRAMEGAP), and the two components are stored with base + index (stfsx) where ours walks pointers; 20 ways to write the loop tried
+Update__12TUnk7F03FFA4f	game/Unk7F03FFA4	7F040030	claude	2026-12-23	matched	written from its disassembly
+CreateTObject__15ALoadLevelState	game/Unk7F040280	7F04028C	claude	2026-12-23	matched	written from its disassembly
+CreateTObjectInPlace__15ALoadLevelStatePv	game/Unk7F040280	7F0402C8	claude	2026-12-23	matched	written from its disassembly
+__15ALoadLevelStatePCc	game/Unk7F040280	7F040300	claude	2026-12-23	matched	written from its disassembly
+GetPath__15ALoadLevelStatePCcR8TString8	game/Unk7F040280	7F0404A0	claude	2026-12-23	matched	written from its disassembly
+OnUpdate__15ALoadLevelStatef	game/Unk7F040280	7F0404DC	claude	2026-12-23	matched	written from its disassembly
+SetState__15ALoadLevelStateQ215ALoadLevelState5STATE	game/Unk7F040280	7F040DF0	claude	2026-12-23	matched	written from its disassembly
+OnRemoval__15ALoadLevelState	game/Unk7F040280	7F041314	claude	2026-12-23	matched	written from its disassembly
+IsTestLevel__15ALoadLevelStateRC8TString8	game/Unk7F040280	7F0413F4	claude	2026-12-23	matched	written from its disassembly
+IsBonusLevel__15ALoadLevelStateRC8TString8	game/Unk7F040280	7F0414E8	claude	2026-12-23	matched	written from its disassembly
+UpdateModels__15ALoadLevelStatef	game/Unk7F040280	7F041554	claude	2026-12-23	matched	written from its disassembly
+LoadTerrain__15ALoadLevelStatef	game/Unk7F040280	7F0415E0	claude	2026-12-23	matched	written from its disassembly
+LoadCameras__15ALoadLevelStatef	game/Unk7F040280	7F0416DC	claude	2026-12-23	matched	written from its disassembly
+UpdateNetwork__15ALoadLevelStatef	game/Unk7F040280	7F041770	claude	2026-12-23	matched	written from its disassembly
+CreatePicture__15ALoadLevelState	game/Unk7F040280	7F041884	claude	2026-12-23	matched	written from its disassembly
+GetPictureName__15ALoadLevelStatePc	game/Unk7F040280	7F041960	claude	2026-12-23	matched	written from its disassembly
+CreateTexts__15ALoadLevelState	game/Unk7F040280	7F0419DC	claude	2026-12-23	matched	written from its disassembly
+CreateModel__15ALoadLevelState	game/Unk7F040280	7F041B38	claude	2026-12-23	matched	written from its disassembly
+IsLevelWithoutCharacters__15ALoadLevelStatePCc	game/Unk7F040280	7F041CA4	claude	2026-12-23	matched	written from its disassembly
+FadeOutModel__15ALoadLevelStatef	game/Unk7F040280	7F041EC8	claude	2026-12-23	matched	written from its disassembly
+FadeOut__15ALoadLevelStatef	game/Unk7F040280	7F041F3C	claude	2026-12-23	matched	written from its disassembly
+GetTexts__15ALoadLevelStateRiT1	game/Unk7F040280	7F041FF0	claude	2026-12-23	matched	written from its disassembly
+RemoveAll__15ALoadLevelState	game/Unk7F040280	7F0420AC	claude	2026-12-23	matched	written from its disassembly
+PlayAnimation__15ALoadLevelStatePCc	game/Unk7F040280	7F04212C	claude	2026-12-23	matched	written from its disassembly

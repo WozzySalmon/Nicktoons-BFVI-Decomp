@@ -522,11 +522,17 @@ game/Unk7F03F09C.cpp:
 	.bss        start:0x800CB4C0 end:0x800CB4F0
 
 game/Unk7F03FFA4.cpp:
-	.vmtext     start:0x7F03FFA4 end:0x7F04229C
+	.vmtext     start:0x7F03FFA4 end:0x7F040280
+	.rodata     start:0x80049B90 end:0x80049BC0
+
+game/Unk7F040280.cpp:
+	.vmtext     start:0x7F040280 end:0x7F04229C
 	.ctors      start:0x7F1EB2B8 end:0x7F1EB2BC
 	.dtors      start:0x7F1EB808 end:0x7F1EB80C
-	.rodata     start:0x80049B90 end:0x8004A148
+	.rodata     start:0x80049BC0 end:0x8004A148
+	.data       start:0x8007C350 end:0x8007C360
 	.bss        start:0x800CB4F0 end:0x800CB520
+	.sdata      start:0x801351A0 end:0x801351B4 align:4
 
 game/Unk7F04229C.cpp:
 	.vmtext     start:0x7F04229C end:0x7F043448

@@ -894,6 +894,7 @@ config.libs = [
             Object(Matching, "game/Unk7F03D404.cpp"),
             Object(Matching, "game/Unk7F120160.cpp"),
             Object(NonMatching, "game/Unk7F03FFA4.cpp"),
+            Object(NonMatching, "game/Unk7F040280.cpp"),
             Object(Matching, "game/Unk7F04EAB4.cpp"),
             Object(Matching, "game/Unk7F15DC9C.cpp"),
             Object(Matching, "game/Unk7F058C0C.cpp"),

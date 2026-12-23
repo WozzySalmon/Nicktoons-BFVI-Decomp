@@ -12,7 +12,7 @@ public:
 
     TUINT8 m_aUnk00[0x18];
     TBOOL m_bUnk18; // 0x18: behind the world
-    TUINT8 m_aUnk1C[0x4];
+    TFLOAT m_fAlpha; // 0x1C
     TBOOL m_bUnk20; // 0x20: shown
 };
 

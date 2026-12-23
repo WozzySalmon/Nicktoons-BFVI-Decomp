@@ -55,6 +55,10 @@ public:
     TBOOL Unk7F089E9C() __asm__("fn_7F089E9C");
     TBOOL Unk7F08A040() __asm__("fn_7F08A040");
     void Unk7F08A7E8(TINT a_iValue) __asm__("fn_7F08A7E8");
+    // The number of the current level, or -1.
+    TINT Unk7F08A250() __asm__("fn_7F08A250");
+    void Unk7F08A2F8();
+    void Unk7F08890C() __asm__("fn_7F08890C");
     void Unk7F08BAA8() __asm__("fn_7F08BAA8");
     void Unk7F08BAE8() __asm__("Unk7F08BAE8__12TUnk7F086C1C");
     void Unk7F08BB20() __asm__("fn_7F08BB20");
@@ -79,9 +83,13 @@ public:
     TINT *m_piUnk144; // 0x144
     TUINT8 m_aUnk148[0x3D8 - 0x148];
     TINT m_iUnk3D8; // 0x3D8: the bonus level
-    TUINT8 m_aUnk3DC[0x42C - 0x3DC];
+    TUINT8 m_aUnk3DC[0x424 - 0x3DC];
+    TINT m_iUnk424; // 0x424
+    TUINT8 m_aUnk428[0x42C - 0x428];
     TINT m_iUnk42C; // 0x42C: 1 in a level
-    TUINT8 m_aUnk430[0x494 - 0x430];
+    TUINT8 m_aUnk430[0x48C - 0x430];
+    TINT m_iUnk48C; // 0x48C: the buttons don't work
+    TUINT8 m_aUnk490[0x494 - 0x490];
     TINT m_iUnk494; // 0x494
 };
 

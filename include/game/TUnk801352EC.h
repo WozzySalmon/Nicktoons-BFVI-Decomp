@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object at lbl_801352EC. Code in game/Unk7F08C1C8.cpp.
 class TUnk801352EC {
 public:
@@ -14,6 +16,10 @@ public:
     TBOOL Unk7F08DA14() __asm__("fn_7F08DA14");
     void Unk7F08E2F4() __asm__("fn_7F08E2F4");
     TBOOL Unk7F08DA74() __asm__("fn_7F08DA74");
+
+    // Loads the level's terrain (TFALSE: it has no collision).
+    TTRB *LoadTerrain(const TCHAR *a_szPath, TBOOL a_bCollision) __asm__("fn_7F08CED8");
+    void Unk7F08D334() __asm__("fn_7F08D334");
 
     TBOOL IsUnkC45C() const TSTRIPPED;
 

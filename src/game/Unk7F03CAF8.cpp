@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/AGameState.h"
+#include "game/AAutosaveWaitState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F07237C.h"
 #include "game/AAutosaveManager.h"
@@ -10,24 +10,6 @@
 #include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
-
-class AAutosaveWaitState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    AAutosaveWaitState();
-    virtual ~AAutosaveWaitState();
-
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    TUnk7F07237C m_oText; // 0x2C
-    TINT m_iOldMask; // 0x294
-};
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 

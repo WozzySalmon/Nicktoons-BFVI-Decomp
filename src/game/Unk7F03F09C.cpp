@@ -7,16 +7,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/AGameState.h"
+#include "game/AInGameState.h"
 
-class AInGameState {
-    TDECLARE_CLASS();
-
-public:
-    AInGameState() __asm__("fn_7F03F10C");
-
-    TUINT8 m_aUnk[0xac];
-};
 
 TClass *AInGameState::GetClass() const { return &ms_oClass; }
 TObject *AInGameState::CreateTObject() { return (TObject *)new AInGameState(); }

@@ -43,6 +43,8 @@ public:
     virtual TBOOL Unk7F029BF4() __asm__("fn_7F02DFB0");
     void Unk7F02D7FC(TFLOAT *a_pfOut, TBOOL a_bFlag);
     void Unk7F02AAD8() __asm__("fn_7F02AAD8");
+    // Loads the level's camera data.
+    void Unk7F02ADA0(const TCHAR *a_szFileName) __asm__("fn_7F02ADA0");
     void Unk7F02AFE0() __asm__("fn_7F02AFE0");
 
     TINT m_iUnk300;                    // 0x300
