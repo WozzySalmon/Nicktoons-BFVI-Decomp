@@ -1,5 +1,4 @@
 # Units with a stub source from tools/gen_class_stubs.py (NonMatching).
-game/Unk7F02205C.cpp
 game/Unk7F0232E0.cpp
 game/Unk7F03A040.cpp
 game/Unk7F03E53C.cpp

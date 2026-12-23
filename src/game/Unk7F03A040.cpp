@@ -7,6 +7,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/AWorldMaterialHAL.h"
 
 class AWorldShader {
 public:
@@ -30,15 +31,6 @@ public:
     AWorldShaderHAL() __asm__("fn_7F03A190");
 
     TUINT8 m_aUnk[0x10c];
-};
-
-class AWorldMaterialHAL {
-    TDECLARE_CLASS();
-
-public:
-    AWorldMaterialHAL() __asm__("fn_7F03A5E0");
-
-    TUINT8 m_aUnk[0x98];
 };
 
 class AWorldMeshHAL {

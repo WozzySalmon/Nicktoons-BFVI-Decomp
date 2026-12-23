@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/AJobQueue.h"
 #include "game/AGameState.h"
 #include "game/TUnk80135098.h"
 #include "game/GameWorld.h"
@@ -26,15 +27,9 @@ public:
     AScriptedCamera *m_pCamera;
 };
 
-class TUnk7F02218C {
-public:
-    void Unk7F02218C(TFLOAT a_fDelta) __asm__("fn_7F02218C");
-};
-
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F02218C *lbl_801350F0 __asm__("_9AJobQueue.ms_Instance");
 
 class AFlythroughState : public AGameState {
     TDECLARE_CLASS();
@@ -104,7 +99,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     lbl_8013530C->Unk7F090230(a_fDeltaTime);
     lbl_801355B0->Unk7F13BC4C(a_fDeltaTime);
     lbl_801355BC->Unk7F14500C(a_fDeltaTime);
-    lbl_801350F0->Unk7F02218C(a_fDeltaTime);
+    AJobQueue::GetInstance()->Update(a_fDeltaTime);
     lbl_80135248->Unk7F0767AC(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
 }

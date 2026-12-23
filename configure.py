@@ -875,8 +875,13 @@ config.libs = [
             Object(Matching, "game/Unk7F1355AC.cpp"),
             Object(Matching, "game/Unk7F133234.cpp"),
             Object(Matching, "game/Unk7F123C34.cpp"),
-            Object(NonMatching, "game/Unk7F159954.cpp"),
-            Object(NonMatching, "game/Unk7F15616C.cpp"),
+            Object(Matching, "game/Unk7F159954.cpp"),
+            Object(Matching, "game/ABuildPathJob.cpp"),
+            Object(Matching, "game/AProjectileBubble.cpp"),
+            Object(NonMatching, "game/AJob.cpp"),
+            Object(NonMatching, "game/AJobQueue.cpp"),
+            Object(Matching, "game/Unk7F022458.cpp"),
+            Object(Matching, "game/AKeyFrameLibraryManager.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -42,8 +42,8 @@ public:
     // Below 1 it is see-through.
     void SetOpacity(TFLOAT a_fOpacity)
     {
-        m_fOpacity = a_fOpacity;
         m_eFlags |= FLAGS_OPACITY;
+        m_fOpacity = a_fOpacity;
     }
 
     TBOOL IsSkeletonUpdateEnabled() const

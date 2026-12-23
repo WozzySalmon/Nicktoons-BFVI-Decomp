@@ -12,7 +12,7 @@
 #include "game/TUnk7F013714.h"
 #include "game/TUnk7F077878.h"
 #include "game/TUnk7F0CB7D4.h"
-#include "game/TUnk7F156288.h"
+#include "game/ABuildPathJobQueue.h"
 #include "game/TUnk80135120.h"
 #include "game/TUnk80135250.h"
 #include "game/TUnk80135254.h"
@@ -58,7 +58,7 @@ void Unk7F0C6230()
     new TUnk80135530();
     new TUnk80135120();
     new AAINetwork();
-    new TUnk7F156288();
+    new ABuildPathJobQueue();
     Unk7F07B40C();
     TUnk7F0C54F4 *pSystem = new TUnk7F0C54F4();
     TINT iCellsX = TMath::Round((fMax - fMin) / 16.0f);

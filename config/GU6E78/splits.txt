@@ -111,12 +111,27 @@ game/Unk7F021F64.cpp:
 	.rodata     start:0x800462F0 end:0x800463A8
 	.sbss       start:0x801361A8 end:0x801361AC
 
-game/Unk7F02205C.cpp:
-	.vmtext     start:0x7F02205C end:0x7F0232E0
+game/AJob.cpp:
+	.vmtext     start:0x7F02205C end:0x7F0220D4
+	.rodata     start:0x800463A8 end:0x800463F0
+
+game/AJobQueue.cpp:
+	.vmtext     start:0x7F0220D4 end:0x7F022458
+	.rodata     start:0x800463F0 end:0x80046420
+	.sdata      start:0x801350F0 end:0x801350F4
+
+game/Unk7F022458.cpp:
+	.vmtext     start:0x7F022458 end:0x7F022D20
+	.rodata     start:0x80046420 end:0x80046460
+	.sdata      start:0x801350F4 end:0x801350F8
+
+game/AKeyFrameLibraryManager.cpp:
+	.vmtext     start:0x7F022D20 end:0x7F0232E0
 	.ctors      start:0x7F1EB248 end:0x7F1EB24C
 	.dtors      start:0x7F1EB798 end:0x7F1EB79C
-	.rodata     start:0x800463A8 end:0x800464B8
+	.rodata     start:0x80046460 end:0x800464B8
 	.bss        start:0x800ADB60 end:0x800ADB90
+	.sdata      start:0x801350F8 end:0x801350FC
 
 game/Unk7F0232E0.cpp:
 	.vmtext     start:0x7F0232E0 end:0x7F024474
@@ -2378,11 +2393,15 @@ game/Unk7F153938.cpp:
 	.sdata      start:0x80135624 end:0x80135630 align:4
 	.sbss       start:0x801362FC end:0x80136300
 
-game/Unk7F15616C.cpp:
-	.vmtext     start:0x7F15616C end:0x7F156850
+game/ABuildPathJob.cpp:
+	.vmtext     start:0x7F15616C end:0x7F156520
+	.rodata     start:0x80070CF0 end:0x80070D58
+
+game/AProjectileBubble.cpp:
+	.vmtext     start:0x7F156520 end:0x7F156850
 	.ctors      start:0x7F1EB63C end:0x7F1EB640
 	.dtors      start:0x7F1EBB48 end:0x7F1EBB4C
-	.rodata     start:0x80070CF0 end:0x80070E18
+	.rodata     start:0x80070D58 end:0x80070E18
 	.bss        start:0x800CF3D0 end:0x800CF400
 
 game/Unk7F156850.cpp:

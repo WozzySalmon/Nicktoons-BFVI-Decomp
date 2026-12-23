@@ -22,6 +22,8 @@ public:
     virtual void Begin() = 0;
 
     TBOOL IsReady() const TSTRIPPED;
+    TBOOL IsDone() const TSTRIPPED;
+    void ClearFlags() TSTRIPPED;
 
     TUINT8 m_uiFlags; // 0x8
     // 0xC: vtable
@@ -30,6 +32,16 @@ public:
 inline TBOOL AJob::IsReady() const
 {
     return m_uiFlags & FLAG_Ready;
+}
+
+inline TBOOL AJob::IsDone() const
+{
+    return m_uiFlags & FLAG_Done;
+}
+
+inline void AJob::ClearFlags()
+{
+    m_uiFlags = 0;
 }
 
 #endif

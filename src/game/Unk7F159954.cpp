@@ -12,7 +12,6 @@
 #include "game/APlayerEntity.h"
 #include "game/ASavageCabbage.h"
 #include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F0909E0.h"
 #include "game/TUnk7F1636E4.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMath.h"
@@ -58,6 +57,9 @@ public:
 };
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
+
+// After the class: the copy of its table comes before the class's.
+#include "game/TUnk7F0909E0.h"
 
 TDEFINE_CLASS(AProjectileSavageCabbage, AGenericProjectile, 0x10000, 16);
 

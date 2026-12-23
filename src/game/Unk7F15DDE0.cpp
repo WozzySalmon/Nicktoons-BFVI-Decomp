@@ -31,7 +31,7 @@ PROJECTILE_CLASS(TUnk7F168020, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileCoconutNuke, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileEctoBolt, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, ());
-PROJECTILE_CLASS(AProjectileBubble, 0x2e0, () __asm__("fn_7F156590"));
+PROJECTILE_CLASS(AProjectileBubble, 0x2e0, () __asm__("__17AProjectileBubble"));
 PROJECTILE_CLASS(AProjectileGroundEruption, 0x710, (const TCHAR *a_szEffect, TINT a_iUnk));
 PROJECTILE_CLASS(AProjectileOozeSpit, 0x2e0, () __asm__("__19AProjectileOozeSpit"));
 PROJECTILE_CLASS(AProjectileDebris, 0x300, ());

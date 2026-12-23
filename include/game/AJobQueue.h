@@ -3,23 +3,31 @@
 
 #include "game/AJob.h"
 
-// A queue of jobs run one at a time (OpenToshi's). The instance builds the
-// paths of the AI (ABuildPathJobQueue).
+// A queue of jobs run one at a time (OpenToshi's), 0x20 bytes. The instance
+// builds the paths of the AI (ABuildPathJobQueue). Code in
+// game/AJobQueue.cpp.
 class AJobQueue {
 public:
-    AJobQueue() __asm__("fn_7F0220D4");
+    AJobQueue();
     virtual ~AJobQueue();
+    virtual void InitFreeLists() = 0;
 
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F02218C");
+    void DestroyFreeLists();
+    void Update(TFLOAT a_fDeltaTime);
     // Gives a finished (or running) job back to the free list.
-    void RemoveJob(AJob *a_pJob) __asm__("fn_7F0222D8");
+    void RemoveJob(AJob *a_pJob);
 
-    static AJobQueue *GetInstance() { return ms_Instance; }
+    static AJobQueue *GetInstance() TSTRIPPED;
 
     static AJobQueue *ms_Instance;
 
-    TUINT8 m_aUnk00[0x1C];
+    T2DList<AJob> m_FreeJobs;    // 0x0
+    T2DList<AJob> m_PendingJobs; // 0x8
+    T2DList<AJob> m_DoneJobs;    // 0x10: until their owner calls SetDone
+    AJob *m_pCurrentJob;         // 0x18
     // 0x1C: vtable
 };
+
+inline AJobQueue *AJobQueue::GetInstance() { return ms_Instance; }
 
 #endif

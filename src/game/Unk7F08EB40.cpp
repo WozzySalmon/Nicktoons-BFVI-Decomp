@@ -150,7 +150,7 @@ void TUnk7F090230::Unk7F090254()
 
 class TUnk7F0227B4Mgr {
 public:
-    void Unk7F0227B4(TINT16 a_iUnk) __asm__("fn_7F0227B4");
+    void Unk7F0227B4(TINT16 a_iUnk) __asm__("RemoveModel__12TUnk7F022458i");
 };
 
 extern TUnk7F0227B4Mgr *lbl_801350F4 __asm__("lbl_801350F4");

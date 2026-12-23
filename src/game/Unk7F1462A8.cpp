@@ -3,6 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
 #include "game/AAINavigator.h"
+#include "game/ABuildPathJobQueue.h"
 #include "game/AAINode.h"
 #include "game/AAIPath.h"
 #include "game/AAIPathFinder.h"
@@ -337,19 +338,10 @@ TBOOL AAINavigator::GetEndGoal(TVector4 &a_rvOutGoal)
     return TTRUE;
 }
 
-// The queue of the path build jobs (OpenToshi's ABuildPathJobQueue).
-class TUnk7F156340 {
-public:
-    ABuildPathJob *AddNewJob(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius,
-                    TBOOL a_bUnk, const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer) __asm__("fn_7F156340");
-};
-
-extern TUnk7F156340 *lbl_801350F0 __asm__("_9AJobQueue.ms_Instance");
-
 ABuildPathJob *AAINavigator::BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
                               const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer)
 {
-    return lbl_801350F0->AddNewJob(this, a_rvStart, a_rvGoal, a_fRadius, a_bUnk, a_pFacing, a_eGroundGoal, a_eDoubleBuffer);
+    return ABuildPathJobQueue::GetBuildPathJobQueue()->AddNewJob(this, a_rvStart, a_rvGoal, a_fRadius, a_bUnk, a_pFacing, a_eGroundGoal, a_eDoubleBuffer);
 }
 
 void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, const TVector4 *a_pFacing)
