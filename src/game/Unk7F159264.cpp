@@ -18,7 +18,7 @@ public:
 
     virtual void Unk03(void *a_pArg) __asm__("fn_7F159378");
     virtual void Unk04(float a_fValue) __asm__("fn_7F1593BC");
-    virtual void Unk06() __asm__("fn_7F1593DC");
+    virtual void Unk06(void *a_pUnk) __asm__("fn_7F1593DC");
     virtual void Unk07(void *a_pArg) __asm__("fn_7F1593FC");
     virtual void Unk09(void *a_pArg) __asm__("fn_7F159430");
 
@@ -46,7 +46,7 @@ void AProjectilePeeler::Reset() { AGenericProjectile::Unk05(1); }
 
 void AProjectilePeeler::Unk04(float a_fValue) { AGenericProjectile::Unk04(a_fValue); }
 
-void AProjectilePeeler::Unk06() { Reset(); }
+void AProjectilePeeler::Unk06(void *a_pUnk) { Reset(); }
 
 void AProjectilePeeler::Unk07(void *a_pArg)
 {

@@ -1,21 +1,16 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AProjectileTurretOoze: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F168488-0x7F1686A8: AProjectileTurretOoze, the ooze a turret fires.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AProjectileTurretMissile.h"
 
-class AProjectileTurretOoze {
+class AProjectileTurretOoze : public AProjectileTurretMissile {
     TDECLARE_CLASS();
 
 public:
-    AProjectileTurretOoze() __asm__("fn_7F1684F8");
+    AProjectileTurretOoze();
 
-    TUINT8 m_aUnk[0x2ec];
+    virtual void Unk06(void *a_pUnk);
 };
 
 TClass *AProjectileTurretOoze::GetClass() const { return &ms_oClass; }
@@ -26,3 +21,15 @@ void AProjectileTurretOoze::DeinitialiseClass() {}
 TClass AProjectileTurretOoze::ms_oClass("AProjectileTurretOoze", &AProjectileTurretMissile::ms_oClass, AProjectileTurretOoze::CreateTObject, AProjectileTurretOoze::CreateTObjectInPlace,
                        AProjectileTurretOoze::InitialiseClass, AProjectileTurretOoze::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileTurretOoze), 16);
+
+AProjectileTurretOoze::AProjectileTurretOoze()
+    : AProjectileTurretMissile(14, TNULL, 0.3f)
+{
+}
+
+void AProjectileTurretOoze::Unk06(void *a_pUnk)
+{
+    m_fUnk60 = 0.5f;
+    Unk7F15D7C0((TVector4 *)((TUINT8 *)a_pUnk + 0x10));
+    Unk11();
+}

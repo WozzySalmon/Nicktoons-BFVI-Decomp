@@ -23,7 +23,7 @@ public:
 
     virtual void Unk03(void *a_pUnk) __asm__("fn_7F157A4C");
     virtual void Unk04(TFLOAT a_fDeltaTime) __asm__("fn_7F157AE0");
-    virtual void Unk06() __asm__("fn_7F157B00");
+    virtual void Unk06(void *a_pUnk) __asm__("fn_7F157B00");
 
     void Unk7F157AA0(TINT a_iUnk) __asm__("fn_7F157AA0");
     void Unk7F157AA4() __asm__("fn_7F157AA4");
@@ -82,7 +82,7 @@ void AProjectileDebris::Unk04(TFLOAT a_fDeltaTime)
     AGenericProjectile::Unk04(a_fDeltaTime);
 }
 
-void AProjectileDebris::Unk06()
+void AProjectileDebris::Unk06(void *a_pUnk)
 {
     if (m_iUnk2E0 <= 1) {
         TVector4 vDirection = m_vUnk30;

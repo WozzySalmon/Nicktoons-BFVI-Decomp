@@ -15,7 +15,7 @@ public:
     virtual ~AProjectileTurretMissile();
     virtual void Unk03(void *a_pUnk) __asm__("fn_7F15B648");
     virtual void Unk04(TFLOAT a_fDeltaTime);
-    virtual void Unk06();
+    virtual void Unk06(void *a_pUnk);
     virtual void Unk07(void *a_pUnk);
     virtual void Unk08(void *a_pUnk);
     virtual void Unk09(void *a_pUnk);

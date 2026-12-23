@@ -3,6 +3,7 @@
 
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F0CFlags.h"
 
 struct TUnk7F116E94Params;
 class TVector4;
@@ -44,7 +45,7 @@ public:
     virtual void Unk9();
     virtual void Unk10();
     virtual void Unk11();
-    virtual void Unk12();
+    virtual void Unk12(const TVector4 &a_rcPosition);
     virtual void Unk13();
     virtual void Unk14();
     virtual void Unk15();
@@ -72,7 +73,7 @@ public:
     virtual void Unk37();
     virtual void Unk38();
     virtual void Unk39();
-    virtual void Unk40();
+    virtual void *Unk40();
     virtual void Unk41();
     virtual void Unk42();
     virtual void Unk43();
@@ -118,7 +119,9 @@ public:
 
     TUINT8 m_aUnk04[0xC];
     TMatrix44 m_oMatrix; // 0x10
-    TUINT8 m_aUnk50[0xD0];
+    TUINT8 m_aUnk50[0x20];
+    TUnk7F0CFlags *m_pUnk70; // 0x70
+    TUINT8 m_aUnk74[0xAC];
     TINT m_iUnk120; // 0x120
 };
 

@@ -31,7 +31,16 @@ private:
     TUINT8 m_aUnk00[4]; // 0x0
     TINT m_iCount;      // 0x4
     TEntry *m_pEntries; // 0x8
-    TUINT8 m_aUnk0C[4]; // 0xc
+    TUINT8 m_aUnk0C[0x14]; // 0xc
+
+public:
+    struct TPair {
+        TINT m_iUnk0;
+        TINT m_iUnk4;
+    };
+
+    TINT m_iPairCount;  // 0x20
+    TPair *m_pPairs;    // 0x24
 };
 
 #endif

@@ -1,28 +1,19 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AProjectileTurretCrystal: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F168020-0x7F168098: TUnk7F168020, the ball a sand grunt throws.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/AProjectileTurretMissile.h"
+#include "game/TUnk7F158A78.h"
 
-class AProjectileTurretCrystal {
-    TDECLARE_CLASS();
-
+// The ball a sand grunt throws.
+class TUnk7F168020 : public TUnk7F158A78 {
 public:
-    AProjectileTurretCrystal() __asm__("fn_7F168108");
-
-    TUINT8 m_aUnk[0x2ec];
+    TUnk7F168020();
+    virtual ~TUnk7F168020();
 };
 
-TClass *AProjectileTurretCrystal::GetClass() const { return &ms_oClass; }
-TObject *AProjectileTurretCrystal::CreateTObject() { return (TObject *)new AProjectileTurretCrystal(); }
-TObject *AProjectileTurretCrystal::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AProjectileTurretCrystal(); }
-void AProjectileTurretCrystal::InitialiseClass() {}
-void AProjectileTurretCrystal::DeinitialiseClass() {}
-TClass AProjectileTurretCrystal::ms_oClass("AProjectileTurretCrystal", &AProjectileTurretMissile::ms_oClass, AProjectileTurretCrystal::CreateTObject, AProjectileTurretCrystal::CreateTObjectInPlace,
-                       AProjectileTurretCrystal::InitialiseClass, AProjectileTurretCrystal::DeinitialiseClass, 0x10000,
-                       sizeof(AProjectileTurretCrystal), 16);
+TUnk7F168020::TUnk7F168020()
+    : TUnk7F158A78(0, "sandgrunt_ball.trb")
+{
+}
+
+TUnk7F168020::~TUnk7F168020() {}

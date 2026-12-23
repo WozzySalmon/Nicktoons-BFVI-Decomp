@@ -12,6 +12,7 @@ public:
     TBOOL Unk7F09350C(const TCHAR *a_szName) __asm__("fn_7F09350C");
     void Unk7F093670(const TMatrix44 &a_rcMatrix) __asm__("fn_7F093670");
     void Unk7F0938E0(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0938E0");
+    void Unk7F0939D0() __asm__("fn_7F0939D0");
     void Unk7F093A6C() __asm__("fn_7F093A6C");
     void Unk7F093CCC(TFLOAT a_fDeltaTime) __asm__("fn_7F093CCC");
 

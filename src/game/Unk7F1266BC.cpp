@@ -1,60 +1,42 @@
-// Registers class APropQuicksand.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F1266BC-0x7F126C48: APropQuicksand, which swallows players and sand or rock monsters.
 #include <new>
 #include "toshi/TObject.h"
-#include "toshi/TVector4.h"
-#include "game/TUnk7F0CFlags.h"
+#include "toshi/TMath.h"
+#include "game/AInvisibleEntity.h"
 #include "game/ASandMonster.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F0C9A40Target.h"
 #include "game/TUnk7F0CB7D4.h"
+#include "game/TUnk7F0CFlags.h"
 
-struct TUnk7F1269CMsg {
-    TINT m_iType;
-    void *m_pData;
+class APropQuicksand : public AInvisibleEntity, public TUnk7F0CB7D4 {
+    TDECLARE_CLASS();
 
-    TUnk7F1269CMsg(TINT a_iType, void *a_pData)
-        : m_iType(a_iType)
-        , m_pData(a_pData)
+public:
+    APropQuicksand();
+    virtual ~APropQuicksand();
+
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F0C27F4();
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+
+    TINT Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale);
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
+
+    TUINT8 m_aUnkA8[0x8];
+    TBOOL m_bSolid;       // 0xB0
+    TFLOAT m_fSolidTime;  // 0xB4
+    TFLOAT m_fTimeLeft;   // 0xB8
+    TUINT8 m_aUnkBC[0x4];
+};
+
+struct TPacket : public AEntityIOPacket {
+    TPacket(TINT a_iType, void *a_pData)
     {
+        m_iUnk0 = a_iType;
+        m_pUnk4 = a_pData;
     }
-};
-
-class TUnk7F0CB7D4Base {
-public:
-    void *m_pUnk0;
-};
-
-class AInvisibleEntity : public TObject {
-public:
-    static TClass ms_oClass;
-
-    AInvisibleEntity() __asm__("fn_7F0C95A4");
-    virtual ~AInvisibleEntity();
-
-    virtual void Slot3(TFLOAT a_fVal) __asm__("fn_7F0C210C");
-    virtual void Slot4() __asm__("OnLODChanging__11ABaseEntityi");
-    virtual void Slot5() __asm__("fn_7F0C211C");
-    virtual void Slot6() __asm__("PostCreate__11ABaseEntity");
-    virtual void Slot7() __asm__("Destroy__11ABaseEntity");
-    virtual void Slot8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Slot9(void *a_pUnk) __asm__("fn_7F0C23A4");
-    virtual void Slot10() __asm__("fn_7F0C27FC");
-    virtual void Slot11() __asm__("fn_7F0C2808");
-    virtual void Slot12() __asm__("fn_7F0C9724");
-    virtual void Slot13() __asm__("fn_7F0C2870");
-    virtual void Slot14() __asm__("fn_7F0C97F4");
-    virtual void Slot15() __asm__("GetModelComponent__11ABaseEntity");
-    virtual void Slot16() __asm__("Unk7F0C2920__11ABaseEntity");
-    virtual void Slot17() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual void Slot18() __asm__("Unk7F0C2930__11ABaseEntity");
-    virtual void Slot19(AInvisibleEntity *a_pEntity, const TUnk7F1269CMsg &a_rMsg) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-
-    TUINT8 m_aUnk04[0x3c];
-    TVector4 m_vUnk40;
-    TVector4 m_vUnk50;
-    TUINT8 m_aUnk60[0x0c];
-    TFLOAT m_fUnk6C;
-    TUnk7F0CFlags *m_pUnk70;
-    TUINT8 m_aUnk74[0x2c];
 };
 
 class ARockMonster : public AInvisibleEntity {
@@ -63,23 +45,6 @@ public:
 
     TFLOAT Unk7F0DEF90();
     void Unk7F0DEFA0() __asm__("Unk7F0DEFA0__12ARockMonster");
-};
-
-class APropQuicksand : public AInvisibleEntity, public TUnk7F0CB7D4 {
-    TDECLARE_CLASS();
-
-public:
-    APropQuicksand() __asm__("fn_7F12672C");
-    virtual ~APropQuicksand();
-    virtual void Slot19(AInvisibleEntity *a_pEntity, const TUnk7F1269CMsg &a_rMsg) __asm__("HandleEntityIO__14APropQuicksandP11ABaseEntityRC15AEntityIOPacket");
-
-    TINT Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale) __asm__("fn_7F1268FC");
-
-    TUINT8 m_aUnkA8[8];
-    TINT m_iUnkB0;
-    TFLOAT m_fUnkB4;
-    TFLOAT m_fUnkB8;
-    TUINT8 m_aUnkBC[4];
 };
 
 TClass *APropQuicksand::GetClass() const { return &ms_oClass; }
@@ -91,33 +56,83 @@ TClass APropQuicksand::ms_oClass("APropQuicksand", &AInvisibleEntity::ms_oClass,
                        APropQuicksand::InitialiseClass, APropQuicksand::DeinitialiseClass, 0x10000,
                        sizeof(APropQuicksand), 16);
 
-void APropQuicksand::Slot19(AInvisibleEntity *a_pEntity, const TUnk7F1269CMsg &a_rMsg)
+APropQuicksand::APropQuicksand()
+    : m_bSolid(TFALSE), m_fSolidTime(0.0f), m_fTimeLeft(0.0f)
 {
-    if (a_rMsg.m_iType != 3) {
+}
+
+APropQuicksand::~APropQuicksand() {}
+
+void APropQuicksand::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    a_pProperties->Unk7F0C8E44(&m_fSolidTime, "SolidTime");
+    m_iUnk60 = 2;
+    Unk7F0C9A40()->m_iUnk8C = 2;
+}
+
+void APropQuicksand::Unk7F0C27F4()
+{
+    TUnk7F0CB7D4::Unk7F0C27F4();
+}
+
+void APropQuicksand::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    if (m_bSolid == TTRUE && !(m_fTimeLeft <= 0.0f)) {
+        m_fTimeLeft -= a_fDeltaTime;
+        if (!(m_fTimeLeft > 0.0f))
+            m_bSolid = TFALSE;
+    }
+}
+
+// If a_pEntity is well inside the box, the sand goes solid for a while.
+TINT APropQuicksand::Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
+{
+    const TVector4 &rSize = m_vUnk50;
+    const TVector4 &rOther = a_pEntity->m_vUnk50;
+    TFLOAT fX = TMath::Abs(m_vUnk40.x - a_pEntity->m_vUnk40.x);
+    TFLOAT fZ = TMath::Abs(m_vUnk40.z - a_pEntity->m_vUnk40.z);
+    if (!(fX >= rSize.x - a_fScale * rOther.x) && !(fZ >= rSize.z - a_fScale * rOther.z)) {
+        Unk7F0CBAC4(this);
+        m_bSolid = TTRUE;
+        m_fTimeLeft = m_fSolidTime;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    if (a_rPacket.m_iUnk0 != 3)
+        return;
+
+    AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
+    if ((pEntity->m_pUnk70->m_uFlags & 0x10) != 0) {
+        ABaseEntity *pThis = (ABaseEntity *)(AInvisibleEntity *)this;
+        pEntity->HandleEntityIO(pThis, TPacket(0x11, TNULL));
+        pEntity->HandleEntityIO(pThis, TPacket(0x12, TNULL));
+        pEntity->HandleEntityIO(pThis, TPacket(0x1b, TNULL));
         return;
     }
-    if ((a_pEntity->m_pUnk70->m_uFlags & 0x10) != 0) {
-        a_pEntity->Slot19(this, TUnk7F1269CMsg(0x11, TNULL));
-        a_pEntity->Slot19(this, TUnk7F1269CMsg(0x12, TNULL));
-        a_pEntity->Slot19(this, TUnk7F1269CMsg(0x1b, TNULL));
+    if (m_bSolid != 0)
         return;
-    }
-    if (m_iUnkB0 != 0) {
-        return;
-    }
     TClass *pSandClass = &ASandMonster::ms_oClass;
-    if (a_pEntity->GetClass()->IsA(pSandClass)) {
-        TFLOAT fScale = ((ASandMonster *)a_pEntity)->Unk7F0D7D38();
-        if (Unk7F1268FC(a_pEntity, fScale) == 1) {
-            ((ASandMonster *)a_pEntity)->Unk7F0D8BD4();
+    if (pEntity->GetClass()->IsA(pSandClass)) {
+        TFLOAT fScale = ((ASandMonster *)pEntity)->Unk7F0D7D38();
+        if (Unk7F1268FC(pEntity, fScale) == 1) {
+            ((ASandMonster *)pEntity)->Unk7F0D8BD4();
         }
     } else {
         TClass *pRockClass = &ARockMonster::ms_oClass;
-        if (a_pEntity->GetClass()->IsA(pRockClass)) {
-            TFLOAT fScale = ((ARockMonster *)a_pEntity)->Unk7F0DEF90();
-            if (Unk7F1268FC(a_pEntity, fScale) == 1) {
-                ((ARockMonster *)a_pEntity)->Unk7F0DEFA0();
+        if (pEntity->GetClass()->IsA(pRockClass)) {
+            TFLOAT fScale = ((ARockMonster *)pEntity)->Unk7F0DEF90();
+            if (Unk7F1268FC(pEntity, fScale) == 1) {
+                ((ARockMonster *)pEntity)->Unk7F0DEFA0();
             }
         }
     }
 }
+
+TFLOAT APropQuicksand::UnkStripped() { return -1.0f; }

@@ -22,7 +22,7 @@ public:
     AProjectileSeedPod(TINT a_iUnk);
     virtual ~AProjectileSeedPod();
 
-    virtual void Unk06() __asm__("fn_7F15AC88");
+    virtual void Unk06(void *a_pUnk) __asm__("fn_7F15AC88");
     virtual void Unk08(void *a_pUnk) __asm__("fn_7F15AF70");
 
     TFLOAT m_fUnk2E0;      // 0x2E0

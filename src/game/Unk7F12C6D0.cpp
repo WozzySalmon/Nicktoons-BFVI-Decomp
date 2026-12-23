@@ -2,17 +2,13 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "game/AInvisibleEntity.h"
+#include "game/TUnk7F0C9A40Target.h"
 #include "game/TUnk7F0CFlags.h"
 
 class TUnk7F069E78 {
 public:
     void Unk7F0C8EF8(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
     void Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
-};
-
-struct TUnk7F0C9A40Target {
-    TUINT8 m_aUnk00[0x8c];
-    TINT m_iUnk8C;
 };
 
 class TUnk7F0CVolumeEntity {

@@ -28,7 +28,9 @@ public:
     TINT m_iUnkB0;
     TUINT8 m_aUnkB4[0x0c];
     TFLOAT m_fUnkC0;
-    TUINT8 m_aUnkC4[0x60];
+    TUINT8 m_aUnkC4[0x18];
+    void *m_pUnkDC; // 0xDC: what set it off
+    TUINT8 m_aUnkE0[0x44];
     TINT m_iUnk124;
     TUINT8 m_aUnk128[8];
 };

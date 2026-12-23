@@ -82,7 +82,7 @@ void AProjectileTurretMissile::Unk04(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileTurretMissile::Unk06()
+void AProjectileTurretMissile::Unk06(void *a_pUnk)
 {
     Unk11();
 }

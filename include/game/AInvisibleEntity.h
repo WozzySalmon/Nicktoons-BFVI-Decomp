@@ -1,6 +1,7 @@
 #ifndef GAME_AINVISIBLEENTITY_H
 #define GAME_AINVISIBLEENTITY_H
 
+#include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "game/AEntityIOPacket.h"
@@ -20,7 +21,7 @@ public:
     virtual ~AInvisibleEntity();
 
     virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F0C210C");
-    virtual void Unk7F0C27F0() __asm__("OnLODChanging__11ABaseEntityi");
+    virtual void Unk7F0C27F0(TINT a_iUnk) __asm__("OnLODChanging__11ABaseEntityi");
     virtual void Unk7F0C211C() __asm__("fn_7F0C211C");
     virtual void Unk7F0C27F4() __asm__("PostCreate__11ABaseEntity");
     virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
@@ -28,7 +29,7 @@ public:
     virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps) __asm__("fn_7F0C23A4");
     virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
     virtual void Unk7F0C2808() __asm__("fn_7F0C2808");
-    virtual void Unk7F0C9724() __asm__("fn_7F0C9724");
+    virtual void Unk7F0C9724(const TVector4 &a_rcPosition) __asm__("fn_7F0C9724");
     virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
     virtual void Unk7F0C97F4() __asm__("fn_7F0C97F4");
     virtual void Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
@@ -53,9 +54,14 @@ public:
     virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
 
+    // The transform at 0x10 (m_vUnk40 is its last row).
+    TMatrix44 &GetMatrix() { return *(TMatrix44 *)(m_aUnk04 + 0xC); }
+
     TUINT8 m_aUnk04[0x3c];      // 0x04..0x3f
     TVector4 m_vUnk40;          // 0x40..0x4f
-    TUINT8 m_aUnk50[0x1c];      // 0x50..0x6b
+    TVector4 m_vUnk50;          // 0x50..0x5f
+    TINT m_iUnk60;              // 0x60
+    TUINT8 m_aUnk64[0x8];       // 0x64..0x6b
     TFLOAT m_fUnk6C;            // 0x6c
     TUnk7F0CFlags *m_pUnk70;    // 0x70
     TString8 *m_pUnk74;         // 0x74

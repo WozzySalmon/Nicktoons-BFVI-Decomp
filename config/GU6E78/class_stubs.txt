@@ -35,18 +35,15 @@ game/Unk7F11F360.cpp
 game/Unk7F123C34.cpp
 game/Unk7F126C48.cpp
 game/Unk7F127964.cpp
-game/Unk7F128080.cpp
 game/Unk7F129480.cpp
 game/Unk7F12D094.cpp
 game/Unk7F12E5FC.cpp
-game/Unk7F130970.cpp
 game/Unk7F130E24.cpp
 game/Unk7F133234.cpp
 game/Unk7F1344F4.cpp
 game/Unk7F1355AC.cpp
 game/Unk7F137578.cpp
 game/Unk7F139114.cpp
-game/Unk7F139820.cpp
 game/Unk7F139C48.cpp
 game/Unk7F142298.cpp
 game/Unk7F144148.cpp
@@ -59,5 +56,3 @@ game/Unk7F159954.cpp
 game/Unk7F15A74C.cpp
 game/Unk7F162148.cpp
 game/Unk7F1648D0.cpp
-game/Unk7F168020.cpp
-game/Unk7F168488.cpp
