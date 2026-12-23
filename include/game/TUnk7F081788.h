@@ -5,6 +5,7 @@
 #include "toshi/T2Vector.h"
 #include "toshi/TVector4.h"
 
+
 class ACollisionFunctor;
 class TModel;
 class TModelCollisionData;

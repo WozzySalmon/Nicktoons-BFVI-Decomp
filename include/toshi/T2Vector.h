@@ -57,6 +57,8 @@ public:
 
     TINT Size() const;
     TBOOL IsEmpty() const;
+    // How many it can hold.
+    TINT GetMaxSize() const;
     // Clears every item, then the count (AParticleEmitterType's affectors).
     void Clear();
     T *PushBack();
@@ -162,6 +164,18 @@ void T2Vector<T, MaxSize>::PopBack()
 {
     m_iNumElements--;
     m_aItems[m_iNumElements] = T();
+}
+
+template <class T, TINT MaxSize>
+TINT T2Vector<T, MaxSize>::GetMaxSize() const
+{
+    return MaxSize;
+}
+
+template <class T, TINT MaxSize>
+T *T2Vector<T, MaxSize>::PushBack()
+{
+    return &m_aItems[m_iNumElements++];
 }
 
 template <class T, TINT MaxSize>

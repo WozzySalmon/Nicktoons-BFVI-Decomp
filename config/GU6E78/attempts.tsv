@@ -9294,3 +9294,41 @@ fn_7F0CC3F0	game/Unk7F0CBD78	7F0CC3F0	claude	2026-12-23	matched	Written from the
 fn_7F0CC3F8	game/Unk7F0CBD78	7F0CC3F8	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
 fn_7F0CC400	game/Unk7F0CBD78	7F0CC400	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
 fn_7F0CC408	game/Unk7F0CBD78	7F0CC408	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
+fn_7F0C9AA0	game/Unk7F0C9AA0	7F0C9AA0	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0C9FFC	game/Unk7F0C9AA0	7F0C9FFC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CA0B8	game/Unk7F0C9AA0	7F0CA0B8	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+PopBack__t8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0C9AA0	7F0CA680	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+GetMaxSize__Ct8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0C9AA0	7F0CA6EC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+PushBack__t8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0C9AA0	7F0CA6F4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+_._12TUnk7F0CA710	game/Unk7F0C9AA0	7F0CA710	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+HitNonSolidObject__12TUnk7F0CA710P12TUnk7F082750	game/Unk7F0C9AA0	7F0CA744	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CA7B4__FP11ACharEntityRC8TVector4R8TVector4	game/Unk7F0C9AA0	7F0CA7B4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+_._12TUnk7F0CA7E8	game/Unk7F0C9AA0	7F0CA7E8	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+PreFilterSweptAABBPoly__12TUnk7F0CA7E8RC8TVector4PC8TVector4	game/Unk7F0C9AA0	7F0CA81C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+HitGroup__12TUnk7F0CA7E8RC8TString8i	game/Unk7F0C9AA0	7F0CA89C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+HitNonSolidObject__12TUnk7F0CA7E8P12TUnk7F082750	game/Unk7F0C9AA0	7F0CA8C4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+GetClass__C5AProp	game/AProp	7F0CA934	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+CreateTObject__5AProp	game/AProp	7F0CA940	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+CreateTObjectInPlace__5APropPv	game/AProp	7F0CA948	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+InitialiseClass__5AProp	game/AProp	7F0CA950	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+DeinitialiseClass__5AProp	game/AProp	7F0CA954	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+__5AProp	game/AProp	7F0CA958	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+_._5AProp	game/AProp	7F0CA9BC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CAA60__5AProp	game/AProp	7F0CAA60	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CAA80	game/AProp	7F0CAA80	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CAAF0__5AProp	game/AProp	7F0CAAF0	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CAB14	game/AProp	7F0CAB14	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CAB64	game/AProp	7F0CAB64	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CACCC__5APropG8TVector4	game/AProp	7F0CACCC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CAD70	game/AProp	7F0CAD70	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CAEA8	game/AProp	7F0CAEA8	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CAF30	game/AProp	7F0CAF30	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CB0C4__5APropf	game/AProp	7F0CB0C4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CB0E4	game/AProp	7F0CB0E4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CB134	game/AProp	7F0CB134	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CB23C	game/AProp	7F0CB23C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CB2E0	game/AProp	7F0CB2E0	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F0CB328	game/AProp	7F0CB328	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CB45C__5AProp	game/AProp	7F0CB45C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CB464__5AProp	game/AProp	7F0CB464	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+Unk7F0CB46C__5AProp	game/AProp	7F0CB46C	claude	2026-12-23	matched	Written from the asm on the shared entity classes

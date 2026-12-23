@@ -10,6 +10,7 @@
 #include "toshi/TTRB.h"
 #include "game/ACamera.h"
 #include "game/AModelInstance.h"
+#include "game/TModelSub44.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/TUnk7F081F48.h"
 
@@ -91,12 +92,6 @@ public:
     t_PreRenderCB m_fnPreRenderCb;          // 0x8
     t_CustomRenderCB m_fnCustomRenderCb;    // 0xC
     void *m_pCustomRenderCbUserData;        // 0x10
-};
-
-class TModelSub44 {
-public:
-    TUINT8 m_aUnk00[0x2C];
-    TUnk7F081788 *m_pUnk2C;
 };
 
 void fn_7F0289B8(TModelInstance *a_pInstance, void *a_pUserData) __asm__("fn_7F0289B8");

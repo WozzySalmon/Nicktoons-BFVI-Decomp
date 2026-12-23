@@ -21,7 +21,6 @@ public:
     static TBOOL Unk7F0C1964(TUnk7F082750 *a_pObject, const TVector4 &a_rcUnk) __asm__("fn_7F0C1964");
     void StopImmediate() __asm__("fn_7F0C08B0");
     TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) __asm__("fn_7F0C10C0");
-    AVisibleEntity *Unk7F0C1A90() const __asm__("fn_7F0C1A90");
     TBOOL Unk7F0BF3E0(TFLOAT a_fUnk) __asm__("fn_7F0BF3E0");
     void Unk7F0BF408(TFLOAT a_fDelta) __asm__("fn_7F0BF408");
     void Unk7F0C0690(TFLOAT a_fDelta) __asm__("fn_7F0C0690");

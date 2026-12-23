@@ -6,12 +6,7 @@
 #include "toshi/TModelAnimInterface.h"
 #include "game/AScriptedCamera.h"
 #include "game/AModelInstance.h"
-
-class TModelSub44 {
-public:
-    TUINT8 m_aUnk[0x34];
-    TUINT8 m_uiUnk34;
-};
+#include "game/TModelSub44.h"
 
 extern void *lbl_80135124;
 extern const TFLOAT lbl_80136CB0;

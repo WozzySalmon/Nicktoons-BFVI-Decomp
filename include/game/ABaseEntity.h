@@ -116,4 +116,63 @@ inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
 
+// The inline virtual functions. The compiler writes them out in
+// ABaseEntity's own file only, in this order; the last one can't be inside the
+// class, or it would come between the others.
+inline void ABaseEntity::Unk7F0C27F0(TINT a_iLOD) {}
+inline void ABaseEntity::Unk7F0C27F4() {}
+inline void ABaseEntity::Unk7F0C27F8() {}
+inline TFLOAT ABaseEntity::Unk7F0C27FC() { return 1.0f; }
+
+inline void ABaseEntity::Unk7F0C2808(TBOOL a_bValue)
+{
+    if (a_bValue)
+        m_pFlags->m_uFlags |= 0x4;
+    else
+        m_pFlags->m_uFlags &= ~0x4;
+}
+
+inline void ABaseEntity::Unk7F0C2838(const TVector4 &a_rcPosition)
+{
+    (TVector4 &)m_oMatrix.m_f41 = a_rcPosition;
+    m_pFlags->m_uFlags |= 0x8000;
+}
+
+inline void ABaseEntity::Unk7F0C2870(const TVector4 &a_rcFacing)
+{
+    m_oMatrix.LookAtDirection(a_rcFacing, TVector4::VEC_NEGY);
+}
+
+inline void ABaseEntity::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
+{
+    m_oMatrix = a_rcMatrix;
+    m_pFlags->m_uFlags |= 0x8000;
+}
+
+inline AEntityModelComponent *ABaseEntity::Unk7F0C2918() { return TNULL; }
+inline TUnk7F162148 *ABaseEntity::Unk7F0C2920() { return TNULL; }
+inline APathfindingComponent *ABaseEntity::Unk7F0C2928() { return TNULL; }
+inline TUnk7F162610 *ABaseEntity::Unk7F0C2930() { return TNULL; }
+inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {}
+inline TVector4 ABaseEntity::Unk7F0C293C() { return TVector4::VEC_ZERO; }
+inline void ABaseEntity::Unk7F0C296C() {}
+inline void ABaseEntity::Unk7F0C2970() {}
+inline TUnk7F082750 *ABaseEntity::Unk7F0C2974() { return TNULL; }
+inline TFLOAT ABaseEntity::Unk7F0C297C() { return 0.3f; }
+inline TINT ABaseEntity::Unk7F0C2988() { return 0; }
+inline TINT ABaseEntity::Unk7F0C2990() { return 0; }
+inline TINT ABaseEntity::Unk7F0C2998() { return 1; }
+inline TFLOAT ABaseEntity::Unk7F0C29A0() { return 2.5f; }
+inline TINT ABaseEntity::Unk7F0C29AC() { return 0; }
+inline TINT ABaseEntity::Unk7F0C29B4() { return 1; }
+inline void ABaseEntity::Unk7F0C29BC(TINT a_iState) {}
+inline void ABaseEntity::Unk7F0C29C0(TINT a_iState) {}
+
+inline TVector4 ABaseEntity::Unk7F0C29C4()
+{
+    TVector4 vPosition = GetPosition();
+    vPosition.y -= m_oVec50.y;
+    return vPosition;
+}
+
 #endif

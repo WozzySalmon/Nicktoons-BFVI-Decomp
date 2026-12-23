@@ -4,7 +4,8 @@
 #include "game/AVisibleEntity.h"
 #include "game/TUnk7F0CB7D4.h"
 
-struct TUnk7F13509CData;
+class TAnimation;
+class TUnk7F082750;
 
 // The base of the level's props (0x140 bytes).
 class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
@@ -25,18 +26,25 @@ public:
     virtual TVector4 Unk7F0C29C4() __asm__("fn_7F0CAEA8");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
     virtual const TCHAR *GetModelName() __asm__("Unk7F0CB464__5AProp");
-    virtual void Unk7F0CAB14() __asm__("fn_7F0CAB14");
+    // Gives the prop a mesh, the first time.
+    virtual void Unk7F0CAB14(const TCHAR *a_szMesh) __asm__("fn_7F0CAB14");
 
     TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
-    TBOOL Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
+    // Plays an animation from a_fStart on (-1: from its end).
+    TAnimation *Unk7F0CB134(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk) __asm__("fn_7F0CB134");
+    // Whether that animation has ended; it then stops it.
     TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
     void Unk7F0CB2E0() __asm__("fn_7F0CB2E0");
+    // The animation played last while it is under way, or TNULL.
+    TAnimation *Unk7F0CB328() __asm__("fn_7F0CB328");
+    // Makes the collision object, from the model's meshes if it has any.
+    void Unk7F0CAB64() __asm__("fn_7F0CAB64");
 
     TUINT8 m_aUnk128[0x8];
-    TUINT8 *m_pUnk130;           // 0x130
-    TINT m_iUnk134;              // 0x134
-    TUnk7F13509CData *m_pUnk138; // 0x138
-    TINT m_iUnk13c;              // 0x13C
+    const TCHAR *m_szMesh;       // 0x130: only while the mesh is loaded
+    TINT m_iUnk134;              // 0x134: the animation played last
+    TUnk7F082750 *m_pUnk138;     // 0x138: its collision object
+    TINT m_iUnk13c;              // 0x13C: 1 when it has its mesh
 };
 
 #endif

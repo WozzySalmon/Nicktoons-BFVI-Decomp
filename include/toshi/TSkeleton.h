@@ -185,6 +185,8 @@ public:
     TAnimation() { m_eFlags = 0; }
 
     TSkeletonSequence *GetSequencePtr() const;
+    // How long its sequence is.
+    TFLOAT GetDuration() const;
 
     TBOOL UpdateTime(TFLOAT a_fDeltaTime);
     TBOOL IsFinishing(TFLOAT a_fDeltaTime) const;
@@ -253,6 +255,12 @@ public:
     TINT m_iLastUpdateStateFrame;           // 0x38
     TINT m_iUnk3C;                          // 0x3C
 };
+
+inline TFLOAT TAnimation::GetDuration() const
+{
+    TINT iSequence = m_iSeqID;
+    return m_pSkeletonInstance->m_pSkeleton->GetSequence(iSequence)->GetDuration();
+}
 
 inline TSkeletonSequence *TAnimation::GetSequencePtr() const
 {

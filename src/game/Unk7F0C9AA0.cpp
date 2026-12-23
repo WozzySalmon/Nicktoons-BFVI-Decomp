@@ -1,190 +1,224 @@
-// Registers class AProp.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0C9AA0-0x7F0CA934: moving an entity against the level
+// (include/game/TUnk7F0C9FFC.h).
 #include <new>
+#include <string.h>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TString8.h"
-#include "toshi/TVector4.h"
-#include "toshi/TModelAnimInterface.h"
-#include "toshi/TPropFlags.h"
-#include "toshi/TSkeleton.h"
+#include "game/ACharEntity.h"
+#include "game/ACollisionFunctor.h"
+#include "game/APathfindingComponent.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F0C9FFC.h"
+#include "toshi/TMath.h"
 
-class TAnimation;
-class TModelAnimInterface;
-class TUnk7F12165CInner;
-class TUnk7F12165CObj;
-class TUnk7F0CB138;
+extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
+extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+// How straight at a step an entity has to go to climb it.
+extern TFLOAT lbl_8013554C __asm__("lbl_8013554C");
 
-struct TAnimFrame {
-    TUINT8 m_aUnk[0x28];
-    TFLOAT m_fUnk28;
-    TUINT8 m_aUnk2C[4];
-};
-
-struct TAnimData2 {
-    TUINT8 m_aUnk[0x38];
-    TAnimFrame *m_pUnk38;
-};
-
-struct TAnimData {
-    TUINT8 m_aUnk[8];
-    TAnimData2 *m_pUnk08;
-};
-
-class TUnk7F12165CInner {
+// Collects the objects that don't stop the entity.
+class TUnk7F0CA710 : public ACollisionFunctor {
 public:
-    TUINT8 m_aUnk[0x48];
-    TModelAnimInterface *m_pUnk48;
+    TUnk7F0CA710(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) {}
+    virtual ~TUnk7F0CA710() {}
+
+    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    {
+        if (m_pTouched)
+            m_pTouched->Add(a_pObject, TVector4::VEC_ZERO, TString8());
+        return TFALSE;
+    }
+
+    TUnk7F0C9FFC *m_pTouched; // 0x4
 };
 
-class TUnk7F12165CObj {
-public:
-    TUINT8 m_aUnk[0xc];
-    TUnk7F12165CInner *m_pUnk0C;
-};
+// The entity's own position when the middle of its box is at a_rcCenter.
+void Unk7F0CA7B4(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVector4 &a_rvPosition);
 
-class AVisibleEntity : public TObject {
-public:
-    static TClass ms_oClass;
-    virtual ~AVisibleEntity();
-    virtual void Unk7F0CC0A4(TFLOAT a_fUnk) __asm__("fn_7F0CC0A4");
-    virtual void Unk7F0CC204(TINT a_iUnk);
-    virtual void Unk7F0CBEE0();
-    virtual void Unk7F0C27F4();
-    virtual void Destroy();
-    virtual void OnDataLoad();
-    virtual void Unk7F0C23A4(void *a_pUnk);
-    virtual void Unk7F0C27FC();
-    virtual void Unk7F0CC2B0();
-    virtual void Unk7F0C2838(const TVector4 &a_rcVec);
-    virtual void Unk7F0C2870();
-    virtual void Unk7F0C289C(const TVector4 &a_rcVec);
-    virtual TUnk7F12165CObj *Unk7F0CC3F0();
-    void Unk7F0C211C() __asm__("fn_7F0C211C");
-    void Unk7F0C2284(TVector4 a_oVec) __asm__("fn_7F0C2284");
-
-    TUINT8 m_aUnk04[0x3c];
-    TVector4 m_oPos40;
-    TVector4 m_oVec50;
-    TUINT8 m_aUnk60[8];
-    TFLOAT m_fUnk68;
-    TUINT8 m_aUnk6C[4];
-    TPropFlags *m_pFlags70;
-    TUINT8 m_aUnk74[0xac];
-};
-
-class TUnk7F0CB138 {
-public:
-    TUINT8 m_aUnk0[0x10];
-    TVector4 m_oVec10;
-    TVector4 m_oVec20;
-    TUINT8 m_aUnk30[0x50];
-    TUINT32 m_uiFlags80;
-    void *m_pUnk84;
-    TUINT8 m_aUnk88[4];
-    TINT m_iUnk8C;
-    TUINT8 m_aUnk90[0x40];
-};
-
-class TUnkEntry7F0C9FFC;
-
-class TUnk7F0C9FFC {
-public:
-    struct TEntry {
-        TUINT8 m_aUnk[0x60];
-    };
-
-    TINT m_iCount;          // 0x00
-    TUINT8 m_aUnk4[0x0c];   // 0x04
-    TEntry m_aEntries[5];   // 0x10
-
-    TINT Unk7F0CA6EC();
-    TEntry *Unk7F0CA6F4();
-};
-
-class TUnk7F0CA7E8 : public TObject {
-public:
-    virtual TBOOL Unk7F0CA81C() __asm__("fn_7F0CA81C");
-    virtual TINT Unk7F07A984() __asm__("PreFilterSweptSpherePoly__17ACollisionFunctorRC8TVector4");
-    virtual TINT Unk7F07A98C() __asm__("PreFilterSpherePoly__17ACollisionFunctorRC8TVector4");
-    virtual TINT Unk7F07A994() __asm__("PreFilterAABBPoly__17ACollisionFunctorRC8TVector4");
-    virtual TBOOL Unk7F0CA8C4() __asm__("fn_7F0CA8C4");
-    virtual void Unk7F0CA89C(const TString8 &a_rName);
-    virtual TINT Unk7F086CEC() __asm__("HitIgnorableObject__17ACollisionFunctorP12TUnk7F082750");
-    virtual void Unk7F07A9A8() __asm__("AABBSweptHitPoly__17ACollisionFunctorPC8TVector4f");
-    virtual ~TUnk7F0CA7E8();
-
-    TCHAR m_szName[0x4c];   // 0x04
-};
-
-// Part of AProp, at 0x120.
-class TUnk7F0CB8DC {
-public:
-    void Unk7F0CB8DC() __asm__("fn_7F0CB8DC");
-
-    TUINT8 m_aUnk00[0x10];
-};
-
-class AProp : public AVisibleEntity {
-    TDECLARE_CLASS();
-
-public:
-    TUnk7F0CB8DC m_oUnk120;  // 0x120
-    TUINT8 *m_pUnk130;       // 0x130
-    TINT m_iUnk134;          // 0x134
-    TUnk7F0CB138 *m_pUnk138; // 0x138
-    TINT m_iUnk13c;          // 0x13c
-
-    virtual void *Unk7F0CB45C() { return m_pUnk138; }
-    virtual void *Unk7F0CB464() { return m_pUnk130; }
-    virtual TINT Unk7F0CB46C() { return 0; }
-
-    virtual void Unk7F0CAA60();
-    virtual void Unk7F0CAAF0();
-    virtual void Unk7F0CB0C4(TFLOAT a_fDelta);
-    virtual void Unk7F0CACCC(TVector4 a_oVec);
-};
-
-void *fn_80009380(void *a_pDst, const void *a_pSrc) __asm__("strcpy");
-
-TDEFINE_CLASS_NORUNTIME(AProp, AVisibleEntity, 0x0, 1);
-
-TINT TUnk7F0C9FFC::Unk7F0CA6EC()
+static inline TBOOL HasFlag(TINT a_iFlags, TINT a_iFlag)
 {
-    return 5;
+    return (a_iFlags & a_iFlag) != 0;
 }
 
-TUnk7F0C9FFC::TEntry *TUnk7F0C9FFC::Unk7F0CA6F4()
+TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 &a_rvPosition, TUnk7F0C9FFC *a_pTouched)
 {
-    return &m_aEntries[m_iCount++];
+    TINT iNumTouched = a_pTouched ? a_pTouched->Size() : 0;
+    TVector4 vMove = a_rcMove;
+    TVector4 vStart = a_pEntity->Unk7F0C29C4();
+    TVector4 vEnd;
+    TVector4 vDirection;
+    TVector4 vNormal;
+    vEnd = vStart + a_rcMove;
+    vDirection = vEnd - vStart;
+    TFLOAT fDistance = vDirection.Magnitude();
+    if (!(fDistance > 0.0f)) {
+        Unk7F0CA7B4(a_pEntity, vStart, a_rvPosition);
+        return a_rcMove;
+    }
+    TFLOAT fLeft = fDistance;
+    vDirection.Divide(fDistance);
+    TFLOAT fStepHeight = a_pEntity->Unk7F0C297C();
+    if (!a_pEntity->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime))
+        fStepHeight = 0.0f;
+
+    TINT iFlags = 0;
+    if (a_pEntity->Unk7F0C2928()) {
+        TINT iCollisionFlags = a_pEntity->Unk7F0C2928()->m_iCollisionFlags;
+        if (HasFlag(iCollisionFlags, 2))
+            iFlags |= 8;
+        if (HasFlag(iCollisionFlags, 0x20))
+            iFlags |= 0x28;
+        if (HasFlag(iCollisionFlags, 4))
+            iFlags |= 1;
+        if (HasFlag(iCollisionFlags, 8))
+            iFlags |= 2;
+    }
+
+    TUnk7F0CA710 oFunctor(a_pTouched);
+    TFLOAT fStep;
+    if (!TUnk7F07DB04::GetSingleton()->Unk7F07C420(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
+                                   a_pEntity->Unk7F0C2974(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
+        Unk7F0CA7B4(a_pEntity, vEnd, a_rvPosition);
+        return a_rcMove;
+    }
+
+    if (!(fStep <= 0.0f) && !(-vNormal.y >= g_fGroundCos) && !(vNormal.Unk7F299154(vDirection) >= lbl_8013554C)) {
+        // It hit a step: goes on from above it.
+        fStep += 0.095f;
+        vStart.y -= fStep;
+        TVector4 vPosition;
+        if (fn_7F0CA0B8(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
+            Unk7F0CA7B4(a_pEntity, vPosition, a_rvPosition);
+            return vMove;
+        }
+    } else {
+        TVector4 vPosition;
+        if (fn_7F0CA0B8(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
+            Unk7F0CA7B4(a_pEntity, vPosition, a_rvPosition);
+            return vMove;
+        }
+    }
+
+    Unk7F0CA7B4(a_pEntity, a_pEntity->Unk7F0C29C4(), a_rvPosition);
+    if (a_pTouched) {
+        while (a_pTouched->Size() > iNumTouched)
+            a_pTouched->PopBack();
+    }
+    return TVector4::VEC_ZERO;
 }
 
-void TUnk7F0CA7E8::Unk7F0CA89C(const TString8 &a_rName)
+void TUnk7F0C9FFC::Add(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup)
 {
-    fn_80009380(m_szName, a_rName.m_pBuffer);
+    if (Size() < GetMaxSize()) {
+        for (TINT i = 0; i < Size(); i++) {
+            if (m_aItems[i].m_pObject == a_pObject)
+                return;
+        }
+        TUnk7F0C9FFCItem *pItem = PushBack();
+        pItem->m_pObject = a_pObject;
+        pItem->m_vNormal = a_rcNormal;
+        strcpy(pItem->m_szGroup, a_szGroup);
+    }
 }
 
-void AProp::Unk7F0CAA60()
+// Inline, but defined after its uses: the compiler writes it out.
+inline void Unk7F0CA7B4(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVector4 &a_rvPosition)
 {
-    AVisibleEntity::Unk7F0C211C();
+    a_rvPosition = a_rcCenter;
+    a_rvPosition.y += a_pEntity->GetHalfSize().y;
 }
 
-void AProp::Unk7F0CAAF0()
+// The same as the functor above for the part of the move that slides along
+// things: it also skips the triangles under the entity that face up.
+class TUnk7F0CA7E8 : public ACollisionFunctor {
+public:
+    TUnk7F0CA7E8(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) { m_szGroup[0] = '\0'; }
+    virtual ~TUnk7F0CA7E8() {}
+
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    {
+        if (!(a_rcNormal.y > -g_fGroundCos) && a_pTriangle) {
+            TFLOAT fLowest = TMath::Max(a_pTriangle[0].y, a_pTriangle[1].y, a_pTriangle[2].y);
+            return m_fBottom > fLowest;
+        }
+        return TFALSE;
+    }
+    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) { strcpy(m_szGroup, a_rcGroupName.m_pBuffer); }
+    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    {
+        if (m_pTouched)
+            m_pTouched->Add(a_pObject, TVector4::VEC_ZERO, TString8());
+        return TFALSE;
+    }
+
+    TCHAR m_szGroup[0x40];    // 0x4
+    TUnk7F0C9FFC *m_pTouched; // 0x44
+    TFLOAT m_fBottom;         // 0x48: the entity's
+};
+
+TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a_rvMove, TVector4 &a_rvPosition, TUnk7F0C9FFC *a_pTouched)
 {
-    m_oUnk120.Unk7F0CB8DC();
+    a_rvPosition = a_rcStart;
+    TUnk7F0CA7E8 oFunctor(a_pTouched);
+    TBOOL bVertical = TFALSE;
+    TINT iSteps = 0;
+    TVector4 vDirection;
+    TVector4 vNormal;
+    TVector4 vMove;
+    vMove = a_rvMove;
+    while (iSteps <= 3) {
+        const TVector4 &rcHalfSize = a_pEntity->GetHalfSize();
+        TFLOAT fLength = vMove.Magnitude();
+        oFunctor.m_fBottom = a_rvPosition.y + rcHalfSize.y;
+        if (!(fLength > g_fEpsilon))
+            break;
+        TFLOAT fDistance = fLength;
+        vDirection = vMove;
+        vDirection.Divide(fLength);
+        TFLOAT fStep;
+        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(a_rvPosition, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
+                                                       a_pEntity->Unk7F0C2974(), &oFunctor, 0, a_pEntity->GetCollisionMask(), 4);
+        a_rvPosition.Add(vDirection * fDistance);
+        if (!pHit)
+            break;
+        if (a_pTouched)
+            a_pTouched->Add(pHit, vNormal, oFunctor.m_szGroup);
+
+        TVector4 vMask(1.0f, 1.0f, 1.0f, 1.0f);
+        if (!(vNormal.y <= -g_fGroundCos) && !(vNormal.y >= g_fGroundCos)) {
+            // A wall: pushes it back level, unless it goes down.
+            if (!(!(a_rvMove.y <= 0.0f) && vMove.y > 0.0f)) {
+                vNormal.y = 0.0f;
+                vNormal.Normalise();
+            }
+            vMask.y = 0.0f;
+        } else {
+            bVertical = TTRUE;
+        }
+        iSteps++;
+        a_rvPosition.Add(vNormal * vMask * AStaticCVars::cvCollisionOffset.m_fValue);
+
+        // What is left of the move bounces off a little and slides on.
+        TVector4 vReflected = vDirection + vNormal * (TVector4::DotProduct3(vNormal, vDirection) * -2.0f);
+        vReflected.Normalise();
+        TFLOAT fDot = TVector4::DotProduct3(vNormal, vReflected);
+        TFLOAT fLeft = fLength - fDistance;
+        TVector4 vBounce = vNormal * (fDot * fLeft);
+        TVector4 vSlide = vReflected * fLeft - vBounce;
+        vMove = vBounce * AStaticCVars::cvCollisionBump.m_fValue + vSlide * AStaticCVars::cvCollisionFriction.m_fValue;
+    }
+    a_rvMove.x = a_rvPosition.x - a_rcStart.x;
+    a_rvMove.z = a_rvPosition.z - a_rcStart.z;
+    if (bVertical == TTRUE)
+        a_rvMove.y = a_rvPosition.y - a_rcStart.y;
+    return TTRUE;
 }
 
-void AProp::Unk7F0CB0C4(TFLOAT a_fDelta)
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
 {
-    AVisibleEntity::Unk7F0CC0A4(a_fDelta);
-}
-
-void AProp::Unk7F0CACCC(TVector4 a_oVec)
-{
-    Unk7F0C2284(a_oVec);
-    m_fUnk68 = a_oVec.Magnitude();
-    TUnk7F0CB138 *pData = m_pUnk138;
-    pData->m_oVec20 = a_oVec;
-    pData->m_uiFlags80 |= 6;
-    m_pUnk138->m_iUnk8C = -0xb1;
+    return -1.0f;
 }

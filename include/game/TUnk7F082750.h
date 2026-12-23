@@ -43,6 +43,7 @@ public:
     TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083D00");
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
+    void SetCenter(const TVector4 &a_rcCenter) TSTRIPPED;
     void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;
     // Whether it is in one of the groups of a query's mask.
     TBOOL IsInGroup(TINT a_iMask) const TSTRIPPED;
@@ -102,6 +103,11 @@ inline TFLOAT TUnk7F082750::GetRadius()
     if (m_uiFlags80 & FLAG_UNK2)
         Unk7F085B8C();
     return m_fUnk94;
+}
+
+inline void TUnk7F082750::SetCenter(const TVector4 &a_rcCenter)
+{
+    m_vCenter = a_rcCenter;
 }
 
 inline void TUnk7F082750::SetHalfSize(const TVector4 &a_rcHalfSize)

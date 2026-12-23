@@ -207,6 +207,12 @@ public:
     // row are a TVector3.
     TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) { return *(TVector3 *)((TUINT8 *)this + a_iIndex * 0x10); }
     const TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) const { return *(const TVector3 *)((const TUINT8 *)this + a_iIndex * 0x10); }
+    void ClearTranslation()
+    {
+        m_f41 = 0.0f;
+        m_f42 = 0.0f;
+        m_f43 = 0.0f;
+    }
     TVector3 &GetTranslation3() { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
     const TVector3 &GetTranslation3() const { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
     void SetTranslation3(const TVector3 &a_rTranslation) { GetTranslation3() = a_rTranslation; }

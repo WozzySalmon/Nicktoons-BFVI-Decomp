@@ -6,6 +6,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/TUnk7F0C9FFC.h"
 #include "game/AVisibleEntity.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "string.h"
@@ -30,7 +31,11 @@ struct TUnk80135518 {
 extern TUnk80135518 *lbl_80135518 __asm__("lbl_80135518");
 extern TTRB *lbl_8013551C __asm__("lbl_8013551C");
 
-AVisibleEntity *TUnk7F0BE9A4::Unk7F0C1A90() const { return ((AVisibleEntity *)m_pOwner); }
+template <>
+TINT T2Vector<TUnk7F0C9FFCItem, 5>::Size() const
+{
+    return m_iNumElements;
+}
 
 TBOOL TUnk7F0BE9A4::Unk7F0BF3E0(TFLOAT a_fUnk)
 {
@@ -94,11 +99,6 @@ void Unk7F0BEC6C()
     lbl_80135518 = TNULL;
 }
 
-class TUnk7F0C9FFC {
-public:
-    void Unk7F0C9FFC(TINT a_iId, const TVector4 &a_rcVec, const TCHAR *a_szName) __asm__("fn_7F0C9FFC");
-};
-
 class TUnk7F086D28 {
 public:
     virtual TINT Unk0(const TVector4 &a_rcVec, void *a_pUnk) __asm__("PreFilterSweptAABBPoly__17ACollisionFunctorRC8TVector4PC8TVector4");
@@ -147,7 +147,7 @@ TBOOL TUnk7F0C1BE8::Unk7F0C1D40(const TVector4 &a_rcVec)
 TINT TUnk7F0C1BE8::Unk7F0C1C1C(TINT a_iId)
 {
     if (m_pUnk04 != TNULL)
-        m_pUnk04->Unk7F0C9FFC(a_iId, TVector4::VEC_ZERO, "");
+        m_pUnk04->Add((TUnk7F082750 *)a_iId, TVector4::VEC_ZERO, "");
     return 0;
 }
 
@@ -169,7 +169,7 @@ public:
 TINT TUnk7F0C1B4C::Unk7F0C1B80(TINT a_iId)
 {
     if (m_pUnk04 != TNULL)
-        m_pUnk04->Unk7F0C9FFC(a_iId, TVector4::VEC_ZERO, "");
+        m_pUnk04->Add((TUnk7F082750 *)a_iId, TVector4::VEC_ZERO, "");
     return 0;
 }
 
