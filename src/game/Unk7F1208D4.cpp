@@ -1,386 +1,807 @@
-// Registers class APropInteractable.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F1208D4-0x7F123C34: APropInteractable.
+#pragma implementation "APropExplosionFilter.h"
+
 #include <new>
-#include "game/TUnk7F00C870.h"
+#include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TModelAnimInterface.h"
 #include "toshi/TObject.h"
-#include "toshi/T2DynamicVector.h"
+#include "toshi/TStringManager.h"
 #include "toshi/TVector4.h"
-#include "toshi/TClass.h"
-#include "game/TUnk7F0CB7D4.h"
-#include "toshi/TPropFlags.h"
-#include "game/TUnk7F12385CPair.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/Unk7F17BC10.h"
+#include "game/AAttackMessage.h"
+#include "game/ACamera.h"
+#include "game/ACharEntity.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AEntityParams.h"
+#include "game/AModelInstance.h"
+#include "game/APickupableComponent.h"
+#include "game/APickupData.h"
+#include "game/APickupSolid.h"
+#include "game/APlayerEntity.h"
+#include "game/APropInteractable.h"
+#include "game/APropExplosionFilter.h"
+#include "game/ARandom.h"
+#include "game/AShakerComponent.h"
+#include "game/SoundFunctions.h"
+#include "game/TUnk7F00C870.h"
+#include "game/TUnk7F013714.h"
+#include "game/TUnk7F07A048.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F090298.h"
+#include "game/TUnk7F0CFlags.h"
+#include "game/TUnk7F10E30CEntry.h"
+#include "game/TUnk7F166FE4.h"
+#include "game/TUnk80135134.h"
 #include "game/TUnk80135250.h"
+#include "game/TUnk80135530.h"
 
-class AEntityParams;
+extern T2GlobalAllocator lbl_80136388;
 
-class TUnk7F12165CInner;
-class TUnk7F12165CObj;
+// The pickup with this name, or 23 (game/Unk7F13CB74.cpp).
+TINT Unk7F13CB74(const TCHAR *a_szName);
 
-class AVisibleEntity : public TObject {
-public:
-    virtual ~AVisibleEntity();
-    virtual void Unk7F0CC0A4() __asm__("Unk7F0CB0C4__5APropf");
-    virtual void Unk7F0CC204(TINT a_iUnk) __asm__("fn_7F0CC204");
-    virtual void Unk7F0CBEE0() __asm__("Unk7F0CAA60__5AProp");
-    virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Destroy() __asm__("Destroy__11ABaseEntity");
-    virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void ProcessParams(AEntityParams *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void GetAnimationSpeed() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0CC2B0(TBOOL a_bUnk) __asm__("fn_7F0CC2B0");
-    virtual void SetPosition() __asm__("fn_7F0CAD70");
-    virtual void SetFacing() __asm__("fn_7F0C2870");
-    virtual void SetMatrix() __asm__("fn_7F0CAF30");
-    virtual TUnk7F12165CObj *Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
-    virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
-    virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
-    virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
-    virtual void Unk7F0C2938(void *a_pUnk, void *a_pUnk2) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void GetReactionForce() __asm__("fn_7F0C293C");
-    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
-    virtual void GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
-    virtual void GetStepUpHeight() __asm__("fn_7F0C297C");
-    virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void SetBBox() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void GetBasePosition() __asm__("fn_7F0CAEA8");
-    virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
-    virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
-    virtual void Unk7F0C29C8() __asm__("Unk7F0CB464__5AProp");
+// A random speed for a thing that is dropped (game/Unk7F140DF0.cpp).
+TVector4 Fn7F140DF0(TVector4 a_vDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F140DF0");
 
-public:
-    TUINT8 m_aUnk04[0x3c];
-    TVector4 m_oPos40;
-    TUINT8 m_aUnk50[0x18];
-    TFLOAT m_fUnk68;
-    TUINT8 m_aUnk6C[4];
-    TPropFlags *m_pFlags70;
-    TUINT8 m_aUnk74[0xac];
-};
+static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
-class TUnk7F0CB7D4;
-
-class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
-public:
-    static TClass ms_oClass;
-
-    TBOOL Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
-
-    TUINT8 m_aUnk130[0x4];
-    TINT m_iUnk134;
-};
-
-class TUnk7F122E38 {
-public:
-    TUINT8 m_aUnk[0x22];
-    TUINT8 m_ucUnk22;
-};
-
-struct TUnk7F1208D4Flags {
-    TUINT32 m_uiFlags;
-
-    TBOOL IsSet(TUINT32 a_uiMask) const
-    {
-        TBOOL bSet = TTRUE;
-        if (!(m_uiFlags & a_uiMask))
-            bSet = TFALSE;
-        return bSet;
-    }
-};
-
-
-struct TUnk7F028814 {
-    void *m_pUnk0;
-
-    void Unk7F028814() __asm__("fn_7F028814");
-};
-
-class TUnk7F12165CInner {
-public:
-    TUINT8 m_aUnk[0x48];
-    TUnk7F028814 *m_pUnk48;
-};
-
-class TUnk7F12165CObj {
-public:
-    TUINT8 m_aUnk[0xc];
-    TUnk7F12165CInner *m_pUnk0C;
-};
-
-class TUnk7F12385CData {
-public:
-    TUINT8 m_aUnk08[8];
-    TUnk7F12385CPair m_oPair;
-};
-
-class TUnk7F12385CObject {
-public:
-    TUINT8 m_aUnk[0x70];
-    TPropFlags *m_pFlags70;
-    TUINT8 m_aUnk74[0x1b0 - 0x74];
-    TUnk7F12385CData *m_pUnk1B0;
-};
-
-class APropInteractable;
-
-class TUnk7F123AD8Base {
-public:
-    virtual TBOOL Unk7F123AD8(APropInteractable *a_pOther);
-};
-
-class TUnk7F123AD8 : public TUnk7F123AD8Base {
-public:
-    TUnk7F123AD8(APropInteractable *a_pOwner) : m_pOwner(a_pOwner) {}
-    virtual TBOOL Unk7F123AD8(APropInteractable *a_pOther);
-    APropInteractable *m_pOwner;
-};
-
-struct TUnk7F121E18Data {
-    TINT m_iUnk0;
-    TUINT8 m_aUnk4[0x3c];
-    TINT m_iUnk40;
-};
-
-class TUnk7F121E18Event {
-public:
-    TINT m_iUnk0;
-    TUnk7F121E18Data *m_pUnk4;
-};
-
-struct TUnk7F0C6D70Entry {
-    APropInteractable *m_pUnk0;
-    TINT m_iUnk4;
-};
-
-class TUnk7F0C6D70Owner {
-public:
-    TUnk7F0C6D70Entry *Unk7F0C6D70(TVector4 *a_pPos, TFLOAT a_fRadius, TUINT *a_pCount, TUnk7F123AD8 *a_pFilter,
-                                   TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F0C6D70");
-};
-
-extern TUnk7F0C6D70Owner *lbl_80135530 __asm__("lbl_80135530");
-
-class APropInteractable : public AProp {
-    TDECLARE_CLASS();
-
-public:
-    APropInteractable() __asm__("fn_7F120944");
-
-    virtual void Unk7F122E38(TBOOL a_bUnk);
-    virtual TBOOL Unk7F123A90();
-    virtual TFLOAT Unk7F1236F4();
-    virtual TBOOL Unk7F123A98();
-    virtual TBOOL Unk7F1238E4();
-    virtual TBOOL Unk7F123AB8();
-    void Unk7F12390C(TINT a_iUnk);
-
-    TBOOL Unk7F123730() __asm__("fn_7F123730");
-    TBOOL Unk7F1222DC(TINT a_iUnk) __asm__("fn_7F1222DC");
-    void Unk7F123184(TINT a_iUnk) __asm__("fn_7F123184");
-    void Unk7F1232C0() __asm__("fn_7F1232C0");
-
-    TBOOL Unk7F121E18(TUnk7F121E18Event *a_pEvent);
-    void Unk7F12165C();
-    void Unk7F122390(TINT a_iUnk);
-    void Unk7F1226A4();
-    void Unk7F12273C(TINT a_iUnk);
-    void Unk7F122408() __asm__("fn_7F122408");
-    void Unk7F123238();
-    void Unk7F12385C(APropInteractable *a_pObject, TINT a_iUnk);
-    void Unk7F123954(TBOOL a_bUnk);
-    void Unk7F1225C0(APropInteractable *a_pEntity) __asm__("fn_7F1225C0");
-
-    TINT m_iUnk140;
-    TUnk7F1208D4Flags m_oFlags144;
-    TINT m_iUnk148;
-    TINT m_iUnk14C;
-    TINT m_iUnk150;
-    TINT m_iUnk154;
-    TINT m_iUnk158;
-    TUINT8 m_aUnk15C[8];
-    TINT m_iUnk164;
-    TINT m_iUnk168;
-    TUINT8 m_aUnk16C[0x44];
-    TUnk7F12385CData *m_pUnk1B0;
-    TUINT8 m_aUnk1B4[0xc];
-    TFLOAT m_fUnk1C0;
-    TFLOAT m_fUnk1C4;
-    TFLOAT m_fUnk1C8;
-    TFLOAT m_fUnk1CC;
-    TUINT8 m_aUnk1D0[0x1c];
-    TFLOAT m_fUnk1EC;
-    TUINT8 m_aUnk1F0[0x1cc];
-    TINT m_iUnk3BC;
-    TUINT8 m_aUnk3C0[0x8];
-    TUnk7F122E38 *m_pUnk3C8;
-    TUnk7F07A048 *m_pUnk3CC;
-};
-
-TClass *APropInteractable::GetClass() const { return &ms_oClass; }
-TObject *APropInteractable::CreateTObject() { return (TObject *)new APropInteractable(); }
-TObject *APropInteractable::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropInteractable(); }
-void APropInteractable::InitialiseClass() {}
-void APropInteractable::DeinitialiseClass() {}
-
-void APropInteractable::Unk7F122E38(TBOOL a_bUnk)
+// Inline, but in this file only: the others call the copy here.
+inline TBOOL APropExplosionFilter::Accept(ABaseEntity *a_pEntity)
 {
-    AVisibleEntity::Unk7F0CC2B0(a_bUnk);
-    if (m_pUnk3C8 != TNULL) {
-        if (a_bUnk)
-            m_pUnk3C8->m_ucUnk22 |= 0x2;
-        else
-            m_pUnk3C8->m_ucUnk22 &= ~0x2;
-    }
-}
-
-TFLOAT APropInteractable::Unk7F1236F4()
-{
-    if (m_oFlags144.IsSet(0x1))
-        return m_fUnk68 + 0.3f;
-    return 2.5f;
-}
-
-TBOOL APropInteractable::Unk7F1238E4()
-{
-    m_iUnk3BC = 1;
-    return AVisibleEntity::Unk7F0C22DC();
-}
-
-void APropInteractable::Unk7F12390C(TINT a_iUnk)
-{
-    if (m_iUnk150 == -1) {
-        Unk7F1232C0();
-    } else {
-        m_iUnk168 = 1;
-        m_fUnk1EC = 0.0f;
-        m_iUnk164 = a_iUnk;
-    }
-}
-
-TBOOL APropInteractable::Unk7F121E18(TUnk7F121E18Event *a_pEvent)
-{
-    TUnk7F121E18Data *pData = a_pEvent->m_pUnk4;
-    if (pData == TNULL)
+    if (m_pOwner != a_pEntity &&
+        ((a_pEntity->GetFlags() & 0x10) || a_pEntity->IsFlagged(0x20) || a_pEntity->IsA(&APropInteractable::ms_oClass)))
         return TTRUE;
-    if (m_oFlags144.IsSet(0x08000000))
-        return pData->m_iUnk40 == 1;
-    if (m_oFlags144.IsSet(0x10000000))
-        return pData->m_iUnk0 == 0x0e;
-    return TTRUE;
+    return TFALSE;
 }
 
-void APropInteractable::Unk7F12165C()
+TDEFINE_CLASS(APropInteractable, AProp, 0x10000, 16);
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropInteractable_Stripped1() { return 0.0f; }
+
+APropInteractable::APropInteractable()
+    : m_iState(STATE_Idle), m_iIdleAnim(-1), m_iInteractAnim(-1), m_iDestroyAnim(-1), m_iPickupType(23), m_iPickupCount(0), m_iUnk160(0),
+      m_pCaller(TNULL), m_bSpawnPickups(TFALSE), m_iMaxHitPoints(-1), m_iHitPoints(-1), m_fTimer(0.0f), m_fDestructionDelay(0.0f),
+      m_fRespawnDelay(5.0f), m_fDamageRadius(2.0f), m_iDamage(0), m_iRecoil(0), m_fTimeoutTime(0.0f), m_fTimeout(0.0f),
+      m_fFadeOutTime(0.0f), m_fFadeInTime(0.0f), m_fSpawnPickupsDelay(0.0f), m_fSpawnPickupsTime(0.0f), m_pPickupable(TNULL),
+      m_pShaker(TNULL), m_oUnk3A0(&lbl_80136388, 0, 2), m_bDone(TFALSE), m_bUnlocked(TFALSE), m_iImpactSound(-1),
+      m_iExplosionSound(-1), m_pShadow(TNULL), m_pIcon(TNULL)
 {
-    if (!Unk7F0CB134(m_iUnk14C, 0.0f, 0.15f, 1.0f, 1.0f)) {
-        TUnk7F12165CObj *pObj = Unk7F0CC3F0();
-        TUnk7F12165CInner *pInner = pObj->m_pUnk0C;
-        pInner->m_pUnk48->Unk7F028814();
+    m_pFlags->m_uFlags |= 0x40;
+    m_pMat = new TUnk7F166FE4(this);
+}
+
+APropInteractable::~APropInteractable()
+{
+    delete m_pShadow;
+    delete m_pPickupable;
+    delete m_pMat;
+    delete m_pShaker;
+}
+
+void APropInteractable::ProcessParams(AEntityParams *a_pParams)
+{
+    AProp::ProcessParams(a_pParams);
+    m_pMat->Unk7F1670D8();
+    TBOOL bValue = TFALSE;
+    a_pParams->Unk7F0C8EF8(&bValue, "Pickupable");
+    m_oFlags.Set(FLAG_Pickupable, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "HasShadow");
+    if (bValue)
+        m_pShadow = new TUnk7F090298(0, 1.0f);
+    a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnTouch");
+    m_oFlags.Set(FLAG_DestroyOnTouch, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnTouch");
+    m_oFlags.Set(FLAG_AnimateOnTouch, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnTouch");
+    m_oFlags.Set(FLAG_TriggerOnTouch, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnTouch");
+    m_oFlags.Set(FLAG_SpawnPickupsOnTouch, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "DamageOnTouch");
+    m_oFlags.Set(FLAG_DamageOnTouch, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnAttack");
+    m_oFlags.Set(FLAG_AnimateOnAttack, bValue);
+    if (bValue) {
+        const TCHAR *szImpact = TNULL;
+        a_pParams->Unk7F0C910C(&szImpact, "ImpactFX");
+        if (TStringManager::String8Length(szImpact) != 0) {
+            m_oImpactFX.Initialize(szImpact);
+            m_oFlags.Set(FLAG_HasImpactFX);
+        }
+        m_iImpactSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szImpact));
+    }
+    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnAttack");
+    m_oFlags.Set(FLAG_TriggerOnAttack, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnAttack");
+    m_oFlags.Set(FLAG_SpawnPickupsOnAttack, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnInteract");
+    m_oFlags.Set(FLAG_DestroyOnInteract, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnInteract");
+    m_oFlags.Set(FLAG_AnimateOnInteract, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnInteract");
+    m_oFlags.Set(FLAG_TriggerOnInteract, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnInteract");
+    m_oFlags.Set(FLAG_SpawnPickupsOnInteract, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnTriggered");
+    m_oFlags.Set(FLAG_DestroyOnTriggered, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnTriggered");
+    m_oFlags.Set(FLAG_AnimateOnTriggered, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnTriggered");
+    m_oFlags.Set(FLAG_SpawnPickupsOnTriggered, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnDestroy");
+    m_oFlags.Set(FLAG_TriggerOnDestroy, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnDestroy");
+    m_oFlags.Set(FLAG_SpawnPickupsOnDestroy, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "RespawnOnDestroy");
+    m_oFlags.Set(FLAG_RespawnOnDestroy, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "CameraShakeOnAnimationEnd");
+    m_oFlags.Set(FLAG_CameraShakeOnAnimationEnd, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "BigBash");
+    m_oFlags.Set(FLAG_BigBash, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "JumpSlam");
+    m_oFlags.Set(FLAG_JumpSlam, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "CodedAnimation");
+    m_oFlags.Set(FLAG_CodedAnimation, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnce");
+    m_oFlags.Set(FLAG_AnimateOnce, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnce");
+    m_oFlags.Set(FLAG_TriggerOnce, bValue);
+    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnce");
+    m_oFlags.Set(FLAG_SpawnPickupsOnce, bValue);
+    const TCHAR *szPickup;
+    a_pParams->Unk7F0C910C(&szPickup, "PickupType");
+    m_iPickupType = Unk7F13CB74(szPickup);
+    a_pParams->Unk7F0C8D90(&m_iPickupCount, "PickupCount");
+    a_pParams->Unk7F0C8D90(&m_iMaxHitPoints, "HitPoints");
+    m_iHitPoints = m_iMaxHitPoints;
+    if (m_iMaxHitPoints == -1)
+        m_oFlags.Set(FLAG_Indestructible);
+    if (m_iHitPoints >= 0 || m_oFlags.IsSet(FLAG_Pickupable)) {
+        const TCHAR *szExplosion = TNULL;
+        a_pParams->Unk7F0C910C(&szExplosion, "ExplosionFX");
+        if (TStringManager::String8Length(szExplosion) != 0) {
+            m_oExplosionFX.Initialize(szExplosion);
+            m_oFlags.Set(FLAG_HasExplosionFX);
+        }
+        m_iExplosionSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szExplosion));
+    }
+    if (m_iExplosionSound == -1) {
+        const TCHAR *szSound = TNULL;
+        a_pParams->Unk7F0C910C(&szSound, "ExplosionSoundID");
+        if (TStringManager::String8Length(szSound) != 0)
+            m_iExplosionSound = fn_7F0158A8(szSound);
+    }
+    a_pParams->Unk7F0C8E44(&m_fDestructionDelay, "DestructionDelay");
+    a_pParams->Unk7F0C8E44(&m_fRespawnDelay, "RespawnDelay");
+    a_pParams->Unk7F0C8E44(&m_fDamageRadius, "DamageRadius");
+    a_pParams->Unk7F0C8D90(&m_iDamage, "Damage");
+    a_pParams->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    if (!m_oFlags.IsSet(FLAG_CodedAnimation)) {
+        m_iIdleAnim = Unk7F0CB0E4("anim_idle");
+        m_iInteractAnim = Unk7F0CB0E4("anim_interact");
+        m_iDestroyAnim = Unk7F0CB0E4("anim_destroy");
+        PlayIdleAnimation();
+    } else {
+        m_pShaker = new AShakerComponent(this);
+    }
+    if (m_oFlags.IsSet(FLAG_BigBash) && !m_pShaker)
+        m_pShaker = new AShakerComponent(this);
+    a_pParams->Unk7F0C8E44(&m_fTimeoutTime, "TimeoutTime");
+    a_pParams->Unk7F0C8EF8(&bValue, "FadeOutOnAnimationEnd");
+    m_oFlags.Set(FLAG_FadeOutOnAnimationEnd, bValue);
+    a_pParams->Unk7F0C8E44(&m_fFadeOutTime, "FadeOutTime");
+    a_pParams->Unk7F0C8E44(&m_fFadeInTime, "FadeInTime");
+    a_pParams->Unk7F0C8E44(&m_fSpawnPickupsDelay, "SpawnPickupsDelay");
+}
+
+void APropInteractable::PostCreate()
+{
+    AProp::PostCreate();
+    if (m_oFlags.IsSet(FLAG_Pickupable) == TTRUE)
+        m_pPickupable = new APickupableComponent(this, m_iDamage, m_iRecoil, m_fDamageRadius);
+    m_oStartMatrix = GetTransform();
+}
+
+void APropInteractable::PlayIdleAnimation()
+{
+    if (!Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f)) {
+        GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028814();
         m_iUnk134 = -1;
     }
 }
 
-void APropInteractable::Unk7F122390(TINT a_iUnk)
+void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (m_iUnk140 < 2 || m_iUnk140 > 3) {
-        m_iUnk140 = 2;
-        m_iUnk164 = a_iUnk;
-        m_fUnk1C0 = m_fUnk1C4;
+    if (a_rcPacket.m_iUnk0 == 9 || (a_rcPacket.m_iUnk0 == 8 && !m_bUnlocked)) {
+        OnTouch(a_pCaller, a_rcPacket);
+        OnAttack(a_pCaller, a_rcPacket);
+        OnInteract(a_pCaller, a_rcPacket);
+        OnTriggered(a_pCaller, a_rcPacket);
+        m_bDone = TTRUE;
+    } else if (a_rcPacket.m_iUnk0 == 10) {
+        m_bUnlocked = TFALSE;
+        if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_DestroyOnInteract) || m_oFlags.IsSet(FLAG_DestroyOnTriggered) ||
+            !m_oFlags.IsSet(FLAG_Indestructible) || m_oFlags.IsSet(FLAG_FadeOutOnAnimationEnd)) {
+            SetMatrix(m_oStartMatrix);
+            SetPosition(m_oStartMatrix.GetTranslation());
+            m_iState = STATE_Idle;
+            Unk7F0CB2E0();
+            PlayIdleAnimation();
+            m_iHitPoints = m_iMaxHitPoints;
+            GetCollisionObject()->m_iUnk8C = -0xB1;
+            SetVisible(TTRUE);
+            Unk7F0C2134(1);
+        }
+        if (m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnAttack) || m_oFlags.IsSet(FLAG_AnimateOnInteract)) {
+            // Back to the start of the animation.
+            Unk7F0CB134(m_iInteractAnim, 0.0f, 0.15f, 1.0f, 0.0f);
+            GetModelComponent()->Tick(0.1f);
+            Unk7F0CB2E0();
+            m_oFlags.Clear(FLAG_HasAnimated);
+        }
+        m_bDone = TFALSE;
+        m_iHitPoints = m_iMaxHitPoints;
+        Unk7F0CBC24(this);
+    } else if (!m_bDone && HasUnlockEvent()) {
+        switch (a_rcPacket.m_iUnk0) {
+            case 3:
+                if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_TriggerOnTouch) ||
+                    m_oFlags.IsSet(FLAG_SpawnPickupsOnTouch) || m_oFlags.IsSet(FLAG_DamageOnTouch))
+                    Unk7F0C22DC();
+                break;
+            case 5:
+            case 7:
+                if (m_oFlags.IsSet(FLAG_AnimateOnAttack) || m_oFlags.IsSet(FLAG_TriggerOnAttack) || m_oFlags.IsSet(FLAG_SpawnPickupsOnAttack))
+                    OnAttack(a_pCaller, a_rcPacket);
+                break;
+            case 2:
+                if (m_oFlags.IsSet(FLAG_DestroyOnInteract) || m_oFlags.IsSet(FLAG_AnimateOnInteract) || m_oFlags.IsSet(FLAG_TriggerOnInteract) ||
+                    m_oFlags.IsSet(FLAG_SpawnPickupsOnInteract))
+                    Unk7F0C22DC();
+                break;
+            case 1:
+                if (m_oFlags.IsSet(FLAG_DestroyOnTriggered) || m_oFlags.IsSet(FLAG_AnimateOnTriggered) ||
+                    m_oFlags.IsSet(FLAG_SpawnPickupsOnTriggered))
+                    Unk7F0C22DC();
+                break;
+        }
+    } else if (m_oFlags.IsSet(FLAG_Pickupable)) {
+        if (m_iState != STATE_FadeIn)
+            m_pPickupable->HandleEntityIO(a_pCaller, a_rcPacket);
+    } else if (!m_oFlags.IsSet(FLAG_Timeout)) {
+        TBOOL bReacted = TFALSE;
+        switch (a_rcPacket.m_iUnk0) {
+            case 3:
+                bReacted = OnTouch(a_pCaller, a_rcPacket);
+                break;
+            case 5:
+            case 7:
+                bReacted = OnAttack(a_pCaller, a_rcPacket);
+                break;
+            case 2:
+                bReacted = OnInteract(a_pCaller, a_rcPacket);
+                break;
+            case 1:
+                bReacted = OnTriggered(a_pCaller, a_rcPacket);
+                break;
+        }
+        if (bReacted && m_fTimeoutTime > 0.0f && !m_oFlags.IsSet(FLAG_Timeout)) {
+            m_fTimeout = m_fTimeoutTime;
+            m_oFlags.Set(FLAG_Timeout);
+        }
     }
-    if (m_oFlags144.IsSet(0x08000000) == TTRUE)
+}
+
+// The data of a touch: the name of the surface.
+struct TouchData {
+    TUINT8 m_aUnk00[0x20];
+    const TCHAR *m_szSurface; // 0x20
+};
+
+TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    TBOOL bReacted = TFALSE;
+    if (m_oFlags.IsSet(FLAG_DestroyOnTouch)) {
+        StartDestruction(a_pCaller);
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_AnimateOnTouch)) {
+        PlayAnimation(m_iInteractAnim);
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_TriggerOnTouch)) {
+        TriggerLinks();
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_SpawnPickupsOnTouch)) {
+        StartSpawningPickups(a_pCaller);
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_DamageOnTouch)) {
+        DamageEntity(a_pCaller);
+        bReacted = TTRUE;
+    }
+    if (a_rcPacket.m_iUnk0 != 8 && a_rcPacket.m_iUnk0 != 9 &&
+        TStringManager::String8CompareNoCase(((TouchData *)a_rcPacket.m_pUnk4)->m_szSurface, "mat", -1) == 0) {
+        m_pMat->Unk7F167114(a_pCaller);
+        bReacted = TTRUE;
+    }
+    return bReacted;
+}
+
+TBOOL APropInteractable::IsHitBy(const AEntityIOPacket &a_rcPacket)
+{
+    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    if (!pMessage)
+        return TTRUE;
+    if (m_oFlags.IsSet(FLAG_BigBash))
+        return pMessage->m_iUnk40 == 1;
+    if (m_oFlags.IsSet(FLAG_JumpSlam))
+        return pMessage->m_eType == 14;
+    return TTRUE;
+}
+
+TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    TBOOL bReacted = TFALSE;
+    if (m_iState == STATE_FadeIn)
+        return TFALSE;
+    // Only what the camera sees can be hit.
+    if (GetHalfSize().MagnitudeSq() > 0.0f) {
+        TFLOAT fRadius = GetHalfSize().Magnitude();
+        if (!TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F02948C(GetBasePosition(), fRadius, 100.0f))
+            return TFALSE;
+    }
+    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    TINT iDamage = 100;
+    if (pMessage)
+        iDamage = pMessage->m_iDamage;
+    TBOOL bAnimated = TFALSE;
+    if (m_oFlags.IsSet(FLAG_AnimateOnAttack)) {
+        bAnimated = TTRUE;
+        PlayRumble(a_pCaller, 2);
+        if (IsHitBy(a_rcPacket)) {
+            if (pMessage)
+                PlayFX(GetBasePosition(), TFALSE);
+            if (m_oFlags.IsSet(FLAG_CodedAnimation)) {
+                m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
+                m_iState = STATE_Animating;
+            } else {
+                PlayAnimation(m_iInteractAnim);
+                Unk7F0C22DC();
+            }
+        } else if (!m_oFlags.IsSet(FLAG_HasAnimated)) {
+            m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
+            m_iState = STATE_Animating;
+            m_oFlags.Set(FLAG_Shaking);
+        }
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_TriggerOnAttack) && IsHitBy(a_rcPacket)) {
+        TriggerLinks();
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_SpawnPickupsOnAttack)) {
+        StartSpawningPickups(a_pCaller);
+        bReacted = TTRUE;
+    }
+    if (!m_oFlags.IsSet(FLAG_Indestructible)) {
+        if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
+            m_iHitPoints = 0;
+            StartDestruction(a_pCaller);
+        } else if (IsHitBy(a_rcPacket)) {
+            if (m_oFlags.IsSet(FLAG_SpawnPickupsOnAttack) && (m_iPickupType == 14 || m_iPickupType == 15))
+                m_iHitPoints -= 2;
+            else
+                m_iHitPoints -= iDamage;
+            if (m_iHitPoints <= 0) {
+                Unk7F0C22DC();
+                StartDestruction(a_pCaller);
+            } else if (!bAnimated) {
+                PlayRumble(a_pCaller, 4);
+            }
+        }
+        bReacted = TTRUE;
+    }
+    return bReacted;
+}
+
+TBOOL APropInteractable::OnInteract(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    TBOOL bReacted = TFALSE;
+    if (m_iState != STATE_FadeIn) {
+        if (m_oFlags.IsSet(FLAG_DestroyOnInteract)) {
+            StartDestruction(a_pCaller);
+            bReacted = TTRUE;
+        }
+        if (m_oFlags.IsSet(FLAG_AnimateOnInteract)) {
+            PlayAnimation(m_iInteractAnim);
+            bReacted = TTRUE;
+        }
+        if (m_oFlags.IsSet(FLAG_TriggerOnInteract)) {
+            TriggerLinks();
+            bReacted = TTRUE;
+        }
+        if (m_oFlags.IsSet(FLAG_SpawnPickupsOnInteract)) {
+            StartSpawningPickups(a_pCaller);
+            bReacted = TTRUE;
+        }
+    }
+    return bReacted;
+}
+
+TBOOL APropInteractable::OnTriggered(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    TBOOL bReacted = TFALSE;
+    if (m_oFlags.IsSet(FLAG_DestroyOnTriggered)) {
+        StartDestruction(a_pCaller);
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_AnimateOnTriggered)) {
+        PlayAnimation(m_iInteractAnim);
+        bReacted = TTRUE;
+    }
+    if (m_oFlags.IsSet(FLAG_SpawnPickupsOnTriggered)) {
+        StartSpawningPickups(a_pCaller);
+        bReacted = TTRUE;
+    }
+    return bReacted;
+}
+
+void APropInteractable::StartDestruction(ABaseEntity *a_pCaller)
+{
+    if (m_iState != STATE_WaitForDestruction && m_iState != STATE_Destroying) {
+        m_iState = STATE_WaitForDestruction;
+        m_pCaller = a_pCaller;
+        m_fTimer = m_fDestructionDelay;
+    }
+    if (m_oFlags.IsSet(FLAG_BigBash) == TTRUE)
         TUnk7F00C870::ms_pSingleton->PlayForPlayers(5);
     else
         TUnk7F00C870::ms_pSingleton->PlayForPlayers(7);
 }
 
-void APropInteractable::Unk7F12273C(TINT a_iUnk)
+void APropInteractable::OnDestroyed()
 {
-    if ((a_iUnk & 0x200) && m_iUnk140 == 5 && m_oFlags144.IsSet(0x1))
-        Unk7F122408();
-    AProp::Unk7F0CC204(a_iUnk);
-}
-
-void APropInteractable::Unk7F123238()
-{
-    if (m_oFlags144.IsSet(0x00100000) && m_oFlags144.IsSet(0x00800000))
-        return;
-    Unk7F0CBAC4((ABaseEntity *)this);
-    m_oFlags144.m_uiFlags |= 0x00800000;
-}
-
-void APropInteractable::Unk7F12385C(APropInteractable *a_pObject, TINT a_iUnk)
-{
-    if (a_pObject == TNULL)
-        return;
-    if (!(a_pObject->m_pFlags70->m_uiFlags & 0x10))
-        return;
-    TUnk7F12385CData *pData = a_pObject->m_pUnk1B0;
-    if (pData == TNULL)
-        return;
-    TUnk7F12385CPair oPair = pData->m_oPair;
-    if (oPair.IsValid() == TTRUE)
-        TUnk7F00C870::ms_pSingleton->Play((TINT)oPair.m_pUnk4, a_iUnk, -1, 0, 0);
-}
-
-void APropInteractable::Unk7F123954(TBOOL a_bUnk)
-{
-    if (a_bUnk) {
-        if (m_pUnk3CC == TNULL) {
-            m_pUnk3CC = lbl_80135250->Unk7F07A63C(0);
-            m_pUnk3CC->m_pOwner = (ABaseEntity *)this;
-        }
+    if (m_oFlags.IsSet(FLAG_TriggerOnDestroy))
+        TriggerLinks();
+    if (m_oFlags.IsSet(FLAG_SpawnPickupsOnDestroy))
+        SpawnPickups(m_pCaller);
+    if (m_oFlags.IsSet(FLAG_RespawnOnDestroy)) {
+        m_iState = STATE_WaitForRespawn;
+        m_fTimer = m_fRespawnDelay;
+        m_pFlags->m_uFlags |= 0x100;
     } else {
-        if (m_pUnk3CC != TNULL) {
-            lbl_80135250->Unk7F07A6D0(m_pUnk3CC);
-            m_pUnk3CC = TNULL;
+        m_iState = STATE_Idle;
+    }
+    if (m_fDamageRadius > 0.0f) {
+        // A thrown one has already hurt what was near.
+        if (!m_oFlags.IsSet(FLAG_Pickupable) || m_pPickupable->m_iState != APickupableComponent::STATE_Dropped)
+            DamageNearbyEntities();
+    }
+    SetVisible(TFALSE);
+    Unk7F0C2134(0);
+    TVector4 vPosition = GetPosition();
+    vPosition.y -= GetHalfSize().y;
+    PlayFX(vPosition, TTRUE);
+    if (m_pPickupable)
+        m_pPickupable->ResetComponent();
+}
+
+void APropInteractable::DamageEntity(ABaseEntity *a_pEntity)
+{
+    TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
+    vDirection.Normalise();
+    AAttackMessage oMessage(0, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+    AEntityIOPacket oPacket(7, &oMessage);
+    a_pEntity->HandleEntityIO(this, oPacket);
+}
+
+void APropInteractable::DamageNearbyEntities()
+{
+    APropExplosionFilter oFilter(this);
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults =
+        TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    for (TUINT32 i = 0; i < uiCount; i++)
+        DamageEntity(pResults[i].m_pEntity);
+}
+
+void APropInteractable::OnLODChanging(TINT a_iLOD)
+{
+    if ((a_iLOD & 0x200) && m_iState == STATE_PickedUp && m_oFlags.IsSet(FLAG_Pickupable))
+        OnDestroyed();
+    AProp::OnLODChanging(a_iLOD);
+}
+
+void APropInteractable::Tick(TFLOAT a_fDeltaTime)
+{
+    AProp::Tick(a_fDeltaTime);
+    switch (m_iState) {
+        case STATE_PickedUp:
+            if (m_oFlags.IsSet(FLAG_Pickupable) && m_pPickupable->m_iState == APickupableComponent::STATE_Dropped)
+                OnDestroyed();
+            break;
+        case STATE_Animating:
+            if (m_oFlags.IsSet(FLAG_CodedAnimation) || m_oFlags.IsSet(FLAG_Shaking)) {
+                m_pShaker->Tick(a_fDeltaTime);
+                if (m_pShaker->HasFinished()) {
+                    m_iState = STATE_Idle;
+                    m_oFlags.Clear(FLAG_Shaking);
+                    m_pShaker->Stop();
+                }
+            } else if (Unk7F0CB23C(m_iUnk134)) {
+                if (!m_oFlags.IsSet(FLAG_AnimateOnce)) {
+                    PlayIdleAnimation();
+                    m_iState = STATE_Idle;
+                } else if (m_oFlags.IsSet(FLAG_FadeOutOnAnimationEnd)) {
+                    m_iState = STATE_FadeOut;
+                    m_fTimer = m_fFadeOutTime;
+                } else {
+                    m_iState = STATE_Idle;
+                }
+                if (m_oFlags.IsSet(FLAG_CameraShakeOnAnimationEnd))
+                    TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 0.4f);
+            }
+            break;
+        case STATE_WaitForDestruction:
+            m_fTimer -= a_fDeltaTime;
+            if (m_fTimer < 0.0f) {
+                m_iState = STATE_Destroying;
+                if (m_oFlags.IsSet(FLAG_CodedAnimation)) {
+                    AAttackMessage oMessage(0, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_POSX, 0);
+                    AEntityIOPacket oPacket(1, &oMessage);
+                    m_pShaker->HandleEntityIO(m_pCaller, oPacket);
+                } else {
+                    Unk7F0CB134(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                }
+            }
+            break;
+        case STATE_Destroying:
+            if (m_oFlags.IsSet(FLAG_CodedAnimation)) {
+                m_pShaker->Tick(a_fDeltaTime);
+                if (m_pShaker->HasFinished()) {
+                    OnDestroyed();
+                    m_pShaker->Stop();
+                }
+            } else if (m_iDestroyAnim == -1 || Unk7F0CB23C(m_iDestroyAnim)) {
+                OnDestroyed();
+            }
+            break;
+        case STATE_WaitForRespawn:
+        case STATE_FadeIn:
+            UpdateRespawn(a_fDeltaTime);
+            break;
+        case STATE_Idle:
+            if (Unk7F0CB23C(m_iDestroyAnim))
+                Unk7F0CB2E0();
+            if (m_oFlags.IsSet(FLAG_Pickupable) && m_pPickupable->IsInUse())
+                m_iState = STATE_PickedUp;
+            break;
+        case STATE_FadeOut: {
+            m_fTimer -= a_fDeltaTime;
+            TFLOAT fOpacity = m_fTimer / m_fFadeOutTime;
+            TMath::Clip(fOpacity, 0.0f, 1.0f);
+            GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fOpacity);
+            if (m_fTimer < 0.0f) {
+                GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(0.0f);
+                SetVisible(TFALSE);
+                Unk7F0C2134(0);
+                m_iState = STATE_Idle;
+            }
+            break;
+        }
+    }
+    if (m_bSpawnPickups) {
+        m_fSpawnPickupsTime += a_fDeltaTime;
+        if (m_fSpawnPickupsTime > m_fSpawnPickupsDelay) {
+            SpawnPickups(m_pCaller);
+            m_bSpawnPickups = TFALSE;
+        }
+    }
+    if (m_oFlags.IsSet(FLAG_Timeout)) {
+        m_fTimeout -= a_fDeltaTime;
+        if (m_fTimeout < 0.0f)
+            m_oFlags.Clear(FLAG_Timeout);
+    }
+    if (m_oFlags.IsSet(FLAG_Pickupable))
+        m_pPickupable->Tick(a_fDeltaTime);
+    m_pMat->Tick(a_fDeltaTime);
+    m_oExplosionFX.Update(a_fDeltaTime);
+    m_oImpactFX.Update(a_fDeltaTime);
+    if (m_pShadow && IsFlagged(0x4) && !m_oImpactFX.IsFinished())
+        m_pShadow->Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+    ShowIcon(m_oFlags.IsSet(FLAG_Pickupable) && m_iState == STATE_Idle && (GetFlags() & 0xE00) == 0x800 && IsFlagged(0x4));
+}
+
+void APropInteractable::SetVisible(TBOOL a_bVisible)
+{
+    AProp::SetVisible(a_bVisible);
+    if (m_pShadow)
+        m_pShadow->SetFlag2(a_bVisible);
+}
+
+TBOOL APropInteractable::CanRespawnAt(const TVector4 &a_rcPosition)
+{
+    TVector4 vCenter = a_rcPosition;
+    vCenter.y -= GetCollisionObject()->m_vHalfSize.y;
+    return !TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCenter, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2, -0xB1, 0x27);
+}
+
+void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
+{
+    if (m_iState == STATE_WaitForRespawn) {
+        m_fTimer -= a_fDeltaTime;
+        if (m_fTimer < 0.0f) {
+            SetMatrix(m_oStartMatrix);
+            SetPosition(m_oStartMatrix.GetTranslation());
+            if (CanRespawnAt(m_oStartMatrix.GetTranslation())) {
+                SetVisible(TTRUE);
+                Unk7F0C2134(1);
+                GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(0.0f);
+                m_iState = STATE_FadeIn;
+                m_fTimer = m_fFadeInTime;
+                m_pFlags->m_uFlags &= ~0x100;
+                GetCollisionObject()->m_iUnk8C = -0xB1;
+            }
+        }
+    } else if (m_iState == STATE_FadeIn) {
+        m_fTimer -= a_fDeltaTime;
+        TFLOAT fOpacity = 1.0f - m_fTimer / m_fFadeOutTime;
+        TMath::Clip(fOpacity, 0.0f, 1.0f);
+        GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fOpacity);
+        if (m_fTimer < 0.0f) {
+            GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
+            m_iState = STATE_Idle;
+            PlayIdleAnimation();
+            m_iHitPoints = m_iMaxHitPoints;
         }
     }
 }
 
-TBOOL APropInteractable::Unk7F1222DC(TINT a_iUnk)
+void APropInteractable::PlayAnimation(TINT a_iAnim)
 {
-    TBOOL bResult = TFALSE;
-    if (m_oFlags144.IsSet(0x2000)) {
-        Unk7F122390(a_iUnk);
-        bResult = TTRUE;
+    if (a_iAnim == -1)
+        return;
+    if (m_oFlags.IsSet(FLAG_AnimateOnce) && m_oFlags.IsSet(FLAG_HasAnimated))
+        return;
+    if (!Unk7F0CB328()) {
+        Unk7F0CB134(a_iAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        m_iState = STATE_Animating;
+        m_oFlags.Set(FLAG_HasAnimated);
     }
-    if (m_oFlags144.IsSet(0x4000)) {
-        Unk7F123184(m_iUnk150);
-        bResult = TTRUE;
+}
+
+void APropInteractable::TriggerLinks()
+{
+    if (m_oFlags.IsSet(FLAG_TriggerOnce) && m_oFlags.IsSet(FLAG_HasTriggered))
+        return;
+    Unk7F0CBAC4(this);
+    m_oFlags.Set(FLAG_HasTriggered);
+}
+
+// The data of its type.
+struct APropInteractableData {
+    TUINT8 m_aUnk00[0x4];
+    TFLOAT m_fDropSpeed;  // 0x4: of the pickups
+    TFLOAT m_fDropHeight; // 0x8
+};
+
+void APropInteractable::SpawnPickups(ABaseEntity *a_pCaller)
+{
+    if (m_oFlags.IsSet(FLAG_SpawnPickupsOnce) && m_oFlags.IsSet(FLAG_HasSpawnedPickups))
+        return;
+    if (m_iPickupCount <= 0 || m_iPickupType == 23 || !a_pCaller)
+        return;
+    // Only for a player who is played by a human.
+    if ((a_pCaller->GetFlags() & 0x10) && !((ACharEntity *)a_pCaller)->m_iUnk120)
+        return;
+    TVector4 vDirection = a_pCaller->GetPosition() - GetPosition();
+    vDirection.NormaliseXZ();
+    TFLOAT fSpeed = ((APropInteractableData *)GetTypeData())->m_fDropSpeed;
+    TFLOAT fHeight = ((APropInteractableData *)GetTypeData())->m_fDropHeight;
+    for (TINT i = 0; i < m_iPickupCount; i++) {
+        TVector4 vVelocity = vDirection;
+        vVelocity.RotateY(DegToRad(ARandom::GetSingleton()->m_oRandom.GetInt(90) - 45));
+        vVelocity = Fn7F140DF0(vVelocity, fSpeed, fHeight, 2, 4);
+        APickup *pPickup = APickupData::ms_pSingleton->GetPickup(m_iPickupType);
+        if (pPickup) {
+            pPickup->SetPosition(GetPosition());
+            pPickup->SetMatrix(GetTransform());
+            pPickup->Drop(this, vVelocity);
+            if (pPickup->IsA(&APickupSolid::ms_oClass))
+                ((APickupSolid *)pPickup)->StartDying();
+            m_oFlags.Set(FLAG_HasSpawnedPickups);
+        }
     }
-    if (m_oFlags144.IsSet(0x8000)) {
-        Unk7F12390C(a_iUnk);
-        bResult = TTRUE;
+}
+
+void APropInteractable::PlayFX(TVector4 a_vPosition, TBOOL a_bExplosion)
+{
+    TMatrix44 oMatrix = GetTransform();
+    oMatrix.SetTranslation(a_vPosition);
+    if (a_bExplosion) {
+        if (m_oFlags.IsSet(FLAG_HasExplosionFX) && m_oExplosionFX.IsFinished()) {
+            m_oExplosionFX.TriggerEffect(oMatrix);
+            fn_7F0159FC(m_iExplosionSound, GetPosition(), -1, -1.0f);
+        }
+    } else if (m_oFlags.IsSet(FLAG_HasImpactFX) && m_oImpactFX.IsFinished()) {
+        m_oImpactFX.TriggerEffect(oMatrix);
+        fn_7F0159FC(m_iImpactSound, GetPosition(), -1, -1.0f);
     }
-    return bResult;
+}
+
+TFLOAT APropInteractable::Unk7F0C29A0()
+{
+    if (m_oFlags.IsSet(FLAG_Pickupable))
+        return m_fUnk68 + 0.3f;
+    return 2.5f;
+}
+
+TBOOL APropInteractable::CanBeAttacked()
+{
+    if (m_oFlags.IsSet(FLAG_AnimateOnAttack) &&
+        (m_oFlags.IsSet(FLAG_CodedAnimation) || !m_oFlags.IsSet(FLAG_AnimateOnce) || !m_oFlags.IsSet(FLAG_HasAnimated)))
+        return TTRUE;
+    if (m_oFlags.IsSet(FLAG_SpawnPickupsOnAttack) && (!m_oFlags.IsSet(FLAG_SpawnPickupsOnce) || !m_oFlags.IsSet(FLAG_HasSpawnedPickups)))
+        return TTRUE;
+    if (m_oFlags.IsSet(FLAG_TriggerOnAttack) && (!m_oFlags.IsSet(FLAG_TriggerOnce) || !m_oFlags.IsSet(FLAG_HasTriggered)))
+        return TTRUE;
+    if (m_iMaxHitPoints > -1 && m_iHitPoints > 0)
+        return TTRUE;
+    return TFALSE;
+}
+
+void APropInteractable::PlayRumble(ABaseEntity *a_pPlayer, TINT a_iEffect)
+{
+    if (!a_pPlayer || !(a_pPlayer->GetFlags() & 0x10))
+        return;
+    TUnk7F10E30CEntry *pEntry = ((APlayerEntity *)a_pPlayer)->m_pEntry;
+    if (!pEntry)
+        return;
+    TUnk80135098Controller oController = pEntry->GetController();
+    if (oController.IsValid() == TTRUE)
+        TUnk7F00C870::ms_pSingleton->Play(oController.GetIndex(), a_iEffect, -1, 0, 0);
+}
+
+TBOOL APropInteractable::Unk7F0C22DC()
+{
+    m_bUnlocked = TTRUE;
+    return AProp::Unk7F0C22DC();
+}
+
+void APropInteractable::StartSpawningPickups(ABaseEntity *a_pCaller)
+{
+    if (m_iInteractAnim == -1) {
+        SpawnPickups(a_pCaller);
+    } else {
+        m_bSpawnPickups = TTRUE;
+        m_fSpawnPickupsTime = 0.0f;
+        m_pCaller = a_pCaller;
+    }
+}
+
+void APropInteractable::ShowIcon(TBOOL a_bShow)
+{
+    if (a_bShow) {
+        if (!m_pIcon) {
+            m_pIcon = TUnk80135250::ms_pSingleton->Unk7F07A63C(0);
+            m_pIcon->m_pOwner = this;
+        }
+    } else if (m_pIcon) {
+        TUnk80135250::ms_pSingleton->Unk7F07A6D0(m_pIcon);
+        m_pIcon = TNULL;
+    }
 }
 
 template void T2DynamicVector<const TClass *>::Clear();
 template TBOOL T2DynamicVector<const TClass *>::IsEmpty() const;
 template TINT T2DynamicVector<const TClass *>::Size() const;
-template class T2DynamicVector<const TClass *>;
 
-TClass APropInteractable::ms_oClass("APropInteractable", &AProp::ms_oClass, APropInteractable::CreateTObject, APropInteractable::CreateTObjectInPlace,
-                       APropInteractable::InitialiseClass, APropInteractable::DeinitialiseClass, 0x10000,
-                       sizeof(APropInteractable), 16);
-
-inline TBOOL APropInteractable::Unk7F123A90()
-{
-    return TTRUE;
-}
-
-inline TBOOL APropInteractable::Unk7F123A98()
-{
-    return Unk7F123730();
-}
-
-inline TBOOL APropInteractable::Unk7F123AB8()
-{
-    return Unk7F123730();
-}
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropInteractable_Stripped() { return -1.0f; }

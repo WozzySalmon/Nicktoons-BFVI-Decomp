@@ -10,7 +10,7 @@
 class APropExplosionFilter : public TUnk7F0C6D70Filter {
 public:
     APropExplosionFilter(ABaseEntity *a_pOwner) TSTRIPPED;
-    virtual TBOOL Accept(ABaseEntity *a_pEntity) __asm__("fn_7F123AD8");
+    virtual TBOOL Accept(ABaseEntity *a_pEntity) __asm__("Accept__20APropExplosionFilterP11ABaseEntity");
 
     ABaseEntity *m_pOwner; // 0x4
 };

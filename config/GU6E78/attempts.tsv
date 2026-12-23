@@ -12422,3 +12422,25 @@ fn_7F11E0C4	game/Unk7F11C888	7F11E0C4	claude	2026-12-23	matched	written from Ope
 fn_7F11E0FC	game/Unk7F11C888	7F11E0FC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
 fn_7F11E728	game/Unk7F11C888	7F11E728	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
 GetAmmoModel__13APropCatapult	game/Unk7F11C888	7F11E8DC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F120944	game/Unk7F1208D4	7F120944	claude	2026-12-23	matched	written from the disassembly with the full class
+_._17APropInteractable	game/Unk7F1208D4	7F120AB4	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F120BE4	game/Unk7F1208D4	7F120BE4	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F12157C	game/Unk7F1208D4	7F12157C	claude	2026-12-23	matched	written from the disassembly with the full class
+Unk7F12165C__17APropInteractable	game/Unk7F1208D4	7F12165C	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F1216DC	game/Unk7F1208D4	7F1216DC	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F121CC8	game/Unk7F1208D4	7F121CC8	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F121E8C	game/Unk7F1208D4	7F121E8C	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F1221F4	game/Unk7F1208D4	7F1221F4	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F122408	game/Unk7F1208D4	7F122408	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F1225C0	game/Unk7F1208D4	7F1225C0	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F1226A4	game/Unk7F1208D4	7F1226A4	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F1227AC	game/Unk7F1208D4	7F1227AC	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F122E94	game/Unk7F1208D4	7F122E94	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F122F6C	game/Unk7F1208D4	7F122F6C	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F123184	game/Unk7F1208D4	7F123184	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F1232C0	game/Unk7F1208D4	7F1232C0	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F123594	game/Unk7F1208D4	7F123594	claude	2026-12-23	matched	written from the disassembly with the full class
+Unk7F1236F4__17APropInteractable	game/Unk7F1208D4	7F1236F4	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F123730	game/Unk7F1208D4	7F123730	claude	2026-12-23	matched	written from the disassembly with the full class
+Unk7F12390C__17APropInteractablei	game/Unk7F1208D4	7F12390C	claude	2026-12-23	matched	written from the disassembly with the full class
+Accept__20APropExplosionFilterP11ABaseEntity	game/Unk7F1208D4	7F123AD8	claude	2026-12-23	matched	written from the disassembly with the full class
