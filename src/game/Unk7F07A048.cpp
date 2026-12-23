@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 #include "game/TUnk7F07A048.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk80135134.h"
@@ -14,7 +14,6 @@
 #include "toshi/TVector2.h"
 
 extern TUnk80135224 *lbl_80135224;
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
 // How far the pictures are up and to the left.
 extern TINT lbl_80135228 __asm__("lbl_80135228");
@@ -67,7 +66,7 @@ void TUnk7F07A048::Update(TFLOAT a_fDeltaTime)
     }
     m_oElement.Show();
     TVector2 vScreen;
-    lbl_80135138->Unk7F0303D8(vPosition, vScreen, 0.0f, 0.0f, 0.0f, 0.0f);
+    ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(vPosition, vScreen, 0.0f, 0.0f, 0.0f, 0.0f);
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     TINT iWidth = pDisplay->m_iWidth;
     TINT iHeight = pDisplay->m_iHeight;

@@ -3,112 +3,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "toshi/TSingleton.h"
-#include "toshi/TMesh.h"
-#include "toshi/TShader.h"
 #include "game/AModelLoader.h"
-
-class AWorldShader;
-class AWorldMaterial;
-class AWorldMesh;
-class TTexture;
-class TRegMaterial;
-
-class TMaterial : public TObject {
-public:
-    static TClass ms_oClass;
-
-    enum {
-        FLAGS_BLENDING = 8,
-        FLAGS_CREATED = 0x10,
-    };
-
-    TMaterial() __asm__("__9TMaterial");
-    virtual ~TMaterial();
-    virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");
-    virtual TBOOL Create() __asm__("Create__9TMaterial");
-    virtual void PreRender() __asm__("PreRender__9TMaterial");
-    virtual void PostRender() __asm__("PostRender__9TMaterial");
-
-    TUINT32 m_Flags;
-    TShader *m_pShader;
-    TRegMaterial *m_pRegMaterial;
-    TUINT32 m_iNumTex;
-    TTexture *m_pTextures[6];
-    TCHAR m_szName[0x20];
-};
-
-class AMesh : public TMesh {
-public:
-    static TClass ms_oClass;
-
-    AMesh() __asm__("fn_7F0335C8");
-    virtual ~AMesh();
-
-    TUINT32 m_uiUnk10;
-    TUINT32 m_uiUnk14;
-};
-
-class AWorldShader : public TShader, public TSingleton<AWorldShader> {
-    TDECLARE_CLASS();
-
-public:
-    AWorldShader();
-    virtual ~AWorldShader();
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable) {}
-    virtual TBOOL IsHighEndSkinning() { return TTRUE; }
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable) {}
-    virtual TBOOL IsCapableHighEndSkinning() { return TTRUE; }
-    virtual TBOOL IsLightScattering() { return TFALSE; }
-    virtual void SetLightScattering(TBOOL a_bEnable) {}
-    virtual TBOOL IsAlphaBlendMaterial() { return TFALSE; }
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) {}
-    virtual const TCHAR *GetShaderPrefix() { return "ws_"; }
-    virtual AWorldMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
-    virtual AWorldMesh *CreateMesh(const TCHAR *a_szName) = 0;
-
-    TUINT m_uiUnk10;
-    TFLOAT m_fUnk14;
-    TUINT m_uiUnk18;
-};
-
-class AWorldMaterial : public TMaterial {
-    TDECLARE_CLASS();
-
-public:
-    typedef TINT BLENDMODE;
-    enum {
-        BLENDMODE_DEFAULT = 0,
-    };
-
-    AWorldMaterial();
-    virtual ~AWorldMaterial();
-    virtual TBOOL Create(BLENDMODE a_eBlendMode)
-    {
-        SetBlendMode(a_eBlendMode, 0);
-        return TMaterial::Create();
-    }
-    virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
-    virtual void Unk7F039FC4(TINT a_iStage) {}
-    virtual TBOOL Create() { return TMaterial::Create(); }
-
-    void Unk7F039CD8(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-    void Unk7F039CF0(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex);
-
-    TTexture *m_aTextures[4];
-    BLENDMODE m_eBlendMode;
-    TFLOAT m_aUnk60[2];
-    TFLOAT m_aUnk68[2];
-};
-
-class AWorldMesh : public AMesh {
-    TDECLARE_CLASS();
-
-public:
-    AWorldMesh();
-    virtual ~AWorldMesh();
-    virtual void OnDestroy();
-};
+#include "game/AWorldShader.h"
 
 TDEFINE_CLASS_NORUNTIME(AWorldShader, TShader, 0x10000, 1);
 
@@ -160,9 +56,9 @@ void AWorldMaterial::SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage)
         return;
 
     m_eBlendMode = a_eBlendMode;
-    m_Flags &= ~FLAGS_BLENDING;
+    m_eFlags &= ~FLAGS_BLENDING;
     if (a_eBlendMode != BLENDMODE_DEFAULT)
-        m_Flags |= FLAGS_BLENDING;
+        m_eFlags |= FLAGS_BLENDING;
 }
 
 AWorldMesh::AWorldMesh()

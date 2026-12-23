@@ -3,6 +3,7 @@
 #include "toshi/TObject.h"
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
+#include "game/TUnk7F032FE4.h"
 
 class APropSky : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -15,32 +16,6 @@ public:
     virtual void PostCreate();
     virtual void Destroy();
 };
-
-// The meshes the sky is made of.
-struct TUnk7F032FE4Meshes {
-    TUnk7F032FE4Meshes()
-    {
-        for (TINT i = 0; i < 4; i++)
-            m_aszNames[i] = TNULL;
-    }
-
-    const TCHAR *m_aszNames[4];
-};
-
-// The sky (0x1C bytes).
-class TUnk7F032FE4 {
-public:
-    TUnk7F032FE4() __asm__("fn_7F032FE4");
-    ~TUnk7F032FE4();
-
-    void Unk7F033020(const TUnk7F032FE4Meshes &a_rcMeshes, TBOOL a_bFixed) __asm__("fn_7F033020");
-
-    TUINT8 m_aUnk00[0x14];
-    TFLOAT m_fUnk14; // 0x14
-    TINT m_iUnk18;   // 0x18
-};
-
-extern TUnk7F032FE4 *lbl_8013514C __asm__("lbl_8013514C");
 
 TClass *APropSky::GetClass() const { return &ms_oClass; }
 TObject *APropSky::CreateTObject() { return (TObject *)new APropSky(); }
@@ -77,17 +52,17 @@ void APropSky::ProcessParams(AEntityParams *a_pProperties)
     oMeshes.m_aszNames[3] = szBreeze3;
 
     TUnk7F032FE4 *pSky = new TUnk7F032FE4();
-    pSky->Unk7F033020(oMeshes, bFixed);
+    pSky->Create(oMeshes.m_aszNames, bFixed);
 }
 
 void APropSky::PostCreate()
 {
-    lbl_8013514C->m_fUnk14 = GetPosition().y;
+    TUnk7F032FE4::ms_pSingleton->m_fHeight = GetPosition().y;
 }
 
 void APropSky::Destroy()
 {
-    if (lbl_8013514C)
-        delete lbl_8013514C;
+    if (TUnk7F032FE4::ms_pSingleton)
+        delete TUnk7F032FE4::ms_pSingleton;
     AInvisibleEntity::Destroy();
 }

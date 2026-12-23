@@ -8,30 +8,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AWorldMaterialHAL.h"
-
-class AWorldShader {
-public:
-    static TClass ms_oClass;
-};
-
-class AWorldMaterial {
-public:
-    static TClass ms_oClass;
-};
-
-class AWorldMesh {
-public:
-    static TClass ms_oClass;
-};
-
-class AWorldShaderHAL {
-    TDECLARE_CLASS();
-
-public:
-    AWorldShaderHAL() __asm__("fn_7F03A190");
-
-    TUINT8 m_aUnk[0x10c];
-};
+#include "game/AWorldShaderHAL.h"
 
 class AWorldMeshHAL {
     TDECLARE_CLASS();

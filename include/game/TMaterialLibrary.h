@@ -1,0 +1,33 @@
+#ifndef GAME_TMATERIALLIBRARY_H
+#define GAME_TMATERIALLIBRARY_H
+
+#include "toshi/Defines.h"
+
+// The settings of one texture stage (0x28 bytes).
+struct TMaterialTableEntry {
+    TINT m_iUnk00;          // 0x0
+    TINT m_iUnk04;          // 0x4
+    void *m_pUnk08;         // 0x8
+    TINT m_eAnimation;      // 0xC: 1 moves, 2 and 3 go through pictures (3 at random)
+    TINT m_iUFunction;      // 0x10: or the number of columns
+    TINT m_iVFunction;      // 0x14: or the number of rows
+    TFLOAT m_fUParam1;      // 0x18: or the pictures a second
+    TFLOAT m_fUParam2;      // 0x1C
+    TFLOAT m_fVParam1;      // 0x20
+    TFLOAT m_fVParam2;      // 0x24
+};
+
+// The settings of a material (0x14 bytes), from data/materials.trb. Code in
+// game/Unk7F032660.cpp.
+class TMaterialLibrary {
+public:
+    void *Unk7F032660(TINT a_iIndex);
+    TMaterialTableEntry &GetEntry(TINT a_iIndex);
+
+    const TCHAR *m_szName;           // 0x0
+    TUINT8 m_aUnk04[0x8];            // 0x4
+    TMaterialTableEntry *m_pEntries; // 0xC
+    TINT m_iUnk10;                   // 0x10
+};
+
+#endif

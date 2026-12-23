@@ -10,17 +10,11 @@
 #include "toshi/TClass.h"
 #include "game/TUnk801350BC.h"
 #include "game/SaveLoad.h"
+#include "game/AMaterialManager.h"
 #include "game/TUnk7F081788.h"
 
 class TUnk7F004000;
 
-class TUnk80135148 {
-public:
-    TUINT8 m_aUnk00[0x14c];
-    TINT m_iUnk14C;
-};
-
-extern TUnk80135148 *lbl_80135148 __asm__("lbl_80135148");
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 
 class TUnk7F046B4D4StateMgr {
@@ -97,9 +91,9 @@ TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
 void TUnk7F004000::Unk7F004CA0(TINT a_iArg)
 {
     m_iUnk38 = a_iArg;
-    TBOOL bCreated = lbl_80135148 != TNULL;
+    TBOOL bCreated = AMaterialManager::ms_pSingleton != TNULL;
     if (bCreated)
-        lbl_80135148->m_iUnk14C = a_iArg;
+        AMaterialManager::ms_pSingleton->m_bPaused = a_iArg;
     TINT iFlags = lbl_80135764;
     if (a_iArg == 0)
         iFlags |= 1;

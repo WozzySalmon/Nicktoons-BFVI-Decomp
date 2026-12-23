@@ -4,9 +4,8 @@
 #include "game/AFrontEndSaveStates.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndNewGameSave, SaveLoadSKU, 0x10000, 1);
 
@@ -20,7 +19,7 @@ AFrontEndNewGameSave::AFrontEndNewGameSave(TINT *a_piResult, TUnk7F0A7C60 *a_pSa
 void AFrontEndNewGameSave::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    lbl_80135138->m_iUnk74 = 1;
+    ARenderer::ms_pSingleton->m_bSkipFrame = 1;
 
     switch (Unk26()) {
     case 1:

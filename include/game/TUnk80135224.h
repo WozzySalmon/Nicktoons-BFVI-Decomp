@@ -57,6 +57,7 @@ struct TUnk80135224Data {
 struct TUnk80135224 {
     // The element the screens are added to.
     TUnk7F18BD34 *Unk7F0676B4() __asm__("Unk7F0676B4__12TUnk7F067140");
+    void Unk7F0676BC(TBOOL a_bUnk) __asm__("fn_7F0676BC");
 
     TUINT8 m_aUnk[0x58];
     TUnk80135224Data *m_pUnk58;

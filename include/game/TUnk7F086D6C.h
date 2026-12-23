@@ -8,6 +8,22 @@
 
 class TUnk7F18585C;
 
+// A texture in a texture file or library (0x34 bytes).
+struct TTextureDescription {
+    TUINT m_uiFormat;       // 0x0
+    const TCHAR *m_szName;  // 0x4
+    TUINT m_uiWidth;        // 0x8
+    TUINT m_uiHeight;       // 0xC
+    TINT m_iUnk10;
+    void *m_pData;          // 0x14
+    TINT m_iUnk18;
+    void *m_pUnk1C;         // 0x1C
+    void *m_pUnk20;         // 0x20
+    TUINT8 m_aUnk24[8];
+    TUINT m_uiUnk2C;        // 0x2C
+    TINT m_iUnk30;
+};
+
 // A texture made from a texture file's description (Unite's TUnk7F060D94).
 // Code in game/TUnk7F087270.cpp.
 class TUnk7F087060 {

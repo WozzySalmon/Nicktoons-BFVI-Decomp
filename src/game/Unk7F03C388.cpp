@@ -15,7 +15,8 @@
 #include "game/AMoviePlayer.h"
 #include "game/ALocaleManager.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
+#include "game/ATextureLibraryManager.h"
 #include "game/TUnk80135080.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk80196104.h"
@@ -176,7 +177,7 @@ public:
 
 class TUnk7F032684 {
 public:
-    TUnk7F032684() __asm__("fn_7F032684");
+    TUnk7F032684() __asm__("__16AMaterialManager");
 
     TUINT8 m_aUnk[0x15c];
 };
@@ -196,9 +197,7 @@ public:
 };
 
 extern TUnk7F067140 *lbl_80135224;
-extern TUnk7F02EB14 *lbl_80135138;
-extern void *lbl_80135140;
-extern void *lbl_80135190;
+extern ATextureLibrary *lbl_80135190;
 extern void *lbl_801351C8;
 extern TUnk800AD584 *lbl_800AD584[];
 extern TINT lbl_800AD5B8[];
@@ -224,8 +223,6 @@ void fn_7F0664BC() __asm__("fn_7F0664BC");
 void fn_7F07E308() __asm__("fn_7F07E308");
 
 void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("fn_7F067474");
-void *fn_7F03142C(void *a_pManager, void *a_pArg) __asm__("fn_7F03142C");
-void fn_7F031668(void *a_pManager, void *a_pObject) __asm__("fn_7F031668");
 void fn_7F0460C0(void *a_pController, void *a_pState) __asm__("fn_7F0460C0");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
@@ -240,16 +237,16 @@ TClass AAppInitState::ms_oClass("AAppInitState", &AGameState::ms_oClass, AAppIni
 AAppInitState::AAppInitState() {}
 AAppInitState::~AAppInitState() {}
 
-void fn_7F03C464(void *a_pArg) __asm__("fn_7F03C464");
-void fn_7F03C464(void *a_pArg)
+void fn_7F03C464(TUnk7F087270 *a_pArg) __asm__("fn_7F03C464");
+void fn_7F03C464(TUnk7F087270 *a_pArg)
 {
-    lbl_80135190 = fn_7F03142C(lbl_80135140, a_pArg);
+    lbl_80135190 = ATextureLibraryManager::ms_pSingleton->AddLibrary(a_pArg);
 }
 
-void fn_7F03C490(void *a_pArg) __asm__("fn_7F03C490");
-void fn_7F03C490(void *a_pArg)
+void fn_7F03C490(TUnk7F087270 *a_pArg) __asm__("fn_7F03C490");
+void fn_7F03C490(TUnk7F087270 *a_pArg)
 {
-    fn_7F031668(lbl_80135140, lbl_80135190);
+    ATextureLibraryManager::ms_pSingleton->DestroyLibrary(lbl_80135190);
     lbl_80135190 = TNULL;
 }
 
@@ -328,7 +325,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    lbl_80135138->Unk7F030B7C(0, 0, 0);
+    ARenderer::ms_pSingleton->SetBackgroundColour(0, 0, 0);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 

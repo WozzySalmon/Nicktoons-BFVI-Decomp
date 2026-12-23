@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 #include "game/TUnk7F07A9E0.h"
 #include "game/TUnk80135224.h"
 #include "toshi/TMath.h"
@@ -13,7 +13,6 @@
 
 extern const TFLOAT lbl_80136CAC; // pi
 extern const TFLOAT lbl_80136CB0; // half pi
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk80135224 *lbl_80135224;
 
 TUnk7F07A9E0::TUnk7F07A9E0()
@@ -95,7 +94,7 @@ void TUnk7F07A9E0::UpdatePosition()
     TVector2 vScreen;
     TVector4 vPosition = m_pOwner->GetPosition();
     vPosition.y -= m_pOwner->m_oVec50.y;
-    TINT iRegion = lbl_80135138->Unk7F0303D8(vPosition, vScreen, 0.0f, 0.0f, 0.0f, 0.0f);
+    TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(vPosition, vScreen, 0.0f, 0.0f, 0.0f, 0.0f);
     if (m_bTurns == TTRUE)
         Turn(iRegion);
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();

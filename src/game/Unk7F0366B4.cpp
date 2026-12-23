@@ -2,44 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "game/ASpriteShader.h"
-
-class ASpriteShaderHAL : public ASpriteShader {
-    TDECLARE_CLASS();
-
-public:
-    ASpriteShaderHAL();
-    virtual ~ASpriteShaderHAL();
-
-    virtual void OnDestroy();
-    virtual void Flush();
-    virtual void StartFlush() {}
-    virtual void EndFlush() {}
-    virtual TBOOL Create();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual void Render(void *a_pRenderPacket);
-
-    virtual TMaterial *CreateMaterial(const TCHAR *a_szName);
-    virtual ASpriteMesh *CreateMesh(TINT a_iUnk);
-    virtual ASpriteMesh *CreateMeshPool(TINT a_iNumMeshes, TUINT32 *a_puiStride);
-    virtual void Unk7F036B5C(TINT a_iUnk);
-    virtual void Unk7F036B60(TINT a_iUnk);
-    virtual void Unk7F036B64(TINT a_iUnk);
-    virtual void Unk7F036B68(TINT a_iUnk);
-    virtual void Unk7F036B6C(TINT a_iUnk);
-    virtual void Unk7F036B70(TINT a_iUnk, TINT a_iUnk2);
-    virtual void Unk7F036B74(TINT a_iUnk, TINT a_iUnk2);
-    virtual void Unk7F036B78(TINT a_iUnk);
-    virtual void Unk7F036BA4(TINT a_iUnk);
-    virtual void Unk7F036B7C(TINT a_iUnk);
-    virtual void SetMaterial(ASpriteMaterial *a_pMaterial);
-    virtual void Unk7F036BA0();
-    virtual void Unk7F036BA8();
-    virtual void Unk7F036BAC();
-    virtual void BeginMeshGeneration();
-    virtual void EndMeshGeneration();
-};
+#include "game/ASpriteShaderHAL.h"
 
 class ASpriteMaterialHAL : public ASpriteMaterial {
     TDECLARE_CLASS();

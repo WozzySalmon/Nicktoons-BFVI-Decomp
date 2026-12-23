@@ -3,32 +3,7 @@
 #include <new>
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
-
-class TUnkPointerVector : public T2GenericDynamicVector {
-public:
-    TUnkPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
-        : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(void *))
-    {
-    }
-
-    void PushBack(void *const &a_rValue);
-    void *&Back();
-    void PopBack();
-};
-
-class TUnk7F173460 {
-public:
-    TUnk7F173460(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
-    void Push();
-    void Pop();
-    void Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
-
-    T2Allocator *m_pAllocator; // 0x0
-    TINT m_iItemSize;          // 0x4
-    TINT m_iBlockItems;        // 0x8
-    TINT m_iCount;             // 0xC
-    TUnkPointerVector m_vBlocks; // 0x10
-};
+#include "toshi/TUnk7F173460.h"
 
 extern T2GlobalAllocator lbl_80136388;
 

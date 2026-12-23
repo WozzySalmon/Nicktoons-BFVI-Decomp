@@ -7,7 +7,7 @@
 #include "game/PoolBlocks.h"
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F021D00.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F06ListItem.h"
 #include "toshi/T2Locale.h"
@@ -17,7 +17,6 @@
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 
 class CheatTrySavingState : public SaveLoadSKU {
@@ -175,7 +174,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ACheatsMenuState::OnSaved(TBOOL a_bDone)
 {
     if (a_bDone == TTRUE) {
-        lbl_80135138->m_iUnk74 = a_bDone;
+        ARenderer::ms_pSingleton->m_bSkipFrame = a_bDone;
         m_iSaveState = a_bDone;
     } else {
         m_iSaveState = 0;

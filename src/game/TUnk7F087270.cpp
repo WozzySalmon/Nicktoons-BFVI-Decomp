@@ -6,26 +6,10 @@
 #include "game/TUnk7F086D6C.h"
 #include "game/TUnk7F1869B0.h"
 
-// A texture in the file (0x34 bytes).
-struct TUnk7F08709CDescription {
-    TUINT m_uiFormat;       // 0x0
-    const TCHAR *m_szName;  // 0x4
-    TUINT m_uiWidth;        // 0x8
-    TUINT m_uiHeight;       // 0xC
-    TINT m_iUnk10;
-    void *m_pData;          // 0x14
-    TINT m_iUnk18;
-    void *m_pUnk1C;         // 0x1C
-    void *m_pUnk20;         // 0x20
-    TUINT8 m_aUnk24[8];
-    TUINT m_uiUnk2C;        // 0x2C
-    TINT m_iUnk30;
-};
-
 // The file's "TTL" symbol.
 struct TUnk7F087444Textures {
     TINT m_iNum;                      // 0x0
-    TUnk7F08709CDescription *m_pItems; // 0x4
+    TTextureDescription *m_pItems; // 0x4
 };
 
 TUnk7F087060::TUnk7F087060()
@@ -40,7 +24,7 @@ TUnk7F087060::~TUnk7F087060()
 
 TBOOL TUnk7F087060::Unk7F08709C(void *a_pDescription)
 {
-    TUnk7F08709CDescription *pDesc = static_cast<TUnk7F08709CDescription *>(a_pDescription);
+    TTextureDescription *pDesc = static_cast<TTextureDescription *>(a_pDescription);
 
     Unk7F087230();
 
@@ -115,7 +99,7 @@ TBOOL TUnk7F087270::Unk7F087444(void *a_pTextures)
         TUnk7F086D6C *pLoader = TUnk7F086D6C::ms_pSingleton;
         pArray = &m_oTextures;
         for (; i < pTextures->m_iNum; i++) {
-            TUnk7F08709CDescription *pDesc = &pTextures->m_pItems[i];
+            TTextureDescription *pDesc = &pTextures->m_pItems[i];
             if (pLoader->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL)
                 iCount++;
         }
@@ -131,7 +115,7 @@ TBOOL TUnk7F087270::Unk7F087444(void *a_pTextures)
 
     TINT iTexture = -1;
     for (TINT j = 0; j < pTextures->m_iNum; j++) {
-        TUnk7F08709CDescription *pDesc = &pTextures->m_pItems[j];
+        TTextureDescription *pDesc = &pTextures->m_pItems[j];
         if (TUnk7F086D6C::ms_iUnk801352BC == 0 || TUnk7F086D6C::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             TUnk7F086EB4Texture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;

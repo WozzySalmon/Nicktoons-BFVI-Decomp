@@ -12,34 +12,10 @@
 #include "toshi/TShader.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TViewport.h"
+#include "game/ASkinShaderHAL.h"
 #include "game/GXColor.h"
 #include "toshi/TRenderPacket.h"
 
-class TShader;
-class TMaterial;
-class TRegMaterial;
-class TOrderTable;
-class TVector3;
-class ASkinMaterial;
-class ASkinMesh;
-
-class TOrderTable {
-public:
-    TOrderTable() __asm__("__11TOrderTable");
-    ~TOrderTable();
-    TBOOL Create(TShader *a_pShader, TINT a_iPriority) __asm__("Create__11TOrderTableP7TShaderi");
-    TRegMaterial *RegisterMaterial(TMaterial *a_pMaterial) __asm__("RegisterMaterial__11TOrderTableP9TMaterial");
-    void DeregisterMaterial(TRegMaterial *a_pRegMaterial) __asm__("DeregisterMaterial__11TOrderTableP12TRegMaterial");
-
-    TUINT8 m_aUnk[0x14];
-};
-
-class TRenderPacket;
-
-class TRegMaterial {
-public:
-    TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("AddRenderPacket__12TRegMaterialP5TMesh");
-};
 
 class TUnkMeshEntry {
 public:
@@ -68,100 +44,6 @@ void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
 void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
 void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
 void fn_80013F34(TUINT32 a_ui0, TUINT32 a_ui1) __asm__("fn_80013F34");
-
-class ASkinShader : public TShader, public TSingleton<ASkinShader> {
-public:
-    ASkinShader() __asm__("__11ASkinShader");
-    virtual ~ASkinShader();
-    virtual const TCHAR *GetShaderPrefix() __asm__("GetShaderPrefix__11ASkinShader");
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable) __asm__("EnableRenderEnvMap__11ASkinShaderi");
-    virtual TBOOL IsHighEndSkinning() __asm__("IsHighEndSkinning__11ASkinShader");
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable) __asm__("EnableHighEndSkinning__11ASkinShaderi");
-    virtual TBOOL IsCapableHighEndSkinning() __asm__("IsCapableHighEndSkinning__11ASkinShader");
-    virtual TBOOL IsLightScattering() __asm__("IsLightScattering__11ASkinShader");
-    virtual void SetLightScattering(TBOOL a_bEnable) __asm__("SetLightScattering__11ASkinShaderi");
-    virtual TBOOL IsAlphaBlendMaterial() __asm__("IsAlphaBlendMaterial__11ASkinShader");
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) __asm__("SetAlphaBlendMaterial__11ASkinShaderi");
-    virtual ASkinMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
-    virtual ASkinMesh *CreateMesh(const TCHAR *a_szName) = 0;
-    virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
-    virtual void SetLight(TINT a_iIndex, const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
-    virtual void RemoveLight(TINT a_iIndex) = 0;
-    virtual void EnableClouds(TBOOL a_bEnabled) __asm__("EnableClouds__11ASkinShaderi");
-    virtual TBOOL IsEnabledClouds() __asm__("IsEnabledClouds__11ASkinShader");
-    virtual TBOOL IsCapablePointLights() __asm__("IsCapablePointLights__11ASkinShader");
-    virtual void SetPointLights(TBOOL a_bEnabled) __asm__("SetPointLights__11ASkinShaderi");
-    virtual TBOOL IsPointLightsEnabled() __asm__("IsPointLightsEnabled__11ASkinShader");
-
-    TINT32 m_iSomeColour;
-    TINT m_iUnk14;
-    TFLOAT m_fUnk18;
-    TINT m_iUnk1C;
-
-    static TClass ms_oClass;
-};
-
-class ASkinMaterial : public TMaterial {
-public:
-    ASkinMaterial() __asm__("__13ASkinMaterial");
-    virtual ~ASkinMaterial();
-    virtual TBOOL Create() __asm__("Create__13ASkinMaterial");
-    virtual TBOOL Create(TINT a_eBlendMode)
-    {
-        SetBlendMode(a_eBlendMode, 0);
-        return TMaterial::Create();
-    }
-    virtual void SetBlendMode(TINT a_eBlendMode, TINT a_iUnk) __asm__("SetBlendMode__13ASkinMaterialii");
-    virtual void Unk7F037CEC(TINT a_iUnk, TINT a_iIndex) __asm__("fn_7F037CEC");
-
-    TINT m_eBlendMode;
-    TINT m_iUnk50;
-
-    static TClass ms_oClass;
-};
-
-class ASkinMesh : public TMesh {
-public:
-    ASkinMesh() __asm__("__9ASkinMesh");
-    virtual ~ASkinMesh();
-    virtual void OnDestroy() __asm__("OnDestroy__9ASkinMesh");
-
-    TUINT32 m_uiUnk10;
-    TMaterial *m_pUnk14;
-
-    static TClass ms_oClass;
-};
-
-class ASkinShaderHAL : public ASkinShader {
-    TDECLARE_CLASS();
-
-public:
-    ASkinShaderHAL();
-    virtual ~ASkinShaderHAL();
-    virtual void OnDestroy() __asm__("fn_7F038094");
-    virtual void Flush() __asm__("fn_7F03813C");
-    virtual void StartFlush();
-    virtual void EndFlush();
-    virtual TBOOL Create();
-    virtual void Render(void *a_pRenderPacket) __asm__("fn_7F039050");
-    virtual ASkinMaterial *CreateMaterial(const TCHAR *a_szName);
-    virtual ASkinMesh *CreateMesh(const TCHAR *a_szName);
-    virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity) __asm__("fn_7F039A68");
-    virtual void SetLight(TINT a_iIndex, const TVector3 &a_rPosition, TFLOAT a_fIntensity) __asm__("fn_7F039A70");
-    virtual void RemoveLight(TINT a_iIndex) __asm__("fn_7F039A74");
-    virtual void Unk30() __asm__("fn_7F039A78");
-    virtual TFLOAT Unk31() __asm__("fn_7F039A7C");
-
-    TOrderTable *GetOrderTable(TINT a_iIndex) __asm__("GetOrderTable__14ASkinShaderHALi");
-
-    TINT m_iUnk20;
-    TOrderTable m_oTable0;
-    TOrderTable m_aTables[3];
-    TOrderTable m_oTable4;
-    TINT m_iUnk88;
-    ASkinMaterial *m_pUnk8C;
-    TINT m_iUnk90;
-};
 
 class ASkinMaterialHAL : public ASkinMaterial {
     TDECLARE_CLASS();

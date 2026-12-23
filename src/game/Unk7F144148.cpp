@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk80135150.h"
+#include "game/TUnk7F033410.h"
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F0CFlags.h"
@@ -83,8 +83,8 @@ void AAmbientLight::GetColour(const TVector4 &a_rcPosition, TFLOAT a_fDistance, 
     TFLOAT fR;
     TFLOAT fG;
     TFLOAT fB;
-    if (lbl_80135150 != TNULL) {
-        TFLOAT *pColour = lbl_80135150->m_pUnk140->m_pColour;
+    if (TUnk7F033410::ms_pSingleton != TNULL) {
+        TFLOAT *pColour = TUnk7F033410::ms_pSingleton->m_pMain->m_pColour;
         fR = pColour[0];
         fG = pColour[1];
         fB = pColour[2];

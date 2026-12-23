@@ -8,7 +8,7 @@
 #include "game/TUnk7F027CFC.h"
 #include "game/TUnk7F081F48.h"
 #include "game/TUnk80135134.h"
-#include "game/TUnk80135150.h"
+#include "game/TUnk7F033410.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
 #include "toshi/TModelAnimInterface.h"
@@ -267,7 +267,7 @@ void AModelInstance::Unk7F027260()
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TMatrix44 oDirection = TMatrix44::ZERO;
     TMatrix44 oColour = TMatrix44::ZERO;
-    TUnk80135150 *pWorld = lbl_80135150;
+    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
     if (pWorld) {
         TFLOAT fR, fG, fB;
         UnpackColour(pWorld->m_uiColour, fR, fG, fB);
@@ -293,10 +293,10 @@ void AModelInstance::Unk7F027508()
 
 void AModelInstance::Unk7F0275D4()
 {
-    TUnk80135150 *pWorld = lbl_80135150;
+    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     if (pWorld) {
-        TFLOAT *pfColour = pWorld->m_pUnk140->m_pColour;
+        TFLOAT *pfColour = pWorld->m_pMain->m_pColour;
         pRenderer->GetCurrentContext()->SetAmbientColour(pfColour[0], pfColour[1], pfColour[2]);
     } else {
         pRenderer->GetCurrentContext()->SetAmbientColour(1.0f, 1.0f, 1.0f);

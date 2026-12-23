@@ -5,7 +5,7 @@
 #include "game/TUnk7F0785C0.h"
 #include "game/APlayerEntity.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 #include "game/TUnk7F18D968.h"
 #include "game/TUnk7F18DC14.h"
 #include "game/TUnk80135224.h"
@@ -17,7 +17,6 @@
 
 extern const TFLOAT lbl_80136CAC; // pi
 extern const TFLOAT lbl_80136CB0; // half pi
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk80135224 *lbl_80135224;
 
 TUnk7F0785C0::TUnk7F0785C0()
@@ -126,7 +125,7 @@ void TUnk7F0785C0::UpdatePosition()
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->GetEyePosition();
     vPos.y -= 0.5f;
-    TINT iRegion = lbl_80135138->Unk7F0303D8(vPos, vScreen, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f);
+    TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(vPos, vScreen, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f);
     static TFLOAT s_fQuarterPi = lbl_80136CB0 * 0.5f;
     switch (iRegion) {
     case 0:

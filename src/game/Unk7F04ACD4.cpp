@@ -9,7 +9,7 @@
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk80135080.h"
 #include "game/TUnk80135098.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F0694B0.h"
 #include "game/TUnk7F18BD34.h"
@@ -78,7 +78,6 @@ public:
 };
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -309,13 +308,13 @@ void AEndLevelMenuState::OnRemoval()
 
     TUnk7F086C1C *pMgr = lbl_801352C8;
     if (lbl_801351E8->m_oUnk04.m_iUnk8 == 2) {
-        lbl_80135138->m_iUnk74 = 1;
+        ARenderer::ms_pSingleton->m_bSkipFrame = 1;
         pMgr->Unk7F088808();
-        lbl_80135138->m_iUnk74 = 1;
+        ARenderer::ms_pSingleton->m_bSkipFrame = 1;
     } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 1) {
-        lbl_80135138->m_iUnk74 = 1;
+        ARenderer::ms_pSingleton->m_bSkipFrame = 1;
         pMgr->Unk7F089424();
-        lbl_80135138->m_iUnk74 = 1;
+        ARenderer::ms_pSingleton->m_bSkipFrame = 1;
     } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 0) {
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
         pState->Unk7F050CE4(0);

@@ -8,138 +8,13 @@
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "toshi/TVertexPoolResource.h"
 #include "toshi/TMesh.h"
+#include "game/ASysShaderHAL.h"
 #include "game/GXColor.h"
 #include "game/TUnk7F18585C.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TRenderPacket.h"
 #include "toshi/TRenderContext.h"
 
-class TRegMaterial;
-class TRenderContext;
-class TRenderPacket;
-class TShader;
-class TMaterial;
-class ASysMaterial;
-class ASysMesh;
-
-class TOrderTable {
-public:
-    TOrderTable() __asm__("__11TOrderTable");
-    ~TOrderTable();
-    TBOOL Create(TShader *a_pShader, TINT a_iPriority) __asm__("Create__11TOrderTableP7TShaderi");
-    TRegMaterial *RegisterMaterial(TMaterial *a_pMat) __asm__("RegisterMaterial__11TOrderTableP9TMaterial");
-    void DeregisterMaterial(TRegMaterial *a_pRegMat) __asm__("DeregisterMaterial__11TOrderTableP12TRegMaterial");
-    void Render() __asm__("Render__11TOrderTable");
-
-    TUINT8 m_aUnk[0x14];
-};
-
-class TShader : public TObject {
-public:
-    TShader() __asm__("__7TShader");
-    virtual ~TShader();
-    virtual void OnDestroy();
-    virtual void Flush();
-    virtual void StartFlush() = 0;
-    virtual void EndFlush() = 0;
-    virtual TBOOL Create();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual void *Unk7F033F60() = 0;
-    virtual void Render(void *a_pRenderPacket) = 0;
-
-    static TClass ms_oClass;
-
-    TUINT32 m_State;        // 0x4
-    TShader *m_pNextShader; // 0x8
-};
-
-class ASysShader : public TShader {
-public:
-    ASysShader() __asm__("__10ASysShader");
-    virtual ~ASysShader();
-    virtual void *Unk7F033F60() __asm__("GetShaderPrefix__10ASysShader");
-    virtual ASysMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
-    virtual ASysMesh *CreateMesh(const TCHAR *a_szName) = 0;
-    virtual TBOOL IsLightScattering() __asm__("IsLightScattering__10ASysShader");
-    virtual void SetLightScattering(TBOOL a_bEnabled) __asm__("SetLightScattering__10ASysShaderi");
-
-    static TClass ms_oClass;
-
-    TUINT32 m_uiUnkC; // 0xc
-};
-
-class TMaterial : public TObject {
-public:
-    virtual ~TMaterial();
-    virtual void OnDestroy();
-    virtual TBOOL Create();
-    virtual void PreRender();
-    virtual void PostRender();
-
-    TUINT32 m_Flags;              // 0x4
-    TShader *m_pShader;           // 0x8
-    TRegMaterial *m_pRegMaterial; // 0xc
-    TUINT32 m_iNumTex;            // 0x10
-    TUnk7F18585C *m_pTextures[6]; // 0x14
-    TCHAR m_szName[0x20];         // 0x2c
-};
-
-class ASysMaterial : public TMaterial {
-public:
-    ASysMaterial() __asm__("__12ASysMaterial");
-    virtual ~ASysMaterial();
-    virtual TBOOL Create() __asm__("Create__12ASysMaterial");
-    virtual TBOOL Create(TINT a_eBlendMode) __asm__("Create__12ASysMateriali");
-    virtual void SetBlendMode(TINT a_eBlendMode) __asm__("SetBlendMode__12ASysMateriali");
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk4C[0x10]; // 0x4c
-    TINT m_eBlendMode;     // 0x5c
-    TUINT8 m_aUnk60[0x10]; // 0x60
-};
-
-class ASysMesh : public TMesh {
-public:
-    ASysMesh() __asm__("__8ASysMesh");
-    virtual ~ASysMesh();
-    virtual TBOOL Validate() __asm__("Validate__8ASysMesh");
-    virtual void Invalidate() __asm__("Invalidate__8ASysMesh");
-    virtual TBOOL CreatePools(TUINT32 a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices) __asm__("CreatePools__8ASysMeshUlUsUs");
-    virtual TBOOL Create(void *a_pUnk, const TCHAR *a_szName) __asm__("Create__8ASysMeshPvPCc");
-    virtual TBOOL Lock(void *a_pLockBuffer) __asm__("Lock__8ASysMeshRQ28ASysMesh10LockBuffer");
-    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices) __asm__("Unlock__8ASysMeshUsUs");
-    virtual void *GetVertexPool() __asm__("GetVertexPool__8ASysMesh");
-    virtual void *GetIndexPool() __asm__("GetIndexPool__8ASysMesh");
-    virtual void SetZBias(TINT a_iZBias) = 0;
-    static TClass ms_oClass;
-
-    TUINT8 m_aUnk10[0x24]; // 0x10
-};
-
-class ASysShaderHAL : public ASysShader {
-    TDECLARE_CLASS();
-
-public:
-    ASysShaderHAL();
-    virtual ~ASysShaderHAL();
-
-    virtual void OnDestroy();
-    virtual void Flush();
-    virtual void StartFlush();
-    virtual void EndFlush();
-    virtual TBOOL Create();
-    virtual TBOOL Validate();
-    virtual void Invalidate();
-    virtual void Render(void *a_pRenderPacket);
-    virtual ASysMaterial *CreateMaterial(const TCHAR *a_szName);
-    virtual ASysMesh *CreateMesh(const TCHAR *a_szName);
-
-    TOrderTable m_oOrderTable0; // 0x10
-    TOrderTable m_oOrderTable1; // 0x24
-    TOrderTable m_oOrderTable2; // 0x38
-    TOrderTable m_oOrderTable3; // 0x4c
-};
 
 class ASysMaterialHAL : public ASysMaterial {
     TDECLARE_CLASS();
@@ -168,11 +43,6 @@ public:
     virtual void SetZBias(TINT a_iZBias);
 
     TUINT8 m_aUnk34[0x14]; // 0x34
-};
-
-class TRegMaterial {
-public:
-    TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("AddRenderPacket__12TRegMaterialP5TMesh");
 };
 
 struct TUnk30 {
@@ -417,7 +287,7 @@ void ASysMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable)
 
 void ASysMaterialHAL::PreRender()
 {
-    TUnk7F18585C *pTexture = m_pTextures[0];
+    TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pTextures[0];
     lbl_80135158 = 1;
 
     if (pTexture) {

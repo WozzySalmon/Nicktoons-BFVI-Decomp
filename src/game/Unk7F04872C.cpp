@@ -5,7 +5,7 @@
 #include "game/AControllerHelpMenuState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F00A754.h"
-#include "game/TUnk7F02EB14.h"
+#include "game/ARenderer.h"
 #include "game/TUnk7F06ListItem.h"
 #include "game/TUnk7F10E30CEntry.h"
 #include "toshi/T2Locale.h"
@@ -18,7 +18,6 @@
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
@@ -161,7 +160,7 @@ void AControllerHelpMenuState::OnSaved(TBOOL a_bDone)
     m_oUnk2C.Show();
     m_oUnk2C.Unk7F06BF5C(TTRUE);
     if (a_bDone == TTRUE) {
-        lbl_80135138->m_iUnk74 = a_bDone;
+        ARenderer::ms_pSingleton->m_bSkipFrame = a_bDone;
         m_iSaved = a_bDone;
     } else {
         m_iSaved = 0;

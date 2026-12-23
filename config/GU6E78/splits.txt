@@ -188,11 +188,65 @@ game/Unk7F02E5D8.cpp:
 	.rodata     start:0x80046ED8 end:0x80046F60
 	.bss        start:0x800CAA70 end:0x800CAAA0
 
-game/Unk7F02EB14.cpp:
-	.vmtext     start:0x7F02EB14 end:0x7F03373C
+game/ARenderer.cpp:
+	.vmtext     start:0x7F02EB14 end:0x7F030D34
+	.rodata     start:0x80046F60 end:0x80047080
+	.sdata      start:0x80135138 end:0x80135140
+
+game/TMatrixStack.cpp:
+	.vmtext     start:0x7F030D34 end:0x7F030E10
+	.rodata     start:0x80047080 end:0x800470B8
+
+game/ARendererGC.cpp:
+	.vmtext     start:0x7F030E10 end:0x7F0311BC
+	.rodata     start:0x800470B8 end:0x8004718C
+
+game/ATextureLibraryManager.cpp:
+	.vmtext     start:0x7F0311BC end:0x7F031ABC
+	.rodata     start:0x8004718C end:0x80047200
+	.bss        start:0x800CAAA0 end:0x800CACA0
+	.sdata      start:0x80135140 end:0x80135148
+
+game/AT2TextureNode.cpp:
+	.vmtext     start:0x7F031ABC end:0x7F031BE0
+	.rodata     start:0x80047200 end:0x80047400
+
+game/TUnk7F031BE0.cpp:
+	.vmtext     start:0x7F031BE0 end:0x7F031C38
+	.rodata     start:0x80047400 end:0x80047428
+
+game/AXYZViewportManager.cpp:
+	.vmtext     start:0x7F031C38 end:0x7F032660
+	.rodata     start:0x80047428 end:0x800474B0
+
+game/Unk7F032660.cpp:
+	.vmtext     start:0x7F032660 end:0x7F032684
+	.rodata     start:0x800474B0 end:0x800474C0
+
+game/AMaterialManager.cpp:
+	.vmtext     start:0x7F032684 end:0x7F032A08
+	.rodata     start:0x800474C0 end:0x800476A0
+	.sdata      start:0x80135148 end:0x8013514C
+
+game/AUVAnimation.cpp:
+	.vmtext     start:0x7F032A08 end:0x7F032FE4
+	.rodata     start:0x800476A0 end:0x800476E8
+
+game/Unk7F032FE4.cpp:
+	.vmtext     start:0x7F032FE4 end:0x7F033410
+	.rodata     start:0x800476E8 end:0x800477A0
+	.sdata      start:0x8013514C end:0x80135150
+
+game/Unk7F033410.cpp:
+	.vmtext     start:0x7F033410 end:0x7F0335A4
+	.rodata     start:0x800477A0 end:0x800477C8
+	.sdata      start:0x80135150 end:0x80135154
+
+game/AMesh.cpp:
+	.vmtext     start:0x7F0335A4 end:0x7F03373C
 	.ctors      start:0x7F1EB264 end:0x7F1EB268
 	.dtors      start:0x7F1EB7B4 end:0x7F1EB7B8
-	.rodata     start:0x80046F60 end:0x80047830
+	.rodata     start:0x800477C8 end:0x80047830
 	.bss        start:0x800CACA0 end:0x800CACD0
 
 game/Unk7F03373C.cpp:

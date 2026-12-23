@@ -5,13 +5,10 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/TUnk7F033410.h"
 
-extern void fn_7F033454(void *a_pManager) __asm__("fn_7F033454");
-extern void fn_7F033568(void *a_pManager, void *a_pData) __asm__("fn_7F033568");
-extern void fn_7F03359C(void *a_pManager, TUINT32 a_uiColor) __asm__("Unk7F03359C__12TUnk7F033410i");
 
 extern TINT32 lbl_801355B8;
-extern void *lbl_80135150;
 
 class ABaseEntity : public TObject {
 public:
@@ -102,14 +99,14 @@ ADirectionalLight::ADirectionalLight() {
 }
 
 ADirectionalLight::~ADirectionalLight() {
-    fn_7F033454(lbl_80135150);
+    TUnk7F033410::ms_pSingleton->Reset();
     lbl_801355B8--;
 }
 
 void ADirectionalLight::v6() {
-    void *pManager = lbl_80135150;
-    fn_7F033568(pManager, m_aUnk30);
-    fn_7F03359C(pManager, m_uiColor);
+    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
+    pWorld->SetDirection(*(TVector4 *)m_aUnk30);
+    pWorld->SetColour(m_uiColor);
 }
 
 void ADirectionalLight::v9() {

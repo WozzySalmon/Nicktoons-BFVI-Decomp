@@ -7,12 +7,11 @@
 #include "game/AGameState.h"
 #include "game/TUnk7F18BD34.h"
 #include "game/TUnk80135080.h"
-#include "game/TUnk80135140.h"
+#include "game/ATextureLibraryManager.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
 
 extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
-extern TUnk80135140 *lbl_80135140 __asm__("lbl_80135140");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AGameState::GetClass() const { return &ms_oClass; }
@@ -24,7 +23,7 @@ TClass AGameState::ms_oClass("AGameState", &TObject::ms_oClass, AGameState::Crea
                        AGameState::InitialiseClass, AGameState::DeinitialiseClass, 0x10000,
                        sizeof(AGameState), 4);
 
-void *lbl_801351BC = TNULL;         // the picture's texture
+ATextureLibrary *lbl_801351BC = TNULL;       // the picture's texture
 TUnk7F18BD34 *lbl_801351C0 = TNULL; // the element over the screen
 T2GUIMaterial *lbl_801351C4 = TNULL; // its material
 
@@ -48,7 +47,7 @@ void AGameState::Unk7F045244()
         lbl_801351C4 = TNULL;
     }
     if (lbl_801351BC) {
-        lbl_80135140->Unk7F031668(lbl_801351BC);
+        ATextureLibraryManager::ms_pSingleton->DestroyLibrary(lbl_801351BC);
         lbl_801351BC = TNULL;
     }
 }
