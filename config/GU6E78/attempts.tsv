@@ -8589,3 +8589,31 @@ Poll__12TUnk7F192AB8	game/Unk7F192AB8	7F192B90	claude	2026-12-22	matched	render 
 ObtainBuffer__12TUnk7F192AB8	game/Unk7F192AB8	7F192BA8	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
 ReleaseBuffer__12TUnk7F192AB8	game/Unk7F192AB8	7F192BB0	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
 _._14TRenderCapture	game/Unk7F192FC0	7F192FC0	claude	2026-12-22	matched	render adapter, model HAL, screen capture files
+GetSubDir__Q214TISOFileSystem16ISO9660DirectoryRC8TString8	game/Unk7F1906D8	7F1906D8	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+GetFile__Q214TISOFileSystem16ISO9660DirectoryRC8TString8	game/Unk7F1906D8	7F19075C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+ReadFileList__Q214TISOFileSystem16ISO9660Directory	game/Unk7F1906D8	7F190808	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Swap__Q214TISOFileSystem11ISO9660FileRQ214TISOFileSystem11ISO9660FileT1	game/Unk7F1906D8	7F190AA0	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+ReadFromBuffer__Q214TISOFileSystem11ISO9660FilePUcUc	game/Unk7F1906D8	7F190B9C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+_._14TISOFileSystem	game/Unk7F1906D8	7F190C7C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+CreateFile__14TISOFileSystemRC8TString8Us	game/Unk7F1906D8	7F190D50	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+DestroyFile__14TISOFileSystemP5TFile	game/Unk7F1906D8	7F190DF4	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+MakeInternalPath__14TISOFileSystemRC8TString8	game/Unk7F1906D8	7F190E44	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+GetSubISOFile__14TISOFileSystemP8TISOFileRC8TString8	game/Unk7F1906D8	7F190F5C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+__8TISOFileP14TISOFileSystem	game/Unk7F1906D8	7F19118C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+_._8TISOFile	game/Unk7F1906D8	7F1911EC	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Open__8TISOFileRC8TString8Us	game/Unk7F1906D8	7F19121C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Close__8TISOFile	game/Unk7F1906D8	7F19132C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+ReadUnbuffered__8TISOFilePvi	game/Unk7F1906D8	7F191388	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+LoadBuffer__8TISOFilei	game/Unk7F1906D8	7F1914BC	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Read__8TISOFilePvUi	game/Unk7F1906D8	7F191600	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Write__8TISOFilePCvUi	game/Unk7F1906D8	7F19188C	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Seek__8TISOFilei5TSEEK	game/Unk7F1906D8	7F191894	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+GetSize__8TISOFile	game/Unk7F1906D8	7F191940	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+GetCChar__8TISOFile	game/Unk7F1906D8	7F191948	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+GetWChar__8TISOFile	game/Unk7F1906D8	7F191994	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+PutCChar__8TISOFilec	game/Unk7F1906D8	7F1919E0	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+PutWChar__8TISOFileUs	game/Unk7F1906D8	7F1919E8	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+Tell__8TISOFile	game/Unk7F1906D8	7F1919F0	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+VCPrintf__8TISOFilePCcP13__va_list_tag	game/Unk7F1906D8	7F1919F8	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+VWPrintf__8TISOFilePCUsP13__va_list_tag	game/Unk7F1906D8	7F191A00	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
+ToNative__14TISOFileSystemRC8TString8R15TNativeFileInfo	game/Unk7F1906D8	7F191A08	claude	2026-12-22	matched	ISO file system; names from OpenJPOG's export list
