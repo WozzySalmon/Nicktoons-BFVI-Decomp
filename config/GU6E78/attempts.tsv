@@ -12809,3 +12809,11 @@ Unk7F02885C__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	
 Unk7F028888__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 Unk7F0288DC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 Unk7F028910__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+__7AParrot	game/Unk7F14394C	7F1439BC	claude	2026-12-23	matched	written from the disassembly
+_._7AParrot	game/Unk7F14394C	7F143A64	claude	2026-12-23	matched	written from the disassembly
+ProcessParams__7AParrotP13AEntityParams	game/Unk7F14394C	7F143A9C	claude	2026-12-23	matched	written from the disassembly
+HandleEntityIO__7AParrotP11ABaseEntityRC15AEntityIOPacket	game/Unk7F14394C	7F143B60	claude	2026-12-23	matched	written from the disassembly
+Tick__7AParrotf	game/Unk7F14394C	7F143C88	claude	2026-12-23	matched	written from the disassembly
+UpdateFeathers__7AParrotf	game/Unk7F14394C	7F143E94	claude	2026-12-23	matched	written from the disassembly
+GetSpeed__7AParrot	game/Unk7F14394C	7F143F28	claude	2026-12-23	matched	written from the disassembly
+DropFeather__7AParroti	game/Unk7F14394C	7F143F60	claude	2026-12-23	matched	written from the disassembly

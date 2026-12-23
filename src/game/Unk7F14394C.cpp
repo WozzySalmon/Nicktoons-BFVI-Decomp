@@ -1,167 +1,126 @@
-// Registers class AParrot.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F14394C-0x7F144148: AParrot (include/game/AParrot.h).
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TVector4.h"
+#include "toshi/TEmptyName.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityParams.h"
+#include "game/AParrot.h"
+#include "game/APickupData.h"
+#include "game/APickupParrotFeather.h"
+#include "game/GameWorld.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TMemory.h"
 
-struct TUnk7F143C88Data {
-    TUINT8 m_aUnk0[4];
-    TFLOAT m_fUnk4;
-    TFLOAT m_fUnk8;
-    TFLOAT m_fUnkC;
-};
+TDEFINE_CLASS(AParrot, AProp, 0x10000, 16);
 
-struct TUnk7F143C88Model {
-    TUINT8 m_aUnk0[0x14];
-    TUnk7F143C88Data *m_pUnk14;
-};
-
-class AVisibleEntity : public TObject {
-public:
-    virtual ~AVisibleEntity();
-    virtual void Unk7F143C88(TFLOAT a_fDelta) __asm__("fn_7F0CC0A4");
-    virtual void Unk7F135488(TINT a_iArg) __asm__("fn_7F0CC204");
-    virtual void UnkSlot5() __asm__("fn_7F0CBEE0");
-    virtual void Unk7F13509C() __asm__("PostCreate__11ABaseEntity");
-    virtual void UnkSlot7() __asm__("Destroy__11ABaseEntity");
-    virtual void UnkSlot8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F134E44(void *a_pArg) __asm__("fn_7F0C23A4");
-    virtual void UnkSlot10() __asm__("fn_7F0C27FC");
-    virtual void UnkSlot11(TINT a_iArg) __asm__("fn_7F0CC2B0");
-    virtual void UnkSlot12(const TVector4 &a_rcVec) __asm__("fn_7F0C2838");
-    virtual void UnkSlot13() __asm__("fn_7F0C2870");
-    virtual void UnkSlot14() __asm__("fn_7F0C289C");
-    virtual void UnkSlot15() __asm__("fn_7F0CC3F0");
-    virtual void UnkSlot16() __asm__("fn_7F0CC3F8");
-    virtual void UnkSlot17() __asm__("GetPathfinding__11ABaseEntity");
-    virtual void UnkSlot18() __asm__("fn_7F0CC400");
-    virtual void Unk7F13511C() __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void UnkSlot20() __asm__("fn_7F0C293C");
-    virtual void UnkSlot21() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void UnkSlot22() __asm__("fn_7F0CC1B8");
-    virtual void *UnkSlot23() __asm__("GetCollisionObject__11ABaseEntity");
-    virtual void UnkSlot24() __asm__("fn_7F0C297C");
-    virtual void UnkSlot25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void UnkSlot26() __asm__("fn_7F0C2284");
-    virtual void UnkSlot27() __asm__("fn_7F0C29C4");
-    virtual TBOOL Unk7F135524() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void UnkSlot29() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual TFLOAT Unk7F13554C() __asm__("fn_7F0C29A0");
-    virtual void UnkSlot31() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void UnkSlot32() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual void UnkSlot33() __asm__("fn_7F0C22DC");
-    virtual void UnkSlot34() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void UnkSlot35() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void UnkSlot36() __asm__("fn_7F0CC408");
-    virtual TINT Unk7F135080() __asm__("Unk7F0CB464__5AProp");
-
-    TUINT8 m_aUnk04[0x3c];         // 0x04..0x3f
-    TVector4 m_vUnk40;             // 0x40..0x4f
-    TUINT8 m_aUnk50[0x20];         // 0x50..0x6f
-    TUINT32 *m_pUnk70;             // 0x70
-    TUINT8 m_aUnk74[4];            // 0x74..0x77
-    TUnk7F143C88Model *m_pUnk78;   // 0x78
-    TUINT8 m_aUnk7C[0x120 - 0x7c]; // 0x7c..0x11f
-};
-
-class TUnk7F0CB4CCBase {
-public:
-    void *m_pUnk0;
-};
-
-class TUnk7F0CB4CC : public TUnk7F0CB4CCBase {
-public:
-    virtual ~TUnk7F0CB4CC();
-    virtual void Unk7F134E44(void *a_pArg) __asm__("fn_7F0CB868");
-    virtual void Unk7F13509C() __asm__("fn_7F0CB8DC");
-    virtual void UnkSlot3() __asm__("fn_7F0CBAC4");
-    virtual void UnkSlot4() __asm__("fn_7F0CBC24");
-    virtual void UnkTUnk7F0CBD18() __asm__("fn_7F0CBD18");
-};
-
-class AProp : public AVisibleEntity, public TUnk7F0CB4CC {
-public:
-    static TClass ms_oClass;
-
-    AProp() __asm__("__5AProp");
-    virtual ~AProp();
-    virtual void Unk7F143C88(TFLOAT a_fDelta) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void UnkSlot5() __asm__("Unk7F0CAA60__5AProp");
-    virtual void Unk7F13509C() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F134E44(void *a_pArg) __asm__("fn_7F0CAA80");
-    virtual void UnkSlot12(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
-    virtual void UnkSlot14() __asm__("fn_7F0CAF30");
-    virtual void *UnkSlot23() __asm__("Unk7F0CB45C__5AProp");
-    virtual void UnkSlot26() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void UnkSlot27() __asm__("fn_7F0CAEA8");
-    virtual void UnkSlot32() __asm__("Unk7F0CB46C__5AProp");
-    virtual TINT Unk7F135080() __asm__("Unk7F0CB464__5AProp");
-    virtual void UnkSlot38() __asm__("fn_7F0CAB14");
-
-    void Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
-    TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
-    void Unk7F0C2134(TINT a_iArg) __asm__("fn_7F0C2134");
-
-    TUINT8 m_aUnk130[0x10]; // 0x130..0x13f
-};
-
-class AParrot : public AProp {
-    TDECLARE_CLASS();
-
-public:
-    AParrot() __asm__("fn_7F1439BC");
-    virtual void Unk7F143C88(TFLOAT a_fDelta);
-
-    TFLOAT Unk7F143F28() __asm__("fn_7F143F28");
-    void Unk7F143E94(TFLOAT a_fDelta) __asm__("fn_7F143E94");
-
-    TINT m_iUnk140;         // 0x140
-    TFLOAT m_fUnk144;       // 0x144
-    TVector4 m_vUnk150;     // 0x150..0x15f
-    TINT m_iUnk160;         // 0x160
-    TINT m_iUnk164;         // 0x164
-    TINT m_iUnk168;         // 0x168
-    TINT m_iUnk16c;         // 0x16c
-};
-
-TClass *AParrot::GetClass() const { return &ms_oClass; }
-TObject *AParrot::CreateTObject() { return (TObject *)new AParrot(); }
-TObject *AParrot::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParrot(); }
-void AParrot::InitialiseClass() {}
-void AParrot::DeinitialiseClass() {}
-TClass AParrot::ms_oClass("AParrot", &AProp::ms_oClass, AParrot::CreateTObject, AParrot::CreateTObjectInPlace,
-                       AParrot::InitialiseClass, AParrot::DeinitialiseClass, 0x10000,
-                       sizeof(AParrot), 16);
-
-void AParrot::Unk7F143C88(TFLOAT a_fDelta)
+AParrot::AParrot()
+    : m_iNumFeathers(0), m_fTime(-1.0f), m_vDirection(TVector4::VEC_ZERO), m_iState(STATE_Wait), m_iHitAnimation(-1), m_iFlyAnimation(-1),
+      m_bHit(TFALSE)
 {
-    AProp::Unk7F143C88(a_fDelta);
+    SetVisible(TFALSE);
+}
 
-    switch (m_iUnk160) {
-    case 1:
-        if (Unk7F0CB23C(m_iUnk164)) {
-            m_iUnk160 = 2;
-            Unk7F0CB134(m_iUnk168, 0.0f, 0.15f, 1.0f, 1.0f);
-            m_fUnk144 = m_pUnk78->m_pUnk14->m_fUnk4;
+AParrot::~AParrot() {}
+
+static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
+
+void AParrot::ProcessParams(AEntityParams *a_pProperties)
+{
+    AProp::ProcessParams(a_pProperties);
+    TFLOAT fAngle = 0.0f;
+    a_pProperties->Unk7F0C8E44(&fAngle, "FlyDirectionAngle");
+    TFLOAT fRad = DegToRad(fAngle);
+    m_vDirection = TVector4::VEC_POSX;
+    m_vDirection.RotateY(fRad);
+    m_vDirection.Normalise();
+    m_iHitAnimation = Unk7F0CB0E4("hit");
+    m_iFlyAnimation = Unk7F0CB0E4("fly");
+}
+
+void AParrot::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 1 && !m_bHit) {
+        m_bHit = TTRUE;
+        SetVisible(TTRUE);
+        m_iState = STATE_Hit;
+        Unk7F0CB134(m_iHitAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
+        TMatrix44 oMatrix = GetTransform();
+        oMatrix.LookAtDirection(m_vDirection, TVector4::VEC_NEGY);
+        SetMatrix(oMatrix);
+    }
+}
+
+void AParrot::Tick(TFLOAT a_fDeltaTime)
+{
+    AProp::Tick(a_fDeltaTime);
+
+    switch (m_iState) {
+    case STATE_Hit:
+        if (Unk7F0CB23C(m_iHitAnimation)) {
+            m_iState = STATE_Fly;
+            Unk7F0CB134(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
+            m_fTime = GetData()->m_fFeatherTime;
         }
         break;
-    case 2:
-        if (Unk7F0CB23C(m_iUnk168)) {
-            Unk7F0CB134(m_iUnk168, 0.0f, 0.15f, 1.0f, 1.0f);
-        }
-        {
-            TVector4 vPos = m_vUnk40;
-            TVector4 vVelocity = m_vUnk150 * Unk7F143F28();
-            TVector4 vDelta = vVelocity * a_fDelta;
-            vPos.Add(vDelta);
-            UnkSlot12(vPos);
-            Unk7F143E94(a_fDelta);
-            if ((*m_pUnk70 & 0xE00) != 0x800) {
-                m_iUnk160 = 0;
-                UnkSlot11(0);
-                AProp::Unk7F0C2134(0);
-            }
+    case STATE_Fly:
+        if (Unk7F0CB23C(m_iFlyAnimation))
+            Unk7F0CB134(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
+        TVector4 vPosition = GetPosition();
+        TVector4 vVelocity = m_vDirection * GetSpeed();
+        TVector4 vMove = vVelocity * a_fDeltaTime;
+        vPosition.Add(vMove);
+        SetPosition(vPosition);
+        UpdateFeathers(a_fDeltaTime);
+        if ((GetFlags() & 0xE00) != 0x800) {
+            // It is far away.
+            m_iState = STATE_Wait;
+            SetVisible(TFALSE);
+            Unk7F0C2134(0);
         }
         break;
     }
+}
+
+void AParrot::UpdateFeathers(TFLOAT a_fDeltaTime)
+{
+    m_fTime -= a_fDeltaTime;
+    if (m_fTime < 0.0f) {
+        m_iNumFeathers++;
+        if (m_iNumFeathers < NUM_FEATHERS) {
+            m_fTime = GetData()->m_fFeatherTime;
+            DropFeather(TFALSE);
+        } else if (m_iNumFeathers <= NUM_FEATHERS) {
+            m_fTime = GetData()->m_fGoldenTime;
+            DropFeather(TTRUE);
+        }
+    }
+}
+
+TFLOAT AParrot::GetSpeed()
+{
+    if (m_iNumFeathers <= NUM_FEATHERS)
+        return GetData()->m_fSpeed;
+    return GetData()->m_fSpeed * 1.5f;
+}
+
+void AParrot::DropFeather(TBOOL a_bGolden)
+{
+    TINT iType = 3;
+    if (!a_bGolden)
+        iType = 2;
+    APickupParrotFeather *pFeather = (APickupParrotFeather *)lbl_801355B4->GetPickup(iType);
+    TVector4 vVelocity = TVector4::VEC_ZERO;
+    if (pFeather) {
+        pFeather->SetPosition(GetPosition());
+        pFeather->SetMatrix(GetTransform());
+        pFeather->Drop(this, vVelocity);
+        pFeather->SetOrigin(GetPosition());
+        pFeather->StartDying();
+    }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AParrot_Stripped()
+{
+    return -1.0f;
 }
