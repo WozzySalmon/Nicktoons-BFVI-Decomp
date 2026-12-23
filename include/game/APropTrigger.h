@@ -8,11 +8,6 @@
 
 struct AEntityIOPacket;
 
-// These are in game/Unk7F1208D4.cpp.
-template <> void T2DynamicVector<const TClass *>::Clear();
-template <> TBOOL T2DynamicVector<const TClass *>::IsEmpty() const;
-template <> TINT T2DynamicVector<const TClass *>::Size() const;
-
 // An invisible box that sends a packet to the entities linked to it when
 // something touches it (0x130 bytes). Named after OpenToshi's.
 class APropTrigger : public AInvisibleEntity, public TUnk7F0CB7D4 {

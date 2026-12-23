@@ -14,6 +14,8 @@
 
 extern T2GlobalAllocator lbl_80136388;
 
+template <> void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear();
+
 TClass *APropTriggerEnemyGroup::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerEnemyGroup::CreateTObject() { return (TObject *)new APropTriggerEnemyGroup(); }
 TObject *APropTriggerEnemyGroup::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropTriggerEnemyGroup(); }
@@ -298,7 +300,16 @@ void APropTriggerEnemyGroup::GetPickupAttribs(TINT &a_riType, TINT &a_riCount)
     a_riType = a_riCount && ARandom::GetSingleton()->m_oRandom.GetFloat() <= m_fHealthChance ? 14 : 15;
 }
 
-template void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear();
+// Written out only for its place in the file: the original has the template's
+// copy before EnemyInfo's copy constructor (which the compiler made itself).
+template <>
+void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((APropTriggerEnemyGroup::EnemyInfo *)m_poElements + i)->~EnemyInfo();
+    m_iNumElements = 0;
+}
+
 APropTriggerEnemyGroup::EnemyInfo::EnemyInfo(const EnemyInfo &a_rcOther)
     : m_iTarget(a_rcOther.m_iTarget), m_iEnemyType(a_rcOther.m_iEnemyType), m_vPosition(a_rcOther.m_vPosition),
       m_qUnk20(a_rcOther.m_qUnk20), m_uiUnk30(a_rcOther.m_uiUnk30), m_strUnk34(a_rcOther.m_strUnk34), m_iUnk38(a_rcOther.m_iUnk38),
