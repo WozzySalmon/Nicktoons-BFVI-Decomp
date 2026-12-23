@@ -91,8 +91,6 @@ void AFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
         if (pAnimation) {
             if (rFX.m_iIndex < 0)
                 continue;
-            TFLOAT fSeqTime = pAnimation->m_fSeqTime;
-            TFLOAT fSpeed = pAnimation->m_fSpeed;
             TBOOL bAttached = TFALSE;
             if (rFX.m_uiFlags & FXFLAG_Attached) {
                 for (TINT j = 0; j < MAX_ATTACHED_FX; j++) {
@@ -103,6 +101,8 @@ void AFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
                 }
             }
             // The animation passed the breakpoint in this frame.
+            TFLOAT fSeqTime = pAnimation->m_fSeqTime;
+            TFLOAT fSpeed = pAnimation->m_fSpeed;
             if (!bAttached && fSeqTime > rFX.m_fTime && fSeqTime - a_fDeltaTime * fSpeed <= rFX.m_fTime &&
                 (!(rFX.m_uiFlags & FXFLAG_Climbing) || rFX.m_iVariant == iClimbable) && (!(rFX.m_uiFlags & FXFLAG_Surface) || rFX.m_iVariant == iSurface)) {
                 TBOOL bActive = TFALSE;

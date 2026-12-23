@@ -10392,3 +10392,4 @@ SelectAttackSchedule__12TUnk7F164580	game/Unk7F164580	7F164628	claude	2026-12-23
 __13AVortexLookAt	game/AVortexLookAt	7F1646D4	claude	2026-12-23	matched	ported from OpenToshi and the asm
 _._13AVortexLookAt	game/AVortexLookAt	7F164730	claude	2026-12-23	matched	ported from OpenToshi and the asm
 ProcessParams__13AVortexLookAtP13AEntityParams	game/AVortexLookAt	7F16478C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Tick__22AFXBreakpointComponentf	game/Unk7F162774	7F162A64	claude	2026-12-23	parked	2 insns: free-slot loop's first load is lwz 0(r31) (index folded) and ours lwzx with j=0; loop forms, shared/outer index, inline helpers and the permuter (hint: index copied to an outer variable) tried
