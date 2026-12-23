@@ -64,7 +64,7 @@ void TUnk80135090::Unk7F007B9C(const TCHAR *a_szFolder)
         } else if (IsModel(szLine)) {
             if (HasModel(szLine))
                 fn_80007FF0(szMessage, "The model [%s] is being loaded twice, is it in Common already?", szLine);
-            if (!Unk7F007474(pCharacter->m_strKeyLibrary) || lbl_80135504->Unk7F0B0A08(szLine))
+            if (!Unk7F007474(pCharacter->m_strKeyLibrary) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine))
                 pCharacter->m_astrModels[pCharacter->m_iNumModels++] = strFile;
         }
     }
@@ -88,7 +88,7 @@ void TUnk80135090::Unload()
         for (TINT j = 0; j < rCharacter.m_iNumModels; j++) {
             const TCHAR *szModel;
             if (bPlayer)
-                szModel = lbl_80135504->Unk7F0B0B0C(rCharacter.m_astrModels[j]);
+                szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(rCharacter.m_astrModels[j]);
             else
                 szModel = rCharacter.m_astrModels[j].GetBuffer();
             AModelFactory::ms_pSingleton->RemoveModel(szModel);
@@ -168,7 +168,7 @@ TBOOL TUnk80135090::Unk7F007FEC(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < m_aCharacters[m_iCurrent].m_iNumModels; i++) {
             const TCHAR *szModel;
             if (bPlayer)
-                szModel = lbl_80135504->Unk7F0B0B0C(m_aCharacters[m_iCurrent].m_astrModels[i]);
+                szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(m_aCharacters[m_iCurrent].m_astrModels[i]);
             else
                 szModel = m_aCharacters[m_iCurrent].m_astrModels[i].GetBuffer();
             AModelFactory::ms_pSingleton->AddModel(GetName(m_aCharacters[m_iCurrent].m_astrModels[i]), szModel, m_aCharacters[m_iCurrent].m_pTRB);

@@ -63,6 +63,7 @@ public:
     void LimitEnergy();
 
     TUnk80135098Controller GetController() const { return m_oController; }
+    APlayerEntity *GetCharacter() const { return m_pPlayer; }
     TBOOL HasDamageBoost() const { return m_fDamageTime > 0.0f; }
 
     static void ToggleUnlimitedHealth();

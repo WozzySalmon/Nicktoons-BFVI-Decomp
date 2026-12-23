@@ -45,8 +45,8 @@ void TUnk7F05B768::ShowTimes()
 {
     for (TINT i = 0; i < NUM_TIMES; i++)
         m_aTimes[i].RemoveSelf();
-    if (lbl_8013558C->m_oUnk04.Size() > 1 && lbl_801354FC->m_iUnk28 == 1) {
-        m_aTimes[TIME_ToBeat].SetTime(lbl_801354FC->Unk7F0B0464(0, lbl_801354FC->m_iUnk14));
+    if (lbl_8013558C->m_oUnk04.Size() > 1 && TUnk7F0AF39C::ms_pSingleton->m_iPlayer == 1) {
+        m_aTimes[TIME_ToBeat].SetTime(TUnk7F0AF39C::ms_pSingleton->GetTime(0, TUnk7F0AF39C::ms_pSingleton->m_iRound));
         AddChildTail(&m_aTimes[TIME_ToBeat]);
     }
     AddChildTail(&m_aTimes[TIME_Now]);
@@ -61,6 +61,6 @@ void TUnk7F05B768::GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY)
 
 void TUnk7F05B768::Tick(TFLOAT a_fDeltaTime)
 {
-    m_aTimes[TIME_Now].SetTime(lbl_801354FC->m_fUnk44);
+    m_aTimes[TIME_Now].SetTime(TUnk7F0AF39C::ms_pSingleton->m_fTime);
     TUnk7F18BD34::Tick(a_fDeltaTime);
 }

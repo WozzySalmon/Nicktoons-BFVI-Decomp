@@ -160,8 +160,8 @@ void AInGameState::OnInsertion()
     lbl_801350EC->Enable(TTRUE, TTRUE);
     lbl_8013524C->Show();
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
-    lbl_801354FC->Unk7F0AF6E4(lbl_801352C8->m_iLevel);
-    lbl_801354FC->Unk7F0AF748(1);
+    TUnk7F0AF39C::ms_pSingleton->SetLevel(lbl_801352C8->m_iLevel);
+    TUnk7F0AF39C::ms_pSingleton->Start(1);
     new TUnk80135248();
     APickupManager::ms_pSingleton->ClearLevelCounts();
     lbl_801352C8->Unk7F088530();
@@ -204,7 +204,7 @@ void AInGameState::OnRemoval()
     }
     Unk7F0C647C();
     TSingleton<AFXCompositionManager>::ms_pSingleton->UnLoad();
-    lbl_801354FC->Unk7F0AF8DC();
+    TUnk7F0AF39C::ms_pSingleton->Stop();
     AGameState::OnRemoval();
     m_pUnk60->RemoveSelf();
     delete m_pUnk60;
@@ -239,7 +239,7 @@ void AInGameState::OnRemoval()
         pState->Unk7F050CE4(0);
     }
 
-    if (m_bEnd && !m_bToMainMenu && !lbl_801354FC->m_iUnk1C) {
+    if (m_bEnd && !m_bToMainMenu && !TUnk7F0AF39C::ms_pSingleton->m_bUnk1C) {
         pGame->SaveNextLevel();
         TINT iUnk = pGame->GetUnk428();
         if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iUnk) {

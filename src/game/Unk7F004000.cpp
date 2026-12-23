@@ -200,12 +200,12 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_801352EC->Update(a_fDeltaTime);
         if (IsCreated(AMoviePlayer::ms_pSingleton))
             AMoviePlayer::ms_pSingleton->OnUpdate(a_fDeltaTime);
-        if (IsCreated(lbl_801354F8))
-            lbl_801354F8->Update(a_fDeltaTime);
+        if (IsCreated(TUnk7F0AED7C::ms_pSingleton))
+            TUnk7F0AED7C::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AAutosaveManager::GetSingleton()))
             AAutosaveManager::GetSingleton()->Update(a_fDeltaTime);
-        if (IsCreated(lbl_801354FC))
-            lbl_801354FC->Update(a_fDeltaTime);
+        if (IsCreated(TUnk7F0AF39C::ms_pSingleton))
+            TUnk7F0AF39C::ms_pSingleton->Update(a_fDeltaTime);
 
         if (!m_bPaused && m_bCreated) {
             if (IsCreated(TParticleSystem::GetSingleton()))
@@ -242,7 +242,7 @@ TBOOL AApplication::OnDestroy()
         TUnk801350BC::ms_pSingleton->Unk7F0128C0();
         delete ASimpleVOManager::ms_pSingleton;
         delete TUnk801350BC::ms_pSingleton;
-        delete lbl_801354F8;
+        delete TUnk7F0AED7C::ms_pSingleton;
         AMoviePlayer::ms_pSingleton->OnDestroy();
         delete AMoviePlayer::ms_pSingleton;
         if (IsCreated(ASoundManager::GetSingleton()))
@@ -296,9 +296,9 @@ TBOOL AApplication::OnDestroy()
         delete TUnk80135098::ms_pSingleton;
         delete TUnk7F00C870::ms_pSingleton;
         delete lbl_801352C8;
-        delete lbl_80135504;
+        delete TUnk7F0B070C::ms_pSingleton;
         delete APickupManager::ms_pSingleton;
-        delete lbl_801354FC;
+        delete TUnk7F0AF39C::ms_pSingleton;
         TKernelInterface::GetSingleton()->m_pScheduler->DestroyAllTasks();
         TUnk80135760::DestroySingleton();
         if (m_pRenderer != TNULL) {

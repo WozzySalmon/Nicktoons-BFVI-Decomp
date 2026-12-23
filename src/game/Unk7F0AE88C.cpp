@@ -1,374 +1,104 @@
-// Seeded unit game/Unk7F0AE88C.cpp (remaining functions are still original bytes).
-
+// Unit 0x7F0AE88C-0x7F0AED7C: TUnk7F0AE88C, the subtitles of a voice or film
+// (include/game/TUnk7F0AED7C.h).
 #include <new>
-#include "toshi/Defines.h"
-#include "toshi/TMemory.h"
-#include "toshi/TTRB.h"
-#include "toshi/TStringManager.h"
-#include "game/APickupData.h"
-#include "game/GameWorld.h"
-#include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F0B070C.h"
-#include "game/AApplication.h"
-#include "game/AAssetStreaming.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/ABaseMenuState.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/APickupManager.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUIFontManager.h"
+#include "game/TUnk7F0AED7C.h"
+#include "game/TUnk80135760.h"
 
-struct TUnk7F0AE88CItem {
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-};
-
-struct TUnk7F0AE88CData {
-    TINT m_iCount;
-    TINT m_iUnk04;
-    TUnk7F0AE88CItem m_aItems[1];
-};
-
-class TUnk7F0AE88C {
-public:
-    void Unk7F0AF398() __asm__("fn_7F0AF398");
-    void Unk7F0AEA48(TFLOAT a_fValue) __asm__("fn_7F0AEA48");
-    TBOOL Unk7F0AEC4C(TFLOAT a_fDelta) __asm__("fn_7F0AEC4C");
-    void Unk7F0AEAAC(TFLOAT a_fValue) __asm__("fn_7F0AEAAC");
-    void Unk7F0AE94C() __asm__("fn_7F0AE94C");
-    void Unk7F0AEC94() __asm__("fn_7F0AEC94");
-    void Unk7F0AE9B8(TUnk7F0AE88CData *a_pData) __asm__("fn_7F0AE9B8");
-
-    TUINT8 m_aUnk00[4];
-    TUnk7F0AE88CData *m_pUnk04;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TINT m_iUnk10;
-    TUnk7F18DF4C m_oUnk14;
-    TFLOAT m_fUnk90;
-};
-
-void TUnk7F0AE88C::Unk7F0AF398() {}
-
-void TUnk7F0AE88C::Unk7F0AE9B8(TUnk7F0AE88CData *a_pData)
+TUnk7F0AE88C::TUnk7F0AE88C()
 {
-    Unk7F0AE94C();
-    m_pUnk04 = a_pData;
-    if (a_pData->m_iCount > 0) {
-        if ((TFLOAT)a_pData->m_iUnk04 > m_fUnk0C * 0.001f) {
-        } else {
-            m_iUnk10 = a_pData->m_aItems[0].m_iUnk04;
-        }
-    }
-    Unk7F0AEC94();
+    m_fTime = 0.0f;
+    m_fScale = 1.0f;
+    m_pData = TNULL;
+    m_iItem = 0;
+    m_wszText = TNULL;
 }
 
-class TUnk7F0AED7C {
-public:
-    void *Unk7F0AF160(const TCHAR *a_szName) __asm__("fn_7F0AF160");
-    void *Unk7F0AF360(TUINT32 a_uiSize) __asm__("fn_7F0AF360");
-    static void *Unk7F0AF374(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F0AF374");
+TUnk7F0AE88C::~TUnk7F0AE88C() {}
 
-    TUINT8 m_aUnk00[0x14];
-    TTRB m_oTRB;
-    TUINT8 *m_pUnk154;
-    TUINT8 *m_pUnk158;
-    void *m_pUnk15C;
-};
-
-void *TUnk7F0AED7C::Unk7F0AF160(const TCHAR *a_szName)
+void TUnk7F0AE88C::Reset()
 {
-    return m_oTRB.GetSymbolAddress(a_szName);
+    m_fTime = 0.0f;
+    m_fScale = 1.0f;
+    m_pData = TNULL;
+    m_iItem = 0;
+    m_wszText = TNULL;
+    m_oText.SetText(TNULL);
+    m_oText.RemoveSelf();
 }
 
-void *TUnk7F0AED7C::Unk7F0AF360(TUINT32 a_uiSize)
+void TUnk7F0AE88C::Start(TUnk7F0AE88CData *a_pData)
 {
-    void *pOld = m_pUnk158;
-    m_pUnk158 = m_pUnk158 + a_uiSize;
-    return pOld;
+    Reset();
+    m_pData = a_pData;
+    if (a_pData->m_iCount > 0 && a_pData->m_aItems[0].m_iStart <= m_fTime * 0.001f)
+        m_wszText = a_pData->m_aItems[0].m_wszText;
+    Show();
 }
 
-void *TUnk7F0AED7C::Unk7F0AF374(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void TUnk7F0AE88C::SetLength(TFLOAT a_fLength)
 {
-    return static_cast<TUnk7F0AED7C *>(a_pUserData)->Unk7F0AF360(a_uiSize);
-}
-
-
-void TUnk7F0AF39C::Unk7F0AF8CC(TFLOAT a_fValue)
-{
-    m_fUnk48 = m_fUnk48 + a_fValue;
-}
-
-TFLOAT TUnk7F0AF39C::Unk7F0B0464(TINT a_iRow, TINT a_iCol)
-{
-    return m_afUnk2C[a_iRow][a_iCol];
-}
-
-TBOOL TUnk7F0AF39C::Unk7F0B047C(TINT a_iRow, TINT a_iCol)
-{
-    return m_afUnk2C[a_iRow][a_iCol] != -1.0f;
-}
-
-class TUnk800AD588 {
-public:
-    struct Entry {
-        TINT m_aiUnk[3];
-    };
-
-    TUINT8 m_aUnk[0xf0];
-    Entry m_aEntries[8];
-    TUINT8 m_aUnk150[4];
-    TUINT8 m_uiUnk154;
-};
-
-
-
-
-TUnk7F0B070C::~TUnk7F0B070C()
-{
-    lbl_80135504 = TNULL;
-}
-
-TBOOL TUnk7F0B070C::Unk7F0B08A0(TINT a_iIndex)
-{
-    return (((TUnk800AD588 *)g_oTheApp.m_pUnk2C)->m_uiUnk154 >> a_iIndex) & 1;
-}
-
-TINT TUnk7F0B070C::Unk7F0B09C0(TINT a_iIndex)
-{
-    return m_aEntries[a_iIndex].m_iUnk14;
-}
-
-void TUnk7F0B070C::Unk7F0B0C28()
-{
-    g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_uiUnk154 = g_oTheApp.m_pUnk2C->m_uiUnk154;
-}
-
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-
-void TUnk7F0AE88C::Unk7F0AEA48(TFLOAT a_fValue)
-{
-    if (m_pUnk04 == TNULL)
+    if (m_pData == TNULL)
         return;
-    TINT iCount = m_pUnk04->m_iCount;
-    m_fUnk90 = a_fValue / ((TFLOAT)m_pUnk04->m_aItems[iCount - 1].m_iUnk00 * 0.001f);
+    TINT iCount = m_pData->m_iCount;
+    m_fScale = a_fLength / ((TFLOAT)m_pData->m_aItems[iCount - 1].m_iEnd * 0.001f);
 }
 
-TBOOL TUnk7F0AE88C::Unk7F0AEC4C(TFLOAT a_fDelta)
+void TUnk7F0AE88C::SetTime(TFLOAT a_fTime)
 {
-    Unk7F0AEAAC(m_fUnk0C + a_fDelta);
-    return m_iUnk10 != 0;
-}
-
-void TUnk7F0AF39C::Unk7F0B0324(ABaseMenuState *a_pState, TINT a_iValue)
-{
-    g_oTheApp.SetPaused(1);
-    a_pState->Unk7F050CE4(a_iValue);
-}
-
-void TUnk7F0AF39C::Unk7F0B0604()
-{
-    lbl_801352C8->SetCurrentEvent(1);
-    Unk7F0AF748(1);
-    Unk7F0B0004();
-}
-
-void TUnk7F0B070C::Unk7F0B08B8(TINT a_iIndex, TBOOL a_bValue)
-{
-    if (a_bValue == 1) {
-        ((TUnk800AD588 *)g_oTheApp.m_pUnk2C)->m_uiUnk154 |= (1 << a_iIndex);
-    } else {
-        ((TUnk800AD588 *)g_oTheApp.m_pUnk2C)->m_uiUnk154 &= ~(1 << a_iIndex);
-    }
-}
-
-TBOOL TUnk7F0B070C::Unk7F0B08FC(TINT a_iIndex)
-{
-    TBOOL bResult = TFALSE;
-    TINT iA = Unk7F0B095C(a_iIndex);
-    TINT iB = Unk7F0B098C(a_iIndex);
-    if (iA >= iB || m_bUnk04 != 0)
-        bResult = TTRUE;
-    return bResult;
-}
-
-TINT TUnk7F0B070C::Unk7F0B095C(TINT a_iIndex)
-{
-    return lbl_801355B0->GetCount(m_aEntries[a_iIndex].m_iUnk14);
-}
-
-TINT TUnk7F0B070C::Unk7F0B098C(TINT a_iIndex)
-{
-    return lbl_801355B4->GetPrice(m_aEntries[a_iIndex].m_iUnk14, 3);
-}
-
-TINT TUnk7F0B070C::Unk7F0B09D0(TINT a_iValue)
-{
-    for (TINT i = 0; i < 6; i++) {
-        if (m_aEntries[i].m_iUnk14 == a_iValue)
-            return i;
-    }
-    return -1;
-}
-
-const TCHAR *TUnk7F0B070C::Unk7F0B0BAC(const TCHAR *a_szPath)
-{
-    TINT i = TStringManager::String8Length(a_szPath);
-    i--;
-    TBOOL bFound = TFALSE;
-    while (i >= 0) {
-        if (a_szPath[i] == '/' || a_szPath[i] == '\\') {
-            bFound = TTRUE;
+    if (m_pData == TNULL)
+        return;
+    // Time only goes back when it starts again.
+    TINT iItem = 0;
+    if (a_fTime >= m_fTime)
+        iItem = m_iItem;
+    TINT iCount = m_pData->m_iCount;
+    for (; iItem < iCount; iItem++) {
+        if (a_fTime < m_pData->m_aItems[iItem].m_iEnd * m_fScale * 0.001f)
             break;
-        }
-        i--;
     }
-    if (bFound)
-        return a_szPath + (i + 1);
-    return a_szPath;
-}
-
-void TUnk7F0AE88C::Unk7F0AE94C()
-{
-    m_fUnk0C = 0.0f;
-    m_fUnk90 = 1.0f;
-    m_pUnk04 = TNULL;
-    m_iUnk08 = 0;
-    m_iUnk10 = 0;
-    m_oUnk14.SetText(TNULL);
-    m_oUnk14.RemoveSelf();
-}
-
-void TUnk7F0AF39C::Unk7F0AFF8C()
-{
-    if (lbl_8013558C->m_oUnk04.Size() > 1) {
-        TINT iValue = 1;
-        if (m_iUnk28 == 1)
-            iValue = 0;
-        m_iUnk28 = iValue;
-        Unk7F0B036C();
+    if (iItem < m_pData->m_iCount) {
+        m_iItem = iItem;
+        m_fTime = a_fTime;
+        const TUnk7F0AE88CItem &rcItem = m_pData->m_aItems[iItem];
+        TFLOAT fStart = rcItem.m_iStart * m_fScale * 0.001f;
+        TFLOAT fEnd = rcItem.m_iEnd * m_fScale * 0.001f;
+        if (a_fTime >= fStart && a_fTime < fEnd)
+            m_wszText = rcItem.m_wszText;
+        else
+            m_wszText = TNULL;
+    } else {
+        m_wszText = TNULL;
     }
-    m_iUnk54 = 6;
-    m_fUnk44 = 0.0f;
-    Unk7F0B0004();
+    m_oText.SetText(m_wszText);
 }
 
-TBOOL TUnk7F0AF39C::Unk7F0B04AC(TINT a_iRow, TINT a_iCol)
+// Stands in for a function the linker removed (TSTRIPPED). Only its constants
+// are left.
+static TSTRIPPED TFLOAT TUnk7F0AE88C_Stripped(TINT a_iTime)
 {
-    for (TINT i = 0; i < 2; i++) {
-        if (a_iRow != i && !Unk7F0B047C(i, a_iCol))
-            return TFALSE;
-    }
-    return TTRUE;
+    return a_iTime * 0.001f;
 }
 
-TINT TUnk7F0AF39C::Unk7F0B0518(TINT a_iCol)
+TBOOL TUnk7F0AE88C::Update(TFLOAT a_fDeltaTime)
 {
-    TINT iRow;
-    if (m_afUnk2C[0][a_iCol] == -1.0f)
-        iRow = 1;
-    else if (m_afUnk2C[1][a_iCol] == -1.0f)
-        iRow = 0;
-    else
-        iRow = m_afUnk2C[0][a_iCol] > m_afUnk2C[1][a_iCol];
-
-    if (m_afUnk2C[iRow][a_iCol] == -1.0f)
-        return -1;
-    return iRow;
+    SetTime(m_fTime + a_fDeltaTime);
+    return m_wszText != TNULL;
 }
 
-TBOOL TUnk7F0AF39C::Unk7F0B0590()
+void TUnk7F0AE88C::Show()
 {
-    TINT iCount0 = 0;
-    TINT iCount1 = 0;
-    for (TINT i = 0; i < 3; i++) {
-        TINT iResult = Unk7F0B0518(i);
-        if (iResult != -1) {
-            if (iResult == 0)
-                iCount0++;
-            else
-                iCount1++;
-        }
-    }
-    return iCount0 < iCount1;
-}
-
-
-extern const TCHAR lbl_8005657C[] __asm__("lbl_8005657C");
-extern const TCHAR lbl_80056588[] __asm__("lbl_80056588");
-extern const TCHAR lbl_8005658C[] __asm__("lbl_8005658C");
-extern const TCHAR lbl_8005659C[] __asm__("lbl_8005659C");
-extern const TCHAR lbl_800565A4[] __asm__("lbl_800565A4");
-extern const TCHAR lbl_800565B4[] __asm__("lbl_800565B4");
-extern const TCHAR lbl_800565C8[] __asm__("lbl_800565C8");
-extern const TCHAR lbl_800565D8[] __asm__("lbl_800565D8");
-extern const TCHAR lbl_800565E4[] __asm__("lbl_800565E4");
-extern const TCHAR lbl_800565F8[] __asm__("lbl_800565F8");
-extern const TCHAR lbl_80056604[] __asm__("lbl_80056604");
-extern const TCHAR lbl_80056618[] __asm__("lbl_80056618");
-extern const TCHAR lbl_80056628[] __asm__("lbl_80056628");
-extern const TCHAR lbl_80056634[] __asm__("lbl_80056634");
-extern const TCHAR lbl_80056644[] __asm__("lbl_80056644");
-extern const TCHAR lbl_80056654[] __asm__("lbl_80056654");
-
-
-TUnk7F0B070C::TUnk7F0B070C()
-{
-    lbl_80135504 = this;
-    m_bUnk04 = TFALSE;
-    m_aEntries[1].m_aszUnk[1] = lbl_80056588;
-    m_aEntries[1].m_aszUnk[0] = lbl_8005657C;
-    m_aEntries[1].m_aszUnk[2] = lbl_8005658C;
-    m_aEntries[1].m_iUnk14 = 10;
-    m_aEntries[0].m_aszUnk[0] = lbl_8005659C;
-    m_aEntries[0].m_aszUnk[3] = lbl_800565A4;
-    m_aEntries[0].m_aszUnk[4] = lbl_800565B4;
-    m_aEntries[0].m_aszUnk[2] = lbl_800565C8;
-    m_aEntries[0].m_iUnk14 = 12;
-    m_aEntries[2].m_aszUnk[0] = lbl_800565D8;
-    m_aEntries[2].m_aszUnk[2] = lbl_800565E4;
-    m_aEntries[3].m_aszUnk[0] = lbl_800565F8;
-    m_aEntries[3].m_aszUnk[1] = lbl_80056604;
-    m_aEntries[3].m_aszUnk[2] = lbl_80056618;
-    m_aEntries[3].m_iUnk14 = 2;
-    m_aEntries[5].m_aszUnk[0] = lbl_80056628;
-    m_aEntries[1].m_aszUnk[3] = lbl_80056588;
-    m_aEntries[1].m_aszUnk[4] = lbl_80056588;
-    m_aEntries[1].m_iUnk18 = 0;
-    m_aEntries[0].m_aszUnk[1] = lbl_80056588;
-    m_aEntries[0].m_iUnk18 = 0;
-    m_aEntries[2].m_aszUnk[1] = lbl_80056588;
-    m_aEntries[2].m_aszUnk[3] = lbl_80056588;
-    m_aEntries[2].m_aszUnk[4] = lbl_80056588;
-    m_aEntries[2].m_iUnk14 = 0;
-    m_aEntries[2].m_iUnk18 = 0;
-    m_aEntries[3].m_aszUnk[3] = lbl_80056588;
-    m_aEntries[3].m_aszUnk[4] = lbl_80056588;
-    m_aEntries[3].m_iUnk18 = 0;
-    m_aEntries[5].m_aszUnk[1] = lbl_80056588;
-    m_aEntries[5].m_aszUnk[3] = lbl_80056588;
-    m_aEntries[5].m_aszUnk[4] = lbl_80056588;
-    m_aEntries[5].m_aszUnk[2] = lbl_80056634;
-    m_aEntries[5].m_iUnk14 = 4;
-    m_aEntries[4].m_aszUnk[0] = lbl_80056644;
-    m_aEntries[5].m_iUnk18 = 0;
-    m_aEntries[4].m_aszUnk[1] = lbl_80056588;
-    m_aEntries[4].m_aszUnk[3] = lbl_80056588;
-    m_aEntries[4].m_aszUnk[4] = lbl_80056588;
-    m_aEntries[4].m_aszUnk[2] = lbl_80056654;
-    m_aEntries[4].m_iUnk14 = 6;
-    m_aEntries[4].m_iUnk18 = 0;
-}
-
-const TCHAR *TUnk7F0B070C::Unk7F0B0B0C(const TCHAR *a_szPath)
-{
-    const TCHAR *szName = Unk7F0B0BAC(a_szPath);
-    Entry *pEntry = &m_aEntries[0];
-    for (TINT i = 0; i < 6; i++, pEntry++) {
-        if (TStringManager::String8CompareNoCase(szName, pEntry->m_aszUnk[2], -1) == 0)
-            return pEntry->m_iUnk18 != 0 ? pEntry->m_aszUnk[1] : pEntry->m_aszUnk[0];
-        if (TStringManager::String8CompareNoCase(szName, pEntry->m_aszUnk[4], -1) == 0)
-            return pEntry->m_aszUnk[3];
-    }
-    return szName;
+    TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
+    T2GUIFont *pFont = T2GUIFontManager::FindFont("Rekord_16");
+    TFLOAT fWidth, fHeight;
+    pRoot->GetDimensions(fWidth, fHeight);
+    m_oText.RemoveSelf();
+    m_oText.SetFont(pFont, fWidth);
+    m_oText.SetAlign(1);
+    m_oText.SetAnchors(7, 7);
+    m_oText.SetFixedSize(TTRUE, fWidth - 80.0f, 60.0f);
+    m_oText.SetText(m_wszText);
+    m_oText.Show();
+    m_oText.SetUnk50(0x10);
+    pRoot->AddChildTail(&m_oText);
 }

@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/AGameState.h"
+#include "game/ACountdownState.h"
 #include "game/TUnk7F0676F4.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071B74.h"
@@ -11,33 +11,6 @@
 
 void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
 TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
-
-class ACountdownState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    ACountdownState(TFLOAT a_fTime);
-    virtual ~ACountdownState();
-
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C();
-
-    void Unk7F049644() __asm__("fn_7F049644");
-    TUnk7F0676F4 Unk7F049744() __asm__("fn_7F049744");
-    TUnk7F0676F4 Unk7F04981C() __asm__("fn_7F04981C");
-
-    TFLOAT m_fTime;  // 0x2c
-    TINT m_iCount;   // 0x30
-    TINT m_iState;   // 0x34
-    TWCHAR m_wszText[4]; // 0x38
-    TUnk7F071B74 m_oUnk40;
-
-    TUnk7F071B74 &GetUnk40() { return m_oUnk40; }
-};
 
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
 

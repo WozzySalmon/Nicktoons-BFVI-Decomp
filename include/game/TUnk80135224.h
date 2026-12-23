@@ -166,7 +166,7 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk8D0;          // 0x8D0: how long it changes its size,
     TFLOAT m_fUnk8D4;          // 0x8D4: its largest size,
     TFLOAT m_fUnk8D8;          // 0x8D8: and the one it stops at
-    TUINT8 m_aUnk8DC[0x8E4 - 0x8DC];
+    TVector2 m_vUnk8DC;        // 0x8DC: where the bonus timer is, from the player's corner
     TFLOAT m_fUnk8E4;          // 0x8E4
     TFLOAT m_fUnk8E8;          // 0x8E8: the scale of a time's last part
     TFLOAT m_fUnk8EC;          // 0x8EC: and the gap before it
@@ -183,12 +183,14 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk968;          // 0x968: where it goes with one player
     TFLOAT m_fUnk96C;          // 0x96C
     TFLOAT m_fUnk970;          // 0x970: the bonus timer's text scale
-    TUINT8 m_aUnk974[0x994 - 0x974];
+    TVector2 m_vUnk974;        // 0x974: where it is,
+    TFLOAT m_afUnk97C[3];      // 0x97C: its colour,
+    TFLOAT m_afUnk988[3];      // 0x988: and the other one when there is little time left
     TVector2 m_avUnk994[2];    // 0x994: where the times of a bonus level are,
     const TCHAR *m_szUnk9A4;   // 0x9A4: the picture behind them
     TFLOAT m_fUnk9A8;          // 0x9A8: and their scales
     TFLOAT m_fUnk9AC;          // 0x9AC
-    TUINT8 m_aUnk9B0[0x9B8 - 0x9B0];
+    TVector2 m_vUnk9B0;        // 0x9B0: where they all are
     TFLOAT m_afUnk9B8[3];      // 0x9B8: the picture's colour
     TFLOAT m_fUnk9C4;          // 0x9C4: the autosave text's distance from the right,
     TFLOAT m_fUnk9C8;          // 0x9C8: from the bottom,

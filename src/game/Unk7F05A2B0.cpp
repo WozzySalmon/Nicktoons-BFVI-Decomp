@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/AConfirmationState.h"
+#include "game/ABonusLevelResultsMenuState.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F05023C.h"
@@ -21,51 +22,6 @@
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-
-class ABonusLevelResultsMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        NUM_PLAYERS = 2,
-        NUM_ROUNDS = 3,
-        NUM_ELEMENTS = 4
-    };
-
-    struct TextLine {
-        TextLine();
-
-        TString16 m_strText;  // 0x0
-        TUnk7F071B74 m_oText; // 0xC
-    };
-
-    // What is shown of a player.
-    struct PlayerLine : public TextLine {
-        PlayerLine();
-
-        TUnk7F05CF2C m_oRounds; // 0x180
-    };
-
-    ABonusLevelResultsMenuState();
-    virtual ~ABonusLevelResultsMenuState();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    void Init();
-    void GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY);
-    void RemoveElements();
-
-    TString16 m_strTitle;                     // 0x15CC
-    TUnk7F008A70 m_oInput;                    // 0x15D8
-    T2Array<TUnk7F18BD34 *, NUM_ELEMENTS> m_apElements; // 0x15F8
-    T2Array<PlayerLine, NUM_PLAYERS> m_aPlayers;     // 0x1608
-    TUnk7F18BD34 m_oBox;                      // 0x2478
-    TBOOL m_bLeave;                           // 0x24CC
-    TINT m_iAnswer;                           // 0x24D0: whether to leave
-};
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelResultsMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -87,8 +43,8 @@ void ABonusLevelResultsMenuState::Init()
     lbl_80135098->Unk7F00A374(0);
     m_oInput.Unk7F00976C(1, 0, -1.0f);
     m_oInput.Unk7F008E50(0.0f);
-    TUnk7F0AF39C *pBonus = lbl_801354FC;
-    TINT iWinner = pBonus->Unk7F0B0590();
+    TUnk7F0AF39C *pBonus = TUnk7F0AF39C::ms_pSingleton;
+    TINT iWinner = pBonus->GetWinner();
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(138), strLevel.GetString(), iWinner + 1);
 
@@ -112,7 +68,7 @@ void ABonusLevelResultsMenuState::Init()
         m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
         TBOOL abWon[NUM_ROUNDS];
         for (TINT j = 0; j < NUM_ROUNDS; j++) {
-            TINT iRoundWinner = pBonus->Unk7F0B0518(j);
+            TINT iRoundWinner = pBonus->GetRoundWinner(j);
             if (iRoundWinner != -1 && iRoundWinner == i)
                 abWon[j] = TTRUE;
             else
@@ -146,7 +102,7 @@ void ABonusLevelResultsMenuState::OnRemoval()
     RemoveElements();
     ABaseMenuState::OnRemoval();
     if (m_bLeave == TTRUE) {
-        lbl_801354FC->Unk7F0B0604();
+        TUnk7F0AF39C::ms_pSingleton->Restart();
     } else {
         lbl_801352C8->SkipToEndLevel();
         lbl_801351E8->Unk7F050D14(0, 1);

@@ -1,36 +1,57 @@
 #ifndef GAME_TUNK7F0B070C_H
 #define GAME_TUNK7F0B070C_H
 
-#include "toshi/Defines.h"
+#include "game/TUnkSingletonBase.h"
 
-// What can be bought with pickups. Code in game/Unk7F0AE88C.cpp.
-class TUnk7F0B070C {
+// The characters' costumes, which are bought with pickups (0xB0 bytes). Code
+// in game/Unk7F0B070C.cpp.
+class TUnk7F0B070C : public TUnkSingletonBase<TUnk7F0B070C> {
 public:
+    enum COSTUME {
+        COSTUME_Bob,
+        COSTUME_Danny,
+        COSTUME_Patrick,
+        COSTUME_Sandy,
+        COSTUME_Sam,
+        COSTUME_Timmy,
+        NUM_COSTUMES
+    };
+
+    // The model files of a character, "" for those it doesn't have.
     struct Entry {
-        const TCHAR *m_aszUnk[5];
-        TINT m_iUnk14;
-        TINT m_iUnk18;
+        const TCHAR *m_szModel;          // 0x00
+        const TCHAR *m_szSuitModel;      // 0x04: in the diving suit
+        const TCHAR *m_szCostume;        // 0x08
+        const TCHAR *m_szTurretModel;    // 0x0C: SpongeBob as a turret
+        const TCHAR *m_szTurretCostume;  // 0x10
+        TINT m_iPickupType;              // 0x14: what it costs
+        TBOOL m_bSuit;                   // 0x18: the suit's model is asked for
     };
 
     TUnk7F0B070C();
     ~TUnk7F0B070C();
-    TBOOL Unk7F0B08A0(TINT a_iIndex) __asm__("fn_7F0B08A0");
-    TINT Unk7F0B09C0(TINT a_iIndex) __asm__("fn_7F0B09C0");
-    void Unk7F0B0C28() __asm__("fn_7F0B0C28");
-    void Unk7F0B08B8(TINT a_iIndex, TBOOL a_bValue) __asm__("fn_7F0B08B8");
-    TBOOL Unk7F0B08FC(TINT a_iIndex) __asm__("fn_7F0B08FC");
-    TINT Unk7F0B095C(TINT a_iIndex) __asm__("fn_7F0B095C");
-    TINT Unk7F0B098C(TINT a_iIndex) __asm__("fn_7F0B098C");
-    TINT Unk7F0B09D0(TINT a_iValue) __asm__("fn_7F0B09D0");
-    TBOOL Unk7F0B0A08(const TCHAR *a_szFile) __asm__("fn_7F0B0A08");
-    const TCHAR *Unk7F0B0BAC(const TCHAR *a_szPath) __asm__("fn_7F0B0BAC");
-    const TCHAR *Unk7F0B0B0C(const TCHAR *a_szPath) __asm__("fn_7F0B0B0C");
 
-    TUINT8 m_aUnk00[4];
-    TBOOL m_bUnk04;
-    Entry m_aEntries[6];
+    TBOOL IsWorn(TINT a_iCostume);
+    void SetWorn(TINT a_iCostume, TBOOL a_bWorn);
+    // Are there enough pickups for it?
+    TBOOL CanBuy(TINT a_iCostume);
+    TINT GetCount(TINT a_iCostume);
+    TINT GetPrice(TINT a_iCostume);
+    TINT GetPickupType(TINT a_iCostume);
+    // The costume that costs this pickup, or -1.
+    TINT FindByPickupType(TINT a_iType);
+    // Is a model used now, or the other one of the character?
+    TBOOL IsModelUsed(const TCHAR *a_szFile);
+    // The model that a costume is for.
+    const TCHAR *GetBaseModel(const TCHAR *a_szPath);
+    const TCHAR *GetFileName(const TCHAR *a_szPath);
+    // Keeps what is worn in the save file.
+    void Save();
+
+    static TUnk7F0B070C *ms_pSingleton __asm__("lbl_80135504");
+
+    TBOOL m_bFree;                   // 0x4: they cost nothing
+    Entry m_aEntries[NUM_COSTUMES];  // 0x8
 };
-
-extern TUnk7F0B070C *lbl_80135504 __asm__("lbl_80135504");
 
 #endif

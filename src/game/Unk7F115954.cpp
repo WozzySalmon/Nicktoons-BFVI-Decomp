@@ -39,7 +39,7 @@ ASandy::~ASandy()
 
 void ASandy::Create()
 {
-    lbl_80135504->Unk7F0B08A0(3);
+    TUnk7F0B070C::ms_pSingleton->IsWorn(3);
     APlayerEntity::Create();
     TUnk8013558C::ms_pSingleton->AddCharacter(this);
     AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_ThrowingStar, 20);

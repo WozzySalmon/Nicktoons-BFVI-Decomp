@@ -88,7 +88,7 @@ void TUnk7F10E30CEntry::Unk7F0FE470()
 
 void TUnk7F10E30CEntry::Unk7F0FE4D8()
 {
-    lbl_801354FC->m_iUnk50++;
+    TUnk7F0AF39C::ms_pSingleton->m_iUnk50++;
     m_iUnk20++;
     m_fUnk1C = TMath::Min(m_fUnk1C + APlayerEntity::ms_pData->m_fUnk4C, GetMaxEnergy());
 }

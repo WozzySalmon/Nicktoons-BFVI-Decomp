@@ -7,6 +7,7 @@
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/APickupData.h"
+#include "game/TUnk7F0AF39C.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
@@ -40,13 +41,6 @@ public:
 };
 
 extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
-
-class TUnk801354FC {
-public:
-    void Unk7F0AF8CC(TFLOAT a_fTime) __asm__("fn_7F0AF8CC");
-};
-
-extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
 
 TClass *APickupBonusLevelTime::GetClass() const { return &ms_oClass; }
 
@@ -134,7 +128,7 @@ void APickupBonusLevelTime::SetVisible(TBOOL a_bValue)
 void APickupBonusLevelTime::OnCollected()
 {
     APickupSolid::OnCollected();
-    lbl_801354FC->Unk7F0AF8CC(m_fTimeChange);
+    TUnk7F0AF39C::ms_pSingleton->AddTime(m_fTimeChange);
 }
 
 void APickupBonusLevelTime::OnLODChanging(TINT a_iUnk)

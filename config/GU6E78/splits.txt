@@ -1799,8 +1799,23 @@ game/Unk7F0AE6A4.cpp:
 	.bss        start:0x800CD384 end:0x800CD3B4 align:4
 
 game/Unk7F0AE88C.cpp:
-	.vmtext     start:0x7F0AE88C end:0x7F0B0C54
-	.rodata     start:0x80056370 end:0x80056668
+	.vmtext     start:0x7F0AE88C end:0x7F0AED7C
+	.rodata     start:0x80056370 end:0x800563F8
+
+game/Unk7F0AED7C.cpp:
+	.vmtext     start:0x7F0AED7C end:0x7F0AF39C
+	.rodata     start:0x800563F8 end:0x80056508
+	.sdata      start:0x801354F8 end:0x801354FC
+
+game/Unk7F0AF39C.cpp:
+	.vmtext     start:0x7F0AF39C end:0x7F0B070C
+	.rodata     start:0x80056508 end:0x80056570
+	.sdata      start:0x801354FC end:0x80135504
+
+game/Unk7F0B070C.cpp:
+	.vmtext     start:0x7F0B070C end:0x7F0B0C54
+	.rodata     start:0x80056570 end:0x80056668
+	.sdata      start:0x80135504 end:0x80135508
 
 lib/opcode:
 	.vmtext     start:0x7F0B0C54 end:0x7F0BE9A4

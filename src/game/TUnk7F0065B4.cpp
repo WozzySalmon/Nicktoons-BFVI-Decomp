@@ -109,7 +109,7 @@ void TUnk80135084::LoadFileList(const TCHAR *a_szFolder)
             if (HasModel(szLine))
                 fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             TUnk7F0065B4 *pCharacter = &m_aCharacters.Data()[m_iNumCharacters - 1];
-            if (!Unk7F007474(pCharacter->m_oKeyLibrary.m_szName) || lbl_80135504->Unk7F0B0A08(szLine)) {
+            if (!Unk7F007474(pCharacter->m_oKeyLibrary.m_szName) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine)) {
                 TUnk7F006554 *pModel = pCharacter->m_aModels.PushBack();
                 pModel->m_szName = (TCHAR *)TMalloc(strFile.Length() + 1, g_apPoolBlocks[0], TNULL, -1);
                 strcpy(pModel->m_szName, strFile.GetBuffer());
@@ -145,7 +145,7 @@ TBOOL TUnk80135084::Load()
         for (TINT j = 0; j < iNumModels; j++) {
             if (!rCharacter.m_aModels.At(j).m_bLoading) {
                 if (Unk7F007474(rCharacter.m_oKeyLibrary.m_szName)) {
-                    const TCHAR *szModel = lbl_80135504->Unk7F0B0B0C(rCharacter.m_aModels.At(j).m_szName);
+                    const TCHAR *szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(rCharacter.m_aModels.At(j).m_szName);
                     m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
                 } else {
                     m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, 0));
@@ -248,7 +248,7 @@ TBOOL TUnk80135084::LoadModel(const TCHAR *a_szModel)
                     rCharacter.m_oTextures.m_bLoading = bFound;
                 }
                 if (!rCharacter.m_aModels.At(j).m_bLoading) {
-                    const TCHAR *szModel = lbl_80135504->Unk7F0B0B0C(rCharacter.m_aModels.At(j).m_szName);
+                    const TCHAR *szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(rCharacter.m_aModels.At(j).m_szName);
                     m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
                     m_oModels.Top()->SetVisible(TFALSE);
                     rCharacter.m_aModels.At(j).m_bLoading = bFound;
@@ -262,7 +262,7 @@ TBOOL TUnk80135084::LoadModel(const TCHAR *a_szModel)
 
 TBOOL TUnk80135084::IsSameModel(const TCHAR *a_szModel, const TCHAR *a_szFile)
 {
-    return TStringManager::String8CompareNoCase(a_szModel, lbl_80135504->Unk7F0B0B0C(a_szFile)) == 0;
+    return TStringManager::String8CompareNoCase(a_szModel, TUnk7F0B070C::ms_pSingleton->GetBaseModel(a_szFile)) == 0;
 }
 
 TBOOL TUnk80135084::HasModel(const TCHAR *a_szFile)

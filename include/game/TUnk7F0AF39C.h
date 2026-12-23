@@ -1,15 +1,23 @@
 #ifndef GAME_TUNK7F0AF39C_H
 #define GAME_TUNK7F0AF39C_H
 
-#include "toshi/Defines.h"
+#include "game/TUnk7F05CF2C.h"
+#include "game/TUnk7F079B34.h"
+#include "game/TUnk7F18DF4C.h"
+#include "game/TUnkSingletonBase.h"
+#include "toshi/T2Array.h"
 
 class ABaseEntity;
 class ABaseMenuState;
 class TTRB;
 class ATRBLoaderJob;
 
+// "Main" in data/BonusLevelData.trb: the levels that have rounds
 struct TUnk7F0AF39CRecord {
-    TINT m_aiUnk[4];
+    TBOOL m_bBonusLevel;  // 0x0
+    TFLOAT m_fTimeLimit;  // 0x4: of a round
+    TINT m_iUnk8;         // 0x8
+    TINT m_iUnkC;         // 0xC
 };
 
 struct TUnk7F0AF39CMain {
@@ -18,58 +26,90 @@ struct TUnk7F0AF39CMain {
 };
 
 // The bonus game that is played (0xB40 bytes): the players take turns, in
-// three rounds. Code in game/Unk7F0AE88C.cpp.
-class TUnk7F0AF39C {
+// three rounds. Code in game/Unk7F0AF39C.cpp.
+class TUnk7F0AF39C : public TUnkSingletonBase<TUnk7F0AF39C> {
 public:
-    TUnk7F0AF39C() __asm__("fn_7F0AF39C");
+    enum {
+        NUM_PLAYERS = 2,
+        NUM_ROUNDS = 3,
+        MAX_TEXT = 32
+    };
+
+    enum STATE {
+        STATE_None,
+        STATE_WaitFirst,   // a few frames
+        STATE_ChangePlayer,
+        STATE_Ready,       // asks the player to get ready
+        STATE_WaitReady,
+        STATE_SkipToRound,
+        STATE_Wait,        // a few frames
+        STATE_Countdown,
+        STATE_Playing
+    };
+
+    TUnk7F0AF39C();
     ~TUnk7F0AF39C();
 
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0AF998");
-    // A player reaches the end (or falls).
-    void Unk7F0AFD6C(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0AFD6C");
-    void Unk7F0AFE6C() __asm__("fn_7F0AFE6C");
-    void Unk7F0AF8CC(TFLOAT a_fValue) __asm__("fn_7F0AF8CC");
+    // Loads the levels' data, and is it there?
+    void Load(const TCHAR *a_szPath);
+    TBOOL IsLoaded();
+    void SetLevel(TINT a_iLevel);
+    // Starts a round; with a_bFirst it is the first one.
+    void Start(TBOOL a_bFirst);
+    void AddTime(TFLOAT a_fTime);
+    // The level ends.
+    void Stop();
+    void Update(TFLOAT a_fDeltaTime);
+    // A player reaches the end.
+    void EndRound(ABaseEntity *a_pEntity, TINT a_iUnk);
+    // Goes on after a round, with the next player or round or to the results.
+    void Next();
+    void NextPlayer();
+    // Puts the players back where the round starts.
+    void ResetRound();
+    // Keeps the time of all rounds if it is the best.
+    void SaveTime();
+    // The best time of a bonus level.
+    void GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeconds);
+    void PushMenuState(ABaseMenuState *a_pState, TINT a_iValue);
+    // Gives the character to the player whose turn it is.
+    void ChangePlayer();
     // A player's time of a round, or -1.
-    TFLOAT Unk7F0B0464(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B0464");
-    // The best time of a bonus level, or -1.
-    void Unk7F0B0260(TINT a_iLevel, TINT &a_riMinutes, TINT &a_riSeconds) __asm__("fn_7F0B0260");
-    TBOOL Unk7F0B047C(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B047C");
-    void Unk7F0AF748(TINT a_iValue) __asm__("fn_7F0AF748");
-    void Unk7F0B0004() __asm__("fn_7F0B0004");
-    void Unk7F0B0324(ABaseMenuState *a_pState, TINT a_iValue) __asm__("fn_7F0B0324");
-    void Unk7F0B0604() __asm__("fn_7F0B0604");
-    void Unk7F0AFF8C() __asm__("fn_7F0AFF8C");
-    void Unk7F0AF5E8(const TCHAR *a_szPath) __asm__("fn_7F0AF5E8");
-    // Whether the file has loaded.
-    TBOOL Unk7F0AF65C() __asm__("fn_7F0AF65C");
-    void Unk7F0AF8DC() __asm__("fn_7F0AF8DC");
-    void Unk7F0AF6E4(TINT a_iIndex) __asm__("fn_7F0AF6E4");
-    TBOOL Unk7F0B04AC(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B04AC");
+    TFLOAT GetTime(TINT a_iPlayer, TINT a_iRound);
+    TBOOL HasTime(TINT a_iPlayer, TINT a_iRound);
+    // Whether the others have a time too.
+    TBOOL HaveOthersTime(TINT a_iPlayer, TINT a_iRound);
     // The player who won a round, or -1.
-    TINT Unk7F0B0518(TINT a_iCol) __asm__("fn_7F0B0518");
-    TBOOL Unk7F0B0590() __asm__("fn_7F0B0590");
-    void Unk7F0B036C() __asm__("fn_7F0B036C");
+    TINT GetRoundWinner(TINT a_iRound);
+    TBOOL GetWinner();
+    // Plays it again from the start.
+    void Restart();
+    void ResetPlayers();
 
-    TUINT8 m_aUnk00[4];
-    ATRBLoaderJob *m_pUnk04;
-    TTRB *m_pUnk08;
-    void *m_pMain0C;
-    TUnk7F0AF39CRecord *m_pUnk10;
-    TINT m_iUnk14; // 0x14: the round?
-    TUINT8 m_aUnk18[4];
-    TINT m_iUnk1C; // 0x1C
-    TUINT8 m_aUnk20[4];
-    TINT m_iUnk24;
-    TINT m_iUnk28;
-    TFLOAT m_afUnk2C[2][3];
-    TFLOAT m_fUnk44; // 0x44: the time
-    TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[4];
-    TINT m_iUnk50; // 0x50: what a player has picked up?
-    TINT m_iUnk54;
-    TUINT8 m_aUnk58[0xb40 - 0x58];
+    static TUnk7F0AF39C *ms_pSingleton __asm__("lbl_801354FC");
+
+    ATRBLoaderJob *m_pLoadJob;      // 0x4
+    TTRB *m_pTRB;                   // 0x8
+    TUnk7F0AF39CMain *m_pMain;      // 0xC
+    TUnk7F0AF39CRecord *m_pLevel;   // 0x10
+    TINT m_iRound;                  // 0x14
+    TINT m_iFrames;                 // 0x18: of a state that waits
+    TBOOL m_bUnk1C;                 // 0x1C: goes on at the round it was in
+    TBOOL m_bRoundOver;             // 0x20
+    TINT m_iBonusLevel;             // 0x24: the number of the bonus level, or negative
+    TINT m_iPlayer;                 // 0x28: whose turn it is
+    TFLOAT m_aafTimes[NUM_PLAYERS][NUM_ROUNDS]; // 0x2C: -1.0f without one
+    TFLOAT m_fTime;                 // 0x44
+    TFLOAT m_fTimeLimit;            // 0x48
+    TINT m_iUnk4C;                  // 0x4C
+    TINT m_iUnk50;                  // 0x50: what a player has picked up?
+    TUINT m_eState;                 // 0x54: STATE
+    TUnk7F079B34 m_oTimer;          // 0x58
+    TUnk7F05B768 m_oTimes;          // 0x234
+    TWCHAR m_wszText1[MAX_TEXT];    // 0x9C8
+    TUnk7F18DF4C m_oText1;          // 0xA08
+    TWCHAR m_wszText2[MAX_TEXT];    // 0xA84
+    TUnk7F18DF4C m_oText2;          // 0xAC4
 };
-
-extern TUnk7F0AF39C *lbl_801354FC __asm__("lbl_801354FC");
 
 #endif

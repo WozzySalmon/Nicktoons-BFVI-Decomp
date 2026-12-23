@@ -13,8 +13,11 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AFXCompositionManager.h"
+#include "game/TUnk7F0AED7C.h"
 #include "game/TUnk7F0AF39C.h"
+#include "game/TUnk7F0B070C.h"
 #include "game/TUnk7F086D6C.h"
+#include "game/TUnk8013558C.h"
 #include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
 #include "game/AMoviePlayer.h"
@@ -56,20 +59,6 @@ public:
     void Unk7F067318() __asm__("LoadTRB__12TUnk80135224");
 };
 
-class TUnk7F0B070C {
-public:
-    TUnk7F0B070C() __asm__("__12TUnk7F0B070C");
-
-    TUINT8 m_aUnk[0xb0];
-};
-
-class TUnk7F10D2DC {
-public:
-    TUnk7F10D2DC() __asm__("__12TUnk8013558C");
-
-    TUINT8 m_aUnk[0x54];
-};
-
 class TUnk7F011A28 {
 public:
     TUnk7F011A28() __asm__("fn_7F011A28");
@@ -82,14 +71,6 @@ public:
     TUnk7F012FF8() __asm__("fn_7F012FF8");
 
     TUINT8 m_aUnk[0x20];
-};
-
-class TUnk7F0AED7C {
-public:
-    TUnk7F0AED7C() __asm__("fn_7F0AED7C");
-    void Unk7F0AF00C(TINT a_iUnk) __asm__("fn_7F0AF00C");
-
-    TUINT8 m_aUnk[0x160];
 };
 
 class ARandom {
@@ -130,7 +111,6 @@ public:
 
 extern TUnk7F067140 *lbl_80135224;
 extern ATextureLibrary *lbl_80135190;
-extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F05023C *lbl_801351E8;
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
@@ -197,7 +177,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new APickupManager();
         new TUnk7F0B070C();
         new TUnk7F021D00();
-        new TUnk7F10D2DC();
+        new TUnk8013558C();
         ALocaleManager::Create();
         fn_7F011128();
         new ASoundManager();
@@ -224,7 +204,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F00FF48();
         lbl_801350A8->OnCreate();
         new TUnk7F0AED7C();
-        lbl_801354F8->Unk7F0AF00C(T2Locale::ms_pSingleton->m_iLangId);
+        TUnk7F0AED7C::ms_pSingleton->Load(T2Locale::ms_pSingleton->m_iLangId);
         T2GUITextureSectionManager::Open("data/gui/texsec.trb");
         new ARandom();
         new TUnk7F086D6C();

@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/AConfirmationState.h"
+#include "game/ABonusLevelSucceedTimeMenuState.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F05CF2C.h"
@@ -19,55 +20,6 @@
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-
-class ABonusLevelSucceedTimeMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        NUM_PLAYERS = 2,
-        NUM_ROUNDS = 3,
-        NUM_ELEMENTS = 7
-    };
-
-    struct TextLine {
-        TextLine();
-
-        TString16 m_strText;  // 0x0
-        TUnk7F071B74 m_oText; // 0xC
-    };
-
-    // What is shown of a player.
-    struct PlayerLine : public TextLine {
-        PlayerLine();
-
-        TUnk7F05CFEC m_oTime;   // 0x180
-        TUnk7F05CF2C m_oRounds; // 0x4E4
-    };
-
-    ABonusLevelSucceedTimeMenuState(TINT a_iRound, TINT a_iPlayer, TFLOAT a_fTime);
-    virtual ~ABonusLevelSucceedTimeMenuState();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    void Init(TINT a_iRound, TINT a_iPlayer, TFLOAT a_fTime);
-    void GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY);
-    void RemoveElements();
-
-    TUnk80135098Controller m_oController;     // 0x15CC: the player's
-    TString16 m_strTitle;                     // 0x15D4
-    TUnk7F008A70 m_oInput;                    // 0x15E0
-    T2Array<TUnk7F18BD34 *, NUM_ELEMENTS> m_apElements; // 0x1600
-    TextLine m_oRound;                        // 0x161C
-    T2Array<PlayerLine, NUM_PLAYERS> m_aPlayers;     // 0x179C
-    TUnk7F18BD34 m_oBox;                      // 0x2CD4
-    TBOOL m_bLast;                            // 0x2D28: one player's last round
-    TBOOL m_bLeave;                           // 0x2D2C
-    TINT m_iAnswer;                           // 0x2D30: whether to leave
-};
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelSucceedTimeMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -90,8 +42,8 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     lbl_80135098->Unk7F00A374(0);
     m_oInput.Unk7F00976C(1, 0, -1.0f);
     m_oInput.Unk7F008E50(0.0f);
-    TUnk7F0AF39C *pBonus = lbl_801354FC;
-    TINT iWinner = pBonus->Unk7F0B0518(a_iRound);
+    TUnk7F0AF39C *pBonus = TUnk7F0AF39C::ms_pSingleton;
+    TINT iWinner = pBonus->GetRoundWinner(a_iRound);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     if (lbl_8013558C->m_oUnk04.Size() > 1 && a_iPlayer == 0)
         m_strTitle.Format(T2Locale::ms_pSingleton->GetString(143), strLevel.GetString(), a_iRound + 1);
@@ -127,12 +79,12 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
         for (TINT i = 0; i < NUM_PLAYERS; i++) {
             m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
             m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
-            TFLOAT fTime = pBonus->Unk7F0B0464(i, a_iRound);
+            TFLOAT fTime = pBonus->GetTime(i, a_iRound);
             m_aPlayers[i].m_oTime.SetTime(fTime);
             TBOOL abWon[NUM_ROUNDS];
             for (TINT j = 0; j < NUM_ROUNDS; j++) {
-                TINT iRoundWinner = pBonus->Unk7F0B0518(j);
-                if (iRoundWinner != -1 && iRoundWinner == i && (pBonus->Unk7F0B04AC(i, j) == 1 || a_iPlayer == 1 || j != a_iRound))
+                TINT iRoundWinner = pBonus->GetRoundWinner(j);
+                if (iRoundWinner != -1 && iRoundWinner == i && (pBonus->HaveOthersTime(i, j) == 1 || a_iPlayer == 1 || j != a_iRound))
                     abWon[j] = TTRUE;
                 else
                     abWon[j] = TFALSE;
@@ -172,9 +124,9 @@ void ABonusLevelSucceedTimeMenuState::OnRemoval()
     RemoveElements();
     ABaseMenuState::OnRemoval();
     if (m_bLast == TTRUE && m_bLeave == TTRUE)
-        lbl_801354FC->Unk7F0B0604();
+        TUnk7F0AF39C::ms_pSingleton->Restart();
     else
-        lbl_801354FC->Unk7F0AFE6C();
+        TUnk7F0AF39C::ms_pSingleton->Next();
 }
 
 void ABonusLevelSucceedTimeMenuState::OnActivate()

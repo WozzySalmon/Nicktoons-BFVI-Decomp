@@ -76,7 +76,7 @@ void AMovieState::OnActivate()
     m_oInput.Unk7F008E50(0.0f);
     if (TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePaused() == TTRUE) {
         TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TFALSE);
-        lbl_801354F8->m_iUnk10 = 1;
+        TUnk7F0AED7C::ms_pSingleton->m_bPaused = 1;
     }
 }
 
@@ -104,7 +104,7 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_Playing:
         if (m_pSubtitles)
-            m_pSubtitles->Unk7F0AEC4C(a_fDeltaTime);
+            m_pSubtitles->Update(a_fDeltaTime);
         if ((m_oInput.Unk7F0097D0(32) == TTRUE && m_fTime > 1.0f) || IsMovieDone() == TTRUE
             || (m_bAnyButton == TTRUE && TUnk80135098::ms_pSingleton->Unk7F00AA84() == TTRUE)) {
             StopMovie();
@@ -130,7 +130,7 @@ void AMovieState::PlayMovie(TINT a_iFlags)
 {
     ((ALocaleManager *)T2Locale::ms_pSingleton)->GetMovieLanguage();
     TString8 strName(m_aMovies.At(m_iMovie));
-    m_pSubtitles = lbl_801354F8->Unk7F0AF184(strName, Unk7F0A8180(0, 1), -1.0f, 0);
+    m_pSubtitles = TUnk7F0AED7C::ms_pSingleton->Start(strName, Unk7F0A8180(0, 1), -1.0f, 0);
     if (m_bOfLanguage == TTRUE) {
         strName.Concat("_", -1);
         strName.Concat(((ALocaleManager *)T2Locale::ms_pSingleton)->GetLanguageName(), -1);
@@ -148,7 +148,7 @@ void AMovieState::StopMovie()
     ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
     TSingleton<AMoviePlayer>::ms_pSingleton->StopMovie();
     if (m_pSubtitles) {
-        lbl_801354F8->Unk7F0AF280(m_pSubtitles);
+        TUnk7F0AED7C::ms_pSingleton->Stop(m_pSubtitles);
         m_pSubtitles = TNULL;
     }
 }
@@ -162,7 +162,7 @@ void AMovieState::OnDeactivate()
 {
     if (TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePlaying() == TTRUE) {
         TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TTRUE);
-        lbl_801354F8->m_iUnk10 = 1;
+        TUnk7F0AED7C::ms_pSingleton->m_bPaused = 1;
     }
     TUnk80135098::ms_pSingleton->Unk7F00A374(m_iOldMode);
     Unk7F18C6E4(m_iOldGroups);

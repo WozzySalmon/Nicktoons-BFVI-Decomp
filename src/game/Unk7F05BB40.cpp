@@ -39,7 +39,7 @@ void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
     TINT iMinutes = -1;
     TINT iSeconds = -1;
     if (a_iLevel <= 5)
-        lbl_801354FC->Unk7F0B0260(a_iLevel, iMinutes, iSeconds);
+        TUnk7F0AF39C::ms_pSingleton->GetBestTime(a_iLevel, iMinutes, iSeconds);
     if (iMinutes != -1 && iSeconds != -1) {
         m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x172), TTRUE);
         if (iSeconds <= 9)

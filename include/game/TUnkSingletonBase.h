@@ -12,6 +12,7 @@ public:
     TUnkSingletonBase() { T::ms_pSingleton = static_cast<T *>(this); }
     ~TUnkSingletonBase() { T::ms_pSingleton = TNULL; }
 
+    static T *GetSingleton() { return T::ms_pSingleton; }
     static TBOOL IsSingletonCreated() { return T::ms_pSingleton != TNULL; }
 };
 

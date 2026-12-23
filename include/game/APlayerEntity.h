@@ -333,6 +333,8 @@ public:
     void StopMoved() TSTRIPPED;
     void SetRespawnPoint(const TVector4 &a_rcPosition) TSTRIPPED;
 
+    static TINT GetMaxHealth() { return ms_pData->m_iUnk04; }
+
     // What all characters share.
     static TUnk80135580 *ms_pData __asm__("lbl_80135580");
     static TTRB *ms_pPlayerTRB __asm__("lbl_8013557C");

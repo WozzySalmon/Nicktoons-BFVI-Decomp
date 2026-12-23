@@ -12724,3 +12724,37 @@ OnEnterState__14ASamPeelerSuiti	game/Unk7F11A78C	7F11AB34	claude	2026-12-23	matc
 UpdateAttack__14ASamPeelerSuitf	game/Unk7F11A78C	7F11AF70	claude	2026-12-23	matched	a copy of ASam's code with its own data
 GetSpecialState__14ASamPeelerSuit	game/Unk7F11A78C	7F11B2E0	claude	2026-12-23	matched	a copy of ASam's code with its own data
 Unk128__14ASamPeelerSuiti	game/Unk7F11A78C	7F11B36C	claude	2026-12-23	matched	a copy of ASam's code with its own data
+Init__12TUnk7F079B34	game/Unk7F079B34	7F079C14	claude	2026-12-23	matched	written from the disassembly
+Update__12TUnk7F079B34fiff	game/Unk7F079B34	7F079DD4	claude	2026-12-23	matched	written from the disassembly
+SetTime__12TUnk7F079B34f	game/Unk7F079B34	7F079FAC	claude	2026-12-23	matched	written from the disassembly
+__12TUnk7F0AE88C	game/Unk7F0AE88C	7F0AE88C	claude	2026-12-23	matched	written from the disassembly
+Reset__12TUnk7F0AE88C	game/Unk7F0AE88C	7F0AE94C	claude	2026-12-23	matched	written from the disassembly
+Start__12TUnk7F0AE88CP16TUnk7F0AE88CData	game/Unk7F0AE88C	7F0AE9B8	claude	2026-12-23	matched	written from the disassembly
+SetLength__12TUnk7F0AE88Cf	game/Unk7F0AE88C	7F0AEA48	claude	2026-12-23	matched	written from the disassembly
+SetTime__12TUnk7F0AE88Cf	game/Unk7F0AE88C	7F0AEAAC	claude	2026-12-23	matched	written from the disassembly
+Show__12TUnk7F0AE88C	game/Unk7F0AE88C	7F0AEC94	claude	2026-12-23	matched	written from the disassembly
+__12TUnk7F0AED7C	game/Unk7F0AED7C	7F0AED7C	claude	2026-12-23	matched	written from the disassembly
+_._12TUnk7F0AED7C	game/Unk7F0AED7C	7F0AEE54	claude	2026-12-23	matched	written from the disassembly
+Update__12TUnk7F0AED7Cf	game/Unk7F0AED7C	7F0AEF6C	claude	2026-12-23	matched	written from the disassembly
+Load__12TUnk7F0AED7Ci	game/Unk7F0AED7C	7F0AF00C	claude	2026-12-23	matched	written from the disassembly
+Start__12TUnk7F0AED7CPCcifi	game/Unk7F0AED7C	7F0AF184	claude	2026-12-23	matched	written from the disassembly
+Stop__12TUnk7F0AED7CP12TUnk7F0AE88C	game/Unk7F0AED7C	7F0AF280	claude	2026-12-23	matched	written from the disassembly
+__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0AF39C	claude	2026-12-23	matched	written from the disassembly
+_._12TUnk7F0AF39C	game/Unk7F0AF39C	7F0AF570	claude	2026-12-23	matched	written from the disassembly
+Load__12TUnk7F0AF39CPCc	game/Unk7F0AF39C	7F0AF5E8	claude	2026-12-23	matched	written from the disassembly
+IsLoaded__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0AF65C	claude	2026-12-23	matched	written from the disassembly
+SetLevel__12TUnk7F0AF39Ci	game/Unk7F0AF39C	7F0AF6E4	claude	2026-12-23	matched	written from the disassembly
+Start__12TUnk7F0AF39Ci	game/Unk7F0AF39C	7F0AF748	claude	2026-12-23	matched	written from the disassembly
+Stop__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0AF8DC	claude	2026-12-23	matched	written from the disassembly
+Update__12TUnk7F0AF39Cf	game/Unk7F0AF39C	7F0AF998	claude	2026-12-23	matched	written from the disassembly
+EndRound__12TUnk7F0AF39CP11ABaseEntityi	game/Unk7F0AF39C	7F0AFD6C	claude	2026-12-23	matched	written from the disassembly
+Next__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0AFE6C	claude	2026-12-23	matched	written from the disassembly
+NextPlayer__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0AFF8C	claude	2026-12-23	matched	written from the disassembly
+ResetRound__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0B0004	claude	2026-12-23	matched	written from the disassembly
+SaveTime__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0B014C	claude	2026-12-23	matched	written from the disassembly
+GetBestTime__12TUnk7F0AF39CiRiT2	game/Unk7F0AF39C	7F0B0260	claude	2026-12-23	matched	written from the disassembly
+ChangePlayer__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0B036C	claude	2026-12-23	matched	written from the disassembly
+HasTime__12TUnk7F0AF39Cii	game/Unk7F0AF39C	7F0B047C	claude	2026-12-23	matched	written from the disassembly
+GetRoundWinner__12TUnk7F0AF39Ci	game/Unk7F0AF39C	7F0B0518	claude	2026-12-23	matched	written from the disassembly
+ResetPlayers__12TUnk7F0AF39C	game/Unk7F0AF39C	7F0B064C	claude	2026-12-23	matched	written from the disassembly
+IsModelUsed__12TUnk7F0B070CPCc	game/Unk7F0B070C	7F0B0A08	claude	2026-12-23	matched	written from the disassembly

@@ -46,6 +46,7 @@ public:
     TFLOAT GetPoseLength(TINT a_iState);
     void SetStateDirty();
     // Forgets what is playing, so that the next state starts its pose anew.
+    void SetNoBlend(TBOOL a_bNoBlend) TSTRIPPED;
     void ClearPose() TSTRIPPED;
 
     TINT m_iCurrentState;                   // 0xC: the state the pose was set for
@@ -56,6 +57,7 @@ public:
     TBOOL m_bNoBlend;                       // 0x20
 };
 
+inline void AEntityPoseController::SetNoBlend(TBOOL a_bNoBlend) { m_bNoBlend = a_bNoBlend; }
 inline void AEntityPoseController::ClearPose()
 {
     m_iCurrentAnim = -1;

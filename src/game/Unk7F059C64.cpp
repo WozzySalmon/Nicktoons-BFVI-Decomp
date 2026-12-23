@@ -4,7 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
-#include "game/ABaseMenuState.h"
+#include "game/ABonusLevelPlayerReadyState.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
@@ -12,26 +12,6 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013558C.h"
-
-class ABonusLevelPlayerReadyState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_iPlayer);
-    virtual ~ABonusLevelPlayerReadyState();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    TUnk80135098Controller m_oController; // 0x15CC: the player's
-    TString16 m_strTitle;                 // 0x15D4
-    TString16 m_strText;                  // 0x15E0
-    TUnk7F008A70 m_oUnk15EC;              // 0x15EC
-    TUnk7F071B74 m_oPrompt;               // 0x160C
-    TUnk7F071B74 m_oText;                 // 0x1780
-};
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");

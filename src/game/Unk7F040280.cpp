@@ -191,12 +191,12 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             AAssetStreaming::ms_pSingleton->FreeJob(m_pTexturesJob);
             m_pJob = TNULL;
             m_pTexturesJob = TNULL;
-            lbl_801354FC->Unk7F0AF5E8("data/BonusLevelData.trb");
+            TUnk7F0AF39C::ms_pSingleton->Load("data/BonusLevelData.trb");
             SetState(STATE_WaitForBonusData);
         }
         break;
     case STATE_WaitForBonusData:
-        if (lbl_801354FC->Unk7F0AF65C() == TTRUE)
+        if (TUnk7F0AF39C::ms_pSingleton->IsLoaded() == TTRUE)
             SetState(STATE_LoadNetwork);
         break;
     case STATE_LoadNetwork:

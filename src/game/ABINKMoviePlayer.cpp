@@ -140,7 +140,7 @@ TBOOL ABINKMoviePlayer::OnUpdate(TFLOAT a_fDeltaTime)
 void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
 {
     if (IsMoviePlaying() == TTRUE && m_bToTexture == TFALSE) {
-        TINT iHeight = lbl_801354F8->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
+        TINT iHeight = TUnk7F0AED7C::ms_pSingleton->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
         BinkCopyToBufferRect(m_hBink, lbl_800AD4F0.m_pFrameBuffer, MOVIE_WIDTH * 2, MOVIE_HEIGHT, 0, 0, 0, 0, MOVIE_WIDTH, iHeight, 0x8000000D);
         fn_80013F64(lbl_800AD4F0.m_pFrameBuffer, ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
     } else {
@@ -271,7 +271,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     m_bIsPaused = TFALSE;
 
     if (!m_bToTexture) {
-        if (lbl_801354F8->HasSubtitles() == TTRUE) {
+        if (TUnk7F0AED7C::ms_pSingleton->HasSubtitles() == TTRUE) {
             fn_8003BCD4(0, MOVIE_HEIGHT_SUBTITLES, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             lbl_800AD4F0.m_iUnk50 = ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;

@@ -54,7 +54,7 @@ void APropBonusLevelFinish::PostCreate()
 void APropBonusLevelFinish::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     if ((a_rPacket.m_iUnk0 == 3 || a_rPacket.m_iUnk0 == 1) && m_iUnkB4 == 0)
-        lbl_801354FC->Unk7F0AFD6C(a_pEntity, a_rPacket.m_iUnk0);
+        TUnk7F0AF39C::ms_pSingleton->EndRound(a_pEntity, a_rPacket.m_iUnk0);
 }
 
 TFLOAT APropBonusLevelFinish::UnkStripped() { return -1.0f; }

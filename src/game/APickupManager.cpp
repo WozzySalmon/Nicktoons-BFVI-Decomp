@@ -107,8 +107,8 @@ void APickupManager::CheckUnlock(TINT a_iType)
         return;
     TINT iLeft = lbl_801355B4->GetPrice(a_iType, 3) - GetCount(a_iType);
     if (iLeft > 0) {
-        TINT iEntry = lbl_80135504->Unk7F0B09D0(a_iType);
-        if (iEntry != -1 && !lbl_80135504->Unk7F0B08FC(iEntry))
+        TINT iEntry = TUnk7F0B070C::ms_pSingleton->FindByPickupType(a_iType);
+        if (iEntry != -1 && !TUnk7F0B070C::ms_pSingleton->CanBuy(iEntry))
             lbl_80135248->ShowCost(iLeft, a_iType, iEntry);
     }
 }

@@ -101,12 +101,12 @@ void TUnk7F05DEE8::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F05DEE8::Init()
 {
-    TUnk7F0B070C *pCostumes = lbl_80135504;
+    TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
     TINT i = 0;
     do {
         m_aTrophies[i].Init(s_szCostumeLocked, s_szCostumeBack, s_szCostumeLockedBack, i, GetAngle(i));
         if (IsUnlocked(i) == TTRUE) {
-            if (pCostumes->Unk7F0B08A0(i) == TTRUE)
+            if (pCostumes->IsWorn(i) == TTRUE)
                 m_aTrophies[i].SetState(TUnk7F05D300::STATE_Shown);
             else
                 m_aTrophies[i].SetState(TUnk7F05D300::STATE_Unlocked);
@@ -164,8 +164,8 @@ void TUnk7F05DEE8::SelectCurrent(TBOOL a_bSelected)
 void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
 {
     if (IsUnlocked(a_iTrophy)) {
-        TUnk7F0B070C *pCostumes = lbl_80135504;
-        TBOOL bOn = pCostumes->Unk7F0B08A0(a_iTrophy);
+        TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
+        TBOOL bOn = pCostumes->IsWorn(a_iTrophy);
         if (bOn == TTRUE) {
             if (a_bSelected == TTRUE)
                 m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedShown);
@@ -177,7 +177,7 @@ void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
             else
                 m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Unlocked);
         }
-        if (pCostumes->Unk7F0B08FC(a_iTrophy) == TTRUE) {
+        if (pCostumes->CanBuy(a_iTrophy) == TTRUE) {
             if (bOn == TTRUE) {
                 m_oPrice.RemoveSelf();
                 AddChildTail(&m_oText);
@@ -190,9 +190,9 @@ void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
         } else {
             m_oText.RemoveSelf();
             AddChildTail(&m_oPrice);
-            TINT iPrice = pCostumes->Unk7F0B098C(a_iTrophy);
-            TINT iPaid = pCostumes->Unk7F0B095C(a_iTrophy);
-            TINT iPickup = pCostumes->Unk7F0B09C0(a_iTrophy);
+            TINT iPrice = pCostumes->GetPrice(a_iTrophy);
+            TINT iPaid = pCostumes->GetCount(a_iTrophy);
+            TINT iPickup = pCostumes->GetPickupType(a_iTrophy);
             m_oPrice.ShowPrice(iPrice - iPaid, GetPickupPicture(iPickup, 0));
         }
     }
@@ -235,11 +235,11 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         SelectCurrent(TTRUE);
     }
     if (m_oInput.Unk7F0097D0(1) == TTRUE) {
-        TUnk7F0B070C *pCostumes = lbl_80135504;
+        TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
         TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
-        if (pCostumes->Unk7F0B08FC(iTrophy) == TTRUE) {
-            pCostumes->Unk7F0B08B8(iTrophy, pCostumes->Unk7F0B08A0(iTrophy) ^ TTRUE);
-            pCostumes->Unk7F0B0C28();
+        if (pCostumes->CanBuy(iTrophy) == TTRUE) {
+            pCostumes->SetWorn(iTrophy, pCostumes->IsWorn(iTrophy) ^ TTRUE);
+            pCostumes->Save();
             fn_7F015A34(3, -1);
             SelectCurrent(TTRUE);
         } else {

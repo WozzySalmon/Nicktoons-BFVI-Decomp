@@ -4,7 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
-#include "game/ABaseMenuState.h"
+#include "game/ABonusLevelFailMenuState.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F071B74.h"
@@ -13,25 +13,6 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013558C.h"
-
-class ABonusLevelFailMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ABonusLevelFailMenuState(TINT a_iRound, TINT a_iPlayer);
-    virtual ~ABonusLevelFailMenuState();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    TUnk80135098Controller m_oController; // 0x15CC: the player's
-    TString16 m_strTitle;                 // 0x15D4
-    TString16 m_strText;                  // 0x15E0
-    TUnk7F008A70 m_oUnk15EC;              // 0x15EC
-    TUnk7F071B74 m_oText;                 // 0x160C
-};
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -83,7 +64,7 @@ void ABonusLevelFailMenuState::OnRemoval()
 {
     m_oText.RemoveSelf();
     ABaseMenuState::OnRemoval();
-    lbl_801354FC->Unk7F0AFE6C();
+    TUnk7F0AF39C::ms_pSingleton->Next();
 }
 
 TBOOL ABonusLevelFailMenuState::OnUpdate(TFLOAT a_fDeltaTime)

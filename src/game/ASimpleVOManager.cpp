@@ -69,7 +69,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             m_iState = STATE_PLAYING;
             Unk7F0132E4();
             if (!lbl_80135248->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
-                m_pUnk18 = lbl_801354F8->Unk7F0AF184(m_szText, Unk7F0A8174(0), -1.0f, 0);
+                m_pUnk18 = TUnk7F0AED7C::ms_pSingleton->Start(m_szText, Unk7F0A8174(0), -1.0f, 0);
         }
         break;
     case STATE_PLAYING:
@@ -78,7 +78,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             m_iState = STATE_READY;
         }
         if (m_pUnk18)
-            m_pUnk18->Unk7F0AEC4C(a_fDeltaTime);
+            m_pUnk18->Update(a_fDeltaTime);
         lbl_801352EC->IsLoaded();
         break;
     case STATE_PAUSED:
@@ -113,7 +113,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
 void ASimpleVOManager::Unk7F0132E4()
 {
     if (m_pUnk18) {
-        lbl_801354F8->Unk7F0AF280(m_pUnk18);
+        TUnk7F0AED7C::ms_pSingleton->Stop(m_pUnk18);
         m_pUnk18 = TNULL;
     }
     m_iSound = -1;
