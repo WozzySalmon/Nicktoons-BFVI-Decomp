@@ -446,9 +446,9 @@ template <> TBOOL TUnk801350A0::IsEmpty() const
     return m_iNumElements == 0;
 }
 
-TINT TUnk7F10C694::GetCount()
+template <> TINT TUnk7F10C694::Followers::Size() const
 {
-    return m_iCount;
+    return m_iNumElements;
 }
 
 template <> TINT T2DynamicVector<TUnk7F10E30CEntry *>::Size() const

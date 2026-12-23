@@ -63,9 +63,11 @@ public:
     TINT m_iUnkFC;   // 0xFC: how many places around the other player it tries
     TFLOAT m_fUnk100; // 0x100: the same time for the companion
     TFLOAT m_fUnk104; // 0x104: and between its tries
-    TUINT8 m_aUnk108[0x114 - 0x108];
+    TUINT8 m_aUnk108[0x4];
+    TFLOAT m_fUnk10C; // 0x10C: how far from it the followers of a player go, at least and at most
+    TFLOAT m_fUnk110;
     TFLOAT m_fUnk114;
-    TFLOAT m_fUnk118;
+    TFLOAT m_fUnk118; // 0x118: the middle of their circle is this far behind it
     TFLOAT m_fUnk11C;
     TFLOAT m_fUnk120;
     TFLOAT m_fUnk124; // 0x124: how long recoils 1 to 5 take

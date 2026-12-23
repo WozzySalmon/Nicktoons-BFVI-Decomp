@@ -1,168 +1,201 @@
-// Unit game/Unk7F10C694.cpp.
-
+// Unit 0x7F10C694-0x7F10D2DC: TUnk7F10C694 (include/game/TUnk7F10C694.h).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/Defines.h"
-#include "toshi/TMemory.h"
-#include "toshi/TVector4.h"
-#include "game/TUnk7F10C694.h"
+#include "game/ACharEntity.h"
 #include "game/ACollisionFunctor.h"
+#include "game/APlayerEntity.h"
 #include "game/TUnk7F07DB04.h"
-#include "game/TUnk80135580.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F10C694.h"
+#include "game/TUnk7F10E30CEntry.h"
 
-extern const TFLOAT lbl_80136CAC;
-extern TFLOAT lbl_801362B8;
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
-class TUnk7F10C694;
-class TUnk7F10C694Target;
-class TUnk7F10C694Info;
-class TUnk7F10C694Filter;
-class TUnk7F10C694Owner;
-class TUnk7F0C1964;
+TBOOL fn_7F0C1964(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal) __asm__("fn_7F0C1964");
 
-extern TUnk80135580 *lbl_80135580;
-extern TUnk7F07DB04 *lbl_80135258;
+// How wide the part of the circle is that the followers are on.
+static TFLOAT s_fSpread = g_fPi * 0.8f;
 
-class TUnk7F10C694Info {
+// Doesn't hit one object.
+class AIgnoreFunctor : public ACollisionFunctor {
 public:
-    TUINT8 m_aUnk00[0x10];
-    TVector4 m_vUnk10;
+    AIgnoreFunctor(TUnk7F082750 *a_pIgnored) : m_pIgnored(a_pIgnored) {}
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+
+    TUnk7F082750 *m_pIgnored; // 0x4
 };
 
-class TUnk7F10C694Target {
-public:
-    virtual void Vfn0() = 0;
-    virtual void Vfn1() = 0;
-    virtual void Vfn2() = 0;
-    virtual void Vfn3() = 0;
-    virtual void Vfn4() = 0;
-    virtual void Vfn5() = 0;
-    virtual void Vfn6() = 0;
-    virtual void Vfn7() = 0;
-    virtual void Vfn8() = 0;
-    virtual void Vfn9() = 0;
-    virtual void Vfn10() = 0;
-    virtual void Vfn11() = 0;
-    virtual void Vfn12() = 0;
-    virtual void Vfn13() = 0;
-    virtual void Vfn14() = 0;
-    virtual void Vfn15() = 0;
-    virtual void Vfn16() = 0;
-    virtual void Vfn17() = 0;
-    virtual void Vfn18() = 0;
-    virtual void Vfn19() = 0;
-    virtual void Vfn20() = 0;
-    virtual void Vfn21() = 0;
-    virtual void Vfn22() = 0;
-    virtual TUnk7F10C694Info *Vfn23() = 0;
+template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack();
+template <> TUnk7F10C694::Followers::Iterator::Iterator(TUnk7F10C694::Followers *a_pVector, TINT a_iIndex);
+template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::Erase(const Iterator &a_rIterator);
+template <> void TUnk7F10C694::Followers::Clear();
 
-    TVector4 Unk7F0C4204() __asm__("fn_7F0C4204");
+TUnk7F10C694::TUnk7F10C694(TUnk7F10E30CEntry *a_pPlayer)
+    : m_pPlayer(a_pPlayer)
+{
+}
 
-    TUINT8 m_aUnk04[0x2C];  // 0x04
-    TVector4 m_vUnk30;      // 0x30
-    TVector4 m_vUnk40;      // 0x40
-    TUINT8 m_aUnk50[0x10];  // 0x50
-    TINT m_iUnk60;          // 0x60
-    TINT m_iUnk64;          // 0x64
-    TFLOAT m_fUnk68;        // 0x68
-};
+TUnk7F10C694::~TUnk7F10C694() {}
 
-class TUnk7F10C694Owner {
-public:
-    TUINT8 m_aUnk00[0x10];
-    TUnk7F10C694Target *m_pUnk10;
-};
+void TUnk7F10C694::Add(ABaseEntity *a_pEntity)
+{
+    m_oFollowers.PushBack()->m_pEntity = a_pEntity;
+    Update();
+}
 
-class TUnk7F0C1964 {
-public:
-    TBOOL Unk7F0C1964(const TVector4 &a_rcVec) __asm__("fn_7F0C1964");
-};
-
-class TUnk7F10C694Iterator {
-public:
-    TUnk7F10C694Iterator(TUnk7F10C694 *a_pContainer, TINT a_iIndex) __asm__("fn_7F10D044");
-
-    TINT m_iIndex;                  // 0x00
-    TUnk7F10C694 *m_pContainer;     // 0x04
-};
-
-class TUnk7F10C694Filter : public ACollisionFunctor {
-public:
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject) __asm__("fn_7F10D29C");
-
-    void *m_pUnk4;  // 0x04
-};
-
-class TUnk7F10D260Init {
-public:
-    TUnk7F10D260Init()
-    {
-        lbl_801362B8 = lbl_80136CAC * 0.8f;
+const TVector4 &TUnk7F10C694::GetPosition(ABaseEntity *a_pEntity)
+{
+    for (TINT i = 0; i < m_oFollowers.Size(); i++) {
+        if (m_oFollowers.m_aItems[i].m_pEntity == a_pEntity)
+            return m_oFollowers.m_aItems[i].m_vPosition;
     }
-};
-
-static TUnk7F10D260Init s_oUnk7F10D260Init;
-
-TUnk7F10C694Entry::TUnk7F10C694Entry()
-{
-    m_pUnk0 = TNULL;
+    return TVector4::VEC_ZERO;
 }
 
-TUnk7F10C694Iterator::TUnk7F10C694Iterator(TUnk7F10C694 *a_pContainer, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pContainer(a_pContainer)
+void TUnk7F10C694::Remove(ABaseEntity *a_pEntity)
 {
-}
-
-TUnk7F10C694::TUnk7F10C694(ABaseEntity *a_pOwner)
-    : m_iCount(0), m_pOwner(a_pOwner)
-{
-}
-
-TUnk7F10C694::~TUnk7F10C694()
-{
-}
-
-TUnk7F10C694Entry *TUnk7F10C694::Unk7F10D024()
-{
-    return &m_aEntries[m_iCount++];
-}
-
-void TUnk7F10C694::Unk7F10C718(void *a_pUnk)
-{
-    Unk7F10D024()->m_pUnk0 = a_pUnk;
-    Unk7F10C924();
-}
-
-const TVector4 *TUnk7F10C694::Unk7F10C754(void *a_pUnk)
-{
-    for (TINT i = 0; i < GetCount(); i++) {
-        if (m_aEntries[i].m_pUnk0 == a_pUnk)
-            return &m_aEntries[i].m_vUnk10;
+    for (TINT i = 0; i < m_oFollowers.Size(); i++) {
+        Follower *pFollowers = m_oFollowers.GetArray();
+        if (pFollowers[i].m_pEntity == a_pEntity) {
+            pFollowers[i].m_pEntity = TNULL;
+            m_oFollowers.Erase(m_oFollowers.GetIterator(i));
+            Update();
+            return;
+        }
     }
-    return &TVector4::VEC_ZERO;
 }
 
-void TUnk7F10C694::Unk7F10C860()
+void TUnk7F10C694::Clear()
 {
-    for (TINT i = 0; i < GetCount(); i++)
-        m_aEntries[i].m_pUnk0 = TNULL;
-    Unk7F10D19C();
+    for (TINT i = 0; i < m_oFollowers.Size(); i++)
+        m_oFollowers.m_aItems[i].m_pEntity = TNULL;
+    m_oFollowers.Clear();
 }
 
-TBOOL TUnk7F10C694::Unk7F10C8BC(void *a_pUnk)
+TBOOL TUnk7F10C694::Contains(ABaseEntity *a_pEntity)
 {
-    for (TINT i = 0; i < GetCount(); i++) {
-        if (m_aEntries[i].m_pUnk0 == a_pUnk)
+    for (TINT i = 0; i < m_oFollowers.Size(); i++) {
+        if (m_oFollowers.m_aItems[i].m_pEntity == a_pEntity)
             return TTRUE;
     }
     return TFALSE;
 }
 
-void TUnk7F10C694::Unk7F10D020()
+void TUnk7F10C694::Update()
+{
+    if (m_oFollowers.Size() <= 0)
+        return;
+    TFLOAT fStart = g_fPi - s_fSpread * 0.5f;
+    TFLOAT fStep = m_oFollowers.Size() > 1 ? s_fSpread / (TFLOAT)(m_oFollowers.Size() - 1) : 0.0f;
+    ABaseEntity *apEntities[MAX_FOLLOWERS];
+    TINT iNumEntities = 0;
+    TVector4 vDirection = (const TVector4 &)m_pPlayer->m_pPlayer->GetTransform().m_f31;
+    if (m_oFollowers.Size() <= 1)
+        vDirection.RotateY(g_fPi);
+    else
+        vDirection.RotateY(fStart);
+    TVector4 vNewPlace;
+    TINT i;
+    for (i = 0; i < m_oFollowers.Size(); i++) {
+        vDirection.NormaliseXZ();
+        vNewPlace = vDirection;
+        apEntities[i] = m_oFollowers.m_aItems[i].m_pEntity;
+        iNumEntities++;
+        FindPlace(m_pPlayer->m_pPlayer, m_oFollowers.m_aItems[i].m_pEntity, vNewPlace);
+        m_oFollowers.m_aItems[i].m_vPosition = vNewPlace;
+        vDirection.RotateY(fStep);
+    }
+    // Each gets the place it is nearest to, seen from the player.
+    for (i = 0; i < m_oFollowers.Size(); i++) {
+        TVector4 vPlace;
+        TVector4 vEntity;
+        vPlace = m_oFollowers.GetArray()[i].m_vPosition - m_pPlayer->m_pPlayer->GetPosition();
+        vPlace.Normalise();
+        TINT iBest = -1;
+        TFLOAT fBest = -2.0f;
+        for (TINT j = 0; j < iNumEntities; j++) {
+            if (!apEntities[j])
+                continue;
+            vEntity = apEntities[j]->GetPosition() - m_pPlayer->m_pPlayer->GetPosition();
+            vEntity.Normalise();
+            TFLOAT fDot = TVector4::DotProduct3(vEntity, vPlace);
+            if (fDot >= fBest) {
+                fBest = fDot;
+                iBest = j;
+            }
+        }
+        m_oFollowers.GetArray()[i].m_pEntity = apEntities[iBest];
+        apEntities[iBest] = TNULL;
+    }
+}
+
+void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, TVector4 &a_rvPlace)
+{
+    TFLOAT fDistance = APlayerEntity::ms_pData->m_fUnk110;
+    TFLOAT fMinDistance = APlayerEntity::ms_pData->m_fUnk10C;
+    TVector4 vAhead = (const TVector4 &)a_pLeader->GetTransform().m_f31 * APlayerEntity::ms_pData->m_fUnk118;
+    TVector4 vFrom = a_pLeader->GetCollisionObject()->GetCenter();
+    vFrom -= vAhead;
+    AIgnoreFunctor oFunctor(a_pFollower->GetCollisionObject());
+    if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(vFrom, a_rvPlace, fDistance, a_pLeader->GetCollisionObject(), &oFunctor, 0,
+                                                  a_pFollower->m_iUnk60, 0x27))
+        fDistance -= a_pFollower->m_fUnk68 * 1.1f;
+    TFLOAT fGround = -1.0f;
+    TVector4 vEye = ((ACharEntity *)a_pLeader)->GetEyePosition();
+    vEye -= vAhead;
+    while (fDistance > fMinDistance) {
+        vFrom = vEye + a_rvPlace * fDistance;
+        fGround = 4.5f;
+        if (fn_7F0C1964(TUnk7F07DB04::GetSingleton()->Unk7F07D228(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(), TNULL, 0,
+                                                                  a_pFollower->m_iUnk60, 0x27),
+                        TVector4::VEC_ZERO)) {
+            a_rvPlace = vFrom;
+            a_rvPlace.y += fGround;
+            return;
+        }
+        fDistance -= 0.5f;
+    }
+    a_rvPlace = TVector4::VEC_ZERO;
+}
+
+void TUnk7F10C694::Unk7F10D020() {}
+
+// T2Vector's own code (toshi/T2Vector.h), written out so that it comes here.
+template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack()
+{
+    return &m_aItems[m_iNumElements++];
+}
+
+template <> TUnk7F10C694::Followers::Iterator::Iterator(TUnk7F10C694::Followers *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
 {
 }
 
-TBOOL TUnk7F10C694Filter::HitIgnorableObject(TUnk7F082750 *a_pObject)
+template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::Erase(const Iterator &a_rIterator)
 {
-    return m_pUnk4 == a_pObject;
+    for (TINT i = a_rIterator.m_iIndex; i < m_iNumElements - 1; i++)
+        m_aItems[i] = m_aItems[i + 1];
+
+    m_aItems[m_iNumElements - 1] = TUnk7F10C694::Follower();
+    m_iNumElements--;
+    return Iterator(a_rIterator.m_iIndex, this);
 }
+
+template <> void TUnk7F10C694::Followers::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        m_aItems[i] = TUnk7F10C694::Follower();
+
+    m_iNumElements = 0;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT TUnk7F10C694_Stripped()
+{
+    return -1.0f;
+}
+
+inline TUnk7F10C694::FollowerBase::FollowerBase() { m_pEntity = TNULL; }
+
+inline TBOOL AIgnoreFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject) { return m_pIgnored == a_pObject; }

@@ -190,8 +190,8 @@ void TUnk8013558C::ChangeCharacter(APlayerEntity *a_pFrom, APlayerEntity *a_pTo)
     TUnk7F10E30CEntry *pPlayer = a_pFrom->m_pEntry;
     a_pFrom->SetPlayer(TNULL, TFALSE);
     pPlayer->Unk7F0FE270(a_pTo);
-    if (pPlayer->m_oUnk30.Unk7F10C8BC(a_pTo))
-        pPlayer->m_oUnk30.Unk7F10C7C8(a_pTo);
+    if (pPlayer->m_oUnk30.Contains(a_pTo))
+        pPlayer->m_oUnk30.Remove(a_pTo);
     a_pTo->SetPlayer(pPlayer, TFALSE);
 }
 
@@ -329,8 +329,8 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
                 APlayerEntity *pCharacter = GetFreeCharacter();
                 if (pCharacter != TNULL) {
                     for (TINT j = 0; j < m_oUnk04.Size(); j++) {
-                        if (m_oUnk04.At(j)->m_oUnk30.Unk7F10C8BC(pCharacter))
-                            m_oUnk04.At(j)->m_oUnk30.Unk7F10C7C8(pCharacter);
+                        if (m_oUnk04.At(j)->m_oUnk30.Contains(pCharacter))
+                            m_oUnk04.At(j)->m_oUnk30.Remove(pCharacter);
                     }
                     TUnk7F10E30CEntry *pPlayer = m_oUnk1C.PopBack();
                     pPlayer->Unk7F0FE1D8();
@@ -418,16 +418,16 @@ TVector4 TUnk8013558C::Unk7F10EA28(APlayerEntity *a_pPlayer, APlayerEntity *a_pF
             pPlayer = pEntry;
     }
 
-    if (pPlayer->m_oUnk30.Unk7F10C8BC(a_pFollower)) {
-        return *pPlayer->m_oUnk30.Unk7F10C754(a_pFollower);
+    if (pPlayer->m_oUnk30.Contains(a_pFollower)) {
+        return pPlayer->m_oUnk30.GetPosition(a_pFollower);
     } else {
         for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-            if (m_oUnk04.At(i)->m_oUnk30.Unk7F10C8BC(a_pFollower))
-                m_oUnk04.At(i)->m_oUnk30.Unk7F10C7C8(a_pFollower);
+            if (m_oUnk04.At(i)->m_oUnk30.Contains(a_pFollower))
+                m_oUnk04.At(i)->m_oUnk30.Remove(a_pFollower);
         }
-        pPlayer->m_oUnk30.Unk7F10C718(a_pFollower);
+        pPlayer->m_oUnk30.Add(a_pFollower);
     }
-    return *pPlayer->m_oUnk30.Unk7F10C754(a_pFollower);
+    return pPlayer->m_oUnk30.GetPosition(a_pFollower);
 }
 
 TINT TUnk8013558C::Unk7F10EB48(void *a_pEntity)

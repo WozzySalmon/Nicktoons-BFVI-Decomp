@@ -12591,3 +12591,7 @@ PreFilterSweptAABBPoly__14AGroundFunctorRC8TVector4PC8TVector4	game/Unk7F0FEF50	
 Accept__13ATargetFilterP11ABaseEntity	game/Unk7F0FEF50	7F10C5AC	claude	2026-12-23	matched	written from the disassembly with the full class
 Accept__13AUsableFilterP11ABaseEntity	game/Unk7F0FEF50	7F10C5E0	claude	2026-12-23	matched	written from the disassembly with the full class
 Accept__13APlayerFilterP11ABaseEntity	game/Unk7F0FEF50	7F10C614	claude	2026-12-23	matched	written from the disassembly with the full class
+Update__12TUnk7F10C694	game/Unk7F10C694	7F10C924	claude	2026-12-23	matched	written from the disassembly with the full class
+FindPlace__12TUnk7F10C694P11ABaseEntityT1R8TVector4	game/Unk7F10C694	7F10CCAC	claude	2026-12-23	matched	written from the disassembly with the full class
+Erase__t8T2Vector2ZQ212TUnk7F10C6948Followeri3RCQ2t8T2Vector2ZQ212TUnk7F10C6948Followeri3_8Iterator	game/Unk7F10C694	7F10D054	claude	2026-12-23	matched	written from the disassembly with the full class
+Clear__t8T2Vector2ZQ212TUnk7F10C6948Followeri3	game/Unk7F10C694	7F10D19C	claude	2026-12-23	matched	written from the disassembly with the full class

@@ -2287,6 +2287,7 @@ game/Unk7F10C694.cpp:
 	.vmtext     start:0x7F10C694 end:0x7F10D2DC
 	.ctors      start:0x7F1EB4DC end:0x7F1EB4E0
 	.rodata     start:0x80062258 end:0x80062318
+	.sbss       start:0x801362B8 end:0x801362BC
 
 game/Unk7F10D2DC.cpp:
 	.vmtext     start:0x7F10D2DC end:0x7F10F4CC
