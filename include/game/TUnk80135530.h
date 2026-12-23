@@ -22,7 +22,7 @@ inline TUnk7F0C4B38Result &TUnk7F0C4B38ResultAt(TUnk7F0C4B38Result *a_pResults, 
 class TUnk80135530 {
 public:
     // The entities within a_fRadius of a_rcPosition.
-    TUnk7F0C4B38Result *Unk7F0C6D70(const TVector4 &a_rcPosition, TUINT32 *a_puiCount, TFLOAT a_fRadius, void *a_pFilter,
+    TUnk7F0C4B38Result *Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount, void *a_pFilter,
                                     TINT a_iUnk1, TINT a_iMax, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0C6D70");
 };
 

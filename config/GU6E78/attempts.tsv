@@ -8971,3 +8971,25 @@ UpdateHover__23AAINetworkCreationState	game/Unk7F153938	7F155A78	claude	2026-12-
 PushBack__t15T2DynamicVector1ZQ223AAINetworkCreationState12HiddenEntityRCQ223AAINetworkCreationState12HiddenEntity	game/Unk7F153938	7F155F9C	claude	2026-12-22	matched	ported from Unite's AAINetworkCreationState
 _._t15T2DynamicVector1ZQ223AAINetworkCreationState12HiddenEntity	game/Unk7F153938	7F1560A4	claude	2026-12-22	matched	ported from Unite's AAINetworkCreationState
 RotateVector__11TQuaternionR8TVector4RC11TQuaternionRC8TVector4	game/Unk7F16E1F4	7F16E8B4	claude	2026-12-22	matched	SetConjugate negates all four components, then w again (Unite)
+fn_7F07C058	game/Unk7F07BFFC	7F07C058	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C0D8	game/Unk7F07BFFC	7F07C0D8	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C420	game/Unk7F07BFFC	7F07C420	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C9F4	game/Unk7F07BFFC	7F07C9F4	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07CE90	game/Unk7F07BFFC	7F07CE90	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07D228	game/Unk7F07BFFC	7F07D228	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07D674	game/Unk7F07BFFC	7F07D674	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07DB04	game/Unk7F07BFFC	7F07DB04	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07DB28	game/Unk7F07BFFC	7F07DB28	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+Push__t6TStack2Z16TUnk7F07DDACItemi64RC16TUnk7F07DDACItem	game/Unk7F07BFFC	7F07DDAC	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07DE4C	game/Unk7F07BFFC	7F07DE4C	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C058	game/Unk7F07BFFC	7F07C058	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C0D8	game/Unk7F07BFFC	7F07C0D8	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C420	game/Unk7F07BFFC	7F07C420	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07C9F4	game/Unk7F07BFFC	7F07C9F4	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07CE90	game/Unk7F07BFFC	7F07CE90	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07D228	game/Unk7F07BFFC	7F07D228	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07D674	game/Unk7F07BFFC	7F07D674	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07DB04	game/Unk7F07BFFC	7F07DB04	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+fn_7F07DB28	game/Unk7F07BFFC	7F07DB28	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+Push__t6TStack2Z16TUnk7F07DDACItemi64RC16TUnk7F07DDACItem	game/Unk7F07BFFC	7F07DDAC	claude	2026-12-22	matched	from Unite's game/Unk7F062D44
+Unk7F07DE4C__12TUnk7F07DB04PCce	game/Unk7F07BFFC	7F07DE4C	claude	2026-12-22	matched	from Unite's game/Unk7F062D44

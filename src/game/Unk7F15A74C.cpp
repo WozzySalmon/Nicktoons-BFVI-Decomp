@@ -46,7 +46,7 @@ void AProjectileSavageCabbageOoze::Unk06(void *a_pUnk)
 {
     Unk05(1);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, &uiCount, m_fRadius, TNULL, 1, 500, 0, 1);
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         TUnk7F1636E4 oHit(0, &m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);
@@ -59,7 +59,7 @@ void AProjectileSavageCabbageOoze::Unk08(void *a_pUnk)
 {
     Unk05(1);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, &uiCount, m_fRadius, TNULL, 1, 500, 0, 1);
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_vUnk20, m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         TUnk7F1636E4 oHit(0, &m_vUnk20, ((TUnk7F15A74COwner *)m_pUnk08)->m_iDamage, ((TUnk7F15A74COwner *)m_pUnk08)->m_iRecoil, TVector4::VEC_ZERO, 0);

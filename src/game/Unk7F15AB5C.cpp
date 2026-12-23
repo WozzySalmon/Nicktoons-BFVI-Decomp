@@ -63,7 +63,7 @@ void AProjectileSeedPod::Unk06(void *a_pUnk)
 {
     TUnk7F15AB5CHit *pHit = (TUnk7F15AB5CHit *)a_pUnk;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), &uiCount, m_fUnk60, TNULL, 1, 500, 0, 1);
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fUnk60, &uiCount, TNULL, 1, 500, 0, 1);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         ABaseEntity *pOwner = (ABaseEntity *)m_pUnk08;

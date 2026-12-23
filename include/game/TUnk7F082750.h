@@ -34,7 +34,7 @@ public:
                       TUnk7F081930Items *a_pHits, TINT a_iUnk) __asm__("fn_7F082BC4");
     // A moving sphere.
     TBOOL Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
-                      TVector4 *a_pvNormal, TINT a_iUnk1, TFLOAT a_fUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F083978");
+                      TVector4 *a_pvNormal, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F083978");
     // A sphere (radius in w).
     TBOOL Unk7F083B64(const TVector4 &a_rcSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F083B64");
     // A box, with the list of what it touches.
@@ -44,6 +44,9 @@ public:
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
     void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;
+    // Whether it is in one of the groups of a query's mask.
+    TBOOL IsInGroup(TINT a_iMask) const TSTRIPPED;
+    TFLOAT GetRadius() TSTRIPPED;
     void SetMatrix(const TMatrix44 &a_rcMatrix) TSTRIPPED;
     void Unk7F085B8C();
     void Unk7F085BA8(TFLOAT a_fValue);
@@ -73,8 +76,10 @@ public:
     TObject *m_pOwner;     // 0x88
     TINT m_iUnk8C;         // 0x8C: groups?
     TINT m_iType;          // 0x90
-    TFLOAT m_fUnk94;       // 0x94
-    TUINT8 m_aUnk98[0x28]; // 0x98
+    TFLOAT m_fUnk94;       // 0x94: the radius around the centre
+    TUINT8 m_aUnk98[8];    // 0x98
+    TVector4 m_vMin;       // 0xA0: the box around it in the world
+    TVector4 m_vMax;       // 0xB0
 };
 
 inline const TVector4 &TUnk7F082750::GetHalfSize() const
@@ -85,6 +90,18 @@ inline const TVector4 &TUnk7F082750::GetHalfSize() const
 inline TBOOL TUnk7F082750::IsOriented() const
 {
     return m_uiFlags80 & FLAG_ORIENTED;
+}
+
+inline TBOOL TUnk7F082750::IsInGroup(TINT a_iMask) const
+{
+    return (m_iUnk8C & a_iMask) != 0;
+}
+
+inline TFLOAT TUnk7F082750::GetRadius()
+{
+    if (m_uiFlags80 & FLAG_UNK2)
+        Unk7F085B8C();
+    return m_fUnk94;
 }
 
 inline void TUnk7F082750::SetHalfSize(const TVector4 &a_rcHalfSize)

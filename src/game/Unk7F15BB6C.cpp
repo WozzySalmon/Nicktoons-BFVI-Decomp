@@ -5,11 +5,10 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F15C758.h"
-#include "game/TUnk7F0C4B38.h"
+#include "game/TUnk80135530.h"
 
 extern const TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 
-extern class TUnk7F0C4B38 *lbl_80135530 __asm__("lbl_80135530");
 
 class ACollisionObject;
 
@@ -148,17 +147,6 @@ public:
     const TCHAR *Unk7F11E8DC() { return "ALL_coconuke.trb"; } // its string is in every file with this class
 };
 
-class TUnk7F0C4B38Result {
-public:
-    ABaseEntity *m_pEntity;
-    TFLOAT m_fUnk04;
-};
-
-inline TUnk7F0C4B38Result &TUnk7F0C4B38ResultAt(TUnk7F0C4B38Result *a_pResults, TUINT32 a_uiIndex)
-{
-    return *(TUnk7F0C4B38Result *)(a_uiIndex * sizeof(TUnk7F0C4B38Result) + (TUINT)a_pResults);
-}
-
 class AGenericProjectile : public TObject {
 public:
     virtual ~AGenericProjectile();
@@ -226,7 +214,7 @@ void AProjectileVortexOozeBall::Unk7F15DC34()
 
     TUINT32 uiCount;
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(
-        &m_vUnk20, &uiCount, 1.5f, TNULL, 1, 0x1f4, 0, 1);
+        m_vUnk20, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
@@ -259,7 +247,7 @@ void AProjectileVortexOozeBall::Unk7F15DC3C()
 {
     TUINT32 uiCount;
     TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(
-        &m_vUnk20, &uiCount, 1.5f, TNULL, 1, 0x1f4, 0, 1);
+        m_vUnk20, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;

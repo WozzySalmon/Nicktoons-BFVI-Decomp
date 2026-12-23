@@ -31,6 +31,15 @@ public:
     T m_aItems[C]; // 0x4
 };
 
+// Generic for the collision world's list of hits (game/Unk7F07BFFC.cpp).
+template <class T, TINT C>
+void TStack<T, C>::Push(const T &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop < C)
+        m_aItems[m_iTop] = a_rItem;
+}
+
 template <class T, TINT C>
 TINT TStack<T, C>::Count() const
 {

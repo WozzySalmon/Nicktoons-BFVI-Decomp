@@ -757,3 +757,13 @@ look at what is missing, extra, or in another order:
 `T *Class::ms_pObject;` without an initialiser becomes a common symbol, placed
 after all units' `.sbss`; a file `static` stays with the unit
 (`AEnemyBehaviour::ms_pLOSCollisionFunctor` against `s_oFreeTasks`).
+
+### An empty function with `...` after a unit's template copies, called by other units
+
+An inline static member of the class whose vtable the unit has: a function with
+`...` can't be inlined, and the unit writes it, as a global symbol, after the
+templates. A free `inline` function is written as a local symbol there, so
+other units can't call it (`TUnk7F07DB04::Unk7F07DE4C`, OPCODE's debug print).
+Compare the constant pools byte by byte before looking at scheduling: a wrong
+constant (0.0f for -2.0f) made one `lis` shared and showed as 12 instructions
+in another order (`TUnk7F07DB04::Unk7F07C420`).

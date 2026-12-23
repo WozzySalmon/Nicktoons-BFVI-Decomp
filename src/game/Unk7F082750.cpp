@@ -163,7 +163,7 @@ TBOOL TUnk7F082750::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius, con
 }
 
 TBOOL TUnk7F082750::Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
-                                TVector4 *a_pvNormal, TINT a_iUnk1, TFLOAT a_fUnk, TINT a_iUnk2, TINT a_iUnk3)
+                                TVector4 *a_pvNormal, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
