@@ -49,7 +49,7 @@ struct TUnkRootData {
     TUINT32 m_uUnk08;
 };
 
-class TUnk7F0CF19C : public TUnkRootData {
+class AEnemyBehaviour : public TUnkRootData {
 public:
     TUINT8 m_aUnk0C[0x18 - 0x0C];
     TUINT8 m_aUnk18[0x20 - 0x18];
@@ -60,7 +60,7 @@ public:
     TUINT8 m_aUnkD4[0xEC - 0xD4];
 };
 
-class TUnk7F0E1DAC : public TUnk7F0CF19C {
+class TUnk7F0E1DAC : public AEnemyBehaviour {
 public:
     TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetChooseAttackRange__12AAIBehaviourPfT1i");
     TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetAttackRange__12AAIBehaviourPfT1i");
@@ -90,7 +90,7 @@ public:
     TScheduleEntry *Unk7F0D429C(TINT a_iId) __asm__("fn_7F0D429C");
 
     TUINT8 m_aUnk0C[0x40 - 0x0C];
-    TUnk7F0CF19C *m_pUnk40;
+    AEnemyBehaviour *m_pUnk40;
     TINT m_iUnk44;
     TINT m_iUnk48;
 };

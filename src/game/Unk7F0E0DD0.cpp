@@ -15,7 +15,7 @@ public:
     TUnk7F0DB938();
     virtual ~TUnk7F0DB938();
     TUINT8 m_aUnk0C[0x34];
-    TUnk7F0CF19C *m_pUnk40;
+    AEnemyBehaviour *m_pUnk40;
     TUINT8 m_aUnk44[0x8];
 };
 

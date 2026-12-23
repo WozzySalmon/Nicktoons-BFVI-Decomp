@@ -5,11 +5,15 @@
 
 class TUnk80135580 {
 public:
-    TUINT8 m_aUnk00[0x14];
+    TINT m_iUnk00;
+    TINT m_iUnk04;
+    TUINT8 m_aUnk08[0xC];
     TFLOAT m_fUnk14;
     TUINT8 m_aUnk18[0x0C];
     TFLOAT m_fUnk24;
-    TUINT8 m_aUnk28[0x30];
+    TUINT8 m_aUnk28[0x10];
+    TFLOAT m_fUnk38;
+    TUINT8 m_aUnk3C[0x1C];
     TFLOAT m_fUnk58;
     TUINT8 m_aUnk5C[0xE8 - 0x5C];
     TFLOAT m_fUnkE8;

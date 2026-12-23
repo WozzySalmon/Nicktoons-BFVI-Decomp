@@ -1,146 +1,1014 @@
-// Seeded unit game/Unk7F0CF19C.cpp (remaining functions are still original bytes).
-
+// Unit 0x7F0CF19C-0x7F0D2C6C: AEnemyBehaviour (OpenToshi's and Nicktoons
+// Unite!'s, with squads).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/Defines.h"
-#include "toshi/T2DList.h"
-#include "game/AAIBehaviour.h"
+#include "toshi/TMemory.h"
+#include "game/AAINavigator.h"
+#include "game/AAISchedule.h"
+#include "game/AConsoleVar.h"
+#include "game/AEnemyBehaviour.h"
+#include "game/AEntityIOPacket.h"
+#include "game/APathfindingComponent.h"
+#include "game/APlayerEntity.h"
+#include "game/ARandom.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnk80135560.h"
+#include "game/TUnk80135580.h"
+#include "toshi/TMath.h"
 
-class TUnk7F0CF19C {
-public:
-    TUINT32 Unk7F0D26D4() const __asm__("fn_7F0D26D4");
-    void Unk7F0CF250();
-    void Unk7F0D17C0(TINT a_iUnk);
-    void Unk7F0D2794(void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3, TINT a_iUnk4);
-    static void Unk7F0D278C(void *a_pUnk);
-    void Unk7F15EF00(TFLOAT a_f) __asm__("Unk7F0C4B8C__12AAIBehaviourf");
-    void Unk7F0CF3C8(TFLOAT a_f);
-    TINT Unk7F0D2B04();
-    void *Unk7F0D2B0C();
-    TINT Unk7F0D2B14();
-    TINT Unk7F0D2B1C();
+extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC"); // pi
+extern const TFLOAT lbl_80136C48 __asm__("lbl_80136C48");
+extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
+extern TUnk80135580 *lbl_80135580;
 
-    TUINT32 m_uiUnk00;
-    TUINT8 m_aUnk04[0xD8];
-    TINT m_iUnkDC;
+// How many players are playing.
+TINT fn_7F0050A8(void *a_pUnk) __asm__("fn_7F0050A8");
+
+AEnemyLOSCollisionFunctor *AEnemyBehaviour::ms_pLOSCollisionFunctor;
+static T2DList<AEnemyBehaviourTask> s_oFreeTasks;
+static TBOOL s_bPausedForCutscene = TFALSE;
+
+static AConsoleVar s_cvEnemyShowSurroundPosition("enemy_show_surround_position", false);
+static AConsoleVar s_cvEnemyShowLeader("enemy_show_leader", false);
+static AConsoleVar s_cvEnemyShowEnemyList("enemy_show_enemy_list", false);
+
+// The data of the packets 5 to 7: a hit.
+struct TUnk7F0CFF18Hit {
+    TINT m_eType;                                       // 0x00
+    TVector4 m_vPosition __attribute__((aligned(16)));  // 0x10
+    TINT m_iUnk20;                                      // 0x20
+    TINT m_iUnk24;                                      // 0x24
+    TVector4 m_vDirection __attribute__((aligned(16))); // 0x30
 };
 
-extern void *lbl_8013555C __asm__("lbl_8013555C");
-extern void *lbl_80136950 __asm__("lbl_80136950");
-
-class AEnemyBehaviourTask : public T2DList<AEnemyBehaviourTask>::Node {
-public:
-    TINT m_iUnk08; // 0x8
-    TINT m_iUnk0C; // 0xC
-};
-
-TUINT32 TUnk7F0CF19C::Unk7F0D26D4() const { return m_uiUnk00; }
-
-void TUnk7F0CF19C::Unk7F0CF250()
+AEnemyBehaviour::AEnemyBehaviour(ABaseEntity *a_pEntity)
+    : AAIBehaviour(a_pEntity), m_pSchedule(TNULL), m_pNavigator(TNULL), m_pLeader(TNULL), m_pUnkDC(TNULL),
+      m_iNumFollowers(-1), m_iSurroundResult(SURROUNDRESULT_None)
 {
 }
 
-void TUnk7F0CF19C::Unk7F0D17C0(TINT a_iUnk)
+AEnemyBehaviour::~AEnemyBehaviour()
 {
-    m_iUnkDC = a_iUnk;
+    m_oTasks.DeleteAll();
 }
 
-void TUnk7F0CF19C::Unk7F0D2794(void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3, TINT a_iUnk4)
+void AEnemyBehaviour::Unk7F0CF250()
 {
 }
 
-void TUnk7F0CF19C::Unk7F0D278C(void *a_pUnk)
+void AEnemyBehaviour::Unk7F0C4B90()
 {
-    lbl_8013555C = a_pUnk;
+    AAIBehaviour::Unk7F0C4B90();
+    m_pLeader = TNULL;
+    m_iNumFollowers = -1;
+    m_iAttackType = -1;
+    m_pUnkDC = TNULL;
+    m_iSurroundResult = SURROUNDRESULT_None;
+    m_pSchedule = GetEnemyOwner()->GetSchedule();
+    m_pNavigator = GetEnemyOwner()->Unk7F0C2928()->GetNavigator();
+    ClearTasks();
 }
 
-void TUnk7F0CF19C::Unk7F0CF3C8(TFLOAT a_f)
+void AEnemyBehaviour::InitialiseStatic()
 {
-    Unk7F15EF00(a_f);
+    ms_pLOSCollisionFunctor = new AEnemyLOSCollisionFunctor();
+    TINT iCount = lbl_80135560->m_pUnk350->m_iMaxBehaviourTasks;
+    for (TINT i = 0; i < iCount; i++)
+        s_oFreeTasks.PushBack(new AEnemyBehaviourTask());
 }
 
-TINT TUnk7F0CF19C::Unk7F0D2B04()
+void AEnemyBehaviour::DeinitialiseStatic()
+{
+    s_oFreeTasks.DeleteAll();
+    ::operator delete(ms_pLOSCollisionFunctor);
+    ms_pLOSCollisionFunctor = TNULL;
+}
+
+void AEnemyBehaviour::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
+{
+    AAIBehaviour::Unk7F0C4B8C(a_fDeltaTime);
+}
+
+void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
+{
+    if (s_bPausedForCutscene)
+        return;
+
+    AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
+    TFLOAT fMaxDistance = 0.0f;
+    TFLOAT fMaxFrustration = 0.0f;
+    TFLOAT fRange = pOwner->Unk7F0C4A1C();
+    // Not used.
+    pOwner->Unk7F0EE788();
+
+    EnemyList::Iterator it;
+    EnemyList oUpdated;
+    // Not used.
+    m_oEnemies.Size();
+    m_uiFlags &= ~FLAG_EnemyInSight;
+    it = m_oEnemies.Begin();
+    while (it != m_oEnemies.End()) {
+        Enemy *pNode = it;
+        TBOOL bInSight = TFALSE;
+        ++it;
+
+        if (((ACharEntity *)pNode->m_pEnemy)->IsDead()) {
+            RemoveFromEnemyList(pNode);
+            continue;
+        }
+
+        if (!(pNode->m_fFrustration <= 0.0f))
+            pNode->m_fFrustration -= a_fDeltaTime;
+        if (!(pNode->m_fFrustration >= 0.0f))
+            pNode->m_fFrustration = 0.0f;
+        if (!(pNode->m_fFrustration <= fMaxFrustration))
+            fMaxFrustration = pNode->m_fFrustration;
+
+        TFLOAT fDistance = TVector4::Distance(pNode->m_pEnemy->GetPosition(), GetEntity()->GetPosition());
+        if (!(fDistance >= fRange)) {
+            if (CanSeeEnemy(pNode->m_pEnemy) ||
+                ((pNode->m_pEnemy->GetFlags() & 0x10) && ((APlayerEntity *)pNode->m_pEnemy)->IsInUnk68State()))
+                bInSight = TTRUE;
+        }
+
+        if (bInSight) {
+            pNode->m_fDistance = fDistance;
+            pNode->m_fLostTime = 0.0f;
+            if (!IsFlagged(FLAG_EnemyInSight))
+                m_uiFlags |= FLAG_EnemyInSight;
+            OnEnemyInSight(pNode);
+            if (!(fMaxDistance >= fDistance))
+                fMaxDistance = fDistance;
+        } else {
+            // Forgotten after a while.
+            pNode->m_fLostTime += a_fDeltaTime;
+            if (!(pNode->m_fLostTime <= GetLOSMemoryTime())) {
+                RemoveFromEnemyList(pNode);
+                continue;
+            }
+        }
+
+        pNode->Remove();
+        oUpdated.Push(pNode);
+    }
+
+    // Not used.
+    oUpdated.Size();
+    EnemyList::Iterator itEnd = oUpdated.End();
+    for (it = oUpdated.Begin(); it != itEnd; ++it)
+        it->m_fThreatRating = CalculateEnemyThreat(it, fMaxDistance, fMaxFrustration);
+
+    while (!oUpdated.IsEmpty())
+        m_oEnemies.Push(oUpdated.PopBack());
+
+    if (!m_oEnemies.IsEmpty())
+        m_uiFlags |= FLAG_HasEnemies;
+    else
+        m_uiFlags &= ~FLAG_HasEnemies;
+
+    ShouldSelectNewEnemy(TTRUE);
+}
+
+void AEnemyBehaviour::UpdateEnvironment()
+{
+    if (!s_bPausedForCutscene) {
+        // The visible players in range and sight become known enemies.
+        APlayerEntity *apPlayers[4];
+        TFLOAT fRange = GetEnemyOwner()->Unk7F0C4A1C();
+        fRange *= fRange;
+        lbl_8013558C->Unk7F10E480(apPlayers);
+        for (TINT i = 0; i < 4; i++) {
+            if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(4) &&
+                !(TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) > fRange) &&
+                IsEnemy(apPlayers[i]) && !IsKnownEnemy(apPlayers[i]) &&
+                (CanSeeEnemy(apPlayers[i]) || apPlayers[i]->IsInUnk68State()))
+                AddToEnemyList(apPlayers[i]);
+        }
+    }
+
+    if (Unk7F0D2718()) {
+        if (!HasLeader() || (IsLeader() && m_iNumFollowers <= 0))
+            Unk7F0CFABC();
+    }
+}
+
+void AEnemyBehaviour::Unk7F0CFABC()
+{
+    AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
+    ACharEntity *pBest = GetEnemyOwner();
+    TVector4 vPosition = pOwner->GetPosition();
+    TINT iBestHealth = pOwner->m_iHealth;
+    TFLOAT fRange = pOwner->Unk7F0C4A1C();
+    fRange *= fRange;
+
+    T2DList<TUnk80135560::SquadMember> *pSquad = lbl_80135560->Unk7F0D6DAC(GetEnemyOwner()->GetSquad());
+    T2DList<TUnk80135560::SquadMember>::Iterator it = pSquad->Begin();
+    T2DList<TUnk80135560::SquadMember>::Iterator itEnd = pSquad->End();
+    while (it != itEnd) {
+        ACharEntity *pMember = it->m_pEnemy;
+        if (!(TVector4::DistanceSq(pMember->GetPosition(), vPosition) > fRange)) {
+            AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pMember->GetBehaviour();
+            if (pBehaviour->HasLeader()) {
+                // The leader of one near, if it has room.
+                AEnemyBehaviour *pLeaderBehaviour = (AEnemyBehaviour *)pBehaviour->m_pLeader->GetBehaviour();
+                if (pLeaderBehaviour->m_iNumFollowers + 1 <= pLeaderBehaviour->GetMaxMobSquadSize()) {
+                    SetLeader(pBehaviour->m_pLeader);
+                    return;
+                }
+            }
+            if (!pBehaviour->IsLeader() || pBehaviour->m_iNumFollowers <= 0) {
+                if (pMember->m_iHealth > iBestHealth) {
+                    pBest = pMember;
+                    iBestHealth = pMember->m_iHealth;
+                }
+            }
+        }
+        ++it;
+    }
+
+    // Else the healthiest one near leads.
+    if (pBest != TNULL) {
+        if (pBest != GetEnemyOwner())
+            ((AEnemyBehaviour *)pBest->GetBehaviour())->SetLeader(pBest);
+        SetLeader(pBest);
+    }
+}
+
+void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
+{
+    if (!Unk7F0D2718())
+        return;
+
+    if (IsLeader() && m_pUnkDC != TNULL) {
+        if (m_pSelectedEnemy != TNULL && a_pEnemy == FindInEnemyList(m_pSelectedEnemy))
+            Unk7F0D17C0(TNULL);
+    } else if (HasLeader()) {
+        AEnemyBehaviour *pLeaderBehaviour = (AEnemyBehaviour *)m_pLeader->GetBehaviour();
+        if (a_pEnemy->m_pEnemy == pLeaderBehaviour->m_pSelectedEnemy && pLeaderBehaviour->m_pUnkDC == TNULL)
+            pLeaderBehaviour->Unk7F0D17C0(GetEnemyOwner());
+    }
+}
+
+void AEnemyBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    switch (a_rPacket.m_iUnk0) {
+    case 0xE: {
+        TVector4 vDirection = TVector4::VEC_ZERO;
+        GetEnemyOwner()->Unk7F0C33F0(0, vDirection);
+        BeenHit(a_pEntity, a_rPacket);
+        break;
+    }
+    case 6:
+        if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->Unk7F0CE2A0(GetEntity()->m_iUnk0C) &&
+            Unk7F0CFFFC(a_pEntity, a_rPacket))
+            BeenHit(a_pEntity, a_rPacket);
+        break;
+    case 5:
+    case 7:
+        if (!GetEnemyOwner()->IsInvulnerable())
+            BeenHit(a_pEntity, a_rPacket);
+        break;
+    }
+}
+
+void AEnemyBehaviour::BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    if (GetEnemyOwner()->IsDead()) {
+        OnDeath();
+        m_pSchedule->StartSchedule(BASESCHEDULE_Death);
+    } else {
+        JustBeenAttacked(a_pEntity);
+        TUnk7F0CFF18Hit *pHit = (TUnk7F0CFF18Hit *)a_rPacket.m_pUnk4;
+        GetEnemyOwner()->Unk7F0C33F0(pHit->m_iUnk24, pHit->m_vDirection);
+        m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
+    }
+}
+
+TBOOL AEnemyBehaviour::Unk7F0CFFFC(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    if (a_pEntity == GetEntity())
+        return TFALSE;
+    TINT eType = ((TUnk7F0CFF18Hit *)a_rPacket.m_pUnk4)->m_eType;
+    if (eType == 0x14 || eType == 0x1F)
+        return TTRUE;
+    return TFALSE;
+}
+
+void AEnemyBehaviour::OnDeath()
+{
+    if (HasLeader())
+        ((AEnemyBehaviour *)m_pLeader->GetBehaviour())->RemoveFollower(GetEnemyOwner());
+    SetSelectedEnemy(TNULL);
+}
+
+void AEnemyBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
+{
+    if (a_pAttacker->IsA(&ACharEntity::ms_oClass) && !a_pAttacker->IsFlagged(0x20)) {
+        if (!IsKnownEnemy(a_pAttacker))
+            AddToEnemyList(a_pAttacker);
+        SetSelectedEnemy(a_pAttacker);
+        AAIBehaviour::JustBeenAttacked(a_pAttacker);
+    }
+}
+
+void AEnemyBehaviour::UpdateFrustration(TBOOL a_bReset)
+{
+    if (m_pSelectedEnemy == TNULL)
+        return;
+    Enemy *pNode = FindInEnemyList(m_pSelectedEnemy);
+    if (pNode == TNULL)
+        return;
+
+    if (a_bReset) {
+        pNode->m_fFrustration = 0.0f;
+    } else {
+        pNode->m_fFrustration += lbl_80135560->m_pUnk350->m_fFrustrationStep;
+        pNode->m_fFrustration = TMath::Min(pNode->m_fFrustration, lbl_80135560->m_pUnk350->m_fFrustrationMax);
+    }
+}
+
+void AEnemyBehaviour::OnScheduleStarted(TINT a_eSchedule)
+{
+    if (!GetEnemyOwner()->GetMaxTasks() || s_oFreeTasks.IsEmpty())
+        return;
+
+    AEnemyBehaviourTask *pTask;
+    TINT iNumTasks = m_oTasks.Size() + 1;
+    if (iNumTasks >= GetEnemyOwner()->GetMaxTasks()) {
+        pTask = m_oTasks.Back();
+        pTask->Remove();
+    } else {
+        pTask = s_oFreeTasks.PopBack();
+    }
+    pTask->m_eSchedule = a_eSchedule;
+    pTask->m_eState = AEnemyBehaviourTask::STATE_Running;
+    m_oTasks.InsertAfter(pTask);
+}
+
+void AEnemyBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
+{
+    if (!m_oTasks.IsEmpty() && m_oTasks.Front()->m_eSchedule == a_eSchedule)
+        m_oTasks.Front()->m_eState = a_iResult == 0 ? AEnemyBehaviourTask::STATE_Finished : AEnemyBehaviourTask::STATE_Failed;
+    AAIBehaviour::OnScheduleFinished(a_eSchedule, a_iResult);
+}
+
+void AEnemyBehaviour::ClearTasks()
+{
+    // The running one stays.
+    TINT iCount;
+    if (m_pSchedule->m_bScheduleActive)
+        iCount = m_oTasks.Size() - 1;
+    else
+        iCount = m_oTasks.Size();
+    for (TINT i = 0; i < iCount; i++) {
+        AEnemyBehaviourTask *pTask = m_oTasks.Back();
+        pTask->Remove();
+        pTask->Reset();
+        s_oFreeTasks.PushBack(pTask);
+    }
+}
+
+TINT AEnemyBehaviour::Unk7F0D0410(TINT a_eSchedule, TINT *a_pSince)
+{
+    if (m_oTasks.IsEmpty())
+        return 0;
+
+    T2DList<AEnemyBehaviourTask>::Iterator it = m_oTasks.Begin();
+    TINT iCount = 0;
+    T2DList<AEnemyBehaviourTask>::Iterator itEnd = m_oTasks.End();
+    TINT iSince = 0;
+    while (it != itEnd) {
+        if (it->m_eSchedule == a_eSchedule) {
+            if (it->m_eState == AEnemyBehaviourTask::STATE_Finished) {
+                if (a_pSince != TNULL)
+                    *a_pSince = iSince;
+                return iCount;
+            }
+            iCount++;
+        }
+        iSince++;
+        ++it;
+    }
+    if (a_pSince != TNULL)
+        *a_pSince = -1;
+    return iCount;
+}
+
+void AEnemyBehaviour::SelectSchedule()
+{
+    if (m_fScheduleTimer > 0.0f)
+        return;
+    if (GetEnemyOwner()->IsDead())
+        return;
+    if (GetEnemyOwner()->Unk90()) {
+        GetEnemyOwner()->GetSchedule()->StartSchedule(0x20);
+        return;
+    }
+
+    TINT eSchedule;
+    switch (GetSituation()) {
+    case 0:
+        eSchedule = SelectIdleSchedule();
+        break;
+    case 2:
+        eSchedule = SelectAttackSchedule();
+        break;
+    case 1:
+        eSchedule = SelectAttackedSchedule();
+        break;
+    default:
+        return;
+    }
+    GetEnemyOwner()->GetSchedule()->StartSchedule(eSchedule);
+}
+
+TBOOL AEnemyBehaviour::Unk7F0D0668()
+{
+    TBOOL bResult = TFALSE;
+    if (!(m_fScheduleTimer > 0.0f) && !GetEnemyOwner()->IsDead())
+        bResult = !GetEnemyOwner()->Unk90();
+    return bResult;
+}
+
+TINT AEnemyBehaviour::GetSituation()
+{
+    if (m_pSelectedEnemy != TNULL) {
+        if (IsFlagged(FLAG_BeenAttacked) == TTRUE)
+            return 1;
+        return 2;
+    }
+    return 0;
+}
+
+TINT AEnemyBehaviour::SelectIdleSchedule()
+{
+    if (s_bPausedForCutscene && TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->Unk7F0CEE68()))
+        return BASESCHEDULE_Idle;
+
+    switch (GetIdleType()) {
+    case 0:
+        return BASESCHEDULE_Idle;
+    case 2:
+        if (GetEnemyOwner()->GetFidgetFreq() >= ARandom::GetSingleton()->m_oRandom.GetFloat())
+            return BASESCHEDULE_Fidget;
+        return BASESCHEDULE_Idle;
+    case 3:
+        if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->Unk7F0CEE68()) != TTRUE)
+            return 0x22;
+        if (GetEnemyOwner()->GetFidgetFreq() >= ARandom::GetSingleton()->m_oRandom.GetFloat())
+            return BASESCHEDULE_Fidget;
+        // Fall through
+    case 1:
+        if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->Unk7F0CEE68()) != TTRUE)
+            return 0x22;
+        if (HasLeader() && !IsLeader())
+            return !IsNearLeader() ? BASESCHEDULE_GotoLeader : BASESCHEDULE_Patrol;
+        if (ARandom::GetSingleton()->m_oRandom.GetFloat() > 0.5f)
+            return BASESCHEDULE_Idle;
+        return BASESCHEDULE_Patrol;
+    }
+    return BASESCHEDULE_Idle;
+}
+
+TINT AEnemyBehaviour::SelectAttackSchedule()
+{
+    switch (GetSelectEnemyType()) {
+    case 1:
+    case 2:
+        // Lost the enemy: to the leader, or to the one that sees it.
+        if (!(FindInEnemyList(m_pSelectedEnemy)->m_fLostTime <= 0.0f)) {
+            if (!IsLeader()) {
+                if (HasLeader() && ((AEnemyBehaviour *)m_pLeader->GetBehaviour())->m_pSelectedEnemy != TNULL)
+                    return BASESCHEDULE_GotoLeader;
+            } else if (m_pUnkDC != TNULL) {
+                return 0x1E;
+            }
+        }
+        break;
+    }
+
+    switch (GetAttackType()) {
+    case 1:
+        return BASESCHEDULE_Attack;
+    case 2:
+    case 3:
+        if (ChooseAttack(GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1)
+            return 0x1A;
+        return GetAttackType() == 2 ? 0x1C : 0x1D;
+    case 0:
+    case 9:
+        return BASESCHEDULE_Patrol;
+    }
+    return BASESCHEDULE_Idle;
+}
+
+TINT AEnemyBehaviour::SelectAttackedSchedule()
+{
+    switch (GetAttackedType()) {
+    case 1:
+        return BASESCHEDULE_Attack;
+    case 2:
+    case 3:
+        if (ChooseAttack(GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1)
+            return BASESCHEDULE_Flee;
+        return GetAttackType() == 2 ? 0x1C : 0x1D;
+    case 4:
+        return BASESCHEDULE_Flee;
+    case 9:
+        return BASESCHEDULE_Patrol;
+    case 0:
+        break;
+    }
+    return BASESCHEDULE_Idle;
+}
+
+void AEnemyBehaviour::AddedNewEnemy(Enemy *a_pEnemy)
+{
+    if (!(a_pEnemy->m_fDistance >= GetEnemyOwner()->m_fClosestEnemyDist))
+        GetEnemyOwner()->m_fClosestEnemyDist = a_pEnemy->m_fDistance;
+}
+
+TBOOL AEnemyBehaviour::ShouldSelectNewEnemy(TBOOL a_bSelect)
+{
+    if (!a_bSelect && m_pSelectedEnemy == TNULL)
+        return TTRUE;
+    if (!GetEnemyOwner()->CanChangeEnemy())
+        return TFALSE;
+    // Keeps the one in its attack range.
+    if (m_pSelectedEnemy != TNULL && WithinAttackRange(m_pSelectedEnemy->GetPosition(), -1))
+        return TFALSE;
+
+    ABaseEntity *pEnemy = SelectEnemy();
+    if (pEnemy != m_pSelectedEnemy) {
+        if (a_bSelect)
+            SetSelectedEnemy(pEnemy);
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AEnemyBehaviour::Unk7F0D0E74(ABaseEntity *a_pEnemy, TBOOL a_bUnk)
+{
+    if (IsEnemy(a_pEnemy) && !IsKnownEnemy(a_pEnemy))
+        AddToEnemyList(a_pEnemy);
+    lbl_80135560->Unk7F0D65A8(GetEnemyOwner(), a_pEnemy, a_bUnk);
+    m_pSelectedEnemy = a_pEnemy;
+}
+
+ABaseEntity *AEnemyBehaviour::SelectEnemy()
+{
+    Enemy *pNode = SelectEnemyNode();
+    ABaseEntity *pEnemy = TNULL;
+    if (pNode != TNULL)
+        pEnemy = pNode->m_pEnemy;
+    return pEnemy;
+}
+
+AAIBehaviour::Enemy *AEnemyBehaviour::SelectEnemyNode()
+{
+    if (m_oEnemies.IsEmpty())
+        return TNULL;
+
+    switch (GetSelectEnemyType()) {
+    case 3:
+        return Unk7F0D1008();
+    case 1:
+    case 2:
+        return Unk7F0D10F0();
+    }
+
+    switch (GetMobBehaviourType()) {
+    case 1:
+    case 2:
+        return m_oEnemies.Front();
+    case 0:
+        break;
+    }
+    return GetClosestEnemyNode(TFALSE);
+}
+
+// The first enemy that is already the selected one or nobody else's.
+AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D1008()
+{
+    EnemyList::Iterator it;
+    EnemyList::Iterator itEnd;
+    TINT iSquad = GetEnemyOwner()->GetSquad();
+    it = m_oEnemies.Begin();
+    itEnd = m_oEnemies.End();
+    while (it != itEnd) {
+        if (m_pSelectedEnemy == it->m_pEnemy || lbl_80135560->Unk7F0D6604(it->m_pEnemy, iSquad) == 0)
+            return it;
+        ++it;
+    }
+    return TNULL;
+}
+
+// The leader chooses freely; the others the first enemy (from the last with
+// type 1) that some of the squad have but not too many.
+AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D10F0()
+{
+    EnemyList::Iterator it;
+    EnemyList::Iterator itEnd;
+    Enemy *pFree = TNULL;
+    TINT iSquad = GetEnemyOwner()->GetSquad();
+    if (IsLeader()) {
+        switch (GetMobBehaviourType()) {
+        case 1:
+        case 2:
+            return m_oEnemies.Front();
+        case 0:
+            return GetClosestEnemyNode(TFALSE);
+        }
+    }
+
+    if (GetMobBehaviourType() == 1) {
+        it = m_oEnemies.RBegin();
+        itEnd = m_oEnemies.REnd();
+        while (it != itEnd) {
+            TINT iCount = lbl_80135560->Unk7F0D6604(it->m_pEnemy, iSquad);
+            if (iCount < GetMaxMobSquadSize()) {
+                if (iCount > 0)
+                    return it;
+                if (pFree == TNULL)
+                    pFree = it;
+            }
+            it.m_pNode = it.m_pNode->m_pPrev;
+        }
+    } else {
+        it = m_oEnemies.Begin();
+        itEnd = m_oEnemies.End();
+        while (it != itEnd) {
+            TINT iCount = lbl_80135560->Unk7F0D6604(it->m_pEnemy, iSquad);
+            if (iCount < GetMaxMobSquadSize()) {
+                if (iCount > 0)
+                    return it;
+                if (pFree == TNULL)
+                    pFree = it;
+            }
+            ++it;
+        }
+    }
+    return pFree;
+}
+
+TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDistance, TFLOAT a_fMaxFrustration)
+{
+    TINT iType = GetMobBehaviourType();
+    if (iType != 1 && iType != 2)
+        return AAIBehaviour::CalculateEnemyThreat(a_pEnemy, a_fMaxDistance, a_fMaxFrustration);
+
+    TFLOAT fHitFactor, fHumanFactor, fHealthFactor, fDistanceFactor, fFrustrationFactor, fTargetFactor;
+    GetThreatFactors(&fHitFactor, &fHumanFactor, &fHealthFactor, &fDistanceFactor, &fFrustrationFactor, &fTargetFactor);
+
+    APlayerEntity *pPlayer = (APlayerEntity *)a_pEnemy->m_pEnemy;
+    TINT iSquad = GetEnemyOwner()->GetSquad();
+    TFLOAT fHits = 0.0f;
+    TFLOAT fHuman = 0.0f;
+    TFLOAT fHealth = 0.0f;
+    fHuman = pPlayer->m_iUnk120 ? fHumanFactor : 0.0f;
+    TFLOAT fDistance = fDistanceFactor * AAIBehaviour::CalculateEnemyThreat(a_pEnemy, a_fMaxDistance, a_fMaxFrustration);
+    TFLOAT fFrustration;
+    if (!(a_fMaxFrustration <= 0.0f))
+        fFrustration = fFrustrationFactor * (1.0f - a_pEnemy->m_fFrustration / a_fMaxFrustration);
+    else
+        fFrustration = 0.0f;
+
+    if (fn_7F0050A8((TUINT8 *)lbl_8013558C + 4) == 2 && pPlayer->m_iUnk120) {
+        TUnk8013558C *pPlayers = lbl_8013558C;
+        TUnk7F10E2B8Player *pData = pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(pPlayer));
+        fHits = fHitFactor * ((TFLOAT)pData->m_iUnk18 / (TFLOAT)lbl_80135580->m_iUnk04);
+        fHealth = fHealthFactor * (pData->m_fUnk1C / lbl_80135580->m_fUnk38);
+    }
+
+    TFLOAT fTarget;
+    if (lbl_80135560->Unk7F0D6604(pPlayer, iSquad) == (m_pSelectedEnemy == pPlayer))
+        fTarget = fTargetFactor;
+    else
+        fTarget = 0.0f;
+
+    if (GetMobBehaviourType() == 2)
+        return fDistance + fFrustration + fTarget + fHits + fHuman + fHealth;
+    return fDistance + fFrustration + fTarget - fHits - fHuman - fHealth;
+}
+
+void AEnemyBehaviour::Unk7F0D15CC(ACharEntity *a_pLeader)
+{
+    if (m_pLeader == a_pLeader) {
+        m_pLeader = TNULL;
+        m_iNumFollowers = -1;
+    }
+}
+
+void AEnemyBehaviour::SetLeader(ACharEntity *a_pLeader)
+{
+    if (m_pLeader == a_pLeader)
+        return;
+
+    lbl_80135560->Unk7F0D66EC(GetEnemyOwner(), a_pLeader);
+    m_iNumFollowers = -1;
+    m_pLeader = a_pLeader;
+    if (a_pLeader != TNULL)
+        ((AEnemyBehaviour *)a_pLeader->GetBehaviour())->AddFollower(GetEnemyOwner());
+}
+
+TBOOL AEnemyBehaviour::Unk7F0D1680()
+{
+    if (m_pUnkDC == TNULL)
+        return TTRUE;
+    TFLOAT fRange = GetEnemyOwner()->GetLeaderRange() + 1.0f;
+    return GetDistanceSqTo(m_pUnkDC) <= fRange * fRange;
+}
+
+TBOOL AEnemyBehaviour::IsNearLeader()
+{
+    if (!HasLeader() || IsLeader())
+        return TTRUE;
+    TFLOAT fRange = GetEnemyOwner()->GetLeaderRange() + 1.0f;
+    return GetDistanceSqTo(m_pLeader) <= fRange * fRange;
+}
+
+void AEnemyBehaviour::Unk7F0D17C0(ACharEntity *a_pMember)
+{
+    m_pUnkDC = a_pMember;
+}
+
+TBOOL AEnemyBehaviour::IsEnemy(ABaseEntity *a_pEntity)
+{
+    if (a_pEntity == TNULL || !a_pEntity->IsA(&ACharEntity::ms_oClass))
+        return TFALSE;
+    return a_pEntity->IsFlagged(0x20) ^ 1;
+}
+
+TVector4 AEnemyBehaviour::GetEnemyPredictedPosition(ACharEntity *a_pEnemy, TFLOAT a_fTime, const TVector4 *a_pFrom)
+{
+    if (a_pEnemy == TNULL) {
+        a_pEnemy = (ACharEntity *)m_pSelectedEnemy;
+        if (a_pEnemy == TNULL)
+            return TVector4::VEC_ZERO;
+    }
+
+    TVector4 vOffset = a_pEnemy->GetMotor()->GetVelocity();
+    vOffset.Multiply(a_fTime);
+    TVector4 vPosition = a_pEnemy->GetPosition();
+    TVector4 vPredicted = vOffset + (a_pFrom != TNULL ? *a_pFrom : vPosition);
+
+    // Not to the other side of the owner.
+    TVector4 vOwner = GetEntity()->GetPosition();
+    if (!(TVector4::DotProduct3(vPredicted - vOwner, vPosition - vOwner) <= 0.0f))
+        return vPredicted;
+    return vPosition;
+}
+
+// The points alternate: 0, 1, -1, 2, -2...
+static inline TINT GetSideOffset(TINT a_iIndex)
+{
+    if (a_iIndex % 2 == 1)
+        return (a_iIndex + 1) / 2;
+    return -(a_iIndex / 2);
+}
+
+TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pEnemy, TFLOAT a_fDistance,
+                                       TBOOL a_bCheckGround, TBOOL a_bCheckView, TBOOL a_bCheckSpace, TBOOL a_bCheckFree,
+                                       const TVector4 &a_rcDirection)
+{
+    if (!lbl_80135560->m_bCanSearchPoint) {
+        m_iSurroundResult = SURROUNDRESULT_NotThisFrame;
+        return SURROUNDRESULT_NotThisFrame;
+    }
+
+    if (a_pEnemy == TNULL) {
+        a_pEnemy = m_pSelectedEnemy;
+        if (a_pEnemy == TNULL) {
+            m_iSurroundResult = SURROUNDRESULT_NoEnemy;
+            return SURROUNDRESULT_NoEnemy;
+        }
+    }
+
+    AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
+    TVector4 vSize = pOwner->Unk7F0CEC4C();
+    TVector4 vTarget;
+    TINT iNumPoints = GetNumSurroundPoints(a_fDistance, vSize.z * 2.0f);
+    TFLOAT fAngle = (lbl_80136CAC * 2.0f) / (TFLOAT)iNumPoints;
+    if (!GetAttackPoint(a_pEnemy, &vTarget, 6.0f)) {
+        m_iSurroundResult = SURROUNDRESULT_NoEnemy;
+        return SURROUNDRESULT_NoEnemy;
+    }
+
+    TVector4 vDirection = TVector4::VEC_ZERO.IsEqual(a_rcDirection) ? pOwner->GetPosition() - vTarget : a_rcDirection;
+    vDirection.NormaliseXZ();
+    vDirection.Multiply(a_fDistance);
+
+    TUnk7F082750 *pCollision = pOwner->Unk7F0EE788();
+    TFLOAT fHalfHeight = pOwner->GetHalfSize().y;
+    TVector4 vOffset;
+    TVector4 vPoint;
+    TVector4 vCentre;
+    for (TINT i = 0; i < iNumPoints; i++) {
+        vOffset = vDirection;
+        vOffset.RotateY((TFLOAT)GetSideOffset(i) * fAngle);
+        vPoint = vTarget + vOffset;
+        if (a_bCheckGround && !Unk7F0D1F7C(a_pEnemy, vPoint, vSize, a_bCheckView))
+            continue;
+
+        TUnk7F082750 *pHit = TNULL;
+        if (a_bCheckSpace) {
+            vCentre = vPoint;
+            vCentre.y -= fHalfHeight;
+            pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, vSize, pCollision, TNULL, 2,
+                                                             GetEnemyOwner()->GetCollisionMask(), 0x27);
+        }
+
+        TObject *pObject;
+        if (pHit == TNULL || (pObject = pHit->m_pOwner) == a_pEnemy ||
+            pObject == pOwner->GetMotor()->m_pGroundObject) {
+            if (a_bCheckFree && !lbl_80135560->Unk7F0D6B8C(pOwner, a_pEnemy, vPoint)) {
+                Unk7F0D2794(&vTarget, &vPoint, 0, 3);
+                continue;
+            }
+
+            a_rvOutPoint = vPoint;
+            Unk7F0D2794(&vTarget, &vPoint, 1, 0);
+            lbl_80135560->m_bCanSearchPoint = TFALSE;
+            m_iSurroundResult = SURROUNDRESULT_Found;
+            return SURROUNDRESULT_Found;
+        }
+        Unk7F0D2794(&vTarget, &vPoint, 0, 2);
+    }
+
+    lbl_80135560->m_bCanSearchPoint = TFALSE;
+    m_iSurroundResult = SURROUNDRESULT_NoPoint;
+    return SURROUNDRESULT_NoPoint;
+}
+
+TBOOL AEnemyBehaviour::Unk7F0D1F7C(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, const TVector4 &a_rcSize, TBOOL a_bCheckView)
+{
+    TFLOAT fHeight = a_rcSize.y;
+    TVector4 vStart;
+    TVector4 vPoint = a_rvPoint;
+    vPoint.y -= fHeight * 2.0f;
+    vStart = vPoint;
+    if (!EntityGroundPosition(&vPoint, fHeight * 4.0f + lbl_80136C48 * 2.0f, GetEntity()->Unk7F0EE788(), 0)) {
+        Unk7F0D2794(&TVector4(a_pEnemy->GetPosition()), &a_rvPoint, 0, 0);
+        return TFALSE;
+    }
+
+    if (a_bCheckView == TTRUE) {
+        TVector4 vEnemy = a_pEnemy->GetPosition();
+        vEnemy.y -= a_pEnemy->Unk7F0EE788()->GetHalfSize().y;
+        TVector4 vDirection = vEnemy - vStart;
+        TFLOAT fDistance = vDirection.Magnitude();
+        vDirection /= fDistance;
+        if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, vDirection, fDistance, GetEntity()->Unk7F0EE788(), TNULL, 1,
+                                                      -0xB1, 0x27) != TNULL) {
+            Unk7F0D2794(&TVector4(a_pEnemy->GetPosition()), &vPoint, 0, 1);
+            return TFALSE;
+        }
+    }
+
+    a_rvPoint = vPoint;
+    return TTRUE;
+}
+
+TBOOL AEnemyBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, TFLOAT a_fGroundDistance)
+{
+    if ((a_pEntity->GetFlags() & 0x10) && ((APlayerEntity *)a_pEntity)->IsInUnk68State()) {
+        const TVector4 &rcPosition = a_pEntity->GetPosition();
+        *a_pPoint = rcPosition;
+        if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(rcPosition, TVector4::VEC_POSY, a_fGroundDistance,
+                                                      a_pEntity->Unk7F0EE788(), TNULL, 1, a_pEntity->GetCollisionMask(),
+                                                      4) != TNULL) {
+            a_pPoint->y += a_fGroundDistance;
+            return TTRUE;
+        }
+    }
+    return AAIBehaviour::GetAttackPoint(a_pEntity, a_pPoint, a_fGroundDistance);
+}
+
+TINT AEnemyBehaviour::GetNumSurroundPoints(TFLOAT &a_rfDistance, TFLOAT a_fWidth)
+{
+    if (a_rfDistance == -1.0f)
+        a_rfDistance = GetAttackRangeOptimal();
+    TINT iCount = (TINT)(lbl_80136CAC * 2.0f * a_rfDistance / (a_fWidth * 2.0f));
+    if (iCount & 1)
+        iCount--;
+    if (iCount <= 1)
+        iCount = 2;
+    return iCount;
+}
+
+TBOOL AEnemyBehaviour::FaceEnemyPredictedPosition(TFLOAT a_fTime, TBOOL a_bInstant, ACharEntity *a_pEnemy)
+{
+    if (a_pEnemy == TNULL) {
+        a_pEnemy = (ACharEntity *)m_pSelectedEnemy;
+        if (a_pEnemy == TNULL)
+            return TFALSE;
+    }
+
+    TVector4 vFacing = GetEnemyPredictedPosition(a_pEnemy, a_fTime, TNULL) - GetEntity()->GetPosition();
+    vFacing.NormaliseXZ();
+    if (a_bInstant) {
+        GetEnemyOwner()->GetMotor()->SetFacing(vFacing);
+        return TTRUE;
+    }
+    return !GetEnemyOwner()->Unk7F0C2928()->GetNavigator()->FaceDirection(vFacing);
+}
+
+TBOOL AEnemyBehaviour::CanSeeEnemy(ABaseEntity *a_pEnemy)
+{
+    TVector4 vEye = GetEnemyOwner()->GetEyePosition();
+    TVector4 vTarget = a_pEnemy->GetPosition();
+    vTarget.y -= a_pEnemy->Unk7F0EE788()->GetHalfSize().y * 2.0f;
+    TVector4 vDirection = vTarget - vEye;
+    TFLOAT fDistance = TVector4::Distance(vEye, vTarget);
+    vDirection /= fDistance;
+    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(
+        vEye, vDirection, fDistance, GetEnemyOwner()->Unk7F0EE788(), GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
+    if (pHit == TNULL || pHit->m_pOwner == a_pEnemy)
+        return TTRUE;
+    return TFALSE;
+}
+
+AEnemyBehaviourOwner *AEnemyBehaviour::GetEnemyOwner()
+{
+    return (AEnemyBehaviourOwner *)m_pOwner;
+}
+
+void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5,
+                                       TFLOAT *a_pUnk6)
+{
+    TUnk80135560Inner *pData = lbl_80135560->m_pUnk350;
+    *a_pUnk1 = pData->m_afThreatFactors[0];
+    *a_pUnk2 = pData->m_afThreatFactors[4];
+    *a_pUnk3 = pData->m_afThreatFactors[1];
+    *a_pUnk4 = pData->m_afThreatFactors[5];
+    *a_pUnk5 = pData->m_afThreatFactors[2];
+    *a_pUnk6 = pData->m_afThreatFactors[3];
+}
+
+TBOOL AEnemyBehaviour::Unk7F0D2718()
+{
+    TBOOL bResult = TFALSE;
+    if (GetSelectEnemyType() == 2 || GetSelectEnemyType() == 1)
+        bResult = TTRUE;
+    return bResult;
+}
+
+void AEnemyBehaviour::PauseForCutscene(TBOOL a_bPause)
+{
+    s_bPausedForCutscene = a_bPause;
+}
+
+void AEnemyBehaviour::Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2)
+{
+}
+
+// Inline (only the vtables need them), so GCC writes them last.
+inline TUINT32 AEnemyBehaviour::Unk7F0C4B94() const
+{
+    TBOOL bEnabled = TFALSE;
+    if (!AStaticCVars::cvDisableEnemyAI.GetBool() && m_uiUnk04)
+        bEnabled = TTRUE;
+    return bEnabled;
+}
+
+inline void AEnemyBehaviour::SetSelectedEnemy(ABaseEntity *a_pEnemy)
+{
+    Unk7F0D0E74(a_pEnemy, TFALSE);
+}
+
+inline TINT AEnemyBehaviour::GetSelectEnemyType()
 {
     return 0;
 }
 
-void *TUnk7F0CF19C::Unk7F0D2B0C()
+inline ACollisionFunctor *AEnemyBehaviour::GetLOSCollisionFunctor()
 {
-    return lbl_80136950;
+    return ms_pLOSCollisionFunctor;
 }
 
-TINT TUnk7F0CF19C::Unk7F0D2B14()
+inline TINT AEnemyBehaviour::GetMaxMobSquadSize()
 {
     return 5;
 }
 
-TINT TUnk7F0CF19C::Unk7F0D2B1C()
+inline TINT AEnemyBehaviour::GetMobBehaviourType()
 {
     return 0;
 }
 
-template <>
-TBOOL T2DList<AAIBehaviour::Enemy>::IsEmpty() const
+inline AEnemyLOSCollisionFunctor::~AEnemyLOSCollisionFunctor()
 {
-    return m_oRoot.m_pNext == &m_oRoot;
 }
 
-template <>
-TBOOL T2DList<AEnemyBehaviourTask>::IsEmpty() const
+inline TBOOL AEnemyLOSCollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
 {
-    return m_oRoot.m_pNext == &m_oRoot;
-}
-
-template <>
-T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::Begin() const
-{
-    return Iterator(m_oRoot.m_pNext);
-}
-
-template <>
-T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::RBegin() const
-{
-    return Iterator(m_oRoot.m_pPrev);
-}
-
-template <>
-T2DList<AEnemyBehaviourTask>::Iterator T2DList<AEnemyBehaviourTask>::Begin() const
-{
-    return Iterator(m_oRoot.m_pNext);
-}
-
-template <>
-T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::End() const
-{
-    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
-}
-
-template <>
-T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::REnd() const
-{
-    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
-}
-
-template <>
-AAIBehaviour::Enemy *T2DList<AAIBehaviour::Enemy>::Front() const
-{
-    return static_cast<AAIBehaviour::Enemy *>(m_oRoot.m_pNext);
-}
-
-template <>
-AEnemyBehaviourTask *T2DList<AEnemyBehaviourTask>::Back() const
-{
-    return static_cast<AEnemyBehaviourTask *>(m_oRoot.m_pPrev);
-}
-
-template <>
-AEnemyBehaviourTask *T2DList<AEnemyBehaviourTask>::Front() const
-{
-    return static_cast<AEnemyBehaviourTask *>(m_oRoot.m_pNext);
-}
-
-template <>
-T2DList<AEnemyBehaviourTask>::Iterator T2DList<AEnemyBehaviourTask>::End() const
-{
-    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+    if (a_pObject != TNULL && a_pObject->m_pOwner != TNULL && a_pObject->m_pOwner->IsA(&ABaseEntity::ms_oClass)) {
+        ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
+        return !(!pEntity->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10) && pEntity->IsFlagged(4));
+    }
+    return TFALSE;
 }

@@ -12,6 +12,9 @@ struct TUnk7F10E2B8Player {
     TUINT8 m_aUnk00[0x8];
     TUnk80135098::TUnk138 m_oController; // 0x8
     APlayerEntity *m_pPlayer;            // 0x10
+    TINT m_iUnk14;                       // 0x14
+    TINT m_iUnk18;                       // 0x18
+    TFLOAT m_fUnk1C;                     // 0x1C
 };
 
 // The object at lbl_8013558C: the players.

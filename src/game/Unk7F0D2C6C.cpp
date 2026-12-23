@@ -10,13 +10,6 @@
 #include "game/TUnk80135560.h"
 #include "game/AStaticCVars.h"
 
-struct TUnk80135560Inner {
-    TUINT8 m_aUnk00[0x48];
-    TFLOAT m_fUnk48;
-    TFLOAT m_fUnk4C;
-    TFLOAT m_fUnk50;
-};
-
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 
 TScheduleTable<10> lbl_800CD530 __asm__("lbl_800CD530");

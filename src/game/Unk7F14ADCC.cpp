@@ -126,7 +126,7 @@ void TUnk7F14ADCC::Unk7F14B3AC()
 TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)
 {
     TUnk7F14B3F0Owner *pOwner = (TUnk7F14B3F0Owner *)a_pOwner;
-    if ((*(TUINT *)pOwner->m_pFlags & 0x10) && pOwner->m_iUnk1E0) {
+    if ((pOwner->GetFlags() & 0x10) && pOwner->m_iUnk1E0) {
         // Back from the goal, against the wall.
         TVector4 vDirection = pOwner->m_vUnk1D0;
         TVector4 vStart = a_rvGoal;

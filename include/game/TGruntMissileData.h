@@ -64,10 +64,10 @@ public:
     virtual ~TUnk7F15ED1C();
 };
 
-class TUnk7F0CF19C : public TUnk7F15ED1C {
+class AEnemyBehaviour : public TUnk7F15ED1C {
 public:
-    TUnk7F0CF19C();
-    virtual ~TUnk7F0CF19C();
+    AEnemyBehaviour() __asm__("__15AEnemyBehaviourP11ABaseEntity");
+    virtual ~AEnemyBehaviour();
     TUINT8 m_aUnk0C[0x18];
     TINT m_iUnk24;
     TUINT8 m_aUnk28[0xc8];

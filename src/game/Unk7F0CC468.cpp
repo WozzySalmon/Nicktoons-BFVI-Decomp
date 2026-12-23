@@ -29,14 +29,6 @@ public:
     TUINT8 m_aUnk150[0x20];
 };
 
-struct TUnk80135560Inner {
-    TUINT8 m_aUnk00[0x18];
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TUINT8 m_aUnk20[0x34];
-    TFLOAT m_fUnk54;
-};
-
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 
 class TUnk7F170644 {

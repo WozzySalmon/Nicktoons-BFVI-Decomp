@@ -55,9 +55,11 @@ public:
 
     const TVector4 &GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
     const TVector4 &GetHalfSize() const { return m_oVec50; }
-    // The entity's flags (their table is somewhere else).
-    TUINT GetFlags() const { return m_pFlags->m_uFlags; }
-    TBOOL IsFlagged(TUINT a_uiFlag) const { return (m_pFlags->m_uFlags & a_uiFlag) != 0; }
+    // The entity's flags (their table is somewhere else). Read as a plain
+    // number: through the struct ProDG schedules the code around it
+    // differently from the original.
+    TUINT GetFlags() const { return *(TUINT *)m_pFlags; }
+    TBOOL IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
     // What its collision queries look for.
     TINT GetCollisionMask() const { return m_iUnk60; }
 

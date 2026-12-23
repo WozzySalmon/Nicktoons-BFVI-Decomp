@@ -5,7 +5,7 @@
 
 class TUnkObj {
 public:
-    void Unk7F0D2400(TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk3) __asm__("fn_7F0D2400");
+    void Unk7F0D2400(TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk3) __asm__("FaceEnemyPredictedPosition__15AEnemyBehaviourfiP11ACharEntity");
 };
 
 #endif

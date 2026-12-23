@@ -5,6 +5,7 @@
 #include "toshi/TVector4.h"
 
 class AVisibleEntity;
+class TObject;
 class TUnk7F082750;
 struct AIMoveGoal_t;
 
@@ -32,6 +33,7 @@ public:
     void Unk7F0C000C(const TVector4 &a_rcVec) __asm__("fn_7F0C000C");
 
     // Not while the motor moves the entity.
+    const TVector4 &GetVelocity() const { return m_oVec30; }
     void SetFacing(const TVector4 &a_rcFacing) { m_oVec290 = a_rcFacing; }
     TFLOAT GetCurrentSpeed() const { return m_fUnk280; }
     const TVector4 &GetDesiredFacing() const { return m_oVec2A0; }
@@ -43,7 +45,9 @@ public:
     TUINT8 m_aUnk44[4];
     TINT m_iUnk48;
     TFLOAT m_fUnk4C;
-    TUINT8 m_aUnk50[0x230];
+    TUINT8 m_aUnk50[0x10];
+    TObject *m_pGroundObject; // 0x60: what it stands on
+    TUINT8 m_aUnk64[0x21C];
     TFLOAT m_fUnk280;     // 0x280: the current speed
     TUINT8 m_aUnk284[0xc];
     TVector4 m_oVec290;

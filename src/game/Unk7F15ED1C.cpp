@@ -116,7 +116,7 @@ AAIBehaviour::Enemy *AAIBehaviour::GetClosestEnemyNode(TBOOL a_bCurrent)
     return pClosest;
 }
 
-TFLOAT AAIBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDistance)
+TFLOAT AAIBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDistance, TFLOAT a_fMaxFrustration)
 {
     return TMath::Max(0.0f, 1.0f - a_pEnemy->m_fDistance / a_fMaxDistance);
 }
@@ -318,10 +318,10 @@ TBOOL AAIBehaviour::GetOptimalAttackPosition(TVector4 &a_rvOutPosition)
     return TTRUE;
 }
 
-TBOOL AAIBehaviour::Unk7F15FBAC() const
+TBOOL AAIBehaviour::HasEnemies() const
 {
     TBOOL bSet = TTRUE;
-    if (!(m_uiFlags & FLAG_Unk2))
+    if (!(m_uiFlags & FLAG_HasEnemies))
         bSet = TFALSE;
     return bSet;
 }

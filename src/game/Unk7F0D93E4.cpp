@@ -128,9 +128,9 @@ public:
     virtual ~TUnk7F15ED1C();
 };
 
-class TUnk7F0CF19C : public TUnk7F15ED1C {
+class AEnemyBehaviour : public TUnk7F15ED1C {
 public:
-    virtual ~TUnk7F0CF19C();
+    virtual ~AEnemyBehaviour();
 
     TUINT8 m_aUnk0C[0x14];
     TINT m_iUnk20;
@@ -139,11 +139,11 @@ public:
     TINT m_iUnkE4;
     TUINT8 m_aUnkE8[8];
 
-    TBOOL Unk7F0D0668() __asm__("fn_7F0D0668");
-    ASandMonster *Unk7F0D26D4() const __asm__("fn_7F0D26D4");
+    TBOOL Unk7F0D0668() __asm__("Unk7F0D0668__15AEnemyBehaviour");
+    ASandMonster *Unk7F0D26D4() const __asm__("GetEnemyOwner__15AEnemyBehaviour");
 };
 
-class TUnk7F0DA858 : public TUnk7F0CF19C {
+class TUnk7F0DA858 : public AEnemyBehaviour {
 public:
     virtual ~TUnk7F0DA858();
 
@@ -152,8 +152,8 @@ public:
     virtual void UnkSlot03();
     virtual void UnkSlot04();
     virtual void UnkSlot05();
-    virtual void UnkSlot06(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0D02F0");
-    virtual void UnkSlot07() __asm__("fn_7F0D04EC");
+    virtual void UnkSlot06(TINT a_iUnk, TBOOL a_bUnk) __asm__("OnScheduleFinished__15AEnemyBehaviourii");
+    virtual void UnkSlot07() __asm__("SelectSchedule__15AEnemyBehaviour");
     virtual void UnkSlot08();
     virtual void UnkSlot09();
     virtual void UnkSlot10();
@@ -186,7 +186,7 @@ public:
     virtual TUINT32 UnkSlot37() const = 0;
     virtual TUINT32 UnkSlot38() const = 0;
     virtual void UnkSlot39(TFLOAT *a_p0, TFLOAT *a_p1, TFLOAT *a_p2,
-                           TFLOAT *a_p3, TFLOAT *a_p4, TFLOAT *a_p5) __asm__("fn_7F0D26DC");
+                           TFLOAT *a_p3, TFLOAT *a_p4, TFLOAT *a_p5) __asm__("GetThreatFactors__15AEnemyBehaviourPfN51");
     virtual void UnkSlot40();
     virtual void UnkSlot41();
     virtual void UnkSlot42() = 0;

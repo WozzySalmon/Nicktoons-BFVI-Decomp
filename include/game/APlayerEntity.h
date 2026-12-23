@@ -10,6 +10,12 @@ class TVector4;
 // order, is in game/Unk7F0FEF50.cpp.
 class APlayerEntity : public ACharEntity {
 public:
+    struct TUnk95 {
+        TUINT8 m_aUnk00[0x68];
+        TINT m_iUnk68;
+        TINT m_iUnk6C;
+    };
+
     void Unk7F0FF9CC(TINT a_iState) __asm__("Unk7F0FF9CC__13APlayerEntity");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     void Unk7F0C23A4(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
@@ -36,8 +42,6 @@ public:
     TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
     static TClass ms_oClass;
 
-    virtual void Unk49();
-    virtual void Unk50();
     virtual void Unk51();
     virtual void Unk52();
     virtual void Unk53();
@@ -84,11 +88,26 @@ public:
     virtual void Unk93();
     // Can it be hit (by a_iType) now?
     virtual TBOOL Unk94(TINT a_iType);
+    // The numbers of its states.
+    virtual const TUnk95 *Unk95();
+
+    // Is it in one of the two states where enemies see it all the time?
+    TBOOL IsInUnk68State() TSTRIPPED;
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
     TUINT8 m_aUnk170[0x340];
     TINT m_iUnk4B0; // 0x4B0
 };
+
+inline TBOOL APlayerEntity::IsInUnk68State()
+{
+    const TUnk95 *pStates = Unk95();
+    TINT iState = m_iUnk0C;
+    TBOOL bIn = TFALSE;
+    if (pStates->m_iUnk68 == iState || pStates->m_iUnk6C == iState)
+        bIn = TTRUE;
+    return bIn;
+}
 
 #endif

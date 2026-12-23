@@ -29,14 +29,17 @@ public:
     virtual TINT Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
     virtual void HandleTaskFailed(TINT a_eTask);
     virtual void HandleTaskFinished(TINT a_eTask, TBOOL a_bScheduleDone);
+    virtual TINT Unk7F0C4A54() __asm__("Unk7F0C4A54__11ACharEntity");
+    virtual TBOOL IsDead() __asm__("Unk7F0C4A5C__11ACharEntity");
 
     // Being hit: the kind and the direction (made level and normalised).
     void Unk7F0C33F0(TINT a_iUnk, const TVector4 &a_rcDirection) __asm__("fn_7F0C33F0");
     void StartInvalidTask() __asm__("fn_7F0C3D70");
+    TVector4 GetEyePosition() __asm__("fn_7F0C4204");
 
     TUINT8 m_aUnk90[0x90];
     TINT m_iUnk120;                                  // 0x120
-    TINT m_iUnk124;                                  // 0x124
+    TINT m_iHealth;                                  // 0x124
     TUINT8 m_aUnk128[0x4];
     TINT m_iTurnFlags;                               // 0x12C
     TUINT8 m_aUnk130[0x4];

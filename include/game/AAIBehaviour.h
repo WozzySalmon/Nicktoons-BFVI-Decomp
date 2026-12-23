@@ -24,7 +24,8 @@ public:
 
     // m_uiFlags
     enum {
-        FLAG_Unk2 = 2,
+        FLAG_EnemyInSight = 1,
+        FLAG_HasEnemies = 2,  // m_oEnemies isn't empty
         FLAG_BeenAttacked = 4 // just been attacked (JustBeenAttacked)
     };
 
@@ -73,14 +74,15 @@ public:
     virtual TBOOL EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, TUnk7F082750 *a_pIgnore, TINT a_iUnk);
     virtual void UpdateMemory(TFLOAT a_fDeltaTime);
     virtual TBOOL CustomizedUpdateEnvironment(TINT a_iUnk) { return TFALSE; }
-    virtual void Unk7F15FE20() {}
+    // Told of each known enemy that is in sight.
+    virtual void OnEnemyInSight(Enemy *a_pEnemy) {}
     virtual void JustBeenAttacked(ABaseEntity *a_pAttacker);
     virtual void BeenAttackedTimedout();
     virtual ACollisionFunctor *GetLOSCollisionFunctor() { return TNULL; }
     virtual TFLOAT GetLOSMemoryTime() { return 2.0f; }
     virtual TFLOAT GetAttackedTimeOut() { return 0.3f; }
     virtual TFLOAT GetBeenAttackedTime() { return 3.5f; }
-    virtual TFLOAT CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDistance);
+    virtual TFLOAT CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDistance, TFLOAT a_fMaxFrustration);
     virtual void AddedNewEnemy(Enemy *a_pEnemy) {}
     virtual TBOOL GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
     virtual TBOOL GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
@@ -115,7 +117,7 @@ public:
     // The point at the optimal attack range from the selected enemy, on the
     // owner's side.
     TBOOL GetOptimalAttackPosition(TVector4 &a_rvOutPosition);
-    TBOOL Unk7F15FBAC() const;
+    TBOOL HasEnemies() const;
 
     ABaseEntity *GetSelectedEnemy() const TSTRIPPED;
 

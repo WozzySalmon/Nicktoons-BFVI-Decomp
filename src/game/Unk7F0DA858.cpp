@@ -3,7 +3,7 @@
 #include <new>
 #include "game/TUnk7F0DA858.h"
 
-TUnk7F0DA858::TUnk7F0DA858() : TUnk7F0CF19C() {}
+TUnk7F0DA858::TUnk7F0DA858() : AEnemyBehaviour() {}
 
 TUnk7F0DA858::~TUnk7F0DA858() {}
 

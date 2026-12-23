@@ -202,6 +202,18 @@ typename T2DList<T>::Iterator T2DList<T>::End() const
 }
 
 template <class T>
+typename T2DList<T>::Iterator T2DList<T>::RBegin() const
+{
+    return Iterator(m_oRoot.m_pPrev);
+}
+
+template <class T>
+typename T2DList<T>::Iterator T2DList<T>::REnd() const
+{
+    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+}
+
+template <class T>
 typename T2DList<T>::Iterator T2DList<T>::InsertAfter(Iterator a_itWhere, T *a_pItem)
 {
     a_pItem->InsertAfter(a_itWhere.m_pNode);
