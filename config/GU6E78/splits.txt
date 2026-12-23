@@ -2307,12 +2307,16 @@ game/Unk7F10F4CC.cpp:
 	.sdata2     start:0x80136BC4 end:0x80136BE4
 
 game/Unk7F110A9C.cpp:
-	.vmtext     start:0x7F110A9C end:0x7F111BDC
+	.vmtext     start:0x7F110A9C end:0x7F110EAC
+	.rodata     start:0x80062598 end:0x80062728
+	.sdata      start:0x80135594 end:0x80135598 align:4
+
+game/Unk7F110EAC.cpp:
+	.vmtext     start:0x7F110EAC end:0x7F111BDC
 	.ctors      start:0x7F1EB4E8 end:0x7F1EB4EC
 	.dtors      start:0x7F1EB9F8 end:0x7F1EB9FC
-	.rodata     start:0x80062598 end:0x80062D90
+	.rodata     start:0x80062728 end:0x80062D90
 	.bss        start:0x800CE004 end:0x800CE034 align:4
-	.sdata      start:0x80135594 end:0x80135598 align:4
 
 game/Unk7F111BDC.cpp:
 	.vmtext     start:0x7F111BDC end:0x7F112FAC

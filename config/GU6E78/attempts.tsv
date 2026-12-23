@@ -12615,3 +12615,6 @@ GetMaxEnergy__17TUnk7F10E30CEntry	game/Unk7F0FE0AC	7F0FED50	claude	2026-12-23	ma
 GetCheat__17TUnk7F10E30CEntryi	game/Unk7F0FE0AC	7F0FEDD8	claude	2026-12-23	matched	written from the disassembly with the full class
 SetCheat__17TUnk7F10E30CEntryii	game/Unk7F0FE0AC	7F0FEDF0	claude	2026-12-23	matched	written from the disassembly with the full class
 Remove__12TUnk7F10C694P11ABaseEntity	game/Unk7F10C694	7F10C7C8	claude	2026-12-23	matched	written from the disassembly with the full class
+__12TUnk7F110A9C	game/Unk7F110A9C	7F110A9C	claude	2026-12-23	matched	written from the disassembly with the full class
+_._12TUnk7F110A9C	game/Unk7F110A9C	7F110C3C	claude	2026-12-23	matched	written from the disassembly with the full class
+Tick__12TUnk7F110A9Cf	game/Unk7F110A9C	7F110CF8	claude	2026-12-23	matched	written from the disassembly with the full class
