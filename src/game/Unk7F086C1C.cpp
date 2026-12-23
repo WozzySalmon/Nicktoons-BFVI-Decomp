@@ -12,7 +12,7 @@
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F07A97C.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ALoadLevelState.h"
 #include "game/PoolBlocks.h"
 
@@ -197,11 +197,6 @@ public:
     TINT m_iUnk494;
 };
 
-class TUnk7F086D28 {
-public:
-    TBOOL Unk7F086CEC();
-};
-
 class TUnk80074360 {
 public:
     virtual void Unk0();
@@ -298,7 +293,7 @@ void ATerrainSection::Unk7F08EA48(TINT a_iValue)
     m_iUnk174 = a_iValue;
 }
 
-TBOOL TUnk7F086D28::Unk7F086CEC() { return TFALSE; }
+TBOOL ACollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject) { return TFALSE; }
 
 void TUnk7F086EB4::Unk7F087058(void *a_pPtr) { m_pUnk00 = a_pPtr; }
 

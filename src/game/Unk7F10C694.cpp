@@ -5,7 +5,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F07A97C.h"
+#include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk80135580.h"
 
@@ -115,9 +115,9 @@ public:
     void *m_pOwner;                     // 0x70
 };
 
-class TUnk7F10C694Filter : public TUnk7F07A97C {
+class TUnk7F10C694Filter : public ACollisionFunctor {
 public:
-    virtual TBOOL Unk6(void *a_pUnk) __asm__("fn_7F10D29C");
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject) __asm__("fn_7F10D29C");
 
     void *m_pUnk4;  // 0x04
 };
@@ -191,7 +191,7 @@ void TUnk7F10C694::Unk7F10D020()
 {
 }
 
-TBOOL TUnk7F10C694Filter::Unk6(void *a_pUnk)
+TBOOL TUnk7F10C694Filter::HitIgnorableObject(TUnk7F082750 *a_pObject)
 {
-    return m_pUnk4 == a_pUnk;
+    return m_pUnk4 == a_pObject;
 }

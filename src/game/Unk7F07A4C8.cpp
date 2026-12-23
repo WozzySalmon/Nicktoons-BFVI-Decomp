@@ -2,7 +2,7 @@
 #include "toshi/T2DList.h"
 #include "game/TUnk7F077878.h"
 #include "game/TUnk7F07A048.h"
-#include "game/TUnk7F07A97C.h"
+#include "game/ACollisionFunctor.h"
 
 template <>
 T2DList<TUnk7F07A048>::Iterator T2DList<TUnk7F07A048>::Begin() const
@@ -27,16 +27,16 @@ template void T2DList<TUnk7F07A048>::InsertAfter(TUnk7F07A048 *);
 
 void TUnk7F077878::Unk7F07A8F4(TUINT32 a_uiVal) { m_uiUnk00 = a_uiVal; }
 
-TINT TUnk7F07A97C::Unk0() { return 0; }
+TBOOL ACollisionFunctor::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return TFALSE; }
 
-TINT TUnk7F07A97C::Unk1() { return 0; }
+TBOOL ACollisionFunctor::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
 
-TINT TUnk7F07A97C::Unk2() { return 0; }
+TBOOL ACollisionFunctor::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
 
-TINT TUnk7F07A97C::Unk3() { return 0; }
+TBOOL ACollisionFunctor::PreFilterAABBPoly(const TVector4 &a_rcNormal) { return TFALSE; }
 
-TINT TUnk7F07A97C::Unk4() { return 0; }
+TBOOL ACollisionFunctor::HitNonSolidObject(TUnk7F082750 *a_pObject) { return TFALSE; }
 
-void TUnk7F07A97C::Unk5() {}
+void ACollisionFunctor::HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) {}
 
-void TUnk7F07A97C::Unk7() {}
+void ACollisionFunctor::AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance) {}

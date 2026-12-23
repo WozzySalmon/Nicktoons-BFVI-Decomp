@@ -5,6 +5,7 @@
 #include "toshi/TVector4.h"
 
 class AVisibleEntity;
+class TUnk7F082750;
 struct AIMoveGoal_t;
 
 // An AI character's ground motor (OpenToshi's AGndMotorComponent), 0x400
@@ -14,6 +15,9 @@ public:
     TUnk7F0BE9A4(void *a_pOwner) __asm__("fn_7F0BE9A4");
     virtual ~TUnk7F0BE9A4();
 
+    // Can a character stand on the object (OpenToshi's
+    // IsStandableCollisionObject)?
+    static TBOOL Unk7F0C1964(TUnk7F082750 *a_pObject, const TVector4 &a_rcUnk) __asm__("fn_7F0C1964");
     void StopImmediate() __asm__("fn_7F0C08B0");
     TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) __asm__("fn_7F0C10C0");
     AVisibleEntity *Unk7F0C1A90() const __asm__("fn_7F0C1A90");
@@ -22,6 +26,7 @@ public:
     void Unk7F0C0690(TFLOAT a_fDelta) __asm__("fn_7F0C0690");
     void Unk7F0C1148(const TVector4 &a_rcVec) __asm__("fn_7F0C1148");
     void Unk7F0C1170(const TVector4 &a_rcVec) __asm__("fn_7F0C1170");
+    // The gravity (OpenToshi's GetGravity).
     TFLOAT Unk7F0C1214() __asm__("fn_7F0C1214");
     void Unk7F0C11A0(const TVector4 &a_rcDirection, TBOOL a_bNormalise, TFLOAT a_fUnk2B0, TFLOAT a_fUnk2B4) __asm__("fn_7F0C11A0");
     void Unk7F0C000C(const TVector4 &a_rcVec) __asm__("fn_7F0C000C");

@@ -43,4 +43,13 @@ public:
     TStack<TUnk7F07B414Hits *, 32> m_oInUse; // 0x84
 };
 
+class ACollisionFunctor;
+class TUnk7F082750;
+
+// A box moving along a_rcDirection against the hits of a pool: the object it
+// hits, with the distance (the range goes in) and the normal.
+TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+                          TFLOAT &a_rfDistance, TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal,
+                          TFLOAT a_fUnk, TUINT &a_ruiUnk, TFLOAT &a_rfUnk) __asm__("fn_7F07BB60");
+
 #endif

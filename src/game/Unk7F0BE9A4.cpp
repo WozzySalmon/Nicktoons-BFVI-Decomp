@@ -101,14 +101,14 @@ public:
 
 class TUnk7F086D28 {
 public:
-    virtual TINT Unk0(const TVector4 &a_rcVec, void *a_pUnk) __asm__("Unk0__12TUnk7F07A97C");
-    virtual bool Unk1(const TVector4 &a_rcVec) __asm__("Unk1__12TUnk7F07A97C");
-    virtual TBOOL Unk2(const TVector4 &a_rcVec) __asm__("Unk2__12TUnk7F07A97C");
-    virtual TBOOL Unk3(const TVector4 &a_rcVec) __asm__("Unk3__12TUnk7F07A97C");
+    virtual TINT Unk0(const TVector4 &a_rcVec, void *a_pUnk) __asm__("PreFilterSweptAABBPoly__17ACollisionFunctorRC8TVector4PC8TVector4");
+    virtual bool Unk1(const TVector4 &a_rcVec) __asm__("PreFilterSweptSpherePoly__17ACollisionFunctorRC8TVector4");
+    virtual TBOOL Unk2(const TVector4 &a_rcVec) __asm__("PreFilterSpherePoly__17ACollisionFunctorRC8TVector4");
+    virtual TBOOL Unk3(const TVector4 &a_rcVec) __asm__("PreFilterAABBPoly__17ACollisionFunctorRC8TVector4");
     virtual TINT Unk4(TINT a_iId);
     virtual void Unk5(const TString8 &a_rName, TINT a_iUnk);
-    virtual TBOOL Unk6() __asm__("Unk7F086CEC__12TUnk7F086D28");
-    virtual void Unk7() __asm__("Unk7__12TUnk7F07A97C");
+    virtual TBOOL Unk6() __asm__("HitIgnorableObject__17ACollisionFunctorP12TUnk7F082750");
+    virtual void Unk7() __asm__("AABBSweptHitPoly__17ACollisionFunctorPC8TVector4f");
 };
 
 class TUnk7F0C1BE8 : public TUnk7F086D28 {

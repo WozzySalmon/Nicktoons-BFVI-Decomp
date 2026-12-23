@@ -11,7 +11,7 @@
 #include "game/AStaticCVars.h"
 #include "game/GameWorld.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F07A97C.h"
+#include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk80196104.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -771,10 +771,9 @@ public:
 extern const TFLOAT g_fProbeGroundCos __asm__("lbl_80136C44");
 
 // The link builder's ground search: only floors flatter than 50 degrees.
-class AAINetworkGroundFilter : public TUnk7F07A97C {
+class AAINetworkGroundFilter : public ACollisionFunctor {
 public:
-    virtual TBOOL Unk3(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
-    virtual TBOOL Unk6(void *a_pUnk) __asm__("Unk7F086CEC__12TUnk7F086D28");
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
 };
 
 void AAINetwork::Unk7F150914()

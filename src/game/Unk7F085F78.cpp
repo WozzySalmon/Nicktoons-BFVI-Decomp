@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
-#include "game/TUnk7F07A97C.h"
+#include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07DB04.h"
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
@@ -17,7 +17,7 @@ extern TUnk7F07DB04 *lbl_80135258;
 
 TINT fn_7F07C420(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
                  const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
-                 TINT a_i1, TUnk7F07A97C *a_pObj, TINT a_i2, TINT a_i3, TUINT32 a_i4)
+                 TINT a_i1, ACollisionFunctor *a_pObj, TINT a_i2, TINT a_i3, TUINT32 a_i4)
     __asm__("fn_7F07C420");
 
 class AOBBTests : public TObject {
@@ -32,10 +32,10 @@ public:
     TUnk7F082750 *m_pUnk;
 };
 
-class TUnk7F086BAC : public TUnk7F07A97C {
+class TUnk7F086BAC : public ACollisionFunctor {
 public:
     TUnk7F086BAC(void *a_pUnk) : m_pUnk4(a_pUnk) {}
-    virtual TBOOL Unk6(void *a_pUnk);
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
 
     void *m_pUnk4;
 };
@@ -229,7 +229,7 @@ TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateT
                        AOBBTests::InitialiseClass, AOBBTests::DeinitialiseClass, 0x0,
                        sizeof(AOBBTests), 4);
 
-inline TBOOL TUnk7F086BAC::Unk6(void *a_pUnk)
+inline TBOOL TUnk7F086BAC::HitIgnorableObject(TUnk7F082750 *a_pObject)
 {
-    return a_pUnk != m_pUnk4;
+    return a_pObject != m_pUnk4;
 }

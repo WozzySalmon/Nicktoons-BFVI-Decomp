@@ -55,6 +55,8 @@ public:
 
     const TVector4 &GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
     const TVector4 &GetHalfSize() const { return m_oVec50; }
+    // What its collision queries look for.
+    TINT GetCollisionMask() const { return m_iUnk60; }
 
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
 
