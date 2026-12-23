@@ -9880,3 +9880,15 @@ Unk7F0C29C0__17ASandGruntMissilei	game/Unk7F0DBA30	7F0DBE88	claude	2026-12-23	ma
 StartStatesForTask__17ASandGruntMissilei	game/Unk7F0DBA30	7F0DBF74	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 UpdateCurrentStateTask__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DBFB8	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 InitRecoilState__17ASandGruntMissile	game/Unk7F0DBA30	7F0DC1B4	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+Unk7F0C211C__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBB1C	claude	2026-12-23	matched	real AEnemy subclass
+UpdateProjectile__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBD04	claude	2026-12-23	matched	real AEnemy subclass
+InitIdleState__17ASandGruntMissile	game/Unk7F0DBA30	7F0DBFEC	claude	2026-12-23	matched	real AEnemy subclass
+UpdateIdleState__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DC01C	claude	2026-12-23	matched	real AEnemy subclass
+UpdateAttackState__17ASandGruntMissilef	game/Unk7F0DBA30	7F0DC0F4	claude	2026-12-23	matched	real AEnemy subclass
+ThrowProjectile__17ASandGruntMissile	game/Unk7F0DBA30	7F0DC2A0	claude	2026-12-23	matched	real AEnemy subclass
+SetupProjectile__17ASandGruntMissile	game/Unk7F0DBA30	7F0DC524	claude	2026-12-23	matched	real AEnemy subclass
+__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E06E8	claude	2026-12-23	matched	real AEnemy subclass
+Unk7F0C211C__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E075C	claude	2026-12-23	matched	real AEnemy subclass
+CreateBehaviour__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E0888	claude	2026-12-23	matched	real AEnemy subclass
+CreateSchedule__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E08D0	claude	2026-12-23	matched	real AEnemy subclass
+HitMelee__19AVolcanicGruntMelee	game/Unk7F0E0678	7F0E0918	claude	2026-12-23	matched	real AEnemy subclass

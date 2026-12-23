@@ -1,5 +1,6 @@
 // Unit 0x7F0DBA30-0x7F0DC700: ASandGruntMissile.
 #include <new>
+#include "toshi/TTextureNames.h"
 #include "game/AEnemyBehaviour.h"
 #include "game/AEntityModelComponent.h"
 #include "game/AModelInstance.h"

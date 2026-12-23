@@ -12,6 +12,7 @@ struct AVolcanicGruntMeleeData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeMax; // 0x8C
     TFLOAT m_fAttackRangeOptimal; // 0x90
     TFLOAT m_fAttackRecoverTime; // 0x94
+    TFLOAT m_fAttackMinDot; // 0x98
 };
 
 // Its behaviour (code in game/Unk7F0E0B0C.cpp).

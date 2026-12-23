@@ -1,84 +1,63 @@
-// Registers class AVolcanicGruntMelee.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0E0678-0x7F0E0B0C: AVolcanicGruntMelee.
 #include <new>
-#include "toshi/TObject.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/AVolcanicGruntMelee.h"
+#include "game/AVolcanicGruntMeleeBehaviour.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModelManager.h"
 
-class ASandGruntMelee : public TObject {
-public:
-    virtual ~ASandGruntMelee();
-    static TClass ms_oClass;
-};
+extern TModelManager *lbl_80135124;
 
-class TUnk7F0E0980;
+TDEFINE_CLASS(AVolcanicGruntMelee, ASandGruntMelee, 0x10000, 16);
 
-class TUnk7F0E09A0 {
-public:
-    TUINT8 m_aUnk00[0x4];
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    TUINT8 m_aUnk0C[0x4];
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TUINT8 *m_pUnk20;
-    TUINT8 m_aUnk24[0x18];
-    TFLOAT m_fUnk3C;
-    TUINT8 m_aUnk40[0x8];
-    TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[0x20];
-    TINT m_iUnk6C;
-};
-
-class TUnk7F0E0980 {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F0E09A0 *m_pUnk14;
-};
-
-class AVolcanicGruntMelee : public ASandGruntMelee {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AVolcanicGruntMelee();
-
-    AVolcanicGruntMelee() __asm__("fn_7F0E06E8");
-
-    virtual TINT Unk7F0E0980();
-    virtual TINT Unk7F0E0990();
-    virtual TFLOAT Unk7F0E09A0();
-    virtual TFLOAT Unk7F0E09B0();
-    virtual TFLOAT Unk7F0E09C0();
-    virtual TINT Unk7F0E09D0();
-    virtual TFLOAT Unk7F0E09E0();
-    virtual TFLOAT Unk7F0E09F0();
-    virtual TFLOAT Unk7F0E0A00();
-    virtual TINT Unk7F0E0AAC();
-
-    TUINT8 m_aUnk04[0x74];
-    TUnk7F0E0980 *m_pUnk78;
-    TUINT8 m_aUnk7C[0x1b4];
-};
-
-TClass *AVolcanicGruntMelee::GetClass() const { return &ms_oClass; }
-TObject *AVolcanicGruntMelee::CreateTObject() { return (TObject *)new AVolcanicGruntMelee(); }
-TObject *AVolcanicGruntMelee::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVolcanicGruntMelee(); }
-void AVolcanicGruntMelee::InitialiseClass() {}
-void AVolcanicGruntMelee::DeinitialiseClass() {}
-TClass AVolcanicGruntMelee::ms_oClass("AVolcanicGruntMelee", &ASandGruntMelee::ms_oClass, AVolcanicGruntMelee::CreateTObject, AVolcanicGruntMelee::CreateTObjectInPlace,
-                       AVolcanicGruntMelee::InitialiseClass, AVolcanicGruntMelee::DeinitialiseClass, 0x10000,
-                       sizeof(AVolcanicGruntMelee), 16);
+AVolcanicGruntMelee::AVolcanicGruntMelee()
+{
+    m_iUnk210 = 0;
+}
 
 AVolcanicGruntMelee::~AVolcanicGruntMelee() {}
 
-TINT AVolcanicGruntMelee::Unk7F0E0980() { return m_pUnk78->m_pUnk14->m_iUnk04; }
-TINT AVolcanicGruntMelee::Unk7F0E0990() { return m_pUnk78->m_pUnk14->m_iUnk08; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09A0() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09B0() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09C0() { return m_pUnk78->m_pUnk14->m_fUnk10; }
-TINT AVolcanicGruntMelee::Unk7F0E09D0() { return (TINT)m_pUnk78->m_pUnk14->m_pUnk20; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09E0() { return m_pUnk78->m_pUnk14->m_fUnk48; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E09F0() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TFLOAT AVolcanicGruntMelee::Unk7F0E0A00() { return m_pUnk78->m_pUnk14->m_fUnk3C * m_pUnk78->m_pUnk14->m_fUnk3C; }
-TINT AVolcanicGruntMelee::Unk7F0E0AAC() { return 7; }
+void AVolcanicGruntMelee::Unk7F0C211C()
+{
+    AEnemy::Unk7F0C211C();
+    m_iLeftFistNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_L_Fist");
+    m_iRightFistNode = Unk7F0C2918()->m_pModelInstance->GetNode("Locator_R_Fist");
+    m_pLeftFist = lbl_80135124->CreateModelInstance("volcanicgrunt_L_fist.trb", 1);
+    m_pRightFist = lbl_80135124->CreateModelInstance("volcanicgrunt_R_fist.trb", 1);
+}
 
+void AVolcanicGruntMelee::Unk7F0C27F8()
+{
+    AEnemy::Unk7F0C27F8();
+    Unk7F0C2284(*GetData()->m_pvHalfSize);
+}
+
+void AVolcanicGruntMelee::CreateBehaviour() { m_pBehaviour = new AVolcanicGruntMeleeBehaviour(this); }
+
+void AVolcanicGruntMelee::CreateSchedule() { m_pSchedule = new AVolcanicGruntMeleeSchedule(this); }
+
+void AVolcanicGruntMelee::HitMelee()
+{
+    CheckMeleeCollision(0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, 6, 34, GetData()->m_iAttackDamage,
+                        GetData()->m_iAttackRecoil, GetHalfSize().y * 2.0f, 0.0f);
+}
+
+const TCHAR *AVolcanicGruntMelee::GetModelName() { return GetData()->m_szModelName; }
+TINT AVolcanicGruntMelee::GetMaxLife() { return GetData()->m_iMaxLife; }
+TFLOAT AVolcanicGruntMelee::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }
+TFLOAT AVolcanicGruntMelee::GetRunSpeed() { return GetData()->m_fRunSpeed; }
+TFLOAT AVolcanicGruntMelee::GetVisualRange() { return GetData()->m_fVisualRange; }
+TINT AVolcanicGruntMelee::GetMaxTasks() { return GetData()->m_iMaxTasks; }
+TFLOAT AVolcanicGruntMelee::GetWidthScale() { return GetData()->m_fWidthScale; }
+TFLOAT AVolcanicGruntMelee::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
+TFLOAT AVolcanicGruntMelee::GetLeaderRange() { return GetData()->m_fLeaderRange * GetData()->m_fLeaderRange; }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AVolcanicGruntMelee_Stripped()
+{
+    return -1.0f;
+}
+
+inline TINT AVolcanicGruntMelee::GetSquad() { return 7; }
