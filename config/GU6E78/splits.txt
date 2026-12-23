@@ -420,7 +420,7 @@ game/Unk7F037874.cpp:
 	.rodata     start:0x80048438 end:0x80048650
 	.bss        start:0x800CB030 end:0x800CB0C0
 
-game/Unk7F037D68.cpp:
+game/ASkinShaderHAL.cpp:
 	.vmtext     start:0x7F037D68 end:0x7F039B30
 	.ctors      start:0x7F1EB284 end:0x7F1EB288
 	.dtors      start:0x7F1EB7D4 end:0x7F1EB7D8

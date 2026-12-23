@@ -601,7 +601,7 @@ config.libs = [
             Object(Matching, "game/Unk7F0366B4.cpp"),
             Object(Matching, "game/Unk7F037284.cpp"),
             Object(Matching, "game/Unk7F037874.cpp"),
-            Object(NonMatching, "game/Unk7F037D68.cpp"),
+            Object(Matching, "game/ASkinShaderHAL.cpp"),
             Object(Matching, "game/Unk7F039B30.cpp"),
             Object(Matching, "game/AWorldShaderHAL.cpp"),
             Object(Matching, "game/Unk7F03C004.cpp"),

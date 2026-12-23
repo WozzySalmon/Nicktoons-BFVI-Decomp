@@ -1,0 +1,39 @@
+#ifndef GAME_ASKINMATERIALHAL_H
+#define GAME_ASKINMATERIALHAL_H
+
+#include "game/ASkinShader.h"
+
+class TOrderTable;
+
+// The GameCube version of the skin shader's material (0x90 bytes). Code in
+// game/ASkinShaderHAL.cpp.
+class ASkinMaterialHAL : public ASkinMaterial {
+    TDECLARE_CLASS();
+
+public:
+    ASkinMaterialHAL();
+    virtual void OnDestroy();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual TBOOL Create(BLENDMODE a_eBlendMode);
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iUnk);
+    virtual void Unk7F037CEC(TINT a_iUnk, TINT a_iIndex) { m_abUnk75[a_iIndex] = 1; }
+
+    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
+    // The order table of a blended material, from its flags.
+    void SetBlendOrderTable();
+
+    TBOOL IsFlag(TUINT32 a_uiFlag) const TSTRIPPED;
+
+    TFLOAT m_aUnk54[4];         // 0x54
+    TFLOAT m_aUnk64[4];         // 0x64
+    TUINT8 m_uiAlphaReference;  // 0x74
+    TUINT8 m_abUnk75[4];        // 0x75
+    TUINT8 m_aUnk79[3];         // 0x79
+    TOrderTable *m_pOrderTable; // 0x7C
+    TINT m_aiUnk80[4];          // 0x80: how each stage is mixed
+};
+
+inline TBOOL ASkinMaterialHAL::IsFlag(TUINT32 a_uiFlag) const { return (m_eFlags & a_uiFlag) != 0; }
+
+#endif

@@ -83,6 +83,16 @@ void fn_8003EC28(const TUnk30 *a_pMatrix, TINT a_i0, TINT a_i1) __asm__("fn_8003
 void fn_8003AD78(TINT a_i0, const void *a_pData, TINT a_i1) __asm__("fn_8003AD78");
 void fn_8003ADBC() __asm__("fn_8003ADBC");
 void fn_80013F34(void *a_pData, TUINT32 a_uiSize) __asm__("fn_80013F34");
+void fn_80013F64(void *a_pData, TUINT32 a_uiSize) __asm__("fn_80013F64");
+void fn_8003EBA4(const TUnk30 *a_pMatrix, TINT a_iIndex) __asm__("fn_8003EBA4");
+void fn_8001F00C(const TUnk30 *a_pMatrix, TUnk30 *a_pOut) __asm__("fn_8001F00C");
+// A light of GX.
+struct GXLightObj {
+    TUINT32 m_auiUnk[0x10];
+};
+void fn_8003C6D8(GXLightObj *a_pLight, GXColor a_oColour) __asm__("fn_8003C6D8");
+void fn_8003C6C8(GXLightObj *a_pLight, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8003C6C8");
+void fn_8003C6E4(const GXLightObj *a_pLight, TINT a_iLight) __asm__("fn_8003C6E4");
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 
 #endif

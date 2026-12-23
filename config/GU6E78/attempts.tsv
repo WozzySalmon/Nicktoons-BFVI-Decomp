@@ -11157,3 +11157,16 @@ Unk24__15AWorldShaderHAL	game/AWorldShaderHAL	7F03BF54	claude	2026-12-23	matched
 _._17AWorldMaterialHAL	game/AWorldShaderHAL	7F03BF58	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 Unk7F039FC4__17AWorldMaterialHALi	game/AWorldShaderHAL	7F03BF78	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 _._13AWorldMeshHAL	game/AWorldShaderHAL	7F03BF8C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+OnDestroy__14ASkinShaderHAL	game/ASkinShaderHAL	7F038094	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Flush__14ASkinShaderHAL	game/ASkinShaderHAL	7F03813C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetBlendOrderTable__16ASkinMaterialHAL	game/ASkinShaderHAL	7F0384AC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+PreRender__16ASkinMaterialHAL	game/ASkinShaderHAL	7F038550	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+PostRender__16ASkinMaterialHAL	game/ASkinShaderHAL	7F038E9C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F038EE4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Render__14ASkinShaderHALPv	game/ASkinShaderHAL	7F039050	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+AddLight__14ASkinShaderHALRC8TVector3f	game/ASkinShaderHAL	7F039A68	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetLight__14ASkinShaderHALiRC8TVector3f	game/ASkinShaderHAL	7F039A70	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+RemoveLight__14ASkinShaderHALi	game/ASkinShaderHAL	7F039A74	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk30__14ASkinShaderHAL	game/ASkinShaderHAL	7F039A78	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk31__14ASkinShaderHAL	game/ASkinShaderHAL	7F039A7C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F037CEC__16ASkinMaterialHALii	game/ASkinShaderHAL	7F039AA8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference

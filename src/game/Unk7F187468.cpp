@@ -23,7 +23,6 @@ void fn_8003EB0C(TFLOAT *a_pProjection) __asm__("fn_8003EB0C");
 void fn_8003EA80(const TFLOAT *a_pProjection) __asm__("fn_8003EA80");
 void fn_8003E9DC(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("fn_8003E9DC");
 void fn_8001EFE0(TUnk30 *a_pMatrix) __asm__("fn_8001EFE0");
-void fn_8003EBA4(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003EBA4");
 void fn_8003E6EC(TINT a_i0) __asm__("fn_8003E6EC");
 void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
 

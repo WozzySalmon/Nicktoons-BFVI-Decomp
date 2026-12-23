@@ -47,7 +47,6 @@ TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
 // matrices.
 void *fn_80028568(TUINT a_uiSize);
 void fn_800285D0(TUINT *a_puiLength);
-void fn_80013F64(void *a_pData, TUINT a_uiSize);
 void fn_8003D488();
 void fn_8003BCD4(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight);
 void fn_8003BD50(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
@@ -55,7 +54,6 @@ void fn_8003EDC4(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4
 void fn_8001F160(TFLOAT (*a_pMatrix)[4], TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear, TFLOAT a_fFar);
 void fn_8003E9DC(TFLOAT (*a_pMatrix)[4], TINT a_iType);
 void fn_8001EFE0(TUnk30 *a_pMatrix);
-void fn_8003EBA4(const TUnk30 *a_pMatrix, TINT a_iIndex);
 }
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");

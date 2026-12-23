@@ -3,31 +3,53 @@
 
 #include "game/ASkinShader.h"
 
-// A part of a skinned mesh (0x18 bytes).
+// How a vertex group follows the bones (0x10 bytes).
+struct TUnkMeshBones {
+    TUINT8 m_uiNumBones;  // 0x0
+    TUINT8 m_auiBones[3]; // 0x1
+    TFLOAT m_afWeights[3]; // 0x4
+};
+
+struct TUnkMeshBoneTable {
+    TINT16 m_iUnk0;          // 0x0
+    TINT16 m_iCount;         // 0x2
+    TUnkMeshBones *m_pBones; // 0x4
+};
+
+// A part of a skinned mesh (0x18 bytes): a display list and the matrices it
+// uses.
 class TUnkMeshEntry {
 public:
-    TUINT32 m_uiUnk00;
-    TUINT32 m_uiUnk04;
-    TUINT8 m_aUnk08[0x10];
+    void *m_pDisplayList;     // 0x0
+    TUINT32 m_uiSize;         // 0x4
+    TUINT8 m_aUnk08[4];       // 0x8
+    TUINT8 m_auiMatrices[12]; // 0xC: ends with 0xFF
 };
 
 // A "LOD%d_Mesh_%d" of a model file.
 class TUnkMeshData {
 public:
-    TUINT8 m_aUnk00[0xC];
-    TUnkMeshEntry *m_pEntries; // 0xC
-    TINT m_iCount;             // 0x10
-    const TCHAR *m_szMaterial; // 0x14
+    const void *m_pPositions;   // 0x0
+    const void *m_pNormals;     // 0x4: or the colours
+    const void *m_pTexCoords;   // 0x8
+    TUnkMeshEntry *m_pEntries;  // 0xC
+    TINT m_iCount;              // 0x10
+    const TCHAR *m_szMaterial;  // 0x14
+    TUnkMeshBoneTable *m_pBones; // 0x18
+    TUINT8 m_uiUnk1C;           // 0x1C
+    TUINT8 m_uiUnk1D;           // 0x1D: 0x80 when it has colours instead of normals
+    TUINT8 m_uiUnk1E;           // 0x1E: 0x80 when they have alpha
+    TUINT8 m_uiUnk1F;           // 0x1F
 };
 
 // The GameCube version of the skin shader's mesh (0x20 bytes). Code in
-// game/Unk7F037D68.cpp.
+// game/ASkinShaderHAL.cpp.
 class ASkinMeshHAL : public ASkinMesh {
     TDECLARE_CLASS();
 
 public:
     ASkinMeshHAL();
-    virtual TBOOL Render() __asm__("fn_7F038EE4");
+    virtual TBOOL Render();
     virtual void OnDestroy();
 
     TBOOL Unk7F0397D0(void *a_pData);
