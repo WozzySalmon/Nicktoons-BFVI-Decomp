@@ -43,6 +43,8 @@ public:
     TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083D00");
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
+    // The half size of the box around it.
+    const TVector4 &GetBounds() TSTRIPPED;
     // A box that isn't turned.
     TBOOL IsAxisAligned() const TSTRIPPED;
     void SetCenter(const TVector4 &a_rcCenter) TSTRIPPED;
@@ -91,6 +93,16 @@ inline const TVector4 &TUnk7F082750::GetHalfSize() const
 inline TBOOL TUnk7F082750::IsOriented() const
 {
     return m_uiFlags80 & FLAG_ORIENTED;
+}
+
+inline const TVector4 &TUnk7F082750::GetBounds()
+{
+    if (IsOriented()) {
+        if (m_uiFlags80 & FLAG_BOUNDS_DIRTY)
+            Unk7F085BBC();
+        return m_vBounds;
+    }
+    return m_vHalfSize;
 }
 
 inline TBOOL TUnk7F082750::IsAxisAligned() const

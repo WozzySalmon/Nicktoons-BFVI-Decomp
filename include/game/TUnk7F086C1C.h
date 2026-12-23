@@ -9,6 +9,7 @@ class TUnk7F0A7A5C;
 
 class TUnk7F086C1C {
 public:
+    TBOOL Unk7F089064(const TString8 &a_rcLevel, TINT a_iUnk) __asm__("fn_7F089064");
     void Unk7F08B2A8(const TString8 &a_rString) __asm__("fn_7F08B2A8");
     void Unk7F0883C0(const TCHAR *a_szName, ABaseEntity *a_pEntity) __asm__("fn_7F0883C0");
     void Unk7F08B1D4(const TString8 &a_rString) __asm__("fn_7F08B1D4");

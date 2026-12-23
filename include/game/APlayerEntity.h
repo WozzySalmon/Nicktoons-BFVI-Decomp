@@ -36,6 +36,7 @@ public:
     void Unk7F109DA8() __asm__("fn_7F109DA8");
     TBOOL Unk7F109F9C() __asm__("fn_7F109F9C");
     TINT Unk7F10A0DC(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F10A0DC");
+    TBOOL Unk7F10B16C(APlayerEntity *a_pOther, TINT a_iUnk) __asm__("fn_7F10B16C");
     TVector4 *Unk7F10B95C() __asm__("fn_7F10B95C");
     void Unk7F10BAA4(TINT a_iUnk) __asm__("fn_7F10BAA4");
     TVector4 Unk7F10BC6C() __asm__("fn_7F10BC6C");
@@ -50,7 +51,7 @@ public:
     virtual void Unk84(const TVector4 &a_rcPosition);
     virtual TINT Unk85();
     virtual TINT Unk86();
-    virtual void Unk87();
+    virtual void Unk87(TBOOL a_bUnk);
     virtual void Unk88();
     virtual void Unk89();
     virtual void Unk90();
@@ -68,7 +69,8 @@ public:
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
-    TUINT8 m_aUnk170[0x90];
+    TUINT8 m_aUnk170[0x80];
+    TVector4 m_vRespawnPoint;   // 0x1F0
     TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
     TUINT8 m_aUnk204[0x2AC];
     TINT m_iUnk4B0; // 0x4B0

@@ -1714,6 +1714,7 @@ game/Unk7F11F360.cpp:
 	.dtors      start:0x7F1EBA38 end:0x7F1EBA3C
 	.rodata     start:0x80066720 end:0x800668C8
 	.bss        start:0x800CE510 end:0x800CE540
+	.sbss       start:0x801362C4 end:0x801362CC align:4
 
 game/Unk7F120160.cpp:
 	.vmtext     start:0x7F120160 end:0x7F120690
