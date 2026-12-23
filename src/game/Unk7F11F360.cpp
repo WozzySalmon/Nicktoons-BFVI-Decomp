@@ -66,14 +66,8 @@ public:
     void UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime) __asm__("fn_7F11FB28");
     void UpdateRespawned(Victim *a_pVictim, TFLOAT a_fDeltaTime) __asm__("fn_7F11FE2C");
     void FreeVictims() __asm__("fn_7F11FE88");
-    TBOOL IsZoneFlag(TUINT a_uiFlag) const { return (m_uiZoneFlags & a_uiFlag) != 0; }
-    void SetActive(TBOOL a_bActive)
-    {
-        if (a_bActive)
-            m_uiZoneFlags |= FLAG_Active;
-        else
-            m_uiZoneFlags &= ~FLAG_Active;
-    }
+    TBOOL IsZoneFlag(TUINT a_uiFlag) const TSTRIPPED;
+    void SetActive(TBOOL a_bActive) TSTRIPPED;
 
     // Makes the first free victims, and frees them.
     static void CreateVictims() __asm__("fn_7F11FED8");
@@ -88,6 +82,15 @@ public:
     const TCHAR *m_szLevelCompleteDependency;  // 0xC4
     const TCHAR *m_szLevelEndDependency;       // 0xC8
 };
+
+inline TBOOL APropDeathZone::IsZoneFlag(TUINT a_uiFlag) const { return (m_uiZoneFlags & a_uiFlag) != 0; }
+inline void APropDeathZone::SetActive(TBOOL a_bActive)
+{
+    if (a_bActive)
+        m_uiZoneFlags |= FLAG_Active;
+    else
+        m_uiZoneFlags &= ~FLAG_Active;
+}
 
 TClass *APropDeathZone::GetClass() const { return &ms_oClass; }
 TObject *APropDeathZone::CreateTObject() { return (TObject *)new APropDeathZone(); }
