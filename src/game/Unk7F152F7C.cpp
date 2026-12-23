@@ -19,7 +19,7 @@ AAIPath::~AAIPath()
 void AAIPath::ClearPath()
 {
     while (!m_oPath.IsEmpty())
-        AAIWaypoint::sm_FreeList.PushBack(m_oPath.PopBack());
+        AAIWaypoint::FreeWaypoint(m_oPath.PopBack());
 }
 
 TFLOAT AAIPath::DistanceTo(const TVector4 &a_rcPosition, AAIWaypoint *a_pWaypoint) const
@@ -31,17 +31,17 @@ void AAIPath::RemoveWaypoints(AAIWaypoint *a_pStart, AAIWaypoint *a_pEnd)
 {
     if (a_pStart == a_pEnd) {
         a_pEnd->Remove();
-        AAIWaypoint::sm_FreeList.PushBack(a_pEnd);
+        AAIWaypoint::FreeWaypoint(a_pEnd);
         return;
     }
     do {
         AAIWaypoint *pWaypoint = a_pStart;
         a_pStart = static_cast<AAIWaypoint *>(a_pStart->m_pNext);
         pWaypoint->Remove();
-        AAIWaypoint::sm_FreeList.PushBack(pWaypoint);
+        AAIWaypoint::FreeWaypoint(pWaypoint);
     } while (a_pStart != a_pEnd);
     a_pEnd->Remove();
-    AAIWaypoint::sm_FreeList.PushBack(a_pEnd);
+    AAIWaypoint::FreeWaypoint(a_pEnd);
 }
 
 AAIWaypoint *AAIPath::ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget, const TVector4 &a_rcPosition)

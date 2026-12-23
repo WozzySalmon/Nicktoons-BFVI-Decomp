@@ -52,4 +52,10 @@ T &TStack<T, C>::AtUnsafe(TINT a_iIndex)
     return m_aItems[a_iIndex];
 }
 
+template <class T, TINT C>
+void TStack<T, C>::Reset()
+{
+    m_iTop = -1;
+}
+
 #endif

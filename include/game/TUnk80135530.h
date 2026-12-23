@@ -45,7 +45,13 @@ struct TUnk7F0C6A88Cell;
 
 // An entity in a cell's list (0x14 bytes).
 struct TUnk7F0C6A88Item {
-    TUnk7F0C6A88Item() : m_pEntity(TNULL), m_pNextOfEntity(TNULL), m_pCell(TNULL) { m_pNext = m_pPrev = this; }
+    TUnk7F0C6A88Item()
+    {
+        m_pEntity = TNULL;
+        m_pNextOfEntity = TNULL;
+        m_pNext = m_pPrev = this;
+        m_pCell = TNULL;
+    }
 
     TBOOL IsLinked() const { return m_pNext != this && m_pPrev != this; }
 
@@ -112,7 +118,9 @@ public:
 
     TUnk7F0C6A88Cell *GetCell(TINT a_iX, TINT a_iZ)
     {
-        return &m_aCells[(a_iX * 0x8DA6B343 + a_iZ * 0xD8163841) & (NUM_CELLS - 1)];
+        TINT iHash = a_iX * 0x8DA6B343 + a_iZ * 0xD8163841;
+        iHash &= NUM_CELLS - 1;
+        return &m_aCells[iHash];
     }
 
     static TUnk80135530 *ms_pSingleton __asm__("lbl_80135530");

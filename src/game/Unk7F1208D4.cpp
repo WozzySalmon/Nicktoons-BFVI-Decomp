@@ -8,6 +8,7 @@
 #include "game/TUnk7F0CB7D4.h"
 #include "toshi/TPropFlags.h"
 #include "game/TUnk7F12385CPair.h"
+#include "game/TUnk80135250.h"
 
 class TUnk7F069E78;
 
@@ -93,24 +94,6 @@ struct TUnk7F1208D4Flags {
         return bSet;
     }
 };
-
-class TUnk7F07A63C;
-
-class TUnk7F07A63COwner {
-public:
-    TUnk7F07A63C *Unk7F07A63C(TINT a_iUnk) __asm__("fn_7F07A63C");
-    void Unk7F07A6D0(TUnk7F07A63C *a_pUnk) __asm__("fn_7F07A6D0");
-};
-
-class TUnk7F07A63C {
-public:
-    TUINT8 m_aUnk[8];
-    void *m_pUnk08;
-};
-
-extern TUnk7F07A63COwner *lbl_80135250 __asm__("lbl_80135250");
-
-class TUnk7F07A63COwner;
 
 class TUnk7F00A754 {
 public:
@@ -359,7 +342,7 @@ void APropInteractable::Unk7F123954(TBOOL a_bUnk)
     if (a_bUnk) {
         if (m_pUnk3CC == TNULL) {
             m_pUnk3CC = lbl_80135250->Unk7F07A63C(0);
-            m_pUnk3CC->m_pUnk08 = this;
+            m_pUnk3CC->m_pOwner = this;
         }
     } else {
         if (m_pUnk3CC != TNULL) {

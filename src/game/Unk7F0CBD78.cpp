@@ -2,15 +2,8 @@
 #include <new>
 #include "game/AModelInstance.h"
 #include "game/AVisibleEntity.h"
+#include "game/TUnk80135120.h"
 #include "toshi/TString8.h"
-
-// The object at lbl_80135120, which has the entity types' animations.
-class TUnk80135120 {
-public:
-    void *Unk7F024D3C(const TCHAR *a_szType, TModelSub44 *a_pUnk) __asm__("fn_7F024D3C");
-};
-
-extern TUnk80135120 *lbl_80135120 __asm__("lbl_80135120");
 
 TDEFINE_CLASS_NORUNTIME(AVisibleEntity, ABaseEntity, 0x0, 1);
 

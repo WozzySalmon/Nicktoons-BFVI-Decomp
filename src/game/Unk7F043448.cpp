@@ -104,7 +104,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (m_iState == State_FadingOut || m_iState == State_FadingIn) {
-        lbl_8013552C->Unk7F0C54F4(0, a_fDeltaTime);
+        lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
         lbl_8013558C->Unk7F10E558(a_fDeltaTime);
         AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
         lbl_80135560->Unk2(a_fDeltaTime);

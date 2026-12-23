@@ -28,7 +28,6 @@ public:
     virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk0C; }
 };
 
-extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
 
 TINT Unk7F13CB74(const TCHAR *a_szName);
 

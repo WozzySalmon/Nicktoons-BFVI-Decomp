@@ -1,6 +1,5 @@
 #include <new>
 #include "toshi/T2DList.h"
-#include "game/TUnk7F077878.h"
 #include "game/TUnk7F07A048.h"
 #include "game/ACollisionFunctor.h"
 
@@ -25,7 +24,14 @@ TUINT T2DList<TUnk7F07A048>::Size() const
 template void T2DList<TUnk7F07A048>::PushBack(TUnk7F07A048 *);
 template void T2DList<TUnk7F07A048>::InsertAfter(TUnk7F07A048 *);
 
-void TUnk7F077878::Unk7F07A8F4(TUINT32 a_uiVal) { m_uiUnk00 = a_uiVal; }
+class TUnk7F07A8F4 {
+public:
+    void Unk7F07A8F4(TUINT32 a_uiVal) __asm__("fn_7F07A8F4");
+
+    TUINT32 m_uiUnk00;
+};
+
+void TUnk7F07A8F4::Unk7F07A8F4(TUINT32 a_uiVal) { m_uiUnk00 = a_uiVal; }
 
 TBOOL ACollisionFunctor::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return TFALSE; }
 

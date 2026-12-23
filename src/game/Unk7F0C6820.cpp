@@ -103,6 +103,7 @@ TUnk7F0C4B38Result *TUnk80135530::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLO
                                               TUnk7F0C6D70Filter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2,
                                               TBOOL a_bSkipOthers)
 {
+    // FRAMEGAP: 16 bytes at 0x8 of the frame that nothing touches (a TVector4?).
     Unk7F0C7210();
     *a_puiCount = 0;
     TFLOAT fMinX = a_rcPosition.x - a_fRadius;
@@ -148,17 +149,17 @@ TBOOL TUnk80135530::Unk7F0C7064(TUnk7F0C6A88Item *a_pList, const TVector4 &a_rcP
             continue;
         TVector4 vOffset;
         vOffset = pEntity->Unk7F0C29C4();
+        TFLOAT fRadius = pEntity->m_fUnk68;
         vOffset -= a_rcPosition;
-        TFLOAT fEntityRadius = pEntity->m_fUnk68;
         TFLOAT fDistanceSq;
         if (!a_bHeight)
             fDistanceSq = vOffset.x * vOffset.x + vOffset.z * vOffset.z;
         else
             fDistanceSq = vOffset.x * vOffset.x + vOffset.y * vOffset.y + vOffset.z * vOffset.z;
-        TFLOAT fRange = a_fRadius + fEntityRadius;
-        fRange *= fRange;
-        if (fDistanceSq < fRange) {
-            m_aResults[*a_puiCount].m_fDistance = fRange - fEntityRadius * fEntityRadius;
+        TFLOAT fReach = a_fRadius + fRadius;
+        TFLOAT fReachSq = fReach * fReach;
+        if (fDistanceSq < fReachSq) {
+            m_aResults[*a_puiCount].m_fDistance = fReachSq - fRadius * fRadius;
             m_aResults[(*a_puiCount)++].m_pEntity = pEntity;
             if (*a_puiCount == a_uiMax)
                 return TFALSE;

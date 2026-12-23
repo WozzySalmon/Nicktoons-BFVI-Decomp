@@ -7,6 +7,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TTRB.h"
 #include "game/TUnk7F090D4C.h"
+#include "game/TUnk7F090230.h"
 
 class TUnk7F08EB40 {
 public:
@@ -134,16 +135,6 @@ void TUnk7F08FE90::Unk7F08FE90(TINT a_iUnk14, const TCHAR *a_szName)
     if (m_bUnk5C)
         strcpy(m_szUnk1C, a_szName);
 }
-
-class TUnk7F090230;
-
-extern TUnk7F090230 *lbl_8013530C __asm__("lbl_8013530C");
-
-class TUnk7F090230 {
-public:
-    TUnk7F090230() __asm__("fn_7F090168");
-    void Unk7F090254() __asm__("fn_7F090254");
-};
 
 TUnk7F090230::TUnk7F090230()
 {

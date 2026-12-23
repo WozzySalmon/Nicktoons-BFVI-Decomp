@@ -40,6 +40,8 @@ struct TUnk80135554Data {
 };
 
 struct TUnk80135554 {
+    ~TUnk80135554();
+
     TUINT8 m_aUnk00[0x8];
     TUnk80135554Data *m_pUnk08;
 };

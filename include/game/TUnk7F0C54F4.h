@@ -15,6 +15,14 @@ class TTRB;
 // How many enemies of a kind the level needs.
 class TUnk7F0C5F14Val {
 public:
+    void Add(TINT a_iCount) { m_iCount += a_iCount; }
+    void Need(TINT a_iCount)
+    {
+        if (m_iCount < a_iCount)
+            m_iCount = a_iCount;
+    }
+    void AddTotal(TINT a_iCount) { m_iTotal += a_iCount; }
+
     TINT m_iCount; // 0x0
     TINT m_iTotal; // 0x4
 };
@@ -46,7 +54,7 @@ public:
     void Unk7F0C5438(ABaseEntity *a_pEntity) __asm__("fn_7F0C5438");
     void Unk7F0C54A0() __asm__("fn_7F0C54A0");
     // With bit 0 of a_uiFlags only the entities with flag 0x20000.
-    void Unk7F0C54F4(TUINT a_uiFlags, TFLOAT a_fDelta) __asm__("fn_7F0C54F4");
+    void Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags) __asm__("fn_7F0C54F4");
     void Unk7F0C5674() __asm__("fn_7F0C5674");
     // The type with this name, loaded if it isn't yet.
     TUnk7F0C57D4Type *Unk7F0C5730(const TCHAR *a_szName) __asm__("fn_7F0C5730");
@@ -71,6 +79,9 @@ public:
         pFlags->m_iUnk08 = 1;
         return pFlags;
     }
+
+    // Whether a_iIndex is one of the table's entries in use.
+    TBOOL IsValidFlags(TINT a_iIndex) const { return a_iIndex < m_iFlagsCount; }
 
     static TUnk7F0C54F4 *ms_pSingleton __asm__("lbl_8013552C");
 

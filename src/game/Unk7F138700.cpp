@@ -9,21 +9,7 @@
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F11B5E0.h"
 #include "game/TUnk7F13509CData.h"
-
-// What an entity that can be aimed at has.
-class TUnk7F07A63C {
-public:
-    TUINT8 m_aUnk00[0x8];
-    void *m_pOwner; // 0x8
-};
-
-class TUnk7F07A63COwner {
-public:
-    TUnk7F07A63C *Unk7F07A63C(TINT a_iUnk) __asm__("fn_7F07A63C");
-    void Unk7F07A6D0(TUnk7F07A63C *a_pUnk) __asm__("fn_7F07A6D0");
-};
-
-extern TUnk7F07A63COwner *lbl_80135250 __asm__("lbl_80135250");
+#include "game/TUnk80135250.h"
 
 TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
 TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0159FC");

@@ -25,6 +25,8 @@ public:
     // Makes 64 waypoints and puts them in the free list.
     static void FillFreeList();
     static AAIWaypoint *GetFreeWaypoint() TSTRIPPED;
+    // Gives a waypoint back to the free list.
+    static void FreeWaypoint(AAIWaypoint *a_pWaypoint) TSTRIPPED;
 
     // The free waypoints (OpenToshi's).
     static T2DList<AAIWaypoint> sm_FreeList;
@@ -74,6 +76,11 @@ inline AAIWaypoint *AAIWaypoint::GetFreeWaypoint()
     AAIWaypoint *pWaypoint = sm_FreeList.PopBack();
     pWaypoint->m_uiFlags = 0;
     return pWaypoint;
+}
+
+inline void AAIWaypoint::FreeWaypoint(AAIWaypoint *a_pWaypoint)
+{
+    sm_FreeList.PushBack(a_pWaypoint);
 }
 
 #endif

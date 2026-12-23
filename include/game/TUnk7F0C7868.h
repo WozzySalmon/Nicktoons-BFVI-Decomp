@@ -72,6 +72,8 @@ public:
     // Finds the entity's cube again after it has moved.
     void Update(ABaseEntity *a_pEntity) __asm__("fn_7F0C8150");
     void DebugDraw() __asm__("fn_7F0C8350");
+    // Init has been called.
+    TBOOL IsReady() const { return m_bReady; }
 
 private:
     // The part of the cube that the entity fits in, or -1.

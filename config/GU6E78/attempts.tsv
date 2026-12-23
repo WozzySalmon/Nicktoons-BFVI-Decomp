@@ -9431,3 +9431,23 @@ Unk7F0C501C__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C501C	claude	2026-12-23	match
 Unk7F0C5040__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C5040	claude	2026-12-23	matched	written
 Unk7F0C5064__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C5064	claude	2026-12-23	matched	written
 Unk7F0C5088__12TUnk7F0C4BA0PCc	game/Unk7F0C4BA0	7F0C5088	claude	2026-12-23	matched	written
+fn_7F0C6A88	game/Unk7F0C6820	7F0C6A88	claude	2026-12-23	parked	15 differ, registers only: the entity's first item is in r3 (ours r5), x*K1 in r0 and the sum in r9; tried hash forms, search loop forms, statement orders, inline helpers, permuter 45 s
+fn_7F0C6D70	game/Unk7F0C6820	7F0C6D70	claude	2026-12-23	parked	FRAMEGAP 16 bytes at 0x8; besides that only the load of the search number is 2 insns later in the original
+fn_7F0C538C	game/Unk7F0C50AC	7F0C538C	claude	2026-12-23	parked	4 insns: the original keeps a separate zero (r11) for the loop's first test (0 < count) and the stored 0, besides i (r10); its twin fn_7F0C52E8 needs an inline TBOOL test (IsValidFlags), which gives the test's zero but not the shared store. Permuter 100 s
+fn_7F0C52E8	game/Unk7F0C50AC	7F0C52E8	claude	2026-12-23	matched	whole unit written
+fn_7F0C54F4	game/Unk7F0C50AC	7F0C54F4	claude	2026-12-23	matched	whole unit written
+fn_7F0C5674	game/Unk7F0C50AC	7F0C5674	claude	2026-12-23	matched	whole unit written
+fn_7F0C59E0	game/Unk7F0C50AC	7F0C59E0	claude	2026-12-23	matched	whole unit written
+fn_7F0C5B0C	game/Unk7F0C50AC	7F0C5B0C	claude	2026-12-23	matched	whole unit written
+fn_7F0C5C00	game/Unk7F0C50AC	7F0C5C00	claude	2026-12-23	matched	whole unit written
+DeleteNodes__t14T2RedBlackTree2Zt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorZt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorPQ2t14T2RedBlackTree2Zt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14ComparatorZt6T2Pair3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14Comparator8IteratorT1	game/Unk7F0C50AC	7F0C5F20	claude	2026-12-23	matched	whole unit written
+Clear__t5T2Map3ZiZ15TUnk7F0C5F14ValZ22TUnk7F0C5F14Comparator	game/Unk7F0C50AC	7F0C5FBC	claude	2026-12-23	matched	whole unit written
+Reset__t6TStack2ZP16TUnk7F0C57D4Typei128	game/Unk7F0C50AC	7F0C6058	claude	2026-12-23	matched	whole unit written
+fn_7F0C6230	game/Unk7F0C6230	7F0C6230	claude	2026-12-23	matched	whole unit written
+fn_7F0C647C	game/Unk7F0C6230	7F0C647C	claude	2026-12-23	matched	whole unit written
+fn_7F0C66E0	game/Unk7F0C6230	7F0C66E0	claude	2026-12-23	matched	whole unit written
+PushBack__t7T2DList1Z11AAIWaypointP11AAIWaypoint	game/Unk7F0C6230	7F0C6758	claude	2026-12-23	matched	whole unit written
+PopFront__t7T2DList1Z11AAIWaypoint	game/Unk7F0C6230	7F0C6784	claude	2026-12-23	matched	whole unit written
+DeleteAll__t7T2DList1Z11AAIWaypoint	game/Unk7F0C6230	7F0C67B8	claude	2026-12-23	matched	whole unit written
+fn_7F0C6820	game/Unk7F0C6820	7F0C6820	claude	2026-12-23	matched	whole unit written
+fn_7F0C7064	game/Unk7F0C6820	7F0C7064	claude	2026-12-23	matched	whole unit written

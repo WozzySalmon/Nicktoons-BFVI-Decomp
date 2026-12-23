@@ -50,7 +50,8 @@ public:
     void Unk7F0D4864(TINT a_iKind, TINT a_iCount) __asm__("fn_7F0D4864");
     void Unk7F0D54AC(TINT a_iCount) __asm__("fn_7F0D54AC");
     void Unk7F0D674C(TINT a_iCount) __asm__("fn_7F0D674C");
-    virtual void Unk0();
+    TUnk80135560() __asm__("fn_7F0D4380");
+    virtual ~TUnk80135560();
     virtual void Unk1();
     virtual void Unk2(TFLOAT a_fDelta);
 

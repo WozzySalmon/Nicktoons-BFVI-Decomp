@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F077878_H
 #define GAME_TUNK7F077878_H
 
-#include "toshi/Defines.h"
+#include "game/TUnk7F18BD34.h"
 
 class TUnk7F077C0CData {
 public:
@@ -20,11 +20,13 @@ public:
 
 class TUnk7F10E2B8Result;
 
-// The player HUD's owner (kept in lbl_8013524C). Its functions are in several
+// The player HUD (kept in lbl_8013524C; 0x3808 bytes). Its functions are in several
 // files.
-class TUnk7F077878 {
+class TUnk7F077878 : public TUnk7F18BD34 {
 public:
-    void Unk7F07A8F4(TUINT32 a_uiVal) __asm__("fn_7F07A8F4");
+    TUnk7F077878() __asm__("fn_7F077878");
+    virtual ~TUnk7F077878();
+
     void Unk7F0782AC();
     void Unk7F0797AC();
     const char *Unk7F0782B0();
@@ -35,9 +37,10 @@ public:
     TINT Unk7F0781AC(TINT a_iArg);
     TINT Unk7F0781C0(TINT a_iArg);
     TINT Unk7F077E4C(TUnk7F10E2B8Result *a_pResult);
-    TUINT32 m_uiUnk00;
-    TUINT8 m_aUnk04[0x58];
-    TUnk7F077C0CData *m_pUnk5C;
+
+    TUINT8 m_aUnk54[0x8];
+    TUnk7F077C0CData *m_pUnk5C; // 0x5C
+    TUINT8 m_aUnk60[0x37A8];
 };
 
 extern TUnk7F077878 *lbl_8013524C __asm__("lbl_8013524C");
