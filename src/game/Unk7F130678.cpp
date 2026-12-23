@@ -1,6 +1,7 @@
 // Unit 0x7F130678-0x7F130970: APropTriggerVO, a trigger that plays a line of speech.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/ASimpleVOManager.h"
 #include "game/APlayerEntity.h"
 #include "game/APropTrigger.h"
 #include "game/TUnk7F069E78.h"
@@ -27,13 +28,6 @@ public:
     TINT Unk7F014E1C(TINT a_iIndex);
     TINT Unk7F0156F0(const TCHAR *a_szName) __asm__("Unk7F0156F0__12TUnk7F014BB4PCc");
 };
-
-class TUnk801350C0 {
-public:
-    void Unk7F0136B4(TINT a_iVoiceID) __asm__("fn_7F0136B4");
-};
-
-extern TUnk801350C0 *lbl_801350C0 __asm__("lbl_801350C0");
 
 TUnk7F014BB4 *fn_7F016020() __asm__("fn_7F016020");
 
@@ -67,7 +61,7 @@ void APropTriggerVO::Unk7F0C27F4()
 
 void APropTriggerVO::Unk7F128DD8()
 {
-    lbl_801350C0->Unk7F0136B4(m_iVoiceID);
+    ASimpleVOManager::ms_pSingleton->Play(m_iVoiceID);
 }
 
 TINT APropTriggerVO::Unk7F129278(void *a_pObject)

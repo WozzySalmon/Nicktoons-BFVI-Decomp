@@ -9,13 +9,12 @@
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk80135760.h"
+#include "game/TUnk801352EC.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");
-TINT Unk7F08CDD8(void *a_pUnk) __asm__("fn_7F08CDD8");
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern void *lbl_801352EC;
 
 struct TUnk7F03DBF8 {
     TCHAR m_szName[0x40]; // 0x0
@@ -141,7 +140,7 @@ void AEndLevelWaitState::OnRemoval()
 
 TBOOL AEndLevelWaitState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F08CDD8(lbl_801352EC) != 0)
+    if (lbl_801352EC->Unk7F08CDD8() != 0)
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }

@@ -22,6 +22,10 @@ block_relocations:
 # In a table of 16-bit values (8004 800B 8012 8018...): equals 0x8004800B,
 # inside ASpriteShaderHAL's vtable.
 - source: .data:0x800A4A60
+# In a table of random-looking words that no unit owns: they equal addresses
+# inside the vtables of the music's commands (game/Unk7F011A28).
+- source: .data:0x8007DB44
+- source: .data:0x8007DE90
 
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.

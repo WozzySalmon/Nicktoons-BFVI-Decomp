@@ -37,10 +37,22 @@ game/Unk7F0110B0.cpp:
 	.bss        start:0x800AD730 end:0x800AD9AC
 
 game/Unk7F011A28.cpp:
-	.vmtext     start:0x7F011A28 end:0x7F014BB4
+	.vmtext     start:0x7F011A28 end:0x7F012FF8
+	.rodata     start:0x80044698 end:0x80044868
+
+game/ASimpleVOManager.cpp:
+	.vmtext     start:0x7F012FF8 end:0x7F013714
+	.rodata     start:0x80044868 end:0x80044C30
+
+game/Unk7F013714.cpp:
+	.vmtext     start:0x7F013714 end:0x7F013A94
+	.rodata     start:0x80044C30 end:0x80044C88
+
+game/ASoundDebugState.cpp:
+	.vmtext     start:0x7F013A94 end:0x7F014BB4
 	.ctors      start:0x7F1EB234 end:0x7F1EB238
 	.dtors      start:0x7F1EB790 end:0x7F1EB794
-	.rodata     start:0x80044698 end:0x80044F50
+	.rodata     start:0x80044C88 end:0x80044F50
 	.bss        start:0x800AD9AC end:0x800AD9DC align:4
 
 game/Unk7F014BB4.cpp:

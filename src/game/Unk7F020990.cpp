@@ -6,6 +6,7 @@
 #include "toshi/TFile.h"
 #include "toshi/TMemory.h"
 #include "toshi/TThread.h"
+#include "game/ASoundFileInfo.h"
 #include "game/ASoundBankFSB.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk80196104.h"
@@ -35,14 +36,6 @@ TINT Unk7F1B3028(TINT a_iSample, TINT a_iFreq, TINT a_iVol, TINT a_iPan, TINT a_
 TINT Unk7F1B6098(const TCHAR *a_szPath, TUINT a_uiMode, TUINT a_uiOffset, TUINT a_uiLength) __asm__("fn_7F1B6098");
 
 TINT Unk7F1AE030() __asm__("fn_7F1AE030");
-
-struct ASoundFileInfo : public TNativeFileInfo {
-    ASoundFileInfo()
-    {
-        Offset = 0;
-        Length = 0;
-    }
-};
 
 ASoundBankFile::ASoundBankFile(TINT a_iIndex, const TCHAR *a_szPath)
     : ASoundBank(a_iIndex, a_szPath, 0), m_iUnk58(0)

@@ -14,18 +14,9 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
+#include "game/TUnk80135248.h"
 
 // The HUD, as far as it is used here.
-class TUnk7F1353C8Global {
-public:
-    TFLOAT Unk7F076A70() __asm__("fn_7F076A70");
-    TBOOL IsShown() const { return m_iUnk270 != 3; }
-
-    TUINT8 m_aUnk00[0x270];
-    TINT m_iUnk270; // 0x270: 3 when it is hidden
-};
-
-extern TUnk7F1353C8Global *lbl_80135248 __asm__("lbl_80135248");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 // Its m_pUnk28, the save file.

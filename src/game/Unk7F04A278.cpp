@@ -110,7 +110,6 @@ public:
 extern TUnk7F04A278ResMgr *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F04A278Global *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F04A278List *lbl_801351D0 __asm__("lbl_801351D0");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F04A278StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -266,7 +265,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
             }
         }
         if (iSelected > -1) {
-            lbl_801350BC->Unk7F0121C8(1, 0, 0.0f);
+            TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);
             void *pSelected = 0;
             for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
                 TINT iIndex = fn_7F04A930(i);

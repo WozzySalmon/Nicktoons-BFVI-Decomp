@@ -67,7 +67,6 @@ public:
     TFLOAT m_fUnk108;
 };
 
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 extern TINT lbl_80135764 __asm__("lbl_80135764");
@@ -85,8 +84,8 @@ TClass ATrophyViewerState::ms_oClass("ATrophyViewerState", &AGameState::ms_oClas
 
 void ATrophyViewerState::OnRemoval()
 {
-    lbl_801350BC->Unk7F0128C0();
-    lbl_801350BC->Unk7F01276C(5.0f);
+    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+    TUnk801350BC::ms_pSingleton->Unk7F01276C(5.0f);
 
     for (TINT i = 0; i < 4; i++) {
         TUnk7F18BD34 *p = m_aUnkB0[i].m_pUnk8;

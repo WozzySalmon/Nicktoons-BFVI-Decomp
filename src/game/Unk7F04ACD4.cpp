@@ -77,7 +77,6 @@ public:
     void Unk7F0674FC(TINT a_iUnk) __asm__("fn_7F0674FC");
 };
 
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
@@ -134,9 +133,9 @@ void AEndLevelMenuState::OnInsertion()
 
 void AEndLevelMenuState::Unk7F04AF44()
 {
-    if (lbl_801350BC->m_iUnk08 != 0x1D) {
-        lbl_801350BC->Unk7F0128C0();
-        lbl_801350BC->Unk7F011FA0(0x1D, 1.0f, 30.0f);
+    if (TUnk801350BC::ms_pSingleton->m_iUnk08 != 0x1D) {
+        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+        TUnk801350BC::ms_pSingleton->Unk7F011FA0(0x1D, 1.0f, 30.0f);
     }
 }
 
@@ -297,7 +296,7 @@ void AEndLevelMenuState::Unk7F04C470()
 
 void AEndLevelMenuState::OnRemoval()
 {
-    lbl_801350BC->Unk7F0128C0();
+    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
 
     if (m_iState == 1)
         Unk7F04BB34();

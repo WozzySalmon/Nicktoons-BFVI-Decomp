@@ -44,7 +44,6 @@ extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 
 void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F044E18");
 void fn_7F044EB0() __asm__("fn_7F044EB0");
@@ -89,7 +88,7 @@ void ASplashScreenState::OnRemoval()
         AMainMenuState *pMenu = new (g_apPoolBlocks[0]) AMainMenuState();
         pMenu->Unk7F050CE4(0);
     } else {
-        lbl_801350BC->Unk7F0128C0();
+        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
         TUnk7F043D8C *pMovie = new (g_apPoolBlocks[0]) TUnk7F043D8C(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
         pMovie->m_iUnk478 = 1;
         lbl_801351C8->fn_7F0460C0(pMovie);

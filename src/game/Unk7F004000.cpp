@@ -1,6 +1,7 @@
 // Seeded unit game/Unk7F004000.cpp (remaining functions are still original bytes).
 
 #include <new>
+#include "game/ASimpleVOManager.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TApplication.h"
@@ -19,16 +20,8 @@ public:
     TINT m_iUnk14C;
 };
 
-class TUnk801350C0 {
-public:
-    void Unk7F013520(TINT a_iArg) __asm__("fn_7F013520");
-};
-
 extern TUnk80135148 *lbl_80135148 __asm__("lbl_80135148");
 extern TINT lbl_80135764 __asm__("lbl_80135764");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
-extern TUnk801350C0 *lbl_801350C0 __asm__("lbl_801350C0");
-
 
 class TUnk7F046B4D4StateMgr {
 public:
@@ -115,8 +108,8 @@ void TUnk7F004000::Unk7F004CA0(TINT a_iArg)
     else
         iFlags &= ~0x10;
     fn_7F18C6E4(iFlags);
-    lbl_801350BC->Unk7F0121C8(a_iArg, 0, 1.0f);
-    lbl_801350C0->Unk7F013520(a_iArg);
+    TUnk801350BC::ms_pSingleton->Unk7F0121C8(a_iArg, 1.0f, 0);
+    ASimpleVOManager::ms_pSingleton->SetPaused(a_iArg);
     fn_7F015B2C(4, a_iArg);
     fn_7F015B2C(3, a_iArg);
 }

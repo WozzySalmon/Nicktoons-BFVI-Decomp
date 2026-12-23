@@ -14,7 +14,6 @@
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 
 void fn_7F050AAC(TINT a_iId) __asm__("fn_7F050AAC");
 
@@ -160,9 +159,9 @@ void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFL
 // Plays the menus' music if it isn't playing.
 void fn_7F045014()
 {
-    if (lbl_801351B4 != lbl_801350BC->m_iUnk08) {
-        lbl_801350BC->Unk7F0128C0();
-        lbl_801350BC->Unk7F011FA0(lbl_801351B4, 1.0f, 30.0f);
+    if (lbl_801351B4 != TUnk801350BC::ms_pSingleton->m_iUnk08) {
+        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+        TUnk801350BC::ms_pSingleton->Unk7F011FA0(lbl_801351B4, 1.0f, 30.0f);
     }
 }
 

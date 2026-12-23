@@ -78,7 +78,6 @@ public:
 };
 
 extern TUnk800AD584 *lbl_800AD584[] __asm__("lbl_800AD584");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 extern TUnk80135138 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk801351C8 *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -92,7 +91,6 @@ void fn_7F015BD8(TFLOAT a_fValue) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fValue) __asm__("fn_7F015C48");
 void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
 TINT fn_7F01246C(void *a_pObj) __asm__("fn_7F01246C");
-void Unk7F0121C8(void *a_pObj, TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3) __asm__("fn_7F0121C8");
 void fn_7F0A815C(void *a_pObj, TUINT8 a_uiValue) __asm__("Unk7F0A815C__12TUnk7F0A7F4CUc");
 
 class ABaseMenuState : public TObject {
@@ -278,20 +276,20 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (fn_7F045174() == 7) {
         TINT iValue = GetMenu().m_iUnk134;
-        TUnk801350BC *pAudio = lbl_801350BC;
+        TUnk801350BC *pAudio = TUnk801350BC::ms_pSingleton;
         if (m_i15f4 != iValue) {
             m_i15f4 = iValue;
             if (iValue == 2) {
                 m_f15f8 = 0.0f;
             } else {
                 m_f15f8 = -1.0f;
-                pAudio->Unk7F0121C8(1, 0, 0.0f);
+                pAudio->Unk7F0121C8(1, 0.0f, 0);
             }
         }
         if (m_f15f8 != -1.0f) {
             m_f15f8 += a_fDeltaTime;
             if (!(m_f15f8 <= 0.5f)) {
-                pAudio->Unk7F0121C8(0, 0, 1.0f);
+                pAudio->Unk7F0121C8(0, 1.0f, 0);
                 m_f15f8 = -1.0f;
             }
         }

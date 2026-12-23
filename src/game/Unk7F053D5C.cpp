@@ -14,7 +14,6 @@
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 
 TClass *AVideoMenuState::GetClass() const { return &ms_oClass; }
 TObject *AVideoMenuState::CreateTObject() { return (TObject *)new AVideoMenuState(); }
@@ -58,7 +57,7 @@ void AVideoMenuState::OnRemoval()
     case 2:
     case 3: {
         TCHAR *szName = m_szUnk15CC;
-        lbl_801350BC->Unk7F0121C8(1, 0, 0.0f);
+        TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
         pMenu->m_iUnk15C8 = 0x12;
         TString8 strName(s_aszMovies[m_iUnk159C]);
@@ -76,5 +75,5 @@ void AVideoMenuState::OnRemoval()
 void AVideoMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_801350BC->Unk7F0121C8(0, 0, 0.0f);
+    TUnk801350BC::ms_pSingleton->Unk7F0121C8(0, 0.0f, 0);
 }

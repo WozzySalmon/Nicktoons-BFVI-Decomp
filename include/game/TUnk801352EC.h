@@ -1,0 +1,16 @@
+#ifndef GAME_TUNK801352EC_H
+#define GAME_TUNK801352EC_H
+
+#include "toshi/Defines.h"
+
+// The object at lbl_801352EC. Code in game/Unk7F08C1C8.cpp.
+class TUnk801352EC {
+public:
+    TBOOL Unk7F08CDD8() __asm__("fn_7F08CDD8");
+    TBOOL Unk7F08DA14() __asm__("fn_7F08DA14");
+    TBOOL Unk7F08DA74() __asm__("fn_7F08DA74");
+};
+
+extern TUnk801352EC *lbl_801352EC __asm__("lbl_801352EC");
+
+#endif

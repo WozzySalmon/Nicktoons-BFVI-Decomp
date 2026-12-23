@@ -8,6 +8,7 @@
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
+#include "game/TUnk801352EC.h"
 
 class APlayerDeathState : public AGameState {
     TDECLARE_CLASS();
@@ -38,13 +39,6 @@ public:
     TUnk7F06FFA8 m_oText; // 0x38: "loading"
 };
 
-class TUnk7F08DA74Host {
-public:
-    TBOOL Unk7F08DA74() __asm__("fn_7F08DA74");
-    TBOOL Unk7F08DA14() __asm__("fn_7F08DA14");
-};
-
-extern TUnk7F08DA74Host *lbl_801352EC __asm__("lbl_801352EC");
 extern TINT lbl_80135304 __asm__("lbl_80135304");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");

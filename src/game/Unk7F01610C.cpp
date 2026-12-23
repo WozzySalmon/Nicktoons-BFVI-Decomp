@@ -9,6 +9,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMemory.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "game/ASimpleVOManager.h"
 #include "game/ARandom.h"
 #include "game/ASoundBank.h"
 #include "game/ASoundManager.h"
@@ -80,21 +81,6 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 extern T2GlobalAllocator lbl_80136388;
 // The largest TINT, in .sdata2.
 extern const TINT lbl_80136CDC;
-
-// The speech player.
-class TUnk801350C0 {
-public:
-    void Unk7F013330(const TCHAR *a_szFile) __asm__("fn_7F013330");
-    void Unk7F013064() __asm__("fn_7F013064");
-    void Unk7F0133DC(TINT a_iUnk) __asm__("fn_7F0133DC");
-
-    TBOOL IsReady() const { return m_iState == 6 || m_iState == 9; }
-
-    TUINT8 m_aUnk0[8];
-    TINT m_iState; // 0x8
-};
-
-extern TUnk801350C0 *lbl_801350C0;
 
 template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
@@ -1784,7 +1770,7 @@ TBOOL ASoundManager::Unk7F01B3E8(TINT a_iLevel)
     for (TINT i = 0; i < pLevel->m_iNumBanks; i++) {
         ASoundBank *pBank = ASoundBank::Find(pLevel->m_pBankNames[i]);
         if (pLevel->m_pBankTypes[i] == 1)
-            lbl_801350C0->Unk7F0133DC(1);
+            ASimpleVOManager::ms_pSingleton->Close(1);
         else if (pBank->UnloadSounds() != 0)
             return TFALSE;
     }
@@ -1804,9 +1790,9 @@ void ASoundManager::Unk7F01B4C8()
         TString8 strPath = pBank->GetPath();
         strPath.Concat(".");
         strPath.Concat(pBank->m_strExtension.GetBuffer());
-        TUnk801350C0 *pSpeech = lbl_801350C0;
+        ASimpleVOManager *pSpeech = ASimpleVOManager::ms_pSingleton;
         if (m_iLoadState == 1) {
-            pSpeech->Unk7F013330(strPath.GetBuffer());
+            pSpeech->Open(strPath.GetBuffer());
             m_iLoadState = 2;
         } else {
             pSpeech->Unk7F013064();

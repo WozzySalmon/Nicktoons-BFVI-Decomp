@@ -11,7 +11,6 @@
 #include "game/TUnk801350BC.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 
 // A timer that also tells lbl_801352C8 when it starts and stops.
 class TUnk7F03FFA4 {
@@ -105,7 +104,7 @@ ALoadLevelState::ALoadLevelState(const TCHAR *a_szLevel)
       m_oUnk4D0(TVector4::VEC_ZERO), m_oUnk4E0(TVector4::VEC_ZERO)
 {
     lbl_801351A0 = this;
-    lbl_801350BC->Unk7F0128C0();
+    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
     m_oUnk64.SetAlpha(0.0f);
     m_oUnk1D8.SetAlpha(0.0f);
 }

@@ -31,7 +31,6 @@ public:
     TINT Unk7F014E1C(TINT a_iIndex);
 };
 
-extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 
 TUnk7F014BB4 *fn_7F016020() __asm__("fn_7F016020");
 TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
@@ -69,7 +68,7 @@ void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
     if (m_bTriggered == TTRUE && m_bTriggerOnce == TTRUE)
         return;
     if ((a_rPacket.m_iUnk0 == 3 && Unk7F1343A0(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
-        TUnk801350BC *pMusic = lbl_801350BC;
+        TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
         if (!pMusic->Unk7F0127EC(m_iMusicID))
             pMusic->Unk7F011FA0(m_iMusicID, 1.0f, 30.0f);
         m_bTriggered = TTRUE;

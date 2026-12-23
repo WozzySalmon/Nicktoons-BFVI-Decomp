@@ -7,6 +7,7 @@
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F13509CData.h"
 #include "game/PoolBlocks.h"
+#include "game/TUnk80135248.h"
 
 struct TUnk7F1353C8Float {
     TUINT8 m_aUnk[4];
@@ -18,15 +19,8 @@ struct TUnk7F1353C8Obj {
     TUnk7F1353C8Float *m_pUnk14;
 };
 
-struct TUnk7F1353C8Global {
-    TUINT8 m_aUnk[0x26c];
-    TFLOAT m_fUnk26c;
-};
-
-extern TUnk7F1353C8Global *lbl_80135248 __asm__("lbl_80135248");
 extern void *lbl_8013558C __asm__("lbl_8013558C");
 extern void *fn_7F10E1D4(void *, void *, TFLOAT, TINT) __asm__("fn_7F10E1D4");
-extern void fn_7F0765B8(void *, TINT, TFLOAT) __asm__("fn_7F0765B8");
 
 struct AEntityIOPacket {
     TINT m_iType;
@@ -247,15 +241,15 @@ void APropHUBBuilding::Unk7F1353C8(TFLOAT a_f) {
         if (pResult != TNULL) {
             if (m_iUnk16c == 0) {
                 TINT desc;
-                TUnk7F1353C8Global *pGlobal = lbl_80135248;
+                TUnk80135248 *pGlobal = lbl_80135248;
                 if (m_iState140 == 1 && m_iInteractionType160 != 0xe) {
                     desc = m_iDescriptionID164;
                 } else {
                     desc = m_iUpgradedDescriptionID168;
                 }
-                fn_7F0765B8(pGlobal, desc, m_pUnk78->m_pUnk14->m_fUnk4);
+                pGlobal->Unk7F0765B8(desc, m_pUnk78->m_pUnk14->m_fUnk4);
             } else {
-                lbl_80135248->m_fUnk26c = m_pUnk78->m_pUnk14->m_fUnk4;
+                lbl_80135248->m_fUnk26C = m_pUnk78->m_pUnk14->m_fUnk4;
             }
             m_iUnk16c = 1;
         } else {

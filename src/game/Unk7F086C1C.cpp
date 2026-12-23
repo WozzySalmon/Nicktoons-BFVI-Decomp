@@ -15,6 +15,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/ALoadLevelState.h"
 #include "game/PoolBlocks.h"
+#include "game/TUnk801352EC.h"
 
 extern TUINT8 lbl_8007C404[];
 
@@ -137,12 +138,6 @@ public:
     TUINT8 m_aUnk00[0x400];
 };
 
-class TUnk7F08CDD8Host {
-public:
-    TINT Unk7F08CDD8() __asm__("fn_7F08CDD8");
-};
-
-extern TUnk7F08CDD8Host *lbl_801352EC;
 
 class TUnk7F089C1CData {
 public:

@@ -5,17 +5,11 @@
 #include "game/AConfirmationState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk80135224.h"
-
-class TUnk7F1353C8Global {
-public:
-    void Unk7F076694() __asm__("fn_7F076694");
-    void Unk7F0766A8() __asm__("fn_7F0766A8");
-};
+#include "game/TUnk80135248.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F1353C8Global *lbl_80135248 __asm__("lbl_80135248");
 
 TClass *AConfirmationState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmationState::CreateTObject() { return (TObject *)new AConfirmationState(); }

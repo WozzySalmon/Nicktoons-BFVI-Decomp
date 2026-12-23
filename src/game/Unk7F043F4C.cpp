@@ -7,6 +7,7 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk80135760.h"
+#include "game/TUnk801352EC.h"
 
 class ATerrainLoadingStallState : public AGameState {
     TDECLARE_CLASS();
@@ -24,12 +25,6 @@ public:
     TINT m_iOldMask;      // 0x3A8
 };
 
-class TUnk7F08CDD8Host {
-public:
-    TBOOL Unk7F08CDD8() __asm__("fn_7F08CDD8");
-};
-
-extern TUnk7F08CDD8Host *lbl_801352EC __asm__("lbl_801352EC");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *ATerrainLoadingStallState::GetClass() const { return &ms_oClass; }

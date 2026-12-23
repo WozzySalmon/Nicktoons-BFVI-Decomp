@@ -8,6 +8,7 @@
 #include "game/TUnk80135098.h"
 #include "game/GameWorld.h"
 #include "game/TUnkStateMgr.h"
+#include "game/TUnk80135248.h"
 
 class AScriptedCamera {
 public:
@@ -30,16 +31,10 @@ public:
     void Unk7F02218C(TFLOAT a_fDelta) __asm__("fn_7F02218C");
 };
 
-class TUnk7F1353C8Global {
-public:
-    void Unk7F0767AC(TFLOAT a_fDelta) __asm__("fn_7F0767AC");
-};
-
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F02218C *lbl_801350F0 __asm__("_9AJobQueue.ms_Instance");
-extern TUnk7F1353C8Global *lbl_80135248 __asm__("lbl_80135248");
 
 class AFlythroughState : public AGameState {
     TDECLARE_CLASS();
