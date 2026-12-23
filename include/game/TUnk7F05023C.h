@@ -3,6 +3,7 @@
 
 #include "toshi/TSingleton.h"
 #include "toshi/TTRB.h"
+#include "game/TUnk7F072E50.h"
 #include "game/TUnk7F18DC14.h"
 
 class TUnk7F05023C;
@@ -20,20 +21,6 @@ struct TUnk7F050228 {
 
     TINT m_iUnk4; // 0x0
     TINT m_iUnk8; // 0x4
-};
-
-// Draws the menus' background: a movie, an effect or nothing.
-class TUnk7F072E50 {
-public:
-    TUnk7F072E50() __asm__("fn_7F072E50");
-    ~TUnk7F072E50();
-
-    void Unk7F072EC0() __asm__("fn_7F072EC0");
-    void Unk7F073054() __asm__("fn_7F073054");
-    void Unk7F073294() __asm__("fn_7F073294");
-
-    TUINT8 m_aUnk[0x20];
-    TINT m_iUnk20; // 0x20
 };
 
 // The front end's data ("Main" in data/gui/frontendmenudata.trb).

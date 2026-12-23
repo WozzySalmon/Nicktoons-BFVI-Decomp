@@ -19,7 +19,7 @@
 #include "game/TUnk7F18DC14.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk80135240.h"
+#include "game/TUnk7F072E50.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
@@ -147,8 +147,8 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
         InitialiseViewPort();
 
-        if (lbl_80135240 && lbl_80135240->m_bUnk20) {
-            if (lbl_80135240->m_bUnk18) {
+        if (TUnk7F072E50::ms_pSingleton && TUnk7F072E50::ms_pSingleton->m_bShown) {
+            if (TUnk7F072E50::ms_pSingleton->m_bBehindWorld) {
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TTRUE);
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), MainScene, TFALSE);
                 RenderFade(a_fDeltaTime);
@@ -344,8 +344,8 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
     AMaterialManager::ms_pSingleton->m_uiFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
     AMaterialManager::ms_pSingleton->m_fTime = a_fDeltaTime;
     TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
-    if (lbl_80135240)
-        lbl_80135240->Unk7F0730CC(14.0f);
+    if (TUnk7F072E50::ms_pSingleton)
+        TUnk7F072E50::ms_pSingleton->Render(14.0f);
     if (IsCreated(AModelFactory::ms_pSingleton))
         AModelFactory::ms_pSingleton->RenderLoadingScreenInstances();
 
@@ -393,7 +393,7 @@ void ARenderer::RenderFocusModel(TFLOAT a_fDeltaTime)
 
 void ARenderer::RenderHUD(TFLOAT a_fDeltaTime)
 {
-    lbl_80135240->Unk7F0730CC(14.0f);
+    TUnk7F072E50::ms_pSingleton->Render(14.0f);
 }
 
 void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime, TViewport *a_pViewport, TCameraObject *a_pCameraObject,

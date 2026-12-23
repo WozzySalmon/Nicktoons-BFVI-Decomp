@@ -30,7 +30,7 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk80135240.h"
+#include "game/TUnk7F072E50.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnk80196104.h"
@@ -1455,8 +1455,8 @@ void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
 {
     TUnk7F05023C *pBackground = lbl_801351E8;
     if (a_bShow == TTRUE) {
-        lbl_80135240->m_bUnk18 = TFALSE;
-        lbl_80135240->m_fAlpha = 1.0f;
+        TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TFALSE;
+        TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
         CreateLoadingText();
         pBackground->Unk7F0510CC(1);
         pBackground->Unk7F050EAC();

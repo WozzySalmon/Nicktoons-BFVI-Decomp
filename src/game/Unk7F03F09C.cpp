@@ -44,7 +44,7 @@
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk80135240.h"
+#include "game/TUnk7F072E50.h"
 #include "game/TUnk80135248.h"
 #include "game/TUnk80135250.h"
 #include "game/TUnk80135254.h"
@@ -142,8 +142,8 @@ TBOOL AInGameState::UpdateRunning(TFLOAT a_fDeltaTime)
 
 void AInGameState::OnInsertion()
 {
-    lbl_80135240->m_fAlpha = 0.8f;
-    lbl_80135240->m_bUnk18 = TFALSE;
+    TUnk7F072E50::ms_pSingleton->m_fAlpha = 0.8f;
+    TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TFALSE;
     AGameState::OnInsertion();
     if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass)) {
         AGameCamera *pCamera = (AGameCamera *)lbl_80135134->Unk7F029DBC();
@@ -182,8 +182,8 @@ void AInGameState::OnRemoval()
     TUnk8013558C::ms_pSingleton->ClearCharacters();
     TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
     TUnkStateMgr::ms_pSingleton->SetFadeAlpha(0.0f);
-    lbl_80135240->m_bUnk18 = TTRUE;
-    lbl_80135240->m_fAlpha = 1.0f;
+    TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TTRUE;
+    TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
     delete lbl_80135248;
     lbl_801350EC->Enable(TFALSE, TTRUE);
     TUnk801350BC::ms_pSingleton->Unk7F0128C0();

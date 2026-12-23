@@ -12817,3 +12817,9 @@ Tick__7AParrotf	game/Unk7F14394C	7F143C88	claude	2026-12-23	matched	written from
 UpdateFeathers__7AParrotf	game/Unk7F14394C	7F143E94	claude	2026-12-23	matched	written from the disassembly
 GetSpeed__7AParrot	game/Unk7F14394C	7F143F28	claude	2026-12-23	matched	written from the disassembly
 DropFeather__7AParroti	game/Unk7F14394C	7F143F60	claude	2026-12-23	matched	written from the disassembly
+__12TUnk7F072E50	game/Unk7F072E50	7F072E50	claude	2026-12-23	matched	written from the disassembly
+_._12TUnk7F072E50	game/Unk7F072E50	7F072E90	claude	2026-12-23	matched	written from the disassembly
+Load__12TUnk7F072E50	game/Unk7F072E50	7F072EC0	claude	2026-12-23	matched	written from the disassembly
+Unload__12TUnk7F072E50	game/Unk7F072E50	7F073054	claude	2026-12-23	matched	written from the disassembly
+Render__12TUnk7F072E50f	game/Unk7F072E50	7F0730CC	claude	2026-12-23	matched	written from the disassembly
+Update__12TUnk7F072E50f	game/Unk7F072E50	7F073294	claude	2026-12-23	matched	written from the disassembly

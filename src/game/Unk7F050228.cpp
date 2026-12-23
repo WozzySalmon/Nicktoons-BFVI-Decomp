@@ -97,7 +97,7 @@ TUnk7F05023C::~TUnk7F05023C()
 
 void TUnk7F05023C::Unk7F05030C()
 {
-    m_pUnk94->Unk7F073054();
+    m_pUnk94->Unload();
     delete m_pUnk94;
 }
 
@@ -459,26 +459,26 @@ void TUnk7F05023C::Unk7F050D28()
 {
     m_bShown = TTRUE;
     m_iUnk98 = 1;
-    m_pUnk94->m_iUnk20 = 1;
+    m_pUnk94->m_bShown = 1;
 }
 
 void TUnk7F05023C::Unk7F050D40()
 {
     m_bShown = TFALSE;
     m_iUnk98 = 0;
-    m_pUnk94->m_iUnk20 = 0;
+    m_pUnk94->m_bShown = 0;
 }
 
 void TUnk7F05023C::Unk7F050D58()
 {
     m_bShown = TTRUE;
-    m_pUnk94->m_iUnk20 = 1;
+    m_pUnk94->m_bShown = 1;
 }
 
 void TUnk7F05023C::Unk7F050D6C()
 {
     m_bShown = TFALSE;
-    m_pUnk94->m_iUnk20 = 0;
+    m_pUnk94->m_bShown = 0;
 }
 
 void TUnk7F05023C::Unk7F050D80()
@@ -536,7 +536,7 @@ void TUnk7F05023C::Unk7F050F04()
     m_oUnk14.SetColour(((TINT)(pData->m_afColour[0] * 255.0f) << 24) | ((TINT)(pData->m_afColour[1] * 255.0f) << 16) |
                        ((TINT)(pData->m_afColour[2] * 255.0f) << 8) | 0xFF);
     m_pUnk94 = new TUnk7F072E50();
-    m_pUnk94->Unk7F072EC0();
+    m_pUnk94->Load();
 }
 
 void TUnk7F05023C::Unk7F05100C()
@@ -632,5 +632,5 @@ void TUnk7F05023C::Unk7F0510CC(TINT a_iType)
 void TUnk7F05023C::Unk7F051124(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk94 != TNULL)
-        m_pUnk94->Unk7F073294();
+        m_pUnk94->Update(a_fDeltaTime);
 }

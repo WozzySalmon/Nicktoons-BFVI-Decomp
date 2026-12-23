@@ -40,7 +40,7 @@
 #include "game/TUnk80135090.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk80135240.h"
+#include "game/TUnk7F072E50.h"
 #include "game/TUnk801350BC.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk80135554.h"
@@ -103,9 +103,9 @@ static inline TFLOAT GetAlpha(const TUnk7F18BD34 &a_rcElement)
 TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     Unk7F04116C();
-    lbl_80135240->m_bUnk20 = TTRUE;
+    TUnk7F072E50::ms_pSingleton->m_bShown = TTRUE;
     if (m_eState <= STATE_CreateEntities) {
-        lbl_80135240->m_fAlpha = 1.0f;
+        TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
         TFLOAT fAlpha = GetAlpha(m_oPicture);
         if (fAlpha > 0.0f) {
             fAlpha = TMath::Max(fAlpha - a_fDeltaTime * 6.0f, 0.0f);
@@ -114,7 +114,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             m_oHint.SetAlpha(1.0f - fAlpha);
         }
     } else {
-        lbl_80135240->m_fAlpha = GetAlpha(m_oName);
+        TUnk7F072E50::ms_pSingleton->m_fAlpha = GetAlpha(m_oName);
     }
 
     switch (m_eState) {
@@ -374,8 +374,8 @@ void ALoadLevelState::Unk7F04116C() {}
 // FRAMEGAP: 8 bytes at 0x8(r1), and the two loops' addresses are base + index.
 void ALoadLevelState::OnInsertion()
 {
-    lbl_80135240->m_bUnk20 = TTRUE;
-    lbl_80135240->m_fAlpha = 1.0f;
+    TUnk7F072E50::ms_pSingleton->m_bShown = TTRUE;
+    TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
     g_oTheApp.m_pRenderer->Update(0.0f);
     g_oTheApp.SetRenderWorld(TFALSE);
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TTRUE;
@@ -388,7 +388,7 @@ void ALoadLevelState::OnInsertion()
 
 void ALoadLevelState::OnRemoval()
 {
-    lbl_80135240->m_bUnk20 = TFALSE;
+    TUnk7F072E50::ms_pSingleton->m_bShown = TFALSE;
     lbl_80135134->Unk7F029DBC()->Unk7F029BF0(TFALSE);
     lbl_80135134->Unk7F029DD0(TUnk80135134::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {

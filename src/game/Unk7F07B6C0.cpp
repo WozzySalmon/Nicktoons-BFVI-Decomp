@@ -1,47 +1,214 @@
+// Unit 0x7F07B6C0-0x7F07BFFC: a box that moves against the lists of what it
+// touches (TUnk7F07B414), and the step it can climb.
 #include <new>
+#include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07B414.h"
+#include "toshi/TMath.h"
+#include "toshi/TUnk7F18EDFC.h"
 
-template <>
-TBOOL TStack<TUnk7F07B414Hits *, 32>::IsEmpty() const
+// The parts of TStack that only this file has generic code for.
+template <class T, TINT C>
+TBOOL TStack<T, C>::IsEmpty() const { return m_iTop < 0; }
+template <class T, TINT C>
+T &TStack<T, C>::Top() { return m_aItems[m_iTop]; }
+template <class T, TINT C>
+T &TStack<T, C>::Pop() { return m_aItems[m_iTop--]; }
+template <class T, TINT C>
+TBOOL TStack<T, C>::IsFull() const { return m_iTop > C - 2; }
+
+// Here, so that they come in this order.
+template void TStack<TUnk7F07B414Hits *, 32>::Push(TUnk7F07B414Hits *const &a_rItem);
+template TBOOL TStack<TUnk7F07B414Hits *, 32>::IsEmpty() const;
+template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::Top();
+template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::Pop();
+template TBOOL TStack<TUnk7F07B414Hits *, 32>::IsFull() const;
+template TINT TStack<TUnk7F07B414Hits *, 32>::Count() const;
+template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::AtUnsafe(TINT a_iIndex);
+
+// The point of an edge that is closest to a_rcPoint, or TFALSE when that is
+// past its ends.
+static TBOOL fn_7F07B6C0(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut) __asm__("fn_7F07B6C0");
+// How steep an edge is, or 0.0f if it is steeper than 45 degrees.
+static TFLOAT fn_7F07B898(const TVector4 &a_rcStart, const TVector4 &a_rcEnd) __asm__("fn_7F07B898");
+// How high the box has to step to stand on a triangle, or -1.0f if that is
+// more than a_fMaxStep.
+static void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize) __asm__("fn_7F07B8EC");
+
+TBOOL fn_7F07B6C0(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut)
 {
-    return m_iTop < 0;
+    TVector4 vToPoint = a_rcPoint - a_rcStart;
+    TVector4 vEdge = a_rcEnd - a_rcStart;
+    TFLOAT fDistance = TVector4::DotProduct3(vEdge, vToPoint);
+    if (fDistance < 0.0f)
+        return TFALSE;
+    TFLOAT fLength = vEdge.Magnitude();
+    fDistance /= fLength;
+    TBOOL bResult = TFALSE;
+    if (fDistance <= fLength) {
+        vEdge.Divide(fLength);
+        TVector4 vPoint = a_rcStart + vEdge * fDistance;
+        a_rvOut = vPoint;
+        bResult = TTRUE;
+    }
+    return bResult;
 }
 
-template <>
-TINT TStack<TUnk7F07B414Hits *, 32>::Count() const
+TFLOAT fn_7F07B898(const TVector4 &a_rcStart, const TVector4 &a_rcEnd)
 {
-    return m_iTop + 1;
+    TFLOAT fHeight = a_rcStart.y - a_rcEnd.y;
+    TFLOAT fDistance = TVector4::DistanceXZ(a_rcStart, a_rcEnd);
+    if (fDistance >= TMath::Abs(fHeight))
+        return fHeight / fDistance;
+    return 0.0f;
 }
 
-template <>
-TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::AtUnsafe(TINT a_iIndex)
+void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize)
 {
-    return m_aItems[a_iIndex];
+    TVector4 vPoint1;
+    TVector4 vPoint2;
+    TFLOAT fStep = 0.0f;
+    TFLOAT fSlope1 = 0.0f;
+    TFLOAT fSlope2 = 0.0f;
+    TINT iTop = 0;
+    TBOOL bPoint1 = TFALSE;
+    TBOOL bPoint2 = TFALSE;
+    // The highest corner (y points down).
+    TFLOAT fTop = a_ppVertices[0]->y;
+    if (a_ppVertices[1]->y < fTop) {
+        fTop = a_ppVertices[1]->y;
+        iTop = 1;
+    }
+    if (a_ppVertices[2]->y < fTop) {
+        fTop = a_ppVertices[2]->y;
+        iTop = 2;
+    }
+    switch (iTop) {
+    case 0:
+        bPoint1 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[0], *a_ppVertices[1], vPoint1);
+        bPoint2 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[0], *a_ppVertices[2], vPoint2);
+        if (bPoint1)
+            fSlope1 = fn_7F07B898(*a_ppVertices[0], *a_ppVertices[1]);
+        if (bPoint2)
+            fSlope2 = fn_7F07B898(*a_ppVertices[0], *a_ppVertices[2]);
+        break;
+    case 1:
+        bPoint1 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[1], *a_ppVertices[0], vPoint1);
+        bPoint2 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[1], *a_ppVertices[2], vPoint2);
+        if (bPoint1)
+            fSlope1 = fn_7F07B898(*a_ppVertices[1], *a_ppVertices[0]);
+        if (bPoint2)
+            fSlope2 = fn_7F07B898(*a_ppVertices[1], *a_ppVertices[2]);
+        break;
+    case 2:
+        bPoint1 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[2], *a_ppVertices[0], vPoint1);
+        bPoint2 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[2], *a_ppVertices[1], vPoint2);
+        if (bPoint1)
+            fSlope1 = fn_7F07B898(*a_ppVertices[2], *a_ppVertices[0]);
+        if (bPoint2)
+            fSlope2 = fn_7F07B898(*a_ppVertices[2], *a_ppVertices[1]);
+        break;
+    }
+    if (bPoint1 && bPoint2) {
+        TFLOAT fRadius = a_rcHalfSize.MagnitudeXZ();
+        TFLOAT fRise = fRadius * fSlope1;
+        TFLOAT fY = vPoint1.y;
+        if (vPoint2.y < fY) {
+            fY = vPoint2.y;
+            fRise = fRadius * fSlope2;
+        }
+        if (fY < fTop)
+            fY = fTop;
+        fStep = a_rcPosition.y - fY;
+        if (fStep <= a_fMaxStep && fRise <= a_fMaxStep - fStep) {
+            a_rfStep = fStep - fRise + 0.05f;
+            return;
+        }
+    }
+    a_rfStep = -1.0f;
 }
 
-template <>
-TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::Top()
+static inline void GetVertices(const TUnk7F07B414Hits::Item *a_pItem, const TVector4 **a_ppVertices)
 {
-    return m_aItems[m_iTop];
+    a_ppVertices[0] = &a_pItem->m_vHalfSize;
+    a_ppVertices[1] = &a_pItem->m_vCorner2;
+    a_ppVertices[2] = &a_pItem->m_vCorner3;
 }
 
-template <>
-TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::Pop()
+// The corners of a triangle.
+struct TUnk7F07B6C0Vertices {
+    const TVector4 *m_apVertices[3];
+};
+
+static inline TUnk7F07B6C0Vertices GetTriangle(const TUnk7F07B414Hits::Item *a_pItem)
 {
-    return m_aItems[m_iTop--];
+    TUnk7F07B6C0Vertices oVertices;
+    oVertices.m_apVertices[0] = &a_pItem->m_vHalfSize;
+    oVertices.m_apVertices[1] = &a_pItem->m_vCorner2;
+    oVertices.m_apVertices[2] = &a_pItem->m_vCorner3;
+    return oVertices;
 }
 
-template <>
-TBOOL TStack<TUnk7F07B414Hits *, 32>::IsFull() const
+TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                          TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
+                          TFLOAT &a_rfStep)
 {
-    return m_iTop > 30;
+    a_rfStep = -1.0f;
+    TUnk7F082750 *pObject = TNULL;
+    TUnk7F07B414Hits::Item *pHit = TNULL;
+    TFLOAT fBest = 1.0f;
+    for (TINT i = 0; i < a_pHits->m_oInUse.Count(); i++) {
+        TUnk7F07B414Hits::Item *pItems = a_pHits->m_oInUse.AtUnsafe(i)->m_aItems;
+        TINT iNumItems = a_pHits->m_oInUse.AtUnsafe(i)->m_iCount;
+        for (TINT j = 0; j < iNumItems; j++) {
+            TUnk7F07B414Hits::Item *pItem = &pItems[j];
+            TFLOAT fDistance;
+            if (pItem->m_uiType == 1) {
+                fDistance = a_rfDistance;
+                if (fn_7F18EEA0(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_vCenter, pItem->m_vHalfSize, a_rvNormal, fDistance)) {
+                    pHit = TNULL;
+                    pObject = (TUnk7F082750 *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
+                    a_rvNormal = TVector4::VEC_ZERO;
+                    a_rfDistance = fDistance;
+                }
+            } else if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItem->m_vCenter)) {
+                TFLOAT fDot = a_rcDirection.Unk7F299154(pItem->m_vCenter);
+                if (fDot < 0.0f) {
+                    fDistance = a_rfDistance;
+                    TBOOL bHit;
+                    if (pItem->m_uiUnk4C) {
+                        bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_apVertices, fDistance);
+                    } else {
+                        const TVector4 *apVertices[3] = { &pItem->m_vHalfSize, &pItem->m_vCorner2, &pItem->m_vCorner3 };
+                        bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, apVertices, fDistance);
+                    }
+                    // The one that faces the box the most.
+                    if (bHit && fDistance <= a_rfDistance && fDot < fBest) {
+                        fBest = fDot;
+                        pHit = pItem;
+                        pObject = (TUnk7F082750 *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
+                        a_rvNormal = pItem->m_vCenter;
+                        a_rfDistance = fDistance;
+                    }
+                }
+            }
+        }
+        if (a_rfDistance <= 0.0f)
+            break;
+    }
+    if (pObject && pHit) {
+        TVector4 vPosition = a_rcFrom;
+        vPosition.y += a_rcHalfSize.y;
+        if (pHit->m_uiUnk4C) {
+            TVector4 avVertices[3] = { *pHit->m_apVertices[0], *pHit->m_apVertices[1], *pHit->m_apVertices[2] };
+            if (a_pFunctor)
+                a_pFunctor->AABBSweptHitPoly(avVertices, a_rfDistance);
+            fn_7F07B8EC(pHit->m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
+        } else {
+            if (a_pFunctor)
+                a_pFunctor->AABBSweptHitPoly(&pHit->m_vHalfSize, a_rfDistance);
+            TUnk7F07B6C0Vertices oVertices = GetTriangle(pHit);
+            fn_7F07B8EC(oVertices.m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
+        }
+    }
+    return pObject;
 }
-
-template <>
-void TStack<TUnk7F07B414Hits *, 32>::Push(TUnk7F07B414Hits *const &a_rItem)
-{
-    m_iTop++;
-    if (m_iTop < 32)
-        m_aItems[m_iTop] = a_rItem;
-}
-
