@@ -1,6 +1,7 @@
 #ifndef GAME_ASOUNDMANAGER_H
 #define GAME_ASOUNDMANAGER_H
 
+#include "game/TUnk7F01C5A0.h"
 #include "toshi/T2Array.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2SortedList.h"
@@ -344,20 +345,6 @@ struct ASoundCameraData {
     TVector4 m_vVelocity;                              // 0x10
     TVector4 m_vForward;                               // 0x20
     TVector4 m_vUp;                                    // 0x30
-};
-
-// The reverb (0x18 bytes). Code in game/Unk7F01C5A0.cpp.
-class TUnk7F01C5A0 {
-public:
-    TUnk7F01C5A0();
-    virtual ~TUnk7F01C5A0();
-    void Unk7F01C68C(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F01C68C");
-
-    TINT m_iUnk0;   // 0x0
-    TINT m_iUnk4;   // 0x4
-    TINT m_iUnk8;   // 0x8
-    void *m_pUnkC;  // 0xC
-    TINT m_iUnk10;  // 0x10: the current one
 };
 
 // Code in game/Unk7F01610C.cpp (the original's file is ASoundManager.cpp).
