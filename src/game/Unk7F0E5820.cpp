@@ -71,12 +71,12 @@ public:
     virtual void UnkSlot10() __asm__("fn_7F0D2ACC");
     virtual void UnkSlot11() __asm__("fn_7F0D17C8");
     virtual TINT Unk7F0E59C0(TINT a_i0, TBOOL a_b0);
-    virtual void UnkSlot13() __asm__("fn_7F15FD00");
-    virtual void UnkSlot14() __asm__("fn_7F15EF58");
-    virtual void UnkSlot15() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
+    virtual void UnkSlot13() __asm__("EntityGroundPosition__12AAIBehaviourP8TVector4fP12TUnk7F082750i");
+    virtual void UnkSlot14() __asm__("UpdateMemory__12AAIBehaviourf");
+    virtual void UnkSlot15() __asm__("CustomizedUpdateEnvironment__12AAIBehaviouri");
     virtual void UnkSlot16() __asm__("fn_7F0CFCE4");
     virtual void UnkSlot17() __asm__("fn_7F0D00C8");
-    virtual void UnkSlot18() __asm__("fn_7F15EFB8");
+    virtual void UnkSlot18() __asm__("BeenAttackedTimedout__12AAIBehaviour");
     virtual void UnkSlot19() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0E5BE8() const;
     virtual TFLOAT Unk7F0E5BFC() const;
@@ -104,8 +104,8 @@ public:
 
     TFLOAT Unk7F0E6584() const;
     TFLOAT Unk7F0E6598() const;
-    TINT fn_7F15F604(TINT a_i0, TBOOL a_b0) __asm__("fn_7F15F604");
-    TFLOAT fn_7F15F8F4() __asm__("fn_7F15F8F4");
+    TINT fn_7F15F604(TINT a_i0, TBOOL a_b0) __asm__("ChooseAttack__12AAIBehaviourRC8TVector4ii");
+    TFLOAT fn_7F15F8F4() __asm__("GetAttackRangeOptimal__12AAIBehaviour");
     void fn_7F0D06F8() __asm__("fn_7F0D06F8");
 
     TINT m_iUnkF0;

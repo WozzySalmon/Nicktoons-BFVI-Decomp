@@ -3,6 +3,7 @@
 
 // The parts of the game's world that the states update each frame.
 
+#include "game/AProjectileManager.h"
 #include "game/ALight.h"
 #include "game/TUnk7F13B6EC.h"
 #include "game/TUnk8013558C.h"
@@ -15,11 +16,6 @@ public:
     void Unk7F0C52E8(ABaseEntity *a_pEntity) __asm__("fn_7F0C52E8");
     void Unk7F0C538C(ABaseEntity *a_pEntity) __asm__("fn_7F0C538C");
     void Unk7F0C54F4(TINT a_iUnk, TFLOAT a_fDelta) __asm__("fn_7F0C54F4");
-};
-
-class TUnk7F15EB28 {
-public:
-    void Unk7F15EB28(TFLOAT a_fDelta) __asm__("fn_7F15EB28");
 };
 
 class TUnk7F15560Prefix {
@@ -41,7 +37,6 @@ public:
 };
 
 extern TUnk7F0C54F4 *lbl_8013552C __asm__("lbl_8013552C");
-extern TUnk7F15EB28 *lbl_80135630 __asm__("lbl_80135630");
 extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
 extern TUnk7F090230 *lbl_8013530C __asm__("lbl_8013530C");
 extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");

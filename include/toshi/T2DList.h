@@ -34,7 +34,6 @@ public:
     // Unlinks every node.
     void Clear();
     TUINT Size() const;
-    Node *Unk7F15FD98() const;
 
     Node m_oRoot; // 0x0
 };

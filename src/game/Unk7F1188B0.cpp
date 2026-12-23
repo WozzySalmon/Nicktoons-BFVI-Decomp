@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/AProjectileManager.h"
 
 class AFairy : public TObject {
 public:
@@ -56,9 +57,7 @@ public:
 extern TFLOAT fn_7F162694(void *, TINT) __asm__("fn_7F162694");
 extern TINT fn_7F0C21CC(void *) __asm__("fn_7F0C21CC");
 extern void fn_7F0C2090(void *, TINT) __asm__("fn_7F0C2090");
-extern void fn_7F15E074(void *, TINT, TINT) __asm__("fn_7F15E074");
 extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC");
-extern void *lbl_80135630 __asm__("lbl_80135630");
 
 TClass *AWanda::GetClass() const { return &ms_oClass; }
 TObject *AWanda::CreateTObject() { return (TObject *)new AWanda(); }
@@ -71,7 +70,7 @@ TClass AWanda::ms_oClass("AWanda", &AFairy::ms_oClass, AWanda::CreateTObject, AW
 
 AWanda::AWanda() : AFairy(lbl_80136CAC), m_fUnk160(-1.0f)
 {
-    fn_7F15E074(lbl_80135630, 8, 0xa);
+    AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_WandaStar, 10);
 }
 
 AWanda::~AWanda() {}

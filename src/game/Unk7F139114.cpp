@@ -7,6 +7,7 @@
 #include "game/AProjectileRipZipper.h"
 #include "game/APropCatapult.h"
 #include "game/TUnk7F069E78.h"
+#include "game/AProjectileManager.h"
 
 class APropRipZipper : public APropCatapult {
     TDECLARE_CLASS();
@@ -34,14 +35,6 @@ public:
     TUINT8 m_aUnk374[0xC];
 };
 
-class TUnk7F15EB28 {
-public:
-    TObject *Unk7F15EAFC(TINT a_iType) __asm__("fn_7F15EAFC");
-    void Unk7F15E074(TINT a_iType, TINT a_iCount) __asm__("fn_7F15E074");
-};
-
-extern TUnk7F15EB28 *lbl_80135630 __asm__("lbl_80135630");
-
 TDEFINE_CLASS(APropRipZipper, APropCatapult, 0x10000, 16);
 
 APropRipZipper::APropRipZipper()
@@ -53,7 +46,7 @@ APropRipZipper::~APropRipZipper() {}
 
 void APropRipZipper::Unk7F11D1F4()
 {
-    lbl_80135630->Unk7F15E074(23, 16);
+    AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_RipZipper, 16);
 }
 
 void APropRipZipper::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
@@ -66,7 +59,7 @@ void APropRipZipper::Fire()
 {
     TVector4 vVelocity = m_oTransform.AsBasisVector4(BASISVECTOR_FORWARD) * m_fFireSpeed;
     vVelocity.w = 1.0f;
-    AProjectileRipZipper *pProjectile = (AProjectileRipZipper *)lbl_80135630->Unk7F15EAFC(23);
+    AProjectileRipZipper *pProjectile = (AProjectileRipZipper *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_RipZipper);
     if (pProjectile != TNULL) {
         TMatrix44 oMatrix;
         Unk7F0CC3F0()->m_pAnimation->GetBoneMatrix(m_iCoconukeNode, &oMatrix);

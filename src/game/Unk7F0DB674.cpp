@@ -409,8 +409,8 @@ public:
     virtual TFLOAT Unk7F0DB884();
     virtual TINT Unk7F0DB898();
 
-    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8C4");
-    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8DC");
+    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetChooseAttackRange__12AAIBehaviourPfT1i");
+    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetAttackRange__12AAIBehaviourPfT1i");
     TBOOL Unk7F0DB744(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex);
     TBOOL Unk7F0DB7B0(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex);
     void Unk7F0DB8AC(TFLOAT *a_p0, TFLOAT *a_p1, TFLOAT *a_p2, TFLOAT *a_p3, TFLOAT *a_p4, TFLOAT *a_p5);

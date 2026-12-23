@@ -62,9 +62,9 @@ public:
 
 class TUnk7F0E1DAC : public TUnk7F0CF19C {
 public:
-    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8C4");
-    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8DC");
-    TFLOAT Unk7F15F8F4() __asm__("fn_7F15F8F4");
+    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetChooseAttackRange__12AAIBehaviourPfT1i");
+    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetAttackRange__12AAIBehaviourPfT1i");
+    TFLOAT Unk7F15F8F4() __asm__("GetAttackRangeOptimal__12AAIBehaviour");
 
     TUINT32 Unk7F0E1EA0() const __asm__("fn_7F0E1EA0");
     TUINT32 Unk7F0E1EB4() const;

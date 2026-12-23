@@ -171,9 +171,9 @@ public:
     virtual void UnkSlot22();
     virtual void UnkSlot23();
     virtual void UnkSlot24();
-    virtual TBOOL UnkSlot25(TFLOAT *a_pOut1, TFLOAT *a_pOut2, TINT a_iUnk) __asm__("fn_7F15F8C4");
-    virtual TBOOL UnkSlot26(TFLOAT *a_pOut1, TFLOAT *a_pOut2, TINT a_iUnk) __asm__("fn_7F15F8C4");
-    virtual TFLOAT UnkSlot27() __asm__("fn_7F15F8F4");
+    virtual TBOOL UnkSlot25(TFLOAT *a_pOut1, TFLOAT *a_pOut2, TINT a_iUnk) __asm__("GetChooseAttackRange__12AAIBehaviourPfT1i");
+    virtual TBOOL UnkSlot26(TFLOAT *a_pOut1, TFLOAT *a_pOut2, TINT a_iUnk) __asm__("GetChooseAttackRange__12AAIBehaviourPfT1i");
+    virtual TFLOAT UnkSlot27() __asm__("GetAttackRangeOptimal__12AAIBehaviour");
     virtual void UnkSlot28();
     virtual void UnkSlot29();
     virtual void UnkSlot30();

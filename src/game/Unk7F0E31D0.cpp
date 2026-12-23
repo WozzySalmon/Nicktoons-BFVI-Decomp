@@ -104,12 +104,12 @@ public:
     virtual void UnkSlot10() __asm__("fn_7F0D2ACC");
     virtual void UnkSlot11() __asm__("fn_7F0D17C8");
     virtual void UnkSlot12() __asm__("fn_7F0E32A0");
-    virtual void UnkSlot13() __asm__("fn_7F15FD00");
-    virtual void UnkSlot14() __asm__("fn_7F15EF58");
-    virtual void UnkSlot15() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
+    virtual void UnkSlot13() __asm__("EntityGroundPosition__12AAIBehaviourP8TVector4fP12TUnk7F082750i");
+    virtual void UnkSlot14() __asm__("UpdateMemory__12AAIBehaviourf");
+    virtual void UnkSlot15() __asm__("CustomizedUpdateEnvironment__12AAIBehaviouri");
     virtual void UnkSlot16() __asm__("fn_7F0CFCE4");
     virtual void UnkSlot17() __asm__("fn_7F0D00C8");
-    virtual void UnkSlot18() __asm__("fn_7F15EFB8");
+    virtual void UnkSlot18() __asm__("BeenAttackedTimedout__12AAIBehaviour");
     virtual void UnkSlot19() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0E34DC();
     virtual TFLOAT Unk7F0E34F0();
@@ -119,7 +119,7 @@ public:
     virtual void UnkSlot25() __asm__("fn_7F0E332C");
     virtual void UnkSlot26() __asm__("fn_7F0E33D4");
     virtual void UnkSlot27() __asm__("fn_7F0E347C");
-    virtual void UnkSlot28() __asm__("fn_7F15F760");
+    virtual void UnkSlot28() __asm__("GetAttackTypeForRanges__12AAIBehaviouri");
     virtual void UnkSlot29() __asm__("fn_7F0D2230");
     virtual void UnkSlot30() __asm__("fn_7F0D0E74");
     virtual TINT Unk7F0E3278();

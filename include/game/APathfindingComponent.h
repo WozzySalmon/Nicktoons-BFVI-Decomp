@@ -52,6 +52,7 @@ public:
     AAIMoveProbe *GetMoveProbe() const TSTRIPPED;
     AAISteer *GetSteer() const TSTRIPPED;
     AAIPathFinder *GetPathFinder() const TSTRIPPED;
+    AAINavigator *GetNavigator() const TSTRIPPED;
     Obstruction &GetObstruction() TSTRIPPED;
 
     TUnk7F0BE9A4 *m_pMotor;       // 0xC
@@ -103,6 +104,11 @@ inline AAIMoveProbe *APathfindingComponent::GetMoveProbe() const
 inline AAISteer *APathfindingComponent::GetSteer() const
 {
     return m_pSteer;
+}
+
+inline AAINavigator *APathfindingComponent::GetNavigator() const
+{
+    return m_pNavigator;
 }
 
 inline AAIPathFinder *APathfindingComponent::GetPathFinder() const

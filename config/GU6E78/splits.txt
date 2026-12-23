@@ -2279,10 +2279,20 @@ game/Unk7F15DC9C.cpp:
 	.bss        start:0x800CF980 end:0x800CF9B0
 
 game/Unk7F15DDE0.cpp:
-	.vmtext     start:0x7F15DDE0 end:0x7F15FFE8
+	.vmtext     start:0x7F15DDE0 end:0x7F15EB88
+	.rodata     start:0x80071EB8 end:0x80071F28
+	.sdata      start:0x80135630 end:0x80135634
+
+game/Unk7F15EB88.cpp:
+	.vmtext     start:0x7F15EB88 end:0x7F15ED1C
+	.rodata     start:0x80071F28 end:0x80071F50
+
+game/Unk7F15ED1C.cpp:
+	.vmtext     start:0x7F15ED1C end:0x7F15FFE8
 	.ctors      start:0x7F1EB68C end:0x7F1EB690
 	.dtors      start:0x7F1EBB94 end:0x7F1EBB98
-	.rodata     start:0x80071EB8 end:0x80072148
+	.rodata     start:0x80071F50 end:0x80072148
+	.bss        start:0x800CF9B0 end:0x800CF9BC
 
 game/Unk7F15FFE8.cpp:
 	.vmtext     start:0x7F15FFE8 end:0x7F1603B0

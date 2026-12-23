@@ -66,4 +66,38 @@ private:
     void *m_pData;             // 0x14
 };
 
+// A pool of MaxNumber objects of T that holds them itself (OpenToshi's
+// T2ObjectPool), at an aligned address.
+template <class T, TINT MaxNumber>
+class T2ObjectPool : public T2GenericObjectPool {
+public:
+    T2ObjectPool() { Initialise((UnusedObject *)m_aObjects, MaxNumber, sizeof(T)); }
+
+    virtual ~T2ObjectPool() {}
+
+    virtual void *Malloc(TUINT a_uiSize) { return GetObject(); }
+    virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
+    virtual void Free(void *a_pMem) { ReturnObject((UnusedObject *)a_pMem); }
+    virtual TBOOL CanAllocate(TUINT a_uiSize) const { return HasFreeObjects(); }
+    virtual void *TryMalloc(TUINT a_uiSize)
+    {
+        TBOOL bFree = HasFreeObjects();
+        if (bFree)
+            return GetObject();
+        return TNULL;
+    }
+    virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
+
+    virtual TUINT GetUsedSize() const { return (MaxNumber - GetNumFreeObjects()) * sizeof(T); }
+    virtual TUINT GetCapacity() const { return MaxNumber * sizeof(T); }
+    virtual TBOOL IsAddressInPool(const void *a_pAddress) const
+    {
+        return (TUINT)a_pAddress >= (TUINT)m_aObjects &&
+               (TUINT)a_pAddress < (TUINT)m_aObjects + sizeof(m_aObjects);
+    }
+
+private:
+    TUINT8 m_aObjects[MaxNumber * sizeof(T)] __attribute__((aligned(16))); // 0x10
+};
+
 #endif

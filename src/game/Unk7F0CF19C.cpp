@@ -4,6 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/Defines.h"
 #include "toshi/T2DList.h"
+#include "game/AAIBehaviour.h"
 
 class TUnk7F0CF19C {
 public:
@@ -12,7 +13,7 @@ public:
     void Unk7F0D17C0(TINT a_iUnk);
     void Unk7F0D2794(void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3, TINT a_iUnk4);
     static void Unk7F0D278C(void *a_pUnk);
-    void Unk7F15EF00(TFLOAT a_f) __asm__("fn_7F15EF00");
+    void Unk7F15EF00(TFLOAT a_f) __asm__("Unk7F0C4B8C__12AAIBehaviourf");
     void Unk7F0CF3C8(TFLOAT a_f);
     TINT Unk7F0D2B04();
     void *Unk7F0D2B0C();
@@ -26,13 +27,6 @@ public:
 
 extern void *lbl_8013555C __asm__("lbl_8013555C");
 extern void *lbl_80136950 __asm__("lbl_80136950");
-
-class TUnk7F0AEBDCNode : public T2DList<TUnk7F0AEBDCNode>::Node {
-public:
-    void *m_pUnk08; // 0x8
-    TINT m_iUnk0C;  // 0xC
-    TFLOAT m_fUnk10; // 0x10
-};
 
 class AEnemyBehaviourTask : public T2DList<AEnemyBehaviourTask>::Node {
 public:
@@ -86,7 +80,7 @@ TINT TUnk7F0CF19C::Unk7F0D2B1C()
 }
 
 template <>
-TBOOL T2DList<TUnk7F0AEBDCNode>::IsEmpty() const
+TBOOL T2DList<AAIBehaviour::Enemy>::IsEmpty() const
 {
     return m_oRoot.m_pNext == &m_oRoot;
 }
@@ -98,13 +92,13 @@ TBOOL T2DList<AEnemyBehaviourTask>::IsEmpty() const
 }
 
 template <>
-T2DList<TUnk7F0AEBDCNode>::Iterator T2DList<TUnk7F0AEBDCNode>::Begin() const
+T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
 }
 
 template <>
-T2DList<TUnk7F0AEBDCNode>::Iterator T2DList<TUnk7F0AEBDCNode>::RBegin() const
+T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::RBegin() const
 {
     return Iterator(m_oRoot.m_pPrev);
 }
@@ -116,21 +110,21 @@ T2DList<AEnemyBehaviourTask>::Iterator T2DList<AEnemyBehaviourTask>::Begin() con
 }
 
 template <>
-T2DList<TUnk7F0AEBDCNode>::Iterator T2DList<TUnk7F0AEBDCNode>::End() const
+T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
 
 template <>
-T2DList<TUnk7F0AEBDCNode>::Iterator T2DList<TUnk7F0AEBDCNode>::REnd() const
+T2DList<AAIBehaviour::Enemy>::Iterator T2DList<AAIBehaviour::Enemy>::REnd() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
 
 template <>
-TUnk7F0AEBDCNode *T2DList<TUnk7F0AEBDCNode>::Front() const
+AAIBehaviour::Enemy *T2DList<AAIBehaviour::Enemy>::Front() const
 {
-    return static_cast<TUnk7F0AEBDCNode *>(m_oRoot.m_pNext);
+    return static_cast<AAIBehaviour::Enemy *>(m_oRoot.m_pNext);
 }
 
 template <>

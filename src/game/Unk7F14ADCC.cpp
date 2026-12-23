@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/ACollisionFunctor.h"
-#include "game/ACharEntity.h"
+#include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
 #include "game/APropClimbable.h"
 #include "game/TUnk7F07DB04.h"

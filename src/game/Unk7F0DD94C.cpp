@@ -175,13 +175,13 @@ public:
     virtual void v10() __asm__("fn_7F0D0038");
     virtual void v11() __asm__("fn_7F0D2ACC");
     virtual void v12() __asm__("fn_7F0D17C8");
-    virtual void v13() __asm__("fn_7F15F604");
-    virtual void v14() __asm__("fn_7F15FD00");
-    virtual void v15() __asm__("fn_7F15EF58");
-    virtual void v16() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
+    virtual void v13() __asm__("ChooseAttack__12AAIBehaviourRC8TVector4ii");
+    virtual void v14() __asm__("EntityGroundPosition__12AAIBehaviourP8TVector4fP12TUnk7F082750i");
+    virtual void v15() __asm__("UpdateMemory__12AAIBehaviourf");
+    virtual void v16() __asm__("CustomizedUpdateEnvironment__12AAIBehaviouri");
     virtual void v17() __asm__("fn_7F0CFCE4");
     virtual void v18() __asm__("fn_7F0D00C8");
-    virtual void v19() __asm__("fn_7F15EFB8");
+    virtual void v19() __asm__("BeenAttackedTimedout__12AAIBehaviour");
     virtual void v20() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0DDBAC();
     virtual TFLOAT Unk7F0DDBC0();
@@ -191,7 +191,7 @@ public:
     virtual void v26() __asm__("fn_7F0DDA94");
     virtual void v27() __asm__("fn_7F0DDB00");
     virtual TFLOAT fn_7F0DDB6C() __asm__("fn_7F0DDB6C");
-    virtual void v29() __asm__("fn_7F15F760");
+    virtual void v29() __asm__("GetAttackTypeForRanges__12AAIBehaviouri");
     virtual void v30() __asm__("fn_7F0D2230");
     virtual void v31() __asm__("fn_7F0D0E74");
     virtual TINT Unk7F0DDA6C();
@@ -209,7 +209,7 @@ public:
 
     TINT fn_7F1645EC() __asm__("fn_7F1645EC");
     TINT fn_7F164628() __asm__("fn_7F164628");
-    TFLOAT fn_7F15F8F4() __asm__("fn_7F15F8F4");
+    TFLOAT fn_7F15F8F4() __asm__("GetAttackRangeOptimal__12AAIBehaviour");
 
     TUINT8 m_aUnk0C[0x24 - 0x0c];
     TINT m_iUnk24;

@@ -1,0 +1,82 @@
+#ifndef GAME_APROJECTILEMANAGER_H
+#define GAME_APROJECTILEMANAGER_H
+
+#include "toshi/TSingleton.h"
+
+class AProjectile;
+class AProjectilePool;
+class TTRB;
+class TUnk7F005200;
+
+// The projectile types, named after the classes AProjectileManager makes for
+// them.
+enum PROJECTILETYPE {
+    PROJECTILETYPE_Unk7F168020,
+    PROJECTILETYPE_CoconutNuke,
+    PROJECTILETYPE_EctoBolt,
+    PROJECTILETYPE_CrustyBoomerang,
+    PROJECTILETYPE_Bubble,
+    PROJECTILETYPE_GroundEruption,
+    PROJECTILETYPE_OozeSpit,
+    PROJECTILETYPE_Debris,
+    PROJECTILETYPE_WandaStar,
+    PROJECTILETYPE_Peeler,
+    PROJECTILETYPE_ThrowingStar,
+    PROJECTILETYPE_SeedPod,
+    PROJECTILETYPE_Unk7F168878,
+    PROJECTILETYPE_TurretFish,
+    PROJECTILETYPE_TurretOoze,
+    PROJECTILETYPE_TurretCrystal,
+    PROJECTILETYPE_GenOoze,
+    PROJECTILETYPE_SavageCabbage,
+    PROJECTILETYPE_Unk7F167CB0,
+    PROJECTILETYPE_OozeGroundEruption,
+    PROJECTILETYPE_VegieBruteSeedPod,
+    PROJECTILETYPE_VortexOozeBall,
+    PROJECTILETYPE_SavageCabbageOoze,
+    PROJECTILETYPE_RipZipper,
+    PROJECTILETYPE_Count
+};
+
+// Owns the pools of projectiles of all types (OpenToshi's, with the
+// projectiles' data file here), 0x74 bytes. Code in game/Unk7F15DDE0.cpp.
+class AProjectileManager : public TSingleton<AProjectileManager> {
+public:
+    // The "Main" symbol of the data file.
+    struct Data {
+        // The data of one type (0x14 bytes).
+        struct Type {
+            TINT m_iUnk00;
+            const TCHAR *m_szParticleEffect; // 0x04: or TNULL
+            TINT m_iUnk08;
+            TINT m_iParticleEffect;          // 0x0C: its number, set after loading
+            TINT m_iUnk10;
+        };
+
+        TINT m_iUnk00;
+        TINT m_iUnk04;
+        Type m_aTypes[PROJECTILETYPE_Count]; // 0x08
+    };
+
+    AProjectileManager();
+    virtual ~AProjectileManager();
+
+    // Starts loading the data file.
+    void Unk7F15DEC8(const TCHAR *a_szFileName);
+    // TTRUE once the data file is loaded.
+    TBOOL Unk7F15DF3C();
+    void DeletePools();
+    // Makes the pool of a_eType, if it has none yet.
+    void InitPool(TINT a_eType, TUINT a_uiSize);
+    // A free projectile of the type's pool, or TNULL.
+    AProjectile *CreateProjectile(TINT a_eType);
+    void Tick(TFLOAT a_fDeltaTime);
+
+    AProjectilePool *m_apPools[PROJECTILETYPE_Count]; // 0x04
+    TUnk7F005200 *m_pResource;                        // 0x64: while loading
+    TTRB *m_pTRB;                                     // 0x68
+    Data *m_pData;                                    // 0x6C
+    // 0x70: vtable
+};
+
+#endif

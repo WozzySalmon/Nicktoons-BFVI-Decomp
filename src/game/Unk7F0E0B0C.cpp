@@ -18,13 +18,13 @@ public:
     virtual void UnkSlot09() __asm__("fn_7F0D0038");
     virtual void UnkSlot10() __asm__("fn_7F0D2ACC");
     virtual void UnkSlot11() __asm__("fn_7F0D17C8");
-    virtual void UnkSlot12() __asm__("fn_7F15F604");
-    virtual void UnkSlot13() __asm__("fn_7F15FD00");
-    virtual void UnkSlot14() __asm__("fn_7F15EF58");
-    virtual void UnkSlot15() __asm__("Unk7F15FE18__12TUnk7F15DDE0");
+    virtual void UnkSlot12() __asm__("ChooseAttack__12AAIBehaviourRC8TVector4ii");
+    virtual void UnkSlot13() __asm__("EntityGroundPosition__12AAIBehaviourP8TVector4fP12TUnk7F082750i");
+    virtual void UnkSlot14() __asm__("UpdateMemory__12AAIBehaviourf");
+    virtual void UnkSlot15() __asm__("CustomizedUpdateEnvironment__12AAIBehaviouri");
     virtual void UnkSlot16() __asm__("fn_7F0CFCE4");
     virtual void UnkSlot17() __asm__("fn_7F0D00C8");
-    virtual void UnkSlot18() __asm__("fn_7F15EFB8");
+    virtual void UnkSlot18() __asm__("BeenAttackedTimedout__12AAIBehaviour");
     virtual void UnkSlot19() __asm__("Unk7F0D2B0C__12TUnk7F0CF19C");
     virtual TFLOAT Unk7F0E0CF4();
     virtual TFLOAT Unk7F0E0D08();
@@ -34,7 +34,7 @@ public:
     virtual TBOOL Unk7F0E0BDC(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex);
     virtual TBOOL Unk7F0E0C48(TFLOAT *a_pOut0, TFLOAT *a_pOut1, TINT a_iIndex);
     virtual TFLOAT Unk7F0E0CB4();
-    virtual void UnkSlot28() __asm__("fn_7F15F760");
+    virtual void UnkSlot28() __asm__("GetAttackTypeForRanges__12AAIBehaviouri");
     virtual void UnkSlot29() __asm__("fn_7F0D2230");
     virtual void UnkSlot30() __asm__("fn_7F0D0E74");
     virtual TUINT32 Unk7F0E0BB4();
@@ -50,9 +50,9 @@ public:
     virtual void UnkSlot41() __asm__("fn_7F0D06F8");
     virtual TUINT32 Unk7F0E0D30();
 
-    TFLOAT fn_7F15F8F4() __asm__("fn_7F15F8F4");
-    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8C4");
-    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("fn_7F15F8DC");
+    TFLOAT fn_7F15F8F4() __asm__("GetAttackRangeOptimal__12AAIBehaviour");
+    TBOOL Unk7F15F8C4(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetChooseAttackRange__12AAIBehaviourPfT1i");
+    TBOOL Unk7F15F8DC(TFLOAT *a_pOut0, TFLOAT *a_pOut1) __asm__("GetAttackRange__12AAIBehaviourPfT1i");
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

@@ -203,7 +203,7 @@ public:
 class TUnk7F0DF6CC {
 public:
     TUnk7F0DF6CC(ARockMonster *a_pOwner) __asm__("fn_7F0DF6CC");
-    TBOOL Unk7F15FBAC() __asm__("fn_7F15FBAC");
+    TBOOL Unk7F15FBAC() __asm__("Unk7F15FBAC__C12AAIBehaviour");
 
     TUINT8 m_aUnk[0x100];
 };

@@ -85,6 +85,7 @@ public:
     const TMatrix44 &GetModelView();
     void SetModelView(const TMatrix44 &a_rcModelView);
 
+    TParticleEffectManager *GetEffectManager() const { return m_pEffectManager; }
     TVector4 *GetWorldPlanes() { return (TVector4 *)m_aWorldPlanes; }
 
     static TParticleSystem *s_pSingleton;
