@@ -5,37 +5,62 @@
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F18BD34.h"
 
-// The trophies that have been won (0x10C bytes). Code in game/Unk7F0526EC.cpp.
-struct TUnk7F0526ECEntry {
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TUnk7F18BD34 *m_pUnk8;
-};
+class TUnk7F0691A0;
+class TUnk7F0701C0;
+class TUnk7F071B74;
+class TUnk7F07347C;
+class TUnk7F18DC14;
 
+// The trophies that have been won (0x10C bytes): four pages that slide in from
+// the sides. Code in game/Unk7F0526EC.cpp.
 class ATrophyViewerState : public AGameState {
     TDECLARE_CLASS();
 
 public:
-    ATrophyViewerState() __asm__("fn_7F05275C");
-    virtual void OnRemoval();
+    enum {
+        NUM_PAGES = 4
+    };
 
-    TUINT8 m_aUnk2C[8];
-    TUnk7F18BD34 *m_pUnk34;
-    TUnk7F18BD34 *m_pUnk38;
-    TUnk7F18BD34 m_oUnk3C;
-    TUnk7F18BD34 *m_pUnk90;
-    TUnk7F18BD34 *m_pUnk94;
-    TUnk7F18BD34 *m_pUnk98;
-    TUnk7F18BD34 *m_pUnk9C;
-    TUnk7F18BD34 *m_pUnkA0;
-    TUnk7F18BD34 *m_pUnkA4;
-    TUnk7F18BD34 *m_pUnkA8;
-    TUnk7F18BD34 *m_pUnkAC;
-    TUnk7F0526ECEntry m_aUnkB0[4];
-    TINT m_iUnkE0;
-    TINT m_iUnkE4;
-    TUnk7F008A70 m_oUnkE8;
-    TFLOAT m_fUnk108;
+    enum {
+        STATE_Still,
+        STATE_FromRight,
+        STATE_FromLeft
+    };
+
+    struct Page {
+        TINT m_iTitle;              // 0x0: the text's number
+        TBOOL m_bCanPlay;           // 0x4: whether what is selected can be played
+        TUnk7F18BD34 *m_pElement;   // 0x8
+    };
+
+    ATrophyViewerState();
+    virtual ~ATrophyViewerState();
+    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TINT Unk7F045B0C() { return 1; }
+
+    TINT m_iState;                // 0x2C
+    TFLOAT m_fTime;               // 0x30: since the page was changed
+    TUnk7F07347C *m_pFrame;       // 0x34
+    TUnk7F071B74 *m_pTitle;       // 0x38
+    TUnk7F18BD34 m_oRoot;         // 0x3C
+    TUnk7F18DC14 *m_pPrompts;     // 0x90: what the next three are in
+    TUnk7F0691A0 *m_pBack;        // 0x94
+    TUnk7F0691A0 *m_pPlay;        // 0x98
+    TUnk7F0691A0 *m_pMove;        // 0x9C
+    TUnk7F0701C0 *m_pLeftArrow;   // 0xA0
+    TUnk7F071B74 *m_pLeftText;    // 0xA4
+    TUnk7F0701C0 *m_pRightArrow;  // 0xA8
+    TUnk7F071B74 *m_pRightText;   // 0xAC
+    Page m_aPages[NUM_PAGES];     // 0xB0
+    TINT m_iPage;                 // 0xE0
+    TINT m_iOldPage;              // 0xE4
+    TUnk7F008A70 m_oInput;        // 0xE8
+    TFLOAT m_fPulse;              // 0x108: the angle of the arrows' pulse
 };
 
 #endif

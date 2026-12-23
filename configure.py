@@ -629,7 +629,7 @@ config.libs = [
             Object(Matching, "game/Unk7F051150.cpp"),
             Object(Matching, "game/Unk7F051BBC.cpp"),
             Object(Matching, "game/Unk7F05228C.cpp"),
-            Object(NonMatching, "game/Unk7F0526EC.cpp"),
+            Object(Matching, "game/Unk7F0526EC.cpp"),
             Object(Matching, "game/Unk7F0541A0.cpp"),
             Object(Matching, "game/Unk7F0547A8.cpp"),
             Object(Matching, "game/Unk7F05517C.cpp"),
