@@ -119,9 +119,6 @@ static AConsoleVar s_cvSpeedBoost("player_speed_boost", 1.0f);
 
 // Inline helpers of this file.
 
-// Does the hit have a direction? If not, it throws away from where it was.
-static inline TBOOL IsDirection(const TVector4 &a_rcVector) { return a_rcVector.IsNormalised(0.05f); }
-
 // The side of a plane that a point is on: 1, -1 or 0.
 static inline TFLOAT GetSide(const TPlane &a_rcPlane, const TVector4 &a_rcPoint)
 {
@@ -315,7 +312,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             break;
         if (a_rcPacket.m_iUnk0 == 6 && IsInCatapult())
             ((APropCatapult *)m_pUsable)->Release();
-        if (!IsDirection(pMessage->m_vDirection)) {
+        if (!pMessage->m_vDirection.IsNormalised(0.05f)) {
             pMessage->m_vDirection = GetPosition() - pMessage->m_vPosition;
             pMessage->m_vDirection.NormaliseXZ();
         }
@@ -355,7 +352,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         TUnk7F15AC88Hit *pHit = (TUnk7F15AC88Hit *)a_rcPacket.m_pUnk4;
         if (CanBeHit(0x25) != TTRUE)
             break;
-        if (!IsDirection(pHit->m_vDirection)) {
+        if (!pHit->m_vDirection.IsNormalised(0.05f)) {
             pHit->m_vDirection = GetPosition() - pHit->m_vPosition;
             pHit->m_vDirection.NormaliseXZ();
         }
