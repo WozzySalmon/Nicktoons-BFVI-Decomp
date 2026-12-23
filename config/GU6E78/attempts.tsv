@@ -9644,3 +9644,13 @@ fn_7F137B84	game/Unk7F137578	7F137B84	claude	2026-12-23	matched	Written from the
 fn_7F137BBC	game/Unk7F137578	7F137BBC	claude	2026-12-23	matched	Written from the asm
 fn_7F137C68	game/Unk7F137578	7F137C68	claude	2026-12-23	matched	Written from the asm
 fn_7F137D2C	game/Unk7F137578	7F137D2C	claude	2026-12-23	matched	Written from the asm
+fn_7F0E6F68	game/Unk7F0E6F68	7F0E6F68	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+_._18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E6FA4	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetIdleType__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E6FD4	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetAttackType__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E6FE8	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetAttackedType__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E6FFC	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetChooseAttackRange__18ADamnBirdBehaviourPfT1i	game/Unk7F0E6F68	7F0E7038	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetAttackRange__18ADamnBirdBehaviourPfT1i	game/Unk7F0E6F68	7F0E70A4	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetAttackRangeOptimal__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E7110	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetMobBehaviourType__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E718C	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+GetThreatFactors__18ADamnBirdBehaviourPfN51	game/Unk7F0E6F68	7F0E71A0	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
