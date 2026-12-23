@@ -56,13 +56,13 @@ public:
 
 class TUnk7F0DD94C : public TUnkRootData {
 public:
-    TUnk7F0DD94C(ATurfGruntMelee *a_pOwner) __asm__("fn_7F0DD94C");
+    TUnk7F0DD94C(ATurfGruntMelee *a_pOwner) __asm__("__24ATurfGruntMeleeBehaviourP11ABaseEntity");
     TUINT8 m_aUnk08[0xf0 - 0x8];
 };
 
 class TUnk7F0DDC88 : public TUnkRootData {
 public:
-    TUnk7F0DDC88(ATurfGruntMelee *a_pOwner) __asm__("__12TUnk7F0DDC88");
+    TUnk7F0DDC88(ATurfGruntMelee *a_pOwner) __asm__("__23ATurfGruntMeleeScheduleP11ABaseEntity");
     TUINT8 m_aUnk08[0x4c - 0x8];
 };
 

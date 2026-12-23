@@ -1,24 +1,32 @@
-// Unit 0x7F0DA858-0x7F0DA93C: the sand grunt's behaviour (TUnk7F0DA858).
+// Unit 0x7F0DA858-0x7F0DA93C: the sand grunt's behaviour (ASandGruntBehaviour).
 
 #include <new>
-#include "game/TUnk7F0DA858.h"
+#include "game/ASandGruntBehaviour.h"
 
-TUnk7F0DA858::TUnk7F0DA858() : AEnemyBehaviour() {}
-
-TUnk7F0DA858::~TUnk7F0DA858() {}
-
-TINT TUnk7F0DA858::UnkSlot33()
+ASandGruntBehaviour::ASandGruntBehaviour(ABaseEntity *a_pEntity)
+    : AEnemyBehaviour(a_pEntity)
 {
-    if (m_pOwner->m_iUnk1F4 == 0)
-        return Unk7F0D0734();
-    return 0x1F;
 }
 
-TINT TUnk7F0DA858::UnkSlot34()
+ASandGruntBehaviour::~ASandGruntBehaviour() {}
+
+TINT ASandGruntBehaviour::SelectIdleSchedule()
 {
-    if (m_pOwner->m_iUnk1F4 == 0)
-        return Unk7F0D0A70();
-    return 0x19;
+    if (((ASandGruntOwner *)m_pOwner)->m_iUnk1F4 == 0)
+        return AEnemyBehaviour::SelectIdleSchedule();
+    return AEnemySchedule::ENEMYSCHEDULE_Hidden;
 }
 
-TFLOAT TUnk7F0DA858::UnkStripped() { return -1.0f; }
+TINT ASandGruntBehaviour::SelectAttackSchedule()
+{
+    if (((ASandGruntOwner *)m_pOwner)->m_iUnk1F4 == 0)
+        return AEnemyBehaviour::SelectAttackSchedule();
+    return AEnemySchedule::ENEMYSCHEDULE_Spawn;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT TUnk7F0DA858_Stripped()
+{
+    return -1.0f;
+}

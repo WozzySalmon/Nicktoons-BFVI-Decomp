@@ -20,13 +20,13 @@ public:
 
 class TUnk7F0E12EC {
 public:
-    TUnk7F0E12EC(AVolcanicGruntMissile *a_pOwner) __asm__("__12TUnk7F0E12EC");
+    TUnk7F0E12EC(AVolcanicGruntMissile *a_pOwner) __asm__("__30AVolcanicGruntMissileBehaviourP11ABaseEntity");
     TUINT8 m_aUnk[0xF0];
 };
 
 class TUnk7F0E15B0 {
 public:
-    TUnk7F0E15B0(AVolcanicGruntMissile *a_pOwner) __asm__("__12TUnk7F0E15B0");
+    TUnk7F0E15B0(AVolcanicGruntMissile *a_pOwner) __asm__("__29AVolcanicGruntMissileScheduleP11ABaseEntity");
     TUINT8 m_aUnk[0x4C];
 };
 

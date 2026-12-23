@@ -1,24 +1,33 @@
-// Unit 0x7F0E15B0-0x7F0E16A8: TUnk7F0E15B0, how an AInsectGuard attacks.
+// An AVolcanicGruntMissile: its schedules (AVolcanicGruntMissileSchedule).
 #include <new>
-#include "game/AInsectGuard.h"
+#include "game/AVolcanicGruntMissileBehaviour.h"
 
-TFLOAT TUnk7F0E15B0::UnkStripped() { return -1.0f; }
-
-TUnk7F0E15B0::TUnk7F0E15B0()
+AVolcanicGruntMissileSchedule::AVolcanicGruntMissileSchedule(ABaseEntity *a_pEntity)
+    : ASandGruntMissileSchedule(a_pEntity)
 {
 }
 
-TUnk7F0E15B0::~TUnk7F0E15B0() {}
+AVolcanicGruntMissileSchedule::~AVolcanicGruntMissileSchedule() {}
 
-TFLOAT TUnk7F0E15B0::Unk7F0E161C()
+TFLOAT AVolcanicGruntMissileSchedule::GetAttackRecoverTime()
 {
-    if (m_pUnk40->m_iUnk24 == 1)
-        return GuardData(m_pOwner)->m_fUnk94;
-    return Unk7F0D41C4();
+    switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
+    case 1:
+        return GetData()->m_fAttackRecoverTime;
+    default:
+        return AEnemySchedule::GetAttackRecoverTime();
+    }
 }
 
-TFLOAT TUnk7F0E15B0::Unk7F0E1660() const { return GuardData(m_pOwner)->m_fUnk30; }
+TFLOAT AVolcanicGruntMissileSchedule::GetGotoAttackTimeLimit() { return GetData()->m_fGotoAttackTimeLimit; }
 
-TFLOAT TUnk7F0E15B0::Unk7F0E1674() const { return GuardData(m_pOwner)->m_fUnk34; }
+TFLOAT AVolcanicGruntMissileSchedule::GetGotoAttackTimeUpdate() { return GetData()->m_fGotoAttackTimeUpdate; }
 
-void *TUnk7F0E15B0::Unk7F0E1688(TINT a_i) { return Unk7F0DCE10(a_i); }
+TScheduleEntry *AVolcanicGruntMissileSchedule::TranslateSchedule(TINT a_eSchedule) { return ASandGruntMissileSchedule::TranslateSchedule(a_eSchedule); }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AVolcanicGruntMissileSchedule_Stripped()
+{
+    return -1.0f;
+}

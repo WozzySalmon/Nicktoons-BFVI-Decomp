@@ -4,14 +4,14 @@
 
 class TUnk7F0E1DAC : public TUnkRootData {
 public:
-    TUnk7F0E1DAC(AInsectGuard *a_pOwner) __asm__("fn_7F0E1DAC");
+    TUnk7F0E1DAC(AInsectGuard *a_pOwner) __asm__("__21AInsectGuardBehaviourP11ABaseEntity");
 
     TUINT8 m_aUnk08[0xF0 - 0x8];
 };
 
 class TUnk7F0E20F8 : public TUnkRootData {
 public:
-    TUnk7F0E20F8(AInsectGuard *a_pOwner) __asm__("fn_7F0E20F8");
+    TUnk7F0E20F8(AInsectGuard *a_pOwner) __asm__("__20AInsectGuardScheduleP11ABaseEntity");
 
     TUINT8 m_aUnk08[0x4C - 0x8];
 };

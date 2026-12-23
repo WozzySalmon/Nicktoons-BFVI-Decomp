@@ -1,71 +1,83 @@
-// Unit 0x7F0E12EC-0x7F0E15B0: TUnk7F0E12EC, how an AInsectGuard moves.
+// An AVolcanicGruntMissile: its behaviour (AVolcanicGruntMissileBehaviour).
 #include <new>
-#include "game/AInsectGuard.h"
+#include "game/AVolcanicGruntMissileBehaviour.h"
 
-TFLOAT TUnk7F0E12EC::UnkStripped() { return -1.0f; }
-
-TUnk7F0E12EC::TUnk7F0E12EC()
+AVolcanicGruntMissileBehaviour::AVolcanicGruntMissileBehaviour(ABaseEntity *a_pEntity)
+    : ASandGruntMissileBehaviour(a_pEntity)
 {
 }
 
-TUnk7F0E12EC::~TUnk7F0E12EC() {}
+AVolcanicGruntMissileBehaviour::~AVolcanicGruntMissileBehaviour() {}
 
-TINT TUnk7F0E12EC::Unk7F0E1358() const { return GuardData(m_pOwner)->m_iUnk68; }
+TINT AVolcanicGruntMissileBehaviour::GetIdleType() { return GetData()->m_iIdleType; }
 
-TINT TUnk7F0E12EC::Unk7F0E136C() const { return GuardData(m_pOwner)->m_iUnk6C; }
+TINT AVolcanicGruntMissileBehaviour::GetAttackType() { return GetData()->m_iAttackType; }
 
-TINT TUnk7F0E12EC::Unk7F0E1380() const { return GuardData(m_pOwner)->m_iUnk70; }
+TINT AVolcanicGruntMissileBehaviour::GetAttackedType() { return GetData()->m_iAttackedType; }
 
-TINT TUnk7F0E12EC::Unk7F0E1394() const { return GuardData(m_pOwner)->m_iUnk40; }
+TINT AVolcanicGruntMissileBehaviour::GetSelectEnemyType() { return GetData()->m_iSelectEnemyType; }
 
-TINT TUnk7F0E12EC::Unk7F0E13A8() const { return GuardData(m_pOwner)->m_iUnk44; }
+TINT AVolcanicGruntMissileBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMaxMobSquadSize; }
 
-TBOOL TUnk7F0E12EC::Unk7F0E13BC(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk)
+TBOOL AVolcanicGruntMissileBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iUnk == -1)
-        a_iUnk = m_iUnk24;
-    if (a_iUnk == 1) {
-        *a_pUnk1 = GuardData(m_pOwner)->m_fUnk80;
-        *a_pUnk2 = GuardData(m_pOwner)->m_fUnk84;
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 1:
+        *a_pMin = GetData()->m_fChooseAttackRangeMin;
+        *a_pMax = GetData()->m_fChooseAttackRangeMax;
         return TTRUE;
+    default:
+        return ASandGruntMissileBehaviour::GetChooseAttackRange(a_pMin, a_pMax, a_iAttackType);
     }
-    return Unk7F0DC87C(a_pUnk1, a_pUnk2, a_iUnk);
 }
 
-TBOOL TUnk7F0E12EC::Unk7F0E1428(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TINT a_iUnk)
+TBOOL AVolcanicGruntMissileBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iUnk == -1)
-        a_iUnk = m_iUnk24;
-    if (a_iUnk == 1) {
-        *a_pUnk1 = GuardData(m_pOwner)->m_fUnk88;
-        *a_pUnk2 = GuardData(m_pOwner)->m_fUnk8C;
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 1:
+        *a_pMin = GetData()->m_fAttackRangeMin;
+        *a_pMax = GetData()->m_fAttackRangeMax;
         return TTRUE;
+    default:
+        return ASandGruntMissileBehaviour::GetAttackRange(a_pMin, a_pMax, a_iAttackType);
     }
-    return Unk7F0DC8E8(a_pUnk1, a_pUnk2, a_iUnk);
 }
 
-TFLOAT TUnk7F0E12EC::Unk7F0E1494()
+TFLOAT AVolcanicGruntMissileBehaviour::GetAttackRangeOptimal()
 {
-    if (m_iUnk24 == 1)
-        return GuardData(m_pOwner)->m_fUnk90;
-    return Unk7F0DC954();
+    switch (m_iAttackType) {
+    case 1:
+        return GetData()->m_fAttackRangeOptimal;
+    default:
+        return ASandGruntMissileBehaviour::GetAttackRangeOptimal();
+    }
 }
 
-TFLOAT TUnk7F0E12EC::Unk7F0E14D4() const { return GuardData(m_pOwner)->m_fUnk24; }
+TFLOAT AVolcanicGruntMissileBehaviour::GetLOSMemoryTime() { return GetData()->m_fLOSMemoryTime; }
 
-TFLOAT TUnk7F0E12EC::Unk7F0E14E8() const { return GuardData(m_pOwner)->m_fUnk28; }
+TFLOAT AVolcanicGruntMissileBehaviour::GetAttackedTimeOut() { return GetData()->m_fAttackedTimeOut; }
 
-TFLOAT TUnk7F0E12EC::Unk7F0E14FC() const { return GuardData(m_pOwner)->m_fUnk2C; }
+TFLOAT AVolcanicGruntMissileBehaviour::GetBeenAttackedTime() { return GetData()->m_fBeenAttackedTime; }
 
-TINT TUnk7F0E12EC::Unk7F0E1510() const { return GuardData(m_pOwner)->m_iUnk4C; }
+TINT AVolcanicGruntMissileBehaviour::GetMobBehaviourType() { return GetData()->m_iMobBehaviourType; }
 
-void TUnk7F0E12EC::Unk7F0E1524(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3,
-                             TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
+void AVolcanicGruntMissileBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
 {
-    *a_pUnk1 = GuardData(m_pOwner)->m_fUnk50;
-    *a_pUnk2 = GuardData(m_pOwner)->m_fUnk60;
-    *a_pUnk3 = GuardData(m_pOwner)->m_fUnk54;
-    *a_pUnk4 = GuardData(m_pOwner)->m_fUnk64;
-    *a_pUnk5 = GuardData(m_pOwner)->m_fUnk58;
-    *a_pUnk6 = GuardData(m_pOwner)->m_fUnk5C;
+    *a_pUnk1 = GetData()->m_afThreat[0];
+    *a_pUnk2 = GetData()->m_afThreat[4];
+    *a_pUnk3 = GetData()->m_afThreat[1];
+    *a_pUnk4 = GetData()->m_afThreat[5];
+    *a_pUnk5 = GetData()->m_afThreat[2];
+    *a_pUnk6 = GetData()->m_afThreat[3];
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AVolcanicGruntMissileBehaviour_Stripped()
+{
+    return -1.0f;
 }

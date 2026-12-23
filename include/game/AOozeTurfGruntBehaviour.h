@@ -1,0 +1,52 @@
+#ifndef GAME_AOOZETURFGRUNTBEHAVIOUR_H
+#define GAME_AOOZETURFGRUNTBEHAVIOUR_H
+
+#include "game/AEnemyTypeData.h"
+#include "game/ATurfGruntMeleeBehaviour.h"
+
+// The data of an AOozeTurfGrunt.
+struct AOozeTurfGruntData : public AEnemyTypeData {
+    TFLOAT m_fChooseAttackRangeMin; // 0x80
+    TFLOAT m_fChooseAttackRangeMax; // 0x84
+    TFLOAT m_fAttackRangeMin; // 0x88
+    TFLOAT m_fAttackRangeMax; // 0x8C
+    TFLOAT m_fAttackRangeOptimal; // 0x90
+};
+
+// Its behaviour (code in game/Unk7F0E8CA4.cpp).
+class AOozeTurfGruntBehaviour : public ATurfGruntMeleeBehaviour {
+public:
+    AOozeTurfGruntBehaviour(ABaseEntity *a_pEntity);
+    virtual ~AOozeTurfGruntBehaviour();
+    virtual TFLOAT GetLOSMemoryTime();
+    virtual TFLOAT GetAttackedTimeOut();
+    virtual TFLOAT GetBeenAttackedTime();
+    virtual TBOOL GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TBOOL GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TFLOAT GetAttackRangeOptimal();
+    virtual TINT GetSelectEnemyType();
+    virtual TINT GetIdleType();
+    virtual TINT GetAttackType();
+    virtual TINT GetAttackedType();
+    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual TINT GetMaxMobSquadSize();
+    virtual TINT GetMobBehaviourType();
+
+    AOozeTurfGruntData *GetData() const TSTRIPPED;
+};
+
+inline AOozeTurfGruntData *AOozeTurfGruntBehaviour::GetData() const { return (AOozeTurfGruntData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+// Its schedules (code in game/Unk7F0E8F68.cpp).
+class AOozeTurfGruntSchedule : public ATurfGruntMeleeSchedule {
+public:
+    AOozeTurfGruntSchedule(ABaseEntity *a_pEntity);
+    virtual ~AOozeTurfGruntSchedule();
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
+
+    AOozeTurfGruntData *GetData() const TSTRIPPED;
+};
+
+inline AOozeTurfGruntData *AOozeTurfGruntSchedule::GetData() const { return (AOozeTurfGruntData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+#endif

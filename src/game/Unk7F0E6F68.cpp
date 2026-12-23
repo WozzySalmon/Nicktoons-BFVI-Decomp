@@ -4,6 +4,7 @@
 #include "game/AEnemyTypeData.h"
 
 struct ADamnBirdData : public AEnemyTypeData {
+    TUINT8 m_aUnk80[0x4];
     TFLOAT m_fChooseAttackRangeMin;  // 0x84
     TFLOAT m_fChooseAttackRangeMax;  // 0x88
     TFLOAT m_fAttackRangeMin;        // 0x8C

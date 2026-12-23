@@ -1,0 +1,56 @@
+#ifndef GAME_ATURFGRUNTMELEEBEHAVIOUR_H
+#define GAME_ATURFGRUNTMELEEBEHAVIOUR_H
+
+#include "game/AEnemyTypeData.h"
+#include "game/AEnemySchedule.h"
+#include "game/TUnk7F164580.h"
+
+// The data of an ATurfGruntMelee.
+struct ATurfGruntMeleeData : public AEnemyTypeData {
+    TFLOAT m_fChooseAttackRangeMin; // 0x80
+    TFLOAT m_fChooseAttackRangeMax; // 0x84
+    TFLOAT m_fAttackRangeMin; // 0x88
+    TFLOAT m_fAttackRangeMax; // 0x8C
+    TFLOAT m_fAttackRangeOptimal; // 0x90
+};
+
+// Its behaviour (code in game/Unk7F0DD94C.cpp).
+class ATurfGruntMeleeBehaviour : public TUnk7F164580 {
+public:
+    ATurfGruntMeleeBehaviour(ABaseEntity *a_pEntity);
+    virtual ~ATurfGruntMeleeBehaviour();
+    virtual TFLOAT GetLOSMemoryTime();
+    virtual TFLOAT GetAttackedTimeOut();
+    virtual TFLOAT GetBeenAttackedTime();
+    virtual TBOOL GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TBOOL GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TFLOAT GetAttackRangeOptimal();
+    virtual TINT GetSelectEnemyType();
+    virtual TINT SelectIdleSchedule();
+    virtual TINT SelectAttackSchedule();
+    virtual TINT GetIdleType();
+    virtual TINT GetAttackType();
+    virtual TINT GetAttackedType();
+    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual TINT GetMaxMobSquadSize();
+    virtual TINT GetMobBehaviourType();
+
+    ATurfGruntMeleeData *GetData() const TSTRIPPED;
+};
+
+inline ATurfGruntMeleeData *ATurfGruntMeleeBehaviour::GetData() const { return (ATurfGruntMeleeData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+// Its schedules (code in game/Unk7F0DDC88.cpp).
+class ATurfGruntMeleeSchedule : public AEnemySchedule {
+public:
+    ATurfGruntMeleeSchedule(ABaseEntity *a_pEntity);
+    virtual ~ATurfGruntMeleeSchedule();
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
+    virtual void OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance);
+
+    ATurfGruntMeleeData *GetData() const TSTRIPPED;
+};
+
+inline ATurfGruntMeleeData *ATurfGruntMeleeSchedule::GetData() const { return (ATurfGruntMeleeData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+#endif

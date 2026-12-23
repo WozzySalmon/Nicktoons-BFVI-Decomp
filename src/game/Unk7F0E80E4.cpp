@@ -1,103 +1,83 @@
-// Registers class AOozeTurfGrunt.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// An AOozeSandGrunt: its behaviour (AOozeSandGruntBehaviour).
 #include <new>
-#include "toshi/TObject.h"
+#include "game/AOozeSandGruntBehaviour.h"
 
-class ATurfGruntMelee : public TObject {
-public:
-    virtual ~ATurfGruntMelee();
-    static TClass ms_oClass;
-};
+AOozeSandGruntBehaviour::AOozeSandGruntBehaviour(ABaseEntity *a_pEntity)
+    : ASandGruntMissileBehaviour(a_pEntity)
+{
+}
 
-class TUnk7F0E8AE8Config {
-public:
-    TUINT8 m_aUnk00[0x4];
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    TUINT8 m_aUnk0C[0x4];
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TINT m_iUnk20;
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;
-    TFLOAT m_fUnk30;
-    TFLOAT m_fUnk34;
-    TUINT8 m_aUnk38[0x8];
-    TINT m_iUnk40;
-    TINT m_iUnk44;
-    TFLOAT m_fUnk48;
-    TINT m_iUnk4C;
-    TUINT8 m_aUnk50[0x18];
-    TINT m_iUnk68;
-    TINT m_iUnk6C;
-    TINT m_iUnk70;
-};
+AOozeSandGruntBehaviour::~AOozeSandGruntBehaviour() {}
 
-class TUnk7F0E8AE8Owner {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F0E8AE8Config *m_pUnk14;
-};
+TINT AOozeSandGruntBehaviour::GetIdleType() { return GetData()->m_iIdleType; }
 
-class AOozeTurfGrunt : public ATurfGruntMelee {
-    TDECLARE_CLASS();
+TINT AOozeSandGruntBehaviour::GetAttackType() { return GetData()->m_iAttackType; }
 
-public:
-    virtual ~AOozeTurfGrunt() {};
+TINT AOozeSandGruntBehaviour::GetAttackedType() { return GetData()->m_iAttackedType; }
 
-    TINT Unk7F0E8AE8();
-    TINT Unk7F0E8AF8();
-    TFLOAT Unk7F0E8B08();
-    TFLOAT Unk7F0E8B18();
-    TFLOAT Unk7F0E8B28();
-    TINT Unk7F0E8B38();
-    TFLOAT Unk7F0E8B48();
-    TFLOAT Unk7F0E8B58();
-    TINT Unk7F0E8C44();
+TINT AOozeSandGruntBehaviour::GetSelectEnemyType() { return GetData()->m_iSelectEnemyType; }
 
-    TUINT8 m_aUnk04[0x74];
-    TUnk7F0E8AE8Owner *m_pUnk78;
-    TUINT8 m_aUnk7C[0x194];
-};
+TINT AOozeSandGruntBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMaxMobSquadSize; }
 
-TDEFINE_CLASS_EXTERN(AOozeTurfGrunt, ATurfGruntMelee, 0x10000, 16);
+TBOOL AOozeSandGruntBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
+{
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 1:
+        *a_pMin = GetData()->m_fChooseAttackRangeMin;
+        *a_pMax = GetData()->m_fChooseAttackRangeMax;
+        return TTRUE;
+    default:
+        return ASandGruntMissileBehaviour::GetChooseAttackRange(a_pMin, a_pMax, a_iAttackType);
+    }
+}
 
-class TUnk7F0E80E4 {
-public:
-    AOozeTurfGrunt *m_pOwner;
-    TINT Unk7F0E8150();
-    TINT Unk7F0E8164();
-    TINT Unk7F0E8178();
-    TINT Unk7F0E818C();
-    TINT Unk7F0E81A0();
-    TFLOAT Unk7F0E82CC();
-    TFLOAT Unk7F0E82E0();
-    TFLOAT Unk7F0E82F4();
-    TINT Unk7F0E8308();
-    TFLOAT Unk7F0E8458();
-    TFLOAT Unk7F0E846C();
-};
+TBOOL AOozeSandGruntBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
+{
+    if (a_iAttackType == -1)
+        a_iAttackType = m_iAttackType;
+    switch (a_iAttackType) {
+    case 1:
+        *a_pMin = GetData()->m_fAttackRangeMin;
+        *a_pMax = GetData()->m_fAttackRangeMax;
+        return TTRUE;
+    default:
+        return ASandGruntMissileBehaviour::GetAttackRange(a_pMin, a_pMax, a_iAttackType);
+    }
+}
 
-TINT AOozeTurfGrunt::Unk7F0E8AE8() { return m_pUnk78->m_pUnk14->m_iUnk04; }
-TINT AOozeTurfGrunt::Unk7F0E8AF8() { return m_pUnk78->m_pUnk14->m_iUnk08; }
-TFLOAT AOozeTurfGrunt::Unk7F0E8B08() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TFLOAT AOozeTurfGrunt::Unk7F0E8B18() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT AOozeTurfGrunt::Unk7F0E8B28() { return m_pUnk78->m_pUnk14->m_fUnk10; }
-TINT AOozeTurfGrunt::Unk7F0E8B38() { return m_pUnk78->m_pUnk14->m_iUnk20; }
-TFLOAT AOozeTurfGrunt::Unk7F0E8B48() { return m_pUnk78->m_pUnk14->m_fUnk48; }
-TFLOAT AOozeTurfGrunt::Unk7F0E8B58() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TINT AOozeTurfGrunt::Unk7F0E8C44() { return 0xe; }
-TINT TUnk7F0E80E4::Unk7F0E8150() { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk68; }
-TINT TUnk7F0E80E4::Unk7F0E8164() { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk6C; }
-TINT TUnk7F0E80E4::Unk7F0E8178() { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk70; }
-TINT TUnk7F0E80E4::Unk7F0E818C() { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk40; }
-TINT TUnk7F0E80E4::Unk7F0E81A0() { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk44; }
-TFLOAT TUnk7F0E80E4::Unk7F0E82CC() { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk24; }
-TFLOAT TUnk7F0E80E4::Unk7F0E82E0() { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk28; }
-TFLOAT TUnk7F0E80E4::Unk7F0E82F4() { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk2C; }
-TINT TUnk7F0E80E4::Unk7F0E8308() { return m_pOwner->m_pUnk78->m_pUnk14->m_iUnk4C; }
-TFLOAT TUnk7F0E80E4::Unk7F0E8458() { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk30; }
-TFLOAT TUnk7F0E80E4::Unk7F0E846C() { return m_pOwner->m_pUnk78->m_pUnk14->m_fUnk34; }
+TFLOAT AOozeSandGruntBehaviour::GetAttackRangeOptimal()
+{
+    switch (m_iAttackType) {
+    case 1:
+        return GetData()->m_fAttackRangeOptimal;
+    default:
+        return ASandGruntMissileBehaviour::GetAttackRangeOptimal();
+    }
+}
+
+TFLOAT AOozeSandGruntBehaviour::GetLOSMemoryTime() { return GetData()->m_fLOSMemoryTime; }
+
+TFLOAT AOozeSandGruntBehaviour::GetAttackedTimeOut() { return GetData()->m_fAttackedTimeOut; }
+
+TFLOAT AOozeSandGruntBehaviour::GetBeenAttackedTime() { return GetData()->m_fBeenAttackedTime; }
+
+TINT AOozeSandGruntBehaviour::GetMobBehaviourType() { return GetData()->m_iMobBehaviourType; }
+
+void AOozeSandGruntBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
+{
+    *a_pUnk1 = GetData()->m_afThreat[0];
+    *a_pUnk2 = GetData()->m_afThreat[4];
+    *a_pUnk3 = GetData()->m_afThreat[1];
+    *a_pUnk4 = GetData()->m_afThreat[5];
+    *a_pUnk5 = GetData()->m_afThreat[2];
+    *a_pUnk6 = GetData()->m_afThreat[3];
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AOozeSandGruntBehaviour_Stripped()
+{
+    return -1.0f;
+}

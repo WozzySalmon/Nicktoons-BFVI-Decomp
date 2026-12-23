@@ -143,9 +143,9 @@ public:
     ASandMonster *Unk7F0D26D4() const __asm__("GetEnemyOwner__15AEnemyBehaviour");
 };
 
-class TUnk7F0DA858 : public AEnemyBehaviour {
+class ASandGruntBehaviour : public AEnemyBehaviour {
 public:
-    virtual ~TUnk7F0DA858();
+    virtual ~ASandGruntBehaviour();
 
     virtual void UnkSlot01();
     virtual void UnkSlot02();
@@ -192,7 +192,7 @@ public:
     virtual void UnkSlot42() = 0;
 };
 
-class TUnk7F0D93E4 : public TUnk7F0DA858 {
+class TUnk7F0D93E4 : public ASandGruntBehaviour {
 public:
     virtual ~TUnk7F0D93E4();
     virtual void UnkSlot06(TINT a_iUnk, TBOOL a_bUnk);
@@ -248,16 +248,16 @@ public:
     TINT m_iUnk48;
 };
 
-class TUnk7F0DA93C : public AEnemySchedule {
+class ASandGruntSchedule : public AEnemySchedule {
 public:
-    virtual ~TUnk7F0DA93C();
-    virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("UnkSlot05__12TUnk7F0DA93Ci");
-    virtual TBOOL UnkSlot8(TINT a_iState) __asm__("UnkSlot08__12TUnk7F0DA93Ci");
-    virtual void UnkSlot9(TINT a_iState, TFLOAT a_fDelta) __asm__("UnkSlot09__12TUnk7F0DA93Cif");
-    virtual void UnkSlot11(TINT a_iState, TBOOL a_bUnk) __asm__("UnkSlot11__12TUnk7F0DA93Cii");
+    virtual ~ASandGruntSchedule();
+    virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("TranslateSchedule__18ASandGruntSchedulei");
+    virtual TBOOL UnkSlot8(TINT a_iState) __asm__("StartTask__18ASandGruntSchedulei");
+    virtual void UnkSlot9(TINT a_iState, TFLOAT a_fDelta) __asm__("UpdateTask__18ASandGruntScheduleif");
+    virtual void UnkSlot11(TINT a_iState, TBOOL a_bUnk) __asm__("OnTaskFinished__18ASandGruntScheduleii");
 };
 
-class TUnk7F0D98B4 : public TUnk7F0DA93C {
+class TUnk7F0D98B4 : public ASandGruntSchedule {
 public:
     virtual ~TUnk7F0D98B4();
     virtual TScheduleEntry *UnkSlot5(TINT a_iId);
@@ -287,7 +287,7 @@ TBOOL TUnk7F0D93E4::UnkSlot25(TFLOAT *a_pOut1, TFLOAT *a_pOut2, TINT a_iUnk)
         *a_pOut2 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnkCC;
         break;
     default:
-        return TUnk7F0DA858::UnkSlot25(a_pOut1, a_pOut2, a_iUnk);
+        return ASandGruntBehaviour::UnkSlot25(a_pOut1, a_pOut2, a_iUnk);
     }
     return TTRUE;
 }
@@ -307,7 +307,7 @@ TBOOL TUnk7F0D93E4::UnkSlot26(TFLOAT *a_pOut1, TFLOAT *a_pOut2, TINT a_iUnk)
         *a_pOut2 = m_pOwner->m_pUnk78->m_pUnk14->m_fUnkD4;
         break;
     default:
-        return TUnk7F0DA858::UnkSlot26(a_pOut1, a_pOut2, a_iUnk);
+        return ASandGruntBehaviour::UnkSlot26(a_pOut1, a_pOut2, a_iUnk);
     }
     return TTRUE;
 }
@@ -320,7 +320,7 @@ TFLOAT TUnk7F0D93E4::UnkSlot27()
     case 1:
         return m_pOwner->m_pUnk78->m_pUnk14->m_fUnkDC;
     default:
-        return TUnk7F0DA858::UnkSlot27();
+        return ASandGruntBehaviour::UnkSlot27();
     }
 }
 
@@ -330,7 +330,7 @@ void TUnk7F0D93E4::UnkSlot07()
         if (m_pOwner->Unk7F0D920C()) {
             Unk7F0D26D4()->Unk7F0C49F0()->Unk6(3);
         } else {
-            TUnk7F0DA858::UnkSlot07();
+            ASandGruntBehaviour::UnkSlot07();
         }
     }
 }
@@ -342,7 +342,7 @@ void TUnk7F0D93E4::UnkSlot06(TINT a_iUnk, TBOOL a_bUnk)
         if (!pOwner->Unk7F0D9268())
             pOwner->Unk7F0D9294();
     }
-    TUnk7F0DA858::UnkSlot06(a_iUnk, a_bUnk);
+    ASandGruntBehaviour::UnkSlot06(a_iUnk, a_bUnk);
 }
 
 void TUnk7F0D93E4::UnkSlot39(TFLOAT *a_p0, TFLOAT *a_p1, TFLOAT *a_p2,
@@ -374,9 +374,9 @@ TBOOL TUnk7F0D98B4::UnkSlot8(TINT a_iState)
         break;
     case 9:
         OverrideTaskTime(m_pOwner->m_pUnk78->m_pUnk14->m_fUnk44);
-        return TUnk7F0DA93C::UnkSlot8(9);
+        return ASandGruntSchedule::UnkSlot8(9);
     default:
-        return TUnk7F0DA93C::UnkSlot8(a_iState);
+        return ASandGruntSchedule::UnkSlot8(a_iState);
     }
     return TTRUE;
 }
@@ -392,7 +392,7 @@ void TUnk7F0D98B4::UnkSlot9(TINT a_iState, TFLOAT a_fDelta)
         break;
     }
     default:
-        TUnk7F0DA93C::UnkSlot9(a_iState, a_fDelta);
+        ASandGruntSchedule::UnkSlot9(a_iState, a_fDelta);
         break;
     }
 }
@@ -404,5 +404,5 @@ TScheduleEntry *TUnk7F0D98B4::UnkSlot5(TINT a_iId)
         bInRange = a_iId < lbl_800CD624.m_iBase + 2;
     if (bInRange)
         return &lbl_800CD624.m_aEntries[a_iId - lbl_800CD624.m_iBase];
-    return TUnk7F0DA93C::UnkSlot5(a_iId);
+    return ASandGruntSchedule::UnkSlot5(a_iId);
 }

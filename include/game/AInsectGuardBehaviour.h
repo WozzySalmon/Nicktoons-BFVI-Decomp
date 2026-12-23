@@ -1,0 +1,73 @@
+#ifndef GAME_AINSECTGUARDBEHAVIOUR_H
+#define GAME_AINSECTGUARDBEHAVIOUR_H
+
+#include "game/AEnemyTypeData.h"
+#include "game/AEnemyBehaviour.h"
+#include "game/AEnemySchedule.h"
+
+// The data of an AInsectGuard.
+struct AInsectGuardData : public AEnemyTypeData {
+    TUINT8 m_aUnk80[0x4];
+    TFLOAT m_fChooseAttackRangeMin; // 0x84
+    TFLOAT m_fChooseAttackRangeMax; // 0x88
+    TFLOAT m_fAttackRangeMin; // 0x8C
+    TFLOAT m_fAttackRangeMax; // 0x90
+    TFLOAT m_fAttackRangeOptimal; // 0x94
+    TFLOAT m_fAttackRecoverTime; // 0x98
+};
+
+// Its behaviour (code in game/Unk7F0E1DAC.cpp).
+class AInsectGuardBehaviour : public AEnemyBehaviour {
+public:
+    AInsectGuardBehaviour(ABaseEntity *a_pEntity);
+    virtual ~AInsectGuardBehaviour();
+    virtual TFLOAT GetLOSMemoryTime();
+    virtual TFLOAT GetAttackedTimeOut();
+    virtual TFLOAT GetBeenAttackedTime();
+    virtual void AddedNewEnemy(Enemy *a_pEnemy);
+    virtual TBOOL GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TBOOL GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TFLOAT GetAttackRangeOptimal();
+    virtual TINT GetSelectEnemyType();
+    virtual TINT GetIdleType();
+    virtual TINT GetAttackType();
+    virtual TINT GetAttackedType();
+    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual TINT GetMaxMobSquadSize();
+    virtual TINT GetMobBehaviourType();
+
+    AInsectGuardData *GetData() const TSTRIPPED;
+};
+
+inline AInsectGuardData *AInsectGuardBehaviour::GetData() const { return (AInsectGuardData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+// Its schedules (code in game/Unk7F0E20F8.cpp).
+class AInsectGuardSchedule : public AEnemySchedule {
+public:
+    enum {
+        INSECTGUARDSCHEDULE_WarnEnemy = 53
+    };
+
+    enum {
+        TASK_WarnEnemy = 45
+    };
+
+    AInsectGuardSchedule(ABaseEntity *a_pEntity);
+    virtual ~AInsectGuardSchedule();
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
+    virtual TBOOL StartTask(TINT a_eTask);
+    virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime);
+    virtual TFLOAT GetAttackRecoverTime();
+    virtual TFLOAT GetGotoAttackTimeLimit();
+    virtual TFLOAT GetGotoAttackTimeUpdate();
+
+    static void InitialiseStatic();
+
+    static const TScheduleTask ms_aWarnEnemy[];
+
+    AInsectGuardData *GetData() const TSTRIPPED;
+};
+
+inline AInsectGuardData *AInsectGuardSchedule::GetData() const { return (AInsectGuardData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+#endif

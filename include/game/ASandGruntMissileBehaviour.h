@@ -1,0 +1,71 @@
+#ifndef GAME_ASANDGRUNTMISSILEBEHAVIOUR_H
+#define GAME_ASANDGRUNTMISSILEBEHAVIOUR_H
+
+#include "game/AEnemyTypeData.h"
+#include "game/ASandGruntBehaviour.h"
+
+// The data of an ASandGruntMissile.
+struct ASandGruntMissileData : public AEnemyTypeData {
+    TFLOAT m_fChooseAttackRangeMin; // 0x80
+    TFLOAT m_fChooseAttackRangeMax; // 0x84
+    TFLOAT m_fAttackRangeMin; // 0x88
+    TFLOAT m_fAttackRangeMax; // 0x8C
+    TFLOAT m_fAttackRangeOptimal; // 0x90
+    TFLOAT m_fAttackRecoverTime; // 0x94
+};
+
+// Its behaviour (code in game/Unk7F0DC700.cpp).
+class ASandGruntMissileBehaviour : public ASandGruntBehaviour {
+public:
+    ASandGruntMissileBehaviour(ABaseEntity *a_pEntity);
+    virtual ~ASandGruntMissileBehaviour();
+    virtual void SelectSchedule();
+    virtual TFLOAT GetLOSMemoryTime();
+    virtual TFLOAT GetAttackedTimeOut();
+    virtual TFLOAT GetBeenAttackedTime();
+    virtual TBOOL GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TBOOL GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType);
+    virtual TFLOAT GetAttackRangeOptimal();
+    virtual TINT GetSelectEnemyType();
+    virtual TINT GetIdleType();
+    virtual TINT GetAttackType();
+    virtual TINT GetAttackedType();
+    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual TINT GetMaxMobSquadSize();
+    virtual TINT GetMobBehaviourType();
+
+    ASandGruntMissileData *GetData() const TSTRIPPED;
+};
+
+inline ASandGruntMissileData *ASandGruntMissileBehaviour::GetData() const { return (ASandGruntMissileData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+// Its schedules (code in game/Unk7F0DCA70.cpp).
+class ASandGruntMissileSchedule : public ASandGruntSchedule {
+public:
+    enum {
+        SANDGRUNTMISSILESCHEDULE_Reload = 40
+    };
+
+    enum {
+        TASK_Reload = 39
+    };
+
+    ASandGruntMissileSchedule(ABaseEntity *a_pEntity);
+    virtual ~ASandGruntMissileSchedule();
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
+    virtual TBOOL StartTask(TINT a_eTask);
+    virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime);
+    virtual TFLOAT GetAttackRecoverTime();
+    virtual TFLOAT GetGotoAttackTimeLimit();
+    virtual TFLOAT GetGotoAttackTimeUpdate();
+
+    static void InitialiseStatic();
+
+    static const TScheduleTask ms_aReload[];
+
+    ASandGruntMissileData *GetData() const TSTRIPPED;
+};
+
+inline ASandGruntMissileData *ASandGruntMissileSchedule::GetData() const { return (ASandGruntMissileData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
+
+#endif
