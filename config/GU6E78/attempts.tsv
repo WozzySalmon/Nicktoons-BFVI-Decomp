@@ -11838,3 +11838,5 @@ FadeOut__15ALoadLevelStatef	game/Unk7F040280	7F041F3C	claude	2026-12-23	matched	
 GetTexts__15ALoadLevelStateRiT1	game/Unk7F040280	7F041FF0	claude	2026-12-23	matched	written from its disassembly
 RemoveAll__15ALoadLevelState	game/Unk7F040280	7F0420AC	claude	2026-12-23	matched	written from its disassembly
 PlayAnimation__15ALoadLevelStatePCc	game/Unk7F040280	7F04212C	claude	2026-12-23	matched	written from its disassembly
+Start__12TUnk7F03FFA4	game/Unk7F03FFA4	7F0401E0	claude	2026-12-23	matched	written from its disassembly
+LoadPlayers__15ALoadLevelState	game/Unk7F040280	7F041D04	claude	2026-12-23	matched	written from its disassembly

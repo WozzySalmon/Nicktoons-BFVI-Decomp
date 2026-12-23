@@ -20,9 +20,6 @@ TUnk7F03FFA4::TUnk7F03FFA4() {}
 
 TUnk7F03FFA4::~TUnk7F03FFA4() {}
 
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F03FFA4_Stripped() { return -1.0f; }
-
 TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 {
     if (lbl_801352C8->m_iUnk48C)
@@ -60,6 +57,9 @@ void TUnk7F03FFA4::Start()
     m_oInput.Unk7F00976C(7, TFALSE, -1.0f);
     lbl_801352C8->Unk7F08BAA8();
 }
+
+// A removed function; only its number is left.
+static TSTRIPPED TFLOAT TUnk7F03FFA4_Stripped() { return -1.0f; }
 
 void TUnk7F03FFA4::Stop()
 {

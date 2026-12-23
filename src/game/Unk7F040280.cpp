@@ -58,8 +58,6 @@ void Unk7F013B88() __asm__("fn_7F013B88");
 // The one that is loading, or TNULL.
 ALoadLevelState *g_pLoadLevelState __asm__("lbl_801351A0") = TNULL;
 
-static TFLOAT s_fModelDistance __asm__("lbl_801351B0") = 6.0f;
-
 TDEFINE_CLASS(ALoadLevelState, AGameState, 0x10000, 16);
 
 // The levels without characters of their own.
@@ -71,7 +69,10 @@ static const TCHAR *s_aszLevelsWithoutCharacters[] = {
 };
 
 // The models that turn on the loading screen: the first that there is.
-static const TCHAR *s_aszModels[] = { "patrick.trb", "bob.trb", TNULL };
+static const TCHAR *s_aszModels[] = { "patrick.trb", "bob.trb" };
+
+TINT lbl_801351AC = 0; // no code uses it
+static TFLOAT s_fModelDistance __asm__("lbl_801351B0") = 6.0f;
 
 ALoadLevelState::ALoadLevelState(const TCHAR *a_szLevel)
     : m_bNoCharacters(TFALSE), m_pModels(TNULL), m_pCharacters(TNULL), m_eState(STATE_CreatePicture), m_pEntities(TNULL), m_strLevel(a_szLevel),
