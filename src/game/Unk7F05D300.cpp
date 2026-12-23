@@ -68,7 +68,7 @@ void TUnk7F05D300::SetState(TINT a_iState)
 void TUnk7F05D300::ShowPicture(TBOOL a_bShow)
 {
     if (a_bShow == TTRUE) {
-        T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->Unk7F077B9C(m_iTrophy, 0));
+        T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(m_iTrophy, 0));
         m_oPicture.Unk7F18DCA0(pSection, TFALSE);
         m_oPicture.SetDimensions(pSection->GetWidth(), pSection->GetHeight());
     } else {

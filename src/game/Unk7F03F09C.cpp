@@ -158,7 +158,7 @@ void AInGameState::OnInsertion()
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     APickupData::ms_pSingleton->CreatePickups();
     lbl_801350EC->Unk7F021788(TTRUE, TTRUE);
-    lbl_8013524C->Unk7F077C18();
+    lbl_8013524C->Show();
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
     lbl_801354FC->Unk7F0AF6E4(lbl_801352C8->m_iUnk3D8);
     lbl_801354FC->Unk7F0AF748(1);

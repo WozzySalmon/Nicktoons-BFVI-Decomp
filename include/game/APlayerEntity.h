@@ -66,7 +66,7 @@ public:
     virtual void Unk88();
     // Whether the wind can't move it in this state.
     virtual TBOOL Unk89(TINT a_iState);
-    virtual void Unk90();
+    virtual TINT Unk90();
     virtual void Unk91();
     // The texture section of its icon (TUnk7F0785C0).
     virtual const TCHAR *Unk92();

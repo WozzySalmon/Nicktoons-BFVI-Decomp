@@ -26,7 +26,7 @@ struct TUnk80135224Data {
     TUnk7F071B74Style m_oUnk1C;       // 0x1C: a button in a prompt
     TUnk7F071B74Style m_oUnk34;       // 0x34
     TUnk7F071B74Style m_oUnk4C;       // 0x4C
-    TUINT8 m_aUnk64[0x7C - 0x64];
+    TUnk7F071B74Style m_oUnk64;       // 0x64: the text over a dead player
     TUnk7F071B74Style m_oUnk7C;       // 0x7C: the loading screen: the level's name,
     TUnk7F071B74Style m_oUnk94;       // 0x94: and the hint
     TUnk7F071B74Style m_oUnkAC;       // 0xAC

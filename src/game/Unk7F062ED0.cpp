@@ -57,7 +57,7 @@ void TUnk7F062ED0::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(GetPickupPicture(a_iPickup, 0));
     m_aIcons[0].Unk7F18DCA0(pSection, TTRUE);
-    pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->Unk7F077B9C(a_iTrophy, 0));
+    pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(a_iTrophy, 0));
     m_aIcons[1].Unk7F18DCA0(pSection, TTRUE);
     TFLOAT fWidth, fHeight;
     m_aIcons[1].GetDimensions(fWidth, fHeight);
