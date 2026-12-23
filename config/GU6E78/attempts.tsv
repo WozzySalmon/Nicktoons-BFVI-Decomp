@@ -12680,3 +12680,11 @@ GetNextAttackState__6ATimmyi	game/Unk7F114A70	7F11563C	claude	2026-12-23	matched
 UpdateMallet__6ATimmy	game/Unk7F114A70	7F115758	claude	2026-12-23	matched	written from the disassembly, after Danny
 ResetMotor__6ATimmyi	game/Unk7F114A70	7F1157B4	claude	2026-12-23	matched	written from the disassembly, after Danny
 InitBlockState__6ATimmy	game/Unk7F114A70	7F1157F8	claude	2026-12-23	matched	written from the disassembly, after Danny
+__8APatrick	game/Unk7F111BDC	7F111C4C	claude	2026-12-23	matched	written from the disassembly, after Danny
+PreRenderUpdate__8APatrick	game/Unk7F111BDC	7F111DBC	claude	2026-12-23	matched	written from the disassembly, after Danny
+OnEnterState__8APatricki	game/Unk7F111BDC	7F112018	claude	2026-12-23	matched	written from the disassembly, after Danny
+OnLeaveState__8APatricki	game/Unk7F111BDC	7F1122F4	claude	2026-12-23	matched	written from the disassembly, after Danny
+CanMove__8APatrick	game/Unk7F111BDC	7F112358	claude	2026-12-23	matched	written from the disassembly, after Danny
+UpdateAttack__8APatrickf	game/Unk7F111BDC	7F1123B0	claude	2026-12-23	matched	written from the disassembly, after Danny
+GetFirstAttackState__8APatrick	game/Unk7F111BDC	7F112518	claude	2026-12-23	matched	written from the disassembly, after Danny
+UpdateSlide__8APatrickf	game/Unk7F111BDC	7F11271C	claude	2026-12-23	matched	written from the disassembly, after Danny

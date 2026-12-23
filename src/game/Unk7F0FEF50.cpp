@@ -21,6 +21,7 @@
 #include "game/APickupableComponent.h"
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerEntity.h"
+#include "game/APlayerInlines.h"
 #include "game/APlayerSchedule.h"
 #include "game/APropCatapult.h"
 #include "game/APropClimbable.h"
@@ -47,9 +48,6 @@
 #include "toshi/TTRB.h"
 #include "toshi/TUnk7F18EDFC.h"
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);              // sqrtf
-extern "C" TFLOAT fn_7F1E7C20(TFLOAT a_fY, TFLOAT a_fX);     // atan2f
-extern "C" TFLOAT fn_7F1E79F4(TFLOAT a_fValue);              // asinf
 extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);              // sinf
 
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
@@ -59,7 +57,6 @@ extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
 extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 void Unk7F08C204();
 TBOOL Unk7F163754(TINT a_iType);
@@ -121,96 +118,6 @@ static AConsoleVar s_cvUnlimitedChaining("player_unlimited_chaining", false);
 static AConsoleVar s_cvSpeedBoost("player_speed_boost", 1.0f);
 
 // Inline helpers of this file.
-
-static inline TBOOL HasStick(APlayerEntity *a_pPlayer)
-{
-    if (!a_pPlayer->m_iUnk120)
-        return TFALSE;
-    TVector2 vStick;
-    TUnk80135098::ms_pSingleton->GetStick(&vStick, a_pPlayer->m_pEntry->GetController());
-    return vStick.MagnitudeSq() > g_fEpsilon;
-}
-
-// Has its player pushed the button (since it was used)?
-static inline TBOOL IsJumpDown(APlayerEntity *a_pPlayer)
-{
-    TBOOL bDown = TFALSE;
-    if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Jump) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Jump, a_pPlayer->m_pEntry->GetController()))
-        bDown = TTRUE;
-    return bDown;
-}
-
-static inline TBOOL IsJumpPressed(APlayerEntity *a_pPlayer)
-{
-    if (!a_pPlayer->m_iUnk120)
-        return TFALSE;
-    return IsJumpDown(a_pPlayer);
-}
-
-static inline TBOOL IsAttackDown(APlayerEntity *a_pPlayer)
-{
-    TBOOL bDown = TFALSE;
-    if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Attack) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(a_pPlayer->GetAttackAction(), a_pPlayer->m_pEntry->GetController()))
-        bDown = TTRUE;
-    return bDown;
-}
-
-static inline TBOOL IsAttackPressed(APlayerEntity *a_pPlayer)
-{
-    if (!a_pPlayer->m_iUnk120)
-        return TFALSE;
-    return IsAttackDown(a_pPlayer);
-}
-
-static inline TBOOL IsSpecialDown(APlayerEntity *a_pPlayer)
-{
-    TBOOL bDown = TFALSE;
-    if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Special) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(a_pPlayer->GetSpecialAction(), a_pPlayer->m_pEntry->GetController()))
-        bDown = TTRUE;
-    return bDown;
-}
-
-static inline TBOOL IsSpecialPressed(APlayerEntity *a_pPlayer)
-{
-    if (!a_pPlayer->m_iUnk120)
-        return TFALSE;
-    return IsSpecialDown(a_pPlayer);
-}
-
-static inline TBOOL IsUseDown(APlayerEntity *a_pPlayer)
-{
-    TBOOL bDown = TFALSE;
-    if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Use) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Use, a_pPlayer->m_pEntry->GetController()))
-        bDown = TTRUE;
-    return bDown;
-}
-
-static inline TBOOL IsUsePressed(APlayerEntity *a_pPlayer)
-{
-    if (!a_pPlayer->m_iUnk120)
-        return TFALSE;
-    return IsUseDown(a_pPlayer);
-}
-
-static inline TBOOL IsSwapDown(APlayerEntity *a_pPlayer)
-{
-    TBOOL bDown = TFALSE;
-    if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Swap) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Swap, a_pPlayer->m_pEntry->GetController()))
-        bDown = TTRUE;
-    return bDown;
-}
-
-static inline TBOOL IsSwapPressed(APlayerEntity *a_pPlayer)
-{
-    if (!a_pPlayer->m_iUnk120)
-        return TFALSE;
-    return IsSwapDown(a_pPlayer);
-}
 
 // Does the hit have a direction? If not, it throws away from where it was.
 static inline TBOOL IsDirection(const TVector4 &a_rcVector) { return a_rcVector.IsNormalised(0.05f); }
@@ -752,29 +659,6 @@ void APlayerEntity::UpdateShadow()
 {
     if (IsFlagged(0x4))
         m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
-}
-
-// The Euler angles of a rotation matrix.
-static inline void GetEulerXYZ(const TMatrix44 &a_rcMatrix, TVector3 &a_rvEuler)
-{
-    TFLOAT fSin = a_rcMatrix.m_f31;
-    if (fSin < -1.0f)
-        fSin = -1.0f;
-    if (fSin > 1.0f)
-        fSin = 1.0f;
-    TFLOAT fCos = fn_7F1E897C(1.0f - fSin * fSin);
-    if (a_rcMatrix.m_f11 < 0.0f && a_rcMatrix.m_f33 < 0.0f)
-        fCos = -fCos;
-    if (fCos > 0.001f || fCos < -0.001f) {
-        TFLOAT fInvCos = 1.0f / fCos;
-        a_rvEuler.x = fn_7F1E7C20(a_rcMatrix.m_f32 * fInvCos, a_rcMatrix.m_f33 * fInvCos);
-        a_rvEuler.y = fn_7F1E7C20(fSin, fCos);
-        a_rvEuler.z = fn_7F1E7C20(a_rcMatrix.m_f21 * fInvCos, a_rcMatrix.m_f11 * fInvCos);
-    } else {
-        a_rvEuler.x = fn_7F1E7C20(-a_rcMatrix.m_f32, a_rcMatrix.m_f22);
-        a_rvEuler.y = -fn_7F1E79F4(fSin);
-        a_rvEuler.z = 0.0f;
-    }
 }
 
 void APlayerEntity::PreRenderUpdate()

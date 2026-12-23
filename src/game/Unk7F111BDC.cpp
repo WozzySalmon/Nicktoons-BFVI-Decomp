@@ -1,300 +1,389 @@
-// Registers class APatrick.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F111BDC-0x7F112FAC: APatrick (include/game/APatrick.h).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
+#include "game/AAttackMessage.h"
+#include "game/ACamera.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/APatrick.h"
+#include "game/APlayerBehaviour.h"
+#include "game/APlayerInlines.h"
+#include "game/APlayerSchedule.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk80135134.h"
+#include "game/TUnk8013558C.h"
+#include "toshi/TMath.h"
 
-class APlayerEntity : public TObject {
-public:
-    virtual ~APlayerEntity();
-    void Unk7F0FF594() __asm__("Create__13APlayerEntity");
-    static TClass ms_oClass;
-};
+extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
+extern const TFLOAT g_fMinSlope __asm__("lbl_80136C44");
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 
-class TUnk7F112648Data {
-public:
-    TUINT8 m_aUnk00[0x04];
-    TFLOAT m_fUnk04;
-    TUINT8 m_aUnk08[0x48];
-    TFLOAT m_fUnk50;
-    TUINT8 m_aUnk54[0x58];
-    TINT m_iUnkAC;
-    TINT m_iUnkB0;
-    TUINT8 m_aUnkB4[0x08];
-    TFLOAT m_fUnkBC;
-    TFLOAT m_fUnkC0;
-    TFLOAT m_fUnkC4;
-    TFLOAT m_fUnkC8;
-    TFLOAT m_fUnkCC;
-    TFLOAT m_fUnkD0;
-    TINT m_iUnkD4;
-    TINT m_iUnkD8;
-};
+TDEFINE_CLASS(APatrick, APlayerEntity, 0x10000, 16);
 
-class TUnk7F112648Object {
-public:
-    TUINT8 m_aUnk[0x14];
-    TUnk7F112648Data *m_pUnk14;
-};
-
-class TUnk7F165BF8;
-class TUnk7F10F4CC;
-
-class APatrick : public APlayerEntity {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~APatrick();
-
-    APatrick() __asm__("fn_7F111C4C");
-
-    virtual TBOOL Unk7F1125D8(TINT a_iUnk);
-    virtual TBOOL Unk7F1125E8(TINT a_iUnk);
-    virtual TBOOL Unk7F1125F8(TINT a_iUnk);
-    virtual TINT Unk7F112648();
-    TFLOAT Unk7F112658();
-    TFLOAT Unk7F112668();
-    TFLOAT Unk7F112678();
-    TFLOAT Unk7F112688();
-    TFLOAT Unk7F112698();
-    TFLOAT Unk7F1126A8();
-    TFLOAT Unk7F1126B8();
-    virtual const TINT *Unk7F1126C8();
-    virtual const TINT *Unk7F1126D4();
-    TINT Unk7F1126E0();
-    TBOOL Unk7F1126F0(TINT a_iUnk);
-    TFLOAT Unk7F112704();
-    virtual TINT Unk7F112714();
-    virtual TINT Unk7F112E64();
-    virtual TINT Unk7F112F44();
-    virtual TINT Unk7F112F4C();
-
-    void Unk7F111CF4();
-    void Unk7F111D2C();
-    void Unk7F111D74();
-    TINT Unk7F112564(TINT a_iUnk);
-    TBOOL Unk7F1125A0(TINT a_iUnk);
-    TBOOL Unk7F1125BC(TINT a_iUnk);
-    TBOOL Unk7F112608();
-    TBOOL Unk7F112628();
-    TINT Unk7F112E6C(TINT a_iUnk);
-    TBOOL Unk7F112E98(TINT a_iUnk);
-
-    TUINT8 m_aUnk[0x74];                // 0x04..0x77
-    TUnk7F112648Object *m_pUnk78;       // 0x78
-    TUINT8 m_aUnk7C[0x15c - 0x7c];      // 0x7C..0x15B
-    TUnk7F165BF8 *m_pUnk15C;            // 0x15C
-    TUnk7F10F4CC *m_pUnk160;            // 0x160
-    TUINT8 m_aUnk164[0x1c4 - 0x164];    // 0x164..0x1C3
-    TINT8 m_iUnk1C4;                    // 0x1C4
-    TUINT8 m_aUnk1C5[0x510 - 0x1c5];    // 0x1C5..0x50F
-};
-
-class TUnk7F165BF8 {
-public:
-    TUnk7F165BF8(APatrick *a_pOwner) __asm__("__16APlayerBehaviourP11ABaseEntity");
-
-    TUINT8 m_aUnk[0x1110];
-};
-
-class TUnk7F10F4CC {
-public:
-    TUnk7F10F4CC(APatrick *a_pOwner) __asm__("__15APlayerScheduleP11ABaseEntity");
-
-    TUINT8 m_aUnk[0x70];
-};
-
-class TUnk8013558C {
-public:
-    void Unk7F10D4F4(APlayerEntity *a_pEntity) __asm__("AddCharacter__12TUnk8013558CP13APlayerEntity");
-};
-
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
-
-extern const TINT lbl_80062DE4[] __asm__("lbl_80062DE4");
-extern const TINT lbl_80062EC8[] __asm__("lbl_80062EC8");
-
-TClass *APatrick::GetClass() const { return &ms_oClass; }
-TObject *APatrick::CreateTObject() { return (TObject *)new APatrick(); }
-TObject *APatrick::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APatrick(); }
-void APatrick::InitialiseClass() {}
-void APatrick::DeinitialiseClass() {}
-TClass APatrick::ms_oClass("APatrick", &APlayerEntity::ms_oClass, APatrick::CreateTObject, APatrick::CreateTObjectInPlace,
-                       APatrick::InitialiseClass, APatrick::DeinitialiseClass, 0x10000,
-                       sizeof(APatrick), 16);
+APatrick::APatrick() : m_fUnk4E0(0.0f), m_vSlideDirection(TVector4::VEC_POSX), m_fTilt(0.0f) {}
 
 APatrick::~APatrick() {}
 
-TBOOL APatrick::Unk7F1125D8(TINT a_iUnk)
+void APatrick::Create()
 {
-    return a_iUnk == 0x2a;
+    APlayerEntity::Create();
+    TUnk8013558C::ms_pSingleton->AddCharacter(this);
 }
 
-TBOOL APatrick::Unk7F1125E8(TINT a_iUnk)
+void APatrick::CreateBehaviour() { m_pBehaviour = new APlayerBehaviour(this); }
+
+void APatrick::CreateSchedule() { m_pSchedule = new APlayerSchedule(this); }
+
+void APatrick::PreRenderUpdate()
 {
-    return a_iUnk == 0x2a;
+    APlayerEntity::PreRenderUpdate();
+    if (m_iUnk0C == STATE_Slide) {
+        TMatrix44 oMatrix = GetTransform();
+        TVector3 vEuler;
+        GetEulerXYZ(oMatrix, vEuler);
+        oMatrix.Identity();
+        vEuler.z = m_fTilt;
+        oMatrix.RotateY(vEuler.y + g_fPi);
+        oMatrix.RotateX(vEuler.x);
+        oMatrix.RotateZ(vEuler.z);
+        oMatrix.SetTranslation(GetPosition());
+        GetModelComponent()->m_pModelInstance->SetMatrix(oMatrix);
+    }
 }
 
-TBOOL APatrick::Unk7F1125F8(TINT a_iUnk)
+void APatrick::OnEnterState(TINT a_iState)
 {
-    return a_iUnk == 0x2a;
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack2: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(a_iState) + GetStateComponent()->GetStateLength(a_iState + 1);
+        Lunge(fTime, GetData()->m_fLungeSpeed, GetData()->m_fLungeDrag);
+        break;
+    }
+    case STATE_Attack1Hit:
+    case STATE_Attack2Hit:
+        Attack(GetData()->m_fAttackAngle, 5, 6, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+               GetData()->m_iDamage, GetData()->m_iRecoil);
+        break;
+    case STATE_Attack3: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(STATE_Attack3) + GetStateComponent()->GetStateLength(STATE_Attack3Hit);
+        Lunge(fTime, GetData()->m_fLunge3Speed, GetData()->m_fLunge3Drag);
+        break;
+    }
+    case STATE_Attack3Hit:
+        Attack(0.0f, 5, 6, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+               GetData()->m_iDamage3, GetData()->m_iRecoil3);
+        break;
+    case STATE_Slide:
+        if (!HasPlayerFlag(FLAG_Wading)) {
+            GetMotor()->m_fSpeed = GetData()->m_fSlideSpeed;
+            TVector4 vVelocity = GetAimDirection();
+            vVelocity.NormaliseXZ();
+            m_vSlideDirection = vVelocity;
+            vVelocity *= GetData()->m_fSlideStartSpeed;
+            GetMotor()->SetVelocity(vVelocity);
+            m_fTilt = 0.0f;
+        }
+        break;
+    case STATE_SlideEnd:
+        m_fStateLength = GetPoseController()->GetPoseLength(STATE_SlideEnd);
+        break;
+    }
+    APlayerEntity::OnEnterState(a_iState);
 }
 
-TINT APatrick::Unk7F112648()
+void APatrick::OnLeaveState(TINT a_iState)
 {
-    return m_pUnk78->m_pUnk14->m_iUnkAC;
+    if (a_iState == STATE_Slide)
+        GetMotor()->SetVelocity(TVector4::VEC_ZERO);
+    APlayerEntity::OnLeaveState(a_iState);
 }
 
-TFLOAT APatrick::Unk7F112658()
+TBOOL APatrick::CanMove()
 {
-    return m_pUnk78->m_pUnk14->m_fUnk04;
+    if (Unk128(m_iUnk0C) == TTRUE)
+        return TFALSE;
+    return APlayerEntity::CanMove();
 }
 
-TFLOAT APatrick::Unk7F112668()
+void APatrick::UpdateAttack(TFLOAT a_fDeltaTime)
 {
-    return m_pUnk78->m_pUnk14->m_fUnkBC;
+    APlayerEntity::UpdateAttack(a_fDeltaTime);
+    UpdateSlide(a_fDeltaTime);
+    switch (m_iUnk0C) {
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack3:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(m_iUnk0C + 1);
+        break;
+    case STATE_Attack1End:
+    case STATE_Attack2End:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(STATE_AttackEnd);
+        break;
+    case STATE_Attack3Hit:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(GetMoveState());
+        break;
+    case STATE_AttackEnd:
+        if (Unk7F0C21CC() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
+            SetState(GetMoveState());
+        break;
+    }
 }
 
-TFLOAT APatrick::Unk7F112678()
+TINT APatrick::GetFirstAttackState()
 {
-    return m_pUnk78->m_pUnk14->m_fUnkC0;
+    // One he has blown up gets the last attack at once.
+    if (HasBlownUpEnemy(GetData()->m_fAttack3Angle, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius,
+                        GetData()->m_fAttack3Height * 2.0f) == TTRUE)
+        return STATE_Attack3;
+    return STATE_Attack1;
 }
 
-TFLOAT APatrick::Unk7F112688()
+TINT APatrick::GetNextAttackState(TINT a_iState)
 {
-    return m_pUnk78->m_pUnk14->m_fUnkC8;
-}
-
-TFLOAT APatrick::Unk7F112698()
-{
-    return m_pUnk78->m_pUnk14->m_fUnkCC;
-}
-
-TFLOAT APatrick::Unk7F1126A8()
-{
-    return m_pUnk78->m_pUnk14->m_fUnkD0;
-}
-
-TFLOAT APatrick::Unk7F1126B8()
-{
-    return m_pUnk78->m_pUnk14->m_fUnkC4;
-}
-
-const TINT *APatrick::Unk7F1126C8()
-{
-    return lbl_80062DE4;
-}
-
-const TINT *APatrick::Unk7F1126D4()
-{
-    return lbl_80062EC8;
-}
-
-TINT APatrick::Unk7F1126E0()
-{
-    return m_pUnk78->m_pUnk14->m_iUnkB0;
-}
-
-TBOOL APatrick::Unk7F1126F0(TINT a_iUnk)
-{
-    return a_iUnk == 0x20 || a_iUnk == 0x21;
-}
-
-TFLOAT APatrick::Unk7F112704()
-{
-    return m_pUnk78->m_pUnk14->m_fUnk50;
-}
-
-TINT APatrick::Unk7F112714()
-{
-    return 0x20;
-}
-
-TINT APatrick::Unk7F112E64()
-{
-    return 2;
-}
-
-TINT APatrick::Unk7F112F44()
-{
-    return 2;
-}
-
-TINT APatrick::Unk7F112F4C()
-{
-    return 1;
-}
-
-void APatrick::Unk7F111CF4()
-{
-    APlayerEntity::Unk7F0FF594();
-    lbl_8013558C->Unk7F10D4F4(this);
-}
-
-void APatrick::Unk7F111D2C()
-{
-    m_pUnk15C = new TUnk7F165BF8(this);
-}
-
-void APatrick::Unk7F111D74()
-{
-    m_pUnk160 = new TUnk7F10F4CC(this);
-}
-
-TINT APatrick::Unk7F112564(TINT a_iUnk)
-{
-    if (m_iUnk1C4 > 3)
-        return 0x28;
-    if (a_iUnk == 0x22)
-        return 0x25;
-    if (a_iUnk == 0x25)
-        return 0x22;
+    if (m_iNumAttacks > 3)
+        return STATE_Attack3;
+    if (a_iState == STATE_Attack1)
+        return STATE_Attack2;
+    if (a_iState == STATE_Attack2)
+        return STATE_Attack1;
     return -1;
 }
 
-TBOOL APatrick::Unk7F1125A0(TINT a_iUnk)
+TBOOL APatrick::Unk147(TINT a_iState)
 {
-    return a_iUnk == 0x24 || a_iUnk == 0x27;
+    TBOOL bResult = TFALSE;
+    if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
+        bResult = TTRUE;
+    return bResult;
 }
 
-TBOOL APatrick::Unk7F1125BC(TINT a_iUnk)
+TBOOL APatrick::Unk129(TINT a_iState)
 {
-    switch (a_iUnk) {
-    case 0x22:
-    case 0x23:
-    case 0x24:
-    case 0x25:
-    case 0x26:
-    case 0x27:
-    case 0x28:
-    case 0x29:
-        return 1;
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack1End:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack2End:
+    case STATE_Attack3:
+    case STATE_Attack3Hit:
+        return TTRUE;
     }
-    return 0;
+    return TFALSE;
 }
 
-TBOOL APatrick::Unk7F112608()
+TBOOL APatrick::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL APatrick::Unk151(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL APatrick::Unk145(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+
+TINT APatrick::Unk85() { return GetData()->m_bUnkD8 != TFALSE; }
+TINT APatrick::Unk86() { return GetData()->m_bUnkD4 != TFALSE; }
+const TCHAR *APatrick::GetModelName() { return GetData()->m_szModel; }
+TFLOAT APatrick::GetVisualRange() { return GetData()->m_fVisualRange; }
+TFLOAT APatrick::GetTargetRange() { return GetData()->m_fTargetRange; }
+TFLOAT APatrick::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
+TFLOAT APatrick::GetSpecialRange() { return GetData()->m_fSpecialRange; }
+TFLOAT APatrick::GetSpecialMinDot() { return GetData()->m_fSpecialMinDot; }
+TFLOAT APatrick::GetSpecialAngle() { return GetData()->m_fSpecialAngle; }
+TFLOAT APatrick::GetTargetAngle() { return GetData()->m_fTargetAngle; }
+
+const APlayerEntity::States APatrick::ms_oStates = {
+    STATE_Idle,
+    STATE_Walk,
+    STATE_Run,
+    STATE_RunStop,
+    STATE_AltIdle,
+    STATE_Jump,
+    STATE_JumpFall,
+    STATE_JumpLand,
+    STATE_RunJump,
+    STATE_RunJumpFall,
+    STATE_RunJumpLand,
+    STATE_DoubleJump,
+    STATE_DoubleJumpFall,
+    STATE_DoubleJumpLand,
+    STATE_RunDoubleJump,
+    STATE_RunDoubleJumpFall,
+    STATE_RunDoubleJumpLand,
+    STATE_Pound,
+    STATE_PoundFall,
+    STATE_PoundLand,
+    STATE_Bounce,
+    STATE_BounceFall,
+    STATE_RunBounce,
+    STATE_RunBounceFall,
+    STATE_Fall,
+    STATE_FallLand,
+    STATE_Catapult,
+    STATE_CatapultFire,
+    STATE_Recoil1,
+    STATE_Recoil2,
+    STATE_Recoil3,
+    STATE_KnockUp,
+    STATE_KnockLand,
+    STATE_KnockGetUp,
+    STATE_BlownUp,
+    STATE_BlownLand,
+    STATE_BlownGetUp,
+    STATE_Die,
+    STATE_Dead,
+    STATE_Revive,
+    STATE_AllDead,
+    STATE_Restart,
+    STATE_Float,
+    STATE_WadeIdle,
+    STATE_Wade,
+    STATE_WadeJump,
+    STATE_ShellPickUp,
+    STATE_ShellReady,
+    STATE_ShellIdle,
+    STATE_ShellRun,
+    STATE_ShellThrow,
+    STATE_ShellDrop,
+    STATE_Attack3,
+    STATE_Use,
+    STATE_Unk81,
+    STATE_Unk82,
+    STATE_Celebrate,
+};
+
+const APlayerEntity::States *APatrick::GetStates() { return &ms_oStates; }
+
+const APlayerEntity::ClimbStates APatrick::ms_oClimbStates = {
+    STATE_ClimbIdle,
+    STATE_ClimbLeft,
+    STATE_ClimbRight,
+    STATE_ClimbDown,
+    STATE_ClimbUp,
+    STATE_ClimbDownFrom,
+    STATE_ClimbOff,
+    STATE_ClimbLeap,
+    STATE_ClimbLeapFall,
+};
+
+const APlayerEntity::ClimbStates *APatrick::GetClimbStates() { return &ms_oClimbStates; }
+
+const TCHAR *APatrick::GetIconSection() { return GetData()->m_szIcon; }
+
+TBOOL APatrick::Unk128(TINT a_iState) { return a_iState == STATE_Slide || a_iState == STATE_SlideEnd; }
+
+TFLOAT APatrick::GetSpecialCost() { return GetData()->m_fSpecialCost; }
+
+TINT APatrick::GetSpecialState() { return STATE_Slide; }
+
+static inline TFLOAT GetSign(TFLOAT a_fValue)
 {
-    return m_pUnk78->m_pUnk14->m_iUnkD8 != 0;
+    if (a_fValue > 0.0f)
+        return 1.0f;
+    if (a_fValue < 0.0f)
+        return -1.0f;
+    return 0.0f;
 }
 
-TBOOL APatrick::Unk7F112628()
+void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
 {
-    return m_pUnk78->m_pUnk14->m_iUnkD4 != 0;
+    if (m_iUnk0C == STATE_Slide) {
+        if (!IsJumpPressed(this)) {
+            if (HasPlayerFlag(FLAG_Wading)) {
+                SetState(STATE_WadeJump);
+                return;
+            }
+            TBOOL bHit = TFALSE;
+            TUnk7F0C9FFC &rTouched = GetMotor()->m_oTouched;
+            for (TINT i = 0; i < rTouched.Size(); i++) {
+                if (rTouched.GetItem(i).m_pObject->IsInGroup(GetCollisionMask())) {
+                    ABaseEntity *pEntity = rTouched.GetItem(i).m_pObject->GetEntity();
+                    if (rTouched.GetItem(i).m_pObject->m_iType == 0 || !CanHit(pEntity)) {
+                        if (-rTouched.GetItem(i).m_vNormal.y < g_fMinSlope) {
+                            // He bounces off a wall.
+                            SetState(STATE_SlideEnd);
+                            GetMotor()->Launch(m_vSlideDirection * -GetData()->m_fCrashSpeed, m_fStateLength, GetData()->m_fCrashDrag, TFALSE);
+                            TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
+                            return;
+                        }
+                    } else {
+                        bHit = TTRUE;
+                        TVector4 vFacing = GetMotor()->m_vFacing;
+                        AAttackMessage oMessage(7, GetPosition(), GetData()->m_iSlideDamage, GetData()->m_iSlideRecoil, vFacing, 1);
+                        AEntityIOPacket oPacket(5, &oMessage);
+                        pEntity->HandleEntityIO(this, oPacket);
+                    }
+                }
+            }
+            if (!bHit) {
+                m_vSlideDirection = GetMotor()->m_vFacing;
+            } else {
+                // What he hits doesn't stop him.
+                GetMotor()->SetVelocity(m_vSlideDirection * GetData()->m_fSlideSpeed);
+                GetMotor()->SetFacing(m_vSlideDirection);
+            }
+            FindTarget(GetSpecialRange(), GetSpecialMinDot(), GetSpecialAngle());
+            TVector4 vDirection = TVector4::VEC_ZERO;
+            if (HasStick(this) == TTRUE) {
+                GetStickDirection(vDirection);
+            } else {
+                vDirection = GetAimDirection();
+                vDirection.NormaliseXZ();
+            }
+            // He can't turn back, and leans into the turn.
+            TFLOAT fAngle = TMath::AngleBetweenXZ(vDirection, GetMotor()->m_vFacing);
+            if (fAngle > g_fHalfPi) {
+                vDirection.RotateY(fAngle - g_fHalfPi);
+                fAngle = g_fHalfPi;
+            } else if (fAngle < -g_fHalfPi) {
+                vDirection.RotateY(fAngle + g_fHalfPi);
+                fAngle = -g_fHalfPi;
+            }
+            TFLOAT fDifference = fAngle - m_fTilt;
+            if (TMath::Abs(fDifference) < GetData()->m_fTiltSpeed * a_fDeltaTime)
+                m_fTilt = fAngle;
+            else
+                m_fTilt += GetSign(fDifference) * GetData()->m_fTiltSpeed * a_fDeltaTime;
+            m_fTilt = TMath::Min(m_fTilt, GetData()->m_fMaxTilt);
+            m_fTilt = TMath::Max(m_fTilt, -GetData()->m_fMaxTilt);
+            vDirection *= GetData()->m_fSlideAcceleration;
+            GetMotor()->SetAcceleration(vDirection);
+            if (!Unk7F0C21CC())
+                return;
+        }
+        GetMotor()->SetVelocity(TVector4::VEC_ZERO);
+        SetState(STATE_SlideEnd);
+    } else if (m_iUnk0C == STATE_SlideEnd) {
+        if (GetTimeInState() > m_fStateLength)
+            SetState(GetMoveState());
+    }
 }
 
-TINT APatrick::Unk7F112E6C(TINT a_iUnk)
+TINT APatrick::GetNumFidgets() { return 2; }
+
+TINT APatrick::GetFidgetState(TINT a_iIndex)
 {
-    switch (a_iUnk) {
+    switch (a_iIndex) {
     case 0:
-        return 0x4e;
+        return STATE_Fidget1;
     case 1:
-        return 0x4f;
+        return STATE_Fidget2;
+    default:
+        return -1;
     }
-    return -1;
 }
 
-TBOOL APatrick::Unk7F112E98(TINT a_iUnk)
+TBOOL APatrick::IsFidgetState(TINT a_iState) { return a_iState == STATE_Fidget1 || a_iState == STATE_Fidget2; }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APatrick_Stripped()
 {
-    return a_iUnk == 0x4e || a_iUnk == 0x4f;
+    return -1.0f;
 }
