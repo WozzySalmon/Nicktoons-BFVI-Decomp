@@ -1,6 +1,7 @@
 // AJobQueue, OpenToshi's queue of jobs that are run one at a time.
 #include <new>
 #include "game/AJobQueue.h"
+#include "toshi/TMemory.h"
 
 AJobQueue *AJobQueue::ms_Instance = TNULL;
 

@@ -10347,3 +10347,5 @@ Tick__17AProjectileBubblef	game/AProjectileBubble	7F156678	claude	2026-12-23	mat
 OnHitWorld__17AProjectileBubbleP18TUnk7F15C448Result	game/AProjectileBubble	7F156698	claude	2026-12-23	matched	real class, from the asm and OpenToshi
 OnHitEnemy__17AProjectileBubbleP18TUnk7F15C448Result	game/AProjectileBubble	7F1566D0	claude	2026-12-23	matched	real class, from the asm and OpenToshi
 OnHitEntity__17AProjectileBubbleP18TUnk7F15C448Result	game/AProjectileBubble	7F156718	claude	2026-12-23	matched	real class, from the asm and OpenToshi
+_._4AJob	game/AJob	7F022080	claude	2026-12-23	matched	real class, from the asm and OpenToshi
+_._9AJobQueue	game/AJobQueue	7F022114	claude	2026-12-23	matched	real class, from the asm and OpenToshi

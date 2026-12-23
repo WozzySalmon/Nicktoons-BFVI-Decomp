@@ -1,6 +1,7 @@
 // AJob, a job of an AJobQueue.
 #include <new>
 #include "game/AJob.h"
+#include "toshi/TMemory.h"
 
 AJob::AJob() : m_uiFlags(0) {}
 
