@@ -7,6 +7,7 @@
 #include "game/AAIMoveProbe.h"
 #include "game/AAINetwork.h"
 #include "game/AAIWaypoint.h"
+#include "game/ACharEntity.h"
 #include "game/GameWorld.h"
 #include "game/TUnk7F013714.h"
 #include "game/TUnk7F077878.h"
@@ -33,8 +34,6 @@ void Unk7F11B6B0() __asm__("fn_7F11B6B0");
 void fn_7F11B76C() __asm__("fn_7F11B76C");
 void Unk7F11C0FC() __asm__("fn_7F11C0FC");
 void fn_7F11C1B8() __asm__("fn_7F11C1B8");
-void Unk7F0C2D94() __asm__("fn_7F0C2D94");
-void Unk7F0C2E50() __asm__("fn_7F0C2E50");
 void Unk7F0FF248() __asm__("fn_7F0FF248");
 void Unk7F0FF398() __asm__("fn_7F0FF398");
 void Unk7F11FED8() __asm__("fn_7F11FED8");
@@ -68,7 +67,7 @@ void Unk7F0C6230()
     Unk7F0BEBB0();
     Unk7F11B6B0();
     Unk7F11C0FC();
-    Unk7F0C2D94();
+    ACharEntity::InitialiseStatic();
     Unk7F0FF248();
     new AProjectileManager();
     new TUnk80135560();
@@ -111,7 +110,7 @@ void Unk7F0C647C()
     Unk7F0BEC6C();
     fn_7F11B76C();
     fn_7F11C1B8();
-    Unk7F0C2E50();
+    ACharEntity::DeinitialiseStatic();
     Unk7F0FF398();
     delete AAINetwork::ms_pSingleton;
     delete AJobQueue::ms_Instance;

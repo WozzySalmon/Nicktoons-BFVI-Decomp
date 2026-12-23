@@ -1,54 +1,518 @@
-// Registers class ACharEntity.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0C2A84-0x7F0C4B38: ACharEntity, a character driven by the AI
+// (names from OpenToshi).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
+#include "game/AAIBehaviour.h"
+#include "game/AAISchedule.h"
+#include "game/ACharEntity.h"
+#include "game/AConsoleVar.h"
+#include "game/AModelInstance.h"
 #include "game/APathfindingComponent.h"
-#include "game/AVisibleEntity.h"
+#include "game/TUnk7F027CFC.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F081788.h"
+#include "game/TUnk7F081F48.h"
+#include "game/TUnk7F1636E4.h"
+#include "game/TUnk80135530.h"
+#include "game/TUnk80135548.h"
+#include "toshi/TMath.h"
+#include "toshi/TString8.h"
+#include "toshi/TTRB.h"
 
-class ACharEntity {
-    TDECLARE_CLASS();
-
-public:
-    virtual APathfindingComponent *Unk7F0C4A00() { return m_pUnk164; }
-    virtual TINT Unk7F0C4A08() { return m_iUnk158; }
-    virtual TINT Unk7F0C49F0() { return m_iUnk160; }
-    virtual TINT Unk7F0C49F8() { return m_iUnk15C; }
-    virtual void *Unk7F0C4848() { return m_pUnk164->GetMotor(); }
-    virtual TFLOAT Unk7F0C4A10() { return 0.2f; }
-    virtual TFLOAT Unk7F0C4A1C() { return 5.0f; }
-    virtual TFLOAT Unk7F0C4A28() { return 1.5f; }
-    virtual TFLOAT Unk7F0C4A34() { return 4.0f; }
-    virtual TFLOAT Unk7F0C4A40() { return 5.0f; }
-    virtual TINT Unk7F0C4A5C() { return m_iUnk124 <= 0; }
-    virtual TFLOAT Unk7F0C4A88() { return 1.0f; }
-    virtual TINT Unk7F0C4ACC() { return 1; }
-    virtual TINT Unk7F0C4AD8() { return 1; }
-    virtual TINT Unk7F0C4A4C() { return 1; }
-    virtual TINT Unk7F0C4A54() { return 5; }
-    virtual void Unk7F0C4A74() {}
-    virtual TINT Unk7F0C4A78() { return 0; }
-    virtual TINT Unk7F0C4A80() { return 0; }
-    virtual void Unk7F0C4A94() {}
-    virtual void Unk7F0C4A98() {}
-    virtual TINT Unk7F0C4A9C() { return 0; }
-    virtual void Unk7F0C4AA4() {}
-    virtual TINT Unk7F0C4AA8() { return 0; }
-    virtual void Unk7F0C4AB0() {}
-    virtual TINT Unk7F0C4AB4() { return 0; }
-    virtual void Unk7F0C4ABC() {}
-    virtual TINT Unk7F0C4AC0() { return 1; }
-    virtual void Unk7F0C4AC8() {}
-    virtual void Unk7F0C4AD4() {}
-
-    TUINT8 m_aUnk[0x124];
-    TINT m_iUnk124;
-    TUINT8 m_aUnk128[0x30];
-    TINT m_iUnk158;
-    TINT m_iUnk15C;
-    TINT m_iUnk160;
-    APathfindingComponent *m_pUnk164;
-    TUINT8 m_aUnk168[4];
-};
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 TDEFINE_CLASS_NORUNTIME(ACharEntity, AVisibleEntity, 0x10000, 1);
+
+// Not read in this game.
+static AConsoleVar s_cvCharShowMelee("char_show_melee", false);
+
+ACharEntity::ACharEntity()
+    : m_iUnk120(TFALSE), m_iHealth(0), m_fTurnSpeed(0.0f), m_iTurnFlags(0), m_iRecoil(-1), m_vRecoilDirection(TVector4::VEC_ZERO),
+      m_eCurrentTask(TASK_Invalid), m_pMotor(TNULL), m_pCollision(TNULL), m_pBehaviour(TNULL), m_pSchedule(TNULL),
+      m_pPathfinding(TNULL), m_bAttackFailed(TFALSE), m_pHint(TNULL)
+{
+}
+
+ACharEntity::~ACharEntity()
+{
+    delete m_pSchedule;
+    delete m_pBehaviour;
+    delete m_pPathfinding;
+    delete m_pCollision;
+    delete m_pMotor;
+}
+
+void ACharEntity::Unk7F0C211C()
+{
+    const TVector4 &rHalfSize = GetHalfSize();
+    AVisibleEntity::Unk7F0C211C();
+    AddComponents();
+    SetCanWalk(TTRUE);
+    m_iHealth = GetMaxLife();
+    TUnk7F0BE9A4 *pMotor = GetMotor();
+    pMotor->m_fUnk40 = GetRunSpeed();
+    m_fUnk68 = rHalfSize.Magnitude();
+    Unk7F0C2974()->SetHalfSize(rHalfSize);
+    if (IsFlagged(0x100)) {
+        TUnk80135548 *pManager = TUnk80135548::ms_pSingleton;
+        pManager->Add(GetMotor());
+    }
+}
+
+void ACharEntity::InitialiseStatic()
+{
+    TString8 strPath("data/entities/GlobalData/ACharEntityData.trb");
+    ms_pTRB = new TTRB();
+    if (ms_pTRB->Load(strPath.GetBuffer(), 0) != TTRB::ERROR_OK) {
+        delete ms_pTRB;
+        ms_pTRB = TNULL;
+        return;
+    }
+    ms_pEntityData = (EntityData *)ms_pTRB->GetSymbolAddress("Main");
+}
+
+void ACharEntity::DeinitialiseStatic()
+{
+    ms_pEntityData = TNULL;
+    delete ms_pTRB;
+    ms_pTRB = TNULL;
+}
+
+void ACharEntity::AddComponents()
+{
+    m_pMotor = new TUnk7F0BE9A4(this);
+    m_pCollision = new TUnk7F082750(this, 1, -1);
+    m_pCollision->m_iUnk8C = ~0xB0;
+    m_pPathfinding = new APathfindingComponent(this, m_pMotor);
+    CreateBehaviour();
+    CreateSchedule();
+    InitialiseComponents();
+}
+
+void ACharEntity::InitialiseComponents()
+{
+    GetMotor()->Unk7F0C4B90();
+    Unk7F0C2928()->Unk7F0C4B90();
+    GetBehaviour()->Unk7F0C4B90();
+    GetSchedule()->Unk7F0C4B90();
+    GetMotor()->m_uiUnk04 = 1;
+    Unk7F0C2928()->m_uiUnk04 = 1;
+    GetBehaviour()->m_uiUnk04 = 1;
+    GetSchedule()->m_uiUnk04 = 1;
+}
+
+void ACharEntity::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    UpdateComponents(a_fDeltaTime);
+    AVisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    if (!m_iUnk120)
+        UpdateStatesForTask(a_fDeltaTime);
+    // The footsteps sound like the ground.
+    Unk7F0C2918()->m_pModelInstance->m_pUnk54->m_iSurface = m_pMotor->m_pSurface->m_iType;
+}
+
+void ACharEntity::UpdateComponents(TFLOAT a_fDeltaTime)
+{
+    TVector4 vOldPosition = GetPosition();
+    AAIHint *pHint = m_pHint;
+    m_pHint = TNULL;
+    if (m_pMotor->Unk7F0C4B94() == TTRUE)
+        m_pMotor->Unk7F0C4B8C(a_fDeltaTime);
+    // It still touches the hint if it hasn't moved.
+    if (TVector4::DistanceSq(vOldPosition, GetPosition()) < g_fEpsilon && pHint)
+        m_pHint = pHint;
+    if (m_pPathfinding->Unk7F0C4B94() == TTRUE)
+        m_pPathfinding->Unk7F0C4B8C(a_fDeltaTime);
+    if (m_pBehaviour && m_pBehaviour->Unk7F0C4B94() == TTRUE)
+        m_pBehaviour->Unk7F0C4B8C(a_fDeltaTime);
+    if (m_pSchedule && m_pSchedule->Unk7F0C4B94() == TTRUE)
+        m_pSchedule->Unk7F0C4B8C(a_fDeltaTime);
+}
+
+void ACharEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 0x21)
+        m_pHint = (AAIHint *)a_pCaller;
+    if (!m_iUnk120 && m_pBehaviour)
+        m_pBehaviour->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+}
+
+void ACharEntity::InitRecoilState()
+{
+    ApplyRecoil(m_iRecoil, m_vRecoilDirection);
+}
+
+TBOOL ACharEntity::UpdateRecoilState(TFLOAT a_fDeltaTime)
+{
+    return UpdateKnock(a_fDeltaTime);
+}
+
+void ACharEntity::SetRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
+{
+    m_iRecoil = a_iRecoil;
+    m_vRecoilDirection = a_rcDirection;
+    m_vRecoilDirection.NormaliseXZ();
+}
+
+TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRadius, TINT a_iMessage, TINT a_iAttackType,
+                                      TINT a_iDamage, TINT a_iRecoil, TFLOAT a_fHeight, TFLOAT a_fForward)
+{
+    TVector4 vCentre = GetPosition() + m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fForward;
+    TINT iNumHits = 0;
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    TVector4 vFacing = m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vFacing.RotateY(a_fAngle);
+    // y points down.
+    TFLOAT fBottom = vCentre.y;
+    TFLOAT fTop = vCentre.y - a_fHeight;
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = pResults[i].m_pEntity;
+        if (this == pEntity || !pEntity->Unk7F0C2974())
+            continue;
+        if (!pEntity->Unk7F0C2974()->IsInGroup(Unk7F0C2974()->m_iUnk8C) || !CanHit(pEntity))
+            continue;
+        TINT iNumParts;
+        if (pEntity->Unk7F0C2974()->m_pUnk84)
+            iNumParts = pEntity->Unk7F0C2974()->m_pUnk84->m_pMeshes->Size();
+        else
+            iNumParts = 1;
+        for (TINT j = 0; j < iNumParts; j++) {
+            TVector4 vPosition;
+            TVector4 vHalfSize;
+            if (pEntity->Unk7F0C2974()->m_pUnk84) {
+                TUnk7F081F48 *pMeshes = pEntity->Unk7F0C2974()->m_pUnk84;
+                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
+                vPosition = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
+                vPosition.y += vHalfSize.y;
+            } else {
+                vPosition = pEntity->GetPosition();
+                vHalfSize = pEntity->GetHalfSize();
+            }
+            TVector4 vDirection = vPosition - vCentre;
+            TFLOAT fDistance = vDirection.MagnitudeXZ();
+            vDirection.NormaliseXZ();
+            TVector4 vCorner = vHalfSize;
+            vCorner.NormaliseXZ();
+            TVector4 vAbs = vDirection;
+            vAbs.Abs4();
+            fDistance -= vHalfSize.MagnitudeXZ() * (vAbs.x * vCorner.x + vAbs.z * vCorner.z);
+            if (fDistance <= a_fRadius && fBottom >= vPosition.y - vHalfSize.y - vHalfSize.y && fTop <= vPosition.y &&
+                vFacing.x * vDirection.x + vFacing.z * vDirection.z >= a_fMinDot) {
+                iNumHits++;
+                TUnk7F1636E4 oHit(a_iAttackType, vCentre + vDirection * fDistance - TVector4(0.0f, a_fHeight * 0.5f, 0.0f, 1.0f),
+                                  a_iDamage, a_iRecoil, vDirection, 0);
+                AdjustAttackMessage(pEntity, &oHit);
+                AEntityIOPacket oPacket(a_iMessage, &oHit);
+                pEntity->HandleEntityIO(this, oPacket);
+                break;
+            }
+        }
+    }
+    return iNumHits;
+}
+
+void ACharEntity::StartStatesForTask(TINT a_eTask)
+{
+    m_eCurrentTask = a_eTask;
+    switch (a_eTask) {
+    case 7:
+    case 9:
+    case 12:
+    case 13:
+    case 14:
+        InitIdleState();
+        break;
+    case 15:
+        InitFidgetState();
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 8:
+        InitMoveState();
+        break;
+    case 16:
+        InitBlockState();
+        break;
+    case 11:
+        InitAttackState();
+        break;
+    case 6:
+        InitRecoilState();
+        break;
+    case 17:
+        InitDeathState();
+        break;
+    }
+}
+
+void ACharEntity::UpdateStatesForTask(TFLOAT a_fDeltaTime)
+{
+    if (UpdateCurrentStateTask(a_fDeltaTime) == TTRUE && m_eCurrentTask != TASK_Invalid)
+        m_eCurrentTask = TASK_Invalid;
+}
+
+TBOOL ACharEntity::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
+{
+    switch (m_eCurrentTask) {
+    case 7:
+    case 9:
+    case 12:
+    case 13:
+    case 14:
+        return UpdateIdleState(a_fDeltaTime);
+    case 15:
+        return UpdateFidgetState(a_fDeltaTime);
+    case 17:
+        return UpdateDeathState(a_fDeltaTime);
+    case 6:
+        return UpdateRecoilState(a_fDeltaTime);
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 8:
+        return UpdateMoveState(a_fDeltaTime);
+    case 16:
+        return UpdateBlockState(a_fDeltaTime);
+    case 11:
+        return UpdateAttackState(a_fDeltaTime);
+    case TASK_Invalid:
+        return TTRUE;
+    }
+    return TTRUE;
+}
+
+void ACharEntity::StartInvalidTask()
+{
+    m_eCurrentTask = TASK_Invalid;
+    InitIdleState();
+    Unk7F0C2920()->Unk7F0C4B8C(0.0f);
+}
+
+void ACharEntity::HandleTaskFailed(TINT a_eTask)
+{
+    InitIdleState();
+    m_eCurrentTask = TASK_Invalid;
+}
+
+void ACharEntity::HandleTaskFinished(TINT a_eTask, TBOOL a_bScheduleDone)
+{
+    if (!GetSchedule()->m_bScheduleActive) {
+        InitIdleState();
+        m_eCurrentTask = TASK_Invalid;
+    }
+}
+
+void ACharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
+{
+    TVector4 vFacing = GetDesiredFacing();
+    const TurnSettings *pSettings = GetTurnSettings();
+    TurnToFace(a_fDeltaTime, vFacing, *pSettings);
+}
+
+TVector4 ACharEntity::GetDesiredFacing()
+{
+    return m_pMotor->m_oVec290;
+}
+
+const ACharEntity::TurnSettings *ACharEntity::GetTurnSettings()
+{
+    static TurnSettings s_oDefault = { 0.05f, g_fPi * 2.0f, 0.1f, 18.0f, 18.0f };
+    return &s_oDefault;
+}
+
+void ACharEntity::TurnToFace(TFLOAT a_fDeltaTime, const TVector4 &a_rcTarget, const TurnSettings &a_rcSettings)
+{
+    TMatrix44 oMatrix = GetTransform();
+    TVector4 vFacing = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    TFLOAT fAngle = TMath::AngleBetweenXZ(vFacing, a_rcTarget);
+    // Faster and faster while it is far from the target, slower close to it.
+    if (TMath::Abs(fAngle) > 0.08f && m_fTurnSpeed < a_rcSettings.m_fMaxTurnSpeed)
+        m_fTurnSpeed += a_rcSettings.m_fAcceleration * a_fDeltaTime;
+    else if (TMath::Abs(fAngle) <= 0.3f && m_fTurnSpeed > a_rcSettings.m_fMinTurnSpeed)
+        m_fTurnSpeed -= a_rcSettings.m_fDeceleration * a_fDeltaTime;
+    if (m_fTurnSpeed < a_rcSettings.m_fMinTurnSpeed)
+        m_fTurnSpeed = a_rcSettings.m_fMinTurnSpeed;
+    if (m_fTurnSpeed > a_rcSettings.m_fMaxTurnSpeed)
+        m_fTurnSpeed = a_rcSettings.m_fMaxTurnSpeed;
+    if (fAngle > a_rcSettings.m_fMinAngle) {
+        m_iTurnFlags = TURNFLAG_Right;
+        TFLOAT fStep = g_fPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fStep > fAngle)
+            fStep = fAngle;
+        oMatrix.RotateY(fStep);
+        Unk7F0C289C(oMatrix);
+    } else if (fAngle < -a_rcSettings.m_fMinAngle) {
+        m_iTurnFlags = TURNFLAG_Left;
+        TFLOAT fStep = -g_fPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fStep < fAngle)
+            fStep = fAngle;
+        oMatrix.RotateY(fStep);
+        Unk7F0C289C(oMatrix);
+    } else {
+        m_iTurnFlags = 0;
+        m_fTurnSpeed = 0.0f;
+    }
+}
+
+TVector4 ACharEntity::GetEyePosition()
+{
+    const TVector4 &rPosition = GetPosition();
+    return TVector4(rPosition.x, rPosition.y - Unk7F0C2974()->GetHalfSize().y * 2.0f, rPosition.z, 1.0f);
+}
+
+void ACharEntity::Unk7F0C2838(const TVector4 &a_rcPosition)
+{
+    ABaseEntity::Unk7F0C2838(a_rcPosition);
+    TVector4 vCentre = a_rcPosition;
+    vCentre.y -= m_oVec50.y;
+    m_pCollision->SetCenter(vCentre);
+}
+
+void ACharEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
+{
+    TFLOAT fForce = 0.0f;
+    TFLOAT fUnk0C = 0.0f;
+    TFLOAT fLift = 0.0f;
+    TFLOAT fUnk08 = 0.0f;
+    TVector4 vFacing = a_rcDirection;
+    vFacing.Negate3();
+    GetMotor()->SetFacing(vFacing);
+    switch (a_iRecoil) {
+    case 0:
+        break;
+    case 1:
+        fForce = ms_pEntityData->m_fForce1;
+        fUnk0C = ms_pEntityData->m_fUnk0C;
+        fUnk08 = ms_pEntityData->m_fUnk08;
+        break;
+    case 2:
+        fForce = ms_pEntityData->m_aRecoils[0].m_fForce;
+        fUnk0C = ms_pEntityData->m_aRecoils[0].m_fUnk0C;
+        fLift = ms_pEntityData->m_aRecoils[0].m_fLift;
+        fUnk08 = ms_pEntityData->m_aRecoils[0].m_fUnk08;
+        break;
+    case 3:
+        fForce = ms_pEntityData->m_aRecoils[1].m_fForce;
+        fUnk0C = ms_pEntityData->m_aRecoils[1].m_fUnk0C;
+        fLift = ms_pEntityData->m_aRecoils[1].m_fLift;
+        fUnk08 = ms_pEntityData->m_aRecoils[1].m_fUnk08;
+        break;
+    case 4:
+        fForce = ms_pEntityData->m_aRecoils[2].m_fForce;
+        fUnk0C = ms_pEntityData->m_aRecoils[2].m_fUnk0C;
+        fLift = ms_pEntityData->m_aRecoils[2].m_fLift;
+        fUnk08 = ms_pEntityData->m_aRecoils[2].m_fUnk08;
+        break;
+    case 5:
+        fForce = ms_pEntityData->m_aRecoils[3].m_fForce;
+        fUnk0C = ms_pEntityData->m_aRecoils[3].m_fUnk0C;
+        fLift = ms_pEntityData->m_aRecoils[3].m_fLift;
+        fUnk08 = ms_pEntityData->m_aRecoils[3].m_fUnk08;
+        break;
+    }
+    TVector4 vForce = a_rcDirection;
+    vForce *= fForce * GetRecoilFactor();
+    vForce.y = -fLift * GetRecoilFactor();
+    if (vForce.MagnitudeSq() > 0.0f)
+        GetMotor()->Unk7F0C11A0(vForce, TFALSE, fUnk08, fUnk0C);
+    OnRecoil(a_iRecoil);
+}
+
+TVector4 ACharEntity::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+{
+    TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
+    vDirection.NormaliseXZ();
+    return vDirection * 4.5f;
+}
+
+TBOOL ACharEntity::CanOccupyPosition(const TVector4 &a_rcPosition)
+{
+    TVector4 vCentre = a_rcPosition;
+    vCentre.y -= Unk7F0C2974()->GetHalfSize().y;
+    return TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, Unk7F0C2974()->GetHalfSize(), Unk7F0C2974(), TNULL, 2,
+                                                      GetCollisionMask(), 0x27) == TNULL;
+}
+
+TBOOL ACharEntity::Unk7F0C471C()
+{
+    if (Unk7F0C2930()->Unk7F162694(m_iUnk0C) > 0.0f)
+        return Unk7F0C21CC();
+    else
+        return Unk7F0C2228();
+}
+
+void ACharEntity::Unk7F0C27F0(TINT a_iLOD)
+{
+    if (!IsFlagged(0x100)) {
+        if (a_iLOD == 0x800) {
+            TUnk80135548 *pManager = TUnk80135548::ms_pSingleton;
+            pManager->Add(GetMotor());
+        } else if ((GetFlags() & 0xE00) == 0x800) {
+            TUnk80135548 *pManager = TUnk80135548::ms_pSingleton;
+            pManager->Remove(GetMotor());
+        }
+    }
+    AVisibleEntity::Unk7F0C27F0(a_iLOD);
+}
+
+TUnk7F0BE9A4 *ACharEntity::GetMotor()
+{
+    return m_pPathfinding->GetMotor();
+}
+
+void ACharEntity::SetCanWalk(TBOOL a_bCanWalk)
+{
+    APathfindingComponent *pPathfinding = m_pPathfinding;
+    if (a_bCanWalk)
+        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Walk;
+    else
+        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Walk;
+}
+
+void ACharEntity::SetCanJump(TBOOL a_bCanJump)
+{
+    APathfindingComponent *pPathfinding = m_pPathfinding;
+    if (a_bCanJump)
+        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Jump;
+    else
+        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Jump;
+}
+
+void ACharEntity::SetCanDoubleJump(TBOOL a_bCanDoubleJump)
+{
+    APathfindingComponent *pPathfinding = m_pPathfinding;
+    if (a_bCanDoubleJump)
+        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_DoubleJump;
+    else
+        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_DoubleJump;
+}
+
+void ACharEntity::SetFlag10(TBOOL a_bUnk)
+{
+    APathfindingComponent *pPathfinding = m_pPathfinding;
+    if (a_bUnk)
+        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Unk10;
+    else
+        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Unk10;
+}
+
+void ACharEntity::SetUseNetwork(TBOOL a_bUseNetwork)
+{
+    APathfindingComponent *pPathfinding = m_pPathfinding;
+    if (a_bUseNetwork)
+        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Network;
+    else
+        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Network;
+}
+
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
+{
+    return -1.0f;
+}

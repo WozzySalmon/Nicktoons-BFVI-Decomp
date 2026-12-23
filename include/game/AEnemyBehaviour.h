@@ -44,35 +44,6 @@ public:
 // subclass of ACharEntity it really is.
 class AEnemyBehaviourOwner : public ACharEntity {
 public:
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual void Unk59();
-    virtual void Unk60();
-    virtual void Unk61();
-    virtual void Unk62();
-    virtual void Unk63();
-    virtual void Unk64();
-    virtual void Unk65();
-    virtual void Unk66();
-    virtual void Unk67();
-    virtual void Unk68();
-    virtual void Unk69();
-    virtual void Unk70();
-    virtual void Unk71();
-    virtual void Unk72();
-    virtual void Unk73();
-    virtual void Unk74();
-    virtual void Unk75();
-    virtual void Unk76();
-    virtual void Unk77();
-    virtual void Unk78();
-    virtual void Unk79();
     virtual TINT GetSquad(); // which of the manager's lists it is in
     virtual void Unk81();
     virtual TBOOL IsInvulnerable();

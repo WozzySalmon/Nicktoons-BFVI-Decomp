@@ -19,7 +19,7 @@ public:
     void Unk7F0FF9CC(TINT a_iState) __asm__("Unk7F0FF9CC__13APlayerEntity");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     void Unk7F0C23A4(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
-    void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("fn_7F0C3E38");
+    void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("HandleTaskFinished__11ACharEntityii");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
     void Unk7F0FF3DC() __asm__("fn_7F0FF3DC");
     void Unk7F0FF464() __asm__("fn_7F0FF464");
@@ -42,35 +42,6 @@ public:
     TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
     static TClass ms_oClass;
 
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual void Unk59();
-    virtual void Unk60();
-    virtual void Unk61();
-    virtual void Unk62();
-    virtual void Unk63();
-    virtual void Unk64();
-    virtual void Unk65();
-    virtual void Unk66();
-    virtual void Unk67();
-    virtual void Unk68();
-    virtual void Unk69();
-    virtual void Unk70();
-    virtual void Unk71();
-    virtual void Unk72();
-    virtual void Unk73();
-    virtual void Unk74();
-    virtual void Unk75();
-    virtual void Unk76();
-    virtual void Unk77();
-    virtual void Unk78();
-    virtual void Unk79();
     virtual TINT Unk80();
     virtual void Unk81();
     virtual TINT Unk82(); // m_iUnk208

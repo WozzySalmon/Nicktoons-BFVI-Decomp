@@ -10,6 +10,7 @@
 #include "toshi/TTRB.h"
 #include "game/ACamera.h"
 #include "game/AModelInstance.h"
+#include "game/TUnk7F027CFC.h"
 #include "game/TModelSub44.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/TUnk7F081F48.h"
@@ -18,7 +19,6 @@ class TModelSub44;
 class TModelAnimInterface;
 class TModelInstance;
 class TSkeletonInstance;
-class TUnk7F027CFC;
 class TUnk7F081F48;
 class TUnk7F17BC10;
 
@@ -119,43 +119,6 @@ void AModelInstance::Unk7F02688C(TMatrix44 &a_rOut)
     a_rOut = m_pUnk4C->m_TransformObject.m_Matrix;
 }
 
-
-struct TUnk7F027C74Record {
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    const TCHAR *m_szUnk0C;
-};
-
-class TUnk7F027C74Table {
-public:
-    TINT m_iCount;                    // 0x0
-    TUnk7F027C74Record *m_pRecords;   // 0x4
-};
-
-struct TUnk7F027CFCEntry {
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-};
-
-struct TUnk7F027CFCArray {
-    TINT m_iCount;
-    TUnk7F027CFCEntry m_aEntries[5];
-
-    TINT Unk7F0283A0() __asm__("fn_7F0283A0");
-};
-
-class TUnk7F027CFC {
-public:
-    TBOOL Unk7F0282F4(TINT a_iUnk) __asm__("fn_7F0282F4");
-    void Unk7F027C74() __asm__("fn_7F027C74");
-
-    AModelInstance *m_pModel;          // 0x0
-    TUINT8 m_aUnk04[0x8];              // 0x4
-    TUnk7F027C74Table *m_pUnk0C;       // 0xC
-    TUnk7F027CFCArray m_oArray;        // 0x10
-};
 
 TINT fn_7F015F04(TINT a_iUnk) __asm__("fn_7F015F04");
 

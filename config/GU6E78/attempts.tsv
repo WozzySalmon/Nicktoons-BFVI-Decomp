@@ -9451,3 +9451,45 @@ PopFront__t7T2DList1Z11AAIWaypoint	game/Unk7F0C6230	7F0C6784	claude	2026-12-23	m
 DeleteAll__t7T2DList1Z11AAIWaypoint	game/Unk7F0C6230	7F0C67B8	claude	2026-12-23	matched	whole unit written
 fn_7F0C6820	game/Unk7F0C6820	7F0C6820	claude	2026-12-23	matched	whole unit written
 fn_7F0C7064	game/Unk7F0C6820	7F0C7064	claude	2026-12-23	matched	whole unit written
+fn_7F0C2AA8	game/Unk7F0C2A84	7F0C2AA8	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+_._11ACharEntity	game/Unk7F0C2A84	7F0C2B54	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C2C60	game/Unk7F0C2A84	7F0C2C60	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C2D94	game/Unk7F0C2A84	7F0C2D94	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C2E50	game/Unk7F0C2A84	7F0C2E50	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C2E94	game/Unk7F0C2A84	7F0C2E94	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C2F78	game/Unk7F0C2A84	7F0C2F78	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C30D4	game/Unk7F0C2A84	7F0C30D4	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3174	game/Unk7F0C2A84	7F0C3174	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3324	game/Unk7F0C2A84	7F0C3324	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3380	game/Unk7F0C2A84	7F0C3380	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C33BC	game/Unk7F0C2A84	7F0C33BC	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C33F0	game/Unk7F0C2A84	7F0C33F0	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3440	game/Unk7F0C2A84	7F0C3440	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+StartStatesForTask__11ACharEntityi	game/Unk7F0C2A84	7F0C3AE4	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3C00	game/Unk7F0C2A84	7F0C3C00	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3C5C	game/Unk7F0C2A84	7F0C3C5C	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3D70	game/Unk7F0C2A84	7F0C3D70	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+HandleTaskFailed__11ACharEntityi	game/Unk7F0C2A84	7F0C3DF0	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+HandleTaskFinished__11ACharEntityii	game/Unk7F0C2A84	7F0C3E38	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3EA4	game/Unk7F0C2A84	7F0C3EA4	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3F20	game/Unk7F0C2A84	7F0C3F20	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3F50	game/Unk7F0C2A84	7F0C3F50	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C3FE0	game/Unk7F0C2A84	7F0C3FE0	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4204	game/Unk7F0C2A84	7F0C4204	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4280	game/Unk7F0C2A84	7F0C4280	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C431C	game/Unk7F0C2A84	7F0C431C	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C457C	game/Unk7F0C2A84	7F0C457C	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4644	game/Unk7F0C2A84	7F0C4644	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C471C	game/Unk7F0C2A84	7F0C471C	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4788	game/Unk7F0C2A84	7F0C4788	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4854	game/Unk7F0C2A84	7F0C4854	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4880	game/Unk7F0C2A84	7F0C4880	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C48AC	game/Unk7F0C2A84	7F0C48AC	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C48D8	game/Unk7F0C2A84	7F0C48D8	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+fn_7F0C4904	game/Unk7F0C2A84	7F0C4904	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+Unk7F0C4A10__11ACharEntity	game/Unk7F0C2A84	7F0C4A10	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+Unk7F0C4A1C__11ACharEntity	game/Unk7F0C2A84	7F0C4A1C	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+Unk7F0C4A28__11ACharEntity	game/Unk7F0C2A84	7F0C4A28	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+Unk7F0C4A34__11ACharEntity	game/Unk7F0C2A84	7F0C4A34	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+Unk7F0C4A40__11ACharEntity	game/Unk7F0C2A84	7F0C4A40	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity
+Unk7F0C4A88__11ACharEntity	game/Unk7F0C2A84	7F0C4A88	claude	2026-12-23	matched	whole unit written from OpenToshi's ACharEntity

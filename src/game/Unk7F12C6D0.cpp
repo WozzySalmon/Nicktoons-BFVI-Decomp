@@ -117,7 +117,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             vDirection = pTouch->m_vPosition - GetPosition();
         }
         vDirection.NormaliseXZ();
-        TUnk7F1636E4 oHit(0, &pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
+        TUnk7F1636E4 oHit(0, pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
         AEntityIOPacket oPacket(7, &oHit);
         pSender->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
     } else if (a_rPacket.m_iUnk0 == 1) {

@@ -68,6 +68,12 @@ public:
     TVector4 m_oVec3E0;
     TFLOAT m_fUnk3F0;
     TINT m_iUnk3F4;
+    // The ground's surface (OpenToshi's TCollisionSurface).
+    struct Surface {
+        TINT m_iUnk00;
+        TINT m_iType; // 0x4
+    } *m_pSurface; // 0x3F8
+    TUINT8 m_aUnk3FC[4];
 };
 
 #endif

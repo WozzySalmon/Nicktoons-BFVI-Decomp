@@ -91,8 +91,8 @@ public:
     virtual void Unk7F0CED24() __asm__("Unk7F0CED24__6AEnemy");
     virtual void Unk7F0D9E90(TINT a_iUnk) __asm__("fn_7F0CDC24");
     virtual void Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
-    virtual void Unk7F0C3DF0() __asm__("fn_7F0C3DF0");
-    virtual void Unk7F0C3E38() __asm__("fn_7F0C3E38");
+    virtual void Unk7F0C3DF0() __asm__("HandleTaskFailed__11ACharEntityi");
+    virtual void Unk7F0C3E38() __asm__("HandleTaskFinished__11ACharEntityii");
     virtual void UnkPure50() = 0;
     virtual void Unk7F0C4A5C() __asm__("Unk7F0C4A5C__11ACharEntity");
     virtual void Unk7F0C431C() __asm__("fn_7F0C431C");

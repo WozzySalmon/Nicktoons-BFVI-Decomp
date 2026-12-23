@@ -23,6 +23,7 @@ public:
         FLAG_Jump = 2,
         FLAG_DoubleJump = 4,
         FLAG_Fly = 8,
+        FLAG_Unk10 = 0x10,
         FLAG_Triangulate = 0x20,
         FLAG_Network = 0x40,
         FLAG_Unk80 = 0x80 // no jumps

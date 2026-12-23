@@ -91,8 +91,8 @@ public:
     virtual void UnkSlot44() __asm__("Unk7F0CED24__6AEnemy");
     virtual void UnkSlot45() __asm__("fn_7F0DBF74");
     virtual void UnkSlot46() __asm__("Unk7F0C4A4C__11ACharEntity");
-    virtual void UnkSlot47() __asm__("fn_7F0C3DF0");
-    virtual void UnkSlot48() __asm__("fn_7F0C3E38");
+    virtual void UnkSlot47() __asm__("HandleTaskFailed__11ACharEntityi");
+    virtual void UnkSlot48() __asm__("HandleTaskFinished__11ACharEntityii");
     virtual TUINT32 Unk7F0E1168();
     virtual void UnkSlot50() __asm__("Unk7F0C4A5C__11ACharEntity");
     virtual void UnkSlot51() __asm__("fn_7F0C431C");

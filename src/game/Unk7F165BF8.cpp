@@ -170,13 +170,13 @@ void APlayerBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket
                     pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
                     pHit->m_vDirection.NormaliseXZ();
                 }
-                GetPlayer()->Unk7F0C33F0(pHit->m_iUnk24, pHit->m_vDirection);
+                GetPlayer()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
                 m_pSchedule->StartSchedule(BASESCHEDULE_Block);
             } else {
                 JustBeenAttacked(a_pEntity);
                 if (pHit->m_eType == 0x25 && GetPlayer()->GetMotor()->Unk7F0BF3E0(g_fOnGroundTime))
                     break;
-                GetPlayer()->Unk7F0C33F0(pHit->m_iUnk24, pHit->m_vDirection);
+                GetPlayer()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
                 m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
             }
         }
@@ -192,11 +192,11 @@ void APlayerBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket
                 pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
                 pHit->m_vDirection.NormaliseXZ();
             }
-            GetPlayer()->Unk7F0C33F0(pHit->m_iUnk14, pHit->m_vDirection);
+            GetPlayer()->SetRecoil(pHit->m_iUnk14, pHit->m_vDirection);
             m_pSchedule->StartSchedule(BASESCHEDULE_Block);
         } else {
             JustBeenAttacked(a_pEntity);
-            GetPlayer()->Unk7F0C33F0(pHit->m_iUnk14, pHit->m_vDirection);
+            GetPlayer()->SetRecoil(pHit->m_iUnk14, pHit->m_vDirection);
             m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
         }
         break;

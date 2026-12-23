@@ -100,7 +100,7 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
     AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
     TFLOAT fMaxDistance = 0.0f;
     TFLOAT fMaxFrustration = 0.0f;
-    TFLOAT fRange = pOwner->Unk7F0C4A1C();
+    TFLOAT fRange = pOwner->GetVisualRange();
     // Not used.
     pOwner->Unk7F0C2974();
 
@@ -177,7 +177,7 @@ void AEnemyBehaviour::UpdateEnvironment()
     if (!s_bPausedForCutscene) {
         // The visible players in range and sight become known enemies.
         APlayerEntity *apPlayers[4];
-        TFLOAT fRange = GetEnemyOwner()->Unk7F0C4A1C();
+        TFLOAT fRange = GetEnemyOwner()->GetVisualRange();
         fRange *= fRange;
         lbl_8013558C->Unk7F10E480(apPlayers);
         for (TINT i = 0; i < 4; i++) {
@@ -201,7 +201,7 @@ void AEnemyBehaviour::Unk7F0CFABC()
     ACharEntity *pBest = GetEnemyOwner();
     TVector4 vPosition = pOwner->GetPosition();
     TINT iBestHealth = pOwner->m_iHealth;
-    TFLOAT fRange = pOwner->Unk7F0C4A1C();
+    TFLOAT fRange = pOwner->GetVisualRange();
     fRange *= fRange;
 
     T2DList<TUnk80135560::SquadMember> *pSquad = lbl_80135560->Unk7F0D6DAC(GetEnemyOwner()->GetSquad());
@@ -257,7 +257,7 @@ void AEnemyBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket 
     switch (a_rPacket.m_iUnk0) {
     case 0xE: {
         TVector4 vDirection = TVector4::VEC_ZERO;
-        GetEnemyOwner()->Unk7F0C33F0(0, vDirection);
+        GetEnemyOwner()->SetRecoil(0, vDirection);
         BeenHit(a_pEntity, a_rPacket);
         break;
     }
@@ -282,7 +282,7 @@ void AEnemyBehaviour::BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_r
     } else {
         JustBeenAttacked(a_pEntity);
         TUnk7F0CFF18Hit *pHit = (TUnk7F0CFF18Hit *)a_rPacket.m_pUnk4;
-        GetEnemyOwner()->Unk7F0C33F0(pHit->m_iUnk24, pHit->m_vDirection);
+        GetEnemyOwner()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
         m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
     }
 }

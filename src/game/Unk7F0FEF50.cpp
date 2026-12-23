@@ -334,7 +334,7 @@ public:
     TVector4 Unk7F10BC6C() __asm__("fn_7F10BC6C");
     TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
-    void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("fn_7F0C3E38");
+    void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("HandleTaskFinished__11ACharEntityii");
     void Unk7F1019BC() __asm__("fn_7F1019BC");
     void Unk7F104BF8() __asm__("fn_7F104BF8");
     void Unk7F109D0C() __asm__("fn_7F109D0C");
