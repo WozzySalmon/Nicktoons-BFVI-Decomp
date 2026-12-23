@@ -799,7 +799,7 @@ void AVortexMonster::HitFists()
         if (pPlayer->IsInUnk68State()) {
             TObject *pProp = pPlayer->m_pUnk1B8;
             if (pProp->IsA(&APropCatapult::ms_oClass))
-                ((APropCatapult *)pProp)->Unk7F11DD1C();
+                ((APropCatapult *)pProp)->Release();
         }
         TVector4 vDirection = pEntity->GetPosition() - GetPosition();
         vDirection.NormaliseXZ();
@@ -871,7 +871,7 @@ void AVortexMonster::HitVomit()
             if (pPlayer->IsInUnk68State()) {
                 TObject *pProp = pPlayer->m_pUnk1B8;
                 if (pProp->IsA(&APropCatapult::ms_oClass))
-                    ((APropCatapult *)pProp)->Unk7F11DD1C();
+                    ((APropCatapult *)pProp)->Release();
             }
             TVector4 vPush = pEntity->GetPosition() - GetPosition();
             vPush.NormaliseXZ();

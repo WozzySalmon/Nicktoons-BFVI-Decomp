@@ -5,7 +5,7 @@
 #include "game/AProp.h"
 
 class ACrustyArmoured;
-class TUnk7F11B5E0;
+class APickupableComponent;
 
 // The shell of an ACrustyArmoured (0x250 bytes). It explodes when it is thrown
 // off or hit. Code in game/Unk7F12E5FC.cpp.
@@ -44,7 +44,7 @@ public:
     void Initialise(ACrustyArmoured *a_pOwner);
     void SetActive(TBOOL a_bActive, TBOOL a_bHiding);
     void CreateCollision();
-    void CreateExplosion();
+    void CreatePickupable();
     void OnHit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     void Throw(const TVector4 &a_rcVelocity);
     void SetOwner(ACrustyArmoured *a_pOwner);
@@ -56,7 +56,7 @@ public:
 
     ACrustyArmoured *m_pOwner;        // 0x140: the crab that wears it, or TNULL
     TINT m_iUnk144;                   // 0x144: not used
-    TUnk7F11B5E0 *m_pExplosion;       // 0x148
+    APickupableComponent *m_pPickupable;       // 0x148
     ABaseEntity *m_pHitter;           // 0x14C
     TVector4 m_vVelocity;             // 0x150: while it is thrown
     TFLOAT m_fThrowTime;              // 0x160

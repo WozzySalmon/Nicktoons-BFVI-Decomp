@@ -7,7 +7,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/APropCoconuke.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F11B5E0.h"
+#include "game/APickupableComponent.h"
 #include "game/TUnk7F13509CData.h"
 #include "game/TUnk80135250.h"
 
@@ -30,7 +30,7 @@ APropCoconuke::APropCoconuke()
 
 APropCoconuke::~APropCoconuke()
 {
-    delete m_pExplosion;
+    delete m_pPickupable;
 }
 
 void APropCoconuke::ProcessParams(AEntityParams *a_pProperties)
@@ -53,7 +53,7 @@ void APropCoconuke::ProcessParams(AEntityParams *a_pProperties)
 void APropCoconuke::PostCreate()
 {
     AProp::PostCreate();
-    m_pExplosion = new TUnk7F11B5E0(this, m_fDamageRadius, m_iDamage, m_iRecoil);
+    m_pPickupable = new APickupableComponent(this, m_iDamage, m_iRecoil, m_fDamageRadius);
     m_iUnk60 = 0;
     ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;
     SetVisible(TFALSE);
@@ -65,17 +65,17 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
     AProp::Tick(a_fDeltaTime);
     if (!m_bActive)
         return;
-    if (m_pExplosion->m_iState == TUnk7F11B5E0::State_Done)
+    if (m_pPickupable->m_iState == APickupableComponent::STATE_Dropped)
         Unk7F138CD8();
     switch (m_eState) {
     case State_Triggered:
-        if (m_pExplosion->IsExploding() == TTRUE) {
+        if (m_pPickupable->IsThrown() == TTRUE) {
             m_eState = State_Exploding;
             m_pFlags->m_uFlags |= 0x100;
         }
         break;
     case State_Idle:
-        if (m_pExplosion->IsBusy() == TTRUE)
+        if (m_pPickupable->IsInUse() == TTRUE)
             m_eState = State_Triggered;
         break;
     case State_Falling: {
@@ -93,7 +93,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     }
-    m_pExplosion->Tick(a_fDeltaTime);
+    m_pPickupable->Tick(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
     TBOOL bShow = TFALSE;
     if (m_eState == State_Idle && IsFlagged(1 << 2) && (m_pFlags->m_uFlags & 0xE00) == 0x800)
@@ -104,7 +104,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
 void APropCoconuke::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     if (m_eState != State_Falling)
-        m_pExplosion->HandleEntityIO(a_pEntity, a_rPacket);
+        m_pPickupable->HandleEntityIO(a_pEntity, a_rPacket);
 }
 
 void APropCoconuke::Unk7F138CD8()
@@ -116,7 +116,7 @@ void APropCoconuke::Unk7F138CD8()
     TVector4 vPosition = m_oMatrix.GetTranslation();
     vPosition.y -= m_oVec50.y;
     Unk7F138DA4(vPosition);
-    m_pExplosion->ResetComponent();
+    m_pPickupable->ResetComponent();
     m_bActive = TFALSE;
 }
 

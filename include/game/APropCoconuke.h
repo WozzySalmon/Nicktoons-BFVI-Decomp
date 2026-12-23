@@ -6,7 +6,7 @@
 #include "game/AFXCompositionInstance.h"
 
 class TUnk7F07A048;
-class TUnk7F11B5E0;
+class APickupableComponent;
 
 // A coconut that explodes; an APropCoconukeTree throws it.
 class APropCoconuke : public AProp {
@@ -44,7 +44,7 @@ public:
     TINT m_iDamage;             // 0x160
     TINT m_iRecoil;             // 0x164
     TFLOAT m_fDamageRadius;     // 0x168
-    TUnk7F11B5E0 *m_pExplosion; // 0x16C
+    APickupableComponent *m_pPickupable; // 0x16C
     TFLOAT m_fGroundY;          // 0x170
     TINT m_iSoundID;            // 0x174
     AFXCompositionInstance m_oEffect;     // 0x180

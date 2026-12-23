@@ -217,9 +217,9 @@ void AGreatCarapace::Tick(TFLOAT a_fDeltaTime)
                 m_aSandDebrisFX[1].TriggerEffect(m_apCatapults[1]->GetTransform());
             if (m_aSandDebrisFX[2].IsFinished())
                 m_aSandDebrisFX[2].TriggerEffect(m_apCatapults[2]->GetTransform());
-            m_apCatapults[0]->m_iUnk2A4 = 1;
-            m_apCatapults[1]->m_iUnk2A4 = 1;
-            m_apCatapults[2]->m_iUnk2A4 = 1;
+            m_apCatapults[0]->m_bHasAmmo = 1;
+            m_apCatapults[1]->m_bHasAmmo = 1;
+            m_apCatapults[2]->m_bHasAmmo = 1;
         }
     }
     m_aSandPileFX[0].Update(a_fDeltaTime);
@@ -318,10 +318,10 @@ void AGreatCarapace::OnEnterState(TINT a_iState)
                 oMatrix.m_f42 += 1.0f;
                 m_aSandPileFX[2].TriggerEffect(oMatrix);
             }
-            m_apCatapults[2]->m_iUnk2A4 = 0;
-            pPlayer = (APlayerEntity *)m_apCatapults[2]->m_pUnk2A0;
+            m_apCatapults[2]->m_bHasAmmo = 0;
+            pPlayer = (APlayerEntity *)m_apCatapults[2]->m_pUser;
             if (pPlayer) {
-                m_apCatapults[2]->Unk7F11DD1C();
+                m_apCatapults[2]->Release();
                 Bind(pPlayer);
             }
             break;
@@ -334,10 +334,10 @@ void AGreatCarapace::OnEnterState(TINT a_iState)
                 oMatrix.m_f42 += 1.0f;
                 m_aSandPileFX[1].TriggerEffect(oMatrix);
             }
-            m_apCatapults[1]->m_iUnk2A4 = 0;
-            pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUnk2A0;
+            m_apCatapults[1]->m_bHasAmmo = 0;
+            pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUser;
             if (pPlayer) {
-                m_apCatapults[1]->Unk7F11DD1C();
+                m_apCatapults[1]->Release();
                 Bind(pPlayer);
             }
             break;
@@ -348,10 +348,10 @@ void AGreatCarapace::OnEnterState(TINT a_iState)
                 oMatrix.m_f42 += 1.0f;
                 m_aSandPileFX[0].TriggerEffect(oMatrix);
             }
-            m_apCatapults[0]->m_iUnk2A4 = 0;
-            pPlayer = (APlayerEntity *)m_apCatapults[0]->m_pUnk2A0;
+            m_apCatapults[0]->m_bHasAmmo = 0;
+            pPlayer = (APlayerEntity *)m_apCatapults[0]->m_pUser;
             if (pPlayer) {
-                m_apCatapults[0]->Unk7F11DD1C();
+                m_apCatapults[0]->Release();
                 Bind(pPlayer);
             }
             break;
@@ -401,9 +401,9 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             if (!m_bHasHit && Unk7F0C21CC()) {
                 m_bHasHit = TTRUE;
                 TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
-                APlayerEntity *pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUnk2A0;
+                APlayerEntity *pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUser;
                 if (pPlayer) {
-                    m_apCatapults[1]->Unk7F11DD1C();
+                    m_apCatapults[1]->Release();
                     TVector4 vDirection = m_apCatapults[1]->GetPosition() - s_avAttackPositions[m_iAttackPosition];
                     vDirection.y = 0.0f;
                     vDirection.NormaliseXZ();
@@ -648,8 +648,8 @@ void AGreatCarapace::HitAttackPosition()
         TBOOL bInCatapult = TFALSE;
         if (pEntity->GetFlags() & 0x10) {
             for (TINT j = 0; j < NUM_CATAPULTS; j++) {
-                if (pEntity == m_apCatapults[j]->m_pUnk2A0) {
-                    m_apCatapults[j]->Unk7F11DD1C();
+                if (pEntity == m_apCatapults[j]->m_pUser) {
+                    m_apCatapults[j]->Release();
                     bInCatapult = TTRUE;
                 }
             }
@@ -720,7 +720,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
     m_pLeftShoulder->StartShaking();
     m_pRightShoulder->StartShaking();
     fn_7F0159FC(0x348, vPosition, -1, -1.0f);
-    TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUnk2A0;
+    TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
         m_iPlayer = TUnk8013558C::ms_pSingleton->Unk7F10EB48(pPlayer);
 }
@@ -757,7 +757,7 @@ void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
             m_iNextState = GetState();
         SetState(ARandom::GetSingleton()->m_oRandom.GetInt(3) + STATE_Flinch1);
     }
-    TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUnk2A0;
+    TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
         m_iPlayer = TUnk8013558C::ms_pSingleton->Unk7F10EB48(pPlayer);
     m_bHasHit = TFALSE;

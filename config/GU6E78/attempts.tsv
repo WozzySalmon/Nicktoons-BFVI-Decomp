@@ -12385,3 +12385,40 @@ fn_7F12C0F4	game/Unk7F12A6A4	7F12C0F4	claude	2026-12-23	matched	written from the
 Unk7F0C29AC__11APropTurret	game/Unk7F12A6A4	7F12C254	claude	2026-12-23	matched	written from the disassembly with the full class
 _._17TurretViewFunctor	game/Unk7F12A6A4	7F12C25C	claude	2026-12-23	matched	written from the disassembly with the full class
 HitIgnorableObject__17TurretViewFunctorP12TUnk7F082750	game/Unk7F12A6A4	7F12C290	claude	2026-12-23	matched	written from the disassembly with the full class
+fn_7F11D64C	game/Unk7F11C888	7F11D64C	claude	2026-12-23	parked	FRAMEGAP: all instructions match, but the original's frame has two unused 16-byte slots at 0x8 and 0x18, before the function-level oNext and oMatrix (two unused TVector4 locals make it VERIFIED)
+fn_7F11B5E0	game/Unk7F11B5E0	7F11B5E0	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+_._20APickupableComponent	game/Unk7F11B5E0	7F11B680	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11B6B0	game/Unk7F11B5E0	7F11B6B0	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11B7A8	game/Unk7F11B5E0	7F11B7A8	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11B7C4	game/Unk7F11B5E0	7F11B7C4	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11B9C4	game/Unk7F11B5E0	7F11B9C4	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11BA60	game/Unk7F11B5E0	7F11BA60	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11BD1C	game/Unk7F11B5E0	7F11BD1C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11BDE0	game/Unk7F11B5E0	7F11BDE0	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+HitIgnorableObject__24HittableCollisionFunctorP12TUnk7F082750	game/Unk7F11B5E0	7F11BFDC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11C058	game/Unk7F11C058	7F11C058	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+_._16AShakerComponent	game/Unk7F11C058	7F11C0CC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11C0FC	game/Unk7F11C058	7F11C0FC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11C204	game/Unk7F11C058	7F11C204	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11C548	game/Unk7F11C058	7F11C548	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11C8F8	game/Unk7F11C888	7F11C8F8	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+_._13APropCatapult	game/Unk7F11C888	7F11CA90	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11CB54	game/Unk7F11C888	7F11CB54	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11CF7C	game/Unk7F11C888	7F11CF7C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D1F4	game/Unk7F11C888	7F11D1F4	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D220	game/Unk7F11C888	7F11D220	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D384	game/Unk7F11C888	7F11D384	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D3C0	game/Unk7F11C888	7F11D3C0	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D44C	game/Unk7F11C888	7F11D44C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D598	game/Unk7F11C888	7F11D598	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D89C	game/Unk7F11C888	7F11D89C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11D94C	game/Unk7F11C888	7F11D94C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11DBA8	game/Unk7F11C888	7F11DBA8	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11DD1C	game/Unk7F11C888	7F11DD1C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11DE44	game/Unk7F11C888	7F11DE44	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11DF0C	game/Unk7F11C888	7F11DF0C	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11DFFC	game/Unk7F11C888	7F11DFFC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11E0C4	game/Unk7F11C888	7F11E0C4	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11E0FC	game/Unk7F11C888	7F11E0FC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+fn_7F11E728	game/Unk7F11C888	7F11E728	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly
+GetAmmoModel__13APropCatapult	game/Unk7F11C888	7F11E8DC	claude	2026-12-23	matched	written from OpenToshi's source and the disassembly

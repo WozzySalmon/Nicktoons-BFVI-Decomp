@@ -17,18 +17,18 @@ public:
     virtual ~APropRipZipper();
 
     virtual void ProcessParams(AEntityParams *a_pProperties);
-    virtual TFLOAT Unk7F11E84C() { return CatapultData(this)->m_fHorizontalRange; }
-    virtual TFLOAT Unk7F11E85C() { return CatapultData(this)->m_fHorizontalSpeed; }
-    virtual TFLOAT Unk7F11E86C() { return CatapultData(this)->m_fVerticalSpeed; }
-    virtual TFLOAT Unk7F11E87C() { return CatapultData(this)->m_fVerticalRangeMin; }
-    virtual TFLOAT Unk7F11E88C() { return CatapultData(this)->m_fVerticalRangeMax; }
-    virtual TFLOAT Unk7F11E89C() { return CatapultData(this)->m_fFireSpeed; }
-    virtual TFLOAT Unk7F11E8AC() { return CatapultData(this)->m_fGravity; }
-    virtual TFLOAT Unk7F11E8BC() { return CatapultData(this)->m_fCollisionRadius; }
-    virtual TFLOAT Unk7F11E8CC() { return CatapultData(this)->m_fReloadSpeed; }
-    virtual const TCHAR *Unk7F11E8DC() { return "A03_RZAmmo.trb"; }
+    virtual TFLOAT GetHorizontalRange() { return CatapultData(this)->m_fHorizontalRange; }
+    virtual TFLOAT GetHorizontalSpeed() { return CatapultData(this)->m_fHorizontalSpeed; }
+    virtual TFLOAT GetVerticalSpeed() { return CatapultData(this)->m_fVerticalSpeed; }
+    virtual TFLOAT GetVerticalRangeMin() { return CatapultData(this)->m_fVerticalRangeMin; }
+    virtual TFLOAT GetVerticalRangeMax() { return CatapultData(this)->m_fVerticalRangeMax; }
+    virtual TFLOAT GetFireSpeed() { return CatapultData(this)->m_fFireSpeed; }
+    virtual TFLOAT GetGravity() { return CatapultData(this)->m_fGravity; }
+    virtual TFLOAT GetCollisionRadius() { return CatapultData(this)->m_fCollisionRadius; }
+    virtual TFLOAT GetReloadSpeed() { return CatapultData(this)->m_fReloadSpeed; }
+    virtual const TCHAR *GetAmmoModel() { return "A03_RZAmmo.trb"; }
     virtual void Fire();
-    virtual void Unk7F11D1F4();
+    virtual void InitAmmo();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TFLOAT m_fProjectileTimer; // 0x370
@@ -43,7 +43,7 @@ APropRipZipper::APropRipZipper()
 
 APropRipZipper::~APropRipZipper() {}
 
-void APropRipZipper::Unk7F11D1F4()
+void APropRipZipper::InitAmmo()
 {
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_RipZipper, 16);
 }

@@ -5,29 +5,9 @@
 #include "toshi/TMatrix44.h"
 #include "game/AModelFactory.h"
 #include "toshi/TObject.h"
-#include "game/AGenericProjectile.h"
+#include "game/AProjectileCoconutNuke.h"
 #include "game/AModelInstance.h"
 #include "game/APropCatapult.h"
-
-class AProjectileCoconutNuke : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    AProjectileCoconutNuke();
-    virtual ~AProjectileCoconutNuke();
-    virtual void Deactivate(TBOOL a_bExplode);
-    virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
-
-    void Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius);
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-
-    AModelInstance *m_pModel; // 0x2E0
-};
-
 
 TDEFINE_CLASS(AProjectileCoconutNuke, AGenericProjectile, 0x10000, 16);
 

@@ -52,7 +52,7 @@ void AProjectileRipZipper::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
     APropCatapult *pCatapult = (APropCatapult *)m_pOwner;
     if (pCatapult->IsA(&APropCatapult::ms_oClass) &&
-        a_pHit->m_pEntity == pCatapult->m_pUnk2A0)
+        a_pHit->m_pEntity == pCatapult->m_pUser)
         return;
 
     m_iDamage = 0;

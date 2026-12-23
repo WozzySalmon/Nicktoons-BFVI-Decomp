@@ -10,7 +10,7 @@
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F11B5E0.h"
+#include "game/APickupableComponent.h"
 #include "game/AAttackMessage.h"
 #include "game/TUnk80135530.h"
 #include "toshi/TMath.h"
@@ -22,7 +22,7 @@ extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 TDEFINE_CLASS(APropCrustyShell, AProp, 0x10000, 16);
 
 APropCrustyShell::APropCrustyShell()
-    : m_pExplosion(TNULL), m_fExplosionRadius(2.0f), m_iExplosionDamage(1), m_iExplosionRecoil(1)
+    : m_pPickupable(TNULL), m_fExplosionRadius(2.0f), m_iExplosionDamage(1), m_iExplosionRecoil(1)
 {
     SetVisible(TFALSE);
     Unk7F0C2134(0);
@@ -32,7 +32,7 @@ APropCrustyShell::APropCrustyShell()
 
 APropCrustyShell::~APropCrustyShell()
 {
-    delete m_pExplosion;
+    delete m_pPickupable;
 }
 
 void APropCrustyShell::ProcessParams(AEntityParams *a_pProperties)
@@ -42,7 +42,7 @@ void APropCrustyShell::ProcessParams(AEntityParams *a_pProperties)
     CreateCollision();
     SetState(STATE_Idle);
     SetVisible(TTRUE);
-    CreateExplosion();
+    CreatePickupable();
 }
 
 void APropCrustyShell::SetBBox(TVector4 a_vHalfSize)
@@ -59,7 +59,7 @@ void APropCrustyShell::Initialise(ACrustyArmoured *a_pOwner)
     CreateCollision();
     m_pOwner = a_pOwner;
     GetCollisionObject()->m_iUnk8C = 0;
-    CreateExplosion();
+    CreatePickupable();
     SetState(STATE_Free);
 }
 
@@ -68,7 +68,7 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
     if (a_bActive) {
         SetState(STATE_Idle);
         Unk7F0C2134(1);
-        m_pExplosion->ResetComponent();
+        m_pPickupable->ResetComponent();
         if (a_bHiding) {
             SetState(STATE_Hiding);
         } else {
@@ -95,9 +95,9 @@ void APropCrustyShell::CreateCollision()
     }
 }
 
-void APropCrustyShell::CreateExplosion()
+void APropCrustyShell::CreatePickupable()
 {
-    m_pExplosion = new TUnk7F11B5E0(this, 1.0f, 2, 1);
+    m_pPickupable = new APickupableComponent(this, 2, 1, 1.0f);
     m_oEffect.Initialize("Wpn_Expl_CrustyBoomerang");
 }
 
@@ -114,7 +114,7 @@ void APropCrustyShell::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPac
         break;
     case 14:
     case 24:
-        m_pExplosion->HandleEntityIO(a_pCaller, a_rcPacket);
+        m_pPickupable->HandleEntityIO(a_pCaller, a_rcPacket);
         break;
     }
 }
@@ -130,14 +130,14 @@ void APropCrustyShell::OnHit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
     } else if (GetState() == STATE_Idle || GetState() == STATE_Targeted) {
         m_pHitter = a_pCaller;
         SetState(STATE_Hit);
-        m_pExplosion->HandleEntityIO(a_pCaller, a_rcPacket);
+        m_pPickupable->HandleEntityIO(a_pCaller, a_rcPacket);
     }
 }
 
 void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
-    m_pExplosion->Tick(a_fDeltaTime);
+    m_pPickupable->Tick(a_fDeltaTime);
     switch (m_iUnk0C) {
     case STATE_Thrown: {
         TVector4 vGravity(0.0f, m_fGravity, 0.0f, 1.0f);
@@ -183,7 +183,7 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
         SetState(STATE_Free);
         break;
     }
-    if (m_pExplosion->m_iState == TUnk7F11B5E0::State_Done && GetState() != STATE_Exploding && GetState() != STATE_Free)
+    if (m_pPickupable->m_iState == APickupableComponent::STATE_Dropped && GetState() != STATE_Exploding && GetState() != STATE_Free)
         SetState(STATE_Triggered);
     m_oEffect.Update(a_fDeltaTime);
 }

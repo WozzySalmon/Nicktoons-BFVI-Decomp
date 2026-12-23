@@ -47,7 +47,7 @@ void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
             if (pPlayer->IsInUnk68State()) {
                 TObject *pProp = pPlayer->m_pUnk1B8;
                 if (pProp->IsA(&APropCatapult::ms_oClass))
-                    ((APropCatapult *)pProp)->Unk7F11DD1C();
+                    ((APropCatapult *)pProp)->Release();
             }
         }
         Damage(pEntity);
@@ -76,7 +76,7 @@ void AProjectileVortexOozeBall::OnHitPlayer(TUnk7F15C448Result *a_pHit)
             if (pPlayer->IsInUnk68State()) {
                 TObject *pProp = pPlayer->m_pUnk1B8;
                 if (pProp->IsA(&APropCatapult::ms_oClass))
-                    ((APropCatapult *)pProp)->Unk7F11DD1C();
+                    ((APropCatapult *)pProp)->Release();
             }
         }
         Damage(pEntity);

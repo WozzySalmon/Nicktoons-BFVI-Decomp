@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
+#include "game/APickupableComponent.h"
+#include "game/AShakerComponent.h"
 #include "game/AAIJumpTrajectory.h"
 #include "game/AAIMoveProbe.h"
 #include "game/AAINetwork.h"
@@ -30,10 +32,6 @@ void Unk7F07B410();
 // delete them.
 void Unk7F0BEBB0() __asm__("fn_7F0BEBB0");
 void Unk7F0BEC6C() __asm__("fn_7F0BEC6C");
-void Unk7F11B6B0() __asm__("fn_7F11B6B0");
-void fn_7F11B76C() __asm__("fn_7F11B76C");
-void Unk7F11C0FC() __asm__("fn_7F11C0FC");
-void fn_7F11C1B8() __asm__("fn_7F11C1B8");
 void Unk7F0FF248() __asm__("fn_7F0FF248");
 void Unk7F0FF398() __asm__("fn_7F0FF398");
 void Unk7F11FED8() __asm__("fn_7F11FED8");
@@ -65,8 +63,8 @@ void Unk7F0C6230()
     TINT iCellsZ = TMath::Round((fMax - fMin) / 16.0f);
     lbl_80135530->Unk7F0C69C8(pSystem, fMin, fMin, fMax, fMax, iCellsX, iCellsZ);
     Unk7F0BEBB0();
-    Unk7F11B6B0();
-    Unk7F11C0FC();
+    APickupableComponent::LoadData();
+    AShakerComponent::LoadData();
     ACharEntity::InitialiseStatic();
     Unk7F0FF248();
     new AProjectileManager();
@@ -108,8 +106,8 @@ void Unk7F0C647C()
     Unk7F12D1E0();
     Unk7F1360FC();
     Unk7F0BEC6C();
-    fn_7F11B76C();
-    fn_7F11C1B8();
+    APickupableComponent::UnloadData();
+    AShakerComponent::UnloadData();
     ACharEntity::DeinitialiseStatic();
     Unk7F0FF398();
     delete AAINetwork::ms_pSingleton;
