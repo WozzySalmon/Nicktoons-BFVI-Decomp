@@ -11,6 +11,13 @@ class AGameState : public TObject, public T2DList<AGameState>::Node {
     TDECLARE_CLASS();
 
 public:
+    // m_bUnk28
+    enum {
+        FLAG_Active = 1,
+        FLAG_Inserted = 2,
+        FLAG_Suspended = 4
+    };
+
     AGameState();
     virtual ~AGameState();
     virtual void Unk7F045AF8() {}
@@ -31,10 +38,35 @@ public:
     // Leaves the state on top of the stack.
     void Unk7F0457FC();
 
+    // Used by the stack: call the event when it is due.
+    void DoDeactivate() TSTRIPPED;
+    void DoRemoval() TSTRIPPED;
+    TUINT8 GetFlags() const TSTRIPPED;
+    TUINT8 GetFlags(TUINT8 a_uiMask) const TSTRIPPED;
+
     T2DList<AGameState> m_ChildStates; // 0xC
     TUnk7F009968 m_oUnk14;             // 0x14: the keyboard key it watches
     TINT m_iUnk24;                     // 0x24
     TUINT8 m_bUnk28;                   // 0x28
 };
+
+inline TUINT8 AGameState::GetFlags() const { return m_bUnk28; }
+inline TUINT8 AGameState::GetFlags(TUINT8 a_uiMask) const { return GetFlags() & a_uiMask; }
+
+inline void AGameState::DoDeactivate()
+{
+    if (GetFlags(FLAG_Active)) {
+        OnDeactivate();
+        m_bUnk28 &= ~FLAG_Active;
+    }
+}
+
+inline void AGameState::DoRemoval()
+{
+    if (GetFlags(FLAG_Inserted)) {
+        OnRemoval();
+        m_bUnk28 &= ~FLAG_Inserted;
+    }
+}
 
 #endif

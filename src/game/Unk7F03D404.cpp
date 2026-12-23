@@ -3,6 +3,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/TUnkStateMgr.h"
 #include "game/AConfirmLoadLevelState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk80135098.h"
@@ -14,17 +15,9 @@ public:
     static TClass ms_oClass;
 };
 
-// The stack of game states.
-class TUnk801351C8 {
-public:
-    AGameState *Unk7F04640C() __asm__("fn_7F04640C");
-    void Unk7F046234() __asm__("fn_7F046234");
-};
-
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk801351C8 *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AConfirmLoadLevelState::GetClass() const { return &ms_oClass; }
@@ -74,11 +67,11 @@ void AConfirmLoadLevelState::OnRemoval()
         pUnk->Unk7F08826C();
 
         // Leave every state above the game itself.
-        TUnk801351C8 *pStates = lbl_801351C8;
-        AGameState *pState = pStates->Unk7F04640C();
+        TUnkStateMgr *pStates = TUnkStateMgr::ms_pSingleton;
+        AGameState *pState = pStates->GetCurrentState();
         while (!pState->IsA(&AInGameState::ms_oClass)) {
-            pStates->Unk7F046234();
-            pState = pStates->Unk7F04640C();
+            pStates->PopCurrentState();
+            pState = pStates->GetCurrentState();
         }
         lbl_801352C8->Unk7F088770(m_oUnk15CC, 1);
         return;

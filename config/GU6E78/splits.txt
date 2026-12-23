@@ -560,11 +560,16 @@ game/Unk7F0451D4.cpp:
 	.bss        start:0x800CB738 end:0x800CB768
 	.sdata      start:0x801351BC end:0x801351C8 align:4
 
-game/Unk7F045B74.cpp:
-	.vmtext     start:0x7F045B74 end:0x7F047360
+game/TUnkStateMgr.cpp:
+	.vmtext     start:0x7F045B74 end:0x7F046C84
+	.rodata     start:0x8004AAF8 end:0x8004AB78
+	.sdata      start:0x801351C8 end:0x801351CC
+
+game/AArtMenuState.cpp:
+	.vmtext     start:0x7F046C84 end:0x7F047360
 	.ctors      start:0x7F1EB2D8 end:0x7F1EB2DC
 	.dtors      start:0x7F1EB828 end:0x7F1EB82C
-	.rodata     start:0x8004AAF8 end:0x8004AC58
+	.rodata     start:0x8004AB78 end:0x8004AC58
 	.bss        start:0x800CB768 end:0x800CB798
 
 game/Unk7F047360.cpp:

@@ -14,7 +14,6 @@
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 TDEFINE_CLASS(AFrontEndMovieState, AGameState, 0x10000, 4);
@@ -40,7 +39,7 @@ void AFrontEndMovieState::OnInsertion()
 
 void AFrontEndMovieState::OnRemoval()
 {
-    lbl_801351C8->fn_7F0460C0(new ASplashScreenState());
+    TUnkStateMgr::ms_pSingleton->PushState(new ASplashScreenState());
     AGameState::OnRemoval();
 }
 

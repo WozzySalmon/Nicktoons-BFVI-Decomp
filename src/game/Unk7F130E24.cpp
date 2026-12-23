@@ -17,7 +17,6 @@
 #include "game/TUnkStateMgr.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
 // The camera manager. As an array (like g_apPoolBlocks): the compiler then
 // keeps the read in Finish after the store before it, as in the original.
@@ -100,7 +99,7 @@ void APropWalkTo::Trigger()
 {
     APropTrigger::Trigger();
     if (m_bBlackOnTrigger) {
-        lbl_801351C8->Unk7F046638(1.0f);
+        TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
         ((AGameCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game])->m_iUnk300 = 1;
     }
     FindPlayers();

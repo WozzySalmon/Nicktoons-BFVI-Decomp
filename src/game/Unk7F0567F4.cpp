@@ -14,7 +14,6 @@
 #include "game/PoolBlocks.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *ACreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ACreateSaveGameMenuState::CreateTObject() { return (TObject *)new ACreateSaveGameMenuState(); }
@@ -44,7 +43,7 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         Unk7F056AB0();
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
         pSave->Unk24();
-        lbl_801351C8->fn_7F0460C0(pSave);
+        TUnkStateMgr::ms_pSingleton->PushState(pSave);
         break;
     }
     case 2:

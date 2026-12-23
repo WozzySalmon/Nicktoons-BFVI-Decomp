@@ -22,7 +22,6 @@
 #include "toshi/TStringManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TDEFINE_CLASS(APropHint, AProp, 0x10000, 16);
 
@@ -248,7 +247,7 @@ void APropHint::Unk7F0CBAC4(ABaseEntity *a_pEntity)
         TUnk7F0CB7D4::Unk7F0CBAC4(a_pEntity);
     } else {
         g_oTheApp.SetPaused(1);
-        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),
+        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),
                                                                            T2Locale::ms_pSingleton->GetString(50), &m_iAnswer, TTRUE));
         m_bAsking = TTRUE;
     }

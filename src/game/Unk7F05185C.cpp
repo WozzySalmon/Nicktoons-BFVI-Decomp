@@ -20,7 +20,6 @@ public:
 };
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *ASaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ASaveGameMenuState::CreateTObject() { return (TObject *)new ASaveGameMenuState(); }
@@ -50,13 +49,13 @@ void ASaveGameMenuState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0:
-        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     case 1:
-        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     case 2:
-        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     }
     ABaseMenuState::OnRemoval();

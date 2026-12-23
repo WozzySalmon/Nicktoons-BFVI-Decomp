@@ -7,7 +7,6 @@
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 class ACheckAutosaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -96,7 +95,7 @@ TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         ACheckAutosave *pAutosave = new ACheckAutosave(this);
         pAutosave->Unk21();
-        lbl_801351C8->fn_7F0460C0(pAutosave);
+        TUnkStateMgr::ms_pSingleton->PushState(pAutosave);
         break;
     }
     case 3:

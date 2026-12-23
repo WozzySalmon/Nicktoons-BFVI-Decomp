@@ -25,7 +25,6 @@ public:
 };
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
@@ -77,7 +76,7 @@ void AReturnToBaseCampState::OnRemoval()
         }
         pUnk->Unk7F08A550(pUnk->Unk7F08BEAC(), TNULL, 1, 0);
         pUnk->Unk7F08826C();
-        lbl_801351C8->Unk7F046234();
+        TUnkStateMgr::ms_pSingleton->PopCurrentState();
         lbl_801352C8->m_iUnk494 = 0;
         return;
     }

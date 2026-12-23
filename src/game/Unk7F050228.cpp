@@ -100,7 +100,6 @@ public:
     TUINT8 m_aUnkPad[0x8];
 };
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 inline TSingleton<TUnk7F05023C>::TSingleton() { ms_pSingleton = static_cast<TUnk7F05023C *>(this); }
@@ -473,7 +472,7 @@ void fn_7F050AAC(TINT a_iId)
 void ABaseMenuState::Unk7F050CE4(TINT a_iUnk)
 {
     m_iUnk15C8 = a_iUnk;
-    lbl_801351C8->fn_7F0460C0(this);
+    TUnkStateMgr::ms_pSingleton->PushState(this);
 }
 
 void TUnk7F05023C::Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8)

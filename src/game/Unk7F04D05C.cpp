@@ -35,7 +35,6 @@ public:
 };
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AFailedAutosaveMenuState::GetClass() const { return &ms_oClass; }
 TObject *AFailedAutosaveMenuState::CreateTObject() { return (TObject *)new AFailedAutosaveMenuState(); }
@@ -69,7 +68,7 @@ void AFailedAutosaveMenuState::OnRemoval()
     case 0: {
         ASyncAutosaveState *pState = new ASyncAutosaveState();
         pState->Unk16();
-        lbl_801351C8->fn_7F0460C0(pState);
+        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)pState);
         break;
     }
     case 1: {

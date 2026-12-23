@@ -19,7 +19,6 @@ public:
 };
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 TClass *AInGameMenuState::GetClass() const { return &ms_oClass; }
@@ -51,5 +50,5 @@ void AInGameMenuState::OnRemoval()
     lbl_80135098->Unk7F00A374(2);
     ABaseMenuState::OnRemoval();
     if (m_iUnk159C == 0)
-        lbl_801351C8->Unk7F046234();
+        TUnkStateMgr::ms_pSingleton->PopCurrentState();
 }

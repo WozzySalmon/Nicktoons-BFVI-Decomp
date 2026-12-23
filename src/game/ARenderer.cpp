@@ -40,7 +40,6 @@ extern "C" void fn_7F024478();
 void fn_7F0907A8() __asm__("fn_7F0907A8");
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TModelManager *lbl_80135124;
 extern TINT lbl_80135128;            // the models drawn in this frame
 extern AModelInstance *lbl_80135130; // the one to draw later
@@ -346,7 +345,7 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
 
     AMaterialManager::ms_pSingleton->m_uiFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
     AMaterialManager::ms_pSingleton->m_fTime = a_fDeltaTime;
-    lbl_801351C8->Unk7F04640C()->Unk7F045AF8();
+    TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
     if (lbl_80135240)
         lbl_80135240->Unk7F0730CC(14.0f);
     if (IsCreated(lbl_80135124))
@@ -372,7 +371,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
             lbl_80135130 = TNULL;
             lbl_80135124->Unk7F025FCC();
         }
-        lbl_801351C8->Unk7F04640C()->Unk7F045AF8();
+        TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
         fn_7F0907A8();
         if (IsCreated(lbl_801352EC))
             lbl_801352EC->Unk7F08E2F4();

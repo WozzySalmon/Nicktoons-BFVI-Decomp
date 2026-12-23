@@ -3,10 +3,10 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
+#include "game/TUnkStateMgr.h"
 #include "game/TUnk80135098.h"
 #include "game/ABaseMenuState.h"
 
-extern void *lbl_801351C8 __asm__("lbl_801351C8");
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
 TINT fn_7F089E9C(void *a_pUnk) __asm__("fn_7F089E9C");
@@ -14,7 +14,6 @@ TINT fn_7F08A040(void *a_pUnk) __asm__("fn_7F08A040");
 void fn_7F08A7E8(void *a_pUnk, TINT a_iArg) __asm__("fn_7F08A7E8");
 void fn_7F08826C(void *a_pUnk) __asm__("fn_7F08826C");
 void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__12TUnk7F05023Cii");
-void fn_7F046234(void *a_pUnk) __asm__("fn_7F046234");
 
 struct TUnk7F065C84 {
     TUINT8 m_aUnk00[0x4];
@@ -102,7 +101,7 @@ void AInGameQuitState::OnRemoval()
         fn_7F08A7E8(pUnk, 0);
         fn_7F08826C(pUnk);
         ABaseMenuState::OnRemoval();
-        fn_7F046234(lbl_801351C8);
+        TUnkStateMgr::ms_pSingleton->PopCurrentState();
         lbl_801352C8->m_iUnk494 = 0;
         return;
     }

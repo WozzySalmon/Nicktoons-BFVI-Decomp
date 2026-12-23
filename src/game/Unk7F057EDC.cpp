@@ -14,7 +14,6 @@
 #include "game/PoolBlocks.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *APreNewGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *APreNewGameMenuState::CreateTObject() { return (TObject *)new APreNewGameMenuState(); }
@@ -41,7 +40,7 @@ TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             pLoad->Unk25();
         else
             pLoad->Unk23();
-        lbl_801351C8->fn_7F0460C0(pLoad);
+        TUnkStateMgr::ms_pSingleton->PushState(pLoad);
         return TFALSE;
     }
     return TTRUE;

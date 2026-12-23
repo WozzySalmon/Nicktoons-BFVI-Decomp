@@ -7,6 +7,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TTRB.h"
+#include "game/AGameState.h"
+#include "game/TUnkStateMgr.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F081F48.h"
 #include "game/ACollisionFunctor.h"
@@ -103,13 +105,6 @@ public:
     const TCHAR *m_pUnk10;
 };
 
-class TUnk7F04640CManager {
-public:
-    TObject *fn_7F04640C() __asm__("fn_7F04640C");
-    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
-};
-
-extern TUnk7F04640CManager *lbl_801351C8;
 
 class AEndLevelWaitState {
 public:
@@ -274,7 +269,7 @@ void TUnk7F086C1C::Unk7F087DE8(TFLOAT a_fDeltaTime)
     Unk7F08C1B0();
     if (m_oUnk418.Length() <= 0)
         return;
-    if (lbl_801351C8->fn_7F04640C()->IsA(&AInGameState::ms_oClass)) {
+    if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
         Unk7F0894AC(m_oUnk418, 0);
         m_oUnk418 = lbl_8005429C;
     }
@@ -302,7 +297,7 @@ void TUnk7F086C1C::Unk7F088770(TString8 &a_rString, TINT a_iValue)
         AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
         pState->Unk7F03DEC4(2);
         pState->Unk7F03DED4(a_rString.m_pBuffer, a_iValue);
-        lbl_801351C8->fn_7F0460C0(pState);
+        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)pState);
     } else {
         Unk7F08BC3C(a_rString.m_pBuffer, a_iValue);
     }
@@ -353,13 +348,13 @@ void TUnk7F086C1C::Unk7F08BAE8()
 void TUnk7F086C1C::Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue)
 {
     if (a_iValue == 1) {
-        if (lbl_801351C8->fn_7F04640C()->IsA(&AInGameState::ms_oClass)) {
+        if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
             Unk7F0897B8();
             return;
         }
     }
     ALoadLevelState *pState = new (g_apPoolBlocks[0]) ALoadLevelState(a_pArg->m_pUnk10);
-    lbl_801351C8->fn_7F0460C0(pState);
+    TUnkStateMgr::ms_pSingleton->PushState((AGameState *)pState);
 }
 
 void Unk7F08C204()

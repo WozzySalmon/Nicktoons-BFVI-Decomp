@@ -1,32 +1,65 @@
 #ifndef GAME_TUNKSTATEMGR_H
 #define GAME_TUNKSTATEMGR_H
 
-#include "toshi/Defines.h"
+#include "game/TUnkSingletonBase.h"
+#include "toshi/T2Vector.h"
 
 class AGameState;
+class TUnk7F18DC14;
 
-// The stack of game states (0x64 bytes), kept in lbl_801351C8. Code in
-// game/Unk7F045B74.cpp.
-class TUnkStateMgr {
+// The stack of game states (0x64 bytes), kept in lbl_801351C8. It also fades
+// the screen and shows the black bars of the cut scenes. Code in
+// game/TUnkStateMgr.cpp.
+class TUnkStateMgr : public TUnkSingletonBase<TUnkStateMgr> {
 public:
-    TUnkStateMgr() __asm__("fn_7F045B74");
+    typedef T2Vector<AGameState *, 10> States;
+
+    TUnkStateMgr();
     virtual ~TUnkStateMgr();
 
-    void Create() __asm__("fn_7F045BEC");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F045EF4");
-    void Unk7F045FF4() __asm__("fn_7F045FF4");
-    void Unk7F046434() __asm__("fn_7F046434");
-    void Unk7F04676C() __asm__("fn_7F04676C");
-    void fn_7F0460C0(void *a_pState) __asm__("fn_7F0460C0");
-    void Unk7F046234() __asm__("fn_7F046234");
-    AGameState *Unk7F04640C() __asm__("fn_7F04640C");
-    void Unk7F046518(TBOOL a_bUnk) __asm__("fn_7F046518");
-    void Unk7F046638(TFLOAT a_fUnk) __asm__("fn_7F046638");
-    void Unk7F04686C(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F04686C");
-    void Unk7F0465E4(TFLOAT a_fValue) __asm__("fn_7F0465E4");
-    TBOOL Unk7F046690() __asm__("fn_7F046690");
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TUINT8 m_aUnk00[0x60];
+    // Makes the elements, and the first state.
+    void Create();
+    void Update(TFLOAT a_fDeltaTime);
+    // Takes the last state and the elements away.
+    void Destroy();
+
+    void PushState(AGameState *a_pState);
+    void PopCurrentState();
+    void PopState(AGameState *a_pState);
+    AGameState *GetCurrentState();
+    // All but the first state.
+    void PopAllStates();
+
+    void SetFadeVisible(TBOOL a_bVisible);
+    void SetFadeAlpha(TFLOAT a_fAlpha);
+    TFLOAT GetFadeAlpha();
+    void FadeOut(TFLOAT a_fDuration);
+    void FadeIn(TFLOAT a_fDuration);
+    TBOOL IsFading();
+    void UpdateFade(TFLOAT a_fDeltaTime);
+    void DestroyElements();
+
+    // The black bars, which move in or out in a_fDuration.
+    void ShowBars(TBOOL a_bShow, TFLOAT a_fDuration);
+    void UpdateBars(TFLOAT a_fDeltaTime);
+
+    static TUnkStateMgr *ms_pSingleton __asm__("lbl_801351C8");
+
+    States m_vStates;            // 0x4
+    TBOOL m_bPushing;            // 0x30
+    TFLOAT m_fFadeTime;          // 0x34
+    TFLOAT m_fFadeDuration;      // 0x38: 0.0f when it doesn't fade
+    TBOOL m_bFadeOut;            // 0x3C
+    TUnk7F18DC14 *m_pFade;       // 0x40
+    TFLOAT m_fBarsTime;          // 0x44
+    TFLOAT m_fBarsDuration;      // 0x48: 0.0f when they don't move
+    TBOOL m_bShowBars;           // 0x4C
+    TUnk7F18DC14 *m_pTopBar;     // 0x50
+    TUnk7F18DC14 *m_pBottomBar;  // 0x54
+    TFLOAT m_fTopBarHeight;      // 0x58
+    TFLOAT m_fBottomBarHeight;   // 0x5C
 };
 
 #endif

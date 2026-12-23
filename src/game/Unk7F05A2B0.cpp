@@ -22,7 +22,6 @@ extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 class ABonusLevelResultsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -185,7 +184,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 AConfirmationState *pState =
                     new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
                                                                T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
-                lbl_801351C8->fn_7F0460C0(pState);
+                TUnkStateMgr::ms_pSingleton->PushState(pState);
             }
             for (TINT i = 0; i < NUM_PLAYERS; i++)
                 m_aPlayers[i].m_oRounds.fn_7F05CF2C();

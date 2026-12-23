@@ -15,7 +15,6 @@
 #include "game/TUnkStateMgr.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 class InGameOptionsTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -192,7 +191,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.Unk7F06BF5C(TFALSE);
         InGameOptionsTrySavingState *pState = new InGameOptionsTrySavingState(this);
         pState->Unk17();
-        lbl_801351C8->fn_7F0460C0(pState);
+        TUnkStateMgr::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
     m_oUnk15A0.Unk7F008E50(a_fDeltaTime);

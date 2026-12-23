@@ -40,7 +40,6 @@ public:
 };
 
 extern TINT lbl_80135304 __asm__("lbl_80135304");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TDEFINE_CLASS(APlayerDeathState, AGameState, 0x10000, 4);
@@ -54,8 +53,8 @@ APlayerDeathState::~APlayerDeathState() {}
 
 void APlayerDeathState::OnInsertion()
 {
-    lbl_801351C8->Unk7F046518(TTRUE);
-    lbl_801351C8->Unk7F0465E4(m_fFadeTime);
+    TUnkStateMgr::ms_pSingleton->SetFadeVisible(TTRUE);
+    TUnkStateMgr::ms_pSingleton->FadeOut(m_fFadeTime);
     m_iState = State_FadingOut;
     m_fTime = 0.0f;
     AGameState::OnInsertion();
@@ -63,7 +62,7 @@ void APlayerDeathState::OnInsertion()
 
 void APlayerDeathState::OnRemoval()
 {
-    lbl_801351C8->Unk7F046518(TFALSE);
+    TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
     m_iState = State_Done;
     AGameState::OnRemoval();
 }
@@ -92,7 +91,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = State_FadingIn;
             m_fTime = 0.0f;
             m_oText.RemoveSelf();
-            lbl_801351C8->Unk7F046638(1.0f);
+            TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
             lbl_80135304 = 2;
         }
         break;

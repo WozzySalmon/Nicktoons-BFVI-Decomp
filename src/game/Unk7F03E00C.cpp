@@ -28,7 +28,6 @@ public:
 };
 
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
 class AFlythroughState : public AGameState {
@@ -71,11 +70,11 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     case 0:
         if (!lbl_80135134->m_pCamera->IsAnimating()) {
             m_iState = 1;
-            lbl_801351C8->Unk7F0465E4(1.0f);
+            TUnkStateMgr::ms_pSingleton->FadeOut(1.0f);
         }
         break;
     case 1:
-        if (!lbl_801351C8->Unk7F046690()) {
+        if (!TUnkStateMgr::ms_pSingleton->IsFading()) {
             m_iState = 2;
             return TTRUE;
         }
@@ -84,10 +83,10 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    if ((lbl_80135098->Unk7F00A960(0x20) == 1 && !lbl_801351C8->Unk7F046690()) ||
+    if ((lbl_80135098->Unk7F00A960(0x20) == 1 && !TUnkStateMgr::ms_pSingleton->IsFading()) ||
         (m_iState != 1 && m_iUnk3C == 1)) {
         lbl_80135134->m_pCamera->StopAnimation();
-        lbl_801351C8->Unk7F0465E4(1.0f);
+        TUnkStateMgr::ms_pSingleton->FadeOut(1.0f);
         m_iState = 1;
         m_iUnk3C = 0;
     }
@@ -108,11 +107,11 @@ void AFlythroughState::OnInsertion()
 {
     lbl_80135134->Unk7F029DD0(1);
     lbl_80135134->Unk7F029DBC()->PlayAnimation(m_oAnimation.m_pBuffer);
-    lbl_801351C8->Unk7F046638(1.0f);
+    TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
     lbl_80135560->Unk7F0D7094(1);
     lbl_80135098->Unk7F00A374(3);
     Unk7F18C6E4(lbl_80135764 & ~1);
-    lbl_801351C8->Unk7F04686C(1, 0.0f);
+    TUnkStateMgr::ms_pSingleton->ShowBars(1, 0.0f);
     AGameState::OnInsertion();
 }
 
@@ -122,8 +121,8 @@ void AFlythroughState::OnRemoval()
     lbl_80135560->Unk7F0D7094(0);
     lbl_80135098->Unk7F00A374(2);
     Unk7F18C6E4(lbl_80135764 | 1);
-    lbl_801351C8->Unk7F04686C(0, 0.0f);
-    lbl_801351C8->Unk7F046638(0.5f);
+    TUnkStateMgr::ms_pSingleton->ShowBars(0, 0.0f);
+    TUnkStateMgr::ms_pSingleton->FadeIn(0.5f);
     AGameState::OnRemoval();
 }
 

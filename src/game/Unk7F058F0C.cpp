@@ -9,7 +9,6 @@
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *APreLoadGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *APreLoadGameMenuState::CreateTObject() { return (TObject *)new APreLoadGameMenuState(); }
@@ -34,7 +33,7 @@ TBOOL APreLoadGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         AFrontEndLoadGameLoad *pLoad = new AFrontEndLoadGameLoad(this, m_pFile);
         pLoad->Unk22();
-        lbl_801351C8->fn_7F0460C0(pLoad);
+        TUnkStateMgr::ms_pSingleton->PushState(pLoad);
         break;
     }
     case 3:

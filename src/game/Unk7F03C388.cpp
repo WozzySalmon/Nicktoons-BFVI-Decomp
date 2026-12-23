@@ -1,6 +1,7 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/TUnkStateMgr.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk7F00C870.h"
@@ -167,7 +168,6 @@ public:
 
 extern TUnk7F067140 *lbl_80135224;
 extern ATextureLibrary *lbl_80135190;
-extern void *lbl_801351C8;
 extern TUnk80135134 *lbl_80135134;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F05023C *lbl_801351E8;
@@ -188,7 +188,6 @@ void fn_7F0664BC() __asm__("fn_7F0664BC");
 void fn_7F07E308() __asm__("fn_7F07E308");
 
 void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("fn_7F067474");
-void fn_7F0460C0(void *a_pController, void *a_pState) __asm__("fn_7F0460C0");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
 TObject *AAppInitState::CreateTObject() { return (TObject *)new AAppInitState(); }
@@ -299,15 +298,15 @@ void AAppInitState::OnRemoval()
     AGameState::OnRemoval();
 
     if (g_oTheApp.m_bModelView != 0)
-        fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) TUnk7F04229C());
+        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F04229C());
     else
-        fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) AFrontEndMovieState());
+        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AFrontEndMovieState());
 
     ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(g_oTheApp.m_pUnk28, 1);
     pState->Unk27();
-    fn_7F0460C0(lbl_801351C8, pState);
+    TUnkStateMgr::ms_pSingleton->PushState(pState);
 
-    fn_7F0460C0(lbl_801351C8, new (g_apPoolBlocks[0]) AHealthMenuState());
+    TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AHealthMenuState());
 }
 
 TFLOAT AAppInitState::UnkStripped() { return -1.0f; }

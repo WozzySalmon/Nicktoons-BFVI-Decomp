@@ -15,8 +15,14 @@ public:
     void Unk7F08E2F4() __asm__("fn_7F08E2F4");
     TBOOL Unk7F08DA74() __asm__("fn_7F08DA74");
 
-    TUINT8 m_aUnk0000[0xC47C];
+    TBOOL IsUnkC45C() const TSTRIPPED;
+
+    TUINT8 m_aUnk0000[0xC45C];
+    TINT m_iUnkC45C; // 0xC45C
+    TUINT8 m_aUnkC460[0x1C];
 };
+
+inline TBOOL TUnk801352EC::IsUnkC45C() const { return m_iUnkC45C != 0; }
 
 extern TUnk801352EC *lbl_801352EC __asm__("lbl_801352EC");
 

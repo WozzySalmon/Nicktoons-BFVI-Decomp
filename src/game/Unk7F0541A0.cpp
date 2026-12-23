@@ -25,7 +25,6 @@ public:
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AAct1MenuState::GetClass() const { return &ms_oClass; }
 TObject *AAct1MenuState::CreateTObject() { return (TObject *)new AAct1MenuState(); }
@@ -105,7 +104,7 @@ TBOOL AAct1MenuState::Unk7F054654()
     if (Unk7F045174() == 0x17) {
         bLeft = TTRUE;
         ABaseMenuState::OnRemoval();
-        lbl_801351C8->Unk7F046234();
+        TUnkStateMgr::ms_pSingleton->PopCurrentState();
     }
     return bLeft;
 }

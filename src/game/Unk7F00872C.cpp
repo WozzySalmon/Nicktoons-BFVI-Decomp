@@ -22,7 +22,6 @@
 extern TUnk800AEA30 g_aPoolAllocators[2] __asm__("lbl_800ADA48");
 extern T2Allocator *(*lbl_801356E4)();
 extern T2Allocator *(*lbl_801356EC)();
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 void CreatePool(TINT a_iPool);
 void Unk7F004100() __asm__("fn_7F004100"); // exits
@@ -92,7 +91,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     m_pStates->Create();
     m_bCreated = TTRUE;
     new TUnk80135134();
-    lbl_801351C8->fn_7F0460C0(new AAppInitState());
+    TUnkStateMgr::ms_pSingleton->PushState(new AAppInitState());
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     return TApplication::OnCreate(argc, argv);

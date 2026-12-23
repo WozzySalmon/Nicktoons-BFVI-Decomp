@@ -21,7 +21,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropHUBBuilding : public AProp {
@@ -156,7 +155,7 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     if (a_rPacket.m_iUnk0 != 2)
         return;
 
-    lbl_801351C8->Unk7F04640C();
+    TUnkStateMgr::ms_pSingleton->GetCurrentState();
     TString8 strLevel;
     switch (m_iInteractionType) {
     case 0: strLevel = "BON1"; break;
@@ -185,14 +184,14 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     }
     case INTERACTIONTYPE_Trophies:
         g_oTheApp.SetPaused(1);
-        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) ATrophyViewerState());
+        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());
         return;
     default:
         return;
     }
     TString8 &rLevel = strLevel;
     g_oTheApp.SetPaused(1);
-    lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rLevel.m_pBuffer));
+    TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rLevel.m_pBuffer));
 }
 
 void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)

@@ -12,7 +12,6 @@
 #include "game/PoolBlocks.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AVideoMenuState::GetClass() const { return &ms_oClass; }
 TObject *AVideoMenuState::CreateTObject() { return (TObject *)new AVideoMenuState(); }
@@ -61,7 +60,7 @@ void AVideoMenuState::OnRemoval()
         pMenu->m_iUnk15C8 = 0x12;
         TString8 strName(s_aszMovies[m_iUnk159C]);
         TStringManager::String8Copy(szName, strName.GetBuffer(), sizeof(m_szUnk15CC));
-        lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AMovieState(szName, 1, 0, pMenu));
+        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szName, 1, 0, pMenu));
         break;
     }
     default:

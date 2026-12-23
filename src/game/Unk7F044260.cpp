@@ -21,7 +21,6 @@
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 class T2GUIFont;
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
@@ -112,7 +111,7 @@ void TUnk7F044260::OnRemoval()
     m_oPanel.RemoveSelf();
     m_oText.RemoveSelf();
     AGameState::OnRemoval();
-    lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) TUnk7F043934());
+    TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F043934());
 }
 
 void TUnk7F044260::OnActivate()

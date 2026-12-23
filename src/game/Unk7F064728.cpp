@@ -17,7 +17,6 @@
 #include "toshi/TUtil.h"
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 class CheatTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -159,7 +158,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             return TTRUE;
         CheatTrySavingState *pState = new CheatTrySavingState(this);
         pState->Unk17();
-        lbl_801351C8->fn_7F0460C0(pState);
+        TUnkStateMgr::ms_pSingleton->PushState(pState);
         m_iSaveState = 2;
         return TFALSE;
     }

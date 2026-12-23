@@ -63,7 +63,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUnk7F173460.h"
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
@@ -127,8 +126,8 @@ void Unk7F004100()
 
 void AApplication::Exit(TBOOL a_bToMenu)
 {
-    if (IsCreated(lbl_801351C8) && lbl_801351C8->Unk7F04640C()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
-        ((SaveLoadSKU *)lbl_801351C8->Unk7F04640C())->CancelJob();
+    if (IsCreated(TUnkStateMgr::ms_pSingleton) && TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
+        ((SaveLoadSKU *)TUnkStateMgr::ms_pSingleton->GetCurrentState())->CancelJob();
     } else {
         if (IsCreated(AAutosaveManager::GetSingleton())) {
             TINT iState = AAutosaveManager::GetSingleton()->m_eState;
@@ -217,7 +216,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 m_pStates->Update(a_fDeltaTime);
             UpdateSound(a_fDeltaTime);
         } else {
-            AGameState *pState = m_pStates->Unk7F04640C();
+            AGameState *pState = m_pStates->GetCurrentState();
             // Some states go on while the game is paused.
             if (pState != TNULL && pState->Unk7F045AFC()) {
                 m_pStates->Update(a_fDeltaTime);
@@ -273,7 +272,7 @@ TBOOL AApplication::OnDestroy()
         fn_7F066510();
         lbl_80135224->Unk7F0674FC(0);
         lbl_80135224->Unk7F0674FC(1);
-        m_pStates->Unk7F04676C();
+        m_pStates->DestroyElements();
         delete lbl_8013523C;
         delete TUnk7F05023C::ms_pSingleton;
         delete lbl_80135224;
@@ -288,8 +287,8 @@ TBOOL AApplication::OnDestroy()
             delete TUnk7F086D6C::ms_pSingleton;
         }
         if (m_pStates != TNULL) {
-            m_pStates->Unk7F046434();
-            m_pStates->Unk7F045FF4();
+            m_pStates->PopAllStates();
+            m_pStates->Destroy();
             delete m_pStates;
             m_pStates = TNULL;
         }

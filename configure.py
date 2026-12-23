@@ -605,6 +605,8 @@ config.libs = [
             Object(Matching, "game/Unk7F043934.cpp"),
             Object(Matching, "game/Unk7F043B3C.cpp"),
             Object(Matching, "game/Unk7F0451D4.cpp"),
+            Object(Matching, "game/TUnkStateMgr.cpp"),
+            Object(Matching, "game/AArtMenuState.cpp"),
             Object(Matching, "game/Unk7F047360.cpp"),
             Object(Matching, "game/Unk7F04872C.cpp"),
             Object(NonMatching, "game/Unk7F0492D8.cpp"),

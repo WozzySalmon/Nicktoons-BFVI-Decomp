@@ -30,7 +30,6 @@ struct TCutsceneData {
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TCutsceneData *lbl_801351D0 __asm__("lbl_801351D0");
 extern TTRB *lbl_801351D4 __asm__("lbl_801351D4");
@@ -91,7 +90,7 @@ void ACutSceneBrowserState::OnInsertion()
 
 TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801351C8->Unk7F04640C() == this) {
+    if (TUnkStateMgr::ms_pSingleton->GetCurrentState() == this) {
         m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
         if (m_iUnk15C0 == 0) {
             if (m_oUnk15A0.Unk7F0097D0(0) != 0) {
@@ -127,7 +126,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
                     }
                 }
             }
-            lbl_801351C8->fn_7F0460C0(new (g_apPoolBlocks[0]) AMovieState(szMovie, 1, 0, TNULL));
+            TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szMovie, 1, 0, TNULL));
         }
     }
     return AGameState::OnUpdate(a_fDeltaTime);

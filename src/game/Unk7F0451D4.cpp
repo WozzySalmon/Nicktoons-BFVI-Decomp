@@ -11,7 +11,6 @@
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
 TClass *AGameState::GetClass() const { return &ms_oClass; }
 TObject *AGameState::CreateTObject() { return (TObject *)new AGameState(); }
@@ -109,7 +108,7 @@ void AGameState::OnSuspend()
         it->OnDeactivate();
 }
 
-void AGameState::Unk7F0457FC() { lbl_801351C8->Unk7F046234(); }
+void AGameState::Unk7F0457FC() { TUnkStateMgr::ms_pSingleton->PopCurrentState(); }
 
 void AGameState::OnActivate()
 {
