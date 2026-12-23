@@ -4,6 +4,16 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F07B414.h"
 
+// The linker left these functions out; only their constants are left of them.
+static TSTRIPPED void TUnk7F07B414_Stripped1(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped2(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped3(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped4(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped5(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped6(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped7(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TUnk7F07B414_Stripped8(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
+
 TUnk7F07B414::TUnk7F07B414()
     : m_oFree(-1), m_oInUse(-1)
 {

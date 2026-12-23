@@ -1,5 +1,5 @@
-// Registers class AOBBTests.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F085F78-0x7F086C1C: AOBBTests, tests of turned boxes. Only one test is
+// left in the game.
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
@@ -14,14 +14,6 @@ extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern const TFLOAT lbl_80136CAC;
 
 extern TUnk7F07DB04 *lbl_80135258;
-
-class TUnk7F086BAC : public TUnk7F07A97C {
-public:
-    TUnk7F086BAC(void *a_pUnk) : m_pUnk4(a_pUnk) {}
-    virtual TBOOL Unk6(void *a_pUnk);
-
-    void *m_pUnk4;
-};
 
 TINT fn_7F07C420(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
                  const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
@@ -38,6 +30,14 @@ public:
     void Unk7F086204();
 
     TUnk7F082750 *m_pUnk;
+};
+
+class TUnk7F086BAC : public TUnk7F07A97C {
+public:
+    TUnk7F086BAC(void *a_pUnk) : m_pUnk4(a_pUnk) {}
+    virtual TBOOL Unk6(void *a_pUnk);
+
+    void *m_pUnk4;
 };
 
 TClass *AOBBTests::GetClass() const { return &ms_oClass; }
@@ -61,6 +61,102 @@ AOBBTests::~AOBBTests()
 {
     RemoveNode(m_pUnk);
     delete m_pUnk;
+}
+
+// The linker left these functions out; only their constants are left of them.
+static TSTRIPPED void AOBBTests_Stripped1(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 2.0f;
+    a_pOut[1] = 0.0f;
+    a_pOut[2] = 1.0f;
+    a_pOut[3] = -1.0f;
+    a_pOut[4] = 1.1f;
+    a_pOut[5] = -1.1f;
+    a_pOut[6] = -2.0f;
+    a_pOut[7] = 0.25f;
+    a_pOut[8] = 100.0f;
+    a_pOut[9] = -25.0f;
+    a_pOut[10] = 33.0f;
+}
+
+static TSTRIPPED void AOBBTests_Stripped2(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 1.0f;
+    a_pOut[1] = 2.0f;
+    a_pOut[2] = 0.0f;
+    a_pOut[3] = -1.0f;
+    a_pOut[4] = 1.1f;
+    a_pOut[5] = -1.1f;
+    a_pOut[6] = -2.0f;
+    a_pOut[7] = 0.25f;
+}
+
+static TSTRIPPED void AOBBTests_Stripped3(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 0.25f;
+    a_pOut[1] = 0.0f;
+    a_pOut[2] = 1.0f;
+    a_pOut[3] = 2.0f;
+    a_pOut[4] = 0.1f;
+    a_pOut[5] = 0.125f;
+    a_pOut[6] = 0.7f;
+    a_pOut[7] = 0.5f;
+    a_pOut[8] = 100.0f;
+}
+
+static TSTRIPPED void AOBBTests_Stripped4(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 1.0f;
+    a_pOut[1] = 0.25f;
+    a_pOut[2] = 2.0f;
+    a_pOut[3] = 0.1f;
+    a_pOut[4] = 0.125f;
+    a_pOut[5] = 0.0f;
+    a_pOut[6] = 0.7f;
+    a_pOut[7] = 0.5f;
+}
+
+static TSTRIPPED void AOBBTests_Stripped5(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 2.0f;
+    a_pOut[1] = 0.0f;
+    a_pOut[2] = 0.5f;
+    a_pOut[3] = 1.45f;
+    a_pOut[4] = -1.45f;
+    a_pOut[5] = 1.55f;
+    a_pOut[6] = -1.55f;
+    a_pOut[7] = 0.25f;
+    a_pOut[8] = 1.5f;
+    a_pOut[9] = 0.48f;
+    a_pOut[10] = 33.0f;
+    a_pOut[11] = 66.0f;
+    a_pOut[12] = 99.0f;
+}
+
+static TSTRIPPED void AOBBTests_Stripped6(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 0.0f;
+    a_pOut[1] = 2.0f;
+    a_pOut[2] = 0.5f;
+    a_pOut[3] = 1.45f;
+    a_pOut[4] = -1.45f;
+    a_pOut[5] = 1.55f;
+    a_pOut[6] = -1.55f;
+    a_pOut[7] = 0.25f;
+    a_pOut[8] = 1.5f;
+    a_pOut[9] = 0.48f;
+}
+
+static TSTRIPPED void AOBBTests_Stripped7(TFLOAT *a_pOut)
+{
+    a_pOut[0] = 0.0f;
+    a_pOut[1] = 0.25f;
+    a_pOut[2] = 2.0f;
+    a_pOut[3] = 3.0f;
+    a_pOut[4] = 1.0f;
+    a_pOut[5] = -1.0f;
+    a_pOut[6] = 0.5f;
+    a_pOut[7] = -3.0f;
 }
 
 void AOBBTests::Unk7F086204()
@@ -124,6 +220,11 @@ void AOBBTests::Unk7F086204()
                     0x27);
     }
 }
+static TSTRIPPED void AOBBTests_Stripped8(TFLOAT *a_pOut)
+{
+    a_pOut[0] = -1.0f;
+}
+
 TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateTObject, AOBBTests::CreateTObjectInPlace,
                        AOBBTests::InitialiseClass, AOBBTests::DeinitialiseClass, 0x0,
                        sizeof(AOBBTests), 4);
