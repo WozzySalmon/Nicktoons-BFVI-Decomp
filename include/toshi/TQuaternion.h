@@ -71,6 +71,10 @@ public:
     // call passes the same quaternion as output and start and forms the
     // end's address at the call, as an inline wrapper does.
     void Slerp(const TQuaternion &a_rEnd, TFLOAT a_fProgress) { Slerp(*this, *this, a_rEnd, a_fProgress); }
+    // The same for Nlerp, as TVector3's Lerp: TSkeletonInstance::UpdateState
+    // keeps this quaternion's address in a register, as an inline call does.
+    void Nlerp(const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress) { Nlerp(*this, a_rStart, a_rEnd, a_fProgress); }
+    void Nlerp(const TQuaternion &a_rEnd, TFLOAT a_fProgress) { Nlerp(*this, *this, a_rEnd, a_fProgress); }
     // Reads a matrix and writes a quaternion (TMatrix44::Unk7F293890 in
     // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
     void Unk7F293890(const TMatrix44 &a_rMatrix);

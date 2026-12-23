@@ -1331,3 +1331,18 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   key-library pointers) took the function from 124 differing
   instructions to a match. `tools/varmerge.py` tries the same for names
   sibling blocks declare.
+
+### One variable for two loops
+
+`TSkeletonInstance::UpdateState` (`game/Unk7F179638`) has two loops over the
+bones. With `for (TINT i ...)` and a loop-local `TSkeletonBone *pBone` in each,
+the code was the same but the saved registers and stack slots were permuted.
+The original declares `i`, `pBone` and `iBoneCount` once for the function: one
+pseudo register with the summed uses and life of both loops, so another
+priority. Sign to look for: the same value sits in the same saved register in
+both loops. `tools/regprio.py SRC FUNC` prints the priorities.
+
+An address passed as `&var` when `var` is the frame's first local (offset 0)
+never gets a register of its own; if the original keeps it in one
+(`addi r30,r1,8` used twice), the call went through an inline function with a
+reference or `this` (`rotation.Nlerp(from, to, t)`).

@@ -7,6 +7,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2RedBlackTree.h"
 #include "toshi/TThread.h"
+#include "game/TUnk80196104.h"
 
 struct ASoundBankEntry {
     TUINT32 m_uiFlags; // 0x0
@@ -20,14 +21,7 @@ public:
     void Unk7F18EDCC() __asm__("fn_7F18EDCC");
 };
 
-class TUnk80196104 {
-public:
-    void Unk7F1794D0(TBOOL a_bFlag) __asm__("fn_7F1794D0");
-};
-
 extern TUnk7F28E5DC *lbl_80135778 __asm__("lbl_80135778");
-
-extern TUnk80196104 *lbl_801356F0 __asm__("lbl_801356F0");
 
 TINT Unk7F1AD210(TINT a_iFSB) __asm__("fn_7F1AD210");
 
@@ -149,7 +143,7 @@ TINT ASoundBankFile::UnloadSounds()
     if (Unk7F1AD210(iFSB) == -2) {
         while (Unk7F1AD210(iFSB) == -2) {
             lbl_80135778->Unk7F18EDCC();
-            lbl_801356F0->Unk7F1794D0(1);
+            TUnk80196104::GetSingleton()->Unk7F1794D0(1);
             TThread::Sleep(5);
         }
     }
@@ -164,7 +158,7 @@ void ASoundBankFile::Unk7F020064()
     TINT iStatus = Unk7F1AD210(m_iUnk58);
     if (iStatus == -2) {
         lbl_80135778->Unk7F18EDCC();
-        lbl_801356F0->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         return;
     }
     if (iStatus != 0) {
@@ -242,7 +236,7 @@ TINT ASoundBankStream::UnloadSounds()
         if (Unk7F1B7900(iFSB) == -2) {
             while (Unk7F1B7900(iFSB) == -2) {
                 lbl_80135778->Unk7F18EDCC();
-                lbl_801356F0->Unk7F1794D0(1);
+                TUnk80196104::GetSingleton()->Unk7F1794D0(1);
                 TThread::Sleep(5);
             }
         }

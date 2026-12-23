@@ -9,6 +9,7 @@
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk80135080.h"
 #include "game/PoolBlocks.h"
+#include "game/TUnk80196104.h"
 #include "game/TUnk7F05023C.h"
 
 class AAppInitState : public AGameState {
@@ -136,11 +137,6 @@ class TUnk801350D0 {
 public:
     void Unk7F016854() __asm__("fn_7F016854");
     void Unk7F016814() __asm__("fn_7F016814");
-};
-
-class TUnk7F1794D0Target {
-public:
-    void Unk7F1794D0(TBOOL a_bFlag) __asm__("fn_7F1794D0");
 };
 
 class TUnk7F011A28 {
@@ -296,7 +292,6 @@ extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk80135080 *lbl_80135080;
 extern TUnk80135134 *lbl_80135134;
 extern TUnk801350D0 *lbl_801350D0;
-extern TUnk7F1794D0Target *lbl_801356F0;
 extern TUnk80135778 *lbl_80135778;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F18EC00 *lbl_80135774;
@@ -379,17 +374,17 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F01610C();
         TUnk801350D0 *pUnkD0 = lbl_801350D0;
         pUnkD0->Unk7F016854();
-        lbl_801356F0->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         pUnkD0->Unk7F016814();
-        lbl_801356F0->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         new TUnk7F011A28();
         new TUnk7F012FF8();
-        lbl_801356F0->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         fn_7F015CA8(0);
         do {
             fn_7F016090();
             lbl_80135778->Unk7F18EDCC();
-            lbl_801356F0->Unk7F1794D0(1);
+            TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         } while (fn_7F016074() == 1);
         fn_7F015B5C(0xff);
         TUnk7F0A7F4C &rObj = lbl_800AD584[0]->m_pC->m_oUnk420;
@@ -419,9 +414,9 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new AModelLoader();
         new TUnk7F025AD4();
         fn_7F04A378();
-        lbl_801356F0->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         lbl_801351E8->Unk7F050F04();
-        lbl_801356F0->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         new TUnk7F0AF39C();
         return TTRUE;
     }

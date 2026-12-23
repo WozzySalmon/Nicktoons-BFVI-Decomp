@@ -56,7 +56,9 @@ game code, carried over from *Nicktoons Unite!* (same studio, engine, and `libsn
   (`cflags_game_fastmath`). Only give a unit `cflags_game_fastmath` when the
   original shows a code shape that plain `-O2` cannot produce (such as an
   outright reversed float loop test: top `cror`+`bso`, bottom `blt`/`bgt`), its
-  functions match with it, and no matching function breaks.
+  functions match with it, and no matching function breaks. Here: the TSkeleton
+  file (`game/Unk7F179638`), as in Unite (`TAnimation::UpdateTime`'s threaded
+  float tests need it).
 - **Pass-switch flags (`-fno-*`) are not evidence:** never use per-unit
   `-fno-rerun-loop-opt`, `-fno-sched-interblock`, etc. to force a match.
 

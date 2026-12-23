@@ -22,12 +22,37 @@ struct TAnimTranslationKey {
     TINT16 x, y, z;
 };
 
+// The name of a keyframe library, sequence or bone, with its length (0x20
+// bytes). The class has a made-up name.
+class TSkeletonName {
+public:
+    enum { MAXLENGTH = 30 };
+
+    void Set(const TCHAR *a_szName, TINT a_iLength);
+    TBOOL IsEqual(const TCHAR *a_szName, TINT a_iLength)
+    {
+        return m_iLength == (TUINT8)a_iLength ? TStringManager::String8CompareNoCase(m_szName, a_szName, a_iLength) == 0 : TFALSE;
+    }
+
+    TUINT8 m_iLength;   // 0x0
+    TCHAR m_szName[31]; // 0x1
+};
+
 class TKeyframeLibrary : public TQList<TKeyframeLibrary>::TNode {
 public:
+    // A library's description in its file (OpenBarnyard's TTRBHeader).
+    struct FileHeader {
+        TCHAR m_szName[16];      // 0x0
+        TVector3 m_SomeVector;   // 0x10
+        TINT m_iNumTranslations; // 0x1C
+        TINT m_iNumQuaternions;  // 0x20
+        TINT m_iNumScales;       // 0x24
+    };
+
     TBOOL IsName(const TCHAR *a_szName)
     {
         TUINT8 uiLength = TStringManager::String8Length(a_szName);
-        return m_iNameLength == uiLength ? TStringManager::String8CompareNoCase(m_szName, a_szName, m_iNameLength) == 0 : TFALSE;
+        return m_Name.m_iLength == uiLength ? TStringManager::String8CompareNoCase(m_Name.m_szName, a_szName, m_Name.m_iLength) == 0 : TFALSE;
     }
 
     TKeyframeLibrary();
@@ -35,13 +60,11 @@ public:
     static TKeyframeLibrary *CreateFromData(const TCHAR *a_szName, TINT a_iNumTranslations, TINT a_iNumQuaternions, TINT a_iNumScales, const TVector3 &a_rcSomeVector);
     void Delete();
 
-    // Defined in the file that uses it: no other has its "[ERROR]" text.
-    void SetName(const TCHAR *a_szName);
+    void SetName(const TCHAR *a_szName) { m_Name.Set(a_szName, TStringManager::String8Length(a_szName)); }
 
     static TVector4 ms_vTranslationScale __asm__("lbl_8007D630");
 
-    TUINT8 m_iNameLength;                 // 0x8
-    TCHAR m_szName[31];                   // 0x9
+    TSkeletonName m_Name;                 // 0x8
     TVector3 m_SomeVector;                // 0x28
     TINT m_iReferenceCount;               // 0x34
     TINT m_iNumTranslations;              // 0x38
@@ -72,54 +95,44 @@ public:
     TFLOAT *m_pScales;                    // 0x24
 };
 
+// A bone's keys in a sequence, as in OpenBarnyard: each key is its time
+// (0-65535 over the sequence's length), its quaternion's index and, if the
+// translation is animated, its translation's index.
 class TSkeletonSequenceBone {
 public:
-    struct Key {
-        TFLOAT m_fTime;            // 0x0
-        TUINT16 m_uiTranslation;   // 0x4
-        TUINT16 m_uiQuaternion;    // 0x6
-    } __attribute__((packed));
+    TFLOAT GetKeyPair(TUINT16 a_uiTime, TUINT16 &a_rCurrentKey, TUINT16 &a_rLerpFromIndex, TUINT16 &a_rLerpToIndex);
 
-    TFLOAT GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey, TINT &a_rLerpFromIndex, TINT &a_rLerpToIndex);
-    Key *GetKey(TINT a_iIndex) { return &m_aKeys[(TUINT16)a_iIndex]; }
+    TUINT16 *GetKey(TUINT16 a_uiIndex) const { return (TUINT16 *)(m_pKeys + a_uiIndex * m_uiKeySize); }
+    TBOOL IsTranslateAnimated() const { return m_eFlags & 1; }
+    TBOOL IsOverlayAnimated() const { return m_eFlags & 2; }
 
-    TUINT16 m_eFlags;   // 0x0: 1 = translate animated
+    TUINT8 m_eFlags;    // 0x0: 1 = translate animated
+    TUINT8 m_uiKeySize; // 0x1: in bytes
     TUINT16 m_iNumKeys; // 0x2
-    Key m_aKeys[1];     // 0x4
+    TUINT8 *m_pKeys;    // 0x4
 };
 
 class TSkeletonSequence {
 public:
     TBOOL IsOverlay() const { return m_eFlags & 1; }
     TFLOAT GetDuration() const { return m_fDuration; }
-    TBOOL IsName(const TCHAR *a_szName, TINT a_iLength)
-    {
-        return m_iNameLength == (TUINT8)a_iLength ? TStringManager::String8CompareNoCase(m_szName, a_szName, a_iLength) == 0 : TFALSE;
-    }
+    TSkeletonSequenceBone *GetBone(TINT a_iBone) const { return &m_pSeqBones[a_iBone]; }
 
-    TUINT8 m_iNameLength;                // 0x0
-    TCHAR m_szName[29];                  // 0x1
-    TUINT16 m_eFlags;                    // 0x1E: 1 = overlay
-    TINT m_eMode;                        // 0x20: 0 looped
-    TINT m_iNumUsedBones;                // 0x24
-    TFLOAT m_fDuration;                  // 0x28
-    TSkeletonSequenceBone *m_apBones[1]; // 0x2C
+    TSkeletonName m_Name;               // 0x0
+    TUINT16 m_eFlags;                   // 0x20: 1 = overlay
+    TUINT16 m_eMode;                    // 0x22: 0 looped
+    TINT m_iNumUsedBones;               // 0x24
+    TFLOAT m_fDuration;                 // 0x28
+    TSkeletonSequenceBone *m_pSeqBones; // 0x2C
 };
 
 class TSkeletonBone {
 public:
-    TBOOL IsName(const TCHAR *a_szName, TINT a_iLength)
-    {
-        return m_iNameLength == (TUINT8)a_iLength ? TStringManager::String8CompareNoCase(m_szName, a_szName, a_iLength) == 0 : TFALSE;
-    }
-
     TQuaternion m_Rotation;   // 0x0
     TMatrix44 m_Transform;    // 0x10
     TMatrix44 m_TransformInv; // 0x50
-    TUINT8 m_iNameLength;     // 0x90
-    TCHAR m_szName[29];       // 0x91
-    TINT16 m_iParentBone;     // 0xAE
-    TINT m_iUnkB0;            // 0xB0
+    TSkeletonName m_Name;     // 0x90
+    TINT16 m_iParentBone;     // 0xB0: -1 for a root bone
     TVector3 m_Position;      // 0xB4
 };
 
@@ -127,10 +140,11 @@ class TSkeleton {
 public:
     TINT GetAutoBoneCount() const { return (TINT16)(m_iBoneCount - m_iManualBoneCount); }
     TSkeletonBone *GetBone(TINT a_iBone) { return &m_pBones[a_iBone]; }
+    TSkeletonSequence *GetSequence(TINT a_iSequence) { return &m_pSequences[a_iSequence]; }
 
     TBOOL Relocate(void *a_pOrigin);
     void Delete();
-    TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose) __asm__("fn_7F179CB4");
+    TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose);
     TINT GetBoneID(const TCHAR *a_szBoneName, TINT a_iLength);
     TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength);
 
@@ -141,24 +155,22 @@ public:
     TINT16 m_iInstanceCount;                       // 0x8
     TKeyframeLibraryInstance m_KeyLibraryInstance; // 0xC
     TSkeletonBone *m_pBones;                       // 0x34
-    TSkeletonSequence **m_ppSequences;             // 0x38
+    TSkeletonSequence *m_pSequences;               // 0x38
 };
 
-struct TSkeletonInstanceBone {
+// The rotation and position of a bone while TSkeletonInstance::UpdateState
+// blends the animations; only the final matrix stays in the instance.
+struct TSkeletonBoneState {
     TQuaternion m_Rotation; // 0x0
     TVector3 m_Position;    // 0x10
     TINT m_iUnk1C;          // 0x1C
-    TMatrix44 m_Transform;  // 0x20
 };
-
-class TMatrix44;
 
 class TAnimation : public TQList<TAnimation>::TNode {
 public:
     void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
     TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
-    void Unk7F17B4FC(TFLOAT a_fTime) __asm__("fn_7F17B4FC");
     enum {
         Flags_Active = 1,
         Flags_Managed = 2,
@@ -218,21 +230,23 @@ public:
     void RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlendOutSpeed);
     void RemoveAllAnimations(TFLOAT a_fBlendOutSpeed);
     TAnimation *GetAnimation(TINT16 a_iSeqId);
+    TINT GetAnimationCount() const { return m_iBaseAnimationCount + m_iOverlayAnimationCount; }
     void UpdateTime(TFLOAT a_fDeltaTime);
-    void UpdateState(TBOOL a_bUnk) __asm__("fn_7F17A6B0");
+    void UpdateState(TBOOL a_bForceUpdate);
     void SetStateFromBasePose();
     TMatrix44 &GetBoneTransformCurrent(TINT a_iBone, TMatrix44 &a_rOutTransform);
+    const TMatrix44 &GetBoneTransformCurrent(TINT a_iBone);
     TINT GetBoneID(const TCHAR *a_szBoneName);
 
     TUINT32 m_eFlags;                       // 0x0
     TUINT32 m_iSize;                        // 0x4
     TSkeleton *m_pSkeleton;                 // 0x8
-    TINT16 m_iBaseAnimationCount;           // 0xC
-    TINT16 m_iOverlayAnimationCount;        // 0xE
+    TUINT16 m_iBaseAnimationCount;          // 0xC
+    TUINT16 m_iOverlayAnimationCount;       // 0xE
     TQList<TAnimation> m_BaseAnimations;    // 0x10
     TQList<TAnimation> m_OverlayAnimations; // 0x18
     TQList<TAnimation> m_FreeAnimations;    // 0x20
-    TSkeletonInstanceBone *m_pBones;        // 0x28
+    TMatrix44 *m_pBones;                    // 0x28
     TAnimation *m_pAnimations;              // 0x2C
     TFLOAT m_fTotalWeight;                  // 0x30
     TINT m_iLastUpdateTimeFrame;            // 0x34
@@ -242,7 +256,7 @@ public:
 
 inline TSkeletonSequence *TAnimation::GetSequencePtr() const
 {
-    return m_pSkeletonInstance->m_pSkeleton->m_ppSequences[m_iSeqID];
+    return m_pSkeletonInstance->m_pSkeleton->GetSequence(m_iSeqID);
 }
 
 #endif
