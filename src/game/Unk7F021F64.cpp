@@ -30,5 +30,5 @@ TFLOAT TUnk7F021F64::UnkStripped(TBOOL a_bUnk)
 TUnk7F021F64::~TUnk7F021F64()
 {
     for (TINT i = 0; i < 4; i++)
-        GetElement(m_aElements, i).ClearUnk0C();
+        GetElement(m_aElements, i).RemoveSelf();
 }

@@ -61,7 +61,7 @@ ABonusLevelFailMenuState::ABonusLevelFailMenuState(TINT a_iRound, TINT a_iPlayer
 
 ABonusLevelFailMenuState::~ABonusLevelFailMenuState()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
 }
 
 void ABonusLevelFailMenuState::OnInsertion()
@@ -76,7 +76,7 @@ void ABonusLevelFailMenuState::OnInsertion()
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
-    m_oUnk2C.Unk7F18C4A8(&fWidth, &fHeight);
+    m_oUnk2C.GetDimensions(fWidth, fHeight);
     TFLOAT fTextWidth;
     TFLOAT fTextHeight;
     m_oText.Unk7F18E044(&fTextWidth, &fTextHeight);
@@ -89,7 +89,7 @@ void ABonusLevelFailMenuState::OnInsertion()
 
 void ABonusLevelFailMenuState::OnRemoval()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
     ABaseMenuState::OnRemoval();
     lbl_801354FC->Unk7F0AFE6C();
 }
@@ -108,13 +108,13 @@ TBOOL ABonusLevelFailMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelFailMenuState::OnActivate()
 {
-    m_oUnk2C.m_pUnkB0->Unk7F18BE50(&m_oText);
+    m_oUnk2C.m_pUnkB0->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelFailMenuState::OnDeactivate()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
     ABaseMenuState::OnDeactivate();
 }

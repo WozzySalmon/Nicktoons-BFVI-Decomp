@@ -106,8 +106,8 @@ ALoadLevelState::ALoadLevelState(const TCHAR *a_szLevel)
 {
     lbl_801351A0 = this;
     lbl_801350BC->Unk7F0128C0();
-    m_oUnk64.Unk7F18C67C(0.0f);
-    m_oUnk1D8.Unk7F18C67C(0.0f);
+    m_oUnk64.SetAlpha(0.0f);
+    m_oUnk1D8.SetAlpha(0.0f);
 }
 
 ALoadLevelState::~ALoadLevelState()

@@ -220,7 +220,7 @@ extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
 void TUnk7F05B768::fn_7F05BAF0(TFLOAT a_fDelta)
 {
     m_aUnk54->fn_7F05D0C4(lbl_801354FC->m_fUnk44);
-    TUnk7F18BD34::Unk7F18BED0(a_fDelta);
+    TUnk7F18BD34::Tick(a_fDelta);
 }
 
 void TUnk7F05B768::fn_7F05CAA4()
@@ -280,8 +280,8 @@ void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)
     TINT iTextId = lbl_801350EC->Unk7F021D90(a_iIndex);
     void *pText = lbl_80135774->Unk7F18ECE0(iTextId);
     pObj->Unk7F071E48(pText, 1);
-    m_oUnk1000.Unk7F18BE50(pObj);
-    pObj->m_fUnk3C = pRes->m_fUnk720;
+    m_oUnk1000.AddChildTail(pObj);
+    pObj->m_fWidth = pRes->m_fUnk720;
     pObj->m_iUnk74 = 1;
 }
 
@@ -301,10 +301,10 @@ void TUnk7F05ECD4::fn_7F05EA9C()
         m_oUnkF18.fn_7F06F738(&m_aUnk54[i].m_oUnk04);
         m_oUnkF8C.fn_7F06F738(&m_aUnk7C0[i].m_oUnk00);
     }
-    m_oUnkF18.ClearUnk0C();
-    m_oUnkF8C.ClearUnk0C();
-    m_oUnk10D8.ClearUnk0C();
-    m_oUnk1000.ClearUnk0C();
+    m_oUnkF18.RemoveSelf();
+    m_oUnkF8C.RemoveSelf();
+    m_oUnk10D8.RemoveSelf();
+    m_oUnk1000.RemoveSelf();
 }
 
 void TUnk7F05ECD4::fn_7F05E824(TINT a_iFlag)
@@ -318,9 +318,9 @@ void TUnk7F05ECD4::fn_7F05E824(TINT a_iFlag)
         m_aUnk54[0].m_iUnk00 = 0;
     }
     if (a_iFlag == 1) {
-        m_uiUnk48 = (m_uiUnk48 & ~1u) | 1u;
+        m_uiFlags = (m_uiFlags & ~1u) | 1u;
     } else {
-        m_uiUnk48 &= ~1u;
+        m_uiFlags &= ~1u;
     }
 }
 
@@ -335,9 +335,9 @@ void TUnk7F05C2E8::fn_7F05CB0C(TINT a_iFlag)
         m_iUnk54 = 0;
     }
     if (a_iFlag == 1) {
-        m_uiUnk48 = (m_uiUnk48 & ~1u) | 1u;
+        m_uiFlags = (m_uiFlags & ~1u) | 1u;
     } else {
-        m_uiUnk48 &= ~1u;
+        m_uiFlags &= ~1u;
     }
 }
 
@@ -361,7 +361,7 @@ public:
 void TUnk7F0602A0::fn_7F06034C(TFLOAT a_fDelta)
 {
     TBOOL bFlag = TFALSE;
-    if (m_uiUnk48 & 1) {
+    if (m_uiFlags & 1) {
         TINT iMask = m_iUnk50 & lbl_80135764;
         if (iMask != 0) {
             bFlag = TTRUE;
@@ -372,7 +372,7 @@ void TUnk7F0602A0::fn_7F06034C(TFLOAT a_fDelta)
         fn_7F169C74(&m_fUnk60);
         fn_7F060D68(m_iUnk58, m_iUnk5C);
         fn_7F060BD0(a_fDelta);
-        TUnk7F18BD34::Unk7F18BED0(a_fDelta);
+        TUnk7F18BD34::Tick(a_fDelta);
     }
 }
 
@@ -466,7 +466,7 @@ void TUnk7F05D300::fn_7F05D47C(TINT a_iState)
 void TUnk7F05C2E8::fn_7F05C498(TFLOAT a_fDelta)
 {
     TBOOL bFlag = TFALSE;
-    if (m_uiUnk48 & 1) {
+    if (m_uiFlags & 1) {
         TINT iMask = m_iUnk50 & lbl_80135764;
         if (iMask != 0) {
             bFlag = TTRUE;
@@ -474,6 +474,6 @@ void TUnk7F05C2E8::fn_7F05C498(TFLOAT a_fDelta)
     }
     if (bFlag != TFALSE) {
         fn_7F05C878(a_fDelta);
-        TUnk7F18BD34::Unk7F18BED0(a_fDelta);
+        TUnk7F18BD34::Tick(a_fDelta);
     }
 }

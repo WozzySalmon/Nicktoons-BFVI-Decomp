@@ -33,13 +33,13 @@ T2GUIMaterial *lbl_801351C4 = TNULL; // its material
 static TSTRIPPED void SetupLoadIcon()
 {
     lbl_801351C4 = lbl_80135760->Unk7F18BAC4()->CreateMaterial("loadicon.tga");
-    lbl_801351C0->Unk7F18C4BC(50.0f, 50.0f);
+    lbl_801351C0->SetDimensions(50.0f, 50.0f);
 }
 
 void AGameState::Unk7F045244()
 {
     if (lbl_801351C0) {
-        lbl_801351C0->ClearUnk0C();
+        lbl_801351C0->RemoveSelf();
         delete lbl_801351C0;
         lbl_801351C0 = TNULL;
     }

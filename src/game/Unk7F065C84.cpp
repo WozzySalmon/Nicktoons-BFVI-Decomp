@@ -71,8 +71,8 @@ public:
 class TUnk7F0748AC : public TUnk7F18BD34 {
 public:
     TUnk7F0748AC(TUnkViewports *a_pViewports);
-    virtual void Unk7F18BED0(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18C320();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Render();
 
     TUnkViewports *m_pViewports; // 0x54
     TINT m_iUnk58;               // 0x58
@@ -81,16 +81,16 @@ public:
 TUnk7F0748AC::TUnk7F0748AC(TUnkViewports *a_pViewports)
     : m_pViewports(a_pViewports), m_iUnk58(1)
 {
-    m_iUnk34 = 0;
-    m_iUnk38 = 0;
+    m_iAnchor = 0;
+    m_iPivot = 0;
 }
 
-void TUnk7F0748AC::Unk7F18BED0(TFLOAT a_fDeltaTime)
+void TUnk7F0748AC::Tick(TFLOAT a_fDeltaTime)
 {
-    Unk7F18C4BC(640.0f, 480.0f);
+    SetDimensions(640.0f, 480.0f);
 }
 
-void TUnk7F0748AC::Unk7F18C320()
+void TUnk7F0748AC::Render()
 {
     T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
 
@@ -304,7 +304,7 @@ public:
     void Unk7F0748A4();
     void Unk7F0748A8();
     void Unk7F0745FC(TFLOAT a_fUnk3C, TFLOAT a_fUnk40);
-    void Unk7F18C4BC(TFLOAT a_fUnk3C, TFLOAT a_fUnk40) __asm__("fn_7F18C4BC");
+    void SetDimensions(TFLOAT a_fUnk3C, TFLOAT a_fUnk40) __asm__("fn_7F18C4BC");
 
     TUINT8 m_aUnk00[0xc8];
     void *m_pUnkC8;
@@ -312,7 +312,7 @@ public:
 
 void TUnk7F0741EC::Unk7F0745FC(TFLOAT a_fUnk3C, TFLOAT a_fUnk40)
 {
-    Unk7F18C4BC(a_fUnk3C, a_fUnk40);
+    SetDimensions(a_fUnk3C, a_fUnk40);
 }
 
 void TUnk7F0741EC::Unk7F07488C() {}
@@ -952,7 +952,7 @@ class TUnk7F071360 {
 public:
     void Unk7F0714B0(TFLOAT a_fValue) __asm__("fn_7F0714B0");
     void Unk7F0718DC() __asm__("fn_7F0718DC");
-    void Unk7F18BED0(TFLOAT a_fValue) __asm__("fn_7F18BED0");
+    void Tick(TFLOAT a_fValue) __asm__("fn_7F18BED0");
 
     TUINT8 m_aUnk00[0x618];
 };
@@ -960,5 +960,5 @@ public:
 void TUnk7F071360::Unk7F0714B0(TFLOAT a_fValue)
 {
     Unk7F0718DC();
-    Unk7F18BED0(a_fValue);
+    Tick(a_fValue);
 }

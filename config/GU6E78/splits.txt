@@ -2533,9 +2533,18 @@ game/Unk7F18B414.cpp:
 	.bss        start:0x800D39D0 end:0x800D3A00
 
 game/Unk7F18B6C0.cpp:
-	.vmtext     start:0x7F18B6C0 end:0x7F18C78C
+	.vmtext     start:0x7F18B6C0 end:0x7F18B994
+	.rodata     start:0x80076810 end:0x80076828
+
+game/Unk7F18B994.cpp:
+	.vmtext     start:0x7F18B994 end:0x7F18BC70
+	.rodata     start:0x80076828 end:0x80076840
+
+game/Unk7F18BC70.cpp:
+	.vmtext     start:0x7F18BC70 end:0x7F18C78C
 	.ctors      start:0x7F1EB758 end:0x7F1EB75C
-	.rodata     start:0x80076810 end:0x80076940
+	.rodata     start:0x80076840 end:0x80076940
+	.sbss       start:0x801363A8 end:0x801363AC
 
 game/Unk7F18C78C.cpp:
 	.vmtext     start:0x7F18C78C end:0x7F18D968

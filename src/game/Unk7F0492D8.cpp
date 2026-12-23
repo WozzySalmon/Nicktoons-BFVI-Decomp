@@ -127,7 +127,7 @@ void ACountdownState::Unk7F049644()
     GetUnk40().Unk7F066BF0(0.0f);
     ((TUnk7F070970 *)m_oUnk40.m_aUnkF8)->Unk7F070B08();
     GetUnk40().Unk7F071EA0(TTRUE);
-    GetUnk40().TUnk7F18BD34::Unk7F18C67C(1.0f);
+    GetUnk40().TUnk7F18BD34::SetAlpha(1.0f);
     m_iState = 1;
 }
 
@@ -160,19 +160,19 @@ TUnk7F0676F4 ACountdownState::Unk7F04981C()
 
 void ACountdownState::OnRemoval()
 {
-    m_oUnk40.ClearUnk0C();
+    m_oUnk40.RemoveSelf();
     AGameState::OnRemoval();
 }
 
 void ACountdownState::OnActivate()
 {
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oUnk40);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk40);
     AGameState::OnActivate();
 }
 
 void ACountdownState::OnDeactivate()
 {
-    m_oUnk40.ClearUnk0C();
+    m_oUnk40.RemoveSelf();
     AGameState::OnDeactivate();
 }
 

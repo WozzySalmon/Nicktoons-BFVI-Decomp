@@ -17,12 +17,12 @@ TUnk7F043D8C::TUnk7F043D8C(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TI
 
 TUnk7F043D8C::~TUnk7F043D8C()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
 }
 
 void TUnk7F043D8C::Unk7F042DC0(TINT a_iFlags)
 {
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oText);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
     AMovieState::Unk7F042DC0(a_iFlags | 8);
 }
 

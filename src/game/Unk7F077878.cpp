@@ -263,17 +263,17 @@ class TUnk7F18BD34Node {
 public:
     void *m_pUnk00;
     void *m_pUnk04;
-    virtual void Unk7F18C320() __asm__("fn_7F18C320");
+    virtual void Render() __asm__("fn_7F18C320");
 };
 
 class TUnk7F0785C0 : public TUnk7F18BD34Node {
 public:
-    void Unk7F18C320();
+    void Render();
 };
 
-void TUnk7F0785C0::Unk7F18C320()
+void TUnk7F0785C0::Render()
 {
-    TUnk7F18BD34Node::Unk7F18C320();
+    TUnk7F18BD34Node::Render();
 }
 
 class TUnk7F07A9E0 {

@@ -114,13 +114,13 @@ TBOOL ASplashScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 void ASplashScreenState::OnDeactivate()
 {
     lbl_801351E8->Unk7F050E54();
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
     ABaseMenuState::OnDeactivate();
 }
 
 void ASplashScreenState::OnActivate()
 {
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oText);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
     lbl_80135098->Unk7F00A374(4);
     Unk7F044FA8(13, 7, 0.0f, 0.0f);

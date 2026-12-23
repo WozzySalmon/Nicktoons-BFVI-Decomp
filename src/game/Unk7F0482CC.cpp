@@ -91,9 +91,9 @@ void ACollectiblesMenuState::OnInsertion()
     m_oText4.Unk7F18DFF8(pFont);
     m_oText4.Unk7F071E48(wszScreen4, TTRUE);
     m_oPages.Unk7F070EF8(2);
-    m_oPages.Unk7F070F00(0)->Unk7F18BE50(&m_oText1);
-    m_oPages.Unk7F070F00(1)->Unk7F18BE50(&m_oText2);
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oPages);
+    m_oPages.Unk7F070F00(0)->AddChildTail(&m_oText1);
+    m_oPages.Unk7F070F00(1)->AddChildTail(&m_oText2);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oPages);
 }
 
 void ACollectiblesMenuState::OnRemoval()

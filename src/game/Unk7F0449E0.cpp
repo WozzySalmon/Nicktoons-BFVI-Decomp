@@ -72,8 +72,8 @@ TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABaseMenuState::OnInsertion()
 {
-    m_oUnk2C.ClearUnk0C();
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oUnk2C);
+    m_oUnk2C.RemoveSelf();
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk2C);
     m_oUnk2C.Unk7F06C698(2);
     AGameState::OnInsertion();
 }
@@ -85,10 +85,10 @@ void ABaseMenuState::Unk7F044C88(TINT a_iState)
 
 void ABaseMenuState::OnRemoval()
 {
-    m_oUnk2C.ClearUnk0C();
+    m_oUnk2C.RemoveSelf();
     m_oUnk290.Unk7F069764();
     if (lbl_801351B8 == TTRUE)
-        lbl_800CB640.ClearUnk0C();
+        lbl_800CB640.RemoveSelf();
     m_oUnk2C.Unk7F06B6B4();
     AGameState::OnRemoval();
 }
@@ -98,8 +98,8 @@ void ABaseMenuState::OnActivate()
     lbl_801351E8->Unk7F051010(m_iUnk15C8);
     lbl_801351E8->Unk7F050EAC();
     lbl_80135098->Unk7F00A374(0);
-    m_oUnk2C.ClearUnk0C();
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oUnk2C);
+    m_oUnk2C.RemoveSelf();
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk2C);
     if (m_iUnk15C4 == 1)
         Unk7F044EFC(m_iUnk15C0 == 0);
     AGameState::OnActivate();
@@ -108,7 +108,7 @@ void ABaseMenuState::OnActivate()
 void ABaseMenuState::OnDeactivate()
 {
     lbl_801351E8->Unk7F050E54();
-    m_oUnk2C.ClearUnk0C();
+    m_oUnk2C.RemoveSelf();
     m_oUnk290.Unk7F069764();
     AGameState::OnDeactivate();
 }
@@ -126,22 +126,22 @@ void fn_7F045014() __asm__("fn_7F045014");
 // Shows a picture behind the menu.
 void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TUnk7F18BD34 *pRoot = lbl_80135760->m_pRoot;
-    pRoot->Unk7F18BE0C(&lbl_800CB640);
+    TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
+    pRoot->AddChildHead(&lbl_800CB640);
     if (lbl_801351B8 == TTRUE) {
         lbl_800CB640.Unk7F065D24(a_szName, a_iUnk);
         lbl_801351B8 = TFALSE;
     }
     TFLOAT fWidth;
     TFLOAT fHeight;
-    pRoot->Unk7F18C4A8(&fWidth, &fHeight);
-    lbl_800CB640.TUnk7F18BD34::Unk7F18C4BC(fWidth, fHeight);
+    pRoot->GetDimensions(fWidth, fHeight);
+    lbl_800CB640.TUnk7F18BD34::SetDimensions(fWidth, fHeight);
 }
 
 // Takes it away again.
 void fn_7F044EB0()
 {
-    lbl_800CB640.ClearUnk0C();
+    lbl_800CB640.RemoveSelf();
     lbl_800CB640.Unk7F065DAC();
     lbl_801351B8 = TTRUE;
 }
@@ -157,14 +157,14 @@ void ABaseMenuState::Unk7F044EFC(TBOOL a_bUnk)
     m_oUnk290.GetTransform().GetTranslation(fX, fY);
     m_oUnk290.GetTransform().SetTranslation(fX, fY - lbl_8013523C->m_pUnk08->m_fUnk08);
     m_oUnk290.SetUnk50(4);
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oUnk290);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk290);
 }
 
 void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)
 {
     m_oUnk290.Unk7F0695A4(a_iArg1);
     m_oUnk290.SetAnchors(a_iArg2, a_iArg2);
-    m_oUnk290.Unk7F18C42C(a_fArg3, a_fArg4, 0.0f);
+    m_oUnk290.SetTransform(a_fArg3, a_fArg4, 0.0f);
 }
 
 // Plays the menus' music if it isn't playing.

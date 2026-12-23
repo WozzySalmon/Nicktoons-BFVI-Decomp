@@ -78,7 +78,7 @@ void AAutosaveWaitState::OnInsertion()
 
 void AAutosaveWaitState::OnRemoval()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
     AGameState::OnRemoval();
 }
 
@@ -88,7 +88,7 @@ void AAutosaveWaitState::OnActivate()
     Unk7F18C6E4(0x40);
     lbl_801351E8->Unk7F051010(0x42);
     lbl_801351E8->Unk7F050EAC();
-    lbl_80135760->m_pRoot->Unk7F18BE50(&m_oText);
+    lbl_80135760->GetRootElement()->AddChildTail(&m_oText);
     AGameState::OnActivate();
 }
 
@@ -96,6 +96,6 @@ void AAutosaveWaitState::OnDeactivate()
 {
     Unk7F18C6E4(m_iOldMask);
     lbl_801351E8->Unk7F050E54();
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
     AGameState::OnDeactivate();
 }

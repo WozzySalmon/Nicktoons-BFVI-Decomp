@@ -90,14 +90,14 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = State_Loading;
             m_fTime = 0.0f;
             if (lbl_801352EC->Unk7F08DA74() == TTRUE || lbl_801352EC->Unk7F08DA14() == TTRUE)
-                lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oText);
+                lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
         }
         break;
     case State_Loading:
         if (!lbl_801352EC->Unk7F08DA74() && !lbl_801352EC->Unk7F08DA14()) {
             m_iState = State_FadingIn;
             m_fTime = 0.0f;
-            m_oText.ClearUnk0C();
+            m_oText.RemoveSelf();
             lbl_801351C8->Unk7F046638(1.0f);
             lbl_80135304 = 2;
         }

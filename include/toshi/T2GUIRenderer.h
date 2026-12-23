@@ -6,6 +6,7 @@
 class T2GUIMaterial;
 class TTexture;
 class TVector2;
+class T2GUITransform;
 
 // The GUI's renderer (OpenBarnyard's T2GUIRenderer). Only the calls the game's
 // code uses have a known meaning.
@@ -33,11 +34,11 @@ public:
     virtual void UnkSlot5();
     virtual TINT GetWidth(T2GUIMaterial *a_pMaterial);
     virtual TINT GetHeight(T2GUIMaterial *a_pMaterial);
-    virtual void UnkSlot8();
-    virtual void UnkSlot9();
+    virtual void BeginScene();
+    virtual void EndScene();
     virtual void SetMaterial(T2GUIMaterial *a_pMaterial);
-    virtual void UnkSlot11();
-    virtual void UnkSlot12();
+    virtual void PushTransform(const T2GUITransform &a_rcTransform, const TVector2 &a_rcAnchorPos, const TVector2 &a_rcPivotPos);
+    virtual void PopTransform();
     virtual void UnkSlot13();
     virtual void SetColour(TUINT32 a_uiColour);
     virtual void RenderRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB, const TVector2 &a_rcUV1, const TVector2 &a_rcUV2);

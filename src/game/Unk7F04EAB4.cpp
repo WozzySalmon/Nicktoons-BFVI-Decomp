@@ -142,17 +142,17 @@ void AInGamePauseState::Unk7F04F6C8(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pP
     TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
     TFLOAT fWidth;
     TFLOAT fHeight;
-    a_pElement->Unk7F18C4A8(&fWidth, &fHeight);
+    a_pElement->GetDimensions(fWidth, fHeight);
     TFLOAT fParentWidth;
     TFLOAT fParentHeight;
-    a_pParent->Unk7F18C4A8(&fParentWidth, &fParentHeight);
+    a_pParent->GetDimensions(fParentWidth, fParentHeight);
     // The height the parent has so far is where the new element goes.
     TFLOAT fTop = fParentHeight;
-    a_pElement->m_iUnk34 = 1;
-    a_pElement->m_iUnk38 = 1;
+    a_pElement->m_iAnchor = 1;
+    a_pElement->m_iPivot = 1;
     a_pElement->m_oTransform.SetTranslation(0.0f, fTop + pData->m_fUnk874);
-    a_pParent->Unk7F18C4BC(TMath::Max(fWidth, fParentWidth), fTop + fHeight + pData->m_fUnk874);
-    a_pParent->Unk7F18BE50(a_pElement);
+    a_pParent->SetDimensions(TMath::Max(fWidth, fParentWidth), fTop + fHeight + pData->m_fUnk874);
+    a_pParent->AddChildTail(a_pElement);
 }
 
 void AInGamePauseState::Unk7F04F7C4()

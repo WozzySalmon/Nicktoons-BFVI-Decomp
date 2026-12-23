@@ -127,8 +127,8 @@ void AEndLevelMenuState::OnInsertion()
 
     TFLOAT fWidth;
     TFLOAT fHeight;
-    pUnk->Unk7F0676B4()->Unk7F18C4A8(&fWidth, &fHeight);
-    m_oUnkCC.TUnk7F18BD34Node::Unk7F18C4BC(fWidth, fHeight);
+    pUnk->Unk7F0676B4()->GetDimensions(fWidth, fHeight);
+    m_oUnkCC.TUnk7F18BD34::SetDimensions(fWidth, fHeight);
     AGameState::OnInsertion();
 }
 
@@ -144,113 +144,97 @@ void AEndLevelMenuState::Unk7F04BB34()
 {
     {
         TUnk7F18BD34 *p = m_pUnk64;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk64;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk60;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk60;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk78;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk78;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk7C;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk7C;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk80;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk80;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk74;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk74;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk70;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk70;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk8C;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk8C;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk90;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk90;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk94;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk94;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk88;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk88;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk84;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk84;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkA0;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkA0;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkAC;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkAC;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk6C;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk6C;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk5C;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk5C;
     }
 
@@ -265,52 +249,45 @@ void AEndLevelMenuState::Unk7F04C470()
 {
     {
         TUnk7F18BD34 *p = m_pUnk64;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk64;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk60;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk60;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkB0;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkB0;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkB4;
         if (p != TNULL) {
-            p->Unk7F18BD10();
-            p->m_iUnk0C = 0;
+            p->RemoveSelf();
             delete m_pUnkB4;
         }
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkC4;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkC4;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk6C;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk6C;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk5C;
-        p->Unk7F18BD10();
-        p->m_iUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk5C;
     }
 
@@ -346,7 +323,7 @@ void AEndLevelMenuState::OnRemoval()
     }
 
     lbl_801351E8->Unk7F050D14(0, 2);
-    m_oUnkCC.ClearUnk0C();
+    m_oUnkCC.RemoveSelf();
     AGameState::OnRemoval();
 }
 
@@ -354,12 +331,12 @@ void AEndLevelMenuState::OnActivate()
 {
     lbl_801351E8->Unk7F051010(0x3B);
     lbl_801351E8->Unk7F050EAC();
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oUnkCC);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnkCC);
 }
 
 void AEndLevelMenuState::OnDeactivate()
 {
-    m_oUnkCC.ClearUnk0C();
+    m_oUnkCC.RemoveSelf();
     lbl_801351E8->Unk7F050E54();
 }
 

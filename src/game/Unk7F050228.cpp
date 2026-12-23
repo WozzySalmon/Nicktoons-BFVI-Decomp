@@ -590,7 +590,7 @@ void TUnk7F05023C::Unk7F050F04()
     TUnk7F05023CData *pData = m_pData;
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->m_pRoot->Unk7F18C4A8(&fWidth, &fHeight);
+    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_oUnk14.Unk7F18DC94(fWidth, fHeight);

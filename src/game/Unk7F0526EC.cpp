@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
 #include "game/TUnk7F008A70.h"
-#include "game/TUnk7F18BD34Node.h"
+#include "game/TUnk7F18BD34.h"
 #include "game/TUnk801350BC.h"
 
 class AGameState {
@@ -13,14 +13,6 @@ public:
     virtual void OnRemoval() __asm__("OnRemoval__10AGameState");
 
     TUINT8 m_aUnk[0x28];
-};
-
-class TUnk7F18BD34 : public TUnk7F18BD34Node {
-public:
-    void Unk7F18BD10() __asm__("fn_7F18BD10");
-
-    TUINT32 m_uiUnk0C;
-    TUINT8 m_aUnk10[0x44];
 };
 
 struct TUnk7F0526ECEntry {
@@ -98,79 +90,68 @@ void ATrophyViewerState::OnRemoval()
 
     for (TINT i = 0; i < 4; i++) {
         TUnk7F18BD34 *p = m_aUnkB0[i].m_pUnk8;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk38;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk38;
         m_pUnk38 = TNULL;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk34;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk34;
         m_pUnk34 = TNULL;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk98;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk98;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk9C;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk9C;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk94;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk94;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnk90;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnk90;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkA4;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkA4;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkA0;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkA0;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkAC;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkAC;
     }
 
     {
         TUnk7F18BD34 *p = m_pUnkA0;
-        p->Unk7F18BD10();
-        p->m_uiUnk0C = 0;
+        p->RemoveSelf();
         delete m_pUnkA8;
     }
 

@@ -56,7 +56,7 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
 
 ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
 }
 
 void ABonusLevelPlayerReadyState::OnInsertion()
@@ -71,7 +71,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
-    m_oUnk2C.Unk7F18C4A8(&fWidth, &fHeight);
+    m_oUnk2C.GetDimensions(fWidth, fHeight);
     TFLOAT fTextWidth;
     TFLOAT fTextHeight;
     m_oText.Unk7F18E044(&fTextWidth, &fTextHeight);
@@ -88,7 +88,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
 
 void ABonusLevelPlayerReadyState::OnRemoval()
 {
-    m_oText.ClearUnk0C();
+    m_oText.RemoveSelf();
     ABaseMenuState::OnRemoval();
 }
 
@@ -106,15 +106,15 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelPlayerReadyState::OnActivate()
 {
-    m_oUnk2C.m_pUnkB0->Unk7F18BE50(&m_oText);
-    lbl_80135224->Unk7F0676B4()->Unk7F18BE50(&m_oPrompt);
+    m_oUnk2C.m_pUnkB0->AddChildTail(&m_oText);
+    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oPrompt);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelPlayerReadyState::OnDeactivate()
 {
-    m_oText.ClearUnk0C();
-    m_oPrompt.ClearUnk0C();
+    m_oText.RemoveSelf();
+    m_oPrompt.RemoveSelf();
     ABaseMenuState::OnDeactivate();
 }
