@@ -17,8 +17,19 @@ See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
   Toshi 2.0): large Toshi engine coverage with matching `T*` / `A*` naming.
 - **OpenJPOG** (`/root/tools/OpenJPOG`, *Jurassic Park: Operation Genesis* 2003,
   PC/MSVC, Toshi 1.0): older engine lineage.
-- **OpenToshi** (`/root/tools/OpenToshi`, *de Blob* 2008, PC/MSVC): useful for
-  AI/pathfinding classes (`AAINetwork`, `AAISteer`, `AAIMoveSolver`).
+- **OpenToshi** (`/root/tools/OpenToshi`, *de Blob* 2008, PC/MSVC): the best
+  source for this game. Its classes often match function for function, in the
+  same order, with the same names. Two trees:
+  - `Toshi/Source/`: the engine (particles, `TParticleSystem`).
+  - `OpenBlob/Source/`: the game classes. Used so far: `Entities/PathFinding/`
+    (all of it), `Entities/AI/Behaviour` and `Schedule`, `Entities/Projectiles`
+    (the manager and pools), `Entities/AEntityModelComponent`,
+    `Entities/Enemies/AEnemyBehaviour`, `JobSystem/`. Not used yet:
+    `Entities/Enemies/AEnemySchedule`, `AEnemyManager`, `AEnemyTarget`,
+    `AGndMotorComponent`, `PathFinding/ABuildPathJob*`, `Animation`, `Cameras`,
+    `GameInterface`, `MemoryCard`.
+  What differs here: squads and leaders of enemies, climbing and teleporting
+  are only in this game (or in Nicktoons Unite!).
 
 ## Toshi RTTI / class registration (`TClass`)
 

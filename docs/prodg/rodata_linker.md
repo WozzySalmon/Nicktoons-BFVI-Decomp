@@ -751,3 +751,9 @@ look at what is missing, extra, or in another order:
   defines (game/Unk7F1D08E0's weapon-name width text and `"???"`, which a
   `TSTRIPPED` stand-in held until then). Give the unit the pointers'
   `.sdata` range.
+
+### A static in `.sbss` far from the unit's others is a common symbol
+
+`T *Class::ms_pObject;` without an initialiser becomes a common symbol, placed
+after all units' `.sbss`; a file `static` stays with the unit
+(`AEnemyBehaviour::ms_pLOSCollisionFunctor` against `s_oFreeTasks`).

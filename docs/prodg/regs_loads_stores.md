@@ -1346,3 +1346,35 @@ An address passed as `&var` when `var` is the frame's first local (offset 0)
 never gets a register of its own; if the original keeps it in one
 (`addi r30,r1,8` used twice), the call went through an inline function with a
 reference or `this` (`rotation.Nlerp(from, to, t)`).
+
+### A loop's constant in a register, or a first test of another kind than the last
+
+`TFLOAT fStep = 0.1f;` before the loop (not the literal in the call) keeps the
+constant in a saved float register. `bgt` out of the loop at the top but
+`cror eq,lt; bso` back at the bottom: `if (!(a > b)) { do { ... } while (a <= b); }`
+(`AAIJumpTrajectory::CheckFullJumpCollision`).
+
+### `/=` and an address formed again
+
+`v.Divide(f)` uses the saved register with `v`'s address; `v /= f` (an inline
+over `Divide`) forms the address again (`addi r3,r1,48`). Same for
+`TVector4::DotProduct3(a, b)` against the member call. Look for it when the
+original has `addi rN,r1,OFF` where ours has `mr rN,rSAVED`.
+
+### Set the fields one by one
+
+Three `fneg` whose registers and order differ from `v.Negate3(w)`:
+`v.x = -w.x; v.y = -w.y; ...` (`AAIMoveProbe::SteppedGroundTest`; this also
+changed the vector sum before it).
+
+### A shared flag word reads differently through a struct
+
+`p->m_pFlags->m_uFlags & 0x10` and `*(TUINT *)p->m_pFlags & 0x10` give the same
+instructions in another order (a struct field and a plain number alias
+differently). `ABaseEntity::GetFlags()` uses the plain number, which matches
+everywhere it was tried.
+
+### `Trajectory::Reset()`: fields reached through a member's address
+
+Stores through `addi r6,rTHIS,0x60` instead of `rTHIS+0x90...`: those statements
+are an inline member function of the nested struct.

@@ -1596,3 +1596,32 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   run; with a constant pointer to 0xCC008000 it builds the address with
   `lis`/`ori` instead. This matched four ASpriteShader drawing functions.
 
+
+### Which arm of an `if` with two returns comes first
+
+GCC 2.95 moves the arm of `if (x) return A; ... return B;` to the end when the
+`if` has only the return. So the source order is the reverse of the code's:
+
+- `bne L; li r3,0; b end; L: ...body...; li r3,1` (the failure arm stays in
+  place): write `if (x) { body; return TTRUE; } return TFALSE;`.
+- `beq end_with_li; body; li r3,1; b; li r3,0`: write
+  `if (!x) return TFALSE; body; return TTRUE;`.
+- Three or four `return TFALSE` that all jump to one `li r3,0` at the end, with
+  the body before it: early returns, and the last test positive
+  (`if (a != b) { ...; return TTRUE; } return TFALSE;`).
+
+Used in most of `game/Unk7F14B740`, `Unk7F165BF8` and `Unk7F0CF19C`.
+
+### A `switch` where every handled case returns the same value
+
+`li r3,0; b end` in the middle and one `li r3,1` at the very end: the cases
+`break` to a `return TTRUE;` after the switch, and only the unhandled ones
+(`case 1:`, `default:`) `return TFALSE;` inside it (`AAISchedule::StartTask`).
+A `cmpwi r3,0` followed by an unconditional branch is an explicit `case 0:` that
+does the same as the default.
+
+### A comparison with no branch after it
+
+`subi; cmplwi r9,1` with the result unused: both arms of the `if` had the same
+statements, and the last jump pass merged them after the compare was already
+fixed (`TUnk7F14ADCC::Unk7F14AEC4`: the obstruction is filled in both arms).

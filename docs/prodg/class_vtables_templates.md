@@ -370,3 +370,16 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   vtable, destructor and functions in `symbols.txt` and the build emits them
   (ACounter's `T2DynamicVector`). `template class X<T>;` emits every member.
 
+
+### The order of inline virtual functions at a unit's end is the class's
+
+They are written in the order of their bodies in the class, whatever the vtable
+order is. An override declared after a new virtual function comes after it
+(`AAIBehaviour`: the packet handler, slot 4, is between slots 8 and 9).
+
+### An inline function's constant in the wrong unit
+
+A `TSTRIPPED` inline still puts its float literal in the `.rodata` of the unit
+with the class's vtable. If that unit then has 4 or 8 bytes too many, define the
+inline in the header of the class that uses it (`AAIScheduleManager`'s
+`GetTaskLimit` is in `AAISchedule.h`).

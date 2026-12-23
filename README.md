@@ -16,15 +16,15 @@ No game files are included. You need your own copy of the game.
 
 ## Status
 
-- The build splits `vmtext.bin` into 382 game and engine units plus `lib/opcode`
+- The build splits `vmtext.bin` into 448 game and engine units plus `lib/opcode`
   and `lib/vmtext_libs`, and `main.dol` into 12 objects, relinks them with the
   original SN linker, and both files come out byte-identical.
-- 380 of the 382 units have a source file. 37 of them are still untouched
+- 444 of the 448 units have a source file. 35 of them are still untouched
   generated class stubs, listed in `config/GU6E78/class_stubs.txt`
   (`tools/gen_class_stubs.py`).
-- 6,361 of 13,116 functions match in objdiff's strict mode (432,960 bytes;
-  19.23% overall, 27.45% of configured game code), and 246 units are linked
-  from source (306,512 bytes).
+- 7,198 of 13,116 functions match in objdiff's strict mode (666,028 bytes;
+  29.58% overall, 42.22% of configured game code), and 322 units are linked
+  from source (501,880 bytes).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as
   matching only in objdiff's strict mode (`functionRelocDiffs=all`).

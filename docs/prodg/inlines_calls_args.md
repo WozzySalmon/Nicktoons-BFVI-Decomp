@@ -1244,3 +1244,17 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   `fDelta2` as locals before `fDist` compute both shifts first (5 -> 0;
   with the copy first it gave its source register to the shift, a
   register swap plus a misplaced `mr`).
+
+### `fmr f1` before or after an `mr` for an integer argument: the parameter order
+
+The integer and float arguments use separate registers, so a wrong order of the
+parameters still gives the right registers. Only the order of the moves (in the
+caller, and of the saves in the function itself) shows it:
+`Unk7F14A0F8(pos, count, fRange, pPlayer, pEntity)`, not `(..., pPlayer, fRange, ...)`.
+
+### `li 1; andi.; bne; li 0; cmpwi` for a flag test
+
+An inline with the flag as a parameter: `return (m_uiFlags & a_uiFlag) != 0;`.
+With `li 0; beq; li 1` instead, the inline has a local:
+`TBOOL b = TFALSE; if (m_uiFlags & f) b = TTRUE; return b;` (`AAIHint`).
+A constant flag in the same function needs neither.
