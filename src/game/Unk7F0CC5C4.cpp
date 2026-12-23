@@ -18,7 +18,7 @@
 #include "game/AAttackMessage.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk80135554.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
@@ -69,7 +69,7 @@ void AEnemy::ReleaseToWrapper()
 {
     if (m_pTrigger)
         m_pTrigger->ReleaseEnemy(this);
-    lbl_80135560->Unk7F0D508C(this);
+    AEnemyManager::ms_pSingleton->ReleaseEnemy(this);
 }
 
 void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
@@ -142,7 +142,7 @@ void AEnemy::OnLODChanging(TINT a_iLOD)
     if ((GetFlags() & 0xE00) != a_iLOD) {
         switch (a_iLOD) {
         case 0x800:
-            lbl_80135560->Unk7F0D5FC4(this, 0x800);
+            AEnemyManager::ms_pSingleton->OnLODChanging(this, 0x800);
             break;
         case 0x200:
             GetBehaviour()->SetSelectedEnemy(TNULL);
@@ -158,7 +158,7 @@ void AEnemy::UpdateActiveTime(TFLOAT a_fDeltaTime)
         if ((GetFlags() & 0xE00) != 0x800) {
             if (!HasFlag198(FLAG198_InactiveTimedOut)) {
                 m_fActiveTime += a_fDeltaTime;
-                if (m_fActiveTime >= lbl_80135560->m_pUnk350->m_fMaxInactiveTime) {
+                if (m_fActiveTime >= AEnemyManager::ms_pSingleton->m_pData->m_fMaxInactiveTime) {
                     OnInactiveTimeOut();
                     m_fActiveTime = 0.0f;
                 }
@@ -645,9 +645,9 @@ TVector4 AEnemy::GetScaledHalfSize()
     return vHalfSize;
 }
 
-TFLOAT AEnemy::GetFleeRange() { return lbl_80135560->m_pUnk350->m_fUnk18; }
-TFLOAT AEnemy::GetWidthScale() { return lbl_80135560->m_pUnk350->m_fUnk1C; }
-TFLOAT AEnemy::GetFidgetFreq() { return lbl_80135560->m_pUnk350->m_fUnk54; }
+TFLOAT AEnemy::GetFleeRange() { return AEnemyManager::ms_pSingleton->m_pData->m_fFleeRange; }
+TFLOAT AEnemy::GetWidthScale() { return AEnemyManager::ms_pSingleton->m_pData->m_fWidthScale; }
+TFLOAT AEnemy::GetFidgetFreq() { return AEnemyManager::ms_pSingleton->m_pData->m_fFidgetFreq; }
 
 void AEnemy::SetBBox(TVector4 a_vHalfSize)
 {
@@ -719,7 +719,7 @@ static TSTRIPPED TFLOAT AEnemy_Stripped()
 inline TBOOL AEnemy::IsInvulnerable() { return TFALSE; }
 inline TINT AEnemy::Unk7F0C29AC() { return 1; }
 inline TINT AEnemy::Unk7F0C29B4() { return 1; }
-inline void AEnemy::Unk85() {}
+inline void AEnemy::OnAttackTimedOut(ABaseEntity *a_pTarget) {}
 inline TINT AEnemy::GetMaxTasks() { return 0; }
 inline TFLOAT AEnemy::GetLeaderRange() { return 0.0f; }
 inline void AEnemy::TakeDamage(TINT a_iDamage) { m_iHealth -= a_iDamage; }

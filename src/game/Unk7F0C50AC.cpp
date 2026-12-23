@@ -8,7 +8,7 @@
 #include "game/AEntityData.h"
 #include "game/TUnk7F0C54F4.h"
 #include "game/TUnk80135530.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80196104.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -192,17 +192,17 @@ void TUnk7F0C54F4::Unk7F0C5B0C()
     EnemyCounts::Iterator it;
     TINT iCount = 0;
     EnemyCounts::Iterator itEnd = m_oEnemyCounts.End();
-    TUnk80135560 *pManager = lbl_80135560;
+    AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
     for (it = m_oEnemyCounts.Begin(); it != itEnd; ++it) {
         TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
         Unk7F0D7710(it->m_First);
         iCount += it->m_Second.m_iCount;
-        pManager->Unk7F0D4864(it->m_First, it->m_Second.m_iCount);
+        pManager->InitEnemyPool(it->m_First, it->m_Second.m_iCount);
         TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
     }
     m_oEnemyCounts.Clear();
-    pManager->Unk7F0D54AC(iCount);
-    pManager->Unk7F0D674C(iCount);
+    pManager->InitEnemyUpdatePool(iCount);
+    pManager->InitAttackerPool(iCount);
 }
 
 void TUnk7F0C54F4::Unk7F0C5C00()

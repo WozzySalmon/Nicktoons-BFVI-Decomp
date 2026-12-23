@@ -16,7 +16,7 @@
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk801352EC.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 #include "game/TUnkStateMgr.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
@@ -73,7 +73,7 @@ TBOOL TUnk7F044260::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_Run:
         lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
-        lbl_80135560->Unk2(a_fDeltaTime);
+        AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
         break;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -94,8 +94,8 @@ void TUnk7F044260::OnInsertion()
     lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
 
     AProjectileManager::ms_pSingleton->InitPool(0, 10);
-    lbl_80135560->Unk7F0D4864(0, 10);
-    lbl_80135560->Unk7F0D4CE0(0, TVector4(0.0f, -15.0f, 1.0f, 1.0f), TVector4::VEC_POSX, 0, 1, 0, -1, TNULL, -1);
+    AEnemyManager::ms_pSingleton->InitEnemyPool(0, 10);
+    AEnemyManager::ms_pSingleton->CreateEnemy(0, TVector4(0.0f, -15.0f, 1.0f, 1.0f), TVector4::VEC_POSX, 0, 1, 0, -1, TNULL, -1);
     m_fUnk30 = 0.0f;
 }
 
@@ -103,7 +103,7 @@ void TUnk7F044260::OnRemoval()
 {
     lbl_801352EC->Unk7F08D3A4();
     lbl_8013552C->Unk7F0C54A0();
-    lbl_80135560->Unk1();
+    AEnemyManager::ms_pSingleton->DestroyPools();
     AProjectileManager::ms_pSingleton->DeletePools();
     lbl_80135084->Unk7F006C50();
     delete lbl_80135084;

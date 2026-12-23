@@ -83,18 +83,18 @@ void fn_7F013B88()
             fn_7F027BC0(((TUnkModelComponent *)it->GetModelComponent())->m_pModel->m_pUnk54);
     }
 
-    TUnk80135560 *pManager = lbl_80135560;
-    T2DList<TUnk80135560::SquadMember> *pSquad;
+    AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
+    AEnemyManager::EnemyList *pSquad;
     for (TINT i = 0; i < 0x18; i++) {
-        pSquad = pManager->Unk7F0D6DAC(i);
-        if (pManager->Unk7F0D6E54(i) > 0) {
-            ABaseEntity *pEnemy = pManager->Unk7F0D4CE0(i, TVector4::VEC_ZERO, TVector4::VEC_POSX, 0, 1, 0, -1, 0, -1);
+        pSquad = pManager->GetActiveList(i);
+        if (pManager->GetNumEnemies(i) > 0) {
+            AEnemy *pEnemy = pManager->CreateEnemy(i, TVector4::VEC_ZERO, TVector4::VEC_POSX, 0, 1, 0, -1, 0, -1);
             fn_7F027BC0(((TUnkModelComponent *)pEnemy->GetModelComponent())->m_pModel->m_pUnk54);
-            pManager->Unk7F0D508C(pEnemy);
+            pManager->ReleaseEnemy(pEnemy);
         }
     }
-    T2DList<TUnk80135560::SquadMember>::Iterator it = pSquad->Begin();
-    T2DList<TUnk80135560::SquadMember>::Iterator itEnd = pSquad->End();
+    AEnemyManager::EnemyList::Iterator it = pSquad->Begin();
+    AEnemyManager::EnemyList::Iterator itEnd = pSquad->End();
 }
 
 TUnk7F013D50::TUnk7F013D50()

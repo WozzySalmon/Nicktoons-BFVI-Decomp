@@ -9,7 +9,7 @@ class APropTriggerEnemyGroup;
 struct TUnk80135554Path;
 
 // The base of the enemies (OpenToshi's; 0x1F0 bytes, abstract): the enemy
-// manager (TUnk80135560) makes and keeps them, and hands them out to the
+// manager (AEnemyManager) makes and keeps them, and hands them out to the
 // triggers of the level. Code in game/Unk7F0CC468.cpp.
 class AEnemy : public ACharEntity {
     TDECLARE_CLASS();
@@ -91,7 +91,7 @@ public:
     virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
     virtual TBOOL IsInvulnerable();
     virtual void OnDeath(const AEntityIOPacket &a_rcPacket);
-    virtual void Unk85();
+    virtual void OnAttackTimedOut(ABaseEntity *a_pTarget); // it had its target for itself too long
     virtual TINT GetMaxTasks();      // how many schedules are remembered
     virtual TFLOAT GetLeaderRange(); // how near it stays to its leader
     virtual TFLOAT GetFidgetFreq();

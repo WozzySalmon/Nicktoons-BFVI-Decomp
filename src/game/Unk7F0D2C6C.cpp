@@ -8,7 +8,7 @@
 #include "game/APathfindingComponent.h"
 #include "game/AStaticCVars.h"
 #include "game/TUnk7F082750.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 
 extern TScheduleTable<AEnemySchedule::NUM_SCHEDULES> s_aSchedules __asm__("lbl_800CD530");
 
@@ -64,7 +64,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
         m_pEnemyBehaviour->UpdateEnemyList(0.0f);
         if (m_pEnemyBehaviour->GetSelectedEnemy()) {
             if (m_pEnemyBehaviour->GetSelectEnemyType() == 1 &&
-                !lbl_80135560->Unk7F0D6998(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy()))
+                !AEnemyManager::ms_pSingleton->StartAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy()))
                 return TFALSE;
             GetEnemy()->StartStatesForTask(11);
             if (!GetEnemy()->m_bAttackFailed)
@@ -354,7 +354,7 @@ void AEnemySchedule::OnTaskFailed(TINT a_eTask)
         break;
     case 11:
         if (m_pEnemyBehaviour->GetSelectEnemyType() == 1)
-            lbl_80135560->Unk7F0D6A6C(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
+            AEnemyManager::ms_pSingleton->StopAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
         break;
     case 13:
         break;
@@ -377,7 +377,7 @@ void AEnemySchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
         break;
     case 11:
         if (m_pEnemyBehaviour->GetSelectEnemyType() == 1)
-            lbl_80135560->Unk7F0D6A6C(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
+            AEnemyManager::ms_pSingleton->StopAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
         break;
     case 17:
         GetEnemy()->ReleaseToWrapper();
@@ -415,9 +415,9 @@ void AEnemySchedule::HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rc
 
 AEnemy *AEnemySchedule::GetEnemy() const { return (AEnemy *)m_pOwner; }
 
-TFLOAT AEnemySchedule::GetAttackRecoverTime() { return lbl_80135560->m_pUnk350->m_fUnk48; }
-TFLOAT AEnemySchedule::GetGotoAttackTimeLimit() { return lbl_80135560->m_pUnk350->m_fUnk4C; }
-TFLOAT AEnemySchedule::GetGotoAttackTimeUpdate() { return lbl_80135560->m_pUnk350->m_fUnk50; }
+TFLOAT AEnemySchedule::GetAttackRecoverTime() { return AEnemyManager::ms_pSingleton->m_pData->m_fAttackRecoverTime; }
+TFLOAT AEnemySchedule::GetGotoAttackTimeLimit() { return AEnemyManager::ms_pSingleton->m_pData->m_fGotoAttackTimeLimit; }
+TFLOAT AEnemySchedule::GetGotoAttackTimeUpdate() { return AEnemyManager::ms_pSingleton->m_pData->m_fGotoAttackTimeUpdate; }
 
 TBOOL AEnemySchedule::StartSchedule(TINT a_eSchedule)
 {

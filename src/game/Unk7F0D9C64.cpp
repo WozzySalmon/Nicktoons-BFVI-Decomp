@@ -8,7 +8,7 @@
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 
 TDEFINE_CLASS_NORUNTIME(ASandGrunt, AEnemy, 0x10000, 1);
 
@@ -180,7 +180,7 @@ TBOOL ASandGrunt::CanTeleport() { return TFALSE; }
 TBOOL ASandGrunt::SetTeleport(const TVector4 &a_rcPosition)
 {
     TVector4 vNormal;
-    lbl_80135560->m_bCanSearchPoint = TFALSE;
+    AEnemyManager::ms_pSingleton->m_bCanUpdate = TFALSE;
     TVector4 vPoint = a_rcPosition;
     TFLOAT fHeight = GetCollisionObject()->GetHalfSize().y;
     vPoint.y -= fHeight * 2.0f;

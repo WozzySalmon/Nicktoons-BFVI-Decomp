@@ -70,7 +70,7 @@ void Unk7F0C6230()
     ACharEntity::InitialiseStatic();
     Unk7F0FF248();
     new AProjectileManager();
-    new TUnk80135560();
+    new AEnemyManager();
     AAIMoveProbe::Init();
     AAIJumpTrajectory::Init();
     fn_7F0CB9B4();
@@ -102,7 +102,7 @@ void Unk7F0C647C()
     AAIJumpTrajectory::Destroy();
     AAIMoveProbe::Destroy();
     AAIWaypoint::sm_FreeList.DeleteAll();
-    delete lbl_80135560;
+    delete AEnemyManager::ms_pSingleton;
     fn_7F0CBA3C();
     Unk7F11FF30();
     Unk7F12D1E0();

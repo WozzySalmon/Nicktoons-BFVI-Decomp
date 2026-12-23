@@ -8,7 +8,7 @@
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F0C54F4.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TUtil.h"
 
@@ -92,7 +92,7 @@ void APropTriggerEnemyGroup::Tick(TFLOAT a_fDeltaTime)
                     bAllDead = TFALSE;
                 } else {
                     m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
-                    lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+                    AEnemyManager::ms_pSingleton->ReleaseEnemy((AEnemy *)m_aSpawned[i].m_pEnemy);
                     m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
                     m_aSpawned[i].m_pEnemy = TNULL;
                 }
@@ -122,7 +122,7 @@ void APropTriggerEnemyGroup::ReleaseEnemy(AEnemy *a_pEnemy)
     for (TINT i = 0; i < MAX_SPAWNED; i++) {
         if (m_aSpawned[i].m_pEnemy == a_pEnemy) {
             m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
-            lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+            AEnemyManager::ms_pSingleton->ReleaseEnemy((AEnemy *)m_aSpawned[i].m_pEnemy);
             m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
             m_aSpawned[i].m_pEnemy = TNULL;
             break;
@@ -205,7 +205,7 @@ void APropTriggerEnemyGroup::FlagEnemyAsSuicider(AEnemy *a_pEnemy)
     for (TINT i = 0; i < MAX_SPAWNED; i++) {
         if (m_aSpawned[i].m_pEnemy == a_pEnemy) {
             m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Suicider;
-            lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+            AEnemyManager::ms_pSingleton->ReleaseEnemy((AEnemy *)m_aSpawned[i].m_pEnemy);
             m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
             m_aSpawned[i].m_pEnemy = TNULL;
             break;
@@ -239,7 +239,7 @@ inline void APropTriggerEnemyGroup::ReleaseAllEnemies()
     for (TINT i = 0; i < MAX_SPAWNED; i++) {
         if (m_aSpawned[i].m_pEnemy) {
             m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
-            lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
+            AEnemyManager::ms_pSingleton->ReleaseEnemy((AEnemy *)m_aSpawned[i].m_pEnemy);
             m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
             m_aSpawned[i].m_pEnemy = TNULL;
         }

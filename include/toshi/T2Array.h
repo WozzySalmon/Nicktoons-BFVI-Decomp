@@ -3,28 +3,16 @@
 
 #include "toshi/Defines.h"
 
-// Toshi 2.0's fixed-size array (OpenToshi's T2Array): Capacity elements of
-// T stored in place. GetCapacity is an inline function, so a count compared
-// with it keeps the constant (cmpwi 5/bge, not cmpwi 4/bgt), and operator[]
-// addresses an element from the array's start without folding the index's
-// constant into the offset.
-template <class T, TINT Capacity>
+// An array of a fixed size as a class of its own (OpenBarnyard's T2Array).
+// An item's address is (array + offset of the item), where a plain array in
+// an object gives (offset + object).
+template <class T, TINT Count>
 class T2Array {
 public:
-    void InitialiseAll(const T &a_rValue)
-    {
-        for (TINT i = 0; i < Capacity; i++)
-            (*this)[i] = a_rValue;
-    }
+    T &operator[](TINT a_iIndex) { return m_aItems[a_iIndex]; }
+    const T &operator[](TINT a_iIndex) const { return m_aItems[a_iIndex]; }
 
-    TINT GetCapacity() const { return Capacity; }
-    T *GetArray() { return m_aData; }
-
-    T &operator[](TINT a_iIndex) { return m_aData[a_iIndex]; }
-    const T &operator[](TINT a_iIndex) const { return m_aData[a_iIndex]; }
-
-private:
-    T m_aData[Capacity];
+    T m_aItems[Count]; // 0x0
 };
 
 #endif

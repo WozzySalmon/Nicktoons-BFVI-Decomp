@@ -16,7 +16,7 @@
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 #include "game/TUnk80135580.h"
 #include "toshi/TMath.h"
 
@@ -74,7 +74,7 @@ void AEnemyBehaviour::ResetComponent()
 void AEnemyBehaviour::InitialiseStatic()
 {
     ms_pLOSCollisionFunctor = new AEnemyLOSCollisionFunctor();
-    TINT iCount = lbl_80135560->m_pUnk350->m_iMaxBehaviourTasks;
+    TINT iCount = AEnemyManager::ms_pSingleton->m_pData->m_iMaxBehaviourTasks;
     for (TINT i = 0; i < iCount; i++)
         s_oFreeTasks.PushBack(new AEnemyBehaviourTask());
 }
@@ -203,9 +203,9 @@ void AEnemyBehaviour::Unk7F0CFABC()
     TFLOAT fRange = pOwner->GetVisualRange();
     fRange *= fRange;
 
-    T2DList<TUnk80135560::SquadMember> *pSquad = lbl_80135560->Unk7F0D6DAC(GetEnemyOwner()->GetSquad());
-    T2DList<TUnk80135560::SquadMember>::Iterator it = pSquad->Begin();
-    T2DList<TUnk80135560::SquadMember>::Iterator itEnd = pSquad->End();
+    AEnemyManager::EnemyList *pSquad = AEnemyManager::ms_pSingleton->GetActiveList(GetEnemyOwner()->GetSquad());
+    AEnemyManager::EnemyList::Iterator it = pSquad->Begin();
+    AEnemyManager::EnemyList::Iterator itEnd = pSquad->End();
     while (it != itEnd) {
         ACharEntity *pMember = it->m_pEnemy;
         if (TVector4::DistanceSq(pMember->GetPosition(), vPosition) <= fRange) {
@@ -324,8 +324,8 @@ void AEnemyBehaviour::UpdateFrustration(TBOOL a_bReset)
     if (a_bReset) {
         pNode->m_fFrustration = 0.0f;
     } else {
-        pNode->m_fFrustration += lbl_80135560->m_pUnk350->m_fFrustrationStep;
-        pNode->m_fFrustration = TMath::Min(pNode->m_fFrustration, lbl_80135560->m_pUnk350->m_fFrustrationMax);
+        pNode->m_fFrustration += AEnemyManager::ms_pSingleton->m_pData->m_fFrustrationStep;
+        pNode->m_fFrustration = TMath::Min(pNode->m_fFrustration, AEnemyManager::ms_pSingleton->m_pData->m_fFrustrationMax);
     }
 }
 
@@ -553,7 +553,7 @@ void AEnemyBehaviour::Unk7F0D0E74(ABaseEntity *a_pEnemy, TBOOL a_bUnk)
 {
     if (IsEnemy(a_pEnemy) && !IsKnownEnemy(a_pEnemy))
         AddToEnemyList(a_pEnemy);
-    lbl_80135560->Unk7F0D65A8(GetEnemyOwner(), a_pEnemy, a_bUnk);
+    AEnemyManager::ms_pSingleton->OnTargetChanged(GetEnemyOwner(), a_pEnemy, a_bUnk);
     m_pSelectedEnemy = a_pEnemy;
 }
 
@@ -598,7 +598,7 @@ AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D1008()
     it = m_oEnemies.Begin();
     itEnd = m_oEnemies.End();
     while (it != itEnd) {
-        if (m_pSelectedEnemy == it->m_pEnemy || lbl_80135560->Unk7F0D6604(it->m_pEnemy, iSquad) == 0)
+        if (m_pSelectedEnemy == it->m_pEnemy || AEnemyManager::ms_pSingleton->GetNumAttackers(it->m_pEnemy, iSquad) == 0)
             return it;
         ++it;
     }
@@ -627,7 +627,7 @@ AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D10F0()
         it = m_oEnemies.RBegin();
         itEnd = m_oEnemies.REnd();
         while (it != itEnd) {
-            TINT iCount = lbl_80135560->Unk7F0D6604(it->m_pEnemy, iSquad);
+            TINT iCount = AEnemyManager::ms_pSingleton->GetNumAttackers(it->m_pEnemy, iSquad);
             if (iCount < GetMaxMobSquadSize()) {
                 if (iCount > 0)
                     return it;
@@ -640,7 +640,7 @@ AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D10F0()
         it = m_oEnemies.Begin();
         itEnd = m_oEnemies.End();
         while (it != itEnd) {
-            TINT iCount = lbl_80135560->Unk7F0D6604(it->m_pEnemy, iSquad);
+            TINT iCount = AEnemyManager::ms_pSingleton->GetNumAttackers(it->m_pEnemy, iSquad);
             if (iCount < GetMaxMobSquadSize()) {
                 if (iCount > 0)
                     return it;
@@ -683,7 +683,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     }
 
     TFLOAT fTarget;
-    if (lbl_80135560->Unk7F0D6604(pPlayer, iSquad) == (m_pSelectedEnemy == pPlayer))
+    if (AEnemyManager::ms_pSingleton->GetNumAttackers(pPlayer, iSquad) == (m_pSelectedEnemy == pPlayer))
         fTarget = fTargetFactor;
     else
         fTarget = 0.0f;
@@ -706,7 +706,7 @@ void AEnemyBehaviour::SetLeader(ACharEntity *a_pLeader)
     if (m_pLeader == a_pLeader)
         return;
 
-    lbl_80135560->Unk7F0D66EC(GetEnemyOwner(), a_pLeader);
+    AEnemyManager::ms_pSingleton->OnLeaderChanged(GetEnemyOwner(), a_pLeader);
     m_iNumFollowers = -1;
     m_pLeader = a_pLeader;
     if (a_pLeader != TNULL)
@@ -773,7 +773,7 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
                                        TBOOL a_bCheckGround, TBOOL a_bCheckView, TBOOL a_bCheckSpace, TBOOL a_bCheckFree,
                                        const TVector4 &a_rcDirection)
 {
-    if (!lbl_80135560->m_bCanSearchPoint) {
+    if (!AEnemyManager::ms_pSingleton->m_bCanUpdate) {
         m_iSurroundResult = SURROUNDRESULT_NotThisFrame;
         return SURROUNDRESULT_NotThisFrame;
     }
@@ -823,21 +823,21 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
         TObject *pObject;
         if (pHit == TNULL || (pObject = pHit->m_pOwner) == a_pEnemy ||
             pObject == pOwner->GetMotor()->m_pGroundObject) {
-            if (a_bCheckFree && !lbl_80135560->Unk7F0D6B8C(pOwner, a_pEnemy, vPoint)) {
+            if (a_bCheckFree && !AEnemyManager::ms_pSingleton->TakePoint(pOwner, a_pEnemy, vPoint)) {
                 Unk7F0D2794(&vTarget, &vPoint, 0, 3);
                 continue;
             }
 
             a_rvOutPoint = vPoint;
             Unk7F0D2794(&vTarget, &vPoint, 1, 0);
-            lbl_80135560->m_bCanSearchPoint = TFALSE;
+            AEnemyManager::ms_pSingleton->m_bCanUpdate = TFALSE;
             m_iSurroundResult = SURROUNDRESULT_Found;
             return SURROUNDRESULT_Found;
         }
         Unk7F0D2794(&vTarget, &vPoint, 0, 2);
     }
 
-    lbl_80135560->m_bCanSearchPoint = TFALSE;
+    AEnemyManager::ms_pSingleton->m_bCanUpdate = TFALSE;
     m_iSurroundResult = SURROUNDRESULT_NoPoint;
     return SURROUNDRESULT_NoPoint;
 }
@@ -938,7 +938,7 @@ AEnemy *AEnemyBehaviour::GetEnemyOwner()
 void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5,
                                        TFLOAT *a_pUnk6)
 {
-    TUnk80135560Inner *pData = lbl_80135560->m_pUnk350;
+    AEnemyManager::EnemiesData *pData = AEnemyManager::ms_pSingleton->m_pData;
     *a_pUnk1 = pData->m_afThreatFactors[0];
     *a_pUnk2 = pData->m_afThreatFactors[4];
     *a_pUnk3 = pData->m_afThreatFactors[1];

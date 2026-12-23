@@ -3,7 +3,7 @@
 #include "game/AEnemyWrapper.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk80135554.h"
-#include "game/TUnk80135560.h"
+#include "game/AEnemyManager.h"
 
 TClass *AEnemyWrapper::GetClass() const { return &ms_oClass; }
 TObject *AEnemyWrapper::CreateTObject() { return (TObject *)new AEnemyWrapper(); }
@@ -49,7 +49,7 @@ AEnemy *AEnemyWrapper::SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, TUnk8
     }
     TVector4 vFacing = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
     vFacing.w = 1.0f;
-    return (AEnemy *)lbl_80135560->Unk7F0D4CE0(m_iEnemyType, vPosition, vFacing, a_iPickupType, a_iPickupCount, m_bStartHidden, m_iLink,
+    return (AEnemy *)AEnemyManager::ms_pSingleton->CreateEnemy(m_iEnemyType, vPosition, vFacing, a_iPickupType, a_iPickupCount, m_bStartHidden, m_iLink,
                                                m_pPath, m_iPathPoint);
 }
 

@@ -77,7 +77,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
         lbl_8013558C->Unk7F10E558(a_fDeltaTime);
         AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
-        lbl_80135560->Unk2(a_fDeltaTime);
+        AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
         lbl_8013530C->Unk7F090230(a_fDeltaTime);
         lbl_801355B0->Update(a_fDeltaTime);
         lbl_801355BC->Unk7F14500C(a_fDeltaTime);

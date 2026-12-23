@@ -94,7 +94,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
     lbl_8013558C->Unk7F10E558(a_fDeltaTime);
     AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
-    lbl_80135560->Unk2(a_fDeltaTime);
+    AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
     lbl_8013530C->Unk7F090230(a_fDeltaTime);
     lbl_801355B0->Update(a_fDeltaTime);
     lbl_801355BC->Unk7F14500C(a_fDeltaTime);
@@ -108,7 +108,7 @@ void AFlythroughState::OnInsertion()
     lbl_80135134->Unk7F029DD0(1);
     lbl_80135134->Unk7F029DBC()->PlayAnimation(m_oAnimation.m_pBuffer);
     TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
-    lbl_80135560->Unk7F0D7094(1);
+    AEnemyManager::ms_pSingleton->PauseForCutscene(1);
     lbl_80135098->Unk7F00A374(3);
     Unk7F18C6E4(lbl_80135764 & ~1);
     TUnkStateMgr::ms_pSingleton->ShowBars(1, 0.0f);
@@ -118,7 +118,7 @@ void AFlythroughState::OnInsertion()
 void AFlythroughState::OnRemoval()
 {
     lbl_80135134->Unk7F029DD0(0);
-    lbl_80135560->Unk7F0D7094(0);
+    AEnemyManager::ms_pSingleton->PauseForCutscene(0);
     lbl_80135098->Unk7F00A374(2);
     Unk7F18C6E4(lbl_80135764 | 1);
     TUnkStateMgr::ms_pSingleton->ShowBars(0, 0.0f);

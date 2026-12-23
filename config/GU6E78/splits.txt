@@ -1583,11 +1583,13 @@ game/Unk7F0D2C6C.cpp:
 	.bss        start:0x800CD530 end:0x800CD5D4
 	.sdata2     start:0x80136B50 end:0x80136B80
 
-game/Unk7F0D4380.cpp:
+game/AEnemyManager.cpp:
 	.vmtext     start:0x7F0D4380 end:0x7F0D7710
 	.ctors      start:0x7F1EB450 end:0x7F1EB454
 	.dtors      start:0x7F1EB980 end:0x7F1EB984
 	.rodata     start:0x80058CD0 end:0x80058F28
+	.bss        start:0x800CD5D4 end:0x800CD5E0
+	.sdata      start:0x80135560 end:0x8013556C
 
 game/Unk7F0D7710.cpp:
 	.vmtext     start:0x7F0D7710 end:0x7F0D78AC
