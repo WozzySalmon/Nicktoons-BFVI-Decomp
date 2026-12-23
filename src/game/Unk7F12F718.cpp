@@ -47,7 +47,7 @@ public:
     TINT16 m_iPullAnim;        // 0x14A
     TBOOL m_bPulling;          // 0x14C
     TBOOL m_bUnk150;           // 0x150: set by packets 8 and 9
-    TUnk7F07A63C *m_pTarget;   // 0x154
+    TUnk7F07A048 *m_pTarget;   // 0x154
 };
 
 TClass *APropLever::GetClass() const { return &ms_oClass; }

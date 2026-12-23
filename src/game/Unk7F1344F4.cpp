@@ -46,7 +46,7 @@ public:
     static TINT ms_iEffect __asm__("lbl_801355A4");
 
     TBOOL m_bFound;          // 0x140
-    TUnk7F07A63C *m_pTarget; // 0x144
+    TUnk7F07A048 *m_pTarget; // 0x144
 };
 
 TClass *APropDecoration::GetClass() const { return &ms_oClass; }

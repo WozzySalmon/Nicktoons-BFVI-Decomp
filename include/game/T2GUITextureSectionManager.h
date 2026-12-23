@@ -7,6 +7,9 @@ class T2GUIMaterial;
 
 // A named part of a texture (0x3C bytes), as in OpenBarnyard.
 struct T2GUITextureSection {
+    TFLOAT GetWidth() const { return m_iRight - m_iLeft; }
+    TFLOAT GetHeight() const { return m_iBottom - m_iTop; }
+
     const TCHAR *m_szName;        // 0x0
     const TCHAR *m_szTextureFile; // 0x4
     TINT m_iLeft;                 // 0x8

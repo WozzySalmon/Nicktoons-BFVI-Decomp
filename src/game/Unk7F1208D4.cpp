@@ -228,7 +228,7 @@ public:
     TINT m_iUnk3BC;
     TUINT8 m_aUnk3C0[0x8];
     TUnk7F122E38 *m_pUnk3C8;
-    TUnk7F07A63C *m_pUnk3CC;
+    TUnk7F07A048 *m_pUnk3CC;
 };
 
 TClass *APropInteractable::GetClass() const { return &ms_oClass; }
@@ -341,7 +341,7 @@ void APropInteractable::Unk7F123954(TBOOL a_bUnk)
     if (a_bUnk) {
         if (m_pUnk3CC == TNULL) {
             m_pUnk3CC = lbl_80135250->Unk7F07A63C(0);
-            m_pUnk3CC->m_pOwner = this;
+            m_pUnk3CC->m_pOwner = (ABaseEntity *)this;
         }
     } else {
         if (m_pUnk3CC != TNULL) {

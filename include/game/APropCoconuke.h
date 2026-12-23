@@ -5,7 +5,7 @@
 #include "game/AProp.h"
 #include "game/AFXCompositionInstance.h"
 
-class TUnk7F07A63C;
+class TUnk7F07A048;
 class TUnk7F11B5E0;
 
 // A coconut that explodes; an APropCoconukeTree throws it.
@@ -48,7 +48,7 @@ public:
     TFLOAT m_fGroundY;          // 0x170
     TINT m_iSoundID;            // 0x174
     AFXCompositionInstance m_oEffect;     // 0x180
-    TUnk7F07A63C *m_pUnk250;    // 0x250
+    TUnk7F07A048 *m_pUnk250;    // 0x250
 };
 
 #endif

@@ -846,14 +846,17 @@ game/Unk7F07A048.cpp:
 game/Unk7F07A4C8.cpp:
 	.vmtext     start:0x7F07A4C8 end:0x7F07A9E0
 	.rodata     start:0x80053718 end:0x80053788
+	.sdata2     start:0x80136AF4 end:0x80136AFC
 
 game/Unk7F07A9E0.cpp:
 	.vmtext     start:0x7F07A9E0 end:0x7F07B17C
 	.rodata     start:0x80053788 end:0x80053898
+	.sbss       start:0x80136234 end:0x8013623C align:4
 
 game/Unk7F07B17C.cpp:
 	.vmtext     start:0x7F07B17C end:0x7F07B414
 	.rodata     start:0x80053898 end:0x80053910
+	.data       start:0x8007C3F0 end:0x8007C404
 
 game/Unk7F07B414.cpp:
 	.vmtext     start:0x7F07B414 end:0x7F07B6C0
