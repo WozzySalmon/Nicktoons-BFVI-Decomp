@@ -76,6 +76,7 @@ public:
     // Whether the pad works.
     TBOOL IsReady();
 
+    void EnableSounds(TBOOL a_bEnable) TSTRIPPED;
     TINT GetCurrent() const TSTRIPPED;
     TINT GetPressed() const TSTRIPPED;
     TINT GetState() const TSTRIPPED;
@@ -96,6 +97,7 @@ public:
     TFLOAT m_fTime;                            // 0x260
 };
 
+inline void TUnk7F06B4D4::EnableSounds(TBOOL a_bEnable) { m_bSounds = a_bEnable; }
 inline TINT TUnk7F06B4D4::GetCurrent() const { return m_iCurrent; }
 inline TINT TUnk7F06B4D4::GetPressed() const { return m_iPressed; }
 inline TINT TUnk7F06B4D4::GetState() const { return m_iState; }

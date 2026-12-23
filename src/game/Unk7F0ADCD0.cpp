@@ -150,7 +150,7 @@ void AAutosaveManager::UpdateTextPosition()
     TUnk80135224Data *pStyle = TUnk80135224::ms_pSingleton->m_pUnk58;
     T2GUITransform &rTransform = m_oText.GetTransform();
     if (lbl_80135248->IsShown())
-        rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9CC - lbl_80135248->Unk7F076A70());
+        rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9CC - lbl_80135248->GetTop());
     else
         rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9C8);
 }

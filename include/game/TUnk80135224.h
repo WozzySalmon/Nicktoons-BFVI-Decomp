@@ -16,6 +16,12 @@ class TUnk7F18BD34;
 // 0x34 and 0x4C go with titles, 0x374 and 0x10C with the entries.
 struct TUnk80135224Data {
     TUINT8 m_aUnk00[0x4];
+    // How long a text takes to read: m_fTime for each m_fUnit characters.
+    struct ReadTime {
+        TFLOAT m_fUnit; // 0x0
+        TFLOAT m_fTime; // 0x4
+    };
+
     TUnk7F071B74Style m_oUnk04;       // 0x4: the style texts have at first
     TUnk7F071B74Style m_oUnk1C;       // 0x1C: a button in a prompt
     TUnk7F071B74Style m_oUnk34;       // 0x34
@@ -141,7 +147,7 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk884;          // 0x884: and of the number of pickups,
     TFLOAT m_fUnk888;          // 0x888: the gap between them
     TFLOAT m_fUnk88C;          // 0x88C: and its width, a part of the screen's
-    TUINT8 m_aUnk890[0x894 - 0x890];
+    TFLOAT m_fUnk890;          // 0x890: how long the message about a costume's price stays
     TFLOAT m_fUnk894;          // 0x894
     TFLOAT m_fUnk898;          // 0x898: the end of a level: the size of its frame,
     TFLOAT m_fUnk89C;          // 0x89C
@@ -187,7 +193,7 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk9C4;          // 0x9C4: the autosave text's distance from the right,
     TFLOAT m_fUnk9C8;          // 0x9C8: from the bottom,
     TFLOAT m_fUnk9CC;          // 0x9CC: and from the bottom over the HUD
-    TUINT8 m_aUnk9D0[0xA08 - 0x9D0];
+    ReadTime m_aReadTimes[7];  // 0x9D0: for each of the console's languages
     TFLOAT m_fUnkA08;          // 0xA08
     TFLOAT m_fUnkA0C;          // 0xA0C
 };

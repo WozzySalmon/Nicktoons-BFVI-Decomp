@@ -206,9 +206,9 @@ void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)
                     iDescription = m_iDescription;
                 else
                     iDescription = m_iUpgradedDescription;
-                pPopup->Unk7F0765B8(iDescription, GetData()->m_fDescriptionTime);
+                pPopup->ShowText(iDescription, GetData()->m_fDescriptionTime);
             } else {
-                lbl_80135248->m_fUnk26C = GetData()->m_fDescriptionTime;
+                lbl_80135248->m_fTime = GetData()->m_fDescriptionTime;
             }
             m_bPlayerNear = TTRUE;
         } else {

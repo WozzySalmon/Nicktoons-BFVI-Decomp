@@ -99,7 +99,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     lbl_801355B0->Update(a_fDeltaTime);
     lbl_801355BC->Unk7F14500C(a_fDeltaTime);
     AJobQueue::GetInstance()->Update(a_fDeltaTime);
-    lbl_80135248->Unk7F0767AC(a_fDeltaTime);
+    lbl_80135248->Update(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 

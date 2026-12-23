@@ -31,7 +31,7 @@ AConfirmationState::~AConfirmationState() {}
 
 void AConfirmationState::OnInsertion()
 {
-    lbl_80135248->Unk7F076694();
+    lbl_80135248->HideText();
     m_oUnk2C.LockUntilOpen(1);
     m_oUnk2C.AddText(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_oUnk2C.AddButton(m_pYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
@@ -43,10 +43,10 @@ void AConfirmationState::OnInsertion()
 
 void AConfirmationState::OnRemoval()
 {
-    lbl_80135248->Unk7F0766A8();
+    lbl_80135248->UnhideText();
     if (m_iUnk159C == 0) {
         *m_pAnswer = 1;
-        lbl_80135248->Unk7F076694();
+        lbl_80135248->HideText();
     } else {
         *m_pAnswer = 2;
     }

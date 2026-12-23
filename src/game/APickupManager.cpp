@@ -109,7 +109,7 @@ void APickupManager::CheckUnlock(TINT a_iType)
     if (iLeft > 0) {
         TINT iEntry = lbl_80135504->Unk7F0B09D0(a_iType);
         if (iEntry != -1 && !lbl_80135504->Unk7F0B08FC(iEntry))
-            lbl_80135248->Unk7F076604(iLeft, a_iType, iEntry);
+            lbl_80135248->ShowCost(iLeft, a_iType, iEntry);
     }
 }
 

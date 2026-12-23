@@ -120,7 +120,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
             AJobQueue::ms_Instance->Update(a_fDeltaTime);
             lbl_801350EC->Update();
             lbl_8013524C->Update(a_fDeltaTime);
-            lbl_80135248->Unk7F0767AC(a_fDeltaTime);
+            lbl_80135248->Update(a_fDeltaTime);
             lbl_80135254->Update(a_fDeltaTime);
             lbl_80135250->Update(a_fDeltaTime);
         } else {

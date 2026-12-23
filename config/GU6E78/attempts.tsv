@@ -11912,3 +11912,22 @@ RenderFilledRectangle__12TUnk7F074D34RC8TVector2T1	game/Unk7F074D34	7F075D00	cla
 UpdateTransform__12TUnk7F074D34	game/Unk7F074D34	7F075E28	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
 SetScissor__12TUnk7F074D34ffff	game/Unk7F074D34	7F075F2C	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
 ClearScissor__12TUnk7F074D34	game/Unk7F074D34	7F075FF8	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+__12TUnk7F076038	game/Unk7F076038	7F076038	claude	2026-12-23	matched	written from its disassembly
+_._12TUnk7F076038	game/Unk7F076038	7F076094	claude	2026-12-23	matched	written from its disassembly
+Init__12TUnk7F076038	game/Unk7F076038	7F07613C	claude	2026-12-23	matched	written from its disassembly
+SetValue__12TUnk7F076038i	game/Unk7F076038	7F076270	claude	2026-12-23	matched	written from its disassembly
+__12TUnk80135248	game/Unk7F076314	7F076314	claude	2026-12-23	matched	written from its disassembly
+_._12TUnk80135248	game/Unk7F076314	7F076394	claude	2026-12-23	matched	written from its disassembly
+LoadTRB__12TUnk80135248	game/Unk7F076314	7F07641C	claude	2026-12-23	matched	written from its disassembly
+UnloadTRB__12TUnk80135248	game/Unk7F076314	7F0764C0	claude	2026-12-23	matched	written from its disassembly
+Init__12TUnk80135248	game/Unk7F076314	7F076508	claude	2026-12-23	matched	written from its disassembly
+ShowText__12TUnk80135248if	game/Unk7F076314	7F0765B8	claude	2026-12-23	matched	written from its disassembly
+ShowCost__12TUnk80135248iii	game/Unk7F076314	7F076604	claude	2026-12-23	matched	written from its disassembly
+HideText__12TUnk80135248	game/Unk7F076314	7F076694	claude	2026-12-23	matched	written from its disassembly
+UnhideText__12TUnk80135248	game/Unk7F076314	7F0766A8	claude	2026-12-23	matched	written from its disassembly
+ShowText__12TUnk80135248PCUsf	game/Unk7F076314	7F0766BC	claude	2026-12-23	matched	written from its disassembly
+Update__12TUnk80135248f	game/Unk7F076314	7F0767AC	claude	2026-12-23	matched	written from its disassembly
+GetFade__12TUnk80135248iR12TUnk7F0676F4	game/Unk7F076314	7F0768F8	claude	2026-12-23	matched	written from its disassembly
+SetState__12TUnk80135248i	game/Unk7F076314	7F0769D4	claude	2026-12-23	matched	written from its disassembly
+GetTop__12TUnk80135248	game/Unk7F076314	7F076A70	claude	2026-12-23	matched	written from its disassembly
+GetReadTime__12TUnk80135248PCUs	game/Unk7F076314	7F076AB8	claude	2026-12-23	matched	written from its disassembly

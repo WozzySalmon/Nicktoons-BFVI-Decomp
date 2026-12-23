@@ -179,7 +179,7 @@ void APropDecoration::ShowMessage()
         TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
-        lbl_80135248->Unk7F0766BC(strMessage.GetString(), TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk894);
+        lbl_80135248->ShowText(strMessage.GetString(), TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk894);
     }
 }
 

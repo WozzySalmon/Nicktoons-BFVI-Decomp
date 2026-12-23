@@ -131,7 +131,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
 void APropHint::StartHint()
 {
     if (m_iText >= 0)
-        lbl_80135248->Unk7F0765B8(m_iText, GetData()->m_fTextTime);
+        lbl_80135248->ShowText(m_iText, GetData()->m_fTextTime);
     if (fn_7F016020()->Unk7F014E1C(m_iVoice) == 4) {
         ASimpleVOManager::ms_pSingleton->Stop();
         ASimpleVOManager::ms_pSingleton->Play(m_iVoice);
