@@ -11,10 +11,10 @@ public:
         FLAG_NO_WAIT = 1, // Lock only tries (OSTryLockMutex)
     };
 
-    TBOOL Create() __asm__("fn_7F178964"); // OSInitMutex
-    TBOOL Destroy() __asm__("fn_7F178988"); // returns TTRUE
+    TBOOL Create(); // OSInitMutex
+    TBOOL Destroy(); // returns TTRUE
     TBOOL Lock(TUINT a_uiFlags = 0);    // OSLockMutex or OSTryLockMutex
-    TBOOL Unlock() __asm__("fn_7F1789D4");                     // OSUnlockMutex
+    TBOOL Unlock();                     // OSUnlockMutex
 
     TUINT m_oMutex[0x18 / 4]; // OSMutex
 };

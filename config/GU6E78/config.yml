@@ -32,3 +32,9 @@ add_relocations:
 - source: .vmtext:0x7F1694E4
   type: l
   target: __OSBusClock
+- source: .vmtext:0x7F178DE4
+  type: ha
+  target: __OSBusClock
+- source: .vmtext:0x7F178DEC
+  type: l
+  target: __OSBusClock

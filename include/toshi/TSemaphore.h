@@ -7,9 +7,9 @@
 // OSSemaphore (0xC bytes). The code is in src/toshi/TString.cpp.
 class TSemaphore {
 public:
-    TBOOL Create(TINT a_iInitCount, TINT a_iMaxCount) __asm__("fn_7F1788C8"); // OSInitSemaphore
+    TBOOL Create(TINT a_iInitCount, TINT a_iMaxCount); // OSInitSemaphore
     TBOOL Destroy();
-    TBOOL Signal() __asm__("fn_7F1788F4"); // OSSignalSemaphore
+    TBOOL Signal(); // OSSignalSemaphore
     TBOOL Wait();   // OSWaitSemaphore
     TBOOL Poll();   // OSTryWaitSemaphore
 

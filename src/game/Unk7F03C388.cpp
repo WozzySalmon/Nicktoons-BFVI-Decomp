@@ -10,6 +10,7 @@
 #include "game/TUnk80135080.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk80196104.h"
+#include "game/T2GUIFontManager.h"
 #include "game/TUnk7F05023C.h"
 
 class AAppInitState : public AGameState {
@@ -311,7 +312,6 @@ void fn_7F015C48(TFLOAT a_fUnk) __asm__("fn_7F015C48");
 void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
 void fn_7F18E2CC(const TCHAR *a_szName) __asm__("fn_7F18E2CC");
-void fn_7F18D388(const TCHAR *a_szName) __asm__("fn_7F18D388");
 void fn_7F0664BC() __asm__("fn_7F0664BC");
 void fn_7F07E308() __asm__("fn_7F07E308");
 void fn_7F04A378() __asm__("fn_7F04A378");
@@ -404,7 +404,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         pUnk->m_pfn190 = fn_7F03C464;
         pUnk->m_pfn194 = fn_7F03C490;
         new TUnk7F0940CC();
-        fn_7F18D388("data/gui/fonts.trb");
+        T2GUIFontManager::Open("data/gui/fonts.trb");
         fn_7F0664BC();
         new TUnk7F0ADD3C();
         new TUnk7F08C6A0(0);

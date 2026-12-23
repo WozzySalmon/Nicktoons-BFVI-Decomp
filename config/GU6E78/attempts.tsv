@@ -8315,3 +8315,46 @@ UpdateTime__10TAnimationf	game/Unk7F179638	7F17B1EC	claude	2026-12-22	matched	po
 RemoveAnimation__10TAnimationf	game/Unk7F179638	7F17B4CC	claude	2026-12-22	matched	ported from Unite or rewritten
 SetTime__10TAnimationf	game/Unk7F179638	7F17B4FC	claude	2026-12-22	matched	ported from Unite or rewritten
 Set__13TSkeletonNamePCci	game/Unk7F179638	7F17B5E8	claude	2026-12-22	matched	ported from Unite or rewritten
+MakeLower__8TString8	Unk7F1771F0	7F178560	claude	2026-12-22	parked	15 vs 16 insns: the original loads m_pBuffer into r0 and copies it to r3 for the call; local, inline, reference, cast and accessor forms (9) load r3 directly. Same in Unite.
+Unk7F1788A4__C8TString8	game/Unk7F1771F0	7F1788A4	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__10TSemaphoreii	game/Unk7F1771F0	7F1788C8	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__10TSemaphore	game/Unk7F1771F0	7F1788EC	claude	2026-12-22	matched	ported from Unite or rewritten
+Signal__10TSemaphore	game/Unk7F1771F0	7F1788F4	claude	2026-12-22	matched	ported from Unite or rewritten
+Wait__10TSemaphore	game/Unk7F1771F0	7F178918	claude	2026-12-22	matched	ported from Unite or rewritten
+Poll__10TSemaphore	game/Unk7F1771F0	7F17893C	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__6TMutex	game/Unk7F1771F0	7F178964	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__6TMutex	game/Unk7F1771F0	7F178988	claude	2026-12-22	matched	ported from Unite or rewritten
+Unlock__6TMutex	game/Unk7F1771F0	7F1789D4	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__12TGenericFifo	game/Unk7F1771F0	7F178A74	claude	2026-12-22	matched	ported from Unite or rewritten
+Push__12TGenericFifoPvUc	game/Unk7F1771F0	7F178AB4	claude	2026-12-22	matched	ported from Unite or rewritten
+Pop__12TGenericFifoPvUc	game/Unk7F1771F0	7F178B5C	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__7TThreadUiiUc	game/Unk7F1771F0	7F178C04	claude	2026-12-22	matched	ported from Unite or rewritten
+ThreadEntry__7TThreadPv	game/Unk7F1771F0	7F178CF8	claude	2026-12-22	matched	ported from Unite or rewritten
+Sleep__7TThreadUi	game/Unk7F1771F0	7F178DC4	claude	2026-12-22	matched	ported from Unite or rewritten
+InsertThread__14TThreadManagerP7TThread	game/Unk7F1771F0	7F178F00	claude	2026-12-22	matched	ported from Unite or rewritten
+RemoveThread__14TThreadManagerP7TThread	game/Unk7F1771F0	7F178F58	claude	2026-12-22	matched	ported from Unite or rewritten
+FindThread__14TThreadManagerP8OSThread	game/Unk7F1771F0	7F178FB4	claude	2026-12-22	matched	ported from Unite or rewritten
+OnInsertion__22ACollectiblesMenuState	game/Unk7F0482CC	7F048468	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+__9T2GUIFont	game/Unk7F18C78C	7F18C78C	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+_._9T2GUIFont	game/Unk7F18C78C	7F18C7A0	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+Create__9T2GUIFontP12T2GUIFontDef	game/Unk7F18C78C	7F18C7E0	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+Destroy__9T2GUIFont	game/Unk7F18C78C	7F18C83C	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+GetLineHeight__9T2GUIFont	game/Unk7F18C78C	7F18C894	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+GetLinesMargin__9T2GUIFont	game/Unk7F18C78C	7F18C8DC	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+GetTextWidth__9T2GUIFontPCUsf	game/Unk7F18C78C	7F18C92C	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+GetTextHeightWrapped__9T2GUIFontPCUsff	game/Unk7F18C78C	7F18C99C	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+DrawTextWrapped__9T2GUIFontPCUsffffUlfiPFiPfPf_v	game/Unk7F18C78C	7F18CB8C	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+DrawTextSingleLine__9T2GUIFontPCUsiffUlfPFiPfPf_v	game/Unk7F18C78C	7F18CE50	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+GetTextWidth__9T2GUIFontPCUsif	game/Unk7F18C78C	7F18D2BC	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+fn_7F18D384	game/Unk7F18C78C	7F18D384	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+Open__16T2GUIFontManagerPCc	game/Unk7F18C78C	7F18D388	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+Close__16T2GUIFontManagerPCc	game/Unk7F18C78C	7F18D454	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+FindFont__16T2GUIFontManagerPCc	game/Unk7F18C78C	7F18D4B0	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+ReleaseFont__16T2GUIFontManagerP9T2GUIFont	game/Unk7F18C78C	7F18D4F0	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+FindFontResource__16T2GUIFontManagerPCc	game/Unk7F18C78C	7F18D524	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+FindUnusedFontResource__16T2GUIFontManager	game/Unk7F18C78C	7F18D598	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+FindFontRefOfFont__16T2GUIFontManagerP9T2GUIFont	game/Unk7F18C78C	7F18D5CC	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+FindFontRef__16T2GUIFontManagerPCc	game/Unk7F18C78C	7F18D610	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+FindUnusedFontRef__16T2GUIFontManager	game/Unk7F18C78C	7F18D684	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+CreateFontFromResource__16T2GUIFontManagerP17T2GUIFontResource	game/Unk7F18C78C	7F18D6B8	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
+DestroyFontRefs__16T2GUIFontManagerP17T2GUIFontResource	game/Unk7F18C78C	7F18D7A8	claude	2026-12-22	matched	ported from Unite, then worked out from the asm

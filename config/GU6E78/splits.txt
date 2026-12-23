@@ -2542,6 +2542,7 @@ game/Unk7F18C78C.cpp:
 	.ctors      start:0x7F1EB75C end:0x7F1EB760
 	.dtors      start:0x7F1EBC3C end:0x7F1EBC40
 	.rodata     start:0x80076940 end:0x800769D0
+	.bss        start:0x800D3A00 end:0x800D3C48
 
 lib/vmtext_libs:
 	.vmtext     start:0x7F18D968 end:0x7F1EB220

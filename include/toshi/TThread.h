@@ -18,12 +18,12 @@ public:
 
     virtual void Main() = 0;
 
-    TBOOL Create(TUINT a_uiStackSize, TINT a_iPriority, FLAGS a_eFlags) __asm__("fn_7F178C04");
+    TBOOL Create(TUINT a_uiStackSize, TINT a_iPriority, FLAGS a_eFlags);
     TBOOL Destroy();
-    static void *ThreadEntry(void *a_pThread) __asm__("fn_7F178CF8");
+    static void *ThreadEntry(void *a_pThread);
     static void ExitCurrent();
     static void Exit(TThread *a_pThread);
-    static void Sleep(TUINT a_uiMilliseconds) __asm__("fn_7F178DC4");
+    static void Sleep(TUINT a_uiMilliseconds);
     TBOOL SetPriority(TINT a_iPriority);
     static TBOOL SetPriority(void *a_hThreadHnd, TINT a_iPriority);
 
@@ -40,11 +40,11 @@ public:
 
     void Create();
     void Delete();
-    void InsertThread(TThread *a_pThread) __asm__("fn_7F178F00");
-    void RemoveThread(TThread *a_pThread) __asm__("fn_7F178F58");
-    TThread *FindThread(OSThread *a_hThreadHnd) __asm__("fn_7F178FB4");
+    void InsertThread(TThread *a_pThread);
+    void RemoveThread(TThread *a_pThread);
+    TThread *FindThread(OSThread *a_hThreadHnd);
 
-    static TThreadManager *ms_pSingleton __asm__("lbl_8013694C");
+    static TThreadManager *ms_pSingleton;
 
     TMutex m_oMutex;            // 0x00
     TDList<TThread> m_Threads; // 0x18

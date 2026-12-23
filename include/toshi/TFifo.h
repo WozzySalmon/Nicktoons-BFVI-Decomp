@@ -15,9 +15,9 @@ public:
     };
 
     TBOOL Create(TCHAR *a_pBuffer, TINT a_iMaxItems, TINT a_iItemSize);
-    TBOOL Destroy() __asm__("fn_7F178A74");
-    TBOOL Push(void *a_pItem, Flags a_iFlags) __asm__("fn_7F178AB4");
-    TBOOL Pop(void *a_pOut, Flags a_iFlags) __asm__("fn_7F178B5C");
+    TBOOL Destroy();
+    TBOOL Push(void *a_pItem, Flags a_iFlags);
+    TBOOL Pop(void *a_pOut, Flags a_iFlags);
 
     TMutex m_oMutex;               // 0x00
     TSemaphore m_semNumFreeItems;  // 0x18

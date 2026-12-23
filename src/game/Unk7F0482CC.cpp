@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/T2GUIFont.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk80135098.h"
@@ -21,13 +22,8 @@ public:
     TUINT8 m_aUnk308[0x64];
 };
 
-class TUnk80135214 {
-public:
-    void Unk7F18C92C(const TWCHAR *a_wszText, TFLOAT a_fUnk) __asm__("fn_7F18C92C");
-};
-
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk80135214 *lbl_80135214 __asm__("lbl_80135214");
+extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
 // An unfinished screen for the things collected.
 class ACollectiblesMenuState : public ABaseMenuState {
@@ -77,21 +73,21 @@ TBOOL ACollectiblesMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ACollectiblesMenuState::OnInsertion()
 {
     ABaseMenuState::OnInsertion();
-    TUnk80135214 *pFont = lbl_80135214;
+    T2GUIFont *pFont = lbl_80135214;
     const TWCHAR *wszScreen1 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0001\000");
     const TWCHAR *wszScreen2 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0002\000");
     const TWCHAR *wszScreen3 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0003\000");
     const TWCHAR *wszScreen4 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0004\000");
-    pFont->Unk7F18C92C(wszScreen1, 1.0f);
+    pFont->GetTextWidth(wszScreen1, 1.0f);
     m_oText1.Unk7F18DFF8(pFont);
     m_oText1.Unk7F071E48(wszScreen1, TTRUE);
-    pFont->Unk7F18C92C(wszScreen2, 1.0f);
+    pFont->GetTextWidth(wszScreen2, 1.0f);
     m_oText2.Unk7F18DFF8(pFont);
     m_oText2.Unk7F071E48(wszScreen2, TTRUE);
-    pFont->Unk7F18C92C(wszScreen3, 1.0f);
+    pFont->GetTextWidth(wszScreen3, 1.0f);
     m_oText3.Unk7F18DFF8(pFont);
     m_oText3.Unk7F071E48(wszScreen3, TTRUE);
-    pFont->Unk7F18C92C(wszScreen4, 1.0f);
+    pFont->GetTextWidth(wszScreen4, 1.0f);
     m_oText4.Unk7F18DFF8(pFont);
     m_oText4.Unk7F071E48(wszScreen4, TTRUE);
     m_oPages.Unk7F070EF8(2);
