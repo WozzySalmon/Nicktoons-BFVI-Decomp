@@ -18,7 +18,7 @@ extern T2GlobalAllocator lbl_80136388;
 
 void Unk7F0C66E0() __asm__("fn_7F0C66E0");
 // Prepares what an enemy of this kind needs.
-void Unk7F0D7710(TINT a_iKind) __asm__("fn_7F0D7710");
+void Unk7F0D7710(TINT a_iKind) __asm__("GetEnemyClass__Fi");
 
 TUnk7F0C54F4::TUnk7F0C54F4()
     : m_oTypes(-1), m_oEnemyCounts(&lbl_80136388), m_iFlagsCount(0)

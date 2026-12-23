@@ -2,20 +2,22 @@
 #define GAME_ASANDMONSTERBEHAVIOUR_H
 
 #include "game/ASandGruntBehaviour.h"
-
-// The sand monster as its behaviour and schedule need it.
-class ASandMonsterOwner : public AEnemy {
-public:
-    TBOOL Unk7F0D920C() __asm__("Unk7F0D920C__12ASandMonster");
-    TBOOL Unk7F0D9234() __asm__("Unk7F0D9234__12ASandMonster");
-    TBOOL Unk7F0D9268() __asm__("Unk7F0D9268__12ASandMonster");
-    void Unk7F0D9294() __asm__("Unk7F0D9294__12ASandMonster");
-    ABaseEntity *Unk7F0D92B8() __asm__("Unk7F0D92B8__12ASandMonster");
-};
+#include "game/ASandMonster.h"
 
 // The data of the ASandMonster.
 struct ASandMonsterData {
-    TUINT8 m_aUnk00[0x30];
+    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szModelName;   // 0x04
+    TINT m_iMaxLife;              // 0x08
+    TFLOAT m_fStunTime;           // 0x0C
+    TUINT8 m_aUnk10[0x4];
+    const TVector4 *m_pvHalfSize; // 0x14
+    TFLOAT m_fVisualRange;        // 0x18
+    TFLOAT m_fWalkSpeed;          // 0x1C
+    TFLOAT m_fRunSpeed;           // 0x20
+    TFLOAT m_fRecoilFactor;       // 0x24
+    TFLOAT m_fQuicksandScale;     // 0x28
+    TINT m_iMaxTasks;             // 0x2C
     TFLOAT m_fLOSMemoryTime; // 0x30
     TFLOAT m_fAttackedTimeOut; // 0x34
     TFLOAT m_fBeenAttackedTime; // 0x38
@@ -28,14 +30,27 @@ struct ASandMonsterData {
     TINT m_iIdleType; // 0x68
     TINT m_iAttackType; // 0x6C
     TINT m_iAttackedType; // 0x70
-    TUINT8 m_aUnk74[0x18];
+    TUINT8 m_aUnk74[0x4];
+    // How hard and how long a hit pushes it back while it blocks.
+    TFLOAT m_fPushSpeed; // 0x78
+    TFLOAT m_fPushTime; // 0x7C
+    TINT m_iMaxHits; // 0x80: before it blocks
+    TINT m_iJumpDamage; // 0x84
+    TINT m_iJumpRecoil; // 0x88
     TFLOAT m_fChooseAttackRange0Min; // 0x8C
     TFLOAT m_fChooseAttackRange0Max; // 0x90
     TFLOAT m_fAttackRange0Min; // 0x94
     TFLOAT m_fAttackRange0Max; // 0x98
     TFLOAT m_fAttackRangeOptimal0; // 0x9C
     TFLOAT m_fAttackRecoverTime; // 0xA0
-    TUINT8 m_aUnkA4[0x24];
+    TFLOAT m_fJumpRadius; // 0xA4: of its landing
+    TFLOAT m_fJumpGravity; // 0xA8
+    TFLOAT m_fJumpTimeScale; // 0xAC
+    TFLOAT m_fJumpHeight; // 0xB0
+    TFLOAT m_fUnkB4; // 0xB4
+    TFLOAT m_fUnkB8; // 0xB8
+    TFLOAT m_fUnkBC; // 0xBC
+    TUINT8 m_aUnkC0[0x8];
     TFLOAT m_fChooseAttackRange1Min; // 0xC8
     TFLOAT m_fChooseAttackRange1Max; // 0xCC
     TFLOAT m_fAttackRange1Min; // 0xD0

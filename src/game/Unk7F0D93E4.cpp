@@ -11,7 +11,7 @@ ASandMonsterBehaviour::~ASandMonsterBehaviour() {}
 
 ABaseEntity *ASandMonsterBehaviour::SelectEnemy()
 {
-    ABaseEntity *pEnemy = ((ASandMonsterOwner *)m_pOwner)->Unk7F0D92B8();
+    ABaseEntity *pEnemy = ((ASandMonster *)m_pOwner)->Unk7F0D92B8();
     if (!pEnemy)
         pEnemy = AEnemyBehaviour::SelectEnemy();
     return pEnemy;
@@ -78,7 +78,7 @@ TFLOAT ASandMonsterBehaviour::GetAttackRangeOptimal()
 void ASandMonsterBehaviour::SelectSchedule()
 {
     if (Unk7F0D0668()) {
-        if (((ASandMonsterOwner *)m_pOwner)->Unk7F0D920C())
+        if (((ASandMonster *)m_pOwner)->Unk7F0D920C())
             GetEnemyOwner()->GetSchedule()->StartSchedule(BASESCHEDULE_Patrol);
         else
             AEnemyBehaviour::SelectSchedule();
@@ -87,7 +87,7 @@ void ASandMonsterBehaviour::SelectSchedule()
 
 TINT ASandMonsterBehaviour::GetAttackTypeForRanges(TINT a_iRanges)
 {
-    ASandMonsterOwner *pOwner = (ASandMonsterOwner *)m_pOwner;
+    ASandMonster *pOwner = (ASandMonster *)m_pOwner;
     if (pOwner->Unk7F0D9234())
         return 0;
     if (pOwner->Unk7F0D9268())
@@ -98,7 +98,7 @@ TINT ASandMonsterBehaviour::GetAttackTypeForRanges(TINT a_iRanges)
 void ASandMonsterBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
     if (a_eSchedule == BASESCHEDULE_Attack && m_iAttackType == 1 && a_iResult == 1) {
-        ASandMonsterOwner *pOwner = (ASandMonsterOwner *)m_pOwner;
+        ASandMonster *pOwner = (ASandMonster *)m_pOwner;
         if (!pOwner->Unk7F0D9268())
             pOwner->Unk7F0D9294();
     }

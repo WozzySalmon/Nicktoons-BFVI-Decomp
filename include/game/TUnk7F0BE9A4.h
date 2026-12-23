@@ -115,6 +115,7 @@ public:
     TFLOAT GetCurrentSpeed() const TSTRIPPED;
     const TVector4 &GetDesiredFacing() const TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
+    void SetCustomGravity(TFLOAT a_fGravity) TSTRIPPED;
 
     static Data *sm_pData __asm__("lbl_80135518");
     static TTRB *sm_pTRB __asm__("lbl_8013551C");
@@ -177,6 +178,12 @@ inline ABaseEntity *TUnk7F0BE9A4::GetEntity() const
 }
 
 inline const TVector4 &TUnk7F0BE9A4::GetVelocity() const { return m_vVelocity; }
+inline void TUnk7F0BE9A4::SetCustomGravity(TFLOAT a_fGravity)
+{
+    m_uiFlags |= 1;
+    m_fCustomGravity = a_fGravity;
+}
+
 inline void TUnk7F0BE9A4::SetFacing(const TVector4 &a_rcFacing) { m_vFacing = a_rcFacing; }
 inline TFLOAT TUnk7F0BE9A4::GetCurrentSpeed() const { return m_fCurrentSpeed; }
 inline const TVector4 &TUnk7F0BE9A4::GetDesiredFacing() const { return m_vDesiredFacing; }
