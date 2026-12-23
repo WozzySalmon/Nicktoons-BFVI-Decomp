@@ -17,6 +17,8 @@ public:
     void Unk7F028674(TINT16 a_iSequence, TFLOAT a_fTime) __asm__("fn_7F028674");
     // The animation that plays this sequence, or TNULL.
     TAnimation *Unk7F0286CC(TINT16 a_iSequence) __asm__("fn_7F0286CC");
+    // Has it ended?
+    TBOOL Unk7F028888(TINT16 a_iSequence) __asm__("fn_7F028888");
     // Blends out what is playing.
     void Unk7F02885C(TFLOAT a_fTime) __asm__("fn_7F02885C");
     // Plays a pose (OpenToshi's SetPose), or none.

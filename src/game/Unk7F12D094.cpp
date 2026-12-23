@@ -182,7 +182,7 @@ TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
             pVictim->m_vWind = TVector4::VEC_ZERO;
             m_oVictims.PushBack(pVictim);
         }
-        if (pVictim->m_pPlayer->Unk89(pVictim->m_pPlayer->m_iUnk0C) || pVictim->m_pPlayer->IsInUnk94State()) {
+        if (pVictim->m_pPlayer->IsRecoilState(pVictim->m_pPlayer->m_iUnk0C) || pVictim->m_pPlayer->IsDeadState(pVictim->m_pPlayer->m_iUnk0C)) {
             pVictim->m_bTouched = TFALSE;
             return TVector4(0.0f, -0.1f, 0.0f, 1.0f);
         }
@@ -212,7 +212,7 @@ TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 TINT APropWindZone::GetWindType(APlayerEntity *a_pPlayer)
 {
     TBOOL bUnk = TTRUE;
-    if (!(a_pPlayer->m_uiFlags1BC & 0x1000))
+    if (!(a_pPlayer->m_uiPlayerFlags & 0x1000))
         bUnk = TFALSE;
     if (bUnk)
         return 1;

@@ -45,7 +45,7 @@ TINT AVegieBruteBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMaxMobSqu
 
 TINT AVegieBruteBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange)
 {
-    if (m_pSelectedEnemy && ((APlayerEntity *)m_pSelectedEnemy)->Unk82()) {
+    if (m_pSelectedEnemy && ((APlayerEntity *)m_pSelectedEnemy)->IsTrapped()) {
         if (a_bSet)
             m_iAttackType = 0;
         return m_iAttackType;

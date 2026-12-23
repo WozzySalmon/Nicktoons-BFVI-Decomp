@@ -163,7 +163,7 @@ TINT TUnk7F076BCC::GetState()
 TINT TUnk7F076BCC::GetCharacter()
 {
     if (m_pPlayer && m_pPlayer->m_pPlayer)
-        return m_pPlayer->m_pPlayer->Unk80();
+        return m_pPlayer->m_pPlayer->GetCharacter();
     return -1;
 }
 
@@ -203,7 +203,7 @@ void TUnk7F076BCC::UpdateHealth()
 
 void TUnk7F076BCC::UpdateNumber()
 {
-    TINT iNumber = m_pPlayer->m_pPlayer->Unk90();
+    TINT iNumber = m_pPlayer->m_pPlayer->GetNumSpecials();
     if (iNumber != m_iNumber) {
         m_iNumber = iNumber;
         m_oNumber.SetNumber(iNumber);

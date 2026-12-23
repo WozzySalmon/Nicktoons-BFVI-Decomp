@@ -95,6 +95,8 @@ public:
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    // The dot product in the XZ plane.
+    static TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) { return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z; }
     // Squared distance in the XZ plane (inlined by APopperBehaviour's slot 14).
     static TFLOAT DistanceSqXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
     {

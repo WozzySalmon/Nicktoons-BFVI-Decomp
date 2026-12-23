@@ -87,7 +87,7 @@ void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
             return;
         }
         APlayerEntity *pPlayer = (APlayerEntity *)a_pCaller;
-        if (pPlayer->m_iUnk200 == 1)
+        if (pPlayer->m_bInDeathZone == 1)
             return;
         pPlayer->HandleEntityIO(this, AEntityIOPacket::ms_oPacket14);
         if (IsZoneFlag(FLAG_HasRespawnPoint))
@@ -100,7 +100,7 @@ void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                     it->m_eState = Victim::STATE_Waiting;
                     it->m_fRespawnTime = ((Data *)GetTypeData())->m_fRespawnTime;
                     it->m_fForgetTime = ((Data *)GetTypeData())->m_fForgetTime;
-                    pPlayer->Unk87(TTRUE);
+                    pPlayer->SetInDeathZone(TTRUE);
                 }
                 return;
             }
@@ -114,7 +114,7 @@ void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         pVictim->m_pPlayer = pPlayer;
         pVictim->m_fRespawnTime = ((Data *)GetTypeData())->m_fRespawnTime;
         pVictim->m_fForgetTime = ((Data *)GetTypeData())->m_fForgetTime;
-        pPlayer->Unk87(TTRUE);
+        pPlayer->SetInDeathZone(TTRUE);
         m_oVictims.PushBack(pVictim);
         m_pFlags->m_uFlags |= 0x100;
         m_pFlags->m_uFlags &= ~0x4000;
@@ -157,13 +157,13 @@ void APropDeathZone::UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime)
     a_pVictim->m_fRespawnTime -= a_fDeltaTime;
     if (a_pVictim->m_fRespawnTime < 0.0f) {
         a_pVictim->m_pPlayer->GetMotor()->SetVelocity(TVector4::VEC_ZERO);
-        a_pVictim->m_pPlayer->Unk87(TFALSE);
+        a_pVictim->m_pPlayer->SetInDeathZone(TFALSE);
         a_pVictim->m_eState = Victim::STATE_Respawned;
         TVector4 vPosition = a_pVictim->m_pPlayer->m_vRespawnPoint;
         if (a_pVictim->m_pPlayer->m_iUnk120) {
             APlayerEntity *pMain = lbl_8013558C->Unk7F10E2B8(lbl_8013558C->m_iUnk50)->m_pPlayer;
             if (pMain != a_pVictim->m_pPlayer && !lbl_80135134->Unk7F029DBC()->IsPointInsideFrustum(vPosition) &&
-                a_pVictim->m_pPlayer->Unk7F10B16C(pMain, 0))
+                a_pVictim->m_pPlayer->TeleportTo(pMain, 0))
                 return;
         }
         TParticleEffectManager *pManager = TParticleSystem::s_pSingleton->GetEffectManager();

@@ -13,18 +13,6 @@
 #include "game/APickupData.h"
 #include "game/TUnk7F10E30CEntry.h"
 
-struct TUnk80135580 {
-    TUINT8 m_aUnk00[0x04];
-    TINT m_iUnk04;
-    TUINT8 m_aUnk08[0x30];
-    TFLOAT m_fUnk38;
-    TFLOAT m_fUnk3C;
-    TFLOAT m_fUnk40;
-    TFLOAT m_fUnk44;
-    TFLOAT m_fUnk48;
-    TFLOAT m_fUnk4C;
-};
-
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");

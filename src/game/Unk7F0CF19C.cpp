@@ -129,7 +129,7 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(pNode->m_pEnemy->GetPosition(), GetEntity()->GetPosition());
         if (fDistance < fRange) {
             if (CanSeeEnemy(pNode->m_pEnemy) ||
-                ((pNode->m_pEnemy->GetFlags() & 0x10) && ((APlayerEntity *)pNode->m_pEnemy)->IsInUnk68State()))
+                ((pNode->m_pEnemy->GetFlags() & 0x10) && ((APlayerEntity *)pNode->m_pEnemy)->IsInCatapult()))
                 bInSight = TTRUE;
         }
 
@@ -183,7 +183,7 @@ void AEnemyBehaviour::UpdateEnvironment()
             if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(4) &&
                 TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) <= fRange &&
                 IsEnemy(apPlayers[i]) && !IsKnownEnemy(apPlayers[i]) &&
-                (CanSeeEnemy(apPlayers[i]) || apPlayers[i]->IsInUnk68State()))
+                (CanSeeEnemy(apPlayers[i]) || apPlayers[i]->IsInCatapult()))
                 AddToEnemyList(apPlayers[i]);
         }
     }
@@ -873,7 +873,7 @@ TBOOL AEnemyBehaviour::Unk7F0D1F7C(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, c
 
 TBOOL AEnemyBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, TFLOAT a_fGroundDistance)
 {
-    if ((a_pEntity->GetFlags() & 0x10) && ((APlayerEntity *)a_pEntity)->IsInUnk68State()) {
+    if ((a_pEntity->GetFlags() & 0x10) && ((APlayerEntity *)a_pEntity)->IsInCatapult()) {
         const TVector4 &rcPosition = a_pEntity->GetPosition();
         *a_pPoint = rcPosition;
         if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(rcPosition, TVector4::VEC_POSY, a_fGroundDistance,

@@ -89,14 +89,14 @@ void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
 
 TBOOL ATurretBob::IsLeavePressed()
 {
-    return lbl_80135098->Unk7F00A8F8(15, &m_oController);
+    return lbl_80135098->IsActionDown(15, m_oController);
 }
 
 TBOOL ATurretBob::IsSquirtPressed()
 {
     TBOOL bResult = TFALSE;
-    if (lbl_80135098->Unk7F00A8F8(13, &m_oController) || lbl_80135098->Unk7F00A8F8(14, &m_oController) ||
-        lbl_80135098->Unk7F00A8F8(12, &m_oController))
+    if (lbl_80135098->IsActionDown(13, m_oController) || lbl_80135098->IsActionDown(14, m_oController) ||
+        lbl_80135098->IsActionDown(12, m_oController))
         bResult = TTRUE;
     return bResult;
 }
@@ -105,7 +105,7 @@ TBOOL ATurretBob::ReadStick(TVector4 &a_rvDirection)
 {
     TBOOL bResult;
     TVector2 vStick;
-    lbl_80135098->Unk7F00A8B8(&vStick, &m_oController);
+    lbl_80135098->GetStick(&vStick, m_oController);
     if (vStick.x * vStick.x + vStick.y * vStick.y >= g_fEpsilon) {
         TVector3 vForward = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector3(BASISVECTOR_FORWARD);
         TVector3 vRight = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector3(BASISVECTOR_RIGHT);

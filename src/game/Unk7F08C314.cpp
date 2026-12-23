@@ -644,7 +644,7 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
         TINT iPlayer = TUnk8013558C::ms_pSingleton->m_iUnk50;
         if (TUnk8013558C::ms_pSingleton->Unk7F10E2B8(iPlayer) && TUnk8013558C::ms_pSingleton->Unk7F10E2B8(iPlayer)->m_pPlayer) {
             APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(iPlayer)->m_pPlayer;
-            if (pPlayer->m_iUnk200) {
+            if (pPlayer->m_bInDeathZone) {
                 a_rvPosition = pPlayer->m_vRespawnPoint;
                 a_rvPosition.y -= 0.2f;
             } else {

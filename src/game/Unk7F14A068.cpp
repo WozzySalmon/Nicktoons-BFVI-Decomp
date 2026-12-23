@@ -99,7 +99,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraForward = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     TINT iStaleFlags = m_pEntity->GetPathfinding()->GetPathFinder()->GetStaleFlags();
-    TVector4 vPlayerDirection = *m_pPlayer->Unk7F10B95C();
+    TVector4 vPlayerDirection = m_pPlayer->GetFacing();
     vPlayerDirection.NormaliseXZ();
     TVector4 vToPlayer;
     TeleportBlockerFunctor oFunctor;

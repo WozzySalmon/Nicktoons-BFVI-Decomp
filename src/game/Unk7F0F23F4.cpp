@@ -301,9 +301,9 @@ TBOOL ASavageCabbage::CanGrab()
     APlayerEntity *pPlayer2 = TNULL;
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
         pPlayer2 = pEntry2->m_pPlayer;
-    if (!pPlayer1->IsDead() && !pPlayer1->m_iUnk200)
+    if (!pPlayer1->IsDead() && !pPlayer1->m_bInDeathZone)
         return TTRUE;
-    if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_iUnk200)
+    if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_bInDeathZone)
         return TTRUE;
     return TFALSE;
 }
@@ -348,7 +348,7 @@ void ASavageCabbage::TurnToPlayer(TFLOAT a_fDeltaTime)
     if (!pEntry)
         return;
     APlayerEntity *pPlayer = pEntry->m_pPlayer;
-    if (pPlayer->IsDead() || pPlayer->m_iUnk200)
+    if (pPlayer->IsDead() || pPlayer->m_bInDeathZone)
         return;
 
     TVector4 vToPlayer = pPlayer->GetPosition() - GetPosition();
@@ -531,8 +531,8 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 APlayerEntity *pPlayer2 = TNULL;
                 if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
                     pPlayer2 = pEntry2->m_pPlayer;
-                if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_iUnk200) {
-                    if (pPlayer1->IsDead() == TTRUE || pPlayer1->m_iUnk200 == 1) {
+                if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_bInDeathZone) {
+                    if (pPlayer1->IsDead() == TTRUE || pPlayer1->m_bInDeathZone == 1) {
                         m_apTentacles[GetRandomTentacle(-1)]->Attack(pEntry2, 0.0f);
                     } else if (GetNumDeadTentacles() <= 1) {
                         TINT iTentacle = GetRandomTentacle(-1);
@@ -861,7 +861,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                     TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
                     if (pEntry) {
                         APlayerEntity *pPlayer = pEntry->m_pPlayer;
-                        if (pPlayer->IsDead() || pPlayer->m_iUnk200)
+                        if (pPlayer->IsDead() || pPlayer->m_bInDeathZone)
                             SetState(STATE_AmusingIdle);
                         else
                             SetState(STATE_StartSpit);
@@ -886,7 +886,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                     TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
                     if (pEntry) {
                         APlayerEntity *pPlayer = pEntry->m_pPlayer;
-                        if (pPlayer->IsDead() || pPlayer->m_iUnk200)
+                        if (pPlayer->IsDead() || pPlayer->m_bInDeathZone)
                             SetState(STATE_Idle);
                         else
                             SetState(STATE_StartSpitUp);
@@ -1280,14 +1280,14 @@ TBOOL ASavageCabbage::CanGrabAfterSpitUp()
     APlayerEntity *pPlayer2 = TNULL;
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
         pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
-    if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_iUnk200) {
-        if (pPlayer1->IsDead() != TTRUE && pPlayer1->m_iUnk200 != 1 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
+    if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_bInDeathZone) {
+        if (pPlayer1->IsDead() != TTRUE && pPlayer1->m_bInDeathZone != 1 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
             pPlayer1->GetMotor()->m_iState == 1)
             return TTRUE;
         if (pPlayer2->GetMotor()->IsOnGround(g_fOnGroundTime) && pPlayer2->GetMotor()->m_iState == 1)
             return TTRUE;
     } else {
-        if (!pPlayer1->IsDead() && !pPlayer1->m_iUnk200 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
+        if (!pPlayer1->IsDead() && !pPlayer1->m_bInDeathZone && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
             pPlayer1->GetMotor()->m_iState == 1)
             return TTRUE;
     }
@@ -1298,7 +1298,7 @@ void ASavageCabbage::Catch(APlayerEntity *a_pPlayer)
 {
     if (m_pCaught || m_iUnk0C == STATE_StartGrab || m_iUnk0C == STATE_Grab || m_iUnk0C == STATE_EndGrab)
         return;
-    if (a_pPlayer->IsDead() == TTRUE || a_pPlayer->m_iUnk200 == 1)
+    if (a_pPlayer->IsDead() == TTRUE || a_pPlayer->m_bInDeathZone == 1)
         return;
     if (!a_pPlayer->GetMotor()->IsOnGround(g_fOnGroundTime) || a_pPlayer->GetMotor()->m_iState != 1)
         return;

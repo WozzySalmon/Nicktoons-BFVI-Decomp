@@ -2,6 +2,7 @@
 #define GAME_APROPCATAPULT_H
 
 #include "toshi/TMatrix44.h"
+#include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 #include "game/AProp.h"
 #include "game/AFXCompositionInstance.h"
@@ -45,6 +46,13 @@ public:
         STATE_Free,
         STATE_Loaded, // a player is in it
         STATE_Fire = 3
+    };
+
+    // The data of packet 20, between it and the player in it.
+    struct UseData {
+        UseData(TINT a_eType) : m_eType(a_eType) {}
+
+        TINT m_eType; // 0: fire, or it fired; 5: the player gets in; 6: and out
     };
 
     APropCatapult() __asm__("fn_7F11C8F8");
@@ -110,8 +118,7 @@ public:
     TBOOL m_bOwnNodes;              // 0x2A8: the nodes are its own model's, not the base's
     TUINT8 m_aUnk2AC[0x4];
     TFLOAT m_fNoUseTime;            // 0x2B0: until it can be used again
-    TFLOAT m_fTurn;                 // 0x2B4: from the stick
-    TFLOAT m_fTilt;                 // 0x2B8
+    TVector2 m_vStick;              // 0x2B4: the player's, x turns it and y tilts it
     TFLOAT m_fHorizontalAngle;      // 0x2BC
     TFLOAT m_fVerticalAngle;        // 0x2C0
     TFLOAT m_fFireSpeed;            // 0x2C4

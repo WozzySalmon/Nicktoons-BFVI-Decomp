@@ -31,13 +31,6 @@ static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 static const TCHAR *s_aszAmmoNodes[APropCatapult::NUM_AMMO] = { "locator_coconuke02", "locator_coconuke03", "locator_coconuke04" };
 
-// The data of packet 20.
-struct UseData {
-    UseData(TINT a_iUse) : m_iUse(a_iUse) {}
-
-    TINT m_iUse; // 0x0: 0 for fire, 5 when a player gets in, 6 when they get out
-};
-
 // Whether a player has the first crosshair.
 static TBOOL s_bCrosshairUsed = TFALSE;
 
@@ -54,7 +47,7 @@ static TUINT32 s_auiCrosshairColours[2] = { MakeColour(0xF9, 0xC6, 0x3F, 0xFF), 
 APropCatapult::APropCatapult()
     : m_fHorizontalRange(-1.0f), m_fHorizontalSpeed(-1.0f), m_fVerticalSpeed(-1.0f), m_fVerticalRangeMin(-1.0f), m_fVerticalRangeMax(-1.0f),
       m_iPlayerNode(-1), m_iCoconukeNode(-1), m_pBaseModel(TNULL), m_pAmmoModel(TNULL), m_bDestroyable(TFALSE), m_bHasExplosion(TFALSE),
-      m_pUser(TNULL), m_bHasAmmo(TTRUE), m_bOwnNodes(TTRUE), m_fNoUseTime(0.0f), m_fTurn(0.0f), m_fTilt(0.0f), m_fHorizontalAngle(0.0f),
+      m_pUser(TNULL), m_bHasAmmo(TTRUE), m_bOwnNodes(TTRUE), m_fNoUseTime(0.0f), m_vStick(0.0f, 0.0f), m_fHorizontalAngle(0.0f),
       m_fVerticalAngle(0.0f), m_fFireSpeed(-1.0f), m_fReload(0.0f), m_fReloadSpeed(-1.0f), m_vTarget(0.0f, 0.0f, 0.0f, 1.0f),
       m_iCrosshair(-1), m_pIcon(TNULL)
 {
@@ -228,8 +221,8 @@ void APropCatapult::SetVisible(TBOOL a_bVisible)
 
 void APropCatapult::UpdateAim(TFLOAT a_fDeltaTime)
 {
-    m_fVerticalAngle -= m_fTilt * m_fVerticalSpeed * a_fDeltaTime;
-    m_fHorizontalAngle += m_fTurn * m_fHorizontalSpeed * a_fDeltaTime;
+    m_fVerticalAngle -= m_vStick.y * m_fVerticalSpeed * a_fDeltaTime;
+    m_fHorizontalAngle += m_vStick.x * m_fHorizontalSpeed * a_fDeltaTime;
     TFLOAT fHalfRange = m_fHorizontalRange * 0.5f;
     if (m_fHorizontalAngle > fHalfRange)
         m_fHorizontalAngle = fHalfRange;
@@ -355,7 +348,7 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             }
             break;
         case STATE_Loaded:
-            if (a_pCaller == m_pUser && a_rcPacket.m_iUnk0 == 20 && ((UseData *)a_rcPacket.m_pUnk4)->m_iUse == 0) {
+            if (a_pCaller == m_pUser && a_rcPacket.m_iUnk0 == 20 && ((UseData *)a_rcPacket.m_pUnk4)->m_eType == 0) {
                 SetState(STATE_Fire);
                 UseData oUse(0);
                 AEntityIOPacket oPacket(20, &oUse);
@@ -401,8 +394,8 @@ void APropCatapult::Release()
     m_pUser = TNULL;
     m_pAmmoModel->SetVisible(TFALSE);
     m_fNoUseTime = 0.5f;
-    m_fTurn = 0.0f;
-    m_fTilt = 0.0f;
+    m_vStick.x = 0.0f;
+    m_vStick.y = 0.0f;
     m_fHorizontalAngle = 0.0f;
     m_fVerticalAngle = 0.0f;
     m_vTarget.Set(0.0f, 0.0f, 0.0f, 1.0f);

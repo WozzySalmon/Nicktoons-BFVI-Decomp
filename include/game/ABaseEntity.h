@@ -75,6 +75,7 @@ public:
     // differently from the original.
     TUINT GetFlags() const TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
+    void AddFlags(TUINT a_uiFlags) TSTRIPPED;
     // Whether it waits for an event (m_pUnk74).
     TBOOL HasUnlockEvent() const TSTRIPPED;
     // What its collision queries look for.
@@ -126,6 +127,7 @@ inline const TVector4 &ABaseEntity::GetPosition() const { return GetTransform().
 inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
+inline void ABaseEntity::AddFlags(TUINT a_uiFlags) { *(TUINT *)m_pFlags |= a_uiFlags; }
 inline TBOOL ABaseEntity::HasUnlockEvent() const { return m_pUnk74 != TNULL; }
 inline void *ABaseEntity::GetTypeData() const { return m_pUnk78->m_pUnk14; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }

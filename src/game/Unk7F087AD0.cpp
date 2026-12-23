@@ -1051,10 +1051,10 @@ const TVector4 &TUnk7F086C1C::GetStartPosition()
         if (pEntity)
             return pEntity->GetPosition();
         else
-            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->m_vUnk4D0;
+            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->m_vStartPosition;
     } else {
         if (m_iLevel > -1)
-            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->m_vUnk4D0;
+            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->m_vStartPosition;
         else
             return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->GetPosition();
     }

@@ -84,7 +84,7 @@ public:
     TBOOL Unk7F1166E8(TINT a_iUnk);
     TBOOL Unk7F1167C4();
     TINT Unk7F116C14(TINT a_iUnk);
-    TBOOL Unk7F106240() __asm__("fn_7F106240");
+    TBOOL Unk7F106240() __asm__("CanDoubleJump__13APlayerEntity");
 
     TUINT8 m_aUnk00[0xC];
     TINT16 m_iUnk0C;

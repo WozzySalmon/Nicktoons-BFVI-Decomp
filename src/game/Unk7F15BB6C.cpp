@@ -44,8 +44,8 @@ void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
         }
         if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-            if (pPlayer->IsInUnk68State()) {
-                TObject *pProp = pPlayer->m_pUnk1B8;
+            if (pPlayer->IsInCatapult()) {
+                TObject *pProp = pPlayer->m_pUsable;
                 if (pProp->IsA(&APropCatapult::ms_oClass))
                     ((APropCatapult *)pProp)->Release();
             }
@@ -73,8 +73,8 @@ void AProjectileVortexOozeBall::OnHitPlayer(TUnk7F15C448Result *a_pHit)
         }
         if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-            if (pPlayer->IsInUnk68State()) {
-                TObject *pProp = pPlayer->m_pUnk1B8;
+            if (pPlayer->IsInCatapult()) {
+                TObject *pProp = pPlayer->m_pUsable;
                 if (pProp->IsA(&APropCatapult::ms_oClass))
                     ((APropCatapult *)pProp)->Release();
             }

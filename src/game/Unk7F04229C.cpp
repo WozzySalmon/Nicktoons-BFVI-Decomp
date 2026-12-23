@@ -62,7 +62,7 @@ TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
                 pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
             }
         }
-        if (TUnk80135098::ms_pSingleton->Unk7F00A8F8(1, &TUnk80135098::ms_pSingleton->m_aUnk4[0]))
+        if (TUnk80135098::ms_pSingleton->IsActionDown(1, TUnk80135098::ms_pSingleton->m_aUnk4[0]))
             PlayNext();
     }
     return AGameState::OnUpdate(a_fDeltaTime);

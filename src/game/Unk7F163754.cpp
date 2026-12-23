@@ -121,7 +121,7 @@ void TUnk7F163804::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
     TFLOAT fRadiusSq = a_fRadius * a_fRadius;
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && TVector4::DistanceSqXZ(apPlayers[i]->GetPosition(), a_rcPosition) < fRadiusSq && !IsVictim(apPlayers[i]) &&
-            !apPlayers[i]->Unk130(apPlayers[i]->GetState()) && apPlayers[i]->GetMotor()->IsOnGround(lbl_80136B44) &&
+            !apPlayers[i]->IsJumpState(apPlayers[i]->GetState()) && apPlayers[i]->GetMotor()->IsOnGround(lbl_80136B44) &&
             apPlayers[i]->GetMotor()->m_iState == 1) {
             AEntityIOPacket oPacket(6, &m_oCatch);
             apPlayers[i]->HandleEntityIO(m_pOwner, oPacket);
@@ -186,7 +186,7 @@ void TUnk7F163804::UpdateVictims(TFLOAT a_fDeltaTime)
         if (rVictim.m_fTime > 0.0f) {
             if (rVictim.m_fShakeTime > 0.0f)
                 rVictim.m_fShakeTime -= a_fDeltaTime;
-            else if (rVictim.m_pPlayer->Unk83()) {
+            else if (rVictim.m_pPlayer->IsStruggling()) {
                 if (rVictim.m_oShake.IsFinished()) {
                     TMatrix44 oTransform = rVictim.m_pPlayer->GetTransform();
                     oTransform.Translate(0.0f, -0.5f, 0.0f);
@@ -196,7 +196,7 @@ void TUnk7F163804::UpdateVictims(TFLOAT a_fDeltaTime)
                 rVictim.m_fShakeTime = m_pOwner->GetUnkBC();
             }
             rVictim.m_fTime -= a_fDeltaTime;
-            if (rVictim.m_fTime <= 0.0f || !rVictim.m_pPlayer->Unk82()) {
+            if (rVictim.m_fTime <= 0.0f || !rVictim.m_pPlayer->IsTrapped()) {
                 rVictim.m_fTime = -1.0f;
                 TMatrix44 oTransform = rVictim.m_pPlayer->GetTransform();
                 oTransform.Translate(0.0f, -0.5f, 0.0f);

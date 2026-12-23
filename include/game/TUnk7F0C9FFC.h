@@ -20,6 +20,12 @@ struct TUnk7F0C9FFCItem {
 // The first five of them.
 class TUnk7F0C9FFC : public T2Vector<TUnk7F0C9FFCItem, 5> {
 public:
+    // By the item's address (as TUnk7F0C4B38ResultAt).
+    TUnk7F0C9FFCItem &GetItem(TINT a_iIndex)
+    {
+        TUnk7F0C9FFCItem *pItems = m_aItems;
+        return *(TUnk7F0C9FFCItem *)(a_iIndex * sizeof(TUnk7F0C9FFCItem) + (TUINT)pItems);
+    }
     // Adds an object, once.
     void Add(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup) __asm__("fn_7F0C9FFC");
 };

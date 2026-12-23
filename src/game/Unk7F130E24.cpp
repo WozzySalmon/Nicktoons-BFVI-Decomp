@@ -75,13 +75,13 @@ void APropWalkTo::Tick(TFLOAT a_fDeltaTime)
                     if (m_aiNextPoints[i] == -1) {
                         // The end of its path.
                         m_abDone[i] = TTRUE;
-                        m_apPlayers[i]->Unk7F0FF9CC(4);
+                        m_apPlayers[i]->SetForced(4);
                         ((APlayerBehaviour *)m_apPlayers[i]->GetBehaviour())->Unk7F166AFC(4);
                         if (!m_apPlayers[i]->m_pEntry)
                             m_apPlayers[i]->GetPathfinding()->m_pNavigator->ClearGoal(TTRUE);
                         iNumDone++;
                         m_apPlayers[i]->StopMoved();
-                        m_apPlayers[i]->Unk7F10B9E8();
+                        m_apPlayers[i]->StopMoving();
                     } else {
                         MovePlayer(i);
                     }
@@ -110,12 +110,12 @@ void APropWalkTo::Trigger()
         } else {
             m_abDone[i] = TFALSE;
             m_aiPoints[i] = m_aiStarts[i];
-            m_apPlayers[i]->Unk7F10B9E8();
+            m_apPlayers[i]->StopMoving();
             if (m_apPlayers[i]->m_pEntry) {
                 if (m_bWalk)
-                    m_apPlayers[i]->Unk7F0FF9CC(1);
+                    m_apPlayers[i]->SetForced(1);
                 else
-                    m_apPlayers[i]->Unk7F0FF9CC(2);
+                    m_apPlayers[i]->SetForced(2);
             }
             m_apPlayers[i]->StartMoved(m_bWalk);
             TUnk80135554Path *pPath = m_apPaths[i];
@@ -194,7 +194,7 @@ void APropWalkTo::MovePlayer(TINT a_iCharacter)
     TVector4 vTo = rTo.m_pUnk08->m_vUnk30;
     TVector4::Lerp3(vTo, vTo, vFrom, m_afTimesLeft[a_iCharacter] / m_afTimes[a_iCharacter]);
     m_apPlayers[a_iCharacter]->SetPosition(vTo);
-    m_apPlayers[a_iCharacter]->Unk7F1019BC();
+    m_apPlayers[a_iCharacter]->UpdateShadow();
     vTo -= vFrom;
     if (vTo.MagnitudeSq() > g_fEpsilon) {
         vTo.y = 0.0f;

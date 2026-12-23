@@ -27,6 +27,9 @@ public:
     void Unk7F0FE5F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0FE5F4");
     TUnk80135098Controller GetController() const { return m_oController; }
 
+    // Whether it hits harder for a while.
+    TBOOL HasUnk110() const { return m_fUnk110 > 0.0f; }
+
     void Unk7F0FE978() __asm__("fn_7F0FE978");
     void Unk7F0FE318() __asm__("fn_7F0FE318");
     void Unk7F0FE384(TINT a_iDelta) __asm__("fn_7F0FE384");
@@ -46,6 +49,7 @@ public:
     void Unk7F0FE470() __asm__("fn_7F0FE470");
     TFLOAT Unk7F0FEAA4() __asm__("fn_7F0FEAA4");
     void Unk7F0FE55C(TFLOAT a_fUnk) __asm__("fn_7F0FE55C");
+    TFLOAT Unk7F0FE5D0() __asm__("fn_7F0FE5D0");
     void Unk7F0FECA8(TINT a_iValue) __asm__("fn_7F0FECA8");
     void Unk7F0FE4D8() __asm__("fn_7F0FE4D8");
     void Unk7F0FE9CC(TINT a_iValue) __asm__("fn_7F0FE9CC");

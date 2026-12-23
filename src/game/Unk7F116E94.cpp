@@ -16,13 +16,13 @@ public:
     static TClass ms_oClass;
 
     void ProcessParams(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
-    void Unk7F101590(TFLOAT a_fDelta) __asm__("fn_7F101590");
+    void Unk7F101590(TFLOAT a_fDelta) __asm__("Tick__13APlayerEntityf");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
-    void Unk7F0FF464() __asm__("fn_7F0FF464");
-    void Unk7F0FF594() __asm__("fn_7F0FF594");
-    TBOOL Unk7F106240() __asm__("fn_7F106240");
-    TINT Unk7F10A0DC(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F10A0DC");
+    void Unk7F0FF464() __asm__("PostCreate__13APlayerEntity");
+    void Unk7F0FF594() __asm__("Create__13APlayerEntity");
+    TBOOL Unk7F106240() __asm__("CanDoubleJump__13APlayerEntity");
+    TINT Unk7F10A0DC(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("HasBlownUpEnemy__13APlayerEntityffff");
 };
 
 struct TUnk7F116E94Data {

@@ -852,7 +852,7 @@ void AGreatCarapace::UpdateBound(TFLOAT a_fDeltaTime)
         if (rBound.m_fTime > 0.0f) {
             if (rBound.m_fStruggleTime > 0.0f) {
                 rBound.m_fStruggleTime -= a_fDeltaTime;
-            } else if (rBound.m_pPlayer->Unk83()) {
+            } else if (rBound.m_pPlayer->IsStruggling()) {
                 if (rBound.m_oStruggleFX.IsFinished()) {
                     TMatrix44 oMatrix = rBound.m_pPlayer->GetTransform();
                     oMatrix.Translate(0.0f, -0.5f, 0.0f);
@@ -862,7 +862,7 @@ void AGreatCarapace::UpdateBound(TFLOAT a_fDeltaTime)
                 rBound.m_fStruggleTime = m_fSandStruggleInterval;
             }
             rBound.m_fTime -= a_fDeltaTime;
-            if (rBound.m_fTime <= 0.0f || !rBound.m_pPlayer->Unk82()) {
+            if (rBound.m_fTime <= 0.0f || !rBound.m_pPlayer->IsTrapped()) {
                 rBound.m_fTime = -1.0f;
                 TMatrix44 oMatrix = rBound.m_pPlayer->GetTransform();
                 oMatrix.Translate(0.0f, -0.5f, 0.0f);
@@ -945,7 +945,7 @@ void AGreatCarapace::HitSandBlast()
             if (vDirection.x * vToEntity.x + vDirection.z * vToEntity.z >= m_fSandBlastArc) {
                 if (!IsBound(pEntity)) {
                     APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-                    if (!pPlayer->Unk130(pPlayer->GetState()) && pPlayer->GetMotor()->IsOnGround(g_fOnGroundTime)) {
+                    if (!pPlayer->IsJumpState(pPlayer->GetState()) && pPlayer->GetMotor()->IsOnGround(g_fOnGroundTime)) {
                         Bind(pPlayer);
                     } else {
                         TVector4 vPush = pEntity->GetPosition() - GetPosition();

@@ -116,7 +116,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         oMatrix.SetFromQuaternion(m_qRotation);
         oMatrix.SetTranslation(GetPosition());
         SetMatrix(oMatrix);
-        if (!m_pPlayer->Unk89(m_pPlayer->GetState())) {
+        if (!m_pPlayer->IsRecoilState(m_pPlayer->GetState())) {
             m_vVelocity = TVector4::VEC_ZERO;
             SetState(STATE_StopTumbling);
         }
@@ -132,13 +132,13 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         oMatrix.SetTranslation(GetPosition());
         SetMatrix(oMatrix);
         if (oMatrix.m_f22 > 0.99f)
-            SetState(m_pPlayer->m_iUnk200 ? STATE_Stop : STATE_Follow);
+            SetState(m_pPlayer->m_bInDeathZone ? STATE_Stop : STATE_Follow);
     } else if (GetState() == STATE_Follow || GetState() == STATE_Orbit || GetState() == STATE_OrbitInFront) {
         TBOOL bInOrbit = UpdateVelocity(a_fDeltaTime);
         Move(a_fDeltaTime);
         Turn(a_fDeltaTime);
         if (bInOrbit == TTRUE)
-            SetState(m_pPlayer->IsInUnk101State() ? STATE_OrbitInFront : STATE_Orbit);
+            SetState(m_pPlayer->IsClimbState(m_pPlayer->m_iUnk0C) ? STATE_OrbitInFront : STATE_Orbit);
         else
             SetState(STATE_Follow);
     }
@@ -173,12 +173,12 @@ TBOOL AFairy::UpdateVelocity(TFLOAT a_fDeltaTime)
     // A bit faster than in the orbit.
     static TFLOAT s_fSlowSpeed = GetFairyData()->m_fOrbitSpeed * GetFairyData()->m_fOrbitRadius + 0.2f;
     TFLOAT fAngle;
-    if (m_pPlayer->IsInUnk101State()) {
+    if (m_pPlayer->IsClimbState(m_pPlayer->m_iUnk0C)) {
         if (m_fAngle <= g_fPi)
             fAngle = m_fAngle;
         else
             fAngle = g_fTwoPi - m_fAngle;
-        fAngle -= m_pPlayer->m_vUnk1D0.GetAngleBetweenVector(TVector4::VEC_NEGZ);
+        fAngle -= m_pPlayer->m_vClimbNormal.GetAngleBetweenVector(TVector4::VEC_NEGZ);
     } else {
         fAngle = m_fAngle;
     }

@@ -142,7 +142,7 @@ void TUnk80135098::Unk7F00A374(TINT a_iUnk)
     m_iUnk134 = a_iUnk;
 }
 
-TBOOL TUnk80135098::Unk7F00A37C(TUnk80135098Controller *a_pController)
+TBOOL TUnk80135098::Unk7F00A37C(const TUnk80135098Controller *a_pController)
 {
     TBOOL bOnlyOne = m_oUnk138.GetPointer() != TNULL;
     if (!bOnlyOne)

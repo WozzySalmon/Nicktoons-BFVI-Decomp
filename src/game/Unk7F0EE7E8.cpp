@@ -796,8 +796,8 @@ void AVortexMonster::HitFists()
                 continue;
         }
         APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-        if (pPlayer->IsInUnk68State()) {
-            TObject *pProp = pPlayer->m_pUnk1B8;
+        if (pPlayer->IsInCatapult()) {
+            TObject *pProp = pPlayer->m_pUsable;
             if (pProp->IsA(&APropCatapult::ms_oClass))
                 ((APropCatapult *)pProp)->Release();
         }
@@ -868,8 +868,8 @@ void AVortexMonster::HitVomit()
         TFLOAT fDistanceSq = vToEntity.MagnitudeSq();
         if (vToEntity.MagnitudeSq() < GetData()->m_fVomitWidth * GetData()->m_fVomitWidth) {
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-            if (pPlayer->IsInUnk68State()) {
-                TObject *pProp = pPlayer->m_pUnk1B8;
+            if (pPlayer->IsInCatapult()) {
+                TObject *pProp = pPlayer->m_pUsable;
                 if (pProp->IsA(&APropCatapult::ms_oClass))
                     ((APropCatapult *)pProp)->Release();
             }

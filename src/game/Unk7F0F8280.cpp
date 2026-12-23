@@ -414,7 +414,7 @@ TVector4 ASavageCabbageTentacle::PredictTarget(TFLOAT a_fDeltaTime)
     TFLOAT fRandom = (TFLOAT)ARandom::GetSingleton()->m_oRandom.GetInt(100) * 0.01f;
     vTarget.Add(vVelocity * ((fHigh - fLow) * fRandom + fLow));
 
-    if (pPlayer->IsDead() || pPlayer->m_iUnk200 || pPlayer->Unk89(pPlayer->GetState()) || pPlayer->IsInUnk98State()) {
+    if (pPlayer->IsDead() || pPlayer->m_bInDeathZone || pPlayer->IsRecoilState(pPlayer->GetState()) || pPlayer->IsDead98State()) {
         // It can't be reached: anywhere near it.
         TVector4 vToTarget = vTarget - m_pOwner->GetPosition();
         TFLOAT fRange = vToTarget.Magnitude();

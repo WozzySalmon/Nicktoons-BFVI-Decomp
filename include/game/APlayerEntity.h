@@ -2,199 +2,432 @@
 #define GAME_APLAYERENTITY_H
 
 #include "game/ACharEntity.h"
+#include "game/AFXCompositionInstance.h"
+#include "game/TUnk7F090298.h"
+#include "game/TUnk80135580.h"
+#include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 
-struct TUnk7F116E94Params;
-
-// A player (or the companion). Its real class hierarchy, with the slots in
-// order, is in game/Unk7F0FEF50.cpp.
+class APropClimbable;
+class APropCrustyShell;
+class TTRB;
 class TUnk7F10E30CEntry;
 
+// A character that a player or the AI plays (0x4E0 bytes, abstract): it walks,
+// jumps, climbs, attacks, throws shells, sits in catapults and gets hurt. The
+// characters are its derived classes, which have the states' numbers. Code in
+// game/Unk7F0FEF50.cpp.
 class APlayerEntity : public ACharEntity {
+    TDECLARE_CLASS();
+
 public:
-    struct TUnk95 {
-        TUINT8 m_aUnk00[0x68];
-        TINT m_iUnk68;
-        TINT m_iUnk6C;
-        TUINT8 m_aUnk70[0x24];
-        TINT m_iUnk94; // 0x94 to 0xA0: in these the wind doesn't move it
-        TINT m_iUnk98;
-        TINT m_iUnk9C;
-        TINT m_iUnkA0;
+    // The numbers of a character's states, in the order it has them.
+    struct States {
+        TINT m_iIdle;            // 0x00
+        TINT m_iWalk;            // 0x04
+        TINT m_iRun;             // 0x08
+        TINT m_iRunStop;         // 0x0C
+        TINT m_iAltIdle;         // 0x10: where packet 31 says so
+        TINT m_iJump;            // 0x14
+        TINT m_iJumpFall;        // 0x18
+        TINT m_iJumpLand;        // 0x1C
+        TINT m_iRunJump;         // 0x20
+        TINT m_iRunJumpFall;     // 0x24
+        TINT m_iRunJumpLand;     // 0x28
+        TINT m_iDoubleJump;      // 0x2C
+        TINT m_iDoubleJumpFall;  // 0x30
+        TINT m_iDoubleJumpLand;  // 0x34
+        TINT m_iRunDoubleJump;     // 0x38
+        TINT m_iRunDoubleJumpFall; // 0x3C
+        TINT m_iRunDoubleJumpLand; // 0x40
+        TINT m_iPound;           // 0x44: the attack on the ground below
+        TINT m_iPoundFall;       // 0x48
+        TINT m_iPoundLand;       // 0x4C
+        TINT m_iBounce;          // 0x50: thrown up by something (packet 15)
+        TINT m_iBounceFall;      // 0x54
+        TINT m_iRunBounce;       // 0x58
+        TINT m_iRunBounceFall;   // 0x5C
+        TINT m_iFall;            // 0x60
+        TINT m_iFallLand;        // 0x64
+        TINT m_iCatapult;        // 0x68: in one
+        TINT m_iCatapultFire;    // 0x6C
+        TINT m_iRecoil1;         // 0x70
+        TINT m_iRecoil2;         // 0x74
+        TINT m_iRecoil3;         // 0x78
+        TINT m_iKnockUp;         // 0x7C: thrown up by recoil 4
+        TINT m_iKnockLand;       // 0x80
+        TINT m_iKnockGetUp;      // 0x84
+        TINT m_iBlownUp;         // 0x88: by recoil 5
+        TINT m_iBlownLand;       // 0x8C
+        TINT m_iBlownGetUp;      // 0x90
+        TINT m_iDie;             // 0x94
+        TINT m_iDead;            // 0x98
+        TINT m_iRevive;          // 0x9C
+        TINT m_iAllDead;         // 0xA0
+        TINT m_iRestart;         // 0xA4: at the last checkpoint
+        TINT m_iFloat;           // 0xA8: carried by the wind
+        TINT m_iWadeIdle;        // 0xAC: where packet 27 says so
+        TINT m_iWade;            // 0xB0
+        TINT m_iWadeJump;        // 0xB4
+        TINT m_iShellPickUp;     // 0xB8
+        TINT m_iShellReady;      // 0xBC
+        TINT m_iShellIdle;       // 0xC0
+        TINT m_iShellRun;        // 0xC4
+        TINT m_iShellThrow;      // 0xC8
+        TINT m_iShellDrop;       // 0xCC
+        TINT m_iUnkD0;           // 0xD0
+        TINT m_iUse;             // 0xD4: a switch or a lever
+        TINT m_iUnkD8;           // 0xD8
+        TINT m_iUnkDC;           // 0xDC
+        TINT m_iCelebrate;       // 0xE0
     };
 
-    struct TUnk101 {
-        TINT m_aiUnk00[9];
+    // And of those for climbing.
+    struct ClimbStates {
+        TINT m_iIdle;       // 0x00: -1 for a character that can't climb
+        TINT m_iLeft;       // 0x04
+        TINT m_iRight;      // 0x08
+        TINT m_iDown;       // 0x0C
+        TINT m_iUp;         // 0x10
+        TINT m_iClimbDown;  // 0x14: from the edge above
+        TINT m_iClimbOff;   // 0x18: onto it
+        TINT m_iLeap;       // 0x1C: up along the wall
+        TINT m_iLeapFall;   // 0x20
     };
 
-    void Unk7F0FF9CC(TINT a_iState) __asm__("Unk7F0FF9CC__13APlayerEntity");
-    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
-    void ProcessParams(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
-    void Unk7F0C3E38(void *a_pArg1, void *a_pArg2) __asm__("HandleTaskFinished__11ACharEntityii");
-    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
-    void Unk7F0FF3DC() __asm__("fn_7F0FF3DC");
-    void Unk7F0FF464() __asm__("fn_7F0FF464");
-    void Unk7F0FF594() __asm__("fn_7F0FF594");
-    void Unk7F0FFA80() __asm__("fn_7F0FFA80");
-    void Unk7F101138() __asm__("fn_7F101138");
-    void Unk7F101590(TFLOAT a_fDelta) __asm__("fn_7F101590");
-    void Unk7F1019BC() __asm__("fn_7F1019BC");
-    void Unk7F104BF8() __asm__("fn_7F104BF8");
-    TBOOL Unk7F106240() __asm__("fn_7F106240");
-    void Unk7F108814(TINT a_iUnk) __asm__("fn_7F108814");
-    TBOOL Unk7F1088E4() __asm__("fn_7F1088E4");
-    void Unk7F109D0C() __asm__("fn_7F109D0C");
-    void Unk7F109DA8() __asm__("fn_7F109DA8");
-    TBOOL Unk7F109F9C() __asm__("fn_7F109F9C");
-    TINT Unk7F10A0DC(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F10A0DC");
-    TBOOL Unk7F10B16C(APlayerEntity *a_pOther, TINT a_iUnk) __asm__("fn_7F10B16C");
-    TVector4 *Unk7F10B95C() __asm__("fn_7F10B95C");
-    void Unk7F10BAA4(TINT a_iUnk) __asm__("fn_7F10BAA4");
-    TVector4 Unk7F10BC6C() __asm__("fn_7F10BC6C");
-    TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
-    static TClass ms_oClass;
+    // m_uiButtons: those that are down since they were used
+    enum {
+        BUTTON_Jump = 0x1,
+        BUTTON_Special = 0x2,
+        BUTTON_Attack = 0x4,
+        BUTTON_Use = 0x8,
+        BUTTON_Swap = 0x10
+    };
 
-    virtual TINT Unk80();
-    virtual void Unk81(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk);
-    virtual TINT Unk82(); // m_iUnk208
-    virtual TBOOL Unk83();
-    // Teleports there.
-    virtual void Unk84(const TVector4 &a_rcPosition);
+    // The actions of the input manager
+    enum {
+        ACTION_Swap = 11,
+        ACTION_Jump = 12,
+        ACTION_Special = 13,
+        ACTION_Attack = 14,
+        ACTION_Use = 15
+    };
+
+    // m_uiPlayerFlags
+    enum {
+        FLAG_NoRespawnPoint = 0x1,  // where it is now isn't a place to respawn
+        FLAG_Attacking = 0x2,
+        FLAG_NextAttack = 0x4,      // go on with the combo
+        FLAG_HasHit = 0x8,          // its last attack hit something
+        FLAG_AtWall = 0x10,
+        FLAG_CanDoubleJump = 0x20,  // out of a recoil
+        FLAG_InWind = 0x40,
+        FLAG_InBobbingWind = 0x80,
+        FLAG_Wading = 0x100,
+        FLAG_AltIdle = 0x200,
+        FLAG_HintAnimation = 0x400, // the hint's animation is playing
+        FLAG_HintDone = 0x800,
+        FLAG_Light = 0x1000,        // the light ones in the wind?
+        FLAG_Bounced = 0x2000
+    };
+
+    // m_uiZoneFlags: set by the zones each frame
+    enum {
+        ZONEFLAG_Walk = 0x1,  // it can't run
+        ZONEFLAG_NoJump = 0x2
+    };
+
+    APlayerEntity();
+    virtual ~APlayerEntity();
+
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void OnDataLoad();
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void PreRenderUpdate();
+    virtual TFLOAT GetStepUpHeight();
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
+    virtual void StartStatesForTask(TINT a_eTask);
+    virtual void HandleTaskFailed(TINT a_eTask);
+    virtual void HandleTaskFinished(TINT a_eTask, TBOOL a_bScheduleDone);
+    virtual void ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection);
+    virtual void OnRecoil(TINT a_iRecoil);
+    virtual TBOOL CanHit(ABaseEntity *a_pEntity);
+    virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime);
+    virtual TVector4 GetDesiredFacing();
+    virtual const TurnSettings *GetTurnSettings();
+    virtual TBOOL UpdateKnock(TFLOAT a_fDeltaTime);
+    virtual void AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage);
+    virtual void InitIdleState();
+    virtual void InitMoveState();
+    virtual TBOOL UpdateMoveState(TFLOAT a_fDeltaTime);
+    virtual void InitAttackState();
+    virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime);
+
+    // Which character it is.
+    virtual TINT GetCharacter();
+    // Gives it to a player, or with TNULL to the AI.
+    virtual void SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk);
+    // Caught by the savage cabbage.
+    virtual TBOOL IsTrapped();
+    // Does its player push buttons to get free?
+    virtual TBOOL IsStruggling();
+    virtual void Teleport(const TVector4 &a_rcPosition);
     virtual TINT Unk85();
     virtual TINT Unk86();
-    virtual void Unk87(TBOOL a_bUnk);
-    virtual void Unk88();
-    // Whether the wind can't move it in this state.
-    virtual TBOOL Unk89(TINT a_iState);
-    virtual TINT Unk90();
-    virtual void Unk91();
+    // It fell into a death zone, or it is back.
+    virtual void SetInDeathZone(TBOOL a_bInDeathZone);
+    // The level goes on from the last checkpoint.
+    virtual void Restart();
+    // The kinds of states.
+    virtual TBOOL IsRecoilState(TINT a_iState);
+    // How many special attacks it has energy for.
+    virtual TINT GetNumSpecials();
+    virtual TFLOAT GetTargetRange() = 0;
     // The texture section of its icon (TUnk7F0785C0).
-    virtual const TCHAR *Unk92();
-    virtual void Unk93();
+    virtual const TCHAR *GetIconSection() = 0;
+    virtual TINT Unk93();
     // Can it be hit (by a_iType) now?
-    virtual TBOOL Unk94(TINT a_iType);
-    // The numbers of its states.
-    virtual const TUnk95 *Unk95();
-    virtual void Unk96();
-    virtual void Unk97();
-    virtual void Unk98();
-    virtual void Unk99();
-    virtual void Unk100();
-    // More numbers of states.
-    virtual const TUnk101 *Unk101();
-    virtual void Unk102();
-    virtual void Unk103();
-    virtual void Unk104();
-    virtual void Unk105();
-    virtual void Unk106();
-    virtual void Unk107();
-    virtual void Unk108();
-    virtual void Unk109();
-    virtual void Unk110();
-    virtual void Unk111();
-    virtual void Unk112();
-    virtual void Unk113();
-    virtual void Unk114();
-    virtual void Unk115();
-    virtual void Unk116();
-    virtual void Unk117();
-    virtual void Unk118();
-    virtual void Unk119();
-    virtual void Unk120();
-    virtual void Unk121();
-    virtual void Unk122();
-    virtual void Unk123();
-    virtual void Unk124();
-    virtual void Unk125();
-    virtual void Unk126();
-    virtual void Unk127();
-    virtual void Unk128();
-    virtual void Unk129();
+    virtual TBOOL CanBeHit(TINT a_iType);
+    virtual const States *GetStates() = 0;
+    // How it looks for a target: the smallest dot product with where it faces
+    // and an angle up or down. The second three are for the special attack.
+    virtual TFLOAT GetTargetMinDot() = 0;
+    virtual TFLOAT GetTargetAngle() = 0;
+    virtual TFLOAT GetSpecialRange() = 0;
+    virtual TFLOAT GetSpecialMinDot() = 0;
+    virtual TFLOAT GetSpecialAngle() = 0;
+    virtual const ClimbStates *GetClimbStates() = 0;
+    virtual TINT Unk102();
+    virtual TINT Unk103();
+    virtual TINT GetSpecialState() = 0;
+    // How much energy it takes.
+    virtual TFLOAT GetSpecialCost() = 0;
+    // The first state of its combo, and the one after a_iState.
+    virtual TINT GetFirstAttackState() = 0;
+    virtual TINT GetNextAttackState(TINT a_iState);
+    // The states for when it stands around.
+    virtual TINT GetNumFidgets() = 0;
+    virtual TINT GetFidgetState(TINT a_iIndex) = 0;
+    virtual TBOOL IsFidgetState(TINT a_iState) = 0;
+    // The parts of the tick.
+    virtual void UpdateMovement(TFLOAT a_fDeltaTime);
+    virtual void UpdateCatapult(TFLOAT a_fDeltaTime);
+    virtual void UpdateClimbing(TFLOAT a_fDeltaTime);
+    virtual void UpdateJumping(TFLOAT a_fDeltaTime);
+    virtual void Unk115(TFLOAT a_fDeltaTime);
+    virtual void UpdateAttack(TFLOAT a_fDeltaTime);
+    virtual void UpdateUse(TFLOAT a_fDeltaTime);
+    virtual void UpdateSwap(TFLOAT a_fDeltaTime);
+    virtual void UpdateDeath(TFLOAT a_fDeltaTime);
+    virtual void Unk120(TFLOAT a_fDeltaTime);
+    virtual void UpdateFidget(TFLOAT a_fDeltaTime);
+    virtual void UpdatePound(TFLOAT a_fDeltaTime);
+    virtual void UpdateFloating(TFLOAT a_fDeltaTime);
+    virtual void UpdateShell(TFLOAT a_fDeltaTime);
+    // The state for where it is and what the stick does.
+    virtual TINT GetMoveState();
+    virtual TBOOL IsMoveState(TINT a_iState);
+    // Any attack.
+    virtual TBOOL IsAttackState(TINT a_iState);
+    virtual TBOOL Unk128(TINT a_iState);
+    virtual TBOOL Unk129(TINT a_iState);
     // Whether it can't be caught in this state.
-    virtual TBOOL Unk130(TINT a_iState);
-    virtual void Unk131();
-    virtual void Unk132();
-    virtual void Unk133();
-    // A direction: where it aims.
-    virtual TVector4 Unk134();
+    virtual TBOOL IsJumpState(TINT a_iState);
+    virtual TBOOL IsPoundState(TINT a_iState);
+    // Finds m_pTarget.
+    virtual void FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngle);
+    // Where it attacks (level), and where it aims.
+    virtual TVector4 GetAttackDirection();
+    virtual TVector4 GetAimDirection();
+    // Finds m_pUsable.
+    virtual void FindUsable();
+    // Returns how many things it hit.
+    virtual TINT Attack(TFLOAT a_fAngle, TINT a_iMessage, TINT a_iAttackType, TFLOAT a_fMinDot, TFLOAT a_fRadius, TFLOAT a_fHeight,
+                        TINT a_iDamage, TINT a_iRecoil);
+    // The one its player would change to.
+    virtual APlayerEntity *FindOtherCharacter();
+    virtual TBOOL CanMove();
+    virtual TBOOL CanJump();
+    virtual TBOOL CanBounce();
+    virtual TBOOL Unk141(TINT a_iState);
+    virtual TBOOL CanDoubleJump();
+    virtual TBOOL CanAttack();
+    virtual TBOOL CanUseSpecial();
+    virtual TBOOL Unk145(TINT a_iState);
+    virtual TBOOL CanGoOnAttacking();
+    virtual TBOOL Unk147(TINT a_iState);
+    virtual TBOOL CanUse();
+    virtual TBOOL Unk149(TINT a_iState);
+    virtual TBOOL CanSwap();
+    virtual TBOOL Unk151(TINT a_iState);
+    virtual TBOOL CanClimb();
+    virtual TBOOL Unk153(TINT a_iState);
+    virtual TBOOL CanPound();
+    virtual void InitCowerState();
+    virtual TBOOL UpdateCowerState();
+    virtual TBOOL IsFloatState(TINT a_iState);
+    // After a teleport.
+    virtual void ResetMotor(TBOOL a_bSetRespawnPoint);
 
-    // Is it in one of the two states where enemies see it all the time?
-    TBOOL IsInUnk68State() TSTRIPPED;
-    TBOOL IsInUnk94State() TSTRIPPED;
-    TBOOL IsInUnk101State() TSTRIPPED;
-    TBOOL IsInUnk98State() TSTRIPPED;
-    void Unk7F10B9E8() __asm__("fn_7F10B9E8");
-    void Unk7F10B058() __asm__("fn_7F10B058");
+    // Load and free ms_pTRB.
+    static void InitialiseStatic();
+    static void DeinitialiseStatic();
+
+    // How the AI plays it from now on (APlayerBehaviour's m_eForced), or
+    // FORCED_None for the player again.
+    void SetForced(TINT a_eForced);
+    void SetTrapped(TBOOL a_bTrapped);
+    void SetTrapped(TBOOL a_bTrapped, TFLOAT a_fTime);
+    // Is it played, or not in the wind?
+    TBOOL Unk7F1088E4();
+    void UpdateShadow();
+    // Moves a_rvPosition to a place near it where there is room.
+    void FindFreePosition(TVector4 &a_rvPosition);
+    TBOOL CanClimbOn(ABaseEntity *a_pEntity, const TVector4 &a_rcNormal);
+    void UpdateAICombo(TFLOAT a_fDeltaTime);
+    TINT GetClimbState();
+    // Adds where the stick points, seen from the camera.
+    void GetStickDirection(TVector4 &a_rvDirection);
+    void UpdateButtons();
+    TBOOL UpdateTrapped(TFLOAT a_fDeltaTime);
+    void InitCelebrateState();
+    TBOOL UpdateCelebrateState();
+    void InitUseState();
+    TBOOL UpdateUseState();
+    void InitHintState();
+    TBOOL UpdateHintState(TFLOAT a_fDeltaTime);
+    // Is there an enemy it has blown up close to it?
+    TBOOL HasBlownUpEnemy(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRange, TFLOAT a_fHeight);
+    void Lunge(TFLOAT a_fTime, TFLOAT a_fSpeed, TFLOAT a_fDrag);
+    // Teleports it to its player when it is out of sight for too long.
+    void UpdateLost(TFLOAT a_fDeltaTime);
+    // The nodes of the AI network near it can't be used any more.
+    void MarkNearNodes();
+    TBOOL TeleportTo(APlayerEntity *a_pOther, TBOOL a_bOnGround);
+    TBOOL TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround, TBOOL a_bFindGround);
+    const TVector4 &GetFacing();
+    void StopMoving();
+    void Vibrate(TINT a_iKind);
+    TFLOAT GetSpeedFactor();
+    TINT GetAttackAction();
+    TINT GetSpecialAction();
+    TVector4 GetRecoilVelocity();
+    TFLOAT GetRecoilTime();
+
+    TBOOL HasPlayerFlag(TUINT a_uiFlag) const TSTRIPPED;
+    TBOOL HasZoneFlag(TUINT a_uiFlag) const TSTRIPPED;
+    // More kinds of states.
+    TBOOL IsCatapultState(TINT a_iState) TSTRIPPED;
+    // Is it in one now?
+    TBOOL IsInCatapult() TSTRIPPED;
+    TBOOL IsDeadState(TINT a_iState) TSTRIPPED;
+    TBOOL IsClimbState(TINT a_iState) TSTRIPPED;
+    TBOOL IsDead98State() TSTRIPPED;
     // Something else moves it from now on (APropWalkTo).
     void StartMoved(TBOOL a_bWalk) TSTRIPPED;
     void StopMoved() TSTRIPPED;
 
-    void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
+    // What all characters share.
+    static TUnk80135580 *ms_pData __asm__("lbl_80135580");
+    static TTRB *ms_pPlayerTRB __asm__("lbl_8013557C");
 
-    TUINT8 m_aUnk170[0x4];
-    TINT m_iUnk174;             // 0x174
-    TUINT8 m_aUnk178[0x38];
-    TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
-    ABaseEntity *m_pUnk1B4;      // 0x1B4: its target
-    TObject *m_pUnk1B8;          // 0x1B8: the prop it is in (a catapult)
-    TUINT m_uiFlags1BC;          // 0x1BC: 0x1000 for the light ones in the wind?
-    TUINT8 m_aUnk1C0[0x10];
-    TVector4 m_vUnk1D0;          // 0x1D0: a direction
+    TFLOAT m_fStateLength;       // 0x170: of the fidget or of using something
+    TUINT m_uiButtons;           // 0x174
+    ABaseEntity *m_pShell;       // 0x178: the shell it carries
+    TUnk7F090298 m_oShadow;      // 0x180
+    TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its player, or TNULL
+    ABaseEntity *m_pTarget;      // 0x1B4
+    ABaseEntity *m_pUsable;      // 0x1B8: what it can use, or the catapult it is in
+    TUINT m_uiPlayerFlags;       // 0x1BC
+    TINT m_iAttackState;         // 0x1C0
+    TUINT8 m_uiNumAttacks;       // 0x1C4: in this combo
+    TFLOAT m_fFallTime;          // 0x1C8
+    TVector4 m_vClimbNormal;     // 0x1D0: of what it climbs
     ABaseEntity *m_pClimbable;   // 0x1E0: what it climbs
-    TUINT8 m_aUnk1E4[0xC];
-    TVector4 m_vRespawnPoint;   // 0x1F0
-    TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
-    TUINT8 m_aUnk204[0x2AC];
-    TINT m_iUnk4B0; // 0x4B0: something else moves it (APropWalkTo)
-    TINT m_iUnk4B4; // 0x4B4: walking, not running
-    TUINT8 m_aUnk4B8[0x18];
-    TVector4 m_vUnk4D0; // 0x4D0
+    TVector4 m_vRespawnPoint;    // 0x1F0
+    TBOOL m_bInDeathZone;        // 0x200
+    TUINT m_uiZoneFlags;         // 0x204
+    TBOOL m_bTrapped;            // 0x208
+    TFLOAT m_fFidgetTime;        // 0x20C: until it does something
+    TFLOAT m_fRunTime;           // 0x210
+    TINT m_iHandNode;            // 0x214
+    TINT m_iShellNode;           // 0x218
+    TVector2 m_vTilt;            // 0x21C: in the wind
+    TFLOAT m_fBobTime;           // 0x224
+    TFLOAT m_fLostTime;          // 0x228
+    TFLOAT m_fTeleportDelay;     // 0x22C
+    TFLOAT m_fTrapTime;          // 0x230
+    AFXCompositionInstance m_oTrapFX;       // 0x240
+    AFXCompositionInstance m_oSmallLeavesFX; // 0x310
+    AFXCompositionInstance m_oLargeLeavesFX; // 0x3E0
+    TBOOL m_bMoved;              // 0x4B0: something else moves it (APropWalkTo)
+    TBOOL m_bMovedWalking;       // 0x4B4
+    TFLOAT m_fBounceSpeed;       // 0x4B8
+    TFLOAT m_fHintTime;          // 0x4BC
+    TINT m_iHintAnimation;       // 0x4C0
+    TVector2 m_vLastStick;       // 0x4C4
+    TVector4 m_vStartPosition;   // 0x4D0
 };
+
+inline TBOOL APlayerEntity::HasPlayerFlag(TUINT a_uiFlag) const { return (m_uiPlayerFlags & a_uiFlag) != 0; }
+inline TBOOL APlayerEntity::HasZoneFlag(TUINT a_uiFlag) const { return (m_uiZoneFlags & a_uiFlag) != 0; }
 
 inline void APlayerEntity::StartMoved(TBOOL a_bWalk)
 {
-    m_iUnk4B0 = 1;
-    m_iUnk4B4 = a_bWalk;
+    m_bMoved = TTRUE;
+    m_bMovedWalking = a_bWalk;
 }
 
 inline void APlayerEntity::StopMoved()
 {
-    m_iUnk4B0 = 0;
-    m_iUnk4B4 = 0;
+    m_bMoved = TFALSE;
+    m_bMovedWalking = TFALSE;
 }
 
-inline TBOOL APlayerEntity::IsInUnk68State()
+inline TBOOL APlayerEntity::IsCatapultState(TINT a_iState)
 {
-    const TUnk95 *pStates = Unk95();
-    TINT iState = m_iUnk0C;
+    const States *pStates = GetStates();
     TBOOL bIn = TFALSE;
-    if (pStates->m_iUnk68 == iState || pStates->m_iUnk6C == iState)
+    if (pStates->m_iCatapult == a_iState || pStates->m_iCatapultFire == a_iState)
         bIn = TTRUE;
     return bIn;
 }
 
-inline TBOOL APlayerEntity::IsInUnk98State()
+inline TBOOL APlayerEntity::IsInCatapult()
 {
+    const States *pStates = GetStates();
     TINT iState = m_iUnk0C;
-    return iState == Unk95()->m_iUnk98;
+    TBOOL bIn = TFALSE;
+    if (pStates->m_iCatapult == iState || pStates->m_iCatapultFire == iState)
+        bIn = TTRUE;
+    return bIn;
 }
 
-inline TBOOL APlayerEntity::IsInUnk94State()
+inline TBOOL APlayerEntity::IsDead98State()
 {
     TINT iState = m_iUnk0C;
-    const TUnk95 *pStates = Unk95();
-    if (pStates->m_iUnk94 == iState || pStates->m_iUnk98 == iState || pStates->m_iUnk9C == iState || pStates->m_iUnkA0 == iState)
+    return iState == GetStates()->m_iDead;
+}
+
+inline TBOOL APlayerEntity::IsDeadState(TINT a_iState)
+{
+    const States *pStates = GetStates();
+    if (pStates->m_iDie == a_iState || pStates->m_iDead == a_iState || pStates->m_iRevive == a_iState || pStates->m_iAllDead == a_iState)
         return TTRUE;
     return TFALSE;
 }
 
-inline TBOOL APlayerEntity::IsInUnk101State()
+inline TBOOL APlayerEntity::IsClimbState(TINT a_iState)
 {
-    TINT iState = m_iUnk0C;
-    const TUnk101 *pStates = Unk101();
-    if (pStates->m_aiUnk00[0] == iState || pStates->m_aiUnk00[1] == iState || pStates->m_aiUnk00[2] == iState ||
-        pStates->m_aiUnk00[3] == iState || pStates->m_aiUnk00[4] == iState || pStates->m_aiUnk00[5] == iState ||
-        pStates->m_aiUnk00[6] == iState || pStates->m_aiUnk00[7] == iState || pStates->m_aiUnk00[8] == iState)
+    const ClimbStates *pStates = GetClimbStates();
+    if (pStates->m_iIdle == a_iState || pStates->m_iLeft == a_iState || pStates->m_iRight == a_iState || pStates->m_iDown == a_iState ||
+        pStates->m_iUp == a_iState || pStates->m_iClimbDown == a_iState || pStates->m_iClimbOff == a_iState ||
+        pStates->m_iLeap == a_iState || pStates->m_iLeapFall == a_iState)
         return TTRUE;
     return TFALSE;
 }

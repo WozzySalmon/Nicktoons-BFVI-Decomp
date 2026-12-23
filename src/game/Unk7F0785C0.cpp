@@ -81,7 +81,7 @@ void TUnk7F0785C0::SetOwner(APlayerEntity *a_pOwner)
     if (!a_pOwner)
         ShowPictures(TFALSE);
     else
-        SetIcon(a_pOwner->Unk92());
+        SetIcon(a_pOwner->GetIconSection());
 }
 
 void TUnk7F0785C0::UpdateShape(TFLOAT a_fAngle)
@@ -104,7 +104,7 @@ void TUnk7F0785C0::Tick(TFLOAT a_fDeltaTime)
         if (m_bUnk78) {
             SetVisible(TFALSE);
             m_bUnk78 = TFALSE;
-        } else if (m_pOwner->m_iUnk200) {
+        } else if (m_pOwner->m_bInDeathZone) {
             SetVisible(TFALSE);
         } else {
             SetVisible(m_bUnk74);

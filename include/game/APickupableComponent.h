@@ -31,6 +31,8 @@ public:
 
     // The data of the packets 24 and 25.
     struct ThrowData {
+        ThrowData(TBOOL a_bThrow, const TVector4 &a_rcDirection) : m_bThrow(a_bThrow), m_vDirection(a_rcDirection) {}
+
         TBOOL m_bThrow;      // 0x0: or it is dropped
         TVector4 m_vDirection; // 0x10
     };

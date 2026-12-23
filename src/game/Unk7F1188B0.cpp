@@ -49,10 +49,10 @@ void AWanda::OnEnterState(TINT a_iState)
 {
     if (a_iState == STATE_Attack) {
         TVector4 vTarget;
-        if (m_pPlayer->m_pUnk1B4)
-            vTarget = m_pPlayer->m_pUnk1B4->GetCollisionObject()->GetCenter();
+        if (m_pPlayer->m_pTarget)
+            vTarget = m_pPlayer->m_pTarget->GetCollisionObject()->GetCenter();
         else
-            vTarget = m_pPlayer->GetPosition() + m_pPlayer->Unk134() * GetFairyData()->m_fUnk20;
+            vTarget = m_pPlayer->GetPosition() + m_pPlayer->GetAimDirection() * GetFairyData()->m_fUnk20;
         TVector4 vDirection = vTarget - GetPosition();
         vDirection.Normalise();
         TVector4 vFacing = vDirection;

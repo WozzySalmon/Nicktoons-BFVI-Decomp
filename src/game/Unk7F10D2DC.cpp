@@ -56,10 +56,10 @@ TUnk8013558C::~TUnk8013558C()
 
 void TUnk8013558C::AddCharacter(APlayerEntity *a_pCharacter)
 {
-    if (a_pCharacter->Unk80() == 0) {
+    if (a_pCharacter->GetCharacter() == 0) {
         m_oUnk24.Insert(m_oUnk24.Begin(), a_pCharacter);
-    } else if (a_pCharacter->Unk80() == 1) {
-        if (m_oUnk24.Size() > 0 && m_oUnk24[0]->Unk80() == 0)
+    } else if (a_pCharacter->GetCharacter() == 1) {
+        if (m_oUnk24.Size() > 0 && m_oUnk24[0]->GetCharacter() == 0)
             m_oUnk24.InsertAfter(m_oUnk24.Begin(), a_pCharacter);
         else
             m_oUnk24.Insert(m_oUnk24.Begin(), a_pCharacter);
@@ -80,9 +80,9 @@ void TUnk8013558C::Unk7F10D6F8()
     APlayerEntity *apCharacters[MAX_CHARACTERS];
     Unk7F10E480(apCharacters);
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (apCharacters[i]->IsInUnk101State())
-            apCharacters[i]->Unk7F10B9E8();
-        apCharacters[i]->Unk84(apCharacters[i]->m_vUnk4D0);
+        if (apCharacters[i]->IsClimbState(apCharacters[i]->m_iUnk0C))
+            apCharacters[i]->StopMoving();
+        apCharacters[i]->Teleport(apCharacters[i]->m_vStartPosition);
     }
 }
 
@@ -116,9 +116,9 @@ void TUnk8013558C::AssignCharacters()
         for (TINT i = 0; i < iNumPlayers; i++) {
             if (m_oUnk04.At(i)->m_oController.IsUsed()) {
                 for (TINT j = 0; j < m_oUnk24.Size(); j++) {
-                    if (m_oUnk24.At(j)->Unk80() == m_oUnk04.At(i)->m_iUnk14 && m_oUnk24.At(j)->m_pEntry == TNULL) {
+                    if (m_oUnk24.At(j)->GetCharacter() == m_oUnk04.At(i)->m_iUnk14 && m_oUnk24.At(j)->m_pEntry == TNULL) {
                         m_oUnk04.At(i)->Unk7F0FE270(m_oUnk24.At(j));
-                        m_oUnk24.At(j)->Unk81(m_oUnk04.At(i), TFALSE);
+                        m_oUnk24.At(j)->SetPlayer(m_oUnk04.At(i), TFALSE);
                         break;
                     }
                 }
@@ -130,7 +130,7 @@ void TUnk8013558C::AssignCharacters()
                     for (TINT j = 0; j < m_oUnk24.Size(); j++) {
                         if (!m_oUnk24.At(j)->m_iUnk120) {
                             m_oUnk04.At(i)->Unk7F0FE270(m_oUnk24.At(j));
-                            m_oUnk24.At(j)->Unk81(m_oUnk04.At(i), TFALSE);
+                            m_oUnk24.At(j)->SetPlayer(m_oUnk04.At(i), TFALSE);
                             break;
                         }
                     }
@@ -152,7 +152,7 @@ void TUnk8013558C::AddPlayer(TINT a_iPlayer, const TUnk80135098Controller &a_rcC
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
         if (!m_oUnk24.At(i)->m_iUnk120) {
             m_oUnk04.At(a_iPlayer)->Unk7F0FE270(m_oUnk24.At(i));
-            m_oUnk24.At(i)->Unk81(m_oUnk04.At(a_iPlayer), TFALSE);
+            m_oUnk24.At(i)->SetPlayer(m_oUnk04.At(a_iPlayer), TFALSE);
             break;
         }
     }
@@ -188,11 +188,11 @@ APlayerEntity *TUnk8013558C::GetFreeCharacter()
 void TUnk8013558C::ChangeCharacter(APlayerEntity *a_pFrom, APlayerEntity *a_pTo)
 {
     TUnk7F10E30CEntry *pPlayer = a_pFrom->m_pEntry;
-    a_pFrom->Unk81(TNULL, TFALSE);
+    a_pFrom->SetPlayer(TNULL, TFALSE);
     pPlayer->Unk7F0FE270(a_pTo);
     if (pPlayer->m_oUnk30.Unk7F10C8BC(a_pTo))
         pPlayer->m_oUnk30.Unk7F10C7C8(a_pTo);
-    a_pTo->Unk81(pPlayer, TFALSE);
+    a_pTo->SetPlayer(pPlayer, TFALSE);
 }
 
 void TUnk8013558C::ReplaceCharacter(APlayerEntity *a_pOld, APlayerEntity *a_pNew)
@@ -207,7 +207,7 @@ void TUnk8013558C::RemovePlayer(APlayerEntity *a_pCharacter)
 {
     TUnk7F10E30CEntry *pPlayer = a_pCharacter->m_pEntry;
     TUnk80135098::ms_pSingleton->RemoveController(pPlayer->GetController());
-    a_pCharacter->Unk81(TNULL, TTRUE);
+    a_pCharacter->SetPlayer(TNULL, TTRUE);
     pPlayer->Unk7F0FED1C(TUnk80135098Controller());
     pPlayer->Unk7F0FE270(TNULL);
     pPlayer->Unk7F0FE1D8();
@@ -235,7 +235,7 @@ APlayerEntity *TUnk8013558C::Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_b
     TFLOAT fClosest = 3.4028235e38f;
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (!a_bHuman || m_oUnk24.At(i)->m_iUnk120 == TTRUE || (m_oUnk24.At(i)->m_iUnk4B0 == 1 && m_oUnk24.At(i)->m_pEntry != TNULL)) {
+        if (!a_bHuman || m_oUnk24.At(i)->m_iUnk120 == TTRUE || (m_oUnk24.At(i)->m_bMoved == 1 && m_oUnk24.At(i)->m_pEntry != TNULL)) {
             TFLOAT fDistanceSq = TVector4::DistanceSq(m_oUnk24.At(i)->GetPosition(), a_rcPosition);
             if (fDistanceSq < fClosest) {
                 fClosest = fDistanceSq;
@@ -251,7 +251,7 @@ APlayerEntity *TUnk8013558C::Unk7F10E1D4(const TVector4 &a_rcPosition, TFLOAT a_
     TFLOAT fRangeSq = a_fRange * a_fRange;
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (!a_bHuman || m_oUnk24.At(i)->m_iUnk120 == TTRUE || (m_oUnk24.At(i)->m_iUnk4B0 == 1 && m_oUnk24.At(i)->m_pEntry != TNULL)) {
+        if (!a_bHuman || m_oUnk24.At(i)->m_iUnk120 == TTRUE || (m_oUnk24.At(i)->m_bMoved == 1 && m_oUnk24.At(i)->m_pEntry != TNULL)) {
             TFLOAT fDistanceSq = TVector4::DistanceSq(m_oUnk24.At(i)->GetPosition(), a_rcPosition);
             if (fDistanceSq < fRangeSq)
                 pClosest = m_oUnk24.At(i);
@@ -279,7 +279,7 @@ TUnk7F10E30CEntry *TUnk8013558C::Unk7F10E30C(TUnk80135098Controller *a_pControll
 APlayerEntity *TUnk8013558C::Unk7F10E378(TINT a_iCharacter)
 {
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (m_oUnk24.At(i)->Unk80() == a_iCharacter)
+        if (m_oUnk24.At(i)->GetCharacter() == a_iCharacter)
             return m_oUnk24.At(i);
     }
     return TNULL;
@@ -315,7 +315,7 @@ void TUnk8013558C::Unk7F10E4EC(TINT a_iUnk)
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
         APlayerEntity *pCharacter = m_oUnk24.At(i);
         if (pCharacter != TNULL)
-            pCharacter->Unk7F108814(a_iUnk);
+            pCharacter->SetTrapped(a_iUnk);
     }
 }
 
@@ -325,7 +325,7 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
     if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < pInput->Unk7F00A198(); i++) {
             TUnk80135098Controller *pController = pInput->Unk7F00A9FC(i);
-            if (!HasController(*pController) && pInput->Unk7F00A8F8(0x10, pController)) {
+            if (!HasController(*pController) && pInput->IsActionDown(0x10, *pController)) {
                 APlayerEntity *pCharacter = GetFreeCharacter();
                 if (pCharacter != TNULL) {
                     for (TINT j = 0; j < m_oUnk04.Size(); j++) {
@@ -336,11 +336,11 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
                     pPlayer->Unk7F0FE1D8();
                     pPlayer->Unk7F0FED1C(*pController);
                     pPlayer->Unk7F0FE270(pCharacter);
-                    pCharacter->Unk81(pPlayer, TFALSE);
+                    pCharacter->SetPlayer(pPlayer, TFALSE);
                     pInput->AddController(*pController);
                     m_oUnk04.PushBack(pPlayer);
                     if (m_oUnk04.Size() > 1 && (pCharacter->GetFlags() & 0xE00) != 0x800)
-                        pCharacter->Unk7F10B16C(m_oUnk04.At(m_iUnk50)->m_pPlayer, 0);
+                        pCharacter->TeleportTo(m_oUnk04.At(m_iUnk50)->m_pPlayer, 0);
                 }
             }
         }
@@ -350,13 +350,13 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
         m_fUnk40 -= a_fDeltaTime;
         if (m_fUnk40 <= 0.0f) {
             for (TINT i = 0; i < m_oUnk04.Size(); i++)
-                m_oUnk04.At(i)->m_pPlayer->Unk88();
+                m_oUnk04.At(i)->m_pPlayer->Restart();
             lbl_801352C8->Unk7F08A230();
         }
     } else {
         m_bUnk3C = TTRUE;
         for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-            m_bUnk3C = m_bUnk3C && m_oUnk04.At(i)->m_pPlayer->IsInUnk98State();
+            m_bUnk3C = m_bUnk3C && m_oUnk04.At(i)->m_pPlayer->IsDead98State();
         }
         if (m_bUnk3C == TTRUE && m_oUnk04.Size() > 0) {
             m_fUnk40 = 3.0f;
@@ -380,7 +380,7 @@ void TUnk8013558C::Unk7F10E8CC(TFLOAT a_fDeltaTime)
     if (m_fUnk44 <= 0.0f) {
         TUnk7F10E30CEntry *pPlayer = Unk7F10E2B8(m_iUnk48);
         if (pPlayer != TNULL) {
-            pPlayer->m_pPlayer->Unk7F10B058();
+            pPlayer->m_pPlayer->MarkNearNodes();
             m_fUnk44 = lbl_80135580->m_fUnkF0;
         }
         m_iUnk48++;
@@ -468,5 +468,5 @@ TBOOL TUnk8013558C::Unk7F10EC08()
 void TUnk8013558C::Unk7F10EC9C()
 {
     for (TINT i = 0; i < m_oUnk04.Size(); i++)
-        m_oUnk04.At(i)->m_pPlayer->m_iUnk174 = -1;
+        m_oUnk04.At(i)->m_pPlayer->m_uiButtons = -1;
 }

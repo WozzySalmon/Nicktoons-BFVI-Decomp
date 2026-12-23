@@ -280,7 +280,7 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
         pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(TUnk8013558C::ms_pSingleton->GetOtherPlayer())->m_pPlayer;
 
-    m_bCatapult = !pPlayer2 && pPlayer1->IsInUnk68State();
+    m_bCatapult = !pPlayer2 && pPlayer1->IsInCatapult();
 
     if ((((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced == 3 ||
          (pPlayer2 && ((APlayerBehaviour *)pPlayer2->GetBehaviour())->m_eForced == 3)) &&
@@ -292,7 +292,7 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
         SetCelebrating(TFALSE);
     }
 
-    if (pPlayer1->m_iUnk200) {
+    if (pPlayer1->m_bInDeathZone) {
         a_rvTarget = pPlayer1->m_vRespawnPoint;
         bRespawning = TTRUE;
     } else {
@@ -318,21 +318,21 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
     }
 
     if (pPlayer1 && pPlayer2) {
-        if (pPlayer2->m_iUnk200) {
+        if (pPlayer2->m_bInDeathZone) {
             bRespawning = TTRUE;
             a_rvTarget.Substract(pPlayer2->m_vRespawnPoint);
         } else {
             a_rvTarget.Substract(pPlayer2->GetPosition());
         }
         if (a_rvTarget.MagnitudeSq() < m_cvTwoPlayCutoff.GetFloat() * m_cvTwoPlayCutoff.GetFloat()) {
-            if (pPlayer1->IsInUnk68State() && pPlayer2->IsInUnk68State())
+            if (pPlayer1->IsInCatapult() && pPlayer2->IsInCatapult())
                 a_rvTarget.Multiply(0.5f);
-            else if (pPlayer2->IsInUnk68State())
+            else if (pPlayer2->IsInCatapult())
                 a_rvTarget.Multiply(1.0f - m_cvWeight.GetFloat());
             else
                 a_rvTarget.Multiply(m_cvWeight.GetFloat());
         }
-        if (pPlayer2->m_iUnk200)
+        if (pPlayer2->m_bInDeathZone)
             a_rvTarget.Add(pPlayer2->m_vRespawnPoint);
         else
             a_rvTarget.Add(pPlayer2->GetPosition());
@@ -393,14 +393,14 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
 
     a_rfDistance = 0.0f;
     TFLOAT fDistance;
-    if (pPlayer1->m_iUnk200)
+    if (pPlayer1->m_bInDeathZone)
         fDistance = TVector4::Distance(pPlayer1->m_vRespawnPoint, m_vTarget);
     else
         fDistance = TVector4::Distance(pPlayer1->GetPosition(), m_vTarget);
     if (fDistance > a_rfDistance)
         a_rfDistance = fDistance;
     if (pPlayer2) {
-        if (pPlayer2->m_iUnk200)
+        if (pPlayer2->m_bInDeathZone)
             fDistance = TVector4::Distance(pPlayer2->m_vRespawnPoint, m_vTarget);
         else
             fDistance = TVector4::Distance(pPlayer2->GetPosition(), m_vTarget);

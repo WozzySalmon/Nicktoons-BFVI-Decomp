@@ -23,12 +23,6 @@ extern TUnk80135580 *lbl_80135580;
 
 extern TScheduleTable<APlayerSchedule::NUM_SCHEDULES> s_aPlayerSchedules;
 
-// The dot product in the XZ plane.
-static inline TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
-{
-    return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z;
-}
-
 // It runs when the player it follows is farther away than this.
 static TFLOAT s_fRunDistance = 3.0f;
 
@@ -110,8 +104,8 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
         break;
     case 16: {
         TUnk7F0BE9A4 *pMotor = GetPlayer()->GetMotor();
-        TVector4 vVelocity = GetPlayer()->Unk7F10BC6C();
-        pMotor->Launch(vVelocity, GetPlayer()->Unk7F10BCCC(), 0.0f, TFALSE);
+        TVector4 vVelocity = GetPlayer()->GetRecoilVelocity();
+        pMotor->Launch(vVelocity, GetPlayer()->GetRecoilTime(), 0.0f, TFALSE);
         AAISchedule::StartTask(16);
         break;
     }
@@ -160,7 +154,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vDirection = pPlayer->GetPosition() - GetEntity()->GetPosition();
                 vDirection.NormaliseXZ();
-                if (DotProductXZ((const TVector4 &)GetEntity()->GetTransform().m_f31, vDirection) < 0.75f)
+                if (TVector4::DotProductXZ((const TVector4 &)GetEntity()->GetTransform().m_f31, vDirection) < 0.75f)
                     GetEntity()->GetPathfinding()->GetNavigator()->FaceDirection(vDirection);
             }
         }
@@ -339,7 +333,7 @@ TBOOL APlayerSchedule::FindPlayerToAvoid(TVector4 &a_rvDirection, ABaseEntity *&
         TVector4 vPosition;
         TVector4 vCenter;
         TVector4 vHalfSize;
-        if (DotProductXZ(vVelocity, GetEntity()->GetPosition() - pPlayer->GetPosition()) < 0.0f)
+        if (TVector4::DotProductXZ(vVelocity, GetEntity()->GetPosition() - pPlayer->GetPosition()) < 0.0f)
             continue;
         vCenter = pPlayer->GetCollisionObject()->GetCenter();
         vHalfSize = pPlayer->GetCollisionObject()->GetHalfSize();

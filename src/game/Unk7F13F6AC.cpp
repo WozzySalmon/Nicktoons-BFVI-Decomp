@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/APickupSolid.h"
+#include "game/APickupSpeedBoost.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/APickupData.h"
@@ -21,26 +21,12 @@ struct TPickupData {
 
 extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
-class APickupSpeedBoost : public APickupSolid {
-    TDECLARE_CLASS();
-
-public:
-    APickupSpeedBoost();
-    virtual ~APickupSpeedBoost();
-
-    virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnLODChanging(TINT a_iUnk);
-    virtual void SetVisible(TBOOL a_bValue);
-    virtual void Hide();
-    virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-    virtual TINT Unk7F140384() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
-    virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pData->m_fUnk98; }
-    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
-
-    AFXCompositionInstance m_oEffect; // 0x140
-};
+inline TINT APickupSpeedBoost::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
+inline TINT APickupSpeedBoost::GetFadeTime() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
+inline TFLOAT APickupSpeedBoost::GetFactor() { return lbl_801355B4->m_pData->m_fUnk98; }
+inline const TCHAR *APickupSpeedBoost::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
+inline TFLOAT APickupSpeedBoost::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
+inline TINT APickupSpeedBoost::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 
 TClass *APickupSpeedBoost::GetClass() const { return &ms_oClass; }
 

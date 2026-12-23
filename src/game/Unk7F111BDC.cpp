@@ -7,7 +7,7 @@
 class APlayerEntity : public TObject {
 public:
     virtual ~APlayerEntity();
-    void Unk7F0FF594() __asm__("fn_7F0FF594");
+    void Unk7F0FF594() __asm__("Create__13APlayerEntity");
     static TClass ms_oClass;
 };
 

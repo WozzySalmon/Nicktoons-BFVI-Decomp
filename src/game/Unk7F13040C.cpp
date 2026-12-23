@@ -41,7 +41,7 @@ void APropWaterSoak::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
 {
     if (a_rcPacket.m_iUnk0 == 2) {
         if (a_pCaller->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-            ((APlayerEntity *)a_pCaller)->Unk80();
+            ((APlayerEntity *)a_pCaller)->GetCharacter();
         }
     }
 }

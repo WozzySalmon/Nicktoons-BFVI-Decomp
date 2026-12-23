@@ -9,10 +9,10 @@ public:
     virtual ~APlayerEntity();
     static TClass ms_oClass;
 
-    void Unk7F0FF3DC() __asm__("fn_7F0FF3DC");
-    void Unk7F101138() __asm__("fn_7F101138");
-    void Unk7F0FFA80() __asm__("fn_7F0FFA80");
-    void Unk7F101590() __asm__("fn_7F101590");
+    void Unk7F0FF3DC() __asm__("OnDataLoad__13APlayerEntity");
+    void Unk7F101138() __asm__("OnLeaveState__13APlayerEntityi");
+    void Unk7F0FFA80() __asm__("HandleEntityIO__13APlayerEntityP11ABaseEntityRC15AEntityIOPacket");
+    void Unk7F101590() __asm__("Tick__13APlayerEntityf");
 };
 
 struct TUnk7F111884Inner {

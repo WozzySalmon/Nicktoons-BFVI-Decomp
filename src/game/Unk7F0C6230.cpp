@@ -32,8 +32,8 @@ void Unk7F07B410();
 // delete them.
 void Unk7F0BEBB0() __asm__("fn_7F0BEBB0");
 void Unk7F0BEC6C() __asm__("fn_7F0BEC6C");
-void Unk7F0FF248() __asm__("fn_7F0FF248");
-void Unk7F0FF398() __asm__("fn_7F0FF398");
+void Unk7F0FF248() __asm__("InitialiseStatic__13APlayerEntity");
+void Unk7F0FF398() __asm__("DeinitialiseStatic__13APlayerEntity");
 void Unk7F11FED8() __asm__("fn_7F11FED8");
 void Unk7F11FF30() __asm__("fn_7F11FF30");
 void Unk7F12D188() __asm__("InitialiseStatic__13APropWindZone");

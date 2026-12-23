@@ -129,9 +129,9 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
 
         TVector4 vPosition = lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation();
         TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
-        if (pInput->Unk7F00A8F8(3, &pInput->m_aUnk4[0]))
+        if (pInput->IsActionDown(3, pInput->m_aUnk4[0]))
             vPosition.y += a_fDeltaTime * 10.0f;
-        else if (pInput->Unk7F00A8F8(2, &pInput->m_aUnk4[0]))
+        else if (pInput->IsActionDown(2, pInput->m_aUnk4[0]))
             vPosition.y -= a_fDeltaTime * 10.0f;
         lbl_80135134->Unk7F029DBC()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         break;

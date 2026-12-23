@@ -52,7 +52,7 @@ public:
     TINT Unk7F114E1C();
     TINT Unk533C() __asm__("fn_7F11533C");
     TFLOAT Unk7F115344();
-    void Unk7F101590(TFLOAT a_fDeltaTime) __asm__("fn_7F101590");
+    void Unk7F101590(TFLOAT a_fDeltaTime) __asm__("Tick__13APlayerEntityf");
     void Unk7F115208(TFLOAT a_fDeltaTime);
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
     TBOOL Unk7F115678(TINT a_iState);

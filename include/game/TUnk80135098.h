@@ -88,9 +88,9 @@ public:
     void Unk7F00A0E4();
 
     // The stick of a controller, and whether a button of an action is down.
-    void Unk7F00A8B8(TVector2 *a_pOut, TUnk80135098Controller *a_pController);
-    TBOOL Unk7F00A8F8(TINT a_iAction, TUnk80135098Controller *a_pController);
-    TBOOL Unk7F00A37C(TUnk80135098Controller *a_pController);
+    void GetStick(TVector2 *a_pOut, const TUnk80135098Controller &a_rcController);
+    TBOOL IsActionDown(TINT a_iAction, const TUnk80135098Controller &a_rcController);
+    TBOOL Unk7F00A37C(const TUnk80135098Controller *a_pController);
     TBOOL Unk7F00A1D8(TINT a_iAction, TUnk7F00AB2C::ActionMap *a_pActions, void *a_pController);
 
     static TUnk80135098 *ms_pSingleton __asm__("lbl_80135098");

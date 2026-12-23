@@ -11,9 +11,9 @@ void MovePlayersTo(const TVector4 &a_rcPosition)
     APlayerEntity *apPlayers[4];
     lbl_8013558C->Unk7F10E480(apPlayers);
     for (TINT i = 0; i < lbl_8013558C->m_oUnk24.Size(); i++) {
-        if (apPlayers[i]->IsInUnk101State())
-            apPlayers[i]->Unk7F10B9E8();
-        apPlayers[i]->Unk84(GetPlayerPlace(i, a_rcPosition));
+        if (apPlayers[i]->IsClimbState(apPlayers[i]->m_iUnk0C))
+            apPlayers[i]->StopMoving();
+        apPlayers[i]->Teleport(GetPlayerPlace(i, a_rcPosition));
     }
 }
 

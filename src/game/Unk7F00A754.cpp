@@ -49,12 +49,12 @@ void TUnk80135098::Unk7F00A884(TVector2 *a_pOut, TUnk80135098Controller *a_pSlot
     }
 }
 
-void TUnk80135098::Unk7F00A8B8(TVector2 *a_pOut, TUnk80135098Controller *a_pController)
+void TUnk80135098::GetStick(TVector2 *a_pOut, const TUnk80135098Controller &a_rcController)
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
     if (m_iUnk134 == 2) {
-        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pController->GetPointer();
+        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_rcController.GetPointer();
         if (pController) {
             a_pOut->x = pController->m_fStickX;
             a_pOut->y = -pController->m_fStickY;
@@ -62,17 +62,17 @@ void TUnk80135098::Unk7F00A8B8(TVector2 *a_pOut, TUnk80135098Controller *a_pCont
     }
 }
 
-TBOOL TUnk80135098::Unk7F00A8F8(TINT a_iAction, TUnk80135098Controller *a_pController)
+TBOOL TUnk80135098::IsActionDown(TINT a_iAction, const TUnk80135098Controller &a_rcController)
 {
-    if (!Unk7F00A37C(a_pController))
+    if (!Unk7F00A37C(&a_rcController))
         return TFALSE;
-    return Unk7F00A1D8(a_iAction, m_oActions.GetActions(m_iUnk134), a_pController->GetPointer());
+    return Unk7F00A1D8(a_iAction, m_oActions.GetActions(m_iUnk134), a_rcController.GetPointer());
 }
 
 TBOOL TUnk80135098::Unk7F00A960(TINT a_iAction)
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk4[i].IsUsed() && Unk7F00A8F8(a_iAction, &m_aUnk4[i]))
+        if (m_aUnk4[i].IsUsed() && IsActionDown(a_iAction, m_aUnk4[i]))
             return TTRUE;
     }
     return TFALSE;

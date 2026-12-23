@@ -18,6 +18,13 @@ public:
         m_fDistance = TVector3::DotProduct(a_rcNormal, a_rcPoint);
     }
 
+    // The same with TVector4s.
+    TPlane(const TVector4 &a_rcNormal, const TVector4 &a_rcPoint)
+    {
+        m_Normal = a_rcNormal.AsVector3();
+        m_fDistance = a_rcNormal.Unk7F299154(a_rcPoint);
+    }
+
     void Set(const TVector3 &a_rcNormal, TFLOAT a_fDistance)
     {
         m_Normal = a_rcNormal;
@@ -37,6 +44,12 @@ public:
     TFLOAT GetDistance(const TVector4 &a_rcPoint) const
     {
         return TVector3::DotProduct(a_rcPoint.AsVector3(), m_Normal) - m_fDistance;
+    }
+
+    // The point on the plane closest to a_rcPoint.
+    TVector4 ProjectPoint(const TVector4 &a_rcPoint) const
+    {
+        return TVector4(a_rcPoint.AsVector3() - m_Normal * GetDistance(a_rcPoint));
     }
 
     const TVector3 &GetNormal() const { return m_Normal; }

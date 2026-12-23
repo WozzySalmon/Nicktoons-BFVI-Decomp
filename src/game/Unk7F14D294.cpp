@@ -76,7 +76,7 @@ public:
 // its function.
 class GroundProbeCollideFunctor : public ACollisionFunctor {
 public:
-    inline virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("fn_7F10C590");
+    inline virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("PreFilterSweptAABBPoly__14AGroundFunctorRC8TVector4PC8TVector4");
 };
 
 // The stripped IsStandablePosition's sweep: only ground triangles; the last

@@ -72,6 +72,8 @@ public:
     TINT GetState() const TSTRIPPED;
     TINT GetResult() const TSTRIPPED;
     TBOOL IsMoving() const TSTRIPPED;
+    // How it moves to the current waypoint (AIMoveGoal_t's).
+    TINT GetMoveType() const TSTRIPPED;
     TBOOL IsOtherPathValid() const TSTRIPPED;
     // Makes both paths invalid.
     void Unk7F147628();
@@ -128,6 +130,11 @@ inline void AAINavigator::SetCurrentPathInvalid(TBOOL a_bInvalid)
 inline TINT AAINavigator::GetState() const
 {
     return m_eState;
+}
+
+inline TINT AAINavigator::GetMoveType() const
+{
+    return m_CurrentGoal.m_eMoveType;
 }
 
 inline TINT AAINavigator::GetResult() const

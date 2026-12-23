@@ -120,7 +120,7 @@ TBOOL APlayerBehaviour::Unk7F165F00()
         if (pTeleport->Unk7F14A23C())
             m_pSchedule->StartSchedule(BASESCHEDULE_Idle);
         else if (pTeleport->m_bFound)
-            GetPlayer()->Unk84(m_oTeleport.m_vPosition);
+            GetPlayer()->Teleport(m_oTeleport.m_vPosition);
         else
             m_fScheduleTimer = 1.0f;
         return TTRUE;
@@ -156,14 +156,14 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     case 6:
     case 7: {
         TUnk7F1660A8Hit *pHit = (TUnk7F1660A8Hit *)a_rPacket.m_pUnk4;
-        if (!GetPlayer()->Unk94(pHit->m_eType))
+        if (!GetPlayer()->CanBeHit(pHit->m_eType))
             break;
         if (pHit->m_eType == 0x15) {
-            GetPlayer()->Unk7F108814(1);
+            GetPlayer()->SetTrapped(1);
         } else if (pHit->m_eType == 0x16) {
-            GetPlayer()->Unk7F108814(0);
+            GetPlayer()->SetTrapped(0);
         } else {
-            GetPlayer()->Unk7F108814(0);
+            GetPlayer()->SetTrapped(0);
             if (GetPlayer()->Unk86() && a_rPacket.m_iUnk0 == 6 && Unk7F166EC8(a_pEntity)) {
                 FaceEntity(a_pEntity, TTRUE);
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
@@ -185,7 +185,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     case 0x20: {
         TUnk7F1660A8Hit2 *pHit = (TUnk7F1660A8Hit2 *)a_rPacket.m_pUnk4;
         if (GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime)) {
-            GetPlayer()->Unk7F108890(1, pHit->m_fUnk30);
+            GetPlayer()->SetTrapped(1, pHit->m_fUnk30);
         } else if (GetPlayer()->Unk86()) {
             FaceEntity(a_pEntity, TTRUE);
             if (!pHit->m_vDirection.IsNormalised(0.05f)) {
@@ -281,11 +281,11 @@ static TSTRIPPED TFLOAT APlayerBehaviour_Stripped1()
 
 void APlayerBehaviour::SelectSchedule()
 {
-    if (GetPlayer()->Unk82() == 1) {
+    if (GetPlayer()->IsTrapped() == 1) {
         GetPlayer()->GetSchedule()->StartSchedule(BASESCHEDULE_Idle);
         return;
     }
-    if (GetPlayer()->m_iUnk4B0 || lbl_80135134->m_iUnk04 == 1)
+    if (GetPlayer()->m_bMoved || lbl_80135134->m_iUnk04 == 1)
         return;
     if (Unk7F166B04() || Unk7F166D5C() || Unk7F165F00())
         return;
@@ -316,7 +316,7 @@ void APlayerBehaviour::SelectSchedule()
 void APlayerBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
     if (m_eForced != FORCED_None) {
-        GetPlayer()->Unk7F0FF9CC(4);
+        GetPlayer()->SetForced(4);
         m_eForced = FORCED_None;
     }
     if (a_eSchedule == BASESCHEDULE_Attack) {
