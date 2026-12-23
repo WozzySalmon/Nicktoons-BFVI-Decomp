@@ -3,8 +3,8 @@
 
 #pragma interface
 
+#include "game/AMainThreadJobBase.h"
 #include "toshi/TMemory.h"
-#include "toshi/T2DList.h"
 #include "toshi/TFileStream.h"
 #include "toshi/TString8.h"
 
@@ -13,41 +13,6 @@ class TKeyframeLibrary;
 class TManagedModel;
 class TModel;
 class TTRB;
-
-// The jobs of AAssetStreaming (OpenBarnyard's AMainThreadJob and its
-// classes): each has a file read on the stream's thread and does the rest on
-// the main one. Code in game/AMainThreadJob.cpp.
-class AMainThreadJob : public T2DList<AMainThreadJob>::Node {
-public:
-    // Which of AAssetStreaming's lists a job comes from.
-    enum TYPE {
-        TYPE_MatLib,
-        TYPE_KeyframeLib,
-        TYPE_Model,
-        TYPE_TRB,
-        TYPE_KeyframeLibStream,
-        NUM_TYPES,
-        TYPE_Unk7 = 7
-    };
-
-    AMainThreadJob() TSTRIPPED;
-    virtual ~AMainThreadJob() {}
-    virtual TINT GetType() = 0;
-    virtual void BeginJob() = 0;
-    // TTRUE when it is done.
-    virtual TBOOL RunJob() = 0;
-    virtual TBOOL CancelJob() { return TFALSE; }
-
-    TBOOL IsFinished() const TSTRIPPED;
-    void SetCanBeCancelled(TBOOL a_bCanBeCancelled) TSTRIPPED;
-
-    TBOOL m_bIsFinished;     // 0x8
-    TBOOL m_bCanBeCancelled; // 0xC
-};
-
-inline AMainThreadJob::AMainThreadJob() : m_bIsFinished(TFALSE), m_bCanBeCancelled(TFALSE) {}
-inline void AMainThreadJob::SetCanBeCancelled(TBOOL a_bCanBeCancelled) { m_bCanBeCancelled = a_bCanBeCancelled; }
-inline TBOOL AMainThreadJob::IsFinished() const { return m_bIsFinished; }
 
 // Loads a library of animations (0x58 bytes).
 class AKeyframeLibLoaderJob : public AMainThreadJob {

@@ -12110,3 +12110,49 @@ CancelUnrequiredJobs__17ATerrainInterface	game/Unk7F08C314	7F08E0BC	claude	2026-
 fn_7F08E658	game/Unk7F08C314	7F08E658	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
 DestroyModelData__17ATerrainInterfaceP15ATerrainSection	game/Unk7F08C314	7F08E868	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
 SetCreated__15ATerrainSectioni	game/Unk7F08C314	7F08EA48	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+__12TUnk7F090298if	game/Unk7F090298	7F090298	claude	2026-12-23	closer	39 vs 39, 23 differ: scheduling of the copy of VEC_ZERO against the byte stores; no order of the statements gives it
+FindGround__12TUnk7F090298RC8TVector4P12TUnk7F082750	game/Unk7F090298	7F090478	claude	2026-12-23	closer	204 vs 204, 13-16 differ: the hits are read from the list's first item (0x1C) in the original, and the item's address is items + i * 20
+LoadCollision__17ATerrainInterface	game/Unk7F08C314	7F08D334	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+Destroy__17ATerrainInterface	game/Unk7F08C314	7F08D3A4	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetGroupPlayerIsIn__17ATerrainInterface	game/Unk7F08C314	7F08DAD4	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+Update__17ATerrainInterfacef	game/Unk7F08C314	7F08DBC0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+UpdateUsedBlocks__17ATerrainInterfacei	game/Unk7F08C314	7F08E1AC	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+Render__17ATerrainInterface	game/Unk7F08C314	7F08E2F4	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+AllocateLODBlock__17ATerrainInterfaceiP16ATerrainVISGroup	game/Unk7F08EB40	7F08EB40	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+__16ATerrainLODBlockUiPCc	game/Unk7F08EB40	7F08ED58	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+_._16ATerrainLODBlock	game/Unk7F08EB40	7F08EDFC	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+UpdateLastAccessTime__16ATerrainLODBlock	game/Unk7F08EB40	7F08EF14	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+TRBFree__16ATerrainLODBlockUcPvsUlT2	game/Unk7F08EB40	7F08EFA8	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+FindUnloadedGroupBelow__16ATerrainVISGroupRC8TVector4	game/Unk7F08EFCC	7F08F024	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+Destroy__11ATerrainVIS	game/Unk7F08EFCC	7F08F238	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+SetLODReady__16ATerrainVISGroupii	game/Unk7F08EFCC	7F08F394	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+LoadModels__16ATerrainVISGroupi	game/Unk7F08EFCC	7F08F3CC	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+RemoveFromStreamingQueue__16ATerrainVISGroup	game/Unk7F08EFCC	7F08F658	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+IsMatLibLoaded__16ATerrainVISGroupi	game/Unk7F08EFCC	7F08F720	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+LoadCollision__16ATerrainVISGroupP4TTRB	game/Unk7F08EFCC	7F08F758	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+LoadMatlib__16ATerrainVISGroupi	game/Unk7F08EFCC	7F08F90C	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+Destroy__16ATerrainVISGroup	game/Unk7F08EFCC	7F08FA0C	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+DestroyLOD__16ATerrainVISGroupi	game/Unk7F08EFCC	7F08FAA0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+UnloadMatlib__16ATerrainVISGroupi	game/Unk7F08EFCC	7F08FC10	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+InitJob__15ASectionDoneJobP16ATerrainVISGroupi	game/Unk7F08EFCC	7F08FC88	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+BeginJob__15ASectionDoneJob	game/Unk7F08EFCC	7F08FC9C	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+RunJob__15ASectionDoneJob	game/Unk7F08EFCC	7F08FCA0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+CancelJob__15ASectionDoneJob	game/Unk7F08EFCC	7F08FE80	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+BeginJob__17ACollisionDoneJob	game/Unk7F08EFCC	7F08FEDC	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+RunJob__17ACollisionDoneJob	game/Unk7F08EFCC	7F08FEE0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+CancelJob__17ACollisionDoneJob	game/Unk7F08EFCC	7F08FFAC	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetFreeJob__17ATerrainInterfaceRt7T2SList1ZQ217ATerrainInterface7JobSlotT1	game/Unk7F08EFCC	7F08FFBC	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetFreeModelLoaderJob__17ATerrainInterface	game/Unk7F08EFCC	7F090014	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetFreeSectionLoaderJob__17ATerrainInterface	game/Unk7F08EFCC	7F090040	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetFreeKeylibLoaderJob__17ATerrainInterface	game/Unk7F08EFCC	7F09006C	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetFreeMatlibLoaderJob__17ATerrainInterface	game/Unk7F08EFCC	7F090098	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetFreeCollisionLoaderJob__17ATerrainInterface	game/Unk7F08EFCC	7F0900C4	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+_._15ASectionDoneJob	game/Unk7F08EFCC	7F0900F0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+_._17ACollisionDoneJob	game/Unk7F08EFCC	7F09012C	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+GetType__17ACollisionDoneJob	game/Unk7F08EFCC	7F090160	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+_._12TUnk7F090230	game/Unk7F090168	7F0901B0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+fn_7F090230	game/Unk7F090168	7F090230	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+Unk7F0903B4__12TUnk7F090298RC8TVector4P12TUnk7F082750i	game/Unk7F090298	7F0903B4	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+DrawAll__12TUnk7F090298	game/Unk7F090298	7F0907A8	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+_._12TUnk7F0909E0	game/Unk7F090298	7F0909E0	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
+fn_7F090A14	game/Unk7F090298	7F090A14	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source

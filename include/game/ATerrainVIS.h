@@ -77,18 +77,29 @@ public:
     void Assign(ATerrainVISGroup *a_pGroup, TINT a_eLODType);
     void Unassign();
     void UpdateLastAccessTime();
-    // The file's data goes into a_pOther's block.
-    void SetupTRB(TTRB *a_pTRB, ATerrainLODBlock *a_pOther);
+
+    // For the TTRB's memory functions: the block, and where the sizes are
+    // added up (or TNULL).
+    struct TRBContext {
+        TRBContext() : m_puiAllocatedSize(TNULL) {}
+
+        ATerrainLODBlock *m_pBlock;  // 0x0
+        TUINT32 *m_puiAllocatedSize; // 0x4
+    };
+
+    // The file's data goes into this block.
+    void SetupTRB(TTRB *a_pTRB, TRBContext *a_pContext);
 
     static void *TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
     static void TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
 
     TMemory::MemBlock *GetMemBlock() const { return m_pMemBlock; }
 
-    ATerrainLODBlock *m_pNext;      // 0x0
-    TUINT32 *m_puiAllocatedSize;    // 0x4
-    TUINT m_uiUnk8;                 // 0x8
-    TUINT32 *m_puiUnkC;             // 0xC
+    // Whether its group's models are being loaded.
+    TBOOL IsGroupLoading(TINT a_eLODType) const TSTRIPPED;
+
+    TRBContext m_oContext;          // 0x0
+    TRBContext m_oUnk8;             // 0x8
     ATerrainVISGroup *m_pGroup;     // 0x10
     TINT m_eLODType;                // 0x14
     TFLOAT m_fLastAccessTime;       // 0x18
@@ -166,6 +177,12 @@ inline TBOOL ATerrainVISGroup::IsLODLoaded(TINT a_eLODType) const { return IsFla
 inline TBOOL ATerrainVISGroup::IsLODLoading(TINT a_eLODType) const { return IsFlagSet(FLAG_Loaded << (a_eLODType + ATerrainLODType_NUMOF)); }
 inline TBOOL ATerrainVISGroup::IsLODQueued(TINT a_eLODType) const { return IsFlagSet(FLAG_Queued << a_eLODType); }
 inline TBOOL ATerrainVISGroup::IsLODReady(TINT a_eLODType) const { return IsFlagSet(FLAG_Ready << a_eLODType); }
+inline TBOOL ATerrainLODBlock::IsGroupLoading(TINT a_eLODType) const
+{
+    if (m_pGroup)
+        return m_pGroup->IsLODLoading(a_eLODType);
+    return TFALSE;
+}
 inline TINT ATerrainVISGroup::GetLODCount(TINT a_eLODType) const
 {
     return a_eLODType == ATerrainLODType_High ? m_iNumHighModels : m_iNumLowModels;

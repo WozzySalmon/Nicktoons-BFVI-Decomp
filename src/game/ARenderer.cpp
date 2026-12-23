@@ -37,7 +37,7 @@ extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 // In game/Unk7F024474.cpp: they do nothing.
 extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
-void fn_7F0907A8() __asm__("fn_7F0907A8");
+void fn_7F0907A8() __asm__("DrawAll__12TUnk7F090298");
 
 extern TINT lbl_80135128;            // the models drawn in this frame
 extern AModelInstance *lbl_80135130; // the one to draw later

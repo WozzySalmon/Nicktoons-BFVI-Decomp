@@ -159,7 +159,7 @@ extern const TFLOAT lbl_80061ABC[] __asm__("lbl_80061ABC");
 
 struct TUnk7F090298 {
     TUINT8 m_aUnk00[0x30];
-    void Unk7F09037C(void *a_pArg1, void *a_pArg2, bool a_bArg3) __asm__("fn_7F09037C");
+    void Unk7F09037C(void *a_pArg1, void *a_pArg2, bool a_bArg3) __asm__("Unk7F09037C__12TUnk7F090298RC8TVector4P12TUnk7F082750i");
 };
 
 class APlayerEntity : public ACharEntity {

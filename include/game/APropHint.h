@@ -52,7 +52,6 @@ public:
     APropHintData *GetData() const TSTRIPPED;
 
     TUnk7F090298 m_oShadow;                // 0x140
-    TUINT8 m_aUnk16C[0x4];
     TINT m_eState;                         // 0x170
     const TCHAR *m_szLevelComplete;        // 0x174: hidden until this level is done
     const TCHAR *m_szLevelEnd;             // 0x178: hidden once this one is

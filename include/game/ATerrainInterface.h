@@ -117,6 +117,7 @@ public:
 
 private:
     void MoveAllFinishedJobs(JobList &a_rFreeJobs, JobList &a_rUsedJobs);
+    AMainThreadJob *GetFreeJob(JobList &a_rFreeJobs, JobList &a_rUsedJobs);
 
 public:
     T2SList<ATerrainSection> m_llModels;           // 0x4

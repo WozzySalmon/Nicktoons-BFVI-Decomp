@@ -35,6 +35,9 @@ TDEFINE_CLASS(ATerrainSection, TObject, 0x0, 16);
 
 ATerrainInterface *ATerrainInterface::ms_pSingleton = TNULL;
 
+// Not used.
+TINT lbl_801352F0 = 0;
+
 static inline TBOOL HasModel(const TManagedModel &a_rcModel) { return a_rcModel.GetModel() ? TTRUE : TFALSE; }
 static inline TBOOL IsModelCreated(const TModel *a_pModel)
 {
@@ -196,12 +199,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
             m_iCurrentGroup = 1;
     }
 
-    // Nothing uses it; its second word is set to 0 in the original.
-    struct {
-        TINT m_iUnk0;
-        TINT m_iUnk4;
-    } oUnk;
-    oUnk.m_iUnk4 = 0;
+    ATerrainLODBlock::TRBContext oContext; // not used
     m_bIsLoaded = TFALSE;
     m_oVISTRB.Close();
     m_oVISTRB.Load(a_szPath, 0);
@@ -238,7 +236,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
         TUnk7F005FCC *pMatlibJob = GetFreeMatlibLoaderJob();
         ATerrainLODBlock *pBlock = m_pVIS->m_pPersistantBlock;
         m_pVIS->m_pMatLibTRB = new (pBlock->GetMemBlock()) TTRB();
-        pBlock->SetupTRB(m_pVIS->m_pMatLibTRB, pBlock);
+        pBlock->SetupTRB(m_pVIS->m_pMatLibTRB, &pBlock->m_oContext);
         pMatlibJob->InitJob(m_pVIS->m_szMatLib, m_pVIS->m_pMatLibTRB, &m_pVIS->m_pMatLib, pBlock->GetMemBlock());
         AAssetStreaming::ms_pSingleton->AddMainThreadJob(pMatlibJob);
     }
@@ -246,7 +244,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
     if (a_bOneCollisionFile) {
         ATerrainLODBlock *pBlock = m_pVIS->m_pPersistantBlock;
         pCollisionTRB = new (pBlock->GetMemBlock()) TTRB();
-        pBlock->SetupTRB(pCollisionTRB, pBlock);
+        pBlock->SetupTRB(pCollisionTRB, &pBlock->m_oContext);
     }
     m_pCollisionTRB = pCollisionTRB;
     if (!pCollisionTRB) {

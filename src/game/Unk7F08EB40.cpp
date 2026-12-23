@@ -1,169 +1,134 @@
-// Seeded unit game/Unk7F08EB40.cpp (remaining functions are still original bytes).
-
+// The memory of the terrain's models (the rest of the terrain is in
+// Unk7F08C314.cpp and Unk7F08EFCC.cpp).
 #include <new>
-#include <string.h>
-#include "toshi/Defines.h"
-#include "toshi/TMemory.h"
-#include "toshi/TVector4.h"
-#include "toshi/TTRB.h"
-#include "game/TUnk7F090D4C.h"
-#include "game/TUnk7F090230.h"
-#include "game/TUnk7F090298.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TScheduler.h"
+#include "game/ATerrainInterface.h"
 
-class TUnk7F08EB40 {
-public:
-    TINT Unk7F090124() const __asm__("fn_7F090124");
-};
+extern const TFLOAT lbl_80136CD0; // the largest number
 
-TINT TUnk7F08EB40::Unk7F090124() const { return 8; }
+TMemory::MemBlock *Unk7F175EFC() __asm__("fn_7F175EFC");
 
-extern const TFLOAT lbl_80054988[] __asm__("lbl_80054988");
-
-class TUnk7F08FAA0 {
-public:
-    void Unk7F08FAA0(TINT a_iUnk) __asm__("fn_7F08FAA0");
-};
-
-class TUnk7F08EE64 {
-public:
-    void Unk7F08EEBC() __asm__("fn_7F08EEBC");
-    void Unk7F08EE64(TUnk7F08FAA0 *a_pUnk, TINT a_iUnk) __asm__("fn_7F08EE64");
-    void Unk7F08EF14() __asm__("fn_7F08EF14");
-
-    TUINT8 m_aUnk00[0x10];
-    TUnk7F08FAA0 *m_pUnk10;
-    TINT m_iUnk14;
-    TFLOAT m_fUnk18;
-    TUINT8 m_aUnk1C[0x10];
-    TINT m_iUnk2C;
-};
-
-void TUnk7F08EE64::Unk7F08EEBC()
+ATerrainLODBlock *ATerrainInterface::AllocateLODBlock(TINT a_eLODType, ATerrainVISGroup *a_pGroup)
 {
-    if (m_pUnk10 != TNULL) {
-        m_pUnk10->Unk7F08FAA0(m_iUnk14);
-        m_pUnk10 = TNULL;
-        m_iUnk14 = -1;
+    TFLOAT fOldest = lbl_80136CD0;
+    TINT iFound = -1;
+    TINT iNumBlocks;
+    ATerrainLODBlock **ppBlocks;
+    if (a_eLODType == ATerrainLODType_High) {
+        iNumBlocks = m_pVIS->m_iNumHighBlocks;
+        ppBlocks = m_pVIS->m_ppHighBlocks;
+    } else {
+        iNumBlocks = m_pVIS->m_iNumLowBlocks;
+        ppBlocks = m_pVIS->m_ppLowBlocks;
     }
-    m_fUnk18 = lbl_80054988[0];
+    for (TINT i = 0; i < iNumBlocks; i++) {
+        if (ppBlocks[i]->m_bUnused) {
+            ATerrainVISGroup *pGroup = ppBlocks[i]->m_pGroup;
+            if (!pGroup || pGroup->IsLODLoading(a_eLODType) != TTRUE) {
+                if (!ppBlocks[i]->m_pGroup) {
+                    iFound = i;
+                    break;
+                }
+                if (ppBlocks[i]->m_fLastAccessTime < fOldest) {
+                    fOldest = ppBlocks[i]->m_fLastAccessTime;
+                    iFound = i;
+                }
+            }
+        }
+    }
+    if (iFound < 0)
+        return TNULL;
+
+    ATerrainLODBlock *pBlock = ppBlocks[iFound];
+    if (pBlock->m_pGroup && pBlock->m_pGroup->IsLODReady(a_eLODType)) {
+        pBlock->m_pGroup->SetLODReady(a_eLODType, TFALSE);
+        return TNULL;
+    }
+    ATerrainVISGroup *pGroup = pBlock->m_pGroup;
+    if (pGroup &&
+        pGroup->IsFlagSet((ATerrainVISGroup::FLAG_Loaded << a_eLODType) | (ATerrainVISGroup::FLAG_Loading << a_eLODType) |
+                                    (ATerrainVISGroup::FLAG_Queued << a_eLODType))) {
+        if (pGroup->IsMatLibLoaded(pBlock->m_eLODType)) {
+            pGroup->SetLODReady(pBlock->m_eLODType, TFALSE);
+            if (pBlock->m_pGroup)
+                pBlock->m_pGroup->UnloadMatlib(pBlock->m_eLODType);
+        } else {
+            if (pBlock->m_pGroup)
+                pBlock->m_pGroup->DestroyLOD(pBlock->m_eLODType);
+        }
+        return TNULL;
+    }
+    if (pBlock && pBlock->m_pGroup)
+        pBlock->m_pGroup->DestroyLOD(pBlock->m_eLODType);
+    pBlock->Assign(a_pGroup, a_eLODType);
+    return pBlock;
 }
 
-void TUnk7F08EE64::Unk7F08EE64(TUnk7F08FAA0 *a_pUnk, TINT a_iUnk)
+ATerrainLODBlock::ATerrainLODBlock(TUINT a_uiHeapSize, const TCHAR *a_szName)
+    : m_pGroup(TNULL), m_eLODType(ATerrainLODType_None), m_fLastAccessTime(0.0f),
+      m_uiHeapSize(a_uiHeapSize), m_pMemBlock(Unk7F175EFC()), m_bUnused(TTRUE)
 {
-    Unk7F08EEBC();
-    m_iUnk14 = a_iUnk;
-    m_pUnk10 = a_pUnk;
-    if (m_pUnk10 != TNULL)
-        Unk7F08EF14();
+    TUnk800AEA30 *pAllocator = &m_oAllocator;
+    m_pMemBlock = TMemory::GetSingleton()->CreateMemBlock(m_uiHeapSize, a_szName, TMemory::GetSingleton()->GetGlobalBlock(), 0);
+    pAllocator->m_pMemBlock = m_pMemBlock;
+}
+
+ATerrainLODBlock::~ATerrainLODBlock()
+{
+    static TUINT32 s_uiUnk = 0;
+    static TUINT32 s_uiAllocatedSize = 0;
+    TMemory::GetSingleton()->DestroyMemBlock(m_pMemBlock);
+    m_pMemBlock = Unk7F175EFC();
+    m_oAllocator.m_pMemBlock = TNULL;
+    m_oContext.m_puiAllocatedSize = &s_uiAllocatedSize;
+    m_oUnk8.m_puiAllocatedSize = &s_uiUnk;
+}
+
+void ATerrainLODBlock::Assign(ATerrainVISGroup *a_pGroup, TINT a_eLODType)
+{
+    Unassign();
+    m_eLODType = a_eLODType;
+    m_pGroup = a_pGroup;
+    if (m_pGroup)
+        UpdateLastAccessTime();
     else
-        m_iUnk2C = 1;
+        m_bUnused = TTRUE;
 }
 
-class TUnk7F08EF28 {
-public:
-    void Unk7F08EF28(TTRB *a_pTRB, TUnk7F08EF28 *a_pUser) __asm__("fn_7F08EF28");
-
-    TUnk7F08EF28 *m_pUnk00;
-    TINT *m_pUnk04;
-    TUINT8 m_aUnk08[0x18];
-    TMemory::MemBlock *m_pUnk20;
-};
-
-void *Unk7F08EF64(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment,
-                  TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F08EF64");
-void Unk7F08EFA8(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment,
-                 TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F08EFA8");
-
-void *Unk7F08EF64(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment,
-                  TUINT32 a_uiUnk, void *a_pUserData)
+void ATerrainLODBlock::Unassign()
 {
-    TUnk7F08EF28 *pUser = static_cast<TUnk7F08EF28 *>(a_pUserData);
-    if (pUser->m_pUnk04 != TNULL)
-        *pUser->m_pUnk04 += a_uiSize;
-    return TMemalign(0x80, a_uiSize, pUser->m_pUnk00->m_pUnk20);
+    if (m_pGroup) {
+        m_pGroup->DestroyLOD(m_eLODType);
+        m_pGroup = TNULL;
+        m_eLODType = ATerrainLODType_None;
+    }
+    m_fLastAccessTime = 0.0f;
 }
 
-void TUnk7F08EF28::Unk7F08EF28(TTRB *a_pTRB, TUnk7F08EF28 *a_pUser)
+void ATerrainLODBlock::UpdateLastAccessTime()
 {
-    a_pUser->m_pUnk00 = this;
-    a_pTRB->SetMemoryFunctions(Unk7F08EF64, Unk7F08EFA8, a_pUser);
+    m_fLastAccessTime = TKernelInterface::GetSingleton()->m_pScheduler->m_TotalTime;
 }
 
-class TUnk7F082084Target {
-public:
-    TBOOL Unk7F082084(void *a_pUnk, const TVector4 &a_rVec, TFLOAT *a_pVal, TINT a_iUnk)
-        __asm__("fn_7F082084");
-};
-
-class TUnk7F08EFCCInner {
-public:
-    TUINT8 m_aUnk00[0x4c];
-    TINT m_iUnk4C;
-    TUnk7F082084Target m_oUnk50;
-};
-
-class TUnk7F08EFCC {
-public:
-    TBOOL Unk7F08EFCC(void *a_pUnk, TFLOAT a_fValue) __asm__("fn_7F08EFCC");
-
-    TUINT8 m_aUnk00[0x20];
-    TUnk7F08EFCCInner *m_pUnk20;
-};
-
-TBOOL TUnk7F08EFCC::Unk7F08EFCC(void *a_pUnk, TFLOAT a_fValue)
+void ATerrainLODBlock::SetupTRB(TTRB *a_pTRB, TRBContext *a_pContext)
 {
-    if (m_pUnk20 == TNULL || m_pUnk20->m_iUnk4C == 0)
-        return TFALSE;
-    return m_pUnk20->m_oUnk50.Unk7F082084(a_pUnk, TVector4::VEC_POSY, &a_fValue, 0x27);
+    a_pContext->m_pBlock = this;
+    a_pTRB->SetMemoryFunctions(TRBAlloc, TRBFree, a_pContext);
 }
 
-class TUnk7F08FE90 {
-public:
-    void Unk7F08FE90(TINT a_iUnk14, const TCHAR *a_szName) __asm__("fn_7F08FE90");
-
-    TUINT8 m_aUnk00[0x14];
-    TINT m_iUnk14;
-    TINT m_iUnk18;
-    TCHAR m_szUnk1C[0x40];
-    TBOOL m_bUnk5C;
-};
-
-void TUnk7F08FE90::Unk7F08FE90(TINT a_iUnk14, const TCHAR *a_szName)
+void *ATerrainLODBlock::TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
 {
-    m_iUnk14 = a_iUnk14;
-    m_iUnk18 = 0;
-    m_bUnk5C = (a_szName != TNULL);
-    if (m_bUnk5C)
-        strcpy(m_szUnk1C, a_szName);
+    TRBContext *pContext = (TRBContext *)a_pUserData;
+    if (pContext->m_puiAllocatedSize)
+        *pContext->m_puiAllocatedSize += a_uiSize;
+    return TMemalign(0x80, a_uiSize, pContext->m_pBlock->m_pMemBlock);
 }
 
-TUnk7F090230::TUnk7F090230()
+void ATerrainLODBlock::TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
 {
-    lbl_8013530C = this;
-    new TUnk7F090D4C;
+    TFree(a_pMem);
 }
 
-void TUnk7F090230::Unk7F090254()
-{
-    delete TUnk7F090D4C::GetSingleton();
-}
-
-class TUnk7F0227B4Mgr {
-public:
-    void Unk7F0227B4(TINT16 a_iUnk) __asm__("RemoveModel__12TUnk7F022458i");
-};
-
-extern TUnk7F0227B4Mgr *lbl_801350F4 __asm__("lbl_801350F4");
-
-TUnk7F090298::~TUnk7F090298()
-{
-    lbl_801350F4->Unk7F0227B4(m_iUnk20);
-}
-
-void TUnk7F090298::Unk7F09037C(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject, TBOOL a_bUnk)
-{
-    if (m_ucFlags & 4)
-        m_ucFlags &= ~2;
-    else
-        Unk7F0903B4(a_rcPosition, a_pObject, a_bUnk);
-}
+// A removed function; only its number is left.
+static TSTRIPPED TFLOAT ATerrainLODBlock_Stripped() { return -1.0f; }

@@ -1,0 +1,166 @@
+// The shadows under characters and pickups.
+#pragma implementation "TUnk7F0909E0.h"
+#define TUNK7F0909E0_DEFINE_INLINES
+#include <new>
+#include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "game/ABaseEntity.h"
+#include "game/AProp.h"
+#include "game/ARandom.h"
+#include "game/TUnk7F022458.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F081F48.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0909E0.h"
+#include "game/TUnk7F090298.h"
+
+struct ShadowColour {
+    ShadowColour(TUINT32 a_uiColour) : m_uiColour(a_uiColour) {}
+
+    TUINT32 m_uiColour; // 0x0
+};
+
+struct ShadowType {
+    const TCHAR *m_szModel; // 0x0
+    ShadowColour m_oColour; // 0x4
+};
+
+TMatrix44 lbl_800CC420[TUnk7F090298::MAX_SHADOWS];
+
+ShadowType lbl_800CC820[] = {
+    { "Fx_Shadow.trb", ShadowColour(0xFFFFFFFF) },
+    { "Fx_ShadowBright.trb", ShadowColour(0x0094E6FF) },
+    { "Fx_ShadowBright.trb", ShadowColour(0xFAA000FF) },
+    { "Fx_ShadowBright.trb", ShadowColour(0x6600FFFF) },
+    { "Fx_ShadowBright.trb", ShadowColour(0xFF4800FF) },
+    { "Fx_ShadowBright.trb", ShadowColour(0xACE400FF) },
+    { "Fx_ShadowBright.trb", ShadowColour(0x42C900FF) }
+};
+
+// The shadows of this frame, and how many rays were cast in it.
+extern TUnk7F090298 *lbl_8011F810[TUnk7F090298::MAX_SHADOWS];
+TINT lbl_80135310 = 0;
+TINT lbl_80135314 = 0;
+
+TUnk7F090298::TUnk7F090298(TINT a_iType, TFLOAT a_fUnk)
+{
+    m_vPosition = TVector4::VEC_ZERO;
+    m_ucFlags = FLAG_UPDATE;
+    m_uiType = a_iType;
+    m_uiFrames = 1;
+    m_fOpacity = 0.0f;
+    m_iUnk20 = TUnk7F022458::ms_pSingleton->AddModel(lbl_800CC820[a_iType].m_szModel);
+    TUnk7F022458::ms_pSingleton->SetMaterials(m_iUnk20);
+}
+
+TUnk7F090298::~TUnk7F090298()
+{
+    TUnk7F022458::ms_pSingleton->RemoveModel(m_iUnk20);
+}
+
+void TUnk7F090298::Unk7F09037C(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject, TBOOL a_bUpdate)
+{
+    if (m_ucFlags & FLAG_HIDDEN)
+        m_ucFlags &= ~FLAG_VISIBLE;
+    else
+        Unk7F0903B4(a_rcPosition, a_pObject, a_bUpdate);
+}
+
+void TUnk7F090298::Unk7F0903B4(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject, TBOOL a_bUpdate)
+{
+    if (lbl_80135314 < MAX_RAYS) {
+        m_uiFrames--;
+        if (m_uiFrames == 0) {
+            a_bUpdate = TTRUE;
+            lbl_80135314++;
+        }
+    }
+    if (a_bUpdate || (m_ucFlags & FLAG_UPDATE)) {
+        m_ucFlags &= ~FLAG_UPDATE;
+        FindGround(a_rcPosition, a_pObject);
+    }
+    if (m_ucFlags & FLAG_VISIBLE) {
+        if (m_ucFlags & FLAG_ON_GROUND) {
+            if (lbl_80135310 < MAX_SHADOWS)
+                lbl_8011F810[lbl_80135310++] = this;
+        }
+    }
+}
+
+void TUnk7F090298::FindGround(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject)
+{
+    m_ucFlags &= ~(FLAG_VISIBLE | FLAG_ON_GROUND);
+    TUnk7F0909E0 oFunctor;
+    TFLOAT fDistance = 6.0f;
+    if (m_uiType == 0)
+        fDistance += fDistance;
+    TUnk7F081930Items oHits;
+    TVector4 vStart = a_rcPosition;
+    vStart.y -= 0.2f;
+    TUnk7F082750 *pGround =
+        TUnk7F07DB04::ms_pSingleton->Unk7F07C9F4(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, 0, ~0xB0, 4);
+    m_uiFrames = ARandom::ms_pSingleton->m_oRandom.GetInt(20) + 10;
+    if (pGround) {
+        TINT iNumHits = oHits.Size();
+        TFLOAT fNearest = 9999.0f;
+        TINT iNearest = -1;
+        for (TINT i = 0; i < iNumHits; i++) {
+            if (!oHits.m_aItems[i].m_pOwner && oHits.m_aItems[i].m_fDistance < fNearest) {
+                fNearest = oHits.m_aItems[i].m_fDistance;
+                iNearest = i;
+            }
+        }
+        if (iNearest >= 0) {
+            TVector4 vNormal = Unk7F081EA4(&oHits.m_aItems[iNearest]);
+            if (vNormal.y <= -0.5f) {
+                m_fNormalX = vNormal.x;
+                m_fNormalY = vNormal.y;
+                m_fNormalZ = vNormal.z;
+                m_vPosition = vStart + TVector4::VEC_POSY * fNearest;
+                m_vPosition.y -= 0.06f;
+                m_fOpacity = 1.0f - (fNearest - 0.2f) * 0.16666667f;
+                TMath::Clip(m_fOpacity, 0.0f, 0.967f);
+                m_ucFlags |= FLAG_VISIBLE | FLAG_ON_GROUND;
+                if (pGround->m_iType == 1 || pGround->m_iType == 2) {
+                    // Something that moves: look again in the next frame.
+                    if (((ABaseEntity *)pGround->m_pOwner)->IsFlagged(0x80000))
+                        m_uiFrames = 1;
+                }
+            }
+        }
+    }
+}
+
+void TUnk7F090298::DrawAll()
+{
+    if (lbl_80135310 == 0)
+        return;
+    TMatrix44 *pMatrices = lbl_800CC420;
+    for (TINT i = 0; i < lbl_80135310; i++) {
+        TUnk7F090298 *pShadow = lbl_8011F810[i];
+        TMatrix44 &rMatrix = pMatrices[i];
+        rMatrix.AsBasisVector4(BASISVECTOR_UP).Set(pShadow->m_fNormalX, pShadow->m_fNormalY, pShadow->m_fNormalZ, 0.0f);
+        rMatrix.AsBasisVector4(BASISVECTOR_RIGHT).Set(-1.0f, 0.0f, 0.0f, 0.0f);
+        rMatrix.AsBasisVector4(BASISVECTOR_FORWARD).CrossProduct(rMatrix.AsBasisVector4(BASISVECTOR_RIGHT), rMatrix.AsBasisVector4(BASISVECTOR_UP));
+        rMatrix.AsBasisVector4(BASISVECTOR_RIGHT).CrossProduct(rMatrix.AsBasisVector4(BASISVECTOR_FORWARD), rMatrix.AsBasisVector4(BASISVECTOR_UP));
+        TVector4 &rTranslation = rMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+        rTranslation.z = 0.0f;
+        rTranslation.y = 0.0f;
+        rTranslation.x = 0.0f;
+        rTranslation.w = 1.0f;
+    }
+    for (TINT i = 0; i < lbl_80135310; i++) {
+        TUnk7F090298 *pShadow = lbl_8011F810[i];
+        TUnk7F022458::ms_pSingleton->Add(pShadow->m_iUnk20, &lbl_800CC420[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
+                                         lbl_800CC820[pShadow->m_uiType].m_oColour.m_uiColour);
+    }
+    lbl_80135310 = 0;
+}
+
+inline TBOOL TUnk7F0909E0::HitIgnorableObject(TUnk7F082750 *a_pObject)
+{
+    return !a_pObject->GetOwner()->IsA(&AProp::ms_oClass);
+}
+
+// A removed function; only its number is left.
+static TSTRIPPED TFLOAT TUnk7F090298_Stripped() { return -1.0f; }
