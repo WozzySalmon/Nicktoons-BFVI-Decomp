@@ -72,7 +72,7 @@ void AInGamePauseState::OnInsertion()
 
         TUnk7F086C1C *pGame = lbl_801352C8;
         TUnk7F086C1C::Finds oFinds;
-        pGame->GetFinds(TString8(pGame->Unk7F088DDC()), oFinds);
+        pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
         TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
         m_oLeft.SetAnchors(3, 3);
@@ -104,12 +104,12 @@ void AInGamePauseState::OnInsertion()
         m_oHint.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnkAC);
         m_oHint.SetAlpha(0.0f);
         m_oFade.AddElement(&m_oHint);
-        if (pGame->Unk7F089E9C() == TTRUE) {
-            TINT iLevel = pGame->Unk7F08BE50() - 1;
+        if (pGame->IsInBaseCamp() == TTRUE) {
+            TINT iLevel = pGame->GetLastDoneLevel() - 1;
             if (iLevel >= 0 && iLevel < 8)
                 m_oHint.ShowText(T2Locale::ms_pSingleton->GetString(s_aiBonusHints[iLevel]), TTRUE);
         } else {
-            TINT iLevel = pGame->m_iUnk3D8;
+            TINT iLevel = pGame->m_iLevel;
             if (iLevel >= 0 && iLevel < 10)
                 m_oHint.ShowText(T2Locale::ms_pSingleton->GetString(s_aiHints[iLevel]), TTRUE);
         }
@@ -186,7 +186,7 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
         m_oRight.TUnk7F18BD34::SetDimensions(0.0f, 0.0f);
         TUnk7F086C1C *pGame = lbl_801352C8;
         TUnk7F086C1C::Finds oFinds;
-        pGame->GetFinds(TString8(pGame->Unk7F088DDC()), oFinds);
+        pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
         for (TINT i = 0; i < iNumFinds; i++) {
             if ((i & 1) == 0)
@@ -217,14 +217,14 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AInGamePauseState::Unk7F04F5D0()
 {
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == TTRUE || lbl_801352C8->Unk7F08A040() == TTRUE)
+    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
         m_bQuit = TTRUE;
 }
 
 void AInGamePauseState::Unk7F04F624()
 {
     TUnk7F086C1C *pUnk = lbl_801352C8;
-    m_bBaseCamp = (!pUnk->Unk7F089E9C() && pUnk->Unk7F089108(TString8(pUnk->Unk7F088DF8(10)))) || pUnk->Unk7F08A040();
+    m_bBaseCamp = (!pUnk->IsInBaseCamp() && pUnk->IsLevelOpen(TString8(pUnk->GetLevelFile(10)))) || pUnk->IsInBonusLevel();
 }
 
 void AInGamePauseState::AddBelow(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pParent)

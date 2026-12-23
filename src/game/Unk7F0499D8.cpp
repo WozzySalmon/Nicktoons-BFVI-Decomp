@@ -137,9 +137,9 @@ void ACreditsMenuState::OnRemoval()
     fn_7F044EB0();
     if (m_bEndOfGame == TTRUE) {
         TUnk7F086C1C *pLevels = lbl_801352C8;
-        pLevels->Unk7F08B2A8(TString8("A3L3"));
-        pLevels->Unk7F08A550(12, TNULL, 0, 1);
-        pLevels->Unk7F08A550(12, g_oTheApp.m_pUnk2C, 0, 1);
+        pLevels->SetLevelDone(TString8("A3L3"));
+        pLevels->SaveLevel(12, TNULL, 0, 1);
+        pLevels->SaveLevel(12, g_oTheApp.m_pUnk2C, 0, 1);
     }
     Unk7F044DEC();
     ABaseMenuState::OnRemoval();

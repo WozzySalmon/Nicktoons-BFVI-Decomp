@@ -1,6 +1,7 @@
 // Unit 0x7F03D944-0x7F03DB88: AEndLevelSaveState, which saves at the end of a level.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AEndLevelSaveState.h"
 #include "toshi/TSingleton.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
@@ -9,20 +10,6 @@
 #include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F13BCD0.h"
-
-class AEndLevelSaveState : public SaveLoadSKU {
-    TDECLARE_CLASS();
-
-public:
-    AEndLevelSaveState();
-    virtual ~AEndLevelSaveState() {};
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
-    virtual void OnRemoval();
-    virtual void OnActivate();
-
-    TINT m_iUnk2D4; // 0x2D4
-};
-
 
 
 TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);

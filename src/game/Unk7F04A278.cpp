@@ -71,7 +71,7 @@ void ACutSceneBrowserState::OnInsertion()
         TINT iMovie = GetMovie(i);
         if (iMovie != -1) {
             const TCHAR *szLevel;
-            if (lbl_801352C8->fn_7F08A194(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
+            if (lbl_801352C8->IsBaseCamp(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
                 szLevel = GetLevel(iMovie);
             else
                 szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
@@ -113,7 +113,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
                 TINT iMovie = GetMovie(i);
                 if (iMovie != -1) {
                     const TCHAR *szLevel;
-                    if (lbl_801352C8->fn_7F08A194(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
+                    if (lbl_801352C8->IsBaseCamp(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
                         szLevel = GetLevel(iMovie);
                     else
                         szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;

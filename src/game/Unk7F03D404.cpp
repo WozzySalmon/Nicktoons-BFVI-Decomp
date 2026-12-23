@@ -56,10 +56,10 @@ void AConfirmLoadLevelState::OnRemoval()
         lbl_80135098->m_oUnk138 = oZero;
 
         TUnk7F086C1C *pUnk = lbl_801352C8;
-        if (!pUnk->Unk7F089E9C() && !pUnk->Unk7F08A040())
+        if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel())
             lbl_801351E8->Unk7F050D14(1, 0);
-        pUnk->Unk7F08A7E8(0);
-        pUnk->Unk7F08826C();
+        pUnk->SaveSubQuests(0);
+        pUnk->LeaveLevel();
 
         // Leave every state above the game itself.
         TUnkStateMgr *pStates = TUnkStateMgr::ms_pSingleton;
@@ -68,7 +68,7 @@ void AConfirmLoadLevelState::OnRemoval()
             pStates->PopCurrentState();
             pState = pStates->GetCurrentState();
         }
-        lbl_801352C8->Unk7F088770(m_oUnk15CC, 1);
+        lbl_801352C8->GoToLevel(m_oUnk15CC, 1);
         return;
     }
     case 1:

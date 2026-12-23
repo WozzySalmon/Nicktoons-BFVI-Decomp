@@ -89,7 +89,7 @@ void ABonusLevelResultsMenuState::Init()
     m_oInput.Unk7F008E50(0.0f);
     TUnk7F0AF39C *pBonus = lbl_801354FC;
     TINT iWinner = pBonus->Unk7F0B0590();
-    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iUnk3D8 + 187));
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(138), strLevel.GetString(), iWinner + 1);
 
     m_apElements[0] = &m_aPlayers[0].m_oText;
@@ -148,7 +148,7 @@ void ABonusLevelResultsMenuState::OnRemoval()
     if (m_bLeave == TTRUE) {
         lbl_801354FC->Unk7F0B0604();
     } else {
-        lbl_801352C8->Unk7F088B4C();
+        lbl_801352C8->SkipToEndLevel();
         lbl_801351E8->Unk7F050D14(0, 1);
     }
 }

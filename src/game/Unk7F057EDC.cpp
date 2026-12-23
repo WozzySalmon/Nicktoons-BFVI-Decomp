@@ -130,7 +130,7 @@ void APreNewGameMenuState::OnRemoval()
             TUnk7F0A7C28Record &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(0);
             rSlot.m_oUnk4.Unk7F0A7AB4();
             rSlot.m_iUnk0 = 1;
-            lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
+            lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         }
         break;
     case 7:

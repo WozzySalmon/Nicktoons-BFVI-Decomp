@@ -68,7 +68,7 @@ void AMainMenuState::OnInsertion()
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
     fn_7F045014();
     lbl_80135098->Unk7F00A464();
-    lbl_801352C8->Unk7F088314();
+    lbl_801352C8->Reset();
     lbl_801355B0->ClearCounts();
     lbl_801355B0->Unk7F13BA24();
     lbl_8013558C->Unk7F10E048();

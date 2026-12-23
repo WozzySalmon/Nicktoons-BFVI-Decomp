@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/AFlythroughState.h"
 #include "toshi/TString8.h"
 #include "game/AJobQueue.h"
 #include "game/AGameState.h"
@@ -30,26 +31,6 @@ public:
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 
-class AFlythroughState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    AFlythroughState(const TCHAR *a_szAnimation = "");
-    virtual ~AFlythroughState();
-
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return TTRUE; }
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-
-    TString8 m_oAnimation; // 0x2C: the camera's animation
-    TINT m_iState;         // 0x38
-    TINT m_iUnk3C;         // 0x3C
-};
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 

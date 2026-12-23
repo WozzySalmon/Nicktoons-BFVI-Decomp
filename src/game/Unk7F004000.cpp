@@ -187,7 +187,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         if (IsCreated(TUnk7F00C870::ms_pSingleton))
             TUnk7F00C870::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(lbl_801352C8))
-            lbl_801352C8->Unk7F087DE8(a_fDeltaTime);
+            lbl_801352C8->Update(a_fDeltaTime);
         if (IsCreated(lbl_80135134))
             lbl_80135134->Update(a_fDeltaTime);
         if (IsCreated(TUnk80135224::ms_pSingleton))

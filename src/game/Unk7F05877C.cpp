@@ -59,7 +59,7 @@ void ALoadGameMenuState::Unk7F05895C(TINT a_iSlot)
     TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(a_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
     g_oTheApp.SetSlot(a_iSlot);
     Unk7F058A40();
-    lbl_801352C8->Unk7F08A32C();
+    lbl_801352C8->ContinueGame();
 }
 
 void ALoadGameMenuState::Unk7F058A40()

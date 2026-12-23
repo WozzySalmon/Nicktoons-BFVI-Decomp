@@ -55,7 +55,7 @@ void TUnk7F013714::Unload()
 
 const TCHAR *TUnk7F013714::GetSound(const TCHAR *a_szName)
 {
-    TINT iLevel = lbl_801352C8->m_iUnk3D8;
+    TINT iLevel = lbl_801352C8->m_iLevel;
     THashTable::HashNode *pNode;
     if (iLevel != -1) {
         TCHAR szName[0x80];

@@ -60,33 +60,33 @@ void AAct1MenuState::OnRemoval()
     switch (m_iUnk159C) {
     case 0:
         bLeft = Unk7F054654();
-        lbl_801352C8->Unk7F08B2A8(TString8("A1L2"));
-        lbl_801352C8->Unk7F0894AC(TString8("HUB1-001"), 0);
+        lbl_801352C8->SetLevelDone(TString8("A1L2"));
+        lbl_801352C8->DoEvent(TString8("HUB1-001"), 0);
         break;
     case 1:
         bLeft = Unk7F054654();
-        lbl_801352C8->Unk7F08B1D4(TString8("A1L1"));
-        lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("A1L1"));
+        lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     case 2:
         bLeft = Unk7F054654();
-        lbl_801352C8->Unk7F08B1D4(TString8("A1L2"));
-        lbl_801352C8->Unk7F0894AC(TString8("A1L2-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("A1L2"));
+        lbl_801352C8->DoEvent(TString8("A1L2-001"), 0);
         break;
     case 3:
         bLeft = Unk7F054654();
-        lbl_801352C8->Unk7F08B1D4(TString8("A1L3"));
-        lbl_801352C8->Unk7F0894AC(TString8("A1L3-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("A1L3"));
+        lbl_801352C8->DoEvent(TString8("A1L3-001"), 0);
         break;
     case 4:
         bLeft = Unk7F054654();
-        lbl_801352C8->Unk7F08B1D4(TString8("A1L4"));
-        lbl_801352C8->Unk7F0894AC(TString8("A1L4-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("A1L4"));
+        lbl_801352C8->DoEvent(TString8("A1L4-001"), 0);
         break;
     case 5:
         bLeft = Unk7F054654();
-        lbl_801352C8->Unk7F08B1D4(TString8("A1L5"));
-        lbl_801352C8->Unk7F0894AC(TString8("A1L5-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("A1L5"));
+        lbl_801352C8->DoEvent(TString8("A1L5-001"), 0);
         break;
     default:
         Unk7F044DEC();

@@ -108,7 +108,7 @@ TBOOL ABaseEntity::Unk7F0C22DC()
 {
     if (m_pUnk74) {
         TUnk7F086C1C *pUnk = lbl_801352C8;
-        return pUnk->Unk7F0894AC(*m_pUnk74, pUnk->Unk7F089E9C() || pUnk->Unk7F08A040()) != 0;
+        return pUnk->DoEvent(*m_pUnk74, pUnk->IsInBaseCamp() || pUnk->IsInBonusLevel()) != 0;
     }
     return TTRUE;
 }
@@ -133,7 +133,7 @@ void ABaseEntity::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->Unk7F0C910C(&szEvent, "EventName");
         if (TStringManager::String8Length(szEvent)) {
             m_pUnk74 = new TString8(szEvent);
-            lbl_801352C8->Unk7F0883C0(szEvent, this);
+            lbl_801352C8->SetEventEntity(szEvent, this);
         }
     }
 }

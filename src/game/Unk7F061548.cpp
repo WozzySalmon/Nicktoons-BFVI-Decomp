@@ -197,10 +197,10 @@ void TUnk7F061548::CreateMedals()
             bWon = bAll;
         } else {
             TBOOL bHasAll = TTRUE;
-            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[0]);
-            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[1]);
-            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[2]);
-            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[3]);
+            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[0]);
+            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[1]);
+            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[2]);
+            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[3]);
             bWon = bHasAll;
             bAll = bAll && bWon;
         }

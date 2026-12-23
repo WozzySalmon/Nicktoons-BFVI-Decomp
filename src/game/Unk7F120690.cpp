@@ -35,7 +35,7 @@ APropHUBCheckpoint::~APropHUBCheckpoint() {}
 TBOOL APropHUBCheckpoint::Unk7F0C22DC()
 {
     if (m_pUnk74) {
-        if (lbl_801352C8->Unk7F0894AC(*m_pUnk74, 1)) {
+        if (lbl_801352C8->DoEvent(*m_pUnk74, 1)) {
             delete m_pUnk74;
             m_pUnk74 = TNULL;
             return TTRUE;

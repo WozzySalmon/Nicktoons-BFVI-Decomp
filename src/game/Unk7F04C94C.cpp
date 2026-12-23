@@ -45,7 +45,7 @@ void AEndOfGameState::OnInsertion()
 void AEndOfGameState::OnRemoval()
 {
     ABaseMenuState::OnRemoval();
-    lbl_801352C8->Unk7F08BB20();
+    lbl_801352C8->ShowEndLevelSave();
     g_oTheApp.SetPaused(0);
 }
 

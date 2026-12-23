@@ -168,7 +168,7 @@ void TUnk7F0AF39C::Unk7F0B0324(ABaseMenuState *a_pState, TINT a_iValue)
 
 void TUnk7F0AF39C::Unk7F0B0604()
 {
-    lbl_801352C8->Unk7F089C1C(1);
+    lbl_801352C8->SetCurrentEvent(1);
     Unk7F0AF748(1);
     Unk7F0B0004();
 }

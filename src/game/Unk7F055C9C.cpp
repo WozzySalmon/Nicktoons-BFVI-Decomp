@@ -50,8 +50,8 @@ void ABonus2MenuState::OnRemoval()
         g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_iUnk0 = 1;
     switch (m_iUnk159C) {
     case 0:
-        lbl_801352C8->Unk7F08B1D4(TString8("BON9"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON9-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("BON9"));
+        lbl_801352C8->DoEvent(TString8("BON9-001"), 0);
         break;
     default:
         Unk7F044DEC();

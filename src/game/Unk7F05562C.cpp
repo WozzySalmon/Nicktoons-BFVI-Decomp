@@ -55,34 +55,34 @@ void ABonus1MenuState::OnRemoval()
         g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_iUnk0 = 1;
     switch (m_iUnk159C) {
     case 0:
-        lbl_801352C8->Unk7F08B1D4(TString8("HUB3"));
-        lbl_801352C8->Unk7F08B1D4(TString8("BON1"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON1-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
+        lbl_801352C8->SetRequiredDone(TString8("BON1"));
+        lbl_801352C8->DoEvent(TString8("BON1-001"), 0);
         break;
     case 1:
-        lbl_801352C8->Unk7F08B1D4(TString8("HUB3"));
-        lbl_801352C8->Unk7F08B1D4(TString8("BON2"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON2-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
+        lbl_801352C8->SetRequiredDone(TString8("BON2"));
+        lbl_801352C8->DoEvent(TString8("BON2-001"), 0);
         break;
     case 2:
-        lbl_801352C8->Unk7F08B1D4(TString8("HUB3"));
-        lbl_801352C8->Unk7F08B1D4(TString8("BON3"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON3-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
+        lbl_801352C8->SetRequiredDone(TString8("BON3"));
+        lbl_801352C8->DoEvent(TString8("BON3-001"), 0);
         break;
     case 3:
-        lbl_801352C8->Unk7F08B1D4(TString8("HUB3"));
-        lbl_801352C8->Unk7F08B1D4(TString8("BON4"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON4-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
+        lbl_801352C8->SetRequiredDone(TString8("BON4"));
+        lbl_801352C8->DoEvent(TString8("BON4-001"), 0);
         break;
     case 4:
-        lbl_801352C8->Unk7F08B1D4(TString8("HUB3"));
-        lbl_801352C8->Unk7F08B1D4(TString8("BON5"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON5-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
+        lbl_801352C8->SetRequiredDone(TString8("BON5"));
+        lbl_801352C8->DoEvent(TString8("BON5-001"), 0);
         break;
     case 5:
-        lbl_801352C8->Unk7F08B1D4(TString8("HUB3"));
-        lbl_801352C8->Unk7F08B1D4(TString8("BON6"));
-        lbl_801352C8->Unk7F0894AC(TString8("BON6-001"), 0);
+        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
+        lbl_801352C8->SetRequiredDone(TString8("BON6"));
+        lbl_801352C8->DoEvent(TString8("BON6-001"), 0);
         break;
     default:
         Unk7F044DEC();

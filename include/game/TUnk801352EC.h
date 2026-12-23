@@ -25,7 +25,9 @@ public:
 
     TUINT8 m_aUnk0000[0xC45C];
     TINT m_iUnkC45C; // 0xC45C
-    TUINT8 m_aUnkC460[0x1C];
+    TUINT8 m_aUnkC460[8];
+    TINT m_iUnkC468; // 0xC468
+    TUINT8 m_aUnkC46C[0x10];
 };
 
 inline TBOOL TUnk801352EC::IsUnkC45C() const { return m_iUnkC45C != 0; }

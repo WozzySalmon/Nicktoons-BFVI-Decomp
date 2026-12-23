@@ -92,9 +92,9 @@ void APropHint::PostCreate()
         if (!pGame->IsLevelDone(m_szLevelComplete))
             bHidden = TTRUE;
         TBOOL bHasIcon = m_iIconType != -1;
-        SetHasNews(bHasIcon && pGame->Unk7F08BE50() == pGame->GetLevelIndex(m_szLevelComplete));
+        SetHasNews(bHasIcon && pGame->GetLastDoneLevel() == pGame->GetLevelIndex(m_szLevelComplete));
     }
-    if (m_pUnk74 && pGame->Unk7F08AE44(m_pUnk74->m_pBuffer))
+    if (m_pUnk74 && pGame->IsSubQuestDone(m_pUnk74->m_pBuffer))
         bHidden = TTRUE;
     if (bHidden == TTRUE) {
         GetCollisionObject()->m_iUnk8C = 0;

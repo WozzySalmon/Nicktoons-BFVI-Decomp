@@ -322,7 +322,7 @@ void TUnk8013558C::Unk7F10E4EC(TINT a_iUnk)
 void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
 {
     TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
-    if (!lbl_801352C8->Unk7F08A040()) {
+    if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < pInput->Unk7F00A198(); i++) {
             TUnk80135098Controller *pController = pInput->Unk7F00A9FC(i);
             if (!HasController(*pController) && pInput->Unk7F00A8F8(0x10, pController)) {

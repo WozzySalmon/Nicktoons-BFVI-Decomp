@@ -70,7 +70,7 @@ TFLOAT APropDecoration::UnkStripped0() { return 0.0f; }
 void APropDecoration::PostCreate()
 {
     AProp::PostCreate();
-    if (lbl_801352C8->Unk7F08AE44(m_pUnk74->m_pBuffer))
+    if (lbl_801352C8->IsSubQuestDone(m_pUnk74->m_pBuffer))
         m_bFound = TTRUE;
     UpdateVisibility(m_bFound);
     ms_iEffect = TParticleSystem::s_pSingleton->GetEffectManager()->FindEffect("Chr_MagicPoof");
@@ -80,7 +80,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
 {
     switch (a_rcPacket.m_iUnk0) {
     case 2:
-        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !lbl_801352C8->Unk7F089E9C() && ((ACharEntity *)a_pCaller)->m_iUnk120) {
+        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !lbl_801352C8->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_iUnk120) {
             TParticleEffectManager *pManager = TParticleSystem::s_pSingleton->GetEffectManager();
             if (ms_iEffect >= 0) {
                 TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(ms_iEffect));
@@ -101,7 +101,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             SetTargetable(TFALSE);
             ShowMessage();
             ASimpleVOManager::ms_pSingleton->Play(0x2FE);
-            lbl_801352C8->Unk7F08AA40();
+            lbl_801352C8->SaveAndAutosave();
         }
         break;
     case 9:
@@ -115,7 +115,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
 
 void APropDecoration::UpdateVisibility(TBOOL a_bFound)
 {
-    if (lbl_801352C8->Unk7F089E9C()) {
+    if (lbl_801352C8->IsInBaseCamp()) {
         SetVisible(a_bFound);
         Unk7F0C2134(a_bFound);
         if (!a_bFound)
@@ -162,12 +162,12 @@ void APropDecoration::ShowMessage()
 {
     TUnk7F086C1C *pGame = lbl_801352C8;
     TINT iKind;
-    TINT iLevel = pGame->Unk7F08B878(m_pUnk74->m_pBuffer, &iKind);
+    TINT iLevel = pGame->FindBonusItem(m_pUnk74->m_pBuffer, &iKind);
     if (iLevel != -1) {
         TBOOL bAll = TTRUE;
         for (TINT i = 0; i < 4; i++) {
             TBOOL bHas;
-            pGame->Unk7F08B984(iLevel, i, &bHas);
+            pGame->GetBonusPicture(iLevel, i, &bHas);
             if (!bHas) {
                 bAll = TFALSE;
                 break;

@@ -1,0 +1,20 @@
+#ifndef GAME_AENDLEVELSAVESTATE_H
+#define GAME_AENDLEVELSAVESTATE_H
+
+#include "game/SaveLoadSKU.h"
+
+// Saves at the end of a level (0x2D8 bytes). Code in game/Unk7F03D944.cpp.
+class AEndLevelSaveState : public SaveLoadSKU {
+    TDECLARE_CLASS();
+
+public:
+    AEndLevelSaveState();
+    virtual ~AEndLevelSaveState() {};
+    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual void OnRemoval();
+    virtual void OnActivate();
+
+    TINT m_iUnk2D4; // 0x2D4
+};
+
+#endif

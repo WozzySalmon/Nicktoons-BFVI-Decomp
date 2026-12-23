@@ -92,7 +92,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_oInput.Unk7F008E50(0.0f);
     TUnk7F0AF39C *pBonus = lbl_801354FC;
     TINT iWinner = pBonus->Unk7F0B0518(a_iRound);
-    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iUnk3D8 + 187));
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     if (lbl_8013558C->m_oUnk04.Size() > 1 && a_iPlayer == 0)
         m_strTitle.Format(T2Locale::ms_pSingleton->GetString(143), strLevel.GetString(), a_iRound + 1);
     else

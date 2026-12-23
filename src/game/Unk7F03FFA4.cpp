@@ -22,7 +22,7 @@ TUnk7F03FFA4::~TUnk7F03FFA4() {}
 
 TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801352C8->m_iUnk48C)
+    if (lbl_801352C8->m_bShowLoading)
         return TFALSE;
     m_oInput.Unk7F008E50(a_fDeltaTime);
 
@@ -40,7 +40,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
     }
 
     TUnk7F009830Result oTrophies = m_oInput.Unk7F009830(7);
-    if (oTrophies.m_iUnk0 == TTRUE && lbl_801352C8->Unk7F089E9C() == TTRUE) {
+    if (oTrophies.m_iUnk0 == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
         TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E30C(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE) {
             g_oTheApp.SetPaused(TTRUE);

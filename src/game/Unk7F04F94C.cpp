@@ -12,10 +12,6 @@
 
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
-TINT fn_7F089E9C(void *a_pUnk) __asm__("fn_7F089E9C");
-TINT fn_7F08A040(void *a_pUnk) __asm__("fn_7F08A040");
-void fn_7F08A7E8(void *a_pUnk, TINT a_iArg) __asm__("fn_7F08A7E8");
-void fn_7F08826C(void *a_pUnk) __asm__("fn_7F08826C");
 void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__12TUnk7F05023Cii");
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -56,10 +52,10 @@ void AInGameQuitState::OnRemoval()
     case 0: {
         lbl_80135098->m_oUnk138 = TUnk80135098Controller();
         TUnk7F086C1C *pUnk = lbl_801352C8;
-        if (fn_7F089E9C(pUnk) == 0 && fn_7F08A040(pUnk) == 0)
+        if (pUnk->IsInBaseCamp() == 0 && pUnk->IsInBonusLevel() == 0)
             fn_7F050D14(lbl_801351E8, 1, 0);
-        fn_7F08A7E8(pUnk, 0);
-        fn_7F08826C(pUnk);
+        pUnk->SaveSubQuests(TNULL);
+        pUnk->LeaveLevel();
         ABaseMenuState::OnRemoval();
         TUnkStateMgr::ms_pSingleton->PopCurrentState();
         lbl_801352C8->m_iUnk494 = 0;

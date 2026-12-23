@@ -30,6 +30,7 @@
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk7F04229C.h"
 #include "game/TUnk7F021D00.h"
+#include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F05023C.h"
 
 class ASaveLoadStartAppState : public AGameState {
@@ -60,13 +61,6 @@ public:
 struct TUnk80135134 {
     TUINT8 m_aUnk[8];
     TUnk7F02AAD8Target *m_pUnk8;
-};
-
-class TUnk7F087C0C {
-public:
-    TUnk7F087C0C() __asm__("fn_7F087C0C");
-
-    TUINT8 m_aUnk[0x498];
 };
 
 class TUnk7F0B070C {
@@ -214,7 +208,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F00C870();
         new TUnk7F05023C();
         new TUnk7F0697A0();
-        new TUnk7F087C0C();
+        new TUnk7F086C1C();
         new APickupManager();
         new TUnk7F0B070C();
         new TUnk7F021D00();

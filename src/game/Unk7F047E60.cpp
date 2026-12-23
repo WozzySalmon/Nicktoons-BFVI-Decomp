@@ -69,10 +69,10 @@ void AChoosePlayersState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0:
-        lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
+        lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         return;
     case 1:
-        lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
+        lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     default:
         Unk7F044DEC();

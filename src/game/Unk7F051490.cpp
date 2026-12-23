@@ -54,16 +54,16 @@ void AReturnToBaseCampState::OnRemoval()
         lbl_80135098->m_oUnk138 = oZero;
 
         TUnk7F086C1C *pUnk = lbl_801352C8;
-        if (!pUnk->Unk7F089E9C() && !pUnk->Unk7F08A040()) {
+        if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel()) {
             lbl_801351E8->Unk7F050D14(1, 1);
         } else {
-            lbl_801352C8->Unk7F088B4C();
+            lbl_801352C8->SkipToEndLevel();
             lbl_801351E8->Unk7F050D14(0, 0);
             g_oTheApp.SetPaused(0);
             return;
         }
-        pUnk->Unk7F08A550(pUnk->Unk7F08BEAC(), TNULL, 1, 0);
-        pUnk->Unk7F08826C();
+        pUnk->SaveLevel(pUnk->GetLastBaseCamp(), TNULL, 1, 0);
+        pUnk->LeaveLevel();
         TUnkStateMgr::ms_pSingleton->PopCurrentState();
         lbl_801352C8->m_iUnk494 = 0;
         return;

@@ -103,7 +103,7 @@ void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
     AddRight(&m_oText1);
     TBOOL bFound = TFALSE;
     for (TINT i = 0; i < NUM_PLACES; i++) {
-        const TCHAR *szPicture = pGame->Unk7F08B984(a_iLevel, i, &bFound);
+        const TCHAR *szPicture = pGame->GetBonusPicture(a_iLevel, i, &bFound);
         TString8 strNotFound(szPicture);
         strNotFound.Concat("1", -1);
         T2GUITextureSection *pFound = T2GUITextureSectionManager::GetTextureSection(szPicture);
@@ -193,8 +193,8 @@ void TUnk7F05C2E8::Init()
 TBOOL TUnk7F05C2E8::IsOpen(TINT a_iTrophy)
 {
     TUnk7F086C1C *pGame = lbl_801352C8;
-    TINT iLevel = pGame->Unk7F08B6C0(a_iTrophy);
-    return pGame->Unk7F08B5B0(iLevel);
+    TINT iLevel = pGame->GetBonusLevel(a_iTrophy);
+    return pGame->IsBonusLevelOpen(iLevel);
 }
 
 void TUnk7F05C2E8::SelectCurrent(TBOOL a_bSelected)
@@ -262,7 +262,7 @@ void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
         TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
         if (iTrophy < NUM_LEVELS) {
             if (IsOpen(iTrophy) == TTRUE) {
-                TINT iLevel = lbl_801352C8->Unk7F08B6C0(iTrophy);
+                TINT iLevel = lbl_801352C8->GetBonusLevel(iTrophy);
                 TString8 strLevel;
                 strLevel.Format("BON%d", iLevel + 1);
                 TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(strLevel.GetBuffer()));

@@ -58,7 +58,7 @@ void ACreateSaveGameMenuState::Unk7F0569BC()
     TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(0);
     rSlot.m_oUnk4.Unk7F0A7AB4();
     rSlot.m_iUnk0 = 1;
-    lbl_801352C8->Unk7F08A550(0, &rSlot.m_oUnk4, 1, 0);
+    lbl_801352C8->SaveLevel(0, &rSlot.m_oUnk4, 1, 0);
     // The file in memory becomes this one, but keeps its settings.
     TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
     g_oTheApp.m_pUnk28->Unk7F0A7F20(m_pFile);
@@ -95,7 +95,7 @@ void ACreateSaveGameMenuState::OnRemoval()
     }
     default:
         if (!AAutosaveManager::GetSingleton()->IsUnk35C())
-            lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
+            lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     }
     m_oUnk2C.Show();

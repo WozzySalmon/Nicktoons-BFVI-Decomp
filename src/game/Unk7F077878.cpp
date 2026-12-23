@@ -93,7 +93,7 @@ void TUnk7F077878::Show()
 
     m_oPrompts.ShowPrompts(11);
     m_oPrompts.SetAnchors(6, 6);
-    m_oPrompts.SetVisible(lbl_801352C8->Unk7F089E9C());
+    m_oPrompts.SetVisible(lbl_801352C8->IsInBaseCamp());
     m_oPrompts.SetUnk50(1);
     pRoot->AddChildTail(&m_oPrompts);
 
@@ -136,12 +136,12 @@ void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
     }
 
     TBOOL bPrompts = TFALSE;
-    if (lbl_801352C8->Unk7F089E9C() && !lbl_80135248->IsShown())
+    if (lbl_801352C8->IsInBaseCamp() && !lbl_80135248->IsShown())
         bPrompts = TTRUE;
     m_oPrompts.SetVisible(bPrompts);
 
     m_oJoin.Hide();
-    if (!lbl_801352C8->Unk7F08A040()) {
+    if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < NUM_PANELS; i++) {
             if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < TUnk80135098::ms_pSingleton->Unk7F00A198()) {
                 m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));

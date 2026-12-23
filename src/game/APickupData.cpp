@@ -63,7 +63,7 @@ void APickupData::CreatePickups()
 {
     m_iUnk14 = TParticleSystem::GetSingleton()->GetEffectManager()->FindEffect("Chr_GenericPickUp");
     m_iNumPickups = 0;
-    TINT iLevel = lbl_801352C8->m_iUnk3D8;
+    TINT iLevel = lbl_801352C8->m_iLevel;
     if (iLevel == -1)
         iLevel = NUM_LEVELS - 1;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++)
@@ -94,7 +94,7 @@ APickup *APickupData::GetPickup(TINT a_iType)
 {
     if (a_iType == NUM_LEVELS)
         return TNULL;
-    TINT iLevel = lbl_801352C8->m_iUnk3D8;
+    TINT iLevel = lbl_801352C8->m_iLevel;
     TINT iCount = s_aaiNumPickups[iLevel][a_iType];
     TINT iFirst = 0;
     for (TINT i = 0; a_iType > i; i++)

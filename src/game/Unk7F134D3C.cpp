@@ -126,7 +126,7 @@ void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
 
     TBOOL bUpgraded = TTRUE;
     for (TINT i = 0; i < NUM_EVENTS; i++)
-        bUpgraded = bUpgraded && pLevels->Unk7F08AE44(m_aszEvents[i]);
+        bUpgraded = bUpgraded && pLevels->IsSubQuestDone(m_aszEvents[i]);
     if (bUpgraded)
         m_iBuildingState = STATE_Upgraded;
 

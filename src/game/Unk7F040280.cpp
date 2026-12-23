@@ -221,7 +221,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_WaitForProjectiles:
         if (TSingleton<AProjectileManager>::ms_pSingleton->Unk7F15DF3C()) {
-            TINT iLevel = lbl_801352C8->Unk7F08A250();
+            TINT iLevel = lbl_801352C8->GetCurrentLevelNumber();
             if (iLevel == -1)
                 iLevel = 1;
             fn_7F015CA8(iLevel);
@@ -241,7 +241,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             TUnk80135224::ms_pSingleton->LoadLibrary(2);
             TUnk80135224::ms_pSingleton->LoadLibrary(3);
             TUnk80135224::ms_pSingleton->LoadLibrary(4);
-            if (lbl_801352C8->Unk7F089E9C())
+            if (lbl_801352C8->IsInBaseCamp())
                 TUnk80135224::ms_pSingleton->LoadLibrary(5);
             SetState(STATE_WaitForLibraries);
         }
@@ -399,7 +399,7 @@ void ALoadLevelState::OnRemoval()
         TUnkStateMgr::ms_pSingleton->PushState(pState);
         lbl_801352C8->Unk7F08A2F8();
     } else {
-        lbl_801352C8->Unk7F08890C();
+        lbl_801352C8->StartLevel();
     }
 }
 
@@ -661,7 +661,7 @@ void ALoadLevelState::GetTexts(TINT &a_riName, TINT &a_riHint)
         if (m_strLevel.CompareNoCase(s_aLevels[i].m_szLevel) == 0) {
             a_riName = s_aLevels[i].m_iName;
             if (a_riName == 0xC7) {
-                TINT iHint = lbl_801352C8->Unk7F08BE50() - 1;
+                TINT iHint = lbl_801352C8->GetLastDoneLevel() - 1;
                 if (iHint >= 0 && iHint < 8)
                     a_riHint = s_aiBaseCampHints[iHint];
                 else

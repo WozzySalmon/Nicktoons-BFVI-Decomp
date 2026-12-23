@@ -1427,10 +1427,28 @@ game/ALocaleManager.cpp:
 	.data       start:0x8007C464 end:0x8007C480
 
 game/Unk7F087AD0.cpp:
-	.vmtext     start:0x7F087AD0 end:0x7F08EB40
+	.vmtext     start:0x7F087AD0 end:0x7F08C204
+	.rodata     start:0x80054290 end:0x800544F4
+	.sdata      start:0x801352C8 end:0x801352E8
+	.sbss       start:0x80136244 end:0x80136250
+
+game/Unk7F08C204.cpp:
+	.vmtext     start:0x7F08C204 end:0x7F08C21C
+	.rodata     start:0x800544F4 end:0x80054508 align:4
+	.sdata      start:0x801352E8 end:0x801352EC
+
+game/Unk80054508.cpp:
+	.rodata     start:0x80054508 end:0x80054528 align:4
+
+game/Unk7F08C21C.cpp:
+	.vmtext     start:0x7F08C21C end:0x7F08C314
+	.rodata     start:0x80054528 end:0x80054808
+
+game/Unk7F08C314.cpp:
+	.vmtext     start:0x7F08C314 end:0x7F08EB40
 	.ctors      start:0x7F1EB3CC end:0x7F1EB3D0
 	.dtors      start:0x7F1EB914 end:0x7F1EB918
-	.rodata     start:0x80054290 end:0x80054978
+	.rodata     start:0x80054808 end:0x80054978
 	.bss        start:0x800CC3F0 end:0x800CC420
 
 game/Unk7F08EB40.cpp:

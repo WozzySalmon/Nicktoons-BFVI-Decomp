@@ -1,104 +1,301 @@
 #ifndef GAME_TUNK7F086C1C_H
 #define GAME_TUNK7F086C1C_H
 
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnkSingletonBase.h"
 #include "toshi/T2Vector.h"
+#include "toshi/THashTable.h"
+#include "toshi/TString8.h"
+#include "toshi/TTRB.h"
 
 class ABaseEntity;
-class TString8;
-class TUnk7F0A7A5C;
+class TUnk7F06FFA8;
+class TVector4;
 
-class TUnk7F086C1C {
+// The game's progress (0x498 bytes), kept in lbl_801352C8: the levels, which
+// of them are done, and the events of the current one. The data comes from
+// data/GEMData. Code in game/Unk7F087AD0.cpp.
+class TUnk7F086C1C : public TUnkSingletonBase<TUnk7F086C1C> {
 public:
+    enum ACTION {
+        ACTION_NotSet,
+        ACTION_PlayMovie,
+        ACTION_GreyboxFlythrough,
+        ACTION_LoadLevel,
+        ACTION_EndLevel,
+        ACTION_SpawnEnemies,
+        ACTION_PuzzleStart,
+        ACTION_QuickSave,
+        ACTION_HubLoad,
+        ACTION_PopupScreen,
+        ACTION_PlayVO
+    };
+
+    // Something that happens in a level.
+    struct Event {
+        TINT m_iId;                // 0x0: the number in "LEVEL-001"
+        ABaseEntity *m_pEntity;    // 0x4: that starts it, or TNULL
+        TINT m_iUnk8;              // 0x8
+        TINT m_iAction;            // 0xC
+        const TCHAR *m_szArgument; // 0x10: the level, the movie, ...
+        TBOOL m_bDone;             // 0x14
+        TBOOL m_bInOrder;          // 0x18: only after the event before it
+    };
+
+    struct LevelFlags {
+        enum {
+            FLAG_Current = 1,
+            FLAG_Finished = 2, // since it was loaded
+            FLAG_Done = 4
+        };
+
+        // Always inlined.
+        void Set(TUINT32 a_uiFlags) TSTRIPPED;
+        void Clear(TUINT32 a_uiFlags) TSTRIPPED;
+        TBOOL IsSet(TUINT32 a_uiFlags) const TSTRIPPED;
+
+        TUINT32 m_uiFlags; // 0x0
+    };
+
+    struct Level {
+        TINT m_iNumRequired;        // 0x0
+        LevelFlags m_oFlags;        // 0x4
+        TINT m_iNumber;             // 0x8
+        const TCHAR *m_szName;      // 0xC
+        const TCHAR *m_szFile;      // 0x10
+        const TCHAR **m_aszRequired; // 0x14: the levels that have to be done before
+    };
+
+    // "GameData" in LevelData.trb
+    struct GameData {
+        TINT m_iNumLevels; // 0x0
+        TINT m_iUnk4;
+        Level *m_pLevels;  // 0x8
+    };
+
+    // "LevelData" in a level's file
+    struct LevelData {
+        TINT m_iNumEvents; // 0x0
+        TINT m_iCurrent;   // 0x4
+        Event *m_pEvents;  // 0x8
+    };
+
+    // The events that belong to no level.
+    struct SubQuest {
+        void Reset();
+        void ClearEntities();
+
+        TINT m_iNumEvents; // 0x0
+        TINT m_iUnk4;
+        Level *m_pLevel;   // 0x8
+        Event *m_pEvents;  // 0xC
+    };
+
+    // "GameSubQuestData" in SubQuestData.trb
+    struct SubQuestData {
+        void Reset();
+        void ClearEntities();
+
+        TINT m_iNumSubQuests;   // 0x0
+        SubQuest *m_pSubQuests; // 0x4
+    };
+
+    // What opens a bonus level, by the names of the events: four of them.
+    struct BonusLevel {
+        TINT m_iLevel;                // 0x0
+        TINT m_iTrophy;               // 0x4
+        const TCHAR *m_aszItems[4];   // 0x8
+        const TCHAR *m_aszPictures[4]; // 0x18
+    };
+
+    // "Main" in GEMBonusData.trb
+    struct BonusData {
+        enum {
+            NUM_LEVELS = 8
+        };
+
+        TINT m_iUnk0;
+        BonusLevel m_aLevels[NUM_LEVELS]; // 0x4
+    };
+
+    enum {
+        LEVEL_BaseCamp1 = 10,
+        LEVEL_BaseCamp2,
+        LEVEL_BaseCamp3,
+        NUM_LEVELS_NOT_COUNTED = 12, // the base camps and the bonus levels
+        MAX_NAME = 16
+    };
+
     // The numbers of what is found in a level.
     typedef T2Vector<TINT, 11> Finds;
 
+    TUnk7F086C1C();
     ~TUnk7F086C1C();
 
-    void Unk7F087DE8(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F089064(const TString8 &a_rcLevel, TINT a_iUnk) __asm__("fn_7F089064");
+    void Update(TFLOAT a_fDeltaTime);
+    // Loads the data of the whole game, and frees it.
+    void Load();
+    void Free();
+    // The same for one level.
+    void LoadLevel(const TString8 &a_rcLevel);
+    void FreeLevel();
+    // No level is the current one any more.
+    void LeaveLevel();
+    void ClearSaved();
+    // Nothing is done any more.
+    void Reset();
+    // The entity that starts the event a_szEvent ("LEVEL-001").
+    void SetEventEntity(const TCHAR *a_szEvent, ABaseEntity *a_pEntity);
+    void Unk7F088530();
+    void DoNextEvent();
+    // Loads the level's data, after the terrain is loaded.
+    void GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet);
+    // Does what comes after the level. TFALSE if there is nothing.
+    TBOOL DoLastEvent();
+    void StartLevel();
+    // Does the next event with this action; those between count as done.
+    void SkipToEvent(TINT a_iAction);
+    void SkipToEndLevel();
+    void SetFinished(LevelFlags &a_rFlags);
+    // Tell the event's entity that it starts, that it is done, or that it
+    // isn't any more.
+    void OnEventStarted(Event *a_pEvent);
+    void SetEventDone(Event *a_pEvent);
+    void SetEventNotDone(Event *a_pEvent);
+    // The index of the current level's event a_iId, or -1.
+    TINT GetEventIndex(TINT a_iId);
+    const TCHAR *GetCurrentLevelName();
+    const TCHAR *GetLevelFile(TINT a_iLevel);
+    // The name of a level in the player's language.
+    const TWCHAR *GetLevelName(TINT a_iLevel);
+    TBOOL IsSubQuest(const TString8 &a_rcName);
+    TBOOL DoSubQuestEvent(const TString8 &a_rcSubQuest, TINT a_iEvent);
+    // Whether one of these flags of a level or a sub quest is set.
+    TBOOL HasLevelFlags(const TString8 &a_rcLevel, TUINT32 a_uiFlags);
     // Whether a level is done.
-    TBOOL IsLevelDone(const TString8 &a_rcLevel) { return Unk7F089064(a_rcLevel, 4); }
-    void Unk7F08B2A8(const TString8 &a_rString) __asm__("fn_7F08B2A8");
-    void Unk7F0883C0(const TCHAR *a_szName, ABaseEntity *a_pEntity) __asm__("fn_7F0883C0");
-    void Unk7F08B1D4(const TString8 &a_rString) __asm__("fn_7F08B1D4");
-    TINT Unk7F0894AC(const TString8 &a_rString, TINT a_iValue) __asm__("fn_7F0894AC");
-    void Unk7F089C1C(TINT a_iValue) __asm__("Unk7F089C1C__12TUnk7F086C1Ci");
-    TINT Unk7F08B5B0(TINT a_iValue) __asm__("fn_7F08B5B0");
-    TINT Unk7F08B6C0(TINT a_iValue) __asm__("Unk7F08B6C0__12TUnk7F086C1Ci");
-    TBOOL Unk7F088808() __asm__("fn_7F088808");
-    void Unk7F089424() __asm__("fn_7F089424");
-    void Unk7F0897B8() __asm__("fn_7F0897B8");
-    TBOOL fn_7F08A194(const TCHAR *a_pName) __asm__("fn_7F08A194");
-    void Unk7F088B4C() __asm__("fn_7F088B4C");
-    TBOOL Unk7F08B0C0(const TString8 &a_rString) __asm__("fn_7F08B0C0");
-    // The number of a level by its name.
-    TINT GetLevelIndex(const TString8 &a_rcLevel) { return Unk7F08B0C0(a_rcLevel); }
-    // The name of the current level.
-    const TCHAR *Unk7F088DDC();
-    TINT Unk7F08BE50() __asm__("fn_7F08BE50");
-    TINT Unk7F08BEAC() __asm__("fn_7F08BEAC");
+    TBOOL IsLevelDone(const TString8 &a_rcLevel) { return HasLevelFlags(a_rcLevel, LevelFlags::FLAG_Done); }
+    // Whether the levels before it are done.
+    TBOOL IsLevelOpen(const TString8 &a_rcLevel);
+    // Moves the players to it.
+    void MoveToEntity(ABaseEntity *a_pEntity);
+    void MoveTo(const TVector4 &a_rcPosition);
+    // A number of three digits.
+    TString8 FormatEventId(TINT a_iId);
+    // Takes the number off the end of an event's name and returns it.
+    TINT SplitEventName(TString8 &a_rName);
+    TBOOL GoToBaseCamp();
+    // Does the event with this name. a_bQuiet: its entity isn't told.
+    TBOOL DoEvent(const TString8 &a_rcEvent, TBOOL a_bQuiet);
+    void EndInGame();
+    void StartEvent(Event *a_pEvent);
+    Event *GetCurrentEvent();
+    void SetCurrentEvent(TINT a_iEvent);
+    TString8 GetCurrentEventName();
+    // Whether the current event is the one before the end of the level.
+    TBOOL IsLastEvent();
+    TBOOL PlayLastMovie();
+    TBOOL IsInBaseCamp();
+    void SetUnk428(TINT a_iUnk);
+    TBOOL Unk7F089F78();
+    TINT GetUnk428();
+    TBOOL IsInSecretBonusLevel();
+    TBOOL IsInBonusLevel();
+    TBOOL IsBaseCamp(const TCHAR *a_szLevel);
+    TBOOL IsBaseCamp(TINT a_iLevel);
     void Unk7F08A230();
-    TBOOL Unk7F089F78() __asm__("fn_7F089F78");
-    void Unk7F08A32C() __asm__("fn_7F08A32C");
-    void Unk7F08A550(TINT a_iArg1, TUnk7F0A7A5C *a_pGame, TINT a_iArg3, TINT a_iArg4) __asm__("fn_7F08A550");
-    void Unk7F08AAC8() __asm__("fn_7F08AAC8");
-    void Unk7F08826C() __asm__("fn_7F08826C");
-    void Unk7F088770(TString8 &a_rString, TINT a_iValue) __asm__("Unk7F088770__12TUnk7F086C1CR8TString8i");
-    const TCHAR *Unk7F088DF8(TINT a_iIndex) __asm__("fn_7F088DF8");
-    TBOOL Unk7F089108(const TString8 &a_rString) __asm__("fn_7F089108");
-    TBOOL Unk7F08AE44(const TCHAR *a_szName) __asm__("fn_7F08AE44");
-    void Unk7F08AA40() __asm__("fn_7F08AA40");
-    // The level that something belongs to, or -1, and which of its four it is.
-    TINT Unk7F08B878(const TCHAR *a_szName, TINT *a_piKind) __asm__("fn_7F08B878");
-    // The picture of that one, and whether it is found.
-    const TCHAR *Unk7F08B984(TINT a_iLevel, TINT a_iKind, TBOOL *a_pbFound) __asm__("fn_7F08B984");
-    TBOOL Unk7F089E9C() __asm__("fn_7F089E9C");
-    TBOOL Unk7F08A040() __asm__("fn_7F08A040");
-    void Unk7F08A7E8(TINT a_iValue) __asm__("fn_7F08A7E8");
     // The number of the current level, or -1.
-    TINT Unk7F08A250() __asm__("fn_7F08A250");
+    TINT GetCurrentLevelNumber();
+    TBOOL CanStartEvent(TINT a_iId);
     void Unk7F08A2F8();
-    void Unk7F088530() __asm__("fn_7F088530");
-    TBOOL Unk7F089D78() __asm__("fn_7F089D78");
-    TINT Unk7F089FD4() __asm__("Unk7F089FD4__12TUnk7F089F70");
-    TBOOL Unk7F089FDC() __asm__("fn_7F089FDC");
-    void Unk7F08A48C() __asm__("fn_7F08A48C");
-    void Unk7F08C0BC(TINT a_iUnk) __asm__("fn_7F08C0BC");
-    TBOOL Unk7F089D3C() __asm__("fn_7F089D3C");
-    void Unk7F0885F0() __asm__("fn_7F0885F0");
-    void Unk7F08890C() __asm__("fn_7F08890C");
-    void Unk7F08BAA8() __asm__("fn_7F08BAA8");
-    void Unk7F08BAE8() __asm__("Unk7F08BAE8__12TUnk7F086C1C");
-    void Unk7F08BB20() __asm__("fn_7F08BB20");
-    void Unk7F08BB84(TINT a_iValue) __asm__("fn_7F08BB84");
-    void Unk7F08BDB0(TINT a_iValue1, TINT a_iValue2) __asm__("Unk7F08BDB0__12TUnk7F086C1CP15TUnk7F08BDB0Argi");
-    void Unk7F08BC3C(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F08BC3C");
-    void Unk7F08BF9C(TString8 &a_rString) __asm__("fn_7F08BF9C");
-    void Unk7F08C1B0() __asm__("fn_7F08C1B0");
-    void Unk7F088314() __asm__("fn_7F088314");
-
-    // What is found in a level, and whether that is found.
-    void GetFinds(const TString8 &a_rcLevel, Finds &a_rFinds) __asm__("fn_7F08B6F4");
-    TBOOL IsFound(TINT a_iFind) __asm__("fn_7F08B7C8");
-    // The name of a level.
-    const TWCHAR *GetLevelName(TINT a_iLevel) __asm__("fn_7F088E10");
+    // Goes on with the saved game.
+    void ContinueGame();
+    void SaveNextLevel();
+    // Puts what is done in a_pGame (TNULL: the current slot).
+    void SaveLevel(TINT a_iLevel, TUnk7F0A7A5C *a_pGame, TBOOL a_bEvents, TBOOL a_bAlways);
+    void SaveProgress(TUnk7F0A79E0 *a_pGame, TBOOL a_bEvents);
+    void SaveSubQuests(TUnk7F0A79E0 *a_pGame);
+    void QuickSave();
+    void SaveAndAutosave();
+    void RestoreSaved();
+    void MoveToStart();
+    // Where the players start.
+    const TVector4 &GetStartPosition();
+    void RestoreSubQuests();
+    // Whether the event of a sub quest is done.
+    TBOOL IsSubQuestDone(const TCHAR *a_szEvent);
+    void CreateNameTables();
+    // The numbers of a sub quest and of a level by the name, or -1.
+    TINT GetSubQuestIndex(const TString8 &a_rcName);
+    TINT GetLevelIndex(const TString8 &a_rcLevel);
+    void SetBaseCampsDone(TINT a_iLevel);
+    // The levels before it are done; and the level too.
+    void SetRequiredDone(const TString8 &a_rcLevel);
+    void SetLevelDone(const TString8 &a_rcLevel);
+    TBOOL IsRequired(TINT a_iLevel, TINT a_iRequired, TBOOL a_bUnk);
     // How much is done and found in a game.
-    TINT GetNumDone(const TUnk7F0A7A5C &a_rcGame) __asm__("fn_7F08B4D8");
-    TINT GetNumFound(const TUnk7F0A7A5C &a_rcGame) __asm__("fn_7F08B51C");
-    TINT GetNumToDo() const { return *m_piUnk144; }
+    TINT GetNumDone(const TUnk7F0A7A5C &a_rcGame);
+    TINT GetNumFound(const TUnk7F0A7A5C &a_rcGame);
+    void UpdateBonusLevels();
+    // Whether all four items of a bonus level are found.
+    TBOOL IsBonusLevelOpen(TINT a_iLevel);
+    // The bonus level that gives a trophy, or -1.
+    TINT GetBonusLevel(TINT a_iTrophy);
+    // What is found in a level, and whether that is found.
+    void GetFinds(const TString8 &a_rcLevel, Finds &a_rFinds);
+    TBOOL IsFound(TINT a_iFind);
+    // The bonus level that an item belongs to, or -1, and which of its four it
+    // is.
+    TINT FindBonusItem(const TCHAR *a_szName, TINT *a_piItem);
+    // The picture of that one, and whether it is found.
+    const TCHAR *GetBonusPicture(TINT a_iTrophy, TINT a_iItem, TBOOL *a_pbFound);
+    void Unk7F08BAA8();
+    void Unk7F08BAE8();
+    void ShowEndLevelSave();
+    void EndLevel(Event *a_pEvent);
+    void EnterLevel(const TCHAR *a_szLevel, TBOOL a_bQuiet);
+    void LoadNextLevel(Event *a_pEvent, TBOOL a_bQuiet);
+    // The last of the levels that are done.
+    TINT GetLastDoneLevel();
+    // The last base camp that is open, or -1.
+    TINT GetLastBaseCamp();
+    // "BASE" is the last base camp.
+    void ReplaceBaseCampName(TString8 &a_rLevel);
+    void CreateLoadingText();
+    // Shows the "loading" text alone.
+    void ShowLoading(TBOOL a_bShow);
+    void ShowOnlyLoading();
 
-    TUINT8 m_aUnk00[0x144];
-    TINT *m_piUnk144; // 0x144
-    TUINT8 m_aUnk148[0x3D8 - 0x148];
-    TINT m_iUnk3D8; // 0x3D8: the bonus level
-    TUINT8 m_aUnk3DC[0x424 - 0x3DC];
-    TINT m_iUnk424; // 0x424
-    TUINT8 m_aUnk428[0x42C - 0x428];
-    TINT m_iUnk42C; // 0x42C: 1 in a level
-    TUINT8 m_aUnk430[0x48C - 0x430];
-    TINT m_iUnk48C; // 0x48C: the buttons don't work
-    TUINT8 m_aUnk490[0x494 - 0x490];
-    TINT m_iUnk494; // 0x494
+    TINT GetNumToDo() const { return m_pGameData->m_iNumLevels; }
+
+    // Always inlined.
+    void DeleteLoadingText() TSTRIPPED;
+
+    static TUnk7F086C1C *ms_pSingleton __asm__("lbl_801352C8");
+
+    TTRB m_oGameTRB;             // 0x4
+    GameData *m_pGameData;       // 0x144
+    TTRB m_oLevelTRB;            // 0x148
+    LevelData *m_pLevelData;     // 0x288
+    TTRB m_oSubQuestTRB;         // 0x28C
+    SubQuestData *m_pSubQuestData; // 0x3CC
+    TTRB *m_pBonusTRB;           // 0x3D0
+    BonusData *m_pBonusData;     // 0x3D4
+    TINT m_iLevel;               // 0x3D8: the current one, or -1
+    TBOOL m_bQuiet;              // 0x3DC: the event is done without telling its entity
+    TINT m_iUnk3E0;              // 0x3E0
+    TUnk7F0A79E0 m_oSaved;       // 0x3E4
+    TString8 m_strMovie1;        // 0x400
+    TString8 m_strMovie2;        // 0x40C
+    TString8 m_strNextEvent;     // 0x418: waits until the movie is over
+    TINT m_iUnk424;              // 0x424: 1 when a saved game goes on
+    TINT m_iUnk428;              // 0x428
+    TINT m_iUnk42C;              // 0x42C: 1 in a level
+    THashTable m_oLevelNames;    // 0x430
+    THashTable m_oSubQuestNames; // 0x45C
+    TUnk7F06FFA8 *m_pLoadingText; // 0x488
+    TBOOL m_bShowLoading;        // 0x48C: the buttons don't work
+    TINT m_iOldGroups;           // 0x490: the GUI's groups before
+    TINT m_iUnk494;              // 0x494
 };
 
 #endif

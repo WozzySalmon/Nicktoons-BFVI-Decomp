@@ -457,11 +457,11 @@ void AEndLevelMenuState::OnRemoval()
     TUnk7F086C1C *pMgr = lbl_801352C8;
     if (lbl_801351E8->m_oUnk04.m_iUnk8 == 2) {
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
-        pMgr->Unk7F088808();
+        pMgr->DoLastEvent();
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
     } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 1) {
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
-        pMgr->Unk7F089424();
+        pMgr->GoToBaseCamp();
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
     } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 0) {
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();

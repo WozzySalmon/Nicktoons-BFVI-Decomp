@@ -177,17 +177,17 @@ void AMovieState::OnRemoval()
     TUnk7F086C1C *pGame = lbl_801352C8;
     TString8 strName(m_aMovies[0]);
     if (strName.Find("Hub", 0) != -1 && TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
-        pGame->Unk7F08C0BC(1);
+        pGame->ShowLoading(1);
     if (m_pNext)
         TUnkStateMgr::ms_pSingleton->PushState(m_pNext);
-    else if (lbl_801352C8->Unk7F089D3C())
-        pGame->Unk7F0885F0();
+    else if (lbl_801352C8->IsLastEvent())
+        pGame->DoNextEvent();
     if (m_bCredits == TTRUE) {
         ACreditsMenuState *pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
         pState->m_bEndOfGame = TTRUE;
         pState->Unk7F050CE4(4);
     } else if (m_iUnk480 == TTRUE) {
-        pGame->Unk7F08BB20();
+        pGame->ShowEndLevelSave();
         g_oTheApp.SetPaused(TFALSE);
     }
 }

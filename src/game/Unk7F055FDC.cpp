@@ -68,7 +68,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
             TUnk7F0A7D38 *pData = g_oTheApp.m_pUnk28->m_pUnkC;
             pData->GetSlot(0).m_oUnk4.Unk7F0A7AB4();
             pData->GetSlot(0).m_iUnk0 = iChoice;
-            lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
+            lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             pMenu->m_iUnk15CC = bFlag;
             pMenu->Unk7F050CE4(0xa);

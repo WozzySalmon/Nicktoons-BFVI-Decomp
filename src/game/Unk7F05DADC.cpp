@@ -148,7 +148,7 @@ TBOOL TUnk7F05DEE8::IsUnlocked(TINT a_iTrophy)
     TINT iLevel = aiLevels[a_iTrophy];
     if (iLevel == -1)
         return TTRUE;
-    return pGame->IsLevelDone(TString8(pGame->Unk7F088DF8(iLevel)));
+    return pGame->IsLevelDone(TString8(pGame->GetLevelFile(iLevel)));
 }
 
 TBOOL TUnk7F05DEE8::IsCurrentUnlocked()

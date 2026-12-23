@@ -68,7 +68,7 @@ void APropDeathZone::PostCreate()
 {
     TUnk7F086C1C *pGame = lbl_801352C8;
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
-         (pGame->Unk7F089064(m_szLevelEndDependency, 4) == TTRUE || !pGame->Unk7F089064(m_szLevelCompleteDependency, 4))) == TTRUE) {
+         (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.
         GetCollisionObject()->m_iUnk8C = 0;
         SetVisible(TFALSE);
