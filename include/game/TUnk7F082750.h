@@ -25,9 +25,10 @@ public:
     TUnk7F082750(TObject *a_pOwner, TINT a_iType, TINT a_iFlags) __asm__("fn_7F082750");
     virtual ~TUnk7F082750();
 
+    // A moving box.
     TBOOL Unk7F0828A4(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
-                      TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fUnk, TFLOAT *a_pfUnk, TINT a_iUnk1,
-                      TINT a_iUnk2) __asm__("fn_7F0828A4");
+                      TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
+                      ACollisionFunctor *a_pFunctor) __asm__("fn_7F0828A4");
     // A ray; the last argument is for the meshes.
     TBOOL Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
         __asm__("fn_7F082B14");
@@ -74,6 +75,9 @@ public:
     static TBOOL Unk7F083EA8(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                              TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
                              const TMatrix44 &a_rcMatrix, const TVector4 &a_rcBoxHalf) __asm__("fn_7F083EA8");
+    static TBOOL Unk7F0852FC(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+                             TFLOAT &a_rfDistance, TVector4 &a_rvNormal, const TVector4 &a_rcBoxCenter, const TMatrix44 &a_rcMatrix,
+                             const TVector4 &a_rcBoxHalf, ACollisionFunctor *a_pFunctor) __asm__("fn_7F0852FC");
 
     // The object is allocated with 0xD0 bytes, so something in it is aligned
     // to 16.

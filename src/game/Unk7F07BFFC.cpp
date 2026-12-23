@@ -122,8 +122,8 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
                 continue;
             TVector4 vNormal;
             a_rfDistance = fBest;
-            if (pObject->Unk7F0828A4(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, &a_rfStep, a_iUnk,
-                                     (TINT)a_pFunctor)) {
+            if (pObject->Unk7F0828A4(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, a_rfStep, a_iUnk,
+                                     a_pFunctor)) {
                 if (a_rfDistance >= fBest)
                     continue;
                 if (!pObject->IsInGroup(a_uiMask)) {
@@ -163,8 +163,8 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
                 continue;
             TVector4 vNormal;
             a_rfDistance = fBest;
-            if (pObject->Unk7F0828A4(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, &a_rfStep, a_iUnk,
-                                     (TINT)a_pFunctor)) {
+            if (pObject->Unk7F0828A4(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, a_rfStep, a_iUnk,
+                                     a_pFunctor)) {
                 if (a_rfDistance >= fBest)
                     continue;
                 if (!pObject->IsInGroup(a_uiMask)) {

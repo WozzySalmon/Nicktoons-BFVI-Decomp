@@ -1400,6 +1400,8 @@ game/Unk7F082750.cpp:
 	.vmtext     start:0x7F082750 end:0x7F085F78
 	.ctors      start:0x7F1EB3C4 end:0x7F1EB3C8
 	.rodata     start:0x80053D38 end:0x80053E08
+	.bss        start:0x800CC310 end:0x800CC3C0
+	.sbss       start:0x8013623C end:0x80136244
 
 game/Unk7F085F78.cpp:
 	.vmtext     start:0x7F085F78 end:0x7F086C1C

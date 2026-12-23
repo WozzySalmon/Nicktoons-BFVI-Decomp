@@ -12848,3 +12848,9 @@ Triangulate__13AAIPathFinderRC8TVector4T1R8TVector4fi	game/Unk7F1476D4	7F148998	
 fn_7F08E950	game/Unk7F08C314	7F08E950	claude	2026-12-23	matched	data labels
 Unk20__12TUnk7F2B38EC	game/Unk7F184240	7F1842B4	claude	2026-12-23	matched	data labels
 _._12TUnk7F192AB8	game/Unk7F192AB8	7F192ADC	claude	2026-12-23	matched	data labels
+fn_7F0828A4	game/Unk7F082750	7F0828A4	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
+fn_7F082BC4	game/Unk7F082750	7F082BC4	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
+fn_7F082CC0	game/Unk7F082750	7F082CC0	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
+fn_7F083EA8	game/Unk7F082750	7F083EA8	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
+fn_7F0852FC	game/Unk7F082750	7F0852FC	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset
+fn_7F085BBC	game/Unk7F082750	7F085BBC	claude	2026-12-23	matched	rows as references, member wrappers for transforms, struct rows cleared with memset

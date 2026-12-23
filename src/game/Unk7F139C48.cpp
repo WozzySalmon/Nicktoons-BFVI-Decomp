@@ -228,7 +228,7 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = vMove.Magnitude();
     TVector4 vNormal;
     TFLOAT fStep;
-    if (m_pPlayer->GetCollisionObject()->Unk7F0828A4(GetBasePosition(), GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, &fStep, 0x27, 0))
+    if (m_pPlayer->GetCollisionObject()->Unk7F0828A4(GetBasePosition(), GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep, 0x27, 0))
         ReachPlayer();
     else {
         APickup::SetPosition(GetPosition() + vMove);
