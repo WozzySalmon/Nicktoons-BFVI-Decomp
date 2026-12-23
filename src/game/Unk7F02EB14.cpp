@@ -13,6 +13,7 @@
 #include "game/TUnk7F031BE0.h"
 #include "toshi/TMesh.h"
 #include "toshi/TTransformObject.h"
+#include "toshi/TRenderInterface.h"
 
 class AMesh {
     TDECLARE_CLASS();
@@ -274,32 +275,6 @@ void TUnk7F032A38::Unk7F032A08()
     m_iUnk0C = 3;
     m_iUnk10 = 0;
 }
-
-class TRenderDisplayMode {
-public:
-    TINT m_iWidth;
-    TINT m_iHeight;
-    TUINT8 m_aUnk08[4];
-};
-
-class TRenderInterface : public TObject {
-public:
-    virtual TBOOL CreateDisplay(const void *a_pParams) = 0;
-    virtual TBOOL DestroyDisplay() = 0;
-    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;
-    virtual TBOOL BeginScene() = 0;
-    virtual TBOOL EndScene() = 0;
-    virtual void *GetCurrentDevice() = 0;
-    virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0;
-    virtual TBOOL Create();
-    virtual TBOOL Destroy();
-
-    void FlushDyingResources() __asm__("fn_7F17EEDC");
-
-    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
-
-    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-};
 
 TUnk7F02EB14::~TUnk7F02EB14()
 {

@@ -12,7 +12,7 @@ public:
 
 class TUnk7F0A4938Render {
 public:
-    TUnk7F0A4938Ctx *GetContext() __asm__("fn_7F17F1D0");
+    TUnk7F0A4938Ctx *GetContext() __asm__("GetCurrentContext__16TRenderInterface");
     static TUnk7F0A4938Render *ms_pSingleton __asm__("lbl_80136944");
 };
 

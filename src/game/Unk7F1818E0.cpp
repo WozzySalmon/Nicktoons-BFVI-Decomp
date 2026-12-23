@@ -6,103 +6,12 @@
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TModel.h"
+#include "toshi/TRenderInterface.h"
 
 class TIndexFactoryFormat;
 class TIndexFactoryResourceInterface;
 class TMatrix44;
 class TModel;
-
-class TRenderContext {
-public:
-    struct VIEWPORTPARAMS {
-        TFLOAT fX;
-        TFLOAT fY;
-        TFLOAT fWidth;
-        TFLOAT fHeight;
-        TFLOAT fMinZ;
-        TFLOAT fMaxZ;
-    };
-
-    struct PROJECTIONPARAMS {
-        struct FLOATPAIR {
-            TFLOAT x;
-            TFLOAT y;
-        };
-
-        FLOATPAIR m_Centre;
-        FLOATPAIR m_Proj;
-        TFLOAT m_fNearClip;
-        TFLOAT m_fFarClip;
-        TFLOAT m_fUnk18;
-    };
-
-    virtual ~TRenderContext();
-    virtual void SetModelViewMatrix(const TMatrix44 &a_rMatrix);
-    virtual void SetWorldViewMatrix(const TMatrix44 &a_rMatrix);
-    virtual void Update() = 0;
-
-    const VIEWPORTPARAMS &GetViewportParams() const { return m_oParams; }
-    const PROJECTIONPARAMS &GetProjectionParams() const { return m_ProjParams; }
-    void SetProjectionParams(const PROJECTIONPARAMS &a_rParams) __asm__("fn_7F17E114");
-    void SetViewportParameters(const VIEWPORTPARAMS &a_rParams) __asm__("fn_7F17E0B4");
-    void SetCameraMode(TINT a_eMode) __asm__("SetCameraMode__14TRenderContexti");
-
-    TRenderInterface *m_pRenderer;
-    TUINT32 m_eFlags;
-    TUINT32 m_uiClipFlags;
-    TINT m_iUnkClip;
-    TINT m_eCameraMode;
-    VIEWPORTPARAMS m_oParams;
-    PROJECTIONPARAMS m_ProjParams;
-    TUINT8 m_aUnk48[0x3C8 - 0x48];
-};
-
-class TRenderInterface : public TObject {
-public:
-    virtual TBOOL CreateDisplay(const void *a_pParams) = 0;
-    virtual TBOOL DestroyDisplay() = 0;
-    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;
-    virtual TBOOL BeginScene() = 0;
-    virtual TBOOL EndScene() = 0;
-    virtual void *GetCurrentDevice() = 0;
-    virtual void *GetCurrentDisplayParams() = 0;
-    virtual TBOOL Create() = 0;
-    virtual TBOOL Destroy() = 0;
-    virtual void RenderIndexPrimitive(TINT a_eType, TINT a_iNumVertices, TINT a_iNumPrimitives, TINT a_pIndices,
-                                      TINT a_pVertices, TINT a_iVertexStride) = 0;
-    virtual void DumpStats() = 0;
-    virtual void GetScreenOffset(TVector2 &a_rVec) = 0;
-    virtual void SetScreenOffset(const TVector2 &a_rVec) = 0;
-    virtual TFLOAT GetScreenAspectRatio() = 0;
-    virtual TFLOAT GetPixelAspectRatio() = 0;
-    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio) = 0;
-    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat) = 0;
-    virtual TBOOL Supports32BitTextures() = 0;
-    virtual TRenderContext *CreateRenderContext() = 0;
-    virtual void *CreateCapture() = 0;
-    virtual void DestroyCapture(void *a_pCapture) = 0;
-    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) = 0;
-    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) = 0;
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) = 0;
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual void OnInitializationFailureDevice() = 0;
-    virtual void OnInitializationFailureDisplay() = 0;
-    virtual void CreateDebugText() = 0;
-    virtual void DestroyDebugText() = 0;
-    virtual TBOOL CreateSystemResources() = 0;
-    virtual void DestroySystemResources() = 0;
-
-    TIndexPoolResourceInterface *CreateResource(const TClass *a_pClass, const TCHAR *a_szName,
-                                                TIndexFactoryResourceInterface *a_pParent)
-        __asm__("fn_7F17EC9C");
-    TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
-
-    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
-
-    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-};
 
 class TUnk7F2B3F60 : public TRenderContext {
 public:
@@ -229,7 +138,8 @@ TBOOL TIndexFactoryResource::Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16
 TIndexPoolResourceInterface *TIndexFactoryResource::CreatePoolResource(TUINT16 a_uiMaxStaticIndices,
                                                                         TUINT16 a_uiFlags)
 {
-    TIndexPoolResourceInterface *pPool = GetRenderer()->CreateResource(&TIndexPoolResource::ms_oClass, TNULL, this);
+    TIndexPoolResourceInterface *pPool =
+        static_cast<TIndexPoolResourceInterface *>(GetRenderer()->CreateResource(&TIndexPoolResource::ms_oClass, TNULL, (TResource *)this));
     pPool->Create(this, a_uiMaxStaticIndices, a_uiFlags);
     CreatePool(a_uiMaxStaticIndices, a_uiFlags);
     return pPool;

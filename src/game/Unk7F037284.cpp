@@ -97,7 +97,7 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
                                    TUINT32 a_uiEndColour)
 {
     TUnk30 oModelView;
-    fn_7F1855A4(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelView);
+    fn_7F1855A4(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
     fn_8003EB54(&oModelView, 0);
     fn_8003A55C();
     fn_80039CD4(9, 1);

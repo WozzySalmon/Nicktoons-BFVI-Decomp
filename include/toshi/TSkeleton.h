@@ -125,13 +125,12 @@ public:
 
 class TSkeleton {
 public:
-    void *CreateInstance(TBOOL a_bFlag) __asm__("fn_7F179CB4");
     TINT GetAutoBoneCount() const { return (TINT16)(m_iBoneCount - m_iManualBoneCount); }
     TSkeletonBone *GetBone(TINT a_iBone) { return &m_pBones[a_iBone]; }
 
     TBOOL Relocate(void *a_pOrigin);
     void Delete();
-    TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose);
+    TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose) __asm__("fn_7F179CB4");
     TINT GetBoneID(const TCHAR *a_szBoneName, TINT a_iLength);
     TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength);
 
@@ -220,7 +219,7 @@ public:
     void RemoveAllAnimations(TFLOAT a_fBlendOutSpeed);
     TAnimation *GetAnimation(TINT16 a_iSeqId);
     void UpdateTime(TFLOAT a_fDeltaTime);
-    void UpdateState();
+    void UpdateState(TBOOL a_bUnk) __asm__("fn_7F17A6B0");
     void SetStateFromBasePose();
     TMatrix44 &GetBoneTransformCurrent(TINT a_iBone, TMatrix44 &a_rOutTransform);
     TINT GetBoneID(const TCHAR *a_szBoneName);

@@ -8,71 +8,9 @@
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector2.h"
+#include "toshi/TRenderInterface.h"
 
 class TModel;
-
-class TRenderContext {
-public:
-    void SetAmbientColour(const TVector4 &a_rcColour) { m_AmbientColor = a_rcColour; }
-    void SetUnk180(const TVector4 &a_rcValue) { m_vUnk180 = a_rcValue; }
-    void SetUnk190(const TVector3 &a_rcValue) { m_vUnk190 = a_rcValue; }
-    void SetUnk19C(const TVector2 &a_rcValue) { m_vUnk19C = a_rcValue; }
-
-    TUINT8 m_aUnk00[0x150];
-    TVector4 m_AmbientColor; // 0x150
-    TUINT8 m_aUnk160[0x20];
-    TVector4 m_vUnk180;      // 0x180
-    TVector3 m_vUnk190;      // 0x190
-    TVector2 m_vUnk19C;      // 0x19C
-};
-
-class TRenderInterface : public TObject {
-public:
-    virtual TBOOL CreateDisplay(const void *a_pParams) = 0;
-    virtual TBOOL DestroyDisplay() = 0;
-    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;
-    virtual TBOOL BeginScene() = 0;
-    virtual TBOOL EndScene() = 0;
-    virtual void *GetCurrentDevice() = 0;
-    virtual void *GetCurrentDisplayParams() = 0;
-    virtual TBOOL Create() = 0;
-    virtual TBOOL Destroy() = 0;
-    virtual void RenderIndexPrimitive(TINT a_eType, TINT a_iNumVertices, TINT a_iNumPrimitives, TINT a_pIndices,
-                                      TINT a_pVertices, TINT a_iVertexStride) = 0;
-    virtual void DumpStats() = 0;
-    virtual void GetScreenOffset(TVector2 &a_rVec) = 0;
-    virtual void SetScreenOffset(const TVector2 &a_rVec) = 0;
-    virtual TFLOAT GetScreenAspectRatio() = 0;
-    virtual TFLOAT GetPixelAspectRatio() = 0;
-    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio) = 0;
-    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat) = 0;
-    virtual TBOOL Supports32BitTextures() = 0;
-    virtual TRenderContext *CreateRenderContext() = 0;
-    virtual void *CreateCapture() = 0;
-    virtual void DestroyCapture(void *a_pCapture) = 0;
-    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) = 0;
-    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) = 0;
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) = 0;
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual void OnInitializationFailureDevice() = 0;
-    virtual void OnInitializationFailureDisplay() = 0;
-    virtual void CreateDebugText() = 0;
-    virtual void DestroyDebugText() = 0;
-    virtual TBOOL CreateSystemResources() = 0;
-    virtual void DestroySystemResources() = 0;
-
-    TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
-
-    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
-
-    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-
-    TUINT8 m_aUnk04[0x9c];
-    TMatrix44 m_LightDirection; // 0xa0
-    TMatrix44 m_LightColour;    // 0xe0
-};
 
 class TLightingNode : public TSceneObject {
     TDECLARE_CLASS();

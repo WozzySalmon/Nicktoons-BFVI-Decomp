@@ -1,37 +1,246 @@
 #ifndef TOSHI_TRENDERINTERFACE_H
 #define TOSHI_TRENDERINTERFACE_H
 
-#include "toshi/Defines.h"
+#include "toshi/TObject.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TMatrix44.h"
 #include "toshi/TTransformObject.h"
+#include "toshi/TVector2.h"
+#include "toshi/TKeyframeLibraryManager.h"
+#include "toshi/TRefCounted.h"
+#include "toshi/TNodeList.h"
+#include "toshi/TResource.h"
+#include "toshi/TEvent.h"
 
-class TClass;
-class TRenderContext;
-class TResource;
+class TCameraObject;
+class TModel;
+class TPlane;
 
-// The Toshi renderer (only the members decompiled units use so far; the full
-// class is in src/game/Unk7F17CE28.cpp). Its one instance is in lbl_80136944.
-class TRenderInterface {
+// A display mode of the render device, with only what TRenderContext's
+// constructor uses: its vtable pointer is at 0xC.
+class TRenderDisplayMode {
 public:
-    TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent)
-        __asm__("fn_7F17EC9C");
-    void DestroyResource(TResource *a_pResource) __asm__("fn_7F17EDC8");
-    TResource *GetSystemResource(TINT a_eResource) __asm__("fn_7F17F1C0");
-    TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
-    void FlushDyingResources() __asm__("fn_7F17EEDC");
+    TINT m_iWidth;        // 0x0
+    TINT m_iHeight;       // 0x4
+    TUINT8 m_aUnk08[0x4]; // 0x8
 
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual TUINT32 GetWidth();
+    virtual TUINT32 GetHeight();
+};
+
+// The render device, with only GetMode: its vtable pointer is at 0xC.
+class TRenderDevice {
+public:
+    TUINT8 m_aUnk00[0xC]; // 0x0
+
+    virtual void Unk00();
+    virtual TRenderDisplayMode *GetMode();
+};
+
+// One display adapter (OpenBarnyard's TRenderAdapter), with only what the
+// renderer's destructor uses: a list node, then data, then the vtable
+// pointer (0x1C).
+class TRenderAdapter : public TNodeList<TRenderAdapter>::TNode {
+public:
+    virtual ~TRenderAdapter();
+
+    TUINT8 m_aUnkC[0x10]; // 0xC
+};
+
+// The renderer (OpenBarnyard's TRenderInterface), with
+// OpenBarnyard's virtual functions in the same order. Its one instance is in
+// lbl_80136944. The code is in src/game/Unk7F17E67C.cpp; the inline
+// virtual functions are compiled only there (TRENDERINTERFACE_DEFINE_INLINES).
+class TRenderInterface : public TObject, public TRefCounted {
+    TDECLARE_CLASS();
+
+public:
+    enum { SYSRESOURCE_NUMOF = 28 };
+
+    // OpenJPOG's display settings; the GameCube renderer ignores them (the
+    // game passes TNULL).
+    struct DisplayParams;
+
+    TRenderInterface();
+    virtual ~TRenderInterface() = 0;
+
+    // The base versions of slots 4-7 have bodies (the vtable holds
+    // __pure_virtual); TRenderGCInterface's overrides call them.
+    virtual TBOOL CreateDisplay(const DisplayParams *a_pParams) = 0; // 0x20
+    virtual TBOOL DestroyDisplay() = 0;                   // 0x28
+    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;        // 0x30
+    virtual TBOOL BeginScene() = 0;                       // 0x38
+    virtual TBOOL EndScene() = 0;                         // 0x40
+    virtual TRenderDevice *GetCurrentDevice() = 0;        // 0x48
+    virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0; // 0x50
+    virtual TBOOL Create();                               // 0x58
+    virtual TBOOL Destroy();                              // 0x60
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual void RenderIndexPrimitive(TINT a_ePrimitiveType, TINT a_iNumVertices, TINT a_iNumPrimitives,
+                                      TINT a_pIndices, TINT a_pVertices, TINT a_iVertexStride)
+    {
+    }
+#else
+    virtual void RenderIndexPrimitive(TINT a_ePrimitiveType, TINT a_iNumVertices, TINT a_iNumPrimitives,
+                                      TINT a_pIndices, TINT a_pVertices, TINT a_iVertexStride);
+#endif
+    virtual void DumpStats();                             // 0x70
+    virtual void GetScreenOffset(TVector2 &a_rVec);       // 0x78
+    virtual void SetScreenOffset(const TVector2 &a_rVec); // 0x80
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual TFLOAT GetScreenAspectRatio() { return 4.0f / 3.0f; }
+    virtual TFLOAT GetPixelAspectRatio() { return 1.0f; }
+    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio) { return TFALSE; }
+    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat) { return TTRUE; }
+    virtual TBOOL Supports32BitTextures() { return TFALSE; }
+#else
+    virtual TFLOAT GetScreenAspectRatio();                // 0x88
+    virtual TFLOAT GetPixelAspectRatio();                 // 0x90
+    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio);
+    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat);
+    virtual TBOOL Supports32BitTextures();
+#endif
+    // The pointer is stored in TViewport at 0x4 (slot 0xB0).
+    virtual TRenderContext *CreateRenderContext() = 0;    // 0xB0
+    virtual void *CreateCapture() = 0;                    // 0xB8
+    virtual void DestroyCapture(void *a_pCapture) = 0;    // 0xC0
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) { m_LightDirection = a_rMatrix; }
+    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) { m_LightColour = a_rMatrix; }
+#else
+    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix); // 0xC8
+    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix);    // 0xD0
+#endif
+    virtual void ConnectDefaultViewportHandlers(void *a_pViewport); // 0xD8
+    // Three ways to make a model (0xE0, 0xE8, 0xF0): from a name, from
+    // loaded data and from a TRB file.
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
+    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual void OnInitializationFailureDevice() {}
+    virtual void OnInitializationFailureDisplay() {}
+#else
+    virtual void OnInitializationFailureDevice();         // 0xF8
+    virtual void OnInitializationFailureDisplay();        // 0x100
+#endif
+    virtual void CreateDebugText() = 0;                   // 0x108
+    virtual void DestroyDebugText() = 0;                  // 0x110
+    virtual TBOOL CreateSystemResources();                // 0x118
+    virtual void DestroySystemResources();                // 0x120
+
+    void SetResourceExplicit(TResource *a_pResource, TINT a_eResource);
+    TBOOL IsCreated();
+    TBOOL IsDisplayCreated();
+    // The renderer's resource tree.
+    TUnk7F17F3F4 *GetResources();
+    // Makes a resource of a class, gives it a name and attaches it to a
+    // parent (the root if a_pParent is TNULL).
+    TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent);
+    // Marks the resource and its children as dying and invalidates them;
+    // FlushDyingResources deletes them.
+    void DestroyResource(TResource *a_pResource);
+    void DestroyResourceRecurse(TResource *a_pResource);
+    void FlushDyingResources();
+    void DestroyDyingResources(TResource *a_pResources);
+    void DeleteResource(TResource *a_pResource);
+    void DeleteResourceRecurse(TResource *a_pResource);
+    void DeleteResourceAtomic(TResource *a_pResource);
+    // Destroys every resource in the tree and deletes them
+    // (DestroySystemResources calls it).
+    void Unk7F17F188();
+    TResource *GetSystemResource(TINT a_eResource);
+    TRenderContext *GetCurrentContext();
+    TRenderContext *SetCurrentContext(TRenderContext *a_pContext);
+    // Flushes the GameCube renderer's order tables (OpenBarnyard's
+    // BeginEndSceneHAL).
+    void BeginEndSceneHAL();
+
+    // GCC 2.95 would emit it out of line in its unit (it
+    // writes every inline member of a class whose vtable it emits); the
+    // original has no copy.
+#ifndef TRENDERINTERFACE_DEFINE_INLINES
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
+#endif
 
-    TUINT8 m_aUnk00[0x180];      // 0x000
-    TMatrixStack m_oMatrixStack; // 0x180
+    TBOOL m_bCreateSystemResources;                    // 0x8
+    TBOOL m_bInScene;                                  // 0xC
+    TBOOL m_bCreated;                                  // 0x10
+    TBOOL m_bDisplayCreated;                           // 0x14
+    TVector2 m_ScreenOffset;                           // 0x18
+    TRenderContext *m_pCurrentContext;                 // 0x20
+    TRenderContext *m_pCreatedContext;                 // 0x24
+    TResource *m_aSystemResources[SYSRESOURCE_NUMOF];  // 0x28
+    TUINT8 m_aUnk98[8];                                // 0x98
+    TMatrix44 m_LightDirection;                        // 0xA0
+    TMatrix44 m_LightColour;                           // 0xE0: its first row is copied into render packets
+    void *m_pDebugText;                                // 0x120
+    void *m_pInvalidTexture;                           // 0x124
+    TNodeList<TRenderAdapter> m_AdapterList;           // 0x128
+    TUnk7F17F3F4 m_Resources;                          // 0x138
+    TUINT32 m_uiResourceCount;                         // 0x150
+    TUINT32 m_uiFrameCount;                            // 0x154
+    TBOOL m_bHasDyingResources;                        // 0x158
+    // TModel and AKeyFrameLibraryManager take its address.
+    TKeyframeLibraryManager m_oKeyframeLibraryManager; // 0x15C
+    TGenericEmitter m_BeginSceneEmitter;               // 0x168
+    TGenericEmitter m_EndSceneEmitter;                 // 0x174
+    TMatrixStack m_oMatrixStack;                       // 0x180
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-    void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("ConnectDefaultViewportHandlers__16TRenderInterfacePv");
-    TBOOL DestroyDisplay() __asm__("fn_7F17EBD4");
-    TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F17EBE4");
-    void DestroyResourceRecurse(TResource *a_pResource) __asm__("fn_7F17EE34");
-    void DestroyDyingResources(TResource *a_pResource) __asm__("fn_7F17EF34");
-    void DeleteResourceRecurse(TResource *a_pResource) __asm__("fn_7F17EFFC");
-    void DeleteResourceAtomic(TResource *a_pResource) __asm__("fn_7F17F04C");
 };
+
+// Takes a_pNode out of the tree; with a_bFlag its children go to its parent.
+// It calls itself (through ReInsert), so GCC writes one copy of this inline
+// function, after the renderer's static initialiser as in the original.
+inline TResource *TUnk7F17F3F4::Remove(TResource *a_pNode, TBOOL a_bFlag)
+{
+    TResource &node = *a_pNode;
+    TNodeTree<TResource> *nodeRoot = node.Tree();
+    if (nodeRoot != TNULL) {
+        if (nodeRoot != this)
+            return &node;
+        m_Count -= 1;
+    }
+    if (a_bFlag == TTRUE) {
+        // Move the children of the node to its parent (or to the root).
+        while (node.Child() != TNULL) {
+            TResource *pNewParent =
+                ((node.Tree() ? node.Tree()->GetRoot() : TNULL) == node.Parent()) ? TNULL : node.Parent();
+            TResource *pAttached = node.Child();
+            ReInsert(pNewParent, pAttached);
+        }
+    }
+    TResource *pParent = node.m_Parent;
+    if (pParent != TNULL) {
+        if (pParent->Child() == &node) {
+            if (node.Next() == &node)
+                pParent->m_Child = TNULL;
+            else
+                pParent->m_Child = node.Next();
+        }
+        node.m_Parent = TNULL;
+    }
+    node.m_Prev->m_Next = node.m_Next;
+    node.m_Next->m_Prev = node.m_Prev;
+    // As in TNodeTree<T>::Remove, m_Next is stored through the node's base.
+    TNode *pNode = &node;
+    pNode->m_Next = &node;
+    node.m_Prev = &node;
+    node.m_Tree = TNULL;
+    return &node;
+}
+
+// The resource tree's destructor (it deletes the whole tree through
+// TNodeTree::DeleteRecurse). Defined after TRenderInterface so that
+// its unit writes DeleteRecurse after the class's inline
+// virtual functions, as the original does: GCC keeps out-of-line copies of
+// inline functions in the order their bodies were first compiled.
+inline TUnk7F17F3F4::~TUnk7F17F3F4()
+{
+}
 
 #endif

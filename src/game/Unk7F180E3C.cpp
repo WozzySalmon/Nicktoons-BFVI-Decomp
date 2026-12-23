@@ -7,16 +7,6 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TRenderInterface.h"
 
-class TRenderContext {
-public:
-    virtual ~TRenderContext();
-    virtual void SetModelViewMatrix(const TMatrix44 &a_rcMatrix);
-    virtual void SetWorldViewMatrix(const TMatrix44 &a_rcMatrix);
-    virtual void Update() = 0;
-
-    TUINT8 m_aUnk[0x3c8];
-};
-
 // TQuaternion's identity (in game/Unk7F16E1F4.cpp).
 extern const TQuaternion lbl_800CFE40 __asm__("lbl_800CFE40");
 

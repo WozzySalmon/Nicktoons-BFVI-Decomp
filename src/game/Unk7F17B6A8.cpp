@@ -7,6 +7,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TModel.h"
 #include "toshi/TIndexFactoryResourceInterface.h"
+#include "toshi/TRenderInterface.h"
 
 TDEFINE_CLASS_NORUNTIME(TIndexFactoryResourceInterface, TResource, 0x10000, 1);
 
@@ -14,94 +15,6 @@ class TModelInstance;
 class TRenderInterface;
 
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
-
-class TRenderContext {
-public:
-    struct VIEWPORTPARAMS {
-        TFLOAT fX;
-        TFLOAT fY;
-        TFLOAT fWidth;
-        TFLOAT fHeight;
-        TFLOAT fMinZ;
-        TFLOAT fMaxZ;
-    };
-
-    struct PROJECTIONPARAMS {
-        struct FLOATPAIR {
-            TFLOAT x;
-            TFLOAT y;
-        };
-
-        FLOATPAIR m_Centre; // 0x0
-        FLOATPAIR m_Proj;   // 0x8
-        TFLOAT m_fNearClip; // 0x10
-        TFLOAT m_fFarClip;  // 0x14
-        TFLOAT m_fUnk18;    // 0x18
-    };
-
-    virtual ~TRenderContext();
-    virtual void SetModelViewMatrix(const TMatrix44 &a_rMatrix);
-    virtual void SetWorldViewMatrix(const TMatrix44 &a_rMatrix);
-    virtual void Update() = 0;
-
-    const VIEWPORTPARAMS &GetViewportParams() const { return m_oParams; }
-    const PROJECTIONPARAMS &GetProjectionParams() const { return m_ProjParams; }
-    void SetProjectionParams(const PROJECTIONPARAMS &a_rParams) __asm__("fn_7F17E114");
-    void SetCameraMode(TINT a_eMode) __asm__("SetCameraMode__14TRenderContexti");
-
-    TRenderInterface *m_pRenderer; // 0x0
-    TUINT32 m_eFlags;              // 0x4
-    TUINT32 m_uiClipFlags;         // 0x8
-    TINT m_iUnkClip;               // 0xC
-    TINT m_eCameraMode;            // 0x10
-    VIEWPORTPARAMS m_oParams;      // 0x14
-    PROJECTIONPARAMS m_ProjParams; // 0x2C
-    TUINT8 m_aUnk48[0x3C8 - 0x48]; // 0x48..0x3C7
-};
-
-class TRenderInterface : public TObject {
-public:
-    virtual TBOOL CreateDisplay(const void *a_pParams) = 0;
-    virtual TBOOL DestroyDisplay() = 0;
-    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;
-    virtual TBOOL BeginScene() = 0;
-    virtual TBOOL EndScene() = 0;
-    virtual void *GetCurrentDevice() = 0;
-    virtual void *GetCurrentDisplayParams() = 0;
-    virtual TBOOL Create() = 0;
-    virtual TBOOL Destroy() = 0;
-    virtual void RenderIndexPrimitive(TINT a_eType, TINT a_iNumVertices, TINT a_iNumPrimitives, TINT a_pIndices,
-                                      TINT a_pVertices, TINT a_iVertexStride) = 0;
-    virtual void DumpStats() = 0;
-    virtual void GetScreenOffset(TVector2 &a_rVec) = 0;
-    virtual void SetScreenOffset(const TVector2 &a_rVec) = 0;
-    virtual TFLOAT GetScreenAspectRatio() = 0;
-    virtual TFLOAT GetPixelAspectRatio() = 0;
-    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio) = 0;
-    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat) = 0;
-    virtual TBOOL Supports32BitTextures() = 0;
-    virtual TRenderContext *CreateRenderContext() = 0;
-    virtual void *CreateCapture() = 0;
-    virtual void DestroyCapture(void *a_pCapture) = 0;
-    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) = 0;
-    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) = 0;
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) = 0;
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual void OnInitializationFailureDevice() = 0;
-    virtual void OnInitializationFailureDisplay() = 0;
-    virtual void CreateDebugText() = 0;
-    virtual void DestroyDebugText() = 0;
-    virtual TBOOL CreateSystemResources() = 0;
-    virtual void DestroySystemResources() = 0;
-
-    TRenderContext *GetCurrentContext() __asm__("fn_7F17F1D0");
-
-    static TRenderInterface *GetSingleton() { return ms_pSingleton; }
-
-    static TRenderInterface *ms_pSingleton __asm__("lbl_80136944");
-};
 
 class TUnk7F17BC10 {
 public:

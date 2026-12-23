@@ -7,71 +7,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TOrderTable.h"
-
-class TRenderContext;
-class TRenderDisplayMode;
-class TRenderDevice;
-class TVector2;
-
-class TRenderInterface : public TObject {
-public:
-    struct DisplayParams;
-
-    TRenderInterface() __asm__("fn_7F17E6A0");
-    virtual ~TRenderInterface();
-
-    virtual TINT CreateDisplay(const DisplayParams *a_pParams) = 0;
-    virtual TINT DestroyDisplay() __asm__("fn_7F17EBD4");
-    virtual TINT Update(TFLOAT a_fDeltaTime) __asm__("fn_7F17EBE4");
-    virtual TINT BeginScene() __asm__("fn_7F17EC08");
-    virtual TINT EndScene() __asm__("EndScene__16TRenderInterface");
-    virtual TRenderDevice *GetCurrentDevice() = 0;
-    virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0;
-    virtual TINT Create() __asm__("fn_7F17EAC4");
-    virtual TINT Destroy() __asm__("fn_7F17EB30");
-    virtual void RenderIndexPrimitive(TINT, TINT, TINT, TINT, TINT, TINT) __asm__("RenderIndexPrimitive__16TRenderInterfaceiiiiii");
-    virtual void DumpStats() __asm__("DumpStats__16TRenderInterface");
-    virtual void GetScreenOffset(TVector2 &a_rOffset) __asm__("fn_7F17F210");
-    virtual void SetScreenOffset(const TVector2 &a_rcOffset) __asm__("fn_7F17F224");
-    virtual TFLOAT GetScreenAspectRatio() __asm__("fn_7F17F2E4");
-    virtual TFLOAT GetPixelAspectRatio() __asm__("fn_7F17F2F0");
-    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fRatio) __asm__("fn_7F17F2FC");
-    virtual TBOOL IsTextureFormatSupported(TINT a_eFormat) __asm__("fn_7F17F304");
-    virtual TBOOL Supports32BitTextures() __asm__("fn_7F17F30C");
-    virtual TRenderContext *CreateRenderContext() = 0;
-    virtual void *CreateCapture() = 0;
-    virtual void DestroyCapture(void *a_pCapture) = 0;
-    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F17F314");
-    virtual void SetLightColourMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F17F380");
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("ConnectDefaultViewportHandlers__16TRenderInterfacePv");
-    virtual void *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual void *CreateModel(void *a_pUnk, TINT a_iUnk) = 0;
-    virtual void *CreateModelTRB(void *a_pTRB, TINT a_iUnk) = 0;
-    virtual void OnInitializationFailureDevice() __asm__("OnInitializationFailureDevice__16TRenderInterface");
-    virtual void OnInitializationFailureDisplay() __asm__("OnInitializationFailureDisplay__16TRenderInterface");
-    virtual void CreateDebugText() = 0;
-    virtual void DestroyDebugText() = 0;
-    virtual TBOOL CreateSystemResources() __asm__("CreateSystemResources__16TRenderInterface");
-    virtual void DestroySystemResources() __asm__("fn_7F17EBB4");
-
-    TBOOL IsCreated() __asm__("IsCreated__16TRenderInterface");
-    TBOOL IsDisplayCreated() __asm__("IsDisplayCreated__16TRenderInterface");
-    void FlushDyingResources() __asm__("fn_7F17EEDC");
-
-    TUINT8 m_aUnk04[0x8];
-    TBOOL m_bInScene;        // 0xC
-    TBOOL m_bCreated;        // 0x10
-    TBOOL m_bDisplayCreated; // 0x14
-    TUINT8 m_aUnk18[0x150];
-    TUINT8 m_aUnk168[0xC];   // 0x168: the BeginScene emitter
-    TUINT8 m_aUnk174[0xC];   // 0x174: the EndScene emitter
-    TUINT8 m_aUnk180[0x510];
-
-    TGenericEmitter &GetBeginSceneEmitter() { return *(TGenericEmitter *)m_aUnk168; }
-    TGenericEmitter &GetEndSceneEmitter() { return *(TGenericEmitter *)m_aUnk174; }
-
-    static TClass ms_oClass;
-};
+#include "toshi/TRenderInterface.h"
 
 struct TRenderGCMode {
     TRenderGCMode() : m_ui00(640), m_ui04(480), m_ui08(32), m_ui0C(0), m_ui10(1) {}
@@ -111,9 +47,9 @@ public:
     virtual void *CreateCapture();
     virtual void DestroyCapture(void *a_pCapture);
     virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
-    virtual void *CreateModel(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F1853F8");
-    virtual void *CreateModel(void *a_pUnk, TINT a_iUnk);
-    virtual void *CreateModelTRB(void *a_pTRB, TINT a_iUnk);
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F1853F8");
+    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
     virtual void CreateDebugText();
     virtual void DestroyDebugText();
     void Unk7F18522C();
@@ -122,48 +58,6 @@ public:
     TRenderGCMode m_oMode690;     // 0x690
     TUnk7F1869B0 *m_pUnk6A4;      // 0x6A4
     TGenericDList m_oOrderTables; // 0x6A8
-};
-
-class TRenderContext {
-public:
-    struct VIEWPORTPARAMS {
-        TFLOAT fX;
-        TFLOAT fY;
-        TFLOAT fWidth;
-        TFLOAT fHeight;
-        TFLOAT fMinZ;
-        TFLOAT fMaxZ;
-    };
-
-    struct PROJECTIONPARAMS {
-        struct FLOATPAIR {
-            TFLOAT x;
-            TFLOAT y;
-        };
-
-        FLOATPAIR m_Centre;
-        FLOATPAIR m_Proj;
-        TFLOAT m_fNearClip;
-        TFLOAT m_fFarClip;
-    };
-
-    enum { NUM_PLANES = 6 };
-
-    TRenderContext(TRenderInterface *a_pRenderer) __asm__("fn_7F17DBBC");
-    virtual ~TRenderContext();
-    virtual void SetModelViewMatrix(const void *a_pMatrix) __asm__("fn_7F17DF54");
-    virtual void SetWorldViewMatrix(const void *a_pMatrix) __asm__("fn_7F17DFDC");
-    virtual void Update() = 0;
-
-    TBOOL IsDirty() __asm__("fn_7F17E1D0");
-
-    TUINT8 m_aUnk00[0x10];
-    TINT m_eCameraMode; // 0x10
-    VIEWPORTPARAMS m_oParams;
-    PROJECTIONPARAMS m_ProjParams;
-    TUINT8 m_aUnk44[0x16C];
-    TPlane m_aFrustumPlanes[NUM_PLANES];
-    TUINT8 m_aUnk210[0x1B8];
 };
 
 class TUnk7F2B3F60 : public TRenderContext {
@@ -360,7 +254,7 @@ TINT TRenderGCInterface::BeginScene()
         m_bInScene = TTRUE;
         lbl_80135750 = 1;
         TUnk7F18524CEvent oEvent;
-        GetBeginSceneEmitter().Throw(&oEvent);
+        m_BeginSceneEmitter.Throw(&oEvent);
         fn_8004256C();
     }
     return 1;
@@ -369,7 +263,7 @@ TINT TRenderGCInterface::BeginScene()
 TINT TRenderGCInterface::EndScene()
 {
     TUnk7F18524CEvent oEvent;
-    GetEndSceneEmitter().Throw(&oEvent);
+    m_EndSceneEmitter.Throw(&oEvent);
     fn_80042684();
     m_bInScene = TFALSE;
     TRenderInterface::EndScene();
@@ -405,24 +299,24 @@ void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
     TRenderInterface::ConnectDefaultViewportHandlers(a_pViewport);
 }
 
-void *TRenderGCInterface::CreateModel(void *a_pUnk, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
 {
     TUnk7F192660 *pModel = new TUnk7F192660();
     if (!pModel->Unk2(a_pUnk, a_iUnk)) {
         pModel->Unk3();
         pModel = TNULL;
     }
-    return pModel;
+    return (TModel *)pModel;
 }
 
-void *TRenderGCInterface::CreateModelTRB(void *a_pTRB, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
 {
     TUnk7F192660 *pModel = new TUnk7F192660();
-    if (!pModel->Unk7F1927B4(a_pTRB, a_iUnk)) {
+    if (!pModel->Unk7F1927B4((void *)a_szName, a_iUnk)) {
         pModel->Unk3();
         pModel = TNULL;
     }
-    return pModel;
+    return (TModel *)pModel;
 }
 
 void TRenderGCInterface::CreateDebugText() {}

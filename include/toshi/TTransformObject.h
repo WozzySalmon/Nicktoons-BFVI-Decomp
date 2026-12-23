@@ -17,7 +17,7 @@ public:
     TMatrix44 *Pop() __asm__("fn_7F030DDC");
     void Unk7F055528();
     void Unk7F055548(const TMatrix44 &a_rMatrix);
-    TBOOL IsEmpty() __asm__("fn_7F17F238");
+    TBOOL IsEmpty();
 
     TINT m_iTop;               // 0x0
     TUINT8 m_aUnk04[0xC];      // 0x4

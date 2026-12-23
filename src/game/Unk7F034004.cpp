@@ -12,6 +12,7 @@
 #include "game/TUnk7F18585C.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TRenderPacket.h"
+#include "toshi/TRenderContext.h"
 
 class TRegMaterial;
 class TRenderContext;
@@ -172,12 +173,6 @@ public:
 class TRegMaterial {
 public:
     TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("AddRenderPacket__12TRegMaterialP5TMesh");
-};
-
-class TRenderContext {
-public:
-    TUINT8 m_aUnk00[0x50];     // 0x00
-    TMatrix44 m_oModelViewMatrix; // 0x50
 };
 
 struct TUnk30 {

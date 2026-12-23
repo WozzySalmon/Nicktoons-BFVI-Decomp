@@ -575,11 +575,11 @@ void TSkeletonInstance::UpdateTime(TFLOAT a_fDeltaTime)
 
     if (m_eFlags & FLAGS_UPDATE_STATE) {
         m_eFlags &= ~FLAGS_UPDATE_STATE;
-        UpdateState();
+        UpdateState(TFALSE);
     }
 }
 
-void TSkeletonInstance::UpdateState()
+void TSkeletonInstance::UpdateState(TBOOL a_bUnk)
 {
     if (m_BaseAnimations.IsEmpty() && m_OverlayAnimations.IsEmpty())
         return;
