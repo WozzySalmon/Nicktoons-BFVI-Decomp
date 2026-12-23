@@ -30,7 +30,7 @@ struct AEnemyTypeData {
     TINT m_iIdleType;           // 0x68
     TINT m_iAttackType;         // 0x6C
     TINT m_iAttackedType;       // 0x70
-    TFLOAT m_fUnk74;
+    TFLOAT m_fFidgetFreq;       // 0x74
     TINT m_iAttackDamage;       // 0x78
     TINT m_iAttackRecoil;       // 0x7C
 };

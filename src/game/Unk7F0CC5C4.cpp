@@ -47,7 +47,7 @@ extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 
 AEnemy::AEnemy()
-    : m_uiEnemyFlags(0), m_fUnk174(0.0f), m_iUnk178(0), m_vJump(TVector4::VEC_ZERO), m_fJumpTime(0.0f), m_fFallTime(0.0f),
+    : m_uiEnemyFlags(0), m_fUnk174(0.0f), m_pUnk178(TNULL), m_vJump(TVector4::VEC_ZERO), m_fJumpTime(0.0f), m_fFallTime(0.0f),
       m_fClosestEnemyDist(g_fMaxFloat), m_iPickupType(0), m_iNumPickups(1), m_fActiveTime(0.0f), m_pTrigger(TNULL), m_pPath(TNULL),
       m_iPathStart(-1), m_iPathPoint(-1), m_bPathLoops(TFALSE), m_oShadow(TFALSE, 1.0f)
 {
@@ -98,7 +98,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         GetBehaviour()->Unk7F0C4B90();
         GetSchedule()->Unk7F0C4B90();
         Unk7F0CC408()->Unk7F0C4B90();
-        m_iUnk178 = 0;
+        m_pUnk178 = TNULL;
     }
 }
 

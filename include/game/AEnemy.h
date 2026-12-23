@@ -164,7 +164,7 @@ public:
 
     TUINT m_uiEnemyFlags;                // 0x170
     TFLOAT m_fUnk174;
-    TINT m_iUnk178;
+    ABaseEntity *m_pUnk178;              // 0x178: what it comes out of
     TVector4 m_vJump;                    // 0x180: the speed of its jump
     TFLOAT m_fJumpTime;                  // 0x190
     TFLOAT m_fFallTime;                  // 0x194

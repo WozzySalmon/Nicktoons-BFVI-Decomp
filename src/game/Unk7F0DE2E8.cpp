@@ -1,6 +1,5 @@
 // Unit 0x7F0DE2E8-0x7F0DF6CC: ARockMonster.
 #include <new>
-#include "toshi/TTextureNames.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityModelComponent.h"
 #include "game/APathfindingComponent.h"
