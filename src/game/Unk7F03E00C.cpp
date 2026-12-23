@@ -6,9 +6,8 @@
 #include "toshi/TString8.h"
 #include "game/AGameState.h"
 #include "game/TUnk80135098.h"
-#include "game/TUnk7F13B6EC.h"
+#include "game/GameWorld.h"
 #include "game/TUnkStateMgr.h"
-
 
 class AScriptedCamera {
 public:
@@ -26,44 +25,6 @@ public:
     AScriptedCamera *m_pCamera;
 };
 
-class TUnk7F0C54F4 {
-public:
-    void Unk7F0C54F4(TINT a_iUnk, TFLOAT a_fDelta) __asm__("fn_7F0C54F4");
-};
-
-class TUnk7F10E558 {
-public:
-    void Unk7F10E558(TFLOAT a_fDelta) __asm__("fn_7F10E558");
-};
-
-class TUnk7F15EB28 {
-public:
-    void Unk7F15EB28(TFLOAT a_fDelta) __asm__("fn_7F15EB28");
-};
-
-class TUnk7F15560Prefix {
-public:
-    TUINT8 m_aUnk[0x354];
-};
-
-class TUnk80135560 : public TUnk7F15560Prefix {
-public:
-    void Unk7F0D7094(TINT a_iUnk) __asm__("fn_7F0D7094");
-    virtual void Unk0();
-    virtual void Unk1();
-    virtual void Unk2(TFLOAT a_fDelta);
-};
-
-class TUnk7F090230 {
-public:
-    void Unk7F090230(TFLOAT a_fDelta) __asm__("fn_7F090230");
-};
-
-class TUnk7F14500C {
-public:
-    void Unk7F14500C(TFLOAT a_fDelta) __asm__("Unk7F14500C__12TUnk7F144F04f");
-};
-
 class TUnk7F02218C {
 public:
     void Unk7F02218C(TFLOAT a_fDelta) __asm__("fn_7F02218C");
@@ -77,13 +38,6 @@ public:
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F0C54F4 *lbl_8013552C __asm__("lbl_8013552C");
-extern TUnk7F10E558 *lbl_8013558C __asm__("lbl_8013558C");
-extern TUnk7F15EB28 *lbl_80135630 __asm__("lbl_80135630");
-extern TUnk80135560 *lbl_80135560 __asm__("lbl_80135560");
-extern TUnk7F090230 *lbl_8013530C __asm__("lbl_8013530C");
-extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
-extern TUnk7F14500C *lbl_801355BC __asm__("lbl_801355BC");
 extern TUnk7F02218C *lbl_801350F0 __asm__("lbl_801350F0");
 extern TUnk7F1353C8Global *lbl_80135248 __asm__("lbl_80135248");
 
@@ -113,7 +67,6 @@ extern TINT lbl_80135764 __asm__("lbl_80135764");
 void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 
 TDEFINE_CLASS(AFlythroughState, AGameState, 0x10000, 4);
-
 
 AFlythroughState::AFlythroughState(const TCHAR *a_szAnimation)
     : m_oAnimation(a_szAnimation), m_iState(0), m_iUnk3C(0)

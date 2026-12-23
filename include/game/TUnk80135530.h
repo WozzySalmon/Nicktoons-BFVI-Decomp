@@ -13,6 +13,11 @@ struct TUnk7F0C4B38Result {
     TFLOAT m_fDistance;
 };
 
+inline TUnk7F0C4B38Result &TUnk7F0C4B38ResultAt(TUnk7F0C4B38Result *a_pResults, TUINT32 a_uiIndex)
+{
+    return *(TUnk7F0C4B38Result *)(a_uiIndex * sizeof(TUnk7F0C4B38Result) + (TUINT)a_pResults);
+}
+
 // The object at lbl_80135530: the level's entities.
 class TUnk80135530 {
 public:

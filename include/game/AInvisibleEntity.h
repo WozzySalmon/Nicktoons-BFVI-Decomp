@@ -54,6 +54,8 @@ public:
     virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
 
+    const TVector4 &GetPosition() const { return m_vUnk40; }
+
     // The transform at 0x10 (m_vUnk40 is its last row).
     TMatrix44 &GetMatrix() { return *(TMatrix44 *)(m_aUnk04 + 0xC); }
 

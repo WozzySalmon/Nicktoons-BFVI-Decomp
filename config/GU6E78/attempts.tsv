@@ -8019,3 +8019,26 @@ Unk03__24AProjectileTurretMissilePv	game/Unk7F15B498	7F15B648	claude	2026-12-22	
 Unk11__24AProjectileTurretMissile	game/Unk7F15B498	7F15B6EC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
 Unk04__24AProjectileTurretMissilef	game/Unk7F15B498	7F15B758	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
 Unk7F15B7CC__24AProjectileTurretMissile	game/Unk7F15B498	7F15B7CC	claude	2026-12-22	matched	written with shared projectile, hit and collision headers
+CreateTObject__17APlayerDeathState	game/Unk7F043448	7F043454	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+CreateTObjectInPlace__17APlayerDeathStatePv	game/Unk7F043448	7F043490	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+__17APlayerDeathStatef	game/Unk7F043448	7F0434C8	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+_._17APlayerDeathState	game/Unk7F043448	7F043530	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+OnInsertion__17APlayerDeathState	game/Unk7F043448	7F043580	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+OnRemoval__17APlayerDeathState	game/Unk7F043448	7F0435DC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+OnUpdate__17APlayerDeathStatef	game/Unk7F043448	7F043620	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F045AFC__17APlayerDeathState	game/Unk7F043448	7F0438C4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F045B04__17APlayerDeathState	game/Unk7F043448	7F0438CC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F045B0C__17APlayerDeathState	game/Unk7F043448	7F0438D4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F0C23A4__11APropVolumeP12TUnk7F069E78	game/Unk7F12C6D0	7F12C7DC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F0C293C__11APropVolumePvP20TUnk7F0CVolumeEntity	game/Unk7F12C6D0	7F12C8D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+HandleEntityIO__11APropVolumeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12C6D0	7F12C9D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+__7AAIHint	game/Unk7F145D7C	7F145DEC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+_._7AAIHint	game/Unk7F145D7C	7F145E50	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F0C27F4__7AAIHint	game/Unk7F145D7C	7F145EA0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F0C23A4__7AAIHintP12TUnk7F069E78	game/Unk7F145D7C	7F145EA4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+GetAnimation__C7AAIHint	game/Unk7F145D7C	7F1460CC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk7F1460D4__7AAIHint	game/Unk7F145D7C	7F1460D4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+HandleEntityIO__7AAIHintP11ABaseEntityRC15AEntityIOPacket	game/Unk7F145D7C	7F1460F8	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+GetPosition__7AAIHint	game/Unk7F145D7C	7F146154	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk06__18AProjectileSeedPodPv	game/Unk7F15AB5C	7F15AC88	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+Unk08__18AProjectileSeedPodPv	game/Unk7F15AB5C	7F15AF70	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers

@@ -12,9 +12,9 @@ public:
     virtual void vfn_7F15CD84() __asm__("fn_7F15CD84");
     virtual void vfn_7F15CF50() __asm__("fn_7F15CF50");
     virtual void vfn_7F15D2D4() __asm__("fn_7F15D2D4");
-    virtual void vfn_7F15AC88() __asm__("fn_7F15AC88");
+    virtual void vfn_7F15AC88() __asm__("Unk06__18AProjectileSeedPodPv");
     virtual void vfn_7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void vfn_7F15AF70() __asm__("fn_7F15AF70");
+    virtual void vfn_7F15AF70() __asm__("Unk08__18AProjectileSeedPodPv");
     virtual void vfn_7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
     virtual void vfn_7F15D5C0() __asm__("fn_7F15D5C0");
 

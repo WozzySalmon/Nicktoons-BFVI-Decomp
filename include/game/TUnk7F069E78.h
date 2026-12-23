@@ -21,6 +21,9 @@ public:
     };
 
     TBOOL Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName);
+    // Like the ones below, for values that may be missing.
+    TBOOL Unk7F0C908C(TINT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C908C");
+    TBOOL Unk7F0C90CC(TBOOL *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90CC");
     TBOOL Unk7F0C90AC(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90AC");
     TBOOL Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName);
     TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);

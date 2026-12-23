@@ -10,11 +10,13 @@ class APlayerEntity;
 struct TUnk7F10E2B8Player {
     TUINT8 m_aUnk00[0x8];
     TUnk80135098::TUnk138 m_oController; // 0x8
+    APlayerEntity *m_pPlayer;            // 0x10
 };
 
 // The object at lbl_8013558C: the players.
 class TUnk8013558C {
 public:
+    void Unk7F10E558(TFLOAT a_fDeltaTime) __asm__("fn_7F10E558");
     void Unk7F10E048() __asm__("fn_7F10E048");
     TUnk7F10E2B8Player *Unk7F10E2B8(TINT a_iPlayer) __asm__("fn_7F10E2B8");
     // The players' entities, TNULL for those not playing.

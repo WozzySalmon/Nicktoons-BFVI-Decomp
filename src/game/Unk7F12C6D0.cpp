@@ -1,66 +1,44 @@
+// Unit 0x7F12C6D0-0x7F12CCEC: APropVolume, a box that blocks or hurts what
+// touches it.
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/AEntityIOPacket.h"
 #include "game/AInvisibleEntity.h"
+#include "game/TUnk7F069E78.h"
 #include "game/TUnk7F0C9A40Target.h"
 #include "game/TUnk7F0CFlags.h"
+#include "game/TUnk7F1636E4.h"
 
-class TUnk7F069E78 {
-public:
-    void Unk7F0C8EF8(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__12TUnk7F069E78PiPCc");
-    void Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8D90__12TUnk7F069E78PiPCc");
-};
-
+// The entity that touches it.
 class TUnk7F0CVolumeEntity {
 public:
+    const TVector4 &GetPosition() const { return m_vUnk40; }
+
     TUINT8 m_aUnk00[0x40];
     TVector4 m_vUnk40;
 };
 
-struct TUnk7F0CVolumeEventData {
-    TVector4 m_vUnk00;
-    TVector4 m_vUnk10;
+// What packet 3 carries.
+struct TUnk7F12C9D0Touch {
+    TVector4 m_vPosition; // 0x0
+    TVector4 m_vNormal;   // 0x10
 };
 
-struct TUnk7F0CVolumePayload {
-    TINT m_iUnk00;
-    TINT m_aUnk04[3];
-    TVector4 m_vUnk10;
-    TINT m_iUnk20;
-    TINT m_iUnk24;
-    TINT m_aUnk28[2];
-    TVector4 m_vUnk30;
-    TINT m_iUnk40;
-    TUINT8 m_aUnk44[0x0c];
-};
-
-extern "C" {
-    extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-    extern TFLOAT lbl_80136C44;
-}
-
-void VectorNormaliseXZ(TVector4 *a_pVec) __asm__("NormaliseXZ__8TVector4");
-void VectorMultiply(TVector4 *a_pOut, const TVector4 *a_pVec, TFLOAT a_fScalar) __asm__("Multiply__8TVector4RC8TVector4f");
-TUnk7F0CVolumePayload fn_7F1636E4(TINT a_iUnk, TUnk7F0CVolumeEventData *a_pData, TINT a_iDamage,
-                                 TINT a_iRecoil, const TVector4 &a_rcDirection, TINT a_iLast) __asm__("fn_7F1636E4");
-
-inline TVector4 ScaleVector(const TVector4 &a_rcVec, TFLOAT a_fScalar)
-{
-    TVector4 vResult;
-    VectorMultiply(&vResult, &a_rcVec, a_fScalar);
-    return vResult;
-}
+extern TFLOAT lbl_80136C44;
 
 class APropVolume : public AInvisibleEntity {
     TDECLARE_CLASS();
 
 public:
-    APropVolume() __asm__("fn_7F12C740");
+    APropVolume();
     virtual ~APropVolume();
 
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps) __asm__("fn_7F12C7DC");
-    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("fn_7F12C9D0");
-    virtual TVector4 Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity) __asm__("fn_7F12C8D0");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProps);
+    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    virtual TVector4 Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity);
+
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TINT m_iUnkA0; // 0xa0
     TINT m_iUnkA4; // 0xa4
@@ -113,21 +91,18 @@ void APropVolume::Unk7F0C23A4(TUnk7F069E78 *a_pProps)
 TVector4 APropVolume::Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity)
 {
     if (m_iUnkAC == 1) {
-        TVector4 vDirection(a_pEntity->m_vUnk40.x - m_vUnk40.x,
-                            a_pEntity->m_vUnk40.y - m_vUnk40.y,
-                            a_pEntity->m_vUnk40.z - m_vUnk40.z,
-                            a_pEntity->m_vUnk40.w);
-        VectorNormaliseXZ(&vDirection);
-        return ScaleVector(vDirection, 4.5f);
+        TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
+        vDirection.NormaliseXZ();
+        return vDirection * 4.5f;
     }
-    return lbl_800CFFF0;
+    return TVector4::VEC_ZERO;
 }
 
 void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     AInvisibleEntity *pSender = (AInvisibleEntity *)a_pEntity;
     if (a_rPacket.m_iUnk0 == 3) {
-        TUnk7F0CVolumeEventData *pData = (TUnk7F0CVolumeEventData *)a_rPacket.m_pUnk4;
+        TUnk7F12C9D0Touch *pTouch = (TUnk7F12C9D0Touch *)a_rPacket.m_pUnk4;
         if (m_iUnkAC == 0) {
             return;
         }
@@ -145,17 +120,15 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             }
         }
         TVector4 vDirection;
-        if (!(-pData->m_vUnk10.y >= lbl_80136C44)) {
-            vDirection = pData->m_vUnk10;
+        if (!(-pTouch->m_vNormal.y >= lbl_80136C44)) {
+            vDirection = pTouch->m_vNormal;
         } else {
-            vDirection = pData->m_vUnk00 - m_vUnk40;
+            vDirection = pTouch->m_vPosition - GetPosition();
         }
-        VectorNormaliseXZ(&vDirection);
-        TUnk7F0CVolumePayload payload = fn_7F1636E4(0, pData, m_iUnkB0, m_iUnkB4, vDirection, 0);
-        AEntityIOPacket event;
-        event.m_iUnk0 = 7;
-        event.m_pUnk4 = &payload;
-        pSender->HandleEntityIO((ABaseEntity *)this, event);
+        vDirection.NormaliseXZ();
+        TUnk7F1636E4 oHit(0, &pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
+        AEntityIOPacket oPacket(7, &oHit);
+        pSender->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
     } else if (a_rPacket.m_iUnk0 == 1) {
         if (m_iUnkA4 != 0) {
             m_iUnkAC ^= 1;
@@ -163,11 +136,11 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
         if (m_iUnkA0 != 0) {
             m_iUnkA8 ^= 1;
         }
-        TINT iUnkAC = m_iUnkAC;
-        if (m_iUnkA8 != 0 || iUnkAC != 0) {
+        if (m_iUnkA8 != 0 || m_iUnkAC != 0)
             Unk7F0C9A40()->m_iUnk8C = -1;
-        } else {
-            Unk7F0C9A40()->m_iUnk8C = iUnkAC;
-        }
+        else
+            Unk7F0C9A40()->m_iUnk8C = 0;
     }
 }
+
+TFLOAT APropVolume::UnkStripped() { return -1.0f; }
