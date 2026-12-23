@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
+#include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F0CB7D4.h"
 
 class APropBonusLevelFinish : public AInvisibleEntity, public TUnk7F0CB7D4 {
@@ -21,13 +22,6 @@ public:
     TINT m_iUnkB4;    // 0xB4
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
-
-class TUnk801354FC {
-public:
-    void Unk7F0AFD6C(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0AFD6C");
-};
-
-extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
 
 TClass *APropBonusLevelFinish::GetClass() const { return &ms_oClass; }
 TObject *APropBonusLevelFinish::CreateTObject() { return (TObject *)new APropBonusLevelFinish(); }

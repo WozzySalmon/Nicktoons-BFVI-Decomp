@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK80135224_H
 #define GAME_TUNK80135224_H
 
-#include "toshi/Defines.h"
+#include "toshi/TVector2.h"
 
 class TUnk7F18BD34;
 
@@ -35,7 +35,15 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk894;          // 0x894
     TUINT8 m_aUnk898[0x8E4 - 0x898];
     TFLOAT m_fUnk8E4;          // 0x8E4
-    TUINT8 m_aUnk8E8[0x970 - 0x8E8];
+    TUINT8 m_aUnk8E8[0x8];
+    TVector2 m_avUnk8F0[7];    // 0x8F0: where the parts of the bonus levels' result
+    TUINT8 m_aUnk928[0x10];    // screens go
+    TFLOAT m_fUnk938;          // 0x938: the size of the result screens' box
+    TFLOAT m_fUnk93C;          // 0x93C
+    TVector2 m_avUnk940[4];    // 0x940
+    TUINT8 m_aUnk960[0x8];
+    TFLOAT m_fUnk968;          // 0x968: where it goes with one player
+    TFLOAT m_fUnk96C;          // 0x96C
     TFLOAT m_fUnk970;          // 0x970: the bonus timer's text scale
     TUINT8 m_aUnk974[0x9C4 - 0x974];
     TFLOAT m_fUnk9C4;          // 0x9C4: the autosave text's distance from the right,

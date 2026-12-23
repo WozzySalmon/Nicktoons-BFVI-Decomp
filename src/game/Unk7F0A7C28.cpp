@@ -6,22 +6,16 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F021D00.h"
 #include "game/TUnk7F00A754.h"
 #include "game/SaveLoad.h"
 #include "game/TUnk7F005200.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"
 
-class TUnk7F021D00 {
-public:
-    void Unk7F021CD0(TINT a_iValue) __asm__("fn_7F021CD0");
-};
-
 extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 
 extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
-
-extern TUnk7F021D00 *lbl_801350EC __asm__("lbl_801350EC");
 
 void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");
 

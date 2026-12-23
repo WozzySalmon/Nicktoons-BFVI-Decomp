@@ -5,6 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
 #include "game/ABaseMenuState.h"
+#include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
@@ -37,13 +38,6 @@ extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
-
-class TUnk801354FC {
-public:
-    void Unk7F0AFE6C() __asm__("fn_7F0AFE6C");
-};
-
-extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelFailMenuState, ABaseMenuState, 0x10000, 1);
 

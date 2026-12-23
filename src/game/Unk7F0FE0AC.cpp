@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMath.h"
+#include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk7F005200.h"
 #include "game/TUnk7F090D4C.h"
@@ -24,13 +25,6 @@ struct TUnk80135580 {
 };
 
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
-
-struct TUnk801354FC {
-    TUINT8 m_aUnk00[0x50];
-    TINT m_iUnk50;
-};
-
-extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
 
 extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 

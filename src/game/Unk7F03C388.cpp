@@ -7,6 +7,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AFXCompositionManager.h"
+#include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F086D6C.h"
 #include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
@@ -198,13 +199,6 @@ public:
     TUnk7F025AD4() __asm__("fn_7F025AD4");
 
     TUINT8 m_aUnk[0x10];
-};
-
-class TUnk7F0AF39C {
-public:
-    TUnk7F0AF39C() __asm__("fn_7F0AF39C");
-
-    TUINT8 m_aUnk[0xb40];
 };
 
 extern TUnk7F067140 *lbl_80135224;

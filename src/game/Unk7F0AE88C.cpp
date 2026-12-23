@@ -7,6 +7,7 @@
 #include "toshi/TStringManager.h"
 #include "game/APickupData.h"
 #include "game/GameWorld.h"
+#include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F0B070C.h"
 #include "game/TUnk7F005200.h"
 #include "game/TUnk7F004000.h"
@@ -117,48 +118,6 @@ void *TUnk7F0AED7C::Unk7F0AF374(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT1
 }
 
 extern TUnk80135080 *lbl_80135080 __asm__("lbl_80135080");
-
-struct TUnk7F0AF39CRecord {
-    TINT m_aiUnk[4];
-};
-
-struct TUnk7F0AF39CMain {
-    TINT m_iUnk;
-    TUnk7F0AF39CRecord m_aRecords[1];
-};
-
-class TUnk7F0AF39C {
-public:
-    void Unk7F0AF8CC(TFLOAT a_fValue) __asm__("fn_7F0AF8CC");
-    TFLOAT Unk7F0B0464(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B0464");
-    TBOOL Unk7F0B047C(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B047C");
-    void Unk7F0AF748(TINT a_iValue) __asm__("fn_7F0AF748");
-    void Unk7F0B0004() __asm__("fn_7F0B0004");
-    void Unk7F0B0324(ABaseMenuState *a_pState, TINT a_iValue) __asm__("fn_7F0B0324");
-    void Unk7F0B0604() __asm__("fn_7F0B0604");
-    void Unk7F0AFF8C() __asm__("fn_7F0AFF8C");
-    void Unk7F0AF5E8(const TCHAR *a_szPath) __asm__("fn_7F0AF5E8");
-    void Unk7F0AF6E4(TINT a_iIndex) __asm__("fn_7F0AF6E4");
-    TBOOL Unk7F0B04AC(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B04AC");
-    TINT Unk7F0B0518(TINT a_iCol) __asm__("fn_7F0B0518");
-    TBOOL Unk7F0B0590() __asm__("fn_7F0B0590");
-    void Unk7F0B036C() __asm__("fn_7F0B036C");
-
-    TUINT8 m_aUnk00[4];
-    TUnk7F005200 *m_pUnk04;
-    TTRB *m_pUnk08;
-    void *m_pMain0C;
-    TUnk7F0AF39CRecord *m_pUnk10;
-    TUINT8 m_aUnk14[0x24 - 0x14];
-    TINT m_iUnk24;
-    TINT m_iUnk28;
-    TFLOAT m_afUnk2C[2][3];
-    TFLOAT m_fUnk44;
-    TFLOAT m_fUnk48;
-    TUINT8 m_aUnk4C[8];
-    TINT m_iUnk54;
-    TUINT8 m_aUnk58[0xb40 - 0x58];
-};
 
 void TUnk7F0AF39C::Unk7F0AF8CC(TFLOAT a_fValue)
 {

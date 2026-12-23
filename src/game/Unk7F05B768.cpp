@@ -6,8 +6,10 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F18BD34.h"
 #include "game/TUnk7F0703CC.h"
+#include "game/TUnk7F021D00.h"
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/PoolBlocks.h"
 
@@ -27,25 +29,6 @@ public:
     TFLOAT m_fUnk1C0;
     TFLOAT m_fUnk1C4;
     TINT m_iUnk1C8;
-};
-
-class TUnk7F05CF7C {
-public:
-    TUnk7F05CF7C() __asm__("fn_7F05CF7C");
-    void Unk7F071F94(TINT a_iArg) __asm__("fn_7F071F94");
-    void Unk7F071FB8() __asm__("fn_7F071FB8");
-
-    TUINT8 m_aUnk[0x188];
-};
-
-class TUnk7F05CFEC {
-public:
-    void fn_7F05D2B0(TINT a_iArg) __asm__("fn_7F05D2B0");
-    void fn_7F05D1E8(TINT *a_p1, TINT *a_p2, TINT *a_p3, TFLOAT a_fValue) __asm__("fn_7F05D1E8");
-    void fn_7F05D0C4(TFLOAT a_fValue) __asm__("fn_7F05D0C4");
-
-    TUINT8 m_aUnk00[0x54];
-    TUnk7F05CF7C m_aUnk54[2];
 };
 
 class TUnk7F05D300 : public TUnk7F18BD34 {
@@ -162,12 +145,6 @@ public:
     TINT m_iUnk274C;
 };
 
-class TUnk7F021D00 {
-public:
-    TINT Unk7F021D80(TINT a_iIndex) __asm__("fn_7F021D80");
-    TINT Unk7F021D90(TINT a_iIndex) __asm__("fn_7F021D90");
-};
-
 class TUnk7F06Res {
 public:
     TUINT8 m_aUnk00[0x720];
@@ -187,7 +164,6 @@ public:
     TUnk7F06Res *m_pUnk58;
 };
 
-extern TUnk7F021D00 *lbl_801350EC __asm__("lbl_801350EC");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 
@@ -209,13 +185,6 @@ public:
 extern void fn_7F015A34(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015A34");
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-
-struct TUnk801354FC {
-    TUINT8 m_aUnk00[0x44];
-    TFLOAT m_fUnk44;
-};
-
-extern TUnk801354FC *lbl_801354FC __asm__("lbl_801354FC");
 
 void TUnk7F05B768::fn_7F05BAF0(TFLOAT a_fDelta)
 {
