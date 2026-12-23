@@ -30,10 +30,8 @@ public:
         a_rbNotUnique = TFALSE;
 
         while (iSearchStart <= iSearchEnd) {
-            // One pointer for both tests: the loop pass keeps it in a register.
-            T *pItems = Container::m_aItems;
             TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
-            TINT iSortResult = SortResults()(a_rcValue, pItems[iMiddle]);
+            TINT iSortResult = SortResults()(a_rcValue, Container::GetArray()[iMiddle]);
 
             if (iSortResult < 0) {
                 iSearchEnd = iMiddle - 1;
@@ -41,7 +39,7 @@ public:
                 iSearchStart = iMiddle + 1;
             } else {
                 // Skips the equal items, so the new one goes after them.
-                for (iMiddle++; iMiddle <= iSearchEnd && IsEqual(a_rcValue, pItems[iMiddle]); iMiddle++)
+                for (iMiddle++; iMiddle <= iSearchEnd && SortResults()(a_rcValue, Container::GetArray()[iMiddle]) == 0; iMiddle++)
                     ;
 
                 a_rbNotUnique = TTRUE;
@@ -51,10 +49,6 @@ public:
 
         return Iterator(this, iSearchStart);
     }
-
-    // Whether two items sort the same. (As a function of its own: written into
-    // the loop above, TUnk7F07E208::Unk7F080D24's list differs.)
-    static TBOOL IsEqual(const T &a_rcValue1, const T &a_rcValue2) { return SortResults()(a_rcValue1, a_rcValue2) == 0; }
 
     Iterator Push(const T &a_rValue)
     {
