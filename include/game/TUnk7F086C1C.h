@@ -3,12 +3,14 @@
 
 #include "toshi/Defines.h"
 
+class ABaseEntity;
 class TString8;
 class TUnk7F0A7A5C;
 
 class TUnk7F086C1C {
 public:
     void Unk7F08B2A8(const TString8 &a_rString) __asm__("fn_7F08B2A8");
+    void Unk7F0883C0(const TCHAR *a_szName, ABaseEntity *a_pEntity) __asm__("fn_7F0883C0");
     void Unk7F08B1D4(const TString8 &a_rString) __asm__("fn_7F08B1D4");
     TINT Unk7F0894AC(const TString8 &a_rString, TINT a_iValue) __asm__("fn_7F0894AC");
     void Unk7F089C1C(TINT a_iValue) __asm__("Unk7F089C1C__12TUnk7F086C1Ci");

@@ -5,6 +5,8 @@
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
+#include "toshi/TString8.h"
+#include "toshi/T2Map.h"
 #include "toshi/TVector4.h"
 
 class TUnk7F069E78;
@@ -29,7 +31,7 @@ public:
     virtual TFLOAT Unk7F0C27FC() __asm__("fn_7F0C27FC");
     virtual void Unk7F0C2808(TBOOL a_bValue) __asm__("fn_7F0C2808");
     virtual void Unk7F0EE530(const TVector4 &a_rVec) __asm__("fn_7F0C2838");
-    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
+    virtual void Unk7F0C2870(const TVector4 &a_rcFacing) __asm__("fn_7F0C2870");
     virtual void Unk7F0EE29C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
     virtual TINT Unk7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
     virtual TINT Unk7F0C2920() __asm__("Unk7F0C2920__11ABaseEntity");
@@ -51,35 +53,57 @@ public:
     virtual TINT Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+    virtual void Unk7F0C29BC(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void Unk7F0C29C0(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
 
-    const TVector4 &GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
-    const TVector4 &GetHalfSize() const { return m_oVec50; }
+    const TVector4 &GetPosition() const TSTRIPPED;
+    const TVector4 &GetHalfSize() const TSTRIPPED;
     // The entity's flags (their table is somewhere else). Read as a plain
     // number: through the struct ProDG schedules the code around it
     // differently from the original.
-    TUINT GetFlags() const { return *(TUINT *)m_pFlags; }
-    TBOOL IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
+    TUINT GetFlags() const TSTRIPPED;
+    TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
     // What its collision queries look for.
-    TINT GetCollisionMask() const { return m_iUnk60; }
+    TINT GetCollisionMask() const TSTRIPPED;
 
+    // Orders the entities' names (ignoring upper and lower case).
+    struct NameComparator {
+        static TINT Compare(const TString8 &a_rFirst, const TString8 &a_rSecond) { return a_rFirst.CompareNoCase(a_rSecond, -1); }
+    };
+    typedef T2Map<TString8, TINT, NameComparator> NameMap;
+
+    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
+    // Whether the state's animations have ended.
+    TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");
+    TBOOL Unk7F0C2228() __asm__("fn_7F0C2228");
+    void Unk7F0C2360() __asm__("fn_7F0C2360");
 
-    TINT16 m_iUnk0C;
-    TINT16 m_iUnk0E;
+    // The entities by their ID, and the IDs of the ones with a name.
+    static ABaseEntity *sm_EntityHash[1024] __asm__("lbl_8007C5F8");
+    static NameMap sm_oNameMap __asm__("lbl_800CD3E4");
+
+    TINT16 m_iUnk0C; // the state
+    TINT16 m_iUnk0E; // the ID
     TMatrix44 m_oMatrix;
     TVector4 m_oVec50;
     TINT m_iUnk60;
     TINT m_iUnk64;
     TFLOAT m_fUnk68;
-    TFLOAT m_fUnk6C;
+    TFLOAT m_fUnk6C; // how long it has been in the state
     TUnk7F0CFlags *m_pFlags;
-    void *m_pUnk74;
+    // The event that must have happened before it can be used.
+    TString8 *m_pUnk74;
     void *m_pUnk78;
     void *m_pUnk7C;
     TINT m_iUnk80;
     TUINT8 m_aUnk84[0xc];
 };
+
+inline const TVector4 &ABaseEntity::GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
+inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
+inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
+inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
+inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
 
 #endif

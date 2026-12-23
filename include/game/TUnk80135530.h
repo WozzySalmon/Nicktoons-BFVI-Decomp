@@ -21,6 +21,8 @@ inline TUnk7F0C4B38Result &TUnk7F0C4B38ResultAt(TUnk7F0C4B38Result *a_pResults, 
 // The object at lbl_80135530: the level's entities.
 class TUnk80135530 {
 public:
+    void Unk7F0C6964(ABaseEntity *a_pEntity) __asm__("fn_7F0C6964");
+    void Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0C6A88");
     // The entities within a_fRadius of a_rcPosition.
     TUnk7F0C4B38Result *Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount, void *a_pFilter,
                                     TINT a_iUnk1, TINT a_iMax, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0C6D70");

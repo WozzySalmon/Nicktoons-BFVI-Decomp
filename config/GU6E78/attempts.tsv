@@ -9138,3 +9138,29 @@ Unk7F029BF4__11AFreeCamera	game/Unk7F029C54	7F02A6C0	claude	2026-12-22	matched	f
 GetController__11AFreeCamera	game/Unk7F029C54	7F02A6C8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
 MoveLeft__11AFreeCameraf	game/Unk7F029C54	7F02A35C	claude	2026-12-22	parked	77 vs 77, 4 differ: lis of the 1.0f before the addi of vAxis (first scheduling pass tie); MoveBackward/MoveForward match with the same source. ~25 forms and a permuter run (1.2M tries) tried
 MoveRight__11AFreeCameraf	game/Unk7F029C54	7F02A490	claude	2026-12-22	parked	77 vs 77, 4 differ: lis of the 1.0f before the addi of vAxis (first scheduling pass tie); MoveBackward/MoveForward match with the same source. ~25 forms and a permuter run (1.2M tries) tried
+fn_7F0C1E34	game/Unk7F0C1DC4	7F0C1E34	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+_._11ABaseEntity	game/Unk7F0C1DC4	7F0C1F94	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2090	game/Unk7F0C1DC4	7F0C2090	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2134	game/Unk7F0C1DC4	7F0C2134	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C21CC	game/Unk7F0C1DC4	7F0C21CC	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2228	game/Unk7F0C1DC4	7F0C2228	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2284	game/Unk7F0C1DC4	7F0C2284	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C22DC	game/Unk7F0C1DC4	7F0C22DC	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2360	game/Unk7F0C1DC4	7F0C2360	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C23A4	game/Unk7F0C1DC4	7F0C23A4	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+Begin__t5T2Map3Z8TString8ZiZQ211ABaseEntity14NameComparator	game/Unk7F0C1DC4	7F0C2490	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+End__t5T2Map3Z8TString8ZiZQ211ABaseEntity14NameComparator	game/Unk7F0C1DC4	7F0C24C8	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+Insert__t14T2RedBlackTree2Zt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparatorZt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparatorRCt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparator	game/Unk7F0C1DC4	7F0C24D4	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+Insert__t5T2Map3Z8TString8ZiZQ211ABaseEntity14NameComparatorRC8TString8RCi	game/Unk7F0C1DC4	7F0C262C	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+__t14T2RedBlackTree2Zt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparatorZt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparatorP11T2Allocator	game/Unk7F0C1DC4	7F0C2698	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+_._t14T2RedBlackTree2Zt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparatorZt6T2Pair3Z8TString8ZiZQ211ABaseEntity14NameComparator	game/Unk7F0C1DC4	7F0C26C8	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+__t5T2Map3Z8TString8ZiZQ211ABaseEntity14NameComparatorP11T2Allocator	game/Unk7F0C1DC4	7F0C26E8	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+_._t5T2Map3Z8TString8ZiZQ211ABaseEntity14NameComparator	game/Unk7F0C1DC4	7F0C2718	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C27FC	game/Unk7F0C1DC4	7F0C27FC	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2808	game/Unk7F0C1DC4	7F0C2808	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C2838	game/Unk7F0C1DC4	7F0C2838	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C289C	game/Unk7F0C1DC4	7F0C289C	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C293C	game/Unk7F0C1DC4	7F0C293C	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C297C	game/Unk7F0C1DC4	7F0C297C	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C29A0	game/Unk7F0C1DC4	7F0C29A0	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
+fn_7F0C29C4	game/Unk7F0C1DC4	7F0C29C4	claude	2026-12-23	matched	Written against the shared ABaseEntity class; name table is a T2Map like Unite's
