@@ -149,6 +149,7 @@ public:
     static TBOOL Unk7F0157DC(void *a_pName1, void *a_pName2, TINT a_iSize);
 
     const ASoundBankDef &GetBank(TINT a_iBank) const TSTRIPPED;
+    const ASoundDef &GetSound(TINT a_iSound) const TSTRIPPED;
     TINT GetSoundIndex(const ASoundDef *a_pSound) const TSTRIPPED;
 
     TTRB m_oSoundFile;          // 0x0
@@ -163,6 +164,11 @@ public:
 inline const ASoundBankDef &TUnk7F014BB4::GetBank(TINT a_iBank) const
 {
     return m_pBanks->m_pBanks[a_iBank];
+}
+
+inline const ASoundDef &TUnk7F014BB4::GetSound(TINT a_iSound) const
+{
+    return m_pSounds->m_pSounds[a_iSound];
 }
 
 inline TINT TUnk7F014BB4::GetSoundIndex(const ASoundDef *a_pSound) const
@@ -195,8 +201,9 @@ struct ASoundCallback : public T2DList<ASoundCallback>::Node {
 // One sample a voice plays (0x1C bytes).
 struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
     ASoundVoicePart()
-        : m_iChannel(-1), m_iSample(-1), m_iUnk10(0), m_fVolume(1.0f), m_iFrequency(44100)
+        : m_iChannel(-1), m_iUnk10(0), m_fVolume(1.0f), m_iFrequency(44100)
     {
+        m_iSample = -1;
     }
 
     TINT GetSample() const { return m_iSample; }
