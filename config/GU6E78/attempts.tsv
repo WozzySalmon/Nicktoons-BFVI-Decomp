@@ -8847,3 +8847,47 @@ __11AConsoleVarPCcf	game/Unk7F0110B0	7F0110B8	claude	2026-12-22	matched	class li
 __11AConsoleVarPCci	game/Unk7F0110B0	7F0110D0	claude	2026-12-22	matched	class list, console variables
 __11AConsoleVarPCcb	game/Unk7F0110B0	7F0110E8	claude	2026-12-22	matched	class list, console variables
 RegisterStaticCVars__12AStaticCVars	game/Unk7F0110B0	7F011128	claude	2026-12-22	matched	class list, console variables
+__17TGenericParticles	game/Unk7F09427C	7F09427C	claude	2026-12-22	matched	particle system
+_._17TGenericParticles	game/Unk7F09427C	7F0944C4	claude	2026-12-22	matched	particle system
+SetTransform__17TGenericParticlesRC9TMatrix44	game/Unk7F09427C	7F096668	claude	2026-12-22	matched	particle system
+GetSizeFixed__17TGenericParticlesP17TGenericParticlesi	game/Unk7F09427C	7F096968	claude	2026-12-22	matched	particle system
+Deinitialise__17TGenericParticles	game/Unk7F09427C	7F096A2C	claude	2026-12-22	matched	particle system
+ConvertColourToSKUColour__25TGenericParticlesSettingsUl	game/Unk7F09E480	7F09E480	claude	2026-12-22	matched	particle system
+Create__25TGenericParticlesSettings	game/Unk7F09E480	7F09E488	claude	2026-12-22	matched	particle system
+Link__18TKeyframeParticlesP17TParticleKeyframe	game/Unk7F09E480	7F09EC88	claude	2026-12-22	matched	particle system
+UpdateParticle__18TKeyframeParticlesP17TParticleKeyframeP17TGenericParticlesfi	game/Unk7F09E480	7F09ECB4	claude	2026-12-22	matched	particle system
+Create__17TParticleAffector	game/Unk7F09E480	7F09EED8	claude	2026-12-22	matched	particle system
+Update__24TParticleAffectorPhysicsP17TGenericParticlesiifPQ217TParticleAffector9FloatData	game/Unk7F09E480	7F09F450	claude	2026-12-22	matched	particle system
+Create__15TParticleEffect	game/Unk7F09F98C	7F09FC5C	claude	2026-12-22	matched	particle system
+StopStealableEffectInstance__22TParticleEffectManager	game/Unk7F0A012C	7F0A03D0	claude	2026-12-22	matched	particle system
+InitConeArea__15TParticleInitV4Pt13TSharedBuffer2Z8TVector4i32iiPQ215TParticleInitV49FloatData	game/Unk7F0A116C	7F0A1B8C	claude	2026-12-22	matched	particle system
+InitDirTowardsCenter__15TParticleInitV4Pt13TSharedBuffer2Z8TVector4i32iiPQ215TParticleInitV49FloatData	game/Unk7F0A116C	7F0A2338	claude	2026-12-22	matched	particle system
+InitDirAwayFromCenter__15TParticleInitV4Pt13TSharedBuffer2Z8TVector4i32iiPQ215TParticleInitV49FloatData	game/Unk7F0A116C	7F0A240C	claude	2026-12-22	matched	particle system
+InitDirInCone2__15TParticleInitV4Pt13TSharedBuffer2Z8TVector4i32iiPQ215TParticleInitV49FloatData	game/Unk7F0A116C	7F0A24D4	claude	2026-12-22	matched	particle system
+InitDirInCone__15TParticleInitV4Pt13TSharedBuffer2Z8TVector4i32iiPQ215TParticleInitV49FloatData	game/Unk7F0A116C	7F0A270C	claude	2026-12-22	matched	particle system
+UpdateParticle__38TParticleKeyframeEventRandomiseVelDirsP17TParticleKeyframeP17TGenericParticlesfi	game/Unk7F0A2F8C	7F0A2FBC	claude	2026-12-22	matched	particle system
+UpdateParticle__36TParticleKeyframeEventReverseVelDirsP17TParticleKeyframeP17TGenericParticlesfi	game/Unk7F0A2F8C	7F0A320C	claude	2026-12-22	matched	particle system
+UpdateParticle__21TParticleKeyframeSizeP17TParticleKeyframeP17TGenericParticlesfi	game/Unk7F0A2F8C	7F0A3380	claude	2026-12-22	matched	particle system
+Update__25TParticleKeyframeTimelinefR22TParticleKeyframeState	game/Unk7F0A2F8C	7F0A36E8	claude	2026-12-22	matched	particle system
+GetNextKeyframe__25TParticleKeyframeTimelineR22TParticleKeyframeState	game/Unk7F0A2F8C	7F0A3808	claude	2026-12-22	matched	particle system
+UpdateParticles__25TParticleKeyframeTimelineP17TGenericParticlesii	game/Unk7F0A2F8C	7F0A3910	claude	2026-12-22	matched	particle system
+Link__25TParticleKeyframeTimeline	game/Unk7F0A2F8C	7F0A3A18	claude	2026-12-22	matched	particle system
+UpdateParticle__19TParticleKeyframeUVP17TParticleKeyframeP17TGenericParticlesfi	game/Unk7F0A2F8C	7F0A3AC0	claude	2026-12-22	matched	particle system
+Create__17TParticleMaterial	game/Unk7F0A2F8C	7F0A3B10	claude	2026-12-22	matched	particle system
+Destroy__17TParticleMaterial	game/Unk7F0A2F8C	7F0A3C3C	claude	2026-12-22	matched	particle system
+Create__24TParticleMaterialManager	game/Unk7F0A2F8C	7F0A3CA0	claude	2026-12-22	matched	particle system
+Destroy__24TParticleMaterialManager	game/Unk7F0A2F8C	7F0A3CFC	claude	2026-12-22	matched	particle system
+FindMaterial__24TParticleMaterialManagerPCc	game/Unk7F0A2F8C	7F0A3D68	claude	2026-12-22	matched	particle system
+Lock__13TParticleMeshP8ASysMeshP9TMaterial	game/Unk7F0A2F8C	7F0A3DEC	claude	2026-12-22	matched	particle system
+Unlock__13TParticleMeshUiUi	game/Unk7F0A2F8C	7F0A3E78	claude	2026-12-22	matched	particle system
+ForceUnlock__13TParticleMesh	game/Unk7F0A2F8C	7F0A3FA0	claude	2026-12-22	matched	particle system
+Destroy__14TParticleModel	game/Unk7F0A2F8C	7F0A40CC	claude	2026-12-22	matched	particle system
+Destroy__21TParticleModelManager	game/Unk7F0A2F8C	7F0A41D4	claude	2026-12-22	matched	particle system
+FindModel__21TParticleModelManagerPCc	game/Unk7F0A2F8C	7F0A4250	claude	2026-12-22	matched	particle system
+SetNumParticles__10TParticlesi	game/Unk7F0A2F8C	7F0A4368	claude	2026-12-22	matched	particle system
+Deinitialise__10TParticles	game/Unk7F0A2F8C	7F0A4380	claude	2026-12-22	matched	particle system
+IsVisible__10TParticles	game/Unk7F0A2F8C	7F0A43B8	claude	2026-12-22	matched	particle system
+IsSphereVisible__10TParticlesRC8TVector4f	game/Unk7F0A2F8C	7F0A43E0	claude	2026-12-22	matched	particle system
+SetQuadIndices__10TParticlesP13TParticleMeshiP10TParticles	game/Unk7F0A2F8C	7F0A465C	claude	2026-12-22	matched	particle system
+GetMaxNumParticles__10TParticles	game/Unk7F0A2F8C	7F0A48D0	claude	2026-12-22	matched	particle system
+SetNumRenderingParticles__10TParticlesi	game/Unk7F0A2F8C	7F0A48D8	claude	2026-12-22	matched	particle system

@@ -122,13 +122,6 @@ public:
         TBOOL bNotUnique = TFALSE;
         Insert(FindInsertionPoint(a_rcValue, bNotUnique), a_rcValue);
     }
-
-    // Drops the last element, if there is one.
-    void PopBack()
-    {
-        if (m_iNumElements > 0)
-            m_iNumElements--;
-    }
 };
 
 #endif

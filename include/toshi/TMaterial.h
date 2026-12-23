@@ -10,6 +10,11 @@ class TMaterial : public TObject {
     TDECLARE_CLASS();
 
 public:
+    enum {
+        FLAGS_BLENDING = 2,
+        FLAGS_CREATED = 4,
+    };
+
     TMaterial();
     virtual ~TMaterial();
     virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");

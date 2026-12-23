@@ -17,7 +17,8 @@ public:
     TBOOL CreateFromTRB(const TCHAR *a_szFileName);
     TBOOL SetModel(TModel *a_pModel);
     void Destroy();
-    TUnk7F17BC10 *CreateSceneObject();
+    // The name isn't used.
+    TUnk7F17BC10 *CreateSceneObject(const TCHAR *a_szName);
 
     TModel *GetModel() const { return m_pModel; }
 

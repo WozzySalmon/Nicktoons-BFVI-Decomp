@@ -6,6 +6,8 @@
 #include "game/TUnk7F0933C8.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk801355B4.h"
+#include "toshi/TParticleEffect.h"
+#include "toshi/TParticleSystem.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
@@ -39,19 +41,6 @@ public:
 
     TUnk7F0933C8 m_oEffect; // 0x140
 };
-
-class TUnk7F0A012CPool {
-public:
-    void *Unk7F0A06AC(TINT a_iIndex) __asm__("Unk7F0A06AC__16TUnk7F0A012CPooli");
-    TMatrix44 *Unk7F0A04AC(void *a_pUnk) __asm__("fn_7F0A04AC");
-};
-
-struct TUnk8013547C {
-    TUINT8 m_aUnk00[8];
-    TUnk7F0A012CPool *m_pUnk08;
-};
-
-extern TUnk8013547C *lbl_8013547C __asm__("lbl_8013547C");
 
 TClass *APickupSpeedBoost::GetClass() const { return &ms_oClass; }
 
@@ -101,14 +90,14 @@ void APickupSpeedBoost::Unk7F139FBC()
 {
     APickup::Unk7F139FBC();
     if (m_uiUnk13C == 0) {
-        TUnk7F0A012CPool *pPool = lbl_8013547C->m_pUnk08;
+        TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
         TINT iIndex = lbl_801355B4->m_iUnk14;
         if (iIndex >= 0) {
-            TMatrix44 *pMatrix = pPool->Unk7F0A04AC(pPool->Unk7F0A06AC(iIndex));
-            if (pMatrix != TNULL) {
+            TParticleEffectInstance *pInstance = pManager->StartEffect(pManager->GetEffect(iIndex));
+            if (pInstance != TNULL) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
-                *pMatrix = oMatrix;
+                pInstance->m_oTransform = oMatrix;
             }
         }
     }

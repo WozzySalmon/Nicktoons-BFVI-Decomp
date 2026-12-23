@@ -84,6 +84,7 @@ TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT);
 TFLOAT LerpTowards(TFLOAT a_fFrom, TFLOAT a_fTo, TFLOAT a_fT);
 // Lerps a_vFrom to a_vTo by a_fT, clamped to the destination component.
 TVector4 LERPVector4Clip(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fT);
+inline TUINT16 UInt32ToUInt16(TUINT32 a_uiValue) { return (TUINT16)a_uiValue; }
 // Wraps an angle into [-PI, PI].
 void NormaliseAngle(TFLOAT &a_rfValue);
 // Clamps the value into [a_Min, a_Max] in place (OpenToshi's template

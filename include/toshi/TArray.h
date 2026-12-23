@@ -191,6 +191,15 @@ public:
 
     T &Pop() { return m_pData[--m_iNumElements]; }
 
+    // The last element, and dropping it if there is one (TSharedBuffer).
+    // (through operator[], which keeps the index a value of its own)
+    T &Last() { return (*this)[m_iNumElements - 1]; }
+    void PopBack()
+    {
+        if (m_iNumElements > 0)
+            m_iNumElements--;
+    }
+
     // The element is stored through operator[] after the count has grown
     // (TUnk7F018898::Unk7F0192B0).
     void Push(const T &a_rElement)
@@ -290,13 +299,7 @@ public:
     }
 
     // TMath::Min and Max: the code takes the values through references.
-    static const TINT &TArrayMin(const TINT &a_rA, const TINT &a_rB)
-    {
-        const TINT *p = &a_rA;
-        if (!(a_rA <= a_rB))
-            p = &a_rB;
-        return *p;
-    }
+    static const TINT &TArrayMin(const TINT &a_rA, const TINT &a_rB) { return (a_rA <= a_rB) ? a_rA : a_rB; }
 
     static const TINT &TArrayMax(const TINT &a_rA, const TINT &a_rB)
     {

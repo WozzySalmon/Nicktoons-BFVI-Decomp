@@ -1,111 +1,82 @@
-// Unit 0x7F0A29F4-0x7F0A2C98: sets up how a particle value changes over time.
+// Unit 0x7F0A29F4-0x7F0A2C98: TParticleKeyframe (include/toshi/TParticleKeyframe.h).
 
 #include <new>
-#include "toshi/Defines.h"
+#include "toshi/TMath.h"
+#include "toshi/TParticleKeyframe.h"
 #include "toshi/TRandom.h"
-#include "toshi/TRandom.h"
 
-struct TUnk7F0A29F4Data {
-    TUINT8 m_aUnk00[4];
-    TUINT16 m_uiUnk04;
-    TUINT16 m_uiUnk06;
-    TUINT32 m_uiUnk08;
-};
-
-class TUnk7F0A29F4 {
-public:
-    TBOOL Unk7F0A29F4(TUINT32 a_uiType) __asm__("fn_7F0A29F4");
-    void Unk7F0A2A0C() __asm__("fn_7F0A2A0C");
-    TFLOAT Unk7F0A2AD8(TFLOAT a_fValue) __asm__("fn_7F0A2AD8");
-    static void Unk7F0A2BF4() __asm__("fn_7F0A2BF4");
-    static void Unk7F0A2BF8() __asm__("fn_7F0A2BF8");
-    static void Unk7F0A2BFC() __asm__("fn_7F0A2BFC");
-
-    void Unk7F0A2C98() __asm__("fn_7F0A2C98");
-    void Unk7F0A3258() __asm__("fn_7F0A3258");
-    void Unk7F0A3350() __asm__("fn_7F0A3350");
-    void Unk7F0A31DC() __asm__("fn_7F0A31DC");
-    void Unk7F09EC88() __asm__("fn_7F09EC88");
-    void Unk7F0A2F8C() __asm__("fn_7F0A2F8C");
-    void Unk7F0A3A90() __asm__("fn_7F0A3A90");
-
-    TUnk7F0A29F4Data *m_pData;
-    TINT m_iUnk04;
-    void (*m_pfn08)();
-    void (*m_pfn0C)();
-    void (*m_pfn10)();
-};
-
-TBOOL TUnk7F0A29F4::Unk7F0A29F4(TUINT32 a_uiType)
+TBOOL TParticleKeyframe::IsType(TUINT32 a_eType) const
 {
-    return m_pData->m_uiUnk08 == a_uiType;
+    return m_pData->m_eType == a_eType;
 }
 
-void TUnk7F0A29F4::Unk7F0A2A0C()
+void TParticleKeyframe::Link()
 {
-    m_pfn08 = &TUnk7F0A29F4::Unk7F0A2BF4;
-    m_pfn0C = &TUnk7F0A29F4::Unk7F0A2BFC;
-    m_pfn10 = &TUnk7F0A29F4::Unk7F0A2BF8;
-    m_iUnk04 = 0;
-
-    switch (m_pData->m_uiUnk08) {
-    case 1:
-        Unk7F0A2C98();
+    m_fnStart = DefaultStart;
+    m_fnUpdate = DefaultUpdate;
+    m_fnUpdateParticle = DefaultUpdateParticle;
+    m_pPrev = TNULL;
+    switch (m_pData->m_eType) {
+    case KEYFRAMETYPE_COL:
+        TParticleKeyframeColour::Link(this);
         break;
-    case 6:
-        Unk7F0A3A90();
+    case KEYFRAMETYPE_UV:
+        TParticleKeyframeUV::Link(this);
         break;
-    case 2:
-        Unk7F0A3258();
+    case KEYFRAMETYPE_MASS:
+        TParticleKeyframeMass::Link(this);
         break;
-    case 4:
-    case 5:
-        Unk7F0A3350();
+    case KEYFRAMETYPE_SIZE:
+    case KEYFRAMETYPE_SIZEMULT:
+        TParticleKeyframeSize::Link(this);
         break;
-    case 7:
-        Unk7F09EC88();
+    case KEYFRAMETYPE_PARTICLESYSTEM:
+        TKeyframeParticles::Link(this);
         break;
-    case 8:
-        Unk7F0A31DC();
+    case KEYFRAMETYPE_REVERSEVELDIRS:
+        TParticleKeyframeEventReverseVelDirs::Link(this);
         break;
-    case 9:
-        Unk7F0A2F8C();
+    case KEYFRAMETYPE_RANDOMISEVELDIRS:
+        TParticleKeyframeEventRandomiseVelDirs::Link(this);
         break;
     }
 }
 
-TFLOAT fn_7F169D50(TFLOAT a_fValue) __asm__("Gain075__5TMathf");
-TFLOAT fn_7F169E44(TFLOAT a_fA, TFLOAT a_fB) __asm__("Gain__5TMathff");
-
-TFLOAT TUnk7F0A29F4::Unk7F0A2AD8(TFLOAT a_fValue)
+TFLOAT TParticleKeyframe::Ease(TFLOAT a_fT) const
 {
-    switch (m_pData->m_uiUnk04) {
+    switch (m_pData->m_uiEasing) {
     case 0:
-        return (TFLOAT)(TINT)a_fValue;
+        return (TFLOAT)(TINT)a_fT;
     case 1:
-        return a_fValue;
+        return a_fT;
     case 2:
-        return a_fValue * a_fValue;
+        return a_fT * a_fT;
     case 3:
-        a_fValue = 1.0f - a_fValue;
-        return 1.0f - a_fValue * a_fValue;
+        a_fT = 1.0f - a_fT;
+        return 1.0f - a_fT * a_fT;
     case 4:
-        return a_fValue * a_fValue * a_fValue;
+        return a_fT * a_fT * a_fT;
     case 5:
-        a_fValue = 1.0f - a_fValue;
-        return 1.0f - a_fValue * a_fValue * a_fValue;
+        a_fT = 1.0f - a_fT;
+        return 1.0f - a_fT * a_fT * a_fT;
     case 6:
-        return fn_7F169D50(a_fValue);
+        return TMath::Gain075(a_fT);
     case 7:
-        return fn_7F169E44(0.25f, a_fValue);
+        return TMath::Gain(0.25f, a_fT);
     }
     return 0.0f;
 }
 
-void TUnk7F0A29F4::Unk7F0A2BF4() {}
+void TParticleKeyframe::DefaultStart(TParticleKeyframe *a_pKey, TParticleKeyframe *a_pPrevKey)
+{
+}
 
-void TUnk7F0A29F4::Unk7F0A2BF8() {}
+void TParticleKeyframe::DefaultUpdateParticle(TParticleKeyframe *a_pKey, TGenericParticles *a_pParticles, TFLOAT a_fT, TINT a_iParticle)
+{
+}
 
-void TUnk7F0A29F4::Unk7F0A2BFC() {}
+void TParticleKeyframe::DefaultUpdate(TParticleKeyframe *a_pKey, TFLOAT a_fDeltaTime, TFLOAT a_fT, TParticleKeyframeState *a_pState)
+{
+}
 
 TRandom lbl_800CD108;

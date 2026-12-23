@@ -54,7 +54,7 @@ void TManagedModel::Destroy()
     }
 }
 
-TUnk7F17BC10 *TManagedModel::CreateSceneObject()
+TUnk7F17BC10 *TManagedModel::CreateSceneObject(const TCHAR *a_szName)
 {
     TUnk7F17BC10 *pSceneObject = new TUnk7F17BC10();
     pSceneObject->Create(this);

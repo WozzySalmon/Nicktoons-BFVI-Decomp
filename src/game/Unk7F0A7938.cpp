@@ -8,7 +8,7 @@
 #include "game/TUnk7F00A754.h"
 #include "game/SaveLoad.h"
 #include "game/TUnk7F005200.h"
-#include "game/TUnk7F0A42D4.h"
+#include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"
 
 TUnk7F0A7938::TUnk7F0A7938()
