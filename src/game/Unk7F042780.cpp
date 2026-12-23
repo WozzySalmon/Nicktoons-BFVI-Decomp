@@ -21,7 +21,7 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
 
@@ -87,7 +87,7 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case STATE_Loading:
         if (!AAssetStreaming::ms_pSingleton->HasActiveJobs()
-            && (!IsCreated(lbl_801352EC) || !lbl_801352EC->IsUnkC45C() || (!lbl_801352EC->Unk7F08DA74() && !lbl_801352EC->Unk7F08DA14()))) {
+            && (!IsCreated(lbl_801352EC) || !lbl_801352EC->IsUnkC45C() || (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()))) {
             m_oText.RemoveSelf();
             g_oTheApp.SetRenderWorld(TFALSE);
             TUnk801350BC::ms_pSingleton->Unk7F0128FC();

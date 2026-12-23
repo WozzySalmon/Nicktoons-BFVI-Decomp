@@ -7,23 +7,8 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk80135760.h"
-#include "game/TUnk801352EC.h"
-
-class ATerrainLoadingStallState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-
-    ATerrainLoadingStallState();
-    virtual ~ATerrainLoadingStallState();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-
-    TUnk7F06FFA8 m_oText; // 0x2C
-    TINT m_iOldMask;      // 0x3A8
-};
+#include "game/ATerrainInterface.h"
+#include "game/ATerrainLoadingStallState.h"
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -66,7 +51,7 @@ void ATerrainLoadingStallState::OnDeactivate()
 
 TBOOL ATerrainLoadingStallState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801352EC->Unk7F08CDD8())
+    if (lbl_801352EC->IsLoaded())
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }

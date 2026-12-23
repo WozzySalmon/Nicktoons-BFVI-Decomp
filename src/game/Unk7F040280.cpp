@@ -42,7 +42,7 @@
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135240.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnk80196104.h"
@@ -155,7 +155,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             if (m_pJob->m_bIsFinished) {
                 AAssetStreaming::ms_pSingleton->FreeJob(m_pJob);
                 m_pJob = TNULL;
-                lbl_801352EC->Unk7F08D334();
+                lbl_801352EC->LoadCollision();
                 SetState(STATE_WaitForCollision);
             }
         } else {
@@ -176,7 +176,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             SetState(STATE_LoadCollision);
         break;
     case STATE_WaitForTerrainTextures:
-        if (!AAssetStreaming::ms_pSingleton->HasActiveJobs() && !lbl_801352EC->Unk7F08DA74() && !lbl_801352EC->Unk7F08DA14())
+        if (!AAssetStreaming::ms_pSingleton->HasActiveJobs() && !lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued())
             SetState(STATE_LoadParticles);
         break;
     case STATE_LoadParticles:
@@ -444,7 +444,7 @@ void ALoadLevelState::LoadTerrain(TFLOAT a_fDeltaTime)
         strLevel = "TestWorld_02";
     pFile->Destroy();
     TStringManager::String8Format(szPath, sizeof(szPath), "Data/Terrain/%s/%s.trb", strLevel.GetBuffer(), strLevel.GetBuffer());
-    m_pTerrainTRB = lbl_801352EC->LoadTerrain(szPath, m_bCollision);
+    m_pTerrainTRB = lbl_801352EC->LoadFromFile(szPath, m_bCollision);
     m_pTRB = TNULL;
     SetState(STATE_WaitForTerrain);
 }

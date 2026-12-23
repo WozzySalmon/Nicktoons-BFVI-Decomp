@@ -48,7 +48,7 @@
 #include "game/TUnk80135248.h"
 #include "game/TUnk80135250.h"
 #include "game/TUnk80135254.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk80135548.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
@@ -74,7 +74,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_bWaiting) {
         m_fWait -= a_fDeltaTime;
-        if (m_fWait <= 0.0f && lbl_801352EC->Unk7F08CDD8()) {
+        if (m_fWait <= 0.0f && lbl_801352EC->IsLoaded()) {
             m_bWaiting = TFALSE;
             if (TUnkStateMgr::ms_pSingleton->GetFadeAlpha() >= 0.98f)
                 TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
@@ -209,7 +209,7 @@ void AInGameState::OnRemoval()
     m_pUnk60->RemoveSelf();
     delete m_pUnk60;
     TParticleSystem::s_pSingleton->Destroy();
-    lbl_801352EC->Unk7F08D3A4();
+    lbl_801352EC->Destroy();
     delete TUnk7F033410::ms_pSingleton;
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();

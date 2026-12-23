@@ -39,12 +39,14 @@ public:
     virtual TBOOL CancelJob() { return TFALSE; }
 
     TBOOL IsFinished() const TSTRIPPED;
+    void SetCanBeCancelled(TBOOL a_bCanBeCancelled) TSTRIPPED;
 
     TBOOL m_bIsFinished;     // 0x8
     TBOOL m_bCanBeCancelled; // 0xC
 };
 
 inline AMainThreadJob::AMainThreadJob() : m_bIsFinished(TFALSE), m_bCanBeCancelled(TFALSE) {}
+inline void AMainThreadJob::SetCanBeCancelled(TBOOL a_bCanBeCancelled) { m_bCanBeCancelled = a_bCanBeCancelled; }
 inline TBOOL AMainThreadJob::IsFinished() const { return m_bIsFinished; }
 
 // Loads a library of animations (0x58 bytes).

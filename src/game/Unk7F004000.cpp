@@ -48,7 +48,7 @@
 #include "game/TUnk80135224.h"
 #include "game/TUnk7F0697A0.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnk80196104.h"

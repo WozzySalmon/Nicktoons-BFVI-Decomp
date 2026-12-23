@@ -7,7 +7,7 @@
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F18DC14.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk80135760.h"
 #include "toshi/TMath.h"
 
@@ -82,7 +82,7 @@ void TUnkStateMgr::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
     if (GetCurrentState()->OnUpdate(a_fDeltaTime) == TTRUE) {
-        if (!(IsCreated(lbl_801352EC) && lbl_801352EC->IsUnkC45C() && (lbl_801352EC->Unk7F08DA74() || lbl_801352EC->Unk7F08DA14())))
+        if (!(IsCreated(lbl_801352EC) && lbl_801352EC->IsUnkC45C() && (lbl_801352EC->HasAnyLODsLoading() || lbl_801352EC->HasAnyLODsQueued())))
             GetCurrentState()->Unk7F0457FC();
     }
     UpdateFade(a_fDeltaTime);

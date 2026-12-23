@@ -30,6 +30,7 @@
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk7F04229C.h"
 #include "game/TUnk7F021D00.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F05023C.h"
 
@@ -106,13 +107,6 @@ public:
     TUINT8 m_aUnk[0x9c];
 };
 
-
-class TUnk7F08C6A0 {
-public:
-    TUnk7F08C6A0(TINT a_iUnk) __asm__("fn_7F08C6A0");
-
-    TUINT8 m_aUnk[0xc480];
-};
 
 class TUnk7F07BFFC {
 public:
@@ -251,7 +245,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         T2GUIFontManager::Open("data/gui/fonts.trb");
         fn_7F0664BC();
         new AAutosaveManager();
-        new TUnk7F08C6A0(0);
+        new ATerrainInterface(0);
         new TUnk7F07BFFC();
         fn_7F07E308();
         new TUnk7F032684();

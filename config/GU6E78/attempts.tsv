@@ -12085,3 +12085,28 @@ ReplaceBaseCampName__12TUnk7F086C1CR8TString8	game/Unk7F087AD0	7F08BF9C	claude	2
 CreateLoadingText__12TUnk7F086C1C	game/Unk7F087AD0	7F08C010	claude	2026-12-23	matched	Written from scratch
 ShowLoading__12TUnk7F086C1Ci	game/Unk7F087AD0	7F08C0BC	claude	2026-12-23	matched	Written from scratch
 ShowOnlyLoading__12TUnk7F086C1C	game/Unk7F087AD0	7F08C1B0	claude	2026-12-23	matched	Written from scratch
+__17ATerrainInterfacei	game/Unk7F08C314	7F08C6A0	claude	2026-12-23	closer	222 vs 222, 6 differ: the section jobs' loop has its counter and the job's offset in each other's register
+LoadFromFile__17ATerrainInterfacePCci	game/Unk7F08C314	7F08CED8	claude	2026-12-23	closer	277 vs 279: an unused 8-byte local whose second word is set to 0 through a pointer kept in a register; the first block loop then compares a fresh 0
+CreateModelInstance__17ATerrainInterfaceP15ATerrainSectionPCcT2	game/Unk7F08C314	7F08D4B0	claude	2026-12-23	closer	= 1 merged by combine (the first store is only deleted after it in the original), and the collision object's address computed too early
+MoveAllFinishedJobs__17ATerrainInterfaceRt7T2SList1ZQ217ATerrainInterface7JobSlotT1	game/Unk7F08C314	7F08E5B4	claude	2026-12-23	closer	40 vs 41: cross-jumping merges the stores of it before the loop and at its end
+GetClass__C15ATerrainSection	game/Unk7F08C314	7F08C314	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+CreateTObject__15ATerrainSection	game/Unk7F08C314	7F08C320	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+CreateTObjectInPlace__15ATerrainSectionPv	game/Unk7F08C314	7F08C3B8	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+InitialiseClass__15ATerrainSection	game/Unk7F08C314	7F08C444	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+DeinitialiseClass__15ATerrainSection	game/Unk7F08C314	7F08C448	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+RenderNothing__FP14TModelInstance	game/Unk7F08C314	7F08C44C	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+RenderWorld__FP14TModelInstance	game/Unk7F08C314	7F08C450	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+RenderWorldVis__FP14TModelInstancePv	game/Unk7F08C314	7F08C518	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+RenderCellMesh__FP14CellMeshSphereP10RenderData	game/Unk7F08C314	7F08C688	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+_._17ATerrainInterface	game/Unk7F08C314	7F08CA18	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+IsLoaded__17ATerrainInterface	game/Unk7F08C314	7F08CDD8	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+WaitUntilLoaded__17ATerrainInterface	game/Unk7F08C314	7F08CE48	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+FindGroup__17ATerrainInterfacePCc	game/Unk7F08C314	7F08D414	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+HasAnyLODsQueued__17ATerrainInterface	game/Unk7F08C314	7F08DA14	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+HasAnyLODsLoading__17ATerrainInterface	game/Unk7F08C314	7F08DA74	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+GetNoOpVISGroup__17ATerrainInterface	game/Unk7F08C314	7F08DBB0	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+GetForcedVISGroup__17ATerrainInterface	game/Unk7F08C314	7F08DBB8	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+CancelUnrequiredJobs__17ATerrainInterface	game/Unk7F08C314	7F08E0BC	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+fn_7F08E658	game/Unk7F08C314	7F08E658	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+DestroyModelData__17ATerrainInterfaceP15ATerrainSection	game/Unk7F08C314	7F08E868	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface
+SetCreated__15ATerrainSectioni	game/Unk7F08C314	7F08EA48	claude	2026-12-23	matched	Written from OpenBarnyard's ATerrainInterface

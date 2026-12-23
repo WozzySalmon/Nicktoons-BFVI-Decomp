@@ -15,7 +15,7 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/AEnemyManager.h"
 #include "game/TUnkStateMgr.h"
 
@@ -100,7 +100,7 @@ void TUnk7F044260::OnInsertion()
 
 void TUnk7F044260::OnRemoval()
 {
-    lbl_801352EC->Unk7F08D3A4();
+    lbl_801352EC->Destroy();
     lbl_8013552C->Unk7F0C54A0();
     AEnemyManager::ms_pSingleton->DestroyPools();
     AProjectileManager::ms_pSingleton->DeletePools();

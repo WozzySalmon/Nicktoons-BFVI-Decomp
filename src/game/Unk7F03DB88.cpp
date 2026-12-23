@@ -10,7 +10,7 @@
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk80135760.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");
 
@@ -99,7 +99,7 @@ void AEndLevelWaitState::OnRemoval()
 
 TBOOL AEndLevelWaitState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801352EC->Unk7F08CDD8() != 0)
+    if (lbl_801352EC->IsLoaded() != 0)
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }

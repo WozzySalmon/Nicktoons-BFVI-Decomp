@@ -8,7 +8,7 @@
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 
 extern TINT lbl_80135304 __asm__("lbl_80135304");
 
@@ -52,12 +52,12 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_fTime > 0.55f) {
             m_iState = State_Loading;
             m_fTime = 0.0f;
-            if (lbl_801352EC->Unk7F08DA74() == TTRUE || lbl_801352EC->Unk7F08DA14() == TTRUE)
+            if (lbl_801352EC->HasAnyLODsLoading() == TTRUE || lbl_801352EC->HasAnyLODsQueued() == TTRUE)
                 TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
         }
         break;
     case State_Loading:
-        if (!lbl_801352EC->Unk7F08DA74() && !lbl_801352EC->Unk7F08DA14()) {
+        if (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()) {
             m_iState = State_FadingIn;
             m_fTime = 0.0f;
             m_oText.RemoveSelf();

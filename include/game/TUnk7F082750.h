@@ -58,6 +58,7 @@ public:
     ABaseEntity *GetEntity() const TSTRIPPED;
     TFLOAT GetRadius() TSTRIPPED;
     void SetMatrix(const TMatrix44 &a_rcMatrix) TSTRIPPED;
+    void SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax) TSTRIPPED;
     void Unk7F085B8C();
     void Unk7F085BA8(TFLOAT a_fValue);
     void Unk7F085BBC() __asm__("fn_7F085BBC");
@@ -159,6 +160,12 @@ inline void TUnk7F082750::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
     m_oMatrix = a_rcMatrix;
     m_uiFlags80 |= FLAG_BOUNDS_DIRTY;
+}
+
+inline void TUnk7F082750::SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax)
+{
+    m_vMin = a_rcMin;
+    m_vMax = a_rcMax;
 }
 
 #endif

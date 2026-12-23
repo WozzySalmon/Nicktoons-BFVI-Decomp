@@ -8,7 +8,7 @@
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F0AED7C.h"
 #include "game/TUnk80135248.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TThread.h"
@@ -79,7 +79,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         }
         if (m_pUnk18)
             m_pUnk18->Unk7F0AEC4C(a_fDeltaTime);
-        lbl_801352EC->Unk7F08CDD8();
+        lbl_801352EC->IsLoaded();
         break;
     case STATE_PAUSED:
         if (iState == 0)

@@ -34,7 +34,7 @@
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnk80196104.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/T2GlobalAllocator.h"
 
@@ -305,7 +305,7 @@ void TUnk7F086C1C::DoNextEvent()
 void TUnk7F086C1C::GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet)
 {
     ReplaceBaseCampName(a_rLevel);
-    if (lbl_801352EC->Unk7F08CDD8() == 0) {
+    if (lbl_801352EC->IsLoaded() == 0) {
         AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
         pState->SetAction(AEndLevelWaitState::ACTION_EnterLevel);
         pState->SetLevel(a_rLevel.m_pBuffer, a_bQuiet);
@@ -666,7 +666,7 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
         }
         break;
     case ACTION_LoadLevel:
-        if (!lbl_801352EC->Unk7F08CDD8()) {
+        if (!lbl_801352EC->IsLoaded()) {
             AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
             pState->SetAction(AEndLevelWaitState::ACTION_LoadNextLevel);
             pState->SetNextLevel(a_pEvent, m_bQuiet);
@@ -676,7 +676,7 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
         }
         break;
     case ACTION_EndLevel:
-        if (!lbl_801352EC->Unk7F08CDD8()) {
+        if (!lbl_801352EC->IsLoaded()) {
             AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
             pState->SetAction(AEndLevelWaitState::ACTION_EndLevel);
             pState->SetEvent(a_pEvent);
@@ -989,7 +989,7 @@ void TUnk7F086C1C::QuickSave()
     SaveProgress(&m_oSaved, TTRUE);
     TUnk7F0A7A5C *pGame = g_oTheApp.m_pUnk2C;
     static_cast<TUnk7F0A79E0 &>(*pGame) = m_oSaved;
-    pGame->m_iUnkD4 = lbl_801352EC->m_iUnkC468;
+    pGame->m_iUnkD4 = lbl_801352EC->m_iCurrentGroup;
     if (!IsInBonusLevel()) {
         TINT iLosses = lbl_801352E8;
         pGame->m_auiUnkD8[m_iLevel] = iLosses;

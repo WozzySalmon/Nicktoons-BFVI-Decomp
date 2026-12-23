@@ -20,7 +20,7 @@
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135240.h"
-#include "game/TUnk801352EC.h"
+#include "game/ATerrainInterface.h"
 #include "game/TUnk80135760.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TKernelInterface.h"
@@ -372,7 +372,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
         TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
         fn_7F0907A8();
         if (IsCreated(lbl_801352EC))
-            lbl_801352EC->Unk7F08E2F4();
+            lbl_801352EC->Render();
         if (TUnk7F022458::ms_pSingleton)
             TUnk7F022458::ms_pSingleton->Render();
         if (IsCreated(TUnk7F032FE4::ms_pSingleton))
