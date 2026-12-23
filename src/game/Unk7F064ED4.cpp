@@ -111,7 +111,7 @@ void ACheckAutosaveMenuState::OnInsertion()
 {
     m_iState = 1;
     m_oUnk2C.Hide();
-    GetUnk290().Hide();
+    m_oUnk290.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -125,7 +125,7 @@ void ACheckAutosaveMenuState::OnRemoval()
         pState->Unk7F050CE4(10);
     }
     m_oUnk2C.Show();
-    GetUnk290().Show();
+    m_oUnk290.Show();
     ABaseMenuState::OnRemoval();
 }
 

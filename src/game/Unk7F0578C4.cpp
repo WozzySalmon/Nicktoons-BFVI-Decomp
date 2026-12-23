@@ -77,7 +77,7 @@ void ANewGameSaveMenuState::OnInsertion()
 {
     m_iState = 1;
     m_oUnk2C.Hide();
-    GetUnk290().Hide();
+    m_oUnk290.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -104,7 +104,7 @@ void ANewGameSaveMenuState::OnRemoval()
         break;
     }
     m_oUnk2C.Show();
-    GetUnk290().Show();
+    m_oUnk290.Show();
     ABaseMenuState::OnRemoval();
 }
 

@@ -11,18 +11,13 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk7F05023C.h"
+#include "game/TUnk7F0694B0.h"
 #include "game/TUnk7F18BD34.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk801350BC.h"
 #include "game/PoolBlocks.h"
 #include "game/MainMenuStates.h"
-
-class TUnk7F0694B0 : public TUnk7F18BD34 {
-public:
-    virtual ~TUnk7F0694B0();
-    virtual void Unk7F069764() __asm__("fn_7F069764");
-};
 
 class AEndLevelMenuState : public AGameState {
     TDECLARE_CLASS();

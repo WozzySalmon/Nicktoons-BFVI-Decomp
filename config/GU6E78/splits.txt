@@ -330,7 +330,8 @@ game/Unk7F0449E0.cpp:
 	.ctors      start:0x7F1EB2D0 end:0x7F1EB2D4
 	.dtors      start:0x7F1EB820 end:0x7F1EB824
 	.rodata     start:0x8004A918 end:0x8004AA10
-	.bss        start:0x800CB610 end:0x800CB640
+	.bss        start:0x800CB610 end:0x800CB738
+	.sdata      start:0x801351B4 end:0x801351BC align:4
 
 game/Unk7F0451D4.cpp:
 	.vmtext     start:0x7F0451D4 end:0x7F045B74

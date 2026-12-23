@@ -45,10 +45,10 @@ extern int lbl_80136A78 __asm__("lbl_80136A78");
 extern int lbl_800AD588 __asm__("lbl_800AD588");
 
 void fn_7F044EB0() __asm__("fn_7F044EB0");
-void fn_7F044C90(void *) __asm__("fn_7F044C90");
-void fn_7F044D04(void *) __asm__("fn_7F044D04");
-void fn_7F044DEC(void *) __asm__("fn_7F044DEC");
-void fn_7F044C28(void *) __asm__("fn_7F044C28");
+void fn_7F044C90(void *) __asm__("OnRemoval__14ABaseMenuState");
+void fn_7F044D04(void *) __asm__("OnActivate__14ABaseMenuState");
+void fn_7F044DEC(void *) __asm__("Unk7F044DEC__14ABaseMenuState");
+void fn_7F044C28(void *) __asm__("OnInsertion__14ABaseMenuState");
 void fn_7F045014() __asm__("fn_7F045014");
 void fn_7F069764(void *) __asm__("fn_7F069764");
 void fn_7F18BD10(void *) __asm__("fn_7F18BD10");

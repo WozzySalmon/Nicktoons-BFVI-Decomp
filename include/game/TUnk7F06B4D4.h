@@ -1,17 +1,21 @@
 #ifndef GAME_TUNK7F06B4D4_H
 #define GAME_TUNK7F06B4D4_H
 
-#include "toshi/Defines.h"
+#include "game/TUnk7F18BD34.h"
 
 class TUnk7F06ListItem;
-class TUnk7F18BD34;
 class TUnk7F0683D0;
 
 // A menu screen's list of texts (0x264 bytes; ABaseMenuState holds one).
 class TUnk7F06E174;
 
-class TUnk7F06B4D4 {
+class TUnk7F06B4D4 : public TUnk7F18BD34 {
 public:
+    TUnk7F06B4D4() __asm__("fn_7F06B4D4");
+    virtual ~TUnk7F06B4D4();
+
+    void Unk7F06B6B4() __asm__("fn_7F06B6B4");
+    void Unk7F06C698(TINT a_iArg) __asm__("fn_7F06C698");
     void Unk7F06B7C4() __asm__("fn_7F06B7C4");
     void Unk7F06B808() __asm__("fn_7F06B808");
     TUnk7F0683D0 *Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
@@ -31,16 +35,10 @@ public:
     TUnk7F06E174 *fn_7F06BC10(TINT a_iArg1, TINT a_iArg2, void *a_pArg3, void *a_pArg4) __asm__("fn_7F06BC10");
     void Unk7F06BF38(TINT a_iArg);
     void Unk7F06C0E4(TINT a_iArg) __asm__("fn_7F06C0E4");
-    // Its size, and setting it.
-    void Unk7F18C4A8(TFLOAT *a_pfWidth, TFLOAT *a_pfHeight) __asm__("fn_7F18C4A8");
     void Unk7F0745FC(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("Unk7F0745FC__12TUnk7F0741ECff");
-    void Hide() { m_uiFlags &= ~1u; }
-    void Show() { m_uiFlags |= 1; }
     TINT GetUnk140() const { return m_iUnk140; }
 
-    TUINT8 m_aUnk00[0x48];
-    TUINT32 m_uiFlags; // 0x48
-    TUINT8 m_aUnk4C[0xB0 - 0x4C];
+    TUINT8 m_aUnk54[0xB0 - 0x54];
     TUnk7F18BD34 *m_pUnkB0; // 0xB0
     TUINT8 m_aUnkB4[0x140 - 0xB4];
     TINT m_iUnk140;    // 0x140

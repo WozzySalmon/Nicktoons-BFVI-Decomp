@@ -18,6 +18,7 @@ struct TUnk80135098Slot {
 class TUnk801350A0 {
 public:
     void Unk7F00A6A0() __asm__("fn_7F00A6A0");
+    TBOOL Unk7F005090() __asm__("fn_7F005090");
 
     TINT m_iCount;
     TUINT8 m_aUnk04[0x11c];

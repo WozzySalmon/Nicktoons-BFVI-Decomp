@@ -86,7 +86,7 @@ void APreNewGameMenuState::OnInsertion()
     m_iState = 1;
     m_pFile = new TUnk7F0A7C60();
     m_oUnk2C.Hide();
-    GetUnk290().Hide();
+    m_oUnk290.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -143,6 +143,6 @@ void APreNewGameMenuState::OnRemoval()
         break;
     }
     m_oUnk2C.Show();
-    GetUnk290().Show();
+    m_oUnk290.Show();
     ABaseMenuState::OnRemoval();
 }

@@ -73,7 +73,7 @@ void ABonusLevelFailMenuState::OnInsertion()
     TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
     m_oText.SetAnchors(7, 4);
     m_oText.Unk7F071E48(m_strText.GetString(), TTRUE);
-    m_oText.m_oUnk10.Set(0.0f, 23.0f - fHalfHeight);
+    m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
     m_oUnk2C.Unk7F18C4A8(&fWidth, &fHeight);

@@ -18,8 +18,8 @@ class ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
-    TBOOL fn_7F044B78(TFLOAT a_fDeltaTime) __asm__("fn_7F044B78");
-    void fn_7F044C88(TINT a_iState) __asm__("fn_7F044C88");
+    TBOOL fn_7F044B78(TFLOAT a_fDeltaTime) __asm__("OnUpdate__14ABaseMenuStatef");
+    void fn_7F044C88(TINT a_iState) __asm__("Unk7F044C88__14ABaseMenuStatei");
 
     TUINT8 m_aUnk04[0x288];
     TINT m_iUnk288;

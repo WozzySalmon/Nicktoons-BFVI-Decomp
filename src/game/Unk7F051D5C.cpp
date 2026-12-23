@@ -76,7 +76,7 @@ void ASplashScreenState::OnInsertion()
     m_oText.Unk7F068848(TTRUE);
     m_oText.Unk7F068A18();
     m_oText.SetAnchors(7, 7);
-    m_oText.m_oUnk10.Set(pData->m_fUnkA08, -pData->m_fUnkA0C);
+    m_oText.m_oTransform.SetTranslation(pData->m_fUnkA08, -pData->m_fUnkA0C);
     ABaseMenuState::OnInsertion();
     Unk7F044FA8(13, 7, 0.0f, 0.0f);
     fn_7F045014();

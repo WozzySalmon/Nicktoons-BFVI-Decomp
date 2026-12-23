@@ -68,7 +68,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
     m_oText.SetAnchors(7, 4);
     m_oText.Unk7F071E48(m_strText.GetString(), TTRUE);
-    m_oText.m_oUnk10.Set(0.0f, 23.0f - fHalfHeight);
+    m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
     m_oUnk2C.Unk7F18C4A8(&fWidth, &fHeight);
@@ -82,7 +82,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
     m_oPrompt.Unk7F071E48((const TWCHAR *)lbl_80135774->Unk7F18ECE0(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
-    m_oPrompt.m_oUnk10.Set(0.0f, pData->m_fUnk8E4);
+    m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
     ABaseMenuState::OnInsertion();
 }
 

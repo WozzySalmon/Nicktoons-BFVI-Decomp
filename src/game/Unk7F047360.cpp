@@ -97,7 +97,7 @@ void fn_7F0A815C(void *a_pObj, TUINT8 a_uiValue) __asm__("Unk7F0A815C__12TUnk7F0
 
 class ABaseMenuState : public TObject {
 public:
-    ABaseMenuState() __asm__("fn_7F044A50");
+    ABaseMenuState() __asm__("__14ABaseMenuState");
     virtual ~ABaseMenuState();
     static TClass ms_oClass;
 
@@ -130,19 +130,19 @@ public:
 
     AAudioSettingsMenuState();
 
-    virtual void fn_7F045094() __asm__("fn_7F045094");
-    virtual void fn_7F04516C() __asm__("fn_7F04516C");
+    virtual void fn_7F045094() __asm__("Unk7F045AF8__14ABaseMenuState");
+    virtual void fn_7F04516C() __asm__("Unk7F045AFC__14ABaseMenuState");
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void fn_7F047580() __asm__("fn_7F047580");
     virtual void fn_7F047824() __asm__("fn_7F047824");
     virtual void fn_7F045748() __asm__("fn_7F045748");
     virtual void fn_7F04568C() __asm__("fn_7F04568C");
-    virtual void fn_7F044D04() __asm__("fn_7F044D04");
-    virtual void fn_7F044D98() __asm__("fn_7F044D98");
+    virtual void fn_7F044D04() __asm__("OnActivate__14ABaseMenuState");
+    virtual void fn_7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
     virtual void fn_7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual void fn_7F045064() __asm__("fn_7F045064");
+    virtual void fn_7F045064() __asm__("Unk7F045B0C__14ABaseMenuState");
     virtual void fn_7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT fn_7F045174() __asm__("fn_7F045174");
+    virtual TINT fn_7F045174() __asm__("Unk7F045174__14ABaseMenuState");
 
     void fn_7F047BAC(TBOOL a_bFlag) __asm__("fn_7F047BAC");
     void Unk7F047C24();

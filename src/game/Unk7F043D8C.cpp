@@ -36,5 +36,5 @@ void TUnk7F043D8C::SetText(TINT a_iText)
     m_oText.Unk7F068A18();
     m_oText.SetUnk50(16);
     m_oText.SetAnchors(7, 7);
-    m_oText.m_oUnk10.Set(pData->m_fUnkA08, -pData->m_fUnkA0C);
+    m_oText.m_oTransform.SetTranslation(pData->m_fUnkA08, -pData->m_fUnkA0C);
 }

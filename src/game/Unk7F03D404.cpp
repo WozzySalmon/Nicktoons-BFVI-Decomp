@@ -4,6 +4,8 @@
 #include "toshi/TString8.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F05023C.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk80135224.h"
 #include "game/TUnk7F086C1C.h"
 
 class AInGameState {
@@ -33,30 +35,6 @@ public:
 class TUnk7F18EC00 {
 public:
     const TWCHAR *Unk7F18ECE0(TINT a_iId) __asm__("fn_7F18ECE0");
-};
-
-struct TUnk80135224Data {
-    TUINT8 m_aUnk00[0x34];
-    TUINT8 m_aUnk34[0x10C - 0x34];
-    TUINT8 m_aUnk10C[0x374 - 0x10C];
-    TUINT8 m_aUnk374[0x3EC - 0x374];
-    TUINT8 m_aUnk3EC[0x580 - 0x3EC];
-    TUINT8 m_aUnk580[4];
-};
-
-struct TUnk80135224 {
-    TUINT8 m_aUnk[0x58];
-    TUnk80135224Data *m_pUnk58;
-};
-
-struct TUnk7F03D638Key {
-    TUINT32 m_uiUnk0;
-    TUINT32 m_uiUnk4;
-};
-
-struct TUnk80135098 {
-    TUINT8 m_aUnk[0x138];
-    TUnk7F03D638Key m_oUnk138;
 };
 
 // The stack of game states.
@@ -110,7 +88,7 @@ void AConfirmLoadLevelState::OnRemoval()
     case 0: {
         ABaseMenuState::OnRemoval();
 
-        TUnk7F03D638Key oZero;
+        TUnk80135098::TUnk138 oZero;
         oZero.m_uiUnk0 = 0;
         oZero.m_uiUnk4 = 0;
         lbl_80135098->m_oUnk138 = oZero;

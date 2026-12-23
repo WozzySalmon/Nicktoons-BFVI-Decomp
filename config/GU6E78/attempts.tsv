@@ -8058,3 +8058,21 @@ Unk7F0510CC__12TUnk7F05023Ci	game/Unk7F050228	7F0510CC	claude	2026-12-22	matched
 __17AOptionsMenuState	game/Unk7F051150	7F0511C0	claude	2026-12-22	matched	written with TUnk7F05023C.h
 OnInsertion__17AOptionsMenuState	game/Unk7F051150	7F05122C	claude	2026-12-22	matched	written with TUnk7F05023C.h
 OnRemoval__17AOptionsMenuState	game/Unk7F051150	7F051308	claude	2026-12-22	matched	written with TUnk7F05023C.h
+__14ABaseMenuState	game/Unk7F0449E0	7F044A50	claude	2026-12-22	matched	rewritten, linked
+_._14ABaseMenuState	game/Unk7F0449E0	7F044B10	claude	2026-12-22	matched	rewritten, linked
+OnUpdate__14ABaseMenuStatef	game/Unk7F0449E0	7F044B78	claude	2026-12-22	matched	rewritten, linked
+OnInsertion__14ABaseMenuState	game/Unk7F0449E0	7F044C28	claude	2026-12-22	matched	rewritten, linked
+Unk7F044C88__14ABaseMenuStatei	game/Unk7F0449E0	7F044C88	claude	2026-12-22	matched	rewritten, linked
+OnRemoval__14ABaseMenuState	game/Unk7F0449E0	7F044C90	claude	2026-12-22	matched	rewritten, linked
+OnActivate__14ABaseMenuState	game/Unk7F0449E0	7F044D04	claude	2026-12-22	matched	rewritten, linked
+OnDeactivate__14ABaseMenuState	game/Unk7F0449E0	7F044D98	claude	2026-12-22	matched	rewritten, linked
+Unk7F044DEC__14ABaseMenuState	game/Unk7F0449E0	7F044DEC	claude	2026-12-22	matched	rewritten, linked
+fn_7F044E18	game/Unk7F0449E0	7F044E18	claude	2026-12-22	matched	rewritten, linked
+fn_7F044EB0	game/Unk7F0449E0	7F044EB0	claude	2026-12-22	matched	rewritten, linked
+Unk7F044EFC__14ABaseMenuStatei	game/Unk7F0449E0	7F044EFC	claude	2026-12-22	matched	rewritten, linked
+Unk7F044FA8__14ABaseMenuStateiiff	game/Unk7F0449E0	7F044FA8	claude	2026-12-22	matched	rewritten, linked
+fn_7F045014	game/Unk7F0449E0	7F045014	claude	2026-12-22	matched	rewritten, linked
+Unk7F045B0C__14ABaseMenuState	game/Unk7F0449E0	7F045064	claude	2026-12-22	matched	rewritten, linked
+Unk7F045AF8__14ABaseMenuState	game/Unk7F0449E0	7F045094	claude	2026-12-22	matched	rewritten, linked
+Unk7F045AFC__14ABaseMenuState	game/Unk7F0449E0	7F04516C	claude	2026-12-22	matched	rewritten, linked
+Unk7F045174__14ABaseMenuState	game/Unk7F0449E0	7F045174	claude	2026-12-22	matched	rewritten, linked

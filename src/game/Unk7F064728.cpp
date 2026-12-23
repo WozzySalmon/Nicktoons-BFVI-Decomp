@@ -7,23 +7,23 @@
 
 class ABaseMenuState : public TObject {
 public:
-    ABaseMenuState() __asm__("fn_7F044A50");
+    ABaseMenuState() __asm__("__14ABaseMenuState");
     virtual ~ABaseMenuState();
     static TClass ms_oClass;
 
-    virtual void Unk7F045094() __asm__("fn_7F045094");
-    virtual TBOOL Unk7F04516C() __asm__("fn_7F04516C");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F044B78");
-    virtual void OnInsertion() __asm__("fn_7F044C28");
-    virtual void OnRemoval() __asm__("fn_7F044C90");
+    virtual void Unk7F045094() __asm__("Unk7F045AF8__14ABaseMenuState");
+    virtual TBOOL Unk7F04516C() __asm__("Unk7F045AFC__14ABaseMenuState");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__14ABaseMenuStatef");
+    virtual void OnInsertion() __asm__("OnInsertion__14ABaseMenuState");
+    virtual void OnRemoval() __asm__("OnRemoval__14ABaseMenuState");
     virtual void Unk7F045748() __asm__("fn_7F045748");
     virtual void Unk7F04568C(void *a_pPrevious) __asm__("fn_7F04568C");
-    virtual void Unk7F044D04() __asm__("fn_7F044D04");
-    virtual void Unk7F044D98() __asm__("fn_7F044D98");
+    virtual void Unk7F044D04() __asm__("OnActivate__14ABaseMenuState");
+    virtual void Unk7F044D98() __asm__("OnDeactivate__14ABaseMenuState");
     virtual TBOOL Unk7F045B04() __asm__("Unk7F045B04__10AGameState");
-    virtual TBOOL Unk7F045064() __asm__("fn_7F045064");
+    virtual TBOOL Unk7F045064() __asm__("Unk7F045B0C__14ABaseMenuState");
     virtual TBOOL Unk7F045B14() __asm__("Unk7F045B14__10AGameState");
-    virtual TINT Unk7F045174() __asm__("fn_7F045174");
+    virtual TINT Unk7F045174() __asm__("Unk7F045174__14ABaseMenuState");
 
     TUINT8 m_aUnk04[0x28];
 };

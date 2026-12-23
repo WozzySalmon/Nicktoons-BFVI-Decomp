@@ -150,7 +150,7 @@ void AInGamePauseState::Unk7F04F6C8(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pP
     TFLOAT fTop = fParentHeight;
     a_pElement->m_iUnk34 = 1;
     a_pElement->m_iUnk38 = 1;
-    a_pElement->m_oUnk10.Set(0.0f, fTop + pData->m_fUnk874);
+    a_pElement->m_oTransform.SetTranslation(0.0f, fTop + pData->m_fUnk874);
     a_pParent->Unk7F18C4BC(TMath::Max(fWidth, fParentWidth), fTop + fHeight + pData->m_fUnk874);
     a_pParent->Unk7F18BE50(a_pElement);
 }
