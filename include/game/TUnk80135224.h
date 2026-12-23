@@ -29,7 +29,11 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk8E4;          // 0x8E4
     TUINT8 m_aUnk8E8[0x970 - 0x8E8];
     TFLOAT m_fUnk970;          // 0x970: the bonus timer's text scale
-    TUINT8 m_aUnk974[0xA08 - 0x974];
+    TUINT8 m_aUnk974[0x9C4 - 0x974];
+    TFLOAT m_fUnk9C4;          // 0x9C4: the autosave text's distance from the right,
+    TFLOAT m_fUnk9C8;          // 0x9C8: from the bottom,
+    TFLOAT m_fUnk9CC;          // 0x9CC: and from the bottom over the HUD
+    TUINT8 m_aUnk9D0[0xA08 - 0x9D0];
     TFLOAT m_fUnkA08;          // 0xA08
     TFLOAT m_fUnkA0C;          // 0xA0C
 };

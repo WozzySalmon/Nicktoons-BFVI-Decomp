@@ -4,14 +4,13 @@
 #include "toshi/TObject.h"
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *AChangedMemCardConfirmSaveMenuState::GetClass() const { return &ms_oClass; }
 TObject *AChangedMemCardConfirmSaveMenuState::CreateTObject() { return (TObject *)new AChangedMemCardConfirmSaveMenuState(); }
@@ -46,7 +45,7 @@ void AChangedMemCardConfirmSaveMenuState::OnRemoval()
         pMenu->Unk7F050CE4(0x20);
     } else {
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
-        if (lbl_801354F0->m_iUnk35C == 2)
+        if (AAutosaveManager::GetSingleton()->m_iUnk35C == 2)
             pMenu->m_iUnk15CC = 0;
         pMenu->Unk7F050CE4(0xa);
     }

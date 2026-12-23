@@ -1,6 +1,7 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AFXCompositionManager.h"
@@ -147,28 +148,6 @@ public:
     TUINT8 m_aUnk[0x20];
 };
 
-class TUnk7F0A7F4C {
-public:
-    TUINT8 Unk7F0A816C() __asm__("Unk7F0A816C__12TUnk7F0A7F4C");
-
-    TFLOAT m_fUnk0;
-    TFLOAT m_fUnk4;
-    TFLOAT m_fUnk8;
-    TUINT8 m_uiUnkC;
-    TUINT8 m_uiUnkD;
-    TUINT8 m_uiUnkE;
-    TUINT8 m_uiUnkF;
-    TUINT8 m_uiUnk10;
-};
-
-class TUnk7F0A7D38 {
-public:
-    TUINT8 m_aUnk0[8];
-    TINT m_iUnk8;
-    TUINT8 m_aUnkC[0x414];
-    TUnk7F0A7F4C m_oUnk420;
-};
-
 class TUnk800AD584 {
 public:
     TUINT8 m_aUnk[0xc];
@@ -190,12 +169,6 @@ public:
     TUINT8 m_aUnk[0x9c];
 };
 
-class TUnk7F0ADD3C {
-public:
-    TUnk7F0ADD3C() __asm__("fn_7F0ADD3C");
-
-    TUINT8 m_aUnk[0x364];
-};
 
 class TUnk7F08C6A0 {
 public:
@@ -252,7 +225,7 @@ extern TUnk80135134 *lbl_80135134;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F18EC00 *lbl_80135774;
 extern TUnk7F05023C *lbl_801351E8;
-extern AMoviePlayer *lbl_801350A8;
+extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
 void fn_7F0878A8() __asm__("fn_7F0878A8");
@@ -360,7 +333,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new AFXCompositionManager();
         T2GUIFontManager::Open("data/gui/fonts.trb");
         fn_7F0664BC();
-        new TUnk7F0ADD3C();
+        new AAutosaveManager();
         new TUnk7F08C6A0(0);
         new TUnk7F07BFFC();
         fn_7F07E308();

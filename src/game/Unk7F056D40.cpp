@@ -2,11 +2,10 @@
 #include <new>
 #include "game/AFrontEndSaveStates.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 
 class APreNewGameMenuState;
 
-extern TUnk7F0ADD3C *lbl_801354F0;
 
 void fn_7F058090(APreNewGameMenuState *a_pOwner, TINT a_iResult) __asm__("Unk7F058090__20APreNewGameMenuStatei");
 
@@ -26,5 +25,5 @@ void AFrontEndNewGameLoad::OnRemoval()
 
 TBOOL AFrontEndNewGameLoad::Unk7F045AFC()
 {
-    return lbl_801354F0->m_iUnk35C != 0;
+    return AAutosaveManager::GetSingleton()->m_iUnk35C != 0;
 }

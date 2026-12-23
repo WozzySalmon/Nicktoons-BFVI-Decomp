@@ -5,7 +5,7 @@
 #include "game/AGameState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F07237C.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnk7F18BD34.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
@@ -30,7 +30,6 @@ public:
 };
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
@@ -53,7 +52,7 @@ AAutosaveWaitState::~AAutosaveWaitState() {}
 
 TBOOL AAutosaveWaitState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801354F0->m_iUnk04 == 0)
+    if (AAutosaveManager::GetSingleton()->m_eState == 0)
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }

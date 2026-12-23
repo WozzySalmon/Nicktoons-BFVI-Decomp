@@ -10,7 +10,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TInputGCDeviceController.h"
 
-extern AMoviePlayer *lbl_801350A8 __asm__("lbl_801350A8");
+extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 void BinkSetSoundOnOff(void *a_hBink, TINT a_iOnOff) __asm__("fn_7F1972D8");
 
 class ARandom {

@@ -18,6 +18,7 @@ public:
     // The size its text needs.
     void Unk7F18E044(TFLOAT *a_pfWidth, TFLOAT *a_pfHeight) __asm__("fn_7F18E044");
     void Unk7F18DFF8(void *a_pFont) __asm__("fn_7F18DFF8");
+    void SetFont(void *a_pFont, TFLOAT a_fWidth) __asm__("fn_7F18DFF8");
     void Unk7F072054(void *a_pAnim, void *a_pTarget) __asm__("Unk7F072054__12TUnk7F071B74Pvi");
     void Unk7F072078(void *a_pAnim, void *a_pTarget) __asm__("Unk7F072078__12TUnk7F071B74Pvi");
 

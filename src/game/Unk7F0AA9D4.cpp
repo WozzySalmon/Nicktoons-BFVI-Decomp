@@ -5,11 +5,10 @@
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TUnk7F0AA9D4::TUnk7F0AA9D4()
 {
@@ -48,7 +47,7 @@ GCSaveLoadState *TUnk7F0AA9D4::Run(TFLOAT a_fDeltaTime)
             if (m_pSKU->GetMode() == SaveLoadSKU::MODE_Load || m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk1 ||
                 m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk9) {
                 delete this;
-                lbl_801354F0->m_iUnk0C = 0;
+                AAutosaveManager::GetSingleton()->m_bEnabled = 0;
                 return new TUnk7F0AA8D4(0x1CF);
             }
             m_pSKU->m_iResult = -3;
@@ -99,7 +98,7 @@ GCSaveLoadState *TUnk7F0AA9D4::Run(TFLOAT a_fDeltaTime)
             case SaveLoadSKU::MODE_Unk1:
             case SaveLoadSKU::MODE_Unk9:
                 delete this;
-                lbl_801354F0->m_iUnk0C = 0;
+                AAutosaveManager::GetSingleton()->m_bEnabled = 0;
                 return new TUnk7F0AA8D4(0x1CF);
             }
             delete this;

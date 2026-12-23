@@ -8,7 +8,7 @@
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
@@ -16,7 +16,6 @@
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AConfirmCreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
@@ -60,10 +59,10 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     }
     case 1: {
         Unk7F056338();
-        TBOOL bFlag = lbl_801354F0->IsUnk35C();
+        TBOOL bFlag = AAutosaveManager::GetSingleton()->IsUnk35C();
         if (bFlag) {
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
-            if (lbl_801354F0->m_iUnk35C == 2)
+            if (AAutosaveManager::GetSingleton()->m_iUnk35C == 2)
                 pMenu->m_iUnk15CC = 0;
             pMenu->Unk7F050CE4(0xa);
         } else {
@@ -81,7 +80,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     }
     default:
         Unk7F056338();
-        if (!lbl_801354F0->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
             Unk7F044DEC();
         break;
     }

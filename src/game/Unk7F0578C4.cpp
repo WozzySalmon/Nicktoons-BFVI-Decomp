@@ -9,12 +9,11 @@
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -48,7 +47,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case 1: {
         m_iState = 2;
-        if (lbl_801354F0->IsUnk35C()) {
+        if (AAutosaveManager::GetSingleton()->IsUnk35C()) {
             Unk7F0579BC();
         } else {
             m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4.Unk7F0A7AB4();
@@ -99,7 +98,7 @@ void ANewGameSaveMenuState::OnRemoval()
     }
     default:
         delete m_pFile;
-        if (!lbl_801354F0->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
             lbl_801352C8->Unk7F0894AC(TString8("A1L1-001"), 0);
         break;
     }

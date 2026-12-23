@@ -6,7 +6,7 @@
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F008A70.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F13BCD0.h"
 

@@ -6,7 +6,7 @@
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F008A70.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F13BCD0.h"
 
@@ -25,7 +25,6 @@ public:
 
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);
 
@@ -44,7 +43,7 @@ void AEndLevelSaveState::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
     if (Unk26() == -7) {
-        lbl_801354F0->m_iUnk35C = 2;
+        AAutosaveManager::GetSingleton()->m_iUnk35C = 2;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
         pMenu->Unk7F050CE4(0x22);
     }

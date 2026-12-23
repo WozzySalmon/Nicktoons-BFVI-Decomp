@@ -188,4 +188,16 @@ public:
     virtual void OnRemoval();
 };
 
+// Shown when an autosave failed (game/Unk7F04D05C.cpp).
+class AFailedAutosaveMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AFailedAutosaveMenuState();
+    virtual ~AFailedAutosaveMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
 #endif

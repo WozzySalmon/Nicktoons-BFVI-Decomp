@@ -3,11 +3,10 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AInGameDisableAutosaveState.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
@@ -29,7 +28,7 @@ AInGameDisableAutosaveState::~AInGameDisableAutosaveState() {}
 
 void AInGameDisableAutosaveState::OnInsertion()
 {
-    lbl_801354F0->m_iUnk0C = 0;
+    AAutosaveManager::GetSingleton()->m_bEnabled = 0;
     const void *pTitle = lbl_80135774->Unk7F18ECE0(0x2c);
     const void *pText1 = lbl_80135774->Unk7F18ECE0(0x60);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk04);

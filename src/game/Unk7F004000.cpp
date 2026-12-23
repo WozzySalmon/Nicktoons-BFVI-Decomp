@@ -1,6 +1,7 @@
 // Seeded unit game/Unk7F004000.cpp (remaining functions are still original bytes).
 
 #include <new>
+#include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TApplication.h"
 #include "toshi/TStringManager.h"
@@ -28,12 +29,6 @@ extern TINT lbl_80135764 __asm__("lbl_80135764");
 extern TUnk801350BC *lbl_801350BC __asm__("lbl_801350BC");
 extern TUnk801350C0 *lbl_801350C0 __asm__("lbl_801350C0");
 
-class TUnk7F0ADD3C {
-public:
-    void Unk7F0ADFA8() __asm__("fn_7F0ADFA8");
-    TUINT8 m_aUnk00[4];
-    TINT m_iUnk4; // 0x4
-};
 
 class TUnk7F046B4D4StateMgr {
 public:
@@ -46,7 +41,6 @@ public:
 };
 
 extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk801350D0 *lbl_801350D0 __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 
 void fn_7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
@@ -152,12 +146,12 @@ void TUnk7F004000::Unk7F00412C(TBOOL a_bArg)
     if (bStateMgr && lbl_801351C8->Unk7F04640C()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
         fn_7F0A86C8(lbl_801351C8->Unk7F04640C());
     } else {
-        TBOOL bUnk = lbl_801354F0 != TNULL;
+        TBOOL bUnk = AAutosaveManager::GetSingleton() != TNULL;
         if (bUnk) {
-            TINT iState = lbl_801354F0->m_iUnk4;
+            TINT iState = AAutosaveManager::GetSingleton()->m_eState;
             TBOOL bRun = (iState != 0 && iState != 5) ? TTRUE : TFALSE;
             if (bRun)
-                lbl_801354F0->Unk7F0ADFA8();
+                AAutosaveManager::GetSingleton()->CancelSave();
         }
     }
     fn_8003B2E4();

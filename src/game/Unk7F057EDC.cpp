@@ -9,12 +9,11 @@
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -39,7 +38,7 @@ TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iState == 1) {
         m_iState = 2;
         AFrontEndNewGameLoad *pLoad = new AFrontEndNewGameLoad(this, m_pFile);
-        if (lbl_801354F0->IsUnk35C())
+        if (AAutosaveManager::GetSingleton()->IsUnk35C())
             pLoad->Unk25();
         else
             pLoad->Unk23();
@@ -110,7 +109,7 @@ void APreNewGameMenuState::OnRemoval()
         break;
     }
     case 3: {
-        if (lbl_801354F0->IsUnk35C())
+        if (AAutosaveManager::GetSingleton()->IsUnk35C())
             Unk7F0581CC();
         AConfirmCreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmCreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
@@ -118,7 +117,7 @@ void APreNewGameMenuState::OnRemoval()
         break;
     }
     case 4: {
-        if (lbl_801354F0->IsUnk35C())
+        if (AAutosaveManager::GetSingleton()->IsUnk35C())
             Unk7F0581CC();
         ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
@@ -127,7 +126,7 @@ void APreNewGameMenuState::OnRemoval()
     }
     case 6:
         Unk7F05810C();
-        if (!lbl_801354F0->IsUnk35C()) {
+        if (!AAutosaveManager::GetSingleton()->IsUnk35C()) {
             lbl_800AD55C.Unk7F004F50(0);
             lbl_800AD55C.m_pUnk2C->Unk7F0A7AB4();
             TUnk7F0A7C28Record &rSlot = lbl_800AD55C.m_pUnk28->m_pUnkC->GetSlot(0);
@@ -138,7 +137,7 @@ void APreNewGameMenuState::OnRemoval()
         break;
     case 7:
         Unk7F05810C();
-        if (!lbl_801354F0->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
             Unk7F044DEC();
         break;
     }

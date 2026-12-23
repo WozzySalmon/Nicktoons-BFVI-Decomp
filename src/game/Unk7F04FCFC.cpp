@@ -7,7 +7,7 @@
 #include "game/PoolBlocks.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnk7F13B6EC.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135098.h"
@@ -20,7 +20,6 @@ extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 void fn_7F045014() __asm__("fn_7F045014");
 
@@ -82,7 +81,7 @@ void AMainMenuState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0: {
-        lbl_801354F0->m_iUnk35C = 0;
+        AAutosaveManager::GetSingleton()->m_iUnk35C = 0;
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         pMenu->Unk7F050CE4(0x20);
         break;

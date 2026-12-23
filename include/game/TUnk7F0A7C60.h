@@ -76,6 +76,8 @@ public:
 // A save slot: whether it is used, and its game.
 class TUnk7F0A7C28Record {
 public:
+    TUnk7F0A7C28Record() { m_iUnk0 = 0; }
+
     TINT m_iUnk0;
     TUnk7F0A7A5C m_oUnk4;
 

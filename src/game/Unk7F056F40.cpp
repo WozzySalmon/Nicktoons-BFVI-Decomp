@@ -1,18 +1,12 @@
 // Class AFrontEndNewGameSave: the save state a new game opens.
 #include <new>
+#include "game/AAutosaveManager.h"
 #include "game/AFrontEndSaveStates.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/TUnk7F02EB14.h"
 
-class AAutosaveState {
-public:
-    TUINT8 m_aUnk[0x35c];
-    TINT m_iUnk35C;
-};
-
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
-extern AAutosaveState *lbl_801354F0 __asm__("lbl_801354F0");
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndNewGameSave, SaveLoadSKU, 0x10000, 1);
 
@@ -44,5 +38,5 @@ void AFrontEndNewGameSave::OnRemoval()
 
 TBOOL AFrontEndNewGameSave::Unk7F045AFC()
 {
-    return lbl_801354F0->m_iUnk35C != 0;
+    return AAutosaveManager::GetSingleton()->m_iUnk35C != 0;
 }

@@ -203,9 +203,9 @@ void TUnk7F06F378::Unk7F06F528()
 // GUI element class whose vtable is lbl_80052120.
 void TUnk7F0701C0::Unk7F070358() {}
 
-void TUnk7F0701C0::Unk7F07021C(void *a_pUnk)
+void TUnk7F0701C0::Unk7F07021C(TBOOL a_bPlaying)
 {
-    m_oUnk68.Unk7F06F54C(a_pUnk);
+    m_oUnk68.Unk7F06F54C(a_bPlaying);
 }
 
 void TUnk7F0701C0::Unk7F070240(void *a_pUnk)
@@ -803,7 +803,7 @@ public:
 
 void TUnk7F071B74::Unk7F072054(void *a_pUnk, TINT a_iValue)
 {
-    m_oUnk80.Unk7F06F410(a_pUnk, a_iValue);
+    m_oUnk80.Unk7F06F410((const TUnk7F0676F4 *)a_pUnk, (TUnk7F18BD34 *)a_iValue);
 }
 
 void TUnk7F071B74::Unk7F072078(void *a_pUnk, TINT a_iValue)

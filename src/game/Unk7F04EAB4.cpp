@@ -8,19 +8,8 @@
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0676F4.h"
+#include "game/TUnk7F06F378.h"
 #include "game/TUnk7F18DC14.h"
-
-// An animation (0x78 bytes).
-class TUnk7F06F378 {
-public:
-    TUnk7F06F378() __asm__("fn_7F06F378");
-    ~TUnk7F06F378();
-
-    void Unk7F06F410(const TUnk7F0676F4 *a_pParams, TINT a_iUnk) __asm__("fn_7F06F410");
-    void Unk7F06F464(TFLOAT a_fDeltaTime) __asm__("fn_7F06F464");
-
-    TUINT8 m_aUnk[0x78];
-};
 
 class AInGamePauseState : public ABaseMenuState {
     TDECLARE_CLASS();

@@ -9,7 +9,7 @@
 // TUnk7F0A9044. Code in game/Unk7F0ADAC0.cpp.
 class TUnk7F0ADAC0 : public GCSaveLoadState {
 public:
-    TUnk7F0ADAC0(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2) __asm__("fn_7F0ADAC0");
+    TUnk7F0ADAC0(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2);
     virtual ~TUnk7F0ADAC0();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 

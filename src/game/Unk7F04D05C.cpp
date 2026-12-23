@@ -3,24 +3,14 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AInGameDisableAutosaveState.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
+#include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
 // Asks whether to try again or to turn autosave off.
-class AFailedAutosaveMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AFailedAutosaveMenuState();
-    virtual ~AFailedAutosaveMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
-
 class ASyncAutosaveState : public TObject {
 public:
     ASyncAutosaveState() __asm__("__18ASyncAutosaveState");
@@ -47,7 +37,6 @@ public:
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *AFailedAutosaveMenuState::GetClass() const { return &ms_oClass; }
 TObject *AFailedAutosaveMenuState::CreateTObject() { return (TObject *)new AFailedAutosaveMenuState(); }
@@ -85,13 +74,13 @@ void AFailedAutosaveMenuState::OnRemoval()
         break;
     }
     case 1: {
-        lbl_801354F0->Unk7F0ADED8(-6);
+        AAutosaveManager::GetSingleton()->OnSaveFinished(-6);
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         pMenu->Unk7F050CE4(0xa);
         break;
     }
     default:
-        lbl_801354F0->Unk7F0ADED8(-6);
+        AAutosaveManager::GetSingleton()->OnSaveFinished(-6);
         break;
     }
     ABaseMenuState::OnRemoval();

@@ -112,11 +112,6 @@ public:
     TUnk7F043934() __asm__("__12TUnk7F043934");
 };
 
-class AFailedAutosaveMenuState : public ABaseMenuState {
-public:
-    AFailedAutosaveMenuState() __asm__("__24AFailedAutosaveMenuState");
-};
-
 class AChoosePlayersState : public ABaseMenuState {
 public:
     AChoosePlayersState() __asm__("__19AChoosePlayersState");
@@ -130,7 +125,7 @@ public:
 };
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern AMoviePlayer *lbl_801350A8 __asm__("lbl_801350A8");
+extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 inline TSingleton<TUnk7F05023C>::TSingleton() { ms_pSingleton = static_cast<TUnk7F05023C *>(this); }
 inline TSingleton<TUnk7F05023C>::~TSingleton() { ms_pSingleton = TNULL; }

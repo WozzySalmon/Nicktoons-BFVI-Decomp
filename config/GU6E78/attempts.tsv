@@ -9098,3 +9098,25 @@ IsResetPressed__15GCSaveLoadState	game/Unk7F0ACCE0	7F0AD8A4	claude	2026-12-22	ma
 DeleteMenu__15GCSaveLoadState	game/Unk7F0ACCE0	7F0AD8CC	claude	2026-12-22	matched	ported from Unite's memory-card jobs
 ShowPrompts__15GCSaveLoadStatei	game/Unk7F0ACCE0	7F0AD944	claude	2026-12-22	matched	ported from Unite's memory-card jobs
 Cancel__15GCSaveLoadState	game/Unk7F0ACCE0	7F0ADA64	claude	2026-12-22	matched	ported from Unite's memory-card jobs
+__12TUnk7F0ADAC0iiff	game/Unk7F0ADAC0	7F0ADAC0	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+Run__12TUnk7F0ADAC0f	game/Unk7F0ADAC0	7F0ADB78	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+_._12TUnk7F0ADAC0	game/Unk7F0ADAC0	7F0ADC80	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+GetClass__C14AAutosaveState	game/Unk7F0ADCD0	7F0ADCD0	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+CreateTObject__14AAutosaveState	game/Unk7F0ADCD0	7F0ADCDC	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+CreateTObjectInPlace__14AAutosaveStatePv	game/Unk7F0ADCD0	7F0ADCE4	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+InitialiseClass__14AAutosaveState	game/Unk7F0ADCD0	7F0ADCEC	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+DeinitialiseClass__14AAutosaveState	game/Unk7F0ADCD0	7F0ADCF0	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+__14AAutosaveState	game/Unk7F0ADCD0	7F0ADCF4	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+__16AAutosaveManager	game/Unk7F0ADCD0	7F0ADD3C	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+_._16AAutosaveManager	game/Unk7F0ADCD0	7F0ADDBC	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+SetUpText__16AAutosaveManager	game/Unk7F0ADCD0	7F0ADE5C	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+OnSaveFinished__16AAutosaveManageri	game/Unk7F0ADCD0	7F0ADED8	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+RestoreSlot__16AAutosaveManager	game/Unk7F0ADCD0	7F0ADF60	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+CancelSave__16AAutosaveManager	game/Unk7F0ADCD0	7F0ADFA8	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+Update__16AAutosaveManagerf	game/Unk7F0ADCD0	7F0ADFCC	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+UpdateTextPosition__16AAutosaveManager	game/Unk7F0ADCD0	7F0AE1E8	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+Save__16AAutosaveManager	game/Unk7F0ADCD0	7F0AE280	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+GetFade__16AAutosaveManageriR12TUnk7F0676F4	game/Unk7F0ADCD0	7F0AE33C	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+StartFade__16AAutosaveManageri	game/Unk7F0ADCD0	7F0AE460	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+UpdateFade__16AAutosaveManagerf	game/Unk7F0ADCD0	7F0AE4F4	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+_._14AAutosaveState	game/Unk7F0ADCD0	7F0AE61C	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager

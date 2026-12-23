@@ -4,14 +4,13 @@
 #include "toshi/TObject.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0ADD3C.h"
+#include "game/AAutosaveManager.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *ANewGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ANewGameMenuState::CreateTObject() { return (TObject *)new ANewGameMenuState(); }
@@ -65,7 +64,7 @@ void ANewGameMenuState::OnRemoval()
         Unk7F057360(m_iUnk159C);
     } else {
         delete m_pFile;
-        if (!lbl_801354F0->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
             Unk7F044DEC();
     }
     ABaseMenuState::OnRemoval();
