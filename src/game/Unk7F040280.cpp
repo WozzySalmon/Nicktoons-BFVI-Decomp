@@ -422,7 +422,7 @@ TBOOL ALoadLevelState::IsBonusLevel(const TString8 &a_rcLevel)
 void ALoadLevelState::UpdateModels(TFLOAT a_fDeltaTime)
 {
     if (m_eState == STATE_WaitForModels) {
-        if (!m_pModels->IsLoading()) {
+        if (!m_pModels->IsLoading(a_fDeltaTime)) {
             if (m_bNoCharacters)
                 SetState(STATE_LoadCharacters);
             else
@@ -591,7 +591,7 @@ void ALoadLevelState::LoadPlayers()
 
 void ALoadLevelState::WaitForModel(TFLOAT a_fDeltaTime)
 {
-    if (!m_pModels->IsLoading())
+    if (!m_pModels->IsLoading(a_fDeltaTime))
         SetState(STATE_CreateModel);
 }
 

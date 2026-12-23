@@ -508,10 +508,14 @@ game/Unk7F03E00C.cpp:
 	.bss        start:0x800CB460 end:0x800CB490
 
 game/Unk7F03E53C.cpp:
-	.vmtext     start:0x7F03E53C end:0x7F03F09C
+	.vmtext     start:0x7F03E53C end:0x7F03ED30
+	.rodata     start:0x800494F0 end:0x80049990
+
+game/Unk7F03ED30.cpp:
+	.vmtext     start:0x7F03ED30 end:0x7F03F09C
 	.ctors      start:0x7F1EB2B0 end:0x7F1EB2B4
 	.dtors      start:0x7F1EB800 end:0x7F1EB804
-	.rodata     start:0x800494F0 end:0x80049A78
+	.rodata     start:0x80049990 end:0x80049A78
 	.bss        start:0x800CB490 end:0x800CB4C0
 
 game/Unk7F03F09C.cpp:

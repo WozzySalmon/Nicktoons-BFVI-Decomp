@@ -11875,3 +11875,16 @@ PushBack__t15T2DynamicVector1ZPCcRCPCc	game/Unk7F042780	7F043274	claude	2026-12-
 Size__Ct15T2DynamicVector1ZPCc	game/Unk7F042780	7F0432D8	claude	2026-12-23	matched	written from its disassembly
 Unk7F045AFC__11AMovieState	game/Unk7F042780	7F043378	claude	2026-12-23	matched	written from its disassembly
 _._t15T2DynamicVector1ZPCc	game/Unk7F042780	7F043380	claude	2026-12-23	matched	written from its disassembly
+OnUpdate__12AInGameStatef	game/Unk7F03F09C	7F03F260	claude	2026-12-23	parked	163 vs 164 insns: the original returns TFALSE from a block after the updates, ours loads it before the branch
+OnInsertion__12AInGameState	game/Unk7F03F09C	7F03F570	claude	2026-12-23	parked	6 of 139 differ: the first store comes before the load of 0.8f
+_._15AFXPreviewState	game/Unk7F03E53C	7F03E53C	claude	2026-12-23	matched	written from its disassembly
+OnUpdate__15AFXPreviewStatef	game/Unk7F03E53C	7F03E5C4	claude	2026-12-23	matched	written from its disassembly
+OnInsertion__15AFXPreviewState	game/Unk7F03E53C	7F03EAA4	claude	2026-12-23	matched	written from its disassembly
+OnRemoval__15AFXPreviewState	game/Unk7F03E53C	7F03EC24	claude	2026-12-23	matched	written from its disassembly
+OnActivate__15AFXPreviewState	game/Unk7F03E53C	7F03ECF0	claude	2026-12-23	matched	written from its disassembly
+OnDeactivate__15AFXPreviewState	game/Unk7F03E53C	7F03ED10	claude	2026-12-23	matched	written from its disassembly
+__17AInGamePopUpState	game/Unk7F03ED30	7F03EDA0	claude	2026-12-23	matched	written from its disassembly
+_._17AInGamePopUpState	game/Unk7F03ED30	7F03EDE4	claude	2026-12-23	matched	written from its disassembly
+OnInsertion__17AInGamePopUpState	game/Unk7F03ED30	7F03EE34	claude	2026-12-23	matched	written from its disassembly
+OnRemoval__17AInGamePopUpState	game/Unk7F03ED30	7F03EF08	claude	2026-12-23	matched	written from its disassembly
+OnUpdate__17AInGamePopUpStatef	game/Unk7F03ED30	7F03EF48	claude	2026-12-23	matched	written from its disassembly

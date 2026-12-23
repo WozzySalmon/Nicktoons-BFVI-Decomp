@@ -175,7 +175,7 @@ void TUnk80135084::Unk7F006C50()
     m_oTRB.Close();
 }
 
-TBOOL TUnk80135084::IsLoading()
+TBOOL TUnk80135084::IsLoading(TFLOAT a_fDeltaTime)
 {
     TINT i;
     for (i = 0; i < m_oKeyLibraryJobs.Count(); i++) {

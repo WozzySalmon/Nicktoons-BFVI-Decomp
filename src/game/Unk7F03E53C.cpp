@@ -1,28 +1,183 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AInGamePopUpState: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Previews an effect composition.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "game/ABaseMenuState.h"
+#include "toshi/TFile.h"
+#include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TParticleSystem.h"
+#include "toshi/TString8.h"
+#include "game/AFXCompositionManager.h"
+#include "game/AFXPreviewState.h"
+#include "game/AModelFactory.h"
+#include "game/AModelInstance.h"
+#include "game/ATRBResourceFactory.h"
+#include "game/TUnk7F033410.h"
+#include "game/TUnk80135084.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk80135134.h"
 
-class AInGamePopUpState {
-    TDECLARE_CLASS();
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
-public:
-    AInGamePopUpState() __asm__("fn_7F03EDA0");
+// The texts, with two bytes for each character.
+#define TEXT_ROTATING TS16_LITERAL("\000M\000o\000v\000e\000m\000e\000n\000t\000:\000 \000R\000o\000t\000a\000t\000i\000n\000g\000")
+#define TEXT_STATIONARY TS16_LITERAL("\000M\000o\000v\000e\000m\000e\000n\000t\000:\000 \000S\000t\000a\000t\000i\000o\000n\000a\000r\000y\000")
+#define TEXT_PRESS TS16_LITERAL("\000P\000r\000e\000s\000s\000 \000F\0001\000 \000f\000o\000r\000 \000h\000e\000l\000p\000")
 
-    TUINT8 m_aUnk[0x15e8];
-};
+// Removed by the linker: only its texts and numbers are left.
+AFXPreviewState::AFXPreviewState()
+    : m_iState(STATE_LoadModels), m_iModel(MODEL_None), m_bRotating(TTRUE), m_bHelp(TFALSE), m_fTime(0.0f)
+{
+    m_oMovementText.SetText(TEXT_ROTATING);
+    m_oHelpText.SetText(TEXT_PRESS);
+    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oMovementText.SetAlpha(1.0f);
+    m_oMovementText.m_oTransform.SetTranslation(10.0f, -10.0f);
+}
 
-TClass *AInGamePopUpState::GetClass() const { return &ms_oClass; }
-TObject *AInGamePopUpState::CreateTObject() { return (TObject *)new AInGamePopUpState(); }
-TObject *AInGamePopUpState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AInGamePopUpState(); }
-void AInGamePopUpState::InitialiseClass() {}
-void AInGamePopUpState::DeinitialiseClass() {}
-TClass AInGamePopUpState::ms_oClass("AInGamePopUpState", &ABaseMenuState::ms_oClass, AInGamePopUpState::CreateTObject, AInGamePopUpState::CreateTObjectInPlace,
-                       AInGamePopUpState::InitialiseClass, AInGamePopUpState::DeinitialiseClass, 0x10000,
-                       sizeof(AInGamePopUpState), 4);
+AFXPreviewState::~AFXPreviewState()
+{
+    m_oMovementText.RemoveSelf();
+}
+
+TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    switch (m_iState) {
+    case STATE_LoadModels:
+        if (!lbl_80135084->IsLoading(a_fDeltaTime)) {
+            TSingleton<AFXCompositionManager>::ms_pSingleton->Load("data/FxPreviewLevel/fxdata.trb");
+            m_iState = STATE_LoadParticles;
+        }
+        break;
+    case STATE_LoadParticles:
+        TParticleSystem::s_pSingleton->LoadTRB("data/FxPreviewLevel/FXParticles");
+        m_iState = STATE_LoadEffects;
+        return AGameState::OnUpdate(a_fDeltaTime);
+    case STATE_LoadEffects:
+        if (TSingleton<AFXCompositionManager>::ms_pSingleton->IsDoneLoading() == TTRUE) {
+            m_oEffect.Initialize("fxpreview");
+            m_apModels[0] = AModelFactory::ms_pSingleton->CreateInstance("bob.trb", TTRUE);
+            m_apModels[0]->SetVisible(TFALSE);
+            m_apModels[1] = AModelFactory::ms_pSingleton->CreateInstance("danny.trb", TTRUE);
+            m_apModels[1]->SetVisible(TFALSE);
+            m_iState = STATE_Running;
+        }
+        break;
+    default: {
+        m_fTime += a_fDeltaTime;
+        if (m_bRotating) {
+            TMatrix44 oTransform = TMatrix44::IDENTITY;
+            TFLOAT fSin, fCos;
+            TMath::SinCos(m_fTime * g_fPi, fSin, fCos);
+            oTransform.SetTranslation3(fSin * 3.0f, 0.0f, fCos * 3.0f);
+            m_oEffect.SetTransform(oTransform);
+        }
+        m_oEffect.Update(a_fDeltaTime);
+
+        m_oInput.Unk7F008E50(a_fDeltaTime);
+        if (m_oInput.Unk7F0097D0(1) == TTRUE) {
+            m_oEffect.TriggerEffect(TMatrix44::IDENTITY);
+        } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+            for (TINT i = 0; i < NUM_MODELS; i++)
+                m_apModels[i]->SetVisible(TFALSE);
+            if (m_iModel == MODEL_None) {
+                m_iModel = 0;
+                m_apModels[m_iModel]->SetVisible(TTRUE);
+            } else {
+                m_iModel++;
+                if (m_iModel > NUM_MODELS - 1)
+                    m_iModel = MODEL_None;
+                else
+                    m_apModels[m_iModel]->SetVisible(TTRUE);
+            }
+        } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+            for (TINT i = 0; i < NUM_MODELS; i++)
+                m_apModels[i]->SetVisible(TFALSE);
+            if (m_iModel == MODEL_None) {
+                m_iModel = NUM_MODELS - 1;
+                m_apModels[m_iModel]->SetVisible(TTRUE);
+            } else {
+                m_iModel--;
+                if (m_iModel < 0)
+                    m_iModel = MODEL_None;
+                else
+                    m_apModels[m_iModel]->SetVisible(TTRUE);
+            }
+        } else if (m_oInput.Unk7F0097D0(0x15) == TTRUE) {
+            m_bRotating ^= TTRUE;
+            m_fTime = 0.0f;
+            m_oMovementText.SetText(m_bRotating ? TEXT_ROTATING : TEXT_STATIONARY);
+        } else if (m_oInput.Unk7F0097D0(0x14) == TTRUE) {
+            m_oEffect.Stop();
+        } else if (m_oInput.Unk7F0097D0(0x18) == TTRUE) {
+            m_bHelp ^= TTRUE;
+            m_oHelpText.SetText(m_bHelp ? TS16_LITERAL(
+    "\000F\0001\000 \000=\000 \000S\000h\000o\000w\000/\000H\000i\000d\000e\000 \000h\000e\000l\000p\000\n"
+    "\000S\000p\000a\000c\000e\000 \000=\000 \000T\000r\000i\000g\000g\000e\000r\000 \000F\000X\000 \000C\000o\000m\000p\000o\000s\000i\000t\000i\000o\000n\000\n"
+    "\000A\000 \000=\000 \000R\000o\000t\000a\000t\000e\000 \000L\000e\000f\000t\000\n"
+    "\000D\000 \000=\000 \000R\000o\000t\000a\000t\000e\000 \000R\000i\000g\000h\000t\000\n"
+    "\000W\000 \000=\000 \000Z\000o\000o\000m\000 \000I\000n\000\n"
+    "\000S\000 \000=\000 \000Z\000o\000o\000m\000 \000O\000u\000t\000\n"
+    "\000U\000p\000 \000A\000r\000r\000o\000w\000 \000=\000 \000T\000i\000l\000t\000 \000U\000p\000\n"
+    "\000D\000o\000w\000n\000 \000A\000r\000r\000o\000w\000 \000=\000 \000T\000i\000l\000t\000 \000D\000o\000w\000n\000\n"
+    "\000L\000e\000f\000t\000 \000A\000r\000r\000o\000w\000 \000=\000 \000C\000h\000a\000n\000g\000e\000 \000R\000e\000f\000e\000r\000e\000n\000c\000e\000 \000M\000o\000d\000e\000l\000 \000P\000r\000e\000v\000i\000o\000u\000s\000\n"
+    "\000R\000i\000g\000h\000t\000 \000A\000r\000r\000o\000w\000 \000=\000 \000C\000h\000a\000n\000g\000e\000 \000R\000e\000f\000e\000r\000e\000n\000c\000e\000 \000M\000o\000d\000e\000l\000 \000N\000e\000x\000t\000\n"
+    "\000Y\000 \000=\000 \000K\000i\000l\000l\000 \000l\000o\000o\000p\000i\000n\000g\000 \000e\000f\000f\000e\000c\000t\000\n"
+    "\000R\000 \000=\000 \000R\000o\000t\000a\000t\000i\000n\000g\000/\000S\000t\000a\000t\000i\000o\000n\000a\000r\000y\000 \000m\000o\000v\000e\000m\000e\000n\000t\000\n"
+    "\000E\000S\000C\000 \000=\000 \000E\000x\000i\000t"
+    "\000") : TEXT_PRESS);
+        }
+
+        TVector4 vPosition = lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation();
+        TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+        if (pInput->Unk7F00A8F8(3, &pInput->m_aUnk4[0]))
+            vPosition.y += a_fDeltaTime * 10.0f;
+        else if (pInput->Unk7F00A8F8(2, &pInput->m_aUnk4[0]))
+            vPosition.y -= a_fDeltaTime * 10.0f;
+        lbl_80135134->Unk7F029DBC()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    }
+    }
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+void AFXPreviewState::OnInsertion()
+{
+    new ATRBResourceFactory();
+    TString8 strLighting("data/FxPreviewLevel/Lighting.trb");
+    TUnk7F033410 *pLight = new TUnk7F033410();
+    pLight->Load(strLighting);
+    AGameState::OnInsertion();
+    lbl_80135134->Unk7F029DD0(TUnk80135134::CAMERA_Free);
+    lbl_80135134->Unk7F029DBC()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    new TUnk80135084(TFALSE);
+    TUnk80135084 *pModels = lbl_80135084;
+    pModels->LoadFileList("data/cavatars");
+    pModels->LoadFileList("data/FxPreviewLevel");
+    pModels->Load();
+    TFile *pFile = TFile::Create("data/FxPreviewLevel/FileList.txt", TFILEMODE_READ);
+    pFile->Destroy();
+}
+
+void AFXPreviewState::OnRemoval()
+{
+    m_oEffect.Destroy();
+    for (TINT i = 0; i < NUM_MODELS; i++) {
+        AModelFactory::ms_pSingleton->DestroyInstance(m_apModels[i]);
+        m_apModels[i] = TNULL;
+    }
+    lbl_80135084->Unk7F006C50();
+    delete lbl_80135084;
+    delete TUnk7F033410::ms_pSingleton;
+    delete ATRBResourceFactory::ms_pSingleton;
+    AGameState::OnRemoval();
+}
+
+void AFXPreviewState::OnActivate()
+{
+    AGameState::OnActivate();
+}
+
+void AFXPreviewState::OnDeactivate()
+{
+    AGameState::OnDeactivate();
+}

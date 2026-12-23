@@ -41,7 +41,8 @@ public:
     TBOOL LoadModel(const TCHAR *a_szModel);
     // Lets go of all of them.
     void Unk7F006C50();
-    TBOOL IsLoading();
+    // Whether it is still loading.
+    TBOOL IsLoading(TFLOAT a_fDeltaTime);
 
 private:
     // What a file is, by the end of its name.
