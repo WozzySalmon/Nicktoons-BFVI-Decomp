@@ -312,7 +312,8 @@ TBOOL AModelInstance::Unk7F027668(TUnk7F17BC10 *a_pUnk)
     oBounding.m_fRadius *= TMath::Max(a_pUnk->m_TransformObject.m_vScale.x, a_pUnk->m_TransformObject.m_vScale.y, a_pUnk->m_TransformObject.m_vScale.z);
     oBounding.m_fRadius *= TMath::Max(m_vScale.x, m_vScale.y, m_vScale.z);
     TVector3 &rvOrigin = oBounding.m_Origin;
-    TMatrix44::TransformVector(rvOrigin, a_pUnk->m_TransformObject.GetLocalMatrix(), rvOrigin);
+    TTransformObject &rTransform = a_pUnk->m_TransformObject;
+    TMatrix44::TransformVector(rvOrigin, rTransform.GetLocalMatrix(), rvOrigin);
     if (oBounding.m_fRadius > 0.0f) {
         if (!TRenderContext::Unk7F17E3D8(oBounding, pContext->GetWorldPlanes(), 6))
             return TFALSE;
