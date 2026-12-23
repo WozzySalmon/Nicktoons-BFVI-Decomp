@@ -51,6 +51,11 @@ add_relocations:
 - source: .vmtext:0x7F09E0AC
   type: ha
   target: lbl_80054EA4
+# ASavageCabbageTentacle::UpdateState: two branches load this half and share
+# the other.
+- source: .vmtext:0x7F0F962C
+  type: ha
+  target: lbl_80060D24
 # The C runtime's list of destructors, from its second entry: the first one is
 # the start of the list, and this one belongs to game/Unk7F004000.
 - source: .data:0x800926D4

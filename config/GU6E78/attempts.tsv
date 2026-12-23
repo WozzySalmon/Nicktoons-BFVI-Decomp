@@ -12245,3 +12245,27 @@ fn_7F0F7DB4	game/Unk7F0F758C	7F0F7DB4	claude	2026-12-23	matched	matched: whole b
 fn_7F0F7E6C	game/Unk7F0F758C	7F0F7E6C	claude	2026-12-23	matched	matched: whole boss written from the disassembly (heads, tentacles, spit, vomit)
 fn_7F0F7F98	game/Unk7F0F758C	7F0F7F98	claude	2026-12-23	matched	matched: whole boss written from the disassembly (heads, tentacles, spit, vomit)
 fn_7F0F805C	game/Unk7F0F758C	7F0F805C	claude	2026-12-23	matched	matched: whole boss written from the disassembly (heads, tentacles, spit, vomit)
+fn_7F0F82A4	game/Unk7F0F8280	7F0F82A4	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+_._22ASavageCabbageTentacle	game/Unk7F0F8280	7F0F8410	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F85DC	game/Unk7F0F8280	7F0F85DC	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F8B9C	game/Unk7F0F8280	7F0F8B9C	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F8CC4	game/Unk7F0F8280	7F0F8CC4	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F8E54	game/Unk7F0F8280	7F0F8E54	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F8EF4	game/Unk7F0F8280	7F0F8EF4	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F9038	game/Unk7F0F8280	7F0F9038	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F913C	game/Unk7F0F8280	7F0F913C	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F91CC	game/Unk7F0F8280	7F0F91CC	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+Unk7F0F92D8__22ASavageCabbageTentaclePvf	game/Unk7F0F8280	7F0F92D8	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F931C	game/Unk7F0F8280	7F0F931C	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F9464	game/Unk7F0F8280	7F0F9464	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F94FC	game/Unk7F0F8280	7F0F94FC	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F98A0	game/Unk7F0F8280	7F0F98A0	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0F9F88	game/Unk7F0F8280	7F0F9F88	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FA2A0	game/Unk7F0F8280	7F0FA2A0	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FA560	game/Unk7F0F8280	7F0FA560	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FA794	game/Unk7F0F8280	7F0FA794	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FAA74	game/Unk7F0F8280	7F0FAA74	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FACD4	game/Unk7F0F8280	7F0FACD4	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FAF2C	game/Unk7F0F8280	7F0FAF2C	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FB134	game/Unk7F0F8280	7F0FB134	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list
+fn_7F0FB4C8	game/Unk7F0F8280	7F0FB4C8	claude	2026-12-23	matched	matched: tentacle written from the disassembly; packet constructor is an initialiser list

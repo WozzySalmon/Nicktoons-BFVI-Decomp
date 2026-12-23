@@ -1,138 +1,762 @@
-// Registers class ASavageCabbageTentacle.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0F8280-0x7F0FB9F4: ASavageCabbageTentacle, the tentacles of the
+// savage cabbage (a boss).
+// A copy of the table of TUnk7F0909E0 is here too.
+#pragma implementation "TUnk7F0909E0.h"
+
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
-#include "game/ABaseEntity.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModelAnimInterface.h"
+#include "toshi/TSkeleton.h"
+#include "game/AAttackMessage.h"
+#include "game/ACamera.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelFactory.h"
+#include "game/AModelInstance.h"
+#include "game/APlayerEntity.h"
+#include "game/ARandom.h"
+#include "game/ASavageCabbage.h"
+#include "game/ASavageCabbageTentacle.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F081F48.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0909E0.h"
+#include "game/TUnk7F0CFlags.h"
+#include "game/TUnk7F10E30CEntry.h"
+#include "game/TUnk80135134.h"
+#include "game/TUnk80135530.h"
 
-void fn_7F165344(void *a_pObj) __asm__("SetVisible__12TUnk7F1648D0i");
-void fn_7F161F18(void *a_pObj) __asm__("SetTransform__21AEntityModelComponentRC9TMatrix44");
-void fn_7F0C2090(void *a_pObj, TBOOL a_bFlag) __asm__("fn_7F0C2090");
+extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
+extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
 
-struct TUnk7F0F8280Flags70 {
-    TUINT32 m_uFlags;
-};
-
-struct TUnk7F0F8280Obj5C {
-    TUINT8 m_aUnk[0x5c];
-    TUINT16 m_uFlags;
-
-    void SetEnabled(bool a_bSet)
-    {
-        if (a_bSet)
-            m_uFlags |= 1;
-        else
-            m_uFlags &= ~1;
-    }
-};
-
-struct TUnk7F0F8280Ref94 {
-    TUINT8 m_aUnk[0x0c];
-    TUnk7F0F8280Obj5C *m_pUnk0C;
-};
-
-class ASavageCabbageTentacle {
-    TDECLARE_CLASS();
-
-public:
-    TUINT8 m_aUnk04[0x0c];
-    TINT16 m_iUnk0C;
-    TUINT8 m_aUnk0E[0x40 - 0x0e];
-    TVector4 m_vUnk40;
-    TUINT8 m_aUnk50[0x54 - 0x50];
-    TFLOAT m_fUnk54;
-    TUINT8 m_aUnk58[0x70 - 0x58];
-    TUnk7F0F8280Flags70 *m_pUnk70;
-    TUINT8 m_aUnk74[0x90 - 0x74];
-    void *m_pUnk90;
-    TUnk7F0F8280Ref94 *m_pUnk94;
-    TUINT8 m_aUnk98[0xb0 - 0x98];
-    TUINT8 m_aUnkB0[0x134 - 0xb0];
-    void *m_pUnk134;
-    TUINT8 m_aUnk138[0x15c - 0x138];
-    TINT m_iUnk15C;
-    TUINT8 m_aUnk160[0x1e8 - 0x160];
-    TINT m_iUnk1E8;
-    TUINT8 m_aUnk1EC[0x21c - 0x1ec];
-    void *m_apUnk21C[0x24];
-    void *m_pUnk2AC;
-    TVector4 m_vUnk2B0;
-    TUINT8 m_aUnk2C0[0x2c4 - 0x2c0];
-    TFLOAT m_fUnk2C4;
-    TINT m_iUnk2C8;
-    TFLOAT m_fUnk2CC;
-    TFLOAT m_fUnk2D0;
-    TUINT8 m_aUnk2D4[0x2d8 - 0x2d4];
-    TFLOAT m_fUnk2D8;
-
-    void Unk7F0F90C0(bool a_bFlag);
-    void Unk7F0F91A8();
-    void Unk7F0F92D8(void *a_pPtr, TFLOAT a_fValue);
-    void Unk7F0F94F8();
-    TINT Unk7F0FB878() const;
-    TBOOL Unk7F0FB8D0() const;
-    void *Unk7F0FB980() const;
-    TBOOL Unk7F0FB988() const;
-};
+static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 TDEFINE_CLASS_NORUNTIME(ASavageCabbageTentacle, ABaseEntity, 0x10000, 1);
 
-void ASavageCabbageTentacle::Unk7F0F90C0(bool a_bFlag)
+static inline const ASavageCabbage::TentacleSettings &GetSettings(ASavageCabbage *a_pCabbage) { return a_pCabbage->m_oTentacle; }
+
+ASavageCabbageTentacle::ASavageCabbageTentacle(ASavageCabbage *a_pOwner)
+    : m_pOwner(a_pOwner), m_pModel(TNULL), m_oFX(a_pOwner), m_pLargeTip(TNULL), m_pCollision(TNULL), m_bLargeTip(TFALSE), m_iHits(0),
+      m_oLargeTipFX(a_pOwner), m_pSmallCollision(TNULL), m_pTarget(TNULL), m_vLastTarget(0.0f, 0.0f, 0.0f, 1.0f), m_fStepTime(0.0f)
 {
-    if (a_bFlag)
-        m_pUnk70->m_uFlags |= 4;
-    else
-        m_pUnk70->m_uFlags &= ~4;
-    if (m_pUnk94 != TNULL)
-        m_pUnk94->m_pUnk0C->SetEnabled(a_bFlag);
-    fn_7F165344(&m_aUnkB0[0]);
+    m_pFlags->m_uFlags |= 0x40;
+    TVector4 vHalfSize(10.0f, 5.0f, 10.0f, 1.0f);
+    SetBBox(vHalfSize);
+    SetVisible(TTRUE);
+    for (TINT i = 0; i < MAX_SMALL_TIPS; i++) {
+        m_apSmallTips[i] = TNULL;
+        m_abSmallTips[i] = TFALSE;
+        m_apSmallTipFX[i] = new TUnk7F1648D0(m_pOwner);
+    }
+    const ASavageCabbage::TentacleSettings &rcSettings = a_pOwner->m_oTentacle;
+    AStaticCVars::cvCabbageTentaclePredictionLow.m_fValue = rcSettings.m_fPredictionLow;
+    AStaticCVars::cvCabbageTentaclePredictionHigh.m_fValue = rcSettings.m_fPredictionHigh;
 }
 
-void ASavageCabbageTentacle::Unk7F0F91A8()
+ASavageCabbageTentacle::~ASavageCabbageTentacle()
 {
-    fn_7F161F18(m_pUnk94);
+    delete m_pModel;
+    delete m_pLargeTip;
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pLargeShadow);
+    for (TINT i = 0; i < MAX_SMALL_TIPS; i++) {
+        delete m_apSmallTipFX[i];
+        delete m_apSmallTips[i];
+        AModelFactory::ms_pSingleton->DestroyInstance(m_apSmallShadows[i]);
+    }
+    if (m_pCollision) {
+        delete m_pCollision->m_pUnk84;
+        delete m_pCollision;
+    }
+    if (m_pSmallCollision) {
+        delete m_pSmallCollision->m_pUnk84;
+        delete m_pSmallCollision;
+    }
 }
 
-void ASavageCabbageTentacle::Unk7F0F92D8(void *a_pPtr, TFLOAT a_fValue)
+void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
 {
-    m_pUnk2AC = a_pPtr;
-    m_fUnk2C4 = 0.0f;
-    m_iUnk2C8 = 0;
-    m_fUnk2CC = a_fValue;
-    fn_7F0C2090(this, 1);
+    m_iNumSmallTips = a_iNumSmallTips;
+    ABaseEntity::Create();
+
+    m_pModel = new AEntityModelComponent(this, "Tentacle.trb");
+    m_oFX.Initialize("Tentacle.trb", m_pModel);
+    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+    m_aiAnimations[STATE_Idle] = pAnim->Unk7F028700("idle_t");
+    m_aiAnimations[STATE_StartAttack] = pAnim->Unk7F028700("attackstart_t");
+    m_aiAnimations[STATE_Attack] = pAnim->Unk7F028700("attackloop_t");
+    m_aiAnimations[STATE_EndAttack] = pAnim->Unk7F028700("attackend_t");
+    m_aiAnimations[STATE_Dead] = pAnim->Unk7F028700("death_t");
+    m_aiAnimations[STATE_Recover] = pAnim->Unk7F028700("attackend_t");
+
+    m_pLargeTip = new AEntityModelComponent(this, "LargeTip.trb");
+    m_oLargeTipFX.Initialize("LargeTip.trb", m_pLargeTip);
+    TModelAnimInterface *pLargeAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+    m_aiLargeTipAnimations[TIP_StartAttack] = pLargeAnim->Unk7F028700("attackstart_lgt");
+    m_aiLargeTipAnimations[TIP_Attack] = pLargeAnim->Unk7F028700("attackloop_lgt");
+    m_aiLargeTipAnimations[TIP_EndAttack] = pLargeAnim->Unk7F028700("attackend_lgt");
+    m_aiLargeTipAnimations[TIP_Death] = pLargeAnim->Unk7F028700("death_lgt");
+    m_aiLargeTipAnimations[TIP_Recover] = pLargeAnim->Unk7F028700("deathrecover_lgt");
+    m_aiLargeTipAnimations[TIP_Flinch] = pLargeAnim->Unk7F028700("flinch_lgt");
+    m_pLargeTip->m_pModelInstance->SetVisible(TFALSE);
+    m_oLargeTipFX.SetVisible(TFALSE);
+    m_pLargeTip->SetTransform(TMatrix44::IDENTITY);
+
+    for (TINT i = 0; i < m_iNumSmallTips; i++) {
+        m_apSmallTips[i] = new AEntityModelComponent(this, "SmallTip.trb");
+        m_apSmallTipFX[i]->Initialize("SmallTip.trb", m_apSmallTips[i]);
+    }
+    TModelAnimInterface *pSmallAnim = m_apSmallTips[0]->m_pModelInstance->m_pUnk48;
+    m_aiSmallTipAnimations[TIP_StartAttack] = pSmallAnim->Unk7F028700("attackstart_smt");
+    m_aiSmallTipAnimations[TIP_Attack] = pSmallAnim->Unk7F028700("attackloop_smt");
+    m_aiSmallTipAnimations[TIP_EndAttack] = pSmallAnim->Unk7F028700("attackend_smt");
+    m_aiSmallTipAnimations[TIP_Death] = pSmallAnim->Unk7F028700("death_smt");
+    m_aiSmallTipAnimations[TIP_Recover] = pSmallAnim->Unk7F028700("deathrecover_smt");
+    for (TINT i = 0; i < m_iNumSmallTips; i++) {
+        m_apSmallTips[i]->m_pModelInstance->SetVisible(TFALSE);
+        m_apSmallTipFX[i]->SetVisible(TFALSE);
+        m_apSmallTips[i]->SetTransform(TMatrix44::IDENTITY);
+    }
+
+    if (m_pCollision == TNULL) {
+        m_pCollision = new TUnk7F082750(this, 1, 0);
+        m_pCollision->SetHalfSize(TVector4(0.75f, 3.0f, 0.75f, 1.0f));
+        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_iUnk8C = 0;
+    }
+    if (m_pSmallCollision == TNULL) {
+        m_pSmallCollision = new TUnk7F082750(this, 1, 0);
+        m_pSmallCollision->SetHalfSize(TVector4(0.45f, 1.5f, 0.45f, 1.0f));
+        m_pSmallCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pSmallCollision->m_iUnk8C = 0;
+    }
+    m_iUnk60 = 0x200;
+    m_fAnimationOffset = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.75f);
+
+    m_pLargeShadow = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", TTRUE);
+    m_pLargeShadow->SetScale(5.0f);
+    m_pLargeShadow->SetVisible(TFALSE);
+    for (TINT i = 0; i < MAX_SMALL_TIPS; i++) {
+        m_apSmallShadows[i] = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", TTRUE);
+        m_apSmallShadows[i]->SetScale(3.0f);
+        m_apSmallShadows[i]->SetVisible(TFALSE);
+    }
+    SetState(STATE_Idle);
 }
 
-void ASavageCabbageTentacle::Unk7F0F94F8()
+void ASavageCabbageTentacle::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
+    if (a_rcPacket.m_iUnk0 == 5 && m_iUnk0C != STATE_Dead) {
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+        m_iHits += pMessage->m_iDamage;
+        if (m_iHits >= m_pOwner->m_oTentacle.m_iHitPoints) {
+            TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+            TFLOAT fBlend = 0.25f;
+            pAnim->Unk7F02885C(fBlend);
+            pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_Death], fBlend, 1.0f, 1.0f);
+            m_iLargeTipState = TIP_Death;
+            SetState(STATE_Dead);
+            m_fStepTime = 0.0f;
+            m_fShrinkTime = 0.75f;
+            m_iStep = STEP_None;
+            m_pCollision->m_iUnk8C = 0;
+        } else {
+            TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+            TFLOAT fBlend = 0.25f;
+            pAnim->Unk7F02885C(fBlend);
+            pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_Flinch], fBlend, 1.0f, 1.0f);
+            m_iLargeTipState = TIP_Flinch;
+        }
+    }
 }
 
-TINT ASavageCabbageTentacle::Unk7F0FB878() const
+void ASavageCabbageTentacle::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    TINT iFound = -1;
-    for (TINT i = 0; i < m_iUnk1E8; i++)
-    {
-        if (m_apUnk21C[i] == TNULL)
-        {
-            iFound = i;
+    ABaseEntity::SetMatrix(a_rcMatrix);
+    if (m_pCollision) {
+        TMatrix44 oMatrix = a_rcMatrix;
+        oMatrix.ClearTranslation();
+        m_pCollision->SetMatrix(oMatrix);
+    }
+}
+
+void ASavageCabbageTentacle::SetBBox(TVector4 a_vHalfSize)
+{
+    ABaseEntity::SetBBox(a_vHalfSize);
+    m_fUnk68 = a_vHalfSize.Magnitude();
+    if (m_pCollision)
+        m_pCollision->SetHalfSize(a_vHalfSize);
+}
+
+void ASavageCabbageTentacle::SetPosition(const TVector4 &a_rcPosition)
+{
+    ABaseEntity::SetPosition(a_rcPosition);
+    const TMatrix44 &rcMatrix = GetTransform();
+    if (m_pCollision) {
+        TVector4 vUp(rcMatrix.AsBasisVector3(BASISVECTOR_UP) * GetCollisionObject()->m_vHalfSize.y);
+        TVector4 vCenter = a_rcPosition - vUp;
+        m_pCollision->SetCenter(vCenter);
+    }
+}
+
+TVector4 ASavageCabbageTentacle::GetBasePosition()
+{
+    if (m_pCollision)
+        return m_pCollision->GetCenter();
+    return ABaseEntity::GetBasePosition();
+}
+
+void ASavageCabbageTentacle::SetVisible(TBOOL a_bVisible)
+{
+    ABaseEntity::SetVisible(a_bVisible);
+    if (m_pModel)
+        m_pModel->m_pModelInstance->SetVisible(a_bVisible);
+    m_oFX.SetVisible(a_bVisible);
+}
+
+void ASavageCabbageTentacle::PreRenderUpdate()
+{
+    if ((GetFlags() & 0xE00) != 0x800) {
+        m_pModel->m_pModelInstance->SetVisible(TFALSE);
+    } else {
+        AModelInstance *pInstance = m_pModel->m_pModelInstance;
+        pInstance->SetVisible(IsFlagged(4));
+    }
+}
+
+void ASavageCabbageTentacle::SetTransform(const TMatrix44 &a_rcMatrix)
+{
+    m_pModel->SetTransform(a_rcMatrix);
+}
+
+void ASavageCabbageTentacle::Tick(TFLOAT a_fDeltaTime)
+{
+    m_pModel->Tick(a_fDeltaTime);
+    UpdateState(a_fDeltaTime);
+    if (m_pTarget && m_pTarget->m_pPlayer)
+        m_vLastTarget = m_pTarget->m_pPlayer->GetPosition();
+    UpdateSmallTips(a_fDeltaTime);
+    UpdateLargeTip(a_fDeltaTime);
+    m_oFX.Tick(a_fDeltaTime);
+    m_oLargeTipFX.Tick(a_fDeltaTime);
+    for (TINT i = 0; i < MAX_SMALL_TIPS; i++)
+        m_apSmallTipFX[i]->Tick(a_fDeltaTime);
+    ABaseEntity::Tick(a_fDeltaTime);
+}
+
+void ASavageCabbageTentacle::Attack(TUnk7F10E30CEntry *a_pTarget, TFLOAT a_fDelay)
+{
+    m_pTarget = a_pTarget;
+    m_fStepTime = 0.0f;
+    m_iNumSmallAttacks = 0;
+    m_fAttackDelay = a_fDelay;
+    SetState(STATE_StartAttack);
+}
+
+void ASavageCabbageTentacle::Recover()
+{
+    TModelAnimInterface *pAnim;
+    if (m_iUnk0C == STATE_Idle)
+        return;
+    SetState(STATE_Recover);
+    m_iHits = 0;
+    m_fShrinkTime = 0.75f;
+    if (m_bLargeTip) {
+        pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+        TFLOAT fBlend = 0.15f;
+        pAnim->Unk7F02885C(fBlend);
+        pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_Recover], fBlend, 1.0f, 1.0f);
+        m_iLargeTipState = TIP_Recover;
+        m_fLargeTipTime = 0.0f;
+        m_pCollision->m_iUnk8C = 0;
+    }
+    for (TINT i = 0; i < m_iNumSmallTips; i++) {
+        if (m_abSmallTips[i]) {
+            pAnim = m_apSmallTips[i]->m_pModelInstance->m_pUnk48;
+            TFLOAT fBlend = 0.15f;
+            pAnim->Unk7F02885C(fBlend);
+            pAnim->Unk7F028614(m_aiSmallTipAnimations[TIP_Recover], fBlend, 1.0f, 1.0f);
+            // The original stores the animation, not TIP_Recover.
+            m_aiSmallTipStates[i] = m_aiSmallTipAnimations[TIP_Recover];
+            m_afSmallTipTimes[i] = 0.0f;
+        }
+    }
+}
+
+void ASavageCabbageTentacle::OnEnterState(TINT a_iState)
+{
+    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+    TFLOAT fBlend = 0.15f;
+    pAnim->Unk7F02885C(fBlend);
+    TAnimation *pAnimation = pAnim->Unk7F028614(m_aiAnimations[a_iState], fBlend, 1.0f, 1.0f);
+    if (a_iState == STATE_Idle) {
+        pAnimation->UpdateTime(m_fAnimationOffset);
+        m_fAnimationOffset = 0.0f;
+    }
+}
+
+void ASavageCabbageTentacle::OnLeaveState(TINT a_iState) {}
+
+void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+        case STATE_Idle:
+            break;
+        case STATE_StartAttack:
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_StartAttack])) {
+                TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, m_pOwner->m_fShakePenetrate, 1.0f);
+                SetState(STATE_Attack);
+                m_iStep = STEP_Delay;
+            }
+            break;
+        case STATE_Attack:
+            m_fStepTime += a_fDeltaTime;
+            switch (m_iStep) {
+                case STEP_Delay:
+                    if (m_fStepTime > m_pOwner->m_oTentacle.m_fDelay + m_fAttackDelay) {
+                        m_iStep = STEP_Burst;
+                        m_fStepTime = 0.0f;
+                        m_vAttackPosition = PredictTarget(a_fDeltaTime);
+                        m_iSmallTip = GetFreeSmallTip();
+                        PlaceSmallShadow(m_iSmallTip, m_vAttackPosition);
+                    }
+                    break;
+                case STEP_Burst:
+                    if (m_fStepTime > m_pOwner->m_oTentacle.m_fBurstDelay) {
+                        if (m_iNumSmallAttacks == m_iNumSmallTips) {
+                            StartLargeTip();
+                            m_iStep = STEP_LargeTip;
+                            m_fStepTime = 0.0f;
+                        } else {
+                            StartSmallTip();
+                            m_iStep = STEP_Interval;
+                            m_fStepTime = 0.0f;
+                        }
+                    }
+                    break;
+                case STEP_Interval:
+                    if (m_fStepTime > m_pOwner->m_oTentacle.m_fInterval) {
+                        if (m_iNumSmallAttacks == m_iNumSmallTips) {
+                            m_iStep = STEP_Burst;
+                            m_fStepTime = 0.0f;
+                            m_vAttackPosition = PredictTarget(a_fDeltaTime);
+                            PlaceLargeShadow(m_vAttackPosition);
+                        } else {
+                            m_iStep = STEP_Burst;
+                            m_fStepTime = 0.0f;
+                            m_vAttackPosition = PredictTarget(a_fDeltaTime);
+                            m_iSmallTip = GetFreeSmallTip();
+                            PlaceSmallShadow(m_iSmallTip, m_vAttackPosition);
+                        }
+                    }
+                    break;
+                case STEP_LargeTip:
+                    if (m_fStepTime > m_pOwner->m_oTentacle.m_fLargeAttackLength + 1.0f) {
+                        SetState(STATE_EndAttack);
+                        m_iStep = STEP_None;
+                        m_fStepTime = 0.0f;
+                    }
+                    break;
+            }
+            break;
+        case STATE_EndAttack:
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_EndAttack]))
+                SetState(STATE_Idle);
+            break;
+        case STATE_Recover: {
+            m_fShrinkTime -= a_fDeltaTime;
+            if (m_fShrinkTime < 0.0f)
+                m_fShrinkTime = 0.0f;
+            TFLOAT fScale = TMath::Lerp(1.0f, 0.5f, m_fShrinkTime / 0.75f);
+            m_pLargeTip->m_pModelInstance->SetScale(fScale);
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Recover]))
+                SetState(STATE_Idle);
+            break;
+        }
+        case STATE_Dead: {
+            m_fShrinkTime -= a_fDeltaTime;
+            if (m_fShrinkTime < 0.0f)
+                m_fShrinkTime = 0.0f;
+            TFLOAT fScale = TMath::Lerp(0.5f, 1.0f, m_fShrinkTime / 0.75f);
+            m_pLargeTip->m_pModelInstance->SetScale(fScale);
             break;
         }
     }
-    return iFound;
 }
 
-TBOOL ASavageCabbageTentacle::Unk7F0FB8D0() const
+TVector4 ASavageCabbageTentacle::PredictTarget(TFLOAT a_fDeltaTime)
+{
+    APlayerEntity *pPlayer = m_pTarget->m_pPlayer;
+    if (!pPlayer)
+        return m_vLastTarget;
+
+    // The ground under the player.
+    TVector4 vTarget = pPlayer->m_vRespawnPoint;
+    TVector4 vPlayer = pPlayer->GetPosition();
+    TUnk7F081930Items oHits;
+    TFLOAT fDistance = 20.0f;
+    TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07C9F4(vPlayer + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
+                                                                     &oHits, pPlayer->GetCollisionObject(), TNULL, 0, -0xB1, 0x27);
+    if (pGround && pGround->m_iType == 0) {
+        TVector4 vGround = vPlayer + TVector4::VEC_POSY * (fDistance - 0.1f);
+        vGround.y -= 0.02f;
+        vTarget = vGround;
+    }
+
+    TVector4 vVelocity = pPlayer->GetPosition() - m_vLastTarget;
+    vVelocity.Multiply(1.0f / a_fDeltaTime);
+    TFLOAT fLow = AStaticCVars::cvCabbageTentaclePredictionLow.GetFloat();
+    TFLOAT fHigh = AStaticCVars::cvCabbageTentaclePredictionHigh.GetFloat();
+    TFLOAT fRandom = (TFLOAT)ARandom::GetSingleton()->m_oRandom.GetInt(100) * 0.01f;
+    vTarget.Add(vVelocity * ((fHigh - fLow) * fRandom + fLow));
+
+    if (pPlayer->IsDead() || pPlayer->m_iUnk200 || pPlayer->Unk89(pPlayer->GetState()) || pPlayer->IsInUnk98State()) {
+        // It can't be reached: anywhere near it.
+        TVector4 vToTarget = vTarget - m_pOwner->GetPosition();
+        TFLOAT fRange = vToTarget.Magnitude();
+        vToTarget.NormaliseXZ();
+        TVector4 vSide;
+        vSide.CrossProduct(TVector4::VEC_NEGY, vToTarget);
+        TFLOAT fSide = ARandom::GetSingleton()->m_oRandom.GetFloat();
+        fSide = fSide * 2.0f - 1.0f;
+        vSide.Multiply(fSide * 2.0f);
+        TFLOAT fForward;
+        if (fRange < 10.0f)
+            fForward = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 2.0f);
+        else if (fRange > 21.0f)
+            fForward = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-2.0f, 0.0f);
+        else
+            fForward = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-2.0f, 2.0f);
+        vTarget = vToTarget + vSide + vTarget;
+    }
+    const TVector4 &rcGround = pPlayer->m_vRespawnPoint;
+    vTarget.y = rcGround.y;
+    return vTarget;
+}
+
+void ASavageCabbageTentacle::StartSmallTip()
+{
+    m_abSmallTips[m_iSmallTip] = TTRUE;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
+    oMatrix.Unk7F2932B8(g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f));
+    oMatrix.SetTranslation(m_vAttackPosition);
+    m_apSmallTips[m_iSmallTip]->SetTransform(oMatrix);
+    m_apSmallTips[m_iSmallTip]->m_pModelInstance->SetVisible(TTRUE);
+    m_apSmallTipFX[m_iSmallTip]->SetVisible(TTRUE);
+    TVector4 vUp(oMatrix.AsBasisVector3(BASISVECTOR_UP) * m_pSmallCollision->m_vHalfSize.y);
+    TVector4 vCenter = m_vAttackPosition - vUp;
+    m_pSmallCollision->SetCenter(vCenter);
+    TModelAnimInterface *pAnim = m_apSmallTips[m_iSmallTip]->m_pModelInstance->m_pUnk48;
+    TFLOAT fBlend = 0.05f;
+    pAnim->Unk7F02885C(fBlend);
+    pAnim->Unk7F028614(m_aiSmallTipAnimations[TIP_StartAttack], fBlend, 1.0f, 1.0f);
+    m_aiSmallTipStates[m_iSmallTip] = TIP_StartAttack;
+    m_afSmallTipTimes[m_iSmallTip] = 0.0f;
+    m_iNumSmallAttacks++;
+    TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, m_pOwner->m_fShakeSmall, 0.75f);
+    CheckSmallTipHits(m_iSmallTip);
+}
+
+void ASavageCabbageTentacle::StartLargeTip()
+{
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
+    oMatrix.Unk7F2932B8(g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f));
+    oMatrix.SetTranslation(m_vAttackPosition);
+    SetMatrix(oMatrix);
+    m_pLargeTip->SetTransform(oMatrix);
+    m_pLargeTip->m_pModelInstance->SetVisible(TTRUE);
+    m_oLargeTipFX.SetVisible(TTRUE);
+    TVector4 vUp(oMatrix.AsBasisVector3(BASISVECTOR_UP) * m_pCollision->m_vHalfSize.y);
+    TVector4 vCenter = m_vAttackPosition - vUp;
+    m_pCollision->SetCenter(vCenter);
+    TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+    TFLOAT fBlend = 0.05f;
+    pAnim->Unk7F02885C(fBlend);
+    pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_StartAttack], fBlend, 1.0f, 1.0f);
+    m_bLargeTip = TTRUE;
+    m_iLargeTipState = TIP_StartAttack;
+    m_fLargeTipTime = 0.0f;
+    TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, m_pOwner->m_fShakeLarge, 1.0f);
+    CheckLargeTipHits();
+}
+
+void ASavageCabbageTentacle::UpdateSmallTips(TFLOAT a_fDeltaTime)
+{
+    for (TINT i = 0; i < m_iNumSmallTips; i++) {
+        m_apSmallTips[i]->Tick(a_fDeltaTime);
+        if (!m_abSmallTips[i])
+            continue;
+        m_afSmallTipTimes[i] += a_fDeltaTime;
+        TModelAnimInterface *pAnim = m_apSmallTips[i]->m_pModelInstance->m_pUnk48;
+        switch (m_aiSmallTipStates[i]) {
+            case TIP_StartAttack:
+                CheckSmallTipHits(i);
+                if (m_afSmallTipTimes[i] >= pAnim->Unk7F0288DC(m_aiSmallTipAnimations[TIP_StartAttack])) {
+                    m_afSmallTipTimes[i] = 0.0f;
+                    TFLOAT fBlend = 0.25f;
+                    pAnim->Unk7F02885C(fBlend);
+                    pAnim->Unk7F028614(m_aiSmallTipAnimations[TIP_Attack], fBlend, 1.0f, 1.0f);
+                    m_aiSmallTipStates[i] = TIP_Attack;
+                }
+                break;
+            case TIP_Attack: {
+                const ASavageCabbage::TentacleSettings &rcSettings = m_pOwner->m_oTentacle;
+                if (m_afSmallTipTimes[i] >= rcSettings.m_fSmallAttackLength - pAnim->Unk7F0288DC(m_aiSmallTipAnimations[TIP_EndAttack])) {
+                    m_afSmallTipTimes[i] = 0.0f;
+                    TFLOAT fBlend = 0.25f;
+                    pAnim->Unk7F02885C(fBlend);
+                    pAnim->Unk7F028614(m_aiSmallTipAnimations[TIP_EndAttack], fBlend, 1.0f, 1.0f);
+                    m_aiSmallTipStates[i] = TIP_EndAttack;
+                }
+                break;
+            }
+            case TIP_EndAttack:
+                if (m_afSmallTipTimes[i] >= pAnim->Unk7F0288DC(m_aiSmallTipAnimations[TIP_EndAttack])) {
+                    m_afSmallTipTimes[i] = 0.0f;
+                    m_apSmallTips[i]->m_pModelInstance->SetVisible(TFALSE);
+                    m_apSmallTipFX[i]->SetVisible(TFALSE);
+                    m_apSmallShadows[i]->SetVisible(TFALSE);
+                    m_abSmallTips[i] = TFALSE;
+                }
+                break;
+            case TIP_Death:
+                break;
+            case TIP_Recover:
+                if (m_afSmallTipTimes[i] >= pAnim->Unk7F0288DC(m_aiSmallTipAnimations[TIP_Recover])) {
+                    m_afSmallTipTimes[i] = 0.0f;
+                    m_apSmallTips[i]->m_pModelInstance->SetVisible(TFALSE);
+                    m_apSmallTipFX[i]->SetVisible(TFALSE);
+                    m_apSmallShadows[i]->SetVisible(TFALSE);
+                    m_abSmallTips[i] = TFALSE;
+                }
+                break;
+        }
+    }
+}
+
+void ASavageCabbageTentacle::UpdateLargeTip(TFLOAT a_fDeltaTime)
+{
+    m_pLargeTip->Tick(a_fDeltaTime);
+    if (!m_bLargeTip)
+        return;
+    m_fLargeTipTime += a_fDeltaTime;
+    TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+    switch (m_iLargeTipState) {
+        case TIP_StartAttack:
+            CheckLargeTipHits();
+            if (m_fLargeTipTime >= pAnim->Unk7F0288DC(m_aiLargeTipAnimations[TIP_StartAttack])) {
+                m_fLargeTipTime = 0.0f;
+                TFLOAT fBlend = 0.25f;
+                pAnim->Unk7F02885C(fBlend);
+                pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_Attack], fBlend, 1.0f, 1.0f);
+                m_iLargeTipState = TIP_Attack;
+                m_fLargeTipAttackTime = 0.0f;
+                m_pCollision->m_iUnk8C = -0xB1;
+            }
+            break;
+        case TIP_Flinch:
+            m_fLargeTipAttackTime += a_fDeltaTime;
+            if (m_fLargeTipTime >= pAnim->Unk7F0288DC(m_aiLargeTipAnimations[TIP_Flinch])) {
+                m_fLargeTipTime = 0.0f;
+                TFLOAT fBlend = 0.25f;
+                pAnim->Unk7F02885C(fBlend);
+                pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_Attack], fBlend, 1.0f, 1.0f);
+                m_iLargeTipState = TIP_Attack;
+            }
+            break;
+        case TIP_Attack:
+            m_fLargeTipAttackTime += a_fDeltaTime;
+            if (IsLargeTipTouched() ||
+                m_fLargeTipAttackTime >= GetSettings(m_pOwner).m_fLargeAttackLength - pAnim->Unk7F0288DC(m_aiLargeTipAnimations[TIP_EndAttack])) {
+                m_fLargeTipTime = 0.0f;
+                m_fLargeTipAttackTime = 0.0f;
+                TFLOAT fBlend = 0.25f;
+                pAnim->Unk7F02885C(fBlend);
+                pAnim->Unk7F028614(m_aiLargeTipAnimations[TIP_EndAttack], fBlend, 1.0f, 1.0f);
+                m_iLargeTipState = TIP_EndAttack;
+                m_pCollision->m_iUnk8C = 0;
+            }
+            break;
+        case TIP_EndAttack:
+            if (m_fLargeTipTime >= pAnim->Unk7F0288DC(m_aiLargeTipAnimations[TIP_EndAttack])) {
+                m_fLargeTipTime = 0.0f;
+                m_pLargeTip->m_pModelInstance->SetVisible(TFALSE);
+                m_oLargeTipFX.SetVisible(TFALSE);
+                m_pLargeShadow->SetVisible(TFALSE);
+                m_bLargeTip = TFALSE;
+            }
+            break;
+        case TIP_Death:
+            if (m_fLargeTipTime >= pAnim->Unk7F0288DC(m_aiLargeTipAnimations[TIP_Death])) {
+                m_iLargeTipState = TIP_Recover;
+                m_fLargeTipTime = 0.0f;
+                m_pOwner->OpenLeaves();
+            }
+            break;
+        case TIP_Recover:
+            if (m_iUnk0C == STATE_Dead)
+                break;
+            if (m_fLargeTipTime >= pAnim->Unk7F0288DC(m_aiLargeTipAnimations[TIP_Recover])) {
+                m_fLargeTipTime = 0.0f;
+                m_pLargeTip->m_pModelInstance->SetVisible(TFALSE);
+                m_oLargeTipFX.SetVisible(TFALSE);
+                m_pLargeShadow->SetVisible(TFALSE);
+                m_bLargeTip = TFALSE;
+            }
+            break;
+    }
+}
+
+void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
+{
+    TMatrix44 oMatrix;
+    m_apSmallTips[a_iTip]->m_pModelInstance->Unk7F02688C(oMatrix);
+    TVector4 vPosition = oMatrix.GetTranslation();
+    vPosition.y -= m_pSmallCollision->m_vHalfSize.y;
+    m_pSmallCollision->m_iUnk8C = -0xB1;
+    TUINT32 uiCount = 0;
+    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vPosition, m_pSmallCollision->GetHalfSize().Magnitude(), &uiCount,
+                                                                           TNULL, TFALSE, 500, 0, TTRUE);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+            m_pSmallCollision->Unk7F083D00(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
+            TVector4 vDirection = pEntity->GetPosition() - vPosition;
+            vDirection.y = 0.0f;
+            vDirection.NormaliseXZ();
+            const ASavageCabbage::TentacleSettings &rcSettings = m_pOwner->m_oTentacle;
+            AAttackMessage oMessage(0, pEntity->GetPosition(), rcSettings.m_iSmallDamage, rcSettings.m_iSmallKnockback, vDirection, 0);
+            AEntityIOPacket oPacket(6, &oMessage);
+            pEntity->HandleEntityIO(this, oPacket);
+        }
+    }
+    m_pSmallCollision->m_iUnk8C = 0;
+}
+
+void ASavageCabbageTentacle::CheckLargeTipHits()
+{
+    TMatrix44 oMatrix;
+    m_pLargeTip->m_pModelInstance->Unk7F02688C(oMatrix);
+    TVector4 vPosition = oMatrix.GetTranslation();
+    vPosition.y -= m_pCollision->m_vHalfSize.y;
+    m_pCollision->m_iUnk8C = -0xB1;
+    TUINT32 uiCount = 0;
+    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vPosition, m_pCollision->GetHalfSize().Magnitude(), &uiCount,
+                                                                           TNULL, TFALSE, 500, 0, TTRUE);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+            m_pCollision->Unk7F083D00(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
+            TVector4 vDirection = pEntity->GetPosition() - vPosition;
+            vDirection.y = 0.0f;
+            vDirection.NormaliseXZ();
+            const ASavageCabbage::TentacleSettings &rcSettings = m_pOwner->m_oTentacle;
+            AAttackMessage oMessage(0, pEntity->GetPosition(), rcSettings.m_iLargeDamage, rcSettings.m_iLargeKnockback, vDirection, 0);
+            AEntityIOPacket oPacket(6, &oMessage);
+            pEntity->HandleEntityIO(this, oPacket);
+        }
+    }
+    m_pCollision->m_iUnk8C = 0;
+}
+
+TBOOL ASavageCabbageTentacle::IsLargeTipTouched()
+{
+    TMatrix44 oMatrix;
+    m_pLargeTip->m_pModelInstance->Unk7F02688C(oMatrix);
+    TVector4 vPosition = oMatrix.GetTranslation();
+    const TVector4 &rcHalfSize = m_pCollision->GetHalfSize();
+    vPosition.y -= rcHalfSize.y;
+    TUINT32 uiCount = 0;
+    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vPosition, rcHalfSize.Magnitude(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+            m_pCollision->Unk7F083D00(pEntity->GetBasePosition(), pEntity->GetHalfSize() - TVector4(0.1f, 0.1f, 0.1f, 1.0f),
+                                      pEntity->GetCollisionMask(), TNULL) == TTRUE)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+void ASavageCabbageTentacle::PlaceLargeShadow(const TVector4 &a_rcPosition)
+{
+    m_pLargeShadow->SetVisible(TTRUE);
+    TUnk7F0909E0 oFunctor;
+    TUnk7F081930Items oHits;
+    TFLOAT fDistance = 20.0f;
+    TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07C9F4(a_rcPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
+                                                                     &oHits, m_pCollision, &oFunctor, 0, -0xB1, 4);
+    if (pGround) {
+        TVector4 vNormal = TVector4::VEC_NEGY;
+        if (pGround->m_iType == 0)
+            vNormal = TVector4::VEC_NEGY;
+        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+        oMatrix.SetTranslation(a_rcPosition);
+        vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
+        vNormal.Normalise();
+        oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
+        oMatrix.Unk7F293218(-g_fHalfPi);
+        m_pLargeShadow->SetMatrix(oMatrix);
+        TVector4 vPosition = a_rcPosition + TVector4::VEC_POSY * (fDistance - 0.1f);
+        vPosition.y += -0.02f;
+        m_pLargeShadow->Unk7F0268FC(vPosition);
+    } else {
+        m_pLargeShadow->SetVisible(TFALSE);
+    }
+}
+
+void ASavageCabbageTentacle::PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcPosition)
+{
+    m_apSmallShadows[a_iTip]->SetVisible(TTRUE);
+    TUnk7F0909E0 oFunctor;
+    TUnk7F081930Items oHits;
+    TFLOAT fDistance = 20.0f;
+    TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07C9F4(a_rcPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
+                                                                     &oHits, m_pCollision, &oFunctor, 0, -0xB1, 4);
+    if (pGround) {
+        TVector4 vNormal = TVector4::VEC_NEGY;
+        if (pGround->m_iType == 0)
+            vNormal = TVector4::VEC_NEGY;
+        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+        oMatrix.SetTranslation(a_rcPosition);
+        vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
+        vNormal.Normalise();
+        oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
+        oMatrix.Unk7F293218(-g_fHalfPi);
+        m_apSmallShadows[a_iTip]->SetMatrix(oMatrix);
+        TVector4 vPosition = a_rcPosition + TVector4::VEC_POSY * (fDistance - 0.1f);
+        vPosition.y += -0.02f;
+        m_apSmallShadows[a_iTip]->Unk7F0268FC(vPosition);
+    } else {
+        m_apSmallShadows[a_iTip]->SetVisible(TFALSE);
+    }
+}
+
+TINT ASavageCabbageTentacle::GetFreeSmallTip() const
+{
+    TINT iIndex = -1;
+    for (TINT i = 0; i < m_iNumSmallTips; i++) {
+        if (!m_abSmallTips[i]) {
+            iIndex = i;
+            break;
+        }
+    }
+    return iIndex;
+}
+
+TBOOL ASavageCabbageTentacle::IsAttacking() const
 {
     TINT iState = m_iUnk0C;
-    return iState >= 1 && iState <= 3;
+    return iState >= STATE_StartAttack && iState <= STATE_EndAttack;
 }
 
-void *ASavageCabbageTentacle::Unk7F0FB980() const
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ASavageCabbageTentacle_Stripped()
 {
-    return m_pUnk134;
-}
-
-TBOOL ASavageCabbageTentacle::Unk7F0FB988() const
-{
-    return m_iUnk15C == 1;
+    return -1.0f;
 }

@@ -75,6 +75,23 @@ public:
         TINT m_aiIDs[NUM_ANIMATIONS];
     };
 
+    // How the tentacles attack.
+    struct TentacleSettings {
+        TFLOAT m_fDelay;             // 0x0
+        TFLOAT m_fInterval;          // 0x4
+        TFLOAT m_fBurstDelay;        // 0x8
+        TFLOAT m_fPredictionLow;     // 0xC
+        TFLOAT m_fPredictionHigh;    // 0x10
+        TINT m_iSmallCount;          // 0x14
+        TFLOAT m_fSmallAttackLength; // 0x18
+        TFLOAT m_fLargeAttackLength; // 0x1C
+        TINT m_iHitPoints;           // 0x20
+        TINT m_iSmallDamage;         // 0x24
+        TINT m_iLargeDamage;         // 0x28
+        TINT m_iSmallKnockback;      // 0x2C
+        TINT m_iLargeKnockback;      // 0x30
+    };
+
     // The balls it spits.
     struct Spit {
         TINT m_iDamage;     // 0x0
@@ -100,6 +117,8 @@ public:
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F5354__14ASavageCabbagei");
     virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0F3E34");
 
+    // A tentacle died: the leaves open further.
+    void OpenLeaves() __asm__("Unk7F0F369C__14ASavageCabbage");
     // A ball hit a player: the tentacles take them.
     void Catch(APlayerEntity *a_pPlayer) __asm__("fn_7F0F7298");
 
@@ -108,7 +127,6 @@ private:
     TINT GetNumDeadTentacles() __asm__("Unk7F0F35A0__14ASavageCabbage");
     // The index of a living tentacle that isn't a_iExcept, or -1.
     TINT GetRandomTentacle(TINT a_iExcept) __asm__("fn_7F0F35D4");
-    void OpenLeaves() __asm__("Unk7F0F369C__14ASavageCabbage");
     TBOOL CanGrab() __asm__("fn_7F0F36E8");
     void SelectHead(TINT a_iHead) __asm__("fn_7F0F3804");
     void TurnToPlayer(TFLOAT a_fDeltaTime) __asm__("fn_7F0F3974");
@@ -161,19 +179,7 @@ public:
     // From here on: the level's settings.
     TINT m_aiHitPoints[NUM_HEADS];  // 0x428
     TFLOAT m_fResetTime;            // 0x434
-    TFLOAT m_fTentacleDelay;        // 0x438
-    TFLOAT m_fTentacleInterval;     // 0x43C
-    TFLOAT m_fTentacleBurstDelay;   // 0x440
-    TFLOAT m_fTentaclePredictionLow;  // 0x444
-    TFLOAT m_fTentaclePredictionHigh; // 0x448
-    TINT m_iSmallTentacleCount;     // 0x44C
-    TFLOAT m_fSmallTentacleAttackLength; // 0x450
-    TFLOAT m_fLargeTentacleAttackLength; // 0x454
-    TINT m_iTentacleHitPoints;      // 0x458
-    TINT m_iSmallTentacleDamage;    // 0x45C
-    TINT m_iLargeTentacleDamage;    // 0x460
-    TINT m_iSmallTentacleKnockback; // 0x464
-    TINT m_iLargeTentacleKnockback; // 0x468
+    TentacleSettings m_oTentacle;   // 0x438
     TFLOAT m_fShakePenetrate;       // 0x46C
     TFLOAT m_fShakeSmall;           // 0x470
     TFLOAT m_fShakeLarge;           // 0x474

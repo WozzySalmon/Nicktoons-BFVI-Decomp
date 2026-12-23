@@ -95,19 +95,19 @@ void ASavageCabbage::ProcessParams(AEntityParams *a_pParams)
     a_pParams->Unk7F0C8D90(&m_aiHitPoints[1], "Head2HitPoints");
     a_pParams->Unk7F0C8D90(&m_aiHitPoints[2], "Head3HitPoints");
     a_pParams->Unk7F0C8E44(&m_fResetTime, "ResetTimer");
-    a_pParams->Unk7F0C8E44(&m_fTentacleDelay, "TentacleDelay");
-    a_pParams->Unk7F0C8E44(&m_fTentacleInterval, "TentacleInterval");
-    a_pParams->Unk7F0C8D90(&m_iSmallTentacleCount, "SmallTentacleCount");
-    a_pParams->Unk7F0C8E44(&m_fSmallTentacleAttackLength, "SmallTentacleAttackLength");
-    a_pParams->Unk7F0C8E44(&m_fLargeTentacleAttackLength, "LargeTentacleAttackLength");
-    a_pParams->Unk7F0C8D90(&m_iTentacleHitPoints, "TentacleHitPoints");
-    a_pParams->Unk7F0C8D90(&m_iSmallTentacleDamage, "SmallTentacleDamage");
-    a_pParams->Unk7F0C8D90(&m_iSmallTentacleKnockback, "SmallTentacleKnockback");
-    a_pParams->Unk7F0C8D90(&m_iLargeTentacleDamage, "LargeTentacleDamage");
-    a_pParams->Unk7F0C8D90(&m_iLargeTentacleKnockback, "LargeTentacleKnockback");
-    a_pParams->Unk7F0C8E44(&m_fTentacleBurstDelay, "TentacleBurstDelay");
-    a_pParams->Unk7F0C8E44(&m_fTentaclePredictionLow, "TentaclePredictionLow");
-    a_pParams->Unk7F0C8E44(&m_fTentaclePredictionHigh, "TentaclePredictionHigh");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fDelay, "TentacleDelay");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fInterval, "TentacleInterval");
+    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iSmallCount, "SmallTentacleCount");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fSmallAttackLength, "SmallTentacleAttackLength");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fLargeAttackLength, "LargeTentacleAttackLength");
+    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iHitPoints, "TentacleHitPoints");
+    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iSmallDamage, "SmallTentacleDamage");
+    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iSmallKnockback, "SmallTentacleKnockback");
+    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iLargeDamage, "LargeTentacleDamage");
+    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iLargeKnockback, "LargeTentacleKnockback");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fBurstDelay, "TentacleBurstDelay");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fPredictionLow, "TentaclePredictionLow");
+    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fPredictionHigh, "TentaclePredictionHigh");
     a_pParams->Unk7F0C8E44(&m_fShakePenetrate, "ShakePenetrate");
     a_pParams->Unk7F0C8E44(&m_fShakeSmall, "ShakeSmall");
     a_pParams->Unk7F0C8E44(&m_fShakeLarge, "ShakeLarge");
@@ -231,7 +231,7 @@ void ASavageCabbage::PostCreate()
     m_aiTentacleNodes[2] = m_pRoots->m_pModelInstance->GetNode("ch_locatorr");
     for (TINT i = 0; i < NUM_TENTACLES; i++) {
         m_apTentacles[i] = new ASavageCabbageTentacle(this);
-        m_apTentacles[i]->CreateTentacle(m_iSmallTentacleCount);
+        m_apTentacles[i]->CreateTentacle(m_oTentacle.m_iSmallCount);
         m_apTentacles[i]->PostCreate();
         TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_apTentacles[i]);
     }
@@ -291,7 +291,7 @@ void ASavageCabbage::OpenLeaves()
 
 TBOOL ASavageCabbage::CanGrab()
 {
-    if (m_apTentacles[0]->Unk7F0FB8D0() || m_apTentacles[1]->Unk7F0FB8D0() || m_apTentacles[2]->Unk7F0FB8D0())
+    if (m_apTentacles[0]->IsAttacking() || m_apTentacles[1]->IsAttacking() || m_apTentacles[2]->IsAttacking())
         return TFALSE;
     TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
     TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1);
@@ -464,7 +464,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 m_apLeaves[1]->Close();
                 m_apLeaves[2]->Close();
                 for (TINT i = 0; i < NUM_TENTACLES; i++)
-                    m_apTentacles[i]->Unk7F0F931C();
+                    m_apTentacles[i]->Recover();
                 APlayerEntity *apPlayers[MAX_PLAYERS];
                 TUnk8013558C::ms_pSingleton->Unk7F10E480(apPlayers);
                 for (TINT i = 0; i < MAX_PLAYERS; i++) {
@@ -472,9 +472,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                     TFLOAT fDistance = vToPlayer.MagnitudeXZ();
                     if (fDistance >= 6.5f && fDistance < 8.5f) {
                         AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
-                        AEntityIOPacket oPacket;
-                        oPacket.m_iUnk0 = 6;
-                        oPacket.m_pUnk4 = &oMessage;
+                        AEntityIOPacket oPacket(6, &oMessage);
                         apPlayers[i]->HandleEntityIO(this, oPacket);
                     } else if (fDistance < 6.5f) {
                         if (!m_apSwallowed[0]) {
@@ -800,7 +798,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
                 SetState(STATE_Grab);
             break;
         case STATE_Grab:
-            if (m_fUnk6C > m_fTentacleDelay + m_iSmallTentacleCount * m_fTentacleInterval + m_fLargeTentacleAttackLength + 1.0f)
+            if (m_fUnk6C > m_oTentacle.m_fDelay + m_oTentacle.m_iSmallCount * m_oTentacle.m_fInterval + m_oTentacle.m_fLargeAttackLength + 1.0f)
                 SetState(STATE_EndGrab);
             break;
         case STATE_EndGrab:
@@ -923,7 +921,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                 SetState(STATE_Grab);
             break;
         case STATE_Grab:
-            if (m_fUnk6C > m_fTentacleDelay + m_iSmallTentacleCount * m_fTentacleInterval + m_fLargeTentacleAttackLength + 1.0f)
+            if (m_fUnk6C > m_oTentacle.m_fDelay + m_oTentacle.m_iSmallCount * m_oTentacle.m_fInterval + m_oTentacle.m_fLargeAttackLength + 1.0f)
                 SetState(STATE_EndGrab);
             break;
         case STATE_EndGrab:
