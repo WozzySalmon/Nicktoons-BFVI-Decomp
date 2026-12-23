@@ -33,7 +33,7 @@ public:
 
     virtual void Unk7F13C81C() __asm__("fn_7F13AA98");
     virtual TINT Unk7F13CAF8() = 0;
-    virtual void Unk7F13C7E8() __asm__("fn_7F13AD08");
+    virtual void Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) __asm__("fn_7F13AD08");
     virtual void Unk7F13C850() __asm__("fn_7F13B5C0");
     virtual void Unk7F13C6D4() __asm__("fn_7F139F20");
     virtual void Unk7F139FBC() __asm__("fn_7F139FBC");

@@ -8,6 +8,8 @@ class TVector4;
 
 // A player (or the companion). Its real class hierarchy, with the slots in
 // order, is in game/Unk7F0FEF50.cpp.
+class TUnk7F10E30CEntry;
+
 class APlayerEntity : public ACharEntity {
 public:
     struct TUnk95 {
@@ -69,7 +71,9 @@ public:
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
-    TUINT8 m_aUnk170[0x80];
+    TUINT8 m_aUnk170[0x40];
+    TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
+    TUINT8 m_aUnk1B4[0x3C];
     TVector4 m_vRespawnPoint;   // 0x1F0
     TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
     TUINT8 m_aUnk204[0x2AC];

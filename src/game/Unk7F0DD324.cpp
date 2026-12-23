@@ -5,7 +5,7 @@
 #include "toshi/TRandom.h"
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
-#include "game/AEnemy.h"
+#include "game/AEnemyStandIn.h"
 #include "game/ARandom.h"
 #include "game/ATurfGrunt.h"
 

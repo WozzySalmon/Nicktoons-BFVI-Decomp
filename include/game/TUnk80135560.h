@@ -22,6 +22,7 @@ struct TUnk80135560Inner {
     TFLOAT m_fUnk4C;
     TFLOAT m_fUnk50;
     TFLOAT m_fUnk54;
+    TFLOAT m_fMaxInactiveTime; // 0x58
 };
 
 // The enemy manager (like OpenToshi's AEnemyManager).
@@ -45,6 +46,8 @@ public:
     // Takes an enemy of a squad, and gives it back.
     ABaseEntity *Unk7F0D4CE0(TINT a_iSquad, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
                              TINT a_iUnk4, TUnk80135554Path *a_pPath, TINT a_iPathPoint) __asm__("fn_7F0D4CE0");
+    // A nearer level of detail.
+    void Unk7F0D5FC4(ABaseEntity *a_pEnemy, TINT a_iLOD) __asm__("fn_7F0D5FC4");
     void Unk7F0D508C(ABaseEntity *a_pEnemy) __asm__("fn_7F0D508C");
     // Takes the target for an attack (only one enemy at a time has it), and
     // gives it back.

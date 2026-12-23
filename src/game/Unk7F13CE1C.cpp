@@ -58,9 +58,9 @@ void APickupParrotFeather::Unk7F0C210C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APickupParrotFeather::Unk7F13C7E8()
+void APickupParrotFeather::Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity)
 {
-    APickupSolid::Unk7F13C7E8();
+    APickupSolid::Unk7F13C7E8(a_pEntity, a_rcVelocity);
     TFLOAT fX = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TFLOAT fZ = ARandom::GetSingleton()->m_oRandom.GetFloat();
     TVector4 vDirection(fX, 0.0f, fZ);

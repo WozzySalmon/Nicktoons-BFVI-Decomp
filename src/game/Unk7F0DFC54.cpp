@@ -44,13 +44,13 @@ TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
         return TTRUE;
     }
     case 28: {
-        TVector4 vTarget = GetEnemy()->Unk7F0CEE68();
+        TVector4 vTarget = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO == vTarget)
             return AEnemySchedule::StartTask(28);
         m_vVelocity = vTarget - GetEntity()->GetPosition();
         m_vVelocity.Normalise();
         GetEnemy()->GetMotor()->SetFacing(m_vVelocity);
-        m_vVelocity.Multiply(((AEnemyBehaviourOwner *)m_pOwner)->Unk108());
+        m_vVelocity.Multiply(((AEnemy *)m_pOwner)->GetJumpSpeed());
         break;
     }
     }
@@ -61,12 +61,12 @@ void ARockMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
     case 28: {
-        TVector4 vTarget = GetEnemy()->Unk7F0CEE68();
+        TVector4 vTarget = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO == vTarget) {
             AEnemySchedule::UpdateTask(28, a_fDeltaTime);
             break;
         }
-        if (GetEnemy()->Unk7F0CEF48()) {
+        if (GetEnemy()->IsAtLastPathPoint()) {
             if (GetEnemy()->HasFinishedTask(28)) {
                 OnTaskFinished(28, TFALSE);
                 break;
@@ -79,12 +79,12 @@ void ARockMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         } else if (TVector4::DistanceSq(vTarget, GetEntity()->GetPosition()) <= 0.1f ||
                    (TVector4::VEC_ZERO.IsEqual(m_vVelocity) != TTRUE &&
                     TVector4::DotProduct3(m_vVelocity, vTarget - GetEntity()->GetPosition()) < 0.0f)) {
-            GetEnemy()->Unk7F0CEF04();
-            vTarget = GetEnemy()->Unk7F0CEE68();
+            GetEnemy()->NextPathPoint();
+            vTarget = GetEnemy()->GetPathPoint();
             m_vVelocity = vTarget - GetEntity()->GetPosition();
             m_vVelocity.Normalise();
             GetEnemy()->GetMotor()->SetFacing(m_vVelocity);
-            m_vVelocity.Multiply(((AEnemyBehaviourOwner *)m_pOwner)->Unk108());
+            m_vVelocity.Multiply(((AEnemy *)m_pOwner)->GetJumpSpeed());
             break;
         }
         ABaseEntity *pOwner = GetEntity();
@@ -105,7 +105,7 @@ void ARockMonsterSchedule::OnTaskFailed(TINT a_eTask)
 {
     switch (a_eTask) {
     case 2:
-        GetEnemy()->Unk7F0CDBE8();
+        GetEnemy()->ResetCollisionFlags();
         break;
     case 11:
         if (m_pEnemyBehaviour->GetCurrentAttackType() == 2)
@@ -119,7 +119,7 @@ void ARockMonsterSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     switch (a_eTask) {
     case 2:
-        GetEnemy()->Unk7F0CDBE8();
+        GetEnemy()->ResetCollisionFlags();
         break;
     case 11:
         if (m_pEnemyBehaviour->GetCurrentAttackType() == 2)

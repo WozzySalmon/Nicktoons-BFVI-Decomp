@@ -22,7 +22,7 @@ public:
     APickupParrotFeather(TINT a_iKind);
 
     virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F13C7E8();
+    virtual void Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity);
     virtual void Unk7F13AD5C(TFLOAT a_fDeltaTime);
     virtual void SetOrigin(const TVector4 &a_rcOrigin) { m_vOrigin = a_rcOrigin; }
     virtual TINT Unk7F13CAF8() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }

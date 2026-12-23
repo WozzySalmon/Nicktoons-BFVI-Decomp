@@ -97,7 +97,7 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
     if (s_bPausedForCutscene)
         return;
 
-    AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
+    AEnemy *pOwner = GetEnemyOwner();
     TFLOAT fMaxDistance = 0.0f;
     TFLOAT fMaxFrustration = 0.0f;
     TFLOAT fRange = pOwner->GetVisualRange();
@@ -197,7 +197,7 @@ void AEnemyBehaviour::UpdateEnvironment()
 
 void AEnemyBehaviour::Unk7F0CFABC()
 {
-    AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
+    AEnemy *pOwner = GetEnemyOwner();
     ACharEntity *pBest = GetEnemyOwner();
     TVector4 vPosition = pOwner->GetPosition();
     TINT iBestHealth = pOwner->m_iHealth;
@@ -262,7 +262,7 @@ void AEnemyBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket 
         break;
     }
     case 6:
-        if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->Unk7F0CE2A0(GetEntity()->m_iUnk0C) &&
+        if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->IsRecoilState(GetEntity()->m_iUnk0C) &&
             Unk7F0CFFFC(a_pEntity, a_rPacket))
             BeenHit(a_pEntity, a_rPacket);
         break;
@@ -403,7 +403,7 @@ void AEnemyBehaviour::SelectSchedule()
         return;
     if (GetEnemyOwner()->IsDead())
         return;
-    if (GetEnemyOwner()->Unk90()) {
+    if (GetEnemyOwner()->Unk91()) {
         GetEnemyOwner()->GetSchedule()->StartSchedule(0x20);
         return;
     }
@@ -429,7 +429,7 @@ TBOOL AEnemyBehaviour::Unk7F0D0668()
 {
     TBOOL bResult = TFALSE;
     if (m_fScheduleTimer <= 0.0f && !GetEnemyOwner()->IsDead())
-        bResult = !GetEnemyOwner()->Unk90();
+        bResult = !GetEnemyOwner()->Unk91();
     return bResult;
 }
 
@@ -445,7 +445,7 @@ TINT AEnemyBehaviour::GetSituation()
 
 TINT AEnemyBehaviour::SelectIdleSchedule()
 {
-    if (s_bPausedForCutscene && TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->Unk7F0CEE68()))
+    if (s_bPausedForCutscene && TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->GetPathPoint()))
         return BASESCHEDULE_Idle;
 
     switch (GetIdleType()) {
@@ -456,13 +456,13 @@ TINT AEnemyBehaviour::SelectIdleSchedule()
             return BASESCHEDULE_Fidget;
         return BASESCHEDULE_Idle;
     case 3:
-        if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->Unk7F0CEE68()) != TTRUE)
+        if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->GetPathPoint()) != TTRUE)
             return 0x22;
         if (GetEnemyOwner()->GetFidgetFreq() >= ARandom::GetSingleton()->m_oRandom.GetFloat())
             return BASESCHEDULE_Fidget;
         // Fall through
     case 1:
-        if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->Unk7F0CEE68()) != TTRUE)
+        if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->GetPathPoint()) != TTRUE)
             return 0x22;
         if (HasLeader() && !IsLeader())
             return !IsNearLeader() ? BASESCHEDULE_GotoLeader : BASESCHEDULE_Patrol;
@@ -787,8 +787,8 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
         }
     }
 
-    AEnemyBehaviourOwner *pOwner = GetEnemyOwner();
-    TVector4 vSize = pOwner->Unk7F0CEC4C();
+    AEnemy *pOwner = GetEnemyOwner();
+    TVector4 vSize = pOwner->GetScaledHalfSize();
     TVector4 vTarget;
     TINT iNumPoints = GetNumSurroundPoints(a_fDistance, vSize.z * 2.0f);
     TFLOAT fAngle = (lbl_80136CAC * 2.0f) / (TFLOAT)iNumPoints;
@@ -931,9 +931,9 @@ TBOOL AEnemyBehaviour::CanSeeEnemy(ABaseEntity *a_pEnemy)
     return TFALSE;
 }
 
-AEnemyBehaviourOwner *AEnemyBehaviour::GetEnemyOwner()
+AEnemy *AEnemyBehaviour::GetEnemyOwner()
 {
-    return (AEnemyBehaviourOwner *)m_pOwner;
+    return (AEnemy *)m_pOwner;
 }
 
 void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5,

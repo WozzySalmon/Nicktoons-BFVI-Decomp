@@ -33,16 +33,16 @@ public:
 };
 
 // 0x7C bytes: part of every visible entity.
-class TUnk7F162774 {
+class TUnk7F162774 : public TUnk7F0C4B38 {
 public:
     TUnk7F162774(ABaseEntity *a_pEntity) __asm__("fn_7F162774");
-    ~TUnk7F162774();
+    virtual ~TUnk7F162774();
 
     void Unk7F162890(const TCHAR *a_szModelName) __asm__("fn_7F162890");
     void Unk7F162A64(TFLOAT a_fDeltaTime) __asm__("fn_7F162A64");
     void Unk7F1632BC(TBOOL a_bVisible) __asm__("fn_7F1632BC");
 
-    TUINT8 m_aUnk00[0x7C];
+    TUINT8 m_aUnk0C[0x70];
 };
 
 #endif

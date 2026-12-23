@@ -77,9 +77,9 @@ void TUnk7F13BCD0::Unk7F13BD6C()
 {
 }
 
-void APickupSolid::Unk7F13C7E8()
+void APickupSolid::Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity)
 {
-    Unk7F13AD08();
+    Unk7F13AD08(a_pEntity, a_rcVelocity);
     Unk7F13CA20();
 }
 

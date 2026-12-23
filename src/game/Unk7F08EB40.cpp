@@ -8,6 +8,7 @@
 #include "toshi/TTRB.h"
 #include "game/TUnk7F090D4C.h"
 #include "game/TUnk7F090230.h"
+#include "game/TUnk7F090298.h"
 
 class TUnk7F08EB40 {
 public:
@@ -154,27 +155,15 @@ public:
 
 extern TUnk7F0227B4Mgr *lbl_801350F4 __asm__("lbl_801350F4");
 
-class TUnk7F090298 {
-public:
-    ~TUnk7F090298();
-    void Unk7F09037C(void *a_pArg1, void *a_pArg2, bool a_bArg3) __asm__("fn_7F09037C");
-    void Unk7F0903B4(void *a_pArg1, void *a_pArg2, bool a_bArg3) __asm__("fn_7F0903B4");
-
-    TUINT8 m_aUnk00[0x20];
-    TINT16 m_iUnk20;
-    TUINT8 m_ucFlags;
-    TUINT8 m_aUnk23[0x9];
-};
-
 TUnk7F090298::~TUnk7F090298()
 {
     lbl_801350F4->Unk7F0227B4(m_iUnk20);
 }
 
-void TUnk7F090298::Unk7F09037C(void *a_pArg1, void *a_pArg2, bool a_bArg3)
+void TUnk7F090298::Unk7F09037C(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject, TBOOL a_bUnk)
 {
     if (m_ucFlags & 4)
         m_ucFlags &= ~2;
     else
-        Unk7F0903B4(a_pArg1, a_pArg2, a_bArg3);
+        Unk7F0903B4(a_rcPosition, a_pObject, a_bUnk);
 }

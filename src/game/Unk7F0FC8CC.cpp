@@ -35,7 +35,7 @@ void AVegieBruteSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
     case TASK_BlockCounter:
-        if (((AEnemyBehaviourOwner *)GetVegieBrute())->HasFinishedTask(TASK_BlockCounter))
+        if (((AEnemy *)GetVegieBrute())->HasFinishedTask(TASK_BlockCounter))
             OnTaskFinished(TASK_BlockCounter, TFALSE);
         break;
     default:

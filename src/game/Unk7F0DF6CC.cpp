@@ -20,7 +20,7 @@ void ARockMonsterBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
     switch (a_eSchedule) {
     case BASESCHEDULE_Attack:
-        GetEnemyOwner()->Unk7F0CDBE8();
+        GetEnemyOwner()->ResetCollisionFlags();
         AEnemyBehaviour::OnScheduleFinished(BASESCHEDULE_Attack, a_iResult);
         break;
     case BASESCHEDULE_Block:

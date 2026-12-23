@@ -2,7 +2,7 @@
 #define GAME_AINSECTGUARD_H
 
 #include "toshi/TVector4.h"
-#include "game/AEnemy.h"
+#include "game/AEnemyStandIn.h"
 
 // The attributes of an AInsectGuard.
 class TUnk7F0E1B94Data {

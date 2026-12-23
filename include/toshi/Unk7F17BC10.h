@@ -39,6 +39,13 @@ public:
         m_fFadeRangeInv = 1.0f / (a_fEnd - a_fStart);
     }
 
+    // Below 1 it is see-through.
+    void SetOpacity(TFLOAT a_fOpacity)
+    {
+        m_fOpacity = a_fOpacity;
+        m_eFlags |= FLAGS_OPACITY;
+    }
+
     TBOOL IsSkeletonUpdateEnabled() const
     {
         TBOOL bEnabled = TFALSE;

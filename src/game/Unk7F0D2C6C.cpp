@@ -143,7 +143,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
         break;
     }
     case 37: {
-        TVector4 vPoint = GetEnemy()->Unk7F0CEE68();
+        TVector4 vPoint = GetEnemy()->GetPathPoint();
         if (!(vPoint == TVector4::VEC_ZERO)) {
             m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
                                                                                      TNULL, 0, 0);
@@ -300,14 +300,14 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
             OnTaskFinished(37, TFALSE);
             break;
         }
-        TVector4 vPoint = GetEnemy()->Unk7F0CEE68();
+        TVector4 vPoint = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO == vPoint) {
             OnTaskFailed(37);
         } else if (TVector4::DistanceSq(vPoint, GetEnemy()->GetPosition()) < 0.9f) {
-            TBOOL bLast = GetEnemy()->Unk7F0CEF48();
-            GetEnemy()->Unk7F0CEF04();
+            TBOOL bLast = GetEnemy()->IsAtLastPathPoint();
+            GetEnemy()->NextPathPoint();
             if (!bLast) {
-                vPoint = GetEnemy()->Unk7F0CEE68();
+                vPoint = GetEnemy()->GetPathPoint();
                 m_pGroundGoalJob = GetEntity()->Unk7F0C2928()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f,
                                                                                          TFALSE, TNULL, 0, 0);
             } else {
@@ -380,7 +380,7 @@ void AEnemySchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
             lbl_80135560->Unk7F0D6A6C(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
         break;
     case 17:
-        GetEnemy()->Unk7F0CC808();
+        GetEnemy()->ReleaseToWrapper();
         break;
     case 13:
         break;
@@ -413,7 +413,7 @@ TBOOL AEnemySchedule::HasPathBuildJob(TINT a_eTask)
 
 void AEnemySchedule::HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rcGoal) { OnTaskFailed(a_eTask); }
 
-AEnemyBehaviourOwner *AEnemySchedule::GetEnemy() const { return (AEnemyBehaviourOwner *)m_pOwner; }
+AEnemy *AEnemySchedule::GetEnemy() const { return (AEnemy *)m_pOwner; }
 
 TFLOAT AEnemySchedule::GetAttackRecoverTime() { return lbl_80135560->m_pUnk350->m_fUnk48; }
 TFLOAT AEnemySchedule::GetGotoAttackTimeLimit() { return lbl_80135560->m_pUnk350->m_fUnk4C; }

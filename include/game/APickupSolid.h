@@ -14,15 +14,16 @@ public:
     virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F13C758");
     virtual void Unk7F13C81C() __asm__("fn_7F13C81C");
     virtual TINT Unk7F13CAF8();
-    virtual void Unk7F13C7E8() __asm__("fn_7F13C7E8");
+    virtual void Unk7F13C7E8(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) __asm__("fn_7F13C7E8");
     virtual void Unk7F13C850() __asm__("fn_7F13C850");
     virtual void Unk7F13C6D4() __asm__("fn_7F13C6D4");
     virtual TFLOAT Unk7F13CB00();
     virtual TINT Unk7F13CB0C();
     virtual void Unk7F13CB14(TFLOAT a_fValue);
 
-    void Unk7F13AD08() { APickup::Unk7F13C7E8(); }
+    void Unk7F13AD08(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity) { APickup::Unk7F13C7E8(a_pEntity, a_rcVelocity); }
     void Unk7F13AA98() { APickup::Unk7F13C81C(); }
+    void Unk7F13C870() __asm__("fn_7F13C870");
     void Unk7F13CA20();
     void Unk7F13CA24();
 

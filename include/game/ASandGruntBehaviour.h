@@ -6,14 +6,14 @@
 
 // A sand grunt (or an enemy made from it) as its behaviour and schedule need
 // it.
-class ASandGruntOwner : public AEnemyBehaviourOwner {
+class ASandGruntOwner : public AEnemy {
 public:
     TBOOL Unk7F0DA534() __asm__("Unk7F0DA534__10ASandGrunt");
     // Whether it can teleport there; keeps the place in m_vTeleport.
     TBOOL Unk7F0DA53C(const TVector4 &a_rcPosition) __asm__("fn_7F0DA53C");
     TBOOL IsLoaded() const TSTRIPPED;
 
-    TUINT8 m_aUnk1A0[0x54];
+    TFLOAT m_fUnk1F0;     // 0x1F0
     TINT m_iUnk1F4;       // 0x1F4: it's still hidden or on guard
     TVector4 m_vTeleport; // 0x200: VEC_ZERO for none
     TUINT8 m_aUnk210[0x14];

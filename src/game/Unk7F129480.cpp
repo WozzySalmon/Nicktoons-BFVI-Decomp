@@ -88,12 +88,12 @@ void APropTriggerEnemyGroup::Unk7F0C210C(TFLOAT a_fDeltaTime)
         TBOOL bAllDead = TTRUE;
         for (TINT i = 0; i < MAX_SPAWNED; i++) {
             if (m_aSpawned[i].m_pEnemy) {
-                if (m_aSpawned[i].m_pEnemy->HasFlag170(1) == TTRUE) {
+                if (m_aSpawned[i].m_pEnemy->HasEnemyFlag(AEnemy::ENEMYFLAG_Active) == TTRUE) {
                     bAllDead = TFALSE;
                 } else {
                     m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
                     lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
-                    m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+                    m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
                     m_aSpawned[i].m_pEnemy = TNULL;
                 }
             } else if (m_aSpawned[i].m_pInfo) {
@@ -123,7 +123,7 @@ void APropTriggerEnemyGroup::ReleaseEnemy(AEnemy *a_pEnemy)
         if (m_aSpawned[i].m_pEnemy == a_pEnemy) {
             m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
             lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
-            m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+            m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
             m_aSpawned[i].m_pEnemy = TNULL;
             break;
         }
@@ -194,7 +194,7 @@ void APropTriggerEnemyGroup::SpawnEnemy(SpawnedEnemy &a_rSpawned, EnemyInfo *a_p
         a_rSpawned.m_pInfo = a_pInfo;
     if (a_rSpawned.m_pEnemy) {
         a_rSpawned.m_pInfo->m_eState = EnemyInfo::STATE_Spawned;
-        a_rSpawned.m_pEnemy->Unk7F0CEFDC(this);
+        a_rSpawned.m_pEnemy->SetTrigger(this);
     } else {
         a_rSpawned.m_pInfo->m_eState = EnemyInfo::STATE_Waiting;
     }
@@ -206,7 +206,7 @@ void APropTriggerEnemyGroup::FlagEnemyAsSuicider(AEnemy *a_pEnemy)
         if (m_aSpawned[i].m_pEnemy == a_pEnemy) {
             m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Suicider;
             lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
-            m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+            m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
             m_aSpawned[i].m_pEnemy = TNULL;
             break;
         }
@@ -240,7 +240,7 @@ inline void APropTriggerEnemyGroup::ReleaseAllEnemies()
         if (m_aSpawned[i].m_pEnemy) {
             m_aSpawned[i].m_pInfo->m_eState = EnemyInfo::STATE_Dead;
             lbl_80135560->Unk7F0D508C((ABaseEntity *)m_aSpawned[i].m_pEnemy);
-            m_aSpawned[i].m_pEnemy->Unk7F0CEFDC(TNULL);
+            m_aSpawned[i].m_pEnemy->SetTrigger(TNULL);
             m_aSpawned[i].m_pEnemy = TNULL;
         }
     }

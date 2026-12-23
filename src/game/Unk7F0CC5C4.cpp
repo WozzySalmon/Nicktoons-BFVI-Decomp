@@ -1,0 +1,756 @@
+// Unit 0x7F0CC5C4-0x7F0CF19C: AEnemy (OpenToshi's is a later version).
+#include <new>
+#include "toshi/TTextureNames.h"
+#include "game/AAISchedule.h"
+#include "game/AEnemy.h"
+#include "game/AEnemyBehaviour.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/APathfindingComponent.h"
+#include "game/APickupSolid.h"
+#include "game/APlayerEntity.h"
+#include "game/APropTriggerEnemyGroup.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk80135554.h"
+#include "game/TUnk80135560.h"
+#include "toshi/TMath.h"
+#include "toshi/TParticleEffect.h"
+#include "toshi/TParticleSystem.h"
+#include "toshi/Unk7F17BC10.h"
+
+extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
+extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+
+// A player's entry of the score display.
+class TUnk7F10E30CEntry {
+public:
+    void Unk7F0FE470() __asm__("fn_7F0FE470");
+    void Unk7F0FE4D8() __asm__("fn_7F0FE4D8");
+};
+
+// An attack that hits an entity.
+struct AAttackMessage {
+    TUINT8 m_aUnk00[0x10];
+    TVector4 m_vPosition;  // 0x10
+    TINT m_iDamage;        // 0x20
+    TVector4 m_vDirection; // 0x30: from m_vPosition if it isn't normalised
+};
+
+// What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).
+TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
+
+class TUnk7F13BD70 {
+public:
+    APickup *CreatePickup(TINT a_iType) __asm__("fn_7F13BFB0");
+};
+
+extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
+
+TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
+
+AEnemy::AEnemy()
+    : m_uiEnemyFlags(0), m_fUnk174(0.0f), m_iUnk178(0), m_vJump(TVector4::VEC_ZERO), m_fJumpTime(0.0f), m_fFallTime(0.0f),
+      m_fClosestEnemyDist(g_fMaxFloat), m_iPickupType(0), m_iNumPickups(1), m_fActiveTime(0.0f), m_pTrigger(TNULL), m_pPath(TNULL),
+      m_iPathStart(-1), m_iPathPoint(-1), m_bPathLoops(TFALSE), m_oShadow(TFALSE, 1.0f)
+{
+    m_pFlags->m_uFlags |= 0x20;
+    m_pFlags->m_uFlags |= 0x8;
+    m_uiFlags198 |= FLAG198_CanTimeOut;
+    m_pFlags->m_uFlags |= 0x100;
+}
+
+AEnemy::~AEnemy() {}
+
+void AEnemy::Unk7F0C211C()
+{
+    ACharEntity::Unk7F0C211C();
+    Unk7F0C2918()->m_pModelInstance->m_pUnk4C->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
+    Unk7F0C2928()->m_fUnk28 = 0.0f;
+    SetUseNetwork(TTRUE);
+}
+
+void AEnemy::Unk7F0C27F4() {}
+
+void AEnemy::Unk7F0C27F8() { ((AEnemyBehaviour *)GetBehaviour())->Unk7F0CF250(); }
+
+void AEnemy::ReleaseToWrapper()
+{
+    if (m_pTrigger)
+        m_pTrigger->ReleaseEnemy(this);
+    lbl_80135560->Unk7F0D508C(this);
+}
+
+void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+{
+    SetEnemyFlag(ENEMYFLAG_Active, a_bActive);
+    Unk7F0C2134(a_bActive);
+    Unk7F0C2808(a_bActive);
+    if (a_bActive == TTRUE) {
+        SetState(STATE_Idle);
+        InitialiseComponents();
+        m_iHealth = GetMaxLife();
+        m_iRecoil = -1;
+        m_iUnk60 = 2;
+        m_pCollision->m_iUnk8C = ~0xB0;
+        SetAlpha(1.0f);
+        ResetCollisionFlags();
+    } else {
+        GetMotor()->Unk7F0C4B90();
+        Unk7F0C2928()->Unk7F0C4B90();
+        GetBehaviour()->Unk7F0C4B90();
+        GetSchedule()->Unk7F0C4B90();
+        Unk7F0CC408()->Unk7F0C4B90();
+        m_iUnk178 = 0;
+    }
+}
+
+void AEnemy::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    if (HasEnemyFlag(ENEMYFLAG_Active)) {
+        UpdateActiveTime(a_fDeltaTime);
+        switch (GetFlags() & 0xE00) {
+        case 0x200:
+            UpdateLowLOD(a_fDeltaTime);
+            return;
+        case 0x400:
+            UpdateMediumLOD(a_fDeltaTime);
+            break;
+        }
+        ACharEntity::Unk7F0C210C(a_fDeltaTime);
+        UpdateFacing(a_fDeltaTime);
+        if (IsFlagged(0x4))
+            m_oShadow.Unk7F09037C(GetPosition(), Unk7F0C2974(), IsFlagged(0x8000));
+        UpdateFallTime(a_fDeltaTime);
+    }
+}
+
+void AEnemy::Unk7F0C2808(TBOOL a_bVisible)
+{
+    ACharEntity::Unk7F0C2808(a_bVisible);
+    m_oShadow.SetFlag2(a_bVisible);
+}
+
+void AEnemy::SetShadowHidden(TBOOL a_bHidden) { m_oShadow.SetFlag4(a_bHidden); }
+
+void AEnemy::UpdateLowLOD(TFLOAT a_fDeltaTime)
+{
+    if (IsDead())
+        ReleaseToWrapper();
+}
+
+void AEnemy::UpdateMediumLOD(TFLOAT a_fDeltaTime)
+{
+    Unk7F0C2918()->SetTransform(m_oMatrix);
+    if (IsDead())
+        ReleaseToWrapper();
+}
+
+void AEnemy::Unk7F0C27F0(TINT a_iLOD)
+{
+    if ((GetFlags() & 0xE00) != a_iLOD) {
+        switch (a_iLOD) {
+        case 0x800:
+            lbl_80135560->Unk7F0D5FC4(this, 0x800);
+            break;
+        case 0x200:
+            GetBehaviour()->SetSelectedEnemy(TNULL);
+            break;
+        }
+    }
+    ACharEntity::Unk7F0C27F0(a_iLOD);
+}
+
+void AEnemy::UpdateActiveTime(TFLOAT a_fDeltaTime)
+{
+    if (HasFlag198(FLAG198_CanTimeOut) == TTRUE) {
+        if ((GetFlags() & 0xE00) != 0x800) {
+            if (!HasFlag198(FLAG198_InactiveTimedOut)) {
+                m_fActiveTime += a_fDeltaTime;
+                if (m_fActiveTime >= lbl_80135560->m_pUnk350->m_fMaxInactiveTime) {
+                    OnInactiveTimeOut();
+                    m_fActiveTime = 0.0f;
+                }
+            }
+        } else if (HasFlag198(FLAG198_InactiveTimedOut) == TTRUE) {
+            m_uiFlags198 &= ~FLAG198_InactiveTimedOut;
+            m_fActiveTime = 0.0f;
+        }
+    }
+}
+
+void AEnemy::OnInactiveTimeOut() { m_uiFlags198 |= FLAG198_InactiveTimedOut; }
+
+#define START_HIT_EFFECT(NAME)                                                                                   \
+    if (AStaticCVars::cvEnableParticles.GetBool() == TTRUE && !(m_uiEnemyFlags & ENEMYFLAG_NoHitEffects)) {      \
+        TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();                  \
+        TINT iEffect = pManager->FindEffect(NAME);                                                               \
+        if (iEffect >= 0) {                                                                                      \
+            TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(iEffect));              \
+            if (pEffect) {                                                                                       \
+                TMatrix44 oTransform = TMatrix44::IDENTITY;                                                      \
+                oTransform.SetTranslation(Unk7F0C2974()->m_vCenter);                                             \
+                pEffect->SetTransform(oTransform);                                                               \
+            }                                                                                                    \
+        }                                                                                                        \
+    }
+
+void AEnemy::Unk7F0C29C0(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Walk:
+        GetMotor()->m_fSpeed = GetWalkSpeed();
+        break;
+    case STATE_Run:
+        GetMotor()->m_fSpeed = GetRunSpeed();
+        break;
+    case STATE_Recoil2:
+    case STATE_Recoil3:
+        START_HIT_EFFECT("Wpn_HitLight")
+        break;
+    case STATE_KnockUp:
+    case STATE_BlownUp:
+        START_HIT_EFFECT("Wpn_HitHeavy")
+        break;
+    }
+}
+
+void AEnemy::Unk7F0C29BC(TINT a_iState)
+{
+    if (a_iState == STATE_Walk)
+        GetMotor()->m_fSpeed = GetRunSpeed();
+}
+
+void AEnemy::OnRecoil(TINT a_iRecoil)
+{
+    switch (a_iRecoil) {
+    case 0:
+        break;
+    case 1:
+        SetState(STATE_Recoil1);
+        break;
+    case 2:
+        SetState(STATE_Recoil2);
+        break;
+    case 3:
+        SetState(STATE_Recoil3);
+        break;
+    case 4:
+        SetState(STATE_KnockUp);
+        break;
+    case 5:
+        SetState(STATE_BlownUp);
+        break;
+    }
+}
+
+TBOOL AEnemy::UpdateKnock(TFLOAT a_fDeltaTime)
+{
+    TINT iState = m_iUnk0C;
+    if (iState == STATE_KnockLand || iState == STATE_BlownLand) {
+        if (Unk7F0C21CC() == TTRUE) {
+            if (iState == STATE_KnockLand)
+                SetState(STATE_KnockGetUp);
+            else
+                SetState(STATE_BlownGetUp);
+        }
+    } else if (iState == STATE_KnockGetUp || iState == STATE_BlownGetUp || (iState >= STATE_Recoil1 && iState <= STATE_Recoil3)) {
+        if (Unk7F0C21CC() == TTRUE) {
+            SetState(STATE_Idle);
+            return TTRUE;
+        }
+    } else if (iState == STATE_KnockUp) {
+        if (GetMotor()->m_vVelocity.y > -g_fEpsilon)
+            SetState(STATE_KnockDown);
+    } else if (iState == STATE_BlownUp) {
+        if (GetMotor()->m_vVelocity.y > -g_fEpsilon)
+            SetState(STATE_BlownDown);
+    } else if (iState == STATE_KnockDown) {
+        if (GetMotor()->IsOnGround(0.03f) == TTRUE)
+            SetState(STATE_KnockLand);
+    } else if (iState == STATE_BlownDown) {
+        if (GetMotor()->IsOnGround(0.03f) == TTRUE)
+            SetState(STATE_BlownLand);
+    } else {
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
+{
+    AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)GetBehaviour();
+    TVector4 vDirection;
+    TVector4 vGoal;
+    TVector4 vTarget = TVector4::VEC_ZERO;
+    TFLOAT fDistance;
+    if (TVector4::VEC_ZERO.IsEqual(a_rcTarget)) {
+        if (pBehaviour->GetSelectedEnemy()) {
+            vTarget = pBehaviour->GetEnemyPredictedPosition(TNULL, 0.2f, TNULL);
+            pBehaviour->EntityGroundPosition(&vTarget, 5.0f, pBehaviour->GetSelectedEnemy()->Unk7F0C2974(), 0);
+            vDirection = vTarget - GetPosition();
+            fDistance = vDirection.Magnitude();
+            vDirection.Divide(fDistance);
+            fDistance = TMath::Min(fDistance, GetJumpMax());
+            fDistance = TMath::Max(fDistance, GetJumpMin());
+        } else {
+            vDirection = m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+            fDistance = GetJumpMin();
+        }
+        fDistance += GetJumpExtra();
+        vGoal = GetPosition() + vDirection * fDistance;
+    } else {
+        vDirection = a_rcTarget - GetPosition();
+        vDirection.Normalise();
+        fDistance = TVector4::Distance(GetPosition(), a_rcTarget);
+        vGoal = a_rcTarget;
+    }
+    Unk7F0C2928()->m_iCollisionFlags = Unk7F0C2928()->GetCollisionFlags() | 0x20;
+    TINT iResult = Unk7F0C2928()->GetMoveProbe()->CheckGroundMove(GetPosition(), vGoal, Unk7F0C2928()->GetCollisionFlags());
+    switch (iResult) {
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+        if (!Unk117(vGoal, iResult)) {
+            m_bAttackFailed = TTRUE;
+            return TFALSE;
+        }
+        break;
+    case 5:
+        break;
+    }
+    m_vJump = vDirection * GetJumpSpeed();
+    m_fJumpTime = fDistance / GetJumpSpeed();
+    LaunchJump(a_bUnk);
+    Unk118();
+    return TTRUE;
+}
+
+TBOOL AEnemy::UpdateJump(TFLOAT a_fDeltaTime)
+{
+    if (!HasEnemyFlag(ENEMYFLAG_Unk2)) {
+        Unk113();
+        m_fJumpTime -= a_fDeltaTime;
+        if (m_fJumpTime <= 0.0f) {
+            m_fJumpTime = 0.0f;
+            return TFALSE;
+        }
+    }
+    return TTRUE;
+}
+
+void AEnemy::LaunchJump(TBOOL a_bUnk)
+{
+    SetEnemyFlag(ENEMYFLAG_Unk2, a_bUnk);
+    if (!HasEnemyFlag(ENEMYFLAG_Unk2))
+        GetMotor()->Launch(m_vJump, m_fJumpTime, 0.0f, TTRUE);
+}
+
+void AEnemy::ResetCollisionFlags() { Unk7F0C2928()->m_iCollisionFlags = 0; }
+
+void AEnemy::StartStatesForTask(TINT a_eTask)
+{
+    switch (a_eTask) {
+    case 12:
+        InitTask12State();
+        break;
+    case 33:
+    case 37:
+        InitMoveState();
+        break;
+    case 31:
+        InitTask31State();
+        break;
+    case 28:
+        InitTask28State();
+        break;
+    case 34:
+        InitTask34State();
+        break;
+    case 36:
+        InitFallState();
+        break;
+    }
+    ACharEntity::StartStatesForTask(a_eTask);
+}
+
+TBOOL AEnemy::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
+{
+    switch (m_eCurrentTask) {
+    case 12:
+        return UpdateTask12State(a_fDeltaTime);
+    case 33:
+    case 37:
+        return UpdateMoveState(a_fDeltaTime);
+    case 31:
+        return UpdateTask31State(a_fDeltaTime);
+    case 28:
+        return UpdateTask28State(a_fDeltaTime);
+    case 35:
+        return TFALSE;
+    case 34:
+        return UpdateTask34State(a_fDeltaTime);
+    case 36:
+        return UpdateFallState(a_fDeltaTime);
+    default:
+        return ACharEntity::UpdateCurrentStateTask(a_fDeltaTime);
+    }
+}
+
+void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (IsDead())
+        return;
+    switch (a_rcPacket.m_iUnk0) {
+    case 14:
+        m_iHealth = 0;
+        break;
+    case 7: {
+        if (IsInvulnerable())
+            return;
+        if (GetSchedule()->GetActiveSchedule() == BASESCHEDULE_Recoil)
+            return;
+        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
+            pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
+            pAttack->m_vDirection.NormaliseXZ();
+        }
+        TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
+        break;
+    }
+    case 5: {
+        if (IsInvulnerable())
+            return;
+        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
+            pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
+            pAttack->m_vDirection.NormaliseXZ();
+        }
+        if (((ACharEntity *)a_pCaller)->m_iUnk120)
+            TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
+        TUnk7F10E30CEntry *pEntry = TNULL;
+        if (a_rcPacket.m_iUnk0 == 5 && ((ACharEntity *)a_pCaller)->m_iUnk120 == TTRUE) {
+            pEntry = ((APlayerEntity *)a_pCaller)->m_pEntry;
+            pEntry->Unk7F0FE470();
+        }
+        if (IsDead() && pEntry)
+            pEntry->Unk7F0FE4D8();
+        break;
+    }
+    }
+    if (IsDead())
+        OnDeath(a_rcPacket);
+    ACharEntity::HandleEntityIO(a_pCaller, a_rcPacket);
+}
+
+void AEnemy::Unk89(ABaseEntity *a_pEntity)
+{
+    if (a_pEntity == GetBehaviour()->GetSelectedEnemy())
+        GetBehaviour()->SetSelectedEnemy(TNULL);
+}
+
+void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
+{
+    m_iUnk60 = 0x10;
+    Unk7F0C2974()->m_iUnk8C = 0x40;
+    AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+    if (pAttack) {
+        SetRecoil(5, pAttack->m_vDirection);
+        SpawnPickups();
+    }
+}
+
+TBOOL AEnemy::CanHit(ABaseEntity *a_pEntity) { return !a_pEntity->IsFlagged(0x20); }
+
+TBOOL AEnemy::IsRecoilState(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Recoil1:
+    case STATE_Recoil2:
+    case STATE_Recoil3:
+    case STATE_KnockUp:
+    case STATE_KnockDown:
+    case STATE_KnockLand:
+    case STATE_KnockGetUp:
+    case STATE_BlownUp:
+    case STATE_BlownDown:
+    case STATE_BlownLand:
+    case STATE_BlownGetUp:
+    case STATE_Dead15:
+    case STATE_Dead:
+        return TTRUE;
+    default:
+        return TFALSE;
+    }
+}
+
+TINT AEnemy::Unk7F0C2988()
+{
+    ReleaseToWrapper();
+    return TTRUE;
+}
+
+void AEnemy::SpawnPickups()
+{
+    for (TINT i = 0; i < m_iNumPickups; i++) {
+        TVector4 vVelocity = Fn7F141030(2, 4.0f, 10.0f, 4);
+        APickup *pPickup = lbl_801355B4->CreatePickup(m_iPickupType);
+        if (pPickup) {
+            pPickup->Unk7F0C2838(GetPosition());
+            pPickup->Unk7F0C289C(m_oMatrix);
+            pPickup->Unk7F13C7E8(this, vVelocity);
+            pPickup->Unk7F0C2808(TTRUE);
+            if (pPickup->IsA(&APickupSolid::ms_oClass))
+                ((APickupSolid *)pPickup)->Unk7F13C870();
+        }
+    }
+}
+
+void AEnemy::SetTimeRatio(TFLOAT a_fTime, TFLOAT a_fMaxTime)
+{
+    if (a_fMaxTime > 0.0f) {
+        TFLOAT fRatio;
+        if (a_fTime >= a_fMaxTime)
+            fRatio = 1.0f;
+        else
+            fRatio = a_fTime / a_fMaxTime;
+        SetAlpha(1.0f - fRatio);
+    }
+}
+
+void AEnemy::SetAlpha(TFLOAT a_fAlpha)
+{
+    SetShadowHidden(a_fAlpha == 0.0f);
+    Unk7F0C2918()->m_pModelInstance->m_pUnk4C->SetOpacity(a_fAlpha);
+}
+
+void AEnemy::InitIdleState() { SetState(STATE_Idle); }
+
+TBOOL AEnemy::UpdateIdleState(TFLOAT a_fDeltaTime)
+{
+    TBOOL bResult = TFALSE;
+    if (m_iUnk0C != STATE_Idle)
+        bResult = TTRUE;
+    ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
+    return bResult;
+}
+
+void AEnemy::InitTask12State() { SetState(STATE_Idle); }
+
+TBOOL AEnemy::UpdateTask12State(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk0C == STATE_Idle)
+        return TFALSE;
+    return TTRUE;
+}
+
+void AEnemy::InitFidgetState() { SetState(STATE_Fidget); }
+
+TBOOL AEnemy::UpdateFidgetState(TFLOAT a_fDeltaTime)
+{
+    TBOOL bResult = TFALSE;
+    switch (m_iUnk0C) {
+    case STATE_Fidget:
+        if (Unk7F0C2228())
+            SetState(STATE_Idle);
+        break;
+    default:
+        bResult = TTRUE;
+        break;
+    }
+    return bResult;
+}
+
+void AEnemy::InitMoveState()
+{
+    TINT iState = STATE_Walk;
+    if (GetBehaviour()->GetSelectedEnemy() || GetSchedule()->GetActiveSchedule() == 34)
+        iState = STATE_Run;
+    SetState(iState);
+}
+
+void AEnemy::UpdateFacing(TFLOAT a_fDeltaTime)
+{
+    TVector4 vFacing = GetDesiredFacing();
+    TurnToFace(a_fDeltaTime, vFacing, *GetTurnSettings());
+    Unk104(a_fDeltaTime);
+}
+
+void AEnemy::InitDeathState()
+{
+    if (m_iRecoil == -1 || m_iRecoil == 0)
+        SetState(STATE_Dead);
+    else
+        ApplyRecoil(m_iRecoil, m_vRecoilDirection);
+}
+
+TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+    case STATE_BlownUp:
+        if (Unk7F0C21CC() || GetMotor()->m_vVelocity.y > -g_fEpsilon)
+            SetState(STATE_BlownDown);
+        break;
+    case STATE_BlownDown:
+        if (GetMotor()->IsOnGround(0.03f)) {
+            GetMotor()->SetVelocity(TVector4::VEC_ZERO);
+            SetState(STATE_Dead);
+        }
+        break;
+    case STATE_Dead15:
+        if (GetMotor()->Unk7F0C4B94() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
+            GetMotor()->m_uiUnk04 = TFALSE;
+            Unk7F0C2134(TFALSE);
+        }
+        return Unk7F0C21CC();
+    case STATE_Dead:
+        if (GetMotor()->Unk7F0C4B94() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
+            GetMotor()->m_uiUnk04 = TFALSE;
+            Unk7F0C2134(TFALSE);
+        }
+        SetTimeRatio(m_fUnk6C, Unk7F0C2930()->Unk7F162694(m_iUnk0C));
+        return Unk7F0C21CC();
+    default:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AEnemy::UpdateFallTime(TFLOAT a_fDeltaTime)
+{
+    if (GetMotor()->m_iState != 2 && GetMotor()->m_iState != 1 && GetMotor()->m_vVelocity.y >= 2.5f) {
+        m_fFallTime += a_fDeltaTime;
+        if (m_fFallTime > 0.35f && CanPlayFallSchedule())
+            GetSchedule()->StartSchedule(33);
+    } else {
+        m_fFallTime = 0.0f;
+    }
+}
+
+void AEnemy::InitFallState() { SetState(STATE_Fall); }
+
+TBOOL AEnemy::UpdateFallState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+    case STATE_Fall:
+        if (GetMotor()->IsOnGround(g_fOnGroundTime))
+            SetState(STATE_FallLand);
+        return TFALSE;
+    case STATE_FallLand:
+        return Unk7F0C471C();
+    default:
+        return TTRUE;
+    }
+}
+
+TBOOL AEnemy::CanPlayFallSchedule() { return GetSchedule()->GetActiveSchedule() != 33; }
+
+TVector4 AEnemy::GetScaledHalfSize()
+{
+    TVector4 vHalfSize = Unk7F0C2974()->GetHalfSize();
+    vHalfSize.x *= GetWidthScale();
+    vHalfSize.z *= GetWidthScale();
+    return vHalfSize;
+}
+
+TFLOAT AEnemy::GetFleeRange() { return lbl_80135560->m_pUnk350->m_fUnk18; }
+TFLOAT AEnemy::GetWidthScale() { return lbl_80135560->m_pUnk350->m_fUnk1C; }
+TFLOAT AEnemy::GetFidgetFreq() { return lbl_80135560->m_pUnk350->m_fUnk54; }
+
+void AEnemy::Unk7F0C2284(TVector4 a_vHalfSize)
+{
+    ACharEntity::Unk7F0C2284(a_vHalfSize);
+    Unk7F0C2974()->SetHalfSize(a_vHalfSize);
+}
+
+void AEnemy::SetPath(TUnk80135554Path *a_pPath, TINT a_iPoint)
+{
+    m_bPathLoops = TFALSE;
+    m_pPath = a_pPath;
+    m_iPathStart = a_iPoint;
+    m_iPathPoint = a_iPoint;
+    if (a_pPath) {
+        TUnk80135554Point &rPoint = a_pPath->GetPoint(a_iPoint);
+        for (TINT i = 0; i < rPoint.m_iNumNext; i++) {
+            if (rPoint.m_pNext[i].m_iPoint == 0) {
+                m_bPathLoops = TTRUE;
+                break;
+            }
+        }
+    }
+}
+
+TVector4 AEnemy::GetPathPoint()
+{
+    if (m_pPath && m_iPathPoint >= 0) {
+        TVector4 vPoint = m_pPath->GetPoint(m_iPathPoint).m_pUnk08->m_vUnk30;
+        return vPoint;
+    }
+    return TVector4::VEC_ZERO;
+}
+
+void AEnemy::NextPathPoint()
+{
+    if (m_pPath == TNULL)
+        return;
+    if (--m_iPathPoint >= 0)
+        return;
+    if (m_bPathLoops)
+        m_iPathPoint = m_iPathStart;
+    else
+        m_iPathPoint = -1;
+}
+
+TBOOL AEnemy::IsAtLastPathPoint()
+{
+    return m_bPathLoops == TTRUE ? TFALSE : m_iPathPoint == 0;
+}
+
+TBOOL AEnemy::IsBlownUp()
+{
+    TBOOL bResult = TFALSE;
+    if (!GetMotor()->IsOnGround(g_fOnGroundTime) && (GetState() == STATE_BlownUp || GetState() == STATE_BlownDown))
+        bResult = TTRUE;
+    return bResult;
+}
+
+void AEnemy::SetTrigger(APropTriggerEnemyGroup *a_pTrigger) { m_pTrigger = a_pTrigger; }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AEnemy_Stripped()
+{
+    return -1.0f;
+}
+
+// The inline virtual functions, in the original's order.
+inline TBOOL AEnemy::IsInvulnerable() { return TFALSE; }
+inline TINT AEnemy::Unk7F0C29AC() { return 1; }
+inline TINT AEnemy::Unk7F0C29B4() { return 1; }
+inline void AEnemy::Unk85() {}
+inline TINT AEnemy::GetMaxTasks() { return 0; }
+inline TFLOAT AEnemy::GetLeaderRange() { return 0.0f; }
+inline void AEnemy::TakeDamage(TINT a_iDamage) { m_iHealth -= a_iDamage; }
+inline TBOOL AEnemy::Unk91() { return TFALSE; }
+inline TBOOL AEnemy::CanChangeEnemy() { return TTRUE; }
+inline TBOOL AEnemy::UpdateMoveState(TFLOAT a_fDeltaTime) { return TFALSE; }
+inline void AEnemy::InitTask31State() {}
+inline TBOOL AEnemy::UpdateTask31State(TFLOAT a_fDeltaTime) { return TTRUE; }
+inline void AEnemy::InitTask28State() {}
+inline TBOOL AEnemy::UpdateTask28State(TFLOAT a_fDeltaTime) { return TTRUE; }
+inline void AEnemy::InitTask34State() {}
+inline TBOOL AEnemy::UpdateTask34State(TFLOAT a_fDeltaTime) { return TTRUE; }
+inline void AEnemy::Unk104(TFLOAT a_fDeltaTime) {}
+inline TFLOAT AEnemy::GetJumpSpeed() { return 0.0f; }
+inline TFLOAT AEnemy::GetJumpMin() { return 0.0f; }
+inline TFLOAT AEnemy::GetJumpMax() { return 0.0f; }
+inline TFLOAT AEnemy::GetJumpExtra() { return 0.0f; }
+inline TBOOL AEnemy::Unk112() { return TFALSE; }
+inline void AEnemy::Unk113() {}
+inline TBOOL AEnemy::Unk117(TVector4 &a_rvGoal, TINT a_iResult) { return TFALSE; }
+inline void AEnemy::Unk118() {}

@@ -1,7 +1,7 @@
 #ifndef GAME_ATURFGRUNT_H
 #define GAME_ATURFGRUNT_H
 
-#include "game/AEnemy.h"
+#include "game/AEnemyStandIn.h"
 
 // A grunt enemy (abstract base of ATurfGruntMelee); its code is in
 // game/Unk7F0DCEC8.cpp.

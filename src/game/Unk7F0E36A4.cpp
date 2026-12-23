@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TMatrix44.h"
-#include "game/AEnemy.h"
+#include "game/AEnemyStandIn.h"
 #include "game/TUnkRootData.h"
 #include "game/AEnemyScheduleStandIn.h"
 #include "game/AModelInstance.h"

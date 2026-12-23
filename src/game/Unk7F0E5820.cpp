@@ -15,7 +15,7 @@ ACrustyArmouredBehaviour::~ACrustyArmouredBehaviour() {}
 void ACrustyArmouredBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
     if (a_eSchedule == BASESCHEDULE_Attack) {
-        GetEnemyOwner()->Unk7F0CDBE8();
+        GetEnemyOwner()->ResetCollisionFlags();
         if (m_iAttackType == 2) {
             if (a_iResult == 0) {
                 m_iNumCharges++;

@@ -3,6 +3,7 @@
 
 #include "game/AAIBehaviour.h"
 #include "game/ACharEntity.h"
+#include "game/AEnemy.h"
 #include "game/ACollisionFunctor.h"
 
 class AAINavigator;
@@ -39,59 +40,6 @@ public:
     TINT m_eSchedule; // 0x8
     TINT m_eState;    // 0xC
 };
-
-// An enemy as this file needs it: AEnemy (include/game/AEnemy.h) as the
-// subclass of ACharEntity it really is.
-class AEnemyBehaviourOwner : public ACharEntity {
-public:
-    virtual TINT GetSquad(); // which of the manager's lists it is in
-    virtual void Unk81();
-    virtual TBOOL IsInvulnerable();
-    virtual void Unk83();
-    virtual void Unk84();
-    virtual TINT GetMaxTasks();       // how many schedules are remembered
-    virtual TFLOAT GetLeaderRange();  // how near it stays to its leader
-    virtual TFLOAT GetFidgetFreq();
-    virtual void Unk88();
-    virtual void Unk89();
-    virtual TBOOL Unk90();
-    virtual TBOOL CanChangeEnemy();
-    virtual void Unk93();
-    virtual void Unk94();
-    virtual void Unk95();
-    virtual void Unk96();
-    virtual void Unk97();
-    virtual void Unk98();
-    virtual void Unk99();
-    virtual void Unk100();
-    virtual void Unk101();
-    virtual void Unk102();
-    virtual void Unk103();
-    virtual void Unk104();
-    virtual void Unk105();
-    virtual void Unk106();
-    virtual void Unk107();
-    virtual TFLOAT Unk108(); // how fast it comes out
-
-    TVector4 Unk7F0CEC4C() __asm__("fn_7F0CEC4C");
-    // Where it should go back to, VEC_ZERO for nowhere.
-    TVector4 Unk7F0CEE68() __asm__("fn_7F0CEE68");
-    TBOOL Unk7F0CE2A0(TINT a_iState) __asm__("fn_7F0CE2A0");
-    // Gives it back to the enemy manager.
-    void Unk7F0CC808() __asm__("fn_7F0CC808");
-    // Whether it is on the way to the last point of its path; goes on to the next.
-    TBOOL Unk7F0CEF48() __asm__("fn_7F0CEF48");
-    void Unk7F0CEF04() __asm__("Unk7F0CEF04__6AEnemy");
-    void Unk7F0CDBE8() __asm__("fn_7F0CDBE8");
-    TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;
-
-    TUINT8 m_aUnk170[0x20];
-    TFLOAT m_fJumpTime; // 0x190
-    TUINT8 m_aUnk194[0x8];
-    TFLOAT m_fClosestEnemyDist; // 0x19C
-};
-
-inline TBOOL AEnemyBehaviourOwner::HasFinishedTask(TINT a_eTask) const { return m_eCurrentTask != a_eTask; }
 
 // The behaviour of the enemies (OpenToshi's and Nicktoons Unite!'s), 0xF0
 // bytes: which players they see and choose, their squad (the leader is the
@@ -185,7 +133,7 @@ public:
     TINT GetNumSurroundPoints(TFLOAT &a_rfDistance, TFLOAT a_fWidth);
     TBOOL FaceEnemyPredictedPosition(TFLOAT a_fTime, TBOOL a_bInstant, ACharEntity *a_pEnemy);
     TBOOL CanSeeEnemy(ABaseEntity *a_pEnemy);
-    AEnemyBehaviourOwner *GetEnemyOwner();
+    AEnemy *GetEnemyOwner();
     TBOOL Unk7F0D2718();
     // Does nothing (it showed the points).
     void Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);

@@ -5,9 +5,9 @@
 #include "game/AEnemySchedule.h"
 
 // The rock monster as its behaviour and schedule need it.
-class ARockMonsterOwner : public AEnemyBehaviourOwner {
+class ARockMonsterOwner : public AEnemy {
 public:
-    TUINT8 m_aUnk1A0[0x5C];
+    TUINT8 m_aUnk1F0[0xC];
     TINT m_iUnk1FC; // 0x1FC
 };
 

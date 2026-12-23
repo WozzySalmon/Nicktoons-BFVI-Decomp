@@ -4,7 +4,7 @@
 #include "game/ASandGruntBehaviour.h"
 
 // The sand monster as its behaviour and schedule need it.
-class ASandMonsterOwner : public AEnemyBehaviourOwner {
+class ASandMonsterOwner : public AEnemy {
 public:
     TBOOL Unk7F0D920C() __asm__("Unk7F0D920C__12ASandMonster");
     TBOOL Unk7F0D9234() __asm__("Unk7F0D9234__12ASandMonster");

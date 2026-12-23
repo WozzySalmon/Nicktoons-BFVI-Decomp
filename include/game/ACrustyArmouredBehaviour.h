@@ -15,13 +15,13 @@ inline TBOOL ACrustyShellTarget::IsState6Or7() const { return GetState() == 6 ||
 inline TBOOL ACrustyShellTarget::IsState8Or9() const { return GetState() == 8 || GetState() == 9; }
 
 // The crusty as its behaviour and schedule need it.
-class ACrustyArmouredOwner : public AEnemyBehaviourOwner {
+class ACrustyArmouredOwner : public AEnemy {
 public:
     void Unk7F0E5384() __asm__("fn_7F0E5384");
     void Unk7F0E53D0() __asm__("Unk7F0E53D0__15ACrustyArmoured");
     TBOOL HasShell() const TSTRIPPED;
 
-    TUINT8 m_aUnk1A0[0x54];
+    TUINT8 m_aUnk1F0[0x4];
     TINT m_iUnk1F4;               // 0x1F4: it's still hidden or on guard
     TUINT8 m_aUnk1F8[0x8];
     ACrustyShellTarget *m_pShell; // 0x200: the one it goes to

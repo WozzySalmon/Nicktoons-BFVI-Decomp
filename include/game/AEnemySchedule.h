@@ -4,8 +4,8 @@
 #include "game/AAISchedule.h"
 #include "toshi/TScheduleTable.h"
 
+class AEnemy;
 class AEnemyBehaviour;
-class AEnemyBehaviourOwner;
 
 // The schedules of the enemies (OpenToshi's), 0x4C bytes. Code in
 // game/Unk7F0D2C6C.cpp.
@@ -44,7 +44,7 @@ public:
     // Whether a path is still being built for the task; starts the task's
     // states once it is there.
     TBOOL HasPathBuildJob(TINT a_eTask) __asm__("fn_7F0D4060");
-    AEnemyBehaviourOwner *GetEnemy() const __asm__("fn_7F0D41BC");
+    AEnemy *GetEnemy() const __asm__("fn_7F0D41BC");
 
     static const TScheduleTask ms_aSpawn[];
     static const TScheduleTask ms_aStationaryAttack[];
