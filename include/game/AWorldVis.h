@@ -35,6 +35,8 @@ public:
     void Render(const TMatrix44 &a_rcModelView, const TMatrix44 &a_rcProjection);
 
     static StackValue *s_pStack;
+    // No code uses it; the file's .sbss has 4 more bytes than its code needs.
+    static TINT s_iUnk8013639C;
 
     World *m_pWorld;                                 // 0x0
     T2Array<CellSettings, MAX_VISIBLE_CELLS> m_aCellSettings; // 0x4

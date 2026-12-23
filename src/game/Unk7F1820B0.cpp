@@ -76,6 +76,7 @@ void CreatePortalFrustum(Frustum &a_rFrustum, const CullBox &a_rcCullBox, const 
 }
 
 AWorldVis::StackValue *AWorldVis::s_pStack = TNULL;
+TINT AWorldVis::s_iUnk8013639C;
 
 AWorldVis::AWorldVis() : m_pWorld(TNULL)
 {
