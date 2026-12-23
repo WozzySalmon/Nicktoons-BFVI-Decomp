@@ -78,7 +78,7 @@ void TUnk7F05FBD0::Tick(TFLOAT a_fDeltaTime)
         if (m_oInput.Unk7F0097D0(0x2E) == TTRUE) {
             m_bAccepted = TTRUE;
             TINT iCheat = rCode.m_iCheat;
-            lbl_801350EC->Unk7F021D0C(iCheat, TTRUE);
+            lbl_801350EC->SetFound(iCheat, TTRUE);
             TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
             rSettings.Unk7F0A8164(rSettings.m_uiUnk10 | (1 << iCheat));
         }

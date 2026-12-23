@@ -11977,3 +11977,24 @@ SetElementScale__FP12TUnk7F18BD34f	game/Unk7F0665A4	7F066BF0	claude	2026-12-23	m
 SetElementScale__FP12TUnk7F18BD34ff	game/Unk7F0665A4	7F066CA4	claude	2026-12-23	matched	the numbers of a removed function added
 GetLongestLineWidth__FPCUsP9T2GUIFontff	game/Unk7F0665A4	7F066E24	claude	2026-12-23	matched	the numbers of a removed function added
 AddChildRight__FP12TUnk7F18BD34T0ff	game/Unk7F0665A4	7F066FFC	claude	2026-12-23	matched	the numbers of a removed function added
+Unk7F021144__FPQ27TMemory8MemBlockUiUi	game/Unk7F021144	7F021144	claude	2026-12-23	matched	Written from scratch
+_._12TUnk7F0211C4	game/Unk7F0211C4	7F0211C4	claude	2026-12-23	matched	Written from scratch
+Tick__12TUnk7F0211C4f	game/Unk7F0211C4	7F021270	claude	2026-12-23	matched	Written from scratch
+ShowTexts__12TUnk7F0211C4	game/Unk7F0211C4	7F021434	claude	2026-12-23	matched	Written from scratch
+__12TUnk7F021D00	game/Unk7F0214AC	7F0214AC	claude	2026-12-23	matched	Written from scratch
+_._12TUnk7F021D00	game/Unk7F0214AC	7F0215BC	claude	2026-12-23	matched	Written from scratch
+InitButtons__12TUnk7F021D00	game/Unk7F0214AC	7F021658	claude	2026-12-23	matched	Written from scratch
+InitHoldButtons__12TUnk7F021D00	game/Unk7F0214AC	7F02171C	claude	2026-12-23	matched	Written from scratch
+Enable__12TUnk7F021D00ii	game/Unk7F0214AC	7F021788	claude	2026-12-23	matched	Written from scratch
+Update__12TUnk7F021D00	game/Unk7F0214AC	7F0217D8	claude	2026-12-23	matched	Written from scratch
+CheckCodes__12TUnk7F021D00RCt7T2Array2Zii10ii	game/Unk7F0214AC	7F02199C	claude	2026-12-23	matched	Written from scratch
+Clear__12TUnk7F021D00	game/Unk7F0214AC	7F021ACC	claude	2026-12-23	matched	Written from scratch
+UpdateHoldButtons__12TUnk7F021D00	game/Unk7F0214AC	7F021B20	claude	2026-12-23	matched	Written from scratch
+InitCheats__12TUnk7F021D00	game/Unk7F0214AC	7F021C08	claude	2026-12-23	matched	Written from scratch
+SetFoundFlags__12TUnk7F021D00i	game/Unk7F0214AC	7F021CD0	claude	2026-12-23	matched	Written from scratch
+SetFound__12TUnk7F021D00ii	game/Unk7F0214AC	7F021D0C	claude	2026-12-23	matched	Written from scratch
+SetValue__12TUnk7F021D00ii	game/Unk7F0214AC	7F021D1C	claude	2026-12-23	matched	Written from scratch
+GetText__12TUnk7F021D00i	game/Unk7F0214AC	7F021D90	claude	2026-12-23	matched	Written from scratch
+IsFound__12TUnk7F021D00i	game/Unk7F0214AC	7F021DA0	claude	2026-12-23	matched	Written from scratch
+GetValue__12TUnk7F021D00i	game/Unk7F0214AC	7F021DB0	claude	2026-12-23	matched	Written from scratch
+fn_7F021DE4	game/Unk7F021DE4	7F021DE4	claude	2026-12-23	matched	Written from scratch

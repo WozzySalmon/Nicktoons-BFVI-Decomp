@@ -141,7 +141,7 @@ void TUnk7F0A7F4C::Unk7F0A7FC4()
         TUnk7F00C870::ms_pSingleton->SetEnabled(m_uiUnkD == 1);
     }
     lbl_80135098->Unk7F00A3B4(m_uiUnkE);
-    lbl_801350EC->Unk7F021CD0(m_uiUnk10);
+    lbl_801350EC->SetFoundFlags(m_uiUnk10);
 }
 
 TBOOL TUnk7F0A7F4C::Unk7F0A8074()

@@ -73,13 +73,13 @@ void ACheatsMenuState::OnInsertion()
     m_oUnk2C.AddText(pText0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
-        if (lbl_801350EC->Unk7F021DA0(i) == 1) {
-            TINT iTextId = lbl_801350EC->Unk7F021D90(i);
+        if (lbl_801350EC->IsFound(i) == 1) {
+            TINT iTextId = lbl_801350EC->GetText(i);
             const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
             m_apItems[i] = m_oUnk2C.AddChoice(pText, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk244, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
             m_apItems[i]->AddValue(pText3, TTRUE);
             m_apItems[i]->AddValue(pText4, TTRUE);
-            TINT iValue = GetChoice(lbl_801350EC->Unk7F021DB0(i));
+            TINT iValue = GetChoice(lbl_801350EC->GetValue(i));
             m_apItems[i]->m_oValues.Choose(iValue);
         } else {
             TUnk7F0683D0 *pItem = m_oUnk2C.AddButton(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
@@ -105,7 +105,7 @@ void ACheatsMenuState::OnRemoval()
             TUnk7F06DE8C *pItem = m_apItems[i];
             if (pItem) {
                 TINT iOn = GetOn(pItem->m_oValues.GetChosen());
-                lbl_801350EC->Unk7F021D1C(i, iOn);
+                lbl_801350EC->SetValue(i, iOn);
             }
         }
         Unk7F044DEC();

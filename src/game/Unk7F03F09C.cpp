@@ -157,7 +157,7 @@ void AInGameState::OnInsertion()
     m_pUnk60->SetAnchors(0, 0);
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     APickupData::ms_pSingleton->CreatePickups();
-    lbl_801350EC->Unk7F021788(TTRUE, TTRUE);
+    lbl_801350EC->Enable(TTRUE, TTRUE);
     lbl_8013524C->Show();
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
     lbl_801354FC->Unk7F0AF6E4(lbl_801352C8->m_iUnk3D8);
@@ -185,7 +185,7 @@ void AInGameState::OnRemoval()
     lbl_80135240->m_bUnk18 = TTRUE;
     lbl_80135240->m_fAlpha = 1.0f;
     delete lbl_80135248;
-    lbl_801350EC->Unk7F021788(TFALSE, TTRUE);
+    lbl_801350EC->Enable(TFALSE, TTRUE);
     TUnk801350BC::ms_pSingleton->Unk7F0128C0();
     ASimpleVOManager::ms_pSingleton->Stop();
     fn_7F015CF8();

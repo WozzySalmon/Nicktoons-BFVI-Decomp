@@ -129,7 +129,7 @@ void TUnk7F05E8C0::CheckCode()
         TUnk7F021D00 *pCheats = lbl_801350EC;
         TBOOL bFound = TFALSE;
         for (TINT i = 0; i < NUM_CHEATS; i++) {
-            if (pCheats->Unk7F021D80(i) == iCode) {
+            if (pCheats->GetCode(i) == iCode) {
                 ShowName(i);
                 bFound = TTRUE;
                 m_iCheat = i;
@@ -151,7 +151,7 @@ void TUnk7F05E8C0::UpdateName()
 void TUnk7F05E8C0::ShowName(TINT a_iCheat)
 {
     TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
-    TINT iText = lbl_801350EC->Unk7F021D90(a_iCheat);
+    TINT iText = lbl_801350EC->GetText(a_iCheat);
     m_oName.ShowText(T2Locale::ms_pSingleton->GetString(iText), TTRUE);
     m_oBox.AddChildTail(&m_oName);
     m_oName.SetWidth(pData->m_fUnk720);

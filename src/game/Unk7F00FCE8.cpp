@@ -12,7 +12,7 @@
 
 extern "C" void fn_80010A7C(); // libsn's set-up
 void fn_7F179370(int a_iArgc, char **a_ppszArgv) __asm__("fn_7F179370");
-void fn_7F021144(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment) __asm__("fn_7F021144");
+void fn_7F021144(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment) __asm__("Unk7F021144__FPQ27TMemory8MemBlockUiUi");
 void DestroyPool(TINT a_iPool);
 void fn_7F00DAF8() __asm__("fn_7F00DAF8"); // keeps the classes that are made by name
 

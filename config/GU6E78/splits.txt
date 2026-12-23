@@ -192,9 +192,27 @@ game/Unk7F020FAC.cpp:
 	.sbss       start:0x801361A0 end:0x801361A8
 
 game/Unk7F021144.cpp:
-	.vmtext     start:0x7F021144 end:0x7F021F64
+	.vmtext     start:0x7F021144 end:0x7F0211C4
+	.rodata     start:0x80045E7C end:0x80045EC8 align:4
+
+game/Unk7F0211C4.cpp:
+	.vmtext     start:0x7F0211C4 end:0x7F0214AC
+	.rodata     start:0x80045EC8 end:0x80046150
+
+game/Unk80046150.cpp:
+	.rodata     start:0x80046150 end:0x8004615C align:4
+
+game/Unk7F0214AC.cpp:
+	.vmtext     start:0x7F0214AC end:0x7F021DE4
+	.rodata     start:0x8004615C end:0x80046288 align:4
+
+game/Unk80046288.cpp:
+	.rodata     start:0x80046288 end:0x800462C0 align:4
+
+game/Unk7F021DE4.cpp:
+	.vmtext     start:0x7F021DE4 end:0x7F021F64
 	.ctors      start:0x7F1EB240 end:0x7F1EB244
-	.rodata     start:0x80045E7C end:0x800462DC align:4
+	.rodata     start:0x800462C0 end:0x800462DC align:4
 	.bss        start:0x800ADA60 end:0x800ADB60
 
 game/Unk7F021F64.cpp:

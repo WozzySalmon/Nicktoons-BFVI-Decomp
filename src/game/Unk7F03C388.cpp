@@ -29,6 +29,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk7F04229C.h"
+#include "game/TUnk7F021D00.h"
 #include "game/TUnk7F05023C.h"
 
 class ASaveLoadStartAppState : public AGameState {
@@ -73,13 +74,6 @@ public:
     TUnk7F0B070C() __asm__("__12TUnk7F0B070C");
 
     TUINT8 m_aUnk[0xb0];
-};
-
-class TUnk7F0214AC {
-public:
-    TUnk7F0214AC() __asm__("fn_7F0214AC");
-
-    TUINT8 m_aUnk[0x13c];
 };
 
 class TUnk7F10D2DC {
@@ -223,7 +217,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F087C0C();
         new APickupManager();
         new TUnk7F0B070C();
-        new TUnk7F0214AC();
+        new TUnk7F021D00();
         new TUnk7F10D2DC();
         ALocaleManager::Create();
         fn_7F011128();
