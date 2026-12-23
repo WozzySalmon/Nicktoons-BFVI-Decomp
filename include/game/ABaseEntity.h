@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 
 class TUnk7F069E78;
-class TUnkEffect;
+class TUnk7F082750;
 class APathfindingComponent;
 struct TUnkEvent;
 struct TUnkFlagEntry;
@@ -39,7 +39,7 @@ public:
     virtual TVector4 Unk7F0C293C() __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual TUnkEffect *Unk7F0EE788() __asm__("Unk7F0C2974__11ABaseEntity");
+    virtual TUnk7F082750 *Unk7F0EE788() __asm__("Unk7F0C2974__11ABaseEntity");
     virtual TFLOAT Unk7F0C297C() __asm__("fn_7F0C297C");
     virtual TINT Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
     virtual void Unk7F0EE484(TVector4 a_oVec) __asm__("fn_7F0C2284");
@@ -52,6 +52,9 @@ public:
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+
+    const TVector4 &GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
+    const TVector4 &GetHalfSize() const { return m_oVec50; }
 
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
 

@@ -2,32 +2,59 @@
 #define GAME_APATHFINDINGCOMPONENT_H
 
 #include "game/AAIMoveProbe.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk7F0C4B38.h"
 #include "toshi/TVector4.h"
 
+class ABaseEntity;
 class AAINavigator;
 class AAIPathFinder;
 class AAISteer;
+class TUnk7F082750;
 
 // The path finding of an AI character (OpenToshi's), 0x50 bytes: ticks its
 // move probe, steering, path finder and navigator. ABaseEntity's
-// Unk7F0C2928 returns it. Code in game/Unk7F1462A8.cpp (not written yet).
+// Unk7F0C2928 returns it. Code in game/Unk7F14AA7C.cpp.
 class APathfindingComponent : public TUnk7F0C4B38 {
 public:
     // m_uiFlags: how the character can move
     enum {
         FLAG_Walk = 1,
         FLAG_Jump = 2,
-        FLAG_DoubleJump = 4
+        FLAG_DoubleJump = 4,
+        FLAG_Fly = 8,
+        FLAG_Triangulate = 0x20,
+        FLAG_Network = 0x40,
+        FLAG_Unk80 = 0x80 // no jumps
     };
 
-    APathfindingComponent(void *a_pEntity, TUnk7F0C4B38 *a_pMotor) __asm__("fn_7F14AAB4");
+    // What blocks the move.
+    struct Obstruction {
+        void Reset();
+
+        TUnk7F082750 *m_pObject; // 0x0
+        TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    };
+
+    APathfindingComponent(void *a_pEntity, TUnk7F0BE9A4 *a_pMotor);
     virtual ~APathfindingComponent();
+    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void Unk7F0C4B90();                    // OpenToshi's ResetComponent
 
-    TBOOL IsFlagged(TUINT8 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
-    void SetFlag(TUINT8 a_uiFlag) { m_uiFlags |= a_uiFlag; }
+    TBOOL IsFlagged(TUINT8 a_uiFlag) const TSTRIPPED;
+    void SetFlag(TUINT8 a_uiFlag) TSTRIPPED;
 
-    TUnk7F0C4B38 *m_pMotor;       // 0xC
+    ABaseEntity *GetEntity() const TSTRIPPED;
+    // Can it jump now?
+    TBOOL CanJump() const TSTRIPPED;
+    TINT GetCollisionFlags() const TSTRIPPED;
+    TUnk7F0BE9A4 *GetMotor() const TSTRIPPED;
+    AAIMoveProbe *GetMoveProbe() const TSTRIPPED;
+    AAISteer *GetSteer() const TSTRIPPED;
+    AAIPathFinder *GetPathFinder() const TSTRIPPED;
+    Obstruction &GetObstruction() TSTRIPPED;
+
+    TUnk7F0BE9A4 *m_pMotor;       // 0xC
     AAIMoveProbe *m_pMoveProbe;   // 0x10
     AAISteer *m_pSteer;           // 0x14
     AAIPathFinder *m_pPathFinder; // 0x18
@@ -35,10 +62,57 @@ public:
     TINT m_iCollisionFlags;       // 0x20
     TUINT8 m_uiFlags;             // 0x24
     TFLOAT m_fUnk28;              // 0x28
-    TINT m_iUnk2C;                // 0x2C
-    void *m_pObstruction;         // 0x30
-    TVector4 m_vObstructionNormal; // 0x34
-    TINT m_iUnk44[3];
+    Obstruction m_oObstruction;   // 0x30
 };
+
+inline TBOOL APathfindingComponent::IsFlagged(TUINT8 a_uiFlag) const
+{
+    return (m_uiFlags & a_uiFlag) != 0;
+}
+
+inline void APathfindingComponent::SetFlag(TUINT8 a_uiFlag)
+{
+    m_uiFlags |= a_uiFlag;
+}
+
+inline ABaseEntity *APathfindingComponent::GetEntity() const
+{
+    return (ABaseEntity *)m_pOwner;
+}
+
+inline TBOOL APathfindingComponent::CanJump() const
+{
+    return IsFlagged(FLAG_Jump) && !IsFlagged(FLAG_Unk80);
+}
+
+inline TINT APathfindingComponent::GetCollisionFlags() const
+{
+    return m_iCollisionFlags;
+}
+
+inline TUnk7F0BE9A4 *APathfindingComponent::GetMotor() const
+{
+    return m_pMotor;
+}
+
+inline AAIMoveProbe *APathfindingComponent::GetMoveProbe() const
+{
+    return m_pMoveProbe;
+}
+
+inline AAISteer *APathfindingComponent::GetSteer() const
+{
+    return m_pSteer;
+}
+
+inline AAIPathFinder *APathfindingComponent::GetPathFinder() const
+{
+    return m_pPathFinder;
+}
+
+inline APathfindingComponent::Obstruction &APathfindingComponent::GetObstruction()
+{
+    return m_oObstruction;
+}
 
 #endif

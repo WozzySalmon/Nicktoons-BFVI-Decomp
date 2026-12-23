@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
 #include "game/APropTrigger.h"
-#include "game/TUnk7F0C9A40Target.h"
+#include "game/TUnk7F082750.h"
 
 class APropTeleport : public APropTrigger {
     TDECLARE_CLASS();
@@ -58,10 +58,10 @@ APropTeleport::~APropTeleport() {}
 void APropTeleport::Unk7F0C211C()
 {
     APropTrigger::Unk7F0C211C();
-    Unk7F0C9A40()->m_vUnk10 = m_vUnk40;
-    TUnk7F0C9A40Target *pBox = Unk7F0C9A40();
-    pBox->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    pBox->m_uiUnk80 |= 6;
+    Unk7F0C9A40()->m_vCenter = m_vUnk40;
+    TUnk7F082750 *pBox = Unk7F0C9A40();
+    pBox->m_vHalfSize = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    pBox->m_uiFlags80 |= 6;
 }
 
 void APropTeleport::Unk7F0C210C(TFLOAT a_fDeltaTime)

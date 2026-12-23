@@ -22,6 +22,8 @@ public:
 
     TINT CheckGroundMove(const TVector4 &a_rcStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F14D394");
     TINT CheckJumpMove(const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TUINT a_uiFlags) __asm__("fn_7F14E0DC");
+    TINT CheckFlyMove(const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TUINT a_uiFlags) __asm__("fn_7F14E218");
+    TINT CheckClimbMove(const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TUINT a_uiFlags) __asm__("fn_7F14DFE8");
 
     void *m_pUnk0C; // 0xC: a second vtable
     TINT m_iUnk10;  // 0x10

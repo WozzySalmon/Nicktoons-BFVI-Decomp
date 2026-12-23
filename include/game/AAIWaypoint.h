@@ -13,7 +13,10 @@ public:
     // m_uiFlags
     enum {
         FLAG_Unk1 = 0x1, // the path's optimisation doesn't cut it
-        FLAG_Jump = 0x2
+        FLAG_Jump = 0x2,
+        FLAG_Fly = 0x4,
+        FLAG_Climb = 0x8,
+        FLAG_Steer = 0x10 // a temporary one (AAISteer)
     };
 
     AAIWaypoint();
@@ -41,6 +44,27 @@ inline TBOOL AAIWaypointIsFlagSet(const AAIWaypoint *a_pWaypoint, TUINT8 a_uiFla
     if ((a_pWaypoint->m_uiFlags & a_uiFlag) == 0)
         return TFALSE;
     return TTRUE;
+}
+
+// The same without the branches (AAINavigator::SetGoalWaypoint has both
+// kinds: they give other registers).
+inline TBOOL AAIWaypointIsFlagged(const AAIWaypoint *a_pWaypoint, TUINT8 a_uiFlag)
+{
+    return (a_pWaypoint->m_uiFlags & a_uiFlag) != 0;
+}
+
+inline void AAIWaypointSetFlag(AAIWaypoint *a_pWaypoint, TUINT8 a_uiFlag)
+{
+    a_pWaypoint->m_uiFlags |= a_uiFlag;
+}
+
+// Sets up a new waypoint.
+inline void AAIWaypointInit(AAIWaypoint *a_pWaypoint, const TVector4 &a_rvPosition, TFLOAT a_fRadius)
+{
+    a_pWaypoint->m_vPosition = a_rvPosition;
+    a_pWaypoint->m_fRadius = a_fRadius;
+    a_pWaypoint->m_pNode = TNULL;
+    a_pWaypoint->m_uiFlags = 0;
 }
 
 inline AAIWaypoint *AAIWaypoint::GetFreeWaypoint()

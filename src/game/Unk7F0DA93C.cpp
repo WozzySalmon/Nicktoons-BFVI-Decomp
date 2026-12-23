@@ -73,9 +73,9 @@ public:
 void Unk7F0DA9A8();
 
 TINT fn_7F147284(void *a_p0, TFLOAT a_f, TVector4 *a_p1, const TVector4 &a_rVec,
-                 TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_7F147284");
+                 TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("BuildPath__12AAINavigatorRC8TVector4T1fiPC8TVector4ii");
 
-void fn_7F146AB8(void *a_p, TINT a_i) __asm__("fn_7F146AB8");
+void fn_7F146AB8(void *a_p, TINT a_i) __asm__("ClearGoal__12AAINavigatori");
 
 TUnk7F0DA93C::TUnk7F0DA93C() : TUnk7F0DDC88Base() {}
 

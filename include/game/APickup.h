@@ -27,7 +27,7 @@ public:
     virtual void Unk7F0EE530(const TVector4 &a_rVec) __asm__("fn_7F13A9E8");
     virtual TINT Unk7F0C2918() __asm__("fn_7F13B5D0");
     virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent) __asm__("fn_7F13B018");
-    virtual TUnkEffect *Unk7F0EE788() __asm__("fn_7F13B5B8");
+    virtual TUnk7F082750 *Unk7F0EE788() __asm__("fn_7F13B5B8");
     virtual void Unk7F0EE484(TVector4 a_oVec) __asm__("fn_7F13A208");
     virtual TVector4 Unk7F0EE668() __asm__("fn_7F13A2A0");
 

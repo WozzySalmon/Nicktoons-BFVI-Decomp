@@ -5,7 +5,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/ASandMonster.h"
 #include "game/TUnk7F069E78.h"
-#include "game/TUnk7F0C9A40Target.h"
+#include "game/TUnk7F082750.h"
 #include "game/TUnk7F0CB7D4.h"
 #include "game/TUnk7F0CFlags.h"
 

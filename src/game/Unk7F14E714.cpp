@@ -368,7 +368,7 @@ TBOOL AAINetwork::Unk7F14F2EC(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegme
 }
 
 AAINode **AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, ABaseEntity *a_pEntity, TINT &a_rPathLength,
-                               TUINT8 a_uiStaleFlags, TINT a_iUnk, TFLOAT *a_pCost)
+                               TINT a_iStaleFlags, TINT a_iUnk, TFLOAT *a_pCost)
 {
     a_rPathLength = 0;
 
@@ -446,7 +446,7 @@ AAINode **AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, ABaseEntity 
             for (; it != itEnd; ++it) {
                 AAINode *pOtherNode = it.Value()->GetOtherNode(pCurNode->m_pNode);
 
-                TFLOAT fCost = pCurNode->m_fCost + MoveCost(pCurNode->m_pNode, pOtherNode, a_pEntity, a_uiStaleFlags);
+                TFLOAT fCost = pCurNode->m_fCost + MoveCost(pCurNode->m_pNode, pOtherNode, a_pEntity, a_iStaleFlags);
                 if (fCost > fMaxCost)
                     continue;
 
@@ -528,7 +528,7 @@ TFLOAT AAINetwork::AStarHeuristic(AAINode *a_pNode, AAINode *a_pGoal)
     return TVector4::Distance(a_pNode->m_vPosition, a_pGoal->m_vPosition);
 }
 
-TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEntity, TUINT8 a_uiStaleFlags)
+TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEntity, TINT a_iStaleFlags)
 {
     TFLOAT fCost = TVector4::Distance(a_pFrom->m_vPosition, a_pTo->m_vPosition);
     AAILink *pLink = a_pFrom->GetLinkTo(a_pTo);
@@ -540,7 +540,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEn
             fCost *= s_fJumpCostFactor;
     }
 
-    if (pLink->IsFlagged(0x10) || !(a_uiStaleFlags & pLink->GetFlags()) || pLink->IsStale())
+    if (pLink->IsFlagged(0x10) || !(a_iStaleFlags & pLink->GetFlags()) || pLink->IsStale())
         fCost += 10000.0f;
 
     return fCost;
@@ -814,7 +814,7 @@ void AAINetwork::Unk7F150914()
             // Only the nodes the probe entity can stand at.
             TVector4 vPosition = pNode->m_vPosition;
             vPosition.y -= pEntity->GetHalfSize().y;
-            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), (TUnkEffect *)pEntity->Unk7F0C9A40(), &oFilter, 8, pEntity->m_iUnk60,
+            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), pEntity->Unk7F0C9A40(), &oFilter, 8, pEntity->m_iUnk60,
                                     0x27) != TNULL)
                 continue;
 

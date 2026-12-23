@@ -148,13 +148,13 @@ public:
     // segment a_iSegment is linked on the way.
     TBOOL Unk7F14F2EC(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
     // The A* path from a_pStart to a_pGoal: m_apPath (the goal first,
-    // a_rPathLength nodes), or TNULL. a_uiStaleFlags goes to MoveCost;
+    // a_rPathLength nodes), or TNULL. a_iStaleFlags goes to MoveCost;
     // a_iUnk is unused.
     AAINode **FindPath(AAINode *a_pStart, AAINode *a_pGoal, ABaseEntity *a_pEntity, TINT &a_rPathLength,
-                       TUINT8 a_uiStaleFlags, TINT a_iUnk, TFLOAT *a_pCost);
+                       TINT a_iStaleFlags, TINT a_iUnk, TFLOAT *a_pCost);
 
     TFLOAT AStarHeuristic(AAINode *a_pNode, AAINode *a_pGoal);
-    TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEntity, TUINT8 a_uiStaleFlags);
+    TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEntity, TINT a_iStaleFlags);
 
     void InitLoad();
     // One step of the loading (at most about 15 ms); TTRUE once it's done.

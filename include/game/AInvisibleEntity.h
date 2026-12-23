@@ -10,7 +10,7 @@ class ABaseEntity;
 class APathfindingComponent;
 class TString8;
 class TUnk7F069E78;
-struct TUnk7F0C9A40Target;
+class TUnk7F082750;
 struct TUnk7F0CFlags;
 class TUnk7F0CVolumeEntity;
 
@@ -42,7 +42,7 @@ public:
     virtual TVector4 Unk7F0C293C(void *a_pUnk, TUnk7F0CVolumeEntity *a_pEntity) __asm__("fn_7F0C293C");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual TUnk7F0C9A40Target *Unk7F0C9A40() __asm__("Unk7F0C9A40__16AInvisibleEntity");
+    virtual TUnk7F082750 *Unk7F0C9A40() __asm__("Unk7F0C9A40__16AInvisibleEntity");
     virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
     virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
     virtual void Unk7F0C9684(TVector4 a_vHalfSize) __asm__("fn_7F0C9684");
@@ -71,7 +71,7 @@ public:
     TUnk7F0CFlags *m_pUnk70;    // 0x70
     TString8 *m_pUnk74;         // 0x74
     TUINT8 m_aUnk78[0x18];      // 0x78..0x8f
-    TUnk7F0C9A40Target *m_pUnk90; // 0x90
+    TUnk7F082750 *m_pUnk90; // 0x90
     TUINT8 m_aUnk94[0x0c];      // 0x94..0x9f
 };
 

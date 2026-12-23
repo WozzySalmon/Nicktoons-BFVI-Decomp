@@ -3,8 +3,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 #include "game/ABaseEntity.h"
-
-class AGreatCarapaceHead;
+#include "game/TUnk7F082750.h"
 
 struct TUnkEventData {
     TINT m_iUnk0;
@@ -21,30 +20,6 @@ struct TUnkFlagEntry {
     TINT m_iUnk8;
 };
 
-struct TUnkEffectData {
-    TUINT8 m_aPad00[0x10];
-    TVector4 m_oVec10;
-    TVector4 m_oVec20;
-    TUINT8 m_aPad30[0x50];
-    TINT m_iFlags80;
-    TINT m_iUnk84;
-    TUINT32 m_uiUnk88;
-    TINT m_iUnk8C;
-    TUINT8 m_aPad90[0x30];
-};
-
-class TUnkEffectBase : public TUnkEffectData {
-public:
-    virtual ~TUnkEffectBase();
-};
-
-class TUnkEffect : public TUnkEffectBase {
-public:
-    TUnkEffect(AGreatCarapaceHead *a_pOwner, TINT a_iUnk, TINT a_iFlags) __asm__("fn_7F082750");
-
-    TUINT8 m_aPadC4[0xc];
-};
-
 class AGreatCarapaceHead : public ABaseEntity {
     TDECLARE_CLASS();
 
@@ -55,14 +30,14 @@ public:
     virtual void Unk7F0EE530(const TVector4 &a_rVec);
     virtual void Unk7F0EE29C(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
     virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent);
-    virtual TUnkEffect *Unk7F0EE788();
+    virtual TUnk7F082750 *Unk7F0EE788();
     virtual void Unk7F0EE484(TVector4 a_oVec);
     virtual TVector4 Unk7F0EE668();
 
     void Unk7F0EE1A0(ABaseEntity *a_pOwner);
 
     ABaseEntity *m_pOwner90;
-    TUnkEffect *m_pEffect94;
+    TUnk7F082750 *m_pEffect94;
     TUINT8 m_aUnk98[8];
 };
 
@@ -90,6 +65,6 @@ void AGreatCarapaceHead::Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent) {
     }
 }
 
-TUnkEffect *AGreatCarapaceHead::Unk7F0EE788() {
+TUnk7F082750 *AGreatCarapaceHead::Unk7F0EE788() {
     return m_pEffect94;
 }

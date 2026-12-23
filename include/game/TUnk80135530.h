@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 class ABaseEntity;
-class TUnkEffect;
+class TUnk7F082750;
 class TVector4;
 
 // An entity that a search found, and how far away it is.

@@ -5,6 +5,7 @@
 #include "toshi/TVector4.h"
 
 class AVisibleEntity;
+struct AIMoveGoal_t;
 
 // An AI character's ground motor (OpenToshi's AGndMotorComponent), 0x400
 // bytes. Code in game/Unk7F0BE9A4.cpp (partly written).
@@ -13,6 +14,8 @@ public:
     TUnk7F0BE9A4(void *a_pOwner) __asm__("fn_7F0BE9A4");
     virtual ~TUnk7F0BE9A4();
 
+    void StopImmediate() __asm__("fn_7F0C08B0");
+    TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) __asm__("fn_7F0C10C0");
     AVisibleEntity *Unk7F0C1A90() const __asm__("fn_7F0C1A90");
     TBOOL Unk7F0BF3E0(TFLOAT a_fUnk) __asm__("fn_7F0BF3E0");
     void Unk7F0BF408(TFLOAT a_fDelta) __asm__("fn_7F0BF408");
@@ -23,6 +26,11 @@ public:
     void Unk7F0C11A0(const TVector4 &a_rcDirection, TBOOL a_bNormalise, TFLOAT a_fUnk2B0, TFLOAT a_fUnk2B4) __asm__("fn_7F0C11A0");
     void Unk7F0C000C(const TVector4 &a_rcVec) __asm__("fn_7F0C000C");
 
+    // Not while the motor moves the entity.
+    void SetFacing(const TVector4 &a_rcFacing) { m_oVec290 = a_rcFacing; }
+    TFLOAT GetCurrentSpeed() const { return m_fUnk280; }
+    const TVector4 &GetDesiredFacing() const { return m_oVec2A0; }
+
     TUINT8 m_aUnk0C[0x14]; // 0xC
     TVector4 m_oVec20 __attribute__((aligned(16))); // 0x20
     TVector4 m_oVec30;
@@ -31,10 +39,10 @@ public:
     TINT m_iUnk48;
     TFLOAT m_fUnk4C;
     TUINT8 m_aUnk50[0x230];
-    TFLOAT m_fUnk280;
+    TFLOAT m_fUnk280;     // 0x280: the current speed
     TUINT8 m_aUnk284[0xc];
     TVector4 m_oVec290;
-    TVector4 m_oVec2A0;
+    TVector4 m_oVec2A0;   // 0x2A0: the desired facing
     TFLOAT m_fUnk2B0;
     TFLOAT m_fUnk2B4;
     TUINT8 m_aUnk2B8[0x110];

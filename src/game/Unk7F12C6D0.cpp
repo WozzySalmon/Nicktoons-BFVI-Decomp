@@ -6,7 +6,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AInvisibleEntity.h"
 #include "game/TUnk7F069E78.h"
-#include "game/TUnk7F0C9A40Target.h"
+#include "game/TUnk7F082750.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F1636E4.h"
 

@@ -41,6 +41,7 @@ public:
     void Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
         __asm__("fn_7F083C38");
     TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TINT a_i3, TINT a_i4) __asm__("fn_7F083D00");
+    const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
     void SetHalfSize(const TVector4 &a_rcHalfSize) TSTRIPPED;
     void SetMatrix(const TMatrix44 &a_rcMatrix) TSTRIPPED;
@@ -75,6 +76,11 @@ public:
     TFLOAT m_fUnk94;       // 0x94
     TUINT8 m_aUnk98[0x28]; // 0x98
 };
+
+inline const TVector4 &TUnk7F082750::GetHalfSize() const
+{
+    return m_vHalfSize;
+}
 
 inline TBOOL TUnk7F082750::IsOriented() const
 {
