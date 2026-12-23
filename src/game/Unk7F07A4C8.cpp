@@ -12,7 +12,7 @@ static const TINT s_aiButtons[] = { 15 };
 inline void TUnk7F07A048::Show(TINT a_iKind)
 {
     m_oElement.Show();
-    m_oElement.Unk7F069058(s_aiButtons[a_iKind], 1.0f, 2);
+    m_oElement.Init(s_aiButtons[a_iKind], 1.0f, 2);
 }
 
 const TINT TUnk80135250::MAX_PICTURES = 50;

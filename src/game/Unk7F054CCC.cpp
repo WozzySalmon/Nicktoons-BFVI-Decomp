@@ -41,10 +41,10 @@ AAct3MenuState::~AAct3MenuState() {}
 void AAct3MenuState::OnInsertion()
 {
     m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000A\000c\000t\000 \0003\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0003\000H\0000\0001\000:\000 \000H\000u\000b\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0003\000L\0000\0002\000:\000 \000V\000o\000l\000c\000a\000n\000i\000c\000 \000A\000s\000c\000e\000n\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0003\000L\0000\0003\000:\000 \000B\000o\000s\000s\000 \000V\000o\000r\000t\000e\000x\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0003\000H\0000\0001\000:\000 \000H\000u\000b\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0003\000L\0000\0002\000:\000 \000V\000o\000l\000c\000a\000n\000i\000c\000 \000A\000s\000c\000e\000n\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000A\0000\0003\000L\0000\0003\000:\000 \000B\000o\000s\000s\000 \000V\000o\000r\000t\000e\000x\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

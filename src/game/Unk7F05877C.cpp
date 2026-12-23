@@ -40,7 +40,7 @@ void ALoadGameMenuState::OnInsertion()
         TUnk7F0683D0 *pItem = m_oUnk2C.Unk7F06BCA4(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
         pItem->SetEnabled(rSlot.m_iUnk0);
     }
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

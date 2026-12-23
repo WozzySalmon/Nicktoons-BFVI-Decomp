@@ -7,7 +7,7 @@
 #include "game/TUnk7F065C84.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk8013523C.h"
+#include "game/TUnk7F0697A0.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
 
@@ -74,7 +74,7 @@ void ABaseMenuState::Unk7F044C88(TINT a_iState)
 void ABaseMenuState::OnRemoval()
 {
     m_oUnk2C.RemoveSelf();
-    m_oUnk290.Unk7F069764();
+    m_oUnk290.Dismiss();
     if (lbl_801351B8 == TTRUE)
         lbl_800CB640.RemoveSelf();
     m_oUnk2C.Unk7F06B6B4();
@@ -97,7 +97,7 @@ void ABaseMenuState::OnDeactivate()
 {
     lbl_801351E8->Unk7F050E54();
     m_oUnk2C.RemoveSelf();
-    m_oUnk290.Unk7F069764();
+    m_oUnk290.Dismiss();
     AGameState::OnDeactivate();
 }
 
@@ -138,19 +138,19 @@ void ABaseMenuState::Unk7F044EFC(TBOOL a_bUnk)
 {
     TFLOAT fX;
     TFLOAT fY;
-    m_oUnk290.Unk7F069764();
-    m_oUnk290.Unk7F0695A4(a_bUnk);
+    m_oUnk290.Dismiss();
+    m_oUnk290.ShowPrompts(a_bUnk);
     m_oUnk290.GetTransform().SetIdentity();
     m_oUnk290.SetAnchors(7, 7);
     m_oUnk290.GetTransform().GetTranslation(fX, fY);
-    m_oUnk290.GetTransform().SetTranslation(fX, fY - lbl_8013523C->m_pUnk08->m_fUnk08);
+    m_oUnk290.GetTransform().SetTranslation(fX, fY - TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08);
     m_oUnk290.SetUnk50(4);
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk290);
 }
 
 void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)
 {
-    m_oUnk290.Unk7F0695A4(a_iArg1);
+    m_oUnk290.ShowPrompts(a_iArg1);
     m_oUnk290.SetAnchors(a_iArg2, a_iArg2);
     m_oUnk290.SetTransform(a_fArg3, a_fArg4, 0.0f);
 }

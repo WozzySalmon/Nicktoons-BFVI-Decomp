@@ -126,9 +126,9 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new Button(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk148);
+        m_apButtons[i] = new Button(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk148);
         m_apButtons[i]->SetEnabled(TTRUE);
-        m_apButtons[i]->Unk7F06867C(s_aButtons[i].wszText);
+        m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((Button::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
         m_apButtons[i]->SetAnchors(0, 0);
         m_apButtons[i]->SetTransform(fX, fY, 0.0f);
@@ -410,10 +410,10 @@ void AAINetworkCreationState::OnAutoBuiltButton(Button *a_pButton, CallbackData 
 {
     if ((*a_pData)->m_pSelectedLink) {
         if ((*a_pData)->m_pSelectedLink->IsFlagged(1)) {
-            a_pButton->Unk7F06867C(TS16_LITERAL("\000M\000a\000n\000u\000a\000l\000 \000l\000i\000n\000k\000e\000d\000"));
+            a_pButton->SetText(TS16_LITERAL("\000M\000a\000n\000u\000a\000l\000 \000l\000i\000n\000k\000e\000d\000"));
             (*a_pData)->m_pSelectedLink->ClearFlag(1);
         } else {
-            a_pButton->Unk7F06867C(TS16_LITERAL("\000A\000u\000t\000o\000 \000l\000i\000n\000k\000e\000d\000"));
+            a_pButton->SetText(TS16_LITERAL("\000A\000u\000t\000o\000 \000l\000i\000n\000k\000e\000d\000"));
             (*a_pData)->m_pSelectedLink->SetFlag(1);
         }
     }
@@ -439,7 +439,7 @@ void AAINetworkCreationState::OnTeleportNodeButton(Button *a_pButton, CallbackDa
             pNode->SetFlag(0x100);
         else
             pNode->ClearFlag(0x100);
-        (*a_pData)->m_apButtons[BUTTON_TELEPORT_NODE]->Unk7F06867C((*a_pData)->m_pSelectedNode->IsFlagged(0x100) ? TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000f\000a\000l\000s\000e\000")
+        (*a_pData)->m_apButtons[BUTTON_TELEPORT_NODE]->SetText((*a_pData)->m_pSelectedNode->IsFlagged(0x100) ? TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000f\000a\000l\000s\000e\000")
                                                                                                     : TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000t\000r\000u\000e\000"));
     }
 }
@@ -460,7 +460,7 @@ TBOOL AAINetworkCreationState::OnWalkableLink(Button *a_pButton, CallbackData *a
     i++;
     if (i > 1)
         i = 0;
-    a_pButton->Unk7F06867C(s_aAINetworkMoveTypes[i].wszName);
+    a_pButton->SetText(s_aAINetworkMoveTypes[i].wszName);
     m_pSelectedLink->SetMoveType(s_aAINetworkMoveTypes[i].eMoveType);
     return TTRUE;
 }
@@ -475,9 +475,9 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
         }
         (*a_pData)->m_bEntitiesHidden = TFALSE;
         (*a_pData)->m_oHiddenEntities.Clear();
-        a_pButton->Unk7F06867C(TS16_LITERAL("\000H\000i\000d\000e\000 \000E\000n\000t\000i\000t\000i\000e\000s\000"));
+        a_pButton->SetText(TS16_LITERAL("\000H\000i\000d\000e\000 \000E\000n\000t\000i\000t\000i\000e\000s\000"));
     } else {
-        a_pButton->Unk7F06867C(TS16_LITERAL("\000S\000h\000o\000w\000 \000E\000n\000t\000i\000t\000i\000e\000s\000"));
+        a_pButton->SetText(TS16_LITERAL("\000S\000h\000o\000w\000 \000E\000n\000t\000i\000t\000i\000e\000s\000"));
         T2DList<ABaseEntity> &rEntities = lbl_8013552C->m_oEntities;
         T2DList<ABaseEntity>::Iterator it = rEntities.Begin();
         T2DList<ABaseEntity>::Iterator end = rEntities.End();
@@ -499,11 +499,11 @@ void AAINetworkCreationState::SelectLink(AAILink *a_pLink)
 {
     m_pSelectedLink = a_pLink;
     if (a_pLink) {
-        m_apButtons[BUTTON_AUTO_BUILT]->Unk7F06867C(TS16_LITERAL("\000A\000u\000t\000o\000 \000l\000i\000n\000k\000e\000d\000"));
+        m_apButtons[BUTTON_AUTO_BUILT]->SetText(TS16_LITERAL("\000A\000u\000t\000o\000 \000l\000i\000n\000k\000e\000d\000"));
         m_apButtons[BUTTON_AUTO_BUILT]->SetVisible(TTRUE);
         for (TINT i = 0; i < 2; i++) {
             if ((TINT8)m_pSelectedLink->m_uiMoveType == s_aAINetworkMoveTypes[i].eMoveType) {
-                m_apButtons[BUTTON_WALKABLE_LINK]->Unk7F06867C(s_aAINetworkMoveTypes[i].wszName);
+                m_apButtons[BUTTON_WALKABLE_LINK]->SetText(s_aAINetworkMoveTypes[i].wszName);
                 m_apButtons[BUTTON_WALKABLE_LINK]->SetVisible(TTRUE);
                 return;
             }
@@ -559,7 +559,7 @@ void AAINetworkCreationState::OnPointerButtonDown(TINT a_iButton)
                 m_apButtons[BUTTON_DELETE_NODE]->SetEnabled(TTRUE);
                 m_apButtons[BUTTON_FLOOD_CHECK]->SetEnabled(TTRUE);
                 m_apButtons[BUTTON_TELEPORT_NODE]->SetEnabled(TTRUE);
-                m_apButtons[BUTTON_TELEPORT_NODE]->Unk7F06867C(m_pSelectedNode->IsFlagged(0x100) ? TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000f\000a\000l\000s\000e\000")
+                m_apButtons[BUTTON_TELEPORT_NODE]->SetText(m_pSelectedNode->IsFlagged(0x100) ? TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000f\000a\000l\000s\000e\000")
                                                                                                     : TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000t\000r\000u\000e\000"));
             }
         } else if (m_pHoverLink && m_iMode != MODE_NEW_LINK) {

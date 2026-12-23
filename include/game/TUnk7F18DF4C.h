@@ -19,6 +19,7 @@ public:
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18E2B8");
 
     void SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth) __asm__("fn_7F18DFF8");
+    void SetFont(T2GUIFont *a_pFont) TSTRIPPED;
     // With a_bFixed the size is the one given; else only the width is, and the
     // height is worked out.
     void SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18E014");
@@ -44,6 +45,12 @@ public:
 inline void TUnk7F18DF4C::SetWidth(TFLOAT a_fWidth)
 {
     m_fWidth = a_fWidth;
+    m_bDimensionsDirty = TTRUE;
+}
+
+inline void TUnk7F18DF4C::SetFont(T2GUIFont *a_pFont)
+{
+    m_pFont = a_pFont;
     m_bDimensionsDirty = TTRUE;
 }
 

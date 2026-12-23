@@ -46,7 +46,7 @@
 #include "game/AAnimationPoseFactory.h"
 #include "game/TUnk80135134.h"
 #include "game/TUnk80135224.h"
-#include "game/TUnk8013523C.h"
+#include "game/TUnk7F0697A0.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk801352EC.h"
 #include "game/TUnk8013558C.h"
@@ -271,7 +271,7 @@ TBOOL AApplication::OnDestroy()
         TUnk80135224::ms_pSingleton->UnloadLibrary(0);
         TUnk80135224::ms_pSingleton->UnloadLibrary(1);
         m_pStates->DestroyElements();
-        delete lbl_8013523C;
+        delete TUnk7F0697A0::ms_pSingleton;
         delete TUnk7F05023C::ms_pSingleton;
         delete TUnk80135224::ms_pSingleton;
         T2GUIFontManager::Close("data/gui/fonts.trb");

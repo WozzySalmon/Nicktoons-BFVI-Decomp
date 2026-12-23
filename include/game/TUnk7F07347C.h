@@ -41,12 +41,13 @@ public:
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual void SetAlpha(TFLOAT a_fAlpha);
     virtual void SetStyle(const TUnk7F07347CStyle *a_pStyle);
-    virtual void Unk7F07488C() {}
-    virtual void Unk7F074890() {}
+    // For the entries of menus (TUnk7F0683D0).
+    virtual void Select() {}
+    virtual void Deselect() {}
     virtual void SetEnabled(TBOOL a_bEnabled) { m_bEnabled = a_bEnabled; }
-    virtual TBOOL Unk7F07489C() { return TFALSE; }
-    virtual void Unk7F0748A4() {}
-    virtual void Unk7F0748A8() {}
+    virtual TBOOL IsPressed() { return TFALSE; }
+    virtual void Release() {}
+    virtual void SetLocked(TBOOL a_bLocked) {}
 
     void ShowFrame(TBOOL a_bShow);
     // Lay out a horizontal side, a vertical one and a corner.

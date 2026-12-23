@@ -6,6 +6,8 @@
 #include "game/TUnk8013558C.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F008A70.h"
+#include "game/TUnk80135224.h"
+#include "toshi/T2Array.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0676F4.h"
@@ -36,25 +38,12 @@ public:
     TINT m_iUnk15F0;              // 0x15F0
     TUnk7F18BD34 m_oUnk15F4;      // 0x15F4
     TUnk7F18BD34 m_oUnk1648;      // 0x1648
-    TUnk7F18DC14 m_aUnk169C[10];  // 0x169C
+    T2Array<TUnk7F18DC14, 10> m_aUnk169C; // 0x169C
     TUnk7F06F378 m_oUnk1B4C;      // 0x1B4C
     TUnk7F06F378 m_oUnk1BC4;      // 0x1BC4
     TUnk7F071B74 m_oUnk1C3C;      // 0x1C3C
 };
 
-struct TUnk80135224Data {
-    TUINT8 m_aUnk[0x874];
-    TFLOAT m_fUnk874;
-    TFLOAT m_fUnk878;
-    TFLOAT m_fUnk87C;
-};
-
-struct TUnk80135224 {
-    TUINT8 m_aUnk[0x58];
-    TUnk80135224Data *m_pUnk58;
-};
-
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
@@ -119,7 +108,7 @@ void AInGamePauseState::Unk7F04F624()
 
 void AInGamePauseState::Unk7F04F6C8(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pParent)
 {
-    TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     TFLOAT fWidth;
     TFLOAT fHeight;
     a_pElement->GetDimensions(fWidth, fHeight);
@@ -137,7 +126,7 @@ void AInGamePauseState::Unk7F04F6C8(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pP
 
 void AInGamePauseState::Unk7F04F7C4()
 {
-    TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oParams;
     oParams.m_iUnk0C = 1;
     oParams.m_fUnk00 = 1.0f;

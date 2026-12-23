@@ -1,6 +1,7 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/TUnk7F0697A0.h"
 #include "game/TUnkStateMgr.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F0A7C60.h"
@@ -64,13 +65,6 @@ public:
 struct TUnk80135134 {
     TUINT8 m_aUnk[8];
     TUnk7F02AAD8Target *m_pUnk8;
-};
-
-class TUnk7F0697A0 {
-public:
-    TUnk7F0697A0() __asm__("fn_7F0697A0");
-
-    TUINT8 m_aUnk[0x10];
 };
 
 class TUnk7F087C0C {

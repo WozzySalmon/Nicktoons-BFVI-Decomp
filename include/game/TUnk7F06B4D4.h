@@ -15,8 +15,8 @@ public:
     TUnk7F06B4D4() __asm__("fn_7F06B4D4");
     virtual ~TUnk7F06B4D4();
     virtual void Unk7F07461C(void *a_pArg) __asm__("SetStyle__12TUnk7F07347CPC17TUnk7F07347CStyle");
-    virtual void Unk7F07488C() __asm__("Unk7F07488C__12TUnk7F07347C");
-    virtual void Unk7F074890() __asm__("Unk7F074890__12TUnk7F07347C");
+    virtual void Unk7F07488C() __asm__("Select__12TUnk7F07347C");
+    virtual void Unk7F074890() __asm__("Deselect__12TUnk7F07347C");
     virtual void Unk7F06BF5C(TBOOL a_bUnk) __asm__("fn_7F06BF5C");
     // Whether an answer has been chosen (GetUnk140 is which).
     virtual TBOOL Unk7F06CBE0() __asm__("fn_7F06CBE0");

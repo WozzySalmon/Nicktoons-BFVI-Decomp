@@ -2,7 +2,9 @@
 #define GAME_TUNK80135224_H
 
 #include "game/TUnkSingletonBase.h"
+#include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F071B74.h"
+#include "game/TUnk7F07347C.h"
 #include "toshi/TVector2.h"
 
 class AMatLibLoaderJob;
@@ -17,19 +19,21 @@ class TUnk7F18BD34;
 struct TUnk80135224Data {
     TUINT8 m_aUnk00[0x4];
     TUnk7F071B74Style m_oUnk04;       // 0x4: the style texts have at first
-    TUINT8 m_aUnk1C[0x34 - 0x1C];
+    TUnk7F071B74Style m_oUnk1C;       // 0x1C: a button in a prompt
     TUnk7F071B74Style m_oUnk34;       // 0x34
     TUINT8 m_aUnk4C[0xAC - 0x4C];
     TUnk7F071B74Style m_oUnkAC;       // 0xAC
     TUINT8 m_aUnkC4[0x10C - 0xC4];
-    TUINT8 m_aUnk10C[0x148 - 0x10C];
-    TUINT8 m_aUnk148[0x1E4 - 0x148]; // 0x148: a button's text
+    TUnk7F0683D0Style m_oUnk10C;      // 0x10C: the text of a button
+    TUnk7F0683D0Style m_oUnk148;      // 0x148: the text of a button of the AI network editor
+    TUINT8 m_aUnk184[0x1E4 - 0x184];
     TUINT8 m_aUnk1E4[0x244 - 0x1E4];
     TUINT8 m_aUnk244[0x2A4 - 0x244];
     TUINT8 m_aUnk2A4[0x33C - 0x2A4];
     TUINT8 m_aUnk33C[0x374 - 0x33C];
-    TUINT8 m_aUnk374[0x3EC - 0x374];
-    TUINT8 m_aUnk3EC[0x554 - 0x3EC]; // 0x3EC: a button's frame
+    TUnk7F07347CStyle m_oUnk374;      // 0x374: the frame of a menu
+    TUnk7F07347CStyle m_oUnk3EC;      // 0x3EC: a button's frame
+    TUINT8 m_aUnk464[0x554 - 0x464];
     TFLOAT m_fUnk554;                // 0x554: a frame less wide than this uses the small pictures
     TUINT8 m_aUnk558[0x56C - 0x558];
     TUINT8 m_aUnk56C[0x580 - 0x56C];
@@ -49,7 +53,11 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk604;          // 0x604: how long each is shown,
     TFLOAT m_fUnk608;          // 0x608: how far below the text it is
     TFLOAT m_fUnk60C;          // 0x60C: and its height
-    TUINT8 m_aUnk610[0x894 - 0x610];
+    TUINT8 m_aUnk610[0x874 - 0x610];
+    TFLOAT m_fUnk874;          // 0x874: the pause menu: the gap between its elements,
+    TFLOAT m_fUnk878;          // 0x878: and the fades of two of them
+    TFLOAT m_fUnk87C;          // 0x87C
+    TUINT8 m_aUnk880[0x894 - 0x880];
     TFLOAT m_fUnk894;          // 0x894
     TUINT8 m_aUnk898[0x8CC - 0x898];
     TFLOAT m_fUnk8CC;          // 0x8CC: the countdown: how long its number fades,

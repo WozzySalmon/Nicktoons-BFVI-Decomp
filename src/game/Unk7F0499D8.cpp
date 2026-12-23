@@ -101,7 +101,7 @@ ACreditsMenuState::~ACreditsMenuState() {}
 void ACreditsMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    m_oUnk290.Unk7F069764();
+    m_oUnk290.Dismiss();
     m_oUnk2C.RemoveSelf();
     lbl_80135098->Unk7F00A374(6);
 }

@@ -15,30 +15,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/APickupManager.h"
-
-class TUnk7F18DF4C {
-public:
-    TUnk7F18DF4C() __asm__("fn_7F18DF4C");
-    void Unlink() __asm__("fn_7F18BD10");
-    void SetText(const TCHAR *a_szText)
-    {
-        m_wszText = a_szText;
-        m_bDimensionsDirty = TTRUE;
-    }
-    void RemoveSelf()
-    {
-        Unlink();
-        m_pParent = TNULL;
-    }
-
-    TUINT8 m_aUnk00[0xc];
-    void *m_pParent;
-    TUINT8 m_aUnk10[0x64 - 0x10];
-    const TCHAR *m_wszText;
-    TUINT8 m_aUnk68[0x74 - 0x68];
-    TBOOL m_bDimensionsDirty;
-    TUINT8 m_aUnk78[0x7c - 0x78];
-};
+#include "game/TUnk7F18DF4C.h"
 
 struct TUnk7F0AE88CItem {
     TINT m_iUnk00;

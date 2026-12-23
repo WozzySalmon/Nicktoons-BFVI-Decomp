@@ -43,11 +43,11 @@ void ASplashScreenState::OnInsertion()
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
     fn_7F044E18(strBackground.GetBuffer(), 0);
     TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
-    m_oText.Unk7F06867C(T2Locale::ms_pSingleton->GetString(544));
-    m_oText.Unk7F068644(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC);
-    m_oText.Unk7F0685EC(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_oText.Unk7F068848(TTRUE);
-    m_oText.Unk7F068A18();
+    m_oText.SetText(T2Locale::ms_pSingleton->GetString(544));
+    m_oText.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC);
+    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oText.SetEnabled(TTRUE);
+    m_oText.Select();
     m_oText.SetAnchors(7, 7);
     m_oText.m_oTransform.SetTranslation(pData->m_fUnkA08, -pData->m_fUnkA0C);
     ABaseMenuState::OnInsertion();
@@ -77,7 +77,7 @@ TBOOL ASplashScreenState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iNext = Next_Movie;
         return TTRUE;
     }
-    if ((m_oText.m_iUnk214 == 2) == TTRUE) {
+    if ((m_oText.m_iState == TUnk7F0683D0::STATE_Pressed) == TTRUE) {
         m_iNext = Next_MainMenu;
         return TTRUE;
     }

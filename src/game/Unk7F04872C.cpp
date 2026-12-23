@@ -99,7 +99,7 @@ void AControllerHelpMenuState::OnInsertion()
     m_pVibrationItem->Unk7F06E0A4(pText5, TTRUE);
     TINT iVibration = GetVibrationChoice(GetVibration());
     m_pVibrationItem->m_oUnk4BC.Unk7F06B25C(iVibration);
-    m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk590);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk590);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

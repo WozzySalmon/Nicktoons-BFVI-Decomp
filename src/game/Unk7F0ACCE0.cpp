@@ -5,7 +5,7 @@
 #include "game/GCSaveLoadState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F06B4D4.h"
-#include "game/TUnk8013523C.h"
+#include "game/TUnk7F0697A0.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80196104.h"
 #include "toshi/T2Locale.h"
@@ -21,7 +21,7 @@ GCSaveLoadState::GCSaveLoadState() : m_iChoice(0), m_pMenu(TNULL)
 
 GCSaveLoadState::~GCSaveLoadState()
 {
-    m_oPrompts.Unk7F069764();
+    m_oPrompts.Dismiss();
     if (m_pMenu) {
         m_pMenu->RemoveSelf();
         delete m_pMenu;
@@ -37,8 +37,8 @@ void GCSaveLoadState::ShowMessage(TINT a_iText, TINT a_iAnswer1)
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     m_pMenu->Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(a_iText), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
-    m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_pMenu->Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+    m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_pMenu->Unk7F06BD38(0);
     m_pMenu->Unk7F06C698(2);
     m_pMenu->Unk7F06C0E4(1);
@@ -57,14 +57,14 @@ void GCSaveLoadState::Ask2(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
         m_pMenu->Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(a_iTitle), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
     m_pMenu->Unk7F06BA6C(a_wszText, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
     if (a_iLabel1 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel2 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer2), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_pMenu->Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_pMenu->Unk7F06BD38(a_iSelected == m_iAnswer1 ? 0 : 1);
     m_pMenu->Unk7F06C698(2);
     m_pMenu->Unk7F06C0E4(1);
@@ -88,18 +88,18 @@ void GCSaveLoadState::Ask3(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
         m_pMenu->Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(a_iTitle), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
     m_pMenu->Unk7F06BA6C(a_wszText, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
     if (a_iLabel1 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel2 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer2), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel3 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer3), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel3), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_pMenu->Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_pMenu->Unk7F06BD38(a_iSelected == m_iAnswer1 ? 0 : (a_iSelected == m_iAnswer2 ? 1 : 2));
     m_pMenu->Unk7F06C698(2);
     m_pMenu->Unk7F06C0E4(1);
@@ -128,22 +128,22 @@ void GCSaveLoadState::Ask4(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
         m_pMenu->Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(a_iTitle), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
     m_pMenu->Unk7F06BA6C(a_wszText, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
     if (a_iLabel1 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel2 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer2), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel3 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer3), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel3), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel4 == -1)
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer4), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(m_iAnswer4), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel4), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
-    m_pMenu->Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+        m_pMenu->Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(a_iLabel4), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_pMenu->Unk7F06BD38(a_iSelected == m_iAnswer1 ? 0 : (a_iSelected == m_iAnswer2 ? 1 : (a_iSelected == m_iAnswer3 ? 2 : 3)));
     m_pMenu->Unk7F06C698(2);
     m_pMenu->Unk7F06C0E4(1);
@@ -168,7 +168,7 @@ TBOOL GCSaveLoadState::IsResetPressed()
 
 void GCSaveLoadState::DeleteMenu()
 {
-    m_oPrompts.Unk7F069764();
+    m_oPrompts.Dismiss();
     if (m_pMenu) {
         m_pMenu->RemoveSelf();
         delete m_pMenu;
@@ -178,10 +178,10 @@ void GCSaveLoadState::DeleteMenu()
 
 void GCSaveLoadState::ShowPrompts(TINT a_iPrompts)
 {
-    m_oPrompts.Unk7F069764();
-    m_oPrompts.Unk7F0695A4(a_iPrompts);
+    m_oPrompts.Dismiss();
+    m_oPrompts.ShowPrompts(a_iPrompts);
     m_oPrompts.SetAnchors(7, 7);
-    m_oPrompts.SetTransform(0.0f, -lbl_8013523C->m_pUnk08->m_fUnk08, 0.0f);
+    m_oPrompts.SetTransform(0.0f, -TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
     m_oPrompts.SetUnk50(0x40);
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompts);
 }

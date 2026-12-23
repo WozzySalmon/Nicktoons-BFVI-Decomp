@@ -237,7 +237,7 @@ void AEndLevelMenuState::Unk7F04BB34()
 
     {
         TUnk7F0694B0 *p = m_pUnk68;
-        p->Unk7F069764();
+        p->Dismiss();
         delete m_pUnk68;
     }
 }
@@ -288,7 +288,7 @@ void AEndLevelMenuState::Unk7F04C470()
         delete m_pUnk5C;
     }
 
-    m_pUnk68->Unk7F069764();
+    m_pUnk68->Dismiss();
     delete m_pUnk68;
 }
 
