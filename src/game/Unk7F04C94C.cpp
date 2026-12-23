@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/ABaseMenuState.h"
+#include "game/AEndOfGameState.h"
 #include "game/TUnk7F004000.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F086C1C.h"
@@ -10,22 +10,6 @@
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
-
-// The text at the end of the game.
-class AEndOfGameState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AEndOfGameState();
-    virtual ~AEndOfGameState();
-
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-
-    TUnk7F008A70 m_oUnk15CC; // 0x15CC
-};
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");

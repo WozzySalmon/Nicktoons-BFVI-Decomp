@@ -10511,3 +10511,9 @@ OnRemoval__21ACutSceneBrowserState	game/Unk7F04A278	7F04A88C	claude	2026-12-23	m
 OnActivate__21ACutSceneBrowserState	game/Unk7F04A278	7F04A8CC	claude	2026-12-23	matched	written with the real headers
 GetLevel__21ACutSceneBrowserStatei	game/Unk7F04A278	7F04AB4C	claude	2026-12-23	matched	written with the real headers
 HandleEntityIO__16APropHUBBuildingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F134D3C	7F13511C	claude	2026-12-23	matched	written with the real headers
+__17ACreditsMenuState	game/Unk7F0499D8	7F049A8C	claude	2026-12-23	matched	written with the real headers
+_._17ACreditsMenuState	game/Unk7F0499D8	7F049C00	claude	2026-12-23	matched	written with the real headers
+OnActivate__17ACreditsMenuState	game/Unk7F0499D8	7F049C90	claude	2026-12-23	matched	written with the real headers
+OnInsertion__17ACreditsMenuState	game/Unk7F0499D8	7F049CE4	claude	2026-12-23	matched	written with the real headers
+OnRemoval__17ACreditsMenuState	game/Unk7F0499D8	7F049E94	claude	2026-12-23	matched	written with the real headers
+OnUpdate__17ACreditsMenuStatef	game/Unk7F0499D8	7F049F74	claude	2026-12-23	matched	written with the real headers

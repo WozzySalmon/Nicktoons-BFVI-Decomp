@@ -27,6 +27,7 @@ public:
     void Unk7F18E198(T2GUIFont::CharCallback a_fnCallback) __asm__("fn_7F18E198");
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;
     void SetAlign(TINT a_iAlign) TSTRIPPED;
+    void SetScale(TFLOAT a_fScale) TSTRIPPED;
 
     TBOOL m_bShadow;          // 0x54
     TFLOAT m_fShadowX;        // 0x58
@@ -49,6 +50,12 @@ inline void TUnk7F18DF4C::SetWidth(TFLOAT a_fWidth)
 inline void TUnk7F18DF4C::SetText(const TWCHAR *a_wszText)
 {
     m_wszText = a_wszText;
+    m_bDimensionsDirty = TTRUE;
+}
+
+inline void TUnk7F18DF4C::SetScale(TFLOAT a_fScale)
+{
+    m_fScale = a_fScale;
     m_bDimensionsDirty = TTRUE;
 }
 
