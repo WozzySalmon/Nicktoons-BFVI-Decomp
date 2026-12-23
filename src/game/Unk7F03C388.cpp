@@ -3,6 +3,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F086D6C.h"
+#include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
 #include "game/AMoviePlayer.h"
 #include "game/TUnk7F18EC00.h"
@@ -187,30 +189,6 @@ public:
     TUINT8 m_aUnk[0x9c];
 };
 
-class TUnk7F086D6C {
-public:
-    TUnk7F086D6C() __asm__("fn_7F086D6C");
-
-    TUINT8 m_aUnk[0xc];
-};
-
-class TUnk7F0A4938 {
-public:
-    TUnk7F0A4938() __asm__("fn_7F0A4938");
-
-    TINT m_aiUnk[6];
-};
-
-class TUnk7F0A4968 {
-public:
-    TUnk7F0A4968(const TUnk7F0A4938 &a_rConfig) __asm__("fn_7F0A4968");
-
-    TUINT8 m_aUnk[0x190];
-    void (*m_pfn190)(void *);
-    void (*m_pfn194)();
-    TUINT8 m_aUnk198[8];
-};
-
 class TUnk7F0940CC {
 public:
     TUnk7F0940CC() __asm__("__12TUnk7F0940CC");
@@ -321,8 +299,8 @@ void fn_7F03C464(void *a_pArg)
     lbl_80135190 = fn_7F03142C(lbl_80135140, a_pArg);
 }
 
-void fn_7F03C490() __asm__("fn_7F03C490");
-void fn_7F03C490()
+void fn_7F03C490(void *a_pArg) __asm__("fn_7F03C490");
+void fn_7F03C490(void *a_pArg)
 {
     fn_7F031668(lbl_80135140, lbl_80135190);
     lbl_80135190 = TNULL;
@@ -381,10 +359,10 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         T2GUITextureSectionManager::Open("data/gui/texsec.trb");
         new ARandom();
         new TUnk7F086D6C();
-        TUnk7F0A4938 oConfig;
-        TUnk7F0A4968 *pUnk = new TUnk7F0A4968(oConfig);
-        pUnk->m_pfn190 = fn_7F03C464;
-        pUnk->m_pfn194 = fn_7F03C490;
+        TParticleSystem::ACreateData oConfig;
+        TParticleSystem *pParticleSystem = new TParticleSystem(oConfig);
+        pParticleSystem->m_fnTexturesLoaded = fn_7F03C464;
+        pParticleSystem->m_fnTexturesDestroyed = fn_7F03C490;
         new TUnk7F0940CC();
         T2GUIFontManager::Open("data/gui/fonts.trb");
         fn_7F0664BC();

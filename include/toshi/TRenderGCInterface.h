@@ -1,0 +1,51 @@
+#ifndef TOSHI_TRENDERGCINTERFACE_H
+#define TOSHI_TRENDERGCINTERFACE_H
+
+#include "toshi/TDList.h"
+#include "toshi/TRenderInterface.h"
+
+class TUnk7F1869B0;
+
+// The GameCube renderer. Code in game/Unk7F184F78.cpp.
+class TRenderGCInterface : public TRenderInterface {
+    TDECLARE_CLASS();
+
+public:
+    static TRenderGCInterface *GetSingleton() TSTRIPPED;
+
+    TRenderGCInterface();
+    virtual ~TRenderGCInterface();
+
+    virtual TINT CreateDisplay(const DisplayParams *a_pParams);
+    virtual TINT DestroyDisplay();
+    virtual TINT Update(TFLOAT a_fDeltaTime);
+    virtual TINT BeginScene();
+    virtual TINT EndScene();
+    virtual TRenderAdapter::Mode::Device *GetCurrentDevice();
+    virtual DisplayParams *GetCurrentDisplayParams();
+    virtual TINT Create();
+    virtual TINT Destroy();
+    virtual TRenderContext *CreateRenderContext();
+    virtual TRenderCapture *CreateCapture();
+    virtual void DestroyCapture(TRenderCapture *a_pCapture);
+    virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
+    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
+    virtual void CreateDebugText();
+    virtual void DestroyDebugText();
+    // OpenToshi's WaitForEndOfRender, from its callers.
+    void Unk7F18522C();
+    void Unk7F185628();
+
+    DisplayParams m_oDisplayParams; // 0x690
+    TUnk7F1869B0 *m_pUnk6A4;      // 0x6A4
+    TGenericDList m_oOrderTables; // 0x6A8
+};
+
+inline TRenderGCInterface *TRenderGCInterface::GetSingleton()
+{
+    return static_cast<TRenderGCInterface *>(ms_pSingleton);
+}
+
+#endif

@@ -19,12 +19,16 @@ public:
         TUINT8 m_uiUV;       // 0x2
     };
 
-    TParticleMesh() : m_pMesh(TNULL), m_pIndices(TNULL) {}
+    TParticleMesh()
+        : m_pMesh(TNULL), m_uiUsedVerts(0), m_uiUsedIndices(0), m_pIndices(TNULL), m_pPositions(TNULL), m_pColours(TNULL), m_pUVs(TNULL)
+    {
+    }
 
     void Lock(ASysMesh *a_pMesh, TMaterial *a_pMaterial);
     void Unlock(TUINT a_uiNumVerts, TUINT a_uiNumIndices);
     void ForceUnlock();
 
+    TBOOL IsLocked() const { return m_pMesh != TNULL; }
     TINT GetMaxVertices() const TSTRIPPED;
     void SetIndex(TUINT16 a_uiIndex, TUINT16 a_uiIndexVal) TSTRIPPED;
     void SetPosition(TINT a_iVertIndex, const TVector4 &a_rcPosition, const TVector4 &a_rcOffset)

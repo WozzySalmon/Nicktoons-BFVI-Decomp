@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ASysShader.h"
+#include "game/TUnk7F086D6C.h"
 #include "toshi/TGenericParticles.h"
 #include "toshi/TMath.h"
 #include "toshi/TParticleMaterial.h"
@@ -13,29 +14,16 @@
 #include "toshi/TStringManager.h"
 #include "toshi/Unk7F17BC10.h"
 
-// A texture of the level, by name.
-struct TUnk7F0A3B10Texture {
-    void *m_pUnk00;    // 0x0
-    void *m_pTexture;  // 0x4
-};
-
-class TUnk7F0A3B10Textures {
-public:
-    TUnk7F0A3B10Texture *FindTexture(const TCHAR *a_szName, void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F086EB4");
-};
-
 struct TUnk7F0A3B10Invalid {
     TUINT8 m_aUnk00[8];
     void *m_pTexture; // 0x8
 };
 
-extern TUnk7F0A3B10Textures *lbl_801352B8;
-
 extern TUnk7F0A3B10Invalid *lbl_80135748;
 
 void TParticleMaterial::Create()
 {
-    TUnk7F0A3B10Texture *pTexture = lbl_801352B8->FindTexture(m_szTexture, TNULL, TNULL);
+    TUnk7F086EB4Texture *pTexture = lbl_801352B8->FindTexture(m_szTexture, TNULL, TNULL);
     if (pTexture)
         m_pTexture = pTexture->m_pTexture;
     if (m_pTexture == TNULL)

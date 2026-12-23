@@ -8,6 +8,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TTRB.h"
+#include "game/TUnk7F086D6C.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F081F48.h"
@@ -28,41 +29,9 @@ extern TINT lbl_801352E8;
 class TUnk7F087668;
 extern TUnk7F087668 *lbl_801352C0;
 
-class TUnk7F087270;
-
-class TUnk7F086FC8List {
-public:
-    void Unk7F086FC8() __asm__("fn_7F086FC8");
-    T2GenericDList::Node *Unk7F086F94();
-    void Unk7F08701C(T2GenericDList::Node *a_pNode);
-
-    T2GenericDList::Node m_oRoot;
-};
-
-class TUnk7F086D6C {
-public:
-    TUINT8 m_aUnk00[4];
-    TUnk7F086FC8List m_oUnk04;
-
-    void Unk7F086DB0();
-    TUnk7F087270 *Unk7F086DD4(TTRB *a_pTRB, const TCHAR *a_szName);
-};
-
 class TUnk7F087060 {
 public:
     ~TUnk7F087060();
-};
-
-class TUnk7F087270 : public T2GenericDList::Node {
-public:
-    TUnk7F087270() __asm__("fn_7F087270");
-    ~TUnk7F087270();
-    TBOOL Unk7F0873FC(TTRB *a_pTRB) __asm__("fn_7F0873FC");
-
-    TString8 m_oStr08;
-    TINT m_iUnk14;
-    TUINT8 m_aUnk18[8];
-    TTRB m_oUnk20;
 };
 
 class TUnk7F087668 {

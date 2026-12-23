@@ -186,6 +186,20 @@ public:
         a_rList.m_oRoot.m_pNext = static_cast<T *>(&a_rList.m_oRoot);
     }
 
+    // As InsertBefore(TNode &, TNode &).
+    void InsertAfter(TNode &a_rInsertAfter, TNode &a_rNode)
+    {
+        T *pInsertAfter = static_cast<T *>(&a_rInsertAfter);
+        T *pNode = static_cast<T *>(&a_rNode);
+        pNode->SetList(this);
+        pNode->m_pNext = pInsertAfter->m_pNext;
+        pNode->m_pPrev = pInsertAfter;
+        pNode->m_pNext->m_pPrev = pNode;
+        pInsertAfter->m_pNext = pNode;
+        m_iCount++;
+    }
+
+    void InsertHead(T &a_rNode) { InsertAfter(m_oRoot, a_rNode); }
     void InsertHead(T *a_pNode) { InsertAfter(End(), a_pNode); }
     void InsertTail(T *a_pNode) { InsertBefore(End(), a_pNode); }
     void InsertTail(T &a_rNode) { InsertBefore(m_oRoot, a_rNode); }

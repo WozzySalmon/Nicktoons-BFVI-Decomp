@@ -351,10 +351,10 @@ void TGenericParticles::Render()
             s_vBROffset.Set(0.5f, 0.0f, -0.5f, 1.0f);
             s_vTROffset.Set(0.5f, 0.0f, 0.5f, 1.0f);
         } else {
-            s_vBLOffset = TParticleSystem::s_pCreatingSystem->m_aOffsets[0];
-            s_vTLOffset = TParticleSystem::s_pCreatingSystem->m_aOffsets[2];
-            s_vBROffset = TParticleSystem::s_pCreatingSystem->m_aOffsets[1];
-            s_vTROffset = TParticleSystem::s_pCreatingSystem->m_aOffsets[3];
+            s_vBLOffset = TParticleSystem::s_pCreatingSystem->m_vOffsetBL;
+            s_vTLOffset = TParticleSystem::s_pCreatingSystem->m_vOffsetTL;
+            s_vBROffset = TParticleSystem::s_pCreatingSystem->m_vOffsetBR;
+            s_vTROffset = TParticleSystem::s_pCreatingSystem->m_vOffsetTR;
         }
     }
     TFLOAT fDeltaTime = 0.0f;

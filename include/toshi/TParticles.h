@@ -1,6 +1,7 @@
 #ifndef TOSHI_TPARTICLES_H
 #define TOSHI_TPARTICLES_H
 
+#include "toshi/TQuaternion.h"
 #include "toshi/TSharedBuffer.h"
 #include "toshi/TVector4.h"
 
@@ -12,6 +13,7 @@ typedef TSharedBuffer<TVector4, 32> TParticleV4Buffer;
 typedef TSharedBuffer<TFLOAT, 32> TParticleFloatBuffer;
 typedef TSharedBuffer<TUINT32, 32> TParticleUIntBuffer;
 typedef TSharedBuffer<TUINT8, 32> TParticleUCharBuffer;
+typedef TSharedBuffer<TQuaternion, 32> TParticleQuatBuffer;
 
 // The base of the particles of a particle system (0x30 bytes), as in
 // OpenToshi, where the bounding sphere is a TSphere and the vtable comes

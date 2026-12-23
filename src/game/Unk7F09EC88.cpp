@@ -29,7 +29,7 @@ void TKeyframeParticles::Update(TParticleKeyframe *a_pKey, TFLOAT a_fDeltaTime, 
     TFLOAT fFrom = 0.0f;
     if (pSystem->m_pParticles == TNULL) {
         if (!(pData->m_fNumParticles <= 0.0f)) {
-            TGenericParticles *pParticles = TParticleSystem::GetSingleton()->CreateParticles(TParticleSystem::PARTICLES_GENERIC);
+            TGenericParticles *pParticles = static_cast<TGenericParticles *>(TParticleSystem::GetSingleton()->CreateParticles(TParticleSystem::PARTICLES_GENERIC));
             if (pParticles) {
                 TParticleEffectSystem *pEffectSystem = TParticleEffectInstance::s_pActiveEffectSys;
                 pParticles->SetSettings(pData->m_pSettings);

@@ -18,6 +18,12 @@ public:
         m_fDistance = TVector3::DotProduct(a_rcNormal, a_rcPoint);
     }
 
+    void Set(const TVector3 &a_rcNormal, TFLOAT a_fDistance)
+    {
+        m_Normal = a_rcNormal;
+        m_fDistance = a_fDistance;
+    }
+
     // Sets the plane through three points (the normal is
     // counter-clockwise). The file has two copies of this code; neither
     // returns this, so neither is a constructor. Which one is the Set that

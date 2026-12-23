@@ -11,26 +11,9 @@
 #include "game/TUnk7F005200.h"
 #include "toshi/TParticleMesh.h"
 #include "toshi/TParticles.h"
+#include "toshi/TTestParticles.h"
 #include "toshi/TParticleSystem.h"
 #include "game/TUnk7F0A7C60.h"
-
-// A particle that is a square facing the camera for three seconds.
-class TTestParticles : public TParticles {
-public:
-    TTestParticles();
-    virtual ~TTestParticles();
-    virtual void Initialise();
-    virtual void Deinitialise();
-    virtual TINT GetVertsPerNumParticles(TINT a_iNumParticles);
-    virtual TBOOL Update(TFLOAT a_fDeltaTime);
-    virtual void Render();
-
-    static void SetPosition(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
-    static void SetUV(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
-    static void SetColour(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
-
-    TFLOAT m_fTime; // 0x30: its age
-};
 
 void TTestParticles::SetPosition(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles)
 {
@@ -40,10 +23,10 @@ void TTestParticles::SetPosition(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT
     TVector4 v3;
 
     TFLOAT fSize = 3.0f;
-    v0.Multiply(TParticleSystem::s_pCreatingSystem->m_aOffsets[0], fSize);
-    v2.Multiply(TParticleSystem::s_pCreatingSystem->m_aOffsets[2], fSize);
-    v1.Multiply(TParticleSystem::s_pCreatingSystem->m_aOffsets[1], fSize);
-    v3.Multiply(TParticleSystem::s_pCreatingSystem->m_aOffsets[3], fSize);
+    v0.Multiply(TParticleSystem::s_pCreatingSystem->m_vOffsetBL, fSize);
+    v2.Multiply(TParticleSystem::s_pCreatingSystem->m_vOffsetTL, fSize);
+    v1.Multiply(TParticleSystem::s_pCreatingSystem->m_vOffsetBR, fSize);
+    v3.Multiply(TParticleSystem::s_pCreatingSystem->m_vOffsetTR, fSize);
 
     a_pMesh->SetPosition(a_iVertIndex, v0, a_pParticles->m_oBoundingSphere);
     a_pMesh->SetPosition(a_iVertIndex + 1, v2, a_pParticles->m_oBoundingSphere);
