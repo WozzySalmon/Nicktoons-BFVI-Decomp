@@ -83,8 +83,10 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
         m_bFadedIn = TTRUE;
     }
 
+    TBOOL bResult;
     if (AStaticCVars::cvPauseGame.GetBool()) {
         lbl_801350EC->Update();
+        bResult = AGameState::OnUpdate(a_fDeltaTime);
     } else {
         switch (m_iState) {
         case STATE_Start:
@@ -123,11 +125,12 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_80135248->Update(a_fDeltaTime);
             lbl_80135254->Update(a_fDeltaTime);
             lbl_80135250->Update(a_fDeltaTime);
+            bResult = AGameState::OnUpdate(a_fDeltaTime);
         } else {
-            return TFALSE;
+            bResult = TFALSE;
         }
     }
-    return AGameState::OnUpdate(a_fDeltaTime);
+    return bResult;
 }
 
 TBOOL AInGameState::UpdateRunning(TFLOAT a_fDeltaTime)
