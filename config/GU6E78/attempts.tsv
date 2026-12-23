@@ -7969,3 +7969,26 @@ _._t15T2DynamicVector1ZUi	game/Unk7F11E940	7F11ED2C	claude	2026-12-22	matched	wr
 __13ASpriteShader	game/Unk7F034D04	7F034D70	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
 fn_7F0355F8	game/Unk7F034D04	7F0355F8	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
 fn_7F0359E0	game/Unk7F034D04	7F0359E0	claude	2026-12-22	matched	GX FIFO volatile; constructor ported from Nicktoons Unite
+__13AAmbientLight	game/Unk7F144148	7F1441B8	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F0C210C__13AAmbientLightf	game/Unk7F144148	7F144224	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F0C27F4__13AAmbientLight	game/Unk7F144148	7F144244	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F0C23A4__13AAmbientLightP12TUnk7F069E78	game/Unk7F144148	7F144264	claude	2026-12-22	matched	written with game/ALight.h
+Unk37__13AAmbientLightP11ABaseEntity	game/Unk7F144148	7F144284	claude	2026-12-22	matched	written with game/ALight.h
+GetColour__13AAmbientLightRC8TVector4fRUcN23	game/Unk7F144148	7F144410	claude	2026-12-22	matched	written with game/ALight.h
+Unk38__13AAmbientLight	game/Unk7F144148	7F1445A4	claude	2026-12-22	matched	written with game/ALight.h
+Unk36__6ALight	game/Unk7F144914	7F144BC4	claude	2026-12-22	matched	written with game/ALight.h
+PushBack__t7T2DList1Z10ALightNodeP10ALightNode	game/Unk7F144914	7F144DD0	claude	2026-12-22	matched	written with game/ALight.h
+__10ALightNode	game/Unk7F144F04	7F144F04	claude	2026-12-22	matched	written with game/ALight.h
+__12TUnk7F144F04	game/Unk7F144F04	7F144F14	claude	2026-12-22	matched	written with game/ALight.h
+_._12TUnk7F144F04	game/Unk7F144F04	7F144FA0	claude	2026-12-22	matched	written with game/ALight.h
+AddLight__12TUnk7F144F04P6ALight	game/Unk7F144F04	7F145084	claude	2026-12-22	matched	written with game/ALight.h
+AllocNode__12TUnk7F144F04	game/Unk7F144F04	7F14509C	claude	2026-12-22	matched	written with game/ALight.h
+FreeNode__12TUnk7F144F04P10ALightNode	game/Unk7F144F04	7F1450E4	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F05EC1C__t7T2DList1Z10ALightNode	game/Unk7F144F04	7F145108	claude	2026-12-22	matched	written with game/ALight.h
+__11APointLight	game/Unk7F145128	7F145198	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F0C27F4__11APointLight	game/Unk7F145128	7F145214	claude	2026-12-22	matched	written with game/ALight.h
+Unk38__11APointLight	game/Unk7F145128	7F145234	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F0C23A4__11APointLightP12TUnk7F069E78	game/Unk7F145128	7F145238	claude	2026-12-22	matched	written with game/ALight.h
+Unk7F0C210C__11APointLightf	game/Unk7F145128	7F145258	claude	2026-12-22	matched	written with game/ALight.h
+Unk37__11APointLightP11ABaseEntity	game/Unk7F145128	7F145278	claude	2026-12-22	matched	written with game/ALight.h
+GetLight__11APointLightRC8TVector4fRUcN23R8TVector4	game/Unk7F145128	7F145410	claude	2026-12-22	matched	written with game/ALight.h

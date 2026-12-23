@@ -9,6 +9,7 @@ class TModelSub44;
 class TUnk7F027CFC;
 class TUnk7F081F48;
 class TUnk7F17BC10;
+class TVector4;
 
 class AModelInstance {
 public:
@@ -18,6 +19,9 @@ public:
     void Unk7F027010(TBOOL a_bFlag);
     void Unk7F02688C(TMatrix44 &a_rOut) __asm__("fn_7F02688C");
     void Unk7F026F7C() __asm__("fn_7F026F7C");
+    void Unk7F026FD0(const TVector4 &a_rcDirection) __asm__("fn_7F026FD0");
+    void Unk7F027008(TUINT32 a_uiColour) __asm__("fn_7F027008");
+    void Unk7F027038(TUINT32 a_uiColour) __asm__("fn_7F027038");
     void Unk7F027668(TUnk7F17BC10 *a_pUnk) __asm__("fn_7F027668");
     void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
     TINT GetNode(const TCHAR *a_szBone) __asm__("fn_7F0269B4");

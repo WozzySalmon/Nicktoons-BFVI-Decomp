@@ -1813,7 +1813,11 @@ game/Unk7F144914.cpp:
 	.bss        start:0x800CF1A0 end:0x800CF1D0
 
 game/Unk7F144F04.cpp:
-	.vmtext     start:0x7F144F04 end:0x7F14584C
+	.vmtext     start:0x7F144F04 end:0x7F145128
+	.rodata     start:0x8006F900 end:0x8006F910
+
+game/Unk7F145128.cpp:
+	.vmtext     start:0x7F145128 end:0x7F14584C
 	.ctors      start:0x7F1EB620 end:0x7F1EB624
 	.dtors      start:0x7F1EBB30 end:0x7F1EBB34
 	.rodata     start:0x8006F910 end:0x8006FAD8
