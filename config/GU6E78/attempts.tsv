@@ -10611,3 +10611,15 @@ Unk7F0296C0__7ACameraiff	game/ACamera	7F0296C0	claude	2026-12-23	matched	ported 
 UpdateShake__7ACamera	game/ACamera	7F029728	claude	2026-12-23	matched	ported from Nicktoons Unite
 Unk7F029BF0__7ACamerai	game/ACamera	7F029BF0	claude	2026-12-23	matched	ported from Nicktoons Unite
 Unk7F029BF4__7ACamera	game/ACamera	7F029BF4	claude	2026-12-23	matched	ported from Nicktoons Unite
+Unk7F0266B4__14AModelInstance	game/AModelInstance	7F0266B4	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F026718__14AModelInstance	game/AModelInstance	7F026718	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F0267A0__14AModelInstancef	game/AModelInstance	7F0267A0	claude	2026-12-23	matched	ported from Unite and the asm
+SetMatrix__14AModelInstanceRC9TMatrix44	game/AModelInstance	7F02685C	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F0268FC__14AModelInstanceRC8TVector4	game/AModelInstance	7F0268FC	claude	2026-12-23	matched	ported from Unite and the asm
+GetPosition__14AModelInstanceR8TVector4	game/AModelInstance	7F026960	claude	2026-12-23	matched	ported from Unite and the asm
+GetNode__14AModelInstancePCc	game/AModelInstance	7F0269B4	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F0269EC__14AModelInstanceiP9TMatrix44	game/AModelInstance	7F0269EC	claude	2026-12-23	matched	ported from Unite and the asm
+GetBoneMatrix__14AModelInstanceiP9TMatrix44	game/AModelInstance	7F026A38	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F026F7C__14AModelInstance	game/AModelInstance	7F026F7C	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F027008__14AModelInstanceUl	game/AModelInstance	7F027008	claude	2026-12-23	matched	ported from Unite and the asm
+Unk7F027038__14AModelInstanceUl	game/AModelInstance	7F027038	claude	2026-12-23	matched	ported from Unite and the asm

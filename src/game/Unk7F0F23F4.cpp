@@ -8,7 +8,7 @@
 #include "game/ABaseEntity.h"
 #include "game/ASavageCabbage.h"
 
-void Unk7F026A38(void *a_pUnk, void *a_pLocator, TMatrix44 *a_pOut) __asm__("fn_7F026A38");
+void Unk7F026A38(void *a_pUnk, void *a_pLocator, TMatrix44 *a_pOut) __asm__("GetBoneMatrix__14AModelInstanceiP9TMatrix44");
 void Unk7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fValue) __asm__("Unk7F2932B8__9TMatrix44f");
 void Unk7F0F7E6C(void *a_pTentacle) __asm__("fn_7F0F7E6C");
 void Unk7F0F91A8(void *a_pTentacle, const TMatrix44 &a_rcMatrix) __asm__("Unk7F0F91A8__22ASavageCabbageTentacle");

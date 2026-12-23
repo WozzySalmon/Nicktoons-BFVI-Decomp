@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk80135150.h"
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F0CFlags.h"
@@ -23,22 +24,6 @@ public:
 
     void GetColour(const TVector4 &a_rcPosition, TFLOAT a_fDistance, TUINT8 &a_ruiR, TUINT8 &a_ruiG, TUINT8 &a_ruiB);
 };
-
-// The world's own lighting.
-struct TUnk80135150 {
-    struct TUnk140 {
-        TUINT8 m_aUnk00[0x4];
-        TFLOAT *m_pColour; // 0x4: red, green, blue
-    };
-
-    TUINT8 m_aUnk000[0x140];
-    TUnk140 *m_pUnk140;    // 0x140
-    TUINT8 m_aUnk144[0xC];
-    TVector4 m_vDirection; // 0x150
-    TUINT32 m_uiColour;    // 0x160
-};
-
-extern TUnk80135150 *lbl_80135150 __asm__("lbl_80135150");
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("fn_7F1E897C");

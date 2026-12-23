@@ -9,7 +9,7 @@
 #include "toshi/TModelAnimInterface.h"
 #include "game/TUnk7F081F48.h"
 
-void fn_7F0268FC(void *a_pObj, const TVector4 &a_rVec) __asm__("fn_7F0268FC");
+void fn_7F0268FC(void *a_pObj, const TVector4 &a_rVec) __asm__("Unk7F0268FC__14AModelInstanceRC8TVector4");
 TFLOAT fn_7F1724A4(const TVector4 &a_rVec) __asm__("Magnitude__C8TVector4");
 
 class TUnk7F028700Sub44 {

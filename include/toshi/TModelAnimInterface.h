@@ -9,6 +9,9 @@ class TSkeletonInstance;
 
 class TModelAnimInterface {
 public:
+    TModelAnimInterface() __asm__("fn_7F0285E0");
+    ~TModelAnimInterface();
+
     TINT Unk7F028700(const TCHAR *a_szName) __asm__("fn_7F028700");
     TAnimation *Unk7F028614(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk) __asm__("fn_7F028614");
     void Unk7F028674(TINT16 a_iSequence, TFLOAT a_fTime) __asm__("fn_7F028674");
@@ -23,6 +26,9 @@ public:
     TFLOAT Unk7F0288DC(TINT16 a_iSequence) __asm__("fn_7F0288DC");
     TFLOAT Unk7F028910(AAnimationPose *a_pPose) __asm__("fn_7F028910");
     void Unk7F028740(TSkeletonInstance *a_pSkeleton) __asm__("fn_7F028740");
+
+    // How many animations it is playing.
+    TINT GetAnimationCount() const TSTRIPPED;
 
     TSkeletonInstance *m_pSkeleton; // 0x0
 };

@@ -168,9 +168,9 @@ struct TSkeletonBoneState {
 
 class TAnimation : public TQList<TAnimation>::TNode {
 public:
-    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
-    TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
-    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
+    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("SetMatrix__14AModelInstanceRC9TMatrix44");
+    TINT GetNode(const TCHAR *a_szName) __asm__("GetNode__14AModelInstancePCc");
+    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("GetBoneMatrix__14AModelInstanceiP9TMatrix44");
     enum {
         Flags_Active = 1,
         Flags_Managed = 2,

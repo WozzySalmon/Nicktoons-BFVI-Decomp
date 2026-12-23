@@ -99,7 +99,7 @@ void ACamera::RotateAroundWorldUp(TFLOAT a_fAngle)
 void ACamera::RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit)
 {
     TVector4 vDirection = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    vDirection.AsArray()[3] = 1.0f;
+    MakePoint(vDirection);
     TVector4 vAxis;
     TQuaternion oRotation;
     vAxis.CrossProduct(vDirection, lbl_800CA970);
@@ -124,7 +124,7 @@ void ACamera::RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit)
 void ACamera::RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle)
 {
     TVector4 vDirection = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    vDirection.AsArray()[3] = 1.0f;
+    MakePoint(vDirection);
     TQuaternion oRotation;
     oRotation.SetRotation(lbl_800CA970.AsVector3(), a_fAngle);
     TQuaternion::RotateVector(vDirection, oRotation, vDirection);

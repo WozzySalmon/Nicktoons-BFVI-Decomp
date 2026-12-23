@@ -32,9 +32,12 @@ struct TUnk7F027CFCArray {
 };
 
 // What plays a model's sounds (OpenToshi's ASoundBreakpointComponent). Code in
-// game/Unk7F024474.cpp.
+// game/Unk7F0278BC.cpp.
 class TUnk7F027CFC {
 public:
+    TUnk7F027CFC(AModelInstance *a_pModel) __asm__("fn_7F0278BC");
+
+    void Unk7F027CFC() __asm__("fn_7F027CFC");
     TBOOL Unk7F0282F4(TINT a_iUnk) __asm__("fn_7F0282F4");
     void Unk7F027C74() __asm__("fn_7F027C74");
 
@@ -43,6 +46,7 @@ public:
     TUINT8 m_aUnk08[0x4];              // 0x8
     TUnk7F027C74Table *m_pUnk0C;       // 0xC
     TUnk7F027CFCArray m_oArray;        // 0x10
+    virtual ~TUnk7F027CFC();           // vtable at 0x50
 };
 
 #endif

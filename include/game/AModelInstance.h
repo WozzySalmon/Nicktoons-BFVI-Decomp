@@ -1,6 +1,7 @@
 #ifndef GAME_AMODELINSTANCE_H
 #define GAME_AMODELINSTANCE_H
 
+#include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
 class TMatrix44;
@@ -8,51 +9,80 @@ class TModelAnimInterface;
 class TModelSub44;
 class TUnk7F027CFC;
 class TUnk7F081F48;
+class TUnk7F024FD4;
 class TUnk7F17BC10;
 
-class AModelInstance {
+// A model in the world (0x70 bytes): the scene object that draws it, its
+// animations, its collision meshes and its light. Code in
+// game/AModelInstance.cpp.
+class AModelInstance : public T2DList<AModelInstance>::Node {
 public:
     // m_uiUnk5C
     enum {
-        FLAG_Visible = 1
+        FLAG_Visible = 0x1,
+        FLAG_FacesCamera = 0x2,
+        FLAG_OwnLight = 0x4,    // m_uiLightColour and m_vLightDirection
+        FLAG_OwnAmbient = 0x8,  // m_uiAmbientColour
+        FLAG_NoAnimation = 0x800,
+        FLAG_DrawnLater = 0x2000
     };
 
+    AModelInstance(TModelSub44 *a_pModel, TBOOL a_bSounds);
     virtual ~AModelInstance();
 
     void Unk7F026FA8(TBOOL a_bFlag);
     void Unk7F027010(TBOOL a_bFlag);
-    void Unk7F02688C(TMatrix44 &a_rOut) __asm__("fn_7F02688C");
-    void Unk7F0267A0(TFLOAT a_fDeltaTime) __asm__("fn_7F0267A0");
-    void Update(TFLOAT a_fDeltaTime)
-    {
-        if (m_pUnk4C != TNULL)
-            Unk7F0267A0(a_fDeltaTime);
-    }
-    void Unk7F0268FC(const TVector4 &a_rcPosition) __asm__("fn_7F0268FC");
-    void Unk7F026F7C() __asm__("fn_7F026F7C");
-    void Unk7F026FD0(const TVector4 &a_rcDirection) __asm__("fn_7F026FD0");
-    void Unk7F027008(TUINT32 a_uiColour) __asm__("fn_7F027008");
-    void Unk7F027038(TUINT32 a_uiColour) __asm__("fn_7F027038");
-    void Unk7F027668(TUnk7F17BC10 *a_pUnk) __asm__("fn_7F027668");
-    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02685C");
-    TINT GetNode(const TCHAR *a_szBone) __asm__("fn_7F0269B4");
-    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix) __asm__("fn_7F026A38");
+    void Unk7F02688C(TMatrix44 &a_rOut);
+    // Draws it.
+    void Unk7F026718();
+    void Unk7F0267A0(TFLOAT a_fDeltaTime);
+    void Update(TFLOAT a_fDeltaTime) TSTRIPPED;
+    void Unk7F0268FC(const TVector4 &a_rcPosition);
+    void GetPosition(TVector4 &a_rvPosition);
+    // Turns it to the camera, if it is one of those.
+    void Unk7F026F7C();
+    void Unk7F026B78();
+    void Unk7F026FD0(const TVector4 &a_rcDirection);
+    void Unk7F027008(TUINT32 a_uiColour);
+    void Unk7F027038(TUINT32 a_uiColour);
+    TBOOL Unk7F027668(TUnk7F17BC10 *a_pUnk);
+    // Give the renderer the model's own light, or the world's.
+    void Unk7F027040();
+    void Unk7F027260();
+    void Unk7F027508();
+    void Unk7F0275D4();
+    void SetMatrix(const TMatrix44 &a_rcMatrix);
+    TINT GetNode(const TCHAR *a_szBone);
+    // A bone's matrix in the model, and in the world.
+    void Unk7F0269EC(TINT a_iNode, TMatrix44 *a_pMatrix);
+    void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix);
+    // Takes the scene object, and deletes it.
     void Unk7F026618(TUnk7F17BC10 *a_pUnk);
+    void Unk7F0266B4();
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
     void SetScale(TFLOAT a_fScale) TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
 
-    TUINT8 m_aUnk00[0x20];
+    TUINT32 m_uiLightColour;        // 0x8
+    TUINT32 m_uiAmbientColour;      // 0xC
+    TVector4 m_vFacing;             // 0x10: the axis it turns around, or none
     TVector4 m_vScale;              // 0x20 (w 1.0f)
-    TUINT8 m_aUnk30[0x14];          // 0x30
+    TVector4 m_vLightDirection;     // 0x30
+    TFLOAT m_fFacingAngle;          // 0x40
     TModelSub44 *m_pUnk44;          // 0x44
     TModelAnimInterface *m_pUnk48;  // 0x48
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C
     TUnk7F081F48 *m_pUnk50;         // 0x50
     TUnk7F027CFC *m_pUnk54;         // 0x54
-    TUINT8 m_aUnk58[4];             // 0x58
+    TUnk7F024FD4 *m_pUnk58;         // 0x58
     TUINT16 m_uiUnk5C;              // 0x5C
 };
+
+inline void AModelInstance::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_pUnk4C != TNULL)
+        Unk7F0267A0(a_fDeltaTime);
+}
 
 inline void AModelInstance::SetVisible(TBOOL a_bVisible)
 {

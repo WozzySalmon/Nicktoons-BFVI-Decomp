@@ -19,7 +19,7 @@ struct TUnk7F0BE9A4 {
 
 class TAnim {
 public:
-    TINT GetNode(const TCHAR *a_szName) __asm__("fn_7F0269B4");
+    TINT GetNode(const TCHAR *a_szName) __asm__("GetNode__14AModelInstancePCc");
 };
 
 class TModelInstance {
