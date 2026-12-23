@@ -8,7 +8,10 @@ struct TUnk7F1636E4 {
     TUnk7F1636E4(TINT a_iUnk1, const TVector4 &a_rcPosition, TINT a_iDamage, TINT a_iRecoil, const TVector4 &a_rcDirection,
                  TINT a_iUnk2) __asm__("fn_7F1636E4");
 
-    TUINT8 m_aUnk00[0x50];
+    TINT m_iUnk00;           // 0x00
+    TUINT8 m_aUnk04[0x1C];
+    TINT m_iDamage;          // 0x20
+    TUINT8 m_aUnk24[0x2C];
 };
 
 // The simpler data of packet 32 (0x60 bytes).

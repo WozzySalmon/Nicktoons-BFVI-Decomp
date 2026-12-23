@@ -1,52 +1,10 @@
-// Registers class AProjectileGenOoze.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F157F78-0x7F158224: AProjectileGenOoze, what an APropGenerator fires.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TVector4.h"
+#include "game/AProjectileGenOoze.h"
+#include "game/APropGenerator.h"
+#include "game/APropTriggerConstantEnemy.h"
 #include "game/TUnk7F15C758.h"
-
-extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-
-void fn_7F137BBC(void *a_pUnk, const TVector4 &a_rVec) __asm__("fn_7F137BBC");
-
-class AGenericProjectile : public TObject {
-public:
-    AGenericProjectile(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F15CB5C");
-    virtual ~AGenericProjectile();
-    static TClass ms_oClass;
-
-    virtual void Unk7F15CD84(void *a_pUnk) __asm__("fn_7F15CD84");
-    virtual void Unk7F15CF50(void *a_pUnk) __asm__("fn_7F15CF50");
-    virtual void Unk7F15D2D4(TINT a_iUnk) __asm__("fn_7F15D2D4");
-    virtual void Unk7F1580B8() __asm__("Unk7F15DC34__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15DC38() __asm__("Unk7F15DC38__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15DC3C() __asm__("Unk7F15DC3C__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15DC40() __asm__("Unk7F15DC40__18AGenericProjectileP18TUnk7F15C448Result");
-    virtual void Unk7F15D5C0() __asm__("fn_7F15D5C0");
-};
-
-class TUnk7F15CD84 {
-public:
-    TUINT8 m_aUnk[0x178];
-    void *m_pUnk178;
-};
-
-class AProjectileGenOoze : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AProjectileGenOoze();
-
-    AProjectileGenOoze();
-    virtual void Unk7F1580B8();
-
-    TUINT8 m_aUnk04[4];
-    TUnk7F15CD84 *m_pUnk08;
-    TUINT8 m_aUnk0C[0x2d4];
-    TVector4 m_oUnk2E0;
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-};
 
 TClass *AProjectileGenOoze::GetClass() const { return &ms_oClass; }
 TObject *AProjectileGenOoze::CreateTObject() { return (TObject *)new AProjectileGenOoze(); }
@@ -60,16 +18,16 @@ TClass AProjectileGenOoze::ms_oClass("AProjectileGenOoze", &AGenericProjectile::
 AProjectileGenOoze::AProjectileGenOoze()
     : AGenericProjectile(0x10, new TUnk7F15C758(this, 0.279f, -0xb1, 0))
 {
-    m_oUnk2E0 = lbl_800CFFF0;
+    m_vTarget = TVector4::VEC_ZERO;
 }
 
 AProjectileGenOoze::~AProjectileGenOoze() {}
 
-void AProjectileGenOoze::Unk7F1580B8()
+void AProjectileGenOoze::Unk06(void *a_pUnk)
 {
-    TVector4 vUnk = m_oUnk2E0;
-    fn_7F137BBC(m_pUnk08->m_pUnk178, vUnk);
-    Unk7F15D2D4(1);
+    TVector4 vTarget = m_vTarget;
+    ((APropGenerator *)m_pUnk08)->m_pTrigger->OnLanded(vTarget);
+    Unk05(1);
 }
 
 TFLOAT AProjectileGenOoze::UnkStripped() { return -1.0f; }

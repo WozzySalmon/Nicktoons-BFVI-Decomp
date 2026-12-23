@@ -1,25 +1,11 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class APropTriggerConstantEnemy: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F137578-0x7F137E34: APropTriggerConstantEnemy, enemies that a generator keeps firing into the level.
 #include <new>
-#include "toshi/TObject.h"
-
-class APropTriggerEnemyGroup {
-public:
-    static TClass ms_oClass;
-};
-
-class APropTriggerConstantEnemy {
-    TDECLARE_CLASS();
-
-public:
-    APropTriggerConstantEnemy() __asm__("fn_7F1375E8");
-
-    TUINT8 m_aUnk[0x28c];
-};
+#include "game/AEntityIOPacket.h"
+#include "game/APropGenerator.h"
+#include "game/APropTriggerConstantEnemy.h"
+#include "game/ARandom.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk80135554.h"
 
 TClass *APropTriggerConstantEnemy::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerConstantEnemy::CreateTObject() { return (TObject *)new APropTriggerConstantEnemy(); }
@@ -29,3 +15,145 @@ void APropTriggerConstantEnemy::DeinitialiseClass() {}
 TClass APropTriggerConstantEnemy::ms_oClass("APropTriggerConstantEnemy", &APropTriggerEnemyGroup::ms_oClass, APropTriggerConstantEnemy::CreateTObject, APropTriggerConstantEnemy::CreateTObjectInPlace,
                        APropTriggerConstantEnemy::InitialiseClass, APropTriggerConstantEnemy::DeinitialiseClass, 0x10000,
                        sizeof(APropTriggerConstantEnemy), 16);
+
+APropTriggerConstantEnemy::APropTriggerConstantEnemy()
+    : m_iNumAlive(0), m_iNumPaths(0), m_pGenerator(TNULL), m_iNumFreePaths(0)
+{
+}
+
+APropTriggerConstantEnemy::~APropTriggerConstantEnemy() {}
+
+void APropTriggerConstantEnemy::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    APropTriggerEnemyGroup::Unk7F0C23A4(a_pProperties);
+    if (a_pProperties->m_iPairCount > 0) {
+        m_iNumPaths = a_pProperties->m_iPairCount;
+        for (TINT i = 0; i < a_pProperties->m_iPairCount; i++)
+            m_aiPaths[i] = a_pProperties->m_pPairs[i].m_iUnk0;
+    }
+}
+
+inline TINT APropTriggerConstantEnemy::GetEnemyType(TINT a_iEnemy) { return m_oEnemyInfos[a_iEnemy].m_iEnemyType; }
+inline TINT APropTriggerConstantEnemy::GetEnemyKind()
+{
+    TINT iKind = -2;
+    for (TINT i = 0; i < m_iNumEnemies; i++) {
+        if (GetEnemyType(i) == 11)
+            iKind = iKind == -2 || iKind == 0 ? 0 : -1;
+        else if (GetEnemyType(i) == 13 || GetEnemyType(i) == 0 || GetEnemyType(i) == 1 || GetEnemyType(i) == 2)
+            iKind = iKind == -2 || iKind == 2 ? 2 : -1;
+        else if (GetEnemyType(i) == 3 || GetEnemyType(i) == 14)
+            iKind = iKind == -2 || iKind == 1 ? 1 : -1;
+        else if (GetEnemyType(i) == 6 || GetEnemyType(i) == 7 || GetEnemyType(i) == 8)
+            iKind = iKind == -2 || iKind == 3 ? 3 : -1;
+        if (iKind == -2 || iKind == -1)
+            break;
+    }
+    return iKind;
+}
+
+void APropTriggerConstantEnemy::Unk7F0C27F4()
+{
+    APropTriggerEnemyGroup::Unk7F0C27F4();
+    for (List::Iterator it = m_oList.Begin(); it != m_oList.End(); it++) {
+        if (it->m_pEntity->IsA(&APropGenerator::ms_oClass)) {
+            m_pGenerator = (APropGenerator *)it->m_pEntity;
+            m_pGenerator->m_pTrigger = this;
+            break;
+        }
+    }
+    if (m_pGenerator)
+        m_pGenerator->m_iUnk32C = GetEnemyKind();
+}
+
+void APropTriggerConstantEnemy::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    APropTrigger::Unk7F0C210C(a_fDeltaTime);
+    if (m_eState == TRIGGERSTATE_Spawn && (!m_pGenerator || m_pGenerator->IsWorking())) {
+        m_fSpawnTimer -= a_fDeltaTime;
+        if (m_fSpawnTimer <= 0.0f) {
+            m_fSpawnTimer = m_fConstantDelayTime;
+            if (m_iNumAlive < m_iNumEnemies && m_oEnemyInfos.Size()) {
+                for (TINT i = 0; i < m_iNumEnemies; i++) {
+                    EnemyInfo &rInfo = m_oEnemyInfos[i];
+                    if (rInfo.m_eState != EnemyInfo::STATE_Spawned && rInfo.m_eState != EnemyInfo::STATE_Fired) {
+                        m_iEnemyToSpawn = i;
+                        TUnk80135554Path *pPath = PickPath();
+                        TUnk80135554Point &rStart = pPath->GetPoint(pPath->FindStart());
+                        rInfo.m_vPosition = rStart.m_pUnk08->m_vUnk30;
+                        rInfo.m_pPath = pPath;
+                        rInfo.m_eState = EnemyInfo::STATE_Fired;
+                        TVector4 vTarget = rStart.m_pUnk08->m_vUnk30;
+                        m_pGenerator->Fire(vTarget);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+TUnk80135554Path *APropTriggerConstantEnemy::PickPath()
+{
+    if (m_iNumPaths <= 0)
+        return TNULL;
+    if (m_iNumFreePaths <= 0) {
+        m_iNumFreePaths = m_iNumPaths;
+        for (TINT i = 0; i < m_iNumFreePaths; i++)
+            m_abPathUsed[i] = TFALSE;
+    }
+    TINT iPick = ARandom::GetSingleton()->m_oRandom.GetInt(m_iNumFreePaths);
+    TINT iFree = 0;
+    for (TINT i = 0; i < m_iNumPaths; i++) {
+        if (!m_abPathUsed[i]) {
+            if (iFree == iPick) {
+                m_iNumFreePaths--;
+                m_abPathUsed[i] = TTRUE;
+                return &lbl_80135554->GetPath(m_aiPaths[i]);
+            }
+            iFree++;
+        }
+    }
+    return TNULL;
+}
+
+void APropTriggerConstantEnemy::ReleaseEnemy(AEnemy *a_pEnemy)
+{
+    APropTriggerEnemyGroup::ReleaseEnemy(a_pEnemy);
+    m_iNumAlive--;
+}
+
+void APropTriggerConstantEnemy::OnLanded(const TVector4 &a_rcPosition)
+{
+    for (TINT i = 0; i < m_iNumEnemies; i++) {
+        EnemyInfo &rInfo = m_oEnemyInfos[i];
+        if (rInfo.m_vPosition.IsEqual(a_rcPosition) && rInfo.m_eState == EnemyInfo::STATE_Fired) {
+            SpawnEnemy(m_aSpawned[i], &m_oEnemyInfos[i]);
+            m_iNumAlive++;
+            break;
+        }
+    }
+}
+
+void APropTriggerConstantEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    APropTriggerEnemyGroup::HandleEntityIO(a_pCaller, a_rcPacket);
+    if (a_rcPacket.m_iUnk0 == 11) {
+        m_eState = TRIGGERSTATE_Finished;
+        Unk7F0CBAC4(this);
+        m_pFlags->m_uFlags &= ~0x100;
+        m_pFlags->m_uFlags |= 0x4000;
+    } else if (a_rcPacket.m_iUnk0 == 10) {
+        m_iNumAlive = 0;
+        if (m_pGenerator)
+            m_pGenerator->HandleEntityIO(this, a_rcPacket);
+    }
+}
+
+void APropTriggerConstantEnemy::Trigger()
+{
+    if (m_eState == TRIGGERSTATE_Idle)
+        m_eState = TRIGGERSTATE_Spawn;
+}
+
+TFLOAT APropTriggerConstantEnemy::UnkStripped() { return -1.0f; }

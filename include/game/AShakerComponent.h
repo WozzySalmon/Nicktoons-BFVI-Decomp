@@ -20,6 +20,9 @@ public:
     // Ends the swing and the bounce.
     void Stop();
 
+    // Whether the swings and the bounces are over.
+    TBOOL HasFinished() const TSTRIPPED;
+
     TINT m_iSwing;        // 0x0C: the current swing, -1: none
     TFLOAT m_fAngle;      // 0x10
     TBOOL m_bSwingBack;   // 0x14
@@ -30,5 +33,7 @@ public:
     TINT m_iBounce;       // 0x3C: the current bounce, -1: none
     TBOOL m_bBounceDown;  // 0x40
 };
+
+inline TBOOL AShakerComponent::HasFinished() const { return m_iSwing > 2 && m_iBounce >= 3; }
 
 #endif

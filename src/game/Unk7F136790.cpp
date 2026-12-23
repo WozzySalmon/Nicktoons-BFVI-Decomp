@@ -1,62 +1,23 @@
-// Registers class APropGenerator.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F136790-0x7F137578: APropGenerator, a machine that fires enemies into the level.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "toshi/TStringManager.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AProjectileGenOoze.h"
+#include "game/AProjectileManager.h"
+#include "game/APropGenerator.h"
+#include "game/AShakerComponent.h"
+#include "game/SoundFunctions.h"
 #include "game/TUnk7F013714.h"
 #include "game/TUnk7F069E78.h"
-#include "game/AFXCompositionInstance.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F13B6EC.h"
+#include "game/TUnk7F1636E4.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
 
-TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
-
-class AProp {
-public:
-    static TClass ms_oClass;
-    virtual TClass *GetClass() const;
-    void Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
-    TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
-    void Unk7F0CAA80(void *a_pProps) __asm__("fn_7F0CAA80");
-
-    TUINT8 m_aUnk[0x13c];
-};
-
-class APropGenerator : public AProp {
-    TDECLARE_CLASS();
-
-public:
-    APropGenerator() __asm__("fn_7F136800");
-
-    void Unk7F136998(void *a_pProps);
-    void Unk7F137350(TINT a_iState) __asm__("fn_7F137350");
-    TBOOL Unk7F1374F0() __asm__("fn_7F1374F0");
-    TBOOL Unk7F1374F8() __asm__("fn_7F1374F8");
-    TBOOL Unk7F13750C() __asm__("fn_7F13750C");
-
-    TINT m_iUnk140;   // 0x140
-    TINT m_iUnk144;   // 0x144
-    TINT m_iUnk148;   // 0x148
-    TINT m_iUnk14C;   // 0x14c
-    TINT m_iUnk150;   // 0x150
-    TINT m_iUnk154;   // 0x154
-    TINT m_iUnk158;   // 0x158
-    TINT m_iUnk15C;   // 0x15c
-    TINT m_iUnk160;   // 0x160
-    TINT m_iUnk164;   // 0x164
-    TFLOAT m_fUnk168; // 0x168
-    TFLOAT m_fUnk16C; // 0x16c
-    TFLOAT m_fUnk170; // 0x170
-    TFLOAT m_fUnk174; // 0x174
-    TINT m_iUnk178;   // 0x178
-    AFXCompositionInstance m_oUnk180;       // 0x180..0x24f
-    AFXCompositionInstance m_oUnk250;       // 0x250..0x31f
-    TINT m_iUnk320;               // 0x320
-    TINT m_iUnk324;               // 0x324
-    void *m_pUnk328;              // 0x328
-    TINT m_iUnk32C;               // 0x32c
-    const TCHAR *m_szUnk330;      // 0x330
-    const TCHAR *m_szUnk334;      // 0x334
-};
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
 
 TClass *APropGenerator::GetClass() const { return &ms_oClass; }
 TObject *APropGenerator::CreateTObject() { return (TObject *)new APropGenerator(); }
@@ -67,70 +28,201 @@ TClass APropGenerator::ms_oClass("APropGenerator", &AProp::ms_oClass, APropGener
                        APropGenerator::InitialiseClass, APropGenerator::DeinitialiseClass, 0x10000,
                        sizeof(APropGenerator), 16);
 
-void APropGenerator::Unk7F136998(void *a_pProps)
+APropGenerator::APropGenerator()
+    : m_bInvulnerable(TFALSE), m_bRespawn(TTRUE), m_eState(STATE_Idle), m_iSpawnAnim(-1), m_iIdleAnim(-1), m_iFireAnim(-1),
+      m_iDestroyAnim(-1), m_iHitAnim(-1), m_iMaxHitPoints(0), m_iHitPoints(0), m_fRespawnDelay(1.0f), m_fRespawnTimer(0.0f),
+      m_fMissileVelocity(5.0f), m_fMissileMass(1.0f), m_pTrigger(TNULL), m_iUnk32C(-2), m_szLevelCompleteDependency(TNULL),
+      m_szLevelEndDependency(TNULL)
 {
-    TUnk7F069E78 *pProps = (TUnk7F069E78 *)a_pProps;
+    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= 0x100;
+    m_pShaker = new AShakerComponent(this);
+}
 
-    AProp::Unk7F0CAA80(a_pProps);
-    m_iUnk14C = Unk7F0CB0E4("anim_spawn");
-    m_iUnk150 = Unk7F0CB0E4("anim_idle");
-    m_iUnk154 = Unk7F0CB0E4("anim_fire");
-    m_iUnk158 = Unk7F0CB0E4("anim_destroy");
-    m_iUnk15C = Unk7F0CB0E4("anim_hit");
-    pProps->Unk7F0C8D90(&m_iUnk160, "HitPoints");
-    m_iUnk164 = m_iUnk160;
-    const TCHAR *pStr = TNULL;
-    if (m_iUnk160 == -1) {
-        m_iUnk140 = 1;
+APropGenerator::~APropGenerator() { delete m_pShaker; }
+
+void APropGenerator::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    AProp::Unk7F0C23A4(a_pProperties);
+    m_iSpawnAnim = Unk7F0CB0E4("anim_spawn");
+    m_iIdleAnim = Unk7F0CB0E4("anim_idle");
+    m_iFireAnim = Unk7F0CB0E4("anim_fire");
+    m_iDestroyAnim = Unk7F0CB0E4("anim_destroy");
+    m_iHitAnim = Unk7F0CB0E4("anim_hit");
+    a_pProperties->Unk7F0C8D90(&m_iMaxHitPoints, "HitPoints");
+    m_iHitPoints = m_iMaxHitPoints;
+    const TCHAR *szName = TNULL;
+    if (m_iMaxHitPoints == -1) {
+        m_bInvulnerable = TTRUE;
     } else {
-        pProps->Unk7F0C910C(&pStr, "ExplosionFX");
-        if (TStringManager::String8Length(pStr) != 0)
-            m_oUnk180.Initialize(pStr);
-        m_iUnk320 = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(pStr));
+        a_pProperties->Unk7F0C910C(&szName, "ExplosionFX");
+        if (TStringManager::String8Length(szName) != 0)
+            m_oExplosionFX.Initialize(szName);
+        m_iExplosionSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szName));
     }
-    pProps->Unk7F0C910C(&pStr, "ImpactFX");
-    if (TStringManager::String8Length(pStr) != 0)
-        m_oUnk250.Initialize(pStr);
-    m_iUnk324 = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(pStr));
-    pProps->Unk7F0C8E44(&m_fUnk168, "DelayRespawn");
-    if (m_fUnk168 < 0.0f)
-        m_iUnk144 = 0;
-    pProps->Unk7F0C8E44(&m_fUnk170, "MissileVelocity");
-    pProps->Unk7F0C8E44(&m_fUnk174, "MissileMass");
-    pProps->Unk7F0C910C(&m_szUnk330, "LevelCompleteDependency");
-    pProps->Unk7F0C910C(&m_szUnk334, "LevelEndDependency");
+    a_pProperties->Unk7F0C910C(&szName, "ImpactFX");
+    if (TStringManager::String8Length(szName) != 0)
+        m_oImpactFX.Initialize(szName);
+    m_iImpactSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szName));
+    a_pProperties->Unk7F0C8E44(&m_fRespawnDelay, "DelayRespawn");
+    if (m_fRespawnDelay < 0.0f)
+        m_bRespawn = TFALSE;
+    a_pProperties->Unk7F0C8E44(&m_fMissileVelocity, "MissileVelocity");
+    a_pProperties->Unk7F0C8E44(&m_fMissileMass, "MissileMass");
+    a_pProperties->Unk7F0C910C(&m_szLevelCompleteDependency, "LevelCompleteDependency");
+    a_pProperties->Unk7F0C910C(&m_szLevelEndDependency, "LevelEndDependency");
 }
 
-void APropGenerator::Unk7F137350(TINT a_iState)
+void APropGenerator::Unk7F0C27F4()
 {
-    switch (a_iState) {
-    case 0:
-        Unk7F0CB134(m_iUnk14C, 0.0f, 0.15f, 1.0f, 1.0f);
+    AProp::Unk7F0C27F4();
+    AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_GenOoze, 5);
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
+         (pGame->Unk7F089064(m_szLevelEndDependency, 4) == TTRUE || !pGame->Unk7F089064(m_szLevelCompleteDependency, 4))) == TTRUE) {
+        // Not in this level's state: it is switched off.
+        Unk7F0C2974()->m_iUnk8C = 0;
+        Unk7F0C2808(TFALSE);
+        Unk7F0C2134(0);
+        m_pFlags->m_uFlags |= 0x4000;
+    }
+}
+
+void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 5) {
+        if (GetState() == STATE_Idle || GetState() == STATE_Firing) {
+            if (!m_bInvulnerable) {
+                m_iHitPoints -= ((TUnk7F1636E4 *)a_rcPacket.m_pUnk4)->m_iDamage;
+                if (m_oImpactFX.IsFinished()) {
+                    m_oImpactFX.TriggerEffect(m_oMatrix);
+                    fn_7F0159FC(m_iImpactSound, GetPosition(), -1, -1.0f);
+                }
+                if (m_iHitPoints <= 0)
+                    SetState(STATE_Dying);
+            }
+            if (m_eState != STATE_Dying) {
+                if (m_iHitAnim == -1)
+                    m_pShaker->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+                else
+                    Unk7F0CB134(m_iHitAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                SetState(STATE_Hit);
+            }
+        }
+    } else if (a_rcPacket.m_iUnk0 == 10) {
+        m_pFlags->m_uFlags &= ~0x4000;
+        m_iHitPoints = m_iMaxHitPoints;
+        SetState(STATE_Idle);
+        Unk7F0C2808(TTRUE);
+        Unk7F0C2134(1);
+    }
+}
+
+void APropGenerator::Fire(const TVector4 &a_rcTarget)
+{
+    SetState(STATE_Firing);
+    TVector4 vPosition = GetPosition();
+    TVector4 vDirection = a_rcTarget - vPosition;
+    vDirection.Normalise();
+    // As fast as it needs to come down on the target.
+    TFLOAT fTime = TVector4::DistanceXZ(vPosition, a_rcTarget) / m_fMissileVelocity;
+    TFLOAT fGravity = m_fMissileMass * 9.8f;
+    TFLOAT fDrop = 0.5f * fGravity * fTime * fTime;
+    TVector4 vVelocity = vDirection;
+    vVelocity.Multiply(m_fMissileVelocity);
+    vVelocity.y = -(vPosition.y - a_rcTarget.y + fDrop) / fTime;
+    AProjectileGenOoze *pOoze = (AProjectileGenOoze *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_GenOoze);
+    if (pOoze) {
+        pOoze->m_vUnk20 = vPosition;
+        pOoze->SetVelocity(vVelocity);
+        pOoze->SetUnk40(TVector4(0.0f, fGravity, 0.0f, 1.0f));
+        pOoze->m_iUnk54 = 0;
+        pOoze->m_iUnk58 = 0;
+        pOoze->m_iUnk5C = 0;
+        pOoze->Unk03(this);
+        pOoze->m_uiUnk64 |= 3;
+        pOoze->SetTarget(a_rcTarget);
+    }
+}
+
+void APropGenerator::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AProp::Unk7F0C210C(a_fDeltaTime);
+    switch (m_eState) {
+    case STATE_Dying:
+        if (Unk7F0CB23C(m_iDestroyAnim)) {
+            Unk7F0C2808(TFALSE);
+            Unk7F0C2134(0);
+            m_pShaker->Stop();
+            if (m_oExplosionFX.IsFinished()) {
+                m_oExplosionFX.TriggerEffect(m_oMatrix);
+                fn_7F0159FC(m_iExplosionSound, GetPosition(), -1, -1.0f);
+            }
+            Unk7F0CBAC4(this);
+            if (m_iUnk32C >= 0)
+                lbl_801355B0->Unk7F13BA4C(m_iUnk32C);
+            if (m_bRespawn) {
+                SetState(STATE_Dead);
+                m_fRespawnTimer = m_fRespawnDelay;
+            } else {
+                m_pFlags->m_uFlags |= 0x4000;
+            }
+        }
         break;
-    case 1:
-        Unk7F0CB134(m_iUnk150, 0.0f, 0.15f, 1.0f, 1.0f);
+    case STATE_Dead:
+        m_fRespawnTimer -= a_fDeltaTime;
+        if (m_fRespawnTimer < 0.0f) {
+            Unk7F0C2808(TTRUE);
+            Unk7F0C2134(1);
+            m_iHitPoints = m_iMaxHitPoints;
+            SetState(STATE_Spawning);
+        }
         break;
-    case 2:
-        Unk7F0CB134(m_iUnk154, 0.0f, 0.15f, 1.0f, 1.0f);
+    case STATE_Spawning:
+        if (Unk7F0CB23C(m_iSpawnAnim))
+            SetState(STATE_Idle);
         break;
-    case 3:
-        Unk7F0CB134(m_iUnk158, 0.0f, 0.15f, 1.0f, 1.0f);
+    case STATE_Firing:
+        if (Unk7F0CB23C(m_iFireAnim))
+            SetState(STATE_Idle);
+        break;
+    case STATE_Hit:
+        if (m_iHitAnim == -1) {
+            m_pShaker->Unk7F0C4B8C(a_fDeltaTime);
+            if (m_pShaker->HasFinished()) {
+                SetState(STATE_Idle);
+                m_pShaker->Stop();
+            }
+        } else if (Unk7F0CB23C(m_iHitAnim)) {
+            SetState(STATE_Idle);
+        }
         break;
     }
-    m_iUnk148 = a_iState;
+    m_oExplosionFX.Update(a_fDeltaTime);
+    m_oImpactFX.Update(a_fDeltaTime);
 }
 
-TBOOL APropGenerator::Unk7F1374F0()
+void APropGenerator::SetState(TINT a_eState)
 {
-    return 1;
+    switch (a_eState) {
+    case STATE_Spawning:
+        Unk7F0CB134(m_iSpawnAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        break;
+    case STATE_Idle:
+        Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        break;
+    case STATE_Firing:
+        Unk7F0CB134(m_iFireAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        break;
+    case STATE_Dying:
+        Unk7F0CB134(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        break;
+    }
+    m_eState = a_eState;
 }
 
-TBOOL APropGenerator::Unk7F1374F8()
-{
-    return !(m_iUnk148 - 1);
-}
+TFLOAT APropGenerator::UnkStripped() { return -1.0f; }
 
-TBOOL APropGenerator::Unk7F13750C()
-{
-    return !(m_iUnk148 - 1);
-}
+inline TINT APropGenerator::Unk7F0C29B4() { return 1; }
+inline TINT APropGenerator::Unk7F0C29AC() { return m_eState == STATE_Idle; }
+inline TBOOL APropGenerator::IsIdle() { return m_eState == STATE_Idle; }
