@@ -81,6 +81,8 @@ public:
     static void RenderFocusModel(TFLOAT a_fDeltaTime);
     static void RenderHUD(TFLOAT a_fDeltaTime);
 
+    static TINT s_iCurrentCamera;
+
     TINT m_iUnk04;                           // 0x4
     TViewport *m_pViewport;                  // 0x8: the GUI's
     AXYZViewportManager *m_pViewportManager; // 0xC

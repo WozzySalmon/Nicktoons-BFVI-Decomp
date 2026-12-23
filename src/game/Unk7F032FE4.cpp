@@ -14,19 +14,8 @@ extern TModelManager *lbl_80135124;
 TUnk7F032FE4 *TUnk7F032FE4::ms_pSingleton = TNULL;
 
 // The sky of the first level. The linker dropped what used it.
-static TSTRIPPED const TCHAR *Unk7F032FE4_DefaultMesh(TINT a_iIndex)
-{
-    switch (a_iIndex) {
-    case 0:
-        return "data/common/A01L01_sandbar_sky.trb";
-    case 1:
-        return "data/common/Fx_SkyDomeBreeze_01.trb";
-    case 2:
-        return "data/common/Fx_SkyDomeBreeze_02.trb";
-    default:
-        return "data/common/Fx_SkyDomeBreeze_03.trb";
-    }
-}
+const TCHAR *g_aszDefaultSky[4] = {"data/common/A01L01_sandbar_sky.trb", "data/common/Fx_SkyDomeBreeze_01.trb",
+                                   "data/common/Fx_SkyDomeBreeze_02.trb", "data/common/Fx_SkyDomeBreeze_03.trb"};
 
 TUnk7F032FE4::TUnk7F032FE4()
 {

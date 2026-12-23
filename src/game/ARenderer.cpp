@@ -50,6 +50,8 @@ extern const TFLOAT lbl_80136A58;    // 0.2f
 static const ARenderer::Colour s_oAmbientColour = {0.4f, 0.4f, 0.4f, 1.0f};
 
 ARenderer *TSingleton<ARenderer>::ms_pSingleton = TNULL;
+// Not used by the code that is left (OpenToshi has one at this place).
+TINT ARenderer::s_iCurrentCamera = 0;
 
 template <class T>
 static inline TBOOL IsCreated(T *a_pSingleton)

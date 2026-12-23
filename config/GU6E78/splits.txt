@@ -235,6 +235,7 @@ game/AUVAnimation.cpp:
 game/Unk7F032FE4.cpp:
 	.vmtext     start:0x7F032FE4 end:0x7F033410
 	.rodata     start:0x800476E8 end:0x800477A0
+	.data       start:0x8007C300 end:0x8007C310
 	.sdata      start:0x8013514C end:0x80135150
 
 game/Unk7F033410.cpp:
