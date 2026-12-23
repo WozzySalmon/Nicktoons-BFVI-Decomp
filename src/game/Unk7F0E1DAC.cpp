@@ -84,7 +84,7 @@ public:
     TFLOAT Unk7F0E2308() const;
 };
 
-class TUnk7F0DDC88Base : public TUnkRootData {
+class AEnemySchedule : public TUnkRootData {
 public:
     TFLOAT Unk7F0D41C4() const __asm__("fn_7F0D41C4");
     TScheduleEntry *Unk7F0D429C(TINT a_iId) __asm__("fn_7F0D429C");
@@ -95,7 +95,7 @@ public:
     TINT m_iUnk48;
 };
 
-class TUnk7F0E20F8 : public TUnk7F0DDC88Base {
+class TUnk7F0E20F8 : public AEnemySchedule {
 public:
     void Unk7F0E2164() __asm__("fn_7F0E2164");
     TFLOAT Unk7F0E22B0() __asm__("fn_7F0E22B0");

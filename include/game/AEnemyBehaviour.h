@@ -61,10 +61,18 @@ public:
     // Where it should go back to, VEC_ZERO for nowhere.
     TVector4 Unk7F0CEE68() __asm__("fn_7F0CEE68");
     TBOOL Unk7F0CE2A0(TINT a_iState) __asm__("fn_7F0CE2A0");
+    // Gives it back to the enemy manager.
+    void Unk7F0CC808() __asm__("fn_7F0CC808");
+    // Whether it is on the way to the last point of its path; goes on to the next.
+    TBOOL Unk7F0CEF48() __asm__("fn_7F0CEF48");
+    void Unk7F0CEF04() __asm__("Unk7F0CEF04__6AEnemy");
+    TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;
 
     TUINT8 m_aUnk170[0x2C];
     TFLOAT m_fClosestEnemyDist; // 0x19C
 };
+
+inline TBOOL AEnemyBehaviourOwner::HasFinishedTask(TINT a_eTask) const { return m_eCurrentTask != a_eTask; }
 
 // The behaviour of the enemies (OpenToshi's and Nicktoons Unite!'s), 0xF0
 // bytes: which players they see and choose, their squad (the leader is the

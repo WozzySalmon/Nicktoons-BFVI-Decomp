@@ -1,7 +1,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "game/TUnkRootData.h"
-#include "game/TUnk7F0DDC88Base.h"
+#include "game/AEnemyScheduleStandIn.h"
 
 // ---------------------------------------------------------------------------
 // APropPlatform / ATurfMonster
@@ -252,7 +252,7 @@ TFLOAT TUnk7F0DD94C::fn_7F0DDB6C()
 // TUnk7F0DDC88
 // ---------------------------------------------------------------------------
 
-class TUnk7F0DDC88 : public TUnk7F0DDC88Base {
+class TUnk7F0DDC88 : public AEnemySchedule {
 public:
     TUnk7F0DDC88();
     virtual ~TUnk7F0DDC88();

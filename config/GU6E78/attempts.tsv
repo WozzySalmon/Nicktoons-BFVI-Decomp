@@ -9654,3 +9654,14 @@ GetAttackRange__18ADamnBirdBehaviourPfT1i	game/Unk7F0E6F68	7F0E70A4	claude	2026-
 GetAttackRangeOptimal__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E7110	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
 GetMobBehaviourType__18ADamnBirdBehaviour	game/Unk7F0E6F68	7F0E718C	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
 GetThreatFactors__18ADamnBirdBehaviourPfN51	game/Unk7F0E6F68	7F0E71A0	claude	2026-12-23	matched	With the shared AEnemyBehaviour class
+__14AEnemyScheduleP11ABaseEntity	game/Unk7F0D2C6C	7F0D2C6C	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+_._14AEnemySchedule	game/Unk7F0D2C6C	7F0D2CD8	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D2D08	game/Unk7F0D2C6C	7F0D2D08	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D3638	game/Unk7F0D2C6C	7F0D3638	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D3E94	game/Unk7F0D2C6C	7F0D3E94	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D3F6C	game/Unk7F0D2C6C	7F0D3F6C	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D4060	game/Unk7F0D2C6C	7F0D4060	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D41F4	game/Unk7F0D2C6C	7F0D41F4	claude	2026-12-23	matched	Written with OpenToshi's AEnemySchedule
+fn_7F0D2F14	game/Unk7F0D2C6C	7F0D2F14	claude	2026-12-23	parked	Same code, the shared case ends are merged in other places; see docs/units
+fn_7F0E7804	game/Unk7F0E7804	7F0E7804	claude	2026-12-23	matched	With the shared AEnemySchedule
+_._12TUnk7F0E7804	game/Unk7F0E7804	7F0E7840	claude	2026-12-23	matched	With the shared AEnemySchedule

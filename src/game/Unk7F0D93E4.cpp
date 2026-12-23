@@ -237,9 +237,9 @@ public:
     TUINT8 m_aUnk0C[0x40 - 0x0C];
 };
 
-class TUnk7F0DDC88Base : public TUnk7F1603B0 {
+class AEnemySchedule : public TUnk7F1603B0 {
 public:
-    virtual ~TUnk7F0DDC88Base();
+    virtual ~AEnemySchedule();
 
     ASandMonster *Unk7F0D41BC() const __asm__("fn_7F0D41BC");
 
@@ -248,7 +248,7 @@ public:
     TINT m_iUnk48;
 };
 
-class TUnk7F0DA93C : public TUnk7F0DDC88Base {
+class TUnk7F0DA93C : public AEnemySchedule {
 public:
     virtual ~TUnk7F0DA93C();
     virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("UnkSlot05__12TUnk7F0DA93Ci");

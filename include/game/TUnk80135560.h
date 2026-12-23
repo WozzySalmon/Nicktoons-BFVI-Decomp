@@ -46,6 +46,10 @@ public:
     ABaseEntity *Unk7F0D4CE0(TINT a_iSquad, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
                              TINT a_iUnk4, TUnk80135554Path *a_pPath, TINT a_iPathPoint) __asm__("fn_7F0D4CE0");
     void Unk7F0D508C(ABaseEntity *a_pEnemy) __asm__("fn_7F0D508C");
+    // Takes the target for an attack (only one enemy at a time has it), and
+    // gives it back.
+    TBOOL Unk7F0D6998(ABaseEntity *a_pEnemy, ABaseEntity *a_pTarget) __asm__("fn_7F0D6998");
+    void Unk7F0D6A6C(ABaseEntity *a_pEnemy, ABaseEntity *a_pTarget) __asm__("fn_7F0D6A6C");
     void Unk7F0D7094(TINT a_iUnk) __asm__("fn_7F0D7094");
     // Makes a_iCount enemies of a kind.
     void Unk7F0D4864(TINT a_iKind, TINT a_iCount) __asm__("fn_7F0D4864");

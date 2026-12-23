@@ -5,7 +5,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TScheduleTask.h"
 #include "toshi/TScheduleEntry.h"
-#include "game/TUnk7F0DDC88Base.h"
+#include "game/AEnemyScheduleStandIn.h"
 
 struct TUnk7F0E5820L3 {
     TUINT8 m_aPad00[0x28];
@@ -140,7 +140,7 @@ extern const TCHAR lbl_8005DD60[] __asm__("lbl_8005DD60");
 
 TScheduleTable1 lbl_800CD8D8;
 
-class TUnk7F0E5E88 : public TUnk7F0DDC88Base {
+class TUnk7F0E5E88 : public AEnemySchedule {
 public:
     TUnk7F0E5E88();
     virtual ~TUnk7F0E5E88();

@@ -23,10 +23,10 @@ public:
     virtual ~TUnk7F0C4B38();
 };
 
-class TUnk7F0DDC88Base : public TUnk7F0C4B38 {
+class AEnemySchedule : public TUnk7F0C4B38 {
 public:
-    TUnk7F0DDC88Base();
-    virtual ~TUnk7F0DDC88Base();
+    AEnemySchedule() __asm__("__14AEnemyScheduleP11ABaseEntity");
+    virtual ~AEnemySchedule();
 
     virtual void UnkSlot01() __asm__("Unk7F0C4B8C__11AAISchedulef");
     virtual void UnkSlot02() __asm__("Unk7F0C4B90__11AAISchedule");
@@ -56,7 +56,7 @@ public:
     TINT m_iUnk48;
 };
 
-class TUnk7F0DA93C : public TUnk7F0DDC88Base {
+class TUnk7F0DA93C : public AEnemySchedule {
 public:
     TUnk7F0DA93C();
     virtual ~TUnk7F0DA93C();
@@ -77,7 +77,7 @@ TINT fn_7F147284(void *a_p0, TFLOAT a_f, TVector4 *a_p1, const TVector4 &a_rVec,
 
 void fn_7F146AB8(void *a_p, TINT a_i) __asm__("ClearGoal__12AAINavigatori");
 
-TUnk7F0DA93C::TUnk7F0DA93C() : TUnk7F0DDC88Base() {}
+TUnk7F0DA93C::TUnk7F0DA93C() : AEnemySchedule() {}
 
 TUnk7F0DA93C::~TUnk7F0DA93C() {}
 
@@ -116,7 +116,7 @@ TBOOL TUnk7F0DA93C::UnkSlot08(TINT a_iState)
         return TFALSE;
     }
     default:
-        return TUnk7F0DDC88Base::UnkSlot08(a_iState);
+        return AEnemySchedule::UnkSlot08(a_iState);
     }
 }
 
@@ -140,10 +140,10 @@ void TUnk7F0DA93C::UnkSlot09(TINT a_iState, TFLOAT a_fDelta)
         if (lbl_800CFFF0.IsEqual(m_pOwner->m_vUnk200) != TTRUE)
             UnkSlot09(0x26, a_fDelta);
         else
-            TUnk7F0DDC88Base::UnkSlot09(0x08, a_fDelta);
+            AEnemySchedule::UnkSlot09(0x08, a_fDelta);
         break;
     default:
-        TUnk7F0DDC88Base::UnkSlot09(a_iState, a_fDelta);
+        AEnemySchedule::UnkSlot09(a_iState, a_fDelta);
         break;
     }
 }
@@ -156,7 +156,7 @@ void TUnk7F0DA93C::UnkSlot15(TINT a_iEvent, TVector4 *a_pVec)
         else
             UnkSlot10(0x08);
     } else {
-        TUnk7F0DDC88Base::UnkSlot15(a_iEvent, a_pVec);
+        AEnemySchedule::UnkSlot15(a_iEvent, a_pVec);
     }
 }
 
@@ -164,7 +164,7 @@ void TUnk7F0DA93C::UnkSlot11(TINT a_iState, TBOOL a_bUnk)
 {
     if (a_iState == 0x1C)
         m_pOwner->m_iUnk1F4 = 0;
-    TUnk7F0DDC88Base::UnkSlot11(a_iState, a_bUnk);
+    AEnemySchedule::UnkSlot11(a_iState, a_bUnk);
 }
 
 TScheduleEntry *TUnk7F0DA93C::UnkSlot05(TINT a_iId)
@@ -174,7 +174,7 @@ TScheduleEntry *TUnk7F0DA93C::UnkSlot05(TINT a_iId)
         bInRange = a_iId < lbl_800CD678.m_iBase + 1;
     if (bInRange)
         return &lbl_800CD678.m_aEntries[a_iId - lbl_800CD678.m_iBase];
-    return TUnk7F0DDC88Base::UnkSlot05(a_iId);
+    return AEnemySchedule::UnkSlot05(a_iId);
 }
 
 TFLOAT TUnk7F0DA93C::UnkStripped() { return -1.0f; }

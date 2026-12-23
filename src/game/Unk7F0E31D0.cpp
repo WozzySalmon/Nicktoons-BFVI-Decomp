@@ -5,7 +5,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AEnemy.h"
 #include "game/TUnkRootData.h"
-#include "game/TUnk7F0DDC88Base.h"
+#include "game/AEnemyScheduleStandIn.h"
 #include "game/AModelInstance.h"
 
 class TUnk7F0E5474 {
@@ -136,7 +136,7 @@ public:
     virtual TINT Unk7F0E3518();
 };
 
-class TUnk7F0E35B8 : public TUnk7F0DDC88Base {
+class TUnk7F0E35B8 : public AEnemySchedule {
 public:
     TUnk7F0E35B8();
     virtual ~TUnk7F0E35B8();

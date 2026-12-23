@@ -1,16 +1,26 @@
-// Unit 0x7F0E7804-0x7F0E7890: a schedule of the ADamnBird.
+// Unit 0x7F0E7804-0x7F0E7890: ADamnBird's schedules, only AEnemySchedule's.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/ABaseEntity.h"
+#include "game/AEnemySchedule.h"
 
-class TUnk7F0E7804 {
+class TUnk7F0E7804 : public AEnemySchedule {
 public:
-    TINT Unk7F0E7870(TINT a_iIndex);
+    TUnk7F0E7804(ABaseEntity *a_pEntity) __asm__("fn_7F0E7804");
+    virtual ~TUnk7F0E7804();
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule) __asm__("Unk7F0E7870__12TUnk7F0E7804i");
 };
 
-TINT fn_7F0D429C(void *a_pSelf, TINT a_iIndex) __asm__("fn_7F0D429C");
-
-TINT TUnk7F0E7804::Unk7F0E7870(TINT a_iIndex)
+TUnk7F0E7804::TUnk7F0E7804(ABaseEntity *a_pEntity)
+    : AEnemySchedule(a_pEntity)
 {
-    return fn_7F0D429C(this, a_iIndex);
+}
+
+TUnk7F0E7804::~TUnk7F0E7804() {}
+
+TScheduleEntry *TUnk7F0E7804::TranslateSchedule(TINT a_eSchedule) { return AEnemySchedule::TranslateSchedule(a_eSchedule); }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT TUnk7F0E7804_Stripped()
+{
+    return -1.0f;
 }
