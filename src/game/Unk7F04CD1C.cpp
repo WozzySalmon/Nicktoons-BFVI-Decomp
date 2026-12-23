@@ -4,23 +4,12 @@
 #include "toshi/TObject.h"
 #include "game/ACheatsMenuState.h"
 #include "game/AVideoMenuState.h"
-#include "game/ABaseMenuState.h"
+#include "game/MainMenuStates.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
 // The extras menu.
-class AExtrasMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AExtrasMenuState();
-    virtual ~AExtrasMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
-
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 

@@ -14,10 +14,6 @@ game/Unk7F044260.cpp
 game/Unk7F0449E0.cpp
 game/Unk7F045B74.cpp
 game/Unk7F04D3CC.cpp
-game/Unk7F04FCFC.cpp
-game/Unk7F051D5C.cpp
-game/Unk7F059390.cpp
-game/Unk7F059C64.cpp
 game/Unk7F0A83A0.cpp
 game/Unk7F0ADAC0.cpp
 game/Unk7F0CBD78.cpp

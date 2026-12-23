@@ -10,7 +10,9 @@ class AMovieState {
 public:
     AMovieState(const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext) __asm__("fn_7F0427A4");
 
-    TUINT8 m_aUnk[0x48C];
+    TUINT8 m_aUnk[0x478];
+    TINT m_iUnk478; // 0x478
+    TUINT8 m_aUnk47C[0x10];
 };
 
 #endif

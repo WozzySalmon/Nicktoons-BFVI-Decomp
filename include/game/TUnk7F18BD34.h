@@ -15,6 +15,12 @@ public:
 
     void Hide() { m_uiUnk48 &= ~1u; }
     void Show() { m_uiUnk48 |= 1; }
+    // How it is placed in its parent.
+    void SetAnchors(TINT a_iUnk34, TINT a_iUnk38)
+    {
+        m_iUnk34 = a_iUnk34;
+        m_iUnk38 = a_iUnk38;
+    }
     void SetUnk50(TINT a_iUnk) { m_iUnk50 = a_iUnk; }
 
     TINT m_iUnk0C;      // 0xC

@@ -40,8 +40,11 @@ public:
     void Unk7F08BC3C(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F08BC3C");
     void Unk7F08BF9C(TString8 &a_rString) __asm__("fn_7F08BF9C");
     void Unk7F08C1B0() __asm__("fn_7F08C1B0");
+    void Unk7F088314() __asm__("fn_7F088314");
 
-    TUINT8 m_aUnk00[0x494];
+    TUINT8 m_aUnk00[0x3D8];
+    TINT m_iUnk3D8; // 0x3D8: the bonus level
+    TUINT8 m_aUnk3DC[0x494 - 0x3DC];
     TINT m_iUnk494; // 0x494
 };
 

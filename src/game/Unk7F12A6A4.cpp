@@ -89,7 +89,7 @@ public:
 class APropTurretBase : public AVisibleEntity {
 public:
     APropTurretBase() {}
-    APropTurretBase(const TCHAR *a_pName) __asm__("fn_7F12C444");
+    APropTurretBase(const TCHAR *a_pName) __asm__("__15APropTurretBasePCc");
     virtual ~APropTurretBase() {}
 
     TVector4 &Unk7F12C4C4() __asm__("fn_7F12C4C4");

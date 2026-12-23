@@ -7,6 +7,7 @@
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
 #include "game/PoolBlocks.h"
+#include "game/MainMenuStates.h"
 
 class TUnk7F043934Res {
 public:
@@ -40,11 +41,6 @@ public:
 class AArtistMenuState : public ABaseMenuState {
 public:
     AArtistMenuState() __asm__("fn_7F0551EC");
-};
-
-class AMainMenuState : public ABaseMenuState {
-public:
-    AMainMenuState() __asm__("fn_7F04FD6C");
 };
 
 extern TUnk7F043934Global *lbl_80135224 __asm__("lbl_80135224");

@@ -1,7 +1,8 @@
-// Seeded unit game/Unk7F0A29F4.cpp (remaining functions are still original bytes).
+// Unit 0x7F0A29F4-0x7F0A2C98: sets up how a particle value changes over time.
 
 #include <new>
 #include "toshi/Defines.h"
+#include "toshi/TRandom.h"
 #include "toshi/TRandom.h"
 
 struct TUnk7F0A29F4Data {
@@ -106,3 +107,5 @@ void TUnk7F0A29F4::Unk7F0A2BF4() {}
 void TUnk7F0A29F4::Unk7F0A2BF8() {}
 
 void TUnk7F0A29F4::Unk7F0A2BFC() {}
+
+TRandom lbl_800CD108;

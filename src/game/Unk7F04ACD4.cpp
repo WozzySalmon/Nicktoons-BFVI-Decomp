@@ -16,6 +16,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk801350BC.h"
 #include "game/PoolBlocks.h"
+#include "game/MainMenuStates.h"
 
 class TUnk7F0694B0 : public TUnk7F18BD34 {
 public:
@@ -72,12 +73,6 @@ public:
     TUnk7F18BD34 *m_pUnkC4;
     TINT m_iUnkC8;
     TUnk7F18BD34 m_oUnkCC;
-};
-
-class AMainMenuState : public ABaseMenuState {
-public:
-    AMainMenuState() __asm__("fn_7F04FD6C");
-
 };
 
 class TUnk7F067140 {

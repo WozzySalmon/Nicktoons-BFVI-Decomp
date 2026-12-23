@@ -12,11 +12,23 @@ struct TUnk80135224Data {
     TUINT8 m_aUnk00[0x4];
     TUINT8 m_aUnk04[0x34 - 0x4];
     TUINT8 m_aUnk34[0x4C - 0x34];
-    TUINT8 m_aUnk4C[0x10C - 0x4C];
+    TUINT8 m_aUnk4C[0xAC - 0x4C];
+    TUINT8 m_aUnkAC[0x10C - 0xAC];
     TUINT8 m_aUnk10C[0x374 - 0x10C];
     TUINT8 m_aUnk374[0x3EC - 0x374];
     TUINT8 m_aUnk3EC[0x580 - 0x3EC];
-    TUINT8 m_aUnk580[4];
+    TUINT8 m_aUnk580[0x5B0 - 0x580];
+    struct TUnk5B0 {
+        TUINT8 m_aUnk00[0x4];
+        TFLOAT m_fUnk04;
+        TUINT8 m_aUnk08[0x4];
+        TFLOAT m_fUnk0C;
+    } m_oUnk5B0;               // 0x5B0
+    TUINT8 m_aUnk5C0[0x8E4 - 0x5C0];
+    TFLOAT m_fUnk8E4;          // 0x8E4
+    TUINT8 m_aUnk8E8[0xA08 - 0x8E8];
+    TFLOAT m_fUnkA08;          // 0xA08
+    TFLOAT m_fUnkA0C;          // 0xA0C
 };
 
 struct TUnk80135224 {

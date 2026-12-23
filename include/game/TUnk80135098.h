@@ -53,4 +53,14 @@ public:
     TINT m_aUnk148[2];
 };
 
+// Whose controller; made as nobody's.
+struct TUnk80135098Controller : public TUnk80135098::TUnk138 {
+    TUnk80135098Controller()
+    {
+        m_uiUnk0 = 0;
+        m_uiUnk4 = 0;
+    }
+    void operator=(const TUnk80135098::TUnk138 &a_rcOther) { (TUnk80135098::TUnk138 &)*this = a_rcOther; }
+};
+
 #endif

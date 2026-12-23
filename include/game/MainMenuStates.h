@@ -1,0 +1,41 @@
+#ifndef GAME_MAINMENUSTATES_H
+#define GAME_MAINMENUSTATES_H
+
+#include "game/ABaseMenuState.h"
+
+// The game's main menu (code in game/Unk7F04FCFC.cpp).
+class AMainMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AMainMenuState();
+    virtual ~AMainMenuState();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+};
+
+// The options menu (code in game/Unk7F050228.cpp).
+class AOptionsMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AOptionsMenuState() __asm__("fn_7F0511C0");
+    virtual ~AOptionsMenuState();
+};
+
+// The extras menu (code in game/Unk7F04CD1C.cpp).
+class AExtrasMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AExtrasMenuState();
+    virtual ~AExtrasMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
+#endif

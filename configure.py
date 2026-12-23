@@ -375,7 +375,7 @@ config.libs = [
             Object(Matching, "game/Unk7F0A103C.cpp"),
             Object(Matching, "game/Unk7F0A10D4.cpp"),
             Object(NonMatching, "game/Unk7F0A116C.cpp"),
-            Object(NonMatching, "game/Unk7F0A29F4.cpp"),
+            Object(Matching, "game/Unk7F0A29F4.cpp"),
             Object(NonMatching, "game/Unk7F0A2C98.cpp"),
             Object(NonMatching, "game/Unk7F0A2F8C.cpp"),
             Object(NonMatching, "game/Unk7F0A4938.cpp"),
@@ -429,7 +429,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F1771F0.cpp"),
             Object(NonMatching, "game/Unk7F17910C.cpp"),
             Object(Matching, "game/Unk7F183824.cpp"),
-            Object(NonMatching, "game/Unk7F184240.cpp"),
+            Object(Matching, "game/Unk7F184240.cpp"),
             Object(NonMatching, "game/Unk7F00A754.cpp"),
             Object(NonMatching, "game/Unk7F011A28.cpp"),
             Object(NonMatching, "game/Unk7F024474.cpp"),
@@ -446,7 +446,8 @@ config.libs = [
             Object(Matching, "game/Unk7F039B30.cpp"),
             Object(Matching, "game/Unk7F03C004.cpp"),
             Object(Matching, "game/Unk7F03C388.cpp"),
-            Object(NonMatching, "game/Unk7F03CEA8.cpp"),
+            Object(Matching, "game/Unk7F03CEA8.cpp"),
+            Object(Matching, "game/Unk7F03CF5C.cpp"),
             Object(Matching, "game/Unk7F03DB88.cpp"),
             Object(Matching, "game/Unk7F03E00C.cpp"),
             Object(Matching, "game/Unk7F043934.cpp"),
@@ -660,6 +661,10 @@ config.libs = [
             Object(Matching, "game/Unk7F03D8DC.cpp"),
             Object(Matching, "game/Unk7F03D944.cpp"),
             Object(NonMatching, "game/Unk7F139114.cpp"),
+            Object(Matching, "game/Unk7F04FCFC.cpp"),
+            Object(Matching, "game/Unk7F051D5C.cpp"),
+            Object(Matching, "game/Unk7F059390.cpp"),
+            Object(Matching, "game/Unk7F059C64.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

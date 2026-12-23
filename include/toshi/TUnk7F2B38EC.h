@@ -2,14 +2,13 @@
 #define TOSHI_TUNK7F2B38EC_H
 
 #include "toshi/Defines.h"
+#include "toshi/TDList.h"
 #include "toshi/TMemory.h"
 
 class TUnk7F2B38EC;
 
-class TUnk7F2B3908 {
+class TUnk7F2B3908 : public TGenericDList::TNode {
 public:
-    TUnk7F2B38EC *m_pNext; // 0x0
-    TUnk7F2B38EC *m_pPrev; // 0x4
     TUINT8 *m_pData;       // 0x8
     TUINT32 m_uiUnk0C;     // 0xC
     TUINT32 m_uiSize;      // 0x10
@@ -19,6 +18,8 @@ public:
 class TUnk7F2B38EC : public TUnk7F2B3908 {
 public:
     TUnk7F2B38EC();
+    static void Unk7F1842D4();
+
     virtual void *Unk08() = 0;
     virtual void Unk10() = 0;
     virtual void *Unk18() = 0;
@@ -47,7 +48,6 @@ public:
     virtual void *Unk08();
     virtual void Unk10();
     virtual void *Unk18();
-    virtual void Unk20();
     virtual void Unk28();
 
     TINT16 m_uiNumBuffers; // 0x1C

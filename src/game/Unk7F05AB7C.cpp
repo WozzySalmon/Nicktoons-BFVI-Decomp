@@ -88,7 +88,7 @@ public:
     AConfirmationState(void *a_pUnk1, void *a_pUnk2, void *a_pUnk3,
                        TINT *a_pResult, TINT a_iMode) __asm__("__18AConfirmationStatePvN21Pii");
 
-    void Unk7F03D2F0(const TUnkPair &a_oPair) __asm__("fn_7F03D2F0");
+    void Unk7F03D2F0(const TUnkPair &a_oPair) __asm__("Unk7F03D2F0__18AConfirmationStateRCQ212TUnk801350987TUnk138");
 
     TUINT8 m_aUnk15CC[0x1c];
 };

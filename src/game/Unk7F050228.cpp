@@ -16,7 +16,7 @@ public:
 
 class AMainMenuState : public ABaseMenuState {
 public:
-    AMainMenuState() __asm__("fn_7F04FD6C");
+    AMainMenuState() __asm__("__14AMainMenuState");
 };
 
 class AExtrasMenuState : public ABaseMenuState {

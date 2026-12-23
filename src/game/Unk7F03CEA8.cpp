@@ -1,49 +1,50 @@
-// Registers class AConfirmationState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F03CEA8-0x7F03CF5C: a state that only runs the box collision tests.
 #include <new>
 #include "toshi/TObject.h"
-#include "game/ABaseMenuState.h"
+#include "game/AGameState.h"
 
-class AConfirmationState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
+class AOBBTests {
 public:
-    virtual ~AConfirmationState();
-    AConfirmationState(void *a_pText1, void *a_pText2, void *a_pText3,
-                       TINT *a_pOutFlag, TBOOL a_bFlag);
+    AOBBTests();
+    ~AOBBTests();
+    void Unk7F086204();
 
-    virtual TBOOL Unk7F045AFC() __asm__("fn_7F03D39C");
-    virtual void OnInsertion() __asm__("fn_7F03D0D4");
-    virtual void OnRemoval() __asm__("fn_7F03D194");
-    virtual void OnActivate() __asm__("fn_7F03D21C");
-    virtual void OnDeactivate() __asm__("fn_7F03D298");
-    virtual TBOOL Unk7F045B0C() __asm__("fn_7F03D3A4");
-
-    TINT *m_pOutFlag;
-    void *m_pText1;
-    void *m_pText2;
-    void *m_pText3;
-    TBOOL m_bFlag;
-    TINT m_iUnk15E0;
-    TINT m_iUnk15E4;
+    TUINT8 m_aUnk00[0x4];
 };
 
-TDEFINE_CLASS_EXTERN(AConfirmationState, ABaseMenuState, 0x10000, 4);
+class TUnk7F03CEA8 : public AGameState {
+public:
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-AConfirmationState::AConfirmationState(void *a_pText1, void *a_pText2, void *a_pText3,
-                                       TINT *a_pOutFlag, TBOOL a_bFlag)
+    virtual ~TUnk7F03CEA8();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+};
+
+TFLOAT TUnk7F03CEA8::UnkStripped() { return -1.0f; }
+
+TUnk7F03CEA8::~TUnk7F03CEA8() {}
+
+TBOOL TUnk7F03CEA8::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_pOutFlag = a_pOutFlag;
-    m_pText1 = a_pText1;
-    m_pText2 = a_pText2;
-    m_pText3 = a_pText3;
-    m_bFlag = a_bFlag;
-    m_iUnk15E0 = 0;
-    m_iUnk15E4 = 0;
-    if (!a_bFlag) {
-        m_iUnk15C0 = 1;
-    }
-    *m_pOutFlag = 0;
+    AOBBTests oTests;
+    oTests.Unk7F086204();
+    return TTRUE;
 }
 
-AConfirmationState::~AConfirmationState() {}
+void TUnk7F03CEA8::OnInsertion() {}
+
+void TUnk7F03CEA8::OnRemoval() {}
+
+void TUnk7F03CEA8::OnActivate()
+{
+    AGameState::OnActivate();
+}
+
+void TUnk7F03CEA8::OnDeactivate()
+{
+    AGameState::OnDeactivate();
+}

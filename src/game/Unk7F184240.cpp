@@ -9,23 +9,31 @@ TGenericDList lbl_801363A0;
 
 extern "C" void fn_80013F34(void *a_pAddr, TUINT a_uiSize); // DCFlushRange
 
-TUnk7F2B38EC::TUnk7F2B38EC()
-{
-    m_pNext = this;
-    m_pPrev = this;
-}
+TUnk7F2B38EC::TUnk7F2B38EC() {}
 
-TUnk7F2B38EC::~TUnk7F2B38EC()
-{
-    m_pPrev->m_pNext = m_pNext;
-    m_pNext->m_pPrev = m_pPrev;
-    m_pNext = this;
-    m_pPrev = this;
-}
+TUnk7F2B38EC::~TUnk7F2B38EC() { Remove(); }
 
 void TUnk7F2B38EC::Unk28() {}
 
-void TUnk7F2B38EC::Unk20() { return; }
+// Puts the buffer on the list of those to delete.
+void TUnk7F2B38EC::Unk20()
+{
+    m_pNext = lbl_801363A0.End();
+    m_pPrev = lbl_801363A0.Tail();
+    m_pNext->m_pPrev = this;
+    m_pPrev->m_pNext = this;
+}
+
+// Deletes the buffers on the list.
+void TUnk7F2B38EC::Unk7F1842D4()
+{
+    TGenericDList::TNode *pNode = lbl_801363A0.Begin();
+    while (pNode != lbl_801363A0.End()) {
+        TGenericDList::TNode *pNext = pNode->Next();
+        delete static_cast<TUnk7F2B38EC *>(pNode);
+        pNode = pNext;
+    }
+}
 
 void TUnk7F2B38EC::Unk7F2B3968()
 {
@@ -110,12 +118,6 @@ void TUnk7F2B3B28::Unk28()
 {
     TUnk7F2B38EC::Unk28();
     m_aBuffers[m_uiCurrent].m_uiPad = m_uiUnk0C;
-}
-
-void TUnk7F2B3B28::Unk20()
-{
-    if (this)
-        delete this;
 }
 
 TUnk7F2B3DA0::TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)

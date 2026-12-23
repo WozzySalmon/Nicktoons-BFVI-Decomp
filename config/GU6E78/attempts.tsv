@@ -7886,3 +7886,47 @@ Unk7F13CB0C__20APickupParrotFeather	game/Unk7F13CE1C	7F13D644	claude	2026-12-22	
 GetLifeTime__20APickupParrotFeather	game/Unk7F13CE1C	7F13D654	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D72C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._26APickupParrotFeatherGolden	game/Unk7F13D6BC	7F13D818	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+fn_7F12C4C4	game/Unk7F12C39C	7F12C4C4	claude	2026-12-22	parked	only the unused 16-byte frame slot is left; tried copies, inline helpers, GetTranslation(out), operator==
+_._12TUnk7F03CEA8	game/Unk7F03CEA8	7F03CEA8	claude	2026-12-22	matched	written with the shared menu state headers
+OnUpdate__12TUnk7F03CEA8f	game/Unk7F03CEA8	7F03CED8	claude	2026-12-22	matched	written with the shared menu state headers
+OnInsertion__12TUnk7F03CEA8	game/Unk7F03CEA8	7F03CF14	claude	2026-12-22	matched	written with the shared menu state headers
+OnRemoval__12TUnk7F03CEA8	game/Unk7F03CEA8	7F03CF18	claude	2026-12-22	matched	written with the shared menu state headers
+OnActivate__12TUnk7F03CEA8	game/Unk7F03CEA8	7F03CF1C	claude	2026-12-22	matched	written with the shared menu state headers
+OnDeactivate__12TUnk7F03CEA8	game/Unk7F03CEA8	7F03CF3C	claude	2026-12-22	matched	written with the shared menu state headers
+CreateTObject__18AConfirmationState	game/Unk7F03CF5C	7F03CF68	claude	2026-12-22	matched	written with the shared menu state headers
+CreateTObjectInPlace__18AConfirmationStatePv	game/Unk7F03CF5C	7F03CFC4	claude	2026-12-22	matched	written with the shared menu state headers
+OnInsertion__18AConfirmationState	game/Unk7F03CF5C	7F03D0D4	claude	2026-12-22	matched	written with the shared menu state headers
+OnRemoval__18AConfirmationState	game/Unk7F03CF5C	7F03D194	claude	2026-12-22	matched	written with the shared menu state headers
+OnActivate__18AConfirmationState	game/Unk7F03CF5C	7F03D21C	claude	2026-12-22	matched	written with the shared menu state headers
+OnDeactivate__18AConfirmationState	game/Unk7F03CF5C	7F03D298	claude	2026-12-22	matched	written with the shared menu state headers
+Unk7F03D2F0__18AConfirmationStateRCQ212TUnk801350987TUnk138	game/Unk7F03CF5C	7F03D2F0	claude	2026-12-22	matched	written with the shared menu state headers
+Unk7F045AFC__18AConfirmationState	game/Unk7F03CF5C	7F03D39C	claude	2026-12-22	matched	written with the shared menu state headers
+Unk7F045B0C__18AConfirmationState	game/Unk7F03CF5C	7F03D3A4	claude	2026-12-22	matched	written with the shared menu state headers
+__14AMainMenuState	game/Unk7F04FCFC	7F04FD6C	claude	2026-12-22	matched	written with the shared menu state headers
+OnActivate__14AMainMenuState	game/Unk7F04FCFC	7F04FDE0	claude	2026-12-22	matched	written with the shared menu state headers
+OnDeactivate__14AMainMenuState	game/Unk7F04FCFC	7F04FE28	claude	2026-12-22	matched	written with the shared menu state headers
+OnInsertion__14AMainMenuState	game/Unk7F04FCFC	7F04FE48	claude	2026-12-22	matched	written with the shared menu state headers
+OnRemoval__14AMainMenuState	game/Unk7F04FCFC	7F04FFF8	claude	2026-12-22	matched	written with the shared menu state headers
+OnUpdate__14AMainMenuStatef	game/Unk7F04FCFC	7F050118	claude	2026-12-22	matched	written with the shared menu state headers
+__18ASplashScreenState	game/Unk7F051D5C	7F051DCC	claude	2026-12-22	matched	written with the shared menu state headers
+OnInsertion__18ASplashScreenState	game/Unk7F051D5C	7F051E34	claude	2026-12-22	matched	written with the shared menu state headers
+OnRemoval__18ASplashScreenState	game/Unk7F051D5C	7F051F38	claude	2026-12-22	matched	written with the shared menu state headers
+OnUpdate__18ASplashScreenStatef	game/Unk7F051D5C	7F05200C	claude	2026-12-22	matched	written with the shared menu state headers
+OnDeactivate__18ASplashScreenState	game/Unk7F051D5C	7F052084	claude	2026-12-22	matched	written with the shared menu state headers
+OnActivate__18ASplashScreenState	game/Unk7F051D5C	7F0520D0	claude	2026-12-22	matched	written with the shared menu state headers
+_._18ASplashScreenState	game/Unk7F051D5C	7F0521E4	claude	2026-12-22	matched	written with the shared menu state headers
+__24ABonusLevelFailMenuStateii	game/Unk7F059390	7F0593B4	claude	2026-12-22	matched	written with the shared menu state headers
+_._24ABonusLevelFailMenuState	game/Unk7F059390	7F059524	claude	2026-12-22	matched	written with the shared menu state headers
+OnInsertion__24ABonusLevelFailMenuState	game/Unk7F059390	7F0595AC	claude	2026-12-22	matched	written with the shared menu state headers
+OnRemoval__24ABonusLevelFailMenuState	game/Unk7F059390	7F0596E4	claude	2026-12-22	matched	written with the shared menu state headers
+OnUpdate__24ABonusLevelFailMenuStatef	game/Unk7F059390	7F059730	claude	2026-12-22	matched	written with the shared menu state headers
+OnActivate__24ABonusLevelFailMenuState	game/Unk7F059390	7F0597CC	claude	2026-12-22	matched	written with the shared menu state headers
+OnDeactivate__24ABonusLevelFailMenuState	game/Unk7F059390	7F059824	claude	2026-12-22	matched	written with the shared menu state headers
+__27ABonusLevelPlayerReadyStateii	game/Unk7F059C64	7F059C88	claude	2026-12-22	matched	written with the shared menu state headers
+_._27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F059E0C	claude	2026-12-22	matched	written with the shared menu state headers
+OnInsertion__27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F059EA0	claude	2026-12-22	matched	written with the shared menu state headers
+OnRemoval__27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F05A024	claude	2026-12-22	matched	written with the shared menu state headers
+OnUpdate__27ABonusLevelPlayerReadyStatef	game/Unk7F059C64	7F05A068	claude	2026-12-22	matched	written with the shared menu state headers
+OnActivate__27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F05A104	claude	2026-12-22	matched	written with the shared menu state headers
+OnDeactivate__27ABonusLevelPlayerReadyState	game/Unk7F059C64	7F05A16C	claude	2026-12-22	matched	written with the shared menu state headers
+Unk7F1842D4__12TUnk7F2B38EC	game/Unk7F184240	7F1842D4	claude	2026-12-22	matched	written with the shared menu state headers

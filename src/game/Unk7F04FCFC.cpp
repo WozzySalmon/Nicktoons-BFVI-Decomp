@@ -1,22 +1,28 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AMainMenuState: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F04FCFC-0x7F050228: AMainMenuState, the main menu.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/ABaseMenuState.h"
+#include "game/ACreditsMenuState.h"
+#include "game/MainMenuStates.h"
+#include "game/PoolBlocks.h"
+#include "game/SaveGameMenuStates.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0ADD3C.h"
+#include "game/TUnk7F13B6EC.h"
+#include "game/TUnk7F18EC00.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnk8013558C.h"
 
-class AMainMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
+extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern TUnk7F13B6EC *lbl_801355B0 __asm__("lbl_801355B0");
+extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
-public:
-    virtual ~AMainMenuState();
-
-    AMainMenuState() __asm__("fn_7F04FD6C");
-
-};
+void fn_7F045014() __asm__("fn_7F045014");
 
 TClass *AMainMenuState::GetClass() const { return &ms_oClass; }
 TObject *AMainMenuState::CreateTObject() { return (TObject *)new AMainMenuState(); }
@@ -27,4 +33,85 @@ TClass AMainMenuState::ms_oClass("AMainMenuState", &ABaseMenuState::ms_oClass, A
                        AMainMenuState::InitialiseClass, AMainMenuState::DeinitialiseClass, 0x10000,
                        sizeof(AMainMenuState), 4);
 
+AMainMenuState::AMainMenuState()
+{
+    m_iUnk15C0 = 1;
+}
+
 AMainMenuState::~AMainMenuState() {}
+
+void AMainMenuState::OnActivate()
+{
+    ABaseMenuState::OnActivate();
+    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+}
+
+void AMainMenuState::OnDeactivate()
+{
+    ABaseMenuState::OnDeactivate();
+}
+
+void AMainMenuState::OnInsertion()
+{
+    const void *pTitle = lbl_80135774->Unk7F18ECE0(55);
+    const void *pText1 = lbl_80135774->Unk7F18ECE0(26);
+    const void *pText2 = lbl_80135774->Unk7F18ECE0(27);
+    const void *pText3 = lbl_80135774->Unk7F18ECE0(28);
+    const void *pText4 = lbl_80135774->Unk7F18ECE0(29);
+    const void *pText5 = lbl_80135774->Unk7F18ECE0(30);
+    m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText3, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText4, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText5, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BD38(0);
+    ABaseMenuState::OnInsertion();
+    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    fn_7F045014();
+    lbl_80135098->Unk7F00A464();
+    lbl_801352C8->Unk7F088314();
+    lbl_801355B0->Unk7F13B96C();
+    lbl_801355B0->Unk7F13BA24();
+    lbl_8013558C->Unk7F10E048();
+    lbl_80135098->Unk7F00A0E4();
+}
+
+void AMainMenuState::OnRemoval()
+{
+    switch (m_iUnk159C) {
+    case 0: {
+        lbl_801354F0->m_iUnk35C = 0;
+        APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
+        pMenu->Unk7F050CE4(0x20);
+        break;
+    }
+    case 1: {
+        APreLoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreLoadGameMenuState();
+        pMenu->Unk7F050CE4(0x28);
+        break;
+    }
+    case 2: {
+        AOptionsMenuState *pMenu = new (g_apPoolBlocks[0]) AOptionsMenuState();
+        pMenu->Unk7F050CE4(2);
+        break;
+    }
+    case 3: {
+        AExtrasMenuState *pMenu = new (g_apPoolBlocks[0]) AExtrasMenuState();
+        pMenu->Unk7F050CE4(3);
+        break;
+    }
+    case 4: {
+        ACreditsMenuState *pMenu = new (g_apPoolBlocks[0]) ACreditsMenuState();
+        pMenu->Unk7F050CE4(4);
+        break;
+    }
+    }
+    ABaseMenuState::OnRemoval();
+}
+
+TBOOL AMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    return ABaseMenuState::OnUpdate(a_fDeltaTime);
+}
