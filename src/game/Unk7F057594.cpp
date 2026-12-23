@@ -1,22 +1,16 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class ANewGameRestartMenuState: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F057594-0x7F0578C4: ANewGameRestartMenuState, shown when a new game could not be saved.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/ABaseMenuState.h"
+#include "game/SaveGameMenuStates.h"
+#include "game/TUnk7F0ADD3C.h"
+#include "game/TUnk7F18EC00.h"
+#include "game/TUnk80135224.h"
 
-class ANewGameRestartMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~ANewGameRestartMenuState();
-
-    ANewGameRestartMenuState() __asm__("fn_7F057604");
-
-};
+extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
+extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
+extern TUnk7F0ADD3C *lbl_801354F0 __asm__("lbl_801354F0");
 
 TClass *ANewGameRestartMenuState::GetClass() const { return &ms_oClass; }
 TObject *ANewGameRestartMenuState::CreateTObject() { return (TObject *)new ANewGameRestartMenuState(); }
@@ -27,4 +21,31 @@ TClass ANewGameRestartMenuState::ms_oClass("ANewGameRestartMenuState", &ABaseMen
                        ANewGameRestartMenuState::InitialiseClass, ANewGameRestartMenuState::DeinitialiseClass, 0x10000,
                        sizeof(ANewGameRestartMenuState), 4);
 
+ANewGameRestartMenuState::ANewGameRestartMenuState() {}
+
 ANewGameRestartMenuState::~ANewGameRestartMenuState() {}
+
+void ANewGameRestartMenuState::OnInsertion()
+{
+    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x1f5);
+    const void *pRetry = lbl_80135774->Unk7F18ECE0(0x5f);
+    const void *pLeave = lbl_80135774->Unk7F18ECE0(0x61);
+    m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk4C);
+    m_oUnk2C.Unk7F06B9DC(pRetry, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pLeave, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BD38(0);
+    ABaseMenuState::OnInsertion();
+}
+
+void ANewGameRestartMenuState::OnRemoval()
+{
+    if (m_iUnk159C == 0) {
+        APreNewGameMenuState *pMenu = new (lbl_801361A0) APreNewGameMenuState();
+        pMenu->Unk7F050CE4(0x20);
+    } else {
+        if (!lbl_801354F0->IsUnk35C())
+            Unk7F044DEC();
+    }
+    ABaseMenuState::OnRemoval();
+}

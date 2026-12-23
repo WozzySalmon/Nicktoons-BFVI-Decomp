@@ -7562,3 +7562,54 @@ LookAtDirection__9TMatrix44RC8TVector4T1	game/Unk7F16C6FC	7F16D1B0	claude	2026-1
 Unk7F16D3AC__9TMatrix44R8TVector4RC9TMatrix44RC8TVector4	game/Unk7F16C6FC	7F16D3AC	claude	2026-12-22	matched	written; unit linked or near
 Unk7F293890__9TMatrix44R11TQuaternionRC9TMatrix44	game/Unk7F16C6FC	7F16D6D0	claude	2026-12-22	matched	written; unit linked or near
 SetFromQuaternion__9TMatrix44RC11TQuaternion	game/Unk7F16C6FC	7F16D910	claude	2026-12-22	matched	written; unit linked or near
+OnRemoval__21ANewGameSaveMenuState	game/Unk7F0578C4		claude	2026-12-22	closer	86 vs 86 insns, 5 differ: the load of lbl_801361A0 is scheduled before the slot's store instead of after (r10/r11 swapped); member types, accessors, locals tried
+__31AConfirmCreateSaveGameMenuState	game/Unk7F055FDC	7F05604C	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__31AConfirmCreateSaveGameMenuState	game/Unk7F055FDC	7F0560C0	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__31AConfirmCreateSaveGameMenuState	game/Unk7F055FDC	7F05619C	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F056338__31AConfirmCreateSaveGameMenuState	game/Unk7F055FDC	7F056338	claude	2026-12-22	matched	written with the shared menu classes
+SetFile__31AConfirmCreateSaveGameMenuStateP12TUnk7F0A7C60	game/Unk7F055FDC	7F05637C	claude	2026-12-22	matched	written with the shared menu classes
+__25AConfirmSaveGameMenuState	game/Unk7F056474	7F0564E4	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__25AConfirmSaveGameMenuState	game/Unk7F056474	7F056564	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__25AConfirmSaveGameMenuState	game/Unk7F056474	7F056650	claude	2026-12-22	matched	written with the shared menu classes
+SetSlot__25AConfirmSaveGameMenuStateP12TUnk7F0A7C60ii	game/Unk7F056474	7F0566F4	claude	2026-12-22	matched	written with the shared menu classes
+__24ACreateSaveGameMenuState	game/Unk7F0567F4	7F056864	claude	2026-12-22	matched	written with the shared menu classes
+_._24ACreateSaveGameMenuState	game/Unk7F0567F4	7F0568B0	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F0569BC__24ACreateSaveGameMenuState	game/Unk7F0567F4	7F0569BC	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F056AB0__24ACreateSaveGameMenuState	game/Unk7F0567F4	7F056AB0	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__24ACreateSaveGameMenuState	game/Unk7F0567F4	7F056AF4	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__24ACreateSaveGameMenuState	game/Unk7F0567F4	7F056B3C	claude	2026-12-22	matched	written with the shared menu classes
+SetFile__24ACreateSaveGameMenuStateP12TUnk7F0A7C60	game/Unk7F0567F4	7F056C48	claude	2026-12-22	matched	written with the shared menu classes
+__17ANewGameMenuState	game/Unk7F057188	7F0571F8	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__17ANewGameMenuState	game/Unk7F057188	7F05726C	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F057360__17ANewGameMenuStatei	game/Unk7F057188	7F057360	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__17ANewGameMenuState	game/Unk7F057188	7F05741C	claude	2026-12-22	matched	written with the shared menu classes
+SetFile__17ANewGameMenuStateP12TUnk7F0A7C60	game/Unk7F057188	7F05749C	claude	2026-12-22	matched	written with the shared menu classes
+__24ANewGameRestartMenuState	game/Unk7F057594	7F057604	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__24ANewGameRestartMenuState	game/Unk7F057594	7F057670	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__24ANewGameRestartMenuState	game/Unk7F057594	7F05774C	claude	2026-12-22	matched	written with the shared menu classes
+__21ANewGameSaveMenuState	game/Unk7F0578C4	7F057934	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F0579BC__21ANewGameSaveMenuState	game/Unk7F0578C4	7F0579BC	claude	2026-12-22	matched	written with the shared menu classes
+OnUpdate__21ANewGameSaveMenuStatef	game/Unk7F0578C4	7F057A5C	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__21ANewGameSaveMenuState	game/Unk7F0578C4	7F057C40	claude	2026-12-22	matched	written with the shared menu classes
+SetSlot__21ANewGameSaveMenuStateP12TUnk7F0A7C60i	game/Unk7F0578C4	7F057DE0	claude	2026-12-22	matched	written with the shared menu classes
+__20APreNewGameMenuState	game/Unk7F057EDC	7F057F4C	claude	2026-12-22	matched	written with the shared menu classes
+OnUpdate__20APreNewGameMenuStatef	game/Unk7F057EDC	7F057FC4	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F058090__20APreNewGameMenuStatei	game/Unk7F057EDC	7F058090	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F05810C__20APreNewGameMenuState	game/Unk7F057EDC	7F05810C	claude	2026-12-22	matched	written with the shared menu classes
+SetState__20APreNewGameMenuStatei	game/Unk7F057EDC	7F058150	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__20APreNewGameMenuState	game/Unk7F057EDC	7F058158	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F0581CC__20APreNewGameMenuState	game/Unk7F057EDC	7F0581CC	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__20APreNewGameMenuState	game/Unk7F057EDC	7F058268	claude	2026-12-22	matched	written with the shared menu classes
+__18ALoadGameMenuState	game/Unk7F05877C	7F0587EC	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__18ALoadGameMenuState	game/Unk7F05877C	7F058860	claude	2026-12-22	matched	written with the shared menu classes
+SetFile__18ALoadGameMenuStateP12TUnk7F0A7C60	game/Unk7F05877C	7F058954	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F05895C__18ALoadGameMenuStatei	game/Unk7F05877C	7F05895C	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F058A40__18ALoadGameMenuState	game/Unk7F05877C	7F058A40	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__18ALoadGameMenuState	game/Unk7F05877C	7F058A84	claude	2026-12-22	matched	written with the shared menu classes
+__21APreLoadGameMenuState	game/Unk7F058F0C	7F058F7C	claude	2026-12-22	matched	written with the shared menu classes
+OnUpdate__21APreLoadGameMenuStatef	game/Unk7F058F0C	7F058FF4	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F059098__21APreLoadGameMenuState	game/Unk7F058F0C	7F059098	claude	2026-12-22	matched	written with the shared menu classes
+OnInsertion__21APreLoadGameMenuState	game/Unk7F058F0C	7F0590DC	claude	2026-12-22	matched	written with the shared menu classes
+OnRemoval__21APreLoadGameMenuState	game/Unk7F058F0C	7F059150	claude	2026-12-22	matched	written with the shared menu classes
+Unk7F059228__21APreLoadGameMenuStatei	game/Unk7F058F0C	7F059228	claude	2026-12-22	matched	written with the shared menu classes
+fn_7F0650A8	game/Unk7F064ED4	7F0650A8	claude	2026-12-22	matched	written with the shared menu classes

@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 
 class TUnk7F06ListItem;
+class TUnk7F0683D0;
 
 // A menu screen's list of texts (0x264 bytes; ABaseMenuState holds one).
 class TUnk7F06E174;
@@ -12,9 +13,10 @@ class TUnk7F06B4D4 {
 public:
     void Unk7F06B7C4() __asm__("fn_7F06B7C4");
     void Unk7F06B808() __asm__("fn_7F06B808");
-    TUnk7F06ListItem *Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
+    TUnk7F0683D0 *Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
     void Unk7F06BA6C(const void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
     TUnk7F06ListItem *Unk7F06BB7C(const void *a_pText, TBOOL a_bFlag, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BB7C");
+    TUnk7F0683D0 *Unk7F06BCA4(TINT a_iNumber, void *a_pSlot, const void *a_pText, TBOOL a_bFlag) __asm__("fn_7F06BCA4");
     void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
     void Unk7F06BF5C(TBOOL a_bUnk) __asm__("fn_7F06BF5C");
     void Unk7F06C248() __asm__("fn_7F06C248");
@@ -26,7 +28,9 @@ public:
     TBOOL Unk7F06CBE0() __asm__("fn_7F06CBE0");
     TBOOL Unk7F06CC2C() __asm__("fn_7F06CC2C");
     TUnk7F06E174 *fn_7F06BC10(TINT a_iArg1, TINT a_iArg2, void *a_pArg3, void *a_pArg4) __asm__("fn_7F06BC10");
+    void Unk7F06BF38(TINT a_iArg);
     void Hide() { m_uiFlags &= ~1u; }
+    void Show() { m_uiFlags |= 1; }
     TINT GetUnk140() const { return m_iUnk140; }
 
     TUINT8 m_aUnk00[0x48];

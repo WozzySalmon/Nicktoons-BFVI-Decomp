@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 
 class TString8;
+class TUnk7F0A7A5C;
 
 class TUnk7F086C1C {
 public:
@@ -17,6 +18,8 @@ public:
     void Unk7F089424() __asm__("fn_7F089424");
     void Unk7F0897B8() __asm__("fn_7F0897B8");
     TBOOL fn_7F08A194(const TCHAR *a_pName) __asm__("fn_7F08A194");
+    void Unk7F08A32C() __asm__("fn_7F08A32C");
+    void Unk7F08A550(TINT a_iArg1, TUnk7F0A7A5C *a_pGame, TINT a_iArg3, TINT a_iArg4) __asm__("fn_7F08A550");
     void Unk7F08AAC8() __asm__("fn_7F08AAC8");
     void Unk7F08826C() __asm__("fn_7F08826C");
     void Unk7F088770(TString8 &a_rString, TINT a_iValue) __asm__("Unk7F088770__12TUnk7F086C1CR8TString8i");

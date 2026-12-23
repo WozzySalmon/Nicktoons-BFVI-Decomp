@@ -2,21 +2,9 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/ABaseMenuState.h"
+#include "game/ANoUsedSlotsMenuState.h"
 #include "game/TUnk7F18EC00.h"
 #include "game/TUnk80135224.h"
-
-class ANoUsedSlotsMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ANoUsedSlotsMenuState();
-    virtual ~ANoUsedSlotsMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-};
 
 extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");

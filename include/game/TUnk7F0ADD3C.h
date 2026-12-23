@@ -4,8 +4,10 @@
 #include "toshi/Defines.h"
 
 struct TUnk7F0ADD3C {
+    void Unk7F0ADED8(TINT a_iResult) __asm__("fn_7F0ADED8");
     void Unk7F0ADFA8() __asm__("fn_7F0ADFA8");
     TUINT8 m_aUnk[0x35c];
+    TBOOL IsUnk35C() const { return m_iUnk35C != 0; }
     TINT m_iUnk35C;
 };
 

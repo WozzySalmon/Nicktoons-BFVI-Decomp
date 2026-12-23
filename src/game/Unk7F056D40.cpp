@@ -7,7 +7,7 @@ class APreNewGameMenuState;
 
 extern TUnk7F0ADD3C *lbl_801354F0;
 
-void fn_7F058090(APreNewGameMenuState *a_pOwner, TINT a_iResult) __asm__("fn_7F058090");
+void fn_7F058090(APreNewGameMenuState *a_pOwner, TINT a_iResult) __asm__("Unk7F058090__20APreNewGameMenuStatei");
 
 class SaveLoadSKU : public TObject {
 public:

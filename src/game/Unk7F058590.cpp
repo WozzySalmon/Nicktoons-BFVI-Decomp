@@ -8,7 +8,7 @@ class APreLoadGameMenuState;
 
 class APreLoadGameMenuState {
 public:
-    void Unk7F059228(TBOOL a_bResult) __asm__("fn_7F059228");
+    void Unk7F059228(TBOOL a_bResult) __asm__("Unk7F059228__21APreLoadGameMenuStatei");
 };
 
 class AFrontEndLoadGameLoad : public SaveLoadSKU {

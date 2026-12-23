@@ -1,42 +1,13 @@
 // Unit 0x7F064ED4-0x7F0653B8: ACheckAutosaveMenuState and ACheckAutosave.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AInGameDisableAutosaveState.h"
+#include "game/TUnkStateMgr.h"
 
-extern void *lbl_801351C8 __asm__("lbl_801351C8");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TMemory::MemBlock *lbl_801361A0 __asm__("lbl_801361A0");
-void fn_7F0460C0(void *a_pOwner, TObject *a_pState) __asm__("fn_7F0460C0");
-void fn_7F050CE4(TObject *a_pState, TINT a_iId) __asm__("Unk7F050CE4__14ABaseMenuStatei");
-
-class ABaseMenuState : public TObject {
-public:
-    ABaseMenuState() __asm__("fn_7F044A50");
-    virtual ~ABaseMenuState();
-    static TClass ms_oClass;
-
-    virtual void Unk4() __asm__("fn_7F045094");
-    virtual void Unk5() __asm__("fn_7F04516C");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F044B78");
-    virtual void OnInsertion() __asm__("fn_7F044C28");
-    virtual void OnRemoval() __asm__("fn_7F044C90");
-    virtual void Unk9() __asm__("fn_7F045748");
-    virtual void Unk10() __asm__("fn_7F04568C");
-    virtual void Unk11() __asm__("fn_7F044D04");
-    virtual void Unk12() __asm__("fn_7F044D98");
-    virtual void Unk13() __asm__("Unk7F045B04__10AGameState");
-    virtual void Unk14() __asm__("fn_7F045064");
-    virtual void Unk15() __asm__("Unk7F045B14__10AGameState");
-    virtual void Unk16() __asm__("fn_7F045174");
-};
-
-struct TCheckAutosavePart {
-    TUINT8 m_aUnk[0x48];
-    TUINT m_uiFlags;
-
-    void Show() { m_uiFlags |= 1; }
-    void Hide() { m_uiFlags &= ~1; }
-};
 
 class ACheckAutosaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -50,12 +21,7 @@ public:
     virtual void OnInsertion() __asm__("fn_7F065148");
     virtual void OnRemoval() __asm__("fn_7F065190");
 
-    TUINT8 m_aUnk04[0x28];
-    TCheckAutosavePart m_oPartA;
-    TUINT8 m_aUnk78[0x218];
-    TCheckAutosavePart m_oPartB;
-    TUINT8 m_aUnk2DC[0x12f0];
-    TINT m_iState;
+    TINT m_iState; // 0x15CC
 };
 
 class ACheckAutosave : public SaveLoadSKU {
@@ -74,7 +40,6 @@ public:
 class AInGameEnableAutosaveState : public ABaseMenuState {
 public:
     AInGameEnableAutosaveState() __asm__("fn_7F0656F8");
-    TUINT8 m_aUnk[0x15c8];
 };
 
 TClass *ACheckAutosaveMenuState::GetClass() const { return &ms_oClass; }
@@ -127,23 +92,26 @@ void ACheckAutosaveMenuState::SetResult(TBOOL a_bResult)
 
 TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iState == 1) {
+    switch (m_iState) {
+    case 1: {
         m_iState = 2;
         ACheckAutosave *pAutosave = new ACheckAutosave(this);
         pAutosave->Unk21();
-        fn_7F0460C0(lbl_801351C8, pAutosave);
-        return TFALSE;
+        lbl_801351C8->fn_7F0460C0(pAutosave);
+        break;
     }
-    if (m_iState > 0 && m_iState <= 4)
-        return m_iState >= 3;
+    case 3:
+    case 4:
+        return TTRUE;
+    }
     return TFALSE;
 }
 
 void ACheckAutosaveMenuState::OnInsertion()
 {
     m_iState = 1;
-    m_oPartA.Hide();
-    m_oPartB.Hide();
+    m_oUnk2C.Hide();
+    GetUnk290().Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -151,13 +119,13 @@ void ACheckAutosaveMenuState::OnRemoval()
 {
     if (m_iState == 3) {
         AInGameEnableAutosaveState *pState = new (lbl_801361A0) AInGameEnableAutosaveState();
-        fn_7F050CE4(pState, 9);
+        pState->Unk7F050CE4(9);
     } else {
         AInGameDisableAutosaveState *pState = new (lbl_801361A0) AInGameDisableAutosaveState();
-        fn_7F050CE4(pState, 10);
+        pState->Unk7F050CE4(10);
     }
-    m_oPartA.Show();
-    m_oPartB.Show();
+    m_oUnk2C.Show();
+    GetUnk290().Show();
     ABaseMenuState::OnRemoval();
 }
 

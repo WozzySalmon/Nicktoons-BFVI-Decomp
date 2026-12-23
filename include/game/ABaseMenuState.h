@@ -3,6 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/TUnk7F06B4D4.h"
+#include "game/TUnk7F18BD34.h"
 
 // The base of every menu screen's state (0x15CC bytes).
 class ABaseMenuState : public AGameState {
@@ -26,6 +27,9 @@ public:
     void Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F044FA8");
     void Unk7F050CE4(TINT a_iArg) __asm__("Unk7F050CE4__14ABaseMenuStatei");
     TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0453F4");
+
+    // The element at 0x290.
+    TUnk7F18BD34 &GetUnk290() { return *(TUnk7F18BD34 *)m_aUnk290; }
 
     TUnk7F06B4D4 m_oUnk2C; // 0x2C
     TUINT8 m_aUnk290[0x159C - 0x290];

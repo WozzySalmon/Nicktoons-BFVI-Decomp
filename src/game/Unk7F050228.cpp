@@ -37,7 +37,7 @@ public:
 
 class ALoadGameMenuState : public ABaseMenuState {
 public:
-    ALoadGameMenuState() __asm__("fn_7F0587EC");
+    ALoadGameMenuState() __asm__("__18ALoadGameMenuState");
     TUINT8 m_aUnkPad[0x604];
 };
 
@@ -151,19 +151,19 @@ public:
 
 class ANewGameMenuState : public ABaseMenuState {
 public:
-    ANewGameMenuState() __asm__("fn_7F0571F8");
+    ANewGameMenuState() __asm__("__17ANewGameMenuState");
     TUINT8 m_aUnkPad[0x604];
 };
 
 class APreNewGameMenuState : public ABaseMenuState {
 public:
-    APreNewGameMenuState() __asm__("fn_7F057F4C");
+    APreNewGameMenuState() __asm__("__20APreNewGameMenuState");
     TUINT8 m_aUnkPad[0x8];
 };
 
 class AConfirmCreateSaveGameMenuState : public ABaseMenuState {
 public:
-    AConfirmCreateSaveGameMenuState() __asm__("fn_7F05604C");
+    AConfirmCreateSaveGameMenuState() __asm__("__31AConfirmCreateSaveGameMenuState");
     TUINT8 m_aUnkPad[0x4];
 };
 
@@ -174,24 +174,24 @@ public:
 
 class AConfirmSaveGameMenuState : public ABaseMenuState {
 public:
-    AConfirmSaveGameMenuState() __asm__("fn_7F0564E4");
+    AConfirmSaveGameMenuState() __asm__("__25AConfirmSaveGameMenuState");
     TUINT8 m_aUnkPad[0xc];
 };
 
 class ANewGameRestartMenuState : public ABaseMenuState {
 public:
-    ANewGameRestartMenuState() __asm__("fn_7F057604");
+    ANewGameRestartMenuState() __asm__("__24ANewGameRestartMenuState");
 };
 
 class ACreateSaveGameMenuState : public ABaseMenuState {
 public:
-    ACreateSaveGameMenuState() __asm__("fn_7F056864");
+    ACreateSaveGameMenuState() __asm__("__24ACreateSaveGameMenuState");
     TUINT8 m_aUnkPad[0xc];
 };
 
 class ANewGameSaveMenuState : public ABaseMenuState {
 public:
-    ANewGameSaveMenuState() __asm__("fn_7F057934");
+    ANewGameSaveMenuState() __asm__("__21ANewGameSaveMenuState");
     TUINT8 m_aUnkPad[0x14];
 };
 
@@ -202,7 +202,7 @@ public:
 
 class APreLoadGameMenuState : public ABaseMenuState {
 public:
-    APreLoadGameMenuState() __asm__("fn_7F058F7C");
+    APreLoadGameMenuState() __asm__("__21APreLoadGameMenuState");
     TUINT8 m_aUnkPad[0x8];
 };
 

@@ -1,0 +1,179 @@
+#ifndef GAME_SAVEGAMEMENUSTATES_H
+#define GAME_SAVEGAMEMENUSTATES_H
+
+#include "game/ABaseMenuState.h"
+
+class TUnk7F0A7C60;
+
+// The front end menus for new, loaded and saved games. They pass the save file
+// they read (m_pFile) from one to the next; each class has its own file.
+// "Unk7F..." functions keep their address names.
+
+// Reads the save file before a new game; m_iState is set from the result.
+class APreNewGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    APreNewGameMenuState();
+    virtual ~APreNewGameMenuState();
+
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void Unk7F058090(TINT a_iResult);
+    void Unk7F05810C();
+    void SetState(TINT a_iState);
+    void Unk7F0581CC();
+
+    TINT m_iState;         // 0x15CC
+    TUnk7F0A7C60 *m_pFile; // 0x15D0
+};
+
+// Picks the slot for a new game.
+class ANewGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    ANewGameMenuState();
+    virtual ~ANewGameMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void Unk7F057360(TINT a_iSlot);
+    void SetFile(TUnk7F0A7C60 *a_pFile);
+
+    TUINT8 m_aUnk15CC[0x600]; // 0x15CC
+    TUnk7F0A7C60 *m_pFile; // 0x1BCC
+};
+
+// Asks before saving to a slot (another text when the slot is in use).
+class AConfirmSaveGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AConfirmSaveGameMenuState();
+    virtual ~AConfirmSaveGameMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot, TBOOL a_bUsed);
+
+    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    TINT m_iSlot;          // 0x15D0
+    TBOOL m_bUsed;         // 0x15D4
+};
+
+// Saves a new game to the picked slot.
+class ANewGameSaveMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    ANewGameSaveMenuState();
+    virtual ~ANewGameSaveMenuState();
+
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void Unk7F0579BC();
+    void SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot);
+
+    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    TINT m_iSlot;          // 0x15D0
+    TINT m_iState;         // 0x15D4
+    TINT m_iResult;        // 0x15D8: written by AFrontEndNewGameSave
+    TBOOL m_bWasUsed;      // 0x15DC
+};
+
+// Shown when saving a new game failed: try again or leave.
+class ANewGameRestartMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    ANewGameRestartMenuState();
+    virtual ~ANewGameRestartMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+};
+
+// Asks before a new save file is made.
+class AConfirmCreateSaveGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    AConfirmCreateSaveGameMenuState();
+    virtual ~AConfirmCreateSaveGameMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void Unk7F056338();
+    void SetFile(TUnk7F0A7C60 *a_pFile);
+
+    TUnk7F0A7C60 *m_pFile; // 0x15CC
+};
+
+// Makes the save file, with the new game in the first slot.
+class ACreateSaveGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    ACreateSaveGameMenuState();
+    virtual ~ACreateSaveGameMenuState();
+
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void Unk7F0569BC();
+    void Unk7F056AB0();
+    void SetFile(TUnk7F0A7C60 *a_pFile);
+
+    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    TINT m_iState;         // 0x15D0
+    TINT m_iResult;        // 0x15D4: written by AFrontEndNewGameSave
+};
+
+// Reads the save file before a game is loaded.
+class APreLoadGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    APreLoadGameMenuState();
+    virtual ~APreLoadGameMenuState();
+
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void Unk7F059098();
+    void Unk7F059228(TBOOL a_bResult);
+
+    TINT m_iState;         // 0x15CC
+    TUnk7F0A7C60 *m_pFile; // 0x15D0
+};
+
+// Picks the game to load.
+class ALoadGameMenuState : public ABaseMenuState {
+    TDECLARE_CLASS();
+
+public:
+    ALoadGameMenuState();
+    virtual ~ALoadGameMenuState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+
+    void SetFile(TUnk7F0A7C60 *a_pFile);
+    void Unk7F05895C(TINT a_iSlot);
+    void Unk7F058A40();
+
+    TUINT8 m_aUnk15CC[0x600]; // 0x15CC
+    TUnk7F0A7C60 *m_pFile; // 0x1BCC
+};
+
+#endif

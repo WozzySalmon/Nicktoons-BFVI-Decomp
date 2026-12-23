@@ -1,13 +1,13 @@
 #ifndef GAME_AINGAMEDISABLEAUTOSAVESTATE_H
 #define GAME_AINGAMEDISABLEAUTOSAVESTATE_H
 
-#include "toshi/TObject.h"
+#include "game/ABaseMenuState.h"
 
-class AInGameDisableAutosaveState : public TObject {
+class AInGameDisableAutosaveState : public ABaseMenuState {
 public:
     AInGameDisableAutosaveState() __asm__("fn_7F065428");
 
-    TUINT8 m_aUnk[0x15CC];
+    TINT m_iUnk15CC; // 0x15CC
 };
 
 #endif
