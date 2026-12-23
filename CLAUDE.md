@@ -185,10 +185,10 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
 - **No codegen hacks:** never use `volatile` locals (non-MMIO), register pins
   (`register ... asm("rN")`), `noinline`, `#pragma optimize`, inline-asm
   barriers, or per-file/per-method compiler flag overrides to force a match.
-  The one exception is a flag the original build used for that file, with the
-  evidence in `docs/compiler.md` (`cflags_game_fastmath`). Write clean, natural
-  C++; if a function is still off by a few instructions, leave it `NonMatching`
-  with a note instead of faking a match.
+  Write clean, natural C++ (the game was built with `-ffast-math`, so also
+  `a < b`, never `!(a >= b)`: `docs/compiler.md`); if a function is still off by
+  a few instructions, leave it `NonMatching` with a note instead of faking a
+  match.
 - **No padding locals:** don't declare an unused local (one no instruction
   touches) only to recreate a gap in the original's stack frame. Leave the
   function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
