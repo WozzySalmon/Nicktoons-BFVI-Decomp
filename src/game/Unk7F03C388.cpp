@@ -1,6 +1,7 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/TUnk7F00C870.h"
 #include "game/ACutSceneBrowserState.h"
 #include "game/AFrontEndMovieState.h"
 #include "game/APickupManager.h"
@@ -83,13 +84,6 @@ struct TUnk80135134 {
     TUnk7F02AAD8Target *m_pUnk8;
 };
 
-class TUnk7F00A754 {
-public:
-    TUnk7F00A754() __asm__("fn_7F00C870");
-
-    TUINT8 m_aUnk[0x49c];
-};
-
 class TUnk7F0697A0 {
 public:
     TUnk7F0697A0() __asm__("fn_7F0697A0");
@@ -155,7 +149,7 @@ public:
 
 class ARandom {
 public:
-    ARandom() __asm__("fn_7F010F44");
+    ARandom() __asm__("__7ARandom");
 
     TUINT8 m_aUnk[0x9c];
 };
@@ -265,7 +259,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         lbl_80135224->Unk7F067318();
         lbl_80135134->m_pUnk8->Unk7F02AAD8();
 
-        new TUnk7F00A754();
+        new TUnk7F00C870();
         new TUnk7F05023C();
         new TUnk7F0697A0();
         new TUnk7F087C0C();

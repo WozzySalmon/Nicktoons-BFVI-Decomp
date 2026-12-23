@@ -4,7 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/AControllerHelpMenuState.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F00A754.h"
+#include "game/TUnk7F00C870.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F06ListItem.h"
 #include "game/TUnk7F10E30CEntry.h"
@@ -16,13 +16,12 @@
 #include "toshi/TStringManager.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 // The index of a controller.
-TINT fn_7F00AA0C(void *a_pController) __asm__("fn_7F00AA0C");
+TINT fn_7F00AA0C(void *a_pController) __asm__("Unk7F00AA0C__12TUnk80135098P12TInputDevice");
 
 class ControllerHelpTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -203,27 +202,27 @@ void AControllerHelpMenuState::RestoreSettings()
 void AControllerHelpMenuState::SetVibration(TINT a_iOn, TBOOL a_bTry, TINT a_iController)
 {
     TUnk80135098::TUnk138 oController = lbl_80135098->m_oUnk138;
-    TUnk7F00A754 *pVibration = lbl_8013509C;
+    TUnk7F00C870 *pVibration = TUnk7F00C870::ms_pSingleton;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController) {
-        pVibration->Unk7F00D180(a_iOn);
+        pVibration->SetEnabled(a_iOn);
         if (a_iOn == 1 && a_bTry == 1 && a_iController != 4)
-            pVibration->Unk7F00CE40(a_iController, 7, -1, 0, 0);
+            pVibration->Play(a_iController, 7, -1, 0, 0);
     } else {
-        pVibration->Unk7F00D2D4(a_iOn, &oController);
+        pVibration->SetMotorEnabled(a_iOn, &oController);
         if (a_iOn == 1 && a_bTry == 1)
-            pVibration->Unk7F00CE40(oController.GetIndex(), 7, -1, 0, 0);
+            pVibration->Play(oController.GetIndex(), 7, -1, 0, 0);
     }
 }
 
 TINT AControllerHelpMenuState::GetVibration()
 {
     TUnk80135098::TUnk138 oController = lbl_80135098->m_oUnk138;
-    TUnk7F00A754 *pVibration = lbl_8013509C;
+    TUnk7F00C870 *pVibration = TUnk7F00C870::ms_pSingleton;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController)
         return pVibration->IsFlagged(1);
-    return pVibration->Unk7F00D258(&oController);
+    return pVibration->IsMotorEnabled(&oController);
 }
 
 TINT AControllerHelpMenuState::GetLayout()

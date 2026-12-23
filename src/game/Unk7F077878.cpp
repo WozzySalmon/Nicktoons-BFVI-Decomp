@@ -1,7 +1,7 @@
 #include <new>
 #include "game/TUnk7F077878.h"
 
-TINT fn_7F00AA0C(void *a_pUnk) __asm__("fn_7F00AA0C");
+TINT fn_7F00AA0C(void *a_pUnk) __asm__("Unk7F00AA0C__12TUnk80135098P12TInputDevice");
 
 class TUnk7F10E2B8Result {
 public:

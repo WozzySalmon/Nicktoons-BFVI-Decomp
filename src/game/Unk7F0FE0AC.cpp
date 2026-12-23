@@ -28,7 +28,7 @@ extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
 
 extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 
-TINT fn_7F00AA0C(void *a_pUnk) __asm__("fn_7F00AA0C");
+TINT fn_7F00AA0C(void *a_pUnk) __asm__("Unk7F00AA0C__12TUnk80135098P12TInputDevice");
 TFLOAT fn_7F0FE5D0() __asm__("fn_7F0FE5D0");
 
 extern TINT lbl_800CDD60[] __asm__("lbl_800CDD60");

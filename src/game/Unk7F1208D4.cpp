@@ -1,6 +1,7 @@
 // Registers class APropInteractable.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "game/TUnk7F00C870.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
@@ -94,15 +95,6 @@ struct TUnk7F1208D4Flags {
     }
 };
 
-class TUnk7F00A754 {
-public:
-    TUINT8 m_aUnk[0x494];
-
-    TINT Unk7F00CE40(void *a_pUnk, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F00CE40");
-    void Unk7F00D440(TINT a_iUnk) __asm__("fn_7F00D440");
-};
-
-extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 
 struct TUnk7F028814 {
     void *m_pUnk0;
@@ -302,9 +294,9 @@ void APropInteractable::Unk7F122390(TINT a_iUnk)
         m_fUnk1C0 = m_fUnk1C4;
     }
     if (m_oFlags144.IsSet(0x08000000) == TTRUE)
-        lbl_8013509C->Unk7F00D440(5);
+        TUnk7F00C870::ms_pSingleton->PlayForPlayers(5);
     else
-        lbl_8013509C->Unk7F00D440(7);
+        TUnk7F00C870::ms_pSingleton->PlayForPlayers(7);
 }
 
 void APropInteractable::Unk7F12273C(TINT a_iUnk)
@@ -333,7 +325,7 @@ void APropInteractable::Unk7F12385C(APropInteractable *a_pObject, TINT a_iUnk)
         return;
     TUnk7F12385CPair oPair = pData->m_oPair;
     if (oPair.IsValid() == TTRUE)
-        lbl_8013509C->Unk7F00CE40(oPair.m_pUnk4, a_iUnk, -1, 0, 0);
+        TUnk7F00C870::ms_pSingleton->Play((TINT)oPair.m_pUnk4, a_iUnk, -1, 0, 0);
 }
 
 void APropInteractable::Unk7F123954(TBOOL a_bUnk)

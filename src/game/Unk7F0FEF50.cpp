@@ -1,5 +1,6 @@
 // Unit 0x7F0FEF50-0x7F10C694: APlayerEntity.
 #include <new>
+#include "game/TUnk7F00C870.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
@@ -148,12 +149,6 @@ public:
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
-class TUnk7F00A754 {
-public:
-    TINT Unk7F00CE40(void *a_pUnk, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F00CE40");
-};
-
-extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 
 extern AEntityIOPacket lbl_80136260 __asm__("lbl_80136260");
 
@@ -539,7 +534,7 @@ void APlayerEntity::Unk7F10BAA4(TINT a_iUnk)
         return;
     TUnk7F12385CPair oPair = m_pUnk1B0->m_oPair;
     if (oPair.IsValid() == TTRUE)
-        lbl_8013509C->Unk7F00CE40(oPair.m_pUnk4, a_iUnk, lbl_8013558C->Unk7F10EB48(this), 0, 0);
+        TUnk7F00C870::ms_pSingleton->Play((TINT)oPair.m_pUnk4, a_iUnk, lbl_8013558C->Unk7F10EB48(this), 0, 0);
 }
 
 TBOOL APlayerEntity::Vfn128(TINT a_iUnk)

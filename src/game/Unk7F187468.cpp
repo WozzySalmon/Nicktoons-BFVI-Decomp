@@ -4,17 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TViewport.h"
 #include "game/GXDraw.h"
-
-// Nintendo's video mode description (GXRenderModeObj), with only the sizes
-// BeginSKU reads.
-struct GXRenderModeObj {
-    TUINT32 viTVmode;     // 0x0
-    TUINT16 fbWidth;      // 0x4
-    TUINT16 efbHeight;    // 0x6
-    TUINT16 xfbHeight;    // 0x8
-    TUINT8 m_aUnkA[0x36]; // 0xA
-};
-extern GXRenderModeObj lbl_800AD504 __asm__("lbl_800AD504");
+#include "game/TUnk800AD4F0.h"
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (game/Unk7F184F78.cpp).
@@ -55,7 +45,8 @@ void TViewport::BeginSKU()
     if (m_aUnk14 != TTRUE)
         return;
 
-    TFLOAT fScale = (TFLOAT)lbl_800AD504.efbHeight / (TFLOAT)lbl_800AD504.xfbHeight;
+    const TUnk800AD4F0::Mode &rcMode = lbl_800AD4F0.m_oMode;
+    TFLOAT fScale = (TFLOAT)rcMode.m_uiHeight / (TFLOAT)rcMode.m_uiXfbHeight;
     TINT iX = (TINT)GetX();
     TINT iY = (TINT)GetY();
     TINT iWidth = (TINT)GetWidth();

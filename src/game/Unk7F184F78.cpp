@@ -1,5 +1,6 @@
 // Unit 0x7F184F78-0x7F185760: TRenderGCInterface, the GameCube renderer.
 #include <new>
+#include "game/TUnk800AD4F0.h"
 #include "toshi/TObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TDList.h"
@@ -30,15 +31,6 @@ struct TUnk7F18524CEvent {
     TUINT8 m_aUnk[8];
 };
 
-struct TDisplayConfig {
-    TUINT8 m_aUnk00[0x18];
-    TUINT16 m_uUnk18;
-    TUINT8 m_aUnk1A[2];
-    TUINT16 m_uUnk1C;
-    TUINT8 m_aUnk1E[6];
-};
-
-extern TDisplayConfig lbl_800AD4F0 __asm__("lbl_800AD4F0");
 extern void fn_8003B4AC() __asm__("fn_8003B4AC");
 extern void fn_8004256C() __asm__("fn_8004256C");
 extern void fn_80042684() __asm__("fn_80042684");
@@ -85,8 +77,8 @@ TINT TRenderGCInterface::Destroy()
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oDisplayParams.m_iHeight = lbl_800AD4F0.m_uUnk1C;
-    m_oDisplayParams.m_iWidth = lbl_800AD4F0.m_uUnk18;
+    m_oDisplayParams.m_iHeight = lbl_800AD4F0.m_oMode.m_uiXfbHeight;
+    m_oDisplayParams.m_iWidth = lbl_800AD4F0.m_oMode.m_uiWidth;
     m_bDisplayCreated = TTRUE;
     return 1;
 }

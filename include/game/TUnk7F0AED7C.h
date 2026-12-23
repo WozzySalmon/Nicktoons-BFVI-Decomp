@@ -54,6 +54,9 @@ public:
     void *Unk7F0AF360(TUINT32 a_uiSize) __asm__("fn_7F0AF360");
     static void *Unk7F0AF374(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F0AF374");
 
+    // Whether there are any now.
+    TBOOL HasSubtitles() const { return !m_oUnk04.IsEmpty() || !m_oUnk08.IsEmpty(); }
+
     TINT m_iUnk00;
     T2GenericSList m_oUnk04; // the lists that are used
     T2GenericSList m_oUnk08;

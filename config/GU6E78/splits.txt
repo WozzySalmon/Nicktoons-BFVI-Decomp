@@ -23,10 +23,56 @@ game/Unk7F005200.cpp:
 	.rodata     start:0x800438C0 end:0x80043DF8
 
 game/Unk7F00A754.cpp:
-	.vmtext     start:0x7F00A754 end:0x7F0110B0
+	.vmtext     start:0x7F00A754 end:0x7F00AB2C
+	.rodata     start:0x80043DF8 end:0x80043E10
+
+game/TUnk7F00AB2C.cpp:
+	.vmtext     start:0x7F00AB2C end:0x7F00B400
+	.rodata     start:0x80043E10 end:0x80043E38
+
+game/Unk7F00B400.cpp:
+	.vmtext     start:0x7F00B400 end:0x7F00C870
+	.rodata     start:0x80043E38 end:0x80043E48
+
+game/TUnk7F00C870.cpp:
+	.vmtext     start:0x7F00C870 end:0x7F00D5F8
+	.rodata     start:0x80043E48 end:0x80043EA0
+	.data       start:0x8007C1D8 end:0x8007C2D8
+	.sdata      start:0x8013509C end:0x801350A0
+
+game/TUnk7F00D5F8.cpp:
+	.vmtext     start:0x7F00D5F8 end:0x7F00DAF8
+	.rodata     start:0x80043EA0 end:0x80043EC4
+	.bss        start:0x800AD6C0 end:0x800AD700
+	.sdata      start:0x801350A0 end:0x801350A8
+
+game/Unk80043EC4.cpp:
+	.rodata     start:0x80043EC4 end:0x80043F24
+
+game/Unk7F00DAF8.cpp:
+	.vmtext     start:0x7F00DAF8 end:0x7F00FCE8
+	.rodata     start:0x80043F24 end:0x80043F5C
+
+game/Unk7F00FCE8.cpp:
+	.vmtext     start:0x7F00FCE8 end:0x7F00FE00
+	.rodata     start:0x80043F5C end:0x80043F98
+
+game/AMoviePlayer.cpp:
+	.vmtext     start:0x7F00FE00 end:0x7F00FF48
+	.rodata     start:0x80043F98 end:0x80044050
+
+game/ABINKMoviePlayer.cpp:
+	.vmtext     start:0x7F00FF48 end:0x7F010ED4
+	.rodata     start:0x80044050 end:0x80044198
+
+game/Unk80044198.cpp:
+	.rodata     start:0x80044198 end:0x800441A8
+
+game/ARandom.cpp:
+	.vmtext     start:0x7F010ED4 end:0x7F0110B0
 	.ctors      start:0x7F1EB22C end:0x7F1EB230
 	.dtors      start:0x7F1EB788 end:0x7F1EB78C
-	.rodata     start:0x80043DF8 end:0x800441E8
+	.rodata     start:0x800441A8 end:0x800441E8
 	.bss        start:0x800AD700 end:0x800AD730
 
 game/Unk7F0110B0.cpp:

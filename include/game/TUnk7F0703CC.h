@@ -3,7 +3,7 @@
 
 #include "game/TUnk7F06F378.h"
 #include "game/TUnk7F0676F4.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F18DC14.h"
 
 // Two GUI elements that can be animated, and their animations. Code in game/Unk7F065C84.cpp.
 
@@ -16,14 +16,14 @@ public:
 };
 
 // 0x16C bytes.
-class TUnk7F0703CC : public TUnk7F18BD34 {
+class TUnk7F0703CC : public TUnk7F18DC14 {
 public:
     TUnk7F0703CC() __asm__("fn_7F0703CC");
     virtual ~TUnk7F0703CC();
 
     void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet);
 
-    TUINT8 m_aUnk54[0x168 - 0x54];
+    TUINT8 m_aUnk78[0x168 - 0x78];
     TUINT8 m_uiUnk168; // 0x168
     TUINT8 m_aUnk169[3];
 };

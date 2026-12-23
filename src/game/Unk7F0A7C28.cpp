@@ -7,7 +7,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F021D00.h"
-#include "game/TUnk7F00A754.h"
+#include "game/TUnk7F00C870.h"
 #include "game/SaveLoad.h"
 #include "game/TUnk7F005200.h"
 #include "toshi/TVector4.h"
@@ -15,7 +15,6 @@
 
 extern TUnk7F005200 *lbl_80135098 __asm__("lbl_80135098");
 
-extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 
 void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");
 
@@ -137,9 +136,9 @@ void TUnk7F0A7F4C::Unk7F0A7FC4()
     else
         m_uiUnkC = 1;
     fn_7F015F7C(Unk7F0A816C());
-    TBOOL bHasManager = lbl_8013509C != TNULL;
+    TBOOL bHasManager = TUnk7F00C870::ms_pSingleton != TNULL;
     if (bHasManager) {
-        lbl_8013509C->Unk7F00D180(m_uiUnkD == 1);
+        TUnk7F00C870::ms_pSingleton->SetEnabled(m_uiUnkD == 1);
     }
     lbl_80135098->Unk7F00A3B4(m_uiUnkE);
     lbl_801350EC->Unk7F021CD0(m_uiUnk10);

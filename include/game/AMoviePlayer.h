@@ -7,15 +7,20 @@
 // The base of the Bink movie player, as in OpenToshi's AMoviePlayer (de Blob):
 // the task-like functions (OnUpdate, OnCreate, OnDestroy, OnActivate and
 // OnDeactivate) are its own virtual functions after Render, and the vtable
-// pointer is after the data (0x20). The code is in src/game/Unk7F00A754.cpp.
+// pointer is after the data (0x20). The code is in src/game/AMoviePlayer.cpp.
 class AMoviePlayer : public TSingleton<AMoviePlayer> {
 public:
     typedef TUINT32 PLAYFLAGS;
+    enum {
+        PLAYFLAGS_LOOP = 0x1,
+        PLAYFLAGS_MUTE = 0x2,
+        PLAYFLAGS_TEXTURE = 0x8 // onto a texture that Render draws, not into the picture
+    };
 
     AMoviePlayer();
     virtual ~AMoviePlayer();
 
-    virtual TBOOL PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFLOAT a_fVolume, TINT a_iUnk) = 0; // slot 1
+    virtual TBOOL PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLOAT a_fVolume, PLAYFLAGS a_eFlags) = 0; // slot 1
     virtual void StopMovie() = 0;                                                             // slot 2
     virtual void PauseMovie(TBOOL a_bPause) = 0;                                              // slot 3
     virtual void Mute(TBOOL a_bMute);                                                         // slot 4
