@@ -1,60 +1,88 @@
+// Unit 0x7F0EE004-0x7F0EE7E8: AGreatCarapaceHead, the great carapace's head.
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
-#include "game/ABaseEntity.h"
+#include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
+#include "game/AGreatCarapace.h"
+#include "game/AGreatCarapaceHead.h"
 #include "game/TUnk7F082750.h"
+#include "game/TUnk7F0CFlags.h"
 
-struct TUnkFlagEntry {
-    TINT m_iFlags;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-};
+TDEFINE_CLASS(AGreatCarapaceHead, ABaseEntity, 0x10000, 16);
 
-class AGreatCarapaceHead : public ABaseEntity {
-    TDECLARE_CLASS();
+AGreatCarapaceHead::AGreatCarapaceHead() : m_pOwner(TNULL), m_pCollision(TNULL)
+{
+    TVector4 vHalfSize(0.75f, 1.5f, 0.75f, 1.0f);
+    SetBBox(vHalfSize);
+    m_pFlags->m_uFlags |= 0x4;
+    m_pFlags->m_uFlags |= 0x40;
+}
 
-public:
-    AGreatCarapaceHead() __asm__("fn_7F0EE074");
-    virtual ~AGreatCarapaceHead();
+AGreatCarapaceHead::~AGreatCarapaceHead() { delete m_pCollision; }
 
-    virtual void SetPosition(const TVector4 &a_rVec);
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TUnk7F082750 *GetCollisionObject();
-    virtual void SetBBox(TVector4 a_oVec);
-    virtual TVector4 GetBasePosition();
+void AGreatCarapaceHead::CreateHead(AGreatCarapace *a_pOwner)
+{
+    m_pOwner = a_pOwner;
+    ABaseEntity::Create();
+    if (!m_pCollision) {
+        m_pCollision = new TUnk7F082750(this, 2, -1);
+        m_pCollision->SetHalfSize(GetHalfSize());
+        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+    }
+    m_iUnk60 = 0x200;
+    m_pCollision->m_iUnk8C = -0xB1;
+}
 
-    void Unk7F0EE1A0(ABaseEntity *a_pOwner);
-
-    ABaseEntity *m_pOwner90;
-    TUnk7F082750 *m_pEffect94;
-};
-
-TFLOAT Unk7F1724A4(TVector4 *a_pVec) __asm__("Magnitude__C8TVector4");
-void Unk7F0EBBA8(void *a_pOwner, void *a_pArg) __asm__("fn_7F0EBBA8");
-
-TClass *AGreatCarapaceHead::GetClass() const { return &ms_oClass; }
-TObject *AGreatCarapaceHead::CreateTObject() { return (TObject *)new AGreatCarapaceHead(); }
-TObject *AGreatCarapaceHead::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGreatCarapaceHead(); }
-void AGreatCarapaceHead::InitialiseClass() {}
-void AGreatCarapaceHead::DeinitialiseClass() {}
-TClass AGreatCarapaceHead::ms_oClass("AGreatCarapaceHead", &ABaseEntity::ms_oClass, AGreatCarapaceHead::CreateTObject, AGreatCarapaceHead::CreateTObjectInPlace,
-                       AGreatCarapaceHead::InitialiseClass, AGreatCarapaceHead::DeinitialiseClass, 0x10000,
-                       sizeof(AGreatCarapaceHead), 16);
-
-AGreatCarapaceHead::~AGreatCarapaceHead() {
-    if (m_pEffect94 != TNULL) {
-        delete m_pEffect94;
+void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 5) {
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+        if (pMessage->m_eType == 0x10)
+            m_pOwner->OnHeadHit(a_pCaller);
     }
 }
 
-void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {
-    if (a_rcPacket.m_iUnk0 == 5 && *(TINT *)a_rcPacket.m_pUnk4 == 0x10) {
-        Unk7F0EBBA8(m_pOwner90, a_pCaller);
+void AGreatCarapaceHead::SetMatrix(const TMatrix44 &a_rcMatrix)
+{
+    ABaseEntity::SetMatrix(a_rcMatrix);
+    if (m_pCollision->IsOriented()) {
+        TMatrix44 oMatrix = a_rcMatrix;
+        TVector4 vPosition = oMatrix.GetTranslation();
+        oMatrix.ClearTranslation();
+        m_pCollision->SetCenter(vPosition);
+        m_pCollision->SetMatrix(oMatrix);
     }
 }
 
-TUnk7F082750 *AGreatCarapaceHead::GetCollisionObject() {
-    return m_pEffect94;
+void AGreatCarapaceHead::SetBBox(TVector4 a_vHalfSize)
+{
+    ABaseEntity::SetBBox(a_vHalfSize);
+    m_fUnk68 = a_vHalfSize.Magnitude();
+    if (m_pCollision) {
+        m_pCollision->SetHalfSize(a_vHalfSize);
+        m_pCollision->m_iUnk8C = -0xB1;
+    }
 }
+
+void AGreatCarapaceHead::SetPosition(const TVector4 &a_rcPosition)
+{
+    ABaseEntity::SetPosition(a_rcPosition);
+    const TMatrix44 &rcMatrix = GetTransform();
+    TVector4 vUp;
+    vUp.Set(rcMatrix.AsBasisVector3(BASISVECTOR_UP) * GetCollisionObject()->m_vHalfSize.y);
+    TVector4 vCenter = a_rcPosition - vUp;
+    m_pCollision->SetCenter(vCenter);
+}
+
+TVector4 AGreatCarapaceHead::GetBasePosition()
+{
+    if (m_pCollision)
+        return m_pCollision->GetCenter();
+    return ABaseEntity::GetBasePosition();
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AGreatCarapaceHead_Stripped() { return -1.0f; }

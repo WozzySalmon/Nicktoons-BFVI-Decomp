@@ -45,6 +45,8 @@ public:
     // How long the animation of a state is.
     TFLOAT GetPoseLength(TINT a_iState);
     void SetStateDirty();
+    // Forgets what is playing, so that the next state starts its pose anew.
+    void ClearPose() TSTRIPPED;
 
     TINT m_iCurrentState;                   // 0xC: the state the pose was set for
     TINT m_iCurrentPose;                    // 0x10
@@ -53,6 +55,12 @@ public:
     TTRB *m_pPoseMap;                       // 0x1C
     TBOOL m_bNoBlend;                       // 0x20
 };
+
+inline void AEntityPoseController::ClearPose()
+{
+    m_iCurrentAnim = -1;
+    m_iCurrentPose = -1;
+}
 
 // The lengths of an entity's states and how long their animations blend (0x10
 // bytes). Code in game/Unk7F162610.cpp.
