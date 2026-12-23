@@ -112,9 +112,11 @@ void AFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
                 }
                 if (!bActive) {
                     TriggerBreakpoint(&m_pData->m_pFX[i]);
+                    TINT iSlot = -1;
                     for (TINT j = 0; j < MAX_ACTIVE_FX; j++) {
-                        if (!m_apActiveFX[j]) {
-                            m_apActiveFX[j] = &m_pData->m_pFX[i];
+                        iSlot = j;
+                        if (!m_apActiveFX[iSlot]) {
+                            m_apActiveFX[iSlot] = &m_pData->m_pFX[i];
                             break;
                         }
                     }

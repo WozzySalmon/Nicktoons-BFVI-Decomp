@@ -884,7 +884,7 @@ config.libs = [
             Object(Matching, "game/AKeyFrameLibraryManager.cpp"),
             Object(Matching, "game/Unk7F162148.cpp"),
             Object(Matching, "game/Unk7F162610.cpp"),
-            Object(NonMatching, "game/Unk7F162774.cpp"),
+            Object(Matching, "game/Unk7F162774.cpp"),
             Object(Matching, "game/Unk7F1636E4.cpp"),
             Object(Matching, "game/Unk7F163754.cpp"),
             Object(Matching, "game/Unk7F164580.cpp"),
