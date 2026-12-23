@@ -66,7 +66,7 @@ public:
     virtual ~ALight();
 
     virtual void v6() __asm__("Unk7F0C27F4__6ALight");
-    virtual void v9() __asm__("Unk7F0C23A4__6ALightPv");
+    virtual void v9() __asm__("Unk7F0C23A4__6ALightP12TUnk7F069E78");
     virtual void v22() __asm__("Unk7F0C2970__6ALight");
     virtual void v36() __asm__("fn_7F144BC4");
     virtual void v37() = 0;

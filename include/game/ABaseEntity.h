@@ -5,6 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
+class TUnk7F069E78;
 class TUnkEffect;
 struct TUnkEvent;
 struct TUnkFlagEntry;
@@ -17,12 +18,12 @@ public:
     virtual ~ABaseEntity();
 
     virtual void Unk7F0C210C(TFLOAT a_fValue) __asm__("fn_7F0C210C");
-    virtual void Unk7F0C27F0() __asm__("OnLODChanging__11ABaseEntityi");
+    virtual void Unk7F0C27F0(TINT a_iUnk) __asm__("OnLODChanging__11ABaseEntityi");
     virtual void Unk7F0C211C() __asm__("fn_7F0C211C");
     virtual void Unk7F0C27F4() __asm__("PostCreate__11ABaseEntity");
     virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
     virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F0C23A4(void *a_pArg) __asm__("fn_7F0C23A4");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F0C23A4");
     virtual TFLOAT Unk7F0C27FC() __asm__("fn_7F0C27FC");
     virtual void Unk7F0C2808(TBOOL a_bValue) __asm__("fn_7F0C2808");
     virtual void Unk7F0EE530(const TVector4 &a_rVec) __asm__("fn_7F0C2838");

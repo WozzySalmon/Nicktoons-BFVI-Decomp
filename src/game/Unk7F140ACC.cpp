@@ -1,85 +1,72 @@
-// Registers class APickupSamPowerSuit.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F140ACC-0x7F140DF0: APickupSamPowerSuit, Sam's power suit.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
+#include "game/APlayerEntity.h"
+#include "game/TUnk801355B4.h"
 
-class TUnk7F140D58Inner {
-public:
-    TUINT8 m_aUnk[0x14];
-    class TUnk7F140D58Data *m_pUnk14;
-};
-
-class TUnk7F140D58Data {
-public:
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    TFLOAT m_fUnkC;
+// The type's data (APickup::GetTypeData).
+struct TPickupData {
+    TINT m_iUnk00;
+    TINT m_iUnk04;
+    TINT m_iUnk08;
+    TFLOAT m_fUnk0C;
     TINT m_iUnk10;
+    TINT m_iUnk14;
 };
 
-class TUnk7F140D58Helper {
-public:
-    TUINT8 m_aUnk[0x94];
-    TFLOAT m_fUnk94;
-};
+extern TUnk801355B4 *lbl_801355B4 __asm__("lbl_801355B4");
 
-class TUnk7F140D58Global {
-public:
-    TUINT8 m_aUnk[0x10];
-    TUnk7F140D58Helper *m_pUnk10;
-};
-
-extern TUnk7F140D58Global *lbl_801355B4;
-
-class APickupSamPowerSuit {
+class APickupSamPowerSuit : public APickupSolid {
     TDECLARE_CLASS();
 
 public:
-    APickupSamPowerSuit() __asm__("fn_7F140B3C");
+    APickupSamPowerSuit();
 
-    TINT Unk7F140D48();
-    TFLOAT Unk7F140D58();
-    TINT Unk7F140D68();
-    TFLOAT Unk7F140D78();
-    TINT Unk7F140D88();
-
-    TUINT8 m_aUnk04[0x78];
-    TUnk7F140D58Inner *m_pUnk78;
-    TUINT8 m_aUnk7C[0xC0];
+    virtual APlayerEntity *Unk7F13A920(TFLOAT a_fRange);
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
+    virtual TINT Unk7F13CAF8() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
+    virtual TFLOAT Unk7F140394() { return lbl_801355B4->m_pUnk10->m_fUnk94; }
+    virtual TINT Unk7F13B5C4() { return ((TPickupData *)GetTypeData())->m_iUnk04; }
+    virtual TFLOAT Unk7F13CB00() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
+    virtual TINT Unk7F13CB0C() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
 };
 
+class TUnk8013558C {
+public:
+    void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("fn_7F10E480");
+};
+
+extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+
 TClass *APickupSamPowerSuit::GetClass() const { return &ms_oClass; }
-TObject *APickupSamPowerSuit::CreateTObject() { return (TObject *)new APickupSamPowerSuit(); }
-TObject *APickupSamPowerSuit::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APickupSamPowerSuit(); }
+TObject *APickupSamPowerSuit::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupSamPowerSuit(); }
+TObject *APickupSamPowerSuit::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)(ABaseEntity *)new (a_pPtr) APickupSamPowerSuit(); }
 void APickupSamPowerSuit::InitialiseClass() {}
 void APickupSamPowerSuit::DeinitialiseClass() {}
 TClass APickupSamPowerSuit::ms_oClass("APickupSamPowerSuit", &APickupSolid::ms_oClass, APickupSamPowerSuit::CreateTObject, APickupSamPowerSuit::CreateTObjectInPlace,
                        APickupSamPowerSuit::InitialiseClass, APickupSamPowerSuit::DeinitialiseClass, 0x10000,
                        sizeof(APickupSamPowerSuit), 16);
 
-TINT APickupSamPowerSuit::Unk7F140D48()
+APickupSamPowerSuit::APickupSamPowerSuit()
+    : APickupSolid(19, 0, 0.0f)
 {
-    return m_pUnk78->m_pUnk14->m_iUnk8;
+    m_iUnkCC = 8;
 }
 
-TFLOAT APickupSamPowerSuit::Unk7F140D58()
+APlayerEntity *APickupSamPowerSuit::Unk7F13A920(TFLOAT a_fRange)
 {
-    return lbl_801355B4->m_pUnk10->m_fUnk94;
+    TFLOAT fRangeSq = a_fRange * a_fRange;
+    APlayerEntity *apPlayers[4];
+    lbl_8013558C->Unk7F10E480(apPlayers);
+    for (TINT i = 0; i < 4; i++) {
+        if (apPlayers[i] && apPlayers[i]->Unk80() == 4 && apPlayers[i]->m_iUnk120 != 0 && !apPlayers[i]->Unk82()) {
+            if (!(TVector4::DistanceSq(m_oMatrix.GetTranslation(), apPlayers[i]->m_oMatrix.GetTranslation()) > fRangeSq))
+                return apPlayers[i];
+        }
+    }
+    return TNULL;
 }
 
-TINT APickupSamPowerSuit::Unk7F140D68()
-{
-    return m_pUnk78->m_pUnk14->m_iUnk4;
-}
-
-TFLOAT APickupSamPowerSuit::Unk7F140D78()
-{
-    return m_pUnk78->m_pUnk14->m_fUnkC;
-}
-
-TINT APickupSamPowerSuit::Unk7F140D88()
-{
-    return m_pUnk78->m_pUnk14->m_iUnk10;
-}
+TFLOAT APickupSamPowerSuit::UnkStripped() { return -1.0f; }

@@ -1,14 +1,71 @@
 #ifndef GAME_APICKUP_H
 #define GAME_APICKUP_H
 
-#include "toshi/Defines.h"
-#include "toshi/TObject.h"
+#include "game/ABaseEntity.h"
+#include "game/TUnk7F0CB7D4.h"
+#include "game/TUnk7F0CFlags.h"
 
-class APickup {
-    void Unk7F140010() __asm__("fn_7F139FBC");
+class APlayerEntity;
+class TUnk7F069E78;
+
+// Something the players can pick up (0x130 bytes): an entity with the
+// animation part TUnk7F0CB7D4 at 0x90. Its virtual functions have the names
+// of the overrides that were found first.
+class APickup : public ABaseEntity, public TUnk7F0CB7D4 {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x12c];
+public:
+    virtual ~APickup();
+
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F13A360");
+    virtual void Unk7F0C27F0(TINT a_iUnk) __asm__("fn_7F13A444");
+    virtual void Unk7F0C211C() __asm__("fn_7F13B1FC");
+    virtual void Unk7F0C27F4() __asm__("fn_7F13A044");
+    virtual void Unk7F0C27F8() __asm__("fn_7F13B2C8");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F139FEC");
+    virtual void Unk7F0C2808(TBOOL a_bValue) __asm__("fn_7F13B2E0");
+    virtual void Unk7F0EE530(const TVector4 &a_rVec) __asm__("fn_7F13A9E8");
+    virtual TINT Unk7F0C2918() __asm__("fn_7F13B5D0");
+    virtual void Unk7F0EE25C(void *a_pArg1, TUnkEvent *a_pEvent) __asm__("fn_7F13B018");
+    virtual TUnkEffect *Unk7F0EE788() __asm__("fn_7F13B5B8");
+    virtual void Unk7F0EE484(TVector4 a_oVec) __asm__("fn_7F13A208");
+    virtual TVector4 Unk7F0EE668() __asm__("fn_7F13A2A0");
+
+    virtual void Unk7F13C81C() __asm__("fn_7F13AA98");
+    virtual TINT Unk7F13CAF8() = 0;
+    virtual void Unk7F13C7E8() __asm__("fn_7F13AD08");
+    virtual void Unk7F13C850() __asm__("fn_7F13B5C0");
+    virtual void Unk7F13C6D4() __asm__("fn_7F139F20");
+    virtual void Unk7F139FBC() __asm__("fn_7F139FBC");
+    virtual void Unk7F13B160() __asm__("fn_7F13B160");
+    virtual TINT Unk7F13B5C4() __asm__("fn_7F13B5C4");
+    virtual void Unk7F13AD5C() __asm__("fn_7F13AD5C");
+    virtual APlayerEntity *Unk7F13A920(TFLOAT a_fRange) __asm__("fn_7F13A920");
+
+    TBOOL IsFlag4() const
+    {
+        TBOOL bFlag = TTRUE;
+        if (!(((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 4))
+            bFlag = TFALSE;
+        return bFlag;
+    }
+
+    // The type's data; each class has its own layout.
+    void *GetTypeData() const { return ((TUnk78 *)m_pUnk78)->m_pUnk14; }
+
+    struct TUnk78 {
+        TUINT8 m_aUnk00[0x14];
+        void *m_pUnk14;
+    };
+
+    TUINT8 m_aUnk98[0x30];
+    TFLOAT m_fUnkC8;       // 0xC8
+    TINT m_iUnkCC;         // 0xCC
+    TUINT8 m_aUnkD0[0x1C];
+    TUINT8 m_uiType;       // 0xEC: what Unk7F13CB74 gives for "PickupType"
+    TUINT8 m_aUnkED[0x3];
+    TUINT8 m_uiUnkF0;      // 0xF0: flags
+    TUINT8 m_aUnkF1[0x3F];
 };
 
 #endif

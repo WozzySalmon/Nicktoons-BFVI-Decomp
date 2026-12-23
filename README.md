@@ -23,9 +23,9 @@ No game files are included. You need your own copy of the game.
 - All 349 game/Toshi units have a source file. 98 of them are still untouched
   generated class stubs, listed in `config/GU6E78/class_stubs.txt`
   (`tools/gen_class_stubs.py`).
-- 5,222 of 13,116 functions match in objdiff's strict mode (271,152 bytes;
-  12.04% overall, 17.43% of configured game code), and 90 units are linked
-  from source (91,900 bytes).
+- 5,527 of 13,116 functions match in objdiff's strict mode (314,284 bytes;
+  13.96% overall, 20.20% of configured game code), and 141 units are linked
+  from source (151,644 bytes).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as
   matching only in objdiff's strict mode (`functionRelocDiffs=all`).

@@ -31,7 +31,7 @@ public:
     ALight();
     virtual ~ALight();
     virtual void Unk7F0C27F4();
-    virtual void Unk7F0C23A4(void *);
+    virtual void Unk7F0C23A4(TUnk7F069E78 *);
     virtual void Unk7F0C2970();
     virtual void Unk36() __asm__("fn_7F144BC4");
     virtual void Unk37(ABaseEntity *) = 0;
@@ -69,7 +69,7 @@ void ALight::Unk7F0C27F4()
     Unk38();
 }
 
-void ALight::Unk7F0C23A4(void *a_pBlock)
+void ALight::Unk7F0C23A4(TUnk7F069E78 *a_pBlock)
 {
     ABaseEntity::Unk7F0C23A4(a_pBlock);
     TVector4 vec;

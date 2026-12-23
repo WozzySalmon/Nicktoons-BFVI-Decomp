@@ -48,13 +48,6 @@ game/Unk7F137578.cpp
 game/Unk7F139114.cpp
 game/Unk7F139820.cpp
 game/Unk7F139C48.cpp
-game/Unk7F13D8F8.cpp
-game/Unk7F13DBC0.cpp
-game/Unk7F13E260.cpp
-game/Unk7F13E924.cpp
-game/Unk7F13EFB8.cpp
-game/Unk7F13F6AC.cpp
-game/Unk7F14042C.cpp
 game/Unk7F142298.cpp
 game/Unk7F144148.cpp
 game/Unk7F145D7C.cpp

@@ -1,6 +1,7 @@
 #ifndef GAME_APLAYERENTITY_H
 #define GAME_APLAYERENTITY_H
 
+#include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 
 struct TUnk7F116E94Params;
@@ -111,9 +112,13 @@ public:
     virtual void Unk77();
     virtual void Unk78();
     virtual void Unk79();
-    virtual void Unk80();
+    virtual TINT Unk80();
+    virtual void Unk81();
+    virtual TINT Unk82();
 
-    TUINT8 m_aUnk04[0x11C];
+    TUINT8 m_aUnk04[0xC];
+    TMatrix44 m_oMatrix; // 0x10
+    TUINT8 m_aUnk50[0xD0];
     TINT m_iUnk120; // 0x120
 };
 

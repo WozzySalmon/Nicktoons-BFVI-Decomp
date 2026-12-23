@@ -26,7 +26,7 @@ public:
 
     virtual ~ALight();
     virtual void Unk7F0C27F4() __asm__("Unk7F0C27F4__6ALight");
-    virtual void Unk7F0C23A4(void *a_pBlock) __asm__("Unk7F0C23A4__6ALightPv");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pBlock) __asm__("Unk7F0C23A4__6ALightP12TUnk7F069E78");
     virtual void Unk7F0C2970() __asm__("Unk7F0C2970__6ALight");
     virtual void Unk36() __asm__("fn_7F144BC4");
     virtual void Unk37(ABaseEntity *a_pEntity) = 0;
@@ -62,7 +62,7 @@ public:
 
     virtual void Unk7F0C210C(TFLOAT a_fDelta) __asm__("fn_7F145258");
     virtual void Unk7F0C27F4() __asm__("fn_7F145214");
-    virtual void Unk7F0C23A4(void *a_pBlock) __asm__("fn_7F145238");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pBlock) __asm__("fn_7F145238");
     virtual void Unk37(ABaseEntity *a_pEntity) __asm__("fn_7F145278");
     virtual void Unk38() __asm__("fn_7F145234");
 };
