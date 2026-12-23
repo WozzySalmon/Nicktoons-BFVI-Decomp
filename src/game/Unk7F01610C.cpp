@@ -13,6 +13,7 @@
 #include "game/ASoundBank.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F28E5DC.h"
+#include "game/TUnk80135134.h"
 #include "dolphin/dvd.h"
 #include <string.h>
 
@@ -79,25 +80,6 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 extern T2GlobalAllocator lbl_80136388;
 // The largest TINT, in .sdata2.
 extern const TINT lbl_80136CDC;
-
-class ACamera;
-
-// The camera manager.
-class TUnk80135134 {
-public:
-    ACamera *Unk7F029DBC() __asm__("fn_7F029DBC");
-};
-
-extern TUnk80135134 *lbl_80135134;
-
-// The camera, with only its matrix.
-class ACamera {
-public:
-    const TMatrix44 &GetMatrix() const { return m_mMatrix; }
-
-    TUINT8 m_aUnk00[0x10];
-    TMatrix44 m_mMatrix; // 0x10
-};
 
 // The speech player.
 class TUnk801350C0 {

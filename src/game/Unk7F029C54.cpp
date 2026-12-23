@@ -1,17 +1,8 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AFreeCamera: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Registers class AFreeCamera.
+// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
-
-class ACamera : public TObject {
-public:
-    virtual ~ACamera();
-    static TClass ms_oClass;
-};
+#include "game/ACamera.h"
 
 class AFreeCamera : public ACamera {
     TDECLARE_CLASS();
@@ -21,7 +12,7 @@ public:
 
     AFreeCamera() __asm__("fn_7F029EE0");
 
-    TUINT8 m_aUnk[0x30c];
+    TUINT8 m_aUnk300[0x10];
 };
 
 TClass *AFreeCamera::GetClass() const { return &ms_oClass; }

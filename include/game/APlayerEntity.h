@@ -117,6 +117,8 @@ public:
     virtual void Unk81();
     virtual TINT Unk82();
 
+    const TVector4 &GetPosition() const { return m_oMatrix.GetTranslation(); }
+
     TUINT8 m_aUnk04[0xC];
     TMatrix44 m_oMatrix; // 0x10
     TUINT8 m_aUnk50[0x20];

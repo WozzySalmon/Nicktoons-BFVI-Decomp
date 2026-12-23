@@ -60,6 +60,8 @@ public:
     // Does a probe result block the move?
     TBOOL IsBlocked(TINT a_eProbeResult);
 
+    TINT GetStaleFlags() const { return m_iStaleFlags; }
+
 private:
     ABaseEntity *GetEntity() const TSTRIPPED;
 

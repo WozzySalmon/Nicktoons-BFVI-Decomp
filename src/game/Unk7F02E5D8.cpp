@@ -4,21 +4,8 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TModelAnimInterface.h"
+#include "game/ACamera.h"
 #include "game/AModelInstance.h"
-
-class ACamera : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    ACamera() __asm__("__7ACamera");
-    virtual ~ACamera();
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
-    virtual void Unk7F029BF0() __asm__("fn_7F029BF0");
-    virtual TBOOL Unk7F029BF4() __asm__("fn_7F029BF4");
-    void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F029530");
-
-    TUINT8 m_aUnk[0x2fc];
-};
 
 class TModelSub44 {
 public:
