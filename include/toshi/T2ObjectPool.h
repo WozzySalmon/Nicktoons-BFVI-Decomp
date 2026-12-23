@@ -42,7 +42,7 @@ public:
     virtual void *Malloc(TUINT a_uiSize) { return GetObject(); }
     virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
     virtual void Free(void *a_pMem) { ReturnObject((UnusedObject *)a_pMem); }
-    virtual TBOOL CanAllocate(TUINT a_uiSize) const;
+    virtual TBOOL CanAllocate(TUINT a_uiSize) const { return m_pHead != TNULL; }
     virtual void *TryMalloc(TUINT a_uiSize)
     {
         if (HasFreeObjects())
@@ -65,11 +65,5 @@ private:
     TUINT m_uiObjectSize;      // 0x10
     void *m_pData;             // 0x14
 };
-
-template <class T>
-TBOOL T2DynamicObjectPool<T>::CanAllocate(TUINT a_uiSize) const
-{
-    return m_pHead != TNULL;
-}
 
 #endif

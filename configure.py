@@ -356,7 +356,7 @@ config.libs = [
             # Ported Toshi engine units and seeded game units (kept under game/Unk*.cpp until split/linked).
             Object(Matching, "game/Unk7F014BB4.cpp"),
             Object(Matching, "game/Unk7F0158A8.cpp"),
-            Object(NonMatching, "game/Unk7F01610C.cpp"),
+            Object(Matching, "game/Unk7F01610C.cpp"),
             Object(NonMatching, "game/Unk7F01C094.cpp"),
             Object(NonMatching, "game/Unk7F01C5A0.cpp"),
             Object(NonMatching, "game/Unk7F01C6B8.cpp"),

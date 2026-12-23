@@ -288,15 +288,6 @@ TBOOL ASoundManager::Unk7F0168C8(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-// The used size of the pools: the original has the three pools' GetUsedSize
-// before their other virtual functions, so a function of this file called them
-// directly, in this order.
-static TSTRIPPED TUINT ASoundManager_StrippedPoolUsage(ASoundManager *a_pManager)
-{
-    return a_pManager->m_oCommandPool.GetUsedSize() + a_pManager->m_oStreamPool.GetUsedSize() +
-           a_pManager->m_oPartPool.GetUsedSize();
-}
-
 // The linker left out some functions of this file; the constants of the
 // ASoundManager_Stripped functions are left of them.
 static TSTRIPPED TFLOAT ASoundManager_StrippedOne()
