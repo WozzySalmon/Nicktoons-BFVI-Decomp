@@ -85,7 +85,7 @@ void AT2TextureNode::Print()
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INTENSITY8A'\n");
         break;
     default:
-        TDebug_FinalPrintf("\tFormat Unknown!\n");
+        TDebug_FinalPrintf("\tFormat Unknown!'\n");
         break;
     }
 }

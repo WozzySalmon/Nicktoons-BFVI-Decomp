@@ -1,5 +1,6 @@
 // The sky.
 #include <new>
+#include "toshi/TEmptyName.h"
 #include "game/TUnk7F032FE4.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk80135134.h"

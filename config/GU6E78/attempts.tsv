@@ -10733,3 +10733,8 @@ __5AMesh	game/AMesh	7F0335C8	claude	2026-12-23	matched	from Unite and OpenToshi
 _._5AMesh	game/AMesh	7F03361C	claude	2026-12-23	matched	from Unite and OpenToshi
 Create__14ASkinShaderHAL	game/Unk7F037D68	7F037FB0	claude	2026-12-23	matched	from Unite and OpenToshi
 __16ASkinMaterialHAL	game/Unk7F037D68	7F038254	claude	2026-12-23	matched	from Unite and OpenToshi
+DestroyLibrary__22ATextureLibraryManagerP15ATextureLibrary	game/ATextureLibraryManager	7F031668	claude	2026-12-23	matched	from Unite
+__12TUnk7F032FE4	game/Unk7F032FE4	7F032FE4	claude	2026-12-23	matched	from Unite
+Create__12TUnk7F032FE4PCPCci	game/Unk7F032FE4	7F033020	claude	2026-12-23	matched	from Unite
+_._12TUnk7F032FE4	game/Unk7F032FE4	7F03313C	claude	2026-12-23	matched	from Unite
+Render__12TUnk7F032FE4	game/Unk7F032FE4	7F0331D8	claude	2026-12-23	matched	from Unite

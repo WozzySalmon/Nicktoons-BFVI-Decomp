@@ -558,7 +558,7 @@ config.libs = [
             Object(Matching, "game/TMatrixStack.cpp"),
             Object(Matching, "game/ARendererGC.cpp"),
             Object(NonMatching, "game/ATextureLibraryManager.cpp"),
-            Object(NonMatching, "game/AT2TextureNode.cpp"),
+            Object(Matching, "game/AT2TextureNode.cpp"),
             Object(Matching, "game/TUnk7F031BE0.cpp"),
             Object(Matching, "game/AXYZViewportManager.cpp"),
             Object(Matching, "game/Unk7F032660.cpp"),
