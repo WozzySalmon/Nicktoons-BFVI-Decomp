@@ -1,4 +1,6 @@
 // Unit 0x7F024474-0x7F029C54: ACamera, AModelInstance and helpers.
+#pragma implementation "ATRBResource.h"
+
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
@@ -9,6 +11,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "game/ACamera.h"
+#include "game/ATRBResource.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F027CFC.h"
 #include "game/TModelSub44.h"
@@ -159,37 +162,14 @@ void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
         m_pUnk54->Unk7F027C74();
 }
 
-class TUnk7F0284C4Base {
+class TUnk7F02854C : public ATRBResource {
 public:
-    ~TUnk7F0284C4Base() { m_iUnk00 = -1; }
-
-    TINT m_iUnk00; // 0x0
-};
-
-class TUnk7F0284C4 : public TUnk7F0284C4Base {
-public:
-    virtual ~TUnk7F0284C4()
-    {
-        if (m_iUnk15C)
-            m_oTTRB1C.Close();
-    }
-    virtual const TCHAR *Unk7F0285D4() = 0;
-
-    TString8 m_oStr04; // 0x4
-    TString8 m_oStr10; // 0x10
-    TTRB m_oTTRB1C;    // 0x1C
-    TINT m_iUnk15C;    // 0x15C
-    TINT m_iUnk160;    // 0x160
-    TINT m_iUnk164;    // 0x164
-};
-
-class TUnk7F02854C : public TUnk7F0284C4 {
-public:
+    TUnk7F02854C(const TCHAR *a_szName, const TCHAR *a_szPath) TSTRIPPED;
     virtual ~TUnk7F02854C() {}
-    virtual const TCHAR *Unk7F0285D4() __asm__("fn_7F0285D4");
+    virtual const TCHAR *GetExtension() __asm__("fn_7F0285D4");
 };
 
-const TCHAR *TUnk7F02854C::Unk7F0285D4()
+const TCHAR *TUnk7F02854C::GetExtension()
 {
     return "soundBreakpoints.trb";
 }

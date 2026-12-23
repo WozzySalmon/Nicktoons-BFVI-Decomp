@@ -37,7 +37,7 @@ public:
 
 class TUnk7F1648D0 {
 public:
-    void Load(const TCHAR *a_szFile, TUnk7F161E30 *a_pComp) __asm__("fn_7F164A04");
+    void Load(const TCHAR *a_szFile, TUnk7F161E30 *a_pComp) __asm__("Initialize__12TUnk7F1648D0PCcP21AEntityModelComponent");
 
     TUINT8 m_aUnk00[0x88];
 };

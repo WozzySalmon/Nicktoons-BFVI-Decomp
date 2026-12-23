@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 #include "game/ABaseEntity.h"
 
-void fn_7F165344(void *a_pObj) __asm__("fn_7F165344");
+void fn_7F165344(void *a_pObj) __asm__("SetVisible__12TUnk7F1648D0i");
 void fn_7F161F18(void *a_pObj) __asm__("SetTransform__21AEntityModelComponentRC9TMatrix44");
 void fn_7F0C2090(void *a_pObj, TBOOL a_bFlag) __asm__("fn_7F0C2090");
 

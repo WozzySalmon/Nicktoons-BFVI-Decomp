@@ -18,7 +18,7 @@
 #include "game/TUnk80135254.h"
 #include "game/TUnk80135530.h"
 #include "game/TUnk80135548.h"
-#include "game/TUnk80135550.h"
+#include "game/ATRBResourceFactory.h"
 #include "game/TUnk80135554.h"
 #include "game/TUnk8013559C.h"
 #include "game/TUnk801355B4.h"
@@ -54,7 +54,7 @@ void Unk7F0C6230()
 {
     // The level, in 16 m cells.
     const TFLOAT fMin = -1200.0f, fMax = 1200.0f;
-    new TUnk80135550();
+    new ATRBResourceFactory();
     new TUnk80135530();
     new TUnk80135120();
     new AAINetwork();
@@ -118,7 +118,7 @@ void Unk7F0C647C()
     delete lbl_8013552C;
     delete lbl_80135120;
     delete lbl_80135530;
-    delete TUnk80135550::ms_pSingleton;
+    delete ATRBResourceFactory::ms_pSingleton;
     delete lbl_801355B4;
     delete lbl_8013530C;
     delete lbl_801355BC;

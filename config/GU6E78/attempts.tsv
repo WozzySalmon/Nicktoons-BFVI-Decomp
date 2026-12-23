@@ -9336,7 +9336,7 @@ fn_7F07FF74	game/Unk7F07DE98	7F07FF74	claude	2026-12-23	matched	Direct call agai
 fn_7F080414	game/Unk7F07DE98	7F080414	claude	2026-12-23	matched	Direct call against inline helper decides whether a local's address is kept in a register
 fn_7F080D24	game/Unk7F07DE98	7F080D24	claude	2026-12-23	closer	578 vs 569 insns; see docs/units/Unk7F07DE98.md
 fn_7F0CB4CC	game/game/Unk7F0CB4CC	7F0CB4CC	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
-_._12TUnk80135550	game/game/Unk7F0CB4CC	7F0CB4E8	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
+_._19ATRBResourceFactory	game/game/Unk7F0CB4CC	7F0CB4E8	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
 fn_7F0CB598	game/game/Unk7F0CB4CC	7F0CB598	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
 fn_7F0CB650	game/game/Unk7F0CB4CC	7F0CB650	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
 fn_7F0CB69C	game/game/Unk7F0CB4CC	7F0CB69C	claude	2026-12-23	matched	whole unit written; TString8::GetBuffer() for the Load argument
@@ -10394,3 +10394,13 @@ _._13AVortexLookAt	game/AVortexLookAt	7F164730	claude	2026-12-23	matched	ported 
 ProcessParams__13AVortexLookAtP13AEntityParams	game/AVortexLookAt	7F16478C	claude	2026-12-23	matched	ported from OpenToshi and the asm
 Tick__22AFXBreakpointComponentf	game/Unk7F162774	7F162A64	claude	2026-12-23	parked	2 insns: free-slot loop's first load is lwz 0(r31) (index folded) and ours lwzx with j=0; loop forms, shared/outer index, inline helpers and the permuter (hint: index copied to an outer variable) tried
 Tick__22AFXBreakpointComponentf	game/Unk7F162774	7F162A64	claude	2026-12-23	matched	slot index in its own variable, set in the loop
+__12TUnk7F1648D0P11ABaseEntity	game/Unk7F1648D0	7F1648D0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._12TUnk7F1648D0	game/Unk7F1648D0	7F16495C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Initialize__12TUnk7F1648D0PCcP21AEntityModelComponent	game/Unk7F1648D0	7F164A04	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Tick__12TUnk7F1648D0f	game/Unk7F1648D0	7F164C68	claude	2026-12-23	matched	ported from OpenToshi and the asm
+TriggerBreakpoint__12TUnk7F1648D0PQ222AFXBreakpointComponent2FX	game/Unk7F1648D0	7F164FC0	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateBoneAttachedFX__12TUnk7F1648D0	game/Unk7F1648D0	7F1651F8	claude	2026-12-23	matched	ported from OpenToshi and the asm
+SetVisible__12TUnk7F1648D0i	game/Unk7F1648D0	7F165344	claude	2026-12-23	matched	ported from OpenToshi and the asm
+ComputeDecalMatrix__12TUnk7F1648D0R9TMatrix44	game/Unk7F1648D0	7F16540C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+_._12TUnk7F1656BC	game/Unk7F1648D0	7F1656BC	claude	2026-12-23	matched	ported from OpenToshi and the asm
+GetExtension__12TUnk7F1656BC	game/Unk7F1648D0	7F165744	claude	2026-12-23	matched	ported from OpenToshi and the asm
