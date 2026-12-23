@@ -3380,7 +3380,7 @@ game/Unk7F16995C.cpp:
 	.rodata     start:0x80073500 end:0x800739E0
 	.bss        start:0x800CFD50 end:0x800CFD90
 	.sdata      start:0x8013564C end:0x80135650 align:4
-	.sbss       start:0x8013630C end:0x80136334 align:4
+	.sbss       start:0x8013630C end:0x80136340 align:4
 
 game/Unk7F16C6FC.cpp:
 	.vmtext     start:0x7F16C6FC end:0x7F16DB28
