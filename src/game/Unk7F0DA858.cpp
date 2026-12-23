@@ -12,14 +12,14 @@ ASandGruntBehaviour::~ASandGruntBehaviour() {}
 
 TINT ASandGruntBehaviour::SelectIdleSchedule()
 {
-    if (((ASandGruntOwner *)m_pOwner)->m_iUnk1F4 == 0)
+    if (((ASandGrunt *)m_pOwner)->m_bHidden == TFALSE)
         return AEnemyBehaviour::SelectIdleSchedule();
     return AEnemySchedule::ENEMYSCHEDULE_Hidden;
 }
 
 TINT ASandGruntBehaviour::SelectAttackSchedule()
 {
-    if (((ASandGruntOwner *)m_pOwner)->m_iUnk1F4 == 0)
+    if (((ASandGrunt *)m_pOwner)->m_bHidden == TFALSE)
         return AEnemyBehaviour::SelectAttackSchedule();
     return AEnemySchedule::ENEMYSCHEDULE_Spawn;
 }

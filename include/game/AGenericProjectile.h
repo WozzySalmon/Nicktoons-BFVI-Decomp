@@ -34,6 +34,7 @@ public:
         a_rMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     }
 
+    void SetPosition(const TVector4 &a_rcVec) { m_vUnk20 = a_rcVec; }
     void SetVelocity(const TVector4 &a_rcVec) { m_vUnk30 = a_rcVec; }
     void SetUnk40(const TVector4 &a_rcVec) { m_vUnk40 = a_rcVec; }
     TObject *GetUnk08() const { return (TObject *)m_pUnk08; }

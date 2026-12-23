@@ -20,6 +20,8 @@ public:
     virtual void Unk08(void *a_pUnk) __asm__("fn_7F158E60");
     virtual void Unk09(void *a_pUnk) __asm__("fn_7F158E94");
 
+    // Takes it out of the game.
+    void Unk7F158C30() __asm__("fn_7F158C30");
     void Unk7F158C90(TBOOL a_bEnable) __asm__("fn_7F158C90");
 
     TUnk7F158A78Sub *m_pUnk2E0; // 0x2E0

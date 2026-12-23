@@ -51,9 +51,9 @@ public:
     TBOOL Unk7F0D9234();
     void Unk7F0D8B6C(TINT a_iState);
     void Unk7F0C2090(TINT a_iState) __asm__("fn_7F0C2090");
-    void Unk7F0DA12C(TINT a_iState) __asm__("fn_7F0DA12C");
-    void Unk7F0D9E14(TFLOAT a_fDeltaTime) __asm__("fn_7F0D9E14");
-    TBOOL Unk7F0D9E54() __asm__("fn_7F0D9E54");
+    void Unk7F0DA12C(TINT a_iState) __asm__("Unk7F0C29BC__10ASandGrunti");
+    void Unk7F0D9E14(TFLOAT a_fDeltaTime) __asm__("Unk7F0C210C__10ASandGruntf");
+    TBOOL Unk7F0D9E54() __asm__("IsInvulnerable__10ASandGrunt");
     TBOOL Unk7F0CE514(TFLOAT a_fValue) __asm__("UpdateIdleState__6AEnemyf");
 
     TUINT8 m_aUnk04[0x08];

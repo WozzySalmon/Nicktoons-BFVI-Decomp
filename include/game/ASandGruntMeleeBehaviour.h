@@ -3,6 +3,7 @@
 
 #include "game/AEnemyTypeData.h"
 #include "game/ASandGruntBehaviour.h"
+#include "game/ASandGruntMelee.h"
 
 // The data of an ASandGruntMelee.
 struct ASandGruntMeleeData : public AEnemyTypeData {
@@ -12,6 +13,7 @@ struct ASandGruntMeleeData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeMax; // 0x8C
     TFLOAT m_fAttackRangeOptimal; // 0x90
     TFLOAT m_fAttackRecoverTime; // 0x94
+    TFLOAT m_fAttackMinDot; // 0x98
 };
 
 // Its behaviour (code in game/Unk7F0DB674.cpp).

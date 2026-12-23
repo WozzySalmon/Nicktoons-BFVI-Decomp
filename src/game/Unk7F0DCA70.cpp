@@ -32,7 +32,7 @@ TBOOL ASandGruntMissileSchedule::StartTask(TINT a_eTask)
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, GetEnemy()->GetFleeRange(), TTRUE, TTRUE, TTRUE, TTRUE,
                                                 TVector4::VEC_ZERO) != 0)
             return TFALSE;
-        ((ASandGruntOwner *)m_pOwner)->Unk7F0DA53C(vPoint);
+        ((ASandGrunt *)m_pOwner)->SetTeleport(vPoint);
         return StartTask(TASK_Teleport);
     }
     case TASK_Reload:
@@ -48,7 +48,7 @@ void ASandGruntMissileSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
     case 2:
-        if (TVector4::VEC_ZERO.IsEqual(((ASandGruntOwner *)m_pOwner)->m_vTeleport) != TTRUE)
+        if (TVector4::VEC_ZERO.IsEqual(((ASandGrunt *)m_pOwner)->m_vTeleport) != TTRUE)
             ASandGruntSchedule::UpdateTask(TASK_Teleport, a_fDeltaTime);
         break;
     case TASK_Reload:

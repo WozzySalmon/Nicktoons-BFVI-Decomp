@@ -44,11 +44,11 @@ TBOOL ASandGruntSchedule::StartTask(TINT a_eTask)
                                                                                      TNULL, 0, 0);
             return TTRUE;
         }
-        if (((ASandGruntOwner *)m_pOwner)->Unk7F0DA534() &&
+        if (((ASandGrunt *)m_pOwner)->CanTeleport() &&
             m_pEnemyBehaviour->m_iSurroundResult == 2) {
             m_pNavigator->ClearGoal(TTRUE);
             CancelPathBuildJob();
-            if (((ASandGruntOwner *)m_pOwner)->Unk7F0DA53C(vPoint))
+            if (((ASandGrunt *)m_pOwner)->SetTeleport(vPoint))
                 return StartTask(TASK_Teleport);
         }
         return TFALSE;
@@ -72,7 +72,7 @@ void ASandGruntSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     case 8:
-        if (TVector4::VEC_ZERO.IsEqual(((ASandGruntOwner *)m_pOwner)->m_vTeleport) != TTRUE)
+        if (TVector4::VEC_ZERO.IsEqual(((ASandGrunt *)m_pOwner)->m_vTeleport) != TTRUE)
             UpdateTask(TASK_Teleport, a_fDeltaTime);
         else
             AEnemySchedule::UpdateTask(8, a_fDeltaTime);
@@ -85,8 +85,8 @@ void ASandGruntSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 
 void ASandGruntSchedule::HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rcGoal)
 {
-    if (a_eTask == 8 && ((ASandGruntOwner *)m_pOwner)->Unk7F0DA534()) {
-        if (((ASandGruntOwner *)m_pOwner)->Unk7F0DA53C(a_rcGoal))
+    if (a_eTask == 8 && ((ASandGrunt *)m_pOwner)->CanTeleport()) {
+        if (((ASandGrunt *)m_pOwner)->SetTeleport(a_rcGoal))
             StartTask(TASK_Teleport);
         else
             OnTaskFailed(8);
@@ -98,7 +98,7 @@ void ASandGruntSchedule::HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &
 void ASandGruntSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     if (a_eTask == 28)
-        ((ASandGruntOwner *)m_pOwner)->m_iUnk1F4 = 0;
+        ((ASandGrunt *)m_pOwner)->m_bHidden = TFALSE;
     AEnemySchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
 }
 

@@ -3,6 +3,7 @@
 
 #include "game/AEnemyTypeData.h"
 #include "game/ASandGruntBehaviour.h"
+#include "game/ASandGruntMissile.h"
 
 // The data of an ASandGruntMissile.
 struct ASandGruntMissileData : public AEnemyTypeData {
@@ -12,6 +13,8 @@ struct ASandGruntMissileData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeMax; // 0x8C
     TFLOAT m_fAttackRangeOptimal; // 0x90
     TFLOAT m_fAttackRecoverTime; // 0x94
+    TUINT8 m_aUnk98[0x4];
+    TFLOAT m_fProjectileSpeed; // 0x9C
 };
 
 // Its behaviour (code in game/Unk7F0DC700.cpp).

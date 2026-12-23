@@ -33,7 +33,7 @@ public:
 class ASandGruntMissile : public TObject {
 public:
     virtual ~ASandGruntMissile();
-    ASandGruntMissile() __asm__("fn_7F0DBAA0");
+    ASandGruntMissile() __asm__("__17ASandGruntMissile");
     void Unk7F0CC740() __asm__("Unk7F0C211C__6AEnemy");
     void Unk7F0CC7D0() __asm__("Unk7F0C27F8__6AEnemy");
     static TClass ms_oClass;
@@ -47,8 +47,8 @@ public:
 
     AVolcanicGruntMissile();
 
-    virtual void UnkSlot03() __asm__("fn_7F0DBCD0");
-    virtual void UnkSlot04() __asm__("Unk7F0CCCF0__17ASandGruntMissilei");
+    virtual void UnkSlot03() __asm__("Unk7F0C210C__17ASandGruntMissilef");
+    virtual void UnkSlot04() __asm__("Unk7F0C27F0__17ASandGruntMissilei");
     virtual void Unk7F0E0FAC();
     virtual void UnkSlot06() __asm__("Unk7F0C27F4__6AEnemy");
     virtual void UnkSlot07() __asm__("Destroy__11ABaseEntity");
@@ -78,8 +78,8 @@ public:
     virtual void UnkSlot31() __asm__("Unk7F0C29AC__6AEnemy");
     virtual void UnkSlot32() __asm__("Unk7F0C29B4__6AEnemy");
     virtual void UnkSlot33() __asm__("fn_7F0C22DC");
-    virtual void UnkSlot34() __asm__("fn_7F0DA12C");
-    virtual void UnkSlot35() __asm__("fn_7F0DBE88");
+    virtual void UnkSlot34() __asm__("Unk7F0C29BC__10ASandGrunti");
+    virtual void UnkSlot35() __asm__("Unk7F0C29C0__17ASandGruntMissilei");
     virtual void UnkSlot36() __asm__("fn_7F0CC408");
     virtual TUINT32 Unk7F0E1158();
     virtual void UnkSlot38() __asm__("Unk7F0C49F0__11ACharEntity");
@@ -89,7 +89,7 @@ public:
     virtual TFLOAT Unk7F0E1178();
     virtual TFLOAT Unk7F0E1188();
     virtual void UnkSlot44() __asm__("GetFleeRange__6AEnemy");
-    virtual void UnkSlot45() __asm__("fn_7F0DBF74");
+    virtual void UnkSlot45() __asm__("StartStatesForTask__17ASandGruntMissilei");
     virtual void UnkSlot46() __asm__("Unk7F0C4A4C__11ACharEntity");
     virtual void UnkSlot47() __asm__("HandleTaskFailed__11ACharEntityi");
     virtual void UnkSlot48() __asm__("HandleTaskFinished__11ACharEntityii");
@@ -103,31 +103,31 @@ public:
     virtual void UnkSlot56() __asm__("fn_7F0C3440");
     virtual void UnkSlot57() __asm__("CanHit__6AEnemyP11ABaseEntity");
     virtual void UnkSlot58() __asm__("fn_7F0C3174");
-    virtual void UnkSlot59() __asm__("fn_7F0DBFB8");
+    virtual void UnkSlot59() __asm__("UpdateCurrentStateTask__17ASandGruntMissilef");
     virtual void UnkSlot60() __asm__("UpdateFacing__6AEnemyf");
     virtual void UnkSlot61() __asm__("fn_7F0C3F20");
     virtual void UnkSlot62() __asm__("fn_7F0C3F50");
     virtual void UnkSlot63() __asm__("UpdateKnock__6AEnemyf");
     virtual TFLOAT Unk7F0E11C8();
     virtual void UnkSlot65() __asm__("Unk7F0C4A94__11ACharEntity");
-    virtual void UnkSlot66() __asm__("fn_7F0DBFEC");
-    virtual void UnkSlot67() __asm__("Unk7F0CE514__17ASandGruntMissilef");
+    virtual void UnkSlot66() __asm__("InitIdleState__17ASandGruntMissile");
+    virtual void UnkSlot67() __asm__("UpdateIdleState__17ASandGruntMissilef");
     virtual void UnkSlot68() __asm__("InitFidgetState__6AEnemy");
     virtual void UnkSlot69() __asm__("UpdateFidgetState__6AEnemyf");
     virtual void UnkSlot70() __asm__("InitMoveState__6AEnemy");
     virtual void UnkSlot71() __asm__("UpdateMoveState__6AEnemyf");
-    virtual void UnkSlot72() __asm__("Unk7F0DC0D0__17ASandGruntMissile");
-    virtual void UnkSlot73() __asm__("Unk7F0C4AC0__17ASandGruntMissile");
-    virtual void UnkSlot74() __asm__("fn_7F0DC1B4");
+    virtual void UnkSlot72() __asm__("InitAttackState__17ASandGruntMissile");
+    virtual void UnkSlot73() __asm__("UpdateAttackState__17ASandGruntMissilef");
+    virtual void UnkSlot74() __asm__("InitRecoilState__17ASandGruntMissile");
     virtual void UnkSlot75() __asm__("fn_7F0C33BC");
     virtual void UnkSlot76() __asm__("Unk7F0C4AC8__11ACharEntity");
     virtual void UnkSlot77() __asm__("Unk7F0C4ACC__11ACharEntity");
     virtual void UnkSlot78() __asm__("InitDeathState__6AEnemy");
     virtual void UnkSlot79() __asm__("UpdateDeathState__6AEnemyf");
     virtual TINT Unk7F0E128C() { return 8; }
-    virtual void UnkSlot81() __asm__("Unk7F0D9D4C__10ASandGruntPvi");
-    virtual void UnkSlot82() __asm__("fn_7F0D9E54");
-    virtual void UnkSlot83() __asm__("Unk7F0CE208__17ASandGruntMissilePv");
+    virtual void UnkSlot81() __asm__("SetActive__10ASandGruntii");
+    virtual void UnkSlot82() __asm__("IsInvulnerable__10ASandGrunt");
+    virtual void UnkSlot83() __asm__("OnDeath__17ASandGruntMissileRC15AEntityIOPacket");
     virtual void UnkSlot84() __asm__("Unk85__6AEnemy");
     virtual TUINT32 Unk7F0E11A8();
     virtual TFLOAT Unk7F0E11E0();
@@ -143,8 +143,8 @@ public:
     virtual void UnkSlot96() __asm__("UpdateTask12State__6AEnemyf");
     virtual void UnkSlot97() __asm__("InitTask31State__6AEnemy");
     virtual void UnkSlot98() __asm__("UpdateTask31State__6AEnemyf");
-    virtual void UnkSlot99() __asm__("Unk7F0DA24C__10ASandGrunt");
-    virtual void UnkSlot100() __asm__("Unk7F0DA270__10ASandGrunt");
+    virtual void UnkSlot99() __asm__("InitTask28State__10ASandGrunt");
+    virtual void UnkSlot100() __asm__("UpdateTask28State__10ASandGruntf");
     virtual void UnkSlot101() __asm__("InitTask34State__6AEnemy");
     virtual void UnkSlot102() __asm__("UpdateTask34State__6AEnemyf");
     virtual void UnkSlot103() __asm__("Unk104__6AEnemyf");
@@ -162,13 +162,13 @@ public:
     virtual void UnkSlot115() __asm__("CanPlayFallSchedule__6AEnemy");
     virtual void UnkSlot116() __asm__("Unk117__6AEnemyR8TVector4i");
     virtual void UnkSlot117() __asm__("Unk118__6AEnemy");
-    virtual void UnkSlot118() __asm__("Unk7F0DA350__10ASandGrunt");
-    virtual void UnkSlot119() __asm__("Unk7F0DA374__10ASandGrunt");
-    virtual void UnkSlot120() __asm__("Unk7F0DA73C__10ASandGrunt");
-    virtual void UnkSlot121() __asm__("Unk7F0DA7F8__10ASandGrunt");
+    virtual void UnkSlot118() __asm__("InitTeleportState__10ASandGrunt");
+    virtual void UnkSlot119() __asm__("UpdateTeleportState__10ASandGruntf");
+    virtual void UnkSlot120() __asm__("InitHiddenState__10ASandGrunt");
+    virtual void UnkSlot121() __asm__("UpdateHiddenState__10ASandGruntf");
     virtual TINT Unk7F0E11D8();
     virtual void Unk7F0E1110();
-    virtual void UnkSlot124() __asm__("fn_7F0DC2A0");
+    virtual void UnkSlot124() __asm__("ThrowProjectile__17ASandGruntMissile");
 
     TUINT8 m_aUnk00[0x74];
     TGruntMissileInner *m_pInner;
