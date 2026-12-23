@@ -12158,3 +12158,35 @@ _._12TUnk7F0909E0	game/Unk7F090298	7F0909E0	claude	2026-12-23	matched	Written fr
 fn_7F090A14	game/Unk7F090298	7F090A14	claude	2026-12-23	matched	Written from OpenBarnyard's terrain source
 _._12TUnk7F08C21C	game/Unk7F08C21C	7F08C21C	claude	2026-12-23	matched	Written from scratch
 Tick__12TUnk7F08C21Cf	game/Unk7F08C21C	7F08C310	claude	2026-12-23	matched	Written from scratch
+_._15ATerrainSection	game/Unk7F08C314	7F08E990	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Transform__7FrustumRC7FrustumRC9TMatrix44	game/Unk7F1820B0	7F1820E0	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+InitReduce__7Frustum	game/Unk7F1820B0	7F18213C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+IntersectSphereReduce__7FrustumRC7TSphere	game/Unk7F1820B0	7F182170	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+CreatePortalFrustum__FR7FrustumRC7CullBoxRC9TMatrix44	game/Unk7F1820B0	7F18224C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+__9AWorldVis	game/Unk7F1820B0	7F18239C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+_._9AWorldVis	game/Unk7F1820B0	7F1823D4	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Create__9AWorldVisP5World	game/Unk7F1820B0	7F182414	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Destroy__9AWorldVis	game/Unk7F1820B0	7F182468	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Reset__9AWorldVis	game/Unk7F1820B0	7F1824AC	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Build__9AWorldVisRC9TMatrix44T1i	game/Unk7F1820B0	7F182504	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Build__9AWorldVisRC9TMatrix44T1iRC7CullBox	game/Unk7F1820B0	7F182690	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+RenderLeafNodeIntersect__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182B78	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+RenderLeafNode__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182C44	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+RenderTreeIntersectNonRecurse__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182CC4	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Render__9AWorldVisRC9TMatrix44T1	game/Unk7F1820B0	7F182E8C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+_._15ATerrainSection	game/Unk7F08C314	7F08E990	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Transform__7FrustumRC7FrustumRC9TMatrix44	game/Unk7F1820B0	7F1820E0	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+InitReduce__7Frustum	game/Unk7F1820B0	7F18213C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+IntersectSphereReduce__7FrustumRC7TSphere	game/Unk7F1820B0	7F182170	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+CreatePortalFrustum__FR7FrustumRC7CullBoxRC9TMatrix44	game/Unk7F1820B0	7F18224C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+__9AWorldVis	game/Unk7F1820B0	7F18239C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+_._9AWorldVis	game/Unk7F1820B0	7F1823D4	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Create__9AWorldVisP5World	game/Unk7F1820B0	7F182414	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Destroy__9AWorldVis	game/Unk7F1820B0	7F182468	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Reset__9AWorldVis	game/Unk7F1820B0	7F1824AC	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Build__9AWorldVisRC9TMatrix44T1i	game/Unk7F1820B0	7F182504	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Build__9AWorldVisRC9TMatrix44T1iRC7CullBox	game/Unk7F1820B0	7F182690	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+RenderLeafNodeIntersect__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182B78	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+RenderLeafNode__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182C44	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+RenderTreeIntersectNonRecurse__9AWorldVisP24CellSphereTreeBranchNodeP10RenderData	game/Unk7F1820B0	7F182CC4	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
+Render__9AWorldVisRC9TMatrix44T1	game/Unk7F1820B0	7F182E8C	claude	2026-12-23	matched	matched: OpenBarnyard AWorldVis; T2Array for settings, inline RenderTree, unused flag
