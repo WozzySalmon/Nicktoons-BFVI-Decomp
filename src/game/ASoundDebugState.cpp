@@ -40,15 +40,17 @@ void fn_7F013B88() __asm__("fn_7F013B88");
 // Whether the sounds of a model's animations are loaded.
 void fn_7F027BC0(TUnk7F027CFC *a_pSounds) __asm__("fn_7F027BC0");
 
-TUnk7F013A94::TUnk7F013A94()
-    : m_cvShowSounds("show_sound_status", false)
+// The linker left the constructor out; its console variable's name and two
+// numbers are left (what the numbers were for is a guess).
+static const TCHAR *UnkStripped0(TUnk7F013A94 *a_pList) TSTRIPPED;
+static const TCHAR *UnkStripped0(TUnk7F013A94 *a_pList)
 {
-    m_oList.GetTransform().SetTranslation(10.0f, 10.0f);
+    a_pList->m_oList.GetTransform().SetTranslation(10.0f, 10.0f);
+    return "show_sound_status";
 }
 
-// Another function that was left out: only its 10 is left.
-static TFLOAT UnkStripped0() TSTRIPPED;
-static TFLOAT UnkStripped0()
+static TFLOAT UnkStripped1() TSTRIPPED;
+static TFLOAT UnkStripped1()
 {
     return 10.0f;
 }
@@ -325,8 +327,8 @@ void ASoundDebugState::OnInsertion()
 }
 
 // The linker left this one out too.
-static TFLOAT UnkStripped1() TSTRIPPED;
-static TFLOAT UnkStripped1()
+static TFLOAT UnkStripped2() TSTRIPPED;
+static TFLOAT UnkStripped2()
 {
     return -1.0f;
 }

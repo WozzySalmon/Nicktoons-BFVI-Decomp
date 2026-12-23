@@ -4,15 +4,10 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
+#include "game/TUnk7F013714.h"
 #include "game/TUnk7F069E78.h"
 #include "game/AFXCompositionInstance.h"
 
-class TUnk7F013714 {
-public:
-    const TCHAR *Unk7F013948(const TCHAR *a_szName) __asm__("fn_7F013948");
-};
-
-extern TUnk7F013714 *lbl_801350C8;
 TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
 
 class AProp {
@@ -93,12 +88,12 @@ void APropGenerator::Unk7F136998(void *a_pProps)
         pProps->Unk7F0C910C(&pStr, "ExplosionFX");
         if (TStringManager::String8Length(pStr) != 0)
             m_oUnk180.Initialize(pStr);
-        m_iUnk320 = fn_7F0158A8(lbl_801350C8->Unk7F013948(pStr));
+        m_iUnk320 = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(pStr));
     }
     pProps->Unk7F0C910C(&pStr, "ImpactFX");
     if (TStringManager::String8Length(pStr) != 0)
         m_oUnk250.Initialize(pStr);
-    m_iUnk324 = fn_7F0158A8(lbl_801350C8->Unk7F013948(pStr));
+    m_iUnk324 = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(pStr));
     pProps->Unk7F0C8E44(&m_fUnk168, "DelayRespawn");
     if (!(m_fUnk168 >= 0.0f))
         m_iUnk144 = 0;

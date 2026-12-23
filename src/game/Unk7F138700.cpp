@@ -3,16 +3,12 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TStringManager.h"
+#include "game/TUnk7F013714.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropCoconuke.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F11B5E0.h"
 #include "game/TUnk7F13509CData.h"
-
-class TUnk7F013714 {
-public:
-    const TCHAR *Unk7F013948(const TCHAR *a_szName) __asm__("fn_7F013948");
-};
 
 // What an entity that can be aimed at has.
 class TUnk7F07A63C {
@@ -27,7 +23,6 @@ public:
     void Unk7F07A6D0(TUnk7F07A63C *a_pUnk) __asm__("fn_7F07A6D0");
 };
 
-extern TUnk7F013714 *lbl_801350C8 __asm__("lbl_801350C8");
 extern TUnk7F07A63COwner *lbl_80135250 __asm__("lbl_80135250");
 
 TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
@@ -64,7 +59,7 @@ void APropCoconuke::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
         m_oEffect.Initialize(szEffect);
         m_bHasEffect = TTRUE;
     }
-    m_iSoundID = fn_7F0158A8(lbl_801350C8->Unk7F013948(szEffect));
+    m_iSoundID = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
     if (m_iSoundID == -1)
         m_iSoundID = 84;
 }
