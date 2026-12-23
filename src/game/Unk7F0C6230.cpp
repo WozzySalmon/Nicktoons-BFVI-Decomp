@@ -38,10 +38,10 @@ void Unk7F0FF248() __asm__("fn_7F0FF248");
 void Unk7F0FF398() __asm__("fn_7F0FF398");
 void Unk7F11FED8() __asm__("fn_7F11FED8");
 void Unk7F11FF30() __asm__("fn_7F11FF30");
-void Unk7F12D188() __asm__("fn_7F12D188");
-void Unk7F12D1E0() __asm__("fn_7F12D1E0");
-void Unk7F136094() __asm__("fn_7F136094");
-void Unk7F1360FC() __asm__("fn_7F1360FC");
+void Unk7F12D188() __asm__("InitialiseStatic__13APropWindZone");
+void Unk7F12D1E0() __asm__("DeinitialiseStatic__13APropWindZone");
+void Unk7F136094() __asm__("InitialiseStatic__14APropFXSurface");
+void Unk7F1360FC() __asm__("DeinitialiseStatic__14APropFXSurface");
 
 extern TINT lbl_80135310 __asm__("lbl_80135310");
 extern TINT lbl_80135314 __asm__("lbl_80135314");

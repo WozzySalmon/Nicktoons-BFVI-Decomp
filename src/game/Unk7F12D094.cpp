@@ -1,27 +1,251 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class APropWindZone: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F12D094-0x7F12E2AC: APropWindZone, a box with wind.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/AInvisibleEntity.h"
+#include "game/AEntityIOPacket.h"
+#include "game/APlayerEntity.h"
+#include "game/APropWindZone.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F1636E4.h"
+#include "toshi/TMemory.h"
+#include "toshi/TVector3.h"
 
-class APropWindZone {
-    TDECLARE_CLASS();
+extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 
-public:
-    APropWindZone() __asm__("fn_7F12D104");
+TDEFINE_CLASS(APropWindZone, AInvisibleEntity, 0x10000, 16);
+T2DList<APropWindZone::Victim> APropWindZone::ms_oFreeVictims;
 
-    TUINT8 m_aUnk[0xcc];
-};
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropWindZone_StrippedZero()
+{
+    return 0.0f;
+}
 
-TClass *APropWindZone::GetClass() const { return &ms_oClass; }
-TObject *APropWindZone::CreateTObject() { return (TObject *)new APropWindZone(); }
-TObject *APropWindZone::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropWindZone(); }
-void APropWindZone::InitialiseClass() {}
-void APropWindZone::DeinitialiseClass() {}
-TClass APropWindZone::ms_oClass("APropWindZone", &AInvisibleEntity::ms_oClass, APropWindZone::CreateTObject, APropWindZone::CreateTObjectInPlace,
-                       APropWindZone::InitialiseClass, APropWindZone::DeinitialiseClass, 0x10000,
-                       sizeof(APropWindZone), 16);
+APropWindZone::APropWindZone()
+    : m_iType(1), m_bWindOn(TTRUE), m_bBlowing(TTRUE), m_fOnDuration(-1.0f), m_fOffDuration(0.0f)
+{
+}
+
+inline void APropWindZone::AddFreeVictims()
+{
+    for (TINT i = 0; i < NUM_VICTIMS; i++)
+        ms_oFreeVictims.PushBack(new Victim());
+}
+
+void APropWindZone::InitialiseStatic()
+{
+    AddFreeVictims();
+}
+
+void APropWindZone::DeinitialiseStatic()
+{
+    ms_oFreeVictims.DeleteAll();
+}
+
+APropWindZone::~APropWindZone()
+{
+    while (!m_oVictims.IsEmpty())
+        ms_oFreeVictims.PushBack(m_oVictims.PopBack());
+}
+
+void APropWindZone::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    AInvisibleEntity::Unk7F0C23A4(a_pProperties);
+    TUnk7F0CB7D4::Unk7F0C23A4(a_pProperties);
+    TINT iType;
+    a_pProperties->Unk7F0C8D90(&iType, "Type");
+    m_iType = iType;
+    a_pProperties->Unk7F0C8EF8(&m_bWindOn, "WindOn");
+    a_pProperties->Unk7F0C8E44(&m_fOnDuration, "OnDuration");
+    a_pProperties->Unk7F0C8E44(&m_fOffDuration, "OffDuration");
+}
+
+void APropWindZone::Unk7F0C27F4()
+{
+    TUnk7F0CB7D4::Unk7F0C27F4();
+}
+
+void APropWindZone::Unk7F0C2838(const TVector4 &a_rcPosition)
+{
+    AInvisibleEntity::Unk7F0C2838(a_rcPosition);
+    TVector4 vOffset;
+    vOffset.Set(GetTransform().AsBasisVector3(BASISVECTOR_UP) * Unk7F0C2974()->m_vHalfSize.y);
+    m_pCollision->SetCenter(a_rcPosition - vOffset);
+}
+
+TVector4 APropWindZone::Unk7F0C29C4()
+{
+    if (m_pCollision)
+        return m_pCollision->m_vCenter;
+    return AInvisibleEntity::Unk7F0C29C4();
+}
+
+void APropWindZone::Unk7F0C289C(const TMatrix44 &a_rcMatrix)
+{
+    AInvisibleEntity::Unk7F0C289C(a_rcMatrix);
+    if (m_pCollision->IsOriented()) {
+        TMatrix44 oMatrix = a_rcMatrix;
+        oMatrix.SetTranslation3(0.0f, 0.0f, 0.0f);
+        m_pCollision->SetMatrix(oMatrix);
+    }
+}
+
+void APropWindZone::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    if (m_bWindOn && m_fOnDuration > 0.0f) {
+        m_fTimer -= a_fDeltaTime;
+        if (m_fTimer <= 0.0f) {
+            m_bBlowing ^= 1;
+            m_fTimer = m_bBlowing ? m_fOnDuration : m_fOffDuration;
+            Unk7F0CBAC4(this);
+        }
+    }
+    if (!m_oVictims.IsEmpty()) {
+        T2DList<Victim>::Iterator it = m_oVictims.Begin();
+        while (it != m_oVictims.End()) {
+            Victim *pVictim = it;
+            ++it;
+            if (!pVictim->m_bTouched) {
+                pVictim->Remove();
+                ms_oFreeVictims.PushBack(pVictim);
+            } else {
+                pVictim->m_bTouched = TFALSE;
+                pVictim->m_vWind += GetTransform().AsBasisVector4(BASISVECTOR_FORWARD) * a_fDeltaTime * GetAcceleration(GetWindType(pVictim->m_pPlayer));
+                pVictim->m_vWind.ClampLength(GetMaxSpeed(GetWindType(pVictim->m_pPlayer)));
+            }
+        }
+    }
+    AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
+}
+
+void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 == 1) {
+        SetWindOn(m_bWindOn ^ 1);
+    } else if (a_rcPacket.m_iUnk0 == 3) {
+        if (m_bWindOn && m_bBlowing) {
+            if (a_pCaller->GetFlags() & 0x10) {
+                Wind oWind;
+                Wind *pWind = &oWind;
+                TVector4 vForward;
+                vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+                TVector4 vPlayer = a_pCaller->GetPosition() - Unk7F0C29C4();
+                oWind.m_bAtEnd = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD).Unk7F299154(vPlayer) > GetHalfSize().z - 1.0f;
+                AEntityIOPacket oPacket(26, pWind);
+                a_pCaller->HandleEntityIO(this, oPacket);
+            } else if (a_pCaller->IsFlagged(0x20)) {
+                const TVector4 &rcPosition = *(const TVector4 *)a_rcPacket.m_pUnk4;
+                TVector4 vDirection;
+                vDirection = a_pCaller->GetPosition() - GetPosition();
+                vDirection.NormaliseXZ();
+                TUnk7F1636E4 oHit(0, rcPosition, 0, 3, vDirection, 0);
+                AEntityIOPacket oPacket(7, &oHit);
+                a_pCaller->HandleEntityIO(this, oPacket);
+            }
+        }
+    } else if (a_rcPacket.m_iUnk0 == 11) {
+        SetWindOn(TFALSE);
+    }
+}
+
+void APropWindZone::SetWindOn(TBOOL a_bOn)
+{
+    if (m_bWindOn != a_bOn) {
+        Unk7F0CBAC4(this);
+        m_bWindOn = a_bOn;
+    }
+    if (m_bWindOn) {
+        m_bBlowing = TTRUE;
+        m_fTimer = m_fOnDuration;
+    }
+}
+
+TVector4 APropWindZone::Unk7F0C293C(void *a_pUnk, ABaseEntity *a_pEntity)
+{
+    if ((a_pEntity->GetFlags() & 0x10) && m_bWindOn == TTRUE && m_bBlowing == TTRUE) {
+        Victim *pVictim = TNULL;
+        T2DList<Victim>::Iterator it = m_oVictims.Begin();
+        T2DList<Victim>::Iterator itEnd = m_oVictims.End();
+        for (; it != itEnd; ++it) {
+            if (a_pEntity->m_iUnk0E == it->m_pPlayer->m_iUnk0E) {
+                pVictim = it;
+                pVictim->m_bTouched = TTRUE;
+                break;
+            }
+        }
+        if (!pVictim) {
+            if (ms_oFreeVictims.IsEmpty())
+                AddFreeVictims();
+            pVictim = ms_oFreeVictims.PopBack();
+            pVictim->m_bTouched = TTRUE;
+            pVictim->m_pPlayer = (APlayerEntity *)a_pEntity;
+            pVictim->m_vWind = TVector4::VEC_ZERO;
+            m_oVictims.PushBack(pVictim);
+        }
+        if (pVictim->m_pPlayer->Unk89(pVictim->m_pPlayer->m_iUnk0C) || pVictim->m_pPlayer->IsInUnk94State()) {
+            pVictim->m_bTouched = TFALSE;
+            return TVector4(0.0f, -0.1f, 0.0f, 1.0f);
+        }
+        if (pVictim->m_pPlayer->GetMotor()->IsOnGround(g_fOnGroundTime) &&
+            (GetWindType(pVictim->m_pPlayer) == 0 || pVictim->m_vWind.y + pVictim->m_fLastSpeedY > 0.0f))
+            pVictim->m_vWind.y = 0.0f;
+        {
+            TVector4 vVelocity = pVictim->m_pPlayer->GetMotor()->GetVelocity();
+            if (vVelocity.y < 0.0f) {
+                pVictim->m_vWind.y = vVelocity.y;
+                vVelocity.y = 0.0f;
+                pVictim->m_pPlayer->GetMotor()->SetVelocity(vVelocity);
+            }
+        }
+        TFLOAT fAlong = TVector4::DotProduct3(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD), a_pEntity->GetPosition() - Unk7F0C29C4());
+        TFLOAT fMaxSpeed = GetMaxSpeed(GetWindType(pVictim->m_pPlayer));
+        if (fAlong > GetHalfSize().z - 1.0f && pVictim->m_pPlayer->GetMotor()->m_fTerminalVelocity < fMaxSpeed) {
+            // It gets slower towards the end.
+            pVictim->m_vWind.ClampLength(fMaxSpeed - (fMaxSpeed - pVictim->m_pPlayer->GetMotor()->m_fTerminalVelocity) * (1.0f - (GetHalfSize().z - fAlong)));
+        }
+        pVictim->m_fLastSpeedY = pVictim->m_pPlayer->GetMotor()->GetVelocity().y;
+        return pVictim->m_vWind;
+    }
+    return TVector4::VEC_ZERO;
+}
+
+TINT APropWindZone::GetWindType(APlayerEntity *a_pPlayer)
+{
+    TBOOL bUnk = TTRUE;
+    if (!(a_pPlayer->m_uiFlags1BC & 0x1000))
+        bUnk = TFALSE;
+    if (bUnk)
+        return 1;
+    return m_iType;
+}
+
+TFLOAT APropWindZone::GetAcceleration(TINT a_iType)
+{
+    switch (a_iType) {
+    case 1:
+        return GetData()->m_fAcceleration1;
+    case 0:
+        return GetData()->m_fAcceleration0;
+    default:
+        return 0.0f;
+    }
+}
+
+TFLOAT APropWindZone::GetMaxSpeed(TINT a_iType)
+{
+    switch (a_iType) {
+    case 1:
+        return GetData()->m_fMaxSpeed1;
+    case 0:
+        return GetData()->m_fMaxSpeed0;
+    default:
+        return 0.0f;
+    }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropWindZone_Stripped()
+{
+    return -1.0f;
+}

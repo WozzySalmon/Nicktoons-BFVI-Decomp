@@ -215,6 +215,12 @@ public:
     }
     TVector3 &GetTranslation3() { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
     const TVector3 &GetTranslation3() const { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
+    void SetTranslation3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+    {
+        m_f41 = a_fX;
+        m_f42 = a_fY;
+        m_f43 = a_fZ;
+    }
     void SetTranslation3(const TVector3 &a_rTranslation) { GetTranslation3() = a_rTranslation; }
 
     TFLOAT m_f11, m_f12, m_f13, m_f14; // 0x0

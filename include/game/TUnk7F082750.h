@@ -41,6 +41,7 @@ public:
     void Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
         __asm__("fn_7F083C38");
     TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083D00");
+    const TVector4 &GetCenter() const TSTRIPPED;
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
     // The half size of the box around it.
@@ -84,6 +85,11 @@ public:
     TVector4 m_vMin;       // 0xA0: the box around it in the world
     TVector4 m_vMax;       // 0xB0
 };
+
+inline const TVector4 &TUnk7F082750::GetCenter() const
+{
+    return m_vCenter;
+}
 
 inline const TVector4 &TUnk7F082750::GetHalfSize() const
 {

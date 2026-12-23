@@ -16,6 +16,11 @@ public:
         TUINT8 m_aUnk00[0x68];
         TINT m_iUnk68;
         TINT m_iUnk6C;
+        TUINT8 m_aUnk70[0x24];
+        TINT m_iUnk94; // 0x94 to 0xA0: in these the wind doesn't move it
+        TINT m_iUnk98;
+        TINT m_iUnk9C;
+        TINT m_iUnkA0;
     };
 
     struct TUnk101 {
@@ -59,7 +64,8 @@ public:
     virtual TINT Unk86();
     virtual void Unk87(TBOOL a_bUnk);
     virtual void Unk88();
-    virtual void Unk89();
+    // Whether the wind can't move it in this state.
+    virtual TBOOL Unk89(TINT a_iState);
     virtual void Unk90();
     virtual void Unk91();
     // The texture section of its icon (TUnk7F0785C0).
@@ -79,6 +85,7 @@ public:
 
     // Is it in one of the two states where enemies see it all the time?
     TBOOL IsInUnk68State() TSTRIPPED;
+    TBOOL IsInUnk94State() TSTRIPPED;
     TBOOL IsInUnk101State() TSTRIPPED;
     void Unk7F10B9E8() __asm__("fn_7F10B9E8");
     // Something else moves it from now on (APropWalkTo).
@@ -89,7 +96,9 @@ public:
 
     TUINT8 m_aUnk170[0x40];
     TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its entry of the score display
-    TUINT8 m_aUnk1B4[0x3C];
+    TUINT8 m_aUnk1B4[0x8];
+    TUINT m_uiFlags1BC;          // 0x1BC: 0x1000 for the light ones in the wind?
+    TUINT8 m_aUnk1C0[0x30];
     TVector4 m_vRespawnPoint;   // 0x1F0
     TINT m_iUnk200;             // 0x200: its icon is hidden while it is set
     TUINT8 m_aUnk204[0x2AC];
@@ -117,6 +126,15 @@ inline TBOOL APlayerEntity::IsInUnk68State()
     if (pStates->m_iUnk68 == iState || pStates->m_iUnk6C == iState)
         bIn = TTRUE;
     return bIn;
+}
+
+inline TBOOL APlayerEntity::IsInUnk94State()
+{
+    TINT iState = m_iUnk0C;
+    const TUnk95 *pStates = Unk95();
+    if (pStates->m_iUnk94 == iState || pStates->m_iUnk98 == iState || pStates->m_iUnk9C == iState || pStates->m_iUnkA0 == iState)
+        return TTRUE;
+    return TFALSE;
 }
 
 inline TBOOL APlayerEntity::IsInUnk101State()
