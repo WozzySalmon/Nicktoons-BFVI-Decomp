@@ -1642,3 +1642,7 @@ fn_7F066A50 wait on this).
 `TFLOAT f = a; if (!(f >= b)) f = b; return f;` in an inline function that
 takes both by reference. By value, with a ternary, or with `TMath::Max` the
 code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
+
+- **A loop's first test against a plain zero** (`lwz r0,count; cmpwi r0,0; ble`, with `li rI,0` only for the counter, where `for (i = 0; i < n; i++)` gives `cmpw rI,r0; bge`): the test is an inline function returning `TBOOL`: `for (TINT i = 0; IsValidFlags(i); i++)` (`TUnk7F0C54F4::Unk7F0C52E8`; found by the permuter).
+- **Only the product is reduced to a running sum in a loop** (`mullw` before the loop and `subis/addi` for `x * K1` at its end, but `x * K1 + z * K2` added again in each round): the sum's variable is changed afterwards (`iHash &= 0x1FF;`), so it isn't a "general induction variable". In one expression the whole sum is reduced (`TUnk80135530::GetCell`).
+- **`lis` of float constants moved far up, across calls, while their `lfs` stays at the use:** the constants are `const TFLOAT` locals. Literals in the call keep both together; plain `TFLOAT` locals take `f29`-`f31` (`Unk7F0C6230`: `const TFLOAT fMin = -1200.0f, fMax = 1200.0f;`).
