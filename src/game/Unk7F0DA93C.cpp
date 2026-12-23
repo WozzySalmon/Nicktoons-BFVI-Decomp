@@ -28,13 +28,13 @@ public:
     TUnk7F0DDC88Base();
     virtual ~TUnk7F0DDC88Base();
 
-    virtual void UnkSlot01() __asm__("fn_7F160544");
-    virtual void UnkSlot02() __asm__("fn_7F1604B0");
+    virtual void UnkSlot01() __asm__("Unk7F0C4B8C__11AAISchedulef");
+    virtual void UnkSlot02() __asm__("Unk7F0C4B90__11AAISchedule");
     virtual void UnkSlot03() __asm__("fn_7F0D4328");
     virtual void UnkSlot04() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual TScheduleEntry *UnkSlot05(TINT a_iId) __asm__("fn_7F0D429C");
     virtual void UnkSlot06() __asm__("fn_7F0D41F4");
-    virtual void UnkSlot07() __asm__("fn_7F161390");
+    virtual void UnkSlot07() __asm__("CanScheduleInterrupt__11AAISchedulei");
     virtual TBOOL UnkSlot08(TINT a_iState) __asm__("fn_7F0D2F14");
     virtual void UnkSlot09(TINT a_iState, TFLOAT a_fDelta) __asm__("fn_7F0D3638");
     virtual void UnkSlot10(TINT a_iState) __asm__("fn_7F0D3E94");
@@ -45,7 +45,7 @@ public:
     virtual void UnkSlot15(TINT a_iEvent, TVector4 *a_pVec) __asm__("fn_7F0D4188");
 
     ASandGrunt *Unk7F0D41BC() const __asm__("fn_7F0D41BC");
-    void Unk7F161A28() __asm__("fn_7F161A28");
+    void Unk7F161A28() __asm__("CancelPathBuildJob__11AAISchedule");
 
     TUINT8 m_aUnk0C[0x0C];
     void *m_pUnk18;

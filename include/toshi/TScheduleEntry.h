@@ -8,10 +8,10 @@ struct TScheduleTask;
 struct TScheduleEntry {
     const TScheduleTask *m_pTasks;
     TINT m_iNumTasks;
-    TINT m_iUnk8;
+    TINT m_iPriority;
     const TCHAR *m_pName;
 
-    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iUnk8, const TCHAR *a_pName) __asm__("fn_7F161D44");
+    void Set(TINT a_iId, const TScheduleTask *a_pTasks, TINT a_iNumTasks, TINT a_iPriority, const TCHAR *a_pName);
 };
 
 #endif

@@ -286,7 +286,7 @@ TFLOAT AAIBehaviour::GetAttackRangeOptimal()
     return 2.0f;
 }
 
-TBOOL AAIBehaviour::FaceSelectedEnemy()
+TBOOL AAIBehaviour::FaceSelectedEnemy(TBOOL a_bUnk)
 {
     return FaceEntity(m_pSelectedEnemy, TFALSE);
 }

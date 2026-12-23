@@ -36,14 +36,6 @@ public:
     TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
     static TClass ms_oClass;
 
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
     virtual void Unk49();
     virtual void Unk50();
     virtual void Unk51();

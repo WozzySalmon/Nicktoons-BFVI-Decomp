@@ -10,7 +10,7 @@ extern TVector4 lbl_800CFE40 __asm__("lbl_800CFE40");
 extern void *lbl_8013558C;
 
 void *fn_7F10E378(void *a_pArg, TINT a_iArg) __asm__("fn_7F10E378");
-void fn_7F161F18(void *a_pArg, const TMatrix44 &a_rcMat) __asm__("fn_7F161F18");
+void fn_7F161F18(void *a_pArg, const TMatrix44 &a_rcMat) __asm__("SetTransform__21AEntityModelComponentRC9TMatrix44");
 
 TDEFINE_CLASS_NORUNTIME(AFairy, AVisibleEntity, 0x10000, 1);
 

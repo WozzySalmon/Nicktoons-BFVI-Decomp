@@ -10,6 +10,7 @@ class AAILink;
 class AAIPath;
 class AAIPathFinder;
 class AAIWaypoint;
+class ABuildPathJob;
 
 // Moves an AI character along its path (OpenToshi's AAINavigator), 0x100
 // bytes: a job of the path queue finds the path from the ground
@@ -64,10 +65,14 @@ public:
     TBOOL IsNearEndGoal(TFLOAT a_fDistance);
     TBOOL GetEndGoal(TVector4 &a_rvOutGoal);
     // Adds a path build job to the queue.
-    void *BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
+    ABuildPathJob *BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
                     const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer);
     // Makes the other (auxiliary) path the current one and follows it.
     void ActivateAuxPath();
+    TINT GetState() const TSTRIPPED;
+    TINT GetResult() const TSTRIPPED;
+    TBOOL IsMoving() const TSTRIPPED;
+    TBOOL IsOtherPathValid() const TSTRIPPED;
     // Makes both paths invalid.
     void Unk7F147628();
 
@@ -118,6 +123,27 @@ inline AAIPath *AAINavigator::CurrentPath() const
 inline void AAINavigator::SetCurrentPathInvalid(TBOOL a_bInvalid)
 {
     m_abPathInvalid[m_iCurrentPath] = a_bInvalid;
+}
+
+inline TINT AAINavigator::GetState() const
+{
+    return m_eState;
+}
+
+inline TINT AAINavigator::GetResult() const
+{
+    return m_eResult;
+}
+
+// Moving, or stopped with a result not read yet.
+inline TBOOL AAINavigator::IsMoving() const
+{
+    return m_eState == STATE_Moving || m_eState == STATE_Finished;
+}
+
+inline TBOOL AAINavigator::IsOtherPathValid() const
+{
+    return !m_abPathInvalid[m_iCurrentPath == 0 ? 1 : 0];
 }
 
 #endif

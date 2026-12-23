@@ -38,7 +38,7 @@ public:
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F02218C *lbl_801350F0 __asm__("lbl_801350F0");
+extern TUnk7F02218C *lbl_801350F0 __asm__("_9AJobQueue.ms_Instance");
 extern TUnk7F1353C8Global *lbl_80135248 __asm__("lbl_80135248");
 
 class AFlythroughState : public AGameState {

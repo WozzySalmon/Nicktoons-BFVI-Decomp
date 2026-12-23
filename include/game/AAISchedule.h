@@ -1,14 +1,16 @@
 #ifndef GAME_AAISCHEDULE_H
 #define GAME_AAISCHEDULE_H
 
+#include "game/AAIScheduleManager.h"
 #include "game/TUnk7F0C4B38.h"
 #include "toshi/T2Map.h"
-#include "toshi/TScheduleEntry.h"
+#include "toshi/T2Vector.h"
+#include "toshi/TVector4.h"
 
 class AAIBehaviour;
 class AAINavigator;
+class ABuildPathJob;
 class ACharEntity;
-class TVector4;
 
 // AAIBaseSchedules' schedules (game/Unk7F15FFE8.cpp), by their own names.
 enum BASESCHEDULE {
@@ -24,25 +26,8 @@ enum BASESCHEDULE {
     BASESCHEDULE_Death
 };
 
-// The tasks of the current schedule (OpenToshi's), 0x14 bytes.
-class AAIScheduleManager {
-public:
-    TINT m_iTask;      // 0x00
-    void *m_pList;     // 0x04
-    TINT m_eSchedule;  // 0x08
-    TFLOAT m_fTime;    // 0x0C
-};
-
 struct AAIScheduleComparator {
     static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA - a_iB; }
-};
-
-template <class T, TINT MaxSize>
-struct AAIScheduleInterruptList {
-    TINT Size() const;
-
-    TINT m_iNumElements;
-    T m_aItems[MaxSize];
 };
 
 // The base of the AI schedules (OpenToshi's; abstract), 0x40 bytes: runs the
@@ -57,7 +42,7 @@ public:
         TINT m_iNumSchedules;
     };
 
-    typedef AAIScheduleInterruptList<CustomInterrupt, 10> CustomInterruptList;
+    typedef T2Vector<CustomInterrupt, 10> CustomInterruptList;
     typedef T2Map<TINT, CustomInterruptList, AAIScheduleComparator> CustomInterruptMap;
 
     AAISchedule(ABaseEntity *a_pEntity);
@@ -71,13 +56,27 @@ public:
     virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime);
     virtual void OnTaskFailed(TINT a_eTask);
     virtual void OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance);
-    virtual void PostCreatePathBuildJob(const TVector4 &a_rvGoal) = 0;
-    virtual void HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rvGoal) = 0;
-    virtual void HandleSuccessfulPathBuildJob(TINT a_eTask, const TVector4 &a_rvGoal) = 0;
+    virtual TFLOAT GetAttackRecoverTime() = 0;
+    virtual TFLOAT GetGotoAttackTimeLimit() = 0;
+    virtual TFLOAT GetGotoAttackTimeUpdate() = 0;
 
-    ACharEntity *GetCharOwner() const;
+    // Ends the current task and its schedule.
+    void Unk7F16150C();
+    // When the navigator is done: -1 failed, 1 reached (2: the auxiliary path
+    // goes on), 0 still moving; a_bFinishTask fails or finishes the current
+    // task.
+    TINT UpdateNavigatorGoal(TFLOAT a_fDeltaTime, TBOOL a_bFinishTask, TBOOL a_bAuxPath);
+    // Somewhere around the owner, a_fMin to a_fMax away on X and on Z.
+    TVector4 GetRandMoveLocation(TFLOAT a_fMax, TFLOAT a_fMin);
     void OverrideTaskTime(TFLOAT a_fTime);
+    // Has the current task run out of time?
+    TBOOL IsTaskTimedOut() const;
+    TBOOL IsScheduleActive(TINT a_eSchedule) const;
     TINT GetActiveSchedule() const;
+    ACharEntity *GetCharOwner() const;
+    void CancelPathBuildJob();
+
+    ABaseEntity *GetEntity() const TSTRIPPED;
 
     AAIScheduleManager *m_pScheduleManager; // 0x0C
     TBOOL m_bScheduleActive;                // 0x10
@@ -86,7 +85,24 @@ public:
     TFLOAT m_fTaskTimeOverride;             // 0x1C: -1.0f for none
     TFLOAT m_fGotoAttackTimer;              // 0x20
     CustomInterruptMap m_oCustomInterrupts; // 0x24
-    void *m_pGroundGoalJob;                 // 0x3C
+    ABuildPathJob *m_pGroundGoalJob;        // 0x3C
 };
+
+inline ABaseEntity *AAISchedule::GetEntity() const
+{
+    return (ABaseEntity *)m_pOwner;
+}
+
+// Defined here, not in AAIScheduleManager.h: their 0.0f would be in
+// game/Unk7F161D58.cpp's constants too.
+inline TFLOAT AAIScheduleManager::GetTaskLimit() const
+{
+    return m_pList ? m_pList->m_pTasks[m_iTask].m_fTime : 0.0f;
+}
+
+inline void AAIScheduleManager::ResetTaskTime()
+{
+    m_fTaskTime = 0.0f;
+}
 
 #endif

@@ -140,13 +140,13 @@ class TUnk7F0E35B8 : public TUnk7F0DDC88Base {
 public:
     TUnk7F0E35B8();
     virtual ~TUnk7F0E35B8();
-    virtual void UnkSlot01() __asm__("fn_7F160544");
-    virtual void UnkSlot02() __asm__("fn_7F1604B0");
+    virtual void UnkSlot01() __asm__("Unk7F0C4B8C__11AAISchedulef");
+    virtual void UnkSlot02() __asm__("Unk7F0C4B90__11AAISchedule");
     virtual void UnkSlot03() __asm__("fn_7F0D4328");
     virtual void UnkSlot04() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void Unk7F0E3624();
     virtual void UnkSlot06() __asm__("fn_7F0D41F4");
-    virtual void UnkSlot07() __asm__("fn_7F161390");
+    virtual void UnkSlot07() __asm__("CanScheduleInterrupt__11AAISchedulei");
     virtual void UnkSlot08() __asm__("fn_7F0D2F14");
     virtual void UnkSlot09() __asm__("fn_7F0E3644");
     virtual void UnkSlot10() __asm__("fn_7F0D3E94");

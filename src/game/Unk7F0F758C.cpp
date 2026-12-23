@@ -28,7 +28,7 @@ public:
 
 class TUnk7F161E30 {
 public:
-    TUnk7F161E30(TObject *a_pOwner, const TCHAR *a_szFile) __asm__("fn_7F161E30");
+    TUnk7F161E30(TObject *a_pOwner, const TCHAR *a_szFile) __asm__("__21AEntityModelComponentPvPCc");
 
     TUINT8 m_aUnk00[0x0c];
     AModelInstance *m_pUnk0C;

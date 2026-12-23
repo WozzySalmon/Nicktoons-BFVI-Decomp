@@ -217,15 +217,15 @@ public:
 class TUnk7F1603B0 : public TUnk7F0C4B38 {
 public:
     virtual ~TUnk7F1603B0();
-    virtual void UnkSlot1() __asm__("fn_7F160544");
-    virtual void UnkSlot2() __asm__("fn_7F1604B0");
+    virtual void UnkSlot1() __asm__("Unk7F0C4B8C__11AAISchedulef");
+    virtual void UnkSlot2() __asm__("Unk7F0C4B90__11AAISchedule");
     virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("TranslateSchedule__11AAISchedulei");
-    virtual void UnkSlot6(void *a_pUnk) __asm__("fn_7F161234");
-    virtual void UnkSlot7() __asm__("fn_7F161390");
-    virtual TBOOL UnkSlot8(TINT a_iState) __asm__("fn_7F160608");
-    virtual void UnkSlot9(TINT a_iState, TFLOAT a_fDelta) __asm__("fn_7F160AF8");
-    virtual void UnkSlot10(TINT a_i) __asm__("fn_7F160F58");
-    virtual void UnkSlot11(TINT a_iState, TBOOL a_bUnk) __asm__("fn_7F16100C");
+    virtual void UnkSlot6(void *a_pUnk) __asm__("StartSchedule__11AAISchedulei");
+    virtual void UnkSlot7() __asm__("CanScheduleInterrupt__11AAISchedulei");
+    virtual TBOOL UnkSlot8(TINT a_iState) __asm__("StartTask__11AAISchedulei");
+    virtual void UnkSlot9(TINT a_iState, TFLOAT a_fDelta) __asm__("UpdateTask__11AAIScheduleif");
+    virtual void UnkSlot10(TINT a_i) __asm__("OnTaskFailed__11AAISchedulei");
+    virtual void UnkSlot11(TINT a_iState, TBOOL a_bUnk) __asm__("OnTaskFinished__11AAIScheduleii");
     virtual TFLOAT UnkSlot12() = 0;
     virtual TFLOAT UnkSlot13() = 0;
     virtual TFLOAT UnkSlot14() = 0;

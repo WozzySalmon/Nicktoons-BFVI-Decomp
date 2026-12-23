@@ -1,0 +1,23 @@
+#ifndef GAME_AENTITYMODELCOMPONENT_H
+#define GAME_AENTITYMODELCOMPONENT_H
+
+#include "game/TUnk7F0C4B38.h"
+
+class AModelInstance;
+class TMatrix44;
+
+// An entity's model (OpenToshi's), 0x14 bytes: made from the entity's mesh
+// name, ticked and moved with the entity. Code in game/Unk7F161E30.cpp.
+class AEntityModelComponent : public TUnk7F0C4B38 {
+public:
+    AEntityModelComponent(void *a_pEntity, const TCHAR *a_szModelName);
+    virtual ~AEntityModelComponent();
+    virtual void Unk7F0C4B8C(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+
+    void SetTransform(const TMatrix44 &a_rcMatrix);
+
+    AModelInstance *m_pModelInstance; // 0x0C
+    TBOOL m_bModelLoaded;             // 0x10: when the instance was made
+};
+
+#endif

@@ -256,13 +256,13 @@ class TUnk7F0DDC88 : public TUnk7F0DDC88Base {
 public:
     TUnk7F0DDC88();
     virtual ~TUnk7F0DDC88();
-    virtual void v2() __asm__("fn_7F160544");
-    virtual void v3() __asm__("fn_7F1604B0");
+    virtual void v2() __asm__("Unk7F0C4B8C__11AAISchedulef");
+    virtual void v3() __asm__("Unk7F0C4B90__11AAISchedule");
     virtual void v4() __asm__("fn_7F0D4328");
     virtual void v5() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void v6() __asm__("fn_7F0DDD28");
     virtual void v7() __asm__("fn_7F0D41F4");
-    virtual void v8() __asm__("fn_7F161390");
+    virtual void v8() __asm__("CanScheduleInterrupt__11AAISchedulei");
     virtual void v9() __asm__("fn_7F0D2F14");
     virtual void v10() __asm__("fn_7F0D3638");
     virtual void v11() __asm__("fn_7F0D3E94");

@@ -153,13 +153,13 @@ class TUnk7F0E15B0 : public TUnk7F0DCA70 {
 public:
     TUnk7F0E15B0();
     virtual ~TUnk7F0E15B0();
-    virtual void Unk7F160544() __asm__("fn_7F160544");
-    virtual void Unk7F1604B0() __asm__("fn_7F1604B0");
+    virtual void Unk7F160544() __asm__("Unk7F0C4B8C__11AAISchedulef");
+    virtual void Unk7F1604B0() __asm__("Unk7F0C4B90__11AAISchedule");
     virtual void Unk7F0D4328() __asm__("fn_7F0D4328");
     virtual void Unk7F0C4B9C() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void *Unk7F0E1688(TINT a_i);
     virtual void Unk7F0D41F4() __asm__("fn_7F0D41F4");
-    virtual void Unk7F161390() __asm__("fn_7F161390");
+    virtual void Unk7F161390() __asm__("CanScheduleInterrupt__11AAISchedulei");
     virtual void Unk7F0DCB2C() __asm__("fn_7F0DCB2C");
     virtual void Unk7F0DCCD8() __asm__("fn_7F0DCCD8");
     virtual void Unk7F0D3E94() __asm__("fn_7F0D3E94");

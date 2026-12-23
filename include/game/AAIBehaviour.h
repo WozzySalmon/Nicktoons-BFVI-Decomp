@@ -108,7 +108,7 @@ public:
     TBOOL WithinAttackRange(const TVector4 &a_rcPosition, TINT a_iAttackType);
     // The same check with a given range (no range: both -1).
     TBOOL WithinRange(const TVector4 &a_rcPosition, TFLOAT a_fMin, TFLOAT a_fMax);
-    TBOOL FaceSelectedEnemy();
+    TBOOL FaceSelectedEnemy(TBOOL a_bUnk); // a_bUnk isn't used
     // Turns the owner to a_pEntity: at once (the motor) or through the
     // navigator.
     TBOOL FaceEntity(ABaseEntity *a_pEntity, TBOOL a_bInstant);
@@ -116,6 +116,8 @@ public:
     // owner's side.
     TBOOL GetOptimalAttackPosition(TVector4 &a_rvOutPosition);
     TBOOL Unk7F15FBAC() const;
+
+    ABaseEntity *GetSelectedEnemy() const TSTRIPPED;
 
 protected:
     ABaseEntity *GetEntity() const TSTRIPPED;
@@ -139,6 +141,11 @@ inline ABaseEntity *AAIBehaviour::GetEntity() const
 inline TBOOL AAIBehaviour::IsFlagged(TUINT a_uiFlag) const
 {
     return (m_uiFlags & a_uiFlag) != 0;
+}
+
+inline ABaseEntity *AAIBehaviour::GetSelectedEnemy() const
+{
+    return m_pSelectedEnemy;
 }
 
 #endif

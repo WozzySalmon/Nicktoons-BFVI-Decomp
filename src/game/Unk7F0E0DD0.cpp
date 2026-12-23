@@ -23,13 +23,13 @@ class AVolcanicGruntMeleeSchedule : public TUnk7F0DB938 {
 public:
     AVolcanicGruntMeleeSchedule();
     virtual ~AVolcanicGruntMeleeSchedule();
-    virtual void UnkSlot01() __asm__("fn_7F160544");
-    virtual void UnkSlot02() __asm__("fn_7F1604B0");
+    virtual void UnkSlot01() __asm__("Unk7F0C4B8C__11AAISchedulef");
+    virtual void UnkSlot02() __asm__("Unk7F0C4B90__11AAISchedule");
     virtual void UnkSlot03() __asm__("fn_7F0D4328");
     virtual void UnkSlot04() __asm__("Unk7F0C4B9C__12TUnk7F0C4B38");
     virtual void Unk7F0E0EA8();
     virtual void UnkSlot06() __asm__("fn_7F0D41F4");
-    virtual void UnkSlot07() __asm__("fn_7F161390");
+    virtual void UnkSlot07() __asm__("CanScheduleInterrupt__11AAISchedulei");
     virtual void UnkSlot08() __asm__("UnkSlot08__12TUnk7F0DA93Ci");
     virtual void UnkSlot09() __asm__("UnkSlot09__12TUnk7F0DA93Cif");
     virtual void UnkSlot10() __asm__("fn_7F0D3E94");

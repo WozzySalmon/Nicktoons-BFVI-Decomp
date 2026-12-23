@@ -11,7 +11,7 @@ public:
     ASandGrunt *Unk7F0D41BC() const __asm__("fn_7F0D41BC");
     TFLOAT Unk7F0D41C4() const __asm__("fn_7F0D41C4");
     TScheduleEntry *Unk7F0D429C(TINT a_iId) __asm__("fn_7F0D429C");
-    void Unk7F161A28() __asm__("fn_7F161A28");
+    void Unk7F161A28() __asm__("CancelPathBuildJob__11AAISchedule");
     TUnk7F0DDC88Base();
     virtual ~TUnk7F0DDC88Base();
 };
