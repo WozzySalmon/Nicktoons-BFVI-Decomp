@@ -49,7 +49,6 @@ public:
     TINT m_iUnk20;
     TUINT8 m_aUnk24[0x0C];
     TUnk7F10C694 m_oUnk30;
-    TUINT8 m_aUnkA4[0x0C];
     TUnk7F0FE0ACSub *m_pUnkB0;
     TUINT8 m_aUnkB4[0x0C];
     TUnk7F165750 m_oUnkC0;
