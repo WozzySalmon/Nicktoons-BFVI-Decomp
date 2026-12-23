@@ -3,6 +3,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
+#include "game/TUnk8013558C.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F071B74.h"
@@ -51,16 +52,6 @@ struct TUnk80135224Data {
 struct TUnk80135224 {
     TUINT8 m_aUnk[0x58];
     TUnk80135224Data *m_pUnk58;
-};
-
-class TUnk7F0050A8 {
-public:
-    TBOOL Unk7F0050A8() __asm__("fn_7F0050A8");
-};
-
-struct TUnk8013558C {
-    TINT m_iUnk00;
-    TUnk7F0050A8 m_oUnk04;
 };
 
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
@@ -116,7 +107,7 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AInGamePauseState::Unk7F04F5D0()
 {
-    if (lbl_8013558C->m_oUnk04.Unk7F0050A8() == TTRUE || lbl_801352C8->Unk7F08A040() == TTRUE)
+    if (lbl_8013558C->m_oUnk04.Size() == TTRUE || lbl_801352C8->Unk7F08A040() == TTRUE)
         m_iUnk15EC = 1;
 }
 

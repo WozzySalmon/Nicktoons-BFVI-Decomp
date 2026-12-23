@@ -1,36 +1,75 @@
-// Seeded unit game/Unk7F004000.cpp (remaining functions are still original bytes).
-
+// The game (Nicktoons Unite!'s AApplication).
 #include <new>
-#include "game/ASimpleVOManager.h"
-#include "game/AAutosaveManager.h"
 #include "toshi/TTextureNames.h"
 #include "game/AApplication.h"
-#include "toshi/TStringManager.h"
-#include "toshi/TObject.h"
-#include "toshi/TClass.h"
-#include "game/TUnk801350BC.h"
-#include "game/SaveLoad.h"
+#include "game/AAssetStreaming.h"
+#include "game/AAutosaveManager.h"
+#include "game/ACutSceneBrowserState.h"
+#include "game/AEntityData.h"
+#include "game/AFXCompositionManager.h"
+#include "game/AGameState.h"
+#include "game/ALocaleManager.h"
 #include "game/AMaterialManager.h"
+#include "game/AModelLoader.h"
+#include "game/AMoviePlayer.h"
+#include "game/APickupManager.h"
+#include "game/ARandom.h"
+#include "game/ARenderer.h"
+#include "game/ASimpleVOManager.h"
+#include "game/ASoundManager.h"
+#include "game/AStaticCVars.h"
+#include "game/ATextureLibraryManager.h"
+#include "game/SaveLoad.h"
+#include "game/SaveLoadSKU.h"
+#include "game/SoundFunctions.h"
+#include "game/T2GUIFontManager.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F00C870.h"
+#include "game/TUnk7F00D5F8.h"
+#include "game/TUnk7F021D00.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F06A108.h"
+#include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F081788.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F086D6C.h"
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnk7F0AED7C.h"
+#include "game/TUnk7F0AF39C.h"
+#include "game/TUnk7F0B070C.h"
+#include "game/TUnk7F0C54F4.h"
+#include "game/TUnk7F10C694.h"
+#include "game/TUnk7F28E5DC.h"
+#include "game/TUnk80135090.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk80135120.h"
+#include "game/TUnk80135134.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnk8013523C.h"
+#include "game/TUnk801350BC.h"
+#include "game/TUnk801352EC.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnk80135760.h"
+#include "game/TUnk80196104.h"
+#include "game/TUnkStateMgr.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModel.h"
+#include "toshi/TModelManager.h"
+#include "toshi/TParticleSystem.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TScheduler.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TUnk7F173460.h"
 
-extern TINT lbl_80135764 __asm__("lbl_80135764");
+extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
+extern TModelManager *lbl_80135124 __asm__("lbl_80135124");
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
+extern AModelLoader *lbl_801350FC __asm__("lbl_801350FC");
 
-class TUnk7F046B4D4StateMgr {
-public:
-    TObject *Unk7F04640C() __asm__("fn_7F04640C");
-};
-
-class TUnk801350D0 {
-public:
-    void Unk7F01B6A0() __asm__("fn_7F01B6A0");
-};
-
-extern TUnk7F046B4D4StateMgr *lbl_801351C8 __asm__("lbl_801351C8");
-extern TUnk801350D0 *lbl_801350D0 __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
-
-void fn_7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
-void fn_7F015B2C(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F015B2C");
-void fn_7F0A86C8(TObject *a_pState) __asm__("CancelJob__11SaveLoadSKU");
+// The console's library.
 void fn_8003B2E4() __asm__("fn_8003B2E4");
 void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");
 void fn_8002583C() __asm__("fn_8002583C");
@@ -40,81 +79,61 @@ void fn_7F1B1310() __asm__("fn_7F1B1310");
 void fn_7F1ADBA4() __asm__("fn_7F1ADBA4");
 void fn_8002A3C0() __asm__("fn_8002A3C0");
 void fn_80018700(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_80018700");
+void fn_8003C104(TUINT32 *a_puiColour, TUINT32 a_uiDepth) __asm__("fn_8003C104");
+void fn_8003B4AC() __asm__("fn_8003B4AC");
 
-template <>
-TINT T2Vector<TUnk7F07E208 *, 32>::Size() const
+void fn_7F07E4B8() __asm__("fn_7F07E4B8");
+void fn_7F066510() __asm__("fn_7F066510");
+void fn_7F18D384() __asm__("fn_7F18D384");
+void fn_7F0110B4() __asm__("fn_7F0110B4");
+
+template <> TINT T2Vector<TUnk7F07E208 *, 32>::Size() const;
+template <> TINT T2Vector<TUnk7F081930Item, 256>::Size() const;
+template <> TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack();
+template <> TBOOL T2DList<AModelInstance>::IsEmpty() const;
+template <> TBOOL T2DList<TUnk7F025898>::IsEmpty() const;
+template <> void TUnk7F173460Stack<AT2TextureNode *>::PopBack();
+template <> void TUnk7F173460Stack<AT2TextureNode *>::Clear();
+template <> TINT T2DynamicVector<TUnk7F10E30CEntry *>::Size() const;
+template <> TINT T2DynamicVector<APlayerEntity *>::Size() const;
+template <> void T2DynamicVector<TUINT>::Clear();
+
+AApplication g_oTheApp;
+
+template <class T>
+static inline TBOOL IsCreated(T *a_pSingleton)
 {
-    return m_iNumElements;
+    return a_pSingleton != TNULL;
 }
 
-template <>
-TINT T2Vector<TUnk7F081930Item, 256>::Size() const
+AApplication::AApplication()
+    : m_iUnk1C(0), m_pRenderer(TNULL), m_pStates(TNULL), m_pUnk28(TNULL), m_pUnk2C(TNULL), m_iIndex(0), m_bRenderWorld(TFALSE),
+      m_bPaused(TFALSE), m_bCreated(TFALSE), m_fMaxDeltaTime(0.25f), m_iUnk48(0), m_iWidth(-1), m_iHeight(-1), m_bFullScreen(TFALSE),
+      m_bLevelEditor(TFALSE), m_bModelView(TFALSE), m_bFXView(TFALSE)
 {
-    return m_iNumElements;
 }
 
-template <>
-TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
+AApplication::~AApplication()
 {
-    return &m_aItems[m_iNumElements++];
+    delete TUnk7F00D5F8::ms_pSingleton;
+    delete TUnk80196104::GetSingleton();
 }
 
-void AApplication::SetPaused(TBOOL a_iArg)
+void Unk7F004100() __asm__("fn_7F004100");
+void Unk7F004100()
 {
-    m_bPaused = a_iArg;
-    TBOOL bCreated = AMaterialManager::ms_pSingleton != TNULL;
-    if (bCreated)
-        AMaterialManager::ms_pSingleton->m_bPaused = a_iArg;
-    TINT iFlags = lbl_80135764;
-    if (a_iArg == 0)
-        iFlags |= 1;
-    else
-        iFlags &= ~1;
-    if (a_iArg == 0)
-        iFlags |= 8;
-    else
-        iFlags &= ~8;
-    if (a_iArg == 0)
-        iFlags |= 0x10;
-    else
-        iFlags &= ~0x10;
-    fn_7F18C6E4(iFlags);
-    TUnk801350BC::ms_pSingleton->Unk7F0121C8(a_iArg, 1.0f, 0);
-    ASimpleVOManager::ms_pSingleton->SetPaused(a_iArg);
-    fn_7F015B2C(4, a_iArg);
-    fn_7F015B2C(3, a_iArg);
+    g_oTheApp.Exit(TFALSE);
 }
 
-void AApplication::ParseCommandLine(TINT a_iArgc, TCHAR **a_pszArgv)
+void AApplication::Exit(TBOOL a_bToMenu)
 {
-    for (TINT i = 0; i < a_iArgc; i++) {
-        if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-width") && i + 1 < a_iArgc) {
-            m_iWidth = TStringManager::String8ToInt(a_pszArgv[i + 1]);
-        } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-height") && i + 1 < a_iArgc) {
-            m_iHeight = TStringManager::String8ToInt(a_pszArgv[i + 1]);
-        } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-fullscreen")) {
-            m_bFullScreen = 1;
-        } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-leveleditor")) {
-            m_bLevelEditor = 1;
-        } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-modelview")) {
-            m_bModelView = 1;
-        } else if (!TStringManager::String8CompareNoCase(a_pszArgv[i], "-fxview")) {
-            m_bFXView = 1;
-        }
-    }
-}
-
-void AApplication::Exit(TBOOL a_bArg)
-{
-    TBOOL bStateMgr = lbl_801351C8 != TNULL;
-    if (bStateMgr && lbl_801351C8->Unk7F04640C()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
-        fn_7F0A86C8(lbl_801351C8->Unk7F04640C());
+    if (IsCreated(lbl_801351C8) && lbl_801351C8->Unk7F04640C()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
+        ((SaveLoadSKU *)lbl_801351C8->Unk7F04640C())->CancelJob();
     } else {
-        TBOOL bUnk = AAutosaveManager::GetSingleton() != TNULL;
-        if (bUnk) {
+        if (IsCreated(AAutosaveManager::GetSingleton())) {
             TINT iState = AAutosaveManager::GetSingleton()->m_eState;
-            TBOOL bRun = (iState != 0 && iState != 5) ? TTRUE : TFALSE;
-            if (bRun)
+            TBOOL bSaving = iState != 0 && iState != 5 ? TTRUE : TFALSE;
+            if (bSaving)
                 AAutosaveManager::GetSingleton()->CancelSave();
         }
     }
@@ -122,9 +141,8 @@ void AApplication::Exit(TBOOL a_bArg)
     fn_800259D8(1);
     fn_8002583C();
     fn_800247D8();
-    TBOOL bD0 = lbl_801350D0 != TNULL;
-    if (bD0)
-        lbl_801350D0->Unk7F01B6A0();
+    if (IsCreated(ASoundManager::GetSingleton()))
+        ASoundManager::GetSingleton()->Unk7F01B6A0();
     TINT iResult = fn_80022160();
     switch (iResult) {
     case -1:
@@ -139,8 +157,353 @@ void AApplication::Exit(TBOOL a_bArg)
         break;
     }
     fn_8002A3C0();
-    if (a_bArg)
+    if (a_bToMenu)
         fn_80018700(1, 0, 1);
     else
         fn_80018700(0, 0, 0);
+}
+
+TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (a_fDeltaTime > m_fMaxDeltaTime)
+        a_fDeltaTime = m_fMaxDeltaTime;
+    TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
+    TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+
+    TKernelInterface *pKernel = TKernelInterface::GetSingleton();
+    m_fTime = pKernel->m_pScheduler->m_TotalTime;
+    a_fDeltaTime *= AStaticCVars::cvSlowTime.GetFloat();
+    if (pKernel->m_iUnk24)
+        return TTRUE;
+    if (TApplication::OnUpdate(a_fDeltaTime)) {
+        if (lbl_80135760 != TNULL)
+            lbl_80135760->Tick(a_fDeltaTime);
+        if (IsCreated(AAssetStreaming::ms_pSingleton))
+            AAssetStreaming::ms_pSingleton->Update(a_fDeltaTime);
+        TModelManager *pModels = lbl_80135124;
+        if (IsCreated(pModels) && !pModels->m_lModels.IsEmpty())
+            pModels->Update();
+        if (IsCreated(TUnk80135120::ms_pSingleton))
+            TUnk80135120::ms_pSingleton->Unk7F024E84();
+        if (IsCreated(TUnk80135098::ms_pSingleton))
+            TUnk80135098::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(TUnk7F00C870::ms_pSingleton))
+            TUnk7F00C870::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(lbl_801352C8))
+            lbl_801352C8->Unk7F087DE8(a_fDeltaTime);
+        if (IsCreated(lbl_80135134))
+            lbl_80135134->Update(a_fDeltaTime);
+        if (IsCreated(lbl_80135224))
+            lbl_80135224->Update(a_fDeltaTime);
+        if (IsCreated(TUnk7F05023C::ms_pSingleton))
+            TUnk7F05023C::ms_pSingleton->Unk7F051124(a_fDeltaTime);
+        if (IsCreated(AFXCompositionManager::ms_pSingleton))
+            AFXCompositionManager::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(lbl_801352EC))
+            lbl_801352EC->Update(a_fDeltaTime);
+        if (IsCreated(AMoviePlayer::ms_pSingleton))
+            AMoviePlayer::ms_pSingleton->OnUpdate(a_fDeltaTime);
+        if (IsCreated(lbl_801354F8))
+            lbl_801354F8->Update(a_fDeltaTime);
+        if (IsCreated(AAutosaveManager::GetSingleton()))
+            AAutosaveManager::GetSingleton()->Update(a_fDeltaTime);
+        if (IsCreated(lbl_801354FC))
+            lbl_801354FC->Update(a_fDeltaTime);
+
+        if (!m_bPaused && m_bCreated) {
+            if (IsCreated(TParticleSystem::GetSingleton()))
+                TParticleSystem::GetSingleton()->Update(a_fDeltaTime);
+            if (m_pStates != TNULL)
+                m_pStates->Update(a_fDeltaTime);
+            UpdateSound(a_fDeltaTime);
+        } else {
+            AGameState *pState = m_pStates->Unk7F04640C();
+            // Some states go on while the game is paused.
+            if (pState != TNULL && pState->Unk7F045AFC()) {
+                m_pStates->Update(a_fDeltaTime);
+                UpdateSound(a_fDeltaTime);
+                if (IsCreated(TUnk7F0C54F4::ms_pSingleton) && m_bRenderWorld == TTRUE)
+                    TUnk7F0C54F4::ms_pSingleton->Unk7F0C54F4(a_fDeltaTime, 1);
+            }
+        }
+        m_pRenderer->Update(a_fDeltaTime);
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL AApplication::OnDestroy()
+{
+    m_bCreated = TFALSE;
+    if (TApplication::OnDestroy()) {
+        delete AAutosaveManager::GetSingleton();
+        if (TRenderInterface::ms_pSingleton != TNULL)
+            TRenderInterface::ms_pSingleton->FlushDyingResources();
+        delete lbl_801352EC;
+        fn_7F015CD0(0);
+        delete lbl_8013558C;
+        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+        delete ASimpleVOManager::ms_pSingleton;
+        delete TUnk801350BC::ms_pSingleton;
+        delete lbl_801354F8;
+        AMoviePlayer::ms_pSingleton->OnDestroy();
+        delete AMoviePlayer::ms_pSingleton;
+        if (IsCreated(ASoundManager::GetSingleton()))
+            delete ASoundManager::GetSingleton();
+
+        delete m_pUnk28;
+        m_pUnk28 = TNULL;
+        delete m_pUnk2C;
+        m_pUnk2C = TNULL;
+        SaveLoadSKU::FreeIcons();
+        TUnk7F05023C::ms_pSingleton->Unk7F05030C();
+        fn_7F07E4B8();
+        lbl_80135090->Unload();
+        delete lbl_80135090;
+        delete TUnk7F07DB04::ms_pSingleton;
+        delete lbl_80135134;
+        delete lbl_80135124;
+        delete lbl_801350FC;
+        delete AMaterialManager::ms_pSingleton;
+        ACutSceneBrowserState::FreeData();
+        AEntityData::ms_pSingleton->Unload();
+        delete AEntityData::ms_pSingleton;
+        AGameState::Unk7F045244();
+        T2GUITextureSectionManager::Close();
+        fn_7F066510();
+        lbl_80135224->Unk7F0674FC(0);
+        lbl_80135224->Unk7F0674FC(1);
+        m_pStates->Unk7F04676C();
+        delete lbl_8013523C;
+        delete TUnk7F05023C::ms_pSingleton;
+        delete lbl_80135224;
+        T2GUIFontManager::Close("data/gui/fonts.trb");
+        fn_7F18D384();
+        if (IsCreated(AFXCompositionManager::ms_pSingleton))
+            delete AFXCompositionManager::ms_pSingleton;
+        if (IsCreated(TParticleSystem::GetSingleton()))
+            delete TParticleSystem::GetSingleton();
+        if (IsCreated(TUnk7F086D6C::ms_pSingleton)) {
+            TUnk7F086D6C::ms_pSingleton->Unk7F086DB0();
+            delete TUnk7F086D6C::ms_pSingleton;
+        }
+        if (m_pStates != TNULL) {
+            m_pStates->Unk7F046434();
+            m_pStates->Unk7F045FF4();
+            delete m_pStates;
+            m_pStates = TNULL;
+        }
+        delete lbl_80135760->Unk7F18BAC4();
+        delete ARandom::GetSingleton();
+        delete lbl_801350EC;
+        delete TUnk80135098::ms_pSingleton;
+        delete TUnk7F00C870::ms_pSingleton;
+        delete lbl_801352C8;
+        delete lbl_80135504;
+        delete APickupManager::ms_pSingleton;
+        delete lbl_801354FC;
+        TKernelInterface::GetSingleton()->m_pScheduler->DestroyAllTasks();
+        TUnk80135760::DestroySingleton();
+        if (m_pRenderer != TNULL) {
+            m_pRenderer->Destroy();
+            delete m_pRenderer;
+            m_pRenderer = TNULL;
+        }
+        fn_7F0110B4();
+        ALocaleManager::Destroy();
+        delete ATextureLibraryManager::ms_pSingleton;
+        delete AAssetStreaming::ms_pSingleton;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AApplication::SetRenderWorld(TBOOL a_bRender)
+{
+    if (!a_bRender) {
+        // The screen is black from the next frame on.
+        TUINT32 uiColour = 0;
+        fn_8003C104(&uiColour, 0xFFFFFF);
+        fn_8003B4AC();
+    }
+    m_bRenderWorld = a_bRender;
+}
+
+void AApplication::SetPaused(TBOOL a_bPaused)
+{
+    m_bPaused = a_bPaused;
+    TBOOL bCreated = AMaterialManager::ms_pSingleton != TNULL;
+    if (bCreated)
+        AMaterialManager::ms_pSingleton->m_bPaused = a_bPaused;
+    TINT iFlags = lbl_80135764;
+    if (a_bPaused == 0)
+        iFlags |= 1;
+    else
+        iFlags &= ~1;
+    if (a_bPaused == 0)
+        iFlags |= 8;
+    else
+        iFlags &= ~8;
+    if (a_bPaused == 0)
+        iFlags |= 0x10;
+    else
+        iFlags &= ~0x10;
+    Unk7F18C6E4(iFlags);
+    TUnk801350BC::ms_pSingleton->Unk7F0121C8(a_bPaused, 1.0f, 0);
+    ASimpleVOManager::ms_pSingleton->SetPaused(a_bPaused);
+    fn_7F015B2C(4, a_bPaused);
+    fn_7F015B2C(3, a_bPaused);
+}
+
+void AApplication::Unk7F004D64() {}
+
+void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
+{
+    for (TINT i = 0; i < argc; i++) {
+        if (!TStringManager::String8CompareNoCase(argv[i], "-width") && i + 1 < argc) {
+            m_iWidth = TStringManager::String8ToInt(argv[i + 1]);
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-height") && i + 1 < argc) {
+            m_iHeight = TStringManager::String8ToInt(argv[i + 1]);
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-fullscreen")) {
+            m_bFullScreen = 1;
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-leveleditor")) {
+            m_bLevelEditor = 1;
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-modelview")) {
+            m_bModelView = 1;
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-fxview")) {
+            m_bFXView = 1;
+        }
+    }
+}
+
+TFLOAT AApplication::UnkStripped() { return -1.0f; }
+
+void AApplication::UpdateSound(TFLOAT a_fDeltaTime)
+{
+    if (IsCreated(TUnk801350BC::ms_pSingleton))
+        TUnk801350BC::ms_pSingleton->Update(a_fDeltaTime);
+    if (IsCreated(ASoundManager::GetSingleton()))
+        ASoundManager::GetSingleton()->Unk7F0168C8(a_fDeltaTime);
+    if (IsCreated(ASimpleVOManager::ms_pSingleton))
+        ASimpleVOManager::ms_pSingleton->Update(a_fDeltaTime);
+}
+
+void AApplication::SetSlot(TINT a_iSlot)
+{
+    m_iIndex = a_iSlot;
+}
+
+void AApplication::CreateSaveData()
+{
+    SaveLoadSKU::LoadIcons();
+    m_pUnk2C = new TUnk7F0A7A5C();
+    m_pUnk28 = new TUnk7F0A7C60();
+}
+
+// Copies of the containers' functions, which the linker kept here.
+void TUnkPointerVector::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++) {
+    }
+    m_iNumElements = 0;
+}
+
+template <> TINT T2Vector<TUnk7F07E208 *, 32>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <> TINT T2Vector<TUnk7F081930Item, 256>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <> TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
+{
+    return &m_aItems[m_iNumElements++];
+}
+
+template <> TBOOL T2DList<AModelInstance>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <> TBOOL T2DList<TUnk7F025898>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <> void TUnk7F173460Stack<AT2TextureNode *>::PopBack()
+{
+    Pop();
+}
+
+template <> void TUnk7F173460Stack<AT2TextureNode *>::Clear()
+{
+    while (m_iCount != 0)
+        PopBack();
+}
+
+template <> TBOOL TUnk801350A0::IsEmpty() const
+{
+    return m_iNumElements == 0;
+}
+
+TINT TUnk7F10C694::GetCount()
+{
+    return m_iCount;
+}
+
+template <> TINT T2DynamicVector<TUnk7F10E30CEntry *>::Size() const
+{
+    return m_iNumElements;
+}
+
+template <> TINT T2DynamicVector<APlayerEntity *>::Size() const
+{
+    return m_iNumElements;
+}
+
+void TModelCollisionData::S1Vector::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++) {
+    }
+    m_iNumElements = 0;
+}
+
+TINT TModelCollisionData::CollGroupVector::Size() const
+{
+    return m_iNumElements;
+}
+
+template <> void T2DynamicVector<TUINT>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++) {
+    }
+    m_iNumElements = 0;
+}
+
+template <> ASoundCommand *T2DList<ASoundCommand>::Front() const
+{
+    return static_cast<ASoundCommand *>(m_oRoot.m_pNext);
+}
+
+template <> TUINT T2DList<ASoundCommand>::Size() const
+{
+    return T2GenericDList::Size();
+}
+
+template <> TBOOL T2DList<ASoundCommand>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+TINT TUnk7F06A108::Size() const
+{
+    return m_iCount;
 }

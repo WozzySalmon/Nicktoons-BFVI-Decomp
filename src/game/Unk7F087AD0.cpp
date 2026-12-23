@@ -160,7 +160,7 @@ public:
     void Unk7F08BAE8();
     void Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue);
     void Unk7F088770(TString8 &a_rString, TINT a_iValue);
-    void Unk7F087DE8();
+    void Unk7F087DE8(TFLOAT a_fDeltaTime);
     void Unk7F0894AC(TString8 &a_rString, TINT a_iValue) __asm__("fn_7F0894AC");
     void Unk7F0897B8() __asm__("fn_7F0897B8");
     void Unk7F08BC3C(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F08BC3C");
@@ -267,7 +267,7 @@ void TUnk7F087BD0::Unk7F087BD0()
         m_pEntries[i].m_iUnk04 = 0;
 }
 
-void TUnk7F086C1C::Unk7F087DE8()
+void TUnk7F086C1C::Unk7F087DE8(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk494 != 0)
         return;

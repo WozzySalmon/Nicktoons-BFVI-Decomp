@@ -45,6 +45,9 @@ inline TUnk7F18DF4C &TUnk7F0AE88C::GetText() { return m_oUnk14; }
 // The object at lbl_801354F8 (0x160 bytes).
 class TUnk7F0AED7C {
 public:
+    virtual ~TUnk7F0AED7C();
+
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0AEF6C");
     void *Unk7F0AF160(const TCHAR *a_szName) __asm__("fn_7F0AF160");
     // Starts the subtitles with this name; a_iMask has a bit for each setting
     // they are shown with.
@@ -65,7 +68,6 @@ public:
     TTRB m_oTRB;
     TUINT8 *m_pUnk154;
     TUINT8 *m_pUnk158;
-    void *m_pUnk15C;
 };
 
 extern TUnk7F0AED7C *lbl_801354F8 __asm__("lbl_801354F8");

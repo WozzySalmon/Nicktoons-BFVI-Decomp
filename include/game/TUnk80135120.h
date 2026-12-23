@@ -15,6 +15,8 @@ public:
     TUnk80135120() __asm__("fn_7F024C54");
     virtual ~TUnk80135120();
 
+    void Unk7F024E84() __asm__("fn_7F024E84");
+
     AAnimationPoseList *Unk7F024D3C(const TCHAR *a_szType, TModelSub44 *a_pUnk) __asm__("fn_7F024D3C");
 
     static TUnk80135120 *ms_pSingleton __asm__("lbl_80135120");

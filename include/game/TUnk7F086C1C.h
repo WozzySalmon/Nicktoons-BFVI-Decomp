@@ -9,6 +9,9 @@ class TUnk7F0A7A5C;
 
 class TUnk7F086C1C {
 public:
+    ~TUnk7F086C1C();
+
+    void Unk7F087DE8(TFLOAT a_fDeltaTime);
     TBOOL Unk7F089064(const TString8 &a_rcLevel, TINT a_iUnk) __asm__("fn_7F089064");
     // Whether a level is done.
     TBOOL IsLevelDone(const TString8 &a_rcLevel) { return Unk7F089064(a_rcLevel, 4); }

@@ -7,6 +7,8 @@
 // it is on.
 class TUnk7F021D00 {
 public:
+    ~TUnk7F021D00();
+
     void Unk7F021CD0(TINT a_iValue) __asm__("fn_7F021CD0");
     void Unk7F021D1C(TINT a_iIndex, TINT a_iValue) __asm__("fn_7F021D1C");
     TINT Unk7F021D80(TINT a_iIndex) __asm__("fn_7F021D80");

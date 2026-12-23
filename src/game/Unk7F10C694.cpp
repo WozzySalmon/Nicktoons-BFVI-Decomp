@@ -5,6 +5,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F10C694.h"
 #include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk80135580.h"
@@ -77,42 +78,12 @@ public:
     TBOOL Unk7F0C1964(const TVector4 &a_rcVec) __asm__("fn_7F0C1964");
 };
 
-class TUnk7F10C694Entry {
-public:
-    TUnk7F10C694Entry() __asm__("fn_7F10D290");
-
-    void *m_pUnk0;          // 0x00
-    TUINT8 m_aUnk04[0x0C];  // 0x04
-    TVector4 m_vUnk10;      // 0x10
-};
-
 class TUnk7F10C694Iterator {
 public:
     TUnk7F10C694Iterator(TUnk7F10C694 *a_pContainer, TINT a_iIndex) __asm__("fn_7F10D044");
 
     TINT m_iIndex;                  // 0x00
     TUnk7F10C694 *m_pContainer;     // 0x04
-};
-
-class TUnk7F10C694 {
-public:
-    TUnk7F10C694(ABaseEntity *a_pOwner);
-    ~TUnk7F10C694();
-
-    TINT GetCount() __asm__("fn_7F0050A0");
-    TUnk7F10C694Entry *Unk7F10D024() __asm__("fn_7F10D024");
-    void Unk7F10C718(void *a_pUnk);
-    const TVector4 *Unk7F10C754(void *a_pUnk);
-    void Unk7F10C860();
-    TBOOL Unk7F10C8BC(void *a_pUnk);
-    void Unk7F10C924() __asm__("fn_7F10C924");
-    void Unk7F10D020() __asm__("fn_7F10D020");
-    void Unk7F10D19C() __asm__("fn_7F10D19C");
-
-    TINT m_iCount;                      // 0x00
-    TUINT8 m_aUnk04[0x0C];              // 0x04
-    TUnk7F10C694Entry m_aEntries[3];    // 0x10
-    void *m_pOwner;                     // 0x70
 };
 
 class TUnk7F10C694Filter : public ACollisionFunctor {

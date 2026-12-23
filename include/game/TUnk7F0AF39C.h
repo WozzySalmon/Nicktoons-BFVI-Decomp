@@ -22,6 +22,9 @@ struct TUnk7F0AF39CMain {
 class TUnk7F0AF39C {
 public:
     TUnk7F0AF39C() __asm__("fn_7F0AF39C");
+    ~TUnk7F0AF39C();
+
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0AF998");
     // A player reaches the end (or falls).
     void Unk7F0AFD6C(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0AFD6C");
     void Unk7F0AFE6C() __asm__("fn_7F0AFE6C");

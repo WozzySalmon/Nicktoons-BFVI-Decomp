@@ -333,7 +333,7 @@ TUnk7F18B6C0 *TUnk7F00C870::GetMotor(TINT a_iMotor)
 void TUnk7F00C870::PlayForPlayers(TINT a_iEffect)
 {
     TUnk8013558C *pPlayers = lbl_8013558C;
-    TINT iNumPlayers = pPlayers->m_oUnk04.Unk7F0050A8();
+    TINT iNumPlayers = pPlayers->m_oUnk04.Size();
     TUnk7F10E2B8Player *pPlayer;
     for (TINT i = 0; i < iNumPlayers; i++) {
         pPlayer = pPlayers->Unk7F10E2B8(i);
@@ -342,7 +342,7 @@ void TUnk7F00C870::PlayForPlayers(TINT a_iEffect)
                 TUnk80135098Controller oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }
-            if ((m_iPlayers == 1 || m_iPlayers == 2) && lbl_8013558C->m_oUnk04.Unk7F0050A8() == 2 && i == 1) {
+            if ((m_iPlayers == 1 || m_iPlayers == 2) && lbl_8013558C->m_oUnk04.Size() == 2 && i == 1) {
                 TUnk80135098Controller oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }

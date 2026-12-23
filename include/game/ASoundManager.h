@@ -241,6 +241,11 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     TINT m_iUnk2C;            // 0x2C: the track
 };
 
+template <> ASoundCommand *T2DList<ASoundCommand>::Front() const;
+template <> TUINT T2DList<ASoundCommand>::Size() const;
+template <> TBOOL T2DList<ASoundCommand>::IsEmpty() const;
+template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() const;
+
 // Orders a voice's commands by time.
 struct ASoundCommandSortResults {
     TINT operator()(const ASoundCommand &a_rcA, const ASoundCommand &a_rcB) const
@@ -383,6 +388,8 @@ public:
     void Unk7F016854();
     static TBOOL Unk7F0168A0(void *a_pCaller, void *a_pOwner, void *a_pData);
     TBOOL Unk7F0168C8(TFLOAT a_fDeltaTime);
+    // FMOD's file functions fail from now on.
+    void Unk7F01B6A0();
     // The number of the sound that voice a_iVoice plays, or -1.
     TINT Unk7F016DFC(TINT a_iVoice);
 

@@ -264,7 +264,7 @@ void TUnk7F0AE88C::Unk7F0AE94C()
 
 void TUnk7F0AF39C::Unk7F0AFF8C()
 {
-    if (lbl_8013558C->m_oUnk04.Unk7F0050A8() > 1) {
+    if (lbl_8013558C->m_oUnk04.Size() > 1) {
         TINT iValue = 1;
         if (m_iUnk28 == 1)
             iValue = 0;

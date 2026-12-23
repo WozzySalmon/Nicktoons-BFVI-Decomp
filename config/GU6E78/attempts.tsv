@@ -10939,3 +10939,6 @@ Erase__t8T2Vector2Z22TUnk80135098Controlleri2RCQ2t8T2Vector2Z22TUnk80135098Contr
 Clear__t8T2Vector2Z22TUnk80135098Controlleri2	game/TUnk80135098	7F00A6A0	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 __18AEndLevelSaveState	game/Unk7F03D944	7F03D968	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 OnUpdate__24ACreateSaveGameMenuStatef	game/Unk7F0567F4	7F056908	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
+fn_7F01B6A0	game/Unk7F01610C	7F01B6A0	claude	2026-12-23	matched	written from the disassembly
+Unk7F051124__12TUnk7F05023C	game/Unk7F050228	7F051124	claude	2026-12-23	matched	written from the disassembly
+Unk7F087DE8__12TUnk7F086C1C	game/Unk7F087AD0	7F087DE8	claude	2026-12-23	matched	written from the disassembly

@@ -661,7 +661,7 @@ void TUnk7F05023C::Unk7F0510CC(TINT a_iType)
     }
 }
 
-void TUnk7F05023C::Unk7F051124()
+void TUnk7F05023C::Unk7F051124(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk94 != TNULL)
         m_pUnk94->Unk7F073294();

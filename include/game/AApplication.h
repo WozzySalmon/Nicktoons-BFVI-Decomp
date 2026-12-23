@@ -12,7 +12,7 @@ class TUnkStateMgr;
 // game/Unk7F004000.cpp and game/Unk7F00872C.cpp.
 class AApplication : public TApplication {
 public:
-    AApplication() TSTRIPPED;
+    AApplication();
     virtual ~AApplication();
     virtual TBOOL OnCreate(TINT argc, TCHAR **argv);
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -25,6 +25,7 @@ public:
     void SetPaused(TBOOL a_bPaused);
     void Unk7F004D64();
     void ParseCommandLine(TINT argc, TCHAR **argv);
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
     void UpdateSound(TFLOAT a_fDeltaTime);
     void SetSlot(TINT a_iSlot);
     void CreateSaveData();

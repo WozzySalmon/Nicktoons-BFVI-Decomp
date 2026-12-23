@@ -72,7 +72,7 @@ public:
     void Unk7F05100C();
     void Unk7F051010(TINT a_iState);
     void Unk7F0510CC(TINT a_iType);
-    void Unk7F051124();
+    void Unk7F051124(TFLOAT a_fDeltaTime);
 
     TUnk7F050228 m_oUnk04;     // 0x4
     TTRB *m_pTRB;              // 0xC

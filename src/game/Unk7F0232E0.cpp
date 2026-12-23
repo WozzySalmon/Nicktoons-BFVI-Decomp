@@ -6,16 +6,8 @@
 // original's code.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AModelLoader.h"
 #include "toshi/TObject.h"
-
-class AModelLoader {
-    TDECLARE_CLASS();
-
-public:
-    AModelLoader() __asm__("fn_7F023388");
-
-    TUINT8 m_aUnk[0x144];
-};
 
 TClass *AModelLoader::GetClass() const { return &ms_oClass; }
 TObject *AModelLoader::CreateTObject() { return (TObject *)new AModelLoader(); }

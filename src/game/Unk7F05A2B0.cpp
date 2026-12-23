@@ -84,7 +84,7 @@ ABonusLevelResultsMenuState::~ABonusLevelResultsMenuState() {}
 
 void ABonusLevelResultsMenuState::Init()
 {
-    lbl_8013558C->m_oUnk04.Unk7F0050A8();
+    lbl_8013558C->m_oUnk04.Size();
     m_iUnk15C0 = 1;
     lbl_80135098->Unk7F00A374(0);
     m_oInput.Unk7F00976C(1, 0, -1.0f);

@@ -16,6 +16,7 @@ game/Unk7F004000.cpp:
 	.ctors      start:0x7F1EB224 end:0x7F1EB228
 	.dtors      start:0x7F1EB784 end:0x7F1EB788
 	.rodata     start:0x800437F8 end:0x800438C0
+	.bss        start:0x800AD55C end:0x800AD5C0
 
 game/AAssetStreaming.cpp:
 	.vmtext     start:0x7F005200 end:0x7F005B34

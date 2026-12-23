@@ -25,7 +25,6 @@ extern const TFLOAT lbl_80136C48 __asm__("lbl_80136C48");
 extern TUnk80135580 *lbl_80135580;
 
 // How many players are playing.
-TINT fn_7F0050A8(void *a_pUnk) __asm__("fn_7F0050A8");
 
 AEnemyLOSCollisionFunctor *AEnemyBehaviour::ms_pLOSCollisionFunctor;
 static T2DList<AEnemyBehaviourTask> s_oFreeTasks;
@@ -676,7 +675,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     else
         fFrustration = 0.0f;
 
-    if (fn_7F0050A8((TUINT8 *)lbl_8013558C + 4) == 2 && pPlayer->m_iUnk120) {
+    if (lbl_8013558C->m_oUnk04.Size() == 2 && pPlayer->m_iUnk120) {
         TUnk8013558C *pPlayers = lbl_8013558C;
         TUnk7F10E2B8Player *pData = pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(pPlayer));
         fHits = fHitFactor * ((TFLOAT)pData->m_iUnk18 / (TFLOAT)lbl_80135580->m_iUnk04);

@@ -87,7 +87,7 @@ TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
 TINT ASoundManager::ms_iPauseCount = 0;
 const TCHAR *g_szSoundFileSystem = "local";
 const TCHAR *g_szSoundPath = "Data/Sound/";
-// Set for good by fn_7F01B6A0: FMOD's file functions then fail.
+// Set for good by ASoundManager::Unk7F01B6A0: FMOD's file functions then fail.
 TBOOL g_bSoundFilesOff = TFALSE;
 
 inline ASoundManager::CommandHandlers::CommandHandlers()
@@ -1258,7 +1258,6 @@ TINT fn_7F019B48(void *a_pFile) __asm__("fn_7F019B48");
 TINT fn_7F019BA4(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile) __asm__("fn_7F019BA4");
 TINT fn_7F019CC4(void *a_pFile, TINT a_iOffset, TINT a_iOrigin) __asm__("fn_7F019CC4");
 TINT fn_7F019D24(void *a_pFile) __asm__("fn_7F019D24");
-void fn_7F01B6A0() __asm__("fn_7F01B6A0");
 
 void *fn_7F019A78(const TCHAR *a_szName, const TCHAR *a_szMode)
 {
@@ -1818,7 +1817,7 @@ void ASoundManager::Unk7F01B4C8()
     }
 }
 
-void fn_7F01B6A0()
+void ASoundManager::Unk7F01B6A0()
 {
     g_bSoundFilesOff = TTRUE;
 }

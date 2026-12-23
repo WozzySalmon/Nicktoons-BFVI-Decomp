@@ -1,6 +1,7 @@
 #ifndef GAME_TUNK7F10E30CENTRY_H
 #define GAME_TUNK7F10E30CENTRY_H
 
+#include "game/TUnk7F10C694.h"
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk7F165750.h"
 #include "toshi/T2DList.h"
@@ -10,16 +11,6 @@ class AVisibleEntity;
 struct TUnk7F0FE0ACSub {
     TUINT8 m_aPad[0x78];
     TINT m_iUnk78;
-};
-
-class TUnk7F10C694 {
-public:
-    ~TUnk7F10C694();
-
-    TINT m_iCount;
-    TUINT8 m_aUnk04[0x0C];
-    TUINT8 m_aUnk10[0x60];
-    void *m_pOwner;
 };
 
 // A player's entry in the score display (0x130 bytes). Code in
