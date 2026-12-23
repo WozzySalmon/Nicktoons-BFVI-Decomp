@@ -72,8 +72,8 @@ void TParticles::RenderVerts(t_SetVertsFn a_fnSetPosition, t_SetVertsFn a_fnSetU
         if (pMesh == TNULL) {
             bDone = TTRUE;
         } else {
-            TINT iMaxVertices = pMesh->GetMaxVertices();
-            TINT iNumParticles = iMaxVertices / (TUINT)GetVertsPerNumParticles(1);
+            TUINT uiNumVerts = pMesh->GetMaxVertices();
+            TINT iNumParticles = uiNumVerts / GetVertsPerNumParticles(1);
             if (iNumParticles == 0)
                 return;
             if (iNumParticles + iParticle >= m_iNumRenderingParticles) {
@@ -87,9 +87,9 @@ void TParticles::RenderVerts(t_SetVertsFn a_fnSetPosition, t_SetVertsFn a_fnSetU
                 a_fnSetPosition(pMesh, i * 4, iParticle, a_pParticles);
                 iParticle++;
             }
-            TINT iNumVerts = GetVertsPerNumParticles(iNumParticles);
+            uiNumVerts = GetVertsPerNumParticles(iNumParticles);
             TINT iNumIndices = a_fnSetIndices(pMesh, iNumParticles, a_pParticles);
-            pMesh->Unlock(iNumVerts, iNumIndices);
+            pMesh->Unlock(uiNumVerts, iNumIndices);
         }
     } while (!bDone);
 }
@@ -108,9 +108,3 @@ TINT TParticles::SetQuadIndices(TParticleMesh *a_pMesh, TINT a_iNumParticles, TP
     }
     return a_iNumParticles * 6;
 }
-
-TINT TParticles::GetVertsPerNumParticles(TINT a_iNumParticles) { return a_iNumParticles * 4; }
-
-TINT TParticles::GetMaxNumParticles() { return m_iNumParticles; }
-
-void TParticles::SetNumRenderingParticles(TINT a_iNumParticles) { m_iNumRenderingParticles = a_iNumParticles; }

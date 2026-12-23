@@ -38,3 +38,8 @@ add_relocations:
 - source: .vmtext:0x7F178DEC
   type: l
   target: __OSBusClock
+# TGenericParticles::RenderVertsMesh loads this half before a branch, too far
+# from its other half for dtk to pair them.
+- source: .vmtext:0x7F09E0AC
+  type: ha
+  target: lbl_80054EA4

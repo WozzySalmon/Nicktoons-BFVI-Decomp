@@ -885,6 +885,8 @@ game/Unk7F09427C.cpp:
 	.ctors      start:0x7F1EB3D8 end:0x7F1EB3DC
 	.dtors      start:0x7F1EB918 end:0x7F1EB91C
 	.rodata     start:0x80054DC8 end:0x80054F08
+	.bss        start:0x800CC860 end:0x800CCCB0
+	.sdata      start:0x80135324 end:0x8013533C align:4
 
 game/Unk7F09E480.cpp:
 	.vmtext     start:0x7F09E480 end:0x7F09EC88

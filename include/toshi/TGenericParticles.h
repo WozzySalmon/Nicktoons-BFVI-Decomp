@@ -6,8 +6,9 @@
 #include "toshi/TParticleKeyframe.h"
 #include "toshi/TParticles.h"
 #include "toshi/TQuaternion.h"
+#include "toshi/TVector2.h"
 
-// The particles of a TGenericParticlesSettings (0x200 bytes), as in OpenToshi.
+// The particles of a TGenericParticlesSettings (0x220 bytes), as in OpenToshi.
 // Code in game/Unk7F09427C.cpp.
 class TGenericParticles : public TParticles {
 public:
@@ -59,12 +60,17 @@ public:
     void InitRotations();
     void UpdateRotations(TFLOAT a_fDeltaTime);
     void UpdateLighting();
+    void RenderVertsRibbon(t_SetVertsFn a_fnSetPosition, t_SetVertsFn a_fnSetUV, t_SetVertsFn a_fnSetColour, t_SetIndicesFn a_fnSetIndices, TParticles *a_pParticles);
+    void RenderVertsMesh();
 
     TBOOL HasFlag(TUINT32 a_uiFlag) const TSTRIPPED;
     TParticleFloatBuffer &GetSizes() TSTRIPPED;
+    const TMatrix44 &GetTransform() const TSTRIPPED;
 
     // The vertex writers (TParticles::t_SetVertsFn), picked by Initialise from
     // the settings.
+    // The TSTRIPPED ones are OpenToshi's: the game has only their constants.
+    static void SetPosition(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles) TSTRIPPED;
     static void SetPositionSizeBlend(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
     static void SetPositionSizeBlendRotate(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
     static void SetPositionSpark(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
@@ -76,11 +82,36 @@ public:
     static void SetColourFromKeyframe(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
     static void SetColourFromBufferWithLighting(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
     static void SetColourFromKeyframeWithLighting(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles);
+    static void SetConstantColourBlend(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles) TSTRIPPED;
+    static void SetColourBlend(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles) TSTRIPPED;
+    static void SetPositionRibbon(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles, const TVector4 *a_pUp);
     static TINT RenderRibbonIndices(TParticleMesh *a_pMesh, TINT a_iNumParticles, TParticles *a_pParticles);
 
     // The sizes (m_fnGetSize).
     static TFLOAT GetSizeFixed(TGenericParticles *a_pParticles, TINT a_iParticle);
     static TFLOAT GetSizeKeyframe(TGenericParticles *a_pParticles, TINT a_iParticle);
+
+    // The corners of the rotated quads (four for each rotation, set by
+    // UpdateRotations).
+    static TVector4 s_avQuadRotations[MAX_ROTATIONS * 4];
+    static TVector4 s_vRibbonUp;
+    // The quad corners (RENDERSTYLE_QUAD, set by Render).
+    static TVector4 s_vBLOffset;
+    static TVector4 s_vTLOffset;
+    static TVector4 s_vBROffset;
+    static TVector4 s_vTROffset;
+    static TINT s_iNumRotations;
+    static TFLOAT s_fYoungestLife;
+    static TFLOAT s_fOldestLife;
+    // The lighting (UpdateLighting).
+    static TINT s_iLightR;
+    static TINT s_iLightG;
+    static TINT s_iLightB;
+    // The constants of the settings being rendered (Render).
+    static TUINT32 s_uiConstCol0;
+    static TUINT32 s_uiConstCol1;
+    static TFLOAT s_fConstSize0;
+    static TFLOAT s_fConstSize1;
 
     TParticleV4Buffer m_avPosition;          // 0x30
     TParticleV4Buffer m_avVelocity;          // 0x40
@@ -109,11 +140,17 @@ public:
     TFLOAT m_fTime;                          // 0x1B0
     TGenericParticlesSettings *m_pSettings;  // 0x1B4
     State m_aStates[4];                      // 0x1B8
+    TFLOAT m_afConstantUVs[8];               // 0x1F8: the corners' texture coordinates
 };
 
 inline TParticleFloatBuffer &TGenericParticles::GetSizes()
 {
     return m_afSize;
+}
+
+inline const TMatrix44 &TGenericParticles::GetTransform() const
+{
+    return m_oTransform;
 }
 
 inline TBOOL TGenericParticles::HasFlag(TUINT32 a_uiFlag) const

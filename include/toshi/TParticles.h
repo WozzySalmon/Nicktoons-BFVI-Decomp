@@ -27,9 +27,9 @@ public:
     virtual ~TParticles();
     virtual void Initialise() = 0;
     virtual void Deinitialise();
-    virtual TINT GetVertsPerNumParticles(TINT a_iNumParticles);
-    virtual TINT GetMaxNumParticles();
-    virtual void SetNumRenderingParticles(TINT a_iNumParticles);
+    virtual TINT GetVertsPerNumParticles(TINT a_iNumParticles) { return a_iNumParticles * 4; }
+    virtual TINT GetMaxNumParticles() { return m_iNumParticles; }
+    virtual void SetNumRenderingParticles(TINT a_iNumParticles) { m_iNumRenderingParticles = a_iNumParticles; }
     virtual void SetNumParticles(TINT a_iNumParticles);
     virtual TBOOL IsVisible();
     // TFALSE when the particles are finished.

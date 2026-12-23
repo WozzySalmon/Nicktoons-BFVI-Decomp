@@ -186,6 +186,7 @@ public:
         TVector4 vPos(a_fX, a_fY, a_fZ, 1.0f);
         TMatrix44::TransformVector(GetTranslation(), *this, vPos);
     }
+    void Translate(const TVector4 &a_rcTranslation) { TransformVector(GetTranslation(), *this, a_rcTranslation); }
     // Sets a row, its w 1 for the translation and 0 for the axes
     // (OpenToshi's SetBasisVector; the game's LookAtDirection sets the three
     // axes with it).

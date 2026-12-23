@@ -26,8 +26,7 @@ struct TBillboardQuadRenderSettings {
     TVector3 m_vUp;            // 0x0
     TVector3 m_vForward;       // 0xC
     TINT16 m_iNumRotations;    // 0x18
-    TUINT8 m_uiFlags;          // 0x1A
-    TUINT8 m_uiUnk1B;          // 0x1B
+    TUINT16 m_uiFlags;         // 0x1A
     TFLOAT m_fMinX;            // 0x1C
     TFLOAT m_fMaxX;            // 0x20
     TFLOAT m_fMinY;            // 0x24
