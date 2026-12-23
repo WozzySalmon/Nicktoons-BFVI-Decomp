@@ -17,7 +17,6 @@
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -107,7 +106,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_apElements[4] = &m_aPlayers[1].m_oTime;
     m_apElements[5] = &m_aPlayers[0].m_oRounds;
     m_apElements[6] = &m_aPlayers[1].m_oRounds;
-    TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     m_oBox.SetDimensions(pData->m_fUnk938, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
     if (lbl_8013558C->m_oUnk04.Size() == 1)
@@ -151,9 +150,9 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), lbl_80135224->m_pUnk58->m_aUnk34);
-    TUnk80135224Data::TUnk5B0 *pBox = &lbl_80135224->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, pBox);
+    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, pBox);
     m_oUnk2C.Unk7F06BD38(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -235,7 +234,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelSucceedTimeMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = lbl_80135224->m_pUnk58->m_avUnk8F0;
+    const TVector2 *pvPositions = TUnk80135224::ms_pSingleton->m_pUnk58->m_avUnk8F0;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

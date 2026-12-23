@@ -57,7 +57,6 @@ void fn_8001EFE0(TUnk30 *a_pMatrix);
 }
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 void *BinkAlloc(TUINT a_uiSize);
 void BinkFree(void *a_pMem);
@@ -283,7 +282,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
         } else {
             lbl_800AD4F0.m_bUnk54 = TFALSE;
         }
-        lbl_80135224->Unk7F0676B4()->AddChildTail(m_pElement);
+        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
     }
 
     if (m_iStartFrame != -1) {

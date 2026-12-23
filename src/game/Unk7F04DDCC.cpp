@@ -39,8 +39,8 @@ public:
 
 class TUnk7F065C84 : public TUnkNodeObj {
 public:
-    TUnk7F065C84() __asm__("fn_7F065C84");
-    void Unk7F065D24(const TCHAR *a_pUnk, TINT a_iFlag) __asm__("fn_7F065D24");
+    TUnk7F065C84() __asm__("__12TUnk7F065C84");
+    void Unk7F065D24(const TCHAR *a_pUnk, TINT a_iFlag) __asm__("SetPicture__12TUnk7F065C84PCci");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x64];
     TUINT32 m_uiUnk74;

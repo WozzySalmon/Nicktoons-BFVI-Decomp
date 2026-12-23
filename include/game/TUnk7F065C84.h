@@ -1,22 +1,47 @@
 #ifndef GAME_TUNK7F065C84_H
 #define GAME_TUNK7F065C84_H
 
+#include "game/AMainThreadJob.h"
 #include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F18D968.h"
 
-// A GUI element that shows a picture.
+class ATextureLibrary;
+
+// A GUI element that fills the screen with a picture (0xF8 bytes): six
+// textures of a library of their own. Code in game/Unk7F065C84.cpp.
 class TUnk7F065C84 : public TUnk7F18BD34 {
 public:
-    TUnk7F065C84() __asm__("fn_7F065C84");
+    enum {
+        NUM_ROWS = 2,
+        NUM_COLUMNS = 3
+    };
+
+    // m_eState
+    enum {
+        STATE_Idle,
+        STATE_Loading,
+        STATE_Waiting // to be loaded
+    };
+
+    TUnk7F065C84();
     virtual ~TUnk7F065C84();
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void Unk7F065D24(const TCHAR *a_szName, TINT a_iFlag) __asm__("fn_7F065D24");
-    void Unk7F065DAC() __asm__("fn_7F065DAC");
+    // Shows data/matlibs/<a_szName>.ttl, loaded now or in the background.
+    void SetPicture(const TCHAR *a_szName, TBOOL a_bInBackground);
+    void Unload();
+    void LoadLibrary(const TCHAR *a_szName, TBOOL a_bInBackground);
+    void CreatePictures();
 
-    TINT GetUnk74() const { return m_iUnk74; }
+    TINT GetState() const TSTRIPPED;
 
-    TUINT8 m_aUnk54[0x74 - 0x54];
-    TINT m_iUnk74; // 0x74: 0 until a picture is asked for?
-    TUINT8 m_aUnk78[0xF8 - 0x78];
+    ATextureLibrary *m_pLibrary;                       // 0x54
+    TUnk7F18D968 *m_apPictures[NUM_ROWS * NUM_COLUMNS]; // 0x58
+    AMatLibLoaderJob *m_pJob;                          // 0x70
+    TINT m_eState;                                     // 0x74
+    TCHAR m_szName[0x80];                              // 0x78
 };
+
+inline TINT TUnk7F065C84::GetState() const { return m_eState; }
 
 #endif

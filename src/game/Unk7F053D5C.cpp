@@ -11,7 +11,6 @@
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *AVideoMenuState::GetClass() const { return &ms_oClass; }
 TObject *AVideoMenuState::CreateTObject() { return (TObject *)new AVideoMenuState(); }
@@ -37,12 +36,12 @@ void AVideoMenuState::OnInsertion()
     const void *pText2 = pTexts->GetString(0x4a);
     const void *pText3 = pTexts->GetString(0x4b);
     const void *pText4 = pTexts->GetString(0x4c);
-    m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(pText3, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(pText4, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText3, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(pText4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

@@ -33,7 +33,6 @@ public:
     TUnk7F071B74 m_oText;                 // 0x1780
 };
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
@@ -41,7 +40,7 @@ extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 TDEFINE_CLASS_NORUNTIME(ABonusLevelPlayerReadyState, ABaseMenuState, 0x10000, 1);
 
 ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_iPlayer)
-    : m_oPrompt(lbl_80135224->m_pUnk58->m_aUnkAC)
+    : m_oPrompt(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnkAC)
 {
     m_iUnk15C0 = 1;
     lbl_80135098->Unk7F00A374(0);
@@ -60,9 +59,9 @@ ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 
 void ABonusLevelPlayerReadyState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &lbl_80135224->m_pUnk58->m_aUnk34);
-    TUnk80135224Data::TUnk5B0 *pBox = &lbl_80135224->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, pBox);
+    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, pBox);
     m_oUnk2C.Unk7F06BD38(0);
     TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
     m_oText.SetAnchors(7, 4);
@@ -78,7 +77,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     if (fTextWidth > fWidth - pBox->m_fUnk0C)
         fNewWidth = fTextWidth + pBox->m_fUnk0C;
     m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
-    TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     m_oPrompt.Unk7F071E48(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
@@ -106,7 +105,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 void ABonusLevelPlayerReadyState::OnActivate()
 {
     m_oUnk2C.m_pUnkB0->AddChildTail(&m_oText);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oPrompt);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompt);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
 }

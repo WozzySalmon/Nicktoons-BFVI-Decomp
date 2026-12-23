@@ -11,7 +11,6 @@
 #include "game/TUnk80135760.h"
 #include "toshi/TMath.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 typedef TUnkStateMgr::States States;
 
@@ -53,9 +52,9 @@ void TUnkStateMgr::Create()
     m_pFade->SetVisible(TFALSE);
     m_pFade->SetAlpha(fAlpha);
     m_pFade->SetUnk50(0x1D);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(m_pFade);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
 
-    TFLOAT fOffset = (fHeight - lbl_80135224->Unk7F0676B4()->GetHeight()) * 0.5f;
+    TFLOAT fOffset = (fHeight - TUnk80135224::ms_pSingleton->GetRootElement()->GetHeight()) * 0.5f;
     m_fTopBarHeight = fHeight * 0.12053572f;
     m_pTopBar = new (g_apPoolBlocks[0]) TUnk7F18DC14();
     m_pTopBar->Unk7F18DC94(fWidth, m_fTopBarHeight);
@@ -74,8 +73,8 @@ void TUnkStateMgr::Create()
     m_pBottomBar->SetVisible(TFALSE);
     m_pBottomBar->SetUnk50(0x1D);
 
-    lbl_80135224->Unk7F0676B4()->AddChildTail(m_pTopBar);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(m_pBottomBar);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pTopBar);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pBottomBar);
     PushState(new (g_apPoolBlocks[0]) AGameState());
 }
 
@@ -177,7 +176,7 @@ void TUnkStateMgr::PopAllStates()
 void TUnkStateMgr::SetFadeVisible(TBOOL a_bVisible)
 {
     m_pFade->SetVisible(a_bVisible);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(m_pFade);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
 }
 
 void TUnkStateMgr::SetFadeAlpha(TFLOAT a_fAlpha)

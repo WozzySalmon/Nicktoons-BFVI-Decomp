@@ -28,7 +28,6 @@ struct TCutsceneData {
     Entry *m_pEntries;
 };
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TCutsceneData *lbl_801351D0 __asm__("lbl_801351D0");
@@ -65,8 +64,8 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oUnk2C.Unk7F06BA6C(pLocale->GetString(0x98), lbl_80135224->m_pUnk58->m_aUnk34);
-    m_pList = m_oUnk2C.fn_7F06BC10(0, 4, lbl_80135224->m_pUnk58->m_aUnk2A4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_oUnk2C.Unk7F06BA6C(pLocale->GetString(0x98), TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_pList = m_oUnk2C.fn_7F06BC10(0, 4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk2A4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
         TINT iMovie = GetMovie(i);
@@ -83,7 +82,7 @@ void ACutSceneBrowserState::OnInsertion()
 
     m_pList->Unk7F06F2C4();
     m_pList->m_oUnk4BC.Unk7F06B25C(0);
-    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

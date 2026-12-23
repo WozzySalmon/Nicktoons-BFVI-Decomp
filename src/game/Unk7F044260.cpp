@@ -20,7 +20,6 @@
 #include "game/TUnkStateMgr.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 class T2GUIFont;
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
@@ -90,8 +89,8 @@ void TUnk7F044260::OnInsertion()
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
     m_oPanel.Show();
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oPanel);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPanel);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
 
     AProjectileManager::ms_pSingleton->InitPool(0, 10);
     AEnemyManager::ms_pSingleton->InitEnemyPool(0, 10);

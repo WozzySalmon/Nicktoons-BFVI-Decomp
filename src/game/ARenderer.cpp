@@ -39,7 +39,6 @@ extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
 void fn_7F0907A8() __asm__("fn_7F0907A8");
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TINT lbl_80135128;            // the models drawn in this frame
 extern AModelInstance *lbl_80135130; // the one to draw later
 extern const TFLOAT lbl_80136A54;    // 1.0f
@@ -125,7 +124,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
     if (bRenderMovie == TTRUE) {
         if (m_bUnk54 == TTRUE) {
             GetAppCamera();
-            lbl_80135224->Unk7F0676BC(m_bUnk4C);
+            TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
             InitialiseViewPort();
             RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TFALSE);
             RenderGUI(TFALSE);
@@ -145,7 +144,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         }
 
         GetAppCamera();
-        lbl_80135224->Unk7F0676BC(m_bUnk4C);
+        TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
         InitialiseViewPort();
 
         if (lbl_80135240 && lbl_80135240->m_bUnk20) {
@@ -171,7 +170,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         RenderGUI(TFALSE);
     } else if (m_bIsLoadingScreen == TTRUE) {
         GetAppCamera();
-        lbl_80135224->Unk7F0676BC(m_bUnk4C);
+        TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
         InitialiseViewPort();
         RenderLoadingScreen(a_fDeltaTime);
         RenderGUI(TFALSE);

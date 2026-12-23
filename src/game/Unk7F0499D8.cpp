@@ -14,7 +14,6 @@
 #include "toshi/TString8.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C");
@@ -111,7 +110,7 @@ void ACreditsMenuState::OnInsertion()
 {
     TFLOAT fScreenWidth, fScreenHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
-    TUnk7F18BD34 *pRoot = lbl_80135224->Unk7F0676B4();
+    TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     for (TINT i = 0; i < NUM_LINES; i++) {

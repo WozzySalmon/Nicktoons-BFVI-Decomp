@@ -17,7 +17,6 @@
 #include "toshi/TStringManager.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 // The index of a controller.
 
@@ -89,18 +88,18 @@ void AControllerHelpMenuState::OnInsertion()
     void *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
     void *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oUnk2C.Unk7F06BA6C(pText, lbl_80135224->m_pUnk58->m_aUnk34);
-    m_pLayoutItem = m_oUnk2C.Unk7F06BB7C(m_awszLayout, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_oUnk2C.Unk7F06BA6C(pText, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_pLayoutItem = m_oUnk2C.Unk7F06BB7C(m_awszLayout, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pLayoutItem->Unk7F06E0F8(apText[0], apText[1], TTRUE);
     m_pLayoutItem->Unk7F06E0F8(apText[2], apText[3], TTRUE);
     TINT iLayout = GetLayout();
     m_pLayoutItem->m_oUnk4BC.Unk7F06B25C(iLayout);
-    m_pVibrationItem = m_oUnk2C.Unk7F06BB7C(m_awszVibration, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVibrationItem = m_oUnk2C.Unk7F06BB7C(m_awszVibration, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pVibrationItem->Unk7F06E0A4(pText4, TTRUE);
     m_pVibrationItem->Unk7F06E0A4(pText5, TTRUE);
     TINT iVibration = GetVibrationChoice(GetVibration());
     m_pVibrationItem->m_oUnk4BC.Unk7F06B25C(iVibration);
-    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk590);
+    m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk590);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

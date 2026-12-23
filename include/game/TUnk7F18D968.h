@@ -22,11 +22,15 @@ public:
     // Allocates a_iCount points and texture coordinates.
     void Unk7F18DA20(TINT a_iCount);
 
+    void SetMaterial(T2GUIMaterial *a_pMaterial) TSTRIPPED;
+
     T2GUIMaterial *m_pMaterial; // 0x54
     TINT m_iNumPoints;          // 0x58
     TVector2 *m_pPoints;        // 0x5C
     TVector2 *m_pUVs;           // 0x60
     TBOOL m_bHasDimensions;     // 0x64
 };
+
+inline void TUnk7F18D968::SetMaterial(T2GUIMaterial *a_pMaterial) { m_pMaterial = a_pMaterial; }
 
 #endif

@@ -13,7 +13,6 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
 
-extern TUnk80135224 *lbl_80135224;
 extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
 // How far the pictures are up and to the left.
 extern TINT lbl_80135228 __asm__("lbl_80135228");
@@ -22,7 +21,7 @@ extern TINT lbl_8013522C __asm__("lbl_8013522C");
 TUnk7F07A048::TUnk7F07A048()
     : m_pOwner(TNULL), m_oElement(48, 1.0f)
 {
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oElement);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oElement);
     m_oElement.SetUnk50(1);
     m_oElement.SetAnchors(0, 4);
     Unk7F07A128();

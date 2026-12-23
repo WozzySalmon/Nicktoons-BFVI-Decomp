@@ -21,6 +21,16 @@ public:
         m_aVectors[2].Set(0.0f, 0.0f);
     }
 
+    // OpenBarnyard's Scale.
+    void Scale(TFLOAT a_fX, TFLOAT a_fY)
+    {
+        T2GUITransform oScale;
+        oScale.m_aVectors[0].Set(a_fX, 0.0f);
+        oScale.m_aVectors[1].Set(0.0f, a_fY);
+        oScale.m_aVectors[2].Set(0.0f, 0.0f);
+        PreMultiply(oScale);
+    }
+
     void SetTranslation(TFLOAT a_fX, TFLOAT a_fY)
     {
         m_aVectors[2].x = a_fX;

@@ -22,7 +22,6 @@
 
 extern T2GlobalAllocator lbl_80136388;
 extern TUnk80135098 *lbl_80135098;
-extern TUnk80135224 *lbl_80135224;
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
@@ -127,7 +126,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new Button(lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk148);
+        m_apButtons[i] = new Button(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk148);
         m_apButtons[i]->SetEnabled(TTRUE);
         m_apButtons[i]->Unk7F06867C(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((Button::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
@@ -137,7 +136,7 @@ void AAINetworkCreationState::CreateButtons()
         m_apButtons[i]->GetDimensions(fWidth, fHeight);
         fY += fHeight + 2.0f;
         fMaxWidth = TMath::Max(fMaxWidth, fWidth);
-        lbl_80135224->Unk7F0676B4()->AddChildTail(m_apButtons[i]);
+        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_apButtons[i]);
     }
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
         m_apButtons[i]->GetDimensions(fX, fY);

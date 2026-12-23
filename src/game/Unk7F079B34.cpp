@@ -6,7 +6,6 @@
 #include "game/TUnk7F18DF4C.h"
 #include "game/TUnk80135224.h"
 
-extern TUnk80135224 *lbl_80135224;
 extern T2GUIFont *lbl_8013521C;
 
 // The time left in a bonus level: a picture, a turning spiral and the seconds
@@ -56,5 +55,5 @@ void TUnk7F079B34::Unk7F079FAC(TFLOAT a_fTime)
     TINT iTime = TMath::CeilToInt(a_fTime);
     iTime = TMath::Max(iTime, 0);
     TStringManager::String16Format(m_wszTime, 4, (const TWCHAR *)"\0%\0d\0", iTime);
-    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, lbl_80135224->m_pUnk58->m_fUnk970));
+    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk970));
 }

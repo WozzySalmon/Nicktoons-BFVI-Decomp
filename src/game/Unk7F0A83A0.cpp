@@ -16,7 +16,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 
-extern TUnk80135224 *lbl_80135224;
 
 extern "C" {
 // The memory-card library's set-up and the unmount of a slot (CARDInit and
@@ -47,12 +46,12 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE
     ms_pSingleton = this;
     fn_8003295C();
 
-    TUnk7F18BD34 *pRoot = lbl_80135224->Unk7F0676B4();
+    TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextWidth = fWidth * 0.9f;
     m_oText.SetUnk50(0x40);
-    m_oText.Unk7F0724E8(lbl_80135224->m_pUnk58->m_aUnk04);
+    m_oText.Unk7F0724E8(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk04);
     m_oText.Hide();
     m_oText.SetAnchors(4, 4);
     pRoot->AddChildHead(&m_oText);

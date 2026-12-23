@@ -21,7 +21,6 @@
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 // Its m_pUnk28, the save file.
 extern TUnk80135098 *lbl_80135098;
-extern TUnk80135224 *lbl_80135224;
 
 // The state that saves in the background: AAutosaveManager runs it.
 class AAutosaveState : public SaveLoadSKU {
@@ -148,7 +147,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
 
 void AAutosaveManager::UpdateTextPosition()
 {
-    TUnk80135224Data *pStyle = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pStyle = TUnk80135224::ms_pSingleton->m_pUnk58;
     T2GUITransform &rTransform = m_oText.GetTransform();
     if (lbl_80135248->IsShown())
         rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9CC - lbl_80135248->Unk7F076A70());
@@ -209,7 +208,7 @@ void AAutosaveManager::GetFade(TINT a_iIconState, TUnk7F0676F4 &a_rParams)
 void AAutosaveManager::StartFade(TINT a_iIconState)
 {
     if (a_iIconState == ICONSTATE_FadeIn)
-        lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
+        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     TUnk7F0676F4 oParams;
     GetFade(a_iIconState, oParams);
     m_oFade.Unk7F06A154(&m_oText);

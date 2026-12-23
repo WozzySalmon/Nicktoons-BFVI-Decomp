@@ -17,7 +17,6 @@
 
 extern const TFLOAT lbl_80136CAC; // pi
 extern const TFLOAT lbl_80136CB0; // half pi
-extern TUnk80135224 *lbl_80135224;
 
 TUnk7F0785C0::TUnk7F0785C0()
 {
@@ -42,7 +41,7 @@ TUnk7F0785C0::TUnk7F0785C0()
     SetDimensions(vSize.y, vSize.y);
     SetAnchors(0, 4);
     UpdateShape(0.0f);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(this);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(this);
     ShowPictures(TFALSE);
     Hide();
 }
@@ -159,7 +158,7 @@ void TUnk7F0785C0::UpdatePosition()
     }
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    lbl_80135224->Unk7F0676B4()->GetDimensions(fWidth, fHeight);
+    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)pDisplay->m_iWidth;
     TFLOAT fScaleY = fHeight / (TFLOAT)pDisplay->m_iHeight;
     vScreen.x *= fScaleX;

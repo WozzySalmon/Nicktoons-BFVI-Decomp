@@ -6,7 +6,6 @@
 #include "game/TUnk80135254.h"
 #include "toshi/TMemory.h"
 
-extern TUnk80135224 *lbl_80135224;
 
 static const TCHAR *s_aszIcons[] = { "LocationIcon", "OldHermitCrab", "LittleCrab", "Tucker", "InsectQueen" };
 
@@ -14,7 +13,7 @@ TUnk80135254::TUnk80135254()
 {
     for (TINT i = 0; i < MAX_ICONS; i++) {
         m_apIcons[i] = new TUnk7F07A9E0();
-        lbl_80135224->Unk7F0676B4()->AddChildTail(m_apIcons[i]);
+        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_apIcons[i]);
     }
 }
 

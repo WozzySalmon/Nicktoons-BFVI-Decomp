@@ -45,7 +45,6 @@ public:
     TUnk7F071B74 m_oText4;
 };
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *ACollectiblesMenuState::GetClass() const { return &ms_oClass; }
 TObject *ACollectiblesMenuState::CreateTObject() { return (TObject *)new ACollectiblesMenuState(); }
@@ -93,7 +92,7 @@ void ACollectiblesMenuState::OnInsertion()
     m_oPages.Unk7F070EF8(2);
     m_oPages.Unk7F070F00(0)->AddChildTail(&m_oText1);
     m_oPages.Unk7F070F00(1)->AddChildTail(&m_oText2);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oPages);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPages);
 }
 
 void ACollectiblesMenuState::OnRemoval()

@@ -16,7 +16,6 @@
 #include "game/TUnkStateMgr.h"
 #include "toshi/TUtil.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 class CheatTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -71,25 +70,25 @@ void ACheatsMenuState::OnInsertion()
     void *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
     void *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oUnk2C.Unk7F06BA6C(pText0, lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pText0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->Unk7F021DA0(i) == 1) {
             TINT iTextId = lbl_801350EC->Unk7F021D90(i);
             void *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-            m_apItems[i] = m_oUnk2C.Unk7F06BB7C(pText, TTRUE, lbl_80135224->m_pUnk58->m_aUnk244, lbl_80135224->m_pUnk58->m_aUnk33C);
+            m_apItems[i] = m_oUnk2C.Unk7F06BB7C(pText, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk244, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
             m_apItems[i]->Unk7F06E0A4(pText3, TTRUE);
             m_apItems[i]->Unk7F06E0A4(pText4, TTRUE);
             TINT iValue = GetChoice(lbl_801350EC->Unk7F021DB0(i));
             m_apItems[i]->m_oUnk4BC.Unk7F06B25C(iValue);
         } else {
-            TUnk7F0683D0 *pItem = m_oUnk2C.Unk7F06B9DC(pText1, lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk10C);
+            TUnk7F0683D0 *pItem = m_oUnk2C.Unk7F06B9DC(pText1, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
             pItem->SetEnabled(TFALSE);
         }
     }
 
-    m_oUnk2C.Unk7F06B9DC(pText2, lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06B9DC(pText2, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

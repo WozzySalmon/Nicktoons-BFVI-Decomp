@@ -64,7 +64,6 @@
 #include "toshi/TUnk7F173460.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 // The console's library.
 void fn_8003B2E4() __asm__("fn_8003B2E4");
@@ -80,7 +79,7 @@ void fn_8003C104(TUINT32 *a_puiColour, TUINT32 a_uiDepth) __asm__("fn_8003C104")
 void fn_8003B4AC() __asm__("fn_8003B4AC");
 
 void fn_7F07E4B8() __asm__("fn_7F07E4B8");
-void fn_7F066510() __asm__("fn_7F066510");
+void fn_7F066510() __asm__("Unk7F066510__Fv");
 void fn_7F18D384() __asm__("fn_7F18D384");
 void fn_7F0110B4() __asm__("fn_7F0110B4");
 
@@ -190,8 +189,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_801352C8->Unk7F087DE8(a_fDeltaTime);
         if (IsCreated(lbl_80135134))
             lbl_80135134->Update(a_fDeltaTime);
-        if (IsCreated(lbl_80135224))
-            lbl_80135224->Update(a_fDeltaTime);
+        if (IsCreated(TUnk80135224::ms_pSingleton))
+            TUnk80135224::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(TUnk7F05023C::ms_pSingleton))
             TUnk7F05023C::ms_pSingleton->Unk7F051124(a_fDeltaTime);
         if (IsCreated(AFXCompositionManager::ms_pSingleton))
@@ -268,12 +267,12 @@ TBOOL AApplication::OnDestroy()
         AGameState::Unk7F045244();
         T2GUITextureSectionManager::Close();
         fn_7F066510();
-        lbl_80135224->Unk7F0674FC(0);
-        lbl_80135224->Unk7F0674FC(1);
+        TUnk80135224::ms_pSingleton->UnloadLibrary(0);
+        TUnk80135224::ms_pSingleton->UnloadLibrary(1);
         m_pStates->DestroyElements();
         delete lbl_8013523C;
         delete TUnk7F05023C::ms_pSingleton;
-        delete lbl_80135224;
+        delete TUnk80135224::ms_pSingleton;
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F18D384();
         if (IsCreated(AFXCompositionManager::ms_pSingleton))

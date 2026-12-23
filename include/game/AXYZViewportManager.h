@@ -33,6 +33,7 @@ public:
     void GetScreenRay(VIEWPORT a_eViewport, TINT a_iX, TINT a_iY, TVector4 &a_rvDirection) const TSTRIPPED;
     void SetMargins(TINT a_iLeft, TINT a_iRight, TINT a_iTop, TINT a_iBottom);
 
+    TViewport *GetViewport(TINT a_iIndex) const { return m_apViewports[a_iIndex]; }
     TViewport *GetCurrentViewport() const { return m_apViewports[m_uiCurrentViewport]; }
     TCameraObject *GetCurrentCameraObject() const { return m_apCameraObjects[m_uiCurrentViewport]; }
 

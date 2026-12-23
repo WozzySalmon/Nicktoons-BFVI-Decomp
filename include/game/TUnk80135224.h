@@ -1,8 +1,13 @@
 #ifndef GAME_TUNK80135224_H
 #define GAME_TUNK80135224_H
 
+#include "game/TUnkSingletonBase.h"
 #include "toshi/TVector2.h"
 
+class AMatLibLoaderJob;
+class ATextureLibrary;
+class TTRB;
+class TUnk7F0748AC;
 class TUnk7F18BD34;
 
 // The text styles the menu screens pass with each text (at +0x58 of the
@@ -31,7 +36,15 @@ struct TUnk80135224Data {
         TUINT8 m_aUnk08[0x4];
         TFLOAT m_fUnk0C;
     } m_oUnk5B0;               // 0x5B0
-    TUINT8 m_aUnk5C0[0x894 - 0x5C0];
+    TUINT8 m_aUnk5C0[0x5E8 - 0x5C0];
+    TFLOAT m_fUnk5E8;          // 0x5E8: the animation of a chosen text button
+    TFLOAT m_fUnk5EC;          // 0x5EC
+    TFLOAT m_fUnk5F0;          // 0x5F0
+    const TCHAR *m_aszUnk5F4[4]; // 0x5F4: the pictures of its underline,
+    TFLOAT m_fUnk604;          // 0x604: how long each is shown,
+    TFLOAT m_fUnk608;          // 0x608: how far below the text it is
+    TFLOAT m_fUnk60C;          // 0x60C: and its height
+    TUINT8 m_aUnk610[0x894 - 0x610];
     TFLOAT m_fUnk894;          // 0x894
     TUINT8 m_aUnk898[0x8E4 - 0x898];
     TFLOAT m_fUnk8E4;          // 0x8E4
@@ -54,18 +67,43 @@ struct TUnk80135224Data {
     TFLOAT m_fUnkA0C;          // 0xA0C
 };
 
-struct TUnk80135224 {
-    TUnk80135224() __asm__("fn_7F067140");
+// The GUI's manager (0x60 bytes): the texture libraries of the GUI, the text
+// styles and the element all screens are in. Code in game/Unk7F067140.cpp.
+class TUnk80135224 : public TUnkSingletonBase<TUnk80135224> {
+public:
+    enum {
+        NUM_LIBRARIES = 6
+    };
+
+    // Loads a library in the background.
+    struct Job {
+        TBOOL m_bLoading;          // 0x0
+        AMatLibLoaderJob *m_pJob; // 0x4
+    };
+
+    TUnk80135224();
     virtual ~TUnk80135224();
 
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F067404");
-    void Unk7F0674FC(TINT a_iUnk) __asm__("fn_7F0674FC");
+    void LoadTRB();
+    void UnloadTRB();
+    // Takes the libraries that have been loaded.
+    void Update(TFLOAT a_fDeltaTime);
+    void LoadLibrary(TINT a_iLibrary);
+    void UnloadLibrary(TINT a_iLibrary);
+    void CreateRootElement();
     // The element the screens are added to.
-    TUnk7F18BD34 *Unk7F0676B4() __asm__("Unk7F0676B4__12TUnk7F067140");
-    void Unk7F0676BC(TBOOL a_bUnk) __asm__("fn_7F0676BC");
+    TUnk7F18BD34 *GetRootElement();
+    // The lines around the viewports.
+    void ShowViewportLines(TBOOL a_bShow);
 
-    TUINT8 m_aUnk[0x58];
-    TUnk80135224Data *m_pUnk58;
+    static TUnk80135224 *ms_pSingleton __asm__("lbl_80135224");
+
+    ATextureLibrary *m_apLibraries[NUM_LIBRARIES]; // 0x4
+    Job m_aJobs[NUM_LIBRARIES];                    // 0x1C
+    TUnk7F0748AC *m_pViewportLines;                // 0x4C
+    TUnk7F18BD34 *m_pRootElement;                  // 0x50
+    TTRB *m_pTRB;                                  // 0x54
+    TUnk80135224Data *m_pUnk58;                    // 0x58
 };
 
 #endif

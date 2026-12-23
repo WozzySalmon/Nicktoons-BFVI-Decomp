@@ -23,7 +23,6 @@
 #include "toshi/TStringManager.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
 // The time since the sound test last made its texts.
@@ -321,7 +320,7 @@ TBOOL ASoundDebugState::OnUpdate(TFLOAT a_fDeltaTime)
 void ASoundDebugState::OnInsertion()
 {
     m_oButtons.Unk7F00976C(6, 0, -1.0f);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oList);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oList);
     AGameState::OnInsertion();
 }
 

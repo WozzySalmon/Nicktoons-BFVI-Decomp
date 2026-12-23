@@ -11238,3 +11238,45 @@ Begin__Ct7T2DList1Z18AEnemyAttackerNode	game/AEnemyManager	7F0D7550	claude	2026-
 End__Ct7T2DList1Z18AEnemyAttackerNode	game/AEnemyManager	7F0D7560	claude	2026-12-23	matched	written from the disassembly, with OpenToshi as reference
 Size__Ct7T2DList1Z14AEnemyListNode	game/AEnemyManager	7F0D7568	claude	2026-12-23	matched	written from the disassembly, with OpenToshi as reference
 fn_7F0D7588	game/AEnemyManager	7F0D7588	claude	2026-12-23	matched	written from the disassembly, with OpenToshi as reference
+__12TUnk7F065C84	game/Unk7F065C84	7F065C84	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk7F065C84	game/Unk7F065C84	7F065CDC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetPicture__12TUnk7F065C84PCci	game/Unk7F065C84	7F065D24	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unload__12TUnk7F065C84	game/Unk7F065C84	7F065DAC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+LoadLibrary__12TUnk7F065C84PCci	game/Unk7F065C84	7F065E8C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Tick__12TUnk7F065C84f	game/Unk7F065C84	7F066030	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F0664BC__Fv	game/Unk7F0664BC	7F0664BC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F066510__Fv	game/Unk7F0664BC	7F066510	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F066560__Fi	game/Unk7F0664BC	7F066560	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+UnpackColour__FUlRfN31	game/Unk7F0665A4	7F0665C8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetElementRGB__FP12TUnk7F18BD34fff	game/Unk7F0665A4	7F066688	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+GetColourDistance__FUlUl	game/Unk7F0665A4	7F06676C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+StepColour__FUlUlRUlif	game/Unk7F0665A4	7F066878	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+MirrorPicture__FP12TUnk7F18D968	game/Unk7F0665A4	7F066D64	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__12TUnk80135224	game/Unk7F067140	7F067140	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk80135224	game/Unk7F067140	7F067218	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+LoadTRB__12TUnk80135224	game/Unk7F067140	7F067318	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+UnloadTRB__12TUnk80135224	game/Unk7F067140	7F0673BC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Update__12TUnk80135224f	game/Unk7F067140	7F067404	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+LoadLibrary__12TUnk80135224i	game/Unk7F067140	7F067474	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+UnloadLibrary__12TUnk80135224i	game/Unk7F067140	7F0674FC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+CreateRootElement__12TUnk80135224	game/Unk7F067140	7F067548	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+ShowViewportLines__12TUnk80135224i	game/Unk7F067140	7F0676BC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__12TUnk7F0676F4	game/Unk7F0676F4	7F0676F4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__as__12TUnk7F0676F4RC12TUnk7F0676F4	game/Unk7F0676F4	7F067734	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__12TUnk7F0677D4	game/Unk7F0676F4	7F0677D4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk7F0677D4	game/Unk7F0676F4	7F067844	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Init__12TUnk7F0677D4RC12TUnk7F0676F4	game/Unk7F0676F4	7F067878	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+GetTime__12TUnk7F0677D4f	game/Unk7F0676F4	7F067A48	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Reset__12TUnk7F0677D4	game/Unk7F0676F4	7F067B28	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Update__12TUnk7F0677D4f	game/Unk7F0676F4	7F067B80	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__12TUnk7F067E14	game/Unk7F067E14	7F067E14	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk7F067E14	game/Unk7F067E14	7F067EC4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Tick__12TUnk7F067E14f	game/Unk7F067E14	7F067EFC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__12TUnk7F067F80	game/Unk7F067F80	7F067F80	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._12TUnk7F067F80	game/Unk7F067F80	7F068010	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+AddSection__12TUnk7F067F80P19T2GUITextureSection	game/Unk7F067F80	7F068074	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Tick__12TUnk7F067F80f	game/Unk7F067F80	7F0680B4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+ShowCurrentSection__12TUnk7F067F80	game/Unk7F067F80	7F068148	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Tick__12TUnk7F0748ACf	game/Unk7F0748AC	7F074904	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Render__12TUnk7F0748AC	game/Unk7F0748AC	7F074948	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__13A2GUIMaterial	game/Unk7F074B54	7F074BC4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference

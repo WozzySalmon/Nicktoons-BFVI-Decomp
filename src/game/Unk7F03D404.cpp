@@ -15,7 +15,6 @@ public:
     static TClass ms_oClass;
 };
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -43,10 +42,10 @@ void AConfirmLoadLevelState::OnInsertion()
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x10);
     const TWCHAR *wszYes = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *wszNo = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oUnk2C.Unk7F06BA6C(wszTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06B9DC(wszYes, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(wszNo, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BA6C(wszTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(wszYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(wszNo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(1);
     ABaseMenuState::OnInsertion();
 }

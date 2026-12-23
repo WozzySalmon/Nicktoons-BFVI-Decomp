@@ -7,7 +7,6 @@
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135248.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -34,10 +33,10 @@ void AConfirmationState::OnInsertion()
 {
     lbl_80135248->Unk7F076694();
     m_oUnk2C.Unk7F06C0E4(1);
-    m_oUnk2C.Unk7F06BA6C(m_pQuestion, &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06B9DC(m_pYes, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(m_pNo, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BA6C(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(m_pYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(m_pNo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(1);
     ABaseMenuState::OnInsertion();
 }

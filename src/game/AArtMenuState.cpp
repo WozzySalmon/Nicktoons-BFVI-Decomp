@@ -9,7 +9,7 @@
 
 extern TUnk7F065C84 lbl_800CB640; // the picture behind the menu
 
-static inline TBOOL IsPictureLoaded() { return !lbl_800CB640.GetUnk74(); }
+static inline TBOOL IsPictureLoaded() { return !lbl_800CB640.GetState(); }
 
 // Shows a picture behind the menu, and takes it away.
 void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F044E18");
@@ -69,7 +69,7 @@ void AArtMenuState::OnInsertion()
 
 TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_800CB640.GetUnk74()) {
+    if (lbl_800CB640.GetState()) {
         if (!m_bPromptsHidden) {
             m_bPromptsHidden = TTRUE;
             m_oUnk290.Hide();
@@ -99,11 +99,11 @@ TBOOL AArtMenuState::UpdateInput(TFLOAT a_fDeltaTime)
     } else if (m_oInput.Unk7F0097D0(0x26)) {
         TMath::Wrap(--m_iPicture, 1, NUM_PICTURES);
         bChanged = TTRUE;
-    } else if (m_oInput.Unk7F0097D0(0) && !lbl_800CB640.GetUnk74()) {
+    } else if (m_oInput.Unk7F0097D0(0) && !lbl_800CB640.GetState()) {
         return TTRUE;
     }
 
-    if (bChanged == TTRUE && !m_bFirst && !lbl_800CB640.GetUnk74()) {
+    if (bChanged == TTRUE && !m_bFirst && !lbl_800CB640.GetState()) {
         fn_7F044EB0();
         fn_7F044E18(GetPictureName(), 1);
         lbl_80135760->GetRootElement()->AddChildHead(&m_oUnk1604);

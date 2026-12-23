@@ -17,7 +17,6 @@
 #include "toshi/TString8.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 class APropDecoration : public AProp {
     TDECLARE_CLASS();
@@ -180,7 +179,7 @@ void APropDecoration::ShowMessage()
         TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
-        lbl_80135248->Unk7F0766BC(strMessage.GetString(), lbl_80135224->m_pUnk58->m_fUnk894);
+        lbl_80135248->Unk7F0766BC(strMessage.GetString(), TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk894);
     }
 }
 

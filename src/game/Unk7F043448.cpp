@@ -11,7 +11,6 @@
 #include "game/TUnk801352EC.h"
 
 extern TINT lbl_80135304 __asm__("lbl_80135304");
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TDEFINE_CLASS(APlayerDeathState, AGameState, 0x10000, 4);
 
@@ -54,7 +53,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = State_Loading;
             m_fTime = 0.0f;
             if (lbl_801352EC->Unk7F08DA74() == TTRUE || lbl_801352EC->Unk7F08DA14() == TTRUE)
-                lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
+                TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
         }
         break;
     case State_Loading:

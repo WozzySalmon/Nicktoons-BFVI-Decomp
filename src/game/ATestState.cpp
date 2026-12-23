@@ -6,7 +6,6 @@
 #include "game/TUnk7F18DF4C.h"
 #include "game/TUnk80135224.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
 class ATestState : public AGameState {
@@ -39,11 +38,11 @@ void ATestState::OnInsertion()
     TUnk7F18DC14 *pRectangle = new TUnk7F18DC14;
     pRectangle->Unk7F18DC94(100.0f, 100.0f);
     pRectangle->SetColour(0x00FF003F);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(pRectangle);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(pRectangle);
     TUnk7F18DF4C *pText = new TUnk7F18DF4C;
     pText->SetFont(lbl_80135214, 300.0f);
     pText->SetText(TS16_LITERAL("\000N\000i\000c\000k\000t\000o\000o\000n\000s\0000\0006\000"));
-    lbl_80135224->Unk7F0676B4()->AddChildTail(pText);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(pText);
     AGameState::OnInsertion();
 }
 

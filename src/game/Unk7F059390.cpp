@@ -33,7 +33,6 @@ public:
     TUnk7F071B74 m_oText;                 // 0x160C
 };
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
@@ -59,9 +58,9 @@ ABonusLevelFailMenuState::~ABonusLevelFailMenuState()
 
 void ABonusLevelFailMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &lbl_80135224->m_pUnk58->m_aUnk34);
-    TUnk80135224Data::TUnk5B0 *pBox = &lbl_80135224->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, pBox);
+    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, pBox);
     m_oUnk2C.Unk7F06BD38(0);
     TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
     m_oText.SetAnchors(7, 4);

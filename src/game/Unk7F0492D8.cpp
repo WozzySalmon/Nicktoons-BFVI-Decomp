@@ -18,7 +18,7 @@ struct TUnk7F0492D8Data {
 
 class TUnk7F067140 {
 public:
-    TUnk7F18BD34 *Unk7F0676B4() __asm__("Unk7F0676B4__12TUnk7F067140");
+    TUnk7F18BD34 *Unk7F0676B4() __asm__("GetRootElement__12TUnk80135224");
 
     TUINT8 m_aUnk[0x58];
     TUnk7F0492D8Data *m_pUnk58;

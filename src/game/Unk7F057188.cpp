@@ -9,7 +9,6 @@
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *ANewGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ANewGameMenuState::CreateTObject() { return (TObject *)new ANewGameMenuState(); }
@@ -30,7 +29,7 @@ ANewGameMenuState::~ANewGameMenuState() {}
 void ANewGameMenuState::OnInsertion()
 {
     TINT iFirstFree = -1;
-    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x47), &lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x47), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
     for (TINT i = 0; i < 3; i++) {
         TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);
         m_oUnk2C.Unk7F06BCA4(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
@@ -39,7 +38,7 @@ void ANewGameMenuState::OnInsertion()
     }
     if (iFirstFree == -1)
         iFirstFree = 0;
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(iFirstFree);
     ABaseMenuState::OnInsertion();
 }

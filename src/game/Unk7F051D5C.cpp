@@ -16,7 +16,6 @@
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -43,10 +42,10 @@ void ASplashScreenState::OnInsertion()
 {
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
     fn_7F044E18(strBackground.GetBuffer(), 0);
-    TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
     m_oText.Unk7F06867C(T2Locale::ms_pSingleton->GetString(544));
-    m_oText.Unk7F068644(&lbl_80135224->m_pUnk58->m_aUnk3EC);
-    m_oText.Unk7F0685EC(&lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oText.Unk7F068644(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC);
+    m_oText.Unk7F0685EC(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
     m_oText.Unk7F068848(TTRUE);
     m_oText.Unk7F068A18();
     m_oText.SetAnchors(7, 7);
@@ -94,7 +93,7 @@ void ASplashScreenState::OnDeactivate()
 
 void ASplashScreenState::OnActivate()
 {
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oText);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
     lbl_80135098->Unk7F00A374(4);
     Unk7F044FA8(13, 7, 0.0f, 0.0f);

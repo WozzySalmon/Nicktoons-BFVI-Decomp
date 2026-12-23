@@ -32,8 +32,8 @@ AFrontEndMovieState::~AFrontEndMovieState() {}
 
 void AFrontEndMovieState::OnInsertion()
 {
-    if (m_oBackground.GetUnk74() == 0)
-        m_oBackground.Unk7F065D24(scm_szAssetName[m_eState], 0);
+    if (m_oBackground.GetState() == 0)
+        m_oBackground.SetPicture(scm_szAssetName[m_eState], 0);
     AGameState::OnInsertion();
 }
 
@@ -122,7 +122,7 @@ void AFrontEndMovieState::GoToNextMovie(STATE a_eState)
 void AFrontEndMovieState::GoToNextBackground(STATE a_eState)
 {
     InitState(a_eState);
-    m_oBackground.Unk7F065D24(scm_szAssetName[a_eState], 0);
+    m_oBackground.SetPicture(scm_szAssetName[a_eState], 0);
     m_oBackground.Show();
 }
 
@@ -202,7 +202,7 @@ TBOOL AFrontEndMovieState::IsShowing()
     case STATE_LEGAL:
     case STATE_BINK:
     case STATE_FMOD:
-        return m_oBackground.GetUnk74() == 0;
+        return m_oBackground.GetState() == 0;
     case STATE_NICK:
     case STATE_THQ:
     case STATE_BLUETONGUE:

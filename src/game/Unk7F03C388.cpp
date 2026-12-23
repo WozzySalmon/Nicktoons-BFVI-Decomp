@@ -53,7 +53,7 @@ public:
 
 class TUnk7F067140 {
 public:
-    void Unk7F067318() __asm__("fn_7F067318");
+    void Unk7F067318() __asm__("LoadTRB__12TUnk80135224");
 };
 
 class TUnk7F02AAD8Target {
@@ -184,10 +184,10 @@ void fn_7F015BD8(TFLOAT a_fUnk) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fUnk) __asm__("fn_7F015C48");
 void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
-void fn_7F0664BC() __asm__("fn_7F0664BC");
+void fn_7F0664BC() __asm__("Unk7F0664BC__Fv");
 void fn_7F07E308() __asm__("fn_7F07E308");
 
-void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("fn_7F067474");
+void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("LoadLibrary__12TUnk80135224i");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
 TObject *AAppInitState::CreateTObject() { return (TObject *)new AAppInitState(); }

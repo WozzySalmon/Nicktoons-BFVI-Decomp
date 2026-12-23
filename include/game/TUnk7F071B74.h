@@ -12,7 +12,7 @@ public:
 
     void Unk7F071E48(const TWCHAR *a_wszText, TBOOL a_bUnk) __asm__("fn_7F071E48");
     void Unk7F071E7C(TBOOL a_bUnk) __asm__("fn_7F071E7C");
-    void Unk7F066BF0(TFLOAT a_fUnk) __asm__("fn_7F066BF0");
+    void Unk7F066BF0(TFLOAT a_fUnk) __asm__("SetElementScale__FP12TUnk7F18BD34f");
     void Unk7F071EA0(TBOOL a_bUnk) __asm__("fn_7F071EA0");
     void Unk7F071EC4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("fn_7F071EC4");
     // The size its text needs.

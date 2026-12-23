@@ -11,7 +11,6 @@
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -62,7 +61,7 @@ TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ABaseMenuState::OnInsertion()
 {
     m_oUnk2C.RemoveSelf();
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk2C);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk2C);
     m_oUnk2C.Unk7F06C698(2);
     AGameState::OnInsertion();
 }
@@ -88,7 +87,7 @@ void ABaseMenuState::OnActivate()
     lbl_801351E8->Unk7F050EAC();
     lbl_80135098->Unk7F00A374(0);
     m_oUnk2C.RemoveSelf();
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk2C);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk2C);
     if (m_iUnk15C4 == 1)
         Unk7F044EFC(m_iUnk15C0 == 0);
     AGameState::OnActivate();
@@ -118,7 +117,7 @@ void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk)
     TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
     pRoot->AddChildHead(&lbl_800CB640);
     if (lbl_801351B8 == TTRUE) {
-        lbl_800CB640.Unk7F065D24(a_szName, a_iUnk);
+        lbl_800CB640.SetPicture(a_szName, a_iUnk);
         lbl_801351B8 = TFALSE;
     }
     TFLOAT fWidth;
@@ -131,7 +130,7 @@ void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk)
 void fn_7F044EB0()
 {
     lbl_800CB640.RemoveSelf();
-    lbl_800CB640.Unk7F065DAC();
+    lbl_800CB640.Unload();
     lbl_801351B8 = TTRUE;
 }
 
@@ -146,7 +145,7 @@ void ABaseMenuState::Unk7F044EFC(TBOOL a_bUnk)
     m_oUnk290.GetTransform().GetTranslation(fX, fY);
     m_oUnk290.GetTransform().SetTranslation(fX, fY - lbl_8013523C->m_pUnk08->m_fUnk08);
     m_oUnk290.SetUnk50(4);
-    lbl_80135224->Unk7F0676B4()->AddChildTail(&m_oUnk290);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk290);
 }
 
 void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)

@@ -9,10 +9,10 @@ class TUnk7F18BD34;
 class TUnk7F0677D4 : public TUnk7F0676F4 {
 public:
     TFLOAT Unk7F067C9C();
-    void Unk7F067B28() __asm__("fn_7F067B28");
-    void Unk7F067AE4(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F067AE4");
-    void Unk7F067CB0(TUnk7F0676F4 *a_pSrc) __asm__("fn_7F067CB0");
-    void Unk7F067878(TUnk7F0676F4 *a_pSrc) __asm__("fn_7F067878");
+    void Unk7F067B28() __asm__("Reset__12TUnk7F0677D4");
+    void Unk7F067AE4(TINT a_iArg1, TINT a_iArg2) __asm__("SetPlaying__12TUnk7F0677D4ii");
+    void Unk7F067CB0(TUnk7F0676F4 *a_pSrc) __asm__("SetSettings__12TUnk7F0677D4RC12TUnk7F0676F4");
+    void Unk7F067878(TUnk7F0676F4 *a_pSrc) __asm__("Init__12TUnk7F0677D4RC12TUnk7F0676F4");
 
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;

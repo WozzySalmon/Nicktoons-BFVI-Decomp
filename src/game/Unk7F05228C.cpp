@@ -19,7 +19,6 @@ public:
     virtual void OnRemoval();
 };
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *ATestLevelSelectState::GetClass() const { return &ms_oClass; }
 TObject *ATestLevelSelectState::CreateTObject() { return (TObject *)new ATestLevelSelectState(); }
@@ -36,14 +35,14 @@ ATestLevelSelectState::~ATestLevelSelectState() {}
 
 void ATestLevelSelectState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000t\000a\000t\000e\000"), &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000O\000l\000d\000 \000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0001\000 \000-\000 \000T\000r\000e\000v\000'\000s\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0002\000 \000-\000 \000O\000l\000l\000i\000e\000'\000s\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0003\000 \000-\000 \000H\000'\000s\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0004\000 \000-\000 \000B\000l\000a\000k\000e\000'\000s\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0005\000 \000-\000 \000A\000n\000t\000h\000o\000n\000y\000'\000s\000"), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06BA6C(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000t\000a\000t\000e\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000O\000l\000d\000 \000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0001\000 \000-\000 \000T\000r\000e\000v\000'\000s\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0002\000 \000-\000 \000O\000l\000l\000i\000e\000'\000s\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0003\000 \000-\000 \000H\000'\000s\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0004\000 \000-\000 \000B\000l\000a\000k\000e\000'\000s\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\0000\0005\000 \000-\000 \000A\000n\000t\000h\000o\000n\000y\000'\000s\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }

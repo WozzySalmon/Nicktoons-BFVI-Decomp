@@ -72,9 +72,9 @@ public:
 
 class TUnk7F067140 {
 public:
-    void Unk7F067474(TINT a_iUnk) __asm__("fn_7F067474");
-    TUnk7F18BD34 *Unk7F0676B4() __asm__("Unk7F0676B4__12TUnk7F067140");
-    void Unk7F0674FC(TINT a_iUnk) __asm__("fn_7F0674FC");
+    void Unk7F067474(TINT a_iUnk) __asm__("LoadLibrary__12TUnk80135224i");
+    TUnk7F18BD34 *Unk7F0676B4() __asm__("GetRootElement__12TUnk80135224");
+    void Unk7F0674FC(TINT a_iUnk) __asm__("UnloadLibrary__12TUnk80135224i");
 };
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");

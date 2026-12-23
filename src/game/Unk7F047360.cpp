@@ -14,7 +14,6 @@
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 class InGameOptionsTrySavingState : public SaveLoadSKU {
     TDECLARE_CLASS();
@@ -84,30 +83,30 @@ void AAudioSettingsMenuState::OnInsertion()
     apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
     apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oUnk2C.Unk7F06BA6C(pTitle, lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(pTitle, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk34);
 
-    m_pModeItem = m_oUnk2C.Unk7F06BB7C(pMode, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pModeItem = m_oUnk2C.Unk7F06BB7C(pMode, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pModeItem->Unk7F06E0A4(pMode0, TTRUE);
     m_pModeItem->Unk7F06E0A4(pMode1, TTRUE);
     TINT iMode = fn_7F015FEC();
     m_pModeItem->m_oUnk4BC.Unk7F06B25C(iMode);
 
-    m_pSubtitlesItem = m_oUnk2C.Unk7F06BB7C(pSubtitles, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pSubtitlesItem = m_oUnk2C.Unk7F06BB7C(pSubtitles, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[0], TTRUE);
     m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[1], TTRUE);
     m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[2], TTRUE);
     m_pSubtitlesItem->m_oUnk4BC.Unk7F06B25C(g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF);
 
-    m_pVolumeItem1 = m_oUnk2C.Unk7F06BAE8(pVolume1, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVolumeItem1 = m_oUnk2C.Unk7F06BAE8(pVolume1, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk56C, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk5C0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pVolumeItem1->m_oUnk4C0.SetValue(m_fOldVolume1);
     m_pVolumeItem1->SetSound(TFALSE);
-    m_pVolumeItem2 = m_oUnk2C.Unk7F06BAE8(pVolume2, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVolumeItem2 = m_oUnk2C.Unk7F06BAE8(pVolume2, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk56C, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk5C0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pVolumeItem2->m_oUnk4C0.SetValue(m_fOldVolume2);
-    m_pVolumeItem3 = m_oUnk2C.Unk7F06BAE8(pVolume3, lbl_80135224->m_pUnk58->m_aUnk56C, lbl_80135224->m_pUnk58->m_aUnk5C0, lbl_80135224->m_pUnk58->m_aUnk33C);
+    m_pVolumeItem3 = m_oUnk2C.Unk7F06BAE8(pVolume3, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk56C, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk5C0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
     m_pVolumeItem3->m_oUnk4C0.SetValue(m_fOldVolume3);
     m_pVolumeItem3->SetSound(TFALSE);
 
-    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_aUnk374, lbl_80135224->m_pUnk58->m_aUnk3EC, lbl_80135224->m_pUnk58->m_aUnk580);
+    m_oUnk2C.Unk7F06C580(TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk374, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();
 }
