@@ -32,7 +32,17 @@ public:
     // The index of the player with this entity.
     TINT Unk7F10EB48(void *a_pEntity) __asm__("fn_7F10EB48");
 
-    TUINT8 m_aUnk00[0x50];
+    // A list with the number of players.
+    struct TUnk24 {
+        TINT GetCount() __asm__("fn_7F0050B0");
+
+        TUINT8 m_aUnk00[0x8];
+        TINT m_iCount; // 0x8
+    };
+
+    TUINT8 m_aUnk00[0x24];
+    TUnk24 m_oUnk24;       // 0x24
+    TUINT8 m_aUnk30[0x20];
     TINT m_iUnk50; // 0x50: the main player's index
 };
 

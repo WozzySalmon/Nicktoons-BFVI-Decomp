@@ -1,0 +1,41 @@
+// Unit 0x7F1413B4-0x7F141604: moves all players to a place.
+#include <new>
+#include "game/ABaseEntity.h"
+#include "game/APlayerEntity.h"
+#include "game/TUnk8013558C.h"
+
+TVector4 GetPlayerPlace(TINT a_iPlayer, const TVector4 &a_rcPosition);
+
+void MovePlayersTo(const TVector4 &a_rcPosition)
+{
+    APlayerEntity *apPlayers[4];
+    lbl_8013558C->Unk7F10E480(apPlayers);
+    for (TINT i = 0; i < lbl_8013558C->m_oUnk24.GetCount(); i++) {
+        if (apPlayers[i]->IsInUnk101State())
+            apPlayers[i]->Unk7F10B9E8();
+        apPlayers[i]->Unk84(GetPlayerPlace(i, a_rcPosition));
+    }
+}
+
+void MovePlayersToEntity(ABaseEntity *a_pEntity)
+{
+    if (lbl_8013558C->Unk7F10E2B8(lbl_8013558C->m_iUnk50)->m_pPlayer && a_pEntity) {
+        TVector4 vPosition = a_pEntity->GetPosition();
+        vPosition.y -= 0.5f;
+        MovePlayersTo(vPosition);
+    }
+}
+
+// Beside a_rcPosition, so that they don't stand in each other.
+TVector4 GetPlayerPlace(TINT a_iPlayer, const TVector4 &a_rcPosition)
+{
+    static const TFLOAT s_aafOffsets[4][4] = { { -0.5f, 0.0f, 0.0f, 1.0f }, { 0.5f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, -0.5f, 1.0f }, { 0.0f, 0.0f, 0.5f, 1.0f } };
+    return *(const TVector4 *)s_aafOffsets[a_iPlayer] + a_rcPosition;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT Unk7F1413B4_Stripped()
+{
+    return -1.0f;
+}

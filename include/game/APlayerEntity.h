@@ -18,6 +18,10 @@ public:
         TINT m_iUnk6C;
     };
 
+    struct TUnk101 {
+        TINT m_aiUnk00[9];
+    };
+
     void Unk7F0FF9CC(TINT a_iState) __asm__("Unk7F0FF9CC__13APlayerEntity");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
     void Unk7F0C23A4(TUnk7F116E94Params *a_pParams) __asm__("fn_7F0C23A4");
@@ -65,9 +69,18 @@ public:
     virtual TBOOL Unk94(TINT a_iType);
     // The numbers of its states.
     virtual const TUnk95 *Unk95();
+    virtual void Unk96();
+    virtual void Unk97();
+    virtual void Unk98();
+    virtual void Unk99();
+    virtual void Unk100();
+    // More numbers of states.
+    virtual const TUnk101 *Unk101();
 
     // Is it in one of the two states where enemies see it all the time?
     TBOOL IsInUnk68State() TSTRIPPED;
+    TBOOL IsInUnk101State() TSTRIPPED;
+    void Unk7F10B9E8() __asm__("fn_7F10B9E8");
 
     void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
@@ -88,6 +101,17 @@ inline TBOOL APlayerEntity::IsInUnk68State()
     if (pStates->m_iUnk68 == iState || pStates->m_iUnk6C == iState)
         bIn = TTRUE;
     return bIn;
+}
+
+inline TBOOL APlayerEntity::IsInUnk101State()
+{
+    TINT iState = m_iUnk0C;
+    const TUnk101 *pStates = Unk101();
+    if (pStates->m_aiUnk00[0] == iState || pStates->m_aiUnk00[1] == iState || pStates->m_aiUnk00[2] == iState ||
+        pStates->m_aiUnk00[3] == iState || pStates->m_aiUnk00[4] == iState || pStates->m_aiUnk00[5] == iState ||
+        pStates->m_aiUnk00[6] == iState || pStates->m_aiUnk00[7] == iState || pStates->m_aiUnk00[8] == iState)
+        return TTRUE;
+    return TFALSE;
 }
 
 #endif

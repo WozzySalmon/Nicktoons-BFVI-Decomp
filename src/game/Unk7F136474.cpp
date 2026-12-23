@@ -37,7 +37,7 @@ public:
 
 extern TUnk80135134 *lbl_80135134 __asm__("lbl_80135134");
 
-void fn_7F1413B4(const TVector4 *a_pPosition) __asm__("fn_7F1413B4");
+void fn_7F1413B4(const TVector4 *a_pPosition) __asm__("MovePlayersTo__FRC8TVector4");
 
 TClass *APropDestination::GetClass() const { return &ms_oClass; }
 TObject *APropDestination::CreateTObject() { return (TObject *)new APropDestination(); }

@@ -9990,3 +9990,24 @@ Unk7F0C27F8__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E85A0	claude	2026-12-23	matche
 CreateBehaviour__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8618	claude	2026-12-23	matched	real AEnemy subclass
 CreateSchedule__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8660	claude	2026-12-23	matched	real AEnemy subclass
 GetLeaderRange__14AOozeTurfGrunt	game/Unk7F0E84A0	7F0E8B68	claude	2026-12-23	matched	real AEnemy subclass
+Unk7F0C210C__9AWildBoarf	game/Unk7F141604	7F141A40	claude	2026-12-23	parked	3 insns: order of the argument moves (fmr f1,f31 first) for CheckMeleeCollision; ~45 rewrites of the condition/locals/switch and the permuter don't move it
+fn_7F140DF0	game/Unk7F140DF0	7F140DF0	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+fn_7F141030	game/Unk7F140DF0	7F141030	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+MovePlayersTo__FRC8TVector4	game/Unk7F1413B4	7F1413B4	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+MovePlayersToEntity__FP11ABaseEntity	game/Unk7F1413B4	7F1414FC	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+GetPlayerPlace__FiRC8TVector4	game/Unk7F1413B4	7F14158C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+Unk7F0C27F8__9AWildBoar	game/Unk7F141604	7F14181C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+GetClosestPlayer__9AWildBoar	game/Unk7F141604	7F141EA8	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+DropPickup__9AWildBoari	game/Unk7F141604	7F141FD0	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+DropAllPickups__9AWildBoar	game/Unk7F141604	7F142104	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+__18AWildBoarBehaviourP11ABaseEntity	game/Unk7F142298	7F142298	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+_._18AWildBoarBehaviour	game/Unk7F142298	7F1422D4	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+Unk7F0C4B9C__18AWildBoarBehaviourP11ABaseEntityRC15AEntityIOPacket	game/Unk7F142298	7F142304	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+SelectSchedule__18AWildBoarBehaviour	game/Unk7F142298	7F1423A8	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+SelectEnemy__18AWildBoarBehaviour	game/Unk7F142298	7F14243C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+IsEnemy__18AWildBoarBehaviourP11ABaseEntity	game/Unk7F142298	7F142460	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+GetIdleType__18AWildBoarBehaviour	game/Unk7F142298	7F1424BC	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+GetAttackType__18AWildBoarBehaviour	game/Unk7F142298	7F1424C4	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+GetAttackedType__18AWildBoarBehaviour	game/Unk7F142298	7F1424CC	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+OnTaskFinished__17AWildBoarScheduleii	game/Unk7F1424D4	7F142B3C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+TranslateSchedule__17AWildBoarSchedulei	game/Unk7F1424D4	7F14309C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules

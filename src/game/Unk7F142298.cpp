@@ -1,27 +1,54 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class APropHunting: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F142298-0x7F1424D4: AWildBoarBehaviour.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/AProp.h"
+#include "game/AEntityIOPacket.h"
+#include "game/APlayerEntity.h"
+#include "game/AWildBoar.h"
+#include "game/AWildBoarBehaviour.h"
+#include "game/TUnk7F1636E4.h"
 
-class APropHunting {
-    TDECLARE_CLASS();
+AWildBoarBehaviour::AWildBoarBehaviour(ABaseEntity *a_pEntity)
+    : AEnemyBehaviour(a_pEntity)
+{
+}
 
-public:
-    APropHunting() __asm__("fn_7F14312C");
+AWildBoarBehaviour::~AWildBoarBehaviour() {}
 
-    TUINT8 m_aUnk[0x23c];
-};
+void AWildBoarBehaviour::Unk7F0C4B9C(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+{
+    switch (a_rPacket.m_iUnk0) {
+    case 5:
+    case 7:
+        JustBeenAttacked(a_pEntity);
+        ((ACharEntity *)m_pOwner)->SetRecoil(1, ((TUnk7F1636E4 *)a_rPacket.m_pUnk4)->m_vDirection);
+        ((ACharEntity *)m_pOwner)->GetSchedule()->StartSchedule(BASESCHEDULE_Recoil);
+        break;
+    }
+}
 
-TClass *APropHunting::GetClass() const { return &ms_oClass; }
-TObject *APropHunting::CreateTObject() { return (TObject *)new APropHunting(); }
-TObject *APropHunting::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropHunting(); }
-void APropHunting::InitialiseClass() {}
-void APropHunting::DeinitialiseClass() {}
-TClass APropHunting::ms_oClass("APropHunting", &AProp::ms_oClass, APropHunting::CreateTObject, APropHunting::CreateTObjectInPlace,
-                       APropHunting::InitialiseClass, APropHunting::DeinitialiseClass, 0x10000,
-                       sizeof(APropHunting), 16);
+void AWildBoarBehaviour::SelectSchedule()
+{
+    if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->GetPathPoint()))
+        m_pSchedule->StartSchedule(BASESCHEDULE_Flee);
+    else
+        m_pSchedule->StartSchedule(BASESCHEDULE_Patrol);
+}
+
+ABaseEntity *AWildBoarBehaviour::SelectEnemy() { return ((AWildBoar *)m_pOwner)->GetClosestPlayer(); }
+
+TBOOL AWildBoarBehaviour::IsEnemy(ABaseEntity *a_pEntity)
+{
+    if (a_pEntity == TNULL)
+        return TFALSE;
+    return a_pEntity->IsA(&APlayerEntity::ms_oClass);
+}
+
+TINT AWildBoarBehaviour::GetIdleType() { return 0; }
+TINT AWildBoarBehaviour::GetAttackType() { return 0; }
+TINT AWildBoarBehaviour::GetAttackedType() { return 0; }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AWildBoarBehaviour_Stripped()
+{
+    return -1.0f;
+}
