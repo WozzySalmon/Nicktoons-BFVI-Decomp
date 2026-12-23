@@ -3,29 +3,35 @@
 
 #include "toshi/Defines.h"
 
+// A texture's data for GX (0xA4 bytes): its format, size, mip levels and
+// pixels, with GX's texture and palette objects.
 class TUnk7F18585C {
 public:
     TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
-                 TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1)
-        __asm__("fn_7F18585C");
+                 TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1);
+
+    // Frees the pixels and palettes unless they were given to it.
+    ~TUnk7F18585C();
+    void Unk7F1857D8();
+    void Unk7F185804(TUINT a_ui0, TUINT a_ui1);
 
     TUINT Unk7F185CBC(TINT a_iFormat) const;
     void Unk7F185D64(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
     TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
     void Unk7F185EC8(TINT a_iUnk0);
     void Unk7F185F90(TINT a_iUnk0);
-    void Unk7F185FE0(TUINT a_ui0) __asm__("fn_7F185FE0");
+    void Unk7F185FE0(TUINT a_ui0);
     void Unk7F1863CC();
     void Unk7F186488();
     void Unk7F18659C();
     void Unk7F1866C0();
-    void Unk7F1867D0() __asm__("fn_7F1867D0");
+    void Unk7F1867D0();
 
-    void Unk7F185B6C() __asm__("fn_7F185B6C");
-    void Unk7F185830(TUINT a_ui0, TUINT a_ui1) __asm__("fn_7F185830");
-    void Unk7F1861FC() __asm__("fn_7F1861FC");
-    void *Unk7F186904() __asm__("fn_7F186904");
-    void Unk7F18694C() __asm__("fn_7F18694C");
+    void Unk7F185B6C();
+    void Unk7F185830(TUINT a_ui0, TUINT a_ui1);
+    void Unk7F1861FC();
+    void *Unk7F186904();
+    void Unk7F18694C();
 
     TUINT8 m_aObj00[0x20]; // 0x0
     TUINT8 m_aObj20[0x20]; // 0x20

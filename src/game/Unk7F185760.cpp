@@ -1,15 +1,13 @@
-// Registers class TVertexFactoryResource.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F185760-0x7F186B9C: a texture's data for GX, and its maker.
 #include <new>
-#include "toshi/TVertexFactoryResourceInterface.h"
-#include "toshi/TVertexPoolResource.h"
-#include "toshi/TRenderInterface.h"
+#include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 #include "toshi/TUtil.h"
 #include "game/GXColor.h"
 #include "game/TUnk7F18585C.h"
 
+// Nintendo's GX library and the data cache functions.
 void fn_8003D238(void *a_pObj, TINT a_iUnk) __asm__("fn_8003D238");
 void fn_8003D2C4(void *a_pObj, TUINT a_uiUnk) __asm__("fn_8003D2C4");
 void fn_8003CEF0(void *a_pObj, void *a_pData, TUINT a_uiW, TUINT a_uiH, TUINT a_uiFmt,
@@ -31,12 +29,12 @@ void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i
 void fn_80013F34(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F34");
 void fn_80013F08(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F08");
 
-class TUnk7F1869B0;
-extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
-
+// Makes the texture data (one object, lbl_80135748), with two of its own: white
+// and a chequerboard.
 class TUnk7F1869B0 {
 public:
-    TUnk7F1869B0() __asm__("fn_7F1869B0");
+    TUnk7F1869B0();
+    ~TUnk7F1869B0();
     TUnk7F18585C *Unk7F186B18(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                               TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1);
 
@@ -45,34 +43,42 @@ public:
     TUnk7F18585C *m_pUnk08;     // 0x8
 };
 
-class TVertexFactoryResource : public TVertexFactoryResourceInterface {
-    TDECLARE_CLASS();
+extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
 
-public:
-    TVertexFactoryResource() __asm__("fn_7F186C0C");
-    virtual ~TVertexFactoryResource();
+TUnk7F18585C::~TUnk7F18585C()
+{
+    if (!(m_uiFlags & 0x08000000)) {
+        if (m_pData)
+            TFree(m_pData);
+        if (m_pUnk64)
+            TFree(m_pUnk64);
+        if (m_pUnk68)
+            TFree(m_pUnk68);
+    }
+}
 
-    virtual TBOOL Create(TVertexFactoryFormat *a_pVertexFormat, TUINT16 a_uiMaxStaticVertices,
-                         TUINT32 a_uiFlags);
-    virtual TVertexPoolResourceInterface *CreatePoolResource(TUINT16 a_uiMaxStaticVertices,
-                                                              TUINT16 a_uiFlags);
-};
+void TUnk7F18585C::Unk7F1857D8()
+{
+    delete this;
+}
 
-TClass *TVertexFactoryResource::GetClass() const { return &ms_oClass; }
-TObject *TVertexFactoryResource::CreateTObject() { return (TObject *)new TVertexFactoryResource(); }
-TObject *TVertexFactoryResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TVertexFactoryResource(); }
-void TVertexFactoryResource::InitialiseClass() {}
-void TVertexFactoryResource::DeinitialiseClass() {}
-TClass TVertexFactoryResource::ms_oClass("TVertexFactoryResource", &TVertexFactoryResourceInterface::ms_oClass, TVertexFactoryResource::CreateTObject, TVertexFactoryResource::CreateTObjectInPlace,
-                       TVertexFactoryResource::InitialiseClass, TVertexFactoryResource::DeinitialiseClass, 0x10000,
-                       sizeof(TVertexFactoryResource), 4);
+void TUnk7F18585C::Unk7F185804(TUINT a_ui0, TUINT a_ui1)
+{
+    m_uiUnk78 = a_ui0;
+    m_uiUnk7C = a_ui1;
+    Unk7F185B6C();
+}
 
-TVertexFactoryResource::~TVertexFactoryResource() {}
+void TUnk7F18585C::Unk7F185830(TUINT a_ui0, TUINT a_ui1)
+{
+    m_uiUnk84 = a_ui0;
+    m_uiUnk88 = a_ui1;
+    Unk7F185B6C();
+}
 
 TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                              TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1)
 {
-    TUINT32 uiFlags = a_ui4;
     m_iUnk74 = a_ui1;
     m_pData = TNULL;
     m_uiUnk60 = 0;
@@ -80,14 +86,14 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
     m_pUnk68 = TNULL;
     m_uiUnk6C = 0;
     m_iUnk70 = a_ui0;
-    m_uiUnk80 = 0;
     m_uiUnk78 = 1;
     m_uiUnk7C = 1;
+    m_uiUnk80 = 0;
     if ((TUINT)(a_ui0 - 8) <= 2U)
-        uiFlags |= 0x20000000;
+        a_ui4 |= 0x20000000;
     if (a_ui5 != 0 && a_ui0 != 14)
-        uiFlags |= 0x10000000;
-    m_uiFlags = uiFlags | 0x80000000;
+        a_ui4 |= 0x10000000;
+    m_uiFlags = a_ui4 | 0x80000000;
     m_auiSize98[0] = (TUINT16)a_ui2;
     m_auiSize98[1] = (TUINT16)a_ui3;
     m_uiUnk9C = a_ui5;
@@ -96,9 +102,9 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
     m_fUnk8C = 0.0f;
     m_fUnk90 = (TFLOAT)(a_ui5 + 1);
     m_fUnk94 = 0.0f;
-    if (uiFlags & 0x20) {
-        m_uiUnk7C = 0;
+    if (a_ui4 & 0x20) {
         m_uiUnk78 = 0;
+        m_uiUnk7C = 0;
     }
 
     TUINT uiBytes = Unk7F185CBC(a_ui0);
@@ -237,6 +243,13 @@ void TUnk7F18585C::Unk7F185EC8(TINT a_iUnk0)
     fn_8003D238(m_aObj20, a_iUnk0 + 1);
 }
 
+void TUnk7F18585C::Unk7F185F90(TINT a_iUnk0)
+{
+    if (m_uiFlags & 0x20000000)
+        fn_8003D2C4(m_aObj48, m_uiUnk60);
+    fn_8003D238(this, a_iUnk0);
+}
+
 void TUnk7F18585C::Unk7F185FE0(TUINT a_ui0)
 {
     GXColor aColor0 = { 0xFF, 0xFF, 0, 0 };
@@ -314,13 +327,6 @@ void TUnk7F18585C::Unk7F1861FC()
         uiLevel++;
         uiDst += ((((TINT)(uiW * uiH * uiBytes) >> 3) + 0x1F) & ~0x1F);
     }
-}
-
-void TUnk7F18585C::Unk7F185F90(TINT a_iUnk0)
-{
-    if (m_uiFlags & 0x20000000)
-        fn_8003D2C4(m_aObj48, m_uiUnk60);
-    fn_8003D238(this, a_iUnk0);
 }
 
 void TUnk7F18585C::Unk7F1863CC()
@@ -483,11 +489,22 @@ void TUnk7F18585C::Unk7F1867D0()
     }
 }
 
-TUnk7F18585C *TUnk7F1869B0::Unk7F186B18(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,
-                                        TUINT a_ui4, TUINT a_ui5, void *a_pData, void *a_pUnk0,
-                                        void *a_pUnk1)
+
+void *TUnk7F18585C::Unk7F186904()
 {
-    return new TUnk7F18585C(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_pData, a_pUnk0, a_pUnk1);
+    fn_80013F08(m_pData, m_uiSize);
+    m_uiFlags = (m_uiFlags | 0x40000000) & 0x7FFFFFFF;
+    return m_pData;
+}
+
+void TUnk7F18585C::Unk7F18694C()
+{
+    m_uiFlags = (m_uiFlags & 0xBFFFFFFF) | 0x80000000;
+    if (m_uiFlags & 4)
+        Unk7F1861FC();
+    if (!(m_uiFlags & 8))
+        Unk7F1863CC();
+    fn_80013F34(m_pData, m_uiSize);
 }
 
 TUnk7F1869B0::TUnk7F1869B0()
@@ -517,19 +534,14 @@ TUnk7F1869B0::TUnk7F1869B0()
     m_pUnk04->Unk7F185830(0, 0);
 }
 
-TBOOL TVertexFactoryResource::Create(TVertexFactoryFormat *a_pVertexFormat, TUINT16 a_uiMaxStaticVertices,
-                                     TUINT32 a_uiFlags)
+TUnk7F1869B0::~TUnk7F1869B0()
 {
-    return TVertexFactoryResourceInterface::Create(a_pVertexFormat, a_uiMaxStaticVertices, a_uiFlags);
+    lbl_80135748 = TNULL;
 }
 
-TVertexPoolResourceInterface *TVertexFactoryResource::CreatePoolResource(TUINT16 a_uiMaxStaticVertices,
-                                                                         TUINT16 a_uiFlags)
+TUnk7F18585C *TUnk7F1869B0::Unk7F186B18(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,
+                                        TUINT a_ui4, TUINT a_ui5, void *a_pData, void *a_pUnk0,
+                                        void *a_pUnk1)
 {
-    TVertexPoolResourceInterface *pPool =
-        (TVertexPoolResourceInterface *)GetRenderer()->CreateResource(
-            &TVertexPoolResource::ms_oClass, TNULL, this);
-    pPool->Create(this, a_uiMaxStaticVertices, a_uiFlags);
-    CreatePool(a_uiMaxStaticVertices, a_uiFlags);
-    return pPool;
+    return new TUnk7F18585C(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_pData, a_pUnk0, a_pUnk1);
 }

@@ -110,7 +110,7 @@ public:
 void *TMalloc(TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock = TNULL, const TCHAR *a_szFileName = TNULL,
               TINT a_iLineNum = -1);
 void *TRealloc(void *a_pMem, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock) __asm__("fn_7F176AA0");
-void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock = TNULL) __asm__("fn_7F176B0C");
+void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock = TNULL);
 void TFree(void *a_pMem);
 
 inline void *operator new(TUINT a_uiSize)

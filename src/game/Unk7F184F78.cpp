@@ -21,7 +21,7 @@ struct TRenderGCMode {
 
 class TUnk7F1869B0 {
 public:
-    TUnk7F1869B0() __asm__("fn_7F1869B0");
+    TUnk7F1869B0() __asm__("__12TUnk7F1869B0");
     ~TUnk7F1869B0();
 
     TUINT8 m_aUnk[0xC];
