@@ -98,7 +98,7 @@ public:
 
 class TUnk7F16FE6C {
 public:
-    void Unk7F16FE6C(const TWCHAR *a_pStr, TINT a_iFlag) __asm__("fn_7F16FE6C");
+    void Unk7F16FE6C(const TWCHAR *a_pStr, TINT a_iFlag) __asm__("String16Copy__14TStringManagerPUsPCUsi");
 
     TUINT8 m_aUnk[4];
 };

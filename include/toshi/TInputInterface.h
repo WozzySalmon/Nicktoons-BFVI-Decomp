@@ -115,7 +115,7 @@ public:
     virtual TBOOL Unacquire() = 0;
     virtual void Release() = 0;
     virtual void Update(TFLOAT a_fDeltaTime) = 0;
-    virtual TBOOL Flush();
+    virtual TBOOL Flush() { return TTRUE; }
     virtual TINT ProcessEvents(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime) = 0;
     virtual TINT GetButtonCount() const = 0;
     virtual TINT GetAxisCount() const = 0;
@@ -123,7 +123,7 @@ public:
     virtual TBOOL StartRepeat(Doodad a_iDoodad, TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime);
     virtual void StopRepeat(Doodad a_iDoodad);
     virtual void StopAllRepeats();
-    virtual TBOOL IsForceFeedbackDevice();
+    virtual TBOOL IsForceFeedbackDevice() { return TFALSE; }
     virtual const TCHAR *GetButtonFromDoodad(Doodad a_iDoodad) const = 0;
     virtual TBOOL IsDown(Doodad a_iDoodad) const = 0;
     virtual TINT GetAxisInt(Doodad a_iDoodad, TINT a_iAxis) const = 0;

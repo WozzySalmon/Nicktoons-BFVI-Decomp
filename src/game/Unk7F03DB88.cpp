@@ -10,7 +10,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk80135760.h"
 
-TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("fn_7F16FB3C");
+TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");
 TINT Unk7F08CDD8(void *a_pUnk) __asm__("fn_7F08CDD8");
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");

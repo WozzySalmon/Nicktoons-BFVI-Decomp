@@ -112,7 +112,7 @@ public:
     TCollisionMaterial *m_pMaterial; // 0x4
 };
 
-TINT CompareName(const TCHAR *a_sz1, const TCHAR *a_sz2, TINT a_iFlag) __asm__("fn_7F16FB0C");
+TINT CompareName(const TCHAR *a_sz1, const TCHAR *a_sz2, TINT a_iFlag) __asm__("String8CompareNoCase__14TStringManagerPCcT1i");
 
 class APropTramp : public AProp {
     TDECLARE_CLASS();

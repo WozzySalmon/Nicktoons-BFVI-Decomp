@@ -8257,3 +8257,37 @@ Unk7F186904__12TUnk7F18585C	game/Unk7F185760	7F186904	claude	2026-12-22	matched	
 Unk7F18694C__12TUnk7F18585C	game/Unk7F185760	7F18694C	claude	2026-12-22	matched	ported or rewritten
 _._12TUnk7F1869B0	game/Unk7F185760	7F186AE8	claude	2026-12-22	matched	ported or rewritten
 __22TVertexFactoryResource	game/Unk7F186B9C	7F186C0C	claude	2026-12-22	matched	ported or rewritten
+__vc__8TString8i	game/Unk7F1771F0	7F178668	claude	2026-12-22	parked	3 vs 4 insns: the original copies this to r9 first. Permuter: m_pBuffer++; m_pBuffer--; before the return matches (not natural code). Accessor, assert-style and cast forms (26) don't. Same in Unite.
+fn_7F187498	Unk7F187468	7F187498	claude	2026-12-22	parked	BeginSKU: 13 instructions differ at the first FIFO writes; ~20 source forms and a permuter run tried; same blocker in Unite
+__10TScheduler	game/Unk7F16F128	7F16F128	claude	2026-12-22	matched	ported from Unite or rewritten
+Update__10TScheduler	game/Unk7F16F128	7F16F3AC	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__12TUnk80135688	game/Unk7F16FA2C	7F16FA74	claude	2026-12-22	matched	ported from Unite or rewritten
+String8Compare__14TStringManagerPCcT1i	game/Unk7F16FA2C	7F16FADC	claude	2026-12-22	matched	ported from Unite or rewritten
+String8CompareNoCase__14TStringManagerPCcT1i	game/Unk7F16FA2C	7F16FB0C	claude	2026-12-22	matched	ported from Unite or rewritten
+String8Copy__14TStringManagerPcPCci	game/Unk7F16FA2C	7F16FB3C	claude	2026-12-22	matched	ported from Unite or rewritten
+String8FormatV__14TStringManagerPciPCcP13__va_list_tag	game/Unk7F16FA2C	7F16FCFC	claude	2026-12-22	matched	ported from Unite or rewritten
+String16Compare__14TStringManagerPCUsT1i	game/Unk7F16FA2C	7F16FE0C	claude	2026-12-22	matched	ported from Unite or rewritten
+String16CompareNoCase__14TStringManagerPCUsT1i	game/Unk7F16FA2C	7F16FE3C	claude	2026-12-22	matched	ported from Unite or rewritten
+String16Copy__14TStringManagerPUsPCUsi	game/Unk7F16FA2C	7F16FE6C	claude	2026-12-22	matched	ported from Unite or rewritten
+String16Length__14TStringManagerPCUs	game/Unk7F16FA2C	7F16FF18	claude	2026-12-22	matched	ported from Unite or rewritten
+ToshiCreate__5TUtilPCcUiUi	game/Unk7F171978	7F171A90	claude	2026-12-22	matched	ported from Unite or rewritten
+ToshiDestroy__5TUtil	game/Unk7F171978	7F171AD0	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F171C30	game/Unk7F171978	7F171C30	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F174818	game/Unk7F1741A4	7F174818	claude	2026-12-22	matched	ported from Unite or rewritten
+SetPrefix__11TFileSystemRC8TString8	game/Unk7F1741A4	7F174E10	claude	2026-12-22	matched	ported from Unite or rewritten
+SimplifyPath__5TFileRC8TString8	game/Unk7F1741A4	7F175074	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F175478__5TFilePci	game/Unk7F1741A4	7F175478	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__12TFileManager	game/Unk7F175768	7F175768	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__12TFileManager	game/Unk7F175768	7F1757E0	claude	2026-12-22	matched	ported from Unite or rewritten
+Initialise__7TMemoryUiUiUi	game/Unk7F175A30	7F175CF8	claude	2026-12-22	matched	ported from Unite or rewritten
+MapSizeToFreeList__7TMemoryUi	game/Unk7F175A30	7F175F04	claude	2026-12-22	matched	ported from Unite or rewritten
+Alloc__7TMemoryUiUiPQ27TMemory8MemBlockPCci	game/Unk7F175A30	7F175F74	claude	2026-12-22	matched	ported from Unite or rewritten
+TMalloc__FUiPQ27TMemory8MemBlockPCci	game/Unk7F175A30	7F176A30	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F176AA0	game/Unk7F175A30	7F176AA0	claude	2026-12-22	matched	ported from Unite or rewritten
+TMemalign__FUiUiPQ27TMemory8MemBlock	game/Unk7F175A30	7F176B0C	claude	2026-12-22	matched	ported from Unite or rewritten
+CompareNoCase__C8TString8PCci	game/Unk7F1771F0	7F178128	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F187468	game/Unk7F187468	7F187468	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F187490	game/Unk7F187468	7F187490	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F187494	game/Unk7F187468	7F187494	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F187A50	game/Unk7F187468	7F187A50	claude	2026-12-22	matched	ported from Unite or rewritten
+ProcessRepeats__12TInputDeviceRt8TEmitter2Z15TInputInterfaceZQ215TInputInterface10InputEventf	game/Unk7F187A54	7F187F7C	claude	2026-12-22	matched	ported from Unite or rewritten
