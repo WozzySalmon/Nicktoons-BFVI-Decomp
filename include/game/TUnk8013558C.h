@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "game/TUnk80135098.h"
+#include "toshi/TVector4.h"
 
 class APlayerEntity;
 
@@ -21,8 +22,14 @@ public:
     TUnk7F10E2B8Player *Unk7F10E2B8(TINT a_iPlayer) __asm__("fn_7F10E2B8");
     // The players' entities, TNULL for those not playing.
     void Unk7F10E480(APlayerEntity **a_ppOut) __asm__("fn_7F10E480");
+    // The player closest to a_rcPosition; only those a human plays with
+    // a_bHuman.
+    APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman) __asm__("fn_7F10E0E8");
+    TVector4 Unk7F10EA28(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower) __asm__("fn_7F10EA28");
     // The index of the player with this entity.
     TINT Unk7F10EB48(void *a_pEntity) __asm__("fn_7F10EB48");
 };
+
+extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
 #endif

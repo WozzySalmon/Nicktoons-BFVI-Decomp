@@ -9,6 +9,7 @@
 #include "game/ABaseEntity.h"
 #include "game/ACollisionFunctor.h"
 #include "game/APathfindingComponent.h"
+#include "game/APlayerBehaviour.h"
 #include "game/APlayerEntity.h"
 #include "game/APropTeleportBlocker.h"
 #include "game/TUnk7F07DB04.h"
@@ -22,20 +23,6 @@ extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 
 // tanf.
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
-
-// The functions of the companion's behaviour (game/Unk7F165BF8.cpp).
-class TUnk7F165BF8;
-TBOOL fn_7F165FE4(TUnk7F165BF8 *a_pBehaviour) __asm__("fn_7F165FE4");
-TFLOAT fn_7F16609C(TUnk7F165BF8 *a_pBehaviour) __asm__("fn_7F16609C");
-
-// The entity fn_7F14A768 is for: slot 40 gives its behaviour.
-class TUnk7F14A768Entity : public ABaseEntity {
-public:
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual TUnk7F165BF8 *GetBehaviour();
-};
 
 // The search that is running: only one at a time.
 static TUnk7F14A068 *s_pActiveSearch = TNULL;
@@ -64,7 +51,7 @@ TUnk7F14A068::~TUnk7F14A068()
 {
 }
 
-void TUnk7F14A068::Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, APlayerEntity *a_pPlayer, TFLOAT a_fRange,
+void TUnk7F14A068::Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
                                ABaseEntity *a_pEntity)
 {
     m_oNodes.Clear();
@@ -183,16 +170,16 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
                                               a_pEntity->Unk7F0EE788(), &oFunctor, 2, -0xB1, 0x27);
     if (oFunctor.m_bBlocked)
         return 0;
-    if ((*(TUINT *)a_pEntity->m_pFlags & 0xE00) == 0x800)
+    if ((a_pEntity->GetFlags() & 0xE00) == 0x800)
         return 0;
 
-    TUnk7F165BF8 *pBehaviour = ((TUnk7F14A768Entity *)a_pEntity)->GetBehaviour();
+    APlayerBehaviour *pBehaviour = (APlayerBehaviour *)((ACharEntity *)a_pEntity)->GetBehaviour();
     ACamera *pCamera = lbl_80135134->Unk7F029DBC();
     TFLOAT fFarthest = 0.0f;
     for (TINT i = 0; i < 4; i++)
         fFarthest = TMath::Max(pCamera->m_aViewPlanes[i].GetDistance(a_pEntity->GetPosition()), fFarthest);
-    if (!(fFarthest <= fn_7F16609C(pBehaviour)))
-        return fn_7F165FE4(pBehaviour) ? 1 : 2;
+    if (!(fFarthest <= pBehaviour->Unk7F16609C()))
+        return pBehaviour->Unk7F165FE4() ? 1 : 2;
     return 0;
 }
 

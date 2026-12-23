@@ -92,7 +92,7 @@ public:
 
 class TUnk7F165BF8 {
 public:
-    TUnk7F165BF8(APatrick *a_pOwner) __asm__("fn_7F165BF8");
+    TUnk7F165BF8(APatrick *a_pOwner) __asm__("__16APlayerBehaviourP11ABaseEntity");
 
     TUINT8 m_aUnk[0x1110];
 };

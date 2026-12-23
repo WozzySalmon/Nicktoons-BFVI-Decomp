@@ -18,7 +18,7 @@ public:
 
     // Starts a search: the network nodes near a_rcPosition (at most
     // a_iMaxNodes within a_fRange) are the candidates.
-    void Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, APlayerEntity *a_pPlayer, TFLOAT a_fRange,
+    void Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
                      ABaseEntity *a_pEntity);
     // Ends the search.
     void Unk7F14A220();

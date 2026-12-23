@@ -60,15 +60,15 @@ void APropPlayerTeleport::Unk7F128DD8()
     if (pSlot1) {
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {
-            pPlayer->Unk12(m_avDestinations[0]);
-            fn_7F0C08B0(pPlayer->Unk40());
+            pPlayer->Unk7F0EE530(m_avDestinations[0]);
+            fn_7F0C08B0(pPlayer->GetMotor());
         }
     }
     if (pSlot2) {
         APlayerEntity *pPlayer = pSlot2->m_pPlayer;
         if (pPlayer) {
-            pPlayer->Unk12(m_avDestinations[1]);
-            fn_7F0C08B0(pPlayer->Unk40());
+            pPlayer->Unk7F0EE530(m_avDestinations[1]);
+            fn_7F0C08B0(pPlayer->GetMotor());
         }
     }
 }
@@ -76,7 +76,7 @@ void APropPlayerTeleport::Unk7F128DD8()
 TINT APropPlayerTeleport::Unk7F129278(void *a_pObject)
 {
     APlayerEntity *pPlayer = (APlayerEntity *)a_pObject;
-    if (pPlayer && (pPlayer->m_pUnk70->m_uFlags & 0x10) && pPlayer->m_iUnk120 != 0)
+    if (pPlayer && (pPlayer->GetFlags() & 0x10) && pPlayer->m_iUnk120 != 0)
         return TTRUE;
     return APropTrigger::Unk7F129278(a_pObject);
 }

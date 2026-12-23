@@ -84,7 +84,7 @@ public:
     virtual ~TUnk7F1603B0();
     virtual void UnkSlot1() __asm__("fn_7F160544");
     virtual void UnkSlot2() __asm__("fn_7F1604B0");
-    virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("fn_7F16157C");
+    virtual TScheduleEntry *UnkSlot5(TINT a_iId) __asm__("TranslateSchedule__11AAISchedulei");
     virtual void UnkSlot6(void *a_pUnk) __asm__("fn_7F161234");
     virtual void UnkSlot7() __asm__("fn_7F161390");
     virtual TBOOL UnkSlot8(TINT a_iState) __asm__("fn_7F160608");

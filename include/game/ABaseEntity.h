@@ -1,6 +1,7 @@
 #ifndef GAME_ABASEENTITY_H
 #define GAME_ABASEENTITY_H
 
+#include "game/TUnk7F0CFlags.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
@@ -9,7 +10,6 @@ class TUnk7F069E78;
 class TUnk7F082750;
 class APathfindingComponent;
 struct TUnkEvent;
-struct TUnkFlagEntry;
 
 class ABaseEntity : public TObject {
     TDECLARE_CLASS();
@@ -55,6 +55,9 @@ public:
 
     const TVector4 &GetPosition() const { return (const TVector4 &)m_oMatrix.m_f41; }
     const TVector4 &GetHalfSize() const { return m_oVec50; }
+    // The entity's flags (their table is somewhere else).
+    TUINT GetFlags() const { return m_pFlags->m_uFlags; }
+    TBOOL IsFlagged(TUINT a_uiFlag) const { return (m_pFlags->m_uFlags & a_uiFlag) != 0; }
     // What its collision queries look for.
     TINT GetCollisionMask() const { return m_iUnk60; }
 
@@ -70,7 +73,7 @@ public:
     TINT m_iUnk64;
     TFLOAT m_fUnk68;
     TFLOAT m_fUnk6C;
-    TUnkFlagEntry *m_pFlags;
+    TUnk7F0CFlags *m_pFlags;
     void *m_pUnk74;
     void *m_pUnk78;
     void *m_pUnk7C;

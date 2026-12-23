@@ -1,14 +1,14 @@
 #ifndef GAME_APLAYERENTITY_H
 #define GAME_APLAYERENTITY_H
 
-#include "toshi/TMatrix44.h"
-#include "toshi/TObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/ACharEntity.h"
 
 struct TUnk7F116E94Params;
 class TVector4;
 
-class APlayerEntity : public TObject {
+// A player (or the companion). Its real class hierarchy, with the slots in
+// order, is in game/Unk7F0FEF50.cpp.
+class APlayerEntity : public ACharEntity {
 public:
     void Unk7F0FF9CC(TINT a_iState) __asm__("Unk7F0FF9CC__13APlayerEntity");
     void SetState(TINT a_iState) __asm__("fn_7F0C2090");
@@ -36,44 +36,6 @@ public:
     TFLOAT Unk7F10BCCC() __asm__("fn_7F10BCCC");
     static TClass ms_oClass;
 
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12(const TVector4 &a_rcPosition);
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void *Unk40();
     virtual void Unk41();
     virtual void Unk42();
     virtual void Unk43();
@@ -115,16 +77,26 @@ public:
     virtual void Unk79();
     virtual TINT Unk80();
     virtual void Unk81();
-    virtual TINT Unk82();
+    virtual TINT Unk82(); // m_iUnk208
+    virtual void Unk83();
+    // Teleports there.
+    virtual void Unk84(const TVector4 &a_rcPosition);
+    virtual TINT Unk85();
+    virtual TINT Unk86();
+    virtual void Unk87();
+    virtual void Unk88();
+    virtual void Unk89();
+    virtual void Unk90();
+    virtual void Unk91();
+    virtual void Unk92();
+    virtual void Unk93();
+    // Can it be hit (by a_iType) now?
+    virtual TBOOL Unk94(TINT a_iType);
 
-    const TVector4 &GetPosition() const { return m_oMatrix.GetTranslation(); }
+    void Unk7F108890(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F108890");
 
-    TUINT8 m_aUnk04[0xC];
-    TMatrix44 m_oMatrix; // 0x10
-    TUINT8 m_aUnk50[0x20];
-    TUnk7F0CFlags *m_pUnk70; // 0x70
-    TUINT8 m_aUnk74[0xAC];
-    TINT m_iUnk120; // 0x120
+    TUINT8 m_aUnk170[0x340];
+    TINT m_iUnk4B0; // 0x4B0
 };
 
 #endif

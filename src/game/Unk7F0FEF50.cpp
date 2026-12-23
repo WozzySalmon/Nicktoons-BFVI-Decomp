@@ -127,8 +127,8 @@ struct TUnkModel {
 struct TUnk7F0C49F8 {
     TUINT8 m_aUnk[0x20];
     TINT m_iUnk20;
-    TBOOL Unk7F166F64() __asm__("fn_7F166F64");
-    void SetState(TINT a_iState) __asm__("fn_7F166AFC");
+    TBOOL Unk7F166F64() __asm__("Unk7F166F64__16APlayerBehaviour");
+    void SetState(TINT a_iState) __asm__("Unk7F166AFC__16APlayerBehaviouri");
 };
 
 struct TUnk7F0CC3F8 {

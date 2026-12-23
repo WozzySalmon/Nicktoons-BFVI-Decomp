@@ -119,6 +119,7 @@ public:
 
 protected:
     ABaseEntity *GetEntity() const TSTRIPPED;
+    TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
 
     TFLOAT m_fScheduleTimer;       // 0x0C
     TUINT m_uiUnk10;               // 0x10
@@ -133,6 +134,11 @@ protected:
 inline ABaseEntity *AAIBehaviour::GetEntity() const
 {
     return (ABaseEntity *)m_pOwner;
+}
+
+inline TBOOL AAIBehaviour::IsFlagged(TUINT a_uiFlag) const
+{
+    return (m_uiFlags & a_uiFlag) != 0;
 }
 
 #endif

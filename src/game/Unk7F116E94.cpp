@@ -65,7 +65,7 @@ extern TUnk7F11704CTarget *lbl_8007C5F8[] __asm__("lbl_8007C5F8");
 class ASam;
 class TUnk7F165BF8 {
 public:
-    TUnk7F165BF8(ASam *a_pOwner) __asm__("fn_7F165BF8");
+    TUnk7F165BF8(ASam *a_pOwner) __asm__("__16APlayerBehaviourP11ABaseEntity");
     TUINT8 m_aUnk[0x1110];
 };
 class TUnk7F10F4CC {
