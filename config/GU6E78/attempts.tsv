@@ -11649,3 +11649,57 @@ Init__12TUnk7F0728C4	game/Unk7F0728C4	7F072938	claude	2026-12-23	matched	written
 Layout__12TUnk7F0728C4	game/Unk7F0728C4	7F072A6C	claude	2026-12-23	matched	written in the split-up GUI file
 UpdateInput__12TUnk7F0728C4f	game/Unk7F0728C4	7F072CD0	claude	2026-12-23	matched	written in the split-up GUI file
 UpdateColours__12TUnk7F0728C4	game/Unk7F0728C4	7F072D98	claude	2026-12-23	matched	written in the split-up GUI file
+Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-23	closer	3 of 83 differ: 0.05 must come before 1.0 in the constants
+ShowLevel__12TUnk7F05BF0Ci	game/Unk7F05BB40	7F05C0CC	claude	2026-12-23	closer	6 of 80 differ: bFound's zero is in r3, not r0; permuter no help
+__12TUnk7F05B768	game/Unk7F05B768	7F05B768	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05B768	game/Unk7F05B768	7F05B7CC	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Init__12TUnk7F05B768	game/Unk7F05B768	7F05B894	claude	2026-12-23	matched	written in the split-up trophy viewer file
+ShowTimes__12TUnk7F05B768	game/Unk7F05B768	7F05BA24	claude	2026-12-23	matched	written in the split-up trophy viewer file
+GetPosition__12TUnk7F05B768iRfT2	game/Unk7F05B768	7F05BAC8	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05BB40	game/Unk7F05BB40	7F05BB40	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05BB40	game/Unk7F05BB40	7F05BB94	claude	2026-12-23	matched	written in the split-up trophy viewer file
+ShowLevel__12TUnk7F05BB40i	game/Unk7F05BB40	7F05BC30	claude	2026-12-23	matched	written in the split-up trophy viewer file
+AddRight__12TUnk7F05BB40P12TUnk7F18BD34	game/Unk7F05BB40	7F05BE30	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05BF0C	game/Unk7F05BB40	7F05BF0C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05BF0C	game/Unk7F05BB40	7F05BF80	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Init__12TUnk7F05BF0C	game/Unk7F05BB40	7F05C064	claude	2026-12-23	matched	written in the split-up trophy viewer file
+AddRight__12TUnk7F05BF0CP12TUnk7F18BD34	game/Unk7F05BB40	7F05C20C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05C2E8	game/Unk7F05BB40	7F05C3A0	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Init__12TUnk7F05C2E8	game/Unk7F05BB40	7F05C510	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SelectCurrent__12TUnk7F05C2E8i	game/Unk7F05BB40	7F05C70C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SelectTrophy__12TUnk7F05C2E8ii	game/Unk7F05BB40	7F05C744	claude	2026-12-23	matched	written in the split-up trophy viewer file
+UpdateInput__12TUnk7F05C2E8f	game/Unk7F05BB40	7F05C878	claude	2026-12-23	matched	written in the split-up trophy viewer file
+GetAngle__12TUnk7F05C2E8i	game/Unk7F05BB40	7F05CACC	claude	2026-12-23	matched	written in the split-up trophy viewer file
+GetPosition__12TUnk7F05C2E8iRfT2	game/Unk7F05BB40	7F05CAE4	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__Q212TUnk7F05CF2C5Round	game/Unk7F05CBA8	7F05CBA8	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05CF2C	game/Unk7F05CBA8	7F05CC00	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05CF2C	game/Unk7F05CBA8	7F05CC5C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SetWon__12TUnk7F05CF2Ciii	game/Unk7F05CBA8	7F05CD14	claude	2026-12-23	matched	written in the split-up trophy viewer file
+GetAnimation__12TUnk7F05CF2C	game/Unk7F05CBA8	7F05CE54	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Play__12TUnk7F05CF2C	game/Unk7F05CBA8	7F05CF2C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__Q212TUnk7F05CFEC4Part	game/Unk7F05CF7C	7F05CF7C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05CFEC	game/Unk7F05CF7C	7F05CFEC	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05CFEC	game/Unk7F05CF7C	7F05D048	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SetTime__12TUnk7F05CFECf	game/Unk7F05CF7C	7F05D0C4	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SplitTime__12TUnk7F05CFECfRiN22	game/Unk7F05CF7C	7F05D1E8	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05D300	game/Unk7F05D300	7F05D300	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05D300	game/Unk7F05D300	7F05D378	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Init__12TUnk7F05D300PCcN21if	game/Unk7F05D300	7F05D3F8	claude	2026-12-23	matched	written in the split-up trophy viewer file
+ShowPicture__12TUnk7F05D300i	game/Unk7F05D300	7F05D540	claude	2026-12-23	matched	written in the split-up trophy viewer file
+ShowBack__12TUnk7F05D300i	game/Unk7F05D300	7F05D678	claude	2026-12-23	matched	written in the split-up trophy viewer file
+ShowSelected__12TUnk7F05D300i	game/Unk7F05D300	7F05D79C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SetLook__12TUnk7F05D300ff	game/Unk7F05D300	7F05D880	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05DADC	game/Unk7F05DADC	7F05DADC	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05DADC	game/Unk7F05DADC	7F05DB50	claude	2026-12-23	matched	written in the split-up trophy viewer file
+ShowPrice__12TUnk7F05DADCiPCc	game/Unk7F05DADC	7F05DCC4	claude	2026-12-23	matched	written in the split-up trophy viewer file
+AddRight__12TUnk7F05DADCP12TUnk7F18BD34	game/Unk7F05DADC	7F05DE0C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+__12TUnk7F05DEE8ff	game/Unk7F05DADC	7F05DEE8	claude	2026-12-23	matched	written in the split-up trophy viewer file
+_._12TUnk7F05DEE8	game/Unk7F05DADC	7F05DF98	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Tick__12TUnk7F05DEE8f	game/Unk7F05DADC	7F05E03C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+Init__12TUnk7F05DEE8	game/Unk7F05DADC	7F05E0B4	claude	2026-12-23	matched	written in the split-up trophy viewer file
+IsUnlocked__12TUnk7F05DEE8i	game/Unk7F05DADC	7F05E29C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+IsCurrentUnlocked__12TUnk7F05DEE8	game/Unk7F05DADC	7F05E34C	claude	2026-12-23	matched	written in the split-up trophy viewer file
+SelectCurrent__12TUnk7F05DEE8i	game/Unk7F05DADC	7F05E384	claude	2026-12-23	matched	written in the split-up trophy viewer file
+UpdateInput__12TUnk7F05DEE8f	game/Unk7F05DADC	7F05E578	claude	2026-12-23	matched	written in the split-up trophy viewer file
+GetAngle__12TUnk7F05DEE8i	game/Unk7F05DADC	7F05E7E4	claude	2026-12-23	matched	written in the split-up trophy viewer file
+GetPosition__12TUnk7F05DEE8iRfT2	game/Unk7F05DADC	7F05E7FC	claude	2026-12-23	matched	written in the split-up trophy viewer file

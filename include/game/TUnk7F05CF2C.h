@@ -1,43 +1,92 @@
 #ifndef GAME_TUNK7F05CF2C_H
 #define GAME_TUNK7F05CF2C_H
 
-#include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F0703CC.h"
+#include "game/TUnk7F071B74.h"
+#include "toshi/T2Array.h"
+#include "toshi/TString16.h"
 
-// Parts of the bonus levels' result screens. Code in game/Unk7F05B768.cpp.
+// Parts of the bonus levels' screens.
 
-class TUnk7F05CF7C {
-public:
-    TUnk7F05CF7C() __asm__("fn_7F05CF7C");
-    void Unk7F071F94(TINT a_iArg) __asm__("SetStyle__12TUnk7F071B74PC17TUnk7F071B74Style");
-    void Unk7F071FB8() __asm__("ResetColour__12TUnk7F071B74");
-
-    TUINT8 m_aUnk[0x188];
-};
-
-// A time (0x364 bytes): its text twice, the second one behind the first?
+// A time (0x364 bytes): its minutes and seconds, and its hundredths. Code in
+// game/Unk7F05CF7C.cpp.
 class TUnk7F05CFEC : public TUnk7F18BD34 {
 public:
-    TUnk7F05CFEC() __asm__("fn_7F05CFEC");
+    enum {
+        PART_Seconds,
+        PART_Hundredths,
+        NUM_PARTS
+    };
+
+    struct Part {
+        Part();
+
+        TUnk7F071B74 m_oText; // 0x0
+        TString16 m_strText;  // 0x174
+        TFLOAT m_fScale;      // 0x180
+        TFLOAT m_fGap;        // 0x184: before it
+    };
+
+    TUnk7F05CFEC();
     virtual ~TUnk7F05CFEC();
 
-    void fn_7F05D2B0(TINT a_iArg) __asm__("fn_7F05D2B0");
-    void fn_7F05D1E8(TINT *a_p1, TINT *a_p2, TINT *a_p3, TFLOAT a_fValue) __asm__("fn_7F05D1E8");
-    // Shows a time in seconds.
-    void fn_7F05D0C4(TFLOAT a_fValue) __asm__("fn_7F05D0C4");
+    // A time in seconds, or -1 for none.
+    void SetTime(TFLOAT a_fTime);
+    void SplitTime(TFLOAT a_fTime, TINT &a_riMinutes, TINT &a_riSeconds, TINT &a_riHundredths);
+    void SetStyle(const TUnk7F071B74Style *a_pStyle);
 
-    TUnk7F05CF7C m_aUnk54[2]; // 0x54
+    T2Array<Part, NUM_PARTS> m_aParts; // 0x54
 };
 
-// Which of the three rounds a player has won (0x5B8 bytes).
+// Which of the three rounds a player has won (0x5B8 bytes). Code in
+// game/Unk7F05CBA8.cpp.
 class TUnk7F05CF2C : public TUnk7F18BD34 {
 public:
-    TUnk7F05CF2C() __asm__("fn_7F05CC00");
+    enum {
+        NUM_ROUNDS = 3
+    };
+
+    struct Round {
+        Round();
+
+        TUnk7F0703CC m_oPicture; // 0x0
+        TUnk7F18BD34 m_oArea;    // 0x16C: keeps its place while the picture grows
+        TFLOAT m_fScale;         // 0x1C0
+        TFLOAT m_fGap;           // 0x1C4: before it
+        TBOOL m_bWon;            // 0x1C8
+    };
+
+    TUnk7F05CF2C();
     virtual ~TUnk7F05CF2C();
 
-    void Unk7F05CD14(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3) __asm__("fn_7F05CD14");
-    void fn_7F05CF2C() __asm__("fn_7F05CF2C");
+    void SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3);
+    TUnk7F0676F4 GetAnimation();
+    // Starts the animation of the won rounds.
+    void Play();
 
-    TUINT8 m_aUnk54[3][0x1CC]; // 0x54
+    T2Array<Round, NUM_ROUNDS> m_aRounds; // 0x54
+};
+
+// The times of a bonus level: the time so far, and the other player's to beat
+// (0x794 bytes). Code in game/Unk7F05B768.cpp.
+class TUnk7F05B768 : public TUnk7F18BD34 {
+public:
+    enum {
+        TIME_Now,
+        TIME_ToBeat,
+        NUM_TIMES
+    };
+
+    TUnk7F05B768();
+    virtual ~TUnk7F05B768();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+
+    void Init();
+    void ShowTimes();
+    void GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY);
+
+    T2Array<TUnk7F05CFEC, NUM_TIMES> m_aTimes; // 0x54
+    TUnk7F18DC14 m_oPicture;                   // 0x71C
 };
 
 #endif

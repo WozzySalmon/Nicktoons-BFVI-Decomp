@@ -45,8 +45,8 @@ public:
     void Unk7F08AA40() __asm__("fn_7F08AA40");
     // The level that something belongs to, or -1, and which of its four it is.
     TINT Unk7F08B878(const TCHAR *a_szName, TINT *a_piKind) __asm__("fn_7F08B878");
-    // Whether that one is found.
-    void Unk7F08B984(TINT a_iLevel, TINT a_iKind, TBOOL *a_pbFound) __asm__("fn_7F08B984");
+    // The picture of that one, and whether it is found.
+    const TCHAR *Unk7F08B984(TINT a_iLevel, TINT a_iKind, TBOOL *a_pbFound) __asm__("fn_7F08B984");
     TBOOL Unk7F089E9C() __asm__("fn_7F089E9C");
     TBOOL Unk7F08A040() __asm__("fn_7F08A040");
     void Unk7F08A7E8(TINT a_iValue) __asm__("fn_7F08A7E8");

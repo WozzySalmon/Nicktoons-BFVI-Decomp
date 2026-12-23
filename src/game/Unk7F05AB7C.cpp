@@ -128,7 +128,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
             m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
             m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
             TFLOAT fTime = pBonus->Unk7F0B0464(i, a_iRound);
-            m_aPlayers[i].m_oTime.fn_7F05D0C4(fTime);
+            m_aPlayers[i].m_oTime.SetTime(fTime);
             TBOOL abWon[NUM_ROUNDS];
             for (TINT j = 0; j < NUM_ROUNDS; j++) {
                 TINT iRoundWinner = pBonus->Unk7F0B0518(j);
@@ -137,12 +137,12 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
                 else
                     abWon[j] = TFALSE;
             }
-            m_aPlayers[i].m_oRounds.Unk7F05CD14(abWon[0], abWon[1], abWon[2]);
+            m_aPlayers[i].m_oRounds.SetWon(abWon[0], abWon[1], abWon[2]);
         }
     } else {
         m_aPlayers[0].m_strText.Format(TS16_LITERAL("\000P\000l\000a\000y\000e\000r\000 \000%\000d\000"), a_iPlayer + 1);
         m_aPlayers[0].m_oText.ShowText(m_aPlayers[0].m_strText.GetString(), TTRUE);
-        m_aPlayers[0].m_oTime.fn_7F05D0C4(a_fTime);
+        m_aPlayers[0].m_oTime.SetTime(a_fTime);
     }
     if (a_iRound == 2 && lbl_8013558C->m_oUnk04.Size() == 1)
         m_bLast = TTRUE;
@@ -225,7 +225,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             }
             if (lbl_8013558C->m_oUnk04.Size() > 1) {
                 for (TINT i = 0; i < NUM_PLAYERS; i++)
-                    m_aPlayers[i].m_oRounds.fn_7F05CF2C();
+                    m_aPlayers[i].m_oRounds.Play();
             }
         }
     }

@@ -22,7 +22,9 @@ struct TUnk80135224Data {
     TUnk7F071B74Style m_oUnk4C;       // 0x4C
     TUINT8 m_aUnk64[0xAC - 0x64];
     TUnk7F071B74Style m_oUnkAC;       // 0xAC
-    TUINT8 m_aUnkC4[0x10C - 0xC4];
+    TUnk7F071B74Style m_oUnkC4;       // 0xC4
+    TUnk7F071B74Style m_oUnkDC;       // 0xDC: the times of a bonus level
+    TUnk7F071B74Style m_oUnkF4;       // 0xF4
     TUnk7F0683D0Style m_oUnk10C;      // 0x10C: the text of a button
     TUnk7F0683D0Style m_oUnk148;      // 0x148: the text of a button of the AI network editor
     TUINT8 m_aUnk184[0x1E4 - 0x184];
@@ -33,7 +35,8 @@ struct TUnk80135224Data {
     TUnk7F06E174Style m_oUnk33C;      // 0x33C
     TUnk7F07347CStyle m_oUnk374;      // 0x374: the frame of a menu
     TUnk7F07347CStyle m_oUnk3EC;      // 0x3EC: a button's frame
-    TUINT8 m_aUnk464[0x554 - 0x464];
+    TUnk7F07347CStyle m_oUnk464;      // 0x464
+    TUnk7F07347CStyle m_oUnk4DC;      // 0x4DC: the frame of a cheat's name
     TFLOAT m_fUnk554;                // 0x554: a frame less wide than this uses the small pictures
     TUnk7F071360Style m_oUnk558;      // 0x558
     TUnk7F071360Style m_oUnk56C;      // 0x56C
@@ -79,17 +82,61 @@ struct TUnk80135224Data {
     const TCHAR *m_szUnk6A0;   // 0x6A0
     const TCHAR *m_aszUnk6A4[3]; // 0x6A4: more levels' pictures
     TFLOAT m_fUnk6B0;          // 0x6B0: the height of a value with two texts
-    TUINT8 m_aUnk6B4[0x754 - 0x6B4];
+    TVector2 m_vUnk6B4;        // 0x6B4: the cheat screen: where its title is,
+    TVector2 m_vUnk6BC;        // 0x6BC: its keys,
+    TVector2 m_vUnk6C4;        // 0x6C4: its box
+    TVector2 m_vUnk6CC;        // 0x6CC: and the code,
+    TVector2 m_vUnk6D4;        // 0x6D4: the size of the box
+    TVector2 m_vUnk6DC;        // 0x6DC: and of a key,
+    TFLOAT m_fUnk6E4;          // 0x6E4: the gaps between the keys
+    TFLOAT m_fUnk6E8;          // 0x6E8
+    TUINT8 m_aUnk6EC[0x6FC - 0x6EC];
+    TFLOAT m_fUnk6FC;          // 0x6FC: and between the digits of the code,
+    TVector2 m_vUnk700;        // 0x700: where the digits are,
+    TVector2 m_vUnk708;        // 0x708: and the lines under them,
+    TVector2 m_vUnk710;        // 0x710: the size of the box with the cheat's name,
+    TVector2 m_vUnk718;        // 0x718: where it is
+    TFLOAT m_fUnk720;          // 0x720: and the name's width,
+    TVector2 m_avUnk724[5];    // 0x724: where the button prompts are,
+    TFLOAT m_fUnk74C;          // 0x74C: and the scales of the digits
+    TFLOAT m_fUnk750;          // 0x750: and of the prompts
     TFLOAT m_fUnk754;          // 0x754: how fast an element turns round
     TFLOAT m_fUnk758;          // 0x758
     TBOOL m_bUnk75C;           // 0x75C: the other way round
     TFLOAT m_fUnk760;          // 0x760: how long a menu stays closed,
     TFLOAT m_fUnk764;          // 0x764: and open
-    TUINT8 m_aUnk768[0x874 - 0x768];
+    TUINT8 m_aUnk768[0x778 - 0x768];
+    TFLOAT m_fUnk778;          // 0x778: the trophy viewer: the alpha of a trophy that isn't selected
+    TFLOAT m_fUnk77C;          // 0x77C: and its scale,
+    TFLOAT m_fUnk780;          // 0x780: and the scale of the selected one
+    // Where a trophy is and its angle.
+    struct TUnk784 {
+        TVector2 m_vPosition; // 0x0
+        TFLOAT m_fAngle;      // 0x8
+    };
+    TUnk784 m_aUnk784[8];      // 0x784: the bonus levels'
+    TUnk784 m_aUnk7E4[6];      // 0x7E4: and the costumes'
+    TVector2 m_vUnk82C;        // 0x82C: where the text about a trophy is
+    TFLOAT m_fUnk834;          // 0x834: the scale of a number in it,
+    TFLOAT m_fUnk838;          // 0x838: the gap between its parts,
+    TFLOAT m_fUnk83C;          // 0x83C: its height,
+    TFLOAT m_fUnk840;          // 0x840: the scale of a time in it
+    TFLOAT m_fUnk844;          // 0x844: and of all of it
+    TUINT8 m_aUnk848[4];
+    TFLOAT m_fUnk84C;          // 0x84C: and of a picture in it
+    TFLOAT m_fUnk850;          // 0x850: the largest angle of a medal
+    TUINT8 m_aUnk854[0x864 - 0x854];
+    TFLOAT m_fUnk864;          // 0x864: the scale of a level's pictures
+    TFLOAT m_fUnk868;          // 0x868: and their distance from the bottom
+    TUINT8 m_aUnk86C[0x874 - 0x86C];
     TFLOAT m_fUnk874;          // 0x874: the pause menu: the gap between its elements,
     TFLOAT m_fUnk878;          // 0x878: and the fades of two of them
     TFLOAT m_fUnk87C;          // 0x87C
-    TUINT8 m_aUnk880[0x894 - 0x880];
+    TFLOAT m_fUnk880;          // 0x880: a player's name over a counter: the scale of their picture
+    TFLOAT m_fUnk884;          // 0x884: and of the number of pickups,
+    TFLOAT m_fUnk888;          // 0x888: the gap between them
+    TFLOAT m_fUnk88C;          // 0x88C: and its width, a part of the screen's
+    TUINT8 m_aUnk890[0x894 - 0x890];
     TFLOAT m_fUnk894;          // 0x894
     TUINT8 m_aUnk898[0x8CC - 0x898];
     TFLOAT m_fUnk8CC;          // 0x8CC: the countdown: how long its number fades,
@@ -98,17 +145,28 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk8D8;          // 0x8D8: and the one it stops at
     TUINT8 m_aUnk8DC[0x8E4 - 0x8DC];
     TFLOAT m_fUnk8E4;          // 0x8E4
-    TUINT8 m_aUnk8E8[0x8];
+    TFLOAT m_fUnk8E8;          // 0x8E8: the scale of a time's last part
+    TFLOAT m_fUnk8EC;          // 0x8EC: and the gap before it
     TVector2 m_avUnk8F0[7];    // 0x8F0: where the parts of the bonus levels' result
-    TUINT8 m_aUnk928[0x10];    // screens go
+    TUINT8 m_aUnk928[0x4];     // screens go
+    TFLOAT m_fUnk92C;          // 0x92C: the animation of a won round
+    TFLOAT m_fUnk930;          // 0x930
+    TFLOAT m_fUnk934;          // 0x934
     TFLOAT m_fUnk938;          // 0x938: the size of the result screens' box
     TFLOAT m_fUnk93C;          // 0x93C
     TVector2 m_avUnk940[4];    // 0x940
-    TUINT8 m_aUnk960[0x8];
+    const TCHAR *m_szUnk960;   // 0x960: the picture of a round that is won
+    const TCHAR *m_szUnk964;   // 0x964: and of one that isn't
     TFLOAT m_fUnk968;          // 0x968: where it goes with one player
     TFLOAT m_fUnk96C;          // 0x96C
     TFLOAT m_fUnk970;          // 0x970: the bonus timer's text scale
-    TUINT8 m_aUnk974[0x9C4 - 0x974];
+    TUINT8 m_aUnk974[0x994 - 0x974];
+    TVector2 m_avUnk994[2];    // 0x994: where the times of a bonus level are,
+    const TCHAR *m_szUnk9A4;   // 0x9A4: the picture behind them
+    TFLOAT m_fUnk9A8;          // 0x9A8: and their scales
+    TFLOAT m_fUnk9AC;          // 0x9AC
+    TUINT8 m_aUnk9B0[0x9B8 - 0x9B0];
+    TFLOAT m_afUnk9B8[3];      // 0x9B8: the picture's colour
     TFLOAT m_fUnk9C4;          // 0x9C4: the autosave text's distance from the right,
     TFLOAT m_fUnk9C8;          // 0x9C8: from the bottom,
     TFLOAT m_fUnk9CC;          // 0x9CC: and from the bottom over the HUD

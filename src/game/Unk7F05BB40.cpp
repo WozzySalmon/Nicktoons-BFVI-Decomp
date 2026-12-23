@@ -1,0 +1,307 @@
+// The bonus levels in the trophy viewer.
+#include <new>
+#include "toshi/T2Locale.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
+#include "game/AConfirmLoadLevelState.h"
+#include "game/GUICommon.h"
+#include "game/PoolBlocks.h"
+#include "game/SoundFunctions.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F05C2E8.h"
+#include "game/TUnk7F0665A4.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0AF39C.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnkStateMgr.h"
+
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+
+TUnk7F05BB40::TUnk7F05BB40()
+{
+}
+
+TUnk7F05BB40::~TUnk7F05BB40()
+{
+    m_oText.RemoveSelf();
+    m_oTime.RemoveSelf();
+    m_oTimeArea.RemoveSelf();
+}
+
+void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
+{
+    m_oText.RemoveSelf();
+    m_oTime.RemoveSelf();
+    m_oTimeArea.RemoveSelf();
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    TINT iMinutes = -1;
+    TINT iSeconds = -1;
+    if (a_iLevel <= 5)
+        lbl_801354FC->Unk7F0B0260(a_iLevel, iMinutes, iSeconds);
+    if (iMinutes != -1 && iSeconds != -1) {
+        m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x172), TTRUE);
+        if (iSeconds <= 9)
+            TStringManager::String16Format(m_awTime, 10, TS16_LITERAL("\000%\000d\000:\0000\000%\000d\000"), iMinutes, iSeconds);
+        else
+            TStringManager::String16Format(m_awTime, 10, TS16_LITERAL("\000%\000d\000:\000%\000d\000"), iMinutes, iSeconds);
+        m_oTime.ShowText(m_awTime, TTRUE);
+        SetElementScale(&m_oTime, pData->m_fUnk840);
+        TFLOAT fWidth, fHeight;
+        m_oTime.GetDimensions(fWidth, fHeight);
+        m_oTimeArea.SetDimensions(fWidth * pData->m_fUnk840, fHeight * pData->m_fUnk840);
+        m_oTimeArea.AddChildTail(&m_oTime);
+        SetDimensions(0.0f, 0.0f);
+        AddRight(&m_oText);
+        AddRight(&m_oTimeArea);
+    } else {
+        m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x173), TTRUE);
+        SetDimensions(0.0f, 0.0f);
+        AddRight(&m_oText);
+    }
+}
+
+void TUnk7F05BB40::AddRight(TUnk7F18BD34 *a_pElement)
+{
+    a_pElement->SetAnchors(3, 3);
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    TFLOAT fWidth, fHeight;
+    GetDimensions(fWidth, fHeight);
+    TFLOAT fElementWidth, fElementHeight;
+    a_pElement->GetDimensions(fElementWidth, fElementHeight);
+    SetDimensions(fWidth + fElementWidth + pData->m_fUnk838, pData->m_fUnk83C);
+    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fUnk838, 0.0f);
+    AddChildTail(a_pElement);
+}
+
+TUnk7F05BF0C::TUnk7F05BF0C()
+{
+    Init();
+}
+
+TUnk7F05BF0C::~TUnk7F05BF0C()
+{
+    m_oText1.RemoveSelf();
+    for (TINT i = 0; i < NUM_PLACES; i++)
+        m_aPlaces[i].RemoveSelf();
+    m_oText2.RemoveSelf();
+}
+
+void TUnk7F05BF0C::Init()
+{
+    const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(0x170);
+    const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(0x171);
+    m_oText1.ShowText(wszText1, TTRUE);
+    m_oText2.ShowText(wszText2, TTRUE);
+}
+
+void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
+{
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    SetDimensions(0.0f, 0.0f);
+    AddRight(&m_oText1);
+    TBOOL bFound = TFALSE;
+    for (TINT i = 0; i < NUM_PLACES; i++) {
+        const TCHAR *szPicture = pGame->Unk7F08B984(a_iLevel, i, &bFound);
+        TString8 strNotFound(szPicture);
+        strNotFound.Concat("1", -1);
+        T2GUITextureSection *pFound = T2GUITextureSectionManager::GetTextureSection(szPicture);
+        T2GUITextureSection *pNotFound = T2GUITextureSectionManager::GetTextureSection(strNotFound.GetBuffer());
+        if (bFound == TTRUE)
+            m_aPlaces[i].Unk7F18DCA0(pFound, TTRUE);
+        else
+            m_aPlaces[i].Unk7F18DCA0(pNotFound, TTRUE);
+        AddRight(&m_aPlaces[i]);
+    }
+    AddRight(&m_oText2);
+}
+
+void TUnk7F05BF0C::AddRight(TUnk7F18BD34 *a_pElement)
+{
+    a_pElement->SetAnchors(3, 3);
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    TFLOAT fWidth, fHeight;
+    GetDimensions(fWidth, fHeight);
+    TFLOAT fElementWidth, fElementHeight;
+    a_pElement->GetDimensions(fElementWidth, fElementHeight);
+    SetDimensions(fWidth + fElementWidth + pData->m_fUnk838, pData->m_fUnk83C);
+    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fUnk838, 0.0f);
+    AddChildTail(a_pElement);
+}
+
+// The pictures of a bonus level that is closed, and what is behind it.
+static const TCHAR *s_szLevelLocked = "QuestionMark";
+static const TCHAR *s_szLevelBack = "SecretPlaces";
+static const TCHAR *s_szLevelLockedBack = "SecretPlaces";
+
+TUnk7F05C2E8::TUnk7F05C2E8(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
+    : m_iRow(0), m_iColumn(0), m_pbCanPlay(a_pbCanPlay)
+{
+    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    Init();
+}
+
+TUnk7F05C2E8::~TUnk7F05C2E8()
+{
+    TINT i = 0;
+    do {
+        m_aTrophies[i].RemoveSelf();
+    } while (i++ != 5);
+    m_oTime.RemoveSelf();
+    m_oPlaces.RemoveSelf();
+}
+
+void TUnk7F05C2E8::Tick(TFLOAT a_fDeltaTime)
+{
+    if (IsVisible()) {
+        UpdateInput(a_fDeltaTime);
+        TUnk7F18BD34::Tick(a_fDeltaTime);
+    }
+}
+
+void TUnk7F05C2E8::Init()
+{
+    TINT i = 0;
+    do {
+        m_aTrophies[i].Init(s_szLevelLocked, s_szLevelBack, s_szLevelLockedBack, i, GetAngle(i));
+        if (IsOpen(i) == TTRUE)
+            m_aTrophies[i].SetState(TUnk7F05D300::STATE_Shown);
+        else
+            m_aTrophies[i].SetState(TUnk7F05D300::STATE_Locked);
+        TFLOAT fX, fY;
+        GetPosition(i, fX, fY);
+        m_aTrophies[i].m_oTransform.SetTranslation(fX, fY);
+        m_aTrophies[i].SetAnchors(0, 0);
+        AddChildTail(&m_aTrophies[i]);
+    } while (i++ != NUM_TROPHIES - 1);
+    SelectTrophy(0, TTRUE);
+    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oTime.SetAnchors(1, 1);
+    m_oPlaces.SetAnchors(1, 1);
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    m_oTime.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
+    m_oPlaces.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
+    SetElementScale(&m_oTime, pData->m_fUnk844);
+    SetElementScale(&m_oPlaces, pData->m_fUnk844);
+}
+
+TBOOL TUnk7F05C2E8::IsOpen(TINT a_iTrophy)
+{
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    TINT iLevel = pGame->Unk7F08B6C0(a_iTrophy);
+    return pGame->Unk7F08B5B0(iLevel);
+}
+
+void TUnk7F05C2E8::SelectCurrent(TBOOL a_bSelected)
+{
+    SelectTrophy(m_iRow * NUM_COLUMNS + m_iColumn, a_bSelected);
+}
+
+void TUnk7F05C2E8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
+{
+    TBOOL bOpen = IsOpen(a_iTrophy);
+    *m_pbCanPlay = TFALSE;
+    if (bOpen == TTRUE) {
+        if (a_bSelected == TTRUE) {
+            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedShown);
+            *m_pbCanPlay = a_iTrophy < NUM_LEVELS;
+        } else {
+            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Shown);
+        }
+    } else {
+        if (a_bSelected == TTRUE)
+            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedLocked);
+        else
+            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Locked);
+    }
+    if (bOpen == TTRUE) {
+        m_oPlaces.RemoveSelf();
+        AddChildTail(&m_oTime);
+        m_oTime.ShowLevel(a_iTrophy);
+    } else {
+        m_oTime.RemoveSelf();
+        AddChildTail(&m_oPlaces);
+        m_oPlaces.ShowLevel(a_iTrophy);
+    }
+}
+
+void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
+{
+    m_oInput.Unk7F008E50(a_fDeltaTime);
+    if (m_oInput.Unk7F0097D0(2) == TTRUE) {
+        SelectCurrent(TFALSE);
+        m_iRow--;
+        TMath::Wrap(m_iRow, 0, NUM_ROWS - 1);
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    } else if (m_oInput.Unk7F0097D0(3) == TTRUE) {
+        SelectCurrent(TFALSE);
+        m_iRow++;
+        TMath::Wrap(m_iRow, 0, NUM_ROWS - 1);
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+        SelectCurrent(TFALSE);
+        m_iColumn--;
+        TMath::Wrap(m_iColumn, 0, NUM_COLUMNS - 1);
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+        SelectCurrent(TFALSE);
+        m_iColumn++;
+        TMath::Wrap(m_iColumn, 0, NUM_COLUMNS - 1);
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    }
+    if (m_oInput.Unk7F0097D0(1) == TTRUE) {
+        TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
+        if (iTrophy < NUM_LEVELS) {
+            if (IsOpen(iTrophy) == TTRUE) {
+                TINT iLevel = lbl_801352C8->Unk7F08B6C0(iTrophy);
+                TString8 strLevel;
+                strLevel.Format("BON%d", iLevel + 1);
+                TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(strLevel.GetBuffer()));
+                fn_7F015A34(3, -1);
+            } else {
+                fn_7F015A34(1, -1);
+            }
+        } else {
+            fn_7F015A34(1, -1);
+        }
+    }
+}
+
+void TUnk7F05C2E8::PlayMoveSound()
+{
+    fn_7F015A34(2, -1);
+}
+
+TFLOAT TUnk7F05C2E8::GetAngle(TINT a_iTrophy)
+{
+    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk784;
+    return pPlaces[a_iTrophy].m_fAngle;
+}
+
+void TUnk7F05C2E8::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
+{
+    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk784;
+    a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
+    a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
+}
+
+void TUnk7F05C2E8::SetVisible(TBOOL a_bVisible)
+{
+    if (a_bVisible == TTRUE) {
+        for (TINT i = 0; i < NUM_TROPHIES; i++)
+            SelectTrophy(i, TFALSE);
+        SelectTrophy(0, TTRUE);
+        m_iColumn = 0;
+        m_iRow = 0;
+    }
+    TUnk7F18BD34::SetVisible(a_bVisible);
+}

@@ -1,0 +1,279 @@
+// The costumes in the trophy viewer.
+#include <new>
+#include "toshi/T2Locale.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
+#include "game/GUICommon.h"
+#include "game/SoundFunctions.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F05C2E8.h"
+#include "game/TUnk7F062698.h"
+#include "game/TUnk7F0665A4.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0B070C.h"
+#include "game/TUnk80135224.h"
+
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+
+TUnk7F05DADC::TUnk7F05DADC()
+{
+    Init();
+}
+
+TUnk7F05DADC::~TUnk7F05DADC()
+{
+    m_oCount.RemoveSelf();
+    m_oPicture.RemoveSelf();
+    m_oText1.RemoveSelf();
+    m_oCount.RemoveSelf();
+    m_oText2.RemoveSelf();
+    m_oText3.RemoveSelf();
+}
+
+void TUnk7F05DADC::Init()
+{
+    const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(0x16D);
+    const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(0x16E);
+    const TWCHAR *wszText3 = T2Locale::ms_pSingleton->GetString(0x16F);
+    m_oText1.ShowText(wszText1, TTRUE);
+    m_oText2.ShowText(wszText2, TTRUE);
+    m_oText3.ShowText(wszText3, TTRUE);
+}
+
+void TUnk7F05DADC::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
+{
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    TStringManager::String16Format(m_awCount, 5, TS16_LITERAL("\000%\000d\000"), a_iCount);
+    m_oCount.ShowText(m_awCount, TTRUE);
+    SetElementScale(&m_oCount, pData->m_fUnk834);
+    TFLOAT fWidth, fHeight;
+    m_oCount.GetDimensions(fWidth, fHeight);
+    m_oCountArea.SetDimensions(fWidth * pData->m_fUnk834, fHeight * pData->m_fUnk834);
+    m_oCountArea.AddChildTail(&m_oCount);
+    m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(a_szPicture), TTRUE);
+    m_oPicture.SetDimensions(m_oPicture.GetWidth() * pData->m_fUnk84C, m_oPicture.GetHeight() * pData->m_fUnk84C);
+    SetDimensions(0.0f, 0.0f);
+    AddRight(&m_oText1);
+    AddRight(&m_oCountArea);
+    AddRight(&m_oText2);
+    AddRight(&m_oPicture);
+    AddRight(&m_oText3);
+}
+
+void TUnk7F05DADC::AddRight(TUnk7F18BD34 *a_pElement)
+{
+    a_pElement->SetAnchors(3, 3);
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    TFLOAT fWidth, fHeight;
+    GetDimensions(fWidth, fHeight);
+    TFLOAT fElementWidth, fElementHeight;
+    a_pElement->GetDimensions(fElementWidth, fElementHeight);
+    SetDimensions(fWidth + fElementWidth + pData->m_fUnk838, pData->m_fUnk83C);
+    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fUnk838, 0.0f);
+    AddChildTail(a_pElement);
+}
+
+// The pictures of a costume that is locked, and what is behind it.
+static const TCHAR *s_szCostumeLocked = "QuestionMark";
+static const TCHAR *s_szCostumeBack = "SecretCostumes2";
+static const TCHAR *s_szCostumeLockedBack = "SecretCostumes";
+
+TUnk7F05DEE8::TUnk7F05DEE8(TFLOAT a_fWidth, TFLOAT a_fHeight)
+    : m_iRow(0), m_iColumn(0)
+{
+    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    Init();
+}
+
+TUnk7F05DEE8::~TUnk7F05DEE8()
+{
+}
+
+void TUnk7F05DEE8::Tick(TFLOAT a_fDeltaTime)
+{
+    if (IsVisible()) {
+        UpdateInput(a_fDeltaTime);
+        TUnk7F18BD34::Tick(a_fDeltaTime);
+    }
+}
+
+void TUnk7F05DEE8::Init()
+{
+    TUnk7F0B070C *pCostumes = lbl_80135504;
+    TINT i = 0;
+    do {
+        m_aTrophies[i].Init(s_szCostumeLocked, s_szCostumeBack, s_szCostumeLockedBack, i, GetAngle(i));
+        if (IsUnlocked(i) == TTRUE) {
+            if (pCostumes->Unk7F0B08A0(i) == TTRUE)
+                m_aTrophies[i].SetState(TUnk7F05D300::STATE_Shown);
+            else
+                m_aTrophies[i].SetState(TUnk7F05D300::STATE_Unlocked);
+        } else {
+            m_aTrophies[i].SetState(TUnk7F05D300::STATE_Locked);
+        }
+        TFLOAT fX, fY;
+        GetPosition(i, fX, fY);
+        m_aTrophies[i].m_oTransform.SetTranslation(fX, fY);
+        m_aTrophies[i].SetAnchors(0, 0);
+        AddChildTail(&m_aTrophies[i]);
+    } while (i++ != NUM_TROPHIES - 1);
+    SelectTrophy(0, TTRUE);
+    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oText.SetAnchors(1, 1);
+    m_oPrice.SetAnchors(1, 1);
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    m_oText.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
+    m_oPrice.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
+    SetElementScale(&m_oText, pData->m_fUnk844);
+    SetElementScale(&m_oPrice, pData->m_fUnk844);
+}
+
+TBOOL TUnk7F05DEE8::IsUnlocked(TINT a_iTrophy)
+{
+    // The level that must be done for each.
+    T2Array<TINT, NUM_TROPHIES> aiLevels;
+    aiLevels[0] = -1;
+    aiLevels[1] = -1;
+    aiLevels[2] = 0;
+    aiLevels[4] = 2;
+    aiLevels[5] = 3;
+    aiLevels[3] = 5;
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    TINT iLevel = aiLevels[a_iTrophy];
+    if (iLevel == -1)
+        return TTRUE;
+    return pGame->IsLevelDone(TString8(pGame->Unk7F088DF8(iLevel)));
+}
+
+TBOOL TUnk7F05DEE8::IsCurrentUnlocked()
+{
+    return IsUnlocked(m_iRow * NUM_COLUMNS + m_iColumn);
+}
+
+void TUnk7F05DEE8::SelectCurrent(TBOOL a_bSelected)
+{
+    SelectTrophy(m_iRow * NUM_COLUMNS + m_iColumn, a_bSelected);
+}
+
+void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
+{
+    if (IsUnlocked(a_iTrophy)) {
+        TUnk7F0B070C *pCostumes = lbl_80135504;
+        TBOOL bOn = pCostumes->Unk7F0B08A0(a_iTrophy);
+        if (bOn == TTRUE) {
+            if (a_bSelected == TTRUE)
+                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedShown);
+            else
+                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Shown);
+        } else {
+            if (a_bSelected == TTRUE)
+                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedUnlocked);
+            else
+                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Unlocked);
+        }
+        if (pCostumes->Unk7F0B08FC(a_iTrophy) == TTRUE) {
+            if (bOn == TTRUE) {
+                m_oPrice.RemoveSelf();
+                AddChildTail(&m_oText);
+                m_oText.ShowText(T2Locale::ms_pSingleton->GetString(a_iTrophy * 2 + 0x355), TTRUE);
+            } else {
+                m_oPrice.RemoveSelf();
+                AddChildTail(&m_oText);
+                m_oText.ShowText(T2Locale::ms_pSingleton->GetString(a_iTrophy * 2 + 0x356), TTRUE);
+            }
+        } else {
+            m_oText.RemoveSelf();
+            AddChildTail(&m_oPrice);
+            TINT iPrice = pCostumes->Unk7F0B098C(a_iTrophy);
+            TINT iPaid = pCostumes->Unk7F0B095C(a_iTrophy);
+            TINT iPickup = pCostumes->Unk7F0B09C0(a_iTrophy);
+            m_oPrice.ShowPrice(iPrice - iPaid, GetPickupPicture(iPickup, 0));
+        }
+    }
+}
+
+void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
+{
+    m_oInput.Unk7F008E50(a_fDeltaTime);
+    if (m_oInput.Unk7F0097D0(2) == TTRUE) {
+        SelectCurrent(TFALSE);
+        do {
+            m_iRow--;
+            TMath::Wrap(m_iRow, 0, NUM_ROWS - 1);
+        } while (!IsCurrentUnlocked());
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    } else if (m_oInput.Unk7F0097D0(3) == TTRUE) {
+        SelectCurrent(TFALSE);
+        do {
+            m_iRow++;
+            TMath::Wrap(m_iRow, 0, NUM_ROWS - 1);
+        } while (!IsCurrentUnlocked());
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+        SelectCurrent(TFALSE);
+        do {
+            m_iColumn--;
+            TMath::Wrap(m_iColumn, 0, NUM_COLUMNS - 1);
+        } while (!IsCurrentUnlocked());
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+        SelectCurrent(TFALSE);
+        do {
+            m_iColumn++;
+            TMath::Wrap(m_iColumn, 0, NUM_COLUMNS - 1);
+        } while (!IsCurrentUnlocked());
+        PlayMoveSound();
+        SelectCurrent(TTRUE);
+    }
+    if (m_oInput.Unk7F0097D0(1) == TTRUE) {
+        TUnk7F0B070C *pCostumes = lbl_80135504;
+        TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
+        if (pCostumes->Unk7F0B08FC(iTrophy) == TTRUE) {
+            pCostumes->Unk7F0B08B8(iTrophy, pCostumes->Unk7F0B08A0(iTrophy) ^ TTRUE);
+            pCostumes->Unk7F0B0C28();
+            fn_7F015A34(3, -1);
+            SelectCurrent(TTRUE);
+        } else {
+            fn_7F015A34(1, -1);
+        }
+    }
+}
+
+void TUnk7F05DEE8::PlayMoveSound()
+{
+    fn_7F015A34(2, -1);
+}
+
+TFLOAT TUnk7F05DEE8::GetAngle(TINT a_iTrophy)
+{
+    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk7E4;
+    return pPlaces[a_iTrophy].m_fAngle;
+}
+
+void TUnk7F05DEE8::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
+{
+    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk7E4;
+    a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
+    a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
+}
+
+void TUnk7F05DEE8::SetVisible(TBOOL a_bVisible)
+{
+    if (a_bVisible == TTRUE) {
+        for (TINT i = 0; i < NUM_TROPHIES; i++)
+            SelectTrophy(i, TFALSE);
+        SelectTrophy(0, TTRUE);
+        m_iColumn = 0;
+        m_iRow = 0;
+    }
+    TUnk7F18BD34::SetVisible(a_bVisible);
+}

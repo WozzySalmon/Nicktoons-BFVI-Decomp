@@ -1,0 +1,78 @@
+// The rounds that a player has won.
+#include <new>
+#include "toshi/TMemory.h"
+#include "game/GUICommon.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F05CF2C.h"
+#include "game/TUnk7F0665A4.h"
+#include "game/TUnk80135224.h"
+
+TUnk7F05CF2C::Round::Round()
+    : m_fScale(1.0f), m_fGap(0.0f), m_bWon(TFALSE)
+{
+}
+
+TUnk7F05CF2C::TUnk7F05CF2C()
+{
+}
+
+TUnk7F05CF2C::~TUnk7F05CF2C()
+{
+    for (TINT i = 0; i < NUM_ROUNDS; i++) {
+        m_aRounds[i].m_oPicture.RemoveSelf();
+        m_aRounds[i].m_oArea.RemoveSelf();
+    }
+}
+
+void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
+{
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    m_aRounds[0].m_bWon = a_bWon1;
+    m_aRounds[1].m_bWon = a_bWon2;
+    m_aRounds[2].m_bWon = a_bWon3;
+    T2GUITextureSection *pWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk960);
+    T2GUITextureSection *pNotWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk964);
+    const TUnk7F0676F4 &rAnimation = GetAnimation();
+    TFLOAT fWidth = 0.0f;
+    TFLOAT fHeight = 0.0f;
+    for (TINT i = 0; i < NUM_ROUNDS; i++) {
+        T2GUITextureSection *pSection;
+        if (m_aRounds[i].m_bWon == TTRUE) {
+            pSection = pWon;
+            SetElementScale(&m_aRounds[i].m_oPicture, 0.0f);
+            m_aRounds[i].m_oPicture.StartScaling(rAnimation, &m_aRounds[i].m_oPicture);
+            m_aRounds[i].m_oPicture.SetFlag168(TUnk7F071B74::FLAG170_Scales, TTRUE);
+            m_aRounds[i].m_oPicture.m_uiFlags168 |= TUnk7F071B74::FLAG170_Animated;
+        } else {
+            pSection = pNotWon;
+        }
+        m_aRounds[i].m_oPicture.Unk7F18DCA0(pSection, TTRUE);
+        m_aRounds[i].m_oPicture.GetDimensions(fWidth, fHeight);
+        m_aRounds[i].m_oArea.SetDimensions(fWidth, fHeight);
+        m_aRounds[i].m_oArea.AddChildTail(&m_aRounds[i].m_oPicture);
+        AddChildRight(this, &m_aRounds[i].m_oArea, m_aRounds[i].m_fGap, m_aRounds[i].m_fScale);
+    }
+}
+
+TUnk7F0676F4 TUnk7F05CF2C::GetAnimation()
+{
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    TUnk7F0676F4 oSettings;
+    oSettings.m_iUnk0C = 1;
+    oSettings.m_iUnk18 = 0;
+    oSettings.m_fUnk00 = pData->m_fUnk92C;
+    oSettings.m_fUnk14 = pData->m_fUnk934;
+    oSettings.m_fUnk04 = 0.0f;
+    oSettings.m_fUnk10 = 0.0f;
+    oSettings.m_fUnk08 = pData->m_fUnk930;
+    oSettings.m_iUnk1C = 2;
+    return oSettings;
+}
+
+void TUnk7F05CF2C::Play()
+{
+    for (TINT i = 0; i < NUM_ROUNDS; i++) {
+        if (m_aRounds[i].m_bWon == TTRUE)
+            m_aRounds[i].m_oPicture.PlayScaling(TTRUE);
+    }
+}

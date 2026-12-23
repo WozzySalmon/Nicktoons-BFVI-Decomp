@@ -31,6 +31,8 @@ public:
     void Unk7F0AF8CC(TFLOAT a_fValue) __asm__("fn_7F0AF8CC");
     // A player's time of a round, or -1.
     TFLOAT Unk7F0B0464(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B0464");
+    // The best time of a bonus level, or -1.
+    void Unk7F0B0260(TINT a_iLevel, TINT &a_riMinutes, TINT &a_riSeconds) __asm__("fn_7F0B0260");
     TBOOL Unk7F0B047C(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B047C");
     void Unk7F0AF748(TINT a_iValue) __asm__("fn_7F0AF748");
     void Unk7F0B0004() __asm__("fn_7F0B0004");
@@ -50,7 +52,8 @@ public:
     TTRB *m_pUnk08;
     void *m_pMain0C;
     TUnk7F0AF39CRecord *m_pUnk10;
-    TUINT8 m_aUnk14[0x24 - 0x14];
+    TINT m_iUnk14; // 0x14: the round?
+    TUINT8 m_aUnk18[0x24 - 0x18];
     TINT m_iUnk24;
     TINT m_iUnk28;
     TFLOAT m_afUnk2C[2][3];

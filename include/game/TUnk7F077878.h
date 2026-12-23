@@ -33,6 +33,8 @@ public:
     const char *Unk7F0782C0();
     const char *Unk7F079A78();
     const char *Unk7F079A88();
+    // The name of a trophy's picture.
+    const TCHAR *Unk7F077B9C(TINT a_iTrophy, TINT a_iUnk) __asm__("fn_7F077B9C");
     TFLOAT Unk7F077C0C() __asm__("fn_7F077C0C");
     TINT Unk7F0781AC(TINT a_iArg);
     TINT Unk7F0781C0(TINT a_iArg);

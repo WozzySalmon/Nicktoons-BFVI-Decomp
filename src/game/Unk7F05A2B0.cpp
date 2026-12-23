@@ -118,7 +118,7 @@ void ABonusLevelResultsMenuState::Init()
             else
                 abWon[j] = TFALSE;
         }
-        m_aPlayers[i].m_oRounds.Unk7F05CD14(abWon[0], abWon[1], abWon[2]);
+        m_aPlayers[i].m_oRounds.SetWon(abWon[0], abWon[1], abWon[2]);
     }
 }
 
@@ -186,7 +186,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 TUnkStateMgr::ms_pSingleton->PushState(pState);
             }
             for (TINT i = 0; i < NUM_PLAYERS; i++)
-                m_aPlayers[i].m_oRounds.fn_7F05CF2C();
+                m_aPlayers[i].m_oRounds.Play();
         }
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
