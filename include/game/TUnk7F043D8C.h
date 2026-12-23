@@ -9,7 +9,7 @@ class TUnk7F043D8C : public AMovieState {
 public:
     TUnk7F043D8C(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext);
     virtual ~TUnk7F043D8C();
-    virtual void Unk7F042DC0(TINT a_iFlags);
+    virtual void PlayMovie(TINT a_iFlags);
 
     void SetText(TINT a_iText);
 

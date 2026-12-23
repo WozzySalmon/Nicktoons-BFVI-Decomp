@@ -28,14 +28,8 @@
 #include "game/T2GUIFontManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F28E5DC.h"
+#include "game/TUnk7F04229C.h"
 #include "game/TUnk7F05023C.h"
-
-class TUnk7F04229C : public AGameState {
-public:
-    TUnk7F04229C() __asm__("fn_7F04229C");
-
-    TUINT8 m_aUnk[0x20];
-};
 
 class ASaveLoadStartAppState : public AGameState {
 public:

@@ -11,7 +11,7 @@ class TUnk7F033410 {
 public:
     // The file's "Main" symbol.
     struct Main {
-        TUINT8 m_aUnk00[0x4];
+        TFLOAT *m_pBackground; // 0x0: the sky's red, green, blue
         TFLOAT *m_pColour; // 0x4: red, green, blue
     };
 

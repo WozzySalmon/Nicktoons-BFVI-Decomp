@@ -6,6 +6,9 @@
 // The object at lbl_80135248. Code in game/Unk7F074D34.cpp.
 class TUnk80135248 {
 public:
+    TUnk80135248() __asm__("fn_7F076314");
+    virtual ~TUnk80135248();
+
     void Unk7F0765B8(TINT a_iDescription, TFLOAT a_fUnk) __asm__("fn_7F0765B8");
     void Unk7F076694() __asm__("fn_7F076694");
     void Unk7F0766A8() __asm__("fn_7F0766A8");
@@ -20,6 +23,7 @@ public:
     TUINT8 m_aUnk000[0x26C];
     TFLOAT m_fUnk26C; // 0x26C
     TINT m_iUnk270;   // 0x270: 3 when it is hidden
+    TUINT8 m_aUnk274[0xFB8 - 0x274];
 };
 
 inline TBOOL TUnk80135248::IsShown() const { return m_iUnk270 != 3; }

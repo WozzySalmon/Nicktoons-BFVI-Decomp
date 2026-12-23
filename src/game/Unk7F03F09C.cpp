@@ -1,20 +1,303 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AInGameState: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// A running level.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
 #include "toshi/TObject.h"
+#include "toshi/TParticleSystem.h"
+#include "toshi/TRenderInterface.h"
+#include "game/AAINetwork.h"
+#include "game/AApplication.h"
+#include "game/AAutosaveManager.h"
+#include "game/AEndLevelMenuState.h"
+#include "game/AEnemyManager.h"
+#include "game/AFXCompositionManager.h"
+#include "game/AGameCamera.h"
 #include "game/AInGameState.h"
+#include "game/AJobQueue.h"
+#include "game/ALight.h"
+#include "game/AMovieState.h"
+#include "game/APickupData.h"
+#include "game/APickupManager.h"
+#include "game/AProjectileManager.h"
+#include "game/ARenderer.h"
+#include "game/ASimpleVOManager.h"
+#include "game/AStaticCVars.h"
+#include "game/InGameMenuStates.h"
+#include "game/MainMenuStates.h"
+#include "game/PoolBlocks.h"
+#include "game/SoundFunctions.h"
+#include "game/TUnk7F00C870.h"
+#include "game/TUnk7F021D00.h"
+#include "game/TUnk7F033410.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F077878.h"
+#include "game/TUnk7F07DB04.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F090230.h"
+#include "game/TUnk7F0AF39C.h"
+#include "game/TUnk7F0C54F4.h"
+#include "game/TUnk7F110A9C.h"
+#include "game/TUnk80135084.h"
+#include "game/TUnk80135090.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk801350BC.h"
+#include "game/TUnk80135134.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnk80135240.h"
+#include "game/TUnk80135248.h"
+#include "game/TUnk80135250.h"
+#include "game/TUnk80135254.h"
+#include "game/TUnk801352EC.h"
+#include "game/TUnk80135548.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnkStateMgr.h"
 
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
-TClass *AInGameState::GetClass() const { return &ms_oClass; }
-TObject *AInGameState::CreateTObject() { return (TObject *)new AInGameState(); }
-TObject *AInGameState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AInGameState(); }
-void AInGameState::InitialiseClass() {}
-void AInGameState::DeinitialiseClass() {}
-TClass AInGameState::ms_oClass("AInGameState", &AGameState::ms_oClass, AInGameState::CreateTObject, AInGameState::CreateTObjectInPlace,
-                       AInGameState::InitialiseClass, AInGameState::DeinitialiseClass, 0x0,
-                       sizeof(AInGameState), 16);
+void Unk7F0C647C() __asm__("fn_7F0C647C");
+
+TDEFINE_CLASS(AInGameState, AGameState, 0x0, 16);
+
+AInGameState::AInGameState()
+    : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(lbl_801352C8->Unk7F088DDC()), m_bHasTarget(TFALSE),
+      m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bUnk9C(TFALSE), m_bFadedIn(TFALSE)
+{
+    TUnk80135098::ms_pSingleton->Unk7F00A374(2);
+    if (!lbl_801352C8->Unk7F08A040() || TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 0 || lbl_801352C8->Unk7F089FDC())
+        TUnk8013558C::ms_pSingleton->AssignCharacters();
+}
+
+AInGameState::~AInGameState() {}
+
+TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (m_bWaiting) {
+        m_fWait -= a_fDeltaTime;
+        if (m_fWait <= 0.0f && lbl_801352EC->Unk7F08CDD8()) {
+            m_bWaiting = TFALSE;
+            if (TUnkStateMgr::ms_pSingleton->GetFadeAlpha() >= 0.98f)
+                TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+        }
+    } else if (!TUnkStateMgr::ms_pSingleton->IsFading()) {
+        m_bFadedIn = TTRUE;
+    }
+
+    if (AStaticCVars::cvPauseGame.GetBool()) {
+        lbl_801350EC->Update();
+    } else {
+        switch (m_iState) {
+        case STATE_Start:
+            m_iState = STATE_Start2;
+            break;
+        case STATE_Start2:
+            m_iState = STATE_Running;
+            break;
+        case STATE_Running:
+            if (UpdateRunning(a_fDeltaTime) == TTRUE) {
+                TUnkStateMgr::ms_pSingleton->FadeOut(0.5f);
+                m_iState = STATE_FadeOut;
+                return TFALSE;
+            }
+            break;
+        case STATE_FadeOut:
+            if (TUnkStateMgr::ms_pSingleton->IsFading() == TTRUE)
+                return TFALSE;
+            TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
+            TUnkStateMgr::ms_pSingleton->SetFadeAlpha(0.0f);
+            return TTRUE;
+        }
+
+        if (!TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
+            lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
+            TUnk8013558C::ms_pSingleton->Unk7F10E558(a_fDeltaTime);
+            TSingleton<AProjectileManager>::ms_pSingleton->Tick(a_fDeltaTime);
+            AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
+            lbl_8013530C->Unk7F090230(a_fDeltaTime);
+            APickupManager::ms_pSingleton->Update(a_fDeltaTime);
+            lbl_801355BC->Unk7F14500C(a_fDeltaTime);
+            TUnk80135548::ms_pSingleton->Update(a_fDeltaTime);
+            AJobQueue::ms_Instance->Update(a_fDeltaTime);
+            lbl_801350EC->Update();
+            lbl_8013524C->Update(a_fDeltaTime);
+            lbl_80135248->Unk7F0767AC(a_fDeltaTime);
+            lbl_80135254->Update(a_fDeltaTime);
+            lbl_80135250->Update(a_fDeltaTime);
+        } else {
+            return TFALSE;
+        }
+    }
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+TBOOL AInGameState::UpdateRunning(TFLOAT a_fDeltaTime)
+{
+    if (m_bEnd == TTRUE || m_oButtons.Update(a_fDeltaTime) == TTRUE)
+        return TTRUE;
+    if (AStaticCVars::cvPlayerFollowMouseClick.GetBool())
+        UpdateMouseClick();
+    TSingleton<AAINetwork>::ms_pSingleton->Unk7F150830(a_fDeltaTime);
+    return TFALSE;
+}
+
+void AInGameState::OnInsertion()
+{
+    lbl_80135240->m_fAlpha = 0.8f;
+    lbl_80135240->m_bUnk18 = TFALSE;
+    AGameState::OnInsertion();
+    if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass)) {
+        AGameCamera *pCamera = (AGameCamera *)lbl_80135134->Unk7F029DBC();
+        pCamera->LookAt(TVector4(0.0f, -5.0f, 13.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+        pCamera->Unk7F029BF0(TFALSE);
+        pCamera->m_iUnk300 = 1;
+    }
+    m_oButtons.Start();
+    m_pUnk60 = new (g_apPoolBlocks[0]) TUnk7F110A9C();
+    m_pUnk60->SetVisible(TFALSE);
+    m_pUnk60->SetAnchors(0, 0);
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    APickupData::ms_pSingleton->CreatePickups();
+    lbl_801350EC->Unk7F021788(TTRUE, TTRUE);
+    lbl_8013524C->Unk7F077C18();
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
+    lbl_801354FC->Unk7F0AF6E4(lbl_801352C8->m_iUnk3D8);
+    lbl_801354FC->Unk7F0AF748(1);
+    new TUnk80135248();
+    APickupManager::ms_pSingleton->ClearLevelCounts();
+    lbl_801352C8->Unk7F088530();
+    if (lbl_801352C8->Unk7F08A040() == TTRUE) {
+        TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+        m_bWaiting = TFALSE;
+    } else {
+        TUnkStateMgr::ms_pSingleton->FadeOut(0.0f);
+        TUnkStateMgr::ms_pSingleton->SetFadeAlpha(1.0f);
+        m_bWaiting = TTRUE;
+        m_fWait = 0.2f;
+    }
+}
+
+void AInGameState::OnRemoval()
+{
+    TUnk7F00C870::ms_pSingleton->Reset();
+    TUnk8013558C::ms_pSingleton->ClearCharacters();
+    TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
+    TUnkStateMgr::ms_pSingleton->SetFadeAlpha(0.0f);
+    lbl_80135240->m_bUnk18 = TTRUE;
+    lbl_80135240->m_fAlpha = 1.0f;
+    delete lbl_80135248;
+    lbl_801350EC->Unk7F021788(TFALSE, TTRUE);
+    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+    ASimpleVOManager::ms_pSingleton->Stop();
+    fn_7F015CF8();
+    delete TUnk80135548::ms_pSingleton;
+    TParticleSystem::s_pSingleton->StopAllParticles();
+    AEnemyManager::ms_pSingleton->DestroyPools();
+    lbl_8013552C->Unk7F0C54A0();
+    lbl_80135134->Unk7F029E38();
+    TSingleton<AProjectileManager>::ms_pSingleton->DeletePools();
+    lbl_8013530C->Unk7F090254();
+    lbl_80135084->Unk7F006C50();
+    delete lbl_80135084;
+    if (lbl_8013508C) {
+        lbl_8013508C->Unload();
+        delete lbl_8013508C;
+    }
+    Unk7F0C647C();
+    TSingleton<AFXCompositionManager>::ms_pSingleton->UnLoad();
+    lbl_801354FC->Unk7F0AF8DC();
+    AGameState::OnRemoval();
+    m_pUnk60->RemoveSelf();
+    delete m_pUnk60;
+    TParticleSystem::s_pSingleton->Destroy();
+    lbl_801352EC->Unk7F08D3A4();
+    delete TUnk7F033410::ms_pSingleton;
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TUnk80135224::ms_pSingleton->UnloadLibrary(2);
+    TUnk80135224::ms_pSingleton->UnloadLibrary(3);
+    TUnk80135224::ms_pSingleton->UnloadLibrary(4);
+    TUnk80135224::ms_pSingleton->UnloadLibrary(5);
+    lbl_801352C8->Unk7F08C0BC(0);
+
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    if (pGame->Unk7F089D78()) {
+        ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
+        m_bUnk9C = TTRUE;
+    } else if (TSingleton<TUnk7F05023C>::ms_pSingleton->m_oUnk04.m_iUnk4 == 1) {
+        AEndLevelMenuState *pState = new (g_apPoolBlocks[0]) AEndLevelMenuState(m_strLevel);
+        if (m_bToMainMenu == TTRUE)
+            pState->Unk7F04C818();
+        TUnkStateMgr::ms_pSingleton->PushState(pState);
+    } else if (!pGame->Unk7F088808()) {
+        m_bToMainMenu = TTRUE;
+        AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
+        pState->Unk7F050CE4(0);
+    }
+
+    if (m_bEnd && !m_bToMainMenu && !lbl_801354FC->m_iUnk1C) {
+        pGame->Unk7F08A48C();
+        TINT iUnk = pGame->Unk7F089FD4();
+        if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iUnk) {
+            if (!m_bUnk9C)
+                pGame->Unk7F08BB20();
+            else
+                ((AMovieState *)TUnkStateMgr::ms_pSingleton->GetCurrentState())->m_iUnk480 = 1;
+        }
+    }
+    ARenderer::ms_pSingleton->SetBackgroundColour(0, 0, 0);
+    g_oTheApp.SetPaused(TFALSE);
+    m_oButtons.Stop();
+}
+
+void AInGameState::OnActivate()
+{
+    TUnk80135098::ms_pSingleton->Unk7F00A374(2);
+    m_oButtons.Reset();
+    g_oTheApp.SetRenderWorld(TTRUE);
+    g_oTheApp.SetPaused(AStaticCVars::cvPauseGame.GetBool());
+    AGameState::OnActivate();
+    TUnk7F033410 *pLight = TUnk7F033410::ms_pSingleton;
+    ARenderer::ms_pSingleton->SetBackgroundColour(TMath::Round(pLight->m_pMain->m_pBackground[0] * 255.0f), TMath::Round(pLight->m_pMain->m_pBackground[1] * 255.0f), TMath::Round(pLight->m_pMain->m_pBackground[2] * 255.0f));
+    TUnk8013558C::ms_pSingleton->Unk7F10EC9C();
+    ARenderer::ms_pSingleton->m_oAmbientColour = *(ARenderer::Colour *)pLight->m_pMain->m_pColour;
+}
+
+void AInGameState::OnDeactivate()
+{
+    TUnk7F00C870::ms_pSingleton->Reset();
+    AGameState::OnDeactivate();
+}
+
+void AInGameState::UpdateMouseClick()
+{
+    if (TUnk80135098::ms_pSingleton->Unk7F00A9E4()) {
+        TVector2 vScreen;
+        TVector4 vOrigin(TVector4::VEC_ZERO);
+        TVector4 vDirection(TVector4::VEC_ZERO);
+        TINT iX, iY;
+        TUnk80135098::ms_pSingleton->Unk7F00A9EC(&iX, &iY);
+        vScreen.x = iX;
+        vScreen.y = iY;
+        ARenderer::ms_pSingleton->GetScreenRay(lbl_80135134->Unk7F029DBC(), vScreen, vOrigin.AsVector3(), vDirection.AsVector3());
+        TFLOAT fDistance = 1000.0f;
+        if (TUnk7F07DB04::ms_pSingleton->Unk7F07D228(vOrigin, vDirection, fDistance, TNULL, TNULL, 0, -177, 0x27)) {
+            m_vTarget = vOrigin + vDirection * fDistance;
+            m_bHasTarget = TTRUE;
+        } else {
+            m_bHasTarget = TFALSE;
+        }
+    }
+}
+
+TBOOL AInGameState::Unk7F045AFC()
+{
+    return AStaticCVars::cvPauseGame.GetBool();
+}
+
+// A removed function; only its number is left.
+static TSTRIPPED TFLOAT AInGameState_Stripped() { return -1.0f; }

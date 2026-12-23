@@ -27,6 +27,8 @@ public:
     TUnk7F077878() __asm__("fn_7F077878");
     virtual ~TUnk7F077878();
 
+    void Unk7F077C18() __asm__("fn_7F077C18");
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F077E70");
     void Unk7F0782AC();
     void Unk7F0797AC();
     const char *Unk7F0782B0();

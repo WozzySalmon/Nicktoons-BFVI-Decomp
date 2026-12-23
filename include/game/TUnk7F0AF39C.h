@@ -42,6 +42,7 @@ public:
     void Unk7F0AF5E8(const TCHAR *a_szPath) __asm__("fn_7F0AF5E8");
     // Whether the file has loaded.
     TBOOL Unk7F0AF65C() __asm__("fn_7F0AF65C");
+    void Unk7F0AF8DC() __asm__("fn_7F0AF8DC");
     void Unk7F0AF6E4(TINT a_iIndex) __asm__("fn_7F0AF6E4");
     TBOOL Unk7F0B04AC(TINT a_iRow, TINT a_iCol) __asm__("fn_7F0B04AC");
     // The player who won a round, or -1.
@@ -55,7 +56,9 @@ public:
     void *m_pMain0C;
     TUnk7F0AF39CRecord *m_pUnk10;
     TINT m_iUnk14; // 0x14: the round?
-    TUINT8 m_aUnk18[0x24 - 0x18];
+    TUINT8 m_aUnk18[4];
+    TINT m_iUnk1C; // 0x1C
+    TUINT8 m_aUnk20[4];
     TINT m_iUnk24;
     TINT m_iUnk28;
     TFLOAT m_afUnk2C[2][3];

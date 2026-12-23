@@ -18,10 +18,10 @@ TUnk7F043D8C::~TUnk7F043D8C()
     m_oText.RemoveSelf();
 }
 
-void TUnk7F043D8C::Unk7F042DC0(TINT a_iFlags)
+void TUnk7F043D8C::PlayMovie(TINT a_iFlags)
 {
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
-    AMovieState::Unk7F042DC0(a_iFlags | 8);
+    AMovieState::PlayMovie(a_iFlags | 8);
 }
 
 void TUnk7F043D8C::SetText(TINT a_iText)

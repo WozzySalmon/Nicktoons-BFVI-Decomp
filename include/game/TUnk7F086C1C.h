@@ -25,7 +25,7 @@ public:
     void Unk7F089C1C(TINT a_iValue) __asm__("Unk7F089C1C__12TUnk7F086C1Ci");
     TINT Unk7F08B5B0(TINT a_iValue) __asm__("fn_7F08B5B0");
     TINT Unk7F08B6C0(TINT a_iValue) __asm__("Unk7F08B6C0__12TUnk7F086C1Ci");
-    void Unk7F088808() __asm__("fn_7F088808");
+    TBOOL Unk7F088808() __asm__("fn_7F088808");
     void Unk7F089424() __asm__("fn_7F089424");
     void Unk7F0897B8() __asm__("fn_7F0897B8");
     TBOOL fn_7F08A194(const TCHAR *a_pName) __asm__("fn_7F08A194");
@@ -58,6 +58,14 @@ public:
     // The number of the current level, or -1.
     TINT Unk7F08A250() __asm__("fn_7F08A250");
     void Unk7F08A2F8();
+    void Unk7F088530() __asm__("fn_7F088530");
+    TBOOL Unk7F089D78() __asm__("fn_7F089D78");
+    TINT Unk7F089FD4() __asm__("Unk7F089FD4__12TUnk7F089F70");
+    TBOOL Unk7F089FDC() __asm__("fn_7F089FDC");
+    void Unk7F08A48C() __asm__("fn_7F08A48C");
+    void Unk7F08C0BC(TINT a_iUnk) __asm__("fn_7F08C0BC");
+    TBOOL Unk7F089D3C() __asm__("fn_7F089D3C");
+    void Unk7F0885F0() __asm__("fn_7F0885F0");
     void Unk7F08890C() __asm__("fn_7F08890C");
     void Unk7F08BAA8() __asm__("fn_7F08BAA8");
     void Unk7F08BAE8() __asm__("Unk7F08BAE8__12TUnk7F086C1C");

@@ -1,0 +1,209 @@
+// Plays movies.
+#include <new>
+#include "toshi/TTextureNames.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TMemory.h"
+#include "toshi/TObject.h"
+#include "toshi/TString8.h"
+#include "game/AApplication.h"
+#include "game/AAssetStreaming.h"
+#include "game/ACreditsMenuState.h"
+#include "game/AInGameState.h"
+#include "game/ALocaleManager.h"
+#include "game/AMoviePlayer.h"
+#include "game/AMovieState.h"
+#include "game/ARenderer.h"
+#include "game/PoolBlocks.h"
+#include "game/SoundFunctions.h"
+#include "game/TUnk7F05023C.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0AED7C.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk801350BC.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnk801352EC.h"
+#include "game/TUnk80135760.h"
+#include "game/TUnkStateMgr.h"
+
+extern T2GlobalAllocator lbl_80136388;
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+
+void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
+TINT Unk7F0A8180(TINT a_iIndex1, TINT a_iIndex2);
+
+static inline TBOOL IsCreated(void *a_pObject) { return a_pObject != TNULL; }
+
+TDEFINE_CLASS_NORUNTIME(AMovieState, AGameState, 0x10000, 1);
+
+AMovieState::AMovieState(const TCHAR *a_szName, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext)
+    : m_aMovies(&lbl_80136388, 1, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext), m_iState(STATE_Loading),
+      m_pSubtitles(TNULL), m_iOldMode(TUnk80135098::ms_pSingleton->m_iUnk134), m_bAnyButton(TFALSE), m_bShowBackground(TTRUE), m_iUnk480(TFALSE),
+      m_bCredits(TFALSE), m_fTime(0.0f)
+{
+    m_aMovies.PushBack(a_szName);
+    PlaceText();
+}
+
+AMovieState::AMovieState(const TCHAR **a_pszNames, TINT a_iNumMovies, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext)
+    : m_aMovies(&lbl_80136388, a_iNumMovies, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext),
+      m_iState(STATE_Loading), m_pSubtitles(TNULL), m_iOldMode(TUnk80135098::ms_pSingleton->m_iUnk134), m_bAnyButton(TFALSE),
+      m_bShowBackground(TTRUE), m_iUnk480(TFALSE), m_bCredits(TFALSE), m_fTime(0.0f)
+{
+    for (TINT i = 0; i < a_iNumMovies; i++)
+        m_aMovies.PushBack(a_pszNames[i]);
+    PlaceText();
+}
+
+AMovieState::~AMovieState()
+{
+    m_aMovies.Clear();
+}
+
+void AMovieState::OnInsertion() {}
+
+void AMovieState::OnActivate()
+{
+    TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+    m_iOldMode = pInput->m_iUnk134;
+    m_iOldGroups = lbl_80135764;
+    Unk7F18C6E4(16);
+    TFLOAT fWidth, fHeight;
+    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    fWidth += 1.0f;
+    fHeight += 1.0f;
+    TUnk80135098::ms_pSingleton->Unk7F00A374(3);
+    m_oInput.Unk7F00976C(32, TFALSE, -1.0f);
+    m_oInput.Unk7F008E50(0.0f);
+    if (TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePaused() == TTRUE) {
+        TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TFALSE);
+        lbl_801354F8->m_iUnk10 = 1;
+    }
+}
+
+TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_fTime += a_fDeltaTime;
+    switch (m_iState) {
+    case STATE_Loading:
+        if (!AAssetStreaming::ms_pSingleton->HasActiveJobs()
+            && (!IsCreated(lbl_801352EC) || !lbl_801352EC->IsUnkC45C() || (!lbl_801352EC->Unk7F08DA74() && !lbl_801352EC->Unk7F08DA14()))) {
+            m_oText.RemoveSelf();
+            g_oTheApp.SetRenderWorld(TFALSE);
+            TUnk801350BC::ms_pSingleton->Unk7F0128FC();
+            PlayMovie(0);
+        } else {
+            if (m_bShowBackground == TTRUE) {
+                TUnk7F05023C *pBackground = TSingleton<TUnk7F05023C>::ms_pSingleton;
+                pBackground->Unk7F0510CC(1);
+                pBackground->Unk7F050EAC();
+                m_bShowBackground = TFALSE;
+            }
+            TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+        }
+        break;
+    case STATE_Playing:
+        if (m_pSubtitles)
+            m_pSubtitles->Unk7F0AEC4C(a_fDeltaTime);
+        if ((m_oInput.Unk7F0097D0(32) == TTRUE && m_fTime > 1.0f) || IsMovieDone() == TTRUE
+            || (m_bAnyButton == TTRUE && TUnk80135098::ms_pSingleton->Unk7F00AA84() == TTRUE)) {
+            StopMovie();
+            NextMovie();
+        }
+        break;
+    case STATE_Done:
+        return TTRUE;
+    }
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+void AMovieState::NextMovie()
+{
+    m_iMovie++;
+    if (m_iMovie < m_aMovies.Size())
+        PlayMovie(0);
+    else
+        m_iState = STATE_Done;
+}
+
+void AMovieState::PlayMovie(TINT a_iFlags)
+{
+    ((ALocaleManager *)T2Locale::ms_pSingleton)->GetMovieLanguage();
+    TString8 strName(m_aMovies.At(m_iMovie));
+    m_pSubtitles = lbl_801354F8->Unk7F0AF184(strName, Unk7F0A8180(0, 1), -1.0f, 0);
+    if (m_bOfLanguage == TTRUE) {
+        strName.Concat("_", -1);
+        strName.Concat(((ALocaleManager *)T2Locale::ms_pSingleton)->GetLanguageName(), -1);
+    }
+    TINT iTrack = 0;
+    if (m_bSound == TTRUE)
+        iTrack = ((ALocaleManager *)T2Locale::ms_pSingleton)->GetMovieLanguage();
+    TBOOL bPlaying = TSingleton<AMoviePlayer>::ms_pSingleton->PlayMovie(strName.GetBuffer(), iTrack, fn_7F015E58(4), a_iFlags);
+    m_iState = !bPlaying ? STATE_Done : STATE_Playing;
+    m_fTime = 0.0f;
+}
+
+void AMovieState::StopMovie()
+{
+    ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
+    TSingleton<AMoviePlayer>::ms_pSingleton->StopMovie();
+    if (m_pSubtitles) {
+        lbl_801354F8->Unk7F0AF280(m_pSubtitles);
+        m_pSubtitles = TNULL;
+    }
+}
+
+TBOOL AMovieState::IsMovieDone()
+{
+    return TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePlaying() ^ TTRUE;
+}
+
+void AMovieState::OnDeactivate()
+{
+    if (TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePlaying() == TTRUE) {
+        TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TTRUE);
+        lbl_801354F8->m_iUnk10 = 1;
+    }
+    TUnk80135098::ms_pSingleton->Unk7F00A374(m_iOldMode);
+    Unk7F18C6E4(m_iOldGroups);
+    g_oTheApp.SetRenderWorld(TTRUE);
+    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050E54();
+    m_oText.RemoveSelf();
+}
+
+void AMovieState::OnRemoval()
+{
+    TUnk801350BC::ms_pSingleton->Unk7F0121C8(TFALSE, 1.0f, 0);
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    TString8 strName(m_aMovies[0]);
+    if (strName.Find("Hub", 0) != -1 && TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
+        pGame->Unk7F08C0BC(1);
+    if (m_pNext)
+        TUnkStateMgr::ms_pSingleton->PushState(m_pNext);
+    else if (lbl_801352C8->Unk7F089D3C())
+        pGame->Unk7F0885F0();
+    if (m_bCredits == TTRUE) {
+        ACreditsMenuState *pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
+        pState->m_bEndOfGame = TTRUE;
+        pState->Unk7F050CE4(4);
+    } else if (m_iUnk480 == TTRUE) {
+        pGame->Unk7F08BB20();
+        g_oTheApp.SetPaused(TFALSE);
+    }
+}
+
+TINT AMovieState::Unk7F045B0C()
+{
+    return !TUnk80135098::ms_pSingleton->m_aUnk14.IsEmpty();
+}
+
+void AMovieState::PlaceText()
+{
+    TFLOAT fWidth, fHeight;
+    m_oText.GetDimensions(fWidth, fHeight);
+    m_oText.SetAnchors(4, 6);
+    m_oText.SetTransform(-fWidth * 0.5f, 0.0f, 0.0f);
+}
+
+// A removed function; only its number is left.
+static TSTRIPPED TFLOAT AMovieState_Stripped() { return -1.0f; }

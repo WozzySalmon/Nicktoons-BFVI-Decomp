@@ -9,6 +9,9 @@ class TUnk7F021D00 {
 public:
     ~TUnk7F021D00();
 
+    // Turns the cheats on or off.
+    void Unk7F021788(TBOOL a_bOn, TBOOL a_bUnk) __asm__("fn_7F021788");
+    void Update() __asm__("fn_7F0217D8");
     void Unk7F021CD0(TINT a_iValue) __asm__("fn_7F021CD0");
     void Unk7F021D0C(TINT a_iIndex, TINT a_iValue) __asm__("fn_7F021D0C");
     void Unk7F021D1C(TINT a_iIndex, TINT a_iValue) __asm__("fn_7F021D1C");

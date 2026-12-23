@@ -1,18 +1,109 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AMovieState: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// The model viewer.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "game/AGameState.h"
+#include "toshi/TKeyframeLibraryManager.h"
+#include "toshi/TModelAnimInterface.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TTRB.h"
+#include "toshi/Unk7F17BC10.h"
+#include "game/AAssetStreaming.h"
+#include "game/AMainThreadJob.h"
+#include "game/AModel.h"
+#include "game/AModelFactory.h"
+#include "game/AModelInstance.h"
+#include "game/ATextureLibraryManager.h"
+#include "game/ATRBResourceFactory.h"
+#include "game/TUnk7F04229C.h"
+#include "game/TUnk80135098.h"
+#include "game/TUnk80135134.h"
 
-class AMovieState {
-    TDECLARE_CLASS();
+TUnk7F04229C::TUnk7F04229C()
+    : m_iUnk2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
+{
+    TUnk80135098::ms_pSingleton->Unk7F00A374(0);
+}
 
-    TUINT8 m_aUnk[0x488];
-};
+TUnk7F04229C::~TUnk7F04229C() {}
 
-TDEFINE_CLASS_NORUNTIME(AMovieState, AGameState, 0x10000, 1);
+// How many animations the model has.
+static inline TINT16 GetSequenceCount(TModelAnimInterface *a_pAnimations)
+{
+    if (a_pAnimations->m_pSkeleton == TNULL)
+        return 0;
+    return a_pAnimations->m_pSkeleton->GetSkeleton()->m_iSequenceCount;
+}
+
+TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (!m_bLoaded) {
+        if (!AAssetStreaming::ms_pSingleton->HasActiveJobs()) {
+            m_pModel = AModelFactory::ms_pSingleton->CreateInstance("data/WorldModel.trb", TTRUE);
+            m_bLoaded = TTRUE;
+            m_pKeyframes = m_pKeyframesJob->m_pLibrary;
+            m_pTextures = m_pTexturesJob->m_pLibrary;
+        }
+    } else {
+        if (m_pModel->m_pUnk44->IsLoaded()) {
+            m_pModel->m_pUnk4C->SetOpacity(1.0f);
+            m_pModel->SetVisible(TTRUE);
+        }
+        m_pModel->Update(a_fDeltaTime);
+        TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
+        if (pAnimations && GetSequenceCount(pAnimations) != 0) {
+            if (m_iSequence == -1) {
+                m_iSequence = 0;
+                pAnimations->Unk7F028614(0, 0.15f, 1.0f, 1.0f);
+            } else if (!pAnimations->Unk7F0286CC(m_iSequence)) {
+                m_iSequence++;
+                if (m_iSequence >= GetSequenceCount(pAnimations))
+                    m_iSequence = 0;
+                pAnimations->Unk7F028814();
+                pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
+            }
+        }
+        if (TUnk80135098::ms_pSingleton->Unk7F00A8F8(1, &TUnk80135098::ms_pSingleton->m_aUnk4[0]))
+            PlayNext();
+    }
+    return AGameState::OnUpdate(a_fDeltaTime);
+}
+
+void TUnk7F04229C::PlayNext()
+{
+    TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
+    if (pAnimations) {
+        m_iSequence++;
+        if (m_iSequence >= GetSequenceCount(pAnimations))
+            m_iSequence = 0;
+        pAnimations->Unk7F028814();
+        pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
+    }
+}
+
+void TUnk7F04229C::OnInsertion()
+{
+    new ATRBResourceFactory();
+    AGameState::OnInsertion();
+    lbl_80135134->Unk7F029DBC()->LookAt(TVector4(5.0f, -5.0f, 0.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    m_pKeyframesJob = (AKeyframeLibLoaderJob *)AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_KeyframeLib);
+    m_pTexturesJob = (AMatLibLoaderJob *)AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_MatLib);
+    m_pKeyframesJob->InitJob("data/WorldModel.tkl");
+    m_pTexturesJob->InitJob("data/WorldModel.ttl", new TTRB());
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pKeyframesJob);
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pTexturesJob);
+    lbl_80135134->Unk7F029DD0(TUnk80135134::CAMERA_Free);
+}
+
+void TUnk7F04229C::OnRemoval()
+{
+    AAssetStreaming::ms_pSingleton->FreeJob(m_pKeyframesJob);
+    AAssetStreaming::ms_pSingleton->FreeJob(m_pTexturesJob);
+    AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
+    delete ATRBResourceFactory::ms_pSingleton;
+    TRenderInterface::ms_pSingleton->m_oKeyframeLibraryManager.UnloadLibrary(m_pKeyframes);
+    ATextureLibraryManager::ms_pSingleton->DestroyLibrary(m_pTextures);
+    AGameState::OnRemoval();
+}
+
+// A removed function; only its number is left.
+static TSTRIPPED TFLOAT TUnk7F04229C_Stripped() { return -1.0f; }

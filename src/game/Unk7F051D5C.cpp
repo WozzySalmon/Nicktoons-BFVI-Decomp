@@ -64,7 +64,7 @@ void ASplashScreenState::OnRemoval()
     } else {
         TUnk801350BC::ms_pSingleton->Unk7F0128C0();
         TUnk7F043D8C *pMovie = new (g_apPoolBlocks[0]) TUnk7F043D8C(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
-        pMovie->m_iUnk478 = 1;
+        pMovie->m_bAnyButton = 1;
         TUnkStateMgr::ms_pSingleton->PushState(pMovie);
     }
     ABaseMenuState::OnRemoval();
