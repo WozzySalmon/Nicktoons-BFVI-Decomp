@@ -2,14 +2,23 @@
 #define GAME_ACHEATSENTRYMENUSTATE_H
 
 #include "game/ABaseMenuState.h"
+#include "game/TUnk7F05FBD0.h"
 
-// The menu where the cheats' codes are put in (0xB274 bytes). Its code, in
-// game/Unk7F05B768.cpp, is not written yet.
+// The screen for the cheats' codes (0xB274 bytes). Code in
+// game/Unk7F06439C.cpp.
 class ACheatsEntryMenuState : public ABaseMenuState {
-public:
-    ACheatsEntryMenuState() __asm__("fn_7F064410");
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk15CC[0x9ca8];
+public:
+    ACheatsEntryMenuState();
+    virtual ~ACheatsEntryMenuState();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+
+    TUnk7F05FBD0 m_oScreen; // 0x15CC
+    TUnk7F008A70 m_oInput;  // 0xB254
 };
 
 #endif

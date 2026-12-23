@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F086C1C_H
 #define GAME_TUNK7F086C1C_H
 
-#include "toshi/Defines.h"
+#include "toshi/T2Vector.h"
 
 class ABaseEntity;
 class TString8;
@@ -9,6 +9,9 @@ class TUnk7F0A7A5C;
 
 class TUnk7F086C1C {
 public:
+    // The numbers of what is found in a level.
+    typedef T2Vector<TINT, 11> Finds;
+
     ~TUnk7F086C1C();
 
     void Unk7F087DE8(TFLOAT a_fDeltaTime);
@@ -60,6 +63,9 @@ public:
     void Unk7F08C1B0() __asm__("fn_7F08C1B0");
     void Unk7F088314() __asm__("fn_7F088314");
 
+    // What is found in a level, and whether that is found.
+    void GetFinds(const TString8 &a_rcLevel, Finds &a_rFinds) __asm__("fn_7F08B6F4");
+    TBOOL IsFound(TINT a_iFind) __asm__("fn_7F08B7C8");
     // The name of a level.
     const TWCHAR *GetLevelName(TINT a_iLevel) __asm__("fn_7F088E10");
     // How much is done and found in a game.
