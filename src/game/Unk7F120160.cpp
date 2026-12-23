@@ -2,38 +2,8 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AEntityIOPacket.h"
-#include "game/AProp.h"
+#include "game/APropDoor.h"
 #include "game/TUnk7F069E78.h"
-
-class APropDoor : public AProp {
-    TDECLARE_CLASS();
-
-public:
-    // m_eState
-    enum {
-        State_Opening = 0,
-        State_Open = 1,
-        State_Closing = 2,
-        State_Closed = 3
-    };
-
-    APropDoor();
-    virtual ~APropDoor();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties);
-    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
-    virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-
-    void Unk7F1203C4();
-    void Open();
-    void Close();
-
-    TINT m_iAnimOpen;   // 0x140
-    TINT m_iAnimClose;  // 0x144
-    TBOOL m_bStartOpen; // 0x148
-    TINT m_eState;      // 0x14C
-
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-};
 
 TClass *APropDoor::GetClass() const { return &ms_oClass; }
 TObject *APropDoor::CreateTObject() { return (TObject *)new APropDoor(); }
