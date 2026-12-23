@@ -25,17 +25,42 @@ public:
         STATE_Attack
     };
 
-    // The fairies' settings, in the data of the player's type.
+    // The data of Timmy's type (ABaseEntity::GetTypeData); his fairies use it
+    // too.
     struct Data {
-        TUINT8 m_aUnk00[0x20];
-        TFLOAT m_fUnk20;            // 0x20: how far ahead Wanda aims without a target
-        TUINT8 m_aUnk24[0x48];
+        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szModel;     // 0x04
+        const TCHAR *m_szIcon;      // 0x08
+        TFLOAT m_fVisualRange;      // 0x0C
+        TFLOAT m_fAttackEndTime;    // 0x10: how long he keeps the mallet after an attack
+        TFLOAT m_fTargetRange;      // 0x14
+        TFLOAT m_fTargetMinDot;     // 0x18
+        TFLOAT m_fTargetAngle;      // 0x1C
+        TFLOAT m_fUnk20;            // 0x20: his special range, and how far ahead Wanda aims without a target
+        TFLOAT m_fSpecialMinDot;    // 0x24
+        TFLOAT m_fSpecialAngle;     // 0x28
+        TFLOAT m_fLungeSpeed;       // 0x2C: of the first two attacks
+        TFLOAT m_fLungeDrag;        // 0x30
+        TINT m_iDamage;             // 0x34
+        TINT m_iRecoil;             // 0x38
+        TFLOAT m_fAttackAngle;      // 0x3C
+        TFLOAT m_fAttackMinDot;     // 0x40
+        TFLOAT m_fAttackHeight;     // 0x44
+        TFLOAT m_fAttackRadius;     // 0x48
+        TFLOAT m_fLunge3Speed;      // 0x4C: and of the third one
+        TFLOAT m_fLunge3Drag;       // 0x50
+        TINT m_iDamage3;            // 0x54
+        TINT m_iRecoil3;            // 0x58
+        TFLOAT m_fAttack3Angle;     // 0x5C
+        TFLOAT m_fAttack3MinDot;    // 0x60
+        TFLOAT m_fAttack3Height;    // 0x64
+        TFLOAT m_fAttack3Radius;    // 0x68
         TFLOAT m_fStarSpeed;        // 0x6C
         TFLOAT m_fStarDeceleration; // 0x70
         TFLOAT m_fStarGravity;      // 0x74
         TFLOAT m_fStarLifetime;     // 0x78
         TINT m_iStarDamage;         // 0x7C
-        TUINT8 m_aUnk80[0x4];
+        TFLOAT m_fSpecialCost;      // 0x80
         TINT m_iStarRecoil;         // 0x84
         TFLOAT m_fHeight;           // 0x88
         TFLOAT m_fOrbitSpeed;       // 0x8C
@@ -50,8 +75,10 @@ public:
         TFLOAT m_fTurnSpeed;        // 0xB0
         TFLOAT m_fTumbleSpeed;      // 0xB4
         TFLOAT m_fTumbleDeceleration; // 0xB8
-        TUINT8 m_aUnkBC[0x4];
+        TFLOAT m_fTumbleDistance;   // 0xBC: how near a fairy is to tumble when he is hit
         TFLOAT m_fSpinSpeed;        // 0xC0
+        TBOOL m_bUnkC4;             // 0xC4
+        TBOOL m_bUnkC8;             // 0xC8
     };
 
     AFairy(TFLOAT a_fAngle) __asm__("fn_7F0FCBC0");
@@ -63,6 +90,7 @@ public:
     virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0FCDB8");
     virtual TBOOL CanAttack() = 0;
 
+    TBOOL IsTumbling() const TSTRIPPED;
     Data *GetFairyData() __asm__("Unk7F0FCDA8__6AFairy");
     void Decelerate(TFLOAT a_fDeceleration, TFLOAT a_fDeltaTime) __asm__("fn_7F0FD4AC");
     TVector4 GetOrbitPosition(TFLOAT a_fAngle) __asm__("fn_7F0FD5DC");
@@ -77,5 +105,13 @@ public:
     TVector4 m_vTumbleAxis;   // 0x140
     TQuaternion m_qRotation;  // 0x150: while it tumbles
 };
+
+inline TBOOL AFairy::IsTumbling() const
+{
+    TBOOL bTumbling = TFALSE;
+    if (GetState() == STATE_Tumble || GetState() == STATE_StopTumbling)
+        bTumbling = TTRUE;
+    return bTumbling;
+}
 
 #endif

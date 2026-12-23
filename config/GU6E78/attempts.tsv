@@ -12664,3 +12664,19 @@ IsFidgetState__6ADannyi	game/Unk7F110EAC	7F111A70	claude	2026-12-23	matched	writ
 CanBeHit__6ADannyi	game/Unk7F110EAC	7F111A84	claude	2026-12-23	matched	written from the disassembly with the full class
 GetCharacter__6ADanny	game/Unk7F110EAC	7F111B74	claude	2026-12-23	matched	written from the disassembly with the full class
 Unk103__6ADanny	game/Unk7F110EAC	7F111B7C	claude	2026-12-23	matched	written from the disassembly with the full class
+__6ATimmy	game/Unk7F114A70	7F114AE0	claude	2026-12-23	matched	written from the disassembly, after Danny
+_._6ATimmy	game/Unk7F114A70	7F114B40	claude	2026-12-23	matched	written from the disassembly, after Danny
+Create__6ATimmy	game/Unk7F114A70	7F114B90	claude	2026-12-23	matched	written from the disassembly, after Danny
+PostCreate__6ATimmy	game/Unk7F114A70	7F114BD8	claude	2026-12-23	matched	written from the disassembly, after Danny
+CreateBehaviour__6ATimmy	game/Unk7F114A70	7F114CB4	claude	2026-12-23	matched	written from the disassembly, after Danny
+CreateSchedule__6ATimmy	game/Unk7F114A70	7F114CFC	claude	2026-12-23	matched	written from the disassembly, after Danny
+OnEnterState__6ATimmyi	game/Unk7F114A70	7F114E2C	claude	2026-12-23	matched	written from the disassembly, after Danny
+OnLeaveState__6ATimmyi	game/Unk7F114A70	7F115150	claude	2026-12-23	matched	written from the disassembly, after Danny
+SetInDeathZone__6ATimmyi	game/Unk7F114A70	7F115228	claude	2026-12-23	matched	written from the disassembly, after Danny
+CanUseSpecial__6ATimmy	game/Unk7F114A70	7F115354	claude	2026-12-23	matched	written from the disassembly, after Danny
+UpdateAttack__6ATimmyf	game/Unk7F114A70	7F1153BC	claude	2026-12-23	matched	written from the disassembly, after Danny
+GetFirstAttackState__6ATimmy	game/Unk7F114A70	7F1155F0	claude	2026-12-23	matched	written from the disassembly, after Danny
+GetNextAttackState__6ATimmyi	game/Unk7F114A70	7F11563C	claude	2026-12-23	matched	written from the disassembly, after Danny
+UpdateMallet__6ATimmy	game/Unk7F114A70	7F115758	claude	2026-12-23	matched	written from the disassembly, after Danny
+ResetMotor__6ATimmyi	game/Unk7F114A70	7F1157B4	claude	2026-12-23	matched	written from the disassembly, after Danny
+InitBlockState__6ATimmy	game/Unk7F114A70	7F1157F8	claude	2026-12-23	matched	written from the disassembly, after Danny

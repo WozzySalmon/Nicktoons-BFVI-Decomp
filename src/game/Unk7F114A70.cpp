@@ -1,194 +1,411 @@
-// Registers class ATimmy.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F114A70-0x7F115954: ATimmy (include/game/ATimmy.h).
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
-#include "game/APlayerEntity.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelFactory.h"
+#include "game/AModelInstance.h"
+#include "game/APlayerBehaviour.h"
+#include "game/APlayerSchedule.h"
+#include "game/ATimmy.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F0C54F4.h"
+#include "game/TUnk8013558C.h"
+#include "toshi/TModelAnimInterface.h"
 
-struct TUnk7F114A70Data {
-    TUINT8 m_aUnk00[4];
-    TINT m_iUnk04;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TFLOAT m_fUnk18;
-    TFLOAT m_fUnk1C;
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TUINT8 m_aUnk2C[0x54];
-    TFLOAT m_fUnk80;
-    TUINT8 m_aUnk84[0x40];
-    TINT m_iUnkC4;
-    TINT m_iUnkC8;
+extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
+
+TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
+
+ATimmy::ATimmy()
+    : m_pCosmo(TNULL), m_pWanda(TNULL), m_pMallet(TNULL), m_iMalletNode(-1), m_fAttackEndTime(-1.0f)
+{
+}
+
+ATimmy::~ATimmy() { AModelFactory::ms_pSingleton->DestroyInstance(m_pMallet); }
+
+void ATimmy::Create()
+{
+    APlayerEntity::Create();
+    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    m_pFlags->m_uFlags |= 0x100;
+}
+
+void ATimmy::PostCreate()
+{
+    APlayerEntity::PostCreate();
+    m_pCosmo = (AFairy *)TUnk7F0C54F4::ms_pSingleton->Unk7F0C521C("ACosmo");
+    m_pWanda = (AFairy *)TUnk7F0C54F4::ms_pSingleton->Unk7F0C521C("AWanda");
+    m_pMallet = AModelFactory::ms_pSingleton->CreateInstance("prop_cmallet.trb", TTRUE);
+    TINT iAnimation = m_pMallet->m_pUnk48->Unk7F028700("idle");
+    m_pMallet->m_pUnk48->Unk7F028614(iAnimation, 0.15f, 1.0f, 1.0f);
+    m_pMallet->SetVisible(TFALSE);
+    m_iMalletNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
+}
+
+void ATimmy::CreateBehaviour() { m_pBehaviour = new APlayerBehaviour(this); }
+
+void ATimmy::CreateSchedule() { m_pSchedule = new APlayerSchedule(this); }
+
+TINT ATimmy::Unk85() { return GetData()->m_bUnkC8 != TFALSE; }
+TINT ATimmy::Unk86() { return GetData()->m_bUnkC4 != TFALSE; }
+const TCHAR *ATimmy::GetModelName() { return GetData()->m_szModel; }
+TFLOAT ATimmy::GetVisualRange() { return GetData()->m_fVisualRange; }
+TFLOAT ATimmy::GetTargetRange() { return GetData()->m_fTargetRange; }
+TFLOAT ATimmy::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
+TFLOAT ATimmy::GetSpecialRange() { return GetData()->m_fUnk20; }
+TFLOAT ATimmy::GetSpecialMinDot() { return GetData()->m_fSpecialMinDot; }
+TFLOAT ATimmy::GetSpecialAngle() { return GetData()->m_fSpecialAngle; }
+TFLOAT ATimmy::GetTargetAngle() { return GetData()->m_fTargetAngle; }
+
+const APlayerEntity::States ATimmy::ms_oStates = {
+    STATE_Idle,
+    STATE_Walk,
+    STATE_Run,
+    STATE_RunStop,
+    STATE_AltIdle,
+    STATE_Jump,
+    STATE_JumpFall,
+    STATE_JumpLand,
+    STATE_RunJump,
+    STATE_RunJumpFall,
+    STATE_RunJumpLand,
+    STATE_DoubleJump,
+    STATE_DoubleJumpFall,
+    STATE_DoubleJumpLand,
+    STATE_RunDoubleJump,
+    STATE_RunDoubleJumpFall,
+    STATE_RunDoubleJumpLand,
+    STATE_Pound,
+    STATE_PoundFall,
+    STATE_PoundLand,
+    STATE_Bounce,
+    STATE_BounceFall,
+    STATE_RunBounce,
+    STATE_RunBounceFall,
+    STATE_Fall,
+    STATE_FallLand,
+    STATE_Catapult,
+    STATE_CatapultFire,
+    STATE_Recoil1,
+    STATE_Recoil2,
+    STATE_Recoil3,
+    STATE_KnockUp,
+    STATE_KnockLand,
+    STATE_KnockGetUp,
+    STATE_BlownUp,
+    STATE_KnockLand,
+    STATE_BlownGetUp,
+    STATE_Die,
+    STATE_Dead,
+    STATE_Revive,
+    STATE_AllDead,
+    STATE_Restart,
+    STATE_Float,
+    STATE_WadeIdle,
+    STATE_Wade,
+    STATE_WadeJump,
+    STATE_ShellPickUp,
+    STATE_ShellReady,
+    STATE_ShellIdle,
+    STATE_ShellRun,
+    STATE_ShellThrow,
+    STATE_ShellDrop,
+    STATE_Attack3,
+    STATE_Use,
+    STATE_UnkD8,
+    STATE_UnkDC,
+    STATE_Celebrate,
 };
 
-struct TUnk7F114A70Holder {
-    TUINT8 m_aUnk00[0x14];
-    TUnk7F114A70Data *m_pUnk14;
+const APlayerEntity::States *ATimmy::GetStates() { return &ms_oStates; }
+
+const APlayerEntity::ClimbStates ATimmy::ms_oClimbStates = {
+    STATE_ClimbIdle,
+    STATE_ClimbLeft,
+    STATE_ClimbRight,
+    STATE_ClimbDown,
+    STATE_ClimbUp,
+    STATE_ClimbDownFrom,
+    STATE_ClimbOff,
+    STATE_ClimbLeap,
+    STATE_ClimbLeapFall,
 };
 
-extern TINT lbl_80063B78[] __asm__("lbl_80063B78");
-extern TINT lbl_80063C5C[] __asm__("lbl_80063C5C");
+const APlayerEntity::ClimbStates *ATimmy::GetClimbStates() { return &ms_oClimbStates; }
 
-class ATimmy {
-    TDECLARE_CLASS();
+const TCHAR *ATimmy::GetIconSection() { return GetData()->m_szIcon; }
 
-public:
-    ATimmy() __asm__("fn_7F114AE0");
-    TBOOL Unk7F114D44();
-    TBOOL Unk7F114D64();
-    TINT UnkD84() __asm__("fn_7F114D84");
-    TFLOAT UnkD94() __asm__("fn_7F114D94");
-    TFLOAT Unk7F114DA4();
-    TFLOAT Unk7F114DB4();
-    TFLOAT Unk7F114DC4();
-    TFLOAT Unk7F114DD4();
-    TFLOAT Unk7F114DE4();
-    TFLOAT Unk7F114DF4();
-    TINT *UnkE04() __asm__("fn_7F114E04");
-    TINT *UnkE10() __asm__("fn_7F114E10");
-    TINT Unk7F114E1C();
-    TINT Unk533C() __asm__("fn_7F11533C");
-    TFLOAT Unk7F115344();
-    void Unk7F101590(TFLOAT a_fDeltaTime) __asm__("Tick__13APlayerEntityf");
-    void Unk7F115208(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
-    TBOOL Unk7F115678(TINT a_iState);
-    TBOOL Unk7F115694(TINT a_iState);
-    TBOOL Unk7F1156B0(TINT a_iState);
-    TBOOL Unk7F1156CC(TINT a_iState);
-    TBOOL Unk7F1156E8(TINT a_iState);
-    TBOOL Unk7F115704(TINT a_iState);
-    TBOOL Unk7F115720(TINT a_iState);
-    TBOOL Unk7F11573C(TINT a_iState);
-    TBOOL Unk7F11581C();
-    TINT Unk58D4() __asm__("fn_7F1158D4");
-    TINT Unk58DC() __asm__("fn_7F1158DC");
-    TINT Unk58E4() __asm__("fn_7F1158E4");
-    TINT Unk58EC() __asm__("fn_7F1158EC");
-    TINT Unk58F4() __asm__("fn_7F1158F4");
+void ATimmy::OnEnterState(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Recoil2:
+    case STATE_Recoil3:
+    case STATE_KnockUp:
+    case STATE_BlownUp: {
+        TVector4 vPosition = GetPosition();
+        vPosition.y -= GetData()->m_fHeight;
+        if (TVector4::Distance(vPosition, m_pCosmo->GetPosition()) < GetData()->m_fTumbleDistance)
+            m_pCosmo->SetState(AFairy::STATE_Tumble);
+        if (TVector4::Distance(vPosition, m_pWanda->GetPosition()) < GetData()->m_fTumbleDistance)
+            m_pWanda->SetState(AFairy::STATE_Tumble);
+        break;
+    }
+    case STATE_Attack1:
+    case STATE_Attack2: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(a_iState) + GetStateComponent()->GetStateLength(a_iState + 1);
+        Lunge(fTime, GetData()->m_fLungeSpeed, GetData()->m_fLungeDrag);
+        break;
+    }
+    case STATE_Attack1Hit:
+    case STATE_Attack2Hit:
+        Attack(GetData()->m_fAttackAngle, 5, 12, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+               GetData()->m_iDamage, GetData()->m_iRecoil);
+        break;
+    case STATE_Attack3: {
+        TFLOAT fTime = GetStateComponent()->GetStateLength(STATE_Attack3) + GetStateComponent()->GetStateLength(STATE_Attack3Hit);
+        Lunge(fTime, GetData()->m_fLunge3Speed, GetData()->m_fLunge3Drag);
+        break;
+    }
+    case STATE_Attack3Hit:
+        Attack(GetData()->m_fAttack3Angle, 5, 12, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+               GetData()->m_iDamage3, GetData()->m_iRecoil3);
+        break;
+    }
+    if (IsMalletState(a_iState) == TTRUE) {
+        // Cosmo turns into the mallet.
+        m_pMallet->SetVisible(TTRUE);
+        UpdateMallet();
+        m_pCosmo->SetState(AFairy::STATE_Attack);
+    }
+    if (IsCatapultState(a_iState) == TTRUE) {
+        m_pCosmo->SetState(AFairy::STATE_Hidden);
+        m_pWanda->SetState(AFairy::STATE_Hidden);
+    }
+    APlayerEntity::OnEnterState(a_iState);
+}
 
-    TUINT8 m_aUnk04[0x78];
-    TUnk7F114A70Holder *m_pUnk78;
-    TUINT8 m_aUnk7C[0x480];
-};
+void ATimmy::OnLeaveState(TINT a_iState)
+{
+    APlayerEntity::OnLeaveState(a_iState);
+    if (IsMalletState(a_iState) == TTRUE) {
+        m_pMallet->SetVisible(TFALSE);
+        m_pCosmo->SetState(AFairy::STATE_Follow);
+    }
+    if (IsCatapultState(a_iState) == TTRUE) {
+        m_pCosmo->SetState(AFairy::STATE_Follow);
+        m_pWanda->SetState(AFairy::STATE_Follow);
+    }
+}
 
-TClass *ATimmy::GetClass() const { return &ms_oClass; }
-TObject *ATimmy::CreateTObject() { return (TObject *)new ATimmy(); }
-TObject *ATimmy::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATimmy(); }
-void ATimmy::InitialiseClass() {}
-void ATimmy::DeinitialiseClass() {}
-TClass ATimmy::ms_oClass("ATimmy", &APlayerEntity::ms_oClass, ATimmy::CreateTObject, ATimmy::CreateTObjectInPlace,
-                       ATimmy::InitialiseClass, ATimmy::DeinitialiseClass, 0x10000,
-                       sizeof(ATimmy), 16);
+void ATimmy::Tick(TFLOAT a_fDeltaTime) { APlayerEntity::Tick(a_fDeltaTime); }
 
-TBOOL ATimmy::Unk7F114D44() { return m_pUnk78->m_pUnk14->m_iUnkC8 != TFALSE; }
-TBOOL ATimmy::Unk7F114D64() { return m_pUnk78->m_pUnk14->m_iUnkC4 != TFALSE; }
-TINT ATimmy::UnkD84() { return m_pUnk78->m_pUnk14->m_iUnk04; }
-TFLOAT ATimmy::UnkD94() { return m_pUnk78->m_pUnk14->m_fUnk0C; }
-TFLOAT ATimmy::Unk7F114DA4() { return m_pUnk78->m_pUnk14->m_fUnk14; }
-TFLOAT ATimmy::Unk7F114DB4() { return m_pUnk78->m_pUnk14->m_fUnk18; }
-TFLOAT ATimmy::Unk7F114DC4() { return m_pUnk78->m_pUnk14->m_fUnk20; }
-TFLOAT ATimmy::Unk7F114DD4() { return m_pUnk78->m_pUnk14->m_fUnk24; }
-TFLOAT ATimmy::Unk7F114DE4() { return m_pUnk78->m_pUnk14->m_fUnk28; }
-TFLOAT ATimmy::Unk7F114DF4() { return m_pUnk78->m_pUnk14->m_fUnk1C; }
-TINT *ATimmy::UnkE04() { return lbl_80063B78; }
-TINT *ATimmy::UnkE10() { return lbl_80063C5C; }
-TINT ATimmy::Unk7F114E1C() { return m_pUnk78->m_pUnk14->m_iUnk08; }
-TINT ATimmy::Unk533C() { return 0x17; }
-TFLOAT ATimmy::Unk7F115344() { return m_pUnk78->m_pUnk14->m_fUnk80; }
-void ATimmy::Unk7F115208(TFLOAT a_fDeltaTime) { Unk7F101590(a_fDeltaTime); }
-TBOOL ATimmy::Unk7F115678(TINT a_iState) { return a_iState == 0x1a || a_iState == 0x1d; }
-TBOOL ATimmy::Unk7F115694(TINT a_iState)
+void ATimmy::SetInDeathZone(TBOOL a_bInDeathZone)
 {
-    switch (a_iState)
-    {
-    case 0x18:
-    case 0x19:
-    case 0x1a:
-    case 0x1b:
-    case 0x1c:
-    case 0x1d:
-    case 0x1e:
-    case 0x1f:
-        return TTRUE;
-    default:
-        return TFALSE;
+    if (a_bInDeathZone == TTRUE) {
+        m_pWanda->SetState(m_pWanda->IsTumbling() ? AFairy::STATE_StopTumbling : AFairy::STATE_Stop);
+        m_pCosmo->SetState(m_pCosmo->IsTumbling() ? AFairy::STATE_StopTumbling : AFairy::STATE_Stop);
+    } else {
+        m_pWanda->SetState(m_pWanda->IsTumbling() ? AFairy::STATE_StopTumbling : AFairy::STATE_Follow);
+        m_pCosmo->SetState(m_pCosmo->IsTumbling() ? AFairy::STATE_StopTumbling : AFairy::STATE_Follow);
+    }
+    APlayerEntity::SetInDeathZone(a_bInDeathZone);
+}
+
+TINT ATimmy::GetSpecialState() { return STATE_Special; }
+
+TFLOAT ATimmy::GetSpecialCost() { return GetData()->m_fSpecialCost; }
+
+TBOOL ATimmy::CanUseSpecial()
+{
+    TBOOL bResult = TFALSE;
+    if (m_pWanda->CanAttack() && APlayerEntity::CanUseSpecial())
+        bResult = TTRUE;
+    return bResult;
+}
+
+void ATimmy::UpdateAttack(TFLOAT a_fDeltaTime)
+{
+    TINT iOldState = m_iUnk0C;
+    APlayerEntity::UpdateAttack(a_fDeltaTime);
+    switch (m_iUnk0C) {
+    case STATE_Special:
+        // Wanda does it.
+        SetState(iOldState);
+        m_pWanda->SetState(AFairy::STATE_Attack);
+        break;
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack3:
+        if (Unk7F0C21CC() == TTRUE)
+            SetState(m_iUnk0C + 1);
+        break;
+    case STATE_Attack1End:
+    case STATE_Attack2End:
+    case STATE_Attack3Hit:
+        if (Unk7F0C21CC() == TTRUE) {
+            m_fAttackEndTime = GetData()->m_fAttackEndTime;
+            SetState(STATE_AttackIdle);
+        }
+        break;
+    case STATE_AttackIdle:
+        if (m_fAttackEndTime < 0.0f)
+            SetState(GetMoveState());
+        else if (GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
+            SetState(STATE_AttackRun);
+        break;
+    case STATE_AttackRun:
+        if (m_fAttackEndTime < 0.0f)
+            SetState(GetMoveState());
+        else if (GetMotor()->GetCurrentSpeed() <= g_fMinSpeed)
+            SetState(STATE_AttackIdle);
+        break;
+    }
+    if (m_fAttackEndTime >= 0.0f)
+        m_fAttackEndTime -= a_fDeltaTime;
+    if (IsMalletState(m_iUnk0C) == TTRUE) {
+        UpdateMallet();
+        m_pMallet->Update(a_fDeltaTime);
+    } else {
+        m_fAttackEndTime = -1.0f;
     }
 }
-TBOOL ATimmy::Unk7F1156B0(TINT a_iState)
+
+TINT ATimmy::GetFirstAttackState()
+{
+    // One he has blown up gets the last attack at once.
+    if (HasBlownUpEnemy(GetData()->m_fAttack3Angle, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius,
+                        GetData()->m_fAttack3Height * 2.0f) == TTRUE)
+        return STATE_Attack3;
+    return STATE_Attack1;
+}
+
+TINT ATimmy::GetNextAttackState(TINT a_iState)
+{
+    if (m_iNumAttacks > 3)
+        return STATE_Attack3;
+    if (a_iState == STATE_Attack1)
+        return STATE_Attack2;
+    if (a_iState == STATE_Attack2)
+        return STATE_Attack1;
+    return -1;
+}
+
+TBOOL ATimmy::Unk147(TINT a_iState)
+{
+    TBOOL bResult = TFALSE;
+    if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
+        bResult = TTRUE;
+    return bResult;
+}
+
+TBOOL ATimmy::Unk129(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x20:
-    case 0x21:
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack1End:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack2End:
+    case STATE_Attack3:
+    case STATE_Attack3Hit:
         return TTRUE;
-    default:
-        return TFALSE;
     }
+    return TFALSE;
 }
-TBOOL ATimmy::Unk7F1156CC(TINT a_iState)
+
+TBOOL ATimmy::Unk141(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x20:
-    case 0x21:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
         return TTRUE;
-    default:
-        return TFALSE;
     }
+    return TFALSE;
 }
-TBOOL ATimmy::Unk7F1156E8(TINT a_iState)
+
+TBOOL ATimmy::Unk151(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x20:
-    case 0x21:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
         return TTRUE;
-    default:
-        return TFALSE;
     }
+    return TFALSE;
 }
-TBOOL ATimmy::Unk7F115704(TINT a_iState)
+
+TBOOL ATimmy::Unk145(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x20:
-    case 0x21:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
         return TTRUE;
-    default:
-        return TFALSE;
     }
+    return TFALSE;
 }
-TBOOL ATimmy::Unk7F115720(TINT a_iState)
+
+TBOOL ATimmy::Unk153(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x20:
-    case 0x21:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
         return TTRUE;
-    default:
-        return TFALSE;
     }
+    return TFALSE;
 }
-TBOOL ATimmy::Unk7F11573C(TINT a_iState)
+
+TBOOL ATimmy::Unk149(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x18:
-    case 0x19:
-    case 0x1a:
-    case 0x1b:
-    case 0x1c:
-    case 0x1d:
-    case 0x1e:
-    case 0x1f:
-    case 0x20:
-    case 0x21:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
         return TTRUE;
-    default:
-        return TFALSE;
     }
+    return TFALSE;
 }
-TBOOL ATimmy::Unk7F11581C() { return Unk7F0C471C(); }
-TINT ATimmy::Unk58D4() { return 5; }
-TINT ATimmy::Unk58DC() { return 1; }
-TINT ATimmy::Unk58E4() { return 0; }
-TINT ATimmy::Unk58EC() { return -1; }
-TINT ATimmy::Unk58F4() { return 0; }
+
+TBOOL ATimmy::IsMalletState(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Attack1:
+    case STATE_Attack1Hit:
+    case STATE_Attack1End:
+    case STATE_Attack2:
+    case STATE_Attack2Hit:
+    case STATE_Attack2End:
+    case STATE_Attack3:
+    case STATE_Attack3Hit:
+    case STATE_AttackIdle:
+    case STATE_AttackRun:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void ATimmy::UpdateMallet()
+{
+    TMatrix44 oMatrix;
+    GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iMalletNode, &oMatrix);
+    m_pMallet->SetMatrix(oMatrix);
+}
+
+void ATimmy::ResetMotor(TBOOL a_bSetRespawnPoint)
+{
+    APlayerEntity::ResetMotor(a_bSetRespawnPoint);
+    m_pCosmo->SetState(AFairy::STATE_Teleport);
+    m_pWanda->SetState(AFairy::STATE_Teleport);
+}
+
+void ATimmy::InitBlockState() { SetState(STATE_Block); }
+
+TBOOL ATimmy::UpdateBlockState(TFLOAT a_fDeltaTime) { return Unk7F0C471C(); }
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ATimmy_Stripped()
+{
+    return -1.0f;
+}
