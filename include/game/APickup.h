@@ -64,6 +64,15 @@ public:
 
     // What a player gets.
     struct CollectData {
+        // With a destructor it is in memory from its declaration on (the order
+        // of Collect's stack).
+        ~CollectData() {}
+        void Set(TINT a_iPickupType, TINT a_iAmount)
+        {
+            m_iPickupType = a_iPickupType;
+            m_iAmount = a_iAmount;
+        }
+
         TINT m_iPickupType; // 0x0
         TINT m_iAmount;     // 0x4
     };

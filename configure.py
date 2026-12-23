@@ -889,7 +889,7 @@ config.libs = [
             Object(Matching, "game/Unk7F163754.cpp"),
             Object(Matching, "game/Unk7F164580.cpp"),
             Object(Matching, "game/AVortexLookAt.cpp"),
-            Object(NonMatching, "game/Unk7F139C48.cpp"),
+            Object(Matching, "game/Unk7F139C48.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

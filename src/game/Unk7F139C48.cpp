@@ -26,14 +26,26 @@ struct TUnk800AD594 {
 };
 extern TUnk800AD594 g_oUnk800AD594 __asm__("lbl_800AD594");
 
+inline TUnk7F082750 *APickup::GetCollisionObject() { return m_pCollision; }
+inline void APickup::OnDropFinished() {}
+inline const TCHAR *APickup::GetModelName() { return ""; }
+inline AEntityModelComponent *APickup::GetModelComponent() { return TNULL; }
+
 // What the box of a dropped pickup doesn't stop at: what dropped it.
 class APickupCollisionFunctor : public ACollisionFunctor {
 public:
     APickupCollisionFunctor(APickup *a_pPickup) : m_pPickup(a_pPickup) {}
-    virtual ~APickupCollisionFunctor();
+    virtual ~APickupCollisionFunctor() {}
 
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject);
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    {
+        if (a_pObject->GetOwner()->IsA(&APropDeathZone::ms_oClass)) {
+            m_pPickup->Splash();
+            return TTRUE;
+        }
+        return TFALSE;
+    }
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject) { return a_pObject->GetOwner() == m_pPickup->m_pIgnoredEntity; }
 
     APickup *m_pPickup; // 0x4
 };
@@ -341,10 +353,7 @@ void APickup::Collect(ABaseEntity *a_pCollector)
 {
     CollectData oData;
     AEntityIOPacket oPacket(21, TNULL);
-    TINT iType = m_uiPickupType;
-    TINT iAmount = GetAmount();
-    oData.m_iPickupType = iType;
-    oData.m_iAmount = iAmount;
+    oData.Set(m_uiPickupType, GetAmount());
     oPacket.m_pUnk4 = &oData;
     a_pCollector->HandleEntityIO(this, oPacket);
     OnCollected();
@@ -411,27 +420,6 @@ void APickup::SetPickupType(TUINT8 a_uiPickupType, TBOOL a_bLoadModel)
     m_uiPickupType = a_uiPickupType;
     if (a_bLoadModel == TTRUE)
         LoadModel();
-}
-
-inline TUnk7F082750 *APickup::GetCollisionObject() { return m_pCollision; }
-inline void APickup::OnDropFinished() {}
-inline const TCHAR *APickup::GetModelName() { return ""; }
-inline AEntityModelComponent *APickup::GetModelComponent() { return TNULL; }
-
-inline APickupCollisionFunctor::~APickupCollisionFunctor() {}
-
-inline TBOOL APickupCollisionFunctor::HitNonSolidObject(TUnk7F082750 *a_pObject)
-{
-    if (a_pObject->GetOwner()->IsA(&APropDeathZone::ms_oClass)) {
-        m_pPickup->Splash();
-        return TTRUE;
-    }
-    return TFALSE;
-}
-
-inline TBOOL APickupCollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
-{
-    return a_pObject->GetOwner() == m_pPickup->m_pIgnoredEntity;
 }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

@@ -10456,3 +10456,5 @@ GetModelComponent__7APickup	game/Unk7F139C48	7F13B5D0	claude	2026-12-23	matched	
 _._23APickupCollisionFunctor	game/Unk7F139C48	7F13B5D8	claude	2026-12-23	matched	ported from OpenToshi and the asm
 HitNonSolidObject__23APickupCollisionFunctorP12TUnk7F082750	game/Unk7F139C48	7F13B60C	claude	2026-12-23	matched	ported from OpenToshi and the asm
 HitIgnorableObject__23APickupCollisionFunctorP12TUnk7F082750	game/Unk7F139C48	7F13B678	claude	2026-12-23	matched	ported from OpenToshi and the asm
+UpdateDrop__7APickupf	game/Unk7F139C48	7F13AD5C	claude	2026-12-23	matched	ported from OpenToshi and the asm
+Collect__7APickupP11ABaseEntity	game/Unk7F139C48	7F13B088	claude	2026-12-23	matched	ported from OpenToshi and the asm
