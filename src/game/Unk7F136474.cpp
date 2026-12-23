@@ -33,7 +33,7 @@ public:
 
 class TUnk80135134 {
 public:
-    AGameCamera *Unk7F029DBC() __asm__("fn_7F029DBC");
+    AGameCamera *Unk7F029DBC() __asm__("Unk7F029DBC__12TUnk80135134");
 };
 
 extern TUnk80135134 *lbl_80135134 __asm__("lbl_80135134");

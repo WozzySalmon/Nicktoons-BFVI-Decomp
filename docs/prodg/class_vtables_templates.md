@@ -383,3 +383,11 @@ A `TSTRIPPED` inline still puts its float literal in the `.rodata` of the unit
 with the class's vtable. If that unit then has 4 or 8 bytes too many, define the
 inline in the header of the class that uses it (`AAIScheduleManager`'s
 `GetTaskLimit` is in `AAISchedule.h`).
+
+### Members after a class's vtable pointer: a base class with its own data
+
+GCC 2.95 puts the vtable pointer after all the fields of the first class with a
+virtual function, wherever the function is declared. When fields come after the
+pointer, the ones before it belong to a base class (and the constructor calls
+that base's first): `TUnk7F06F378` has the pointer at 0x30 and its own data at
+0x34, so 0x00-0x33 is `TUnk7F069FD0`.

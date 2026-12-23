@@ -16,7 +16,7 @@ TINT fn_7F0158A8(void *a_pName) __asm__("fn_7F0158A8");
 TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk)
     __asm__("fn_7F0159FC");
 void fn_7F015B04(TINT a_iSound, TFLOAT a_fUnk) __asm__("fn_7F015B04");
-TUnkCamera *fn_7F029DBC(void *a_pManager) __asm__("fn_7F029DBC");
+TUnkCamera *fn_7F029DBC(void *a_pManager) __asm__("Unk7F029DBC__12TUnk80135134");
 TFLOAT fn_7F1726F4(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("DistanceSq__8TVector4RC8TVector4T1");
 TBOOL fn_7F0C91C0(void *a_pProperties, void **a_ppOut, const TCHAR *a_szName)
     __asm__("fn_7F0C91C0");

@@ -42,6 +42,9 @@ public:
     void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F029530");
     void SetShakeMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F02959C");
     TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint) __asm__("fn_7F02965C");
+    void RotateAroundWorldUp(TFLOAT a_fAngle) __asm__("fn_7F029244");
+    // At most a_fLimit away from straight up or down.
+    void RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit) __asm__("fn_7F02926C");
     void Unk7F0296C0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F0296C0");
 
     const TMatrix44 &GetMatrix() const { return m_oMatrix.m_mMatrix; }

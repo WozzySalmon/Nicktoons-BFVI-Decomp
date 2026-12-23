@@ -4,7 +4,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TModelAnimInterface.h"
-#include "game/ACamera.h"
+#include "game/AScriptedCamera.h"
 #include "game/AModelInstance.h"
 
 class TModelSub44 {
@@ -28,33 +28,6 @@ TBOOL fn_7F028888(TModelAnimInterface *a_pAnim, TINT16 a_iSequence) __asm__("fn_
 void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F02885C");
 void fn_7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
 void fn_7F029068(ACamera *a_pCamera, TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
-
-class AScriptedCamera : public ACamera {
-    TDECLARE_CLASS();
-
-public:
-    AScriptedCamera();
-    virtual ~AScriptedCamera();
-
-    TBOOL InitialiseActor(const TCHAR *a_szFileName);
-    void DeinitialiseActor();
-    virtual void Update(TFLOAT a_fDeltaTime);
-    TBOOL PlayAnimation(const TCHAR *a_szName);
-    TBOOL IsAnimating();
-    void StopAnimation();
-    // Removed by the linker; only their 0.0f are left.
-    TFLOAT UnkStripped1() TSTRIPPED;
-    TFLOAT UnkStripped2() TSTRIPPED;
-    TFLOAT UnkStripped3() TSTRIPPED;
-
-    AModelInstance *m_pModelInstance; // 0x300
-    TBOOL m_bUnk304;                  // 0x304
-    TINT m_iBone;                     // 0x308
-    TINT m_iSequence;                 // 0x30C
-    TFLOAT m_fUnk310;                 // 0x310
-    TAnimation *m_pAnimation;         // 0x314
-    TUINT8 m_aUnk318[8];              // 0x318
-};
 
 TClass *AScriptedCamera::GetClass() const { return &ms_oClass; }
 TObject *AScriptedCamera::CreateTObject() { return (TObject *)new AScriptedCamera(); }

@@ -18,8 +18,8 @@ public:
 
 class TUnkCameraManager {
 public:
-    void Unk7F029DD0(TINT a_iIndex) __asm__("fn_7F029DD0");
-    AScriptedCamera *Unk7F029DBC() __asm__("fn_7F029DBC");
+    void Unk7F029DD0(TINT a_iIndex) __asm__("Unk7F029DD0__12TUnk80135134i");
+    AScriptedCamera *Unk7F029DBC() __asm__("Unk7F029DBC__12TUnk80135134");
 
     TUINT8 m_aUnk[0xC];
     AScriptedCamera *m_pCamera;

@@ -9120,3 +9120,21 @@ GetFade__16AAutosaveManageriR12TUnk7F0676F4	game/Unk7F0ADCD0	7F0AE33C	claude	202
 StartFade__16AAutosaveManageri	game/Unk7F0ADCD0	7F0AE460	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
 UpdateFade__16AAutosaveManagerf	game/Unk7F0ADCD0	7F0AE4F4	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
 _._14AAutosaveState	game/Unk7F0ADCD0	7F0AE61C	claude	2026-12-22	matched	from the disassembly and OpenToshi's AAutosaveManager
+__12TUnk80135134	game/Unk7F029C54	7F029C54	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+_._12TUnk80135134	game/Unk7F029C54	7F029CFC	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Update__12TUnk80135134f	game/Unk7F029C54	7F029D78	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Unk7F029DBC__12TUnk80135134	game/Unk7F029C54	7F029DBC	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Unk7F029DD0__12TUnk80135134i	game/Unk7F029C54	7F029DD0	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Unk7F029E38__12TUnk80135134	game/Unk7F029C54	7F029E38	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+__11AFreeCamera	game/Unk7F029C54	7F029EE0	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Update__11AFreeCameraf	game/Unk7F029C54	7F029F74	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+MoveBackward__11AFreeCameraf	game/Unk7F029C54	7F02A0F4	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+MoveForward__11AFreeCameraf	game/Unk7F029C54	7F02A228	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Turn__11AFreeCameraf	game/Unk7F029C54	7F02A5C4	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Tilt__11AFreeCameraf	game/Unk7F029C54	7F02A5E8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+SetSpeed__11AFreeCameraf	game/Unk7F029C54	7F02A614	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Unk7F029BF0__11AFreeCamerai	game/Unk7F029C54	7F02A6B8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Unk7F029BF4__11AFreeCamera	game/Unk7F029C54	7F02A6C0	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+GetController__11AFreeCamera	game/Unk7F029C54	7F02A6C8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+MoveLeft__11AFreeCameraf	game/Unk7F029C54	7F02A35C	claude	2026-12-22	parked	77 vs 77, 4 differ: lis of the 1.0f before the addi of vAxis (first scheduling pass tie); MoveBackward/MoveForward match with the same source. ~25 forms and a permuter run (1.2M tries) tried
+MoveRight__11AFreeCameraf	game/Unk7F029C54	7F02A490	claude	2026-12-22	parked	77 vs 77, 4 differ: lis of the 1.0f before the addi of vAxis (first scheduling pass tie); MoveBackward/MoveForward match with the same source. ~25 forms and a permuter run (1.2M tries) tried

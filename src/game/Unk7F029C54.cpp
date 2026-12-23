@@ -1,27 +1,144 @@
-// Registers class AFreeCamera.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F029C54-0x7F02A738: the camera manager
+// (include/game/TUnk80135134.h) and AFreeCamera, from Nicktoons Unite!'s.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/ACamera.h"
+#include "game/TUnk80135134.h"
+#include "game/AFreeCamera.h"
+#include "game/AGameCamera.h"
+#include "game/AMovePCCamera.h"
+#include "game/AScriptedCamera.h"
+#include "game/TUnk80135098.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TVector2.h"
 
-class AFreeCamera : public ACamera {
-    TDECLARE_CLASS();
+extern TUnk80135098 *lbl_80135098;
+extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
-public:
-    virtual ~AFreeCamera();
+TUnk80135134::TUnk80135134()
+{
+    m_iUnk04 = CAMERA_Game;
+    m_apCameras[CAMERA_Free] = new AFreeCamera();
+    m_apCameras[CAMERA_Game] = new AGameCamera();
+    m_apCameras[CAMERA_Scripted] = new AScriptedCamera();
+    m_apCameras[CAMERA_MovePC] = new AMovePCCamera();
+}
 
-    AFreeCamera() __asm__("fn_7F029EE0");
+TUnk80135134::~TUnk80135134()
+{
+    for (TINT i = 0; i < NUM_CAMERAS; i++)
+        delete m_apCameras[i];
+}
 
-    TUINT8 m_aUnk300[0x10];
-};
+void TUnk80135134::Update(TFLOAT a_fDeltaTime)
+{
+    m_apCameras[m_iUnk04]->Update(a_fDeltaTime);
+}
 
-TClass *AFreeCamera::GetClass() const { return &ms_oClass; }
-TObject *AFreeCamera::CreateTObject() { return (TObject *)new AFreeCamera(); }
-TObject *AFreeCamera::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFreeCamera(); }
-void AFreeCamera::InitialiseClass() {}
-void AFreeCamera::DeinitialiseClass() {}
-TClass AFreeCamera::ms_oClass("AFreeCamera", &ACamera::ms_oClass, AFreeCamera::CreateTObject, AFreeCamera::CreateTObjectInPlace,
-                       AFreeCamera::InitialiseClass, AFreeCamera::DeinitialiseClass, 0x10001,
-                       sizeof(AFreeCamera), 16);
+ACamera *TUnk80135134::Unk7F029DBC()
+{
+    return m_apCameras[m_iUnk04];
+}
 
-AFreeCamera::~AFreeCamera() {}
+void TUnk80135134::Unk7F029DD0(TINT a_iIndex)
+{
+    if (m_iUnk04 != a_iIndex) {
+        if (a_iIndex == CAMERA_Game) {
+            static_cast<AGameCamera *>(m_apCameras[a_iIndex])->m_iUnk300 = 1;
+            if (m_iUnk04 == CAMERA_MovePC)
+                static_cast<AMovePCCamera *>(m_apCameras[m_iUnk04])->Unk7F02E1C8();
+        }
+        m_iUnk04 = a_iIndex;
+    }
+}
+
+void TUnk80135134::Unk7F029E38()
+{
+    static_cast<AGameCamera *>(m_apCameras[CAMERA_Game])->Unk7F02AFE0();
+    static_cast<AScriptedCamera *>(m_apCameras[CAMERA_Scripted])->DeinitialiseActor();
+}
+
+TDEFINE_CLASS(AFreeCamera, ACamera, 0x10001, 16);
+
+AFreeCamera::AFreeCamera()
+{
+    m_bDisabled = TFALSE;
+    m_fSpeed = 6.0f;
+    m_oController = lbl_80135098->m_aUnk4[0];
+}
+
+AFreeCamera::~AFreeCamera()
+{
+}
+
+void AFreeCamera::Update(TFLOAT a_fDeltaTime)
+{
+    if (!m_bDisabled) {
+        TUnk80135098 *pInput = lbl_80135098;
+        TVector2 vTurn;
+        pInput->Unk7F00A854(&vTurn, &GetController());
+        TVector2 vMove;
+        pInput->Unk7F00A884(&vMove, &GetController());
+
+        if (!(TMath::Abs(vTurn.x) <= g_fEpsilon))
+            Turn(vTurn.x * a_fDeltaTime);
+        if (!(TMath::Abs(vTurn.y) <= g_fEpsilon))
+            Tilt(vTurn.y * a_fDeltaTime);
+
+        if (!(vMove.x <= g_fEpsilon))
+            MoveRight(a_fDeltaTime);
+        else if (!(vMove.x >= 0.0f))
+            MoveLeft(a_fDeltaTime);
+
+        if (!(vMove.y <= g_fEpsilon))
+            MoveForward(a_fDeltaTime);
+        else if (!(vMove.y >= 0.0f))
+            MoveBackward(a_fDeltaTime);
+    }
+}
+
+void AFreeCamera::MoveBackward(TFLOAT a_fDeltaTime)
+{
+    TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vAxis.AsArray()[3] = 1.0f;
+
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() - vAxis * m_fSpeed * a_fDeltaTime);
+}
+
+void AFreeCamera::MoveForward(TFLOAT a_fDeltaTime)
+{
+    TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vAxis.AsArray()[3] = 1.0f;
+
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * m_fSpeed * a_fDeltaTime);
+}
+
+void AFreeCamera::MoveLeft(TFLOAT a_fDeltaTime)
+{
+    TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    vAxis.AsArray()[3] = 1.0f;
+
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() - vAxis * m_fSpeed * a_fDeltaTime);
+}
+
+void AFreeCamera::MoveRight(TFLOAT a_fDeltaTime)
+{
+    TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    vAxis.AsArray()[3] = 1.0f;
+
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * m_fSpeed * a_fDeltaTime);
+}
+
+void AFreeCamera::Turn(TFLOAT a_fAngle)
+{
+    RotateAroundWorldUp(-a_fAngle);
+}
+
+void AFreeCamera::Tilt(TFLOAT a_fAngle)
+{
+    RotateAroundRight(-a_fAngle, 0.01f);
+}
+
+void AFreeCamera::SetSpeed(TFLOAT a_fSpeed)
+{
+    m_fSpeed = a_fSpeed;
+}

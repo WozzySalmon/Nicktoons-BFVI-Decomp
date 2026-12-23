@@ -767,3 +767,10 @@ other units can't call it (`TUnk7F07DB04::Unk7F07DE4C`, OPCODE's debug print).
 Compare the constant pools byte by byte before looking at scheduling: a wrong
 constant (0.0f for -2.0f) made one `lis` shared and showed as 12 instructions
 in another order (`TUnk7F07DB04::Unk7F07C420`).
+
+### Constants in `.sdata2` tell which file owns them
+
+`.sdata2` follows the link order, so a constant between two others belongs to
+their file or to one between them, even if only a later file reads it
+(`g_iSaveFileBytes`, read by `game/Unk7F0AA100`, is in `game/Unk7F0A9044`; with
+the range in the reader's file dtk stops on the order).
