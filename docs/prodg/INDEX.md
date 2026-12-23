@@ -16,7 +16,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 541 | 36.9 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1644 | 101.7 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 402 | 25.7 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1260 | 78.8 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1272 | 79.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1380 | 87.4 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 

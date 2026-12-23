@@ -636,17 +636,18 @@ TBOOL fn_7F07FF74(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TV
 {
     TVector4 vToPoint = a_rcPoint - a_rcStart;
     TVector4 vLine = a_rcEnd - a_rcStart;
-    TFLOAT fAlong = vLine.Unk7F299154(vToPoint);
+    TFLOAT fAlong = TVector4::DotProduct3(vLine, vToPoint);
     if (!(fAlong >= 0.0f))
         return TFALSE;
     TFLOAT fLength = vLine.Magnitude();
     fAlong /= fLength;
-    if (fAlong > fLength)
-        return TFALSE;
-    vLine.Divide(fLength);
-    TVector4 vOnLine = a_rcStart + vLine * fAlong;
-    a_rvOut = vOnLine;
-    return TTRUE;
+    if (!(fAlong > fLength)) {
+        vLine.Divide(fLength);
+        TVector4 vOnLine = a_rcStart + vLine * fAlong;
+        a_rvOut = vOnLine;
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 // The slope between two points.
@@ -781,6 +782,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
     lbl_801352B4->m_oBoxCollider.Collide(lbl_801352B4->m_oBoxCache, oBox, *m_pTree);
     if (lbl_801352B4->m_oBoxCollider.GetContactStatus()) {
         TUnk7F07F25CHits oHits;
+        TUnk7F07F25CHits &rHits = oHits;
         TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
         const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
         TVector4 vWorld;
@@ -788,8 +790,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             TUnk7F07F25CRecord aRecords[100];
             TVector4 vSide1;
             TVector4 vSide2;
-            TINT i;
-            for (i = 0; i < iNumFaces; i++) {
+            for (TINT i = 0; i < iNumFaces; i++) {
                 TINT iFace = pFaces[i];
                 aRecords[i].m_iGroup = pCollision->GetGroup(iFace);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[aRecords[i].m_iGroup];
@@ -802,40 +803,40 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
                 vSide2.Substract(*aRecords[i].m_apVertices[2], *aRecords[i].m_apVertices[0]);
                 aRecords[i].m_vNormal.CrossProduct(vSide1, vSide2);
                 aRecords[i].m_vNormal.Normalise();
-                aRecords[i].m_fUnk20 = aRecords[i].m_vNormal.Unk7F299154(vDirection);
+                aRecords[i].m_fUnk20 = TVector4::DotProduct3(aRecords[i].m_vNormal, vDirection);
             }
-            for (i = 0; i < iNumFaces; i++) {
-                if (aRecords[i].m_iGroup < 0 || aRecords[i].m_fUnk20 >= 0.0f)
+            for (TINT j = 0; j < iNumFaces; j++) {
+                if (aRecords[j].m_iGroup < 0 || aRecords[j].m_fUnk20 >= 0.0f)
                     continue;
                 if (a_pFunctor) {
                     TVector4 avCorners[3];
                     if (bMoved) {
-                        TMatrix44::TransformVectorBatched(avCorners, rMatrix, aRecords[i].m_apVertices, 3);
+                        TMatrix44::TransformVectorBatched(avCorners, rMatrix, aRecords[j].m_apVertices, 3);
                     } else {
-                        avCorners[0] = *aRecords[i].m_apVertices[0];
-                        avCorners[1] = *aRecords[i].m_apVertices[1];
-                        avCorners[2] = *aRecords[i].m_apVertices[2];
+                        avCorners[0] = *aRecords[j].m_apVertices[0];
+                        avCorners[1] = *aRecords[j].m_apVertices[1];
+                        avCorners[2] = *aRecords[j].m_apVertices[2];
                     }
                     if (bTurned) {
-                        TMatrix44::RotateVector(vWorld, rMatrix, aRecords[i].m_vNormal);
+                        TMatrix44::RotateVector(vWorld, rMatrix, aRecords[j].m_vNormal);
                         if (a_pFunctor->PreFilterSweptAABBPoly(vWorld, avCorners))
                             continue;
                     } else {
-                        if (a_pFunctor->PreFilterSweptAABBPoly(aRecords[i].m_vNormal, avCorners))
+                        if (a_pFunctor->PreFilterSweptAABBPoly(aRecords[j].m_vNormal, avCorners))
                             continue;
                     }
                 }
-                oHits.Push(aRecords[i]);
+                rHits.Push(aRecords[j]);
             }
         }
 
-        iNumFaces = oHits.Size();
+        iNumFaces = rHits.Size();
         if (iNumFaces <= 0)
             return TFALSE;
         TUnk7F07F25CRecord *pBest = TNULL;
         TBOOL bHit = TFALSE;
         for (TINT j = 0; j < iNumFaces; j++) {
-            TUnk7F07F25CRecord &rRecord = oHits.m_aItems[j];
+            TUnk7F07F25CRecord &rRecord = rHits.m_aItems[j];
             TFLOAT fOldTime = a_rfTime;
             if (fn_7F18F30C(vCenter, vHalfSize, vDirection, rRecord.m_apVertices, a_rfTime) && !(a_rfTime >= fOldTime)) {
                 bHit = TTRUE;
@@ -853,7 +854,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
                 a_rvNormal = pBest->m_vNormal;
             TVector4 vBottom = vCenter;
             vBottom.y += vHalfSize.y;
-            if (a_fMaxStep > 0.0f)
+            if (!(a_fMaxStep <= 0.0f))
                 fn_7F0801A0(pBest->m_apVertices, vBottom, a_fMaxStep, a_rfStep, vHalfSize);
             else
                 a_rfStep = -1.0f;
@@ -951,8 +952,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
 
         TUnk7F080D24Record oHit;
         TPlane oPlane;
-        TINT i;
-        for (i = 0; i < iCount; i++) {
+        for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->GetTriangle(iFace, oHit.m_apVertices);
             oPlane.Unk7F2948EC(oHit.m_apVertices[0]->AsVector3(), oHit.m_apVertices[1]->AsVector3(), oHit.m_apVertices[2]->AsVector3());
@@ -970,7 +970,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             }
             if (oHit.m_oPlane.AsVector4().Unk7F299154(vDirection) >= 0.0f)
                 continue;
-            oHit.m_fDistance = oHit.m_oPlane.GetDistance(vStart);
+            oHit.m_fDistance = TVector3::DotProduct(vStart.AsVector3(), oHit.m_oPlane.m_Normal) - oHit.m_oPlane.m_fDistance;
             oHits.Push(oHit);
         }
 
@@ -978,8 +978,8 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
         TFLOAT fNearest = g_fMaxFloat;
         TFLOAT fClosest = fNearest;
         iCount = oHits.Size();
-        for (i = 0; i < iCount; i++) {
-            TUnk7F080D24Record &rHit = oHits.m_aItems[i];
+        for (TINT j = 0; j < iCount; j++) {
+            TUnk7F080D24Record &rHit = oHits.m_aItems[j];
             TVector4 vFrom = vStart;
             TVector4 vHitNormal;
             vHitNormal.Set(rHit.m_oPlane.GetNormal());

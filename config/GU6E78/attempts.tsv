@@ -9332,3 +9332,6 @@ fn_7F0CB328	game/AProp	7F0CB328	claude	2026-12-23	matched	Written from the asm o
 Unk7F0CB45C__5AProp	game/AProp	7F0CB45C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 Unk7F0CB464__5AProp	game/AProp	7F0CB464	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 Unk7F0CB46C__5AProp	game/AProp	7F0CB46C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+fn_7F07FF74	game/Unk7F07DE98	7F07FF74	claude	2026-12-23	matched	Direct call against inline helper decides whether a local's address is kept in a register
+fn_7F080414	game/Unk7F07DE98	7F080414	claude	2026-12-23	matched	Direct call against inline helper decides whether a local's address is kept in a register
+fn_7F080D24	game/Unk7F07DE98	7F080D24	claude	2026-12-23	closer	578 vs 569 insns; see docs/units/Unk7F07DE98.md

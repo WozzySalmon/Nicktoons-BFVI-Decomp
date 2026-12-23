@@ -1258,3 +1258,15 @@ An inline with the flag as a parameter: `return (m_uiFlags & a_uiFlag) != 0;`.
 With `li 0; beq; li 1` instead, the inline has a local:
 `TBOOL b = TFALSE; if (m_uiFlags & f) b = TTRUE; return b;` (`AAIHint`).
 A constant flag in the same function needs neither.
+
+## Which locals keep their address in a register
+
+A call made directly from the function takes a local's address through a
+register that all its uses share. A call made inside an inline helper gets it
+as a constant, so it is formed again (`addi r4,r1,0x68`) at that call. When the
+original forms an address again that ours keeps (or the other way round),
+change the kind of call, not the variables: `a.Unk7F299154(b)` against
+`TVector4::DotProduct3(a, b)`. A list used through inline members shares one
+register only through a reference local (`Hits &rHits = oHits;`).
+TUnk7F07E208::Unk7F080414 (580 instructions) went from 295 differing to 0 with
+those two changes; fn_7F0CA0B8 with the first.
