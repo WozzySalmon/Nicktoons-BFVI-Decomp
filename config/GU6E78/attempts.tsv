@@ -10131,3 +10131,13 @@ CanObjectTrigger__11APropWalkToP7TObject	game/Unk7F130E24	7F1313A0	claude	2026-1
 GetNextPoint__11APropWalkToiiPi	game/Unk7F130E24	7F1313D8	claude	2026-12-23	matched	real class, from the asm
 FindPlayers__11APropWalkTo	game/Unk7F130E24	7F1314A8	claude	2026-12-23	matched	real class, from the asm
 StartPoint__11APropWalkToi	game/Unk7F130E24	7F131558	claude	2026-12-23	matched	real class, from the asm
+__10ATurretBob	game/Unk7F118F90	7F119000	claude	2026-12-23	matched	real class, from the asm
+_._10ATurretBob	game/Unk7F118F90	7F119068	claude	2026-12-23	matched	real class, from the asm
+GetModelName__10ATurretBob	game/Unk7F118F90	7F1190C0	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C27F4__10ATurretBob	game/Unk7F118F90	7F119134	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C29C0__10ATurretBobi	game/Unk7F118F90	7F119194	claude	2026-12-23	matched	real class, from the asm
+Unk7F0C29BC__10ATurretBobi	game/Unk7F118F90	7F1191D8	claude	2026-12-23	matched	real class, from the asm
+HandleEntityIO__10ATurretBobP11ABaseEntityRC15AEntityIOPacket	game/Unk7F118F90	7F119288	claude	2026-12-23	matched	real class, from the asm
+IsLeavePressed__10ATurretBob	game/Unk7F118F90	7F11932C	claude	2026-12-23	matched	real class, from the asm
+IsSquirtPressed__10ATurretBob	game/Unk7F118F90	7F119358	claude	2026-12-23	matched	real class, from the asm
+ReadStick__10ATurretBobR8TVector4	game/Unk7F118F90	7F1193D4	claude	2026-12-23	matched	real class, from the asm

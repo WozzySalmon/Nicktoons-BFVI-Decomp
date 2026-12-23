@@ -41,14 +41,20 @@ public:
     void Unk7F00A464();
     void Unk7F00A0E4();
 
+    struct TUnk138 {
+        TUINT32 m_uiUnk0;
+        TUINT32 m_uiUnk4;
+    };
+
+    // The stick of a controller, and whether one of its buttons is down.
+    void Unk7F00A8B8(TVector2 *a_pOut, TUnk138 *a_pController) __asm__("fn_7F00A8B8");
+    TBOOL Unk7F00A8F8(TINT a_iButton, TUnk138 *a_pController) __asm__("fn_7F00A8F8");
+
     TINT m_iUnk0;
     TUnk80135098Slot m_aUnk4[2];
     TUnk801350A0 m_aUnk14;
     TINT m_iUnk134;
-    struct TUnk138 {
-        TUINT32 m_uiUnk0;
-        TUINT32 m_uiUnk4;
-    } m_oUnk138;
+    TUnk138 m_oUnk138;
     TUINT8 m_aUnk140[0x4];
     TINT m_iUnk144;
     TINT m_aUnk148[2];

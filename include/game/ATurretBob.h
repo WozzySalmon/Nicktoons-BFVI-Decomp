@@ -1,0 +1,76 @@
+#ifndef GAME_ATURRETBOB_H
+#define GAME_ATURRETBOB_H
+
+#include "game/AVisibleEntity.h"
+#include "game/TUnk80135098.h"
+
+class ACharEntity;
+class TUnk7F119B44;
+
+// The data of ATurretBob.
+struct ATurretBobData {
+    TUINT8 m_aUnk00[0x4];
+    TFLOAT m_fUnk04;       // 0x04: for its bubbles, like the ones at 0x8, 0x20 and 0x24
+    TFLOAT m_fUnk08;       // 0x08
+    TFLOAT m_fMaxTurnSpeed; // 0x0C
+    TFLOAT m_fMinTurnSpeed; // 0x10
+    TFLOAT m_fMinAngle;    // 0x14: below it, it doesn't turn
+    TFLOAT m_fAcceleration; // 0x18
+    TFLOAT m_fDeceleration; // 0x1C
+    TINT m_iUnk20;         // 0x20
+    TINT m_iUnk24;         // 0x24
+};
+
+// What packet 28 tells it.
+struct ATurretBobStart {
+    TUINT8 m_aUnk00[0x4];
+    TFLOAT m_fPitch;                     // 0x4
+    TUnk80135098::TUnk138 m_oController; // 0x8
+};
+
+// SpongeBob as a turret that squirts bubbles (0x140 bytes). Code in
+// game/Unk7F118F90.cpp.
+class ATurretBob : public AVisibleEntity {
+    TDECLARE_CLASS();
+
+public:
+    enum STATE {
+        STATE_Start,
+        STATE_Idle,
+        STATE_Squirt,
+        STATE_End,
+        STATE_Hidden,
+        STATE_Thrown // until the player is on the ground
+    };
+
+    ATurretBob();
+    virtual ~ATurretBob();
+
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F0C211C();
+    virtual void Unk7F0C27F4();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void Unk7F0C29BC(TINT a_iState);
+    virtual void Unk7F0C29C0(TINT a_iState);
+    virtual const TCHAR *GetModelName();
+
+    // Its controller's buttons.
+    TBOOL IsLeavePressed();
+    TBOOL IsSquirtPressed();
+    // Adds where the stick points, seen from the camera, to a_rvDirection.
+    TBOOL ReadStick(TVector4 &a_rvDirection);
+
+    ATurretBobData *GetData() const TSTRIPPED;
+
+    ACharEntity *m_pPlayer;              // 0x120
+    TUnk7F119B44 *m_pBubbles;            // 0x124
+    TINT m_iNozzleNode;                  // 0x128
+    TUnk80135098Controller m_oController; // 0x12C
+    TFLOAT m_fPitch;                     // 0x134
+    TFLOAT m_fTurnSpeed;                 // 0x138
+    TBOOL m_bIgnoreLeave;                // 0x13C: until the button is let go
+};
+
+inline ATurretBobData *ATurretBob::GetData() const { return (ATurretBobData *)GetTypeData(); }
+
+#endif

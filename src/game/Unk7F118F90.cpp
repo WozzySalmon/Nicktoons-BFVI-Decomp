@@ -1,27 +1,212 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class ATurretBob: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F118F90-0x7F119B44: ATurretBob, SpongeBob as a turret.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/AVisibleEntity.h"
+#include "game/ACharEntity.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityIOPacket.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/ATurretBob.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F119B44.h"
+#include "game/TUnk80135134.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TVector2.h"
+#include "toshi/TVector3.h"
 
-class ATurretBob {
-    TDECLARE_CLASS();
+extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
-public:
-    ATurretBob() __asm__("fn_7F119000");
+TDEFINE_CLASS(ATurretBob, AVisibleEntity, 0x10000, 16);
 
-    TUINT8 m_aUnk[0x13c];
-};
+ATurretBob::ATurretBob()
+    : m_pBubbles(TNULL), m_iNozzleNode(-1), m_fPitch(0.0f), m_fTurnSpeed(0.0f)
+{
+}
 
-TClass *ATurretBob::GetClass() const { return &ms_oClass; }
-TObject *ATurretBob::CreateTObject() { return (TObject *)new ATurretBob(); }
-TObject *ATurretBob::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATurretBob(); }
-void ATurretBob::InitialiseClass() {}
-void ATurretBob::DeinitialiseClass() {}
-TClass ATurretBob::ms_oClass("ATurretBob", &AVisibleEntity::ms_oClass, ATurretBob::CreateTObject, ATurretBob::CreateTObjectInPlace,
-                       ATurretBob::InitialiseClass, ATurretBob::DeinitialiseClass, 0x10000,
-                       sizeof(ATurretBob), 16);
+ATurretBob::~ATurretBob()
+{
+    delete m_pBubbles;
+}
+
+const TCHAR *ATurretBob::GetModelName() { return "bobsquirt.trb"; }
+
+void ATurretBob::Unk7F0C211C()
+{
+    m_pBubbles = new TUnk7F119B44(this, GetData()->m_fUnk04, GetData()->m_fUnk08, GetData()->m_iUnk20, GetData()->m_iUnk24);
+    AVisibleEntity::Unk7F0C211C();
+}
+
+void ATurretBob::Unk7F0C27F4()
+{
+    m_iNozzleNode = Unk7F0C2918()->m_pModelInstance->GetNode("nozzle");
+    SetState(STATE_Hidden);
+}
+
+void ATurretBob::Unk7F0C29C0(TINT a_iState)
+{
+    if (a_iState == STATE_Hidden)
+        Unk7F0C2808(TFALSE);
+}
+
+void ATurretBob::Unk7F0C29BC(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Squirt:
+        m_pBubbles->Unk7F11A31C();
+        break;
+    case STATE_End:
+    case STATE_Thrown:
+        m_pPlayer->HandleEntityIO(this, AEntityIOPacket(30, TNULL));
+        break;
+    case STATE_Hidden:
+        Unk7F0C2808(TTRUE);
+        break;
+    }
+}
+
+void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    switch (a_rcPacket.m_iUnk0) {
+    case 28: {
+        m_pPlayer = (ACharEntity *)a_pCaller;
+        ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pUnk4;
+        m_fPitch = pStart->m_fPitch;
+        m_oController = pStart->m_oController;
+        SetState(STATE_Start);
+        m_bIgnoreLeave = TTRUE;
+        break;
+    }
+    case 30:
+        SetState(STATE_Hidden);
+        break;
+    case 29:
+        SetState(STATE_Thrown);
+        break;
+    }
+}
+
+TBOOL ATurretBob::IsLeavePressed()
+{
+    return lbl_80135098->Unk7F00A8F8(15, &m_oController);
+}
+
+TBOOL ATurretBob::IsSquirtPressed()
+{
+    TBOOL bResult = TFALSE;
+    if (lbl_80135098->Unk7F00A8F8(13, &m_oController) || lbl_80135098->Unk7F00A8F8(14, &m_oController) ||
+        lbl_80135098->Unk7F00A8F8(12, &m_oController))
+        bResult = TTRUE;
+    return bResult;
+}
+
+TBOOL ATurretBob::ReadStick(TVector4 &a_rvDirection)
+{
+    TBOOL bResult;
+    TVector2 vStick;
+    lbl_80135098->Unk7F00A8B8(&vStick, &m_oController);
+    if (vStick.x * vStick.x + vStick.y * vStick.y >= g_fEpsilon) {
+        TVector3 vForward = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector3(BASISVECTOR_FORWARD);
+        TVector3 vRight = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector3(BASISVECTOR_RIGHT);
+        vRight.y = 0.0f;
+        vForward.y = 0.0f;
+        vForward.Normalize();
+        vRight.Normalize();
+        a_rvDirection.x = a_rvDirection.x + vRight.x * vStick.x + vForward.x * vStick.y;
+        a_rvDirection.z = a_rvDirection.z + vRight.z * vStick.x + vForward.z * vStick.y;
+        a_rvDirection.NormaliseXZ();
+        bResult = TTRUE;
+    } else {
+        bResult = TFALSE;
+    }
+    return bResult;
+}
+
+void ATurretBob::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AVisibleEntity::Unk7F0C210C(a_fDeltaTime);
+    m_pBubbles->Unk7F11A328(a_fDeltaTime);
+    switch (m_iUnk0C) {
+    case STATE_Idle:
+        if (IsLeavePressed() == TTRUE) {
+            if (!m_bIgnoreLeave) {
+                SetState(STATE_End);
+                break;
+            }
+        } else {
+            m_bIgnoreLeave = TFALSE;
+        }
+    case STATE_Squirt: {
+        if (IsSquirtPressed() == TTRUE)
+            SetState(STATE_Squirt);
+        else
+            SetState(STATE_Idle);
+        if (m_iUnk0C == STATE_Squirt) {
+            TMatrix44 oNozzle;
+            Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iNozzleNode, &oNozzle);
+            TMatrix44 oMatrix = GetTransform();
+            oMatrix.Unk7F293218(m_fPitch);
+            TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+            vDirection.w = 1.0f;
+            m_pBubbles->Unk7F119C9C(oNozzle.GetTranslation(), vDirection);
+        }
+        TVector4 vDirection = TVector4::VEC_ZERO;
+        if (ReadStick(vDirection) == TTRUE) {
+            TVector4 vFacing = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+            TMatrix44 oMatrix = GetTransform();
+            vFacing.w = 1.0f;
+            TFLOAT fAngle = TMath::AngleBetweenXZ(vFacing, vDirection);
+            if (TMath::Abs(fAngle) > 0.08f && m_fTurnSpeed < GetData()->m_fMaxTurnSpeed)
+                m_fTurnSpeed += GetData()->m_fAcceleration * a_fDeltaTime;
+            else if (TMath::Abs(fAngle) <= 0.3f && m_fTurnSpeed > GetData()->m_fMinTurnSpeed)
+                m_fTurnSpeed -= GetData()->m_fDeceleration * a_fDeltaTime;
+            if (m_fTurnSpeed < GetData()->m_fMinTurnSpeed)
+                m_fTurnSpeed = GetData()->m_fMinTurnSpeed;
+            if (m_fTurnSpeed > GetData()->m_fMaxTurnSpeed)
+                m_fTurnSpeed = GetData()->m_fMaxTurnSpeed;
+            if (fAngle > GetData()->m_fMinAngle) {
+                TFLOAT fTurn = g_fPi * m_fTurnSpeed * a_fDeltaTime;
+                if (fTurn > fAngle)
+                    fTurn = fAngle;
+                oMatrix.RotateY(fTurn);
+                Unk7F0C289C(oMatrix);
+                m_pPlayer->Unk7F0C289C(oMatrix);
+                m_pPlayer->GetMotor()->SetFacing(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
+            } else if (fAngle < -GetData()->m_fMinAngle) {
+                TFLOAT fTurn = -g_fPi * m_fTurnSpeed * a_fDeltaTime;
+                if (fTurn < fAngle)
+                    fTurn = fAngle;
+                oMatrix.RotateY(fTurn);
+                Unk7F0C289C(oMatrix);
+                m_pPlayer->Unk7F0C289C(oMatrix);
+                m_pPlayer->GetMotor()->SetFacing(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
+            } else {
+                m_fTurnSpeed = 0.0f;
+            }
+        }
+        break;
+    }
+    case STATE_Start:
+        if (GetTimeInState() > Unk7F0C2920()->Unk7F162534(STATE_Start))
+            SetState(STATE_Idle);
+        break;
+    case STATE_End:
+        if (GetTimeInState() > Unk7F0C2920()->Unk7F162534(STATE_End))
+            SetState(STATE_Hidden);
+        break;
+    case STATE_Thrown:
+        if (m_pPlayer->GetMotor()->IsOnGround(0.3f) == TTRUE && m_pPlayer->GetMotor()->GetVelocity().y >= -g_fEpsilon)
+            SetState(STATE_Hidden);
+        break;
+    case STATE_Hidden:
+        break;
+    }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ATurretBob_Stripped()
+{
+    return -1.0f;
+}
