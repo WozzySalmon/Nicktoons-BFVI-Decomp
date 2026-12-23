@@ -1042,6 +1042,7 @@ game/Unk7F067F80.cpp:
 game/Unk7F068314.cpp:
 	.vmtext     start:0x7F068314 end:0x7F068F84
 	.rodata     start:0x80050F98 end:0x800510B8
+	.sdata      start:0x80135238 end:0x8013523C
 
 game/Unk7F068F84.cpp:
 	.vmtext     start:0x7F068F84 end:0x7F0691A0
@@ -1058,6 +1059,7 @@ game/Unk7F0694B0.cpp:
 game/Unk7F0697A0.cpp:
 	.vmtext     start:0x7F0697A0 end:0x7F069934
 	.rodata     start:0x800512F0 end:0x80051460
+	.sdata      start:0x8013523C end:0x80135240
 
 game/Unk7F069934.cpp:
 	.vmtext     start:0x7F069934 end:0x7F069CF4
