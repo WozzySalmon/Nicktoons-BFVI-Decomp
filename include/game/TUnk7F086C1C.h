@@ -60,7 +60,16 @@ public:
     void Unk7F08C1B0() __asm__("fn_7F08C1B0");
     void Unk7F088314() __asm__("fn_7F088314");
 
-    TUINT8 m_aUnk00[0x3D8];
+    // The name of a level.
+    const TWCHAR *GetLevelName(TINT a_iLevel) __asm__("fn_7F088E10");
+    // How much is done and found in a game.
+    TINT GetNumDone(const TUnk7F0A7A5C &a_rcGame) __asm__("fn_7F08B4D8");
+    TINT GetNumFound(const TUnk7F0A7A5C &a_rcGame) __asm__("fn_7F08B51C");
+    TINT GetNumToDo() const { return *m_piUnk144; }
+
+    TUINT8 m_aUnk00[0x144];
+    TINT *m_piUnk144; // 0x144
+    TUINT8 m_aUnk148[0x3D8 - 0x148];
     TINT m_iUnk3D8; // 0x3D8: the bonus level
     TUINT8 m_aUnk3DC[0x42C - 0x3DC];
     TINT m_iUnk42C; // 0x42C: 1 in a level

@@ -4,8 +4,10 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "game/TUnkStateMgr.h"
+#include "game/TUnk7F086C1C.h"
 #include "game/TUnk80135098.h"
 #include "game/ABaseMenuState.h"
+#include "game/TUnk80135224.h"
 
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -15,39 +17,8 @@ void fn_7F08A7E8(void *a_pUnk, TINT a_iArg) __asm__("fn_7F08A7E8");
 void fn_7F08826C(void *a_pUnk) __asm__("fn_7F08826C");
 void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__12TUnk7F05023Cii");
 
-struct TUnk7F065C84 {
-    TUINT8 m_aUnk00[0x4];
-    TUINT8 m_oUnk04[0x30];
-    TUINT8 m_oUnk34[0xd8];
-    TUINT8 m_oUnk10C[0x268];
-    TUINT8 m_oUnk374[0x78];
-    TUINT8 m_oUnk3EC[0x194];
-    TUINT8 m_oUnk580[0x10];
-};
-
-struct TUnk7F065C84Holder {
-    TUINT8 m_aUnk00[0x58];
-    TUnk7F065C84 *m_pUnk58;
-};
-
-struct TUnk7F086C1C {
-    TUINT8 m_aUnk00[0x494];
-    TINT m_iUnk494;
-};
-
-extern TUnk7F065C84Holder *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-
-class TUnk7F06UI {
-public:
-    void Unk7F06BA6C(void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BA6C");
-    void Unk7F06B9DC(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06B9DC");
-    void Unk7F06C580(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-    void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
-
-    TUINT8 m_aUnk[0x264];
-};
 
 class AInGameQuitState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -76,17 +47,17 @@ AInGameQuitState::~AInGameQuitState() {}
 
 void AInGameQuitState::OnInsertion()
 {
-    void *p1 = T2Locale::ms_pSingleton->GetString(0x2f);
-    void *p2 = T2Locale::ms_pSingleton->GetString(0x30);
-    void *p3 = T2Locale::ms_pSingleton->GetString(0x31);
-    void *p4 = T2Locale::ms_pSingleton->GetString(0x32);
+    const TWCHAR *p1 = T2Locale::ms_pSingleton->GetString(0x2f);
+    const TWCHAR *p2 = T2Locale::ms_pSingleton->GetString(0x30);
+    const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(0x31);
+    const TWCHAR *p4 = T2Locale::ms_pSingleton->GetString(0x32);
 
-    m_oUnk2C.Unk7F06BA6C(p1, lbl_80135224->m_pUnk58->m_oUnk34);
-    m_oUnk2C.Unk7F06BA6C(p2, lbl_80135224->m_pUnk58->m_oUnk04);
-    m_oUnk2C.Unk7F06B9DC(p3, lbl_80135224->m_pUnk58->m_oUnk374, lbl_80135224->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06B9DC(p4, lbl_80135224->m_pUnk58->m_oUnk374, lbl_80135224->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06C580(lbl_80135224->m_pUnk58->m_oUnk374, lbl_80135224->m_pUnk58->m_oUnk3EC, lbl_80135224->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Unk7F06BD38(1);
+    m_oUnk2C.AddText(p1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(p2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oUnk2C.AddButton(p3, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(p4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(1);
     ABaseMenuState::OnInsertion();
 }
 

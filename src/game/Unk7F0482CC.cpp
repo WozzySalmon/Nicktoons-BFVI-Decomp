@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/TUnk7F070B68.h"
 #include "game/T2GUIFont.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F071B74.h"
@@ -9,19 +10,6 @@
 #include "game/TUnk80135224.h"
 
 // A stack of pages (0x36C bytes).
-class TUnk7F070B68 : public TUnk7F18BD34 {
-public:
-    TUnk7F070B68() __asm__("fn_7F070B68");
-    virtual ~TUnk7F070B68();
-
-    void Unk7F070EF8(TINT a_iValue);
-    TUnk7F18BD34 *Unk7F070F00(TINT a_iIndex) __asm__("Unk7F070F00__12TUnk7F070B68i");
-
-    TUINT8 m_aUnk54[0x2B0];
-    TINT m_iUnk304; // 0x304
-    TUINT8 m_aUnk308[0x64];
-};
-
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
@@ -64,7 +52,7 @@ ACollectiblesMenuState::~ACollectiblesMenuState() {}
 
 TBOOL ACollectiblesMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_oPages.m_iUnk304 == 1)
+    if (m_oPages.m_bClosed == 1)
         return TTRUE;
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }
@@ -85,9 +73,9 @@ void ACollectiblesMenuState::OnInsertion()
     m_oText3.ShowText(wszScreen3, TTRUE);
     m_oText4.SetFont(pFont, pFont->GetTextWidth(wszScreen4, 1.0f));
     m_oText4.ShowText(wszScreen4, TTRUE);
-    m_oPages.Unk7F070EF8(2);
-    m_oPages.Unk7F070F00(0)->AddChildTail(&m_oText1);
-    m_oPages.Unk7F070F00(1)->AddChildTail(&m_oText2);
+    m_oPages.SetNumPages(2);
+    m_oPages.GetPage(0)->AddChildTail(&m_oText1);
+    m_oPages.GetPage(1)->AddChildTail(&m_oText2);
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPages);
 }
 

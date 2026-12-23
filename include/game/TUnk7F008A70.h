@@ -57,6 +57,9 @@ struct TUnk7F009764Comparator {
     }
 };
 
+// How long a button is held until it counts again.
+extern const TFLOAT g_fRepeatTime __asm__("lbl_80136AB0");
+
 // The actions a menu waits for, with each one's buttons for each controller
 // (0x20 bytes). Code in game/TUnk7F008A70.cpp and game/Unk7F00976C.cpp.
 class TUnk7F008A70 {

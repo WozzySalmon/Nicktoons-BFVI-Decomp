@@ -1,22 +1,11 @@
 #ifndef GAME_TUNK7F07347C_H
 #define GAME_TUNK7F07347C_H
 
+#include "game/GUIStyles.h"
 #include "game/TUnk7F18BD34.h"
 
 class TUnk7F18D968;
 struct T2GUITextureSection;
-
-// How a framed box looks (0x78 bytes).
-struct TUnk7F07347CStyle {
-    const TCHAR *m_aszSections[8];      // 0x0: the four sides and the four corners
-    const TCHAR *m_aszSmallSections[4]; // 0x20: the sides of a box that isn't wide
-    TINT m_aiAnchors[8];                // 0x30
-    TFLOAT m_fOffsetX;                  // 0x50
-    TFLOAT m_fOffsetY;                  // 0x54
-    TFLOAT m_fBorder;                   // 0x58: the filling's distance from the edges
-    TFLOAT m_afColour[3];               // 0x5C
-    TFLOAT m_afFillColour[4];           // 0x68
-};
 
 // A box with a frame (0xD8 bytes; TUnk7F21A4EC in Nicktoons Unite!). Code in
 // game/Unk7F07347C.cpp.

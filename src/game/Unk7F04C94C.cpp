@@ -35,10 +35,10 @@ AEndOfGameState::~AEndOfGameState() {}
 
 void AEndOfGameState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x76), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x77), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.AddText(T2Locale::ms_pSingleton->GetString(0x76), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(T2Locale::ms_pSingleton->GetString(0x77), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -58,7 +58,7 @@ void AEndOfGameState::OnActivate()
 TBOOL AEndOfGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15CC.Unk7F008E50(a_fDeltaTime);
-    if (m_oUnk2C.m_iUnk25C == 3 && m_oUnk15CC.Unk7F0097D0(1))
+    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open && m_oUnk15CC.Unk7F0097D0(1))
         Unk7F044C88(0);
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

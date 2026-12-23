@@ -150,10 +150,10 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.AddText(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    TUnk7F06B4D4Style *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
+    m_oUnk2C.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
     m_oUnk2C.GetDimensions(fWidth, fHeight);
@@ -161,9 +161,9 @@ void ABonusLevelSucceedTimeMenuState::OnInsertion()
     TFLOAT fBoxHeight;
     m_oBox.GetDimensions(fBoxWidth, fBoxHeight);
     TFLOAT fNewWidth = fWidth;
-    if (fBoxWidth > fWidth - pBox->m_fUnk0C)
-        fNewWidth = fBoxWidth + pBox->m_fUnk0C;
-    m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
+    if (fBoxWidth > fWidth - pBox->m_fMargin)
+        fNewWidth = fBoxWidth + pBox->m_fMargin;
+    m_oUnk2C.SetDimensions(fNewWidth, fHeight);
     ABaseMenuState::OnInsertion();
 }
 
@@ -179,7 +179,7 @@ void ABonusLevelSucceedTimeMenuState::OnRemoval()
 
 void ABonusLevelSucceedTimeMenuState::OnActivate()
 {
-    m_oUnk2C.m_pUnkB0->AddChildTail(&m_oBox);
+    m_oUnk2C.m_pContent->AddChildTail(&m_oBox);
     if (lbl_8013558C->m_oUnk04.Size() > 1) {
         for (TINT i = 0; i < NUM_ELEMENTS; i++)
             m_oBox.AddChildTail(m_apElements[i]);
@@ -208,7 +208,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         Unk7F044C88(0);
     } else {
         m_oInput.Unk7F008E50(a_fDeltaTime);
-        if (m_oUnk2C.m_iUnk25C == 3) {
+        if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
             TUnk7F009830Result oResult = m_oInput.Unk7F009830(1);
             TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
             if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {

@@ -1,13 +1,11 @@
 // A text that can fade and change its size.
 #include <new>
 #include "toshi/TMemory.h"
+#include "game/GUICommon.h"
 #include "game/TUnk7F0664BC.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk80135224.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F071B74_Stripped() { return 0.0f; }
 
 TUnk7F071B74::TUnk7F071B74()
 {

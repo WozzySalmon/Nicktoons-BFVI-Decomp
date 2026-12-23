@@ -46,13 +46,13 @@ ABaseMenuState::~ABaseMenuState() {}
 
 TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk2C.Unk7F06CBE0() == TTRUE)
-        m_iUnk159C = m_oUnk2C.GetUnk140();
+    if (m_oUnk2C.IsPressed() == TTRUE)
+        m_iUnk159C = m_oUnk2C.GetPressed();
     if (m_iUnk159C > -1)
         return TTRUE;
     m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0)) {
-        m_oUnk2C.Unk7F06C534();
+        m_oUnk2C.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -62,7 +62,7 @@ void ABaseMenuState::OnInsertion()
 {
     m_oUnk2C.RemoveSelf();
     TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk2C);
-    m_oUnk2C.Unk7F06C698(2);
+    m_oUnk2C.SetState(2);
     AGameState::OnInsertion();
 }
 
@@ -77,7 +77,7 @@ void ABaseMenuState::OnRemoval()
     m_oUnk290.Dismiss();
     if (lbl_801351B8 == TTRUE)
         lbl_800CB640.RemoveSelf();
-    m_oUnk2C.Unk7F06B6B4();
+    m_oUnk2C.RemoveAll();
     AGameState::OnRemoval();
 }
 

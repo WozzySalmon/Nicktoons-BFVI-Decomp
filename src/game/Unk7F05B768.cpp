@@ -5,6 +5,9 @@
 #include "toshi/T2DynamicVector.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F06F588.h"
+#include "game/TUnk7F071B74.h"
+#include "game/TUnk7F07347C.h"
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F021D00.h"
 #include "game/TUnk7F05CF2C.h"
@@ -57,28 +60,6 @@ void TUnk7F05CFEC::fn_7F05D2B0(TINT a_iArg)
     }
 }
 
-class TUnk7F071C4C : public TUnk7F18BD34 {
-public:
-    void Unk7F071E48(void *a_pStr, TINT a_iFlag) __asm__("ShowText__12TUnk7F071B74PCUsi");
-
-    TUINT8 m_aUnk54[0x10];
-    void *m_pUnk64;
-    TUINT8 m_aUnk68[0xC];
-    TINT m_iUnk74;
-    TUINT8 m_aUnk78[0x174 - 0x78];
-};
-
-class TUnk7F06F588 : public TUnk7F18BD34 {
-public:
-    void fn_7F06F738(TUnk7F071C4C *a_pObj) __asm__("fn_7F06F738");
-    TUINT8 m_aUnk54[0x74 - 0x54];
-};
-
-class TUnk7F07347C : public TUnk7F18BD34 {
-public:
-    TUINT8 m_aUnk54[0xd8 - 0x54];
-};
-
 class TUnk7F16FE6C {
 public:
     void Unk7F16FE6C(const TWCHAR *a_pStr, TINT a_iFlag) __asm__("String16Copy__14TStringManagerPUsPCUsi");
@@ -88,12 +69,12 @@ public:
 
 struct TUnk7F05ECD4Item {
     TINT m_iUnk00;
-    TUnk7F071C4C m_oUnk04;
+    TUnk7F071B74 m_oUnk04;
     TUnk7F16FE6C m_oUnk178;
 };
 
 struct TUnk7F05ECD4Elem {
-    TUnk7F071C4C m_oUnk00;
+    TUnk7F071B74 m_oUnk00;
     TUINT8 m_aUnk174[4];
 };
 
@@ -113,7 +94,7 @@ public:
     TUnk7F06F588 m_oUnkF18;
     TUnk7F06F588 m_oUnkF8C;
     TUnk7F07347C m_oUnk1000;
-    TUnk7F071C4C m_oUnk10D8;
+    TUnk7F071B74 m_oUnk10D8;
     TINT m_iUnk124C;
     TINT m_iUnk1250;
     TINT m_iUnk1254;
@@ -123,10 +104,10 @@ class TUnk7F05DADC : public TUnk7F18BD34 {
 public:
     void fn_7F05DC3C() __asm__("fn_7F05DC3C");
     TUnk7F0703CC m_oUnk54;
-    TUnk7F071C4C m_oUnk1C0;
-    TUnk7F071C4C m_oUnk334;
-    TUnk7F071C4C m_oUnk4A8;
-    TUnk7F071C4C m_oUnk61C;
+    TUnk7F071B74 m_oUnk1C0;
+    TUnk7F071B74 m_oUnk334;
+    TUnk7F071B74 m_oUnk4A8;
+    TUnk7F071B74 m_oUnk61C;
     TUnk7F18BD34 m_oUnk790;
 };
 
@@ -243,31 +224,31 @@ void TUnk7F05ECD4::fn_7F05EFB0()
 
 void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)
 {
-    TUnk7F071C4C *pObj = &m_oUnk10D8;
+    TUnk7F071B74 *pObj = &m_oUnk10D8;
     TUnk7F06Res *pRes = lbl_80135224->m_pUnk58;
     TINT iTextId = lbl_801350EC->Unk7F021D90(a_iIndex);
-    void *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-    pObj->Unk7F071E48(pText, 1);
+    const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
+    pObj->ShowText(pText, 1);
     m_oUnk1000.AddChildTail(pObj);
     pObj->m_fWidth = pRes->m_fUnk720;
-    pObj->m_iUnk74 = 1;
+    pObj->m_bDimensionsDirty = TTRUE;
 }
 
 void TUnk7F05DADC::fn_7F05DC3C()
 {
-    void *p1 = T2Locale::ms_pSingleton->GetString(0x16d);
-    void *p2 = T2Locale::ms_pSingleton->GetString(0x16e);
-    void *p3 = T2Locale::ms_pSingleton->GetString(0x16f);
-    m_oUnk1C0.Unk7F071E48(p1, 1);
-    m_oUnk4A8.Unk7F071E48(p2, 1);
-    m_oUnk61C.Unk7F071E48(p3, 1);
+    const TWCHAR *p1 = T2Locale::ms_pSingleton->GetString(0x16d);
+    const TWCHAR *p2 = T2Locale::ms_pSingleton->GetString(0x16e);
+    const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(0x16f);
+    m_oUnk1C0.ShowText(p1, 1);
+    m_oUnk4A8.ShowText(p2, 1);
+    m_oUnk61C.ShowText(p3, 1);
 }
 
 void TUnk7F05ECD4::fn_7F05EA9C()
 {
     for (TINT i = 0; i < 5; i++) {
-        m_oUnkF18.fn_7F06F738(&m_aUnk54[i].m_oUnk04);
-        m_oUnkF8C.fn_7F06F738(&m_aUnk7C0[i].m_oUnk00);
+        m_oUnkF18.RemoveElement(&m_aUnk54[i].m_oUnk04);
+        m_oUnkF8C.RemoveElement(&m_aUnk7C0[i].m_oUnk00);
     }
     m_oUnkF18.RemoveSelf();
     m_oUnkF8C.RemoveSelf();
@@ -361,7 +342,7 @@ public:
 class TUnk7F062D2C : public TUnk7F18BD34 {
 public:
     void fn_7F062D2C(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F062D2C");
-    void fn_7F06F6F0(TUnk7F062698 *a_pItem, TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F06F6F0");
+    void fn_7F06F6F0(TUnk7F062698 *a_pItem, TINT a_iArg1, TINT a_iArg2) __asm__("AddElement__12TUnk7F06F588P12TUnk7F18BD34ii");
 
     TUINT8 m_aUnk54[8];
     TINT m_iUnk5C;

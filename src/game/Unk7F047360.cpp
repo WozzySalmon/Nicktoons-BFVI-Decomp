@@ -7,7 +7,7 @@
 #include "game/SaveLoadSKU.h"
 #include "game/SoundFunctions.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F06E174.h"
 #include "game/TUnk7F0A7C60.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
@@ -70,44 +70,44 @@ AAudioSettingsMenuState::~AAudioSettingsMenuState() {}
 
 void AAudioSettingsMenuState::OnInsertion()
 {
-    void *pTitle = T2Locale::ms_pSingleton->GetString(0x1f);
-    void *pMode = T2Locale::ms_pSingleton->GetString(0x23);
-    void *pSubtitles = T2Locale::ms_pSingleton->GetString(0x24);
-    void *pVolume1 = T2Locale::ms_pSingleton->GetString(0x25);
-    void *pVolume2 = T2Locale::ms_pSingleton->GetString(0x26);
-    void *pVolume3 = T2Locale::ms_pSingleton->GetString(0x27);
-    void *pMode0 = T2Locale::ms_pSingleton->GetString(0x3a);
-    void *pMode1 = T2Locale::ms_pSingleton->GetString(0x3b);
-    void *apSubtitles[3];
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1f);
+    const TWCHAR *pMode = T2Locale::ms_pSingleton->GetString(0x23);
+    const TWCHAR *pSubtitles = T2Locale::ms_pSingleton->GetString(0x24);
+    const TWCHAR *pVolume1 = T2Locale::ms_pSingleton->GetString(0x25);
+    const TWCHAR *pVolume2 = T2Locale::ms_pSingleton->GetString(0x26);
+    const TWCHAR *pVolume3 = T2Locale::ms_pSingleton->GetString(0x27);
+    const TWCHAR *pMode0 = T2Locale::ms_pSingleton->GetString(0x3a);
+    const TWCHAR *pMode1 = T2Locale::ms_pSingleton->GetString(0x3b);
+    const TWCHAR *apSubtitles[3];
     apSubtitles[0] = T2Locale::ms_pSingleton->GetString(0x3d);
     apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
     apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
 
-    m_pModeItem = m_oUnk2C.Unk7F06BB7C(pMode, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pModeItem->Unk7F06E0A4(pMode0, TTRUE);
-    m_pModeItem->Unk7F06E0A4(pMode1, TTRUE);
+    m_pModeItem = m_oUnk2C.AddChoice(pMode, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk1E4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pModeItem->AddValue(pMode0, TTRUE);
+    m_pModeItem->AddValue(pMode1, TTRUE);
     TINT iMode = fn_7F015FEC();
-    m_pModeItem->m_oUnk4BC.Unk7F06B25C(iMode);
+    m_pModeItem->m_oValues.Choose(iMode);
 
-    m_pSubtitlesItem = m_oUnk2C.Unk7F06BB7C(pSubtitles, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[0], TTRUE);
-    m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[1], TTRUE);
-    m_pSubtitlesItem->Unk7F06E0A4(apSubtitles[2], TTRUE);
-    m_pSubtitlesItem->m_oUnk4BC.Unk7F06B25C(g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF);
+    m_pSubtitlesItem = m_oUnk2C.AddChoice(pSubtitles, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk1E4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pSubtitlesItem->AddValue(apSubtitles[0], TTRUE);
+    m_pSubtitlesItem->AddValue(apSubtitles[1], TTRUE);
+    m_pSubtitlesItem->AddValue(apSubtitles[2], TTRUE);
+    m_pSubtitlesItem->m_oValues.Choose(g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF);
 
-    m_pVolumeItem1 = m_oUnk2C.Unk7F06BAE8(pVolume1, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk56C, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk5C0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pVolumeItem1->m_oUnk4C0.SetValue(m_fOldVolume1);
+    m_pVolumeItem1 = m_oUnk2C.AddBar(pVolume1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk56C, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5C0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVolumeItem1->m_oBar.SetValue(m_fOldVolume1);
     m_pVolumeItem1->SetSound(TFALSE);
-    m_pVolumeItem2 = m_oUnk2C.Unk7F06BAE8(pVolume2, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk56C, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk5C0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pVolumeItem2->m_oUnk4C0.SetValue(m_fOldVolume2);
-    m_pVolumeItem3 = m_oUnk2C.Unk7F06BAE8(pVolume3, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk56C, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk5C0, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pVolumeItem3->m_oUnk4C0.SetValue(m_fOldVolume3);
+    m_pVolumeItem2 = m_oUnk2C.AddBar(pVolume2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk56C, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5C0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVolumeItem2->m_oBar.SetValue(m_fOldVolume2);
+    m_pVolumeItem3 = m_oUnk2C.AddBar(pVolume3, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk56C, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5C0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVolumeItem3->m_oBar.SetValue(m_fOldVolume3);
     m_pVolumeItem3->SetSound(TFALSE);
 
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -139,18 +139,18 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iSaved == 1)
         return TTRUE;
 
-    TINT iMode = m_pModeItem->GetCurrent();
+    TINT iMode = m_pModeItem->m_oValues.GetChosen();
     if (fn_7F015FEC() != iMode)
         fn_7F015F7C(iMode);
 
-    TINT iSubtitles = m_pSubtitlesItem->GetCurrent();
+    TINT iSubtitles = m_pSubtitlesItem->m_oValues.GetChosen();
     TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
     if (rSettings.m_uiUnkF != iSubtitles)
         rSettings.Unk7F0A815C(iSubtitles);
 
-    TFLOAT fVolume1 = m_pVolumeItem1->m_oUnk4C0.GetValue();
-    TFLOAT fVolume2 = m_pVolumeItem2->m_oUnk4C0.GetValue();
-    TFLOAT fVolume3 = m_pVolumeItem3->m_oUnk4C0.GetValue();
+    TFLOAT fVolume1 = m_pVolumeItem1->m_oBar.GetValue();
+    TFLOAT fVolume2 = m_pVolumeItem2->m_oBar.GetValue();
+    TFLOAT fVolume3 = m_pVolumeItem3->m_oBar.GetValue();
     if (fn_7F015E80() != fVolume1)
         fn_7F015B84(fVolume1);
     if (fn_7F015EA8() != fVolume2)
@@ -161,7 +161,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (Unk7F045174() == 7) {
-        TINT iMarked = m_oUnk2C.GetUnk134();
+        TINT iMarked = m_oUnk2C.GetCurrent();
         TUnk801350BC *pAudio = TUnk801350BC::ms_pSingleton;
         if (m_iMarked != iMarked) {
             m_iMarked = iMarked;
@@ -181,13 +181,13 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (m_oUnk2C.Unk7F06CBE0() == 1)
-        m_iUnk159C = m_oUnk2C.GetUnk140();
+    if (m_oUnk2C.IsPressed() == 1)
+        m_iUnk159C = m_oUnk2C.GetPressed();
     if (m_iUnk159C > -1) {
         if (Unk7F045174() == 7)
             return TTRUE;
         m_oUnk2C.Hide();
-        m_oUnk2C.Unk7F06BF5C(TFALSE);
+        m_oUnk2C.SetEnabled(TFALSE);
         InGameOptionsTrySavingState *pState = new InGameOptionsTrySavingState(this);
         pState->Unk17();
         TUnkStateMgr::ms_pSingleton->PushState(pState);
@@ -195,7 +195,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0) != 0) {
-        m_oUnk2C.Unk7F06C534();
+        m_oUnk2C.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -204,14 +204,14 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void AAudioSettingsMenuState::OnSaved(TBOOL a_bDone)
 {
     m_oUnk2C.Show();
-    m_oUnk2C.Unk7F06BF5C(TTRUE);
+    m_oUnk2C.SetEnabled(TTRUE);
     if (a_bDone == TTRUE) {
         ARenderer::ms_pSingleton->m_bSkipFrame = a_bDone;
         m_iSaved = a_bDone;
     } else {
         m_iSaved = 0;
         m_iUnk159C = -1;
-        m_oUnk2C.Unk7F06B808();
+        m_oUnk2C.Release();
     }
 }
 

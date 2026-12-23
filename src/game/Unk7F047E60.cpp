@@ -48,19 +48,19 @@ AChoosePlayersState::~AChoosePlayersState() {}
 
 void AChoosePlayersState::OnInsertion()
 {
-    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
-    const void *pOne = T2Locale::ms_pSingleton->GetString(0x45);
-    const void *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
-    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pOne = m_oUnk2C.Unk7F06B9DC(pOne, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pTwo = m_oUnk2C.Unk7F06B9DC(pTwo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
+    const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(0x45);
+    const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
+    m_oUnk2C.AddText(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pOne = m_oUnk2C.AddButton(pOne, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pTwo = m_oUnk2C.AddButton(pTwo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_iPlayers = lbl_80135098->Unk7F00A198();
     if (m_iPlayers == 2) {
-        m_oUnk2C.Unk7F06BD38(1);
+        m_oUnk2C.Layout(1);
     } else {
         m_pTwo->SetEnabled(TFALSE);
-        m_oUnk2C.Unk7F06BD38(0);
+        m_oUnk2C.Layout(0);
     }
     ABaseMenuState::OnInsertion();
 }
@@ -90,7 +90,7 @@ TBOOL AChoosePlayersState::OnUpdate(TFLOAT a_fDeltaTime)
             m_pTwo->SetEnabled(TTRUE);
         else
             m_pTwo->SetEnabled(TFALSE);
-        m_oUnk2C.Unk7F06BF38(0);
+        m_oUnk2C.SetCurrent(0);
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

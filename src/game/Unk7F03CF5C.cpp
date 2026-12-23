@@ -19,7 +19,7 @@ TClass AConfirmationState::ms_oClass("AConfirmationState", &ABaseMenuState::ms_o
                        AConfirmationState::InitialiseClass, AConfirmationState::DeinitialiseClass, 0x10000,
                        sizeof(AConfirmationState), 4);
 
-AConfirmationState::AConfirmationState(void *a_pQuestion, void *a_pYes, void *a_pNo, TINT *a_pAnswer, TBOOL a_bInGame)
+AConfirmationState::AConfirmationState(const TWCHAR *a_pQuestion, const TWCHAR *a_pYes, const TWCHAR *a_pNo, TINT *a_pAnswer, TBOOL a_bInGame)
     : m_pAnswer(a_pAnswer), m_pQuestion(a_pQuestion), m_pYes(a_pYes), m_pNo(a_pNo), m_bInGame(a_bInGame)
 {
     if (!a_bInGame)
@@ -32,12 +32,12 @@ AConfirmationState::~AConfirmationState() {}
 void AConfirmationState::OnInsertion()
 {
     lbl_80135248->Unk7F076694();
-    m_oUnk2C.Unk7F06C0E4(1);
-    m_oUnk2C.Unk7F06BA6C(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.Unk7F06B9DC(m_pYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06B9DC(m_pNo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(1);
+    m_oUnk2C.LockUntilOpen(1);
+    m_oUnk2C.AddText(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddButton(m_pYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(m_pNo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(1);
     ABaseMenuState::OnInsertion();
 }
 

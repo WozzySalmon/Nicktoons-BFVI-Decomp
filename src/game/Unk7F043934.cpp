@@ -6,24 +6,10 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
+#include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 #include "game/MainMenuStates.h"
 #include "game/TUnk7F043934.h"
-
-class TUnk7F043934Res {
-public:
-    TUINT8 m_aUnk00[0x10c];
-    TUINT8 m_aUnk10C[0x374 - 0x10c];
-    TUINT8 m_aUnk374[0x3ec - 0x374];
-    TUINT8 m_aUnk3EC[0x580 - 0x3ec];
-    TUINT8 m_aUnk580[4];
-};
-
-class TUnk7F043934Global {
-public:
-    TUINT8 m_aUnk[0x58];
-    TUnk7F043934Res *m_pUnk58;
-};
 
 class ATestLevelSelectState : public ABaseMenuState {
 public:
@@ -35,7 +21,6 @@ public:
     AArtistMenuState() __asm__("fn_7F0551EC");
 };
 
-extern TUnk7F043934Global *lbl_80135224 __asm__("lbl_80135224");
 
 void fn_7F044EB0() __asm__("fn_7F044EB0");
 
@@ -51,16 +36,16 @@ TUnk7F043934::~TUnk7F043934()
 
 void TUnk7F043934::OnInsertion()
 {
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &lbl_80135224->m_pUnk58->m_aUnk374,
-                          &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &lbl_80135224->m_pUnk58->m_aUnk374,
-                          &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06B9DC(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &lbl_80135224->m_pUnk58->m_aUnk374,
-                          &lbl_80135224->m_pUnk58->m_aUnk10C);
-    m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374,
-                          &lbl_80135224->m_pUnk58->m_aUnk3EC,
-                          &lbl_80135224->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC,
+                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
     fn_7F045014();
 }

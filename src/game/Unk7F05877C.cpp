@@ -5,7 +5,7 @@
 #include "toshi/TUtil.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F0683D0.h"
+#include "game/TUnk7F06CE24.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "toshi/T2Locale.h"
@@ -31,17 +31,17 @@ ALoadGameMenuState::~ALoadGameMenuState() {}
 
 void ALoadGameMenuState::OnInsertion()
 {
-    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
     T2Locale::ms_pSingleton->GetString(0x48); // not used
-    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
         TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);
-        TUnk7F0683D0 *pItem = m_oUnk2C.Unk7F06BCA4(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
+        TUnk7F06CE24 *pItem = m_oUnk2C.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
         pItem->SetEnabled(rSlot.m_iUnk0);
     }
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 

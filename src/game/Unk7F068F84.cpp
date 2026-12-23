@@ -3,12 +3,10 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/GUICommon.h"
 #include "game/TUnk7F0664BC.h"
 #include "game/TUnk7F068F84.h"
 #include "game/TUnk80135098.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F068F84_Stripped() { return 0.0f; }
 
 TUnk7F068F84::TUnk7F068F84(TINT a_iAction, TFLOAT a_fScale)
 {

@@ -5,10 +5,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
+#include "game/GUICommon.h"
 #include "game/TUnk7F06FFA8.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F06FFA8_Stripped() { return 0.0f; }
 
 TUnk7F06FFA8::TUnk7F06FFA8()
     : m_iNumDots(0), m_fTime(0.0f)

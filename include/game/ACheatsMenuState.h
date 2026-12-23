@@ -3,7 +3,7 @@
 
 #include "game/ABaseMenuState.h"
 
-class TUnk7F06ListItem;
+class TUnk7F06DE8C;
 
 // The menu that turns the cheats on and off (0x15E4 bytes). Code in
 // game/Unk7F064728.cpp.
@@ -29,7 +29,7 @@ public:
     // After trying to save.
     void OnSaved(TBOOL a_bDone);
 
-    TUnk7F06ListItem *m_apItems[NUM_CHEATS]; // 0x15CC: TNULL for a cheat not found yet
+    TUnk7F06DE8C *m_apItems[NUM_CHEATS]; // 0x15CC: TNULL for a cheat not found yet
     TINT m_iSaveState;                       // 0x15E0: 1 done, 2 under way
 };
 

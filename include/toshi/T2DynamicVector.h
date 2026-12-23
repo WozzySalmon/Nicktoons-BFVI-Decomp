@@ -100,7 +100,6 @@ public:
     // Builds the copy in place (placement new).
     void Append(const T &a_rItem);
     TINT Size() const;
-    // Instantiated out of line by the unit that uses it (AInputMapManager).
     TINT Capacity() const;
     TBOOL IsEmpty() const;
     // Room for at least a_iSize elements (AAINode).
@@ -199,6 +198,12 @@ template <class T>
 TINT T2DynamicVector<T>::Size() const
 {
     return m_iNumElements;
+}
+
+template <class T>
+TINT T2DynamicVector<T>::Capacity() const
+{
+    return m_iAllocSize;
 }
 
 template <class T>

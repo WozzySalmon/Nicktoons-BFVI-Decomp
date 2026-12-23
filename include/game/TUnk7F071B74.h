@@ -1,17 +1,10 @@
 #ifndef GAME_TUNK7F071B74_H
 #define GAME_TUNK7F071B74_H
 
+#include "game/GUIStyles.h"
 #include "game/TUnk7F06F378.h"
 #include "game/TUnk7F070970.h"
 #include "game/TUnk7F18DF4C.h"
-
-// How a text looks.
-struct TUnk7F071B74Style {
-    TINT m_iFont;         // 0x0: of Unk7F066560
-    TFLOAT m_afColour[3]; // 0x4
-    TFLOAT m_fWidth;      // 0x10: a part of the screen's, or -1 for what the text needs
-    TFLOAT m_fScale;      // 0x14
-};
 
 // A text that can fade and change its size (0x174 bytes). Code in
 // game/Unk7F071B74.cpp.

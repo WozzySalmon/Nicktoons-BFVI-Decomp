@@ -3,6 +3,8 @@
 
 #include "game/ABaseMenuState.h"
 
+class TUnk7F06F088;
+
 // The menu that shows the films again (0x15D4 bytes). Code in
 // game/Unk7F04A278.cpp.
 class ACutSceneBrowserState : public ABaseMenuState {
@@ -28,7 +30,7 @@ public:
     // The level that must be done for a film that belongs to no level itself.
     const TCHAR *GetLevel(TINT a_iMovie);
 
-    TUnk7F06E174 *m_pList;  // 0x15CC
+    TUnk7F06F088 *m_pList;  // 0x15CC
     TBOOL m_bButtonHeld;    // 0x15D0: until it is let go of, it chooses nothing
 };
 

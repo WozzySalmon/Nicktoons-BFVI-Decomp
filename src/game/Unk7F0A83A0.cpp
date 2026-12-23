@@ -51,7 +51,7 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextWidth = fWidth * 0.9f;
     m_oText.SetUnk50(0x40);
-    m_oText.Unk7F0724E8(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oText.Hide();
     m_oText.SetAnchors(4, 4);
     pRoot->AddChildHead(&m_oText);
@@ -186,7 +186,7 @@ TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AGameState::OnUpdate(a_fDeltaTime);
     if (m_fTextTime > 0.0f) {
-        if (m_oText.GetUnk25C() == 3)
+        if (m_oText.GetState() == TUnk7F06B4D4::STATE_Open)
             m_fTextTime -= a_fDeltaTime;
         if (m_fTextTime > 0.0f)
             return TFALSE;
@@ -207,10 +207,10 @@ void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk)
         m_fTextTime = 0.0f;
         return;
     }
-    m_oText.Unk7F072418(a_wszText);
+    m_oText.SetText(a_wszText);
     m_oText.Show();
-    m_oText.Unk7F06C698(2);
-    m_oText.SetTextUnk70(a_iUnk);
+    m_oText.SetState(2);
+    m_oText.SetTextAlign(a_iUnk);
     m_fTextTime = a_fTime;
 }
 

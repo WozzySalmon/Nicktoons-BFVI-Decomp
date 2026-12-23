@@ -58,11 +58,11 @@ ABonusLevelFailMenuState::~ABonusLevelFailMenuState()
 
 void ABonusLevelFailMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
-    m_oUnk2C.Unk7F06BD38(0);
-    TFLOAT fHalfHeight = pBox->m_fUnk04 * 0.5f;
+    m_oUnk2C.AddText(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    TUnk7F06B4D4Style *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
+    m_oUnk2C.Layout(0);
+    TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
     m_oText.SetAnchors(7, 4);
     m_oText.ShowText(m_strText.GetString(), TTRUE);
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
@@ -73,9 +73,9 @@ void ABonusLevelFailMenuState::OnInsertion()
     TFLOAT fTextHeight;
     m_oText.GetDimensions(fTextWidth, fTextHeight);
     TFLOAT fNewWidth = fWidth;
-    if (fTextWidth > fWidth - pBox->m_fUnk0C)
-        fNewWidth = fTextWidth + pBox->m_fUnk0C;
-    m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
+    if (fTextWidth > fWidth - pBox->m_fMargin)
+        fNewWidth = fTextWidth + pBox->m_fMargin;
+    m_oUnk2C.SetDimensions(fNewWidth, fHeight);
     ABaseMenuState::OnInsertion();
 }
 
@@ -89,7 +89,7 @@ void ABonusLevelFailMenuState::OnRemoval()
 TBOOL ABonusLevelFailMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15EC.Unk7F008E50(a_fDeltaTime);
-    if (m_oUnk2C.m_iUnk25C == 3) {
+    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
         TUnk7F009830Result oResult = m_oUnk15EC.Unk7F009830(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
@@ -100,7 +100,7 @@ TBOOL ABonusLevelFailMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelFailMenuState::OnActivate()
 {
-    m_oUnk2C.m_pUnkB0->AddChildTail(&m_oText);
+    m_oUnk2C.m_pContent->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
 }

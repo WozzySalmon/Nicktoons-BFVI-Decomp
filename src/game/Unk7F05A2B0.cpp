@@ -124,10 +124,10 @@ void ABonusLevelResultsMenuState::Init()
 
 void ABonusLevelResultsMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk80135224Data::TUnk5B0 *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.AddText(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    TUnk7F06B4D4Style *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
+    m_oUnk2C.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
     m_oUnk2C.GetDimensions(fWidth, fHeight);
@@ -135,9 +135,9 @@ void ABonusLevelResultsMenuState::OnInsertion()
     TFLOAT fBoxHeight;
     m_oBox.GetDimensions(fBoxWidth, fBoxHeight);
     TFLOAT fNewWidth = fWidth;
-    if (fBoxWidth > fWidth - pBox->m_fUnk0C)
-        fNewWidth = fBoxWidth + pBox->m_fUnk0C;
-    m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
+    if (fBoxWidth > fWidth - pBox->m_fMargin)
+        fNewWidth = fBoxWidth + pBox->m_fMargin;
+    m_oUnk2C.SetDimensions(fNewWidth, fHeight);
     ABaseMenuState::OnInsertion();
 }
 
@@ -155,7 +155,7 @@ void ABonusLevelResultsMenuState::OnRemoval()
 
 void ABonusLevelResultsMenuState::OnActivate()
 {
-    m_oUnk2C.m_pUnkB0->AddChildTail(&m_oBox);
+    m_oUnk2C.m_pContent->AddChildTail(&m_oBox);
     for (TINT i = 0; i < NUM_ELEMENTS; i++)
         m_oBox.AddChildTail(m_apElements[i]);
     ABaseMenuState::OnActivate();
@@ -178,7 +178,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         Unk7F044C88(0);
     } else {
         m_oInput.Unk7F008E50(a_fDeltaTime);
-        if (m_oUnk2C.m_iUnk25C == 3) {
+        if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
             if (m_oInput.Unk7F0097D0(1) == 1) {
                 AConfirmationState *pState =
                     new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),

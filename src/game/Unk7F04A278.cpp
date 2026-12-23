@@ -6,7 +6,7 @@
 #include "game/PoolBlocks.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F05023C.h"
-#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F06E174.h"
 #include "game/TUnk7F086C1C.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
@@ -64,8 +64,8 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oUnk2C.Unk7F06BA6C(pLocale->GetString(0x98), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pList = m_oUnk2C.fn_7F06BC10(0, 4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk2A4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
+    m_oUnk2C.AddText(pLocale->GetString(0x98), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pList = m_oUnk2C.AddList(TNULL, 4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk2A4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
         TINT iMovie = GetMovie(i);
@@ -76,14 +76,14 @@ void ACutSceneBrowserState::OnInsertion()
             else
                 szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
             if (IsLevelDone(szLevel) == 1)
-                m_pList->Unk7F06F2A0(pLocale->GetString(iMovie + 0x99), TTRUE);
+                m_pList->AddValue(pLocale->GetString(iMovie + 0x99), TTRUE);
         }
     }
 
-    m_pList->Unk7F06F2C4();
-    m_pList->m_oUnk4BC.Unk7F06B25C(0);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_pList->UpdateLayout();
+    m_pList->m_oValues.Choose(0);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -93,7 +93,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
         if (m_iUnk15C0 == 0) {
             if (m_oUnk15A0.Unk7F0097D0(0) != 0) {
-                m_oUnk2C.Unk7F06C534();
+                m_oUnk2C.PlayBackSound();
                 return TTRUE;
             }
         }
@@ -104,7 +104,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
         TINT iSelected = -1;
         if (!m_bButtonHeld) {
             if (m_oUnk15A0.Unk7F0097D0(1) == 1)
-                iSelected = m_pList->GetCurrent();
+                iSelected = m_pList->m_oValues.GetChosen();
         }
         if (iSelected > -1) {
             TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);

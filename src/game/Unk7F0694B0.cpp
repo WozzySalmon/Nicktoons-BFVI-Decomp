@@ -3,11 +3,9 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/GUICommon.h"
 #include "game/TUnk7F0694B0.h"
 #include "game/TUnk7F0697A0.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F0694B0_Stripped() { return 0.0f; }
 
 TUnk7F0694B0::TUnk7F0694B0()
     : m_iSet(TUnk7F0697A0::SET_None), m_iUnk1304(0), m_iNumPrompts(0)
@@ -43,7 +41,7 @@ void TUnk7F0694B0::ShowPrompts(TINT a_iSet)
     }
 }
 
-// Another removed function.
+// A removed function; only its numbers are left.
 static TSTRIPPED TFLOAT TUnk7F0694B0_Stripped2(TFLOAT a_fValue) { return a_fValue > 0.0f ? a_fValue : 10.0f; }
 
 void TUnk7F0694B0::RemovePrompts()

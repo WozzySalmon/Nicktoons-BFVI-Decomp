@@ -10,7 +10,7 @@
 #include "game/TUnk7F021D00.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F0683D0.h"
-#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F06E174.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
@@ -64,32 +64,32 @@ ACheatsMenuState::~ACheatsMenuState() {}
 
 void ACheatsMenuState::OnInsertion()
 {
-    void *pText0 = T2Locale::ms_pSingleton->GetString(0x72);
-    void *pText1 = T2Locale::ms_pSingleton->GetString(0x73);
-    void *pText2 = T2Locale::ms_pSingleton->GetString(0x74);
-    void *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
-    void *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
+    const TWCHAR *pText0 = T2Locale::ms_pSingleton->GetString(0x72);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x73);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x74);
+    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
+    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oUnk2C.Unk7F06BA6C(pText0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(pText0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->Unk7F021DA0(i) == 1) {
             TINT iTextId = lbl_801350EC->Unk7F021D90(i);
-            void *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-            m_apItems[i] = m_oUnk2C.Unk7F06BB7C(pText, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk244, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-            m_apItems[i]->Unk7F06E0A4(pText3, TTRUE);
-            m_apItems[i]->Unk7F06E0A4(pText4, TTRUE);
+            const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
+            m_apItems[i] = m_oUnk2C.AddChoice(pText, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk244, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+            m_apItems[i]->AddValue(pText3, TTRUE);
+            m_apItems[i]->AddValue(pText4, TTRUE);
             TINT iValue = GetChoice(lbl_801350EC->Unk7F021DB0(i));
-            m_apItems[i]->m_oUnk4BC.Unk7F06B25C(iValue);
+            m_apItems[i]->m_oValues.Choose(iValue);
         } else {
-            TUnk7F0683D0 *pItem = m_oUnk2C.Unk7F06B9DC(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+            TUnk7F0683D0 *pItem = m_oUnk2C.AddButton(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
             pItem->SetEnabled(TFALSE);
         }
     }
 
-    m_oUnk2C.Unk7F06B9DC(pText2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_oUnk2C.AddButton(pText2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -102,9 +102,9 @@ void ACheatsMenuState::OnRemoval()
     case 3:
     case 4:
         for (TINT i = 0; i < NUM_CHEATS; i++) {
-            TUnk7F06ListItem *pItem = m_apItems[i];
+            TUnk7F06DE8C *pItem = m_apItems[i];
             if (pItem) {
-                TINT iOn = GetOn(pItem->GetCurrent());
+                TINT iOn = GetOn(pItem->m_oValues.GetChosen());
                 lbl_801350EC->Unk7F021D1C(i, iOn);
             }
         }
@@ -150,8 +150,8 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iSaveState == 1)
         return TTRUE;
-    if (m_oUnk2C.Unk7F06CBE0() == 1)
-        m_iUnk159C = m_oUnk2C.GetUnk140();
+    if (m_oUnk2C.IsPressed() == 1)
+        m_iUnk159C = m_oUnk2C.GetPressed();
     if (m_iUnk159C > -1) {
         if (m_iUnk159C == 5)
             return TTRUE;
@@ -163,7 +163,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0) != 0) {
-        m_oUnk2C.Unk7F06C534();
+        m_oUnk2C.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);

@@ -82,7 +82,7 @@ void AInGamePauseState::OnDeactivate()
 
 TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk2C.m_iUnk25C == 3) {
+    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
         m_oUnk1BC4.Update(a_fDeltaTime);
         m_oUnk1B4C.Update(a_fDeltaTime);
     }

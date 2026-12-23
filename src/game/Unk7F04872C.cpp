@@ -7,7 +7,7 @@
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F00C870.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F06ListItem.h"
+#include "game/TUnk7F06E174.h"
 #include "game/TUnk7F10E30CEntry.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
@@ -68,7 +68,7 @@ AControllerHelpMenuState::~AControllerHelpMenuState() {}
 
 void AControllerHelpMenuState::OnInsertion()
 {
-    void *pText;
+    const TWCHAR *pText;
     if (Unk7F045174() == 8) {
         pText = T2Locale::ms_pSingleton->GetString(0x21b);
         TINT iIndex = TUnk80135098::Unk7F00AA0C((TInputDevice *)lbl_80135098->m_oUnk138.GetPointer());
@@ -80,27 +80,27 @@ void AControllerHelpMenuState::OnInsertion()
         TStringManager::String16Copy(m_awszVibration, T2Locale::ms_pSingleton->GetString(0x21c), 0x80);
     }
 
-    void *apText[4];
+    const TWCHAR *apText[4];
     apText[0] = T2Locale::ms_pSingleton->GetString(0x217);
     apText[1] = T2Locale::ms_pSingleton->GetString(0x218);
     apText[2] = T2Locale::ms_pSingleton->GetString(0x219);
     apText[3] = T2Locale::ms_pSingleton->GetString(0x21a);
-    void *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
-    void *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
+    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
+    const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oUnk2C.Unk7F06BA6C(pText, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pLayoutItem = m_oUnk2C.Unk7F06BB7C(m_awszLayout, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pLayoutItem->Unk7F06E0F8(apText[0], apText[1], TTRUE);
-    m_pLayoutItem->Unk7F06E0F8(apText[2], apText[3], TTRUE);
+    m_oUnk2C.AddText(pText, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pLayoutItem = m_oUnk2C.AddChoice(m_awszLayout, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk1E4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pLayoutItem->AddValue(apText[0], apText[1], TTRUE);
+    m_pLayoutItem->AddValue(apText[2], apText[3], TTRUE);
     TINT iLayout = GetLayout();
-    m_pLayoutItem->m_oUnk4BC.Unk7F06B25C(iLayout);
-    m_pVibrationItem = m_oUnk2C.Unk7F06BB7C(m_awszVibration, TTRUE, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk1E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk33C);
-    m_pVibrationItem->Unk7F06E0A4(pText4, TTRUE);
-    m_pVibrationItem->Unk7F06E0A4(pText5, TTRUE);
+    m_pLayoutItem->m_oValues.Choose(iLayout);
+    m_pVibrationItem = m_oUnk2C.AddChoice(m_awszVibration, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk1E4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVibrationItem->AddValue(pText4, TTRUE);
+    m_pVibrationItem->AddValue(pText5, TTRUE);
     TINT iVibration = GetVibrationChoice(GetVibration());
-    m_pVibrationItem->m_oUnk4BC.Unk7F06B25C(iVibration);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk590);
-    m_oUnk2C.Unk7F06BD38(0);
+    m_pVibrationItem->m_oValues.Choose(iVibration);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk590);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -123,21 +123,21 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iSaved == 1)
         return TTRUE;
-    TINT iLayout = m_pLayoutItem->GetCurrent();
+    TINT iLayout = m_pLayoutItem->m_oValues.GetChosen();
     if (GetLayout() != iLayout)
         SetLayout(iLayout);
-    TINT iVibration = m_pVibrationItem->GetCurrent();
+    TINT iVibration = m_pVibrationItem->m_oValues.GetChosen();
     if (GetVibrationChoice(GetVibration()) != iVibration) {
-        TUnk80135098Controller *pSlot = lbl_80135098->Unk7F00A484((void *)m_pVibrationItem->m_iUnk874);
+        TUnk80135098Controller *pSlot = lbl_80135098->Unk7F00A484(m_pVibrationItem->m_oValues.m_pLastController);
         SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iUnk4);
     }
-    if (m_oUnk2C.Unk7F06CBE0() == 1)
-        m_iUnk159C = m_oUnk2C.GetUnk140();
+    if (m_oUnk2C.IsPressed() == 1)
+        m_iUnk159C = m_oUnk2C.GetPressed();
     if (m_iUnk159C > -1) {
         if (Unk7F045174() == 8)
             return TTRUE;
         m_oUnk2C.Hide();
-        m_oUnk2C.Unk7F06BF5C(TFALSE);
+        m_oUnk2C.SetEnabled(TFALSE);
         ControllerHelpTrySavingState *pState = new ControllerHelpTrySavingState(this);
         pState->Unk17();
         TUnkStateMgr::ms_pSingleton->PushState(pState);
@@ -145,7 +145,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0) != 0) {
-        m_oUnk2C.Unk7F06C534();
+        m_oUnk2C.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -154,14 +154,14 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void AControllerHelpMenuState::OnSaved(TBOOL a_bDone)
 {
     m_oUnk2C.Show();
-    m_oUnk2C.Unk7F06BF5C(TTRUE);
+    m_oUnk2C.SetEnabled(TTRUE);
     if (a_bDone == TTRUE) {
         ARenderer::ms_pSingleton->m_bSkipFrame = a_bDone;
         m_iSaved = a_bDone;
     } else {
         m_iSaved = 0;
         m_iUnk159C = -1;
-        m_oUnk2C.Unk7F06B808();
+        m_oUnk2C.Release();
     }
 }
 

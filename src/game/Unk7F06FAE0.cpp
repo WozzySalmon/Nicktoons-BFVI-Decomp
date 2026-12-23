@@ -1,0 +1,89 @@
+// A list of values side by side.
+#include <new>
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "game/GUICommon.h"
+#include "game/TUnk7F06A4D8.h"
+
+TUnk7F06FAE0::TUnk7F06FAE0(TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pStyle)
+    : TUnk7F06A4D8(a_iNumVisible, a_pStyle)
+{
+    Init();
+}
+
+TUnk7F06FAE0::~TUnk7F06FAE0()
+{
+}
+
+void TUnk7F06FAE0::Init()
+{
+    m_oInput.Unk7F00976C(4, TTRUE, g_fRepeatTime);
+    m_oInput.Unk7F00976C(5, TTRUE, g_fRepeatTime);
+    m_oInput.Unk7F008E50(0.0f);
+
+    m_aArrows[0].Unk7F18DA20(3);
+    TVector2 *pPoints0 = m_aArrows[0].GetPoints();
+    m_aArrows[0].SetAnchors(3, 3);
+    pPoints0[0].Set(-5.0f, -5.0f);
+    pPoints0[1].Set(5.0f, 0.0f);
+    pPoints0[2].Set(5.0f, -10.0f);
+
+    m_aArrows[1].Unk7F18DA20(3);
+    TVector2 *pPoints1 = m_aArrows[1].GetPoints();
+    m_aArrows[1].SetAnchors(5, 5);
+    pPoints1[0].Set(5.0f, -5.0f);
+    pPoints1[1].Set(-5.0f, 0.0f);
+    pPoints1[2].Set(-5.0f, -10.0f);
+
+    for (TINT i = 0; i < NUM_ARROWS; i++)
+        AddChildTail(&m_aArrows[i]);
+}
+
+void TUnk7F06FAE0::Layout()
+{
+    TFLOAT fX = 0.0f;
+    TFLOAT fMaxHeight = 0.0f;
+    if (m_pStyle)
+        fX = m_pStyle->m_fMargin1;
+    TINT iNumVisible = m_aVisible.Size();
+    for (TINT i = 0; i < iNumVisible; i++) {
+        m_aEntries.At(m_aVisible.At(i)).m_pElement->RemoveSelf();
+        m_oValues.AddChildTail(m_aEntries.At(m_aVisible.At(i)).m_pElement);
+        TUnk7F18BD34 *pElement = m_aEntries.At(m_aVisible.At(i)).m_pElement;
+        TFLOAT fWidth, fHeight;
+        pElement->GetDimensions(fWidth, fHeight);
+        fX += fWidth * 0.5f;
+        pElement->m_oTransform.SetTranslation(fX, 0.0f);
+        pElement->SetAnchors(3, 4);
+        fMaxHeight = TMath::Max(fHeight, fMaxHeight);
+        fX += fWidth * 0.5f + m_pStyle->m_fGap;
+    }
+    if (m_pStyle)
+        fX += m_pStyle->m_fMargin2;
+    m_oValues.SetDimensions(fX, fMaxHeight);
+
+    TFLOAT fWidth1, fHeight1;
+    m_aArrows[0].GetDimensions(fWidth1, fHeight1);
+    TFLOAT fWidth2, fHeight2;
+    m_aArrows[1].GetDimensions(fWidth2, fHeight2);
+    fX += fWidth1 + fWidth2;
+    fMaxHeight = TMath::Max(fMaxHeight, fHeight1, fHeight2);
+    if (m_pStyle->m_fWidth == -1.0f)
+        SetDimensions(fX, fMaxHeight);
+    else
+        SetDimensions(m_pStyle->m_fWidth, fMaxHeight);
+}
+
+void TUnk7F06FAE0::UpdateInput(TFLOAT a_fDeltaTime)
+{
+    TUnk7F009830Result oPrevious = m_oInput.Unk7F009830(4);
+    TUnk7F009830Result oNext = m_oInput.Unk7F009830(5);
+    if (oPrevious.m_iUnk0 == TTRUE) {
+        m_pLastController = oPrevious.m_oController.m_pUnk0;
+        ChoosePrevious();
+    }
+    if (oNext.m_iUnk0 == TTRUE) {
+        m_pLastController = oNext.m_oController.m_pUnk0;
+        ChooseNext(TTRUE);
+    }
+}

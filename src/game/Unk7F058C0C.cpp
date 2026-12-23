@@ -25,12 +25,12 @@ ANoUsedSlotsMenuState::~ANoUsedSlotsMenuState() {}
 
 void ANoUsedSlotsMenuState::OnInsertion()
 {
-    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x1da);
-    const void *pBack = T2Locale::ms_pSingleton->GetString(0x64);
-    m_oUnk2C.Unk7F06BA6C(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk4C);
-    m_oUnk2C.Unk7F06B9DC(pBack, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.Unk7F06C580(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk580);
-    m_oUnk2C.Unk7F06BD38(0);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1da);
+    const TWCHAR *pBack = T2Locale::ms_pSingleton->GetString(0x64);
+    m_oUnk2C.AddText(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_oUnk2C.AddButton(pBack, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 

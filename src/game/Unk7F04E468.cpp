@@ -6,22 +6,7 @@
 #include "game/TUnk80135098.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
-
-class TUnk7F04E544Res {
-public:
-    TUINT8 m_aUnk00[0x34];
-    TUINT8 m_aUnk34[0x10c - 0x34];
-    TUINT8 m_aUnk10C[0x374 - 0x10c];
-    TUINT8 m_aUnk374[0x3ec - 0x374];
-    TUINT8 m_aUnk3EC[0x580 - 0x3ec];
-    TUINT8 m_aUnk580[4];
-};
-
-class TUnk7F04E544Global {
-public:
-    TUINT8 m_aUnk[0x58];
-    TUnk7F04E544Res *m_pUnk58;
-};
+#include "game/TUnk80135224.h"
 
 class TUnk7F04E620Entry {
 public:
@@ -35,15 +20,10 @@ public:
     TINT m_iUnk494;
 };
 
-extern TUnk7F04E544Global *lbl_80135224 __asm__("lbl_80135224");
 extern void *lbl_8013558C __asm__("lbl_8013558C");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
 
-void fn_7F06BA6C(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
-void fn_7F06B9DC(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
-void fn_7F06C580(TUnk7F06B4D4 *a_pUI, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-void fn_7F06BD38(TUnk7F06B4D4 *a_pUI, TINT a_iArg) __asm__("fn_7F06BD38");
 TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("Unk7F10E30C__12TUnk8013558CP22TUnk80135098Controller");
 void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__12TUnk8013558CP13APlayerEntity");
 
@@ -73,14 +53,14 @@ AInGameLeaveState::~AInGameLeaveState() {}
 
 void AInGameLeaveState::OnInsertion()
 {
-    void *pText1 = T2Locale::ms_pSingleton->GetString(0x2e);
-    void *pText2 = T2Locale::ms_pSingleton->GetString(0x31);
-    void *pText3 = T2Locale::ms_pSingleton->GetString(0x32);
-    fn_7F06BA6C(&m_oUnk2C, pText1, &lbl_80135224->m_pUnk58->m_aUnk34);
-    fn_7F06B9DC(&m_oUnk2C, pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    fn_7F06B9DC(&m_oUnk2C, pText3, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
-    fn_7F06C580(&m_oUnk2C, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
-    fn_7F06BD38(&m_oUnk2C, 1);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x2e);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x31);
+    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x32);
+    m_oUnk2C.AddText(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddButton(pText2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(pText3, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.Layout(1);
     ABaseMenuState::OnInsertion();
 }
 

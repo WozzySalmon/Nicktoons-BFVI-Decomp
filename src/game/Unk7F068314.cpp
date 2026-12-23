@@ -2,15 +2,13 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F0664BC.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F0683D0_Stripped() { return 0.0f; }
 
 // The controller that pressed a button last.
 void *lbl_80135238 = TNULL;

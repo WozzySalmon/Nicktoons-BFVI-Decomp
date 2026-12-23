@@ -3,6 +3,9 @@
 
 #include "toshi/Defines.h"
 
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F18DC14.h"
+
 class T2GUIFont;
 class TUnk7F18BD34;
 class TUnk7F18D968;
@@ -27,6 +30,13 @@ TBOOL IsPictureMirrored(TUnk7F18D968 *a_pPicture);
 TFLOAT GetLongestLineWidth(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TFLOAT a_fMaxWidth, TFLOAT a_fScale);
 // Adds a_pChild on the right of what is in a_pParent, which grows.
 void AddChildRight(TUnk7F18BD34 *a_pParent, TUnk7F18BD34 *a_pChild, TFLOAT a_fGap, TFLOAT a_fScale);
+
+// Shows a texture section in its size.
+inline void SetPictureSection(TUnk7F18DC14 *a_pPicture, const T2GUITextureSection *a_pSection)
+{
+    a_pPicture->Unk7F18DC94(a_pSection->GetWidth(), a_pSection->GetHeight());
+    a_pPicture->Unk7F18DCA0(a_pSection, TFALSE);
+}
 
 inline TUINT32 PackColour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB, TFLOAT a_fA)
 {

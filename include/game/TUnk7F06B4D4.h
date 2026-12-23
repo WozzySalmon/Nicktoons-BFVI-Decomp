@@ -1,61 +1,103 @@
 #ifndef GAME_TUNK7F06B4D4_H
 #define GAME_TUNK7F06B4D4_H
 
-#include "game/TUnk7F18BD34.h"
+#include "game/TUnk7F0677D4.h"
+#include "game/TUnk7F0705DC.h"
+#include "game/TUnk7F07347C.h"
+#include "toshi/T2Vector.h"
 
-class TUnk7F06ListItem;
-class TUnk7F06SliderItem;
 class TUnk7F0683D0;
+class TUnk7F06CE24;
+class TUnk7F06DE8C;
+class TUnk7F06EA74;
+class TUnk7F06F088;
+class TUnk7F071B74;
+class TUnk7F0A7C28Record;
 
-// A menu screen's list of texts (0x264 bytes; ABaseMenuState holds one).
-class TUnk7F06E174;
-
-class TUnk7F06B4D4 : public TUnk7F18BD34 {
+// A menu (0x264 bytes; ABaseMenuState holds one): a box with texts and
+// entries one below the other, of which one is marked. It opens and closes
+// with an animation. Code in game/Unk7F06B4D4.cpp.
+class TUnk7F06B4D4 : public TUnk7F07347C {
 public:
-    TUnk7F06B4D4() __asm__("fn_7F06B4D4");
+    enum {
+        STATE_Animate,  // to the end of the animations
+        STATE_Closed,   // for a time
+        STATE_Opening,
+        STATE_Open
+    };
+
+    enum {
+        SOUND_Open,
+        SOUND_Back,
+        SOUND_Move
+    };
+
+    TUnk7F06B4D4();
+    TUnk7F06B4D4(const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7F06B4D4Style *a_pStyle);
     virtual ~TUnk7F06B4D4();
-    virtual void Unk7F07461C(void *a_pArg) __asm__("SetStyle__12TUnk7F07347CPC17TUnk7F07347CStyle");
-    virtual void Unk7F07488C() __asm__("Select__12TUnk7F07347C");
-    virtual void Unk7F074890() __asm__("Deselect__12TUnk7F07347C");
-    virtual void Unk7F06BF5C(TBOOL a_bUnk) __asm__("fn_7F06BF5C");
-    // Whether an answer has been chosen (GetUnk140 is which).
-    virtual TBOOL Unk7F06CBE0() __asm__("fn_7F06CBE0");
-    virtual void Unk7F06B808() __asm__("fn_7F06B808");
-    virtual void Unk7F06C02C() __asm__("fn_7F06C02C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetAlpha(TFLOAT a_fAlpha);
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    // Whether an entry has been pressed (GetPressed is which).
+    virtual TBOOL IsPressed();
+    virtual void Release();
+    virtual void SetLocked(TBOOL a_bLocked);
 
-    void Unk7F06B6B4() __asm__("fn_7F06B6B4");
-    void Unk7F06C698(TINT a_iArg) __asm__("fn_7F06C698");
-    void Unk7F06B7C4() __asm__("fn_7F06B7C4");
-    TUnk7F0683D0 *Unk7F06B9DC(const void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
-    void Unk7F06BA6C(const void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
-    TUnk7F06ListItem *Unk7F06BB7C(const void *a_pText, TBOOL a_bFlag, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06BB7C");
-    TUnk7F0683D0 *Unk7F06BCA4(TINT a_iNumber, void *a_pSlot, const void *a_pText, TBOOL a_bFlag) __asm__("fn_7F06BCA4");
-    TUnk7F06SliderItem *Unk7F06BAE8(const void *a_pText, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06BAE8");
-    void Unk7F06BD38(TINT a_iArg) __asm__("fn_7F06BD38");
-    void Unk7F06C248() __asm__("fn_7F06C248");
-    void Unk7F06C534() __asm__("Unk7F06C534__12TUnk7F06B4D4");
-    void Unk7F06C580(void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
-    void Unk7F06C664(TINT a_iValue) __asm__("fn_7F06C664");
-    void Unk7F06C818() __asm__("fn_7F06C818");
-    void Unk7F06CA24() __asm__("fn_7F06CA24");
-    TBOOL Unk7F06CC2C() __asm__("fn_7F06CC2C");
-    TUnk7F06E174 *fn_7F06BC10(TINT a_iArg1, TINT a_iArg2, void *a_pArg3, void *a_pArg4) __asm__("fn_7F06BC10");
-    void Unk7F06BF38(TINT a_iArg);
-    void Unk7F06C0E4(TINT a_iArg) __asm__("fn_7F06C0E4");
-    void Unk7F0745FC(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetDimensions__12TUnk7F07347Cff");
-    TINT GetUnk134() const { return m_iUnk134; }
-    TINT GetUnk140() const { return m_iUnk140; }
-    TINT GetUnk25C() const { return m_iUnk25C; }
+    void RemoveAll();
+    void Init();
 
-    TUINT8 m_aUnk54[0xB0 - 0x54];
-    TUnk7F18BD34 *m_pUnkB0; // 0xB0
-    TUINT8 m_aUnkB4[0x134 - 0xB4];
-    TINT m_iUnk134;    // 0x134: the entry that is marked
-    TUINT8 m_aUnk138[0x140 - 0x138];
-    TINT m_iUnk140;    // 0x140
-    TUINT8 m_aUnk144[0x25C - 0x144];
-    TINT m_iUnk25C;    // 0x25C
-    TUINT8 m_aUnk260[0x4];
+    // Add an element at the bottom and give it back.
+    TUnk7F0683D0 *AddButton(const TWCHAR *a_wszText, const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7F0683D0Style *a_pTextStyle);
+    TUnk7F071B74 *AddText(const TWCHAR *a_wszText, const TUnk7F071B74Style *a_pStyle);
+    TUnk7F06EA74 *AddBar(const TWCHAR *a_wszLabel, const TUnk7F071360Style *a_pBarStyle, const TUnk7F06EA74Style *a_pNumberStyle, const TUnk7F06E174Style *a_pStyle);
+    TUnk7F06DE8C *AddChoice(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pValueStyle, const TUnk7F06E174Style *a_pStyle);
+    TUnk7F06F088 *AddList(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pValueStyle, const TUnk7F06E174Style *a_pStyle);
+    TUnk7F06CE24 *AddSaveSlot(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk);
+
+    // Places the elements. a_iCurrent is the entry to mark, or -1.
+    void Layout(TINT a_iCurrent);
+    void SetCurrent(TINT a_iCurrent);
+    // The entries don't work until the menu is open.
+    void LockUntilOpen(TBOOL a_bLock);
+    void SelectEntry(TINT a_iEntry, TBOOL a_bSelect);
+    TUnk7F07347C *GetEntry(TINT a_iEntry);
+    // Marks the current entry, or the first that is enabled.
+    void MarkCurrent();
+    void UpdateInput(TFLOAT a_fDeltaTime);
+    void PlayBackSound();
+    void SetMenuStyle(const TUnk7F06B4D4Style *a_pStyle);
+    void SetStyles(const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7F07347CStyle *a_pEntryFrameStyle, const TUnk7F06B4D4Style *a_pStyle);
+    void PlaySound(TINT a_iSound);
+    void SetState(TINT a_iState);
+    void InitAnimations();
+    void UpdateAnimation(TFLOAT a_fDeltaTime);
+    void UpdateTransform();
+    void InitRotation();
+    // Whether the pad works.
+    TBOOL IsReady();
+
+    TINT GetCurrent() const TSTRIPPED;
+    TINT GetPressed() const TSTRIPPED;
+    TINT GetState() const TSTRIPPED;
+
+    const TUnk7F06B4D4Style *m_pMenuStyle;     // 0xD8
+    T2Vector<TUnk7F07347C *, 10> m_aEntries;   // 0xDC: what can be marked
+    T2Vector<TUnk7F18BD34 *, 10> m_aElements;  // 0x108: these and the texts
+    TINT m_iCurrent;                           // 0x134: the entry that is marked
+    TFLOAT m_fDelay;                           // 0x138: until the pad counts again
+    TINT m_iLastPressed;                       // 0x13C
+    TINT m_iPressed;                           // 0x140: the entry that is pressed, or -1
+    TBOOL m_bSounds;                           // 0x144
+    TBOOL m_bLockUntilOpen;                    // 0x148
+    TUnk7F0677D4 m_oShortSide;                 // 0x14C: the scale of its shorter side
+    TUnk7F0677D4 m_oLongSide;                  // 0x190: and of the longer one
+    TUnk7F0705DC m_oRotation;                  // 0x1D4
+    TINT m_iState;                             // 0x25C
+    TFLOAT m_fTime;                            // 0x260
 };
+
+inline TINT TUnk7F06B4D4::GetCurrent() const { return m_iCurrent; }
+inline TINT TUnk7F06B4D4::GetPressed() const { return m_iPressed; }
+inline TINT TUnk7F06B4D4::GetState() const { return m_iState; }
 
 #endif

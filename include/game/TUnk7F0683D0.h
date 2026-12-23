@@ -1,21 +1,11 @@
 #ifndef GAME_TUNK7F0683D0_H
 #define GAME_TUNK7F0683D0_H
 
+#include "game/GUIStyles.h"
 #include "game/TUnk7F0677D4.h"
 #include "game/TUnk7F067E14.h"
 #include "game/TUnk7F07347C.h"
 #include "game/TUnk7F18DF4C.h"
-
-// How the text of a button looks (0x3C bytes).
-struct TUnk7F0683D0Style {
-    TINT m_iFont;                    // 0x0: of Unk7F066560
-    TFLOAT m_afHighlightedColour[3]; // 0x4
-    TFLOAT m_afPressedColour[3];     // 0x10
-    TFLOAT m_afColour[3];            // 0x1C
-    TFLOAT m_afSelectedColour[3];    // 0x28
-    TFLOAT m_fMarginX;               // 0x34: between the text and the frame
-    TFLOAT m_fMarginY;               // 0x38
-};
 
 // A button with a text: an entry of a menu's list or a button of the AI
 // network editor (0x364 bytes). Code in game/Unk7F068314.cpp.

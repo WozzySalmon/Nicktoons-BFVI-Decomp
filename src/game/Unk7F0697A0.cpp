@@ -3,10 +3,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/GUICommon.h"
 #include "game/TUnk7F0697A0.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F0697A0_Stripped() { return 0.0f; }
 
 TUnk7F0697A0 *TUnk7F0697A0::ms_pSingleton = TNULL;
 

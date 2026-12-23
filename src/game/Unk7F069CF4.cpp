@@ -1,11 +1,9 @@
 // An animation that changes the colour of GUI elements.
 #include <new>
 #include "toshi/TMemory.h"
+#include "game/GUICommon.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F069CF4.h"
-
-// A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F069CF4_Stripped() { return 0.0f; }
 
 TUnk7F069CF4::TUnk7F069CF4()
     : TUnk7F069FD0(TNULL), m_uiFrom(0), m_uiTo(0)
