@@ -1625,3 +1625,20 @@ does the same as the default.
 `subi; cmplwi r9,1` with the result unused: both arms of the `if` had the same
 statements, and the last jump pass merged them after the compare was already
 fixed (`TUnk7F14ADCC::Unk7F14AEC4`: the obstruction is filled in both arms).
+
+## One pointer for all of a loop's item reads
+
+`lfs f0,0x20(r9)` with `r9 = index * size + base` in a binary search and in the
+small loop inside it: the items' address is a pointer local declared in the
+loop body (`T *pItems = m_aItems;`) and both reads use it. Through an accessor
+that makes its own pointer (or `m_aItems[i]`) the loop pass folds the field's
+offset into the base (`addi rX,rX,0x20; lfs 0(rX)`). Declared before the loop,
+the address is set before the loop's entry test instead of after it
+(T2SortedVector::FindInsertionPoint; Unite's fn_7F065644, fn_7F066200 and
+fn_7F066A50 wait on this).
+
+## `fcmpu; cror un,eq,gt; bso` around one `fmr`: the larger of two
+
+`TFLOAT f = a; if (!(f >= b)) f = b; return f;` in an inline function that
+takes both by reference. By value, with a ternary, or with `TMath::Max` the
+code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
