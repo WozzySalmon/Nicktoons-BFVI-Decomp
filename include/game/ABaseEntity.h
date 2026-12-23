@@ -2,6 +2,7 @@
 #define GAME_ABASEENTITY_H
 
 #include "game/TUnk7F0CFlags.h"
+#include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
@@ -11,7 +12,7 @@ class TUnk7F082750;
 class APathfindingComponent;
 struct TUnkEvent;
 
-class ABaseEntity : public TObject {
+class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
     TDECLARE_CLASS();
 
 public:
@@ -65,8 +66,6 @@ public:
 
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
 
-    TUINT32 m_uiNode04;
-    TUINT32 m_uiNode08;
     TINT16 m_iUnk0C;
     TINT16 m_iUnk0E;
     TMatrix44 m_oMatrix;

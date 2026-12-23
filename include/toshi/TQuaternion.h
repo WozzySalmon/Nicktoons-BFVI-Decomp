@@ -28,11 +28,19 @@ public:
     TQuaternion(const TQuaternion &a_rcOther) { *this = a_rcOther; }
     TQuaternion(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW) { Set(a_fX, a_fY, a_fZ, a_fW); }
 
-    void SetConjugate()
+    void Negate()
     {
         x = -x;
         y = -y;
         z = -z;
+        w = -w;
+    }
+
+    // The conjugate negates x, y and z only; w is negated twice.
+    void SetConjugate()
+    {
+        Negate();
+        w = -w;
     }
 
     TVector4 &AsVector4() { return *(TVector4 *)this; }

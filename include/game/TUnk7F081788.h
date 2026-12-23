@@ -62,6 +62,8 @@ inline TUnk7F07E208 **TUnk7F081788::GetMeshes()
 
 // A triangle a ray hit (0x14 bytes).
 struct TUnk7F081930Item {
+    TUnk7F081930Item() : m_pList(TNULL), m_iMesh(-1), m_iTriangle(-1), m_fDistance(-1.0f), m_pOwner(TNULL) {}
+
     TUnk7F081F48 *m_pList; // 0x0
     TINT m_iMesh;          // 0x4
     TINT m_iTriangle;      // 0x8

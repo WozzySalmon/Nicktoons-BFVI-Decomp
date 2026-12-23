@@ -13,6 +13,8 @@ See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
   same SN ProDG (GCC 2.95, `libsn` 58), and many shared `T*`/`A*` classes.
   Always verify member offsets and behavior against `GU6E78`'s own disassembly
   since classes can gain or drop fields between games.
+  `tools/unitematch.py [UNIT] [--summary]` lists which unwritten functions here
+  look like one Unite has source for; run it before writing a unit.
 - **OpenBarnyard** (`/root/tools/OpenBarnyard`, *Barnyard* 2006, PC/MSVC,
   Toshi 2.0): large Toshi engine coverage with matching `T*` / `A*` naming.
 - **OpenJPOG** (`/root/tools/OpenJPOG`, *Jurassic Park: Operation Genesis* 2003,

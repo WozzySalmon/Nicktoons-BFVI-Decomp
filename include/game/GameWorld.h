@@ -7,6 +7,7 @@
 #include "game/ALight.h"
 #include "game/TUnk7F13B6EC.h"
 #include "game/TUnk8013558C.h"
+#include "toshi/T2DList.h"
 
 class ABaseEntity;
 
@@ -16,6 +17,9 @@ public:
     void Unk7F0C52E8(ABaseEntity *a_pEntity) __asm__("fn_7F0C52E8");
     void Unk7F0C538C(ABaseEntity *a_pEntity) __asm__("fn_7F0C538C");
     void Unk7F0C54F4(TINT a_iUnk, TFLOAT a_fDelta) __asm__("fn_7F0C54F4");
+
+    TINT m_iUnk00;                    // 0x0
+    T2DList<ABaseEntity> m_oEntities; // 0x4
 };
 
 class TUnk7F15560Prefix {

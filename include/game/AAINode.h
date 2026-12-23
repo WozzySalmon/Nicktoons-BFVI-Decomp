@@ -36,7 +36,7 @@ public:
     TUINT8 GetFlags() const { return m_uiFlags; }
     void SetFlag(TUINT8 a_uiFlag) { m_uiFlags |= a_uiFlag; }
     void ClearFlag(TUINT8 a_uiFlag) { m_uiFlags &= ~a_uiFlag; }
-    void SetMoveType(TUINT8 a_uiMoveType) { m_uiMoveType = a_uiMoveType; }
+    void SetMoveType(TUINT32 a_uiMoveType) { m_uiMoveType = a_uiMoveType; }
 
     // Sets up a link of the loader's array.
     void Create(AAINode *a_pNodeA, AAINode *a_pNodeB, TUINT32 a_uiMoveType)

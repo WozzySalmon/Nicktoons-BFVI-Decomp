@@ -59,6 +59,11 @@ public:
 
     TUnk7F082750 *Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F082750 *a_pUnk,
                               ACollisionFunctor *a_pFilter, TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3) __asm__("fn_7F07C0D8");
+    // The first thing a ray hits, with every hit in a_pHits; the range goes
+    // in and the distance out.
+    TUnk7F082750 *Unk7F07C9F4(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                              TUnk7F081930Items *a_pHits, TUnk7F082750 *a_pIgnore, ACollisionFunctor *a_pFilter,
+                              TINT a_iUnk, TINT a_iMask, TINT a_iUnk2) __asm__("fn_7F07C9F4");
     // The first thing a ray hits; the range goes in and the distance out.
     TUnk7F082750 *Unk7F07D228(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                               TUnk7F082750 *a_pIgnore, ACollisionFunctor *a_pFilter, TINT a_iUnk, TINT a_iMask, TINT a_iUnk2)

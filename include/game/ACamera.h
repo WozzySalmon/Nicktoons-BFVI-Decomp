@@ -34,7 +34,8 @@ public:
     ACamera();
     virtual ~ACamera();
     virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F029068");
-    virtual void Unk7F029BF0() __asm__("fn_7F029BF0");
+    // Switches the camera on or off.
+    virtual void Unk7F029BF0(TBOOL a_bEnabled) __asm__("fn_7F029BF0");
     virtual TBOOL Unk7F029BF4() __asm__("fn_7F029BF4");
 
     void LookAtDirection(const TVector4 &a_rcVec) __asm__("fn_7F029218");
