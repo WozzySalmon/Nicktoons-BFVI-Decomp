@@ -2644,5 +2644,22 @@ game/Unk7F18ED8C.cpp:
 	.rodata     start:0x80076D98 end:0x80076DB0
 	.sdata      start:0x80135778 end:0x8013577C
 
+game/Unk7F18EDFC.cpp:
+	.vmtext     start:0x7F18EDFC end:0x7F191AE0
+	.rodata     start:0x80076DB0 end:0x80077280
+
+game/Unk7F191AE0.cpp:
+	.vmtext     start:0x7F191AE0 end:0x7F192538
+	.rodata     start:0x80077280 end:0x80077378
+	.bss        start:0x800D3C60 end:0x800D3C80
+
+game/Unk7F192538.cpp:
+	.vmtext     start:0x7F192538 end:0x7F192BF0
+	.rodata     start:0x80077378 end:0x80077558
+
+game/Unk7F192BF0.cpp:
+	.vmtext     start:0x7F192BF0 end:0x7F192FC0
+	.rodata     start:0x80077558 end:0x80077568
+
 lib/vmtext_libs:
-	.vmtext     start:0x7F18EDFC end:0x7F1EB220
+	.vmtext     start:0x7F192FC0 end:0x7F1EB220
