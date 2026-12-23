@@ -89,7 +89,7 @@ void APickupManager::Unk7F13BA4C(TINT a_iIndex)
     m_au16Unk370[a_iIndex]++;
 }
 
-TUINT16 APickupManager::Unk7F13BA64(TINT a_iIndex)
+TINT APickupManager::Unk7F13BA64(TINT a_iIndex)
 {
     return m_au16Unk370[a_iIndex];
 }

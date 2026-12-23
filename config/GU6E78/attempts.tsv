@@ -11777,3 +11777,19 @@ OnActivate__21ACheatsEntryMenuState	game/Unk7F06439C	7F064554	claude	2026-12-23	
 OnRemoval__21ACheatsEntryMenuState	game/Unk7F06439C	7F064580	claude	2026-12-23	matched	written in the split-up trophy viewer file
 OnUpdate__21ACheatsEntryMenuStatef	game/Unk7F06439C	7F0645B4	claude	2026-12-23	matched	written in the split-up trophy viewer file
 Create__12TUnk7F064078	game/Unk7F0637FC	7F06412C	claude	2026-12-23	matched	linked
+SelectLevel__12TUnk7F0601D8ii	game/Unk7F0601D8	7F060D68	claude	2026-12-23	parked	2 of 453 differ: two hoisted addresses (+1700, +1716) in the other order; GCSE table would need 255 buckets instead of 259 (about 8 fewer insns). Permuter found nothing
+CreateMedals__12TUnk7F061548	game/Unk7F061548	7F061BF0	claude	2026-12-23	parked	18 of 359 differ, registers only: the temporary of iMedal / 4 is r6, original r5 (three loops), which also moves li r5,0. Permuter found nothing
+__12TUnk7F0601D8ffPi	game/Unk7F0601D8	7F0601D8	claude	2026-12-23	matched	written with the trophy viewer
+_._12TUnk7F0601D8	game/Unk7F0601D8	7F0602A0	claude	2026-12-23	matched	written with the trophy viewer
+Tick__12TUnk7F0601D8f	game/Unk7F0601D8	7F06034C	claude	2026-12-23	matched	written with the trophy viewer
+Create__12TUnk7F0601D8	game/Unk7F0601D8	7F0603F0	claude	2026-12-23	matched	written with the trophy viewer
+RemoveAll__12TUnk7F0601D8	game/Unk7F0601D8	7F060A8C	claude	2026-12-23	matched	written with the trophy viewer
+UpdateInput__12TUnk7F0601D8f	game/Unk7F0601D8	7F060BD0	claude	2026-12-23	matched	written with the trophy viewer
+PlayMoveSound__12TUnk7F0601D8	game/Unk7F0601D8	7F060D18	claude	2026-12-23	matched	written with the trophy viewer
+GetSelected__12TUnk7F0601D8	game/Unk7F0601D8	7F060D40	claude	2026-12-23	matched	written with the trophy viewer
+__12TUnk7F061548ff	game/Unk7F061548	7F061548	claude	2026-12-23	matched	written with the trophy viewer
+_._12TUnk7F061548	game/Unk7F061548	7F0617BC	claude	2026-12-23	matched	written with the trophy viewer
+Tick__12TUnk7F061548f	game/Unk7F061548	7F061994	claude	2026-12-23	matched	written with the trophy viewer
+UpdateText__12TUnk7F061548	game/Unk7F061548	7F06218C	claude	2026-12-23	matched	written with the trophy viewer
+UpdateLook__12TUnk7F061548	game/Unk7F061548	7F062464	claude	2026-12-23	matched	written with the trophy viewer
+PlayMoveSound__12TUnk7F061548	game/Unk7F061548	7F062590	claude	2026-12-23	matched	written with the trophy viewer

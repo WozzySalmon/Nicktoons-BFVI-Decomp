@@ -1,0 +1,317 @@
+// The levels in the trophy viewer.
+#include <new>
+#include "toshi/T2Locale.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
+#include "game/AApplication.h"
+#include "game/AConfirmLoadLevelState.h"
+#include "game/ARandom.h"
+#include "game/GUICommon.h"
+#include "game/PoolBlocks.h"
+#include "game/SoundFunctions.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F0601D8.h"
+#include "game/TUnk7F0637FC.h"
+#include "game/TUnk7F0664BC.h"
+#include "game/TUnk7F0665A4.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0A7C60.h"
+#include "game/TUnk80135224.h"
+#include "game/TUnkStateMgr.h"
+
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+
+TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+
+// The levels: a picture, the level and the number of its name.
+struct LevelInfo {
+    const TCHAR *m_szPicture;
+    const TCHAR *m_szLevel;
+    TINT m_iName;
+};
+
+static const LevelInfo s_aAct1Levels[] = {
+    { "A1L1_Picture", "A1L1", 0xBB },
+    { "A1L2_Picture", "A1L2", 0xBC },
+    { "A1L3_Picture", "A1L3", 0xBD },
+};
+
+static const LevelInfo s_aAct2Levels[] = {
+    { "A1L4_Picture", "A1L4", 0xBE },
+    { "A1L5_Picture", "A1L5", 0xBF },
+    { "A2L1_Picture", "A2L1", 0xC0 },
+    { "A2L2_Picture", "A2L2", 0xC1 },
+};
+
+static const LevelInfo s_aAct3Levels[] = {
+    { "A2L4_Picture", "A2L4", 0xC2 },
+    { "A3L2_Picture", "A3L2", 0xC3 },
+    { "A3L3_Picture", "A3L3", 0xC4 },
+};
+
+struct ActInfo {
+    const LevelInfo *m_pLevels;
+    TINT m_iNumLevels;
+};
+
+static const ActInfo s_aActs[TUnk7F0601D8::NUM_ROWS] = {
+    { s_aAct1Levels, 3 },
+    { s_aAct2Levels, 4 },
+    { s_aAct3Levels, 3 },
+};
+
+TUnk7F0601D8::TUnk7F0601D8(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
+    : m_pRows(TNULL), m_iColumn(0), m_iRow(0), m_fTime(0.0f), m_pbCanPlay(a_pbCanPlay)
+{
+    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    Create();
+}
+
+TUnk7F0601D8::~TUnk7F0601D8()
+{
+    RemoveAll();
+}
+
+void TUnk7F0601D8::Tick(TFLOAT a_fDeltaTime)
+{
+    if (IsVisible()) {
+        m_fTime += a_fDeltaTime * 4.0f;
+        TMath::NormaliseAngle(m_fTime);
+        SelectLevel(m_iColumn, m_iRow);
+        UpdateInput(a_fDeltaTime);
+        TUnk7F18BD34::Tick(a_fDeltaTime);
+    }
+}
+
+void TUnk7F0601D8::Create()
+{
+    TFLOAT fScreenWidth, fScreenHeight;
+    GetDimensions(fScreenWidth, fScreenHeight);
+    TFLOAT fMaxWidth = 0.0f;
+    TFLOAT fMaxHeight = 0.0f;
+    TFLOAT fAlpha = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    m_pRows = new Row[NUM_ROWS];
+    for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
+        const ActInfo &rAct = s_aActs[iRow];
+        Row &rRow = m_pRows[iRow];
+        rRow.m_pLevels = new Level[rAct.m_iNumLevels];
+        rRow.m_iNumLevels = rAct.m_iNumLevels;
+        for (TINT i = 0; i < rRow.m_iNumLevels; i++) {
+            rRow.m_pLevels[i].m_szLevel = rAct.m_pLevels[i].m_szLevel;
+            rRow.m_pLevels[i].m_iName = rAct.m_pLevels[i].m_iName;
+            rRow.m_pLevels[i].m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(rAct.m_pLevels[i].m_szPicture), TTRUE);
+            TBOOL bClosed = pGame->IsLevelDone(TString8(rAct.m_pLevels[i].m_szLevel)) ^ TTRUE;
+            if (bClosed)
+                rRow.m_pLevels[i].m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("QuestionMark"), TFALSE);
+            rRow.m_pLevels[i].m_oPicture.SetAnchors(1, 4);
+            TFLOAT fWidth, fHeight;
+            rRow.m_pLevels[i].m_oPicture.GetDimensions(fWidth, fHeight);
+            rRow.m_pLevels[i].m_oPicture.SetAlpha(fAlpha);
+            rRow.m_pLevels[i].m_oFrame.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("PlacesDiscovered"), TTRUE);
+            rRow.m_pLevels[i].m_oFrame.SetAnchors(1, 4);
+            rRow.m_pLevels[i].m_oFrame.SetAlpha(fAlpha);
+            rRow.m_pLevels[i].m_fWidth = fWidth;
+            rRow.m_pLevels[i].m_fHeight = fHeight;
+            fMaxWidth = TMath::Max(fWidth, fMaxWidth);
+            fMaxHeight = TMath::Max(fHeight, fMaxHeight);
+            fWidth *= 1.5f;
+            fHeight *= 1.5f;
+            rRow.m_pLevels[i].m_oFrame.SetDimensions(fWidth, fHeight);
+            rRow.m_pLevels[i].m_fFrameWidth = fWidth;
+            rRow.m_pLevels[i].m_fFrameHeight = fHeight;
+            AddChildTail(&rRow.m_pLevels[i].m_oFrame);
+            AddChildTail(&rRow.m_pLevels[i].m_oPicture);
+        }
+    }
+
+    TFLOAT fY = fMaxHeight * 0.5f;
+    fMaxWidth += 32.0f;
+    for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
+        Row &rRow = m_pRows[iRow];
+        TFLOAT fX = -TMath::FloorToInt(rRow.m_iNumLevels * 0.5f) * fMaxWidth;
+        if ((rRow.m_iNumLevels & 1) == 0)
+            fX += fMaxWidth * 0.5f;
+        for (TINT i = 0; i < rRow.m_iNumLevels; i++) {
+            rRow.m_pLevels[i].m_oPicture.SetTransform(fX, fY, 0.0f);
+            rRow.m_pLevels[i].m_oFrame.SetTransform(fX, fY, 0.0f);
+            if (ARandom::ms_pSingleton->m_oRandom.GetInt(100) > 50)
+                rRow.m_pLevels[i].m_oFrame.Unk7F18DE74();
+            if (ARandom::ms_pSingleton->m_oRandom.GetInt(100) > 50)
+                rRow.m_pLevels[i].m_oFrame.Unk7F18DE98();
+            fX += fMaxWidth;
+            rRow.m_pLevels[i].m_oPicture.SetDimensions(rRow.m_pLevels[i].m_fWidth * 0.75f, rRow.m_pLevels[i].m_fHeight * 0.75f);
+            rRow.m_pLevels[i].m_oFrame.SetDimensions(rRow.m_pLevels[i].m_fFrameWidth * 0.75f, rRow.m_pLevels[i].m_fFrameHeight * 0.75f);
+        }
+        fY += fMaxHeight + 10.0f;
+    }
+
+    m_oName.SetFont(lbl_80135214, fScreenWidth);
+    m_oName.SetAlign(1);
+    m_oName.SetAnchors(1, 4);
+    m_oName.SetTransform(0.0f, fY, 0.0f);
+    m_oName.SetColour(0xF2EC42FF);
+    AddChildTail(&m_oName);
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5B), TTRUE);
+    m_oText.SetColour(0xF2EC42FF);
+    m_oText.SetAnchors(8, 8);
+    AddChildTail(&m_oText);
+    SelectLevel(0, 0);
+    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    for (TINT i = 0; i < NUM_FINDS; i++) {
+        AddChildTail(&m_aFinds[i]);
+        m_aFinds[i].SetVisible(TFALSE);
+    }
+}
+
+void TUnk7F0601D8::RemoveAll()
+{
+    for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
+        Row &rRow = m_pRows[iRow];
+        for (TINT i = 0; i < rRow.m_iNumLevels; i++)
+            rRow.m_pLevels[i].m_oPicture.RemoveSelf();
+        delete[] rRow.m_pLevels;
+    }
+    delete[] m_pRows;
+    m_pRows = TNULL;
+    m_oName.RemoveSelf();
+    m_oText.RemoveSelf();
+    for (TINT i = 0; i < NUM_FINDS; i++)
+        m_aFinds[i].RemoveSelf();
+}
+
+void TUnk7F0601D8::UpdateInput(TFLOAT a_fDeltaTime)
+{
+    m_oInput.Unk7F008E50(a_fDeltaTime);
+    if (m_oInput.Unk7F0097D0(2)) {
+        SelectLevel(m_iColumn, m_iRow - 1);
+        PlayMoveSound();
+    } else if (m_oInput.Unk7F0097D0(3)) {
+        SelectLevel(m_iColumn, m_iRow + 1);
+        PlayMoveSound();
+    } else if (m_oInput.Unk7F0097D0(4)) {
+        SelectLevel(m_iColumn - 1, m_iRow);
+        PlayMoveSound();
+    } else if (m_oInput.Unk7F0097D0(5)) {
+        SelectLevel(m_iColumn + 1, m_iRow);
+        PlayMoveSound();
+    } else if (m_oInput.Unk7F0097D0(1) && *m_pbCanPlay) {
+        Level *pLevel = GetSelected();
+        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(pLevel->m_szLevel));
+        fn_7F015A34(3, -1);
+    }
+}
+
+void TUnk7F0601D8::PlayMoveSound()
+{
+    fn_7F015A34(2, -1);
+}
+
+TUnk7F0601D8::Level *TUnk7F0601D8::GetSelected()
+{
+    return &m_pRows[m_iRow].m_pLevels[m_iColumn];
+}
+
+void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
+{
+    TFLOAT fAlpha = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TUnk7F086C1C *pGame = lbl_801352C8;
+    Level *pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
+    m_oName.SetText(T2Locale::ms_pSingleton->GetString(pLevel->m_iName));
+    pLevel->m_oPicture.SetAlpha(fAlpha);
+    pLevel->m_oPicture.SetDimensions(pLevel->m_fWidth * 0.75f, pLevel->m_fHeight * 0.75f);
+    pLevel->m_oFrame.SetAlpha(fAlpha);
+    pLevel->m_oFrame.SetDimensions(pLevel->m_fFrameWidth * 0.75f, pLevel->m_fFrameHeight * 0.75f);
+
+    if (a_iRow > NUM_ROWS - 1)
+        a_iRow = 0;
+    else if (a_iRow < 0)
+        a_iRow = NUM_ROWS - 1;
+    Row *pRow = &m_pRows[a_iRow];
+    TINT iNumLevels = pRow->m_iNumLevels;
+    if (a_iColumn >= iNumLevels)
+        a_iColumn = 0;
+    else if (a_iColumn < 0)
+        a_iColumn = iNumLevels - 1;
+    m_iColumn = a_iColumn;
+    m_iRow = a_iRow;
+
+    TFLOAT fScale = 0.05f * (Unk7F1E8E0C(m_fTime) + 1.0f) + 1.0f;
+    pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
+    TBOOL bDone = pGame->IsLevelDone(TString8(pLevel->m_szLevel));
+    if (bDone) {
+        *m_pbCanPlay = TTRUE;
+        m_oName.SetText(T2Locale::ms_pSingleton->GetString(pLevel->m_iName));
+    } else {
+        *m_pbCanPlay = TFALSE;
+        m_oName.SetText(TS16_LITERAL("\000?\000?\000?\000"));
+    }
+    pLevel->m_oPicture.SetAlpha(1.0f);
+    pLevel->m_oPicture.SetDimensions(pLevel->m_fWidth * fScale, pLevel->m_fHeight * fScale);
+    pLevel->m_oFrame.SetAlpha(1.0f);
+    pLevel->m_oFrame.SetDimensions(pLevel->m_fFrameWidth * fScale, pLevel->m_fFrameHeight * fScale);
+
+    // What is left of the costumes, from the right.
+    TUnk7F086C1C::Finds oFinds;
+    TFLOAT fX = 0.0f;
+    TINT iPicture = 0;
+    TFLOAT fWidth, fHeight;
+    pGame->GetFinds(TString8(pLevel->m_szLevel), oFinds);
+    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    if (pGame->IsLevelDone(TString8(pLevel->m_szLevel))) {
+        TUnk7F0A7A5C &rGame = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4;
+        TINT iLeft = (TINT8)rGame.m_auiUnkD8[pGame->GetLevelIndex(TString8(pLevel->m_szLevel))];
+        TINT iNumLeft = TMath::Max(5 - iLeft, 1);
+        TFLOAT fPictureScale = pData->m_fUnk864;
+        for (; iPicture < iNumLeft; iPicture++) {
+            m_aFinds[iPicture].SetAnchors(8, 8);
+            m_aFinds[iPicture].m_oTransform.SetIdentity();
+            m_aFinds[iPicture].SetTransform(fX, -pData->m_fUnk868, 0.0f);
+            m_aFinds[iPicture].m_oTransform.Scale(fPictureScale, fPictureScale);
+            m_aFinds[iPicture].Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("SecretCostumes"), TFALSE);
+            m_aFinds[iPicture].SetDimensions(40.0f, 40.0f);
+            m_aFinds[iPicture].GetDimensions(fWidth, fHeight);
+            fX -= fWidth * fPictureScale;
+            m_aFinds[iPicture].SetVisible(bDone);
+            m_aFinds[iPicture].SetAlpha(1.0f);
+        }
+        TFLOAT fLastWidth, fLastHeight;
+        m_aFinds[0].GetDimensions(fLastWidth, fLastHeight);
+        m_oText.m_oTransform.SetTranslation(m_aFinds[0].GetTransform().m_aVectors[2].x - 5.0f, m_aFinds[0].GetTransform().m_aVectors[2].y - fLastHeight * fPictureScale);
+        m_oText.SetVisible(bDone);
+        SetElementScale(&m_oText, 0.75f);
+    }
+
+    // The things found, from the left.
+    TINT iFind = 0;
+    fX = 0.0f;
+    for (; iPicture < NUM_FINDS; iPicture++, iFind++) {
+        if (iFind < oFinds.Size()) {
+            TINT iThing = oFinds.At(iFind);
+            TBOOL bFound = pGame->IsFound(iThing);
+            m_aFinds[iPicture].SetAnchors(6, 6);
+            m_aFinds[iPicture].m_oTransform.SetIdentity();
+            m_aFinds[iPicture].SetTransform(fX, -pData->m_fUnk868, 0.0f);
+            const TCHAR *szPicture = GetFindPicture(iThing);
+            if (bFound) {
+                m_aFinds[iPicture].Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(szPicture), TTRUE);
+            } else {
+                TString8 strPicture(szPicture);
+                strPicture.Concat("1", -1);
+                m_aFinds[iPicture].Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(strPicture.GetBuffer()), TTRUE);
+            }
+            m_aFinds[iPicture].GetDimensions(fWidth, fHeight);
+            fX += fWidth;
+            m_aFinds[iPicture].SetVisible(bDone);
+            m_aFinds[iPicture].SetAlpha(bFound ? 1.0f : 0.5f);
+        } else {
+            m_aFinds[iPicture].SetVisible(TFALSE);
+        }
+    }
+}

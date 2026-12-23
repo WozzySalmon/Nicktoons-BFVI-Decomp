@@ -3,9 +3,10 @@
 
 #include "toshi/Defines.h"
 
-// Nearly every file of the GUI has the number 0.0 before its other numbers.
+// Nearly every file of the GUI has an empty string before its other constants.
 // It must come from a function that the linker removed, in a header all of
-// them include; only this number is left of it.
-static TSTRIPPED TFLOAT GUICommon_Stripped() { return 0.0f; }
+// them include; only the string is left of it (TUnk7F061548 uses the same
+// copy for its last medal, which has no items).
+static TSTRIPPED const TCHAR *GUICommon_Stripped() { return ""; }
 
 #endif

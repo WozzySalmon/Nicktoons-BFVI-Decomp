@@ -1,0 +1,296 @@
+// The medals in the trophy viewer.
+#include <new>
+#include "toshi/T2Locale.h"
+#include "toshi/TMath.h"
+#include "toshi/TMemory.h"
+#include "toshi/TRandom.h"
+#include "game/APickupData.h"
+#include "game/APickupManager.h"
+#include "game/GUICommon.h"
+#include "game/SoundFunctions.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F061548.h"
+#include "game/TUnk7F0665A4.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk80135224.h"
+
+extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+
+TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+
+// The medals for pickups: the kind, the picture, and the texts: the name,
+// what it is for once it is won, and what is left to do.
+struct PickupMedal {
+    TINT m_iPickup;
+    const TCHAR *m_szPicture;
+    TINT m_iName;
+    TINT m_iWonText;
+    TINT m_iText;
+};
+
+static const PickupMedal s_aPickupMedals[] = {
+    { 4, "GrandGatherer", 0x105, 0x11C, 0x138 },
+    { 6, "Archeologist", 0x106, 0x11D, 0x139 },
+    { 2, "FeatherFinder", 0x107, 0x11E, 0x13A },
+    { 8, "CrystalCollector", 0x108, 0x11F, 0x13B },
+    { 0, "TuskTrapper", 0x109, 0x120, 0x13C },
+    { 10, "GearGrabber", 0x10A, 0x121, 0x13D },
+    { 12, "ShellSeeker", 0x10B, 0x122, 0x13E },
+};
+
+// The medals for four items each; the last is for all of them.
+struct ItemMedal {
+    const TCHAR *m_szPicture;
+    TINT m_iName;
+    TINT m_iWonText;
+    TINT m_iText;
+    const TCHAR *m_aszItems[4];
+};
+
+static const ItemMedal s_aItemMedals[] = {
+    { "Architect1", 0x10C, 0x123, 0x13F, { "ITEM-001", "ITEM-013", "ITEM-025", "ITEM-037" } },
+    { "Architect2", 0x10D, 0x124, 0x140, { "ITEM-002", "ITEM-014", "ITEM-026", "ITEM-038" } },
+    { "Architect4", 0x10E, 0x125, 0x141, { "ITEM-004", "ITEM-028", "ITEM-040", "ITEM-016" } },
+    { "Architect6", 0x10F, 0x126, 0x142, { "ITEM-018", "ITEM-030", "ITEM-042", "ITEM-006" } },
+    { "Architect7", 0x110, 0x127, 0x143, { "ITEM-031", "ITEM-043", "ITEM-007", "ITEM-019" } },
+    { "Architect9", 0x111, 0x128, 0x144, { "ITEM-045", "ITEM-009", "ITEM-021", "ITEM-033" } },
+    { "Architect11", 0x112, 0x129, 0x145, { "ITEM-011", "ITEM-023", "ITEM-035", "ITEM-047" } },
+    { "Architect12", 0x113, 0x12A, 0x146, { "ITEM-012", "ITEM-024", "ITEM-036", "ITEM-048" } },
+    { "SalvageHunter", 0x114, 0x12B, 0x147, { "", "", "", "" } },
+};
+
+// The medals for what is destroyed.
+struct DemolitionMedal {
+    const TCHAR *m_szPicture;
+    TINT m_iName;
+    TINT m_iWonText;
+    TINT m_iText;
+};
+
+static const DemolitionMedal s_aDemolitionMedals[] = {
+    { "DemolitionCrab", 0x115, 0x12C, 0x148 },
+    { "DemolitionTurf", 0x116, 0x12D, 0x149 },
+    { "DemolitionSand", 0x117, 0x12E, 0x14A },
+    { "DemolitionVolcanic", 0x118, 0x12F, 0x14B },
+};
+
+TUnk7F061548::TUnk7F061548(TFLOAT a_fWidth, TFLOAT a_fHeight)
+    : m_oTable(NUM_ROWS, NUM_COLUMNS, 10.0f, 15.0f), m_iColumn(0), m_iRow(0)
+{
+    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    m_oTable.SetAnchors(1, 1);
+    TFLOAT fOffset = 0.0f;
+    CreateMedals();
+    AddChildTail(&m_oTable);
+    UpdateLook();
+
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x105), TTRUE);
+    m_oText.SetScale(0.85f);
+    m_oText.SetAnchors(7, 7);
+    m_oText.SetTransform(fOffset, -5.0f, 0.0f);
+    AddChildTail(&m_oText);
+    fOffset = m_oText.GetLineHeight() + 5.0f;
+    m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x105), TTRUE);
+    m_oName.SetAnchors(7, 7);
+    m_oName.SetTransform(0.0f, -(fOffset + 5.0f), 0.0f);
+    AddChildTail(&m_oName);
+    UpdateText();
+
+    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
+    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
+}
+
+TUnk7F061548::~TUnk7F061548()
+{
+    m_oText.RemoveSelf();
+    m_oName.RemoveSelf();
+    for (TINT i = 0; i < NUM_PICKUP_MEDALS; i++)
+        m_oTable.RemoveElement(&m_aPickupMedals[i]);
+    for (TINT i = 0; i < NUM_ITEM_MEDALS; i++)
+        m_oTable.RemoveElement(&m_aItemMedals[i]);
+    for (TINT i = 0; i < NUM_DEMOLITION_MEDALS; i++)
+        m_oTable.RemoveElement(&m_aDemolitionMedals[i]);
+}
+
+void TUnk7F061548::Tick(TFLOAT a_fDeltaTime)
+{
+    if (IsVisible()) {
+        m_oInput.Unk7F008E50(a_fDeltaTime);
+        if (m_oInput.Unk7F0097D0(3)) {
+            m_iRow++;
+            if (m_iRow > NUM_ROWS - 1)
+                m_iRow = 0;
+            UpdateLook();
+            UpdateText();
+            PlayMoveSound();
+        } else if (m_oInput.Unk7F0097D0(2)) {
+            m_iRow--;
+            if (m_iRow < 0)
+                m_iRow = NUM_ROWS - 1;
+            UpdateLook();
+            UpdateText();
+            PlayMoveSound();
+        } else if (m_oInput.Unk7F0097D0(4)) {
+            m_iColumn--;
+            if (m_iColumn < 0)
+                m_iColumn = NUM_COLUMNS - 1;
+            UpdateLook();
+            UpdateText();
+            PlayMoveSound();
+        } else if (m_oInput.Unk7F0097D0(5)) {
+            m_iColumn++;
+            if (m_iColumn > NUM_COLUMNS - 1)
+                m_iColumn = 0;
+            UpdateLook();
+            UpdateText();
+            PlayMoveSound();
+        }
+
+        m_fTime += a_fDeltaTime * 4.0f;
+        TMath::NormaliseAngle(m_fTime);
+        const TFLOAT fPulse = 0.05f;
+        TFLOAT fScale = fPulse * (Unk7F1E8E0C(m_fTime) + 1.0f) + 1.0f;
+        TUnk7F18BD34 *pMedal = m_oTable.GetElement(m_iRow, m_iColumn);
+        TFLOAT fX, fY;
+        pMedal->m_oTransform.GetTranslation(fX, fY);
+        pMedal->m_oTransform.SetIdentity();
+        pMedal->m_oTransform.SetTranslation(fX, fY);
+        pMedal->m_oTransform.Rotate(m_afAngles[m_iRow * NUM_COLUMNS + m_iColumn]);
+        pMedal->m_oTransform.Scale(fScale, fScale);
+        TUnk7F18BD34::Tick(a_fDeltaTime);
+    }
+}
+
+void TUnk7F061548::CreateMedals()
+{
+    TRandom oRandom;
+    oRandom.SetSeed(0x6041980);
+    TINT iMedal = 0;
+    TFLOAT fMaxAngle = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk850;
+    for (TINT i = 0; i < NUM_MEDALS; i++)
+        m_afAngles[i] = oRandom.GetFloatMinMax(-fMaxAngle, fMaxAngle);
+
+    for (TINT i = 0; i < NUM_PICKUP_MEDALS; i++, iMedal++) {
+        TUnk7F0703CC &rMedal = m_aPickupMedals[i];
+        T2GUITextureSection *pSection;
+        if (APickupManager::ms_pSingleton->GetCount(s_aPickupMedals[i].m_iPickup) >= APickupData::ms_pSingleton->GetPrice(s_aPickupMedals[i].m_iPickup, 3)) {
+            pSection = T2GUITextureSectionManager::GetTextureSection(s_aPickupMedals[i].m_szPicture);
+            m_abPickupMedals[i] = TTRUE;
+        } else {
+            pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
+            m_abPickupMedals[i] = TFALSE;
+        }
+        rMedal.Unk7F18DC94(pSection->GetWidth(), pSection->GetHeight());
+        rMedal.Unk7F18DCA0(pSection, TFALSE);
+        rMedal.SetAnchors(0, 0);
+        rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
+        m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
+    }
+
+    TBOOL bAll = TTRUE;
+    for (TINT i = 0; i < NUM_ITEM_MEDALS; i++, iMedal++) {
+        TUnk7F0703CC &rMedal = m_aItemMedals[i];
+        TBOOL bWon;
+        if (i == NUM_ITEM_MEDALS - 1) {
+            bWon = bAll;
+        } else {
+            TBOOL bHasAll = TTRUE;
+            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[0]);
+            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[1]);
+            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[2]);
+            bHasAll = bHasAll && lbl_801352C8->Unk7F08AE44(s_aItemMedals[i].m_aszItems[3]);
+            bWon = bHasAll;
+            bAll = bAll && bWon;
+        }
+        m_abItemMedals[i] = bWon;
+        T2GUITextureSection *pSection;
+        if (bWon)
+            pSection = T2GUITextureSectionManager::GetTextureSection(s_aItemMedals[i].m_szPicture);
+        else
+            pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
+        rMedal.Unk7F18DC94(pSection->GetWidth(), pSection->GetHeight());
+        rMedal.Unk7F18DCA0(pSection, TFALSE);
+        rMedal.SetAnchors(0, 0);
+        rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
+        m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
+    }
+
+    for (TINT i = 0; i < NUM_DEMOLITION_MEDALS; i++, iMedal++) {
+        TUnk7F0703CC &rMedal = m_aDemolitionMedals[i];
+        T2GUITextureSection *pSection;
+        if (APickupManager::ms_pSingleton->Unk7F13BA64(i) >= 6) {
+            pSection = T2GUITextureSectionManager::GetTextureSection(s_aDemolitionMedals[i].m_szPicture);
+            m_abDemolitionMedals[i] = TTRUE;
+        } else {
+            pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
+            m_abDemolitionMedals[i] = TFALSE;
+        }
+        rMedal.Unk7F18DC94(pSection->GetWidth(), pSection->GetHeight());
+        rMedal.Unk7F18DCA0(pSection, TFALSE);
+        rMedal.SetAnchors(0, 0);
+        rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
+        m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
+    }
+    m_oTable.Tick(0.0f);
+}
+
+void TUnk7F061548::UpdateText()
+{
+    TINT iMedal = m_iRow + m_iColumn * NUM_ROWS;
+    if (iMedal < NUM_PICKUP_MEDALS) {
+        TINT iCount = APickupManager::ms_pSingleton->GetCount(s_aPickupMedals[iMedal].m_iPickup);
+        if (!m_abPickupMedals[iMedal]) {
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
+            const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aPickupMedals[iMedal].m_iText);
+            m_strText.Format(wszText, APickupData::ms_pSingleton->GetPrice(s_aPickupMedals[iMedal].m_iPickup, 3) - iCount);
+        } else {
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(s_aPickupMedals[iMedal].m_iName), TTRUE);
+            m_strText.Format(T2Locale::ms_pSingleton->GetString(s_aPickupMedals[iMedal].m_iWonText), iCount);
+        }
+    } else if (iMedal < NUM_PICKUP_MEDALS + NUM_ITEM_MEDALS) {
+        iMedal -= NUM_PICKUP_MEDALS;
+        if (m_abItemMedals.m_aItems[iMedal] == TTRUE) {
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(s_aItemMedals[iMedal].m_iName), TTRUE);
+            m_strText.Copy(T2Locale::ms_pSingleton->GetString(s_aItemMedals[iMedal].m_iWonText));
+        } else {
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
+            m_strText.Copy(T2Locale::ms_pSingleton->GetString(s_aItemMedals[iMedal].m_iText));
+        }
+    } else if (iMedal < NUM_MEDALS) {
+        iMedal -= NUM_PICKUP_MEDALS + NUM_ITEM_MEDALS;
+        TINT iCount = APickupManager::ms_pSingleton->Unk7F13BA64(iMedal);
+        if (!m_abDemolitionMedals[iMedal]) {
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
+            m_strText.Format(T2Locale::ms_pSingleton->GetString(s_aDemolitionMedals[iMedal].m_iText), 6 - iCount);
+        } else {
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(s_aDemolitionMedals[iMedal].m_iName), TTRUE);
+            m_strText.Format(T2Locale::ms_pSingleton->GetString(s_aDemolitionMedals[iMedal].m_iWonText), iCount);
+        }
+    }
+    m_oText.ShowText(m_strText.GetBuffer(), TTRUE);
+    m_oText.SetScale(0.85f);
+}
+
+void TUnk7F061548::UpdateLook()
+{
+    TFLOAT fAlpha = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk778;
+    for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
+        for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++) {
+            TUnk7F18BD34 *pMedal = m_oTable.GetElement(iRow, iColumn);
+            pMedal->SetAlpha(fAlpha);
+            TFLOAT fX, fY;
+            pMedal->m_oTransform.GetTranslation(fX, fY);
+            pMedal->m_oTransform.SetIdentity();
+            pMedal->m_oTransform.SetTranslation(fX, fY);
+            pMedal->m_oTransform.Rotate(m_afAngles[iRow * NUM_COLUMNS + iColumn]);
+        }
+    }
+    m_oTable.GetElement(m_iRow, m_iColumn)->SetAlpha(1.0f);
+}
+
+void TUnk7F061548::PlayMoveSound()
+{
+    fn_7F015A34(2, -1);
+}
