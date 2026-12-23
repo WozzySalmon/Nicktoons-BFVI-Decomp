@@ -298,11 +298,11 @@ void TUnk7F07347C::Render()
             if (pChild == m_pContent && m_bClipContent) {
                 TFLOAT fClipX = (fWidth - 2.0f * fCornerWidth) * 0.5f;
                 TFLOAT fClipY = (fHeight - fCornerHeight) * 0.5f;
-                lbl_80135760->Unk7F18BAC4()->SetClip(-fClipX, fClipY, fClipX, -fClipY);
+                lbl_80135760->Unk7F18BAC4()->SetScissor(-fClipX, fClipY, fClipX, -fClipY);
             }
             pChild->Render();
             if (pChild == m_pContent && m_bClipContent)
-                lbl_80135760->Unk7F18BAC4()->ResetClip();
+                lbl_80135760->Unk7F18BAC4()->ClearScissor();
             pChild->PostRender();
         }
     }

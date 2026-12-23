@@ -11888,3 +11888,27 @@ _._17AInGamePopUpState	game/Unk7F03ED30	7F03EDE4	claude	2026-12-23	matched	writt
 OnInsertion__17AInGamePopUpState	game/Unk7F03ED30	7F03EE34	claude	2026-12-23	matched	written from its disassembly
 OnRemoval__17AInGamePopUpState	game/Unk7F03ED30	7F03EF08	claude	2026-12-23	matched	written from its disassembly
 OnUpdate__17AInGamePopUpStatef	game/Unk7F03ED30	7F03EF48	claude	2026-12-23	matched	written from its disassembly
+__12TUnk7F074D34	game/Unk7F074D34	7F074D34	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+_._12TUnk7F074D34	game/Unk7F074D34	7F074E60	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+CreateMaterial__12TUnk7F074D34P8TTexture	game/Unk7F074D34	7F074EC4	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+CreateMaterial__12TUnk7F074D34PCc	game/Unk7F074D34	7F074F28	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+DestroyMaterial__12TUnk7F074D34P13T2GUIMaterial	game/Unk7F074D34	7F074F88	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+GetTexture__12TUnk7F074D34PCc	game/Unk7F074D34	7F074FE8	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+GetWidth__12TUnk7F074D34P13T2GUIMaterial	game/Unk7F074D34	7F075020	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+GetHeight__12TUnk7F074D34P13T2GUIMaterial	game/Unk7F074D34	7F07502C	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+ScaleCoords__12TUnk7F074D34RfT1	game/Unk7F074D34	7F075038	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+BeginScene__12TUnk7F074D34	game/Unk7F074D34	7F07511C	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+EndScene__12TUnk7F074D34	game/Unk7F074D34	7F075510	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+SetMaterial__12TUnk7F074D34P13T2GUIMaterial	game/Unk7F074D34	7F075544	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+PushTransform__12TUnk7F074D34RC14T2GUITransformRC8TVector2T2	game/Unk7F074D34	7F075680	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+PopTransform__12TUnk7F074D34	game/Unk7F074D34	7F0757B0	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+SetTransform__12TUnk7F074D34RC14T2GUITransform	game/Unk7F074D34	7F0757C8	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+RenderRectangle__12TUnk7F074D34RC8TVector2N31	game/Unk7F074D34	7F075814	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+RenderTriStrip__12TUnk7F074D34P8TVector2T1i	game/Unk7F074D34	7F075928	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+RenderLine__12TUnk7F074D34ffff	game/Unk7F074D34	7F0759DC	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+RenderLine__12TUnk7F074D34RC8TVector2T1	game/Unk7F074D34	7F075AD4	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+RenderOutlineRectangle__12TUnk7F074D34RC8TVector2T1	game/Unk7F074D34	7F075BB4	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+RenderFilledRectangle__12TUnk7F074D34RC8TVector2T1	game/Unk7F074D34	7F075D00	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+UpdateTransform__12TUnk7F074D34	game/Unk7F074D34	7F075E28	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+SetScissor__12TUnk7F074D34ffff	game/Unk7F074D34	7F075F2C	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly
+ClearScissor__12TUnk7F074D34	game/Unk7F074D34	7F075FF8	claude	2026-12-23	matched	from OpenBarnyard's AGUI2Renderer and its disassembly

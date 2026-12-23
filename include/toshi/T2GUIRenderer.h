@@ -8,8 +8,8 @@ class TTexture;
 class TVector2;
 class T2GUITransform;
 
-// The GUI's renderer (OpenBarnyard's T2GUIRenderer), abstract. Only the calls
-// the game's code uses have a known meaning. Code in game/Unk7F18DEBC.cpp.
+// The GUI's renderer (OpenBarnyard's T2GUIRenderer), abstract. Code in
+// game/Unk7F18DEBC.cpp.
 class T2GUIRenderer {
 public:
     T2GUIRenderer();
@@ -25,17 +25,17 @@ public:
     virtual void SetMaterial(T2GUIMaterial *a_pMaterial) = 0;
     virtual void PushTransform(const T2GUITransform &a_rcTransform, const TVector2 &a_rcAnchorPos, const TVector2 &a_rcPivotPos) = 0;
     virtual void PopTransform() = 0;
-    virtual void UnkSlot13() = 0;
+    virtual void SetTransform(const T2GUITransform &a_rcTransform) = 0;
     virtual void SetColour(TUINT32 a_uiColour) = 0;
     virtual void RenderRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB, const TVector2 &a_rcUV1, const TVector2 &a_rcUV2) = 0;
     virtual void RenderTriStrip(TVector2 *a_pPoints, TVector2 *a_pUVs, TINT a_iCount) = 0;
     virtual void RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2) = 0;
-    virtual void UnkSlot18() = 0;
-    virtual void UnkSlot19() = 0;
-    virtual void UnkSlot20() = 0;
+    virtual void RenderLine(const TVector2 &a_rcA, const TVector2 &a_rcB) = 0;
+    virtual void RenderOutlineRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB) = 0;
+    virtual void RenderFilledRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB) = 0;
     virtual void ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY) = 0;
-    virtual void SetClip(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TFLOAT a_fBottom) = 0;
-    virtual void ResetClip() = 0;
+    virtual void SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TFLOAT a_fBottom) = 0;
+    virtual void ClearScissor() = 0;
 
     // The characters T2GUIFont draws white, because they have colours of their
     // own (button pictures?): a bit for each.

@@ -50,10 +50,6 @@ void fn_800285D0(TUINT *a_puiLength);
 void fn_8003D488();
 void fn_8003BCD4(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight);
 void fn_8003BD50(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
-void fn_8003EDC4(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5);
-void fn_8001F160(TFLOAT (*a_pMatrix)[4], TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear, TFLOAT a_fFar);
-void fn_8003E9DC(TFLOAT (*a_pMatrix)[4], TINT a_iType);
-void fn_8001EFE0(TUnk30 *a_pMatrix);
 }
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
@@ -168,9 +164,9 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
         fn_8003EDC4(1.0f, 1.0f, 640.0f, 448.0f, fZero, 1.0f);
 
-        TFLOAT aProjection[4][4];
-        fn_8001F160(aProjection, fZero, 448.0f, fZero, 640.0f, fZero, -16777215.0f);
-        fn_8003E9DC(aProjection, 1);
+        TUnk40 oProjection;
+        fn_8001F160(&oProjection, fZero, 448.0f, fZero, 640.0f, fZero, -16777215.0f);
+        fn_8003E9DC(&oProjection, 1);
         TUnk30 oModelView;
         fn_8001EFE0(&oModelView);
         fn_8003EBA4(&oModelView, 0);

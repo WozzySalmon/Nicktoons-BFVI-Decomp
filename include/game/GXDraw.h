@@ -95,4 +95,15 @@ void fn_8003C6C8(GXLightObj *a_pLight, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __
 void fn_8003C6E4(const GXLightObj *a_pLight, TINT a_iLight) __asm__("fn_8003C6E4");
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 
+// The projection (perspective or not) and the parts of the picture drawn to.
+struct TUnk40 {
+    TFLOAT m_af[4][4];
+};
+void fn_8003EDC4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fNear, TFLOAT a_fFar) __asm__("fn_8003EDC4");
+void fn_8001F160(TUnk40 *a_pOut, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear, TFLOAT a_fFar)
+    __asm__("fn_8001F160");
+void fn_8003E9DC(const TUnk40 *a_pMatrix, TINT a_iType) __asm__("fn_8003E9DC");
+void fn_8001EFE0(TUnk30 *a_pOut) __asm__("fn_8001EFE0");
+void fn_8003EE0C(TINT a_iLeft, TINT a_iTop, TINT a_iWidth, TINT a_iHeight) __asm__("fn_8003EE0C");
+
 #endif
