@@ -96,8 +96,8 @@ public:
 
 class TUnk7F166FE4 : public TWatcherPoly {
 public:
-    TUnk7F166FE4(void *a_pParent) __asm__("fn_7F166FE4");
-    void Unk7F167114(void *a_pArg) __asm__("fn_7F167114");
+    TUnk7F166FE4(void *a_pParent) __asm__("__12TUnk7F166FE4P11ABaseEntity");
+    void Unk7F167114(void *a_pArg) __asm__("Unk7F167114__12TUnk7F166FE4P11ABaseEntity");
 
     TUINT8 m_aUnk[0x1c]; // 0xc..0x27
 };

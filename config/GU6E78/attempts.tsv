@@ -10404,3 +10404,17 @@ SetVisible__12TUnk7F1648D0i	game/Unk7F1648D0	7F165344	claude	2026-12-23	matched	
 ComputeDecalMatrix__12TUnk7F1648D0R9TMatrix44	game/Unk7F1648D0	7F16540C	claude	2026-12-23	matched	ported from OpenToshi and the asm
 _._12TUnk7F1656BC	game/Unk7F1648D0	7F1656BC	claude	2026-12-23	matched	ported from OpenToshi and the asm
 GetExtension__12TUnk7F1656BC	game/Unk7F1648D0	7F165744	claude	2026-12-23	matched	ported from OpenToshi and the asm
+__12TUnk7F165750	game/Unk7F165750	7F165750	claude	2026-12-23	matched	real class, from the asm
+_._12TUnk7F165750	game/Unk7F165750	7F165850	claude	2026-12-23	matched	real class, from the asm
+Update__12TUnk7F165750f	game/Unk7F165750	7F1658BC	claude	2026-12-23	matched	real class, from the asm
+__12TUnk7F166FE4P11ABaseEntity	game/Unk7F166FE4	7F166FE4	claude	2026-12-23	matched	real class, from the asm
+_._12TUnk7F166FE4	game/Unk7F166FE4	7F167050	claude	2026-12-23	matched	real class, from the asm
+Unk7F1670D8__12TUnk7F166FE4	game/Unk7F166FE4	7F1670D8	claude	2026-12-23	matched	real class, from the asm
+Unk7F167114__12TUnk7F166FE4P11ABaseEntity	game/Unk7F166FE4	7F167114	claude	2026-12-23	matched	real class, from the asm
+Tick__12TUnk7F166FE4f	game/Unk7F166FE4	7F167250	claude	2026-12-23	matched	real class, from the asm
+Clear__t15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F1672E8	claude	2026-12-23	matched	real class, from the asm
+Begin__t15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F167308	claude	2026-12-23	matched	real class, from the asm
+End__t15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F16731C	claude	2026-12-23	matched	real class, from the asm
+PushBack__t15T2DynamicVector1ZP11ABaseEntityRCP11ABaseEntity	game/Unk7F166FE4	7F167330	claude	2026-12-23	matched	real class, from the asm
+Size__Ct15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F167394	claude	2026-12-23	matched	real class, from the asm
+_._t15T2DynamicVector1ZP11ABaseEntity	game/Unk7F166FE4	7F16739C	claude	2026-12-23	matched	real class, from the asm

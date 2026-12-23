@@ -2,20 +2,28 @@
 #define GAME_TUNK7F166FE4_H
 
 #include "game/AEntityComponent.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/TModel.h"
 
-// Squashes a mat when something lands on it (0x28 bytes). Code at 0x7F166FE4,
-// not written yet.
+class AProp;
+
+// Squashes a mat when something lands on it, and sends what is on it a packet
+// (0x28 bytes). Code in game/Unk7F166FE4.cpp.
 class TUnk7F166FE4 : public AEntityComponent {
 public:
-    TUnk7F166FE4(ABaseEntity *a_pOwner) __asm__("fn_7F166FE4");
+    typedef T2DynamicVector<ABaseEntity *> Entities;
+
+    TUnk7F166FE4(ABaseEntity *a_pOwner);
     virtual ~TUnk7F166FE4();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F167250");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     // Finds the mat in the model.
-    virtual void Unk7F1670D8() __asm__("fn_7F1670D8");
+    virtual void Unk7F1670D8();
 
-    void Unk7F167114(ABaseEntity *a_pEntity) __asm__("fn_7F167114");
+    // A player is on it.
+    void Unk7F167114(ABaseEntity *a_pEntity);
 
-    TUINT8 m_aUnk0C[0x1C];
+    TINT m_iAnimBounce;    // 0xC
+    Entities m_oEntities;  // 0x10
 };
 
 #endif
