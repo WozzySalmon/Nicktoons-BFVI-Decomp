@@ -11,6 +11,8 @@
 #include "game/PoolBlocks.h"
 #include "game/TUnk80196104.h"
 #include "game/T2GUIFontManager.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk7F28E5DC.h"
 #include "game/TUnk7F05023C.h"
 
 class AAppInitState : public AGameState {
@@ -154,11 +156,6 @@ public:
     TUINT8 m_aUnk[0x20];
 };
 
-class TUnk80135778 {
-public:
-    void Unk7F18EDCC() __asm__("fn_7F18EDCC");
-};
-
 class TUnk7F0A7F4C {
 public:
     TUINT8 Unk7F0A816C() __asm__("Unk7F0A816C__12TUnk7F0A7F4C");
@@ -293,7 +290,6 @@ extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk80135080 *lbl_80135080;
 extern TUnk80135134 *lbl_80135134;
 extern TUnk801350D0 *lbl_801350D0;
-extern TUnk80135778 *lbl_80135778;
 extern TUnk7F0AED7C *lbl_801354F8;
 extern TUnk7F18EC00 *lbl_80135774;
 extern TUnk7F05023C *lbl_801351E8;
@@ -311,7 +307,6 @@ void fn_7F015BD8(TFLOAT a_fUnk) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fUnk) __asm__("fn_7F015C48");
 void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
-void fn_7F18E2CC(const TCHAR *a_szName) __asm__("fn_7F18E2CC");
 void fn_7F0664BC() __asm__("fn_7F0664BC");
 void fn_7F07E308() __asm__("fn_7F07E308");
 void fn_7F04A378() __asm__("fn_7F04A378");
@@ -383,7 +378,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F015CA8(0);
         do {
             fn_7F016090();
-            lbl_80135778->Unk7F18EDCC();
+            TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
             TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         } while (fn_7F016074() == 1);
         fn_7F015B5C(0xff);
@@ -396,7 +391,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         lbl_801350A8->OnCreate();
         new TUnk7F0AED7C();
         lbl_801354F8->Unk7F0AF00C(lbl_80135774->m_iUnk14C);
-        fn_7F18E2CC("data/gui/texsec.trb");
+        T2GUITextureSectionManager::Open("data/gui/texsec.trb");
         new ARandom();
         new TUnk7F086D6C();
         TUnk7F0A4938 oConfig;

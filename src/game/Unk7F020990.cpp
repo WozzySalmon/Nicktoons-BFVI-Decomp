@@ -7,6 +7,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2RedBlackTree.h"
 #include "toshi/TThread.h"
+#include "game/TUnk7F28E5DC.h"
 #include "game/TUnk80196104.h"
 
 struct ASoundBankEntry {
@@ -14,14 +15,6 @@ struct ASoundBankEntry {
     TINT m_iHandle;    // 0x4
     TINT m_iIndex;     // 0x8
 };
-
-// Gives the other threads and the loading screen their turn while FMOD works.
-class TUnk7F28E5DC {
-public:
-    void Unk7F18EDCC() __asm__("fn_7F18EDCC");
-};
-
-extern TUnk7F28E5DC *lbl_80135778 __asm__("lbl_80135778");
 
 TINT Unk7F1AD210(TINT a_iFSB) __asm__("fn_7F1AD210");
 
@@ -142,7 +135,7 @@ TINT ASoundBankFile::UnloadSounds()
     TINT iFSB = m_iFSB;
     if (Unk7F1AD210(iFSB) == -2) {
         while (Unk7F1AD210(iFSB) == -2) {
-            lbl_80135778->Unk7F18EDCC();
+            TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
             TUnk80196104::GetSingleton()->Unk7F1794D0(1);
             TThread::Sleep(5);
         }
@@ -157,7 +150,7 @@ void ASoundBankFile::Unk7F020064()
 {
     TINT iStatus = Unk7F1AD210(m_iUnk58);
     if (iStatus == -2) {
-        lbl_80135778->Unk7F18EDCC();
+        TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         return;
     }
@@ -235,7 +228,7 @@ TINT ASoundBankStream::UnloadSounds()
     if (iFSB) {
         if (Unk7F1B7900(iFSB) == -2) {
             while (Unk7F1B7900(iFSB) == -2) {
-                lbl_80135778->Unk7F18EDCC();
+                TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
                 TUnk80196104::GetSingleton()->Unk7F1794D0(1);
                 TThread::Sleep(5);
             }

@@ -2609,5 +2609,40 @@ game/Unk7F18C78C.cpp:
 	.rodata     start:0x80076940 end:0x800769D0
 	.bss        start:0x800D3A00 end:0x800D3C48
 
+game/Unk7F18D968.cpp:
+	.vmtext     start:0x7F18D968 end:0x7F18DC14
+	.rodata     start:0x800769E0 end:0x80076A90
+
+game/Unk7F18DC14.cpp:
+	.vmtext     start:0x7F18DC14 end:0x7F18DEBC
+	.rodata     start:0x80076A90 end:0x80076B58
+
+game/Unk7F18DEBC.cpp:
+	.vmtext     start:0x7F18DEBC end:0x7F18DF4C
+	.rodata     start:0x80076B58 end:0x80076C30
+
+game/Unk7F18DF4C.cpp:
+	.vmtext     start:0x7F18DF4C end:0x7F18E2CC
+	.rodata     start:0x80076C30 end:0x80076D00
+
+game/Unk7F18E2CC.cpp:
+	.vmtext     start:0x7F18E2CC end:0x7F18E8F0
+	.rodata     start:0x80076D00 end:0x80076D40
+	.sdata      start:0x80135768 end:0x80135774
+
+game/Unk7F18E8F0.cpp:
+	.vmtext     start:0x7F18E8F0 end:0x7F18EB20
+	.rodata     start:0x80076D40 end:0x80076D58
+
+game/Unk7F18EB20.cpp:
+	.vmtext     start:0x7F18EB20 end:0x7F18ED8C
+	.rodata     start:0x80076D58 end:0x80076D98
+	.sdata      start:0x80135774 end:0x80135778
+
+game/Unk7F18ED8C.cpp:
+	.vmtext     start:0x7F18ED8C end:0x7F18EDFC
+	.rodata     start:0x80076D98 end:0x80076DB0
+	.sdata      start:0x80135778 end:0x8013577C
+
 lib/vmtext_libs:
-	.vmtext     start:0x7F18D968 end:0x7F1EB220
+	.vmtext     start:0x7F18EDFC end:0x7F1EB220
