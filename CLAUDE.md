@@ -155,8 +155,9 @@ original bytes unless game code strictly needs a minimal header/declaration.
 Middleware in `.vmtext` (split out under `lib/`, out of scope):
 - **OPCODE / Ice** (collision library): `lib/opcode` (`0x7F0B0C54`–`0x7F0BE9A4`,
   from `Ice::Container` through `Opcode::Collider`).
-- **Bink video & FMOD + Ogg Vorbis:** `lib/vmtext_libs` (`0x7F18D968`–`0x7F1EB220`),
-  after the last static constructor.
+- **Bink video & FMOD + Ogg Vorbis:** `lib/vmtext_libs` (`0x7F192FC0`–`0x7F1EB220`).
+  The engine files between the last static constructor (`0x7F18D968`) and there
+  are in scope.
 
 ## Rules
 
