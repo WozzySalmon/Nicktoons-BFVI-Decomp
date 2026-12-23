@@ -5,37 +5,56 @@
 
 // The data of an AVegieBrute.
 struct AVegieBruteData {
-    TUINT8 m_aUnk00[0x20];
+    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szModelName; // 0x4
+    TINT m_iMaxLife; // 0x8
+    const TVector4 *m_pvHalfSize; // 0xC
+    TFLOAT m_fVisualRange; // 0x10
+    TFLOAT m_fWalkSpeed; // 0x14
+    TFLOAT m_fRunSpeed; // 0x18
+    TFLOAT m_fRecoilFactor; // 0x1C
     TINT m_iMaxRecoils; // 0x20
-    TUINT8 m_aUnk24[0x4];
+    TINT m_iMaxTasks; // 0x24
     TFLOAT m_fLOSMemoryTime; // 0x28
     TFLOAT m_fAttackedTimeOut; // 0x2C
     TFLOAT m_fBeenAttackedTime; // 0x30
-    TUINT8 m_aUnk34[0x10];
+    TUINT8 m_aUnk34[0xC];
+    TFLOAT m_fLeaderRange; // 0x40
     TINT m_iSelectEnemyType; // 0x44
     TINT m_iMaxMobSquadSize; // 0x48
-    TUINT8 m_aUnk4C[0x4];
+    TFLOAT m_fWidthScale; // 0x4C
     TINT m_iMobBehaviourType; // 0x50
     TFLOAT m_afThreat[6]; // 0x54
     TINT m_iIdleType; // 0x6C
     TINT m_iAttackType; // 0x70
     TINT m_iAttackedType; // 0x74
-    TUINT8 m_aUnk78[0xC];
+    TFLOAT m_fUnk78;
+    TINT m_iAttackDamage; // 0x7C
+    TINT m_iAttackRecoil; // 0x80
     TFLOAT m_fChooseAttackRange0Min; // 0x84
     TFLOAT m_fChooseAttackRange0Max; // 0x88
     TFLOAT m_fAttackRange0Min; // 0x8C
     TFLOAT m_fAttackRange0Max; // 0x90
     TFLOAT m_fAttackRangeOptimal0; // 0x94
     TFLOAT m_fAttackRecoverTime0; // 0x98
-    TUINT8 m_aUnk9C[0x4];
+    TFLOAT m_fAttackMinDot; // 0x9C
     TFLOAT m_fChooseAttackRange1Min; // 0xA0
     TFLOAT m_fChooseAttackRange1Max; // 0xA4
     TFLOAT m_fAttackRange1Min; // 0xA8
     TFLOAT m_fAttackRange1Max; // 0xAC
     TFLOAT m_fAttackRangeOptimal1; // 0xB0
     TFLOAT m_fAttackRecoverTime1; // 0xB4
-    TUINT8 m_aUnkB8[0x24];
+    TFLOAT m_fUnkB8;
+    TFLOAT m_fProjectileSpeed; // 0xBC
+    TINT m_iProjectileDamage; // 0xC0
+    TINT m_iProjectileRecoil; // 0xC4
+    TFLOAT m_fSeedPodRadius; // 0xC8
+    TINT m_iCounterDamage; // 0xCC
+    TINT m_iCounterRecoil; // 0xD0
+    TFLOAT m_fUnkD4;
+    TFLOAT m_fCounterRange; // 0xD8
     TFLOAT m_fAttackRecoverTime2; // 0xDC
+    TFLOAT m_fCounterMinDot; // 0xE0
 };
 
 // Its behaviour (code in game/Unk7F0FC3DC.cpp).

@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
-#include "game/AGenericProjectile.h"
+#include "game/AProjectileSeedPod.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F15C758.h"
 #include "game/TUnk7F1636E4.h"
@@ -24,21 +24,6 @@ inline TBOOL HasFlag(const ABaseEntity *a_pEntity, TUINT32 a_uiFlag)
         bFlag = TFALSE;
     return bFlag;
 }
-
-class AProjectileSeedPod : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    AProjectileSeedPod(TINT a_iUnk);
-    virtual ~AProjectileSeedPod();
-
-    virtual void Unk06(void *a_pUnk);
-    virtual void Unk08(void *a_pUnk);
-
-    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-
-    TFLOAT m_fUnk2E0;      // 0x2E0
-};
 
 TClass *AProjectileSeedPod::GetClass() const { return &ms_oClass; }
 TObject *AProjectileSeedPod::CreateTObject() { return new AProjectileSeedPod(0xB); }

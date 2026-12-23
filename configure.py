@@ -643,14 +643,14 @@ config.libs = [
             Object(NonMatching, "game/Unk7F0DE2E8.cpp"),
             Object(Matching, "game/Unk7F0DF6CC.cpp"),
             Object(Matching, "game/Unk7F0DFC54.cpp"),
-            Object(NonMatching, "game/Unk7F0E0678.cpp"),
+            Object(Matching, "game/Unk7F0E0678.cpp"),
             Object(Matching, "game/Unk7F0E0B0C.cpp"),
             Object(Matching, "game/Unk7F0E0DD0.cpp"),
             Object(Matching, "game/Unk7F0E0EC8.cpp"),
             Object(Matching, "game/Unk7F0E12EC.cpp"),
             Object(Matching, "game/Unk7F0E15B0.cpp"),
             Object(Matching, "game/Unk7F0E16A8.cpp"),
-            Object(NonMatching, "game/Unk7F0E23D4.cpp"),
+            Object(Matching, "game/Unk7F0E23D4.cpp"),
             Object(Matching, "game/Unk7F0E31D0.cpp"),
             Object(Matching, "game/Unk7F0E35B8.cpp"),
             Object(NonMatching, "game/Unk7F0E36A4.cpp"),
@@ -859,6 +859,7 @@ config.libs = [
             Object(Matching, "game/Unk7F129480.cpp"),
             Object(Matching, "game/Unk7F137578.cpp"),
             Object(NonMatching, "game/Unk7F02E010.cpp"),
+            Object(NonMatching, "game/Unk7F0FB9F4.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

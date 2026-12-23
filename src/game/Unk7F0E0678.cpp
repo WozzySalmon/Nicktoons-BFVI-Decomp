@@ -29,7 +29,7 @@ void AVolcanicGruntMelee::Unk7F0C211C()
 
 void AVolcanicGruntMelee::Unk7F0C27F8()
 {
-    AEnemy::Unk7F0C27F8();
+    ASandGruntMelee::Unk7F0C27F8();
     Unk7F0C2284(*GetData()->m_pvHalfSize);
 }
 
@@ -39,8 +39,8 @@ void AVolcanicGruntMelee::CreateSchedule() { m_pSchedule = new AVolcanicGruntMel
 
 void AVolcanicGruntMelee::HitMelee()
 {
-    CheckMeleeCollision(0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, 6, 34, GetData()->m_iAttackDamage,
-                        GetData()->m_iAttackRecoil, GetHalfSize().y * 2.0f, 0.0f);
+    CheckMeleeCollision(6, 34, 0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f, 0.0f,
+                        GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 
 const TCHAR *AVolcanicGruntMelee::GetModelName() { return GetData()->m_szModelName; }

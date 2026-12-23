@@ -121,6 +121,7 @@ public:
 
     ABaseEntity *GetSelectedEnemy() const TSTRIPPED;
     TINT GetCurrentAttackType() const TSTRIPPED;
+    void SetCurrentAttackType(TINT a_iAttackType) TSTRIPPED;
 
 protected:
     ABaseEntity *GetEntity() const TSTRIPPED;
@@ -149,6 +150,11 @@ inline TBOOL AAIBehaviour::IsFlagged(TUINT a_uiFlag) const
 inline TINT AAIBehaviour::GetCurrentAttackType() const
 {
     return m_iAttackType;
+}
+
+inline void AAIBehaviour::SetCurrentAttackType(TINT a_iAttackType)
+{
+    m_iAttackType = a_iAttackType;
 }
 
 inline ABaseEntity *AAIBehaviour::GetSelectedEnemy() const

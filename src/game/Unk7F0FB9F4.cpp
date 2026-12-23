@@ -1,37 +1,178 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AVegieBrute: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F0FB9F4-0x7F0FC3DC: AVegieBrute.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "toshi/TObject.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/AProjectileManager.h"
+#include "game/AProjectileSeedPod.h"
+#include "game/AVegieBrute.h"
+#include "game/AVegieBruteBehaviour.h"
+#include "toshi/TMemory.h"
 
-class AFuriousFlora : public TObject {
-public:
-    virtual ~AFuriousFlora();
-    static TClass ms_oClass;
-};
+TDEFINE_CLASS(AVegieBrute, AFuriousFlora, 0x10000, 16);
 
-class AVegieBrute : public AFuriousFlora {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AVegieBrute();
-
-    AVegieBrute() __asm__("fn_7F0FBA64");
-
-    TUINT8 m_aUnk[0x1fc];
-};
-
-TClass *AVegieBrute::GetClass() const { return &ms_oClass; }
-TObject *AVegieBrute::CreateTObject() { return (TObject *)new AVegieBrute(); }
-TObject *AVegieBrute::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVegieBrute(); }
-void AVegieBrute::InitialiseClass() {}
-void AVegieBrute::DeinitialiseClass() {}
-TClass AVegieBrute::ms_oClass("AVegieBrute", &AFuriousFlora::ms_oClass, AVegieBrute::CreateTObject, AVegieBrute::CreateTObjectInPlace,
-                       AVegieBrute::InitialiseClass, AVegieBrute::DeinitialiseClass, 0x10000,
-                       sizeof(AVegieBrute), 16);
+AVegieBrute::AVegieBrute() {}
 
 AVegieBrute::~AVegieBrute() {}
+
+void AVegieBrute::Unk7F0C211C()
+{
+    AFuriousFlora::Unk7F0C211C();
+    m_iHandNode = Unk7F0C2918()->m_pModelInstance->GetNode("ch_LocatorRHand");
+}
+
+void AVegieBrute::Unk7F0C27F8()
+{
+    AFuriousFlora::Unk7F0C27F8();
+    Unk7F0C2284(*GetData()->m_pvHalfSize);
+}
+
+void AVegieBrute::CreateBehaviour() { m_pBehaviour = new AVegieBruteBehaviour(this); }
+
+void AVegieBrute::CreateSchedule() { m_pSchedule = new AVegieBruteSchedule(this); }
+
+void AVegieBrute::Unk7F0C29C0(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Counter:
+        GetBehaviour()->SetCurrentAttackType(2);
+        HitCounter();
+        break;
+    default:
+        AFuriousFlora::Unk7F0C29C0(a_iState);
+        break;
+    }
+}
+
+void AVegieBrute::StartStatesForTask(TINT a_eTask)
+{
+    if (a_eTask == AVegieBruteSchedule::TASK_BlockCounter)
+        InitCounterState();
+    AEnemy::StartStatesForTask(a_eTask);
+}
+
+TBOOL AVegieBrute::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
+{
+    switch (m_eCurrentTask) {
+    case AVegieBruteSchedule::TASK_BlockCounter:
+        return UpdateCounterState(a_fDeltaTime);
+    default:
+        return AEnemy::UpdateCurrentStateTask(a_fDeltaTime);
+    }
+}
+
+void AVegieBrute::InitCounterState() { SetState(STATE_CounterStart); }
+
+TBOOL AVegieBrute::UpdateCounterState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+    case STATE_CounterStart:
+    case STATE_Counter:
+        if (Unk7F0C471C())
+            SetState(m_iUnk0C + 1);
+        break;
+    case STATE_CounterEnd:
+        return Unk7F0C471C();
+    default:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AVegieBrute::InitBlockState() { SetState(26); }
+
+TBOOL AVegieBrute::UpdateBlockState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+    case STATE_BlockStart:
+    case STATE_Block:
+        if (Unk7F0C471C())
+            SetState(m_iUnk0C + 1);
+        break;
+    case STATE_BlockEnd:
+        return Unk7F0C471C();
+    default:
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AVegieBrute::HitCounter()
+{
+    CheckMeleeCollision(6, 42, 0.0f, GetData()->m_fCounterMinDot, GetData()->m_fCounterRange, GetHalfSize().y, 0.0f,
+                        GetData()->m_iCounterDamage, GetData()->m_iCounterRecoil);
+}
+
+void AVegieBrute::HitMelee()
+{
+    CheckMeleeCollision(6, 40, 0.0f, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
+                        GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
+}
+
+void AVegieBrute::ThrowProjectile()
+{
+    TMatrix44 oMatrix;
+    Unk7F0C2918()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
+    TVector4 vPosition = oMatrix.GetTranslation();
+    TVector4 vTarget = ((AEnemyBehaviour *)GetBehaviour())->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
+    TVector4 vDirection = vTarget - vPosition;
+    vDirection.NormaliseXZ();
+    TFLOAT fTime = TVector4::Distance(vTarget, vPosition) / GetData()->m_fProjectileSpeed;
+    TVector4 vGravity(0.0f, 9.8f, 0.0f);
+    TVector4 vVelocity = vDirection;
+    TFLOAT fDrop = fTime * 0.5f * fTime * vGravity.y;
+    vVelocity.Multiply(GetData()->m_fProjectileSpeed);
+    vVelocity.y = vTarget.y - vPosition.y - fDrop / fTime;
+    vVelocity.w = 1.0f;
+    m_pProjectile->SetPosition(vPosition);
+    m_pProjectile->SetVelocity(vVelocity);
+    m_pProjectile->SetUnk40(vGravity);
+    m_pProjectile->m_uiUnk64 |= 1;
+    m_pProjectile->m_uiUnk64 |= 2;
+    m_pProjectile->m_fUnk2E0 = GetSeedPodRadius();
+    m_pProjectile->m_iUnk58 = GetData()->m_iProjectileDamage;
+    m_pProjectile->m_iUnk54 = 41;
+    m_pProjectile->m_iUnk5C = GetData()->m_iProjectileRecoil;
+    m_pProjectile->m_fUnk2E0 = GetData()->m_fSeedPodRadius;
+    m_pProjectile->m_fUnk60 = GetData()->m_fUnkB8;
+    m_pProjectile = TNULL;
+}
+
+TBOOL AVegieBrute::IsInvulnerable()
+{
+    return GetState() <= STATE_CounterEnd && GetState() >= STATE_BlockStart;
+}
+
+const TCHAR *AVegieBrute::GetModelName() { return GetData()->m_szModelName; }
+
+TINT AVegieBrute::GetMaxLife() { return GetData()->m_iMaxLife; }
+
+TFLOAT AVegieBrute::GetWalkSpeed() { return GetData()->m_fWalkSpeed; }
+
+TFLOAT AVegieBrute::GetRunSpeed() { return GetData()->m_fRunSpeed; }
+
+TFLOAT AVegieBrute::GetVisualRange() { return GetData()->m_fVisualRange; }
+
+TINT AVegieBrute::GetMaxTasks() { return GetData()->m_iMaxTasks; }
+
+TFLOAT AVegieBrute::GetWidthScale() { return GetData()->m_fWidthScale; }
+
+TFLOAT AVegieBrute::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
+
+TFLOAT AVegieBrute::GetSeedPodRadius() { return GetData()->m_fSeedPodRadius; }
+
+TFLOAT AVegieBrute::GetLeaderRange()
+{
+    return GetData()->m_fLeaderRange * GetData()->m_fLeaderRange;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AVegieBrute_Stripped()
+{
+    return -1.0f;
+}
+
+inline TINT AVegieBrute::GetSquad() { return 23; }
+
+inline TINT AVegieBrute::GetProjectileType() { return 20; }

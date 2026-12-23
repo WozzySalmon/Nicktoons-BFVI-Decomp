@@ -155,8 +155,8 @@ void ACharEntity::SetRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
     m_vRecoilDirection.NormaliseXZ();
 }
 
-TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRadius, TINT a_iMessage, TINT a_iAttackType,
-                                      TINT a_iDamage, TINT a_iRecoil, TFLOAT a_fHeight, TFLOAT a_fForward)
+TINT ACharEntity::CheckMeleeCollision(TINT a_iMessage, TINT a_iAttackType, TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRadius,
+                                     TFLOAT a_fHeight, TFLOAT a_fForward, TINT a_iDamage, TINT a_iRecoil)
 {
     TVector4 vCentre = GetPosition() + m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fForward;
     TINT iNumHits = 0;
