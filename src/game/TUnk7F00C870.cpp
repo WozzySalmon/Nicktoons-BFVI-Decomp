@@ -152,6 +152,14 @@ void TUnk7F00C870::Reset()
         m_pMotors[j].Unk7F18B768();
 }
 
+// Two functions the linker dropped: this one made a request too, and the other
+// (after GetEffectLength) gave -1.0f.
+static TSTRIPPED void TUnk7F00C870_StrippedRequest(TUnk7F00C870 *a_pThis)
+{
+    TUnk7F00C870::Request oRequest;
+    a_pThis->AddRequest(oRequest);
+}
+
 TINT TUnk7F00C870::Play(TINT a_iController, TINT a_iEffect, TINT a_iPlayer, TINT a_iPriority, TBOOL a_bLoop)
 {
     if (IsMotorOff(a_iController) == TTRUE)
@@ -168,14 +176,6 @@ TINT TUnk7F00C870::Play(TINT a_iController, TINT a_iEffect, TINT a_iPlayer, TINT
     oRequest.m_fTime = fLength;
     oRequest.m_fLength = fLength;
     return AddRequest(oRequest);
-}
-
-// Two functions the linker dropped: this one made a request too, and the other
-// (after GetEffectLength) gave -1.0f.
-static TSTRIPPED void TUnk7F00C870_StrippedRequest(TUnk7F00C870 *a_pThis)
-{
-    TUnk7F00C870::Request oRequest;
-    a_pThis->AddRequest(oRequest);
 }
 
 TBOOL TUnk7F00C870::Unk7F00CF24(TINT a_iPriority, TINT a_iNewPriority)

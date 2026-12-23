@@ -415,18 +415,10 @@ void TUnk7F009968::Unk7F009A88(TINT a_iDoodad)
     m_pEntries[m_iCount++].m_iDoodad = a_iDoodad;
 }
 
-struct TUnk7F008B44MapValue {
-    TUINT8 m_aUnk[0x14];
-};
-
-struct TUnk7F008B44MapComparator {
-    static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA - a_iB; }
-};
-
-typedef T2Map<TINT, TUnk7F008B44MapValue, TUnk7F008B44MapComparator> TUnk7F008B44Map;
+typedef TUnk7F00AB2C::ActionMap ActionMap;
 
 template <>
-TUnk7F008B44Map::Iterator TUnk7F008B44Map::End()
+ActionMap::Iterator ActionMap::End()
 {
     return Tree::End();
 }

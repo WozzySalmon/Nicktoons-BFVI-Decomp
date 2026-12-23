@@ -10801,3 +10801,7 @@ CloseMovie__16ABINKMoviePlayer	game/ABINKMoviePlayer	7F010CBC	claude	2026-12-23	
 Mute__16ABINKMoviePlayeri	game/ABINKMoviePlayer	7F010D4C	claude	2026-12-23	matched	from Unite
 __7ARandom	game/ARandom	7F010F44	claude	2026-12-23	matched	from Unite
 _._7ARandom	game/ARandom	7F010F8C	claude	2026-12-23	matched	from Unite
+GetText__12TUnk7F00AB2CPt5T2Map3ZiZt8T2Vector2Zii4Z28TUnk7F00AB2CActionComparatori	game/TUnk7F00AB2C	7F00AE00	claude	2026-12-23	matched	from Unite
+CheckActions__12TUnk7F00AB2C	game/TUnk7F00AB2C	7F00AF68	claude	2026-12-23	matched	from Unite
+Clear__t5T2Map3ZiZt8T2Vector2Zii4Z28TUnk7F00AB2CActionComparator	game/TUnk7F00AB2C	7F00B278	claude	2026-12-23	matched	from Unite
+Play__12TUnk7F00C870iiiii	game/TUnk7F00C870	7F00CE40	claude	2026-12-23	matched	from Unite
