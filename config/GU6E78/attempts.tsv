@@ -9550,3 +9550,9 @@ fn_7F127CE0	game/Unk7F127964	7F127CE0	claude	2026-12-23	matched	From the asm; na
 fn_7F127CE4	game/Unk7F127964	7F127CE4	claude	2026-12-23	matched	From the asm; names from OpenToshi's APropSwitchPressure
 fn_7F127E50	game/Unk7F127964	7F127E50	claude	2026-12-23	matched	From the asm; names from OpenToshi's APropSwitchPressure
 fn_7F1279D4	game/Unk7F127964	7F1279D4	claude	2026-12-23	matched	Constructor: all fields in the initialiser list
+fn_7F12F788	game/Unk7F12F718	7F12F788	claude	2026-12-23	matched	Whole unit rewritten with the shared AProp
+_._10APropLever	game/Unk7F12F718	7F12F7F4	claude	2026-12-23	matched	Whole unit rewritten with the shared AProp
+fn_7F12FCDC	game/Unk7F12F718	7F12FCDC	claude	2026-12-23	matched	Whole unit rewritten with the shared AProp
+fn_7F12FCEC	game/Unk7F12F718	7F12FCEC	claude	2026-12-23	matched	Whole unit rewritten with the shared AProp
+fn_7F12FDF0	game/Unk7F12F718	7F12FDF0	claude	2026-12-23	matched	Whole unit rewritten with the shared AProp
+fn_7F12FDF8	game/Unk7F12F718	7F12FDF8	claude	2026-12-23	matched	Whole unit rewritten with the shared AProp

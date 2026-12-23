@@ -52,14 +52,6 @@ public:
         return bFlag;
     }
 
-    // The type's data; each class has its own layout.
-    void *GetTypeData() const { return ((TUnk78 *)m_pUnk78)->m_pUnk14; }
-
-    struct TUnk78 {
-        TUINT8 m_aUnk00[0x14];
-        void *m_pUnk14;
-    };
-
     TUINT8 m_aUnkA0[0x28];
     TFLOAT m_fUnkC8;       // 0xC8
     TINT m_iUnkCC;         // 0xCC

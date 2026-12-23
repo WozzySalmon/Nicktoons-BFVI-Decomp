@@ -6,6 +6,7 @@
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F0C57D4Type.h"
 #include "toshi/T2DList.h"
+#include "game/TUnk7F0C57D4Type.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
@@ -75,6 +76,8 @@ public:
     TBOOL HasUnlockEvent() const TSTRIPPED;
     // What its collision queries look for.
     TINT GetCollisionMask() const TSTRIPPED;
+    // The data of its type; each class has its own layout.
+    void *GetTypeData() const TSTRIPPED;
     // How detailed it is, by how far away it is: 0x200, 0x400 or 0x800.
     void SetLOD(TINT a_iLOD) TSTRIPPED;
     // Gives it an ID and enters it in the table.
@@ -119,6 +122,7 @@ inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
 inline TBOOL ABaseEntity::HasUnlockEvent() const { return m_pUnk74 != TNULL; }
+inline void *ABaseEntity::GetTypeData() const { return m_pUnk78->m_pUnk14; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
 inline void ABaseEntity::SetLOD(TINT a_iLOD)
 {

@@ -1,115 +1,51 @@
-// APropLever
+// Unit 0x7F12F718-0x7F12FE58: APropLever, a lever that a character pulls.
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TVector4.h"
 #include "game/AEntityIOPacket.h"
-
-class TUnk7F069E78;
-class TUnk7F12165CObj;
-class TUnk7F0CFlags;
-struct TUnk7F12FC9CInner {
-    TUINT8 m_aUnk8[8];
-    TFLOAT m_fUnk8;
-};
-struct TUnk7F12FC9C {
-    TUINT8 m_aUnk14[0x14];
-    TUnk7F12FC9CInner *m_pUnk14;
-};
-
-class TUnk7F0CB7D4;
-
-class ABaseEntity : public TObject {
-public:
-    virtual ~ABaseEntity();
-    virtual void Unk7F0CC0A4() __asm__("fn_7F0CC0A4");
-    virtual void Unk7F0CC204(TINT a_iUnk) __asm__("fn_7F0CC204");
-    virtual void Unk7F0CBEE0() __asm__("fn_7F0CBEE0");
-    virtual void Unk7F0C27F4() __asm__("PostCreate__11ABaseEntity");
-    virtual void Unk7F0C2130() __asm__("Destroy__11ABaseEntity");
-    virtual void Unk7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0C23A4");
-    virtual void Unk7F0C27FC() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0CC2B0() __asm__("fn_7F0CC2B0");
-    virtual void Unk7F0C2838() __asm__("fn_7F0C2838");
-    virtual void Unk7F0C2870() __asm__("fn_7F0C2870");
-    virtual void Unk7F0C289C() __asm__("fn_7F0C289C");
-    virtual TUnk7F12165CObj *Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
-    virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
-    virtual void Unk7F0C2928() __asm__("Unk7F0C2928__11ABaseEntity");
-    virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void Unk7F0C293C() __asm__("fn_7F0C293C");
-    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
-    virtual void Unk7F0C2974() __asm__("Unk7F0C2974__11ABaseEntity");
-    virtual void Unk7F0C297C() __asm__("fn_7F0C297C");
-    virtual void Unk7F0C2988() __asm__("Unk7F0C2988__11ABaseEntity");
-    virtual void Unk7F0C2284() __asm__("Unk7F0C2284__11ABaseEntity");
-    virtual void Unk7F0C29C4() __asm__("fn_7F0CAEA8");
-    virtual TBOOL Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
-    virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual void Unk7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void Unk7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
-    virtual void Unk7F0C29C8() __asm__("Unk7F0C29C8__11ABaseEntity");
-};
-
-class AVisibleEntity : public ABaseEntity {
-public:
-    TUINT8 m_aUnk04[0x2c];
-    TVector4 m_vUnk30;
-    TVector4 m_vUnk40;
-    TUINT8 m_aUnk50[0x18];
-    TFLOAT m_fUnk68;
-    TUINT8 m_aUnk6C[4];
-    const TVector4 &GetUnk30() const { return m_vUnk30; }
-    TUnk7F0CFlags *m_pUnk70;
-    void *m_pUnk74;
-    struct TUnk7F12FC9C *m_pUnk78;
-    TUINT8 m_aUnk7C[0xa4];
-};
-
-class TUnk7F0CB7D4 {
-public:
-    void *m_pUnk0;
-    virtual ~TUnk7F0CB7D4();
-    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pUnk) __asm__("fn_7F0CAA80");
-    virtual void Unk7F0C27F4() __asm__("fn_7F0CB8DC");
-    virtual void Unk7F0CBAC4(void *a_pUnk) __asm__("fn_7F0CBAC4");
-    virtual void Unk7F0CBC24(void *a_pUnk) __asm__("fn_7F0CBC24");
-    virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");
-};
-
-class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
-public:
-    static TClass ms_oClass;
-
-    TBOOL Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
-
-    TUINT8 m_aUnk130[0x10];
-};
+#include "game/AEntityModelComponent.h"
+#include "game/AModelInstance.h"
+#include "game/AProp.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk80135250.h"
+#include "toshi/TModelAnimInterface.h"
 
 class APropLever : public AProp {
     TDECLARE_CLASS();
 
 public:
     APropLever() __asm__("fn_7F12F788");
+    virtual ~APropLever();
 
+    virtual void Unk7F0C210C(TFLOAT a_fDeltaTime) __asm__("fn_7F12F8F8");
+    virtual void Unk7F0C23A4(TUnk7F069E78 *a_pProperties) __asm__("fn_7F12F82C");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
-    void Unk7F12F9BC() __asm__("fn_7F12F9BC");
-    TFLOAT Unk7F12FCDC() __asm__("fn_7F12FCDC");
+    virtual TINT Unk7F0C2990() __asm__("fn_7F12FDF0");
+    virtual TINT Unk7F0C2998() __asm__("fn_7F12FDF8");
+    virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F12FCDC");
 
-    TINT m_iUnk140;
-    TINT m_iUnk144;
-    TINT16 m_iUnk148;
-    TINT16 m_iUnk14a;
-    TINT m_iUnk14c;
-    TINT m_iUnk150;
-    void *m_pUnk154;
+    void Pull() __asm__("fn_7F12F9BC");
+    // Whether it can be aimed at.
+    void SetTargetable(TBOOL a_bTargetable) __asm__("fn_7F12FCEC");
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
+
+    // Its type's data.
+    struct Data {
+        TINT m_iUnk0;
+        TFLOAT m_fUnk4;     // 0x4
+        TFLOAT m_fDistance; // 0x8: how far from it the character stands
+    };
+
+    // Where the character has to go, and the way to look (packet 19).
+    struct PullPlace {
+        TVector4 m_avUnk[2];
+    };
+
+    TBOOL m_bTriggerOnce;      // 0x140
+    TINT m_iPulls;             // 0x144
+    TINT16 m_iIdleAnim;        // 0x148
+    TINT16 m_iPullAnim;        // 0x14A
+    TBOOL m_bPulling;          // 0x14C
+    TBOOL m_bUnk150;           // 0x150: set by packets 8 and 9
+    TUnk7F07A63C *m_pTarget;   // 0x154
 };
 
 TClass *APropLever::GetClass() const { return &ms_oClass; }
@@ -121,51 +57,100 @@ TClass APropLever::ms_oClass("APropLever", &AProp::ms_oClass, APropLever::Create
                        APropLever::InitialiseClass, APropLever::DeinitialiseClass, 0x0,
                        sizeof(APropLever), 16);
 
+APropLever::APropLever()
+    : m_bTriggerOnce(TFALSE), m_iPulls(0), m_iIdleAnim(-1), m_iPullAnim(-1), m_bPulling(TFALSE), m_bUnk150(TFALSE), m_pTarget(TNULL)
+{
+}
+
+APropLever::~APropLever() {}
+
+void APropLever::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    AProp::Unk7F0C23A4(a_pProperties);
+    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
+    m_iIdleAnim = Unk7F0C2918()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_IDLE");
+    m_iPullAnim = Unk7F0C2918()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_PULL");
+    Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+}
+
+void APropLever::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AProp::Unk7F0C210C(a_fDeltaTime);
+    if (m_bPulling == TTRUE && Unk7F0CB23C(m_iPullAnim)) {
+        m_bPulling = TFALSE;
+        Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+    }
+    SetTargetable((GetFlags() & 0xE00) == 0x800 && !m_bPulling && (!m_bTriggerOnce || !m_iPulls));
+}
+
+void APropLever::Pull()
+{
+    Unk7F0CBAC4(this);
+    m_bPulling = TTRUE;
+    Unk7F0CB134(m_iPullAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+}
+
 void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iUnk0) {
     case 1:
-        if (m_iUnk14c == 0) {
-            m_iUnk144++;
-            if (m_iUnk150 == 0) {
-                TBOOL bHasModel = (m_pUnk74 != TNULL);
-                if (bHasModel) {
-                    Unk7F0C22DC();
-                    return;
-                }
-            }
-            Unk7F12F9BC();
+        if (!m_bPulling) {
+            m_iPulls++;
+            if (!m_bUnk150 && HasUnlockEvent())
+                Unk7F0C22DC();
+            else
+                Pull();
         }
         break;
     case 2:
-        if (m_iUnk14c == 0 && (m_iUnk140 == 0 || m_iUnk144 == 0)) {
-            TVector4 vDir[2];
-            vDir[1] = GetUnk30();
-            vDir[0] = m_vUnk40 - vDir[1] * m_pUnk78->m_pUnk14->m_fUnk8;
+        if (!m_bPulling && (!m_bTriggerOnce || !m_iPulls)) {
+            PullPlace oPlace;
+            oPlace.m_avUnk[1] = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+            oPlace.m_avUnk[0] = GetPosition() - oPlace.m_avUnk[1] * ((Data *)GetTypeData())->m_fDistance;
             AEntityIOPacket oPacket;
             oPacket.m_iUnk0 = 0x13;
-            oPacket.m_pUnk4 = vDir;
+            oPacket.m_pUnk4 = &oPlace;
             a_pCaller->HandleEntityIO(this, oPacket);
         }
         break;
-    case 8:
-        Unk7F12F9BC();
-        m_iUnk150 = 1;
-        break;
     case 9:
-        if (m_iUnk150 == 0) {
-            Unk7F12F9BC();
-            m_iUnk150 = 1;
-        }
+        if (m_bUnk150)
+            break;
+        // fall through
+    case 8:
+        Pull();
+        m_bUnk150 = TTRUE;
         break;
     case 10:
-        if (m_iUnk14c == 1) {
-            m_iUnk14c = 0;
-            Unk7F0CB134(m_iUnk148, 0.0f, 0.15f, 1.0f, 1.0f);
-        } else if (m_iUnk150 != 0) {
-            m_iUnk150 = 0;
+        if (m_bPulling == TTRUE) {
+            m_bPulling = TFALSE;
+            Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        } else if (m_bUnk150) {
+            m_bUnk150 = TFALSE;
             Unk7F0CBC24(this);
         }
         break;
     }
 }
+
+TFLOAT APropLever::Unk7F0C29A0() { return ((Data *)GetTypeData())->m_fUnk4; }
+
+void APropLever::SetTargetable(TBOOL a_bTargetable)
+{
+    if (a_bTargetable) {
+        if (m_pTarget == TNULL) {
+            m_pTarget = lbl_80135250->Unk7F07A63C(0);
+            m_pTarget->m_pOwner = this;
+        }
+    } else {
+        if (m_pTarget != TNULL) {
+            lbl_80135250->Unk7F07A6D0(m_pTarget);
+            m_pTarget = TNULL;
+        }
+    }
+}
+
+TFLOAT APropLever::UnkStripped() { return -1.0f; }
+
+inline TINT APropLever::Unk7F0C2990() { return 1; }
+inline TINT APropLever::Unk7F0C2998() { return 1; }
