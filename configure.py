@@ -603,6 +603,7 @@ config.libs = [
             Object(Matching, "game/Unk7F037874.cpp"),
             Object(NonMatching, "game/Unk7F037D68.cpp"),
             Object(Matching, "game/Unk7F039B30.cpp"),
+            Object(Matching, "game/AWorldShaderHAL.cpp"),
             Object(Matching, "game/Unk7F03C004.cpp"),
             Object(Matching, "game/Unk7F03C388.cpp"),
             Object(Matching, "game/Unk7F03CEA8.cpp"),

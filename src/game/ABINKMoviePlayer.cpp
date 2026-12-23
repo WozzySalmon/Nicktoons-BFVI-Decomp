@@ -56,8 +56,6 @@ void fn_8001F160(TFLOAT (*a_pMatrix)[4], TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT
 void fn_8003E9DC(TFLOAT (*a_pMatrix)[4], TINT a_iType);
 void fn_8001EFE0(TUnk30 *a_pMatrix);
 void fn_8003EBA4(const TUnk30 *a_pMatrix, TINT a_iIndex);
-void fn_8003E880(TINT a_i0, TINT a_i1);
-void fn_8003ADBC();
 }
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");

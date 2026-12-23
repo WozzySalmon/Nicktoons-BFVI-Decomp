@@ -33,6 +33,14 @@ public:
     void *Unk7F186904();
     void Unk7F18694C();
 
+    // It takes two of GX's textures.
+    TBOOL IsUnk10() const
+    {
+        if (m_uiFlags & 0x10)
+            return TTRUE;
+        return TFALSE;
+    }
+    bool IsUnk40() const { return (m_uiFlags & 0x40) != 0; }
     TINT GetGXFormat() const { return m_iUnk70; }
     TINT GetGXTlutFormat() const { return m_iUnk74; }
 

@@ -11125,3 +11125,35 @@ RemoveModel__13AModelFactoryPCc	game/AModelFactory	7F0262DC	claude	2026-12-23	ma
 Begin__Ct7T2DList1Z6AModel	game/AModelFactory	7F0263F8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 End__Ct7T2DList1Z6AModel	game/AModelFactory	7F026408	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 PushBack__t7T2DList1Z6AModelP6AModel	game/AModelFactory	7F026410	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
+__15AWorldShaderHAL	game/AWorldShaderHAL	7F03A190	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._15AWorldShaderHAL	game/AWorldShaderHAL	7F03A2A4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Create__15AWorldShaderHAL	game/AWorldShaderHAL	7F03A370	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+OnDestroy__15AWorldShaderHAL	game/AWorldShaderHAL	7F03A49C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+CreateMesh__15AWorldShaderHALPCc	game/AWorldShaderHAL	7F03A4BC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+CreateMaterial__15AWorldShaderHALPCc	game/AWorldShaderHAL	7F03A500	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Flush__15AWorldShaderHAL	game/AWorldShaderHAL	7F03A544	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+StartFlush__15AWorldShaderHAL	game/AWorldShaderHAL	7F03A548	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+EndFlush__15AWorldShaderHAL	game/AWorldShaderHAL	7F03A5B4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__17AWorldMaterialHAL	game/AWorldShaderHAL	7F03A5E0	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Create__17AWorldMaterialHALi	game/AWorldShaderHAL	7F03A674	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+OnDestroy__17AWorldMaterialHAL	game/AWorldShaderHAL	7F03A6E4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetOrderTable__17AWorldMaterialHALP11TOrderTablei	game/AWorldShaderHAL	7F03A720	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetBlendMode__17AWorldMaterialHALii	game/AWorldShaderHAL	7F03A780	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetBlendOrderTable__17AWorldMaterialHAL	game/AWorldShaderHAL	7F03A8F4	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+SetBlendOrderTable2__17AWorldMaterialHAL	game/AWorldShaderHAL	7F03A998	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+PreRender__17AWorldMaterialHAL	game/AWorldShaderHAL	7F03AA3C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+PostRender__17AWorldMaterialHAL	game/AWorldShaderHAL	7F03B754	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+__13AWorldMeshHAL	game/AWorldShaderHAL	7F03B758	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Render__13AWorldMeshHAL	game/AWorldShaderHAL	7F03B79C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Draw__14AWorldMeshData	game/AWorldShaderHAL	7F03B888	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Render__15AWorldShaderHALPv	game/AWorldShaderHAL	7F03B8B0	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Create__13AWorldMeshHALP14AWorldMeshData	game/AWorldShaderHAL	7F03BD48	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+OnDestroy__13AWorldMeshHAL	game/AWorldShaderHAL	7F03BDAC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+GetOrderTable__15AWorldShaderHALi	game/AWorldShaderHAL	7F03BDCC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+GetOrderTable2__15AWorldShaderHALi	game/AWorldShaderHAL	7F03BDDC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk22__15AWorldShaderHAL	game/AWorldShaderHAL	7F03BF48	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk23__15AWorldShaderHAL	game/AWorldShaderHAL	7F03BF50	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk24__15AWorldShaderHAL	game/AWorldShaderHAL	7F03BF54	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._17AWorldMaterialHAL	game/AWorldShaderHAL	7F03BF58	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Unk7F039FC4__17AWorldMaterialHALi	game/AWorldShaderHAL	7F03BF78	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+_._13AWorldMeshHAL	game/AWorldShaderHAL	7F03BF8C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference

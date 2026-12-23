@@ -6,7 +6,7 @@
 class TOrderTable;
 
 // The GameCube version of the world shader's material (0x9C bytes). Code in
-// game/Unk7F03A040.cpp.
+// game/AWorldShaderHAL.cpp.
 class AWorldMaterialHAL : public AWorldMaterial {
     TDECLARE_CLASS();
 
@@ -20,15 +20,26 @@ public:
     virtual void Unk7F039FC4(TINT a_iStage) { m_aiUnk8C[a_iStage] = 0; }
 
     void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
-    void Unk7F03A8F4();
-    void Unk7F03A998();
+    // The order table of a blended material, from its flags.
+    void SetBlendOrderTable();
+    void SetBlendOrderTable2();
+
+    TBOOL IsFlag(TUINT32 a_uiFlag) const TSTRIPPED;
+    void SetDepthFlags(TINT a_iFlags) TSTRIPPED;
+    void ClearDepthFlags(TINT a_iFlags) TSTRIPPED;
+    TBOOL IsDepthFlag(TINT a_iFlag) const TSTRIPPED;
 
     TOrderTable *m_pOrderTable; // 0x70
     TUINT8 m_auiUnk74[4];       // 0x74
     TUINT8 m_uiAlphaReference;  // 0x78
-    TUINT8 m_uiUnk79;           // 0x79
+    TUINT8 m_uiDepthFlags;      // 0x79: 1 tests the depth, 2 writes it
     TINT m_aiUnk7C[4];          // 0x7C: how each stage is mixed
     TINT m_aiUnk8C[4];          // 0x8C
 };
+
+inline TBOOL AWorldMaterialHAL::IsFlag(TUINT32 a_uiFlag) const { return (m_eFlags & a_uiFlag) != 0; }
+inline void AWorldMaterialHAL::SetDepthFlags(TINT a_iFlags) { m_uiDepthFlags |= a_iFlags; }
+inline void AWorldMaterialHAL::ClearDepthFlags(TINT a_iFlags) { m_uiDepthFlags &= ~a_iFlags; }
+inline TBOOL AWorldMaterialHAL::IsDepthFlag(TINT a_iFlag) const { return (m_uiDepthFlags & a_iFlag) != 0; }
 
 #endif

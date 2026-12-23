@@ -434,12 +434,14 @@ game/Unk7F039B30.cpp:
 	.rodata     start:0x800488B0 end:0x80048A98
 	.bss        start:0x800CB190 end:0x800CB220
 
-game/Unk7F03A040.cpp:
+game/AWorldShaderHAL.cpp:
 	.vmtext     start:0x7F03A040 end:0x7F03C004
 	.ctors      start:0x7F1EB28C end:0x7F1EB290
 	.dtors      start:0x7F1EB7DC end:0x7F1EB7E0
 	.rodata     start:0x80048A98 end:0x80048CD0
 	.bss        start:0x800CB220 end:0x800CB2B0
+	.sdata      start:0x80135180 end:0x80135188
+	.sdata2     start:0x80136A68 end:0x80136A70
 
 game/Unk7F03C004.cpp:
 	.vmtext     start:0x7F03C004 end:0x7F03C388

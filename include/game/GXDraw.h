@@ -68,6 +68,21 @@ void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
 void fn_8003C760(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C760");
 void fn_8003C848(TINT a_i0, GXColor a_oColour) __asm__("fn_8003C848");
 void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
+void fn_8003DEC0(TINT a_i0, GXColor a_oColour) __asm__("fn_8003DEC0");
+void fn_8003E020(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E020");
+void fn_8003DFD8(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003DFD8");
+void fn_8003DD68(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003DD68");
+void fn_8003DDF0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_8003DDF0");
+void fn_8003DDAC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003DDAC");
+void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_8003DE58");
+void fn_8003E6EC(TINT a_i0) __asm__("fn_8003E6EC");
+void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
+void fn_8003E96C(const void *a_pDisplayList, TUINT32 a_uiSize) __asm__("fn_8003E96C");
+void fn_8001F104(TUnk30 *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8001F104");
+void fn_8003EC28(const TUnk30 *a_pMatrix, TINT a_i0, TINT a_i1) __asm__("fn_8003EC28");
+void fn_8003AD78(TINT a_i0, const void *a_pData, TINT a_i1) __asm__("fn_8003AD78");
+void fn_8003ADBC() __asm__("fn_8003ADBC");
+void fn_80013F34(void *a_pData, TUINT32 a_uiSize) __asm__("fn_80013F34");
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 
 #endif

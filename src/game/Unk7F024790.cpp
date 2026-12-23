@@ -51,7 +51,7 @@ static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const TUnkCellRef &a_rCel
                 pUsed->SetTexture(0, pTextures->m_pUnk08);
                 pUsed->SetTextureNum(1);
             }
-            if (pMesh->GetUnk() == 2 && pUsed->m_eBlendMode == 0)
+            if (pMesh->GetColourType() == 2 && pUsed->m_eBlendMode == 0)
                 pUsed->SetBlendMode(10, 0);
             pMesh->m_pMaterial = pUsed;
             a_pLOD->ppMeshes[s_iMeshIndex] = pMesh;

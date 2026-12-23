@@ -9,6 +9,8 @@ class AWorldMeshHAL;
 // A mesh of a world's cell as it is in the model file (OpenBarnyard's
 // CellMesh): the vertices and the display list that draws them.
 struct AWorldMeshData {
+    void Draw();
+
     AWorldMeshHAL *m_pMesh;    // 0x0: the mesh that is made of it
     TFLOAT m_fX;               // 0x4: where it is
     TFLOAT m_fY;               // 0x8
@@ -29,7 +31,7 @@ struct AWorldMeshData {
 };
 
 // The GameCube version of the world shader's mesh (0x20 bytes). Code in
-// game/Unk7F03A040.cpp.
+// game/AWorldShaderHAL.cpp.
 class AWorldMeshHAL : public AWorldMesh {
     TDECLARE_CLASS();
 
@@ -40,18 +42,23 @@ public:
 
     TBOOL Create(AWorldMeshData *a_pData);
     // 2 when the vertices' colours have alpha.
-    TINT GetUnk() const
-    {
-        TINT iType = m_pData->m_uiUnk36;
-        if (iType & 0x80)
-            iType = 2;
-        else
-            iType = 1;
-        return iType;
-    }
+    TINT GetColourType() const TSTRIPPED;
+    void ClearUnk1C(TINT a_iFlags) TSTRIPPED;
 
     AWorldMeshData *m_pData; // 0x18
     TUINT8 m_uiUnk1C;        // 0x1C
 };
+
+inline void AWorldMeshHAL::ClearUnk1C(TINT a_iFlags) { m_uiUnk1C &= ~a_iFlags; }
+
+inline TINT AWorldMeshHAL::GetColourType() const
+{
+    TINT iType = m_pData->m_uiUnk36;
+    if (iType & 0x80)
+        iType = 2;
+    else
+        iType = 1;
+    return iType;
+}
 
 #endif
