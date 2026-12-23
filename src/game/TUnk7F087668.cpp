@@ -5,7 +5,7 @@
 #include "game/TUnk7F087668.h"
 #include "string.h"
 
-TUnk7F087668 *TUnk7F087668::ms_pSingleton;
+TUnk7F087668 *TUnk7F087668::ms_pSingleton = TNULL;
 
 TUnk7F087668::TUnk7F087668(const TCHAR *a_szPath)
 {

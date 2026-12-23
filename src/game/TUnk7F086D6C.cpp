@@ -3,8 +3,8 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F086D6C.h"
 
-TUnk7F086D6C *TUnk7F086D6C::ms_pSingleton;
-TINT TUnk7F086D6C::ms_iUnk801352BC;
+TUnk7F086D6C *TUnk7F086D6C::ms_pSingleton = TNULL;
+TINT TUnk7F086D6C::ms_iUnk801352BC = 0;
 
 template <> TBOOL T2DList<TUnk7F087270>::IsEmpty() const;
 template <> TUnk7F087270 *T2DList<TUnk7F087270>::PopFront();
