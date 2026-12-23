@@ -87,7 +87,7 @@ void TUnk7F076BCC::UpdateLayout()
 void TUnk7F076BCC::ShowState(TINT a_iState)
 {
     TUnk7F077878 *pDisplay = lbl_8013524C;
-    if (m_pPlayer->m_fUnk118 <= 0.0f && !IsHealthLow())
+    if (m_pPlayer->m_fInvulnerableTime <= 0.0f && !IsHealthLow())
         m_oBack.SetColour(pDisplay->GetColour(a_iState));
     if (a_iState != STATE_Dead) {
         m_oDead.RemoveSelf();
@@ -176,7 +176,7 @@ void TUnk7F076BCC::UpdateHealth()
     }
 
     TUnk7F077878 *pDisplay = lbl_8013524C;
-    TBOOL bHurt = m_pPlayer->m_fUnk118 > 0.0f;
+    TBOOL bHurt = m_pPlayer->m_fInvulnerableTime > 0.0f;
     if (m_bHurt != bHurt) {
         m_bHurt = bHurt;
         if (bHurt == TTRUE) {

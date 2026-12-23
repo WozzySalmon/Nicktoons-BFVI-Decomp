@@ -240,6 +240,6 @@ void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
         pInput->Unk7F00A3E4(a_iLayout);
     } else {
         TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E30C(&oController);
-        pEntry->Unk7F0FECA8(a_iLayout);
+        pEntry->SetControls(a_iLayout);
     }
 }

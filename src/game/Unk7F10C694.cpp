@@ -26,7 +26,7 @@ public:
 };
 
 template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack();
-template <> TUnk7F10C694::Followers::Iterator::Iterator(TUnk7F10C694::Followers *a_pVector, TINT a_iIndex);
+template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::GetIterator(TINT a_iIndex);
 template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::Erase(const Iterator &a_rIterator);
 template <> void TUnk7F10C694::Followers::Clear();
 
@@ -166,9 +166,9 @@ template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack()
     return &m_aItems[m_iNumElements++];
 }
 
-template <> TUnk7F10C694::Followers::Iterator::Iterator(TUnk7F10C694::Followers *a_pVector, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pVector(a_pVector)
+template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::GetIterator(TINT a_iIndex)
 {
+    return Iterator(a_iIndex, this);
 }
 
 template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::Erase(const Iterator &a_rIterator)

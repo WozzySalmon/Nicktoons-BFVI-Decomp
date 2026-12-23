@@ -2275,6 +2275,7 @@ game/Unk7F0FE0AC.cpp:
 	.ctors      start:0x7F1EB4D4 end:0x7F1EB4D8
 	.dtors      start:0x7F1EB9EC end:0x7F1EB9F0
 	.rodata     start:0x80061800 end:0x800618F0
+	.bss        start:0x800CDD44 end:0x800CDD80 align:4
 
 game/Unk7F0FEF50.cpp:
 	.vmtext     start:0x7F0FEF50 end:0x7F10C694

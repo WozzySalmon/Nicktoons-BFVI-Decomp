@@ -429,7 +429,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         if (pMessage->m_eType != 0xF)
             iDamage = pMessage->m_iDamage;
         if (m_iUnk120 == TTRUE && a_rcPacket.m_iUnk0 != 5)
-            m_pEntry->Unk7F0FE384(iDamage);
+            m_pEntry->TakeDamage(iDamage);
         break;
     }
     case 0x20: {
@@ -467,7 +467,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 ApplyRecoil(iRecoil, pHit->m_vDirection);
         }
         if (m_iUnk120 == TTRUE)
-            m_pEntry->Unk7F0FE384(pHit->m_iDamage);
+            m_pEntry->TakeDamage(pHit->m_iDamage);
         break;
     }
     case 0xF:
@@ -538,26 +538,26 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         case 0xE:
             TUnk7F090D4C::ms_pSingleton->Unk7F090FCC(this, 1);
             if (m_pEntry)
-                m_pEntry->Unk7F0FE990(piPickup[1]);
+                m_pEntry->AddHealth(piPickup[1]);
             break;
         case 0xF:
             TUnk7F090D4C::ms_pSingleton->Unk7F090FCC(this, 0);
             if (m_pEntry)
-                m_pEntry->Unk7F0FE9CC(piPickup[1]);
+                m_pEntry->AddEnergy(piPickup[1]);
             break;
         case 0x10: {
             TFLOAT fTime = piPickup[1];
             TFLOAT fRest = fTime - (TFLOAT)((APickupSpeedBoost *)a_pCaller)->GetFadeTime();
-            m_pEntry->Unk7F0FEA50(fTime, fRest, ((APickupSpeedBoost *)a_pCaller)->GetFactor());
+            m_pEntry->StartSpeedBoost(fTime, fRest, ((APickupSpeedBoost *)a_pCaller)->GetFactor());
             break;
         }
         case 0x11: {
             TFLOAT fTime = piPickup[1];
-            m_pEntry->Unk7F0FEB14(fTime, ((APickupDamageBoost *)a_pCaller)->GetFactor());
+            m_pEntry->StartDamageBoost(fTime, ((APickupDamageBoost *)a_pCaller)->GetFactor());
             break;
         }
         case 0x12:
-            m_pEntry->Unk7F0FEBB0(piPickup[1]);
+            m_pEntry->StartInvulnerability(piPickup[1]);
             break;
         }
         TINT iCount = piPickup[1];
@@ -1262,7 +1262,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         FindTarget(fRange, GetSpecialMinDot(), GetSpecialAngle());
         SetState(GetSpecialState());
         if (m_iUnk120 == TTRUE)
-            m_pEntry->Unk7F0FE55C(GetSpecialCost());
+            m_pEntry->UseEnergy(GetSpecialCost());
     }
     if (Unk129(m_iUnk0C) == TTRUE && GetMotor()->IsLaunched() == TTRUE) {
         // Don't lunge off an edge.
@@ -1288,7 +1288,7 @@ void APlayerEntity::Unk120(TFLOAT a_fDeltaTime)
 {
     if (m_pEntry->m_fUnk1C == ms_pData->m_fUnk38 && IsUsePressed(this) == TTRUE) {
         m_uiButtons |= BUTTON_Use;
-        m_pEntry->Unk7F0FE55C(m_pEntry->m_fUnk1C);
+        m_pEntry->UseEnergy(m_pEntry->m_fUnk1C);
     }
 }
 
@@ -1454,7 +1454,7 @@ TBOOL APlayerEntity::CanAttack()
 
 TBOOL APlayerEntity::CanUseSpecial()
 {
-    if (IsTrapped() || m_bInDeathZone || (m_iUnk120 && GetSpecialCost() * m_pEntry->Unk7F0FE5D0() > m_pEntry->m_fUnk1C))
+    if (IsTrapped() || m_bInDeathZone || (m_iUnk120 && GetSpecialCost() * m_pEntry->GetEnergyFactor() > m_pEntry->m_fUnk1C))
         return TFALSE;
     if (IsMoveState(m_iUnk0C) == TTRUE || IsJumpState(m_iUnk0C) == TTRUE || GetStates()->m_iFall == m_iUnk0C)
         return TTRUE;
@@ -1746,7 +1746,7 @@ void APlayerEntity::UpdateDeath(TFLOAT a_fDeltaTime)
         if (TUnk8013558C::ms_pSingleton->m_bUnk3C == TTRUE) {
             SetState(pStates->m_iAllDead);
         } else if (Unk7F0C21CC() == TTRUE) {
-            m_pEntry->Unk7F0FE318();
+            m_pEntry->Refill();
             SetState(pStates->m_iRevive);
         }
     } else if (pStates->m_iRevive == m_iUnk0C) {
@@ -2173,7 +2173,7 @@ TBOOL APlayerEntity::UpdateUseState()
 void APlayerEntity::Restart()
 {
     Unk7F08C204();
-    m_pEntry->Unk7F0FE318();
+    m_pEntry->Refill();
     SetState(GetStates()->m_iRestart);
 }
 
@@ -2328,7 +2328,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
         m_fLostTime += a_fDeltaTime;
         if (m_fLostTime > ms_pData->m_fUnkF4 && TeleportTo(pMain, TFALSE)) {
             if (m_pEntry->m_iUnk18 <= 0)
-                m_pEntry->Unk7F0FE318();
+                m_pEntry->Refill();
             TUnk8013558C::ms_pSingleton->Unk7F10EBF4();
         }
     } else {
@@ -2402,7 +2402,7 @@ TBOOL APlayerEntity::TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround
     SetState(GetStates()->m_iIdle);
     if (m_iUnk120) {
         TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
-        pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(this))->Unk7F0FE978();
+        pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(this))->HideIcon();
     }
     SetPosition(a_rcPosition);
     ResetMotor(bOnWorld);
@@ -2466,7 +2466,7 @@ TFLOAT APlayerEntity::GetSpeedFactor()
 {
     TFLOAT fFactor = s_cvSpeedBoost.GetFloat();
     if (m_pEntry)
-        fFactor *= m_pEntry->Unk7F0FEAA4();
+        fFactor *= m_pEntry->GetSpeedFactor();
     return fFactor;
 }
 
@@ -2475,8 +2475,8 @@ void APlayerEntity::AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage
     AAttackMessage *pMessage = (AAttackMessage *)a_pMessage;
     TUnk7F10E30CEntry *pEntry = m_pEntry;
     if (pEntry) {
-        pMessage->m_iDamage = (TUINT)((TFLOAT)(TUINT)pMessage->m_iDamage * pEntry->Unk7F0FEB64());
-        pMessage->m_iUnk40 = pEntry->HasUnk110();
+        pMessage->m_iDamage = (TUINT)((TFLOAT)(TUINT)pMessage->m_iDamage * pEntry->GetDamageFactor());
+        pMessage->m_iUnk40 = pEntry->HasDamageBoost();
     } else {
         pMessage->m_iDamage = 0;
     }

@@ -31,8 +31,8 @@ extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 // A player's entry of the score display.
 class TUnk7F10E30CEntry {
 public:
-    void Unk7F0FE470() __asm__("fn_7F0FE470");
-    void Unk7F0FE4D8() __asm__("fn_7F0FE4D8");
+    void Unk7F0FE470() __asm__("Unk7F0FE470__17TUnk7F10E30CEntry");
+    void Unk7F0FE4D8() __asm__("Unk7F0FE4D8__17TUnk7F10E30CEntry");
 };
 
 // What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).

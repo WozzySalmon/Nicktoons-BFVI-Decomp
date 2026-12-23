@@ -5,14 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "game/TUnk7F021D00.h"
-
-void Unk7F0FE888() __asm__("fn_7F0FE888");
-void Unk7F0FE8B8() __asm__("fn_7F0FE8B8");
-void Unk7F0FE8E8() __asm__("fn_7F0FE8E8");
-void Unk7F0FE918();
-void Unk7F0FE948();
-TINT Unk7F0FEDD8(TINT a_iCheat) __asm__("fn_7F0FEDD8");
-void Unk7F0FEDF0(TINT a_iValue, TINT a_iCheat) __asm__("fn_7F0FEDF0");
+#include "game/TUnk7F10E30CEntry.h"
 
 // The codes on the pad: numbers in m_aiButtons, and what each does.
 struct PadCode {
@@ -22,11 +15,11 @@ struct PadCode {
 };
 
 extern const PadCode g_aPadCodes[5] = {
-    { { 0, 4, 1, 4, 1, 0 }, 6, Unk7F0FE888 },
-    { { 0, 4, 0, 4, 0, 0 }, 6, Unk7F0FE8B8 },
-    { { 0, 4, 1, 4, 1, 1 }, 6, Unk7F0FE8E8 },
-    { { 0, 4, 1, 4, 2, 1 }, 6, Unk7F0FE918 },
-    { { 0, 4, 1, 4, 2, 2 }, 6, Unk7F0FE948 },
+    { { 0, 4, 1, 4, 1, 0 }, 6, TUnk7F10E30CEntry::ToggleUnlimitedHealth },
+    { { 0, 4, 0, 4, 0, 0 }, 6, TUnk7F10E30CEntry::ToggleUnlimitedPower },
+    { { 0, 4, 1, 4, 1, 1 }, 6, TUnk7F10E30CEntry::ToggleDamageBoost },
+    { { 0, 4, 1, 4, 2, 1 }, 6, TUnk7F10E30CEntry::ToggleHalfPowerDrain },
+    { { 0, 4, 1, 4, 2, 2 }, 6, TUnk7F10E30CEntry::ToggleExtraAmmoSlot },
 };
 
 TUnk7F021D00::TUnk7F021D00()
@@ -178,24 +171,24 @@ void TUnk7F021D00::InitCheats()
 {
     m_aCheats[0].m_uiCode = 0x49ED;
     m_aCheats[0].m_iText = 0x78;
-    m_aCheats[0].m_fnSet = Unk7F0FEDF0;
-    m_aCheats[0].m_fnGet = Unk7F0FEDD8;
+    m_aCheats[0].m_fnSet = TUnk7F10E30CEntry::SetCheat;
+    m_aCheats[0].m_fnGet = TUnk7F10E30CEntry::GetCheat;
     m_aCheats[1].m_uiCode = 0x6017;
     m_aCheats[1].m_iText = 0x79;
-    m_aCheats[1].m_fnSet = Unk7F0FEDF0;
-    m_aCheats[1].m_fnGet = Unk7F0FEDD8;
+    m_aCheats[1].m_fnSet = TUnk7F10E30CEntry::SetCheat;
+    m_aCheats[1].m_fnGet = TUnk7F10E30CEntry::GetCheat;
     m_aCheats[2].m_uiCode = 0x13D46;
     m_aCheats[2].m_iText = 0x7B;
-    m_aCheats[2].m_fnSet = Unk7F0FEDF0;
-    m_aCheats[2].m_fnGet = Unk7F0FEDD8;
+    m_aCheats[2].m_fnSet = TUnk7F10E30CEntry::SetCheat;
+    m_aCheats[2].m_fnGet = TUnk7F10E30CEntry::GetCheat;
     m_aCheats[3].m_uiCode = 0x173BF;
     m_aCheats[3].m_iText = 0x7C;
-    m_aCheats[3].m_fnSet = Unk7F0FEDF0;
-    m_aCheats[3].m_fnGet = Unk7F0FEDD8;
+    m_aCheats[3].m_fnSet = TUnk7F10E30CEntry::SetCheat;
+    m_aCheats[3].m_fnGet = TUnk7F10E30CEntry::GetCheat;
     m_aCheats[4].m_uiCode = 0x11E7A;
     m_aCheats[4].m_iText = 0x7D;
-    m_aCheats[4].m_fnSet = Unk7F0FEDF0;
-    m_aCheats[4].m_fnGet = Unk7F0FEDD8;
+    m_aCheats[4].m_fnSet = TUnk7F10E30CEntry::SetCheat;
+    m_aCheats[4].m_fnGet = TUnk7F10E30CEntry::GetCheat;
     for (TINT i = 0; i < NUM_CHEATS; i++)
         m_aCheats[i].m_bFound = TFALSE;
 }

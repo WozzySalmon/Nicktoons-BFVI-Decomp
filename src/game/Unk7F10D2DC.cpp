@@ -117,7 +117,7 @@ void TUnk8013558C::AssignCharacters()
             if (m_oUnk04.At(i)->m_oController.IsUsed()) {
                 for (TINT j = 0; j < m_oUnk24.Size(); j++) {
                     if (m_oUnk24.At(j)->GetCharacter() == m_oUnk04.At(i)->m_iUnk14 && m_oUnk24.At(j)->m_pEntry == TNULL) {
-                        m_oUnk04.At(i)->Unk7F0FE270(m_oUnk24.At(j));
+                        m_oUnk04.At(i)->SetCharacter(m_oUnk24.At(j));
                         m_oUnk24.At(j)->SetPlayer(m_oUnk04.At(i), TFALSE);
                         break;
                     }
@@ -129,7 +129,7 @@ void TUnk8013558C::AssignCharacters()
                 if (m_oUnk04.At(i)->m_pPlayer == TNULL) {
                     for (TINT j = 0; j < m_oUnk24.Size(); j++) {
                         if (!m_oUnk24.At(j)->m_iUnk120) {
-                            m_oUnk04.At(i)->Unk7F0FE270(m_oUnk24.At(j));
+                            m_oUnk04.At(i)->SetCharacter(m_oUnk24.At(j));
                             m_oUnk24.At(j)->SetPlayer(m_oUnk04.At(i), TFALSE);
                             break;
                         }
@@ -148,15 +148,15 @@ void TUnk8013558C::AssignCharacters()
 
 void TUnk8013558C::AddPlayer(TINT a_iPlayer, const TUnk80135098Controller &a_rcController)
 {
-    m_oUnk04.At(a_iPlayer)->Unk7F0FE1D8();
+    m_oUnk04.At(a_iPlayer)->Reset();
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
         if (!m_oUnk24.At(i)->m_iUnk120) {
-            m_oUnk04.At(a_iPlayer)->Unk7F0FE270(m_oUnk24.At(i));
+            m_oUnk04.At(a_iPlayer)->SetCharacter(m_oUnk24.At(i));
             m_oUnk24.At(i)->SetPlayer(m_oUnk04.At(a_iPlayer), TFALSE);
             break;
         }
     }
-    m_oUnk04.At(a_iPlayer)->Unk7F0FED1C(a_rcController);
+    m_oUnk04.At(a_iPlayer)->SetController(a_rcController);
     TUnk80135098::ms_pSingleton->AddController(a_rcController);
 }
 
@@ -164,7 +164,7 @@ void TUnk8013558C::ClearCharacters()
 {
     m_oUnk24.Clear();
     for (TINT i = 0; i < m_oUnk04.Size(); i++)
-        m_oUnk04.At(i)->Unk7F0FE1D8();
+        m_oUnk04.At(i)->Reset();
 }
 
 TBOOL TUnk8013558C::HasController(const TUnk80135098Controller &a_rcController)
@@ -189,7 +189,7 @@ void TUnk8013558C::ChangeCharacter(APlayerEntity *a_pFrom, APlayerEntity *a_pTo)
 {
     TUnk7F10E30CEntry *pPlayer = a_pFrom->m_pEntry;
     a_pFrom->SetPlayer(TNULL, TFALSE);
-    pPlayer->Unk7F0FE270(a_pTo);
+    pPlayer->SetCharacter(a_pTo);
     if (pPlayer->m_oUnk30.Contains(a_pTo))
         pPlayer->m_oUnk30.Remove(a_pTo);
     a_pTo->SetPlayer(pPlayer, TFALSE);
@@ -208,9 +208,9 @@ void TUnk8013558C::RemovePlayer(APlayerEntity *a_pCharacter)
     TUnk7F10E30CEntry *pPlayer = a_pCharacter->m_pEntry;
     TUnk80135098::ms_pSingleton->RemoveController(pPlayer->GetController());
     a_pCharacter->SetPlayer(TNULL, TTRUE);
-    pPlayer->Unk7F0FED1C(TUnk80135098Controller());
-    pPlayer->Unk7F0FE270(TNULL);
-    pPlayer->Unk7F0FE1D8();
+    pPlayer->SetController(TUnk80135098Controller());
+    pPlayer->SetCharacter(TNULL);
+    pPlayer->Reset();
     m_oUnk1C.PushBack(pPlayer);
     Players::Iterator it = m_oUnk04.Find(pPlayer);
     m_oUnk04.Erase(it);
@@ -223,7 +223,7 @@ void TUnk8013558C::Unk7F10E048()
     while (m_oUnk04.Size() > 0) {
         TUnk7F10E30CEntry *pPlayer = m_oUnk04.Back();
         TUnk80135098::ms_pSingleton->RemoveController(pPlayer->GetController());
-        pPlayer->Unk7F0FED1C(oNone);
+        pPlayer->SetController(oNone);
         m_oUnk1C.PushBack(pPlayer);
         m_oUnk04.PopBack();
     }
@@ -333,9 +333,9 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
                             m_oUnk04.At(j)->m_oUnk30.Remove(pCharacter);
                     }
                     TUnk7F10E30CEntry *pPlayer = m_oUnk1C.PopBack();
-                    pPlayer->Unk7F0FE1D8();
-                    pPlayer->Unk7F0FED1C(*pController);
-                    pPlayer->Unk7F0FE270(pCharacter);
+                    pPlayer->Reset();
+                    pPlayer->SetController(*pController);
+                    pPlayer->SetCharacter(pCharacter);
                     pCharacter->SetPlayer(pPlayer, TFALSE);
                     pInput->AddController(*pController);
                     m_oUnk04.PushBack(pPlayer);
@@ -366,7 +366,7 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
     }
 
     for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-        m_oUnk04.At(i)->Unk7F0FE5F4(a_fDeltaTime);
+        m_oUnk04.At(i)->Update(a_fDeltaTime);
         if (s_cvShowFollowArc.GetInt() == 1)
             m_oUnk04.At(i)->m_oUnk30.Unk7F10D020();
     }
