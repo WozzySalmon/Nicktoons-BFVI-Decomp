@@ -1,149 +1,8 @@
-// Registers class TIndexFactoryResource.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F1818E0-0x7F1820B0: TViewport, as in Nicktoons Unite!.
 #include <new>
-#include "toshi/TObject.h"
-#include "toshi/TPlane.h"
-#include "toshi/TIndexPoolResourceInterface.h"
-#include "toshi/TIndexPoolResource.h"
-#include "toshi/TModel.h"
-#include "toshi/TRenderInterface.h"
-
-class TIndexFactoryFormat;
-class TIndexFactoryResourceInterface;
-class TMatrix44;
-class TModel;
-
-class TUnk7F2B3F60 : public TRenderContext {
-public:
-    TUnk7F2B3F60(TRenderInterface *a_pRenderer) __asm__("__12TUnk7F2B3F60P16TRenderInterface");
-    virtual ~TUnk7F2B3F60();
-    virtual void Update();
-
-    TUINT8 m_aUnk[0x44];
-};
-
-class TViewportBase {
-public:
-    TViewportBase()
-    {
-        m_pUnk00 = TNULL;
-        m_pRenderCtx = TNULL;
-        m_aColour[0] = 0;
-        m_aColour[1] = 0;
-        m_aColour[2] = 0;
-        m_aColour[3] = 0;
-    }
-
-    void *m_pUnk00;
-    TRenderContext *m_pRenderCtx;
-    TUINT8 m_aColour[4];
-};
-
-class TViewport : public TViewportBase {
-public:
-    typedef TUINT32 ChangeEvent;
-    enum ChangeEvent_ {
-        ChangeEvent_BackgroundColor = 0,
-        ChangeEvent_MaxZ = 1,
-        ChangeEvent_MinZ = 2,
-        ChangeEvent_Height = 3,
-        ChangeEvent_Width = 4,
-        ChangeEvent_X = 5,
-        ChangeEvent_Y = 6,
-        ChangeEvent_Unk00 = 7,
-        ChangeEvent_AllowBackgroundClear = 8,
-        ChangeEvent_AllowDepthClear = 9,
-    };
-
-    TViewport(TBOOL a_bFlag);
-    virtual ~TViewport();
-
-    virtual void BeginSKU() __asm__("fn_7F187498");
-    virtual void EndSKU() __asm__("fn_7F187A50");
-    virtual void ChangeSKU(ChangeEvent *a_pEvent) __asm__("fn_7F187494");
-    virtual void Unk05() __asm__("fn_7F187468");
-    virtual void Unk06() __asm__("fn_7F187490");
-
-    TFLOAT GetX();
-    TFLOAT GetY();
-    TFLOAT GetWidth();
-    TFLOAT GetHeight();
-    TFLOAT GetMinZ();
-    TFLOAT GetMaxZ();
-
-    void Begin();
-    void End();
-
-    TBOOL AllowBackgroundClear(TBOOL a_bAllow);
-    TBOOL AllowDepthClear(TBOOL a_bAllow);
-    TBOOL EnableDefaultBeginRender(TBOOL a_bEnable);
-
-    TFLOAT SetX(TFLOAT a_fValue);
-    TFLOAT SetY(TFLOAT a_fValue);
-    TFLOAT SetWidth(TFLOAT a_fValue);
-    TFLOAT SetHeight(TFLOAT a_fValue);
-    TFLOAT SetMinZ(TFLOAT a_fValue);
-    TFLOAT SetMaxZ(TFLOAT a_fValue);
-
-    void SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8 a_cA);
-    void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA);
-
-    TBOOL m_bAllowBackgroundClear;
-    TBOOL m_aUnk10;
-    TBOOL m_aUnk14;
-    TBOOL m_aUnk18;
-    TBOOL m_bInViewport;
-    TUnk7F2B3F60 m_oRenderContext;
-};
-
-class TIndexFactoryResourceInterface : public TObject {
-public:
-    virtual ~TIndexFactoryResourceInterface();
-    virtual TBOOL Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags) __asm__("fn_7F17C5AC");
-    TIndexPoolResourceInterface *CreatePool(TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags) __asm__("fn_7F17C5E0");
-    static TClass ms_oClass;
-};
-
-class TIndexFactoryResource : public TIndexFactoryResourceInterface {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~TIndexFactoryResource();
-    virtual TBOOL Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags);
-
-    TIndexFactoryResource() __asm__("fn_7F183094");
-
-    TRenderInterface *GetRenderer() const __asm__("GetRenderer__C9TResource");
-    TIndexPoolResourceInterface *CreatePoolResource(TUINT16 a_uiMaxStaticIndices, TUINT16 a_uiFlags);
-
-    TUINT8 m_aUnk[0x38];
-};
-
-TClass *TIndexFactoryResource::GetClass() const { return &ms_oClass; }
-TObject *TIndexFactoryResource::CreateTObject() { return (TObject *)new TIndexFactoryResource(); }
-TObject *TIndexFactoryResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TIndexFactoryResource(); }
-void TIndexFactoryResource::InitialiseClass() {}
-void TIndexFactoryResource::DeinitialiseClass() {}
-TClass TIndexFactoryResource::ms_oClass("TIndexFactoryResource", &TIndexFactoryResourceInterface::ms_oClass, TIndexFactoryResource::CreateTObject, TIndexFactoryResource::CreateTObjectInPlace,
-                       TIndexFactoryResource::InitialiseClass, TIndexFactoryResource::DeinitialiseClass, 0x10000,
-                       sizeof(TIndexFactoryResource), 4);
-
-TIndexFactoryResource::~TIndexFactoryResource() {}
-
-TBOOL TIndexFactoryResource::Create(TIndexFactoryFormat *a_pIndexFormat, TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags)
-{
-    return TIndexFactoryResourceInterface::Create(a_pIndexFormat, a_uiMaxStaticIndices, a_uiFlags);
-}
-
-TIndexPoolResourceInterface *TIndexFactoryResource::CreatePoolResource(TUINT16 a_uiMaxStaticIndices,
-                                                                        TUINT16 a_uiFlags)
-{
-    TIndexPoolResourceInterface *pPool =
-        static_cast<TIndexPoolResourceInterface *>(GetRenderer()->CreateResource(&TIndexPoolResource::ms_oClass, TNULL, (TResource *)this));
-    pPool->Create(this, a_uiMaxStaticIndices, a_uiFlags);
-    CreatePool(a_uiMaxStaticIndices, a_uiFlags);
-    return pPool;
-}
+#include "toshi/TRenderName.h"
+#include "toshi/TViewport.h"
+#include "toshi/TMemory.h"
 
 TViewport::TViewport(TBOOL a_bFlag)
     : m_bAllowBackgroundClear(TTRUE), m_aUnk10(TTRUE), m_aUnk14(TTRUE), m_aUnk18(TTRUE), m_bInViewport(TFALSE),
@@ -256,11 +115,23 @@ void TViewport::SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8
     }
 }
 
+void TViewport::Unk7F181EC4(void *a_pUnk)
+{
+    m_pUnk00 = a_pUnk;
+    ChangeEvent aEvent[1] = { ChangeEvent_Unk7F181EC4 };
+    ChangeSKU(aEvent);
+}
+
 TFLOAT TViewport::GetX() { return m_pRenderCtx->m_oParams.fX; }
+
 TFLOAT TViewport::GetY() { return m_pRenderCtx->m_oParams.fY; }
+
 TFLOAT TViewport::GetWidth() { return m_pRenderCtx->m_oParams.fWidth; }
+
 TFLOAT TViewport::GetHeight() { return m_pRenderCtx->m_oParams.fHeight; }
+
 TFLOAT TViewport::GetMinZ() { return m_pRenderCtx->m_oParams.fMinZ; }
+
 TFLOAT TViewport::GetMaxZ() { return m_pRenderCtx->m_oParams.fMaxZ; }
 
 void TViewport::GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA)
@@ -307,22 +178,3 @@ void TViewport::End()
     EndSKU();
     m_bInViewport = TFALSE;
 }
-
-struct TUnk7F1820B0Plane {
-    TPlane m_oPlane;
-    TINT m_iUnk10;
-    TUINT8 m_aUnk14[0xC];
-    TUnk7F1820B0Plane() : m_iUnk10(0) {}
-};
-
-class TUnk7F1820B0 {
-public:
-    TUnk7F1820B0();
-
-    TUINT8 m_aUnk00[0x10];
-    TUnk7F1820B0Plane m_aPlanes[6];
-    TUnk7F1820B0Plane *m_apPlanes[6];
-    TINT m_iCount;
-};
-
-TUnk7F1820B0::TUnk7F1820B0() : m_iCount(0) {}

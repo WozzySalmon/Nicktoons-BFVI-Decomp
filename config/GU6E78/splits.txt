@@ -2257,10 +2257,23 @@ game/Unk7F17910C.cpp:
 	.bss        start:0x800D0220 end:0x800D2220
 
 game/Unk7F17B6A8.cpp:
-	.vmtext     start:0x7F17B6A8 end:0x7F17C6E8
+	.vmtext     start:0x7F17B6A8 end:0x7F17BC10
+	.rodata     start:0x80074660 end:0x800746A4
+
+game/Unk7F17BC10.cpp:
+	.vmtext     start:0x7F17BC10 end:0x7F17C300
+	.rodata     start:0x800746A4 end:0x800746DC
+	.sdata      start:0x801356FC end:0x8013570C align:4
+
+game/Unk7F17C300.cpp:
+	.vmtext     start:0x7F17C300 end:0x7F17C508
+	.rodata     start:0x800746DC end:0x800746F0
+
+game/Unk7F17C508.cpp:
+	.vmtext     start:0x7F17C508 end:0x7F17C6E8
 	.ctors      start:0x7F1EB6F0 end:0x7F1EB6F4
 	.dtors      start:0x7F1EBBD4 end:0x7F1EBBD8
-	.rodata     start:0x80074660 end:0x80074780
+	.rodata     start:0x800746F0 end:0x80074780
 	.bss        start:0x800D3220 end:0x800D3250
 
 game/Unk7F17C6E8.cpp:
@@ -2355,10 +2368,18 @@ game/Unk7F1816E8.cpp:
 	.bss        start:0x800D36F0 end:0x800D3720
 
 game/Unk7F1818E0.cpp:
-	.vmtext     start:0x7F1818E0 end:0x7F183294
+	.vmtext     start:0x7F1818E0 end:0x7F1820B0
+	.rodata     start:0x800752D8 end:0x80075330
+
+game/Unk7F1820B0.cpp:
+	.vmtext     start:0x7F1820B0 end:0x7F183024
+	.rodata     start:0x80075330 end:0x80075370
+
+game/Unk7F183024.cpp:
+	.vmtext     start:0x7F183024 end:0x7F183294
 	.ctors      start:0x7F1EB720 end:0x7F1EB724
 	.dtors      start:0x7F1EBC04 end:0x7F1EBC08
-	.rodata     start:0x800752D8 end:0x800753F8
+	.rodata     start:0x80075370 end:0x800753F8
 	.bss        start:0x800D37A0 end:0x800D37D0
 
 game/Unk7F183294.cpp:
@@ -2384,10 +2405,14 @@ game/Unk7F184240.cpp:
 	.sbss       start:0x801363A0 end:0x801363A8
 
 game/Unk7F18499C.cpp:
-	.vmtext     start:0x7F18499C end:0x7F185760
+	.vmtext     start:0x7F18499C end:0x7F184F78
+	.rodata     start:0x800755C8 end:0x80075638
+
+game/Unk7F184F78.cpp:
+	.vmtext     start:0x7F184F78 end:0x7F185760
 	.ctors      start:0x7F1EB730 end:0x7F1EB734
 	.dtors      start:0x7F1EBC14 end:0x7F1EBC18
-	.rodata     start:0x800755C8 end:0x80075790
+	.rodata     start:0x80075638 end:0x80075790
 	.bss        start:0x800D3820 end:0x800D3850
 
 game/Unk7F185760.cpp:

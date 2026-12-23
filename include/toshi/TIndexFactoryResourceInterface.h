@@ -16,7 +16,6 @@ class TIndexFactoryResourceInterface : public TResource {
     TDECLARE_CLASS();
 
 public:
-    TIndexPoolResourceInterface *CreatePool(TUINT16 a_uiMaxStaticIndices, TUINT32 a_uiFlags) __asm__("fn_7F17C5E0");
     TIndexFactoryResourceInterface();
     virtual ~TIndexFactoryResourceInterface();
 

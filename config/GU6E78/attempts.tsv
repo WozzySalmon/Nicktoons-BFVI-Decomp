@@ -8219,3 +8219,32 @@ SetLightDirectionMatrix__16TRenderInterfaceRC9TMatrix44	game/Unk7F17E67C	7F17F31
 SetLightColourMatrix__16TRenderInterfaceRC9TMatrix44	game/Unk7F17E67C	7F17F380	claude	2026-12-22	matched	ported from Unite
 Remove__12TUnk7F17F3F4P9TResourcei	game/Unk7F17E67C	7F17F3F4	claude	2026-12-22	matched	ported from Unite
 DeleteRecurse__t9TNodeTree1Z9TResourceP9TResource	game/Unk7F17E67C	7F17F5B0	claude	2026-12-22	matched	ported from Unite
+fn_7F17BDBC	game/Unk7F17BC10	7F17BDBC	claude	2026-12-22	parked	TUnk7F17BC10::RenderIfVisible, ported from Unite: 321 vs 326 insns, 292 differ. FRAMEGAP: 64 unused bytes at 0x18 between the camera offset (0x8) and the sphere (0x58), same as Unite's. Tried scale by reference, componentwise, radius in one step.
+__13TCameraObject	game/Unk7F17B6A8	7F17B6A8	claude	2026-12-22	matched	ported from Unite or rewritten
+_._13TCameraObject	game/Unk7F17B6A8	7F17B73C	claude	2026-12-22	matched	ported from Unite or rewritten
+SetFOV__13TCameraObjectf	game/Unk7F17B6A8	7F17B7A4	claude	2026-12-22	matched	ported from Unite or rewritten
+SetProjectionCentreX__13TCameraObjectf	game/Unk7F17B6A8	7F17B818	claude	2026-12-22	matched	ported from Unite or rewritten
+SetProjectionCentreY__13TCameraObjectf	game/Unk7F17B6A8	7F17B888	claude	2026-12-22	matched	ported from Unite or rewritten
+Render__13TCameraObject	game/Unk7F17B6A8	7F17B930	claude	2026-12-22	matched	ported from Unite or rewritten
+__12TUnk7F17BC10	game/Unk7F17BC10	7F17BC10	claude	2026-12-22	matched	ported from Unite or rewritten
+_._12TUnk7F17BC10	game/Unk7F17BC10	7F17BC70	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__12TUnk7F17BC10P13TManagedModel	game/Unk7F17BC10	7F17BCBC	claude	2026-12-22	matched	ported from Unite or rewritten
+DestroyModelInstance__12TUnk7F17BC10	game/Unk7F17BC10	7F17BD4C	claude	2026-12-22	matched	ported from Unite or rewritten
+Update__12TUnk7F17BC10f	game/Unk7F17BC10	7F17BD98	claude	2026-12-22	matched	ported from Unite or rewritten
+Delete__12TUnk7F17BC10	game/Unk7F17BC10	7F17C2D4	claude	2026-12-22	matched	ported from Unite or rewritten
+_._13TManagedModel	game/Unk7F17C300	7F17C30C	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__13TManagedModel	game/Unk7F17C300	7F17C464	claude	2026-12-22	matched	ported from Unite or rewritten
+CreateSceneObject__13TManagedModel	game/Unk7F17C300	7F17C4B8	claude	2026-12-22	matched	ported from Unite or rewritten
+__30TIndexFactoryResourceInterface	game/Unk7F17C508	7F17C52C	claude	2026-12-22	matched	ported from Unite or rewritten
+Create__30TIndexFactoryResourceInterfaceP19TIndexFactoryFormatUsUl	game/Unk7F17C508	7F17C5AC	claude	2026-12-22	matched	ported from Unite or rewritten
+CreatePool__30TIndexFactoryResourceInterfaceUsUl	game/Unk7F17C508	7F17C5E0	claude	2026-12-22	matched	ported from Unite or rewritten
+__9TViewporti	game/Unk7F1818E0	7F1818E0	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F181EC4__9TViewportPv	game/Unk7F1818E0	7F181EC4	claude	2026-12-22	matched	ported from Unite or rewritten
+__21TIndexFactoryResource	game/Unk7F183024	7F183094	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F184A74__12TUnk7F2B3F60	game/Unk7F18499C	7F184A74	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F184BD8__12TUnk7F2B3F60	game/Unk7F18499C	7F184BD8	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F184D64__12TUnk7F2B3F60	game/Unk7F18499C	7F184D64	claude	2026-12-22	matched	ported from Unite or rewritten
+Unk7F184E44__12TUnk7F2B3F60	game/Unk7F18499C	7F184E44	claude	2026-12-22	matched	ported from Unite or rewritten
+Destroy__18TRenderGCInterface	game/Unk7F184F78	7F185108	claude	2026-12-22	matched	ported from Unite or rewritten
+CreateModel__18TRenderGCInterfacePCci	game/Unk7F184F78	7F1853F8	claude	2026-12-22	matched	ported from Unite or rewritten
+fn_7F1855A4	game/Unk7F184F78	7F1855A4	claude	2026-12-22	matched	ported from Unite or rewritten
