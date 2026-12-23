@@ -5,6 +5,7 @@
 #include "game/AAIJumpTrajectory.h"
 #include "game/ABaseEntity.h"
 #include "game/AConsoleVar.h"
+#include "game/TUnk7F14ADCC.h"
 #include "game/TUnk7F07B414.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
@@ -12,9 +13,6 @@
 
 // sqrtf.
 TFLOAT Unk7F1E897C(TFLOAT a_fValue) __asm__("fn_7F1E897C");
-
-// Is the object an APropClimbable (game/Unk7F14ADCC.cpp)?
-TBOOL Unk7F14B670(TObject *a_pObject) __asm__("fn_7F14B670");
 
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");

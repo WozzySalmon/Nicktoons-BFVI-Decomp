@@ -9,11 +9,7 @@
 #include "game/TUnk7F12385CPair.h"
 #include "game/TUnk80135580.h"
 #include "game/AFXCompositionInstance.h"
-
-class APropClimbable {
-public:
-    static TClass ms_oClass;
-};
+#include "game/APropClimbable.h"
 
 static TUnk80135580 *ms_pUnk80135580 __asm__("lbl_80135580");
 
