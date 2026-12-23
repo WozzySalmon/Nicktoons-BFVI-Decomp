@@ -290,6 +290,16 @@ void APlayerEntity::SetForced(TINT a_eForced)
         SetPlayer(m_pEntry, TFALSE);
 }
 
+// a_rOut = -a_rcVec, with its w (which changes nothing for a vector and
+// itself, but it takes a register for a while).
+static inline void Negate(TVector4 &a_rOut, const TVector4 &a_rcVec)
+{
+    a_rOut.x = -a_rcVec.x;
+    a_rOut.y = -a_rcVec.y;
+    a_rOut.z = -a_rcVec.z;
+    a_rOut.w = a_rcVec.w;
+}
+
 void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iUnk0) {
@@ -404,7 +414,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             TVector4 vPosition = (const TVector4 &)GetTransform().m_f31;
             vPosition.w = 1.0f;
             vPosition.NormaliseXZ();
-            vPosition.Negate3();
+            Negate(vPosition, vPosition);
             vPosition += GetPosition();
             FindFreePosition(vPosition);
             SetPosition(vPosition);
