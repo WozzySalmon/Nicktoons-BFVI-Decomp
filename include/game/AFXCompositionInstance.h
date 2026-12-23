@@ -70,6 +70,8 @@ public:
     void SetFinished();
 
     TBOOL IsFinished() const { return m_uiFlags & FLAGS_FINISHED; }
+    // Whether it has something to play.
+    TBOOL HasEffect() const { return m_pFXData != TNULL || (m_uiFlags & FLAGS_PARTICLE_ONLY); }
     TBOOL IsPlaying() const { return (m_uiFlags & FLAGS_FINISHED) ^ 1; }
 
     TUINT32 m_uiFlags;                                                // 0x0

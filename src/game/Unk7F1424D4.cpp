@@ -8,6 +8,7 @@
 #include "game/AWildBoarBehaviour.h"
 #include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk80135134.h"
+#include "toshi/TTextureNames.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 

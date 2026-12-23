@@ -1,27 +1,140 @@
-// Unk7F1430BC
+// Unit 0x7F1430BC-0x7F14394C: APropHunting, a bush with a wild boar in it.
 #include <new>
-#include "toshi/TObject.h"
-#include "game/AProp.h"
+#include "game/AEntityIOPacket.h"
+#include "game/APropHunting.h"
+#include "game/ARandom.h"
+#include "game/AShakerComponent.h"
+#include "game/TUnk7F013714.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F13509CData.h"
+#include "toshi/TStringManager.h"
 
-class APropHunting {
-    TDECLARE_CLASS();
+TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
+TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0159FC");
 
-public:
-    APropHunting() __asm__("fn_7F14312C");
+TDEFINE_CLASS(APropHunting, AProp, 0x10000, 16);
 
-    TUINT8 m_aUnk[0x23c];
-};
+APropHunting::APropHunting()
+    : m_bNoBoar(TFALSE), m_fMinTime(-1.0f), m_fMaxTime(-1.0f), m_fTimer(-1.0f), m_iAnimIdle(-1), m_iAnimDestroy(-1), m_bCodedAnimation(TFALSE)
+{
+    m_pFlags->m_uFlags |= 0x40;
+    m_pShaker = new AShakerComponent(this);
+}
 
-TClass APropHunting::ms_oClass("APropHunting", &AProp::ms_oClass, APropHunting::CreateTObject, APropHunting::CreateTObjectInPlace,
-                       APropHunting::InitialiseClass, APropHunting::DeinitialiseClass, 0x10000,
-                       sizeof(APropHunting), 16);
+APropHunting::~APropHunting()
+{
+    delete m_pShaker;
+}
 
-TClass *APropHunting::GetClass() const { return &ms_oClass; }
+void APropHunting::Unk7F0C23A4(TUnk7F069E78 *a_pProperties)
+{
+    AProp::Unk7F0C23A4(a_pProperties);
+    a_pProperties->Unk7F0C8EF8(&m_bCodedAnimation, "CodedAnimation");
+    m_bCodedAnimation = TTRUE;
+    if (!m_bCodedAnimation) {
+        m_iAnimIdle = Unk7F0CB0E4("anim_idle");
+        m_iAnimDestroy = Unk7F0CB0E4("anim_destroy");
+    }
+    a_pProperties->Unk7F0C8E44(&m_fMinTime, "MinTime");
+    a_pProperties->Unk7F0C8E44(&m_fMaxTime, "MaxTime");
+    TFLOAT fProbability;
+    a_pProperties->Unk7F0C8E44(&fProbability, "BoarProbability");
+    TFLOAT fNoBoar = 1.0f - fProbability;
+    if (ARandom::GetSingleton()->m_oRandom.GetFloat() < fNoBoar)
+        m_bNoBoar = TTRUE;
+    const TCHAR *szEffect = TNULL;
+    a_pProperties->Unk7F0C910C(&szEffect, "ImpactFX");
+    if (TStringManager::String8Length(szEffect) != 0)
+        m_oEffect.Initialize(szEffect);
+    m_iSoundID = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
+    SetState(STATE_Idle);
+}
 
-TObject *APropHunting::CreateTObject() { return (TObject *)new APropHunting(); }
+void APropHunting::Unk7F0C27F4()
+{
+    AProp::Unk7F0C27F4();
+    ((TUnk7F13509CData *)Unk7F0C2974())->m_iUnk8C = ~0xB0;
+}
 
-TObject *APropHunting::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APropHunting(); }
+void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    TINT iType = a_rcPacket.m_iUnk0;
+    if (iType == 8 || iType == 9) {
+        Hit(a_pCaller, a_rcPacket);
+        Unk7F0C2360();
+    } else if (HasUnlockEvent()) {
+        Unk7F0C22DC();
+    } else if (iType == 5 || iType == 7) {
+        Hit(a_pCaller, a_rcPacket);
+    }
+}
 
-void APropHunting::InitialiseClass() {}
+void APropHunting::Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (!m_bNoBoar) {
+        Unk7F0CBAC4(this);
+        m_bNoBoar = TTRUE;
+    }
+    if (GetState() == STATE_Idle) {
+        if (m_bCodedAnimation)
+            m_pShaker->Unk7F0C4B9C(a_pCaller, a_rcPacket);
+        else
+            Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
+        if (m_oEffect.IsFinished() && m_oEffect.HasEffect() == TTRUE) {
+            m_oEffect.TriggerEffect(m_oMatrix);
+            fn_7F0159FC(m_iSoundID, GetPosition(), -1, -1.0f);
+        }
+        SetState(STATE_Hit);
+    }
+}
 
-void APropHunting::DeinitialiseClass() {}
+void APropHunting::Unk7F0C210C(TFLOAT a_fDeltaTime)
+{
+    AProp::Unk7F0C210C(a_fDeltaTime);
+    switch (m_iUnk0C) {
+    case STATE_Rustle:
+    case STATE_Hit:
+        if (m_bCodedAnimation) {
+            m_pShaker->Unk7F0C4B8C(a_fDeltaTime);
+            if (m_pShaker->HasFinished()) {
+                SetState(STATE_Idle);
+                m_pShaker->Stop();
+            }
+        } else if (Unk7F0CB23C(m_iAnimDestroy)) {
+            Unk7F0CB2E0();
+            SetState(STATE_Idle);
+        }
+        break;
+    case STATE_Idle:
+        if (!m_bNoBoar) {
+            if (m_fTimer < 0.0f)
+                SetState(STATE_Rustle);
+            else
+                m_fTimer -= a_fDeltaTime;
+        }
+        break;
+    }
+    m_oEffect.Update(a_fDeltaTime);
+}
+
+void APropHunting::Unk7F0C29C0(TINT a_iState)
+{
+    switch (a_iState) {
+    case STATE_Idle:
+        m_fTimer = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(m_fMinTime, m_fMaxTime);
+        break;
+    case STATE_Rustle:
+        if (m_bCodedAnimation)
+            m_pShaker->Unk7F0C4B9C(TNULL, AEntityIOPacket::ms_oPacket1);
+        else
+            Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
+        break;
+    }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT APropHunting_Stripped()
+{
+    return -1.0f;
+}

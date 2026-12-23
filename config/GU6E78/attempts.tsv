@@ -10011,3 +10011,23 @@ GetAttackType__18AWildBoarBehaviour	game/Unk7F142298	7F1424C4	claude	2026-12-23	
 GetAttackedType__18AWildBoarBehaviour	game/Unk7F142298	7F1424CC	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 OnTaskFinished__17AWildBoarScheduleii	game/Unk7F1424D4	7F142B3C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
 TranslateSchedule__17AWildBoarSchedulei	game/Unk7F1424D4	7F14309C	claude	2026-12-23	matched	real AEnemy subclass; behaviour and schedules
+__9AWildBoar	game/Unk7F141604	7F141674	claude	2026-12-23	matched	AProp subclass
+SetActive__9AWildBoarii	game/Unk7F141604	7F141730	claude	2026-12-23	matched	AProp subclass
+GetRunSpeed__9AWildBoar	game/Unk7F141604	7F14197C	claude	2026-12-23	matched	AProp subclass
+GetRecoilFactor__9AWildBoar	game/Unk7F141604	7F1419E0	claude	2026-12-23	matched	AProp subclass
+HandleEntityIO__9AWildBoarP11ABaseEntityRC15AEntityIOPacket	game/Unk7F141604	7F1419EC	claude	2026-12-23	matched	AProp subclass
+Unk7F0C29C0__9AWildBoari	game/Unk7F141604	7F141C18	claude	2026-12-23	matched	AProp subclass
+UpdateMoveState__9AWildBoarf	game/Unk7F141604	7F141DE8	claude	2026-12-23	matched	AProp subclass
+__17AWildBoarScheduleP11ABaseEntity	game/Unk7F1424D4	7F1424D4	claude	2026-12-23	matched	AProp subclass
+_._17AWildBoarSchedule	game/Unk7F1424D4	7F142518	claude	2026-12-23	matched	AProp subclass
+StartTask__17AWildBoarSchedulei	game/Unk7F1424D4	7F142548	claude	2026-12-23	matched	AProp subclass
+UpdateTask__17AWildBoarScheduleif	game/Unk7F1424D4	7F1426E8	claude	2026-12-23	matched	AProp subclass
+GetFleePoint__17AWildBoarScheduleR8TVector4	game/Unk7F1424D4	7F142BC0	claude	2026-12-23	matched	AProp subclass
+__12APropHunting	game/Unk7F1430BC	7F14312C	claude	2026-12-23	matched	AProp subclass
+_._12APropHunting	game/Unk7F1430BC	7F1431D8	claude	2026-12-23	matched	AProp subclass
+Unk7F0C27F4__12APropHunting	game/Unk7F1430BC	7F1433D4	claude	2026-12-23	matched	AProp subclass
+HandleEntityIO__12APropHuntingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1430BC	7F143420	claude	2026-12-23	matched	AProp subclass
+Hit__12APropHuntingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1430BC	7F1434B8	claude	2026-12-23	matched	AProp subclass
+Unk7F0C210C__12APropHuntingf	game/Unk7F1430BC	7F1435E4	claude	2026-12-23	matched	AProp subclass
+Unk7F0C29C0__12APropHuntingi	game/Unk7F1430BC	7F14371C	claude	2026-12-23	matched	AProp subclass
+Unk7F0C29AC__12APropHunting	game/Unk7F1430BC	7F1438EC	claude	2026-12-23	matched	AProp subclass

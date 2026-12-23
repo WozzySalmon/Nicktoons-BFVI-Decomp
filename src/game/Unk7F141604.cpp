@@ -24,6 +24,13 @@ extern TUnk7F13BD70 *lbl_801355B4 __asm__("lbl_801355B4");
 
 TDEFINE_CLASS(AWildBoar, AEnemy, 0x10000, 16);
 
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AWildBoar_StrippedZero()
+{
+    return 0.0f;
+}
+
 AWildBoar::AWildBoar()
     : m_fTimer(0.0f), m_fSpeedUp(0.0f), m_fHiddenTime(0.0f), m_fHitTimer(0.0f), m_iNumDropped(0), m_bDroppedAll(TFALSE), m_fLastDistance(-1.0f)
 {

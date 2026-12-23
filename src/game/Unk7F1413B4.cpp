@@ -33,9 +33,10 @@ TVector4 GetPlayerPlace(TINT a_iPlayer, const TVector4 &a_rcPosition)
     return *(const TVector4 *)s_aafOffsets[a_iPlayer] + a_rcPosition;
 }
 
-// Stands in for a function the linker removed (TSTRIPPED). Only its constant
-// is left.
-static TSTRIPPED TFLOAT Unk7F1413B4_Stripped()
+// Stands in for a function the linker removed (TSTRIPPED). Only its constants
+// are left.
+static TSTRIPPED TFLOAT Unk7F1413B4_Stripped(TINT a_iIndex)
 {
-    return -1.0f;
+    static const TFLOAT s_afUnk[4] = { -1.0f, 0.0f, 0.0f, 0.0f };
+    return s_afUnk[a_iIndex];
 }
