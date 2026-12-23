@@ -10,7 +10,7 @@
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013558C.h"
@@ -18,7 +18,6 @@
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -92,8 +91,8 @@ void ABonusLevelResultsMenuState::Init()
     m_oInput.Unk7F008E50(0.0f);
     TUnk7F0AF39C *pBonus = lbl_801354FC;
     TINT iWinner = pBonus->Unk7F0B0590();
-    TString16 strLevel((const TWCHAR *)lbl_80135774->Unk7F18ECE0(lbl_801352C8->m_iUnk3D8 + 187));
-    m_strTitle.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(138), strLevel.GetString(), iWinner + 1);
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iUnk3D8 + 187));
+    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(138), strLevel.GetString(), iWinner + 1);
 
     m_apElements[0] = &m_aPlayers[0].m_oText;
     m_apElements[1] = &m_aPlayers[1].m_oText;
@@ -111,7 +110,7 @@ void ABonusLevelResultsMenuState::Init()
     }
 
     for (TINT i = 0; i < NUM_PLAYERS; i++) {
-        m_aPlayers[i].m_strText.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(139), i + 1);
+        m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
         m_aPlayers[i].m_oText.Unk7F071E48(m_aPlayers[i].m_strText.GetString(), TTRUE);
         TBOOL abWon[NUM_ROUNDS];
         for (TINT j = 0; j < NUM_ROUNDS; j++) {
@@ -184,8 +183,8 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_oUnk2C.m_iUnk25C == 3) {
             if (m_oInput.Unk7F0097D0(1) == 1) {
                 AConfirmationState *pState =
-                    new (g_apPoolBlocks[0]) AConfirmationState(lbl_80135774->Unk7F18ECE0(0x90), lbl_80135774->Unk7F18ECE0(0x31),
-                                                               lbl_80135774->Unk7F18ECE0(0x32), &m_iAnswer, TFALSE);
+                    new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
+                                                               T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
                 lbl_801351C8->fn_7F0460C0(pState);
             }
             for (TINT i = 0; i < NUM_PLAYERS; i++)

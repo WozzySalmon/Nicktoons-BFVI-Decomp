@@ -71,7 +71,7 @@ void TParticleSystem::Destroy()
     if (m_pTextures) {
         if (m_fnTexturesDestroyed)
             m_fnTexturesDestroyed(m_pTextures);
-        lbl_801352B8->Unk7F086E68(m_pTextures);
+        TUnk7F086D6C::ms_pSingleton->Unk7F086E68(m_pTextures);
         m_pTextures = TNULL;
     }
     delete[] m_piMaterialParticles;
@@ -271,7 +271,7 @@ void TParticleSystem::LoadTRB(TTRB *a_pTRB, TTRB *a_pTexturesTRB, const TCHAR *a
     m_pTexturesTRB = a_pTexturesTRB;
     TCHAR szPath[256];
     TStringManager::String8Format(szPath, sizeof(szPath), "%s.ttl", a_szName);
-    m_pTextures = lbl_801352B8->Unk7F086DD4(m_pTexturesTRB, szPath);
+    m_pTextures = TUnk7F086D6C::ms_pSingleton->Unk7F086DD4(m_pTexturesTRB, szPath);
     if (m_fnTexturesLoaded)
         m_fnTexturesLoaded(m_pTextures);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);

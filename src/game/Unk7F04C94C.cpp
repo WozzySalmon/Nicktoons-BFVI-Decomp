@@ -7,12 +7,11 @@
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
@@ -38,8 +37,8 @@ AEndOfGameState::~AEndOfGameState() {}
 
 void AEndOfGameState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(lbl_80135774->Unk7F18ECE0(0x76), &lbl_80135224->m_pUnk58->m_aUnk34);
-    m_oUnk2C.Unk7F06BA6C(lbl_80135774->Unk7F18ECE0(0x77), &lbl_80135224->m_pUnk58->m_aUnk04);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x76), &lbl_80135224->m_pUnk58->m_aUnk34);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x77), &lbl_80135224->m_pUnk58->m_aUnk04);
     m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();

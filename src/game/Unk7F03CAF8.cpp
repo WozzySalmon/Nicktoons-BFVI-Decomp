@@ -7,7 +7,7 @@
 #include "game/TUnk7F07237C.h"
 #include "game/AAutosaveManager.h"
 #include "game/TUnk7F18BD34.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
 
@@ -30,7 +30,6 @@ public:
 };
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 
@@ -61,7 +60,7 @@ void AAutosaveWaitState::OnInsertion()
 {
     m_oText.SetUnk50(0x40);
     m_oText.Unk7F0724E8(&lbl_80135224->m_pUnk58->m_aUnk04);
-    m_oText.Unk7F072418(lbl_80135774->Unk7F18ECE0(0x65));
+    m_oText.Unk7F072418(T2Locale::ms_pSingleton->GetString(0x65));
     m_oText.Show();
     AGameState::OnInsertion();
 }

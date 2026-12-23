@@ -5,7 +5,7 @@
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/AAutosaveManager.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
@@ -34,7 +34,6 @@ public:
     TUINT8 m_aUnk[0x2D0];
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -53,9 +52,9 @@ AFailedAutosaveMenuState::~AFailedAutosaveMenuState() {}
 
 void AFailedAutosaveMenuState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x67);
-    const void *pRetry = lbl_80135774->Unk7F18ECE0(0x5f);
-    const void *pOff = lbl_80135774->Unk7F18ECE0(0x66);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x67);
+    const void *pRetry = T2Locale::ms_pSingleton->GetString(0x5f);
+    const void *pOff = T2Locale::ms_pSingleton->GetString(0x66);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk4C);
     m_oUnk2C.Unk7F06B9DC(pRetry, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pOff, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

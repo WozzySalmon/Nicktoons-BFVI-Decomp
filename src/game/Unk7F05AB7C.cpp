@@ -9,7 +9,7 @@
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013558C.h"
@@ -17,7 +17,6 @@
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -95,12 +94,12 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_oInput.Unk7F008E50(0.0f);
     TUnk7F0AF39C *pBonus = lbl_801354FC;
     TINT iWinner = pBonus->Unk7F0B0518(a_iRound);
-    TString16 strLevel((const TWCHAR *)lbl_80135774->Unk7F18ECE0(lbl_801352C8->m_iUnk3D8 + 187));
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iUnk3D8 + 187));
     if (lbl_8013558C->m_oUnk04.Unk7F0050A8() > 1 && a_iPlayer == 0)
-        m_strTitle.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(143), strLevel.GetString(), a_iRound + 1);
+        m_strTitle.Format(T2Locale::ms_pSingleton->GetString(143), strLevel.GetString(), a_iRound + 1);
     else
-        m_strTitle.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(137), strLevel.GetString(), iWinner + 1, a_iRound + 1);
-    m_oRound.m_strText.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(136), a_iRound + 1);
+        m_strTitle.Format(T2Locale::ms_pSingleton->GetString(137), strLevel.GetString(), iWinner + 1, a_iRound + 1);
+    m_oRound.m_strText.Format(T2Locale::ms_pSingleton->GetString(136), a_iRound + 1);
 
     m_apElements[0] = &m_oRound.m_oText;
     m_apElements[1] = &m_aPlayers[0].m_oText;
@@ -128,7 +127,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_oRound.m_oText.Unk7F071E48(m_oRound.m_strText.GetString(), TTRUE);
     if (lbl_8013558C->m_oUnk04.Unk7F0050A8() > 1) {
         for (TINT i = 0; i < NUM_PLAYERS; i++) {
-            m_aPlayers[i].m_strText.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(139), i + 1);
+            m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
             m_aPlayers[i].m_oText.Unk7F071E48(m_aPlayers[i].m_strText.GetString(), TTRUE);
             TFLOAT fTime = pBonus->Unk7F0B0464(i, a_iRound);
             m_aPlayers[i].m_oTime.fn_7F05D0C4(fTime);
@@ -217,8 +216,8 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {
                 if (m_bLast == TTRUE) {
                     AConfirmationState *pState =
-                        new (g_apPoolBlocks[0]) AConfirmationState(lbl_80135774->Unk7F18ECE0(0x90), lbl_80135774->Unk7F18ECE0(0x31),
-                                                                   lbl_80135774->Unk7F18ECE0(0x32), &m_iAnswer, TFALSE);
+                        new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
+                                                                   T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
                     TUnk80135098::TUnk138 oController = oResult.m_oController;
                     pState->Unk7F03D2F0(oController);
                     lbl_801351C8->fn_7F0460C0(pState);

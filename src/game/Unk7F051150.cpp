@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/MainMenuStates.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 
 class AAudioSettingsMenuState : public ABaseMenuState {
@@ -18,7 +18,6 @@ public:
     TUINT8 m_aUnkPad[0x214];
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *AOptionsMenuState::GetClass() const { return &ms_oClass; }
@@ -36,9 +35,9 @@ AOptionsMenuState::~AOptionsMenuState() {}
 
 void AOptionsMenuState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(28);
-    const void *pText1 = lbl_80135774->Unk7F18ECE0(31);
-    const void *pText2 = lbl_80135774->Unk7F18ECE0(539);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(28);
+    const void *pText1 = T2Locale::ms_pSingleton->GetString(31);
+    const void *pText2 = T2Locale::ms_pSingleton->GetString(539);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

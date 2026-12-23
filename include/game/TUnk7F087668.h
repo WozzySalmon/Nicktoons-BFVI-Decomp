@@ -5,19 +5,27 @@
 
 class TTRB;
 
-// The names of the texts (0xC bytes). Code in game/Unk7F086C1C.cpp.
+// The names of the texts ("data/locale/enumMap.trb", 0xC bytes; Unite's
+// TUnk80195F28), in the order of the locale files' texts. Code in
+// game/TUnk7F087668.cpp.
 class TUnk7F087668 {
 public:
+    struct Names {
+        TINT m_iCount;           // 0x0
+        const TCHAR **m_ppNames; // 0x4
+    };
+
     TUnk7F087668(const TCHAR *a_szPath);
+    ~TUnk7F087668();
 
-    // The number of a text by its name.
-    TINT GetStringID(const TCHAR *a_szName) __asm__("fn_7F087758");
+    // The number of a text by its name, or -1.
+    TINT GetStringID(const TCHAR *a_szName);
 
-    void *m_pUnk00;
-    void *m_pLocaleStrings;
-    TTRB *m_pTRB;
+    static TUnk7F087668 *ms_pSingleton __asm__("lbl_801352C0");
+
+    void *m_pUnk00;  // 0x0
+    Names *m_pNames; // 0x4
+    TTRB *m_pTRB;    // 0x8
 };
-
-extern TUnk7F087668 *lbl_801352C0;
 
 #endif

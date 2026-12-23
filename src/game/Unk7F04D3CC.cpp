@@ -7,7 +7,8 @@
 #include "game/AMoviePlayer.h"
 #include "game/ASplashScreenState.h"
 #include "game/TUnk7F004000.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
+#include "game/ALocaleManager.h"
 #include "game/TUnk80135090.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135760.h"
@@ -15,7 +16,6 @@
 
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 
 TDEFINE_CLASS(AFrontEndMovieState, AGameState, 0x10000, 4);
@@ -118,7 +118,7 @@ void AFrontEndMovieState::GoToNextMovie(STATE a_eState)
     InitState(a_eState);
     m_oBackground.Hide();
     static const TFLOAT s_fVolume = 1.0f;
-    AMoviePlayer::GetSingleton()->PlayMovie(scm_szAssetName[a_eState], lbl_80135774->Unk7F087A40(), s_fVolume, 0);
+    AMoviePlayer::GetSingleton()->PlayMovie(scm_szAssetName[a_eState], ALocaleManager::GetSingleton()->GetMovieLanguage(), s_fVolume, 0);
 }
 
 void AFrontEndMovieState::GoToNextBackground(STATE a_eState)

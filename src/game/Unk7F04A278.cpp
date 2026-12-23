@@ -8,7 +8,7 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F06ListItem.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
@@ -28,7 +28,6 @@ struct TCutsceneData {
     Entry *m_pEntries;
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
@@ -67,8 +66,8 @@ void ACutSceneBrowserState::FreeData()
 
 void ACutSceneBrowserState::OnInsertion()
 {
-    TUnk7F18EC00 *pLocale = lbl_80135774;
-    m_oUnk2C.Unk7F06BA6C(pLocale->Unk7F18ECE0(0x98), lbl_80135224->m_pUnk58->m_aUnk34);
+    T2Locale *pLocale = T2Locale::ms_pSingleton;
+    m_oUnk2C.Unk7F06BA6C(pLocale->GetString(0x98), lbl_80135224->m_pUnk58->m_aUnk34);
     m_pList = m_oUnk2C.fn_7F06BC10(0, 4, lbl_80135224->m_pUnk58->m_aUnk2A4, lbl_80135224->m_pUnk58->m_aUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
@@ -80,7 +79,7 @@ void ACutSceneBrowserState::OnInsertion()
             else
                 szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
             if (IsLevelDone(szLevel) == 1)
-                m_pList->Unk7F06F2A0(pLocale->Unk7F18ECE0(iMovie + 0x99), TTRUE);
+                m_pList->Unk7F06F2A0(pLocale->GetString(iMovie + 0x99), TTRUE);
         }
     }
 

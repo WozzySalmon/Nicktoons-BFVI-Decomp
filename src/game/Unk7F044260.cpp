@@ -10,7 +10,7 @@
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F0C54F4.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135084.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135134.h"
@@ -21,7 +21,6 @@
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 class T2GUIFont;
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
@@ -88,7 +87,7 @@ void TUnk7F044260::OnInsertion()
     lbl_80135134->Unk7F029DBC()->Unk7F029BF0(TFALSE);
 
     m_oText.SetFont(lbl_80135214, 200.0f);
-    m_oText.Unk7F071E48((const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x18), TTRUE);
+    m_oText.Unk7F071E48(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
     m_oPanel.Show();

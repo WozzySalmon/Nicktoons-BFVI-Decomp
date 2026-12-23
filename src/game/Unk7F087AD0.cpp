@@ -1,5 +1,4 @@
-// Registers class ATerrainSection.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unk7F087AD0
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
@@ -8,31 +7,22 @@
 #include "toshi/TString8.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TTRB.h"
-#include "game/TUnk7F086D6C.h"
-#include "game/TUnk7F18EC00.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F081F48.h"
 #include "game/ACollisionFunctor.h"
 #include "game/ALoadLevelState.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk801352EC.h"
-#include "game/TUnk7F087668.h"
 
-extern TUINT8 lbl_8007C404[];
 
-extern const TCHAR lbl_8005416C[];
+
 extern const TCHAR lbl_8005429C[];
+
 extern const TCHAR lbl_8005446C[];
 
 extern TINT lbl_801352FC;
+
 extern TINT lbl_801352E8;
-
-
-
-class TUnk7F087060 {
-public:
-    ~TUnk7F087060();
-};
 
 
 class TUnk7F0A79E0 {
@@ -129,7 +119,6 @@ public:
     TUINT8 m_aUnk00[0x400];
 };
 
-
 class TUnk7F089C1CData {
 public:
     TINT m_iUnk00;
@@ -211,9 +200,6 @@ public:
     void Unk7F08C688();
 };
 
-
-
-
 class TUnk7F086EB4 {
 public:
     void Unk7F087058(void *a_pPtr);
@@ -268,109 +254,17 @@ inline ATerrainSection::ATerrainSection()
 
 TDEFINE_CLASS_EXTERN(ATerrainSection, TObject, 0x0, 16);
 
-TObject *ATerrainSection::CreateTObject() { return (TObject *)new ATerrainSection(); }
-TObject *ATerrainSection::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATerrainSection(); }
-
-void *Unk7F086C60() { return lbl_8007C404; }
-
-void ATerrainSection::Unk7F08EA48(TINT a_iValue)
+template <>
+void T2Vector<void *, 4>::PushBack(void *const &a_rItem)
 {
-    m_iUnk174 = a_iValue;
-}
-
-TBOOL ACollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject) { return TFALSE; }
-
-void TUnk7F086EB4::Unk7F087058(void *a_pPtr) { m_pUnk00 = a_pPtr; }
-
-void TUnk7F089F70::Unk7F089F70(TINT a_iValue) { m_iUnk428 = a_iValue; }
-TINT TUnk7F089F70::Unk7F089FD4() { return m_iUnk428; }
-
-T2GenericDList::Node *TUnk7F086FC8List::Unk7F086F94()
-{
-    T2GenericDList::Node *pNode = m_oRoot.m_pNext;
-    pNode->Remove();
-    return pNode;
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
 }
 
 void TUnk7F087BD0::Unk7F087BD0()
 {
     for (TINT i = 0; i < m_iUnk00; i++)
         m_pEntries[i].m_iUnk04 = 0;
-}
-
-void Unk7F08802C()
-{
-    reinterpret_cast<TUnk80074360 *>(lbl_800ADA48)->Unk1();
-}
-
-void Unk7F088068()
-{
-    reinterpret_cast<TUnk80074360 *>(lbl_800ADA48)->Unk2();
-}
-
-void TUnk7F08C21C::Unk7F08C310() {}
-
-void TUnk7F08C450::Unk7F08C44C() {}
-
-TINT TUnk7F08DBB0::Unk7F08DBB0() { return -1; }
-TINT TUnk7F08DBB0::Unk7F08DBB8() { return lbl_801352FC; }
-
-void TUnk7F086D6C::Unk7F086DB0()
-{
-    m_oUnk04.Unk7F086FC8();
-}
-
-TUnk7F087060::~TUnk7F087060() {}
-
-TUnk7F087668::TUnk7F087668(const TCHAR *a_szPath)
-{
-    lbl_801352C0 = this;
-    m_pTRB = new TTRB();
-    if (m_pTRB->Load(a_szPath, 0) != 0)
-        delete m_pTRB;
-    m_pLocaleStrings = m_pTRB->GetSymbolAddress(lbl_8005416C);
-}
-
-void TUnk7F086FC8List::Unk7F08701C(T2GenericDList::Node *a_pNode)
-{
-    a_pNode->InsertBefore(&m_oRoot);
-}
-
-TUnk7F087270 *TUnk7F086D6C::Unk7F086DD4(TTRB *a_pTRB, const TCHAR *a_szName)
-{
-    TUnk7F087270 *pEntry = new TUnk7F087270();
-    pEntry->m_oStr08 = a_szName;
-    if (!pEntry->Unk7F0873FC(a_pTRB)) {
-        delete pEntry;
-        pEntry = TNULL;
-    }
-    m_oUnk04.Unk7F08701C(pEntry);
-    return pEntry;
-}
-
-void TUnk7F086C1C::Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue)
-{
-    if (a_iValue == 1) {
-        if (lbl_801351C8->fn_7F04640C()->IsA(&AInGameState::ms_oClass)) {
-            Unk7F0897B8();
-            return;
-        }
-    }
-    ALoadLevelState *pState = new (g_apPoolBlocks[0]) ALoadLevelState(a_pArg->m_pUnk10);
-    lbl_801351C8->fn_7F0460C0(pState);
-}
-
-void TUnk7F086C1C::Unk7F088770(TString8 &a_rString, TINT a_iValue)
-{
-    Unk7F08BF9C(a_rString);
-    if (lbl_801352EC->Unk7F08CDD8() == 0) {
-        AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
-        pState->Unk7F03DEC4(2);
-        pState->Unk7F03DED4(a_rString.m_pBuffer, a_iValue);
-        lbl_801351C8->fn_7F0460C0(pState);
-    } else {
-        Unk7F08BC3C(a_rString.m_pBuffer, a_iValue);
-    }
 }
 
 void TUnk7F086C1C::Unk7F087DE8()
@@ -386,14 +280,14 @@ void TUnk7F086C1C::Unk7F087DE8()
     }
 }
 
-const TCHAR *TUnk7F18EC00::Unk7F0879DC()
+void Unk7F08802C()
 {
-    return Unk7F087960(m_iUnk14C);
+    reinterpret_cast<TUnk80074360 *>(lbl_800ADA48)->Unk1();
 }
 
-TINT TUnk7F18EC00::Unk7F087A40()
+void Unk7F088068()
 {
-    return Unk7F087A00(m_iUnk14C);
+    reinterpret_cast<TUnk80074360 *>(lbl_800ADA48)->Unk2();
 }
 
 void TUnk7F086C1C::Unk7F0882F0()
@@ -401,14 +295,22 @@ void TUnk7F086C1C::Unk7F0882F0()
     m_oUnk3E4.Unk7F0A7A10();
 }
 
+void TUnk7F086C1C::Unk7F088770(TString8 &a_rString, TINT a_iValue)
+{
+    Unk7F08BF9C(a_rString);
+    if (lbl_801352EC->Unk7F08CDD8() == 0) {
+        AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
+        pState->Unk7F03DEC4(2);
+        pState->Unk7F03DED4(a_rString.m_pBuffer, a_iValue);
+        lbl_801351C8->fn_7F0460C0(pState);
+    } else {
+        Unk7F08BC3C(a_rString.m_pBuffer, a_iValue);
+    }
+}
+
 const TCHAR *TUnk7F086C1C::Unk7F088DDC()
 {
     return m_pUnk144->m_pEntries[m_iUnk3D8].m_pName;
-}
-
-void TUnk7F086C1C::Unk7F08A230()
-{
-    Unk7F08AAC8();
 }
 
 void TUnk7F086C1C::Unk7F089C1C(TINT a_iValue)
@@ -417,6 +319,14 @@ void TUnk7F086C1C::Unk7F089C1C(TINT a_iValue)
     m_pUnk288->m_iUnk04 = a_iValue;
 }
 
+void TUnk7F089F70::Unk7F089F70(TINT a_iValue) { m_iUnk428 = a_iValue; }
+
+TINT TUnk7F089F70::Unk7F089FD4() { return m_iUnk428; }
+
+void TUnk7F086C1C::Unk7F08A230()
+{
+    Unk7F08AAC8();
+}
 
 void TUnk7F086C1C::Unk7F08A2F8()
 {
@@ -440,20 +350,42 @@ void TUnk7F086C1C::Unk7F08BAE8()
     m_iUnk42C = 0;
 }
 
+void TUnk7F086C1C::Unk7F08BDB0(TUnk7F08BDB0Arg *a_pArg, TINT a_iValue)
+{
+    if (a_iValue == 1) {
+        if (lbl_801351C8->fn_7F04640C()->IsA(&AInGameState::ms_oClass)) {
+            Unk7F0897B8();
+            return;
+        }
+    }
+    ALoadLevelState *pState = new (g_apPoolBlocks[0]) ALoadLevelState(a_pArg->m_pUnk10);
+    lbl_801351C8->fn_7F0460C0(pState);
+}
+
 void Unk7F08C204()
 {
     if (lbl_801352E8 <= 3)
         lbl_801352E8++;
 }
 
+void TUnk7F08C21C::Unk7F08C310() {}
+
+TObject *ATerrainSection::CreateTObject() { return (TObject *)new ATerrainSection(); }
+
+TObject *ATerrainSection::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATerrainSection(); }
+
+void TUnk7F08C450::Unk7F08C44C() {}
+
 void TUnk7F08C688::Unk7F08C688()
 {
     m_pHolder->m_pFlag->m_uiUnk1C |= 8;
 }
 
-template <>
-void T2Vector<void *, 4>::PushBack(void *const &a_rItem)
+TINT TUnk7F08DBB0::Unk7F08DBB0() { return -1; }
+
+TINT TUnk7F08DBB0::Unk7F08DBB8() { return lbl_801352FC; }
+
+void ATerrainSection::Unk7F08EA48(TINT a_iValue)
 {
-    m_aItems[m_iNumElements] = a_rItem;
-    m_iNumElements++;
+    m_iUnk174 = a_iValue;
 }

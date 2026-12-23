@@ -8,12 +8,11 @@
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk7F06ListItem.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
@@ -74,18 +73,18 @@ AAudioSettingsMenuState::~AAudioSettingsMenuState() {}
 
 void AAudioSettingsMenuState::OnInsertion()
 {
-    void *pTitle = lbl_80135774->Unk7F18ECE0(0x1f);
-    void *pMode = lbl_80135774->Unk7F18ECE0(0x23);
-    void *pSubtitles = lbl_80135774->Unk7F18ECE0(0x24);
-    void *pVolume1 = lbl_80135774->Unk7F18ECE0(0x25);
-    void *pVolume2 = lbl_80135774->Unk7F18ECE0(0x26);
-    void *pVolume3 = lbl_80135774->Unk7F18ECE0(0x27);
-    void *pMode0 = lbl_80135774->Unk7F18ECE0(0x3a);
-    void *pMode1 = lbl_80135774->Unk7F18ECE0(0x3b);
+    void *pTitle = T2Locale::ms_pSingleton->GetString(0x1f);
+    void *pMode = T2Locale::ms_pSingleton->GetString(0x23);
+    void *pSubtitles = T2Locale::ms_pSingleton->GetString(0x24);
+    void *pVolume1 = T2Locale::ms_pSingleton->GetString(0x25);
+    void *pVolume2 = T2Locale::ms_pSingleton->GetString(0x26);
+    void *pVolume3 = T2Locale::ms_pSingleton->GetString(0x27);
+    void *pMode0 = T2Locale::ms_pSingleton->GetString(0x3a);
+    void *pMode1 = T2Locale::ms_pSingleton->GetString(0x3b);
     void *apSubtitles[3];
-    apSubtitles[0] = lbl_80135774->Unk7F18ECE0(0x3d);
-    apSubtitles[1] = lbl_80135774->Unk7F18ECE0(0x3e);
-    apSubtitles[2] = lbl_80135774->Unk7F18ECE0(0x3f);
+    apSubtitles[0] = T2Locale::ms_pSingleton->GetString(0x3d);
+    apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
+    apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
 
     m_oUnk2C.Unk7F06BA6C(pTitle, lbl_80135224->m_pUnk58->m_aUnk34);
 

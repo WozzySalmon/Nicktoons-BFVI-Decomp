@@ -7,7 +7,7 @@
 #include "game/ASimpleVOManager.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135248.h"
 #include "game/TUnk80135250.h"
@@ -17,7 +17,6 @@
 #include "toshi/TString8.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 class APropDecoration : public AProp {
@@ -177,8 +176,8 @@ void APropDecoration::ShowMessage()
         }
         TINT iText = bAll == TTRUE ? 0x1A3 : 0x19B;
         iText += iLevel;
-        TString16 strMessage((const TWCHAR *)lbl_80135774->Unk7F18ECE0(iLevel * 4 + iKind + 0x17B));
-        TString16 strLevel((const TWCHAR *)lbl_80135774->Unk7F18ECE0(iText));
+        TString16 strMessage(T2Locale::ms_pSingleton->GetString(iLevel * 4 + iKind + 0x17B));
+        TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
         lbl_80135248->Unk7F0766BC(strMessage.GetString(), lbl_80135224->m_pUnk58->m_fUnk894);

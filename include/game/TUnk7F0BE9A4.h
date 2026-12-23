@@ -50,8 +50,9 @@ public:
 
     // The ground's surface (OpenToshi's TCollisionSurface).
     struct Surface {
-        TINT m_iUnk00;
-        TINT m_iType; // 0x4
+        TINT m_iUnk00;         // 0x0
+        TINT m_iType;          // 0x4
+        const TCHAR *m_szName; // 0x8
     };
 
     // What all motors share
@@ -190,7 +191,7 @@ inline const TVector4 &TUnk7F0BE9A4::GetDesiredFacing() const { return m_vDesire
 inline TBOOL TUnk7F0BE9A4::IsFlagged(TUINT a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
 
 // The surface with a collision group's number, and the one of everything else
-// (OpenToshi's CollisionSurfaces).
+// (OpenToshi's CollisionSurfaces, game/ACollisionSurfaces.cpp).
 const TUnk7F0BE9A4::Surface *Unk7F086C1C(TINT a_iSurface) __asm__("fn_7F086C1C");
 const TUnk7F0BE9A4::Surface *Unk7F086C60();
 

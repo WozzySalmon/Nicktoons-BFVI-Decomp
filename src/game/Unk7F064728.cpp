@@ -10,12 +10,11 @@
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F06ListItem.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TUtil.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
@@ -68,18 +67,18 @@ ACheatsMenuState::~ACheatsMenuState() {}
 
 void ACheatsMenuState::OnInsertion()
 {
-    void *pText0 = lbl_80135774->Unk7F18ECE0(0x72);
-    void *pText1 = lbl_80135774->Unk7F18ECE0(0x73);
-    void *pText2 = lbl_80135774->Unk7F18ECE0(0x74);
-    void *pText3 = lbl_80135774->Unk7F18ECE0(0x42);
-    void *pText4 = lbl_80135774->Unk7F18ECE0(0x3F);
+    void *pText0 = T2Locale::ms_pSingleton->GetString(0x72);
+    void *pText1 = T2Locale::ms_pSingleton->GetString(0x73);
+    void *pText2 = T2Locale::ms_pSingleton->GetString(0x74);
+    void *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
+    void *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
     m_oUnk2C.Unk7F06BA6C(pText0, lbl_80135224->m_pUnk58->m_aUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->Unk7F021DA0(i) == 1) {
             TINT iTextId = lbl_801350EC->Unk7F021D90(i);
-            void *pText = lbl_80135774->Unk7F18ECE0(iTextId);
+            void *pText = T2Locale::ms_pSingleton->GetString(iTextId);
             m_apItems[i] = m_oUnk2C.Unk7F06BB7C(pText, TTRUE, lbl_80135224->m_pUnk58->m_aUnk244, lbl_80135224->m_pUnk58->m_aUnk33C);
             m_apItems[i]->Unk7F06E0A4(pText3, TTRUE);
             m_apItems[i]->Unk7F06E0A4(pText4, TTRUE);

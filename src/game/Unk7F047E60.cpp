@@ -6,7 +6,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 
@@ -28,7 +28,6 @@ public:
 };
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -50,9 +49,9 @@ AChoosePlayersState::~AChoosePlayersState() {}
 
 void AChoosePlayersState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x44);
-    const void *pOne = lbl_80135774->Unk7F18ECE0(0x45);
-    const void *pTwo = lbl_80135774->Unk7F18ECE0(0x46);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
+    const void *pOne = T2Locale::ms_pSingleton->GetString(0x45);
+    const void *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_pOne = m_oUnk2C.Unk7F06B9DC(pOne, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_pTwo = m_oUnk2C.Unk7F06B9DC(pTwo, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

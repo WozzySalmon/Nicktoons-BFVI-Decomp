@@ -1,56 +1,85 @@
 #ifndef GAME_TUNK7F086D6C_H
 #define GAME_TUNK7F086D6C_H
 
+#include "game/TUnkSingletonBase.h"
 #include "toshi/T2DList.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
-// Code in game/Unk7F086C1C.cpp.
+class TUnk7F18585C;
 
-// A texture, by name.
+// A texture made from a texture file's description (Unite's TUnk7F060D94).
+// Code in game/TUnk7F087270.cpp.
+class TUnk7F087060 {
+public:
+    TUnk7F087060();
+    ~TUnk7F087060();
+
+    // Makes the texture from a description of the file.
+    TBOOL Unk7F08709C(void *a_pDescription);
+    // Frees it.
+    void Unk7F087230();
+
+    TINT m_iUnk00;            // 0x0
+    TUnk7F18585C *m_pTexture; // 0x4
+};
+
+// A texture, by name (0x14 bytes).
 struct TUnk7F086EB4Texture {
-    void *m_pUnk00;   // 0x0
-    void *m_pTexture; // 0x4
+    TUnk7F087060 m_oUnk00; // 0x0
+    TString8 m_oName;      // 0x8
 };
 
-// The textures of a TRB file (".ttl").
-class TUnk7F087270 : public T2GenericDList::Node {
+// The textures of a file: a pointer into the array and their number.
+struct TUnk7F087270Textures {
+    TUnk7F087270Textures() : m_pData(TNULL), m_iCount(0) {}
+
+    TINT Size() const { return m_iCount; }
+
+    TUnk7F086EB4Texture *m_pData; // 0x0
+    TINT m_iCount;                // 0x4
+};
+
+// The textures of a TRB file (".ttl", 0x160 bytes). Code in
+// game/TUnk7F087270.cpp.
+class TUnk7F087270 : public T2DList<TUnk7F087270>::Node {
 public:
-    TUnk7F087270() __asm__("fn_7F087270");
+    TUnk7F087270();
     ~TUnk7F087270();
-    TBOOL Unk7F0873FC(TTRB *a_pTRB) __asm__("fn_7F0873FC");
 
-    TString8 m_oStr08;
-    TINT m_iUnk14;
-    TUINT8 m_aUnk18[8];
-    TTRB m_oUnk20;
+    void Unk7F087320();
+    TBOOL Unk7F0873FC(TTRB *a_pTRB);
+    TBOOL Unk7F087444(void *a_pTextures);
+    TUnk7F086EB4Texture *GetTexture(TINT a_iIndex);
+    // -1 when it has none of that name.
+    TINT FindTexture(const TCHAR *a_szName);
+
+    TString8 m_oStr08;                // 0x8
+    TUnk7F086EB4Texture *m_pBlock;    // 0x14: the array with its count in front
+    TUnk7F087270Textures m_oTextures; // 0x18
+    TTRB m_oUnk20;                    // 0x20
 };
 
-class TUnk7F086FC8List {
+// The loaded texture files (0xC bytes). Code in game/TUnk7F086D6C.cpp.
+class TUnk7F086D6C : public TUnkSingletonBase<TUnk7F086D6C> {
 public:
-    void Unk7F086FC8() __asm__("fn_7F086FC8");
-    T2GenericDList::Node *Unk7F086F94();
-    void Unk7F08701C(T2GenericDList::Node *a_pNode);
-
-    T2GenericDList::Node m_oRoot;
-};
-
-// The loaded texture files (0xC bytes).
-class TUnk7F086D6C {
-public:
-    TUnk7F086D6C() __asm__("fn_7F086D6C");
+    TUnk7F086D6C();
+    ~TUnk7F086D6C();
 
     void Unk7F086DB0();
     // Adds the textures of a TRB; TNULL when it has none.
     TUnk7F087270 *Unk7F086DD4(TTRB *a_pTRB, const TCHAR *a_szName);
     // Removes and deletes them.
-    void Unk7F086E68(TUnk7F087270 *a_pTextures) __asm__("fn_7F086E68");
-    TUnk7F086EB4Texture *FindTexture(const TCHAR *a_szName, void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F086EB4");
+    void Unk7F086E68(TUnk7F087270 *a_pTextures);
+    // The first file's texture of that name; also gives the file and the
+    // texture's number in it.
+    TUnk7F086EB4Texture *FindTexture(const TCHAR *a_szName, TUnk7F087270 **a_ppFile, TINT *a_piIndex);
 
-    TUINT8 m_aUnk00[4];
-    TUnk7F086FC8List m_oUnk04;
+    static TUnk7F086D6C *ms_pSingleton __asm__("lbl_801352B8");
+    // 1: a file's textures that an earlier one has are skipped.
+    static TINT ms_iUnk801352BC __asm__("lbl_801352BC");
+
+    T2DList<TUnk7F087270> m_oFiles; // 0x4
 };
-
-extern TUnk7F086D6C *lbl_801352B8;
 
 #endif

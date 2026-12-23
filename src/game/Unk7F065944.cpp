@@ -5,11 +5,10 @@
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AAutosaveManager.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *AChangedMemCardConfirmSaveMenuState::GetClass() const { return &ms_oClass; }
@@ -27,9 +26,9 @@ AChangedMemCardConfirmSaveMenuState::~AChangedMemCardConfirmSaveMenuState() {}
 
 void AChangedMemCardConfirmSaveMenuState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x1f4);
-    const void *pText1 = lbl_80135774->Unk7F18ECE0(0x31);
-    const void *pText2 = lbl_80135774->Unk7F18ECE0(0x32);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x1f4);
+    const void *pText1 = T2Locale::ms_pSingleton->GetString(0x31);
+    const void *pText2 = T2Locale::ms_pSingleton->GetString(0x32);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk4C);
     m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

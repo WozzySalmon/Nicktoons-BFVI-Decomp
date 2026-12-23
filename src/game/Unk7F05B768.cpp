@@ -10,7 +10,7 @@
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/PoolBlocks.h"
 
 class ACheatsEntryMenuState {
@@ -164,7 +164,6 @@ public:
     TUnk7F06Res *m_pUnk58;
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F06ResGlobal *lbl_80135224 __asm__("lbl_80135224");
 
 extern const TWCHAR lbl_8004EC04[] __asm__("lbl_8004EC04");
@@ -247,7 +246,7 @@ void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)
     TUnk7F071C4C *pObj = &m_oUnk10D8;
     TUnk7F06Res *pRes = lbl_80135224->m_pUnk58;
     TINT iTextId = lbl_801350EC->Unk7F021D90(a_iIndex);
-    void *pText = lbl_80135774->Unk7F18ECE0(iTextId);
+    void *pText = T2Locale::ms_pSingleton->GetString(iTextId);
     pObj->Unk7F071E48(pText, 1);
     m_oUnk1000.AddChildTail(pObj);
     pObj->m_fWidth = pRes->m_fUnk720;
@@ -256,9 +255,9 @@ void TUnk7F05ECD4::fn_7F05F0F4(TINT a_iIndex)
 
 void TUnk7F05DADC::fn_7F05DC3C()
 {
-    void *p1 = lbl_80135774->Unk7F18ECE0(0x16d);
-    void *p2 = lbl_80135774->Unk7F18ECE0(0x16e);
-    void *p3 = lbl_80135774->Unk7F18ECE0(0x16f);
+    void *p1 = T2Locale::ms_pSingleton->GetString(0x16d);
+    void *p2 = T2Locale::ms_pSingleton->GetString(0x16e);
+    void *p3 = T2Locale::ms_pSingleton->GetString(0x16f);
     m_oUnk1C0.Unk7F071E48(p1, 1);
     m_oUnk4A8.Unk7F071E48(p2, 1);
     m_oUnk61C.Unk7F071E48(p3, 1);

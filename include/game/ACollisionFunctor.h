@@ -20,7 +20,7 @@ public:
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject);
     virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk);
-    // TTRUE skips the object (in game/Unk7F086C1C.cpp).
+    // TTRUE skips the object (in game/Unk7F086CEC.cpp).
     virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance);
 };

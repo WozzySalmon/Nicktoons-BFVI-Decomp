@@ -110,11 +110,11 @@ void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F0C90AC(&m_fInteractionRadius, "InteractionRadius");
     const TCHAR *szID;
     if (a_pProperties->Unk7F0C910C(&szID, "DescriptionID")) {
-        m_iDescription = lbl_801352C0->GetStringID(szID);
+        m_iDescription = TUnk7F087668::ms_pSingleton->GetStringID(szID);
         m_iDescription = TMath::Max(0, m_iDescription);
     }
     if (a_pProperties->Unk7F0C910C(&szID, "UpgradedDescriptionID")) {
-        m_iUpgradedDescription = lbl_801352C0->GetStringID(szID);
+        m_iUpgradedDescription = TUnk7F087668::ms_pSingleton->GetStringID(szID);
         m_iUpgradedDescription = TMath::Max(1, m_iUpgradedDescription);
     }
 

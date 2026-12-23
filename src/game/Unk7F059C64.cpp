@@ -8,7 +8,7 @@
 #include "game/TUnk7F008A70.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013558C.h"
@@ -33,7 +33,6 @@ public:
     TUnk7F071B74 m_oText;                 // 0x1780
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -48,9 +47,9 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
     lbl_80135098->Unk7F00A374(0);
     m_oUnk15EC.Unk7F00976C(1, 0, -1.0f);
     m_oUnk15EC.Unk7F008E50(0.0f);
-    TString16 strLevel((const TWCHAR *)lbl_80135774->Unk7F18ECE0(lbl_801352C8->m_iUnk3D8 + 187));
-    m_strTitle.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(140), strLevel.GetString(), a_iRound + 1);
-    m_strText.Format((const TWCHAR *)lbl_80135774->Unk7F18ECE0(141), a_iPlayer + 1);
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iUnk3D8 + 187));
+    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
+    m_strText.Format(T2Locale::ms_pSingleton->GetString(141), a_iPlayer + 1);
     m_oController = lbl_8013558C->Unk7F10E2B8(a_iPlayer)->m_oController;
 }
 
@@ -80,7 +79,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
         fNewWidth = fTextWidth + pBox->m_fUnk0C;
     m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
     TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
-    m_oPrompt.Unk7F071E48((const TWCHAR *)lbl_80135774->Unk7F18ECE0(127), TTRUE);
+    m_oPrompt.Unk7F071E48(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
     ABaseMenuState::OnInsertion();

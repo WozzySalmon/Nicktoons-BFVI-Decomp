@@ -5,13 +5,12 @@
 #include "toshi/TString8.h"
 #include "game/AMovieState.h"
 #include "game/AVideoMenuState.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 
@@ -33,12 +32,12 @@ AVideoMenuState::~AVideoMenuState() {}
 
 void AVideoMenuState::OnInsertion()
 {
-    TUnk7F18EC00 *pTexts = lbl_80135774;
-    const void *pTitle = pTexts->Unk7F18ECE0(0x21);
-    const void *pText1 = pTexts->Unk7F18ECE0(0x49);
-    const void *pText2 = pTexts->Unk7F18ECE0(0x4a);
-    const void *pText3 = pTexts->Unk7F18ECE0(0x4b);
-    const void *pText4 = pTexts->Unk7F18ECE0(0x4c);
+    T2Locale *pTexts = T2Locale::ms_pSingleton;
+    const void *pTitle = pTexts->GetString(0x21);
+    const void *pText1 = pTexts->GetString(0x49);
+    const void *pText2 = pTexts->GetString(0x4a);
+    const void *pText3 = pTexts->GetString(0x4b);
+    const void *pText4 = pTexts->GetString(0x4c);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

@@ -6,7 +6,7 @@
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk80135760.h"
@@ -14,7 +14,6 @@
 
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F0A7A5C *lbl_800AD588[] __asm__("lbl_800AD588");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
@@ -121,7 +120,7 @@ void ACreditsMenuState::OnInsertion()
     }
 
     TINT iStyle = *m_oStyles.GetNext();
-    m_aLines[m_iLine].Unk7F072198((const TWCHAR *)lbl_80135774->Unk7F18ECE0(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fGap);
+    m_aLines[m_iLine].Unk7F072198(T2Locale::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fGap);
     m_aLines[m_iLine].SetColour(m_aStyles[iStyle].m_uiColour);
     m_aLines[m_iLine].SetScale(m_aStyles[iStyle].m_fScale);
     m_aLines[m_iLine].GetDimensions(m_fWidth, m_fHeight);
@@ -162,7 +161,7 @@ TBOOL ACreditsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     } else if (m_aLines[m_iLine].Unk7F07235C()) {
         m_iLine = (m_iLine + 1) % NUM_LINES;
         TINT iStyle = *m_oStyles.GetNext();
-        m_aLines[m_iLine].Unk7F072198((const TWCHAR *)lbl_80135774->Unk7F18ECE0(++m_iText), m_aStyles[iStyle].m_pFont, m_fHeight - m_aStyles[iStyle].m_fGap);
+        m_aLines[m_iLine].Unk7F072198(T2Locale::ms_pSingleton->GetString(++m_iText), m_aStyles[iStyle].m_pFont, m_fHeight - m_aStyles[iStyle].m_fGap);
         m_aLines[m_iLine].SetColour(m_aStyles[iStyle].m_uiColour);
         m_aLines[m_iLine].SetScale(m_aStyles[iStyle].m_fScale);
         m_aLines[m_iLine].GetDimensions(m_fWidth, m_fHeight);

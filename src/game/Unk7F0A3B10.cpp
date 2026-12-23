@@ -23,9 +23,9 @@ extern TUnk7F0A3B10Invalid *lbl_80135748;
 
 void TParticleMaterial::Create()
 {
-    TUnk7F086EB4Texture *pTexture = lbl_801352B8->FindTexture(m_szTexture, TNULL, TNULL);
+    TUnk7F086EB4Texture *pTexture = TUnk7F086D6C::ms_pSingleton->FindTexture(m_szTexture, TNULL, TNULL);
     if (pTexture)
-        m_pTexture = pTexture->m_pTexture;
+        m_pTexture = pTexture->m_oUnk00.m_pTexture;
     if (m_pTexture == TNULL)
         m_pTexture = lbl_80135748->m_pTexture;
     ASysMaterial *pMaterial = ASysShader::GetSingleton()->CreateMaterial(m_szName);

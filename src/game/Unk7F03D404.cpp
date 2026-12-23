@@ -1,5 +1,6 @@
 // Unit 0x7F03D404-0x7F03D8DC: AConfirmLoadLevelState.
 #include <new>
+#include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/AConfirmLoadLevelState.h"
@@ -13,12 +14,6 @@ public:
     static TClass ms_oClass;
 };
 
-// The localised texts.
-class TUnk7F18EC00 {
-public:
-    const TWCHAR *Unk7F18ECE0(TINT a_iId) __asm__("fn_7F18ECE0");
-};
-
 // The stack of game states.
 class TUnk801351C8 {
 public:
@@ -26,7 +21,6 @@ public:
     void Unk7F046234() __asm__("fn_7F046234");
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
@@ -53,9 +47,9 @@ AConfirmLoadLevelState::~AConfirmLoadLevelState() {}
 
 void AConfirmLoadLevelState::OnInsertion()
 {
-    const TWCHAR *wszTitle = lbl_80135774->Unk7F18ECE0(0x10);
-    const TWCHAR *wszYes = lbl_80135774->Unk7F18ECE0(0x31);
-    const TWCHAR *wszNo = lbl_80135774->Unk7F18ECE0(0x32);
+    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x10);
+    const TWCHAR *wszYes = T2Locale::ms_pSingleton->GetString(0x31);
+    const TWCHAR *wszNo = T2Locale::ms_pSingleton->GetString(0x32);
     m_oUnk2C.Unk7F06BA6C(wszTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_oUnk2C.Unk7F06B9DC(wszYes, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(wszNo, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

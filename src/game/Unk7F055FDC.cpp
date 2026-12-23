@@ -9,11 +9,10 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AAutosaveManager.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk7F004000 lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -36,9 +35,9 @@ AConfirmCreateSaveGameMenuState::~AConfirmCreateSaveGameMenuState() {}
 
 void AConfirmCreateSaveGameMenuState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x1db);
-    const void *pYes = lbl_80135774->Unk7F18ECE0(0x31);
-    const void *pNo = lbl_80135774->Unk7F18ECE0(0x32);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x1db);
+    const void *pYes = T2Locale::ms_pSingleton->GetString(0x31);
+    const void *pNo = T2Locale::ms_pSingleton->GetString(0x32);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk4C);
     m_oUnk2C.Unk7F06B9DC(pYes, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pNo, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

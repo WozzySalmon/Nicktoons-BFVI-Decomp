@@ -5,12 +5,11 @@
 #include "game/ACheatsMenuState.h"
 #include "game/AVideoMenuState.h"
 #include "game/MainMenuStates.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 #include "game/PoolBlocks.h"
 
 // The extras menu.
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *AExtrasMenuState::GetClass() const { return &ms_oClass; }
@@ -28,9 +27,9 @@ AExtrasMenuState::~AExtrasMenuState() {}
 
 void AExtrasMenuState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x1d);
-    const void *pText1 = lbl_80135774->Unk7F18ECE0(0x21);
-    const void *pText2 = lbl_80135774->Unk7F18ECE0(0x72);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x1d);
+    const void *pText1 = T2Locale::ms_pSingleton->GetString(0x21);
+    const void *pText2 = T2Locale::ms_pSingleton->GetString(0x72);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

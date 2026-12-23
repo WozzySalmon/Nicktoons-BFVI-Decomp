@@ -13,7 +13,7 @@
 #include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
 #include "game/AMoviePlayer.h"
-#include "game/TUnk7F18EC00.h"
+#include "game/ALocaleManager.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk80135080.h"
@@ -206,12 +206,10 @@ extern TUnk800AD55C lbl_800AD55C __asm__("lbl_800AD55C");
 extern TUnk80135080 *lbl_80135080;
 extern TUnk80135134 *lbl_80135134;
 extern TUnk7F0AED7C *lbl_801354F8;
-extern TUnk7F18EC00 *lbl_80135774;
 extern TUnk7F05023C *lbl_801351E8;
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
-void fn_7F0878A8() __asm__("fn_7F0878A8");
 void fn_7F011128() __asm__("RegisterStaticCVars__12AStaticCVars");
 void fn_7F015CA8(TINT a_iUnk) __asm__("fn_7F015CA8");
 void fn_7F016090() __asm__("fn_7F016090");
@@ -278,7 +276,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new TUnk7F0B070C();
         new TUnk7F0214AC();
         new TUnk7F10D2DC();
-        fn_7F0878A8();
+        ALocaleManager::Create();
         fn_7F011128();
         new ASoundManager();
         ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
@@ -304,7 +302,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F00FF48();
         lbl_801350A8->OnCreate();
         new TUnk7F0AED7C();
-        lbl_801354F8->Unk7F0AF00C(lbl_80135774->m_iUnk14C);
+        lbl_801354F8->Unk7F0AF00C(T2Locale::ms_pSingleton->m_iLangId);
         T2GUITextureSectionManager::Open("data/gui/texsec.trb");
         new ARandom();
         new TUnk7F086D6C();

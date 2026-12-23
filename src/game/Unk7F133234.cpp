@@ -49,7 +49,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     AProp::ProcessParams(a_pProperties);
     const TCHAR *szText;
     a_pProperties->Unk7F0C910C(&szText, "TextID");
-    m_iText = lbl_801352C0->GetStringID(szText);
+    m_iText = TUnk7F087668::ms_pSingleton->GetStringID(szText);
     const TCHAR *szVoice;
     a_pProperties->Unk7F0C910C(&szVoice, "VO_ID");
     m_iVoice = fn_7F016020()->Unk7F0156F0(szVoice);
@@ -78,7 +78,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szQuestion;
     a_pProperties->Unk7F0C910C(&szQuestion, "ConfirmationDialogLocaleID");
     if (TStringManager::String8Length(szQuestion) != 0)
-        m_iQuestion = lbl_801352C0->GetStringID(szQuestion);
+        m_iQuestion = TUnk7F087668::ms_pSingleton->GetStringID(szQuestion);
 }
 
 void APropHint::PostCreate()

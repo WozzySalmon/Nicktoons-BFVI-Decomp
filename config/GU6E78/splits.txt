@@ -903,11 +903,43 @@ game/Unk7F085F78.cpp:
 	.rodata     start:0x80053E08 end:0x80053FD8
 	.bss        start:0x800CC3C0 end:0x800CC3F0
 
-game/Unk7F086C1C.cpp:
-	.vmtext     start:0x7F086C1C end:0x7F08EB40
+game/ACollisionSurfaces.cpp:
+	.vmtext     start:0x7F086C1C end:0x7F086C6C
+	.rodata     start:0x80053FD8 end:0x80054068
+	.data       start:0x8007C404 end:0x8007C464
+
+game/Unk7F086C6C.cpp:
+	.vmtext     start:0x7F086C6C end:0x7F086CEC
+	.rodata     start:0x80054068 end:0x800540D0
+
+game/Unk7F086CEC.cpp:
+	.vmtext     start:0x7F086CEC end:0x7F086D6C
+	.rodata     start:0x800540D0 end:0x80054140
+
+game/TUnk7F086D6C.cpp:
+	.vmtext     start:0x7F086D6C end:0x7F087060
+	.rodata     start:0x80054140 end:0x8005414C
+	.sdata      start:0x801352B8 end:0x801352C0
+
+game/TUnk7F087270.cpp:
+	.vmtext     start:0x7F087060 end:0x7F087668
+	.rodata     start:0x8005414C end:0x80054160
+
+game/TUnk7F087668.cpp:
+	.vmtext     start:0x7F087668 end:0x7F0877E0
+	.rodata     start:0x80054160 end:0x80054180
+	.sdata      start:0x801352C0 end:0x801352C8
+
+game/ALocaleManager.cpp:
+	.vmtext     start:0x7F0877E0 end:0x7F087AD0
+	.rodata     start:0x80054180 end:0x80054290
+	.data       start:0x8007C464 end:0x8007C480
+
+game/Unk7F087AD0.cpp:
+	.vmtext     start:0x7F087AD0 end:0x7F08EB40
 	.ctors      start:0x7F1EB3CC end:0x7F1EB3D0
 	.dtors      start:0x7F1EB914 end:0x7F1EB918
-	.rodata     start:0x80054068 end:0x80054978
+	.rodata     start:0x80054290 end:0x80054978
 	.bss        start:0x800CC3F0 end:0x800CC420
 
 game/Unk7F08EB40.cpp:

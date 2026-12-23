@@ -1,14 +1,13 @@
 // Registers class AInGameQuitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
+#include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
 
-extern void *lbl_80135774 __asm__("lbl_80135774");
 extern void *lbl_801351C8 __asm__("lbl_801351C8");
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
-void *fn_7F18ECE0(void *a_pUnk, TINT a_iIndex) __asm__("fn_7F18ECE0");
 TINT fn_7F089E9C(void *a_pUnk) __asm__("fn_7F089E9C");
 TINT fn_7F08A040(void *a_pUnk) __asm__("fn_7F08A040");
 void fn_7F08A7E8(void *a_pUnk, TINT a_iArg) __asm__("fn_7F08A7E8");
@@ -90,10 +89,10 @@ AInGameQuitState::~AInGameQuitState() {}
 
 void AInGameQuitState::OnInsertion()
 {
-    void *p1 = fn_7F18ECE0(lbl_80135774, 0x2f);
-    void *p2 = fn_7F18ECE0(lbl_80135774, 0x30);
-    void *p3 = fn_7F18ECE0(lbl_80135774, 0x31);
-    void *p4 = fn_7F18ECE0(lbl_80135774, 0x32);
+    void *p1 = T2Locale::ms_pSingleton->GetString(0x2f);
+    void *p2 = T2Locale::ms_pSingleton->GetString(0x30);
+    void *p3 = T2Locale::ms_pSingleton->GetString(0x31);
+    void *p4 = T2Locale::ms_pSingleton->GetString(0x32);
 
     m_oUnk2C.Unk7F06BA6C(p1, lbl_80135224->m_pUnk58->m_oUnk34);
     m_oUnk2C.Unk7F06BA6C(p2, lbl_80135224->m_pUnk58->m_oUnk04);

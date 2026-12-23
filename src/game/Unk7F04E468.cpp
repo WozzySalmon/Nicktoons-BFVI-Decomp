@@ -1,6 +1,7 @@
 // Original code for class AInGameLeaveState: the TClass object, GetClass,
 // the functions the TClass is built from and the destructor.
 #include <new>
+#include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
@@ -46,12 +47,10 @@ public:
 };
 
 extern TUnk7F04E544Global *lbl_80135224 __asm__("lbl_80135224");
-extern void *lbl_80135774 __asm__("lbl_80135774");
 extern void *lbl_8013558C __asm__("lbl_8013558C");
 extern TUnk7F04E620Global *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
 
-void *fn_7F18ECE0(void *a_pObject, TINT a_iIndex) __asm__("fn_7F18ECE0");
 void fn_7F06BA6C(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg) __asm__("fn_7F06BA6C");
 void fn_7F06B9DC(TUnk7F06B4D4 *a_pUI, void *a_pText, void *a_pArg1, void *a_pArg2) __asm__("fn_7F06B9DC");
 void fn_7F06C580(TUnk7F06B4D4 *a_pUI, void *a_pArg1, void *a_pArg2, void *a_pArg3) __asm__("fn_7F06C580");
@@ -85,9 +84,9 @@ AInGameLeaveState::~AInGameLeaveState() {}
 
 void AInGameLeaveState::OnInsertion()
 {
-    void *pText1 = fn_7F18ECE0(lbl_80135774, 0x2e);
-    void *pText2 = fn_7F18ECE0(lbl_80135774, 0x31);
-    void *pText3 = fn_7F18ECE0(lbl_80135774, 0x32);
+    void *pText1 = T2Locale::ms_pSingleton->GetString(0x2e);
+    void *pText2 = T2Locale::ms_pSingleton->GetString(0x31);
+    void *pText3 = T2Locale::ms_pSingleton->GetString(0x32);
     fn_7F06BA6C(&m_oUnk2C, pText1, &lbl_80135224->m_pUnk58->m_aUnk34);
     fn_7F06B9DC(&m_oUnk2C, pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     fn_7F06B9DC(&m_oUnk2C, pText3, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

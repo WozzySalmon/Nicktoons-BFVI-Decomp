@@ -7,7 +7,7 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
@@ -24,7 +24,6 @@ public:
     virtual void OnRemoval();
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -47,9 +46,9 @@ AReturnToBaseCampState::~AReturnToBaseCampState() {}
 
 void AReturnToBaseCampState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(0x28);
-    const void *pText1 = lbl_80135774->Unk7F18ECE0(0x31);
-    const void *pText2 = lbl_80135774->Unk7F18ECE0(0x32);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(0x28);
+    const void *pText1 = T2Locale::ms_pSingleton->GetString(0x31);
+    const void *pText2 = T2Locale::ms_pSingleton->GetString(0x32);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

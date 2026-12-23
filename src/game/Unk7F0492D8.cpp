@@ -5,7 +5,7 @@
 #include "game/AGameState.h"
 #include "game/TUnk7F0676F4.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 
 struct TUnk7F0492D8Data {
     TUINT8 m_aUnk[0x34];
@@ -36,7 +36,6 @@ public:
 
 extern TUnk7F067140 *lbl_80135224 __asm__("lbl_80135224");
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 
 void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
 TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
@@ -121,7 +120,7 @@ void ACountdownState::Unk7F049644()
         TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000d\000"), m_iCount);
     } else {
         fn_7F015A64(12, 0, 1.0f, 0.25f);
-        TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), lbl_80135774->Unk7F18ECE0(0x84));
+        TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), T2Locale::ms_pSingleton->GetString(0x84));
     }
     GetUnk40().Unk7F071E48(m_wszText, TTRUE);
     GetUnk40().Unk7F066BF0(0.0f);

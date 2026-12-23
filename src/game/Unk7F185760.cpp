@@ -6,6 +6,7 @@
 #include "toshi/TUtil.h"
 #include "game/GXColor.h"
 #include "game/TUnk7F18585C.h"
+#include "game/TUnk7F1869B0.h"
 
 // Nintendo's GX library and the data cache functions.
 void fn_8003D238(void *a_pObj, TINT a_iUnk) __asm__("fn_8003D238");
@@ -28,20 +29,6 @@ void fn_8003DDAC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__(
 void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_8003DE58");
 void fn_80013F34(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F34");
 void fn_80013F08(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F08");
-
-// Makes the texture data (one object, lbl_80135748), with two of its own: white
-// and a chequerboard.
-class TUnk7F1869B0 {
-public:
-    TUnk7F1869B0();
-    ~TUnk7F1869B0();
-    TUnk7F18585C *Unk7F186B18(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
-                              TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1);
-
-    TUINT8 *m_pUnk00;           // 0x0
-    TUnk7F18585C *m_pUnk04;     // 0x4
-    TUnk7F18585C *m_pUnk08;     // 0x8
-};
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
 

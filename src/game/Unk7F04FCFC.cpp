@@ -9,12 +9,11 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/AAutosaveManager.h"
 #include "game/APickupManager.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnk8013558C.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -52,12 +51,12 @@ void AMainMenuState::OnDeactivate()
 
 void AMainMenuState::OnInsertion()
 {
-    const void *pTitle = lbl_80135774->Unk7F18ECE0(55);
-    const void *pText1 = lbl_80135774->Unk7F18ECE0(26);
-    const void *pText2 = lbl_80135774->Unk7F18ECE0(27);
-    const void *pText3 = lbl_80135774->Unk7F18ECE0(28);
-    const void *pText4 = lbl_80135774->Unk7F18ECE0(29);
-    const void *pText5 = lbl_80135774->Unk7F18ECE0(30);
+    const void *pTitle = T2Locale::ms_pSingleton->GetString(55);
+    const void *pText1 = T2Locale::ms_pSingleton->GetString(26);
+    const void *pText2 = T2Locale::ms_pSingleton->GetString(27);
+    const void *pText3 = T2Locale::ms_pSingleton->GetString(28);
+    const void *pText4 = T2Locale::ms_pSingleton->GetString(29);
+    const void *pText5 = T2Locale::ms_pSingleton->GetString(30);
     m_oUnk2C.Unk7F06BA6C(pTitle, &lbl_80135224->m_pUnk58->m_aUnk34);
     m_oUnk2C.Unk7F06B9DC(pText1, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06B9DC(pText2, &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);

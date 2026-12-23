@@ -10,13 +10,12 @@
 #include "game/TUnk7F043D8C.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F0683D0.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk801350BC.h"
 #include "game/TUnk80135224.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
@@ -46,7 +45,7 @@ void ASplashScreenState::OnInsertion()
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
     fn_7F044E18(strBackground.GetBuffer(), 0);
     TUnk80135224Data *pData = lbl_80135224->m_pUnk58;
-    m_oText.Unk7F06867C(lbl_80135774->Unk7F18ECE0(544));
+    m_oText.Unk7F06867C(T2Locale::ms_pSingleton->GetString(544));
     m_oText.Unk7F068644(&lbl_80135224->m_pUnk58->m_aUnk3EC);
     m_oText.Unk7F0685EC(&lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oText.Unk7F068848(TTRUE);

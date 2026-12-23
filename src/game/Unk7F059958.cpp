@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135224.h"
 
 class ABonusLevelObjectiveMenuState : public ABaseMenuState {
@@ -21,7 +21,6 @@ public:
     TINT m_iUnk15D0;            // 0x15D0: its number
 };
 
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 TClass *ABonusLevelObjectiveMenuState::GetClass() const { return &ms_oClass; }
@@ -43,8 +42,8 @@ ABonusLevelObjectiveMenuState::~ABonusLevelObjectiveMenuState() {}
 
 void ABonusLevelObjectiveMenuState::OnInsertion()
 {
-    m_oUnk2C.Unk7F06BA6C(lbl_80135774->Unk7F18ECE0(0x7f), &lbl_80135224->m_pUnk58->m_aUnk4C);
-    m_oUnk2C.Unk7F06B9DC(lbl_80135774->Unk7F18ECE0(0x80), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
+    m_oUnk2C.Unk7F06BA6C(T2Locale::ms_pSingleton->GetString(0x7f), &lbl_80135224->m_pUnk58->m_aUnk4C);
+    m_oUnk2C.Unk7F06B9DC(T2Locale::ms_pSingleton->GetString(0x80), &lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk10C);
     m_oUnk2C.Unk7F06C580(&lbl_80135224->m_pUnk58->m_aUnk374, &lbl_80135224->m_pUnk58->m_aUnk3EC, &lbl_80135224->m_pUnk58->m_aUnk580);
     m_oUnk2C.Unk7F06BD38(0);
     ABaseMenuState::OnInsertion();

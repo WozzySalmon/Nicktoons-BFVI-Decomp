@@ -8,7 +8,7 @@
 #include "game/TUnk7F02EB14.h"
 #include "game/TUnk7F06ListItem.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk7F18EC00.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80135098.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80135224.h"
@@ -20,7 +20,6 @@ extern TUnk7F00A754 *lbl_8013509C __asm__("lbl_8013509C");
 extern TUnkStateMgr *lbl_801351C8 __asm__("lbl_801351C8");
 extern TUnk7F02EB14 *lbl_80135138 __asm__("lbl_80135138");
 extern TUnk7F0A7C60 *lbl_800AD584[] __asm__("lbl_800AD584");
-extern TUnk7F18EC00 *lbl_80135774 __asm__("lbl_80135774");
 extern TUnk80135224 *lbl_80135224 __asm__("lbl_80135224");
 
 // The index of a controller.
@@ -76,23 +75,23 @@ void AControllerHelpMenuState::OnInsertion()
 {
     void *pText;
     if (Unk7F045174() == 8) {
-        pText = lbl_80135774->Unk7F18ECE0(0x21b);
+        pText = T2Locale::ms_pSingleton->GetString(0x21b);
         TINT iIndex = fn_7F00AA0C(lbl_80135098->m_oUnk138.GetPointer());
-        TStringManager::String16Format(m_awszLayout, 0x80, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21e), iIndex + 1);
-        TStringManager::String16Format(m_awszVibration, 0x80, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21d), iIndex + 1);
+        TStringManager::String16Format(m_awszLayout, 0x80, T2Locale::ms_pSingleton->GetString(0x21e), iIndex + 1);
+        TStringManager::String16Format(m_awszVibration, 0x80, T2Locale::ms_pSingleton->GetString(0x21d), iIndex + 1);
     } else {
-        pText = lbl_80135774->Unk7F18ECE0(0x21b);
-        TStringManager::String16Copy(m_awszLayout, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21f), 0x80);
-        TStringManager::String16Copy(m_awszVibration, (const TWCHAR *)lbl_80135774->Unk7F18ECE0(0x21c), 0x80);
+        pText = T2Locale::ms_pSingleton->GetString(0x21b);
+        TStringManager::String16Copy(m_awszLayout, T2Locale::ms_pSingleton->GetString(0x21f), 0x80);
+        TStringManager::String16Copy(m_awszVibration, T2Locale::ms_pSingleton->GetString(0x21c), 0x80);
     }
 
     void *apText[4];
-    apText[0] = lbl_80135774->Unk7F18ECE0(0x217);
-    apText[1] = lbl_80135774->Unk7F18ECE0(0x218);
-    apText[2] = lbl_80135774->Unk7F18ECE0(0x219);
-    apText[3] = lbl_80135774->Unk7F18ECE0(0x21a);
-    void *pText4 = lbl_80135774->Unk7F18ECE0(0x42);
-    void *pText5 = lbl_80135774->Unk7F18ECE0(0x3f);
+    apText[0] = T2Locale::ms_pSingleton->GetString(0x217);
+    apText[1] = T2Locale::ms_pSingleton->GetString(0x218);
+    apText[2] = T2Locale::ms_pSingleton->GetString(0x219);
+    apText[3] = T2Locale::ms_pSingleton->GetString(0x21a);
+    void *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
+    void *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
 
     m_oUnk2C.Unk7F06BA6C(pText, lbl_80135224->m_pUnk58->m_aUnk34);
     m_pLayoutItem = m_oUnk2C.Unk7F06BB7C(m_awszLayout, TTRUE, lbl_80135224->m_pUnk58->m_aUnk1E4, lbl_80135224->m_pUnk58->m_aUnk33C);
