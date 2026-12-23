@@ -46,6 +46,10 @@ public:
                              TINT a_iUnk4, TINT a_iUnk5, TINT a_iUnk6) __asm__("fn_7F0D4CE0");
     void Unk7F0D508C(ABaseEntity *a_pEnemy) __asm__("fn_7F0D508C");
     void Unk7F0D7094(TINT a_iUnk) __asm__("fn_7F0D7094");
+    // Makes a_iCount enemies of a kind.
+    void Unk7F0D4864(TINT a_iKind, TINT a_iCount) __asm__("fn_7F0D4864");
+    void Unk7F0D54AC(TINT a_iCount) __asm__("fn_7F0D54AC");
+    void Unk7F0D674C(TINT a_iCount) __asm__("fn_7F0D674C");
     virtual void Unk0();
     virtual void Unk1();
     virtual void Unk2(TFLOAT a_fDelta);

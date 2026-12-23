@@ -111,7 +111,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             }
         }
         TVector4 vDirection;
-        if (!(-pTouch->m_vNormal.y >= lbl_80136C44)) {
+        if (-pTouch->m_vNormal.y < lbl_80136C44) {
             vDirection = pTouch->m_vNormal;
         } else {
             vDirection = pTouch->m_vPosition - GetPosition();

@@ -51,16 +51,16 @@ void AAIBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 
 void AAIBehaviour::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fScheduleTimer <= 0.0f))
+    if (m_fScheduleTimer > 0.0f)
         m_fScheduleTimer -= a_fDeltaTime;
     UpdateMemory(a_fDeltaTime);
 }
 
 void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fAttackedTimer <= 0.0f)) {
+    if (m_fAttackedTimer > 0.0f) {
         m_fAttackedTimer -= a_fDeltaTime;
-        if (!(m_fAttackedTimer > 0.0f))
+        if (m_fAttackedTimer <= 0.0f)
             BeenAttackedTimedout();
     }
 }
@@ -97,7 +97,7 @@ AAIBehaviour::Enemy *AAIBehaviour::GetClosestEnemyNode(TBOOL a_bCurrent)
     if (a_bCurrent == TTRUE) {
         while (it != itEnd) {
             TFLOAT fDistance = TVector4::DistanceSq(GetEntity()->GetPosition(), it->m_pEnemy->GetPosition());
-            if (!(fDistance >= fClosest)) {
+            if (fDistance < fClosest) {
                 pClosest = it;
                 fClosest = fDistance;
             }
@@ -106,7 +106,7 @@ AAIBehaviour::Enemy *AAIBehaviour::GetClosestEnemyNode(TBOOL a_bCurrent)
     } else {
         while (it != itEnd) {
             Enemy *pEnemy = it;
-            if (!(pEnemy->m_fDistance >= fClosest)) {
+            if (pEnemy->m_fDistance < fClosest) {
                 fClosest = pEnemy->m_fDistance;
                 pClosest = pEnemy;
             }
@@ -264,7 +264,7 @@ TBOOL AAIBehaviour::WithinRange(const TVector4 &a_rcPosition, TFLOAT a_fMin, TFL
 
     TFLOAT fDistanceSq = TVector4::DistanceSq(GetEntity()->GetPosition(), a_rcPosition);
     TBOOL bWithin = TFALSE;
-    if (!(a_fMin * a_fMin > fDistanceSq))
+    if (a_fMin * a_fMin <= fDistanceSq)
         bWithin = fDistanceSq <= a_fMax * a_fMax;
     return bWithin;
 }

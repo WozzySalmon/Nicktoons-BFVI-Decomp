@@ -15,7 +15,7 @@ void APropTrigger::Unk7F0C210C(TFLOAT a_fDelta)
     AInvisibleEntity::Unk7F0C210C(a_fDelta);
     if (m_iUnkB0 != 0) {
         m_fUnkC0 -= a_fDelta;
-        if (!(m_fUnkC0 >= 0.0f)) {
+        if (m_fUnkC0 < 0.0f) {
             if (m_iUnk124 == 8 || m_iUnk124 == 9) {
                 Unk7F128E28(m_iUnk124);
                 m_iUnk124 = 0;

@@ -33,7 +33,7 @@ TINT TMath::RayVsCircle3D(const TVector4 &a_rcRayOrigin, const TVector4 &a_rcRay
     TFLOAT fRadiusSq = a_fRadius * a_fRadius;
     TFLOAT fDistToCenterSq = vecRayToCenter.MagnitudeSq();
 
-    if (!(fDistToCenterSq < fRadiusSq)) {
+    if (fDistToCenterSq >= fRadiusSq) {
         TFLOAT fDot = vecRayToCenter.Unk7F299154(a_rcRayDir);
         if (fDot < 0.0f)
             return 0;
@@ -84,7 +84,7 @@ TFLOAT TMath::Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT)
 TFLOAT TMath::LerpTowards(TFLOAT a_fFrom, TFLOAT a_fTo, TFLOAT a_fT)
 {
     TFLOAT fValue = (a_fTo - a_fFrom) * a_fT + a_fFrom;
-    if ((!(a_fFrom >= a_fTo) && fValue > a_fTo) || (!(a_fFrom <= a_fTo) && !(fValue >= a_fTo)))
+    if ((a_fFrom < a_fTo && fValue > a_fTo) || (a_fFrom > a_fTo && fValue < a_fTo))
         return a_fTo;
     return fValue;
 }
@@ -111,17 +111,17 @@ static TSTRIPPED void TMath_Stripped20(TFLOAT *a_pOut) { a_pOut[0] = 3.1415927f;
 
 void TMath::NormaliseAngle(TFLOAT &a_rfValue)
 {
-    if (!(a_rfValue <= PI))
+    if (a_rfValue > PI)
         a_rfValue = fn_7F1E7E40(a_rfValue + PI, PI * 2) - PI;
-    else if (!(a_rfValue >= -PI))
+    else if (a_rfValue < -PI)
         a_rfValue = fn_7F1E7E40(a_rfValue - PI, PI * 2) + PI;
 }
 
 void TMath::Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax)
 {
-    if (!(a_rfValue <= a_fMax))
+    if (a_rfValue > a_fMax)
         a_rfValue = a_fMax;
-    else if (!(a_rfValue >= a_fMin))
+    else if (a_rfValue < a_fMin)
         a_rfValue = a_fMin;
 }
 
@@ -165,7 +165,7 @@ TFLOAT TMath::Bias(TFLOAT a_fBias, TFLOAT a_fValue)
 
 TINT TMath::Round(TFLOAT a_fVal)
 {
-    return (TINT)(a_fVal + (!(a_fVal < 0.0f) ? 0.5f : -0.5f));
+    return (TINT)(a_fVal + (a_fVal >= 0.0f ? 0.5f : -0.5f));
 }
 
 TINT TMath::FloorToInt(TFLOAT a_fVal)
@@ -173,7 +173,7 @@ TINT TMath::FloorToInt(TFLOAT a_fVal)
     TINT iTrunc = (TINT)a_fVal;
     TFLOAT fTrunc = (TFLOAT)iTrunc;
     TINT iResult = iTrunc;
-    if (!(a_fVal >= 0.0f) && a_fVal != fTrunc)
+    if (a_fVal < 0.0f && a_fVal != fTrunc)
         iResult--;
     return iResult;
 }
@@ -183,7 +183,7 @@ TINT TMath::CeilToInt(TFLOAT a_fVal)
     TINT iTrunc = (TINT)a_fVal;
     TFLOAT fTrunc = (TFLOAT)iTrunc;
     TINT iResult = iTrunc;
-    if (!(a_fVal <= 0.0f) && a_fVal != fTrunc)
+    if (a_fVal > 0.0f && a_fVal != fTrunc)
         iResult++;
     return iResult;
 }
@@ -246,13 +246,13 @@ TBOOL TMath::ConeVsSphere(const TVector4 &a_rcApex, const TVector4 &a_rcDirectio
     TVector4 vToCenter = a_rcCenter - a_rcApex;
     TFLOAT fDistSq = vToCenter.MagnitudeSq();
 
-    if (!(fDistSq > a_fRadius))
+    if (fDistSq <= a_fRadius)
         return TTRUE;
 
-    if (!(fDistSq > (a_fLength + a_fRadius) * (a_fLength + a_fRadius))) {
+    if (fDistSq <= (a_fLength + a_fRadius) * (a_fLength + a_fRadius)) {
         TFLOAT fDot = TVector4::DotProduct3(vToCenter, a_rcDirection);
 
-        if (!(fDot < 0.0f)) {
+        if (fDot >= 0.0f) {
             TFLOAT fOneOverDist = 1.0f / fn_7F1E897C(fDistSq);
             TFLOAT fSphereAngle = fn_7F1E8A74(a_fRadius * fOneOverDist);
             TFLOAT fCos = fDot * fOneOverDist;
@@ -278,9 +278,9 @@ TBOOL TMath::RayVsAABB(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection
         TFLOAT fMax = (&a_rcCenter.x)[i] + (&a_rcHalfExtents.x)[i];
         TFLOAT fDirection = (&a_rcDirection.x)[i];
 
-        if (!(fDirection <= -1.1920929e-7f) && !(fDirection >= 1.1920929e-7f)) {
+        if (fDirection > -1.1920929e-7f && fDirection < 1.1920929e-7f) {
             TFLOAT fOrigin = (&a_rcOrigin.x)[i];
-            if (fOrigin < fMin || !(fOrigin <= fMax))
+            if (fOrigin < fMin || fOrigin > fMax)
                 return TFALSE;
         } else {
             TFLOAT fInvDirection = 1.0f / (&a_rcDirection.x)[i];
@@ -289,7 +289,7 @@ TBOOL TMath::RayVsAABB(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection
             TINT iSlabFace;
             TFLOAT fTemp = fT1;
 
-            if (!(fT1 <= fT2)) {
+            if (fT1 > fT2) {
                 fT1 = fT2;
                 fT2 = fTemp;
                 iSlabFace = i + 3;
@@ -297,12 +297,12 @@ TBOOL TMath::RayVsAABB(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection
                 iSlabFace = i;
             }
 
-            if (!(fT1 <= fNear)) {
+            if (fT1 > fNear) {
                 fNear = fT1;
                 iFace = iSlabFace;
             }
 
-            if (!(fT2 >= fFar))
+            if (fT2 < fFar)
                 fFar = fT2;
 
             if (fNear > fFar || fFar < 1.1920929e-7f)
@@ -343,7 +343,7 @@ TBOOL TMath::RayVsTriangle(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirec
     vQ.CrossProduct(vT, vEdge1);
     TFLOAT fV = TVector4::DotProduct3(a_rcDirection, vQ);
 
-    if (fV < 0.0f || !(fU + fV <= fDet))
+    if (fV < 0.0f || fU + fV > fDet)
         return TFALSE;
 
     a_rfDistance = TVector4::DotProduct3(vEdge2, vQ) / fDet;
@@ -390,7 +390,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         vecNormal.Normalise();
 
         // Moving away from the triangle.
-        if (!(vecNormal.Unk7F299154(a_rcDirection) < 0.0f))
+        if (vecNormal.Unk7F299154(a_rcDirection) >= 0.0f)
             return TFALSE;
     }
 
@@ -413,8 +413,8 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
             vecCorner.Multiply(a_rcHalfExtents);
             vecCorner.Add(a_rcCenter);
 
-            if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && !(fT <= -1.1920929e-7f) &&
-                !(fT >= a_rfDistance)) {
+            if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && fT > -1.1920929e-7f &&
+                fT < a_rfDistance) {
                 a_rfDistance = fT;
                 bHit = TTRUE;
 
@@ -431,8 +431,8 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         for (TINT i = 0; i < 3; i++) {
             vecVertex = *a_ppVertices[i];
 
-            if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && !(fT <= -1.1920929e-7f) &&
-                !(fT >= a_rfDistance)) {
+            if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && fT > -1.1920929e-7f &&
+                fT < a_rfDistance) {
                 a_rfDistance = fT;
                 bHit = TTRUE;
 
@@ -472,11 +472,11 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
             vecEdge.Abs4();
             TINT iAxis;
 
-            if (!(vecEdge.x <= vecEdge.y)) {
+            if (vecEdge.x > vecEdge.y) {
                 TBOOL bGreater = vecEdge.z > vecEdge.x;
                 iAxis = bGreater * 2;
             } else {
-                iAxis = !(vecEdge.z <= vecEdge.y) ? 2 : 1;
+                iAxis = vecEdge.z > vecEdge.y ? 2 : 1;
             }
 
             if (SweptSegmentVsTriangle(vecStart, vecEnd, (&a_rcHalfExtents.x)[iAxis] * 2.0f, a_rcDirection,
@@ -511,7 +511,7 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
     // The segment itself crosses the triangle.
     TFLOAT fT;
 
-    if (RayVsTriangle(a_rcStart, vecSegmentDir, a_ppVertices, fT) && !(fT < 0.0f) &&
+    if (RayVsTriangle(a_rcStart, vecSegmentDir, a_ppVertices, fT) && fT >= 0.0f &&
         fT <= a_fLength) {
         a_rfDistance = 0.0f;
         return TTRUE;
@@ -520,14 +520,14 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
     TVector4 vecBackDir = vecSegmentDir;
     vecBackDir.Negate3(vecBackDir);
 
-    if (RayVsTriangle(a_rcEnd, vecBackDir, a_ppVertices, fT) && !(fT < 0.0f) &&
-        !(fT > a_fLength)) {
+    if (RayVsTriangle(a_rcEnd, vecBackDir, a_ppVertices, fT) && fT >= 0.0f &&
+        fT <= a_fLength) {
         a_rfDistance = 0.0f;
         return TTRUE;
     }
 
     // Moving along itself.
-    if (!(Abs(TVector4::DotProduct3(vecSegmentDir, a_rcDirection)) <= 0.999f))
+    if (Abs(TVector4::DotProduct3(vecSegmentDir, a_rcDirection)) > 0.999f)
         return TFALSE;
 
     // The plane swept by the segment.
@@ -541,11 +541,11 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
     vecAbsNormal.Abs4();
     TINT iDominantAxis;
 
-    if (!(vecAbsNormal.x <= vecAbsNormal.y)) {
+    if (vecAbsNormal.x > vecAbsNormal.y) {
         TBOOL bGreater = vecAbsNormal.z > vecAbsNormal.x;
         iDominantAxis = bGreater * 2;
     } else {
-        iDominantAxis = !(vecAbsNormal.z <= vecAbsNormal.y) ? 2 : 1;
+        iDominantAxis = vecAbsNormal.z > vecAbsNormal.y ? 2 : 1;
     }
 
     TINT iAxis1 = iDominantAxis == 0;
@@ -567,7 +567,7 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
         const TVector4 &rcEdgeDir = *a_ppEdgeDirs[i];
         TFLOAT fEdgeDot = TVector4::DotProduct3(vecNormal, rcEdgeDir);
 
-        if (!(fEdgeDot <= -1.1920929e-7f) && fEdgeDot < 1.1920929e-7f)
+        if (fEdgeDot > -1.1920929e-7f && fEdgeDot < 1.1920929e-7f)
             continue;
 
         // Where the edge crosses the plane.
@@ -649,7 +649,7 @@ TBOOL TMath::IsPointInTriangle(const TVector4 &a_rcVertex1, const TVector4 &a_rc
 
     TFLOAT fV = (fDot12 * fDotP1 - fDot11 * fDotP2) * fInvDenom;
 
-    if (fV < 0.0f || !(fU + fV <= 1.0f))
+    if (fV < 0.0f || fU + fV > 1.0f)
         return TFALSE;
 
     return TTRUE;
@@ -678,9 +678,9 @@ TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TV
     TFLOAT fStartZSq = a_rcLineStart.z * a_rcLineStart.z;
     TFLOAT fC = fCenterXSq + fCenterYSq + fCenterZSq + fStartXSq + fStartYSq + fStartZSq -
                 a_rcCenter.Unk7F299154(a_rcLineStart) * 2.0f - a_fRadius * a_fRadius;
-    TFLOAT fDiscriminant = fB * fB - fA * (fC * 4.0f);
+    TFLOAT fDiscriminant = fB * fB - 4.0f * fA * fC;
 
-    if (!(fDiscriminant >= 0.0f))
+    if (fDiscriminant < 0.0f)
         return TFALSE;
 
     if (fDiscriminant == 0.0f) {
@@ -738,7 +738,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 
     TFLOAT fPlaneDist = TVector3::DotProduct(a_rcCenter.AsVector3(), rcPlaneNormal) - a_rcPlane.m_fDistance;
 
-    if (!(fPlaneDist >= -a_fRadius))
+    if (fPlaneDist < -a_fRadius)
         return 0;
 
     TFLOAT fOldDistance = a_rfDistance;
@@ -747,15 +747,15 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
     TINT iResult = 0;
 
     // The face.
-    if (!(fDirDot >= 0.0f) && !(fPlaneDist <= a_fRadius - s_fEpsilon)) {
+    if (fDirDot < 0.0f && fPlaneDist > a_fRadius - s_fEpsilon) {
         TFLOAT fGap = fPlaneDist - a_fRadius;
-        if (!(fGap >= 0.0f))
+        if (fGap < 0.0f)
             fGap = 0.0f;
 
         TFLOAT fT = -fGap / fDirDot;
         TVector4 vecPoint = a_rcCenter + vecDirection * fT;
 
-        if (!(fT >= a_rfDistance) && IsPointInTriangle(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2], vecPoint)) {
+        if (fT < a_rfDistance && IsPointInTriangle(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2], vecPoint)) {
             a_rfDistance = fT;
             a_rNormal.Set(rcPlaneNormal.x, rcPlaneNormal.y, rcPlaneNormal.z, 1.0f);
             iResult = 1;
@@ -777,7 +777,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 
             if (!(fHit2 < -s_fEpsilon || fHit2 >= a_rfDistance)) {
                 if (!(fHit1 < -s_fEpsilon || fHit1 >= a_rfDistance))
-                    fT = !(fHit1 <= fHit2) ? fHit2 : fHit1;
+                    fT = fHit1 > fHit2 ? fHit2 : fHit1;
                 else
                     fT = fHit2;
             } else {
@@ -785,7 +785,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
             }
 
             if (!(fT < -s_fEpsilon || fT >= a_rfDistance)) {
-                if (!(fT >= 0.0f))
+                if (fT < 0.0f)
                     fT = 0.0f;
 
                 iResult += 2;
@@ -834,10 +834,10 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         TINT iAxis1 = 0;
         TINT iAxis2 = 1;
 
-        if (!(fAbsX <= fAbsY) && !(fAbsX <= fAbsZ)) {
+        if (fAbsX > fAbsY && fAbsX > fAbsZ) {
             iAxis1 = 1;
             iAxis2 = 2;
-        } else if (!(fAbsY <= fAbsZ)) {
+        } else if (fAbsY > fAbsZ) {
             iAxis1 = 0;
             iAxis2 = 2;
         }
@@ -849,13 +849,13 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         TVector2 vecLine1End(vecTouchEnd[iAxis1], vecTouchEnd[iAxis2]);
         TBOOL bCross = LineVsLine2D(vecLine1Start, vecLine1End, TVector2(vecStart[iAxis1], vecStart[iAxis2]),
                                     TVector2(vecEnd[iAxis1], vecEnd[iAxis2]), fT);
-        if (bCross && !(fT < 0.0f) && !(fT >= a_rfDistance)) {
+        if (bCross && fT >= 0.0f && fT < a_rfDistance) {
             TVector4 vecHit = vecTouch + vecDirection * fT;
             TVector4 vecToStart = vecStart - vecHit;
             TVector4 vecToEnd = vecEnd - vecHit;
 
             // The hit is between the edge's ends.
-            if (!(vecToStart.Unk7F299154(vecToEnd) > 0.0f)) {
+            if (vecToStart.Unk7F299154(vecToEnd) <= 0.0f) {
                 iResult += 16;
                 a_rfDistance = fT;
                 a_rNormal = a_rcCenter - vecTouch;
@@ -869,16 +869,16 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         a_rNormal.Normalise();
         TFLOAT fNormalDot = TVector4::DotProduct3(a_rNormal, vecDirection);
 
-        if (!(a_rfDistance >= 0.0f) && !(fNormalDot < -0.0001f)) {
+        if (a_rfDistance < 0.0f && fNormalDot >= -0.0001f) {
             // Already touching, and not moving into it.
             a_rfDistance = fOldDistance;
             a_rNormal = vecOldNormal;
             iResult = 0;
         }
 
-        if (!(fNormalDot > -0.0001f))
+        if (fNormalDot <= -0.0001f)
             a_rfDistance -= s_fPushBack;
-        if (!(a_rfDistance >= 0.0f))
+        if (a_rfDistance < 0.0f)
             a_rfDistance = 0.0f;
     }
 

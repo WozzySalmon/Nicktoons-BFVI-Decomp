@@ -26,7 +26,7 @@ void TUnk7F0A7938::Unk7F0A7968()
 
 TBOOL TUnk7F0A7938::Unk7F0A798C()
 {
-    if (!(m_fUnk0 >= 0.0f) && m_fUnk0 != -1.0f)
+    if (m_fUnk0 < 0.0f && m_fUnk0 != -1.0f)
         return TFALSE;
     if (m_iUnk4 < 0)
         return TFALSE;

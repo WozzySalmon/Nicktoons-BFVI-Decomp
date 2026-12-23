@@ -130,7 +130,7 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
 
     TFLOAT fDot = a_rStart.x * a_rEnd.x + a_rStart.y * a_rEnd.y + a_rStart.z * a_rEnd.z + a_rStart.w * a_rEnd.w;
     TVector4 vEnd;
-    if (!(fDot >= 0.0f)) {
+    if (fDot < 0.0f) {
         vEnd.Set(-a_rEnd.x, -a_rEnd.y, -a_rEnd.z, -a_rEnd.w);
         fDot = -fDot;
     } else {
@@ -139,7 +139,7 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
 
     TFLOAT fScale0;
     TFLOAT fScale1;
-    if (!(1.0f - fDot <= 0.001f)) {
+    if (1.0f - fDot > 0.001f) {
         TFLOAT fOmega = fn_7F1E77A8(fDot);
         TFLOAT fOneOverSin = 1.0f / fn_7F1E8E0C(fOmega);
         fScale0 = fn_7F1E8E0C((1.0f - a_fProgress) * fOmega) * fOneOverSin;
@@ -158,7 +158,7 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
 // Goes the short way round, then makes the result a unit quaternion.
 void TQuaternion::Nlerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress)
 {
-    if (!(TVector4::DotProduct4(a_rStart.AsVector4(), a_rEnd.AsVector4()) >= 0.0f)) {
+    if (TVector4::DotProduct4(a_rStart.AsVector4(), a_rEnd.AsVector4()) < 0.0f) {
         TQuaternion qStep;
         Add(qStep, a_rEnd, a_rStart);
         qStep.AsVector4().Multiply4(qStep.AsVector4(), a_fProgress);
@@ -209,16 +209,16 @@ void TQuaternion::GetEulerXYZ(TVector3 &a_rOutVec) const
     matrix.SetFromQuaternion(*this);
 
     TFLOAT fVal1 = matrix.m_f31;
-    if (!(fVal1 >= -1.0f))
+    if (fVal1 < -1.0f)
         fVal1 = -1.0f;
-    if (!(fVal1 <= 1.0f))
+    if (fVal1 > 1.0f)
         fVal1 = 1.0f;
 
     TFLOAT fVal2 = fn_7F1E897C(1.0f - fVal1 * fVal1);
-    if (!(matrix.m_f11 >= 0.0f) && !(matrix.m_f33 >= 0.0f))
+    if (matrix.m_f11 < 0.0f && matrix.m_f33 < 0.0f)
         fVal2 = -fVal2;
 
-    if (fVal2 > 0.001f || !(fVal2 >= -0.001f)) {
+    if (fVal2 > 0.001f || fVal2 < -0.001f) {
         TFLOAT fVal3 = 1.0f / fVal2;
         a_rOutVec.x = fn_7F1E7C20(matrix.m_f32 * fVal3, matrix.m_f33 * fVal3);
         a_rOutVec.y = fn_7F1E7C20(fVal1, fVal2);

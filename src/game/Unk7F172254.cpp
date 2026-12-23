@@ -259,7 +259,7 @@ void TVector4::RotateZ(TFLOAT a_fAngle)
 TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
 {
     TFLOAT fCos = Unk7F299154(a_rcVec) / (Magnitude() * a_rcVec.Magnitude());
-    if (!(fCos <= 1.0f))
+    if (fCos > 1.0f)
         return 0.0f;
     if (fCos < -1.0f)
         return lbl_80136CAC;
@@ -270,7 +270,7 @@ TBOOL TVector4::IsNormalised(TFLOAT a_fVal) const
 {
     TFLOAT fMagSq = MagnitudeSq();
     TBOOL bNormalised = TFALSE;
-    if (!(fMagSq <= (1.0f - a_fVal) * (1.0f - a_fVal)))
+    if (fMagSq > (1.0f - a_fVal) * (1.0f - a_fVal))
         bNormalised = fMagSq < (a_fVal + 1.0f) * (a_fVal + 1.0f);
     return bNormalised;
 }
@@ -278,7 +278,7 @@ TBOOL TVector4::IsNormalised(TFLOAT a_fVal) const
 void TVector4::ClampLength(TFLOAT a_fMaxLength)
 {
     TFLOAT fMagSq = MagnitudeSq();
-    if (!(fMagSq <= a_fMaxLength * a_fMaxLength)) {
+    if (fMagSq > a_fMaxLength * a_fMaxLength) {
         TFLOAT fScale = a_fMaxLength / fn_7F1E897C(fMagSq);
         x *= fScale;
         y *= fScale;
@@ -289,7 +289,7 @@ void TVector4::ClampLength(TFLOAT a_fMaxLength)
 void TVector4::ClampLengthXZ(TFLOAT a_fMaxLength)
 {
     TFLOAT fMagSq = MagnitudeSqXZ();
-    if (!(fMagSq <= a_fMaxLength * a_fMaxLength)) {
+    if (fMagSq > a_fMaxLength * a_fMaxLength) {
         TFLOAT fScale = a_fMaxLength / fn_7F1E897C(fMagSq);
         x *= fScale;
         z *= fScale;

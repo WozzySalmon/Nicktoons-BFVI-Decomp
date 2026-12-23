@@ -59,7 +59,7 @@ public:
     {
         m_pManager->Stop();
         m_pManager->Play(m_iTrack);
-        if (!(m_fDuration > 0.0f)) {
+        if (m_fDuration <= 0.0f) {
             m_pManager->SetVolume(1.0f);
             return;
         }
@@ -137,7 +137,7 @@ public:
     {
         if (m_pManager->IsPlaying() != 0) {
             m_pManager->SetPaused(0);
-            if (!(m_fDuration > 0.0f)) {
+            if (m_fDuration <= 0.0f) {
                 m_pManager->SetVolume(1.0f);
                 return;
             }
@@ -187,7 +187,7 @@ public:
     {
         m_pManager->Stop();
         m_pManager->PlayStreamed(m_iTrack, m_iUnk1C, m_iUnk10);
-        if (!(m_fDuration > 0.0f)) {
+        if (m_fDuration <= 0.0f) {
             m_pManager->SetVolume(1.0f);
             return;
         }
@@ -259,7 +259,7 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
         TINT iPlaying = fn_7F015D58(m_iUnk04);
         if (iPlaying == 0 && m_iUnk44 == 1) {
             TFLOAT fGap = m_fUnk14;
-            if (!(fGap < 0.0f)) {
+            if (fGap >= 0.0f) {
                 m_fUnk10 = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
                 m_iState = 2;
                 return;
@@ -272,7 +272,7 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
     }
     case 2:
         m_fUnk10 -= a_fDeltaTime;
-        if (!(m_fUnk10 > 0.0f))
+        if (m_fUnk10 <= 0.0f)
             Unk7F011FA0(m_iUnk08, 1.0f, 30.0f);
         break;
     case 0:

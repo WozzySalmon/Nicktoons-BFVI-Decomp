@@ -263,13 +263,13 @@ void TGenericParticles::InitParticles(TINT a_iStart, TINT a_iEnd, TFLOAT a_fTime
         // The particles are emitted in world space.
         TINT iNumParticles = a_iEnd - a_iStart;
         TFLOAT fStep = 1.0f / iNumParticles;
-        if (iNumParticles > 1 || !(a_fBlend < 0.0f)) {
+        if (iNumParticles > 1 || a_fBlend >= 0.0f) {
             // Spread between the last transform and this one.
             TQuaternion qRotation;
             TMatrix44::Unk7F293890(qRotation, m_oTransform);
             TFLOAT fBlend = a_fBlend;
             for (TINT i = a_iStart; i < a_iEnd; i++) {
-                if (!(a_fBlend >= 0.0f))
+                if (a_fBlend < 0.0f)
                     fBlend = (i - a_iStart) * fStep;
                 TMatrix44 oMatrix;
                 TQuaternion qBlend;
@@ -295,7 +295,7 @@ void TGenericParticles::InitParticles(TINT a_iStart, TINT a_iEnd, TFLOAT a_fTime
                     fTime = m_afLife[i] / m_afLifeLostPerSec[i];
                 } else {
                     TFLOAT fBlend;
-                    if (!(a_fBlend < 0.0f))
+                    if (a_fBlend >= 0.0f)
                         fBlend = a_fBlend;
                     else
                         fBlend = (i - a_iStart) * fStep;
@@ -513,7 +513,7 @@ void TGenericParticles::UpdateLighting()
 // The larger of two values (TMath::Max's, but not by reference).
 static inline TFLOAT MaxValue(TFLOAT a_fA, TFLOAT a_fB)
 {
-    if (!(a_fA >= a_fB))
+    if (a_fA < a_fB)
         a_fA = a_fB;
     return a_fA;
 }
@@ -538,7 +538,7 @@ TBOOL TGenericParticles::Update(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < iNumParticles; i++)
         m_afLife[i] += m_afLifeLostPerSec[i] * a_fDeltaTime;
     for (TINT i = 0; i < iNumParticles; i++) {
-        if (!(m_afLife[i] <= 1.0f)) {
+        if (m_afLife[i] > 1.0f) {
             if (!HasFlag(FLAGS_REEMIT))
                 continue;
             // Emitted again, with the time it's been dead.
@@ -549,7 +549,7 @@ TBOOL TGenericParticles::Update(TFLOAT a_fDeltaTime)
     if (!HasFlag(FLAGS_REEMIT)) {
         for (TINT i = iNumParticles; i < m_iNumParticles; i++) {
             m_afLife[i] += m_afLifeLostPerSec[i] * a_fDeltaTime;
-            if (!(m_afLife[i] > 1.0f))
+            if (m_afLife[i] <= 1.0f)
                 bDead = TFALSE;
         }
     }
@@ -570,17 +570,17 @@ TBOOL TGenericParticles::Update(TFLOAT a_fDeltaTime)
             TVector4 vDiff;
             for (TINT i = 0; i < m_iNumRenderingParticles; i++) {
                 vDiff.Substract(m_avPosition[i], m_oBoundingSphere);
-                if (!(vDiff.x >= vMin.x))
+                if (vDiff.x < vMin.x)
                     vMin.x = vDiff.x;
-                else if (!(vDiff.x <= vMax.x))
+                else if (vDiff.x > vMax.x)
                     vMax.x = vDiff.x;
-                if (!(vDiff.y >= vMin.y))
+                if (vDiff.y < vMin.y)
                     vMin.y = vDiff.y;
-                else if (!(vDiff.y <= vMax.y))
+                else if (vDiff.y > vMax.y)
                     vMax.y = vDiff.y;
-                if (!(vDiff.z >= vMin.z))
+                if (vDiff.z < vMin.z)
                     vMin.z = vDiff.z;
-                else if (!(vDiff.z <= vMax.z))
+                else if (vDiff.z > vMax.z)
                     vMax.z = vDiff.z;
             }
             vMin.Abs4();
@@ -826,7 +826,7 @@ void TGenericParticles::RenderVertsRibbon(t_SetVertsFn a_fnSetPosition, t_SetVer
         TFLOAT fMinLife = m_afLife[auiSorted[i]];
         for (TINT j = i + 1; j < m_iNumRenderingParticles; j++) {
             TFLOAT fLife = m_afLife[auiSorted[j]];
-            if (!(fLife >= fMinLife)) {
+            if (fLife < fMinLife) {
                 TUINT8 uiTemp = auiSorted[i];
                 auiSorted[i] = auiSorted[j];
                 auiSorted[j] = uiTemp;
@@ -922,7 +922,7 @@ void TGenericParticles::RenderVertsMesh()
     for (TINT i = 0; i < m_iNumRenderingParticles; i++) {
         TVector4 &rTranslation = oParticle.AsBasisVector4(BASISVECTOR_TRANSLATION);
         rTranslation = m_avPosition[i];
-        if (!(m_avVelocity[i].MagnitudeSq() >= 0.01f)) {
+        if (m_avVelocity[i].MagnitudeSq() < 0.01f) {
             oParticle = TMatrix44::IDENTITY;
         } else {
             // Forward against the velocity.

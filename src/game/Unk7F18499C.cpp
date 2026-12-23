@@ -33,11 +33,11 @@ void TUnk7F2B3F60::Unk7F184A74()
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
     TFLOAT fNear;
     TFLOAT fFar;
-    if (!(rViewportParams.fMinZ <= 0.0f))
+    if (rViewportParams.fMinZ > 0.0f)
         fNear = oProjParams.m_fNearClip * rViewportParams.fMinZ;
     else
         fNear = oProjParams.m_fNearClip;
-    if (!(rViewportParams.fMaxZ <= 0.0f))
+    if (rViewportParams.fMaxZ > 0.0f)
         fFar = oProjParams.m_fFarClip * rViewportParams.fMaxZ;
     else
         fFar = oProjParams.m_fFarClip;

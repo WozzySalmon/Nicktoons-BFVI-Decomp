@@ -47,7 +47,7 @@ static TSTRIPPED TFLOAT AAIJumpTrajectory_StrippedConstructor(TFLOAT a_fUnk)
 {
     if (a_fUnk == 0.0f)
         return 1.0f;
-    return a_fUnk == -1.0f ? -1.0f : a_fUnk;
+    return a_fUnk == -1.0f ? a_fUnk : -1.0f;
 }
 
 static TSTRIPPED TFLOAT AAIJumpTrajectory_StrippedCreate(TFLOAT a_fUnk)
@@ -87,7 +87,7 @@ TBOOL AAIJumpTrajectory::CheckSingleJump(const TVector4 &a_rvStart, const TVecto
     TFLOAT fFallTime = Unk7F1E897C(2.0f * (a_rvStart.y + fJumpHeight - a_rvGoal.y) / a_fGravity);
     TFLOAT fMoveTime = a_fDistance / a_fSpeed;
     TFLOAT fTotalTime = a_fJumpSpeed / a_fGravity + fFallTime;
-    if (!(fMoveTime <= fTotalTime))
+    if (fMoveTime > fTotalTime)
         return TFALSE;
 
     m_oTrajectory.m_fTotalTime = fTotalTime;
@@ -140,7 +140,7 @@ TBOOL AAIJumpTrajectory::CheckDoubleJump(const TVector4 &a_rvStart, const TVecto
 
     TFLOAT fMoveTime = a_fDistance * 0.5f / a_fSpeed;
     TFLOAT fJumpTime = a_fJumpSpeed / a_fGravity;
-    if (!(fMoveTime <= fJumpTime + Unk7F1E897C(2.0f * (a_rvStart.y + fJumpHeight - vMiddle.y) / a_fGravity)))
+    if (fMoveTime > fJumpTime + Unk7F1E897C(2.0f * (a_rvStart.y + fJumpHeight - vMiddle.y) / a_fGravity))
         return TFALSE;
 
     m_oTrajectory.m_fSecondJumpSpeed = a_fJumpSpeed;
@@ -213,20 +213,20 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
     m_oTrajectory.m_fSecondJumpTime = -1.0f;
 
     if (a_pObstruction != TNULL)
-        Unk7F14CD74(s_pHitsPool, a_pOwner, a_vStart, a_vGoal, a_uiFlags, fJumpSpeed * (fJumpSpeed * 0.5f) / fGravity);
+        Unk7F14CD74(s_pHitsPool, a_pOwner, a_vStart, a_vGoal, a_uiFlags, 0.5f * fJumpSpeed * fJumpSpeed / fGravity);
 
     // The heights above the lower end.
     a_vStart.y = -a_vStart.y;
     a_vGoal.y = -a_vGoal.y;
     TFLOAT fLowest = a_vGoal.y;
-    if (!(fLowest <= a_vStart.y))
+    if (fLowest > a_vStart.y)
         fLowest = a_vStart.y;
     a_vStart.y -= fLowest;
     a_vGoal.y -= fLowest;
 
     if (m_oTrajectory.m_eJumpType == JUMPTYPE_None) {
         if (a_eJumpType == JUMPTYPE_Auto)
-            m_oTrajectory.m_eJumpType = !(a_vStart.y < a_vGoal.y) ? JUMPTYPE_JumpAndMove : JUMPTYPE_JumpThenMove;
+            m_oTrajectory.m_eJumpType = a_vStart.y >= a_vGoal.y ? JUMPTYPE_JumpAndMove : JUMPTYPE_JumpThenMove;
         else
             m_oTrajectory.m_eJumpType = a_eJumpType;
     }
@@ -246,7 +246,7 @@ TBOOL AAIJumpTrajectory::Update(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime * m_fTimeScale;
 
     // The second jump starts from where the first one is.
-    if (m_oTrajectory.m_fSecondJumpTime != -1.0f && !(m_fTime < m_oTrajectory.m_fSecondJumpTime)) {
+    if (m_oTrajectory.m_fSecondJumpTime != -1.0f && m_fTime >= m_oTrajectory.m_fSecondJumpTime) {
         GetPosition(m_oTrajectory.m_vStart, m_oTrajectory.m_fSecondJumpTime - m_fTime);
         m_oTrajectory.m_vVelocity =
             m_oTrajectory.m_vVelocity + m_oTrajectory.m_vAcceleration * 2.0f * m_oTrajectory.m_fSecondJumpTime;
@@ -260,7 +260,7 @@ TBOOL AAIJumpTrajectory::Update(TFLOAT a_fDeltaTime)
     }
 
     // The horizontal move stops or starts.
-    if (m_oTrajectory.m_fHorizontalTime != -1.0f && !(m_fTime < m_oTrajectory.m_fHorizontalTime)) {
+    if (m_oTrajectory.m_fHorizontalTime != -1.0f && m_fTime >= m_oTrajectory.m_fHorizontalTime) {
         GetPosition(m_oTrajectory.m_vStart, m_oTrajectory.m_fHorizontalTime - m_fTime);
         m_oTrajectory.m_vVelocity =
             m_oTrajectory.m_vVelocity + m_oTrajectory.m_vAcceleration * 2.0f * m_oTrajectory.m_fHorizontalTime;
@@ -284,7 +284,7 @@ TBOOL AAIJumpTrajectory::Update(TFLOAT a_fDeltaTime)
 void AAIJumpTrajectory::GetPosition(TVector4 &a_rvPosition, TFLOAT a_fTime)
 {
     TFLOAT fTime = m_fTime + a_fTime;
-    if (!(fTime <= m_oTrajectory.m_fTotalTime))
+    if (fTime > m_oTrajectory.m_fTotalTime)
         fTime = m_oTrajectory.m_fTotalTime;
     a_rvPosition = m_oTrajectory.m_vAcceleration * (fTime * fTime) + m_oTrajectory.m_vVelocity * fTime + m_oTrajectory.m_vStart;
 }
@@ -341,32 +341,30 @@ TBOOL AAIJumpTrajectory::CheckFullJumpCollision(TUINT a_uiFlags, APathfindingCom
     TVector4 vDirection;
     TVector4 vNormal;
     TFLOAT fStep = 0.1f;
-    if (!(m_fTime > m_oTrajectory.m_fTotalTime)) {
-        do {
-            Update(fStep);
-            GetPosition(vPosition, 0.0f);
-            vPosition.y -= rcHalfSize.y;
-            vDirection = vPosition - vPrevious;
-            TFLOAT fDistance = vDirection.Magnitude();
-            TFLOAT fLength = fDistance;
-            if (fLength <= g_fEpsilon)
-                break;
+    while (m_fTime <= m_oTrajectory.m_fTotalTime) {
+        Update(fStep);
+        GetPosition(vPosition, 0.0f);
+        vPosition.y -= rcHalfSize.y;
+        vDirection = vPosition - vPrevious;
+        TFLOAT fDistance = vDirection.Magnitude();
+        TFLOAT fLength = fDistance;
+        if (fLength <= g_fEpsilon)
+            break;
 
-            vDirection /= fLength;
-            TFLOAT fUnk;
-            TUnk7F082750 *pHit = fn_7F07BB60(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
-                                             a_uiFlags, fUnk);
+        vDirection /= fLength;
+        TFLOAT fUnk;
+        TUnk7F082750 *pHit = fn_7F07BB60(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
+                                         a_uiFlags, fUnk);
 
-            // Only landing at the end of the jump on standable ground is fine.
-            if (pHit != TNULL && (m_fTime < m_oTrajectory.m_fTotalTime * 0.98f || fDistance <= fLength * 0.5f ||
-                                  !TUnk7F0BE9A4::Unk7F0C1964(pHit, TVector4::VEC_ZERO))) {
-                a_pObstruction->m_pObject = pHit;
-                a_pObstruction->m_vNormal = vNormal;
-                return TFALSE;
-            }
+        // Only landing at the end of the jump on standable ground is fine.
+        if (pHit != TNULL && (m_fTime < m_oTrajectory.m_fTotalTime * 0.98f || fDistance <= fLength * 0.5f ||
+                              !TUnk7F0BE9A4::Unk7F0C1964(pHit, TVector4::VEC_ZERO))) {
+            a_pObstruction->m_pObject = pHit;
+            a_pObstruction->m_vNormal = vNormal;
+            return TFALSE;
+        }
 
-            vPrevious = vPosition;
-        } while (m_fTime <= m_oTrajectory.m_fTotalTime);
+        vPrevious = vPosition;
     }
 
     m_oTrajectory = oSaved;

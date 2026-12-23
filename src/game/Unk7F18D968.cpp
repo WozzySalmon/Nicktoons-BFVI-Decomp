@@ -48,13 +48,13 @@ void TUnk7F18D968::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
         TFLOAT fMaxY = lbl_80136CCC;
         TVector2 *pPoint = m_pPoints;
         for (TINT i = 0; i < m_iNumPoints; i++) {
-            if (!(fMinX <= pPoint->x))
+            if (fMinX > pPoint->x)
                 fMinX = pPoint->x;
-            if (!(fMaxX >= pPoint->x))
+            if (fMaxX < pPoint->x)
                 fMaxX = pPoint->x;
-            if (!(fMinY <= pPoint->y))
+            if (fMinY > pPoint->y)
                 fMinY = pPoint->y;
-            if (!(fMaxY >= pPoint->y))
+            if (fMaxY < pPoint->y)
                 fMaxY = pPoint->y;
             pPoint++;
         }

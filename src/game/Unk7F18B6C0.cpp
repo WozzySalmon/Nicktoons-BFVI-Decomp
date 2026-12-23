@@ -58,21 +58,19 @@ void TUnk7F18B6C0::Unk7F18B7F4(TFLOAT a_fDeltaTime)
         m_fTime += a_fDeltaTime;
         TInputGCDeviceController::MotorCommand *pStep = m_pSteps + m_iStep;
         if (pStep) {
-            if (!(pStep->m_fTime > m_fTime)) {
-                do {
-                    m_pController->SetMotor(*pStep);
-                    m_iStep++;
-                    if (m_iStep < m_iNumSteps) {
-                        pStep++;
-                    } else {
-                        m_pSteps = TNULL;
-                        m_iNumSteps = 0;
-                        m_iStep = 0;
-                        pStep = TNULL;
-                    }
-                    if (pStep == TNULL)
-                        break;
-                } while (pStep->m_fTime <= m_fTime);
+            while (pStep->m_fTime <= m_fTime) {
+                m_pController->SetMotor(*pStep);
+                m_iStep++;
+                if (m_iStep < m_iNumSteps) {
+                    pStep++;
+                } else {
+                    m_pSteps = TNULL;
+                    m_iNumSteps = 0;
+                    m_iStep = 0;
+                    pStep = TNULL;
+                }
+                if (pStep == TNULL)
+                    break;
             }
         }
     }

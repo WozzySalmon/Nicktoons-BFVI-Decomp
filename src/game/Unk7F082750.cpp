@@ -90,7 +90,7 @@ TBOOL TUnk7F082750::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius, con
     apVertices[2] = &aCorners[C];                                                                      \
     oPlane.Unk7F2948EC(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
     if (TMath::SweptSphereVsTriangle(a_rCenter, a_fRadius, a_rDirection, apVertices, fDistance, oPlane, vNormal) && \
-        !(fDistance > *a_pDistance)) {                                                                \
+        fDistance <= *a_pDistance) {                                                                \
         fNearest = fDistance;                                                                          \
         bHit = TTRUE;                                                                                  \
         SetNormal(*a_pOut, oPlane.AsVector4());                                                        \
@@ -187,19 +187,19 @@ TBOOL TUnk7F082750::Unk7F083A34(const TVector4 &a_rSphere, const TVector4 &a_rCe
     TFLOAT fDY = fY - a_rHalf.y;
     TFLOAT fDZ = fZ - a_rHalf.z;
     TFLOAT fRadius = a_rSphere.w;
-    if (!(fX > a_rHalf.x)) {
-        if (!(fY > a_rHalf.y)) {
-            if (!(fZ > a_rHalf.z))
+    if (fX <= a_rHalf.x) {
+        if (fY <= a_rHalf.y) {
+            if (fZ <= a_rHalf.z)
                 return TTRUE;
             return fDZ <= fRadius;
         } else {
-            if (!(fZ > a_rHalf.z))
+            if (fZ <= a_rHalf.z)
                 return fDY <= fRadius;
             return fDY * fDY + fDZ * fDZ <= fRadius * fRadius;
         }
     } else {
-        if (!(fY > a_rHalf.y)) {
-            if (!(fZ > a_rHalf.z))
+        if (fY <= a_rHalf.y) {
+            if (fZ <= a_rHalf.z)
                 return fDX <= fRadius;
             return fDX * fDX + fDZ * fDZ <= fRadius * fRadius;
         } else {

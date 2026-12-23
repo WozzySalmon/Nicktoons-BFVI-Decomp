@@ -150,7 +150,7 @@ void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
     UpdateColours();
     HandleInput(a_fDeltaTime);
     lbl_801350CC += a_fDeltaTime;
-    if (!(lbl_801350CC < 0.5f)) {
+    if (lbl_801350CC >= 0.5f) {
         lbl_801350CC -= 0.5f;
         TStringManager::String16Format(m_aRows[ROW_MEMORY].m_wszBuffer, 120, TS16_LITERAL("\000M\000e\000m\000o\000r\000y\000 \000L\000e\000f\000t\000 \000(\000K\000B\000)\000:\000 \000%\000.\0003\000f\000"), fn_7F013B50() * 0.001f);
         m_aRows[ROW_MEMORY].m_oText.SetText(m_aRows[ROW_MEMORY].m_wszBuffer);
@@ -265,9 +265,9 @@ void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
     TUnk80135098 *pInput = lbl_80135098;
     if (pInput->Unk7F00A960(5) == 1) {
         if (bStep == TTRUE) {
-            if (!(m_fHeldTime < 2.5f))
+            if (m_fHeldTime >= 2.5f)
                 a_riValue += 25;
-            else if (!(m_fHeldTime < 1.0f))
+            else if (m_fHeldTime >= 1.0f)
                 a_riValue += 10;
             else
                 a_riValue += 1;
@@ -275,9 +275,9 @@ void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
         m_fHeldTime += a_fDeltaTime;
     } else if (pInput->Unk7F00A960(4) == 1) {
         if (bStep == TTRUE) {
-            if (!(m_fHeldTime < 2.5f))
+            if (m_fHeldTime >= 2.5f)
                 a_riValue -= 25;
-            else if (!(m_fHeldTime < 1.0f))
+            else if (m_fHeldTime >= 1.0f)
                 a_riValue -= 10;
             else
                 a_riValue -= 1;

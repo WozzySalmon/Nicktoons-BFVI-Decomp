@@ -381,11 +381,11 @@ void TParticleSystem::Render()
             continue;
         }
         TFLOAT fLOD = 1.0f - TVector4::DistanceSq(vCamera, pParticles->m_oBoundingSphere) * pParticles->m_fLODDistanceScale;
-        if (!(fLOD >= 0.0f)) {
+        if (fLOD < 0.0f) {
             iNumParticles = 0;
         } else {
             TFLOAT fRange = pParticles->GetMaxNumParticles() - pParticles->m_iMinNumParticles;
-            if (!(fLOD < fLODStart))
+            if (fLOD >= fLODStart)
                 fLOD = 1.0f;
             else
                 fLOD *= fInvLODStart;

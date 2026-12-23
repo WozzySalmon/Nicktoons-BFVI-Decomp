@@ -178,7 +178,7 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
     TFLOAT fFarthest = 0.0f;
     for (TINT i = 0; i < 4; i++)
         fFarthest = TMath::Max(pCamera->m_aViewPlanes[i].GetDistance(a_pEntity->GetPosition()), fFarthest);
-    if (!(fFarthest <= pBehaviour->Unk7F16609C()))
+    if (fFarthest > pBehaviour->Unk7F16609C())
         return pBehaviour->Unk7F165FE4() ? 1 : 2;
     return 0;
 }

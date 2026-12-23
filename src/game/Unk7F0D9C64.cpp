@@ -276,7 +276,7 @@ TBOOL ASandGrunt::Unk7F0DA270() {
         return TTRUE;
     TINT iState = m_iState;
     TFLOAT fUnk;
-    if (!(Unk7F162694(Unk7F0CC400(), iState) <= 0.0f))
+    if (Unk7F162694(Unk7F0CC400(), iState) > 0.0f)
         fUnk = Unk7F162694(Unk7F0CC400(), iState);
     else
         fUnk = Unk7F162534(Unk7F0CC3F8(), iState);
@@ -340,7 +340,7 @@ TBOOL ASandGrunt::Unk7F0DA374() {
         {
             TINT iState = m_iState;
             TFLOAT fUnk;
-            if (!(Unk7F162694(Unk7F0CC400(), iState) <= 0.0f))
+            if (Unk7F162694(Unk7F0CC400(), iState) > 0.0f)
                 fUnk = Unk7F162694(Unk7F0CC400(), iState);
             else
                 fUnk = Unk7F162534(Unk7F0CC3F8(), iState);
@@ -353,7 +353,7 @@ TBOOL ASandGrunt::Unk7F0DA374() {
             break;
         {
             TFLOAT fUnk;
-            if (!(Unk7F162694(Unk7F0CC400(), m_iState) <= 0.0f))
+            if (Unk7F162694(Unk7F0CC400(), m_iState) > 0.0f)
                 fUnk = Unk7F162694(Unk7F0CC400(), m_iState);
             else
                 fUnk = Unk7F162534(Unk7F0CC3F8(), m_iState);

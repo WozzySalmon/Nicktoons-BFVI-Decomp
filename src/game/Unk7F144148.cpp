@@ -77,7 +77,7 @@ void AAmbientLight::Unk37(ABaseEntity *a_pEntity)
     TFLOAT fRadiusSq = m_fUnk68 * m_fUnk68;
     AModelInstance *pModel = ((TUnkModelComponent *)a_pEntity->Unk7F0C2918())->m_pModel;
     TFLOAT fDistanceSq = TVector4::DistanceSq(m_oMatrix.GetTranslation(), rcPosition);
-    if (!(fDistanceSq <= fRadiusSq)) {
+    if (fDistanceSq > fRadiusSq) {
         pModel->Unk7F027010(TFALSE);
     } else {
         TUINT8 uiR;

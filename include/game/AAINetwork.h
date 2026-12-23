@@ -73,7 +73,7 @@ public:
             TFLOAT fDiff = a_rcVal1.m_fDistSq - a_rcVal2.m_fDistSq;
             if (fDiff > 0.0f)
                 return 1;
-            if (!(fDiff >= 0.0f))
+            if (fDiff < 0.0f)
                 return -1;
             return 0;
         }

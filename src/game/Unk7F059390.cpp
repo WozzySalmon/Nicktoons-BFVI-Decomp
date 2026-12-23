@@ -81,7 +81,7 @@ void ABonusLevelFailMenuState::OnInsertion()
     TFLOAT fTextHeight;
     m_oText.Unk7F18E044(&fTextWidth, &fTextHeight);
     TFLOAT fNewWidth = fWidth;
-    if (!(fTextWidth <= fWidth - pBox->m_fUnk0C))
+    if (fTextWidth > fWidth - pBox->m_fUnk0C)
         fNewWidth = fTextWidth + pBox->m_fUnk0C;
     m_oUnk2C.Unk7F0745FC(fNewWidth, fHeight);
     ABaseMenuState::OnInsertion();

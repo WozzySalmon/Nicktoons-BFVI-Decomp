@@ -42,7 +42,7 @@ codegen discrepancy appears.
 `configure.py` passes `-O2 -fno-weak -frepo -fno-implicit-inline-templates` for
 game code, carried over from *Nicktoons Unite!* (same studio, engine, and `libsn` 58):
 
-- **Optimization:** `-O2`.
+- **Optimization:** `-O2 -ffast-math`.
 - **`-fno-weak`:** needed so vtables go to `.rodata` instead of `.gnu.linkonce.d.*`.
 - **`-frepo`:** template repository handled via `tools/prodg_cc.py` (use
   `cflags_game_norepo` only when a unit's template static data members are
@@ -52,18 +52,21 @@ game code, carried over from *Nicktoons Unite!* (same studio, engine, and `libsn
 - **Small data:** ProDG's default 8-byte threshold (`r13` reaches `.sdata`,
   `.sbss`, and `.sdata2`).
 - **RTTI:** off (ProDG default; vtable slot 0 is empty).
-- **`-ffast-math`:** some files in *Nicktoons Unite!* used `-ffast-math`
-  (`cflags_game_fastmath`). Only give a unit `cflags_game_fastmath` when the
-  original shows a code shape that plain `-O2` cannot produce (such as an
-  outright reversed float loop test: top `cror`+`bso`, bottom `blt`/`bgt`), its
-  functions match with it, and no matching function breaks. Here: the TSkeleton
-  file (`game/Unk7F179638`), as in Unite (`TAnimation::UpdateTime`'s threaded
-  float tests need it), and AFXCompositionInstance (`game/Unk7F0933C8`:
-  `Update`'s command loop has that reversed test; the other 11 functions match
-  with and without it), and the entities' octree (`game/Unk7F0C7868`: `Init`'s
-  first size loop has the reversed test, and with the flag every plain `<`/`>`
-  in the file gives the original's `cror`+`bso`). `tools/fpbranches.py`-style
-  sign to look for: a file whose compares only match written as `!(a >= b)`.
+- **`-ffast-math`:** the whole game was built with it. The evidence:
+  - The original never branches with `bge`/`ble`/`bns` after `fcmpu`. Plain
+    `-O2` gives those for every `a < b` or `a > b`; with the flag the same
+    source gives the original's `cror`+`bso`.
+  - Float `while` loops test the exact reverse at the top (`cror`+`bso`) of what
+    they test at the bottom (`blt`/`bgt`). Only the flag can do that
+    (`game/Unk7F0C7868`, `game/Unk7F0933C8`, `game/Unk7F179638`, ...).
+  - `fB * fB - 4.0f * fA * fC` in `TMath::SphereVsLine` and
+    `0.5f * fSpeed * fSpeed / fGravity` in `AAIJumpTrajectory::CheckValidJump`
+    match only with the flag: it moves the constants of a product around.
+  - No matched function in the game contradicts it: over 7,600 match with it.
+
+  So write float code the natural way: `a < b` (never `!(a >= b)`), plain
+  `while` loops, textbook formulas. Advice in `docs/prodg/` to write
+  `!(a >= b)` is from before this was known.
 - **Pass-switch flags (`-fno-*`) are not evidence:** never use per-unit
   `-fno-rerun-loop-opt`, `-fno-sched-interblock`, etc. to force a match.
 

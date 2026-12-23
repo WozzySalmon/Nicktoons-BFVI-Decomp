@@ -413,7 +413,7 @@ void TMatrix44::TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMa
 void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 {
     TFLOAT fTrace = a_rcMatrix.m_f11 + a_rcMatrix.m_f22 + a_rcMatrix.m_f33;
-    if (!(fTrace <= 0.0f)) {
+    if (fTrace > 0.0f) {
         TFLOAT fRoot = fn_7F1E897C(fTrace + 1.0f) * 0.5f;
         a_rOut.w = fRoot;
         TFLOAT fScale = 0.25f / fRoot;
@@ -425,8 +425,8 @@ void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 
     TFLOAT fRoot;
     TFLOAT fScale;
-    if (!(a_rcMatrix.m_f22 <= a_rcMatrix.m_f11)) {
-        if (!(a_rcMatrix.m_f33 <= a_rcMatrix.m_f22)) {
+    if (a_rcMatrix.m_f22 > a_rcMatrix.m_f11) {
+        if (a_rcMatrix.m_f33 > a_rcMatrix.m_f22) {
         caseZ:
             fRoot = fn_7F1E897C(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
             a_rOut.z = fRoot;

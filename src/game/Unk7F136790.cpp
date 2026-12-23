@@ -95,7 +95,7 @@ void APropGenerator::Unk7F136998(void *a_pProps)
         m_oUnk250.Initialize(pStr);
     m_iUnk324 = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(pStr));
     pProps->Unk7F0C8E44(&m_fUnk168, "DelayRespawn");
-    if (!(m_fUnk168 >= 0.0f))
+    if (m_fUnk168 < 0.0f)
         m_iUnk144 = 0;
     pProps->Unk7F0C8E44(&m_fUnk170, "MissileVelocity");
     pProps->Unk7F0C8E44(&m_fUnk174, "MissileMass");

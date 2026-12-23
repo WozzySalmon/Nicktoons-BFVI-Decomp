@@ -94,12 +94,12 @@ void ACountdownState::OnInsertion()
 TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_fTime -= a_fDeltaTime;
-    if (!(m_fTime >= -1.0f))
+    if (m_fTime < -1.0f)
         return TTRUE;
 
     TUnk7F0492D8Data *pData = lbl_80135224->m_pUnk58;
     TINT iCount = fn_7F169F80(m_fTime + 1.0f);
-    if (!(pData->m_f8D0 >= (TFLOAT)iCount - m_fTime)) {
+    if (pData->m_f8D0 < (TFLOAT)iCount - m_fTime) {
         if (m_iState == 1) {
             ((TUnk7F06F378 *)GetUnk40().m_aUnk80)->Unk7F06F528();
             GetUnk40().Unk7F071E7C(1);

@@ -136,7 +136,7 @@ TBOOL AProp::Unk7F0CB23C(TINT a_iAnim)
 {
     TModelAnimInterface *pInterface = Unk7F0C2918()->m_pModelInstance->m_pUnk48;
     TAnimation *pAnimation = pInterface->Unk7F0286CC(a_iAnim);
-    if (pAnimation && !(pAnimation->m_fTotalTime < pAnimation->GetDuration())) {
+    if (pAnimation && pAnimation->m_fTotalTime >= pAnimation->GetDuration()) {
         pInterface->Unk7F028674(a_iAnim, 0.15f);
         return TTRUE;
     }
@@ -151,7 +151,7 @@ void AProp::Unk7F0CB2E0()
 TAnimation *AProp::Unk7F0CB328()
 {
     TAnimation *pAnimation = Unk7F0C2918()->m_pModelInstance->m_pUnk48->Unk7F0286CC(m_iUnk134);
-    if (pAnimation && !(pAnimation->m_fTotalTime <= 0.0f) && pAnimation->m_fTotalTime < pAnimation->GetSequencePtr()->GetDuration())
+    if (pAnimation && pAnimation->m_fTotalTime > 0.0f && pAnimation->m_fTotalTime < pAnimation->GetSequencePtr()->GetDuration())
         return pAnimation;
     return TNULL;
 }

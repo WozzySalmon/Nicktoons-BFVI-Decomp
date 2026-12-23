@@ -32,7 +32,7 @@ static TBOOL SphereVsAABB(const TVector4 &a_rcCentre, TFLOAT a_fRadius, const TV
 {
     if (a_rcCentre.x + a_fRadius < a_rcMin.x || a_rcCentre.y + a_fRadius < a_rcMin.y ||
         a_rcCentre.z + a_fRadius < a_rcMin.z || a_rcCentre.x - a_fRadius > a_rcMax.x ||
-        a_rcCentre.y - a_fRadius > a_rcMax.y || !(a_rcCentre.z - a_fRadius <= a_rcMax.z))
+        a_rcCentre.y - a_fRadius > a_rcMax.y || a_rcCentre.z - a_fRadius > a_rcMax.z)
         return TFALSE;
     return TTRUE;
 }
@@ -137,7 +137,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
                     fBest = a_rfDistance;
                     a_rvNormal = vNormal;
                     pResult = pObject;
-                    if (!(a_rfStep <= 0.0f))
+                    if (a_rfStep > 0.0f)
                         fBestStep = a_rfStep;
                     if (fBest > 0.0f)
                         continue;
@@ -178,7 +178,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
                     fBest = a_rfDistance;
                     a_rvNormal = vNormal;
                     pResult = pObject;
-                    if (!(a_rfStep <= 0.0f))
+                    if (a_rfStep > 0.0f)
                         fBestStep = a_rfStep;
                     if (fBest <= 0.0f) {
                         a_rfDistance = 0.0f;
@@ -190,7 +190,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
     }
     if (a_pFunctor) {
         for (TUINT i = 0; i < oNonSolid.Count(); i++) {
-            if (!(oNonSolid.AtUnsafe(i).m_fDistance > fBest))
+            if (oNonSolid.AtUnsafe(i).m_fDistance <= fBest)
                 a_pFunctor->HitNonSolidObject(oNonSolid.AtUnsafe(i).m_pObject);
         }
     }
@@ -286,7 +286,7 @@ TBOOL TUnk7F07DB04::Unk7F07CE90(TFLOAT &a_rfDistance, TUnk7F082750 *a_pIgnore, c
         TUnk7F081930Items oHits;
         TUnk7F082750 *pHit = GetSingleton()->Unk7F07C9F4(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 10,
                                                          -0xB1, 0x27);
-        if (pHit && (TUINT)(pHit->m_iType - 1) <= 1 && !(a_rfDistance < 0.0f)) {
+        if (pHit && (TUINT)(pHit->m_iType - 1) <= 1 && a_rfDistance >= 0.0f) {
             a_rvGround = a_rcStart + TVector4::VEC_POSY * a_rfDistance;
             a_rvNormal = TVector4::VEC_NEGY;
             return TTRUE;
@@ -317,7 +317,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector
                                         TUnk7F082750 *a_pIgnore, ACollisionFunctor *a_pFilter, TINT a_iUnk, TINT a_iMask,
                                         TINT a_iUnk2)
 {
-    if (!(a_rfDistance > 0.0f))
+    if (a_rfDistance <= 0.0f)
         return TNULL;
     TFLOAT fBest = a_rfDistance;
     TUnk7F082750 *pResult = TNULL;
@@ -466,7 +466,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRad
     }
     if (a_pFunctor) {
         for (TUINT i = 0; i < oNonSolid.Count(); i++) {
-            if (!(oNonSolid.AtUnsafe(i).m_fDistance > fBest))
+            if (oNonSolid.AtUnsafe(i).m_fDistance <= fBest)
                 a_pFunctor->HitNonSolidObject(oNonSolid.AtUnsafe(i).m_pObject);
         }
     }

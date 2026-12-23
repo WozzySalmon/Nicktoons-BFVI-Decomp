@@ -15,13 +15,6 @@ void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("fn_7F0C90EC");
 void fn_7F0C90CC(void *, TBOOL *, const char *) __asm__("fn_7F0C90CC");
 void fn_7F0C90AC(void *, TFLOAT *, const char *) __asm__("fn_7F0C90AC");
 
-// Which entities the search takes (its code is in game/Unk7F0C4B38.cpp).
-class TUnk7F0C726C {
-public:
-    TUnk7F0C726C() {}
-    virtual TBOOL Unk1(ABaseEntity *a_pEntity) __asm__("fn_7F0C726C");
-};
-
 TDEFINE_CLASS_NORUNTIME(ALight, ABaseEntity, 0x0, 1);
 
 ALight::ALight()

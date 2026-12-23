@@ -72,9 +72,9 @@ void APropQuicksand::Unk7F0C27F4()
 void APropQuicksand::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
     AInvisibleEntity::Unk7F0C210C(a_fDeltaTime);
-    if (m_bSolid == TTRUE && !(m_fTimeLeft <= 0.0f)) {
+    if (m_bSolid == TTRUE && m_fTimeLeft > 0.0f) {
         m_fTimeLeft -= a_fDeltaTime;
-        if (!(m_fTimeLeft > 0.0f))
+        if (m_fTimeLeft <= 0.0f)
             m_bSolid = TFALSE;
     }
 }
@@ -86,7 +86,7 @@ TINT APropQuicksand::Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
     const TVector4 &rOther = a_pEntity->m_oVec50;
     TFLOAT fX = TMath::Abs(GetPosition().x - a_pEntity->GetPosition().x);
     TFLOAT fZ = TMath::Abs(GetPosition().z - a_pEntity->GetPosition().z);
-    if (!(fX >= rSize.x - a_fScale * rOther.x) && !(fZ >= rSize.z - a_fScale * rOther.z)) {
+    if (fX < rSize.x - a_fScale * rOther.x && fZ < rSize.z - a_fScale * rOther.z) {
         Unk7F0CBAC4((ABaseEntity *)this);
         m_bSolid = TTRUE;
         m_fTimeLeft = m_fSolidTime;

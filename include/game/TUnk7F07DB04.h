@@ -7,6 +7,7 @@
 #include "game/TUnk7F082750.h"
 
 class ACollisionFunctor;
+class TUnk7F0C6D70Filter;
 
 class TUnk7F07B414;
 
@@ -34,7 +35,7 @@ struct TUnk7F07DB04BoxQuery {
     TINT m_iMask;                                     // 0x34
     TINT m_iUnk38;                                    // 0x38
     TUnk7F082750 *m_pIgnored;                         // 0x3C
-    void *m_pUnk40;                                   // 0x40
+    TUnk7F0C6D70Filter *m_pUnk40;                                   // 0x40
     TINT m_iUnk44;                                    // 0x44
     TFLOAT m_fUnk48;                                  // 0x48
     TFLOAT m_fUnk4C;                                  // 0x4C

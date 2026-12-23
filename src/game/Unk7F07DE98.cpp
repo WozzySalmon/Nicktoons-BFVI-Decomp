@@ -67,7 +67,7 @@ TUnk7F07DFF8 *lbl_801352B4 = TNULL;
 static inline TFLOAT Larger(const TFLOAT &a_rf1, const TFLOAT &a_rf2)
 {
     TFLOAT fLarger = a_rf1;
-    if (!(fLarger >= a_rf2))
+    if (fLarger < a_rf2)
         fLarger = a_rf2;
     return fLarger;
 }
@@ -89,7 +89,7 @@ struct TUnk7F07F25CSort {
     {
         if (a_rcRecord2.m_fUnk20 < a_rcRecord1.m_fUnk20)
             return 1;
-        if (!(a_rcRecord2.m_fUnk20 <= a_rcRecord1.m_fUnk20))
+        if (a_rcRecord2.m_fUnk20 > a_rcRecord1.m_fUnk20)
             return -1;
         return 0;
     }
@@ -313,7 +313,7 @@ TBOOL TUnk7F07E208::Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
         rMatrix.TransformVector(vCenter);
         TFLOAT fNear;
         TFLOAT fFar;
-        if (!TMath::RayVsCircle3D(a_rcOrigin, a_rcDirection, vCenter, m_fRadius, fNear, fFar) || !(fNear <= a_rfDistance))
+        if (!TMath::RayVsCircle3D(a_rcOrigin, a_rcDirection, vCenter, m_fRadius, fNear, fFar) || fNear > a_rfDistance)
             return TFALSE;
     }
 
@@ -337,7 +337,7 @@ TBOOL TUnk7F07E208::Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
         TINT i;
         for (i = 0; i < iNumHits; i++) {
             const Opcode::CollisionFace *pFace = &lbl_801352B4->m_oFaces.GetFaces()[i];
-            if (!(pFace->mDistance >= fBest)) {
+            if (pFace->mDistance < fBest) {
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
                 TBOOL bMatch = (rGroup.uiUnk3 & a_uiMask) != 0;
@@ -350,7 +350,7 @@ TBOOL TUnk7F07E208::Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
         if (iBest != -1) {
             if (a_pHits) {
                 for (TINT j = 0; j < a_pHits->Size(); j++) {
-                    if (!(a_pHits->m_aItems[j].m_fDistance <= fBest))
+                    if (a_pHits->m_aItems[j].m_fDistance > fBest)
                         a_pHits->Erase(TUnk7F081930Items::Iterator(a_pHits, j));
                 }
             }
@@ -394,7 +394,7 @@ TBOOL TUnk7F07E208::Unk7F07F01C(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
     rMatrix.TransformVector(vCenter);
     TFLOAT fNear;
     TFLOAT fFar;
-    if (!TMath::RayVsCircle3D(a_rcOrigin, a_rcDirection, vCenter, m_fRadius, fNear, fFar) || !(fNear <= a_rfDistance))
+    if (!TMath::RayVsCircle3D(a_rcOrigin, a_rcDirection, vCenter, m_fRadius, fNear, fFar) || fNear > a_rfDistance)
         return TFALSE;
 
     TBOOL bFound;
@@ -416,7 +416,7 @@ TBOOL TUnk7F07E208::Unk7F07F01C(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
         TINT iBest = -1;
         for (TINT i = 0; i < iNumHits; i++) {
             const Opcode::CollisionFace *pFace = &lbl_801352B4->m_oFaces.GetFaces()[i];
-            if (!(pFace->mDistance >= fBest)) {
+            if (pFace->mDistance < fBest) {
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
                 TBOOL bMatch = (rGroup.uiUnk3 & a_uiMask) != 0;
@@ -532,7 +532,7 @@ void TUnk7F07E208::Unk7F07F940(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter
     const TMatrix44 &rMatrix = a_pList->Unk7F082468(pMesh->m_iBoneID);
     TBOOL bTurned = TFALSE;
     TBOOL bMoved = rMatrix.GetTranslation().MagnitudeSq() > g_fEpsilon;
-    if (rMatrix.m_f11 < 0.99f || rMatrix.m_f22 < 0.99f || !(rMatrix.m_f33 >= 0.99f))
+    if (rMatrix.m_f11 < 0.99f || rMatrix.m_f22 < 0.99f || rMatrix.m_f33 < 0.99f)
         bTurned = TTRUE;
     TVector4 vCenter;
     TVector4 vHalfSize;
@@ -637,11 +637,11 @@ TBOOL fn_7F07FF74(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TV
     TVector4 vToPoint = a_rcPoint - a_rcStart;
     TVector4 vLine = a_rcEnd - a_rcStart;
     TFLOAT fAlong = TVector4::DotProduct3(vLine, vToPoint);
-    if (!(fAlong >= 0.0f))
+    if (fAlong < 0.0f)
         return TFALSE;
     TFLOAT fLength = vLine.Magnitude();
     fAlong /= fLength;
-    if (!(fAlong > fLength)) {
+    if (fAlong <= fLength) {
         vLine.Divide(fLength);
         TVector4 vOnLine = a_rcStart + vLine * fAlong;
         a_rvOut = vOnLine;
@@ -684,11 +684,11 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
     TFLOAT fSlope2 = 0.0f;
     TBOOL bOnEdge1 = TFALSE;
     TBOOL bOnEdge2 = TFALSE;
-    if (!(a_ppVertices[1]->y >= fTop)) {
+    if (a_ppVertices[1]->y < fTop) {
         fTop = a_ppVertices[1]->y;
         iTop = 1;
     }
-    if (!(a_ppVertices[2]->y >= fTop)) {
+    if (a_ppVertices[2]->y < fTop) {
         fTop = a_ppVertices[2]->y;
         iTop = 2;
     }
@@ -727,14 +727,14 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
         TFLOAT fLength = a_rcHalfSize.MagnitudeXZ();
         fHeight = vEdge1.y;
         TFLOAT fRise = fLength * fSlope1;
-        if (!(vEdge2.y >= fHeight)) {
+        if (vEdge2.y < fHeight) {
             fRise = fLength * fSlope2;
             fHeight = vEdge2.y;
         }
-        if (!(fHeight >= fTop))
+        if (fHeight < fTop)
             fHeight = fTop;
         TFLOAT fStep = a_rcBottom.y - fHeight;
-        if (!(fStep > a_fMaxStep) && !(fRise > a_fMaxStep - fStep)) {
+        if (fStep <= a_fMaxStep && fRise <= a_fMaxStep - fStep) {
             a_rfStep = fStep - fRise + 0.05f;
             return;
         }
@@ -750,7 +750,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
     TBOOL bTurned = TFALSE;
     const TMatrix44 &rMatrix = a_pList->Unk7F082468(pMesh->m_iBoneID);
     TBOOL bMoved = rMatrix.GetTranslation().MagnitudeSq() > g_fEpsilon;
-    if (rMatrix.m_f11 < 0.99f || rMatrix.m_f22 < 0.99f || !(rMatrix.m_f33 >= 0.99f))
+    if (rMatrix.m_f11 < 0.99f || rMatrix.m_f22 < 0.99f || rMatrix.m_f33 < 0.99f)
         bTurned = TTRUE;
     a_rfStep = -1.0f;
     TMatrix44 oInverse;
@@ -838,7 +838,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
         for (TINT j = 0; j < iNumFaces; j++) {
             TUnk7F07F25CRecord &rRecord = rHits.m_aItems[j];
             TFLOAT fOldTime = a_rfTime;
-            if (fn_7F18F30C(vCenter, vHalfSize, vDirection, rRecord.m_apVertices, a_rfTime) && !(a_rfTime >= fOldTime)) {
+            if (fn_7F18F30C(vCenter, vHalfSize, vDirection, rRecord.m_apVertices, a_rfTime) && a_rfTime < fOldTime) {
                 bHit = TTRUE;
                 pBest = &rRecord;
                 if (a_rfTime < 0.0f) {
@@ -854,7 +854,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
                 a_rvNormal = pBest->m_vNormal;
             TVector4 vBottom = vCenter;
             vBottom.y += vHalfSize.y;
-            if (!(a_fMaxStep <= 0.0f))
+            if (a_fMaxStep > 0.0f)
                 fn_7F0801A0(pBest->m_apVertices, vBottom, a_fMaxStep, a_rfStep, vHalfSize);
             else
                 a_rfStep = -1.0f;
@@ -904,7 +904,7 @@ struct TUnk7F080D24Sort {
         TFLOAT fDifference = a_rcRecord1.m_fDistance - a_rcRecord2.m_fDistance;
         if (fDifference > 0.0f)
             return 1;
-        if (!(fDifference >= 0.0f))
+        if (fDifference < 0.0f)
             return -1;
         return 0;
     }
@@ -990,7 +990,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
                 continue;
             a_rfTime = fTime;
             fTime += 1.0f;
-            if (!(fTime <= a_rfTime))
+            if (fTime > a_rfTime)
                 fTime = a_rfTime;
             if (a_rfTime >= fOldTime)
                 continue;
@@ -1000,7 +1000,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             vNormal.Add(vHitNormal);
             TVector4 vPoint = vStart + vDirection * a_rfTime;
             TFLOAT fDistance = rHit.m_oPlane.GetDistance(vPoint);
-            if (!(fClosest <= fDistance))
+            if (fClosest > fDistance)
                 fClosest = fDistance;
             if (fNearest < a_rfTime)
                 continue;
@@ -1011,7 +1011,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             if (a_fMaxStep > 0.0f) {
                 fStep = (vStart.y + a_fRadius) -
                         TMath::Min(TMath::Min(rHit.m_apVertices[0]->y, rHit.m_apVertices[1]->y), rHit.m_apVertices[2]->y);
-                if (!(fStep <= a_fMaxStep))
+                if (fStep > a_fMaxStep)
                     fStep = -1.0f;
             }
         }

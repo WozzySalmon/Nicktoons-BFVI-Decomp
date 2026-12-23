@@ -73,14 +73,14 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime;
     switch (m_iState) {
     case State_FadingOut:
-        if (!(m_fTime < m_fFadeTime)) {
+        if (m_fTime >= m_fFadeTime) {
             m_iState = State_Restarting;
             m_fTime = 0.0f;
             lbl_80135304 = 3;
         }
         break;
     case State_Restarting:
-        if (!(m_fTime <= 0.55f)) {
+        if (m_fTime > 0.55f) {
             m_iState = State_Loading;
             m_fTime = 0.0f;
             if (lbl_801352EC->Unk7F08DA74() == TTRUE || lbl_801352EC->Unk7F08DA14() == TTRUE)
@@ -97,7 +97,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         break;
     case State_FadingIn:
-        if (!(m_fTime < 1.0f))
+        if (m_fTime >= 1.0f)
             m_iState = State_Done;
         break;
     case State_Done:

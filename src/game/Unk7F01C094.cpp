@@ -51,7 +51,7 @@ void TUnk7F01C094::Tick(TFLOAT a_fDeltaTime)
     TStringManager::String16Format(m_oSounds.m_wszBuffer, 0x100, TS16_LITERAL("\000S\000o\000f\000t\000 \000A\000:\000 \000%\000d\000 \000F\000M\000O\000D\000 \000A\000:\000 \000%\000d\000 \0002\000D\000:\000 \000%\000d\000 \0003\000D\000:\000 \000%\000d\000"), m_iSoftwareSounds, m_iHardwareSounds,
                                    m_iSounds2D, m_iSounds3D);
     m_oSounds.m_oText.SetText(m_oSounds.m_wszBuffer);
-    if (!(m_fMemoryTimer >= 0.0f)) {
+    if (m_fMemoryTimer < 0.0f) {
         TINT iCurrent;
         TINT iMax;
         fn_7F013B08(iCurrent, iMax);

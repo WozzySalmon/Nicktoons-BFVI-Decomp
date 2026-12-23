@@ -84,7 +84,7 @@ TBOOL AWanda::Unk7F1189B8()
 {
     TBOOL bResult = TFALSE;
     if (m_iStateC == 0 || m_iStateC == 1) {
-        if (!(m_fUnk160 >= 0.0f)) {
+        if (m_fUnk160 < 0.0f) {
             bResult = TTRUE;
         }
     }
@@ -103,7 +103,7 @@ void AWanda::Unk7F118DC8(TFLOAT a_fDelta)
             }
         }
     }
-    if (!(m_fUnk160 <= 0.0f)) {
+    if (m_fUnk160 > 0.0f) {
         m_fUnk160 -= a_fDelta;
     }
     AFairy::Unk7F0FD10C(a_fDelta);

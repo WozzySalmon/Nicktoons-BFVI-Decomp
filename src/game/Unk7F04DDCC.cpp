@@ -183,7 +183,7 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 // Starts showing the text once the timer has run out.
 TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fTimer > 0.0f)) {
+    if (m_fTimer <= 0.0f) {
         if (s_pText) {
             fn_7F06F528(&s_pText->m_oUnk78);
             s_pText->Unk7F07047C(TTRUE);
@@ -196,7 +196,7 @@ TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
 // Waits for a button or the end of the timer, then takes the text away.
 TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
 {
-    if (fn_7F00AA84(lbl_80135098) == TTRUE || !(m_fTimer >= 0.0f)) {
+    if (fn_7F00AA84(lbl_80135098) == TTRUE || m_fTimer < 0.0f) {
         TUnk7F0703CC *pText = s_pText;
         fn_7F18BD10(pText);
         pText->m_uiUnk0C = 0;

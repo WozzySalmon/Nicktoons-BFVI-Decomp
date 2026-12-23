@@ -99,7 +99,7 @@ void ASplashScreenState::OnRemoval()
 TBOOL ASplashScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_fTime += a_fDeltaTime;
-    if (!(m_fTime < 20.0f)) {
+    if (m_fTime >= 20.0f) {
         m_iNext = Next_Movie;
         return TTRUE;
     }

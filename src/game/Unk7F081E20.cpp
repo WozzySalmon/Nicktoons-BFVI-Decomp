@@ -21,7 +21,10 @@ TSTRIPPED static TFLOAT TUnk7F081F48_StrippedFloats0(TFLOAT a_fValue)
 
 TSTRIPPED static TFLOAT TUnk7F081F48_StrippedFloats1(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
 {
-    return (a_f1 + 1.0f) * a_f2 * 0.01f + (a_f3 + 0.0f) * a_f4 * 0.1f + a_f5 * 0.004f;
+    TFLOAT fSum = (a_f1 + 1.0f) * a_f2 * 0.01f;
+    if (a_f3 > 0.0f)
+        fSum += a_f4 * 0.1f + a_f5 * 0.004f;
+    return fSum;
 }
 
 TSTRIPPED static TFLOAT TUnk7F081F48_StrippedFloats2(TFLOAT a_fValue)

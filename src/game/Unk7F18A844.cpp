@@ -240,7 +240,7 @@ TINT TInputGCDeviceController::GetButtonMask(Doodad a_iDoodad) const
 
 void TInputGCDeviceController::SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown)
 {
-    if (!(a_fValue <= 0.0f))
+    if (a_fValue > 0.0f)
         PADControlMotor(m_iPort, PAD_MOTOR_RUMBLE);
     else
         PADControlMotor(m_iPort, PAD_MOTOR_STOP);

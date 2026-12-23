@@ -102,7 +102,7 @@ void APlayerBehaviour::UpdateEnvironment()
         TUnk80135580 *pSettings = lbl_80135580;
         TFLOAT fDistanceSq = TVector4::DistanceSq(vGoal, vPosition);
         TFLOAT fFar = pSettings->m_fUnk11C;
-        if (!(fDistanceSq > fFar * fFar)) {
+        if (fDistanceSq <= fFar * fFar) {
             TFLOAT fNear = pSettings->m_fUnk118 + pSettings->m_fUnk114;
             bFollow = fDistanceSq > fNear * fNear;
         }
@@ -254,11 +254,11 @@ TBOOL APlayerBehaviour::Unk7F16667C()
         APlayerEntity *pPlayer = apPlayers[i];
         if (pPlayer != TNULL && pPlayer != GetEntity()) {
             TFLOAT fDistanceSq = TVector4::DistanceSq(vPosition, pPlayer->GetPosition());
-            if (!(fClosest <= fDistanceSq) && pPlayer->m_iUnk120) {
+            if (fClosest > fDistanceSq && pPlayer->m_iUnk120) {
                 pClosest = pPlayer;
                 fClosest = fDistanceSq;
             }
-            if (!(fDistanceSq >= fNear))
+            if (fDistanceSq < fNear)
                 bNear = TTRUE;
         }
     }

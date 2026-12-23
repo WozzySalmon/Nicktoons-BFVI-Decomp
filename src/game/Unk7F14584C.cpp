@@ -128,7 +128,7 @@ void AAmbientSound::fn_7F0C210C(TFLOAT a_fDelta)
 
     ABaseEntity::fn_7F0C210C(a_fDelta);
     TUnkCamera *pCamera = fn_7F029DBC(lbl_80135134);
-    if (!(fn_7F1726F4(pCamera->m_vPosition, m_vPosition) <= s_fMaxDistanceSq)) {
+    if (fn_7F1726F4(pCamera->m_vPosition, m_vPosition) > s_fMaxDistanceSq) {
         fn_7F015B04(m_iHandle, 0.0f);
         m_iHandle = -1;
         *m_puiFlags |= 0x4000;

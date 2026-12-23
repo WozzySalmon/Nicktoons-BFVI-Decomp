@@ -186,7 +186,7 @@ void SaveLoadSKU::Unk25()
 TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AGameState::OnUpdate(a_fDeltaTime);
-    if (!(m_fTextTime <= 0.0f)) {
+    if (m_fTextTime > 0.0f) {
         if (m_oText.GetUnk25C() == 3)
             m_fTextTime -= a_fDeltaTime;
         if (m_fTextTime > 0.0f)

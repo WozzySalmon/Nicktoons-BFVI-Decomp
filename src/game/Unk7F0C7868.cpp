@@ -236,10 +236,7 @@ void TUnk7F0C7868::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlane
             ABaseEntity *pEntity = it->m_pEntity;
             TSphere oSphere(pEntity->Unk7F0C29C4().AsVector3(), pEntity->m_fUnk68);
             if (a_iClipFlags == 0 || TRenderContext::Unk7F17E3D8(oSphere, a_pPlanes, a_iClipFlags) == TTRUE) {
-                if ((pEntity->GetFlags() & 0xE00) != 0x800)
-                    pEntity->Unk7F0C27F0(0x800);
-                pEntity->m_pFlags->m_uFlags &= ~0xE00;
-                pEntity->m_pFlags->m_uFlags |= 0x1800;
+                pEntity->SetLOD(0x800);
             }
         }
     }

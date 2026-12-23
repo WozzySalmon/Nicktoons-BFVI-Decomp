@@ -25,12 +25,12 @@ ABaseEntity::ABaseEntity()
     m_oMatrix = TMatrix44::IDENTITY;
     m_oVec50 = TVector4::VEC_ZERO;
     m_iUnk60 = -1;
-    m_iUnk64 = 0;
+    m_uiSearch = 0;
     m_fUnk68 = 1.0f;
     m_fUnk6C = 0.0f;
     m_pUnk74 = TNULL;
     m_pUnk78 = TNULL;
-    m_pUnk7C = TNULL;
+    m_pGridItems = TNULL;
     m_pOctreeCube = TNULL;
     m_pFlags = lbl_8013552C->NewFlags(this);
     m_pFlags->m_uFlags = 0x8202;

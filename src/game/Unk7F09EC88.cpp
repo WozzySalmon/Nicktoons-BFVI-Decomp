@@ -28,7 +28,7 @@ void TKeyframeParticles::Update(TParticleKeyframe *a_pKey, TFLOAT a_fDeltaTime, 
     TParticleEffectInstance::System *pSystem = (TParticleEffectInstance::System *)a_pState;
     TFLOAT fFrom = 0.0f;
     if (pSystem->m_pParticles == TNULL) {
-        if (!(pData->m_fNumParticles <= 0.0f)) {
+        if (pData->m_fNumParticles > 0.0f) {
             TGenericParticles *pParticles = static_cast<TGenericParticles *>(TParticleSystem::GetSingleton()->CreateParticles(TParticleSystem::PARTICLES_GENERIC));
             if (pParticles) {
                 TParticleEffectSystem *pEffectSystem = TParticleEffectInstance::s_pActiveEffectSys;
@@ -54,7 +54,7 @@ void TKeyframeParticles::Update(TParticleKeyframe *a_pKey, TFLOAT a_fDeltaTime, 
         fFrom = ((TParticleKeyframe::ParticleSystemData *)a_pKey->m_pPrev->m_pData)->m_fNumParticles;
     TMath::Clip(a_fT, 0.0f, 1.0f);
     TINT16 iNumParticles = TMath::Lerp(fFrom, pData->m_fNumParticles, a_fT) * pData->m_pSettings->m_iNumParticles;
-    if (!(pData->m_fNumParticles <= 0.0f))
+    if (pData->m_fNumParticles > 0.0f)
         iNumParticles = TMath::Max(iNumParticles, (TINT16)1);
     pSystem->m_pParticles->SetTransform(TParticleEffectInstance::s_mFinalTransform);
     pSystem->m_pParticles->SetNumParticles((TUINT16)iNumParticles);

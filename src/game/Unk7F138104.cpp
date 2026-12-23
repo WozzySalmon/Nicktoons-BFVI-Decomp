@@ -75,7 +75,7 @@ void APropCoconukeTree::Unk7F0C27F4()
 
 void APropCoconukeTree::Unk7F0C210C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fTimeLeft <= 0.0f))
+    if (m_fTimeLeft > 0.0f)
         m_fTimeLeft -= a_fDeltaTime;
     AProp::Unk7F0C210C(a_fDeltaTime);
 }

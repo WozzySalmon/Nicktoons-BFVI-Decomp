@@ -288,7 +288,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         if (m_f15f8 != -1.0f) {
             m_f15f8 += a_fDeltaTime;
-            if (!(m_f15f8 <= 0.5f)) {
+            if (m_f15f8 > 0.5f) {
                 pAudio->Unk7F0121C8(0, 1.0f, 0);
                 m_f15f8 = -1.0f;
             }

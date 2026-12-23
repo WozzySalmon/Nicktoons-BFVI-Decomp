@@ -92,7 +92,7 @@ void APropTeleport::Unk7F128350(TFLOAT a_fDeltaTime, TBOOL a_bAll)
 {
     for (TINT i = 0; i < m_oWaiting.Size();) {
         m_oWaiting.At(i).m_fTime -= a_fDeltaTime;
-        if (a_bAll == TTRUE || !(m_oWaiting.At(i).m_fTime > 0.0f)) {
+        if (a_bAll == TTRUE || m_oWaiting.At(i).m_fTime <= 0.0f) {
             m_oWaiting.At(i).m_pEntity->Unk7F0C2838(m_vDestination);
             m_oWaiting.Erase(m_oWaiting.GetIterator(i));
         } else {

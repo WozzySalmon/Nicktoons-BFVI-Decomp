@@ -28,7 +28,7 @@ void TParticleKeyframeTimeline::UpdateEvents(TGenericParticles *a_pParticles, TI
         if (iEvent < m_iNumLoopKeyframes) {
             TFLOAT fLife = a_pParticles->m_afLife[i];
             TParticleKeyframe *pKey = m_aLoopKeyframes[iEvent];
-            if (!(fLife <= pKey->m_pData->m_fTime)) {
+            if (fLife > pKey->m_pData->m_fTime) {
                 pKey->m_fnUpdateParticle(pKey, a_pParticles, 0.0f, i);
                 a_pParticles->m_auiEventIndex[i] = iEvent + 1;
             }
@@ -55,7 +55,7 @@ TBOOL TParticleKeyframeTimeline::Update(TFLOAT a_fDeltaTime, TParticleKeyframeSt
     }
     TFLOAT fT = pCurKey->Ease(fTime / fKeyTime);
     pCurKey->m_fnUpdate(pCurKey, a_fDeltaTime, fT, &a_rState);
-    if (!(a_rState.m_fTime <= pCurKey->m_pData->m_fTime)) {
+    if (a_rState.m_fTime > pCurKey->m_pData->m_fTime) {
         TParticleKeyframe *pNextKey = GetNextKeyframe(a_rState);
         if (pNextKey == TNULL)
             return TFALSE;
@@ -93,7 +93,7 @@ void TParticleKeyframeTimeline::UpdateParticles(TGenericParticles *a_pParticles,
         TFLOAT fLife = a_pParticles->m_afLife[i];
         for (TINT j = 0; j < m_iNumLoopKeyframes; j++) {
             TParticleKeyframe *pKey = m_aLoopKeyframes[j];
-            if (!(fLife >= pKey->m_pData->m_fTime)) {
+            if (fLife < pKey->m_pData->m_fTime) {
                 TFLOAT fKeyTime = pKey->m_pData->m_fTime;
                 if (j > 0) {
                     TFLOAT fPrevTime = m_aLoopKeyframes[j - 1]->m_pData->m_fTime;

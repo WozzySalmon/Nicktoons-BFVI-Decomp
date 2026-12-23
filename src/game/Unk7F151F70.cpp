@@ -64,7 +64,7 @@ AAILink *AAINode::GetLinkTo(AAINode *a_pNode)
 
 void AAILink::SetStale(TFLOAT a_fTime)
 {
-    if (!(a_fTime <= 0.0f)) {
+    if (a_fTime > 0.0f) {
         m_uiFlags |= FLAG_Stale;
         m_fStaleTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime + a_fTime;
     } else {

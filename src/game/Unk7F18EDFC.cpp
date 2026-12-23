@@ -11,9 +11,9 @@ extern const TFLOAT lbl_80136CD0 __asm__("lbl_80136CD0"); // the largest float
 // 1.0f, -1.0f or 0.0f.
 static inline TFLOAT GetSign(TFLOAT a_fValue)
 {
-    if (!(a_fValue <= 0.0f))
+    if (a_fValue > 0.0f)
         return 1.0f;
-    if (!(a_fValue >= 0.0f))
+    if (a_fValue < 0.0f)
         return -1.0f;
     return 0.0f;
 }
@@ -26,7 +26,7 @@ TBOOL fn_7F18EDFC(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
         a_rcCenter1.y - a_rcHalfSize1.y > a_rcCenter2.y + a_rcHalfSize2.y ||
         a_rcCenter1.y + a_rcHalfSize1.y < a_rcCenter2.y - a_rcHalfSize2.y ||
         a_rcCenter1.z - a_rcHalfSize1.z > a_rcCenter2.z + a_rcHalfSize2.z ||
-        !(a_rcCenter1.z + a_rcHalfSize1.z >= a_rcCenter2.z - a_rcHalfSize2.z))
+        a_rcCenter1.z + a_rcHalfSize1.z < a_rcCenter2.z - a_rcHalfSize2.z)
         return TFALSE;
     return TTRUE;
 }
@@ -40,7 +40,7 @@ TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
     TINT iAxis = -1;
 
     for (TINT i = 0; i < 3; i++) {
-        if (!(a_rcDirection[i] >= -1.1920929e-7f)) {
+        if (a_rcDirection[i] < -1.1920929e-7f) {
             if (a_rcCenter1[i] + a_rcHalfSize1[i] < a_rcCenter2[i] - a_rcHalfSize2[i])
                 return TFALSE;
 
@@ -48,12 +48,12 @@ TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
             TFLOAT fOffset = a_rcCenter2[i] - a_rcCenter1[i];
             TFLOAT fSize = a_rcHalfSize2[i] + a_rcHalfSize1[i];
             TFLOAT fT = (fOffset + fSize) * fOneOverDir;
-            if (!(fT <= fEnter)) {
+            if (fT > fEnter) {
                 fEnter = fT;
                 iAxis = i;
             }
             fExit = TMath::Min(fExit, (fOffset - fSize) * fOneOverDir);
-        } else if (!(a_rcDirection[i] <= 1.1920929e-7f)) {
+        } else if (a_rcDirection[i] > 1.1920929e-7f) {
             if (a_rcCenter1[i] - a_rcHalfSize1[i] > a_rcCenter2[i] + a_rcHalfSize2[i])
                 return TFALSE;
 
@@ -61,7 +61,7 @@ TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
             TFLOAT fOffset = a_rcCenter2[i] - a_rcCenter1[i];
             TFLOAT fSize = a_rcHalfSize2[i] + a_rcHalfSize1[i];
             TFLOAT fT = (fOffset - fSize) * fOneOverDir;
-            if (!(fT <= fEnter)) {
+            if (fT > fEnter) {
                 fEnter = fT;
                 iAxis = i;
             }
@@ -74,7 +74,7 @@ TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
         }
     }
 
-    if (!(fEnter > fExit) && !(fEnter > a_rfDistance)) {
+    if (fEnter <= fExit && fEnter <= a_rfDistance) {
         a_rNormal.x = a_rNormal.y = a_rNormal.z = 0.0f;
         a_rNormal.w = 1.0f;
         a_rNormal.AsArray()[iAxis] = -GetSign(a_rcDirection[iAxis]);
@@ -96,9 +96,9 @@ TINT fn_7F18F0F0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const
     vecAbs.Abs4();
     TFLOAT fSize = vecAbs.Unk7F299154(a_rcHalfSize);
     TFLOAT fDistance = rcPlane.Unk7F299154(a_rcCenter);
-    if (!(TMath::Abs(fDistance - fPlaneDistance) <= fSize)) {
+    if (TMath::Abs(fDistance - fPlaneDistance) > fSize) {
         TFLOAT fT = (fSize + fPlaneDistance - fDistance) / TVector4::DotProduct3(rcPlane, a_rcDirection * a_rfDistance);
-        if (fT < 0.0f || !(fT <= 1.0f))
+        if (fT < 0.0f || fT > 1.0f)
             return 0;
 
         TVector4 vecEnd = a_rcCenter + a_rcDirection * fT * a_rfDistance;
@@ -146,7 +146,7 @@ TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, cons
         vecNormal.Normalise();
 
         // Moving away from the triangle.
-        if (!(vecNormal.Unk7F299154(a_rcDirection) < 0.0f))
+        if (vecNormal.Unk7F299154(a_rcDirection) >= 0.0f)
             return TFALSE;
     }
 
@@ -157,7 +157,7 @@ TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, cons
     TVector4 vecCorner;
     for (TINT i = 0; i < 8; i++) {
         vecCorner.MultiplyAdd(a_rcCenter, reinterpret_cast<const TVector4 *>(s_afCorners)[i], a_rcHalfSize);
-        if (TMath::RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && !(fT <= -1.1920929e-7f) && !(fT >= a_rfDistance)) {
+        if (TMath::RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && fT > -1.1920929e-7f && fT < a_rfDistance) {
             a_rfDistance = fT;
             bHit = TTRUE;
             if (fT <= 0.0f)
@@ -169,7 +169,7 @@ TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, cons
     TVector4 vecBackDir = a_rcDirection;
     vecBackDir.Negate3(vecBackDir);
     for (TINT i = 0; i < 3; i++) {
-        if (TMath::RayVsAABB(*a_ppVertices[i], vecBackDir, a_rcCenter, a_rcHalfSize, fT) && !(fT <= -1.1920929e-7f) && !(fT >= a_rfDistance)) {
+        if (TMath::RayVsAABB(*a_ppVertices[i], vecBackDir, a_rcCenter, a_rcHalfSize, fT) && fT > -1.1920929e-7f && fT < a_rfDistance) {
             a_rfDistance = fT;
             bHit = TTRUE;
             if (fT <= 0.0f)
@@ -203,11 +203,11 @@ TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, cons
         vecEdge.Substract(rcEdgeEnd, rcEdgeStart);
         vecEdge.Abs4();
         TINT iAxis;
-        if (!(vecEdge.x <= vecEdge.y)) {
+        if (vecEdge.x > vecEdge.y) {
             TBOOL bGreater = vecEdge.z > vecEdge.x;
             iAxis = bGreater * 2;
         } else {
-            iAxis = !(vecEdge.z <= vecEdge.y) ? 2 : 1;
+            iAxis = vecEdge.z > vecEdge.y ? 2 : 1;
         }
 
         if (TMath::SweptSegmentVsTriangle(vecStart, vecEnd, a_rcHalfSize[iAxis] * 2.0f, a_rcDirection, a_ppVertices,

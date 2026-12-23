@@ -83,7 +83,7 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
         // Flee: away from the selected enemy, out of the owner's flee range.
         TVector4 vAway = GetEntity()->GetPosition() - m_pBehaviour->GetSelectedEnemy()->GetPosition();
         TFLOAT fRange = GetCharOwner()->GetFleeRange();
-        if (!(vAway.MagnitudeSq() < fRange * fRange)) {
+        if (vAway.MagnitudeSq() >= fRange * fRange) {
             OnTaskFinished(a_eTask, TFALSE);
             break;
         }
@@ -403,8 +403,8 @@ TBOOL AAISchedule::IsTaskTimedOut() const
     }
 
     TBOOL bTimedOut = TFALSE;
-    if (!(m_pScheduleManager->GetTaskLimit() <= 0.0f) &&
-        !(m_pScheduleManager->GetTaskTime() <= m_pScheduleManager->GetTaskLimit()))
+    if (m_pScheduleManager->GetTaskLimit() > 0.0f &&
+        m_pScheduleManager->GetTaskTime() > m_pScheduleManager->GetTaskLimit())
         bTimedOut = TTRUE;
     return bTimedOut;
 }

@@ -31,6 +31,9 @@ public:
     TVector4 Unk7F10EA28(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower) __asm__("fn_7F10EA28");
     // The index of the player with this entity.
     TINT Unk7F10EB48(void *a_pEntity) __asm__("fn_7F10EB48");
+
+    TUINT8 m_aUnk00[0x50];
+    TINT m_iUnk50; // 0x50: the main player's index
 };
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");

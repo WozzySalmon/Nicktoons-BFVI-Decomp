@@ -55,7 +55,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         a_rInstance.m_apModels[m_oModelParams.m_iModel]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
         break;
     case TYPE_SCALE: {
-        if (!(a_fTime <= m_oBlendParams.m_fDuration + m_fTime)) {
+        if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {
             SetModelScale(a_rInstance.m_apModels[m_oBlendParams.m_iModel], m_oBlendParams.m_fTo);
             return TTRUE;
         }
@@ -66,7 +66,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
 #define EXECUTE_SCALE_AXIS(AXIS)                                                                                                                 \
     {                                                                                                                                            \
         TVector4 vScale = a_rInstance.m_apModels[m_oBlendParams.m_iModel]->m_vScale;                                                             \
-        if (!(a_fTime <= m_oBlendParams.m_fDuration + m_fTime)) {                                                                                \
+        if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {                                                                                \
             vScale.AXIS = m_oBlendParams.m_fTo;                                                                                                  \
             a_rInstance.m_apModels[m_oBlendParams.m_iModel]->m_vScale = vScale;                                                                  \
             return TTRUE;                                                                                                                        \
@@ -85,7 +85,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
     case TYPE_TRANSLATE: {
         const TMatrix44 &rTransform = a_rInstance.m_oTransform;
         TVector4 vPosition = rTransform.GetTranslation();
-        if (!(a_fTime <= m_oBlendVecParams.m_fDuration + m_fTime)) {
+        if (a_fTime > m_oBlendVecParams.m_fDuration + m_fTime) {
             vPosition += rTransform.AsBasisVector4(BASISVECTOR_RIGHT) * m_oBlendVecParams.m_afTo[0];
             vPosition += rTransform.AsBasisVector4(BASISVECTOR_UP) * -m_oBlendVecParams.m_afTo[1];
             vPosition += rTransform.AsBasisVector4(BASISVECTOR_FORWARD) * m_oBlendVecParams.m_afTo[2];
@@ -103,7 +103,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
     {                                                                                                                                            \
         const TMatrix44 &rTransform = a_rInstance.m_oTransform;                                                                                  \
         TVector4 vPosition = rTransform.GetTranslation();                                                                                        \
-        if (!(a_fTime <= m_oBlendParams.m_fDuration + m_fTime)) {                                                                                \
+        if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {                                                                                \
             vPosition += rTransform.AsBasisVector4(BASIS) * SIGN(m_oBlendParams.m_fTo);                                                          \
             a_rInstance.m_apModels[m_oBlendParams.m_iModel]->Unk7F0268FC(vPosition);                                                             \
             return TTRUE;                                                                                                                        \
@@ -125,7 +125,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         a_rInstance.m_apModels[m_oBlendParams.m_iModel]->Unk7F02688C(oTransform);                                \
         TVector4 vPosition = oTransform.GetTranslation();                                                        \
         oTransform = a_rInstance.m_oTransform;                                                                   \
-        if (!(a_fTime <= m_oBlendParams.m_fDuration + m_fTime)) {                                                \
+        if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {                                                \
             oTransform.ROTATE(m_oBlendParams.m_fTo);                                                             \
             oTransform.SetTranslation(vPosition);                                                                \
             a_rInstance.m_apModels[m_oBlendParams.m_iModel]->SetMatrix(oTransform);                              \
@@ -144,7 +144,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
     case TYPE_ROTATEZ:
         EXECUTE_ROTATE_AXIS(Unk7F293358)
     case TYPE_ALPHA: {
-        if (!(a_fTime <= m_oBlendParams.m_fDuration + m_fTime)) {
+        if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {
             SetModelOpacity(a_rInstance.m_apModels[m_oBlendParams.m_iModel], m_oBlendParams.m_fTo);
             return TTRUE;
         }
@@ -214,7 +214,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
             }
             return TFALSE;
         }
-        if (!(a_fTime <= m_oParticleBoneEndParams.m_fDuration + m_fTime)) {
+        if (a_fTime > m_oParticleBoneEndParams.m_fDuration + m_fTime) {
             rEffect.m_pEffect->Stop();
             rEffect.m_pEffect = TNULL;
             return TTRUE;
@@ -316,7 +316,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
     }
     case TYPE_SCALENONUNIFORM: {
         TVector4 vScale = a_rInstance.m_apModels[m_oBlendVecParams.m_iModel]->m_vScale;
-        if (!(a_fTime <= m_oBlendVecParams.m_fDuration + m_fTime)) {
+        if (a_fTime > m_oBlendVecParams.m_fDuration + m_fTime) {
             vScale.x = m_oBlendVecParams.m_afTo[0];
             vScale.y = m_oBlendVecParams.m_afTo[1];
             vScale.z = m_oBlendVecParams.m_afTo[2];

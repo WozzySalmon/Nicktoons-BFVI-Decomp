@@ -88,7 +88,7 @@ void AProjectileTurretMissile::Unk11()
 void AProjectileTurretMissile::Unk04(TFLOAT a_fDeltaTime)
 {
     m_fUnk2E8 -= a_fDeltaTime;
-    if (!(m_fUnk2E8 >= 0.0f))
+    if (m_fUnk2E8 < 0.0f)
         Unk11();
     else
     {

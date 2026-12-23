@@ -184,7 +184,7 @@ TBOOL ATurfGruntMelee::UnkSlot68(TFLOAT a_fUnk)
 {
     if (m_iUnk0C == 0) {
         m_fUnk174 -= a_fUnk;
-        if (!(m_fUnk174 > 0.0f)) {
+        if (m_fUnk174 <= 0.0f) {
             TINT iState;
             if (ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0)
                 iState = 1;

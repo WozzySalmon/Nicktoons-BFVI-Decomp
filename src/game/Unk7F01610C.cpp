@@ -310,7 +310,7 @@ TINT ASoundManager::Unk7F016F1C(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLO
                 uiFlags |= 1;
                 pVoice->m_fUnk1C = Unk7F01B2E8();
             }
-            if (!(a_fVolume <= 1.0f))
+            if (a_fVolume > 1.0f)
                 a_fVolume = 1.0f;
             pVoice->m_fVolume = a_fVolume;
             pVoice->m_pSound = pSound;
@@ -443,7 +443,7 @@ void ASoundManager::Unk7F01753C(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime)
     ASoundDef *pSound = pVoice->m_pSound;
     if (pVoice->m_fUnk14 <= 0.0f)
         return;
-    if (!(a_fVolume <= 1.0f))
+    if (a_fVolume > 1.0f)
         a_fVolume = 1.0f;
     pVoice->m_fVolume = a_fVolume;
     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
@@ -756,7 +756,7 @@ TBOOL ASoundManager::Unk7F018188(TINT a_iVoice)
     ASoundVoice *pVoice = GetVoice(a_iVoice);
     if (pVoice->m_fUnk1C > 0.0f || !pVoice->m_oUnk54.m_pCommands->IsEmpty()) {
         bResult = TTRUE;
-    } else if (!(pVoice->m_fUnk14 <= 0.0f) && pVoice->m_pSound != TNULL) {
+    } else if (pVoice->m_fUnk14 > 0.0f && pVoice->m_pSound != TNULL) {
         if (pVoice->m_pSound->m_uiFlags & 0x10) {
             for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
                 TBOOL bPlaying = fn_7F1B0780(it->m_iChannel);
@@ -1028,7 +1028,7 @@ TINT ASoundManager::Unk7F018F48()
     ASoundVoice *pVoices = m_oVoices.m_aVoices;
     for (TINT i = 0; i < 128; i++) {
         for (T2DList<ASoundVoicePart>::Iterator it = pVoices[i].m_oParts.Begin(); it != pVoices[i].m_oParts.End(); ++it) {
-            if (it->m_iChannel != -1 && !(pVoices[i].m_fUnk14 <= 0.0f)) {
+            if (it->m_iChannel != -1 && pVoices[i].m_fUnk14 > 0.0f) {
                 TINT iPriority = fn_7F1B02E4(it->m_iChannel);
                 if (iPriority <= iBestPriority) {
                     iBestPriority = iPriority;
@@ -1072,7 +1072,7 @@ TINT ASoundManager::Unk7F019154()
     TINT iLast = m_iLastVoice;
     TINT i;
     for (i = iLast + 1; WrapVoice(i) != iLast; i++) {
-        if (!(GetVoice(i)->m_fUnk14 > 0.0f) && Unk7F018168(i) != 1)
+        if (GetVoice(i)->m_fUnk14 <= 0.0f && Unk7F018168(i) != 1)
             goto found;
     }
     i = -1;
@@ -1564,7 +1564,7 @@ void ASoundManager::Unk7F01A654(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
         if (a_fDelay != -1.0f || !a_iUnk) {
             fStart += a_fDelay;
             if (!a_iUnk) {
-                if (!(fStart >= 0.0f))
+                if (fStart < 0.0f)
                     fStart = 0.0f;
                 fStart += oSound.m_fLength;
             }
@@ -1624,7 +1624,7 @@ void ASoundManager::Unk7F01ABD8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
     if (a_fDelay != -1.0f || !a_iUnk) {
         fStart += a_fDelay;
         if (!a_iUnk) {
-            if (!(fStart >= 0.0f))
+            if (fStart < 0.0f)
                 fStart = 0.0f;
             TFLOAT fLength = 0.0f;
             if (a_uiFlags & 0x10) {
@@ -1638,7 +1638,7 @@ void ASoundManager::Unk7F01ABD8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
             } else {
                 for (TINT i = a_iStart; i < a_iEnd; i++) {
                     TFLOAT fSampleLength = pBank->m_pSounds[i].m_fLength;
-                    if (!(fLength >= fSampleLength))
+                    if (fLength < fSampleLength)
                         fLength = fSampleLength;
                 }
             }

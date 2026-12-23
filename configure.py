@@ -234,6 +234,8 @@ config.scratch_preset_id = None
 # See docs/compiler.md.
 cflags_game = [
     "-O2",
+    # The whole game was built with it (the evidence is in docs/compiler.md).
+    "-ffast-math",
     # Without this, vtables go to .gnu.linkonce.d.* (writable data) and inline
     # functions to .gnu.linkonce.t.*; the game has its vtables in .rodata.
     "-fno-weak",
@@ -252,9 +254,6 @@ cflags_game = [
 # Without the template repository, for units whose template static data members
 # are common symbols with a sentry counter in their static initialiser.
 cflags_game_norepo = [flag for flag in cflags_game if flag != "-frepo"]
-
-# With -ffast-math, for source files the original built with it (see docs/compiler.md).
-cflags_game_fastmath = [*cflags_game, "-ffast-math"]
 
 # Metrowerks flags, for Nintendo's SDK (built by Nintendo with CodeWarrior).
 cflags_base = [
@@ -389,7 +388,7 @@ config.libs = [
             Object(Matching, "game/Unk7F090B58.cpp"),
             Object(Matching, "game/Unk7F090D4C.cpp"),
             Object(Matching, "game/Unk7F091798.cpp"),
-            Object(Matching, "game/Unk7F0933C8.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F0933C8.cpp"),
             Object(Matching, "game/Unk7F0940CC.cpp"),
             Object(Matching, "game/Unk7F09427C.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F09E480.cpp"),
@@ -432,6 +431,11 @@ config.libs = [
             Object(NonMatching, "game/Unk7F0AE88C.cpp"),
             Object(NonMatching, "game/Unk7F0BE9A4.cpp"),
             Object(NonMatching, "game/Unk7F0C4B38.cpp"),
+            Object(NonMatching, "game/Unk7F0C4BA0.cpp"),
+            Object(NonMatching, "game/Unk7F0C50AC.cpp"),
+            Object(NonMatching, "game/Unk7F0C6230.cpp"),
+            Object(NonMatching, "game/Unk7F0C6820.cpp"),
+            Object(NonMatching, "game/Unk7F0C72B0.cpp"),
             Object(Matching, "game/Unk7F0CB4CC.cpp"),
             Object(Matching, "game/Unk7F0CB7D4.cpp"),
             Object(NonMatching, "game/Unk7F0CF19C.cpp"),
@@ -531,7 +535,7 @@ config.libs = [
             Object(Matching, "game/Unk7F1792D0.cpp"),
             Object(Matching, "game/Unk7F17940C.cpp"),
             Object(Matching, "game/Unk7F179538.cpp"),
-            Object(Matching, "game/Unk7F179638.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F179638.cpp"),
             Object(Matching, "game/Unk7F183824.cpp"),
             Object(Matching, "game/Unk7F184240.cpp"),
             Object(NonMatching, "game/Unk7F00A754.cpp"),
@@ -612,7 +616,7 @@ config.libs = [
             Object(Matching, "game/Unk7F0C1DC4.cpp"),
             Object(NonMatching, "game/Unk7F0C2A84.cpp"),
             Object(Matching, "game/Unk7F0C73AC.cpp"),
-            Object(Matching, "game/Unk7F0C7868.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F0C7868.cpp"),
             Object(Matching, "game/Unk7F0C8D90.cpp"),
             Object(Matching, "game/Unk7F0C91E0.cpp"),
             Object(Matching, "game/AInvisibleEntity.cpp"),

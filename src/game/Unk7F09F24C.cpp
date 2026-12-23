@@ -15,7 +15,7 @@ void TParticleAffectorForce::Update(TGenericParticles *a_pParticles, TINT a_iSta
     TVector4 vForce(a_pData->m_afValues[0], a_pData->m_afValues[1], a_pData->m_afValues[2], 0.0f);
     vForce.Multiply(a_pData->m_afValues[3] * a_fDeltaTime);
     TFLOAT fGravity = a_pData->m_afValues[4] * a_fDeltaTime;
-    if (!(vForce.x > 0.01f) && !(vForce.y > 0.01f) && !(vForce.z > 0.01f) && !(vForce.x < -0.01f) && !(vForce.y < -0.01f) && !(vForce.z < -0.01f)) {
+    if (vForce.x <= 0.01f && vForce.y <= 0.01f && vForce.z <= 0.01f && vForce.x >= -0.01f && vForce.y >= -0.01f && vForce.z >= -0.01f) {
         TVector4 vAccel(0.0f, fGravity, 0.0f, 0.0f);
         for (TINT i = a_iStart; i < a_iEnd; i++) {
             TVector4 &rVelocity = a_pParticles->m_avVelocity[i];

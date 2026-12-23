@@ -150,22 +150,22 @@ void TUnk7F10E30CEntry::Unk7F0FE384(TINT a_iDelta)
 
 void TUnk7F10E30CEntry::Unk7F0FE770(TFLOAT a_fDelta)
 {
-    if (!(m_fUnk104 <= 0.0f)) {
+    if (m_fUnk104 > 0.0f) {
         m_fUnk104 -= a_fDelta;
-        if (!(m_fUnk104 > 0.0f))
+        if (m_fUnk104 <= 0.0f)
             TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_SPEEDBOOST);
     }
-    if (!(m_fUnk110 <= 0.0f)) {
+    if (m_fUnk110 > 0.0f) {
         m_fUnk110 -= a_fDelta;
-        if (!(m_fUnk110 > 0.0f))
+        if (m_fUnk110 <= 0.0f)
             TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_DAMAGEBOOST);
     }
-    if (!(m_fUnk118 <= 0.0f)) {
+    if (m_fUnk118 > 0.0f) {
         m_fUnk118 -= a_fDelta;
-        if (!(m_fUnk118 > 0.0f))
+        if (m_fUnk118 <= 0.0f)
             TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pUnk10, TUnk7F090D4C::TYPE_INVULNERABILITY);
     }
-    if (!(m_fUnk11C <= 0.0f))
+    if (m_fUnk11C > 0.0f)
         m_fUnk11C -= a_fDelta;
 }
 
@@ -251,7 +251,7 @@ void TUnk7F10E30CEntry::Unk7F0FE470()
 
 TFLOAT TUnk7F10E30CEntry::Unk7F0FEAA4()
 {
-    if (!(m_fUnk104 <= 0.0f)) {
+    if (m_fUnk104 > 0.0f) {
         TFLOAT fFactor = TMath::Min(1.0f, m_fUnk104 / m_fUnk108);
         return fFactor * (m_fUnk10C - 1.0f) + 1.0f;
     }

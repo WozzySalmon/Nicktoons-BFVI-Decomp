@@ -415,10 +415,10 @@ TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 void AWildBoar::Unk7F0D9E14(TFLOAT a_fDeltaTime)
 {
     AEnemy::Unk7F0D9E14(a_fDeltaTime);
-    if (!(m_fUnk1FC <= 0.0f))
+    if (m_fUnk1FC > 0.0f)
         m_fUnk1FC -= a_fDeltaTime;
     if ((*m_pUnk70 & 0xE00) != 0x800 && m_iUnk0C != 0x12) {
-        if (!(m_fUnk1F8 >= m_pUnk78->m_pUnk14->m_fUnk2C))
+        if (m_fUnk1F8 < m_pUnk78->m_pUnk14->m_fUnk2C)
             m_fUnk1F8 += a_fDeltaTime;
         else
             Unk7F0CC808();

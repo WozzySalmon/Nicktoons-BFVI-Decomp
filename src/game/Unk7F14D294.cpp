@@ -52,7 +52,7 @@ public:
     }
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance)
     {
-        if (!(a_fDistance >= m_fDistance)) {
+        if (a_fDistance < m_fDistance) {
             m_fDistance = a_fDistance;
             m_avTriangle[0] = a_pTriangle[0];
             m_avTriangle[1] = a_pTriangle[1];
@@ -87,7 +87,7 @@ public:
     virtual ~StandablePosCollideFunctor2() {}
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
-        if (!(-a_rcNormal.y < g_fGroundCos)) {
+        if (-a_rcNormal.y >= g_fGroundCos) {
             if (a_pTriangle != TNULL) {
                 m_bHasTriangle = TTRUE;
                 m_avTriangle[0] = a_pTriangle[0];
@@ -214,8 +214,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     TBOOL bMore = TTRUE;
     TFLOAT fStep;
 
-    if (!(fRemaining <= g_fEpsilon)) {
-    do {
+    while (fRemaining > g_fEpsilon) {
         if (--iStepsLeft <= 0)
             return PROBERESULT_NoGround;
 
@@ -262,7 +261,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
                 fBackDistance = 50.0f;
                 if (fn_7F18F0F0(vFar, rcBBox, vBack, oPlane, fBackDistance) == 1) {
                     iNumEdges++;
-                    if (!(fBackDistance <= fMaxBackDistance))
+                    if (fBackDistance > fMaxBackDistance)
                         fMaxBackDistance = fBackDistance;
                 }
             }
@@ -283,7 +282,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
                         break;
                     }
                     fBackDistance = TVector4::Distance(oFunctor.m_avTriangle[i], vExit);
-                    if (!(fBackDistance >= fClosest)) {
+                    if (fBackDistance < fClosest) {
                         fClosest = fBackDistance;
                         pClosest = &oFunctor.m_avTriangle[i];
                     }
@@ -298,7 +297,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
             }
         }
 
-        if (!(fStepDistance <= fRemaining)) {
+        if (fStepDistance > fRemaining) {
             fStepDistance = fRemaining;
             bMore = TFALSE;
         } else {
@@ -315,13 +314,13 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         vPosition = vPosition + vSlope * fStepDistance;
 
         if (pHit != TNULL) {
-            if (!(fStep <= 0.0f)) {
+            if (fStep > 0.0f) {
                 // Up the step.
                 vPosition.y -= fStep;
                 TFLOAT fNudge = rcBBox.x * TMath::Abs(vSlope.x) + rcBBox.z * TMath::Abs(vSlope.z);
                 vPosition += vSlope * fNudge;
                 fRemaining -= fNudge;
-            } else if (!(vNormal.y <= -g_fGroundCos)) {
+            } else if (vNormal.y > -g_fGroundCos) {
                 // A wall (or an object) that can't be stepped onto.
                 APathfindingComponent::Obstruction &rObstruction = GetPathfinding(GetEntity())->GetObstruction();
                 rObstruction.m_pObject = pHit;
@@ -331,11 +330,10 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
                 if (IsEntityObject(pHit))
                     return PROBERESULT_Object;
                 return PROBERESULT_Wall;
-            } else if (!(fStepDistance >= g_fEpsilon)) {
+            } else if (fStepDistance < g_fEpsilon) {
                 vPosition.y -= g_fProbeSkin;
             }
         }
-    } while (fRemaining > g_fEpsilon);
     }
 
     if (bMore) {

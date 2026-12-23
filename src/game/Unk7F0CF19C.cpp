@@ -120,15 +120,15 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
             continue;
         }
 
-        if (!(pNode->m_fFrustration <= 0.0f))
+        if (pNode->m_fFrustration > 0.0f)
             pNode->m_fFrustration -= a_fDeltaTime;
-        if (!(pNode->m_fFrustration >= 0.0f))
+        if (pNode->m_fFrustration < 0.0f)
             pNode->m_fFrustration = 0.0f;
-        if (!(pNode->m_fFrustration <= fMaxFrustration))
+        if (pNode->m_fFrustration > fMaxFrustration)
             fMaxFrustration = pNode->m_fFrustration;
 
         TFLOAT fDistance = TVector4::Distance(pNode->m_pEnemy->GetPosition(), GetEntity()->GetPosition());
-        if (!(fDistance >= fRange)) {
+        if (fDistance < fRange) {
             if (CanSeeEnemy(pNode->m_pEnemy) ||
                 ((pNode->m_pEnemy->GetFlags() & 0x10) && ((APlayerEntity *)pNode->m_pEnemy)->IsInUnk68State()))
                 bInSight = TTRUE;
@@ -140,12 +140,12 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
             if (!IsFlagged(FLAG_EnemyInSight))
                 m_uiFlags |= FLAG_EnemyInSight;
             OnEnemyInSight(pNode);
-            if (!(fMaxDistance >= fDistance))
+            if (fMaxDistance < fDistance)
                 fMaxDistance = fDistance;
         } else {
             // Forgotten after a while.
             pNode->m_fLostTime += a_fDeltaTime;
-            if (!(pNode->m_fLostTime <= GetLOSMemoryTime())) {
+            if (pNode->m_fLostTime > GetLOSMemoryTime()) {
                 RemoveFromEnemyList(pNode);
                 continue;
             }
@@ -182,7 +182,7 @@ void AEnemyBehaviour::UpdateEnvironment()
         lbl_8013558C->Unk7F10E480(apPlayers);
         for (TINT i = 0; i < 4; i++) {
             if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(4) &&
-                !(TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) > fRange) &&
+                TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) <= fRange &&
                 IsEnemy(apPlayers[i]) && !IsKnownEnemy(apPlayers[i]) &&
                 (CanSeeEnemy(apPlayers[i]) || apPlayers[i]->IsInUnk68State()))
                 AddToEnemyList(apPlayers[i]);
@@ -209,7 +209,7 @@ void AEnemyBehaviour::Unk7F0CFABC()
     T2DList<TUnk80135560::SquadMember>::Iterator itEnd = pSquad->End();
     while (it != itEnd) {
         ACharEntity *pMember = it->m_pEnemy;
-        if (!(TVector4::DistanceSq(pMember->GetPosition(), vPosition) > fRange)) {
+        if (TVector4::DistanceSq(pMember->GetPosition(), vPosition) <= fRange) {
             AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pMember->GetBehaviour();
             if (pBehaviour->HasLeader()) {
                 // The leader of one near, if it has room.
@@ -428,7 +428,7 @@ void AEnemyBehaviour::SelectSchedule()
 TBOOL AEnemyBehaviour::Unk7F0D0668()
 {
     TBOOL bResult = TFALSE;
-    if (!(m_fScheduleTimer > 0.0f) && !GetEnemyOwner()->IsDead())
+    if (m_fScheduleTimer <= 0.0f && !GetEnemyOwner()->IsDead())
         bResult = !GetEnemyOwner()->Unk90();
     return bResult;
 }
@@ -479,7 +479,7 @@ TINT AEnemyBehaviour::SelectAttackSchedule()
     case 1:
     case 2:
         // Lost the enemy: to the leader, or to the one that sees it.
-        if (!(FindInEnemyList(m_pSelectedEnemy)->m_fLostTime <= 0.0f)) {
+        if (FindInEnemyList(m_pSelectedEnemy)->m_fLostTime > 0.0f) {
             if (!IsLeader()) {
                 if (HasLeader() && ((AEnemyBehaviour *)m_pLeader->GetBehaviour())->m_pSelectedEnemy != TNULL)
                     return BASESCHEDULE_GotoLeader;
@@ -527,7 +527,7 @@ TINT AEnemyBehaviour::SelectAttackedSchedule()
 
 void AEnemyBehaviour::AddedNewEnemy(Enemy *a_pEnemy)
 {
-    if (!(a_pEnemy->m_fDistance >= GetEnemyOwner()->m_fClosestEnemyDist))
+    if (a_pEnemy->m_fDistance < GetEnemyOwner()->m_fClosestEnemyDist)
         GetEnemyOwner()->m_fClosestEnemyDist = a_pEnemy->m_fDistance;
 }
 
@@ -671,7 +671,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     fHuman = pPlayer->m_iUnk120 ? fHumanFactor : 0.0f;
     TFLOAT fDistance = fDistanceFactor * AAIBehaviour::CalculateEnemyThreat(a_pEnemy, a_fMaxDistance, a_fMaxFrustration);
     TFLOAT fFrustration;
-    if (!(a_fMaxFrustration <= 0.0f))
+    if (a_fMaxFrustration > 0.0f)
         fFrustration = fFrustrationFactor * (1.0f - a_pEnemy->m_fFrustration / a_fMaxFrustration);
     else
         fFrustration = 0.0f;
@@ -757,7 +757,7 @@ TVector4 AEnemyBehaviour::GetEnemyPredictedPosition(ACharEntity *a_pEnemy, TFLOA
 
     // Not to the other side of the owner.
     TVector4 vOwner = GetEntity()->GetPosition();
-    if (!(TVector4::DotProduct3(vPredicted - vOwner, vPosition - vOwner) <= 0.0f))
+    if (TVector4::DotProduct3(vPredicted - vOwner, vPosition - vOwner) > 0.0f)
         return vPredicted;
     return vPosition;
 }

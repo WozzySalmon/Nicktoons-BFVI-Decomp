@@ -161,9 +161,9 @@ TINT TRenderContext::CullSphereToFrustum(const TSphere &a_rSphere, const TPlane 
     while (iLeftPlanes != 0) {
         if (iLeftPlanes & iPlaneFlag) {
             TFLOAT fDist = ((const TVector4 &)a_rSphere).Unk7F299154((const TVector4 &)*a_pPlanes) - a_pPlanes->m_fDistance;
-            if (!(fDist <= a_rSphere.m_fRadius))
+            if (fDist > a_rSphere.m_fRadius)
                 return -1;
-            if (!(fDist >= -a_rSphere.m_fRadius))
+            if (fDist < -a_rSphere.m_fRadius)
                 a_iClipFlags &= ~iPlaneFlag;
             iLeftPlanes &= ~iPlaneFlag;
         }
@@ -177,7 +177,7 @@ TBOOL TRenderContext::Unk7F17E3D8(const TSphere &a_rSphere, const TPlane *a_pPla
 {
     for (TINT i = 0; i < NUM_PLANES; i++) {
         TFLOAT fDist = ((const TVector4 &)a_rSphere).Unk7F299154((const TVector4 &)*a_pPlanes) - a_pPlanes->m_fDistance;
-        if (!(fDist <= a_rSphere.m_fRadius))
+        if (fDist > a_rSphere.m_fRadius)
             return TFALSE;
         a_pPlanes++;
     }
@@ -197,9 +197,9 @@ TINT TRenderContext::Unk7F17E448(const TVector4 &a_rcCentre, const TVector4 &a_r
             vAbsNormal.Abs4(vNormal);
             TFLOAT fDist = a_rcCentre.Unk7F299154(vNormal) - a_pPlanes->m_fDistance;
             TFLOAT fExtent = a_rcHalfExtents.Unk7F299154(vAbsNormal);
-            if (!(fDist <= fExtent))
+            if (fDist > fExtent)
                 return -1;
-            if (!(fDist >= -fExtent))
+            if (fDist < -fExtent)
                 a_iClipFlags &= ~iPlaneFlag;
             iLeftPlanes &= ~iPlaneFlag;
         }

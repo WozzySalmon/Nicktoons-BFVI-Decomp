@@ -153,7 +153,7 @@ void TUnk7F0A7F4C::Unk7F0A7FC4()
 
 TBOOL TUnk7F0A7F4C::Unk7F0A8074()
 {
-    if (m_fUnk0 < 0.0f || !(m_fUnk0 <= 1.0f))
+    if (m_fUnk0 < 0.0f || m_fUnk0 > 1.0f)
         return TFALSE;
     if (m_fUnk4 < 0.0f || m_fUnk4 > 1.0f)
         return TFALSE;

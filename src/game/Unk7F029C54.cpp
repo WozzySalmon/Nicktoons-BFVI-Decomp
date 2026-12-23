@@ -79,19 +79,19 @@ void AFreeCamera::Update(TFLOAT a_fDeltaTime)
         TVector2 vMove;
         pInput->Unk7F00A884(&vMove, &GetController());
 
-        if (!(TMath::Abs(vTurn.x) <= g_fEpsilon))
+        if (TMath::Abs(vTurn.x) > g_fEpsilon)
             Turn(vTurn.x * a_fDeltaTime);
-        if (!(TMath::Abs(vTurn.y) <= g_fEpsilon))
+        if (TMath::Abs(vTurn.y) > g_fEpsilon)
             Tilt(vTurn.y * a_fDeltaTime);
 
-        if (!(vMove.x <= g_fEpsilon))
+        if (vMove.x > g_fEpsilon)
             MoveRight(a_fDeltaTime);
-        else if (!(vMove.x >= 0.0f))
+        else if (vMove.x < 0.0f)
             MoveLeft(a_fDeltaTime);
 
-        if (!(vMove.y <= g_fEpsilon))
+        if (vMove.y > g_fEpsilon)
             MoveForward(a_fDeltaTime);
-        else if (!(vMove.y >= 0.0f))
+        else if (vMove.y < 0.0f)
             MoveBackward(a_fDeltaTime);
     }
 }

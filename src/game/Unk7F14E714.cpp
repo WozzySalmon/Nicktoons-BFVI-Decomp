@@ -125,7 +125,7 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
             }
         }
 
-        if (!bIgnored && !(pRefs[i].m_fDistSq >= fClosestSq)) {
+        if (!bIgnored && pRefs[i].m_fDistSq < fClosestSq) {
             pClosest = pRefs[i].m_pNode;
             fClosestSq = pRefs[i].m_fDistSq;
         }
@@ -867,7 +867,7 @@ void AAINetwork::Unk7F150D30(AAINode *a_pNode)
         oUnused.Clear();
         TBOOL bFound = FindPath(a_pNode, pOther, TNULL, iPathLength, 6, 0, &fOtherCost) != TNULL;
 
-        if (bFound && !(fCost * AStaticCVars::cvOptimiseLinksTolerance.GetFloat() <= fOtherCost)) {
+        if (bFound && fCost * AStaticCVars::cvOptimiseLinksTolerance.GetFloat() > fOtherCost) {
             pLink->SetStale(0.0f);
             DeleteLink(pLink);
         } else {

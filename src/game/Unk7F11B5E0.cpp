@@ -67,17 +67,17 @@ TINT TUnk7F11C494::Unk7F11C494(const TVector4 &a_rcDirection)
     TINT iAxis = 0;
     TFLOAT fBest = TVector4::DotProduct4(a_rcDirection, TVector4::VEC_POSX);
     TFLOAT fDot = TVector4::DotProduct4(a_rcDirection, TVector4::VEC_NEGX);
-    if (!(fDot <= fBest)) {
+    if (fDot > fBest) {
         fBest = fDot;
         iAxis = 1;
     }
     fDot = TVector4::DotProduct4(a_rcDirection, TVector4::VEC_NEGZ);
-    if (!(fDot <= fBest)) {
+    if (fDot > fBest) {
         fBest = fDot;
         iAxis = 2;
     }
     fDot = TVector4::DotProduct4(a_rcDirection, TVector4::VEC_POSZ);
-    if (!(fDot <= fBest))
+    if (fDot > fBest)
         iAxis = 3;
     return iAxis;
 }

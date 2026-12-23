@@ -1,0 +1,227 @@
+// Unit 0x7F0C50AC-0x7F0C6230: the entity system (include/game/TUnk7F0C54F4.h).
+#include <new>
+#include "toshi/TTextureNames.h"
+#include "toshi/TMemory.h"
+#include "game/ABaseEntity.h"
+#include "game/APlayerEntity.h"
+#include "game/AStaticCVars.h"
+#include "game/TUnk7F0C4BA0.h"
+#include "game/TUnk7F0C54F4.h"
+#include "game/TUnk80135530.h"
+#include "game/TUnk80135560.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnk80196104.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TTRB.h"
+
+extern T2GlobalAllocator lbl_80136388;
+
+void Unk7F0C66E0() __asm__("fn_7F0C66E0");
+// Prepares what an enemy of this kind needs.
+void Unk7F0D7710(TINT a_iKind) __asm__("fn_7F0D7710");
+
+TUnk7F0C54F4::TUnk7F0C54F4()
+    : m_oTypes(-1), m_oEnemyCounts(&lbl_80136388), m_iFlagsCount(0)
+{
+    m_pFlags = (TUnk7F0CFlags *)TMemalign(16, MAX_ENTITIES * sizeof(TUnk7F0CFlags));
+}
+
+TUnk7F0C54F4::~TUnk7F0C54F4()
+{
+    m_oEnemyCounts.Clear();
+    while (!m_oEntities.IsEmpty())
+        Unk7F0C5438(m_oEntities.Back());
+    for (TINT i = 0; i < m_oTypes.Count(); i++)
+        delete m_oTypes.AtUnsafe(i);
+    m_oTypes.Reset();
+    TFree(m_pFlags);
+}
+
+ABaseEntity *TUnk7F0C54F4::Unk7F0C521C(const TCHAR *a_szName)
+{
+    TString8 strPath("data/entities/");
+    strPath += a_szName;
+    TUnk7F0C57D4Type *pType = Unk7F0C5730(strPath.GetBuffer());
+    ABaseEntity *pEntity = (ABaseEntity *)pType->m_pClass->CreateObject();
+    pEntity->m_pUnk78 = pType;
+    pEntity->Unk7F0C211C();
+    pEntity->Unk7F0C27F8();
+    Unk7F0C52E8(pEntity);
+    lbl_80135530->Unk7F0C6A88(pEntity, 0);
+    return pEntity;
+}
+
+void TUnk7F0C54F4::Unk7F0C52E8(ABaseEntity *a_pEntity)
+{
+    m_oEntities.PushBack(a_pEntity);
+    if (m_oOctree.m_bReady == TTRUE)
+        m_oOctree.Insert(a_pEntity);
+    for (TINT i = 0; i < m_iFlagsCount; i++) {
+        if (m_pFlags[i].m_pOwner == a_pEntity) {
+            m_pFlags[i].m_iUnk08 = 1;
+            break;
+        }
+    }
+}
+
+void TUnk7F0C54F4::Unk7F0C538C(ABaseEntity *a_pEntity)
+{
+    if (m_oOctree.m_bReady == TTRUE)
+        m_oOctree.Remove(a_pEntity);
+    a_pEntity->Remove();
+    for (TINT i = 0; i < m_iFlagsCount; i++) {
+        if (m_pFlags[i].m_pOwner == a_pEntity) {
+            m_pFlags[i].m_iUnk08 = 0;
+            break;
+        }
+    }
+}
+
+void TUnk7F0C54F4::Unk7F0C5438(ABaseEntity *a_pEntity)
+{
+    Unk7F0C538C(a_pEntity);
+    a_pEntity->Unk7F0C2130();
+    delete a_pEntity;
+}
+
+void TUnk7F0C54F4::Unk7F0C54A0()
+{
+    while (!m_oEntities.IsEmpty())
+        Unk7F0C5438(m_oEntities.Back());
+}
+
+void TUnk7F0C54F4::Unk7F0C54F4(TUINT a_uiFlags, TFLOAT a_fDelta)
+{
+    Unk7F0C5C00();
+    Unk7F0C66E0();
+    TUnk80135530 *pGrid = lbl_80135530;
+    for (TINT i = 0; i < m_iFlagsCount; i++) {
+        TUnk7F0CFlags &rFlags = m_pFlags[i];
+        if (!rFlags.m_iUnk08)
+            continue;
+        ABaseEntity *pEntity = rFlags.m_pOwner;
+        if ((a_uiFlags & 1) && !(rFlags.m_uFlags & 0x20000))
+            continue;
+        if (!(rFlags.m_uFlags & 0x1000)) {
+            if (!(rFlags.m_uFlags & 0x200))
+                pEntity->Unk7F0C27F0(0x200);
+            rFlags.m_uFlags = (rFlags.m_uFlags & ~0xE00) | 0x1200;
+        }
+        if (rFlags.m_uFlags & 0xD00) {
+            if (!(rFlags.m_uFlags & 0x4000))
+                pEntity->Unk7F0C210C(a_fDelta);
+            if (pEntity->IsFlagged(0x2) && pEntity->IsFlagged(0x8000))
+                pGrid->Unk7F0C6A88(pEntity, 0);
+        }
+    }
+    if (AStaticCVars::cvEntityOctTree.GetBool() == TTRUE)
+        m_oOctree.DebugDraw();
+}
+
+void TUnk7F0C54F4::Unk7F0C5674()
+{
+    TUnk7F0CFlags *pFlags = m_pFlags;
+    for (TINT i = 0; i < m_iFlagsCount; i++, pFlags++) {
+        if (pFlags->m_iUnk08) {
+            if (pFlags->m_uFlags & 0x800)
+                pFlags->m_pOwner->Unk7F0C2970();
+            if (pFlags->m_uFlags & 0x8000)
+                m_oOctree.Update(pFlags->m_pOwner);
+            pFlags->m_uFlags &= ~0x9000;
+        }
+    }
+}
+
+TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C5730(const TCHAR *a_szName)
+{
+    for (TINT i = 0; i < m_oTypes.Count(); i++) {
+        if (m_oTypes.AtUnsafe(i)->m_strName.CompareNoCase(a_szName, -1) == 0)
+            return m_oTypes.AtUnsafe(i);
+    }
+    return Unk7F0C57D4(a_szName, TUnk7F0C4BA0::ms_pSingleton->Unk7F0C4FF8(a_szName));
+}
+
+TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB)
+{
+    TUnk7F0C57D4Type *pType = new TUnk7F0C57D4Type();
+    pType->m_strName = a_szName;
+    pType->m_pTRB = a_pTRB;
+    pType->m_pUnk14 = a_pTRB->GetSymbolAddress("Main");
+    pType->m_pClass = TClass::Find(*(const TCHAR **)pType->m_pTRB->GetSymbolAddress("Main"), &ABaseEntity::ms_oClass);
+    m_oTypes.Push(pType);
+    return pType;
+}
+
+void TUnk7F0C54F4::Unk7F0C5890(TUINT a_uiSearch)
+{
+    T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
+    T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
+    for (; it != itEnd; ++it)
+        it->m_uiSearch = a_uiSearch;
+}
+
+void TUnk7F0C54F4::Unk7F0C5920()
+{
+    T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
+    T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
+    AEntityIOPacket oPacket(10, TNULL);
+    for (; it != itEnd; ++it)
+        it->HandleEntityIO(TNULL, oPacket);
+}
+
+void TUnk7F0C54F4::Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
+{
+    EnemyCounts::Iterator it;
+    it = m_oEnemyCounts.Find(a_iKind);
+    if (it != m_oEnemyCounts.End()) {
+        if (a_bAdd)
+            it->m_Second.m_iCount += a_iCount;
+        else if (it->m_Second.m_iCount < a_iCount)
+            it->m_Second.m_iCount = a_iCount;
+        it->m_Second.m_iTotal += a_iCount;
+    } else {
+        TUnk7F0C5F14Val oCount;
+        oCount.m_iCount = a_iCount;
+        oCount.m_iTotal = a_iCount;
+        m_oEnemyCounts.Insert(a_iKind, oCount);
+    }
+}
+
+void TUnk7F0C54F4::Unk7F0C5B0C()
+{
+    TINT iCount = 0;
+    EnemyCounts::Iterator it;
+    EnemyCounts::Iterator itEnd = m_oEnemyCounts.End();
+    TUnk80135560 *pManager = lbl_80135560;
+    for (it = m_oEnemyCounts.Begin(); it != itEnd; ++it) {
+        TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+        Unk7F0D7710(it->m_First);
+        iCount += it->m_Second.m_iCount;
+        pManager->Unk7F0D4864(it->m_First, it->m_Second.m_iCount);
+        TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+    }
+    m_oEnemyCounts.Clear();
+    pManager->Unk7F0D54AC(iCount);
+    pManager->Unk7F0D674C(iCount);
+}
+
+void TUnk7F0C54F4::Unk7F0C5C00()
+{
+    m_oOctree.Cull();
+    TVector4 vCentre = TVector4::VEC_ZERO;
+    TINT iPlayer = lbl_8013558C->m_iUnk50;
+    if (lbl_8013558C->Unk7F10E2B8(iPlayer) && lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)
+        vCentre = ((ABaseEntity *)lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)->GetPosition();
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = pResults[i].m_pEntity;
+        if (pEntity->IsFlagged(0x1000))
+            continue;
+        TVector4 vPosition = pEntity->Unk7F0C29C4();
+        if (TVector4::DistanceSq(vCentre, vPosition) > 1024.0f)
+            pEntity->SetLOD(0x200);
+        else if (!pEntity->IsFlagged(0x1000))
+            pEntity->SetLOD(0x400);
+    }
+}

@@ -47,7 +47,7 @@ TInputInterface::InputEvent::InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad,
 TINT TInputInterface::InputEvent::GetMagnitudeInt(TINT a_iAxis) const
 {
     if (m_bIsMagnitudeFloat) {
-        if (!(m_Magnitude.Floats[a_iAxis] < -0.5f))
+        if (m_Magnitude.Floats[a_iAxis] >= -0.5f)
             return m_Magnitude.Floats[a_iAxis] > 0.5f;
 
         return -1;

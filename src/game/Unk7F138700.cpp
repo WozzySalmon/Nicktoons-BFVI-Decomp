@@ -98,7 +98,7 @@ void APropCoconuke::Unk7F0C210C(TFLOAT a_fDeltaTime)
             m_vVelocity += vGravity;
         }
         TVector4 vPosition = m_oMatrix.GetTranslation() + m_vVelocity * a_fDeltaTime;
-        if (!(vPosition.y <= m_fGroundY)) {
+        if (vPosition.y > m_fGroundY) {
             vPosition.y = m_fGroundY;
             m_eState = State_Idle;
             fn_7F0159FC(58, vPosition, -1, -1.0f);

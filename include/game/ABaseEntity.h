@@ -4,6 +4,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/TUnk7F0C7868.h"
 #include "game/TUnk7F0CFlags.h"
+#include "game/TUnk7F0C57D4Type.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
@@ -17,6 +18,7 @@ class APathfindingComponent;
 class AEntityModelComponent;
 class TUnk7F162148;
 class TUnk7F162610;
+struct TUnk7F0C6A88Item;
 
 class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
     TDECLARE_CLASS();
@@ -71,6 +73,8 @@ public:
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
     // What its collision queries look for.
     TINT GetCollisionMask() const TSTRIPPED;
+    // How detailed it is, by how far away it is: 0x200, 0x400 or 0x800.
+    void SetLOD(TINT a_iLOD) TSTRIPPED;
     // Gives it an ID and enters it in the table.
     void SetID(TINT a_iID) TSTRIPPED;
 
@@ -96,18 +100,14 @@ public:
     TMatrix44 m_oMatrix;
     TVector4 m_oVec50;
     TINT m_iUnk60;
-    TINT m_iUnk64;
+    TUINT m_uiSearch; // 0x64: the last search of the grid that found it
     TFLOAT m_fUnk68;
     TFLOAT m_fUnk6C; // how long it has been in the state
     TUnk7F0CFlags *m_pFlags;
     // The event that must have happened before it can be used.
     TString8 *m_pUnk74;
-    // Its type's data; each class has its own layout at +0x14.
-    struct TUnk78 {
-        TUINT8 m_aUnk00[0x14];
-        void *m_pUnk14;
-    } *m_pUnk78;
-    void *m_pUnk7C;
+    TUnk7F0C57D4Type *m_pUnk78; // its type
+    TUnk7F0C6A88Item *m_pGridItems; // the first of its places in the grid
     TUnk7F0C7868::Cube *m_pOctreeCube; // where it is in the octree
     TUINT8 m_aUnk84[0xc];
 };
@@ -118,6 +118,14 @@ inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
+inline void ABaseEntity::SetLOD(TINT a_iLOD)
+{
+    if ((GetFlags() & 0xE00) != a_iLOD)
+        Unk7F0C27F0(a_iLOD);
+    m_pFlags->m_uFlags &= ~0xE00;
+    m_pFlags->m_uFlags |= a_iLOD | 0x1000;
+}
+
 inline void ABaseEntity::SetID(TINT a_iID)
 {
     if (m_iUnk0E >= 0)

@@ -62,7 +62,7 @@ APlayerEntity *APickupSamPowerSuit::Unk7F13A920(TFLOAT a_fRange)
     lbl_8013558C->Unk7F10E480(apPlayers);
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && apPlayers[i]->Unk80() == 4 && apPlayers[i]->m_iUnk120 != 0 && !apPlayers[i]->Unk82()) {
-            if (!(TVector4::DistanceSq(m_oMatrix.GetTranslation(), apPlayers[i]->m_oMatrix.GetTranslation()) > fRangeSq))
+            if (TVector4::DistanceSq(m_oMatrix.GetTranslation(), apPlayers[i]->m_oMatrix.GetTranslation()) <= fRangeSq)
                 return apPlayers[i];
         }
     }

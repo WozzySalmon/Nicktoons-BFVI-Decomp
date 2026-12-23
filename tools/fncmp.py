@@ -70,10 +70,9 @@ What is compared, and the mark on a line that fails:
 - Data in .bss (no bytes) or data whose original address is unknown is also
   UNVERIFIED. Such lines are marked "??" in the listing.
 
-Default flags are the game's (configure.py cflags_game): -O2 -fno-weak -frepo
+Default flags are the game's (configure.py cflags_game): -O2 -ffast-math -fno-weak -frepo
 (an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo;
-units configure.py builds with cflags_game_norepo get it automatically, and
-units built with cflags_game_fastmath get -ffast-math)
+units configure.py builds with cflags_game_norepo get it automatically)
 and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
@@ -102,7 +101,7 @@ SYMBOLS = ROOT / "config/GU6E78/symbols.txt"
 ORIG_DOL = ROOT / "orig/GU6E78/main_vm.dol"
 SHM_DIR = str(prodg_cc.SHM_ROOT)
 
-DEFAULT_FLAGS = ["-O2", "-fno-weak", "-frepo", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GU6E78/include'}"]
+DEFAULT_FLAGS = ["-O2", "-ffast-math", "-fno-weak", "-frepo", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GU6E78/include'}"]
 
 # Relocation kinds and the instruction field each one fills in.
 KIND_MASKS = {"addr16_ha": 0xFFFF, "addr16_h": 0xFFFF, "addr16_l": 0xFFFF,
@@ -515,7 +514,6 @@ def source_unit(src):
 
 
 _NOREPO_UNITS = None
-_FASTMATH_UNITS = None
 
 
 def norepo_units():
@@ -527,15 +525,6 @@ def norepo_units():
     return _NOREPO_UNITS
 
 
-def fastmath_units():
-    """Units that configure.py builds with cflags_game_fastmath (-ffast-math)."""
-    global _FASTMATH_UNITS
-    if _FASTMATH_UNITS is None:
-        text = (ROOT / "configure.py").read_text()
-        _FASTMATH_UNITS = set(re.findall(r'Object\(\w+,\s*"([^"]+)",\s*cflags=cflags_game_fastmath', text))
-    return _FASTMATH_UNITS
-
-
 def compile_src(src, version, flags, out, symbol=None, unit_override=None, allow_fail=False):
     """Compile as the build does: through tools/prodg_cc.py, so a unit's template
     instances (-frepo) are emitted the same way."""
@@ -545,8 +534,6 @@ def compile_src(src, version, flags, out, symbol=None, unit_override=None, allow
     if unit in norepo_units() and "-fno-repo" not in flags:
         # Compile the unit with the flags the build gives it.
         flags = [*flags, "-fno-repo"]
-    if unit in fastmath_units() and "-ffast-math" not in flags:
-        flags = [*flags, "-ffast-math"]
     if isinstance(symbol, (list, tuple, set)):
         also = tuple(symbol)
     elif symbol:

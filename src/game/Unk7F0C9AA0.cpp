@@ -53,7 +53,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
     vEnd = vStart + a_rcMove;
     vDirection = vEnd - vStart;
     TFLOAT fDistance = vDirection.Magnitude();
-    if (!(fDistance > 0.0f)) {
+    if (fDistance <= 0.0f) {
         Unk7F0CA7B4(a_pEntity, vStart, a_rvPosition);
         return a_rcMove;
     }
@@ -84,7 +84,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
         return a_rcMove;
     }
 
-    if (!(fStep <= 0.0f) && !(-vNormal.y >= g_fGroundCos) && !(vNormal.Unk7F299154(vDirection) >= lbl_8013554C)) {
+    if (fStep > 0.0f && -vNormal.y < g_fGroundCos && vNormal.Unk7F299154(vDirection) < lbl_8013554C) {
         // It hit a step: goes on from above it.
         fStep += 0.095f;
         vStart.y -= fStep;
@@ -139,7 +139,7 @@ public:
 
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
-        if (!(a_rcNormal.y > -g_fGroundCos) && a_pTriangle) {
+        if (a_rcNormal.y <= -g_fGroundCos && a_pTriangle) {
             TFLOAT fLowest = TMath::Max(a_pTriangle[0].y, a_pTriangle[1].y, a_pTriangle[2].y);
             return m_fBottom > fLowest;
         }
@@ -172,7 +172,7 @@ TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a
         const TVector4 &rcHalfSize = a_pEntity->GetHalfSize();
         TFLOAT fLength = vMove.Magnitude();
         oFunctor.m_fBottom = a_rvPosition.y + rcHalfSize.y;
-        if (!(fLength > g_fEpsilon))
+        if (fLength <= g_fEpsilon)
             break;
         TFLOAT fDistance = fLength;
         vDirection = vMove;
@@ -187,9 +187,9 @@ TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a
             a_pTouched->Add(pHit, vNormal, oFunctor.m_szGroup);
 
         TVector4 vMask(1.0f, 1.0f, 1.0f, 1.0f);
-        if (!(vNormal.y <= -g_fGroundCos) && !(vNormal.y >= g_fGroundCos)) {
+        if (vNormal.y > -g_fGroundCos && vNormal.y < g_fGroundCos) {
             // A wall: pushes it back level, unless it goes down.
-            if (!(!(a_rvMove.y <= 0.0f) && vMove.y > 0.0f)) {
+            if (!(a_rvMove.y > 0.0f && vMove.y > 0.0f)) {
                 vNormal.y = 0.0f;
                 vNormal.Normalise();
             }

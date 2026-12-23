@@ -4,12 +4,6 @@
 #include "game/AVisibleEntity.h"
 #include "toshi/TString8.h"
 
-// What an entity's type is made of; its name is at 0x8.
-struct TUnk7F0CBF2CType {
-    TUINT8 m_aUnk00[0x8];
-    TString8 m_strName; // 0x8
-};
-
 // The object at lbl_80135120, which has the entity types' animations.
 class TUnk80135120 {
 public:
@@ -52,7 +46,7 @@ void AVisibleEntity::Unk7F0C211C()
 
 void AVisibleEntity::Unk7F0CBF2C()
 {
-    void *pUnk = lbl_80135120->Unk7F024D3C(((TUnk7F0CBF2CType *)m_pUnk78)->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
+    void *pUnk = lbl_80135120->Unk7F024D3C(m_pUnk78->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
     m_pUnk94 = new TUnk7F162148(this, pUnk);
 }
 

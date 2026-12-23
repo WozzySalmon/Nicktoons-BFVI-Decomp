@@ -10,6 +10,11 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   (`& 1`, e.g. `bool b = true; b &= f(); b &= g();`).
 
 <!-- archive: L458-L460 -->
+- **This game was built with `-ffast-math`** (`docs/compiler.md`): `a < b` and
+  `!(a >= b)` give the same code, so write `a < b`. The rules below that ask
+  for `!(a >= b)` / `!(a <= b)`, or for an `if` around a `do ... while`, describe
+  plain `-O2`. The flag also reorders products and sums (`4.0f * a * c`): try
+  the textbook formula first.
 - **Unordered-aware float comparisons:** `cror un, eq, lt` (`so` in objdump)
   before a branch comes from `<=` (`if (!(a <= b))`), and `cror un, eq, gt`
   comes from `>=` (`if (!(a >= b))`). `a > b` / `a < b` compile differently.

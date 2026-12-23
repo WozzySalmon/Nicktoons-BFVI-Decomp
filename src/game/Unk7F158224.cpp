@@ -93,7 +93,7 @@ void AProjectileGroundEruption::Unk05(TINT a_iUnk)
         TFLOAT fRangeSq = fRange * fRange;
         for (TINT i = 0; i < 4; i++) {
             if (apPlayers[i] != TNULL && IsFlag4((ABaseEntity *)apPlayers[i])) {
-                if (!(TVector4::DistanceSq(m_vUnk20, ((ABaseEntity *)apPlayers[i])->m_oMatrix.GetTranslation()) > fRangeSq))
+                if (TVector4::DistanceSq(m_vUnk20, ((ABaseEntity *)apPlayers[i])->m_oMatrix.GetTranslation()) <= fRangeSq)
                     Unk7F15D4B8(apPlayers[i]);
             }
         }
@@ -112,7 +112,7 @@ void AProjectileGroundEruption::Unk04(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < NUM_EFFECTS; i++)
         m_aEffects[i].Update(a_fDeltaTime);
     if (!m_bStopped) {
-        if (!(m_fTimeLeft >= 0.0f)) {
+        if (m_fTimeLeft < 0.0f) {
             Stop(1);
         } else if (!FollowGround(a_fDeltaTime)) {
             Stop(0);
@@ -134,7 +134,7 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
     TFLOAT fUnk;
     if (pWorld->Unk7F07C420(GetPosition(), s_vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fUnk,
                                   ((ABaseEntity *)m_pUnk08)->Unk7F0C2974(), 0, 0, 64, 39) &&
-        !(vNormal.y > -lbl_80136C44)) {
+        vNormal.y <= -lbl_80136C44) {
         TVector4 vVelocity = m_vUnk30;
         TFLOAT fSpeed = vVelocity.Magnitude();
         m_fDistance += fSpeed * a_fDeltaTime;
@@ -152,7 +152,7 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
 // Starts the next effect if it has moved far enough.
 void AProjectileGroundEruption::Erupt()
 {
-    if (!(m_fDistance <= 1.0f)) {
+    if (m_fDistance > 1.0f) {
         TMatrix44 oMatrix;
         GetMatrix(oMatrix);
         m_iEffect++;

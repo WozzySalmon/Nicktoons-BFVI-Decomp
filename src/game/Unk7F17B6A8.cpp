@@ -12,7 +12,7 @@ extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
 template <class T>
 static inline const T &CamMax(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA >= a_rB))
+    if (a_rA < a_rB)
         return a_rB;
     return a_rA;
 }
@@ -20,7 +20,7 @@ static inline const T &CamMax(const T &a_rA, const T &a_rB)
 template <class T>
 static inline const T &CamMin(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA <= a_rB))
+    if (a_rA > a_rB)
         return a_rB;
     return a_rA;
 }

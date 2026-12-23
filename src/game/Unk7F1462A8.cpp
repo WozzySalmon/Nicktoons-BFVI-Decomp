@@ -93,7 +93,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
         GetPathfinding(GetEntity())->GetSteer()->Unk7F0C4B90();
-    } else if (!(m_fSteerEndTime >= lbl_800AD5A0.m_fTime)) {
+    } else if (m_fSteerEndTime < lbl_800AD5A0.m_fTime) {
         m_uiFlags &= ~1;
         m_fSteerEndTime = 0.0f;
         return TFALSE;
@@ -124,19 +124,18 @@ void AAINavigator::CheckProgress()
         const TVector4 &rvGoal = m_CurrentGoal.GetGoal();
         TFLOAT fX = rvPosition.x - rvGoal.x;
         TFLOAT fZ = rvPosition.z - rvGoal.z;
-        if (!(fX * fX + fZ * fZ > m_CurrentGoal.m_fRadius))
+        if (fX * fX + fZ * fZ <= m_CurrentGoal.m_fRadius)
             OnReachedGoal();
         break;
     }
     case 1:
     case 3:
-        if (!(TVector4::DistanceSq(m_CurrentGoal.GetGoal(), GetEntity()->GetPosition()) >
-              TMath::Max(s_fMinRadius, m_CurrentGoal.m_fRadius)))
+        if (TVector4::DistanceSq(m_CurrentGoal.GetGoal(), GetEntity()->GetPosition()) <= TMath::Max(s_fMinRadius, m_CurrentGoal.m_fRadius))
             OnReachedGoal();
         break;
     case 2: {
         TFLOAT fDistanceSq = TVector4::DistanceSq(m_CurrentGoal.GetGoal(), rvPosition);
-        if (fDistanceSq <= m_CurrentGoal.m_fRadius || !(fDistanceSq > 0.3f))
+        if (fDistanceSq <= m_CurrentGoal.m_fRadius || fDistanceSq <= 0.3f)
             OnReachedGoal();
         break;
     }
@@ -158,9 +157,9 @@ void AAINavigator::Unk7F0C4B8C(TFLOAT a_fDeltaTime)
 
         // Stuck in place: give up.
         m_fStuckTime += a_fDeltaTime;
-        if (!(TVector4::DistanceSq(GetEntity()->GetPosition(), m_vLastPosition) <= s_fStuckDistanceSq))
+        if (TVector4::DistanceSq(GetEntity()->GetPosition(), m_vLastPosition) > s_fStuckDistanceSq)
             m_fStuckTime = 0.0f;
-        if (!(m_fStuckTime < 1.5f)) {
+        if (m_fStuckTime >= 1.5f) {
             m_eResult = RESULT_Failed;
             m_eState = STATE_Finished;
             m_pMotor->StopImmediate();
@@ -251,7 +250,7 @@ TBOOL AAINavigator::BuildPathLocal(BuildPathState &a_rState, TFLOAT a_fRadius, c
     TBOOL *pPathInvalid = a_eDoubleBuffer != DOUBLEBUFFER_Current ? &m_abPathInvalid[m_iCurrentPath == 0] : &m_abPathInvalid[m_iCurrentPath];
     *pPathInvalid = TTRUE;
 
-    if (!(TVector4::DistanceSq(a_rState.m_vGoal, a_rState.m_vStart) > g_fLocalRangeSq)) {
+    if (TVector4::DistanceSq(a_rState.m_vGoal, a_rState.m_vStart) <= g_fLocalRangeSq) {
         TINT eResult = m_pPathFinder->PathFindLocal(a_rState.m_vStart, a_rState.m_vGoal, pPath, a_fRadius);
         if (eResult == 1) {
             *pPathInvalid = TFALSE;

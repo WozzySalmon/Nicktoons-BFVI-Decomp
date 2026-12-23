@@ -23,7 +23,7 @@ GCSaveLoadState *TUnk7F0ADAC0::Run(TFLOAT a_fDeltaTime)
 
     TBOOL bDone = TFALSE;
     m_fTime -= a_fDeltaTime;
-    if (!(m_fTime > 0.0f)) {
+    if (m_fTime <= 0.0f) {
         if (!m_bWaiting) {
             m_bWaiting = TTRUE;
             m_fTime = m_fTime2;

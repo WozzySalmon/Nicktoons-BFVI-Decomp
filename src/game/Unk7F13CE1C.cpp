@@ -50,7 +50,7 @@ void APickupParrotFeather::Unk7F0C210C(TFLOAT a_fDeltaTime)
         TMath::Clip(fFade, 0.0f, 1.0f);
         Unk7F13CB14(fFade);
         m_fTimeLeft -= a_fDeltaTime;
-        if (!(m_fTimeLeft >= 0.0f)) {
+        if (m_fTimeLeft < 0.0f) {
             Unk7F0C2808(TFALSE);
             Unk7F0C2134(0);
             Unk7F139FBC();
@@ -79,13 +79,13 @@ void APickupParrotFeather::Unk7F13AD5C(TFLOAT a_fDeltaTime)
     TFLOAT fZ = TMath::Lerp(0.0f, m_fSwayZ, m_fSwayTime);
     if (!m_bSwayBack) {
         m_fSwayTime += fStep;
-        if (!(m_fSwayTime <= 1.0f)) {
+        if (m_fSwayTime > 1.0f) {
             m_fSwayTime = 1.0f;
             m_bSwayBack = TTRUE;
         }
     } else {
         m_fSwayTime -= fStep;
-        if (!(m_fSwayTime >= 0.0f)) {
+        if (m_fSwayTime < 0.0f) {
             m_fSwayTime = 0.0f;
             m_bSwayBack = TFALSE;
         }

@@ -131,12 +131,12 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         TUnk7F0BE9A4 *pOurMotor = GetPathfinding(GetEntity())->GetMotor();
         TUnk7F0BE9A4 *pTheirMotor = GetPathfinding(pObstruction)->GetMotor();
 
-        if (!(fDistSq <= 4.0f)) {
+        if (fDistSq > 4.0f) {
             iResult = pProbe->CheckGroundMove(vStart, vGoal, 0x12);
-        } else if (!(TVector4::DotProduct3(pTheirMotor->GetDesiredFacing(), pOurMotor->GetDesiredFacing()) <= 0.0f) &&
-                   !(pOurMotor->GetCurrentSpeed() <= 0.1f) &&
+        } else if (TVector4::DotProduct3(pTheirMotor->GetDesiredFacing(), pOurMotor->GetDesiredFacing()) > 0.0f &&
+                   pOurMotor->GetCurrentSpeed() > 0.1f &&
                    (TMath::Abs(pOurMotor->GetCurrentSpeed() - pTheirMotor->GetCurrentSpeed()) < 0.2f ||
-                    !(pTheirMotor->GetCurrentSpeed() <= pOurMotor->GetCurrentSpeed()))) {
+                    pTheirMotor->GetCurrentSpeed() > pOurMotor->GetCurrentSpeed())) {
             vGoal = a_rvGoal;
             iResult = pProbe->CheckGroundMove(vStart, vGoal, 0x12);
         } else if (Unk7F147758(a_rvStart, a_rvGoal, rObstruction.m_pObject->m_pOwner)) {
@@ -268,7 +268,7 @@ extern const TFLOAT g_fNodeRange __asm__("lbl_80136C38");
 AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AAINodeCache &a_rCache, TINT &a_rMoveKind,
                                                 TBOOL a_bFromNode, TUINT32 a_uiProbeFlags)
 {
-    if (a_rCache.m_iFilledSize == 0 || !(TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) <= 0.04f)) {
+    if (a_rCache.m_iFilledSize == 0 || TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) > 0.04f) {
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 1, g_fNodeRange, 0xFF);
         for (TINT i = 0; i < rNodes.Size(); i++)
             a_rCache.m_apNodes[i] = rNodes.At(i).m_pNode;

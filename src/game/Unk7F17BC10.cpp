@@ -21,7 +21,7 @@ template <class T>
 static inline const T &SceneMax(const T &a_rA, const T &a_rB)
 {
     const T *p = &a_rA;
-    if (!(a_rA >= a_rB))
+    if (a_rA < a_rB)
         p = &a_rB;
     return *p;
 }
@@ -98,7 +98,7 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     TMatrix44 oMatrix = pTransform->GetLocalMatrix();
     TMatrix44::TransformVector(oBounding.m_Origin, oMatrix, oBounding.m_Origin);
 
-    if (!(oBounding.m_fRadius <= 0.0f)) {
+    if (oBounding.m_fRadius > 0.0f) {
         iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetWorldPlanes(), uiOldClipFlags, -1);
         if (iClipFlags < 0)
             return TFALSE;
@@ -119,9 +119,9 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     TFLOAT fDistance = vDiff.Magnitude();
 
     if (m_eFlags & FLAGS_OPACITY) {
-        if (!(m_fOpacity > 0.0f))
+        if (m_fOpacity <= 0.0f)
             return TFALSE;
-    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && !(fDistance < m_fFadeStart) && !(m_fFadeStart >= m_fFadeEnd) &&
+    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && fDistance >= m_fFadeStart && m_fFadeStart < m_fFadeEnd &&
                fDistance > m_fFadeEnd) {
         return TFALSE;
     }
@@ -139,11 +139,11 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     TINT iLOD = 0;
     TFLOAT fLODDistance = fDistance;
     TFLOAT fFOV = pContext->m_pCamera->GetFOV();
-    if (!(fFOV >= 1.0f))
+    if (fFOV < 1.0f)
         fLODDistance = fDistance - (1.0f - fFOV) * 16.0f;
 
     for (TINT i = pModel->m_iNumLODs - 1; i > 0; i--) {
-        if (!(fLODDistance <= pModel->m_aLODDistances[i - 1])) {
+        if (fLODDistance > pModel->m_aLODDistances[i - 1]) {
             iLOD = i;
             break;
         }
@@ -152,7 +152,7 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     if (iLOD >= pModel->m_iNumLODs)
         iLOD = pModel->m_iNumLODs - 1;
 
-    if (!(fDistance >= s_fContextFade1End)) {
+    if (fDistance < s_fContextFade1End) {
         pContext->m_eFlags |= 0x400;
         pContext->m_vUnk170.w = (fDistance <= s_fContextFade1Start)
                                   ? 1.0f
@@ -163,7 +163,7 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
         pContext->m_vUnk170.w = 0.0f;
     }
 
-    if (!(fDistance >= s_fContextFade2End)) {
+    if (fDistance < s_fContextFade2End) {
         pContext->m_eFlags |= 0x800;
         pContext->m_fUnk3B4 = (fDistance <= s_fContextFade2Start)
                                   ? 1.0f

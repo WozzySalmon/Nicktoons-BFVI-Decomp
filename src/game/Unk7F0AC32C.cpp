@@ -202,7 +202,7 @@ void TUnk7F0AC32C::SetStep(TINT a_iStep)
         }
         break;
     case 6:
-        if (!(m_fTime >= 5.0f))
+        if (m_fTime < 5.0f)
             m_pSKU->SetTextTime(5.0f - m_fTime);
         else
             m_pSKU->SetTextVisible(TFALSE);
