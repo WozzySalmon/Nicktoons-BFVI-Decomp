@@ -11803,3 +11803,8 @@ OnRemoval__18ATrophyViewerState	game/Unk7F0526EC	7F053970	claude	2026-12-23	matc
 Unk7F045AFC__18ATrophyViewerState	game/Unk7F0526EC	7F053CF4	claude	2026-12-23	matched	written with the GUI's classes
 Unk7F045B0C__18ATrophyViewerState	game/Unk7F0526EC	7F053CFC	claude	2026-12-23	matched	written with the GUI's classes
 __12TUnk7F05C2E8ffPi	game/Unk7F05BB40	7F05C2E8	claude	2026-12-23	matched	written with the GUI's classes
+__18AEndLevelMenuStateRC8TString8	game/Unk7F04ACD4	7F04ACF8	claude	2026-12-23	matched	written with the GUI's classes
+Unk7F04AF44__18AEndLevelMenuState	game/Unk7F04ACD4	7F04AF44	claude	2026-12-23	matched	written with the GUI's classes
+CreatePickups__18AEndLevelMenuState	game/Unk7F04ACD4	7F04AF90	claude	2026-12-23	matched	written with the GUI's classes
+CreateFinds__18AEndLevelMenuState	game/Unk7F04ACD4	7F04BF3C	claude	2026-12-23	matched	written with the GUI's classes
+Size__Ct8T2Vector2Zii11	game/Unk7F04ACD4	7F04C84C	claude	2026-12-23	matched	written with the GUI's classes

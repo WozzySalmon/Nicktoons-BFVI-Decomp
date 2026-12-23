@@ -138,7 +138,19 @@ struct TUnk80135224Data {
     TFLOAT m_fUnk88C;          // 0x88C: and its width, a part of the screen's
     TUINT8 m_aUnk890[0x894 - 0x890];
     TFLOAT m_fUnk894;          // 0x894
-    TUINT8 m_aUnk898[0x8CC - 0x898];
+    TFLOAT m_fUnk898;          // 0x898: the end of a level: the size of its frame,
+    TFLOAT m_fUnk89C;          // 0x89C
+    TFLOAT m_fUnk8A0;          // 0x8A0: the gap below the title,
+    TFLOAT m_fUnk8A4;          // 0x8A4: the size of a player's part
+    TFLOAT m_fUnk8A8;          // 0x8A8
+    TFLOAT m_fUnk8AC;          // 0x8AC: and its position,
+    TFLOAT m_fUnk8B0;          // 0x8B0
+    TFLOAT m_fUnk8B4;          // 0x8B4: how far the face is from that,
+    TINT m_iUnk8B8;            // 0x8B8: the colour behind it,
+    TINT m_iUnk8BC;            // 0x8BC
+    TINT m_iUnk8C0;            // 0x8C0
+    TFLOAT m_fUnk8C4;          // 0x8C4: and the gaps between what is found
+    TFLOAT m_fUnk8C8;          // 0x8C8
     TFLOAT m_fUnk8CC;          // 0x8CC: the countdown: how long its number fades,
     TFLOAT m_fUnk8D0;          // 0x8D0: how long it changes its size,
     TFLOAT m_fUnk8D4;          // 0x8D4: its largest size,
