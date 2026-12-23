@@ -1,101 +1,1321 @@
-// Registers class ASavageCabbage.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0F23F4-0x7F0F758C: ASavageCabbage, a boss.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
-#include "game/ABaseEntity.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModelAnimInterface.h"
+#include "game/AAttackMessage.h"
+#include "game/AEntityComponents.h"
+#include "game/AEntityModelComponent.h"
+#include "game/AEntityParams.h"
+#include "game/AFlythroughState.h"
+#include "game/AGenericProjectile.h"
+#include "game/AModel.h"
+#include "game/AModelInstance.h"
+#include "game/APlayerEntity.h"
+#include "game/AProjectileManager.h"
+#include "game/AProjectileSavageCabbage.h"
+#include "game/ARandom.h"
 #include "game/ASavageCabbage.h"
+#include "game/ASavageCabbageLeaves.h"
+#include "game/ASavageCabbageTentacle.h"
+#include "game/PoolBlocks.h"
+#include "game/TUnk7F081788.h"
+#include "game/TUnk7F081F48.h"
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F086C1C.h"
+#include "game/TUnk7F0BE9A4.h"
+#include "game/TUnk7F0C54F4.h"
+#include "game/TUnk7F0CFlags.h"
+#include "game/TUnk80135530.h"
+#include "game/TUnk8013558C.h"
+#include "game/TUnkStateMgr.h"
 
-void Unk7F026A38(void *a_pUnk, void *a_pLocator, TMatrix44 *a_pOut) __asm__("GetBoneMatrix__14AModelInstanceiP9TMatrix44");
-void Unk7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fValue) __asm__("Unk7F2932B8__9TMatrix44f");
-void Unk7F0F7E6C(void *a_pTentacle) __asm__("fn_7F0F7E6C");
-void Unk7F0F91A8(void *a_pTentacle, const TMatrix44 &a_rcMatrix) __asm__("Unk7F0F91A8__22ASavageCabbageTentacle");
-TFLOAT Unk7F1724A4(const TVector4 &a_rcVec) __asm__("Magnitude__C8TVector4");
-extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 
-TClass *ASavageCabbage::GetClass() const { return &ms_oClass; }
-TObject *ASavageCabbage::CreateTObject() { return (TObject *)new ASavageCabbage(); }
-TObject *ASavageCabbage::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASavageCabbage(); }
-void ASavageCabbage::InitialiseClass() {}
-void ASavageCabbage::DeinitialiseClass() {}
-TClass ASavageCabbage::ms_oClass("ASavageCabbage", &ABaseEntity::ms_oClass, ASavageCabbage::CreateTObject, ASavageCabbage::CreateTObjectInPlace,
-                       ASavageCabbage::InitialiseClass, ASavageCabbage::DeinitialiseClass, 0x10000,
-                       sizeof(ASavageCabbage), 16);
+TDEFINE_CLASS(ASavageCabbage, ABaseEntity, 0x10000, 16);
 
-TVector4 lbl_800CDBF0[3] = {
+static TVector4 s_avHeadSizes[ASavageCabbage::NUM_HEADS] = {
     TVector4(5.0f, 5.0f, 5.0f),
     TVector4(5.0f, 5.0f, 5.0f),
     TVector4(5.0f, 5.0f, 5.0f),
 };
 
-TVector4 lbl_800CDC20[4] = {
+// Where the swallowed players wait, and where they come out.
+static TVector4 s_avSwallowedPositions[ASavageCabbage::MAX_PLAYERS] = {
     TVector4(-5.3f, -0.2f, -19.0f),
     TVector4(-12.0f, -0.2f, -16.5f),
     TVector4(12.0f, -0.2f, -16.5f),
     TVector4(4.45f, -0.2f, -19.0f),
 };
 
-TVector4 lbl_800CDC60(0.0f, -4.6f, -2.6f);
+static TVector4 s_vSpitOutPosition(0.0f, -4.6f, -2.6f);
 
-void ASavageCabbage::Unk7F0F3538()
+ASavageCabbage::ASavageCabbage()
+    : m_bUnk90(TFALSE), m_iStage(0), m_iHead(0), m_bAllDead(TFALSE), m_fWaitTime(0.0f), m_pCaught(TNULL), m_pRoots(TNULL),
+      m_oHeadFX1(this), m_oHeadFX2(this), m_oHeadFX3(this), m_pCollision(TNULL), m_iHits(0), m_fTurnSpeed(0.0f), m_pState(TNULL),
+      m_fNoTentacleTime(0.0f), m_iNumSpits(0), m_iNumSpitUps(0), m_bUnk420(TFALSE), m_fNoHitTime(0.0f),
+      m_cvSpitVelocity("cabbage_spit_vel", 9.5f), m_cvSpitDrop("cabbage_spit_drop", 5.0f), m_cvSpitMass("cabbage_spit_mass", 1.0f),
+      m_cvSpitAir("cabbage_spit_air", 0.25f), m_cvSpitUpVelocity("cabbage_spitup_vel", 9.5f),
+      m_cvSpitUpDrop("cabbage_spitup_drop", 5.0f), m_cvSpitUpMass("cabbage_spitup_mass", 3.0f),
+      m_cvSpitUpAir("cabbage_spitup_air", 0.75f), m_cvShowSpit("cabbage_show_spit", false),
+      m_cvVomitShow("cabbage_vomit_show", false), m_cvVomitArc("vomit_arc", 0.9f), m_cvVomitRadius("vomit_radius", 4.0f),
+      m_cvVomitHeight("vomit_height", 2.0f), m_cvVomitDamage("vomit_damage", 2), m_cvVomitKnockback("vomit_knockback", 2),
+      m_cvChewTime("chew_time", 1.0f), m_cvChewXZSpeed("chew_xzspeed", 15.0f), m_cvChewYSpeed("chew_yspeed", 10.0f),
+      m_cvChewDecel("chew_decel", 7.5f), m_cvVomitRange("vomit_range", g_fHalfPi * 0.5f), m_bVomitTwoPlayers(TFALSE)
 {
-    for (int i = 0; i < 3; i++) {
-        TMatrix44 mat;
-        Unk7F026A38(m_pUnkAC->m_pUnk0C, m_aLocator[i], &mat);
-        Unk7F16CFA4(&mat, lbl_80136CAC);
-        Unk7F0F91A8(m_apTentacle2[i], mat);
+    m_pFlags->m_uFlags |= 0x40;
+    m_bUnk90 = TTRUE;
+    m_apSwallowed[0] = TNULL;
+    m_apSwallowed[1] = TNULL;
+    m_apSwallowed[2] = TNULL;
+    m_apSwallowed[3] = TNULL;
+}
+
+ASavageCabbage::~ASavageCabbage()
+{
+    delete m_pRoots;
+    delete m_pState;
+    for (TINT i = 0; i < NUM_HEADS; i++) {
+        delete m_apHeads[i];
+        delete m_apMeshes[i];
+    }
+    delete m_pCollision;
+}
+
+void ASavageCabbage::ProcessParams(AEntityParams *a_pParams)
+{
+    ABaseEntity::ProcessParams(a_pParams);
+    a_pParams->Unk7F0C8D90(&m_aiHitPoints[0], "Head1HitPoints");
+    a_pParams->Unk7F0C8D90(&m_aiHitPoints[1], "Head2HitPoints");
+    a_pParams->Unk7F0C8D90(&m_aiHitPoints[2], "Head3HitPoints");
+    a_pParams->Unk7F0C8E44(&m_fResetTime, "ResetTimer");
+    a_pParams->Unk7F0C8E44(&m_fTentacleDelay, "TentacleDelay");
+    a_pParams->Unk7F0C8E44(&m_fTentacleInterval, "TentacleInterval");
+    a_pParams->Unk7F0C8D90(&m_iSmallTentacleCount, "SmallTentacleCount");
+    a_pParams->Unk7F0C8E44(&m_fSmallTentacleAttackLength, "SmallTentacleAttackLength");
+    a_pParams->Unk7F0C8E44(&m_fLargeTentacleAttackLength, "LargeTentacleAttackLength");
+    a_pParams->Unk7F0C8D90(&m_iTentacleHitPoints, "TentacleHitPoints");
+    a_pParams->Unk7F0C8D90(&m_iSmallTentacleDamage, "SmallTentacleDamage");
+    a_pParams->Unk7F0C8D90(&m_iSmallTentacleKnockback, "SmallTentacleKnockback");
+    a_pParams->Unk7F0C8D90(&m_iLargeTentacleDamage, "LargeTentacleDamage");
+    a_pParams->Unk7F0C8D90(&m_iLargeTentacleKnockback, "LargeTentacleKnockback");
+    a_pParams->Unk7F0C8E44(&m_fTentacleBurstDelay, "TentacleBurstDelay");
+    a_pParams->Unk7F0C8E44(&m_fTentaclePredictionLow, "TentaclePredictionLow");
+    a_pParams->Unk7F0C8E44(&m_fTentaclePredictionHigh, "TentaclePredictionHigh");
+    a_pParams->Unk7F0C8E44(&m_fShakePenetrate, "ShakePenetrate");
+    a_pParams->Unk7F0C8E44(&m_fShakeSmall, "ShakeSmall");
+    a_pParams->Unk7F0C8E44(&m_fShakeLarge, "ShakeLarge");
+    a_pParams->Unk7F0C8E44(&m_fSpitRadius, "SpitRadius");
+    a_pParams->Unk7F0C8D90(&m_oSpit.m_iDamage, "SpitDamage");
+    a_pParams->Unk7F0C8D90(&m_oSpit.m_iRecoil, "SpitKnockback");
+    a_pParams->Unk7F0C8E44(&m_oSpit.m_fBindTime, "BindTime");
+    a_pParams->Unk7F0C8D90(&m_iSpitForwardCount, "SpitForwardCount");
+    a_pParams->Unk7F0C8D90(&m_iSpitUpCount, "SpitUpCount");
+    a_pParams->Unk7F0C8E44(&m_fVomitArc, "VomitArc");
+    a_pParams->Unk7F0C8E44(&m_fVomitRange, "VomitRange");
+    a_pParams->Unk7F0C8E44(&m_fVomitHeight, "VomitHeight");
+    a_pParams->Unk7F0C8D90(&m_iVomitDamage, "VomitDamage");
+    a_pParams->Unk7F0C8D90(&m_iVomitKnockback, "VomitKnockback");
+    a_pParams->Unk7F0C8E44(&m_fChewSpitTime, "Chew_SpitTime");
+    a_pParams->Unk7F0C8E44(&m_fChewSpitXZSpeed, "Chew_SpitXZSpeed");
+    a_pParams->Unk7F0C8E44(&m_fChewSpitYSpeed, "Chew_SpitYSpeed");
+    a_pParams->Unk7F0C8E44(&m_fChewSpitDecel, "Chew_SpitDecel");
+    m_cvVomitArc.m_fValue = m_fVomitArc;
+    m_cvVomitRadius.m_fValue = m_fVomitRange;
+    m_cvVomitHeight.m_fValue = m_fVomitHeight;
+    m_cvVomitDamage.m_iValue = m_iVomitDamage;
+    m_cvVomitKnockback.m_iValue = m_iVomitKnockback;
+    m_cvChewTime.m_fValue = m_fChewSpitTime;
+    m_cvChewXZSpeed.m_fValue = m_fChewSpitXZSpeed;
+    m_cvChewYSpeed.m_fValue = m_fChewSpitYSpeed;
+    m_cvChewDecel.m_fValue = m_fChewSpitDecel;
+    a_pParams->Unk7F0C8E44(&m_fVomitTurnSpeed, "VomitTurnSpeed");
+}
+
+void ASavageCabbage::Create()
+{
+    ABaseEntity::Create();
+    m_pRoots = new AEntityModelComponent(this, "Roots.trb");
+    m_apHeads[0] = new AEntityModelComponent(this, "CabbageHead1.trb");
+    m_apHeads[1] = new AEntityModelComponent(this, "CabbageHead2.trb");
+    m_apHeads[2] = new AEntityModelComponent(this, "CabbageHead3.trb");
+
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
+    oMatrix.Unk7F2932B8(g_fPi);
+    m_apHeads[0]->SetTransform(oMatrix);
+    m_apHeads[1]->SetTransform(oMatrix);
+    m_apHeads[2]->SetTransform(oMatrix);
+    m_iSpitNode = m_apHeads[1]->m_pModelInstance->GetNode("ch_locator_spit");
+    m_iVomitNode = m_apHeads[2]->m_pModelInstance->GetNode("ch_locator_vomit");
+
+    TModelAnimInterface *pAnim = m_apHeads[0]->m_pModelInstance->m_pUnk48;
+    m_aAnimations[0].m_aiIDs[ANIMATION_Idle] = pAnim->Unk7F028700("idle_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_AmusingIdle] = pAnim->Unk7F028700("amusingidle_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Angry] = pAnim->Unk7F028700("angry_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Flinch] = pAnim->Unk7F028700("flinch_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Death] = pAnim->Unk7F028700("death_h1");
+    TModelAnimInterface *pAnim2 = m_apHeads[1]->m_pModelInstance->m_pUnk48;
+    m_aAnimations[1].m_aiIDs[ANIMATION_Idle] = pAnim2->Unk7F028700("idle_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_AmusingIdle] = pAnim2->Unk7F028700("amusingidle_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Angry] = pAnim2->Unk7F028700("angry_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Flinch] = pAnim2->Unk7F028700("flinch_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Death] = pAnim2->Unk7F028700("death_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Spit] = pAnim2->Unk7F028700("spit_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_SpitUp] = pAnim2->Unk7F028700("spitup_h2");
+    TModelAnimInterface *pAnim3 = m_apHeads[2]->m_pModelInstance->m_pUnk48;
+    m_aAnimations[2].m_aiIDs[ANIMATION_Idle] = pAnim3->Unk7F028700("idle_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_AmusingIdle] = pAnim3->Unk7F028700("amusingidle_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Angry] = pAnim3->Unk7F028700("angry_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Flinch] = pAnim3->Unk7F028700("flinch_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Death] = pAnim3->Unk7F028700("death_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitStart] = pAnim3->Unk7F028700("vomitstart_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitLoop] = pAnim3->Unk7F028700("vomitloop_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitEnd] = pAnim3->Unk7F028700("vomitend_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitFlinch] = pAnim3->Unk7F028700("vomitflinch_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Spit] = pAnim3->Unk7F028700("vomitstart_h3");
+
+    for (TINT i = 0; i < NUM_LEAVES; i++) {
+        m_apLeaves[i] = new ASavageCabbageLeaves(this);
+        m_apLeaves[i]->CreateRing(i);
+        m_apLeaves[i]->PostCreate();
+        TMatrix44 oLeavesMatrix = m_oMatrix;
+        oLeavesMatrix.Unk7F2932B8(g_fPi);
+        m_apLeaves[i]->SetMatrix(oLeavesMatrix);
+        TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_apLeaves[i]);
+    }
+
+    m_pState = new AEntityStateComponent(this);
+
+    if (!m_pCollision) {
+        TUnk7F081788 *pMeshes = m_apHeads[0]->m_pModelInstance->m_pUnk44->m_pCollision;
+        m_apMeshes[0] = new TUnk7F081F48();
+        m_apMeshes[0]->Init(pMeshes, m_apHeads[0]->m_pModelInstance->m_pUnk4C);
+        pMeshes = m_apHeads[1]->m_pModelInstance->m_pUnk44->m_pCollision;
+        m_apMeshes[1] = new TUnk7F081F48();
+        m_apMeshes[1]->Init(pMeshes, m_apHeads[1]->m_pModelInstance->m_pUnk4C);
+        pMeshes = m_apHeads[2]->m_pModelInstance->m_pUnk44->m_pCollision;
+        m_apMeshes[2] = new TUnk7F081F48();
+        m_apMeshes[2]->Init(pMeshes, m_apHeads[2]->m_pModelInstance->m_pUnk4C);
+        m_pCollision = new TUnk7F082750(this, 1, 0);
+        m_pCollision->SetHalfSize(s_avHeadSizes[0]);
+        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_iUnk8C = -0xB1;
+        m_pCollision->m_pUnk84 = m_apMeshes[0];
+    }
+    m_iUnk60 = 0x200;
+
+    // The original hides the first head's effects each time.
+    m_oHeadFX1.Initialize("CabbageHead1.trb", m_apHeads[0]);
+    m_oHeadFX1.SetVisible(TFALSE);
+    m_oHeadFX2.Initialize("CabbageHead2.trb", m_apHeads[1]);
+    m_oHeadFX1.SetVisible(TFALSE);
+    m_oHeadFX3.Initialize("CabbageHead3.trb", m_apHeads[2]);
+    m_oHeadFX1.SetVisible(TFALSE);
+    m_oVomitFX.Initialize("Chr_SCabbage_OozeVomit");
+    SelectHead(0);
+    TVector4 vHalfSize(5.0f, 5.0f, 5.0f, 1.0f);
+    SetBBox(vHalfSize);
+    SetState(STATE_Idle);
+}
+
+void ASavageCabbage::PostCreate()
+{
+    m_aiTentacleNodes[0] = m_pRoots->m_pModelInstance->GetNode("ch_locatorl");
+    m_aiTentacleNodes[1] = m_pRoots->m_pModelInstance->GetNode("ch_locatorm");
+    m_aiTentacleNodes[2] = m_pRoots->m_pModelInstance->GetNode("ch_locatorr");
+    for (TINT i = 0; i < NUM_TENTACLES; i++) {
+        m_apTentacles[i] = new ASavageCabbageTentacle(this);
+        m_apTentacles[i]->CreateTentacle(m_iSmallTentacleCount);
+        m_apTentacles[i]->PostCreate();
+        TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_apTentacles[i]);
+    }
+    AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_SavageCabbage, 5);
+    AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_SavageCabbageOoze, 5);
+}
+
+void ASavageCabbage::UpdateTentacles()
+{
+    for (TINT i = 0; i < NUM_TENTACLES; i++) {
+        TMatrix44 oMatrix;
+        m_pRoots->m_pModelInstance->GetBoneMatrix(m_aiTentacleNodes[i], &oMatrix);
+        oMatrix.Unk7F2932B8(g_fPi);
+        m_apTentacles[i]->SetTransform(oMatrix);
     }
 }
 
-TINT ASavageCabbage::Unk7F0F35A0()
+TINT ASavageCabbage::GetNumDeadTentacles()
 {
     TINT iCount = 0;
-    for (int i = 0; i < 3; i++) {
-        if (m_apTentacle2[i]->m_iUnk0C == 4)
+    for (TINT i = 0; i < NUM_TENTACLES; i++) {
+        if (m_apTentacles[i]->m_iUnk0C == ASavageCabbageTentacle::STATE_Dead)
             iCount++;
     }
     return iCount;
 }
 
-void ASavageCabbage::Unk7F0F369C()
+TINT ASavageCabbage::GetRandomTentacle(TINT a_iExcept)
 {
-    Unk7F0C2090(2);
-    for (int i = 0; i < 3; i++)
-        Unk7F0F7E6C(m_apTentacle[i]);
+    TINT iCount = 0;
+    for (TINT i = 0; i < NUM_TENTACLES; i++) {
+        if (m_apTentacles[i]->m_iUnk0C == ASavageCabbageTentacle::STATE_Dead)
+            iCount++;
+    }
+    TINT iAlive = NUM_TENTACLES - iCount;
+    if (a_iExcept != -1)
+        iAlive--;
+    TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(iAlive);
+    TINT iIndex;
+    TINT i;
+    for (i = 0, iIndex = 0; i < NUM_TENTACLES; i++) {
+        if (i != a_iExcept && m_apTentacles[i]->m_iUnk0C != ASavageCabbageTentacle::STATE_Dead) {
+            if (iIndex == iRandom)
+                return i;
+            iIndex++;
+        }
+    }
+    return -1;
 }
 
-void ASavageCabbage::Unk7F0F5354(TINT a_iUnk)
+void ASavageCabbage::OpenLeaves()
 {
-    if (a_iUnk == 0)
+    SetState(STATE_Angry);
+    for (TINT i = 0; i < NUM_LEAVES; i++)
+        m_apLeaves[i]->OpenMore();
+}
+
+TBOOL ASavageCabbage::CanGrab()
+{
+    if (m_apTentacles[0]->Unk7F0FB8D0() || m_apTentacles[1]->Unk7F0FB8D0() || m_apTentacles[2]->Unk7F0FB8D0())
+        return TFALSE;
+    TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+    TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1);
+    if (!pEntry1 && !pEntry2)
+        return TFALSE;
+    APlayerEntity *pPlayer1 = pEntry1->m_pPlayer;
+    APlayerEntity *pPlayer2 = TNULL;
+    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
+        pPlayer2 = pEntry2->m_pPlayer;
+    if (!pPlayer1->IsDead() && !pPlayer1->m_iUnk200)
+        return TTRUE;
+    if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_iUnk200)
+        return TTRUE;
+    return TFALSE;
+}
+
+void ASavageCabbage::SelectHead(TINT a_iHead)
+{
+    for (TINT i = 0; i < NUM_HEADS; i++) {
+        AModelInstance *pInstance = m_apHeads[i]->m_pModelInstance;
+        if (i == a_iHead)
+            pInstance->SetVisible(TTRUE);
+        else
+            pInstance->SetVisible(TFALSE);
+    }
+    m_iHead = a_iHead;
+    switch (a_iHead) {
+        case 0:
+            m_oHeadFX1.SetVisible(TTRUE);
+            m_oHeadFX2.SetVisible(TFALSE);
+            m_oHeadFX3.SetVisible(TFALSE);
+            break;
+        case 1:
+            m_oHeadFX1.SetVisible(TFALSE);
+            m_oHeadFX2.SetVisible(TTRUE);
+            m_oHeadFX3.SetVisible(TFALSE);
+            break;
+        case 2:
+            m_oHeadFX1.SetVisible(TFALSE);
+            m_oHeadFX2.SetVisible(TFALSE);
+            m_oHeadFX3.SetVisible(TTRUE);
+            m_apLeaves[0]->StopShaking();
+            m_apLeaves[1]->StopShaking();
+            m_apLeaves[2]->StopShaking();
+            break;
+    }
+    m_pCollision->SetHalfSize(s_avHeadSizes[m_iHead]);
+    m_pCollision->m_pUnk84 = m_apMeshes[m_iHead];
+}
+
+void ASavageCabbage::TurnToPlayer(TFLOAT a_fDeltaTime)
+{
+    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+    if (!pEntry)
         return;
-    if (a_iUnk != 0x11)
+    APlayerEntity *pPlayer = pEntry->m_pPlayer;
+    if (pPlayer->IsDead() || pPlayer->m_iUnk200)
         return;
-    m_pUnk2C0->m_iUnk8C = -0xB1;
+
+    TVector4 vToPlayer = pPlayer->GetPosition() - GetPosition();
+    vToPlayer.y = 0.0f;
+    vToPlayer.NormaliseXZ();
+    TMatrix44 oMatrix;
+    m_apHeads[m_iHead]->m_pModelInstance->Unk7F02688C(oMatrix);
+    TFLOAT fDeadZone = 0.05f;
+    TFLOAT fMaxSpeed = g_fHalfPi * 0.5f;
+    TFLOAT fMinSpeed = 0.1f;
+    TFLOAT fAcceleration = 3.0f;
+    TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vForward.Multiply(-1.0f);
+    TFLOAT fAngle = TMath::AngleBetweenXZ(vForward, vToPlayer);
+    if (TMath::Abs(fAngle) > 0.08f && m_fTurnSpeed < fMaxSpeed)
+        m_fTurnSpeed += fAcceleration * a_fDeltaTime;
+    else if (TMath::Abs(fAngle) <= 0.3f && m_fTurnSpeed > fMinSpeed)
+        m_fTurnSpeed -= fAcceleration * a_fDeltaTime;
+    if (m_fTurnSpeed < fMinSpeed)
+        m_fTurnSpeed = fMinSpeed;
+    if (m_fTurnSpeed > fMaxSpeed)
+        m_fTurnSpeed = fMaxSpeed;
+    if (fAngle > fDeadZone) {
+        TFLOAT fTurn = g_fHalfPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fTurn > fAngle)
+            fTurn = fAngle;
+        oMatrix.RotateY(fTurn);
+        m_apHeads[m_iHead]->m_pModelInstance->SetMatrix(oMatrix);
+    } else if (fAngle < -fDeadZone) {
+        TFLOAT fTurn = -g_fHalfPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fTurn < fAngle)
+            fTurn = fAngle;
+        oMatrix.RotateY(fTurn);
+        m_apHeads[m_iHead]->m_pModelInstance->SetMatrix(oMatrix);
+    } else {
+        m_fTurnSpeed = 0.0f;
+    }
 }
 
-void ASavageCabbage::Unk7F0F6408(const TVector4 &a_rcVec)
+void ASavageCabbage::Tick(TFLOAT a_fDeltaTime)
 {
-    SetBBox(a_rcVec);
-    m_fUnk68 = Unk7F1724A4(a_rcVec);
+    if (m_pState)
+        m_pState->Tick(a_fDeltaTime);
+    if (m_fNoHitTime > 0.0f)
+        m_fNoHitTime -= a_fDeltaTime;
+    m_oHeadFX1.Tick(a_fDeltaTime);
+    m_oHeadFX2.Tick(a_fDeltaTime);
+    m_oHeadFX3.Tick(a_fDeltaTime);
+    ABaseEntity::Tick(a_fDeltaTime);
+    if (!m_bUnk90)
+        return;
+
+    m_pRoots->Tick(a_fDeltaTime);
+    m_apHeads[m_iHead]->Tick(a_fDeltaTime);
+    if (GetState() != STATE_StartVomit && GetState() != STATE_Vomit && GetState() != STATE_EndVomit)
+        TurnToPlayer(a_fDeltaTime);
+    if (GetNumDeadTentacles() == NUM_TENTACLES)
+        m_fNoTentacleTime += a_fDeltaTime;
+
+    TBOOL bAllDead = TUnk8013558C::ms_pSingleton->m_bUnk3C;
+    if (!bAllDead && m_bAllDead == TTRUE) {
+        // The players are back: from the start.
+        SelectHead(0);
+        m_iHits = 0;
+        m_iStage = 0;
+        SetState(STATE_Close);
+        m_fWaitTime = 10.0f;
+    } else {
+        switch (m_iStage) {
+            case 0:
+                UpdateHead1(a_fDeltaTime);
+                break;
+            case 1:
+                UpdateHead2(a_fDeltaTime);
+                break;
+            case 2:
+                UpdateHead3(a_fDeltaTime);
+                break;
+        }
+    }
+    m_bAllDead = bAllDead;
+    m_oVomitFX.Update(a_fDeltaTime);
+    UpdateTentacles();
+    Unk7F0F7388();
 }
 
-void ASavageCabbage::Unk7F0F7388()
+// Not a member: a member's own copy would leave its 1.0f in .rodata.
+static inline void PlayAnimation(ASavageCabbage *a_pCabbage, TINT a_iAnimation, TFLOAT a_fBlend)
 {
+    TModelAnimInterface *pAnim = a_pCabbage->m_apHeads[a_pCabbage->m_iHead]->m_pModelInstance->m_pUnk48;
+    pAnim->Unk7F02885C(a_fBlend);
+    const ASavageCabbage::HeadAnimations *pHeads = a_pCabbage->m_aAnimations;
+    pAnim->Unk7F028614(pHeads[a_pCabbage->m_iHead].m_aiIDs[a_iAnimation], a_fBlend, 1.0f, 1.0f);
 }
 
-TUnk7F0F2C0 *ASavageCabbage::Unk7F0F751C()
+void ASavageCabbage::OnEnterState(TINT a_iState)
 {
-    return m_pUnk2C0;
+    switch (a_iState) {
+        case STATE_AmusingIdle:
+            PlayAnimation(this, ANIMATION_AmusingIdle, 0.1f);
+            break;
+        case STATE_Shake:
+            m_apLeaves[0]->Shake();
+            m_apLeaves[1]->Shake();
+            m_apLeaves[2]->Shake();
+            PlayAnimation(this, ANIMATION_AmusingIdle, 0.15f);
+            break;
+        case STATE_Close: {
+            m_iNumSpitUps = 0;
+            if (m_iStage != 2) {
+                m_fNoTentacleTime = 0.0f;
+                m_apLeaves[0]->Close();
+                m_apLeaves[1]->Close();
+                m_apLeaves[2]->Close();
+                for (TINT i = 0; i < NUM_TENTACLES; i++)
+                    m_apTentacles[i]->Unk7F0F931C();
+                APlayerEntity *apPlayers[MAX_PLAYERS];
+                TUnk8013558C::ms_pSingleton->Unk7F10E480(apPlayers);
+                for (TINT i = 0; i < MAX_PLAYERS; i++) {
+                    TVector4 vToPlayer = apPlayers[i]->GetPosition() - GetPosition();
+                    TFLOAT fDistance = vToPlayer.MagnitudeXZ();
+                    if (fDistance >= 6.5f && fDistance < 8.5f) {
+                        AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
+                        AEntityIOPacket oPacket;
+                        oPacket.m_iUnk0 = 6;
+                        oPacket.m_pUnk4 = &oMessage;
+                        apPlayers[i]->HandleEntityIO(this, oPacket);
+                    } else if (fDistance < 6.5f) {
+                        if (!m_apSwallowed[0]) {
+                            m_apSwallowed[0] = apPlayers[i];
+                            apPlayers[i]->SetPosition(s_avSwallowedPositions[0]);
+                            apPlayers[i]->SetVisible(TFALSE);
+                        } else if (!m_apSwallowed[1]) {
+                            m_apSwallowed[1] = apPlayers[i];
+                            apPlayers[i]->SetPosition(s_avSwallowedPositions[1]);
+                            apPlayers[i]->SetVisible(TFALSE);
+                        } else if (!m_apSwallowed[2]) {
+                            m_apSwallowed[2] = apPlayers[i];
+                            apPlayers[i]->SetPosition(s_avSwallowedPositions[2]);
+                            apPlayers[i]->SetVisible(TFALSE);
+                        } else if (!m_apSwallowed[3]) {
+                            m_apSwallowed[3] = apPlayers[i];
+                            apPlayers[i]->SetPosition(s_avSwallowedPositions[3]);
+                            apPlayers[i]->SetVisible(TFALSE);
+                        }
+                    }
+                }
+                AFlythroughState *pState = new (g_apPoolBlocks[0]) AFlythroughState("GBCS-00");
+                TUnkStateMgr::ms_pSingleton->PushState(pState);
+                m_bUnk420 = TFALSE;
+                m_fWaitTime = 10.0f;
+            }
+            if (!m_oVomitFX.IsFinished())
+                m_oVomitFX.StopInstant();
+            m_pCollision->m_iUnk8C = 0;
+            break;
+        }
+        case STATE_Angry:
+            PlayAnimation(this, ANIMATION_Angry, 0.1f);
+            break;
+        case STATE_StartGrab:
+            m_iNumSpitUps = 0;
+            if (m_pCaught) {
+                m_apTentacles[GetRandomTentacle(-1)]->Attack(m_pCaught->m_pEntry, 0.0f);
+                if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2) {
+                    APlayerEntity *pPlayer1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer;
+                    APlayerEntity *pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+                    if (pPlayer2 != m_pCaught)
+                        m_apTentacles[GetRandomTentacle(-1)]->Attack(pPlayer2->m_pEntry, 0.0f);
+                    else if (pPlayer1 != pPlayer2)
+                        m_apTentacles[GetRandomTentacle(-1)]->Attack(pPlayer1->m_pEntry, 0.0f);
+                }
+                m_pCaught = TNULL;
+            } else {
+                TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+                if (!pEntry1) {
+                    SetState(STATE_Angry);
+                    break;
+                }
+                TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1);
+                APlayerEntity *pPlayer1 = pEntry1->m_pPlayer;
+                APlayerEntity *pPlayer2 = TNULL;
+                if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
+                    pPlayer2 = pEntry2->m_pPlayer;
+                if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_iUnk200) {
+                    if (pPlayer1->IsDead() == TTRUE || pPlayer1->m_iUnk200 == 1) {
+                        m_apTentacles[GetRandomTentacle(-1)]->Attack(pEntry2, 0.0f);
+                    } else if (GetNumDeadTentacles() <= 1) {
+                        TINT iTentacle = GetRandomTentacle(-1);
+                        m_apTentacles[iTentacle]->Attack(pEntry1, 0.0f);
+                        m_apTentacles[GetRandomTentacle(iTentacle)]->Attack(pEntry2, 0.75f);
+                    } else {
+                        TINT iTentacle = GetRandomTentacle(-1);
+                        if (ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0)
+                            m_apTentacles[iTentacle]->Attack(pEntry1, 0.0f);
+                        else
+                            m_apTentacles[iTentacle]->Attack(pEntry2, 0.0f);
+                    }
+                } else {
+                    m_apTentacles[GetRandomTentacle(-1)]->Attack(pEntry1, 0.0f);
+                }
+            }
+            // fall through
+        case STATE_Idle:
+            PlayAnimation(this, ANIMATION_Idle, 0.1f);
+            break;
+        case STATE_StartSpit:
+            PlayAnimation(this, ANIMATION_Spit, 0.1f);
+            break;
+        case STATE_Spit: {
+            TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+            if (!pEntry) {
+                SetState(STATE_Angry);
+                break;
+            }
+            APlayerEntity *pPlayer;
+            if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
+                pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+            else
+                pPlayer = pEntry->m_pPlayer;
+            TMatrix44 oMatrix;
+            m_apHeads[1]->m_pModelInstance->GetBoneMatrix(m_iSpitNode, &oMatrix);
+            TVector4 vFrom = oMatrix.GetTranslation();
+            TVector4 vVelocity = pPlayer->GetMotor()->m_vVelocity;
+            vVelocity.Multiply(0.05f);
+            TVector4 vTarget = vVelocity + pPlayer->GetPosition();
+            TFLOAT fTime = TVector4::DistanceXZ(vFrom, vTarget) / m_cvSpitDrop.GetFloat();
+            TFLOAT fGravity = m_cvSpitMass.GetFloat() * 9.8f;
+            TFLOAT fFall = fTime * 9.8f;
+            TFLOAT fDrop = m_cvSpitAir.GetFloat() * fFall * fTime;
+            vVelocity = vTarget - vFrom;
+            vVelocity.NormaliseXZ();
+            vVelocity.Multiply(m_cvSpitVelocity.GetFloat());
+            vVelocity.y = (vTarget.y - vFrom.y - fDrop) / fTime;
+            AGenericProjectile *pProjectile = (AGenericProjectile *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_SavageCabbageOoze);
+            if (pProjectile) {
+                pProjectile->SetPosition(vFrom);
+                pProjectile->SetVelocity(vVelocity);
+                pProjectile->SetAcceleration(TVector4(0.0f, fGravity, 0.0f, 1.0f));
+                ((AProjectileSavageCabbage *)pProjectile)->m_fBlastRadius = m_fSpitRadius;
+                pProjectile->Activate(this);
+                pProjectile->m_uiProjectileFlags |= 3;
+            }
+            break;
+        }
+        case STATE_StartSpitUp:
+            PlayAnimation(this, ANIMATION_SpitUp, 0.1f);
+            break;
+        case STATE_SpitUp: {
+            TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+            if (!pEntry) {
+                SetState(STATE_Angry);
+                break;
+            }
+            APlayerEntity *pPlayer;
+            if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
+                pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+            else
+                pPlayer = pEntry->m_pPlayer;
+            TMatrix44 oMatrix;
+            m_apHeads[1]->m_pModelInstance->GetBoneMatrix(m_iSpitNode, &oMatrix);
+            TVector4 vFrom = oMatrix.GetTranslation();
+            TVector4 vVelocity = pPlayer->GetMotor()->m_vVelocity;
+            vVelocity.Multiply(0.05f);
+            TVector4 vTarget = vVelocity + pPlayer->GetPosition();
+            TFLOAT fTime = TVector4::DistanceXZ(vFrom, vTarget) / m_cvSpitUpDrop.GetFloat();
+            TFLOAT fGravity = m_cvSpitUpMass.GetFloat() * 9.8f;
+            TFLOAT fFall = fTime * 9.8f;
+            TFLOAT fDrop = m_cvSpitUpAir.GetFloat() * fFall * fTime;
+            vVelocity = vTarget - vFrom;
+            vVelocity.NormaliseXZ();
+            vVelocity.Multiply(m_cvSpitUpVelocity.GetFloat());
+            vVelocity.y = (vTarget.y - vFrom.y - fDrop) / fTime;
+            AGenericProjectile *pProjectile = (AGenericProjectile *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_SavageCabbage);
+            if (pProjectile) {
+                pProjectile->SetPosition(vFrom);
+                pProjectile->SetVelocity(vVelocity);
+                pProjectile->SetAcceleration(TVector4(0.0f, fGravity, 0.0f, 1.0f));
+                ((AProjectileSavageCabbage *)pProjectile)->m_fBlastRadius = m_fSpitRadius;
+                pProjectile->Activate(this);
+                pProjectile->m_uiProjectileFlags |= 3;
+            }
+            break;
+        }
+        case STATE_StartVomit:
+            PlayAnimation(this, ANIMATION_VomitStart, 0.1f);
+            break;
+        case STATE_Vomit: {
+            TMatrix44 oMatrix;
+            m_apHeads[2]->m_pModelInstance->GetBoneMatrix(m_iVomitNode, &oMatrix);
+            TVector4 vRight;
+            m_oVomitFX.TriggerEffect(oMatrix);
+            PlayAnimation(this, ANIMATION_VomitLoop, 0.1f);
+            m_apHeads[m_iHead]->m_pModelInstance->Unk7F02688C(oMatrix);
+            m_vVomitStart = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+            m_vVomitStart.Multiply(-1.0f);
+            if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2) {
+                // From one player to the other.
+                APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+                m_vVomitTarget = pPlayer->GetPosition() - GetPosition();
+                m_vVomitTarget.NormaliseXZ();
+                m_bVomitTwoPlayers = TTRUE;
+                if (TMath::AngleBetweenXZ(m_vVomitStart, m_vVomitTarget) < g_fPi)
+                    m_bVomitRight = TTRUE;
+                else
+                    m_bVomitRight = TFALSE;
+            } else {
+                vRight = m_oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+                m_bVomitTwoPlayers = TFALSE;
+                TFLOAT fAngle = TMath::AngleBetweenXZ(m_vVomitStart, vRight);
+                if (fAngle < g_fHalfPi) {
+                    m_vVomitTarget = m_vVomitStart;
+                    m_vVomitTarget.RotateY(TMath::Min(fAngle, m_cvVomitRange.GetFloat()));
+                    m_bVomitRight = TTRUE;
+                } else {
+                    m_vVomitTarget = m_vVomitStart;
+                    m_vVomitTarget.RotateY(-TMath::Min(fAngle - g_fHalfPi, m_cvVomitRange.GetFloat()));
+                    m_bVomitRight = TFALSE;
+                }
+            }
+            m_iVomitStep = 0;
+            break;
+        }
+        case STATE_EndVomit:
+            PlayAnimation(this, ANIMATION_VomitEnd, 0.1f);
+            m_oVomitFX.Stop();
+            break;
+        case STATE_Flinch:
+            PlayAnimation(this, ANIMATION_Flinch, 0.1f);
+            break;
+        case STATE_Munch:
+            PlayAnimation(this, ANIMATION_Idle, 0.1f);
+            m_apLeaves[0]->Munch();
+            m_apLeaves[1]->Munch();
+            m_apLeaves[2]->Munch();
+            break;
+        case STATE_SpitOut1:
+            if (m_apSwallowed[0]) {
+                m_apSwallowed[0]->SetVisible(TTRUE);
+                m_apSwallowed[0]->SetPosition(s_vSpitOutPosition);
+                TVector4 vVelocity(0.0f, 0.0f, -1.0f, 1.0f);
+                vVelocity.Multiply(m_cvChewXZSpeed.GetFloat());
+                vVelocity.y = -m_cvChewYSpeed.GetFloat();
+                if (vVelocity.MagnitudeSq() > 0.0f)
+                    m_apSwallowed[0]->GetMotor()->Launch(vVelocity, m_cvChewTime.GetFloat(), m_cvChewDecel.GetFloat(), TFALSE);
+            }
+            m_apSwallowed[0] = TNULL;
+            break;
+        case STATE_SpitOut2:
+            if (m_apSwallowed[1]) {
+                m_apSwallowed[1]->SetVisible(TTRUE);
+                m_apSwallowed[1]->SetPosition(s_vSpitOutPosition);
+                TVector4 vVelocity(0.0f, 0.0f, -1.0f, 1.0f);
+                vVelocity.Multiply(m_cvChewXZSpeed.GetFloat());
+                vVelocity.y = -m_cvChewYSpeed.GetFloat();
+                if (vVelocity.MagnitudeSq() > 0.0f)
+                    m_apSwallowed[1]->GetMotor()->Launch(vVelocity, m_cvChewTime.GetFloat(), m_cvChewDecel.GetFloat(), TFALSE);
+            }
+            m_apSwallowed[1] = TNULL;
+            break;
+        case STATE_SpitOut3:
+            if (m_apSwallowed[2]) {
+                m_apSwallowed[2]->SetVisible(TTRUE);
+                m_apSwallowed[2]->SetPosition(s_vSpitOutPosition);
+                TVector4 vVelocity(0.0f, 0.0f, -1.0f, 1.0f);
+                vVelocity.Multiply(m_cvChewXZSpeed.GetFloat());
+                vVelocity.y = -m_cvChewYSpeed.GetFloat();
+                if (vVelocity.MagnitudeSq() > 0.0f)
+                    m_apSwallowed[2]->GetMotor()->Launch(vVelocity, m_cvChewTime.GetFloat(), m_cvChewDecel.GetFloat(), TFALSE);
+            }
+            m_apSwallowed[2] = TNULL;
+            break;
+        case STATE_SpitOut4:
+            if (m_apSwallowed[3]) {
+                m_apSwallowed[3]->SetVisible(TTRUE);
+                m_apSwallowed[3]->SetPosition(s_vSpitOutPosition);
+                TVector4 vVelocity(0.0f, 0.0f, -1.0f, 1.0f);
+                vVelocity.Multiply(m_cvChewXZSpeed.GetFloat());
+                vVelocity.y = -m_cvChewYSpeed.GetFloat();
+                if (vVelocity.MagnitudeSq() > 0.0f)
+                    m_apSwallowed[3]->GetMotor()->Launch(vVelocity, m_cvChewTime.GetFloat(), m_cvChewDecel.GetFloat(), TFALSE);
+            }
+            m_apSwallowed[3] = TNULL;
+            break;
+        case STATE_Grab:
+        case STATE_EndGrab:
+        case STATE_EndSpit:
+        case STATE_EndSpitUp:
+        case STATE_NextHead:
+            break;
+    }
 }
 
-void *ASavageCabbage::Unk7F0F7524()
+void ASavageCabbage::OnLeaveState(TINT a_iState)
 {
-    return m_pUnk2FC;
+    switch (a_iState) {
+        case STATE_Idle:
+            break;
+        case STATE_Close:
+            m_pCollision->m_iUnk8C = -0xB1;
+            break;
+    }
 }
 
-TBOOL ASavageCabbage::Unk7F0F752C()
+void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
 {
-    return TTRUE;
+    switch (m_iUnk0C) {
+        case STATE_Idle:
+            if (m_fWaitTime > 0.0f) {
+                m_fWaitTime -= a_fDeltaTime;
+            } else if (GetNumDeadTentacles() == NUM_TENTACLES) {
+                if (m_fNoTentacleTime > m_fResetTime)
+                    SetState(STATE_Shake);
+                else if (Unk7F0C21CC())
+                    SetState(STATE_AmusingIdle);
+            } else if (Unk7F0C21CC()) {
+                if (CanGrab())
+                    SetState(STATE_StartGrab);
+                else
+                    SetState(STATE_AmusingIdle);
+            }
+            break;
+        case STATE_AmusingIdle:
+            if (Unk7F0C21CC()) {
+                if (GetNumDeadTentacles() != NUM_TENTACLES && CanGrab())
+                    SetState(STATE_StartGrab);
+                else
+                    SetState(STATE_Idle);
+            }
+            break;
+        case STATE_Shake:
+            if (Unk7F0C21CC())
+                SetState(STATE_Close);
+            break;
+        case STATE_Close:
+            if (Unk7F0C21CC()) {
+                if (m_apSwallowed[0])
+                    SetState(STATE_Munch);
+                else
+                    SetState(STATE_Idle);
+            }
+            break;
+        case STATE_Angry:
+            if (Unk7F0C21CC())
+                SetState(STATE_Idle);
+            break;
+        case STATE_StartGrab:
+            if (Unk7F0C21CC())
+                SetState(STATE_Grab);
+            break;
+        case STATE_Grab:
+            if (m_fUnk6C > m_fTentacleDelay + m_iSmallTentacleCount * m_fTentacleInterval + m_fLargeTentacleAttackLength + 1.0f)
+                SetState(STATE_EndGrab);
+            break;
+        case STATE_EndGrab:
+            if (Unk7F0C21CC())
+                SetState(STATE_Idle);
+            break;
+        case STATE_Flinch:
+            if (m_fNoTentacleTime > m_fResetTime)
+                SetState(STATE_Shake);
+            else if (Unk7F0C21CC())
+                SetState(STATE_Angry);
+            break;
+        case STATE_Munch:
+        case STATE_SpitOut1:
+        case STATE_SpitOut2:
+        case STATE_SpitOut3:
+            if (Unk7F0C21CC())
+                SetState(m_iUnk0C + 1);
+            break;
+        case STATE_SpitOut4:
+            if (Unk7F0C21CC()) {
+                m_apLeaves[0]->StopMunching();
+                m_apLeaves[1]->StopMunching();
+                m_apLeaves[2]->StopMunching();
+                SetState(STATE_Idle);
+            }
+            break;
+        case STATE_NextHead:
+            if (Unk7F0C21CC()) {
+                TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-006"), 0);
+                m_iStage++;
+                SetState(STATE_Shake);
+            }
+            break;
+    }
+}
+
+inline void ASavageCabbage::HitAllAround(TFLOAT a_fRadius)
+{
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
+    AEntityIOPacket oPacket;
+    oPacket.m_iUnk0 = 6;
+    oPacket.m_pUnk4 = &oMessage;
+    for (TUINT32 i = 0; i < uiCount; i++)
+        pResults[i].m_pEntity->HandleEntityIO(this, oPacket);
+}
+
+void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+        case STATE_Idle:
+            if (m_fWaitTime > 0.0f) {
+                m_fWaitTime -= a_fDeltaTime;
+            } else if (GetNumDeadTentacles() == NUM_TENTACLES) {
+                if (m_fNoTentacleTime > m_fResetTime) {
+                    SetState(STATE_Shake);
+                } else if (Unk7F0C21CC()) {
+                    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+                    if (pEntry) {
+                        APlayerEntity *pPlayer = pEntry->m_pPlayer;
+                        if (pPlayer->IsDead() || pPlayer->m_iUnk200)
+                            SetState(STATE_AmusingIdle);
+                        else
+                            SetState(STATE_StartSpit);
+                    } else {
+                        SetState(STATE_AmusingIdle);
+                    }
+                }
+            } else if (Unk7F0C21CC()) {
+                SetState(STATE_AmusingIdle);
+            }
+            break;
+        case STATE_AmusingIdle:
+            if (Unk7F0C21CC()) {
+                if (GetNumDeadTentacles() == NUM_TENTACLES) {
+                    SetState(STATE_Idle);
+                } else if (m_iNumSpitUps > 0) {
+                    if (CanGrabAfterSpitUp())
+                        SetState(STATE_StartGrab);
+                    else
+                        SetState(STATE_Idle);
+                } else {
+                    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+                    if (pEntry) {
+                        APlayerEntity *pPlayer = pEntry->m_pPlayer;
+                        if (pPlayer->IsDead() || pPlayer->m_iUnk200)
+                            SetState(STATE_Idle);
+                        else
+                            SetState(STATE_StartSpitUp);
+                    } else {
+                        SetState(STATE_Idle);
+                    }
+                }
+            }
+            break;
+        case STATE_Shake:
+            if (Unk7F0C21CC())
+                SetState(STATE_Close);
+            break;
+        case STATE_Close:
+            if (Unk7F0C21CC()) {
+                if (m_apSwallowed[0])
+                    SetState(STATE_Munch);
+                else
+                    SetState(STATE_Idle);
+            }
+            break;
+        case STATE_Flinch:
+            if (Unk7F0C21CC())
+                SetState(STATE_Angry);
+            break;
+        case STATE_Angry:
+            if (Unk7F0C21CC())
+                SetState(STATE_Idle);
+            break;
+        case STATE_StartGrab:
+            if (Unk7F0C21CC())
+                SetState(STATE_Grab);
+            break;
+        case STATE_Grab:
+            if (m_fUnk6C > m_fTentacleDelay + m_iSmallTentacleCount * m_fTentacleInterval + m_fLargeTentacleAttackLength + 1.0f)
+                SetState(STATE_EndGrab);
+            break;
+        case STATE_EndGrab:
+            if (Unk7F0C21CC())
+                SetState(STATE_Idle);
+            break;
+        case STATE_StartSpit:
+            if (Unk7F0C21CC())
+                SetState(STATE_Spit);
+            break;
+        case STATE_Spit:
+            if (Unk7F0C21CC())
+                SetState(STATE_EndSpit);
+            break;
+        case STATE_EndSpit:
+            if (Unk7F0C21CC()) {
+                m_iNumSpits++;
+                if (m_iNumSpits >= m_iSpitForwardCount) {
+                    m_iNumSpits = 0;
+                    SetState(STATE_Idle);
+                } else {
+                    SetState(STATE_StartSpit);
+                }
+            }
+            break;
+        case STATE_StartSpitUp:
+            if (Unk7F0C21CC())
+                SetState(STATE_SpitUp);
+            break;
+        case STATE_SpitUp:
+            if (Unk7F0C21CC())
+                SetState(STATE_EndSpitUp);
+            break;
+        case STATE_EndSpitUp:
+            if (Unk7F0C21CC()) {
+                m_iNumSpits++;
+                if (m_iNumSpits >= m_iSpitUpCount) {
+                    m_iNumSpits = 0;
+                    m_iNumSpitUps++;
+                    SetState(STATE_Idle);
+                } else {
+                    SetState(STATE_StartSpitUp);
+                }
+            }
+            break;
+        case STATE_Munch:
+        case STATE_SpitOut1:
+        case STATE_SpitOut2:
+        case STATE_SpitOut3:
+            if (Unk7F0C21CC())
+                SetState(m_iUnk0C + 1);
+            break;
+        case STATE_SpitOut4:
+            if (Unk7F0C21CC()) {
+                m_apLeaves[0]->StopMunching();
+                m_apLeaves[1]->StopMunching();
+                m_apLeaves[2]->StopMunching();
+                SetState(STATE_Idle);
+            }
+            break;
+        case STATE_NextHead:
+            if (Unk7F0C21CC()) {
+                TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-007"), 0);
+                m_iStage++;
+                HitAllAround(4.0f);
+                m_bUnk420 = TFALSE;
+                SetState(STATE_Idle);
+            }
+            break;
+    }
+}
+
+void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
+{
+    TMatrix44 oMatrix;
+    m_apHeads[2]->m_pModelInstance->GetBoneMatrix(m_iVomitNode, &oMatrix);
+    m_oVomitFX.SetTransform(oMatrix);
+    switch (m_iUnk0C) {
+        case STATE_Idle:
+            if (Unk7F0C21CC())
+                SetState(STATE_AmusingIdle);
+            break;
+        case STATE_AmusingIdle:
+            if (Unk7F0C21CC()) {
+                TVector4 vToPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->GetPosition();
+                vToPlayer.Substract(GetPosition());
+                if (vToPlayer.MagnitudeXZ() < 10.0f)
+                    SetState(STATE_StartVomit);
+                else
+                    SetState(STATE_StartSpit);
+            }
+            break;
+        case STATE_StartVomit:
+            if (Unk7F0C21CC())
+                SetState(STATE_Vomit);
+            break;
+        case STATE_Vomit:
+            CheckVomitHits();
+            if (UpdateVomit(a_fDeltaTime) == TTRUE)
+                SetState(STATE_EndVomit);
+            break;
+        case STATE_EndVomit:
+            if (Unk7F0C21CC())
+                SetState(STATE_Idle);
+            break;
+        case STATE_StartSpit:
+            if (Unk7F0C21CC())
+                SetState(STATE_Spit);
+            break;
+        case STATE_Spit:
+            if (Unk7F0C21CC())
+                SetState(STATE_EndSpit);
+            break;
+        case STATE_EndSpit:
+            if (Unk7F0C21CC()) {
+                m_iNumSpits++;
+                if (m_iNumSpits > 2) {
+                    m_iNumSpits = 0;
+                    SetState(STATE_Idle);
+                } else {
+                    SetState(STATE_StartSpit);
+                }
+            }
+            break;
+    }
+}
+
+void ASavageCabbage::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
+{
+    if (a_rcPacket.m_iUnk0 != 5 || m_iUnk0C == STATE_NextHead)
+        return;
+    TBOOL bCanBeHit = GetNumDeadTentacles() == NUM_TENTACLES;
+    if (bCanBeHit != TTRUE || m_fNoHitTime > 0.0f)
+        return;
+    m_fNoHitTime = 0.25f;
+    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    if (!m_bUnk420)
+        m_iHits += pMessage->m_iDamage;
+    if (m_iHits >= m_aiHitPoints[m_iHead]) {
+        if (m_iHead == 2) {
+            TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-003"), 0);
+        } else {
+            SelectHead(m_iHead + 1);
+            if (m_iHead != 2)
+                m_bUnk420 = TTRUE;
+            if (m_iHead == 2) {
+                TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-007"), 0);
+                m_iStage++;
+                HitAllAround(4.0f);
+                SetState(STATE_Idle);
+            } else {
+                TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-006"), 0);
+                m_iStage++;
+                SetState(STATE_Shake);
+            }
+            m_iHits = 0;
+        }
+    } else if (m_iHead == 2) {
+        PlayAnimation(this, ANIMATION_VomitFlinch, 0.1f);
+    } else if (m_iUnk0C == STATE_Shake) {
+        PlayAnimation(this, ANIMATION_Flinch, 0.1f);
+    } else {
+        SetState(STATE_Flinch);
+    }
+}
+
+void ASavageCabbage::SetMatrix(const TMatrix44 &a_rcMatrix)
+{
+    ABaseEntity::SetMatrix(a_rcMatrix);
+    if (m_pCollision && m_pCollision->IsOriented()) {
+        TMatrix44 oMatrix = a_rcMatrix;
+        oMatrix.ClearTranslation();
+        m_pCollision->SetMatrix(oMatrix);
+    }
+}
+
+void ASavageCabbage::SetBBox(TVector4 a_vHalfSize)
+{
+    ABaseEntity::SetBBox(a_vHalfSize);
+    m_fUnk68 = a_vHalfSize.Magnitude();
+}
+
+void ASavageCabbage::SetPosition(const TVector4 &a_rcPosition)
+{
+    ABaseEntity::SetPosition(a_rcPosition);
+    const TMatrix44 &rcMatrix = GetTransform();
+    m_apHeads[m_iHead]->m_pModelInstance->Unk7F0268FC(a_rcPosition + TVector4::VEC_POSY);
+    TVector4 vUp;
+    vUp = rcMatrix.AsBasisVector3(BASISVECTOR_UP) * m_pCollision->m_vHalfSize.y;
+    TVector4 vCenter = a_rcPosition - vUp;
+    m_pCollision->SetCenter(vCenter);
+}
+
+TVector4 ASavageCabbage::GetBasePosition()
+{
+    if (m_pCollision)
+        return m_pCollision->GetCenter();
+    return ABaseEntity::GetBasePosition();
+}
+
+void ASavageCabbage::PreRenderUpdate()
+{
+    if (IsFlagged(0x8000))
+        m_pRoots->SetTransform(m_oMatrix);
+    if ((GetFlags() & 0xE00) != 0x800) {
+        m_pRoots->m_pModelInstance->SetVisible(TFALSE);
+    } else {
+        AModelInstance *pInstance = m_pRoots->m_pModelInstance;
+        pInstance->SetVisible(IsFlagged(4));
+    }
+}
+
+TBOOL ASavageCabbage::UpdateVomit(TFLOAT a_fDeltaTime)
+{
+    TMatrix44 oMatrix;
+    m_apHeads[m_iHead]->m_pModelInstance->Unk7F02688C(oMatrix);
+    TFLOAT fDeadZone = 0.05f;
+    TFLOAT fMaxSpeed = m_fVomitTurnSpeed * g_fHalfPi;
+    TFLOAT fMinSpeed = 0.1f;
+    TFLOAT fAcceleration = 3.0f;
+    TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vForward.Multiply(-1.0f);
+    TFLOAT fAngle = TMath::AngleBetweenXZ(vForward, m_vVomitTarget);
+    if (TMath::Abs(fAngle) > 0.08f && m_fTurnSpeed < fMaxSpeed)
+        m_fTurnSpeed += fAcceleration * a_fDeltaTime;
+    else if (TMath::Abs(fAngle) <= 0.3f && m_fTurnSpeed > fMinSpeed)
+        m_fTurnSpeed -= fAcceleration * a_fDeltaTime;
+    if (m_fTurnSpeed < fMinSpeed)
+        m_fTurnSpeed = fMinSpeed;
+    if (m_fTurnSpeed > fMaxSpeed)
+        m_fTurnSpeed = fMaxSpeed;
+    if (fAngle > fDeadZone) {
+        TFLOAT fTurn = g_fHalfPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fTurn > fAngle)
+            fTurn = fAngle;
+        oMatrix.RotateY(fTurn);
+        m_apHeads[m_iHead]->m_pModelInstance->SetMatrix(oMatrix);
+    } else if (fAngle < -fDeadZone) {
+        TFLOAT fTurn = -g_fHalfPi * m_fTurnSpeed * a_fDeltaTime;
+        if (fTurn < fAngle)
+            fTurn = fAngle;
+        oMatrix.RotateY(fTurn);
+        m_apHeads[m_iHead]->m_pModelInstance->SetMatrix(oMatrix);
+    } else {
+        m_fTurnSpeed = 0.0f;
+        switch (m_iVomitStep) {
+            case 0:
+                if (m_bVomitTwoPlayers) {
+                    if (TMath::AngleBetweenXZ(m_vVomitTarget, m_vVomitStart) < g_fPi) {
+                        m_vVomitTarget2 = m_vVomitTarget;
+                        m_vVomitTarget = m_vVomitStart;
+                        m_bVomitRight = TTRUE;
+                    } else {
+                        m_vVomitTarget2 = m_vVomitTarget;
+                        m_vVomitTarget = m_vVomitStart;
+                        m_bVomitRight = TFALSE;
+                    }
+                } else if (!m_bVomitRight) {
+                    m_bVomitRight = TTRUE;
+                    m_vVomitTarget = m_vVomitStart;
+                    m_vVomitTarget.RotateY(m_cvVomitRange.GetFloat());
+                } else {
+                    m_bVomitRight = TFALSE;
+                    m_vVomitTarget = m_vVomitStart;
+                    m_vVomitTarget.RotateY(-m_cvVomitRange.GetFloat());
+                }
+                m_iVomitStep = 1;
+                break;
+            case 1:
+                if (m_bVomitTwoPlayers) {
+                    if (TMath::AngleBetweenXZ(m_vVomitStart, m_vVomitTarget2) < g_fPi) {
+                        m_vVomitTarget = m_vVomitTarget2;
+                        m_bVomitRight = TTRUE;
+                    } else {
+                        m_vVomitTarget = m_vVomitTarget2;
+                        m_bVomitRight = TFALSE;
+                    }
+                } else {
+                    if (!m_bVomitRight)
+                        m_bVomitRight = TTRUE;
+                    else
+                        m_bVomitRight = TFALSE;
+                    m_vVomitTarget = m_vVomitStart;
+                }
+                m_iVomitStep = 2;
+                break;
+            case 2:
+                return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+void ASavageCabbage::CheckVomitHits()
+{
+    TMatrix44 oMatrix;
+    m_apHeads[2]->m_pModelInstance->GetBoneMatrix(m_iVomitNode, &oMatrix);
+    TVector4 vPosition = oMatrix.GetTranslation();
+    vPosition.x = GetPosition().x;
+    vPosition.z = GetPosition().z;
+    vPosition.y += 1.0f;
+    TUINT32 uiCount;
+    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vPosition, m_cvVomitRadius.GetFloat(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    TFLOAT fTop = vPosition.y;
+    TFLOAT fBottom = fTop - m_cvVomitHeight.GetFloat();
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ABaseEntity *pEntity = pResults[i].m_pEntity;
+        if (this == pEntity || !pEntity->GetCollisionObject() || !pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iUnk8C) ||
+            !(pEntity->GetFlags() & 0x10))
+            continue;
+        TINT iNumMeshes;
+        if (pEntity->GetCollisionObject()->m_pUnk84)
+            iNumMeshes = pEntity->GetCollisionObject()->m_pUnk84->m_pMeshes->Size();
+        else
+            iNumMeshes = 1;
+        for (TINT j = 0; j < iNumMeshes; j++) {
+            TVector4 vCenter;
+            TVector4 vHalfSize;
+            if (pEntity->GetCollisionObject()->m_pUnk84) {
+                TUnk7F081F48 *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
+                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
+                vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
+                vCenter.y += vHalfSize.y;
+            } else {
+                vCenter = pEntity->GetPosition();
+                vHalfSize = pEntity->GetHalfSize();
+            }
+            TVector4 vToEntity = vCenter - vPosition;
+            TFLOAT fDistance = vToEntity.MagnitudeXZ() - vHalfSize.MagnitudeXZ();
+            if (fDistance > m_cvVomitRadius.GetFloat())
+                continue;
+            if (fTop < vCenter.y - vHalfSize.y - vHalfSize.y)
+                continue;
+            if (fBottom > vCenter.y)
+                continue;
+            vToEntity.NormaliseXZ();
+            if (vDirection.x * vToEntity.x + vDirection.z * vToEntity.z >= m_cvVomitArc.GetFloat()) {
+                AAttackMessage oMessage(0, vPosition + vToEntity * fDistance, m_cvVomitDamage.GetInt(), m_cvVomitKnockback.GetInt(), vToEntity, 0);
+                AEntityIOPacket oPacket(6, &oMessage);
+                pEntity->HandleEntityIO(this, oPacket);
+                break;
+            }
+        }
+    }
+}
+
+TBOOL ASavageCabbage::CanGrabAfterSpitUp()
+{
+    if (GetNumDeadTentacles() == NUM_TENTACLES)
+        return TFALSE;
+    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+    if (!pEntry)
+        return TFALSE;
+    APlayerEntity *pPlayer1 = pEntry->m_pPlayer;
+    APlayerEntity *pPlayer2 = TNULL;
+    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
+        pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+    if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_iUnk200) {
+        if (pPlayer1->IsDead() != TTRUE && pPlayer1->m_iUnk200 != 1 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
+            pPlayer1->GetMotor()->m_iState == 1)
+            return TTRUE;
+        if (pPlayer2->GetMotor()->IsOnGround(g_fOnGroundTime) && pPlayer2->GetMotor()->m_iState == 1)
+            return TTRUE;
+    } else {
+        if (!pPlayer1->IsDead() && !pPlayer1->m_iUnk200 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
+            pPlayer1->GetMotor()->m_iState == 1)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+void ASavageCabbage::Catch(APlayerEntity *a_pPlayer)
+{
+    if (m_pCaught || m_iUnk0C == STATE_StartGrab || m_iUnk0C == STATE_Grab || m_iUnk0C == STATE_EndGrab)
+        return;
+    if (a_pPlayer->IsDead() == TTRUE || a_pPlayer->m_iUnk200 == 1)
+        return;
+    if (!a_pPlayer->GetMotor()->IsOnGround(g_fOnGroundTime) || a_pPlayer->GetMotor()->m_iState != 1)
+        return;
+    if (GetNumDeadTentacles() == NUM_TENTACLES)
+        return;
+    m_iNumSpits = 0;
+    m_pCaught = a_pPlayer;
+    SetState(STATE_StartGrab);
+}
+
+void ASavageCabbage::Unk7F0F7388() {}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ASavageCabbage_Stripped()
+{
+    return -1.0f;
 }

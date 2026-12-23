@@ -1,208 +1,260 @@
-// Registers class ASavageCabbageLeaves.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
+// Unit 0x7F0F758C-0x7F0F8280: ASavageCabbageLeaves, the leaves around the
+// savage cabbage (a boss).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
-#include "game/ABaseEntity.h"
-#include "game/TUnk7F082750.h"
-#include "toshi/TModelAnimInterface.h"
+#include "game/AModel.h"
+#include "game/AModelInstance.h"
+#include "game/AEntityModelComponent.h"
+#include "game/ASavageCabbage.h"
+#include "game/ASavageCabbageLeaves.h"
 #include "game/TUnk7F081F48.h"
-
-void fn_7F0268FC(void *a_pObj, const TVector4 &a_rVec) __asm__("Unk7F0268FC__14AModelInstanceRC8TVector4");
-TFLOAT fn_7F1724A4(const TVector4 &a_rVec) __asm__("Magnitude__C8TVector4");
-
-class TUnk7F028700Sub44 {
-public:
-    TUINT8 m_aUnk00[0x2c];
-    TUnk7F081788 *m_pUnk2C;
-};
-
-class AModelInstance {
-public:
-    TUINT8 m_aUnk00[0x44];
-    TUnk7F028700Sub44 *m_pUnk44;
-    TModelAnimInterface *m_pUnk48;
-    TUnk7F17BC10 *m_pUnk4C;
-};
-
-class TUnk7F161E30 {
-public:
-    TUnk7F161E30(TObject *a_pOwner, const TCHAR *a_szFile) __asm__("__21AEntityModelComponentP11ABaseEntityPCc");
-
-    TUINT8 m_aUnk00[0x0c];
-    AModelInstance *m_pUnk0C;
-    TUINT8 m_aUnk10[0x04];
-};
-
-class TUnk7F1648D0 {
-public:
-    void Load(const TCHAR *a_szFile, TUnk7F161E30 *a_pComp) __asm__("Initialize__12TUnk7F1648D0PCcP21AEntityModelComponent");
-
-    TUINT8 m_aUnk00[0x88];
-};
-
-class ASavageCabbageLeaves : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    void Unk7F0C2090(TINT a_iState) __asm__("fn_7F0C2090");
-    void Create() __asm__("fn_7F0C211C");
-    void SetBBox(TVector4 a_oVec) __asm__("fn_7F0C2284");
-    void Unk7F0F7C00(const TVector4 &a_rVec);
-    void Unk7F0F7CD4(TVector4 a_oVec);
-    void Unk7F0F7ECC();
-    void Unk7F0F7EFC();
-    void Unk7F0F7F20();
-    void Unk7F0F7F50();
-    void Unk7F0F7F74();
-    void Unk7F0F7738(TINT a_iUnk);
-    void Unk7F0F8058();
-    void *Unk7F0F8220();
-
-    TUINT8 m_aUnk04[0x0c - 0x04];
-    TINT16 m_iState;
-    TINT16 m_iUnk0E;
-    TUINT8 m_aUnk10[0x40 - 0x10];
-    TVector4 m_vUnk40;
-    TVector4 m_vUnk50;
-    TUINT32 m_uiFlags60;
-    TUINT8 m_aUnk64[0x68 - 0x64];
-    TFLOAT m_fUnk68;
-    TUINT8 m_aUnk6C[0x70 - 0x6c];
-    TUINT32 *m_pUnk70;
-    TUINT8 m_aUnk74[0x90 - 0x74];
-    TINT m_iOpen30;
-    TINT m_iOpen30Loop;
-    TINT m_iOpen60;
-    TINT m_iOpen60Loop;
-    TINT m_iOpen100;
-    TINT m_iOpen100Loop;
-    TINT m_iClosing;
-    TINT m_iClosed;
-    TINT m_iShake;
-    TINT m_iMunch;
-    TINT m_iUnkB8;
-    TINT m_iUnkBC;
-    TUnk7F161E30 *m_pUnkC0;
-    TUnk7F082750 *m_pUnkC4;
-    TUnk7F1648D0 m_oUnkC8;
-};
+#include "game/TUnk7F082750.h"
+#include "game/TUnk7F0CFlags.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModelAnimInterface.h"
 
 TDEFINE_CLASS_NORUNTIME(ASavageCabbageLeaves, ABaseEntity, 0x10000, 1);
 
-void ASavageCabbageLeaves::Unk7F0F7C00(const TVector4 &a_rVec)
+ASavageCabbageLeaves::ASavageCabbageLeaves(ASavageCabbage *a_pOwner)
+    : m_pOwner(a_pOwner), m_iRing(-1), m_pModel(TNULL), m_pCollision(TNULL), m_oFX(a_pOwner)
 {
-    m_vUnk40 = a_rVec;
-    *m_pUnk70 |= 0x8000;
-    fn_7F0268FC(m_pUnkC0->m_pUnk0C, a_rVec);
+    TVector4 vHalfSize(15.0f, 7.5f, 15.0f, 1.0f);
+    SetBBox(vHalfSize);
+    SetVisible(TTRUE);
 }
 
-void ASavageCabbageLeaves::Unk7F0F7CD4(TVector4 a_oVec)
+ASavageCabbageLeaves::~ASavageCabbageLeaves()
 {
-    SetBBox(a_oVec);
-    m_fUnk68 = fn_7F1724A4(a_oVec);
-}
-
-void ASavageCabbageLeaves::Unk7F0F7ECC()
-{
-    if (m_iState != 7)
-        Unk7F0C2090(6);
-}
-
-void ASavageCabbageLeaves::Unk7F0F7EFC()
-{
-    Unk7F0C2090(8);
-}
-
-void ASavageCabbageLeaves::Unk7F0F7F20()
-{
-    if (m_iState == 8)
-        Unk7F0C2090(5);
-}
-
-void ASavageCabbageLeaves::Unk7F0F7F50()
-{
-    Unk7F0C2090(9);
-}
-
-void ASavageCabbageLeaves::Unk7F0F7F74()
-{
-    Unk7F0C2090(7);
-}
-
-void ASavageCabbageLeaves::Unk7F0F8058()
-{
-}
-
-void ASavageCabbageLeaves::Unk7F0F7738(TINT a_iUnk)
-{
-    m_iUnkBC = a_iUnk;
-    Create();
-    switch (a_iUnk) {
-    case 0: {
-        m_pUnkC0 = new TUnk7F161E30(this, "InnerLeaves.trb");
-        m_oUnkC8.Load("InnerLeaves.trb", m_pUnkC0);
-        TModelAnimInterface *pAnim = m_pUnkC0->m_pUnk0C->m_pUnk48;
-        m_iClosed = pAnim->Unk7F028700("closed_inl");
-        m_iClosing = pAnim->Unk7F028700("closing_inl");
-        m_iOpen30 = pAnim->Unk7F028700("open30_inl");
-        m_iOpen60 = pAnim->Unk7F028700("open60_inl");
-        m_iOpen100 = pAnim->Unk7F028700("open100_inl");
-        m_iOpen30Loop = pAnim->Unk7F028700("open30loop_inl");
-        m_iOpen60Loop = pAnim->Unk7F028700("open60loop_inl");
-        m_iOpen100Loop = pAnim->Unk7F028700("open100loop_inl");
-        m_iShake = pAnim->Unk7F028700("shake_inl");
-        m_iMunch = pAnim->Unk7F028700("munch_inl");
-        break;
+    delete m_pModel;
+    if (m_pCollision) {
+        delete m_pCollision->m_pUnk84;
+        delete m_pCollision;
     }
-    case 1: {
-        m_pUnkC0 = new TUnk7F161E30(this, "MiddleLeaves.trb");
-        m_oUnkC8.Load("MiddleLeaves.trb", m_pUnkC0);
-        TModelAnimInterface *pAnim = m_pUnkC0->m_pUnk0C->m_pUnk48;
-        m_iClosed = pAnim->Unk7F028700("closed_mdl");
-        m_iClosing = pAnim->Unk7F028700("closing_mdl");
-        m_iOpen30 = pAnim->Unk7F028700("open30_mdl");
-        m_iOpen60 = pAnim->Unk7F028700("open60_mdl");
-        m_iOpen100 = pAnim->Unk7F028700("open100_mdl");
-        m_iOpen30Loop = pAnim->Unk7F028700("open30loop_mdl");
-        m_iOpen60Loop = pAnim->Unk7F028700("open60loop_mdl");
-        m_iOpen100Loop = pAnim->Unk7F028700("open100loop_mdl");
-        m_iShake = pAnim->Unk7F028700("shake_mdl");
-        m_iMunch = pAnim->Unk7F028700("munch_mdl");
-        break;
-    }
-    case 2: {
-        m_pUnkC0 = new TUnk7F161E30(this, "OuterLeaves.trb");
-        m_oUnkC8.Load("OuterLeaves.trb", m_pUnkC0);
-        TModelAnimInterface *pAnim = m_pUnkC0->m_pUnk0C->m_pUnk48;
-        m_iClosed = pAnim->Unk7F028700("closed_otl");
-        m_iClosing = pAnim->Unk7F028700("closing_otl");
-        m_iOpen30 = pAnim->Unk7F028700("open30_otl");
-        m_iOpen60 = pAnim->Unk7F028700("open60_otl");
-        m_iOpen100 = pAnim->Unk7F028700("open100_otl");
-        m_iOpen30Loop = pAnim->Unk7F028700("open30loop_otl");
-        m_iOpen60Loop = pAnim->Unk7F028700("open60loop_otl");
-        m_iOpen100Loop = pAnim->Unk7F028700("open100loop_otl");
-        m_iShake = pAnim->Unk7F028700("shake_otl");
-        m_iMunch = pAnim->Unk7F028700("munch_otl");
-        break;
-    }
-    }
-    if (m_pUnkC4 == TNULL) {
-        m_pUnkC4 = new TUnk7F082750(this, 1, -1);
-        TUnk7F081788 *pUnk = m_pUnkC0->m_pUnk0C->m_pUnk44->m_pUnk2C;
-        TUnk7F081F48 *pData = new TUnk7F081F48();
-        pData->Init(pUnk, m_pUnkC0->m_pUnk0C->m_pUnk4C);
-        m_pUnkC4->m_pUnk84 = pData;
-        m_pUnkC4->m_uiFlags80 |= 1;
-        m_pUnkC4->m_iUnk8C = 0;
-    }
-    m_uiFlags60 = 0x200;
-    Unk7F0C2090(7);
 }
 
-void *ASavageCabbageLeaves::Unk7F0F8220()
+void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
 {
-    return m_pUnkC4;
+    m_iRing = a_iRing;
+    ABaseEntity::Create();
+    switch (a_iRing) {
+        case 0: {
+            m_pModel = new AEntityModelComponent(this, "InnerLeaves.trb");
+            m_oFX.Initialize("InnerLeaves.trb", m_pModel);
+            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+            m_aiAnimations[STATE_Closed] = pAnim->Unk7F028700("closed_inl");
+            m_aiAnimations[STATE_Closing] = pAnim->Unk7F028700("closing_inl");
+            m_aiAnimations[STATE_Open30] = pAnim->Unk7F028700("open30_inl");
+            m_aiAnimations[STATE_Open60] = pAnim->Unk7F028700("open60_inl");
+            m_aiAnimations[STATE_Open100] = pAnim->Unk7F028700("open100_inl");
+            m_aiAnimations[STATE_Open30Loop] = pAnim->Unk7F028700("open30loop_inl");
+            m_aiAnimations[STATE_Open60Loop] = pAnim->Unk7F028700("open60loop_inl");
+            m_aiAnimations[STATE_Open100Loop] = pAnim->Unk7F028700("open100loop_inl");
+            m_aiAnimations[STATE_Shake] = pAnim->Unk7F028700("shake_inl");
+            m_aiAnimations[STATE_Munch] = pAnim->Unk7F028700("munch_inl");
+            break;
+        }
+        case 1: {
+            m_pModel = new AEntityModelComponent(this, "MiddleLeaves.trb");
+            m_oFX.Initialize("MiddleLeaves.trb", m_pModel);
+            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+            m_aiAnimations[STATE_Closed] = pAnim->Unk7F028700("closed_mdl");
+            m_aiAnimations[STATE_Closing] = pAnim->Unk7F028700("closing_mdl");
+            m_aiAnimations[STATE_Open30] = pAnim->Unk7F028700("open30_mdl");
+            m_aiAnimations[STATE_Open60] = pAnim->Unk7F028700("open60_mdl");
+            m_aiAnimations[STATE_Open100] = pAnim->Unk7F028700("open100_mdl");
+            m_aiAnimations[STATE_Open30Loop] = pAnim->Unk7F028700("open30loop_mdl");
+            m_aiAnimations[STATE_Open60Loop] = pAnim->Unk7F028700("open60loop_mdl");
+            m_aiAnimations[STATE_Open100Loop] = pAnim->Unk7F028700("open100loop_mdl");
+            m_aiAnimations[STATE_Shake] = pAnim->Unk7F028700("shake_mdl");
+            m_aiAnimations[STATE_Munch] = pAnim->Unk7F028700("munch_mdl");
+            break;
+        }
+        case 2: {
+            m_pModel = new AEntityModelComponent(this, "OuterLeaves.trb");
+            m_oFX.Initialize("OuterLeaves.trb", m_pModel);
+            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+            m_aiAnimations[STATE_Closed] = pAnim->Unk7F028700("closed_otl");
+            m_aiAnimations[STATE_Closing] = pAnim->Unk7F028700("closing_otl");
+            m_aiAnimations[STATE_Open30] = pAnim->Unk7F028700("open30_otl");
+            m_aiAnimations[STATE_Open60] = pAnim->Unk7F028700("open60_otl");
+            m_aiAnimations[STATE_Open100] = pAnim->Unk7F028700("open100_otl");
+            m_aiAnimations[STATE_Open30Loop] = pAnim->Unk7F028700("open30loop_otl");
+            m_aiAnimations[STATE_Open60Loop] = pAnim->Unk7F028700("open60loop_otl");
+            m_aiAnimations[STATE_Open100Loop] = pAnim->Unk7F028700("open100loop_otl");
+            m_aiAnimations[STATE_Shake] = pAnim->Unk7F028700("shake_otl");
+            m_aiAnimations[STATE_Munch] = pAnim->Unk7F028700("munch_otl");
+            break;
+        }
+    }
+    if (m_pCollision == TNULL) {
+        m_pCollision = new TUnk7F082750(this, 1, -1);
+        TUnk7F081788 *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
+        TUnk7F081F48 *pInstance = new TUnk7F081F48();
+        pInstance->Init(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
+        m_pCollision->m_pUnk84 = pInstance;
+        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_iUnk8C = 0;
+    }
+    m_iUnk60 = 0x200;
+    SetState(STATE_Closed);
+}
+
+void ASavageCabbageLeaves::SetMatrix(const TMatrix44 &a_rcMatrix)
+{
+    ABaseEntity::SetMatrix(a_rcMatrix);
+    m_pModel->SetTransform(a_rcMatrix);
+}
+
+void ASavageCabbageLeaves::SetPosition(const TVector4 &a_rcPosition)
+{
+    ABaseEntity::SetPosition(a_rcPosition);
+    m_pModel->m_pModelInstance->Unk7F0268FC(a_rcPosition);
+}
+
+void ASavageCabbageLeaves::Tick(TFLOAT a_fDeltaTime)
+{
+    m_pModel->Tick(a_fDeltaTime);
+    UpdateState(a_fDeltaTime);
+    m_oFX.Tick(a_fDeltaTime);
+    ABaseEntity::Tick(a_fDeltaTime);
+}
+
+void ASavageCabbageLeaves::SetBBox(TVector4 a_vHalfSize)
+{
+    ABaseEntity::SetBBox(a_vHalfSize);
+    m_fUnk68 = a_vHalfSize.Magnitude();
+}
+
+void ASavageCabbageLeaves::SetVisible(TBOOL a_bVisible)
+{
+    ABaseEntity::SetVisible(a_bVisible);
+    if (m_pModel)
+        m_pModel->m_pModelInstance->SetVisible(a_bVisible);
+    m_oFX.SetVisible(a_bVisible);
+}
+
+void ASavageCabbageLeaves::PreRenderUpdate()
+{
+    if (IsFlagged(0x8000))
+        m_pModel->SetTransform(m_oMatrix);
+    if ((GetFlags() & 0xE00) != 0x800) {
+        m_pModel->m_pModelInstance->SetVisible(TFALSE);
+    } else {
+        AModelInstance *pInstance = m_pModel->m_pModelInstance;
+        pInstance->SetVisible(IsFlagged(4));
+    }
+}
+
+void ASavageCabbageLeaves::OpenMore()
+{
+    switch (m_iUnk0C) {
+        case STATE_Closed:
+            SetState(STATE_Open30);
+            break;
+        case STATE_Open30:
+        case STATE_Open30Loop:
+            SetState(STATE_Open60);
+            break;
+        case STATE_Open60:
+        case STATE_Open60Loop:
+            SetState(STATE_Open100);
+            break;
+    }
+}
+
+void ASavageCabbageLeaves::Close()
+{
+    if (m_iUnk0C != STATE_Closed)
+        SetState(STATE_Closing);
+}
+
+void ASavageCabbageLeaves::Shake()
+{
+    SetState(STATE_Shake);
+}
+
+void ASavageCabbageLeaves::StopShaking()
+{
+    if (m_iUnk0C == STATE_Shake)
+        SetState(STATE_Open100Loop);
+}
+
+void ASavageCabbageLeaves::Munch()
+{
+    SetState(STATE_Munch);
+}
+
+void ASavageCabbageLeaves::StopMunching()
+{
+    SetState(STATE_Closed);
+}
+
+void ASavageCabbageLeaves::OnEnterState(TINT a_iState)
+{
+    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+    TFLOAT fBlend = 0.1f;
+    pAnim->Unk7F02885C(fBlend);
+    pAnim->Unk7F028614(m_aiAnimations[a_iState], fBlend, 1.0f, 1.0f);
+    switch (a_iState) {
+        case STATE_Open30:
+        case STATE_Open30Loop:
+        case STATE_Open60:
+        case STATE_Open60Loop:
+        case STATE_Closing:
+        case STATE_Closed:
+        case STATE_Munch:
+            m_pCollision->m_iUnk8C = 0;
+            break;
+        case STATE_Open100:
+        case STATE_Open100Loop:
+        case STATE_Shake:
+            m_pCollision->m_iUnk8C = -0xB1;
+            break;
+    }
+}
+
+void ASavageCabbageLeaves::OnLeaveState(TINT a_iState)
+{
+}
+
+void ASavageCabbageLeaves::UpdateState(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk0C) {
+        case STATE_Open30:
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Open30]))
+                SetState(STATE_Open30Loop);
+            break;
+        case STATE_Open60:
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Open60]))
+                SetState(STATE_Open60Loop);
+            break;
+        case STATE_Open100:
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Open100]))
+                SetState(STATE_Open100Loop);
+            break;
+        case STATE_Closing:
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Closing]))
+                SetState(STATE_Closed);
+            break;
+        case STATE_Open30Loop:
+        case STATE_Open60Loop:
+        case STATE_Open100Loop:
+        case STATE_Closed:
+        case STATE_Shake:
+            break;
+    }
+}
+
+TUnk7F082750 *ASavageCabbageLeaves::GetCollisionObject()
+{
+    return m_pCollision;
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT ASavageCabbageLeaves_Stripped()
+{
+    return -1.0f;
 }

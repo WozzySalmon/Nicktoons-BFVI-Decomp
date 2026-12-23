@@ -7,7 +7,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
-#include "game/AGenericProjectile.h"
+#include "game/AProjectileSavageCabbage.h"
 #include "game/AModelInstance.h"
 #include "game/APlayerEntity.h"
 #include "game/ASavageCabbage.h"
@@ -29,31 +29,6 @@ TMatrix44 lbl_800CF740(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.
                        0.0f, 1.0f);
 TMatrix44 lbl_800CF780(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-
-class AProjectileSavageCabbage : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    AProjectileSavageCabbage();
-    virtual ~AProjectileSavageCabbage();
-
-    virtual void Activate(ABaseEntity *a_pOwner);
-    virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Deactivate(TBOOL a_bExplode);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
-
-    // Puts the model where the projectile is.
-    void UpdateModel();
-    // Looks for the ground under it, and puts the shadow there.
-    void UpdateShadow();
-    TBOOL PlaceShadow(TUnk7F082750 *a_pGround, TFLOAT a_fDistance);
-
-    TFLOAT m_fBlastRadius;     // 0x2E0
-    AModelInstance *m_pModel;  // 0x2E4
-    AModelInstance *m_pShadow; // 0x2E8
-    TVector4 m_vShadow;        // 0x2F0: where the shadow was last put
-};
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -122,12 +97,12 @@ void AProjectileSavageCabbage::OnHitWorld(TUnk7F15C448Result *a_pHit)
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
-        TUnk7F15AC88Hit oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fUnk08);
+        TUnk7F15AC88Hit oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
         oPacket.m_pUnk4 = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
         if ((pPlayer->GetFlags() & 0x10) && pPlayer->m_pEntry)
-            pOwner->Unk7F0F7298(pPlayer);
+            pOwner->Catch(pPlayer);
     }
 }
 
@@ -140,12 +115,12 @@ void AProjectileSavageCabbage::OnHitPlayer(TUnk7F15C448Result *a_pHit)
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
-        TUnk7F15AC88Hit oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fUnk08);
+        TUnk7F15AC88Hit oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
         oPacket.m_pUnk4 = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
         if ((pPlayer->GetFlags() & 0x10) && pPlayer->m_pEntry)
-            pOwner->Unk7F0F7298(pPlayer);
+            pOwner->Catch(pPlayer);
     }
 }
 
