@@ -247,11 +247,6 @@ void ASavageCabbageLeaves::UpdateState(TFLOAT a_fDeltaTime)
     }
 }
 
-TUnk7F082750 *ASavageCabbageLeaves::GetCollisionObject()
-{
-    return m_pCollision;
-}
-
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
 static TSTRIPPED TFLOAT ASavageCabbageLeaves_Stripped()
