@@ -6,7 +6,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/APlayerHud.h"
 #include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"

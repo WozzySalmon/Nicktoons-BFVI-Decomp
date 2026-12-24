@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUISaveSlot.h"
 #include "game/AGameEventManager.h"
 #include "game/ASaveFile.h"

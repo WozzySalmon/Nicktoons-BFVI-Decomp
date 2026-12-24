@@ -6,7 +6,7 @@
 #include "game/AGUIColourAnimation.h"
 #include "game/AGUIText.h"
 #include "game/APlayerHudPanel.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 #include "toshi/TVector2.h"
 
@@ -64,7 +64,7 @@ struct APlayerHudData {
 
 // The players' display (0x3808 bytes), kept in lbl_8013524C. Code in
 // game/Unk7F077878.cpp.
-class APlayerHud : public T2GUIElement, public TUnkSingletonBase<APlayerHud> {
+class APlayerHud : public T2GUIElement, public TStaticSingleton<APlayerHud> {
 public:
     enum {
         NUM_PANELS = 2

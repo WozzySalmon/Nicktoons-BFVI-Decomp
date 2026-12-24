@@ -4,7 +4,7 @@
 #include "game/ABonusLevelRounds.h"
 #include "game/ABonusLevelTimer.h"
 #include "game/T2GUITextBox.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 
 class ABaseEntity;
@@ -27,7 +27,7 @@ struct ABonusGameData {
 
 // The bonus game that is played (0xB40 bytes): the players take turns, in
 // three rounds. Code in game/Unk7F0AF39C.cpp.
-class ABonusGame : public TUnkSingletonBase<ABonusGame> {
+class ABonusGame : public TStaticSingleton<ABonusGame> {
 public:
     enum {
         NUM_PLAYERS = 2,

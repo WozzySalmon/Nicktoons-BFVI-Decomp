@@ -3,13 +3,13 @@
 
 #include "game/AInputButtons.h"
 #include "game/AInputManager2.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 
 // The cheats (0x13C bytes), kept in lbl_801350EC: whether each is found and
 // whether it is on, and the codes on the pad for the debug functions. Code in
 // game/Unk7F0214AC.cpp.
-class ACheatManager : public TUnkSingletonBase<ACheatManager> {
+class ACheatManager : public TStaticSingleton<ACheatManager> {
 public:
     enum {
         NUM_CONTROLLERS = 2,

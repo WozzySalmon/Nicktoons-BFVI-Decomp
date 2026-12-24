@@ -2,7 +2,7 @@
 #define GAME_AGAMEEVENTMANAGER_H
 
 #include "game/ASaveFile.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Vector.h"
 #include "toshi/THashTable.h"
 #include "toshi/TString8.h"
@@ -15,7 +15,7 @@ class TVector4;
 // The game's progress (0x498 bytes), kept in lbl_801352C8: the levels, which
 // of them are done, and the events of the current one. The data comes from
 // data/GEMData. Code in game/Unk7F087AD0.cpp.
-class AGameEventManager : public TUnkSingletonBase<AGameEventManager> {
+class AGameEventManager : public TStaticSingleton<AGameEventManager> {
 public:
     enum ACTION {
         ACTION_NotSet,

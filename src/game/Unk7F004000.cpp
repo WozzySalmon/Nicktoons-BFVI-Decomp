@@ -397,7 +397,7 @@ void AApplication::CreateSaveData()
 }
 
 // Copies of the containers' functions, which the linker kept here.
-void TUnkPointerVector::Clear()
+void TPointerVector::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++) {
     }

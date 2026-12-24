@@ -8,7 +8,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AAttackMessage.h"
 
 extern TFLOAT lbl_80136C44;

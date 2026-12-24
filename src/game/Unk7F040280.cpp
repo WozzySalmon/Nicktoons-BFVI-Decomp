@@ -12,7 +12,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include "string.h"
 #include "game/AAINetwork.h"
 #include "game/AApplication.h"

@@ -6,7 +6,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TModelAnimInterface.h"
 #include "toshi/TVector4.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/ACollisionFunctor.h"
 #include "game/AEntityModelComponent.h"
 #include "game/AEntityParams.h"
@@ -19,7 +19,7 @@
 #include "game/ARandom.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");

@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/APlayerEntity.h"
 #include "game/APropCheckpoint.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 TClass *APropCheckpoint::GetClass() const { return &ms_oClass; }
 TObject *APropCheckpoint::CreateTObject() { return (TObject *)new APropCheckpoint(); }

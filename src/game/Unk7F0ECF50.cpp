@@ -16,7 +16,7 @@
 #include "game/ACollisionModelSet.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 TDEFINE_CLASS(AGreatCarapaceBack, ABaseEntity, 0x10000, 16);
 

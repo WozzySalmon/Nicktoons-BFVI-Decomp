@@ -8,7 +8,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TTRB.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 
 AFXCompositionInstance::AFXCompositionInstance()

@@ -1,7 +1,7 @@
 #ifndef GAME_ASKY_H
 #define GAME_ASKY_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class AModelInstance;
 
@@ -18,7 +18,7 @@ struct ASkyModels {
 
 // The sky (0x1C bytes), kept in lbl_8013514C: it stays around the camera.
 // Code in game/Unk7F032FE4.cpp.
-class ASky : public TUnkSingletonBase<ASky> {
+class ASky : public TStaticSingleton<ASky> {
 public:
     enum { NUM_BREEZES = 3 };
 

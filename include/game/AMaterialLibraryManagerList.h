@@ -1,7 +1,7 @@
 #ifndef GAME_AMATERIALLIBRARYMANAGERLIST_H
 #define GAME_AMATERIALLIBRARYMANAGERLIST_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
@@ -77,7 +77,7 @@ public:
 };
 
 // The loaded texture files (0xC bytes). Code in game/AMaterialLibraryManagerList.cpp.
-class AMaterialLibraryManagerList : public TUnkSingletonBase<AMaterialLibraryManagerList> {
+class AMaterialLibraryManagerList : public TStaticSingleton<AMaterialLibraryManagerList> {
 public:
     AMaterialLibraryManagerList();
     ~AMaterialLibraryManagerList();

@@ -19,7 +19,7 @@
 #include "game/AMenuBackground.h"
 #include "game/APickupCount.h"
 #include "game/AFindPicture.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AButtonPromptBar.h"
 #include "game/AButtonPromptManager.h"
 #include "game/AGUIText.h"

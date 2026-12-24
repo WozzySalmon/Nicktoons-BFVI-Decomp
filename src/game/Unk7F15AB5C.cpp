@@ -6,7 +6,7 @@
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AProjectileSeedPod.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AAttackMessage.h"
 #include "game/AEntityHash.h"
 

@@ -2,13 +2,13 @@
 #define GAME_AMEMORYSCREEN_H
 
 #include "game/T2GUITextBox.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
 // Shows how much of a memory pool is used (0x6CC bytes). Nothing makes it: its
 // constructor was removed. Code in game/Unk7F0211C4.cpp.
-class AMemoryScreen : public T2GUIElement, public TUnkSingletonBase<AMemoryScreen> {
+class AMemoryScreen : public T2GUIElement, public TStaticSingleton<AMemoryScreen> {
 public:
     enum {
         NUM_LINES = 12

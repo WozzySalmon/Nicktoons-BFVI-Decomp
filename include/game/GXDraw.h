@@ -20,7 +20,7 @@ struct GXRegisters {
 };
 
 
-struct TUnk30 {
+struct GXMatrix {
     TFLOAT m_af[3][4];
 };
 
@@ -45,8 +45,8 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
     pRegisters->m_oFIFO.m_fValue = a_fT;
 }
 
-void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) ;
-void fn_8003EB54(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003EB54");
+void ConvertMatrixToGX(GXMatrix *a_pOut, const TMatrix44 *a_pMatrix) ;
+void fn_8003EB54(const GXMatrix *a_pMatrix, TINT a_iType) __asm__("fn_8003EB54");
 void fn_8003EBF4(TINT a_iUnk) __asm__("fn_8003EBF4");
 void fn_8003BAF4(TINT a_iUnk) __asm__("fn_8003BAF4");
 void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
@@ -78,14 +78,14 @@ void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i
 void fn_8003E6EC(TINT a_i0) __asm__("fn_8003E6EC");
 void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
 void fn_8003E96C(const void *a_pDisplayList, TUINT32 a_uiSize) __asm__("fn_8003E96C");
-void fn_8001F104(TUnk30 *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8001F104");
-void fn_8003EC28(const TUnk30 *a_pMatrix, TINT a_i0, TINT a_i1) __asm__("fn_8003EC28");
+void fn_8001F104(GXMatrix *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8001F104");
+void fn_8003EC28(const GXMatrix *a_pMatrix, TINT a_i0, TINT a_i1) __asm__("fn_8003EC28");
 void fn_8003AD78(TINT a_i0, const void *a_pData, TINT a_i1) __asm__("fn_8003AD78");
 void fn_8003ADBC() __asm__("fn_8003ADBC");
 void fn_80013F34(void *a_pData, TUINT32 a_uiSize) __asm__("fn_80013F34");
 void fn_80013F64(void *a_pData, TUINT32 a_uiSize) __asm__("fn_80013F64");
-void fn_8003EBA4(const TUnk30 *a_pMatrix, TINT a_iIndex) __asm__("fn_8003EBA4");
-void fn_8001F00C(const TUnk30 *a_pMatrix, TUnk30 *a_pOut) __asm__("fn_8001F00C");
+void fn_8003EBA4(const GXMatrix *a_pMatrix, TINT a_iIndex) __asm__("fn_8003EBA4");
+void fn_8001F00C(const GXMatrix *a_pMatrix, GXMatrix *a_pOut) __asm__("fn_8001F00C");
 // A light of GX.
 struct GXLightObj {
     TUINT32 m_auiUnk[0x10];
@@ -96,14 +96,14 @@ void fn_8003C6E4(const GXLightObj *a_pLight, TINT a_iLight) __asm__("fn_8003C6E4
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 
 // The projection (perspective or not) and the parts of the picture drawn to.
-struct TUnk40 {
+struct GXMatrix44 {
     TFLOAT m_af[4][4];
 };
 void fn_8003EDC4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fNear, TFLOAT a_fFar) __asm__("fn_8003EDC4");
-void fn_8001F160(TUnk40 *a_pOut, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear, TFLOAT a_fFar)
+void fn_8001F160(GXMatrix44 *a_pOut, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear, TFLOAT a_fFar)
     __asm__("fn_8001F160");
-void fn_8003E9DC(const TUnk40 *a_pMatrix, TINT a_iType) __asm__("fn_8003E9DC");
-void fn_8001EFE0(TUnk30 *a_pOut) __asm__("fn_8001EFE0");
+void fn_8003E9DC(const GXMatrix44 *a_pMatrix, TINT a_iType) __asm__("fn_8003E9DC");
+void fn_8001EFE0(GXMatrix *a_pOut) __asm__("fn_8001EFE0");
 void fn_8003EE0C(TINT a_iLeft, TINT a_iTop, TINT a_iWidth, TINT a_iHeight) __asm__("fn_8003EE0C");
 
 #endif

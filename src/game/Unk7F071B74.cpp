@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIText.h"
 #include "game/AGUIManager.h"
 

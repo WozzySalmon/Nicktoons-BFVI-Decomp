@@ -7,7 +7,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AWaypointData.h"
 
 void fn_7F0C2134(AAIHint *a_pHint, TINT a_iUnk) __asm__("SetHash__11ABaseEntityi");

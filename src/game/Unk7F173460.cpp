@@ -41,19 +41,19 @@ void T2GenericDynamicStack::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, 
     m_iCount = 0;
 }
 
-void TUnkPointerVector::PushBack(void *const &a_rValue)
+void TPointerVector::PushBack(void *const &a_rValue)
 {
     Grow(1, sizeof(void *));
     new (&((void **)m_poElements)[m_iNumElements]) (void *)(a_rValue);
     m_iNumElements++;
 }
 
-void *&TUnkPointerVector::Back()
+void *&TPointerVector::Back()
 {
     return ((void **)m_poElements)[m_iNumElements - 1];
 }
 
-void TUnkPointerVector::PopBack()
+void TPointerVector::PopBack()
 {
     m_iNumElements--;
 }

@@ -17,7 +17,7 @@
 #include "toshi/TModel.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TTRB.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");

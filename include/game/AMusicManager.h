@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/T2SList.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class AMusicManager;
 
@@ -46,7 +46,7 @@ struct AMusicPosition {
 // The music (0x54 bytes): it plays one track at a time through the sound
 // manager and runs a queue of fade commands. TUnk80195710 in Nicktoons
 // Unite!.
-class AMusicManager : public TUnkSingletonBase<AMusicManager> {
+class AMusicManager : public TStaticSingleton<AMusicManager> {
 public:
     AMusicManager() ;
     ~AMusicManager();

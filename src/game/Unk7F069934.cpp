@@ -1,7 +1,7 @@
 // Two texts one of which is chosen.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIToggle.h"
 #include "game/AInputManager2.h"
 

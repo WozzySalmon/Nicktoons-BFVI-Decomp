@@ -22,7 +22,7 @@ void fn_8001F160(TMatrix44 *a_pMatrix, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a
 void fn_8003EB0C(TFLOAT *a_pProjection) __asm__("fn_8003EB0C");
 void fn_8003EA80(const TFLOAT *a_pProjection) __asm__("fn_8003EA80");
 void fn_8003E9DC(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("fn_8003E9DC");
-void fn_8001EFE0(TUnk30 *a_pMatrix) __asm__("fn_8001EFE0");
+void fn_8001EFE0(GXMatrix *a_pMatrix) __asm__("fn_8001EFE0");
 void fn_8003E6EC(TINT a_i0) __asm__("fn_8003E6EC");
 void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
 
@@ -108,7 +108,7 @@ void TViewport::BeginSKU()
 
     TMatrix44 oProjection;
     TFLOAT afSavedProjection[8];
-    TUnk30 oIdentity;
+    GXMatrix oIdentity;
 
     fn_8003BAF4(0);
     fn_8003E6C0((TUINT8)m_bAllowBackgroundClear);

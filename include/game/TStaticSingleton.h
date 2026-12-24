@@ -1,5 +1,5 @@
-#ifndef GAME_TUNKSINGLETONBASE_H
-#define GAME_TUNKSINGLETONBASE_H
+#ifndef GAME_TSTATICSINGLETON_H
+#define GAME_TSTATICSINGLETON_H
 
 #include "toshi/Defines.h"
 
@@ -7,10 +7,10 @@
 // first base class still takes them). Unlike TSingleton<T>'s, the pointer is
 // the class's own static member. The same class is in Nicktoons Unite!.
 template <class T>
-class TUnkSingletonBase {
+class TStaticSingleton {
 public:
-    TUnkSingletonBase() { T::ms_pSingleton = static_cast<T *>(this); }
-    ~TUnkSingletonBase() { T::ms_pSingleton = TNULL; }
+    TStaticSingleton() { T::ms_pSingleton = static_cast<T *>(this); }
+    ~TStaticSingleton() { T::ms_pSingleton = TNULL; }
 
     static T *GetSingleton() { return T::ms_pSingleton; }
     static TBOOL IsSingletonCreated() { return T::ms_pSingleton != TNULL; }

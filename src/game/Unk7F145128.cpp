@@ -7,7 +7,8 @@
 #include "game/AWorldLight.h"
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
+#include "game/AEntityModelComponent.h"
 
 class APointLight : public ALight {
     TDECLARE_CLASS();
@@ -46,7 +47,7 @@ TClass APointLight::ms_oClass("APointLight", &ALight::ms_oClass, APointLight::Cr
 
 APointLight::APointLight()
 {
-    ((TUnk7F0CFlags *)m_pFlags)->m_uFlags |= 0x4000;
+    ((AEntityFlags *)m_pFlags)->m_uFlags |= 0x4000;
 }
 
 APointLight::~APointLight() {}
@@ -72,7 +73,7 @@ void APointLight::LightEntity(ABaseEntity *a_pEntity)
 {
     const TVector4 &rcPosition = a_pEntity->m_oMatrix.GetTranslation();
     TFLOAT fRadiusSq = m_fUnk68 * m_fUnk68;
-    AModelInstance *pModel = ((TUnkModelComponent *)a_pEntity->GetModelComponent())->m_pModel;
+    AModelInstance *pModel = a_pEntity->GetModelComponent()->m_pModelInstance;
     TFLOAT fDistanceSq = TVector4::DistanceSq(m_oMatrix.GetTranslation(), rcPosition);
     if (fDistanceSq > fRadiusSq) {
         pModel->SetUseOwnLight(TFALSE);

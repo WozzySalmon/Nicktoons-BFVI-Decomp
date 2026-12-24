@@ -5,7 +5,7 @@
 #include "game/ACountdownState.h"
 #include "game/SoundFunctions.h"
 #include "game/AAnimatedValueSettings.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIText.h"
 #include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"

@@ -4,8 +4,8 @@
 #include "game/GCSaveLoadState.h"
 
 // The memory-card jobs (GCSaveLoadState), each in its own file
-// (game/Unk7F0A9044.cpp to game/Unk7F0ACA44.cpp). The names are the addresses
-// of their constructors; Nicktoons Unite! has them all but GCMessageState.
+// (game/Unk7F0A9044.cpp to game/Unk7F0ACA44.cpp). The names are ours;
+// Nicktoons Unite! has them all but GCMessageState.
 
 // The first job of every operation (0x1368 bytes): checks the card in slot A
 // and mounts it, then starts the job for SaveLoadSKU's mode.
@@ -69,7 +69,7 @@ public:
 };
 
 // A memory-card file's handle (Nintendo's CARDFileInfo).
-struct TUnkCardFile {
+struct CARDFileInfo {
     TINT m_iChannel;   // 0x0
     TINT m_iFileNo;    // 0x4
     TINT m_iOffset;    // 0x8
@@ -78,7 +78,7 @@ struct TUnkCardFile {
 };
 
 // A memory-card file's status (Nintendo's CARDStat, 0x6C bytes).
-struct TUnkCardStat {
+struct CARDStat {
     TCHAR m_szFileName[32];  // 0x00
     TUINT m_uiLength;        // 0x20
     TUINT m_uiTime;          // 0x24
@@ -103,7 +103,7 @@ public:
     virtual void Cancel();
 
     TINT m_iStep;        // 0x1354: 3 when the reset button was pressed
-    TUnkCardFile m_oFile; // 0x1358
+    CARDFileInfo m_oFile; // 0x1358
     TBOOL m_bWrongGame;  // 0x136C: the file is another game's
 };
 
@@ -135,10 +135,9 @@ public:
     TBOOL m_bMessage; // 0x1360: say that autosave is off
 };
 
-// A question whose constructor no code calls (it was removed, so the class
-// has the address of its destructor): while the card stays unmounted the
-// first answer saves and the second ends with -6; once it is back the
-// operation starts again.
+// A question whose constructor no code calls (it was removed):
+// while the card stays unmounted the first answer saves and the second ends
+// with -6; once it is back the operation starts again.
 class GCCardRemovedState : public GCSaveLoadState {
 public:
     TSTRIPPED GCCardRemovedState();
@@ -160,8 +159,8 @@ public:
 
     TINT m_iStep;         // 0x1354: 7 when the reset button was pressed
     TINT m_iFileNo;       // 0x1358
-    TUnkCardFile m_oFile; // 0x135C
-    TUnkCardStat m_oStat; // 0x1370
+    CARDFileInfo m_oFile; // 0x135C
+    CARDStat m_oStat; // 0x1370
     TINT m_iUnk13DC;      // 0x13DC: a_iUnk
     TFLOAT m_fTime;       // 0x13E0: the time since the save began
 };
@@ -188,15 +187,15 @@ TINT CARDGetResultCode(TINT a_iChannel) __asm__("fn_80032B64");
 TINT CARDGetSerialNo(TINT a_iChannel, TUINT64 *a_puiSerial) __asm__("fn_80036C34");
 TINT CARDFreeBlocks(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree) __asm__("fn_80032B94");
 TINT CARDFormatAsync(TINT a_iChannel, void *a_pCallback) __asm__("fn_8003554C");
-TINT CARDOpen(TINT a_iChannel, const TCHAR *a_szFileName, TUnkCardFile *a_pFile) __asm__("fn_800359BC");
-TINT CARDFastOpen(TINT a_iChannel, TINT a_iFileNo, TUnkCardFile *a_pFile) __asm__("fn_800358B8");
-TINT CARDClose(TUnkCardFile *a_pFile) __asm__("fn_80035AD8");
-TINT CARDCreateAsync(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, TUnkCardFile *a_pFile, void *a_pCallback) __asm__("fn_80035C64");
+TINT CARDOpen(TINT a_iChannel, const TCHAR *a_szFileName, CARDFileInfo *a_pFile) __asm__("fn_800359BC");
+TINT CARDFastOpen(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile) __asm__("fn_800358B8");
+TINT CARDClose(CARDFileInfo *a_pFile) __asm__("fn_80035AD8");
+TINT CARDCreateAsync(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, CARDFileInfo *a_pFile, void *a_pCallback) __asm__("fn_80035C64");
 TINT CARDFastDeleteAsync(TINT a_iChannel, TINT a_iFileNo, void *a_pCallback) __asm__("fn_80036688");
-TINT CARDReadAsync(TUnkCardFile *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("fn_8003616C");
-TINT CARDWriteAsync(TUnkCardFile *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("fn_800364D0");
-TINT CARDGetStatus(TINT a_iChannel, TINT a_iFileNo, TUnkCardStat *a_pStat) __asm__("fn_800369AC");
-TINT CARDSetStatusAsync(TINT a_iChannel, TINT a_iFileNo, TUnkCardStat *a_pStat, void *a_pCallback) __asm__("fn_80036AC0");
+TINT CARDReadAsync(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("fn_8003616C");
+TINT CARDWriteAsync(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("fn_800364D0");
+TINT CARDGetStatus(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat) __asm__("fn_800369AC");
+TINT CARDSetStatusAsync(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat, void *a_pCallback) __asm__("fn_80036AC0");
 }
 
 #endif

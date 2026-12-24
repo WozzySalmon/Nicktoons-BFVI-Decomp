@@ -1,7 +1,7 @@
 #ifndef GAME_AWORLDLIGHT_H
 #define GAME_AWORLDLIGHT_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 

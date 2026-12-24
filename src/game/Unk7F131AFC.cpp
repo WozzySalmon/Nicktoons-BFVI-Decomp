@@ -10,7 +10,7 @@
 #include "game/APropStamper2.h"
 #include "game/SoundFunctions.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AEntityHash.h"
 
 TMatrix44 lbl_800CEA70(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);

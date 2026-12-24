@@ -8,7 +8,7 @@
 #include "game/APlayerEntity.h"
 #include "game/PoolBlocks.h"
 #include "game/AGameEventManager.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/APlayerSettings.h"
 #include "game/AGameStateController.h"
 #include "toshi/T2GlobalAllocator.h"

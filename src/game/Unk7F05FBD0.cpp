@@ -6,7 +6,7 @@
 #include "game/GUICommon.h"
 #include "game/ACheatManager.h"
 #include "game/ACheatPanel.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/ASaveFile.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"

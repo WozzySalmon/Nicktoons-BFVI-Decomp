@@ -164,10 +164,10 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
         fn_8003EDC4(1.0f, 1.0f, 640.0f, 448.0f, fZero, 1.0f);
 
-        TUnk40 oProjection;
+        GXMatrix44 oProjection;
         fn_8001F160(&oProjection, fZero, 448.0f, fZero, 640.0f, fZero, -16777215.0f);
         fn_8003E9DC(&oProjection, 1);
-        TUnk30 oModelView;
+        GXMatrix oModelView;
         fn_8001EFE0(&oModelView);
         fn_8003EBA4(&oModelView, 0);
         fn_8003EB54(&oModelView, 0);

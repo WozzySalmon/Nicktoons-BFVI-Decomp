@@ -5,7 +5,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
 #include "game/AFXCompositionInstance.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 class APropFX : public AInvisibleEntity {
     TDECLARE_CLASS();

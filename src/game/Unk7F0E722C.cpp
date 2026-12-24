@@ -8,7 +8,7 @@
 #include "toshi/TModelAnimInterface.h"
 #include "game/AModelFactory.h"
 #include "toshi/TSkeleton.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 
 ADamnBirdEgg::ADamnBirdEgg(ADamnBird *a_pBird)

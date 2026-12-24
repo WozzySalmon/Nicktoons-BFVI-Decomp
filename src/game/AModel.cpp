@@ -11,7 +11,7 @@
 #include "toshi/TModel.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTRB.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 // The name of the model that is loaded now, in front of its symbols.
 extern const TCHAR *lbl_8013571C;

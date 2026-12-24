@@ -2,7 +2,7 @@
 #define GAME_AMATERIALMANAGER_H
 
 #include "game/TMaterialLibrary.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
@@ -13,7 +13,7 @@ class TModelInstance;
 // The settings of the game's materials and their animations (OpenToshi's
 // AMaterialManager, 0x15C bytes), kept in lbl_80135148. Code in
 // game/AMaterialManager.cpp.
-class AMaterialManager : public TUnkSingletonBase<AMaterialManager> {
+class AMaterialManager : public TStaticSingleton<AMaterialManager> {
 public:
     // The "Root" symbol of data/materials.trb.
     struct Root {

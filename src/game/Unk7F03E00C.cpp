@@ -11,24 +11,9 @@
 #include "game/GameWorld.h"
 #include "game/AGameStateController.h"
 #include "game/AMessageBox.h"
+#include "game/ACameraManager.h"
+#include "game/AScriptedCamera.h"
 
-class AScriptedCamera {
-public:
-    TBOOL IsAnimating();
-    void StopAnimation();
-    void PlayAnimation(const TCHAR *a_szName);
-};
-
-class TUnkCameraManager {
-public:
-    void SetCurrentCamera(TINT a_iIndex) __asm__("SetCurrentCamera__14ACameraManageri");
-    AScriptedCamera *GetCurrentCamera() __asm__("GetCurrentCamera__14ACameraManager");
-
-    TUINT8 m_aUnk[0xC];
-    AScriptedCamera *m_pCamera;
-};
-
-extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 
@@ -49,7 +34,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:
-        if (!lbl_80135134->m_pCamera->IsAnimating()) {
+        if (!static_cast<AScriptedCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted])->IsAnimating()) {
             m_iState = 1;
             AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         }
@@ -66,7 +51,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if ((lbl_80135098->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
         (m_iState != 1 && m_iUnk3C == 1)) {
-        lbl_80135134->m_pCamera->StopAnimation();
+        static_cast<AScriptedCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted])->StopAnimation();
         AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         m_iState = 1;
         m_iUnk3C = 0;
@@ -86,8 +71,8 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AFlythroughState::OnInsertion()
 {
-    lbl_80135134->SetCurrentCamera(1);
-    lbl_80135134->GetCurrentCamera()->PlayAnimation(m_oAnimation.m_pBuffer);
+    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Scripted);
+    static_cast<AScriptedCamera *>(lbl_80135134->GetCurrentCamera())->PlayAnimation(m_oAnimation.m_pBuffer);
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     AEnemyManager::ms_pSingleton->PauseForCutscene(1);
     lbl_80135098->SetContext(3);
@@ -98,7 +83,7 @@ void AFlythroughState::OnInsertion()
 
 void AFlythroughState::OnRemoval()
 {
-    lbl_80135134->SetCurrentCamera(0);
+    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
     AEnemyManager::ms_pSingleton->PauseForCutscene(0);
     lbl_80135098->SetContext(2);
     SetRenderMask(lbl_80135764 | 1);

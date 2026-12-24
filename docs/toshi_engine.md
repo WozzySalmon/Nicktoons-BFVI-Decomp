@@ -177,9 +177,32 @@ front here (`AMoveHelperTouchList`).
 | `AFontManager` | `TUnk7F0664BC.h` | takes and gives back three fonts and sets a flag; `GetFont` by number |
 | `AOpcodeCache` | `TUnk7F07DFF8` | OpenBarnyard's `ACollisionModel::CreateStaticCache` fills the same caches the same way |
 
-Only the role is the same, so they keep their address: the music
-(`AMusicManager`, `AMusicManager` there) and the players (`APlayerManager`,
-`APlayerManager`).
+More engine classes with a proof:
+
+| Class | Was | Proof |
+|---|---|---|
+| `TTextureResourceHAL`, `TTextureFactoryHAL` | `TUnk7F18585C`, `TUnk7F1869B0` | the game has both names as text (no code reads it), and in OpenBarnyard the classes with these names do the same job |
+| `T2GenericDynamicStack`, `T2DynamicStack` | `TUnk7F173460` | OpenToshi: the same members in the same order (allocator, item size, items per block, count, vector of blocks) |
+| `T2MemoryAllocator` | `TUnk800AEA30` | OpenToshi: the same functions with the same bodies, around one heap |
+
+## Class names that are ours
+
+The disc has class names only for the classes that register a `TClass`. The
+others are named after what they are: their data file (`APlayerHud`:
+`data/gui/playerhuddata.trb`, `ADebrisSoundData`, `ALocaleEnumMap`), their texts, or
+what their code does. Some have a class with the same job in OpenToshi and take
+its name, but the code isn't the same: `AMusicManager`, `APlayerManager`, `ASky`.
+
+Less certain than the rest:
+
+- `AGameEventManager`: the files are in `data/GEMData` and a console variable is
+  `GEM_auto_end_level`; that GEM means "game event manager" is a guess.
+- `ADebugMenuState`: a menu with the level select, the test level select and the
+  main menu. `ATextureData`, `TGCImmediateBuffer`, `ASandGruntBall2`: the names only
+  tell them from the class next to them.
+
+A few classes keep an address: only a destructor is left of them, or nothing says
+what they are for.
 
 ## Function names: whose they are
 
@@ -187,8 +210,8 @@ The disc has no function names (class names are there, as text in each `TClass`)
 Where the code is the same as in OpenToshi, OpenBarnyard or OpenJPOG, we use their
 name. Those are fan decompilations too: some of their names are the developers' own
 (OpenJPOG's game came with the engine in DLLs, which list function names), others
-may be their authors'. The rest are ours and say what the function's code does. A few also needed a caller to make sense of the
-code, so trust them less:
+may be their authors'. The rest are ours and say what the function's code does. A
+few also needed a caller to make sense of the code, so trust them less:
 
 - `AddHitEnergy`, `AddKillEnergy` (`APlayer`): both add energy; an enemy
   calls them when a player hits or kills it.

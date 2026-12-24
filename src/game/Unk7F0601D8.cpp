@@ -15,7 +15,7 @@
 #include "game/ATrophyLevels.h"
 #include "game/AFindPicture.h"
 #include "game/AFontManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGameEventManager.h"
 #include "game/ASaveFile.h"
 #include "game/AGUIManager.h"

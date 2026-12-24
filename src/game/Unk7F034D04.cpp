@@ -102,7 +102,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
                                 const TFLOAT a_fV1, const TFLOAT a_fU2, const TFLOAT a_fV2, const TFLOAT a_fU3,
                                 const TFLOAT a_fV3)
 {
-    TUnk30 oModelView;
+    GXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
 
@@ -175,7 +175,7 @@ void ASpriteShader::RenderRectangle(const TVector2 &a_rPos1, const TVector2 &a_r
 void ASpriteShader::RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ,
                                 TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
 {
-    TUnk30 oModelView;
+    GXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
     a_fZ = -10.0f;
@@ -247,7 +247,7 @@ void ASpriteShader::RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TF
 
 void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
 {
-    TUnk30 oModelView;
+    GXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
 
@@ -353,7 +353,7 @@ void ASpriteShader::RenderFilledRectangle(const TVector2 &a_rMin, const TVector2
 
 void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
 {
-    TUnk30 oModelView;
+    GXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
 

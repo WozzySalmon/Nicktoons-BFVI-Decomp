@@ -8,25 +8,12 @@
 #include "game/ABaseMenuState.h"
 #include "game/InGameMenuStates.h"
 #include "game/AGUIManager.h"
+#include "game/AGameEventManager.h"
+#include "game/APlayer.h"
+#include "game/APlayerManager.h"
 
-class TUnk7F04E620Entry {
-public:
-    TUINT8 m_aUnk[0x10];
-    void *m_pUnk10;
-};
-
-class TUnk7F04E620State {
-public:
-    TUINT8 m_aUnk[0x494];
-    TINT m_iUnk494;
-};
-
-extern void *lbl_8013558C __asm__("lbl_8013558C");
+extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
-
-TUnk7F04E620Entry *FindPlayer(void *a_pManager, void *a_pKey) __asm__("FindPlayer__14APlayerManagerP18AInputDeviceHandle");
-void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__14APlayerManagerP13APlayerEntity");
 
 TClass *AInGameLeaveState::GetClass() const { return &ms_oClass; }
 TObject *AInGameLeaveState::CreateTObject() { return (TObject *)new AInGameLeaveState(); }
@@ -59,13 +46,13 @@ void AInGameLeaveState::OnRemoval()
     switch (m_iUnk159C) {
     case 0: {
         AInputManager2 *pGlobal = lbl_80135098;
-        void *pManager = lbl_8013558C;
+        APlayerManager *pManager = lbl_8013558C;
         AInputDeviceHandle oKey = pGlobal->m_oUnk138;
-        TUnk7F04E620Entry *pEntry = FindPlayer(pManager, &oKey);
-        fn_7F10DF60(pManager, pEntry->m_pUnk10);
+        APlayer *pPlayer = pManager->FindPlayer(&oKey);
+        pManager->RemovePlayer(pPlayer->m_pPlayer);
         AInputDeviceHandle oZero;
         pGlobal->m_oUnk138 = oZero;
-        lbl_801352C8->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
         break;
     }
     case 1:

@@ -10,7 +10,7 @@
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ATrophyMedals.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGameEventManager.h"
 #include "game/AGUIManager.h"
 

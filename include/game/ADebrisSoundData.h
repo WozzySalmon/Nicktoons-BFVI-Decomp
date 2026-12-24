@@ -2,7 +2,7 @@
 #define GAME_ADEBRISSOUNDDATA_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/THashTable.h"
 
 class TTRB;
@@ -10,7 +10,7 @@ class ATRBLoaderJob;
 
 // The sounds of the debris, from data/sound/DebrisSoundData.trb: a list of
 // names with one sound for each bonus level.
-class ADebrisSoundData : public TUnkSingletonBase<ADebrisSoundData> {
+class ADebrisSoundData : public TStaticSingleton<ADebrisSoundData> {
 public:
     struct Entry {
         const TCHAR *m_szName;    // 0x0

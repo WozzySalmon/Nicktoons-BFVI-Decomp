@@ -8,7 +8,7 @@
 #include "game/GUICommon.h"
 #include "game/ACheatManager.h"
 #include "game/ACheatCode.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIManager.h"
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");

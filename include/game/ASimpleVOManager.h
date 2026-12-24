@@ -2,13 +2,13 @@
 #define GAME_ASIMPLEVOMANAGER_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class ASubtitle;
 
 // Plays the voices, one at a time, from a file that holds them all. (Its name
 // is from the path in its .rodata: Source/Sound/ASimpleVOManager.cpp.)
-class ASimpleVOManager : public TUnkSingletonBase<ASimpleVOManager> {
+class ASimpleVOManager : public TStaticSingleton<ASimpleVOManager> {
 public:
     enum STATE {
         STATE_OPENING = 1,

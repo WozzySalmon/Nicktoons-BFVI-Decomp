@@ -2,12 +2,12 @@
 #define GAME_AGNDMOTORMANAGER_H
 
 #include "game/AGndMotorComponent.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 
 // The motors of the characters in the level (0x10 bytes): one of those that
 // ask for it gets a turn each frame. Code in game/Unk7F0C91E0.cpp.
-class AGndMotorManager : public TUnkSingletonBase<AGndMotorManager> {
+class AGndMotorManager : public TStaticSingleton<AGndMotorManager> {
 public:
     AGndMotorManager();
     ~AGndMotorManager();

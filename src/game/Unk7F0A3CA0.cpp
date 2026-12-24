@@ -11,7 +11,7 @@
 #include "toshi/TRandom.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TStringManager.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 void TParticleMaterialManager::Create()
 {

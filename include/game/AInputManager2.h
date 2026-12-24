@@ -2,7 +2,7 @@
 #define GAME_AINPUTMANAGER2_H
 
 #include "game/AInputMap.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Vector.h"
 
 class TInputDevice;
@@ -44,7 +44,7 @@ template <> TBOOL TUnk801350A0::IsEmpty() const;
 
 // The input manager (0x154 bytes), kept in lbl_80135098: it has the pads and
 // the control modes. Code in game/AInputManager2.cpp and game/Unk7F00A754.cpp.
-class AInputManager2 : public TUnkSingletonBase<AInputManager2> {
+class AInputManager2 : public TStaticSingleton<AInputManager2> {
 public:
     enum {
         NUM_CONTROLLERS = 2,

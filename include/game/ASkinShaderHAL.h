@@ -34,7 +34,7 @@ public:
     TOrderTable m_oTable4;
     TINT m_iUnk88;
     ASkinMaterial *m_pUnk8C;
-    struct TUnkMeshBoneTable *m_pBones; // 0x90: of the mesh that is drawn
+    struct ASkinMeshBoneTable *m_pBones; // 0x90: of the mesh that is drawn
 };
 
 #endif

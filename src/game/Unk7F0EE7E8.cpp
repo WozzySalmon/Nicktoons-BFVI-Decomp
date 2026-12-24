@@ -26,7 +26,7 @@
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityFactory.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
 #include "game/AEntityHash.h"

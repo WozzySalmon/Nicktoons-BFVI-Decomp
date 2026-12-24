@@ -4,7 +4,7 @@
 #include "game/T2GUIFont.h"
 #include "game/ABonusLevelTimer.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIManager.h"
 
 extern T2GUIFont *lbl_8013521C;

@@ -1,13 +1,13 @@
 #ifndef GAME_AENTITYICONMANAGER_H
 #define GAME_AENTITYICONMANAGER_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class ABaseEntity;
 class AEntityIcon;
 
 // The icons above the entities (0x44 bytes). Code in game/Unk7F07B17C.cpp.
-class AEntityIconManager : public TUnkSingletonBase<AEntityIconManager> {
+class AEntityIconManager : public TStaticSingleton<AEntityIconManager> {
 public:
     enum {
         MAX_ICONS = 16

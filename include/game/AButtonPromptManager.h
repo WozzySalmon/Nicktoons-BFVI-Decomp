@@ -1,12 +1,12 @@
 #ifndef GAME_ABUTTONPROMPTMANAGER_H
 #define GAME_ABUTTONPROMPTMANAGER_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class TTRB;
 
 // The button prompts' data. Code in game/Unk7F0697A0.cpp.
-class AButtonPromptManager : public TUnkSingletonBase<AButtonPromptManager> {
+class AButtonPromptManager : public TStaticSingleton<AButtonPromptManager> {
 public:
     struct Prompt {
         TINT m_iMode;   // 0x0: the control mode,

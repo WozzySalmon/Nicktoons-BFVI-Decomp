@@ -3,7 +3,7 @@
 
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityOctree.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AEntityTypeData.h"
 #include "toshi/T2DList.h"
 #include "game/AEntityTypeData.h"
@@ -112,7 +112,7 @@ public:
     TUINT m_uiSearch; // 0x64: the last search of the grid that found it
     TFLOAT m_fUnk68;
     TFLOAT m_fUnk6C; // how long it has been in the state
-    TUnk7F0CFlags *m_pFlags;
+    AEntityFlags *m_pFlags;
     // The event that must have happened before it can be used.
     TString8 *m_pUnk74;
     AEntityTypeData *m_pUnk78; // its type

@@ -14,8 +14,8 @@ extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
 static TINT s_iMeshIndex __asm__("lbl_801361BC");
 
 // The cell whose tree is loaded.
-struct TUnkCellRef {
-    TUnkCellRef(AWorldCell *a_pCell, TINT a_iUnk4) : m_pCell(a_pCell), m_iUnk4(a_iUnk4) {}
+struct AWorldCellRef {
+    AWorldCellRef(AWorldCell *a_pCell, TINT a_iUnk4) : m_pCell(a_pCell), m_iUnk4(a_iUnk4) {}
 
     AWorldCell *m_pCell; // 0x0
     TINT m_iUnk4;        // 0x4: never read
@@ -23,7 +23,7 @@ struct TUnkCellRef {
 
 // Makes the meshes of a_pNode and the nodes under it (OpenBarnyard's
 // LoadTreeIntersect).
-static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const TUnkCellRef &a_rCell, TModelLOD *a_pLOD)
+static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const AWorldCellRef &a_rCell, TModelLOD *a_pLOD)
 {
     AWorldShader *pShader = AWorldShader::ms_pSingleton;
     TTextureFactoryHAL *pTextures = lbl_80135748;
@@ -72,7 +72,7 @@ void AModelLoader::LoadWorldMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD,
         for (TINT j = 0; j < iNumCells; j++) {
             AWorldCell *pCell = pModel->m_ppCells[j];
             TINT iUnk4 = 0;
-            LoadTreeIntersect(pCell->m_pTree, TUnkCellRef(pCell, iUnk4), a_pLOD);
+            LoadTreeIntersect(pCell->m_pTree, AWorldCellRef(pCell, iUnk4), a_pLOD);
         }
     }
 }

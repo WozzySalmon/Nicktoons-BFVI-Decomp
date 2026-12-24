@@ -5,7 +5,7 @@
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIMenuEntry.h"
 
 AGUIMenuSlider::AGUIMenuSlider(const TWCHAR *a_wszLabel, const AGUISliderStyle *a_pBarStyle, const AGUIMenuSliderStyle *a_pNumberStyle, const AGUIMenuEntryStyle *a_pStyle)

@@ -4,7 +4,7 @@
 #include "game/ABaseEntity.h"
 #include "game/AShadow.h"
 #include "game/ATriggerUtil.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 class APlayerEntity;
 class AEntityParams;

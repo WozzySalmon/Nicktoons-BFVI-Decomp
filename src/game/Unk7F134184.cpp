@@ -4,7 +4,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AMusicManager.h"
 
 class APropMusic : public AInvisibleEntity {

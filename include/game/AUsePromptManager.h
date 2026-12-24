@@ -3,12 +3,12 @@
 
 #include "game/ACollisionFunctor.h"
 #include "game/AUsePrompt.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 
 // The pictures of the button that uses an entity (0x18 bytes): 50 of them, for
 // those that ask. Code in game/Unk7F07A4C8.cpp.
-class AUsePromptManager : public TUnkSingletonBase<AUsePromptManager> {
+class AUsePromptManager : public TStaticSingleton<AUsePromptManager> {
 public:
     // Ignores what isn't an entity, and the entities that are hidden.
     class Functor : public ACollisionFunctor {

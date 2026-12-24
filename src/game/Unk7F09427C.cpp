@@ -15,7 +15,7 @@
 #include "toshi/TRenderContext.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TScheduler.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 TVector4 TGenericParticles::s_avQuadRotations[MAX_ROTATIONS * 4];
 TVector4 TGenericParticles::s_vRibbonUp;

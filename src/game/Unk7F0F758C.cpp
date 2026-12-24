@@ -11,7 +11,7 @@
 #include "game/ASavageCabbageLeaves.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"
 

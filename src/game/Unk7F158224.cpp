@@ -8,13 +8,13 @@
 #include "game/AProjectileGroundEruption.h"
 #include "game/ATurfGruntMelee.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 
 inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
 {
     TBOOL bFlag = TTRUE;
-    if (!(((TUnk7F0CFlags *)a_pEntity->m_pFlags)->m_uFlags & 4))
+    if (!(((AEntityFlags *)a_pEntity->m_pFlags)->m_uFlags & 4))
         bFlag = TFALSE;
     return bFlag;
 }

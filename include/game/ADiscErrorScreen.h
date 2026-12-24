@@ -1,13 +1,13 @@
 #ifndef GAME_ADISCERRORSCREEN_H
 #define GAME_ADISCERRORSCREEN_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 // The disc error screen (0x18 bytes; TUnk80195F48 in Nicktoons Unite!), kept
 // in lbl_801350A0. While something loads it looks at the disc drive: on an
 // error it stops the sound, the movie and the vibration, and shows a message
 // until the disc is back. Code in game/ADiscErrorScreen.cpp.
-class ADiscErrorScreen : public TUnkSingletonBase<ADiscErrorScreen> {
+class ADiscErrorScreen : public TStaticSingleton<ADiscErrorScreen> {
 public:
     ADiscErrorScreen();
     ~ADiscErrorScreen();

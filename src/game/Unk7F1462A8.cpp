@@ -13,7 +13,7 @@
 #include "game/APathfindingComponent.h"
 #include "game/AStaticCVars.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "toshi/TMath.h"
 
 
@@ -344,7 +344,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, c
     m_pCurrentWaypoint = a_pWaypoint;
 
     if (a_pWaypoint != TNULL) {
-        if (AStaticCVars::cvOptimisePath.GetBool() && (((TUnk7F0CFlags *)GetEntity()->m_pFlags)->m_uFlags & 0xE00) == 0x800) {
+        if (AStaticCVars::cvOptimisePath.GetBool() && (((AEntityFlags *)GetEntity()->m_pFlags)->m_uFlags & 0xE00) == 0x800) {
             TBOOL bOptimise = !(AAIWaypointIsFlagSet(a_pWaypoint, AAIWaypoint::FLAG_Unk1));
 
             if (bOptimise) {

@@ -1,11 +1,11 @@
 #ifndef GAME_ACOSTUMEMANAGER_H
 #define GAME_ACOSTUMEMANAGER_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 // The characters' costumes, which are bought with pickups (0xB0 bytes). Code
 // in game/Unk7F0B070C.cpp.
-class ACostumeManager : public TUnkSingletonBase<ACostumeManager> {
+class ACostumeManager : public TStaticSingleton<ACostumeManager> {
 public:
     enum COSTUME {
         COSTUME_Bob,

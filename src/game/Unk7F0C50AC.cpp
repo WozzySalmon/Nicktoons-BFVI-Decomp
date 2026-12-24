@@ -23,7 +23,7 @@ void Unk7F0D7710(TINT a_iKind) __asm__("GetEnemyClass__Fi");
 AEntityFactory::AEntityFactory()
     : m_oTypes(-1), m_oEnemyCounts(&lbl_80136388), m_iFlagsCount(0)
 {
-    m_pFlags = (TUnk7F0CFlags *)TMemalign(16, MAX_ENTITIES * sizeof(TUnk7F0CFlags));
+    m_pFlags = (AEntityFlags *)TMemalign(16, MAX_ENTITIES * sizeof(AEntityFlags));
 }
 
 AEntityFactory::~AEntityFactory()
@@ -103,7 +103,7 @@ void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
     AEntityFramework::PreTick();
     AEntityHash *pGrid = lbl_80135530;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
-        TUnk7F0CFlags &rFlags = TUnk7F0CFlagsAt(m_pFlags, i);
+        AEntityFlags &rFlags = TUnk7F0CFlagsAt(m_pFlags, i);
         if (!rFlags.m_iUnk08)
             continue;
         ABaseEntity *pEntity = rFlags.m_pOwner;
@@ -127,7 +127,7 @@ void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
 
 void AEntityFactory::PreRenderUpdate()
 {
-    TUnk7F0CFlags *pFlags = m_pFlags;
+    AEntityFlags *pFlags = m_pFlags;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (pFlags[i].m_iUnk08) {
             if (pFlags[i].m_uFlags & 0x800)

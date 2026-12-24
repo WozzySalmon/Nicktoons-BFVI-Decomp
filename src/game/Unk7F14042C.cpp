@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/APickupSolid.h"
 #include "game/AFXCompositionInstance.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/APickupData.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
@@ -67,7 +67,7 @@ APickupInvulnerability::~APickupInvulnerability()
 void APickupInvulnerability::Tick(TFLOAT a_fDeltaTime)
 {
     APickupSolid::Tick(a_fDeltaTime);
-    if ((((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlagged(0x4)) {
+    if ((((AEntityFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlagged(0x4)) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
         if (m_oEffect.IsFinished())

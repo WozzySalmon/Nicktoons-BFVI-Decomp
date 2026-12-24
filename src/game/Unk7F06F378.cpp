@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/AGUIFadeAnimation.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/T2GUIElement.h"
 
 AGUIFadeAnimation::AGUIFadeAnimation()

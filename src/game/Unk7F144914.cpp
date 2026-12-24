@@ -7,8 +7,9 @@
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AEntityHash.h"
+#include "game/AEntityModelComponent.h"
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
 void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("GetVector__13AEntityParamsP8TVector4PCc");
@@ -66,12 +67,12 @@ void ALight::FindEntities()
     ALightNode *pNode;
     while (!m_oList.IsEmpty()) {
         pNode = m_oList.PopBack();
-        AModelInstance *pModel = ((TUnkModelComponent *)pNode->m_pEntity->GetModelComponent())->m_pModel;
+        AModelInstance *pModel = pNode->m_pEntity->GetModelComponent()->m_pModelInstance;
         pModel->SetUseOwnLight(TFALSE);
         pModel->SetUseOwnAmbient(TFALSE);
         pManager->FreeNode(pNode);
     }
-    TUINT32 uiArea = ((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00;
+    TUINT32 uiArea = ((AEntityFlags *)m_pFlags)->m_uFlags & 0xE00;
     if (uiArea == 0x800 || uiArea == 0x400) {
         TUINT32 uiCount;
         AHasModelFilter oFilter;

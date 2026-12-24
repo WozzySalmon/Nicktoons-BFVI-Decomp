@@ -94,10 +94,10 @@ void A2GUIRenderer::BeginScene()
 {
     TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
     fn_8003EDC4(1.0f, 1.0f, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight, 0.0f, 1.0f);
-    TUnk40 oProjection;
+    GXMatrix44 oProjection;
     fn_8001F160(&oProjection, 0.0f, lbl_800AD4F0.m_oMode.m_uiHeight, 0.0f, lbl_800AD4F0.m_oMode.m_uiWidth, 0.0f, -16777215.0f);
     fn_8003E9DC(&oProjection, 1);
-    TUnk30 oIdentity;
+    GXMatrix oIdentity;
     fn_8001EFE0(&oIdentity);
     fn_8003EBA4(&oIdentity, 0);
     fn_8003EB54(&oIdentity, 0);
@@ -316,7 +316,7 @@ void A2GUIRenderer::RenderFilledRectangle(const TVector2 &a_rcA, const TVector2 
 
 void A2GUIRenderer::UpdateTransform()
 {
-    TUnk30 oGXMatrix;
+    GXMatrix oGXMatrix;
     TFLOAT f00 = m_pTransforms[m_iTransformCount].m_aVectors[0].x;
     TFLOAT f01 = m_pTransforms[m_iTransformCount].m_aVectors[0].y;
     TFLOAT f10 = m_pTransforms[m_iTransformCount].m_aVectors[1].x;

@@ -2,11 +2,11 @@
 #define GAME_AMODELFACTORY_H
 
 #include "game/AModel.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 // Makes the model instances by file name, with one AModel for each file (0x10
 // bytes; OpenToshi's), kept in lbl_80135124. Code in game/AModelFactory.cpp.
-class AModelFactory : public TUnkSingletonBase<AModelFactory> {
+class AModelFactory : public TStaticSingleton<AModelFactory> {
 public:
     AModelFactory();
     virtual ~AModelFactory();

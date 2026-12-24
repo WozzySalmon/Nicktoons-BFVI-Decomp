@@ -4,14 +4,14 @@
 #include "game/ACostumeCostMessage.h"
 #include "game/AGUIFadeAnimation.h"
 #include "game/AGUIMessageMenu.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class TTRB;
 struct AAnimatedValueSettings;
 
 // The box at the bottom of the screen with a message or what something still
 // costs (0xFBC bytes), kept in lbl_80135248. Code in game/Unk7F076314.cpp.
-class AMessageBox : public TUnkSingletonBase<AMessageBox> {
+class AMessageBox : public TStaticSingleton<AMessageBox> {
 public:
     enum STATE {
         STATE_FadeIn,

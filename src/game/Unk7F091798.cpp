@@ -7,7 +7,7 @@
 #include "game/AStaticCVars.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue); // cosf
 

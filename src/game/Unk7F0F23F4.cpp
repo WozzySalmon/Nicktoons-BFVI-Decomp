@@ -29,7 +29,7 @@
 #include "game/AGameEventManager.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AEntityFactory.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/AEntityHash.h"
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"

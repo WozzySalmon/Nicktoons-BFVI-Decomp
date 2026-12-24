@@ -242,7 +242,7 @@ void ASkinMaterialHAL::PreRender()
             if (m_abUnk75[i] == 1) {
                 fn_8003ADCC(i, 0, 1, 0x21, 0, 0x7D);
             } else {
-                TUnk30 oMatrix;
+                GXMatrix oMatrix;
                 fn_8001F104(&oMatrix, m_aUnk54[i], m_aUnk64[i], 0.0f);
                 fn_8003EC28(&oMatrix, 0x24, 0);
                 fn_8003ADCC(i, 0, 4, 0x24, 0, 0x7D);
@@ -453,7 +453,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     fn_8003C760(1, oAmbient);
     fn_8003C760(3, oColour);
 
-    TUnkMeshData *pData = pMesh->m_pUnk18;
+    ASkinMeshData *pData = pMesh->m_pUnk18;
     if (pMaterial->m_eBlendMode == 0) {
         if (uiAlpha <= 0xFD) {
             fn_8003E0A0(6, (TUINT8)(uiAlpha * 0.5f), 1, 0, 0);
@@ -503,16 +503,16 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         fn_8003AD78(13, pData->m_pTexCoords, 4);
     }
 
-    TUnk30 aMatrices[255];
-    TUnk30 aNormalMatrices[255];
+    GXMatrix aMatrices[255];
+    GXMatrix aNormalMatrices[255];
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiUnk50;
     m_pBones = pMesh->m_pUnk18->m_pBones;
-    TUnkMeshBones *pBones = m_pBones->m_pBones;
+    ASkinMeshBones *pBones = m_pBones->m_pBones;
     TINT iNum = m_pBones->m_iCount;
     for (TINT i = 0; i < iNum; i++) {
-        TUnkMeshBones *pEntry = &pBones[i];
-        TUnk30 oInverse;
+        ASkinMeshBones *pEntry = &pBones[i];
+        GXMatrix oInverse;
         TMatrix44 oMatrix;
         TINT iCount = pEntry->m_uiNumBones;
         if (iCount == 1) {
@@ -541,8 +541,8 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         aNormalMatrices[i].m_af[2][2] = oInverse.m_af[2][2];
     }
 
-    fn_80013F64(aMatrices, iNum * sizeof(TUnk30));
-    fn_80013F64(aNormalMatrices, iNum * sizeof(TUnk30));
+    fn_80013F64(aMatrices, iNum * sizeof(GXMatrix));
+    fn_80013F64(aNormalMatrices, iNum * sizeof(GXMatrix));
     for (TINT i = 0; i < pData->m_iCount; i++) {
         for (TINT j = 0; j < 10; j++) {
             if (pData->m_pEntries[i].m_auiMatrices[j] == 0xFF)
@@ -558,9 +558,9 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 TBOOL ASkinMeshHAL::SetData(void *a_pData)
 {
     Validate();
-    m_pUnk18 = (TUnkMeshData *)a_pData;
+    m_pUnk18 = (ASkinMeshData *)a_pData;
     for (TINT i = 0; i < m_pUnk18->m_iCount; i++) {
-        TUnkMeshEntry *pEntry = &m_pUnk18->m_pEntries[i];
+        ASkinMeshEntry *pEntry = &m_pUnk18->m_pEntries[i];
         fn_80013F34(pEntry->m_pDisplayList, pEntry->m_uiSize);
     }
     m_State |= 1;

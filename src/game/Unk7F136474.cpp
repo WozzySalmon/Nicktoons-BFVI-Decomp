@@ -4,7 +4,7 @@
 #include "game/AGameCamera.h"
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/ACameraManager.h"
 
 class APropDestination : public AInvisibleEntity {

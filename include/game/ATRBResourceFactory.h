@@ -1,13 +1,13 @@
 #ifndef GAME_ATRBRESOURCEFACTORY_H
 #define GAME_ATRBRESOURCEFACTORY_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "game/ATRBResource.h"
 #include "toshi/TStack.h"
 
 // The shared TRB files, by name (OpenToshi's; 0x20C bytes). Code in
 // game/Unk7F0CB4CC.cpp.
-class ATRBResourceFactory : public TUnkSingletonBase<ATRBResourceFactory> {
+class ATRBResourceFactory : public TStaticSingleton<ATRBResourceFactory> {
 public:
     typedef TStack<ATRBResource *, 128> Files;
 

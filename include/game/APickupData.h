@@ -1,7 +1,7 @@
 #ifndef GAME_APICKUPDATA_H
 #define GAME_APICKUPDATA_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/Defines.h"
 
 class APickup;
@@ -10,7 +10,7 @@ class TTRB;
 // What all pickups share (OpenToshi's), 0x18 bytes: their settings, and the
 // ones that a level needs, made when it loads. The object at lbl_801355B4.
 // Code in game/APickupData.cpp.
-class APickupData : public TUnkSingletonBase<APickupData> {
+class APickupData : public TStaticSingleton<APickupData> {
 public:
     static APickupData *ms_pSingleton __asm__("lbl_801355B4");
 

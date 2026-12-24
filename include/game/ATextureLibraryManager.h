@@ -2,7 +2,7 @@
 #define GAME_ATEXTURELIBRARYMANAGER_H
 
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/TTRB.h"
 #include "toshi/T2GenericDynamicStack.h"
@@ -41,7 +41,7 @@ public:
 // The texture libraries (0x20 bytes; TUnk7F05A498 in Nicktoons Unite!), kept
 // in lbl_80135140. The class's name is from its message. Code in
 // game/ATextureLibraryManager.cpp.
-class ATextureLibraryManager : public TUnkSingletonBase<ATextureLibraryManager> {
+class ATextureLibraryManager : public TStaticSingleton<ATextureLibraryManager> {
 public:
     ATextureLibraryManager();
     ~ATextureLibraryManager();

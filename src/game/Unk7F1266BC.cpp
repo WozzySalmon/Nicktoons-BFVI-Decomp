@@ -7,7 +7,7 @@
 #include "game/ASandMonster.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 TClass *APropQuicksand::GetClass() const { return &ms_oClass; }
 TObject *APropQuicksand::CreateTObject() { return (TObject *)new APropQuicksand(); }

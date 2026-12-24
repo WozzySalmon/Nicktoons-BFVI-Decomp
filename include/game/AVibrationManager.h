@@ -3,11 +3,11 @@
 
 #include "game/TVibrator.h"
 #include "game/AInputManager2.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 // The vibration of the controllers (0x49C bytes; TUnk801956B8 in Nicktoons
 // Unite!), kept in lbl_8013509C. Code in game/AVibrationManager.cpp.
-class AVibrationManager : public TUnkSingletonBase<AVibrationManager> {
+class AVibrationManager : public TStaticSingleton<AVibrationManager> {
 public:
     typedef TInputGCDeviceController::MotorCommand MotorCommand;
 

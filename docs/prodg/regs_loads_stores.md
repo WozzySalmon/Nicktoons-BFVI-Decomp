@@ -979,7 +979,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   the call site, `&m` gets hoisted into a saved register instead
   (`ASkinShaderHAL::Render`). A transposed 3x4 copy
   (`(k*16 + i*48) + base`) needs a 2D member, `s[i].m[k][j] = inv.m[j][k]`
-  (GX `Mtx`, `TUnk30`).
+  (GX `Mtx`, `GXMatrix`).
 
 ## A value read again after a join, and range tests left as two compares
 

@@ -11,7 +11,7 @@
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ATrophyBonusLevels.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGameEventManager.h"
 #include "game/ABonusGame.h"
 #include "game/AGUIManager.h"
@@ -285,13 +285,13 @@ void ATrophyBonusLevels::PlayMoveSound()
 
 TFLOAT ATrophyBonusLevels::GetAngle(TINT a_iTrophy)
 {
-    const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void ATrophyBonusLevels::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }

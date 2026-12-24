@@ -41,12 +41,6 @@ public:
 
 extern ALightManager *lbl_801355BC __asm__("lbl_801355BC");
 
-// What an entity's model component points at.
-struct TUnkModelComponent {
-    TUINT8 m_aUnk00[0xC];
-    AModelInstance *m_pModel; // 0xC
-};
-
 // The base of the lights (0xB0 bytes; code in game/Unk7F144914.cpp).
 class ALight : public ABaseEntity {
     TDECLARE_CLASS();

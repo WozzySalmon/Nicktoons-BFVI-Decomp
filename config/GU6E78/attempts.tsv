@@ -4721,13 +4721,13 @@ SetItemCompareFunction__10THashTablePFPvPvi_i	game/Unk7F168878	7F16921C	deepseek
 SetItemHashFunction__10THashTablePFPvii_Ul	game/Unk7F168878	7F16920C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
 Wrap__5TMathRiii	game/Unk7F168878	7F169D2C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
 _._9TFreeList	game/Unk7F168878	7F168F30	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F168878_ds6 landed
-Back__17TUnkPointerVector	game/Unk7F172F40	7F173654	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+Back__14TPointerVector	game/Unk7F172F40	7F173654	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 GetNumFreeObjects__C19T2GenericObjectPool	game/Unk7F172F40	7F173A14	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 GetObject__19T2GenericObjectPool	game/Unk7F172F40	7F173A38	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 Init__21T2GenericDynamicStackP11T2Allocatorii	game/Unk7F172F40	7F1735D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 InsertAfter__Q214T2GenericDList4NodePQ214T2GenericDList4Node	game/Unk7F172F40	7F1733BC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 InsertBefore__Q214T2GenericDList4NodePQ214T2GenericDList4Node	game/Unk7F172F40	7F1733A0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
-PopBack__17TUnkPointerVector	game/Unk7F172F40	7F17366C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
+PopBack__14TPointerVector	game/Unk7F172F40	7F17366C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 Remove__Q214T2GenericDList4Node	game/Unk7F172F40	7F1733D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 ReturnObject__19T2GenericObjectPoolPQ219T2GenericObjectPool12UnusedObject	game/Unk7F172F40	7F173A4C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds6 landed
 DestroyAllTasks__10TScheduler	game/Unk7F16EC74	7F16F368	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
@@ -5046,7 +5046,7 @@ fn_7F1733FC	game/Unk7F172F40	7F1733FC	deepseek-v4.1-flash	2026-12-21	matched	job
 __21T2GenericDynamicStackP11T2Allocatorii	game/Unk7F172F40	7F173460	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds7 landed 8ae4540
 Push__21T2GenericDynamicStack	game/Unk7F172F40	7F1734D8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds7 landed 8ae4540
 Pop__21T2GenericDynamicStack	game/Unk7F172F40	7F173558	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds7 landed 8ae4540
-PushBack__17TUnkPointerVectorRCPv	game/Unk7F172F40	7F1735F0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds7 landed 8ae4540
+PushBack__14TPointerVectorRCPv	game/Unk7F172F40	7F1735F0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds7 landed 8ae4540
 Initialise__19T2GenericObjectPoolPQ219T2GenericObjectPool12UnusedObjectUiUi	game/Unk7F172F40	7F1739E0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F172F40_ds7 landed 8ae4540
 fn_7F174178	game/Unk7F172F40	7F174178	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F172F40_ds7
 Destroy__7TThread	game/Unk7F1771F0	7F178CB0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F1771F0_ds7 landed 8ae4540
@@ -11078,7 +11078,7 @@ PopFront__t7T2DList1ZQ212AModelLoader12MaterialNode	game/AModelLoader	7F0242B4	c
 InsertAfter__t7T2DList1ZQ212AModelLoader12MaterialNodePQ212AModelLoader12MaterialNode	game/AModelLoader	7F0242E8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 LoadTRB__12AModelLoaderP4TTRBP6TModel	game/Unk7F024474	7F02447C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 LoadSkinMeshTRB__12AModelLoaderP4TTRBP6TModeliP9TModelLODP13AModelFileLOD	game/Unk7F0245EC	7F0245EC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
-LoadTreeIntersect__FP14AWorldTreeNodeRC11TUnkCellRefP9TModelLOD	game/Unk7F024790	7F024790	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
+LoadTreeIntersect__FP14AWorldTreeNodeRC13AWorldCellRefP9TModelLOD	game/Unk7F024790	7F024790	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 LoadWorldMeshTRB__12AModelLoaderP4TTRBP6TModeliP9TModelLODP13AModelFileLOD	game/Unk7F024790	7F024974	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 __18AAnimationPoseListPCc	game/AAnimationPose	7F024A3C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 _._18AAnimationPoseList	game/AAnimationPose	7F024A8C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference

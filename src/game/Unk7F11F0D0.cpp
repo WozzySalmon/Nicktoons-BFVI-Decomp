@@ -2,7 +2,7 @@
 #include "toshi/TObject.h"
 #include "game/APropClimbable.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 class AEntityParams;
 

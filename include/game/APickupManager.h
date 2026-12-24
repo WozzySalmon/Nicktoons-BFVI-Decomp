@@ -1,7 +1,7 @@
 #ifndef GAME_APICKUPMANAGER_H
 #define GAME_APICKUPMANAGER_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/TMatrix44.h"
 
 class ASavedGame;
@@ -9,7 +9,7 @@ class ASavedGame;
 // What the players have collected, and the spin of the pickups (OpenToshi's
 // APickupManager has that): 0x390 bytes, the object at lbl_801355B0. Code in
 // game/APickupManager.cpp.
-class APickupManager : public TUnkSingletonBase<APickupManager> {
+class APickupManager : public TStaticSingleton<APickupManager> {
 public:
     static APickupManager *ms_pSingleton __asm__("lbl_801355B0");
 

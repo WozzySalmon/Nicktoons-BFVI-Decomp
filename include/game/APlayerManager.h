@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "game/APlayer.h"
 #include "game/AInputManager2.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
@@ -13,7 +13,7 @@ class APlayerEntity;
 
 // The players (0x54 bytes), kept in lbl_8013558C. Code in
 // game/Unk7F10D2DC.cpp.
-class APlayerManager : public TUnkSingletonBase<APlayerManager> {
+class APlayerManager : public TStaticSingleton<APlayerManager> {
 public:
     typedef T2DynamicVector<APlayerEntity *> Characters;
     typedef Characters::Iterator CharacterIterator;

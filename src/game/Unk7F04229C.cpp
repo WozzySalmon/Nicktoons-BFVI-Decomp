@@ -6,7 +6,7 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TTRB.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AAssetStreaming.h"
 #include "game/AMainThreadJob.h"
 #include "game/AModel.h"

@@ -4,8 +4,7 @@
 #include "toshi/Defines.h"
 
 // Calls a function while something slow is loading, so that the other threads
-// and the loading screen get their turn (8 bytes; the class has Nicktoons
-// Unite!'s name). Code in game/Unk7F18ED8C.cpp.
+// and the loading screen get their turn (8 bytes). Code in game/Unk7F18ED8C.cpp.
 class TLoadingCallback {
 public:
     typedef void (*t_Callback)();

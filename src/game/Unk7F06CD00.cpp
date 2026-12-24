@@ -1,7 +1,7 @@
 // An entry of a menu with a choice of two.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIMenuEntry.h"
 
 AGUIMenuToggle::~AGUIMenuToggle()

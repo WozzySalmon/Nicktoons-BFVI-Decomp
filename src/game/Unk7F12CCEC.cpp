@@ -9,7 +9,7 @@
 #include "game/AEntityParams.h"
 #include "game/ATurretBob.h"
 #include "game/AEntityFactory.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 class APropWater : public AInvisibleEntity {
     TDECLARE_CLASS();

@@ -22,7 +22,7 @@
 #include "game/AUsePrompt.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/ACameraManager.h"
 #include "game/AUsePromptManager.h"
 #include "game/T2GUI.h"

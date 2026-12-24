@@ -2,7 +2,7 @@
 #define GAME_ASUBTITLEMANAGER_H
 
 #include "game/T2GUITextBox.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2SList.h"
 #include "toshi/TTRB.h"
 
@@ -53,7 +53,7 @@ inline T2GUITextBox &ASubtitle::GetText() { return m_oText; }
 
 // Their file, and the ones that are shown (0x160 bytes). Code in
 // game/Unk7F0AED7C.cpp.
-class ASubtitleManager : public TUnkSingletonBase<ASubtitleManager> {
+class ASubtitleManager : public TStaticSingleton<ASubtitleManager> {
 public:
     enum {
         MAX_SUBTITLES = 10,

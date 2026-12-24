@@ -2,13 +2,13 @@
 #define GAME_AASSETSTREAMING_H
 
 #include "game/AMainThreadJob.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/TFileStream.h"
 
 // Loads the game's files in the background, one job after the other
 // (OpenBarnyard's AAssetStreaming, 0x440 bytes), kept in lbl_80135080. The
 // music waits while it loads. Code in game/AAssetStreaming.cpp.
-class AAssetStreaming : public TUnkSingletonBase<AAssetStreaming> {
+class AAssetStreaming : public TStaticSingleton<AAssetStreaming> {
 public:
     AAssetStreaming();
     ~AAssetStreaming();

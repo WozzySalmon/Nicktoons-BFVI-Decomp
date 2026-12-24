@@ -3,7 +3,7 @@
 
 #include "game/AMainThreadJob.h"
 #include "game/ATerrainVIS.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 // Runs after a group's models are loaded (0x20 bytes).
 class ASectionDoneJob : public AMainThreadJob {
@@ -47,7 +47,7 @@ inline ACollisionDoneJob::ACollisionDoneJob() {}
 // Loads and draws the level's terrain (0xC480 bytes), kept in lbl_801352EC.
 // The class's functions have OpenBarnyard's names. Code in
 // game/Unk7F08C314.cpp and game/Unk7F08EB40.cpp.
-class ATerrainInterface : public TUnkSingletonBase<ATerrainInterface> {
+class ATerrainInterface : public TStaticSingleton<ATerrainInterface> {
 public:
     enum {
         MAX_NUM_MODEL_LOADER_JOBS = 128,

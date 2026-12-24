@@ -45,7 +45,7 @@ public:
     TUINT8 m_aUnk34[0x14]; // 0x34
 };
 
-struct TUnk30 {
+struct GXMatrix {
     TFLOAT m_af[3][4];
 };
 
@@ -85,8 +85,8 @@ void fn_8003ADCC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i
 void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E170");
 void fn_8003AD78(TINT a_i0, void *a_p1, TINT a_i2) __asm__("fn_8003AD78");
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
-void fn_8003EB54(TUnk30 *a_p0, TINT a_i1) __asm__("fn_8003EB54");
-void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix);
+void fn_8003EB54(GXMatrix *a_p0, TINT a_i1) __asm__("fn_8003EB54");
+void ConvertMatrixToGX(GXMatrix *a_pOut, const TMatrix44 *a_pMatrix);
 
 TClass *ASysShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *ASysShaderHAL::CreateTObject() { return (TObject *)new ASysShaderHAL(); }
@@ -171,7 +171,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     ASysMesh *pMesh = static_cast<ASysMesh *>(pPacket->m_pMesh);
     TRenderInterface::GetSingleton()->GetCurrentContext();
 
-    TUnk30 oModelView;
+    GXMatrix oModelView;
     TVertexPoolResource *pVertexPool = static_cast<TVertexPoolResource *>(pMesh->GetVertexPool());
     TIndexPoolResource *pIndexPool = static_cast<TIndexPoolResource *>(pMesh->GetIndexPool());
 

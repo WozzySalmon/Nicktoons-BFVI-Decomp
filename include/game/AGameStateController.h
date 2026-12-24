@@ -1,7 +1,7 @@
 #ifndef GAME_AGAMESTATECONTROLLER_H
 #define GAME_AGAMESTATECONTROLLER_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Vector.h"
 
 class AGameState;
@@ -10,7 +10,7 @@ class T2GUIRectangle;
 // The stack of game states (0x64 bytes), kept in lbl_801351C8. It also fades
 // the screen and shows the black bars of the cut scenes. Code in
 // game/AGameStateController.cpp.
-class AGameStateController : public TUnkSingletonBase<AGameStateController> {
+class AGameStateController : public TStaticSingleton<AGameStateController> {
 public:
     typedef T2Vector<AGameState *, 10> States;
 

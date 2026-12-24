@@ -5,13 +5,13 @@
 #include "toshi/T2GlobalAllocator.h"
 
 // The addresses of a stack's blocks.
-class TUnkPointerVector : public T2GenericDynamicVector {
+class TPointerVector : public T2GenericDynamicVector {
 public:
-    TUnkPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
+    TPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
         : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(void *))
     {
     }
-    ~TUnkPointerVector()
+    ~TPointerVector()
     {
         Clear();
         if (m_pAllocator != TNULL)
@@ -42,7 +42,7 @@ public:
     TINT m_iItemSize;            // 0x4
     TINT m_iBlockItems;          // 0x8
     TINT m_iCount;               // 0xC
-    TUnkPointerVector m_vBlocks; // 0x10
+    TPointerVector m_vBlocks; // 0x10
 };
 
 // The same for items of type T.

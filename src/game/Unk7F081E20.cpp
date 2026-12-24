@@ -6,7 +6,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/ACollisionModelInstance.h"
 
 // Mesh a_i, with the offset first in the address as the original has it.

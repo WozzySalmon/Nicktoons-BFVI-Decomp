@@ -2,7 +2,7 @@
 #define GAME_AENEMYMANAGER_H
 
 #include "game/AEnemy.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2SortedList.h"
@@ -73,7 +73,7 @@ public:
 // enemies the level needs, gives them out and takes them back, spreads their
 // costly updates over the frames and knows who attacks whom. Code in
 // game/AEnemyManager.cpp.
-class AEnemyManager : public TUnkSingletonBase<AEnemyManager> {
+class AEnemyManager : public TStaticSingleton<AEnemyManager> {
 public:
     enum {
         NUM_ENEMY_TYPES = 24,

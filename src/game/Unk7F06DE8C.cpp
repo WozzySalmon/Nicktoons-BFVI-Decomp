@@ -1,7 +1,7 @@
 // An entry of a menu with values side by side.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIMenuEntry.h"
 
 AGUIMenuChoice::AGUIMenuChoice(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const AGUIValueListStyle *a_pValueStyle, const AGUIMenuEntryStyle *a_pStyle)

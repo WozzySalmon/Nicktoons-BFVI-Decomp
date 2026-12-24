@@ -5,7 +5,7 @@
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/AGUIFrame.h"
 #include "game/T2GUIPolygon.h"
 #include "game/AGUIManager.h"

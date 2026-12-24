@@ -15,7 +15,7 @@ GCFindFileState::GCFindFileState()
 
 GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
 {
-    TUnkCardFile oFile;
+    CARDFileInfo oFile;
 
     GCSaveLoadState::Run(a_fDeltaTime);
 

@@ -22,7 +22,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");

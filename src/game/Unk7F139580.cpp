@@ -5,7 +5,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
 #include "game/AGameEventManager.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 class APropSpawnPoint : public AInvisibleEntity {
     TDECLARE_CLASS();

@@ -10,7 +10,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf

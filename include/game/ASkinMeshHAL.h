@@ -4,21 +4,21 @@
 #include "game/ASkinShader.h"
 
 // How a vertex group follows the bones (0x10 bytes).
-struct TUnkMeshBones {
+struct ASkinMeshBones {
     TUINT8 m_uiNumBones;  // 0x0
     TUINT8 m_auiBones[3]; // 0x1
     TFLOAT m_afWeights[3]; // 0x4
 };
 
-struct TUnkMeshBoneTable {
+struct ASkinMeshBoneTable {
     TINT16 m_iUnk0;          // 0x0
     TINT16 m_iCount;         // 0x2
-    TUnkMeshBones *m_pBones; // 0x4
+    ASkinMeshBones *m_pBones; // 0x4
 };
 
 // A part of a skinned mesh (0x18 bytes): a display list and the matrices it
 // uses.
-class TUnkMeshEntry {
+class ASkinMeshEntry {
 public:
     void *m_pDisplayList;     // 0x0
     TUINT32 m_uiSize;         // 0x4
@@ -27,15 +27,15 @@ public:
 };
 
 // A "LOD%d_Mesh_%d" of a model file.
-class TUnkMeshData {
+class ASkinMeshData {
 public:
     const void *m_pPositions;   // 0x0
     const void *m_pNormals;     // 0x4: or the colours
     const void *m_pTexCoords;   // 0x8
-    TUnkMeshEntry *m_pEntries;  // 0xC
+    ASkinMeshEntry *m_pEntries;  // 0xC
     TINT m_iCount;              // 0x10
     const TCHAR *m_szMaterial;  // 0x14
-    TUnkMeshBoneTable *m_pBones; // 0x18
+    ASkinMeshBoneTable *m_pBones; // 0x18
     TUINT8 m_uiUnk1C;           // 0x1C
     TUINT8 m_uiUnk1D;           // 0x1D: 0x80 when it has colours instead of normals
     TUINT8 m_uiUnk1E;           // 0x1E: 0x80 when they have alpha
@@ -54,7 +54,7 @@ public:
 
     TBOOL SetData(void *a_pData);
 
-    TUnkMeshData *m_pUnk18;
+    ASkinMeshData *m_pUnk18;
     TUINT32 m_iUnk1C;
 };
 

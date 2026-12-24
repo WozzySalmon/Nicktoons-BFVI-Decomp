@@ -3,8 +3,8 @@
 
 #include "game/AEntityTypeData.h"
 #include "game/AEntityOctree.h"
-#include "game/TUnk7F0CFlags.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/AEntityFlags.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2Map.h"
 #include "toshi/TStack.h"
@@ -33,7 +33,7 @@ struct AEnemyKindComparator {
 
 // The entity system (0x332C0 bytes): makes the level's entities, updates them
 // and deletes them. Code in game/Unk7F0C50AC.cpp.
-class AEntityFactory : public TUnkSingletonBase<AEntityFactory> {
+class AEntityFactory : public TStaticSingleton<AEntityFactory> {
 public:
     enum {
         MAX_ENTITIES = 0x400
@@ -72,9 +72,9 @@ public:
     void UpdateEntitiesLOD();
 
     // Takes the next free entry of the table.
-    TUnk7F0CFlags *NewFlags(ABaseEntity *a_pOwner)
+    AEntityFlags *NewFlags(ABaseEntity *a_pOwner)
     {
-        TUnk7F0CFlags *pFlags = &m_pFlags[m_iFlagsCount++];
+        AEntityFlags *pFlags = &m_pFlags[m_iFlagsCount++];
         pFlags->m_pOwner = a_pOwner;
         pFlags->m_iUnk08 = 1;
         return pFlags;
@@ -87,7 +87,7 @@ public:
     Types m_oTypes;                   // 0xC
     AEntityOctree m_oOctree;           // 0x210
     EnemyCounts m_oEnemyCounts;       // 0x332A0
-    TUnk7F0CFlags *m_pFlags;          // 0x332B8: the entities' flags
+    AEntityFlags *m_pFlags;          // 0x332B8: the entities' flags
     TINT m_iFlagsCount;               // 0x332BC
 };
 

@@ -11,20 +11,8 @@
 #include "toshi/TRenderCaptureGC.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TViewport.h"
-
-class TTextureFactoryHAL {
-public:
-    TTextureFactoryHAL() __asm__("__18TTextureFactoryHAL");
-    ~TTextureFactoryHAL();
-
-    TUINT8 m_aUnk[0xC];
-};
-
-struct TUnk30 {
-    TFLOAT m_af[3][4];
-};
-
-void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix);
+#include "game/TTextureFactoryHAL.h"
+#include "game/GXDraw.h"
 
 // The scene events carry no data the listeners use.
 struct TUnk7F18524CEvent {
@@ -186,7 +174,7 @@ void TRenderGCInterface::CreateDebugText() {}
 void TRenderGCInterface::DestroyDebugText() {}
 
 // The matrix as GX takes it (three rows of four, y and z turned round).
-void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
+void ConvertMatrixToGX(GXMatrix *a_pOut, const TMatrix44 *a_pMatrix)
 {
     a_pOut->m_af[0][0] = a_pMatrix->m_f11;
     a_pOut->m_af[0][1] = a_pMatrix->m_f21;

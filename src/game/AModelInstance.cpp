@@ -16,7 +16,7 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TSphere.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 extern AModelInstance *lbl_80135130 __asm__("lbl_80135130"); // the one to draw later
 extern TINT lbl_80135128 __asm__("lbl_80135128");            // how many were drawn

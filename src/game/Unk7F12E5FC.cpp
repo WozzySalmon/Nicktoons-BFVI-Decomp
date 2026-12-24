@@ -15,7 +15,7 @@
 #include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 

@@ -35,7 +35,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 0: {
-        TUnkCardStat oStat;
+        CARDStat oStat;
         m_pSKU->m_iCardResult = CARDGetStatus(0, m_pSKU->m_iFileNo, &oStat);
         if (m_pSKU->m_iCardResult != 0) {
             m_iStep = 2;

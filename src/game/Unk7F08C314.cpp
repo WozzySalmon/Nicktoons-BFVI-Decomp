@@ -8,7 +8,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TThread.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AApplication.h"
 #include "game/AAssetStreaming.h"
 #include "game/ACamera.h"

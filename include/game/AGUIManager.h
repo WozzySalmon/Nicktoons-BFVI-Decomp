@@ -1,7 +1,7 @@
 #ifndef GAME_AGUIMANAGER_H
 #define GAME_AGUIMANAGER_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "game/GUIStyles.h"
 #include "toshi/TVector2.h"
 
@@ -120,12 +120,12 @@ struct AGUIManagerData {
     TFLOAT m_fUnk77C;          // 0x77C: and its scale,
     TFLOAT m_fUnk780;          // 0x780: and the scale of the selected one
     // Where a trophy is and its angle.
-    struct TUnk784 {
+    struct ATrophyPlace {
         TVector2 m_vPosition; // 0x0
         TFLOAT m_fAngle;      // 0x8
     };
-    TUnk784 m_aUnk784[8];      // 0x784: the bonus levels'
-    TUnk784 m_aUnk7E4[6];      // 0x7E4: and the costumes'
+    ATrophyPlace m_aUnk784[8];      // 0x784: the bonus levels'
+    ATrophyPlace m_aUnk7E4[6];      // 0x7E4: and the costumes'
     TVector2 m_vUnk82C;        // 0x82C: where the text about a trophy is
     TFLOAT m_fUnk834;          // 0x834: the scale of a number in it,
     TFLOAT m_fUnk838;          // 0x838: the gap between its parts,
@@ -202,7 +202,7 @@ struct AGUIManagerData {
 
 // The GUI's manager (0x60 bytes): the texture libraries of the GUI, the text
 // styles and the element all screens are in. Code in game/Unk7F067140.cpp.
-class AGUIManager : public TUnkSingletonBase<AGUIManager> {
+class AGUIManager : public TStaticSingleton<AGUIManager> {
 public:
     enum {
         NUM_LIBRARIES = 6

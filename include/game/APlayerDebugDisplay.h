@@ -3,12 +3,12 @@
 
 #include "game/T2GUIElement.h"
 #include "game/T2GUITextBox.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/TString16.h"
 
 // Shows the players' health and energy as text, to test the game (0x168
 // bytes). Code in game/Unk7F110A9C.cpp.
-class APlayerDebugDisplay : public T2GUIElement, public TUnkSingletonBase<APlayerDebugDisplay> {
+class APlayerDebugDisplay : public T2GUIElement, public TStaticSingleton<APlayerDebugDisplay> {
 public:
     enum {
         NUM_LINES = 2 // one for each player

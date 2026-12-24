@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TManagedModel.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include "toshi/TModel.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TMemory.h"

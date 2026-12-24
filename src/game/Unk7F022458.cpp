@@ -9,7 +9,7 @@
 #include "toshi/TMesh.h"
 #include "toshi/TModel.h"
 #include "game/AModelFactory.h"
-#include "toshi/Unk7F17BC10.h"
+#include "toshi/TModelSceneObject.h"
 #include <string.h>
 
 

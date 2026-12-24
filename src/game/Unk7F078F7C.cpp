@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0665A4.h"
+#include "game/GUIHelpers.h"
 #include "game/APlayerHud.h"
 #include "game/APlayerHudCounter.h"
 

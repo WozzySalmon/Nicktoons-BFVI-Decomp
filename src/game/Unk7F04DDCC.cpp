@@ -5,69 +5,9 @@
 #include "game/AInputManager2.h"
 #include "game/AGameState.h"
 #include "game/AAnimatedValueSettings.h"
-
-struct TUnkSub78 {
-    TUINT8 m_aUnk[0x24];
-};
-
-class TUnkGUIElement : public T2GenericDList::Node {
-public:
-    virtual ~TUnkGUIElement();
-    virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void GetDimensions(TFLOAT &a_rWidth, TFLOAT &a_rHeight);
-    virtual TFLOAT GetWidth();
-    virtual TFLOAT GetHeight();
-    virtual void SetWidth(TFLOAT a_fWidth);
-    virtual void SetHeight(TFLOAT a_fHeight);
-    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void SetColour(TUINT32 a_uiColour);
-    virtual void SetAlpha(TFLOAT a_fAlpha);
-    virtual void SetFocus(TBOOL a_bFocus);
-    virtual void SetVisible(TBOOL a_bVisible);
-    virtual TBOOL IsPointInside(const TFLOAT *a_pPoint);
-};
-
-class TUnkNodeObj : public TUnkGUIElement {
-public:
-    virtual ~TUnkNodeObj();
-};
-
-class AFullScreenPicture : public TUnkNodeObj {
-public:
-    AFullScreenPicture() __asm__("__18AFullScreenPicture");
-    void Unk7F065D24(const TCHAR *a_pUnk, TINT a_iFlag) __asm__("SetPicture__18AFullScreenPicturePCci");
-    TUINT32 m_uiUnk0C;
-    TUINT8 m_aUnk10[0x64];
-    TUINT32 m_uiUnk74;
-    TUINT8 m_aUnk78[0x80];
-};
-
-class AGUIPicture : public TUnkNodeObj {
-public:
-    AGUIPicture() __asm__("__11AGUIPicture");
-    void Unk7F070594(AAnimatedValueSettings *a_pStyle, void *a_pParent) __asm__("StartFade__11AGUIPictureRC22AAnimatedValueSettingsP12T2GUIElement");
-    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("SetFlag168__11AGUIPictureUli");
-    void Unk7F07047C(TBOOL a_bUnk) __asm__("PlayFade__11AGUIPicturei");
-    TUINT32 m_uiUnk0C;
-    TUINT8 m_aUnk10[0x24];
-    TINT m_iUnk34;
-    TINT m_iUnk38;
-    TUINT8 m_aUnk3C[0x3C];
-    TUnkSub78 m_oUnk78;
-    TUINT8 m_aUnk9C[0xCC];
-    TUINT8 m_uiUnk168;
-    TUINT8 m_aUnk169[3];
-};
-
-struct TUnk7F35760 {
-    TUINT32 m_uiUnk0;
-    TUnkGUIElement *m_pUnk4;
-};
+#include "game/AFullScreenPicture.h"
+#include "game/AGUIPicture.h"
+#include "game/T2GUI.h"
 
 // The screen's picture and its text.
 static AFullScreenPicture *s_pPicture = TNULL;
@@ -75,11 +15,7 @@ static AGUIPicture *s_pText = TNULL;
 static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
-void Unlink(T2GenericDList::Node *a_pNode) __asm__("Unlink__16T2GUIElementNode");
-void AddChildTail(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
-void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__17AGUIFadeAnimation");
 void CreateHealthText();
 
 class AHealthMenuState : public AGameState {
@@ -94,8 +30,8 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    TBOOL ShowTextAfterDelay(TFLOAT a_fDeltaTime) ;
-    TBOOL WaitForButton(TFLOAT a_fDeltaTime) ;
+    TBOOL ShowTextAfterDelay(TFLOAT a_fDeltaTime);
+    TBOOL WaitForButton(TFLOAT a_fDeltaTime);
 
     TINT m_iState;   // 0x2c
     TFLOAT m_fTimer; // 0x30
@@ -131,15 +67,11 @@ void AHealthMenuState::OnActivate()
 
 void AHealthMenuState::OnDeactivate()
 {
-    AFullScreenPicture *pUnk = s_pPicture;
-    Unlink(pUnk);
-    pUnk->m_uiUnk0C = 0;
+    s_pPicture->RemoveSelf();
     delete s_pPicture;
     s_pPicture = TNULL;
 
-    AGUIPicture *pScreen = s_pText;
-    Unlink(pScreen);
-    pScreen->m_uiUnk0C = 0;
+    s_pText->RemoveSelf();
     delete s_pText;
     s_pText = TNULL;
 
@@ -159,7 +91,7 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     switch (m_iState) {
     case 0:
-        if ((s_pPicture->m_uiUnk74 == 0) == TTRUE) {
+        if ((s_pPicture->GetState() == AFullScreenPicture::STATE_Idle) == TTRUE) {
             m_iState = 1;
         }
         break;
@@ -185,8 +117,8 @@ TBOOL AHealthMenuState::ShowTextAfterDelay(TFLOAT a_fDeltaTime)
 {
     if (m_fTimer <= 0.0f) {
         if (s_pText) {
-            fn_7F06F528(&s_pText->m_oUnk78);
-            s_pText->Unk7F07047C(TTRUE);
+            s_pText->m_oFade.Reset();
+            s_pText->PlayFade(TTRUE);
         }
         return TFALSE;
     }
@@ -197,9 +129,7 @@ TBOOL AHealthMenuState::ShowTextAfterDelay(TFLOAT a_fDeltaTime)
 TBOOL AHealthMenuState::WaitForButton(TFLOAT a_fDeltaTime)
 {
     if (lbl_80135098->IsAnyButtonPressed() == TTRUE || m_fTimer < 0.0f) {
-        AGUIPicture *pText = s_pText;
-        Unlink(pText);
-        pText->m_uiUnk0C = 0;
+        s_pText->RemoveSelf();
         return TFALSE;
     }
     return TTRUE;
@@ -208,27 +138,26 @@ TBOOL AHealthMenuState::WaitForButton(TFLOAT a_fDeltaTime)
 void CreateHealthPicture()
 {
     s_pPicture = new AFullScreenPicture();
-    s_pPicture->Unk7F065D24(s_szPicture, 0);
+    s_pPicture->SetPicture(s_szPicture, TFALSE);
 }
 
 void ShowHealthScreen()
 {
-    void *pList = lbl_80135760->m_pUnk4;
-    AddChildTail(pList, s_pPicture);
+    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
+    pRoot->AddChildTail(s_pPicture);
     CreateHealthText();
-    AddChildTail(pList, s_pText);
+    pRoot->AddChildTail(s_pText);
 }
 
 void CreateHealthText()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->m_pUnk4->GetDimensions(fWidth, fHeight);
+    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
 
     s_pText = new AGUIPicture();
     s_pText->SetDimensions(fWidth + 1.0f, 100.0f);
-    s_pText->m_iUnk34 = 7;
-    s_pText->m_iUnk38 = 7;
+    s_pText->SetAnchors(7, 7);
 
     AAnimatedValueSettings oStyle;
     oStyle.m_fUnk00 = 1.0f;
@@ -238,8 +167,8 @@ void CreateHealthText()
     oStyle.m_iUnk18 = 3;
 
     s_pText->SetColour(0xff);
-    s_pText->Unk7F070594(&oStyle, s_pText);
-    s_pText->Unk7F0704C4(1, TTRUE);
-    s_pText->m_uiUnk168 |= 0x20;
-    s_pText->Unk7F07047C(TFALSE);
+    s_pText->StartFade(oStyle, s_pText);
+    s_pText->SetFlag168(1, TTRUE);
+    s_pText->m_uiFlags168 |= 0x20;
+    s_pText->PlayFade(TFALSE);
 }

@@ -8,7 +8,7 @@
 #include "game/AGreatCarapace.h"
 #include "game/AGreatCarapaceHead.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0CFlags.h"
+#include "game/AEntityFlags.h"
 
 TDEFINE_CLASS(AGreatCarapaceHead, ABaseEntity, 0x10000, 16);
 

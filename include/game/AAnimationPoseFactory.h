@@ -1,7 +1,7 @@
 #ifndef GAME_AANIMATIONPOSEFACTORY_H
 #define GAME_AANIMATIONPOSEFACTORY_H
 
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/TStack.h"
 
 class AAnimationPoseList;
@@ -9,7 +9,7 @@ class AModel;
 
 // The pose lists of the entity types (0x20C bytes; OpenToshi's), kept in
 // lbl_80135120. Code in game/AAnimationPose.cpp.
-class AAnimationPoseFactory : public TUnkSingletonBase<AAnimationPoseFactory> {
+class AAnimationPoseFactory : public TStaticSingleton<AAnimationPoseFactory> {
 public:
     struct PoseList {
         AModel *m_pModel;                // 0x0

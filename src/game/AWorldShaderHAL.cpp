@@ -259,7 +259,7 @@ void AWorldMaterialHAL::PreRender()
                 iMap++;
             }
 
-            TUnk30 oMatrix;
+            GXMatrix oMatrix;
             fn_8001F104(&oMatrix, m_aUnk60[i], m_aUnk68[i], 0.0f);
             fn_8003EC28(&oMatrix, lbl_8007C310[i], 1);
             fn_8003ADCC(lbl_8007C330[i], 1, 4, lbl_8007C310[i], 0, 0x7D);
@@ -568,7 +568,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     TMatrix44 oOffset = TMatrix44::IDENTITY;
     oOffset.SetTranslation3(pData->m_fX, pData->m_fY, pData->m_fZ);
     pPacket->m_oModelViewMatrix = pPacket->m_oModelViewMatrix * oOffset;
-    TUnk30 oModelView;
+    GXMatrix oModelView;
     ConvertMatrixToGX(&oModelView, &pPacket->m_oModelViewMatrix);
     fn_8003EB54(&oModelView, 0);
     fn_8003EBF4(0);
