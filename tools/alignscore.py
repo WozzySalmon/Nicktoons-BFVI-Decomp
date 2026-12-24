@@ -60,20 +60,25 @@ def words(obj, symbol):
     return out, asm
 
 
+def _calls(ws):  # the offset of a call inside the file means nothing here
+    return [0x48000001 if w >> 26 == 18 and w & 1 else w for w in ws]
+
+
 def _near(ws):  # branch offsets shift with every instruction added
-    return [w >> 16 if w >> 26 in (16, 18) else w for w in ws]
+    return [w >> 16 if w >> 26 in (16, 18) else w for w in _calls(ws)]
 
 
 def _shape(ws):
     """The words without their register fields."""
     out = []
-    for w in ws:
+    for w in _calls(ws):
         op = w >> 26
         out.append(w >> 16 if op in (16, 18) else (op, w & 0x7FF) if op == 31 else (op, w & 0x3F) if op in (59, 63) else (op, w & 0xFFFF))
     return out
 
 
 def distance(ours, want, noreg=False):
+    ours, want = _calls(ours), _calls(want)
     if noreg:
         a, b = _shape(ours), _shape(want)
         m = difflib.SequenceMatcher(None, a, b, autojunk=False)

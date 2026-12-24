@@ -292,7 +292,7 @@ void ACollisionObject::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a
         m_pUnk84->CollideBox(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
     } else if (TCollision::AABBvsAABB(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize)) {
         TUnk7F07B414Hits::Item *pItem = &a_pHits->m_aItems[a_pHits->m_iCount++];
-        pItem->m_uiType = 1;
+        pItem->m_uiType = TUnk7F07B414Hits::TYPE_Box;
         pItem->m_vCenter = m_vCenter;
         pItem->m_vHalfSize = m_vHalfSize;
     }

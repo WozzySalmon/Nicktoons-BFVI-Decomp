@@ -576,7 +576,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
             TINT iGroup = pCollision->GetGroup(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
             if (rGroup.uiUnk3 & a_uiMask) {
-                pItem->m_uiType = 0;
+                pItem->m_uiType = TUnk7F07B414Hits::TYPE_Triangle;
                 pCollision->GetTriangle(iFace, pItem->m_apVertices);
                 TMath::TriangleUnscaledNormalCounterClockwise(pItem->m_vCenter, pItem->m_apVertices);
                 pItem->m_vCenter.Normalise();

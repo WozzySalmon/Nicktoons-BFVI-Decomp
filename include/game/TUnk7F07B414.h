@@ -6,6 +6,14 @@
 
 // What a box touches (0x4C30 bytes): boxes, and triangles from the meshes.
 struct TUnk7F07B414Hits {
+    // fn_7F07BB60's switch has a case besides the two that are used (its number
+    // is a guess) and a default that do the same as the triangle's.
+    enum TYPE {
+        TYPE_Triangle,
+        TYPE_Box,
+        TYPE_Unk2
+    };
+
     struct Item {
         TVector4 m_vCenter;   // 0x0: a triangle's normal
         TVector4 m_vHalfSize; // 0x10: the first of its three corners in the world
@@ -14,7 +22,7 @@ struct TUnk7F07B414Hits {
         const TVector4 *m_apVertices[3]; // 0x40: the corners in the mesh
         TUINT8 m_uiUnk4C;     // 0x4C: 1 if the corners in the mesh are the ones in the world
         TUINT8 m_aUnk4D[3];
-        TUINT8 m_uiType;      // 0x50: 1 for a box
+        TUINT8 m_uiType;      // 0x50: a TYPE
         TUINT8 m_aUnk51[0xF];
     };
 

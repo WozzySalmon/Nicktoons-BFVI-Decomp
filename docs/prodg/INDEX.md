@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 95 | 810 | 50.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 541 | 36.8 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1808 | 112.9 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1844 | 115.0 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1307 | 81.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1491 | 94.0 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
@@ -523,6 +523,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1777` — two stack stores of one register before a loop in the other order, or merged with the loop's end: `next = Begin(); it = next;` instead of `it = Begin(); next = it;`
 - `loops_branches_sched.md:1788` — base and index apart in a loop (`stfsx f, rBase, rIndex`): a real member array (`TVector4::m_af[i]`), not `operator[]` or `AsArray()`
 - `loops_branches_sched.md:1798` — a load issued right after a store, before more urgent ones: const memory (`mem/s/u`), a const by-value parameter
+- `loops_branches_sched.md:1810` — an address in a loop recomputed with `addi` where ours steps a pointer (giv not reduced): a local set inside an `if`, a label before the use, a switch with several labels
+- `loops_branches_sched.md:1828` — a temporary in another register, or not tied to its product: one variable with two assignments (shared by loops, reused)
+- `loops_branches_sched.md:1838` — registers off by one step around an array copied as a block: `{ a, b, c }` plus `memcpy`, the clobber takes a scheduling slot
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

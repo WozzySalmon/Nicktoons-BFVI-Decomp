@@ -1,6 +1,7 @@
 // Unit 0x7F07B6C0-0x7F07BFFC: a box that moves against the lists of what it
 // touches (TUnk7F07B414), and the step it can climb.
 #include <new>
+#include <string.h>
 #include "toshi/TEmptyName.h"
 #include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07B414.h"
@@ -137,70 +138,59 @@ void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxSte
     }
 }
 
-static inline void GetVertices(const TUnk7F07B414Hits::Item *a_pItem, const TVector4 **a_ppVertices)
-{
-    a_ppVertices[0] = &a_pItem->m_vHalfSize;
-    a_ppVertices[1] = &a_pItem->m_vCorner2;
-    a_ppVertices[2] = &a_pItem->m_vCorner3;
-}
-
-// The corners of a triangle.
-struct TUnk7F07B6C0Vertices {
-    const TVector4 *m_apVertices[3];
-};
-
-static inline TUnk7F07B6C0Vertices GetTriangle(const TUnk7F07B414Hits::Item *a_pItem)
-{
-    TUnk7F07B6C0Vertices oVertices;
-    oVertices.m_apVertices[0] = &a_pItem->m_vHalfSize;
-    oVertices.m_apVertices[1] = &a_pItem->m_vCorner2;
-    oVertices.m_apVertices[2] = &a_pItem->m_vCorner3;
-    return oVertices;
-}
-
 ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                           TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
                           TFLOAT &a_rfStep)
 {
+    TStack<TUnk7F07B414Hits *, 32> &rHits = a_pHits->m_oInUse;
+    const TVector4 *apVertices[3];
     TFLOAT fBest = 1.0f;
     a_rfStep = -1.0f;
     ACollisionObject *pObject = TNULL;
     TUnk7F07B414Hits::Item *pHit = TNULL;
-    for (TINT i = 0; i < a_pHits->m_oInUse.Count(); i++) {
-        TUnk7F07B414Hits::Item *pItems = a_pHits->m_oInUse.AtUnsafe(i)->m_aItems;
-        TINT iNumItems = a_pHits->m_oInUse.AtUnsafe(i)->m_iCount;
+    for (TINT i = 0; i < rHits.Count(); i++) {
+        TUnk7F07B414Hits::Item *pItems = rHits.AtUnsafe(i)->m_aItems;
+        TINT iNumItems = rHits.AtUnsafe(i)->m_iCount;
         for (TINT j = 0; j < iNumItems; j++) {
-            TUnk7F07B414Hits::Item *pItem = &pItems[j];
             TFLOAT fDistance;
-            if (pItem->m_uiType == 1) {
+            switch (pItems[j].m_uiType) {
+            case TUnk7F07B414Hits::TYPE_Box:
                 fDistance = a_rfDistance;
-                if (TCollision::AABBSweptvsAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_vCenter, pItem->m_vHalfSize, a_rvNormal, fDistance)) {
+                if (TCollision::AABBSweptvsAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, pItems[j].m_vCenter, pItems[j].m_vHalfSize, a_rvNormal, fDistance)) {
                     pHit = TNULL;
-                    pObject = (ACollisionObject *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
+                    pObject = (ACollisionObject *)rHits.AtUnsafe(i)->m_iUnk00;
                     a_rvNormal = TVector4::VEC_ZERO;
                     a_rfDistance = fDistance;
                 }
-            } else if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItem->m_vCenter)) {
-                TFLOAT fDot = a_rcDirection.DotProduct3(pItem->m_vCenter);
-                if (fDot < 0.0f) {
-                    TUnk7F07B414Hits::Item *pTriangle = pItem;
-                    fDistance = a_rfDistance;
-                    TBOOL bHit;
-                    if (pTriangle->m_uiUnk4C) {
-                        bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, pTriangle->m_apVertices, fDistance);
-                    } else {
-                        const TVector4 *apVertices[3] = { &pTriangle->m_vHalfSize, &pTriangle->m_vCorner2, &pTriangle->m_vCorner3 };
-                        bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, apVertices, fDistance);
-                    }
-                    // The one that faces the box the most.
-                    if (bHit && fDistance <= a_rfDistance && fDot < fBest) {
-                        fBest = fDot;
-                        pHit = pTriangle;
-                        pObject = (ACollisionObject *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
-                        a_rvNormal = pTriangle->m_vCenter;
-                        a_rfDistance = fDistance;
+                break;
+            case TUnk7F07B414Hits::TYPE_Triangle:
+            case TUnk7F07B414Hits::TYPE_Unk2:
+            default:
+                if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItems[j].m_vCenter)) {
+                    TFLOAT fDot = a_rcDirection.DotProduct3(pItems[j].m_vCenter);
+                    if (fDot < 0.0f) {
+                        TUnk7F07B414Hits::Item *pTriangle = &pItems[j];
+                        fDistance = a_rfDistance;
+                        TBOOL bHit;
+                        if (pItems[j].m_uiUnk4C) {
+                            bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, pTriangle->m_apVertices, fDistance);
+                        } else {
+                            apVertices[0] = &pTriangle->m_vHalfSize;
+                            apVertices[1] = &pTriangle->m_vCorner2;
+                            apVertices[2] = &pTriangle->m_vCorner3;
+                            bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, apVertices, fDistance);
+                        }
+                        // The one that faces the box the most.
+                        if (bHit && fDistance <= a_rfDistance && fDot < fBest) {
+                            fBest = fDot;
+                            pHit = pTriangle;
+                            pObject = (ACollisionObject *)rHits.AtUnsafe(i)->m_iUnk00;
+                            a_rvNormal = pItems[j].m_vCenter;
+                            a_rfDistance = fDistance;
+                        }
                     }
                 }
+                break;
             }
         }
         if (a_rfDistance <= 0.0f)
@@ -217,8 +207,12 @@ ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalf
         } else {
             if (a_pFunctor)
                 a_pFunctor->AABBSweptHitPoly(&pHit->m_vHalfSize, a_rfDistance);
-            TUnk7F07B6C0Vertices oVertices = GetTriangle(pHit);
-            GetTriangleStepHeight(oVertices.m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
+            // Built in one array and copied to another as a block, as the
+            // original does (a struct around the array would do the same).
+            const TVector4 *apCorners[3];
+            const TVector4 *apHitCorners[3] = { &pHit->m_vHalfSize, &pHit->m_vCorner2, &pHit->m_vCorner3 };
+            memcpy(apCorners, apHitCorners, sizeof(apCorners));
+            GetTriangleStepHeight(apCorners, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
         }
     }
     return pObject;

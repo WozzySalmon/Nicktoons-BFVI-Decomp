@@ -1806,3 +1806,39 @@ the empty cycle after the store. A `const` by-value parameter read as a member
 by-value const. `TCollision::AABBvsOBB` (10 to 0). How to see it:
 `tools/schedrank.py SRC FUNC --find . --pass 2`: a cycle in which nothing is
 issued where the original has the load, and the load's `insn_list` names the store.
+
+## Addresses in a loop that aren't turned into running pointers
+
+`&pItems[j]` in a loop becomes a pointer that is stepped, and so does every
+address derived from it, except when one of these holds (`fn_7F07BB60`, 107 to 0; the log is `tools/rtlinspect.py SRC FUNC --pass loop --raw`):
+
+- The pointer is a local set inside an `if` (`pTriangle = &pItems[j];`) and a
+  label comes between it and the use, such as the start of an `else`: "conditionally
+  set and passed a label, it cannot derive anything". `&pTriangle->m_vCorner2` is
+  then plain `addi rX, rPtr, 0x20`, while a use before the label is stepped.
+- The gain is too small: lifetime * 73 * (benefit - 2) under the loop's size. An
+  address from a pointer the source steps itself (`pItem++`) has benefit 2: never.
+
+For the first the compiler must not see that the local equals an earlier
+`&pItems[j]`: cse follows a branch only to a label with one use. An `if`/`else`
+gives one, a `switch` whose `default` shares its code with two more cases
+three (`case 0: case 2: default:`), although the tests that are left are the
+same `cmpwi 1; bne`.
+
+## One register for a value and its next step: `mr r5,r27; addi r5,r27,3; srawi r6,r5,2` and a second variable in the same register
+
+A variable with two assignments in the function is placed by the global
+allocator, one with a single assignment by the local one, which ties it to the
+register of what is computed from it. So a temporary that is in another
+register than ours, or doesn't share its product's register, can mean one
+variable used for two things: `iPoint` for both points
+(`APropPlayerTeleport::ProcessParams`), `iRow` and `iColumn` for three loops
+(`TUnk7F061548::CreateMedals`, 18 to 0 after 270 forms with locals per loop).
+
+## An array built and copied: `{ a, b, c }` leaves a clobber that the scheduler counts
+
+`const T *apFrom[3] = { a, b, c }; memcpy(apTo, apFrom, sizeof(apTo));` and
+three assignments and a copy give the same instructions, but the braces also emit
+a `clobber` of the array, which takes a slot in the first scheduling pass and
+goes away later. One such slot moves the registers of the stores
+(fn_7F07BB60's end).
