@@ -21,6 +21,11 @@ TUnk7F0691A0::TUnk7F0691A0(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText
 
 TUnk7F0691A0::~TUnk7F0691A0()
 {
+    // DEADCODE: nothing uses this reference. The original works out the button's
+    // address before the call below, so something here mentioned the button; what
+    // it was is unknown, and the reference is a guess. The function matches only
+    // with it (an empty `if (&m_oButton)` gives the same code).
+    TUnk7F18BD34 &rButton = m_oButton;
     m_oText.RemoveSelf();
 }
 

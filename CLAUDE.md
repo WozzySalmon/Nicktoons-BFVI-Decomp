@@ -204,7 +204,7 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
   log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`. A value
   computed and not used is written only when the owner says yes to that one,
   with a `// DEADCODE:` comment that says why the original had it (so far:
-  AFairy's `fForward`, 2026-12-24). Any other dummy (a dead read, `x++; x--;`, an
+  AFairy's `fForward` and `~TUnk7F0691A0`'s `rButton`, 2026-12-24). Any other dummy (a dead read, `x++; x--;`, an
   empty loop) is not written: `// DUMMYLOCAL:` at the spot, saying what matched.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg/` (and update
