@@ -101,13 +101,15 @@ void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
     TUnk7F086C1C *pGame = lbl_801352C8;
     SetDimensions(0.0f, 0.0f);
     AddRight(&m_oText1);
+    T2GUITextureSection *pFound = TNULL;
+    T2GUITextureSection *pNotFound = TNULL;
     TBOOL bFound = TFALSE;
     for (TINT i = 0; i < NUM_PLACES; i++) {
         const TCHAR *szPicture = pGame->GetBonusPicture(a_iLevel, i, &bFound);
         TString8 strNotFound(szPicture);
         strNotFound.Concat("1", -1);
-        T2GUITextureSection *pFound = T2GUITextureSectionManager::GetTextureSection(szPicture);
-        T2GUITextureSection *pNotFound = T2GUITextureSectionManager::GetTextureSection(strNotFound.GetBuffer());
+        pFound = T2GUITextureSectionManager::GetTextureSection(szPicture);
+        pNotFound = T2GUITextureSectionManager::GetTextureSection(strNotFound.GetBuffer());
         if (bFound == TTRUE)
             m_aPlaces[i].SetMaterial(pFound, TTRUE);
         else

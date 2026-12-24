@@ -12958,3 +12958,4 @@ FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	claude
 CreateModelInstance__17ATerrainInterfaceP15ATerrainSectionPCcT2	game/Unk7F08C314	7F08D4B0	claude	2026-12-24	nochange	evolve.py again (864 tries): no
 ShowLevel__12TUnk7F05BF0Ci	game/Unk7F05BB40	7F05C0CC	claude	2026-12-24	nochange	evolve.py (2,855 tries): 4 lined up, 7 by position, not better
 CreateModelInstance__17ATerrainInterfaceP15ATerrainSectionPCcT2	game/Unk7F08C314	7F08D4B0	claude	2026-12-24	matched	SetOpacity changes the flags in a local (cse can't join |4 and |1 then), SetFadeDistances between the two (its constants' loads keep the first store until flow2) and stores the end first
+ShowLevel__12TUnk7F05BF0Ci	game/Unk7F05BB40	7F05C0CC	claude	2026-12-24	matched	pFound and pNotFound are declared before the loop with TNULL: cse stores bFound's zero from pNotFound's register, which is r3 later
