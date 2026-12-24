@@ -50,8 +50,13 @@ def _words(obj):
         if m := re.match(r"^[0-9a-f]+ <(\S+)>:", line):
             n = re.match(r"zz(\d+)(?:__|$)", m[1])
             cur = out.setdefault(int(n[1]), []) if n else None
-        elif cur is not None and (m := re.match(r"^\s*[0-9a-f]+:\s+((?:[0-9a-f]{2} ){4})\s*(.*)", line)):
-            cur.append(int(m[1].replace(" ", ""), 16))
+        elif cur is not None and (m := re.match(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2} ){4})\s*(.*)", line)):
+            cur.append(int(m[2].replace(" ", ""), 16))
+            at = int(m[1], 16)
+        elif cur and (m := re.search(r"R_PPC_REL(24|14)\s+\.(?:vm)?text(?:\+0x([0-9a-f]+))?$", line)):
+            # A branch inside the object's own code: the original has its distance.
+            mask = 0x03FFFFFC if m[1] == "24" else 0xFFFC
+            cur[-1] = cur[-1] & ~mask | (int(m[2] or "0", 16) - at) & mask
         elif cur and (m := re.search(r"R_PPC_(\w+)", line)):
             kind = m[1].lower()
             kind = {"emb_sda21": "sda21"}.get(kind, kind)

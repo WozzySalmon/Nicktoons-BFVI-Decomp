@@ -30,7 +30,7 @@ public:
     virtual TUINT32 IsEnabled() const; // OpenToshi's IsEnabled
     virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
     virtual TBOOL StartSchedule(TINT a_eSchedule);
-    virtual TBOOL StartTask(TINT a_eTask) __asm__("fn_7F0D2F14");
+    virtual TBOOL StartTask(TINT a_eTask);
     virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime);
     virtual void OnTaskFailed(TINT a_eTask);
     virtual void OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance);

@@ -49,29 +49,26 @@ void AEnemySchedule::InitialiseStatic()
     s_aSchedules.m_aEntries[34 - s_aSchedules.m_iBase].Set(34, ms_aChargeWayPoints, 1, 1, "ENEMYSCHEDULE_ChargeWayPoints");
 }
 
-// NonMatching: the same code, but the original shares the ends of the cases
-// ("return TFALSE", OnTaskFinished(x, TFALSE), GetSurroundPoint) in other
-// places (docs/units/Unk7F0D2C6C.md).
 TBOOL AEnemySchedule::StartTask(TINT a_eTask)
 {
     m_iNumPaths = 0;
     switch (a_eTask) {
     case 29:
-        if (m_pEnemyBehaviour->GetSelectedEnemy())
-            return m_pEnemyBehaviour->ChooseAttack(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1;
-        return TFALSE;
+        if (!m_pEnemyBehaviour->GetSelectedEnemy())
+            return TFALSE;
+        return m_pEnemyBehaviour->ChooseAttack(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1;
     case 11:
         m_pEnemyBehaviour->UpdateEnemyList(0.0f);
-        if (m_pEnemyBehaviour->GetSelectedEnemy()) {
-            if (m_pEnemyBehaviour->GetSelectEnemyType() == 1 &&
-                !AEnemyManager::ms_pSingleton->StartAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy()))
-                return TFALSE;
-            GetEnemy()->StartStatesForTask(11);
-            if (!GetEnemy()->m_bAttackFailed)
-                break;
-            GetEnemy()->m_bAttackFailed = TFALSE;
-            OnTaskFailed(11);
-        }
+        if (!m_pEnemyBehaviour->GetSelectedEnemy())
+            return TFALSE;
+        if (m_pEnemyBehaviour->GetSelectEnemyType() == 1 &&
+            !AEnemyManager::ms_pSingleton->StartAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy()))
+            return TFALSE;
+        GetEnemy()->StartStatesForTask(11);
+        if (!GetEnemy()->m_bAttackFailed)
+            break;
+        GetEnemy()->m_bAttackFailed = TFALSE;
+        OnTaskFailed(11);
         return TFALSE;
     case 32:
         return m_pEnemyBehaviour->FaceSelectedEnemy(TFALSE);
@@ -91,33 +88,31 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
         TVector4 vPoint;
         if (m_pEnemyBehaviour->IsNearLeader()) {
             OnTaskFinished(1, TFALSE);
-            break;
+            return TTRUE;
         }
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, m_pEnemyBehaviour->m_pLeader, GetEnemy()->GetLeaderRange(), TTRUE, TTRUE, TFALSE,
-                                                TTRUE, TVector4::VEC_ZERO) == 0) {
-            m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
-                                                                                     TNULL, 0, 0);
-            break;
-        }
-        return TFALSE;
+                                                TTRUE, TVector4::VEC_ZERO) != 0)
+            return TFALSE;
+        m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                                                                                 TNULL, 0, 0);
+        break;
     }
-    case 33:
+    case 33: {
         if (m_pEnemyBehaviour->Unk7F0D1680()) {
             OnTaskFinished(33, TFALSE);
-            break;
-        } else {
-            TVector4 vPoint = GetEnemy()->GetPosition() - m_pEnemyBehaviour->m_pUnkDC->GetPosition();
-            vPoint.NormaliseXZ();
-            // Not used: the original takes the direction for the point.
-            TFLOAT fDistance = 1.0f;
-            TVector4 vGoal = m_pEnemyBehaviour->m_pUnkDC->GetPosition() + vPoint;
-            if (m_pEnemyBehaviour->EntityGroundPosition(&vPoint, fDistance, GetEntity()->GetCollisionObject(), 0)) {
-                m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f,
-                                                                                         TFALSE, TNULL, 0, 0);
-                break;
-            }
-            return TFALSE;
+            return TTRUE;
         }
+        TVector4 vPoint = GetEnemy()->GetPosition() - m_pEnemyBehaviour->m_pUnkDC->GetPosition();
+        vPoint.NormaliseXZ();
+        // Not used: the original takes the direction for the point.
+        TFLOAT fDistance = 1.0f;
+        TVector4 vGoal = m_pEnemyBehaviour->m_pUnkDC->GetPosition() + vPoint;
+        if (!m_pEnemyBehaviour->EntityGroundPosition(&vPoint, fDistance, GetEntity()->GetCollisionObject(), 0))
+            return TFALSE;
+        m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                                                                                 TNULL, 0, 0);
+        break;
+    }
     case 2: {
         if (m_pGroundGoalJob) {
             if (m_pGroundGoalJob->IsReady()) {
@@ -130,9 +125,10 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
             }
             break;
         }
-        if (TVector4::DistanceSq(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), GetEntity()->GetPosition()) >= GetEnemy()->GetFleeRange() * GetEnemy()->GetFleeRange()) {
+        if (TVector4::DistanceSq(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), GetEntity()->GetPosition()) >=
+            GetEnemy()->GetFleeRange() * GetEnemy()->GetFleeRange()) {
             OnTaskFinished(2, TFALSE);
-            break;
+            return TTRUE;
         }
         TVector4 vPoint;
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, GetEnemy()->GetFleeRange(), TTRUE, TTRUE, TFALSE, TTRUE,
@@ -144,12 +140,11 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
     }
     case 37: {
         TVector4 vPoint = GetEnemy()->GetPathPoint();
-        if (!(vPoint == TVector4::VEC_ZERO)) {
-            m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
-                                                                                     TNULL, 0, 0);
-            break;
-        }
-        return TFALSE;
+        if (vPoint == TVector4::VEC_ZERO)
+            return TFALSE;
+        m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                                                                                 TNULL, 0, 0);
+        break;
     }
     case 10:
         if (!m_pEnemyBehaviour->GetSelectedEnemy())
@@ -160,15 +155,14 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
             return TFALSE;
         if (m_pEnemyBehaviour->WithinAttackRange(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), -1)) {
             OnTaskFinished(8, TFALSE);
-            break;
+            return TTRUE;
         }
         TVector4 vPoint;
-        if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, -1.0f, TTRUE, TTRUE, TFALSE, TTRUE, TVector4::VEC_ZERO) == 0) {
-            m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
-                                                                                     TNULL, 0, 0);
-            break;
-        }
-        return TFALSE;
+        if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, -1.0f, TTRUE, TTRUE, TFALSE, TTRUE, TVector4::VEC_ZERO) != 0)
+            return TFALSE;
+        m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
+                                                                                 TNULL, 0, 0);
+        break;
     }
     default:
         return AAISchedule::StartTask(a_eTask);
