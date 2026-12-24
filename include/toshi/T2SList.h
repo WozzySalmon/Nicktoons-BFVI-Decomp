@@ -59,8 +59,6 @@ public:
         T *operator->() const { return static_cast<T *>(m_pNode); }
         operator T *() const { return static_cast<T *>(m_pNode); }
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
-        // Against a node pointer (the list's End(), kept in a register).
-        TBOOL operator!=(const T2GenericSList::Node *a_pNode) const { return m_pNode != a_pNode; }
         void operator++(int) { m_pNode = m_pNode->Next(); }
 
         T2GenericSList::Node *m_pNode; // 0x0
@@ -69,19 +67,25 @@ public:
     // OpenBarnyard's: the list is cleared when it goes (AAINetwork).
     ~T2SList() { Clear(); }
 
+    // By value, as in OpenToshi: the iterator End() returns is destroyed in a
+    // loop's test, which leaves a zero there.
+    Iterator Begin() const { return Iterator(T2GenericSList::Begin()); }
+    Iterator End() const { return Iterator(T2GenericSList::End()); }
+
     // Deletes every node (AAINetwork).
     void DeleteAll()
     {
-        while (Begin() != End())
+        while (!IsEmpty())
             delete static_cast<T *>(PopFront());
     }
 
     // Unlinks the node at a_oIt (AAINetwork). It hides the base's
-    // Erase(Node *, Node *): call that one as T2GenericSList::Erase.
-    T2GenericSList::Node *Erase(Iterator a_oIt)
+    // Erase(Node *, Node *): call that one as T2GenericSList::Erase. Returns
+    // an iterator, like OpenBarnyard's (ATerrainInterface's job lists).
+    Iterator Erase(Iterator a_oIt)
     {
         T *pNext = static_cast<T *>(static_cast<T *>(a_oIt)->Next());
-        return T2GenericSList::Erase(a_oIt.m_pNode, pNext);
+        return Iterator(T2GenericSList::Erase(a_oIt.m_pNode, pNext));
     }
 };
 

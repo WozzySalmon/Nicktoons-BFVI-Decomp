@@ -614,15 +614,16 @@ void ATerrainInterface::Render()
 
 void ATerrainInterface::MoveAllFinishedJobs(JobList &a_rFreeJobs, JobList &a_rUsedJobs)
 {
-    JobList::Iterator it(a_rUsedJobs.Begin());
-    JobList::Iterator end(a_rUsedJobs.End());
-    JobList::Iterator next(it);
+    JobList::Iterator it;
+    JobList::Iterator end = a_rUsedJobs.End();
+    JobList::Iterator next = a_rUsedJobs.Begin();
+    it = next;
     while (it != end) {
         next++;
         if (it->m_pJob->IsFinished()) {
             JobSlot *pSlot = it;
             a_rUsedJobs.Erase(it);
-            pSlot->InsertAfter(&a_rFreeJobs.m_oRoot);
+            pSlot->InsertAfter(a_rFreeJobs.End());
         }
         it = next;
     }

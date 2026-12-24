@@ -1730,3 +1730,14 @@ to 0). `renew` in the same tools.
 `cmpwi r4,1; beq; bgt default; cmpwi r4,0; bne default` tests the middle value
 first: the switch has three cases (0, 1, 2) and the third does nothing. With two
 cases the compiler tests 0, then 1 (TUnk7F192BF0::Seek).
+
+## Two stack stores before a loop in the other order (and one merged with the loop's end): the last one reads the variable the first set
+
+`it = Begin(); next = it;` and `next = Begin(); it = next;` store the same
+register twice. The scheduler puts the store that *ends* the register's life
+first, so the original's order says which assignment came last. The wrong order
+also puts `stw it` last in the block, where cross-jumping merges it with the same
+store at the loop's end: one instruction too few
+(`ATerrainInterface::MoveAllFinishedJobs`, unmoved by 171 other forms; then 13
+differ until `InsertAfter(a_rFreeJobs.End())` and an `Erase` that returns an
+iterator).

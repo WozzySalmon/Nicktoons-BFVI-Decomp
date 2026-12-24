@@ -69,12 +69,12 @@ AAINetwork::~AAINetwork()
 void AAINetwork::Clear()
 {
     if (m_iUnk0C == 0) {
-        while (m_pLinks->Begin() != m_pLinks->End()) {
+        while (!m_pLinks->IsEmpty()) {
             TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
             Unk7F151978((AAILink *)m_pLinks->PopBack());
         }
 
-        while (m_pNodes->Begin() != m_pNodes->End()) {
+        while (!m_pNodes->IsEmpty()) {
             TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
             Unk7F151920((AAINode *)m_pNodes->PopBack());
         }
