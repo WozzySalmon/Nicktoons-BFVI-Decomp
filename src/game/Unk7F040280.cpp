@@ -371,7 +371,6 @@ void ALoadLevelState::SetState(STATE a_eState)
 
 void ALoadLevelState::Unk7F04116C() {}
 
-// FRAMEGAP: 8 bytes at 0x8(r1), and the two loops' addresses are base + index.
 void ALoadLevelState::OnInsertion()
 {
     TUnk7F072E50::ms_pSingleton->m_bShown = TTRUE;
@@ -381,8 +380,8 @@ void ALoadLevelState::OnInsertion()
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TTRUE;
     AEntityFramework::Startup();
     for (TINT i = 0; i < 3; i++) {
-        m_vSpeeds[i] = TSingleton<ARandom>::ms_pSingleton->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
-        m_vAngles[i] = TSingleton<ARandom>::ms_pSingleton->m_oRandom.GetFloatMinMax(-g_fPi, g_fPi);
+        m_vSpeeds.m_af[i] = TSingleton<ARandom>::ms_pSingleton->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
+        m_vAngles.m_af[i] = TSingleton<ARandom>::ms_pSingleton->m_oRandom.GetFloatMinMax(-g_fPi, g_fPi);
     }
 }
 
@@ -695,6 +694,8 @@ void ALoadLevelState::PlayAnimation(const TCHAR *a_szName)
     pAnimation->SetTime(0.0f);
     pAnimation->m_eState = 0;
 }
+
+void ALoadLevelState::Unk7F045AF8() {}
 
 // A removed function; only its number is left.
 static TSTRIPPED TFLOAT ALoadLevelState_Stripped() { return -1.0f; }

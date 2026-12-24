@@ -118,14 +118,14 @@ TINT TCollision::AABBSweptvsPlane(const TVector4 &a_rcCenter, const TVector4 &a_
 }
 
 // The corners of the unit box, then its 12 edges (start, end); scaled by
-// half the box's size.
-static const TFLOAT s_afCorners[8][4] = {
+// half the box's size. Aligned, as they are read as vectors.
+static const TFLOAT s_afCorners[8][4] __attribute__((aligned(16))) = {
     {-1.0f, -1.0f, 1.0f, 1.0f},  {-1.0f, 1.0f, 1.0f, 1.0f},  {1.0f, -1.0f, 1.0f, 1.0f},
     {1.0f, 1.0f, 1.0f, 1.0f},    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
     {1.0f, -1.0f, -1.0f, 1.0f},  {1.0f, 1.0f, -1.0f, 1.0f},
 };
 
-static const TFLOAT s_afEdges[24][4] = {
+static const TFLOAT s_afEdges[24][4] __attribute__((aligned(16))) = {
     {-1.0f, -1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
     {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
     {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
@@ -241,7 +241,7 @@ void TCollision::AABBSweptArea(const TVector4 &a_rcCenter, const TVector4 &a_rcH
 
 // Gottschalk's 15 axes on which the boxes can be apart: the sides of each, and
 // the products of their edges.
-TBOOL TCollision::AABBvsOBB(const TVector4 &a_rcCenter1, TVector4 a_vHalfSize1, TVector4 a_vCenter2,
+TBOOL TCollision::AABBvsOBB(const TVector4 &a_rcCenter1, const TVector4 a_vHalfSize1, const TVector4 a_vCenter2,
                   const TMatrix44 &a_rcMatrix2, const TVector4 &a_rcHalfSize2)
 {
     TVector4 vecT = a_vCenter2 - a_rcCenter1;
@@ -251,12 +251,12 @@ TBOOL TCollision::AABBvsOBB(const TVector4 &a_rcCenter1, TVector4 a_vHalfSize1, 
     TINT i;
 
     for (i = 0; i < 3; i++) {
-        aafR[i][0] = a_rcMatrix2.Get(0, i);
-        aafR[i][1] = a_rcMatrix2.Get(1, i);
-        aafR[i][2] = a_rcMatrix2.Get(2, i);
-        TFLOAT fA = a_vHalfSize1.AsArray()[i];
+        aafR[i][0] = a_rcMatrix2.AsBasisVector4(BASISVECTOR_RIGHT).m_af[i];
+        aafR[i][1] = a_rcMatrix2.AsBasisVector4(BASISVECTOR_UP).m_af[i];
+        aafR[i][2] = a_rcMatrix2.AsBasisVector4(BASISVECTOR_FORWARD).m_af[i];
+        TFLOAT fA = a_vHalfSize1.m_af[i];
         fB = a_rcHalfSize2.x * TMath::Abs(aafR[i][0]) + a_rcHalfSize2.y * TMath::Abs(aafR[i][1]) + a_rcHalfSize2.z * TMath::Abs(aafR[i][2]);
-        fT = TMath::Abs(vecT[i]);
+        fT = TMath::Abs(vecT.m_af[i]);
         if (fT > fA + fB)
             return TFALSE;
     }

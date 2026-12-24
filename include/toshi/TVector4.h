@@ -252,10 +252,18 @@ public:
     static const TVector4 VEC_NEGY;
     static const TVector4 VEC_NEGZ;
 
-    TFLOAT x; // 0x0
-    TFLOAT y; // 0x4
-    TFLOAT z; // 0x8
-    TFLOAT w; // 0xC
+    // The components by name, or as an array: ALoadLevelState::OnInsertion only
+    // matches with a real member array (m_af[i] keeps base and index apart in
+    // `stfsx`; operator[] and AsArray add them up first). m_af is a guess.
+    union {
+        struct {
+            TFLOAT x; // 0x0
+            TFLOAT y; // 0x4
+            TFLOAT z; // 0x8
+            TFLOAT w; // 0xC
+        };
+        TFLOAT m_af[4]; // 0x0
+    };
 } __attribute__((aligned(16)));
 
 #endif

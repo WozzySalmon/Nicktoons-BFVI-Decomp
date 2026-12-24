@@ -33,8 +33,8 @@ public:
     static void AABBSweptArea(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                      TFLOAT a_fDistance, TVector4 &a_rOutCenter, TVector4 &a_rOutHalfSize);
     // Whether a box and a turned box touch.
-    static TBOOL AABBvsOBB(const TVector4 &a_rcCenter1, TVector4 a_vHalfSize1, TVector4 a_vCenter2,
-                      const TMatrix44 &a_rcMatrix2, const TVector4 &a_rcHalfSize2) __asm__("fn_7F18F8C0");
+    static TBOOL AABBvsOBB(const TVector4 &a_rcCenter1, const TVector4 a_vHalfSize1, const TVector4 a_vCenter2,
+                      const TMatrix44 &a_rcMatrix2, const TVector4 &a_rcHalfSize2);
 };
 
 #endif

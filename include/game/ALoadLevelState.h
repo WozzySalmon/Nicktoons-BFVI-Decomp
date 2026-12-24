@@ -54,7 +54,7 @@ public:
 
     ALoadLevelState(const TCHAR *a_szLevel = "Level1");
     virtual ~ALoadLevelState();
-    virtual void Unk7F045AF8() {}
+    virtual void Unk7F045AF8();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();

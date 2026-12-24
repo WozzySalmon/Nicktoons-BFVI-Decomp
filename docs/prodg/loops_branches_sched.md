@@ -1784,3 +1784,25 @@ store at the loop's end: one instruction too few
 (`ATerrainInterface::MoveAllFinishedJobs`, unmoved by 171 other forms; then 13
 differ until `InsertAfter(a_rFreeJobs.End())` and an `Erase` that returns an
 iterator).
+
+## Base and index in two registers (`stfsx f, rBase, rIndex`) in a loop: a real member array
+
+`v.m_af[i]`, an array that is a member of the object, keeps the member's address
+and the scaled index apart, and the loop pass leaves both alone. `v[i]` through an
+inline `operator[]`, `AsArray()[i]`, `(&v.x)[i]`, and casts to a pointer or a
+reference to an array add them up first, and the loop pass then walks a pointer
+(`stfsu`, or one more saved register). So `TVector4` has a union of `x, y, z, w` and an array
+(`ALoadLevelState::OnInsertion`, 77 to 0 after 1,700 other forms; the union
+changes nothing else in the game).
+
+## A load that the second scheduling doesn't hold back behind a store: the memory is const
+
+After register allocation the compiler no longer knows that two addresses can't
+meet, and a load waits for every float store before it. Only memory it knows is
+constant (`/u` in the RTL dump, `mem/s/u:SF`) is excused, and its load then fills
+the empty cycle after the store. A `const` by-value parameter read as a member
+(`const TVector4 a_vHalfSize1`, `a_vHalfSize1.m_af[i]`) is that; read through
+`AsArray()` or `operator[]` the const is lost. The mangled name doesn't show a
+by-value const. `TCollision::AABBvsOBB` (10 to 0). How to see it:
+`tools/schedrank.py SRC FUNC --find . --pass 2`: a cycle in which nothing is
+issued where the original has the load, and the load's `insn_list` names the store.

@@ -89,6 +89,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      (`tools/mutate.py` lists them) and is right far more often than the permuter;
      `tools/manyforms.py` ranks thousands of hand-made spellings of one small
      function in a second. Read what a hit changed and write it naturally.
+     `tools/alignscore.py UNIT FUNC FILE...` ranks whole-file versions by the
+     instructions left over when both sides are lined up: one moved instruction
+     then counts once, where fncmp counts every line after it.
      `tools/probe.py UNIT FUNC` says in seconds what a near miss lacks and where:
      a local declared at the top, a variable that is used again later, an object
      with an empty destructor. Mostly a diagnosis: find the real source from it.
