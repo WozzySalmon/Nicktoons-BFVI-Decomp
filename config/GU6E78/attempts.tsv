@@ -12935,3 +12935,6 @@ fn_7F0C538C	game/Unk7F0C50AC	7F0C538C	claude	2026-12-24	matched	bFound (DEADCODE
 Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-24	matched	fScale = 1.0f after the if (DEADCODE, owner's yes)
 LoadFromFile__17ATerrainInterfacePCci	game/Unk7F08C314	7F08CED8	claude	2026-12-24	matched	bLoaded = TFALSE after the TRBContext, = TTRUE after m_bIsLoaded = TTRUE (DEADCODE, owner's yes)
 fn_7F18F8C0	game/Unk7F18EDFC	7F18F8C0	claude	2026-12-24	parked	TCollision::AABBvsOBB: OpenToshi's layout of the first loop (a[i] in the expression, pointers for a and T, basis vectors), 252 forms, best 19; still 14 with the current source
+Add__11AEntityHashP11ABaseEntityi	game/Unk7F0C6820	7F0C6A88	claude	2026-12-24	matched	returns the first item (OpenToshi): that puts it in r3; the hash ends with Ericson's if (iHash < 0) iHash += N, which combine folds away but which ends the first scheduler's block
+Query__11AEntityHashRC8TVector4fPUlP17AEntityHashFilteriUlii	game/Unk7F0C6820	7F0C6D70	claude	2026-12-24	matched	the same hash; DEADLOCAL TVector4
+ShortcutPath__7AAIPathP11AAIWaypointT1RC8TVector4	game/Unk7F152F7C	7F153108	claude	2026-12-24	matched	T2DList::InsertAfter takes its iterator by const reference, as InsertBefore does; m_pNode before m_uiFlags

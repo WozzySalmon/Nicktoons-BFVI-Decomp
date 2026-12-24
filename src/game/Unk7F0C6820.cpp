@@ -1,10 +1,16 @@
 // Unit 0x7F0C6820-0x7F0C72B0: the grid that finds the entities near a point
 // (include/game/AEntityHash.h).
 #include <new>
+
+#pragma implementation "AEntityHash.h"
+
 #include "toshi/TMemory.h"
 #include "game/GameWorld.h"
 #include "game/ABaseEntity.h"
 #include "game/AEntityHash.h"
+#include "game/T2GUI.h"
+#include "toshi/T2GUIRenderer.h"
+#include "toshi/TFile.h"
 
 AEntityHash::AEntityHash()
     : m_pSystem(TNULL), m_fMaxX(0.0f), m_fMaxZ(0.0f), m_iCellsX(0), m_iCellsZ(0), m_fOffsetX(0.0f), m_fOffsetZ(0.0f)
@@ -54,7 +60,7 @@ static inline TINT RoundDown(TFLOAT a_fValue)
     return (TINT)a_fValue;
 }
 
-void AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
+AEntityHashRef *AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
 {
     Remove(a_pEntity);
     TVector4 vPosition;
@@ -97,13 +103,16 @@ void AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
         }
     }
     a_pEntity->m_pGridItems = pFirst;
+    return pFirst;
 }
 
 AEntityHashResult *AEntityHash::Query(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
                                               AEntityHashFilter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2,
                                               TBOOL a_bSkipOthers)
 {
-    // FRAMEGAP: 16 bytes at 0x8 of the frame that nothing touches (a TVector4?).
+    // DEADLOCAL: 16 bytes at 0x8 of the frame that nothing touches. The type and
+    // the name are guesses (Add has such a local, for the same steps).
+    TVector4 vPosition;
     NextTimeStamp();
     *a_puiCount = 0;
     TFLOAT fMinX = a_rcPosition.x - a_fRadius;
@@ -178,6 +187,53 @@ TUINT AEntityHash::NextTimeStamp()
             m_pSystem->SetAllUnitTimeStamps(0);
     }
     return sm_uiSearch;
+}
+
+void AEntityHash::DumpBucketCounts(const TCHAR *a_szFileName)
+{
+    TFile *pFile = TFile::Create(TString8(a_szFileName, TNULL), TFILEMODE_CREATENEW);
+    if (pFile) {
+        for (TINT i = 0; i < NUM_CELLS; i++) {
+            AEntityHashBucket &rCell = m_aCells[i];
+            TINT iNumEntities = 0;
+            for (AEntityHashRef *pItem = rCell.m_oEntities.m_pNext; pItem != &rCell.m_oEntities; pItem = pItem->m_pNext)
+                iNumEntities++;
+            TINT iNumOthers = 0;
+            for (AEntityHashRef *pItem = rCell.m_oOthers.m_pNext; pItem != &rCell.m_oOthers; pItem = pItem->m_pNext)
+                iNumOthers++;
+            pFile->CPrintf("%i,%i,%i\n", iNumOthers + iNumEntities, iNumEntities, iNumOthers);
+        }
+        pFile->Destroy();
+    }
+}
+
+void AEntityHash::DebugRenderBucketCounts()
+{
+    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
+    TINT iX = -256;
+    for (TINT i = 0; i < NUM_CELLS; i++) {
+        AEntityHashBucket &rCell = m_aCells[i];
+        TINT iNumEntities = 0;
+        for (AEntityHashRef *pItem = rCell.m_oEntities.m_pNext; pItem != &rCell.m_oEntities; pItem = pItem->m_pNext)
+            iNumEntities++;
+        TINT iNumOthers = 0;
+        for (AEntityHashRef *pItem = rCell.m_oOthers.m_pNext; pItem != &rCell.m_oOthers; pItem = pItem->m_pNext)
+            iNumOthers++;
+        pRenderer->SetColour(0x7FFFFFFF);
+        pRenderer->RenderLine(iX, -100.0f, iX, -100.0f - (iNumOthers + iNumEntities));
+        pRenderer->SetColour(0x7FFF0000);
+        pRenderer->RenderLine(iX, 0.0f, iX, -iNumEntities);
+        pRenderer->SetColour(0x7F00FF00);
+        pRenderer->RenderLine(iX, 100.0f, iX, 100.0f - iNumOthers);
+        iX++;
+    }
+}
+
+// Left out by the original linker; only its constant is left.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
+{
+    return -1.0f;
 }
 
 TBOOL TUnk7F0C726C::Accept(ABaseEntity *a_pEntity)

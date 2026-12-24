@@ -1,6 +1,8 @@
 #ifndef GAME_AENTITYHASH_H
 #define GAME_AENTITYHASH_H
 
+#pragma interface
+
 #include "game/TUnkSingletonBase.h"
 
 class ABaseEntity;
@@ -14,6 +16,7 @@ struct AEntityHashResult {
     TFLOAT m_fDistance;
 };
 
+inline AEntityHashResult &TUnk7F0C4B38ResultAt(AEntityHashResult *a_pResults, TUINT32 a_uiIndex) TSTRIPPED;
 inline AEntityHashResult &TUnk7F0C4B38ResultAt(AEntityHashResult *a_pResults, TUINT32 a_uiIndex)
 {
     return *(AEntityHashResult *)(a_uiIndex * sizeof(AEntityHashResult) + (TUINT)a_pResults);
@@ -28,48 +31,32 @@ public:
 // All but one.
 class TUnk7F0C7298 : public AEntityHashFilter {
 public:
-    TUnk7F0C7298(ABaseEntity *a_pIgnore) : m_pIgnore(a_pIgnore) {}
+    TUnk7F0C7298(ABaseEntity *a_pIgnore) TSTRIPPED;
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
 
     ABaseEntity *m_pIgnore; // 0x4
 };
 
+inline TUnk7F0C7298::TUnk7F0C7298(ABaseEntity *a_pIgnore) : m_pIgnore(a_pIgnore) {}
+
 // The ones with a model (flag 0x40000).
 class TUnk7F0C726C : public AEntityHashFilter {
 public:
-    TUnk7F0C726C() {}
+    TUnk7F0C726C() TSTRIPPED;
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
 };
+
+inline TUnk7F0C726C::TUnk7F0C726C() {}
 
 struct AEntityHashBucket;
 
 // An entity in a cell's list (0x14 bytes).
 struct AEntityHashRef {
-    AEntityHashRef()
-    {
-        m_pEntity = TNULL;
-        m_pNextOfEntity = TNULL;
-        m_pNext = m_pPrev = this;
-        m_pCell = TNULL;
-    }
+    AEntityHashRef() TSTRIPPED;
 
-    TBOOL IsLinked() const { return m_pNext != this && m_pPrev != this; }
-
-    void InsertAfter(AEntityHashRef *a_pItem)
-    {
-        m_pPrev = a_pItem;
-        m_pNext = a_pItem->m_pNext;
-        m_pNext->m_pPrev = this;
-        m_pPrev->m_pNext = this;
-    }
-
-    void Remove()
-    {
-        m_pNext->m_pPrev = m_pPrev;
-        m_pPrev->m_pNext = m_pNext;
-        m_pPrev = this;
-        m_pNext = this;
-    }
+    TBOOL IsLinked() const TSTRIPPED;
+    void InsertAfter(AEntityHashRef *a_pItem) TSTRIPPED;
+    void Remove() TSTRIPPED;
 
     ABaseEntity *m_pEntity;            // 0x0
     AEntityHashRef *m_pNextOfEntity; // 0x4: the entity's place in another cell
@@ -78,14 +65,42 @@ struct AEntityHashRef {
     AEntityHashBucket *m_pCell;         // 0x10
 };
 
+inline AEntityHashRef::AEntityHashRef()
+{
+    m_pEntity = TNULL;
+    m_pNextOfEntity = TNULL;
+    m_pNext = m_pPrev = this;
+    m_pCell = TNULL;
+}
+
+inline TBOOL AEntityHashRef::IsLinked() const { return m_pNext != this && m_pPrev != this; }
+
+inline void AEntityHashRef::InsertAfter(AEntityHashRef *a_pItem)
+{
+    m_pPrev = a_pItem;
+    m_pNext = a_pItem->m_pNext;
+    m_pNext->m_pPrev = this;
+    m_pPrev->m_pNext = this;
+}
+
+inline void AEntityHashRef::Remove()
+{
+    m_pNext->m_pPrev = m_pPrev;
+    m_pPrev->m_pNext = m_pNext;
+    m_pPrev = this;
+    m_pNext = this;
+}
+
 // A cell of the grid (0x2C bytes). The items here are the ends of the lists.
 struct AEntityHashBucket {
-    AEntityHashBucket() : m_uiSearch(0) {}
+    AEntityHashBucket() TSTRIPPED;
 
     AEntityHashRef m_oEntities; // 0x0
     AEntityHashRef m_oOthers;   // 0x14: those with flag 0x20000
     TUINT m_uiSearch;             // 0x28: the last search that looked here
 };
+
+inline AEntityHashBucket::AEntityHashBucket() : m_uiSearch(0) {}
 
 // The level's entities in a grid seen from above, to find those near a point
 // (0x1F7E8 bytes). The cells are shared (a hash of x and z picks one). Code in
@@ -104,24 +119,24 @@ public:
     void Remove(ABaseEntity *a_pEntity);
     void Init(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ, TINT a_iCellsX,
                      TINT a_iCellsZ);
-    void Add(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0C6A88");
+    AEntityHashRef *Add(ABaseEntity *a_pEntity, TINT a_iUnk);
     // The entities within a_fRadius of a_rcPosition. The height counts with
     // a_bHeight; without a_bSkipOthers it also looks at the ones with flag
     // 0x20000.
     AEntityHashResult *Query(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount, AEntityHashFilter *a_pFilter,
-                                    TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2, TBOOL a_bSkipOthers) __asm__("fn_7F0C6D70");
+                                    TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2, TBOOL a_bSkipOthers);
     // TFALSE when there are a_uiMax results.
     TBOOL QueryList(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
                       TUINT32 a_uiMax, TBOOL a_bHeight, AEntityHashFilter *a_pFilter);
     // The number of a new search.
     TUINT NextTimeStamp();
 
-    AEntityHashBucket *GetCell(TINT a_iX, TINT a_iZ)
-    {
-        TINT iHash = a_iX * 0x8DA6B343 + a_iZ * 0xD8163841;
-        iHash &= NUM_CELLS - 1;
-        return &m_aCells[iHash];
-    }
+    // Writes how many entities each cell has to a file, and draws it. Nothing
+    // calls them, so the linker left them out: written after OpenToshi's.
+    void DumpBucketCounts(const TCHAR *a_szFileName) TSTRIPPED;
+    void DebugRenderBucketCounts() TSTRIPPED;
+
+    AEntityHashBucket *GetCell(TINT a_iX, TINT a_iZ) TSTRIPPED;
 
     static AEntityHash *ms_pSingleton __asm__("lbl_80135530");
     static TUINT sm_uiSearch __asm__("lbl_80135534");
@@ -143,6 +158,17 @@ public:
     AEntityHashRef m_oFree;                   // 0x67D0
     AEntityHashRef m_aItems[MAX_ITEMS];       // 0x67E4
 };
+
+inline AEntityHashBucket *AEntityHash::GetCell(TINT a_iX, TINT a_iZ)
+{
+    // Christer Ericson's hash (Real-Time Collision Detection, 7.1.3), with
+    // his two constants and his last step. The & already makes it positive.
+    TINT iHash = a_iX * 0x8DA6B343 + a_iZ * 0xD8163841;
+    iHash &= NUM_CELLS - 1;
+    if (iHash < 0)
+        iHash += NUM_CELLS;
+    return &m_aCells[iHash];
+}
 
 extern AEntityHash *lbl_80135530 __asm__("lbl_80135530");
 
