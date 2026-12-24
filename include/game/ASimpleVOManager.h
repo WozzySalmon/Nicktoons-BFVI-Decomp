@@ -22,23 +22,23 @@ public:
         STATE_CLOSED,
     };
 
-    ASimpleVOManager() __asm__("fn_7F012FF8");
+    ASimpleVOManager();
     ~ASimpleVOManager();
 
     void Unk7F013064() __asm__("fn_7F013064");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01308C");
+    void Update(TFLOAT a_fDeltaTime);
     // Takes the speaker's picture off the screen.
     void Unk7F0132E4() __asm__("fn_7F0132E4");
-    void Open(const TCHAR *a_szFile) __asm__("fn_7F013330");
-    void Close(TBOOL a_bWait) __asm__("fn_7F0133DC");
-    void PlayStream(TINT a_iStream, const TCHAR *a_szText) __asm__("fn_7F013458");
-    void Stop() __asm__("fn_7F0134A4");
-    TBOOL IsPlaying() __asm__("fn_7F0134B8");
-    TBOOL IsPaused() __asm__("fn_7F0134EC");
-    void SetPaused(TBOOL a_bPause) __asm__("fn_7F013520");
-    void SetVolume(TFLOAT a_fVolume) __asm__("fn_7F0135E0");
-    void UpdateVolume() __asm__("fn_7F013630");
-    void Play(TINT a_iSound) __asm__("fn_7F0136B4");
+    void Open(const TCHAR *a_szFile);
+    void Close(TBOOL a_bWait);
+    void PlayStream(TINT a_iStream, const TCHAR *a_szText);
+    void Stop();
+    TBOOL IsPlaying();
+    TBOOL IsPaused();
+    void SetPaused(TBOOL a_bPause);
+    void SetVolume(TFLOAT a_fVolume);
+    void UpdateVolume();
+    void Play(TINT a_iSound);
 
     TBOOL IsReady() const TSTRIPPED;
 

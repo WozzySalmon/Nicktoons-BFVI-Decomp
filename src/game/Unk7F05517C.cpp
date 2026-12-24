@@ -18,7 +18,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    AArtistMenuState() __asm__("fn_7F0551EC");
+    AArtistMenuState();
 };
 
 class AAct1MenuState : public ABaseMenuState {

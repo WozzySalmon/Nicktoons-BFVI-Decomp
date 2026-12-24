@@ -13,7 +13,7 @@ public:
     virtual ~APropTurretBase() {}
     virtual const TCHAR *GetModelName() { return m_szModelName; }
 
-    TVector4 &GetTurretPosition() __asm__("fn_7F12C4C4");
+    TVector4 &GetTurretPosition();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     const TCHAR *m_szModelName;  // 0x120

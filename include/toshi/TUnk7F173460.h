@@ -21,7 +21,7 @@ public:
     }
 
     // In game/Unk7F004000.cpp's original.
-    void Clear() __asm__("fn_7F004FBC");
+    void Clear();
     void PushBack(void *const &a_rValue);
     void *&Back();
     void PopBack();

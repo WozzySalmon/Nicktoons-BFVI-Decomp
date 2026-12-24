@@ -29,7 +29,7 @@ public:
 class TUnk7F0C7298 : public TUnk7F0C6D70Filter {
 public:
     TUnk7F0C7298(ABaseEntity *a_pIgnore) : m_pIgnore(a_pIgnore) {}
-    virtual TBOOL Accept(ABaseEntity *a_pEntity) __asm__("fn_7F0C7298");
+    virtual TBOOL Accept(ABaseEntity *a_pEntity);
 
     ABaseEntity *m_pIgnore; // 0x4
 };
@@ -38,7 +38,7 @@ public:
 class TUnk7F0C726C : public TUnk7F0C6D70Filter {
 public:
     TUnk7F0C726C() {}
-    virtual TBOOL Accept(ABaseEntity *a_pEntity) __asm__("fn_7F0C726C");
+    virtual TBOOL Accept(ABaseEntity *a_pEntity);
 };
 
 struct TUnk7F0C6A88Cell;

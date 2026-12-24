@@ -8,30 +8,30 @@
 class APropPrimary : public TObject {
 public:
     virtual void Unk7F128938(TFLOAT a_fUnk) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void Unk7F0CC204() __asm__("fn_7F0CC204");
+    virtual void Unk7F0CC204() __asm__("OnLODChanging__14AVisibleEntityi");
     virtual void Unk7F0CAA60() __asm__("Unk7F0CAA60__5AProp");
     virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
     virtual void Destroy() __asm__("Destroy__11ABaseEntity");
     virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
-    virtual void GetAnimationSpeed() __asm__("fn_7F0C27FC");
-    virtual void Unk7F0CC2B0() __asm__("fn_7F0CC2B0");
-    virtual void Unk7F0CAD70() __asm__("fn_7F0CAD70");
-    virtual void SetFacing() __asm__("fn_7F0C2870");
-    virtual void Unk7F0CAF30() __asm__("fn_7F0CAF30");
-    virtual void Unk7F0CC3F0() __asm__("fn_7F0CC3F0");
-    virtual void Unk7F0CC3F8() __asm__("fn_7F0CC3F8");
+    virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
+    virtual void GetAnimationSpeed() __asm__("GetAnimationSpeed__11ABaseEntity");
+    virtual void Unk7F0CC2B0() __asm__("SetVisible__14AVisibleEntityi");
+    virtual void Unk7F0CAD70() __asm__("SetPosition__5APropRC8TVector4");
+    virtual void SetFacing() __asm__("SetFacing__11ABaseEntityRC8TVector4");
+    virtual void Unk7F0CAF30() __asm__("SetMatrix__5APropRC9TMatrix44");
+    virtual void Unk7F0CC3F0() __asm__("GetModelComponent__14AVisibleEntity");
+    virtual void Unk7F0CC3F8() __asm__("GetPoseController__14AVisibleEntity");
     virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
-    virtual void Unk7F0CC400() __asm__("fn_7F0CC400");
+    virtual void Unk7F0CC400() __asm__("GetStateComponent__14AVisibleEntity");
     virtual void Unk7F128854(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void GetReactionForce() __asm__("fn_7F0C293C");
+    virtual void GetReactionForce() __asm__("GetReactionForce__11ABaseEntityPvP11ABaseEntity");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Unk7F0CC1B8() __asm__("fn_7F0CC1B8");
+    virtual void Unk7F0CC1B8() __asm__("PreRenderUpdate__14AVisibleEntity");
     virtual void Unk7F0CB45C() __asm__("Unk7F0CB45C__5AProp");
-    virtual void GetStepUpHeight() __asm__("fn_7F0C297C");
+    virtual void GetStepUpHeight() __asm__("GetStepUpHeight__11ABaseEntity");
     virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void Unk7F0CACCC() __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual void Unk7F0CAEA8() __asm__("fn_7F0CAEA8");
+    virtual void Unk7F0CAEA8() __asm__("GetBasePosition__5AProp");
     virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
@@ -52,7 +52,7 @@ public:
 class APropSecondary {
 public:
     virtual ~APropSecondary();
-    virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
+    virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
     virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
     virtual void Unk7F0CBAC4() __asm__("fn_7F0CBAC4");
     virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
@@ -67,7 +67,7 @@ public:
 
     AProp() __asm__("__5AProp");
     virtual ~AProp();
-    virtual void Unk7F12875C(void *a_pProps) __asm__("fn_7F0CAA80");
+    virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
 
     TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
     void Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");

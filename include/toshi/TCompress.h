@@ -25,12 +25,12 @@ public:
     };
 
     // Reads the header; puts the file back if it isn't one.
-    static TINT GetHeader(TFile *a_pFile, Header &a_rHeader) __asm__("fn_7F18FE78");
+    static TINT GetHeader(TFile *a_pFile, Header &a_rHeader);
     // Unpacks the file into a_pBuffer and returns the size, or an error.
-    static TINT Decompress(TFile *a_pFile, Header *a_pHeader, TUINT8 *a_pBuffer, TUINT32 a_uiSize) __asm__("fn_7F18FF50");
+    static TINT Decompress(TFile *a_pFile, Header *a_pHeader, TUINT8 *a_pBuffer, TUINT32 a_uiSize);
     // Reads what to do next: a_ruiSize bytes from the file (a_rbNoOffset), or
     // from a_riOffset bytes back in the output. Returns the bytes read.
-    static TINT GetCommand(TFile *a_pFile, TBOOL &a_rbNoOffset, TINT &a_riSize, TINT &a_riOffset) __asm__("fn_7F19004C");
+    static TINT GetCommand(TFile *a_pFile, TBOOL &a_rbNoOffset, TINT &a_riSize, TINT &a_riOffset);
 };
 
 #endif

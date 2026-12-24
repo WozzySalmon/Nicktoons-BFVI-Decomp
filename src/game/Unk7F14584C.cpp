@@ -4,6 +4,8 @@
 #include "toshi/TVector4.h"
 #include "game/AEntityIOPacket.h"
 
+class AEntityParams;
+
 class TUnkCamera {
 public:
     TUINT8 m_aUnk40[0x40];
@@ -27,42 +29,42 @@ class ABaseEntity : public TObject {
     TDECLARE_CLASS();
 
 public:
-    ABaseEntity() __asm__("fn_7F0C1E34");
+    ABaseEntity() __asm__("__11ABaseEntity");
     virtual ~ABaseEntity();
 
-    virtual void fn_7F0C210C(TFLOAT a_fDelta) __asm__("fn_7F0C210C");
+    virtual void Tick(TFLOAT a_fDelta) __asm__("Tick__11ABaseEntityf");
     virtual void OnLODChanging(TINT a_iLOD) __asm__("OnLODChanging__11ABaseEntityi");
-    virtual void fn_7F0C211C() __asm__("fn_7F0C211C");
+    virtual void Create() __asm__("Create__11ABaseEntity");
     virtual void PostCreate() __asm__("PostCreate__11ABaseEntity");
-    virtual void fn_7F0C2130() __asm__("Destroy__11ABaseEntity");
-    virtual void fn_7F0C27F8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void fn_7F0C23A4(void *a_pProperties) __asm__("fn_7F0C23A4");
-    virtual TFLOAT fn_7F0C27FC() __asm__("fn_7F0C27FC");
-    virtual void fn_7F0C2808(TBOOL a_bOn) __asm__("fn_7F0C2808");
-    virtual void fn_7F0C2838(const TVector4 &a_rcVec) __asm__("fn_7F0C2838");
-    virtual void fn_7F0C2870(void *a_pOut) __asm__("fn_7F0C2870");
-    virtual void fn_7F0C289C(const void *a_pIn) __asm__("fn_7F0C289C");
-    virtual TINT fn_7F0C2918() __asm__("GetModelComponent__11ABaseEntity");
-    virtual TINT fn_7F0C2920() __asm__("GetPoseController__11ABaseEntity");
-    virtual TINT fn_7F0C2928() __asm__("GetPathfinding__11ABaseEntity");
-    virtual TINT fn_7F0C2930() __asm__("GetStateComponent__11ABaseEntity");
+    virtual void Destroy() __asm__("Destroy__11ABaseEntity");
+    virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("ProcessParams__11ABaseEntityP13AEntityParams");
+    virtual TFLOAT GetAnimationSpeed() __asm__("GetAnimationSpeed__11ABaseEntity");
+    virtual void SetVisible(TBOOL a_bOn) __asm__("SetVisible__11ABaseEntityi");
+    virtual void SetPosition(const TVector4 &a_rcVec) __asm__("SetPosition__11ABaseEntityRC8TVector4");
+    virtual void SetFacing(void *a_pOut) __asm__("SetFacing__11ABaseEntityRC8TVector4");
+    virtual void SetMatrix(const void *a_pIn) __asm__("SetMatrix__11ABaseEntityRC9TMatrix44");
+    virtual TINT GetModelComponent() __asm__("GetModelComponent__11ABaseEntity");
+    virtual TINT GetPoseController() __asm__("GetPoseController__11ABaseEntity");
+    virtual TINT GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
+    virtual TINT GetStateComponent() __asm__("GetStateComponent__11ABaseEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual void fn_7F0C293C(void *a_pOut) __asm__("fn_7F0C293C");
-    virtual void fn_7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void fn_7F0C2970() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual TBOOL fn_7F0C2974() __asm__("GetCollisionObject__11ABaseEntity");
-    virtual TFLOAT fn_7F0C297C() __asm__("fn_7F0C297C");
-    virtual TBOOL fn_7F0C2988() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void fn_7F0C2284(const TVector4 &a_rcVec) __asm__("fn_7F0C2284");
-    virtual void fn_7F0C29C4(void *a_pOut) __asm__("fn_7F0C29C4");
+    virtual void GetReactionForce(void *a_pOut) __asm__("GetReactionForce__11ABaseEntityPvP11ABaseEntity");
+    virtual void OnTouched() __asm__("OnTouched__11ABaseEntityPvN21");
+    virtual void PreRenderUpdate() __asm__("PreRenderUpdate__11ABaseEntity");
+    virtual TBOOL GetCollisionObject() __asm__("GetCollisionObject__11ABaseEntity");
+    virtual TFLOAT GetStepUpHeight() __asm__("GetStepUpHeight__11ABaseEntity");
+    virtual TBOOL HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
+    virtual void SetBBox(const TVector4 &a_rcVec) __asm__("SetBBox__11ABaseEntityG8TVector4");
+    virtual void GetBasePosition(void *a_pOut) __asm__("GetBasePosition__11ABaseEntity");
     virtual TINT fn_7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual TINT fn_7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual void fn_7F0C29A0() __asm__("fn_7F0C29A0");
     virtual void fn_7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
     virtual void fn_7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
     virtual TBOOL fn_7F0C22DC() __asm__("fn_7F0C22DC");
-    virtual TFLOAT fn_7F0C29BC() __asm__("OnLeaveState__11ABaseEntityi");
-    virtual void fn_7F0C29C0() __asm__("OnEnterState__11ABaseEntityi");
+    virtual TFLOAT OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
+    virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
 
     TUINT8 m_aUnk04[0x3c];
     TVector4 m_vPosition;
@@ -78,10 +80,10 @@ public:
     virtual ~AAmbientSound();
     AAmbientSound();
 
-    virtual void fn_7F0C210C(TFLOAT a_fDelta);
+    virtual void Tick(TFLOAT a_fDelta);
     virtual void OnLODChanging(TINT a_iLOD);
     virtual void PostCreate();
-    virtual void fn_7F0C23A4(void *a_pProperties);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
 
     TINT m_iSoundID;
@@ -109,23 +111,23 @@ AAmbientSound::~AAmbientSound() {}
 void AAmbientSound::PostCreate()
 {
     TVector4 oPosition(0.05f, 0.05f, 0.05f, 1.0f);
-    fn_7F0C2284(oPosition);
+    SetBBox(oPosition);
 }
 
-void AAmbientSound::fn_7F0C23A4(void *a_pProperties)
+void AAmbientSound::ProcessParams(AEntityParams *a_pProperties)
 {
-    ABaseEntity::fn_7F0C23A4(a_pProperties);
+    ABaseEntity::ProcessParams(a_pProperties);
     void *pSoundID;
     fn_7F0C91C0(a_pProperties, &pSoundID, "SoundID");
     m_iSoundID = fn_7F0158A8(pSoundID);
     fn_7F0C90CC(a_pProperties, m_bOn, "On");
 }
 
-void AAmbientSound::fn_7F0C210C(TFLOAT a_fDelta)
+void AAmbientSound::Tick(TFLOAT a_fDelta)
 {
     static const TFLOAT s_fMaxDistanceSq = 2500.0f;
 
-    ABaseEntity::fn_7F0C210C(a_fDelta);
+    ABaseEntity::Tick(a_fDelta);
     TUnkCamera *pCamera = fn_7F029DBC(lbl_80135134);
     if (fn_7F1726F4(pCamera->m_vPosition, m_vPosition) > s_fMaxDistanceSq) {
         fn_7F015B04(m_iHandle, 0.0f);

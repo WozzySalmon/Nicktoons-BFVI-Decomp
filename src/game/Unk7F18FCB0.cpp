@@ -17,7 +17,7 @@ static TINT s_iFileLeft = 0; // compressed bytes not yet in the buffer
 
 // Copies the rest of the buffer to a_pDst, fills the buffer again and copies
 // more of it, a_iSize bytes together. Returns the number of bytes copied.
-TINT RefillAndRead(TFile *a_pFile, void *a_pDst, TINT a_iSize) __asm__("fn_7F18FCB0");
+TINT RefillAndRead(TFile *a_pFile, void *a_pDst, TINT a_iSize);
 TINT RefillAndRead(TFile *a_pFile, void *a_pDst, TINT a_iSize)
 {
     TINT iBuffered = s_pReadEnd - s_pReadPos;
@@ -41,7 +41,7 @@ TINT RefillAndRead(TFile *a_pFile, void *a_pDst, TINT a_iSize)
     return iTotal;
 }
 
-TINT ReadBuffered(TFile *a_pFile, void *a_pDst, TINT a_iSize) __asm__("fn_7F18FDC4");
+TINT ReadBuffered(TFile *a_pFile, void *a_pDst, TINT a_iSize);
 TINT ReadBuffered(TFile *a_pFile, void *a_pDst, TINT a_iSize)
 {
     if (a_iSize > s_pReadEnd - s_pReadPos)
@@ -52,7 +52,7 @@ TINT ReadBuffered(TFile *a_pFile, void *a_pDst, TINT a_iSize)
     return a_iSize;
 }
 
-TINT ReadByte(TFile *a_pFile, TUINT8 *a_pDst) __asm__("fn_7F18FE28");
+TINT ReadByte(TFile *a_pFile, TUINT8 *a_pDst);
 TINT ReadByte(TFile *a_pFile, TUINT8 *a_pDst)
 {
     if (s_pReadPos >= s_pReadEnd)
@@ -79,9 +79,9 @@ TINT TCompress::GetHeader(TFile *a_pFile, Header &a_rHeader)
 
 // Copies a_iSize bytes from a_iOffset bytes back in the output. Returns the
 // bytes read from the file: none.
-TINT CopyFromOutput(TUINT8 *&a_rpDst, TINT a_iSize, TINT a_iOffset) __asm__("fn_7F190148");
+TINT CopyFromOutput(TUINT8 *&a_rpDst, TINT a_iSize, TINT a_iOffset);
 // The same from the file.
-TINT CopyFromFile(TFile *a_pFile, TUINT8 *&a_rpDst, TINT a_iSize) __asm__("fn_7F190180");
+TINT CopyFromFile(TFile *a_pFile, TUINT8 *&a_rpDst, TINT a_iSize);
 
 TINT TCompress::Decompress(TFile *a_pFile, Header *a_pHeader, TUINT8 *a_pBuffer, TUINT32 a_uiSize)
 {

@@ -27,7 +27,7 @@ public:
         return *(TUnk7F0C9FFCItem *)(a_iIndex * sizeof(TUnk7F0C9FFCItem) + (TUINT)pItems);
     }
     // Adds an object, once.
-    void Add(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup) __asm__("fn_7F0C9FFC");
+    void Add(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup);
 };
 
 // Moves the entity by a_rcMove, or as far as it can: the way it went, with

@@ -65,8 +65,8 @@ public:
     virtual ~TViewport();
 
     virtual void BeginSKU() __asm__("fn_7F187498"); // slot 1
-    virtual void EndSKU() __asm__("fn_7F187A50");   // slot 2
-    virtual void ChangeSKU(ChangeEvent *a_pEvent) __asm__("fn_7F187494"); // slot 3
+    virtual void EndSKU();   // slot 2
+    virtual void ChangeSKU(ChangeEvent *a_pEvent); // slot 3
     virtual void Unk05() __asm__("fn_7F187468");    // slot 4
     virtual void Unk06() __asm__("fn_7F187490");    // slot 5
 

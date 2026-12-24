@@ -77,46 +77,46 @@ public:
         AFXCompositionInstance m_oFreeFX;     // 0x1B0
     };
 
-    AGreatCarapace() __asm__("fn_7F0E9064");
+    AGreatCarapace();
     virtual ~AGreatCarapace();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0E9C58");
-    virtual void Create() __asm__("fn_7F0E98C0");
-    virtual void PostCreate() __asm__("fn_7F0E9AE0");
-    virtual void ProcessParams(AEntityParams *a_pParams) __asm__("fn_7F0E9498");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0EBFDC");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EBDA4");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pParams);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
         __asm__("Unk7F0EB68C__14AGreatCarapacePvP15AEntityIOPacket");
     virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F0EBF38");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0EC114");
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0EA6F0__14AGreatCarapace");
-    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0EA158");
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
 
     // A catapult hit a part of the shell, or the head.
-    void OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart) __asm__("fn_7F0EB6F0");
-    void OnHeadHit(ABaseEntity *a_pCatapult) __asm__("fn_7F0EBBA8");
+    void OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart);
+    void OnHeadHit(ABaseEntity *a_pCatapult);
 
 private:
-    void CreateParts(const TCHAR *a_szDebris) __asm__("fn_7F0E9E20");
+    void CreateParts(const TCHAR *a_szDebris);
     // Moves the parts to their bones.
-    void UpdateParts() __asm__("fn_7F0E9FD4");
-    void UpdateState(TFLOAT a_fDeltaTime) __asm__("fn_7F0EA6F4");
+    void UpdateParts();
+    void UpdateState(TFLOAT a_fDeltaTime);
     // Attacks where the player is.
-    void ChooseAttack() __asm__("fn_7F0EB2DC");
+    void ChooseAttack();
     // Hits what is around the attack position.
-    void HitAttackPosition() __asm__("fn_7F0EB420");
+    void HitAttackPosition();
     // Starts the fight again.
-    void Reset() __asm__("fn_7F0EC19C");
+    void Reset();
     TBOOL HasBound() __asm__("Unk7F0EC328__14AGreatCarapace");
     TBOOL IsPlayingFX() __asm__("Unk7F0EC364__14AGreatCarapace");
-    void UpdateBound(TFLOAT a_fDeltaTime) __asm__("fn_7F0EC3AC");
+    void UpdateBound(TFLOAT a_fDeltaTime);
     void Release(Bound *a_pBound) __asm__("Unk7F0EC67C__14AGreatCarapacePQ214AGreatCarapace6TStage");
     Bound *GetFreeBound() __asm__("Unk7F0EC6D0__14AGreatCarapace");
     TBOOL IsBound(ABaseEntity *a_pEntity) __asm__("Unk7F0EC700__14AGreatCarapacei");
     // Binds or hits what the sand blast reaches.
-    void HitSandBlast() __asm__("fn_7F0EC730");
+    void HitSandBlast();
     void Unk7F0ECC64() __asm__("Unk7F0ECC64__14AGreatCarapace");
     void Bind(APlayerEntity *a_pPlayer) TSTRIPPED;
 

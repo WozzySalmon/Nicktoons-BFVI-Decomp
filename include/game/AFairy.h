@@ -81,23 +81,23 @@ public:
         TBOOL m_bUnkC8;             // 0xC8
     };
 
-    AFairy(TFLOAT a_fAngle) __asm__("fn_7F0FCBC0");
+    AFairy(TFLOAT a_fAngle);
     virtual ~AFairy();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0FD10C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Create() __asm__("Unk7F0FCCC8__6AFairy");
-    virtual void OnLeaveState(TINT a_iState) __asm__("fn_7F0FD08C");
-    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0FCDB8");
+    virtual void OnLeaveState(TINT a_iState);
+    virtual void OnEnterState(TINT a_iState);
     virtual TBOOL CanAttack() = 0;
 
     TBOOL IsTumbling() const TSTRIPPED;
     Data *GetFairyData() __asm__("Unk7F0FCDA8__6AFairy");
-    void Decelerate(TFLOAT a_fDeceleration, TFLOAT a_fDeltaTime) __asm__("fn_7F0FD4AC");
-    TVector4 GetOrbitPosition(TFLOAT a_fAngle) __asm__("fn_7F0FD5DC");
+    void Decelerate(TFLOAT a_fDeceleration, TFLOAT a_fDeltaTime);
+    TVector4 GetOrbitPosition(TFLOAT a_fAngle);
     // Towards its place in the orbit; TTRUE when it is there.
-    TBOOL UpdateVelocity(TFLOAT a_fDeltaTime) __asm__("fn_7F0FD720");
-    void Turn(TFLOAT a_fDeltaTime) __asm__("fn_7F0FDC00");
-    void Move(TFLOAT a_fDeltaTime) __asm__("fn_7F0FDEF4");
+    TBOOL UpdateVelocity(TFLOAT a_fDeltaTime);
+    void Turn(TFLOAT a_fDeltaTime);
+    void Move(TFLOAT a_fDeltaTime);
 
     APlayerEntity *m_pPlayer; // 0x120
     TFLOAT m_fAngle;          // 0x124: in the orbit

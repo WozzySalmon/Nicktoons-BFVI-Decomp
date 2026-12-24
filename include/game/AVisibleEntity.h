@@ -9,17 +9,17 @@ class AVisibleEntity : public ABaseEntity {
     TDECLARE_CLASS();
 
 public:
-    AVisibleEntity() __asm__("fn_7F0CBD9C");
+    AVisibleEntity();
     virtual ~AVisibleEntity();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0CC0A4");
-    virtual void OnLODChanging(TINT a_iUnk) __asm__("fn_7F0CC204");
-    virtual void Create() __asm__("fn_7F0CBEE0");
-    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F0CC2B0");
-    virtual AEntityModelComponent *GetModelComponent() __asm__("fn_7F0CC3F0");
-    virtual AEntityPoseController *GetPoseController() __asm__("fn_7F0CC3F8");
-    virtual AEntityStateComponent *GetStateComponent() __asm__("fn_7F0CC400");
-    virtual void PreRenderUpdate() __asm__("fn_7F0CC1B8");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void Create();
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual AEntityModelComponent *GetModelComponent();
+    virtual AEntityPoseController *GetPoseController();
+    virtual AEntityStateComponent *GetStateComponent();
+    virtual void PreRenderUpdate();
     virtual AFXBreakpointComponent *Unk7F0CC408() __asm__("fn_7F0CC408");
     virtual const TCHAR *GetModelName() = 0;
 

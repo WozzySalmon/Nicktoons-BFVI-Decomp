@@ -11,7 +11,7 @@ class APropTeleportBlocker : public AInvisibleEntity {
 public:
     virtual ~APropTeleportBlocker();
 
-    APropTeleportBlocker() __asm__("fn_7F131938");
+    APropTeleportBlocker();
 
     virtual void ProcessParams(AEntityParams *a_pProperties);
 

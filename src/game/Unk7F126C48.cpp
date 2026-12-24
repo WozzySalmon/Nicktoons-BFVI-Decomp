@@ -19,19 +19,19 @@ public:
         STATE_Off = 2,
     };
 
-    APropStamper() __asm__("fn_7F126CB8");
+    APropStamper();
     virtual ~APropStamper();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F126E4C");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F126D80");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F1272F0");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F1273D4");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1271C0");
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F127224");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F12737C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
 
     // Hits the characters in its box.
-    void Stamp() __asm__("fn_7F126F44");
+    void Stamp();
     void Unk7F127220() __asm__("fn_7F127220");
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

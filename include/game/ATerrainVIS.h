@@ -42,7 +42,7 @@ public:
     ATerrainSection() TSTRIPPED;
     virtual ~ATerrainSection();
 
-    void Render() __asm__("fn_7F08E950");
+    void Render();
     void SetCreated(TBOOL a_bCreated);
 
     TBOOL IsFlagSet(TUINT8 a_uiFlag) const TSTRIPPED;

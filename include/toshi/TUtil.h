@@ -57,7 +57,7 @@ public:
     static TLogFile *GetCurrentLogFile();
     // Formats the text, writes it to the current log file and throws it to
     // the log emitter's listeners.
-    static void Log(const TCHAR *a_szFormat, ...) __asm__("fn_7F171C30");
+    static void Log(const TCHAR *a_szFormat, ...);
 
     void CRCInitialise();
     static TUINT32 CRC32(void *a_pBuffer, TUINT32 a_uiLength);

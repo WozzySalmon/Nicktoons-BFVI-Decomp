@@ -68,29 +68,29 @@ public:
         EnemyInfo *m_pInfo; // 0x4
     };
 
-    APropTriggerEnemyGroup() __asm__("fn_7F1294F0");
+    APropTriggerEnemyGroup();
     virtual ~APropTriggerEnemyGroup();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F12996C");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F129680");
-    virtual void PostCreate() __asm__("fn_7F1297A8");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F129F70");
-    virtual TBOOL CanObjectTrigger(TObject *a_pObject) __asm__("fn_7F12A1C0");
-    virtual void Trigger() __asm__("fn_7F12A174");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual TBOOL CanObjectTrigger(TObject *a_pObject);
+    virtual void Trigger();
     // The enemy is gone; it doesn't belong to the group any more.
-    virtual void ReleaseEnemy(AEnemy *a_pEnemy) __asm__("fn_7F129AD8");
+    virtual void ReleaseEnemy(AEnemy *a_pEnemy);
 
-    void AddEnemyInfo(TINT a_iTarget, TINT a_iEnemyType, const TVector4 &a_rcPosition) __asm__("fn_7F129850");
-    void SpawnGroupAllDeadUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F129B50");
+    void AddEnemyInfo(TINT a_iTarget, TINT a_iEnemyType, const TVector4 &a_rcPosition);
+    void SpawnGroupAllDeadUpdate(TFLOAT a_fDeltaTime);
     // Counts the time down: does the next wave come?
-    TBOOL AbleToSpawn(TFLOAT a_fDeltaTime) __asm__("fn_7F129C40");
-    void SpawnEnemyGroup(TFLOAT a_fDeltaTime) __asm__("fn_7F129C78");
-    void SpawnEnemy(SpawnedEnemy &a_rSpawned, EnemyInfo *a_pInfo) __asm__("fn_7F129DA0");
+    TBOOL AbleToSpawn(TFLOAT a_fDeltaTime);
+    void SpawnEnemyGroup(TFLOAT a_fDeltaTime);
+    void SpawnEnemy(SpawnedEnemy &a_rSpawned, EnemyInfo *a_pInfo);
     // The enemy left the group: it comes again.
-    void FlagEnemyAsSuicider(AEnemy *a_pEnemy) __asm__("fn_7F129E4C");
+    void FlagEnemyAsSuicider(AEnemy *a_pEnemy);
     // Tells the entity system how many enemies of each type it needs.
-    void ReserveEnemies() __asm__("fn_7F129EC4");
-    void GetPickupAttribs(TINT &a_riType, TINT &a_riCount) __asm__("fn_7F12A22C");
+    void ReserveEnemies();
+    void GetPickupAttribs(TINT &a_riType, TINT &a_riCount);
     void ReleaseAllEnemies() TSTRIPPED;
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

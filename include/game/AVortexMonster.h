@@ -94,57 +94,57 @@ public:
         TINT m_iUnk4;
     };
 
-    AVortexMonster() __asm__("fn_7F0EE858");
+    AVortexMonster();
     virtual ~AVortexMonster();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0EF8C0");
-    virtual void Create() __asm__("fn_7F0EEB08");
-    virtual void PostCreate() __asm__("fn_7F0EF350");
-    virtual void ProcessParams(AEntityParams *a_pParams) __asm__("fn_7F0EEC3C");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0F13C0");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0F14E4");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F0EF748");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pParams);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // Before GetCollisionObject, as the original writes them out.
     virtual TINT Unk7F0C29AC() { return TTRUE; }
     virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F0F131C");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0F145C");
-    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0F0940");
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
 
     // A ball landed: an enemy comes out.
-    void CreateEnemy(const TVector4 &a_rcPosition) __asm__("fn_7F0F1120");
+    void CreateEnemy(const TVector4 &a_rcPosition);
 
 private:
     // Finds the places it looks at. a_iPath isn't used.
-    void FindLookAts(TINT a_iPath) __asm__("fn_7F0EF4D0");
-    TVector4 GetPointPosition(TINT a_iPoint) __asm__("fn_7F0EF624");
+    void FindLookAts(TINT a_iPath);
+    TVector4 GetPointPosition(TINT a_iPoint);
     // The point's number in the path, or -1.
-    TINT GetPoint(TINT a_iPoint) __asm__("fn_7F0EF6D8");
+    TINT GetPoint(TINT a_iPoint);
     TINT GetNextPoint() TSTRIPPED;
-    void UpdateDeath() __asm__("fn_7F0EFA9C");
-    TBOOL IsMoving() __asm__("fn_7F0EFB98");
-    TBOOL IsStateDone() __asm__("fn_7F0EFBC0");
-    void UpdateThrowPhase(TFLOAT a_fDeltaTime) __asm__("fn_7F0EFC2C");
+    void UpdateDeath();
+    TBOOL IsMoving();
+    TBOOL IsStateDone();
+    void UpdateThrowPhase(TFLOAT a_fDeltaTime);
     // Turns it to between the places of this point and the next.
-    void UpdateLookAt() __asm__("fn_7F0EFD94");
-    void UpdateVomitPhase(TFLOAT a_fDeltaTime) __asm__("fn_7F0F0018");
-    void UpdateFistPhase(TFLOAT a_fDeltaTime) __asm__("fn_7F0F0204");
+    void UpdateLookAt();
+    void UpdateVomitPhase(TFLOAT a_fDeltaTime);
+    void UpdateFistPhase(TFLOAT a_fDeltaTime);
     // Goes to the point that is closest to a player.
-    TINT MoveToPlayer() __asm__("fn_7F0F03A0");
-    void OnPointReached() __asm__("fn_7F0F05C0");
-    void OnPathEnd() __asm__("fn_7F0F06FC");
-    void StartMoving() __asm__("fn_7F0F0848");
-    void UpdateMovement(TFLOAT a_fDeltaTime, TBOOL a_bVomiting) __asm__("fn_7F0F0B80");
-    void ThrowBalls() __asm__("fn_7F0F0D70");
+    TINT MoveToPlayer();
+    void OnPointReached();
+    void OnPathEnd();
+    void StartMoving();
+    void UpdateMovement(TFLOAT a_fDeltaTime, TBOOL a_bVomiting);
+    void ThrowBalls();
     // By how much health is left: 0, 1 or 2.
-    TINT GetHealthStage() __asm__("fn_7F0F1290");
+    TINT GetHealthStage();
     void Unk7F0F1318() __asm__("fn_7F0F1318");
-    void HitFists() __asm__("fn_7F0F1678");
-    TVector4 GetBallTarget(const TVector4 &a_rcPlayer, TINT a_iBall) __asm__("fn_7F0F1A28");
-    void HitVomit() __asm__("fn_7F0F1BE8");
+    void HitFists();
+    TVector4 GetBallTarget(const TVector4 &a_rcPlayer, TINT a_iBall);
+    void HitVomit();
     void Unk7F0F2098() __asm__("fn_7F0F2098");
     // Splits a text at the spaces and commas.
-    void SplitString(const TCHAR *a_szText, StringStack &a_rStrings) __asm__("fn_7F0F209C");
+    void SplitString(const TCHAR *a_szText, StringStack &a_rStrings);
     AVortexMonsterData *GetData() const TSTRIPPED;
 
 public:

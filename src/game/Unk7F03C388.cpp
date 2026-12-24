@@ -68,7 +68,7 @@ public:
 
 class TUnk7F012FF8 {
 public:
-    TUnk7F012FF8() __asm__("fn_7F012FF8");
+    TUnk7F012FF8() __asm__("__16ASimpleVOManager");
 
     TUINT8 m_aUnk[0x20];
 };

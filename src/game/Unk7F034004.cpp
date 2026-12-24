@@ -20,7 +20,7 @@ class ASysMaterialHAL : public ASysMaterial {
     TDECLARE_CLASS();
 
 public:
-    ASysMaterialHAL() __asm__("fn_7F0346F8");
+    ASysMaterialHAL();
     virtual ~ASysMaterialHAL();
     virtual void PreRender();
     virtual void PostRender();
@@ -36,7 +36,7 @@ class ASysMeshHAL : public ASysMesh {
     TDECLARE_CLASS();
 
 public:
-    ASysMeshHAL() __asm__("fn_7F034A64");
+    ASysMeshHAL();
     virtual ~ASysMeshHAL();
     virtual TBOOL Render();
     virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);

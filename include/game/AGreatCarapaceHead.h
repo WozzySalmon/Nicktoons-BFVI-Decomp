@@ -11,17 +11,17 @@ class AGreatCarapaceHead : public ABaseEntity {
     TDECLARE_CLASS();
 
 public:
-    AGreatCarapaceHead() __asm__("fn_7F0EE074");
+    AGreatCarapaceHead();
     virtual ~AGreatCarapaceHead();
 
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0EE530");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0EE29C");
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F0EE484");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0EE668");
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
 
-    void CreateHead(AGreatCarapace *a_pOwner) __asm__("fn_7F0EE1A0");
+    void CreateHead(AGreatCarapace *a_pOwner);
 
 private:
     AGreatCarapace *m_pOwner;   // 0x90

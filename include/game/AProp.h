@@ -18,12 +18,12 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Unk7F0CB0C4__5APropf");
     virtual void Create() __asm__("Unk7F0CAA60__5AProp");
     virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0CAA80");
-    virtual void SetPosition(const TVector4 &a_rcVec) __asm__("fn_7F0CAD70");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0CAF30");
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void SetPosition(const TVector4 &a_rcVec);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual TUnk7F082750 *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
     virtual void SetBBox(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0CAEA8");
+    virtual TVector4 GetBasePosition();
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
     virtual const TCHAR *GetModelName() __asm__("Unk7F0CB464__5AProp");
     // Gives the prop a mesh, the first time.

@@ -14,7 +14,7 @@ public:
     TRandom();
     ~TRandom() {}
 
-    TINT GetInt(TUINT32 a_iUpper) __asm__("fn_7F16ECC4");
+    TINT GetInt(TUINT32 a_iUpper);
 
     void SetSeed(TUINT a_uiSeed)
     {
@@ -69,8 +69,8 @@ public:
         return a_fMax * GetFloat();
     }
 
-    void Isaac() __asm__("fn_7F16ED30");
-    void RandInit() __asm__("fn_7F16EF78");
+    void Isaac();
+    void RandInit();
 
     TUINT32 m_uiSeed;             // 0x0
     TUINT32 m_uiRndCnt;           // 0x4

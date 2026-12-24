@@ -77,8 +77,8 @@ static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
-void fn_7F18BD10(T2GenericDList::Node *a_pNode) __asm__("fn_7F18BD10");
-void fn_7F18BE50(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("fn_7F18BE50");
+void Unlink(T2GenericDList::Node *a_pNode) __asm__("Unlink__16TUnk7F18BD34Node");
+void AddChildTail(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("AddChildTail__12TUnk7F18BD34P12TUnk7F18BD34");
 void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__12TUnk7F06F378");
 void Unk7F04E248();
 
@@ -132,13 +132,13 @@ void AHealthMenuState::OnActivate()
 void AHealthMenuState::OnDeactivate()
 {
     TUnk7F065C84 *pUnk = s_pPicture;
-    fn_7F18BD10(pUnk);
+    Unlink(pUnk);
     pUnk->m_uiUnk0C = 0;
     delete s_pPicture;
     s_pPicture = TNULL;
 
     TUnk7F0703CC *pScreen = s_pText;
-    fn_7F18BD10(pScreen);
+    Unlink(pScreen);
     pScreen->m_uiUnk0C = 0;
     delete s_pText;
     s_pText = TNULL;
@@ -198,7 +198,7 @@ TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
 {
     if (lbl_80135098->Unk7F00AA84() == TTRUE || m_fTimer < 0.0f) {
         TUnk7F0703CC *pText = s_pText;
-        fn_7F18BD10(pText);
+        Unlink(pText);
         pText->m_uiUnk0C = 0;
         return TFALSE;
     }
@@ -214,9 +214,9 @@ void Unk7F04E1B8()
 void Unk7F04E200()
 {
     void *pList = lbl_80135760->m_pUnk4;
-    fn_7F18BE50(pList, s_pPicture);
+    AddChildTail(pList, s_pPicture);
     Unk7F04E248();
-    fn_7F18BE50(pList, s_pText);
+    AddChildTail(pList, s_pText);
 }
 
 void Unk7F04E248()

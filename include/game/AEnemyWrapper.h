@@ -12,14 +12,14 @@ class AEnemyWrapper : public ABaseEntity {
     TDECLARE_CLASS();
 
 public:
-    AEnemyWrapper() __asm__("fn_7F0E7900");
+    AEnemyWrapper();
     virtual ~AEnemyWrapper();
 
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0E79B4");
+    virtual void ProcessParams(AEntityParams *a_pProperties);
 
     // Puts the enemy into the level, with what it drops. With a_pPath it
     // comes from the path's start.
-    AEnemy *SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, TUnk80135554Path *a_pPath) __asm__("fn_7F0E7A64");
+    AEnemy *SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, TUnk80135554Path *a_pPath);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

@@ -20,12 +20,12 @@ public:
         STATE_Deactivating = 4,
     };
 
-    APropSwitchPressure() __asm__("fn_7F1279D4");
+    APropSwitchPressure();
     virtual ~APropSwitchPressure();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F127B78");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F127AA0");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F127CE4");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity) __asm__("fn_7F127E50");
 
     void Unk7F127CE0() __asm__("fn_7F127CE0");

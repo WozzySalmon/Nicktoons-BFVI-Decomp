@@ -15,10 +15,10 @@ public:
     virtual ~TUnk7F18BD34Node();
 
     // Link the node in after (LinkBefore) or before (LinkAfter) a_rNode.
-    void LinkBefore(TUnk7F18BD34Node &a_rNode) __asm__("fn_7F18BCD8");
-    void LinkAfter(TUnk7F18BD34Node &a_rNode) __asm__("fn_7F18BCF4");
+    void LinkBefore(TUnk7F18BD34Node &a_rNode);
+    void LinkAfter(TUnk7F18BD34Node &a_rNode);
     // Takes the node out of its list.
-    void Unlink() __asm__("fn_7F18BD10");
+    void Unlink();
 
     TUnk7F18BD34Node *m_pNext; // 0x0
     TUnk7F18BD34Node *m_pPrev; // 0x4
@@ -36,36 +36,36 @@ public:
     virtual ~TUnk7F18BD34();
 
     // Ticks the children.
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F18BED0");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     // Pushes the element's transform.
-    virtual void PreRender() __asm__("fn_7F18BF44");
+    virtual void PreRender();
     // Draws the children that are visible.
-    virtual void Render() __asm__("fn_7F18C320");
+    virtual void Render();
     // Pops the transform.
-    virtual void PostRender() __asm__("fn_7F18C3F0");
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F18C4A8");
-    virtual TFLOAT GetWidth() __asm__("fn_7F18C750");
-    virtual TFLOAT GetHeight() __asm__("fn_7F18C758");
-    virtual void SetWidth(TFLOAT a_fWidth) __asm__("fn_7F18C740");
-    virtual void SetHeight(TFLOAT a_fHeight) __asm__("fn_7F18C748");
-    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18C4BC");
+    virtual void PostRender();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    virtual TFLOAT GetWidth();
+    virtual TFLOAT GetHeight();
+    virtual void SetWidth(TFLOAT a_fWidth);
+    virtual void SetHeight(TFLOAT a_fHeight);
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // The corners of the element: half the size, negated and not.
-    virtual void GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY) __asm__("fn_7F18C4C8");
-    virtual void GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY) __asm__("fn_7F18C534");
-    virtual void SetColour(TUINT32 a_uiColour) __asm__("fn_7F18C710");
+    virtual void GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY);
+    virtual void GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY);
+    virtual void SetColour(TUINT32 a_uiColour);
     // The colour's last byte, from 0 to 1.
-    virtual void SetAlpha(TFLOAT a_fAlpha) __asm__("fn_7F18C67C");
-    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F18C718");
-    virtual void SetFocus(TBOOL a_bFocused) __asm__("fn_7F18C654");
-    virtual TBOOL IsPointInside(const TFLOAT *a_pfPoint) __asm__("fn_7F18C5A0");
+    virtual void SetAlpha(TFLOAT a_fAlpha);
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual void SetFocus(TBOOL a_bFocused);
+    virtual TBOOL IsPointInside(const TFLOAT *a_pfPoint);
 
     // Tick and Render go through the children backwards from the root's
     // previous node, so AddChildHead's children are drawn below the others.
-    void AddChildHead(TUnk7F18BD34 *a_pChild) __asm__("fn_7F18BE0C");
-    void AddChildTail(TUnk7F18BD34 *a_pChild) __asm__("fn_7F18BE50");
-    TUnk7F18BD34 *GetFirstChild() __asm__("fn_7F18BE94");
-    TUnk7F18BD34 *GetNextChild(TUnk7F18BD34 *a_pChild) __asm__("fn_7F18BEB4");
-    void SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fAngle) __asm__("fn_7F18C42C");
+    void AddChildHead(TUnk7F18BD34 *a_pChild);
+    void AddChildTail(TUnk7F18BD34 *a_pChild);
+    TUnk7F18BD34 *GetFirstChild();
+    TUnk7F18BD34 *GetNextChild(TUnk7F18BD34 *a_pChild);
+    void SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fAngle);
     // Inline functions the original doesn't have in this class's own file:
     // marked TSTRIPPED, or the compiler would write them out there.
     void RemoveSelf() TSTRIPPED;

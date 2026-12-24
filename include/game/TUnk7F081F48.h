@@ -14,7 +14,7 @@ public:
     TUnk7F081F48() __asm__("fn_7F081F48");
     ~TUnk7F081F48();
 
-    void Init(TUnk7F081788 *a_pMeshes, TUnk7F17BC10 *a_pInstance) __asm__("fn_7F081F8C");
+    void Init(TUnk7F081788 *a_pMeshes, TUnk7F17BC10 *a_pInstance);
     TModelCollisionData *Unk7F081F98(TINT a_iMesh) __asm__("fn_7F081F98");
 
     // These pass their arguments on to every mesh (TUnk7F07E208).

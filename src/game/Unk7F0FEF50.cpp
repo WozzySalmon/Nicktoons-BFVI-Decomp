@@ -60,7 +60,6 @@ extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 
 void Unk7F08C204();
 TBOOL Unk7F163754(TINT a_iType);
-TBOOL fn_7F0C1964(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal) __asm__("fn_7F0C1964");
 
 // How it turns, from the settings: while it attacks, else, and in the wind.
 extern ACharEntity::TurnSettings s_oAttackTurnSettings __asm__("lbl_8011F864");
@@ -2293,7 +2292,7 @@ TBOOL APlayerEntity::TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround
         TFLOAT fDistance = fHalfHeight * 2.0f;
         TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vCenter, TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0,
                                                                          a_bOnGround ? 1 : 0x100, 4);
-        if (!fn_7F0C1964(pGround, TVector4::VEC_ZERO))
+        if (!TUnk7F0BE9A4::IsStandableCollisionObject(pGround, TVector4::VEC_ZERO))
             return TFALSE;
         vCenter.y += fDistance;
         bOnWorld = pGround->m_iType == 0;

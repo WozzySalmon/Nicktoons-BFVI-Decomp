@@ -14,26 +14,26 @@ class APropTrigger : public AInvisibleEntity, public TUnk7F0CB7D4 {
     TDECLARE_CLASS();
 
 public:
-    APropTrigger() __asm__("fn_7F128B40");
+    APropTrigger();
     virtual ~APropTrigger();
 
     virtual void Tick(TFLOAT a_fDelta);
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F128C84");
-    virtual void PostCreate() __asm__("fn_7F128DB4");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1290CC");
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT Unk7F0CBD18() __asm__("fn_7F129420");
-    virtual TBOOL CanObjectTrigger(TObject *a_pObject) __asm__("fn_7F129278");
+    virtual TBOOL CanObjectTrigger(TObject *a_pObject);
     // Tells the linked entities, and marks the path points.
-    virtual void Trigger() __asm__("fn_7F128DD8");
+    virtual void Trigger();
     // The opposite.
-    virtual void Untrigger() __asm__("fn_7F128EF8");
+    virtual void Untrigger();
 
     // The packet that it sends, by the number in the level's data.
-    void SetMessageID(TINT a_iMessageID) __asm__("fn_7F128D6C");
-    void Trigger(TINT a_iMessage) __asm__("fn_7F128E28");
-    void ToggleWaypoints() __asm__("fn_7F128E68");
-    void StartDelay(TFLOAT a_fDelay) __asm__("fn_7F129084");
-    void StartDelay(TINT a_iMessage, TFLOAT a_fDelay) __asm__("fn_7F1290A8");
+    void SetMessageID(TINT a_iMessageID);
+    void Trigger(TINT a_iMessage);
+    void ToggleWaypoints();
+    void StartDelay(TFLOAT a_fDelay);
+    void StartDelay(TINT a_iMessage, TFLOAT a_fDelay);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     // A point of a path that it marks.

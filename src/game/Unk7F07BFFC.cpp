@@ -26,8 +26,7 @@ TUnk7F07DB04::TUnk7F07DB04() {}
 TUnk7F07DB04::~TUnk7F07DB04() {}
 
 // Whether a sphere touches a box.
-static TBOOL SphereVsAABB(const TVector4 &a_rcCentre, TFLOAT a_fRadius, const TVector4 &a_rcMin, const TVector4 &a_rcMax)
-    __asm__("fn_7F07C058");
+static TBOOL SphereVsAABB(const TVector4 &a_rcCentre, TFLOAT a_fRadius, const TVector4 &a_rcMin, const TVector4 &a_rcMax);
 static TBOOL SphereVsAABB(const TVector4 &a_rcCentre, TFLOAT a_fRadius, const TVector4 &a_rcMin, const TVector4 &a_rcMax)
 {
     if (a_rcCentre.x + a_fRadius < a_rcMin.x || a_rcCentre.y + a_fRadius < a_rcMin.y ||

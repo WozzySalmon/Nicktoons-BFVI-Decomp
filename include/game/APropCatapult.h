@@ -55,20 +55,20 @@ public:
         TINT m_eType; // 0: fire, or it fired; 5: the player gets in; 6: and out
     };
 
-    APropCatapult() __asm__("fn_7F11C8F8");
+    APropCatapult();
     virtual ~APropCatapult();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F11D220");
-    virtual void PostCreate() __asm__("fn_7F11CF7C");
-    virtual void ProcessParams(AEntityParams *a_pParams) __asm__("fn_7F11CB54");
-    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F11D3C0");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F11D384");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F11D94C");
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F11DFFC");
-    virtual void PreRenderUpdate() __asm__("fn_7F11D89C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pParams);
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual void PreRenderUpdate();
     virtual TBOOL Unk7F0C2990() { return TTRUE; }
     // Throws the player out.
-    virtual void Release() __asm__("fn_7F11DD1C");
+    virtual void Release();
     virtual TFLOAT GetHorizontalRange() { return CatapultData(this)->m_fHorizontalRange; }
     virtual TFLOAT GetHorizontalSpeed() { return CatapultData(this)->m_fHorizontalSpeed; }
     virtual TFLOAT GetVerticalSpeed() { return CatapultData(this)->m_fVerticalSpeed; }
@@ -79,21 +79,21 @@ public:
     virtual TFLOAT GetCollisionRadius() { return CatapultData(this)->m_fCollisionRadius; }
     virtual TFLOAT GetReloadSpeed() { return CatapultData(this)->m_fReloadSpeed; }
     virtual const TCHAR *GetAmmoModel() { return "ALL_coconuke.trb"; } // its string is in every file with this class
-    virtual void UpdateAmmo(TFLOAT a_fDeltaTime) __asm__("fn_7F11D64C");
-    virtual void Fire() __asm__("fn_7F11DBA8");
-    virtual void InitAmmo() __asm__("fn_7F11D1F4");
+    virtual void UpdateAmmo(TFLOAT a_fDeltaTime);
+    virtual void Fire();
+    virtual void InitAmmo();
 
 private:
-    void UpdateAim(TFLOAT a_fDeltaTime) __asm__("fn_7F11D44C");
-    void MoveUser() __asm__("fn_7F11D598");
-    void Explode() __asm__("fn_7F11DE44");
-    void PlayExplosion() __asm__("fn_7F11DF0C");
+    void UpdateAim(TFLOAT a_fDeltaTime);
+    void MoveUser();
+    void Explode();
+    void PlayExplosion();
     // The next one of the ammunition.
-    void NextAmmo() __asm__("fn_7F11E0C4");
+    void NextAmmo();
     // Puts the crosshair where the shot would land.
-    void UpdateCrosshair(TFLOAT a_fDeltaTime) __asm__("fn_7F11E0FC");
+    void UpdateCrosshair(TFLOAT a_fDeltaTime);
     // The button over it.
-    void ShowIcon(TBOOL a_bShow) __asm__("fn_7F11E728");
+    void ShowIcon(TBOOL a_bShow);
 
 public:
     TMatrix44 m_oStartMatrix;       // 0x140

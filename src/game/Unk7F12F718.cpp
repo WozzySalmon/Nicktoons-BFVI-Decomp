@@ -12,19 +12,19 @@ class APropLever : public AProp {
     TDECLARE_CLASS();
 
 public:
-    APropLever() __asm__("fn_7F12F788");
+    APropLever();
     virtual ~APropLever();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F12F8F8");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F12F82C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
     virtual TINT Unk7F0C2990() __asm__("fn_7F12FDF0");
     virtual TINT Unk7F0C2998() __asm__("fn_7F12FDF8");
     virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F12FCDC");
 
-    void Pull() __asm__("fn_7F12F9BC");
+    void Pull();
     // Whether it can be aimed at.
-    void SetTargetable(TBOOL a_bTargetable) __asm__("fn_7F12FCEC");
+    void SetTargetable(TBOOL a_bTargetable);
     // Removed by the linker; their 0.0f and -1.0f are left.
     TFLOAT UnkStripped0() TSTRIPPED;
     TFLOAT UnkStripped() TSTRIPPED;

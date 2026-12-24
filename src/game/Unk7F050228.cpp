@@ -24,7 +24,7 @@
 
 class AArtistMenuState : public ABaseMenuState {
 public:
-    AArtistMenuState() __asm__("fn_7F0551EC");
+    AArtistMenuState() __asm__("__16AArtistMenuState");
 };
 
 class ATestLevelSelectState : public ABaseMenuState {

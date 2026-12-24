@@ -23,19 +23,19 @@ public:
         STATE_Hit = 5,
     };
 
-    APropGenerator() __asm__("fn_7F136800");
+    APropGenerator();
     virtual ~APropGenerator();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1370B0");
-    virtual void PostCreate() __asm__("fn_7F136B7C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("Unk7F136998__14APropGeneratorPv");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F136CCC");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT Unk7F0C29AC() __asm__("fn_7F1374F8");
     virtual TINT Unk7F0C29B4() __asm__("fn_7F1374F0");
-    virtual TBOOL IsIdle() __asm__("fn_7F13750C");
+    virtual TBOOL IsIdle();
 
-    void Fire(const TVector4 &a_rcTarget) __asm__("fn_7F136E4C");
-    void SetState(TINT a_eState) __asm__("fn_7F137350");
+    void Fire(const TVector4 &a_rcTarget);
+    void SetState(TINT a_eState);
     // Whether it works: idle, firing or hit.
     TBOOL IsWorking() const TSTRIPPED;
     TINT GetState() const TSTRIPPED;

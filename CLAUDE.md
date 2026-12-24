@@ -120,6 +120,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 5. **Rename:** Once verified, rename symbols in `config/GU6E78/symbols.txt`
    with `tools/rename.py OLD NEW` (refuses duplicates and entries in
    `config/GU6E78/rejected_renames.tsv`; add wrong names there).
+   `tools/unlabel.py [--apply]` does it for every matched function whose
+   declaration has a name and still a `__asm__("fn_...")` label: the compiler
+   gives the exact mangled name, and the labels go.
    - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
      objdiff stops pairing it), **except** per-unit compiler-generated
      functions (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`),

@@ -3,6 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/APlayerEntity.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "game/APropTrigger.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk80135554.h"
@@ -25,7 +26,6 @@ public:
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
-void fn_7F0C08B0(void *a_pUnk) __asm__("fn_7F0C08B0");
 
 TClass *APropPlayerTeleport::GetClass() const { return &ms_oClass; }
 TObject *APropPlayerTeleport::CreateTObject() { return (TObject *)new APropPlayerTeleport(); }
@@ -61,14 +61,14 @@ void APropPlayerTeleport::Trigger()
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {
             pPlayer->SetPosition(m_avDestinations[0]);
-            fn_7F0C08B0(pPlayer->GetMotor());
+            pPlayer->GetMotor()->StopImmediate();
         }
     }
     if (pSlot2) {
         APlayerEntity *pPlayer = pSlot2->m_pPlayer;
         if (pPlayer) {
             pPlayer->SetPosition(m_avDestinations[1]);
-            fn_7F0C08B0(pPlayer->GetMotor());
+            pPlayer->GetMotor()->StopImmediate();
         }
     }
 }

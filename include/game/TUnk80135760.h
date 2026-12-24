@@ -15,8 +15,8 @@ public:
     TUnk7F18BB70(TUnk80135760 *a_pGUI) __asm__("fn_7F18BB70");
     ~TUnk7F18BB70();
 
-    void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F18BC14");
-    void Render() __asm__("fn_7F18BC34");
+    void Tick(TFLOAT a_fDeltaTime);
+    void Render();
 
     TUnk7F18BD34 m_oElement; // 0x0
 };
@@ -28,13 +28,13 @@ public:
     TUnk80135760() __asm__("fn_7F18B994");
     ~TUnk80135760();
 
-    static TUnk80135760 *CreateSingleton() __asm__("fn_7F18BA48");
-    static void DestroySingleton() __asm__("fn_7F18BA84");
+    static TUnk80135760 *CreateSingleton();
+    static void DestroySingleton();
 
-    void SetRenderer(T2GUIRenderer *a_pRenderer) __asm__("fn_7F18BABC");
+    void SetRenderer(T2GUIRenderer *a_pRenderer);
     T2GUIRenderer *Unk7F18BAC4() const __asm__("fn_7F18BAC4");
-    void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F18BACC");
-    void Render() __asm__("fn_7F18BAF8");
+    void Tick(TFLOAT a_fDeltaTime);
+    void Render();
 
     // The element the others are added to.
     TUnk7F18BD34 *GetRootElement() const { return &m_pRoot->m_oElement; }

@@ -18,20 +18,20 @@ public:
         STATE_Stopped
     };
 
-    APropStamper2() __asm__("fn_7F131B6C");
+    APropStamper2();
     virtual ~APropStamper2();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F132134");
-    virtual void OnLODChanging(TINT a_iLOD) __asm__("fn_7F132E40");
-    virtual void PostCreate() __asm__("fn_7F131E9C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pParams);
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1325E8");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
 private:
-    void HitEntities() __asm__("fn_7F132640");
-    void UpdateSound() __asm__("fn_7F132E98");
-    void PlaySound(TINT a_iSound) __asm__("fn_7F132EE8");
-    void SetSoundEnabled(TBOOL a_bEnabled) __asm__("fn_7F132F74");
-    void StopSound() __asm__("fn_7F132FB8");
+    void HitEntities();
+    void UpdateSound();
+    void PlaySound(TINT a_iSound);
+    void SetSoundEnabled(TBOOL a_bEnabled);
+    void StopSound();
     void Unk7F133000() __asm__("fn_7F133000");
 
 public:

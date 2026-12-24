@@ -12,9 +12,9 @@ public:
     TUnk80135548() __asm__("fn_7F0C91E0");
     ~TUnk80135548();
 
-    void Add(TUnk7F0BE9A4 *a_pMotor) __asm__("fn_7F0C924C");
-    void Remove(TUnk7F0BE9A4 *a_pMotor) __asm__("fn_7F0C92B4");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0C93B8");
+    void Add(TUnk7F0BE9A4 *a_pMotor);
+    void Remove(TUnk7F0BE9A4 *a_pMotor);
+    void Update(TFLOAT a_fDeltaTime);
 
     static TUnk80135548 *ms_pSingleton __asm__("lbl_80135548");
 

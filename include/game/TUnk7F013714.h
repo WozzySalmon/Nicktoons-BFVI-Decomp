@@ -27,14 +27,14 @@ public:
     virtual ~TUnk7F013714();
 
     // Starts loading the file.
-    void Load() __asm__("fn_7F0137D4");
+    void Load();
     // Whether it has loaded; it then takes the data over.
-    TBOOL IsLoaded() __asm__("fn_7F013870");
-    void Unload() __asm__("fn_7F013900");
+    TBOOL IsLoaded();
+    void Unload();
     // The name of the sound for the debris a_szName, or "".
-    const TCHAR *GetSound(const TCHAR *a_szName) __asm__("fn_7F013948");
-    void CreateTable() __asm__("fn_7F0139CC");
-    static TBOOL CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize) __asm__("fn_7F013A68");
+    const TCHAR *GetSound(const TCHAR *a_szName);
+    void CreateTable();
+    static TBOOL CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize);
 
     static TUnk7F013714 *ms_pSingleton __asm__("lbl_801350C8");
 

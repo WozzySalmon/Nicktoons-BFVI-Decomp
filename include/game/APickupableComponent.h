@@ -37,22 +37,22 @@ public:
         TVector4 m_vDirection; // 0x10
     };
 
-    APickupableComponent(ABaseEntity *a_pOwner, TINT a_iDamage, TINT a_iRecoil, TFLOAT a_fRadius) __asm__("fn_7F11B5E0");
+    APickupableComponent(ABaseEntity *a_pOwner, TINT a_iDamage, TINT a_iRecoil, TFLOAT a_fRadius);
     virtual ~APickupableComponent();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F11B9C4");
-    virtual void ResetComponent() __asm__("fn_7F11B7A8");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F11B7C4");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ResetComponent();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
-    static void LoadData() __asm__("fn_7F11B6B0");
-    static void UnloadData() __asm__("fn_7F11B76C");
+    static void LoadData();
+    static void UnloadData();
 
     TBOOL IsThrown() const TSTRIPPED;
     TBOOL IsInUse() const TSTRIPPED;
 
 private:
-    void UpdatePosition(TFLOAT a_fDeltaTime) __asm__("fn_7F11BA60");
-    void UpdateOrientation(TFLOAT a_fDeltaTime) __asm__("fn_7F11BD1C");
-    void DamageNearbyEntities(TVector4 a_vDirection) __asm__("fn_7F11BDE0");
+    void UpdatePosition(TFLOAT a_fDeltaTime);
+    void UpdateOrientation(TFLOAT a_fDeltaTime);
+    void DamageNearbyEntities(TVector4 a_vDirection);
 
     static TTRB *sm_pTRB __asm__("lbl_80136978");
     static Data *sm_pData __asm__("lbl_8013697C");

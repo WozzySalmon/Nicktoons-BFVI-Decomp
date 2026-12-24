@@ -50,44 +50,44 @@ public:
         NUM_TIP_STATES
     };
 
-    ASavageCabbageTentacle(ASavageCabbage *a_pOwner = TNULL) __asm__("fn_7F0F82A4");
+    ASavageCabbageTentacle(ASavageCabbage *a_pOwner = TNULL);
     virtual ~ASavageCabbageTentacle();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0F91CC");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void SetVisible(TBOOL a_bVisible) __asm__("Unk7F0F90C0__22ASavageCabbageTentacleb");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0F8EF4");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0F8CC4");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F0F8B9C");
-    virtual void PreRenderUpdate() __asm__("fn_7F0F913C");
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void PreRenderUpdate();
     virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F0F8E54");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0F9038");
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
     virtual TINT Unk7F0C29AC() { return m_iLargeTipState == TIP_Attack; }
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F94F8__22ASavageCabbageTentacle");
-    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0F9464");
+    virtual void OnEnterState(TINT a_iState);
     // Makes it, with a number of small tips.
-    virtual void CreateTentacle(TINT a_iNumSmallTips) __asm__("fn_7F0F85DC");
+    virtual void CreateTentacle(TINT a_iNumSmallTips);
 
     // Moves it with the cabbage's roots.
     void SetTransform(const TMatrix44 &a_rcMatrix) __asm__("Unk7F0F91A8__22ASavageCabbageTentacle");
     // Attacks a player after a_fDelay.
     void Attack(TUnk7F10E30CEntry *a_pTarget, TFLOAT a_fDelay) __asm__("Unk7F0F92D8__22ASavageCabbageTentaclePvf");
     // Grows back.
-    void Recover() __asm__("fn_7F0F931C");
+    void Recover();
     TBOOL IsAttacking() const __asm__("Unk7F0FB8D0__C22ASavageCabbageTentacle");
 
 private:
-    void UpdateState(TFLOAT a_fDeltaTime) __asm__("fn_7F0F94FC");
+    void UpdateState(TFLOAT a_fDeltaTime);
     // Where the player will be.
-    TVector4 PredictTarget(TFLOAT a_fDeltaTime) __asm__("fn_7F0F98A0");
-    void StartSmallTip() __asm__("fn_7F0F9F88");
-    void StartLargeTip() __asm__("fn_7F0FA2A0");
-    void UpdateSmallTips(TFLOAT a_fDeltaTime) __asm__("fn_7F0FA560");
-    void UpdateLargeTip(TFLOAT a_fDeltaTime) __asm__("fn_7F0FA794");
-    void CheckSmallTipHits(TINT a_iTip) __asm__("fn_7F0FAA74");
-    void CheckLargeTipHits() __asm__("fn_7F0FACD4");
-    TBOOL IsLargeTipTouched() __asm__("fn_7F0FAF2C");
-    void PlaceLargeShadow(const TVector4 &a_rcPosition) __asm__("fn_7F0FB134");
-    void PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcPosition) __asm__("fn_7F0FB4C8");
+    TVector4 PredictTarget(TFLOAT a_fDeltaTime);
+    void StartSmallTip();
+    void StartLargeTip();
+    void UpdateSmallTips(TFLOAT a_fDeltaTime);
+    void UpdateLargeTip(TFLOAT a_fDeltaTime);
+    void CheckSmallTipHits(TINT a_iTip);
+    void CheckLargeTipHits();
+    TBOOL IsLargeTipTouched();
+    void PlaceLargeShadow(const TVector4 &a_rcPosition);
+    void PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcPosition);
     TINT GetFreeSmallTip() const __asm__("Unk7F0FB878__C22ASavageCabbageTentacle");
 
 public:

@@ -14,20 +14,20 @@ class APropTriggerConstantEnemy : public APropTriggerEnemyGroup {
 public:
     enum { MAX_PATHS = 10 };
 
-    APropTriggerConstantEnemy() __asm__("fn_7F1375E8");
+    APropTriggerConstantEnemy();
     virtual ~APropTriggerConstantEnemy();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1378A8");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F13767C");
-    virtual void PostCreate() __asm__("fn_7F1376F8");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F137C68");
-    virtual void Trigger() __asm__("fn_7F137D2C");
-    virtual void ReleaseEnemy(AEnemy *a_pEnemy) __asm__("fn_7F137B84");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void PostCreate();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void Trigger();
+    virtual void ReleaseEnemy(AEnemy *a_pEnemy);
 
     // A path that wasn't used since all of them were used.
-    TUnk80135554Path *PickPath() __asm__("fn_7F137A78");
+    TUnk80135554Path *PickPath();
     // The generator's ooze has landed there.
-    void OnLanded(const TVector4 &a_rcPosition) __asm__("fn_7F137BBC");
+    void OnLanded(const TVector4 &a_rcPosition);
     TINT GetEnemyType(TINT a_iEnemy) TSTRIPPED;
     // Which kind of enemies these are, or -1 for several.
     TINT GetEnemyKind() TSTRIPPED;

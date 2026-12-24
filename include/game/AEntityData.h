@@ -28,20 +28,20 @@ public:
         Entry *m_pEntries;
     };
 
-    AEntityData() __asm__("fn_7F0C4BA0");
+    AEntityData();
     ~AEntityData();
 
-    void Load(const TCHAR *a_szPath) __asm__("fn_7F0C4C50");
-    void Unload() __asm__("fn_7F0C4E5C");
+    void Load(const TCHAR *a_szPath);
+    void Unload();
     // The type with this name; a path's folders are left out.
-    Entry *Find(const TCHAR *a_szName) __asm__("fn_7F0C4F40");
+    Entry *Find(const TCHAR *a_szName);
     TTRB *Unk7F0C4FF8(const TCHAR *a_szName);
     TTRB *GetFXBreakpointData(const TCHAR *a_szName);
     TTRB *GetPoseMapData(const TCHAR *a_szName);
     TTRB *Unk7F0C5064(const TCHAR *a_szName);
     TTRB *GetStateData(const TCHAR *a_szName);
 
-    static TTRB *LoadFile(const TCHAR *a_szName) __asm__("fn_7F0C4BE8");
+    static TTRB *LoadFile(const TCHAR *a_szName);
 
     static AEntityData *ms_pSingleton __asm__("lbl_80135528");
 

@@ -25,21 +25,21 @@ class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
     TDECLARE_CLASS();
 
 public:
-    ABaseEntity() __asm__("fn_7F0C1E34");
+    ABaseEntity();
     virtual ~ABaseEntity();
 
-    virtual void Tick(TFLOAT a_fValue) __asm__("fn_7F0C210C");
+    virtual void Tick(TFLOAT a_fValue);
     virtual void OnLODChanging(TINT a_iUnk) __asm__("OnLODChanging__11ABaseEntityi");
-    virtual void Create() __asm__("fn_7F0C211C");
+    virtual void Create();
     virtual void PostCreate() __asm__("PostCreate__11ABaseEntity");
     virtual void Destroy() __asm__("Destroy__11ABaseEntity");
     virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0C23A4");
-    virtual TFLOAT GetAnimationSpeed() __asm__("fn_7F0C27FC");
-    virtual void SetVisible(TBOOL a_bValue) __asm__("fn_7F0C2808");
-    virtual void SetPosition(const TVector4 &a_rVec) __asm__("fn_7F0C2838");
-    virtual void SetFacing(const TVector4 &a_rcFacing) __asm__("fn_7F0C2870");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0C289C");
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual TFLOAT GetAnimationSpeed();
+    virtual void SetVisible(TBOOL a_bValue);
+    virtual void SetPosition(const TVector4 &a_rVec);
+    virtual void SetFacing(const TVector4 &a_rcFacing);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     // The entity's components: its model, ...
     virtual AEntityModelComponent *GetModelComponent() __asm__("GetModelComponent__11ABaseEntity");
     virtual AEntityPoseController *GetPoseController() __asm__("GetPoseController__11ABaseEntity");
@@ -47,14 +47,14 @@ public:
     virtual APathfindingComponent *GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
     virtual AEntityStateComponent *GetStateComponent() __asm__("GetStateComponent__11ABaseEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C293C");
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
     virtual void OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal);
     virtual void PreRenderUpdate() __asm__("PreRenderUpdate__11ABaseEntity");
     virtual TUnk7F082750 *GetCollisionObject() __asm__("GetCollisionObject__11ABaseEntity");
-    virtual TFLOAT GetStepUpHeight() __asm__("fn_7F0C297C");
+    virtual TFLOAT GetStepUpHeight();
     virtual TINT HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void SetBBox(TVector4 a_oVec) __asm__("fn_7F0C2284");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0C29C4");
+    virtual void SetBBox(TVector4 a_oVec);
+    virtual TVector4 GetBasePosition();
     virtual TINT Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
     virtual TINT Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
     virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
@@ -93,7 +93,7 @@ public:
     };
     typedef T2Map<TString8, TINT, NameComparator> NameMap;
 
-    void SetState(TINT a_iState) __asm__("fn_7F0C2090");
+    void SetState(TINT a_iState);
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
     // Whether the state's animations have ended.
     TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");

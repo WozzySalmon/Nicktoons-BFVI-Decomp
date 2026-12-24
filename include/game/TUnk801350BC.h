@@ -51,14 +51,14 @@ public:
     TUnk801350BC() __asm__("fn_7F011A28");
     ~TUnk801350BC();
 
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F011AFC");
+    void Update(TFLOAT a_fDeltaTime);
     // Whether the command still has something to do: pausing the paused music
     // hasn't, nor has resuming music that plays.
     TBOOL Unk7F011D2C(TUnk801350BCCommand *a_pCommand) __asm__("fn_7F011D2C");
     // Holds the queue, or lets it go on.
     void Unk7F011DE4(TBOOL a_bHold) __asm__("fn_7F011DE4");
     // Queues a command (on the second list while the queue is held).
-    void QueueCommand(TUnk801350BCCommand *a_pCommand) __asm__("fn_7F011E7C");
+    void QueueCommand(TUnk801350BCCommand *a_pCommand);
     // Deletes every queued command and the current one.
     void Unk7F011EB8() __asm__("fn_7F011EB8");
     // Plays a track, with a fade in of a_fUnk1. When it has ended it starts
@@ -70,14 +70,14 @@ public:
     // Pauses (or resumes) the music with a fade.
     void Unk7F0121C8(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3) __asm__("fn_7F0121C8");
     TBOOL Unk7F012320(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_bPause) __asm__("fn_7F012320");
-    TBOOL IsPaused() __asm__("fn_7F01246C");
-    void Stop() __asm__("fn_7F0124D8");
+    TBOOL IsPaused();
+    void Stop();
     void Play(TINT a_iTrack) __asm__("Unk7F01252C__12TUnk801350BCi");
-    TFLOAT GetGroupVolume() __asm__("fn_7F012578");
-    void SetVolume(TFLOAT a_fVolume) __asm__("fn_7F01259C");
-    TBOOL IsPlaying() __asm__("fn_7F0125FC");
-    void SetPaused(TBOOL a_bPause) __asm__("fn_7F012614");
-    void PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F012690");
+    TFLOAT GetGroupVolume();
+    void SetVolume(TFLOAT a_fVolume);
+    TBOOL IsPlaying();
+    void SetPaused(TBOOL a_bPause);
+    void PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
     // Keeps which track plays (if a_bOnlyTrack, only if it is a_iTrack).
     void Unk7F0126E8(TBOOL a_bOnlyTrack, TINT a_iTrack) __asm__("fn_7F0126E8");
     // Plays the track that Unk7F0126E8 kept.

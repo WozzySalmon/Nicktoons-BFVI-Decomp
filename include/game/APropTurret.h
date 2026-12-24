@@ -33,33 +33,33 @@ public:
         NUM_MISSILES
     };
 
-    APropTurret() __asm__("fn_7F12A714");
+    APropTurret();
     virtual ~APropTurret();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F12AC48");
-    virtual void PostCreate() __asm__("fn_7F12AB28");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pParams) __asm__("Unk7F12A8CC__11APropTurretP13AEntityParams");
-    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F12BF5C");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F12B3F8");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F12B760");
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F12C0F4");
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
     virtual TINT Unk7F0C29AC() { return TTRUE; }
 
     // Puts it back as at the start.
-    void Reset() __asm__("fn_7F12C008");
+    void Reset();
 
 private:
-    void UpdateState(TFLOAT a_fDeltaTime) __asm__("fn_7F12AD44");
+    void UpdateState(TFLOAT a_fDeltaTime);
     // Whether it sees a player.
-    TBOOL FindTarget() __asm__("fn_7F12B050");
-    void SetState(TINT a_iState) __asm__("fn_7F12B270");
-    void Shoot(const TVector4 &a_rcPosition) __asm__("fn_7F12B464");
-    void UpdateAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F12B790");
-    void Hide() __asm__("fn_7F12B9A8");
-    void Turn(TFLOAT a_fDeltaTime) __asm__("fn_7F12BA5C");
-    void PlayTurnAnimation(TFLOAT a_fAngle, const ACharEntity::TurnSettings &a_rcSettings) __asm__("fn_7F12BD1C");
-    void UpdateDirection() __asm__("fn_7F12BE48");
+    TBOOL FindTarget();
+    void SetState(TINT a_iState);
+    void Shoot(const TVector4 &a_rcPosition);
+    void UpdateAnimation(TFLOAT a_fDeltaTime);
+    void Hide();
+    void Turn(TFLOAT a_fDeltaTime);
+    void PlayTurnAnimation(TFLOAT a_fAngle, const ACharEntity::TurnSettings &a_rcSettings);
+    void UpdateDirection();
     // Of its state.
-    TFLOAT GetAnimationLength() __asm__("fn_7F12BF00");
+    TFLOAT GetAnimationLength();
 
 public:
     TINT m_iState;              // 0x140

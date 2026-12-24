@@ -21,8 +21,8 @@ public:
     void DestroyTaskRecurse(TTask *a_pTask);
     void DestroyDyingTasks(TTask *a_pTask);
     void DeleteTask(TTask *a_pTask);
-    void DeleteTaskRecurse(TTask *a_pTask) __asm__("fn_7F16F6C8");
-    void DeleteTaskAtomic(TTask *a_pTask) __asm__("fn_7F16F724");
+    void DeleteTaskRecurse(TTask *a_pTask);
+    void DeleteTaskAtomic(TTask *a_pTask);
 
     // Stripped from the game; only their float constants are left in the
     // unit's .rodata (0.005f, 0.25f; 0.0f, 100.0f; 0.005f), after Update's.

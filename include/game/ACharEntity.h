@@ -51,17 +51,17 @@ public:
         Recoil m_aRecoils[4]; // 0x10: recoils 2 to 5
     };
 
-    ACharEntity() __asm__("fn_7F0C2AA8");
+    ACharEntity();
     virtual ~ACharEntity();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0C30D4");
-    virtual void OnLODChanging(TINT a_iLOD) __asm__("fn_7F0C4788");
-    virtual void Create() __asm__("fn_7F0C2C60");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0C4280");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void Create();
+    virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual APathfindingComponent *GetPathfinding() __asm__("Unk7F0C4A00__11ACharEntity");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F0C3324");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // The push on something that touches it (OpenToshi's GetReactionForce).
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) __asm__("fn_7F0C457C");
+    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
     virtual TUnk7F082750 *GetCollisionObject() __asm__("Unk7F0C4A08__11ACharEntity");
     // How high it can step up.
     virtual TFLOAT GetStepUpHeight() __asm__("Unk7F0C4A10__11ACharEntity");
@@ -81,23 +81,23 @@ public:
     virtual TINT GetMaxLife() __asm__("Unk7F0C4A54__11ACharEntity");
     virtual TBOOL IsDead() __asm__("Unk7F0C4A5C__11ACharEntity");
     // Is thrown back by a hit of this kind.
-    virtual void ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection) __asm__("fn_7F0C431C");
+    virtual void ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection);
     virtual void OnRecoil(TINT a_iRecoil) __asm__("Unk7F0C4A74__11ACharEntity");
     virtual void CreateBehaviour() = 0;
     virtual void CreateSchedule() = 0;
-    virtual void InitialiseComponents() __asm__("fn_7F0C2F78");
+    virtual void InitialiseComponents();
     // Hits what is in front of it with a_iMessage: within a_fRadius of the
     // point a_fForward ahead, and in front of its facing turned by a_fAngle.
     // Returns how many things it hit.
     virtual TINT CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_iAttackType, TFLOAT a_fMinDot, TFLOAT a_fRadius,
-                                     TFLOAT a_fHeight, TFLOAT a_fForward, TINT a_iDamage, TINT a_iRecoil) __asm__("fn_7F0C3440");
+                                     TFLOAT a_fHeight, TFLOAT a_fForward, TINT a_iDamage, TINT a_iRecoil);
     // Whether its melee attacks hit this one.
     virtual TBOOL CanHit(ABaseEntity *a_pEntity) __asm__("Unk7F0C4A78__11ACharEntity");
-    virtual void UpdateComponents(TFLOAT a_fDeltaTime) __asm__("fn_7F0C3174");
-    virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime) __asm__("fn_7F0C3C5C");
-    virtual void UpdateFacing(TFLOAT a_fDeltaTime) __asm__("fn_7F0C3EA4");
-    virtual TVector4 GetDesiredFacing() __asm__("fn_7F0C3F20");
-    virtual const TurnSettings *GetTurnSettings() __asm__("fn_7F0C3F50");
+    virtual void UpdateComponents(TFLOAT a_fDeltaTime);
+    virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime);
+    virtual void UpdateFacing(TFLOAT a_fDeltaTime);
+    virtual TVector4 GetDesiredFacing();
+    virtual const TurnSettings *GetTurnSettings();
     virtual TBOOL UpdateKnock(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4A80__11ACharEntity");
     virtual TFLOAT GetRecoilFactor() __asm__("Unk7F0C4A88__11ACharEntity");
     virtual void AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage) __asm__("Unk7F0C4A94__11ACharEntity");
@@ -111,34 +111,34 @@ public:
     virtual TBOOL UpdateMoveState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AB4__11ACharEntity");
     virtual void InitAttackState() __asm__("Unk7F0C4ABC__11ACharEntity");
     virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AC0__11ACharEntity");
-    virtual void InitRecoilState() __asm__("fn_7F0C3380");
-    virtual TBOOL UpdateRecoilState(TFLOAT a_fDeltaTime) __asm__("fn_7F0C33BC");
+    virtual void InitRecoilState();
+    virtual TBOOL UpdateRecoilState(TFLOAT a_fDeltaTime);
     virtual void InitBlockState() __asm__("Unk7F0C4AC8__11ACharEntity");
     virtual TBOOL UpdateBlockState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4ACC__11ACharEntity");
     virtual void InitDeathState() __asm__("Unk7F0C4AD4__11ACharEntity");
     virtual TBOOL UpdateDeathState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AD8__11ACharEntity");
 
     // Load and free ms_pEntityData.
-    static void InitialiseStatic() __asm__("fn_7F0C2D94");
-    static void DeinitialiseStatic() __asm__("fn_7F0C2E50");
+    static void InitialiseStatic();
+    static void DeinitialiseStatic();
 
-    void AddComponents() __asm__("fn_7F0C2E94");
+    void AddComponents();
     // Being hit: the kind and the direction (made level and normalised).
-    void SetRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection) __asm__("fn_7F0C33F0");
-    void UpdateStatesForTask(TFLOAT a_fDeltaTime) __asm__("fn_7F0C3C00");
-    void StartInvalidTask() __asm__("fn_7F0C3D70");
+    void SetRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection);
+    void UpdateStatesForTask(TFLOAT a_fDeltaTime);
+    void StartInvalidTask();
     // Turns it towards a_rcTarget as a_rcSettings allow.
-    void TurnToFace(TFLOAT a_fDeltaTime, const TVector4 &a_rcTarget, const TurnSettings &a_rcSettings) __asm__("fn_7F0C3FE0");
-    TVector4 GetEyePosition() __asm__("fn_7F0C4204");
-    TBOOL CanOccupyPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0C4644");
+    void TurnToFace(TFLOAT a_fDeltaTime, const TVector4 &a_rcTarget, const TurnSettings &a_rcSettings);
+    TVector4 GetEyePosition();
+    TBOOL CanOccupyPosition(const TVector4 &a_rcPosition);
     // Whether the state's sounds or animations have ended.
     TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
     // The path finding's flags.
-    void SetCanWalk(TBOOL a_bCanWalk) __asm__("fn_7F0C4854");
-    void SetCanJump(TBOOL a_bCanJump) __asm__("fn_7F0C4880");
-    void SetCanDoubleJump(TBOOL a_bCanDoubleJump) __asm__("fn_7F0C48AC");
-    void SetFlag10(TBOOL a_bUnk) __asm__("fn_7F0C48D8");
-    void SetUseNetwork(TBOOL a_bUseNetwork) __asm__("fn_7F0C4904");
+    void SetCanWalk(TBOOL a_bCanWalk);
+    void SetCanJump(TBOOL a_bCanJump);
+    void SetCanDoubleJump(TBOOL a_bCanDoubleJump);
+    void SetFlag10(TBOOL a_bUnk);
+    void SetUseNetwork(TBOOL a_bUseNetwork);
 
     // Whether the states of this AI task have ended.
     TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;

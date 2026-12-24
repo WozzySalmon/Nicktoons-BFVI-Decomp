@@ -86,9 +86,9 @@ public:
         TFLOAT m_fDistance;  // 0x24
     };
 
-    AGameCamera() __asm__("fn_7F02A7A8");
+    AGameCamera();
     virtual ~AGameCamera();
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F02B068");
+    virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Unk7F029BF0(TBOOL a_bEnabled) { m_bEnabled = a_bEnabled; }
     virtual TBOOL Unk7F029BF4() { return m_bEnabled; }
 

@@ -27,24 +27,24 @@ public:
 
     AEnemySchedule(ABaseEntity *a_pEntity);
     virtual ~AEnemySchedule();
-    virtual TUINT32 IsEnabled() const __asm__("fn_7F0D4328"); // OpenToshi's IsEnabled
-    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule) __asm__("fn_7F0D429C");
-    virtual TBOOL StartSchedule(TINT a_eSchedule) __asm__("fn_7F0D41F4");
+    virtual TUINT32 IsEnabled() const; // OpenToshi's IsEnabled
+    virtual TScheduleEntry *TranslateSchedule(TINT a_eSchedule);
+    virtual TBOOL StartSchedule(TINT a_eSchedule);
     virtual TBOOL StartTask(TINT a_eTask) __asm__("fn_7F0D2F14");
-    virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime) __asm__("fn_7F0D3638");
-    virtual void OnTaskFailed(TINT a_eTask) __asm__("fn_7F0D3E94");
-    virtual void OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance) __asm__("fn_7F0D3F6C");
-    virtual TFLOAT GetAttackRecoverTime() __asm__("fn_7F0D41C4");
-    virtual TFLOAT GetGotoAttackTimeLimit() __asm__("fn_7F0D41D4");
-    virtual TFLOAT GetGotoAttackTimeUpdate() __asm__("fn_7F0D41E4");
-    virtual void HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rcGoal) __asm__("fn_7F0D4188");
+    virtual void UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime);
+    virtual void OnTaskFailed(TINT a_eTask);
+    virtual void OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance);
+    virtual TFLOAT GetAttackRecoverTime();
+    virtual TFLOAT GetGotoAttackTimeLimit();
+    virtual TFLOAT GetGotoAttackTimeUpdate();
+    virtual void HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rcGoal);
 
-    static void InitialiseStatic() __asm__("fn_7F0D2D08");
+    static void InitialiseStatic();
 
     // Whether a path is still being built for the task; starts the task's
     // states once it is there.
-    TBOOL HasPathBuildJob(TINT a_eTask) __asm__("fn_7F0D4060");
-    AEnemy *GetEnemy() const __asm__("fn_7F0D41BC");
+    TBOOL HasPathBuildJob(TINT a_eTask);
+    AEnemy *GetEnemy() const;
 
     static const TScheduleTask ms_aSpawn[];
     static const TScheduleTask ms_aStationaryAttack[];

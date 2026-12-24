@@ -52,7 +52,7 @@ public:
     virtual ~ASpriteShader();
 
     virtual void OnDestroy();
-    virtual TBOOL Create() __asm__("fn_7F035038");
+    virtual TBOOL Create();
 
     virtual TMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual ASpriteMesh *CreateMesh(TINT a_iUnk) = 0;
@@ -95,7 +95,7 @@ public:
     virtual void Unk7F036BAC() = 0;
 
     virtual void BeginMeshGeneration();
-    virtual void EndMeshGeneration() __asm__("fn_7F036258");
+    virtual void EndMeshGeneration();
     virtual const TCHAR *GetShaderPrefix() { return ""; }
 
     void Unk7F036010(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ) __asm__("fn_7F036010");

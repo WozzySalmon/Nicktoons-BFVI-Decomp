@@ -11,19 +11,19 @@ class TUnk7F18DF4C : public TUnk7F18BD34 {
 public:
     TUnk7F18DF4C() __asm__("fn_7F18DF4C");
     virtual ~TUnk7F18DF4C();
-    virtual void Render() __asm__("fn_7F18E280");
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F18E044");
-    virtual TFLOAT GetWidth() __asm__("fn_7F18E0E0");
-    virtual TFLOAT GetHeight() __asm__("fn_7F18E120");
-    virtual void SetWidth(TFLOAT a_fWidth) __asm__("fn_7F18E2BC");
-    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18E2B8");
+    virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    virtual TFLOAT GetWidth();
+    virtual TFLOAT GetHeight();
+    virtual void SetWidth(TFLOAT a_fWidth);
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
 
-    void SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth) __asm__("fn_7F18DFF8");
+    void SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth);
     void SetFont(T2GUIFont *a_pFont) TSTRIPPED;
     // With a_bFixed the size is the one given; else only the width is, and the
     // height is worked out.
-    void SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18E014");
-    TFLOAT GetLineHeight() __asm__("fn_7F18E160");
+    void SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeight);
+    TFLOAT GetLineHeight();
     // Draws the text, and first its shadow if it has one.
     void Unk7F18E198(T2GUIFont::CharCallback a_fnCallback) __asm__("fn_7F18E198");
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;

@@ -41,24 +41,24 @@ public:
         TFLOAT m_fForgetTime;  // 0x8
     };
 
-    APropDeathZone() __asm__("fn_7F11F3D0");
+    APropDeathZone();
     virtual ~APropDeathZone();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F11FA34");
-    virtual void PostCreate() __asm__("fn_7F11F5AC");
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F11F4A0");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F11F6E8");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
     // The two states of a victim.
-    void UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime) __asm__("fn_7F11FB28");
-    void UpdateRespawned(Victim *a_pVictim, TFLOAT a_fDeltaTime) __asm__("fn_7F11FE2C");
-    void FreeVictims() __asm__("fn_7F11FE88");
+    void UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime);
+    void UpdateRespawned(Victim *a_pVictim, TFLOAT a_fDeltaTime);
+    void FreeVictims();
     TBOOL IsZoneFlag(TUINT a_uiFlag) const TSTRIPPED;
     void SetActive(TBOOL a_bActive) TSTRIPPED;
 
     // Makes the first free victims, and frees them.
-    static void CreateVictims() __asm__("fn_7F11FED8");
-    static void DeleteVictims() __asm__("fn_7F11FF30");
+    static void CreateVictims();
+    static void DeleteVictims();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     static T2DList<Victim> ms_oFreeVictims __asm__("lbl_801362C4");

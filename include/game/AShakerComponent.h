@@ -30,13 +30,13 @@ public:
         TFLOAT m_fAngle;
     };
 
-    AShakerComponent(ABaseEntity *a_pEntity) __asm__("fn_7F11C058");
+    AShakerComponent(ABaseEntity *a_pEntity);
     virtual ~AShakerComponent();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F11C548"); // OpenToshi's Tick
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F11C204");
+    virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
-    static void LoadData() __asm__("fn_7F11C0FC");
-    static void UnloadData() __asm__("fn_7F11C1B8");
+    static void LoadData();
+    static void UnloadData();
 
     // Ends the swing and the bounce.
     void Stop();
@@ -48,7 +48,7 @@ private:
     // Whether it still shakes.
     TBOOL IsShaking() const TSTRIPPED;
     // Which axis the direction is closest to: 0 +X, 1 -X, 2 -Z, 3 +Z.
-    TINT GetDirection(TVector4 a_vDirection) __asm__("fn_7F11C494");
+    TINT GetDirection(TVector4 a_vDirection);
 
     static TTRB *sm_pTRB __asm__("lbl_80136980");
     static Data *sm_pData __asm__("lbl_80136984");

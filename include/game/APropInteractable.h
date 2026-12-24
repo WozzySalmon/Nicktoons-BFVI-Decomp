@@ -80,14 +80,14 @@ public:
         TUINT32 m_auiFlags[2]; // 0x0
     };
 
-    APropInteractable() __asm__("fn_7F120944");
+    APropInteractable();
     virtual ~APropInteractable();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1227AC");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnLODChanging(TINT a_iLOD) __asm__("Unk7F12273C__17APropInteractablei");
-    virtual void PostCreate() __asm__("fn_7F12157C");
-    virtual void ProcessParams(AEntityParams *a_pParams) __asm__("fn_7F120BE4");
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pParams);
     virtual void SetVisible(TBOOL a_bVisible) __asm__("Unk7F122E38__17APropInteractablei");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1216DC");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT Unk7F0C2990() { return TTRUE; }
     virtual TFLOAT Unk7F0C29A0() __asm__("Unk7F1236F4__17APropInteractable");
     virtual TINT Unk7F0C29AC() { return CanBeAttacked(); }
@@ -97,23 +97,23 @@ public:
 private:
     void PlayIdleAnimation() __asm__("Unk7F12165C__17APropInteractable");
     // What each packet does; TTRUE if it did something.
-    TBOOL OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F121CC8");
-    TBOOL OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F121E8C");
-    TBOOL OnInteract(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1221F4");
-    TBOOL OnTriggered(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F1222DC");
+    TBOOL OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    TBOOL OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    TBOOL OnInteract(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    TBOOL OnTriggered(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // Whether it is the right kind of hit.
     TBOOL IsHitBy(const AEntityIOPacket &a_rcPacket) __asm__("Unk7F121E18__17APropInteractableP17TUnk7F121E18Event");
     void StartDestruction(ABaseEntity *a_pCaller) __asm__("Unk7F122390__17APropInteractablei");
-    void OnDestroyed() __asm__("fn_7F122408");
-    void DamageEntity(ABaseEntity *a_pEntity) __asm__("fn_7F1225C0");
-    void DamageNearbyEntities() __asm__("fn_7F1226A4");
-    TBOOL CanRespawnAt(const TVector4 &a_rcPosition) __asm__("fn_7F122E94");
-    void UpdateRespawn(TFLOAT a_fDeltaTime) __asm__("fn_7F122F6C");
-    void PlayAnimation(TINT a_iAnim) __asm__("fn_7F123184");
+    void OnDestroyed();
+    void DamageEntity(ABaseEntity *a_pEntity);
+    void DamageNearbyEntities();
+    TBOOL CanRespawnAt(const TVector4 &a_rcPosition);
+    void UpdateRespawn(TFLOAT a_fDeltaTime);
+    void PlayAnimation(TINT a_iAnim);
     void TriggerLinks() __asm__("Unk7F123238__17APropInteractable");
-    void SpawnPickups(ABaseEntity *a_pCaller) __asm__("fn_7F1232C0");
-    void PlayFX(TVector4 a_vPosition, TBOOL a_bExplosion) __asm__("fn_7F123594");
-    TBOOL CanBeAttacked() __asm__("fn_7F123730");
+    void SpawnPickups(ABaseEntity *a_pCaller);
+    void PlayFX(TVector4 a_vPosition, TBOOL a_bExplosion);
+    TBOOL CanBeAttacked();
     // A rumble effect for the player who hit it.
     void PlayRumble(ABaseEntity *a_pPlayer, TINT a_iEffect) __asm__("Unk7F12385C__17APropInteractableP17APropInteractablei");
     // At once, or with the animation.

@@ -11,10 +11,10 @@ class AAppInitState : public AGameState {
 public:
     virtual ~AAppInitState();
 
-    AAppInitState() __asm__("fn_7F03C3F8");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F03C508");
-    virtual void OnInsertion() __asm__("fn_7F03C4C0");
-    virtual void OnRemoval() __asm__("fn_7F03C908");
+    AAppInitState();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };

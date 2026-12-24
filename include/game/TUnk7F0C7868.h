@@ -64,26 +64,26 @@ public:
     ~TUnk7F0C7868();
 
     // Fits the outer cube around the entities.
-    void Init(T2DList<ABaseEntity> &a_rEntities) __asm__("fn_7F0C7ADC");
-    void Insert(ABaseEntity *a_pEntity) __asm__("fn_7F0C7F7C");
-    void Remove(ABaseEntity *a_pEntity) __asm__("fn_7F0C7FC0");
+    void Init(T2DList<ABaseEntity> &a_rEntities);
+    void Insert(ABaseEntity *a_pEntity);
+    void Remove(ABaseEntity *a_pEntity);
     // Marks the entities in the camera's view.
-    void Cull() __asm__("fn_7F0C810C");
+    void Cull();
     // Finds the entity's cube again after it has moved.
-    void Update(ABaseEntity *a_pEntity) __asm__("fn_7F0C8150");
-    void DebugDraw() __asm__("fn_7F0C8350");
+    void Update(ABaseEntity *a_pEntity);
+    void DebugDraw();
     // Init has been called.
     TBOOL IsReady() const { return m_bReady; }
 
 private:
     // The part of the cube that the entity fits in, or -1.
-    TINT GetChildIndex(ABaseEntity *a_pEntity, Cube *a_pCube) __asm__("fn_7F0C8378");
-    void Insert(ABaseEntity *a_pEntity, Cube *a_pCube) __asm__("fn_7F0C8528");
-    void Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlanes) __asm__("fn_7F0C85DC");
+    TINT GetChildIndex(ABaseEntity *a_pEntity, Cube *a_pCube);
+    void Insert(ABaseEntity *a_pEntity, Cube *a_pCube);
+    void Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlanes);
     // One of the cube's 8 parts, made if it isn't there yet.
-    Cube *GetChild(Cube *a_pCube, TINT a_iIndex) __asm__("fn_7F0C87C8");
-    void RemoveItem(ABaseEntity *a_pEntity, Cube *a_pCube) __asm__("fn_7F0C89E4");
-    void DebugDraw(Cube *a_pCube, TINT a_iDepth) __asm__("fn_7F0C8A90");
+    Cube *GetChild(Cube *a_pCube, TINT a_iIndex);
+    void RemoveItem(ABaseEntity *a_pEntity, Cube *a_pCube);
+    void DebugDraw(Cube *a_pCube, TINT a_iDepth);
     TBOOL Contains(ABaseEntity *a_pEntity, Cube *a_pCube);
     void AddItem(ABaseEntity *a_pEntity, Cube *a_pCube) TSTRIPPED;
 

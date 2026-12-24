@@ -16,12 +16,12 @@ class AWanda : public AFairy {
     TDECLARE_CLASS();
 
 public:
-    AWanda() __asm__("fn_7F118920");
+    AWanda();
     virtual ~AWanda();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Unk7F118DC8__6AWandaf");
-    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F1189F4");
+    virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName() __asm__("Unk7F1189AC__6AWanda");
-    virtual TBOOL CanAttack() __asm__("fn_7F1189B8");
+    virtual TBOOL CanAttack();
 
     TFLOAT m_fNoAttackTime; // 0x160
 };

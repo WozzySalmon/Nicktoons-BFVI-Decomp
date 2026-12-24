@@ -10,11 +10,11 @@ struct AEntityIOPacket;
 // AEntityComponent2), 0xC bytes. Code in game/Unk7F0C4B38.cpp.
 class AEntityComponent {
 public:
-    AEntityComponent(ABaseEntity *a_pOwner) __asm__("fn_7F0C4B38");
+    AEntityComponent(ABaseEntity *a_pOwner);
     virtual ~AEntityComponent();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Tick__16AEntityComponent");
     virtual void ResetComponent() __asm__("ResetComponent__16AEntityComponent");
-    virtual TUINT32 IsEnabled() const __asm__("fn_7F0C4B94");
+    virtual TUINT32 IsEnabled() const;
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket) __asm__("HandleEntityIO__16AEntityComponent");
 
     ABaseEntity *m_pOwner; // 0x0

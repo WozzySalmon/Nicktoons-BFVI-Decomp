@@ -21,7 +21,7 @@ public:
 
     // Loads language a_iLang (a negative one only closes the current file).
     void SetLanguage(TINT a_iLang);
-    TWCHAR *GetString(TINT a_iString) __asm__("fn_7F18ECE0");
+    TWCHAR *GetString(TINT a_iString);
     // Copies string a_iString into a_wszDst and returns it (TNULL, with an
     // empty string, if there is no such string).
     TWCHAR *GetString(TWCHAR *a_wszDst, TINT a_iDstSize, TINT a_iString);

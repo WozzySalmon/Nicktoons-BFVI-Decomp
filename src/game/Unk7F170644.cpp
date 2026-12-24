@@ -18,9 +18,9 @@ static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
     return a_rA > a_rB ? a_rB : a_rA;
 }
 
-void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F170FEC");
+void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
 
-void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F171014");
+void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
 
 TTRB::t_MemoryFuncAlloc TTRB::s_cbDefAllocator = TTRB_DefAllocator;
 

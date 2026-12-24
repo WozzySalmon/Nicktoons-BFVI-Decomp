@@ -38,7 +38,7 @@ public:
     TUnk7F07E208() __asm__("fn_7F07E208");
 
     TBOOL Unk7F07E4F0(TINT a_iMesh, TModel *a_pModel) __asm__("fn_7F07E4F0");
-    void Reset() __asm__("fn_7F07ECAC");
+    void Reset();
     // A ray, with the list of what it hits (if any).
     TBOOL Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                       TUnk7F081930Items *a_pHits, TUINT a_uiMask) __asm__("fn_7F07ECB8");

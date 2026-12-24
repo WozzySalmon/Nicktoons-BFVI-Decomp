@@ -25,9 +25,9 @@ public:
     TUnk7F0CB7D4() __asm__("fn_7F0CB7D4");
     virtual ~TUnk7F0CB7D4();
     // Reads the IDs.
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F0CB868");
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     // Looks the entities up.
-    virtual void PostCreate() __asm__("fn_7F0CB8DC");
+    virtual void PostCreate();
     // Sends them the packet of type Unk7F0CBD18().
     virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity) __asm__("fn_7F0CBAC4");
     // Sends them a packet of type 10.

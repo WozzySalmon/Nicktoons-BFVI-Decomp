@@ -4,6 +4,7 @@
 #include "game/ACharEntity.h"
 #include "game/ACollisionFunctor.h"
 #include "game/APlayerEntity.h"
+#include "game/TUnk7F0BE9A4.h"
 #include "game/TUnk7F07DB04.h"
 #include "game/TUnk7F082750.h"
 #include "game/TUnk7F10C694.h"
@@ -11,7 +12,6 @@
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
-TBOOL fn_7F0C1964(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal) __asm__("fn_7F0C1964");
 
 // How wide the part of the circle is that the followers are on.
 static TFLOAT s_fSpread = g_fPi * 0.8f;
@@ -146,9 +146,10 @@ void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, T
     while (fDistance > fMinDistance) {
         vFrom = vEye + a_rvPlace * fDistance;
         fGround = 4.5f;
-        if (fn_7F0C1964(TUnk7F07DB04::GetSingleton()->Unk7F07D228(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(), TNULL, 0,
-                                                                  a_pFollower->m_iUnk60, 0x27),
-                        TVector4::VEC_ZERO)) {
+        if (TUnk7F0BE9A4::IsStandableCollisionObject(
+                TUnk7F07DB04::GetSingleton()->Unk7F07D228(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(),
+                                                          TNULL, 0, a_pFollower->m_iUnk60, 0x27),
+                TVector4::VEC_ZERO)) {
             a_rvPlace = vFrom;
             a_rvPlace.y += fGround;
             return;

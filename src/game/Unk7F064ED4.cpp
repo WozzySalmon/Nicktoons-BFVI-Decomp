@@ -13,9 +13,9 @@ class ACheckAutosave : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    ACheckAutosave(ACheckAutosaveMenuState *a_pScreen) __asm__("fn_7F064F68");
+    ACheckAutosave(ACheckAutosaveMenuState *a_pScreen);
     virtual ~ACheckAutosave() {};
-    virtual void OnRemoval() __asm__("fn_7F064FB4");
+    virtual void OnRemoval();
     virtual TBOOL Unk7F045AFC() __asm__("fn_7F065358");
 
     ACheckAutosaveMenuState *m_pScreen; // 0x2D4

@@ -27,24 +27,24 @@ public:
         TFLOAT m_fAngle;   // 0x4
     };
 
-    AGreatCarapaceBack() __asm__("fn_7F0ECFC0");
+    AGreatCarapaceBack();
     virtual ~AGreatCarapaceBack();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0ED9BC");
-    virtual void SetVisible(TBOOL a_bVisible) __asm__("fn_7F0ED884");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0ED6C4");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0ED3B8");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F0ED374");
-    virtual void PreRenderUpdate() __asm__("fn_7F0ED904");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetVisible(TBOOL a_bVisible);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void PreRenderUpdate();
     virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("fn_7F0ED618");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0ED7FC");
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual TVector4 GetBasePosition();
     // a_szDebris isn't used.
-    virtual void CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, const TCHAR *a_szDebris) __asm__("fn_7F0ED1C8");
+    virtual void CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, const TCHAR *a_szDebris);
 
-    void StartShaking() __asm__("fn_7F0EDA4C");
-    void UpdateShaking(TFLOAT a_fDeltaTime) __asm__("fn_7F0EDCC0");
+    void StartShaking();
+    void UpdateShaking(TFLOAT a_fDeltaTime);
     // Shows it again.
-    void Reset() __asm__("fn_7F0EDED4");
+    void Reset();
 
 private:
     TINT m_iPart;                    // 0x90

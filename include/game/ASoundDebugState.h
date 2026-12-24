@@ -28,17 +28,17 @@ public:
 
     TUnk7F013D50() __asm__("fn_7F013D50");
     virtual ~TUnk7F013D50();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0140A4");
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     void Unk7F013EA4() __asm__("fn_7F013EA4");
     // Colours the rows: the selected one is green.
-    void UpdateColours() __asm__("fn_7F01436C");
-    void HandleInput(TFLOAT a_fDeltaTime) __asm__("fn_7F0143B0");
-    void LoadBank(ASoundBank *a_pBank) __asm__("fn_7F014630");
+    void UpdateColours();
+    void HandleInput(TFLOAT a_fDeltaTime);
+    void LoadBank(ASoundBank *a_pBank);
     // Changes a_riValue while left or right is held, faster and faster.
-    void ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime) __asm__("fn_7F014698");
+    void ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime);
     // Whether it is time for the next step.
-    TBOOL IsStepDue(TFLOAT a_fDeltaTime) __asm__("fn_7F0147C8");
+    TBOOL IsStepDue(TFLOAT a_fDeltaTime);
     TINT GetOldMask() const TSTRIPPED;
 
     Row m_aRows[NUM_ROWS];   // 0x54
@@ -59,7 +59,7 @@ class ASoundDebugState : public AGameState {
     TDECLARE_CLASS();
 
 public:
-    ASoundDebugState() __asm__("fn_7F014870");
+    ASoundDebugState();
     virtual ~ASoundDebugState();
     virtual TBOOL Unk7F045AFC() { return TTRUE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);

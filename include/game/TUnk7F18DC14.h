@@ -13,7 +13,7 @@ class TUnk7F18DC14 : public TUnk7F18BD34 {
 public:
     TUnk7F18DC14() __asm__("fn_7F18DC14");
     virtual ~TUnk7F18DC14();
-    virtual void Render() __asm__("fn_7F18DD6C");
+    virtual void Render();
 
     void Unk7F18DC94(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18DC94");
     // Takes the material and the corners from a texture section, and its size

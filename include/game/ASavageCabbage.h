@@ -99,45 +99,45 @@ public:
         TFLOAT m_fBindTime; // 0x8
     };
 
-    ASavageCabbage() __asm__("fn_7F0F2464");
+    ASavageCabbage();
     virtual ~ASavageCabbage();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0F3C30");
-    virtual void Create() __asm__("fn_7F0F2D20");
-    virtual void PostCreate() __asm__("fn_7F0F3430");
-    virtual void ProcessParams(AEntityParams *a_pParams) __asm__("fn_7F0F29D8");
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F0F646C");
-    virtual void SetMatrix(const TMatrix44 &a_rcMatrix) __asm__("fn_7F0F626C");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pParams);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
     virtual AEntityStateComponent *GetStateComponent() { return m_pState; }
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F0F5F38");
-    virtual void PreRenderUpdate() __asm__("fn_7F0F6680");
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
+    virtual void PreRenderUpdate();
     virtual void SetBBox(TVector4 a_vHalfSize) __asm__("Unk7F0F6408__14ASavageCabbageRC8TVector4");
-    virtual TVector4 GetBasePosition() __asm__("fn_7F0F65F8");
+    virtual TVector4 GetBasePosition();
     virtual TINT Unk7F0C29AC() { return TTRUE; }
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F5354__14ASavageCabbagei");
-    virtual void OnEnterState(TINT a_iState) __asm__("fn_7F0F3E34");
+    virtual void OnEnterState(TINT a_iState);
 
     // A tentacle died: the leaves open further.
     void OpenLeaves() __asm__("Unk7F0F369C__14ASavageCabbage");
     // A ball hit a player: the tentacles take them.
-    void Catch(APlayerEntity *a_pPlayer) __asm__("fn_7F0F7298");
+    void Catch(APlayerEntity *a_pPlayer);
 
 private:
     void UpdateTentacles() __asm__("Unk7F0F3538__14ASavageCabbage");
     TINT GetNumDeadTentacles() __asm__("Unk7F0F35A0__14ASavageCabbage");
     // The index of a living tentacle that isn't a_iExcept, or -1.
-    TINT GetRandomTentacle(TINT a_iExcept) __asm__("fn_7F0F35D4");
-    TBOOL CanGrab() __asm__("fn_7F0F36E8");
-    void SelectHead(TINT a_iHead) __asm__("fn_7F0F3804");
-    void TurnToPlayer(TFLOAT a_fDeltaTime) __asm__("fn_7F0F3974");
-    void UpdateHead1(TFLOAT a_fDeltaTime) __asm__("fn_7F0F5374");
-    void UpdateHead2(TFLOAT a_fDeltaTime) __asm__("fn_7F0F56DC");
-    void UpdateHead3(TFLOAT a_fDeltaTime) __asm__("fn_7F0F5CC4");
+    TINT GetRandomTentacle(TINT a_iExcept);
+    TBOOL CanGrab();
+    void SelectHead(TINT a_iHead);
+    void TurnToPlayer(TFLOAT a_fDeltaTime);
+    void UpdateHead1(TFLOAT a_fDeltaTime);
+    void UpdateHead2(TFLOAT a_fDeltaTime);
+    void UpdateHead3(TFLOAT a_fDeltaTime);
     // Sweeps the vomit from side to side; TTRUE at the end.
-    TBOOL UpdateVomit(TFLOAT a_fDeltaTime) __asm__("fn_7F0F6738");
-    void CheckVomitHits() __asm__("fn_7F0F6B98");
+    TBOOL UpdateVomit(TFLOAT a_fDeltaTime);
+    void CheckVomitHits();
     // Whether a player is in reach of a tentacle.
-    TBOOL CanGrabAfterSpitUp() __asm__("fn_7F0F70A0");
+    TBOOL CanGrabAfterSpitUp();
     void Unk7F0F7388() __asm__("Unk7F0F7388__14ASavageCabbage");
 
     // Hits all entities around it.

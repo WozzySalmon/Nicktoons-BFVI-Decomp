@@ -400,7 +400,7 @@ TBOOL ATerrainInterface::HasAnyLODsLoading()
     return TFALSE;
 }
 
-static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance) __asm__("fn_7F08E658");
+static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance);
 
 TINT ATerrainInterface::GetGroupPlayerIsIn()
 {

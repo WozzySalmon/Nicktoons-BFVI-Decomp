@@ -14,7 +14,7 @@ public:
     ~TUnk7F0C73AC();
 
     // TFALSE once everything is made.
-    TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0C74CC");
+    TBOOL Update(TFLOAT a_fDeltaTime);
 
     enum {
         STATE_Loading,

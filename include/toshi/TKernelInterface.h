@@ -16,9 +16,9 @@ public:
     TDLL();
     virtual ~TDLL();
 
-    TBOOL Load(const TString8 &a_rFileName) __asm__("fn_7F190260");
-    void Unload() __asm__("fn_7F190268");
-    const TString8 &GetFileName() const __asm__("fn_7F19026C");
+    TBOOL Load(const TString8 &a_rFileName);
+    void Unload();
+    const TString8 &GetFileName() const;
 
     TString8 m_oFileName; // 0x0
     TINT m_iUnk0C;        // 0xC

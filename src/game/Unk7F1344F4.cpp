@@ -22,21 +22,21 @@ class APropDecoration : public AProp {
     TDECLARE_CLASS();
 
 public:
-    APropDecoration() __asm__("fn_7F134564");
+    APropDecoration();
     virtual ~APropDecoration();
 
-    virtual void OnLODChanging(TINT a_iLOD) __asm__("fn_7F1349F4");
-    virtual void PostCreate() __asm__("fn_7F1345F0");
-    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("fn_7F134660");
+    virtual void OnLODChanging(TINT a_iLOD);
+    virtual void PostCreate();
+    virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT Unk7F0C2990() __asm__("fn_7F134CD4");
 
     // It is hidden in its level once it is found, and in the base camp until then.
-    void UpdateVisibility(TBOOL a_bFound) __asm__("fn_7F1348E4");
-    void SetFound(TBOOL a_bFound) __asm__("fn_7F13499C");
+    void UpdateVisibility(TBOOL a_bFound);
+    void SetFound(TBOOL a_bFound);
     // Whether it can be aimed at.
-    void SetTargetable(TBOOL a_bTargetable) __asm__("fn_7F134A64");
+    void SetTargetable(TBOOL a_bTargetable);
     // Tells which level has got something new, or that it has got everything.
-    void ShowMessage() __asm__("fn_7F134AC4");
+    void ShowMessage();
     TFLOAT UnkStripped0() TSTRIPPED;
     // Removed by the linker; its -1.0f is left.
     TFLOAT UnkStripped() TSTRIPPED;

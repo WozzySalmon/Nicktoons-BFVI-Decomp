@@ -14,7 +14,7 @@ public:
 
     TMatrix44 &Top();
     void PushNull();
-    TMatrix44 *Pop() __asm__("fn_7F030DDC");
+    TMatrix44 *Pop();
     void Unk7F055528();
     void Unk7F055548(const TMatrix44 &a_rMatrix);
     TBOOL IsEmpty();

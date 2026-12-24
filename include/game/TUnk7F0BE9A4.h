@@ -84,32 +84,32 @@ public:
 
     TUnk7F0BE9A4(ABaseEntity *a_pOwner) __asm__("fn_7F0BE9A4");
     virtual ~TUnk7F0BE9A4();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0C00E4"); // OpenToshi's Tick
-    virtual void ResetComponent() __asm__("fn_7F0BECA8");                    // OpenToshi's ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
+    virtual void ResetComponent();                    // OpenToshi's ResetComponent
 
     // Load and free sm_pData.
-    static void InitialiseData() __asm__("fn_7F0BEBB0");
-    static void DeinitialiseData() __asm__("fn_7F0BEC6C");
+    static void InitialiseData();
+    static void DeinitialiseData();
     // Can a character stand on the object?
-    static TBOOL IsStandableCollisionObject(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal) __asm__("fn_7F0C1964");
+    static TBOOL IsStandableCollisionObject(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal);
     // The point of the segment closest to a_rcPoint; TFALSE if it is off the
     // segment.
     static TBOOL GetClosestPointOnSegment2D(const TVector2 &a_rcStart, const TVector2 &a_rcEnd, const TVector2 &a_rcPoint,
-                                            TVector2 &a_rvOut) __asm__("fn_7F0BEF88");
+                                            TVector2 &a_rvOut);
 
-    void StopImmediate() __asm__("fn_7F0C08B0");
+    void StopImmediate();
     // Moves towards the goal: 0 can't, 3 arrived or on its way, 2 an entity is
     // in the way.
-    TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) __asm__("fn_7F0C10C0");
+    TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     // Is it on the ground, or nearer to it than a_fDistance?
-    TBOOL IsOnGround(TFLOAT a_fDistance) __asm__("fn_7F0BF3E0");
-    void SetAcceleration(const TVector4 &a_rcValue) __asm__("fn_7F0C1148");
-    void SetVelocity(const TVector4 &a_rcVelocity) __asm__("fn_7F0C1170");
-    TFLOAT GetGravity() __asm__("fn_7F0C1214");
+    TBOOL IsOnGround(TFLOAT a_fDistance);
+    void SetAcceleration(const TVector4 &a_rcValue);
+    void SetVelocity(const TVector4 &a_rcVelocity);
+    TFLOAT GetGravity();
     // Throws it: it can't steer for a_fTime, and slows down by a_fDrag.
-    void Launch(const TVector4 &a_rcVelocity, TFLOAT a_fTime, TFLOAT a_fDrag, TBOOL a_bFace) __asm__("fn_7F0C11A0");
+    void Launch(const TVector4 &a_rcVelocity, TFLOAT a_fTime, TFLOAT a_fDrag, TBOOL a_bFace);
     // Puts the entity at a_rcPosition, facing the way it moved.
-    void MoveTo(const TVector4 &a_rcPosition) __asm__("fn_7F0C000C");
+    void MoveTo(const TVector4 &a_rcPosition);
 
     const TVector4 &GetVelocity() const TSTRIPPED;
     void SetFacing(const TVector4 &a_rcFacing) TSTRIPPED;
@@ -125,24 +125,24 @@ public:
 
 private:
     ABaseEntity *GetEntity() const TSTRIPPED;
-    TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0C0980");
-    TINT ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0C0BB0");
-    TINT JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0C0CAC");
-    TINT FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0C0E70");
-    TBOOL FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_pContact) __asm__("fn_7F0BF0B0");
-    const TVector4 &GetTraction() __asm__("fn_7F0C1244");
-    const TVector4 &GetFriction() __asm__("fn_7F0C12AC");
-    void UpdateTouches(TFLOAT a_fDeltaTime) __asm__("fn_7F0BECF8");
-    void UpdateGroundContact(TFLOAT a_fDeltaTime) __asm__("fn_7F0BEE94");
-    void UpdateCharacterMovement(TFLOAT a_fDeltaTime) __asm__("fn_7F0BF408");
-    void UpdateAIWalk(TFLOAT a_fDeltaTime) __asm__("fn_7F0C0690");
-    void UpdateAIJump(TFLOAT a_fDeltaTime) __asm__("fn_7F0C06B0");
-    void UpdateAIFly(TFLOAT a_fDeltaTime) __asm__("fn_7F0C04B0");
-    void UpdateAIClimb(TFLOAT a_fDeltaTime) __asm__("fn_7F0C0738");
+    TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
+    TINT ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
+    TINT JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
+    TINT FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
+    TBOOL FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_pContact);
+    const TVector4 &GetTraction();
+    const TVector4 &GetFriction();
+    void UpdateTouches(TFLOAT a_fDeltaTime);
+    void UpdateGroundContact(TFLOAT a_fDeltaTime);
+    void UpdateCharacterMovement(TFLOAT a_fDeltaTime);
+    void UpdateAIWalk(TFLOAT a_fDeltaTime);
+    void UpdateAIJump(TFLOAT a_fDeltaTime);
+    void UpdateAIFly(TFLOAT a_fDeltaTime);
+    void UpdateAIClimb(TFLOAT a_fDeltaTime);
     // Pushes the entity out of an entity it overlaps, the shortest way.
-    void ResolveAABBCollisions() __asm__("fn_7F0C1314");
+    void ResolveAABBCollisions();
     // Tries the a_riAttempt-th way out of what it is stuck in; -1 once free.
-    void TryUnStick(TINT &a_riAttempt) __asm__("fn_7F0C1758");
+    void TryUnStick(TINT &a_riAttempt);
 
 public:
     TVector4 m_vAcceleration; // 0x20
