@@ -8,7 +8,7 @@
 TUnk7F067F80::TUnk7F067F80()
     : m_iCurrent(0), m_fDelay(1.0f), m_fTime(0.0f), m_fFixedWidth(0.0f), m_fFixedHeight(0.0f), m_bFixedSize(TFALSE)
 {
-    m_oPicture.Unk7F18DA20(4);
+    m_oPicture.CreateBuffers(4);
     AddChildTail(&m_oPicture);
 }
 

@@ -766,7 +766,7 @@ templates. A free `inline` function is written as a local symbol there, so
 other units can't call it (`ACollisionManager2::Unk7F07DE4C`, OPCODE's debug print).
 Compare the constant pools byte by byte before looking at scheduling: a wrong
 constant (0.0f for -2.0f) made one `lis` shared and showed as 12 instructions
-in another order (`ACollisionManager2::Unk7F07C420`).
+in another order (`ACollisionManager2::CollideSweptAABB`).
 
 ### Constants in `.sdata2` tell which file owns them
 

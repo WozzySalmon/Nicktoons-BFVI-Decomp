@@ -84,7 +84,7 @@ void ATurfGrunt::OnLeaveState(TINT a_iState)
 
 void ATurfGrunt::InitTask28State() { SetState(STATE_Appear); }
 
-TBOOL ATurfGrunt::UpdateTask28State(TFLOAT a_fDeltaTime) { return Unk7F0C21CC(); }
+TBOOL ATurfGrunt::UpdateTask28State(TFLOAT a_fDeltaTime) { return HasStateTimedOut(); }
 
 void ATurfGrunt::InitHiddenState() { SetState(STATE_Hidden); }
 

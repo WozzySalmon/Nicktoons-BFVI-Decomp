@@ -14,7 +14,7 @@ TUnk7F0ADAC0::TUnk7F0ADAC0(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_f
     m_fTime2 = a_fTime2;
     m_bWaiting = TFALSE;
     m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(a_iText), 0.0f, a_iUnk);
-    m_oButtons.Unk7F00976C(1, 0, -1.0f);
+    m_oButtons.AddMapping(1, 0, -1.0f);
 }
 
 GCSaveLoadState *TUnk7F0ADAC0::Run(TFLOAT a_fDeltaTime)
@@ -33,8 +33,8 @@ GCSaveLoadState *TUnk7F0ADAC0::Run(TFLOAT a_fDeltaTime)
         }
     }
     if (m_bWaiting) {
-        m_oButtons.Unk7F008E50(a_fDeltaTime);
-        if (m_oButtons.Unk7F0097D0(1))
+        m_oButtons.Update(a_fDeltaTime);
+        if (m_oButtons.IsJustDown(1))
             bDone = TTRUE;
     }
     if (bDone) {

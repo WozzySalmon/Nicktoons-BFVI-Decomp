@@ -49,7 +49,7 @@ void TUnk80135090::Unk7F007B9C(const TCHAR *a_szFolder)
     TUnk7F0079CCCharacter *pCharacter = TNULL;
     TCHAR szLine[256];
     TCHAR szMessage[256];
-    while (pFile->Unk7F175478(szLine, sizeof(szLine))) {
+    while (pFile->ReadLine(szLine, sizeof(szLine))) {
         strFile.Format("%s%/%s", a_szFolder, szLine);
         if (IsKeyLibrary(szLine)) {
             pCharacter = &m_aCharacters[m_iNumCharacters++];

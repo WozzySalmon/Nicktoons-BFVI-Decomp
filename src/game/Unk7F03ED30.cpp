@@ -21,8 +21,8 @@ void AInGamePopUpState::OnInsertion()
     m_oUnk2C.AddButton(wszButton, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
-    m_oInput.Unk7F00976C(6, TFALSE, -1.0f);
-    m_oInput.Unk7F008E50(0.0f);
+    m_oInput.AddMapping(6, TFALSE, -1.0f);
+    m_oInput.Update(0.0f);
     ABaseMenuState::OnInsertion();
 }
 
@@ -34,8 +34,8 @@ void AInGamePopUpState::OnRemoval()
 
 TBOOL AInGamePopUpState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(6) == TTRUE)
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(6) == TTRUE)
         return TTRUE;
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

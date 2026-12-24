@@ -24,9 +24,9 @@ ABonusLevelFailMenuState::ABonusLevelFailMenuState(TINT a_iRound, TINT a_iPlayer
 {
     m_oController = lbl_8013558C->Unk7F10E2B8(a_iPlayer)->m_oController;
     m_iUnk15C0 = 1;
-    lbl_80135098->Unk7F00A374(0);
-    m_oUnk15EC.Unk7F00976C(1, 0, -1.0f);
-    m_oUnk15EC.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(0);
+    m_oUnk15EC.AddMapping(1, 0, -1.0f);
+    m_oUnk15EC.Update(0.0f);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
     m_strText.Format(T2Locale::ms_pSingleton->GetString(142), a_iPlayer + 1);
@@ -69,9 +69,9 @@ void ABonusLevelFailMenuState::OnRemoval()
 
 TBOOL ABonusLevelFailMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oUnk15EC.Unk7F008E50(a_fDeltaTime);
+    m_oUnk15EC.Update(a_fDeltaTime);
     if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
-        AInputHelperResult oResult = m_oUnk15EC.Unk7F009830(1);
+        AInputHelperResult oResult = m_oUnk15EC.IsJustDownWithResult(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
             Unk7F044C88(0);

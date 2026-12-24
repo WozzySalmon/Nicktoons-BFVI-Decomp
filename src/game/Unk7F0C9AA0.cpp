@@ -78,13 +78,13 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
 
     TUnk7F0CA710 oFunctor(a_pTouched);
     TFLOAT fStep;
-    if (!ACollisionManager2::GetSingleton()->Unk7F07C420(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
+    if (!ACollisionManager2::GetSingleton()->CollideSweptAABB(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
                                    a_pEntity->GetCollisionObject(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
         Unk7F0CA7B4(a_pEntity, vEnd, a_rvPosition);
         return a_rcMove;
     }
 
-    if (fStep > 0.0f && -vNormal.y < g_fGroundCos && vNormal.Unk7F299154(vDirection) < lbl_8013554C) {
+    if (fStep > 0.0f && -vNormal.y < g_fGroundCos && vNormal.DotProduct3(vDirection) < lbl_8013554C) {
         // It hit a step: goes on from above it.
         fStep += 0.095f;
         vStart.y -= fStep;
@@ -178,7 +178,7 @@ TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a
         vDirection = vMove;
         vDirection.Divide(fLength);
         TFLOAT fStep;
-        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(a_rvPosition, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(a_rvPosition, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
                                                        a_pEntity->GetCollisionObject(), &oFunctor, 0, a_pEntity->GetCollisionMask(), 4);
         a_rvPosition.Add(vDirection * fDistance);
         if (!pHit)

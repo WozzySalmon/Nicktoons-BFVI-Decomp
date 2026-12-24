@@ -61,7 +61,7 @@ void Unk7F0C6230()
     AEntityFactory *pSystem = new AEntityFactory();
     TINT iCellsX = TMath::Round((fMax - fMin) / 16.0f);
     TINT iCellsZ = TMath::Round((fMax - fMin) / 16.0f);
-    lbl_80135530->Unk7F0C69C8(pSystem, fMin, fMin, fMax, fMax, iCellsX, iCellsZ);
+    lbl_80135530->Init(pSystem, fMin, fMin, fMax, fMax, iCellsX, iCellsZ);
     Unk7F0BEBB0();
     APickupableComponent::LoadData();
     AShakerComponent::LoadData();

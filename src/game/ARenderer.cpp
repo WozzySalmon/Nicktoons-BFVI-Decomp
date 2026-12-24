@@ -208,16 +208,16 @@ void ARenderer::RenderFade(TFLOAT a_fDeltaTime)
     if (fAlpha > 0.0f) {
         m_pViewport->AllowBackgroundClear(TFALSE);
         m_pViewport->Begin();
-        lbl_80135760->Unk7F18BAC4()->BeginScene();
+        lbl_80135760->GetRenderer()->BeginScene();
         m_pRectangle->Render();
-        lbl_80135760->Unk7F18BAC4()->EndScene();
+        lbl_80135760->GetRenderer()->EndScene();
         m_pViewport->End();
     }
 }
 
 void ARenderer::GetAppCamera()
 {
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     TMatrix44 oMatrix = pCamera->m_oMatrix.m_mMatrix;
     oMatrix.Multiply(pCamera->m_oMatrix.m_mShakeMatrix);
     SetCameraObject(oMatrix, pCamera);
@@ -254,7 +254,7 @@ TBOOL ARenderer::Create()
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_pRectangle = new T2GUIRectangle();
-    m_pRectangle->Unk7F18DC94(fWidth, fHeight);
+    m_pRectangle->Create(fWidth, fHeight);
     TFLOAT fAlpha = 0.0f;
     m_pRectangle->SetColour(0xFF);
     m_pRectangle->SetAlpha(fAlpha);
@@ -325,7 +325,7 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
     TRenderContext *pContext = pInterface->GetCurrentContext();
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     pCamera->SetViewPlanes(aPlanes, 6);
 
@@ -361,7 +361,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
     if (g_oTheApp.m_bRenderWorld) {
         lbl_80135128 = 0;
         if (IsCreated(AEntityFactory::ms_pSingleton))
-            AEntityFactory::ms_pSingleton->Unk7F0C5674();
+            AEntityFactory::ms_pSingleton->PreRenderUpdate();
         if (IsCreated(AMaterialManager::ms_pSingleton)) {
             AMaterialManager::ms_pSingleton->SetTime(a_fDeltaTime, TKernelInterface::GetSingleton()->m_uiNumFrames);
         }
@@ -420,7 +420,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime, TViewport *a_pViewport, TCa
     TRenderContext *pContext = pInterface->GetCurrentContext();
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     pCamera->SetViewPlanes(aPlanes, 6);
 
@@ -518,10 +518,10 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
     TFLOAT fWidth = rParams.fWidth;
     TFLOAT fHeight = rParams.fHeight;
 
-    TVector4 vCamera = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TVector4 vForward = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.w = 1.0f;
-    TVector4 vDown = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vDown = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
     vDown.Negate3();
     vDown.w = 1.0f;
     TVector4 vDelta;
@@ -536,7 +536,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
     TBOOL bInY;
     TBOOL bLeft = TFALSE;
     TBOOL bTop = TFALSE;
-    TFLOAT fHalfFOV = lbl_80135134->Unk7F029DBC()->m_oMatrix.m_fFOV * 0.5f;
+    TFLOAT fHalfFOV = lbl_80135134->GetCurrentCamera()->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fHalfFOVY = fHalfFOV * fHeight / fWidth;
     TFLOAT fHalfWidth = fWidth * 0.5f;
     TFLOAT fHalfHeight = fHeight * 0.5f;
@@ -560,7 +560,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
         TMath::Clip(fCos, -1.0f, 1.0f);
         TVector4 vSide;
         vSide.CrossProduct(vFlat, vForward);
-        TFLOAT fSide = vSide.Unk7F299154(vDown);
+        TFLOAT fSide = vSide.DotProduct3(vDown);
         TFLOAT fAngle = fn_7F1E77A8(fCos) * SignOf(fSide);
         if (fAngle >= -fMaxLeft && fAngle <= fMaxRight) {
             bInX = TTRUE;
@@ -607,7 +607,7 @@ void ARenderer::GetScreenRay(ACamera *a_pCamera, const TVector2 &a_rcScreen, TVe
     TQuaternion oRotation;
     TQuaternion &rRotation = oRotation;
     const TVector3 &rcPosition = a_pCamera->GetMatrix().GetTranslation3();
-    TMatrix44::Unk7F293890(rRotation, a_pCamera->GetMatrix());
+    TMatrix44::MatToQuat(rRotation, a_pCamera->GetMatrix());
     GetScreenRay(rcPosition, rRotation, a_rcScreen, a_rvOrigin, a_rvDirection);
 }
 

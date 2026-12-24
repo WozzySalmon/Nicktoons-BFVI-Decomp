@@ -20,7 +20,7 @@ public:
     virtual TBOOL IsPointInside(const TFLOAT *a_pfPoint);
 
     // Allocates a_iCount points and texture coordinates.
-    void Unk7F18DA20(TINT a_iCount);
+    void CreateBuffers(TINT a_iCount);
 
     void SetMaterial(T2GUIMaterial *a_pMaterial) TSTRIPPED;
     TVector2 *GetPoints() TSTRIPPED;

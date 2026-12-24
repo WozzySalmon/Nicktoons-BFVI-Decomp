@@ -55,7 +55,7 @@ void AChoosePlayersState::OnInsertion()
     m_pOne = m_oUnk2C.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     m_pTwo = m_oUnk2C.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_iPlayers = lbl_80135098->Unk7F00A198();
+    m_iPlayers = lbl_80135098->GetConnectedDeviceCount();
     if (m_iPlayers == 2) {
         m_oUnk2C.Layout(1);
     } else {
@@ -83,7 +83,7 @@ void AChoosePlayersState::OnRemoval()
 
 TBOOL AChoosePlayersState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TINT iPlayers = lbl_80135098->Unk7F00A198();
+    TINT iPlayers = lbl_80135098->GetConnectedDeviceCount();
     if (m_iPlayers != iPlayers) {
         m_iPlayers = iPlayers;
         if (iPlayers == 2)

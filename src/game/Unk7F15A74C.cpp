@@ -44,7 +44,7 @@ void AProjectileSavageCabbageOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     Deactivate(1);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
+    AEntityHashResult *pResults = lbl_80135530->Query(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         AAttackMessage oHit(0, m_vPosition, ((TUnk7F15A74COwner *)m_pOwner)->m_iDamage, ((TUnk7F15A74COwner *)m_pOwner)->m_iRecoil, TVector4::VEC_ZERO, 0);
@@ -57,7 +57,7 @@ void AProjectileSavageCabbageOoze::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
     Deactivate(1);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
+    AEntityHashResult *pResults = lbl_80135530->Query(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         AAttackMessage oHit(0, m_vPosition, ((TUnk7F15A74COwner *)m_pOwner)->m_iDamage, ((TUnk7F15A74COwner *)m_pOwner)->m_iRecoil, TVector4::VEC_ZERO, 0);

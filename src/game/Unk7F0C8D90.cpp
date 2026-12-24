@@ -5,7 +5,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TVector4.h"
 
-TBOOL AEntityParams::Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetValue(TINT *a_pOut, const TCHAR *a_szName)
 {
     TINT iLength = TStringManager::String8Length(a_szName);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -18,7 +18,7 @@ TBOOL AEntityParams::Unk7F0C8D90(TINT *a_pOut, const TCHAR *a_szName)
     return TFALSE;
 }
 
-TBOOL AEntityParams::Unk7F0C8E44(TFLOAT *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetValue(TFLOAT *a_pOut, const TCHAR *a_szName)
 {
     TINT iLength = TStringManager::String8Length(a_szName);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -44,7 +44,7 @@ TBOOL AEntityParams::Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName)
     return TFALSE;
 }
 
-TBOOL AEntityParams::Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetValue(TVector4 *a_pOut, const TCHAR *a_szName)
 {
     TINT iLength = TStringManager::String8Length(a_szName);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -57,27 +57,27 @@ TBOOL AEntityParams::Unk7F0C8FBC(TVector4 *a_pOut, const TCHAR *a_szName)
     return TFALSE;
 }
 
-TBOOL AEntityParams::Unk7F0C908C(TINT *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetInt(TINT *a_pOut, const TCHAR *a_szName)
 {
-    return Unk7F0C8D90(a_pOut, a_szName);
+    return GetValue(a_pOut, a_szName);
 }
 
-TBOOL AEntityParams::Unk7F0C90AC(TFLOAT *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetFloat(TFLOAT *a_pOut, const TCHAR *a_szName)
 {
-    return Unk7F0C8E44(a_pOut, a_szName);
+    return GetValue(a_pOut, a_szName);
 }
 
-TBOOL AEntityParams::Unk7F0C90CC(TBOOL *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetBool(TBOOL *a_pOut, const TCHAR *a_szName)
 {
     return Unk7F0C8EF8(a_pOut, a_szName);
 }
 
-TBOOL AEntityParams::Unk7F0C90EC(TVector4 *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetVector(TVector4 *a_pOut, const TCHAR *a_szName)
 {
-    return Unk7F0C8FBC(a_pOut, a_szName);
+    return GetValue(a_pOut, a_szName);
 }
 
-TBOOL AEntityParams::Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetValue(const TCHAR **a_ppOut, const TCHAR *a_szName)
 {
     TINT iLength = TStringManager::String8Length(a_szName);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -90,7 +90,7 @@ TBOOL AEntityParams::Unk7F0C910C(const TCHAR **a_ppOut, const TCHAR *a_szName)
     return TFALSE;
 }
 
-TBOOL AEntityParams::Unk7F0C91C0(const TCHAR **a_ppOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetString(const TCHAR **a_ppOut, const TCHAR *a_szName)
 {
-    return Unk7F0C910C(a_ppOut, a_szName);
+    return GetValue(a_ppOut, a_szName);
 }

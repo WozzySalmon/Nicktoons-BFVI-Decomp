@@ -21,7 +21,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void PostCreate();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0CBD18() __asm__("fn_7F129420");
+    virtual TINT GetMessageToSend();
     virtual TBOOL CanObjectTrigger(TObject *a_pObject);
     // Tells the linked entities, and marks the path points.
     virtual void Trigger();
@@ -56,6 +56,6 @@ public:
     TINT m_iDelayedMessage;                    // 0x124
 };
 
-inline TINT APropTrigger::Unk7F0CBD18() { return m_iMessage; }
+inline TINT APropTrigger::GetMessageToSend() { return m_iMessage; }
 
 #endif

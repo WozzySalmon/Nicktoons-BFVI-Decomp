@@ -63,7 +63,7 @@ AInGameState::AInGameState()
     : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(lbl_801352C8->GetCurrentLevelName()), m_bHasTarget(TFALSE),
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bUnk9C(TFALSE), m_bFadedIn(TFALSE)
 {
-    AInputManager2::ms_pSingleton->Unk7F00A374(2);
+    AInputManager2::ms_pSingleton->SetContext(2);
     if (!lbl_801352C8->IsInBonusLevel() || TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
         TUnk8013558C::ms_pSingleton->AssignCharacters();
 }
@@ -111,7 +111,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
         }
 
         if (!TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
-            lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
+            lbl_8013552C->Tick(a_fDeltaTime, 0);
             TUnk8013558C::ms_pSingleton->Unk7F10E558(a_fDeltaTime);
             TSingleton<AProjectileManager>::ms_pSingleton->Tick(a_fDeltaTime);
             AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
@@ -147,8 +147,8 @@ void AInGameState::OnInsertion()
 {
     TUnk7F072E50::ms_pSingleton->ShowInFront();
     AGameState::OnInsertion();
-    if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass)) {
-        AGameCamera *pCamera = (AGameCamera *)lbl_80135134->Unk7F029DBC();
+    if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass)) {
+        AGameCamera *pCamera = (AGameCamera *)lbl_80135134->GetCurrentCamera();
         pCamera->LookAt(TVector4(0.0f, -5.0f, 13.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         pCamera->Unk7F029BF0(TFALSE);
         pCamera->m_bReset = TTRUE;
@@ -157,11 +157,11 @@ void AInGameState::OnInsertion()
     m_pUnk60 = new (g_apPoolBlocks[0]) TUnk7F110A9C();
     m_pUnk60->SetVisible(TFALSE);
     m_pUnk60->SetAnchors(0, 0);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pUnk60);
     APickupData::ms_pSingleton->CreatePickups();
     lbl_801350EC->Enable(TTRUE, TTRUE);
     lbl_8013524C->Show();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(lbl_8013524C);
     TUnk7F0AF39C::ms_pSingleton->SetLevel(lbl_801352C8->m_iLevel);
     TUnk7F0AF39C::ms_pSingleton->Start(1);
     new TUnk80135248();
@@ -194,7 +194,7 @@ void AInGameState::OnRemoval()
     delete AGndMotorManager::ms_pSingleton;
     TParticleSystem::s_pSingleton->StopAllParticles();
     AEnemyManager::ms_pSingleton->DestroyPools();
-    lbl_8013552C->Unk7F0C54A0();
+    lbl_8013552C->DestroyAllEntities();
     lbl_80135134->Unk7F029E38();
     TSingleton<AProjectileManager>::ms_pSingleton->DeletePools();
     lbl_8013530C->Unk7F090254();
@@ -258,7 +258,7 @@ void AInGameState::OnRemoval()
 
 void AInGameState::OnActivate()
 {
-    AInputManager2::ms_pSingleton->Unk7F00A374(2);
+    AInputManager2::ms_pSingleton->SetContext(2);
     m_oButtons.Reset();
     g_oTheApp.SetRenderWorld(TTRUE);
     g_oTheApp.SetPaused(AStaticCVars::cvPauseGame.GetBool());
@@ -282,12 +282,12 @@ void AInGameState::UpdateMouseClick()
         TVector4 vOrigin(TVector4::VEC_ZERO);
         TVector4 vDirection(TVector4::VEC_ZERO);
         TINT iX, iY;
-        AInputManager2::ms_pSingleton->Unk7F00A9EC(&iX, &iY);
+        AInputManager2::ms_pSingleton->GetCursorXY(&iX, &iY);
         vScreen.x = iX;
         vScreen.y = iY;
-        ARenderer::ms_pSingleton->GetScreenRay(lbl_80135134->Unk7F029DBC(), vScreen, vOrigin.AsVector3(), vDirection.AsVector3());
+        ARenderer::ms_pSingleton->GetScreenRay(lbl_80135134->GetCurrentCamera(), vScreen, vOrigin.AsVector3(), vDirection.AsVector3());
         TFLOAT fDistance = 1000.0f;
-        if (ACollisionManager2::ms_pSingleton->Unk7F07D228(vOrigin, vDirection, fDistance, TNULL, TNULL, 0, -177, 0x27)) {
+        if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOrigin, vDirection, fDistance, TNULL, TNULL, 0, -177, 0x27)) {
             m_vTarget = vOrigin + vDirection * fDistance;
             m_bHasTarget = TTRUE;
         } else {
@@ -296,7 +296,7 @@ void AInGameState::UpdateMouseClick()
     }
 }
 
-TBOOL AInGameState::Unk7F045AFC()
+TBOOL AInGameState::WasControllerRemoved()
 {
     return AStaticCVars::cvPauseGame.GetBool();
 }

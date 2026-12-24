@@ -58,7 +58,7 @@ AAINetworkCreationState::AAINetworkCreationState()
     m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_DECIMAL);
     m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_ADD);
     m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_SUBTRACT);
-    lbl_80135098->Unk7F00A374(0);
+    lbl_80135098->SetContext(0);
     TUtil::MemClear(m_apButtons, sizeof(m_apButtons));
     m_pSelf = this;
 }
@@ -136,7 +136,7 @@ void AAINetworkCreationState::CreateButtons()
         m_apButtons[i]->GetDimensions(fWidth, fHeight);
         fY += fHeight + 2.0f;
         fMaxWidth = TMath::Max(fMaxWidth, fWidth);
-        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_apButtons[i]);
+        AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_apButtons[i]);
     }
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
         m_apButtons[i]->GetDimensions(fX, fY);
@@ -158,10 +158,10 @@ void AAINetworkCreationState::OnInsertion()
 {
     CreateButtons();
     m_iOldCameraIndex = lbl_80135134->m_iUnk04;
-    TMatrix44 mCamera = lbl_80135134->Unk7F029DBC()->GetMatrix();
-    lbl_80135134->Unk7F029DD0(2);
-    lbl_80135134->Unk7F029DBC()->Unk7F029BF0(m_bFreeCamera ^ 1);
-    lbl_80135134->Unk7F029DBC()->SetMatrix(mCamera);
+    TMatrix44 mCamera = lbl_80135134->GetCurrentCamera()->GetMatrix();
+    lbl_80135134->SetCurrentCamera(2);
+    lbl_80135134->GetCurrentCamera()->Unk7F029BF0(m_bFreeCamera ^ 1);
+    lbl_80135134->GetCurrentCamera()->SetMatrix(mCamera);
     m_apButtons[BUTTON_DELETE_LINK]->SetEnabled(TFALSE);
     m_apButtons[BUTTON_DELETE_NODE]->SetEnabled(TFALSE);
     m_apButtons[BUTTON_FLOOD_CHECK]->SetEnabled(TFALSE);
@@ -174,14 +174,14 @@ void AAINetworkCreationState::OnInsertion()
 void AAINetworkCreationState::OnRemoval()
 {
     DestroyButtons();
-    lbl_80135134->Unk7F029DD0(m_iOldCameraIndex);
+    lbl_80135134->SetCurrentCamera(m_iOldCameraIndex);
     AGameState::OnRemoval();
 }
 
 void AAINetworkCreationState::OnActivate()
 {
     AGameState::OnActivate();
-    m_pCamera = lbl_80135134->Unk7F029DBC();
+    m_pCamera = lbl_80135134->GetCurrentCamera();
     m_vCameraForward = m_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     m_vCameraForward.NormaliseXZ();
     m_iOldNetworkShow = AStaticCVars::cvNetworkRender.GetBool();
@@ -203,7 +203,7 @@ void AAINetworkCreationState::UpdateInput()
 {
     if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_C)) {
         m_bFreeCamera ^= 1;
-        lbl_80135134->Unk7F029DBC()->Unk7F029BF0(m_bFreeCamera ^ 1);
+        lbl_80135134->GetCurrentCamera()->Unk7F029BF0(m_bFreeCamera ^ 1);
         if (!m_bFreeCamera) {
             m_vCameraForward = m_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
             m_vCameraForward.NormaliseXZ();
@@ -523,7 +523,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
     TVector4 vDirection = TVector4::VEC_ZERO;
     TINT iPointerX = 0;
     TINT iPointerY = 0;
-    lbl_80135098->Unk7F00A9EC(&iPointerX, &iPointerY);
+    lbl_80135098->GetCursorXY(&iPointerX, &iPointerY);
     TVector2 vPointer(iPointerX, iPointerY);
 
     if (a_pRayStart)
@@ -533,7 +533,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
 
     TFLOAT fDistance = 100.0f;
     TUnk7F081930Items oHits;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C9F4(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iType == 0) {
         a_rOut = vStart + vDirection * fDistance;
         if (m_bSnapToGrid)
@@ -678,9 +678,9 @@ void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
     // Onto the ground above, or else below.
     TVector4 vDirection = TVector4::VEC_POSY;
     TFLOAT fDistance = 5.0f;
-    if (!ACollisionManager2::GetSingleton()->Unk7F07D228(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
+    if (!ACollisionManager2::GetSingleton()->CollideRaySolidFast(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
         vDirection = TVector4::VEC_NEGY;
-        if (!ACollisionManager2::GetSingleton()->Unk7F07D228(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
+        if (!ACollisionManager2::GetSingleton()->CollideRaySolidFast(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
             return;
     }
     a_rPosition.Add(vDirection * fDistance);

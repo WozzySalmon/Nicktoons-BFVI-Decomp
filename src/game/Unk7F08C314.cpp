@@ -639,7 +639,7 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
     switch (lbl_80135304) {
     case ATerrainInterface::POSITION_Camera: {
         a_rfDistance = 100.0f;
-        ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+        ACamera *pCamera = lbl_80135134->GetCurrentCamera();
         if (pCamera) {
             a_rvPosition = pCamera->m_oMatrix.m_mMatrix.GetTranslation();
             return TTRUE;

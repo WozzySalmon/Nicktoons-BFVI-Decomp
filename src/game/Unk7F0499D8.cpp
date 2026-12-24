@@ -91,9 +91,9 @@ ACreditsMenuState::ACreditsMenuState()
     m_aStyles[6].m_fGap = 15.0f;
     m_aStyles[6].m_uiColour = 0xB6AA11FF;
     m_aStyles[6].m_fScale = fScale;
-    lbl_80135098->Unk7F00A374(6);
-    m_oInput.Unk7F00976C(0, 0, -1.0f);
-    m_oInput.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(6);
+    m_oInput.AddMapping(0, 0, -1.0f);
+    m_oInput.Update(0.0f);
 }
 
 ACreditsMenuState::~ACreditsMenuState() {}
@@ -103,14 +103,14 @@ void ACreditsMenuState::OnActivate()
     ABaseMenuState::OnActivate();
     m_oUnk290.Dismiss();
     m_oUnk2C.RemoveSelf();
-    lbl_80135098->Unk7F00A374(6);
+    lbl_80135098->SetContext(6);
 }
 
 void ACreditsMenuState::OnInsertion()
 {
     TFLOAT fScreenWidth, fScreenHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
-    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     for (TINT i = 0; i < NUM_LINES; i++) {
@@ -127,7 +127,7 @@ void ACreditsMenuState::OnInsertion()
     lbl_801351B4 = 25;
     fn_7F045014();
     ABaseMenuState::OnInsertion();
-    lbl_80135098->Unk7F00A374(6);
+    lbl_80135098->SetContext(6);
     m_oUnk2C.RemoveSelf();
 }
 
@@ -170,6 +170,6 @@ TBOOL ACreditsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 TBOOL ACreditsMenuState::IsSkipped(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    return m_oInput.Unk7F0097D0(0) == 1;
+    m_oInput.Update(a_fDeltaTime);
+    return m_oInput.IsJustDown(0) == 1;
 }

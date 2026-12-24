@@ -29,7 +29,7 @@ AFXPreviewState::AFXPreviewState()
 {
     m_oMovementText.SetText(TEXT_ROTATING);
     m_oHelpText.SetText(TEXT_PRESS);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
     m_oMovementText.SetAlpha(1.0f);
     m_oMovementText.m_oTransform.SetTranslation(10.0f, -10.0f);
 }
@@ -73,10 +73,10 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         m_oEffect.Update(a_fDeltaTime);
 
-        m_oInput.Unk7F008E50(a_fDeltaTime);
-        if (m_oInput.Unk7F0097D0(1) == TTRUE) {
+        m_oInput.Update(a_fDeltaTime);
+        if (m_oInput.IsJustDown(1) == TTRUE) {
             m_oEffect.TriggerEffect(TMatrix44::IDENTITY);
-        } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+        } else if (m_oInput.IsJustDown(4) == TTRUE) {
             for (TINT i = 0; i < NUM_MODELS; i++)
                 m_apModels[i]->SetVisible(TFALSE);
             if (m_iModel == MODEL_None) {
@@ -89,7 +89,7 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
                 else
                     m_apModels[m_iModel]->SetVisible(TTRUE);
             }
-        } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+        } else if (m_oInput.IsJustDown(5) == TTRUE) {
             for (TINT i = 0; i < NUM_MODELS; i++)
                 m_apModels[i]->SetVisible(TFALSE);
             if (m_iModel == MODEL_None) {
@@ -102,13 +102,13 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
                 else
                     m_apModels[m_iModel]->SetVisible(TTRUE);
             }
-        } else if (m_oInput.Unk7F0097D0(0x15) == TTRUE) {
+        } else if (m_oInput.IsJustDown(0x15) == TTRUE) {
             m_bRotating ^= TTRUE;
             m_fTime = 0.0f;
             m_oMovementText.SetText(m_bRotating ? TEXT_ROTATING : TEXT_STATIONARY);
-        } else if (m_oInput.Unk7F0097D0(0x14) == TTRUE) {
+        } else if (m_oInput.IsJustDown(0x14) == TTRUE) {
             m_oEffect.Stop();
-        } else if (m_oInput.Unk7F0097D0(0x18) == TTRUE) {
+        } else if (m_oInput.IsJustDown(0x18) == TTRUE) {
             m_bHelp ^= TTRUE;
             m_oHelpText.SetText(m_bHelp ? TS16_LITERAL(
     "\000F\0001\000 \000=\000 \000S\000h\000o\000w\000/\000H\000i\000d\000e\000 \000h\000e\000l\000p\000\n"
@@ -127,13 +127,13 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
     "\000") : TEXT_PRESS);
         }
 
-        TVector4 vPosition = lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation();
+        TVector4 vPosition = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-        if (pInput->IsActionDown(3, pInput->m_aUnk4[0]))
+        if (pInput->GetButtonDown(3, pInput->m_aUnk4[0]))
             vPosition.y += a_fDeltaTime * 10.0f;
-        else if (pInput->IsActionDown(2, pInput->m_aUnk4[0]))
+        else if (pInput->GetButtonDown(2, pInput->m_aUnk4[0]))
             vPosition.y -= a_fDeltaTime * 10.0f;
-        lbl_80135134->Unk7F029DBC()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+        lbl_80135134->GetCurrentCamera()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         break;
     }
     }
@@ -147,8 +147,8 @@ void AFXPreviewState::OnInsertion()
     TUnk7F033410 *pLight = new TUnk7F033410();
     pLight->Load(strLighting);
     AGameState::OnInsertion();
-    lbl_80135134->Unk7F029DD0(ACameraManager::CAMERA_Free);
-    lbl_80135134->Unk7F029DBC()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Free);
+    lbl_80135134->GetCurrentCamera()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     new TUnk80135084(TFALSE);
     TUnk80135084 *pModels = lbl_80135084;
     pModels->LoadFileList("data/cavatars");

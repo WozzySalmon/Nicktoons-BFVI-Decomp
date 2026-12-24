@@ -819,7 +819,7 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
         if (a_bCheckSpace) {
             vCentre = vPoint;
             vCentre.y -= fHalfHeight;
-            pHit = ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, vSize, pCollision, TNULL, 2,
+            pHit = ACollisionManager2::GetSingleton()->CollideAABB(vCentre, vSize, pCollision, TNULL, 2,
                                                              GetEnemyOwner()->GetCollisionMask(), 0x27);
         }
 
@@ -863,7 +863,7 @@ TBOOL AEnemyBehaviour::Unk7F0D1F7C(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, c
         TVector4 vDirection = vEnemy - vStart;
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection /= fDistance;
-        if (ACollisionManager2::GetSingleton()->Unk7F07D228(vStart, vDirection, fDistance, GetEntity()->GetCollisionObject(), TNULL, 1,
+        if (ACollisionManager2::GetSingleton()->CollideRaySolidFast(vStart, vDirection, fDistance, GetEntity()->GetCollisionObject(), TNULL, 1,
                                                       -0xB1, 0x27) != TNULL) {
             Unk7F0D2794(&TVector4(a_pEnemy->GetPosition()), &vPoint, 0, 1);
             return TFALSE;
@@ -879,7 +879,7 @@ TBOOL AEnemyBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint
     if ((a_pEntity->GetFlags() & 0x10) && ((APlayerEntity *)a_pEntity)->IsInCatapult()) {
         const TVector4 &rcPosition = a_pEntity->GetPosition();
         *a_pPoint = rcPosition;
-        if (ACollisionManager2::GetSingleton()->Unk7F07D228(rcPosition, TVector4::VEC_POSY, a_fGroundDistance,
+        if (ACollisionManager2::GetSingleton()->CollideRaySolidFast(rcPosition, TVector4::VEC_POSY, a_fGroundDistance,
                                                       a_pEntity->GetCollisionObject(), TNULL, 1, a_pEntity->GetCollisionMask(),
                                                       4) != TNULL) {
             a_pPoint->y += a_fGroundDistance;
@@ -926,7 +926,7 @@ TBOOL AEnemyBehaviour::CanSeeEnemy(ABaseEntity *a_pEnemy)
     TVector4 vDirection = vTarget - vEye;
     TFLOAT fDistance = TVector4::Distance(vEye, vTarget);
     vDirection /= fDistance;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(
         vEye, vDirection, fDistance, GetEnemyOwner()->GetCollisionObject(), GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
     if (pHit == TNULL || pHit->m_pOwner == a_pEnemy)
         return TTRUE;

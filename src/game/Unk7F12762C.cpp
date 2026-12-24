@@ -60,13 +60,13 @@ void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
                 Unk7F0C22DC();
             } else {
                 m_iUnk140 = 1;
-                Unk7F0CBAC4(this);
+                TriggerAllTargets(this);
             }
         }
     } else if (iType == 8) {
         if (m_iUnk140 == 0 || m_iUnk144 == 0) {
             m_iUnk140 = 1;
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
             Unk7F0C2360();
         }
     }

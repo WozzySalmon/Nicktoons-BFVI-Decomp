@@ -31,9 +31,9 @@ public:
     // Updates the camera in use.
     void Update(TFLOAT a_fDeltaTime);
     // The camera in use.
-    ACamera *Unk7F029DBC();
+    ACamera *GetCurrentCamera();
     // Changes to camera a_iIndex.
-    void Unk7F029DD0(TINT a_iIndex);
+    void SetCurrentCamera(TINT a_iIndex);
     void Unk7F029E38();
 
     // 0x0 is TSingleton (an empty base takes a word here).

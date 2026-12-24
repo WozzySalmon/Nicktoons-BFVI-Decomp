@@ -54,9 +54,9 @@ public:
     virtual ~APropSecondary();
     virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
     virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
-    virtual void Unk7F0CBAC4() __asm__("fn_7F0CBAC4");
+    virtual void TriggerAllTargets() __asm__("TriggerAllTargets__12ATriggerUtilP11ABaseEntity");
     virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
-    virtual void Unk7F0CBD18() __asm__("fn_7F0CBD18");
+    virtual void GetMessageToSend() __asm__("GetMessageToSend__12ATriggerUtil");
 
     void *m_pSelf; // 0x0
 };
@@ -70,7 +70,7 @@ public:
     virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
 
     TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
-    void Unk7F0CB134(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F0CB134");
+    void AddManualAnimation(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("AddManualAnimation__5APropiffff");
     TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
 
     TUINT8 m_aUnk[0x18]; // 0x128..0x13f
@@ -171,7 +171,7 @@ void APropTramp::Unk7F12875C(void *a_pProps)
     m_iAnimIdleOff = Unk7F0CB0E4("anim_idleoff");
     m_iAnimIdleOn = Unk7F0CB0E4("anim_idleon");
     m_iAnimActivate = Unk7F0CB0E4("anim_activate");
-    Unk7F0CB134(m_iState == 0 ? m_iAnimIdleOff : m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
+    AddManualAnimation(m_iState == 0 ? m_iAnimIdleOff : m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
 void APropTramp::Unk7F128854(void *a_pArg, void *a_pEvent)
@@ -188,7 +188,7 @@ void APropTramp::Unk7F128854(void *a_pArg, void *a_pEvent)
 void APropTramp::Unk7F1288D8()
 {
     if (m_iState == 0) {
-        Unk7F0CB134(m_iAnimActivate, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iAnimActivate, 0.0f, 0.15f, 1.0f, 1.0f);
         m_iState = 1;
     }
 }
@@ -199,7 +199,7 @@ void APropTramp::Unk7F128938(TFLOAT a_fUnk)
     m_pUnk150->Unk7F167250(a_fUnk);
     if (m_iState == 1) {
         if (Unk7F0CB23C(m_iAnimActivate)) {
-            Unk7F0CB134(m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
             m_iState = 2;
         }
     }

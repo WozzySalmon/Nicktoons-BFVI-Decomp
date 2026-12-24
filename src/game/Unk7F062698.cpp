@@ -27,7 +27,7 @@ static const TCHAR *s_aaszPickupPictures[7][2] = {
 TUnk7F062698::TUnk7F062698(TINT a_iType, TINT a_iCount, TINT a_iLarge)
 {
     m_pPicture = new (g_apPoolBlocks[0]) TUnk7F0701C0();
-    m_pPicture->Unk7F18DA20(4);
+    m_pPicture->CreateBuffers(4);
     m_pPicture->SetFlag158(TUnk7F071B74::FLAG170_Fades, TTRUE);
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(GetPickupPicture(a_iType, a_iLarge));
     m_pPicture->SetMaterial(pSection->m_pMaterial);

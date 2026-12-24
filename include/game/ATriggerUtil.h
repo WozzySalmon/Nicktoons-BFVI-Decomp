@@ -22,22 +22,22 @@ class ATriggerUtil {
 public:
     typedef T2SList<ATriggerUtilNode> List;
 
-    ATriggerUtil() __asm__("fn_7F0CB7D4");
+    ATriggerUtil();
     virtual ~ATriggerUtil();
     // Reads the IDs.
     virtual void ProcessParams(AEntityParams *a_pProperties);
     // Looks the entities up.
     virtual void PostCreate();
-    // Sends them the packet of type Unk7F0CBD18().
-    virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity) __asm__("fn_7F0CBAC4");
+    // Sends them the packet of type GetMessageToSend().
+    virtual void TriggerAllTargets(ABaseEntity *a_pEntity);
     // Sends them a packet of type 10.
     virtual void Unk7F0CBC24(ABaseEntity *a_pEntity) __asm__("fn_7F0CBC24");
-    virtual TBOOL Unk7F0CBD18() __asm__("fn_7F0CBD18");
+    virtual TBOOL GetMessageToSend();
 
     // The entity linked to this one at the given place, or TNULL.
-    ABaseEntity *Unk7F0CB934(TINT a_iIndex) __asm__("fn_7F0CB934");
+    ABaseEntity *GetEntityTarget(TINT a_iIndex);
     // Sends them a packet of this type.
-    void Unk7F0CBB80(ABaseEntity *a_pEntity, TINT a_iType) __asm__("fn_7F0CBB80");
+    void SendMessageToTargets(ABaseEntity *a_pEntity, TINT a_iType);
 
     List m_oList; // 0x0
 };

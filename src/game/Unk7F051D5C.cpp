@@ -93,9 +93,9 @@ void ASplashScreenState::OnDeactivate()
 
 void ASplashScreenState::OnActivate()
 {
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
-    lbl_80135098->Unk7F00A374(4);
+    lbl_80135098->SetContext(4);
     Unk7F044FA8(13, 7, 0.0f, 0.0f);
     lbl_801351E8->Unk7F051010(0x40);
     lbl_801351E8->Unk7F050EAC();

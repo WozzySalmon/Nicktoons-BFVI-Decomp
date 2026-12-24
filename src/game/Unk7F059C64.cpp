@@ -23,9 +23,9 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
     : m_oPrompt(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkAC)
 {
     m_iUnk15C0 = 1;
-    lbl_80135098->Unk7F00A374(0);
-    m_oUnk15EC.Unk7F00976C(1, 0, -1.0f);
-    m_oUnk15EC.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(0);
+    m_oUnk15EC.AddMapping(1, 0, -1.0f);
+    m_oUnk15EC.Update(0.0f);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
     m_strText.Format(T2Locale::ms_pSingleton->GetString(141), a_iPlayer + 1);
@@ -72,9 +72,9 @@ void ABonusLevelPlayerReadyState::OnRemoval()
 
 TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oUnk15EC.Unk7F008E50(a_fDeltaTime);
+    m_oUnk15EC.Update(a_fDeltaTime);
     if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
-        AInputHelperResult oResult = m_oUnk15EC.Unk7F009830(1);
+        AInputHelperResult oResult = m_oUnk15EC.IsJustDownWithResult(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
             Unk7F044C88(0);
@@ -85,7 +85,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 void ABonusLevelPlayerReadyState::OnActivate()
 {
     m_oUnk2C.m_pContent->AddChildTail(&m_oText);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompt);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompt);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
 }

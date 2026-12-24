@@ -24,7 +24,7 @@ ABreakpointComponent::~ABreakpointComponent()
     m_oList.DeleteAll();
 }
 
-void ABreakpointComponent::Unk7F0250EC()
+void ABreakpointComponent::TickImp()
 {
     TModelAnimInterface *pAnimInterface = m_pModel->m_pUnk48;
     T2SList<Sequence>::Iterator it = m_oList.Begin();

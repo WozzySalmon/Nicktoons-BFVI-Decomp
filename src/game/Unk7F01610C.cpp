@@ -231,8 +231,8 @@ TBOOL ASoundManager::Unk7F0168C8(TFLOAT a_fDeltaTime)
         }
     }
     TBOOL bHasCamera = lbl_80135134 != TNULL;
-    if (bHasCamera == TTRUE && lbl_80135134->Unk7F029DBC() != TNULL) {
-        ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    if (bHasCamera == TTRUE && lbl_80135134->GetCurrentCamera() != TNULL) {
+        ACamera *pCamera = lbl_80135134->GetCurrentCamera();
         m_oCameraData.m_vPosition = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
         CopyAxis(m_oCameraData.m_vForward, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD));
         CopyAxis(m_oCameraData.m_vUp, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_UP));
@@ -352,7 +352,7 @@ TINT ASoundManager::Unk7F017134(TINT a_iSound, const TVector4 &a_rcPosition, TFL
 TINT ASoundManager::Unk7F017170(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay,
                                 TFLOAT a_fDistanceSq, TINT a_iTrack)
 {
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
     TINT iVoice = Unk7F016F1C(a_iSound, a_fVolume, a_i0, a_fDelay, -1, -2, -1, a_iTrack);

@@ -43,7 +43,7 @@ void APropBonusLevelFinish::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8D90(&m_iSection, "Section");
+    a_pProperties->GetValue(&m_iSection, "Section");
 }
 
 void APropBonusLevelFinish::PostCreate()

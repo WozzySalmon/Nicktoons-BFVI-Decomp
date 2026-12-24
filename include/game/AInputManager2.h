@@ -43,7 +43,7 @@ typedef T2Vector<AInputDeviceHandle, 2> TUnk801350A0;
 template <> TBOOL TUnk801350A0::IsEmpty() const;
 
 // The input manager (0x154 bytes), kept in lbl_80135098: it has the pads and
-// the control modes. Code in game/AInputManager2.cpp and game/Unk7F00A754.cpp.
+// the control modes. Code in game/AInputManager2.cpp and game/UpdateControllers.cpp.
 class AInputManager2 : public TUnkSingletonBase<AInputManager2> {
 public:
     enum {
@@ -56,42 +56,42 @@ public:
 
     void Update(TFLOAT a_fDeltaTime);
     // Takes a controller and gives it back.
-    void AddController(const AInputDeviceHandle &a_rcController);
-    void RemoveController(const AInputDeviceHandle &a_rcController);
+    void AddInGameController(const AInputDeviceHandle &a_rcController);
+    void RemoveInGameController(const AInputDeviceHandle &a_rcController);
     // How many pads there are.
     TINT GetNumPads();
     // Whether the pads vibrate, for the game's settings too.
-    void Unk7F00A3B4(TINT a_iValue);
+    void LoadDeviceButtonConfigFromSave(TINT a_iValue);
     TBOOL Unk7F00A9E4();
-    void Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2);
-    AInputDeviceHandle *Unk7F00A9FC(TINT a_iIndex);
-    void Unk7F00A854(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot);
-    void Unk7F00A884(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot);
+    void GetCursorXY(TINT *a_pOut1, TINT *a_pOut2);
+    AInputDeviceHandle *GetControllerHandle(TINT a_iIndex);
+    void GetCameraAimAxis(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot);
+    void GetCameraMoveAxis(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot);
     // The number of controllers in use.
-    TINT Unk7F00A198();
+    TINT GetConnectedDeviceCount();
     // Finds the pads.
-    void Unk7F00A754();
+    void UpdateControllers();
     // Whether a button of an action is down, on any controller.
-    TBOOL Unk7F00A960(TINT a_iAction);
+    TBOOL GetButtonDown(TINT a_iAction);
     // The port of a device, or 0 when it isn't a pad.
     static TINT Unk7F00AA0C(TInputDevice *a_pDevice);
     // Whether any button is down.
-    TBOOL Unk7F00AA84();
-    void Unk7F00A374(TINT a_iUnk);
-    void Unk7F00A3E4(TINT a_iValue);
+    TBOOL IsAnyButtonPressed();
+    void SetContext(TINT a_iUnk);
+    void SetDeviceButtonConfig(TINT a_iValue);
     // The one with this device, or TNULL.
-    AInputDeviceHandle *Unk7F00A484(void *a_pDevice);
-    void Unk7F00A444(TINT a_iIndex, TINT a_iValue);
-    TINT Unk7F00A454(TINT a_iIndex);
+    AInputDeviceHandle *GetDeviceHandle(void *a_pDevice);
+    void SetPerDeviceButtonConfig(TINT a_iIndex, TINT a_iValue);
+    TINT GetPerDeviceButtonConfig(TINT a_iIndex);
     AInputDeviceHandle *Unk7F00A4B0(TINT a_iIndex);
-    void Unk7F00A464();
-    void Unk7F00A0E4();
+    void ResetPerDeviceButtonConfig();
+    void RemoveAllInGameControllers();
 
     // The stick of a controller, and whether a button of an action is down.
     void GetStick(TVector2 *a_pOut, const AInputDeviceHandle &a_rcController);
-    TBOOL IsActionDown(TINT a_iAction, const AInputDeviceHandle &a_rcController);
-    TBOOL Unk7F00A37C(const AInputDeviceHandle *a_pController);
-    TBOOL Unk7F00A1D8(TINT a_iAction, AInputMap::ActionMap *a_pActions, void *a_pController);
+    TBOOL GetButtonDown(TINT a_iAction, const AInputDeviceHandle &a_rcController);
+    TBOOL CheckIfValidDevice(const AInputDeviceHandle *a_pController);
+    TBOOL GetButtonDown(TINT a_iAction, AInputMap::ActionMap *a_pActions, void *a_pController);
 
     static AInputManager2 *ms_pSingleton __asm__("lbl_80135098");
 

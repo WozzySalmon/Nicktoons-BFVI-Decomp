@@ -224,7 +224,7 @@ TBOOL AAINavigator::BuildPathCheckGround(BuildPathState &a_rState, const TVector
         TFLOAT fDistance = 3.5f;
         TVector4 vRayStart = a_rvGoal;
         vRayStart.y -= 0.5f;
-        ACollisionObject *pGround = ACollisionManager2::GetSingleton()->Unk7F07D228(vRayStart, TVector4::VEC_POSY, fDistance,
+        ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRaySolidFast(vRayStart, TVector4::VEC_POSY, fDistance,
                                                                          GetEntity()->GetCollisionObject(), TNULL, 0, -0xB1, 0x27);
         if (pGround == TNULL) {
             Unk7F146AB4(a_rvGoal, 2);

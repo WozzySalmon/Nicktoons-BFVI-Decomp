@@ -17,7 +17,7 @@ AEntityHash::~AEntityHash()
 {
 }
 
-void AEntityHash::Unk7F0C6964(ABaseEntity *a_pEntity)
+void AEntityHash::Remove(ABaseEntity *a_pEntity)
 {
     AEntityHashRef *pItem = a_pEntity->m_pGridItems;
     while (pItem) {
@@ -29,7 +29,7 @@ void AEntityHash::Unk7F0C6964(ABaseEntity *a_pEntity)
     }
 }
 
-void AEntityHash::Unk7F0C69C8(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ,
+void AEntityHash::Init(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ,
                                TINT a_iCellsX, TINT a_iCellsZ)
 {
     m_pSystem = a_pSystem;
@@ -54,9 +54,9 @@ static inline TINT RoundDown(TFLOAT a_fValue)
     return (TINT)a_fValue;
 }
 
-void AEntityHash::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
+void AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
 {
-    Unk7F0C6964(a_pEntity);
+    Remove(a_pEntity);
     TVector4 vPosition;
     vPosition = a_pEntity->GetBasePosition();
     TFLOAT fRadius = a_pEntity->m_fUnk68;
@@ -99,12 +99,12 @@ void AEntityHash::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
     a_pEntity->m_pGridItems = pFirst;
 }
 
-AEntityHashResult *AEntityHash::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
+AEntityHashResult *AEntityHash::Query(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
                                               AEntityHashFilter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2,
                                               TBOOL a_bSkipOthers)
 {
     // FRAMEGAP: 16 bytes at 0x8 of the frame that nothing touches (a TVector4?).
-    Unk7F0C7210();
+    NextTimeStamp();
     *a_puiCount = 0;
     TFLOAT fMinX = a_rcPosition.x - a_fRadius;
     TFLOAT fMaxX = a_rcPosition.x + a_fRadius;
@@ -125,11 +125,11 @@ AEntityHashResult *AEntityHash::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT
                 continue;
             pCell->m_uiSearch = sm_uiSearch;
             if (!a_bSkipOthers && pCell->m_oOthers.IsLinked()) {
-                if (!Unk7F0C7064(&pCell->m_oOthers, a_rcPosition, a_fRadius, a_puiCount, a_uiMax, a_bHeight, a_pFilter))
+                if (!QueryList(&pCell->m_oOthers, a_rcPosition, a_fRadius, a_puiCount, a_uiMax, a_bHeight, a_pFilter))
                     return m_aResults;
             }
             if (pCell->m_oEntities.IsLinked()) {
-                if (!Unk7F0C7064(&pCell->m_oEntities, a_rcPosition, a_fRadius, a_puiCount, a_uiMax, a_bHeight, a_pFilter))
+                if (!QueryList(&pCell->m_oEntities, a_rcPosition, a_fRadius, a_puiCount, a_uiMax, a_bHeight, a_pFilter))
                     return m_aResults;
             }
         }
@@ -137,7 +137,7 @@ AEntityHashResult *AEntityHash::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT
     return m_aResults;
 }
 
-TBOOL AEntityHash::Unk7F0C7064(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
+TBOOL AEntityHash::QueryList(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
                                 TUINT32 a_uiMax, TBOOL a_bHeight, AEntityHashFilter *a_pFilter)
 {
     for (AEntityHashRef *pItem = a_pList->m_pNext; pItem != a_pList; pItem = pItem->m_pNext) {
@@ -168,14 +168,14 @@ TBOOL AEntityHash::Unk7F0C7064(AEntityHashRef *a_pList, const TVector4 &a_rcPosi
     return TTRUE;
 }
 
-TUINT AEntityHash::Unk7F0C7210()
+TUINT AEntityHash::NextTimeStamp()
 {
     TUINT uiOld = sm_uiSearch++;
     if (uiOld > sm_uiSearch) {
         // The number has started from 0 again.
         sm_uiSearch = 1;
         if (m_pSystem)
-            m_pSystem->Unk7F0C5890(0);
+            m_pSystem->SetAllUnitTimeStamps(0);
     }
     return sm_uiSearch;
 }

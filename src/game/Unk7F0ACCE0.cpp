@@ -33,7 +33,7 @@ void GCSaveLoadState::ShowMessage(TINT a_iText, TINT a_iAnswer1)
     m_iChoice = 0;
     m_iAnswer1 = a_iAnswer1;
     m_pMenu = new TUnk7F06B4D4();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iText), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
@@ -50,7 +50,7 @@ void GCSaveLoadState::Ask2(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iAnswer1 = a_iAnswer1;
     m_iAnswer2 = a_iAnswer2;
     m_pMenu = new TUnk7F06B4D4();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     if (a_iTitle != -1)
@@ -81,7 +81,7 @@ void GCSaveLoadState::Ask3(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iAnswer1 = a_iAnswer1;
     m_iAnswer2 = a_iAnswer2;
     m_pMenu = new TUnk7F06B4D4();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     if (a_iTitle != -1)
@@ -119,9 +119,9 @@ void GCSaveLoadState::Ask4(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iAnswer4 = a_iAnswer4;
     // The screen's size, not used.
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     m_pMenu = new TUnk7F06B4D4();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     if (a_iTitle != -1)
@@ -183,5 +183,5 @@ void GCSaveLoadState::ShowPrompts(TINT a_iPrompts)
     m_oPrompts.SetAnchors(7, 7);
     m_oPrompts.SetTransform(0.0f, -TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
     m_oPrompts.SetUnk50(0x40);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompts);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompts);
 }

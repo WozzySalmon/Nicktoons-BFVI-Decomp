@@ -491,7 +491,7 @@ TBOOL TUnk7F07E208::Unk7F07F25C(TUnk7F081F48 *a_pList, const TVector4 &a_rcSpher
         oHit.m_iGroup = pCollision->GetGroup(iFace);
         TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
         if (rGroup.uiUnk3 & a_uiMask) {
-            oPlane.Unk7F2948EC(oHit.m_apVertices[0]->AsVector3(), oHit.m_apVertices[1]->AsVector3(), oHit.m_apVertices[2]->AsVector3());
+            oPlane.Set(oHit.m_apVertices[0]->AsVector3(), oHit.m_apVertices[1]->AsVector3(), oHit.m_apVertices[2]->AsVector3());
             if (oPlane.GetDistance(vCenter) < -oSphere.mRadius)
                 continue;
             oHit.m_vNormal = oPlane.GetNormal();
@@ -513,7 +513,7 @@ TBOOL TUnk7F07E208::Unk7F07F25C(TUnk7F081F48 *a_pList, const TVector4 &a_rcSpher
     TPlane oPlane2;
     for (TINT j = 0; j < iCount; j++) {
         TUnk7F07F25CRecord &rHit = oHits.m_aItems[j];
-        oPlane2.Unk7F2948EC(rHit.m_apVertices[0]->AsVector3(), rHit.m_apVertices[1]->AsVector3(), rHit.m_apVertices[2]->AsVector3());
+        oPlane2.Set(rHit.m_apVertices[0]->AsVector3(), rHit.m_apVertices[1]->AsVector3(), rHit.m_apVertices[2]->AsVector3());
         TFLOAT fDistance = TMath::Abs(oPlane2.GetDistance(vCenter));
         if (fDistance >= oSphere.mRadius)
             continue;
@@ -973,7 +973,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->GetTriangle(iFace, oHit.m_apVertices);
-            oPlane.Unk7F2948EC(oHit.m_apVertices[0]->AsVector3(), oHit.m_apVertices[1]->AsVector3(), oHit.m_apVertices[2]->AsVector3());
+            oPlane.Set(oHit.m_apVertices[0]->AsVector3(), oHit.m_apVertices[1]->AsVector3(), oHit.m_apVertices[2]->AsVector3());
             oHit.m_oPlane = oPlane;
             oHit.m_iGroup = pCollision->GetGroup(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
@@ -986,7 +986,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
                 if (a_pFunctor->PreFilterSweptSpherePoly(vWorld))
                     continue;
             }
-            if (oHit.m_oPlane.AsVector4().Unk7F299154(rcDirection) >= 0.0f)
+            if (oHit.m_oPlane.AsVector4().DotProduct3(rcDirection) >= 0.0f)
                 continue;
             oHit.m_fDistance = TVector3::DotProduct(rcStart.AsVector3(), oHit.m_oPlane.m_Normal) - oHit.m_oPlane.m_fDistance;
             oHits.Push(oHit);

@@ -30,7 +30,7 @@ static inline TBOOL IsJumpDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Jump) &&
-        AInputManager2::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Jump, a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->GetButtonDown(APlayerEntity::ACTION_Jump, a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -46,7 +46,7 @@ static inline TBOOL IsAttackDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Attack) &&
-        AInputManager2::ms_pSingleton->IsActionDown(a_pPlayer->GetAttackAction(), a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->GetButtonDown(a_pPlayer->GetAttackAction(), a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -62,7 +62,7 @@ static inline TBOOL IsSpecialDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Special) &&
-        AInputManager2::ms_pSingleton->IsActionDown(a_pPlayer->GetSpecialAction(), a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->GetButtonDown(a_pPlayer->GetSpecialAction(), a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -78,7 +78,7 @@ static inline TBOOL IsUseDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Use) &&
-        AInputManager2::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Use, a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->GetButtonDown(APlayerEntity::ACTION_Use, a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -94,7 +94,7 @@ static inline TBOOL IsSwapDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Swap) &&
-        AInputManager2::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Swap, a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->GetButtonDown(APlayerEntity::ACTION_Swap, a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }

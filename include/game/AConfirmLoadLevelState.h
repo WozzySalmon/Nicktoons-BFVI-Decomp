@@ -13,7 +13,7 @@ public:
     AConfirmLoadLevelState(const TCHAR *a_szLevel);
     virtual ~AConfirmLoadLevelState();
 
-    virtual TBOOL Unk7F045AFC();
+    virtual TBOOL WasControllerRemoved();
     virtual void OnInsertion();
     virtual void OnRemoval();
     virtual void OnActivate();

@@ -108,7 +108,7 @@ void APickup::ProcessParams(AEntityParams *a_pParams)
 {
     ABaseEntity::ProcessParams(a_pParams);
     ATriggerUtil::ProcessParams(a_pParams);
-    a_pParams->Unk7F0C8E44(&m_fRespawnTime, "RespawnTime");
+    a_pParams->GetValue(&m_fRespawnTime, "RespawnTime");
     LoadModel();
 }
 
@@ -191,7 +191,7 @@ void APickup::OnLODChanging(TINT a_iLOD)
 
 void APickup::Render()
 {
-    m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+    m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
     if (m_iModel != -1)
         AInstanceRenderer::GetSingleton()->Add(m_iModel, lbl_801355B0->GetRotation(m_uiRotationIndex), &GetPosition(), m_fAlpha, 0xFFFFFFFF);
 }
@@ -259,7 +259,7 @@ void APickup::SetPosition(const TVector4 &a_rcPosition)
 {
     ABaseEntity::SetPosition(a_rcPosition);
     m_pCollision->SetCenter(a_rcPosition);
-    m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), TTRUE);
+    m_oShadow.Update(GetPosition(), GetCollisionObject(), TTRUE);
 }
 
 void APickup::OnCollected()
@@ -277,7 +277,7 @@ void APickup::OnCollected()
             }
         }
     }
-    Unk7F0CBAC4(this);
+    TriggerAllTargets(this);
     Despawn();
 }
 
@@ -314,7 +314,7 @@ void APickup::UpdateDrop(TFLOAT a_fDeltaTime)
     TFLOAT fStep;
     APickupCollisionFunctor oFunctor(this);
     ACollisionObject *pIgnore = m_pIgnoredEntity->GetCollisionObject();
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(GetBasePosition(), GetHalfSize(), vMove, fDistance, vNormal, 0.0f, fStep, pIgnore,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(GetBasePosition(), GetHalfSize(), vMove, fDistance, vNormal, 0.0f, fStep, pIgnore,
                                                                  &oFunctor, 0x28, -0xB1, 0x27);
     if (pHit) {
         if (m_vVelocity.Magnitude() <= 1.5f) {
@@ -322,7 +322,7 @@ void APickup::UpdateDrop(TFLOAT a_fDeltaTime)
             OnDropFinished();
             m_uiPickupState = PICKUPSTATE_Idle;
         } else {
-            TFLOAT fSpeed = m_vVelocity.Unk7F299154(vNormal) * 2.0f;
+            TFLOAT fSpeed = m_vVelocity.DotProduct3(vNormal) * 2.0f;
             TVector4 vReflect = vNormal;
             vReflect *= fSpeed;
             m_vVelocity -= vReflect;

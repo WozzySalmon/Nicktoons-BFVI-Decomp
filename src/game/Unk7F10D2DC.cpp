@@ -88,14 +88,14 @@ void TUnk8013558C::Unk7F10D6F8()
 
 void TUnk8013558C::AssignCharacters()
 {
-    AInputManager2::ms_pSingleton->Unk7F00A0E4();
+    AInputManager2::ms_pSingleton->RemoveAllInGameControllers();
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     pInput->Update(0.1f);
-    TINT iNumPads = pInput->Unk7F00A198();
+    TINT iNumPads = pInput->GetConnectedDeviceCount();
     if (iNumPads == 0) {
         TThread::Sleep(100);
         pInput->Update(0.1f);
-        iNumPads = pInput->Unk7F00A198();
+        iNumPads = pInput->GetConnectedDeviceCount();
     }
 
     while (m_oUnk04.Size() > TMath::Max(iNumPads, 1)) {
@@ -106,7 +106,7 @@ void TUnk8013558C::AssignCharacters()
         m_oUnk04.PushBack(m_oUnk1C.PopBack());
 
     if (iNumPads == 0) {
-        AInputDeviceHandle oController = *pInput->Unk7F00A9FC(0);
+        AInputDeviceHandle oController = *pInput->GetControllerHandle(0);
         oController.m_pUnk0 = lbl_80135238;
         AddPlayer(0, oController);
     } else {
@@ -135,11 +135,11 @@ void TUnk8013558C::AssignCharacters()
                         }
                     }
                 }
-                AInputManager2::ms_pSingleton->AddController(m_oUnk04.At(i)->GetController());
+                AInputManager2::ms_pSingleton->AddInGameController(m_oUnk04.At(i)->GetController());
             } else {
-                AInputDeviceHandle oController = *pInput->Unk7F00A9FC(iController++);
+                AInputDeviceHandle oController = *pInput->GetControllerHandle(iController++);
                 while (HasController(oController) == TTRUE)
-                    oController = *pInput->Unk7F00A9FC(iController++);
+                    oController = *pInput->GetControllerHandle(iController++);
                 AddPlayer(i, oController);
             }
         }
@@ -157,7 +157,7 @@ void TUnk8013558C::AddPlayer(TINT a_iPlayer, const AInputDeviceHandle &a_rcContr
         }
     }
     m_oUnk04.At(a_iPlayer)->SetController(a_rcController);
-    AInputManager2::ms_pSingleton->AddController(a_rcController);
+    AInputManager2::ms_pSingleton->AddInGameController(a_rcController);
 }
 
 void TUnk8013558C::ClearCharacters()
@@ -206,7 +206,7 @@ void TUnk8013558C::ReplaceCharacter(APlayerEntity *a_pOld, APlayerEntity *a_pNew
 void TUnk8013558C::RemovePlayer(APlayerEntity *a_pCharacter)
 {
     TUnk7F10E30CEntry *pPlayer = a_pCharacter->m_pEntry;
-    AInputManager2::ms_pSingleton->RemoveController(pPlayer->GetController());
+    AInputManager2::ms_pSingleton->RemoveInGameController(pPlayer->GetController());
     a_pCharacter->SetPlayer(TNULL, TTRUE);
     pPlayer->SetController(AInputDeviceHandle());
     pPlayer->SetCharacter(TNULL);
@@ -222,7 +222,7 @@ void TUnk8013558C::Unk7F10E048()
     AInputDeviceHandle oNone = g_oNoController;
     while (m_oUnk04.Size() > 0) {
         TUnk7F10E30CEntry *pPlayer = m_oUnk04.Back();
-        AInputManager2::ms_pSingleton->RemoveController(pPlayer->GetController());
+        AInputManager2::ms_pSingleton->RemoveInGameController(pPlayer->GetController());
         pPlayer->SetController(oNone);
         m_oUnk1C.PushBack(pPlayer);
         m_oUnk04.PopBack();
@@ -323,9 +323,9 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (!lbl_801352C8->IsInBonusLevel()) {
-        for (TINT i = 0; i < pInput->Unk7F00A198(); i++) {
-            AInputDeviceHandle *pController = pInput->Unk7F00A9FC(i);
-            if (!HasController(*pController) && pInput->IsActionDown(0x10, *pController)) {
+        for (TINT i = 0; i < pInput->GetConnectedDeviceCount(); i++) {
+            AInputDeviceHandle *pController = pInput->GetControllerHandle(i);
+            if (!HasController(*pController) && pInput->GetButtonDown(0x10, *pController)) {
                 APlayerEntity *pCharacter = GetFreeCharacter();
                 if (pCharacter != TNULL) {
                     for (TINT j = 0; j < m_oUnk04.Size(); j++) {
@@ -337,7 +337,7 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
                     pPlayer->SetController(*pController);
                     pPlayer->SetCharacter(pCharacter);
                     pCharacter->SetPlayer(pPlayer, TFALSE);
-                    pInput->AddController(*pController);
+                    pInput->AddInGameController(*pController);
                     m_oUnk04.PushBack(pPlayer);
                     if (m_oUnk04.Size() > 1 && (pCharacter->GetFlags() & 0xE00) != 0x800)
                         pCharacter->TeleportTo(m_oUnk04.At(m_iUnk50)->m_pPlayer, 0);

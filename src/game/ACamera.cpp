@@ -135,7 +135,7 @@ static TSTRIPPED TFLOAT ACamera_Stripped1() { return 1.0f; }
 static TSTRIPPED TFLOAT ACamera_Stripped2() { return 1.0f; }
 static TSTRIPPED TFLOAT ACamera_Stripped3(TFLOAT a_fValue) { return a_fValue == 1.0f ? 0.5f : a_fValue; }
 
-TBOOL ACamera::Unk7F02948C(const TVector4 &a_rcCenter, TFLOAT a_fRadius, TFLOAT a_fLength)
+TBOOL ACamera::IsInViewCone(const TVector4 &a_rcCenter, TFLOAT a_fRadius, TFLOAT a_fLength)
 {
     TVector4 vPosition = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vDirection = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);

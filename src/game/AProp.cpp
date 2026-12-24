@@ -33,8 +33,8 @@ void AProp::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C91C0(&m_szMesh, "Mesh");
-    Unk7F0CBFA4();
+    a_pProperties->GetString(&m_szMesh, "Mesh");
+    CreateModelComponent();
     Unk7F0CC058();
     m_szMesh = TNULL;
     Unk7F0CAB64();
@@ -49,7 +49,7 @@ void AProp::Unk7F0CAB14(const TCHAR *a_szMesh)
 {
     if (m_iUnk13c == 0) {
         m_szMesh = a_szMesh;
-        Unk7F0CBFA4();
+        CreateModelComponent();
         m_szMesh = TNULL;
         Unk7F0CAB64();
         m_iUnk13c = 1;
@@ -116,7 +116,7 @@ TINT AProp::Unk7F0CB0E4(const TCHAR *a_szName)
     return GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700(a_szName);
 }
 
-TAnimation *AProp::Unk7F0CB134(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk)
+TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk)
 {
     TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pUnk48;
     pInterface->Unk7F02885C(0.15f);
@@ -148,7 +148,7 @@ void AProp::Unk7F0CB2E0()
     GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F02885C(0.15f);
 }
 
-TAnimation *AProp::Unk7F0CB328()
+TAnimation *AProp::GetPlayingManualAnimation()
 {
     TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F0286CC(m_iUnk134);
     if (pAnimation && pAnimation->m_fTotalTime > 0.0f && pAnimation->m_fTotalTime < pAnimation->GetSequencePtr()->GetDuration())

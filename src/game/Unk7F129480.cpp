@@ -38,17 +38,17 @@ APropTriggerEnemyGroup::~APropTriggerEnemyGroup() { m_oEnemyInfos.Clear(); }
 void APropTriggerEnemyGroup::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8D90(&m_iNumWaves, "EnemyWavesCount");
-    a_pProperties->Unk7F0C8E44(&m_fConstantDelayTime, "ConstantDelayTime");
-    a_pProperties->Unk7F0C8E44(&m_fWaveDelay, "Delay");
+    a_pProperties->GetValue(&m_iNumWaves, "EnemyWavesCount");
+    a_pProperties->GetValue(&m_fConstantDelayTime, "ConstantDelayTime");
+    a_pProperties->GetValue(&m_fWaveDelay, "Delay");
     m_fWaveTimer = m_fWaveDelay;
     a_pProperties->Unk7F0C8EF8(&m_bSpawnOnTriggerOnly, "SpawnOnTriggerOnly");
     TINT iPickupType;
-    a_pProperties->Unk7F0C8D90(&iPickupType, "PickupType");
+    a_pProperties->GetValue(&iPickupType, "PickupType");
     m_iPickupType = iPickupType;
-    a_pProperties->Unk7F0C8D90(&m_iPickupCount, "PickupCount");
-    a_pProperties->Unk7F0C8E44(&m_fPickupChance, "PickupChance");
-    a_pProperties->Unk7F0C8E44(&m_fHealthChance, "HealthChance");
+    a_pProperties->GetValue(&m_iPickupCount, "PickupCount");
+    a_pProperties->GetValue(&m_fPickupChance, "PickupChance");
+    a_pProperties->GetValue(&m_fHealthChance, "HealthChance");
     // A negative chance takes the type's.
     if (m_fPickupChance < 0.0f)
         m_fPickupChance = ((TFLOAT *)GetTypeData())[1];
@@ -141,12 +141,12 @@ void APropTriggerEnemyGroup::SpawnGroupAllDeadUpdate(TFLOAT a_fDeltaTime)
         m_eState = TRIGGERSTATE_Delay;
     }
     if (m_iNumWaves == 0) {
-        Unk7F0CBAC4(this);
+        TriggerAllTargets(this);
     } else {
         m_iCurrentWave++;
         if (m_iCurrentWave >= m_iNumWaves && !m_bSpawnOnTriggerOnly) {
             m_eState = TRIGGERSTATE_Finished;
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
             m_pFlags->m_uFlags &= ~0x100;
             m_pFlags->m_uFlags |= 0x4000;
         }
@@ -185,7 +185,7 @@ void APropTriggerEnemyGroup::SpawnEnemyGroup(TFLOAT a_fDeltaTime)
 
 void APropTriggerEnemyGroup::SpawnEnemy(SpawnedEnemy &a_rSpawned, EnemyInfo *a_pInfo)
 {
-    AEnemyWrapper *pWrapper = (AEnemyWrapper *)Unk7F0CB934(a_pInfo->m_iTarget);
+    AEnemyWrapper *pWrapper = (AEnemyWrapper *)GetEntityTarget(a_pInfo->m_iTarget);
     TINT iPickupType;
     TINT iPickupCount;
     GetPickupAttribs(iPickupType, iPickupCount);

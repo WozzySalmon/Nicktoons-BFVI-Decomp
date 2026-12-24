@@ -24,7 +24,7 @@ public:
     AMovieState(const TCHAR *a_szName, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext);
     AMovieState(const TCHAR **a_pszNames, TINT a_iNumMovies, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext);
     virtual ~AMovieState();
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();

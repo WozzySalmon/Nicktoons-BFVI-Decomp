@@ -57,7 +57,7 @@ public:
     void RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit);
     void RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle);
     // Whether a sphere is in the cone that the camera sees, a_fLength long.
-    TBOOL Unk7F02948C(const TVector4 &a_rcCenter, TFLOAT a_fRadius, TFLOAT a_fLength);
+    TBOOL IsInViewCone(const TVector4 &a_rcCenter, TFLOAT a_fRadius, TFLOAT a_fLength);
     void SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes);
     // Starts a shake.
     void Unk7F0296C0(TINT a_iMode, TFLOAT a_fStart, TFLOAT a_fDuration);

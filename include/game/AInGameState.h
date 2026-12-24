@@ -23,7 +23,7 @@ public:
 
     AInGameState();
     virtual ~AInGameState();
-    virtual TBOOL Unk7F045AFC();
+    virtual TBOOL WasControllerRemoved();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();

@@ -34,7 +34,7 @@ TINT TMath::RayVsCircle3D(const TVector4 &a_rcRayOrigin, const TVector4 &a_rcRay
     TFLOAT fDistToCenterSq = vecRayToCenter.MagnitudeSq();
 
     if (fDistToCenterSq >= fRadiusSq) {
-        TFLOAT fDot = vecRayToCenter.Unk7F299154(a_rcRayDir);
+        TFLOAT fDot = vecRayToCenter.DotProduct3(a_rcRayDir);
         if (fDot < 0.0f)
             return 0;
         if (fDistToCenterSq - fDot * fDot > fRadiusSq)
@@ -42,7 +42,7 @@ TINT TMath::RayVsCircle3D(const TVector4 &a_rcRayOrigin, const TVector4 &a_rcRay
     }
 
     vecRayToCenter *= -1.0f;
-    TFLOAT fDot = vecRayToCenter.Unk7F299154(a_rcRayDir) * 2.0f;
+    TFLOAT fDot = vecRayToCenter.DotProduct3(a_rcRayDir) * 2.0f;
     TFLOAT fDisc = fDot * fDot - (fDistToCenterSq - fRadiusSq) * 4.0f;
 
     if (fDisc < 0.0f)
@@ -391,7 +391,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         vecNormal.Normalise();
 
         // Moving away from the triangle.
-        if (vecNormal.Unk7F299154(a_rcDirection) >= 0.0f)
+        if (vecNormal.DotProduct3(a_rcDirection) >= 0.0f)
             return TFALSE;
     }
 
@@ -407,7 +407,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         for (TINT i = 0; i < 8; i++) {
             const TVector4 &rcCorner = reinterpret_cast<const TVector4 *>(s_afCornerDims)[i];
 
-            if (rcCorner.Unk7F299154(a_rcDirection) < 0.0f)
+            if (rcCorner.DotProduct3(a_rcDirection) < 0.0f)
                 continue;
 
             vecCorner = rcCorner;
@@ -460,7 +460,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
             const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
 
             vecMid = rcEdgeStart + rcEdgeEnd;
-            if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
+            if (vecMid.DotProduct3(a_rcDirection) < 0.0f)
                 continue;
 
             vecStart = rcEdgeStart * a_rcHalfExtents;
@@ -535,7 +535,7 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
     TVector4 vecNormal;
     vecNormal.CrossProduct(vecSegment, a_rcDirection);
     vecNormal.Normalise();
-    TFLOAT fPlaneD = vecNormal.Unk7F299154(a_rcStart);
+    TFLOAT fPlaneD = vecNormal.DotProduct3(a_rcStart);
 
     // Drops the normal's largest axis.
     TVector4 vecAbsNormal = vecNormal;
@@ -678,7 +678,7 @@ TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TV
     TFLOAT fStartYSq = a_rcLineStart.y * a_rcLineStart.y;
     TFLOAT fStartZSq = a_rcLineStart.z * a_rcLineStart.z;
     TFLOAT fC = fCenterXSq + fCenterYSq + fCenterZSq + fStartXSq + fStartYSq + fStartZSq -
-                a_rcCenter.Unk7F299154(a_rcLineStart) * 2.0f - a_fRadius * a_fRadius;
+                a_rcCenter.DotProduct3(a_rcLineStart) * 2.0f - a_fRadius * a_fRadius;
     TFLOAT fDiscriminant = fB * fB - 4.0f * fA * fC;
 
     if (fDiscriminant < 0.0f)
@@ -735,7 +735,7 @@ static TSTRIPPED void TMath_Stripped42(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
 // AsVector3() in place of the casts it keeps them.
 static inline void SetPlane(TPlane &a_rPlane, const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2, const TVector4 &a_rcPoint3)
 {
-    a_rPlane.Unk7F2948EC((const TVector3 &)a_rcPoint1, (const TVector3 &)a_rcPoint2, (const TVector3 &)a_rcPoint3);
+    a_rPlane.Set((const TVector3 &)a_rcPoint1, (const TVector3 &)a_rcPoint2, (const TVector3 &)a_rcPoint3);
 }
 
 TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
@@ -870,7 +870,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
             TVector4 vecToEnd = vecEnd - vecHit;
 
             // The hit is between the edge's ends.
-            if (vecToStart.Unk7F299154(vecToEnd) <= 0.0f) {
+            if (vecToStart.DotProduct3(vecToEnd) <= 0.0f) {
                 iResult += 16;
                 a_rfDistance = fT;
                 a_rNormal = a_rcCenter - vecTouch;

@@ -81,7 +81,7 @@ public:
     TINT CPrintf(const TCHAR *a_szFormat, ...);
     // Reads the next line that isn't empty (at most a_iSize characters) and
     // returns its length.
-    TINT Unk7F175478(TCHAR *a_szLine, TINT a_iSize);
+    TINT ReadLine(TCHAR *a_szLine, TINT a_iSize);
 
     // Opens a file through the file manager (a_eMode 1 is reading) and
     // gives it back to its file system.

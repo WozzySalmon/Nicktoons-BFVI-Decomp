@@ -144,7 +144,7 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_AirShootHit:
     case STATE_AirShootEnd:
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             if (m_iUnk0C == STATE_AirShootHit) {
                 SetState(STATE_AirShootEnd);
             } else {
@@ -165,22 +165,22 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_RunShoot:
     case STATE_RunShootHit:
     case STATE_AirShoot:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(m_iUnk0C + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(STATE_AttackEnd);
         break;
     case STATE_Attack3Hit:
     case STATE_ShootEnd:
     case STATE_RunShootEnd:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
         break;
     case STATE_AttackEnd:
-        if (Unk7F0C21CC() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
+        if (HasStateTimedOut() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
             SetState(GetMoveState());
         break;
     }

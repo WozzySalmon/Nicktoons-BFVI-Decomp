@@ -27,7 +27,7 @@ T2GUIPolygon::~T2GUIPolygon()
         delete[] m_pPoints;
 }
 
-void T2GUIPolygon::Unk7F18DA20(TINT a_iCount)
+void T2GUIPolygon::CreateBuffers(TINT a_iCount)
 {
     m_iNumPoints = a_iCount;
     m_pPoints = new TVector2[a_iCount];
@@ -75,7 +75,7 @@ void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void T2GUIPolygon::Render()
 {
-    T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
+    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_uiColour);
     pRenderer->RenderTriStrip(m_pPoints, m_pUVs, m_iNumPoints);

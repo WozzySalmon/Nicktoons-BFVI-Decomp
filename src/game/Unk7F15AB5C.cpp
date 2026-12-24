@@ -30,7 +30,7 @@ AProjectileSeedPod::~AProjectileSeedPod() {}
 void AProjectileSeedPod::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
+    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         ABaseEntity *pOwner = m_pOwner;

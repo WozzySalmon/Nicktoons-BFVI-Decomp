@@ -16,7 +16,7 @@ public:
     ACheckAutosave(ACheckAutosaveMenuState *a_pScreen);
     virtual ~ACheckAutosave() {};
     virtual void OnRemoval();
-    virtual TBOOL Unk7F045AFC() __asm__("fn_7F065358");
+    virtual TBOOL WasControllerRemoved();
 
     ACheckAutosaveMenuState *m_pScreen; // 0x2D4
 };
@@ -108,4 +108,4 @@ void ACheckAutosaveMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-inline TBOOL ACheckAutosave::Unk7F045AFC() { return TTRUE; }
+inline TBOOL ACheckAutosave::WasControllerRemoved() { return TTRUE; }

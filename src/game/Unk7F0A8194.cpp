@@ -22,7 +22,7 @@ extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 SaveLoad::SaveLoad()
     : m_iUnk2C(0)
 {
-    lbl_80135098->Unk7F00A374(0);
+    lbl_80135098->SetContext(0);
 }
 
 void SaveLoad::OnActivate()

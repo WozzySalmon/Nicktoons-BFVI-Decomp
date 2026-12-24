@@ -81,11 +81,11 @@ void ADamnBird::InitAttackState() { SetState(19); }
 TBOOL ADamnBird::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_PeckStart || GetState() == STATE_Peck) {
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     }
-    return Unk7F0C21CC();
+    return HasStateTimedOut();
 }
 
 void ADamnBird::InitTask28State() { SetState(22); }

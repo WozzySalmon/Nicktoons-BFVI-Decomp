@@ -62,13 +62,13 @@ APropCoconukeTree::~APropCoconukeTree() {}
 void APropCoconukeTree::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8E44(&m_fAttackTimeout, "AttackTimeout");
+    a_pProperties->GetValue(&m_fAttackTimeout, "AttackTimeout");
 }
 
 void APropCoconukeTree::PostCreate()
 {
     AProp::PostCreate();
-    m_pCoconuke = (APropCoconuke *)ATriggerUtil::Unk7F0CB934(0);
+    m_pCoconuke = (APropCoconuke *)ATriggerUtil::GetEntityTarget(0);
     m_iAnimInteract = Unk7F0CB0E4("anim_interact");
     m_iCocoNode = GetModelComponent()->m_pModelInstance->GetNode("cocolocator");
 }
@@ -91,7 +91,7 @@ void APropCoconukeTree::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPa
 void APropCoconukeTree::Unk7F138374()
 {
     m_fTimeLeft = m_fAttackTimeout;
-    Unk7F0CB134(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
+    AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
     if (m_pCoconuke->m_bActive)
         return;
 

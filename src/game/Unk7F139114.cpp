@@ -51,7 +51,7 @@ void APropRipZipper::InitAmmo()
 void APropRipZipper::ProcessParams(AEntityParams *a_pProperties)
 {
     APropCatapult::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8E44(&m_fProjectileTimer, "ProjectileTimer");
+    a_pProperties->GetValue(&m_fProjectileTimer, "ProjectileTimer");
 }
 
 void APropRipZipper::Fire()

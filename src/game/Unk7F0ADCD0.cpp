@@ -97,7 +97,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         m_eState = STATE_Save;
         TINT iOldUnk = lbl_80135098->m_iUnk134;
         m_pAutosaveState = new AAutosaveState();
-        lbl_80135098->Unk7F00A374(iOldUnk);
+        lbl_80135098->SetContext(iOldUnk);
         break;
     }
     case STATE_Save:
@@ -208,7 +208,7 @@ void AAutosaveManager::GetFade(TINT a_iIconState, TUnk7F0676F4 &a_rParams)
 void AAutosaveManager::StartFade(TINT a_iIconState)
 {
     if (a_iIconState == ICONSTATE_FadeIn)
-        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+        AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     TUnk7F0676F4 oParams;
     GetFade(a_iIconState, oParams);
     m_oFade.RemoveElement(&m_oText);

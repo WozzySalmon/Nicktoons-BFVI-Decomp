@@ -10,7 +10,7 @@ class AEndLevelSaveState : public SaveLoadSKU {
 public:
     AEndLevelSaveState();
     virtual ~AEndLevelSaveState() {};
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual void OnRemoval();
     virtual void OnActivate();
 

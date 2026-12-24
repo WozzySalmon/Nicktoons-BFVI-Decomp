@@ -59,7 +59,7 @@ void APickupGeneric::PostCreate()
 void APickupGeneric::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szType;
-    a_pProperties->Unk7F0C910C(&szType, "PickupType");
+    a_pProperties->GetValue(&szType, "PickupType");
     m_uiPickupType = Unk7F13CB74(szType);
     APickup::ProcessParams(a_pProperties);
 }

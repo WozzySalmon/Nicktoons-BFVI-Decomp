@@ -71,11 +71,11 @@ void AInsectGuard::InitAttackState() { SetState(STATE_Attack); }
 TBOOL AInsectGuard::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk0C == STATE_Attack) {
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     }
-    return Unk7F0C21CC();
+    return HasStateTimedOut();
 }
 
 void AInsectGuard::InitFidgetState() { SetState(STATE_Fidget); }

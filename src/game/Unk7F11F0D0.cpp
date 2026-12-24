@@ -6,7 +6,7 @@
 
 class AEntityParams;
 
-void fn_7F0C8D90(AEntityParams *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("Unk7F0C8D90__13AEntityParamsPiPCc");
+void fn_7F0C8D90(AEntityParams *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("GetValue__13AEntityParamsPiPCc");
 
 TClass *APropClimbable::GetClass() const { return &ms_oClass; }
 TObject *APropClimbable::CreateTObject() { return (TObject *)new APropClimbable(); }

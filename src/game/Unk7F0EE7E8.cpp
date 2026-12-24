@@ -103,7 +103,7 @@ void AVortexMonster::Create()
         GetCollisionObject()->m_pUnk84 = pMesh;
     }
     m_oHealthBar.Init();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oHealthBar);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oHealthBar);
     m_oHealthBar.SetAnchors(1, 1);
     m_oHealthBar.SetTransform(0.0f, 20.0f, 0.0f);
     m_oHealthBar.Hide();
@@ -114,7 +114,7 @@ void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
     AVisibleEntity::ProcessParams(a_pParams);
     ATriggerUtil::ProcessParams(a_pParams);
     TINT iFloor = 0;
-    a_pParams->Unk7F0C8D90(&iFloor, "FloorStage");
+    a_pParams->GetValue(&iFloor, "FloorStage");
     m_iFloor = --iFloor;
     AModelInstance *pInstance = GetModelComponent()->m_pModelInstance;
     m_iThrowNode = pInstance->GetNode("locator_throw");
@@ -163,31 +163,31 @@ void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
     StringStack oStrings(&lbl_80136388, 0x40);
     SplitString(sPoints00, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][0][0][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][0][0][i] = oStrings.At(i).ToInt();
     oStrings.Clear();
     SplitString(sPoints01, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][0][1][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][0][1][i] = oStrings.At(i).ToInt();
     oStrings.Clear();
     SplitString(sPoints02, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][0][2][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][0][2][i] = oStrings.At(i).ToInt();
     oStrings.Clear();
     SplitString(sPoints10, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][1][0][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][1][0][i] = oStrings.At(i).ToInt();
     oStrings.Clear();
     SplitString(sPoints11, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][1][1][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][1][1][i] = oStrings.At(i).ToInt();
     oStrings.Clear();
     SplitString(sPoints12, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][1][2][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][1][2][i] = oStrings.At(i).ToInt();
     oStrings.Clear();
     SplitString(sPoints20, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
-        m_aiPoints[m_iFloor][2][0][i] = oStrings.At(i).Unk7F1788A4();
+        m_aiPoints[m_iFloor][2][0][i] = oStrings.At(i).ToInt();
     m_iPoint = 0;
     m_iMaxHealth = GetData()->m_iMaxHealth;
     if (m_iFloor == 2)
@@ -255,9 +255,9 @@ void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
             GetState() != STATE_Vomit && GetState() != STATE_EndVomit) {
             m_fNoFlinchTime = 3.0f;
             SetState(STATE_Flinch);
-            ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.2f, 1.0f);
+            ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.2f, 1.0f);
         } else {
-            ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.05f, 0.5f);
+            ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.05f, 0.5f);
         }
     } else if (a_rcPacket.m_iUnk0 == 1) {
         if (!m_bActive) {
@@ -327,7 +327,7 @@ void AVortexMonster::UpdateDeath()
             m_oTailFX.StopInstant();
             SetVisible(TFALSE);
             Unk7F0C2134(0);
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
             m_oHealthBar.Hide();
             m_pFlags->m_uFlags &= ~0x100;
             m_pFlags->m_uFlags |= 0x4000;
@@ -348,7 +348,7 @@ TBOOL AVortexMonster::IsMoving()
 TBOOL AVortexMonster::IsStateDone()
 {
     if (GetStateComponent()->GetStateLength(GetState()) > 0.0f)
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     return Unk7F0C2228();
 }
 
@@ -461,11 +461,11 @@ void AVortexMonster::UpdateFistPhase(TFLOAT a_fDeltaTime)
                 SetState(STATE_StartFist);
             break;
         case STATE_StartFist:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Fist);
             break;
         case STATE_Fist:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Submerge);
             break;
     }
@@ -785,7 +785,7 @@ void AVortexMonster::HitFists()
     vCenter.y += 2.0f;
     TUINT32 uiCount;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F0C6D70(vCenter, GetData()->m_fFistRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+        AEntityHash::ms_pSingleton->Query(vCenter, GetData()->m_fFistRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity == this)
@@ -807,7 +807,7 @@ void AVortexMonster::HitFists()
         AEntityIOPacket oPacket(7, &oMessage);
         pEntity->HandleEntityIO(this, oPacket);
     }
-    ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+    ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
 }
 
 TVector4 AVortexMonster::GetBallTarget(const TVector4 &a_rcPlayer, TINT a_iBall)
@@ -849,7 +849,7 @@ void AVortexMonster::HitVomit()
     TVector4 vDirection(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
     TVector4 vCenter = vStart + vDirection * (GetData()->m_fVomitRange * 0.5f);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(vCenter, GetData()->m_fVomitRange * 0.5f + 1.0f, &uiCount, TNULL,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCenter, GetData()->m_fVomitRange * 0.5f + 1.0f, &uiCount, TNULL,
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;

@@ -73,7 +73,7 @@ public:
     // Plays an effect. Returns the request's number, or -1.
     TINT Play(TINT a_iController, TINT a_iEffect, TINT a_iPlayer, TINT a_iPriority, TBOOL a_bLoop);
     // Whether a request goes before one with a_iPriority.
-    TBOOL Unk7F00CF24(TINT a_iPriority, TINT a_iNewPriority);
+    TBOOL CheckHigherPriority(TINT a_iPriority, TINT a_iNewPriority);
     TINT AddRequest(const Request &a_rcRequest);
     TINT FindFreeRequest();
     TFLOAT GetEffectLength(TINT a_iEffect);
@@ -86,7 +86,7 @@ public:
     TBOOL SetMotorEnabled(TBOOL a_bEnabled, TINT a_iMotor);
     TBOOL SetMotorEnabled(TBOOL a_bEnabled, AInputDeviceHandle *a_pController);
     TINT FindMotor(AInputDeviceHandle *a_pController);
-    TUnk7F18B6C0 *AddController(TInputGCDeviceController *a_pController);
+    TUnk7F18B6C0 *Alloc(TInputGCDeviceController *a_pController);
     TUnk7F18B6C0 *GetMotor(TInputGCDeviceController *a_pController);
     TUnk7F18B6C0 *GetMotor(TINT a_iMotor);
     // Plays an effect for the players.

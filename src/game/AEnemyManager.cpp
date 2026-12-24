@@ -210,11 +210,11 @@ void AEnemyManager::InitEnemyPool(TINT a_iType, TINT a_iCount)
 
     for (TINT i = 0; i < a_iCount; i++) {
         AEnemyListNode *pNode = new AEnemyListNode();
-        pNode->m_pEnemy = static_cast<AEnemy *>(lbl_8013552C->Unk7F0C521C(szName));
+        pNode->m_pEnemy = static_cast<AEnemy *>(lbl_8013552C->CreateEntity(szName));
         pNode->m_pEnemy->SetActive(TFALSE, TFALSE);
         pNode->m_pEnemy->Unk7F0C2134(0);
         pNode->m_pEnemy->SetVisible(TFALSE);
-        lbl_8013552C->Unk7F0C538C(pNode->m_pEnemy);
+        lbl_8013552C->RemoveEntity(pNode->m_pEnemy);
         m_aFreeLists[a_iType].PushBack(pNode);
     }
 }
@@ -232,7 +232,7 @@ AEnemy *AEnemyManager::FindTimedOutEnemy(TINT a_iType)
             pEnemy->m_pTrigger->HandleEntityIO(pEnemy, oPacket);
             pFound = pEnemy;
             pNode->Remove();
-            lbl_8013552C->Unk7F0C52E8(pFound);
+            lbl_8013552C->AddEntity(pFound);
             m_aActiveLists[a_iType].PushBack(pNode);
             break;
         }
@@ -246,7 +246,7 @@ AEnemy *AEnemyManager::CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, c
     AEnemy *pEnemy = TNULL;
     if (!m_aFreeLists[a_iType].IsEmpty()) {
         AEnemyListNode *pNode = m_aFreeLists[a_iType].PopBack();
-        lbl_8013552C->Unk7F0C52E8(pNode->m_pEnemy);
+        lbl_8013552C->AddEntity(pNode->m_pEnemy);
         m_aActiveLists[a_iType].PushBack(pNode);
         pEnemy = pNode->m_pEnemy;
     }
@@ -297,7 +297,7 @@ void AEnemyManager::ReleaseEnemy(AEnemy *a_pEnemy)
         a_pEnemy->SetActive(TFALSE, TFALSE);
         RemoveFromUpdateList(m_oEnvironmentList, a_pEnemy);
         RemoveFromUpdateList(m_oEnemyListList, a_pEnemy);
-        lbl_8013552C->Unk7F0C538C(a_pEnemy);
+        lbl_8013552C->RemoveEntity(a_pEnemy);
         m_aFreeLists[a_pEnemy->GetSquad()].PushBack(pNode);
     }
 }

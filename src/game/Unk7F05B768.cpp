@@ -33,7 +33,7 @@ void TUnk7F05B768::Init()
     SetElementScale(&m_aTimes[TIME_ToBeat], pData->m_fUnk9AC);
     m_aTimes[TIME_Now].SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkDC);
     m_aTimes[TIME_ToBeat].SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkF4);
-    m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk9A4), TTRUE);
+    m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk9A4), TTRUE);
     AddChildTail(&m_oPicture);
     TFLOAT fWidth, fHeight;
     m_oPicture.GetDimensions(fWidth, fHeight);

@@ -20,7 +20,7 @@ TUnk7F043D8C::~TUnk7F043D8C()
 
 void TUnk7F043D8C::PlayMovie(TINT a_iFlags)
 {
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     AMovieState::PlayMovie(a_iFlags | 8);
 }
 

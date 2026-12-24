@@ -107,7 +107,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     m_oFlags.Set(FLAG_AnimateOnAttack, bValue);
     if (bValue) {
         const TCHAR *szImpact = TNULL;
-        a_pParams->Unk7F0C910C(&szImpact, "ImpactFX");
+        a_pParams->GetValue(&szImpact, "ImpactFX");
         if (TStringManager::String8Length(szImpact) != 0) {
             m_oImpactFX.Initialize(szImpact);
             m_oFlags.Set(FLAG_HasImpactFX);
@@ -153,16 +153,16 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnce");
     m_oFlags.Set(FLAG_SpawnPickupsOnce, bValue);
     const TCHAR *szPickup;
-    a_pParams->Unk7F0C910C(&szPickup, "PickupType");
+    a_pParams->GetValue(&szPickup, "PickupType");
     m_iPickupType = Unk7F13CB74(szPickup);
-    a_pParams->Unk7F0C8D90(&m_iPickupCount, "PickupCount");
-    a_pParams->Unk7F0C8D90(&m_iMaxHitPoints, "HitPoints");
+    a_pParams->GetValue(&m_iPickupCount, "PickupCount");
+    a_pParams->GetValue(&m_iMaxHitPoints, "HitPoints");
     m_iHitPoints = m_iMaxHitPoints;
     if (m_iMaxHitPoints == -1)
         m_oFlags.Set(FLAG_Indestructible);
     if (m_iHitPoints >= 0 || m_oFlags.IsSet(FLAG_Pickupable)) {
         const TCHAR *szExplosion = TNULL;
-        a_pParams->Unk7F0C910C(&szExplosion, "ExplosionFX");
+        a_pParams->GetValue(&szExplosion, "ExplosionFX");
         if (TStringManager::String8Length(szExplosion) != 0) {
             m_oExplosionFX.Initialize(szExplosion);
             m_oFlags.Set(FLAG_HasExplosionFX);
@@ -171,15 +171,15 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     }
     if (m_iExplosionSound == -1) {
         const TCHAR *szSound = TNULL;
-        a_pParams->Unk7F0C910C(&szSound, "ExplosionSoundID");
+        a_pParams->GetValue(&szSound, "ExplosionSoundID");
         if (TStringManager::String8Length(szSound) != 0)
             m_iExplosionSound = fn_7F0158A8(szSound);
     }
-    a_pParams->Unk7F0C8E44(&m_fDestructionDelay, "DestructionDelay");
-    a_pParams->Unk7F0C8E44(&m_fRespawnDelay, "RespawnDelay");
-    a_pParams->Unk7F0C8E44(&m_fDamageRadius, "DamageRadius");
-    a_pParams->Unk7F0C8D90(&m_iDamage, "Damage");
-    a_pParams->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    a_pParams->GetValue(&m_fDestructionDelay, "DestructionDelay");
+    a_pParams->GetValue(&m_fRespawnDelay, "RespawnDelay");
+    a_pParams->GetValue(&m_fDamageRadius, "DamageRadius");
+    a_pParams->GetValue(&m_iDamage, "Damage");
+    a_pParams->GetValue(&m_iRecoil, "Recoil");
     if (!m_oFlags.IsSet(FLAG_CodedAnimation)) {
         m_iIdleAnim = Unk7F0CB0E4("anim_idle");
         m_iInteractAnim = Unk7F0CB0E4("anim_interact");
@@ -190,12 +190,12 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     }
     if (m_oFlags.IsSet(FLAG_BigBash) && !m_pShaker)
         m_pShaker = new AShakerComponent(this);
-    a_pParams->Unk7F0C8E44(&m_fTimeoutTime, "TimeoutTime");
+    a_pParams->GetValue(&m_fTimeoutTime, "TimeoutTime");
     a_pParams->Unk7F0C8EF8(&bValue, "FadeOutOnAnimationEnd");
     m_oFlags.Set(FLAG_FadeOutOnAnimationEnd, bValue);
-    a_pParams->Unk7F0C8E44(&m_fFadeOutTime, "FadeOutTime");
-    a_pParams->Unk7F0C8E44(&m_fFadeInTime, "FadeInTime");
-    a_pParams->Unk7F0C8E44(&m_fSpawnPickupsDelay, "SpawnPickupsDelay");
+    a_pParams->GetValue(&m_fFadeOutTime, "FadeOutTime");
+    a_pParams->GetValue(&m_fFadeInTime, "FadeInTime");
+    a_pParams->GetValue(&m_fSpawnPickupsDelay, "SpawnPickupsDelay");
 }
 
 void APropInteractable::PostCreate()
@@ -208,7 +208,7 @@ void APropInteractable::PostCreate()
 
 void APropInteractable::PlayIdleAnimation()
 {
-    if (!Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f)) {
+    if (!AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f)) {
         GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028814();
         m_iUnk134 = -1;
     }
@@ -238,7 +238,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
         }
         if (m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnAttack) || m_oFlags.IsSet(FLAG_AnimateOnInteract)) {
             // Back to the start of the animation.
-            Unk7F0CB134(m_iInteractAnim, 0.0f, 0.15f, 1.0f, 0.0f);
+            AddManualAnimation(m_iInteractAnim, 0.0f, 0.15f, 1.0f, 0.0f);
             GetModelComponent()->Tick(0.1f);
             Unk7F0CB2E0();
             m_oFlags.Clear(FLAG_HasAnimated);
@@ -353,7 +353,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
     // Only what the camera sees can be hit.
     if (GetHalfSize().MagnitudeSq() > 0.0f) {
         TFLOAT fRadius = GetHalfSize().Magnitude();
-        if (!ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F02948C(GetBasePosition(), fRadius, 100.0f))
+        if (!ACameraManager::ms_pSingleton->GetCurrentCamera()->IsInViewCone(GetBasePosition(), fRadius, 100.0f))
             return TFALSE;
     }
     const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
@@ -506,7 +506,7 @@ void APropInteractable::DamageNearbyEntities()
     APropExplosionFilter oFilter(this);
     TUINT32 uiCount;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+        AEntityHash::ms_pSingleton->Query(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++)
         DamageEntity(pResults[i].m_pEntity);
 }
@@ -545,7 +545,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     m_iState = STATE_Idle;
                 }
                 if (m_oFlags.IsSet(FLAG_CameraShakeOnAnimationEnd))
-                    ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 0.4f);
+                    ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 0.4f);
             }
             break;
         case STATE_WaitForDestruction:
@@ -557,7 +557,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     AEntityIOPacket oPacket(1, &oMessage);
                     m_pShaker->HandleEntityIO(m_pCaller, oPacket);
                 } else {
-                    Unk7F0CB134(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                    AddManualAnimation(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                 }
             }
             break;
@@ -614,7 +614,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
     m_oExplosionFX.Update(a_fDeltaTime);
     m_oImpactFX.Update(a_fDeltaTime);
     if (m_pShadow && IsFlagged(0x4) && !m_oImpactFX.IsFinished())
-        m_pShadow->Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+        m_pShadow->Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
     ShowIcon(m_oFlags.IsSet(FLAG_Pickupable) && m_iState == STATE_Idle && (GetFlags() & 0xE00) == 0x800 && IsFlagged(0x4));
 }
 
@@ -629,7 +629,7 @@ TBOOL APropInteractable::CanRespawnAt(const TVector4 &a_rcPosition)
 {
     TVector4 vCenter = a_rcPosition;
     vCenter.y -= GetCollisionObject()->m_vHalfSize.y;
-    return !ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCenter, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2, -0xB1, 0x27);
+    return !ACollisionManager2::GetSingleton()->CollideAABB(vCenter, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2, -0xB1, 0x27);
 }
 
 void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
@@ -669,8 +669,8 @@ void APropInteractable::PlayAnimation(TINT a_iAnim)
         return;
     if (m_oFlags.IsSet(FLAG_AnimateOnce) && m_oFlags.IsSet(FLAG_HasAnimated))
         return;
-    if (!Unk7F0CB328()) {
-        Unk7F0CB134(a_iAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+    if (!GetPlayingManualAnimation()) {
+        AddManualAnimation(a_iAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         m_iState = STATE_Animating;
         m_oFlags.Set(FLAG_HasAnimated);
     }
@@ -680,7 +680,7 @@ void APropInteractable::TriggerLinks()
 {
     if (m_oFlags.IsSet(FLAG_TriggerOnce) && m_oFlags.IsSet(FLAG_HasTriggered))
         return;
-    Unk7F0CBAC4(this);
+    TriggerAllTargets(this);
     m_oFlags.Set(FLAG_HasTriggered);
 }
 

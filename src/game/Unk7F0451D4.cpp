@@ -29,7 +29,7 @@ T2GUIMaterial *lbl_801351C4 = TNULL; // its material
 // the loading icon.
 static TSTRIPPED void SetupLoadIcon()
 {
-    lbl_801351C4 = lbl_80135760->Unk7F18BAC4()->CreateMaterial("loadicon.tga");
+    lbl_801351C4 = lbl_80135760->GetRenderer()->CreateMaterial("loadicon.tga");
     lbl_801351C0->SetDimensions(50.0f, 50.0f);
 }
 
@@ -41,7 +41,7 @@ void AGameState::Unk7F045244()
         lbl_801351C0 = TNULL;
     }
     if (lbl_801351C4) {
-        lbl_80135760->Unk7F18BAC4()->DestroyMaterial(lbl_801351C4);
+        lbl_80135760->GetRenderer()->DestroyMaterial(lbl_801351C4);
         lbl_801351C4 = TNULL;
     }
     if (lbl_801351BC) {
@@ -108,7 +108,7 @@ void AGameState::OnSuspend()
         it->OnDeactivate();
 }
 
-void AGameState::Unk7F0457FC() { TUnkStateMgr::ms_pSingleton->PopCurrentState(); }
+void AGameState::RemoveSelf() { TUnkStateMgr::ms_pSingleton->PopCurrentState(); }
 
 void AGameState::OnActivate()
 {

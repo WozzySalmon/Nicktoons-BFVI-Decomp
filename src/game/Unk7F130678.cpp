@@ -47,7 +47,7 @@ void APropTriggerVO::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
     const TCHAR *szVoice;
-    a_pProperties->Unk7F0C910C(&szVoice, "VO_ID");
+    a_pProperties->GetValue(&szVoice, "VO_ID");
     TUnk7F014BB4 *pUnk = fn_7F016020();
     m_iVoiceID = pUnk->Unk7F0156F0(szVoice);
     pUnk->Unk7F014E1C(m_iVoiceID);

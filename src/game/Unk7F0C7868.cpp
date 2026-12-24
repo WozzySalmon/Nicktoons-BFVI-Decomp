@@ -117,7 +117,7 @@ void TUnk7F0C7868::Remove(ABaseEntity *a_pEntity)
 
 void TUnk7F0C7868::Cull()
 {
-    const TPlane *pPlanes = lbl_80135134->Unk7F029DBC()->m_aViewPlanes;
+    const TPlane *pPlanes = lbl_80135134->GetCurrentCamera()->m_aViewPlanes;
     Cull(&m_oRoot, 0x3F, pPlanes);
 }
 
@@ -235,7 +235,7 @@ void TUnk7F0C7868::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlane
         for (; it != itEnd; ++it) {
             ABaseEntity *pEntity = it->m_pEntity;
             TSphere oSphere(pEntity->GetBasePosition().AsVector3(), pEntity->m_fUnk68);
-            if (a_iClipFlags == 0 || TRenderContext::Unk7F17E3D8(oSphere, a_pPlanes, a_iClipFlags) == TTRUE) {
+            if (a_iClipFlags == 0 || TRenderContext::CullSphereToFrustumSimple(oSphere, a_pPlanes, a_iClipFlags) == TTRUE) {
                 pEntity->SetLOD(0x800);
             }
         }

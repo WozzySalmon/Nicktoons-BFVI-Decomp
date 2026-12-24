@@ -96,10 +96,10 @@ TUnk7F061548::TUnk7F061548(TFLOAT a_fWidth, TFLOAT a_fHeight)
     AddChildTail(&m_oName);
     UpdateText();
 
-    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
+    m_oInput.AddMapping(2, TFALSE, -1.0f);
+    m_oInput.AddMapping(3, TFALSE, -1.0f);
+    m_oInput.AddMapping(5, TFALSE, -1.0f);
+    m_oInput.AddMapping(4, TFALSE, -1.0f);
 }
 
 TUnk7F061548::~TUnk7F061548()
@@ -117,29 +117,29 @@ TUnk7F061548::~TUnk7F061548()
 void TUnk7F061548::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
-        m_oInput.Unk7F008E50(a_fDeltaTime);
-        if (m_oInput.Unk7F0097D0(3)) {
+        m_oInput.Update(a_fDeltaTime);
+        if (m_oInput.IsJustDown(3)) {
             m_iRow++;
             if (m_iRow > NUM_ROWS - 1)
                 m_iRow = 0;
             UpdateLook();
             UpdateText();
             PlayMoveSound();
-        } else if (m_oInput.Unk7F0097D0(2)) {
+        } else if (m_oInput.IsJustDown(2)) {
             m_iRow--;
             if (m_iRow < 0)
                 m_iRow = NUM_ROWS - 1;
             UpdateLook();
             UpdateText();
             PlayMoveSound();
-        } else if (m_oInput.Unk7F0097D0(4)) {
+        } else if (m_oInput.IsJustDown(4)) {
             m_iColumn--;
             if (m_iColumn < 0)
                 m_iColumn = NUM_COLUMNS - 1;
             UpdateLook();
             UpdateText();
             PlayMoveSound();
-        } else if (m_oInput.Unk7F0097D0(5)) {
+        } else if (m_oInput.IsJustDown(5)) {
             m_iColumn++;
             if (m_iColumn > NUM_COLUMNS - 1)
                 m_iColumn = 0;
@@ -182,8 +182,8 @@ void TUnk7F061548::CreateMedals()
             pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
             m_abPickupMedals[i] = TFALSE;
         }
-        rMedal.Unk7F18DC94(pSection->GetWidth(), pSection->GetHeight());
-        rMedal.Unk7F18DCA0(pSection, TFALSE);
+        rMedal.Create(pSection->GetWidth(), pSection->GetHeight());
+        rMedal.SetMaterial(pSection, TFALSE);
         rMedal.SetAnchors(0, 0);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
         m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
@@ -210,8 +210,8 @@ void TUnk7F061548::CreateMedals()
             pSection = T2GUITextureSectionManager::GetTextureSection(s_aItemMedals[i].m_szPicture);
         else
             pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
-        rMedal.Unk7F18DC94(pSection->GetWidth(), pSection->GetHeight());
-        rMedal.Unk7F18DCA0(pSection, TFALSE);
+        rMedal.Create(pSection->GetWidth(), pSection->GetHeight());
+        rMedal.SetMaterial(pSection, TFALSE);
         rMedal.SetAnchors(0, 0);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
         m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
@@ -227,8 +227,8 @@ void TUnk7F061548::CreateMedals()
             pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
             m_abDemolitionMedals[i] = TFALSE;
         }
-        rMedal.Unk7F18DC94(pSection->GetWidth(), pSection->GetHeight());
-        rMedal.Unk7F18DCA0(pSection, TFALSE);
+        rMedal.Create(pSection->GetWidth(), pSection->GetHeight());
+        rMedal.SetMaterial(pSection, TFALSE);
         rMedal.SetAnchors(0, 0);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
         m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);

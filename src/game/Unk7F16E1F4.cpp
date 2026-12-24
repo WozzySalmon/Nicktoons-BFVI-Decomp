@@ -31,7 +31,7 @@ const TQuaternion TQuaternion::IDENTITY(0.0f, 0.0f, 0.0f, 1.0f);
 TVector3 lbl_800CFE50(0.0f, 0.0f, 1.0f);
 TVector4 lbl_800CFE60(0.0f, 0.0f, 1.0f, 1.0f);
 
-void TPlane::Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3)
+void TPlane::Set(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3)
 {
     TMath::TriangleNormalCounterClockwise(m_Normal, a_rcPoint1, a_rcPoint2, a_rcPoint3);
     m_fDistance = a_rcPoint1.x * m_Normal.x + a_rcPoint1.y * m_Normal.y + a_rcPoint1.z * m_Normal.z;

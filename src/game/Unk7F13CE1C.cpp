@@ -96,7 +96,7 @@ void APickupParrotFeather::UpdateDrop(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    ACollisionObject *pHit = lbl_80135258->Unk7F07C0D8(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
+    ACollisionObject *pHit = lbl_80135258->CollideAABB(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
     if (pHit) {
         m_uiPickupState = 5;
         m_fTimeLeft = GetLifeTime();

@@ -29,7 +29,7 @@ void AAIHint::ProcessParams(AEntityParams *a_pProps)
     AInvisibleEntity::ProcessParams(a_pProps);
 
     TINT iCondition;
-    a_pProps->Unk7F0C908C(&iCondition, "Condition");
+    a_pProps->GetInt(&iCondition, "Condition");
     switch (iCondition) {
     case 1:
         m_uiFlags |= Flag_Condition1;
@@ -40,7 +40,7 @@ void AAIHint::ProcessParams(AEntityParams *a_pProps)
     }
 
     TINT iAffects;
-    a_pProps->Unk7F0C908C(&iAffects, "Affects");
+    a_pProps->GetInt(&iAffects, "Affects");
     switch (iAffects) {
     case 0:
         m_uiFlags |= Flag_Affects0;
@@ -51,27 +51,27 @@ void AAIHint::ProcessParams(AEntityParams *a_pProps)
     }
 
     const TCHAR *szValue;
-    if (a_pProps->Unk7F0C910C(&szValue, "FacePlayer"))
+    if (a_pProps->GetValue(&szValue, "FacePlayer"))
         m_uiFlags |= Flag_FacePlayer;
-    else if (a_pProps->Unk7F0C910C(&szValue, "FaceRandom"))
+    else if (a_pProps->GetValue(&szValue, "FaceRandom"))
         m_uiFlags |= Flag_FaceRandom;
-    else if (a_pProps->Unk7F0C8E44(&m_fFaceAngle, "FaceAngle"))
+    else if (a_pProps->GetValue(&m_fFaceAngle, "FaceAngle"))
         m_uiFlags |= Flag_FaceAngle;
 
-    if (a_pProps->Unk7F0C910C(&szValue, "ScheduleIdle")) {
+    if (a_pProps->GetValue(&szValue, "ScheduleIdle")) {
         m_uiFlags |= Flag_ScheduleIdle;
-    } else if (a_pProps->Unk7F0C910C(&szValue, "HintAnimation")) {
+    } else if (a_pProps->GetValue(&szValue, "HintAnimation")) {
         m_strAnimation = szValue;
-        a_pProps->Unk7F0C90AC(&m_fRepeatDelay, "RepeatDelay");
+        a_pProps->GetFloat(&m_fRepeatDelay, "RepeatDelay");
         TBOOL bRepeat;
-        a_pProps->Unk7F0C90CC(&bRepeat, "RepeatAnimation");
+        a_pProps->GetBool(&bRepeat, "RepeatAnimation");
         if (bRepeat)
             m_uiFlags |= Flag_RepeatAnimation;
         m_uiFlags |= Flag_Animation;
     }
 
     TBOOL bUseOnce;
-    a_pProps->Unk7F0C90CC(&bUseOnce, "UseOnce");
+    a_pProps->GetBool(&bUseOnce, "UseOnce");
     if (bUseOnce)
         m_uiFlags |= Flag_UseOnce;
 

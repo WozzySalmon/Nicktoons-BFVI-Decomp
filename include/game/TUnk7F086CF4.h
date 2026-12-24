@@ -18,7 +18,7 @@ public:
 inline TUnk7F086CF4::~TUnk7F086CF4() {}
 inline TBOOL TUnk7F086CF4::PreFilterAABBPoly(const TVector4 &a_rcNormal)
 {
-    return a_rcNormal.Unk7F299154(TVector4::VEC_NEGY) >= 0.7f;
+    return a_rcNormal.DotProduct3(TVector4::VEC_NEGY) >= 0.7f;
 }
 
 #endif

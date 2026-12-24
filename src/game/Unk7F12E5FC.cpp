@@ -38,7 +38,7 @@ APropCrustyShell::~APropCrustyShell()
 void APropCrustyShell::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
-    Unk7F0CBFA4();
+    CreateModelComponent();
     CreateCollision();
     SetState(STATE_Idle);
     SetVisible(TTRUE);
@@ -55,7 +55,7 @@ void APropCrustyShell::SetBBox(TVector4 a_vHalfSize)
 
 void APropCrustyShell::Initialise(ACrustyArmoured *a_pOwner)
 {
-    Unk7F0CBFA4();
+    CreateModelComponent();
     CreateCollision();
     m_pOwner = a_pOwner;
     GetCollisionObject()->m_iUnk8C = 0;
@@ -155,7 +155,7 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
             SetMatrix(oMatrix);
         }
         TFLOAT fDistance = 0.2f;
-        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(GetPosition(), TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(GetPosition(), TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
         if (pHit && !pHit->m_pOwner->IsA(&ACrustyArmoured::ms_oClass)) {
             m_pOwner = TNULL;
             if (pHit->m_iType == 1 || pHit->m_iType == 2)
@@ -215,7 +215,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         oMatrix.SetTranslation(vPosition);
         m_oEffect.TriggerEffect(oMatrix);
         TUINT32 uiCount;
-        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+        AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
             if (pEntity->IsA(&APlayerEntity::ms_oClass)) {

@@ -11,7 +11,7 @@
 // element, or the root of an element's children.
 class T2GUIElementNode {
 public:
-    T2GUIElementNode() __asm__("fn_7F18BC70");
+    T2GUIElementNode();
     virtual ~T2GUIElementNode();
 
     // Link the node in after (LinkBefore) or before (LinkAfter) a_rNode.
@@ -32,7 +32,7 @@ public:
         FLAG_FOCUSED = 2,
     };
 
-    T2GUIElement() __asm__("fn_7F18BD34");
+    T2GUIElement();
     virtual ~T2GUIElement();
 
     // Ticks the children.

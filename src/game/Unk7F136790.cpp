@@ -49,28 +49,28 @@ void APropGenerator::ProcessParams(AEntityParams *a_pProperties)
     m_iFireAnim = Unk7F0CB0E4("anim_fire");
     m_iDestroyAnim = Unk7F0CB0E4("anim_destroy");
     m_iHitAnim = Unk7F0CB0E4("anim_hit");
-    a_pProperties->Unk7F0C8D90(&m_iMaxHitPoints, "HitPoints");
+    a_pProperties->GetValue(&m_iMaxHitPoints, "HitPoints");
     m_iHitPoints = m_iMaxHitPoints;
     const TCHAR *szName = TNULL;
     if (m_iMaxHitPoints == -1) {
         m_bInvulnerable = TTRUE;
     } else {
-        a_pProperties->Unk7F0C910C(&szName, "ExplosionFX");
+        a_pProperties->GetValue(&szName, "ExplosionFX");
         if (TStringManager::String8Length(szName) != 0)
             m_oExplosionFX.Initialize(szName);
         m_iExplosionSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szName));
     }
-    a_pProperties->Unk7F0C910C(&szName, "ImpactFX");
+    a_pProperties->GetValue(&szName, "ImpactFX");
     if (TStringManager::String8Length(szName) != 0)
         m_oImpactFX.Initialize(szName);
     m_iImpactSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szName));
-    a_pProperties->Unk7F0C8E44(&m_fRespawnDelay, "DelayRespawn");
+    a_pProperties->GetValue(&m_fRespawnDelay, "DelayRespawn");
     if (m_fRespawnDelay < 0.0f)
         m_bRespawn = TFALSE;
-    a_pProperties->Unk7F0C8E44(&m_fMissileVelocity, "MissileVelocity");
-    a_pProperties->Unk7F0C8E44(&m_fMissileMass, "MissileMass");
-    a_pProperties->Unk7F0C910C(&m_szLevelCompleteDependency, "LevelCompleteDependency");
-    a_pProperties->Unk7F0C910C(&m_szLevelEndDependency, "LevelEndDependency");
+    a_pProperties->GetValue(&m_fMissileVelocity, "MissileVelocity");
+    a_pProperties->GetValue(&m_fMissileMass, "MissileMass");
+    a_pProperties->GetValue(&m_szLevelCompleteDependency, "LevelCompleteDependency");
+    a_pProperties->GetValue(&m_szLevelEndDependency, "LevelEndDependency");
 }
 
 void APropGenerator::PostCreate()
@@ -105,7 +105,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 if (m_iHitAnim == -1)
                     m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
                 else
-                    Unk7F0CB134(m_iHitAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                    AddManualAnimation(m_iHitAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                 SetState(STATE_Hit);
             }
         }
@@ -158,7 +158,7 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
                 m_oExplosionFX.TriggerEffect(m_oMatrix);
                 fn_7F0159FC(m_iExplosionSound, GetPosition(), -1, -1.0f);
             }
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
             if (m_iUnk32C >= 0)
                 lbl_801355B0->Unk7F13BA4C(m_iUnk32C);
             if (m_bRespawn) {
@@ -206,16 +206,16 @@ void APropGenerator::SetState(TINT a_eState)
 {
     switch (a_eState) {
     case STATE_Spawning:
-        Unk7F0CB134(m_iSpawnAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iSpawnAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         break;
     case STATE_Idle:
-        Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         break;
     case STATE_Firing:
-        Unk7F0CB134(m_iFireAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iFireAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         break;
     case STATE_Dying:
-        Unk7F0CB134(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         break;
     }
     m_eState = a_eState;

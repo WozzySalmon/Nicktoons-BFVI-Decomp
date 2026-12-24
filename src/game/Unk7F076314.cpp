@@ -96,7 +96,7 @@ void TUnk80135248::ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk)
     m_oCost.RemoveSelf();
     m_oText.SetText(m_awText);
     m_oText.RemoveSelf();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     m_fTime = fTime;
 }
 

@@ -67,7 +67,7 @@ TUnk7F032FE4::~TUnk7F032FE4()
 
 void TUnk7F032FE4::Render()
 {
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     TVector4 vPosition = pCamera->GetMatrix().GetTranslation();
     if (m_bFixed)
         vPosition.y = m_fHeight;

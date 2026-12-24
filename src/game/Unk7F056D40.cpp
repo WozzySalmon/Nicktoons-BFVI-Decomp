@@ -23,7 +23,7 @@ void AFrontEndNewGameLoad::OnRemoval()
     fn_7F058090(m_pOwner, Unk26());
 }
 
-TBOOL AFrontEndNewGameLoad::Unk7F045AFC()
+TBOOL AFrontEndNewGameLoad::WasControllerRemoved()
 {
     return AAutosaveManager::GetSingleton()->m_iUnk35C != 0;
 }

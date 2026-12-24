@@ -106,42 +106,42 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
 {
     AVisibleEntity::ProcessParams(a_pParams);
     ATriggerUtil::ProcessParams(a_pParams);
-    a_pParams->Unk7F0C8D90(&m_aiBreakHits[0], "Carapace1Break");
-    a_pParams->Unk7F0C8D90(&m_aiBreakHits[1], "Carapace2Break");
-    a_pParams->Unk7F0C8D90(&m_aiBreakHits[2], "CarapaceDestroyed");
-    a_pParams->Unk7F0C8D90(&m_aiNumAttacks[0], "AttackPatternOK");
-    a_pParams->Unk7F0C8D90(&m_aiNumAttacks[1], "AttackPattern1Break");
-    a_pParams->Unk7F0C8D90(&m_aiNumAttacks[2], "AttackPattern2Breaks");
+    a_pParams->GetValue(&m_aiBreakHits[0], "Carapace1Break");
+    a_pParams->GetValue(&m_aiBreakHits[1], "Carapace2Break");
+    a_pParams->GetValue(&m_aiBreakHits[2], "CarapaceDestroyed");
+    a_pParams->GetValue(&m_aiNumAttacks[0], "AttackPatternOK");
+    a_pParams->GetValue(&m_aiNumAttacks[1], "AttackPattern1Break");
+    a_pParams->GetValue(&m_aiNumAttacks[2], "AttackPattern2Breaks");
     m_aiNumAttacks[3] = m_aiNumAttacks[2];
-    a_pParams->Unk7F0C8D90(&m_iRecoil, "KnockbackType");
-    a_pParams->Unk7F0C8D90(&m_iDamage, "DamageDealt");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[0][0], "Stage00IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[0][1], "Stage01IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[0][2], "Stage02IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[0][3], "Stage03IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[1][0], "Stage10IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[1][1], "Stage11IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[1][2], "Stage12IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[1][3], "Stage13IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[2][0], "Stage20IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[2][1], "Stage21IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[2][2], "Stage22IdleTime");
-    a_pParams->Unk7F0C8E44(&m_aafIdleTimes[2][3], "Stage23IdleTime");
-    a_pParams->Unk7F0C8E44(&m_afKnockbackRanges[0], "KnockbackRange1");
-    a_pParams->Unk7F0C8E44(&m_afKnockbackRanges[1], "KnockbackRange2");
-    a_pParams->Unk7F0C8E44(&m_afKnockbackRanges[2], "KnockbackRange3");
-    a_pParams->Unk7F0C8E44(&m_afKnockbackRanges[3], "KnockbackRange4");
-    a_pParams->Unk7F0C8E44(&m_afKnockbackRanges[4], "KnockbackRange5");
-    a_pParams->Unk7F0C8D90(&m_iMaxFlinches, "FlinchCount");
-    a_pParams->Unk7F0C8E44(&m_fFlinchTimeout, "FlinchTimeout");
-    a_pParams->Unk7F0C8E44(&m_fCatapultSandTimer, "CatapultSandTimer");
-    a_pParams->Unk7F0C8E44(&m_fSandBindLength, "SandBindLength");
-    a_pParams->Unk7F0C8E44(&m_fSandBindReduction, "SandBindReduction");
-    a_pParams->Unk7F0C8E44(&m_fSandStruggleInterval, "SandStruggleInterval");
-    a_pParams->Unk7F0C8E44(&m_fSandBlastRange, "SandBlastRange");
-    a_pParams->Unk7F0C8E44(&m_fSandBlastArc, "SandBlastArc");
+    a_pParams->GetValue(&m_iRecoil, "KnockbackType");
+    a_pParams->GetValue(&m_iDamage, "DamageDealt");
+    a_pParams->GetValue(&m_aafIdleTimes[0][0], "Stage00IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[0][1], "Stage01IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[0][2], "Stage02IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[0][3], "Stage03IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[1][0], "Stage10IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[1][1], "Stage11IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[1][2], "Stage12IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[1][3], "Stage13IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[2][0], "Stage20IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[2][1], "Stage21IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[2][2], "Stage22IdleTime");
+    a_pParams->GetValue(&m_aafIdleTimes[2][3], "Stage23IdleTime");
+    a_pParams->GetValue(&m_afKnockbackRanges[0], "KnockbackRange1");
+    a_pParams->GetValue(&m_afKnockbackRanges[1], "KnockbackRange2");
+    a_pParams->GetValue(&m_afKnockbackRanges[2], "KnockbackRange3");
+    a_pParams->GetValue(&m_afKnockbackRanges[3], "KnockbackRange4");
+    a_pParams->GetValue(&m_afKnockbackRanges[4], "KnockbackRange5");
+    a_pParams->GetValue(&m_iMaxFlinches, "FlinchCount");
+    a_pParams->GetValue(&m_fFlinchTimeout, "FlinchTimeout");
+    a_pParams->GetValue(&m_fCatapultSandTimer, "CatapultSandTimer");
+    a_pParams->GetValue(&m_fSandBindLength, "SandBindLength");
+    a_pParams->GetValue(&m_fSandBindReduction, "SandBindReduction");
+    a_pParams->GetValue(&m_fSandStruggleInterval, "SandStruggleInterval");
+    a_pParams->GetValue(&m_fSandBlastRange, "SandBlastRange");
+    a_pParams->GetValue(&m_fSandBlastArc, "SandBlastArc");
     const TCHAR *szDebris;
-    a_pParams->Unk7F0C910C(&szDebris, "CarapaceDebris");
+    a_pParams->GetValue(&szDebris, "CarapaceDebris");
     CreateParts(szDebris);
     m_iUnk60 = 0x200;
     if (!GetCollisionObject()) {
@@ -189,9 +189,9 @@ void AGreatCarapace::PostCreate()
     m_iRightShoulderNode = GetModelComponent()->m_pModelInstance->GetNode("locator_rshoulder");
     m_iHeadNode = GetModelComponent()->m_pModelInstance->GetNode("locator_head-c");
     m_iSandBlastNode = GetModelComponent()->m_pModelInstance->GetNode("locator_sandblast");
-    m_apCatapults[0] = (APropCatapult *)Unk7F0CB934(2);
-    m_apCatapults[1] = (APropCatapult *)Unk7F0CB934(3);
-    m_apCatapults[2] = (APropCatapult *)Unk7F0CB934(4);
+    m_apCatapults[0] = (APropCatapult *)GetEntityTarget(2);
+    m_apCatapults[1] = (APropCatapult *)GetEntityTarget(3);
+    m_apCatapults[2] = (APropCatapult *)GetEntityTarget(4);
     SetPosition(m_avPositions[POSITION_Close]);
     SetVisible(TFALSE);
 }
@@ -241,19 +241,19 @@ void AGreatCarapace::CreateParts(const TCHAR *a_szDebris)
     m_pHead = new AGreatCarapaceHead();
     m_pHead->CreateHead(this);
     m_pHead->PostCreate();
-    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pHead);
+    AEntityFactory::ms_pSingleton->AddEntity(m_pHead);
     m_pCarapace = new AGreatCarapaceBack();
     m_pCarapace->CreatePart(this, AGreatCarapaceBack::PART_Carapace, a_szDebris);
     m_pCarapace->PostCreate();
-    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pCarapace);
+    AEntityFactory::ms_pSingleton->AddEntity(m_pCarapace);
     m_pLeftShoulder = new AGreatCarapaceBack();
     m_pLeftShoulder->CreatePart(this, AGreatCarapaceBack::PART_LeftShoulder, a_szDebris);
     m_pLeftShoulder->PostCreate();
-    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pLeftShoulder);
+    AEntityFactory::ms_pSingleton->AddEntity(m_pLeftShoulder);
     m_pRightShoulder = new AGreatCarapaceBack();
     m_pRightShoulder->CreatePart(this, AGreatCarapaceBack::PART_RightShoulder, a_szDebris);
     m_pRightShoulder->PostCreate();
-    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pRightShoulder);
+    AEntityFactory::ms_pSingleton->AddEntity(m_pRightShoulder);
 }
 
 void AGreatCarapace::UpdateParts()
@@ -398,9 +398,9 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_BreakCatapult:
-            if (!m_bHasHit && Unk7F0C21CC()) {
+            if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
                 APlayerEntity *pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUser;
                 if (pPlayer) {
                     m_apCatapults[1]->Release();
@@ -427,11 +427,11 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Break2:
-            if (!m_bHasHit && Unk7F0C21CC()) {
+            if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
                 AEntityIOPacket oPacket(1, TNULL);
-                Unk7F0CB934(1)->HandleEntityIO(this, oPacket);
+                GetEntityTarget(1)->HandleEntityIO(this, oPacket);
             }
             if (Unk7F0C2228()) {
                 m_bHasHit = TFALSE;
@@ -440,11 +440,11 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Break3:
-            if (!m_bHasHit && Unk7F0C21CC()) {
+            if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
                 AEntityIOPacket oPacket(1, TNULL);
-                Unk7F0CB934(0)->HandleEntityIO(this, oPacket);
+                GetEntityTarget(0)->HandleEntityIO(this, oPacket);
             }
             if (Unk7F0C2228()) {
                 m_bHasHit = TFALSE;
@@ -468,9 +468,9 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_AttackAgain1 + 2:
         case STATE_AttackAgain1 + 3:
         case STATE_AttackAgain1 + 4:
-            if (!m_bHasHit && Unk7F0C21CC()) {
+            if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
                 HitAttackPosition();
             }
             if (Unk7F0C2228()) {
@@ -528,11 +528,11 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 TVector4::Lerp3(vPosition, vPosition, m_avPositions[POSITION_Water], m_fMoveTime / m_fMoveLength);
                 SetPosition(vPosition);
             }
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A1L5-003"), 0);
             break;
         case STATE_StepForward:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 m_fMoveTime += a_fDeltaTime;
                 if (m_fMoveTime >= m_fMoveLength * 0.6f)
                     m_iPosition = POSITION_Close;
@@ -582,7 +582,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_StartSandBlast:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_SandBlast1);
             break;
         case STATE_SandBlast1:
@@ -590,11 +590,11 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_SandBlast3:
         case STATE_SandBlast4:
             HitSandBlast();
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(GetState() + 1);
             break;
         case STATE_EndSandBlast:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 if (m_iNumBreaks > 0 && !m_bBreakShown1)
                     SetState(STATE_BreakCatapult);
                 else if (m_iNumBreaks > 1 && !m_bBreakShown2)
@@ -639,7 +639,7 @@ void AGreatCarapace::ChooseAttack()
 void AGreatCarapace::HitAttackPosition()
 {
     TUINT32 uiCount = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(
         s_avAttackPositions[m_iAttackPosition], m_afKnockbackRanges[m_iAttackPosition], &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
@@ -812,8 +812,8 @@ void AGreatCarapace::Reset()
     m_pLeftShoulder->Reset();
     m_pRightShoulder->Reset();
     AEntityIOPacket oPacket(10, TNULL);
-    Unk7F0CB934(0)->HandleEntityIO(this, oPacket);
-    Unk7F0CB934(1)->HandleEntityIO(this, oPacket);
+    GetEntityTarget(0)->HandleEntityIO(this, oPacket);
+    GetEntityTarget(1)->HandleEntityIO(this, oPacket);
     m_apCatapults[0]->HandleEntityIO(this, oPacket);
     m_apCatapults[1]->HandleEntityIO(this, oPacket);
     m_apCatapults[2]->HandleEntityIO(this, oPacket);
@@ -905,7 +905,7 @@ void AGreatCarapace::HitSandBlast()
 {
     TUINT32 uiCount;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fSandBlastRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+        AEntityHash::ms_pSingleton->Query(GetPosition(), m_fSandBlastRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TMatrix44 oMatrix;
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iSandBlastNode, &oMatrix);
     TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);

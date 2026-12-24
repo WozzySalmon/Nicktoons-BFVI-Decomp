@@ -24,9 +24,9 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 {
     if (lbl_801352C8->m_bShowLoading)
         return TFALSE;
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
 
-    AInputHelperResult oPause = m_oInput.Unk7F009830(6);
+    AInputHelperResult oPause = m_oInput.IsJustDownWithResult(6);
     if (oPause.m_iUnk0 == TTRUE) {
         TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E30C(&oPause.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE && !TUnk8013558C::ms_pSingleton->Unk7F10EC08()) {
@@ -39,7 +39,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    AInputHelperResult oTrophies = m_oInput.Unk7F009830(7);
+    AInputHelperResult oTrophies = m_oInput.IsJustDownWithResult(7);
     if (oTrophies.m_iUnk0 == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
         TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E30C(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE) {
@@ -53,8 +53,8 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 
 void TUnk7F03FFA4::Start()
 {
-    m_oInput.Unk7F00976C(6, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(7, TFALSE, -1.0f);
+    m_oInput.AddMapping(6, TFALSE, -1.0f);
+    m_oInput.AddMapping(7, TFALSE, -1.0f);
     lbl_801352C8->Unk7F08BAA8();
 }
 
@@ -63,11 +63,11 @@ static TSTRIPPED TFLOAT TUnk7F03FFA4_Stripped() { return -1.0f; }
 
 void TUnk7F03FFA4::Stop()
 {
-    m_oInput.Unk7F008B20();
+    m_oInput.Destroy();
     lbl_801352C8->Unk7F08BAE8();
 }
 
 void TUnk7F03FFA4::Reset()
 {
-    m_oInput.Unk7F008D94();
+    m_oInput.ResetJustDown();
 }

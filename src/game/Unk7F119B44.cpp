@@ -73,7 +73,7 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
         TFLOAT fDistance = vDirection.NormaliseMag();
         TVector4 vNormal;
         TFLOAT fStep;
-        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D674(vPosition, 0.1f, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptSphere(vPosition, 0.1f, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
                                                                       m_pOwner->GetCollisionObject(), 0x140, 0, 39);
         if (!pHit) {
             vPosition = vNext;

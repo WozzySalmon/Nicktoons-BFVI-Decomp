@@ -52,15 +52,15 @@ void ATrophyViewerState::OnInsertion()
     TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
     pMusic->Unk7F0128C0();
     pMusic->Unk7F011FA0(0x1D, 1.0f, 30.0f);
-    AInputManager2::ms_pSingleton->Unk7F00A374(0);
-    m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(8, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(9, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(0);
+    m_oInput.AddMapping(0, TFALSE, -1.0f);
+    m_oInput.AddMapping(8, TFALSE, -1.0f);
+    m_oInput.AddMapping(9, TFALSE, -1.0f);
     TINT iGroups = lbl_80135764 & ~1;
     iGroups &= ~8;
     Unk7F18C6E4(iGroups);
     TFLOAT fScreenWidth, fScreenHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
 
     m_pFrame = new (g_apPoolBlocks[0]) TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
     m_pFrame->ShowFrame(TTRUE);
@@ -100,7 +100,7 @@ void ATrophyViewerState::OnInsertion()
 
     TFLOAT fMargin = (fScreenWidth - 610.0f) * 0.5f;
     m_pLeftArrow = new (g_apPoolBlocks[0]) TUnk7F0701C0();
-    m_pLeftArrow->Unk7F18DA20(4);
+    m_pLeftArrow->CreateBuffers(4);
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("Scroll_Left");
     m_pLeftArrow->SetMaterial(pSection->m_pMaterial);
     TFLOAT afHalf[2];
@@ -125,7 +125,7 @@ void ATrophyViewerState::OnInsertion()
     m_pLeftText->SetTransform(fTextX + pSection->GetWidth(), -5.0f, 0.0f);
 
     m_pRightArrow = new (g_apPoolBlocks[0]) TUnk7F0701C0();
-    m_pRightArrow->Unk7F18DA20(4);
+    m_pRightArrow->CreateBuffers(4);
     pSection = T2GUITextureSectionManager::GetTextureSection("Scroll_Right");
     m_pRightArrow->SetMaterial(pSection->m_pMaterial);
     afHalf[0] = pSection->GetWidth() * 0.5f;
@@ -172,7 +172,7 @@ void ATrophyViewerState::OnInsertion()
     }
 
     TFLOAT fRootWidth, fRootHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fRootWidth, fRootHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fRootWidth, fRootHeight);
     m_oRoot.SetDimensions(fRootWidth, fRootHeight);
     m_oRoot.AddChildTail(m_pFrame);
     m_oRoot.AddChildTail(m_pPrompts);
@@ -189,9 +189,9 @@ void ATrophyViewerState::OnActivate()
 {
     TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F051010(0x34);
     TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050EAC();
-    m_oInput.Unk7F008D94();
+    m_oInput.ResetJustDown();
     m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oRoot);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
     AGameState::OnActivate();
 }
 
@@ -205,16 +205,16 @@ void ATrophyViewerState::OnDeactivate()
 
 TBOOL ATrophyViewerState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     if (m_iState == STATE_Still) {
-        if (m_oInput.Unk7F0097D0(0))
+        if (m_oInput.IsJustDown(0))
             return TTRUE;
-        if (m_oInput.Unk7F0097D0(8) || m_oInput.Unk7F0097D0(9)) {
+        if (m_oInput.IsJustDown(8) || m_oInput.IsJustDown(9)) {
             TINT iPage = m_iPage;
             m_iOldPage = iPage;
             m_fTime = 0.0f;
-            m_iPage = m_oInput.Unk7F0097D0(8) ? iPage + 1 : iPage - 1;
-            m_iState = m_oInput.Unk7F0097D0(8) ? STATE_FromRight : STATE_FromLeft;
+            m_iPage = m_oInput.IsJustDown(8) ? iPage + 1 : iPage - 1;
+            m_iState = m_oInput.IsJustDown(8) ? STATE_FromRight : STATE_FromLeft;
             TMath::Wrap(m_iPage, 0, NUM_PAGES - 1);
             m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);
             fn_7F015A34(7, -1);

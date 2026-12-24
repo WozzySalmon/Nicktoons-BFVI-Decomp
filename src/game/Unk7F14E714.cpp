@@ -824,7 +824,7 @@ void AAINetwork::Unk7F150914()
         return;
 
     AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
-    lbl_8013552C->Unk7F0C52E8((ABaseEntity *)pEntity);
+    lbl_8013552C->AddEntity((ABaseEntity *)pEntity);
 
     {
         T2SList<AAINode>::Iterator it = m_pNodes->Begin();
@@ -855,7 +855,7 @@ void AAINetwork::Unk7F150914()
             // Only the nodes the probe entity can stand at.
             TVector4 vPosition = pNode->m_vPosition;
             vPosition.y -= pEntity->GetHalfSize().y;
-            if (pWorld->Unk7F07C0D8(vPosition, pEntity->GetHalfSize(), pEntity->GetCollisionObject(), &oFilter, 8, pEntity->m_iUnk60,
+            if (pWorld->CollideAABB(vPosition, pEntity->GetHalfSize(), pEntity->GetCollisionObject(), &oFilter, 8, pEntity->m_iUnk60,
                                     0x27) != TNULL)
                 continue;
 
@@ -877,7 +877,7 @@ void AAINetwork::Unk7F150914()
             Unk7F150D30(it);
     }
 
-    lbl_8013552C->Unk7F0C538C((ABaseEntity *)pEntity);
+    lbl_8013552C->RemoveEntity((ABaseEntity *)pEntity);
 
     if (pEntity)
         delete pEntity;
@@ -1170,7 +1170,7 @@ void AAINetwork::PlaceNodes(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransf
 {
     // Only floors.
     TPlane oPlane;
-    oPlane.Unk7F2948EC(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2]);
+    oPlane.Set(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2]);
     TVector4 vNormal;
     vNormal.AsVector3() = oPlane.m_Normal;
     TVector4 vWorldNormal;

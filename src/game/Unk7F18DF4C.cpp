@@ -69,7 +69,7 @@ TFLOAT T2GUITextBox::GetLineHeight()
     return m_pFont == TNULL ? 0.0f : m_pFont->GetLineHeight();
 }
 
-void T2GUITextBox::Unk7F18E198(T2GUIFont::CharCallback a_fnCallback)
+void T2GUITextBox::Render(T2GUIFont::CharCallback a_fnCallback)
 {
     if (m_pFont && m_wszText) {
         TFLOAT fWidth, fHeight;
@@ -86,7 +86,7 @@ void T2GUITextBox::Unk7F18E198(T2GUIFont::CharCallback a_fnCallback)
 
 void T2GUITextBox::Render()
 {
-    Unk7F18E198(TNULL);
+    Render(TNULL);
     T2GUIElement::Render();
 }
 

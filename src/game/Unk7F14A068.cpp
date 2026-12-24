@@ -58,7 +58,7 @@ void TUnk7F14A068::Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, T
     AAINetwork::GetSingleton()->GetClosestNodes(a_rcPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
     m_pPlayerNode = AAINetwork::GetSingleton()->GetClosestNode(a_pPlayer->GetPosition(), 5.0f, TNULL, 0);
     if (m_pPlayerNode != TNULL) {
-        if (!lbl_80135134->Unk7F029DBC()->IsPointInsideFrustum(m_pPlayerNode->m_vPosition))
+        if (!lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(m_pPlayerNode->m_vPosition))
             m_pPlayerNode = TNULL;
         else if (m_pPlayerNode->IsFlagged(0x100))
             m_pPlayerNode = TNULL;
@@ -94,7 +94,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
 
     AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
     TINT iTries = 0;
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     // Not used.
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraForward = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -143,7 +143,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
         oFunctor.m_bBlocked = TFALSE;
         oFunctor.m_bIn = TFALSE;
         oFunctor.m_bOut = TTRUE;
-        ACollisionObject *pHit = pWorld->Unk7F07C0D8(pNode->m_vPosition, m_pEntity->GetCollisionObject()->GetHalfSize(),
+        ACollisionObject *pHit = pWorld->CollideAABB(pNode->m_vPosition, m_pEntity->GetCollisionObject()->GetHalfSize(),
                                                  m_pEntity->GetCollisionObject(), &oFunctor, 2, -0xB1, 0x27);
         if (!oFunctor.m_bBlocked && pHit == TNULL) {
             m_pBestNode = pNode;
@@ -166,7 +166,7 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
     oFunctor.m_bBlocked = TFALSE;
     oFunctor.m_bOut = TFALSE;
     oFunctor.m_bIn = TTRUE;
-    ACollisionManager2::GetSingleton()->Unk7F07C0D8(a_pEntity->GetCollisionObject()->m_vCenter, a_pEntity->GetCollisionObject()->GetHalfSize(),
+    ACollisionManager2::GetSingleton()->CollideAABB(a_pEntity->GetCollisionObject()->m_vCenter, a_pEntity->GetCollisionObject()->GetHalfSize(),
                                               a_pEntity->GetCollisionObject(), &oFunctor, 2, -0xB1, 0x27);
     if (oFunctor.m_bBlocked)
         return 0;
@@ -174,7 +174,7 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
         return 0;
 
     APlayerBehaviour *pBehaviour = (APlayerBehaviour *)((ACharEntity *)a_pEntity)->GetBehaviour();
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     TFLOAT fFarthest = 0.0f;
     for (TINT i = 0; i < 4; i++)
         fFarthest = TMath::Max(pCamera->m_aViewPlanes[i].GetDistance(a_pEntity->GetPosition()), fFarthest);
@@ -185,7 +185,7 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
 
 TFLOAT fn_7F14A924(const TVector4 &a_rcPosition)
 {
-    ACamera *pCamera = lbl_80135134->Unk7F029DBC();
+    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     TFLOAT fHalfFOV = pCamera->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fDistance = TVector4::Distance(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), a_rcPosition);
     return fDistance * s_fRangeScale * fn_7F1E8EE8(fHalfFOV);

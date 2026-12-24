@@ -75,7 +75,7 @@ void ALight::Unk36()
     if (uiArea == 0x800 || uiArea == 0x400) {
         TUINT32 uiCount;
         TUnk7F0C726C oFilter;
-        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(m_oMatrix.GetTranslation(), m_fUnk68, &uiCount, &oFilter, 1, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Query(m_oMatrix.GetTranslation(), m_fUnk68, &uiCount, &oFilter, 1, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = pResults[i].m_pEntity;
             pNode = pManager->AllocNode();

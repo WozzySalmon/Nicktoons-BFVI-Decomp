@@ -96,14 +96,14 @@ TINT fn_7F18F0F0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const
                  const TPlane &a_rcPlane, TFLOAT &a_rfDistance)
 {
     const TVector4 &rcPlane = a_rcPlane.AsVector4();
-    if (rcPlane.Unk7F299154(a_rcDirection) >= 0.0f)
+    if (rcPlane.DotProduct3(a_rcDirection) >= 0.0f)
         return 0;
 
     TVector4 vecAbs = rcPlane;
     TFLOAT fPlaneDistance = rcPlane.w;
     vecAbs.Abs4();
-    TFLOAT fSize = vecAbs.Unk7F299154(a_rcHalfSize);
-    TFLOAT fDistance = rcPlane.Unk7F299154(a_rcCenter);
+    TFLOAT fSize = vecAbs.DotProduct3(a_rcHalfSize);
+    TFLOAT fDistance = rcPlane.DotProduct3(a_rcCenter);
     if (TMath::Abs(fDistance - fPlaneDistance) > fSize) {
         TFLOAT fT = (fSize + fPlaneDistance - fDistance) / TVector4::DotProduct3(rcPlane, a_rcDirection * a_rfDistance);
         if (fT < 0.0f || fT > 1.0f)
@@ -154,7 +154,7 @@ TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, cons
         vecNormal.Normalise();
 
         // Moving away from the triangle.
-        if (vecNormal.Unk7F299154(a_rcDirection) >= 0.0f)
+        if (vecNormal.DotProduct3(a_rcDirection) >= 0.0f)
             return TFALSE;
     }
 

@@ -110,7 +110,7 @@ public:
     // Frees the vertices and indices and clears the groups.
     void Unk7F17CEF4();
     // The group that a_iFace is in (OpenBarnyard's?).
-    TINT Unk7F17CF58(TINT a_iFace);
+    TINT GetGroupForTriangleImp(TINT a_iFace);
     // The three vertices of a triangle.
     void GetTriangle(TINT a_iTriangle, const TVector4 **a_ppVertices) const TSTRIPPED;
     // The group of a triangle.
@@ -137,7 +137,7 @@ inline TINT TModelCollisionData::GetGroup(TINT a_iTriangle)
 {
     if (m_bUnk28)
         return 0;
-    return Unk7F17CF58(a_iTriangle);
+    return GetGroupForTriangleImp(a_iTriangle);
 }
 
 // One level of detail (0x20 bytes).
@@ -183,7 +183,7 @@ public:
     TBOOL LoadTRB(TTRB *a_pTRB, TBOOL a_bIsAssetFile);
     TBOOL LoadTRB();
     // Lets go of the loaded file and the collision meshes.
-    void Unk7F17D488();
+    void UnloadTRB();
     TModelInstance *CreateInstance();
 
     // No inline member functions: ~TModel is the class's first non-inline

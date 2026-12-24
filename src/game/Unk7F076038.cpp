@@ -19,7 +19,7 @@ void TUnk7F076038::Init()
     s_auiColours[BAR_Back] = 0xFF0000FF;
     s_auiColours[BAR_Value] = 0x00FF00FF;
     for (TINT i = 0; i < NUM_BARS; i++) {
-        m_aBars[i].Unk7F18DA20(4);
+        m_aBars[i].CreateBuffers(4);
         TFLOAT fHalfWidth = 150.0f;
         TFLOAT fHalfHeight = 7.0f;
         TVector2 *pPoints = m_aBars[i].GetPoints();

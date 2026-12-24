@@ -49,7 +49,7 @@ TBOOL AMovePCCamera::GetTarget(TVector4 &a_rvPosition)
     const TVector4 &rcDirection = GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     const TVector4 &rcPosition = GetMatrix().GetTranslation();
     TFLOAT fDistance = 100.0f;
-    TBOOL bHit = ACollisionManager2::GetSingleton()->Unk7F07D228(rcPosition, rcDirection, fDistance, m_pCharacter->GetCollisionObject(), TNULL, 0, -0xB1, 0x27) != TNULL;
+    TBOOL bHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(rcPosition, rcDirection, fDistance, m_pCharacter->GetCollisionObject(), TNULL, 0, -0xB1, 0x27) != TNULL;
     if (bHit) {
     TVector4 vTarget = rcPosition + rcDirection * fDistance;
     a_rvPosition = vTarget;

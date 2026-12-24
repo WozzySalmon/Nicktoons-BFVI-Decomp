@@ -141,7 +141,7 @@ void TUnk7F078F7C::ShowSection(TUnk7F0701C0 *a_pPicture, T2GUITextureSection *a_
     TFLOAT fHalfWidth = a_pSection->GetWidth() * 0.5f;
     TFLOAT fHalfHeight = a_pSection->GetHeight() * 0.5f;
     a_pPicture->SetMaterial(a_pSection->m_pMaterial);
-    a_pPicture->Unk7F18DA20(4);
+    a_pPicture->CreateBuffers(4);
     TVector2 *pPoints = a_pPicture->GetPoints();
     pPoints[0].Set(-fHalfWidth, -fHalfHeight);
     pPoints[1].Set(fHalfWidth, -fHalfHeight);

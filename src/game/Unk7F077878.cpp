@@ -79,7 +79,7 @@ TFLOAT TUnk7F077878::GetDeadDelay()
 
 void TUnk7F077878::Show()
 {
-    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth - m_pData->m_fMargin * 2.0f, fHeight - m_pData->m_fMargin * 2.0f);
@@ -143,7 +143,7 @@ void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
     m_oJoin.Hide();
     if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < NUM_PANELS; i++) {
-            if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < AInputManager2::ms_pSingleton->Unk7F00A198()) {
+            if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < AInputManager2::ms_pSingleton->GetConnectedDeviceCount()) {
                 m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));
                 m_oJoin.Show();
             }
@@ -171,7 +171,7 @@ void TUnk7F077878::UpdatePanels()
     for (TINT i = 0; i < NUM_PANELS; i++) {
         if (!m_aPanels[i].m_pPlayer) {
             m_aPanels[i].SetVisible(TFALSE);
-            if (m_iNumPlayers < AInputManager2::ms_pSingleton->Unk7F00A198()) {
+            if (m_iNumPlayers < AInputManager2::ms_pSingleton->GetConnectedDeviceCount()) {
                 m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));
                 m_oJoin.Show();
             }

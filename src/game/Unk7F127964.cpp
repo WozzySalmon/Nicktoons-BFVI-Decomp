@@ -26,7 +26,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity) __asm__("fn_7F127E50");
+    virtual void TriggerAllTargets(ABaseEntity *a_pEntity);
 
     void Unk7F127CE0() __asm__("fn_7F127CE0");
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
@@ -67,7 +67,7 @@ void APropSwitchPressure::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
-    a_pProperties->Unk7F0C8E44(&m_fDeactivationDelay, "DeactivationDelay");
+    a_pProperties->GetValue(&m_fDeactivationDelay, "DeactivationDelay");
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnRelease, "TriggerOnRelease");
     a_pProperties->Unk7F0C8EF8(&m_bStateDependent, "StateDependent");
     a_pProperties->Unk7F0C8EF8(&m_bSlam, "Slam");
@@ -88,7 +88,7 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
         } else if (m_eState == STATE_Deactivating) {
             m_fDeactivationTimer -= a_fDeltaTime;
             if (m_fDeactivationTimer < 0.0f) {
-                Unk7F0CB134(m_iReleaseAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                AddManualAnimation(m_iReleaseAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                 m_eState = STATE_Releasing;
             }
         }
@@ -96,14 +96,14 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
     if (m_eState == STATE_Pressing) {
         if (Unk7F0CB23C(m_iPressAnim)) {
             m_eState = STATE_Pressed;
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
             m_bTriggered = TTRUE;
         }
     } else if (m_eState == STATE_Releasing) {
         if (Unk7F0CB23C(m_iReleaseAnim)) {
             m_eState = STATE_Idle;
             if (m_bTriggerOnRelease)
-                Unk7F0CBAC4(this);
+                TriggerAllTargets(this);
         }
     }
     Unk7F127CE0();
@@ -120,7 +120,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
             if (HasUnlockEvent()) {
                 Unk7F0C22DC();
             } else {
-                Unk7F0CB134(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                 m_eState = STATE_Pressing;
             }
         }
@@ -131,7 +131,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
                 if (HasUnlockEvent()) {
                     Unk7F0C22DC();
                 } else {
-                    Unk7F0CB134(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+                    AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                     m_eState = STATE_Pressing;
                 }
             }
@@ -139,14 +139,14 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
     } else if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
         if (m_eState == STATE_Idle) {
             m_fPressTimer = 0.2f;
-            Unk7F0CB134(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
             m_eState = STATE_Pressing;
             Unk7F0C2360();
         }
     }
 }
 
-void APropSwitchPressure::Unk7F0CBAC4(ABaseEntity *a_pEntity)
+void APropSwitchPressure::TriggerAllTargets(ABaseEntity *a_pEntity)
 {
     if (m_bTriggered && m_bTriggerOnce)
         return;

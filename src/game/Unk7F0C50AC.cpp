@@ -30,34 +30,34 @@ AEntityFactory::~AEntityFactory()
 {
     m_oEnemyCounts.Clear();
     while (!m_oEntities.IsEmpty())
-        Unk7F0C5438(m_oEntities.Back());
+        DestroyEntity(m_oEntities.Back());
     for (TINT i = 0; i < m_oTypes.Count(); i++)
         delete m_oTypes.AtUnsafe(i);
     m_oTypes.Reset();
     TFree(m_pFlags);
 }
 
-ABaseEntity *AEntityFactory::Unk7F0C521C(const TCHAR *a_szName)
+ABaseEntity *AEntityFactory::CreateEntity(const TCHAR *a_szName)
 {
     TString8 strPath("data/entities/");
     strPath += a_szName;
-    AEntityTypeData *pType = Unk7F0C5730(strPath.GetBuffer());
+    AEntityTypeData *pType = AddPrecachedTypeData(strPath.GetBuffer());
     ABaseEntity *pEntity = (ABaseEntity *)pType->m_pClass->CreateObject();
     pEntity->m_pUnk78 = pType;
     pEntity->Create();
     pEntity->OnDataLoad();
-    Unk7F0C52E8(pEntity);
-    lbl_80135530->Unk7F0C6A88(pEntity, 0);
+    AddEntity(pEntity);
+    lbl_80135530->Add(pEntity, 0);
     return pEntity;
 }
 
-void AEntityFactory::Unk7F0C52E8(ABaseEntity *a_pEntity)
+void AEntityFactory::AddEntity(ABaseEntity *a_pEntity)
 {
     m_oEntities.PushBack(a_pEntity);
     if (m_oOctree.IsReady() == TTRUE)
         m_oOctree.Insert(a_pEntity);
     // DEADCODE: nothing reads bFound (an assert's, probably). Its 0 is what the
-    // original's first test and first store use (Unk7F0C538C).
+    // original's first test and first store use (RemoveEntity).
     TBOOL bFound = TFALSE;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (m_pFlags[i].m_pOwner == a_pEntity) {
@@ -68,7 +68,7 @@ void AEntityFactory::Unk7F0C52E8(ABaseEntity *a_pEntity)
     }
 }
 
-void AEntityFactory::Unk7F0C538C(ABaseEntity *a_pEntity)
+void AEntityFactory::RemoveEntity(ABaseEntity *a_pEntity)
 {
     if (m_oOctree.IsReady() == TTRUE)
         m_oOctree.Remove(a_pEntity);
@@ -84,22 +84,22 @@ void AEntityFactory::Unk7F0C538C(ABaseEntity *a_pEntity)
     }
 }
 
-void AEntityFactory::Unk7F0C5438(ABaseEntity *a_pEntity)
+void AEntityFactory::DestroyEntity(ABaseEntity *a_pEntity)
 {
-    Unk7F0C538C(a_pEntity);
+    RemoveEntity(a_pEntity);
     a_pEntity->Destroy();
     delete a_pEntity;
 }
 
-void AEntityFactory::Unk7F0C54A0()
+void AEntityFactory::DestroyAllEntities()
 {
     while (!m_oEntities.IsEmpty())
-        Unk7F0C5438(m_oEntities.Back());
+        DestroyEntity(m_oEntities.Back());
 }
 
-void AEntityFactory::Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags)
+void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
 {
-    Unk7F0C5C00();
+    UpdateEntitiesLOD();
     Unk7F0C66E0();
     AEntityHash *pGrid = lbl_80135530;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
@@ -118,14 +118,14 @@ void AEntityFactory::Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags)
             if (!(rFlags.m_uFlags & 0x4000))
                 pEntity->Tick(a_fDelta);
             if (pEntity->IsFlagged(0x2) && pEntity->IsFlagged(0x8000))
-                pGrid->Unk7F0C6A88(pEntity, 0);
+                pGrid->Add(pEntity, 0);
         }
     }
     if (AStaticCVars::cvEntityOctTree.GetBool() == TTRUE)
         m_oOctree.DebugDraw();
 }
 
-void AEntityFactory::Unk7F0C5674()
+void AEntityFactory::PreRenderUpdate()
 {
     TUnk7F0CFlags *pFlags = m_pFlags;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
@@ -139,16 +139,16 @@ void AEntityFactory::Unk7F0C5674()
     }
 }
 
-AEntityTypeData *AEntityFactory::Unk7F0C5730(const TCHAR *a_szName)
+AEntityTypeData *AEntityFactory::AddPrecachedTypeData(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < m_oTypes.Count(); i++) {
         if (m_oTypes.AtUnsafe(i)->m_strName.CompareNoCase(a_szName, -1) == 0)
             return m_oTypes.AtUnsafe(i);
     }
-    return Unk7F0C57D4(a_szName, AEntityData::ms_pSingleton->Unk7F0C4FF8(a_szName));
+    return AddTypeData(a_szName, AEntityData::ms_pSingleton->Unk7F0C4FF8(a_szName));
 }
 
-AEntityTypeData *AEntityFactory::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB)
+AEntityTypeData *AEntityFactory::AddTypeData(const TCHAR *a_szName, TTRB *a_pTRB)
 {
     AEntityTypeData *pType = new AEntityTypeData();
     pType->m_strName = a_szName;
@@ -159,7 +159,7 @@ AEntityTypeData *AEntityFactory::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB
     return pType;
 }
 
-void AEntityFactory::Unk7F0C5890(TUINT a_uiSearch)
+void AEntityFactory::SetAllUnitTimeStamps(TUINT a_uiSearch)
 {
     T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
     T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
@@ -194,7 +194,7 @@ void AEntityFactory::Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
     }
 }
 
-void AEntityFactory::Unk7F0C5B0C()
+void AEntityFactory::CreatePools()
 {
     EnemyCounts::Iterator it;
     TINT iCount = 0;
@@ -212,7 +212,7 @@ void AEntityFactory::Unk7F0C5B0C()
     pManager->InitAttackerPool(iCount);
 }
 
-void AEntityFactory::Unk7F0C5C00()
+void AEntityFactory::UpdateEntitiesLOD()
 {
     m_oOctree.Cull();
     TVector4 vCentre = TVector4::VEC_ZERO;
@@ -220,7 +220,7 @@ void AEntityFactory::Unk7F0C5C00()
     if (lbl_8013558C->Unk7F10E2B8(iPlayer) && lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)
         vCentre = ((ABaseEntity *)lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)->GetPosition();
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
+    AEntityHashResult *pResults = lbl_80135530->Query(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->IsFlagged(0x1000))

@@ -41,7 +41,7 @@ AGUIManager::AGUIManager()
     }
     m_pViewportLines = new TUnk7F0748AC(ARenderer::ms_pSingleton->m_pViewportManager);
     lbl_80135760->GetRootElement()->AddChildTail(m_pViewportLines);
-    CreateRootElement();
+    CreateSafeArea();
     Unk7F18C6E4(0xFD);
 }
 
@@ -105,7 +105,7 @@ void AGUIManager::UnloadLibrary(TINT a_iLibrary)
     }
 }
 
-void AGUIManager::CreateRootElement()
+void AGUIManager::CreateSafeArea()
 {
     m_pRootElement = new T2GUIElement();
     m_pRootElement->SetVisible(TTRUE);
@@ -119,7 +119,7 @@ void AGUIManager::CreateRootElement()
     m_pRootElement->SetUnk50(0xFD);
 }
 
-T2GUIElement *AGUIManager::GetRootElement()
+T2GUIElement *AGUIManager::GetSafeArea()
 {
     return m_pRootElement;
 }

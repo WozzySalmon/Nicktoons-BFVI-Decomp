@@ -28,7 +28,7 @@ TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07
     TMemory::GetSingleton()->SetGlobalBlock(g_apPoolBlocks[0]);
 
     m_pFill = new (g_apPoolBlocks[0]) T2GUIPolygon();
-    m_pFill->Unk7F18DA20(8);
+    m_pFill->CreateBuffers(8);
     m_pFill->SetColour(PackColour(m_pStyle->m_afFillColour[0], m_pStyle->m_afFillColour[1], m_pStyle->m_afFillColour[2],
                                   m_pStyle->m_afFillColour[3]));
     m_pFill->SetAnchors(0, 4);
@@ -38,7 +38,7 @@ TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07
     for (TINT i = 0; i < NUM_PICTURES; i++) {
         m_apSections[i] = T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_aszSections[i]);
         m_apPictures[i] = new (g_apPoolBlocks[0]) T2GUIPolygon();
-        m_apPictures[i]->Unk7F18DA20(4);
+        m_apPictures[i]->CreateBuffers(4);
         m_apPictures[i]->SetMaterial(m_apSections[i]->m_pMaterial);
         m_apPictures[i]->SetAnchors(m_pStyle->m_aiAnchors[i], 4);
         m_apPictures[i]->SetColour(uiColour);
@@ -301,11 +301,11 @@ void TUnk7F07347C::Render()
             if (pChild == m_pContent && m_bClipContent) {
                 TFLOAT fClipX = (fWidth - 2.0f * fCornerWidth) * 0.5f;
                 TFLOAT fClipY = (fHeight - fCornerHeight) * 0.5f;
-                lbl_80135760->Unk7F18BAC4()->SetScissor(-fClipX, fClipY, fClipX, -fClipY);
+                lbl_80135760->GetRenderer()->SetScissor(-fClipX, fClipY, fClipX, -fClipY);
             }
             pChild->Render();
             if (pChild == m_pContent && m_bClipContent)
-                lbl_80135760->Unk7F18BAC4()->ClearScissor();
+                lbl_80135760->GetRenderer()->ClearScissor();
             pChild->PostRender();
         }
     }

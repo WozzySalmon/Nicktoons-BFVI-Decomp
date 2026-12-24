@@ -221,7 +221,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         // The ground under the box.
         TFLOAT fDistance = a_fStepHeight;
         oFunctor.Reset();
-        if (!pWorld->Unk7F07C420(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
+        if (!pWorld->CollideSweptAABB(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
                                  GetEntity()->GetCollisionObject(), &oFunctor, iFlags,
                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1) ||
             vNormal.y > g_fGroundCos || !oFunctor.m_bHasTriangle)
@@ -307,7 +307,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         fStepDistance = TMath::Max(fStepDistance, 0.01f);
 
         // The step along the slope.
-        ACollisionObject *pHit = pWorld->Unk7F07C420(vPosition, rcBBox, vSlope, fStepDistance, vNormal, a_fStepHeight, fStep,
+        ACollisionObject *pHit = pWorld->CollideSweptAABB(vPosition, rcBBox, vSlope, fStepDistance, vNormal, a_fStepHeight, fStep,
                                                  GetEntity()->GetCollisionObject(), TNULL, iFlags,
                                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
         fRemaining -= fStepDistance;
@@ -340,7 +340,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         // The ground at the end.
         TFLOAT fDistance = a_fStepHeight;
         oFunctor.Reset();
-        if (!pWorld->Unk7F07C420(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
+        if (!pWorld->CollideSweptAABB(vPosition, rcBBox, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
                                  GetEntity()->GetCollisionObject(), &oFunctor, iFlags,
                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1) ||
             vNormal.y > g_fGroundCos || !oFunctor.m_bHasTriangle)
@@ -430,7 +430,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, const TVector4 &a_rvG
 
     TVector4 vNormal;
     TFLOAT fStep;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
         GetEntity()->GetPosition(), GetEntity()->GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep,
         GetEntity()->GetCollisionObject(), TNULL, iFlags, GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
     if (pHit == TNULL)

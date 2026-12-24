@@ -120,20 +120,20 @@ void APatrick::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack2:
     case STATE_Attack2Hit:
     case STATE_Attack3:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(m_iUnk0C + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(STATE_AttackEnd);
         break;
     case STATE_Attack3Hit:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
         break;
     case STATE_AttackEnd:
-        if (Unk7F0C21CC() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
+        if (HasStateTimedOut() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
             SetState(GetMoveState());
         break;
     }
@@ -309,7 +309,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
                             // He bounces off a wall.
                             SetState(STATE_SlideEnd);
                             GetMotor()->Launch(m_vSlideDirection * -GetData()->m_fCrashSpeed, m_fStateLength, GetData()->m_fCrashDrag, TFALSE);
-                            ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
+                            ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
                             return;
                         }
                     } else {
@@ -354,7 +354,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
             m_fTilt = TMath::Max(m_fTilt, -GetData()->m_fMaxTilt);
             vDirection *= GetData()->m_fSlideAcceleration;
             GetMotor()->SetAcceleration(vDirection);
-            if (!Unk7F0C21CC())
+            if (!HasStateTimedOut())
                 return;
         }
         GetMotor()->SetVelocity(TVector4::VEC_ZERO);

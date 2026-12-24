@@ -39,15 +39,15 @@ void TUnk7F05FBD0::Init()
     m_oBox.m_oTransform.SetTranslation(pData->m_vUnk6C4.x, pData->m_vUnk6C4.y);
     m_oCode.m_oTransform.SetTranslation(pData->m_vUnk6CC.x, pData->m_vUnk6CC.y);
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);
     AddChildTail(&m_oTitle);
     AddChildTail(&m_oBox);
     AddChildTail(&m_oKeys);
     AddChildTail(&m_oCode);
-    AInputManager2::ms_pSingleton->Unk7F00A374(9);
-    m_oInput.Unk7F00976C(0x2D, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(0x2E, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(9);
+    m_oInput.AddMapping(0x2D, TFALSE, -1.0f);
+    m_oInput.AddMapping(0x2E, TFALSE, -1.0f);
     const TVector2 *pPositions = pData->m_avUnk724;
     for (TINT i = 0; i < NUM_PROMPTS; i++) {
         m_aPrompts[i].m_oTransform.SetTranslation(pPositions[i].x, pPositions[i].y);
@@ -67,15 +67,15 @@ void TUnk7F05FBD0::Init()
 
 void TUnk7F05FBD0::Tick(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     if (m_oKeys.m_iPressed != -1)
         m_oCode.AddDigit(m_oKeys.m_iPressed);
     TUnk7F05E8C0 &rCode = m_oCode;
-    if (m_oInput.Unk7F0097D0(0x2D) == TTRUE)
+    if (m_oInput.IsJustDown(0x2D) == TTRUE)
         rCode.RemoveDigit();
     if (rCode.m_bFound == TTRUE) {
         m_aPrompts[PROMPT_Accept].SetVisible(TTRUE);
-        if (m_oInput.Unk7F0097D0(0x2E) == TTRUE) {
+        if (m_oInput.IsJustDown(0x2E) == TTRUE) {
             m_bAccepted = TTRUE;
             TINT iCheat = rCode.m_iCheat;
             lbl_801350EC->SetFound(iCheat, TTRUE);

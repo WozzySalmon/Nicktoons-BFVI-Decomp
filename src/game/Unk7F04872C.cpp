@@ -128,7 +128,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         SetLayout(iLayout);
     TINT iVibration = m_pVibrationItem->m_oValues.GetChosen();
     if (GetVibrationChoice(GetVibration()) != iVibration) {
-        AInputDeviceHandle *pSlot = lbl_80135098->Unk7F00A484(m_pVibrationItem->m_oValues.m_pLastController);
+        AInputDeviceHandle *pSlot = lbl_80135098->GetDeviceHandle(m_pVibrationItem->m_oValues.m_pLastController);
         SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iUnk4);
     }
     if (m_oUnk2C.IsPressed() == 1)
@@ -143,8 +143,8 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnkStateMgr::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
-    m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0) != 0) {
+    m_oUnk15A0.Update(a_fDeltaTime);
+    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
         m_oUnk2C.PlayBackSound();
         return TTRUE;
     }
@@ -228,7 +228,7 @@ TINT AControllerHelpMenuState::GetLayout()
     TBOOL bHasController = pInput->m_oUnk138.GetPointer() != TNULL;
     if (!bHasController)
         return pInput->m_iUnk144;
-    return pInput->Unk7F00A454(AInputManager2::Unk7F00AA0C((TInputDevice *)pInput->m_oUnk138.GetPointer()));
+    return pInput->GetPerDeviceButtonConfig(AInputManager2::Unk7F00AA0C((TInputDevice *)pInput->m_oUnk138.GetPointer()));
 }
 
 void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
@@ -237,7 +237,7 @@ void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
     AInputDeviceHandle oController = pInput->m_oUnk138;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController) {
-        pInput->Unk7F00A3E4(a_iLayout);
+        pInput->SetDeviceButtonConfig(a_iLayout);
     } else {
         TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E30C(&oController);
         pEntry->SetControls(a_iLayout);

@@ -17,18 +17,18 @@ TUnk7F0728C4::~TUnk7F0728C4()
 
 void TUnk7F0728C4::Init()
 {
-    m_oInput.Unk7F00976C(2, TTRUE, g_fRepeatTime);
-    m_oInput.Unk7F00976C(3, TTRUE, g_fRepeatTime);
-    m_oInput.Unk7F008E50(0.0f);
+    m_oInput.AddMapping(2, TTRUE, g_fRepeatTime);
+    m_oInput.AddMapping(3, TTRUE, g_fRepeatTime);
+    m_oInput.Update(0.0f);
 
-    m_aArrows[0].Unk7F18DA20(3);
+    m_aArrows[0].CreateBuffers(3);
     TVector2 *pPoints0 = m_aArrows[0].GetPoints();
     m_aArrows[0].SetAnchors(1, 1);
     pPoints0[0].Set(-5.0f, 0.0f);
     pPoints0[1].Set(0.0f, -10.0f);
     pPoints0[2].Set(5.0f, 0.0f);
 
-    m_aArrows[1].Unk7F18DA20(3);
+    m_aArrows[1].CreateBuffers(3);
     TVector2 *pPoints1 = m_aArrows[1].GetPoints();
     m_aArrows[1].SetAnchors(7, 7);
     pPoints1[0].Set(-5.0f, -10.0f);
@@ -75,11 +75,11 @@ void TUnk7F0728C4::UpdateInput(TFLOAT a_fDeltaTime)
 {
     TINT iNumVisible = m_aVisible.Size();
     TINT iNumEntries = m_aEntries.Size();
-    if (m_oInput.Unk7F0097D0(2) == TTRUE) {
+    if (m_oInput.IsJustDown(2) == TTRUE) {
         if (m_iChosen > 0 || m_aVisible.At(0) != 0)
             ChoosePrevious();
     }
-    if (m_oInput.Unk7F0097D0(3) == TTRUE) {
+    if (m_oInput.IsJustDown(3) == TTRUE) {
         if (m_iChosen < iNumVisible - 1 || m_aVisible.Data()[iNumVisible - 1] < iNumEntries - 1)
             ChooseNext(TTRUE);
     }

@@ -125,57 +125,57 @@ APickup *APickupData::CreatePickup(TINT a_iType, TBOOL a_bUnk)
     case 11:
     case 12:
     case 13: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupGeneric");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupGeneric");
         pPickup->SetPickupType(a_iType, TTRUE);
         return pPickup;
     }
     case 2: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupParrotFeather");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupParrotFeather");
         pPickup->LoadModel();
         return pPickup;
     }
     case 3: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupParrotFeatherGolden");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupParrotFeatherGolden");
         pPickup->LoadModel();
         return pPickup;
     }
     case 14: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupHealth");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupHealth");
         pPickup->InitCollision();
         return pPickup;
     }
     case 15: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupAmmo");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupAmmo");
         pPickup->InitCollision();
         return pPickup;
     }
     case 16: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupSpeedBoost");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupSpeedBoost");
         pPickup->LoadModel();
         return pPickup;
     }
     case 17: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupDamageBoost");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupDamageBoost");
         pPickup->InitCollision();
         return pPickup;
     }
     case 18: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupInvulnerability");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupInvulnerability");
         pPickup->InitCollision();
         return pPickup;
     }
     case 19: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupSamPowerSuit");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupSamPowerSuit");
         pPickup->LoadModel();
         return pPickup;
     }
     case 20: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupBonusLevel");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupBonusLevel");
         pPickup->InitCollision();
         return pPickup;
     }
     case 21: {
-        APickup *pPickup = (APickup *)lbl_8013552C->Unk7F0C521C("APickupBonusLevelTime");
+        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupBonusLevelTime");
         pPickup->InitCollision();
         return pPickup;
     }

@@ -162,7 +162,7 @@ TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_i
     TVector4 vCentre = GetPosition() + m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fForward;
     TINT iNumHits = 0;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TVector4 vFacing = m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vFacing.RotateY(a_fAngle);
     // y points down.
@@ -435,14 +435,14 @@ TBOOL ACharEntity::CanOccupyPosition(const TVector4 &a_rcPosition)
 {
     TVector4 vCentre = a_rcPosition;
     vCentre.y -= GetCollisionObject()->GetHalfSize().y;
-    return ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2,
+    return ACollisionManager2::GetSingleton()->CollideAABB(vCentre, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2,
                                                       GetCollisionMask(), 0x27) == TNULL;
 }
 
 TBOOL ACharEntity::Unk7F0C471C()
 {
     if (GetStateComponent()->GetStateLength(m_iUnk0C) > 0.0f)
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     else
         return Unk7F0C2228();
 }

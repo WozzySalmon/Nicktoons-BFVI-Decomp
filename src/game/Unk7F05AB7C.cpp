@@ -39,9 +39,9 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 {
     m_oController = lbl_8013558C->Unk7F10E2B8(a_iPlayer)->m_oController;
     m_iUnk15C0 = 1;
-    lbl_80135098->Unk7F00A374(0);
-    m_oInput.Unk7F00976C(1, 0, -1.0f);
-    m_oInput.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(0);
+    m_oInput.AddMapping(1, 0, -1.0f);
+    m_oInput.Update(0.0f);
     TUnk7F0AF39C *pBonus = TUnk7F0AF39C::ms_pSingleton;
     TINT iWinner = pBonus->GetRoundWinner(a_iRound);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
@@ -159,9 +159,9 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     } else if (iAnswer == 2) {
         Unk7F044C88(0);
     } else {
-        m_oInput.Unk7F008E50(a_fDeltaTime);
+        m_oInput.Update(a_fDeltaTime);
         if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
-            AInputHelperResult oResult = m_oInput.Unk7F009830(1);
+            AInputHelperResult oResult = m_oInput.IsJustDownWithResult(1);
             TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
             if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {
                 if (m_bLast == TTRUE) {

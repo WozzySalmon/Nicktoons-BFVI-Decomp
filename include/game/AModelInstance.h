@@ -62,7 +62,7 @@ public:
     void SetMatrix(const TMatrix44 &a_rcMatrix);
     TINT GetNode(const TCHAR *a_szBone);
     // A bone's matrix in the model, and in the world.
-    void Unk7F0269EC(TINT a_iNode, TMatrix44 *a_pMatrix);
+    void GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix);
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix);
     // Takes the scene object, and deletes it.
     void Unk7F026618(TUnk7F17BC10 *a_pUnk);

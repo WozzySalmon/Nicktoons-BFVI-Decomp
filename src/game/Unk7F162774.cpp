@@ -222,7 +222,7 @@ void AFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
     TUnk7F0909E0 oFunctor;
     TFLOAT fDistance = 6.0f;
     TUnk7F081930Items oHits;
-    ACollisionObject *pGround = ACollisionManager2::GetSingleton()->Unk7F07C9F4(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance, &oHits,
+    ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance, &oHits,
                                                                      m_pOwner->GetCollisionObject(), &oFunctor, 0, -0xB1, 4);
     if (pGround) {
         TVector4 vNormal = TVector4::VEC_NEGY;

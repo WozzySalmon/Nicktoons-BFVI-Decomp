@@ -48,15 +48,15 @@ TDEFINE_CLASS_NORUNTIME(AEndLevelMenuState, AGameState, 0x10000, 1);
 AEndLevelMenuState::AEndLevelMenuState(const TString8 &a_rString)
     : m_strLevel(a_rString), m_iState(STATE_Loading), m_iUnkC8(0)
 {
-    AInputManager2::ms_pSingleton->Unk7F00A374(0);
-    m_oInput.Unk7F00976C(1, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(0);
+    m_oInput.AddMapping(1, 0, -1.0f);
 }
 
 AEndLevelMenuState::~AEndLevelMenuState() {}
 
 TBOOL AEndLevelMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     if (m_iState == STATE_Loading) {
         if (AAssetStreaming::ms_pSingleton->HasActiveJobs())
             return AGameState::OnUpdate(a_fDeltaTime);
@@ -64,7 +64,7 @@ TBOOL AEndLevelMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         CreatePickups();
         m_iState = STATE_Pickups;
     }
-    if (m_oInput.Unk7F0097D0(1)) {
+    if (m_oInput.IsJustDown(1)) {
         if (m_iState != STATE_Pickups)
             return TTRUE;
         RemovePickups();
@@ -84,7 +84,7 @@ void AEndLevelMenuState::OnInsertion()
 
     TFLOAT fWidth;
     TFLOAT fHeight;
-    pUnk->GetRootElement()->GetDimensions(fWidth, fHeight);
+    pUnk->GetSafeArea()->GetDimensions(fWidth, fHeight);
     m_oRoot.T2GUIElement::SetDimensions(fWidth, fHeight);
     AGameState::OnInsertion();
 }
@@ -127,13 +127,13 @@ void AEndLevelMenuState::CreatePickups()
     TINT iTotal1 = 0;
     TINT iTotal2 = 0;
     m_pFace1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pFace1->Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_iUnk14]), TTRUE);
+    m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_iUnk14]), TTRUE);
     m_pFace1->SetAnchors(4, 4);
     m_pName1 = new (g_apPoolBlocks[0]) TUnk7F071B74();
     m_pName1->ShowText(T2Locale::ms_pSingleton->GetString(0x52), TTRUE);
     m_pName1->SetAnchors(7, 1);
     m_pBack1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pBack1->Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
+    m_pBack1->SetMaterial(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
     m_pBack1->SetColour(PackColour(pData->m_iUnk8B8 / 255.0f, pData->m_iUnk8BC / 255.0f, pData->m_iUnk8C0 / 255.0f, 1.0f));
     m_pBack1->SetAnchors(0, 2);
     m_pBack1->SetTransform(-pData->m_fUnk8B4, 0.0f, 0.0f);
@@ -152,17 +152,17 @@ void AEndLevelMenuState::CreatePickups()
 
     m_pFace2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1)
-        m_pFace2->Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_iUnk14]), TTRUE);
+        m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_iUnk14]), TTRUE);
     m_pFace2->SetAnchors(4, 4);
     m_pName2 = new (g_apPoolBlocks[0]) TUnk7F071B74();
     m_pName2->ShowText(T2Locale::ms_pSingleton->GetString(0x53), TTRUE);
     m_pName2->SetAnchors(7, 1);
     m_pBack2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pBack2->Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
+    m_pBack2->SetMaterial(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
     m_pBack2->SetColour(PackColour(pData->m_iUnk8B8 / 255.0f, pData->m_iUnk8BC / 255.0f, pData->m_iUnk8C0 / 255.0f, 1.0f));
     m_pBack2->SetAnchors(2, 0);
     m_pBack2->SetTransform(pData->m_fUnk8B4, 0.0f, 0.0f);
-    m_pBack2->Unk7F18DE74();
+    m_pBack2->FlipU();
     m_pBack2->AddChildTail(m_pName2);
     m_pBack2->AddChildTail(m_pFace2);
     m_pPickups2 = new (g_apPoolBlocks[0]) TUnk7F062BD0(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
@@ -477,7 +477,7 @@ void AEndLevelMenuState::OnActivate()
 {
     lbl_801351E8->Unk7F051010(0x3B);
     lbl_801351E8->Unk7F050EAC();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oRoot);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
 }
 
 void AEndLevelMenuState::OnDeactivate()

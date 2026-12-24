@@ -46,7 +46,7 @@ void AInGameMenuState::OnInsertion()
 
 void AInGameMenuState::OnRemoval()
 {
-    lbl_80135098->Unk7F00A374(2);
+    lbl_80135098->SetContext(2);
     ABaseMenuState::OnRemoval();
     if (m_iUnk159C == 0)
         TUnkStateMgr::ms_pSingleton->PopCurrentState();

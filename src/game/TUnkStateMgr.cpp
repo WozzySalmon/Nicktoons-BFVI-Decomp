@@ -45,19 +45,19 @@ void TUnkStateMgr::Create()
     m_pFade = new (g_apPoolBlocks[0]) T2GUIRectangle();
     fWidth += 1.0f;
     fHeight += 1.0f;
-    m_pFade->Unk7F18DC94(fWidth, fHeight);
+    m_pFade->Create(fWidth, fHeight);
     m_pFade->SetAnchors(4, 4);
     TFLOAT fAlpha = 0.0f;
     m_pFade->SetColour(0xFF);
     m_pFade->SetVisible(TFALSE);
     m_pFade->SetAlpha(fAlpha);
     m_pFade->SetUnk50(0x1D);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pFade);
 
-    TFLOAT fOffset = (fHeight - AGUIManager::ms_pSingleton->GetRootElement()->GetHeight()) * 0.5f;
+    TFLOAT fOffset = (fHeight - AGUIManager::ms_pSingleton->GetSafeArea()->GetHeight()) * 0.5f;
     m_fTopBarHeight = fHeight * 0.12053572f;
     m_pTopBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pTopBar->Unk7F18DC94(fWidth, m_fTopBarHeight);
+    m_pTopBar->Create(fWidth, m_fTopBarHeight);
     m_pTopBar->SetAnchors(1, 1);
     m_pTopBar->SetColour(0xFF);
     m_pTopBar->SetTransform(0.0f, -fOffset, 0.0f);
@@ -66,15 +66,15 @@ void TUnkStateMgr::Create()
 
     m_fBottomBarHeight = fHeight * 0.16517858f;
     m_pBottomBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pBottomBar->Unk7F18DC94(fWidth, m_fBottomBarHeight);
+    m_pBottomBar->Create(fWidth, m_fBottomBarHeight);
     m_pBottomBar->SetAnchors(7, 7);
     m_pBottomBar->SetColour(0xFF);
     m_pBottomBar->SetTransform(0.0f, fOffset, 0.0f);
     m_pBottomBar->SetVisible(TFALSE);
     m_pBottomBar->SetUnk50(0x1D);
 
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pTopBar);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pBottomBar);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pTopBar);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pBottomBar);
     PushState(new (g_apPoolBlocks[0]) AGameState());
 }
 
@@ -83,7 +83,7 @@ void TUnkStateMgr::Update(TFLOAT a_fDeltaTime)
     a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
     if (GetCurrentState()->OnUpdate(a_fDeltaTime) == TTRUE) {
         if (!(IsCreated(lbl_801352EC) && lbl_801352EC->IsUnkC45C() && (lbl_801352EC->HasAnyLODsLoading() || lbl_801352EC->HasAnyLODsQueued())))
-            GetCurrentState()->Unk7F0457FC();
+            GetCurrentState()->RemoveSelf();
     }
     UpdateFade(a_fDeltaTime);
     UpdateBars(a_fDeltaTime);
@@ -176,7 +176,7 @@ void TUnkStateMgr::PopAllStates()
 void TUnkStateMgr::SetFadeVisible(TBOOL a_bVisible)
 {
     m_pFade->SetVisible(a_bVisible);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pFade);
 }
 
 void TUnkStateMgr::SetFadeAlpha(TFLOAT a_fAlpha)

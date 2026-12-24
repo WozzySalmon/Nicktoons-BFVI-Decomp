@@ -65,7 +65,7 @@ void ACountdownState::OnRemoval()
 
 void ACountdownState::OnActivate()
 {
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk40);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk40);
     AGameState::OnActivate();
 }
 

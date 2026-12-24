@@ -140,7 +140,7 @@ void TUnk7F0A7F4C::Unk7F0A7FC4()
     if (bHasManager) {
         AVibrationManager::ms_pSingleton->SetEnabled(m_uiUnkD == 1);
     }
-    lbl_80135098->Unk7F00A3B4(m_uiUnkE);
+    lbl_80135098->LoadDeviceButtonConfigFromSave(m_uiUnkE);
     lbl_801350EC->SetFoundFlags(m_uiUnk10);
 }
 

@@ -12,7 +12,7 @@ class T2GUI;
 // member.
 class T2GUIContext {
 public:
-    T2GUIContext(T2GUI *a_pGUI) __asm__("fn_7F18BB70");
+    T2GUIContext(T2GUI *a_pGUI);
     ~T2GUIContext();
 
     void Tick(TFLOAT a_fDeltaTime);
@@ -25,14 +25,14 @@ public:
 // game/Unk7F18B994.cpp.
 class T2GUI {
 public:
-    T2GUI() __asm__("fn_7F18B994");
+    T2GUI();
     ~T2GUI();
 
     static T2GUI *CreateSingleton();
     static void DestroySingleton();
 
     void SetRenderer(T2GUIRenderer *a_pRenderer);
-    T2GUIRenderer *Unk7F18BAC4() const __asm__("fn_7F18BAC4");
+    T2GUIRenderer *GetRenderer() const;
     void Tick(TFLOAT a_fDeltaTime);
     void Render();
 

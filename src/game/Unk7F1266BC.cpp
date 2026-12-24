@@ -29,7 +29,7 @@ void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8E44(&m_fSolidTime, "SolidTime");
+    a_pProperties->GetValue(&m_fSolidTime, "SolidTime");
     m_iUnk60 = 2;
     GetCollisionObject()->m_iUnk8C = 2;
 }
@@ -57,7 +57,7 @@ TINT APropQuicksand::Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
     TFLOAT fX = TMath::Abs(GetPosition().x - a_pEntity->GetPosition().x);
     TFLOAT fZ = TMath::Abs(GetPosition().z - a_pEntity->GetPosition().z);
     if (fX < rSize.x - a_fScale * rOther.x && fZ < rSize.z - a_fScale * rOther.z) {
-        Unk7F0CBAC4((ABaseEntity *)this);
+        TriggerAllTargets((ABaseEntity *)this);
         m_bSolid = TTRUE;
         m_fTimeLeft = m_fSolidTime;
         return TTRUE;

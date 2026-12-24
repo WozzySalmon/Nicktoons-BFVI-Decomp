@@ -67,7 +67,7 @@ void TUnk7F0683D0::SetStyle(const TUnk7F07347CStyle *a_pStyle)
 void TUnk7F0683D0::SetText(const TWCHAR *a_wszText)
 {
     TFLOAT fScreenWidth, fScreenHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
     TFLOAT fMaxWidth = GetLongestLineWidth(a_wszText, m_pFont, fScreenWidth * 0.85f, 1.0f);
     m_wszText = a_wszText;
     m_oText.SetText(a_wszText);
@@ -137,11 +137,11 @@ void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         switch (m_iState) {
         case STATE_Wait:
-            if (!pInput->Unk7F00A9E4() && !pInput->Unk7F00A960(1))
+            if (!pInput->Unk7F00A9E4() && !pInput->GetButtonDown(1))
                 m_iState = STATE_Ready;
             break;
         case STATE_Ready:
-            if (pInput->Unk7F00A960(1) == TTRUE) {
+            if (pInput->GetButtonDown(1) == TTRUE) {
                 lbl_80135238 = pInput->m_pLastController;
                 m_iState = STATE_Pressed;
                 if (m_pfnCallback)
@@ -152,7 +152,7 @@ void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Pressed:
-            if (!pInput->Unk7F00A9E4() && !pInput->Unk7F00A960(1)) {
+            if (!pInput->Unk7F00A9E4() && !pInput->GetButtonDown(1)) {
                 m_iState = STATE_Ready;
                 ResetColour();
             }

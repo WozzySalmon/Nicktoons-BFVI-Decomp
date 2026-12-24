@@ -72,7 +72,7 @@ TBOOL ATurfGruntMelee::UpdateIdleState(TFLOAT a_fDeltaTime)
                 iState = STATE_Fidget2;
             SetState(iState);
         }
-    } else if (Unk7F0C21CC()) {
+    } else if (HasStateTimedOut()) {
         m_fUnk174 = 1.0f;
         SetState(STATE_Idle);
     }
@@ -86,11 +86,11 @@ TBOOL ATurfGruntMelee::UpdateAttackState(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_AttackStart:
     case STATE_Attack:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     default:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     }
 }
 

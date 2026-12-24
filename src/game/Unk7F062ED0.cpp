@@ -56,9 +56,9 @@ void TUnk7F062ED0::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     m_aTexts[1].ShowText(m_awCount, TTRUE);
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(GetPickupPicture(a_iPickup, 0));
-    m_aIcons[0].Unk7F18DCA0(pSection, TTRUE);
+    m_aIcons[0].SetMaterial(pSection, TTRUE);
     pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(a_iTrophy, 0));
-    m_aIcons[1].Unk7F18DCA0(pSection, TTRUE);
+    m_aIcons[1].SetMaterial(pSection, TTRUE);
     TFLOAT fWidth, fHeight;
     m_aIcons[1].GetDimensions(fWidth, fHeight);
     m_aIcons[1].SetDimensions(fWidth * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk880, fHeight * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk880);
@@ -98,10 +98,10 @@ void TUnk7F062ED0::UpdateLayout()
 
     const TUnk7F06B4D4Style &rStyle = AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580;
     m_aRows[ROW_Both].GetDimensions(afWidths[0], afHeights[0]);
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(afWidths[1], afHeights[1]);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(afWidths[1], afHeights[1]);
     SetDimensions(afWidths[1] * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk88C + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
     SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(this);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(this);
 }
 
 void TUnk7F062ED0::SetAlpha(TFLOAT a_fAlpha)

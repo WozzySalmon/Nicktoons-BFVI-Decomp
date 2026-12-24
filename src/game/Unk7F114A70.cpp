@@ -34,8 +34,8 @@ void ATimmy::Create()
 void ATimmy::PostCreate()
 {
     APlayerEntity::PostCreate();
-    m_pCosmo = (AFairy *)AEntityFactory::ms_pSingleton->Unk7F0C521C("ACosmo");
-    m_pWanda = (AFairy *)AEntityFactory::ms_pSingleton->Unk7F0C521C("AWanda");
+    m_pCosmo = (AFairy *)AEntityFactory::ms_pSingleton->CreateEntity("ACosmo");
+    m_pWanda = (AFairy *)AEntityFactory::ms_pSingleton->CreateEntity("AWanda");
     m_pMallet = AModelFactory::ms_pSingleton->CreateInstance("prop_cmallet.trb", TTRUE);
     TINT iAnimation = m_pMallet->m_pUnk48->Unk7F028700("idle");
     m_pMallet->m_pUnk48->Unk7F028614(iAnimation, 0.15f, 1.0f, 1.0f);
@@ -239,13 +239,13 @@ void ATimmy::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack2:
     case STATE_Attack2Hit:
     case STATE_Attack3:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(m_iUnk0C + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
     case STATE_Attack3Hit:
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             m_fAttackEndTime = GetData()->m_fAttackEndTime;
             SetState(STATE_AttackIdle);
         }

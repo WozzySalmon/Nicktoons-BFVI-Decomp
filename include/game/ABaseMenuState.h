@@ -15,7 +15,7 @@ public:
     ABaseMenuState();
     virtual ~ABaseMenuState();
     virtual void Unk7F045AF8();
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();

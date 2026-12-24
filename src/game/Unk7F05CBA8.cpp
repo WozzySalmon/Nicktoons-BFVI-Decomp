@@ -46,7 +46,7 @@ void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
         } else {
             pSection = pNotWon;
         }
-        m_aRounds[i].m_oPicture.Unk7F18DCA0(pSection, TTRUE);
+        m_aRounds[i].m_oPicture.SetMaterial(pSection, TTRUE);
         m_aRounds[i].m_oPicture.GetDimensions(fWidth, fHeight);
         m_aRounds[i].m_oArea.SetDimensions(fWidth, fHeight);
         m_aRounds[i].m_oArea.AddChildTail(&m_aRounds[i].m_oPicture);

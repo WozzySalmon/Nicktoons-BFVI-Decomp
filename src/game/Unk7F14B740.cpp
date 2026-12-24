@@ -302,7 +302,7 @@ TBOOL AAIJumpTrajectory::IsValidPosition(TVector4 &a_rvPosition, TFLOAT a_fHeigh
 
     TFLOAT fDistance = a_fHeight;
     a_rvPosition.y -= a_fHeight * 0.5f;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(a_rvPosition, TVector4::VEC_POSY, fDistance,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(a_rvPosition, TVector4::VEC_POSY, fDistance,
                                                                    m_pOwner->GetCollisionObject(), TNULL, 0, -0xB1, 4);
     if (AGndMotorComponent::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
         a_rvPosition.y += fDistance;
@@ -317,7 +317,7 @@ TBOOL AAIJumpTrajectory::CheckJumpCollision(TFLOAT a_fTime)
     GetPosition(vPosition, a_fTime);
     vPosition.y -= m_pOwner->GetCollisionObject()->GetHalfSize().y;
 
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C0D8(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideAABB(
         vPosition, m_pOwner->GetCollisionObject()->GetHalfSize(), m_pOwner->GetCollisionObject(), TNULL, 2, m_pOwner->GetCollisionMask(), 0x27);
     if (pHit != TNULL && (!m_bUnk50 || !Unk7F14B670(pHit->m_pOwner))) {
         m_bActive = TFALSE;

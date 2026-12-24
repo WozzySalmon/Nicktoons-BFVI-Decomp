@@ -91,41 +91,41 @@ ASavageCabbage::~ASavageCabbage()
 void ASavageCabbage::ProcessParams(AEntityParams *a_pParams)
 {
     ABaseEntity::ProcessParams(a_pParams);
-    a_pParams->Unk7F0C8D90(&m_aiHitPoints[0], "Head1HitPoints");
-    a_pParams->Unk7F0C8D90(&m_aiHitPoints[1], "Head2HitPoints");
-    a_pParams->Unk7F0C8D90(&m_aiHitPoints[2], "Head3HitPoints");
-    a_pParams->Unk7F0C8E44(&m_fResetTime, "ResetTimer");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fDelay, "TentacleDelay");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fInterval, "TentacleInterval");
-    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iSmallCount, "SmallTentacleCount");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fSmallAttackLength, "SmallTentacleAttackLength");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fLargeAttackLength, "LargeTentacleAttackLength");
-    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iHitPoints, "TentacleHitPoints");
-    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iSmallDamage, "SmallTentacleDamage");
-    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iSmallKnockback, "SmallTentacleKnockback");
-    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iLargeDamage, "LargeTentacleDamage");
-    a_pParams->Unk7F0C8D90(&m_oTentacle.m_iLargeKnockback, "LargeTentacleKnockback");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fBurstDelay, "TentacleBurstDelay");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fPredictionLow, "TentaclePredictionLow");
-    a_pParams->Unk7F0C8E44(&m_oTentacle.m_fPredictionHigh, "TentaclePredictionHigh");
-    a_pParams->Unk7F0C8E44(&m_fShakePenetrate, "ShakePenetrate");
-    a_pParams->Unk7F0C8E44(&m_fShakeSmall, "ShakeSmall");
-    a_pParams->Unk7F0C8E44(&m_fShakeLarge, "ShakeLarge");
-    a_pParams->Unk7F0C8E44(&m_fSpitRadius, "SpitRadius");
-    a_pParams->Unk7F0C8D90(&m_oSpit.m_iDamage, "SpitDamage");
-    a_pParams->Unk7F0C8D90(&m_oSpit.m_iRecoil, "SpitKnockback");
-    a_pParams->Unk7F0C8E44(&m_oSpit.m_fBindTime, "BindTime");
-    a_pParams->Unk7F0C8D90(&m_iSpitForwardCount, "SpitForwardCount");
-    a_pParams->Unk7F0C8D90(&m_iSpitUpCount, "SpitUpCount");
-    a_pParams->Unk7F0C8E44(&m_fVomitArc, "VomitArc");
-    a_pParams->Unk7F0C8E44(&m_fVomitRange, "VomitRange");
-    a_pParams->Unk7F0C8E44(&m_fVomitHeight, "VomitHeight");
-    a_pParams->Unk7F0C8D90(&m_iVomitDamage, "VomitDamage");
-    a_pParams->Unk7F0C8D90(&m_iVomitKnockback, "VomitKnockback");
-    a_pParams->Unk7F0C8E44(&m_fChewSpitTime, "Chew_SpitTime");
-    a_pParams->Unk7F0C8E44(&m_fChewSpitXZSpeed, "Chew_SpitXZSpeed");
-    a_pParams->Unk7F0C8E44(&m_fChewSpitYSpeed, "Chew_SpitYSpeed");
-    a_pParams->Unk7F0C8E44(&m_fChewSpitDecel, "Chew_SpitDecel");
+    a_pParams->GetValue(&m_aiHitPoints[0], "Head1HitPoints");
+    a_pParams->GetValue(&m_aiHitPoints[1], "Head2HitPoints");
+    a_pParams->GetValue(&m_aiHitPoints[2], "Head3HitPoints");
+    a_pParams->GetValue(&m_fResetTime, "ResetTimer");
+    a_pParams->GetValue(&m_oTentacle.m_fDelay, "TentacleDelay");
+    a_pParams->GetValue(&m_oTentacle.m_fInterval, "TentacleInterval");
+    a_pParams->GetValue(&m_oTentacle.m_iSmallCount, "SmallTentacleCount");
+    a_pParams->GetValue(&m_oTentacle.m_fSmallAttackLength, "SmallTentacleAttackLength");
+    a_pParams->GetValue(&m_oTentacle.m_fLargeAttackLength, "LargeTentacleAttackLength");
+    a_pParams->GetValue(&m_oTentacle.m_iHitPoints, "TentacleHitPoints");
+    a_pParams->GetValue(&m_oTentacle.m_iSmallDamage, "SmallTentacleDamage");
+    a_pParams->GetValue(&m_oTentacle.m_iSmallKnockback, "SmallTentacleKnockback");
+    a_pParams->GetValue(&m_oTentacle.m_iLargeDamage, "LargeTentacleDamage");
+    a_pParams->GetValue(&m_oTentacle.m_iLargeKnockback, "LargeTentacleKnockback");
+    a_pParams->GetValue(&m_oTentacle.m_fBurstDelay, "TentacleBurstDelay");
+    a_pParams->GetValue(&m_oTentacle.m_fPredictionLow, "TentaclePredictionLow");
+    a_pParams->GetValue(&m_oTentacle.m_fPredictionHigh, "TentaclePredictionHigh");
+    a_pParams->GetValue(&m_fShakePenetrate, "ShakePenetrate");
+    a_pParams->GetValue(&m_fShakeSmall, "ShakeSmall");
+    a_pParams->GetValue(&m_fShakeLarge, "ShakeLarge");
+    a_pParams->GetValue(&m_fSpitRadius, "SpitRadius");
+    a_pParams->GetValue(&m_oSpit.m_iDamage, "SpitDamage");
+    a_pParams->GetValue(&m_oSpit.m_iRecoil, "SpitKnockback");
+    a_pParams->GetValue(&m_oSpit.m_fBindTime, "BindTime");
+    a_pParams->GetValue(&m_iSpitForwardCount, "SpitForwardCount");
+    a_pParams->GetValue(&m_iSpitUpCount, "SpitUpCount");
+    a_pParams->GetValue(&m_fVomitArc, "VomitArc");
+    a_pParams->GetValue(&m_fVomitRange, "VomitRange");
+    a_pParams->GetValue(&m_fVomitHeight, "VomitHeight");
+    a_pParams->GetValue(&m_iVomitDamage, "VomitDamage");
+    a_pParams->GetValue(&m_iVomitKnockback, "VomitKnockback");
+    a_pParams->GetValue(&m_fChewSpitTime, "Chew_SpitTime");
+    a_pParams->GetValue(&m_fChewSpitXZSpeed, "Chew_SpitXZSpeed");
+    a_pParams->GetValue(&m_fChewSpitYSpeed, "Chew_SpitYSpeed");
+    a_pParams->GetValue(&m_fChewSpitDecel, "Chew_SpitDecel");
     m_cvVomitArc.m_fValue = m_fVomitArc;
     m_cvVomitRadius.m_fValue = m_fVomitRange;
     m_cvVomitHeight.m_fValue = m_fVomitHeight;
@@ -135,7 +135,7 @@ void ASavageCabbage::ProcessParams(AEntityParams *a_pParams)
     m_cvChewXZSpeed.m_fValue = m_fChewSpitXZSpeed;
     m_cvChewYSpeed.m_fValue = m_fChewSpitYSpeed;
     m_cvChewDecel.m_fValue = m_fChewSpitDecel;
-    a_pParams->Unk7F0C8E44(&m_fVomitTurnSpeed, "VomitTurnSpeed");
+    a_pParams->GetValue(&m_fVomitTurnSpeed, "VomitTurnSpeed");
 }
 
 void ASavageCabbage::Create()
@@ -187,7 +187,7 @@ void ASavageCabbage::Create()
         TMatrix44 oLeavesMatrix = m_oMatrix;
         oLeavesMatrix.Unk7F2932B8(g_fPi);
         m_apLeaves[i]->SetMatrix(oLeavesMatrix);
-        AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_apLeaves[i]);
+        AEntityFactory::ms_pSingleton->AddEntity(m_apLeaves[i]);
     }
 
     m_pState = new AEntityStateComponent(this);
@@ -233,7 +233,7 @@ void ASavageCabbage::PostCreate()
         m_apTentacles[i] = new ASavageCabbageTentacle(this);
         m_apTentacles[i]->CreateTentacle(m_oTentacle.m_iSmallCount);
         m_apTentacles[i]->PostCreate();
-        AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_apTentacles[i]);
+        AEntityFactory::ms_pSingleton->AddEntity(m_apTentacles[i]);
     }
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_SavageCabbage, 5);
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_SavageCabbageOoze, 5);
@@ -760,9 +760,9 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
             } else if (GetNumDeadTentacles() == NUM_TENTACLES) {
                 if (m_fNoTentacleTime > m_fResetTime)
                     SetState(STATE_Shake);
-                else if (Unk7F0C21CC())
+                else if (HasStateTimedOut())
                     SetState(STATE_AmusingIdle);
-            } else if (Unk7F0C21CC()) {
+            } else if (HasStateTimedOut()) {
                 if (CanGrab())
                     SetState(STATE_StartGrab);
                 else
@@ -770,7 +770,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_AmusingIdle:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 if (GetNumDeadTentacles() != NUM_TENTACLES && CanGrab())
                     SetState(STATE_StartGrab);
                 else
@@ -778,11 +778,11 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Shake:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Close);
             break;
         case STATE_Close:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 if (m_apSwallowed[0])
                     SetState(STATE_Munch);
                 else
@@ -790,11 +790,11 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Angry:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Idle);
             break;
         case STATE_StartGrab:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Grab);
             break;
         case STATE_Grab:
@@ -802,24 +802,24 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
                 SetState(STATE_EndGrab);
             break;
         case STATE_EndGrab:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Idle);
             break;
         case STATE_Flinch:
             if (m_fNoTentacleTime > m_fResetTime)
                 SetState(STATE_Shake);
-            else if (Unk7F0C21CC())
+            else if (HasStateTimedOut())
                 SetState(STATE_Angry);
             break;
         case STATE_Munch:
         case STATE_SpitOut1:
         case STATE_SpitOut2:
         case STATE_SpitOut3:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(m_iUnk0C + 1);
             break;
         case STATE_SpitOut4:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 m_apLeaves[0]->StopMunching();
                 m_apLeaves[1]->StopMunching();
                 m_apLeaves[2]->StopMunching();
@@ -827,7 +827,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_NextHead:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-006"), 0);
                 m_iStage++;
                 SetState(STATE_Shake);
@@ -839,7 +839,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
 inline void ASavageCabbage::HitAllAround(TFLOAT a_fRadius)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
     AEntityIOPacket oPacket;
     oPacket.m_iUnk0 = 6;
@@ -857,7 +857,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
             } else if (GetNumDeadTentacles() == NUM_TENTACLES) {
                 if (m_fNoTentacleTime > m_fResetTime) {
                     SetState(STATE_Shake);
-                } else if (Unk7F0C21CC()) {
+                } else if (HasStateTimedOut()) {
                     TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
                     if (pEntry) {
                         APlayerEntity *pPlayer = pEntry->m_pPlayer;
@@ -869,12 +869,12 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                         SetState(STATE_AmusingIdle);
                     }
                 }
-            } else if (Unk7F0C21CC()) {
+            } else if (HasStateTimedOut()) {
                 SetState(STATE_AmusingIdle);
             }
             break;
         case STATE_AmusingIdle:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 if (GetNumDeadTentacles() == NUM_TENTACLES) {
                     SetState(STATE_Idle);
                 } else if (m_iNumSpitUps > 0) {
@@ -897,11 +897,11 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Shake:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Close);
             break;
         case STATE_Close:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 if (m_apSwallowed[0])
                     SetState(STATE_Munch);
                 else
@@ -909,15 +909,15 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Flinch:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Angry);
             break;
         case STATE_Angry:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Idle);
             break;
         case STATE_StartGrab:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Grab);
             break;
         case STATE_Grab:
@@ -925,19 +925,19 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                 SetState(STATE_EndGrab);
             break;
         case STATE_EndGrab:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Idle);
             break;
         case STATE_StartSpit:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Spit);
             break;
         case STATE_Spit:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_EndSpit);
             break;
         case STATE_EndSpit:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 m_iNumSpits++;
                 if (m_iNumSpits >= m_iSpitForwardCount) {
                     m_iNumSpits = 0;
@@ -948,15 +948,15 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_StartSpitUp:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_SpitUp);
             break;
         case STATE_SpitUp:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_EndSpitUp);
             break;
         case STATE_EndSpitUp:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 m_iNumSpits++;
                 if (m_iNumSpits >= m_iSpitUpCount) {
                     m_iNumSpits = 0;
@@ -971,11 +971,11 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
         case STATE_SpitOut1:
         case STATE_SpitOut2:
         case STATE_SpitOut3:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(m_iUnk0C + 1);
             break;
         case STATE_SpitOut4:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 m_apLeaves[0]->StopMunching();
                 m_apLeaves[1]->StopMunching();
                 m_apLeaves[2]->StopMunching();
@@ -983,7 +983,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_NextHead:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A2L4-007"), 0);
                 m_iStage++;
                 HitAllAround(4.0f);
@@ -1001,11 +1001,11 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
     m_oVomitFX.SetTransform(oMatrix);
     switch (m_iUnk0C) {
         case STATE_Idle:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_AmusingIdle);
             break;
         case STATE_AmusingIdle:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 TVector4 vToPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->GetPosition();
                 vToPlayer.Substract(GetPosition());
                 if (vToPlayer.MagnitudeXZ() < 10.0f)
@@ -1015,7 +1015,7 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_StartVomit:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Vomit);
             break;
         case STATE_Vomit:
@@ -1024,19 +1024,19 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
                 SetState(STATE_EndVomit);
             break;
         case STATE_EndVomit:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Idle);
             break;
         case STATE_StartSpit:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Spit);
             break;
         case STATE_Spit:
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_EndSpit);
             break;
         case STATE_EndSpit:
-            if (Unk7F0C21CC()) {
+            if (HasStateTimedOut()) {
                 m_iNumSpits++;
                 if (m_iNumSpits > 2) {
                     m_iNumSpits = 0;
@@ -1224,7 +1224,7 @@ void ASavageCabbage::CheckVomitHits()
     vPosition.z = GetPosition().z;
     vPosition.y += 1.0f;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(vPosition, m_cvVomitRadius.GetFloat(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, m_cvVomitRadius.GetFloat(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     TFLOAT fTop = vPosition.y;
     TFLOAT fBottom = fTop - m_cvVomitHeight.GetFloat();

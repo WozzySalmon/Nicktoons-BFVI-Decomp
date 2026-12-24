@@ -69,10 +69,10 @@ void TUnk7F05D300::ShowPicture(TBOOL a_bShow)
 {
     if (a_bShow == TTRUE) {
         T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(m_iTrophy, 0));
-        m_oPicture.Unk7F18DCA0(pSection, TFALSE);
+        m_oPicture.SetMaterial(pSection, TFALSE);
         m_oPicture.SetDimensions(pSection->GetWidth(), pSection->GetHeight());
     } else {
-        m_oPicture.Unk7F18DCA0(m_pLocked, TFALSE);
+        m_oPicture.SetMaterial(m_pLocked, TFALSE);
         m_oPicture.SetDimensions(m_pLocked->GetWidth(), m_pLocked->GetHeight());
     }
 }
@@ -80,10 +80,10 @@ void TUnk7F05D300::ShowPicture(TBOOL a_bShow)
 void TUnk7F05D300::ShowBack(TBOOL a_bShow)
 {
     if (a_bShow == TTRUE) {
-        m_oBack.Unk7F18DCA0(m_pBack, TFALSE);
+        m_oBack.SetMaterial(m_pBack, TFALSE);
         m_oBack.SetDimensions(m_pBack->GetWidth(), m_pBack->GetHeight());
     } else {
-        m_oBack.Unk7F18DCA0(m_pLockedBack, TFALSE);
+        m_oBack.SetMaterial(m_pLockedBack, TFALSE);
         m_oBack.SetDimensions(m_pLockedBack->GetWidth(), m_pLockedBack->GetHeight());
     }
 }

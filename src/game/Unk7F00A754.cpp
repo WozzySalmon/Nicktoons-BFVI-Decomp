@@ -5,7 +5,7 @@
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/TVector2.h"
 
-void AInputManager2::Unk7F00A754()
+void AInputManager2::UpdateControllers()
 {
     TInputInterface *pInterface = TInputInterface::GetSingleton();
     TINT iDevice = 0;
@@ -19,7 +19,7 @@ void AInputManager2::Unk7F00A754()
                 m_aUnk4[i].m_iUnk4 = iCount;
                 TBOOL bCreated = AVibrationManager::ms_pSingleton != TNULL;
                 if (bCreated)
-                    AVibrationManager::ms_pSingleton->AddController(pController);
+                    AVibrationManager::ms_pSingleton->Alloc(pController);
                 iCount++;
                 break;
             }
@@ -27,7 +27,7 @@ void AInputManager2::Unk7F00A754()
     }
 }
 
-void AInputManager2::Unk7F00A854(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot)
+void AInputManager2::GetCameraAimAxis(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot)
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
@@ -38,7 +38,7 @@ void AInputManager2::Unk7F00A854(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot)
     }
 }
 
-void AInputManager2::Unk7F00A884(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot)
+void AInputManager2::GetCameraMoveAxis(TVector2 *a_pOut, AInputDeviceHandle *a_pSlot)
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
@@ -62,17 +62,17 @@ void AInputManager2::GetStick(TVector2 *a_pOut, const AInputDeviceHandle &a_rcCo
     }
 }
 
-TBOOL AInputManager2::IsActionDown(TINT a_iAction, const AInputDeviceHandle &a_rcController)
+TBOOL AInputManager2::GetButtonDown(TINT a_iAction, const AInputDeviceHandle &a_rcController)
 {
-    if (!Unk7F00A37C(&a_rcController))
+    if (!CheckIfValidDevice(&a_rcController))
         return TFALSE;
-    return Unk7F00A1D8(a_iAction, m_oActions.GetActions(m_iUnk134), a_rcController.GetPointer());
+    return GetButtonDown(a_iAction, m_oActions.GetActions(m_iUnk134), a_rcController.GetPointer());
 }
 
-TBOOL AInputManager2::Unk7F00A960(TINT a_iAction)
+TBOOL AInputManager2::GetButtonDown(TINT a_iAction)
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk4[i].IsUsed() && IsActionDown(a_iAction, m_aUnk4[i]))
+        if (m_aUnk4[i].IsUsed() && GetButtonDown(a_iAction, m_aUnk4[i]))
             return TTRUE;
     }
     return TFALSE;
@@ -80,13 +80,13 @@ TBOOL AInputManager2::Unk7F00A960(TINT a_iAction)
 
 TBOOL AInputManager2::Unk7F00A9E4() { return TFALSE; }
 
-void AInputManager2::Unk7F00A9EC(TINT *a_pOut1, TINT *a_pOut2)
+void AInputManager2::GetCursorXY(TINT *a_pOut1, TINT *a_pOut2)
 {
     *a_pOut2 = 0;
     *a_pOut1 = 0;
 }
 
-AInputDeviceHandle *AInputManager2::Unk7F00A9FC(TINT a_iIndex)
+AInputDeviceHandle *AInputManager2::GetControllerHandle(TINT a_iIndex)
 {
     return &m_aUnk4[a_iIndex];
 }
@@ -98,7 +98,7 @@ TINT AInputManager2::Unk7F00AA0C(TInputDevice *a_pDevice)
     return 0;
 }
 
-TBOOL AInputManager2::Unk7F00AA84()
+TBOOL AInputManager2::IsAnyButtonPressed()
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_aUnk4[i].IsUsed() == TTRUE) {

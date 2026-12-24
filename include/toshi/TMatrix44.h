@@ -157,7 +157,7 @@ public:
     // a_rOut = a_rcPlane transformed by a_rcMatrix (no scale).
     static void TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane);
     // The rotation of a_rcMatrix as a quaternion (OpenToshi's MatToQuat).
-    static void Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix);
+    static void MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix);
     // Sets the rotation part from a quaternion and clears the rest.
     TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat);
     // this = a_rcParent with the rotation a_rcQuat and the translation

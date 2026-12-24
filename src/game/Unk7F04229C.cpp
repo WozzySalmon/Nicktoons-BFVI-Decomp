@@ -21,7 +21,7 @@
 TUnk7F04229C::TUnk7F04229C()
     : m_iUnk2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
 {
-    AInputManager2::ms_pSingleton->Unk7F00A374(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
 }
 
 TUnk7F04229C::~TUnk7F04229C() {}
@@ -62,7 +62,7 @@ TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
                 pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
             }
         }
-        if (AInputManager2::ms_pSingleton->IsActionDown(1, AInputManager2::ms_pSingleton->m_aUnk4[0]))
+        if (AInputManager2::ms_pSingleton->GetButtonDown(1, AInputManager2::ms_pSingleton->m_aUnk4[0]))
             PlayNext();
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -84,14 +84,14 @@ void TUnk7F04229C::OnInsertion()
 {
     new ATRBResourceFactory();
     AGameState::OnInsertion();
-    lbl_80135134->Unk7F029DBC()->LookAt(TVector4(5.0f, -5.0f, 0.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    lbl_80135134->GetCurrentCamera()->LookAt(TVector4(5.0f, -5.0f, 0.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     m_pKeyframesJob = (AKeyframeLibLoaderJob *)AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_KeyframeLib);
     m_pTexturesJob = (AMatLibLoaderJob *)AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_MatLib);
     m_pKeyframesJob->InitJob("data/WorldModel.tkl");
     m_pTexturesJob->InitJob("data/WorldModel.ttl", new TTRB());
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pKeyframesJob);
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pTexturesJob);
-    lbl_80135134->Unk7F029DD0(ACameraManager::CAMERA_Free);
+    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Free);
 }
 
 void TUnk7F04229C::OnRemoval()

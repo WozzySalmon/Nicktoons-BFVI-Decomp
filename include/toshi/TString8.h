@@ -81,7 +81,7 @@ public:
     TBOOL operator==(const TString8 &a_rString) const;       // fn_7F2A0F28
     TBOOL operator==(const TCHAR *a_szString) const;         // fn_7F2A0F70
     // The string as a number. The name is unknown.
-    TINT Unk7F1788A4() const;
+    TINT ToInt() const;
 
     TCHAR *m_pBuffer;          // 0x0
     TINT m_iStrLen : 24;       // 0x4

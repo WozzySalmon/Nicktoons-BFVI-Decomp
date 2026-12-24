@@ -35,9 +35,9 @@ static inline void SetBackgroundUnk50(TINT a_iUnk) { lbl_800CB640.SetUnk50(a_iUn
 ABaseMenuState::ABaseMenuState()
     : m_iUnk159C(-1), m_iUnk15C0(0), m_iUnk15C4(1), m_iUnk15C8(-1)
 {
-    lbl_80135098->Unk7F00A374(0);
-    m_oUnk15A0.Unk7F00976C(0, 0, -1.0f);
-    m_oUnk15A0.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(0);
+    m_oUnk15A0.AddMapping(0, 0, -1.0f);
+    m_oUnk15A0.Update(0.0f);
     m_oUnk2C.SetUnk50(4);
     SetBackgroundUnk50(29);
 }
@@ -50,8 +50,8 @@ TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk159C = m_oUnk2C.GetPressed();
     if (m_iUnk159C > -1)
         return TTRUE;
-    m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0)) {
+    m_oUnk15A0.Update(a_fDeltaTime);
+    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0)) {
         m_oUnk2C.PlayBackSound();
         return TTRUE;
     }
@@ -61,7 +61,7 @@ TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ABaseMenuState::OnInsertion()
 {
     m_oUnk2C.RemoveSelf();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk2C);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk2C);
     m_oUnk2C.SetState(2);
     AGameState::OnInsertion();
 }
@@ -85,9 +85,9 @@ void ABaseMenuState::OnActivate()
 {
     lbl_801351E8->Unk7F051010(m_iUnk15C8);
     lbl_801351E8->Unk7F050EAC();
-    lbl_80135098->Unk7F00A374(0);
+    lbl_80135098->SetContext(0);
     m_oUnk2C.RemoveSelf();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk2C);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk2C);
     if (m_iUnk15C4 == 1)
         Unk7F044EFC(m_iUnk15C0 == 0);
     AGameState::OnActivate();
@@ -145,7 +145,7 @@ void ABaseMenuState::Unk7F044EFC(TBOOL a_bUnk)
     m_oUnk290.GetTransform().GetTranslation(fX, fY);
     m_oUnk290.GetTransform().SetTranslation(fX, fY - TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08);
     m_oUnk290.SetUnk50(4);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk290);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk290);
 }
 
 void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)

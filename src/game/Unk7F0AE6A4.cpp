@@ -13,7 +13,7 @@ class ASyncAutosaveState : public SaveLoadSKU {
 public:
     ASyncAutosaveState();
     virtual ~ASyncAutosaveState() {};
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual void OnRemoval();
 };
 

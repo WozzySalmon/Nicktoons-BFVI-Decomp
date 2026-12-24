@@ -30,13 +30,13 @@ T2GUIFont::~T2GUIFont()
 TBOOL T2GUIFont::Create(T2GUIFontDef *a_pFontDef)
 {
     m_pFontDef = a_pFontDef;
-    m_pMaterial = lbl_80135760->Unk7F18BAC4()->CreateMaterial(m_pFontDef->m_szTextureName);
+    m_pMaterial = lbl_80135760->GetRenderer()->CreateMaterial(m_pFontDef->m_szTextureName);
     return TTRUE;
 }
 
 void T2GUIFont::Destroy()
 {
-    lbl_80135760->Unk7F18BAC4()->DestroyMaterial(m_pMaterial);
+    lbl_80135760->GetRenderer()->DestroyMaterial(m_pMaterial);
     m_pMaterial = TNULL;
     m_pFontDef = TNULL;
 }
@@ -202,7 +202,7 @@ void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, 
 {
     TFLOAT fOffsetX = 0.0f;
     TFLOAT fOffsetY = 0.0f;
-    T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
+    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
     TUINT32 uiWhite = (a_uiColour & 0xFF) | 0xFFFFFF00; // with the text's alpha
     TFLOAT fX = a_fX;
     pRenderer->SetMaterial(m_pMaterial);

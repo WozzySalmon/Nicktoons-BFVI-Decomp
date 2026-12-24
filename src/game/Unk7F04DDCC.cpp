@@ -196,7 +196,7 @@ TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
 // Waits for a button or the end of the timer, then takes the text away.
 TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
 {
-    if (lbl_80135098->Unk7F00AA84() == TTRUE || m_fTimer < 0.0f) {
+    if (lbl_80135098->IsAnyButtonPressed() == TTRUE || m_fTimer < 0.0f) {
         TUnk7F0703CC *pText = s_pText;
         Unlink(pText);
         pText->m_uiUnk0C = 0;

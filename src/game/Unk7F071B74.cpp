@@ -31,7 +31,7 @@ void TUnk7F071B74::ApplyStyle()
 {
     T2GUIFont *pFont = Unk7F066560(m_pStyle->m_iFont);
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     if (m_pStyle->m_fWidth == -1.0f)
         SetFont(pFont, GetLongestLineWidth(m_wszText, pFont, fWidth * 0.85f, m_pStyle->m_fScale));
     else

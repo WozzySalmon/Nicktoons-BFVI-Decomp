@@ -29,7 +29,7 @@ void TUnk7F166FE4::Unk7F167114(ABaseEntity *a_pEntity)
         ABaseEntity *pEntity = a_pEntity;
         m_oEntities.PushBack(pEntity);
         if (m_iAnimBounce != -1)
-            ((AProp *)m_pOwner)->Unk7F0CB134(m_iAnimBounce, 0.0f, 0.15f, 1.0f, 1.0f);
+            ((AProp *)m_pOwner)->AddManualAnimation(m_iAnimBounce, 0.0f, 0.15f, 1.0f, 1.0f);
     }
 }
 

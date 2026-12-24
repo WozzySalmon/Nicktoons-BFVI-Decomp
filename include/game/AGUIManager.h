@@ -223,9 +223,9 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     void LoadLibrary(TINT a_iLibrary);
     void UnloadLibrary(TINT a_iLibrary);
-    void CreateRootElement();
+    void CreateSafeArea();
     // The element the screens are added to.
-    T2GUIElement *GetRootElement();
+    T2GUIElement *GetSafeArea();
     // The lines around the viewports.
     void ShowViewportLines(TBOOL a_bShow);
 

@@ -60,15 +60,15 @@ AShadow::~AShadow()
     AInstanceRenderer::ms_pSingleton->RemoveModel(m_iUnk20);
 }
 
-void AShadow::Unk7F09037C(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
+void AShadow::Update(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
 {
     if (m_ucFlags & FLAG_HIDDEN)
         m_ucFlags &= ~FLAG_VISIBLE;
     else
-        Unk7F0903B4(a_rcPosition, a_pObject, a_bUpdate);
+        UpdateVisibility(a_rcPosition, a_pObject, a_bUpdate);
 }
 
-void AShadow::Unk7F0903B4(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
+void AShadow::UpdateVisibility(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
 {
     if (lbl_80135314 < MAX_RAYS) {
         m_uiFrames--;
@@ -101,7 +101,7 @@ void AShadow::FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObje
     TVector4 vStart = a_rcPosition;
     vStart.y -= 0.2f;
     ACollisionObject *pGround =
-        ACollisionManager2::ms_pSingleton->Unk7F07C9F4(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, iFlags, ~0xB0, 4);
+        ACollisionManager2::ms_pSingleton->CollideRay(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, iFlags, ~0xB0, 4);
     m_uiFrames = ARandom::ms_pSingleton->m_oRandom.GetInt(20) + 10;
     if (pGround) {
         TUnk7F081930Items *pHits = &oHits;

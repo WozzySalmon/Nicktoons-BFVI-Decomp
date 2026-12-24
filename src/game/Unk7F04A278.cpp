@@ -39,7 +39,7 @@ ACutSceneBrowserState::ACutSceneBrowserState()
 {
     m_pList = TNULL;
     m_bButtonHeld = TFALSE;
-    m_oUnk15A0.Unk7F00976C(1, 0, -1.0f);
+    m_oUnk15A0.AddMapping(1, 0, -1.0f);
 }
 
 ACutSceneBrowserState::~ACutSceneBrowserState() {}
@@ -90,20 +90,20 @@ void ACutSceneBrowserState::OnInsertion()
 TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (TUnkStateMgr::ms_pSingleton->GetCurrentState() == this) {
-        m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
+        m_oUnk15A0.Update(a_fDeltaTime);
         if (m_iUnk15C0 == 0) {
-            if (m_oUnk15A0.Unk7F0097D0(0) != 0) {
+            if (m_oUnk15A0.IsJustDown(0) != 0) {
                 m_oUnk2C.PlayBackSound();
                 return TTRUE;
             }
         }
         if (m_bButtonHeld == TTRUE) {
-            if (m_oUnk15A0.Unk7F0097D0(1) == 0)
+            if (m_oUnk15A0.IsJustDown(1) == 0)
                 m_bButtonHeld = TFALSE;
         }
         TINT iSelected = -1;
         if (!m_bButtonHeld) {
-            if (m_oUnk15A0.Unk7F0097D0(1) == 1)
+            if (m_oUnk15A0.IsJustDown(1) == 1)
                 iSelected = m_pList->m_oValues.GetChosen();
         }
         if (iSelected > -1) {

@@ -37,7 +37,7 @@ void ATriggerUtil::PostCreate()
         it->m_pEntity = ABaseEntity::sm_EntityHash[it->m_iID];
 }
 
-ABaseEntity *ATriggerUtil::Unk7F0CB934(TINT a_iIndex)
+ABaseEntity *ATriggerUtil::GetEntityTarget(TINT a_iIndex)
 {
     if (m_oList.IsEmpty())
         return TNULL;
@@ -75,19 +75,19 @@ ATriggerUtilNode *fn_7F0CBA8C()
     return static_cast<ATriggerUtilNode *>(lbl_801362A0.PopBack());
 }
 
-void ATriggerUtil::Unk7F0CBAC4(ABaseEntity *a_pEntity)
+void ATriggerUtil::TriggerAllTargets(ABaseEntity *a_pEntity)
 {
     List::Iterator it = m_oList.Begin();
     List::Iterator itEnd = m_oList.End();
     void *pData = TNULL;
-    AEntityIOPacket oPacket(Unk7F0CBD18(), pData);
+    AEntityIOPacket oPacket(GetMessageToSend(), pData);
     for (; it != itEnd; it++) {
         if (it->m_pEntity)
             it->m_pEntity->HandleEntityIO(a_pEntity, oPacket);
     }
 }
 
-void ATriggerUtil::Unk7F0CBB80(ABaseEntity *a_pEntity, TINT a_iType)
+void ATriggerUtil::SendMessageToTargets(ABaseEntity *a_pEntity, TINT a_iType)
 {
     List::Iterator it = m_oList.Begin();
     List::Iterator itEnd = m_oList.End();
@@ -114,4 +114,4 @@ void ATriggerUtil::Unk7F0CBC24(ABaseEntity *a_pEntity)
     }
 }
 
-inline TBOOL ATriggerUtil::Unk7F0CBD18() { return TTRUE; }
+inline TBOOL ATriggerUtil::GetMessageToSend() { return TTRUE; }

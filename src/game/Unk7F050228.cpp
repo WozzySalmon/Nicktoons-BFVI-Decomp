@@ -532,7 +532,7 @@ void TUnk7F05023C::Unk7F050F04()
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    m_oUnk14.Unk7F18DC94(fWidth, fHeight);
+    m_oUnk14.Create(fWidth, fHeight);
     m_oUnk14.SetColour(((TINT)(pData->m_afColour[0] * 255.0f) << 24) | ((TINT)(pData->m_afColour[1] * 255.0f) << 16) |
                        ((TINT)(pData->m_afColour[2] * 255.0f) << 8) | 0xFF);
     m_pUnk94 = new TUnk7F072E50();

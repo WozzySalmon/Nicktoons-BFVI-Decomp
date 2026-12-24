@@ -22,7 +22,7 @@ public:
         FLAG_BOUNDS_DIRTY = 4, // Unk7F085BBC works out m_vBounds
     };
 
-    ACollisionObject(TObject *a_pOwner, TINT a_iType, TINT a_iFlags) __asm__("fn_7F082750");
+    ACollisionObject(TObject *a_pOwner, TINT a_iType, TINT a_iFlags);
     virtual ~ACollisionObject();
 
     // A moving box.

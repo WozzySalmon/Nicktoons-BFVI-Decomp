@@ -68,8 +68,8 @@ void APropVolume::ProcessParams(AEntityParams *a_pProps)
     if (m_iUnkA8 == 1 || m_iUnkAC == 1) {
         GetCollisionObject()->m_iUnk8C = -1;
     }
-    a_pProps->Unk7F0C8D90(&m_iUnkB0, "Damage");
-    a_pProps->Unk7F0C8D90(&m_iUnkB4, "Recoil");
+    a_pProps->GetValue(&m_iUnkB0, "Damage");
+    a_pProps->GetValue(&m_iUnkB4, "Recoil");
     a_pProps->Unk7F0C8EF8(&m_iUnkB8, "AffectEnemies");
 }
 

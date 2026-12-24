@@ -53,7 +53,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = State_Loading;
             m_fTime = 0.0f;
             if (lbl_801352EC->HasAnyLODsLoading() == TTRUE || lbl_801352EC->HasAnyLODsQueued() == TTRUE)
-                AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+                AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
         }
         break;
     case State_Loading:
@@ -73,7 +73,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (m_iState == State_FadingOut || m_iState == State_FadingIn) {
-        lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
+        lbl_8013552C->Tick(a_fDeltaTime, 0);
         lbl_8013558C->Unk7F10E558(a_fDeltaTime);
         AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
         AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);

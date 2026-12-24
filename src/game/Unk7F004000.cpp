@@ -216,11 +216,11 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         } else {
             AGameState *pState = m_pStates->GetCurrentState();
             // Some states go on while the game is paused.
-            if (pState != TNULL && pState->Unk7F045AFC()) {
+            if (pState != TNULL && pState->WasControllerRemoved()) {
                 m_pStates->Update(a_fDeltaTime);
                 UpdateSound(a_fDeltaTime);
                 if (IsCreated(AEntityFactory::ms_pSingleton) && m_bRenderWorld == TTRUE)
-                    AEntityFactory::ms_pSingleton->Unk7F0C54F4(a_fDeltaTime, 1);
+                    AEntityFactory::ms_pSingleton->Tick(a_fDeltaTime, 1);
             }
         }
         m_pRenderer->Update(a_fDeltaTime);
@@ -290,7 +290,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pStates;
             m_pStates = TNULL;
         }
-        delete lbl_80135760->Unk7F18BAC4();
+        delete lbl_80135760->GetRenderer();
         delete ARandom::GetSingleton();
         delete lbl_801350EC;
         delete AInputManager2::ms_pSingleton;

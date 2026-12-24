@@ -42,34 +42,34 @@ public:
     typedef TStack<AEntityTypeData *, 128> Types;
     typedef T2Map<TINT, TUnk7F0C5F14Val, TUnk7F0C5F14Comparator> EnemyCounts;
 
-    AEntityFactory() __asm__("fn_7F0C50AC");
+    AEntityFactory();
     ~AEntityFactory();
 
     // A new entity of the type with this name.
-    ABaseEntity *Unk7F0C521C(const TCHAR *a_szName) __asm__("fn_7F0C521C");
+    ABaseEntity *CreateEntity(const TCHAR *a_szName);
     // Puts an entity in the level, and takes it out.
-    void Unk7F0C52E8(ABaseEntity *a_pEntity) __asm__("fn_7F0C52E8");
-    void Unk7F0C538C(ABaseEntity *a_pEntity) __asm__("fn_7F0C538C");
+    void AddEntity(ABaseEntity *a_pEntity);
+    void RemoveEntity(ABaseEntity *a_pEntity);
     // Takes it out and deletes it.
-    void Unk7F0C5438(ABaseEntity *a_pEntity) __asm__("fn_7F0C5438");
-    void Unk7F0C54A0() __asm__("fn_7F0C54A0");
+    void DestroyEntity(ABaseEntity *a_pEntity);
+    void DestroyAllEntities();
     // With bit 0 of a_uiFlags only the entities with flag 0x20000.
-    void Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags) __asm__("fn_7F0C54F4");
-    void Unk7F0C5674() __asm__("fn_7F0C5674");
+    void Tick(TFLOAT a_fDelta, TUINT a_uiFlags);
+    void PreRenderUpdate();
     // The type with this name, loaded if it isn't yet.
-    AEntityTypeData *Unk7F0C5730(const TCHAR *a_szName) __asm__("fn_7F0C5730");
-    AEntityTypeData *Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB) __asm__("fn_7F0C57D4");
+    AEntityTypeData *AddPrecachedTypeData(const TCHAR *a_szName);
+    AEntityTypeData *AddTypeData(const TCHAR *a_szName, TTRB *a_pTRB);
     // Sets every entity's last search.
-    void Unk7F0C5890(TUINT a_uiSearch) __asm__("fn_7F0C5890");
+    void SetAllUnitTimeStamps(TUINT a_uiSearch);
     // Sends every entity packet 10.
     void Unk7F0C5920() __asm__("fn_7F0C5920");
     // The level needs a_iCount enemies of this kind: more of them with a_bAdd,
     // else at least that many.
     void Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd) __asm__("fn_7F0C59E0");
     // Makes the enemies.
-    void Unk7F0C5B0C() __asm__("fn_7F0C5B0C");
+    void CreatePools();
     // Finds the entities in view or close to the player.
-    void Unk7F0C5C00() __asm__("fn_7F0C5C00");
+    void UpdateEntitiesLOD();
 
     // Takes the next free entry of the table.
     TUnk7F0CFlags *NewFlags(ABaseEntity *a_pOwner)

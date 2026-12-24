@@ -22,7 +22,7 @@ TUnk7F07A9E0::TUnk7F07A9E0()
     m_bTurns = TTRUE;
     SetUnk50(1);
     SetAnchors(0, 4);
-    m_oPicture.Unk7F18DA20(4);
+    m_oPicture.CreateBuffers(4);
     m_oPicture.SetColour(0xFFFFFFFF);
     AddChildTail(&m_oPicture);
     Hide();
@@ -98,7 +98,7 @@ void TUnk7F07A9E0::UpdatePosition()
         Turn(iRegion);
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)pDisplay->m_iWidth;
     TFLOAT fScaleY = fHeight / (TFLOAT)pDisplay->m_iHeight;
     vScreen.x *= fScaleX;

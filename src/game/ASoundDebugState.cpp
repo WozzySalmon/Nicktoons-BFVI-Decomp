@@ -116,7 +116,7 @@ void TUnk7F013D50::Unk7F013EA4()
     TUnk801350BC::ms_pSingleton->Unk7F01211C(1.0f);
     AInputManager2 *pInput = lbl_80135098;
     m_iOldMask = pInput->m_iUnk134;
-    pInput->Unk7F00A374(0);
+    pInput->SetContext(0);
 
     TFLOAT fHeight = 0.0f;
     for (TINT i = 0; i < NUM_ROWS; i++) {
@@ -136,11 +136,11 @@ void TUnk7F013D50::Unk7F013EA4()
     T2GUIElement *pThis = this;
     pThis->SetDimensions(640.0f, fHeight);
     SetAnchors(1, 1);
-    m_oButtons.Unk7F00976C(2, 0, -1.0f);
-    m_oButtons.Unk7F00976C(3, 0, -1.0f);
-    m_oButtons.Unk7F00976C(4, 0, -1.0f);
-    m_oButtons.Unk7F00976C(5, 0, -1.0f);
-    m_oButtons.Unk7F00976C(1, 0, -1.0f);
+    m_oButtons.AddMapping(2, 0, -1.0f);
+    m_oButtons.AddMapping(3, 0, -1.0f);
+    m_oButtons.AddMapping(4, 0, -1.0f);
+    m_oButtons.AddMapping(5, 0, -1.0f);
+    m_oButtons.AddMapping(1, 0, -1.0f);
 }
 
 void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
@@ -190,10 +190,10 @@ void TUnk7F013D50::UpdateColours()
 
 void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
 {
-    m_oButtons.Unk7F008E50(a_fDeltaTime);
-    if (m_oButtons.Unk7F0097D0(2))
+    m_oButtons.Update(a_fDeltaTime);
+    if (m_oButtons.IsJustDown(2))
         m_iSelected--;
-    if (m_oButtons.Unk7F0097D0(3))
+    if (m_oButtons.IsJustDown(3))
         m_iSelected++;
     TMath::Wrap(m_iSelected, 1, ROW_TEST);
 
@@ -206,14 +206,14 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
         }
         break;
     case ROW_TEST:
-        if (m_oButtons.Unk7F0097D0(1) && m_iSound != -1) {
+        if (m_oButtons.IsJustDown(1) && m_iSound != -1) {
             if (!m_bPlaying) {
                 TUnk7F014BB4 &rData = ASoundManager::ms_pSingleton->m_oData;
                 m_bPlaying = TTRUE;
                 if (m_iVoice == -1) {
                     const TCHAR *szName = rData.m_pSounds->m_pSounds[m_iSound].m_szName;
                     if (rData.Unk7F014DF0(m_iSound) == TTRUE) {
-                        m_iVoice = fn_7F0158D4(szName, lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation(), -1, -1.0f);
+                        m_iVoice = fn_7F0158D4(szName, lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation(), -1, -1.0f);
                     } else {
                         switch (rData.Unk7F014E1C(m_iSound)) {
                         case 2:
@@ -238,7 +238,7 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
         }
         break;
     default:
-        if (m_oButtons.Unk7F0097D0(1)) {
+        if (m_oButtons.IsJustDown(1)) {
             ASoundBank *pBank = ASoundBank::Find(m_iSelected - 1);
             if (pBank->m_bLoaded == TTRUE)
                 pBank->UnloadSounds();
@@ -261,7 +261,7 @@ void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
 {
     TBOOL bStep = IsStepDue(a_fDeltaTime);
     AInputManager2 *pInput = lbl_80135098;
-    if (pInput->Unk7F00A960(5) == 1) {
+    if (pInput->GetButtonDown(5) == 1) {
         if (bStep == TTRUE) {
             if (m_fHeldTime >= 2.5f)
                 a_riValue += 25;
@@ -271,7 +271,7 @@ void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
                 a_riValue += 1;
         }
         m_fHeldTime += a_fDeltaTime;
-    } else if (pInput->Unk7F00A960(4) == 1) {
+    } else if (pInput->GetButtonDown(4) == 1) {
         if (bStep == TTRUE) {
             if (m_fHeldTime >= 2.5f)
                 a_riValue -= 25;
@@ -306,21 +306,21 @@ ASoundDebugState::ASoundDebugState()
 
 ASoundDebugState::~ASoundDebugState()
 {
-    lbl_80135098->Unk7F00A374(m_iOldMask);
+    lbl_80135098->SetContext(m_iOldMask);
 }
 
 TBOOL ASoundDebugState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oButtons.Unk7F008E50(a_fDeltaTime);
-    if (m_oButtons.Unk7F0097D0(6))
+    m_oButtons.Update(a_fDeltaTime);
+    if (m_oButtons.IsJustDown(6))
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
 void ASoundDebugState::OnInsertion()
 {
-    m_oButtons.Unk7F00976C(6, 0, -1.0f);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oList);
+    m_oButtons.AddMapping(6, 0, -1.0f);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oList);
     AGameState::OnInsertion();
 }
 
@@ -340,7 +340,7 @@ void ASoundDebugState::OnRemoval()
 
 void ASoundDebugState::OnActivate()
 {
-    lbl_80135098->Unk7F00A374(0);
+    lbl_80135098->SetContext(0);
     AGameState::OnActivate();
 }
 

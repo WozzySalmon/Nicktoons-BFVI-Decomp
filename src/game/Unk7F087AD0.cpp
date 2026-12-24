@@ -116,7 +116,7 @@ TUnk7F086C1C::TUnk7F086C1C()
       m_iUnk3E0(0), m_iUnk424(0), m_iUnk428(0), m_iUnk42C(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
 {
     Load();
-    AInputManager2::ms_pSingleton->Unk7F00A374(2);
+    AInputManager2::ms_pSingleton->SetContext(2);
 }
 
 TUnk7F086C1C::~TUnk7F086C1C()
@@ -552,8 +552,8 @@ void TUnk7F086C1C::MoveTo(const TVector4 &a_rcPosition)
 {
     if (!IsInBaseCamp()) {
         MovePlayersTo(a_rcPosition);
-        if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-            ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_bReset = TTRUE;
+        if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
+            ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
     }
 }
 
@@ -578,7 +578,7 @@ TINT TUnk7F086C1C::SplitEventName(TString8 &a_rName)
     strName.Truncate(iLength - 4);
     strId.Remove(0, iLength - 3);
     a_rName.Truncate(iLength - 4);
-    return strId.Unk7F1788A4();
+    return strId.ToInt();
 }
 
 TBOOL TUnk7F086C1C::GoToBaseCamp()
@@ -1045,8 +1045,8 @@ void TUnk7F086C1C::RestoreSaved()
 void TUnk7F086C1C::MoveToStart()
 {
     TUnk8013558C::ms_pSingleton->Unk7F10D6F8();
-    if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-        ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_bReset = TTRUE;
+    if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
+        ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
 }
 
 const TVector4 &TUnk7F086C1C::GetStartPosition()
@@ -1465,7 +1465,7 @@ void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
         CreateLoadingText();
         pBackground->Unk7F0510CC(1);
         pBackground->Unk7F050EAC();
-        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pLoadingText);
+        AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pLoadingText);
         m_iOldGroups = lbl_80135764;
         Unk7F18C6E4(0x80);
         m_bShowLoading = TTRUE;

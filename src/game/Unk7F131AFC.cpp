@@ -34,10 +34,10 @@ APropStamper2::~APropStamper2() {}
 void APropStamper2::ProcessParams(AEntityParams *a_pParams)
 {
     AProp::ProcessParams(a_pParams);
-    a_pParams->Unk7F0C8E44(&m_fInitDelay, "InitDelay");
-    a_pParams->Unk7F0C8E44(&m_fGapDelay, "GapDelay");
-    a_pParams->Unk7F0C8D90(&m_iDamage, "Damage");
-    a_pParams->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    a_pParams->GetValue(&m_fInitDelay, "InitDelay");
+    a_pParams->GetValue(&m_fGapDelay, "GapDelay");
+    a_pParams->GetValue(&m_iDamage, "Damage");
+    a_pParams->GetValue(&m_iRecoil, "Recoil");
     a_pParams->Unk7F0C8EF8(&m_bStampOnce, "StampOnce");
     if (m_fInitDelay == -1.0f)
         m_iState = STATE_Stopped;
@@ -46,12 +46,12 @@ void APropStamper2::ProcessParams(AEntityParams *a_pParams)
     TFLOAT fStampSpeed = 1.0f;
     TFLOAT fReturnSpeed = 1.0f;
     TBOOL bAltReturnSpeed = TFALSE;
-    a_pParams->Unk7F0C8E44(&fStampSpeed, "StampSpeed");
-    a_pParams->Unk7F0C8E44(&m_fHoldDelay, "HoldDelay");
-    a_pParams->Unk7F0C8E44(&m_fDistance, "Distance");
+    a_pParams->GetValue(&fStampSpeed, "StampSpeed");
+    a_pParams->GetValue(&m_fHoldDelay, "HoldDelay");
+    a_pParams->GetValue(&m_fDistance, "Distance");
     m_fStampTime = m_fDistance / fStampSpeed;
     a_pParams->Unk7F0C8EF8(&bAltReturnSpeed, "AltReturnSpeed");
-    a_pParams->Unk7F0C8E44(&fReturnSpeed, "ReturnSpeed");
+    a_pParams->GetValue(&fReturnSpeed, "ReturnSpeed");
     a_pParams->Unk7F0C8EF8(&m_bCauseDamage, "CauseDamage");
     a_pParams->Unk7F0C8EF8(&m_bStampDown, "StampDown");
     a_pParams->Unk7F0C8EF8(&m_bTwoWayKnock, "TwoWayKnock");
@@ -62,10 +62,10 @@ void APropStamper2::ProcessParams(AEntityParams *a_pParams)
         m_fReturnTime = m_fStampTime;
 
     const TCHAR *szSoundIn;
-    a_pParams->Unk7F0C91C0(&szSoundIn, "SoundIDIn");
+    a_pParams->GetString(&szSoundIn, "SoundIDIn");
     m_iSoundIn = fn_7F0158A8(szSoundIn);
     const TCHAR *szSoundOut;
-    a_pParams->Unk7F0C91C0(&szSoundOut, "SoundIDOut");
+    a_pParams->GetString(&szSoundOut, "SoundIDOut");
     m_iSoundOut = fn_7F0158A8(szSoundOut);
 }
 
@@ -181,7 +181,7 @@ void APropStamper2::HitEntities()
     TFLOAT fRadius = GetHalfSize().Magnitude();
     TUINT32 uiCount = 0;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetBasePosition(), fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+        AEntityHash::ms_pSingleton->Query(GetBasePosition(), fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if (!pEntity->GetCollisionObject())

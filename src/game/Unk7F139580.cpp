@@ -46,7 +46,7 @@ APropSpawnPoint::~APropSpawnPoint() {}
 void APropSpawnPoint::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szLevel;
-    a_pProperties->Unk7F0C91C0(&szLevel, "ActivateAfterLevel");
+    a_pProperties->GetString(&szLevel, "ActivateAfterLevel");
     TUnk7F086C1C *pUnk = lbl_801352C8;
     m_bActive = pUnk->GetLastDoneLevel() == pUnk->GetLevelIndex(TString8(szLevel));
 }

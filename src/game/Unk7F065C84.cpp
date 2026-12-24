@@ -53,7 +53,7 @@ void TUnk7F065C84::Unload()
 {
     for (TINT i = 0; i < NUM_ROWS * NUM_COLUMNS; i++) {
         if (m_apPictures[i]) {
-            lbl_80135760->Unk7F18BAC4()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
+            lbl_80135760->GetRenderer()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
             m_apPictures[i]->RemoveSelf();
             delete m_apPictures[i];
             m_apPictures[i] = TNULL;
@@ -136,10 +136,10 @@ void TUnk7F065C84::CreatePictures()
             TINT iWidth = TMath::Round(fWidth * (lbl_80050A20[iColumn] / fTotalWidth));
             strTexture.Format("%s_%d.tga", m_szName, iPicture + 1);
             m_apPictures[iPicture] = new (g_apPoolBlocks[0]) T2GUIPolygon();
-            m_apPictures[iPicture]->Unk7F18DA20(4);
+            m_apPictures[iPicture]->CreateBuffers(4);
             m_apPictures[iPicture]->SetAnchors(0, 4);
             A2GUIMaterial *pMaterial =
-                (A2GUIMaterial *)lbl_80135760->Unk7F18BAC4()->CreateMaterial(strTexture.GetBuffer());
+                (A2GUIMaterial *)lbl_80135760->GetRenderer()->CreateMaterial(strTexture.GetBuffer());
             pMaterial->SetBlendMode(1);
             m_apPictures[iPicture]->m_pMaterial = (T2GUIMaterial *)pMaterial;
             ((TUnk7F18585C *)pMaterial->m_pTextures[0])->Unk7F185804(0, 0);

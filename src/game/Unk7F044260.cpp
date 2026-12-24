@@ -57,7 +57,7 @@ TUnk7F044260::~TUnk7F044260() {}
 
 TBOOL TUnk7F044260::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     switch (m_iState) {
     case STATE_Frame1:
         m_iState = STATE_Frame2;
@@ -71,7 +71,7 @@ TBOOL TUnk7F044260::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = STATE_Run;
         break;
     case STATE_Run:
-        lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
+        lbl_8013552C->Tick(a_fDeltaTime, 0);
         AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
         break;
     }
@@ -81,16 +81,16 @@ TBOOL TUnk7F044260::OnUpdate(TFLOAT a_fDeltaTime)
 void TUnk7F044260::OnInsertion()
 {
     AGameState::OnInsertion();
-    lbl_80135134->Unk7F029DBC()->LookAt(TVector4(-10.0f, -20.0f, 0.0f, 1.0f), TVector4(20.0f, 0.0f, 0.0f, 1.0f));
-    lbl_80135134->Unk7F029DBC()->Unk7F029BF0(TFALSE);
+    lbl_80135134->GetCurrentCamera()->LookAt(TVector4(-10.0f, -20.0f, 0.0f, 1.0f), TVector4(20.0f, 0.0f, 0.0f, 1.0f));
+    lbl_80135134->GetCurrentCamera()->Unk7F029BF0(TFALSE);
 
     m_oText.SetFont(lbl_80135214, 200.0f);
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
     m_oPanel.Show();
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPanel);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPanel);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
 
     AProjectileManager::ms_pSingleton->InitPool(0, 10);
     AEnemyManager::ms_pSingleton->InitEnemyPool(0, 10);
@@ -101,7 +101,7 @@ void TUnk7F044260::OnInsertion()
 void TUnk7F044260::OnRemoval()
 {
     lbl_801352EC->Destroy();
-    lbl_8013552C->Unk7F0C54A0();
+    lbl_8013552C->DestroyAllEntities();
     AEnemyManager::ms_pSingleton->DestroyPools();
     AProjectileManager::ms_pSingleton->DeletePools();
     lbl_80135084->Unk7F006C50();
@@ -115,8 +115,8 @@ void TUnk7F044260::OnRemoval()
 
 void TUnk7F044260::OnActivate()
 {
-    lbl_80135098->Unk7F00A374(0);
-    m_oInput.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(0);
+    m_oInput.Update(0.0f);
     AGameState::OnActivate();
 }
 

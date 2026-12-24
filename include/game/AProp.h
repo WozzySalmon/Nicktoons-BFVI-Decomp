@@ -31,12 +31,12 @@ public:
 
     TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
     // Plays an animation from a_fStart on (-1: from its end).
-    TAnimation *Unk7F0CB134(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk) __asm__("fn_7F0CB134");
+    TAnimation *AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
     // Whether that animation has ended; it then stops it.
     TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
     void Unk7F0CB2E0() __asm__("fn_7F0CB2E0");
     // The animation played last while it is under way, or TNULL.
-    TAnimation *Unk7F0CB328() __asm__("fn_7F0CB328");
+    TAnimation *GetPlayingManualAnimation();
     // Makes the collision object, from the model's meshes if it has any.
     void Unk7F0CAB64() __asm__("fn_7F0CAB64");
 

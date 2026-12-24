@@ -38,7 +38,7 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT Unk7F0C2990() { return 1; }
     // Asks the player first if it has a question.
-    virtual void Unk7F0CBAC4(ABaseEntity *a_pEntity);
+    virtual void TriggerAllTargets(ABaseEntity *a_pEntity);
 
     void StartHint();
     // The icon that shows what kind of hint it is.

@@ -27,7 +27,7 @@ void AParrot::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     TFLOAT fAngle = 0.0f;
-    a_pProperties->Unk7F0C8E44(&fAngle, "FlyDirectionAngle");
+    a_pProperties->GetValue(&fAngle, "FlyDirectionAngle");
     TFLOAT fRad = DegToRad(fAngle);
     m_vDirection = TVector4::VEC_POSX;
     m_vDirection.RotateY(fRad);
@@ -42,7 +42,7 @@ void AParrot::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
         m_bHit = TTRUE;
         SetVisible(TTRUE);
         m_iState = STATE_Hit;
-        Unk7F0CB134(m_iHitAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iHitAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
         TMatrix44 oMatrix = GetTransform();
         oMatrix.LookAtDirection(m_vDirection, TVector4::VEC_NEGY);
         SetMatrix(oMatrix);
@@ -57,13 +57,13 @@ void AParrot::Tick(TFLOAT a_fDeltaTime)
     case STATE_Hit:
         if (Unk7F0CB23C(m_iHitAnimation)) {
             m_iState = STATE_Fly;
-            Unk7F0CB134(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
             m_fTime = GetData()->m_fFeatherTime;
         }
         break;
     case STATE_Fly:
         if (Unk7F0CB23C(m_iFlyAnimation))
-            Unk7F0CB134(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
         TVector4 vPosition = GetPosition();
         TVector4 vVelocity = m_vDirection * GetSpeed();
         TVector4 vMove = vVelocity * a_fDeltaTime;

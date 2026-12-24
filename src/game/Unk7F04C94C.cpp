@@ -26,9 +26,9 @@ TClass AEndOfGameState::ms_oClass("AEndOfGameState", &ABaseMenuState::ms_oClass,
 AEndOfGameState::AEndOfGameState()
 {
     m_iUnk15C0 = 1;
-    lbl_80135098->Unk7F00A374(0);
-    m_oUnk15CC.Unk7F00976C(1, 0, -1.0f);
-    m_oUnk15CC.Unk7F008E50(0.0f);
+    lbl_80135098->SetContext(0);
+    m_oUnk15CC.AddMapping(1, 0, -1.0f);
+    m_oUnk15CC.Update(0.0f);
 }
 
 AEndOfGameState::~AEndOfGameState() {}
@@ -57,8 +57,8 @@ void AEndOfGameState::OnActivate()
 
 TBOOL AEndOfGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oUnk15CC.Unk7F008E50(a_fDeltaTime);
-    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open && m_oUnk15CC.Unk7F0097D0(1))
+    m_oUnk15CC.Update(a_fDeltaTime);
+    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open && m_oUnk15CC.IsJustDown(1))
         Unk7F044C88(0);
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

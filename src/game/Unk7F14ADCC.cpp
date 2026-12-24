@@ -74,7 +74,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
 
     TUnk7F14B6D8 oFunctor;
     TFLOAT fStep;
-    ACollisionObject *pHit = pWorld->Unk7F07C420(vStart, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
+    ACollisionObject *pHit = pWorld->CollideSweptAABB(vStart, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
                                              m_pOwner->GetCollisionObject(), &oFunctor, iFlags,
                                              m_pOwner->GetPathfinding()->GetEntity()->GetCollisionMask(), 0x27);
     if (pHit != TNULL) {
@@ -132,7 +132,7 @@ TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOA
         TVector4 vStart = a_rvGoal;
         vStart += vDirection * a_fDistance * 0.5f;
         vDirection.Negate3();
-        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(vStart, vDirection, a_fDistance,
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(vStart, vDirection, a_fDistance,
                                                                        pOwner->GetCollisionObject(), TNULL, 0, 2, 0x27);
         if (pHit != TNULL && Unk7F14B670(pHit->m_pOwner)) {
             a_rvGoal = vStart + vDirection * (a_fDistance + pOwner->GetCollisionObject()->GetHalfSize().x);

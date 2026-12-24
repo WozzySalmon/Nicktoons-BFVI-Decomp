@@ -16,7 +16,7 @@ extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 TUnk7F0637FC::TUnk7F0637FC(TINT a_iFind, TINT a_iAnchor)
 {
     m_pPicture = new (g_apPoolBlocks[0]) TUnk7F0701C0();
-    m_pPicture->Unk7F18DA20(4);
+    m_pPicture->CreateBuffers(4);
     m_pPicture->SetFlag158(TUnk7F071B74::FLAG170_Fades, TTRUE);
     const TCHAR *szPicture;
     if (lbl_801352C8->IsFound(a_iFind))

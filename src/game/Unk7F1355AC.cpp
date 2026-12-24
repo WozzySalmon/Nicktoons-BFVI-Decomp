@@ -30,7 +30,7 @@ void APropFXSurface::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     const TCHAR *szEffect = TNULL;
-    a_pProperties->Unk7F0C910C(&szEffect, "EnterEffectName");
+    a_pProperties->GetValue(&szEffect, "EnterEffectName");
     if (szEffect && TStringManager::String8Length(szEffect)) {
         for (TINT i = 0; i < NUM_SLOTS; i++)
             m_aSlots[i].m_aEffects[EFFECT_Enter].Initialize(szEffect);
@@ -41,13 +41,13 @@ void APropFXSurface::ProcessParams(AEntityParams *a_pProperties)
             m_iSoundID = 85;
     }
     szEffect = TNULL;
-    a_pProperties->Unk7F0C910C(&szEffect, "InsideEffectName");
+    a_pProperties->GetValue(&szEffect, "InsideEffectName");
     if (szEffect && TStringManager::String8Length(szEffect)) {
         for (TINT i = 0; i < NUM_SLOTS; i++)
             m_aSlots[i].m_aEffects[EFFECT_Inside].Initialize(szEffect);
     }
     szEffect = TNULL;
-    a_pProperties->Unk7F0C910C(&szEffect, "ExitEffectName");
+    a_pProperties->GetValue(&szEffect, "ExitEffectName");
     if (szEffect && TStringManager::String8Length(szEffect)) {
         for (TINT i = 0; i < NUM_SLOTS; i++)
             m_aSlots[i].m_aEffects[EFFECT_Exit].Initialize(szEffect);

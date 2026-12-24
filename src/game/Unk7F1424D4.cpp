@@ -157,7 +157,7 @@ TBOOL AWildBoarSchedule::GetFleePoint(TVector4 &a_rvOut)
     TVector4 vFromCamera;
     TFLOAT fDistance = TVector4::Distance(vForward, GetEntity()->GetPosition());
     GetEnemy()->GetFleeRange();
-    const TMatrix44 &rcCamera = lbl_80135134->Unk7F029DBC()->GetMatrix();
+    const TMatrix44 &rcCamera = lbl_80135134->GetCurrentCamera()->GetMatrix();
     rcCamera.GetTranslation(vCamera);
     Get1(vForward, rcCamera.AsBasisVector4(BASISVECTOR_FORWARD));
     Get1(vRight, rcCamera.AsBasisVector4(BASISVECTOR_RIGHT));

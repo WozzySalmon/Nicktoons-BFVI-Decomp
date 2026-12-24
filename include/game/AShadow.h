@@ -26,8 +26,8 @@ public:
     AShadow(TINT a_iType, TFLOAT a_fUnk);
     ~AShadow();
     // Puts it below the object, if it isn't hidden.
-    void Unk7F09037C(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate);
-    void Unk7F0903B4(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate);
+    void Update(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate);
+    void UpdateVisibility(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate);
     void FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObject);
     // Adds the models of the shadows of this frame.
     static void DrawAll();

@@ -274,17 +274,17 @@ void ABob::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_RunShoot:
     case STATE_RunShootHit:
     case STATE_AirShoot:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(m_iUnk0C + 1);
         break;
     case STATE_ShootEnd:
     case STATE_RunShootEnd:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
         break;
     case STATE_AirShootHit:
     case STATE_AirShootEnd:
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             if (m_iUnk0C == STATE_AirShootHit) {
                 SetState(STATE_AirShootEnd);
             } else {
@@ -299,13 +299,13 @@ void ABob::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack2:
     case STATE_Attack2Hit:
     case STATE_Attack3:
-        if (Unk7F0C21CC() == TTRUE)
+        if (HasStateTimedOut() == TTRUE)
             SetState(m_iUnk0C + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
     case STATE_Attack3Hit:
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             m_fAttackEndTime = GetData()->m_fAttackEndTime;
             SetState(STATE_AttackIdle);
         }
@@ -341,7 +341,7 @@ void ABob::UpdateGloves()
 {
     TMatrix44 oMatrix;
     TMatrix44 oBone;
-    GetModelComponent()->m_pModelInstance->Unk7F0269EC(m_iLeftHandNode, &oBone);
+    GetModelComponent()->m_pModelInstance->GetScaledBoneTransform(m_iLeftHandNode, &oBone);
     oMatrix = GetTransform();
     oMatrix.Multiply(s_oBobRotateY180);
     oMatrix.Multiply(oBone);
@@ -349,7 +349,7 @@ void ABob::UpdateGloves()
     oMatrix.Unk7F293358(g_fPi);
     m_pLeftGlove->SetMatrix(oMatrix);
 
-    GetModelComponent()->m_pModelInstance->Unk7F0269EC(m_iRightHandNode, &oBone);
+    GetModelComponent()->m_pModelInstance->GetScaledBoneTransform(m_iRightHandNode, &oBone);
     oMatrix = GetTransform();
     oMatrix.Multiply(s_oBobRotateY180);
     oMatrix.Multiply(oBone);

@@ -34,8 +34,8 @@ void AddChildRight(T2GUIElement *a_pParent, T2GUIElement *a_pChild, TFLOAT a_fGa
 // Shows a texture section in its size.
 inline void SetPictureSection(T2GUIRectangle *a_pPicture, const T2GUITextureSection *a_pSection)
 {
-    a_pPicture->Unk7F18DC94(a_pSection->GetWidth(), a_pSection->GetHeight());
-    a_pPicture->Unk7F18DCA0(a_pSection, TFALSE);
+    a_pPicture->Create(a_pSection->GetWidth(), a_pSection->GetHeight());
+    a_pPicture->SetMaterial(a_pSection, TFALSE);
 }
 
 inline TUINT32 PackColour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB, TFLOAT a_fA)

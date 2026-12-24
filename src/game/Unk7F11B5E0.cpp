@@ -78,7 +78,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
         case 25: {
             const ThrowData *pThrow = (const ThrowData *)a_rcPacket.m_pUnk4;
             if (pThrow->m_bThrow) {
-                TMatrix44::Unk7F293890(m_qOrientation, m_pOwner->GetTransform());
+                TMatrix44::MatToQuat(m_qOrientation, m_pOwner->GetTransform());
                 m_iState = STATE_Thrown;
                 TVector4 vDirection = pThrow->m_vDirection;
                 TVector4 vAxis;
@@ -124,7 +124,7 @@ void APickupableComponent::UpdatePosition(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     HittableCollisionFunctor oFunctor(m_pThrower);
     TFLOAT fStep;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D674(vBase, pCollision->GetRadius(), vDirection, fDistance, &vNormal, 0.0f,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptSphere(vBase, pCollision->GetRadius(), vDirection, fDistance, &vNormal, 0.0f,
                                                                    &fStep, &oFunctor, pCollision, 0x140, 0, 0x27);
     m_pOwner->SetPosition(vOldPosition + vDirection * fDistance);
     if (pHit) {
@@ -156,7 +156,7 @@ void APickupableComponent::DamageNearbyEntities(TVector4 a_vDirection)
     fRadius += 0.5f;
     TUINT32 uiCount;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F0C6D70(m_pOwner->GetBasePosition(), fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+        AEntityHash::ms_pSingleton->Query(m_pOwner->GetBasePosition(), fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if (m_pOwner != pEntity && pEntity->GetCollisionObject()) {

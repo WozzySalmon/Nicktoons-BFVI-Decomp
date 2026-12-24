@@ -16,7 +16,7 @@ class AFrontEndNewGameLoad : public SaveLoadSKU {
 public:
     AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, TUnk7F0A7C60 *a_pSaveData);
     virtual ~AFrontEndNewGameLoad() {};
-    virtual TBOOL Unk7F045AFC();
+    virtual TBOOL WasControllerRemoved();
     virtual void OnRemoval();
 
     APreNewGameMenuState *m_pOwner; // 0x2D4
@@ -29,7 +29,7 @@ class AFrontEndNewGameSave : public SaveLoadSKU {
 public:
     AFrontEndNewGameSave(TINT *a_piResult, TUnk7F0A7C60 *a_pSaveData);
     virtual ~AFrontEndNewGameSave() {};
-    virtual TBOOL Unk7F045AFC();
+    virtual TBOOL WasControllerRemoved();
     virtual void OnRemoval();
 
     TINT *m_piResult;               // 0x2D4

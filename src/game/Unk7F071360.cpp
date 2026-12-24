@@ -86,10 +86,10 @@ void TUnk7F071360::UpdateInput(TFLOAT a_fDeltaTime)
             m_fDelay -= a_fDeltaTime;
         } else {
             AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-            if (pInput->Unk7F00A960(4) == TTRUE) {
+            if (pInput->GetButtonDown(4) == TTRUE) {
                 Step(0);
                 m_fDelay = 0.2f;
-            } else if (pInput->Unk7F00A960(5) == TTRUE) {
+            } else if (pInput->GetButtonDown(5) == TTRUE) {
                 Step(1);
                 m_fDelay = 0.2f;
             }

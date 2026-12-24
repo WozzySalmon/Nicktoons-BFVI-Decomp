@@ -48,7 +48,7 @@ TBOOL TUnk7F15C568::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo
     TFLOAT fDistance = vDirection.NormaliseMag();
     TVector4 vNormal;
     TFLOAT fStep = 0.0f;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(a_rcFrom, m_vHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep, TNULL,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(a_rcFrom, m_vHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep, TNULL,
                                                                  TNULL, m_iMask, m_iFlags, 0x27);
     if (pHit) {
         a_rResult.m_pEntity = pHit->GetEntity();
@@ -70,7 +70,7 @@ TBOOL TUnk7F15C758::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo
     TFLOAT fDistance = vDirection.NormaliseMag();
     TVector4 vNormal;
     TFLOAT fStep = 0.0f;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D674(a_rcFrom, m_fRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptSphere(a_rcFrom, m_fRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
                                                                  TNULL, m_iMask, m_iFlags, 0x27);
     if (pHit) {
         a_rResult.m_pEntity = pHit->GetEntity();
@@ -85,7 +85,7 @@ TBOOL TUnk7F15C994::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(a_rcFrom, vDirection, fDistance, TNULL, TNULL, m_iFlags, m_iMask, 0x27);
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(a_rcFrom, vDirection, fDistance, TNULL, TNULL, m_iFlags, m_iMask, 0x27);
     if (pHit) {
         a_rResult.m_pEntity = pHit->GetEntity();
         a_rResult.m_vPosition = a_rcFrom + vDirection * fDistance;
@@ -239,7 +239,7 @@ void AGenericProjectile::ParticleEffectFinished(TParticleEffectInstance *a_pEffe
 void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (m_pOwner == pEntity || !pEntity->GetCollisionObject())

@@ -181,7 +181,7 @@ ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalf
                     a_rfDistance = fDistance;
                 }
             } else if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItem->m_vCenter)) {
-                TFLOAT fDot = a_rcDirection.Unk7F299154(pItem->m_vCenter);
+                TFLOAT fDot = a_rcDirection.DotProduct3(pItem->m_vCenter);
                 if (fDot < 0.0f) {
                     TUnk7F07B414Hits::Item *pTriangle = pItem;
                     fDistance = a_rfDistance;

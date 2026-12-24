@@ -17,18 +17,18 @@ TUnk7F06FAE0::~TUnk7F06FAE0()
 
 void TUnk7F06FAE0::Init()
 {
-    m_oInput.Unk7F00976C(4, TTRUE, g_fRepeatTime);
-    m_oInput.Unk7F00976C(5, TTRUE, g_fRepeatTime);
-    m_oInput.Unk7F008E50(0.0f);
+    m_oInput.AddMapping(4, TTRUE, g_fRepeatTime);
+    m_oInput.AddMapping(5, TTRUE, g_fRepeatTime);
+    m_oInput.Update(0.0f);
 
-    m_aArrows[0].Unk7F18DA20(3);
+    m_aArrows[0].CreateBuffers(3);
     TVector2 *pPoints0 = m_aArrows[0].GetPoints();
     m_aArrows[0].SetAnchors(3, 3);
     pPoints0[0].Set(-5.0f, -5.0f);
     pPoints0[1].Set(5.0f, 0.0f);
     pPoints0[2].Set(5.0f, -10.0f);
 
-    m_aArrows[1].Unk7F18DA20(3);
+    m_aArrows[1].CreateBuffers(3);
     TVector2 *pPoints1 = m_aArrows[1].GetPoints();
     m_aArrows[1].SetAnchors(5, 5);
     pPoints1[0].Set(5.0f, -5.0f);
@@ -76,8 +76,8 @@ void TUnk7F06FAE0::Layout()
 
 void TUnk7F06FAE0::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    AInputHelperResult oPrevious = m_oInput.Unk7F009830(4);
-    AInputHelperResult oNext = m_oInput.Unk7F009830(5);
+    AInputHelperResult oPrevious = m_oInput.IsJustDownWithResult(4);
+    AInputHelperResult oNext = m_oInput.IsJustDownWithResult(5);
     if (oPrevious.m_iUnk0 == TTRUE) {
         m_pLastController = oPrevious.m_oController.m_pUnk0;
         ChoosePrevious();

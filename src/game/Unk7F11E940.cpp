@@ -53,7 +53,7 @@ void ACounter::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8D90(&m_iCount, "Count");
+    a_pProperties->GetValue(&m_iCount, "Count");
 }
 
 void ACounter::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -71,7 +71,7 @@ void ACounter::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_r
             m_oSeen.PushBack(a_pCaller->m_iUnk0E);
             m_iNumTriggers++;
             if (m_iNumTriggers >= m_iCount)
-                Unk7F0CBAC4(this);
+                TriggerAllTargets(this);
         }
         break;
     }

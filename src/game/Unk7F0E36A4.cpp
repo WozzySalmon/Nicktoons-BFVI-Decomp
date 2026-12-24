@@ -307,7 +307,7 @@ TBOOL ACrustyArmoured::UpdateAttackState(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_JumpStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
-        if (Unk7F0C21CC()) {
+        if (HasStateTimedOut()) {
             if (!StartJump(TVector4::VEC_ZERO, TFALSE))
                 return TTRUE;
             SetState(m_iUnk0C + 1);
@@ -321,20 +321,20 @@ TBOOL ACrustyArmoured::UpdateAttackState(TFLOAT a_fDeltaTime)
         return TFALSE;
     case STATE_Jump:
     case STATE_Charge:
-        if (Unk7F0C21CC() || !UpdateJump(a_fDeltaTime))
+        if (HasStateTimedOut() || !UpdateJump(a_fDeltaTime))
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_JumpLand:
     case STATE_ThrowRecover:
     case STATE_ChargeLand:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     case STATE_Throw:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_ThrowEnd:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     }
@@ -427,7 +427,7 @@ TBOOL ACrustyArmoured::UpdateTask28State(TFLOAT a_fDeltaTime)
     TBOOL bResult = TFALSE;
     switch (m_iUnk0C) {
     case STATE_Appear:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(STATE_Idle);
         break;
     default:
@@ -471,7 +471,7 @@ void ACrustyArmoured::FindShell()
                 TVector4 vDirection;
                 vDirection = ms_ppShells[i]->GetPosition() - GetEyePosition();
                 vDirection.Normalise();
-                ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(GetEyePosition(), vDirection, fHitDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
+                ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(GetEyePosition(), vDirection, fHitDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
                 if (!pHit || pHit->m_pOwner == ms_ppShells[i]) {
                     fClosest = fDistance;
                     pClosest = ms_ppShells[i];
@@ -490,12 +490,12 @@ TBOOL ACrustyArmoured::UpdatePickUpState()
     switch (GetState()) {
     case STATE_PickUpStart:
     case STATE_PickUp:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_PickUpEnd:
     default:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     }
 }
 
@@ -570,7 +570,7 @@ void ACrustyArmoured::CreateShells(TINT a_iNumCrabs)
         ms_iNumShells = a_iNumCrabs + 3;
         ms_ppShells = new APropCrustyShell *[ms_iNumShells];
         for (TINT i = 0; i < ms_iNumShells; i++) {
-            ms_ppShells[i] = (APropCrustyShell *)lbl_8013552C->Unk7F0C521C("APropCrustyShell");
+            ms_ppShells[i] = (APropCrustyShell *)lbl_8013552C->CreateEntity("APropCrustyShell");
             ms_ppShells[i]->Initialise(TNULL);
         }
     }

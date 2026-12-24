@@ -67,10 +67,10 @@ APropStamper::~APropStamper() {}
 void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8E44(&m_fInitDelay, "InitDelay");
-    a_pProperties->Unk7F0C8E44(&m_fGapDelay, "GapDelay");
-    a_pProperties->Unk7F0C8D90(&m_iDamage, "Damage");
-    a_pProperties->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    a_pProperties->GetValue(&m_fInitDelay, "InitDelay");
+    a_pProperties->GetValue(&m_fGapDelay, "GapDelay");
+    a_pProperties->GetValue(&m_iDamage, "Damage");
+    a_pProperties->GetValue(&m_iRecoil, "Recoil");
     a_pProperties->Unk7F0C8EF8(&m_bStampOnce, "StampOnce");
     m_iStampAnim = Unk7F0CB0E4("anim_stamp");
     if (m_fInitDelay == -1.0f)
@@ -85,7 +85,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
         m_fTimer -= a_fDeltaTime;
         if (m_fTimer < 0.0f) {
             m_eState = STATE_Stamping;
-            Unk7F0CB134(m_iStampAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iStampAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         }
         break;
     case STATE_Stamping:
@@ -105,7 +105,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
 void APropStamper::Stamp()
 {
     TUINT32 uiCount = 0;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
+    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;

@@ -12,8 +12,8 @@ ACheatsEntryMenuState::ACheatsEntryMenuState()
 {
     m_oUnk2C.Hide();
     m_iUnk15C4 = 0;
-    AInputManager2::ms_pSingleton->Unk7F00A374(9);
-    m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(9);
+    m_oInput.AddMapping(0, TFALSE, -1.0f);
 }
 
 ACheatsEntryMenuState::~ACheatsEntryMenuState()
@@ -23,14 +23,14 @@ ACheatsEntryMenuState::~ACheatsEntryMenuState()
 
 void ACheatsEntryMenuState::OnInsertion()
 {
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oScreen);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oScreen);
     ABaseMenuState::OnInsertion();
 }
 
 void ACheatsEntryMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    AInputManager2::ms_pSingleton->Unk7F00A374(9);
+    AInputManager2::ms_pSingleton->SetContext(9);
 }
 
 void ACheatsEntryMenuState::OnRemoval()
@@ -41,8 +41,8 @@ void ACheatsEntryMenuState::OnRemoval()
 
 TBOOL ACheatsEntryMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(0) == TTRUE)
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(0) == TTRUE)
         return TTRUE;
     if (m_oScreen.IsAccepted() == TTRUE)
         return TTRUE;

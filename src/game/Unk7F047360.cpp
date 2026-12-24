@@ -193,8 +193,8 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnkStateMgr::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
-    m_oUnk15A0.Unk7F008E50(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.Unk7F0097D0(0) != 0) {
+    m_oUnk15A0.Update(a_fDeltaTime);
+    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
         m_oUnk2C.PlayBackSound();
         return TTRUE;
     }

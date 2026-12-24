@@ -80,7 +80,7 @@ void TGenericParticles::Initialise()
 {
     m_iNumRenderingParticles = 0;
     m_fTime = 0.0f;
-    TMatrix44::Unk7F293890(m_qPrevRotation, m_oTransform);
+    TMatrix44::MatToQuat(m_qPrevRotation, m_oTransform);
     m_vPrevTranslation = m_oTransform.GetTranslation();
     if (m_pSettings->HasFlag(TGenericParticlesSettings::FLAGS_ROTATIONS))
         InitRotations();
@@ -266,7 +266,7 @@ void TGenericParticles::InitParticles(TINT a_iStart, TINT a_iEnd, TFLOAT a_fTime
         if (iNumParticles > 1 || a_fBlend >= 0.0f) {
             // Spread between the last transform and this one.
             TQuaternion qRotation;
-            TMatrix44::Unk7F293890(qRotation, m_oTransform);
+            TMatrix44::MatToQuat(qRotation, m_oTransform);
             TFLOAT fBlend = a_fBlend;
             for (TINT i = a_iStart; i < a_iEnd; i++) {
                 if (a_fBlend < 0.0f)
@@ -591,7 +591,7 @@ TBOOL TGenericParticles::Update(TFLOAT a_fDeltaTime)
             m_oBoundingSphere.w = vDiff.Magnitude();
         }
     }
-    TMatrix44::Unk7F293890(m_qPrevRotation, m_oTransform);
+    TMatrix44::MatToQuat(m_qPrevRotation, m_oTransform);
     m_vPrevTranslation = m_oTransform.GetTranslation();
     return bAlive;
 }

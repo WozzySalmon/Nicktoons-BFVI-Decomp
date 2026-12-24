@@ -30,7 +30,7 @@ void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
     ((AVortexMonster *)m_pOwner)->CreateEnemy(vTarget);
 
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(
+    AEntityHashResult *pResults = lbl_80135530->Query(
         m_vPosition, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -59,7 +59,7 @@ void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
 void AProjectileVortexOozeBall::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(
+    AEntityHashResult *pResults = lbl_80135530->Query(
         m_vPosition, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {

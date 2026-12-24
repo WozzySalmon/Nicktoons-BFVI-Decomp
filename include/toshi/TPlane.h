@@ -22,7 +22,7 @@ public:
     TPlane(const TVector4 &a_rcNormal, const TVector4 &a_rcPoint)
     {
         m_Normal = a_rcNormal.AsVector3();
-        m_fDistance = a_rcNormal.Unk7F299154(a_rcPoint);
+        m_fDistance = a_rcNormal.DotProduct3(a_rcPoint);
     }
 
     void Set(const TVector3 &a_rcNormal, TFLOAT a_fDistance)
@@ -35,7 +35,7 @@ public:
     // counter-clockwise). The file has two copies of this code; neither
     // returns this, so neither is a constructor. Which one is the Set that
     // OpenToshi has, and what the other is, can't be seen.
-    void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
+    void Set(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
     void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
 
     // The signed distance of a point from the plane. OpenToshi has a

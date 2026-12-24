@@ -137,7 +137,7 @@ void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, T
     TVector4 vFrom = a_pLeader->GetCollisionObject()->GetCenter();
     vFrom -= vAhead;
     AIgnoreFunctor oFunctor(a_pFollower->GetCollisionObject());
-    if (ACollisionManager2::GetSingleton()->Unk7F07D228(vFrom, a_rvPlace, fDistance, a_pLeader->GetCollisionObject(), &oFunctor, 0,
+    if (ACollisionManager2::GetSingleton()->CollideRaySolidFast(vFrom, a_rvPlace, fDistance, a_pLeader->GetCollisionObject(), &oFunctor, 0,
                                                   a_pFollower->m_iUnk60, 0x27))
         fDistance -= a_pFollower->m_fUnk68 * 1.1f;
     TFLOAT fGround = -1.0f;
@@ -147,7 +147,7 @@ void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, T
         vFrom = vEye + a_rvPlace * fDistance;
         fGround = 4.5f;
         if (AGndMotorComponent::IsStandableCollisionObject(
-                ACollisionManager2::GetSingleton()->Unk7F07D228(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(),
+                ACollisionManager2::GetSingleton()->CollideRaySolidFast(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(),
                                                           TNULL, 0, a_pFollower->m_iUnk60, 0x27),
                 TVector4::VEC_ZERO)) {
             a_rvPlace = vFrom;

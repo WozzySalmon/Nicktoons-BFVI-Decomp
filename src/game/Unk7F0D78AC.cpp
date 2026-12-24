@@ -249,7 +249,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
         }
         return TFALSE;
     case STATE_JumpHover:
-        if (Unk7F0C21CC()) {
+        if (HasStateTimedOut()) {
             SetState(m_iUnk0C + 1);
             m_oTrajectory.SetActive(TFALSE);
         } else {
@@ -267,17 +267,17 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
     case STATE_BreathStart:
     case STATE_Breath:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_BreathEnd:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_BreathRecover:
     case STATE_JumpEnd:
     default:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     }
 }
 
@@ -329,14 +329,14 @@ TBOOL ASandMonster::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
     case ASandMonsterSchedule::TASK_Stunned:
-        if (Unk7F0C21CC()) {
+        if (HasStateTimedOut()) {
             ReleaseToWrapper();
             return TTRUE;
         }
         return TFALSE;
     case ASandMonsterSchedule::TASK_BlockMelee: {
         if (GetState() == STATE_Block) {
-            if (Unk7F0C21CC())
+            if (HasStateTimedOut())
                 SetState(STATE_Jump);
             return TFALSE;
         }
@@ -354,7 +354,7 @@ TBOOL ASandMonster::UpdateTask34State(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk0C) {
     case STATE_StunStart:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_Stunned:
@@ -364,10 +364,10 @@ TBOOL ASandMonster::UpdateTask34State(TFLOAT a_fDeltaTime)
             m_fStunTimer -= a_fDeltaTime;
         return TFALSE;
     case STATE_StunEnd:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             return TTRUE;
     default:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     }
 }
 
@@ -377,7 +377,7 @@ TBOOL ASandMonster::UpdateKnock(TFLOAT a_fDeltaTime)
     case STATE_Recoil1:
     case STATE_Recoil2:
     case STATE_Recoil3:
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             if (Unk91())
                 SetState(STATE_StunStart);
             else
@@ -453,7 +453,7 @@ void ASandMonster::InitJump()
     vStart.y -= 10.0f;
     TVector4 vGoal = GetPosition() + vDirection * 2.0f * fDistance;
     TFLOAT fRange = 10.0f;
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(vStart, TVector4::VEC_POSY, fRange, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(vStart, TVector4::VEC_POSY, fRange, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
     if (pHit && pHit->m_pOwner->IsA(&APropQuicksand::ms_oClass)) {
         m_bAttackFailed = TTRUE;
         return;
@@ -468,7 +468,7 @@ void ASandMonster::InitJump()
 void ASandMonster::HitGround(const TVector4 &a_rcPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AEntityIOPacket oPacket(6, TNULL);
     AAttackMessage oHit(20, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {

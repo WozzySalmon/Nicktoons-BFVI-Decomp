@@ -8,7 +8,7 @@ TFreeList *TFreeList::ms_pLastList = TNULL;
 void TFreeList::DeinitialiseAll()
 {
     for (TFreeList *pList = ms_pLastList; pList; pList = pList->m_pPrevList)
-        pList->Unk7F28EA14();
+        pList->FreeChunks();
 }
 
 TFreeList::TFreeList(TUINT a_uiItemSize, TINT a_iInitialSize, TINT a_iGrowSize, const TCHAR *a_szName)
@@ -30,7 +30,7 @@ TFreeList::~TFreeList()
 {
 }
 
-void TFreeList::Unk7F28EA14()
+void TFreeList::FreeChunks()
 {
     while (m_pBlocks) {
         Node *pBlock = m_pBlocks;

@@ -83,7 +83,7 @@ void TUnk7F072E50::Render(TFLOAT a_fDistance)
     } else {
         fn_800259D8(0);
     }
-    ACamera *pCamera = ACameraManager::ms_pSingleton->Unk7F029DBC();
+    ACamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     if (lbl_801361C0 < pCamera->m_oMatrix.m_fFOV)
         a_fDistance -= 2.0f;
     TMatrix44 oMatrix = pCamera->GetMatrix();

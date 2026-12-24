@@ -34,7 +34,7 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
-    a_pProperties->Unk7F0C8E44(&m_fDelay, "Delay");
+    a_pProperties->GetValue(&m_fDelay, "Delay");
     m_iNumWaypoints = a_pProperties->m_iPairCount;
     for (TINT i = 0; i < a_pProperties->m_iPairCount; i++) {
         Waypoint &rWaypoint = m_aWaypoints[i];
@@ -43,7 +43,7 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
         rWaypoint.m_bToggled = TFALSE;
     }
     TINT iMessageID;
-    if (a_pProperties->Unk7F0C8D90(&iMessageID, "MessageID") == TTRUE)
+    if (a_pProperties->GetValue(&iMessageID, "MessageID") == TTRUE)
         SetMessageID(iMessageID);
 }
 
@@ -66,13 +66,13 @@ void APropTrigger::PostCreate() { ATriggerUtil::PostCreate(); }
 
 void APropTrigger::Trigger()
 {
-    Unk7F0CBAC4(this);
+    TriggerAllTargets(this);
     ToggleWaypoints();
 }
 
 void APropTrigger::Trigger(TINT a_iMessage)
 {
-    Unk7F0CBB80(this, a_iMessage);
+    SendMessageToTargets(this, a_iMessage);
     ToggleWaypoints();
 }
 

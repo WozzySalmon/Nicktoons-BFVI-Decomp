@@ -137,7 +137,7 @@ void ASandGrunt::InitTask28State() { SetState(STATE_Appear); }
 
 TBOOL ASandGrunt::UpdateTask28State(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F0C21CC())
+    if (HasStateTimedOut())
         return TTRUE;
     TFLOAT fTime = GetStateTime(m_iUnk0C);
     SetAlpha(m_fUnk6C / fTime);
@@ -151,14 +151,14 @@ TBOOL ASandGrunt::UpdateTeleportState(TFLOAT a_fDeltaTime)
     TBOOL bResult = TFALSE;
     switch (m_iUnk0C) {
     case STATE_TeleportOut: {
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(STATE_TeleportIn);
         TFLOAT fTime = GetStateTime(m_iUnk0C);
         SetAlpha(1.0f - m_fUnk6C / fTime);
         break;
     }
     case STATE_TeleportIn:
-        bResult = Unk7F0C21CC();
+        bResult = HasStateTimedOut();
         if (!bResult) {
             TFLOAT fTime;
             if (GetStateComponent()->GetStateLength(m_iUnk0C) > 0.0f)
@@ -190,7 +190,7 @@ TBOOL ASandGrunt::SetTeleport(const TVector4 &a_rcPosition)
     vFrom.y -= fHeight;
     TFLOAT fDistance = 0.1f;
     TFLOAT fStep;
-    if (ACollisionManager2::GetSingleton()->Unk7F07C420(vFrom, GetCollisionObject()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
+    if (ACollisionManager2::GetSingleton()->CollideSweptAABB(vFrom, GetCollisionObject()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
                                                   GetCollisionObject(), TNULL, 2, m_iUnk60, 0x27) != TNULL)
         return TFALSE;
     m_vTeleport = vPoint;

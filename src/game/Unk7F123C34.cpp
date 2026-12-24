@@ -113,10 +113,10 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     AProp::ProcessParams(a_pProperties);
     TBOOL bValue;
     m_pMat->Unk7F1670D8();
-    a_pProperties->Unk7F0C8E44(&m_fSpeed, "Speed");
-    a_pProperties->Unk7F0C8E44(&m_fDistance, "Distance");
-    a_pProperties->Unk7F0C8E44(&m_fAccelDown, "AccelDown");
-    a_pProperties->Unk7F0C8E44(&m_fAccelUp, "AccelUp");
+    a_pProperties->GetValue(&m_fSpeed, "Speed");
+    a_pProperties->GetValue(&m_fDistance, "Distance");
+    a_pProperties->GetValue(&m_fAccelDown, "AccelDown");
+    a_pProperties->GetValue(&m_fAccelUp, "AccelUp");
     a_pProperties->Unk7F0C8EF8(&bValue, "Linear");
     SetPlatformFlag(PLATFORMFLAG_Linear, bValue);
     a_pProperties->Unk7F0C8EF8(&bValue, "Continuous");
@@ -136,12 +136,12 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     SetPlatformFlag(PLATFORMFLAG_DamageOnTouch, bValue);
     a_pProperties->Unk7F0C8EF8(&bValue, "UnbalancePlayers");
     SetPlatformFlag(PLATFORMFLAG_UnbalancePlayers, bValue);
-    a_pProperties->Unk7F0C8D90(&m_iHitPoints, "HitPoints");
+    a_pProperties->GetValue(&m_iHitPoints, "HitPoints");
     if (m_iHitPoints == -1)
         m_uiPlatformFlags |= PLATFORMFLAG_Unbreakable;
-    a_pProperties->Unk7F0C8E44(&m_fDamageRadius, "DamageRadius");
-    a_pProperties->Unk7F0C8D90(&m_iDamage, "Damage");
-    a_pProperties->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    a_pProperties->GetValue(&m_fDamageRadius, "DamageRadius");
+    a_pProperties->GetValue(&m_iDamage, "Damage");
+    a_pProperties->GetValue(&m_iRecoil, "Recoil");
     a_pProperties->Unk7F0C8EF8(&bValue, "PlayTouchAnimation");
     if (bValue)
         m_iAnimTouch = Unk7F0CB0E4("anim_touch");
@@ -153,7 +153,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F0C8EF8(&bValue, "BobOnEnd");
     if (bValue == TTRUE) {
         m_oOscillator.SetFlag(APlatformOscillator::FLAG_BobOnEnd);
-        a_pProperties->Unk7F0C8E44(&m_fDampening, "DampeningSpeed");
+        a_pProperties->GetValue(&m_fDampening, "DampeningSpeed");
     }
     m_iAnimIdle = Unk7F0CB0E4("anim_idle");
     if (a_pProperties->m_iPairCount > 0) {
@@ -206,8 +206,8 @@ void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             if (-pTouch->m_vNormal.y > g_fGroundCos) {
                 if ((m_uiPlatformFlags & PLATFORMFLAG_Mat) && TStringManager::String8CompareNoCase(pTouch->m_szGroup, "mat") == 0)
                     m_pMat->Unk7F167114(a_pCaller);
-                if (m_iAnimTouch >= 0 && !Unk7F0CB328() && m_fTouchTimer <= 0.0f)
-                    m_pAnimation = Unk7F0CB134(m_iAnimTouch, 0.0f, 0.15f, 1.0f, 1.0f);
+                if (m_iAnimTouch >= 0 && !GetPlayingManualAnimation() && m_fTouchTimer <= 0.0f)
+                    m_pAnimation = AddManualAnimation(m_iAnimTouch, 0.0f, 0.15f, 1.0f, 1.0f);
                 if (HasPlatformFlag(PLATFORMFLAG_UnbalancePlayers))
                     a_pCaller->HandleEntityIO(this, AEntityIOPacket(31, TNULL));
                 if (m_fDistance > g_fEpsilon)
@@ -238,7 +238,7 @@ void APropPlatform::DamageAround()
 {
     APropExplosionFilter oFilter(this);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++)
         Damage(pResults[i].m_pEntity);
 }
@@ -284,10 +284,10 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
     TBOOL bNear = uiLOD == 0x800;
     if (bNear) {
         if (!m_pAnimation && m_iAnimIdle >= 0)
-            m_pAnimation = Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
+            m_pAnimation = AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
         else if (m_iAnimTouch >= 0 && m_iAnimIdle >= 0 && m_pAnimation && m_pAnimation->m_iSeqID == m_iAnimTouch &&
                  m_pAnimation->m_fTotalTime >= m_pAnimation->GetSequencePtr()->GetDuration())
-            m_pAnimation = Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
+            m_pAnimation = AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
     }
     switch (m_ePlatformState) {
     case PLATFORMSTATE_Waiting:

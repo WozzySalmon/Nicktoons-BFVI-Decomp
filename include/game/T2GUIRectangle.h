@@ -11,17 +11,17 @@ struct T2GUITextureSection;
 // TUnk7F2AE5C0 in Nicktoons Unite!). Code in game/Unk7F18DC14.cpp.
 class T2GUIRectangle : public T2GUIElement {
 public:
-    T2GUIRectangle() __asm__("fn_7F18DC14");
+    T2GUIRectangle();
     virtual ~T2GUIRectangle();
     virtual void Render();
 
-    void Unk7F18DC94(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F18DC94");
+    void Create(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Takes the material and the corners from a texture section, and its size
     // too if a_bSetSize.
-    void Unk7F18DCA0(const T2GUITextureSection *a_pSection, TBOOL a_bSetSize) __asm__("fn_7F18DCA0");
+    void SetMaterial(const T2GUITextureSection *a_pSection, TBOOL a_bSetSize);
     // Mirror the picture.
-    void Unk7F18DE74() __asm__("fn_7F18DE74");
-    void Unk7F18DE98() __asm__("fn_7F18DE98");
+    void FlipU();
+    void FlipV();
 
     T2GUIMaterial *m_pMaterial; // 0x54
     TVector2 m_aUV[4];          // 0x58: the corners, clockwise from the top left

@@ -99,7 +99,7 @@ void TModelHAL::Unload()
             }
         }
 
-        Unk7F17D488();
+        UnloadTRB();
     }
     m_eFlags &= ~FLAGS_LOADED;
 }

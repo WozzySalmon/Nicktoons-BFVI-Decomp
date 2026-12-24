@@ -76,7 +76,7 @@ void ACollectiblesMenuState::OnInsertion()
     m_oPages.SetNumPages(2);
     m_oPages.GetPage(0)->AddChildTail(&m_oText1);
     m_oPages.GetPage(1)->AddChildTail(&m_oText2);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPages);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPages);
 }
 
 void ACollectiblesMenuState::OnRemoval()
@@ -91,5 +91,5 @@ void ACollectiblesMenuState::OnRemoval()
 void ACollectiblesMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_80135098->Unk7F00A374(8);
+    lbl_80135098->SetContext(8);
 }

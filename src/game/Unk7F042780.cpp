@@ -71,9 +71,9 @@ void AMovieState::OnActivate()
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    AInputManager2::ms_pSingleton->Unk7F00A374(3);
-    m_oInput.Unk7F00976C(32, TFALSE, -1.0f);
-    m_oInput.Unk7F008E50(0.0f);
+    AInputManager2::ms_pSingleton->SetContext(3);
+    m_oInput.AddMapping(32, TFALSE, -1.0f);
+    m_oInput.Update(0.0f);
     if (TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePaused() == TTRUE) {
         TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TFALSE);
         ASubtitleManager::ms_pSingleton->m_bPaused = 1;
@@ -82,7 +82,7 @@ void AMovieState::OnActivate()
 
 TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     m_fTime += a_fDeltaTime;
     switch (m_iState) {
     case STATE_Loading:
@@ -99,14 +99,14 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
                 pBackground->Unk7F050EAC();
                 m_bShowBackground = TFALSE;
             }
-            AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+            AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
         }
         break;
     case STATE_Playing:
         if (m_pSubtitles)
             m_pSubtitles->Update(a_fDeltaTime);
-        if ((m_oInput.Unk7F0097D0(32) == TTRUE && m_fTime > 1.0f) || IsMovieDone() == TTRUE
-            || (m_bAnyButton == TTRUE && AInputManager2::ms_pSingleton->Unk7F00AA84() == TTRUE)) {
+        if ((m_oInput.IsJustDown(32) == TTRUE && m_fTime > 1.0f) || IsMovieDone() == TTRUE
+            || (m_bAnyButton == TTRUE && AInputManager2::ms_pSingleton->IsAnyButtonPressed() == TTRUE)) {
             StopMovie();
             NextMovie();
         }
@@ -164,7 +164,7 @@ void AMovieState::OnDeactivate()
         TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TTRUE);
         ASubtitleManager::ms_pSingleton->m_bPaused = 1;
     }
-    AInputManager2::ms_pSingleton->Unk7F00A374(m_iOldMode);
+    AInputManager2::ms_pSingleton->SetContext(m_iOldMode);
     Unk7F18C6E4(m_iOldGroups);
     g_oTheApp.SetRenderWorld(TTRUE);
     TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050E54();

@@ -42,7 +42,7 @@ void APropTriggerReverb::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
     TINT iType;
-    a_pProperties->Unk7F0C8D90(&iType, "ReverbType");
+    a_pProperties->GetValue(&iType, "ReverbType");
     SetReverbType(iType);
 }
 

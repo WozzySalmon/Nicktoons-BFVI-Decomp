@@ -39,16 +39,16 @@ void APropSky::ProcessParams(AEntityParams *a_pProperties)
 
     TUnk7F032FE4Meshes oMeshes;
     const TCHAR *szDome = TNULL;
-    a_pProperties->Unk7F0C910C(&szDome, "DomeMesh");
+    a_pProperties->GetValue(&szDome, "DomeMesh");
     oMeshes.m_aszNames[0] = szDome;
     const TCHAR *szBreeze1 = TNULL;
-    a_pProperties->Unk7F0C910C(&szBreeze1, "Breeze1Mesh");
+    a_pProperties->GetValue(&szBreeze1, "Breeze1Mesh");
     oMeshes.m_aszNames[1] = szBreeze1;
     const TCHAR *szBreeze2 = TNULL;
-    a_pProperties->Unk7F0C910C(&szBreeze2, "Breeze2Mesh");
+    a_pProperties->GetValue(&szBreeze2, "Breeze2Mesh");
     oMeshes.m_aszNames[2] = szBreeze2;
     const TCHAR *szBreeze3 = TNULL;
-    a_pProperties->Unk7F0C910C(&szBreeze3, "Breeze3Mesh");
+    a_pProperties->GetValue(&szBreeze3, "Breeze3Mesh");
     oMeshes.m_aszNames[3] = szBreeze3;
 
     TUnk7F032FE4 *pSky = new TUnk7F032FE4();

@@ -27,7 +27,7 @@ TUnk7F06E174::~TUnk7F06E174()
 
 void TUnk7F06E174::Tick(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
     T2GUIElement::Tick(a_fDeltaTime);
 }
@@ -62,7 +62,7 @@ void TUnk7F06E174::Init(const TWCHAR *a_wszLabel)
     TINT iNumLines = TMath::FloorToInt(pFont->GetTextHeightWrapped(a_wszLabel, fTextWidth, 1.0f) / pFont->GetLineHeight());
     TFLOAT fMargin = pFont->GetLinesMargin();
     m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnk608 * ((iNumLines - 1) * fMargin + fAreaHeight) * 0.5f);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
 }
 
 void TUnk7F06E174::UpdateSize()
@@ -133,5 +133,5 @@ void TUnk7F06E174::UpdateScale(TFLOAT a_fDeltaTime)
 
 TBOOL TUnk7F06E174::IsPressed()
 {
-    return m_oScale.IsFinished() ? TFALSE : m_oInput.Unk7F0097D0(1);
+    return m_oScale.IsFinished() ? TFALSE : m_oInput.IsJustDown(1);
 }

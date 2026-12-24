@@ -90,7 +90,7 @@ void TUnk80135084::LoadFileList(const TCHAR *a_szFolder)
 
     TCHAR szLine[256];
     TCHAR szMessage[256];
-    while (pFile->Unk7F175478(szLine, sizeof(szLine))) {
+    while (pFile->ReadLine(szLine, sizeof(szLine))) {
         strFile.Format("%s%/%s", a_szFolder, szLine);
         if (IsKeyLibrary(szLine)) {
             if (HasKeyLibrary(szLine))

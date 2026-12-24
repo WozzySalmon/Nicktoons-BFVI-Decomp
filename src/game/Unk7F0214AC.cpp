@@ -85,10 +85,10 @@ void ACheatManager::Update()
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     TBOOL bUnk = TFALSE;
     TBOOL bPressed = TFALSE;
-    TINT iNumControllers = pInput->Unk7F00A198();
+    TINT iNumControllers = pInput->GetConnectedDeviceCount();
     for (TINT i = 0; i < iNumControllers; i++) {
         if (m_abHeld[i] == TTRUE) {
-            m_aButtons[i].m_pDevice = (TInputDevice *)pInput->Unk7F00A9FC(i)->m_pUnk0;
+            m_aButtons[i].m_pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pUnk0;
             for (TINT j = 0; j < NUM_BUTTONS; j++) {
                 TINT iButton = m_aiButtons[j];
                 if (m_aButtons[i].Unk7F009C40(iButton)) {
@@ -129,7 +129,7 @@ void ACheatManager::CheckCodes(const T2Array<TINT, MAX_KEYS> &a_raiKeys, TINT a_
             iKey--;
         }
         if (bMatches) {
-            m_oController = *AInputManager2::ms_pSingleton->Unk7F00A9FC(a_iController);
+            m_oController = *AInputManager2::ms_pSingleton->GetControllerHandle(a_iController);
             pCode->m_fnRun();
             Clear();
             m_oController = AInputDeviceHandle();
@@ -150,10 +150,10 @@ TBOOL ACheatManager::UpdateHoldButtons()
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     TBOOL bUnk = TFALSE;
-    TINT iNumControllers = pInput->Unk7F00A198();
+    TINT iNumControllers = pInput->GetConnectedDeviceCount();
     for (TINT i = 0; i < iNumControllers; i++) {
         m_abHeld[i] = TTRUE;
-        TInputDevice *pDevice = (TInputDevice *)pInput->Unk7F00A9FC(i)->m_pUnk0;
+        TInputDevice *pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pUnk0;
         m_aHoldButtons[i].m_pDevice = pDevice;
         for (TINT j = 0; j < NUM_HOLD_BUTTONS; j++) {
             TUnk7F009968 &rButtons = m_aHoldButtons[i];

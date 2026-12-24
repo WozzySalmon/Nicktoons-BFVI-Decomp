@@ -54,7 +54,7 @@ void TUnk7F06A4D8::SetActive(TBOOL a_bActive)
 void TUnk7F06A4D8::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_bActive) {
-        m_oInput.Unk7F008E50(a_fDeltaTime);
+        m_oInput.Update(a_fDeltaTime);
         Layout();
         UpdateInput(a_fDeltaTime);
         UpdateColours();

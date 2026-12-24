@@ -36,13 +36,13 @@ TBOOL ATestState::OnUpdate(TFLOAT a_fDeltaTime)
 void ATestState::OnInsertion()
 {
     T2GUIRectangle *pRectangle = new T2GUIRectangle;
-    pRectangle->Unk7F18DC94(100.0f, 100.0f);
+    pRectangle->Create(100.0f, 100.0f);
     pRectangle->SetColour(0x00FF003F);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(pRectangle);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(pRectangle);
     T2GUITextBox *pText = new T2GUITextBox;
     pText->SetFont(lbl_80135214, 300.0f);
     pText->SetText(TS16_LITERAL("\000N\000i\000c\000k\000t\000o\000o\000n\000s\0000\0006\000"));
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(pText);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(pText);
     AGameState::OnInsertion();
 }
 

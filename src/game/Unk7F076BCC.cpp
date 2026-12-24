@@ -20,8 +20,8 @@ static TFLOAT s_fTextAngle __asm__("lbl_80136228") = g_fHalfPi * -0.3f;
 TUnk7F076BCC::TUnk7F076BCC()
     : m_iCharacter(-1), m_pPlayer(TNULL), m_iHealth(-1), m_iNumber(-1), m_bHurt(TFALSE), m_bHealthLow(TFALSE)
 {
-    m_oFace.Unk7F18DA20(4);
-    m_oBack.Unk7F18DA20(4);
+    m_oFace.CreateBuffers(4);
+    m_oBack.CreateBuffers(4);
 }
 
 TUnk7F076BCC::~TUnk7F076BCC()

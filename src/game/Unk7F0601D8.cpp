@@ -102,15 +102,15 @@ void TUnk7F0601D8::Create()
         for (TINT i = 0; i < rRow.m_iNumLevels; i++) {
             rRow.m_pLevels[i].m_szLevel = rAct.m_pLevels[i].m_szLevel;
             rRow.m_pLevels[i].m_iName = rAct.m_pLevels[i].m_iName;
-            rRow.m_pLevels[i].m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(rAct.m_pLevels[i].m_szPicture), TTRUE);
+            rRow.m_pLevels[i].m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection(rAct.m_pLevels[i].m_szPicture), TTRUE);
             TBOOL bClosed = pGame->IsLevelDone(TString8(rAct.m_pLevels[i].m_szLevel)) ^ TTRUE;
             if (bClosed)
-                rRow.m_pLevels[i].m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("QuestionMark"), TFALSE);
+                rRow.m_pLevels[i].m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection("QuestionMark"), TFALSE);
             rRow.m_pLevels[i].m_oPicture.SetAnchors(1, 4);
             TFLOAT fWidth, fHeight;
             rRow.m_pLevels[i].m_oPicture.GetDimensions(fWidth, fHeight);
             rRow.m_pLevels[i].m_oPicture.SetAlpha(fAlpha);
-            rRow.m_pLevels[i].m_oFrame.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("PlacesDiscovered"), TTRUE);
+            rRow.m_pLevels[i].m_oFrame.SetMaterial(T2GUITextureSectionManager::GetTextureSection("PlacesDiscovered"), TTRUE);
             rRow.m_pLevels[i].m_oFrame.SetAnchors(1, 4);
             rRow.m_pLevels[i].m_oFrame.SetAlpha(fAlpha);
             rRow.m_pLevels[i].m_fWidth = fWidth;
@@ -138,9 +138,9 @@ void TUnk7F0601D8::Create()
             rRow.m_pLevels[i].m_oPicture.SetTransform(fX, fY, 0.0f);
             rRow.m_pLevels[i].m_oFrame.SetTransform(fX, fY, 0.0f);
             if (ARandom::ms_pSingleton->m_oRandom.GetInt(100) > 50)
-                rRow.m_pLevels[i].m_oFrame.Unk7F18DE74();
+                rRow.m_pLevels[i].m_oFrame.FlipU();
             if (ARandom::ms_pSingleton->m_oRandom.GetInt(100) > 50)
-                rRow.m_pLevels[i].m_oFrame.Unk7F18DE98();
+                rRow.m_pLevels[i].m_oFrame.FlipV();
             fX += fMaxWidth;
             rRow.m_pLevels[i].m_oPicture.SetDimensions(rRow.m_pLevels[i].m_fWidth * 0.75f, rRow.m_pLevels[i].m_fHeight * 0.75f);
             rRow.m_pLevels[i].m_oFrame.SetDimensions(rRow.m_pLevels[i].m_fFrameWidth * 0.75f, rRow.m_pLevels[i].m_fFrameHeight * 0.75f);
@@ -159,11 +159,11 @@ void TUnk7F0601D8::Create()
     m_oText.SetAnchors(8, 8);
     AddChildTail(&m_oText);
     SelectLevel(0, 0);
-    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(2, TFALSE, -1.0f);
+    m_oInput.AddMapping(3, TFALSE, -1.0f);
+    m_oInput.AddMapping(5, TFALSE, -1.0f);
+    m_oInput.AddMapping(4, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
     for (TINT i = 0; i < NUM_FINDS; i++) {
         AddChildTail(&m_aFinds[i]);
         m_aFinds[i].SetVisible(TFALSE);
@@ -188,20 +188,20 @@ void TUnk7F0601D8::RemoveAll()
 
 void TUnk7F0601D8::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(2)) {
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(2)) {
         SelectLevel(m_iColumn, m_iRow - 1);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(3)) {
+    } else if (m_oInput.IsJustDown(3)) {
         SelectLevel(m_iColumn, m_iRow + 1);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(4)) {
+    } else if (m_oInput.IsJustDown(4)) {
         SelectLevel(m_iColumn - 1, m_iRow);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(5)) {
+    } else if (m_oInput.IsJustDown(5)) {
         SelectLevel(m_iColumn + 1, m_iRow);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(1) && *m_pbCanPlay) {
+    } else if (m_oInput.IsJustDown(1) && *m_pbCanPlay) {
         Level *pLevel = GetSelected();
         TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(pLevel->m_szLevel));
         fn_7F015A34(3, -1);
@@ -274,7 +274,7 @@ void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
             m_aFinds[iPicture].m_oTransform.SetIdentity();
             m_aFinds[iPicture].SetTransform(fX, -pData->m_fUnk868, 0.0f);
             m_aFinds[iPicture].m_oTransform.Scale(fPictureScale, fPictureScale);
-            m_aFinds[iPicture].Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("SecretCostumes"), TFALSE);
+            m_aFinds[iPicture].SetMaterial(T2GUITextureSectionManager::GetTextureSection("SecretCostumes"), TFALSE);
             m_aFinds[iPicture].SetDimensions(40.0f, 40.0f);
             m_aFinds[iPicture].GetDimensions(fWidth, fHeight);
             fX -= fWidth * fPictureScale;
@@ -300,11 +300,11 @@ void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
             m_aFinds[iPicture].SetTransform(fX, -pData->m_fUnk868, 0.0f);
             const TCHAR *szPicture = GetFindPicture(iThing);
             if (bFound) {
-                m_aFinds[iPicture].Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(szPicture), TTRUE);
+                m_aFinds[iPicture].SetMaterial(T2GUITextureSectionManager::GetTextureSection(szPicture), TTRUE);
             } else {
                 TString8 strPicture(szPicture);
                 strPicture.Concat("1", -1);
-                m_aFinds[iPicture].Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(strPicture.GetBuffer()), TTRUE);
+                m_aFinds[iPicture].SetMaterial(T2GUITextureSectionManager::GetTextureSection(strPicture.GetBuffer()), TTRUE);
             }
             m_aFinds[iPicture].GetDimensions(fWidth, fHeight);
             fX += fWidth;

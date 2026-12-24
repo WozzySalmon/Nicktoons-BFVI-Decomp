@@ -78,7 +78,7 @@ void AFairy::OnEnterState(TINT a_iState)
             m_vTumbleAxis.CrossProduct(m_vVelocity, TVector4::VEC_NEGY);
             m_vTumbleAxis.Normalise();
             m_vVelocity.Multiply(GetFairyData()->m_fTumbleSpeed);
-            TMatrix44::Unk7F293890(m_qRotation, m_oMatrix);
+            TMatrix44::MatToQuat(m_qRotation, m_oMatrix);
             break;
         }
         case STATE_Teleport:

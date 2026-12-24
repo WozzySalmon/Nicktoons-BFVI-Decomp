@@ -30,7 +30,7 @@ public:
     ABreakpointComponent(AModelInstance *a_pModel);
     virtual ~ABreakpointComponent();
 
-    void Unk7F0250EC();
+    void TickImp();
 
     AModelInstance *m_pModel; // 0x0
     T2SList<Sequence> m_oList; // 0x4

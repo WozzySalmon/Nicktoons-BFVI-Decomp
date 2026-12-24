@@ -43,10 +43,10 @@ void APropWalkTo::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
     m_iNumCharacters = a_pProperties->m_iPairCount;
-    a_pProperties->Unk7F0C8D90(&m_aiCharacters[0], "Character1");
-    a_pProperties->Unk7F0C8D90(&m_aiCharacters[1], "Character2");
-    a_pProperties->Unk7F0C8D90(&m_aiCharacters[2], "Character3");
-    a_pProperties->Unk7F0C8D90(&m_aiCharacters[3], "Character4");
+    a_pProperties->GetValue(&m_aiCharacters[0], "Character1");
+    a_pProperties->GetValue(&m_aiCharacters[1], "Character2");
+    a_pProperties->GetValue(&m_aiCharacters[2], "Character3");
+    a_pProperties->GetValue(&m_aiCharacters[3], "Character4");
     a_pProperties->Unk7F0C8EF8(&m_bBlackOnTrigger, "BlackOnTrigger");
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         m_apPaths[i] = &lbl_80135554->GetPath(a_pProperties->m_pPairs[i].m_iUnk0);
@@ -103,7 +103,7 @@ void APropWalkTo::Trigger()
         ((AGameCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->m_bReset = TTRUE;
     }
     FindPlayers();
-    lbl_80135098->Unk7F00A374(3);
+    lbl_80135098->SetContext(3);
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         if (!m_apPlayers[i]) {
             m_abDone[i] = TTRUE;
@@ -166,7 +166,7 @@ void APropWalkTo::Finish()
     m_bActive = TFALSE;
     m_pFlags->m_uFlags &= ~0x100;
     if (g_apCameraManager[0]->m_iUnk04 != ACameraManager::CAMERA_Scripted)
-        lbl_80135098->Unk7F00A374(2);
+        lbl_80135098->SetContext(2);
 }
 
 void APropWalkTo::StartPoint(TINT a_iCharacter)

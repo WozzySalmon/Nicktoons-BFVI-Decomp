@@ -98,7 +98,7 @@ TBOOL AFuriousFlora::UpdateAttackState(TFLOAT a_fDeltaTime)
     case STATE_BiteStart:
     case STATE_SpitStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_SpitLoad:
@@ -107,11 +107,11 @@ TBOOL AFuriousFlora::UpdateAttackState(TFLOAT a_fDeltaTime)
         // fall through
     case STATE_Bite:
     case STATE_Spit:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     default:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     }
 }
 
@@ -130,7 +130,7 @@ TBOOL AFuriousFlora::UpdateIdleState(TFLOAT a_fDeltaTime)
             if (!m_pProjectile)
                 SetState(STATE_Fidget);
         }
-    } else if (Unk7F0C21CC()) {
+    } else if (HasStateTimedOut()) {
         m_fUnk174 = 0.75f;
         SetState(STATE_Idle);
     }

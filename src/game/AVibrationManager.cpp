@@ -84,7 +84,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
         }
         if (rRequest.m_fTime == rRequest.m_fLength) {
             TINT iController = rRequest.m_pController->m_iUnk4;
-            if (iController != 4 && Unk7F00CF24(aiPriorities[iController], rRequest.m_iPriority) == TTRUE) {
+            if (iController != 4 && CheckHigherPriority(aiPriorities[iController], rRequest.m_iPriority) == TTRUE) {
                 aiRequests[iController] = j;
                 aiPriorities[iController] = rRequest.m_iPriority;
                 aiPlayers[iController] = rRequest.m_iPlayer;
@@ -109,7 +109,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
             TINT iRequest = aiRequests[k];
             if (iRequest == -1)
                 continue;
-            TInputGCDeviceController *pController = (TInputGCDeviceController *)pInput->Unk7F00A9FC(k)->m_pUnk0;
+            TInputGCDeviceController *pController = (TInputGCDeviceController *)pInput->GetControllerHandle(k)->m_pUnk0;
             if (!pController || pController != GetMotor(pController)->m_pController)
                 continue;
             TUnk7F18B6C0 *pMotor = GetMotor(pController);
@@ -178,7 +178,7 @@ TINT AVibrationManager::Play(TINT a_iController, TINT a_iEffect, TINT a_iPlayer,
     return AddRequest(oRequest);
 }
 
-TBOOL AVibrationManager::Unk7F00CF24(TINT a_iPriority, TINT a_iNewPriority)
+TBOOL AVibrationManager::CheckHigherPriority(TINT a_iPriority, TINT a_iNewPriority)
 {
     if (a_iNewPriority == 999)
         return TTRUE;
@@ -300,7 +300,7 @@ TINT AVibrationManager::FindMotor(AInputDeviceHandle *a_pController)
     return -1;
 }
 
-TUnk7F18B6C0 *AVibrationManager::AddController(TInputGCDeviceController *a_pController)
+TUnk7F18B6C0 *AVibrationManager::Alloc(TInputGCDeviceController *a_pController)
 {
     TINT iPort = a_pController->GetPortIndex();
     TUnk7F18B6C0 *pMotor = (TUnk7F18B6C0 *)(iPort * sizeof(TUnk7F18B6C0) + (TUINT)m_pMotors);

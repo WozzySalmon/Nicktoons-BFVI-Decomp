@@ -24,8 +24,8 @@ public:
     virtual const TCHAR *GetModelName() = 0;
 
     void Unk7F0CBF2C() __asm__("fn_7F0CBF2C");
-    void Unk7F0CBFA4() __asm__("fn_7F0CBFA4");
-    void Unk7F0CC010() __asm__("fn_7F0CC010");
+    void CreateModelComponent();
+    void CreateStateComponent();
     void Unk7F0CC058() __asm__("fn_7F0CC058");
 
     AEntityModelComponent *m_pModelComponent; // 0x90

@@ -55,7 +55,7 @@ void APropMusic::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     const TCHAR *szMusic;
-    a_pProperties->Unk7F0C910C(&szMusic, "MusicID");
+    a_pProperties->GetValue(&szMusic, "MusicID");
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
     TUnk7F014BB4 *pUnk = fn_7F016020();
     m_iMusicID = fn_7F0158A8(szMusic);

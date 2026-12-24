@@ -31,10 +31,10 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     m_iAnimOpen = Unk7F0CB0E4("anim_open");
     m_iAnimClose = Unk7F0CB0E4("anim_close");
     if (m_bStartOpen != TFALSE) {
-        Unk7F0CB134(m_iAnimOpen, -1.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iAnimOpen, -1.0f, 0.15f, 1.0f, 1.0f);
         m_eState = State_Open;
     } else {
-        Unk7F0CB134(m_iAnimClose, -1.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iAnimClose, -1.0f, 0.15f, 1.0f, 1.0f);
         m_eState = State_Closed;
     }
 }
@@ -68,11 +68,11 @@ void APropDoor::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_
     } else if (a_rPacket.m_iUnk0 == 10) {
         if (m_eState == State_Closed) {
             Unk7F0CB2E0();
-            Unk7F0CB134(m_iAnimClose, 0.0f, 0.15f, 1.0f, 0.0f);
+            AddManualAnimation(m_iAnimClose, 0.0f, 0.15f, 1.0f, 0.0f);
             m_eState = State_Open;
         } else if (m_eState == State_Open) {
             Unk7F0CB2E0();
-            Unk7F0CB134(m_iAnimOpen, 0.0f, 0.15f, 1.0f, 0.0f);
+            AddManualAnimation(m_iAnimOpen, 0.0f, 0.15f, 1.0f, 0.0f);
             m_eState = State_Closed;
         }
     }
@@ -81,14 +81,14 @@ void APropDoor::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_
 void APropDoor::Open()
 {
     Unk7F0CB2E0();
-    Unk7F0CB134(m_iAnimOpen, 0.0f, 0.0f, 1.0f, 1.0f);
+    AddManualAnimation(m_iAnimOpen, 0.0f, 0.0f, 1.0f, 1.0f);
     m_eState = State_Opening;
 }
 
 void APropDoor::Close()
 {
     Unk7F0CB2E0();
-    Unk7F0CB134(m_iAnimClose, 0.0f, 0.0f, 1.0f, 1.0f);
+    AddManualAnimation(m_iAnimClose, 0.0f, 0.0f, 1.0f, 1.0f);
     m_eState = State_Closing;
 }
 

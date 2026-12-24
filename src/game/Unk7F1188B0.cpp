@@ -89,7 +89,7 @@ void AWanda::Tick(TFLOAT a_fDeltaTime)
             // It isn't animated from this far.
             m_fNoAttackTime = GetStateComponent()->GetStateLength(STATE_Attack) - GetTimeInState();
             SetState(STATE_Follow);
-        } else if (Unk7F0C21CC() == TTRUE) {
+        } else if (HasStateTimedOut() == TTRUE) {
             SetState(STATE_Follow);
         }
     }

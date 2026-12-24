@@ -755,7 +755,7 @@ TBOOL TString8::operator==(const TCHAR *a_szString) const
     return Compare(a_szString, -1) == 0;
 }
 
-TINT TString8::Unk7F1788A4() const
+TINT TString8::ToInt() const
 {
     return TStringManager::String8ToInt(m_pBuffer);
 }

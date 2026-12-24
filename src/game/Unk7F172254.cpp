@@ -174,7 +174,7 @@ TFLOAT TVector4::NormaliseMag()
     return fMagnitudeSq;
 }
 
-TFLOAT TVector4::Unk7F299154(const TVector4 &a_rcVec) const
+TFLOAT TVector4::DotProduct3(const TVector4 &a_rcVec) const
 {
     return x * a_rcVec.x + y * a_rcVec.y + z * a_rcVec.z;
 }
@@ -258,7 +258,7 @@ void TVector4::RotateZ(TFLOAT a_fAngle)
 
 TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
 {
-    TFLOAT fCos = Unk7F299154(a_rcVec) / (Magnitude() * a_rcVec.Magnitude());
+    TFLOAT fCos = DotProduct3(a_rcVec) / (Magnitude() * a_rcVec.Magnitude());
     if (fCos > 1.0f)
         return 0.0f;
     if (fCos < -1.0f)
@@ -313,7 +313,7 @@ TVector4 TVector4::Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis
 {
     TVector4 oCross;
     oCross.CrossProduct(a_rcAxis, a_rcVec);
-    TFLOAT fDot = a_rcVec.Unk7F299154(a_rcAxis);
+    TFLOAT fDot = a_rcVec.DotProduct3(a_rcAxis);
     TVector4 vResult(a_rcVec * fn_7F1E8C84(a_fAngle) + oCross * fn_7F1E8E0C(a_fAngle) +
                      a_rcAxis * fDot * (1.0f - fn_7F1E8C84(a_fAngle)));
     return vResult;

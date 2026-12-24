@@ -21,7 +21,7 @@ public:
     AGameState();
     virtual ~AGameState();
     virtual void Unk7F045AF8() {}
-    virtual TBOOL Unk7F045AFC() { return TFALSE; }
+    virtual TBOOL WasControllerRemoved() { return TFALSE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -36,7 +36,7 @@ public:
     // Takes the element over the screen away and frees its picture.
     static void Unk7F045244();
     // Leaves the state on top of the stack.
-    void Unk7F0457FC();
+    void RemoveSelf();
 
     // Used by the stack: call the event when it is due.
     void DoDeactivate() TSTRIPPED;

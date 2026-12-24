@@ -46,8 +46,8 @@ void TUnk7F05F168::Init()
 {
     T2GUITextureSection *pNormal = T2GUITextureSectionManager::GetTextureSection("CheatNormal");
     T2GUITextureSection *pOver = T2GUITextureSectionManager::GetTextureSection("CheatOver");
-    m_oNormal.Unk7F18DCA0(pNormal, TFALSE);
-    m_oOver.Unk7F18DCA0(pOver, TFALSE);
+    m_oNormal.SetMaterial(pNormal, TFALSE);
+    m_oOver.SetMaterial(pOver, TFALSE);
     m_oNormal.SetDimensions(pNormal->GetWidth(), pNormal->GetHeight());
     m_oOver.SetDimensions(pOver->GetWidth(), pOver->GetHeight());
     AddChildHead(&m_oNormal);
@@ -106,12 +106,12 @@ void TUnk7F05F4C0::Init()
     SetDimensions(fWidth, fHeight);
     AddChildTail(&m_oTable);
     UpdatePosition();
-    AInputManager2::ms_pSingleton->Unk7F00A374(9);
-    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(9);
+    m_oInput.AddMapping(2, TFALSE, -1.0f);
+    m_oInput.AddMapping(3, TFALSE, -1.0f);
+    m_oInput.AddMapping(4, TFALSE, -1.0f);
+    m_oInput.AddMapping(5, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
     UpdateKeys();
 }
 
@@ -138,25 +138,25 @@ void TUnk7F05F4C0::UpdateKeys()
 
 void TUnk7F05F4C0::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(2) == TTRUE) {
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(2) == TTRUE) {
         m_iRow--;
         m_iRow = TMath::Max(0, m_iRow);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(3) == TTRUE) {
+    } else if (m_oInput.IsJustDown(3) == TTRUE) {
         m_iRow++;
         m_iRow = TMath::Min(NUM_ROWS - 1, m_iRow);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+    } else if (m_oInput.IsJustDown(4) == TTRUE) {
         m_iColumn--;
         m_iColumn = TMath::Max(0, m_iColumn);
         PlayMoveSound();
-    } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+    } else if (m_oInput.IsJustDown(5) == TTRUE) {
         m_iColumn++;
         m_iColumn = TMath::Min(NUM_COLUMNS - 1, m_iColumn);
         PlayMoveSound();
     }
-    if (m_oInput.Unk7F0097D0(1) == TTRUE)
+    if (m_oInput.IsJustDown(1) == TTRUE)
         m_iPressed = m_iRow * NUM_COLUMNS + m_iColumn + 1;
     else
         m_iPressed = -1;

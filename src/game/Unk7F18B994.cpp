@@ -36,7 +36,7 @@ void T2GUI::SetRenderer(T2GUIRenderer *a_pRenderer)
     m_pRenderer = a_pRenderer;
 }
 
-T2GUIRenderer *T2GUI::Unk7F18BAC4() const
+T2GUIRenderer *T2GUI::GetRenderer() const
 {
     return m_pRenderer;
 }
@@ -50,9 +50,9 @@ void T2GUI::Tick(TFLOAT a_fDeltaTime)
 void T2GUI::Render()
 {
     if (m_pRoot) {
-        Unk7F18BAC4()->BeginScene();
+        GetRenderer()->BeginScene();
         m_pRoot->Render();
-        Unk7F18BAC4()->EndScene();
+        GetRenderer()->EndScene();
     }
 }
 

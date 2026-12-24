@@ -5,7 +5,7 @@
 #include "toshi/T2Vector.h"
 #include "game/AInputManager2.h"
 
-// What Unk7F009830 finds: whether an action was pressed and by whom.
+// What IsJustDownWithResult finds: whether an action was pressed and by whom.
 struct AInputHelperResult {
     TINT m_iUnk0;
     AInputDeviceHandle m_oController;
@@ -61,7 +61,7 @@ struct AInputHelperComparator {
 extern const TFLOAT g_fRepeatTime __asm__("lbl_80136AB0");
 
 // The actions a menu waits for, with each one's buttons for each controller
-// (0x20 bytes). Code in game/AInputHelper.cpp and game/Unk7F00976C.cpp.
+// (0x20 bytes). Code in game/AInputHelper.cpp and game/AddMapping.cpp.
 class AInputHelper {
 public:
     enum {
@@ -76,24 +76,24 @@ public:
     AInputHelper();
     virtual ~AInputHelper();
 
-    void Unk7F008B20();
+    void Destroy();
     // Watches an action of a controller, or of both.
-    void AddAction(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFLOAT a_fRepeatTime);
-    void Unk7F00976C(TINT a_iAction, TBOOL a_bRepeat, TFLOAT a_fRepeatTime);
+    void AddMapping(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFLOAT a_fRepeatTime);
+    void AddMapping(TINT a_iAction, TBOOL a_bRepeat, TFLOAT a_fRepeatTime);
     // Forgets what is pressed.
-    void Unk7F008D94();
-    void Unk7F008E50(TFLOAT a_fDeltaTime);
+    void ResetJustDown();
+    void Update(TFLOAT a_fDeltaTime);
     // Whether an action was pressed on a controller, or on any.
-    TBOOL IsPressed(TINT a_iAction, TINT a_iPort);
-    TBOOL Unk7F0097D0(TINT a_iAction);
-    AInputHelperResult Unk7F009830(TINT a_iAction);
+    TBOOL IsJustDown(TINT a_iAction, TINT a_iPort);
+    TBOOL IsJustDown(TINT a_iAction);
+    AInputHelperResult IsJustDownWithResult(TINT a_iAction);
 
 private:
     // An action and a controller in one key.
-    TUINT Unk7F008D74(TUINT a_uiAction, TUINT a_uiPort);
-    void SplitKey(TUINT a_uiKey, TUINT &a_ruiAction, TUINT &a_ruiPort);
-    void UpdateButton(TInputDevice *a_pDevice, AInputHelperButton &a_rEntry);
-    void UpdateEntry(AInputHelperButton &a_rEntry, TINT a_iPort);
+    TUINT MakeButtonDevice(TUINT a_uiAction, TUINT a_uiPort);
+    void GetInputButtonDevice(TUINT a_uiKey, TUINT &a_ruiAction, TUINT &a_ruiPort);
+    void UpdateButtonInfo(TInputDevice *a_pDevice, AInputHelperButton &a_rEntry);
+    void UpdateButtonInfo(AInputHelperButton &a_rEntry, TINT a_iPort);
 
     TINT m_iMode;    // 0x0: the control mode it began in
     EntryMap m_oMap; // 0x4

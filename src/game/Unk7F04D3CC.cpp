@@ -45,7 +45,7 @@ void AFrontEndMovieState::OnRemoval()
 
 TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     UpdateInput();
     if (m_bSkipAllMovies == TTRUE) {
         StopMovieIfPlaying();
@@ -138,9 +138,9 @@ void AFrontEndMovieState::InitState(STATE a_eState)
 void AFrontEndMovieState::OnActivate()
 {
     AGameState::OnActivate();
-    lbl_80135098->Unk7F00A374(7);
-    m_oInput.Unk7F00976C(0x27, 0, -1.0f);
-    m_oInput.Unk7F00976C(0x28, 0, -1.0f);
+    lbl_80135098->SetContext(7);
+    m_oInput.AddMapping(0x27, 0, -1.0f);
+    m_oInput.AddMapping(0x28, 0, -1.0f);
     T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     pRoot->AddChildHead(&m_oBackground);
     TFLOAT fWidth;
@@ -153,7 +153,7 @@ void AFrontEndMovieState::OnActivate()
 void AFrontEndMovieState::OnDeactivate()
 {
     AGameState::OnDeactivate();
-    lbl_80135098->Unk7F00A374(0);
+    lbl_80135098->SetContext(0);
     if (AMoviePlayer::GetSingleton()->IsMoviePlaying())
         AMoviePlayer::GetSingleton()->StopMovie();
     m_oBackground.RemoveSelf();
@@ -164,9 +164,9 @@ void AFrontEndMovieState::UpdateInput()
 {
     // The skip buttons work once the legal screen is over.
     if (m_eState != STATE_LEGAL) {
-        if (m_oInput.Unk7F0097D0(0x27) == TTRUE)
+        if (m_oInput.IsJustDown(0x27) == TTRUE)
             m_bSkipMovie = TTRUE;
-        if (m_oInput.Unk7F0097D0(0x28) == TTRUE)
+        if (m_oInput.IsJustDown(0x28) == TTRUE)
             m_bSkipAllMovies = TTRUE;
     }
 }

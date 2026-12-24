@@ -23,7 +23,7 @@ void TUnk7F07237C::SetText(const TWCHAR *a_wszText)
     m_pText->ShowText(a_wszText, TTRUE);
     const TUnk7F071B74Style *pStyle = m_pText->m_pStyle;
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     if (pStyle->m_fWidth == -1.0f) {
         TFLOAT fTextWidth = GetLongestLineWidth(a_wszText, Unk7F066560(pStyle->m_iFont), fWidth * 0.85f, 1.0f);
         m_pText->SetWidth(fTextWidth);

@@ -13,7 +13,7 @@ TUnk80135254::TUnk80135254()
 {
     for (TINT i = 0; i < MAX_ICONS; i++) {
         m_apIcons[i] = new TUnk7F07A9E0();
-        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_apIcons[i]);
+        AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_apIcons[i]);
     }
 }
 

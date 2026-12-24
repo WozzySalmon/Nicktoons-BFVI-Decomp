@@ -38,7 +38,7 @@ ABaseEntity::ABaseEntity()
 
 ABaseEntity::~ABaseEntity()
 {
-    lbl_80135530->Unk7F0C6964(this);
+    lbl_80135530->Remove(this);
     if (m_iUnk0E >= 0)
         sm_EntityHash[m_iUnk0E] = TNULL;
     Unk7F0C2360();
@@ -78,9 +78,9 @@ void ABaseEntity::Destroy()
 void ABaseEntity::Unk7F0C2134(TBOOL a_bUnk)
 {
     if (!a_bUnk)
-        lbl_80135530->Unk7F0C6964(this);
+        lbl_80135530->Remove(this);
     else if (!IsFlagged(0x2))
-        lbl_80135530->Unk7F0C6A88(this, 0);
+        lbl_80135530->Add(this, 0);
 
     if (a_bUnk)
         m_pFlags->m_uFlags |= 0x2;
@@ -88,7 +88,7 @@ void ABaseEntity::Unk7F0C2134(TBOOL a_bUnk)
         m_pFlags->m_uFlags &= ~0x2;
 }
 
-TBOOL ABaseEntity::Unk7F0C21CC()
+TBOOL ABaseEntity::HasStateTimedOut()
 {
     return m_fUnk6C >= GetStateComponent()->GetStateLength(m_iUnk0C);
 }
@@ -124,13 +124,13 @@ void ABaseEntity::Unk7F0C2360()
 void ABaseEntity::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szName;
-    if (a_pProperties->Unk7F0C910C(&szName, "IDName")) {
+    if (a_pProperties->GetValue(&szName, "IDName")) {
         TString8 sName(szName);
         if (sName.Length() > 0)
             sm_oNameMap.Insert(sName, m_iUnk0E);
 
         const TCHAR *szEvent;
-        a_pProperties->Unk7F0C910C(&szEvent, "EventName");
+        a_pProperties->GetValue(&szEvent, "EventName");
         if (TStringManager::String8Length(szEvent)) {
             m_pUnk74 = new TString8(szEvent);
             lbl_801352C8->SetEventEntity(szEvent, this);

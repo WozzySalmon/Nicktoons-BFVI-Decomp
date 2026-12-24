@@ -53,8 +53,8 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
         return;
     if ((a_rPacket.m_iUnk0 == 3 && Unk7F13663C(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
         fn_7F1413B4(&GetPosition());
-        if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-            ((AGameCamera *)lbl_80135134->Unk7F029DBC())->m_bReset = TTRUE;
+        if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
+            ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
         m_bReached = TTRUE;
     }
 }

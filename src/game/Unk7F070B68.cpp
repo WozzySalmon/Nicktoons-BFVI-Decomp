@@ -24,16 +24,16 @@ TUnk7F070B68::~TUnk7F070B68()
 
 void TUnk7F070B68::Init()
 {
-    AInputManager2::ms_pSingleton->Unk7F00A374(8);
-    m_oInput.Unk7F00976C(0x29, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(0x2A, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(8);
+    m_oInput.AddMapping(0x29, TFALSE, -1.0f);
+    m_oInput.AddMapping(0x2A, TFALSE, -1.0f);
+    m_oInput.AddMapping(0, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
 
     TFLOAT fWidth, fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fContentWidth, fContentHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fContentWidth, fContentHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fContentWidth, fContentHeight);
     for (TINT i = 0; i < MAX_PAGES; i++) {
         m_aPages[i].m_oFrame.SetAnchors(3, 3);
         m_aPages[i].m_oContent.SetAnchors(4, 4);
@@ -90,14 +90,14 @@ void TUnk7F070B68::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F070B68::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(0x29) == TTRUE)
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(0x29) == TTRUE)
         ShowNext();
-    else if (m_oInput.Unk7F0097D0(0x2A) == TTRUE)
+    else if (m_oInput.IsJustDown(0x2A) == TTRUE)
         ShowPrevious();
-    else if (m_oInput.Unk7F0097D0(0) == TTRUE)
+    else if (m_oInput.IsJustDown(0) == TTRUE)
         m_bClosed = TTRUE;
-    else if (m_oInput.Unk7F0097D0(1) == TTRUE)
+    else if (m_oInput.IsJustDown(1) == TTRUE)
         m_bClosed = TTRUE;
 }
 

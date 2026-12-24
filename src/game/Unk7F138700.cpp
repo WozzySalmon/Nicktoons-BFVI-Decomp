@@ -36,11 +36,11 @@ APropCoconuke::~APropCoconuke()
 void APropCoconuke::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8E44(&m_fDamageRadius, "DamageRadius");
-    a_pProperties->Unk7F0C8D90(&m_iDamage, "Damage");
-    a_pProperties->Unk7F0C8D90(&m_iRecoil, "Recoil");
+    a_pProperties->GetValue(&m_fDamageRadius, "DamageRadius");
+    a_pProperties->GetValue(&m_iDamage, "Damage");
+    a_pProperties->GetValue(&m_iRecoil, "Recoil");
     const TCHAR *szEffect = TNULL;
-    a_pProperties->Unk7F0C910C(&szEffect, "ExplosionFX");
+    a_pProperties->GetValue(&szEffect, "ExplosionFX");
     if (TStringManager::String8Length(szEffect) != 0) {
         m_oEffect.Initialize(szEffect);
         m_bHasEffect = TTRUE;

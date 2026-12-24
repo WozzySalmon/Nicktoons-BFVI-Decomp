@@ -59,23 +59,23 @@ void AInputManager2::Update(TFLOAT a_fDeltaTime)
 {
     TInputInterface::GetSingleton()->AcquireAll();
     TInputInterface::GetSingleton()->ProcessEvents(a_fDeltaTime);
-    Unk7F00A754();
+    UpdateControllers();
 }
 
-void AInputManager2::AddController(const AInputDeviceHandle &a_rcController)
+void AInputManager2::AddInGameController(const AInputDeviceHandle &a_rcController)
 {
     if (m_aUnk14.End() == m_aUnk14.Find(a_rcController))
         m_aUnk14.PushBack(a_rcController);
 }
 
-void AInputManager2::RemoveController(const AInputDeviceHandle &a_rcController)
+void AInputManager2::RemoveInGameController(const AInputDeviceHandle &a_rcController)
 {
     TUnk801350A0::Iterator it = m_aUnk14.Find(a_rcController);
     if (m_aUnk14.End() != it)
         m_aUnk14.Erase(TUnk801350A0::Iterator(it));
 }
 
-void AInputManager2::Unk7F00A0E4()
+void AInputManager2::RemoveAllInGameControllers()
 {
     m_aUnk14.Clear();
 }
@@ -110,7 +110,7 @@ TINT AInputManager2::GetNumPads()
     return iCount;
 }
 
-TINT AInputManager2::Unk7F00A198()
+TINT AInputManager2::GetConnectedDeviceCount()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++) {
@@ -120,7 +120,7 @@ TINT AInputManager2::Unk7F00A198()
     return iCount;
 }
 
-TBOOL AInputManager2::Unk7F00A1D8(TINT a_iAction, ActionMap *a_pActions, void *a_pController)
+TBOOL AInputManager2::GetButtonDown(TINT a_iAction, ActionMap *a_pActions, void *a_pController)
 {
     ActionMap::Iterator it = a_pActions->Find(a_iAction);
     if (it != a_pActions->End()) {
@@ -137,12 +137,12 @@ TBOOL AInputManager2::Unk7F00A1D8(TINT a_iAction, ActionMap *a_pActions, void *a
     return TFALSE;
 }
 
-void AInputManager2::Unk7F00A374(TINT a_iUnk)
+void AInputManager2::SetContext(TINT a_iUnk)
 {
     m_iUnk134 = a_iUnk;
 }
 
-TBOOL AInputManager2::Unk7F00A37C(const AInputDeviceHandle *a_pController)
+TBOOL AInputManager2::CheckIfValidDevice(const AInputDeviceHandle *a_pController)
 {
     TBOOL bOnlyOne = m_oUnk138.GetPointer() != TNULL;
     if (!bOnlyOne)
@@ -150,12 +150,12 @@ TBOOL AInputManager2::Unk7F00A37C(const AInputDeviceHandle *a_pController)
     return a_pController->GetPointer() == m_oUnk138.GetPointer();
 }
 
-void AInputManager2::Unk7F00A3B4(TINT a_iValue)
+void AInputManager2::LoadDeviceButtonConfigFromSave(TINT a_iValue)
 {
-    Unk7F00A3E4(a_iValue ? TTRUE : TFALSE);
+    SetDeviceButtonConfig(a_iValue ? TTRUE : TFALSE);
 }
 
-void AInputManager2::Unk7F00A3E4(TINT a_iValue)
+void AInputManager2::SetDeviceButtonConfig(TINT a_iValue)
 {
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8154(a_iValue);
     m_iUnk144 = a_iValue;
@@ -163,23 +163,23 @@ void AInputManager2::Unk7F00A3E4(TINT a_iValue)
         m_aUnk148[i] = a_iValue;
 }
 
-void AInputManager2::Unk7F00A444(TINT a_iIndex, TINT a_iValue)
+void AInputManager2::SetPerDeviceButtonConfig(TINT a_iIndex, TINT a_iValue)
 {
     m_aUnk148[a_iIndex] = a_iValue;
 }
 
-TINT AInputManager2::Unk7F00A454(TINT a_iIndex)
+TINT AInputManager2::GetPerDeviceButtonConfig(TINT a_iIndex)
 {
     return m_aUnk148[a_iIndex];
 }
 
-void AInputManager2::Unk7F00A464()
+void AInputManager2::ResetPerDeviceButtonConfig()
 {
     for (TINT i = 0; i < NUM_CONTROLLERS; i++)
         m_aUnk148[i] = m_iUnk144;
 }
 
-AInputDeviceHandle *AInputManager2::Unk7F00A484(void *a_pDevice)
+AInputDeviceHandle *AInputManager2::GetDeviceHandle(void *a_pDevice)
 {
     AInputDeviceHandle *pController = m_aUnk4;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++, pController++) {

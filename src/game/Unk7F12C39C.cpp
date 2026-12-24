@@ -13,7 +13,7 @@ APropTurretBase::APropTurretBase(const TCHAR *a_szModelName)
     : m_szModelName(TNULL), m_vTurretPosition(TVector4::VEC_ZERO)
 {
     m_szModelName = a_szModelName;
-    Unk7F0CBFA4();
+    CreateModelComponent();
 }
 
 TVector4 &APropTurretBase::GetTurretPosition()

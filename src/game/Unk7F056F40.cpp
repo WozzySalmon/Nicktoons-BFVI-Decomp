@@ -35,7 +35,7 @@ void AFrontEndNewGameSave::OnRemoval()
     }
 }
 
-TBOOL AFrontEndNewGameSave::Unk7F045AFC()
+TBOOL AFrontEndNewGameSave::WasControllerRemoved()
 {
     return AAutosaveManager::GetSingleton()->m_iUnk35C != 0;
 }

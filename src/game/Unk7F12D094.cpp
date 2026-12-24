@@ -53,11 +53,11 @@ void APropWindZone::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
     TINT iType;
-    a_pProperties->Unk7F0C8D90(&iType, "Type");
+    a_pProperties->GetValue(&iType, "Type");
     m_iType = iType;
     a_pProperties->Unk7F0C8EF8(&m_bWindOn, "WindOn");
-    a_pProperties->Unk7F0C8E44(&m_fOnDuration, "OnDuration");
-    a_pProperties->Unk7F0C8E44(&m_fOffDuration, "OffDuration");
+    a_pProperties->GetValue(&m_fOnDuration, "OnDuration");
+    a_pProperties->GetValue(&m_fOffDuration, "OffDuration");
 }
 
 void APropWindZone::PostCreate()
@@ -97,7 +97,7 @@ void APropWindZone::Tick(TFLOAT a_fDeltaTime)
         if (m_fTimer <= 0.0f) {
             m_bBlowing ^= 1;
             m_fTimer = m_bBlowing ? m_fOnDuration : m_fOffDuration;
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
         }
     }
     if (!m_oVictims.IsEmpty()) {
@@ -130,7 +130,7 @@ void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 TVector4 vForward;
                 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
                 TVector4 vPlayer = a_pCaller->GetPosition() - GetBasePosition();
-                oWind.m_bAtEnd = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD).Unk7F299154(vPlayer) > GetHalfSize().z - 1.0f;
+                oWind.m_bAtEnd = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD).DotProduct3(vPlayer) > GetHalfSize().z - 1.0f;
                 AEntityIOPacket oPacket(26, pWind);
                 a_pCaller->HandleEntityIO(this, oPacket);
             } else if (a_pCaller->IsFlagged(0x20)) {
@@ -151,7 +151,7 @@ void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
 void APropWindZone::SetWindOn(TBOOL a_bOn)
 {
     if (m_bWindOn != a_bOn) {
-        Unk7F0CBAC4(this);
+        TriggerAllTargets(this);
         m_bWindOn = a_bOn;
     }
     if (m_bWindOn) {

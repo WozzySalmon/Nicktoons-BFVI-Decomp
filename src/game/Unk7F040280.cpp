@@ -287,7 +287,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pModel->Update(a_fDeltaTime);
         m_pModel->Unk7F027038(0xD68EE2FF);
         m_pModel->Unk7F027010(TTRUE);
-        TMatrix44 oMatrix = lbl_80135134->Unk7F029DBC()->GetMatrix();
+        TMatrix44 oMatrix = lbl_80135134->GetCurrentCamera()->GetMatrix();
         oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * s_fModelDistance;
         m_pModel->SetMatrix(oMatrix);
         if (m_eState <= STATE_CreateEntities) {
@@ -389,8 +389,8 @@ void ALoadLevelState::OnInsertion()
 void ALoadLevelState::OnRemoval()
 {
     TUnk7F072E50::ms_pSingleton->m_bShown = TFALSE;
-    lbl_80135134->Unk7F029DBC()->Unk7F029BF0(TFALSE);
-    lbl_80135134->Unk7F029DD0(ACameraManager::CAMERA_Game);
+    lbl_80135134->GetCurrentCamera()->Unk7F029BF0(TFALSE);
+    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         TUnkStateMgr::ms_pSingleton->PushState(pState);
@@ -493,7 +493,7 @@ void ALoadLevelState::CreatePicture()
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    m_oPicture.Unk7F18DC94(fWidth, fHeight);
+    m_oPicture.Create(fWidth, fHeight);
     TFLOAT fTextAlpha = 0.0f;
     m_oPicture.SetColour(0xFF);
     m_oPicture.SetAlpha(1.0f);
@@ -515,7 +515,7 @@ void ALoadLevelState::GetPictureName(TCHAR *a_szOut)
 void ALoadLevelState::CreateTexts()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TINT iName, iHint;
     GetTexts(iName, iHint);
     m_oName.SetAnchors(7, 7);
@@ -549,9 +549,9 @@ void ALoadLevelState::CreateModel()
     m_pModel->m_uiUnk5C |= 0xC00;
     PlayAnimation("load");
     ACameraManager *pCameras = lbl_80135134;
-    pCameras->Unk7F029DD0(ACameraManager::CAMERA_Free);
-    pCameras->Unk7F029DBC()->Unk7F029BF0(TTRUE);
-    pCameras->Unk7F029DBC()->LookAt(TVector4(-3.5f, -1.5f, -4.0f, 1.0f), TVector4(-2.0f, -1.5f, 0.0f, 1.0f));
+    pCameras->SetCurrentCamera(ACameraManager::CAMERA_Free);
+    pCameras->GetCurrentCamera()->Unk7F029BF0(TTRUE);
+    pCameras->GetCurrentCamera()->LookAt(TVector4(-3.5f, -1.5f, -4.0f, 1.0f), TVector4(-2.0f, -1.5f, 0.0f, 1.0f));
     SetState(STATE_LoadModels);
 }
 

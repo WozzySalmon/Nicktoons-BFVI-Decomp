@@ -71,11 +71,11 @@ void APropFX::ProcessParams(AEntityParams *a_pProperties)
         m_uiState |= STATE_ON;
 
     const TCHAR *szEffect;
-    a_pProperties->Unk7F0C91C0(&szEffect, "EffectName");
+    a_pProperties->GetString(&szEffect, "EffectName");
     m_oEffect.Initialize(szEffect);
 
     const TCHAR *szSound = TNULL;
-    a_pProperties->Unk7F0C910C(&szSound, "FXSoundID");
+    a_pProperties->GetValue(&szSound, "FXSoundID");
     if (TStringManager::String8Length(szSound) != 0)
         m_iSoundID = fn_7F0158A8(szSound);
 }

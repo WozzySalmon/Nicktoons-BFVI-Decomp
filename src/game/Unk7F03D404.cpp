@@ -94,7 +94,7 @@ void AConfirmLoadLevelState::OnDeactivate()
     ABaseMenuState::OnDeactivate();
 }
 
-inline TBOOL AConfirmLoadLevelState::Unk7F045AFC()
+inline TBOOL AConfirmLoadLevelState::WasControllerRemoved()
 {
     return TTRUE;
 }

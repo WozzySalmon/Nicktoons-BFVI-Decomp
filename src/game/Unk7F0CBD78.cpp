@@ -31,9 +31,9 @@ AVisibleEntity::~AVisibleEntity()
 void AVisibleEntity::Create()
 {
     ABaseEntity::Create();
-    Unk7F0CBFA4();
+    CreateModelComponent();
     Unk7F0CBF2C();
-    Unk7F0CC010();
+    CreateStateComponent();
     Unk7F0CC058();
 }
 
@@ -43,12 +43,12 @@ void AVisibleEntity::Unk7F0CBF2C()
     m_pUnk94 = new AEntityPoseController(this, pPoses);
 }
 
-void AVisibleEntity::Unk7F0CBFA4()
+void AVisibleEntity::CreateModelComponent()
 {
     m_pModelComponent = new AEntityModelComponent(this, GetModelName());
 }
 
-void AVisibleEntity::Unk7F0CC010()
+void AVisibleEntity::CreateStateComponent()
 {
     m_pUnk98 = new AEntityStateComponent(this);
 }

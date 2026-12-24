@@ -21,8 +21,8 @@ public:
 
 class TUnkCameraManager {
 public:
-    void Unk7F029DD0(TINT a_iIndex) __asm__("Unk7F029DD0__14ACameraManageri");
-    AScriptedCamera *Unk7F029DBC() __asm__("Unk7F029DBC__14ACameraManager");
+    void SetCurrentCamera(TINT a_iIndex) __asm__("SetCurrentCamera__14ACameraManageri");
+    AScriptedCamera *GetCurrentCamera() __asm__("GetCurrentCamera__14ACameraManager");
 
     TUINT8 m_aUnk[0xC];
     AScriptedCamera *m_pCamera;
@@ -64,7 +64,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    if ((lbl_80135098->Unk7F00A960(0x20) == 1 && !TUnkStateMgr::ms_pSingleton->IsFading()) ||
+    if ((lbl_80135098->GetButtonDown(0x20) == 1 && !TUnkStateMgr::ms_pSingleton->IsFading()) ||
         (m_iState != 1 && m_iUnk3C == 1)) {
         lbl_80135134->m_pCamera->StopAnimation();
         TUnkStateMgr::ms_pSingleton->FadeOut(1.0f);
@@ -72,7 +72,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk3C = 0;
     }
 
-    lbl_8013552C->Unk7F0C54F4(a_fDeltaTime, 0);
+    lbl_8013552C->Tick(a_fDeltaTime, 0);
     lbl_8013558C->Unk7F10E558(a_fDeltaTime);
     AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
     AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
@@ -86,11 +86,11 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AFlythroughState::OnInsertion()
 {
-    lbl_80135134->Unk7F029DD0(1);
-    lbl_80135134->Unk7F029DBC()->PlayAnimation(m_oAnimation.m_pBuffer);
+    lbl_80135134->SetCurrentCamera(1);
+    lbl_80135134->GetCurrentCamera()->PlayAnimation(m_oAnimation.m_pBuffer);
     TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
     AEnemyManager::ms_pSingleton->PauseForCutscene(1);
-    lbl_80135098->Unk7F00A374(3);
+    lbl_80135098->SetContext(3);
     Unk7F18C6E4(lbl_80135764 & ~1);
     TUnkStateMgr::ms_pSingleton->ShowBars(1, 0.0f);
     AGameState::OnInsertion();
@@ -98,9 +98,9 @@ void AFlythroughState::OnInsertion()
 
 void AFlythroughState::OnRemoval()
 {
-    lbl_80135134->Unk7F029DD0(0);
+    lbl_80135134->SetCurrentCamera(0);
     AEnemyManager::ms_pSingleton->PauseForCutscene(0);
-    lbl_80135098->Unk7F00A374(2);
+    lbl_80135098->SetContext(2);
     Unk7F18C6E4(lbl_80135764 | 1);
     TUnkStateMgr::ms_pSingleton->ShowBars(0, 0.0f);
     TUnkStateMgr::ms_pSingleton->FadeIn(0.5f);

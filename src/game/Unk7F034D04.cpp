@@ -90,14 +90,14 @@ void ASpriteShader::SetTransform(const TMatrix44 &a_rcTransform)
     m_mTransform = a_rcTransform;
 }
 
-void ASpriteShader::Unk7F0351D8(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+void ASpriteShader::RenderTriangle(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
                                 const TVector2 &a_rUV2, const TVector2 &a_rPos3, const TVector2 &a_rUV3, TFLOAT a_fZ)
 {
-    Unk7F035254(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_rPos3.x, a_rPos3.y, a_fZ, a_rUV1.x, a_rUV1.y,
+    RenderTriangle(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_rPos3.x, a_rPos3.y, a_fZ, a_rUV1.x, a_rUV1.y,
                 a_rUV2.x, a_rUV2.y, a_rUV3.x, a_rUV3.y);
 }
 
-void ASpriteShader::Unk7F035254(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2,
+void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2,
                                 const TFLOAT a_fX3, const TFLOAT a_fY3, const TFLOAT a_fZ, const TFLOAT a_fU1,
                                 const TFLOAT a_fV1, const TFLOAT a_fU2, const TFLOAT a_fV2, const TFLOAT a_fU3,
                                 const TFLOAT a_fV3)
@@ -166,13 +166,13 @@ void ASpriteShader::Unk7F035254(const TFLOAT a_fX1, const TFLOAT a_fY1, const TF
     fn_8003E718(1, 3, 0);
 }
 
-void ASpriteShader::Unk7F03559C(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+void ASpriteShader::RenderRectangle(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
                                 const TVector2 &a_rUV2, TFLOAT a_fZ)
 {
-    Unk7F0355F8(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x, a_rUV2.y);
+    RenderRectangle(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x, a_rUV2.y);
 }
 
-void ASpriteShader::Unk7F0355F8(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ,
+void ASpriteShader::RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ,
                                 TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
 {
     TUnk30 oModelView;
@@ -245,7 +245,7 @@ void ASpriteShader::Unk7F0355F8(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
     fn_8003E74C(1);
 }
 
-void ASpriteShader::Unk7F0359E0(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
+void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
 {
     TUnk30 oModelView;
     TMatrix44 oTransform;
@@ -312,23 +312,23 @@ void ASpriteShader::Unk7F0359E0(const TVector2 *a_pPositions, const TVector2 *a_
     fn_8003E74C(1);
 }
 
-void ASpriteShader::Unk7F035D00(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ)
+void ASpriteShader::RenderLine(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ)
 {
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pLineMaterial);
-    Unk7F036010(a_rFrom.x, a_rFrom.y, a_rTo.x, a_rTo.y, a_fZ);
+    RenderLineImpl(a_rFrom.x, a_rFrom.y, a_rTo.x, a_rTo.y, a_fZ);
     SetMaterial(pOldMaterial);
 }
 
-void ASpriteShader::Unk7F035D94(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
+void ASpriteShader::RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
 {
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pLineMaterial);
-    Unk7F036010(a_fX1, a_fY1, a_fX2, a_fY2, a_fZ);
+    RenderLineImpl(a_fX1, a_fY1, a_fX2, a_fY2, a_fZ);
     SetMaterial(pOldMaterial);
 }
 
-void ASpriteShader::Unk7F035E50(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
+void ASpriteShader::RenderOutlineRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
 {
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pLineMaterial);
@@ -336,22 +336,22 @@ void ASpriteShader::Unk7F035E50(const TVector2 &a_rMin, const TVector2 &a_rMax, 
     TFLOAT fMinY = a_rMin.y;
     TFLOAT fMaxX = a_rMax.x;
     TFLOAT fMaxY = a_rMax.y;
-    Unk7F036010(fMinX, fMinY, fMaxX, fMinY, a_fZ);
-    Unk7F036010(fMaxX, fMinY, fMaxX, fMaxY, a_fZ);
-    Unk7F036010(fMaxX, fMaxY, fMinX, fMaxY, a_fZ);
-    Unk7F036010(fMinX, fMaxY, fMinX, fMinY, a_fZ);
+    RenderLineImpl(fMinX, fMinY, fMaxX, fMinY, a_fZ);
+    RenderLineImpl(fMaxX, fMinY, fMaxX, fMaxY, a_fZ);
+    RenderLineImpl(fMaxX, fMaxY, fMinX, fMaxY, a_fZ);
+    RenderLineImpl(fMinX, fMaxY, fMinX, fMinY, a_fZ);
     SetMaterial(pOldMaterial);
 }
 
-void ASpriteShader::Unk7F035F68(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
+void ASpriteShader::RenderFilledRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
 {
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pFillMaterial);
-    Unk7F03559C(a_rMin, lbl_80136360[0], a_rMax, lbl_80136360[0], a_fZ);
+    RenderRectangle(a_rMin, lbl_80136360[0], a_rMax, lbl_80136360[0], a_fZ);
     SetMaterial(pOldMaterial);
 }
 
-void ASpriteShader::Unk7F036010(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
+void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
 {
     TUnk30 oModelView;
     TMatrix44 oTransform;

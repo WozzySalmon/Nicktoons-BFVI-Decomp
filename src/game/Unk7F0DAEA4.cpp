@@ -104,11 +104,11 @@ TBOOL ASandGruntMelee::UpdateAttackState(TFLOAT a_fDeltaTime)
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         // fall through
     case STATE_Attack:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     default:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     }
 }
 

@@ -138,7 +138,7 @@ TBOOL ASandGruntMissile::UpdateIdleState(TFLOAT a_fDeltaTime)
                 SetState(iState);
             }
         }
-    } else if (Unk7F0C21CC()) {
+    } else if (HasStateTimedOut()) {
         m_fUnk174 = 0.2f;
         SetState(STATE_Idle);
     }
@@ -155,11 +155,11 @@ TBOOL ASandGruntMissile::UpdateAttackState(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_AttackStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         break;
     case STATE_Attack:
-        bResult = Unk7F0C21CC();
+        bResult = HasStateTimedOut();
         break;
     default:
         bResult = TTRUE;
@@ -181,11 +181,11 @@ TBOOL ASandGruntMissile::UpdateReloadState(TFLOAT a_fDeltaTime)
     TBOOL bResult = TFALSE;
     switch (m_iUnk0C) {
     case STATE_ReloadStart:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(m_iUnk0C + 1);
         break;
     case STATE_Reload:
-        bResult = Unk7F0C21CC();
+        bResult = HasStateTimedOut();
         break;
     default:
         bResult = TTRUE;

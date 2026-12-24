@@ -46,7 +46,7 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE
     ms_pSingleton = this;
     fn_8003295C();
 
-    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextWidth = fWidth * 0.9f;

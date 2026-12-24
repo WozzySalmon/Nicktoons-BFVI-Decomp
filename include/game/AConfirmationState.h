@@ -14,7 +14,7 @@ public:
     AConfirmationState(const TWCHAR *a_pQuestion, const TWCHAR *a_pYes, const TWCHAR *a_pNo, TINT *a_pAnswer, TBOOL a_bInGame);
     virtual ~AConfirmationState();
 
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual void OnInsertion();
     virtual void OnRemoval();
     virtual void OnActivate();

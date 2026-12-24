@@ -98,20 +98,20 @@ APropHUBBuilding::~APropHUBBuilding() {}
 
 void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->Unk7F0C91C0(&m_szUpgradedMesh, "Mesh2");
-    a_pProperties->Unk7F0C91C0(&m_aszEvents[0], "GameEvent1");
-    a_pProperties->Unk7F0C91C0(&m_aszEvents[1], "GameEvent2");
-    a_pProperties->Unk7F0C91C0(&m_aszEvents[2], "GameEvent3");
-    a_pProperties->Unk7F0C91C0(&m_aszEvents[3], "GameEvent4");
-    a_pProperties->Unk7F0C91C0(&m_szLevelDependency, "LevelCompleteDependency");
-    a_pProperties->Unk7F0C908C(&m_iInteractionType, "InteractionType");
-    a_pProperties->Unk7F0C90AC(&m_fInteractionRadius, "InteractionRadius");
+    a_pProperties->GetString(&m_szUpgradedMesh, "Mesh2");
+    a_pProperties->GetString(&m_aszEvents[0], "GameEvent1");
+    a_pProperties->GetString(&m_aszEvents[1], "GameEvent2");
+    a_pProperties->GetString(&m_aszEvents[2], "GameEvent3");
+    a_pProperties->GetString(&m_aszEvents[3], "GameEvent4");
+    a_pProperties->GetString(&m_szLevelDependency, "LevelCompleteDependency");
+    a_pProperties->GetInt(&m_iInteractionType, "InteractionType");
+    a_pProperties->GetFloat(&m_fInteractionRadius, "InteractionRadius");
     const TCHAR *szID;
-    if (a_pProperties->Unk7F0C910C(&szID, "DescriptionID")) {
+    if (a_pProperties->GetValue(&szID, "DescriptionID")) {
         m_iDescription = TUnk7F087668::ms_pSingleton->GetStringID(szID);
         m_iDescription = TMath::Max(0, m_iDescription);
     }
-    if (a_pProperties->Unk7F0C910C(&szID, "UpgradedDescriptionID")) {
+    if (a_pProperties->GetValue(&szID, "UpgradedDescriptionID")) {
         m_iUpgradedDescription = TUnk7F087668::ms_pSingleton->GetStringID(szID);
         m_iUpgradedDescription = TMath::Max(1, m_iUpgradedDescription);
     }

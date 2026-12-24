@@ -27,12 +27,12 @@ TUnk7F0785C0::TUnk7F0785C0()
     m_iUnk50 = 1;
 
     m_pArrow = new T2GUIPolygon();
-    m_pArrow->Unk7F18DA20(4);
+    m_pArrow->CreateBuffers(4);
     AddChildTail(m_pArrow);
     SetArrowColour(0xFFFFFFFF);
 
     m_pIcon = new T2GUIRectangle();
-    m_pIcon->Unk7F18DC94(0.0f, 0.0f);
+    m_pIcon->Create(0.0f, 0.0f);
     m_pIcon->SetColour(0xFFFFFFFF);
     AddChildTail(m_pIcon);
 
@@ -41,7 +41,7 @@ TUnk7F0785C0::TUnk7F0785C0()
     SetDimensions(vSize.y, vSize.y);
     SetAnchors(0, 4);
     UpdateShape(0.0f);
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(this);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(this);
     ShowPictures(TFALSE);
     Hide();
 }
@@ -71,8 +71,8 @@ void TUnk7F0785C0::SetIcon(const TCHAR *a_szName)
     pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     m_fIconWidth = (pSection->m_iRight - pSection->m_iLeft) * 0.6f;
     m_fIconHeight = (pSection->m_iBottom - pSection->m_iTop) * 0.6f;
-    m_pIcon->Unk7F18DC94(m_fIconWidth, m_fIconHeight);
-    m_pIcon->Unk7F18DCA0(pSection, TFALSE);
+    m_pIcon->Create(m_fIconWidth, m_fIconHeight);
+    m_pIcon->SetMaterial(pSection, TFALSE);
 }
 
 void TUnk7F0785C0::SetOwner(APlayerEntity *a_pOwner)
@@ -158,7 +158,7 @@ void TUnk7F0785C0::UpdatePosition()
     }
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)pDisplay->m_iWidth;
     TFLOAT fScaleY = fHeight / (TFLOAT)pDisplay->m_iHeight;
     vScreen.x *= fScaleX;

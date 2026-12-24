@@ -92,7 +92,7 @@ void AProjectileSavageCabbage::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -110,7 +110,7 @@ void AProjectileSavageCabbage::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -135,7 +135,7 @@ void AProjectileSavageCabbage::UpdateShadow()
             TUnk7F0909E0 oFunctor;
             TUnk7F081930Items oHits;
             TFLOAT fDistance = 30.0f;
-            ACollisionObject *pGround = ACollisionManager2::GetSingleton()->Unk7F07C9F4(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
+            ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
                                                                              &oHits, TNULL, &oFunctor, 0, -0xB1, 4);
             if (!PlaceShadow(pGround, fDistance))
                 m_pShadow->SetVisible(TFALSE);

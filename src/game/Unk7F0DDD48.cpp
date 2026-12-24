@@ -36,7 +36,7 @@ void ATurfMonster::PostCreate()
     APropPlatform::PostCreate();
     SetBBox(*GetData()->m_pvHalfSize);
     m_iPlatformNode = GetModelComponent()->m_pModelInstance->GetNode("ch_PlatformLocator");
-    Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
+    AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
 void ATurfMonster::Tick(TFLOAT a_fDeltaTime)
@@ -49,7 +49,7 @@ void ATurfMonster::Tick(TFLOAT a_fDeltaTime)
 void ATurfMonster::HitEntities()
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetData()->m_fHitRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), GetData()->m_fHitRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20) || pEntity->IsFlagged(0x10000)) {

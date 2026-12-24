@@ -61,7 +61,7 @@ class ASoundDebugState : public AGameState {
 public:
     ASoundDebugState();
     virtual ~ASoundDebugState();
-    virtual TBOOL Unk7F045AFC() { return TTRUE; }
+    virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();

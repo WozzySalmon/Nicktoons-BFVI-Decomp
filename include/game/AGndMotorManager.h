@@ -9,7 +9,7 @@
 // ask for it gets a turn each frame. Code in game/Unk7F0C91E0.cpp.
 class AGndMotorManager : public TUnkSingletonBase<AGndMotorManager> {
 public:
-    AGndMotorManager() __asm__("fn_7F0C91E0");
+    AGndMotorManager();
     ~AGndMotorManager();
 
     void Add(AGndMotorComponent *a_pMotor);

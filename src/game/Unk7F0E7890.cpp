@@ -28,7 +28,7 @@ void AEnemyWrapper::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
     TINT iType;
-    a_pProperties->Unk7F0C8D90(&iType, "EnemyType");
+    a_pProperties->GetValue(&iType, "EnemyType");
     m_iEnemyType = iType;
     a_pProperties->Unk7F0C8EF8(&m_bStartHidden, "StartHidden");
     if (a_pProperties->m_iPairCount > 0) {

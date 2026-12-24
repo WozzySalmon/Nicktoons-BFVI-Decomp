@@ -60,8 +60,8 @@ void AInGamePauseState::OnInsertion()
         m_oUnk2C.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
-    m_oInput.Unk7F00976C(6, TFALSE, -1.0f);
-    m_oInput.Unk7F008E50(0.0f);
+    m_oInput.AddMapping(6, TFALSE, -1.0f);
+    m_oInput.Update(0.0f);
     StartFades();
 
     // The pictures of what is found in the level, and a hint.
@@ -78,7 +78,7 @@ void AInGamePauseState::OnInsertion()
         m_oLeft.SetAnchors(3, 3);
         m_oRight.SetAnchors(0, 2);
         TFLOAT fScreenWidth, fScreenHeight;
-        AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+        AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
         m_oLeft.m_oTransform.SetTranslation(pData->m_fUnk86C, 0.0f);
         m_oRight.m_oTransform.SetTranslation(fScreenWidth - pData->m_fUnk86C * 2.0f, 0.0f);
 
@@ -91,10 +91,10 @@ void AInGamePauseState::OnInsertion()
             T2GUITextureSection *pNotFound = T2GUITextureSectionManager::GetTextureSection(strNotFound.GetBuffer());
             m_aFinds[i].SetAlpha(0.0f);
             if (!pGame->IsFound(oFinds.At(i))) {
-                m_aFinds[i].Unk7F18DCA0(pNotFound, TTRUE);
+                m_aFinds[i].SetMaterial(pNotFound, TTRUE);
                 m_oFade.AddElement(&m_aFinds[i]);
             } else {
-                m_aFinds[i].Unk7F18DCA0(pFound, TTRUE);
+                m_aFinds[i].SetMaterial(pFound, TTRUE);
                 m_oFade.AddElement(&m_aFinds[i]);
             }
         }
@@ -194,7 +194,7 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
             else
                 AddBelow(&m_aFinds[i], &m_oRight);
         }
-        T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
         pRoot->AddChildTail(&m_oHint);
         pRoot->AddChildTail(&m_oLeft);
         m_oLeft.AddChildTail(&m_oRight);
@@ -207,8 +207,8 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk1BC4.Update(a_fDeltaTime);
         m_oFade.Update(a_fDeltaTime);
     }
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(6) == 1) {
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(6) == 1) {
         lbl_801352C8->m_iUnk494 = 0;
         return TTRUE;
     }

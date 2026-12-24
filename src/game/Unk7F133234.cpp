@@ -46,10 +46,10 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     const TCHAR *szText;
-    a_pProperties->Unk7F0C910C(&szText, "TextID");
+    a_pProperties->GetValue(&szText, "TextID");
     m_iText = TUnk7F087668::ms_pSingleton->GetStringID(szText);
     const TCHAR *szVoice;
-    a_pProperties->Unk7F0C910C(&szVoice, "VO_ID");
+    a_pProperties->GetValue(&szVoice, "VO_ID");
     m_iVoice = fn_7F016020()->Unk7F0156F0(szVoice);
     m_iAnimSpawn = Unk7F0CB0E4("anim_spawn");
     m_iAnimIdle = Unk7F0CB0E4("anim_idle");
@@ -58,23 +58,23 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     if (m_bStartHidden)
         Hide();
     else
-        Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
     a_pProperties->Unk7F0C8EF8(&m_bDestroyAfterHint, "DestroyAfterHint");
     if (m_bDestroyAfterHint) {
         m_iAnimDestroy = Unk7F0CB0E4("anim_destroy");
-        a_pProperties->Unk7F0C8E44(&m_fDestroyDelay, "DestroyDelay");
+        a_pProperties->GetValue(&m_fDestroyDelay, "DestroyDelay");
     }
-    a_pProperties->Unk7F0C910C(&m_szLevelComplete, "LevelCompleteDependency");
-    a_pProperties->Unk7F0C910C(&m_szLevelEnd, "LevelEndDependency");
+    a_pProperties->GetValue(&m_szLevelComplete, "LevelCompleteDependency");
+    a_pProperties->GetValue(&m_szLevelEnd, "LevelEndDependency");
     TINT iIconType;
-    a_pProperties->Unk7F0C8D90(&iIconType, "IconType");
+    a_pProperties->GetValue(&iIconType, "IconType");
     if (iIconType == 0)
         m_iIconType = -1;
     else
         m_iIconType = iIconType;
     a_pProperties->Unk7F0C8EF8(&m_bCanShowInteractIcon, "CanShowInteractIcon");
     const TCHAR *szQuestion;
-    a_pProperties->Unk7F0C910C(&szQuestion, "ConfirmationDialogLocaleID");
+    a_pProperties->GetValue(&szQuestion, "ConfirmationDialogLocaleID");
     if (TStringManager::String8Length(szQuestion) != 0)
         m_iQuestion = TUnk7F087668::ms_pSingleton->GetStringID(szQuestion);
 }
@@ -113,7 +113,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
     } else if (a_rcPacket.m_iUnk0 == 2) {
         if (fn_7F016020()->Unk7F014E1C(m_iVoice) != 4 && m_iText < 0) {
             // It has nothing to say.
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
         } else if (m_eState != HINTSTATE_Hint) {
             StartHint();
             m_pFlags->m_uFlags &= ~0x4000;
@@ -123,7 +123,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
         SetVisible(TTRUE);
         Unk7F0C2134(1);
         m_eState = HINTSTATE_Spawn;
-        Unk7F0CB134(m_iAnimSpawn, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iAnimSpawn, 0.0f, 0.15f, 1.0f, 1.0f);
         m_pFlags->m_uFlags &= ~0x4000;
     }
 }
@@ -139,7 +139,7 @@ void APropHint::StartHint()
         if (m_iVoice == 720)
             m_fVoiceTime += 0.5f;
     }
-    Unk7F0CB134(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
+    AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
     m_eState = HINTSTATE_Hint;
     if (m_pUnk74)
         Unk7F0C22DC();
@@ -152,7 +152,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
         g_oTheApp.SetPaused(0);
         m_bAsking = TFALSE;
         if (m_iAnswer == 1) {
-            ATriggerUtil::Unk7F0CBAC4(this);
+            ATriggerUtil::TriggerAllTargets(this);
             return;
         }
     }
@@ -164,9 +164,9 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
         if ((ASimpleVOManager::ms_pSingleton->m_iState == ASimpleVOManager::STATE_LOADING || ASimpleVOManager::ms_pSingleton->IsPlaying()) &&
             m_fVoiceTime > 0.0f) {
             if (Unk7F0CB23C(m_iAnimInteract))
-                Unk7F0CB134(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
+                AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
         } else if (Unk7F0CB23C(m_iAnimInteract) || (m_iVoice != -1 && m_fVoiceTime <= 0.0f)) {
-            Unk7F0CBAC4(this);
+            TriggerAllTargets(this);
             Unk7F0CB2E0();
             if (m_bDestroyAfterHint) {
                 m_eState = HINTSTATE_Wait;
@@ -174,13 +174,13 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
             } else {
                 m_eState = HINTSTATE_Idle;
             }
-            Unk7F0CB134(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
         }
     } else if (m_eState == HINTSTATE_Wait) {
         m_fDestroyTimer -= a_fDeltaTime;
         if (m_fDestroyTimer < 0.0f) {
             m_eState = HINTSTATE_Destroy;
-            Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         }
     } else if (m_eState == HINTSTATE_Destroy) {
         if (Unk7F0CB23C(m_iAnimDestroy))
@@ -191,7 +191,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
         m_pIcon = TNULL;
     }
     if (IsFlagged(4))
-        m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
     ShowInteractIcon(m_bCanShowInteractIcon == TTRUE && (GetFlags() & 0xE00) == 0x800 && IsFlagged(4));
     Unk7F134088();
 }
@@ -241,10 +241,10 @@ void APropHint::ShowInteractIcon(TBOOL a_bShow)
     }
 }
 
-void APropHint::Unk7F0CBAC4(ABaseEntity *a_pEntity)
+void APropHint::TriggerAllTargets(ABaseEntity *a_pEntity)
 {
     if (m_iQuestion < 0) {
-        ATriggerUtil::Unk7F0CBAC4(a_pEntity);
+        ATriggerUtil::TriggerAllTargets(a_pEntity);
     } else {
         g_oTheApp.SetPaused(1);
         TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),

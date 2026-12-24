@@ -35,7 +35,7 @@ TUnk7F06CE24::~TUnk7F06CE24()
 
 void TUnk7F06CE24::Tick(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
+    m_oInput.Update(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
     T2GUIElement::Tick(a_fDeltaTime);
 }
@@ -171,7 +171,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     }
     AddChildTail(&m_oContent);
     SetDimensions(fWidth + pData->m_fUnk64C, fHeight + pData->m_fUnk650);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
 }
 
 void TUnk7F06CE24::SetEnabled(TBOOL a_bEnabled)
@@ -280,5 +280,5 @@ T2GUITextureSection *TUnk7F06CE24::GetLevelSection(TINT a_iLevel)
 
 TBOOL TUnk7F06CE24::IsPressed()
 {
-    return m_oScale.IsFinished() ? TFALSE : m_oInput.Unk7F0097D0(1);
+    return m_oScale.IsFinished() ? TFALSE : m_oInput.IsJustDown(1);
 }

@@ -34,12 +34,12 @@ void ACameraManager::Update(TFLOAT a_fDeltaTime)
     m_apCameras[m_iUnk04]->Update(a_fDeltaTime);
 }
 
-ACamera *ACameraManager::Unk7F029DBC()
+ACamera *ACameraManager::GetCurrentCamera()
 {
     return m_apCameras[m_iUnk04];
 }
 
-void ACameraManager::Unk7F029DD0(TINT a_iIndex)
+void ACameraManager::SetCurrentCamera(TINT a_iIndex)
 {
     if (m_iUnk04 != a_iIndex) {
         if (a_iIndex == CAMERA_Game) {
@@ -72,9 +72,9 @@ void AFreeCamera::Update(TFLOAT a_fDeltaTime)
     if (!m_bDisabled) {
         AInputManager2 *pInput = lbl_80135098;
         TVector2 vTurn;
-        pInput->Unk7F00A854(&vTurn, &GetController());
+        pInput->GetCameraAimAxis(&vTurn, &GetController());
         TVector2 vMove;
-        pInput->Unk7F00A884(&vMove, &GetController());
+        pInput->GetCameraMoveAxis(&vMove, &GetController());
 
         if (TMath::Abs(vTurn.x) > g_fEpsilon)
             Turn(vTurn.x * a_fDeltaTime);

@@ -90,7 +90,7 @@ ABINKMoviePlayer::ABINKMoviePlayer()
     TUtil::MemSet(m_szMovieName, 0, sizeof(m_szMovieName));
     m_pMemBlock = TMemory::GetSingleton()->CreateMemBlock(0x15E000, "MoviePlayer", TNULL, 0);
     m_pElement = new (g_apPoolBlocks[0]) TUnk7F0703CC();
-    m_pElement->Unk7F18DC94(640.0f, 480.0f);
+    m_pElement->Create(640.0f, 480.0f);
     m_pElement->SetColour(0xFF);
     m_pElement->SetUnk50(0x10);
 }
@@ -278,7 +278,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
         } else {
             lbl_800AD4F0.m_bUnk54 = TFALSE;
         }
-        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
+        AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pElement);
     }
 
     if (m_iStartFrame != -1) {

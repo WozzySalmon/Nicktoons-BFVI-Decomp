@@ -151,7 +151,7 @@ TBOOL ACollisionObject::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius,
     apVertices[0] = &aCorners[A];                                                                      \
     apVertices[1] = &aCorners[B];                                                                      \
     apVertices[2] = &aCorners[C];                                                                      \
-    oPlane.Unk7F2948EC(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
+    oPlane.Set(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
     if (TMath::SweptSphereVsTriangle(a_rCenter, a_fRadius, a_rDirection, apVertices, fDistance, oPlane, vNormal) && \
         fDistance <= *a_pDistance) {                                                                \
         fNearest = fDistance;                                                                          \
@@ -342,7 +342,7 @@ TBOOL ACollisionObject::Unk7F083EA8(const TVector4 &a_rCenter, TFLOAT a_fRadius,
     apVertices[1] = &aCorners[B];                                                                      \
     apVertices[2] = &aCorners[C];                                                                      \
     fDistance = fNearest;                                                                              \
-    oPlane.Unk7F2948EC(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
+    oPlane.Set(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
     if (TMath::SweptSphereVsTriangle(a_rCenter, a_fRadius, a_rDirection, apVertices, fDistance, oPlane, vNormal) && \
         fDistance <= fNearest) {                                                                       \
         fNearest = fDistance;                                                                          \
@@ -495,7 +495,7 @@ TBOOL ACollisionObject::Unk7F0852FC(const TVector4 &a_rcCenter, const TVector4 &
             fMax = TMath::Max(fMax, fPlace);
         }
 
-        TFLOAT fSpeed = a_rcDirection.Unk7F299154(avAxes[i]);
+        TFLOAT fSpeed = a_rcDirection.DotProduct3(avAxes[i]);
 
 if (fMax < fBoxMin) {
             if (fSpeed <= 0.0f)
@@ -576,7 +576,7 @@ if (fMax < fBoxMin) {
         a_rcMatrix.TransformVector(vSide1);
         a_rcMatrix.TransformVector(vSide2);
         a_rvNormal.CrossProduct(vSide1, vSide2);
-        if (a_rvNormal.Unk7F299154(a_rcDirection) > 0.0f)
+        if (a_rvNormal.DotProduct3(a_rcDirection) > 0.0f)
             a_rvNormal.Negate3(a_rvNormal);
     }
     a_rvNormal.Normalise();

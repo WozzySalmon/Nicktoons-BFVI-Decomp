@@ -404,13 +404,13 @@ void TMatrix44::RotateVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_
 void TMatrix44::TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane)
 {
     RotateVector(a_rOut.AsVector4(), a_rcMatrix, a_rcPlane.AsVector4());
-    a_rOut.m_fDistance = a_rcPlane.m_fDistance + a_rOut.AsVector4().Unk7F299154(a_rcMatrix.GetTranslation());
+    a_rOut.m_fDistance = a_rcPlane.m_fDistance + a_rOut.AsVector4().DotProduct3(a_rcMatrix.GetTranslation());
 }
 
 // OpenToshi's matrix-to-quaternion: the largest diagonal element picks the
 // case. The original has the z case once, reached from both the "y is
 // larger than x" and the "x is larger" tests, so the second test jumps to it.
-void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
+void TMatrix44::MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 {
     TFLOAT fTrace = a_rcMatrix.m_f11 + a_rcMatrix.m_f22 + a_rcMatrix.m_f33;
     if (fTrace > 0.0f) {

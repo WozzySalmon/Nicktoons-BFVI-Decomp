@@ -21,7 +21,7 @@ extern TINT lbl_8013522C __asm__("lbl_8013522C");
 TUnk7F07A048::TUnk7F07A048()
     : m_pOwner(TNULL), m_oElement(48, 1.0f)
 {
-    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oElement);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oElement);
     m_oElement.SetUnk50(1);
     m_oElement.SetAnchors(0, 4);
     Unk7F07A128();
@@ -46,19 +46,19 @@ void TUnk7F07A048::Update(TFLOAT a_fDeltaTime)
     }
     TVector4 vPosition = m_pOwner->GetPosition();
     vPosition.y -= m_pOwner->m_oVec50.y * 2.0f;
-    if (!lbl_80135134->Unk7F029DBC()->IsPointInsideFrustum(vPosition)) {
+    if (!lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(vPosition)) {
         m_oElement.Hide();
         return;
     }
     {
-        TVector4 vCamera = lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation();
+        TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
         TVector4 vDirection = vPosition - vCamera;
         TFLOAT fDistance = vDirection.Magnitude();
         if (!(fDistance > 0.0f))
             return;
         vDirection.Divide(fDistance);
         ACollisionManager2 *pWorld = lbl_80135258;
-        if (pWorld->Unk7F07D228(vCamera, vDirection, fDistance, m_pOwner->GetCollisionObject(), &lbl_80135250->m_oFunctor, 2, -177, 39)) {
+        if (pWorld->CollideRaySolidFast(vCamera, vDirection, fDistance, m_pOwner->GetCollisionObject(), &lbl_80135250->m_oFunctor, 2, -177, 39)) {
             m_oElement.Hide();
             return;
         }

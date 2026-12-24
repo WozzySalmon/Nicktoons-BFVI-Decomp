@@ -109,9 +109,9 @@ void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
         T2GUITextureSection *pFound = T2GUITextureSectionManager::GetTextureSection(szPicture);
         T2GUITextureSection *pNotFound = T2GUITextureSectionManager::GetTextureSection(strNotFound.GetBuffer());
         if (bFound == TTRUE)
-            m_aPlaces[i].Unk7F18DCA0(pFound, TTRUE);
+            m_aPlaces[i].SetMaterial(pFound, TTRUE);
         else
-            m_aPlaces[i].Unk7F18DCA0(pNotFound, TTRUE);
+            m_aPlaces[i].SetMaterial(pNotFound, TTRUE);
         AddRight(&m_aPlaces[i]);
     }
     AddRight(&m_oText2);
@@ -176,11 +176,11 @@ void TUnk7F05C2E8::Init()
         AddChildTail(&m_aTrophies[i]);
     } while (i++ != NUM_TROPHIES - 1);
     SelectTrophy(0, TTRUE);
-    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(2, TFALSE, -1.0f);
+    m_oInput.AddMapping(3, TFALSE, -1.0f);
+    m_oInput.AddMapping(4, TFALSE, -1.0f);
+    m_oInput.AddMapping(5, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
     m_oTime.SetAnchors(1, 1);
     m_oPlaces.SetAnchors(1, 1);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -232,33 +232,33 @@ void TUnk7F05C2E8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
 
 void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(2) == TTRUE) {
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(2) == TTRUE) {
         SelectCurrent(TFALSE);
         m_iRow--;
         TMath::Wrap(m_iRow, 0, NUM_ROWS - 1);
         PlayMoveSound();
         SelectCurrent(TTRUE);
-    } else if (m_oInput.Unk7F0097D0(3) == TTRUE) {
+    } else if (m_oInput.IsJustDown(3) == TTRUE) {
         SelectCurrent(TFALSE);
         m_iRow++;
         TMath::Wrap(m_iRow, 0, NUM_ROWS - 1);
         PlayMoveSound();
         SelectCurrent(TTRUE);
-    } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+    } else if (m_oInput.IsJustDown(4) == TTRUE) {
         SelectCurrent(TFALSE);
         m_iColumn--;
         TMath::Wrap(m_iColumn, 0, NUM_COLUMNS - 1);
         PlayMoveSound();
         SelectCurrent(TTRUE);
-    } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+    } else if (m_oInput.IsJustDown(5) == TTRUE) {
         SelectCurrent(TFALSE);
         m_iColumn++;
         TMath::Wrap(m_iColumn, 0, NUM_COLUMNS - 1);
         PlayMoveSound();
         SelectCurrent(TTRUE);
     }
-    if (m_oInput.Unk7F0097D0(1) == TTRUE) {
+    if (m_oInput.IsJustDown(1) == TTRUE) {
         TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
         if (iTrophy < NUM_LEVELS) {
             if (IsOpen(iTrophy) == TTRUE) {

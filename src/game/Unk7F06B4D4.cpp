@@ -246,7 +246,7 @@ void TUnk7F06B4D4::UpdateInput(TFLOAT a_fDeltaTime)
             m_fDelay -= a_fDeltaTime;
         } else {
             AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-            if (pInput->Unk7F00A960(2) == TTRUE) {
+            if (pInput->GetButtonDown(2) == TTRUE) {
                 TINT iOld = m_iCurrent;
                 TUnk7F07347C *pEntry;
                 do {
@@ -259,7 +259,7 @@ void TUnk7F06B4D4::UpdateInput(TFLOAT a_fDeltaTime)
                     MarkCurrent();
                     PlaySound(SOUND_Move);
                 }
-            } else if (pInput->Unk7F00A960(3) == TTRUE) {
+            } else if (pInput->GetButtonDown(3) == TTRUE) {
                 TINT iOld = m_iCurrent;
                 TUnk7F07347C *pEntry;
                 do {

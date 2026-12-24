@@ -105,7 +105,7 @@ void AModelInstance::Unk7F0267A0(TFLOAT a_fDeltaTime)
         if (m_pUnk54 && m_pUnk54->m_pTable)
             m_pUnk54->Update();
         if (!m_pUnk58->m_oList.IsEmpty())
-            m_pUnk58->Unk7F0250EC();
+            m_pUnk58->TickImp();
     }
     m_pUnk4C->Update(a_fDeltaTime);
 }
@@ -144,7 +144,7 @@ TINT AModelInstance::GetNode(const TCHAR *a_szBone)
     return -1;
 }
 
-void AModelInstance::Unk7F0269EC(TINT a_iNode, TMatrix44 *a_pMatrix)
+void AModelInstance::GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix)
 {
     TSkeletonInstance *pSkeleton = m_pUnk48->m_pSkeleton;
     if (pSkeleton) {
@@ -174,12 +174,12 @@ void AModelInstance::Unk7F026B78()
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     if (m_vFacing.MagnitudeSq() < 0.01f) {
-        TVector4 vRight = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
+        TVector4 vRight = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
         vRight.w = 1.0f;
-        TVector4 vUp = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+        TVector4 vUp = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
         vUp.Negate3();
         vUp.w = 1.0f;
-        TVector4 vForward = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+        TVector4 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
         vRight.Negate3();
         vForward.Negate3();
         vForward.w = 1.0f;
@@ -190,7 +190,7 @@ void AModelInstance::Unk7F026B78()
         SetRow(oMatrix, BASISVECTOR_FORWARD, vForward);
         oMatrix.AsBasisVector4(BASISVECTOR_FORWARD).w = 0.0f;
     } else {
-        TVector4 vCamera = lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation();
+        TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
         TVector4 vDirection = vCamera;
         TVector4 vPosition;
         GetPosition(vPosition);
@@ -199,7 +199,7 @@ void AModelInstance::Unk7F026B78()
         vDirection.z -= vPosition.z;
         vDirection.Normalise();
         if (TMath::Abs(TVector4::DotProduct3(m_vFacing, vDirection)) > 0.99f) {
-            TVector4 vUp = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+            TVector4 vUp = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
             vUp.Negate3();
             vUp.w = 1.0f;
             oMatrix.LookAtDirection(vDirection, vUp);
@@ -320,7 +320,7 @@ TBOOL AModelInstance::Unk7F027668(TUnk7F17BC10 *a_pUnk)
     TTransformObject &rTransform = a_pUnk->m_TransformObject;
     TMatrix44::TransformVector(rvOrigin, rTransform.GetLocalMatrix(), rvOrigin);
     if (oBounding.m_fRadius > 0.0f) {
-        if (!TRenderContext::Unk7F17E3D8(oBounding, pContext->GetWorldPlanes(), 6))
+        if (!TRenderContext::CullSphereToFrustumSimple(oBounding, pContext->GetWorldPlanes(), 6))
             return TFALSE;
     }
     lbl_80135128++;

@@ -137,13 +137,13 @@ void AGndMotorComponent::UpdateTouches(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = fRange;
     EntityContactFunctor oFunctor(&m_oTouched);
     TFLOAT fStep;
-    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->Unk7F07C420(
+    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->CollideSweptAABB(
         vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(),
         &oFunctor, 2, GetEntity()->GetCollisionMask(), 0x27);
     if (pObject)
         m_oTouched.Add(pObject, vNormal, oFunctor.m_szGroup);
     fDistance = fRange;
-    pObject = ACollisionManager2::GetSingleton()->Unk7F07C420(
+    pObject = ACollisionManager2::GetSingleton()->CollideSweptAABB(
         vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_NEGY, fDistance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(),
         &oFunctor, 2, GetEntity()->GetCollisionMask(), 0x27);
     if (pObject)
@@ -215,7 +215,7 @@ TBOOL AGndMotorComponent::FindGroundContact(TFLOAT a_fTolerance, GroundContactIn
     vStart.y = vStart.y + vHalfSize.y - fHeight;
     vHalfSize.y = fHeight;
     TFLOAT fStep;
-    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->Unk7F07C420(
+    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->CollideSweptAABB(
         vStart, vHalfSize, TVector4::VEC_POSY, a_fTolerance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(), &oFunctor, 0,
         GetEntity()->GetCollisionMask(), 4);
     if (pObject) {
@@ -729,7 +729,7 @@ void AGndMotorComponent::ResolveAABBCollisions()
     // touches. OpenToshi has this local here; its type and name are guesses.
     TVector4 vNormal;
     TVector4 vHalfSize = GetEntity()->GetHalfSize();
-    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->Unk7F07C0D8(vPosition, vHalfSize, GetEntity()->GetCollisionObject(), TNULL, 2,
+    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->CollideAABB(vPosition, vHalfSize, GetEntity()->GetCollisionObject(), TNULL, 2,
                                                                      GetEntity()->GetCollisionMask(), 0x27);
     if (pObject && pObject->IsAxisAligned() == TTRUE) {
         ABaseEntity *pOther = (ABaseEntity *)pObject->m_pOwner;
@@ -762,7 +762,7 @@ void AGndMotorComponent::ResolveAABBCollisions()
             TVector4 vNewPosition = vCentre;
             const TVector4 &rHalfSize = GetEntity()->GetHalfSize();
             vNewPosition.y += rHalfSize.y;
-            if (!ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
+            if (!ACollisionManager2::GetSingleton()->CollideAABB(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
                                                           GetEntity()->GetCollisionMask(), 4)) {
                 GetEntity()->SetPosition(vNewPosition);
                 m_iStuckCount = -1;
@@ -812,7 +812,7 @@ void AGndMotorComponent::TryUnStick(TINT &a_riAttempt)
                                              s_afUnStickDistances[iDistance];
     vNewPosition = vCentre;
     vNewPosition.y += rHalfSize.y;
-    if (!ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
+    if (!ACollisionManager2::GetSingleton()->CollideAABB(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
                                                   GetEntity()->GetCollisionMask(), 4)) {
         GetEntity()->SetPosition(vNewPosition);
         a_riAttempt = -1;

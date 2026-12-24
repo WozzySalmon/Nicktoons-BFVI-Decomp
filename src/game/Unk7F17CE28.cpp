@@ -81,7 +81,7 @@ void TModelCollisionData::Unk7F17CEF4()
     m_vecCollGroups.Clear();
 }
 
-TINT TModelCollisionData::Unk7F17CF58(TINT a_iFace)
+TINT TModelCollisionData::GetGroupForTriangleImp(TINT a_iFace)
 {
     TINT iNumGroups = m_vecCollGroups.Size();
     TINT iNumFaces = 0;
@@ -185,7 +185,7 @@ TBOOL TModel::LoadTRB()
     return TTRUE;
 }
 
-void TModel::Unk7F17D488()
+void TModel::UnloadTRB()
 {
     if (m_pTRB) {
         for (TINT i = 0; i < m_iNumCollisionMeshes; i++) {

@@ -17,8 +17,7 @@ extern ACollisionManager2 *lbl_80135258;
 
 TINT fn_7F07C420(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
                  const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
-                 TINT a_i1, ACollisionFunctor *a_pObj, TINT a_i2, TINT a_i3, TUINT32 a_i4)
-    __asm__("fn_7F07C420");
+                 TINT a_i1, ACollisionFunctor *a_pObj, TINT a_i2, TINT a_i3, TUINT32 a_i4) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21RfR8TVector4fT4P16ACollisionObjectP17ACollisionFunctoriUli");
 
 class AOBBTests : public TObject {
     TDECLARE_CLASS();

@@ -181,7 +181,7 @@ TBOOL AWildBoar::UpdateIdleState(TFLOAT a_fDeltaTime) { return TTRUE; }
 
 void AWildBoar::InitTask28State() { SetState(STATE_Appear); }
 
-TBOOL AWildBoar::UpdateTask28State(TFLOAT a_fDeltaTime) { return Unk7F0C21CC(); }
+TBOOL AWildBoar::UpdateTask28State(TFLOAT a_fDeltaTime) { return HasStateTimedOut(); }
 
 void AWildBoar::DropPickup(TINT a_iType)
 {

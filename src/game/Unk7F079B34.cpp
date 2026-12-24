@@ -23,12 +23,12 @@ void TUnk7F079B34::Init()
     if (m_bCreated)
         return;
     m_bCreated = TTRUE;
-    m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("BonusTimer"), TTRUE);
+    m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection("BonusTimer"), TTRUE);
     AddChildTail(&m_oPicture);
     TFLOAT fWidth, fHeight;
     m_oPicture.GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);
-    m_oSpiral.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection("BonusSpiral"), TTRUE);
+    m_oSpiral.SetMaterial(T2GUITextureSectionManager::GetTextureSection("BonusSpiral"), TTRUE);
     m_oSpiral.SetAnchors(4, 4);
     AddChildTail(&m_oSpiral);
     SetTime(0.0f);

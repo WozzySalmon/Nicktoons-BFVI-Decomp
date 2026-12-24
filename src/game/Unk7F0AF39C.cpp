@@ -46,7 +46,7 @@ TUnk7F0AF39C::TUnk7F0AF39C()
       m_iPlayer(0), m_fTime(0.0f), m_fTimeLimit(0.0f), m_iUnk4C(0), m_iUnk50(0), m_eState(STATE_None)
 {
     TFLOAT fWidth, fHeight;
-    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
 
     TStringManager::String16Copy(m_wszText1, TS16_LITERAL("\000"), -1);
     m_oText1.SetFont(lbl_80135214, 0.0f);
@@ -213,7 +213,7 @@ void TUnk7F0AF39C::Update(TFLOAT a_fDeltaTime)
         if (!TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&ACountdownState::ms_oClass)) {
             AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
             m_oTimer.Update(m_pLevel->m_fTimeLimit, TTRUE, a_fDeltaTime, 15.0f);
-            T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
+            T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
             if (m_iPlayer == 0) {
                 m_oTimer.SetAnchors(2, 2);
                 m_oTimer.GetTransform().SetTranslation(-pData->m_vUnk8DC.x, pData->m_vUnk8DC.y);
@@ -269,7 +269,7 @@ void TUnk7F0AF39C::Next()
         ResetPlayers();
         lbl_801352C8->SkipToEvent(6);
         if (ACameraManager::ms_pSingleton->m_iUnk04 == ACameraManager::CAMERA_Game)
-            ((AGameCamera *)ACameraManager::ms_pSingleton->Unk7F029DBC())->m_bReset = TTRUE;
+            ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
         if (m_iRound < NUM_ROUNDS) {
             Start(TFALSE);
         } else {
@@ -303,8 +303,8 @@ void TUnk7F0AF39C::NextPlayer()
 void TUnk7F0AF39C::ResetRound()
 {
     MovePlayersToEntity(lbl_801352C8->GetCurrentEvent()->m_pEntity);
-    if (ACameraManager::ms_pSingleton->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass))
-        ((AGameCamera *)ACameraManager::ms_pSingleton->Unk7F029DBC())->m_bReset = TTRUE;
+    if (ACameraManager::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
+        ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
     TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
     ResetPlayers();
     AEntityFactory::ms_pSingleton->Unk7F0C5920();

@@ -343,7 +343,7 @@ TBOOL AAIBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, T
 
 TBOOL AAIBehaviour::EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnk)
 {
-    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(
         *a_pPosition, TVector4::VEC_POSY, a_fDistance, a_pIgnore, TNULL, 0, GetCharOwner()->GetCollisionMask(), 4);
     if (AGndMotorComponent::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
         a_pPosition->y += a_fDistance;

@@ -74,7 +74,7 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
     m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_IDLE");
     m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_PULL");
-    Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+    AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
 void APropLever::Tick(TFLOAT a_fDeltaTime)
@@ -82,16 +82,16 @@ void APropLever::Tick(TFLOAT a_fDeltaTime)
     AProp::Tick(a_fDeltaTime);
     if (m_bPulling == TTRUE && Unk7F0CB23C(m_iPullAnim)) {
         m_bPulling = TFALSE;
-        Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+        AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
     }
     SetTargetable((GetFlags() & 0xE00) == 0x800 && !m_bPulling && (!m_bTriggerOnce || !m_iPulls));
 }
 
 void APropLever::Pull()
 {
-    Unk7F0CBAC4(this);
+    TriggerAllTargets(this);
     m_bPulling = TTRUE;
-    Unk7F0CB134(m_iPullAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+    AddManualAnimation(m_iPullAnim, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
 void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
@@ -128,7 +128,7 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
     case 10:
         if (m_bPulling == TTRUE) {
             m_bPulling = TFALSE;
-            Unk7F0CB134(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         } else if (m_bUnk150) {
             m_bUnk150 = TFALSE;
             Unk7F0CBC24(this);

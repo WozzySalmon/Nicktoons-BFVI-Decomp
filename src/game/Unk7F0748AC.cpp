@@ -21,7 +21,7 @@ void TUnk7F0748AC::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F0748AC::Render()
 {
-    T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
+    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
 
     for (TINT i = 0; i < 4; i++) {
         TViewport *pViewport = m_pViewports->GetViewport(i);

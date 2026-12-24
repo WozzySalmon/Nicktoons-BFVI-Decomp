@@ -1461,7 +1461,7 @@ down. To find where: put `TINT zF;` at the top, `zF = 0;` at each spot and
 variable:
 
 - a local passed as an argument that is written as a literal in ours:
-  `TINT iFlags = 0;` ... `Unk7F07C9F4(..., iFlags, ~0xB0, 4)`
+  `TINT iFlags = 0;` ... `CollideRay(..., iFlags, ~0xB0, 4)`
   (`AShadow::FindGround`);
 - a flag the loop sets and only an assert read (`bFound`: the entity system's
   two table loops); then nothing in the code uses it: ask the owner

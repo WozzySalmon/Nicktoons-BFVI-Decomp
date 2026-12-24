@@ -58,34 +58,33 @@ public:
     ACollisionManager2();
     virtual ~ACollisionManager2();
 
-    ACollisionObject *Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, ACollisionObject *a_pUnk,
-                              ACollisionFunctor *a_pFilter, TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3) __asm__("fn_7F07C0D8");
+    ACollisionObject *CollideAABB(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, ACollisionObject *a_pUnk,
+                              ACollisionFunctor *a_pFilter, TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3);
     // The first thing a ray hits, with every hit in a_pHits; the range goes
     // in and the distance out.
-    ACollisionObject *Unk7F07C9F4(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+    ACollisionObject *CollideRay(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                               TUnk7F081930Items *a_pHits, ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter,
-                              TINT a_iUnk, TINT a_iMask, TINT a_iUnk2) __asm__("fn_7F07C9F4");
+                              TINT a_iUnk, TINT a_iMask, TINT a_iUnk2);
     // The first thing a ray hits; the range goes in and the distance out.
-    ACollisionObject *Unk7F07D228(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                              ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter, TINT a_iUnk, TINT a_iMask, TINT a_iUnk2)
-        __asm__("fn_7F07D228");
+    ACollisionObject *CollideRaySolidFast(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                              ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter, TINT a_iUnk, TINT a_iMask, TINT a_iUnk2);
     // Moves a box along a direction (OpenToshi's CollideSweptAABB): the
     // object it hits, with the distance (the range goes in) and the normal.
     // With a step height it can climb steps: a_rfStep is how high.
-    ACollisionObject *Unk7F07C420(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+    ACollisionObject *CollideSweptAABB(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                               TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fStepHeight, TFLOAT &a_rfStep,
                               ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFunctor, TINT a_iFlags, TUINT32 a_uiMask,
-                              TINT a_iUnk) __asm__("fn_7F07C420");
+                              TINT a_iUnk);
     // Looks up from a_rcStart for the ground above it, at most a_rfDistance
     // away: where it is and its normal.
-    TBOOL Unk7F07CE90(TFLOAT &a_rfDistance, ACollisionObject *a_pIgnore, const TVector4 &a_rcStart, TVector4 &a_rvGround,
-                      TVector4 &a_rvNormal) __asm__("fn_7F07CE90");
+    TBOOL CollideRayUp(TFLOAT &a_rfDistance, ACollisionObject *a_pIgnore, const TVector4 &a_rcStart, TVector4 &a_rvGround,
+                      TVector4 &a_rvNormal);
     // Moves a sphere along a direction: the object it hits, with the distance
     // (the range goes in).
-    ACollisionObject *Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+    ACollisionObject *CollideSweptSphere(const TVector4 &a_rcStart, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                               TFLOAT &a_rfDistance, TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
                               ACollisionFunctor *a_pFunctor, ACollisionObject *a_pIgnore, TINT a_iMask, TINT a_iFlags,
-                              TUINT a_uiGroupMask) __asm__("fn_7F07D674");
+                              TUINT a_uiGroupMask);
     // Puts what a box touches in a_pHits.
     void Unk7F07DB28(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk) __asm__("fn_7F07DB28");
     void Unk7F07DB04(ACollisionObject *a_pUnk) __asm__("fn_7F07DB04");

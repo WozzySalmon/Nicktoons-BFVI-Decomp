@@ -82,7 +82,7 @@ public:
         TUINT m_uiFlags;                                 // 0x28
     };
 
-    AGndMotorComponent(ABaseEntity *a_pOwner) __asm__("fn_7F0BE9A4");
+    AGndMotorComponent(ABaseEntity *a_pOwner);
     virtual ~AGndMotorComponent();
     virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
     virtual void ResetComponent();                    // OpenToshi's ResetComponent

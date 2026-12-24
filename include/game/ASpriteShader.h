@@ -76,21 +76,21 @@ public:
     virtual void Unk7F036BA0() = 0;
 
     virtual void SetTransform(const TMatrix44 &a_rcTransform);
-    virtual void Unk7F035254(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2,
+    virtual void RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2,
                              const TFLOAT a_fX3, const TFLOAT a_fY3, const TFLOAT a_fZ, const TFLOAT a_fU1,
                              const TFLOAT a_fV1, const TFLOAT a_fU2, const TFLOAT a_fV2, const TFLOAT a_fU3,
                              const TFLOAT a_fV3) __asm__("fn_7F035254");
-    virtual void Unk7F0351D8(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+    virtual void RenderTriangle(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
                              const TVector2 &a_rUV2, const TVector2 &a_rPos3, const TVector2 &a_rUV3, TFLOAT a_fZ);
-    virtual void Unk7F0355F8(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ, TFLOAT a_fU1,
+    virtual void RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ, TFLOAT a_fU1,
                              TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2) __asm__("fn_7F0355F8");
-    virtual void Unk7F03559C(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+    virtual void RenderRectangle(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
                              const TVector2 &a_rUV2, TFLOAT a_fZ);
-    virtual void Unk7F0359E0(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices) __asm__("fn_7F0359E0");
-    virtual void Unk7F035D94(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ) __asm__("fn_7F035D94");
-    virtual void Unk7F035D00(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ);
-    virtual void Unk7F035E50(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ) __asm__("fn_7F035E50");
-    virtual void Unk7F035F68(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ) __asm__("fn_7F035F68");
+    virtual void RenderTriStrip(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices) __asm__("fn_7F0359E0");
+    virtual void RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ) __asm__("fn_7F035D94");
+    virtual void RenderLine(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ);
+    virtual void RenderOutlineRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ) __asm__("fn_7F035E50");
+    virtual void RenderFilledRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ) __asm__("fn_7F035F68");
     virtual void Unk7F036BA8() = 0;
     virtual void Unk7F036BAC() = 0;
 
@@ -98,7 +98,7 @@ public:
     virtual void EndMeshGeneration();
     virtual const TCHAR *GetShaderPrefix() { return ""; }
 
-    void Unk7F036010(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ) __asm__("fn_7F036010");
+    void RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ) __asm__("fn_7F036010");
 
     ASpriteMesh *Unk7F036308();
 

@@ -38,12 +38,12 @@ AInputHelper::~AInputHelper()
     m_oMap.Clear();
 }
 
-void AInputHelper::Unk7F008B20()
+void AInputHelper::Destroy()
 {
     m_oMap.Clear();
 }
 
-void AInputHelper::AddAction(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFLOAT a_fRepeatTime)
+void AInputHelper::AddMapping(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFLOAT a_fRepeatTime)
 {
     AInputHelperButton oEntry;
     Entries oEntries;
@@ -69,28 +69,28 @@ void AInputHelper::AddAction(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFLO
             oEntries.PushBack(oEntry);
         }
     }
-    m_oMap.Insert(Unk7F008D74(a_iAction, a_iPort), oEntries);
+    m_oMap.Insert(MakeButtonDevice(a_iAction, a_iPort), oEntries);
 }
 
-TUINT AInputHelper::Unk7F008D74(TUINT a_uiAction, TUINT a_uiPort)
+TUINT AInputHelper::MakeButtonDevice(TUINT a_uiAction, TUINT a_uiPort)
 {
     return (a_uiAction << 16) | a_uiPort;
 }
 
-void AInputHelper::SplitKey(TUINT a_uiKey, TUINT &a_ruiAction, TUINT &a_ruiPort)
+void AInputHelper::GetInputButtonDevice(TUINT a_uiKey, TUINT &a_ruiAction, TUINT &a_ruiPort)
 {
     a_ruiAction = a_uiKey >> 16;
     a_ruiPort = a_uiKey & 0xFFFF;
 }
 
-void AInputHelper::Unk7F008D94()
+void AInputHelper::ResetJustDown()
 {
     EntryMap::Iterator it = m_oMap.Begin();
     EntryMap::Iterator itEnd = m_oMap.End();
     for (; it != itEnd; ++it) {
         TUINT uiAction;
         TUINT uiPort;
-        SplitKey(it->m_First, uiAction, uiPort);
+        GetInputButtonDevice(it->m_First, uiAction, uiPort);
         Entries &rEntries = it->m_Second;
         TINT iCount = rEntries.Size();
         for (TINT i = 0; i < iCount; i++) {
@@ -101,25 +101,25 @@ void AInputHelper::Unk7F008D94()
     }
 }
 
-void AInputHelper::Unk7F008E50(TFLOAT a_fDeltaTime)
+void AInputHelper::Update(TFLOAT a_fDeltaTime)
 {
     EntryMap::Iterator it = m_oMap.Begin();
     EntryMap::Iterator itEnd = m_oMap.End();
     for (; it != itEnd; ++it) {
         TUINT uiAction;
         TUINT uiPort;
-        SplitKey(it->m_First, uiAction, uiPort);
+        GetInputButtonDevice(it->m_First, uiAction, uiPort);
         Entries &rEntries = it->m_Second;
         TINT iCount = rEntries.Size();
         for (TINT i = 0; i < iCount; i++) {
             AInputHelperButton &rEntry = rEntries.m_aItems[i];
             rEntry.m_fTime += a_fDeltaTime;
-            UpdateEntry(rEntry, uiPort);
+            UpdateButtonInfo(rEntry, uiPort);
         }
     }
 }
 
-void AInputHelper::UpdateButton(TInputDevice *a_pDevice, AInputHelperButton &a_rEntry)
+void AInputHelper::UpdateButtonInfo(TInputDevice *a_pDevice, AInputHelperButton &a_rEntry)
 {
     TBOOL bDown = a_pDevice->IsDown(a_rEntry.m_iButton);
     if (m_iMode != lbl_80135098->m_iUnk134)
@@ -137,13 +137,13 @@ void AInputHelper::UpdateButton(TInputDevice *a_pDevice, AInputHelperButton &a_r
     }
 }
 
-TBOOL AInputHelper::IsPressed(TINT a_iAction, TINT a_iPort)
+TBOOL AInputHelper::IsJustDown(TINT a_iAction, TINT a_iPort)
 {
     AInputManager2 *pInput = lbl_80135098;
-    if (a_iPort != PORT_Any && !pInput->Unk7F00A37C(pInput->Unk7F00A9FC(a_iPort)))
+    if (a_iPort != PORT_Any && !pInput->CheckIfValidDevice(pInput->GetControllerHandle(a_iPort)))
         return TFALSE;
 
-    EntryMap::Iterator it = m_oMap.Find(Unk7F008D74(a_iAction, a_iPort));
+    EntryMap::Iterator it = m_oMap.Find(MakeButtonDevice(a_iAction, a_iPort));
     if (it != m_oMap.End()) {
         Entries oEntries = it->GetSecond();
         TINT iCount = oEntries.Size();

@@ -9,7 +9,7 @@
 // Code in game/Unk7F18DF4C.cpp.
 class T2GUITextBox : public T2GUIElement {
 public:
-    T2GUITextBox() __asm__("fn_7F18DF4C");
+    T2GUITextBox();
     virtual ~T2GUITextBox();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
@@ -25,7 +25,7 @@ public:
     void SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeight);
     TFLOAT GetLineHeight();
     // Draws the text, and first its shadow if it has one.
-    void Unk7F18E198(T2GUIFont::CharCallback a_fnCallback) __asm__("fn_7F18E198");
+    void Render(T2GUIFont::CharCallback a_fnCallback);
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;
     void SetAlign(TINT a_iAlign) TSTRIPPED;
     void SetScale(TFLOAT a_fScale) TSTRIPPED;

@@ -58,11 +58,11 @@ APropCatapult::APropCatapult()
     }
     T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("bg1");
-    m_oCrosshair.Unk7F18DC94(32.0f, 32.0f);
+    m_oCrosshair.Create(32.0f, 32.0f);
     m_oCrosshair.SetColour(s_auiCrosshairColours[0]);
     m_oCrosshair.Hide();
     m_oCrosshair.SetAnchors(0, 4);
-    m_oCrosshair.Unk7F18DCA0(pSection, TFALSE);
+    m_oCrosshair.SetMaterial(pSection, TFALSE);
     pRoot->AddChildHead(&m_oCrosshair);
 }
 
@@ -83,44 +83,44 @@ void APropCatapult::ProcessParams(AEntityParams *a_pParams)
 {
     AProp::ProcessParams(a_pParams);
     Unk7F0CBF2C();
-    Unk7F0CC010();
+    CreateStateComponent();
     AModelInstance *pInstance = GetModelComponent()->m_pModelInstance;
     m_iPlayerNode = pInstance->GetNode("locator_player");
     m_iCoconukeNode = pInstance->GetNode("locator_coconuke");
-    a_pParams->Unk7F0C8E44(&m_fHorizontalRange, "HorizontalRange");
+    a_pParams->GetValue(&m_fHorizontalRange, "HorizontalRange");
     if (m_fHorizontalRange == -1.0f)
         m_fHorizontalRange = GetHorizontalRange();
     m_fHorizontalRange = DegToRad(m_fHorizontalRange);
-    a_pParams->Unk7F0C8E44(&m_fHorizontalSpeed, "HorizontalSpeed");
+    a_pParams->GetValue(&m_fHorizontalSpeed, "HorizontalSpeed");
     if (m_fHorizontalSpeed == -1.0f)
         m_fHorizontalSpeed = GetHorizontalSpeed();
     m_fHorizontalSpeed = DegToRad(m_fHorizontalSpeed);
-    a_pParams->Unk7F0C8E44(&m_fVerticalRangeMin, "VerticalRangeMin");
+    a_pParams->GetValue(&m_fVerticalRangeMin, "VerticalRangeMin");
     if (m_fVerticalRangeMin == -1.0f)
         m_fVerticalRangeMin = GetVerticalRangeMin();
     m_fVerticalRangeMin = -DegToRad(m_fVerticalRangeMin);
-    a_pParams->Unk7F0C8E44(&m_fVerticalRangeMax, "VerticalRangeMax");
+    a_pParams->GetValue(&m_fVerticalRangeMax, "VerticalRangeMax");
     if (m_fVerticalRangeMax == -1.0f)
         m_fVerticalRangeMax = GetVerticalRangeMax();
     m_fVerticalRangeMax = DegToRad(m_fVerticalRangeMax);
-    a_pParams->Unk7F0C8E44(&m_fVerticalSpeed, "VerticalSpeed");
+    a_pParams->GetValue(&m_fVerticalSpeed, "VerticalSpeed");
     if (m_fVerticalSpeed == -1.0f)
         m_fVerticalSpeed = GetVerticalSpeed();
     m_fVerticalSpeed = DegToRad(m_fVerticalSpeed);
-    a_pParams->Unk7F0C8E44(&m_fFireSpeed, "FireSpeed");
+    a_pParams->GetValue(&m_fFireSpeed, "FireSpeed");
     if (m_fFireSpeed == -1.0f)
         m_fFireSpeed = GetFireSpeed();
-    a_pParams->Unk7F0C8E44(&m_fGravity, "Gravity");
+    a_pParams->GetValue(&m_fGravity, "Gravity");
     if (m_fGravity == -1.0f)
         m_fGravity = GetGravity();
-    a_pParams->Unk7F0C8E44(&m_fCollisionRadius, "CocoNukeCollisionRadius");
+    a_pParams->GetValue(&m_fCollisionRadius, "CocoNukeCollisionRadius");
     if (m_fCollisionRadius == -1.0f)
         m_fCollisionRadius = GetCollisionRadius();
-    a_pParams->Unk7F0C8E44(&m_fReloadSpeed, "ReloadSpeed");
+    a_pParams->GetValue(&m_fReloadSpeed, "ReloadSpeed");
     if (m_fReloadSpeed == -1.0f)
         m_fReloadSpeed = GetReloadSpeed();
     const TCHAR *szBaseMesh = TNULL;
-    a_pParams->Unk7F0C910C(&szBaseMesh, "BaseMesh");
+    a_pParams->GetValue(&szBaseMesh, "BaseMesh");
     m_pBaseModel = AModelFactory::ms_pSingleton->CreateInstance(szBaseMesh, TTRUE);
     m_pBaseModel->SetMatrix(TMatrix44::IDENTITY);
     for (TINT i = 0; i < NUM_AMMO; i++) {
@@ -130,7 +130,7 @@ void APropCatapult::ProcessParams(AEntityParams *a_pParams)
     m_pAmmoModel = AModelFactory::ms_pSingleton->CreateInstance(GetAmmoModel(), TTRUE);
     m_pAmmoModel->SetMatrix(TMatrix44::IDENTITY);
     const TCHAR *szExplosion;
-    a_pParams->Unk7F0C910C(&szExplosion, "ExplosionFX");
+    a_pParams->GetValue(&szExplosion, "ExplosionFX");
     a_pParams->Unk7F0C8EF8(&m_bDestroyable, "DestroyableByEnemy");
     if (TStringManager::String8Length(szExplosion) != 0) {
         m_oExplosionFX.Initialize(szExplosion);
@@ -275,14 +275,14 @@ void APropCatapult::UpdateAmmo(TFLOAT a_fDeltaTime)
         if (m_fReload > 0.0f) {
             TVector4 vPosition = oMatrix.GetTranslation();
             TQuaternion qStart;
-            TMatrix44::Unk7F293890(qStart, oMatrix);
+            TMatrix44::MatToQuat(qStart, oMatrix);
             TQuaternion qRotation = qStart;
             if (i < NUM_AMMO - 1) {
                 pInstance->GetBoneMatrix(m_aiNodes[i + 1], &oNext);
                 TVector4 vNext = oNext.GetTranslation();
                 vPosition.Lerp4(vNext, m_fReload);
                 TQuaternion qNext;
-                TMatrix44::Unk7F293890(qNext, oNext);
+                TMatrix44::MatToQuat(qNext, oNext);
                 TQuaternion::Slerp(qRotation, qStart, qNext, m_fReload);
             }
             SetRotation(oMatrix, qRotation);
@@ -468,7 +468,7 @@ void APropCatapult::UpdateCrosshair(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = vDirection.NormaliseMag();
         TFLOAT fStep = 0.0f;
         TVector4 vNormal;
-        if (ACollisionManager2::GetSingleton()->Unk7F07D674(vOld, m_fCollisionRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
+        if (ACollisionManager2::GetSingleton()->CollideSweptSphere(vOld, m_fCollisionRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
                                                       GetCollisionObject(), 0x140, 0, 0x27)) {
             vPosition = vOld + vDirection * fDistance;
             break;
@@ -482,7 +482,7 @@ void APropCatapult::UpdateCrosshair(TFLOAT a_fDeltaTime)
         m_vTarget += vDirection;
     }
     TVector2 vScreen;
-    ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->Unk7F029DBC(), m_vTarget, vScreen);
+    ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetCurrentCamera(), m_vTarget, vScreen);
     m_oCrosshair.SetTransform((TINT16)vScreen.x, (TINT16)vScreen.y, 0.0f);
 }
 

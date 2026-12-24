@@ -140,7 +140,7 @@ void APropTriggerConstantEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEn
     APropTriggerEnemyGroup::HandleEntityIO(a_pCaller, a_rcPacket);
     if (a_rcPacket.m_iUnk0 == 11) {
         m_eState = TRIGGERSTATE_Finished;
-        Unk7F0CBAC4(this);
+        TriggerAllTargets(this);
         m_pFlags->m_uFlags &= ~0x100;
         m_pFlags->m_uFlags |= 0x4000;
     } else if (a_rcPacket.m_iUnk0 == 10) {

@@ -197,7 +197,7 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
     case STATE_JumpStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         Unk104(a_fDeltaTime);
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(STATE_JumpUp);
         return TFALSE;
     case STATE_JumpUp:
@@ -207,7 +207,7 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
             SetState(STATE_JumpFly);
         return TFALSE;
     case STATE_JumpFly:
-        if (Unk7F0C21CC() || !UpdateJump(a_fDeltaTime))
+        if (HasStateTimedOut() || !UpdateJump(a_fDeltaTime))
             SetState(STATE_JumpLand);
         return TFALSE;
     case STATE_JumpLand:
@@ -215,7 +215,7 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
             SetState(STATE_JumpEnd);
         return TFALSE;
     case STATE_JumpEnd:
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     default:
         return TTRUE;
     }
@@ -229,7 +229,7 @@ TBOOL ARockMonster::UpdateSwingState()
             SetState(STATE_Swing);
         return TFALSE;
     case STATE_Swing:
-        if (Unk7F0C21CC())
+        if (HasStateTimedOut())
             SetState(STATE_SwingHit);
         return TFALSE;
     case STATE_SwingHit:

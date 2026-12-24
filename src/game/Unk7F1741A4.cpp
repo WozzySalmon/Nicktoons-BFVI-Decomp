@@ -511,7 +511,7 @@ TString8 TFile::ConcatPath(const TString8 &a_rcPath1, const TString8 &a_rcPath2)
     return SimplifyPath(strResult);
 }
 
-TINT TFile::Unk7F175478(TCHAR *a_szLine, TINT a_iSize)
+TINT TFile::ReadLine(TCHAR *a_szLine, TINT a_iSize)
 {
     TCHAR *pOut = a_szLine;
     TCHAR *pEnd = a_szLine + a_iSize;

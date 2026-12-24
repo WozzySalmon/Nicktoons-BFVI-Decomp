@@ -35,14 +35,14 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
         m_iAnimIdle = Unk7F0CB0E4("anim_idle");
         m_iAnimDestroy = Unk7F0CB0E4("anim_destroy");
     }
-    a_pProperties->Unk7F0C8E44(&m_fMinTime, "MinTime");
-    a_pProperties->Unk7F0C8E44(&m_fMaxTime, "MaxTime");
+    a_pProperties->GetValue(&m_fMinTime, "MinTime");
+    a_pProperties->GetValue(&m_fMaxTime, "MaxTime");
     TFLOAT fProbability;
-    a_pProperties->Unk7F0C8E44(&fProbability, "BoarProbability");
+    a_pProperties->GetValue(&fProbability, "BoarProbability");
     if (ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f) < 1.0f - fProbability)
         m_bNoBoar = TTRUE;
     const TCHAR *szEffect = TNULL;
-    a_pProperties->Unk7F0C910C(&szEffect, "ImpactFX");
+    a_pProperties->GetValue(&szEffect, "ImpactFX");
     if (TStringManager::String8Length(szEffect) != 0)
         m_oEffect.Initialize(szEffect);
     m_iSoundID = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
@@ -71,14 +71,14 @@ void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
 void APropHunting::Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     if (!m_bNoBoar) {
-        Unk7F0CBAC4(this);
+        TriggerAllTargets(this);
         m_bNoBoar = TTRUE;
     }
     if (GetState() == STATE_Idle) {
         if (m_bCodedAnimation)
             m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
         else
-            Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         if (m_oEffect.IsFinished() && m_oEffect.HasEffect() == TTRUE) {
             m_oEffect.TriggerEffect(m_oMatrix);
             fn_7F0159FC(m_iSoundID, GetPosition(), -1, -1.0f);
@@ -126,7 +126,7 @@ void APropHunting::OnEnterState(TINT a_iState)
         if (m_bCodedAnimation)
             m_pShaker->HandleEntityIO(TNULL, AEntityIOPacket::ms_oPacket1);
         else
-            Unk7F0CB134(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
+            AddManualAnimation(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         break;
     }
 }

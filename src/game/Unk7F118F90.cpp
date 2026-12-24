@@ -89,14 +89,14 @@ void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
 
 TBOOL ATurretBob::IsLeavePressed()
 {
-    return lbl_80135098->IsActionDown(15, m_oController);
+    return lbl_80135098->GetButtonDown(15, m_oController);
 }
 
 TBOOL ATurretBob::IsSquirtPressed()
 {
     TBOOL bResult = TFALSE;
-    if (lbl_80135098->IsActionDown(13, m_oController) || lbl_80135098->IsActionDown(14, m_oController) ||
-        lbl_80135098->IsActionDown(12, m_oController))
+    if (lbl_80135098->GetButtonDown(13, m_oController) || lbl_80135098->GetButtonDown(14, m_oController) ||
+        lbl_80135098->GetButtonDown(12, m_oController))
         bResult = TTRUE;
     return bResult;
 }
@@ -107,8 +107,8 @@ TBOOL ATurretBob::ReadStick(TVector4 &a_rvDirection)
     TVector2 vStick;
     lbl_80135098->GetStick(&vStick, m_oController);
     if (vStick.x * vStick.x + vStick.y * vStick.y >= g_fEpsilon) {
-        TVector3 vForward = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector3(BASISVECTOR_FORWARD);
-        TVector3 vRight = lbl_80135134->Unk7F029DBC()->GetMatrix().AsBasisVector3(BASISVECTOR_RIGHT);
+        TVector3 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector3(BASISVECTOR_FORWARD);
+        TVector3 vRight = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector3(BASISVECTOR_RIGHT);
         vRight.y = 0.0f;
         vForward.y = 0.0f;
         vForward.Normalize();

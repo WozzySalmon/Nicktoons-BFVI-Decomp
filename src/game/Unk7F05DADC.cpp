@@ -52,7 +52,7 @@ void TUnk7F05DADC::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
     m_oCount.GetDimensions(fWidth, fHeight);
     m_oCountArea.SetDimensions(fWidth * pData->m_fUnk834, fHeight * pData->m_fUnk834);
     m_oCountArea.AddChildTail(&m_oCount);
-    m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(a_szPicture), TTRUE);
+    m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection(a_szPicture), TTRUE);
     m_oPicture.SetDimensions(m_oPicture.GetWidth() * pData->m_fUnk84C, m_oPicture.GetHeight() * pData->m_fUnk84C);
     SetDimensions(0.0f, 0.0f);
     AddRight(&m_oText1);
@@ -120,11 +120,11 @@ void TUnk7F05DEE8::Init()
         AddChildTail(&m_aTrophies[i]);
     } while (i++ != NUM_TROPHIES - 1);
     SelectTrophy(0, TTRUE);
-    m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(5, TFALSE, -1.0f);
-    m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(2, TFALSE, -1.0f);
+    m_oInput.AddMapping(3, TFALSE, -1.0f);
+    m_oInput.AddMapping(4, TFALSE, -1.0f);
+    m_oInput.AddMapping(5, TFALSE, -1.0f);
+    m_oInput.AddMapping(1, TFALSE, -1.0f);
     m_oText.SetAnchors(1, 1);
     m_oPrice.SetAnchors(1, 1);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -200,8 +200,8 @@ void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
 
 void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    m_oInput.Unk7F008E50(a_fDeltaTime);
-    if (m_oInput.Unk7F0097D0(2) == TTRUE) {
+    m_oInput.Update(a_fDeltaTime);
+    if (m_oInput.IsJustDown(2) == TTRUE) {
         SelectCurrent(TFALSE);
         do {
             m_iRow--;
@@ -209,7 +209,7 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         } while (!IsCurrentUnlocked());
         PlayMoveSound();
         SelectCurrent(TTRUE);
-    } else if (m_oInput.Unk7F0097D0(3) == TTRUE) {
+    } else if (m_oInput.IsJustDown(3) == TTRUE) {
         SelectCurrent(TFALSE);
         do {
             m_iRow++;
@@ -217,7 +217,7 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         } while (!IsCurrentUnlocked());
         PlayMoveSound();
         SelectCurrent(TTRUE);
-    } else if (m_oInput.Unk7F0097D0(4) == TTRUE) {
+    } else if (m_oInput.IsJustDown(4) == TTRUE) {
         SelectCurrent(TFALSE);
         do {
             m_iColumn--;
@@ -225,7 +225,7 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         } while (!IsCurrentUnlocked());
         PlayMoveSound();
         SelectCurrent(TTRUE);
-    } else if (m_oInput.Unk7F0097D0(5) == TTRUE) {
+    } else if (m_oInput.IsJustDown(5) == TTRUE) {
         SelectCurrent(TFALSE);
         do {
             m_iColumn++;
@@ -234,7 +234,7 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         PlayMoveSound();
         SelectCurrent(TTRUE);
     }
-    if (m_oInput.Unk7F0097D0(1) == TTRUE) {
+    if (m_oInput.IsJustDown(1) == TTRUE) {
         TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
         TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
         if (pCostumes->CanBuy(iTrophy) == TTRUE) {

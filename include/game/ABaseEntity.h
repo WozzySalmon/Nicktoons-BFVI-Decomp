@@ -96,7 +96,7 @@ public:
     void SetState(TINT a_iState);
     void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
     // Whether the state's animations have ended.
-    TBOOL Unk7F0C21CC() __asm__("fn_7F0C21CC");
+    TBOOL HasStateTimedOut();
     TBOOL Unk7F0C2228() __asm__("fn_7F0C2228");
     void Unk7F0C2360() __asm__("fn_7F0C2360");
 

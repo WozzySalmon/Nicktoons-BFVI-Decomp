@@ -111,7 +111,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
         ACharEntity::Tick(a_fDeltaTime);
         UpdateFacing(a_fDeltaTime);
         if (IsFlagged(0x4))
-            m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+            m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
         UpdateFallTime(a_fDeltaTime);
     }
 }
@@ -239,14 +239,14 @@ TBOOL AEnemy::UpdateKnock(TFLOAT a_fDeltaTime)
 {
     TINT iState = m_iUnk0C;
     if (iState == STATE_KnockLand || iState == STATE_BlownLand) {
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             if (iState == STATE_KnockLand)
                 SetState(STATE_KnockGetUp);
             else
                 SetState(STATE_BlownGetUp);
         }
     } else if (iState == STATE_KnockGetUp || iState == STATE_BlownGetUp || (iState >= STATE_Recoil1 && iState <= STATE_Recoil3)) {
-        if (Unk7F0C21CC() == TTRUE) {
+        if (HasStateTimedOut() == TTRUE) {
             SetState(STATE_Idle);
             return TTRUE;
         }
@@ -580,7 +580,7 @@ TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk0C) {
     case STATE_BlownUp:
-        if (Unk7F0C21CC() || GetMotor()->m_vVelocity.y > -g_fEpsilon)
+        if (HasStateTimedOut() || GetMotor()->m_vVelocity.y > -g_fEpsilon)
             SetState(STATE_BlownDown);
         break;
     case STATE_BlownDown:
@@ -594,14 +594,14 @@ TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
             GetMotor()->m_bEnabled = TFALSE;
             Unk7F0C2134(TFALSE);
         }
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     case STATE_Dead:
         if (GetMotor()->IsEnabled() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetMotor()->m_bEnabled = TFALSE;
             Unk7F0C2134(TFALSE);
         }
         SetTimeRatio(m_fUnk6C, GetStateComponent()->GetStateLength(m_iUnk0C));
-        return Unk7F0C21CC();
+        return HasStateTimedOut();
     default:
         return TTRUE;
     }

@@ -54,7 +54,7 @@ APropWater::~APropWater()
 void APropWater::ProcessParams(AEntityParams *a_pProps)
 {
     TFLOAT fElevation;
-    a_pProps->Unk7F0C90AC(&fElevation, "Elevation");
+    a_pProps->GetFloat(&fElevation, "Elevation");
     m_fElevation = fElevation * 0.017453294f;
     m_pFlags->m_uFlags |= 0x200000;
 }
@@ -62,7 +62,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProps)
 void APropWater::PostCreate()
 {
     if (lbl_801355A0 == TNULL)
-        lbl_801355A0 = AEntityFactory::ms_pSingleton->Unk7F0C521C("ATurretBob");
+        lbl_801355A0 = AEntityFactory::ms_pSingleton->CreateEntity("ATurretBob");
 }
 
 void APropWater::Tick(TFLOAT a_fDeltaTime)

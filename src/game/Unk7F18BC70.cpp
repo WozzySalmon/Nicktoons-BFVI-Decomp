@@ -179,7 +179,7 @@ void T2GUIElement::PreRender()
         vecPivotPos.y -= fHeight * 0.5f;
         break;
     }
-    lbl_80135760->Unk7F18BAC4()->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
+    lbl_80135760->GetRenderer()->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
 }
 
 void T2GUIElement::Render()
@@ -199,7 +199,7 @@ void T2GUIElement::Render()
 
 void T2GUIElement::PostRender()
 {
-    lbl_80135760->Unk7F18BAC4()->PopTransform();
+    lbl_80135760->GetRenderer()->PopTransform();
 }
 
 void T2GUIElement::SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fAngle)

@@ -73,7 +73,7 @@ APickupBonusLevelTime::~APickupBonusLevelTime()
 void APickupBonusLevelTime::ProcessParams(AEntityParams *a_pProperties)
 {
     APickup::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8E44(&m_fTimeChange, "TimeChange");
+    a_pProperties->GetValue(&m_fTimeChange, "TimeChange");
 }
 
 // Keeps the effect at the pickup while it is on the screen.

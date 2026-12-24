@@ -98,23 +98,23 @@ public:
         MAX_ITEMS = 0x1400
     };
 
-    AEntityHash() __asm__("fn_7F0C6820");
+    AEntityHash();
     virtual ~AEntityHash();
 
-    void Unk7F0C6964(ABaseEntity *a_pEntity) __asm__("fn_7F0C6964");
-    void Unk7F0C69C8(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ, TINT a_iCellsX,
-                     TINT a_iCellsZ) __asm__("fn_7F0C69C8");
-    void Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0C6A88");
+    void Remove(ABaseEntity *a_pEntity);
+    void Init(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ, TINT a_iCellsX,
+                     TINT a_iCellsZ);
+    void Add(ABaseEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0C6A88");
     // The entities within a_fRadius of a_rcPosition. The height counts with
     // a_bHeight; without a_bSkipOthers it also looks at the ones with flag
     // 0x20000.
-    AEntityHashResult *Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount, AEntityHashFilter *a_pFilter,
+    AEntityHashResult *Query(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount, AEntityHashFilter *a_pFilter,
                                     TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2, TBOOL a_bSkipOthers) __asm__("fn_7F0C6D70");
     // TFALSE when there are a_uiMax results.
-    TBOOL Unk7F0C7064(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
-                      TUINT32 a_uiMax, TBOOL a_bHeight, AEntityHashFilter *a_pFilter) __asm__("fn_7F0C7064");
+    TBOOL QueryList(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
+                      TUINT32 a_uiMax, TBOOL a_bHeight, AEntityHashFilter *a_pFilter);
     // The number of a new search.
-    TUINT Unk7F0C7210() __asm__("fn_7F0C7210");
+    TUINT NextTimeStamp();
 
     AEntityHashBucket *GetCell(TINT a_iX, TINT a_iZ)
     {
