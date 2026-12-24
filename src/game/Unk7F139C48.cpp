@@ -14,7 +14,7 @@
 #include "game/SoundFunctions.h"
 #include "game/AInstanceRenderer.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/APickupManager.h"
 #include "game/TUnk8013558C.h"

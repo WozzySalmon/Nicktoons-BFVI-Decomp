@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0211C4_H
-#define GAME_TUNK7F0211C4_H
+#ifndef GAME_AMEMORYSCREEN_H
+#define GAME_AMEMORYSCREEN_H
 
 #include "game/T2GUITextBox.h"
 #include "game/TUnkSingletonBase.h"
@@ -8,7 +8,7 @@
 
 // Shows how much of a memory pool is used (0x6CC bytes). Nothing makes it: its
 // constructor was removed. Code in game/Unk7F0211C4.cpp.
-class TUnk7F0211C4 : public T2GUIElement, public TUnkSingletonBase<TUnk7F0211C4> {
+class AMemoryScreen : public T2GUIElement, public TUnkSingletonBase<AMemoryScreen> {
 public:
     enum {
         NUM_LINES = 12
@@ -19,14 +19,14 @@ public:
         TString16 m_strText;     // 0x7C
     };
 
-    TUnk7F0211C4() TSTRIPPED;
-    virtual ~TUnk7F0211C4();
+    AMemoryScreen() TSTRIPPED;
+    virtual ~AMemoryScreen();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void UpdateTexts();
-    void ShowTexts();
+    void UpdatePools();
+    void UpdateTextWidths();
 
-    static TUnk7F0211C4 *ms_pSingleton __asm__("lbl_801350E8");
+    static AMemoryScreen *ms_pSingleton __asm__("lbl_801350E8");
 
     TFLOAT m_fTime;                   // 0x58: until the numbers are updated
     TUINT8 m_aUnk5C[8];

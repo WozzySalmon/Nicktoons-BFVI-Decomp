@@ -12,7 +12,7 @@
 #include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 
 class InGameOptionsTrySavingState : public SaveLoadSKU {
@@ -190,7 +190,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.SetEnabled(TFALSE);
         InGameOptionsTrySavingState *pState = new InGameOptionsTrySavingState(this);
         pState->Unk17();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
     m_oUnk15A0.Update(a_fDeltaTime);

@@ -2,8 +2,8 @@
 #define GAME_ATERRAINVIS_H
 
 #include "game/AWorldVis.h"
-#include "game/TUnk7F081788.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelSet.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/T2SList.h"
@@ -52,8 +52,8 @@ public:
     TManagedModel m_oModel;               // 0x8
     TUnk7F17BC10 *m_pSceneObject;         // 0xC
     AWorldVis m_oWorldVis;                // 0x10
-    TUnk7F081788 *m_pCollisionMeshes;     // 0x4C
-    TUnk7F081F48 m_oCollisionInstance;    // 0x50
+    ACollisionModelSet *m_pCollisionMeshes;     // 0x4C
+    ACollisionModelInstance m_oCollisionInstance;    // 0x50
     ACollisionObject m_oCollisionObject;      // 0xA0
     TUINT8 m_uiFlags;                     // 0x170
     TBOOL m_bCreated;                     // 0x174

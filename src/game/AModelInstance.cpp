@@ -6,7 +6,7 @@
 #include "game/AModel.h"
 #include "game/ABreakpointComponent.h"
 #include "game/ASoundBreakpointComponent.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACameraManager.h"
 #include "game/TUnk7F033410.h"
 #include "toshi/TMath.h"
@@ -71,8 +71,8 @@ void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
     pModelInstance->m_pCustomRenderCbUserData = this;
     m_pUnk48->SetSkeletonInstance(pModelInstance->m_pSkeletonInstance);
     if (m_pUnk44->m_pCollision != TNULL) {
-        m_pUnk50 = new TUnk7F081F48();
-        m_pUnk50->Init(m_pUnk44->m_pCollision, a_pUnk);
+        m_pUnk50 = new ACollisionModelInstance();
+        m_pUnk50->Create(m_pUnk44->m_pCollision, a_pUnk);
     }
     if (m_pUnk54 != TNULL)
         m_pUnk54->PatchAnimIDs();

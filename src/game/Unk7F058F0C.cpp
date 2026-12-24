@@ -6,7 +6,7 @@
 #include "game/ANoUsedSlotsMenuState.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
 
@@ -33,7 +33,7 @@ TBOOL APreLoadGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         AFrontEndLoadGameLoad *pLoad = new AFrontEndLoadGameLoad(this, m_pFile);
         pLoad->Unk22();
-        TUnkStateMgr::ms_pSingleton->PushState(pLoad);
+        AGameStateController::ms_pSingleton->PushState(pLoad);
         break;
     }
     case 3:

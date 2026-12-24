@@ -15,7 +15,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -265,7 +265,7 @@ void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
                 TINT iLevel = lbl_801352C8->GetBonusLevel(iTrophy);
                 TString8 strLevel;
                 strLevel.Format("BON%d", iLevel + 1);
-                TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(strLevel.GetBuffer()));
+                AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(strLevel.GetBuffer()));
                 fn_7F015A34(3, -1);
             } else {
                 fn_7F015A34(1, -1);

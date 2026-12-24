@@ -1,7 +1,7 @@
 #ifndef GAME_AVIBRATIONMANAGER_H
 #define GAME_AVIBRATIONMANAGER_H
 
-#include "game/TUnk7F18B6C0.h"
+#include "game/TVibrator.h"
 #include "game/AInputManager2.h"
 #include "game/TUnkSingletonBase.h"
 
@@ -86,9 +86,9 @@ public:
     TBOOL SetMotorEnabled(TBOOL a_bEnabled, TINT a_iMotor);
     TBOOL SetMotorEnabled(TBOOL a_bEnabled, AInputDeviceHandle *a_pController);
     TINT FindMotor(AInputDeviceHandle *a_pController);
-    TUnk7F18B6C0 *Alloc(TInputGCDeviceController *a_pController);
-    TUnk7F18B6C0 *GetMotor(TInputGCDeviceController *a_pController);
-    TUnk7F18B6C0 *GetMotor(TINT a_iMotor);
+    TVibrator *Alloc(TInputGCDeviceController *a_pController);
+    TVibrator *GetMotor(TInputGCDeviceController *a_pController);
+    TVibrator *GetMotor(TINT a_iMotor);
     // Plays an effect for the players.
     void PlayForPlayers(TINT a_iEffect);
     TBOOL AreMotorsOff();
@@ -100,7 +100,7 @@ public:
 
     Request m_aRequests[MAX_REQUESTS]; // 0x4
     TINT m_iLastRequest;               // 0x484
-    TUnk7F18B6C0 *m_pMotors;           // 0x488
+    TVibrator *m_pMotors;           // 0x488
     TINT m_iNumMotors;                 // 0x48C
     TUINT32 m_uiFlags;                 // 0x490
     TINT m_iPlayers;                   // 0x494: whose vibrate: the first, the second or both (2)

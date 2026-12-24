@@ -4,12 +4,12 @@
 #include "toshi/T2DList.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F081788.h"
+#include "game/ACollisionModelSet.h"
 #include "game/TUnk7F07B414.h"
 
 class ABaseEntity;
 class TObject;
-class TUnk7F081F48;
+class ACollisionModelInstance;
 
 // A collision object (0xD0 bytes; TUnk7F068444 in Nicktoons Unite!): a box,
 // which here can be turned, or the meshes of a model. Code in
@@ -85,7 +85,7 @@ public:
     TVector4 m_vBounds;    // 0x30: the half size of the box around the turned box
     TMatrix44 m_oMatrix;   // 0x40
     TUINT32 m_uiFlags80;   // 0x80
-    TUnk7F081F48 *m_pUnk84; // 0x84: the meshes, or TNULL for a box
+    ACollisionModelInstance *m_pUnk84; // 0x84: the meshes, or TNULL for a box
     TObject *m_pOwner;     // 0x88
     TINT m_iUnk8C;         // 0x8C: groups?
     TINT m_iType;          // 0x90

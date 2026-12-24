@@ -46,7 +46,7 @@
 #include "toshi/TPlane.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 
 extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);              // sinf
 
@@ -841,7 +841,7 @@ void APlayerEntity::UpdateClimbing(TFLOAT a_fDeltaTime)
     const ClimbStates *pStates = GetClimbStates();
     if (CanClimb() == TTRUE) {
         // Does it touch something to climb?
-        TUnk7F0C9FFC &rTouched = GetMotor()->m_oTouched;
+        AMoveHelperTouchList &rTouched = GetMotor()->m_oTouched;
         for (TINT i = 0; i < rTouched.Size(); i++) {
             if (CanClimbOn((ABaseEntity *)rTouched.GetItem(i).m_pObject->GetOwner(), rTouched.GetItem(i).m_vNormal) == TTRUE) {
                 ABaseEntity *pClimbable = (ABaseEntity *)rTouched.GetItem(i).m_pObject->GetOwner();
@@ -1503,7 +1503,7 @@ void APlayerEntity::FindUsable()
         TVector4 vTo = pEntity->GetPosition() - GetPosition();
         TFLOAT fDistance = vTo.NormaliseMag();
         if (pEntity->IsFlagged(0x200000)) {
-            if (!fn_7F18F8C0(GetBasePosition(), GetHalfSize(), pEntity->GetBasePosition(), pEntity->GetTransform(), pEntity->GetHalfSize()))
+            if (!TCollision::AABBvsOBB(GetBasePosition(), GetHalfSize(), pEntity->GetBasePosition(), pEntity->GetTransform(), pEntity->GetHalfSize()))
                 continue;
             fDistance = 0.0f;
         } else if (fDistance > pEntity->GetInteractionRadius()) {

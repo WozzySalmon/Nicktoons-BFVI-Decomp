@@ -6,7 +6,7 @@
 #include "game/AEntityParams.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 
 TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0159FC");
 
@@ -60,7 +60,7 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         return;
     if (!a_pCaller->IsA(&ACharEntity::ms_oClass))
         return;
-    if (!fn_7F18F8C0(a_pCaller->GetBasePosition(), a_pCaller->GetHalfSize(), GetCollisionObject()->GetCenter(), GetCollisionObject()->m_oMatrix,
+    if (!TCollision::AABBvsOBB(a_pCaller->GetBasePosition(), a_pCaller->GetHalfSize(), GetCollisionObject()->GetCenter(), GetCollisionObject()->m_oMatrix,
                      GetCollisionObject()->GetHalfSize()))
         return;
     if (a_pCaller->IsFlagged(4)) {
@@ -114,7 +114,7 @@ void APropFXSurface::Tick(TFLOAT a_fDeltaTime)
             ++it;
             TMatrix44 oMatrix;
             if (!(pVisitor->m_pEntity->GetFlags() & 0x2) || !pVisitor->m_pEntity->IsFlagged(4) ||
-                !fn_7F18F8C0(pVisitor->m_pEntity->GetBasePosition(), pVisitor->m_pEntity->GetHalfSize(), GetCollisionObject()->GetCenter(),
+                !TCollision::AABBvsOBB(pVisitor->m_pEntity->GetBasePosition(), pVisitor->m_pEntity->GetHalfSize(), GetCollisionObject()->GetCenter(),
                              GetCollisionObject()->m_oMatrix, GetCollisionObject()->GetHalfSize())) {
                 if (pVisitor->m_pSlot->m_aEffects[EFFECT_Exit].HasEffect() == TTRUE) {
                     GetEffectMatrix(pVisitor->m_pEntity, oMatrix);

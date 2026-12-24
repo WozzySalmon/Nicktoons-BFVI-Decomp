@@ -14,7 +14,7 @@
 #include "game/AWaypointData.h"
 #include "game/TUnk80135580.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
@@ -99,7 +99,7 @@ void APropWalkTo::Trigger()
 {
     APropTrigger::Trigger();
     if (m_bBlackOnTrigger) {
-        TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+        AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
         ((AGameCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->m_bReset = TTRUE;
     }
     FindPlayers();

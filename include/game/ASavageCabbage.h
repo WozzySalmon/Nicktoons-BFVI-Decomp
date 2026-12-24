@@ -12,7 +12,7 @@
 class APlayerEntity;
 class ASavageCabbageLeaves;
 class ASavageCabbageTentacle;
-class TUnk7F081F48;
+class ACollisionModelInstance;
 
 // The savage cabbage, a boss (0x5D0 bytes). It has three heads, one after
 // the other: the first only has tentacles, the second also spits, and the
@@ -158,7 +158,7 @@ public:
     TUnk7F1648D0 m_oHeadFX3;        // 0x1BC
     HeadAnimations m_aAnimations[NUM_HEADS]; // 0x23C
     ACollisionObject *m_pCollision;     // 0x2C0
-    TUnk7F081F48 *m_apMeshes[NUM_HEADS]; // 0x2C4
+    ACollisionModelInstance *m_apMeshes[NUM_HEADS]; // 0x2C4
     TINT m_iHits;                   // 0x2D0: the damage this head has taken
     TFLOAT m_fTurnSpeed;            // 0x2D4
     ASavageCabbageLeaves *m_apLeaves[NUM_LEAVES];          // 0x2D8

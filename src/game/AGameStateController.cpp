@@ -1,7 +1,7 @@
 // The stack of the game's states.
 #include <new>
 #include "toshi/TEmptyName.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/AApplication.h"
 #include "game/AGameState.h"
 #include "game/PoolBlocks.h"
@@ -12,9 +12,9 @@
 #include "toshi/TMath.h"
 
 
-typedef TUnkStateMgr::States States;
+typedef AGameStateController::States States;
 
-TUnkStateMgr *TUnkStateMgr::ms_pSingleton = TNULL;
+AGameStateController *AGameStateController::ms_pSingleton = TNULL;
 
 template <> AGameState *&States::Back();
 template <> void States::PopBack();
@@ -28,15 +28,15 @@ static inline TBOOL IsCreated(T *a_pSingleton)
     return a_pSingleton != TNULL;
 }
 
-TUnkStateMgr::TUnkStateMgr() : m_bPushing(TFALSE), m_fFadeTime(0.0f), m_fFadeDuration(0.0f), m_pFade(TNULL), m_fBarsDuration(0.0f)
+AGameStateController::AGameStateController() : m_bPushing(TFALSE), m_fFadeTime(0.0f), m_fFadeDuration(0.0f), m_pFade(TNULL), m_fBarsDuration(0.0f)
 {
 }
 
-TUnkStateMgr::~TUnkStateMgr()
+AGameStateController::~AGameStateController()
 {
 }
 
-void TUnkStateMgr::Create()
+void AGameStateController::Create()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -78,7 +78,7 @@ void TUnkStateMgr::Create()
     PushState(new (g_apPoolBlocks[0]) AGameState());
 }
 
-void TUnkStateMgr::Update(TFLOAT a_fDeltaTime)
+void AGameStateController::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
     if (GetCurrentState()->OnUpdate(a_fDeltaTime) == TTRUE) {
@@ -86,20 +86,20 @@ void TUnkStateMgr::Update(TFLOAT a_fDeltaTime)
             GetCurrentState()->RemoveSelf();
     }
     UpdateFade(a_fDeltaTime);
-    UpdateBars(a_fDeltaTime);
+    UpdateWidescreen(a_fDeltaTime);
 }
 
-void TUnkStateMgr::Destroy()
+void AGameStateController::Destroy()
 {
     AGameState *pState = m_vStates.Back();
     m_vStates.PopBack();
     pState->DoDeactivate();
     pState->DoRemoval();
     delete pState;
-    DestroyElements();
+    UnloadGUI();
 }
 
-void TUnkStateMgr::PushState(AGameState *a_pState)
+void AGameStateController::PushState(AGameState *a_pState)
 {
     m_bPushing = TTRUE;
     if (!m_vStates.IsEmpty()) {
@@ -124,14 +124,14 @@ void TUnkStateMgr::PushState(AGameState *a_pState)
     m_bPushing = TFALSE;
 }
 
-void TUnkStateMgr::PopCurrentState()
+void AGameStateController::PopCurrentState()
 {
     AGameState *pState = GetCurrentState();
     if (m_vStates.Size() > 1)
         PopState(pState);
 }
 
-void TUnkStateMgr::PopState(AGameState *a_pState)
+void AGameStateController::PopState(AGameState *a_pState)
 {
     AGameState *pState = m_vStates.Back();
     m_vStates.PopBack();
@@ -153,12 +153,12 @@ void TUnkStateMgr::PopState(AGameState *a_pState)
     delete pState;
 }
 
-AGameState *TUnkStateMgr::GetCurrentState()
+AGameState *AGameStateController::GetCurrentState()
 {
     return m_vStates.Back();
 }
 
-void TUnkStateMgr::PopAllStates()
+void AGameStateController::ResetStack()
 {
     TBOOL bFirst = TTRUE;
     while (m_vStates.Size() > 1) {
@@ -173,65 +173,65 @@ void TUnkStateMgr::PopAllStates()
     }
 }
 
-void TUnkStateMgr::SetFadeVisible(TBOOL a_bVisible)
+void AGameStateController::EnableFade(TBOOL a_bVisible)
 {
     m_pFade->SetVisible(a_bVisible);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pFade);
 }
 
-void TUnkStateMgr::SetFadeAlpha(TFLOAT a_fAlpha)
+void AGameStateController::SetFade(TFLOAT a_fAlpha)
 {
     m_pFade->SetAlpha(a_fAlpha);
 }
 
-TFLOAT TUnkStateMgr::GetFadeAlpha()
+TFLOAT AGameStateController::GetFade()
 {
     return (m_pFade->m_uiColour & 0xFF) * (1.0f / 255.0f);
 }
 
-void TUnkStateMgr::FadeOut(TFLOAT a_fDuration)
+void AGameStateController::FadeToBlack(TFLOAT a_fDuration)
 {
     m_bFadeOut = TTRUE;
     m_fFadeDuration = a_fDuration;
     m_fFadeTime = 0.0f;
-    SetFadeAlpha(0.0f);
-    SetFadeVisible(TTRUE);
+    SetFade(0.0f);
+    EnableFade(TTRUE);
 }
 
-void TUnkStateMgr::FadeIn(TFLOAT a_fDuration)
+void AGameStateController::FadeFromBlack(TFLOAT a_fDuration)
 {
     m_bFadeOut = TFALSE;
     m_fFadeDuration = a_fDuration;
     m_fFadeTime = 0.0f;
-    SetFadeAlpha(1.0f);
-    SetFadeVisible(TTRUE);
+    SetFade(1.0f);
+    EnableFade(TTRUE);
 }
 
-TBOOL TUnkStateMgr::IsFading()
+TBOOL AGameStateController::IsFading()
 {
     return m_fFadeDuration > 0.0f && m_fFadeTime <= m_fFadeDuration;
 }
 
-void TUnkStateMgr::UpdateFade(TFLOAT a_fDeltaTime)
+void AGameStateController::UpdateFade(TFLOAT a_fDeltaTime)
 {
     if (m_fFadeDuration > 0.0f) {
         m_fFadeTime += a_fDeltaTime;
         if (m_fFadeTime > m_fFadeDuration) {
             if (m_bFadeOut)
-                SetFadeAlpha(1.0f);
+                SetFade(1.0f);
             else
-                SetFadeAlpha(0.0f);
+                SetFade(0.0f);
         } else {
             TFLOAT fAlpha = m_fFadeTime / m_fFadeDuration;
             if (m_bFadeOut)
-                SetFadeAlpha(fAlpha);
+                SetFade(fAlpha);
             else
-                SetFadeAlpha(1.0f - fAlpha);
+                SetFade(1.0f - fAlpha);
         }
     }
 }
 
-void TUnkStateMgr::DestroyElements()
+void AGameStateController::UnloadGUI()
 {
     if (m_pFade != TNULL) {
         m_pFade->RemoveSelf();
@@ -250,7 +250,7 @@ void TUnkStateMgr::DestroyElements()
     }
 }
 
-void TUnkStateMgr::ShowBars(TBOOL a_bShow, TFLOAT a_fDuration)
+void AGameStateController::SetWidescreen(TBOOL a_bShow, TFLOAT a_fDuration)
 {
     if (a_fDuration == 0.0f) {
         if (a_bShow) {
@@ -280,7 +280,7 @@ void TUnkStateMgr::ShowBars(TBOOL a_bShow, TFLOAT a_fDuration)
     m_bShowBars = a_bShow;
 }
 
-void TUnkStateMgr::UpdateBars(TFLOAT a_fDeltaTime)
+void AGameStateController::UpdateWidescreen(TFLOAT a_fDeltaTime)
 {
     if (m_fBarsTime == m_fBarsDuration) {
         m_fBarsTime = 0.0f;
@@ -312,7 +312,7 @@ void TUnkStateMgr::UpdateBars(TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT TUnkStateMgr::UnkStripped() { return -1.0f; }
+TFLOAT AGameStateController::UnkStripped() { return -1.0f; }
 
 template <> AGameState *&States::Back()
 {

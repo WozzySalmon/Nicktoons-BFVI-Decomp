@@ -14,7 +14,7 @@
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
@@ -170,7 +170,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                                                                    T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
                     AInputDeviceHandle oController = oResult.m_oController;
                     pState->Unk7F03D2F0(oController);
-                    TUnkStateMgr::ms_pSingleton->PushState(pState);
+                    AGameStateController::ms_pSingleton->PushState(pState);
                 } else {
                     Unk7F044C88(0);
                 }

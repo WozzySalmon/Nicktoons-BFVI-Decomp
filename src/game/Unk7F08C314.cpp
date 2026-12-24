@@ -24,7 +24,7 @@
 #include "game/TUnk7F10E30CEntry.h"
 #include "game/ACameraManager.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern TINT lbl_80135304 __asm__("lbl_80135304");
 extern const TFLOAT lbl_80136CD0; // the largest number
@@ -308,9 +308,9 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
 
     TModel *pModel = pSceneObject->m_pModelInstance->m_pModel;
     if (pModel->m_iNumCollisionMeshes > 0) {
-        a_pModel->m_pCollisionMeshes = new TUnk7F081788();
-        a_pModel->m_pCollisionMeshes->Unk7F08184C(pModel);
-        a_pModel->m_oCollisionInstance.Init(a_pModel->m_pCollisionMeshes, pSceneObject);
+        a_pModel->m_pCollisionMeshes = new ACollisionModelSet();
+        a_pModel->m_pCollisionMeshes->Create(pModel);
+        a_pModel->m_oCollisionInstance.Create(a_pModel->m_pCollisionMeshes, pSceneObject);
         ACollisionObject &rCollision = a_pModel->m_oCollisionObject;
         rCollision.m_pUnk84 = &a_pModel->m_oCollisionInstance;
 
@@ -473,12 +473,12 @@ void ATerrainInterface::Update(TFLOAT a_fDeltaTime)
     }
 
     if (m_bIsLoaded == TTRUE &&
-        !TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsExactly(&ATerrainLoadingStallState::ms_oClass) && !IsLoaded()) {
+        !AGameStateController::ms_pSingleton->GetCurrentState()->IsExactly(&ATerrainLoadingStallState::ms_oClass) && !IsLoaded()) {
         TVector4 vPosition;
         TFLOAT fDistance;
         if (GetPlayerPosition(vPosition, fDistance) == TTRUE) {
             if (m_pVIS->m_pGroups[m_iCurrentGroup].FindUnloadedGroupBelow(vPosition)) {
-                TUnkStateMgr::ms_pSingleton->PushState(new ATerrainLoadingStallState());
+                AGameStateController::ms_pSingleton->PushState(new ATerrainLoadingStallState());
                 return;
             }
         }

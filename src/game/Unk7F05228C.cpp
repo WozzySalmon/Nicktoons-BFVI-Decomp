@@ -5,7 +5,7 @@
 #include "game/ALoadLevelState.h"
 #include "game/ABaseMenuState.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
 class ATestLevelSelectState : public ABaseMenuState {
@@ -51,22 +51,22 @@ void ATestLevelSelectState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     case 1:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel01"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel01"));
         break;
     case 2:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel02"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel02"));
         break;
     case 3:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel03"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel03"));
         break;
     case 4:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel04"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel04"));
         break;
     case 5:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel05"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel05"));
         break;
     default:
         Unk7F044DEC();

@@ -26,7 +26,7 @@
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TMath.h"
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
@@ -204,13 +204,13 @@ void TUnk7F0AF39C::Update(TFLOAT a_fDeltaTime)
         m_eState = STATE_WaitReady;
         break;
     case STATE_WaitReady:
-        if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
+        if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
             m_eState = STATE_Countdown;
-            TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ACountdownState(3.0f));
+            AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ACountdownState(3.0f));
         }
         break;
     case STATE_Countdown:
-        if (!TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&ACountdownState::ms_oClass)) {
+        if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ACountdownState::ms_oClass)) {
             AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
             m_oTimer.Update(m_pLevel->m_fTimeLimit, TTRUE, a_fDeltaTime, 15.0f);
             T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
@@ -232,7 +232,7 @@ void TUnk7F0AF39C::Update(TFLOAT a_fDeltaTime)
         }
         break;
     default:
-        if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
+        if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
             if (!s_bStopTime)
                 m_fTime += a_fDeltaTime;
             m_oTimer.Update(m_fTimeLimit - m_fTime, TTRUE, a_fDeltaTime, 15.0f);
@@ -305,7 +305,7 @@ void TUnk7F0AF39C::ResetRound()
     MovePlayersToEntity(lbl_801352C8->GetCurrentEvent()->m_pEntity);
     if (ACameraManager::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
         ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
-    TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+    AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     ResetPlayers();
     AEntityFactory::ms_pSingleton->Unk7F0C5920();
     T2DList<ABaseEntity> &rEntities = AEntityFactory::ms_pSingleton->m_oEntities;

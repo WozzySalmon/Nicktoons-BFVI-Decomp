@@ -14,7 +14,7 @@
 #include "game/AInputManager2.h"
 #include "game/TUnk801350BC.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
@@ -65,7 +65,7 @@ void ASplashScreenState::OnRemoval()
         TUnk801350BC::ms_pSingleton->Unk7F0128C0();
         TUnk7F043D8C *pMovie = new (g_apPoolBlocks[0]) TUnk7F043D8C(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
         pMovie->m_bAnyButton = 1;
-        TUnkStateMgr::ms_pSingleton->PushState(pMovie);
+        AGameStateController::ms_pSingleton->PushState(pMovie);
     }
     ABaseMenuState::OnRemoval();
 }

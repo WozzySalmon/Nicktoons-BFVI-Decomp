@@ -24,6 +24,7 @@
 #include "game/AWaypointData.h"
 #include "game/APlatformManager.h"
 #include "game/APickupData.h"
+#include "game/AEntityFramework.h"
 #include "toshi/TMath.h"
 
 void Unk7F07B40C();
@@ -44,11 +45,8 @@ void Unk7F1360FC() __asm__("DeinitialiseStatic__14APropFXSurface");
 extern TINT lbl_80135310 __asm__("lbl_80135310");
 extern TINT lbl_80135314 __asm__("lbl_80135314");
 
-void Unk7F0C6230() __asm__("fn_7F0C6230");
-void Unk7F0C647C() __asm__("fn_7F0C647C");
-void Unk7F0C66E0() __asm__("fn_7F0C66E0");
 
-void Unk7F0C6230()
+void AEntityFramework::Startup()
 {
     // The level, in 16 m cells.
     const TFLOAT fMin = -1200.0f, fMax = 1200.0f;
@@ -88,7 +86,7 @@ void Unk7F0C6230()
     new TUnk80135254();
 }
 
-void Unk7F0C647C()
+void AEntityFramework::Shutdown()
 {
     delete lbl_80135254;
     delete lbl_80135250;
@@ -124,7 +122,7 @@ void Unk7F0C647C()
     delete lbl_8013559C;
 }
 
-void Unk7F0C66E0()
+void AEntityFramework::PreTick()
 {
     lbl_8013559C->Update();
     lbl_80135310 = 0;

@@ -13,8 +13,8 @@
 #include "game/AModel.h"
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F081788.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelSet.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 
@@ -58,10 +58,10 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
     }
     if (!m_pCollision) {
         m_pCollision = new ACollisionObject(this, 2, -1);
-        TUnk7F081788 *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
-            TUnk7F081F48 *pMesh = new TUnk7F081F48();
-            pMesh->Init(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
+            ACollisionModelInstance *pMesh = new ACollisionModelInstance();
+            pMesh->Create(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
             m_pCollision->m_pUnk84 = pMesh;
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());

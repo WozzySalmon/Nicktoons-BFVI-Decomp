@@ -300,7 +300,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
                 return;
             }
             TBOOL bHit = TFALSE;
-            TUnk7F0C9FFC &rTouched = GetMotor()->m_oTouched;
+            AMoveHelperTouchList &rTouched = GetMotor()->m_oTouched;
             for (TINT i = 0; i < rTouched.Size(); i++) {
                 if (rTouched.GetItem(i).m_pObject->IsInGroup(GetCollisionMask())) {
                     ABaseEntity *pEntity = rTouched.GetItem(i).m_pObject->GetEntity();

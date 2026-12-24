@@ -1,5 +1,5 @@
-#ifndef GAME_TUNKSTATEMGR_H
-#define GAME_TUNKSTATEMGR_H
+#ifndef GAME_AGAMESTATECONTROLLER_H
+#define GAME_AGAMESTATECONTROLLER_H
 
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2Vector.h"
@@ -9,13 +9,13 @@ class T2GUIRectangle;
 
 // The stack of game states (0x64 bytes), kept in lbl_801351C8. It also fades
 // the screen and shows the black bars of the cut scenes. Code in
-// game/TUnkStateMgr.cpp.
-class TUnkStateMgr : public TUnkSingletonBase<TUnkStateMgr> {
+// game/AGameStateController.cpp.
+class AGameStateController : public TUnkSingletonBase<AGameStateController> {
 public:
     typedef T2Vector<AGameState *, 10> States;
 
-    TUnkStateMgr();
-    virtual ~TUnkStateMgr();
+    AGameStateController();
+    virtual ~AGameStateController();
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -30,22 +30,22 @@ public:
     void PopState(AGameState *a_pState);
     AGameState *GetCurrentState();
     // All but the first state.
-    void PopAllStates();
+    void ResetStack();
 
-    void SetFadeVisible(TBOOL a_bVisible);
-    void SetFadeAlpha(TFLOAT a_fAlpha);
-    TFLOAT GetFadeAlpha();
-    void FadeOut(TFLOAT a_fDuration);
-    void FadeIn(TFLOAT a_fDuration);
+    void EnableFade(TBOOL a_bVisible);
+    void SetFade(TFLOAT a_fAlpha);
+    TFLOAT GetFade();
+    void FadeToBlack(TFLOAT a_fDuration);
+    void FadeFromBlack(TFLOAT a_fDuration);
     TBOOL IsFading();
     void UpdateFade(TFLOAT a_fDeltaTime);
-    void DestroyElements();
+    void UnloadGUI();
 
     // The black bars, which move in or out in a_fDuration.
-    void ShowBars(TBOOL a_bShow, TFLOAT a_fDuration);
-    void UpdateBars(TFLOAT a_fDeltaTime);
+    void SetWidescreen(TBOOL a_bShow, TFLOAT a_fDuration);
+    void UpdateWidescreen(TFLOAT a_fDeltaTime);
 
-    static TUnkStateMgr *ms_pSingleton __asm__("lbl_801351C8");
+    static AGameStateController *ms_pSingleton __asm__("lbl_801351C8");
 
     States m_vStates;            // 0x4
     TBOOL m_bPushing;            // 0x30

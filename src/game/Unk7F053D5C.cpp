@@ -8,7 +8,7 @@
 #include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
 
@@ -59,7 +59,7 @@ void AVideoMenuState::OnRemoval()
         pMenu->m_iUnk15C8 = 0x12;
         TString8 strName(s_aszMovies[m_iUnk159C]);
         TStringManager::String8Copy(szName, strName.GetBuffer(), sizeof(m_szUnk15CC));
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szName, 1, 0, pMenu));
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szName, 1, 0, pMenu));
         break;
     }
     default:

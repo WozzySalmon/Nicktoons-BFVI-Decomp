@@ -11,7 +11,7 @@
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
@@ -64,7 +64,7 @@ void AReturnToBaseCampState::OnRemoval()
         }
         pUnk->SaveLevel(pUnk->GetLastBaseCamp(), TNULL, 1, 0);
         pUnk->LeaveLevel();
-        TUnkStateMgr::ms_pSingleton->PopCurrentState();
+        AGameStateController::ms_pSingleton->PopCurrentState();
         lbl_801352C8->m_iUnk494 = 0;
         return;
     }

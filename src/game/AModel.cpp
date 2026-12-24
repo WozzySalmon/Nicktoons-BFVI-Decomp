@@ -5,7 +5,7 @@
 #include "game/AModel.h"
 #include "game/AAssetStreaming.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F081788.h"
+#include "game/ACollisionModelSet.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModel.h"
@@ -39,8 +39,8 @@ void AModel::Update()
 {
     if (m_pJob != TNULL && m_pJob->IsFinished()) {
         if (m_pModel->GetModel()->m_iNumCollisionMeshes != 0) {
-            m_pCollision = new TUnk7F081788();
-            m_pCollision->Unk7F08184C(m_pModel->GetModel());
+            m_pCollision = new ACollisionModelSet();
+            m_pCollision->Create(m_pModel->GetModel());
         }
         Instances::Iterator it, itEnd;
         it = m_lInstances.Begin();
@@ -73,8 +73,8 @@ void AModel::LoadFromTRB(const TCHAR *a_szName, TTRB *a_pTRB)
     pModel->LoadTRB(a_pTRB, TFALSE);
     m_pModel->SetModel(pModel);
     if (m_pModel->GetModel()->m_iNumCollisionMeshes != 0) {
-        m_pCollision = new TUnk7F081788();
-        m_pCollision->Unk7F08184C(m_pModel->GetModel());
+        m_pCollision = new ACollisionModelSet();
+        m_pCollision->Create(m_pModel->GetModel());
     }
     lbl_8013571C = TNULL;
     Instances::Iterator it, itEnd;

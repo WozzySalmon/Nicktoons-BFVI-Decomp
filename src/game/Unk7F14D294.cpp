@@ -13,7 +13,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TPlane.h"
 #include "toshi/TString8.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 
 // The steepest ground a character can stand on (cos 50 degrees), and other
 // constants of .sdata2.
@@ -259,7 +259,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
                 vEdgeNormal.Normalise();
                 SetPlane(oPlane, vEdgeNormal, oFunctor.m_avTriangle[i]);
                 fBackDistance = 50.0f;
-                if (fn_7F18F0F0(vFar, rcBBox, vBack, oPlane, fBackDistance) == 1) {
+                if (TCollision::AABBSweptvsPlane(vFar, rcBBox, vBack, oPlane, fBackDistance) == 1) {
                     iNumEdges++;
                     if (fBackDistance > fMaxBackDistance)
                         fMaxBackDistance = fBackDistance;

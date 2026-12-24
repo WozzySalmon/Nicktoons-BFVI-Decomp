@@ -4,7 +4,7 @@
 #include "game/AProp.h"
 #include "game/AModel.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "toshi/TModelAnimInterface.h"
 #include "toshi/TSkeleton.h"
@@ -60,10 +60,10 @@ void AProp::CreateCollisionObject()
 {
     if (!GetCollisionObject()) {
         m_pUnk138 = new ACollisionObject(this, 1, -1);
-        TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
-            TUnk7F081F48 *pInstance = new TUnk7F081F48();
-            pInstance->Init(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
+            ACollisionModelInstance *pInstance = new ACollisionModelInstance();
+            pInstance->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
             GetCollisionObject()->m_pUnk84 = pInstance;
         } else {
             GetCollisionObject()->SetHalfSize(m_oVec50);

@@ -10,8 +10,8 @@
 #include "game/APathfindingComponent.h"
 #include "game/ASoundBreakpointComponent.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F081788.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelSet.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/AAttackMessage.h"
 #include "game/AEntityHash.h"
 #include "game/AGndMotorManager.h"
@@ -183,7 +183,7 @@ TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_i
             TVector4 vPosition;
             TVector4 vHalfSize;
             if (pEntity->GetCollisionObject()->m_pUnk84) {
-                TUnk7F081F48 *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
+                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
                 vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
                 vPosition = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
                 vPosition.y += vHalfSize.y;

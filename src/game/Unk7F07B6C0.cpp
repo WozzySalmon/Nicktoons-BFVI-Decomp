@@ -5,7 +5,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07B414.h"
 #include "toshi/TMath.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 
 // The parts of TStack that only this file has generic code for.
 template <class T, TINT C>
@@ -28,12 +28,12 @@ template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::AtUnsafe(TINT a_iInd
 
 // The point of an edge that is closest to a_rcPoint, or TFALSE when that is
 // past its ends.
-static TBOOL fn_7F07B6C0(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut) __asm__("fn_7F07B6C0");
+static TBOOL GetClosestPointOnSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut) __asm__("fn_7F07B6C0");
 // How steep an edge is, or 0.0f if it is steeper than 45 degrees.
-static TFLOAT fn_7F07B898(const TVector4 &a_rcStart, const TVector4 &a_rcEnd) __asm__("fn_7F07B898");
+static TFLOAT GetSlope(const TVector4 &a_rcStart, const TVector4 &a_rcEnd) __asm__("fn_7F07B898");
 // How high the box has to step to stand on a triangle, or -1.0f if that is
 // more than a_fMaxStep.
-static void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize) __asm__("fn_7F07B8EC");
+static void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize);
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
@@ -42,7 +42,7 @@ static TSTRIPPED TFLOAT Unk7F07B6C0_Stripped1()
     return 1.0f;
 }
 
-TBOOL fn_7F07B6C0(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut)
+TBOOL GetClosestPointOnSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut)
 {
     TVector4 vToPoint = a_rcPoint - a_rcStart;
     TVector4 vEdge = a_rcEnd - a_rcStart;
@@ -61,7 +61,7 @@ TBOOL fn_7F07B6C0(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TV
     return bResult;
 }
 
-TFLOAT fn_7F07B898(const TVector4 &a_rcStart, const TVector4 &a_rcEnd)
+TFLOAT GetSlope(const TVector4 &a_rcStart, const TVector4 &a_rcEnd)
 {
     TFLOAT fHeight = a_rcStart.y - a_rcEnd.y;
     TFLOAT fDistance = TVector4::DistanceXZ(a_rcStart, a_rcEnd);
@@ -70,7 +70,7 @@ TFLOAT fn_7F07B898(const TVector4 &a_rcStart, const TVector4 &a_rcEnd)
     return 0.0f;
 }
 
-void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize)
+void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const TVector4 &a_rcPosition, TFLOAT &a_rfStep, const TVector4 &a_rcHalfSize)
 {
     TVector4 vPoint1;
     TVector4 vPoint2;
@@ -92,28 +92,28 @@ void fn_7F07B8EC(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxStep, const T
     }
     switch (iTop) {
     case 0:
-        bPoint1 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[0], *a_ppVertices[1], vPoint1);
-        bPoint2 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[0], *a_ppVertices[2], vPoint2);
+        bPoint1 = GetClosestPointOnSegment(a_rcPosition, *a_ppVertices[0], *a_ppVertices[1], vPoint1);
+        bPoint2 = GetClosestPointOnSegment(a_rcPosition, *a_ppVertices[0], *a_ppVertices[2], vPoint2);
         if (bPoint1)
-            fSlope1 = fn_7F07B898(*a_ppVertices[0], *a_ppVertices[1]);
+            fSlope1 = GetSlope(*a_ppVertices[0], *a_ppVertices[1]);
         if (bPoint2)
-            fSlope2 = fn_7F07B898(*a_ppVertices[0], *a_ppVertices[2]);
+            fSlope2 = GetSlope(*a_ppVertices[0], *a_ppVertices[2]);
         break;
     case 1:
-        bPoint1 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[1], *a_ppVertices[0], vPoint1);
-        bPoint2 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[1], *a_ppVertices[2], vPoint2);
+        bPoint1 = GetClosestPointOnSegment(a_rcPosition, *a_ppVertices[1], *a_ppVertices[0], vPoint1);
+        bPoint2 = GetClosestPointOnSegment(a_rcPosition, *a_ppVertices[1], *a_ppVertices[2], vPoint2);
         if (bPoint1)
-            fSlope1 = fn_7F07B898(*a_ppVertices[1], *a_ppVertices[0]);
+            fSlope1 = GetSlope(*a_ppVertices[1], *a_ppVertices[0]);
         if (bPoint2)
-            fSlope2 = fn_7F07B898(*a_ppVertices[1], *a_ppVertices[2]);
+            fSlope2 = GetSlope(*a_ppVertices[1], *a_ppVertices[2]);
         break;
     case 2:
-        bPoint1 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[2], *a_ppVertices[0], vPoint1);
-        bPoint2 = fn_7F07B6C0(a_rcPosition, *a_ppVertices[2], *a_ppVertices[1], vPoint2);
+        bPoint1 = GetClosestPointOnSegment(a_rcPosition, *a_ppVertices[2], *a_ppVertices[0], vPoint1);
+        bPoint2 = GetClosestPointOnSegment(a_rcPosition, *a_ppVertices[2], *a_ppVertices[1], vPoint2);
         if (bPoint1)
-            fSlope1 = fn_7F07B898(*a_ppVertices[2], *a_ppVertices[0]);
+            fSlope1 = GetSlope(*a_ppVertices[2], *a_ppVertices[0]);
         if (bPoint2)
-            fSlope2 = fn_7F07B898(*a_ppVertices[2], *a_ppVertices[1]);
+            fSlope2 = GetSlope(*a_ppVertices[2], *a_ppVertices[1]);
         break;
     }
     if (!bPoint1 || !bPoint2) {
@@ -174,7 +174,7 @@ ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalf
             TFLOAT fDistance;
             if (pItem->m_uiType == 1) {
                 fDistance = a_rfDistance;
-                if (fn_7F18EEA0(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_vCenter, pItem->m_vHalfSize, a_rvNormal, fDistance)) {
+                if (TCollision::AABBSweptvsAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_vCenter, pItem->m_vHalfSize, a_rvNormal, fDistance)) {
                     pHit = TNULL;
                     pObject = (ACollisionObject *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
                     a_rvNormal = TVector4::VEC_ZERO;
@@ -213,12 +213,12 @@ ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalf
             TVector4 avVertices[3] = { *pHit->m_apVertices[0], *pHit->m_apVertices[1], *pHit->m_apVertices[2] };
             if (a_pFunctor)
                 a_pFunctor->AABBSweptHitPoly(avVertices, a_rfDistance);
-            fn_7F07B8EC(pHit->m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
+            GetTriangleStepHeight(pHit->m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
         } else {
             if (a_pFunctor)
                 a_pFunctor->AABBSweptHitPoly(&pHit->m_vHalfSize, a_rfDistance);
             TUnk7F07B6C0Vertices oVertices = GetTriangle(pHit);
-            fn_7F07B8EC(oVertices.m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
+            GetTriangleStepHeight(oVertices.m_apVertices, a_fMaxStep, vPosition, a_rfStep, a_rcHalfSize);
         }
     }
     return pObject;

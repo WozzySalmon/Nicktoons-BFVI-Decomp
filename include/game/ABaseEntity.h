@@ -57,7 +57,7 @@ public:
     virtual TVector4 GetBasePosition();
     virtual TINT IsInteractable() __asm__("IsInteractable__11ABaseEntity");
     virtual TINT GetInteractionPriority() __asm__("GetInteractionPriority__11ABaseEntity");
-    virtual TFLOAT GetInteractionRadius() __asm__("fn_7F0C29A0");
+    virtual TFLOAT GetInteractionRadius();
     virtual TINT IsTargetable() __asm__("IsTargetable__11ABaseEntity");
     virtual TINT GetTargettingPriority() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
@@ -94,10 +94,10 @@ public:
     typedef T2Map<TString8, TINT, NameComparator> NameMap;
 
     void SetState(TINT a_iState);
-    void SetHash(TINT a_iUnk) __asm__("fn_7F0C2134");
+    void SetHash(TINT a_iUnk);
     // Whether the state's animations have ended.
     TBOOL HasStateTimedOut();
-    TBOOL HasPoseFinished() __asm__("fn_7F0C2228");
+    TBOOL HasPoseFinished();
     void Unk7F0C2360() __asm__("fn_7F0C2360");
 
     // The entities by their ID, and the IDs of the ones with a name.

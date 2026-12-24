@@ -16,7 +16,7 @@
 #include "game/TUnk7F087668.h"
 #include "game/TUnk80135248.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
@@ -155,7 +155,7 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     if (a_rPacket.m_iUnk0 != 2)
         return;
 
-    TUnkStateMgr::ms_pSingleton->GetCurrentState();
+    AGameStateController::ms_pSingleton->GetCurrentState();
     TString8 strLevel;
     switch (m_iInteractionType) {
     case 0: strLevel = "BON1"; break;
@@ -184,14 +184,14 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     }
     case INTERACTIONTYPE_Trophies:
         g_oTheApp.SetPaused(1);
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());
         return;
     default:
         return;
     }
     TString8 &rLevel = strLevel;
     g_oTheApp.SetPaused(1);
-    TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rLevel.m_pBuffer));
+    AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(rLevel.m_pBuffer));
 }
 
 void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)

@@ -35,7 +35,7 @@
 #include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/T2GlobalAllocator.h"
 
 void MovePlayersTo(const TVector4 &a_rcPosition);
@@ -135,7 +135,7 @@ void TUnk7F086C1C::Update(TFLOAT a_fDeltaTime)
     ShowOnlyLoading();
     if (m_strNextEvent.Length() <= 0)
         return;
-    if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
+    if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
         DoEvent(m_strNextEvent, TFALSE);
         m_strNextEvent = "";
     }
@@ -314,7 +314,7 @@ void TUnk7F086C1C::GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet)
         AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
         pState->SetAction(AEndLevelWaitState::ACTION_EnterLevel);
         pState->SetLevel(a_rLevel.m_pBuffer, a_bQuiet);
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
     } else {
         EnterLevel(a_rLevel.m_pBuffer, a_bQuiet);
     }
@@ -327,7 +327,7 @@ TBOOL TUnk7F086C1C::DoLastEvent()
         TString8 strLevel(pEvent->m_szArgument);
         if (pEvent->m_iAction == ACTION_LoadLevel) {
             AGameState *pState = new (g_apPoolBlocks[0]) ALoadLevelState(strLevel);
-            TUnkStateMgr::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
             return TTRUE;
         }
         if (pEvent->m_iAction == ACTION_EndLevel) {
@@ -349,7 +349,7 @@ void TUnk7F086C1C::StartLevel()
         DoNextEvent();
     } else {
         AGameState *pState = new (g_apPoolBlocks[0]) AInGameState();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
         DoNextEvent();
     }
 }
@@ -601,7 +601,7 @@ TBOOL TUnk7F086C1C::DoEvent(const TString8 &a_rcEvent, TBOOL a_bQuiet)
         GoToLevel(strLevel, a_bQuiet);
         return TTRUE;
     }
-    if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AMovieState::ms_oClass) &&
+    if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AMovieState::ms_oClass) &&
         GetEventIndex(iId) != m_pLevelData->m_iNumEvents - 1) {
         m_strNextEvent = a_rcEvent;
         return TTRUE;
@@ -636,9 +636,9 @@ TBOOL TUnk7F086C1C::DoEvent(const TString8 &a_rcEvent, TBOOL a_bQuiet)
 
 void TUnk7F086C1C::EndInGame()
 {
-    ((AInGameState *)TUnkStateMgr::ms_pSingleton->GetCurrentState())->m_bEnd = TTRUE;
+    ((AInGameState *)AGameStateController::ms_pSingleton->GetCurrentState())->m_bEnd = TTRUE;
     if (AAutosaveManager::ms_pSingleton->m_eState != AAutosaveManager::STATE_Idle)
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());
 }
 
 void TUnk7F086C1C::StartEvent(Event *a_pEvent)
@@ -648,17 +648,17 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
     switch (a_pEvent->m_iAction) {
     case ACTION_PlayMovie:
         if (IsLastEvent()) {
-            if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
+            if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
                 EndInGame();
         } else {
-            if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass) == TTRUE)
+            if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass) == TTRUE)
                 g_oTheApp.SetPaused(TTRUE);
             m_strMovie1 = a_pEvent->m_szArgument;
             TINT iComma = m_strMovie1.Find(',', 0);
             AGameState *pNext = m_pLevelData->m_iCurrent == 1 ? new (g_apPoolBlocks[0]) AInGameState() : TNULL;
             if (iComma < 0) {
                 AGameState *pState = new (g_apPoolBlocks[0]) AMovieState(m_strMovie1.m_pBuffer, TTRUE, TFALSE, pNext);
-                TUnkStateMgr::ms_pSingleton->PushState(pState);
+                AGameStateController::ms_pSingleton->PushState(pState);
             } else {
                 m_strMovie2 = m_strMovie1;
                 TINT iLength = m_strMovie1.Length() - iComma;
@@ -666,7 +666,7 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
                 m_strMovie2.Remove(0, iLength);
                 static const TCHAR *s_aszMovies[2] = { m_strMovie1.m_pBuffer, m_strMovie2.m_pBuffer };
                 AGameState *pState = new (g_apPoolBlocks[0]) AMovieState(s_aszMovies, 2, TTRUE, TFALSE, pNext);
-                TUnkStateMgr::ms_pSingleton->PushState(pState);
+                AGameStateController::ms_pSingleton->PushState(pState);
             }
         }
         break;
@@ -675,7 +675,7 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
             AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
             pState->SetAction(AEndLevelWaitState::ACTION_LoadNextLevel);
             pState->SetNextLevel(a_pEvent, m_bQuiet);
-            TUnkStateMgr::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
         } else {
             LoadNextLevel(a_pEvent, m_bQuiet);
         }
@@ -685,7 +685,7 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
             AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
             pState->SetAction(AEndLevelWaitState::ACTION_EndLevel);
             pState->SetEvent(a_pEvent);
-            TUnkStateMgr::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
         } else {
             EndLevel(a_pEvent);
         }
@@ -696,12 +696,12 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
     case ACTION_GreyboxFlythrough:
         if (strArgument.Length() > 0) {
             AGameState *pState = new (g_apPoolBlocks[0]) AFlythroughState(strArgument.m_pBuffer);
-            TUnkStateMgr::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
         }
         break;
     case ACTION_PopupScreen: {
         AGameState *pState = new (g_apPoolBlocks[0]) AInGamePopUpState();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
     }
     // It goes on with the next one.
     case ACTION_PlayVO: {
@@ -769,7 +769,7 @@ TBOOL TUnk7F086C1C::PlayLastMovie()
             AMovieState *pState = new (g_apPoolBlocks[0]) AMovieState(pEvent->m_szArgument, TTRUE, TFALSE, pNext);
             if (bCredits == TTRUE)
                 pState->m_bCredits = TTRUE;
-            TUnkStateMgr::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
             DoNextEvent();
             return TTRUE;
         }
@@ -1376,12 +1376,12 @@ void TUnk7F086C1C::ShowEndLevelSave()
 {
     AEndLevelSaveState *pState = new (g_apPoolBlocks[0]) AEndLevelSaveState();
     pState->Unk18();
-    TUnkStateMgr::ms_pSingleton->PushState(pState);
+    AGameStateController::ms_pSingleton->PushState(pState);
 }
 
 void TUnk7F086C1C::EndLevel(Event *a_pEvent)
 {
-    if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
+    if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
         lbl_801351E8->Unk7F050D20(1);
         EndInGame();
     }
@@ -1405,13 +1405,13 @@ void TUnk7F086C1C::EnterLevel(const TCHAR *a_szLevel, TBOOL a_bQuiet)
 void TUnk7F086C1C::LoadNextLevel(Event *a_pEvent, TBOOL a_bQuiet)
 {
     if (a_bQuiet == TTRUE) {
-        if (TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
+        if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
             EndInGame();
             return;
         }
     }
     AGameState *pState = new (g_apPoolBlocks[0]) ALoadLevelState(a_pEvent->m_szArgument);
-    TUnkStateMgr::ms_pSingleton->PushState(pState);
+    AGameStateController::ms_pSingleton->PushState(pState);
 }
 
 TINT TUnk7F086C1C::GetLastDoneLevel()

@@ -9,7 +9,7 @@
 #include "game/AGameState.h"
 #include "game/AInputManager2.h"
 #include "game/GameWorld.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/TUnk80135248.h"
 
 class AScriptedCamera {
@@ -51,11 +51,11 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     case 0:
         if (!lbl_80135134->m_pCamera->IsAnimating()) {
             m_iState = 1;
-            TUnkStateMgr::ms_pSingleton->FadeOut(1.0f);
+            AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         }
         break;
     case 1:
-        if (!TUnkStateMgr::ms_pSingleton->IsFading()) {
+        if (!AGameStateController::ms_pSingleton->IsFading()) {
             m_iState = 2;
             return TTRUE;
         }
@@ -64,10 +64,10 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    if ((lbl_80135098->GetButtonDown(0x20) == 1 && !TUnkStateMgr::ms_pSingleton->IsFading()) ||
+    if ((lbl_80135098->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
         (m_iState != 1 && m_iUnk3C == 1)) {
         lbl_80135134->m_pCamera->StopAnimation();
-        TUnkStateMgr::ms_pSingleton->FadeOut(1.0f);
+        AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         m_iState = 1;
         m_iUnk3C = 0;
     }
@@ -88,11 +88,11 @@ void AFlythroughState::OnInsertion()
 {
     lbl_80135134->SetCurrentCamera(1);
     lbl_80135134->GetCurrentCamera()->PlayAnimation(m_oAnimation.m_pBuffer);
-    TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+    AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     AEnemyManager::ms_pSingleton->PauseForCutscene(1);
     lbl_80135098->SetContext(3);
     Unk7F18C6E4(lbl_80135764 & ~1);
-    TUnkStateMgr::ms_pSingleton->ShowBars(1, 0.0f);
+    AGameStateController::ms_pSingleton->SetWidescreen(1, 0.0f);
     AGameState::OnInsertion();
 }
 
@@ -102,8 +102,8 @@ void AFlythroughState::OnRemoval()
     AEnemyManager::ms_pSingleton->PauseForCutscene(0);
     lbl_80135098->SetContext(2);
     Unk7F18C6E4(lbl_80135764 | 1);
-    TUnkStateMgr::ms_pSingleton->ShowBars(0, 0.0f);
-    TUnkStateMgr::ms_pSingleton->FadeIn(0.5f);
+    AGameStateController::ms_pSingleton->SetWidescreen(0, 0.0f);
+    AGameStateController::ms_pSingleton->FadeFromBlack(0.5f);
     AGameState::OnRemoval();
 }
 

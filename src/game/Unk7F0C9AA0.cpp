@@ -1,5 +1,5 @@
 // Unit 0x7F0C9AA0-0x7F0CA934: moving an entity against the level
-// (include/game/TUnk7F0C9FFC.h).
+// (include/game/AMoveHelper.h).
 #include <new>
 #include <string.h>
 #include "toshi/TTextureNames.h"
@@ -9,7 +9,7 @@
 #include "game/AStaticCVars.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F0C9FFC.h"
+#include "game/AMoveHelper.h"
 #include "toshi/TMath.h"
 
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
@@ -19,10 +19,10 @@ extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 extern TFLOAT lbl_8013554C __asm__("lbl_8013554C");
 
 // Collects the objects that don't stop the entity.
-class TUnk7F0CA710 : public ACollisionFunctor {
+class AMoveHelperMoveHelperFunctor : public ACollisionFunctor {
 public:
-    TUnk7F0CA710(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) {}
-    virtual ~TUnk7F0CA710() {}
+    AMoveHelperMoveHelperFunctor(AMoveHelperTouchList *a_pTouched) : m_pTouched(a_pTouched) {}
+    virtual ~AMoveHelperMoveHelperFunctor() {}
 
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
@@ -31,7 +31,7 @@ public:
         return TFALSE;
     }
 
-    TUnk7F0C9FFC *m_pTouched; // 0x4
+    AMoveHelperTouchList *m_pTouched; // 0x4
 };
 
 // The entity's own position when the middle of its box is at a_rcCenter.
@@ -42,7 +42,7 @@ static inline TBOOL HasFlag(TINT a_iFlags, TINT a_iFlag)
     return (a_iFlags & a_iFlag) != 0;
 }
 
-TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 &a_rvPosition, TUnk7F0C9FFC *a_pTouched)
+TVector4 AMoveHelper::PerformClampedMove(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 &a_rvPosition, AMoveHelperTouchList *a_pTouched)
 {
     TINT iNumTouched = a_pTouched ? a_pTouched->Size() : 0;
     TVector4 vMove = a_rcMove;
@@ -76,7 +76,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
             iFlags |= 2;
     }
 
-    TUnk7F0CA710 oFunctor(a_pTouched);
+    AMoveHelperMoveHelperFunctor oFunctor(a_pTouched);
     TFLOAT fStep;
     if (!ACollisionManager2::GetSingleton()->CollideSweptAABB(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
                                    a_pEntity->GetCollisionObject(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
@@ -89,13 +89,13 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
         fStep += 0.095f;
         vStart.y -= fStep;
         TVector4 vPosition;
-        if (fn_7F0CA0B8(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
+        if (SlideMove(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
             Unk7F0CA7B4(a_pEntity, vPosition, a_rvPosition);
             return vMove;
         }
     } else {
         TVector4 vPosition;
-        if (fn_7F0CA0B8(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
+        if (SlideMove(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
             Unk7F0CA7B4(a_pEntity, vPosition, a_rvPosition);
             return vMove;
         }
@@ -109,14 +109,14 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
     return TVector4::VEC_ZERO;
 }
 
-void TUnk7F0C9FFC::Add(ACollisionObject *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup)
+void AMoveHelperTouchList::Add(ACollisionObject *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup)
 {
     if (Size() < GetMaxSize()) {
         for (TINT i = 0; i < Size(); i++) {
             if (m_aItems[i].m_pObject == a_pObject)
                 return;
         }
-        TUnk7F0C9FFCItem *pItem = PushBack();
+        AMoveHelperObjectTouched *pItem = PushBack();
         pItem->m_pObject = a_pObject;
         pItem->m_vNormal = a_rcNormal;
         strcpy(pItem->m_szGroup, a_szGroup);
@@ -132,10 +132,10 @@ inline void Unk7F0CA7B4(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVec
 
 // The same as the functor above for the part of the move that slides along
 // things: it also skips the triangles under the entity that face up.
-class TUnk7F0CA7E8 : public ACollisionFunctor {
+class AMoveHelperSlideCollisionFunctor : public ACollisionFunctor {
 public:
-    TUnk7F0CA7E8(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) { m_szGroup[0] = '\0'; }
-    virtual ~TUnk7F0CA7E8() {}
+    AMoveHelperSlideCollisionFunctor(AMoveHelperTouchList *a_pTouched) : m_pTouched(a_pTouched) { m_szGroup[0] = '\0'; }
+    virtual ~AMoveHelperSlideCollisionFunctor() {}
 
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
@@ -154,14 +154,14 @@ public:
     }
 
     TCHAR m_szGroup[0x40];    // 0x4
-    TUnk7F0C9FFC *m_pTouched; // 0x44
+    AMoveHelperTouchList *m_pTouched; // 0x44
     TFLOAT m_fBottom;         // 0x48: the entity's
 };
 
-TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a_rvMove, TVector4 &a_rvPosition, TUnk7F0C9FFC *a_pTouched)
+TBOOL AMoveHelper::SlideMove(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a_rvMove, TVector4 &a_rvPosition, AMoveHelperTouchList *a_pTouched)
 {
     a_rvPosition = a_rcStart;
-    TUnk7F0CA7E8 oFunctor(a_pTouched);
+    AMoveHelperSlideCollisionFunctor oFunctor(a_pTouched);
     TBOOL bVertical = TFALSE;
     TINT iSteps = 0;
     TVector4 vDirection;

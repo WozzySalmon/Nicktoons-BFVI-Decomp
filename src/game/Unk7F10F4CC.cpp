@@ -16,7 +16,7 @@
 #include "game/TUnk80135580.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMath.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 extern TUnk80135580 *lbl_80135580;
@@ -342,7 +342,7 @@ TBOOL APlayerSchedule::FindPlayerToAvoid(TVector4 &a_rvDirection, ABaseEntity *&
         do {
             fTime += fTimeStep;
             vPosition = vCenter + vVelocity * fTime;
-            bHit = fn_7F18EDFC(vPosition, vHalfSize, GetEntity()->GetCollisionObject()->GetCenter(),
+            bHit = TCollision::AABBvsAABB(vPosition, vHalfSize, GetEntity()->GetCollisionObject()->GetCenter(),
                                GetEntity()->GetCollisionObject()->GetHalfSize());
             if (bHit) {
                 a_rvDirection = vVelocity;

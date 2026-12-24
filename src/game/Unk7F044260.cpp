@@ -17,13 +17,13 @@
 #include "game/AGUIManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AEnemyManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
+#include "game/AEntityFramework.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 class T2GUIFont;
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
-void Unk7F0C647C() __asm__("fn_7F0C647C");
 
 class TUnk7F044260 : public AGameState {
 public:
@@ -106,11 +106,11 @@ void TUnk7F044260::OnRemoval()
     AProjectileManager::ms_pSingleton->DeletePools();
     lbl_80135084->Unk7F006C50();
     delete lbl_80135084;
-    Unk7F0C647C();
+    AEntityFramework::Shutdown();
     m_oPanel.RemoveSelf();
     m_oText.RemoveSelf();
     AGameState::OnRemoval();
-    TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F043934());
+    AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F043934());
 }
 
 void TUnk7F044260::OnActivate()

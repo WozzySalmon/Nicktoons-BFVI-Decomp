@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/AInGameState.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/AConfirmLoadLevelState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/AInputManager2.h"
@@ -62,7 +62,7 @@ void AConfirmLoadLevelState::OnRemoval()
         pUnk->LeaveLevel();
 
         // Leave every state above the game itself.
-        TUnkStateMgr *pStates = TUnkStateMgr::ms_pSingleton;
+        AGameStateController *pStates = AGameStateController::ms_pSingleton;
         AGameState *pState = pStates->GetCurrentState();
         while (!pState->IsA(&AInGameState::ms_oClass)) {
             pStates->PopCurrentState();

@@ -1,7 +1,7 @@
 #ifndef GAME_ATEXTURELIBRARYMANAGER_H
 #define GAME_ATEXTURELIBRARYMANAGER_H
 
-#include "game/TUnk7F086D6C.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2DList.h"
 #include "toshi/TTRB.h"
@@ -16,8 +16,8 @@ public:
 
     // Makes the texture from a description of a library file.
     void Load(void *a_pDescription);
-    // Uses the texture of a texture file (TUnk7F086D6C), which keeps it.
-    void Share(TUnk7F086EB4Texture *a_pTexture);
+    // Uses the texture of a texture file (AMaterialLibraryManagerList), which keeps it.
+    void Share(ATexture *a_pTexture);
     void Unload();
     void Print() TSTRIPPED;
 
@@ -34,8 +34,8 @@ public:
     ATextureLibrary();
 
     TUnk7F173460Stack<AT2TextureNode *> m_oTextures; // 0x8
-    void *m_pFile;                                   // 0x2C: its TTRB, or the TUnk7F087270
-    TBOOL m_bShared;                                 // 0x30: a TUnk7F087270
+    void *m_pFile;                                   // 0x2C: its TTRB, or the AMaterialLibrary
+    TBOOL m_bShared;                                 // 0x30: a AMaterialLibrary
 };
 
 // The texture libraries (0x20 bytes; TUnk7F05A498 in Nicktoons Unite!), kept
@@ -51,7 +51,7 @@ public:
     ATextureLibrary *Unk7F0313AC(TTRB *a_pTRB);
     ATextureLibrary *LoadLibrary(const TCHAR *a_szPath);
     // The textures of a texture file.
-    ATextureLibrary *AddLibrary(TUnk7F087270 *a_pTextures);
+    ATextureLibrary *AddLibrary(AMaterialLibrary *a_pTextures);
     ATextureLibrary *CreateLibrary(TTRB *a_pTRB);
     void DestroyLibrary(ATextureLibrary *a_pLibrary);
     // Makes the unused textures.

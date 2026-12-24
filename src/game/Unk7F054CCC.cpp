@@ -8,7 +8,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 class AAct3MenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -85,7 +85,7 @@ TBOOL AAct3MenuState::Unk7F055028()
     if (Unk7F045174() == 0x19) {
         bLeft = TTRUE;
         ABaseMenuState::OnRemoval();
-        TUnkStateMgr::ms_pSingleton->PopCurrentState();
+        AGameStateController::ms_pSingleton->PopCurrentState();
     }
     return bLeft;
 }

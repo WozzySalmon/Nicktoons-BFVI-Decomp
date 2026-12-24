@@ -7,7 +7,7 @@
 #include "game/SaveGameMenuStates.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
 // Asks whether to try again or to turn autosave off.
@@ -67,7 +67,7 @@ void AFailedAutosaveMenuState::OnRemoval()
     case 0: {
         ASyncAutosaveState *pState = new ASyncAutosaveState();
         pState->Unk16();
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)pState);
+        AGameStateController::ms_pSingleton->PushState((AGameState *)pState);
         break;
     }
     case 1: {

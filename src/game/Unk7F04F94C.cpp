@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/AInputManager2.h"
 #include "game/ABaseMenuState.h"
@@ -57,7 +57,7 @@ void AInGameQuitState::OnRemoval()
         pUnk->SaveSubQuests(TNULL);
         pUnk->LeaveLevel();
         ABaseMenuState::OnRemoval();
-        TUnkStateMgr::ms_pSingleton->PopCurrentState();
+        AGameStateController::ms_pSingleton->PopCurrentState();
         lbl_801352C8->m_iUnk494 = 0;
         return;
     }

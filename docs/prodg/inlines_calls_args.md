@@ -1268,7 +1268,7 @@ original forms an address again that ours keeps (or the other way round),
 change the kind of call, not the variables: `a.DotProduct3(b)` against
 `TVector4::DotProduct3(a, b)`. A list used through inline members shares one
 register only through a reference local (`Hits &rHits = oHits;`).
-TUnk7F07E208::Unk7F080414 (580 instructions) went from 295 differing to 0 with
+ACollisionModel::Unk7F080414 (580 instructions) went from 295 differing to 0 with
 those two changes; fn_7F0CA0B8 with the first.
 
 ## Found while finishing this game

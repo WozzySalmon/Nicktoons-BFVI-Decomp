@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F081788_H
-#define GAME_TUNK7F081788_H
+#ifndef GAME_ACOLLISIONMODELSET_H
+#define GAME_ACOLLISIONMODELSET_H
 
 #include "toshi/Defines.h"
 #include "toshi/T2Vector.h"
@@ -9,7 +9,7 @@
 class ACollisionFunctor;
 class TModel;
 class TModelCollisionData;
-class TUnk7F081F48;
+class ACollisionModelInstance;
 struct TUnk7F07B414Hits;
 
 namespace Opcode {
@@ -21,7 +21,7 @@ class Model;
 struct TUnk7F081930Item {
     TUnk7F081930Item() : m_pList(TNULL), m_iMesh(-1), m_iTriangle(-1), m_fDistance(-1.0f), m_pOwner(TNULL) {}
 
-    TUnk7F081F48 *m_pList; // 0x0
+    ACollisionModelInstance *m_pList; // 0x0
     TINT m_iMesh;          // 0x4
     TINT m_iTriangle;      // 0x8
     TFLOAT m_fDistance;    // 0xC
@@ -31,42 +31,42 @@ struct TUnk7F081930Item {
 typedef T2Vector<TUnk7F081930Item, 256> TUnk7F081930Items;
 
 // One collision mesh of a model (0x30 bytes; TUnk7F06741C in Nicktoons
-// Unite!). Its tests take the list (TUnk7F081F48) of the instance they are for.
+// Unite!). Its tests take the list (ACollisionModelInstance) of the instance they are for.
 // Code in game/Unk7F07DE98.cpp.
-class TUnk7F07E208 {
+class ACollisionModel {
 public:
-    TUnk7F07E208() __asm__("fn_7F07E208");
+    ACollisionModel();
 
-    TBOOL Unk7F07E4F0(TINT a_iMesh, TModel *a_pModel) __asm__("fn_7F07E4F0");
+    TBOOL Create(TINT a_iMesh, TModel *a_pModel);
     void Reset();
     // A ray, with the list of what it hits (if any).
-    TBOOL Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                      TUnk7F081930Items *a_pHits, TUINT a_uiMask) __asm__("fn_7F07ECB8");
-    TBOOL Unk7F07F01C(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                      TUINT a_uiMask) __asm__("fn_7F07F01C");
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                      TUnk7F081930Items *a_pHits, TUINT a_uiMask);
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                      TUINT a_uiMask);
     // A sphere (radius in w).
-    TBOOL Unk7F07F25C(TUnk7F081F48 *a_pList, const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask,
-                      ACollisionFunctor *a_pFunctor) __asm__("fn_7F07F25C");
+    TBOOL CollideSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask,
+                      ACollisionFunctor *a_pFunctor);
     // A box, with the list of the triangles it touches.
-    void Unk7F07F940(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
-                     TUINT a_uiMask) __asm__("fn_7F07F940");
-    TBOOL Unk7F07FC6C(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
+    void CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
+                     TUINT a_uiMask);
+    TBOOL Unk7F07FC6C(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
                       ACollisionFunctor *a_pFunctor) __asm__("fn_7F07FC6C");
     // A box moving along a_rcDirection: when it hits, the normal, and how far
-    // it would have to step up (see fn_7F0801A0).
-    TBOOL Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+    // it would have to step up (see GetTriangleStepHeight).
+    TBOOL Unk7F080414(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                       TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
                       ACollisionFunctor *a_pFunctor) __asm__("fn_7F080414");
     // A moving sphere, with the same.
-    TBOOL Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+    TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                       TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
-                      ACollisionFunctor *a_pFunctor) __asm__("fn_7F080D24");
+                      ACollisionFunctor *a_pFunctor);
     // The mesh's vertices and triangles.
-    TModelCollisionData *Unk7F081608();
+    TModelCollisionData *GetCollisionData();
 
     // The middle and half the size of the box around the mesh, in the world.
-    TVector4 Unk7F081620(TUnk7F081F48 *a_pList) __asm__("fn_7F081620");
-    TVector4 Unk7F0816D4(TUnk7F081F48 *a_pList) __asm__("fn_7F0816D4");
+    TVector4 Unk7F081620(ACollisionModelInstance *a_pList) __asm__("fn_7F081620");
+    TVector4 Unk7F0816D4(ACollisionModelInstance *a_pList) __asm__("fn_7F0816D4");
 
     // A sphere around the mesh. OPCODE's points are aligned to 16, which gives
     // the class its size.
@@ -77,25 +77,25 @@ public:
     Opcode::Model *m_pTree;           // 0x1C
     Opcode::MeshInterface *m_pMesh;   // 0x20
 
-    virtual ~TUnk7F07E208(); // the vtable pointer is at 0x24
+    virtual ~ACollisionModel(); // the vtable pointer is at 0x24
 };
 
 // The collision meshes of a model (0x94 bytes; TUnk7F067434 in Unite).
-class TUnk7F081788 : public T2Vector<TUnk7F07E208 *, 32> {
+class ACollisionModelSet : public T2Vector<ACollisionModel *, 32> {
 public:
-    TUnk7F081788();
-    virtual ~TUnk7F081788();
+    ACollisionModelSet();
+    virtual ~ACollisionModelSet();
 
     // Makes the meshes of a_pModel.
-    TBOOL Unk7F08184C(TModel *a_pModel) __asm__("fn_7F08184C");
-    TUnk7F07E208 **GetMeshes() TSTRIPPED;
+    TBOOL Create(TModel *a_pModel);
+    ACollisionModel **GetMeshes() TSTRIPPED;
 
     TModel *m_pModel;   // 0x84
     TINT m_iNumMeshes;  // 0x88: the ones most tests look at
     TINT m_iFirstMesh;  // 0x8C: where the ray test starts
 };
 
-inline TUnk7F07E208 **TUnk7F081788::GetMeshes()
+inline ACollisionModel **ACollisionModelSet::GetMeshes()
 {
     return m_aItems;
 }

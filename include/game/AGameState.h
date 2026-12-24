@@ -6,7 +6,7 @@
 #include "game/TUnk7F009968.h"
 
 // The base of the game's states, as in OpenBarnyard. The states are kept in a
-// stack (game/TUnkStateMgr.h), and each can have child states.
+// stack (game/AGameStateController.h), and each can have child states.
 class AGameState : public TObject, public T2DList<AGameState>::Node {
     TDECLARE_CLASS();
 

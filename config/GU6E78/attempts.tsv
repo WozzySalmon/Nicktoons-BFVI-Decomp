@@ -256,9 +256,9 @@ Unk7F0C4AB0__11ACharEntity	game/Unk7F0C2A84	7F0C4AB0	deepseek-v4.1-flash	2026-12
 Unk7F0C4ABC__11ACharEntity	game/Unk7F0C2A84	7F0C4ABC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C2A84_ds1 landed
 Unk7F0C4AC8__11ACharEntity	game/Unk7F0C2A84	7F0C4AC8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C2A84_ds1 landed
 Unk7F0C4AD4__11ACharEntity	game/Unk7F0C2A84	7F0C4AD4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C2A84_ds1 landed
-Unk7F0CA6EC__12TUnk7F0C9FFC	game/Unk7F0C9AA0	7F0CA6EC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
-Unk7F0CA6F4__12TUnk7F0C9FFC	game/Unk7F0C9AA0	7F0CA6F4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
-Unk7F0CA89C__12TUnk7F0CA7E8RC8TString8	game/Unk7F0C9AA0	7F0CA89C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
+Unk7F0CA6EC__20AMoveHelperTouchList	game/Unk7F0C9AA0	7F0CA6EC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
+Unk7F0CA6F4__20AMoveHelperTouchList	game/Unk7F0C9AA0	7F0CA6F4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
+Unk7F0CA89C__32AMoveHelperSlideCollisionFunctorRC8TString8	game/Unk7F0C9AA0	7F0CA89C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
 Unk7F0CAA60__5AProp	game/Unk7F0C9AA0	7F0CAA60	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
 Unk7F0CAAF0__5AProp	game/Unk7F0C9AA0	7F0CAAF0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
 Unk7F0CB0C4__5APropf	game/Unk7F0C9AA0	7F0CB0C4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C9AA0_ds1 landed
@@ -3237,7 +3237,7 @@ Unk7F074894__12TUnk7F0741ECPv	game/Unk7F065C84	7F074894	deepseek-v4.1-flash	2026
 Unk7F07489C__12TUnk7F0741EC	game/Unk7F065C84	7F07489C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds3 landed
 Unk7F074CD4__13A2GUIMateriali	game/Unk7F065C84	7F074CD4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds3 landed
 PushBack__t8T2Vector2ZPvi4RCPv	game/Unk7F086C1C	7F08C1E0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds3 landed
-Unk7F086DB0__12TUnk7F086D6C	game/Unk7F086C1C	7F086DB0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds3 landed
+Unk7F086DB0__27AMaterialLibraryManagerList	game/Unk7F086C1C	7F086DB0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds3 landed
 Unk7F0879DC__12TUnk7F18EC00	game/Unk7F086C1C	7F0879DC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds3 landed
 Unk7F087A40__12TUnk7F18EC00	game/Unk7F086C1C	7F087A40	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds3 landed
 Unk7F0882F0__12TUnk7F086C1C	game/Unk7F086C1C	7F0882F0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds3 landed
@@ -4789,7 +4789,7 @@ fn_7F0645B4	game/Unk7F05B768	7F0645B4	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F05D3F8	game/Unk7F05B768	7F05D3F8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds6
 fn_7F05F268	game/Unk7F05B768	7F05F268	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F05B768_ds6
 Unk7F087230__12TUnk7F087060	game/Unk7F086C1C	7F087230	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds6 rejected in review: free functions standing in for class methods (fn_7F1857D8, fn_7F17BDBC, fn_7F089FDC, fn_7F08B060)
-Unk7F0873FC__12TUnk7F087270Pv	game/Unk7F086C1C	7F0873FC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds6 rejected in review: free functions standing in for class methods (fn_7F1857D8, fn_7F17BDBC, fn_7F089FDC, fn_7F08B060)
+LoadTRBFile__16AMaterialLibraryPv	game/Unk7F086C1C	7F0873FC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds6 rejected in review: free functions standing in for class methods (fn_7F1857D8, fn_7F17BDBC, fn_7F089FDC, fn_7F08B060)
 Unk7F087B88__12TUnk7F087BD0	game/Unk7F086C1C	7F087B88	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds6 rejected in review: free functions standing in for class methods (fn_7F1857D8, fn_7F17BDBC, fn_7F089FDC, fn_7F08B060)
 Unk7F088F58__12TUnk7F086C1C	game/Unk7F086C1C	7F088F58	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds6 rejected in review: free functions standing in for class methods (fn_7F1857D8, fn_7F17BDBC, fn_7F089FDC, fn_7F08B060)
 Unk7F08B4D8__12TUnk7F086C1CP15TUnk7F08B4D8Arg	game/Unk7F086C1C	7F08B4D8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F086C1C_ds6 rejected in review: free functions standing in for class methods (fn_7F1857D8, fn_7F17BDBC, fn_7F089FDC, fn_7F08B060)
@@ -6680,7 +6680,7 @@ End__t8T2Vector2Z16TUnk7F081930Itemi256	game/Unk7F077878	7F07DE0C	deepseek-v4.1-
 __Q2t8T2Vector2Z18TUnk7F080D24Recordi100_8IteratorPt8T2Vector2Z18TUnk7F080D24Recordi100i	game/Unk7F077878	7F081BE4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds11 landed 703fc27
 Unk7F085BA8__16ACollisionObjectf	game/Unk7F077878	7F085BA8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds11 landed 703fc27
 Back__t8T2Vector2Z16TUnk7F081930Itemi256	game/Unk7F077878	7F085E44	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds11 landed 703fc27
-Unk7F086DD4__12TUnk7F086D6CP4TTRBPCc	game/Unk7F086C1C	7F086DD4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds11 landed 703fc27
+CreateLibraryFromTRB__27AMaterialLibraryManagerListP4TTRBPCc	game/Unk7F086C1C	7F086DD4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds11 landed 703fc27
 Unk7F08701C__16TUnk7F086FC8ListPQ214T2GenericDList4Node	game/Unk7F086C1C	7F08701C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds11 landed 703fc27
 __12TUnk7F087668PCc	game/Unk7F086C1C	7F087668	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds11 landed 703fc27
 Unk7F087DE8__12TUnk7F086C1C	game/Unk7F086C1C	7F087DE8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F086C1C_ds11 landed 703fc27
@@ -6951,7 +6951,7 @@ Unk7F07AAEC__12TUnk7F07A9E0Pv	game/Unk7F077878	7F07AAEC	deepseek-v4.1-flash	2026
 Pop__t6TStack2ZP16ACollisionObjecti32	game/Unk7F077878	7F07BFAC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 __18ACollisionManager2	game/Unk7F077878	7F07BFFC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 _._18ACollisionManager2	game/Unk7F077878	7F07C01C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
-Unk7F081608__12TUnk7F080D24	game/Unk7F077878	7F081608	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
+GetCollisionData__12TUnk7F080D24	game/Unk7F077878	7F081608	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 Unk7F085B8C__16ACollisionObject	game/Unk7F077878	7F085B8C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 fn_7F079A38	game/Unk7F077878	7F079A38	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F077878_ds12
 fn_7F077B9C	game/Unk7F077878	7F077B9C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F077878_ds12
@@ -7179,9 +7179,9 @@ PushBack__t7T2DList1Z12TUnk7F07A048P12TUnk7F07A048	game/Unk7F077878	7F07A808	dee
 InsertAfter__t7T2DList1Z12TUnk7F07A048P12TUnk7F07A048	game/Unk7F077878	7F07A950	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
 Push__t6TStack2ZP16ACollisionObjecti32RCP16ACollisionObject	game/Unk7F077878	7F07BF64	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
 PushBack__t7T2DList1Z16ACollisionObjectP16ACollisionObject	game/Unk7F077878	7F07DE20	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
-__12TUnk7F081788	game/Unk7F077878	7F081788	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
-PushBack__t8T2Vector2ZP12TUnk7F07E208i32RCP12TUnk7F07E208	game/Unk7F077878	7F081DFC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
-_._12TUnk7F081F48	game/Unk7F077878	7F081F64	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
+__18ACollisionModelSet	game/Unk7F077878	7F081788	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
+PushBack__t8T2Vector2ZP15ACollisionModeli32RCP15ACollisionModel	game/Unk7F077878	7F081DFC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
+_._23ACollisionModelInstance	game/Unk7F077878	7F081F64	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds13 landed da08d24
 fn_7F079A50	game/Unk7F077878	7F079A50	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F077878_ds13
 fn_7F08BB84	game/Unk7F086C1C	7F08BB84	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F086C1C_ds13
 _._15ATerrainSection	game/Unk7F086C1C	7F08E990	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F086C1C_ds13
@@ -7299,7 +7299,7 @@ fn_7F15EBA4	game/Unk7F15DDE0	7F15EBA4	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F15F1A8	game/Unk7F15DDE0	7F15F1A8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F15DDE0_ds13
 fn_7F15DF3C	game/Unk7F15DDE0	7F15DF3C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F15DDE0_ds13
 fn_7F15F04C	game/Unk7F15DDE0	7F15F04C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F15DDE0_ds13
-Unk7F18B7F4__12TUnk7F18B6C0f	game/Unk7F18B6C0	7F18B7F4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F18B6C0_ds13 landed da08d24
+Update__9TVibratorf	game/Unk7F18B6C0	7F18B7F4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F18B6C0_ds13 landed da08d24
 fn_7F18BF44	game/Unk7F18B6C0	7F18BF44	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F18B6C0_ds13
 fn_7F005464	game/Unk7F005200	7F005464	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F005200_ds14 rejected in review: hand-written compiler-generated _GLOBAL_.I (TUnk7F00A728 calling fn_7F00A6FC(1, 0xffff))
 PushBack__t7T2DList1Z12TUnk7F005200P12TUnk7F005200	game/Unk7F005200	7F0059C0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F005200_ds14 rejected in review: hand-written compiler-generated _GLOBAL_.I (TUnk7F00A728 calling fn_7F00A6FC(1, 0xffff))
@@ -8358,14 +8358,14 @@ FindFontRef__16T2GUIFontManagerPCc	game/Unk7F18C78C	7F18D610	claude	2026-12-22	m
 FindUnusedFontRef__16T2GUIFontManager	game/Unk7F18C78C	7F18D684	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
 CreateFontFromResource__16T2GUIFontManagerP17T2GUIFontResource	game/Unk7F18C78C	7F18D6B8	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
 DestroyFontRefs__16T2GUIFontManagerP17T2GUIFontResource	game/Unk7F18C78C	7F18D7A8	claude	2026-12-22	matched	ported from Unite, then worked out from the asm
-__12TUnk7F18B6C0	game/Unk7F18B6C0	7F18B6C0	claude	2026-12-22	matched	ported from Unite, adapted
-_._12TUnk7F18B6C0	game/Unk7F18B6C0	7F18B6EC	claude	2026-12-22	matched	ported from Unite, adapted
-Unk7F18B714__12TUnk7F18B6C0P24TInputGCDeviceController	game/Unk7F18B6C0	7F18B714	claude	2026-12-22	matched	ported from Unite, adapted
-Unk7F18B730__12TUnk7F18B6C0	game/Unk7F18B6C0	7F18B730	claude	2026-12-22	matched	ported from Unite, adapted
-Unk7F18B768__12TUnk7F18B6C0	game/Unk7F18B6C0	7F18B768	claude	2026-12-22	matched	ported from Unite, adapted
-Unk7F18B7A8__12TUnk7F18B6C0i	game/Unk7F18B6C0	7F18B7A8	claude	2026-12-22	matched	ported from Unite, adapted
-Unk7F18B8E4__12TUnk7F18B6C0i	game/Unk7F18B6C0	7F18B8E4	claude	2026-12-22	matched	ported from Unite, adapted
-Unk7F18B948__12TUnk7F18B6C0PQ224TInputGCDeviceController12MotorCommandi	game/Unk7F18B6C0	7F18B948	claude	2026-12-22	matched	ported from Unite, adapted
+__9TVibrator	game/Unk7F18B6C0	7F18B6C0	claude	2026-12-22	matched	ported from Unite, adapted
+_._9TVibrator	game/Unk7F18B6C0	7F18B6EC	claude	2026-12-22	matched	ported from Unite, adapted
+Create__9TVibratorP24TInputGCDeviceController	game/Unk7F18B6C0	7F18B714	claude	2026-12-22	matched	ported from Unite, adapted
+Destroy__9TVibrator	game/Unk7F18B6C0	7F18B730	claude	2026-12-22	matched	ported from Unite, adapted
+Reset__9TVibrator	game/Unk7F18B6C0	7F18B768	claude	2026-12-22	matched	ported from Unite, adapted
+Enable__9TVibratori	game/Unk7F18B6C0	7F18B7A8	claude	2026-12-22	matched	ported from Unite, adapted
+Pause__9TVibratori	game/Unk7F18B6C0	7F18B8E4	claude	2026-12-22	matched	ported from Unite, adapted
+RunScript__9TVibratorPQ224TInputGCDeviceController12MotorCommandi	game/Unk7F18B6C0	7F18B948	claude	2026-12-22	matched	ported from Unite, adapted
 fn_7F18B994	game/Unk7F18B994	7F18B994	claude	2026-12-22	matched	ported from Unite, adapted
 _._5T2GUI	game/Unk7F18B994	7F18B9F8	claude	2026-12-22	matched	ported from Unite, adapted
 fn_7F18BA48	game/Unk7F18B994	7F18BA48	claude	2026-12-22	matched	ported from Unite, adapted
@@ -9264,19 +9264,19 @@ fn_7F07DE98	game/Unk7F07DE98	7F07DE98	claude	2026-12-23	matched	Ported from Unit
 fn_7F07DFF8	game/Unk7F07DE98	7F07DFF8	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 _._12TUnk7F07DFF8	game/Unk7F07DE98	7F07E16C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07E208	game/Unk7F07DE98	7F07E208	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
-_._12TUnk7F07E208	game/Unk7F07DE98	7F07E280	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+_._15ACollisionModel	game/Unk7F07DE98	7F07E280	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07E4B8	game/Unk7F07DE98	7F07E4B8	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07F01C	game/Unk7F07DE98	7F07F01C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07F940	game/Unk7F07DE98	7F07F940	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07FC6C	game/Unk7F07DE98	7F07FC6C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F08014C	game/Unk7F07DE98	7F08014C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
-_._12TUnk7F081788	game/Unk7F07DE98	7F0817B0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+_._18ACollisionModelSet	game/Unk7F07DE98	7F0817B0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F08184C	game/Unk7F07DE98	7F08184C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 InsertGap__t8T2Vector2Z18TUnk7F07F25CRecordi100iii	game/Unk7F07DE98	7F081A38	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 InsertBefore__t8T2Vector2Z18TUnk7F07F25CRecordi100GQ2t8T2Vector2Z18TUnk7F07F25CRecordi100_8IteratorRC18TUnk7F07F25CRecordi	game/Unk7F07DE98	7F081B2C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 InsertGap__t8T2Vector2Z18TUnk7F080D24Recordi100iii	game/Unk7F07DE98	7F081BF4	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 InsertBefore__t8T2Vector2Z18TUnk7F080D24Recordi100GQ2t8T2Vector2Z18TUnk7F080D24Recordi100_8IteratorRC18TUnk7F080D24Recordi	game/Unk7F07DE98	7F081CFC	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
-Clear__t8T2Vector2ZP12TUnk7F07E208i32	game/Unk7F07DE98	7F081DC0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+Clear__t8T2Vector2ZP15ACollisionModeli32	game/Unk7F07DE98	7F081DC0	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 Size__Ct8T2Vector2Z16TUnk7F081930Itemi256	game/Unk7F004000	7F004FE4	claude	2026-12-23	matched	T2Vector Size
 fn_7F07F25C	game/Unk7F07DE98	7F07F25C	claude	2026-12-23	parked	FRAMEGAP: exact except for 16 bytes of the frame before vWorld (sp+0xC8) that nothing touches; with a dummy TVector4 there it is VERIFIED
 fn_7F0CBD9C	game/Unk7F0CBD78	7F0CBD9C	claude	2026-12-23	matched	Written from the asm on the shared ABaseEntity
@@ -9297,16 +9297,16 @@ fn_7F0CC408	game/Unk7F0CBD78	7F0CC408	claude	2026-12-23	matched	Written from the
 fn_7F0C9AA0	game/Unk7F0C9AA0	7F0C9AA0	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 fn_7F0C9FFC	game/Unk7F0C9AA0	7F0C9FFC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 fn_7F0CA0B8	game/Unk7F0C9AA0	7F0CA0B8	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-PopBack__t8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0C9AA0	7F0CA680	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-GetMaxSize__Ct8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0C9AA0	7F0CA6EC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-PushBack__t8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0C9AA0	7F0CA6F4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-_._12TUnk7F0CA710	game/Unk7F0C9AA0	7F0CA710	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-HitNonSolidObject__12TUnk7F0CA710P16ACollisionObject	game/Unk7F0C9AA0	7F0CA744	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+PopBack__t8T2Vector2Z24AMoveHelperObjectTouchedi5	game/Unk7F0C9AA0	7F0CA680	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+GetMaxSize__Ct8T2Vector2Z24AMoveHelperObjectTouchedi5	game/Unk7F0C9AA0	7F0CA6EC	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+PushBack__t8T2Vector2Z24AMoveHelperObjectTouchedi5	game/Unk7F0C9AA0	7F0CA6F4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+_._28AMoveHelperMoveHelperFunctor	game/Unk7F0C9AA0	7F0CA710	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+HitNonSolidObject__28AMoveHelperMoveHelperFunctorP16ACollisionObject	game/Unk7F0C9AA0	7F0CA744	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 Unk7F0CA7B4__FP11ACharEntityRC8TVector4R8TVector4	game/Unk7F0C9AA0	7F0CA7B4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-_._12TUnk7F0CA7E8	game/Unk7F0C9AA0	7F0CA7E8	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-PreFilterSweptAABBPoly__12TUnk7F0CA7E8RC8TVector4PC8TVector4	game/Unk7F0C9AA0	7F0CA81C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-HitGroup__12TUnk7F0CA7E8RC8TString8i	game/Unk7F0C9AA0	7F0CA89C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
-HitNonSolidObject__12TUnk7F0CA7E8P16ACollisionObject	game/Unk7F0C9AA0	7F0CA8C4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+_._32AMoveHelperSlideCollisionFunctor	game/Unk7F0C9AA0	7F0CA7E8	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+PreFilterSweptAABBPoly__32AMoveHelperSlideCollisionFunctorRC8TVector4PC8TVector4	game/Unk7F0C9AA0	7F0CA81C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+HitGroup__32AMoveHelperSlideCollisionFunctorRC8TString8i	game/Unk7F0C9AA0	7F0CA89C	claude	2026-12-23	matched	Written from the asm on the shared entity classes
+HitNonSolidObject__32AMoveHelperSlideCollisionFunctorP16ACollisionObject	game/Unk7F0C9AA0	7F0CA8C4	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 GetClass__C5AProp	game/AProp	7F0CA934	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 CreateTObject__5AProp	game/AProp	7F0CA940	claude	2026-12-23	matched	Written from the asm on the shared entity classes
 CreateTObjectInPlace__5APropPv	game/AProp	7F0CA948	claude	2026-12-23	matched	Written from the asm on the shared entity classes
@@ -9516,7 +9516,7 @@ fn_7F0C1244	game/Unk7F0BE9A4	7F0C1244	claude	2026-12-23	matched	From OpenToshi's
 fn_7F0C12AC	game/Unk7F0BE9A4	7F0C12AC	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 fn_7F0C1758	game/Unk7F0BE9A4	7F0C1758	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 fn_7F0C1964	game/Unk7F0BE9A4	7F0C1964	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
-Clear__t8T2Vector2Z16TUnk7F0C9FFCItemi5	game/Unk7F0BE9A4	7F0C1A98	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
+Clear__t8T2Vector2Z24AMoveHelperObjectTouchedi5	game/Unk7F0BE9A4	7F0C1A98	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 _._20EntityContactFunctor	game/Unk7F0BE9A4	7F0C1B4C	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 HitNonSolidObject__20EntityContactFunctorP16ACollisionObject	game/Unk7F0BE9A4	7F0C1B80	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
 HitGroup__20EntityContactFunctorRC8TString8i	game/Unk7F0BE9A4	7F0C1BC0	claude	2026-12-23	matched	From OpenToshi's AGndMotorComponent
@@ -10628,23 +10628,23 @@ HitIgnorableObject__12TUnk7F086C6CP16ACollisionObject	game/Unk7F086C6C	7F086C6C	
 HitNonSolidObject__12TUnk7F086C6CP16ACollisionObject	game/Unk7F086C6C	7F086CAC	claude	2026-12-23	matched	from Unite
 _._12TUnk7F086C6C	game/Unk7F086C6C	7F086CB8	claude	2026-12-23	matched	from Unite
 PreFilterAABBPoly__12TUnk7F086CF4RC8TVector4	game/Unk7F086CEC	7F086D28	claude	2026-12-23	matched	from Unite
-__12TUnk7F086D6C	game/TUnk7F086D6C	7F086D6C	claude	2026-12-23	matched	from Unite
-_._12TUnk7F086D6C	game/TUnk7F086D6C	7F086D80	claude	2026-12-23	matched	from Unite
-Unk7F086E68__12TUnk7F086D6CP12TUnk7F087270	game/TUnk7F086D6C	7F086E68	claude	2026-12-23	matched	from Unite
-FindTexture__12TUnk7F086D6CPCcPP12TUnk7F087270Pi	game/TUnk7F086D6C	7F086EB4	claude	2026-12-23	matched	from Unite
-IsEmpty__Ct7T2DList1Z12TUnk7F087270	game/TUnk7F086D6C	7F086F80	claude	2026-12-23	matched	from Unite
-DeleteAll__t7T2DList1Z12TUnk7F087270	game/TUnk7F086D6C	7F086FC8	claude	2026-12-23	matched	from Unite
-Begin__Ct7T2DList1Z12TUnk7F087270	game/TUnk7F086D6C	7F087048	claude	2026-12-23	matched	from Unite
-__12TUnk7F087060	game/TUnk7F087270	7F087060	claude	2026-12-23	matched	from Unite
-Unk7F08709C__12TUnk7F087060Pv	game/TUnk7F087270	7F08709C	claude	2026-12-23	matched	from Unite
-Unk7F087230__12TUnk7F087060	game/TUnk7F087270	7F087230	claude	2026-12-23	matched	from Unite
-__12TUnk7F087270	game/TUnk7F087270	7F087270	claude	2026-12-23	matched	from Unite
-_._12TUnk7F087270	game/TUnk7F087270	7F0872CC	claude	2026-12-23	matched	from Unite
-Unk7F087320__12TUnk7F087270	game/TUnk7F087270	7F087320	claude	2026-12-23	matched	from Unite
-Unk7F0873FC__12TUnk7F087270P4TTRB	game/TUnk7F087270	7F0873FC	claude	2026-12-23	matched	from Unite
-Unk7F087444__12TUnk7F087270Pv	game/TUnk7F087270	7F087444	claude	2026-12-23	matched	from Unite
-GetTexture__12TUnk7F087270i	game/TUnk7F087270	7F0875CC	claude	2026-12-23	matched	from Unite
-FindTexture__12TUnk7F087270PCc	game/TUnk7F087270	7F0875DC	claude	2026-12-23	matched	from Unite
+__27AMaterialLibraryManagerList	game/AMaterialLibraryManagerList	7F086D6C	claude	2026-12-23	matched	from Unite
+_._27AMaterialLibraryManagerList	game/AMaterialLibraryManagerList	7F086D80	claude	2026-12-23	matched	from Unite
+DestroyLibrary__27AMaterialLibraryManagerListP16AMaterialLibrary	game/AMaterialLibraryManagerList	7F086E68	claude	2026-12-23	matched	from Unite
+FindTexture__27AMaterialLibraryManagerListPCcPP16AMaterialLibraryPi	game/AMaterialLibraryManagerList	7F086EB4	claude	2026-12-23	matched	from Unite
+IsEmpty__Ct7T2DList1Z16AMaterialLibrary	game/AMaterialLibraryManagerList	7F086F80	claude	2026-12-23	matched	from Unite
+DeleteAll__t7T2DList1Z16AMaterialLibrary	game/AMaterialLibraryManagerList	7F086FC8	claude	2026-12-23	matched	from Unite
+Begin__Ct7T2DList1Z16AMaterialLibrary	game/AMaterialLibraryManagerList	7F087048	claude	2026-12-23	matched	from Unite
+__12TUnk7F087060	game/AMaterialLibrary	7F087060	claude	2026-12-23	matched	from Unite
+Unk7F08709C__12TUnk7F087060Pv	game/AMaterialLibrary	7F08709C	claude	2026-12-23	matched	from Unite
+Unk7F087230__12TUnk7F087060	game/AMaterialLibrary	7F087230	claude	2026-12-23	matched	from Unite
+__16AMaterialLibrary	game/AMaterialLibrary	7F087270	claude	2026-12-23	matched	from Unite
+_._16AMaterialLibrary	game/AMaterialLibrary	7F0872CC	claude	2026-12-23	matched	from Unite
+DestroyTextures__16AMaterialLibrary	game/AMaterialLibrary	7F087320	claude	2026-12-23	matched	from Unite
+LoadTRBFile__16AMaterialLibraryP4TTRB	game/AMaterialLibrary	7F0873FC	claude	2026-12-23	matched	from Unite
+LoadTTLData__16AMaterialLibraryPv	game/AMaterialLibrary	7F087444	claude	2026-12-23	matched	from Unite
+GetTexture__16AMaterialLibraryi	game/AMaterialLibrary	7F0875CC	claude	2026-12-23	matched	from Unite
+FindTextureIndex__16AMaterialLibraryPCc	game/AMaterialLibrary	7F0875DC	claude	2026-12-23	matched	from Unite
 _._12TUnk7F087668	game/TUnk7F087668	7F0876F8	claude	2026-12-23	matched	from Unite
 GetStringID__12TUnk7F087668PCc	game/TUnk7F087668	7F087758	claude	2026-12-23	matched	from Unite
 __14ALocaleManager	game/ALocaleManager	7F0877E0	claude	2026-12-23	matched	from Unite
@@ -10688,7 +10688,7 @@ __22ATextureLibraryManager	game/ATextureLibraryManager	7F0311BC	claude	2026-12-2
 _._22ATextureLibraryManager	game/ATextureLibraryManager	7F0311F4	claude	2026-12-23	matched	from Unite and OpenToshi
 FindTexture__22ATextureLibraryManagerPCc	game/ATextureLibraryManager	7F03123C	claude	2026-12-23	matched	from Unite and OpenToshi
 LoadLibrary__22ATextureLibraryManagerPCc	game/ATextureLibraryManager	7F0313CC	claude	2026-12-23	matched	from Unite and OpenToshi
-AddLibrary__22ATextureLibraryManagerP12TUnk7F087270	game/ATextureLibraryManager	7F03142C	claude	2026-12-23	matched	from Unite and OpenToshi
+AddLibrary__22ATextureLibraryManagerP16AMaterialLibrary	game/ATextureLibraryManager	7F03142C	claude	2026-12-23	matched	from Unite and OpenToshi
 CreateLibrary__22ATextureLibraryManagerP4TTRB	game/ATextureLibraryManager	7F031540	claude	2026-12-23	matched	from Unite and OpenToshi
 Create__22ATextureLibraryManager	game/ATextureLibraryManager	7F031760	claude	2026-12-23	matched	from Unite and OpenToshi
 Destroy__22ATextureLibraryManager	game/ATextureLibraryManager	7F0317D4	claude	2026-12-23	matched	from Unite and OpenToshi
@@ -10703,7 +10703,7 @@ At__t17TUnk7F173460Stack1ZP14AT2TextureNodei	game/ATextureLibraryManager	7F031A0
 PopFront__t7T2DList1Z14AT2TextureNode	game/ATextureLibraryManager	7F031A38	claude	2026-12-23	matched	from Unite and OpenToshi
 DeleteAll__t7T2DList1Z14AT2TextureNode	game/ATextureLibraryManager	7F031A6C	claude	2026-12-23	matched	from Unite and OpenToshi
 Load__14AT2TextureNodePv	game/AT2TextureNode	7F031ABC	claude	2026-12-23	matched	from Unite and OpenToshi
-Share__14AT2TextureNodeP19TUnk7F086EB4Texture	game/AT2TextureNode	7F031B30	claude	2026-12-23	matched	from Unite and OpenToshi
+Share__14AT2TextureNodeP8ATexture	game/AT2TextureNode	7F031B30	claude	2026-12-23	matched	from Unite and OpenToshi
 Unload__14AT2TextureNode	game/AT2TextureNode	7F031B7C	claude	2026-12-23	matched	from Unite and OpenToshi
 __19AXYZViewportManager	game/AXYZViewportManager	7F031C38	claude	2026-12-23	matched	from Unite and OpenToshi
 _._19AXYZViewportManager	game/AXYZViewportManager	7F032138	claude	2026-12-23	matched	from Unite and OpenToshi
@@ -10974,31 +10974,31 @@ fn_7F00514C	game/Unk7F004000	7F00514C	claude	2026-12-23	matched	written from the
 Unk7F01B6A0__13ASoundManager	game/Unk7F01610C	7F01B6A0	claude	2026-12-23	matched	written from the disassembly
 Unk7F051124__12TUnk7F05023Cf	game/Unk7F050228	7F051124	claude	2026-12-23	matched	written from the disassembly
 Unk7F087DE8__12TUnk7F086C1Cf	game/Unk7F087AD0	7F087DE8	claude	2026-12-23	matched	written from the disassembly
-__12TUnkStateMgr	game/TUnkStateMgr	7F045B74	claude	2026-12-23	matched	written from the disassembly
-_._12TUnkStateMgr	game/TUnkStateMgr	7F045BB0	claude	2026-12-23	matched	written from the disassembly
-Create__12TUnkStateMgr	game/TUnkStateMgr	7F045BEC	claude	2026-12-23	matched	written from the disassembly
-Update__12TUnkStateMgrf	game/TUnkStateMgr	7F045EF4	claude	2026-12-23	matched	written from the disassembly
-Destroy__12TUnkStateMgr	game/TUnkStateMgr	7F045FF4	claude	2026-12-23	matched	written from the disassembly
-PushState__12TUnkStateMgrP10AGameState	game/TUnkStateMgr	7F0460C0	claude	2026-12-23	matched	written from the disassembly
-PopCurrentState__12TUnkStateMgr	game/TUnkStateMgr	7F046234	claude	2026-12-23	matched	written from the disassembly
-PopState__12TUnkStateMgrP10AGameState	game/TUnkStateMgr	7F046280	claude	2026-12-23	matched	written from the disassembly
-GetCurrentState__12TUnkStateMgr	game/TUnkStateMgr	7F04640C	claude	2026-12-23	matched	written from the disassembly
-PopAllStates__12TUnkStateMgr	game/TUnkStateMgr	7F046434	claude	2026-12-23	matched	written from the disassembly
-SetFadeVisible__12TUnkStateMgri	game/TUnkStateMgr	7F046518	claude	2026-12-23	matched	written from the disassembly
-SetFadeAlpha__12TUnkStateMgrf	game/TUnkStateMgr	7F04656C	claude	2026-12-23	matched	written from the disassembly
-GetFadeAlpha__12TUnkStateMgr	game/TUnkStateMgr	7F0465A4	claude	2026-12-23	matched	written from the disassembly
-FadeOut__12TUnkStateMgrf	game/TUnkStateMgr	7F0465E4	claude	2026-12-23	matched	written from the disassembly
-FadeIn__12TUnkStateMgrf	game/TUnkStateMgr	7F046638	claude	2026-12-23	matched	written from the disassembly
-IsFading__12TUnkStateMgr	game/TUnkStateMgr	7F046690	claude	2026-12-23	matched	written from the disassembly
-UpdateFade__12TUnkStateMgrf	game/TUnkStateMgr	7F0466C8	claude	2026-12-23	matched	written from the disassembly
-DestroyElements__12TUnkStateMgr	game/TUnkStateMgr	7F04676C	claude	2026-12-23	matched	written from the disassembly
-ShowBars__12TUnkStateMgrif	game/TUnkStateMgr	7F04686C	claude	2026-12-23	matched	written from the disassembly
-UpdateBars__12TUnkStateMgrf	game/TUnkStateMgr	7F046A70	claude	2026-12-23	matched	written from the disassembly
-Back__t8T2Vector2ZP10AGameStatei10	game/TUnkStateMgr	7F046C18	claude	2026-12-23	matched	written from the disassembly
-PopBack__t8T2Vector2ZP10AGameStatei10	game/TUnkStateMgr	7F046C28	claude	2026-12-23	matched	written from the disassembly
-IsEmpty__Ct8T2Vector2ZP10AGameStatei10	game/TUnkStateMgr	7F046C48	claude	2026-12-23	matched	written from the disassembly
-PushBack__t8T2Vector2ZP10AGameStatei10RCP10AGameState	game/TUnkStateMgr	7F046C58	claude	2026-12-23	matched	written from the disassembly
-Size__Ct8T2Vector2ZP10AGameStatei10	game/TUnkStateMgr	7F046C7C	claude	2026-12-23	matched	written from the disassembly
+__20AGameStateController	game/AGameStateController	7F045B74	claude	2026-12-23	matched	written from the disassembly
+_._20AGameStateController	game/AGameStateController	7F045BB0	claude	2026-12-23	matched	written from the disassembly
+Create__20AGameStateController	game/AGameStateController	7F045BEC	claude	2026-12-23	matched	written from the disassembly
+Update__20AGameStateControllerf	game/AGameStateController	7F045EF4	claude	2026-12-23	matched	written from the disassembly
+Destroy__20AGameStateController	game/AGameStateController	7F045FF4	claude	2026-12-23	matched	written from the disassembly
+PushState__20AGameStateControllerP10AGameState	game/AGameStateController	7F0460C0	claude	2026-12-23	matched	written from the disassembly
+PopCurrentState__20AGameStateController	game/AGameStateController	7F046234	claude	2026-12-23	matched	written from the disassembly
+PopState__20AGameStateControllerP10AGameState	game/AGameStateController	7F046280	claude	2026-12-23	matched	written from the disassembly
+GetCurrentState__20AGameStateController	game/AGameStateController	7F04640C	claude	2026-12-23	matched	written from the disassembly
+ResetStack__20AGameStateController	game/AGameStateController	7F046434	claude	2026-12-23	matched	written from the disassembly
+EnableFade__20AGameStateControlleri	game/AGameStateController	7F046518	claude	2026-12-23	matched	written from the disassembly
+SetFade__20AGameStateControllerf	game/AGameStateController	7F04656C	claude	2026-12-23	matched	written from the disassembly
+GetFade__20AGameStateController	game/AGameStateController	7F0465A4	claude	2026-12-23	matched	written from the disassembly
+FadeToBlack__20AGameStateControllerf	game/AGameStateController	7F0465E4	claude	2026-12-23	matched	written from the disassembly
+FadeFromBlack__20AGameStateControllerf	game/AGameStateController	7F046638	claude	2026-12-23	matched	written from the disassembly
+IsFading__20AGameStateController	game/AGameStateController	7F046690	claude	2026-12-23	matched	written from the disassembly
+UpdateFade__20AGameStateControllerf	game/AGameStateController	7F0466C8	claude	2026-12-23	matched	written from the disassembly
+UnloadGUI__20AGameStateController	game/AGameStateController	7F04676C	claude	2026-12-23	matched	written from the disassembly
+SetWidescreen__20AGameStateControllerif	game/AGameStateController	7F04686C	claude	2026-12-23	matched	written from the disassembly
+UpdateWidescreen__20AGameStateControllerf	game/AGameStateController	7F046A70	claude	2026-12-23	matched	written from the disassembly
+Back__t8T2Vector2ZP10AGameStatei10	game/AGameStateController	7F046C18	claude	2026-12-23	matched	written from the disassembly
+PopBack__t8T2Vector2ZP10AGameStatei10	game/AGameStateController	7F046C28	claude	2026-12-23	matched	written from the disassembly
+IsEmpty__Ct8T2Vector2ZP10AGameStatei10	game/AGameStateController	7F046C48	claude	2026-12-23	matched	written from the disassembly
+PushBack__t8T2Vector2ZP10AGameStatei10RCP10AGameState	game/AGameStateController	7F046C58	claude	2026-12-23	matched	written from the disassembly
+Size__Ct8T2Vector2ZP10AGameStatei10	game/AGameStateController	7F046C7C	claude	2026-12-23	matched	written from the disassembly
 __13AArtMenuState	game/AArtMenuState	7F046CF4	claude	2026-12-23	matched	written from the disassembly
 _._13AArtMenuState	game/AArtMenuState	7F046DC0	claude	2026-12-23	matched	written from the disassembly
 OnActivate__13AArtMenuState	game/AArtMenuState	7F046E3C	claude	2026-12-23	matched	written from the disassembly
@@ -11978,9 +11978,9 @@ SetElementScale__FP12T2GUIElementff	game/Unk7F0665A4	7F066CA4	claude	2026-12-23	
 GetLongestLineWidth__FPCUsP9T2GUIFontff	game/Unk7F0665A4	7F066E24	claude	2026-12-23	matched	the numbers of a removed function added
 AddChildRight__FP12T2GUIElementT0ff	game/Unk7F0665A4	7F066FFC	claude	2026-12-23	matched	the numbers of a removed function added
 Unk7F021144__FPQ27TMemory8MemBlockUiUi	game/Unk7F021144	7F021144	claude	2026-12-23	matched	Written from scratch
-_._12TUnk7F0211C4	game/Unk7F0211C4	7F0211C4	claude	2026-12-23	matched	Written from scratch
-Tick__12TUnk7F0211C4f	game/Unk7F0211C4	7F021270	claude	2026-12-23	matched	Written from scratch
-ShowTexts__12TUnk7F0211C4	game/Unk7F0211C4	7F021434	claude	2026-12-23	matched	Written from scratch
+_._13AMemoryScreen	game/Unk7F0211C4	7F0211C4	claude	2026-12-23	matched	Written from scratch
+Tick__13AMemoryScreenf	game/Unk7F0211C4	7F021270	claude	2026-12-23	matched	Written from scratch
+UpdateTextWidths__13AMemoryScreen	game/Unk7F0211C4	7F021434	claude	2026-12-23	matched	Written from scratch
 __13ACheatManager	game/Unk7F0214AC	7F0214AC	claude	2026-12-23	matched	Written from scratch
 _._13ACheatManager	game/Unk7F0214AC	7F0215BC	claude	2026-12-23	matched	Written from scratch
 InitButtons__13ACheatManager	game/Unk7F0214AC	7F021658	claude	2026-12-23	matched	Written from scratch

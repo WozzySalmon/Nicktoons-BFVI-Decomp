@@ -1,8 +1,8 @@
 // Unit 0x7F18EDFC-0x7F18FCB0: collision tests of boxes
-// (include/toshi/TUnk7F18EDFC.h).
+// (include/toshi/TCollision.h).
 
 #include <new>
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 #include "toshi/TMath.h"
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
@@ -18,7 +18,7 @@ static inline TFLOAT GetSign(TFLOAT a_fValue)
     return 0.0f;
 }
 
-TBOOL fn_7F18EDFC(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, const TVector4 &a_rcCenter2,
+TBOOL TCollision::AABBvsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, const TVector4 &a_rcCenter2,
                   const TVector4 &a_rcHalfSize2)
 {
     if (a_rcCenter1.x - a_rcHalfSize1.x > a_rcCenter2.x + a_rcHalfSize2.x ||
@@ -39,7 +39,7 @@ static inline void SetOrigin(TVector4 &a_rVector)
     a_rVector.w = 1.0f;
 }
 
-TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, const TVector4 &a_rcDirection,
+TBOOL TCollision::AABBSweptvsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, const TVector4 &a_rcDirection,
                   const TVector4 &a_rcCenter2, const TVector4 &a_rcHalfSize2, TVector4 &a_rNormal,
                   TFLOAT &a_rfDistance)
 {
@@ -92,7 +92,7 @@ TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
     return TFALSE;
 }
 
-TINT fn_7F18F0F0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+TINT TCollision::AABBSweptvsPlane(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                  const TPlane &a_rcPlane, TFLOAT &a_rfDistance)
 {
     const TVector4 &rcPlane = a_rcPlane.AsVector4();
@@ -140,7 +140,7 @@ static const TFLOAT s_afEdges[24][4] = {
     {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f},
 };
 
-TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+TBOOL TCollision::AABBSweptvsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                   const TVector4 *const *a_ppVertices, TFLOAT &a_rfDistance)
 {
     {
@@ -228,7 +228,7 @@ TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, cons
     return bHit;
 }
 
-void fn_7F18F7D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+void TCollision::AABBSweptArea(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                  TFLOAT a_fDistance, TVector4 &a_rOutCenter, TVector4 &a_rOutHalfSize)
 {
     a_rOutCenter = a_rcDirection;
@@ -241,7 +241,7 @@ void fn_7F18F7D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const
 
 // Gottschalk's 15 axes on which the boxes can be apart: the sides of each, and
 // the products of their edges.
-TBOOL fn_7F18F8C0(const TVector4 &a_rcCenter1, TVector4 a_vHalfSize1, TVector4 a_vCenter2,
+TBOOL TCollision::AABBvsOBB(const TVector4 &a_rcCenter1, TVector4 a_vHalfSize1, TVector4 a_vCenter2,
                   const TMatrix44 &a_rcMatrix2, const TVector4 &a_rcHalfSize2)
 {
     TVector4 vecT = a_vCenter2 - a_rcCenter1;

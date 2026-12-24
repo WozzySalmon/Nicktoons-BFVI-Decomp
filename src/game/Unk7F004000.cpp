@@ -31,9 +31,9 @@
 #include "game/T2GUIElement.h"
 #include "toshi/T2Vector.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F081788.h"
+#include "game/ACollisionModelSet.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F086D6C.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/ASubtitleManager.h"
 #include "game/TUnk7F0AF39C.h"
@@ -52,7 +52,7 @@
 #include "game/TUnk8013558C.h"
 #include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -84,7 +84,7 @@ void fn_7F066510() __asm__("Unk7F066510__Fv");
 void fn_7F18D384() __asm__("fn_7F18D384");
 void fn_7F0110B4() __asm__("fn_7F0110B4");
 
-template <> TINT T2Vector<TUnk7F07E208 *, 32>::Size() const;
+template <> TINT T2Vector<ACollisionModel *, 32>::Size() const;
 template <> TINT T2Vector<TUnk7F081930Item, 256>::Size() const;
 template <> TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack();
 template <> TBOOL T2DList<AModelInstance>::IsEmpty() const;
@@ -124,8 +124,8 @@ void Unk7F004100()
 
 void AApplication::Exit(TBOOL a_bToMenu)
 {
-    if (IsCreated(TUnkStateMgr::ms_pSingleton) && TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
-        ((SaveLoadSKU *)TUnkStateMgr::ms_pSingleton->GetCurrentState())->CancelJob();
+    if (IsCreated(AGameStateController::ms_pSingleton) && AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&SaveLoad::ms_oClass) == TTRUE) {
+        ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetCurrentState())->CancelJob();
     } else {
         if (IsCreated(AAutosaveManager::GetSingleton())) {
             TINT iState = AAutosaveManager::GetSingleton()->m_eState;
@@ -270,7 +270,7 @@ TBOOL AApplication::OnDestroy()
         fn_7F066510();
         AGUIManager::ms_pSingleton->UnloadLibrary(0);
         AGUIManager::ms_pSingleton->UnloadLibrary(1);
-        m_pStates->DestroyElements();
+        m_pStates->UnloadGUI();
         delete TUnk7F0697A0::ms_pSingleton;
         delete TUnk7F05023C::ms_pSingleton;
         delete AGUIManager::ms_pSingleton;
@@ -280,12 +280,12 @@ TBOOL AApplication::OnDestroy()
             delete AFXCompositionManager::ms_pSingleton;
         if (IsCreated(TParticleSystem::GetSingleton()))
             delete TParticleSystem::GetSingleton();
-        if (IsCreated(TUnk7F086D6C::ms_pSingleton)) {
-            TUnk7F086D6C::ms_pSingleton->Unk7F086DB0();
-            delete TUnk7F086D6C::ms_pSingleton;
+        if (IsCreated(AMaterialLibraryManagerList::ms_pSingleton)) {
+            AMaterialLibraryManagerList::ms_pSingleton->Unk7F086DB0();
+            delete AMaterialLibraryManagerList::ms_pSingleton;
         }
         if (m_pStates != TNULL) {
-            m_pStates->PopAllStates();
+            m_pStates->ResetStack();
             m_pStates->Destroy();
             delete m_pStates;
             m_pStates = TNULL;
@@ -405,7 +405,7 @@ void TUnkPointerVector::Clear()
     m_iNumElements = 0;
 }
 
-template <> TINT T2Vector<TUnk7F07E208 *, 32>::Size() const
+template <> TINT T2Vector<ACollisionModel *, 32>::Size() const
 {
     return m_iNumElements;
 }

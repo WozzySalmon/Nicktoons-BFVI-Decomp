@@ -23,8 +23,8 @@
 #include "game/ASavageCabbageLeaves.h"
 #include "game/ASavageCabbageTentacle.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F081788.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelSet.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/AGndMotorComponent.h"
@@ -32,7 +32,7 @@
 #include "game/TUnk7F0CFlags.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
@@ -193,15 +193,15 @@ void ASavageCabbage::Create()
     m_pState = new AEntityStateComponent(this);
 
     if (!m_pCollision) {
-        TUnk7F081788 *pMeshes = m_apHeads[0]->m_pModelInstance->m_pUnk44->m_pCollision;
-        m_apMeshes[0] = new TUnk7F081F48();
-        m_apMeshes[0]->Init(pMeshes, m_apHeads[0]->m_pModelInstance->m_pUnk4C);
+        ACollisionModelSet *pMeshes = m_apHeads[0]->m_pModelInstance->m_pUnk44->m_pCollision;
+        m_apMeshes[0] = new ACollisionModelInstance();
+        m_apMeshes[0]->Create(pMeshes, m_apHeads[0]->m_pModelInstance->m_pUnk4C);
         pMeshes = m_apHeads[1]->m_pModelInstance->m_pUnk44->m_pCollision;
-        m_apMeshes[1] = new TUnk7F081F48();
-        m_apMeshes[1]->Init(pMeshes, m_apHeads[1]->m_pModelInstance->m_pUnk4C);
+        m_apMeshes[1] = new ACollisionModelInstance();
+        m_apMeshes[1]->Create(pMeshes, m_apHeads[1]->m_pModelInstance->m_pUnk4C);
         pMeshes = m_apHeads[2]->m_pModelInstance->m_pUnk44->m_pCollision;
-        m_apMeshes[2] = new TUnk7F081F48();
-        m_apMeshes[2]->Init(pMeshes, m_apHeads[2]->m_pModelInstance->m_pUnk4C);
+        m_apMeshes[2] = new ACollisionModelInstance();
+        m_apMeshes[2]->Create(pMeshes, m_apHeads[2]->m_pModelInstance->m_pUnk4C);
         m_pCollision = new ACollisionObject(this, 1, 0);
         m_pCollision->SetHalfSize(s_avHeadSizes[0]);
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
@@ -495,7 +495,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                     }
                 }
                 AFlythroughState *pState = new (g_apPoolBlocks[0]) AFlythroughState("GBCS-00");
-                TUnkStateMgr::ms_pSingleton->PushState(pState);
+                AGameStateController::ms_pSingleton->PushState(pState);
                 m_bUnk420 = TFALSE;
                 m_fWaitTime = 10.0f;
             }
@@ -1242,7 +1242,7 @@ void ASavageCabbage::CheckVomitHits()
             TVector4 vCenter;
             TVector4 vHalfSize;
             if (pEntity->GetCollisionObject()->m_pUnk84) {
-                TUnk7F081F48 *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
+                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
                 vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
                 vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
                 vCenter.y += vHalfSize.y;

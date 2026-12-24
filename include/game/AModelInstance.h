@@ -8,7 +8,7 @@ class TMatrix44;
 class TModelAnimInterface;
 class AModel;
 class ASoundBreakpointComponent;
-class TUnk7F081F48;
+class ACollisionModelInstance;
 class ABreakpointComponent;
 class TUnk7F17BC10;
 
@@ -82,7 +82,7 @@ public:
     AModel *m_pUnk44;          // 0x44
     TModelAnimInterface *m_pUnk48;  // 0x48
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C
-    TUnk7F081F48 *m_pUnk50;         // 0x50
+    ACollisionModelInstance *m_pUnk50;         // 0x50
     ASoundBreakpointComponent *m_pUnk54;         // 0x54
     ABreakpointComponent *m_pUnk58;         // 0x58
     TUINT16 m_uiUnk5C;              // 0x5C

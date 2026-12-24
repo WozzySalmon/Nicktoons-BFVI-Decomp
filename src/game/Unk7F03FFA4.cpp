@@ -12,7 +12,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/AInputManager2.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -35,7 +35,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
             pState->Unk7F050CE4(6);
             AInputManager2::ms_pSingleton->m_oUnk138 = oPause.m_oController;
             if (TSingleton<AAutosaveManager>::ms_pSingleton->m_eState != AAutosaveManager::STATE_Idle)
-                TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());
+                AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());
         }
     }
 
@@ -44,7 +44,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
         TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E30C(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE) {
             g_oTheApp.SetPaused(TTRUE);
-            TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());
+            AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());
             AInputManager2::ms_pSingleton->m_oUnk138 = oTrophies.m_oController;
         }
     }

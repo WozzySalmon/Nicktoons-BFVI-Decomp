@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AInGameDisableAutosaveState.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 #include "game/InGameMenuStates.h"
 
@@ -76,7 +76,7 @@ TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         ACheckAutosave *pAutosave = new ACheckAutosave(this);
         pAutosave->Unk21();
-        TUnkStateMgr::ms_pSingleton->PushState(pAutosave);
+        AGameStateController::ms_pSingleton->PushState(pAutosave);
         break;
     }
     case 3:

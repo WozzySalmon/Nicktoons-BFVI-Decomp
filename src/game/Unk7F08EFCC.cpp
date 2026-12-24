@@ -32,7 +32,7 @@ TBOOL ATerrainVISGroup::IsPointInside(const TVector4 &a_rcPoint, TFLOAT a_fMaxDi
 {
     if (!m_pCollision || !m_pCollision->m_pCollisionMeshes)
         return TFALSE;
-    return m_pCollision->m_oCollisionInstance.Unk7F082084(a_rcPoint, TVector4::VEC_POSY, a_fMaxDistance, 0x27);
+    return m_pCollision->m_oCollisionInstance.CollideRay(a_rcPoint, TVector4::VEC_POSY, a_fMaxDistance, 0x27);
 }
 
 ATerrainVISGroup *ATerrainVISGroup::FindUnloadedGroupBelow(const TVector4 &a_rcPosition)
@@ -43,12 +43,12 @@ ATerrainVISGroup *ATerrainVISGroup::FindUnloadedGroupBelow(const TVector4 &a_rcP
         vStart.y -= 200.0f;
         ATerrainInterface *pTerrain = ATerrainInterface::ms_pSingleton;
         TUnk7F081930Items oHits;
-        if (!m_pCollision->m_oCollisionInstance.Unk7F081FC8(vStart, TVector4::VEC_POSY, fDistance, &oHits, 0x27))
+        if (!m_pCollision->m_oCollisionInstance.CollideRay(vStart, TVector4::VEC_POSY, fDistance, &oHits, 0x27))
             return TNULL;
         HitIterator it = oHits.Begin();
         HitIterator end = oHits.End();
         for (; it != end; ++it) {
-            TModelCollisionData *pMesh = it.Get()->m_pList->Unk7F081F98(it.Get()->m_iMesh);
+            TModelCollisionData *pMesh = it.Get()->m_pList->GetCollisionData(it.Get()->m_iMesh);
             TINT iGroup = pMesh->GetGroup(it.Get()->m_iTriangle);
             TModelCollisionData::CollGroup *pCollGroup = &pMesh->m_vecCollGroups.Data()[iGroup];
             const TCHAR *szGroup = pCollGroup->strName.m_pBuffer;

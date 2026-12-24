@@ -5,7 +5,7 @@
 #include "game/ABaseMenuState.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 class AInGameMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
@@ -49,5 +49,5 @@ void AInGameMenuState::OnRemoval()
     lbl_80135098->SetContext(2);
     ABaseMenuState::OnRemoval();
     if (m_iUnk159C == 0)
-        TUnkStateMgr::ms_pSingleton->PopCurrentState();
+        AGameStateController::ms_pSingleton->PopCurrentState();
 }

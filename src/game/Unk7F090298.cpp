@@ -9,7 +9,7 @@
 #include "game/ARandom.h"
 #include "game/AInstanceRenderer.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F0909E0.h"
 #include "game/AShadow.h"

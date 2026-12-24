@@ -22,7 +22,7 @@
 #include "game/TUnk7F072E50.h"
 #include "game/ATerrainInterface.h"
 #include "game/T2GUI.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -343,7 +343,7 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
 
     AMaterialManager::ms_pSingleton->m_uiFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
     AMaterialManager::ms_pSingleton->m_fTime = a_fDeltaTime;
-    TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
+    AGameStateController::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
     if (TUnk7F072E50::ms_pSingleton)
         TUnk7F072E50::ms_pSingleton->Render(14.0f);
     if (IsCreated(AModelFactory::ms_pSingleton))
@@ -369,7 +369,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
             lbl_80135130 = TNULL;
             AModelFactory::ms_pSingleton->Render();
         }
-        TUnkStateMgr::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
+        AGameStateController::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
         fn_7F0907A8();
         if (IsCreated(lbl_801352EC))
             lbl_801352EC->Render();

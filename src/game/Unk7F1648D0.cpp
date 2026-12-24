@@ -13,7 +13,7 @@
 #include "game/AModelInstance.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F1648D0.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"

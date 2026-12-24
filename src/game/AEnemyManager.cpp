@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
 #include "toshi/TTRB.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 #include "game/AConsoleVar.h"
 #include "game/ACrustyArmoured.h"
 #include "game/ACrustyArmouredBehaviour.h"
@@ -725,7 +725,7 @@ TBOOL AEnemyManager::TakePoint(AEnemy *a_pEnemy, ABaseEntity *a_pTarget, const T
     T2DList<AEnemyAttackerNode>::Iterator it = m_aTargets[iTarget].m_oList.Begin();
     T2DList<AEnemyAttackerNode>::Iterator itEnd = m_aTargets[iTarget].m_oList.End();
     for (; it != itEnd; ++it) {
-        if (!it->m_vPoint.IsEqual(TVector4::VEC_ZERO) && (AEnemyAttackerNode *)it != pNode && fn_7F18EDFC(it->m_vPoint, it->m_vHalfSize, vPoint, pNode->m_vHalfSize))
+        if (!it->m_vPoint.IsEqual(TVector4::VEC_ZERO) && (AEnemyAttackerNode *)it != pNode && TCollision::AABBvsAABB(it->m_vPoint, it->m_vHalfSize, vPoint, pNode->m_vHalfSize))
             return TFALSE;
     }
     pNode->m_vPoint = vPoint;

@@ -7,7 +7,7 @@
 
 class AModelInstance;
 class TManagedModel;
-class TUnk7F081788;
+class ACollisionModelSet;
 class TUnk7F17BC10;
 
 // A model file with its instances (0x3C bytes; OpenToshi's AModel2). Code in
@@ -46,7 +46,7 @@ public:
     TString8 m_strFileName;               // 0xC
     TString8 m_strName;                   // 0x18: without the folder
     T2DList<AModelInstance> m_lInstances; // 0x24
-    TUnk7F081788 *m_pCollision;           // 0x2C: the collision meshes
+    ACollisionModelSet *m_pCollision;           // 0x2C: the collision meshes
     AModelLoaderJob *m_pJob;              // 0x30: while it loads
     TUINT8 m_uiFlags;                     // 0x34
 };

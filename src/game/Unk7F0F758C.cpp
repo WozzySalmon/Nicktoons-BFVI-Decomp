@@ -9,7 +9,7 @@
 #include "game/AEntityModelComponent.h"
 #include "game/ASavageCabbage.h"
 #include "game/ASavageCabbageLeaves.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 #include "toshi/TMemory.h"
@@ -90,9 +90,9 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
     }
     if (m_pCollision == TNULL) {
         m_pCollision = new ACollisionObject(this, 1, -1);
-        TUnk7F081788 *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
-        TUnk7F081F48 *pInstance = new TUnk7F081F48();
-        pInstance->Init(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
+        ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelInstance *pInstance = new ACollisionModelInstance();
+        pInstance->Create(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
         m_pCollision->m_pUnk84 = pInstance;
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pCollision->m_iUnk8C = 0;

@@ -57,7 +57,7 @@ public:
     virtual void GetBasePosition(void *a_pOut) __asm__("GetBasePosition__11ABaseEntity");
     virtual TINT fn_7F0C2990() __asm__("IsInteractable__11ABaseEntity");
     virtual TINT fn_7F0C2998() __asm__("GetInteractionPriority__11ABaseEntity");
-    virtual void fn_7F0C29A0() __asm__("fn_7F0C29A0");
+    virtual void fn_7F0C29A0() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void fn_7F0C29AC() __asm__("IsTargetable__11ABaseEntity");
     virtual void fn_7F0C29B4() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual TBOOL fn_7F0C22DC() __asm__("fn_7F0C22DC");

@@ -13,7 +13,7 @@
 #include "game/TUnk7F06E174.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TUtil.h"
 
 
@@ -157,7 +157,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             return TTRUE;
         CheatTrySavingState *pState = new CheatTrySavingState(this);
         pState->Unk17();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
         m_iSaveState = 2;
         return TFALSE;
     }

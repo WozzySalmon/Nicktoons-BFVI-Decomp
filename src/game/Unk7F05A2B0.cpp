@@ -15,7 +15,7 @@
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
@@ -139,7 +139,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 AConfirmationState *pState =
                     new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
                                                                T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
-                TUnkStateMgr::ms_pSingleton->PushState(pState);
+                AGameStateController::ms_pSingleton->PushState(pState);
             }
             for (TINT i = 0; i < NUM_PLAYERS; i++)
                 m_aPlayers[i].m_oRounds.Play();

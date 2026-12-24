@@ -1,12 +1,12 @@
 // Unit 0x7F07DE98-0x7F081E20: the collision meshes of a model
-// (include/game/TUnk7F081788.h) and the queries against them, which OPCODE
+// (include/game/ACollisionModelSet.h) and the queries against them, which OPCODE
 // does (game/Unk7F064A8C.cpp in Nicktoons Unite!).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ACollisionFunctor.h"
 #include "game/TUnk7F07B414.h"
-#include "game/TUnk7F081788.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelSet.h"
+#include "game/ACollisionModelInstance.h"
 #include "opcode/Opcode.h"
 #include "toshi/T2SortedVector.h"
 #include "toshi/TMath.h"
@@ -15,6 +15,7 @@
 #include "toshi/TModel.h"
 #include "toshi/TPlane.h"
 #include "toshi/TTRB.h"
+#include "toshi/TCollision.h"
 
 extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
@@ -138,14 +139,14 @@ TUnk7F07DFF8::~TUnk7F07DFF8()
 {
 }
 
-TUnk7F07E208::TUnk7F07E208()
+ACollisionModel::ACollisionModel()
 {
     m_pModel = TNULL;
     m_pTree = new Opcode::Model();
     m_pMesh = new Opcode::MeshInterface();
 }
 
-TUnk7F07E208::~TUnk7F07E208()
+ACollisionModel::~ACollisionModel()
 {
     Reset();
     delete m_pMesh;
@@ -178,7 +179,7 @@ void fn_7F07E4B8()
     lbl_801352B4 = TNULL;
 }
 
-TBOOL TUnk7F07E208::Unk7F07E4F0(TINT a_iMesh, TModel *a_pModel)
+TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
 {
     m_iMesh = a_iMesh;
     m_pModel = a_pModel;
@@ -311,12 +312,12 @@ static TFLOAT UnkStripped1()
     return 0.0f;
 }
 
-void TUnk7F07E208::Reset()
+void ACollisionModel::Reset()
 {
     m_pModel = TNULL;
 }
 
-TBOOL TUnk7F07E208::Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                                 TUnk7F081930Items *a_pHits, TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -398,7 +399,7 @@ TBOOL TUnk7F07E208::Unk7F07ECB8(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
     return bFound;
 }
 
-TBOOL TUnk7F07E208::Unk7F07F01C(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                                 TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -447,12 +448,12 @@ TBOOL TUnk7F07E208::Unk7F07F01C(TUnk7F081F48 *a_pList, const TVector4 &a_rcOrigi
     return bFound;
 }
 
-TBOOL TUnk7F07E208::Unk7F07F25C(TUnk7F081F48 *a_pList, const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask,
+TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    a_pList->Unk7F082398(pMesh->m_iBoneID, oMatrix);
+    a_pList->GetTransformForBone(pMesh->m_iBoneID, oMatrix);
     TVector4 vCenter = m_vCenter;
     oMatrix.TransformVector(vCenter);
     if (TVector4::DistanceSq(vCenter, a_rcSphere) > (m_fRadius + a_rcSphere.w) * (m_fRadius + a_rcSphere.w))
@@ -540,7 +541,7 @@ TBOOL TUnk7F07E208::Unk7F07F25C(TUnk7F081F48 *a_pList, const TVector4 &a_rcSpher
     return iHits > 0;
 }
 
-void TUnk7F07E208::Unk7F07F940(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
+void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
                                TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -597,14 +598,14 @@ void TUnk7F07E208::Unk7F07F940(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter
     }
 }
 
-TBOOL TUnk7F07E208::Unk7F07FC6C(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
+TBOOL ACollisionModel::Unk7F07FC6C(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
     TVector4 vCenter;
     TVector4 vHalfSize;
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    a_pList->Unk7F082398(pMesh->m_iBoneID, oMatrix);
+    a_pList->GetTransformForBone(pMesh->m_iBoneID, oMatrix);
     TMatrix44 oInverse = oMatrix;
     oInverse.InvertOrthogonal();
     TMatrix44::TransformVector(vCenter, oInverse, a_rcCenter);
@@ -646,8 +647,8 @@ TBOOL TUnk7F07E208::Unk7F07FC6C(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
 
 // How far down the line from a_rcStart to a_rcEnd the point beside a_rcPoint
 // is (TFALSE if it isn't on the line).
-TBOOL fn_7F07FF74(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut) __asm__("fn_7F07FF74");
-TBOOL fn_7F07FF74(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut)
+TBOOL GetClosestPointOnSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut) __asm__("fn_7F07FF74");
+TBOOL GetClosestPointOnSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TVector4 &a_rvOut)
 {
     TVector4 vToPoint = a_rcPoint - a_rcStart;
     TVector4 vLine = a_rcEnd - a_rcStart;
@@ -666,8 +667,8 @@ TBOOL fn_7F07FF74(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TV
 }
 
 // The slope between two points.
-TFLOAT fn_7F08014C(const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2) __asm__("fn_7F08014C");
-TFLOAT fn_7F08014C(const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2)
+TFLOAT GetSlope(const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2) __asm__("fn_7F08014C");
+TFLOAT GetSlope(const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2)
 {
     TFLOAT fHeight = a_rcPoint1.y - a_rcPoint2.y;
     TFLOAT fDistance = TVector4::DistanceXZ(a_rcPoint1, a_rcPoint2);
@@ -677,19 +678,11 @@ TFLOAT fn_7F08014C(const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2)
         return 0.0f;
 }
 
-// The box a_rcHalfSize around a_rcCenter moving along a_rcDirection for the
-// time a_fTime: the box around all of it.
-void fn_7F18F7D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT a_fTime,
-                 TVector4 &a_rvOutCenter, TVector4 &a_rvOutHalfSize) __asm__("fn_7F18F7D0");
-// That box against a triangle: when it hits it.
-TBOOL fn_7F18F30C(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
-                  const TVector4 *const *a_ppVertices, TFLOAT &a_rfTime) __asm__("fn_7F18F30C");
-
 // How far a box, whose bottom is at a_rcBottom, has to go up to step onto the
 // triangle, or -1 when that is more than a_fMaxStep. (y points down.)
-void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom, TFLOAT a_fMaxStep, TFLOAT &a_rfStep,
-                 const TVector4 &a_rcHalfSize) __asm__("fn_7F0801A0");
-void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom, TFLOAT a_fMaxStep, TFLOAT &a_rfStep,
+void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom, TFLOAT a_fMaxStep, TFLOAT &a_rfStep,
+                 const TVector4 &a_rcHalfSize);
+void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom, TFLOAT a_fMaxStep, TFLOAT &a_rfStep,
                  const TVector4 &a_rcHalfSize)
 {
     TFLOAT fStep = 0.0f;
@@ -713,28 +706,28 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
     TVector4 vEdge2;
     switch (iTop) {
     case 0:
-        bOnEdge1 = fn_7F07FF74(a_rcBottom, *a_ppVertices[0], *a_ppVertices[1], vEdge1);
-        bOnEdge2 = fn_7F07FF74(a_rcBottom, *a_ppVertices[0], *a_ppVertices[2], vEdge2);
+        bOnEdge1 = GetClosestPointOnSegment(a_rcBottom, *a_ppVertices[0], *a_ppVertices[1], vEdge1);
+        bOnEdge2 = GetClosestPointOnSegment(a_rcBottom, *a_ppVertices[0], *a_ppVertices[2], vEdge2);
         if (bOnEdge1)
-            fSlope1 = fn_7F08014C(*a_ppVertices[0], *a_ppVertices[1]);
+            fSlope1 = GetSlope(*a_ppVertices[0], *a_ppVertices[1]);
         if (bOnEdge2)
-            fSlope2 = fn_7F08014C(*a_ppVertices[0], *a_ppVertices[2]);
+            fSlope2 = GetSlope(*a_ppVertices[0], *a_ppVertices[2]);
         break;
     case 1:
-        bOnEdge1 = fn_7F07FF74(a_rcBottom, *a_ppVertices[1], *a_ppVertices[0], vEdge1);
-        bOnEdge2 = fn_7F07FF74(a_rcBottom, *a_ppVertices[1], *a_ppVertices[2], vEdge2);
+        bOnEdge1 = GetClosestPointOnSegment(a_rcBottom, *a_ppVertices[1], *a_ppVertices[0], vEdge1);
+        bOnEdge2 = GetClosestPointOnSegment(a_rcBottom, *a_ppVertices[1], *a_ppVertices[2], vEdge2);
         if (bOnEdge1)
-            fSlope1 = fn_7F08014C(*a_ppVertices[1], *a_ppVertices[0]);
+            fSlope1 = GetSlope(*a_ppVertices[1], *a_ppVertices[0]);
         if (bOnEdge2)
-            fSlope2 = fn_7F08014C(*a_ppVertices[1], *a_ppVertices[2]);
+            fSlope2 = GetSlope(*a_ppVertices[1], *a_ppVertices[2]);
         break;
     case 2:
-        bOnEdge1 = fn_7F07FF74(a_rcBottom, *a_ppVertices[2], *a_ppVertices[0], vEdge1);
-        bOnEdge2 = fn_7F07FF74(a_rcBottom, *a_ppVertices[2], *a_ppVertices[1], vEdge2);
+        bOnEdge1 = GetClosestPointOnSegment(a_rcBottom, *a_ppVertices[2], *a_ppVertices[0], vEdge1);
+        bOnEdge2 = GetClosestPointOnSegment(a_rcBottom, *a_ppVertices[2], *a_ppVertices[1], vEdge2);
         if (bOnEdge1)
-            fSlope1 = fn_7F08014C(*a_ppVertices[2], *a_ppVertices[0]);
+            fSlope1 = GetSlope(*a_ppVertices[2], *a_ppVertices[0]);
         if (bOnEdge2)
-            fSlope2 = fn_7F08014C(*a_ppVertices[2], *a_ppVertices[1]);
+            fSlope2 = GetSlope(*a_ppVertices[2], *a_ppVertices[1]);
         break;
     }
 
@@ -759,7 +752,7 @@ void fn_7F0801A0(const TVector4 *const *a_ppVertices, const TVector4 &a_rcBottom
     }
 }
 
-TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+TBOOL ACollisionModel::Unk7F080414(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                                 TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
@@ -793,7 +786,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
     Opcode::CollisionAABB oBox;
     TVector4 vSweptCenter;
     TVector4 vSweptHalfSize;
-    fn_7F18F7D0(vCenter, vHalfSize, vDirection, a_rfTime, vSweptCenter, vSweptHalfSize);
+    TCollision::AABBSweptArea(vCenter, vHalfSize, vDirection, a_rfTime, vSweptCenter, vSweptHalfSize);
     oBox.mCenter = vSweptCenter;
     oBox.mExtents = vSweptHalfSize;
     lbl_801352B4->m_oBoxCollider.Collide(lbl_801352B4->m_oBoxCache, oBox, *m_pTree);
@@ -855,7 +848,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
         for (TINT j = 0; j < iNumFaces; j++) {
             TUnk7F07F25CRecord &rRecord = rHits.m_aItems[j];
             TFLOAT fOldTime = a_rfTime;
-            if (fn_7F18F30C(vCenter, vHalfSize, vDirection, rRecord.m_apVertices, a_rfTime) && a_rfTime < fOldTime) {
+            if (TCollision::AABBSweptvsTriangle(vCenter, vHalfSize, vDirection, rRecord.m_apVertices, a_rfTime) && a_rfTime < fOldTime) {
                 bHit = TTRUE;
                 pBest = &rRecord;
                 if (a_rfTime < 0.0f) {
@@ -872,7 +865,7 @@ TBOOL TUnk7F07E208::Unk7F080414(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
             TVector4 vBottom = vCenter;
             vBottom.y += vHalfSize.y;
             if (a_fMaxStep > 0.0f)
-                fn_7F0801A0(pBest->m_apVertices, vBottom, a_fMaxStep, a_rfStep, vHalfSize);
+                GetTriangleStepHeight(pBest->m_apVertices, vBottom, a_fMaxStep, a_rfStep, vHalfSize);
             else
                 a_rfStep = -1.0f;
             if (a_pFunctor) {
@@ -930,7 +923,7 @@ struct TUnk7F080D24Sort {
 typedef T2Vector<TUnk7F080D24Record, 100> TUnk7F080D24Vector;
 typedef T2SortedVector<TUnk7F080D24Record, TUnk7F080D24Vector, TUnk7F080D24Sort> TUnk7F080D24Hits;
 
-TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                                 TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
@@ -939,7 +932,7 @@ TBOOL TUnk7F07E208::Unk7F080D24(TUnk7F081F48 *a_pList, const TVector4 &a_rcCente
     TVector4 vDirection;
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    a_pList->Unk7F082398(pMesh->m_iBoneID, oMatrix);
+    a_pList->GetTransformForBone(pMesh->m_iBoneID, oMatrix);
     TMatrix44 oInverse = oMatrix;
     TBOOL bHit = TFALSE;
     TINT iGroup = -1;
@@ -1063,27 +1056,27 @@ static TFLOAT UnkStripped2()
     return 0.0f;
 }
 
-TModelCollisionData *TUnk7F07E208::Unk7F081608()
+TModelCollisionData *ACollisionModel::GetCollisionData()
 {
     return &m_pModel->m_pCollisionMeshes[m_iMesh];
 }
 
-TVector4 TUnk7F07E208::Unk7F081620(TUnk7F081F48 *a_pList)
+TVector4 ACollisionModel::Unk7F081620(ACollisionModelInstance *a_pList)
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    a_pList->Unk7F082398(pMesh->m_iBoneID, oMatrix);
+    a_pList->GetTransformForBone(pMesh->m_iBoneID, oMatrix);
     const Opcode::CollisionAABB &rBox = m_pTree->GetRootBox();
     TVector4 vCenter(rBox.mCenter.x, rBox.mCenter.y, rBox.mCenter.z);
     TMatrix44::TransformVector(vCenter, oMatrix, vCenter);
     return vCenter;
 }
 
-TVector4 TUnk7F07E208::Unk7F0816D4(TUnk7F081F48 *a_pList)
+TVector4 ACollisionModel::Unk7F0816D4(ACollisionModelInstance *a_pList)
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    a_pList->Unk7F082398(pMesh->m_iBoneID, oMatrix);
+    a_pList->GetTransformForBone(pMesh->m_iBoneID, oMatrix);
     const Opcode::CollisionAABB &rBox = m_pTree->GetRootBox();
     TVector4 vHalfSize(rBox.mExtents.x, rBox.mExtents.y, rBox.mExtents.z);
     TVector4 vTurned;
@@ -1098,11 +1091,11 @@ static TFLOAT UnkStripped3()
     return -1.0f;
 }
 
-TUnk7F081788::TUnk7F081788() : m_pModel(TNULL), m_iNumMeshes(0), m_iFirstMesh(0)
+ACollisionModelSet::ACollisionModelSet() : m_pModel(TNULL), m_iNumMeshes(0), m_iFirstMesh(0)
 {
 }
 
-TUnk7F081788::~TUnk7F081788()
+ACollisionModelSet::~ACollisionModelSet()
 {
     TINT iCount = Size();
     for (TINT i = 0; i < iCount; i++)
@@ -1110,14 +1103,14 @@ TUnk7F081788::~TUnk7F081788()
     Clear();
 }
 
-TBOOL TUnk7F081788::Unk7F08184C(TModel *a_pModel)
+TBOOL ACollisionModelSet::Create(TModel *a_pModel)
 {
     m_pModel = a_pModel;
     TBOOL bResult = TTRUE;
     TINT iCount = a_pModel->m_iNumCollisionMeshes;
     for (TINT i = 0; i < iCount; i++) {
-        TUnk7F07E208 *pMesh = new TUnk7F07E208();
-        TBOOL bLoaded = pMesh->Unk7F07E4F0(i, a_pModel);
+        ACollisionModel *pMesh = new ACollisionModel();
+        TBOOL bLoaded = pMesh->Create(i, a_pModel);
         bResult = (bResult != 0) & (bLoaded != 0);
         PushBack(pMesh);
     }

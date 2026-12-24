@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
-#include "toshi/TUnk7F18EDFC.h"
+#include "toshi/TCollision.h"
 #include "toshi/TVector4.h"
 #include "game/AAttackMessage.h"
 #include "game/AEntityParams.h"
@@ -198,7 +198,7 @@ void APropStamper2::HitEntities()
             vHalfSize.x *= 1.1f;
             vHalfSize.z *= 1.1f;
         }
-        if (fn_7F18F8C0(pEntity->GetBasePosition(), pEntity->GetHalfSize(), GetBasePosition(), oMatrix, vHalfSize)) {
+        if (TCollision::AABBvsOBB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), GetBasePosition(), oMatrix, vHalfSize)) {
             TVector4 vDirection;
             if (m_bVertical || m_vMove.MagnitudeSq() < 0.001f) {
                 if (m_bStampDown) {

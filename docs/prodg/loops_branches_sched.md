@@ -1660,7 +1660,7 @@ code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
   lifetime >= real insns` (`tools/loopdump.sh`), and the threshold drops by 3
   for each one moved. Equal constants in an outer and an inner loop are only
   shared when the inner loop doesn't move its own first, so the inner loop has
-  to be big enough (`TUnk7F07E208::Unk7F080D24`: 69 insns, not 68). A float
+  to be big enough (`ACollisionModel::CollideSweptSphere`: 69 insns, not 68). A float
   passed as an argument (`Set(x, y, z, 1.0f)`) lives longer than one stored
   directly.
 

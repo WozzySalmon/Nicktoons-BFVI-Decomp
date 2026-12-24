@@ -12,7 +12,7 @@
 #include "game/TUnk80135090.h"
 #include "game/AInputManager2.h"
 #include "game/T2GUI.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
@@ -39,7 +39,7 @@ void AFrontEndMovieState::OnInsertion()
 
 void AFrontEndMovieState::OnRemoval()
 {
-    TUnkStateMgr::ms_pSingleton->PushState(new ASplashScreenState());
+    AGameStateController::ms_pSingleton->PushState(new ASplashScreenState());
     AGameState::OnRemoval();
 }
 

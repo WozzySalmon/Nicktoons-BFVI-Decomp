@@ -1412,7 +1412,7 @@ are an inline member function of the nested struct.
 
 - **Fields of a local read through a pointer (`lfs f0,0(r31)`) in one half of a
   function and from the stack in the other:** the second half uses a `const T
-  &` to the local (`TUnk7F07E208::Unk7F080D24`). Where the reference is
+  &` to the local (`ACollisionModel::CollideSweptSphere`). Where the reference is
   declared also sets the order of the hoisted addresses: they are inserted in
   the order of their first uses.
 

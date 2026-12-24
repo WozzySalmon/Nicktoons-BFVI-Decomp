@@ -632,7 +632,7 @@ game/Unk7F0451D4.cpp:
 	.bss        start:0x800CB738 end:0x800CB768
 	.sdata      start:0x801351BC end:0x801351C8 align:4
 
-game/TUnkStateMgr.cpp:
+game/AGameStateController.cpp:
 	.vmtext     start:0x7F045B74 end:0x7F046C84
 	.rodata     start:0x8004AAF8 end:0x8004AB78
 	.sdata      start:0x801351C8 end:0x801351CC
@@ -1423,12 +1423,12 @@ game/Unk7F086CEC.cpp:
 	.vmtext     start:0x7F086CEC end:0x7F086D6C
 	.rodata     start:0x800540D0 end:0x80054140
 
-game/TUnk7F086D6C.cpp:
+game/AMaterialLibraryManagerList.cpp:
 	.vmtext     start:0x7F086D6C end:0x7F087060
 	.rodata     start:0x80054140 end:0x8005414C
 	.sdata      start:0x801352B8 end:0x801352C0
 
-game/TUnk7F087270.cpp:
+game/AMaterialLibrary.cpp:
 	.vmtext     start:0x7F087060 end:0x7F087668
 	.rodata     start:0x8005414C end:0x80054160
 

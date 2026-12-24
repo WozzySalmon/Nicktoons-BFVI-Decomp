@@ -88,7 +88,7 @@ ATextureLibrary *ATextureLibraryManager::LoadLibrary(const TCHAR *a_szPath)
     return CreateLibrary(pTRB);
 }
 
-ATextureLibrary *ATextureLibraryManager::AddLibrary(TUnk7F087270 *a_pTextures)
+ATextureLibrary *ATextureLibraryManager::AddLibrary(AMaterialLibrary *a_pTextures)
 {
     ATextureLibrary *pLibrary = new ATextureLibrary();
     pLibrary->m_pFile = a_pTextures;

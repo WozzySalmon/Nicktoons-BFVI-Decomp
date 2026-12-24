@@ -112,11 +112,11 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
             TInputGCDeviceController *pController = (TInputGCDeviceController *)pInput->GetControllerHandle(k)->m_pUnk0;
             if (!pController || pController != GetMotor(pController)->m_pController)
                 continue;
-            TUnk7F18B6C0 *pMotor = GetMotor(pController);
+            TVibrator *pMotor = GetMotor(pController);
             if (pMotor && !IsFlagged(FLAG_PAUSED))
                 {
                     Request *pRequest = pRequests + iRequest;
-                    pMotor->Unk7F18B948(pRequest->m_pSteps, pRequest->m_iNumSteps);
+                    pMotor->RunScript(pRequest->m_pSteps, pRequest->m_iNumSteps);
                 }
         }
     }
@@ -128,12 +128,12 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
 
     if (!IsFlagged(FLAG_PAUSED)) {
         for (TINT m = 0; m < m_iNumMotors; m++) {
-            m_pMotors[m].Unk7F18B8E4(TFALSE);
-            m_pMotors[m].Unk7F18B7F4(a_fDeltaTime);
+            m_pMotors[m].Pause(TFALSE);
+            m_pMotors[m].Update(a_fDeltaTime);
         }
     } else {
         for (TINT n = 0; n < m_iNumMotors; n++)
-            m_pMotors[n].Unk7F18B8E4(TTRUE);
+            m_pMotors[n].Pause(TTRUE);
     }
 }
 
@@ -141,7 +141,7 @@ void AVibrationManager::Pause()
 {
     m_uiFlags |= FLAG_PAUSED;
     for (TINT i = 0; i < m_iNumMotors; i++)
-        m_pMotors[i].Unk7F18B8E4(TTRUE);
+        m_pMotors[i].Pause(TTRUE);
 }
 
 void AVibrationManager::Reset()
@@ -149,7 +149,7 @@ void AVibrationManager::Reset()
     for (TINT i = 0; i < MAX_REQUESTS; i++)
         m_aRequests[i].Reset();
     for (TINT j = 0; j < m_iNumMotors; j++)
-        m_pMotors[j].Unk7F18B768();
+        m_pMotors[j].Reset();
 }
 
 // Two functions the linker dropped: this one made a request too, and the other
@@ -244,7 +244,7 @@ TBOOL AVibrationManager::GetEffect(TUINT a_uiEffect, MotorCommand *&a_rpSteps, T
 
 void AVibrationManager::CreateMotors()
 {
-    m_pMotors = new TUnk7F18B6C0[NUM_MOTORS];
+    m_pMotors = new TVibrator[NUM_MOTORS];
     m_iNumMotors = NUM_MOTORS;
     if (g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkD == 1)
         m_uiFlags |= FLAG_ENABLED;
@@ -257,7 +257,7 @@ void AVibrationManager::SetEnabled(TBOOL a_bEnabled)
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8138((void *)a_bEnabled);
     for (TINT i = 0; i < m_iNumMotors; i++) {
         if (m_pMotors[i].m_pController)
-            m_pMotors[i].Unk7F18B7A8(a_bEnabled);
+            m_pMotors[i].Enable(a_bEnabled);
     }
     if (a_bEnabled)
         m_uiFlags |= FLAG_ENABLED;
@@ -269,7 +269,7 @@ TBOOL AVibrationManager::IsMotorEnabled(TINT a_iMotor)
 {
     if (a_iMotor == -1 || !m_pMotors[a_iMotor].m_pController)
         return TFALSE;
-    return m_pMotors[a_iMotor].m_uiFlags & TUnk7F18B6C0::FLAG_ENABLED;
+    return m_pMotors[a_iMotor].m_uiFlags & TVibrator::FLAG_ENABLED;
 }
 
 TBOOL AVibrationManager::IsMotorEnabled(AInputDeviceHandle *a_pController)
@@ -280,7 +280,7 @@ TBOOL AVibrationManager::IsMotorEnabled(AInputDeviceHandle *a_pController)
 TBOOL AVibrationManager::SetMotorEnabled(TBOOL a_bEnabled, TINT a_iMotor)
 {
     if (m_pMotors[a_iMotor].m_pController) {
-        m_pMotors[a_iMotor].Unk7F18B7A8(a_bEnabled);
+        m_pMotors[a_iMotor].Enable(a_bEnabled);
         return TTRUE;
     }
     return TFALSE;
@@ -300,23 +300,23 @@ TINT AVibrationManager::FindMotor(AInputDeviceHandle *a_pController)
     return -1;
 }
 
-TUnk7F18B6C0 *AVibrationManager::Alloc(TInputGCDeviceController *a_pController)
+TVibrator *AVibrationManager::Alloc(TInputGCDeviceController *a_pController)
 {
     TINT iPort = a_pController->GetPortIndex();
-    TUnk7F18B6C0 *pMotor = (TUnk7F18B6C0 *)(iPort * sizeof(TUnk7F18B6C0) + (TUINT)m_pMotors);
+    TVibrator *pMotor = (TVibrator *)(iPort * sizeof(TVibrator) + (TUINT)m_pMotors);
     if (!pMotor->m_pController) {
-        if (m_pMotors[iPort].Unk7F18B714(a_pController) == TTRUE) {
-            m_pMotors[iPort].Unk7F18B7A8(IsFlagged(FLAG_ENABLED));
+        if (m_pMotors[iPort].Create(a_pController) == TTRUE) {
+            m_pMotors[iPort].Enable(IsFlagged(FLAG_ENABLED));
             return &m_pMotors[iPort];
         } else {
-            m_pMotors[iPort].Unk7F18B730();
+            m_pMotors[iPort].Destroy();
             return TNULL;
         }
     }
     return pMotor;
 }
 
-TUnk7F18B6C0 *AVibrationManager::GetMotor(TInputGCDeviceController *a_pController)
+TVibrator *AVibrationManager::GetMotor(TInputGCDeviceController *a_pController)
 {
     for (TINT i = 0; i < m_iNumMotors; i++) {
         if (a_pController == m_pMotors[i].m_pController)
@@ -325,7 +325,7 @@ TUnk7F18B6C0 *AVibrationManager::GetMotor(TInputGCDeviceController *a_pControlle
     return TNULL;
 }
 
-TUnk7F18B6C0 *AVibrationManager::GetMotor(TINT a_iMotor)
+TVibrator *AVibrationManager::GetMotor(TINT a_iMotor)
 {
     return &m_pMotors[a_iMotor];
 }
@@ -354,8 +354,8 @@ TBOOL AVibrationManager::AreMotorsOff()
 {
     TBOOL bOff = TTRUE;
     for (TINT i = 0; i < NUM_MOTORS; i++) {
-        TUnk7F18B6C0 *pMotor = GetMotor(i);
-        if (pMotor && (pMotor->m_uiFlags & TUnk7F18B6C0::FLAG_ENABLED)) {
+        TVibrator *pMotor = GetMotor(i);
+        if (pMotor && (pMotor->m_uiFlags & TVibrator::FLAG_ENABLED)) {
             bOff = TFALSE;
             break;
         }
@@ -365,9 +365,9 @@ TBOOL AVibrationManager::AreMotorsOff()
 
 TBOOL AVibrationManager::IsMotorOff(TINT a_iMotor)
 {
-    TUnk7F18B6C0 *pMotor = GetMotor(a_iMotor);
+    TVibrator *pMotor = GetMotor(a_iMotor);
     TBOOL bOff = TFALSE;
-    if (!pMotor || (pMotor->m_uiFlags & TUnk7F18B6C0::FLAG_ENABLED) == 0)
+    if (!pMotor || (pMotor->m_uiFlags & TVibrator::FLAG_ENABLED) == 0)
         bOff = TTRUE;
     return bOff;
 }

@@ -2,7 +2,7 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "game/TUnk7F0697A0.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AVibrationManager.h"
@@ -16,7 +16,7 @@
 #include "game/ASubtitleManager.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F0B070C.h"
-#include "game/TUnk7F086D6C.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
@@ -142,14 +142,14 @@ TClass AAppInitState::ms_oClass("AAppInitState", &AGameState::ms_oClass, AAppIni
 AAppInitState::AAppInitState() {}
 AAppInitState::~AAppInitState() {}
 
-void fn_7F03C464(TUnk7F087270 *a_pArg) __asm__("fn_7F03C464");
-void fn_7F03C464(TUnk7F087270 *a_pArg)
+void fn_7F03C464(AMaterialLibrary *a_pArg) __asm__("fn_7F03C464");
+void fn_7F03C464(AMaterialLibrary *a_pArg)
 {
     lbl_80135190 = ATextureLibraryManager::ms_pSingleton->AddLibrary(a_pArg);
 }
 
-void fn_7F03C490(TUnk7F087270 *a_pArg) __asm__("fn_7F03C490");
-void fn_7F03C490(TUnk7F087270 *a_pArg)
+void fn_7F03C490(AMaterialLibrary *a_pArg) __asm__("fn_7F03C490");
+void fn_7F03C490(AMaterialLibrary *a_pArg)
 {
     ATextureLibraryManager::ms_pSingleton->DestroyLibrary(lbl_80135190);
     lbl_80135190 = TNULL;
@@ -207,7 +207,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         ASubtitleManager::ms_pSingleton->Load(T2Locale::ms_pSingleton->m_iLangId);
         T2GUITextureSectionManager::Open("data/gui/texsec.trb");
         new ARandom();
-        new TUnk7F086D6C();
+        new AMaterialLibraryManagerList();
         TParticleSystem::ACreateData oConfig;
         TParticleSystem *pParticleSystem = new TParticleSystem(oConfig);
         pParticleSystem->m_fnTexturesLoaded = fn_7F03C464;
@@ -239,15 +239,15 @@ void AAppInitState::OnRemoval()
     AGameState::OnRemoval();
 
     if (g_oTheApp.m_bModelView != 0)
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F04229C());
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F04229C());
     else
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AFrontEndMovieState());
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AFrontEndMovieState());
 
     ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(g_oTheApp.m_pUnk28, 1);
     pState->Unk27();
-    TUnkStateMgr::ms_pSingleton->PushState(pState);
+    AGameStateController::ms_pSingleton->PushState(pState);
 
-    TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AHealthMenuState());
+    AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AHealthMenuState());
 }
 
 TFLOAT AAppInitState::UnkStripped() { return -1.0f; }

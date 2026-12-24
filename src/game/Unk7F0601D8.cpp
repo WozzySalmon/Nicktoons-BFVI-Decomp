@@ -19,7 +19,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -203,7 +203,7 @@ void TUnk7F0601D8::UpdateInput(TFLOAT a_fDeltaTime)
         PlayMoveSound();
     } else if (m_oInput.IsJustDown(1) && *m_pbCanPlay) {
         Level *pLevel = GetSelected();
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(pLevel->m_szLevel));
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(pLevel->m_szLevel));
         fn_7F015A34(3, -1);
     }
 }

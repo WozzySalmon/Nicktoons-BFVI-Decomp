@@ -16,7 +16,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F0909E0.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelInstance.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"

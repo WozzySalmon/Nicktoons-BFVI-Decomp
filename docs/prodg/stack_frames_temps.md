@@ -524,7 +524,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   slot just before a `TVector4`, with a small array 0x14 or 0x10 bytes after
   the vector, was one local struct `{ TINT; TVector4 (aligned 16); ...;
   corners[3] }` of which only the vector and the corners are used
-  (TUnk7F07E208::Unk7F07FC6C, the box test against a mesh). Unite's same
+  (ACollisionModel::Unk7F07FC6C, the box test against a mesh). Unite's same
   function, `Unk7F065F5C` in `game/Unk7F064A8C.cpp`, has a `DEADLOCAL` there
   that this explains. Before parking a gap, check whether a struct the file
   already has fits over it.

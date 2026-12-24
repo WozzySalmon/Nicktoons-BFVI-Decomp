@@ -22,8 +22,8 @@
 #include "game/ARandom.h"
 #include "game/AVortexLookAt.h"
 #include "game/AVortexMonster.h"
-#include "game/TUnk7F081788.h"
-#include "game/TUnk7F081F48.h"
+#include "game/ACollisionModelSet.h"
+#include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityFactory.h"
 #include "game/TUnk7F0CFlags.h"
@@ -96,10 +96,10 @@ void AVortexMonster::Create()
 {
     AVisibleEntity::Create();
     m_pCollision = new ACollisionObject(this, 1, -1);
-    TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
+    ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
     if (pMeshes) {
-        TUnk7F081F48 *pMesh = new TUnk7F081F48();
-        pMesh->Init(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
+        ACollisionModelInstance *pMesh = new ACollisionModelInstance();
+        pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
         GetCollisionObject()->m_pUnk84 = pMesh;
     }
     m_oHealthBar.Init();

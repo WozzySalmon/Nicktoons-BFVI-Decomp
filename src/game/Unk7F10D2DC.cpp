@@ -10,7 +10,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk80135580.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -361,7 +361,7 @@ void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
         if (m_bUnk3C == TTRUE && m_oUnk04.Size() > 0) {
             m_fUnk40 = 3.0f;
             APlayerDeathState *pState = new (g_apPoolBlocks[0]) APlayerDeathState(m_fUnk40);
-            TUnkStateMgr::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
         }
     }
 

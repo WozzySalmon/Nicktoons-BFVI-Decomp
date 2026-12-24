@@ -51,11 +51,11 @@
 #include "game/ATerrainInterface.h"
 #include "game/AGndMotorManager.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
+#include "game/AEntityFramework.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
-void Unk7F0C647C() __asm__("fn_7F0C647C");
 
 TDEFINE_CLASS(AInGameState, AGameState, 0x0, 16);
 
@@ -76,10 +76,10 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fWait -= a_fDeltaTime;
         if (m_fWait <= 0.0f && lbl_801352EC->IsLoaded()) {
             m_bWaiting = TFALSE;
-            if (TUnkStateMgr::ms_pSingleton->GetFadeAlpha() >= 0.98f)
-                TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+            if (AGameStateController::ms_pSingleton->GetFade() >= 0.98f)
+                AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
         }
-    } else if (!TUnkStateMgr::ms_pSingleton->IsFading()) {
+    } else if (!AGameStateController::ms_pSingleton->IsFading()) {
         m_bFadedIn = TTRUE;
     }
 
@@ -97,20 +97,20 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
             break;
         case STATE_Running:
             if (UpdateRunning(a_fDeltaTime) == TTRUE) {
-                TUnkStateMgr::ms_pSingleton->FadeOut(0.5f);
+                AGameStateController::ms_pSingleton->FadeToBlack(0.5f);
                 m_iState = STATE_FadeOut;
                 return TFALSE;
             }
             break;
         case STATE_FadeOut:
-            if (TUnkStateMgr::ms_pSingleton->IsFading() == TTRUE)
+            if (AGameStateController::ms_pSingleton->IsFading() == TTRUE)
                 return TFALSE;
-            TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
-            TUnkStateMgr::ms_pSingleton->SetFadeAlpha(0.0f);
+            AGameStateController::ms_pSingleton->EnableFade(TFALSE);
+            AGameStateController::ms_pSingleton->SetFade(0.0f);
             return TTRUE;
         }
 
-        if (!TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
+        if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
             lbl_8013552C->Tick(a_fDeltaTime, 0);
             TUnk8013558C::ms_pSingleton->Unk7F10E558(a_fDeltaTime);
             TSingleton<AProjectileManager>::ms_pSingleton->Tick(a_fDeltaTime);
@@ -168,11 +168,11 @@ void AInGameState::OnInsertion()
     APickupManager::ms_pSingleton->ClearLevelCounts();
     lbl_801352C8->Unk7F088530();
     if (lbl_801352C8->IsInBonusLevel() == TTRUE) {
-        TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+        AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
         m_bWaiting = TFALSE;
     } else {
-        TUnkStateMgr::ms_pSingleton->FadeOut(0.0f);
-        TUnkStateMgr::ms_pSingleton->SetFadeAlpha(1.0f);
+        AGameStateController::ms_pSingleton->FadeToBlack(0.0f);
+        AGameStateController::ms_pSingleton->SetFade(1.0f);
         m_bWaiting = TTRUE;
         m_fWait = 0.2f;
     }
@@ -182,8 +182,8 @@ void AInGameState::OnRemoval()
 {
     AVibrationManager::ms_pSingleton->Reset();
     TUnk8013558C::ms_pSingleton->ClearCharacters();
-    TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
-    TUnkStateMgr::ms_pSingleton->SetFadeAlpha(0.0f);
+    AGameStateController::ms_pSingleton->EnableFade(TFALSE);
+    AGameStateController::ms_pSingleton->SetFade(0.0f);
     TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TTRUE;
     TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
     delete lbl_80135248;
@@ -204,7 +204,7 @@ void AInGameState::OnRemoval()
         lbl_8013508C->Unload();
         delete lbl_8013508C;
     }
-    Unk7F0C647C();
+    AEntityFramework::Shutdown();
     TSingleton<AFXCompositionManager>::ms_pSingleton->UnLoad();
     TUnk7F0AF39C::ms_pSingleton->Stop();
     AGameState::OnRemoval();
@@ -234,7 +234,7 @@ void AInGameState::OnRemoval()
         AEndLevelMenuState *pState = new (g_apPoolBlocks[0]) AEndLevelMenuState(m_strLevel);
         if (m_bToMainMenu == TTRUE)
             pState->Unk7F04C818();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
     } else if (!pGame->DoLastEvent()) {
         m_bToMainMenu = TTRUE;
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
@@ -248,7 +248,7 @@ void AInGameState::OnRemoval()
             if (!m_bUnk9C)
                 pGame->ShowEndLevelSave();
             else
-                ((AMovieState *)TUnkStateMgr::ms_pSingleton->GetCurrentState())->m_iUnk480 = 1;
+                ((AMovieState *)AGameStateController::ms_pSingleton->GetCurrentState())->m_iUnk480 = 1;
         }
     }
     ARenderer::ms_pSingleton->SetBackgroundColour(0, 0, 0);

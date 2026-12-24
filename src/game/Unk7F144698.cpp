@@ -41,7 +41,7 @@ public:
     virtual void v27() __asm__("GetBasePosition__11ABaseEntity");
     virtual void v28() __asm__("IsInteractable__11ABaseEntity");
     virtual void v29() __asm__("GetInteractionPriority__11ABaseEntity");
-    virtual void v30() __asm__("fn_7F0C29A0");
+    virtual void v30() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void v31() __asm__("IsTargetable__11ABaseEntity");
     virtual void v32() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual void v33() __asm__("fn_7F0C22DC");

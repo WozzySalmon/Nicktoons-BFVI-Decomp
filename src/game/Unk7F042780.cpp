@@ -23,7 +23,7 @@
 #include "game/AGUIManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/T2GUI.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 extern T2GlobalAllocator lbl_80136388;
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -176,10 +176,10 @@ void AMovieState::OnRemoval()
     TUnk801350BC::ms_pSingleton->Unk7F0121C8(TFALSE, 1.0f, 0);
     TUnk7F086C1C *pGame = lbl_801352C8;
     TString8 strName(m_aMovies[0]);
-    if (strName.Find("Hub", 0) != -1 && TUnkStateMgr::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
+    if (strName.Find("Hub", 0) != -1 && AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
         pGame->ShowLoading(1);
     if (m_pNext)
-        TUnkStateMgr::ms_pSingleton->PushState(m_pNext);
+        AGameStateController::ms_pSingleton->PushState(m_pNext);
     else if (lbl_801352C8->IsLastEvent())
         pGame->DoNextEvent();
     if (m_bCredits == TTRUE) {

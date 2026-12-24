@@ -13,7 +13,7 @@
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
@@ -87,11 +87,11 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     new AInputManager2();
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
 
-    m_pStates = new TUnkStateMgr();
+    m_pStates = new AGameStateController();
     m_pStates->Create();
     m_bCreated = TTRUE;
     new ACameraManager();
-    TUnkStateMgr::ms_pSingleton->PushState(new AAppInitState());
+    AGameStateController::ms_pSingleton->PushState(new AAppInitState());
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     return TApplication::OnCreate(argc, argv);

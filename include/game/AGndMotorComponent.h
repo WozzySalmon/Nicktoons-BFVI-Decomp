@@ -4,7 +4,7 @@
 #include "game/AAIJumpTrajectory.h"
 #include "game/ACollisionFunctor.h"
 #include "game/AEntityComponent.h"
-#include "game/TUnk7F0C9FFC.h"
+#include "game/AMoveHelper.h"
 #include "game/TUnk7F14ADCC.h"
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
@@ -155,7 +155,7 @@ public:
     TObject *m_pGroundObject;         // 0x60: what it stands on
     TVector4 m_vLastPosition; // 0x70
     TBOOL m_bHasReactionForce;        // 0x80: something pushes it
-    TUnk7F0C9FFC m_oTouched; // 0x90
+    AMoveHelperTouchList m_oTouched; // 0x90
     TFLOAT m_fCurrentSpeed;           // 0x280
     TVector4 m_vFacing; // 0x290
     TVector4 m_vDesiredFacing;        // 0x2A0

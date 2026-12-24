@@ -6,7 +6,7 @@
 class ARenderer;
 class TUnk7F0A7A5C;
 class TUnk7F0A7C60;
-class TUnkStateMgr;
+class AGameStateController;
 
 // The game (Nicktoons Unite!'s AApplication, 0x64 bytes). Code in
 // game/Unk7F004000.cpp and game/Unk7F00872C.cpp.
@@ -32,7 +32,7 @@ public:
 
     TINT m_iUnk1C;              // 0x1C
     ARenderer *m_pRenderer;     // 0x20
-    TUnkStateMgr *m_pStates;    // 0x24
+    AGameStateController *m_pStates;    // 0x24
     TUnk7F0A7C60 *m_pUnk28;     // 0x28: the save file
     TUnk7F0A7A5C *m_pUnk2C;     // 0x2C: the current game
     TINT m_iIndex;              // 0x30: its slot

@@ -13,7 +13,7 @@
 #include "game/AInputManager2.h"
 #include "game/TUnk8013558C.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TStringManager.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
@@ -140,7 +140,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.SetEnabled(TFALSE);
         ControllerHelpTrySavingState *pState = new ControllerHelpTrySavingState(this);
         pState->Unk17();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
     m_oUnk15A0.Update(a_fDeltaTime);

@@ -29,7 +29,7 @@ static TFLOAT s_fMinGroundDot __asm__("lbl_80136258") = g_fGroundCos;
 // Collects what UpdateTouches' sweeps touch (0x48 bytes; OpenToshi's).
 class EntityContactFunctor : public ACollisionFunctor {
 public:
-    EntityContactFunctor(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) { m_szGroup[0] = '\0'; }
+    EntityContactFunctor(AMoveHelperTouchList *a_pTouched) : m_pTouched(a_pTouched) { m_szGroup[0] = '\0'; }
     virtual ~EntityContactFunctor() {}
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
@@ -39,14 +39,14 @@ public:
     }
     virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iSurface) { strcpy(m_szGroup, a_rcGroupName.m_pBuffer); }
 
-    TUnk7F0C9FFC *m_pTouched; // 0x4
+    AMoveHelperTouchList *m_pTouched; // 0x4
     TCHAR m_szGroup[0x40];    // 0x8
 };
 
 // The functor of the search for the ground (0x80 bytes; OpenToshi's).
 class GroundProbeCollideFunctor2 : public ACollisionFunctor {
 public:
-    GroundProbeCollideFunctor2(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched), m_iSurface(0), m_bHasTriangle(TFALSE)
+    GroundProbeCollideFunctor2(AMoveHelperTouchList *a_pTouched) : m_pTouched(a_pTouched), m_iSurface(0), m_bHasTriangle(TFALSE)
     {
         m_szGroup[0] = '\0';
     }
@@ -79,7 +79,7 @@ public:
         m_iSurface = a_iSurface;
     }
 
-    TUnk7F0C9FFC *m_pTouched; // 0x4
+    AMoveHelperTouchList *m_pTouched; // 0x4
     TCHAR m_szGroup[0x40];    // 0x8
     TINT m_iSurface;          // 0x48
     TBOOL m_bHasTriangle;     // 0x4C
@@ -361,7 +361,7 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
     }
     TVector4 vNewPosition;
     TVector4 vFrameMove = vMove * a_fDeltaTime;
-    TVector4 vMoved = fn_7F0C9AA0((ACharEntity *)GetEntity(), vFrameMove, vNewPosition, &m_oTouched);
+    TVector4 vMoved = AMoveHelper::PerformClampedMove((ACharEntity *)GetEntity(), vFrameMove, vNewPosition, &m_oTouched);
     if (vMoved.MagnitudeSq() > 0.0f) {
         MoveTo(vNewPosition);
         // The velocity of what it really did.
@@ -466,12 +466,12 @@ void AGndMotorComponent::Tick(TFLOAT a_fDeltaTime)
 
 void AGndMotorComponent::UpdateAIFly(TFLOAT a_fDeltaTime)
 {
-    TUnk7F0C9FFC oTouched;
+    AMoveHelperTouchList oTouched;
     TVector4 vNewPosition;
-    TVector4 vMoved = fn_7F0C9AA0((ACharEntity *)GetEntity(), m_vVelocity * a_fDeltaTime, vNewPosition, &oTouched);
+    TVector4 vMoved = AMoveHelper::PerformClampedMove((ACharEntity *)GetEntity(), m_vVelocity * a_fDeltaTime, vNewPosition, &oTouched);
     if (vMoved.MagnitudeSq() > 0.0f) {
         for (TINT i = 0; i < oTouched.Size(); i++) {
-            TUnk7F0C9FFCItem &rItem = oTouched.m_aItems[i];
+            AMoveHelperObjectTouched &rItem = oTouched.m_aItems[i];
             if (IsEntityObject(rItem.m_pObject))
                 ((ABaseEntity *)rItem.m_pObject->m_pOwner)->OnTouched(GetEntity(), &vNewPosition, &rItem.m_vNormal);
             // It can't go up through a ceiling.
@@ -508,7 +508,7 @@ void AGndMotorComponent::UpdateAIClimb(TFLOAT a_fDeltaTime)
     if (m_oClimb.Unk7F14B2A0(a_fDeltaTime, vVelocity, vPosition)) {
         TVector4 vNewPosition;
         TVector4 vFrameMove = vVelocity * a_fDeltaTime;
-        TVector4 vMoved = fn_7F0C9AA0((ACharEntity *)GetEntity(), vFrameMove, vNewPosition, &m_oTouched);
+        TVector4 vMoved = AMoveHelper::PerformClampedMove((ACharEntity *)GetEntity(), vFrameMove, vNewPosition, &m_oTouched);
         if (vMoved.MagnitudeSq() > 0.0f) {
             MoveTo(vNewPosition);
             TVector4 vNewVelocity = vMoved / a_fDeltaTime;

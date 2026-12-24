@@ -10,7 +10,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/AAutosaveManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -61,7 +61,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         g_oTheApp.SetSlot(m_iSlot);
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
         pSave->Unk24();
-        TUnkStateMgr::ms_pSingleton->PushState(pSave);
+        AGameStateController::ms_pSingleton->PushState(pSave);
         break;
     }
     case 2:

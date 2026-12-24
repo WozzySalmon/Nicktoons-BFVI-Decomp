@@ -7,7 +7,7 @@
 #include "game/GameWorld.h"
 #include "game/TUnk7F06FFA8.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/ATerrainInterface.h"
 
 extern TINT lbl_80135304 __asm__("lbl_80135304");
@@ -23,8 +23,8 @@ APlayerDeathState::~APlayerDeathState() {}
 
 void APlayerDeathState::OnInsertion()
 {
-    TUnkStateMgr::ms_pSingleton->SetFadeVisible(TTRUE);
-    TUnkStateMgr::ms_pSingleton->FadeOut(m_fFadeTime);
+    AGameStateController::ms_pSingleton->EnableFade(TTRUE);
+    AGameStateController::ms_pSingleton->FadeToBlack(m_fFadeTime);
     m_iState = State_FadingOut;
     m_fTime = 0.0f;
     AGameState::OnInsertion();
@@ -32,7 +32,7 @@ void APlayerDeathState::OnInsertion()
 
 void APlayerDeathState::OnRemoval()
 {
-    TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
+    AGameStateController::ms_pSingleton->EnableFade(TFALSE);
     m_iState = State_Done;
     AGameState::OnRemoval();
 }
@@ -61,7 +61,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = State_FadingIn;
             m_fTime = 0.0f;
             m_oText.RemoveSelf();
-            TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
+            AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
             lbl_80135304 = 2;
         }
         break;

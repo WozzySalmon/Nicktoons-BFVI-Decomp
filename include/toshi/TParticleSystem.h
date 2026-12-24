@@ -15,7 +15,7 @@ class TParticleModelManager;
 class TParticles;
 class TTestParticles;
 class TTRB;
-class TUnk7F087270;
+class AMaterialLibrary;
 
 // Toshi's particle system (0x1A0 bytes), as in OpenToshi, where it also takes
 // more than one TRB. Code in game/Unk7F0A4938.cpp.
@@ -97,7 +97,7 @@ public:
     TParticleEffectManager *m_pEffectManager;     // 0x8
     TParticleMaterialManager *m_pMaterialManager; // 0xC
     TParticleModelManager *m_pModelManager;       // 0x10
-    TUnk7F087270 *m_pTextures;                    // 0x14
+    AMaterialLibrary *m_pTextures;                    // 0x14
     TNodeList<AMeshNode> m_oUsedMeshes;           // 0x18
     TNodeList<AMeshNode> m_oFreeMeshes;           // 0x28
     TNodeList<TParticlesNode> m_aFreeParticles[PARTICLES_NUMOF]; // 0x38

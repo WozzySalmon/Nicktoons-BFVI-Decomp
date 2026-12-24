@@ -16,7 +16,7 @@ void AT2TextureNode::Load(void *a_pDescription)
     m_bShared = TFALSE;
 }
 
-void AT2TextureNode::Share(TUnk7F086EB4Texture *a_pTexture)
+void AT2TextureNode::Share(ATexture *a_pTexture)
 {
     strcpy(m_szName, a_pTexture->m_oName.m_pBuffer);
     m_pLoaded = &a_pTexture->m_oUnk00;

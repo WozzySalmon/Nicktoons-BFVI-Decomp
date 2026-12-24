@@ -9,7 +9,7 @@
 #include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/T2GUI.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 
 TClass *AGameState::GetClass() const { return &ms_oClass; }
@@ -108,7 +108,7 @@ void AGameState::OnSuspend()
         it->OnDeactivate();
 }
 
-void AGameState::RemoveSelf() { TUnkStateMgr::ms_pSingleton->PopCurrentState(); }
+void AGameState::RemoveSelf() { AGameStateController::ms_pSingleton->PopCurrentState(); }
 
 void AGameState::OnActivate()
 {

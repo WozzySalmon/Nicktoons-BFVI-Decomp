@@ -20,7 +20,7 @@
 #include "game/TUnk7F043934.h"
 #include "game/TUnk7F05023C.h"
 #include "game/T2GUI.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 
 class AArtistMenuState : public ABaseMenuState {
 public:
@@ -441,7 +441,7 @@ void fn_7F050AAC(TINT a_iId)
 void ABaseMenuState::Unk7F050CE4(TINT a_iUnk)
 {
     m_iUnk15C8 = a_iUnk;
-    TUnkStateMgr::ms_pSingleton->PushState(this);
+    AGameStateController::ms_pSingleton->PushState(this);
 }
 
 void TUnk7F05023C::Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8)

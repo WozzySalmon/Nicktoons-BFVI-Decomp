@@ -16,7 +16,7 @@
 #include "game/TUnk80135248.h"
 #include "game/TUnk80135250.h"
 #include "game/TUnk80135254.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
@@ -247,7 +247,7 @@ void APropHint::TriggerAllTargets(ABaseEntity *a_pEntity)
         ATriggerUtil::TriggerAllTargets(a_pEntity);
     } else {
         g_oTheApp.SetPaused(1);
-        TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),
                                                                            T2Locale::ms_pSingleton->GetString(50), &m_iAnswer, TTRUE));
         m_bAsking = TTRUE;
     }

@@ -11,12 +11,12 @@
 #include "game/AEnemyManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80196104.h"
+#include "game/AEntityFramework.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TTRB.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
-void Unk7F0C66E0() __asm__("fn_7F0C66E0");
 // Prepares what an enemy of this kind needs.
 void Unk7F0D7710(TINT a_iKind) __asm__("GetEnemyClass__Fi");
 
@@ -100,7 +100,7 @@ void AEntityFactory::DestroyAllEntities()
 void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
 {
     UpdateEntitiesLOD();
-    Unk7F0C66E0();
+    AEntityFramework::PreTick();
     AEntityHash *pGrid = lbl_80135530;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         TUnk7F0CFlags &rFlags = TUnk7F0CFlagsAt(m_pFlags, i);

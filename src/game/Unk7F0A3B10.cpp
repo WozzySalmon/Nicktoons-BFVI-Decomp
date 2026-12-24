@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ASysShader.h"
-#include "game/TUnk7F086D6C.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "toshi/TGenericParticles.h"
 #include "toshi/TMath.h"
 #include "toshi/TParticleMaterial.h"
@@ -23,7 +23,7 @@ extern TUnk7F0A3B10Invalid *lbl_80135748;
 
 void TParticleMaterial::Create()
 {
-    TUnk7F086EB4Texture *pTexture = TUnk7F086D6C::ms_pSingleton->FindTexture(m_szTexture, TNULL, TNULL);
+    ATexture *pTexture = AMaterialLibraryManagerList::ms_pSingleton->FindTexture(m_szTexture, TNULL, TNULL);
     if (pTexture)
         m_pTexture = pTexture->m_oUnk00.m_pTexture;
     if (m_pTexture == TNULL)

@@ -12,7 +12,7 @@
 #include "game/TUnk801350BC.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
@@ -89,7 +89,7 @@ void ACutSceneBrowserState::OnInsertion()
 
 TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (TUnkStateMgr::ms_pSingleton->GetCurrentState() == this) {
+    if (AGameStateController::ms_pSingleton->GetCurrentState() == this) {
         m_oUnk15A0.Update(a_fDeltaTime);
         if (m_iUnk15C0 == 0) {
             if (m_oUnk15A0.IsJustDown(0) != 0) {
@@ -125,7 +125,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
                     }
                 }
             }
-            TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szMovie, 1, 0, TNULL));
+            AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szMovie, 1, 0, TNULL));
         }
     }
     return AGameState::OnUpdate(a_fDeltaTime);

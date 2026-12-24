@@ -5,7 +5,7 @@
 #include "game/ALoadLevelState.h"
 #include "game/ABaseMenuState.h"
 #include "game/AGUIManager.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
 class ASaveGameMenuState : public ABaseMenuState {
@@ -48,13 +48,13 @@ void ASaveGameMenuState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     case 1:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     case 2:
-        TUnkStateMgr::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
+        AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
     }
     ABaseMenuState::OnRemoval();

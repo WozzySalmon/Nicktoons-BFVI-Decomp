@@ -10,7 +10,7 @@
 #include "game/TUnk7F0CFlags.h"
 #include "game/AWaypointData.h"
 
-void fn_7F0C2134(AAIHint *a_pHint, TINT a_iUnk) __asm__("fn_7F0C2134");
+void fn_7F0C2134(AAIHint *a_pHint, TINT a_iUnk) __asm__("SetHash__11ABaseEntityi");
 
 TDEFINE_CLASS(AAIHint, AInvisibleEntity, 0x0, 16);
 

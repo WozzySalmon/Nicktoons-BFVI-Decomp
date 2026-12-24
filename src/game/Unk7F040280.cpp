@@ -46,13 +46,13 @@
 #include "game/AWaypointData.h"
 #include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
-#include "game/TUnkStateMgr.h"
+#include "game/AGameStateController.h"
+#include "game/AEntityFramework.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TINT lbl_801352E8 __asm__("lbl_801352E8");
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
-void Unk7F0C6230() __asm__("fn_7F0C6230");
 void Unk7F013B88() __asm__("fn_7F013B88");
 
 // The one that is loading, or TNULL.
@@ -379,7 +379,7 @@ void ALoadLevelState::OnInsertion()
     g_oTheApp.m_pRenderer->Update(0.0f);
     g_oTheApp.SetRenderWorld(TFALSE);
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TTRUE;
-    Unk7F0C6230();
+    AEntityFramework::Startup();
     for (TINT i = 0; i < 3; i++) {
         m_vSpeeds[i] = TSingleton<ARandom>::ms_pSingleton->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         m_vAngles[i] = TSingleton<ARandom>::ms_pSingleton->m_oRandom.GetFloatMinMax(-g_fPi, g_fPi);
@@ -393,10 +393,10 @@ void ALoadLevelState::OnRemoval()
     lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
     } else if (lbl_801352C8->m_iUnk424 == 1) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
-        TUnkStateMgr::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
         lbl_801352C8->Unk7F08A2F8();
     } else {
         lbl_801352C8->StartLevel();

@@ -2,36 +2,36 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F0211C4.h"
+#include "game/AMemoryScreen.h"
 #include "game/TUnk7F0664BC.h"
 
 // Removed by the linker: only its numbers are left.
-TUnk7F0211C4::TUnk7F0211C4()
+AMemoryScreen::AMemoryScreen()
     : m_fTime(0.1f), m_bEnabled(TTRUE), m_iPool(0)
 {
     SetTransform(0.0f, 0.0f, 0.0f);
 }
 
 // A removed function; only its numbers are left.
-static TSTRIPPED TFLOAT TUnk7F0211C4_Stripped(TFLOAT a_fValue) { return a_fValue > 0.0f ? 0.8f : a_fValue; }
+static TSTRIPPED TFLOAT AMemoryScreen_Stripped(TFLOAT a_fValue) { return a_fValue > 0.0f ? 0.8f : a_fValue; }
 
-TUnk7F0211C4::~TUnk7F0211C4()
+AMemoryScreen::~AMemoryScreen()
 {
     for (TINT i = 0; i < NUM_LINES; i++)
         m_aLines[i].m_oElement.RemoveSelf();
 }
 
-void TUnk7F0211C4::Tick(TFLOAT a_fDeltaTime)
+void AMemoryScreen::Tick(TFLOAT a_fDeltaTime)
 {
     m_fTime -= a_fDeltaTime;
     if (m_fTime < 0.0f) {
         m_fTime += 0.1f;
         if (m_bEnabled == TTRUE)
-            UpdateTexts();
+            UpdatePools();
     }
 }
 
-void TUnk7F0211C4::UpdateTexts()
+void AMemoryScreen::UpdatePools()
 {
     TMemory::MemInfo oInfo;
     TMemory::GetMemInfo(oInfo, g_apPoolBlocks[m_iPool]);
@@ -47,10 +47,10 @@ void TUnk7F0211C4::UpdateTexts()
     m_aLines[9].m_strText.Format(TS16_LITERAL("\000L\000a\000r\000g\000e\000s\000t\000 \000P\000r\000o\000c\000e\000s\000s\000=\000%\000d\000"), oInfo.m_uiLargestProcess);
     m_aLines[10].m_strText.Format(TS16_LITERAL("\000S\000m\000a\000l\000l\000e\000s\000t\000 \000H\000o\000l\000e\000=\000%\000d\000"), oInfo.m_uiSmallestHole);
     m_aLines[11].m_strText.Format(TS16_LITERAL("\000S\000m\000a\000l\000l\000e\000s\000t\000 \000P\000r\000o\000c\000e\000s\000s\000=\000%\000d\000"), oInfo.m_uiSmallestProcess);
-    ShowTexts();
+    UpdateTextWidths();
 }
 
-void TUnk7F0211C4::ShowTexts()
+void AMemoryScreen::UpdateTextWidths()
 {
     for (TINT i = 0; i < NUM_LINES; i++) {
         const TWCHAR *wszText = m_aLines[i].m_strText.GetString(0);
@@ -60,4 +60,4 @@ void TUnk7F0211C4::ShowTexts()
 }
 
 // A removed function; only its numbers are left.
-static TSTRIPPED TFLOAT TUnk7F0211C4_Stripped2(TFLOAT a_fValue) { return a_fValue > 0.0f ? 15.0f : a_fValue; }
+static TSTRIPPED TFLOAT AMemoryScreen_Stripped2(TFLOAT a_fValue) { return a_fValue > 0.0f ? 15.0f : a_fValue; }
