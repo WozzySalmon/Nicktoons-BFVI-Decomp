@@ -34,7 +34,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("Unk7F0F7C00__20ASavageCabbageLeavesRC8TVector4");
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void PreRenderUpdate();
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize) __asm__("Unk7F0F7CD4__20ASavageCabbageLeavesG8TVector4");
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F8058__20ASavageCabbageLeaves");
     virtual void OnEnterState(TINT a_iState);
@@ -56,7 +56,7 @@ private:
     ASavageCabbage *m_pOwner;        // 0xB8
     TINT m_iRing;                    // 0xBC
     AEntityModelComponent *m_pModel; // 0xC0
-    TUnk7F082750 *m_pCollision;      // 0xC4
+    ACollisionObject *m_pCollision;      // 0xC4
     TUnk7F1648D0 m_oFX;              // 0xC8
 };
 

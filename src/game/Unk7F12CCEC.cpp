@@ -8,7 +8,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
 #include "game/ATurretBob.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk7F0CFlags.h"
 
 class APropWater : public AInvisibleEntity {
@@ -62,7 +62,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProps)
 void APropWater::PostCreate()
 {
     if (lbl_801355A0 == TNULL)
-        lbl_801355A0 = TUnk7F0C54F4::ms_pSingleton->Unk7F0C521C("ATurretBob");
+        lbl_801355A0 = AEntityFactory::ms_pSingleton->Unk7F0C521C("ATurretBob");
 }
 
 void APropWater::Tick(TFLOAT a_fDeltaTime)

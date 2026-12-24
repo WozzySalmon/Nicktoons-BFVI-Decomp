@@ -8,7 +8,7 @@
 #include "game/AModelInstance.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
 void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("fn_7F0C90EC");
@@ -75,7 +75,7 @@ void ALight::Unk36()
     if (uiArea == 0x800 || uiArea == 0x400) {
         TUINT32 uiCount;
         TUnk7F0C726C oFilter;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(m_oMatrix.GetTranslation(), m_fUnk68, &uiCount, &oFilter, 1, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(m_oMatrix.GetTranslation(), m_fUnk68, &uiCount, &oFilter, 1, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = pResults[i].m_pEntity;
             pNode = pManager->AllocNode();

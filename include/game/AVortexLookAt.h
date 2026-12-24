@@ -2,11 +2,11 @@
 #define GAME_AVORTEXLOOKAT_H
 
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 
 // A place that the vortex monster looks at while it is at a point of its path
 // (0xC0 bytes). Code in game/AVortexLookAt.cpp.
-class AVortexLookAt : public AInvisibleEntity, public TUnk7F0CB7D4 {
+class AVortexLookAt : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:

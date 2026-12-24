@@ -27,12 +27,12 @@
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk7F072E50.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnkStateMgr.h"
@@ -116,7 +116,7 @@ TUnk7F086C1C::TUnk7F086C1C()
       m_iUnk3E0(0), m_iUnk424(0), m_iUnk428(0), m_iUnk42C(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
 {
     Load();
-    TUnk80135098::ms_pSingleton->Unk7F00A374(2);
+    AInputManager2::ms_pSingleton->Unk7F00A374(2);
 }
 
 TUnk7F086C1C::~TUnk7F086C1C()
@@ -1465,7 +1465,7 @@ void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
         CreateLoadingText();
         pBackground->Unk7F0510CC(1);
         pBackground->Unk7F050EAC();
-        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pLoadingText);
+        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pLoadingText);
         m_iOldGroups = lbl_80135764;
         Unk7F18C6E4(0x80);
         m_bShowLoading = TTRUE;

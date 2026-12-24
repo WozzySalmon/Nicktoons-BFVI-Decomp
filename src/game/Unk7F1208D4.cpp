@@ -25,18 +25,18 @@
 #include "game/ARandom.h"
 #include "game/AShakerComponent.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F00C870.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk7F013714.h"
 #include "game/TUnk7F07A048.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F090298.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AShadow.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk7F10E30CEntry.h"
 #include "game/TUnk7F166FE4.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk80135250.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
@@ -92,7 +92,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     m_oFlags.Set(FLAG_Pickupable, bValue);
     a_pParams->Unk7F0C8EF8(&bValue, "HasShadow");
     if (bValue)
-        m_pShadow = new TUnk7F090298(0, 1.0f);
+        m_pShadow = new AShadow(0, 1.0f);
     a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnTouch");
     m_oFlags.Set(FLAG_DestroyOnTouch, bValue);
     a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnTouch");
@@ -353,7 +353,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
     // Only what the camera sees can be hit.
     if (GetHalfSize().MagnitudeSq() > 0.0f) {
         TFLOAT fRadius = GetHalfSize().Magnitude();
-        if (!TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F02948C(GetBasePosition(), fRadius, 100.0f))
+        if (!ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F02948C(GetBasePosition(), fRadius, 100.0f))
             return TFALSE;
     }
     const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
@@ -460,9 +460,9 @@ void APropInteractable::StartDestruction(ABaseEntity *a_pCaller)
         m_fTimer = m_fDestructionDelay;
     }
     if (m_oFlags.IsSet(FLAG_BigBash) == TTRUE)
-        TUnk7F00C870::ms_pSingleton->PlayForPlayers(5);
+        AVibrationManager::ms_pSingleton->PlayForPlayers(5);
     else
-        TUnk7F00C870::ms_pSingleton->PlayForPlayers(7);
+        AVibrationManager::ms_pSingleton->PlayForPlayers(7);
 }
 
 void APropInteractable::OnDestroyed()
@@ -505,8 +505,8 @@ void APropInteractable::DamageNearbyEntities()
 {
     APropExplosionFilter oFilter(this);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults =
-        TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++)
         DamageEntity(pResults[i].m_pEntity);
 }
@@ -545,7 +545,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     m_iState = STATE_Idle;
                 }
                 if (m_oFlags.IsSet(FLAG_CameraShakeOnAnimationEnd))
-                    TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 0.4f);
+                    ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 0.4f);
             }
             break;
         case STATE_WaitForDestruction:
@@ -629,7 +629,7 @@ TBOOL APropInteractable::CanRespawnAt(const TVector4 &a_rcPosition)
 {
     TVector4 vCenter = a_rcPosition;
     vCenter.y -= GetCollisionObject()->m_vHalfSize.y;
-    return !TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCenter, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2, -0xB1, 0x27);
+    return !ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCenter, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2, -0xB1, 0x27);
 }
 
 void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
@@ -763,9 +763,9 @@ void APropInteractable::PlayRumble(ABaseEntity *a_pPlayer, TINT a_iEffect)
     TUnk7F10E30CEntry *pEntry = ((APlayerEntity *)a_pPlayer)->m_pEntry;
     if (!pEntry)
         return;
-    TUnk80135098Controller oController = pEntry->GetController();
+    AInputDeviceHandle oController = pEntry->GetController();
     if (oController.IsValid() == TTRUE)
-        TUnk7F00C870::ms_pSingleton->Play(oController.GetIndex(), a_iEffect, -1, 0, 0);
+        AVibrationManager::ms_pSingleton->Play(oController.GetIndex(), a_iEffect, -1, 0, 0);
 }
 
 TBOOL APropInteractable::Unk7F0C22DC()

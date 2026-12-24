@@ -7,7 +7,7 @@
 #include "toshi/TString8.h"
 #include "game/AJobQueue.h"
 #include "game/AGameState.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/GameWorld.h"
 #include "game/TUnkStateMgr.h"
 #include "game/TUnk80135248.h"
@@ -21,15 +21,15 @@ public:
 
 class TUnkCameraManager {
 public:
-    void Unk7F029DD0(TINT a_iIndex) __asm__("Unk7F029DD0__12TUnk80135134i");
-    AScriptedCamera *Unk7F029DBC() __asm__("Unk7F029DBC__12TUnk80135134");
+    void Unk7F029DD0(TINT a_iIndex) __asm__("Unk7F029DD0__14ACameraManageri");
+    AScriptedCamera *Unk7F029DBC() __asm__("Unk7F029DBC__14ACameraManager");
 
     TUINT8 m_aUnk[0xC];
     AScriptedCamera *m_pCamera;
 };
 
 extern TUnkCameraManager *lbl_80135134 __asm__("lbl_80135134");
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");

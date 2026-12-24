@@ -7,7 +7,7 @@
 
 // Two texts one of which is chosen (0x368 bytes). The constructor isn't left
 // in the game. Code in game/Unk7F069934.cpp.
-class TUnk7F069934 : public TUnk7F18BD34 {
+class TUnk7F069934 : public T2GUIElement {
 public:
     virtual ~TUnk7F069934();
     virtual void Tick(TFLOAT a_fDeltaTime);

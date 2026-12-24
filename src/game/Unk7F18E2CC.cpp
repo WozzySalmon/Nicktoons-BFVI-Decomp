@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
 TTRB *T2GUITextureSectionManager::g_trb = TNULL;
 T2GUITextureSectionManager::TRBHeader *T2GUITextureSectionManager::g_defblock = TNULL;

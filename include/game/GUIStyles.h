@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // How the GUI's elements look. The game's are in the TRB of the GUI's manager
-// (TUnk80135224Data).
+// (AGUIManagerData).
 
 // How a text looks.
 struct TUnk7F071B74Style {

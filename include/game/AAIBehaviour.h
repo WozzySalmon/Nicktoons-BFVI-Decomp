@@ -10,7 +10,7 @@
 
 class ACharEntity;
 class ACollisionFunctor;
-class TUnk7F082750;
+class ACollisionObject;
 
 // The base of the AI behaviours (OpenToshi's; abstract), 0xD0 bytes: the
 // known enemies of the character (m_oEnemies), the selected one and the
@@ -71,7 +71,7 @@ public:
     // own. Kept in m_iAttackType with a_bSet.
     virtual TINT ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange);
     // Moves a_pPosition onto the ground below it (a_fDistance at most).
-    virtual TBOOL EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, TUnk7F082750 *a_pIgnore, TINT a_iUnk);
+    virtual TBOOL EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnk);
     virtual void UpdateMemory(TFLOAT a_fDeltaTime);
     virtual TBOOL CustomizedUpdateEnvironment(TINT a_iUnk) { return TFALSE; }
     // Told of each known enemy that is in sight.

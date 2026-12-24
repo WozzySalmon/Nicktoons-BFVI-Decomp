@@ -10,7 +10,7 @@
 #include "game/SoundFunctions.h"
 #include "game/AApplication.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F087668.h"
 #include "game/TUnk80135248.h"
@@ -152,7 +152,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
         g_oTheApp.SetPaused(0);
         m_bAsking = TFALSE;
         if (m_iAnswer == 1) {
-            TUnk7F0CB7D4::Unk7F0CBAC4(this);
+            ATriggerUtil::Unk7F0CBAC4(this);
             return;
         }
     }
@@ -244,7 +244,7 @@ void APropHint::ShowInteractIcon(TBOOL a_bShow)
 void APropHint::Unk7F0CBAC4(ABaseEntity *a_pEntity)
 {
     if (m_iQuestion < 0) {
-        TUnk7F0CB7D4::Unk7F0CBAC4(a_pEntity);
+        ATriggerUtil::Unk7F0CBAC4(a_pEntity);
     } else {
         g_oTheApp.SetPaused(1);
         TUnkStateMgr::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),

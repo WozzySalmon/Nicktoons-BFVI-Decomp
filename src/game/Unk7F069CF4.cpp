@@ -14,7 +14,7 @@ TUnk7F069CF4::~TUnk7F069CF4()
 {
 }
 
-void TUnk7F069CF4::Start(TUnk7F18BD34 *a_pElement, TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
+void TUnk7F069CF4::Start(T2GUIElement *a_pElement, TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
 {
     SetColours(a_uiFrom, a_uiTo, a_fTime);
     AddElement(a_pElement);
@@ -40,7 +40,7 @@ void TUnk7F069CF4::Update(TFLOAT a_fDeltaTime)
     if (m_bPlaying) {
         m_oValue.Update(a_fDeltaTime);
         TINT iNumElements = m_oElements.Size();
-        TUnk7F18BD34 *pElement = TNULL;
+        T2GUIElement *pElement = TNULL;
         TUINT32 uiColour = 0;
         for (TINT i = 0; i < iNumElements; i++) {
             pElement = GetElement(i);

@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F06CE24_H
 #define GAME_TUNK7F06CE24_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F0677D4.h"
 #include "game/TUnk7F067F80.h"
 #include "game/TUnk7F0703CC.h"
@@ -43,14 +43,14 @@ public:
     void InitAnimation();
     T2GUITextureSection *GetLevelSection(TINT a_iLevel);
 
-    TUnk7F18BD34 m_oContent;             // 0xD8
-    TUnk7F18BD34 m_oTextArea;            // 0x12C
-    TUnk7F18BD34 m_oNumberArea;          // 0x180
+    T2GUIElement m_oContent;             // 0xD8
+    T2GUIElement m_oTextArea;            // 0x12C
+    T2GUIElement m_oNumberArea;          // 0x180
     T2Array<Text, NUM_TEXTS> m_aTexts;   // 0x1D4
     TUnk7F0703CC m_oPicture;             // 0x1318
     TUnk7F067F80 m_oCursor;              // 0x1484
     TUnk7F0677D4 m_oScale;               // 0x1584
-    TUnk7F008A70 m_oInput;               // 0x15C8
+    AInputHelper m_oInput;               // 0x15C8
 };
 
 #endif

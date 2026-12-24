@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AEnemyWrapper.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80135554.h"
+#include "game/AWaypointData.h"
 #include "game/AEnemyManager.h"
 
 TClass *AEnemyWrapper::GetClass() const { return &ms_oClass; }
@@ -39,7 +39,7 @@ void AEnemyWrapper::ProcessParams(AEntityParams *a_pProperties)
         m_iLink = a_pProperties->m_piLinks[0];
 }
 
-AEnemy *AEnemyWrapper::SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, TUnk80135554Path *a_pPath)
+AEnemy *AEnemyWrapper::SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, AWaypointDataPath *a_pPath)
 {
     TVector4 vPosition = GetPosition();
     if (a_pPath) {

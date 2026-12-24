@@ -2,7 +2,7 @@
 #define GAME_ACREDITSMENUSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F0720E8.h"
 
 // The credits (0x25EC bytes). Code in game/Unk7F0499D8.cpp.
@@ -47,7 +47,7 @@ public:
     // Whether the player skips the credits.
     TBOOL IsSkipped(TFLOAT a_fDeltaTime);
 
-    TUnk7F008A70 m_oInput;             // 0x15CC
+    AInputHelper m_oInput;             // 0x15CC
     TUnk7F0720E8 m_aLines[NUM_LINES];  // 0x15EC
     TINT m_iLine;                      // 0x2564: the last one
     StyleIterator m_oStyles;           // 0x2568

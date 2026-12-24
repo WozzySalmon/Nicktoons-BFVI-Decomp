@@ -10,11 +10,11 @@
 #include "game/ATextureLibraryManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0748AC.h"
-#include "game/TUnk7F18BD34.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUIElement.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 
-TUnk80135224 *TUnk80135224::ms_pSingleton = TNULL;
+AGUIManager *AGUIManager::ms_pSingleton = TNULL;
 
 // The margins of the screens.
 TINT lbl_80135228 = 16;
@@ -22,7 +22,7 @@ TINT lbl_8013522C = 16;
 TINT lbl_80135230 = 16;
 TINT lbl_80135234 = 16;
 
-const TCHAR *lbl_8007C3D8[TUnk80135224::NUM_LIBRARIES] = {
+const TCHAR *lbl_8007C3D8[AGUIManager::NUM_LIBRARIES] = {
     "data/matlibs/GUI_Fonts.ttl",
     "data/matlibs/GUI_Dialogs.ttl",
     "data/matlibs/GUI_InGame.ttl",
@@ -31,7 +31,7 @@ const TCHAR *lbl_8007C3D8[TUnk80135224::NUM_LIBRARIES] = {
     "data/matlibs/GUI_Medals.ttl",
 };
 
-TUnk80135224::TUnk80135224()
+AGUIManager::AGUIManager()
     : m_pViewportLines(TNULL), m_pRootElement(TNULL), m_pTRB(TNULL), m_pUnk58(TNULL)
 {
     TUtil::MemClear(m_apLibraries, sizeof(m_apLibraries));
@@ -45,7 +45,7 @@ TUnk80135224::TUnk80135224()
     Unk7F18C6E4(0xFD);
 }
 
-TUnk80135224::~TUnk80135224()
+AGUIManager::~AGUIManager()
 {
     UnloadTRB();
     if (m_pViewportLines)
@@ -61,16 +61,16 @@ TUnk80135224::~TUnk80135224()
     }
 }
 
-void TUnk80135224::LoadTRB()
+void AGUIManager::LoadTRB()
 {
     TString8 strFile("data/gui/guimanagerdata.trb");
     m_pTRB = new TTRB();
     if (m_pTRB->Load(strFile.GetBuffer(), 0) != TTRB::ERROR_OK)
         return;
-    m_pUnk58 = static_cast<TUnk80135224Data *>(m_pTRB->GetSymbolAddress("Main"));
+    m_pUnk58 = static_cast<AGUIManagerData *>(m_pTRB->GetSymbolAddress("Main"));
 }
 
-void TUnk80135224::UnloadTRB()
+void AGUIManager::UnloadTRB()
 {
     if (m_pTRB)
         delete m_pTRB;
@@ -78,7 +78,7 @@ void TUnk80135224::UnloadTRB()
     m_pUnk58 = TNULL;
 }
 
-void TUnk80135224::Update(TFLOAT a_fDeltaTime)
+void AGUIManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < NUM_LIBRARIES; i++) {
         if (m_aJobs[i].m_bLoading && m_aJobs[i].m_pJob->IsFinished()) {
@@ -89,14 +89,14 @@ void TUnk80135224::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk80135224::LoadLibrary(TINT a_iLibrary)
+void AGUIManager::LoadLibrary(TINT a_iLibrary)
 {
     m_aJobs[a_iLibrary].m_pJob->InitJob(lbl_8007C3D8[a_iLibrary], new TTRB());
     m_aJobs[a_iLibrary].m_bLoading = TTRUE;
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_aJobs[a_iLibrary].m_pJob);
 }
 
-void TUnk80135224::UnloadLibrary(TINT a_iLibrary)
+void AGUIManager::UnloadLibrary(TINT a_iLibrary)
 {
     if (m_apLibraries[a_iLibrary]) {
         ATextureLibraryManager::ms_pSingleton->DestroyLibrary(m_apLibraries[a_iLibrary]);
@@ -105,12 +105,12 @@ void TUnk80135224::UnloadLibrary(TINT a_iLibrary)
     }
 }
 
-void TUnk80135224::CreateRootElement()
+void AGUIManager::CreateRootElement()
 {
-    m_pRootElement = new TUnk7F18BD34();
+    m_pRootElement = new T2GUIElement();
     m_pRootElement->SetVisible(TTRUE);
     m_pRootElement->SetAnchors(4, 4);
-    TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pRootElement->SetDimensions(fWidth - (TFLOAT)lbl_8013522C - (TFLOAT)lbl_80135230,
@@ -119,12 +119,12 @@ void TUnk80135224::CreateRootElement()
     m_pRootElement->SetUnk50(0xFD);
 }
 
-TUnk7F18BD34 *TUnk80135224::GetRootElement()
+T2GUIElement *AGUIManager::GetRootElement()
 {
     return m_pRootElement;
 }
 
-void TUnk80135224::ShowViewportLines(TBOOL a_bShow)
+void AGUIManager::ShowViewportLines(TBOOL a_bShow)
 {
     m_pViewportLines->SetVisible(a_bShow);
 }

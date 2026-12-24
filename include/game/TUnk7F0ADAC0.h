@@ -2,7 +2,7 @@
 #define GAME_TUNK7F0ADAC0_H
 
 #include "game/GCSaveLoadState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 
 // The job before the first load (0x1380 bytes): it shows the text a_iText for
 // a_fTime seconds, then waits a_fTime2 seconds for a button and starts
@@ -13,7 +13,7 @@ public:
     virtual ~TUnk7F0ADAC0();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
-    TUnk7F008A70 m_oButtons; // 0x1354
+    AInputHelper m_oButtons; // 0x1354
     TFLOAT m_fTime;          // 0x1374: the time left
     TFLOAT m_fTime2;         // 0x1378
     TBOOL m_bWaiting;        // 0x137C: waiting for a button

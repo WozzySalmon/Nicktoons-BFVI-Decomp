@@ -64,7 +64,7 @@ struct TUnk7F077878Data {
 
 // The players' display (0x3808 bytes), kept in lbl_8013524C. Code in
 // game/Unk7F077878.cpp.
-class TUnk7F077878 : public TUnk7F18BD34, public TUnkSingletonBase<TUnk7F077878> {
+class TUnk7F077878 : public T2GUIElement, public TUnkSingletonBase<TUnk7F077878> {
 public:
     enum {
         NUM_PANELS = 2
@@ -104,8 +104,8 @@ public:
     const TCHAR *GetHighlightedPicture();
     void SetHighlighted(TBOOL a_bHighlighted);
     void InitFlashes();
-    void AddFlash(TUnk7F18BD34 *a_pElement, TINT a_iFlash);
-    void RemoveFlash(TUnk7F18BD34 *a_pElement, TINT a_iFlash);
+    void AddFlash(T2GUIElement *a_pElement, TINT a_iFlash);
+    void RemoveFlash(T2GUIElement *a_pElement, TINT a_iFlash);
 
     static TUnk7F077878 *ms_pSingleton __asm__("lbl_8013524C");
 

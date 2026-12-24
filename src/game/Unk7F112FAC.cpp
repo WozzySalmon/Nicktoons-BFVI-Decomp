@@ -12,7 +12,7 @@
 #include "game/APlayerSchedule.h"
 #include "game/AProjectileManager.h"
 #include "game/ATurretBob.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F10E30CEntry.h"
 #include "game/TUnk8013558C.h"
 

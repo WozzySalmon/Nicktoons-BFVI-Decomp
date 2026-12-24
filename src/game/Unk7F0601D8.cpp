@@ -18,7 +18,7 @@
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnkStateMgr.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -65,7 +65,7 @@ static const ActInfo s_aActs[TUnk7F0601D8::NUM_ROWS] = {
 TUnk7F0601D8::TUnk7F0601D8(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
     : m_pRows(TNULL), m_iColumn(0), m_iRow(0), m_fTime(0.0f), m_pbCanPlay(a_pbCanPlay)
 {
-    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     Create();
 }
 
@@ -81,7 +81,7 @@ void TUnk7F0601D8::Tick(TFLOAT a_fDeltaTime)
         TMath::NormaliseAngle(m_fTime);
         SelectLevel(m_iColumn, m_iRow);
         UpdateInput(a_fDeltaTime);
-        TUnk7F18BD34::Tick(a_fDeltaTime);
+        T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
@@ -91,7 +91,7 @@ void TUnk7F0601D8::Create()
     GetDimensions(fScreenWidth, fScreenHeight);
     TFLOAT fMaxWidth = 0.0f;
     TFLOAT fMaxHeight = 0.0f;
-    TFLOAT fAlpha = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
     TUnk7F086C1C *pGame = lbl_801352C8;
     m_pRows = new Row[NUM_ROWS];
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
@@ -220,7 +220,7 @@ TUnk7F0601D8::Level *TUnk7F0601D8::GetSelected()
 
 void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
 {
-    TFLOAT fAlpha = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
     TUnk7F086C1C *pGame = lbl_801352C8;
     Level *pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
     m_oName.SetText(T2Locale::ms_pSingleton->GetString(pLevel->m_iName));
@@ -263,7 +263,7 @@ void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
     TINT iPicture = 0;
     TFLOAT fWidth, fHeight;
     pGame->GetFinds(TString8(pLevel->m_szLevel), oFinds);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (pGame->IsLevelDone(TString8(pLevel->m_szLevel))) {
         TUnk7F0A7A5C &rGame = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4;
         TINT iLeft = (TINT8)rGame.m_auiUnkD8[pGame->GetLevelIndex(TString8(pLevel->m_szLevel))];

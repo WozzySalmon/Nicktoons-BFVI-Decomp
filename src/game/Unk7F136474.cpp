@@ -5,7 +5,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 
 class APropDestination : public AInvisibleEntity {
     TDECLARE_CLASS();

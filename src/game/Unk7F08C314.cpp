@@ -18,11 +18,11 @@
 #include "game/ATerrainLoadingStallState.h"
 #include "game/ASkinShader.h"
 #include "game/AWorldMeshHAL.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 
@@ -233,7 +233,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
         }
     }
 
-    TUnk7F006274 *pKeylibJob = GetFreeKeylibLoaderJob();
+    AKeyLibLoaderJob *pKeylibJob = GetFreeKeylibLoaderJob();
     pKeylibJob->InitJob(m_pVIS->m_szKeyLib, &m_pVIS->m_pKeyLib);
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(pKeylibJob);
 
@@ -311,7 +311,7 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
         a_pModel->m_pCollisionMeshes = new TUnk7F081788();
         a_pModel->m_pCollisionMeshes->Unk7F08184C(pModel);
         a_pModel->m_oCollisionInstance.Init(a_pModel->m_pCollisionMeshes, pSceneObject);
-        TUnk7F082750 &rCollision = a_pModel->m_oCollisionObject;
+        ACollisionObject &rCollision = a_pModel->m_oCollisionObject;
         rCollision.m_pUnk84 = &a_pModel->m_oCollisionInstance;
 
         // The middle of all vertices.
@@ -354,7 +354,7 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
         }
         rCollision.Unk7F085BA8(fMaxDistance + 3.0f);
         a_pModel->m_oCollisionObject.SetWorldBounds(vMin, vMax);
-        TUnk7F07DB04::ms_pSingleton->Unk7F07DB04(&rCollision);
+        ACollisionManager2::ms_pSingleton->Unk7F07DB04(&rCollision);
     }
 
     WorldDatabase *pDatabase = (WorldDatabase *)pModel->m_pTRB->GetSymbolAddress("Database");
@@ -675,7 +675,7 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
 void ATerrainInterface::DestroyModelData(ATerrainSection *a_pModel)
 {
     if (a_pModel->T2SList<ATerrainSection>::Node::IsLinked()) {
-        TUnk7F082750 &rCollision = a_pModel->m_oCollisionObject;
+        ACollisionObject &rCollision = a_pModel->m_oCollisionObject;
         if (rCollision.IsLinked()) {
             rCollision.Remove();
             rCollision.m_pUnk84 = TNULL;

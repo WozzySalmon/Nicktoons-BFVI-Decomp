@@ -3,7 +3,7 @@
 #include "game/APickup.h"
 #include "game/APickupData.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"

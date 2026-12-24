@@ -2,10 +2,10 @@
 #define GAME_INGAMEMENUSTATES_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F06F378.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 #include "toshi/T2Array.h"
 
 // The menus of a running game.
@@ -39,15 +39,15 @@ public:
     void ShowFinds(TBOOL a_bShow);
     void Unk7F04F5D0();
     void Unk7F04F624();
-    void AddBelow(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pParent);
+    void AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pParent);
     void StartFades();
 
-    TUnk7F008A70 m_oInput;                  // 0x15CC
+    AInputHelper m_oInput;                  // 0x15CC
     TBOOL m_bQuit;                          // 0x15EC: the last entry quits the game, or only one player leaves
     TBOOL m_bBaseCamp;                      // 0x15F0: whether the entry for the base camp works
-    TUnk7F18BD34 m_oLeft;                   // 0x15F4: the pictures' two columns
-    TUnk7F18BD34 m_oRight;                  // 0x1648
-    T2Array<TUnk7F18DC14, MAX_FINDS> m_aFinds; // 0x169C
+    T2GUIElement m_oLeft;                   // 0x15F4: the pictures' two columns
+    T2GUIElement m_oRight;                  // 0x1648
+    T2Array<T2GUIRectangle, MAX_FINDS> m_aFinds; // 0x169C
     TUnk7F06F378 m_oFade;                   // 0x1B4C: of the pictures and the text
     TUnk7F06F378 m_oUnk1BC4;                // 0x1BC4
     TUnk7F071B74 m_oHint;                   // 0x1C3C: what to do

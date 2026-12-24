@@ -7,11 +7,11 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071360.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 TUnk7F071360::TUnk7F071360()
-    : m_bActive(TTRUE), m_pStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk558), m_fDelay(0.2f), m_fValue(0.0f), m_bSound(TTRUE)
+    : m_bActive(TTRUE), m_pStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk558), m_fDelay(0.2f), m_fValue(0.0f), m_bSound(TTRUE)
 {
     Create();
 }
@@ -30,7 +30,7 @@ TUnk7F071360::~TUnk7F071360()
 void TUnk7F071360::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateInput(a_fDeltaTime);
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F071360::Create()
@@ -85,7 +85,7 @@ void TUnk7F071360::UpdateInput(TFLOAT a_fDeltaTime)
         if (m_fDelay > 0.0f) {
             m_fDelay -= a_fDeltaTime;
         } else {
-            TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+            AInputManager2 *pInput = AInputManager2::ms_pSingleton;
             if (pInput->Unk7F00A960(4) == TTRUE) {
                 Step(0);
                 m_fDelay = 0.2f;

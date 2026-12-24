@@ -10,15 +10,15 @@
 #include "game/ABaseEntity.h"
 #include "game/ACollisionFunctor.h"
 #include "game/APickupableComponent.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk80135530.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AEntityHash.h"
 
 // The players, and the one who threw it, aren't hit by the throw.
 class HittableCollisionFunctor : public ACollisionFunctor {
 public:
     HittableCollisionFunctor(ABaseEntity *a_pThrower) : m_pThrower(a_pThrower) {}
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject)
     {
         if ((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && (((ABaseEntity *)a_pObject->m_pOwner)->GetFlags() & 0x10))
             return TTRUE;
@@ -120,11 +120,11 @@ void APickupableComponent::UpdatePosition(TFLOAT a_fDeltaTime)
     TVector4 vMove = m_vVelocity * a_fDeltaTime;
     TFLOAT fDistance = vMove.Magnitude();
     TVector4 vDirection = vMove / fDistance;
-    TUnk7F082750 *pCollision = m_pOwner->GetCollisionObject();
+    ACollisionObject *pCollision = m_pOwner->GetCollisionObject();
     TVector4 vNormal;
     HittableCollisionFunctor oFunctor(m_pThrower);
     TFLOAT fStep;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D674(vBase, pCollision->GetRadius(), vDirection, fDistance, &vNormal, 0.0f,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D674(vBase, pCollision->GetRadius(), vDirection, fDistance, &vNormal, 0.0f,
                                                                    &fStep, &oFunctor, pCollision, 0x140, 0, 0x27);
     m_pOwner->SetPosition(vOldPosition + vDirection * fDistance);
     if (pHit) {
@@ -151,12 +151,12 @@ void APickupableComponent::DamageNearbyEntities(TVector4 a_vDirection)
 {
     AAttackMessage oMessage(15, m_pOwner->GetPosition(), m_iDamage, m_iRecoil, a_vDirection, 1);
     AEntityIOPacket oPacket(7, &oMessage);
-    TUnk7F082750 *pCollision = m_pOwner->GetCollisionObject();
+    ACollisionObject *pCollision = m_pOwner->GetCollisionObject();
     TFLOAT fRadius = TMath::Max(m_fDamageRadius, pCollision->GetRadius());
     fRadius += 0.5f;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults =
-        TUnk80135530::ms_pSingleton->Unk7F0C6D70(m_pOwner->GetBasePosition(), fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F0C6D70(m_pOwner->GetBasePosition(), fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if (m_pOwner != pEntity && pEntity->GetCollisionObject()) {

@@ -5,7 +5,7 @@
 
 // The sign of the pads' button for an action (0x208 bytes). Code in
 // game/Unk7F068F84.cpp.
-class TUnk7F068F84 : public TUnk7F18BD34 {
+class TUnk7F068F84 : public T2GUIElement {
 public:
     enum {
         ACTION_None = 0x30,

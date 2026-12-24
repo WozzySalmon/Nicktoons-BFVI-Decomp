@@ -102,10 +102,10 @@ public:
 };
 
 // The same for the main thread (0x68 bytes).
-class TUnk7F006274 : public AMainThreadJob {
+class AKeyLibLoaderJob : public AMainThreadJob {
 public:
-    TUnk7F006274() TSTRIPPED;
-    virtual ~TUnk7F006274() {}
+    AKeyLibLoaderJob() TSTRIPPED;
+    virtual ~AKeyLibLoaderJob() {}
     virtual TINT GetType() { return TYPE_KeyframeLibStream; }
     virtual void BeginJob();
     virtual TBOOL RunJob();
@@ -117,7 +117,7 @@ public:
     TKeyframeLibrary **m_ppLibrary;     // 0x64
 };
 
-inline TUnk7F006274::TUnk7F006274() {}
+inline AKeyLibLoaderJob::AKeyLibLoaderJob() {}
 
 // Loads a library of textures into a memory block (0xC0 bytes).
 class TUnk7F005FCC : public AMainThreadJob {

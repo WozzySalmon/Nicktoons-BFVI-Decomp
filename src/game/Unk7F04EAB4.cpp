@@ -16,8 +16,8 @@
 #include "game/TUnk7F0676F4.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -47,18 +47,18 @@ void AInGamePauseState::OnInsertion()
     const TWCHAR *wszAutosave = T2Locale::ms_pSingleton->GetString(0x2A);
     const TWCHAR *wszQuit = T2Locale::ms_pSingleton->GetString(0x2D);
     const TWCHAR *wszLeave = T2Locale::ms_pSingleton->GetString(0x43);
-    m_oUnk2C.AddText(wszTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(wszContinue, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(wszBaseCamp, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C)->SetEnabled(m_bBaseCamp);
-    m_oUnk2C.AddButton(wszAudio, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(wszControls, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C)->SetEnabled(m_bBaseCamp);
+    m_oUnk2C.AddButton(wszAudio, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(wszControls, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (!TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled)
-        m_oUnk2C.AddButton(wszAutosave, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_oUnk2C.AddButton(wszAutosave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (m_bQuit == TTRUE)
-        m_oUnk2C.AddButton(wszQuit, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_oUnk2C.AddButton(wszQuit, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_oUnk2C.AddButton(wszLeave, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+        m_oUnk2C.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     m_oInput.Unk7F00976C(6, TFALSE, -1.0f);
     m_oInput.Unk7F008E50(0.0f);
@@ -74,11 +74,11 @@ void AInGamePauseState::OnInsertion()
         TUnk7F086C1C::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
-        TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+        AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
         m_oLeft.SetAnchors(3, 3);
         m_oRight.SetAnchors(0, 2);
         TFLOAT fScreenWidth, fScreenHeight;
-        TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+        AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
         m_oLeft.m_oTransform.SetTranslation(pData->m_fUnk86C, 0.0f);
         m_oRight.m_oTransform.SetTranslation(fScreenWidth - pData->m_fUnk86C * 2.0f, 0.0f);
 
@@ -101,7 +101,7 @@ void AInGamePauseState::OnInsertion()
 
         m_oHint.SetAnchors(1, 7);
         m_oHint.m_oTransform.SetTranslation(0.0f, pData->m_fUnk870);
-        m_oHint.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnkAC);
+        m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkAC);
         m_oHint.SetAlpha(0.0f);
         m_oFade.AddElement(&m_oHint);
         if (pGame->IsInBaseCamp() == TTRUE) {
@@ -154,7 +154,7 @@ void AInGamePauseState::OnRemoval()
         }
         break;
     default:
-        TUnk80135098::ms_pSingleton->m_oUnk138 = TUnk80135098Controller();
+        AInputManager2::ms_pSingleton->m_oUnk138 = AInputDeviceHandle();
         lbl_801352C8->m_iUnk494 = 0;
         break;
     }
@@ -182,8 +182,8 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
         m_oLeft.RemoveSelf();
         m_oHint.RemoveSelf();
     } else {
-        m_oLeft.TUnk7F18BD34::SetDimensions(0.0f, 0.0f);
-        m_oRight.TUnk7F18BD34::SetDimensions(0.0f, 0.0f);
+        m_oLeft.T2GUIElement::SetDimensions(0.0f, 0.0f);
+        m_oRight.T2GUIElement::SetDimensions(0.0f, 0.0f);
         TUnk7F086C1C *pGame = lbl_801352C8;
         TUnk7F086C1C::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
@@ -194,7 +194,7 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
             else
                 AddBelow(&m_aFinds[i], &m_oRight);
         }
-        TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
         pRoot->AddChildTail(&m_oHint);
         pRoot->AddChildTail(&m_oLeft);
         m_oLeft.AddChildTail(&m_oRight);
@@ -227,9 +227,9 @@ void AInGamePauseState::Unk7F04F624()
     m_bBaseCamp = (!pUnk->IsInBaseCamp() && pUnk->IsLevelOpen(TString8(pUnk->GetLevelFile(10)))) || pUnk->IsInBonusLevel();
 }
 
-void AInGamePauseState::AddBelow(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pParent)
+void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pParent)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fWidth;
     TFLOAT fHeight;
     a_pElement->GetDimensions(fWidth, fHeight);
@@ -246,7 +246,7 @@ void AInGamePauseState::AddBelow(TUnk7F18BD34 *a_pElement, TUnk7F18BD34 *a_pPare
 
 void AInGamePauseState::StartFades()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oParams;
     oParams.m_iUnk0C = 1;
     oParams.m_fUnk00 = 1.0f;

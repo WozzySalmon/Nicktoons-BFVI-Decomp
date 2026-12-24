@@ -2,15 +2,11 @@
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AEntityTypeData.h"
 
 struct AEntityTRBData {
     TUINT8 m_aUnk[0x4];
     const TCHAR *m_szModelName;
-};
-
-struct AEntityTypeData {
-    TUINT8 m_aUnk[0x14];
-    AEntityTRBData *m_pTRBData;
 };
 
 class AVisibleEntity : public TObject {
@@ -95,7 +91,7 @@ void ATucker::Create()
 
 const TCHAR *ATucker::GetModelName()
 {
-    return m_pTypeData->m_pTRBData->m_szModelName;
+    return ((AEntityTRBData *)m_pTypeData->m_pUnk14)->m_szModelName;
 }
 
 TFLOAT ATucker::UnkStripped() { return -1.0f; }

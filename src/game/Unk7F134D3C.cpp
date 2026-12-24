@@ -11,7 +11,7 @@
 #include "game/ATrophyViewerState.h"
 #include "game/PoolBlocks.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F087668.h"
 #include "game/TUnk80135248.h"

@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/TUnk7F07A9E0.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80135254.h"
 #include "toshi/TMemory.h"
 
@@ -13,7 +13,7 @@ TUnk80135254::TUnk80135254()
 {
     for (TINT i = 0; i < MAX_ICONS; i++) {
         m_apIcons[i] = new TUnk7F07A9E0();
-        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_apIcons[i]);
+        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_apIcons[i]);
     }
 }
 

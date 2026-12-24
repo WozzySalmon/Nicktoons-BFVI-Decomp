@@ -15,14 +15,14 @@
 #include "game/T2GUIFont.h"
 #include "game/AApplication.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderName.h"
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
 // The time since the sound test last made its texts.
@@ -114,7 +114,7 @@ TUnk7F013D50::~TUnk7F013D50()
 void TUnk7F013D50::Unk7F013EA4()
 {
     TUnk801350BC::ms_pSingleton->Unk7F01211C(1.0f);
-    TUnk80135098 *pInput = lbl_80135098;
+    AInputManager2 *pInput = lbl_80135098;
     m_iOldMask = pInput->m_iUnk134;
     pInput->Unk7F00A374(0);
 
@@ -133,7 +133,7 @@ void TUnk7F013D50::Unk7F013EA4()
         AddChildTail(&m_aRows[i].m_oText);
     }
 
-    TUnk7F18BD34 *pThis = this;
+    T2GUIElement *pThis = this;
     pThis->SetDimensions(640.0f, fHeight);
     SetAnchors(1, 1);
     m_oButtons.Unk7F00976C(2, 0, -1.0f);
@@ -175,7 +175,7 @@ void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
         TStringManager::String16Format(m_aRows[ROW_TEST].m_wszBuffer, 120, TS16_LITERAL("\000T\000e\000s\000t\000 \000S\000t\000a\000t\000u\000s\000:\000 \000%\000s\000"), strTest.GetString());
         m_aRows[ROW_TEST].m_oText.SetText(m_aRows[ROW_TEST].m_wszBuffer);
     }
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F013D50::UpdateColours()
@@ -260,7 +260,7 @@ void TUnk7F013D50::LoadBank(ASoundBank *a_pBank)
 void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
 {
     TBOOL bStep = IsStepDue(a_fDeltaTime);
-    TUnk80135098 *pInput = lbl_80135098;
+    AInputManager2 *pInput = lbl_80135098;
     if (pInput->Unk7F00A960(5) == 1) {
         if (bStep == TTRUE) {
             if (m_fHeldTime >= 2.5f)
@@ -320,7 +320,7 @@ TBOOL ASoundDebugState::OnUpdate(TFLOAT a_fDeltaTime)
 void ASoundDebugState::OnInsertion()
 {
     m_oButtons.Unk7F00976C(6, 0, -1.0f);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oList);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oList);
     AGameState::OnInsertion();
 }
 

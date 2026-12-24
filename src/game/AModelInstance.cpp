@@ -4,10 +4,10 @@
 #include "game/ACamera.h"
 #include "game/AModelInstance.h"
 #include "game/AModel.h"
-#include "game/TUnk7F024FD4.h"
+#include "game/ABreakpointComponent.h"
 #include "game/ASoundBreakpointComponent.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk7F033410.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
@@ -50,7 +50,7 @@ AModelInstance::AModelInstance(AModel *a_pModel, TBOOL a_bSounds)
     m_pUnk48 = new TModelAnimInterface();
     if (a_bSounds)
         m_pUnk54 = new ASoundBreakpointComponent(this);
-    m_pUnk58 = new TUnk7F024FD4(this);
+    m_pUnk58 = new ABreakpointComponent(this);
     m_uiLightColour = 0xA3A3A300;
     m_uiAmbientColour = 0xA3A3A300;
 }

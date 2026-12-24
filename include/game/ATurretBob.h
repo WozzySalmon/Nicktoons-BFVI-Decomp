@@ -2,7 +2,7 @@
 #define GAME_ATURRETBOB_H
 
 #include "game/AVisibleEntity.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 
 class ACharEntity;
 class TUnk7F119B44;
@@ -25,7 +25,7 @@ struct ATurretBobData {
 struct ATurretBobStart {
     ABaseEntity *m_pTurret;              // 0x0: itself
     TFLOAT m_fPitch;                     // 0x4
-    TUnk80135098Controller m_oController; // 0x8
+    AInputDeviceHandle m_oController; // 0x8
 };
 
 // SpongeBob as a turret that squirts bubbles (0x140 bytes). Code in
@@ -65,7 +65,7 @@ public:
     ACharEntity *m_pPlayer;              // 0x120
     TUnk7F119B44 *m_pBubbles;            // 0x124
     TINT m_iNozzleNode;                  // 0x128
-    TUnk80135098Controller m_oController; // 0x12C
+    AInputDeviceHandle m_oController; // 0x12C
     TFLOAT m_fPitch;                     // 0x134
     TFLOAT m_fTurnSpeed;                 // 0x138
     TBOOL m_bIgnoreLeave;                // 0x13C: until the button is let go

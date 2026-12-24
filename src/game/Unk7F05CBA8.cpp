@@ -5,7 +5,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 TUnk7F05CF2C::Round::Round()
     : m_fScale(1.0f), m_fGap(0.0f), m_bWon(TFALSE)
@@ -26,7 +26,7 @@ TUnk7F05CF2C::~TUnk7F05CF2C()
 
 void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_aRounds[0].m_bWon = a_bWon1;
     m_aRounds[1].m_bWon = a_bWon2;
     m_aRounds[2].m_bWon = a_bWon3;
@@ -56,7 +56,7 @@ void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
 
 TUnk7F0676F4 TUnk7F05CF2C::GetAnimation()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oSettings;
     oSettings.m_iUnk0C = 1;
     oSettings.m_iUnk18 = 0;

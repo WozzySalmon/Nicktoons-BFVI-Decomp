@@ -6,7 +6,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/T2GUIFont.h"
 #include "game/T2GUIFontManager.h"
 

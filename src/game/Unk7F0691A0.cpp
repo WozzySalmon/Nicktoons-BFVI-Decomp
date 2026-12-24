@@ -7,8 +7,8 @@
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
 #include "game/TUnk7F0691A0.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 TUnk7F0691A0::TUnk7F0691A0()
 {
@@ -25,24 +25,24 @@ TUnk7F0691A0::~TUnk7F0691A0()
     // address before the call below, so something here mentioned the button; what
     // it was is unknown, and the reference is a guess. The function matches only
     // with it (an empty `if (&m_oButton)` gives the same code).
-    TUnk7F18BD34 &rButton = m_oButton;
+    T2GUIElement &rButton = m_oButton;
     m_oText.RemoveSelf();
 }
 
 void TUnk7F0691A0::Init(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
 {
-    TUnk7F00AB2C &rActions = TUnk80135098::ms_pSingleton->m_oActions;
+    AInputMap &rActions = AInputManager2::ms_pSingleton->m_oActions;
     TINT iText = rActions.GetText(rActions.GetActions(a_iMode), a_iAction);
     TString16 strButton(T2Locale::ms_pSingleton->GetString(iText));
     TStringManager::String16Copy(m_awButton, strButton.GetBuffer(), 0x20);
     TStringManager::String16Copy(m_awText, a_wszText, 0x20);
     m_oButton.ShowText(m_awButton, TTRUE);
     m_oButton.SetAnchors(3, 3);
-    m_oButton.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk1C);
+    m_oButton.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1C);
     m_oButton.ResetColour();
     m_oText.ShowText(m_awText, TTRUE);
     m_oText.SetAnchors(5, 5);
-    m_oText.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oText.ResetColour();
     UpdateSize();
     AddChildTail(&m_oButton);

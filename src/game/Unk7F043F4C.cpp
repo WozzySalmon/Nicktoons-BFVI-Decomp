@@ -6,7 +6,7 @@
 #include "game/AGameState.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F06FFA8.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/ATerrainInterface.h"
 #include "game/ATerrainLoadingStallState.h"
 

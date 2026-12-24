@@ -2,7 +2,7 @@
 #define GAME_TUNK7F10E30CENTRY_H
 
 #include "game/TUnk7F10C694.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/TUnk7F165750.h"
 #include "toshi/T2DList.h"
 
@@ -57,12 +57,12 @@ public:
     // The buttons for the controls that this controller has chosen.
     void LoadControls();
     void SetControls(TINT a_iControls);
-    void SetController(TUnk80135098Controller a_oController);
+    void SetController(AInputDeviceHandle a_oController);
     TFLOAT GetMaxEnergy();
     // After the cheat for more energy is off again.
     void LimitEnergy();
 
-    TUnk80135098Controller GetController() const { return m_oController; }
+    AInputDeviceHandle GetController() const { return m_oController; }
     APlayerEntity *GetCharacter() const { return m_pPlayer; }
     TBOOL HasDamageBoost() const { return m_fDamageTime > 0.0f; }
 
@@ -74,7 +74,7 @@ public:
     static TINT GetCheat(TINT a_iCheat);
     static void SetCheat(TINT a_iValue, TINT a_iCheat);
 
-    TUnk80135098Controller m_oController; // 0x8
+    AInputDeviceHandle m_oController; // 0x8
     APlayerEntity *m_pPlayer;             // 0x10: its character
     TINT m_iUnk14;                        // 0x14: the number of the character, or -1
     TINT m_iUnk18;                        // 0x18: the health

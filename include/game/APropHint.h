@@ -2,7 +2,7 @@
 #define GAME_APROPHINT_H
 
 #include "game/AProp.h"
-#include "game/TUnk7F090298.h"
+#include "game/AShadow.h"
 
 class TUnk7F07A048;
 class TUnk7F07A9E0;
@@ -51,7 +51,7 @@ public:
 
     APropHintData *GetData() const TSTRIPPED;
 
-    TUnk7F090298 m_oShadow;                // 0x140
+    AShadow m_oShadow;                // 0x140
     TINT m_eState;                         // 0x170
     const TCHAR *m_szLevelComplete;        // 0x174: hidden until this level is done
     const TCHAR *m_szLevelEnd;             // 0x178: hidden once this one is

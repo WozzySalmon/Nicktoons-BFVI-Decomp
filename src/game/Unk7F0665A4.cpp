@@ -4,12 +4,12 @@
 #include "toshi/TMath.h"
 #include "game/T2GUIFont.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F18BD34.h"
-#include "game/TUnk7F18D968.h"
+#include "game/T2GUIElement.h"
+#include "game/T2GUIPolygon.h"
 
 extern const TFLOAT lbl_80136CD0 __asm__("lbl_80136CD0"); // the largest float
 
-void GetElementColour(TUnk7F18BD34 *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA)
+void GetElementColour(T2GUIElement *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA)
 {
     UnpackColour(a_pElement->m_uiColour, a_rfR, a_rfG, a_rfB, a_rfA);
 }
@@ -29,7 +29,7 @@ TUINT32 PackGrey(TFLOAT a_fValue)
     return PackColour(a_fValue, a_fValue, a_fValue, a_fValue);
 }
 
-void SetElementRGB(TUnk7F18BD34 *a_pElement, TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
+void SetElementRGB(T2GUIElement *a_pElement, TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
 {
     TFLOAT fR, fG, fB, fA;
     GetElementColour(a_pElement, fR, fG, fB, fA);
@@ -108,7 +108,7 @@ TUINT32 ScaleColour(TUINT32 a_uiColour, TFLOAT a_fScale)
     return PackColour(fR * a_fScale, fG * a_fScale, fB * a_fScale, fA);
 }
 
-void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScale)
+void SetElementScale(T2GUIElement *a_pElement, TFLOAT a_fScale)
 {
     T2GUITransform &rTransform = a_pElement->GetTransform();
     TFLOAT fX, fY;
@@ -118,7 +118,7 @@ void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScale)
     rTransform.SetTranslation(fX, fY);
 }
 
-void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScaleX, TFLOAT a_fScaleY)
+void SetElementScale(T2GUIElement *a_pElement, TFLOAT a_fScaleX, TFLOAT a_fScaleY)
 {
     T2GUITransform &rTransform = a_pElement->GetTransform();
     TFLOAT fX, fY;
@@ -128,7 +128,7 @@ void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScaleX, TFLOAT a_fScale
     rTransform.SetTranslation(fX, fY);
 }
 
-void MirrorPicture(TUnk7F18D968 *a_pPicture)
+void MirrorPicture(T2GUIPolygon *a_pPicture)
 {
     TVector2 *pUVs = a_pPicture->m_pUVs;
     TVector2 avUVs[4];
@@ -140,7 +140,7 @@ void MirrorPicture(TUnk7F18D968 *a_pPicture)
         pUVs[i] = avUVs[i];
 }
 
-TBOOL IsPictureMirrored(TUnk7F18D968 *a_pPicture)
+TBOOL IsPictureMirrored(T2GUIPolygon *a_pPicture)
 {
     TVector2 *pUVs = a_pPicture->m_pUVs;
     return pUVs[0].x > pUVs[1].x;
@@ -205,7 +205,7 @@ TFLOAT GetLongestLineWidth(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TFLOAT a
     return fLongest;
 }
 
-void AddChildRight(TUnk7F18BD34 *a_pParent, TUnk7F18BD34 *a_pChild, TFLOAT a_fGap, TFLOAT a_fScale)
+void AddChildRight(T2GUIElement *a_pParent, T2GUIElement *a_pChild, TFLOAT a_fGap, TFLOAT a_fScale)
 {
     TFLOAT fWidth, fHeight;
     a_pChild->GetDimensions(fWidth, fHeight);

@@ -2,7 +2,7 @@
 #define GAME_APROPWINDZONE_H
 
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 #include "toshi/T2DList.h"
 
 class APlayerEntity;
@@ -18,7 +18,7 @@ struct APropWindZoneData {
 
 // A box with wind that blows the players along (0xD0 bytes); it can go on and
 // off by itself. Code in game/Unk7F12D094.cpp.
-class APropWindZone : public AInvisibleEntity, public TUnk7F0CB7D4 {
+class APropWindZone : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:

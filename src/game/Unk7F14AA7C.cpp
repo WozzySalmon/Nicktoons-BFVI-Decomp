@@ -12,7 +12,7 @@ void APathfindingComponent::Obstruction::Reset()
     m_vNormal = TVector4::VEC_ZERO;
 }
 
-APathfindingComponent::APathfindingComponent(ABaseEntity *a_pEntity, TUnk7F0BE9A4 *a_pMotor)
+APathfindingComponent::APathfindingComponent(ABaseEntity *a_pEntity, AGndMotorComponent *a_pMotor)
     : AEntityComponent(a_pEntity), m_pMotor(a_pMotor), m_iCollisionFlags(0), m_uiFlags(0), m_fUnk28(0.0f)
 {
     m_pMoveProbe = new AAIMoveProbe(a_pEntity);

@@ -2,7 +2,7 @@
 #define GAME_AARTMENUSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 #include "toshi/TString8.h"
 
 // The menu with the drawings (0x167C bytes). Code in game/AArtMenuState.cpp.
@@ -26,11 +26,11 @@ private:
     const TCHAR *GetPictureName();
 
     TINT m_iPicture;          // 0x15CC: from 1
-    TUnk7F008A70 m_oInput;    // 0x15D0
+    AInputHelper m_oInput;    // 0x15D0
     TString8 m_strPicture;    // 0x15F0
     TBOOL m_bFirst;           // 0x15FC: the first picture isn't shown yet
     TBOOL m_bPromptsHidden;   // 0x1600: while a picture loads
-    TUnk7F18DC14 m_oUnk1604;  // 0x1604
+    T2GUIRectangle m_oUnk1604;  // 0x1604
 };
 
 #endif

@@ -1,20 +1,20 @@
-// Unit 0x7F18DC14-0x7F18DEBC: TUnk7F18DC14 (include/game/TUnk7F18DC14.h), the
+// Unit 0x7F18DC14-0x7F18DEBC: T2GUIRectangle (include/game/T2GUIRectangle.h), the
 // picture of the GUI.
 
 #include <new>
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
-TUnk7F18DC14::TUnk7F18DC14() : m_pMaterial(TNULL)
+T2GUIRectangle::T2GUIRectangle() : m_pMaterial(TNULL)
 {
 }
 
-TUnk7F18DC14::~TUnk7F18DC14()
+T2GUIRectangle::~T2GUIRectangle()
 {
 }
 
-void TUnk7F18DC14::Unk7F18DC94(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUIRectangle::Unk7F18DC94(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fWidth = a_fWidth;
     m_fHeight = a_fHeight;
@@ -22,7 +22,7 @@ void TUnk7F18DC14::Unk7F18DC94(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 // Left out by the original linker: only its constants are in .rodata (in
 // Nicktoons Unite! it is still there).
-static TSTRIPPED void TUnk7F18DC14_SetMaterial(TUnk7F18DC14 *a_pPicture, T2GUIMaterial *a_pMaterial)
+static TSTRIPPED void T2GUIRectangle_SetMaterial(T2GUIRectangle *a_pPicture, T2GUIMaterial *a_pMaterial)
 {
     a_pPicture->m_pMaterial = a_pMaterial;
     a_pPicture->m_aUV[0].Set(0.0f, 0.0f);
@@ -31,7 +31,7 @@ static TSTRIPPED void TUnk7F18DC14_SetMaterial(TUnk7F18DC14 *a_pPicture, T2GUIMa
     a_pPicture->m_aUV[3].Set(0.0f, 1.0f);
 }
 
-void TUnk7F18DC14::Unk7F18DCA0(const T2GUITextureSection *a_pSection, TBOOL a_bSetSize)
+void T2GUIRectangle::Unk7F18DCA0(const T2GUITextureSection *a_pSection, TBOOL a_bSetSize)
 {
     m_pMaterial = a_pSection->m_pMaterial;
     const TFLOAT *pfUV = &a_pSection->m_afUV[1];
@@ -59,7 +59,7 @@ static inline void MultiplyVector(TVector2 &a_rDst, TFLOAT a_fScale)
     a_rDst.y *= a_fScale;
 }
 
-void TUnk7F18DC14::Render()
+void T2GUIRectangle::Render()
 {
     T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
     pRenderer->SetMaterial(m_pMaterial);
@@ -72,7 +72,7 @@ void TUnk7F18DC14::Render()
     vecMax = vecMin;
     AddVector(vecMax, *pSize);
     pRenderer->RenderRectangle(vecMin, vecMax, m_aUV[0], m_aUV[2]);
-    TUnk7F18BD34::Render();
+    T2GUIElement::Render();
 }
 
 static inline void Swap(TFLOAT &a_rfA, TFLOAT &a_rfB)
@@ -82,13 +82,13 @@ static inline void Swap(TFLOAT &a_rfA, TFLOAT &a_rfB)
     a_rfB = fTemp;
 }
 
-void TUnk7F18DC14::Unk7F18DE74()
+void T2GUIRectangle::Unk7F18DE74()
 {
     Swap(m_aUV[0].x, m_aUV[1].x);
     Swap(m_aUV[2].x, m_aUV[3].x);
 }
 
-void TUnk7F18DC14::Unk7F18DE98()
+void T2GUIRectangle::Unk7F18DE98()
 {
     Swap(m_aUV[0].y, m_aUV[2].y);
     Swap(m_aUV[1].y, m_aUV[3].y);

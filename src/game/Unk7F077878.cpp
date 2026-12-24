@@ -9,8 +9,8 @@
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F077878.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80135248.h"
 #include "game/TUnk8013558C.h"
 
@@ -79,7 +79,7 @@ TFLOAT TUnk7F077878::GetDeadDelay()
 
 void TUnk7F077878::Show()
 {
-    TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth - m_pData->m_fMargin * 2.0f, fHeight - m_pData->m_fMargin * 2.0f);
@@ -117,7 +117,7 @@ void TUnk7F077878::UpdatePlayers()
 
 TINT TUnk7F077878::GetPanel(TUnk7F10E30CEntry *a_pPlayer)
 {
-    return TUnk80135098::Unk7F00AA0C((TInputDevice *)a_pPlayer->m_oController.m_pUnk0);
+    return AInputManager2::Unk7F00AA0C((TInputDevice *)a_pPlayer->m_oController.m_pUnk0);
 }
 
 void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
@@ -143,7 +143,7 @@ void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
     m_oJoin.Hide();
     if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < NUM_PANELS; i++) {
-            if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < TUnk80135098::ms_pSingleton->Unk7F00A198()) {
+            if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < AInputManager2::ms_pSingleton->Unk7F00A198()) {
                 m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));
                 m_oJoin.Show();
             }
@@ -171,7 +171,7 @@ void TUnk7F077878::UpdatePanels()
     for (TINT i = 0; i < NUM_PANELS; i++) {
         if (!m_aPanels[i].m_pPlayer) {
             m_aPanels[i].SetVisible(TFALSE);
-            if (m_iNumPlayers < TUnk80135098::ms_pSingleton->Unk7F00A198()) {
+            if (m_iNumPlayers < AInputManager2::ms_pSingleton->Unk7F00A198()) {
                 m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));
                 m_oJoin.Show();
             }
@@ -232,7 +232,7 @@ void TUnk7F077878::InitFlashes()
     m_aFlashes[1].Start(TNULL, PackColour(pData->m_aFlashes[1].m_oFrom.r, pData->m_aFlashes[1].m_oFrom.b, pData->m_aFlashes[1].m_oFrom.g, 1.0f), PackColour(pData->m_aFlashes[1].m_oTo.r, pData->m_aFlashes[1].m_oTo.b, pData->m_aFlashes[1].m_oTo.g, 1.0f), pData->m_aFlashes[1].m_fTime);
 }
 
-void TUnk7F077878::AddFlash(TUnk7F18BD34 *a_pElement, TINT a_iFlash)
+void TUnk7F077878::AddFlash(T2GUIElement *a_pElement, TINT a_iFlash)
 {
     TUnk7F069CF4 &rFlash = m_aFlashes[a_iFlash];
     if (rFlash.m_oElements.Size() == 0)
@@ -241,7 +241,7 @@ void TUnk7F077878::AddFlash(TUnk7F18BD34 *a_pElement, TINT a_iFlash)
     rFlash.AddElement(a_pElement);
 }
 
-void TUnk7F077878::RemoveFlash(TUnk7F18BD34 *a_pElement, TINT a_iFlash)
+void TUnk7F077878::RemoveFlash(T2GUIElement *a_pElement, TINT a_iFlash)
 {
     TUnk7F069CF4 &rFlash = m_aFlashes[a_iFlash];
     rFlash.RemoveElement(a_pElement);

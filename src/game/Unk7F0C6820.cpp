@@ -1,27 +1,27 @@
 // Unit 0x7F0C6820-0x7F0C72B0: the grid that finds the entities near a point
-// (include/game/TUnk80135530.h).
+// (include/game/AEntityHash.h).
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GameWorld.h"
 #include "game/ABaseEntity.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
-TUnk80135530::TUnk80135530()
+AEntityHash::AEntityHash()
     : m_pSystem(TNULL), m_fMaxX(0.0f), m_fMaxZ(0.0f), m_iCellsX(0), m_iCellsZ(0), m_fOffsetX(0.0f), m_fOffsetZ(0.0f)
 {
     for (TINT i = 0; i < MAX_ITEMS; i++)
         m_aItems[i].InsertAfter(&m_oFree);
 }
 
-TUnk80135530::~TUnk80135530()
+AEntityHash::~AEntityHash()
 {
 }
 
-void TUnk80135530::Unk7F0C6964(ABaseEntity *a_pEntity)
+void AEntityHash::Unk7F0C6964(ABaseEntity *a_pEntity)
 {
-    TUnk7F0C6A88Item *pItem = a_pEntity->m_pGridItems;
+    AEntityHashRef *pItem = a_pEntity->m_pGridItems;
     while (pItem) {
-        TUnk7F0C6A88Item *pOld = pItem;
+        AEntityHashRef *pOld = pItem;
         pItem->Remove();
         pItem = pItem->m_pNextOfEntity;
         pOld->InsertAfter(&m_oFree);
@@ -29,7 +29,7 @@ void TUnk80135530::Unk7F0C6964(ABaseEntity *a_pEntity)
     }
 }
 
-void TUnk80135530::Unk7F0C69C8(TUnk7F0C54F4 *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ,
+void AEntityHash::Unk7F0C69C8(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ,
                                TINT a_iCellsX, TINT a_iCellsZ)
 {
     m_pSystem = a_pSystem;
@@ -54,7 +54,7 @@ static inline TINT RoundDown(TFLOAT a_fValue)
     return (TINT)a_fValue;
 }
 
-void TUnk80135530::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
+void AEntityHash::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
 {
     Unk7F0C6964(a_pEntity);
     TVector4 vPosition;
@@ -72,13 +72,13 @@ void TUnk80135530::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
     TINT iMaxX = RoundDown(fMaxX * m_fInvCellX) + 1;
     TINT iMinZ = RoundDown(fMinZ * m_fInvCellZ);
     TINT iMaxZ = RoundDown(fMaxZ * m_fInvCellZ) + 1;
-    TUnk7F0C6A88Item *pFirst = TNULL;
+    AEntityHashRef *pFirst = TNULL;
     TBOOL bOther = a_pEntity->IsFlagged(0x20000);
     for (TINT z = iMinZ; z < iMaxZ; z++) {
         for (TINT x = iMinX; x < iMaxX; x++) {
-            TUnk7F0C6A88Cell *pCell = GetCell(x, z);
+            AEntityHashBucket *pCell = GetCell(x, z);
             TBOOL bFound = TFALSE;
-            for (TUnk7F0C6A88Item *pItem = pFirst; pItem; pItem = pItem->m_pNextOfEntity) {
+            for (AEntityHashRef *pItem = pFirst; pItem; pItem = pItem->m_pNextOfEntity) {
                 if (pItem->m_pCell == pCell) {
                     bFound = TTRUE;
                     break;
@@ -86,8 +86,8 @@ void TUnk80135530::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
             }
             if (bFound)
                 continue;
-            TUnk7F0C6A88Item *pList = bOther ? &pCell->m_oOthers : &pCell->m_oEntities;
-            TUnk7F0C6A88Item *pItem = m_oFree.m_pNext;
+            AEntityHashRef *pList = bOther ? &pCell->m_oOthers : &pCell->m_oEntities;
+            AEntityHashRef *pItem = m_oFree.m_pNext;
             pItem->Remove();
             pItem->InsertAfter(pList);
             pItem->m_pNextOfEntity = pFirst;
@@ -99,8 +99,8 @@ void TUnk80135530::Unk7F0C6A88(ABaseEntity *a_pEntity, TINT a_iUnk)
     a_pEntity->m_pGridItems = pFirst;
 }
 
-TUnk7F0C4B38Result *TUnk80135530::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
-                                              TUnk7F0C6D70Filter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2,
+AEntityHashResult *AEntityHash::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
+                                              AEntityHashFilter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2,
                                               TBOOL a_bSkipOthers)
 {
     // FRAMEGAP: 16 bytes at 0x8 of the frame that nothing touches (a TVector4?).
@@ -120,7 +120,7 @@ TUnk7F0C4B38Result *TUnk80135530::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLO
     TINT iMaxZ = RoundDown(fMaxZ * m_fInvCellZ) + 1;
     for (TINT z = iMinZ; z < iMaxZ; z++) {
         for (TINT x = iMinX; x < iMaxX; x++) {
-            TUnk7F0C6A88Cell *pCell = GetCell(x, z);
+            AEntityHashBucket *pCell = GetCell(x, z);
             if (pCell->m_uiSearch == sm_uiSearch)
                 continue;
             pCell->m_uiSearch = sm_uiSearch;
@@ -137,10 +137,10 @@ TUnk7F0C4B38Result *TUnk80135530::Unk7F0C6D70(const TVector4 &a_rcPosition, TFLO
     return m_aResults;
 }
 
-TBOOL TUnk80135530::Unk7F0C7064(TUnk7F0C6A88Item *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
-                                TUINT32 a_uiMax, TBOOL a_bHeight, TUnk7F0C6D70Filter *a_pFilter)
+TBOOL AEntityHash::Unk7F0C7064(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
+                                TUINT32 a_uiMax, TBOOL a_bHeight, AEntityHashFilter *a_pFilter)
 {
-    for (TUnk7F0C6A88Item *pItem = a_pList->m_pNext; pItem != a_pList; pItem = pItem->m_pNext) {
+    for (AEntityHashRef *pItem = a_pList->m_pNext; pItem != a_pList; pItem = pItem->m_pNext) {
         ABaseEntity *pEntity = pItem->m_pEntity;
         if (sm_uiSearch == pEntity->m_uiSearch)
             continue;
@@ -168,7 +168,7 @@ TBOOL TUnk80135530::Unk7F0C7064(TUnk7F0C6A88Item *a_pList, const TVector4 &a_rcP
     return TTRUE;
 }
 
-TUINT TUnk80135530::Unk7F0C7210()
+TUINT AEntityHash::Unk7F0C7210()
 {
     TUINT uiOld = sm_uiSearch++;
     if (uiOld > sm_uiSearch) {

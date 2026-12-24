@@ -2,7 +2,7 @@
 #define GAME_APROPTRIGGER_H
 
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TObject.h"
 
@@ -10,7 +10,7 @@ struct AEntityIOPacket;
 
 // An invisible box that sends a packet to the entities linked to it when
 // something touches it (0x130 bytes). Named after OpenToshi's.
-class APropTrigger : public AInvisibleEntity, public TUnk7F0CB7D4 {
+class APropTrigger : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:

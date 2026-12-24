@@ -4,7 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TTRB.h"
 #include "game/TUnk7F072E50.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 
 class TUnk7F05023C;
 
@@ -64,7 +64,7 @@ public:
     TUnk7F050228 m_oUnk04;     // 0x4
     TTRB *m_pTRB;              // 0xC
     TUnk7F05023CData *m_pData; // 0x10
-    TUnk7F18DC14 m_oUnk14;     // 0x14
+    T2GUIRectangle m_oUnk14;     // 0x14
     TINT m_iType;              // 0x8C
     TBOOL m_bShown;            // 0x90
     TUnk7F072E50 *m_pUnk94;    // 0x94

@@ -123,7 +123,7 @@ TBOOL TUnk80135090::Unk7F007FEC(TFLOAT a_fDeltaTime)
     switch (m_eState) {
     case STATE_StartKeyLibrary: {
         AAssetStreaming *pStreaming = AAssetStreaming::ms_pSingleton;
-        m_pKeyLibraryJob = static_cast<TUnk7F006274 *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream));
+        m_pKeyLibraryJob = static_cast<AKeyLibLoaderJob *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream));
         m_pKeyLibraryJob->InitJob(m_aCharacters[m_iCurrent].m_strKeyLibrary.GetBuffer(), TNULL);
         pStreaming->AddMainThreadJob(m_pKeyLibraryJob);
         m_eState = STATE_LoadKeyLibrary;

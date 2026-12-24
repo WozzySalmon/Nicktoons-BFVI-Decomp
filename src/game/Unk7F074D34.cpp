@@ -10,12 +10,12 @@
 #include "game/ATextureLibraryManager.h"
 #include "game/GXDraw.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F074D34.h"
+#include "game/A2GUIRenderer.h"
 #include "game/TUnk7F18585C.h"
 #include "game/TUnk800AD4F0.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
-TUnk7F074D34::TUnk7F074D34()
+A2GUIRenderer::A2GUIRenderer()
     : m_pTransforms(TNULL), m_iTransformCount(0), m_bIsTransformDirty(TFALSE)
 {
     m_pTransforms = new (g_apPoolBlocks[0]) T2GUITransform[MAX_NUM_TRANSFORMS];
@@ -33,13 +33,13 @@ TUnk7F074D34::TUnk7F074D34()
     AddCharToSet(0x17D);
 }
 
-TUnk7F074D34::~TUnk7F074D34()
+A2GUIRenderer::~A2GUIRenderer()
 {
     delete[] m_puiCharSet;
     delete[] m_pTransforms;
 }
 
-T2GUIMaterial *TUnk7F074D34::CreateMaterial(TTexture *a_pTexture)
+T2GUIMaterial *A2GUIRenderer::CreateMaterial(TTexture *a_pTexture)
 {
     A2GUIMaterial *pMaterial = new (g_apPoolBlocks[0]) A2GUIMaterial();
     pMaterial->Create();
@@ -47,12 +47,12 @@ T2GUIMaterial *TUnk7F074D34::CreateMaterial(TTexture *a_pTexture)
     return (T2GUIMaterial *)pMaterial;
 }
 
-T2GUIMaterial *TUnk7F074D34::CreateMaterial(const TCHAR *a_szTextureName)
+T2GUIMaterial *A2GUIRenderer::CreateMaterial(const TCHAR *a_szTextureName)
 {
     return CreateMaterial(GetTexture(a_szTextureName));
 }
 
-void TUnk7F074D34::DestroyMaterial(T2GUIMaterial *a_pMaterial)
+void A2GUIRenderer::DestroyMaterial(T2GUIMaterial *a_pMaterial)
 {
     A2GUIMaterial *pMaterial = (A2GUIMaterial *)a_pMaterial;
     if (pMaterial) {
@@ -61,7 +61,7 @@ void TUnk7F074D34::DestroyMaterial(T2GUIMaterial *a_pMaterial)
     }
 }
 
-TTexture *TUnk7F074D34::GetTexture(const TCHAR *a_szTextureName)
+TTexture *A2GUIRenderer::GetTexture(const TCHAR *a_szTextureName)
 {
     AT2TextureNode *pNode = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szTextureName);
     if (pNode)
@@ -69,17 +69,17 @@ TTexture *TUnk7F074D34::GetTexture(const TCHAR *a_szTextureName)
     return TNULL;
 }
 
-TINT TUnk7F074D34::GetWidth(T2GUIMaterial *a_pMaterial)
+TINT A2GUIRenderer::GetWidth(T2GUIMaterial *a_pMaterial)
 {
     return ((TUnk7F18585C *)((A2GUIMaterial *)a_pMaterial)->m_pTextures[0])->m_auiSize98[0];
 }
 
-TINT TUnk7F074D34::GetHeight(T2GUIMaterial *a_pMaterial)
+TINT A2GUIRenderer::GetHeight(T2GUIMaterial *a_pMaterial)
 {
     return ((TUnk7F18585C *)((A2GUIMaterial *)a_pMaterial)->m_pTextures[0])->m_auiSize98[1];
 }
 
-void TUnk7F074D34::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
+void A2GUIRenderer::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TRenderInterface::DisplayParams *pParams = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
@@ -90,7 +90,7 @@ void TUnk7F074D34::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
     a_rfY /= fScaleY;
 }
 
-void TUnk7F074D34::BeginScene()
+void A2GUIRenderer::BeginScene()
 {
     TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
     fn_8003EDC4(1.0f, 1.0f, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight, 0.0f, 1.0f);
@@ -136,13 +136,13 @@ void TUnk7F074D34::BeginScene()
     fn_8003DCDC(0, 4);
 }
 
-void TUnk7F074D34::EndScene()
+void A2GUIRenderer::EndScene()
 {
     fn_8003E74C(1);
     fn_8003E718(1, 3, 1);
 }
 
-void TUnk7F074D34::SetMaterial(T2GUIMaterial *a_pMaterial)
+void A2GUIRenderer::SetMaterial(T2GUIMaterial *a_pMaterial)
 {
     A2GUIMaterial *pMaterial = (A2GUIMaterial *)a_pMaterial;
     if (m_pMaterial != pMaterial) {
@@ -176,7 +176,7 @@ void TUnk7F074D34::SetMaterial(T2GUIMaterial *a_pMaterial)
     }
 }
 
-void TUnk7F074D34::PushTransform(const T2GUITransform &a_rcTransform, const TVector2 &a_rcAnchorPos, const TVector2 &a_rcPivotPos)
+void A2GUIRenderer::PushTransform(const T2GUITransform &a_rcTransform, const TVector2 &a_rcAnchorPos, const TVector2 &a_rcPivotPos)
 {
     T2GUITransform oTransform1;
     T2GUITransform oTransform2;
@@ -192,19 +192,19 @@ void TUnk7F074D34::PushTransform(const T2GUITransform &a_rcTransform, const TVec
     m_bIsTransformDirty = TTRUE;
 }
 
-void TUnk7F074D34::PopTransform()
+void A2GUIRenderer::PopTransform()
 {
     m_iTransformCount--;
     m_bIsTransformDirty = TTRUE;
 }
 
-void TUnk7F074D34::SetTransform(const T2GUITransform &a_rcTransform)
+void A2GUIRenderer::SetTransform(const T2GUITransform &a_rcTransform)
 {
     m_pTransforms[m_iTransformCount] = a_rcTransform;
     m_bIsTransformDirty = TTRUE;
 }
 
-void TUnk7F074D34::RenderRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB, const TVector2 &a_rcUV1, const TVector2 &a_rcUV2)
+void A2GUIRenderer::RenderRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB, const TVector2 &a_rcUV1, const TVector2 &a_rcUV2)
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
@@ -223,7 +223,7 @@ void TUnk7F074D34::RenderRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB,
     GXTexCoord2f32(a_rcUV2.x, a_rcUV2.y);
 }
 
-void TUnk7F074D34::RenderTriStrip(TVector2 *a_pPoints, TVector2 *a_pUVs, TINT a_iCount)
+void A2GUIRenderer::RenderTriStrip(TVector2 *a_pPoints, TVector2 *a_pUVs, TINT a_iCount)
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
@@ -235,7 +235,7 @@ void TUnk7F074D34::RenderTriStrip(TVector2 *a_pPoints, TVector2 *a_pUVs, TINT a_
     }
 }
 
-void TUnk7F074D34::RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2)
+void A2GUIRenderer::RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2)
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
@@ -251,7 +251,7 @@ void TUnk7F074D34::RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a
     SetMaterial((T2GUIMaterial *)pMaterial);
 }
 
-void TUnk7F074D34::RenderLine(const TVector2 &a_rcA, const TVector2 &a_rcB)
+void A2GUIRenderer::RenderLine(const TVector2 &a_rcA, const TVector2 &a_rcB)
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
@@ -267,7 +267,7 @@ void TUnk7F074D34::RenderLine(const TVector2 &a_rcA, const TVector2 &a_rcB)
     SetMaterial((T2GUIMaterial *)pMaterial);
 }
 
-void TUnk7F074D34::RenderOutlineRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB)
+void A2GUIRenderer::RenderOutlineRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB)
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
@@ -292,7 +292,7 @@ void TUnk7F074D34::RenderOutlineRectangle(const TVector2 &a_rcA, const TVector2 
     SetMaterial((T2GUIMaterial *)pMaterial);
 }
 
-void TUnk7F074D34::RenderFilledRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB)
+void A2GUIRenderer::RenderFilledRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB)
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
@@ -314,7 +314,7 @@ void TUnk7F074D34::RenderFilledRectangle(const TVector2 &a_rcA, const TVector2 &
     SetMaterial((T2GUIMaterial *)pMaterial);
 }
 
-void TUnk7F074D34::UpdateTransform()
+void A2GUIRenderer::UpdateTransform()
 {
     TUnk30 oGXMatrix;
     TFLOAT f00 = m_pTransforms[m_iTransformCount].m_aVectors[0].x;
@@ -349,7 +349,7 @@ void TUnk7F074D34::UpdateTransform()
     m_bIsTransformDirty = TFALSE;
 }
 
-void TUnk7F074D34::SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TFLOAT a_fBottom)
+void A2GUIRenderer::SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TFLOAT a_fBottom)
 {
     TVector2 vMin;
     TVector2 vMax;
@@ -362,7 +362,7 @@ void TUnk7F074D34::SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, TF
     fn_8003EE0C(iLeft, iTop, iRight - iLeft, iBottom - iTop);
 }
 
-void TUnk7F074D34::ClearScissor()
+void A2GUIRenderer::ClearScissor()
 {
     fn_8003EE0C(0, 0, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
 }

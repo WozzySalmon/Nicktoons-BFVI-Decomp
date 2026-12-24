@@ -5,15 +5,15 @@
 #include "game/ABaseEntity.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F07A048.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80135250.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
 
-extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
+extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
 // How far the pictures are up and to the left.
 extern TINT lbl_80135228 __asm__("lbl_80135228");
 extern TINT lbl_8013522C __asm__("lbl_8013522C");
@@ -21,7 +21,7 @@ extern TINT lbl_8013522C __asm__("lbl_8013522C");
 TUnk7F07A048::TUnk7F07A048()
     : m_pOwner(TNULL), m_oElement(48, 1.0f)
 {
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oElement);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oElement);
     m_oElement.SetUnk50(1);
     m_oElement.SetAnchors(0, 4);
     Unk7F07A128();
@@ -57,7 +57,7 @@ void TUnk7F07A048::Update(TFLOAT a_fDeltaTime)
         if (!(fDistance > 0.0f))
             return;
         vDirection.Divide(fDistance);
-        TUnk7F07DB04 *pWorld = lbl_80135258;
+        ACollisionManager2 *pWorld = lbl_80135258;
         if (pWorld->Unk7F07D228(vCamera, vDirection, fDistance, m_pOwner->GetCollisionObject(), &lbl_80135250->m_oFunctor, 2, -177, 39)) {
             m_oElement.Hide();
             return;

@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 
 class ABaseEntity;
-class TUnk7F0BE9A4;
+class AGndMotorComponent;
 
 // AAIMoveProbe's collision callbacks: the base's own. Its vtable is this
 // unit's own copy (all its functions are inline or declared elsewhere).
@@ -62,7 +62,7 @@ private:
     ABaseEntity *GetEntity() const TSTRIPPED;
 
     // 0xC: ACollisionFunctor's vtable
-    TUnk7F0BE9A4 *m_pMotor; // 0x10
+    AGndMotorComponent *m_pMotor; // 0x10
 };
 
 inline ABaseEntity *AAIMoveProbe::GetEntity() const

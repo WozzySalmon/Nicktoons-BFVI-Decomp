@@ -9,12 +9,12 @@
 #include "game/AModelInstance.h"
 #include "game/APathfindingComponent.h"
 #include "game/ASoundBreakpointComponent.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk80135530.h"
-#include "game/TUnk80135548.h"
+#include "game/AEntityHash.h"
+#include "game/AGndMotorManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
@@ -50,12 +50,12 @@ void ACharEntity::Create()
     AddComponents();
     SetCanWalk(TTRUE);
     m_iHealth = GetMaxLife();
-    TUnk7F0BE9A4 *pMotor = GetMotor();
+    AGndMotorComponent *pMotor = GetMotor();
     pMotor->m_fSpeed = GetRunSpeed();
     m_fUnk68 = rHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(rHalfSize);
     if (IsFlagged(0x100)) {
-        TUnk80135548 *pManager = TUnk80135548::ms_pSingleton;
+        AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
         pManager->Add(GetMotor());
     }
 }
@@ -81,8 +81,8 @@ void ACharEntity::DeinitialiseStatic()
 
 void ACharEntity::AddComponents()
 {
-    m_pMotor = new TUnk7F0BE9A4(this);
-    m_pCollision = new TUnk7F082750(this, 1, -1);
+    m_pMotor = new AGndMotorComponent(this);
+    m_pCollision = new ACollisionObject(this, 1, -1);
     m_pCollision->m_iUnk8C = ~0xB0;
     m_pPathfinding = new APathfindingComponent(this, m_pMotor);
     CreateBehaviour();
@@ -162,7 +162,7 @@ TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_i
     TVector4 vCentre = GetPosition() + m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fForward;
     TINT iNumHits = 0;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TVector4 vFacing = m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vFacing.RotateY(a_fAngle);
     // y points down.
@@ -435,7 +435,7 @@ TBOOL ACharEntity::CanOccupyPosition(const TVector4 &a_rcPosition)
 {
     TVector4 vCentre = a_rcPosition;
     vCentre.y -= GetCollisionObject()->GetHalfSize().y;
-    return TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2,
+    return ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, GetCollisionObject()->GetHalfSize(), GetCollisionObject(), TNULL, 2,
                                                       GetCollisionMask(), 0x27) == TNULL;
 }
 
@@ -451,17 +451,17 @@ void ACharEntity::OnLODChanging(TINT a_iLOD)
 {
     if (!IsFlagged(0x100)) {
         if (a_iLOD == 0x800) {
-            TUnk80135548 *pManager = TUnk80135548::ms_pSingleton;
+            AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
             pManager->Add(GetMotor());
         } else if ((GetFlags() & 0xE00) == 0x800) {
-            TUnk80135548 *pManager = TUnk80135548::ms_pSingleton;
+            AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
             pManager->Remove(GetMotor());
         }
     }
     AVisibleEntity::OnLODChanging(a_iLOD);
 }
 
-TUnk7F0BE9A4 *ACharEntity::GetMotor()
+AGndMotorComponent *ACharEntity::GetMotor()
 {
     return m_pPathfinding->GetMotor();
 }

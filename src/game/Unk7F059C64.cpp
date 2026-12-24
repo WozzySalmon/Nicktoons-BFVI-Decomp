@@ -5,22 +5,22 @@
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
 #include "game/ABonusLevelPlayerReadyState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelPlayerReadyState, ABaseMenuState, 0x10000, 1);
 
 ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_iPlayer)
-    : m_oPrompt(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnkAC)
+    : m_oPrompt(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkAC)
 {
     m_iUnk15C0 = 1;
     lbl_80135098->Unk7F00A374(0);
@@ -39,9 +39,9 @@ ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 
 void ABonusLevelPlayerReadyState::OnInsertion()
 {
-    m_oUnk2C.AddText(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk7F06B4D4Style *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
+    m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    TUnk7F06B4D4Style *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
     m_oUnk2C.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
     m_oText.SetAnchors(7, 4);
@@ -57,7 +57,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     if (fTextWidth > fWidth - pBox->m_fMargin)
         fNewWidth = fTextWidth + pBox->m_fMargin;
     m_oUnk2C.SetDimensions(fNewWidth, fHeight);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
@@ -74,7 +74,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15EC.Unk7F008E50(a_fDeltaTime);
     if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
-        TUnk7F009830Result oResult = m_oUnk15EC.Unk7F009830(1);
+        AInputHelperResult oResult = m_oUnk15EC.Unk7F009830(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
             Unk7F044C88(0);
@@ -85,7 +85,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 void ABonusLevelPlayerReadyState::OnActivate()
 {
     m_oUnk2C.m_pContent->AddChildTail(&m_oText);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompt);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompt);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(0, 7, 0.0f, 0.0f);
 }

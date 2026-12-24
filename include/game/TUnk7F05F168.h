@@ -1,10 +1,10 @@
 #ifndef GAME_TUNK7F05F168_H
 #define GAME_TUNK7F05F168_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F06F588.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 #include "toshi/T2Array.h"
 
 // A key of the cheat screen (0x458 bytes). Code in game/Unk7F05F168.cpp.
@@ -21,13 +21,13 @@ public:
     void UpdateSize();
 
     const TUnk7F07347CStyle *m_pFrameStyle; // 0x364
-    TUnk7F18DC14 m_oOver;                   // 0x368: its picture while it is selected
-    TUnk7F18DC14 m_oNormal;                 // 0x3E0
+    T2GUIRectangle m_oOver;                   // 0x368: its picture while it is selected
+    T2GUIRectangle m_oNormal;                 // 0x3E0
 };
 
 // The keys of the cheat screen, 1 to 9 (0x2830 bytes). Code in
 // game/Unk7F05F168.cpp.
-class TUnk7F05F4C0 : public TUnk7F18BD34 {
+class TUnk7F05F4C0 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 3,
@@ -55,7 +55,7 @@ public:
     T2Array<Key, NUM_KEYS> m_aKeys;                // 0xC8
     TINT m_iRow;                                   // 0x2804
     TINT m_iColumn;                                // 0x2808
-    TUnk7F008A70 m_oInput;                         // 0x280C
+    AInputHelper m_oInput;                         // 0x280C
     TINT m_iPressed;                               // 0x282C: the number of the key, or -1
 };
 

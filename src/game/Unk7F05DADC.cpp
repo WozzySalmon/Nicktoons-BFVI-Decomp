@@ -13,7 +13,7 @@
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0B070C.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -44,7 +44,7 @@ void TUnk7F05DADC::Init()
 
 void TUnk7F05DADC::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TStringManager::String16Format(m_awCount, 5, TS16_LITERAL("\000%\000d\000"), a_iCount);
     m_oCount.ShowText(m_awCount, TTRUE);
     SetElementScale(&m_oCount, pData->m_fUnk834);
@@ -62,10 +62,10 @@ void TUnk7F05DADC::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
     AddRight(&m_oText3);
 }
 
-void TUnk7F05DADC::AddRight(TUnk7F18BD34 *a_pElement)
+void TUnk7F05DADC::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
@@ -83,7 +83,7 @@ static const TCHAR *s_szCostumeLockedBack = "SecretCostumes";
 TUnk7F05DEE8::TUnk7F05DEE8(TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_iRow(0), m_iColumn(0)
 {
-    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     Init();
 }
 
@@ -95,7 +95,7 @@ void TUnk7F05DEE8::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         UpdateInput(a_fDeltaTime);
-        TUnk7F18BD34::Tick(a_fDeltaTime);
+        T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
@@ -127,7 +127,7 @@ void TUnk7F05DEE8::Init()
     m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
     m_oText.SetAnchors(1, 1);
     m_oPrice.SetAnchors(1, 1);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
     m_oPrice.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
     SetElementScale(&m_oText, pData->m_fUnk844);
@@ -255,13 +255,13 @@ void TUnk7F05DEE8::PlayMoveSound()
 
 TFLOAT TUnk7F05DEE8::GetAngle(TINT a_iTrophy)
 {
-    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk7E4;
+    const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk7E4;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void TUnk7F05DEE8::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk7E4;
+    const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk7E4;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }
@@ -275,5 +275,5 @@ void TUnk7F05DEE8::SetVisible(TBOOL a_bVisible)
         m_iColumn = 0;
         m_iRow = 0;
     }
-    TUnk7F18BD34::SetVisible(a_bVisible);
+    T2GUIElement::SetVisible(a_bVisible);
 }

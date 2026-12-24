@@ -24,33 +24,33 @@
 #include "game/SoundFunctions.h"
 #include "game/T2GUIFontManager.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F00C870.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk7F00D5F8.h"
-#include "game/TUnk7F021D00.h"
+#include "game/ACheatManager.h"
 #include "game/TUnk7F05023C.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Vector.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F086D6C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0AED7C.h"
+#include "game/ASubtitleManager.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F0B070C.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk7F10C694.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk80135090.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/AAnimationPoseFactory.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk7F0697A0.h"
 #include "game/TUnk801350BC.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TKernelInterface.h"
@@ -182,16 +182,16 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             pModels->Update();
         if (IsCreated(AAnimationPoseFactory::ms_pSingleton))
             AAnimationPoseFactory::ms_pSingleton->Update();
-        if (IsCreated(TUnk80135098::ms_pSingleton))
-            TUnk80135098::ms_pSingleton->Update(a_fDeltaTime);
-        if (IsCreated(TUnk7F00C870::ms_pSingleton))
-            TUnk7F00C870::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(AInputManager2::ms_pSingleton))
+            AInputManager2::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(AVibrationManager::ms_pSingleton))
+            AVibrationManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(lbl_801352C8))
             lbl_801352C8->Update(a_fDeltaTime);
         if (IsCreated(lbl_80135134))
             lbl_80135134->Update(a_fDeltaTime);
-        if (IsCreated(TUnk80135224::ms_pSingleton))
-            TUnk80135224::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(AGUIManager::ms_pSingleton))
+            AGUIManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(TUnk7F05023C::ms_pSingleton))
             TUnk7F05023C::ms_pSingleton->Unk7F051124(a_fDeltaTime);
         if (IsCreated(AFXCompositionManager::ms_pSingleton))
@@ -200,8 +200,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_801352EC->Update(a_fDeltaTime);
         if (IsCreated(AMoviePlayer::ms_pSingleton))
             AMoviePlayer::ms_pSingleton->OnUpdate(a_fDeltaTime);
-        if (IsCreated(TUnk7F0AED7C::ms_pSingleton))
-            TUnk7F0AED7C::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(ASubtitleManager::ms_pSingleton))
+            ASubtitleManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AAutosaveManager::GetSingleton()))
             AAutosaveManager::GetSingleton()->Update(a_fDeltaTime);
         if (IsCreated(TUnk7F0AF39C::ms_pSingleton))
@@ -219,8 +219,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             if (pState != TNULL && pState->Unk7F045AFC()) {
                 m_pStates->Update(a_fDeltaTime);
                 UpdateSound(a_fDeltaTime);
-                if (IsCreated(TUnk7F0C54F4::ms_pSingleton) && m_bRenderWorld == TTRUE)
-                    TUnk7F0C54F4::ms_pSingleton->Unk7F0C54F4(a_fDeltaTime, 1);
+                if (IsCreated(AEntityFactory::ms_pSingleton) && m_bRenderWorld == TTRUE)
+                    AEntityFactory::ms_pSingleton->Unk7F0C54F4(a_fDeltaTime, 1);
             }
         }
         m_pRenderer->Update(a_fDeltaTime);
@@ -242,7 +242,7 @@ TBOOL AApplication::OnDestroy()
         TUnk801350BC::ms_pSingleton->Unk7F0128C0();
         delete ASimpleVOManager::ms_pSingleton;
         delete TUnk801350BC::ms_pSingleton;
-        delete TUnk7F0AED7C::ms_pSingleton;
+        delete ASubtitleManager::ms_pSingleton;
         AMoviePlayer::ms_pSingleton->OnDestroy();
         delete AMoviePlayer::ms_pSingleton;
         if (IsCreated(ASoundManager::GetSingleton()))
@@ -257,7 +257,7 @@ TBOOL AApplication::OnDestroy()
         fn_7F07E4B8();
         lbl_80135090->Unload();
         delete lbl_80135090;
-        delete TUnk7F07DB04::ms_pSingleton;
+        delete ACollisionManager2::ms_pSingleton;
         delete lbl_80135134;
         delete AModelFactory::ms_pSingleton;
         delete AModelLoader::ms_pSingleton;
@@ -268,12 +268,12 @@ TBOOL AApplication::OnDestroy()
         AGameState::Unk7F045244();
         T2GUITextureSectionManager::Close();
         fn_7F066510();
-        TUnk80135224::ms_pSingleton->UnloadLibrary(0);
-        TUnk80135224::ms_pSingleton->UnloadLibrary(1);
+        AGUIManager::ms_pSingleton->UnloadLibrary(0);
+        AGUIManager::ms_pSingleton->UnloadLibrary(1);
         m_pStates->DestroyElements();
         delete TUnk7F0697A0::ms_pSingleton;
         delete TUnk7F05023C::ms_pSingleton;
-        delete TUnk80135224::ms_pSingleton;
+        delete AGUIManager::ms_pSingleton;
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F18D384();
         if (IsCreated(AFXCompositionManager::ms_pSingleton))
@@ -293,14 +293,14 @@ TBOOL AApplication::OnDestroy()
         delete lbl_80135760->Unk7F18BAC4();
         delete ARandom::GetSingleton();
         delete lbl_801350EC;
-        delete TUnk80135098::ms_pSingleton;
-        delete TUnk7F00C870::ms_pSingleton;
+        delete AInputManager2::ms_pSingleton;
+        delete AVibrationManager::ms_pSingleton;
         delete lbl_801352C8;
         delete TUnk7F0B070C::ms_pSingleton;
         delete APickupManager::ms_pSingleton;
         delete TUnk7F0AF39C::ms_pSingleton;
         TKernelInterface::GetSingleton()->m_pScheduler->DestroyAllTasks();
-        TUnk80135760::DestroySingleton();
+        T2GUI::DestroySingleton();
         if (m_pRenderer != TNULL) {
             m_pRenderer->Destroy();
             delete m_pRenderer;
@@ -500,7 +500,7 @@ template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() con
     return Iterator(m_oRoot.m_pNext);
 }
 
-template <> TINT T2Vector<TUnk7F18BD34 *, 10>::Size() const
+template <> TINT T2Vector<T2GUIElement *, 10>::Size() const
 {
     return m_iNumElements;
 }

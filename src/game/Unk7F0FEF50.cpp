@@ -28,16 +28,16 @@
 #include "game/APropCrustyShell.h"
 #include "game/ARandom.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F00C870.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/AVibrationManager.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F090D4C.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F163804.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135530.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMath.h"
 #include "toshi/TModelAnimInterface.h"
@@ -69,7 +69,7 @@ extern ACharEntity::TurnSettings s_oFloatTurnSettings __asm__("lbl_8011F878");
 // Doesn't hit what can be climbed.
 class ANotClimbableFunctor : public ACollisionFunctor {
 public:
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 };
 
 // Finds ground that isn't too steep to stand on.
@@ -79,19 +79,19 @@ public:
 };
 
 // What it can attack.
-class ATargetFilter : public TUnk7F0C6D70Filter {
+class ATargetFilter : public AEntityHashFilter {
 public:
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
 };
 
 // What it can use.
-class AUsableFilter : public TUnk7F0C6D70Filter {
+class AUsableFilter : public AEntityHashFilter {
 public:
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
 };
 
 // What it can change to: another player character.
-class APlayerFilter : public TUnk7F0C6D70Filter {
+class APlayerFilter : public AEntityHashFilter {
 public:
     APlayerFilter(ABaseEntity *a_pSelf) : m_pSelf(a_pSelf) {}
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
@@ -497,7 +497,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 0x22:
         if (m_iUnk120 == TTRUE && CanUse() == TTRUE) {
             SetForced(3);
-            TVector4 vDirection = TUnk80135134::ms_pSingleton->Unk7F029DBC()->GetMatrix().GetTranslation() - GetPosition();
+            TVector4 vDirection = ACameraManager::ms_pSingleton->Unk7F029DBC()->GetMatrix().GetTranslation() - GetPosition();
             vDirection.NormaliseXZ();
             GetMotor()->SetFacing(vDirection);
         }
@@ -552,7 +552,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         GetMotor()->SetCustomGravity(ms_pData->m_fUnkC8);
     } else if (a_iState == pStates->m_iPoundLand) {
         Attack(0.0f, 5, 14, -1.0f, ms_pData->m_fUnkD4, 0.2f, 0, ms_pData->m_iUnkDC);
-        TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, ms_pData->m_fUnkE0, ms_pData->m_fUnkE4);
+        ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, ms_pData->m_fUnkE0, ms_pData->m_fUnkE4);
         Vibrate(8);
     } else if (IsFloatState(a_iState) == TTRUE) {
         GetMotor()->SetCustomFriction(*ms_pData->m_pvUnk5C);
@@ -620,7 +620,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         return;
 
     UpdateMovement(a_fDeltaTime);
-    if (TUnk80135134::ms_pSingleton->m_iUnk04 != TUnk80135134::CAMERA_Scripted)
+    if (ACameraManager::ms_pSingleton->m_iUnk04 != ACameraManager::CAMERA_Scripted)
         UpdateFacing(a_fDeltaTime);
     UpdateJumping(a_fDeltaTime);
     UpdateFidget(a_fDeltaTime);
@@ -651,7 +651,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         m_uiPlayerFlags &= ~FLAG_Bounced;
 
     if (!HasPlayerFlag(FLAG_NoRespawnPoint) && !m_bInDeathZone && TVector4::DistanceSqXZ(m_vRespawnPoint, GetPosition()) > g_fEpsilon) {
-        TUnk7F0BE9A4 *pMotor = GetMotor();
+        AGndMotorComponent *pMotor = GetMotor();
         if (pMotor->IsOnGround(g_fOnGroundTime) && pMotor->m_iState == 1 && (pMotor->m_uiFlags & 0x10)) {
             m_vRespawnPoint = vOldPosition;
             m_vRespawnPoint.y -= 0.1f;
@@ -711,12 +711,12 @@ void APlayerEntity::UpdateCatapult(TFLOAT a_fDeltaTime)
             AEntityIOPacket oPacket(20, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         }
-        TUnk80135098::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
+        AInputManager2::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
         ((APropCatapult *)m_pUsable)->m_vStick = vStick;
     } else if (pStates->m_iCatapultFire == m_iUnk0C) {
         if (GetTimeInState() >= GetPoseController()->GetPoseLength(pStates->m_iCatapultFire))
             SetState(pStates->m_iCatapult);
-        TUnk80135098::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
+        AInputManager2::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
         ((APropCatapult *)m_pUsable)->m_vStick = vStick;
     }
 }
@@ -729,7 +729,7 @@ void APlayerEntity::UpdateMovement(TFLOAT a_fDeltaTime)
             TVector4 vDirection = TVector4::VEC_ZERO;
             GetStickDirection(vDirection);
             TVector2 vStick;
-            TUnk80135098::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
+            AInputManager2::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
             TFLOAT fStick = vStick.Magnitude();
             if (!HasZoneFlag(ZONEFLAG_Walk) && fStick >= ms_pData->m_fUnk54) {
                 GetMotor()->m_fSpeed = ms_pData->m_fUnk10 * GetSpeedFactor();
@@ -792,7 +792,7 @@ void APlayerEntity::FindFreePosition(TVector4 &a_rvPosition)
     TVector4 vNormal;
     TVector4 vOffset = a_rvPosition;
     TFLOAT fDistance = fRange;
-    if (TUnk7F07DB04::GetSingleton()->Unk7F07CE90(fDistance, GetCollisionObject(), vOffset, a_rvPosition, vNormal) == TTRUE) {
+    if (ACollisionManager2::GetSingleton()->Unk7F07CE90(fDistance, GetCollisionObject(), vOffset, a_rvPosition, vNormal) == TTRUE) {
         a_rvPosition.y -= 0.01f;
         if (CanOccupyPosition(a_rvPosition) == TTRUE)
             return;
@@ -803,7 +803,7 @@ void APlayerEntity::FindFreePosition(TVector4 &a_rvPosition)
     for (TINT i = 0; i < 20; i++) {
         fDistance = 5.0f;
         TVector4 vTry = vStart + vOffset;
-        if (TUnk7F07DB04::GetSingleton()->Unk7F07CE90(fDistance, GetCollisionObject(), vTry, a_rvPosition, vNormal) == TTRUE) {
+        if (ACollisionManager2::GetSingleton()->Unk7F07CE90(fDistance, GetCollisionObject(), vTry, a_rvPosition, vNormal) == TTRUE) {
             a_rvPosition.y -= 0.01f;
             if (CanOccupyPosition(a_rvPosition) == TTRUE)
                 return;
@@ -865,13 +865,13 @@ void APlayerEntity::UpdateClimbing(TFLOAT a_fDeltaTime)
         TFLOAT fGroundStep;
         TBOOL bOnGround = TFALSE;
         if (GetMotor()->m_fCurrentSpeed > g_fMinSpeed)
-            bOnGround = TUnk7F07DB04::GetSingleton()->Unk7F07C420(vStart, vHalfSize, TVector4::VEC_POSY, fDistance, vGroundNormal, 0.0f, fGroundStep,
+            bOnGround = ACollisionManager2::GetSingleton()->Unk7F07C420(vStart, vHalfSize, TVector4::VEC_POSY, fDistance, vGroundNormal, 0.0f, fGroundStep,
                                                                   TNULL, &oFunctor, 2, -0xB1, 0x27) != TNULL;
         if (HasPlayerFlag(FLAG_AtWall) && !bOnGround) {
             TVector4 vNormal;
             TFLOAT fRange = GetCollisionObject()->GetHalfSize().y * 2.0f + 0.4f;
             TFLOAT fStep;
-            TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(GetCollisionObject()->GetCenter(), GetCollisionObject()->GetHalfSize(),
+            ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(GetCollisionObject()->GetCenter(), GetCollisionObject()->GetHalfSize(),
                                                                            TVector4::VEC_POSY, fRange, vNormal, 0.0f, fStep,
                                                                            GetCollisionObject(), TNULL, 0, -0xB1, 0x27);
             if (!pHit) {
@@ -881,7 +881,7 @@ void APlayerEntity::UpdateClimbing(TFLOAT a_fDeltaTime)
                 vBack.Divide(-vBack.Magnitude());
                 TVector4 vBelow = GetCollisionObject()->GetCenter();
                 vBelow.y += GetCollisionObject()->GetHalfSize().y * 2.0f + 0.4f;
-                pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(vBelow, GetCollisionObject()->GetHalfSize(), vBack, fRange, vNormal, 0.0f, fStep,
+                pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(vBelow, GetCollisionObject()->GetHalfSize(), vBack, fRange, vNormal, 0.0f, fStep,
                                                                  GetCollisionObject(), TNULL, 0, -0xB1, 0x27);
                 if (pHit && CanClimbOn((ABaseEntity *)pHit->GetOwner(), vNormal)) {
                     SetPosition(GetPosition() + vNormal * (0.1f - fRange));
@@ -917,7 +917,7 @@ void APlayerEntity::UpdateClimbing(TFLOAT a_fDeltaTime)
             vPosition -= m_vClimbNormal * GetCollisionObject()->GetHalfSize().z * 2.0f;
             TVector4 vNormal;
             TFLOAT fStep;
-            if (TUnk7F07DB04::GetSingleton()->Unk7F07C420(vPosition, vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
+            if (ACollisionManager2::GetSingleton()->Unk7F07C420(vPosition, vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
                                                           GetCollisionObject(), TNULL, 0, m_iUnk60, 0x27))
                 vPosition.y += fDistance - 0.02f + vHalfSize.y;
             else
@@ -1125,7 +1125,7 @@ void APlayerEntity::UpdateAICombo(TFLOAT a_fDeltaTime)
 
 // Is it thrown, and still moving? Not a member: the motor's own file would have
 // its constant.
-static inline TBOOL IsLaunched(const TUnk7F0BE9A4 *a_pMotor)
+static inline TBOOL IsLaunched(const AGndMotorComponent *a_pMotor)
 {
     return a_pMotor->m_fLaunchTime > 0.0f && a_pMotor->m_vVelocity.MagnitudeSq() > 0.0f;
 }
@@ -1168,7 +1168,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         AGroundFunctor oFunctor;
         TFLOAT fDistance = 1.0f;
         vPosition.y -= 0.1f;
-        if (!TUnk7F07DB04::GetSingleton()->Unk7F07D228(vPosition, TVector4::VEC_POSY, fDistance, GetCollisionObject(), &oFunctor, 0, m_iUnk60,
+        if (!ACollisionManager2::GetSingleton()->Unk7F07D228(vPosition, TVector4::VEC_POSY, fDistance, GetCollisionObject(), &oFunctor, 0, m_iUnk60,
                                                        0x27))
             GetMotor()->SetVelocity(TVector4::VEC_ZERO);
     }
@@ -1224,7 +1224,7 @@ TINT APlayerEntity::GetMoveState()
     const States *pStates = GetStates();
     if (HasStick(this) == TTRUE) {
         TVector2 vStick;
-        TUnk80135098::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
+        AInputManager2::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
         TFLOAT fStick = vStick.Magnitude();
         if (m_pShell)
             return pStates->m_iShellRun;
@@ -1247,7 +1247,7 @@ TINT APlayerEntity::GetMoveState()
 TINT APlayerEntity::GetClimbState()
 {
     const ClimbStates *pStates = GetClimbStates();
-    TUnk7F0BE9A4 *pMotor = GetMotor();
+    AGndMotorComponent *pMotor = GetMotor();
     if (pMotor->GetVelocity().MagnitudeSq() < 0.05f)
         return pStates->m_iIdle;
     TVector4 vSide;
@@ -1390,7 +1390,7 @@ void APlayerEntity::FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngl
 
     TUINT32 uiCount;
     ATargetFilter oFilter;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vFrom, a_fRange, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(vFrom, a_fRange, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     if (!uiCount)
         return;
     TFLOAT fBest = g_fMaxFloat;
@@ -1493,8 +1493,8 @@ void APlayerEntity::FindUsable()
 {
     m_pUsable = TNULL;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults =
-        TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), ms_pData->m_fUnk74, &uiCount, &AUsableFilter(), TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), ms_pData->m_fUnk74, &uiCount, &AUsableFilter(), TTRUE, 500, 0, TTRUE);
     if (!uiCount)
         return;
     TFLOAT fBest = g_fMaxFloat;
@@ -1535,15 +1535,15 @@ void APlayerEntity::UpdateButtons()
 {
     if (!m_iUnk120)
         return;
-    if ((m_uiButtons & BUTTON_Jump) && !TUnk80135098::ms_pSingleton->IsActionDown(ACTION_Jump, m_pEntry->GetController()))
+    if ((m_uiButtons & BUTTON_Jump) && !AInputManager2::ms_pSingleton->IsActionDown(ACTION_Jump, m_pEntry->GetController()))
         m_uiButtons ^= BUTTON_Jump;
-    if ((m_uiButtons & BUTTON_Attack) && !TUnk80135098::ms_pSingleton->IsActionDown(GetAttackAction(), m_pEntry->GetController()))
+    if ((m_uiButtons & BUTTON_Attack) && !AInputManager2::ms_pSingleton->IsActionDown(GetAttackAction(), m_pEntry->GetController()))
         m_uiButtons ^= BUTTON_Attack;
-    if ((m_uiButtons & BUTTON_Special) && !TUnk80135098::ms_pSingleton->IsActionDown(GetSpecialAction(), m_pEntry->GetController()))
+    if ((m_uiButtons & BUTTON_Special) && !AInputManager2::ms_pSingleton->IsActionDown(GetSpecialAction(), m_pEntry->GetController()))
         m_uiButtons ^= BUTTON_Special;
-    if ((m_uiButtons & BUTTON_Use) && !TUnk80135098::ms_pSingleton->IsActionDown(ACTION_Use, m_pEntry->GetController()))
+    if ((m_uiButtons & BUTTON_Use) && !AInputManager2::ms_pSingleton->IsActionDown(ACTION_Use, m_pEntry->GetController()))
         m_uiButtons ^= BUTTON_Use;
-    if ((m_uiButtons & BUTTON_Swap) && !TUnk80135098::ms_pSingleton->IsActionDown(ACTION_Swap, m_pEntry->GetController()))
+    if ((m_uiButtons & BUTTON_Swap) && !AInputManager2::ms_pSingleton->IsActionDown(ACTION_Swap, m_pEntry->GetController()))
         m_uiButtons ^= BUTTON_Swap;
 }
 
@@ -1661,9 +1661,9 @@ void APlayerEntity::GetStickDirection(TVector4 &a_rvDirection)
     if (!m_iUnk120)
         return;
     TVector2 vStick;
-    TUnk80135098::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
-    TVector3 vForward = TUnk80135134::ms_pSingleton->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD).AsVector3();
-    TVector3 vRight = TUnk80135134::ms_pSingleton->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT).AsVector3();
+    AInputManager2::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
+    TVector3 vForward = ACameraManager::ms_pSingleton->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD).AsVector3();
+    TVector3 vRight = ACameraManager::ms_pSingleton->Unk7F029DBC()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT).AsVector3();
     vRight.y = 0.0f;
     vForward.y = 0.0f;
     vForward.Normalize();
@@ -1716,7 +1716,7 @@ APlayerEntity *APlayerEntity::FindOtherCharacter()
     TFLOAT fDistanceWeight = ms_pData->m_fUnk0C;
     APlayerFilter oFilter(this);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), fRange, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), fRange, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     if (!uiCount)
         return TNULL;
     APlayerEntity *pBest = TNULL;
@@ -1917,7 +1917,7 @@ TBOOL APlayerEntity::IsStruggling()
     if (!m_iUnk120)
         return ARandom::ms_pSingleton->m_oRandom.GetFloat() <= 0.01f;
     TVector2 vLastStick = m_vLastStick;
-    TUnk80135098::ms_pSingleton->GetStick(&m_vLastStick, m_pEntry->GetController());
+    AInputManager2::ms_pSingleton->GetStick(&m_vLastStick, m_pEntry->GetController());
     if (IsJumpPressed(this))
         m_uiButtons |= BUTTON_Jump;
     else if (IsSpecialPressed(this))
@@ -2084,7 +2084,7 @@ void APlayerEntity::SetVisible(TBOOL a_bVisible)
 TBOOL APlayerEntity::HasBlownUpEnemy(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRange, TFLOAT a_fHeight)
 {
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), a_fRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), a_fRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TVector4 vForward = (const TVector4 &)GetTransform().m_f31;
     vForward.RotateY(a_fAngle);
     TFLOAT fBottom = GetPosition().y;
@@ -2285,14 +2285,14 @@ TBOOL APlayerEntity::TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround
     TVector4 vCenter = a_rcPosition;
     TFLOAT fHalfHeight = GetHalfSize().y;
     vCenter.y -= fHalfHeight;
-    if (TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCenter, GetHalfSize(), TNULL, TNULL, 2, m_iUnk60, 0x27))
+    if (ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCenter, GetHalfSize(), TNULL, TNULL, 2, m_iUnk60, 0x27))
         return TFALSE;
     TBOOL bOnWorld = TTRUE;
     if (a_bFindGround) {
         TFLOAT fDistance = fHalfHeight * 2.0f;
-        TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vCenter, TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0,
+        ACollisionObject *pGround = ACollisionManager2::GetSingleton()->Unk7F07D228(vCenter, TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0,
                                                                          a_bOnGround ? 1 : 0x100, 4);
-        if (!TUnk7F0BE9A4::IsStandableCollisionObject(pGround, TVector4::VEC_ZERO))
+        if (!AGndMotorComponent::IsStandableCollisionObject(pGround, TVector4::VEC_ZERO))
             return TFALSE;
         vCenter.y += fDistance;
         bOnWorld = pGround->m_iType == 0;
@@ -2356,7 +2356,7 @@ void APlayerEntity::Vibrate(TINT a_iKind)
 {
     if (m_pEntry) {
         if (m_pEntry->GetController().IsValid() == TTRUE)
-            TUnk7F00C870::ms_pSingleton->Play(m_pEntry->GetController().GetIndex(), a_iKind, TUnk8013558C::ms_pSingleton->Unk7F10EB48(this), 0, 0);
+            AVibrationManager::ms_pSingleton->Play(m_pEntry->GetController().GetIndex(), a_iKind, TUnk8013558C::ms_pSingleton->Unk7F10EB48(this), 0, 0);
     }
 }
 
@@ -2431,7 +2431,7 @@ static TSTRIPPED TFLOAT APlayerEntity_Stripped()
     return -1.0f;
 }
 
-inline TBOOL ANotClimbableFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
+inline TBOOL ANotClimbableFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     TBOOL bResult = TFALSE;
     if (!((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && a_pObject->GetOwner()->IsA(&APropClimbable::ms_oClass)))

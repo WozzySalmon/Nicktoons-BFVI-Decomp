@@ -2,12 +2,12 @@
 #define GAME_AMOVIESTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F06FFA8.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 #include "toshi/T2DynamicVector.h"
 
-class TUnk7F0AE88C;
+class ASubtitle;
 
 // Plays movies one after the other, then enters the state a_pNext (0x48C
 // bytes). Code in game/Unk7F042780.cpp.
@@ -45,10 +45,10 @@ public:
     TINT m_iMovie;                 // 0x4C
     AGameState *m_pNext;           // 0x50
     TINT m_iState;                 // 0x54
-    TUnk7F18DC14 m_oUnk58;         // 0x58
-    TUnk7F0AE88C *m_pSubtitles;    // 0xD0
+    T2GUIRectangle m_oUnk58;         // 0x58
+    ASubtitle *m_pSubtitles;    // 0xD0
     TINT m_iOldMode;               // 0xD4: the control mode before
-    TUnk7F008A70 m_oInput;         // 0xD8
+    AInputHelper m_oInput;         // 0xD8
     TINT m_iOldGroups;             // 0xF8: the GUI's groups before
     TUnk7F06FFA8 m_oText;          // 0xFC: while it loads
     TBOOL m_bAnyButton;            // 0x478: ends it

@@ -14,7 +14,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Reset();
 
-    void Start(TUnk7F18BD34 *a_pElement, TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime);
+    void Start(T2GUIElement *a_pElement, TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime);
     void SetColours(TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime);
 
     TUINT32 m_uiFrom;      // 0x34

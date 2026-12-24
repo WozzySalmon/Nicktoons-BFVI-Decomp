@@ -7,7 +7,7 @@
 #include "game/ABaseEntity.h"
 #include "game/AProjectileGroundEruption.h"
 #include "game/ATurfGruntMelee.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk8013558C.h"
 
@@ -19,7 +19,7 @@ inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
     return bFlag;
 }
 
-extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
+extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 extern TFLOAT lbl_80136C44 __asm__("lbl_80136C44");
 
@@ -95,7 +95,7 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fMaxDistance = 0.1f;
     static TVector4 s_vHalfSize(0.279f, 0.279f, 0.279f);
-    TUnk7F07DB04 *pWorld = lbl_80135258;
+    ACollisionManager2 *pWorld = lbl_80135258;
     TFLOAT fDistance = fMaxDistance;
     TVector4 vNormal;
     TFLOAT fUnk;

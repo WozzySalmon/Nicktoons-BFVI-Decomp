@@ -5,7 +5,7 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F13BCD0.h"
@@ -21,7 +21,7 @@ public:
 
 class TUnk7F03D8DC : public TSingleton<TUnk7F03D8DC> {
 public:
-    TUnk7F008A70 m_oUnk04; // 0x4
+    AInputHelper m_oUnk04; // 0x4
     TUINT8 m_aUnk24[0xC];
     TUnk7F13BCD0 m_oUnk30; // 0x30
 

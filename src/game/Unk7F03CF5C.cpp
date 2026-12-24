@@ -4,10 +4,10 @@
 #include "toshi/TObject.h"
 #include "game/AConfirmationState.h"
 #include "game/TUnk7F05023C.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80135248.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *AConfirmationState::GetClass() const { return &ms_oClass; }
@@ -33,10 +33,10 @@ void AConfirmationState::OnInsertion()
 {
     lbl_80135248->HideText();
     m_oUnk2C.LockUntilOpen(1);
-    m_oUnk2C.AddText(m_pQuestion, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(m_pYes, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(m_pNo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.AddText(m_pQuestion, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddButton(m_pYes, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(m_pNo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(1);
     ABaseMenuState::OnInsertion();
 }
@@ -51,7 +51,7 @@ void AConfirmationState::OnRemoval()
         *m_pAnswer = 2;
     }
     ABaseMenuState::OnRemoval();
-    lbl_80135098->m_oUnk138 = TUnk80135098Controller();
+    lbl_80135098->m_oUnk138 = AInputDeviceHandle();
 }
 
 void AConfirmationState::OnActivate()
@@ -68,10 +68,10 @@ void AConfirmationState::OnDeactivate()
 {
     lbl_801351E8->Unk7F050E54();
     ABaseMenuState::OnDeactivate();
-    lbl_80135098->m_oUnk138 = TUnk80135098Controller();
+    lbl_80135098->m_oUnk138 = AInputDeviceHandle();
 }
 
-void AConfirmationState::Unk7F03D2F0(const TUnk80135098Controller &a_rcController)
+void AConfirmationState::Unk7F03D2F0(const AInputDeviceHandle &a_rcController)
 {
     m_oController = a_rcController;
 }

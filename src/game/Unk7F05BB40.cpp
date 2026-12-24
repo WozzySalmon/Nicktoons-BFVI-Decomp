@@ -14,7 +14,7 @@
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnkStateMgr.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -35,7 +35,7 @@ void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
     m_oText.RemoveSelf();
     m_oTime.RemoveSelf();
     m_oTimeArea.RemoveSelf();
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TINT iMinutes = -1;
     TINT iSeconds = -1;
     if (a_iLevel <= 5)
@@ -62,10 +62,10 @@ void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
     }
 }
 
-void TUnk7F05BB40::AddRight(TUnk7F18BD34 *a_pElement)
+void TUnk7F05BB40::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
@@ -117,10 +117,10 @@ void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
     AddRight(&m_oText2);
 }
 
-void TUnk7F05BF0C::AddRight(TUnk7F18BD34 *a_pElement)
+void TUnk7F05BF0C::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
@@ -138,7 +138,7 @@ static const TCHAR *s_szLevelLockedBack = "SecretPlaces";
 TUnk7F05C2E8::TUnk7F05C2E8(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
     : m_iRow(0), m_iColumn(0), m_pbCanPlay(a_pbCanPlay)
 {
-    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     Init();
 }
 
@@ -156,7 +156,7 @@ void TUnk7F05C2E8::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         UpdateInput(a_fDeltaTime);
-        TUnk7F18BD34::Tick(a_fDeltaTime);
+        T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
@@ -183,7 +183,7 @@ void TUnk7F05C2E8::Init()
     m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
     m_oTime.SetAnchors(1, 1);
     m_oPlaces.SetAnchors(1, 1);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oTime.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
     m_oPlaces.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
     SetElementScale(&m_oTime, pData->m_fUnk844);
@@ -283,13 +283,13 @@ void TUnk7F05C2E8::PlayMoveSound()
 
 TFLOAT TUnk7F05C2E8::GetAngle(TINT a_iTrophy)
 {
-    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk784;
+    const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void TUnk7F05C2E8::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TUnk80135224Data::TUnk784 *pPlaces = TUnk80135224::ms_pSingleton->m_pUnk58->m_aUnk784;
+    const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }
@@ -303,5 +303,5 @@ void TUnk7F05C2E8::SetVisible(TBOOL a_bVisible)
         m_iColumn = 0;
         m_iRow = 0;
     }
-    TUnk7F18BD34::SetVisible(a_bVisible);
+    T2GUIElement::SetVisible(a_bVisible);
 }

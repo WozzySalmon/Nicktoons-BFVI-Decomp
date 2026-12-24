@@ -15,13 +15,13 @@
 #include "game/ATextureLibraryManager.h"
 #include "game/ATRBResourceFactory.h"
 #include "game/TUnk7F04229C.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
 
 TUnk7F04229C::TUnk7F04229C()
     : m_iUnk2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A374(0);
+    AInputManager2::ms_pSingleton->Unk7F00A374(0);
 }
 
 TUnk7F04229C::~TUnk7F04229C() {}
@@ -62,7 +62,7 @@ TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
                 pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
             }
         }
-        if (TUnk80135098::ms_pSingleton->IsActionDown(1, TUnk80135098::ms_pSingleton->m_aUnk4[0]))
+        if (AInputManager2::ms_pSingleton->IsActionDown(1, AInputManager2::ms_pSingleton->m_aUnk4[0]))
             PlayNext();
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -91,7 +91,7 @@ void TUnk7F04229C::OnInsertion()
     m_pTexturesJob->InitJob("data/WorldModel.ttl", new TTRB());
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pKeyframesJob);
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pTexturesJob);
-    lbl_80135134->Unk7F029DD0(TUnk80135134::CAMERA_Free);
+    lbl_80135134->Unk7F029DD0(ACameraManager::CAMERA_Free);
 }
 
 void TUnk7F04229C::OnRemoval()

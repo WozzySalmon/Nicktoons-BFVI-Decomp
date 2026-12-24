@@ -7,8 +7,8 @@
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
 #include "game/TUnk7F07B414.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F14ADCC.h"
 #include "toshi/TMath.h"
 #include "toshi/TPlane.h"
@@ -110,7 +110,7 @@ static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
 }
 
 // TTRUE for an entity's collision object (a static or a moving one).
-static inline TBOOL IsEntityObject(const TUnk7F082750 *a_pObject)
+static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 {
     return a_pObject->m_iType == 1 || a_pObject->m_iType == 2;
 }
@@ -196,7 +196,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     TVector4 vSide;
     vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
-    TUnk7F07DB04 *pWorld = TUnk7F07DB04::GetSingleton();
+    ACollisionManager2 *pWorld = ACollisionManager2::GetSingleton();
     TINT iFlags = 0;
     if (a_uiFlags & FLAG_Unk2)
         iFlags = 8;
@@ -307,7 +307,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         fStepDistance = TMath::Max(fStepDistance, 0.01f);
 
         // The step along the slope.
-        TUnk7F082750 *pHit = pWorld->Unk7F07C420(vPosition, rcBBox, vSlope, fStepDistance, vNormal, a_fStepHeight, fStep,
+        ACollisionObject *pHit = pWorld->Unk7F07C420(vPosition, rcBBox, vSlope, fStepDistance, vNormal, a_fStepHeight, fStep,
                                                  GetEntity()->GetCollisionObject(), TNULL, iFlags,
                                                  GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
         fRemaining -= fStepDistance;
@@ -430,7 +430,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, const TVector4 &a_rvG
 
     TVector4 vNormal;
     TFLOAT fStep;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(
         GetEntity()->GetPosition(), GetEntity()->GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep,
         GetEntity()->GetCollisionObject(), TNULL, iFlags, GetPathfinding(GetEntity())->GetEntity()->GetCollisionMask(), 1);
     if (pHit == TNULL)

@@ -24,7 +24,7 @@ TUnk80135084 *lbl_80135088 = TNULL;
 
 typedef T2DynamicVector<TUnk7F006554> FileVector;
 typedef T2DynamicVector<TUnk7F0065B4> CharacterVector;
-typedef TStack<TUnk7F006274 *, 256> KeyJobsStack;
+typedef TStack<AKeyLibLoaderJob *, 256> KeyJobsStack;
 typedef TStack<AMatLibLoaderJob *, 256> TextureJobsStack;
 typedef TStack<TKeyframeLibrary *, 256> KeyLibsStack;
 typedef TStack<ATextureLibrary *, 256> TexturesStack;
@@ -32,8 +32,8 @@ typedef TStack<AModelInstance *, 256> ModelsStack;
 
 template <> TUnk7F0065B4 *CharacterVector::PushBack();
 template <> TUnk7F006554 *FileVector::PushBack();
-template <> void KeyJobsStack::Push(TUnk7F006274 *const &a_rItem);
-template <> TUnk7F006274 *&KeyJobsStack::Top();
+template <> void KeyJobsStack::Push(AKeyLibLoaderJob *const &a_rItem);
+template <> AKeyLibLoaderJob *&KeyJobsStack::Top();
 template <> void TextureJobsStack::Push(AMatLibLoaderJob *const &a_rItem);
 template <> AMatLibLoaderJob *&TextureJobsStack::Top();
 template <> void ModelsStack::Push(AModelInstance *const &a_rItem);
@@ -45,13 +45,13 @@ template <> TKeyframeLibrary *&KeyLibsStack::Pop();
 template <> TBOOL TexturesStack::IsEmpty() const;
 template <> ATextureLibrary *&TexturesStack::Pop();
 template <> TINT KeyJobsStack::Count() const;
-template <> TUnk7F006274 *&KeyJobsStack::AtUnsafe(TINT a_iIndex);
+template <> AKeyLibLoaderJob *&KeyJobsStack::AtUnsafe(TINT a_iIndex);
 template <> TINT TextureJobsStack::Count() const;
 template <> AMatLibLoaderJob *&TextureJobsStack::AtUnsafe(TINT a_iIndex);
 template <> TINT ModelsStack::Count() const;
 template <> AModelInstance *&ModelsStack::AtUnsafe(TINT a_iIndex);
 template <> TBOOL KeyJobsStack::IsEmpty() const;
-template <> TUnk7F006274 *&KeyJobsStack::Pop();
+template <> AKeyLibLoaderJob *&KeyJobsStack::Pop();
 template <> void KeyLibsStack::Push(TKeyframeLibrary *const &a_rItem);
 template <> TBOOL TextureJobsStack::IsEmpty() const;
 template <> AMatLibLoaderJob *&TextureJobsStack::Pop();
@@ -130,7 +130,7 @@ TBOOL TUnk80135084::Load()
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         TUnk7F0065B4 &rCharacter = m_aCharacters[i];
         if (!rCharacter.m_oKeyLibrary.m_bLoading) {
-            m_oKeyLibraryJobs.Push(static_cast<TUnk7F006274 *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream)));
+            m_oKeyLibraryJobs.Push(static_cast<AKeyLibLoaderJob *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream)));
             m_oKeyLibraryJobs.Top()->InitJob(rCharacter.m_oKeyLibrary.m_szName, TNULL);
             pStreaming->AddMainThreadJob(m_oKeyLibraryJobs.Top());
             rCharacter.m_oKeyLibrary.m_bLoading = TTRUE;
@@ -193,7 +193,7 @@ TBOOL TUnk80135084::IsLoading(TFLOAT a_fDeltaTime)
 
     AAssetStreaming *pStreaming = AAssetStreaming::ms_pSingleton;
     while (!m_oKeyLibraryJobs.IsEmpty()) {
-        TUnk7F006274 *pJob = m_oKeyLibraryJobs.Pop();
+        AKeyLibLoaderJob *pJob = m_oKeyLibraryJobs.Pop();
         TKeyframeLibrary *pLibrary = pJob->m_oStreamJob.m_pLibrary;
         m_oKeyLibraries.Push(pLibrary);
         pStreaming->FreeJob(pJob);
@@ -236,7 +236,7 @@ TBOOL TUnk80135084::LoadModel(const TCHAR *a_szModel)
             TBOOL bFound = IsSameModel(a_szModel, rCharacter.m_aModels.At(j).m_szName);
             if (bFound == TTRUE) {
                 if (!rCharacter.m_oKeyLibrary.m_bLoading) {
-                    m_oKeyLibraryJobs.Push(static_cast<TUnk7F006274 *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream)));
+                    m_oKeyLibraryJobs.Push(static_cast<AKeyLibLoaderJob *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream)));
                     m_oKeyLibraryJobs.Top()->InitJob(rCharacter.m_oKeyLibrary.m_szName, TNULL);
                     pStreaming->AddMainThreadJob(m_oKeyLibraryJobs.Top());
                     rCharacter.m_oKeyLibrary.m_bLoading = bFound;
@@ -360,7 +360,7 @@ template <> TUnk7F006554 *FileVector::PushBack()
     return &((TUnk7F006554 *)m_poElements)[m_iNumElements++];
 }
 
-template <> void KeyJobsStack::Push(TUnk7F006274 *const &a_rItem)
+template <> void KeyJobsStack::Push(AKeyLibLoaderJob *const &a_rItem)
 {
     m_iTop++;
     if (m_iTop >= 256)
@@ -368,7 +368,7 @@ template <> void KeyJobsStack::Push(TUnk7F006274 *const &a_rItem)
     m_aItems[m_iTop] = a_rItem;
 }
 
-template <> TUnk7F006274 *&KeyJobsStack::Top()
+template <> AKeyLibLoaderJob *&KeyJobsStack::Top()
 {
     return m_aItems[m_iTop];
 }
@@ -434,7 +434,7 @@ template <> TINT KeyJobsStack::Count() const
     return m_iTop + 1;
 }
 
-template <> TUnk7F006274 *&KeyJobsStack::AtUnsafe(TINT a_iIndex)
+template <> AKeyLibLoaderJob *&KeyJobsStack::AtUnsafe(TINT a_iIndex)
 {
     return m_aItems[a_iIndex];
 }
@@ -464,7 +464,7 @@ template <> TBOOL KeyJobsStack::IsEmpty() const
     return m_iTop < 0;
 }
 
-template <> TUnk7F006274 *&KeyJobsStack::Pop()
+template <> AKeyLibLoaderJob *&KeyJobsStack::Pop()
 {
     return m_aItems[m_iTop--];
 }

@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
@@ -36,11 +36,11 @@ public:
     void Unk7F10D6F8();
     // Gives the characters to the controllers there are.
     void AssignCharacters();
-    void AddPlayer(TINT a_iPlayer, const TUnk80135098Controller &a_rcController);
+    void AddPlayer(TINT a_iPlayer, const AInputDeviceHandle &a_rcController);
     // Forgets the characters.
     void ClearCharacters();
     // Whether one of the players has this controller.
-    TBOOL HasController(const TUnk80135098Controller &a_rcController);
+    TBOOL HasController(const AInputDeviceHandle &a_rcController);
     // A character without a player, or TNULL.
     APlayerEntity *GetFreeCharacter();
     // Gives a player another character.
@@ -55,7 +55,7 @@ public:
     // The players' entities, TNULL for those not playing.
     void Unk7F10E480(APlayerEntity **a_ppOut);
     // The player with this controller.
-    TUnk7F10E30CEntry *Unk7F10E30C(TUnk80135098Controller *a_pController);
+    TUnk7F10E30CEntry *Unk7F10E30C(AInputDeviceHandle *a_pController);
     // The player closest to a_rcPosition; only those a human plays with
     // a_bHuman.
     APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman);

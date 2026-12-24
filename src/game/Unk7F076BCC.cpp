@@ -10,7 +10,7 @@
 #include "game/TUnk7F076BCC.h"
 #include "game/TUnk7F077878.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 
@@ -142,7 +142,7 @@ void TUnk7F076BCC::Tick(TFLOAT a_fDeltaTime)
     UpdateHealth();
     UpdateNumber();
     UpdateLayout();
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 TINT TUnk7F076BCC::GetState()
@@ -225,7 +225,7 @@ void TUnk7F076BCC::InitText()
 {
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5D), TTRUE);
     m_oText.m_oTransform.Rotate(s_fTextAngle);
-    const TUnk7F071B74Style *pStyle = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk64;
+    const TUnk7F071B74Style *pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk64;
     m_oText.SetStyle(pStyle);
     SetElementRGB(&m_oText, pStyle->m_afColour[0], pStyle->m_afColour[1], pStyle->m_afColour[2]);
 }

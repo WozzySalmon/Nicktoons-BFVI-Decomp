@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
@@ -13,7 +13,7 @@ extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
 extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
 extern const TFLOAT lbl_80136CAC;
 
-extern TUnk7F07DB04 *lbl_80135258;
+extern ACollisionManager2 *lbl_80135258;
 
 TINT fn_7F07C420(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
                  const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
@@ -29,13 +29,13 @@ public:
 
     void Unk7F086204();
 
-    TUnk7F082750 *m_pUnk;
+    ACollisionObject *m_pUnk;
 };
 
 class TUnk7F086BAC : public ACollisionFunctor {
 public:
     TUnk7F086BAC(void *a_pUnk) : m_pUnk4(a_pUnk) {}
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 
     void *m_pUnk4;
 };
@@ -47,12 +47,12 @@ void AOBBTests::InitialiseClass() {}
 void AOBBTests::DeinitialiseClass() {}
 AOBBTests::AOBBTests()
 {
-    m_pUnk = new TUnk7F082750(this, 0, -1);
+    m_pUnk = new ACollisionObject(this, 0, -1);
     m_pUnk->m_iUnk8C = -1;
     m_pUnk->m_vCenter = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnk->SetHalfSize(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     m_pUnk->SetMatrix(lbl_800CFD90);
-    m_pUnk->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+    m_pUnk->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     m_pUnk->Unk7F085BA8(1000.0f);
     lbl_80135258->Unk7F07DB04(m_pUnk);
 }
@@ -229,7 +229,7 @@ TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateT
                        AOBBTests::InitialiseClass, AOBBTests::DeinitialiseClass, 0x0,
                        sizeof(AOBBTests), 4);
 
-inline TBOOL TUnk7F086BAC::HitIgnorableObject(TUnk7F082750 *a_pObject)
+inline TBOOL TUnk7F086BAC::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     return a_pObject != m_pUnk4;
 }

@@ -8,12 +8,12 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 #include "toshi/TString8.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C");
@@ -110,7 +110,7 @@ void ACreditsMenuState::OnInsertion()
 {
     TFLOAT fScreenWidth, fScreenHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
-    TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     for (TINT i = 0; i < NUM_LINES; i++) {

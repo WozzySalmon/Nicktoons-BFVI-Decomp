@@ -9,7 +9,7 @@ struct T2GUITextureSection;
 
 // What a player has left, as up to six pictures and two more (0xB38 bytes).
 // Code in game/Unk7F078F7C.cpp.
-class TUnk7F078F7C : public TUnk7F18BD34 {
+class TUnk7F078F7C : public T2GUIElement {
 public:
     enum {
         NUM_PICTURES = 6

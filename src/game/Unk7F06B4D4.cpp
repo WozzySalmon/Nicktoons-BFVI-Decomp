@@ -10,14 +10,14 @@
 #include "game/TUnk7F06CE24.h"
 #include "game/TUnk7F06E174.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 typedef T2Vector<TUnk7F07347C *, 10> Entries;
-typedef T2Vector<TUnk7F18BD34 *, 10> Elements;
+typedef T2Vector<T2GUIElement *, 10> Elements;
 
 TUnk7F06B4D4::TUnk7F06B4D4()
-    : TUnk7F07347C(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374), m_pMenuStyle(TNULL),
+    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_pMenuStyle(TNULL),
       m_iCurrent(0), m_fDelay(0.2f), m_iLastPressed(-1), m_iPressed(-1), m_bSounds(TTRUE), m_bLockUntilOpen(TFALSE),
       m_iState(STATE_Open), m_fTime(0.0f)
 {
@@ -81,7 +81,7 @@ void TUnk7F06B4D4::Tick(TFLOAT a_fDeltaTime)
         m_iPressed = -1;
     UpdateInput(a_fDeltaTime);
     UpdateAnimation(a_fDeltaTime);
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 TUnk7F0683D0 *TUnk7F06B4D4::AddButton(const TWCHAR *a_wszText, const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7F0683D0Style *a_pTextStyle)
@@ -245,7 +245,7 @@ void TUnk7F06B4D4::UpdateInput(TFLOAT a_fDeltaTime)
         if (m_fDelay > 0.0f) {
             m_fDelay -= a_fDeltaTime;
         } else {
-            TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+            AInputManager2 *pInput = AInputManager2::ms_pSingleton;
             if (pInput->Unk7F00A960(2) == TTRUE) {
                 TINT iOld = m_iCurrent;
                 TUnk7F07347C *pEntry;
@@ -340,7 +340,7 @@ void TUnk7F06B4D4::SetState(TINT a_iState)
 
 void TUnk7F06B4D4::InitAnimations()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oShort;
     oShort.m_iUnk0C = 1;
     oShort.m_iUnk18 = 0;
@@ -365,7 +365,7 @@ void TUnk7F06B4D4::InitAnimations()
 
 void TUnk7F06B4D4::UpdateAnimation(TFLOAT a_fDeltaTime)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_fTime += a_fDeltaTime;
     m_oTransform.SetIdentity();
     m_oRotation.Update(a_fDeltaTime);

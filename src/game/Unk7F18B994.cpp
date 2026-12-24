@@ -1,53 +1,53 @@
-// Unit 0x7F18B994-0x7F18BC70: the GUI (include/game/TUnk80135760.h) and its root
+// Unit 0x7F18B994-0x7F18BC70: the GUI (include/game/T2GUI.h) and its root
 // element.
 
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
-TUnk80135760::TUnk80135760()
+T2GUI::T2GUI()
 {
     m_pRenderer = TNULL;
     m_pRoot = TNULL;
     m_pDefaultRoot = TNULL;
-    m_pRoot = m_pDefaultRoot = new TUnk7F18BB70(this);
+    m_pRoot = m_pDefaultRoot = new T2GUIContext(this);
 }
 
-TUnk80135760::~TUnk80135760()
+T2GUI::~T2GUI()
 {
     if (m_pDefaultRoot)
         delete m_pDefaultRoot;
 }
 
-TUnk80135760 *TUnk80135760::CreateSingleton()
+T2GUI *T2GUI::CreateSingleton()
 {
-    return lbl_80135760 = new TUnk80135760();
+    return lbl_80135760 = new T2GUI();
 }
 
-void TUnk80135760::DestroySingleton()
+void T2GUI::DestroySingleton()
 {
     if (lbl_80135760)
         delete lbl_80135760;
     lbl_80135760 = TNULL;
 }
 
-void TUnk80135760::SetRenderer(T2GUIRenderer *a_pRenderer)
+void T2GUI::SetRenderer(T2GUIRenderer *a_pRenderer)
 {
     m_pRenderer = a_pRenderer;
 }
 
-T2GUIRenderer *TUnk80135760::Unk7F18BAC4() const
+T2GUIRenderer *T2GUI::Unk7F18BAC4() const
 {
     return m_pRenderer;
 }
 
-void TUnk80135760::Tick(TFLOAT a_fDeltaTime)
+void T2GUI::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pRoot)
         m_pRoot->Tick(a_fDeltaTime);
 }
 
-void TUnk80135760::Render()
+void T2GUI::Render()
 {
     if (m_pRoot) {
         Unk7F18BAC4()->BeginScene();
@@ -56,22 +56,22 @@ void TUnk80135760::Render()
     }
 }
 
-TUnk7F18BB70::TUnk7F18BB70(TUnk80135760 *a_pGUI)
+T2GUIContext::T2GUIContext(T2GUI *a_pGUI)
 {
     m_oElement.SetDimensions(640.0f, 480.0f);
     m_oElement.SetTransform(0.0f, 0.0f, 0.0f);
 }
 
-TUnk7F18BB70::~TUnk7F18BB70()
+T2GUIContext::~T2GUIContext()
 {
 }
 
-void TUnk7F18BB70::Tick(TFLOAT a_fDeltaTime)
+void T2GUIContext::Tick(TFLOAT a_fDeltaTime)
 {
     m_oElement.Tick(a_fDeltaTime);
 }
 
-void TUnk7F18BB70::Render()
+void T2GUIContext::Render()
 {
     m_oElement.PreRender();
     m_oElement.Render();

@@ -107,7 +107,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pParams);
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual AEntityStateComponent *GetStateComponent() { return m_pState; }
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual void PreRenderUpdate();
@@ -157,7 +157,7 @@ public:
     TUnk7F1648D0 m_oHeadFX2;        // 0x13C
     TUnk7F1648D0 m_oHeadFX3;        // 0x1BC
     HeadAnimations m_aAnimations[NUM_HEADS]; // 0x23C
-    TUnk7F082750 *m_pCollision;     // 0x2C0
+    ACollisionObject *m_pCollision;     // 0x2C0
     TUnk7F081F48 *m_apMeshes[NUM_HEADS]; // 0x2C4
     TINT m_iHits;                   // 0x2D0: the damage this head has taken
     TFLOAT m_fTurnSpeed;            // 0x2D4

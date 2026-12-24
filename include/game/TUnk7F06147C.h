@@ -11,12 +11,12 @@
 
 // Two elements that it deletes and a string (0x68 bytes). Code in
 // game/Unk7F06147C.cpp.
-class TUnk7F06147C : public TUnk7F18BD34 {
+class TUnk7F06147C : public T2GUIElement {
 public:
     virtual ~TUnk7F06147C();
 
-    TUnk7F18BD34 *m_pUnk54; // 0x54
-    TUnk7F18BD34 *m_pUnk58; // 0x58
+    T2GUIElement *m_pUnk54; // 0x54
+    T2GUIElement *m_pUnk58; // 0x58
     TString16 m_strUnk5C;   // 0x5C
 };
 

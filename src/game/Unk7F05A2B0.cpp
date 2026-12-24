@@ -5,21 +5,21 @@
 #include "game/AConfirmationState.h"
 #include "game/ABonusLevelResultsMenuState.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -52,7 +52,7 @@ void ABonusLevelResultsMenuState::Init()
     m_apElements[1] = &m_aPlayers[1].m_oText;
     m_apElements[2] = &m_aPlayers[0].m_oRounds;
     m_apElements[3] = &m_aPlayers[1].m_oRounds;
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oBox.SetDimensions(pData->m_fUnk938, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
@@ -80,9 +80,9 @@ void ABonusLevelResultsMenuState::Init()
 
 void ABonusLevelResultsMenuState::OnInsertion()
 {
-    m_oUnk2C.AddText(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk7F06B4D4Style *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
+    m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    TUnk7F06B4D4Style *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
     m_oUnk2C.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -150,7 +150,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelResultsMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = TUnk80135224::ms_pSingleton->m_pUnk58->m_avUnk940;
+    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avUnk940;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

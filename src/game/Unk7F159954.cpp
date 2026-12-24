@@ -11,9 +11,9 @@
 #include "game/AModelInstance.h"
 #include "game/APlayerEntity.h"
 #include "game/ASavageCabbage.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "game/AModelFactory.h"
 
@@ -92,7 +92,7 @@ void AProjectileSavageCabbage::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -110,7 +110,7 @@ void AProjectileSavageCabbage::OnHitPlayer(TUnk7F15C448Result *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -135,7 +135,7 @@ void AProjectileSavageCabbage::UpdateShadow()
             TUnk7F0909E0 oFunctor;
             TUnk7F081930Items oHits;
             TFLOAT fDistance = 30.0f;
-            TUnk7F082750 *pGround = TUnk7F07DB04::GetSingleton()->Unk7F07C9F4(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
+            ACollisionObject *pGround = ACollisionManager2::GetSingleton()->Unk7F07C9F4(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
                                                                              &oHits, TNULL, &oFunctor, 0, -0xB1, 4);
             if (!PlaceShadow(pGround, fDistance))
                 m_pShadow->SetVisible(TFALSE);
@@ -143,7 +143,7 @@ void AProjectileSavageCabbage::UpdateShadow()
     }
 }
 
-TBOOL AProjectileSavageCabbage::PlaceShadow(TUnk7F082750 *a_pGround, TFLOAT a_fDistance)
+TBOOL AProjectileSavageCabbage::PlaceShadow(ACollisionObject *a_pGround, TFLOAT a_fDistance)
 {
     if (a_pGround) {
         TVector4 vNormal = TVector4::VEC_NEGY;

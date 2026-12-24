@@ -402,9 +402,9 @@ ASectionDoneJob *ATerrainInterface::GetFreeSectionLoaderJob()
     return static_cast<ASectionDoneJob *>(GetFreeJob(m_llFreeSectionLoaderJobs, m_llUsedSectionLoaderJobs));
 }
 
-TUnk7F006274 *ATerrainInterface::GetFreeKeylibLoaderJob()
+AKeyLibLoaderJob *ATerrainInterface::GetFreeKeylibLoaderJob()
 {
-    return static_cast<TUnk7F006274 *>(GetFreeJob(m_llFreeKeylibLoaderJobs, m_llUsedKeylibLoaderJobs));
+    return static_cast<AKeyLibLoaderJob *>(GetFreeJob(m_llFreeKeylibLoaderJobs, m_llUsedKeylibLoaderJobs));
 }
 
 TUnk7F005FCC *ATerrainInterface::GetFreeMatlibLoaderJob()

@@ -12,7 +12,7 @@ const TCHAR *GetFindPicture(TINT a_iFind);
 const TCHAR *GetFindPictureNotFound(TINT a_iFind);
 
 // The picture of such a thing (0x58 bytes). Code in game/Unk7F0637FC.cpp.
-class TUnk7F0637FC : public TUnk7F18BD34 {
+class TUnk7F0637FC : public T2GUIElement {
 public:
     TUnk7F0637FC(TINT a_iFind, TINT a_iAnchor);
     virtual ~TUnk7F0637FC();
@@ -38,7 +38,7 @@ public:
 
     TString8 m_strLevel;                      // 0x74
     TINT m_iLayout;                           // 0x80
-    T2DynamicVector<TUnk7F18BD34 *> m_aFinds; // 0x84
+    T2DynamicVector<T2GUIElement *> m_aFinds; // 0x84
     TINT m_iFirst;                            // 0x9C: of the level's
     TINT m_iCount;                            // 0xA0
 };

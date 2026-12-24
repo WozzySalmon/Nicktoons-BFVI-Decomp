@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 #include "game/AProp.h"
 #include "game/AFXCompositionInstance.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 
 class AModelInstance;
 
@@ -126,7 +126,7 @@ public:
     TFLOAT m_fReloadSpeed;          // 0x2CC
     TVector4 m_vUserStart;          // 0x2D0: where the player was before
     TVector4 m_vTarget;             // 0x2E0
-    TUnk7F18DC14 m_oCrosshair;      // 0x2F0
+    T2GUIRectangle m_oCrosshair;      // 0x2F0
     TINT m_iCrosshair;              // 0x368: 1 or 2, for two players
     TUnk7F07A048 *m_pIcon;          // 0x36C
 };

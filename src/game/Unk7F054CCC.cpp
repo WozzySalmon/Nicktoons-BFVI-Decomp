@@ -7,7 +7,7 @@
 #include "game/AApplication.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnkStateMgr.h"
 
 class AAct3MenuState : public ABaseMenuState {
@@ -40,11 +40,11 @@ AAct3MenuState::~AAct3MenuState() {}
 
 void AAct3MenuState::OnInsertion()
 {
-    m_oUnk2C.AddText(TS16_LITERAL("\000A\000c\000t\000 \0003\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000A\0000\0003\000H\0000\0001\000:\000 \000H\000u\000b\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000A\0000\0003\000L\0000\0002\000:\000 \000V\000o\000l\000c\000a\000n\000i\000c\000 \000A\000s\000c\000e\000n\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000A\0000\0003\000L\0000\0003\000:\000 \000B\000o\000s\000s\000 \000V\000o\000r\000t\000e\000x\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.AddText(TS16_LITERAL("\000A\000c\000t\000 \0003\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000A\0000\0003\000H\0000\0001\000:\000 \000H\000u\000b\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000A\0000\0003\000L\0000\0002\000:\000 \000V\000o\000l\000c\000a\000n\000i\000c\000 \000A\000s\000c\000e\000n\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000A\0000\0003\000L\0000\0003\000:\000 \000B\000o\000s\000s\000 \000V\000o\000r\000t\000e\000x\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }

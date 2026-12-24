@@ -6,7 +6,7 @@
 #include "game/APlayerDeathState.h"
 #include "game/GameWorld.h"
 #include "game/TUnk7F06FFA8.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnkStateMgr.h"
 #include "game/ATerrainInterface.h"
 
@@ -53,7 +53,7 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = State_Loading;
             m_fTime = 0.0f;
             if (lbl_801352EC->HasAnyLODsLoading() == TTRUE || lbl_801352EC->HasAnyLODsQueued() == TTRUE)
-                TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+                AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
         }
         break;
     case State_Loading:

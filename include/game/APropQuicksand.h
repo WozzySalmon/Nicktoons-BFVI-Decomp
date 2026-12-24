@@ -2,10 +2,10 @@
 #define GAME_APROPQUICKSAND_H
 
 #include "game/AInvisibleEntity.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 
 // Swallows players and sand or rock monsters. Code in game/Unk7F1266BC.cpp.
-class APropQuicksand : public AInvisibleEntity, public TUnk7F0CB7D4 {
+class APropQuicksand : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:

@@ -7,11 +7,11 @@
 #include "game/ARenderer.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/TUnk7F00D5F8.h"
-#include "game/TUnk7F074D34.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/A2GUIRenderer.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -61,7 +61,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     new TUnk7F00D5F8();
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, Unk7F008738, TNULL);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-    TUnk80135760::CreateSingleton();
+    T2GUI::CreateSingleton();
     Unk7F18D37C();
     new AAssetStreaming();
     AAssetStreaming::ms_pSingleton->m_bFlag = TFALSE;
@@ -72,9 +72,9 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
         return TFALSE;
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
 
-    new TUnk80135224();
+    new AGUIManager();
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-    lbl_80135760->SetRenderer(new TUnk7F074D34());
+    lbl_80135760->SetRenderer(new A2GUIRenderer());
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     Unk7F04E1B8();
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
@@ -84,13 +84,13 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     g_oTheApp.SetRenderWorld(TTRUE);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-    new TUnk80135098();
+    new AInputManager2();
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
 
     m_pStates = new TUnkStateMgr();
     m_pStates->Create();
     m_bCreated = TTRUE;
-    new TUnk80135134();
+    new ACameraManager();
     TUnkStateMgr::ms_pSingleton->PushState(new AAppInitState());
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);

@@ -6,7 +6,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F05D300.h"
 #include "game/TUnk7F077878.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
@@ -90,7 +90,7 @@ void TUnk7F05D300::ShowBack(TBOOL a_bShow)
 
 void TUnk7F05D300::ShowSelected(TBOOL a_bSelected)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (a_bSelected == TTRUE)
         SetLook(1.0f, pData->m_fUnk780);
     else

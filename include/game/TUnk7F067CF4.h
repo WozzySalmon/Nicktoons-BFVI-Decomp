@@ -5,7 +5,7 @@
 
 // Two pictures that go round in circles, one each way (0x1E4 bytes). The
 // constructor isn't left in the game. Code in game/Unk7F067CF4.cpp.
-class TUnk7F067CF4 : public TUnk7F18BD34 {
+class TUnk7F067CF4 : public T2GUIElement {
 public:
     virtual ~TUnk7F067CF4();
     virtual void Tick(TFLOAT a_fDeltaTime);

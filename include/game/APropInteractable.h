@@ -9,7 +9,7 @@
 class APickupableComponent;
 class AShakerComponent;
 class TUnk7F07A048;
-class TUnk7F090298;
+class AShadow;
 class TUnk7F166FE4;
 struct AAttackMessage;
 
@@ -157,7 +157,7 @@ public:
     TBOOL m_bUnlocked;          // 0x3BC
     TINT m_iImpactSound;        // 0x3C0
     TINT m_iExplosionSound;     // 0x3C4
-    TUnk7F090298 *m_pShadow;    // 0x3C8
+    AShadow *m_pShadow;    // 0x3C8
     TUnk7F07A048 *m_pIcon;      // 0x3CC
 };
 

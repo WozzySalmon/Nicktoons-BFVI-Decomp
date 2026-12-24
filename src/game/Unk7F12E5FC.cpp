@@ -7,12 +7,12 @@
 #include "game/AModelInstance.h"
 #include "game/APlayerEntity.h"
 #include "game/APropCrustyShell.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "game/APickupableComponent.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/Unk7F17BC10.h"
@@ -90,7 +90,7 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
 void APropCrustyShell::CreateCollision()
 {
     if (!GetCollisionObject()) {
-        m_pUnk138 = new TUnk7F082750(this, 1, -1);
+        m_pUnk138 = new ACollisionObject(this, 1, -1);
         SetBBox(TVector4::VEC_ZERO);
     }
 }
@@ -155,7 +155,7 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
             SetMatrix(oMatrix);
         }
         TFLOAT fDistance = 0.2f;
-        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetPosition(), TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(GetPosition(), TVector4::VEC_POSY, fDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
         if (pHit && !pHit->m_pOwner->IsA(&ACrustyArmoured::ms_oClass)) {
             m_pOwner = TNULL;
             if (pHit->m_iType == 1 || pHit->m_iType == 2)
@@ -215,7 +215,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         oMatrix.SetTranslation(vPosition);
         m_oEffect.TriggerEffect(oMatrix);
         TUINT32 uiCount;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
             if (pEntity->IsA(&APlayerEntity::ms_oClass)) {

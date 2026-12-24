@@ -9,7 +9,7 @@
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F06FFA8.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/ATerrainInterface.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");

@@ -55,7 +55,7 @@ private:
     TBOOL HasTextures(const TCHAR *a_szFile);
     TBOOL HasKeyLibrary(const TCHAR *a_szFile);
 
-    TStack<TUnk7F006274 *, 256> m_oKeyLibraryJobs; // 0x0
+    TStack<AKeyLibLoaderJob *, 256> m_oKeyLibraryJobs; // 0x0
     TStack<AMatLibLoaderJob *, 256> m_oTextureJobs; // 0x404
     TStack<TKeyframeLibrary *, 256> m_oKeyLibraries; // 0x808
     TStack<ATextureLibrary *, 256> m_oTextures;     // 0xC0C

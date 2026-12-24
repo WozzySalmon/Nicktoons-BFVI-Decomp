@@ -1,20 +1,20 @@
 // Unit 0x7F029C54-0x7F02A738: the camera manager
-// (include/game/TUnk80135134.h) and AFreeCamera, from Nicktoons Unite!'s.
+// (include/game/ACameraManager.h) and AFreeCamera, from Nicktoons Unite!'s.
 #include <new>
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/AFreeCamera.h"
 #include "game/AGameCamera.h"
 #include "game/AMovePCCamera.h"
 #include "game/AScriptedCamera.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 
-extern TUnk80135098 *lbl_80135098;
+extern AInputManager2 *lbl_80135098;
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
-TUnk80135134::TUnk80135134()
+ACameraManager::ACameraManager()
 {
     m_iUnk04 = CAMERA_Game;
     m_apCameras[CAMERA_Free] = new AFreeCamera();
@@ -23,23 +23,23 @@ TUnk80135134::TUnk80135134()
     m_apCameras[CAMERA_MovePC] = new AMovePCCamera();
 }
 
-TUnk80135134::~TUnk80135134()
+ACameraManager::~ACameraManager()
 {
     for (TINT i = 0; i < NUM_CAMERAS; i++)
         delete m_apCameras[i];
 }
 
-void TUnk80135134::Update(TFLOAT a_fDeltaTime)
+void ACameraManager::Update(TFLOAT a_fDeltaTime)
 {
     m_apCameras[m_iUnk04]->Update(a_fDeltaTime);
 }
 
-ACamera *TUnk80135134::Unk7F029DBC()
+ACamera *ACameraManager::Unk7F029DBC()
 {
     return m_apCameras[m_iUnk04];
 }
 
-void TUnk80135134::Unk7F029DD0(TINT a_iIndex)
+void ACameraManager::Unk7F029DD0(TINT a_iIndex)
 {
     if (m_iUnk04 != a_iIndex) {
         if (a_iIndex == CAMERA_Game) {
@@ -51,7 +51,7 @@ void TUnk80135134::Unk7F029DD0(TINT a_iIndex)
     }
 }
 
-void TUnk80135134::Unk7F029E38()
+void ACameraManager::Unk7F029E38()
 {
     static_cast<AGameCamera *>(m_apCameras[CAMERA_Game])->Unload();
     static_cast<AScriptedCamera *>(m_apCameras[CAMERA_Scripted])->DeinitialiseActor();
@@ -70,7 +70,7 @@ AFreeCamera::~AFreeCamera()
 void AFreeCamera::Update(TFLOAT a_fDeltaTime)
 {
     if (!m_bDisabled) {
-        TUnk80135098 *pInput = lbl_80135098;
+        AInputManager2 *pInput = lbl_80135098;
         TVector2 vTurn;
         pInput->Unk7F00A854(&vTurn, &GetController());
         TVector2 vMove;

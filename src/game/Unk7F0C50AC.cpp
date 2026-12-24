@@ -1,4 +1,4 @@
-// Unit 0x7F0C50AC-0x7F0C6230: the entity system (include/game/TUnk7F0C54F4.h).
+// Unit 0x7F0C50AC-0x7F0C6230: the entity system (include/game/AEntityFactory.h).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
@@ -6,8 +6,8 @@
 #include "game/APlayerEntity.h"
 #include "game/AStaticCVars.h"
 #include "game/AEntityData.h"
-#include "game/TUnk7F0C54F4.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityFactory.h"
+#include "game/AEntityHash.h"
 #include "game/AEnemyManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnk80196104.h"
@@ -20,13 +20,13 @@ void Unk7F0C66E0() __asm__("fn_7F0C66E0");
 // Prepares what an enemy of this kind needs.
 void Unk7F0D7710(TINT a_iKind) __asm__("GetEnemyClass__Fi");
 
-TUnk7F0C54F4::TUnk7F0C54F4()
+AEntityFactory::AEntityFactory()
     : m_oTypes(-1), m_oEnemyCounts(&lbl_80136388), m_iFlagsCount(0)
 {
     m_pFlags = (TUnk7F0CFlags *)TMemalign(16, MAX_ENTITIES * sizeof(TUnk7F0CFlags));
 }
 
-TUnk7F0C54F4::~TUnk7F0C54F4()
+AEntityFactory::~AEntityFactory()
 {
     m_oEnemyCounts.Clear();
     while (!m_oEntities.IsEmpty())
@@ -37,11 +37,11 @@ TUnk7F0C54F4::~TUnk7F0C54F4()
     TFree(m_pFlags);
 }
 
-ABaseEntity *TUnk7F0C54F4::Unk7F0C521C(const TCHAR *a_szName)
+ABaseEntity *AEntityFactory::Unk7F0C521C(const TCHAR *a_szName)
 {
     TString8 strPath("data/entities/");
     strPath += a_szName;
-    TUnk7F0C57D4Type *pType = Unk7F0C5730(strPath.GetBuffer());
+    AEntityTypeData *pType = Unk7F0C5730(strPath.GetBuffer());
     ABaseEntity *pEntity = (ABaseEntity *)pType->m_pClass->CreateObject();
     pEntity->m_pUnk78 = pType;
     pEntity->Create();
@@ -51,7 +51,7 @@ ABaseEntity *TUnk7F0C54F4::Unk7F0C521C(const TCHAR *a_szName)
     return pEntity;
 }
 
-void TUnk7F0C54F4::Unk7F0C52E8(ABaseEntity *a_pEntity)
+void AEntityFactory::Unk7F0C52E8(ABaseEntity *a_pEntity)
 {
     m_oEntities.PushBack(a_pEntity);
     if (m_oOctree.IsReady() == TTRUE)
@@ -68,7 +68,7 @@ void TUnk7F0C54F4::Unk7F0C52E8(ABaseEntity *a_pEntity)
     }
 }
 
-void TUnk7F0C54F4::Unk7F0C538C(ABaseEntity *a_pEntity)
+void AEntityFactory::Unk7F0C538C(ABaseEntity *a_pEntity)
 {
     if (m_oOctree.IsReady() == TTRUE)
         m_oOctree.Remove(a_pEntity);
@@ -84,24 +84,24 @@ void TUnk7F0C54F4::Unk7F0C538C(ABaseEntity *a_pEntity)
     }
 }
 
-void TUnk7F0C54F4::Unk7F0C5438(ABaseEntity *a_pEntity)
+void AEntityFactory::Unk7F0C5438(ABaseEntity *a_pEntity)
 {
     Unk7F0C538C(a_pEntity);
     a_pEntity->Destroy();
     delete a_pEntity;
 }
 
-void TUnk7F0C54F4::Unk7F0C54A0()
+void AEntityFactory::Unk7F0C54A0()
 {
     while (!m_oEntities.IsEmpty())
         Unk7F0C5438(m_oEntities.Back());
 }
 
-void TUnk7F0C54F4::Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags)
+void AEntityFactory::Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags)
 {
     Unk7F0C5C00();
     Unk7F0C66E0();
-    TUnk80135530 *pGrid = lbl_80135530;
+    AEntityHash *pGrid = lbl_80135530;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         TUnk7F0CFlags &rFlags = TUnk7F0CFlagsAt(m_pFlags, i);
         if (!rFlags.m_iUnk08)
@@ -125,7 +125,7 @@ void TUnk7F0C54F4::Unk7F0C54F4(TFLOAT a_fDelta, TUINT a_uiFlags)
         m_oOctree.DebugDraw();
 }
 
-void TUnk7F0C54F4::Unk7F0C5674()
+void AEntityFactory::Unk7F0C5674()
 {
     TUnk7F0CFlags *pFlags = m_pFlags;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
@@ -139,7 +139,7 @@ void TUnk7F0C54F4::Unk7F0C5674()
     }
 }
 
-TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C5730(const TCHAR *a_szName)
+AEntityTypeData *AEntityFactory::Unk7F0C5730(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < m_oTypes.Count(); i++) {
         if (m_oTypes.AtUnsafe(i)->m_strName.CompareNoCase(a_szName, -1) == 0)
@@ -148,9 +148,9 @@ TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C5730(const TCHAR *a_szName)
     return Unk7F0C57D4(a_szName, AEntityData::ms_pSingleton->Unk7F0C4FF8(a_szName));
 }
 
-TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB)
+AEntityTypeData *AEntityFactory::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB)
 {
-    TUnk7F0C57D4Type *pType = new TUnk7F0C57D4Type();
+    AEntityTypeData *pType = new AEntityTypeData();
     pType->m_strName = a_szName;
     pType->m_pTRB = a_pTRB;
     pType->m_pUnk14 = a_pTRB->GetSymbolAddress("Main");
@@ -159,7 +159,7 @@ TUnk7F0C57D4Type *TUnk7F0C54F4::Unk7F0C57D4(const TCHAR *a_szName, TTRB *a_pTRB)
     return pType;
 }
 
-void TUnk7F0C54F4::Unk7F0C5890(TUINT a_uiSearch)
+void AEntityFactory::Unk7F0C5890(TUINT a_uiSearch)
 {
     T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
     T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
@@ -167,7 +167,7 @@ void TUnk7F0C54F4::Unk7F0C5890(TUINT a_uiSearch)
         it->m_uiSearch = a_uiSearch;
 }
 
-void TUnk7F0C54F4::Unk7F0C5920()
+void AEntityFactory::Unk7F0C5920()
 {
     T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
     T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
@@ -176,7 +176,7 @@ void TUnk7F0C54F4::Unk7F0C5920()
         it->HandleEntityIO(TNULL, oPacket);
 }
 
-void TUnk7F0C54F4::Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
+void AEntityFactory::Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
 {
     EnemyCounts::Iterator it;
     it = m_oEnemyCounts.Find(a_iKind);
@@ -194,7 +194,7 @@ void TUnk7F0C54F4::Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
     }
 }
 
-void TUnk7F0C54F4::Unk7F0C5B0C()
+void AEntityFactory::Unk7F0C5B0C()
 {
     EnemyCounts::Iterator it;
     TINT iCount = 0;
@@ -212,7 +212,7 @@ void TUnk7F0C54F4::Unk7F0C5B0C()
     pManager->InitAttackerPool(iCount);
 }
 
-void TUnk7F0C54F4::Unk7F0C5C00()
+void AEntityFactory::Unk7F0C5C00()
 {
     m_oOctree.Cull();
     TVector4 vCentre = TVector4::VEC_ZERO;
@@ -220,7 +220,7 @@ void TUnk7F0C54F4::Unk7F0C5C00()
     if (lbl_8013558C->Unk7F10E2B8(iPlayer) && lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)
         vCentre = ((ABaseEntity *)lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)->GetPosition();
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->IsFlagged(0x1000))
@@ -235,7 +235,7 @@ void TUnk7F0C54F4::Unk7F0C5C00()
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F0C54F4_Stripped()
+static TSTRIPPED TFLOAT AEntityFactory_Stripped()
 {
     return -1.0f;
 }

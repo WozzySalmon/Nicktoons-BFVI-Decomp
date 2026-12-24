@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F05C2E8_H
 #define GAME_TUNK7F05C2E8_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F05D300.h"
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F071B74.h"
@@ -10,16 +10,16 @@
 // Pages of the trophy viewer.
 
 // The best time of a bonus level (0x3A4 bytes). Code in game/Unk7F05BB40.cpp.
-class TUnk7F05BB40 : public TUnk7F18BD34 {
+class TUnk7F05BB40 : public T2GUIElement {
 public:
     TUnk7F05BB40();
     virtual ~TUnk7F05BB40();
 
     void ShowLevel(TINT a_iLevel);
     // Adds an element on the right, with a gap before it.
-    void AddRight(TUnk7F18BD34 *a_pElement);
+    void AddRight(T2GUIElement *a_pElement);
 
-    TUnk7F18BD34 m_oTimeArea; // 0x54
+    T2GUIElement m_oTimeArea; // 0x54
     TUnk7F071B74 m_oText;     // 0xA8
     TUnk7F071B74 m_oTime;     // 0x21C
     TWCHAR m_awTime[10];      // 0x390
@@ -27,7 +27,7 @@ public:
 
 // The secret places that open a bonus level (0x8EC bytes). Code in
 // game/Unk7F05BB40.cpp.
-class TUnk7F05BF0C : public TUnk7F18BD34 {
+class TUnk7F05BF0C : public T2GUIElement {
 public:
     enum {
         NUM_PLACES = 4
@@ -38,7 +38,7 @@ public:
 
     void Init();
     void ShowLevel(TINT a_iLevel);
-    void AddRight(TUnk7F18BD34 *a_pElement);
+    void AddRight(T2GUIElement *a_pElement);
 
     T2Array<TUnk7F0703CC, NUM_PLACES> m_aPlaces; // 0x54
     TUnk7F071B74 m_oText1;              // 0x604
@@ -46,7 +46,7 @@ public:
 };
 
 // The bonus levels (0x2750 bytes). Code in game/Unk7F05BB40.cpp.
-class TUnk7F05C2E8 : public TUnk7F18BD34 {
+class TUnk7F05C2E8 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 2,
@@ -73,33 +73,33 @@ public:
     TINT m_iRow;                                    // 0x54
     TINT m_iColumn;                                 // 0x58
     T2Array<TUnk7F05D300, NUM_TROPHIES> m_aTrophies; // 0x5C
-    TUnk7F008A70 m_oInput;                          // 0x1A9C
+    AInputHelper m_oInput;                          // 0x1A9C
     TUnk7F05BB40 m_oTime;                           // 0x1ABC
     TUnk7F05BF0C m_oPlaces;                         // 0x1E60
     TBOOL *m_pbCanPlay;                             // 0x274C: whether the selected level can be played
 };
 
 // The price of a costume (0x7F0 bytes). Code in game/Unk7F05DADC.cpp.
-class TUnk7F05DADC : public TUnk7F18BD34 {
+class TUnk7F05DADC : public T2GUIElement {
 public:
     TUnk7F05DADC();
     virtual ~TUnk7F05DADC();
 
     void Init();
     void ShowPrice(TINT a_iCount, const TCHAR *a_szPicture);
-    void AddRight(TUnk7F18BD34 *a_pElement);
+    void AddRight(T2GUIElement *a_pElement);
 
     TUnk7F0703CC m_oPicture;   // 0x54
     TUnk7F071B74 m_oText1;     // 0x1C0
     TUnk7F071B74 m_oCount;     // 0x334
     TUnk7F071B74 m_oText2;     // 0x4A8
     TUnk7F071B74 m_oText3;     // 0x61C
-    TUnk7F18BD34 m_oCountArea; // 0x790
+    T2GUIElement m_oCountArea; // 0x790
     TWCHAR m_awCount[5];      // 0x7E4
 };
 
 // The costumes. Code in game/Unk7F05DADC.cpp.
-class TUnk7F05DEE8 : public TUnk7F18BD34 {
+class TUnk7F05DEE8 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 2,
@@ -125,7 +125,7 @@ public:
     TINT m_iRow;                                    // 0x54
     TINT m_iColumn;                                 // 0x58
     T2Array<TUnk7F05D300, NUM_TROPHIES> m_aTrophies; // 0x5C
-    TUnk7F008A70 m_oInput;                          // 0x140C
+    AInputHelper m_oInput;                          // 0x140C
     TUnk7F071B74 m_oText;                           // 0x142C
     TUnk7F05DADC m_oPrice;                          // 0x15A0
 };

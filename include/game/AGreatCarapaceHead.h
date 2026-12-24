@@ -17,7 +17,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
 
@@ -25,7 +25,7 @@ public:
 
 private:
     AGreatCarapace *m_pOwner;   // 0x90
-    TUnk7F082750 *m_pCollision; // 0x94
+    ACollisionObject *m_pCollision; // 0x94
 };
 
 #endif

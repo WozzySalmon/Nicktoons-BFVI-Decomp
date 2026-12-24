@@ -39,10 +39,10 @@ void TUnk7F0701C0::Tick(TFLOAT a_fDeltaTime)
         if (IsFlag158(TUnk7F071B74::FLAG170_Scales))
             m_oScaling.Update(a_fDeltaTime);
     }
-    TUnk7F18D968::Tick(a_fDeltaTime);
+    T2GUIPolygon::Tick(a_fDeltaTime);
 }
 
-void TUnk7F0701C0::StartScaling(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement)
+void TUnk7F0701C0::StartScaling(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oScaling.Start(a_rcSettings, a_pElement);
 }

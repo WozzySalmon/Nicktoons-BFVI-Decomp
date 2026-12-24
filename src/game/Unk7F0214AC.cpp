@@ -4,12 +4,12 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
-#include "game/TUnk7F021D00.h"
+#include "game/ACheatManager.h"
 #include "game/TUnk7F10E30CEntry.h"
 
 // The codes on the pad: numbers in m_aiButtons, and what each does.
 struct PadCode {
-    TINT m_aiKeys[TUnk7F021D00::MAX_KEYS]; // 0x0
+    TINT m_aiKeys[ACheatManager::MAX_KEYS]; // 0x0
     TINT m_iNumKeys;                       // 0x28
     void (*m_fnRun)();                     // 0x2C
 };
@@ -22,7 +22,7 @@ extern const PadCode g_aPadCodes[5] = {
     { { 0, 4, 1, 4, 2, 2 }, 6, TUnk7F10E30CEntry::ToggleExtraAmmoSlot },
 };
 
-TUnk7F021D00::TUnk7F021D00()
+ACheatManager::ACheatManager()
     : m_iPos1(0), m_iPos2(0), m_bEnabled(TFALSE), m_bUnk60(TTRUE)
 {
     TUtil::MemSet(&m_abHeld, 0, sizeof(m_abHeld));
@@ -36,9 +36,9 @@ TUnk7F021D00::TUnk7F021D00()
     InitCheats();
 }
 
-TUnk7F021D00::~TUnk7F021D00() {}
+ACheatManager::~ACheatManager() {}
 
-void TUnk7F021D00::InitButtons()
+void ACheatManager::InitButtons()
 {
     m_aiButtons[0] = 0x10001;
     m_aiButtons[1] = 0x10003;
@@ -54,7 +54,7 @@ void TUnk7F021D00::InitButtons()
     }
 }
 
-void TUnk7F021D00::InitHoldButtons()
+void ACheatManager::InitHoldButtons()
 {
     m_aiHoldButtons[0] = 0x1000D;
     for (TINT i = 0; i < NUM_HOLD_BUTTONS; i++) {
@@ -63,7 +63,7 @@ void TUnk7F021D00::InitHoldButtons()
     }
 }
 
-void TUnk7F021D00::Enable(TBOOL a_bEnable, TBOOL a_bUnk)
+void ACheatManager::Enable(TBOOL a_bEnable, TBOOL a_bUnk)
 {
     if (!m_bEnabled && a_bEnable)
         Clear();
@@ -71,7 +71,7 @@ void TUnk7F021D00::Enable(TBOOL a_bEnable, TBOOL a_bUnk)
     m_bUnk60 = a_bUnk;
 }
 
-void TUnk7F021D00::Update()
+void ACheatManager::Update()
 {
     if (!m_bEnabled)
         return;
@@ -82,7 +82,7 @@ void TUnk7F021D00::Update()
     if (!UpdateHoldButtons())
         return;
 
-    TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     TBOOL bUnk = TFALSE;
     TBOOL bPressed = TFALSE;
     TINT iNumControllers = pInput->Unk7F00A198();
@@ -110,7 +110,7 @@ void TUnk7F021D00::Update()
     }
 }
 
-void TUnk7F021D00::CheckCodes(const T2Array<TINT, MAX_KEYS> &a_raiKeys, TINT a_iPos, TINT a_iController)
+void ACheatManager::CheckCodes(const T2Array<TINT, MAX_KEYS> &a_raiKeys, TINT a_iPos, TINT a_iController)
 {
     TINT iNumCodes = 5;
     const PadCode *pCode = &g_aPadCodes[0];
@@ -129,16 +129,16 @@ void TUnk7F021D00::CheckCodes(const T2Array<TINT, MAX_KEYS> &a_raiKeys, TINT a_i
             iKey--;
         }
         if (bMatches) {
-            m_oController = *TUnk80135098::ms_pSingleton->Unk7F00A9FC(a_iController);
+            m_oController = *AInputManager2::ms_pSingleton->Unk7F00A9FC(a_iController);
             pCode->m_fnRun();
             Clear();
-            m_oController = TUnk80135098Controller();
+            m_oController = AInputDeviceHandle();
             return;
         }
     }
 }
 
-void TUnk7F021D00::Clear()
+void ACheatManager::Clear()
 {
     TUtil::MemSet(&m_aiKeys1, 0, sizeof(m_aiKeys1));
     TUtil::MemSet(&m_aiKeys2, 0, sizeof(m_aiKeys2));
@@ -146,9 +146,9 @@ void TUnk7F021D00::Clear()
     m_iPos2 = 0;
 }
 
-TBOOL TUnk7F021D00::UpdateHoldButtons()
+TBOOL ACheatManager::UpdateHoldButtons()
 {
-    TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     TBOOL bUnk = TFALSE;
     TINT iNumControllers = pInput->Unk7F00A198();
     for (TINT i = 0; i < iNumControllers; i++) {
@@ -167,7 +167,7 @@ TBOOL TUnk7F021D00::UpdateHoldButtons()
     return m_abHeld[0] || m_abHeld[1] || bUnk;
 }
 
-void TUnk7F021D00::InitCheats()
+void ACheatManager::InitCheats()
 {
     m_aCheats[0].m_uiCode = 0x49ED;
     m_aCheats[0].m_iText = 0x78;
@@ -193,7 +193,7 @@ void TUnk7F021D00::InitCheats()
         m_aCheats[i].m_bFound = TFALSE;
 }
 
-void TUnk7F021D00::SetFoundFlags(TINT a_iFlags)
+void ACheatManager::SetFoundFlags(TINT a_iFlags)
 {
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         TUINT32 uiFlag = 1 << i;
@@ -201,37 +201,37 @@ void TUnk7F021D00::SetFoundFlags(TINT a_iFlags)
     }
 }
 
-void TUnk7F021D00::SetFound(TINT a_iCheat, TBOOL a_bFound)
+void ACheatManager::SetFound(TINT a_iCheat, TBOOL a_bFound)
 {
     m_aCheats[a_iCheat].m_bFound = a_bFound;
 }
 
-void TUnk7F021D00::SetValue(TINT a_iCheat, TINT a_iValue)
+void ACheatManager::SetValue(TINT a_iCheat, TINT a_iValue)
 {
     Cheat &rCheat = m_aCheats[a_iCheat];
     if (rCheat.m_fnGet(a_iCheat) != a_iValue)
         rCheat.m_fnSet(a_iValue, a_iCheat);
 }
 
-TUINT32 TUnk7F021D00::GetCode(TINT a_iCheat)
+TUINT32 ACheatManager::GetCode(TINT a_iCheat)
 {
     return m_aCheats[a_iCheat].m_uiCode;
 }
 
-TINT TUnk7F021D00::GetText(TINT a_iCheat)
+TINT ACheatManager::GetText(TINT a_iCheat)
 {
     return m_aCheats[a_iCheat].m_iText;
 }
 
-TBOOL TUnk7F021D00::IsFound(TINT a_iCheat)
+TBOOL ACheatManager::IsFound(TINT a_iCheat)
 {
     return m_aCheats[a_iCheat].m_bFound;
 }
 
-TINT TUnk7F021D00::GetValue(TINT a_iCheat)
+TINT ACheatManager::GetValue(TINT a_iCheat)
 {
     return m_aCheats[a_iCheat].m_fnGet(a_iCheat);
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F021D00_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT ACheatManager_Stripped() { return -1.0f; }

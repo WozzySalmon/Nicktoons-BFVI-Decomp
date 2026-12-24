@@ -2,7 +2,7 @@
 // breaks.
 // A copy of the table of APropExplosionFilter is here too.
 #pragma implementation "APropExplosionFilter.h"
-#pragma implementation "TUnk80135554.h"
+#pragma implementation "AWaypointData.h"
 
 #include <new>
 #include "toshi/TTextureNames.h"
@@ -16,9 +16,9 @@
 #include "game/AEntityParams.h"
 #include "game/AAttackMessage.h"
 #include "game/TUnk7F166FE4.h"
-#include "game/TUnk80135530.h"
-#include "game/TUnk80135554.h"
-#include "game/TUnk8013559C.h"
+#include "game/AEntityHash.h"
+#include "game/AWaypointData.h"
+#include "game/APlatformManager.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
@@ -32,12 +32,12 @@ extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
 extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
-TUnk8013559C::TUnk8013559C()
+APlatformManager::APlatformManager()
 {
     lbl_8013559C = this;
 }
 
-TUnk8013559C::~TUnk8013559C()
+APlatformManager::~APlatformManager()
 {
     T2SList<Group>::Iterator it = m_oGroups.Begin();
     T2SList<Group>::Iterator itEnd = m_oGroups.End();
@@ -47,7 +47,7 @@ TUnk8013559C::~TUnk8013559C()
     lbl_8013559C = TNULL;
 }
 
-void TUnk8013559C::AddPlatform(APropPlatform *a_pPlatform, TUnk80135554Path *a_pPath)
+void APlatformManager::AddPlatform(APropPlatform *a_pPlatform, AWaypointDataPath *a_pPath)
 {
     T2SList<Group>::Iterator it = m_oGroups.Begin();
     T2SList<Group>::Iterator itEnd = m_oGroups.End();
@@ -63,7 +63,7 @@ void TUnk8013559C::AddPlatform(APropPlatform *a_pPlatform, TUnk80135554Path *a_p
     m_oGroups.PushBack(pGroup);
 }
 
-void TUnk8013559C::Update()
+void APlatformManager::Update()
 {
     T2SList<Group>::Iterator it = m_oGroups.Begin();
     T2SList<Group>::Iterator itEnd = m_oGroups.End();
@@ -238,7 +238,7 @@ void APropPlatform::DamageAround()
 {
     APropExplosionFilter oFilter(this);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++)
         Damage(pResults[i].m_pEntity);
 }
@@ -395,15 +395,15 @@ void APropPlatform::PlanForward(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT 
 {
     TVector4 vFrom = m_pPath->GetPoint(a_iFrom).m_pUnk08->m_vUnk30;
     TINT iNext;
-    TUnk80135554Point &rTo = m_pPath->GetPoint(a_iTo);
+    AWaypointDataPoint &rTo = m_pPath->GetPoint(a_iTo);
     a_rCurve.m_vStart = rTo.m_pUnk08->m_vUnk30;
-    TUnk80135554Point *pNext = GetNextPoint(a_iTo, TFALSE, rTo.IsMarked(), &iNext);
+    AWaypointDataPoint *pNext = GetNextPoint(a_iTo, TFALSE, rTo.IsMarked(), &iNext);
     a_rCurve.m_vEnd = pNext->m_pUnk08->m_vUnk30;
     a_piNext[0] = iNext;
     a_rCurve.m_vStartTangent = a_rCurve.m_vEnd - vFrom;
     a_rCurve.m_vStartTangent.Multiply(0.5f);
     TINT iAfter;
-    TUnk80135554Point *pAfter = GetNextPoint(iNext, TFALSE, pNext->IsMarked(), &iAfter);
+    AWaypointDataPoint *pAfter = GetNextPoint(iNext, TFALSE, pNext->IsMarked(), &iAfter);
     if (pAfter) {
         a_rCurve.m_vEndTangent = pAfter->m_pUnk08->m_vUnk30 - a_rCurve.m_vStart;
         a_piNext[1] = iAfter;
@@ -428,11 +428,11 @@ void APropPlatform::PlanReverse(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT 
     a_rCurve.m_vEndTangent.Multiply(0.5f);
 }
 
-TUnk80135554Point *APropPlatform::GetNextPoint(TINT a_iPoint, TBOOL a_bReverse, TBOOL a_bBranch, TINT *a_piNext)
+AWaypointDataPoint *APropPlatform::GetNextPoint(TINT a_iPoint, TBOOL a_bReverse, TBOOL a_bBranch, TINT *a_piNext)
 {
-    TUnk80135554Point &rPoint = m_pPath->GetPoint(a_iPoint);
-    TUnk80135554Point *pFirst = TNULL;
-    TUnk80135554Point *pSecond = TNULL;
+    AWaypointDataPoint &rPoint = m_pPath->GetPoint(a_iPoint);
+    AWaypointDataPoint *pFirst = TNULL;
+    AWaypointDataPoint *pSecond = TNULL;
     TINT iFirst = -1;
     TINT iSecond = -1;
     for (TINT i = 0; i < rPoint.m_iNumNext; i++) {
@@ -456,7 +456,7 @@ TUnk80135554Point *APropPlatform::GetNextPoint(TINT a_iPoint, TBOOL a_bReverse, 
 
 TBOOL APropPlatform::IsPathEnd(TINT a_iPoint, TBOOL a_bReverse)
 {
-    TUnk80135554Point &rPoint = m_pPath->GetPoint(a_iPoint);
+    AWaypointDataPoint &rPoint = m_pPath->GetPoint(a_iPoint);
     TINT iNumNext = 0;
     for (TINT i = 0; i < rPoint.m_iNumNext; i++) {
         if ((rPoint.m_pNext[i].m_iUnk02 & 1) ? !a_bReverse : a_bReverse)
@@ -501,7 +501,7 @@ TFLOAT APropPlatform::GetLongestDistance()
     for (TINT i = 0;; i++) {
         if (i >= m_pPath->m_iCount)
             break;
-        TUnk80135554Point &rPoint = m_pPath->GetPoint(i);
+        AWaypointDataPoint &rPoint = m_pPath->GetPoint(i);
         const TVector4 &rcPosition = rPoint.m_pUnk08->m_vUnk30;
         for (TINT j = 0; j < rPoint.m_iNumNext; j++) {
             if (rPoint.m_pNext[j].m_iUnk02 & 1) {
@@ -599,7 +599,7 @@ TFLOAT APlatformOscillator::Update(TFLOAT a_fDeltaTime)
     return 0.0f;
 }
 
-inline TUnk80135554Point *TUnk80135554Path::Unk7F126654(TINT a_iIndex)
+inline AWaypointDataPoint *AWaypointDataPath::Unk7F126654(TINT a_iIndex)
 {
     return &m_pPoints[a_iIndex];
 }

@@ -11,9 +11,9 @@ public:
     virtual ~TUnk7F067E14();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void SetElement(TUnk7F18BD34 *a_pElement);
+    void SetElement(T2GUIElement *a_pElement);
 
-    TUnk7F18BD34 *m_pElement; // 0x100: it is as wide as this
+    T2GUIElement *m_pElement; // 0x100: it is as wide as this
 };
 
 #endif

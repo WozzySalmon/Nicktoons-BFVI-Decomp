@@ -1,15 +1,15 @@
 // Unit 0x7F0C73AC-0x7F0C7868: makes a level's entities from its data file, a
-// few each frame (include/game/TUnk7F0C73AC.h).
+// few each frame (include/game/AEntityLoader.h).
 #include <new>
 #include "game/GameWorld.h"
-#include "game/TUnk7F0C73AC.h"
+#include "game/AEntityLoader.h"
 #include "game/AAssetStreaming.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TString8.h"
 
 
-TUnk7F0C73AC::TUnk7F0C73AC(const TCHAR *a_szPath)
+AEntityLoader::AEntityLoader(const TCHAR *a_szPath)
     : m_pUnk00(TNULL), m_pTRB04(TNULL), m_eState(STATE_Loading), m_pData(TNULL), m_iNumCreated(0)
 {
     m_pTRB04 = new TTRB();
@@ -21,13 +21,13 @@ TUnk7F0C73AC::TUnk7F0C73AC(const TCHAR *a_szPath)
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pUnk00);
 }
 
-TUnk7F0C73AC::~TUnk7F0C73AC()
+AEntityLoader::~AEntityLoader()
 {
     AAssetStreaming::ms_pSingleton->FreeJob(m_pUnk00);
     delete m_pTRB04;
 }
 
-TBOOL TUnk7F0C73AC::Update(TFLOAT a_fDeltaTime)
+TBOOL AEntityLoader::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_Loading:

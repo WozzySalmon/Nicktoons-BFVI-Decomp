@@ -8,7 +8,7 @@
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135554.h"
+#include "game/AWaypointData.h"
 
 void fn_7F0C2134(AAIHint *a_pHint, TINT a_iUnk) __asm__("fn_7F0C2134");
 

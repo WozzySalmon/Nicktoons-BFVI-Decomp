@@ -60,7 +60,7 @@ void TUnk7F01C094::Tick(TFLOAT a_fDeltaTime)
         m_fMemoryTimer += 5.8f;
     }
     m_fTextTimer += 0.25f;
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 // The linker left these functions out; only their constants are left of them.

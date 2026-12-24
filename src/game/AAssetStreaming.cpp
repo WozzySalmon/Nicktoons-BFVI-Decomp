@@ -45,7 +45,7 @@ AAssetStreaming::AAssetStreaming() : m_pCurrentJob(TNULL), m_pUnk408(TNULL), m_b
     for (i = 0; i < NUM_JOBS; i++)
         m_aFreeJobs[AMainThreadJob::TYPE_TRB].PushBack(new ATRBLoaderJob());
     for (i = 0; i < NUM_JOBS; i++)
-        m_aFreeJobs[AMainThreadJob::TYPE_KeyframeLibStream].PushBack(new TUnk7F006274());
+        m_aFreeJobs[AMainThreadJob::TYPE_KeyframeLibStream].PushBack(new AKeyLibLoaderJob());
 }
 
 AAssetStreaming::~AAssetStreaming()

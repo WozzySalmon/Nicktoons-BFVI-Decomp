@@ -1,12 +1,12 @@
-// Unit 0x7F18BC70-0x7F18C78C: the GUI elements (include/game/TUnk7F18BD34.h),
-// TUnk7F18BD34 in Nicktoons Unite!.
+// Unit 0x7F18BC70-0x7F18C78C: the GUI elements (include/game/T2GUIElement.h),
+// T2GUIElement in Nicktoons Unite!.
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk80135760.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUI.h"
+#include "game/T2GUIElement.h"
 
 // Set by the static initialiser and not used by any code. Perhaps a white
 // colour constant.
@@ -17,18 +17,18 @@ struct TUnk801363A8 {
 };
 const TUnk801363A8 lbl_801363A8(0xFFFFFFFF) __asm__("lbl_801363A8");
 
-TUnk7F18BD34Node::TUnk7F18BD34Node()
+T2GUIElementNode::T2GUIElementNode()
 {
     m_pNext = this;
     m_pPrev = this;
 }
 
-TUnk7F18BD34Node::~TUnk7F18BD34Node()
+T2GUIElementNode::~T2GUIElementNode()
 {
     Unlink();
 }
 
-void TUnk7F18BD34Node::LinkBefore(TUnk7F18BD34Node &a_rNode)
+void T2GUIElementNode::LinkBefore(T2GUIElementNode &a_rNode)
 {
     m_pNext = a_rNode.m_pNext;
     m_pPrev = &a_rNode;
@@ -36,7 +36,7 @@ void TUnk7F18BD34Node::LinkBefore(TUnk7F18BD34Node &a_rNode)
     m_pPrev->m_pNext = this;
 }
 
-void TUnk7F18BD34Node::LinkAfter(TUnk7F18BD34Node &a_rNode)
+void T2GUIElementNode::LinkAfter(T2GUIElementNode &a_rNode)
 {
     m_pNext = &a_rNode;
     m_pPrev = a_rNode.m_pPrev;
@@ -44,7 +44,7 @@ void TUnk7F18BD34Node::LinkAfter(TUnk7F18BD34Node &a_rNode)
     m_pPrev->m_pNext = this;
 }
 
-void TUnk7F18BD34Node::Unlink()
+void T2GUIElementNode::Unlink()
 {
     m_pNext->m_pPrev = m_pPrev;
     m_pPrev->m_pNext = m_pNext;
@@ -52,7 +52,7 @@ void TUnk7F18BD34Node::Unlink()
     m_pPrev = this;
 }
 
-TUnk7F18BD34::TUnk7F18BD34() : m_pParent(TNULL)
+T2GUIElement::T2GUIElement() : m_pParent(TNULL)
 {
     m_iAnchor = 4;
     m_iPivot = 4;
@@ -64,49 +64,49 @@ TUnk7F18BD34::TUnk7F18BD34() : m_pParent(TNULL)
     m_iUnk50 = -1;
 }
 
-TUnk7F18BD34::~TUnk7F18BD34()
+T2GUIElement::~T2GUIElement()
 {
 }
 
-void TUnk7F18BD34::AddChildHead(TUnk7F18BD34 *a_pChild)
+void T2GUIElement::AddChildHead(T2GUIElement *a_pChild)
 {
     a_pChild->Unlink();
     a_pChild->m_pParent = this;
     a_pChild->LinkAfter(m_oChildren);
 }
 
-void TUnk7F18BD34::AddChildTail(TUnk7F18BD34 *a_pChild)
+void T2GUIElement::AddChildTail(T2GUIElement *a_pChild)
 {
     a_pChild->Unlink();
     a_pChild->m_pParent = this;
     a_pChild->LinkBefore(m_oChildren);
 }
 
-TUnk7F18BD34 *TUnk7F18BD34::GetFirstChild()
+T2GUIElement *T2GUIElement::GetFirstChild()
 {
     if (m_oChildren.m_pPrev == &m_oChildren)
         return TNULL;
-    return (TUnk7F18BD34 *)m_oChildren.m_pPrev;
+    return (T2GUIElement *)m_oChildren.m_pPrev;
 }
 
-TUnk7F18BD34 *TUnk7F18BD34::GetNextChild(TUnk7F18BD34 *a_pChild)
+T2GUIElement *T2GUIElement::GetNextChild(T2GUIElement *a_pChild)
 {
     if (a_pChild->m_pPrev == &m_oChildren)
         return TNULL;
-    return (TUnk7F18BD34 *)a_pChild->m_pPrev;
+    return (T2GUIElement *)a_pChild->m_pPrev;
 }
 
-void TUnk7F18BD34::Tick(TFLOAT a_fDeltaTime)
+void T2GUIElement::Tick(TFLOAT a_fDeltaTime)
 {
-    TUnk7F18BD34 *pChild = GetFirstChild();
+    T2GUIElement *pChild = GetFirstChild();
     while (pChild) {
-        TUnk7F18BD34 *pNext = GetNextChild(pChild);
+        T2GUIElement *pNext = GetNextChild(pChild);
         pChild->Tick(a_fDeltaTime);
         pChild = pNext;
     }
 }
 
-void TUnk7F18BD34::PreRender()
+void T2GUIElement::PreRender()
 {
     TVector2 vecAnchorPos(0.0f, 0.0f);
     TVector2 vecPivotPos(0.0f, 0.0f);
@@ -182,9 +182,9 @@ void TUnk7F18BD34::PreRender()
     lbl_80135760->Unk7F18BAC4()->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
 }
 
-void TUnk7F18BD34::Render()
+void T2GUIElement::Render()
 {
-    TUnk7F18BD34 *pChild = GetFirstChild();
+    T2GUIElement *pChild = GetFirstChild();
     while (pChild) {
         if (pChild->IsVisible()) {
             pChild->PreRender();
@@ -197,31 +197,31 @@ void TUnk7F18BD34::Render()
         m_fnOnRender();
 }
 
-void TUnk7F18BD34::PostRender()
+void T2GUIElement::PostRender()
 {
     lbl_80135760->Unk7F18BAC4()->PopTransform();
 }
 
-void TUnk7F18BD34::SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fAngle)
+void T2GUIElement::SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fAngle)
 {
     m_oTransform.SetIdentity();
     m_oTransform.Rotate(a_fAngle);
     m_oTransform.SetTranslation(a_fX, a_fY);
 }
 
-void TUnk7F18BD34::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void T2GUIElement::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     a_rfWidth = m_fWidth;
     a_rfHeight = m_fHeight;
 }
 
-void TUnk7F18BD34::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUIElement::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fWidth = a_fWidth;
     m_fHeight = a_fHeight;
 }
 
-void TUnk7F18BD34::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
+void T2GUIElement::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -229,7 +229,7 @@ void TUnk7F18BD34::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
     a_rfY = fHeight * -0.5f;
 }
 
-void TUnk7F18BD34::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
+void T2GUIElement::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -237,7 +237,7 @@ void TUnk7F18BD34::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
     a_rfY = fHeight * 0.5f;
 }
 
-TBOOL TUnk7F18BD34::IsPointInside(const TFLOAT *a_pfPoint)
+TBOOL T2GUIElement::IsPointInside(const TFLOAT *a_pfPoint)
 {
     TFLOAT fMinX, fMinY;
     TFLOAT fMaxX, fMaxY;
@@ -255,7 +255,7 @@ TBOOL TUnk7F18BD34::IsPointInside(const TFLOAT *a_pfPoint)
 // Stand-ins for functions the linker left out (their constants are in
 // .rodata); Nicktoons Unite! still has the first, the transform from the
 // element's coordinates to the screen's.
-static TSTRIPPED TFLOAT TUnk7F18BD34_StrippedA(T2GUITransform &a_rTransform, TFLOAT a_fValue)
+static TSTRIPPED TFLOAT T2GUIElement_StrippedA(T2GUITransform &a_rTransform, TFLOAT a_fValue)
 {
     TFLOAT fResult = 0.0f;
     if (a_fValue != fResult)
@@ -264,12 +264,12 @@ static TSTRIPPED TFLOAT TUnk7F18BD34_StrippedA(T2GUITransform &a_rTransform, TFL
     return fResult;
 }
 
-static TSTRIPPED TFLOAT TUnk7F18BD34_StrippedB()
+static TSTRIPPED TFLOAT T2GUIElement_StrippedB()
 {
     return 0.5f;
 }
 
-void TUnk7F18BD34::SetFocus(TBOOL a_bFocused)
+void T2GUIElement::SetFocus(TBOOL a_bFocused)
 {
     if (a_bFocused == TTRUE)
         m_uiFlags |= FLAG_FOCUSED;
@@ -277,7 +277,7 @@ void TUnk7F18BD34::SetFocus(TBOOL a_bFocused)
         m_uiFlags &= ~FLAG_FOCUSED;
 }
 
-void TUnk7F18BD34::SetAlpha(TFLOAT a_fAlpha)
+void T2GUIElement::SetAlpha(TFLOAT a_fAlpha)
 {
     m_uiColour &= 0xFFFFFF00;
     m_uiColour |= (TUINT32)(a_fAlpha * 255.0f);

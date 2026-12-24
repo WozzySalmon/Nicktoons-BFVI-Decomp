@@ -7,7 +7,7 @@
 #include "game/AEnemySchedule.h"
 #include "game/APathfindingComponent.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/AEnemyManager.h"
 
 extern TScheduleTable<AEnemySchedule::NUM_SCHEDULES> s_aSchedules __asm__("lbl_800CD530");

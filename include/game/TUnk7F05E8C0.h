@@ -8,7 +8,7 @@
 
 // The code on the cheat screen, and the name of the cheat it is for (0x1258
 // bytes). Code in game/Unk7F05E8C0.cpp.
-class TUnk7F05E8C0 : public TUnk7F18BD34 {
+class TUnk7F05E8C0 : public T2GUIElement {
 public:
     enum {
         NUM_DIGITS = 5,

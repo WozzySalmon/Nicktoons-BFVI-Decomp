@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F158A78.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TModelAnimInterface.h"

@@ -35,7 +35,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual void PreRenderUpdate();
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
     // a_szDebris isn't used.
@@ -50,7 +50,7 @@ private:
     TINT m_iPart;                    // 0x90
     AGreatCarapace *m_pOwner;        // 0x94
     AEntityModelComponent *m_pModel; // 0x98
-    TUnk7F082750 *m_pCollision;      // 0x9C
+    ACollisionObject *m_pCollision;      // 0x9C
     TMatrix44 m_oRestMatrix;         // 0xA0: the last one while it didn't shake
     TINT m_iShake;                   // 0xE0: -1 for none
     TFLOAT m_fShakeAngle;            // 0xE4

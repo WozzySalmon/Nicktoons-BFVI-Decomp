@@ -10,9 +10,9 @@
 #include "game/APathfindingComponent.h"
 #include "game/AStaticCVars.h"
 #include "game/GameWorld.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80196104.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/THPTimer.h"
@@ -762,7 +762,7 @@ public:
 
     AAIMoveProbe *m_pMoveProbe;            // 0xA0
     APathfindingComponent *m_pPathfinding; // 0xA4
-    TUnk7F0BE9A4 *m_pMotor;                // 0xA8
+    AGndMotorComponent *m_pMotor;                // 0xA8
     TINT m_iUnkAC;                         // 0xAC: not set or read here
 };
 
@@ -789,7 +789,7 @@ inline AAINetworkProbeEntity::AAINetworkProbeEntity()
 {
     AInvisibleEntity::SetBBox(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
     m_pMoveProbe = new AAIMoveProbe(this);
-    m_pMotor = new TUnk7F0BE9A4(this);
+    m_pMotor = new AGndMotorComponent(this);
     m_pPathfinding = new APathfindingComponent(this, m_pMotor);
     LoadPlayerData();
 }
@@ -840,7 +840,7 @@ void AAINetwork::Unk7F150914()
     oNearby.m_ppNodes = new AAINode *[oNearby.m_iMaxNodes];
 
     AAINetworkGroundFilter oFilter;
-    TUnk7F07DB04 *pWorld = TUnk7F07DB04::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
 
     {
         T2SList<AAINode>::Iterator it = m_pNodes->Begin();

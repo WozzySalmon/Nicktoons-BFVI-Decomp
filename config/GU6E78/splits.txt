@@ -49,7 +49,7 @@ game/Unk7F00872C.cpp:
 game/Unk80043D30.cpp:
 	.rodata     start:0x80043D30 end:0x80043D40
 
-game/TUnk7F008A70.cpp:
+game/AInputHelper.cpp:
 	.vmtext     start:0x7F008A70 end:0x7F00976C
 	.rodata     start:0x80043D40 end:0x80043D70
 
@@ -61,7 +61,7 @@ game/TUnk7F009968.cpp:
 	.vmtext     start:0x7F009968 end:0x7F009D30
 	.rodata     start:0x80043D7C end:0x80043D88
 
-game/TUnk80135098.cpp:
+game/AInputManager2.cpp:
 	.vmtext     start:0x7F009D30 end:0x7F00A754
 	.ctors      start:0x7F1EB228 end:0x7F1EB22C
 	.rodata     start:0x80043D88 end:0x80043DF8
@@ -72,7 +72,7 @@ game/Unk7F00A754.cpp:
 	.vmtext     start:0x7F00A754 end:0x7F00AB2C
 	.rodata     start:0x80043DF8 end:0x80043E10
 
-game/TUnk7F00AB2C.cpp:
+game/AInputMap.cpp:
 	.vmtext     start:0x7F00AB2C end:0x7F00B400
 	.rodata     start:0x80043E10 end:0x80043E38
 
@@ -80,7 +80,7 @@ game/Unk7F00B400.cpp:
 	.vmtext     start:0x7F00B400 end:0x7F00C870
 	.rodata     start:0x80043E38 end:0x80043E48
 
-game/TUnk7F00C870.cpp:
+game/AVibrationManager.cpp:
 	.vmtext     start:0x7F00C870 end:0x7F00D5F8
 	.rodata     start:0x80043E48 end:0x80043EA0
 	.data       start:0x8007C1D8 end:0x8007C2D8
@@ -270,7 +270,7 @@ game/AAnimationPose.cpp:
 	.rodata     start:0x800466C8 end:0x800466F8
 	.sdata      start:0x80135120 end:0x80135124
 
-game/TUnk7F024FD4.cpp:
+game/ABreakpointComponent.cpp:
 	.vmtext     start:0x7F024FD4 end:0x7F025234
 	.rodata     start:0x800466F8 end:0x80046720
 

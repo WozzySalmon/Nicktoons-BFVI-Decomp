@@ -6,7 +6,7 @@
 #include "game/AProjectileManager.h"
 #include "game/ALight.h"
 #include "game/TUnk7F090230.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "game/APickupManager.h"
 #include "game/AEnemyManager.h"
 #include "game/TUnk8013558C.h"

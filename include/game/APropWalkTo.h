@@ -4,8 +4,8 @@
 #include "game/APropTrigger.h"
 
 class APlayerEntity;
-struct TUnk80135554Path;
-struct TUnk80135554Point;
+struct AWaypointDataPath;
+struct AWaypointDataPoint;
 
 // A trigger that makes the players walk along paths (0x1D0 bytes). Code in
 // game/Unk7F130E24.cpp.
@@ -25,7 +25,7 @@ public:
     virtual void Trigger();
 
     // The point after a_iPoint on a character's path, or TNULL.
-    TUnk80135554Point *GetNextPoint(TINT a_iCharacter, TINT a_iPoint, TINT *a_piNext);
+    AWaypointDataPoint *GetNextPoint(TINT a_iCharacter, TINT a_iPoint, TINT *a_piNext);
     void FindPlayers();
     void Finish();
     // Works out how long a character needs to its next point.
@@ -41,7 +41,7 @@ public:
     TINT m_aiPoints[MAX_CHARACTERS];               // 0x16C
     TINT m_aiNextPoints[MAX_CHARACTERS];           // 0x17C
     TBOOL m_abDone[MAX_CHARACTERS];                // 0x18C
-    TUnk80135554Path *m_apPaths[MAX_CHARACTERS];   // 0x19C
+    AWaypointDataPath *m_apPaths[MAX_CHARACTERS];   // 0x19C
     TFLOAT m_afTimes[MAX_CHARACTERS];              // 0x1AC
     TFLOAT m_afTimesLeft[MAX_CHARACTERS];          // 0x1BC
     TBOOL m_bBlackOnTrigger;                       // 0x1CC

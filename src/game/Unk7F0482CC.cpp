@@ -6,11 +6,11 @@
 #include "game/T2GUIFont.h"
 #include "game/ABaseMenuState.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 // A stack of pages (0x36C bytes).
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
 // An unfinished screen for the things collected.
@@ -76,7 +76,7 @@ void ACollectiblesMenuState::OnInsertion()
     m_oPages.SetNumPages(2);
     m_oPages.GetPage(0)->AddChildTail(&m_oText1);
     m_oPages.GetPage(1)->AddChildTail(&m_oText2);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPages);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPages);
 }
 
 void ACollectiblesMenuState::OnRemoval()

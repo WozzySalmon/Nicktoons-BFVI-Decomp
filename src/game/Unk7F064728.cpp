@@ -7,12 +7,12 @@
 #include "game/ACheatsMenuState.h"
 #include "game/PoolBlocks.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F021D00.h"
+#include "game/ACheatManager.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F06E174.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TUtil.h"
 
@@ -70,25 +70,25 @@ void ACheatsMenuState::OnInsertion()
     const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oUnk2C.AddText(pText0, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(pText0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->IsFound(i) == 1) {
             TINT iTextId = lbl_801350EC->GetText(i);
             const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-            m_apItems[i] = m_oUnk2C.AddChoice(pText, TTRUE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk244, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+            m_apItems[i] = m_oUnk2C.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk244, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
             m_apItems[i]->AddValue(pText3, TTRUE);
             m_apItems[i]->AddValue(pText4, TTRUE);
             TINT iValue = GetChoice(lbl_801350EC->GetValue(i));
             m_apItems[i]->m_oValues.Choose(iValue);
         } else {
-            TUnk7F0683D0 *pItem = m_oUnk2C.AddButton(pText1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+            TUnk7F0683D0 *pItem = m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
             pItem->SetEnabled(TFALSE);
         }
     }
 
-    m_oUnk2C.AddButton(pText2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }

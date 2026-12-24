@@ -11,7 +11,7 @@
 class TUnk7F0909E0 : public ACollisionFunctor {
 public:
     TUnk7F0909E0() TSTRIPPED;
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 #ifdef TUNK7F0909E0_DEFINE_INLINES
     virtual ~TUnk7F0909E0();
 #else

@@ -5,7 +5,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F07A9E0.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
@@ -42,7 +42,7 @@ void TUnk7F07A9E0::Unk7F07AAEC(ABaseEntity *a_pOwner)
 
 void TUnk7F07A9E0::SetIcon(const TCHAR *a_szName)
 {
-    TUnk7F18D968 &rPicture = m_oPicture;
+    T2GUIPolygon &rPicture = m_oPicture;
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     rPicture.m_pMaterial = pSection->m_pMaterial;
     TVector2 *pUVs = rPicture.m_pUVs;
@@ -98,7 +98,7 @@ void TUnk7F07A9E0::UpdatePosition()
         Turn(iRegion);
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)pDisplay->m_iWidth;
     TFLOAT fScaleY = fHeight / (TFLOAT)pDisplay->m_iHeight;
     vScreen.x *= fScaleX;

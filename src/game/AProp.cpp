@@ -5,7 +5,7 @@
 #include "game/AModel.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TModelAnimInterface.h"
 #include "toshi/TSkeleton.h"
 
@@ -32,7 +32,7 @@ void AProp::Create()
 void AProp::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
-    TUnk7F0CB7D4::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C91C0(&m_szMesh, "Mesh");
     Unk7F0CBFA4();
     Unk7F0CC058();
@@ -42,7 +42,7 @@ void AProp::ProcessParams(AEntityParams *a_pProperties)
 
 void AProp::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
 }
 
 void AProp::Unk7F0CAB14(const TCHAR *a_szMesh)
@@ -59,7 +59,7 @@ void AProp::Unk7F0CAB14(const TCHAR *a_szMesh)
 void AProp::Unk7F0CAB64()
 {
     if (!GetCollisionObject()) {
-        m_pUnk138 = new TUnk7F082750(this, 1, -1);
+        m_pUnk138 = new ACollisionObject(this, 1, -1);
         TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
             TUnk7F081F48 *pInstance = new TUnk7F081F48();
@@ -68,7 +68,7 @@ void AProp::Unk7F0CAB64()
         } else {
             GetCollisionObject()->SetHalfSize(m_oVec50);
         }
-        m_pUnk138->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pUnk138->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
     m_iUnk60 = 0x200;
 }
@@ -163,6 +163,6 @@ static TFLOAT UnkStripped()
     return -1.0f;
 }
 
-inline TUnk7F082750 *AProp::GetCollisionObject() { return m_pUnk138; }
+inline ACollisionObject *AProp::GetCollisionObject() { return m_pUnk138; }
 inline const TCHAR *AProp::GetModelName() { return m_szMesh; }
 inline TINT AProp::Unk7F0C29B4() { return 0; }

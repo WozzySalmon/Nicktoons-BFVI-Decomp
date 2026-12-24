@@ -11,7 +11,7 @@
 #include "game/AProjectileManager.h"
 #include "game/ASamPeelerSuit.h"
 #include "game/TUnk7F090D4C.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F10E30CEntry.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");

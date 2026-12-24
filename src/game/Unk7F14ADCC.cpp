@@ -6,15 +6,15 @@
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
 #include "game/APropClimbable.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F14ADCC.h"
 
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 // TTRUE for an entity's collision object (a static or a moving one).
-static inline TBOOL IsEntityObject(const TUnk7F082750 *a_pObject)
+static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 {
     return a_pObject->m_iType == 1 || a_pObject->m_iType == 2;
 }
@@ -22,7 +22,7 @@ static inline TBOOL IsEntityObject(const TUnk7F082750 *a_pObject)
 // Skips the climbable props.
 class TUnk7F14B6D8 : public ACollisionFunctor {
 public:
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 };
 
 TUnk7F14ADCC::TUnk7F14ADCC()
@@ -57,7 +57,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
         return TFALSE;
     }
 
-    TUnk7F07DB04 *pWorld = TUnk7F07DB04::GetSingleton();
+    ACollisionManager2 *pWorld = ACollisionManager2::GetSingleton();
     const TVector4 &rcHalfSize = m_pOwner->GetCollisionObject()->GetHalfSize();
     TVector4 vStart = a_rcStart;
     TVector4 vGoal = a_rcGoal;
@@ -74,7 +74,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
 
     TUnk7F14B6D8 oFunctor;
     TFLOAT fStep;
-    TUnk7F082750 *pHit = pWorld->Unk7F07C420(vStart, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
+    ACollisionObject *pHit = pWorld->Unk7F07C420(vStart, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
                                              m_pOwner->GetCollisionObject(), &oFunctor, iFlags,
                                              m_pOwner->GetPathfinding()->GetEntity()->GetCollisionMask(), 0x27);
     if (pHit != TNULL) {
@@ -132,7 +132,7 @@ TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOA
         TVector4 vStart = a_rvGoal;
         vStart += vDirection * a_fDistance * 0.5f;
         vDirection.Negate3();
-        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, vDirection, a_fDistance,
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(vStart, vDirection, a_fDistance,
                                                                        pOwner->GetCollisionObject(), TNULL, 0, 2, 0x27);
         if (pHit != TNULL && Unk7F14B670(pHit->m_pOwner)) {
             a_rvGoal = vStart + vDirection * (a_fDistance + pOwner->GetCollisionObject()->GetHalfSize().x);
@@ -150,7 +150,7 @@ TBOOL Unk7F14B670(TObject *a_pObject)
     return bClimbable;
 }
 
-TBOOL TUnk7F14B6D8::HitIgnorableObject(TUnk7F082750 *a_pObject)
+TBOOL TUnk7F14B6D8::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     if (a_pObject != TNULL && a_pObject->m_pOwner->IsA(&APropClimbable::ms_oClass))
         return TTRUE;

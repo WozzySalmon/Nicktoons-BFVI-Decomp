@@ -8,7 +8,7 @@
 #include "game/TUnk7F0A7C60.h"
 #include "game/TUnk7F0A8F68.h"
 #include "game/TUnk7F0ADAC0.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TFile.h"
 #include "toshi/TMemory.h"
@@ -46,12 +46,12 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE
     ms_pSingleton = this;
     fn_8003295C();
 
-    TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextWidth = fWidth * 0.9f;
     m_oText.SetUnk50(0x40);
-    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oText.Hide();
     m_oText.SetAnchors(4, 4);
     pRoot->AddChildHead(&m_oText);
@@ -278,7 +278,7 @@ void SaveLoadSKU::OnCardRemoved()
 
 void SaveLoadSKU::SetTextVisible(TBOOL a_bVisible)
 {
-    m_oText.TUnk7F18BD34::SetVisible(a_bVisible);
+    m_oText.T2GUIElement::SetVisible(a_bVisible);
 }
 
 void SaveLoadSKU::SetTextTime(TFLOAT a_fTime)

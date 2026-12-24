@@ -43,7 +43,7 @@ TUnk7F0637FC::TUnk7F0637FC(TINT a_iFind, TINT a_iAnchor)
     TFLOAT afSize[2] = { 0.0f, 0.0f };
     m_pPicture->GetDimensions(afSize[0], afSize[1]);
     AddChildTail(m_pPicture);
-    TUnk7F18BD34::SetDimensions(afSize[0], afSize[1]);
+    T2GUIElement::SetDimensions(afSize[0], afSize[1]);
     SetAnchors(0, 0);
 }
 

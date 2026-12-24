@@ -35,16 +35,16 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F090D4C.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F0C73AC.h"
+#include "game/AEntityLoader.h"
 #include "game/TUnk80135084.h"
 #include "game/TUnk80135090.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk7F072E50.h"
 #include "game/TUnk801350BC.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80135554.h"
-#include "game/TUnk80135760.h"
+#include "game/AWaypointData.h"
+#include "game/T2GUI.h"
 #include "game/TUnk80196104.h"
 #include "game/TUnkStateMgr.h"
 
@@ -95,7 +95,7 @@ void ALoadLevelState::GetPath(const TCHAR *a_szName, TString8 &a_rOut)
     a_rOut.Format("data/%s/%s", m_strLevel.m_pBuffer, a_szName);
 }
 
-static inline TFLOAT GetAlpha(const TUnk7F18BD34 &a_rcElement)
+static inline TFLOAT GetAlpha(const T2GUIElement &a_rcElement)
 {
     return (a_rcElement.m_uiColour & 0xFF) * (1.0f / 255.0f);
 }
@@ -238,11 +238,11 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_WaitForSounds:
         if (TUnk7F013714::ms_pSingleton->IsLoaded() == TTRUE) {
-            TUnk80135224::ms_pSingleton->LoadLibrary(2);
-            TUnk80135224::ms_pSingleton->LoadLibrary(3);
-            TUnk80135224::ms_pSingleton->LoadLibrary(4);
+            AGUIManager::ms_pSingleton->LoadLibrary(2);
+            AGUIManager::ms_pSingleton->LoadLibrary(3);
+            AGUIManager::ms_pSingleton->LoadLibrary(4);
             if (lbl_801352C8->IsInBaseCamp())
-                TUnk80135224::ms_pSingleton->LoadLibrary(5);
+                AGUIManager::ms_pSingleton->LoadLibrary(5);
             SetState(STATE_WaitForLibraries);
         }
         break;
@@ -259,7 +259,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         TString8 strFolder("data/");
         strFolder += m_strLevel;
         strFolder += "/";
-        m_pEntities = new TUnk7F0C73AC(strFolder.GetBuffer());
+        m_pEntities = new AEntityLoader(strFolder.GetBuffer());
         SetState(STATE_CreateEntities);
         break;
     }
@@ -390,7 +390,7 @@ void ALoadLevelState::OnRemoval()
 {
     TUnk7F072E50::ms_pSingleton->m_bShown = TFALSE;
     lbl_80135134->Unk7F029DBC()->Unk7F029BF0(TFALSE);
-    lbl_80135134->Unk7F029DD0(TUnk80135134::CAMERA_Game);
+    lbl_80135134->Unk7F029DD0(ACameraManager::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         TUnkStateMgr::ms_pSingleton->PushState(pState);
@@ -452,10 +452,10 @@ void ALoadLevelState::LoadTerrain(TFLOAT a_fDeltaTime)
 void ALoadLevelState::LoadCameras(TFLOAT a_fDeltaTime)
 {
     TCHAR szPath[0x80];
-    AGameCamera *pCamera = (AGameCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game];
+    AGameCamera *pCamera = (AGameCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game];
     TStringManager::String8Format(szPath, sizeof(szPath), "Data/%s/Camera.trb", m_strLevel.GetBuffer());
     pCamera->Load(szPath);
-    AScriptedCamera *pScripted = (AScriptedCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Scripted];
+    AScriptedCamera *pScripted = (AScriptedCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted];
     TStringManager::String8Format(szPath, sizeof(szPath), "%s_cam.trb", m_strLevel.GetBuffer());
     pScripted->InitialiseActor(szPath);
     SetState(STATE_FindCollision);
@@ -474,7 +474,7 @@ void ALoadLevelState::UpdateNetwork(TFLOAT a_fDeltaTime)
             TString8 strPath("data/");
             strPath += m_strLevel;
             strPath += "/Waypoints.trb";
-            new TUnk80135554(strPath.GetBuffer());
+            new AWaypointData(strPath.GetBuffer());
             SetState(STATE_WaitForPaths);
         }
         break;
@@ -514,12 +514,12 @@ void ALoadLevelState::GetPictureName(TCHAR *a_szOut)
 
 void ALoadLevelState::CreateTexts()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
-    TUnk7F18BD34 *pRoot = TUnk80135224::ms_pSingleton->GetRootElement();
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetRootElement();
     TINT iName, iHint;
     GetTexts(iName, iHint);
     m_oName.SetAnchors(7, 7);
-    m_oName.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk7C);
+    m_oName.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk7C);
     m_oName.ResetColour();
     m_oName.SetAlpha(0.0f);
     if (iName != -1)
@@ -527,7 +527,7 @@ void ALoadLevelState::CreateTexts()
     m_oName.SetTransform(0.0f, -pData->m_fUnk770, 0.0f);
     pRoot->AddChildTail(&m_oName);
     m_oHint.SetAnchors(7, 1);
-    m_oHint.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk94);
+    m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk94);
     m_oHint.ResetColour();
     m_oHint.SetAlpha(0.0f);
     if (iHint != -1)
@@ -548,8 +548,8 @@ void ALoadLevelState::CreateModel()
     m_pModel->m_pUnk4C->SetOpacity(0.0f);
     m_pModel->m_uiUnk5C |= 0xC00;
     PlayAnimation("load");
-    TUnk80135134 *pCameras = lbl_80135134;
-    pCameras->Unk7F029DD0(TUnk80135134::CAMERA_Free);
+    ACameraManager *pCameras = lbl_80135134;
+    pCameras->Unk7F029DD0(ACameraManager::CAMERA_Free);
     pCameras->Unk7F029DBC()->Unk7F029BF0(TTRUE);
     pCameras->Unk7F029DBC()->LookAt(TVector4(-3.5f, -1.5f, -4.0f, 1.0f), TVector4(-2.0f, -1.5f, 0.0f, 1.0f));
     SetState(STATE_LoadModels);

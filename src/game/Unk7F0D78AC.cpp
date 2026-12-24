@@ -10,12 +10,12 @@
 #include "game/APropQuicksand.h"
 #include "game/ASandMonster.h"
 #include "game/ASandMonsterBehaviour.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AAttackMessage.h"
 #include "game/TUnk7F163804.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
@@ -453,7 +453,7 @@ void ASandMonster::InitJump()
     vStart.y -= 10.0f;
     TVector4 vGoal = GetPosition() + vDirection * 2.0f * fDistance;
     TFLOAT fRange = 10.0f;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vStart, TVector4::VEC_POSY, fRange, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(vStart, TVector4::VEC_POSY, fRange, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
     if (pHit && pHit->m_pOwner->IsA(&APropQuicksand::ms_oClass)) {
         m_bAttackFailed = TTRUE;
         return;
@@ -468,7 +468,7 @@ void ASandMonster::InitJump()
 void ASandMonster::HitGround(const TVector4 &a_rcPosition)
 {
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AEntityIOPacket oPacket(6, TNULL);
     AAttackMessage oHit(20, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {

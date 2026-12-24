@@ -4,7 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/TUnk7F0703CC.h"
 
-class TUnk7F079A98 : public TUnk7F18BD34 {
+class TUnk7F079A98 : public T2GUIElement {
 public:
     virtual ~TUnk7F079A98();
 

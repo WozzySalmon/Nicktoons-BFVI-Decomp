@@ -4,7 +4,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/APropTrigger.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80135554.h"
+#include "game/AWaypointData.h"
 #include "toshi/T2GlobalAllocator.h"
 
 extern T2GlobalAllocator lbl_80136388;
@@ -32,7 +32,7 @@ APropTrigger::~APropTrigger() {}
 void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
-    TUnk7F0CB7D4::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
     a_pProperties->Unk7F0C8E44(&m_fDelay, "Delay");
     m_iNumWaypoints = a_pProperties->m_iPairCount;
@@ -62,7 +62,7 @@ void APropTrigger::SetMessageID(TINT a_iMessageID)
     }
 }
 
-void APropTrigger::PostCreate() { TUnk7F0CB7D4::PostCreate(); }
+void APropTrigger::PostCreate() { ATriggerUtil::PostCreate(); }
 
 void APropTrigger::Trigger()
 {

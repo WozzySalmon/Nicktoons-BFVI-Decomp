@@ -11,8 +11,8 @@
 #include "game/APlayerEntity.h"
 #include "game/APlayerSchedule.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk80135580.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMath.h"
@@ -103,7 +103,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
         GetPlayer()->StartStatesForTask(a_eTask);
         break;
     case 16: {
-        TUnk7F0BE9A4 *pMotor = GetPlayer()->GetMotor();
+        AGndMotorComponent *pMotor = GetPlayer()->GetMotor();
         TVector4 vVelocity = GetPlayer()->GetRecoilVelocity();
         pMotor->Launch(vVelocity, GetPlayer()->GetRecoilTime(), 0.0f, TFALSE);
         AAISchedule::StartTask(16);

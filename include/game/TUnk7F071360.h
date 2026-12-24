@@ -6,7 +6,7 @@
 
 // A bar with a knob for a value from 0 to 1 (0x618 bytes). Code in
 // game/Unk7F071360.cpp.
-class TUnk7F071360 : public TUnk7F18BD34 {
+class TUnk7F071360 : public T2GUIElement {
 public:
     TUnk7F071360();
     virtual ~TUnk7F071360();

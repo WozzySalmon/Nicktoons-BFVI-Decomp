@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F070B68_H
 #define GAME_TUNK7F070B68_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F0677D4.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Array.h"
 
 // Up to four pages one of which is on the screen; the others slide in (0x36C
 // bytes). Code in game/Unk7F070B68.cpp.
-class TUnk7F070B68 : public TUnk7F18BD34 {
+class TUnk7F070B68 : public T2GUIElement {
 public:
     enum {
         MAX_PAGES = 4
@@ -21,8 +21,8 @@ public:
     };
 
     struct Page {
-        TUnk7F18BD34 m_oContent; // 0x0: what is on the page
-        TUnk7F18BD34 m_oFrame;   // 0x54: as large as the screen
+        T2GUIElement m_oContent; // 0x0: what is on the page
+        T2GUIElement m_oFrame;   // 0x54: as large as the screen
     };
 
     TUnk7F070B68();
@@ -32,7 +32,7 @@ public:
     void Init();
     void InitAnimation();
     void SetNumPages(TINT a_iNumPages);
-    TUnk7F18BD34 *GetPage(TINT a_iPage);
+    T2GUIElement *GetPage(TINT a_iPage);
     void UpdateInput(TFLOAT a_fDeltaTime);
     void ShowNext();
     void ShowPrevious();
@@ -46,7 +46,7 @@ public:
     TINT m_iState;                     // 0x2FC
     TFLOAT m_fUnk300;                  // 0x300
     TBOOL m_bClosed;                   // 0x304
-    TUnk7F008A70 m_oInput;             // 0x308
+    AInputHelper m_oInput;             // 0x308
     TUnk7F0677D4 m_oSlide;             // 0x328
 };
 

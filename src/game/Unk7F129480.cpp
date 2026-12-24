@@ -7,7 +7,7 @@
 #include "game/APropTriggerEnemyGroup.h"
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "game/AEnemyManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TUtil.h"

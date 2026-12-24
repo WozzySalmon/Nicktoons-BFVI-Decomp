@@ -1,4 +1,4 @@
-// Unit 0x7F07BFFC-0x7F07DE98: the collision world (include/game/TUnk7F07DB04.h),
+// Unit 0x7F07BFFC-0x7F07DE98: the collision world (include/game/ACollisionManager2.h),
 // the list of collision objects and the queries on it. Nicktoons Unite!'s is
 // game/Unk7F062D44.cpp.
 #include <new>
@@ -7,23 +7,23 @@
 #include "toshi/T2DList.h"
 #include "toshi/TStack.h"
 #include "game/TUnk7F081788.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 #include "game/ABaseEntity.h"
 #include "game/ACollisionFunctor.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 
 // A hit object that isn't solid: the functor hears of it once the nearest
 // solid hit is known.
 struct TUnk7F07DDACItem {
     TFLOAT m_fDistance;      // 0x0
-    TUnk7F082750 *m_pObject; // 0x4
+    ACollisionObject *m_pObject; // 0x4
 };
 
-TUnk7F07DB04::TUnk7F07DB04() {}
-TUnk7F07DB04::~TUnk7F07DB04() {}
+ACollisionManager2::ACollisionManager2() {}
+ACollisionManager2::~ACollisionManager2() {}
 
 // Whether a sphere touches a box.
 static TBOOL SphereVsAABB(const TVector4 &a_rcCentre, TFLOAT a_fRadius, const TVector4 &a_rcMin, const TVector4 &a_rcMax);
@@ -37,16 +37,16 @@ static TBOOL SphereVsAABB(const TVector4 &a_rcCentre, TFLOAT a_fRadius, const TV
 }
 
 // The first object a box touches.
-TUnk7F082750 *TUnk7F07DB04::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F082750 *a_pUnk,
+ACollisionObject *ACollisionManager2::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, ACollisionObject *a_pUnk,
                                         ACollisionFunctor *a_pFilter, TINT a_iUnk2, TINT a_iMask, TINT a_iUnk3)
 {
-    TUnk7F082750 *pObject;
+    ACollisionObject *pObject;
     TFLOAT fRadius = a_rcTo.Magnitude();
     if (!(a_iUnk2 & 2)) {
-        T2DList<TUnk7F082750>::Iterator it = m_oList.Begin();
-        T2DList<TUnk7F082750>::Iterator end = m_oList.End();
+        T2DList<ACollisionObject>::Iterator it = m_oList.Begin();
+        T2DList<ACollisionObject>::Iterator end = m_oList.End();
         for (; it != end; ++it) {
-            TUnk7F082750 *pNode = it;
+            ACollisionObject *pNode = it;
             pObject = pNode;
             if (a_pUnk == pObject)
                 continue;
@@ -66,7 +66,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4
     if ((a_iUnk2 & 1) == 0) {
         TFLOAT fRange = TMath::Max(a_rcTo.x, TMath::Max(a_rcTo.y, a_rcTo.z));
         TUINT32 uiCount;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(a_rcFrom, fRange, &uiCount, TNULL, 0, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(a_rcFrom, fRange, &uiCount, TNULL, 0, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_iUnk2 & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
@@ -89,13 +89,13 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C0D8(const TVector4 &a_rcFrom, const TVector4
     return TNULL;
 }
 
-TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+ACollisionObject *ACollisionManager2::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                                         TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fStepHeight, TFLOAT &a_rfStep,
-                                        TUnk7F082750 *a_pIgnore, ACollisionFunctor *a_pFunctor, TINT a_iFlags,
+                                        ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFunctor, TINT a_iFlags,
                                         TUINT32 a_uiMask, TINT a_iUnk)
 {
     TStack<TUnk7F07DDACItem, 64> oNonSolid(-1);
-    TUnk7F082750 *pResult = TNULL;
+    ACollisionObject *pResult = TNULL;
     TFLOAT fBest = a_rfDistance;
     a_rfStep = -2.0f;
     TFLOAT fRadius = a_rfDistance * 0.5f;
@@ -104,14 +104,14 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
     fRadius += a_rcHalfSize.Magnitude();
     if ((a_iFlags & 1) == 0) {
         TUINT32 uiCount;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fRadius, &uiCount, TNULL, 1, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fRadius, &uiCount, TNULL, 1, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
             if ((a_iFlags & 8) && (pEntity->GetFlags() & 8))
                 continue;
             if ((a_iFlags & 0x20) && (pEntity->GetFlags() & 0x10))
                 continue;
-            TUnk7F082750 *pObject = pEntity->GetCollisionObject();
+            ACollisionObject *pObject = pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -147,10 +147,10 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
         }
     }
     if (!(a_iFlags & 2)) {
-        T2DList<TUnk7F082750>::Iterator it = m_oList.Begin();
-        T2DList<TUnk7F082750>::Iterator end = m_oList.End();
+        T2DList<ACollisionObject>::Iterator it = m_oList.Begin();
+        T2DList<ACollisionObject>::Iterator end = m_oList.End();
         for (; it != end; ++it) {
-            TUnk7F082750 *pObject = it;
+            ACollisionObject *pObject = it;
             if (a_pIgnore == pObject)
                 continue;
             if (!SphereVsAABB(vCentre, fRadius, pObject->m_vMin, pObject->m_vMax))
@@ -198,24 +198,24 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C420(const TVector4 &a_rcFrom, const TVector4
     return pResult;
 }
 
-TUnk7F082750 *TUnk7F07DB04::Unk7F07C9F4(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                                        TUnk7F081930Items *a_pHits, TUnk7F082750 *a_pIgnore, ACollisionFunctor *a_pFilter,
+ACollisionObject *ACollisionManager2::Unk7F07C9F4(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                                        TUnk7F081930Items *a_pHits, ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter,
                                         TINT a_iUnk, TINT a_iMask, TINT a_iUnk2)
 {
     TFLOAT fInitial = a_rfDistance;
     TFLOAT fBest = fInitial;
-    TUnk7F082750 *pResult = TNULL;
+    ACollisionObject *pResult = TNULL;
     if ((a_iUnk & 1) == 0) {
         TFLOAT fHalf = fInitial * 0.5f;
         TVector4 vCentre = a_rcStart + a_rcDirection * fHalf;
         TUINT32 uiCount;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fHalf, &uiCount, TNULL, 0, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fHalf, &uiCount, TNULL, 0, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_iUnk & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
             if ((a_iUnk & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
                 continue;
-            TUnk7F082750 *pObject = pResults[i].m_pEntity->GetCollisionObject();
+            ACollisionObject *pObject = pResults[i].m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -244,10 +244,10 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C9F4(const TVector4 &a_rcStart, const TVector
         }
     }
     if (!(a_iUnk & 2)) {
-        T2DList<TUnk7F082750>::Iterator it = m_oList.Begin();
-        T2DList<TUnk7F082750>::Iterator end = m_oList.End();
+        T2DList<ACollisionObject>::Iterator it = m_oList.Begin();
+        T2DList<ACollisionObject>::Iterator end = m_oList.End();
         for (; it != end; ++it) {
-            TUnk7F082750 *pObject = it;
+            ACollisionObject *pObject = it;
             TFLOAT fNear, fFar;
             if (TMath::RayVsCircle3D(a_rcStart, a_rcDirection, pObject->m_vCenter, pObject->GetRadius(), fNear, fFar) <= 0)
                 continue;
@@ -275,7 +275,7 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07C9F4(const TVector4 &a_rcStart, const TVector
     return pResult;
 }
 
-TBOOL TUnk7F07DB04::Unk7F07CE90(TFLOAT &a_rfDistance, TUnk7F082750 *a_pIgnore, const TVector4 &a_rcStart, TVector4 &a_rvGround,
+TBOOL ACollisionManager2::Unk7F07CE90(TFLOAT &a_rfDistance, ACollisionObject *a_pIgnore, const TVector4 &a_rcStart, TVector4 &a_rvGround,
                                 TVector4 &a_rvNormal)
 {
     TFLOAT fInitial = a_rfDistance;
@@ -283,7 +283,7 @@ TBOOL TUnk7F07DB04::Unk7F07CE90(TFLOAT &a_rfDistance, TUnk7F082750 *a_pIgnore, c
         return TFALSE;
     {
         TUnk7F081930Items oHits;
-        TUnk7F082750 *pHit = GetSingleton()->Unk7F07C9F4(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 10,
+        ACollisionObject *pHit = GetSingleton()->Unk7F07C9F4(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 10,
                                                          -0xB1, 0x27);
         if (pHit && (TUINT)(pHit->m_iType - 1) <= 1 && a_rfDistance >= 0.0f) {
             a_rvGround = a_rcStart + TVector4::VEC_POSY * a_rfDistance;
@@ -294,7 +294,7 @@ TBOOL TUnk7F07DB04::Unk7F07CE90(TFLOAT &a_rfDistance, TUnk7F082750 *a_pIgnore, c
     a_rfDistance = fInitial;
     {
         TUnk7F081930Items oHits;
-        TUnk7F082750 *pHit = GetSingleton()->Unk7F07C9F4(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 1,
+        ACollisionObject *pHit = GetSingleton()->Unk7F07C9F4(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 1,
                                                          -0xB1, 0x27);
         if (pHit) {
             TUnk7F081930Items *pHits = &oHits;
@@ -312,25 +312,25 @@ TBOOL TUnk7F07DB04::Unk7F07CE90(TFLOAT &a_rfDistance, TUnk7F082750 *a_pIgnore, c
     return TFALSE;
 }
 
-TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                                        TUnk7F082750 *a_pIgnore, ACollisionFunctor *a_pFilter, TINT a_iUnk, TINT a_iMask,
+ACollisionObject *ACollisionManager2::Unk7F07D228(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                                        ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter, TINT a_iUnk, TINT a_iMask,
                                         TINT a_iUnk2)
 {
     if (a_rfDistance <= 0.0f)
         return TNULL;
     TFLOAT fBest = a_rfDistance;
-    TUnk7F082750 *pResult = TNULL;
+    ACollisionObject *pResult = TNULL;
     if ((a_iUnk & 1) == 0) {
         TFLOAT fHalf = fBest * 0.5f;
         TVector4 vCentre = a_rcStart + a_rcDirection * fHalf;
         TUINT32 uiCount;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fHalf, &uiCount, TNULL, 0, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fHalf, &uiCount, TNULL, 0, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_iUnk & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
             if ((a_iUnk & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
                 continue;
-            TUnk7F082750 *pObject = pResults[i].m_pEntity->GetCollisionObject();
+            ACollisionObject *pObject = pResults[i].m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TFLOAT fNear, fFar;
@@ -359,10 +359,10 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector
         }
     }
     if (!(a_iUnk & 2)) {
-        T2DList<TUnk7F082750>::Iterator it = m_oList.Begin();
-        T2DList<TUnk7F082750>::Iterator end = m_oList.End();
+        T2DList<ACollisionObject>::Iterator it = m_oList.Begin();
+        T2DList<ACollisionObject>::Iterator end = m_oList.End();
         for (; it != end; ++it) {
-            TUnk7F082750 *pObject = it;
+            ACollisionObject *pObject = it;
             TFLOAT fNear, fFar;
             if (TMath::RayVsCircle3D(a_rcStart, a_rcDirection, pObject->m_vCenter, pObject->GetRadius(), fNear, fFar) <= 0)
                 continue;
@@ -388,22 +388,22 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D228(const TVector4 &a_rcStart, const TVector
     return pResult;
 }
 
-TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+ACollisionObject *ACollisionManager2::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                                         TFLOAT &a_rfDistance, TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
-                                        ACollisionFunctor *a_pFunctor, TUnk7F082750 *a_pIgnore, TINT a_iMask, TINT a_iFlags,
+                                        ACollisionFunctor *a_pFunctor, ACollisionObject *a_pIgnore, TINT a_iMask, TINT a_iFlags,
                                         TUINT a_uiGroupMask)
 {
-    TUnk7F082750 *pResult = TNULL;
+    ACollisionObject *pResult = TNULL;
     TFLOAT fBest = a_rfDistance;
     TStack<TUnk7F07DDACItem, 64> oNonSolid(-1);
     TFLOAT fRadius = fBest * 0.5f;
     TVector4 vCentre = a_rcStart + a_rcDirection * fRadius;
     fRadius += a_fRadius;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fRadius, &uiCount, TNULL, 0, 500, 0, 1);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(vCentre, fRadius, &uiCount, TNULL, 0, 500, 0, 1);
     if ((a_iFlags & 1) == 0) {
         for (TUINT32 i = 0; i < uiCount; i++) {
-            TUnk7F082750 *pObject = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity->GetCollisionObject();
+            ACollisionObject *pObject = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -431,10 +431,10 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRad
         }
     }
     if (!(a_iFlags & 2)) {
-        T2DList<TUnk7F082750>::Iterator it = m_oList.Begin();
-        T2DList<TUnk7F082750>::Iterator end = m_oList.End();
+        T2DList<ACollisionObject>::Iterator it = m_oList.Begin();
+        T2DList<ACollisionObject>::Iterator end = m_oList.End();
         for (; it != end; ++it) {
-            TUnk7F082750 *pObject = it;
+            ACollisionObject *pObject = it;
             if (a_pIgnore == pObject)
                 continue;
             if (!SphereVsAABB(vCentre, fRadius, pObject->m_vMin, pObject->m_vMax))
@@ -472,20 +472,20 @@ TUnk7F082750 *TUnk7F07DB04::Unk7F07D674(const TVector4 &a_rcStart, TFLOAT a_fRad
     return pResult;
 }
 
-void TUnk7F07DB04::Unk7F07DB04(TUnk7F082750 *a_pUnk)
+void ACollisionManager2::Unk7F07DB04(ACollisionObject *a_pUnk)
 {
     m_oList.PushBack(a_pUnk);
 }
 
-void TUnk7F07DB04::Unk7F07DB28(TUnk7F07B414 *a_pHits, const TUnk7F07DB04BoxQuery *a_pQuery, TINT a_iUnk)
+void ACollisionManager2::Unk7F07DB28(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk)
 {
     const TVector4 &rcCentre = a_pQuery->m_vCentre;
     const TVector4 &rcExtents = a_pQuery->m_vExtents;
-    TUnk7F082750 *pObject;
+    ACollisionObject *pObject;
     TFLOAT fRadius = rcExtents.Magnitude();
     if (!(a_pQuery->m_iFlags & 2)) {
-        T2DList<TUnk7F082750>::Iterator it = m_oList.Begin();
-        T2DList<TUnk7F082750>::Iterator end = m_oList.End();
+        T2DList<ACollisionObject>::Iterator it = m_oList.Begin();
+        T2DList<ACollisionObject>::Iterator end = m_oList.End();
         for (; it != end; ++it) {
             pObject = it;
             if (a_pQuery->m_pIgnored == pObject)
@@ -502,7 +502,7 @@ void TUnk7F07DB04::Unk7F07DB28(TUnk7F07B414 *a_pHits, const TUnk7F07DB04BoxQuery
     }
     if ((a_pQuery->m_iFlags & 1) == 0) {
         TUINT32 uiCount;
-        TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(rcCentre, fRadius, &uiCount, a_pQuery->m_pUnk40, 0, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(rcCentre, fRadius, &uiCount, a_pQuery->m_pUnk40, 0, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_pQuery->m_iFlags & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
@@ -525,7 +525,7 @@ void TUnk7F07DB04::Unk7F07DB28(TUnk7F07B414 *a_pHits, const TUnk7F07DB04BoxQuery
 
 // The original constants end with an unread 0.0f and -1.0f, of a function the
 // linker removed.
-static TSTRIPPED void TUnk7F07DB04_Stripped(TFLOAT *a_pfOut)
+static TSTRIPPED void ACollisionManager2_Stripped(TFLOAT *a_pfOut)
 {
     a_pfOut[0] = 0.0f;
     a_pfOut[1] = -1.0f;

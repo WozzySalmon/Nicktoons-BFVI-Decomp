@@ -7,9 +7,9 @@
 #include "game/AConsoleVar.h"
 #include "game/TUnk7F14ADCC.h"
 #include "game/TUnk7F07B414.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionManager2.h"
+#include "game/AGndMotorComponent.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 
 // sqrtf.
@@ -192,7 +192,7 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
         return TFALSE;
 
     // The start has to be on the ground.
-    TUnk7F0BE9A4 *pMotor = GetPathfinding(m_pOwner)->GetMotor();
+    AGndMotorComponent *pMotor = GetPathfinding(m_pOwner)->GetMotor();
     if (!m_pOwner->GetPosition().IsEqual(a_vStart) || !pMotor->IsOnGround(g_fOnGroundTime)) {
         if (!IsValidPosition(a_vStart, m_pOwner->m_fUnk68 * 1.1917535f))
             return TFALSE;
@@ -302,9 +302,9 @@ TBOOL AAIJumpTrajectory::IsValidPosition(TVector4 &a_rvPosition, TFLOAT a_fHeigh
 
     TFLOAT fDistance = a_fHeight;
     a_rvPosition.y -= a_fHeight * 0.5f;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(a_rvPosition, TVector4::VEC_POSY, fDistance,
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(a_rvPosition, TVector4::VEC_POSY, fDistance,
                                                                    m_pOwner->GetCollisionObject(), TNULL, 0, -0xB1, 4);
-    if (TUnk7F0BE9A4::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
+    if (AGndMotorComponent::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
         a_rvPosition.y += fDistance;
         return TTRUE;
     }
@@ -317,7 +317,7 @@ TBOOL AAIJumpTrajectory::CheckJumpCollision(TFLOAT a_fTime)
     GetPosition(vPosition, a_fTime);
     vPosition.y -= m_pOwner->GetCollisionObject()->GetHalfSize().y;
 
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C0D8(
         vPosition, m_pOwner->GetCollisionObject()->GetHalfSize(), m_pOwner->GetCollisionObject(), TNULL, 2, m_pOwner->GetCollisionMask(), 0x27);
     if (pHit != TNULL && (!m_bUnk50 || !Unk7F14B670(pHit->m_pOwner))) {
         m_bActive = TFALSE;
@@ -354,12 +354,12 @@ TBOOL AAIJumpTrajectory::CheckFullJumpCollision(TUINT a_uiFlags, APathfindingCom
 
         vDirection /= fLength;
         TFLOAT fUnk;
-        TUnk7F082750 *pHit = fn_7F07BB60(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
+        ACollisionObject *pHit = fn_7F07BB60(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
                                          a_uiFlags, fUnk);
 
         // Only landing at the end of the jump on standable ground is fine.
         if (pHit != TNULL && (m_fTime < m_oTrajectory.m_fTotalTime * 0.98f || fDistance <= fLength * 0.5f ||
-                              !TUnk7F0BE9A4::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO))) {
+                              !AGndMotorComponent::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO))) {
             a_pObstruction->m_pObject = pHit;
             a_pObstruction->m_vNormal = vNormal;
             return TFALSE;
@@ -414,7 +414,7 @@ void AAIJumpTrajectory::Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner
     if (IsFlagSet(a_uiFlags, 8))
         iFlags |= 2;
 
-    TUnk7F07DB04BoxQuery oQuery;
+    ACollisionManager2BoxQuery oQuery;
     oQuery.m_pUnk40 = TNULL;
     oQuery.m_iUnk00 = 2;
     oQuery.m_vCentre = vCentre;
@@ -423,7 +423,7 @@ void AAIJumpTrajectory::Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner
     oQuery.m_iFlags = iFlags;
     oQuery.m_pIgnored = a_pOwner->GetCollisionObject();
     oQuery.m_iMask |= 4;
-    TUnk7F07DB04::GetSingleton()->Unk7F07DB28(a_pHits, &oQuery, 1);
+    ACollisionManager2::GetSingleton()->Unk7F07DB28(a_pHits, &oQuery, 1);
 }
 
 void AAIJumpTrajectory::Unk7F14D1D8(TBOOL a_bClear)

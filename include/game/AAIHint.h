@@ -5,7 +5,7 @@
 #include "game/AInvisibleEntity.h"
 #include "toshi/TString8.h"
 
-struct TUnk80135554Path;
+struct AWaypointDataPath;
 
 // A place that tells enemies or the companion what to do. Code in
 // game/Unk7F145D7C.cpp.
@@ -42,7 +42,7 @@ public:
 
     TUINT32 m_uiFlags;         // 0xA0
     TFLOAT m_fFaceAngle;       // 0xA4
-    TUnk80135554Path *m_pPath; // 0xA8
+    AWaypointDataPath *m_pPath; // 0xA8
     TString8 m_strAnimation;   // 0xAC
     TFLOAT m_fRepeatDelay;     // 0xB8
 };

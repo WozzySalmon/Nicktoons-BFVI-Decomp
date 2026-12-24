@@ -12,7 +12,7 @@
 #include "game/TUnk7F061548.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -77,7 +77,7 @@ static const DemolitionMedal s_aDemolitionMedals[] = {
 TUnk7F061548::TUnk7F061548(TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_oTable(NUM_ROWS, NUM_COLUMNS, 10.0f, 15.0f), m_iColumn(0), m_iRow(0)
 {
-    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     m_oTable.SetAnchors(1, 1);
     TFLOAT fOffset = 0.0f;
     CreateMedals();
@@ -152,14 +152,14 @@ void TUnk7F061548::Tick(TFLOAT a_fDeltaTime)
         TMath::NormaliseAngle(m_fTime);
         const TFLOAT fPulse = 0.05f;
         TFLOAT fScale = fPulse * (Unk7F1E8E0C(m_fTime) + 1.0f) + 1.0f;
-        TUnk7F18BD34 *pMedal = m_oTable.GetElement(m_iRow, m_iColumn);
+        T2GUIElement *pMedal = m_oTable.GetElement(m_iRow, m_iColumn);
         TFLOAT fX, fY;
         pMedal->m_oTransform.GetTranslation(fX, fY);
         pMedal->m_oTransform.SetIdentity();
         pMedal->m_oTransform.SetTranslation(fX, fY);
         pMedal->m_oTransform.Rotate(m_afAngles[m_iRow * NUM_COLUMNS + m_iColumn]);
         pMedal->m_oTransform.Scale(fScale, fScale);
-        TUnk7F18BD34::Tick(a_fDeltaTime);
+        T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
@@ -168,7 +168,7 @@ void TUnk7F061548::CreateMedals()
     TRandom oRandom;
     oRandom.SetSeed(0x6041980);
     TINT iMedal = 0;
-    TFLOAT fMaxAngle = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk850;
+    TFLOAT fMaxAngle = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk850;
     for (TINT i = 0; i < NUM_MEDALS; i++)
         m_afAngles[i] = oRandom.GetFloatMinMax(-fMaxAngle, fMaxAngle);
 
@@ -275,10 +275,10 @@ void TUnk7F061548::UpdateText()
 
 void TUnk7F061548::UpdateLook()
 {
-    TFLOAT fAlpha = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++) {
-            TUnk7F18BD34 *pMedal = m_oTable.GetElement(iRow, iColumn);
+            T2GUIElement *pMedal = m_oTable.GetElement(iRow, iColumn);
             pMedal->SetAlpha(fAlpha);
             TFLOAT fX, fY;
             pMedal->m_oTransform.GetTranslation(fX, fY);

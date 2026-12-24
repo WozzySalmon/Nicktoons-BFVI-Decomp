@@ -15,7 +15,7 @@
 #include "game/ARandom.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 
 TDEFINE_CLASS(AGreatCarapaceBack, ABaseEntity, 0x10000, 16);
@@ -57,7 +57,7 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
             break;
     }
     if (!m_pCollision) {
-        m_pCollision = new TUnk7F082750(this, 2, -1);
+        m_pCollision = new ACollisionObject(this, 2, -1);
         TUnk7F081788 *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
             TUnk7F081F48 *pMesh = new TUnk7F081F48();
@@ -66,7 +66,7 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());
         }
-        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
     m_iUnk60 = 0x200;
     m_pCollision->m_iUnk8C = -0xB1;

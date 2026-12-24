@@ -5,7 +5,7 @@
 #include "game/ADamnBirdEgg.h"
 #include "game/AEntityModelComponent.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/TMemory.h"
 
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");

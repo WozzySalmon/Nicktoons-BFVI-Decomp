@@ -9,9 +9,9 @@
 #include "game/AEntityParams.h"
 #include "game/APropStamper2.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
 TMatrix44 lbl_800CEA70(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 TMatrix44 lbl_800CEAB0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -82,7 +82,7 @@ void APropStamper2::PostCreate()
         GetCollisionObject()->m_iUnk8C = 0x103;
     else
         GetCollisionObject()->m_iUnk8C = 0;
-    GetCollisionObject()->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+    GetCollisionObject()->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     TMatrix44 oMatrix = GetTransform();
     oMatrix.SetTranslation3(0.0f, 0.0f, 0.0f);
     GetCollisionObject()->SetMatrix(oMatrix);
@@ -180,8 +180,8 @@ void APropStamper2::HitEntities()
         return;
     TFLOAT fRadius = GetHalfSize().Magnitude();
     TUINT32 uiCount = 0;
-    TUnk7F0C4B38Result *pResults =
-        TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetBasePosition(), fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetBasePosition(), fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if (!pEntity->GetCollisionObject())

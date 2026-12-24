@@ -2,11 +2,11 @@
 #define GAME_AENEMY_H
 
 #include "game/ACharEntity.h"
-#include "game/TUnk7F090298.h"
+#include "game/AShadow.h"
 
 class AEnemy;
 class APropTriggerEnemyGroup;
-struct TUnk80135554Path;
+struct AWaypointDataPath;
 
 // The base of the enemies (OpenToshi's; 0x1F0 bytes, abstract): the enemy
 // manager (AEnemyManager) makes and keeps them, and hands them out to the
@@ -151,7 +151,7 @@ public:
     // It fades out at a_fTime of a_fMaxTime.
     void SetTimeRatio(TFLOAT a_fTime, TFLOAT a_fMaxTime);
     TVector4 GetScaledHalfSize();
-    void SetPath(TUnk80135554Path *a_pPath, TINT a_iPoint);
+    void SetPath(AWaypointDataPath *a_pPath, TINT a_iPoint);
     // Where the current point of its path is, VEC_ZERO without one.
     TVector4 GetPathPoint();
     // Goes on to the next point.
@@ -173,11 +173,11 @@ public:
     TINT m_iNumPickups;                  // 0x1A4
     TFLOAT m_fActiveTime;                // 0x1A8
     APropTriggerEnemyGroup *m_pTrigger;  // 0x1AC
-    TUnk80135554Path *m_pPath;           // 0x1B0
+    AWaypointDataPath *m_pPath;           // 0x1B0
     TINT m_iPathStart;                   // 0x1B4
     TINT m_iPathPoint;                   // 0x1B8: -1 for none
     TBOOL m_bPathLoops;                  // 0x1BC
-    TUnk7F090298 m_oShadow;              // 0x1C0
+    AShadow m_oShadow;              // 0x1C0
 };
 
 inline TBOOL AEnemy::HasEnemyFlag(TUINT a_uiFlag) const { return (m_uiEnemyFlags & a_uiFlag) != 0; }

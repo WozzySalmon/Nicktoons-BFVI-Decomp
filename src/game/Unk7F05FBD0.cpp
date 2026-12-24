@@ -4,15 +4,15 @@
 #include "toshi/TMemory.h"
 #include "game/AApplication.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F021D00.h"
+#include "game/ACheatManager.h"
 #include "game/TUnk7F05FBD0.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 TUnk7F05FBD0::TUnk7F05FBD0()
-    : m_oBox(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374), m_bAccepted(TFALSE)
+    : m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_bAccepted(TFALSE)
 {
     Init();
     SetUnk50(4);
@@ -26,9 +26,9 @@ TUnk7F05FBD0::~TUnk7F05FBD0()
 
 void TUnk7F05FBD0::Init()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(0x71), TTRUE);
-    m_oTitle.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_oBox.SetDimensions(pData->m_vUnk6D4.x, pData->m_vUnk6D4.y);
     m_oTitle.SetAnchors(0, 0);
     m_oKeys.SetAnchors(0, 0);
@@ -39,13 +39,13 @@ void TUnk7F05FBD0::Init()
     m_oBox.m_oTransform.SetTranslation(pData->m_vUnk6C4.x, pData->m_vUnk6C4.y);
     m_oCode.m_oTransform.SetTranslation(pData->m_vUnk6CC.x, pData->m_vUnk6CC.y);
     TFLOAT fWidth, fHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);
     AddChildTail(&m_oTitle);
     AddChildTail(&m_oBox);
     AddChildTail(&m_oKeys);
     AddChildTail(&m_oCode);
-    TUnk80135098::ms_pSingleton->Unk7F00A374(9);
+    AInputManager2::ms_pSingleton->Unk7F00A374(9);
     m_oInput.Unk7F00976C(0x2D, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(0x2E, TFALSE, -1.0f);
     const TVector2 *pPositions = pData->m_avUnk724;
@@ -85,5 +85,5 @@ void TUnk7F05FBD0::Tick(TFLOAT a_fDeltaTime)
     } else {
         m_aPrompts[PROMPT_Accept].SetVisible(TFALSE);
     }
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }

@@ -56,7 +56,7 @@ private:
     TBOOL HasTextures(const TCHAR *a_szFile);
     TBOOL HasKeyLibrary(const TCHAR *a_szFile);
 
-    TUnk7F006274 *m_pKeyLibraryJob; // 0x0
+    AKeyLibLoaderJob *m_pKeyLibraryJob; // 0x0
     ATRBLoaderJob *m_pTRBJob;       // 0x4
     TINT m_iUnk8;                   // 0x8
     TUINT8 m_aUnkC[0x400];

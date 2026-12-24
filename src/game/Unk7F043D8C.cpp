@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/TUnk7F043D8C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 
 TUnk7F043D8C::TUnk7F043D8C(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext)
@@ -20,16 +20,16 @@ TUnk7F043D8C::~TUnk7F043D8C()
 
 void TUnk7F043D8C::PlayMovie(TINT a_iFlags)
 {
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     AMovieState::PlayMovie(a_iFlags | 8);
 }
 
 void TUnk7F043D8C::SetText(TINT a_iText)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(a_iText));
-    m_oText.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC);
-    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetUnk50(16);

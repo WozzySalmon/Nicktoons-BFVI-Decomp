@@ -13,15 +13,15 @@
 #include "game/AMoviePlayer.h"
 #include "game/ARenderer.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F022458.h"
+#include "game/AInstanceRenderer.h"
 #include "game/TUnk7F032FE4.h"
-#include "game/TUnk7F0C54F4.h"
-#include "game/TUnk7F18DC14.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/AEntityFactory.h"
+#include "game/T2GUIRectangle.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk7F072E50.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
@@ -37,7 +37,7 @@ extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 // In game/Unk7F024474.cpp: they do nothing.
 extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
-void fn_7F0907A8() __asm__("DrawAll__12TUnk7F090298");
+void fn_7F0907A8() __asm__("DrawAll__7AShadow");
 
 extern TINT lbl_80135128;            // the models drawn in this frame
 extern AModelInstance *lbl_80135130; // the one to draw later
@@ -124,7 +124,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
     if (bRenderMovie == TTRUE) {
         if (m_bUnk54 == TTRUE) {
             GetAppCamera();
-            TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
+            AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
             InitialiseViewPort();
             RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TFALSE);
             RenderGUI(TFALSE);
@@ -144,7 +144,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         }
 
         GetAppCamera();
-        TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
+        AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
         InitialiseViewPort();
 
         if (TUnk7F072E50::ms_pSingleton && TUnk7F072E50::ms_pSingleton->m_bShown) {
@@ -170,7 +170,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         RenderGUI(TFALSE);
     } else if (m_bIsLoadingScreen == TTRUE) {
         GetAppCamera();
-        TUnk80135224::ms_pSingleton->ShowViewportLines(m_bUnk4C);
+        AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
         InitialiseViewPort();
         RenderLoadingScreen(a_fDeltaTime);
         RenderGUI(TFALSE);
@@ -246,14 +246,14 @@ TBOOL ARenderer::Create()
 
     CreateMainViewport();
     m_pViewportManager = new AXYZViewportManager();
-    new TUnk7F022458();
+    new AInstanceRenderer();
 
     TFLOAT fWidth;
     TFLOAT fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    m_pRectangle = new TUnk7F18DC14();
+    m_pRectangle = new T2GUIRectangle();
     m_pRectangle->Unk7F18DC94(fWidth, fHeight);
     TFLOAT fAlpha = 0.0f;
     m_pRectangle->SetColour(0xFF);
@@ -279,8 +279,8 @@ void ARenderer::Destroy()
 {
     if (m_pRectangle)
         delete m_pRectangle;
-    if (TUnk7F022458::ms_pSingleton)
-        delete TUnk7F022458::ms_pSingleton;
+    if (AInstanceRenderer::ms_pSingleton)
+        delete AInstanceRenderer::ms_pSingleton;
     if (m_pViewportManager)
         delete m_pViewportManager;
     m_pViewportManager = TNULL;
@@ -360,8 +360,8 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 {
     if (g_oTheApp.m_bRenderWorld) {
         lbl_80135128 = 0;
-        if (IsCreated(TUnk7F0C54F4::ms_pSingleton))
-            TUnk7F0C54F4::ms_pSingleton->Unk7F0C5674();
+        if (IsCreated(AEntityFactory::ms_pSingleton))
+            AEntityFactory::ms_pSingleton->Unk7F0C5674();
         if (IsCreated(AMaterialManager::ms_pSingleton)) {
             AMaterialManager::ms_pSingleton->SetTime(a_fDeltaTime, TKernelInterface::GetSingleton()->m_uiNumFrames);
         }
@@ -373,8 +373,8 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
         fn_7F0907A8();
         if (IsCreated(lbl_801352EC))
             lbl_801352EC->Render();
-        if (TUnk7F022458::ms_pSingleton)
-            TUnk7F022458::ms_pSingleton->Render();
+        if (AInstanceRenderer::ms_pSingleton)
+            AInstanceRenderer::ms_pSingleton->Render();
         if (IsCreated(TUnk7F032FE4::ms_pSingleton))
             TUnk7F032FE4::ms_pSingleton->Render();
         if (IsCreated(TParticleSystem::GetSingleton()))

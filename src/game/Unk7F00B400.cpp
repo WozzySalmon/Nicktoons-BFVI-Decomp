@@ -1,13 +1,13 @@
 // The buttons of the game's actions on the GameCube.
 #include <new>
-#include "game/TUnk7F00AB2C.h"
+#include "game/AInputMap.h"
 #include "toshi/TInputDeviceController.h"
 
-typedef TUnk7F00AB2C::Buttons Buttons;
-typedef TUnk7F00AB2C::ActionMap ActionMap;
-typedef TUnk7F00AB2C::ActionMap::Tree ActionTree;
-typedef TUnk7F00AB2C::TextMap TextMap;
-typedef TUnk7F00AB2C::TextMap::Tree TextTree;
+typedef AInputMap::Buttons Buttons;
+typedef AInputMap::ActionMap ActionMap;
+typedef AInputMap::ActionMap::Tree ActionTree;
+typedef AInputMap::TextMap TextMap;
+typedef AInputMap::TextMap::Tree TextTree;
 
 template <> void Buttons::PushBack(const TINT &a_rItem);
 template <> ActionTree::Iterator ActionTree::Insert(const ActionMap::Pair &a_rcValue);
@@ -16,7 +16,7 @@ template <> void Buttons::Clear();
 template <> TextTree::Iterator TextTree::Insert(const TextMap::Pair &a_rcValue);
 template <> TextMap::Iterator TextMap::Insert(const TINT &a_rcButton, const TINT &a_rcText);
 
-void TUnk7F00AB2C::CreateActions()
+void AInputMap::CreateActions()
 {
     Buttons oButtons;
 
@@ -233,7 +233,7 @@ void TUnk7F00AB2C::CreateActions()
     m_oActions9.Insert(1, oButtons);
 }
 
-void TUnk7F00AB2C::CreateTexts()
+void AInputMap::CreateTexts()
 {
     m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_UP, 429).GetNode();
     m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_RIGHT, 430).GetNode();

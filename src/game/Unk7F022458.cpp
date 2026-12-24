@@ -1,9 +1,9 @@
-// TUnk7F022458, which draws one model many times in a frame.
+// AInstanceRenderer, which draws one model many times in a frame.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AModelInstance.h"
 #include "game/AWorldMaterialHAL.h"
-#include "game/TUnk7F022458.h"
+#include "game/AInstanceRenderer.h"
 #include "toshi/TMaterial.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMesh.h"
@@ -13,9 +13,9 @@
 #include <string.h>
 
 
-TUnk7F022458 *TUnk7F022458::ms_pSingleton = TNULL;
+AInstanceRenderer *AInstanceRenderer::ms_pSingleton = TNULL;
 
-TUnk7F022458::TUnk7F022458() : m_iNumModels(0)
+AInstanceRenderer::AInstanceRenderer() : m_iNumModels(0)
 {
     ms_pSingleton = this;
     for (TINT i = 0; i < MAX_SMALL_BUFFERS; i++) {
@@ -34,7 +34,7 @@ TUnk7F022458::TUnk7F022458() : m_iNumModels(0)
     }
 }
 
-TUnk7F022458::~TUnk7F022458()
+AInstanceRenderer::~AInstanceRenderer()
 {
     ms_pSingleton = TNULL;
     for (TINT i = 0; i < m_iNumModels; i++) {
@@ -47,7 +47,7 @@ TUnk7F022458::~TUnk7F022458()
     }
 }
 
-TINT TUnk7F022458::AddModel(const TCHAR *a_szName)
+TINT AInstanceRenderer::AddModel(const TCHAR *a_szName)
 {
     TINT iModel = m_iNumModels;
     for (TINT i = 0; i < m_iNumModels; i++) {
@@ -71,7 +71,7 @@ TINT TUnk7F022458::AddModel(const TCHAR *a_szName)
     return iModel;
 }
 
-void TUnk7F022458::RemoveModel(TINT a_iModel)
+void AInstanceRenderer::RemoveModel(TINT a_iModel)
 {
     Model &rModel = m_aModels[a_iModel];
     if (--rModel.m_uiNumRefs == 0) {
@@ -88,7 +88,7 @@ void TUnk7F022458::RemoveModel(TINT a_iModel)
     }
 }
 
-void TUnk7F022458::Add(TINT a_iModel, const TMatrix44 *a_pTransform, const TVector4 *a_pPosition, TFLOAT a_fOpacity, TUINT32 a_uiColour)
+void AInstanceRenderer::Add(TINT a_iModel, const TMatrix44 *a_pTransform, const TVector4 *a_pPosition, TFLOAT a_fOpacity, TUINT32 a_uiColour)
 {
     Model &rModel = m_aModels[a_iModel];
     if (rModel.m_uiCount >= rModel.m_uiMaxCount) {
@@ -112,7 +112,7 @@ void TUnk7F022458::Add(TINT a_iModel, const TMatrix44 *a_pTransform, const TVect
     rModel.m_uiCount++;
 }
 
-void TUnk7F022458::Render()
+void AInstanceRenderer::Render()
 {
     for (TINT i = 0; i < m_iNumModels; i++) {
         if (m_aModels[i].m_uiCount != 0) {
@@ -122,7 +122,7 @@ void TUnk7F022458::Render()
     }
 }
 
-void TUnk7F022458::RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuffer, TINT a_iCount)
+void AInstanceRenderer::RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuffer, TINT a_iCount)
 {
     const TMatrix44 *pLast = TNULL;
     a_pInstance->Unk7F027010(TTRUE);
@@ -142,7 +142,7 @@ void TUnk7F022458::RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuffer, T
     }
 }
 
-TUnk7F022458::Buffer *TUnk7F022458::AllocateBuffer(TINT a_eType)
+AInstanceRenderer::Buffer *AInstanceRenderer::AllocateBuffer(TINT a_eType)
 {
     switch (a_eType) {
     case BUFFERTYPE_Small:
@@ -165,7 +165,7 @@ TUnk7F022458::Buffer *TUnk7F022458::AllocateBuffer(TINT a_eType)
     return TNULL;
 }
 
-void TUnk7F022458::FreeBuffer(Buffer *a_pBuffer)
+void AInstanceRenderer::FreeBuffer(Buffer *a_pBuffer)
 {
     for (TINT i = 0; i < MAX_BUFFERS; i++) {
         if (a_pBuffer == &m_aBuffers[i]) {
@@ -175,7 +175,7 @@ void TUnk7F022458::FreeBuffer(Buffer *a_pBuffer)
     }
 }
 
-void TUnk7F022458::SetMaterials(TINT a_iModel)
+void AInstanceRenderer::SetMaterials(TINT a_iModel)
 {
     TModel *pModel = m_aModels[a_iModel].m_pInstance->m_pUnk4C->m_pModelInstance->m_pModel;
     TINT iNumLODs = pModel->m_iNumLODs;
@@ -192,7 +192,7 @@ void TUnk7F022458::SetMaterials(TINT a_iModel)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its string is
 // left.
-static TSTRIPPED const TCHAR *TUnk7F022458_Stripped()
+static TSTRIPPED const TCHAR *AInstanceRenderer_Stripped()
 {
     return "ws_";
 }

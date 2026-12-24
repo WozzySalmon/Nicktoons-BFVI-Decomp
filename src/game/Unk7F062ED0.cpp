@@ -10,13 +10,13 @@
 #include "game/TUnk7F062698.h"
 #include "game/TUnk7F062ED0.h"
 #include "game/TUnk7F077878.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 // The texts of the message; the number has none.
 extern const TINT g_aiCostumeTexts[TUnk7F062ED0::NUM_TEXTS] = { 0x178, -1, 0x179, 0x17A };
 
 TUnk7F062ED0::TUnk7F062ED0()
-    : TUnk7F07347C(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374)
+    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374)
 {
 }
 
@@ -36,9 +36,9 @@ void TUnk7F062ED0::Show(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     AddToRow(ROW_First, &m_aTexts[0], TTRUE, 0.0f);
     AddToRow(ROW_First, &m_aTexts[1], TFALSE, 7.0f);
     AddToRow(ROW_First, &m_aTexts[2], TFALSE, 7.0f);
-    AddToRow(ROW_First, &m_aIcons[0], TFALSE, TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk888);
+    AddToRow(ROW_First, &m_aIcons[0], TFALSE, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk888);
     AddToRow(ROW_Second, &m_aTexts[3], TTRUE, 0.0f);
-    AddToRow(ROW_Second, &m_aIcons[1], TFALSE, TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk888);
+    AddToRow(ROW_Second, &m_aIcons[1], TFALSE, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk888);
     UpdateLayout();
 }
 
@@ -61,13 +61,13 @@ void TUnk7F062ED0::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     m_aIcons[1].Unk7F18DCA0(pSection, TTRUE);
     TFLOAT fWidth, fHeight;
     m_aIcons[1].GetDimensions(fWidth, fHeight);
-    m_aIcons[1].SetDimensions(fWidth * TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk880, fHeight * TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk880);
+    m_aIcons[1].SetDimensions(fWidth * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk880, fHeight * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk880);
     m_aTexts[1].GetDimensions(fWidth, fHeight);
-    m_aTexts[1].SetFixedSize(TTRUE, fWidth * TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk884, fHeight * TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk884);
-    m_aTexts[1].SetScale(TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk884);
+    m_aTexts[1].SetFixedSize(TTRUE, fWidth * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk884, fHeight * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk884);
+    m_aTexts[1].SetScale(AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk884);
 }
 
-void TUnk7F062ED0::AddToRow(TINT a_iRow, TUnk7F18BD34 *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap)
+void TUnk7F062ED0::AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap)
 {
     if (a_bFirst)
         m_aRows[a_iRow].SetDimensions(0.0f, 0.0f);
@@ -96,12 +96,12 @@ void TUnk7F062ED0::UpdateLayout()
         m_aRows[i].GetDimensions(afWidths[i], afHeights[i]);
     m_aRows[ROW_Both].SetDimensions(TMath::Max(afWidths[0], afWidths[1]), afHeights[0] + afHeights[1]);
 
-    const TUnk7F06B4D4Style &rStyle = TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580;
+    const TUnk7F06B4D4Style &rStyle = AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580;
     m_aRows[ROW_Both].GetDimensions(afWidths[0], afHeights[0]);
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(afWidths[1], afHeights[1]);
-    SetDimensions(afWidths[1] * TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk88C + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
-    SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk464);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(this);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(afWidths[1], afHeights[1]);
+    SetDimensions(afWidths[1] * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk88C + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
+    SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(this);
 }
 
 void TUnk7F062ED0::SetAlpha(TFLOAT a_fAlpha)

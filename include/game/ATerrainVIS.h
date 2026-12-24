@@ -4,7 +4,7 @@
 #include "game/AWorldVis.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/T2SList.h"
 #include "toshi/TManagedModel.h"
@@ -54,7 +54,7 @@ public:
     AWorldVis m_oWorldVis;                // 0x10
     TUnk7F081788 *m_pCollisionMeshes;     // 0x4C
     TUnk7F081F48 m_oCollisionInstance;    // 0x50
-    TUnk7F082750 m_oCollisionObject;      // 0xA0
+    ACollisionObject m_oCollisionObject;      // 0xA0
     TUINT8 m_uiFlags;                     // 0x170
     TBOOL m_bCreated;                     // 0x174
 };

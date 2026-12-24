@@ -3,7 +3,7 @@
 
 #include "game/ACharEntity.h"
 #include "game/AFXCompositionInstance.h"
-#include "game/TUnk7F090298.h"
+#include "game/AShadow.h"
 #include "game/TUnk80135580.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
@@ -340,7 +340,7 @@ public:
     TFLOAT m_fStateLength;       // 0x170: of the fidget or of using something
     TUINT m_uiButtons;           // 0x174
     ABaseEntity *m_pShell;       // 0x178: the shell it carries
-    TUnk7F090298 m_oShadow;      // 0x180
+    AShadow m_oShadow;      // 0x180
     TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its player, or TNULL
     ABaseEntity *m_pTarget;      // 0x1B4
     ABaseEntity *m_pUsable;      // 0x1B8: what it can use, or the catapult it is in

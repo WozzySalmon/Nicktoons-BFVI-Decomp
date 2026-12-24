@@ -5,8 +5,8 @@
 #include "game/APathfindingComponent.h"
 #include "game/ARockMonster.h"
 #include "game/ARockMonsterBehaviour.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 

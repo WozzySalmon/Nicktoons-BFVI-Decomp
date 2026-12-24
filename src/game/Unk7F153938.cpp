@@ -6,10 +6,10 @@
 #include "game/AAINetwork.h"
 #include "game/AStaticCVars.h"
 #include "game/GameWorld.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/ACollisionManager2.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TInputDeviceKeyboard.h"
 #include "toshi/TInputDeviceMouse.h"
@@ -21,7 +21,7 @@
 #include "toshi/TVector2.h"
 
 extern T2GlobalAllocator lbl_80136388;
-extern TUnk80135098 *lbl_80135098;
+extern AInputManager2 *lbl_80135098;
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
@@ -126,7 +126,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new Button(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk148);
+        m_apButtons[i] = new Button(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk148);
         m_apButtons[i]->SetEnabled(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((Button::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
@@ -136,7 +136,7 @@ void AAINetworkCreationState::CreateButtons()
         m_apButtons[i]->GetDimensions(fWidth, fHeight);
         fY += fHeight + 2.0f;
         fMaxWidth = TMath::Max(fMaxWidth, fWidth);
-        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_apButtons[i]);
+        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_apButtons[i]);
     }
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
         m_apButtons[i]->GetDimensions(fX, fY);
@@ -533,7 +533,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
 
     TFLOAT fDistance = 100.0f;
     TUnk7F081930Items oHits;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C9F4(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C9F4(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iType == 0) {
         a_rOut = vStart + vDirection * fDistance;
         if (m_bSnapToGrid)
@@ -678,9 +678,9 @@ void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
     // Onto the ground above, or else below.
     TVector4 vDirection = TVector4::VEC_POSY;
     TFLOAT fDistance = 5.0f;
-    if (!TUnk7F07DB04::GetSingleton()->Unk7F07D228(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
+    if (!ACollisionManager2::GetSingleton()->Unk7F07D228(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
         vDirection = TVector4::VEC_NEGY;
-        if (!TUnk7F07DB04::GetSingleton()->Unk7F07D228(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
+        if (!ACollisionManager2::GetSingleton()->Unk7F07D228(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
             return;
     }
     a_rPosition.Add(vDirection * fDistance);

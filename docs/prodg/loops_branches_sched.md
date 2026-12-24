@@ -1643,8 +1643,8 @@ fn_7F066A50 wait on this).
 takes both by reference. By value, with a ternary, or with `TMath::Max` the
 code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
 
-- **A loop's first test against a plain zero** (`lwz r0,count; cmpwi r0,0; ble`, with `li rI,0` only for the counter, where `for (i = 0; i < n; i++)` gives `cmpw rI,r0; bge`): the test is an inline function returning `TBOOL`: `for (TINT i = 0; IsValidFlags(i); i++)` (`TUnk7F0C54F4::Unk7F0C52E8`; found by the permuter).
-- **Only the product is reduced to a running sum in a loop** (`mullw` before the loop and `subis/addi` for `x * K1` at its end, but `x * K1 + z * K2` added again in each round): the sum's variable is changed afterwards (`iHash &= 0x1FF;`), so it isn't a "general induction variable". In one expression the whole sum is reduced (`TUnk80135530::GetCell`).
+- **A loop's first test against a plain zero** (`lwz r0,count; cmpwi r0,0; ble`, with `li rI,0` only for the counter, where `for (i = 0; i < n; i++)` gives `cmpw rI,r0; bge`): the test is an inline function returning `TBOOL`: `for (TINT i = 0; IsValidFlags(i); i++)` (`AEntityFactory::Unk7F0C52E8`; found by the permuter).
+- **Only the product is reduced to a running sum in a loop** (`mullw` before the loop and `subis/addi` for `x * K1` at its end, but `x * K1 + z * K2` added again in each round): the sum's variable is changed afterwards (`iHash &= 0x1FF;`), so it isn't a "general induction variable". In one expression the whole sum is reduced (`AEntityHash::GetCell`).
 - **`lis` of float constants moved far up, across calls, while their `lfs` stays at the use:** the constants are `const TFLOAT` locals. Literals in the call keep both together; plain `TFLOAT` locals take `f29`-`f31` (`Unk7F0C6230`: `const TFLOAT fMin = -1200.0f, fMax = 1200.0f;`).
 - **A register swap where a flag set before a `break` needs a higher priority:** the original has the same `bFlag = TTRUE; break;` in both arms of a nested `if (a) { if (b) {..} } else {..}`, merged after register allocation. `if (!a || b)` compiles to the same instructions but counts one use fewer (`FindGroundContact`, fn_7F0BF0B0).
 - **`fmr f1,fN` right after `fmr fN,f1` and a compare** (a value passed on although it is still in `f1`): an early return, `if (fDistance <= fMin) return 3;`, not `if (fDistance > fMin) { ... }` (`FlyToGoal`, fn_7F0C0E70).
@@ -1672,7 +1672,7 @@ code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
 - **Two copies of a tail shared, but the registers of two locals swapped:**
   write the tail in each branch (`if (x) { r = f(); if (r) g(); } else { r =
   h(); if (r) g(); }`) and let cross-jumping merge them
-  (`TUnk7F082750::Unk7F082BC4`).
+  (`ACollisionObject::Unk7F082BC4`).
 
 - **`li r3,0` as a block of its own at the end:** the result is kept in a
   variable (`TBOOL bResult; ... bResult = TFALSE; return bResult;`). `return

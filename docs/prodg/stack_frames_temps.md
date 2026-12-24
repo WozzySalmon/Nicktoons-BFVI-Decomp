@@ -533,7 +533,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 
 - **A braced list cleared with `memset` although all members are given:** the
   element is a struct, not an array of floats: a C++ struct's own name counts
-  as a member, so the list looks incomplete (`TUnk7F082750::Unk7F085BBC`). The
+  as a member, so the list looks incomplete (`ACollisionObject::Unk7F085BBC`). The
   list goes through a copy when its values come through a pointer.
 
 - **Order of the slots of one statement's temporaries:** they are free again

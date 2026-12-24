@@ -7,7 +7,7 @@
 #include "game/AEntityTouch.h"
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/AAttackMessage.h"
 

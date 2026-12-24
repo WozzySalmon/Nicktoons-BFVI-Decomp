@@ -2,8 +2,8 @@
 #define GAME_APICKUP_H
 
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F090298.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/AShadow.h"
+#include "game/ATriggerUtil.h"
 #include "game/TUnk7F0CFlags.h"
 
 class APlayerEntity;
@@ -12,7 +12,7 @@ class AEntityParams;
 // Something the players can pick up (OpenToshi's; 0x130 bytes): a model, a
 // shadow and a box; it flies to a player that comes near. Code in
 // game/Unk7F139C48.cpp.
-class APickup : public ABaseEntity, public TUnk7F0CB7D4 {
+class APickup : public ABaseEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -46,7 +46,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual AEntityModelComponent *GetModelComponent();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TUnk7F082750 *GetCollisionObject();
+    virtual ACollisionObject *GetCollisionObject();
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
 
@@ -108,10 +108,10 @@ public:
     TINT m_iSound;                 // 0xCC: a playing sound
     APlayerEntity *m_pPlayer;      // 0xD0: the one it flies to
     ABaseEntity *m_pIgnoredEntity; // 0xD4: what dropped it
-    TUnk7F082750 *m_pCollision;    // 0xD8
+    ACollisionObject *m_pCollision;    // 0xD8
     TFLOAT m_fSpeed;               // 0xDC
     TFLOAT m_fSearchTimer;         // 0xE0: until it looks for a player again
-    TINT m_iModel;                 // 0xE4: of TUnk7F022458
+    TINT m_iModel;                 // 0xE4: of AInstanceRenderer
     TFLOAT m_fDelay;               // 0xE8: until it can look for a player
     TUINT8 m_uiPickupType;         // 0xEC
     TUINT8 m_uiPlayer;             // 0xED: the index of m_pPlayer
@@ -119,7 +119,7 @@ public:
     TUINT8 m_uiRotationIndex;      // 0xEF
     TUINT8 m_uiPickupFlags;        // 0xF0
     TUINT8 m_aUnkF1[0xF];
-    TUnk7F090298 m_oShadow;        // 0x100
+    AShadow m_oShadow;        // 0x100
 };
 
 inline TBOOL APickup::IsThere() const

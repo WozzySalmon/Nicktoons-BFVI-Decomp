@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/TUnk7F0726C4.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 TUnk7F0726C4::TUnk7F0726C4()
 {
@@ -37,7 +37,7 @@ void TUnk7F0726C4::UpdateSize()
     TFLOAT fWidth2, fHeight2;
     m_oText2.GetDimensions(fWidth2, fHeight2);
     TFLOAT fWidth = TMath::Max(fWidth1, fWidth2);
-    TFLOAT fHeight = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk6B0 + 10.0f;
+    TFLOAT fHeight = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6B0 + 10.0f;
     SetDimensions(fWidth, fHeight);
 }
 

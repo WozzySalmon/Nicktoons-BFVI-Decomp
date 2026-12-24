@@ -10,8 +10,8 @@
 #include "game/TUnk7F086C1C.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
@@ -64,8 +64,8 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oUnk2C.AddText(pLocale->GetString(0x98), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pList = m_oUnk2C.AddList(TNULL, 4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk2A4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_oUnk2C.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pList = m_oUnk2C.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
         TINT iMovie = GetMovie(i);
@@ -82,7 +82,7 @@ void ACutSceneBrowserState::OnInsertion()
 
     m_pList->UpdateLayout();
     m_pList->m_oValues.Choose(0);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }

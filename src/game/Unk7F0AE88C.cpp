@@ -1,12 +1,12 @@
-// Unit 0x7F0AE88C-0x7F0AED7C: TUnk7F0AE88C, the subtitles of a voice or film
-// (include/game/TUnk7F0AED7C.h).
+// Unit 0x7F0AE88C-0x7F0AED7C: ASubtitle, the subtitles of a voice or film
+// (include/game/ASubtitleManager.h).
 #include <new>
 #include "game/T2GUIFontManager.h"
-#include "game/TUnk7F0AED7C.h"
-#include "game/TUnk80135760.h"
+#include "game/ASubtitleManager.h"
+#include "game/T2GUI.h"
 #include "toshi/TMemory.h"
 
-TUnk7F0AE88C::TUnk7F0AE88C()
+ASubtitle::ASubtitle()
 {
     m_fTime = 0.0f;
     m_fScale = 1.0f;
@@ -15,9 +15,9 @@ TUnk7F0AE88C::TUnk7F0AE88C()
     m_wszText = TNULL;
 }
 
-TUnk7F0AE88C::~TUnk7F0AE88C() {}
+ASubtitle::~ASubtitle() {}
 
-void TUnk7F0AE88C::Reset()
+void ASubtitle::Reset()
 {
     m_fTime = 0.0f;
     m_fScale = 1.0f;
@@ -28,7 +28,7 @@ void TUnk7F0AE88C::Reset()
     m_oText.RemoveSelf();
 }
 
-void TUnk7F0AE88C::Start(TUnk7F0AE88CData *a_pData)
+void ASubtitle::Start(ASubtitleSubHeader *a_pData)
 {
     Reset();
     m_pData = a_pData;
@@ -37,7 +37,7 @@ void TUnk7F0AE88C::Start(TUnk7F0AE88CData *a_pData)
     Show();
 }
 
-void TUnk7F0AE88C::SetLength(TFLOAT a_fLength)
+void ASubtitle::SetLength(TFLOAT a_fLength)
 {
     if (m_pData == TNULL)
         return;
@@ -45,7 +45,7 @@ void TUnk7F0AE88C::SetLength(TFLOAT a_fLength)
     m_fScale = a_fLength / ((TFLOAT)m_pData->m_aItems[iCount - 1].m_iEnd * 0.001f);
 }
 
-void TUnk7F0AE88C::SetTime(TFLOAT a_fTime)
+void ASubtitle::SetTime(TFLOAT a_fTime)
 {
     if (m_pData == TNULL)
         return;
@@ -61,7 +61,7 @@ void TUnk7F0AE88C::SetTime(TFLOAT a_fTime)
     if (iItem < m_pData->m_iCount) {
         m_iItem = iItem;
         m_fTime = a_fTime;
-        const TUnk7F0AE88CItem &rcItem = m_pData->m_aItems[iItem];
+        const ASubtitleLine &rcItem = m_pData->m_aItems[iItem];
         TFLOAT fStart = rcItem.m_iStart * m_fScale * 0.001f;
         TFLOAT fEnd = rcItem.m_iEnd * m_fScale * 0.001f;
         if (a_fTime >= fStart && a_fTime < fEnd)
@@ -76,20 +76,20 @@ void TUnk7F0AE88C::SetTime(TFLOAT a_fTime)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constants
 // are left.
-static TSTRIPPED TFLOAT TUnk7F0AE88C_Stripped(TINT a_iTime)
+static TSTRIPPED TFLOAT ASubtitle_Stripped(TINT a_iTime)
 {
     return a_iTime * 0.001f;
 }
 
-TBOOL TUnk7F0AE88C::Update(TFLOAT a_fDeltaTime)
+TBOOL ASubtitle::Update(TFLOAT a_fDeltaTime)
 {
     SetTime(m_fTime + a_fDeltaTime);
     return m_wszText != TNULL;
 }
 
-void TUnk7F0AE88C::Show()
+void ASubtitle::Show()
 {
-    TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     T2GUIFont *pFont = T2GUIFontManager::FindFont("Rekord_16");
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);

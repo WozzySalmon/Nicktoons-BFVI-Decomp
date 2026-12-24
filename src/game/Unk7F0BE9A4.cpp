@@ -1,5 +1,5 @@
 // Unit 0x7F0BE9A4-0x7F0C1DC4: the ground motor of the characters
-// (include/game/TUnk7F0BE9A4.h), from OpenToshi's AGndMotorComponent.
+// (include/game/AGndMotorComponent.h), from OpenToshi's AGndMotorComponent.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include <string.h>
@@ -10,9 +10,9 @@
 #include "game/AIMoveGoal.h"
 #include "game/APathfindingComponent.h"
 #include "game/APropPlatform.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
@@ -31,7 +31,7 @@ class EntityContactFunctor : public ACollisionFunctor {
 public:
     EntityContactFunctor(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) { m_szGroup[0] = '\0'; }
     virtual ~EntityContactFunctor() {}
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
         if (m_pTouched)
             m_pTouched->Add(a_pObject, TVector4::VEC_ZERO, "");
@@ -51,7 +51,7 @@ public:
         m_szGroup[0] = '\0';
     }
     virtual ~GroundProbeCollideFunctor2() {}
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
         if (m_pTouched)
             m_pTouched->Add(a_pObject, TVector4::VEC_ZERO, "");
@@ -86,7 +86,7 @@ public:
     TVector4 m_avTriangle[3]; // 0x50
 };
 
-TUnk7F0BE9A4::TUnk7F0BE9A4(ABaseEntity *a_pOwner)
+AGndMotorComponent::AGndMotorComponent(ABaseEntity *a_pOwner)
     : AEntityComponent(a_pOwner), m_vAcceleration(TVector4::VEC_ZERO), m_vVelocity(TVector4::VEC_ZERO), m_fSpeed(3.0f),
       m_fTerminalVelocity(20.0f), m_iState(STATE_InAir), m_fGroundDistance(0.0f), m_vGroundNormal(TVector4::VEC_NEGY),
       m_pGroundObject(TNULL), m_bHasReactionForce(TFALSE), m_fCurrentSpeed(0.0f), m_vFacing(TVector4::VEC_POSZ),
@@ -96,11 +96,11 @@ TUnk7F0BE9A4::TUnk7F0BE9A4(ABaseEntity *a_pOwner)
     m_pSurface = Unk7F086C60();
 }
 
-TUnk7F0BE9A4::~TUnk7F0BE9A4()
+AGndMotorComponent::~AGndMotorComponent()
 {
 }
 
-void TUnk7F0BE9A4::InitialiseData()
+void AGndMotorComponent::InitialiseData()
 {
     TString8 strPath("data/entities/GlobalData/AMovementComponentData.trb");
     sm_pTRB = new TTRB();
@@ -112,14 +112,14 @@ void TUnk7F0BE9A4::InitialiseData()
     sm_pData = (Data *)sm_pTRB->GetSymbolAddress("Main");
 }
 
-void TUnk7F0BE9A4::DeinitialiseData()
+void AGndMotorComponent::DeinitialiseData()
 {
     delete sm_pTRB;
     sm_pTRB = TNULL;
     sm_pData = TNULL;
 }
 
-void TUnk7F0BE9A4::ResetComponent()
+void AGndMotorComponent::ResetComponent()
 {
     m_vVelocity = TVector4::VEC_ZERO;
     m_fCurrentSpeed = 0.0f;
@@ -129,7 +129,7 @@ void TUnk7F0BE9A4::ResetComponent()
     m_fLastGroundVelocityY = 0.0f;
 }
 
-void TUnk7F0BE9A4::UpdateTouches(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateTouches(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fRange = 0.05f;
     TVector4 vPosition = GetEntity()->GetBasePosition();
@@ -137,13 +137,13 @@ void TUnk7F0BE9A4::UpdateTouches(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = fRange;
     EntityContactFunctor oFunctor(&m_oTouched);
     TFLOAT fStep;
-    TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
+    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->Unk7F07C420(
         vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(),
         &oFunctor, 2, GetEntity()->GetCollisionMask(), 0x27);
     if (pObject)
         m_oTouched.Add(pObject, vNormal, oFunctor.m_szGroup);
     fDistance = fRange;
-    pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
+    pObject = ACollisionManager2::GetSingleton()->Unk7F07C420(
         vPosition, GetEntity()->GetHalfSize(), TVector4::VEC_NEGY, fDistance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(),
         &oFunctor, 2, GetEntity()->GetCollisionMask(), 0x27);
     if (pObject)
@@ -151,12 +151,12 @@ void TUnk7F0BE9A4::UpdateTouches(TFLOAT a_fDeltaTime)
 }
 
 // Is it an entity's box?
-static inline TBOOL IsEntityObject(const TUnk7F082750 *a_pObject)
+static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 {
     return a_pObject->m_iType == 1 || a_pObject->m_iType == 2;
 }
 
-void TUnk7F0BE9A4::UpdateGroundContact(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateGroundContact(TFLOAT a_fDeltaTime)
 {
     GroundContactInfo oContact;
     oContact.m_iSurface = 0;
@@ -182,7 +182,7 @@ void TUnk7F0BE9A4::UpdateGroundContact(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F0BE9A4::GetClosestPointOnSegment2D(const TVector2 &a_rcStart, const TVector2 &a_rcEnd, const TVector2 &a_rcPoint,
+TBOOL AGndMotorComponent::GetClosestPointOnSegment2D(const TVector2 &a_rcStart, const TVector2 &a_rcEnd, const TVector2 &a_rcPoint,
                                                TVector2 &a_rvOut)
 {
     TVector2 vToPoint = a_rcPoint - a_rcStart;
@@ -204,7 +204,7 @@ TBOOL TUnk7F0BE9A4::GetClosestPointOnSegment2D(const TVector2 &a_rcStart, const 
     return TFALSE;
 }
 
-TBOOL TUnk7F0BE9A4::FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_pContact)
+TBOOL AGndMotorComponent::FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_pContact)
 {
     TVector4 vNormal;
     GroundProbeCollideFunctor2 oFunctor(&m_oTouched);
@@ -215,7 +215,7 @@ TBOOL TUnk7F0BE9A4::FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_
     vStart.y = vStart.y + vHalfSize.y - fHeight;
     vHalfSize.y = fHeight;
     TFLOAT fStep;
-    TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C420(
+    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->Unk7F07C420(
         vStart, vHalfSize, TVector4::VEC_POSY, a_fTolerance, vNormal, 0.0f, fStep, GetEntity()->GetCollisionObject(), &oFunctor, 0,
         GetEntity()->GetCollisionMask(), 4);
     if (pObject) {
@@ -257,12 +257,12 @@ TBOOL TUnk7F0BE9A4::FindGroundContact(TFLOAT a_fTolerance, GroundContactInfo *a_
     return TFALSE;
 }
 
-TBOOL TUnk7F0BE9A4::IsOnGround(TFLOAT a_fDistance)
+TBOOL AGndMotorComponent::IsOnGround(TFLOAT a_fDistance)
 {
     return m_iState != STATE_InAir && m_fGroundDistance < a_fDistance;
 }
 
-void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
 {
     GetEntity()->GetPathfinding()->GetObstruction().Reset();
     m_iMoveResult = 3;
@@ -325,7 +325,7 @@ void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
     TBOOL bOnEntity = TFALSE;
     TINT iMask = GetEntity()->GetCollisionMask();
     for (TINT i = 0; i < m_oTouched.Size(); i++) {
-        TUnk7F082750 *pObject = m_oTouched.m_aItems[i].m_pObject;
+        ACollisionObject *pObject = m_oTouched.m_aItems[i].m_pObject;
         if (IsEntityObject(pObject) == TTRUE) {
             ABaseEntity *pOwner = (ABaseEntity *)pObject->m_pOwner;
             if (pObject->IsInGroup(iMask) == TTRUE) {
@@ -379,7 +379,7 @@ void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
     TBOOL bPathfinding = GetEntity()->GetPathfinding()->IsEnabled();
     APathfindingComponent::Obstruction &rObstruction = GetEntity()->GetPathfinding()->GetObstruction();
     for (TINT i = 0; i < m_oTouched.Size(); i++) {
-        TUnk7F082750 *pObject = m_oTouched.GetArray()[i].m_pObject;
+        ACollisionObject *pObject = m_oTouched.GetArray()[i].m_pObject;
         const TVector4 &rNormal = m_oTouched.GetArray()[i].m_vNormal;
         if (IsEntityObject(pObject)) {
             ABaseEntity *pOwner = (ABaseEntity *)pObject->m_pOwner;
@@ -405,14 +405,14 @@ void TUnk7F0BE9A4::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
         ResolveAABBCollisions();
 }
 
-void TUnk7F0BE9A4::MoveTo(const TVector4 &a_rcPosition)
+void AGndMotorComponent::MoveTo(const TVector4 &a_rcPosition)
 {
     m_vDesiredFacing = a_rcPosition - GetEntity()->GetPosition();
     m_vDesiredFacing.NormaliseXZ();
     GetEntity()->SetPosition(a_rcPosition);
 }
 
-void TUnk7F0BE9A4::Tick(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::Tick(TFLOAT a_fDeltaTime)
 {
     m_oTouched.Clear();
     m_uiFlags &= ~FLAG_AtRest;
@@ -464,7 +464,7 @@ void TUnk7F0BE9A4::Tick(TFLOAT a_fDeltaTime)
     m_uiFlags &= ~FLAG_HasTurn;
 }
 
-void TUnk7F0BE9A4::UpdateAIFly(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateAIFly(TFLOAT a_fDeltaTime)
 {
     TUnk7F0C9FFC oTouched;
     TVector4 vNewPosition;
@@ -486,12 +486,12 @@ void TUnk7F0BE9A4::UpdateAIFly(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0BE9A4::UpdateAIWalk(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateAIWalk(TFLOAT a_fDeltaTime)
 {
     UpdateCharacterMovement(a_fDeltaTime);
 }
 
-void TUnk7F0BE9A4::UpdateAIJump(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateAIJump(TFLOAT a_fDeltaTime)
 {
     if (m_oJump.IsActive() && m_oJump.Update(a_fDeltaTime)) {
         TVector4 vPosition;
@@ -501,7 +501,7 @@ void TUnk7F0BE9A4::UpdateAIJump(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0BE9A4::UpdateAIClimb(TFLOAT a_fDeltaTime)
+void AGndMotorComponent::UpdateAIClimb(TFLOAT a_fDeltaTime)
 {
     TVector4 vPosition;
     TVector4 vVelocity = m_vVelocity;
@@ -521,7 +521,7 @@ void TUnk7F0BE9A4::UpdateAIClimb(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0BE9A4::StopImmediate()
+void AGndMotorComponent::StopImmediate()
 {
     if (!GetEntity()->GetPathfinding()->IsEnabled()) {
         m_vVelocity.x = 0.0f;
@@ -544,7 +544,7 @@ void TUnk7F0BE9A4::StopImmediate()
         break;
     }
 }
-TINT TUnk7F0BE9A4::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
+TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
     TVector4 vToGoal = a_rcGoal.GetGoal() - GetEntity()->GetPosition();
     vToGoal.w = 1.0f;
@@ -580,7 +580,7 @@ TINT TUnk7F0BE9A4::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
     return m_iMoveResult;
 }
 
-TINT TUnk7F0BE9A4::ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
+TINT AGndMotorComponent::ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
     if (!m_oClimb.Unk7F14AE58(a_rcGoal.m_vGoal)) {
         ABaseEntity *pEntity = GetEntity();
@@ -597,7 +597,7 @@ TINT TUnk7F0BE9A4::ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime
     return 0;
 }
 
-TINT TUnk7F0BE9A4::JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
+TINT AGndMotorComponent::JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
     if (!m_oJump.IsActive()) {
         TVector4 vGoal = a_rcGoal.GetGoal();
@@ -620,7 +620,7 @@ TINT TUnk7F0BE9A4::JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
     return 3;
 }
 
-TINT TUnk7F0BE9A4::FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
+TINT AGndMotorComponent::FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
     TVector4 vToGoal = a_rcGoal.GetGoal() - GetEntity()->GetPosition();
     vToGoal.w = 1.0f;
@@ -651,7 +651,7 @@ TINT TUnk7F0BE9A4::FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
     return 3;
 }
 
-TINT TUnk7F0BE9A4::MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType)
+TINT AGndMotorComponent::MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType)
 {
     m_iMoveType = a_eMoveType;
     m_fMoveDeltaTime = a_fDeltaTime;
@@ -670,18 +670,18 @@ TINT TUnk7F0BE9A4::MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime,
     return 0;
 }
 
-void TUnk7F0BE9A4::SetAcceleration(const TVector4 &a_rcValue)
+void AGndMotorComponent::SetAcceleration(const TVector4 &a_rcValue)
 {
     m_vAcceleration = a_rcValue;
 }
 
-void TUnk7F0BE9A4::SetVelocity(const TVector4 &a_rcVelocity)
+void AGndMotorComponent::SetVelocity(const TVector4 &a_rcVelocity)
 {
     m_vVelocity = a_rcVelocity;
     m_iState = STATE_InAir;
 }
 
-void TUnk7F0BE9A4::Launch(const TVector4 &a_rcVelocity, TFLOAT a_fTime, TFLOAT a_fDrag, TBOOL a_bFace)
+void AGndMotorComponent::Launch(const TVector4 &a_rcVelocity, TFLOAT a_fTime, TFLOAT a_fDrag, TBOOL a_bFace)
 {
     m_fLaunchDrag = a_fDrag;
     m_fLaunchTime = a_fTime;
@@ -692,14 +692,14 @@ void TUnk7F0BE9A4::Launch(const TVector4 &a_rcVelocity, TFLOAT a_fTime, TFLOAT a
     SetVelocity(a_rcVelocity);
 }
 
-TFLOAT TUnk7F0BE9A4::GetGravity()
+TFLOAT AGndMotorComponent::GetGravity()
 {
     if (IsFlagged(FLAG_CustomGravity) == TTRUE)
         return m_fCustomGravity;
     return sm_pData->m_fGravity;
 }
 
-const TVector4 &TUnk7F0BE9A4::GetTraction()
+const TVector4 &AGndMotorComponent::GetTraction()
 {
     if (IsFlagged(FLAG_CustomTraction) == TTRUE)
         return m_vCustomTraction;
@@ -708,7 +708,7 @@ const TVector4 &TUnk7F0BE9A4::GetTraction()
     return *sm_pData->m_pvAirTraction;
 }
 
-const TVector4 &TUnk7F0BE9A4::GetFriction()
+const TVector4 &AGndMotorComponent::GetFriction()
 {
     if (IsFlagged(FLAG_CustomFriction) == TTRUE)
         return m_vCustomFriction;
@@ -717,7 +717,7 @@ const TVector4 &TUnk7F0BE9A4::GetFriction()
     return *sm_pData->m_pvAirFriction;
 }
 
-void TUnk7F0BE9A4::ResolveAABBCollisions()
+void AGndMotorComponent::ResolveAABBCollisions()
 {
     static const TFLOAT s_aafAxes[3][4] __attribute__((aligned(16))) = {
         { 1.0f, 0.0f, 0.0f, 1.0f },
@@ -729,7 +729,7 @@ void TUnk7F0BE9A4::ResolveAABBCollisions()
     // touches. OpenToshi has this local here; its type and name are guesses.
     TVector4 vNormal;
     TVector4 vHalfSize = GetEntity()->GetHalfSize();
-    TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vPosition, vHalfSize, GetEntity()->GetCollisionObject(), TNULL, 2,
+    ACollisionObject *pObject = ACollisionManager2::GetSingleton()->Unk7F07C0D8(vPosition, vHalfSize, GetEntity()->GetCollisionObject(), TNULL, 2,
                                                                      GetEntity()->GetCollisionMask(), 0x27);
     if (pObject && pObject->IsAxisAligned() == TTRUE) {
         ABaseEntity *pOther = (ABaseEntity *)pObject->m_pOwner;
@@ -762,7 +762,7 @@ void TUnk7F0BE9A4::ResolveAABBCollisions()
             TVector4 vNewPosition = vCentre;
             const TVector4 &rHalfSize = GetEntity()->GetHalfSize();
             vNewPosition.y += rHalfSize.y;
-            if (!TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
+            if (!ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
                                                           GetEntity()->GetCollisionMask(), 4)) {
                 GetEntity()->SetPosition(vNewPosition);
                 m_iStuckCount = -1;
@@ -777,7 +777,7 @@ void TUnk7F0BE9A4::ResolveAABBCollisions()
     }
 }
 
-void TUnk7F0BE9A4::TryUnStick(TINT &a_riAttempt)
+void AGndMotorComponent::TryUnStick(TINT &a_riAttempt)
 {
     static const TFLOAT s_aafUnStickDirections[16][4] __attribute__((aligned(16))) = {
         { -1.0f, 0.0f, 0.0f, 1.0f },
@@ -812,7 +812,7 @@ void TUnk7F0BE9A4::TryUnStick(TINT &a_riAttempt)
                                              s_afUnStickDistances[iDistance];
     vNewPosition = vCentre;
     vNewPosition.y += rHalfSize.y;
-    if (!TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
+    if (!ACollisionManager2::GetSingleton()->Unk7F07C0D8(vCentre, rHalfSize, GetEntity()->GetCollisionObject(), TNULL, 0,
                                                   GetEntity()->GetCollisionMask(), 4)) {
         GetEntity()->SetPosition(vNewPosition);
         a_riAttempt = -1;
@@ -825,7 +825,7 @@ static inline TBOOL IsNotStandable(const ABaseEntity *a_pEntity)
     return (a_pEntity->GetFlags() & 0x8) || (a_pEntity->GetFlags() & 0x10) || a_pEntity->IsFlagged(0x20) || !a_pEntity->IsFlagged(0x4);
 }
 
-TBOOL TUnk7F0BE9A4::IsStandableCollisionObject(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal)
+TBOOL AGndMotorComponent::IsStandableCollisionObject(ACollisionObject *a_pObject, const TVector4 &a_rcNormal)
 {
     if (a_pObject) {
         if (a_pObject->m_iType == 0)
@@ -843,7 +843,7 @@ TBOOL TUnk7F0BE9A4::IsStandableCollisionObject(TUnk7F082750 *a_pObject, const TV
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F0BE9A4_Stripped()
+static TSTRIPPED TFLOAT AGndMotorComponent_Stripped()
 {
     return -1.0f;
 }

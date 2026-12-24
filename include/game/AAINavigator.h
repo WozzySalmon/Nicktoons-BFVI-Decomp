@@ -2,7 +2,7 @@
 #define GAME_AAINAVIGATOR_H
 
 #include "game/AIMoveGoal.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AEntityComponent.h"
 #include "toshi/TVector4.h"
 
@@ -100,7 +100,7 @@ private:
     AIMoveGoal_t m_SteerGoal;         // 0x50: the goal before AttemptSteer
     TINT m_eResult;                   // 0x80: RESULT
     AAIPathFinder *m_pPathFinder;     // 0x84
-    TUnk7F0BE9A4 *m_pMotor;           // 0x88
+    AGndMotorComponent *m_pMotor;           // 0x88
     TFLOAT m_fUnk8C;                  // 0x8C
     TUINT8 m_aUnk90[0x30];            // 0x90
     TFLOAT m_fSteerEndTime;           // 0xC0

@@ -8,7 +8,7 @@
 #include "toshi/TQuaternion.h"
 
 class AEnemy;
-struct TUnk80135554Path;
+struct AWaypointDataPath;
 
 // A trigger that brings in groups of enemies (0x230 bytes): those of the
 // AEnemyWrappers linked to it. When all are gone the next wave comes. Names
@@ -57,7 +57,7 @@ public:
         TPString8 m_strUnk34;      // 0x34
         TINT m_iUnk38;             // 0x38
         TINT m_eState;             // 0x3C
-        TUnk80135554Path *m_pPath; // 0x40
+        AWaypointDataPath *m_pPath; // 0x40
     };
 
     // An enemy in the level.

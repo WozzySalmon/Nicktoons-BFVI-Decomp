@@ -2,7 +2,7 @@
 #define GAME_AINGAMEPOPUPSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 
 // A menu that says "InGame Reward PopUp" (0x15EC bytes). Code in
 // game/Unk7F03ED30.cpp.
@@ -16,7 +16,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    TUnk7F008A70 m_oInput; // 0x15CC
+    AInputHelper m_oInput; // 0x15CC
 };
 
 #endif

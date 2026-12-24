@@ -2,9 +2,9 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F18DC14.h"
-#include "game/TUnk7F18DF4C.h"
-#include "game/TUnk80135224.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextBox.h"
+#include "game/AGUIManager.h"
 
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
@@ -35,14 +35,14 @@ TBOOL ATestState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ATestState::OnInsertion()
 {
-    TUnk7F18DC14 *pRectangle = new TUnk7F18DC14;
+    T2GUIRectangle *pRectangle = new T2GUIRectangle;
     pRectangle->Unk7F18DC94(100.0f, 100.0f);
     pRectangle->SetColour(0x00FF003F);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(pRectangle);
-    TUnk7F18DF4C *pText = new TUnk7F18DF4C;
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(pRectangle);
+    T2GUITextBox *pText = new T2GUITextBox;
     pText->SetFont(lbl_80135214, 300.0f);
     pText->SetText(TS16_LITERAL("\000N\000i\000c\000k\000t\000o\000o\000n\000s\0000\0006\000"));
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(pText);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(pText);
     AGameState::OnInsertion();
 }
 

@@ -6,8 +6,8 @@
 #include "game/AAIPath.h"
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/TMath.h"
 
 // An entity's path finding component (a helper in OpenToshi's file too).
@@ -129,8 +129,8 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         ABaseEntity *pObstruction = (ABaseEntity *)rObstruction.m_pObject->m_pOwner;
         const TVector4 &rvStart = vStart;
         TFLOAT fDistSq = (vGoal.x - rvStart.x) * (vGoal.x - rvStart.x) + (vGoal.z - rvStart.z) * (vGoal.z - rvStart.z);
-        TUnk7F0BE9A4 *pOurMotor = GetPathfinding(GetEntity())->GetMotor();
-        TUnk7F0BE9A4 *pTheirMotor = GetPathfinding(pObstruction)->GetMotor();
+        AGndMotorComponent *pOurMotor = GetPathfinding(GetEntity())->GetMotor();
+        AGndMotorComponent *pTheirMotor = GetPathfinding(pObstruction)->GetMotor();
 
         if (fDistSq > 4.0f) {
             iResult = pProbe->CheckGroundMove(vStart, vGoal, 0x12);

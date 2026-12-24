@@ -9,7 +9,7 @@
 #include "toshi/TVector4.h"
 
 class TTRB;
-struct TUnk80135554Path;
+struct AWaypointDataPath;
 
 // An enemy in one of the manager's lists (0x10 bytes).
 class AEnemyListNode : public T2DList<AEnemyListNode>::Node {
@@ -122,7 +122,7 @@ public:
     AEnemy *FindTimedOutEnemy(TINT a_iType);
     // Gives out an enemy; a_iSource: the ID of what it comes out of, or -1.
     AEnemy *CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iPickupType, TINT a_iNumPickups,
-                        TBOOL a_bUnk, TINT a_iSource, TUnk80135554Path *a_pPath, TINT a_iPathPoint);
+                        TBOOL a_bUnk, TINT a_iSource, AWaypointDataPath *a_pPath, TINT a_iPathPoint);
     void ReleaseEnemy(AEnemy *a_pEnemy);
     void ReleaseActiveEnemies(TINT a_iType);
     // a_pEnemy forgets its leader and its target.

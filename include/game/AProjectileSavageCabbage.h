@@ -4,7 +4,7 @@
 #include "game/AGenericProjectile.h"
 
 class AModelInstance;
-class TUnk7F082750;
+class ACollisionObject;
 
 class AProjectileSavageCabbage : public AGenericProjectile {
     TDECLARE_CLASS();
@@ -23,7 +23,7 @@ public:
     void UpdateModel();
     // Looks for the ground under it, and puts the shadow there.
     void UpdateShadow();
-    TBOOL PlaceShadow(TUnk7F082750 *a_pGround, TFLOAT a_fDistance);
+    TBOOL PlaceShadow(ACollisionObject *a_pGround, TFLOAT a_fDistance);
 
     TFLOAT m_fBlastRadius;     // 0x2E0
     AModelInstance *m_pModel;  // 0x2E4

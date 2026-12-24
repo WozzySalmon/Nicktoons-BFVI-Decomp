@@ -4,7 +4,7 @@
 #include "game/AArtMenuState.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F065C84.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "toshi/TMath.h"
 
 extern TUnk7F065C84 lbl_800CB640; // the picture behind the menu
@@ -26,7 +26,7 @@ TClass AArtMenuState::ms_oClass("AArtMenuState", &ABaseMenuState::ms_oClass, AAr
 
 AArtMenuState::AArtMenuState() : m_iPicture(1), m_bFirst(TTRUE), m_bPromptsHidden(TFALSE)
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A374(5);
+    AInputManager2::ms_pSingleton->Unk7F00A374(5);
     m_oInput.Unk7F00976C(0x25, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(0x26, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
@@ -51,7 +51,7 @@ void AArtMenuState::OnActivate()
     m_oUnk1604.SetAlpha(1.0f);
     ABaseMenuState::OnActivate();
     Unk7F044FA8(3, 7, fOffset, fOffset);
-    TUnk80135098::ms_pSingleton->Unk7F00A374(5);
+    AInputManager2::ms_pSingleton->Unk7F00A374(5);
     m_oUnk2C.RemoveSelf();
 }
 

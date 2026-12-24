@@ -7,8 +7,8 @@
 #include "game/ACollisionFunctor.h"
 #include "game/APathfindingComponent.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F0C9FFC.h"
 #include "toshi/TMath.h"
 
@@ -24,7 +24,7 @@ public:
     TUnk7F0CA710(TUnk7F0C9FFC *a_pTouched) : m_pTouched(a_pTouched) {}
     virtual ~TUnk7F0CA710() {}
 
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
         if (m_pTouched)
             m_pTouched->Add(a_pObject, TVector4::VEC_ZERO, TString8());
@@ -78,7 +78,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
 
     TUnk7F0CA710 oFunctor(a_pTouched);
     TFLOAT fStep;
-    if (!TUnk7F07DB04::GetSingleton()->Unk7F07C420(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
+    if (!ACollisionManager2::GetSingleton()->Unk7F07C420(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
                                    a_pEntity->GetCollisionObject(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
         Unk7F0CA7B4(a_pEntity, vEnd, a_rvPosition);
         return a_rcMove;
@@ -109,7 +109,7 @@ TVector4 fn_7F0C9AA0(ACharEntity *a_pEntity, const TVector4 &a_rcMove, TVector4 
     return TVector4::VEC_ZERO;
 }
 
-void TUnk7F0C9FFC::Add(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup)
+void TUnk7F0C9FFC::Add(ACollisionObject *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup)
 {
     if (Size() < GetMaxSize()) {
         for (TINT i = 0; i < Size(); i++) {
@@ -146,7 +146,7 @@ public:
         return TFALSE;
     }
     virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) { strcpy(m_szGroup, a_rcGroupName.m_pBuffer); }
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
         if (m_pTouched)
             m_pTouched->Add(a_pObject, TVector4::VEC_ZERO, TString8());
@@ -178,7 +178,7 @@ TBOOL fn_7F0CA0B8(ACharEntity *a_pEntity, const TVector4 &a_rcStart, TVector4 &a
         vDirection = vMove;
         vDirection.Divide(fLength);
         TFLOAT fStep;
-        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(a_rvPosition, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(a_rvPosition, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
                                                        a_pEntity->GetCollisionObject(), &oFunctor, 0, a_pEntity->GetCollisionMask(), 4);
         a_rvPosition.Add(vDirection * fDistance);
         if (!pHit)

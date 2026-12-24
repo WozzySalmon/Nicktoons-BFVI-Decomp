@@ -25,12 +25,12 @@
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AGndMotorComponent.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 
@@ -187,7 +187,7 @@ void ASavageCabbage::Create()
         TMatrix44 oLeavesMatrix = m_oMatrix;
         oLeavesMatrix.Unk7F2932B8(g_fPi);
         m_apLeaves[i]->SetMatrix(oLeavesMatrix);
-        TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_apLeaves[i]);
+        AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_apLeaves[i]);
     }
 
     m_pState = new AEntityStateComponent(this);
@@ -202,9 +202,9 @@ void ASavageCabbage::Create()
         pMeshes = m_apHeads[2]->m_pModelInstance->m_pUnk44->m_pCollision;
         m_apMeshes[2] = new TUnk7F081F48();
         m_apMeshes[2]->Init(pMeshes, m_apHeads[2]->m_pModelInstance->m_pUnk4C);
-        m_pCollision = new TUnk7F082750(this, 1, 0);
+        m_pCollision = new ACollisionObject(this, 1, 0);
         m_pCollision->SetHalfSize(s_avHeadSizes[0]);
-        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pCollision->m_iUnk8C = -0xB1;
         m_pCollision->m_pUnk84 = m_apMeshes[0];
     }
@@ -233,7 +233,7 @@ void ASavageCabbage::PostCreate()
         m_apTentacles[i] = new ASavageCabbageTentacle(this);
         m_apTentacles[i]->CreateTentacle(m_oTentacle.m_iSmallCount);
         m_apTentacles[i]->PostCreate();
-        TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_apTentacles[i]);
+        AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_apTentacles[i]);
     }
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_SavageCabbage, 5);
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_SavageCabbageOoze, 5);
@@ -839,7 +839,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
 inline void ASavageCabbage::HitAllAround(TFLOAT a_fRadius)
 {
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
     AEntityIOPacket oPacket;
     oPacket.m_iUnk0 = 6;
@@ -1224,7 +1224,7 @@ void ASavageCabbage::CheckVomitHits()
     vPosition.z = GetPosition().z;
     vPosition.y += 1.0f;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vPosition, m_cvVomitRadius.GetFloat(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(vPosition, m_cvVomitRadius.GetFloat(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     TFLOAT fTop = vPosition.y;
     TFLOAT fBottom = fTop - m_cvVomitHeight.GetFloat();

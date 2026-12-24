@@ -10,8 +10,8 @@
 #include "game/T2GUIFont.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
@@ -20,7 +20,7 @@
 // The HUD, as far as it is used here.
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 // Its m_pUnk28, the save file.
-extern TUnk80135098 *lbl_80135098;
+extern AInputManager2 *lbl_80135098;
 
 // The state that saves in the background: AAutosaveManager runs it.
 class AAutosaveState : public SaveLoadSKU {
@@ -147,7 +147,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
 
 void AAutosaveManager::UpdateTextPosition()
 {
-    TUnk80135224Data *pStyle = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pStyle = AGUIManager::ms_pSingleton->m_pUnk58;
     T2GUITransform &rTransform = m_oText.GetTransform();
     if (lbl_80135248->IsShown())
         rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9CC - lbl_80135248->GetTop());
@@ -169,7 +169,7 @@ void AAutosaveManager::Save()
 
 // The colour's last byte, from 0 to 1. Not a member: its constant would then
 // be written in the file with the element's vtable too.
-static inline TFLOAT GetAlpha(const TUnk7F18BD34 &a_rcElement)
+static inline TFLOAT GetAlpha(const T2GUIElement &a_rcElement)
 {
     return (a_rcElement.m_uiColour & 0xFF) * (1.0f / 255.0f);
 }
@@ -208,7 +208,7 @@ void AAutosaveManager::GetFade(TINT a_iIconState, TUnk7F0676F4 &a_rParams)
 void AAutosaveManager::StartFade(TINT a_iIconState)
 {
     if (a_iIconState == ICONSTATE_FadeIn)
-        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     TUnk7F0676F4 oParams;
     GetFade(a_iIconState, oParams);
     m_oFade.RemoveElement(&m_oText);

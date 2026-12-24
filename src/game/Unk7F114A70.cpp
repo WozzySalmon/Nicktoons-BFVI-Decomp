@@ -8,8 +8,8 @@
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerSchedule.h"
 #include "game/ATimmy.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AGndMotorComponent.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TModelAnimInterface.h"
 
@@ -34,8 +34,8 @@ void ATimmy::Create()
 void ATimmy::PostCreate()
 {
     APlayerEntity::PostCreate();
-    m_pCosmo = (AFairy *)TUnk7F0C54F4::ms_pSingleton->Unk7F0C521C("ACosmo");
-    m_pWanda = (AFairy *)TUnk7F0C54F4::ms_pSingleton->Unk7F0C521C("AWanda");
+    m_pCosmo = (AFairy *)AEntityFactory::ms_pSingleton->Unk7F0C521C("ACosmo");
+    m_pWanda = (AFairy *)AEntityFactory::ms_pSingleton->Unk7F0C521C("AWanda");
     m_pMallet = AModelFactory::ms_pSingleton->CreateInstance("prop_cmallet.trb", TTRUE);
     TINT iAnimation = m_pMallet->m_pUnk48->Unk7F028700("idle");
     m_pMallet->m_pUnk48->Unk7F028614(iAnimation, 0.15f, 1.0f, 1.0f);

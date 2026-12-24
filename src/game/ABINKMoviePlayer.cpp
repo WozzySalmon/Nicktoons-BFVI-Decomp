@@ -7,11 +7,11 @@
 #include "game/GXDraw.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F0703CC.h"
-#include "game/TUnk7F0AED7C.h"
+#include "game/ASubtitleManager.h"
 #include "game/TUnk7F1869B0.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk800AD4F0.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80196104.h"
 #include "toshi/TFile.h"
 #include "toshi/TString8.h"
@@ -140,7 +140,7 @@ TBOOL ABINKMoviePlayer::OnUpdate(TFLOAT a_fDeltaTime)
 void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
 {
     if (IsMoviePlaying() == TTRUE && m_bToTexture == TFALSE) {
-        TINT iHeight = TUnk7F0AED7C::ms_pSingleton->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
+        TINT iHeight = ASubtitleManager::ms_pSingleton->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
         BinkCopyToBufferRect(m_hBink, lbl_800AD4F0.m_pFrameBuffer, MOVIE_WIDTH * 2, MOVIE_HEIGHT, 0, 0, 0, 0, MOVIE_WIDTH, iHeight, 0x8000000D);
         fn_80013F64(lbl_800AD4F0.m_pFrameBuffer, ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
     } else {
@@ -271,14 +271,14 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     m_bIsPaused = TFALSE;
 
     if (!m_bToTexture) {
-        if (TUnk7F0AED7C::ms_pSingleton->HasSubtitles() == TTRUE) {
+        if (ASubtitleManager::ms_pSingleton->HasSubtitles() == TTRUE) {
             fn_8003BCD4(0, MOVIE_HEIGHT_SUBTITLES, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             lbl_800AD4F0.m_iUnk50 = ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
         } else {
             lbl_800AD4F0.m_bUnk54 = TFALSE;
         }
-        TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
+        AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
     }
 
     if (m_iStartFrame != -1) {

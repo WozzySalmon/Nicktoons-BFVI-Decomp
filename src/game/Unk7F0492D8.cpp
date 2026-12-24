@@ -7,7 +7,7 @@
 #include "game/TUnk7F0676F4.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 
 TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
@@ -15,7 +15,7 @@ TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
 
 ACountdownState::ACountdownState(TFLOAT a_fTime)
-    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oUnk40(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34)
+    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oUnk40(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34)
 {
 }
 
@@ -41,7 +41,7 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fTime < -1.0f)
         return TTRUE;
 
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TINT iCount = fn_7F169F80(m_fTime + 1.0f);
     if (pData->m_fUnk8D0 < (TFLOAT)iCount - m_fTime) {
         if (m_iState == 1) {
@@ -65,7 +65,7 @@ void ACountdownState::OnRemoval()
 
 void ACountdownState::OnActivate()
 {
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk40);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk40);
     AGameState::OnActivate();
 }
 
@@ -89,13 +89,13 @@ void ACountdownState::Unk7F049644()
     SetElementScale(&GetUnk40(), 0.0f);
     GetUnk40().m_oScaling.Reset();
     GetUnk40().PlayScaling(TTRUE);
-    GetUnk40().TUnk7F18BD34::SetAlpha(1.0f);
+    GetUnk40().T2GUIElement::SetAlpha(1.0f);
     m_iState = 1;
 }
 
 TUnk7F0676F4 ACountdownState::Unk7F049744()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oAnim;
     oAnim.m_iUnk0C = 1;
     oAnim.m_iUnk18 = 0;
@@ -110,7 +110,7 @@ TUnk7F0676F4 ACountdownState::Unk7F049744()
 
 TUnk7F0676F4 ACountdownState::Unk7F04981C()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oAnim;
     oAnim.m_fUnk00 = 1.0f;
     oAnim.m_iUnk18 = 1;

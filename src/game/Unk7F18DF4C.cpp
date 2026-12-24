@@ -1,20 +1,20 @@
-// Unit 0x7F18DF4C-0x7F18E2CC: TUnk7F18DF4C (include/game/TUnk7F18DF4C.h), the text
+// Unit 0x7F18DF4C-0x7F18E2CC: T2GUITextBox (include/game/T2GUITextBox.h), the text
 // of the GUI.
 
 #include <new>
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 
-TUnk7F18DF4C::TUnk7F18DF4C()
+T2GUITextBox::T2GUITextBox()
     : m_bShadow(TFALSE), m_fShadowX(5.0f), m_fShadowY(5.0f), m_uiShadowColour(0x80000000), m_wszText(TNULL),
       m_pFont(TNULL), m_fScale(1.0f), m_iAlign(1), m_bFixedSize(TFALSE)
 {
 }
 
-TUnk7F18DF4C::~TUnk7F18DF4C()
+T2GUITextBox::~T2GUITextBox()
 {
 }
 
-void TUnk7F18DF4C::SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth)
+void T2GUITextBox::SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth)
 {
     m_pFont = a_pFont;
     m_fWidth = a_fWidth;
@@ -22,7 +22,7 @@ void TUnk7F18DF4C::SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth)
     m_bFixedSize = TFALSE;
 }
 
-void TUnk7F18DF4C::SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUITextBox::SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_bFixedSize = a_bFixed;
     if (a_bFixed) {
@@ -35,7 +35,7 @@ void TUnk7F18DF4C::SetFixedSize(TBOOL a_bFixed, TFLOAT a_fWidth, TFLOAT a_fHeigh
     }
 }
 
-void TUnk7F18DF4C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (!m_bFixedSize && m_bDimensionsDirty) {
         if (m_wszText && m_pFont) {
@@ -50,26 +50,26 @@ void TUnk7F18DF4C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = m_fHeight;
 }
 
-TFLOAT TUnk7F18DF4C::GetWidth()
+TFLOAT T2GUITextBox::GetWidth()
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     return fWidth;
 }
 
-TFLOAT TUnk7F18DF4C::GetHeight()
+TFLOAT T2GUITextBox::GetHeight()
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     return fHeight;
 }
 
-TFLOAT TUnk7F18DF4C::GetLineHeight()
+TFLOAT T2GUITextBox::GetLineHeight()
 {
     return m_pFont == TNULL ? 0.0f : m_pFont->GetLineHeight();
 }
 
-void TUnk7F18DF4C::Unk7F18E198(T2GUIFont::CharCallback a_fnCallback)
+void T2GUITextBox::Unk7F18E198(T2GUIFont::CharCallback a_fnCallback)
 {
     if (m_pFont && m_wszText) {
         TFLOAT fWidth, fHeight;
@@ -84,20 +84,20 @@ void TUnk7F18DF4C::Unk7F18E198(T2GUIFont::CharCallback a_fnCallback)
     }
 }
 
-void TUnk7F18DF4C::Render()
+void T2GUITextBox::Render()
 {
     Unk7F18E198(TNULL);
-    TUnk7F18BD34::Render();
+    T2GUIElement::Render();
 }
 
 // Left out by the original linker: only its constants are in .rodata. As
 // SetAlpha, for the shadow.
-static TSTRIPPED void TUnk7F18DF4C_SetShadowAlpha(TUnk7F18DF4C *a_pText, TFLOAT a_fAlpha)
+static TSTRIPPED void T2GUITextBox_SetShadowAlpha(T2GUITextBox *a_pText, TFLOAT a_fAlpha)
 {
     a_pText->m_uiShadowColour &= 0xFFFFFF00;
     a_pText->m_uiShadowColour |= (TUINT32)(a_fAlpha * 255.0f);
 }
 
-void TUnk7F18DF4C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUITextBox::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
 }

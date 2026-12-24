@@ -6,8 +6,8 @@
 #include "game/ARandom.h"
 #include "game/AWildBoar.h"
 #include "game/AWildBoarBehaviour.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk80135134.h"
+#include "game/AGndMotorComponent.h"
+#include "game/ACameraManager.h"
 #include "toshi/TTextureNames.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");

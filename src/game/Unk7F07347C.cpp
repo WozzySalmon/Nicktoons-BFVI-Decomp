@@ -7,9 +7,9 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F07347C.h"
-#include "game/TUnk7F18D968.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUIPolygon.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 
 TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07347CStyle *a_pStyle)
 {
@@ -27,7 +27,7 @@ TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07
     TMemory::MemBlock *pOldBlock = TMemory::GetSingleton()->GetGlobalBlock();
     TMemory::GetSingleton()->SetGlobalBlock(g_apPoolBlocks[0]);
 
-    m_pFill = new (g_apPoolBlocks[0]) TUnk7F18D968();
+    m_pFill = new (g_apPoolBlocks[0]) T2GUIPolygon();
     m_pFill->Unk7F18DA20(8);
     m_pFill->SetColour(PackColour(m_pStyle->m_afFillColour[0], m_pStyle->m_afFillColour[1], m_pStyle->m_afFillColour[2],
                                   m_pStyle->m_afFillColour[3]));
@@ -37,7 +37,7 @@ TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07
     TUINT32 uiColour = PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f);
     for (TINT i = 0; i < NUM_PICTURES; i++) {
         m_apSections[i] = T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_aszSections[i]);
-        m_apPictures[i] = new (g_apPoolBlocks[0]) TUnk7F18D968();
+        m_apPictures[i] = new (g_apPoolBlocks[0]) T2GUIPolygon();
         m_apPictures[i]->Unk7F18DA20(4);
         m_apPictures[i]->SetMaterial(m_apSections[i]->m_pMaterial);
         m_apPictures[i]->SetAnchors(m_pStyle->m_aiAnchors[i], 4);
@@ -47,7 +47,7 @@ TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07
     for (TINT i = 0; i < 4; i++)
         m_apSmallSections[i] = T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_aszSmallSections[i]);
 
-    m_pContent = new (g_apPoolBlocks[0]) TUnk7F18BD34();
+    m_pContent = new (g_apPoolBlocks[0]) T2GUIElement();
     AddChildTail(m_pContent);
 
     TMemory::GetSingleton()->SetGlobalBlock(pOldBlock);
@@ -82,7 +82,7 @@ void TUnk7F07347C::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight
                                     TFLOAT a_fWidth)
 {
     T2GUITextureSection *pSection;
-    if (m_bUseSmallSections == TTRUE && a_fWidth < TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk554) {
+    if (m_bUseSmallSections == TTRUE && a_fWidth < AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk554) {
         pSection = m_apSmallSections[a_iPicture];
         if (!m_bSmallSections)
             m_apPictures[a_iPicture]->SetMaterial(pSection->m_pMaterial);
@@ -134,7 +134,7 @@ void TUnk7F07347C::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight
 void TUnk7F07347C::UpdateVertical(TINT a_iPicture, TINT a_iTop, TINT a_iBottom, TBOOL a_bLeft, TBOOL a_bSlanted, TFLOAT a_fHeight)
 {
     T2GUITextureSection *pSection;
-    if (m_bUseSmallSections == TTRUE && a_fHeight < TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk554) {
+    if (m_bUseSmallSections == TTRUE && a_fHeight < AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk554) {
         pSection = m_apSmallSections[a_iPicture];
         if (!m_bSmallSections)
             m_apPictures[a_iPicture]->SetMaterial(pSection->m_pMaterial);
@@ -295,7 +295,7 @@ void TUnk7F07347C::Render()
     UpdateCorner(PICTURE_BottomRight, TFALSE, TFALSE, TFALSE, TTRUE, bSlanted);
     UpdateCorner(PICTURE_BottomLeft, TTRUE, TFALSE, TTRUE, TTRUE, bSlanted);
 
-    for (TUnk7F18BD34 *pChild = GetFirstChild(); pChild; pChild = GetNextChild(pChild)) {
+    for (T2GUIElement *pChild = GetFirstChild(); pChild; pChild = GetNextChild(pChild)) {
         if (pChild->IsVisible()) {
             pChild->PreRender();
             if (pChild == m_pContent && m_bClipContent) {
@@ -313,7 +313,7 @@ void TUnk7F07347C::Render()
 
 void TUnk7F07347C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    TUnk7F18BD34::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
 void TUnk7F07347C::SetStyle(const TUnk7F07347CStyle *a_pStyle)
@@ -340,5 +340,5 @@ void TUnk7F07347C::SetAlpha(TFLOAT a_fAlpha)
     }
     if (m_pFill)
         m_pFill->SetAlpha(a_fAlpha * m_pStyle->m_afFillColour[3]);
-    TUnk7F18BD34::SetAlpha(a_fAlpha);
+    T2GUIElement::SetAlpha(a_fAlpha);
 }

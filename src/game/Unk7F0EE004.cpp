@@ -7,7 +7,7 @@
 #include "game/AAttackMessage.h"
 #include "game/AGreatCarapace.h"
 #include "game/AGreatCarapaceHead.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 
 TDEFINE_CLASS(AGreatCarapaceHead, ABaseEntity, 0x10000, 16);
@@ -27,9 +27,9 @@ void AGreatCarapaceHead::CreateHead(AGreatCarapace *a_pOwner)
     m_pOwner = a_pOwner;
     ABaseEntity::Create();
     if (!m_pCollision) {
-        m_pCollision = new TUnk7F082750(this, 2, -1);
+        m_pCollision = new ACollisionObject(this, 2, -1);
         m_pCollision->SetHalfSize(GetHalfSize());
-        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
     m_iUnk60 = 0x200;
     m_pCollision->m_iUnk8C = -0xB1;

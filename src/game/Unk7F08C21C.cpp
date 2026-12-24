@@ -6,7 +6,7 @@
 #include "game/ASkinShader.h"
 #include "game/AWorldShader.h"
 #include "game/AStaticInstanceShader.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 
 // What the display warns about.
 const TWCHAR *lbl_8007C480[] = {
@@ -22,7 +22,7 @@ const TWCHAR *lbl_8007C480[] = {
     TS16_LITERAL("\000E\000m\000i\000t\000t\000e\000r\000 \000B\000u\000d\000g\000e\000t\000 \000E\000x\000c\000e\000e\000d\000e\000d\000!\000")
 };
 
-class TUnk7F08C21C : public TUnk7F18BD34 {
+class TUnk7F08C21C : public T2GUIElement {
 public:
     enum {
         NUM_BUDGETS = 12,
@@ -30,12 +30,12 @@ public:
     };
 
     struct Budget {
-        TUnk7F18DF4C m_oElement; // 0x0
+        T2GUITextBox m_oElement; // 0x0
         TUINT8 m_aUnk7C[0x200];
     };
 
     struct Warning {
-        TUnk7F18DF4C m_oElement; // 0x0
+        T2GUITextBox m_oElement; // 0x0
         TUINT8 m_aUnk7C[0x10];
     };
 

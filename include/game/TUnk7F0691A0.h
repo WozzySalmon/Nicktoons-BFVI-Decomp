@@ -5,7 +5,7 @@
 
 // A button prompt: the sign of the button and what it does (0x3BC bytes).
 // Code in game/Unk7F0691A0.cpp.
-class TUnk7F0691A0 : public TUnk7F18BD34 {
+class TUnk7F0691A0 : public T2GUIElement {
 public:
     TUnk7F0691A0();
     TUnk7F0691A0(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText);

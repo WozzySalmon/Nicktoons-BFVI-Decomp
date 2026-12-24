@@ -49,7 +49,7 @@ void TUnk7F06FAE0::Layout()
     for (TINT i = 0; i < iNumVisible; i++) {
         m_aEntries.At(m_aVisible.At(i)).m_pElement->RemoveSelf();
         m_oValues.AddChildTail(m_aEntries.At(m_aVisible.At(i)).m_pElement);
-        TUnk7F18BD34 *pElement = m_aEntries.At(m_aVisible.At(i)).m_pElement;
+        T2GUIElement *pElement = m_aEntries.At(m_aVisible.At(i)).m_pElement;
         TFLOAT fWidth, fHeight;
         pElement->GetDimensions(fWidth, fHeight);
         fX += fWidth * 0.5f;
@@ -76,8 +76,8 @@ void TUnk7F06FAE0::Layout()
 
 void TUnk7F06FAE0::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    TUnk7F009830Result oPrevious = m_oInput.Unk7F009830(4);
-    TUnk7F009830Result oNext = m_oInput.Unk7F009830(5);
+    AInputHelperResult oPrevious = m_oInput.Unk7F009830(4);
+    AInputHelperResult oNext = m_oInput.Unk7F009830(5);
     if (oPrevious.m_iUnk0 == TTRUE) {
         m_pLastController = oPrevious.m_oController.m_pUnk0;
         ChoosePrevious();

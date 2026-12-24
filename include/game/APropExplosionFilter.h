@@ -3,11 +3,11 @@
 
 #pragma interface
 
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
 // What a prop hits when it blows up: players, enemies and interactable props,
 // but not itself. Code in game/Unk7F1208D4.cpp.
-class APropExplosionFilter : public TUnk7F0C6D70Filter {
+class APropExplosionFilter : public AEntityHashFilter {
 public:
     APropExplosionFilter(ABaseEntity *a_pOwner) TSTRIPPED;
     virtual TBOOL Accept(ABaseEntity *a_pEntity) __asm__("Accept__20APropExplosionFilterP11ABaseEntity");

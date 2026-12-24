@@ -4,8 +4,8 @@
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F119B44.h"
 #include "game/AAttackMessage.h"
 #include "game/TUnk8013558C.h"
@@ -73,7 +73,7 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
         TFLOAT fDistance = vDirection.NormaliseMag();
         TVector4 vNormal;
         TFLOAT fStep;
-        TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D674(vPosition, 0.1f, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D674(vPosition, 0.1f, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
                                                                       m_pOwner->GetCollisionObject(), 0x140, 0, 39);
         if (!pHit) {
             vPosition = vNext;

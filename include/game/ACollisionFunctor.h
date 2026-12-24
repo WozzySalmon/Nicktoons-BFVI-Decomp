@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 class TString8;
-class TUnk7F082750;
+class ACollisionObject;
 class TVector4;
 
 // The callbacks of a collision query (OpenToshi's ACollisionFunctor):
@@ -19,9 +19,9 @@ public:
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return TFALSE; }
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject) { return TFALSE; }
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject) { return TFALSE; }
     virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) {}
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject) TSTRIPPED;
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject) TSTRIPPED;
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance) {}
 #else
     // TTRUE rejects the polygon (a_pTriangle: its corners, TNULL when it
@@ -30,16 +30,16 @@ public:
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
     virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk);
     // TTRUE skips the object (in game/Unk7F086CEC.cpp).
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance);
 #endif
 };
 
 #ifdef ACOLLISIONFUNCTOR_DEFINE_INLINES
-inline TBOOL ACollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
+inline TBOOL ACollisionFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     return TFALSE;
 }

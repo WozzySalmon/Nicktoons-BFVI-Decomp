@@ -1,6 +1,6 @@
 #include <new>
 #include "toshi/TObject.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AProp.h"
 

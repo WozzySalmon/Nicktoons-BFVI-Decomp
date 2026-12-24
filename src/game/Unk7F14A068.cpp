@@ -12,10 +12,10 @@
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerEntity.h"
 #include "game/APropTeleportBlocker.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F14A068.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 
 // The largest TFLOAT.
@@ -34,7 +34,7 @@ static TFLOAT s_fRangeScale = 3.0f;
 // Notes if the box is in a teleport blocker.
 class TeleportBlockerFunctor : public ACollisionFunctor {
 public:
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
 
     TBOOL m_bBlocked; // 0x4
     TBOOL m_bIn;      // 0x8: ignores blockers of teleports in
@@ -103,7 +103,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
     vPlayerDirection.NormaliseXZ();
     TVector4 vToPlayer;
     TeleportBlockerFunctor oFunctor;
-    TUnk7F07DB04 *pWorld = TUnk7F07DB04::GetSingleton();
+    ACollisionManager2 *pWorld = ACollisionManager2::GetSingleton();
     TVector4 vMax;
     TVector4 vMin;
     TVector4 vHalfSize = m_pEntity->GetCollisionObject()->GetHalfSize();
@@ -143,7 +143,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
         oFunctor.m_bBlocked = TFALSE;
         oFunctor.m_bIn = TFALSE;
         oFunctor.m_bOut = TTRUE;
-        TUnk7F082750 *pHit = pWorld->Unk7F07C0D8(pNode->m_vPosition, m_pEntity->GetCollisionObject()->GetHalfSize(),
+        ACollisionObject *pHit = pWorld->Unk7F07C0D8(pNode->m_vPosition, m_pEntity->GetCollisionObject()->GetHalfSize(),
                                                  m_pEntity->GetCollisionObject(), &oFunctor, 2, -0xB1, 0x27);
         if (!oFunctor.m_bBlocked && pHit == TNULL) {
             m_pBestNode = pNode;
@@ -166,7 +166,7 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
     oFunctor.m_bBlocked = TFALSE;
     oFunctor.m_bOut = TFALSE;
     oFunctor.m_bIn = TTRUE;
-    TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(a_pEntity->GetCollisionObject()->m_vCenter, a_pEntity->GetCollisionObject()->GetHalfSize(),
+    ACollisionManager2::GetSingleton()->Unk7F07C0D8(a_pEntity->GetCollisionObject()->m_vCenter, a_pEntity->GetCollisionObject()->GetHalfSize(),
                                               a_pEntity->GetCollisionObject(), &oFunctor, 2, -0xB1, 0x27);
     if (oFunctor.m_bBlocked)
         return 0;
@@ -191,7 +191,7 @@ TFLOAT fn_7F14A924(const TVector4 &a_rcPosition)
     return fDistance * s_fRangeScale * fn_7F1E8EE8(fHalfFOV);
 }
 
-TBOOL TeleportBlockerFunctor::HitNonSolidObject(TUnk7F082750 *a_pObject)
+TBOOL TeleportBlockerFunctor::HitNonSolidObject(ACollisionObject *a_pObject)
 {
     if (a_pObject->m_pOwner->IsExactly(&APropTeleportBlocker::ms_oClass)) {
         APropTeleportBlocker *pBlocker = (APropTeleportBlocker *)a_pObject->m_pOwner;

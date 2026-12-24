@@ -6,7 +6,7 @@
 #include "game/TUnk7F0A7C60.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
 
 
@@ -29,7 +29,7 @@ ANewGameMenuState::~ANewGameMenuState() {}
 void ANewGameMenuState::OnInsertion()
 {
     TINT iFirstFree = -1;
-    m_oUnk2C.AddText(T2Locale::ms_pSingleton->GetString(0x47), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     for (TINT i = 0; i < 3; i++) {
         TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);
         m_oUnk2C.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
@@ -38,7 +38,7 @@ void ANewGameMenuState::OnInsertion()
     }
     if (iFirstFree == -1)
         iFirstFree = 0;
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(iFirstFree);
     ABaseMenuState::OnInsertion();
 }

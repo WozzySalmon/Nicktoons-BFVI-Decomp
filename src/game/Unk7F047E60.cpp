@@ -7,8 +7,8 @@
 #include "game/TUnk7F0683D0.h"
 #include "game/TUnk7F086C1C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 // Which asks for one or two players.
 class AChoosePlayersState : public ABaseMenuState {
@@ -27,7 +27,7 @@ public:
     TINT m_iPlayers;        // 0x15D4
 };
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AChoosePlayersState::GetClass() const { return &ms_oClass; }
@@ -51,10 +51,10 @@ void AChoosePlayersState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
     const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(0x45);
     const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
-    m_oUnk2C.AddText(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pOne = m_oUnk2C.AddButton(pOne, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pTwo = m_oUnk2C.AddButton(pTwo, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pOne = m_oUnk2C.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pTwo = m_oUnk2C.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_iPlayers = lbl_80135098->Unk7F00A198();
     if (m_iPlayers == 2) {
         m_oUnk2C.Layout(1);

@@ -4,9 +4,9 @@
 #include "game/ACharEntity.h"
 #include "game/ACollisionFunctor.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
+#include "game/AGndMotorComponent.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F10C694.h"
 #include "game/TUnk7F10E30CEntry.h"
 
@@ -19,10 +19,10 @@ static TFLOAT s_fSpread = g_fPi * 0.8f;
 // Doesn't hit one object.
 class AIgnoreFunctor : public ACollisionFunctor {
 public:
-    AIgnoreFunctor(TUnk7F082750 *a_pIgnored) : m_pIgnored(a_pIgnored) {}
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    AIgnoreFunctor(ACollisionObject *a_pIgnored) : m_pIgnored(a_pIgnored) {}
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 
-    TUnk7F082750 *m_pIgnored; // 0x4
+    ACollisionObject *m_pIgnored; // 0x4
 };
 
 template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack();
@@ -137,7 +137,7 @@ void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, T
     TVector4 vFrom = a_pLeader->GetCollisionObject()->GetCenter();
     vFrom -= vAhead;
     AIgnoreFunctor oFunctor(a_pFollower->GetCollisionObject());
-    if (TUnk7F07DB04::GetSingleton()->Unk7F07D228(vFrom, a_rvPlace, fDistance, a_pLeader->GetCollisionObject(), &oFunctor, 0,
+    if (ACollisionManager2::GetSingleton()->Unk7F07D228(vFrom, a_rvPlace, fDistance, a_pLeader->GetCollisionObject(), &oFunctor, 0,
                                                   a_pFollower->m_iUnk60, 0x27))
         fDistance -= a_pFollower->m_fUnk68 * 1.1f;
     TFLOAT fGround = -1.0f;
@@ -146,8 +146,8 @@ void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, T
     while (fDistance > fMinDistance) {
         vFrom = vEye + a_rvPlace * fDistance;
         fGround = 4.5f;
-        if (TUnk7F0BE9A4::IsStandableCollisionObject(
-                TUnk7F07DB04::GetSingleton()->Unk7F07D228(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(),
+        if (AGndMotorComponent::IsStandableCollisionObject(
+                ACollisionManager2::GetSingleton()->Unk7F07D228(vFrom, TVector4::VEC_POSY, fGround, a_pFollower->GetCollisionObject(),
                                                           TNULL, 0, a_pFollower->m_iUnk60, 0x27),
                 TVector4::VEC_ZERO)) {
             a_rvPlace = vFrom;
@@ -199,4 +199,4 @@ static TSTRIPPED TFLOAT TUnk7F10C694_Stripped()
 
 inline TUnk7F10C694::FollowerBase::FollowerBase() { m_pEntity = TNULL; }
 
-inline TBOOL AIgnoreFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject) { return m_pIgnored == a_pObject; }
+inline TBOOL AIgnoreFunctor::HitIgnorableObject(ACollisionObject *a_pObject) { return m_pIgnored == a_pObject; }

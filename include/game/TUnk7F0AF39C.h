@@ -3,7 +3,7 @@
 
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F079B34.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2Array.h"
 
@@ -107,9 +107,9 @@ public:
     TUnk7F079B34 m_oTimer;          // 0x58
     TUnk7F05B768 m_oTimes;          // 0x234
     TWCHAR m_wszText1[MAX_TEXT];    // 0x9C8
-    TUnk7F18DF4C m_oText1;          // 0xA08
+    T2GUITextBox m_oText1;          // 0xA08
     TWCHAR m_wszText2[MAX_TEXT];    // 0xA84
-    TUnk7F18DF4C m_oText2;          // 0xAC4
+    T2GUITextBox m_oText2;          // 0xAC4
 };
 
 #endif

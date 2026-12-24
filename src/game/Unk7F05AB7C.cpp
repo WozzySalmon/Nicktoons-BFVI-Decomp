@@ -5,20 +5,20 @@
 #include "game/AConfirmationState.h"
 #include "game/ABonusLevelSucceedTimeMenuState.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0AF39C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelSucceedTimeMenuState, ABaseMenuState, 0x10000, 1);
@@ -58,7 +58,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_apElements[4] = &m_aPlayers[1].m_oTime;
     m_apElements[5] = &m_aPlayers[0].m_oRounds;
     m_apElements[6] = &m_aPlayers[1].m_oRounds;
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oBox.SetDimensions(pData->m_fUnk938, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
     if (lbl_8013558C->m_oUnk04.Size() == 1)
@@ -102,9 +102,9 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oUnk2C.AddText(m_strTitle.GetString(), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk7F06B4D4Style *pBox = &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
+    m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    TUnk7F06B4D4Style *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
     m_oUnk2C.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -161,14 +161,14 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     } else {
         m_oInput.Unk7F008E50(a_fDeltaTime);
         if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
-            TUnk7F009830Result oResult = m_oInput.Unk7F009830(1);
+            AInputHelperResult oResult = m_oInput.Unk7F009830(1);
             TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
             if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {
                 if (m_bLast == TTRUE) {
                     AConfirmationState *pState =
                         new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
                                                                    T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
-                    TUnk80135098Controller oController = oResult.m_oController;
+                    AInputDeviceHandle oController = oResult.m_oController;
                     pState->Unk7F03D2F0(oController);
                     TUnkStateMgr::ms_pSingleton->PushState(pState);
                 } else {
@@ -186,7 +186,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelSucceedTimeMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = TUnk80135224::ms_pSingleton->m_pUnk58->m_avUnk8F0;
+    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avUnk8F0;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

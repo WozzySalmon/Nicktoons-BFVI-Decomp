@@ -140,3 +140,30 @@ When replacing a stub with real source:
 - `g_apPoolBlocks` (`game/PoolBlocks.h`) is an array; as a plain pointer its
   load moves above the store before it.
 
+
+## Class names taken from OpenToshi, and why
+
+These classes had address names. Each is the same class as OpenToshi's (de Blob,
+the engine's next game), shown by its code or numbers, not only by its role.
+Method names that are equal there come from the same comparison.
+
+| Class | Was | Proof |
+|---|---|---|
+| `AGUIManager` | `TUnk80135224` | `CreateSafeArea` is the same line by line (margins, state mask 0xFD); it loads `guimanagerdata.trb` |
+| `AGndMotorComponent`, `AGndMotorManager` | `TUnk7F0BE9A4`, `TUnk80135548` | `AMovementComponentData` is its data there too; Unite!'s binary has the name; the manager's `Update` gives turns the same way |
+| `ACheatManager` | `TUnk7F021D00` | 5 cheats of code, text, flag, setter, getter; queue of 10 keys |
+| `ASubtitleManager`, `ASubtitle` | `TUnk7F0AED7C`, `TUnk7F0AE88C` | 3 lists, 10 subtitles, buffer of 0x21000; same members in the same order |
+| `AInstanceRenderer` | `TUnk7F022458` | 24 models, 30 small and 8 large batches, same structs |
+| `AInputManager2`, `AInputMap`, `AInputHelper`, `AInputDeviceHandle` | `TUnk80135098`, `TUnk7F00AB2C`, `TUnk7F008A70` | 10 contexts, the "none" context 11, same map types and methods |
+| `AVibrationManager` | `TUnk7F00C870` | 32 requests, 10 scripts, the flags enabled 1 and paused 2 |
+| `ACameraManager` | `TUnk80135134` | list of cameras by type, the current one, `Update` |
+| `AEntityFactory`, `AEntityTypeData` | `TUnk7F0C54F4`, `TUnk7F0C57D4Type` | the entity list, a stack of 128 types; `AEntityHash` is made with it |
+| `AEntityHash` and its ref, bucket and filter | `TUnk80135530` | 512 buckets, 500 results, the ref's five members; Unite!'s binary has the name |
+| `AEntityLoader`, `AWaypointData`, `APlatformManager`, `ATriggerUtil` | `TUnk7F0C73AC`, `TUnk80135554`, `TUnk8013559C`, `TUnk7F0CB7D4` | same states, structs and virtual functions |
+| `ABreakpointComponent`, `AShadow`, `AKeyLibLoaderJob` | `TUnk7F024FD4`, `TUnk7F090298`, `TUnk7F006274` | same members and methods (the last also in OpenBarnyard) |
+| `ACollisionObject`, `ACollisionManager2` | `TUnk7F082750`, `TUnk7F07DB04` | `CollideSweptAABB` has the same ten arguments in the same order |
+| `T2GUI`, `T2GUIContext`, `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `A2GUIRenderer` | `TUnk80135760`, `TUnk7F18BB70`, `TUnk7F18BD34`, ... | the engine's GUI: the same virtual functions in the same order |
+
+Only the role is the same, so they keep their address: the music
+(`TUnk801350BC`, `AMusicManager` there) and the players (`TUnk8013558C`,
+`APlayerManager`).

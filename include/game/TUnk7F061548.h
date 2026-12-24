@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F061548_H
 #define GAME_TUNK7F061548_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F06F588.h"
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F071B74.h"
@@ -10,7 +10,7 @@
 
 // The medals in the trophy viewer (0x20D8 bytes). Code in
 // game/Unk7F061548.cpp.
-class TUnk7F061548 : public TUnk7F18BD34 {
+class TUnk7F061548 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 4,
@@ -45,7 +45,7 @@ public:
     TUnk7F06F588 m_oTable;                                           // 0x2038
     TINT m_iColumn;                                                  // 0x20AC
     TINT m_iRow;                                                     // 0x20B0
-    TUnk7F008A70 m_oInput;                                           // 0x20B4
+    AInputHelper m_oInput;                                           // 0x20B4
     TFLOAT m_fTime;                                                  // 0x20D4: the angle of the selected one's pulse
 };
 

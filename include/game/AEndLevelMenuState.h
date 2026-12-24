@@ -2,8 +2,8 @@
 #define GAME_AENDLEVELMENUSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F008A70.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/AInputHelper.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TString8.h"
 
 class TUnk7F062BD0;
@@ -11,7 +11,7 @@ class TUnk7F064078;
 class TUnk7F0694B0;
 class TUnk7F071B74;
 class TUnk7F07347C;
-class TUnk7F18DC14;
+class T2GUIRectangle;
 
 // The end of a level (0x120 bytes): the pickups of both players, and then what
 // has been found. Code in game/Unk7F04ACD4.cpp.
@@ -43,24 +43,24 @@ public:
 
     TString8 m_strLevel;           // 0x2C
     TINT m_iState;                 // 0x38
-    TUnk7F008A70 m_oInput;         // 0x3C
+    AInputHelper m_oInput;         // 0x3C
     TUnk7F07347C *m_pFrame;        // 0x5C
     TUnk7F071B74 *m_pLevelName;    // 0x60
     TUnk7F071B74 *m_pTitle;        // 0x64
     TUnk7F0694B0 *m_pPrompts;      // 0x68
     TUnk7F071B74 *m_pTotal;        // 0x6C
     // The first player:
-    TUnk7F18DC14 *m_pPlayer1;      // 0x70: what the next are in
+    T2GUIRectangle *m_pPlayer1;      // 0x70: what the next are in
     TUnk7F062BD0 *m_pPickups1;     // 0x74
-    TUnk7F18DC14 *m_pFace1;        // 0x78
+    T2GUIRectangle *m_pFace1;        // 0x78
     TUnk7F071B74 *m_pName1;        // 0x7C
-    TUnk7F18DC14 *m_pBack1;        // 0x80: behind the face
+    T2GUIRectangle *m_pBack1;        // 0x80: behind the face
     // The second:
-    TUnk7F18DC14 *m_pPlayer2;      // 0x84
+    T2GUIRectangle *m_pPlayer2;      // 0x84
     TUnk7F062BD0 *m_pPickups2;     // 0x88
-    TUnk7F18DC14 *m_pFace2;        // 0x8C
+    T2GUIRectangle *m_pFace2;        // 0x8C
     TUnk7F071B74 *m_pName2;        // 0x90
-    TUnk7F18DC14 *m_pBack2;        // 0x94
+    T2GUIRectangle *m_pBack2;        // 0x94
     TWCHAR m_awTotal1[4];          // 0x98
     TUnk7F071B74 *m_pTotal1;       // 0xA0
     TWCHAR m_awTotal2[4];          // 0xA4
@@ -70,7 +70,7 @@ public:
     TWCHAR m_awNumFound[5];        // 0xB8
     TUnk7F071B74 *m_pNumFound;     // 0xC4
     TINT m_iUnkC8;                 // 0xC8
-    TUnk7F18BD34 m_oRoot;          // 0xCC
+    T2GUIElement m_oRoot;          // 0xCC
 };
 
 #endif

@@ -12,7 +12,7 @@
 #include "game/TUnk7F065C84.h"
 #include "game/TUnk7F18585C.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
 // Never set: with 1 the libraries with "16" in their names are loaded.
 TINT lbl_80135208 = 0;
@@ -111,7 +111,7 @@ void TUnk7F065C84::Tick(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F065C84::CreatePictures()
@@ -135,7 +135,7 @@ void TUnk7F065C84::CreatePictures()
         for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++) {
             TINT iWidth = TMath::Round(fWidth * (lbl_80050A20[iColumn] / fTotalWidth));
             strTexture.Format("%s_%d.tga", m_szName, iPicture + 1);
-            m_apPictures[iPicture] = new (g_apPoolBlocks[0]) TUnk7F18D968();
+            m_apPictures[iPicture] = new (g_apPoolBlocks[0]) T2GUIPolygon();
             m_apPictures[iPicture]->Unk7F18DA20(4);
             m_apPictures[iPicture]->SetAnchors(0, 4);
             A2GUIMaterial *pMaterial =

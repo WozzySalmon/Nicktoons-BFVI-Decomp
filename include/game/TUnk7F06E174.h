@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F06E174_H
 #define GAME_TUNK7F06E174_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F0677D4.h"
 #include "game/TUnk7F067E14.h"
 #include "game/TUnk7F069934.h"
@@ -24,21 +24,21 @@ public:
     virtual TBOOL IsPressed();
     virtual void UpdateSize();
     // What is on the right.
-    virtual TUnk7F18BD34 *GetValueElement() { return TNULL; }
+    virtual T2GUIElement *GetValueElement() { return TNULL; }
     virtual void UpdateScale(TFLOAT a_fDeltaTime);
 
     void Init(const TWCHAR *a_wszLabel);
     void InitAnimation();
 
-    TUnk7F18BD34 m_oLabelArea;         // 0xD8
+    T2GUIElement m_oLabelArea;         // 0xD8
     TUnk7F071B74 m_oLabel;             // 0x12C
-    TUnk7F18BD34 m_oContent;           // 0x2A0
+    T2GUIElement m_oContent;           // 0x2A0
     TUINT8 m_aUnk2F4[4];
     const TUnk7F06E174Style *m_pStyle; // 0x2F8
     TUnk7F0677D4 m_oScale;             // 0x2FC
-    TUnk7F18BD34 m_oUnderlineArea;     // 0x340
+    T2GUIElement m_oUnderlineArea;     // 0x340
     TUnk7F067E14 m_oUnderline;         // 0x394
-    TUnk7F008A70 m_oInput;             // 0x498
+    AInputHelper m_oInput;             // 0x498
 };
 
 // One with a choice of two (0x824 bytes). Its constructor isn't left in the
@@ -50,7 +50,7 @@ public:
     virtual void Select();
     virtual void Deselect();
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TUnk7F18BD34 *GetValueElement();
+    virtual T2GUIElement *GetValueElement();
 
     TUINT8 m_aUnk4B8[4];
     TUnk7F069934 m_oChoice; // 0x4BC
@@ -64,7 +64,7 @@ public:
     virtual void Select();
     virtual void Deselect();
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TUnk7F18BD34 *GetValueElement() { return &m_oValues; }
+    virtual T2GUIElement *GetValueElement() { return &m_oValues; }
     virtual void UpdateScale(TFLOAT a_fDeltaTime);
 
     void Init(const TWCHAR *a_wszLabel, TINT a_iNumVisible);
@@ -85,7 +85,7 @@ public:
     virtual void Select();
     virtual void Deselect();
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TUnk7F18BD34 *GetValueElement() { return &m_oValues; }
+    virtual T2GUIElement *GetValueElement() { return &m_oValues; }
     virtual void UpdateScale(TFLOAT a_fDeltaTime);
     virtual void UpdateLayout();
 
@@ -108,7 +108,7 @@ public:
     virtual void Deselect();
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual void UpdateSize();
-    virtual TUnk7F18BD34 *GetValueElement() { return &m_oBar; }
+    virtual T2GUIElement *GetValueElement() { return &m_oBar; }
     virtual void UpdateScale(TFLOAT a_fDeltaTime);
 
     void Init();

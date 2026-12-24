@@ -8,7 +8,7 @@ class AModel;
 class AModelInstance;
 class ATextureLibrary;
 class TKeyframeLibrary;
-class TUnk7F006274;
+class AKeyLibLoaderJob;
 
 // The turning vortex behind the menus (0x24 bytes), kept in lbl_80135240. Code
 // in game/Unk7F072E50.cpp.
@@ -35,7 +35,7 @@ public:
     static TUnk7F072E50 *ms_pSingleton __asm__("lbl_80135240");
 
     AMatLibLoaderJob *m_pTexturesJob; // 0x0
-    TUnk7F006274 *m_pKeyframesJob;    // 0x4
+    AKeyLibLoaderJob *m_pKeyframesJob;    // 0x4
     AModel *m_pModel;                 // 0x8
     AModelInstance *m_pInstance;      // 0xC
     ATextureLibrary *m_pTextures;     // 0x10

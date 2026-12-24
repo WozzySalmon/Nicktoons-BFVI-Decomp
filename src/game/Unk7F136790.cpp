@@ -9,7 +9,7 @@
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F013714.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/APickupManager.h"
 #include "game/AAttackMessage.h"

@@ -2,7 +2,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/AGameState.h"
 #include "game/TUnk7F0676F4.h"
 
@@ -50,7 +50,7 @@ public:
 class TUnk7F0703CC : public TUnkNodeObj {
 public:
     TUnk7F0703CC() __asm__("__12TUnk7F0703CC");
-    void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("StartFade__12TUnk7F0703CCRC12TUnk7F0676F4P12TUnk7F18BD34");
+    void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("StartFade__12TUnk7F0703CCRC12TUnk7F0676F4P12T2GUIElement");
     void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("SetFlag168__12TUnk7F0703CCUli");
     void Unk7F07047C(TBOOL a_bUnk) __asm__("PlayFade__12TUnk7F0703CCi");
     TUINT32 m_uiUnk0C;
@@ -74,11 +74,11 @@ static TUnk7F065C84 *s_pPicture = TNULL;
 static TUnk7F0703CC *s_pText = TNULL;
 static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
-void Unlink(T2GenericDList::Node *a_pNode) __asm__("Unlink__16TUnk7F18BD34Node");
-void AddChildTail(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("AddChildTail__12TUnk7F18BD34P12TUnk7F18BD34");
+void Unlink(T2GenericDList::Node *a_pNode) __asm__("Unlink__16T2GUIElementNode");
+void AddChildTail(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__12TUnk7F06F378");
 void Unk7F04E248();
 

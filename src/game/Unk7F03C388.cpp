@@ -5,7 +5,7 @@
 #include "game/TUnkStateMgr.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F00C870.h"
+#include "game/AVibrationManager.h"
 #include "game/ACutSceneBrowserState.h"
 #include "game/AFrontEndMovieState.h"
 #include "game/APickupManager.h"
@@ -13,7 +13,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AFXCompositionManager.h"
-#include "game/TUnk7F0AED7C.h"
+#include "game/ASubtitleManager.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F0B070C.h"
 #include "game/TUnk7F086D6C.h"
@@ -32,10 +32,10 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk7F04229C.h"
-#include "game/TUnk7F021D00.h"
+#include "game/ACheatManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AGameCamera.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F05023C.h"
 
@@ -56,7 +56,7 @@ public:
 
 class TUnk7F067140 {
 public:
-    void Unk7F067318() __asm__("LoadTRB__12TUnk80135224");
+    void Unk7F067318() __asm__("LoadTRB__11AGUIManager");
 };
 
 class TUnk7F011A28 {
@@ -83,7 +83,7 @@ public:
 
 class TUnk7F07BFFC {
 public:
-    TUnk7F07BFFC() __asm__("__12TUnk7F07DB04");
+    TUnk7F07BFFC() __asm__("__18ACollisionManager2");
 
     TUINT8 m_aUnk[0x10];
 };
@@ -128,7 +128,7 @@ void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
 void fn_7F0664BC() __asm__("Unk7F0664BC__Fv");
 void fn_7F07E308() __asm__("fn_7F07E308");
 
-void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("LoadLibrary__12TUnk80135224i");
+void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("LoadLibrary__11AGUIManageri");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
 TObject *AAppInitState::CreateTObject() { return (TObject *)new AAppInitState(); }
@@ -168,15 +168,15 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F0110B0();
         g_oTheApp.CreateSaveData();
         lbl_80135224->Unk7F067318();
-        static_cast<AGameCamera *>(lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game])->LoadSettings();
+        static_cast<AGameCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->LoadSettings();
 
-        new TUnk7F00C870();
+        new AVibrationManager();
         new TUnk7F05023C();
         new TUnk7F0697A0();
         new TUnk7F086C1C();
         new APickupManager();
         new TUnk7F0B070C();
-        new TUnk7F021D00();
+        new ACheatManager();
         new TUnk8013558C();
         ALocaleManager::Create();
         fn_7F011128();
@@ -203,8 +203,8 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F015F7C(rObj.Unk7F0A816C());
         fn_7F00FF48();
         lbl_801350A8->OnCreate();
-        new TUnk7F0AED7C();
-        TUnk7F0AED7C::ms_pSingleton->Load(T2Locale::ms_pSingleton->m_iLangId);
+        new ASubtitleManager();
+        ASubtitleManager::ms_pSingleton->Load(T2Locale::ms_pSingleton->m_iLangId);
         T2GUITextureSectionManager::Open("data/gui/texsec.trb");
         new ARandom();
         new TUnk7F086D6C();

@@ -13,7 +13,7 @@ const TCHAR *GetPickupPicture(TINT a_iType, TINT a_iLarge);
 
 // How many pickups of a kind somebody has: a picture and a number (0x68
 // bytes). Code in game/Unk7F062698.cpp.
-class TUnk7F062698 : public TUnk7F18BD34 {
+class TUnk7F062698 : public T2GUIElement {
 public:
     enum {
         COUNT_Total,
@@ -31,7 +31,7 @@ public:
 
 // Like it, but only its destructor is left in the game. Code in
 // game/Unk7F062698.cpp.
-class TUnk7F062B04 : public TUnk7F18BD34 {
+class TUnk7F062B04 : public T2GUIElement {
 public:
     virtual ~TUnk7F062B04();
 
@@ -48,7 +48,7 @@ public:
 
     void AddCount(TINT a_iType, TINT a_iCount);
 
-    T2DynamicVector<TUnk7F18BD34 *> m_aCounts; // 0x74
+    T2DynamicVector<T2GUIElement *> m_aCounts; // 0x74
     TINT m_iLarge;                             // 0x8C
 };
 

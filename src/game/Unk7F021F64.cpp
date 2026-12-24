@@ -1,16 +1,16 @@
 // Unit 0x7F021F64-0x7F02205C: TUnk7F021F64, a GUI element made of four others.
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 
-inline TUnk7F18DC14 &GetElement(TUnk7F18DC14 *a_pElements, TINT a_iIndex) { return a_pElements[a_iIndex]; }
+inline T2GUIRectangle &GetElement(T2GUIRectangle *a_pElements, TINT a_iIndex) { return a_pElements[a_iIndex]; }
 
-class TUnk7F021F64 : public TUnk7F18BD34 {
+class TUnk7F021F64 : public T2GUIElement {
 public:
     virtual ~TUnk7F021F64();
     TFLOAT UnkStripped(TBOOL a_bUnk) TSTRIPPED; // removed by the linker; its constants are left
 
-    TUnk7F18DC14 m_aElements[4]; // 0x54
+    T2GUIRectangle m_aElements[4]; // 0x54
 };
 
 struct TUnk7F02200CInit {

@@ -32,7 +32,7 @@ void TUnk7F067F80::Tick(TFLOAT a_fDeltaTime)
         m_iCurrent++;
         TMath::Wrap(m_iCurrent, 0, m_oSections.Size() - 1);
     }
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F067F80::ShowCurrentSection()
@@ -49,7 +49,7 @@ void TUnk7F067F80::ShowCurrentSection()
 
     TFLOAT fHalfWidth = fWidth * 0.5f;
     TFLOAT fHalfHeight = fHeight * 0.5f;
-    TUnk7F18D968 &rPicture = m_oPicture;
+    T2GUIPolygon &rPicture = m_oPicture;
     TVector2 *pPoints = rPicture.m_pPoints;
     pPoints[0].Set(-fHalfWidth, -fHalfHeight);
     pPoints[1].Set(fHalfWidth, -fHalfHeight);

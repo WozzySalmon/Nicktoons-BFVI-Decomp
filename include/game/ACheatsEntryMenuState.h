@@ -18,7 +18,7 @@ public:
     virtual void OnActivate();
 
     TUnk7F05FBD0 m_oScreen; // 0x15CC
-    TUnk7F008A70 m_oInput;  // 0xB254
+    AInputHelper m_oInput;  // 0xB254
 };
 
 #endif

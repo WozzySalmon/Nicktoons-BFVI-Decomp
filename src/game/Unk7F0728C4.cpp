@@ -49,7 +49,7 @@ void TUnk7F0728C4::Layout()
     for (TINT i = 0; i < iNumVisible; i++) {
         m_aEntries.At(m_aVisible.At(i)).m_pElement->RemoveSelf();
         m_oValues.AddChildTail(m_aEntries.At(m_aVisible.At(i)).m_pElement);
-        TUnk7F18BD34 *pElement = m_aEntries.At(m_aVisible.At(i)).m_pElement;
+        T2GUIElement *pElement = m_aEntries.At(m_aVisible.At(i)).m_pElement;
         TFLOAT fWidth, fHeight;
         pElement->GetDimensions(fWidth, fHeight);
         fY += fHeight * 0.5f;

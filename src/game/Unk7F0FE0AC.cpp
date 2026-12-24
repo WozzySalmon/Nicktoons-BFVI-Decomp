@@ -11,7 +11,7 @@
 #include "game/TUnk7F090D4C.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -237,12 +237,12 @@ void TUnk7F10E30CEntry::StartUnlimitedEnergy(TFLOAT a_fTime)
 void TUnk7F10E30CEntry::LoadControls()
 {
     if (m_oController.IsValid() == TTRUE)
-        SetControls(TUnk80135098::ms_pSingleton->Unk7F00A454(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0)));
+        SetControls(AInputManager2::ms_pSingleton->Unk7F00A454(AInputManager2::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0)));
 }
 
 void TUnk7F10E30CEntry::SetControls(TINT a_iControls)
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A444(TUnk80135098::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0), a_iControls);
+    AInputManager2::ms_pSingleton->Unk7F00A444(AInputManager2::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0), a_iControls);
     if (a_iControls == 0) {
         m_iUnk124 = 14;
         m_iUnk120 = 13;
@@ -252,7 +252,7 @@ void TUnk7F10E30CEntry::SetControls(TINT a_iControls)
     }
 }
 
-void TUnk7F10E30CEntry::SetController(TUnk80135098Controller a_oController)
+void TUnk7F10E30CEntry::SetController(AInputDeviceHandle a_oController)
 {
     m_oController = a_oController;
     LoadControls();

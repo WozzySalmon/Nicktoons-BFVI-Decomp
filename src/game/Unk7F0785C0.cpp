@@ -6,9 +6,9 @@
 #include "game/APlayerEntity.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F18D968.h"
-#include "game/TUnk7F18DC14.h"
-#include "game/TUnk80135224.h"
+#include "game/T2GUIPolygon.h"
+#include "game/T2GUIRectangle.h"
+#include "game/AGUIManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRenderInterface.h"
@@ -26,12 +26,12 @@ TUnk7F0785C0::TUnk7F0785C0()
     m_fUnk70 = 0.1f;
     m_iUnk50 = 1;
 
-    m_pArrow = new TUnk7F18D968();
+    m_pArrow = new T2GUIPolygon();
     m_pArrow->Unk7F18DA20(4);
     AddChildTail(m_pArrow);
     SetArrowColour(0xFFFFFFFF);
 
-    m_pIcon = new TUnk7F18DC14();
+    m_pIcon = new T2GUIRectangle();
     m_pIcon->Unk7F18DC94(0.0f, 0.0f);
     m_pIcon->SetColour(0xFFFFFFFF);
     AddChildTail(m_pIcon);
@@ -41,7 +41,7 @@ TUnk7F0785C0::TUnk7F0785C0()
     SetDimensions(vSize.y, vSize.y);
     SetAnchors(0, 4);
     UpdateShape(0.0f);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(this);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(this);
     ShowPictures(TFALSE);
     Hide();
 }
@@ -158,7 +158,7 @@ void TUnk7F0785C0::UpdatePosition()
     }
     TRenderInterface::DisplayParams *pDisplay = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)pDisplay->m_iWidth;
     TFLOAT fScaleY = fHeight / (TFLOAT)pDisplay->m_iHeight;
     vScreen.x *= fScaleX;
@@ -179,7 +179,7 @@ void TUnk7F0785C0::Unk7F078E98(TFLOAT a_fDeltaTime)
 
 void TUnk7F0785C0::Render()
 {
-    TUnk7F18BD34::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F0785C0::SetArrowColour(TUINT32 a_uiColour)

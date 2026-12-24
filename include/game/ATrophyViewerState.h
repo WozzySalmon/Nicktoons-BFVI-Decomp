@@ -2,14 +2,14 @@
 #define GAME_ATROPHYVIEWERSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F008A70.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/AInputHelper.h"
+#include "game/T2GUIElement.h"
 
 class TUnk7F0691A0;
 class TUnk7F0701C0;
 class TUnk7F071B74;
 class TUnk7F07347C;
-class TUnk7F18DC14;
+class T2GUIRectangle;
 
 // The trophies that have been won (0x10C bytes): four pages that slide in from
 // the sides. Code in game/Unk7F0526EC.cpp.
@@ -30,7 +30,7 @@ public:
     struct Page {
         TINT m_iTitle;              // 0x0: the text's number
         TBOOL m_bCanPlay;           // 0x4: whether what is selected can be played
-        TUnk7F18BD34 *m_pElement;   // 0x8
+        T2GUIElement *m_pElement;   // 0x8
     };
 
     ATrophyViewerState();
@@ -47,8 +47,8 @@ public:
     TFLOAT m_fTime;               // 0x30: since the page was changed
     TUnk7F07347C *m_pFrame;       // 0x34
     TUnk7F071B74 *m_pTitle;       // 0x38
-    TUnk7F18BD34 m_oRoot;         // 0x3C
-    TUnk7F18DC14 *m_pPrompts;     // 0x90: what the next three are in
+    T2GUIElement m_oRoot;         // 0x3C
+    T2GUIRectangle *m_pPrompts;     // 0x90: what the next three are in
     TUnk7F0691A0 *m_pBack;        // 0x94
     TUnk7F0691A0 *m_pPlay;        // 0x98
     TUnk7F0691A0 *m_pMove;        // 0x9C
@@ -59,7 +59,7 @@ public:
     Page m_aPages[NUM_PAGES];     // 0xB0
     TINT m_iPage;                 // 0xE0
     TINT m_iOldPage;              // 0xE4
-    TUnk7F008A70 m_oInput;        // 0xE8
+    AInputHelper m_oInput;        // 0xE8
     TFLOAT m_fPulse;              // 0x108: the angle of the arrows' pulse
 };
 

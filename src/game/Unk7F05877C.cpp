@@ -9,7 +9,7 @@
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -33,14 +33,14 @@ void ALoadGameMenuState::OnInsertion()
 {
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
     T2Locale::ms_pSingleton->GetString(0x48); // not used
-    m_oUnk2C.AddText(pTitle, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
         TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);
         TUnk7F06CE24 *pItem = m_oUnk2C.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
         pItem->SetEnabled(rSlot.m_iUnk0);
     }
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
 }

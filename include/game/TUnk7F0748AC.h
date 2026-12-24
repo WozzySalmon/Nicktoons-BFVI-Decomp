@@ -1,13 +1,13 @@
 #ifndef GAME_TUNK7F0748AC_H
 #define GAME_TUNK7F0748AC_H
 
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 
 class AXYZViewportManager;
 
 // Draws a line around each of the four viewports (0x5C bytes). Code in
 // game/Unk7F0748AC.cpp.
-class TUnk7F0748AC : public TUnk7F18BD34 {
+class TUnk7F0748AC : public T2GUIElement {
 public:
     TUnk7F0748AC(AXYZViewportManager *a_pViewports);
     virtual void Tick(TFLOAT a_fDeltaTime);

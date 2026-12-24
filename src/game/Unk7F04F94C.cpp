@@ -5,17 +5,17 @@
 #include "toshi/TObject.h"
 #include "game/TUnkStateMgr.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/ABaseMenuState.h"
 #include "game/InGameMenuStates.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
 void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__12TUnk7F05023Cii");
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 TClass *AInGameQuitState::GetClass() const { return &ms_oClass; }
 TObject *AInGameQuitState::CreateTObject() { return (TObject *)new AInGameQuitState(); }
@@ -37,11 +37,11 @@ void AInGameQuitState::OnInsertion()
     const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *p4 = T2Locale::ms_pSingleton->GetString(0x32);
 
-    m_oUnk2C.AddText(p1, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddText(p2, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
-    m_oUnk2C.AddButton(p3, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(p4, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.AddText(p1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oUnk2C.AddText(p2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oUnk2C.AddButton(p3, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(p4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(1);
     ABaseMenuState::OnInsertion();
 }
@@ -50,7 +50,7 @@ void AInGameQuitState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0: {
-        lbl_80135098->m_oUnk138 = TUnk80135098Controller();
+        lbl_80135098->m_oUnk138 = AInputDeviceHandle();
         TUnk7F086C1C *pUnk = lbl_801352C8;
         if (pUnk->IsInBaseCamp() == 0 && pUnk->IsInBonusLevel() == 0)
             fn_7F050D14(lbl_801351E8, 1, 0);

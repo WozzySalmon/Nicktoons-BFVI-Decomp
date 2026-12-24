@@ -5,7 +5,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F00C870.h"
+#include "game/AVibrationManager.h"
 #include "game/SaveLoad.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"

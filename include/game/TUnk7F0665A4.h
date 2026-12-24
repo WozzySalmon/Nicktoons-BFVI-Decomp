@@ -4,35 +4,35 @@
 #include "toshi/Defines.h"
 
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 
 class T2GUIFont;
-class TUnk7F18BD34;
-class TUnk7F18D968;
+class T2GUIElement;
+class T2GUIPolygon;
 
 // Small functions for the GUI's elements. Code in game/Unk7F0665A4.cpp.
 
 // Colours are 0xRRGGBBAA, their parts here from 0 to 1.
-void GetElementColour(TUnk7F18BD34 *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA);
+void GetElementColour(T2GUIElement *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA);
 void UnpackColour(TUINT32 a_uiColour, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA);
-void SetElementRGB(TUnk7F18BD34 *a_pElement, TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB);
+void SetElementRGB(T2GUIElement *a_pElement, TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB);
 // The largest difference of the colours' parts.
 TFLOAT GetColourDistance(TUINT32 a_uiColour1, TUINT32 a_uiColour2);
 // Moves a_uiColour towards a_uiTarget; TTRUE when it is there.
 TBOOL StepColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 &a_ruiOut, TBOOL a_bAlpha, TFLOAT a_fStep);
 // Sets the scale and removes a rotation.
-void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScale);
-void SetElementScale(TUnk7F18BD34 *a_pElement, TFLOAT a_fScaleX, TFLOAT a_fScaleY);
+void SetElementScale(T2GUIElement *a_pElement, TFLOAT a_fScale);
+void SetElementScale(T2GUIElement *a_pElement, TFLOAT a_fScaleX, TFLOAT a_fScaleY);
 // Mirrors a picture.
-void MirrorPicture(TUnk7F18D968 *a_pPicture);
-TBOOL IsPictureMirrored(TUnk7F18D968 *a_pPicture);
+void MirrorPicture(T2GUIPolygon *a_pPicture);
+TBOOL IsPictureMirrored(T2GUIPolygon *a_pPicture);
 // The width of the longest line of a text.
 TFLOAT GetLongestLineWidth(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TFLOAT a_fMaxWidth, TFLOAT a_fScale);
 // Adds a_pChild on the right of what is in a_pParent, which grows.
-void AddChildRight(TUnk7F18BD34 *a_pParent, TUnk7F18BD34 *a_pChild, TFLOAT a_fGap, TFLOAT a_fScale);
+void AddChildRight(T2GUIElement *a_pParent, T2GUIElement *a_pChild, TFLOAT a_fGap, TFLOAT a_fScale);
 
 // Shows a texture section in its size.
-inline void SetPictureSection(TUnk7F18DC14 *a_pPicture, const T2GUITextureSection *a_pSection)
+inline void SetPictureSection(T2GUIRectangle *a_pPicture, const T2GUITextureSection *a_pSection)
 {
     a_pPicture->Unk7F18DC94(a_pSection->GetWidth(), a_pSection->GetHeight());
     a_pPicture->Unk7F18DCA0(a_pSection, TFALSE);

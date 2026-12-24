@@ -5,7 +5,7 @@
 #include "game/AConsoleVar.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/AVisibleEntity.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 
 class AGreatCarapaceBack;
 class AGreatCarapaceHead;
@@ -15,7 +15,7 @@ class APropCatapult;
 // The great carapace, a boss (0x1A80 bytes): a crab that is driven back into
 // the water with catapults, while parts of its shell break off. Code in
 // game/Unk7F0E8FF4.cpp.
-class AGreatCarapace : public AVisibleEntity, public TUnk7F0CB7D4 {
+class AGreatCarapace : public AVisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -87,7 +87,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
         __asm__("Unk7F0EB68C__14AGreatCarapacePvP15AEntityIOPacket");
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0EA6F0__14AGreatCarapace");
@@ -140,7 +140,7 @@ public:
     TINT m_iRightShoulderNode; // 0x188
     TINT m_iHeadNode;       // 0x18C
     TINT m_iSandBlastNode;  // 0x190
-    TUnk7F082750 *m_pCollision;          // 0x194
+    ACollisionObject *m_pCollision;          // 0x194
     AGreatCarapaceHead *m_pHead;         // 0x198
     AGreatCarapaceBack *m_pCarapace;     // 0x19C
     AGreatCarapaceBack *m_pLeftShoulder; // 0x1A0

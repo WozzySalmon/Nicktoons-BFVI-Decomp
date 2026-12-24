@@ -2,14 +2,14 @@
 #define GAME_TUNK7F065C84_H
 
 #include "game/AMainThreadJob.h"
-#include "game/TUnk7F18BD34.h"
-#include "game/TUnk7F18D968.h"
+#include "game/T2GUIElement.h"
+#include "game/T2GUIPolygon.h"
 
 class ATextureLibrary;
 
 // A GUI element that fills the screen with a picture (0xF8 bytes): six
 // textures of a library of their own. Code in game/Unk7F065C84.cpp.
-class TUnk7F065C84 : public TUnk7F18BD34 {
+class TUnk7F065C84 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 2,
@@ -36,7 +36,7 @@ public:
     TINT GetState() const TSTRIPPED;
 
     ATextureLibrary *m_pLibrary;                       // 0x54
-    TUnk7F18D968 *m_apPictures[NUM_ROWS * NUM_COLUMNS]; // 0x58
+    T2GUIPolygon *m_apPictures[NUM_ROWS * NUM_COLUMNS]; // 0x58
     AMatLibLoaderJob *m_pJob;                          // 0x70
     TINT m_eState;                                     // 0x74
     TCHAR m_szName[0x80];                              // 0x78

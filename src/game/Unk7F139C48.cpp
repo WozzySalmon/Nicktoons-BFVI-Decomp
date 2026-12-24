@@ -12,16 +12,16 @@
 #include "game/AStaticCVars.h"
 #include "game/GameWorld.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F022458.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/AInstanceRenderer.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/APickupManager.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
-inline TUnk7F082750 *APickup::GetCollisionObject() { return m_pCollision; }
+inline ACollisionObject *APickup::GetCollisionObject() { return m_pCollision; }
 inline void APickup::OnDropFinished() {}
 inline const TCHAR *APickup::GetModelName() { return ""; }
 inline AEntityModelComponent *APickup::GetModelComponent() { return TNULL; }
@@ -32,7 +32,7 @@ public:
     APickupCollisionFunctor(APickup *a_pPickup) : m_pPickup(a_pPickup) {}
     virtual ~APickupCollisionFunctor() {}
 
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
         if (a_pObject->GetOwner()->IsA(&APropDeathZone::ms_oClass)) {
             m_pPickup->Splash();
@@ -40,7 +40,7 @@ public:
         }
         return TFALSE;
     }
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject) { return a_pObject->GetOwner() == m_pPickup->m_pIgnoredEntity; }
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject) { return a_pObject->GetOwner() == m_pPickup->m_pIgnoredEntity; }
 
     APickup *m_pPickup; // 0x4
 };
@@ -66,7 +66,7 @@ APickup::~APickup()
 {
     DeleteCollision();
     if (m_iModel != -1) {
-        TUnk7F022458::GetSingleton()->RemoveModel(m_iModel);
+        AInstanceRenderer::GetSingleton()->RemoveModel(m_iModel);
         m_iModel = -1;
     }
 }
@@ -107,14 +107,14 @@ void APickup::Hide()
 void APickup::ProcessParams(AEntityParams *a_pParams)
 {
     ABaseEntity::ProcessParams(a_pParams);
-    TUnk7F0CB7D4::ProcessParams(a_pParams);
+    ATriggerUtil::ProcessParams(a_pParams);
     a_pParams->Unk7F0C8E44(&m_fRespawnTime, "RespawnTime");
     LoadModel();
 }
 
 void APickup::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
     m_pFlags->m_uFlags |= 0x20000;
     SetBBox(TVector4(0.35f, 0.35f, 0.35f, 1.0f));
     m_vSpawnPosition = GetPosition();
@@ -123,7 +123,7 @@ void APickup::PostCreate()
 void APickup::LoadModel()
 {
     if (!(m_uiPickupFlags & PICKUPFLAG_NoMesh))
-        m_iModel = TUnk7F022458::GetSingleton()->AddModel(GetModelName());
+        m_iModel = AInstanceRenderer::GetSingleton()->AddModel(GetModelName());
     InitCollision();
 }
 
@@ -142,7 +142,7 @@ void APickup::SetBBox(TVector4 a_vHalfSize)
 
 TVector4 APickup::GetBasePosition()
 {
-    TUnk7F082750 *pCollision = GetCollisionObject();
+    ACollisionObject *pCollision = GetCollisionObject();
     if (pCollision)
         return pCollision->GetCenter();
     return ABaseEntity::GetBasePosition();
@@ -193,7 +193,7 @@ void APickup::Render()
 {
     m_oShadow.Unk7F09037C(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
     if (m_iModel != -1)
-        TUnk7F022458::GetSingleton()->Add(m_iModel, lbl_801355B0->GetRotation(m_uiRotationIndex), &GetPosition(), m_fAlpha, 0xFFFFFFFF);
+        AInstanceRenderer::GetSingleton()->Add(m_iModel, lbl_801355B0->GetRotation(m_uiRotationIndex), &GetPosition(), m_fAlpha, 0xFFFFFFFF);
 }
 
 void APickup::UpdateRespawn(TFLOAT a_fDeltaTime)
@@ -313,8 +313,8 @@ void APickup::UpdateDrop(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fStep;
     APickupCollisionFunctor oFunctor(this);
-    TUnk7F082750 *pIgnore = m_pIgnoredEntity->GetCollisionObject();
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07C420(GetBasePosition(), GetHalfSize(), vMove, fDistance, vNormal, 0.0f, fStep, pIgnore,
+    ACollisionObject *pIgnore = m_pIgnoredEntity->GetCollisionObject();
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07C420(GetBasePosition(), GetHalfSize(), vMove, fDistance, vNormal, 0.0f, fStep, pIgnore,
                                                                  &oFunctor, 0x28, -0xB1, 0x27);
     if (pHit) {
         if (m_vVelocity.Magnitude() <= 1.5f) {
@@ -377,7 +377,7 @@ void APickup::Create()
 void APickup::CreateCollision()
 {
     if (!GetCollisionObject())
-        m_pCollision = new TUnk7F082750(this, 1, -1);
+        m_pCollision = new ACollisionObject(this, 1, -1);
     m_pCollision->m_iUnk8C = 0;
     SetVisible(TTRUE);
 }

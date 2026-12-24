@@ -68,7 +68,7 @@ TUnk7F062698::TUnk7F062698(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     m_pText->GetDimensions(afText[0], afText[1]);
     AddChildTail(m_pText);
     const TFLOAT fGap = -5.0f;
-    TUnk7F18BD34::SetDimensions(afText[0] + afPicture[0] + fGap, afPicture[1]);
+    T2GUIElement::SetDimensions(afText[0] + afPicture[0] + fGap, afPicture[1]);
     SetAnchors(1, 1);
 }
 

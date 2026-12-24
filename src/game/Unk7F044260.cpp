@@ -5,21 +5,21 @@
 #include "game/AGameState.h"
 #include "game/AProjectileManager.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F043934.h"
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk80135084.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AEnemyManager.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 class T2GUIFont;
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
@@ -46,7 +46,7 @@ public:
 
     TINT m_iState;            // 0x2C
     TFLOAT m_fUnk30;          // 0x30
-    TUnk7F008A70 m_oInput;    // 0x34
+    AInputHelper m_oInput;    // 0x34
     TUnk7F071B74 m_oText;     // 0x54
     TUnk7F0703CC m_oPanel;    // 0x1C8
 };
@@ -89,8 +89,8 @@ void TUnk7F044260::OnInsertion()
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
     m_oPanel.Show();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPanel);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPanel);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
 
     AProjectileManager::ms_pSingleton->InitPool(0, 10);
     AEnemyManager::ms_pSingleton->InitEnemyPool(0, 10);

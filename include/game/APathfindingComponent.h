@@ -9,8 +9,8 @@ class ABaseEntity;
 class AAINavigator;
 class AAIPathFinder;
 class AAISteer;
-class TUnk7F082750;
-class TUnk7F0BE9A4;
+class ACollisionObject;
+class AGndMotorComponent;
 
 // The path finding of an AI character (OpenToshi's), 0x50 bytes: ticks its
 // move probe, steering, path finder and navigator. ABaseEntity's
@@ -33,11 +33,11 @@ public:
     struct Obstruction {
         void Reset();
 
-        TUnk7F082750 *m_pObject; // 0x0
+        ACollisionObject *m_pObject; // 0x0
         TVector4 m_vNormal; // 0x10
     };
 
-    APathfindingComponent(ABaseEntity *a_pEntity, TUnk7F0BE9A4 *a_pMotor);
+    APathfindingComponent(ABaseEntity *a_pEntity, AGndMotorComponent *a_pMotor);
     virtual ~APathfindingComponent();
     virtual void Tick(TFLOAT a_fDeltaTime); // OpenToshi's Tick
     virtual void ResetComponent();                    // OpenToshi's ResetComponent
@@ -51,14 +51,14 @@ public:
     TINT GetCollisionFlags() const TSTRIPPED;
     // AAIMoveProbe's, with a_iFlags from now on.
     TINT CheckGroundMove(const TVector4 &a_rcStart, TVector4 &a_rvGoal, TINT a_iFlags) TSTRIPPED;
-    TUnk7F0BE9A4 *GetMotor() const TSTRIPPED;
+    AGndMotorComponent *GetMotor() const TSTRIPPED;
     AAIMoveProbe *GetMoveProbe() const TSTRIPPED;
     AAISteer *GetSteer() const TSTRIPPED;
     AAIPathFinder *GetPathFinder() const TSTRIPPED;
     AAINavigator *GetNavigator() const TSTRIPPED;
     Obstruction &GetObstruction() TSTRIPPED;
 
-    TUnk7F0BE9A4 *m_pMotor;       // 0xC
+    AGndMotorComponent *m_pMotor;       // 0xC
     AAIMoveProbe *m_pMoveProbe;   // 0x10
     AAISteer *m_pSteer;           // 0x14
     AAIPathFinder *m_pPathFinder; // 0x18
@@ -100,7 +100,7 @@ inline TINT APathfindingComponent::CheckGroundMove(const TVector4 &a_rcStart, TV
     return m_pMoveProbe->CheckGroundMove(a_rcStart, a_rvGoal, a_iFlags);
 }
 
-inline TUnk7F0BE9A4 *APathfindingComponent::GetMotor() const
+inline AGndMotorComponent *APathfindingComponent::GetMotor() const
 {
     return m_pMotor;
 }

@@ -5,7 +5,7 @@
 #include "game/TUnk7F079B34.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern T2GUIFont *lbl_8013521C;
 
@@ -32,7 +32,7 @@ void TUnk7F079B34::Init()
     m_oSpiral.SetAnchors(4, 4);
     AddChildTail(&m_oSpiral);
     SetTime(0.0f);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fScale = pData->m_fUnk970;
     m_oText.SetFont(m_pFont, 0.0f);
     m_oText.SetText(m_wszTime);
@@ -62,7 +62,7 @@ void TUnk7F079B34::Update(TFLOAT a_fTime, TBOOL a_bCountsDown, TFLOAT a_fDeltaTi
         bLow = a_fTime >= a_fLowTime;
     else if (a_fTime <= a_fLowTime)
         bLow = TTRUE;
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUINT32 uiColour = PackColour(pData->m_afUnk97C[0], pData->m_afUnk97C[1], pData->m_afUnk97C[2], 1.0f);
     if (bLow) {
         if (m_bFlash)
@@ -86,5 +86,5 @@ void TUnk7F079B34::SetTime(TFLOAT a_fTime)
     TINT iTime = TMath::CeilToInt(a_fTime);
     iTime = TMath::Max(iTime, 0);
     TStringManager::String16Format(m_wszTime, 4, (const TWCHAR *)"\0%\0d\0", iTime);
-    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk970));
+    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk970));
 }

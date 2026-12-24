@@ -13,8 +13,8 @@
 #include "game/ATRBResourceFactory.h"
 #include "game/TUnk7F033410.h"
 #include "game/TUnk80135084.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
@@ -128,7 +128,7 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
         }
 
         TVector4 vPosition = lbl_80135134->Unk7F029DBC()->GetMatrix().GetTranslation();
-        TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+        AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         if (pInput->IsActionDown(3, pInput->m_aUnk4[0]))
             vPosition.y += a_fDeltaTime * 10.0f;
         else if (pInput->IsActionDown(2, pInput->m_aUnk4[0]))
@@ -147,7 +147,7 @@ void AFXPreviewState::OnInsertion()
     TUnk7F033410 *pLight = new TUnk7F033410();
     pLight->Load(strLighting);
     AGameState::OnInsertion();
-    lbl_80135134->Unk7F029DD0(TUnk80135134::CAMERA_Free);
+    lbl_80135134->Unk7F029DD0(ACameraManager::CAMERA_Free);
     lbl_80135134->Unk7F029DBC()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     new TUnk80135084(TFALSE);
     TUnk80135084 *pModels = lbl_80135084;

@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "game/TUnkSingletonBase.h"
 
-class TUnk7F0AE88C;
+class ASubtitle;
 
 // Plays the voices, one at a time, from a file that holds them all. (Its name
 // is from the path in its .rodata: Source/Sound/ASimpleVOManager.cpp.)
@@ -50,7 +50,7 @@ public:
     TINT m_iChannel;          // 0xC
     TINT m_iSound;            // 0x10: the sound's number, or -1
     const TCHAR *m_szText;    // 0x14
-    TUnk7F0AE88C *m_pUnk18;   // 0x18
+    ASubtitle *m_pUnk18;   // 0x18
     TINT m_iUnk1C;            // 0x1C: 1 while nothing is to be updated
 };
 

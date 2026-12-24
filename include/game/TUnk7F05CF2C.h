@@ -10,7 +10,7 @@
 
 // A time (0x364 bytes): its minutes and seconds, and its hundredths. Code in
 // game/Unk7F05CF7C.cpp.
-class TUnk7F05CFEC : public TUnk7F18BD34 {
+class TUnk7F05CFEC : public T2GUIElement {
 public:
     enum {
         PART_Seconds,
@@ -40,7 +40,7 @@ public:
 
 // Which of the three rounds a player has won (0x5B8 bytes). Code in
 // game/Unk7F05CBA8.cpp.
-class TUnk7F05CF2C : public TUnk7F18BD34 {
+class TUnk7F05CF2C : public T2GUIElement {
 public:
     enum {
         NUM_ROUNDS = 3
@@ -50,7 +50,7 @@ public:
         Round();
 
         TUnk7F0703CC m_oPicture; // 0x0
-        TUnk7F18BD34 m_oArea;    // 0x16C: keeps its place while the picture grows
+        T2GUIElement m_oArea;    // 0x16C: keeps its place while the picture grows
         TFLOAT m_fScale;         // 0x1C0
         TFLOAT m_fGap;           // 0x1C4: before it
         TBOOL m_bWon;            // 0x1C8
@@ -69,7 +69,7 @@ public:
 
 // The times of a bonus level: the time so far, and the other player's to beat
 // (0x794 bytes). Code in game/Unk7F05B768.cpp.
-class TUnk7F05B768 : public TUnk7F18BD34 {
+class TUnk7F05B768 : public T2GUIElement {
 public:
     enum {
         TIME_Now,
@@ -86,7 +86,7 @@ public:
     void GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY);
 
     T2Array<TUnk7F05CFEC, NUM_TIMES> m_aTimes; // 0x54
-    TUnk7F18DC14 m_oPicture;                   // 0x71C
+    T2GUIRectangle m_oPicture;                   // 0x71C
 };
 
 #endif

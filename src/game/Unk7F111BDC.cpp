@@ -11,9 +11,9 @@
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerInlines.h"
 #include "game/APlayerSchedule.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk80135134.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMath.h"
 
@@ -309,7 +309,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
                             // He bounces off a wall.
                             SetState(STATE_SlideEnd);
                             GetMotor()->Launch(m_vSlideDirection * -GetData()->m_fCrashSpeed, m_fStateLength, GetData()->m_fCrashDrag, TFALSE);
-                            TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
+                            ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
                             return;
                         }
                     } else {

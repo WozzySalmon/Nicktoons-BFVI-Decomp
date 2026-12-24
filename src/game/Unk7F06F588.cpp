@@ -10,7 +10,7 @@ TUnk7F06F588::TUnk7F06F588(TINT a_iNumRows, TINT a_iNumColumns, TFLOAT a_fRowGap
 {
     m_pHeights = new TFLOAT[m_iNumRows];
     m_pWidths = new TFLOAT[m_iNumColumns];
-    m_ppElements = new TUnk7F18BD34 *[m_iNumRows * m_iNumColumns];
+    m_ppElements = new T2GUIElement *[m_iNumRows * m_iNumColumns];
     for (TINT i = 0; i < m_iNumRows * m_iNumColumns; i++)
         m_ppElements[i] = TNULL;
 }
@@ -22,14 +22,14 @@ TUnk7F06F588::~TUnk7F06F588()
     TFree(m_ppElements);
 }
 
-void TUnk7F06F588::AddElement(TUnk7F18BD34 *a_pElement, TINT a_iRow, TINT a_iColumn)
+void TUnk7F06F588::AddElement(T2GUIElement *a_pElement, TINT a_iRow, TINT a_iColumn)
 {
     m_ppElements[a_iRow * m_iNumColumns + a_iColumn] = a_pElement;
     m_bPlaced = TFALSE;
     AddChildTail(a_pElement);
 }
 
-void TUnk7F06F588::RemoveElement(TUnk7F18BD34 *a_pElement)
+void TUnk7F06F588::RemoveElement(T2GUIElement *a_pElement)
 {
     for (TINT i = 0; i < m_iNumRows * m_iNumColumns; i++) {
         if (m_ppElements[i] == a_pElement)
@@ -39,7 +39,7 @@ void TUnk7F06F588::RemoveElement(TUnk7F18BD34 *a_pElement)
     a_pElement->RemoveSelf();
 }
 
-TUnk7F18BD34 *TUnk7F06F588::GetElement(TINT a_iRow, TINT a_iColumn)
+T2GUIElement *TUnk7F06F588::GetElement(TINT a_iRow, TINT a_iColumn)
 {
     return m_ppElements[a_iRow * m_iNumColumns + a_iColumn];
 }
@@ -48,7 +48,7 @@ void TUnk7F06F588::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_bPlaced)
         Layout();
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F06F588::Layout()
@@ -60,7 +60,7 @@ void TUnk7F06F588::Layout()
 
     for (TINT iRow = 0; iRow < m_iNumRows; iRow++) {
         for (TINT iColumn = 0; iColumn < m_iNumColumns; iColumn++) {
-            TUnk7F18BD34 *pElement = m_ppElements[iRow * m_iNumColumns + iColumn];
+            T2GUIElement *pElement = m_ppElements[iRow * m_iNumColumns + iColumn];
             if (pElement) {
                 TFLOAT fWidth, fHeight;
                 pElement->GetDimensions(fWidth, fHeight);
@@ -75,7 +75,7 @@ void TUnk7F06F588::Layout()
     for (TINT iRow = 0; iRow < m_iNumRows; iRow++) {
         fX = 0.0f;
         for (TINT iColumn = 0; iColumn < m_iNumColumns; iColumn++) {
-            TUnk7F18BD34 *pElement = m_ppElements[iRow * m_iNumColumns + iColumn];
+            T2GUIElement *pElement = m_ppElements[iRow * m_iNumColumns + iColumn];
             if (pElement) {
                 TFLOAT fWidth, fHeight;
                 pElement->GetDimensions(fWidth, fHeight);

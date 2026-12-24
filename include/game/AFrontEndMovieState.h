@@ -2,7 +2,7 @@
 #define GAME_AFRONTENDMOVIESTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F065C84.h"
 
 // The legal text and the logos when the game starts, while it loads what all
@@ -48,7 +48,7 @@ public:
     STATE m_eState;               // 0x128
     TBOOL m_bSkipMovie;           // 0x12C
     TBOOL m_bSkipAllMovies;       // 0x130
-    TUnk7F008A70 m_oInput;        // 0x134
+    AInputHelper m_oInput;        // 0x134
     TBOOL m_bEntityDataLoaded;    // 0x154
 };
 

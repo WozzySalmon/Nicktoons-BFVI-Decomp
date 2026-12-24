@@ -5,7 +5,7 @@
 #include "game/APropTriggerConstantEnemy.h"
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80135554.h"
+#include "game/AWaypointData.h"
 
 TClass *APropTriggerConstantEnemy::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerConstantEnemy::CreateTObject() { return (TObject *)new APropTriggerConstantEnemy(); }
@@ -78,8 +78,8 @@ void APropTriggerConstantEnemy::Tick(TFLOAT a_fDeltaTime)
                     EnemyInfo &rInfo = m_oEnemyInfos[i];
                     if (rInfo.m_eState != EnemyInfo::STATE_Spawned && rInfo.m_eState != EnemyInfo::STATE_Fired) {
                         m_iEnemyToSpawn = i;
-                        TUnk80135554Path *pPath = PickPath();
-                        TUnk80135554Point &rStart = pPath->GetPoint(pPath->FindStart());
+                        AWaypointDataPath *pPath = PickPath();
+                        AWaypointDataPoint &rStart = pPath->GetPoint(pPath->FindStart());
                         rInfo.m_vPosition = rStart.m_pUnk08->m_vUnk30;
                         rInfo.m_pPath = pPath;
                         rInfo.m_eState = EnemyInfo::STATE_Fired;
@@ -93,7 +93,7 @@ void APropTriggerConstantEnemy::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TUnk80135554Path *APropTriggerConstantEnemy::PickPath()
+AWaypointDataPath *APropTriggerConstantEnemy::PickPath()
 {
     if (m_iNumPaths <= 0)
         return TNULL;

@@ -6,7 +6,7 @@
 #include "game/ARockMonster.h"
 #include "game/ASandMonster.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 
 TClass *APropQuicksand::GetClass() const { return &ms_oClass; }
@@ -28,7 +28,7 @@ APropQuicksand::~APropQuicksand() {}
 void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
-    TUnk7F0CB7D4::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8E44(&m_fSolidTime, "SolidTime");
     m_iUnk60 = 2;
     GetCollisionObject()->m_iUnk8C = 2;
@@ -36,7 +36,7 @@ void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
 
 void APropQuicksand::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
 }
 
 void APropQuicksand::Tick(TFLOAT a_fDeltaTime)

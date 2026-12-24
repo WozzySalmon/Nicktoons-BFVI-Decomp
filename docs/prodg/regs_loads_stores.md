@@ -1462,7 +1462,7 @@ variable:
 
 - a local passed as an argument that is written as a literal in ours:
   `TINT iFlags = 0;` ... `Unk7F07C9F4(..., iFlags, ~0xB0, 4)`
-  (`TUnk7F090298::FindGround`);
+  (`AShadow::FindGround`);
 - a flag the loop sets and only an assert read (`bFound`: the entity system's
   two table loops); then nothing in the code uses it: ask the owner
   (`DEADCODE`).

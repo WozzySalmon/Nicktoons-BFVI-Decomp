@@ -1,16 +1,16 @@
-// Unit 0x7F18D968-0x7F18DC14: TUnk7F18D968 (include/game/TUnk7F18D968.h), a GUI
+// Unit 0x7F18D968-0x7F18DC14: T2GUIPolygon (include/game/T2GUIPolygon.h), a GUI
 // element that draws a textured polygon from a list of points.
 
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F18D968.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUIPolygon.h"
+#include "game/T2GUI.h"
 
 // The largest TFLOAT and its negative.
 extern const TFLOAT lbl_80136CCC __asm__("lbl_80136CCC");
 extern const TFLOAT lbl_80136CD0 __asm__("lbl_80136CD0");
 
-TUnk7F18D968::TUnk7F18D968()
+T2GUIPolygon::T2GUIPolygon()
 {
     m_pMaterial = TNULL;
     m_iNumPoints = 0;
@@ -19,7 +19,7 @@ TUnk7F18D968::TUnk7F18D968()
     m_bHasDimensions = TFALSE;
 }
 
-TUnk7F18D968::~TUnk7F18D968()
+T2GUIPolygon::~T2GUIPolygon()
 {
     if (m_pUVs)
         delete[] m_pUVs;
@@ -27,19 +27,19 @@ TUnk7F18D968::~TUnk7F18D968()
         delete[] m_pPoints;
 }
 
-void TUnk7F18D968::Unk7F18DA20(TINT a_iCount)
+void T2GUIPolygon::Unk7F18DA20(TINT a_iCount)
 {
     m_iNumPoints = a_iCount;
     m_pPoints = new TVector2[a_iCount];
     m_pUVs = new TVector2[a_iCount];
 }
 
-TBOOL TUnk7F18D968::IsPointInside(const TFLOAT *a_pfPoint)
+TBOOL T2GUIPolygon::IsPointInside(const TFLOAT *a_pfPoint)
 {
     return TFALSE;
 }
 
-void TUnk7F18D968::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (!m_bHasDimensions) {
         TFLOAT fMinX = lbl_80136CD0;
@@ -69,15 +69,15 @@ void TUnk7F18D968::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     }
 }
 
-void TUnk7F18D968::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
 }
 
-void TUnk7F18D968::Render()
+void T2GUIPolygon::Render()
 {
     T2GUIRenderer *pRenderer = lbl_80135760->Unk7F18BAC4();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_uiColour);
     pRenderer->RenderTriStrip(m_pPoints, m_pUVs, m_iNumPoints);
-    TUnk7F18BD34::Render();
+    T2GUIElement::Render();
 }

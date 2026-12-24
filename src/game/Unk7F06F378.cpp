@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F06F378.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 
 TUnk7F06F378::TUnk7F06F378()
     : TUnk7F069FD0(TNULL)
@@ -14,7 +14,7 @@ TUnk7F06F378::~TUnk7F06F378()
 {
 }
 
-void TUnk7F06F378::Start(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement)
+void TUnk7F06F378::Start(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oValue.SetSettings(a_rcSettings);
     AddElement(a_pElement);

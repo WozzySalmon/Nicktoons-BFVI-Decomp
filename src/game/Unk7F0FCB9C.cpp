@@ -9,7 +9,7 @@
 #include "game/AFairy.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk8013558C.h"
 

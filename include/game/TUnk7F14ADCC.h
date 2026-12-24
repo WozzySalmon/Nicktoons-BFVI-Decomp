@@ -14,7 +14,7 @@ public:
 };
 
 // A climb on an APropClimbable (0x40 bytes): checked by AAIMoveProbe and
-// followed by TUnk7F0BE9A4 (at 0x380). OpenToshi has nothing like it. Code in
+// followed by AGndMotorComponent (at 0x380). OpenToshi has nothing like it. Code in
 // game/Unk7F14ADCC.cpp.
 class TUnk7F14ADCC {
 public:

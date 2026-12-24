@@ -3,7 +3,7 @@
 
 #include "game/ACharEntity.h"
 #include "game/AProp.h"
-#include "game/TUnk7F090298.h"
+#include "game/AShadow.h"
 
 class APlayerEntity;
 class APropTurretBase;
@@ -91,7 +91,7 @@ public:
     TBOOL m_bUnk1E8;            // 0x1E8: always TFALSE; it wouldn't do anything
     TFLOAT m_fDeathFlyDelay;    // 0x1EC: -1 for never
     TFLOAT m_fDeathYVelocity;   // 0x1F0
-    TUnk7F090298 m_oShadow;     // 0x200
+    AShadow m_oShadow;     // 0x200
 };
 
 #endif

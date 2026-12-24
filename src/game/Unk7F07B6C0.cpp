@@ -158,13 +158,13 @@ static inline TUnk7F07B6C0Vertices GetTriangle(const TUnk7F07B414Hits::Item *a_p
     return oVertices;
 }
 
-TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                           TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
                           TFLOAT &a_rfStep)
 {
     TFLOAT fBest = 1.0f;
     a_rfStep = -1.0f;
-    TUnk7F082750 *pObject = TNULL;
+    ACollisionObject *pObject = TNULL;
     TUnk7F07B414Hits::Item *pHit = TNULL;
     for (TINT i = 0; i < a_pHits->m_oInUse.Count(); i++) {
         TUnk7F07B414Hits::Item *pItems = a_pHits->m_oInUse.AtUnsafe(i)->m_aItems;
@@ -176,7 +176,7 @@ TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize
                 fDistance = a_rfDistance;
                 if (fn_7F18EEA0(a_rcFrom, a_rcHalfSize, a_rcDirection, pItem->m_vCenter, pItem->m_vHalfSize, a_rvNormal, fDistance)) {
                     pHit = TNULL;
-                    pObject = (TUnk7F082750 *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
+                    pObject = (ACollisionObject *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
                     a_rvNormal = TVector4::VEC_ZERO;
                     a_rfDistance = fDistance;
                 }
@@ -196,7 +196,7 @@ TUnk7F082750 *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize
                     if (bHit && fDistance <= a_rfDistance && fDot < fBest) {
                         fBest = fDot;
                         pHit = pTriangle;
-                        pObject = (TUnk7F082750 *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
+                        pObject = (ACollisionObject *)a_pHits->m_oInUse.AtUnsafe(i)->m_iUnk00;
                         a_rvNormal = pTriangle->m_vCenter;
                         a_rfDistance = fDistance;
                     }

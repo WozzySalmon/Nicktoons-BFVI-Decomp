@@ -2,15 +2,15 @@
 #define GAME_ASOUNDDEBUGSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F008A70.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/AInputHelper.h"
+#include "game/T2GUITextBox.h"
 
 class ASoundBank;
 
 // The sound test's list (0x4BEC bytes): the memory that is left, a row for
 // each sound bank (a button loads or unloads it), the number of a sound and
 // a row that plays it.
-class TUnk7F013D50 : public TUnk7F18BD34 {
+class TUnk7F013D50 : public T2GUIElement {
 public:
     enum {
         ROW_MEMORY = 0,
@@ -22,7 +22,7 @@ public:
 
     // A row with its text's buffer (0x16C bytes).
     struct Row {
-        TUnk7F18DF4C m_oText;    // 0x0
+        T2GUITextBox m_oText;    // 0x0
         TWCHAR m_wszBuffer[120]; // 0x7C
     };
 
@@ -47,7 +47,7 @@ public:
     TBOOL m_bPlaying;        // 0x4BB8
     TINT m_iVoice;           // 0x4BBC
     TINT m_iOldMask;         // 0x4BC0
-    TUnk7F008A70 m_oButtons; // 0x4BC4
+    AInputHelper m_oButtons; // 0x4BC4
     TFLOAT m_fHeldTime;      // 0x4BE4: how long left or right is held
     TFLOAT m_fStepTime;      // 0x4BE8: the time since the last step
 };
@@ -68,7 +68,7 @@ public:
     virtual void OnActivate();
 
     TUnk7F013D50 m_oList;    // 0x2C
-    TUnk7F008A70 m_oButtons; // 0x4C18
+    AInputHelper m_oButtons; // 0x4C18
     TINT m_iOldMask;         // 0x4C38
 };
 

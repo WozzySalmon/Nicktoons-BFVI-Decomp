@@ -19,7 +19,7 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/TUnk7F043934.h"
 #include "game/TUnk7F05023C.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/TUnkStateMgr.h"
 
 class AArtistMenuState : public ABaseMenuState {

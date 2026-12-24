@@ -3,8 +3,8 @@
 #include "game/ACharEntity.h"
 #include "game/AMovePCCamera.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMemory.h"
 
@@ -49,7 +49,7 @@ TBOOL AMovePCCamera::GetTarget(TVector4 &a_rvPosition)
     const TVector4 &rcDirection = GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     const TVector4 &rcPosition = GetMatrix().GetTranslation();
     TFLOAT fDistance = 100.0f;
-    TBOOL bHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(rcPosition, rcDirection, fDistance, m_pCharacter->GetCollisionObject(), TNULL, 0, -0xB1, 0x27) != TNULL;
+    TBOOL bHit = ACollisionManager2::GetSingleton()->Unk7F07D228(rcPosition, rcDirection, fDistance, m_pCharacter->GetCollisionObject(), TNULL, 0, -0xB1, 0x27) != TNULL;
     if (bHit) {
     TVector4 vTarget = rcPosition + rcDirection * fDistance;
     a_rvPosition = vTarget;

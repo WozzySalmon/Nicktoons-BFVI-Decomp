@@ -5,7 +5,7 @@
 
 // A value of a menu's entry that has two texts, one above the other (0x33C
 // bytes). Code in game/Unk7F0726C4.cpp.
-class TUnk7F0726C4 : public TUnk7F18BD34 {
+class TUnk7F0726C4 : public T2GUIElement {
 public:
     TUnk7F0726C4();
     virtual ~TUnk7F0726C4();

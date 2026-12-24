@@ -25,7 +25,7 @@ public:
     virtual void ReleaseEnemy(AEnemy *a_pEnemy);
 
     // A path that wasn't used since all of them were used.
-    TUnk80135554Path *PickPath();
+    AWaypointDataPath *PickPath();
     // The generator's ooze has landed there.
     void OnLanded(const TVector4 &a_rcPosition);
     TINT GetEnemyType(TINT a_iEnemy) TSTRIPPED;

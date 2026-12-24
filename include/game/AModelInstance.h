@@ -9,7 +9,7 @@ class TModelAnimInterface;
 class AModel;
 class ASoundBreakpointComponent;
 class TUnk7F081F48;
-class TUnk7F024FD4;
+class ABreakpointComponent;
 class TUnk7F17BC10;
 
 // A model in the world (0x70 bytes): the scene object that draws it, its
@@ -84,7 +84,7 @@ public:
     TUnk7F17BC10 *m_pUnk4C;         // 0x4C
     TUnk7F081F48 *m_pUnk50;         // 0x50
     ASoundBreakpointComponent *m_pUnk54;         // 0x54
-    TUnk7F024FD4 *m_pUnk58;         // 0x58
+    ABreakpointComponent *m_pUnk58;         // 0x58
     TUINT16 m_uiUnk5C;              // 0x5C
 };
 

@@ -5,9 +5,9 @@
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 
-class APropBonusLevelFinish : public AInvisibleEntity, public TUnk7F0CB7D4 {
+class APropBonusLevelFinish : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -42,13 +42,13 @@ APropBonusLevelFinish::~APropBonusLevelFinish() {}
 void APropBonusLevelFinish::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
-    TUnk7F0CB7D4::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8D90(&m_iSection, "Section");
 }
 
 void APropBonusLevelFinish::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
 }
 
 void APropBonusLevelFinish::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

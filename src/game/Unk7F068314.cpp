@@ -7,15 +7,15 @@
 #include "game/TUnk7F0664BC.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F0683D0.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 // The controller that pressed a button last.
 void *lbl_80135238 = TNULL;
 
 TUnk7F0683D0::TUnk7F0683D0()
-    : TUnk7F07347C(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374),
-      m_pTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C), m_pfnCallback(TNULL), m_pUserData(TNULL),
+    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374),
+      m_pTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C), m_pfnCallback(TNULL), m_pUserData(TNULL),
       m_pFont(Unk7F066560(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
@@ -67,7 +67,7 @@ void TUnk7F0683D0::SetStyle(const TUnk7F07347CStyle *a_pStyle)
 void TUnk7F0683D0::SetText(const TWCHAR *a_wszText)
 {
     TFLOAT fScreenWidth, fScreenHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     TFLOAT fMaxWidth = GetLongestLineWidth(a_wszText, m_pFont, fScreenWidth * 0.85f, 1.0f);
     m_wszText = a_wszText;
     m_oText.SetText(a_wszText);
@@ -88,7 +88,7 @@ void TUnk7F0683D0::SetText(const TWCHAR *a_wszText)
     fHeight += fCornerHeight + m_pTextStyle->m_fMarginY;
     SetDimensions(fWidth, fHeight);
 
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TMath::FloorToInt(m_pFont->GetTextHeightWrapped(a_wszText, fLineWidth, 1.0f) / m_pFont->GetLineHeight());
     m_pFont->GetLinesMargin();
     m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnk608 * fTextHeight * 0.5f);
@@ -134,7 +134,7 @@ void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
 {
     m_uiFlags210 &= ~FLAG210_Down;
     if (IsFlagged(FLAG210_Highlighted) == TTRUE && !IsFlagged(FLAG210_Locked)) {
-        TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+        AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         switch (m_iState) {
         case STATE_Wait:
             if (!pInput->Unk7F00A9E4() && !pInput->Unk7F00A960(1))
@@ -163,7 +163,7 @@ void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
         m_bNotPressed = TTRUE;
         m_iState = STATE_Ready;
     }
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F0683D0::ResetColour()
@@ -182,7 +182,7 @@ void TUnk7F0683D0::Release()
 
 void TUnk7F0683D0::InitAnimation()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oSettings;
     oSettings.m_iUnk0C = 0;
     oSettings.m_iUnk18 = 2;

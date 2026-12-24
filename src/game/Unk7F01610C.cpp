@@ -14,7 +14,7 @@
 #include "game/ASoundBank.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F28E5DC.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "dolphin/dvd.h"
 #include <string.h>
 

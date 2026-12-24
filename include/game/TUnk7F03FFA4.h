@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F03FFA4_H
 #define GAME_TUNK7F03FFA4_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 
 // The buttons that work in a level (0x24 bytes): pause and the trophy viewer.
 // Code in game/Unk7F03FFA4.cpp.
@@ -14,7 +14,7 @@ public:
     void Stop();
     void Reset();
 
-    TUnk7F008A70 m_oInput; // 0x0
+    AInputHelper m_oInput; // 0x0
     virtual ~TUnk7F03FFA4();
 };
 

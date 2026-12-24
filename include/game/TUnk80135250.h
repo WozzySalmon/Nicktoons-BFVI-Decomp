@@ -13,7 +13,7 @@ public:
     // Ignores what isn't an entity, and the entities that are hidden.
     class Functor : public ACollisionFunctor {
     public:
-        virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+        virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
         virtual ~Functor() {}
     };
 

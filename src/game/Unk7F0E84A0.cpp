@@ -7,7 +7,7 @@
 #include "game/AOozeTurfGruntBehaviour.h"
 #include "game/AProjectileGroundEruption.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/TMemory.h"
 
 TDEFINE_CLASS(AOozeTurfGrunt, ATurfGruntMelee, 0x10000, 16);

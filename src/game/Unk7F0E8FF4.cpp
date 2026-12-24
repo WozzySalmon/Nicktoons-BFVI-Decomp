@@ -22,13 +22,13 @@
 #include "game/SoundFunctions.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AGndMotorComponent.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135530.h"
+#include "game/ACameraManager.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk8013558C.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
@@ -105,7 +105,7 @@ AGreatCarapace::~AGreatCarapace()
 void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
 {
     AVisibleEntity::ProcessParams(a_pParams);
-    TUnk7F0CB7D4::ProcessParams(a_pParams);
+    ATriggerUtil::ProcessParams(a_pParams);
     a_pParams->Unk7F0C8D90(&m_aiBreakHits[0], "Carapace1Break");
     a_pParams->Unk7F0C8D90(&m_aiBreakHits[1], "Carapace2Break");
     a_pParams->Unk7F0C8D90(&m_aiBreakHits[2], "CarapaceDestroyed");
@@ -145,7 +145,7 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
     CreateParts(szDebris);
     m_iUnk60 = 0x200;
     if (!GetCollisionObject()) {
-        m_pCollision = new TUnk7F082750(this, 1, -1);
+        m_pCollision = new ACollisionObject(this, 1, -1);
         TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
             TUnk7F081F48 *pMesh = new TUnk7F081F48();
@@ -154,7 +154,7 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());
         }
-        m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+        m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pCollision->m_iUnk8C = -0xB1;
     }
     SetState(STATE_Idle);
@@ -183,7 +183,7 @@ void AGreatCarapace::Create()
 
 void AGreatCarapace::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
     m_iCarapaceNode = GetModelComponent()->m_pModelInstance->GetNode("locator_cara");
     m_iLeftShoulderNode = GetModelComponent()->m_pModelInstance->GetNode("locator_lshoulder");
     m_iRightShoulderNode = GetModelComponent()->m_pModelInstance->GetNode("locator_rshoulder");
@@ -241,19 +241,19 @@ void AGreatCarapace::CreateParts(const TCHAR *a_szDebris)
     m_pHead = new AGreatCarapaceHead();
     m_pHead->CreateHead(this);
     m_pHead->PostCreate();
-    TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_pHead);
+    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pHead);
     m_pCarapace = new AGreatCarapaceBack();
     m_pCarapace->CreatePart(this, AGreatCarapaceBack::PART_Carapace, a_szDebris);
     m_pCarapace->PostCreate();
-    TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_pCarapace);
+    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pCarapace);
     m_pLeftShoulder = new AGreatCarapaceBack();
     m_pLeftShoulder->CreatePart(this, AGreatCarapaceBack::PART_LeftShoulder, a_szDebris);
     m_pLeftShoulder->PostCreate();
-    TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_pLeftShoulder);
+    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pLeftShoulder);
     m_pRightShoulder = new AGreatCarapaceBack();
     m_pRightShoulder->CreatePart(this, AGreatCarapaceBack::PART_RightShoulder, a_szDebris);
     m_pRightShoulder->PostCreate();
-    TUnk7F0C54F4::ms_pSingleton->Unk7F0C52E8(m_pRightShoulder);
+    AEntityFactory::ms_pSingleton->Unk7F0C52E8(m_pRightShoulder);
 }
 
 void AGreatCarapace::UpdateParts()
@@ -400,7 +400,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_BreakCatapult:
             if (!m_bHasHit && Unk7F0C21CC()) {
                 m_bHasHit = TTRUE;
-                TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
                 APlayerEntity *pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUser;
                 if (pPlayer) {
                     m_apCatapults[1]->Release();
@@ -429,7 +429,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_Break2:
             if (!m_bHasHit && Unk7F0C21CC()) {
                 m_bHasHit = TTRUE;
-                TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
                 AEntityIOPacket oPacket(1, TNULL);
                 Unk7F0CB934(1)->HandleEntityIO(this, oPacket);
             }
@@ -442,7 +442,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_Break3:
             if (!m_bHasHit && Unk7F0C21CC()) {
                 m_bHasHit = TTRUE;
-                TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
                 AEntityIOPacket oPacket(1, TNULL);
                 Unk7F0CB934(0)->HandleEntityIO(this, oPacket);
             }
@@ -470,7 +470,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_AttackAgain1 + 4:
             if (!m_bHasHit && Unk7F0C21CC()) {
                 m_bHasHit = TTRUE;
-                TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
                 HitAttackPosition();
             }
             if (Unk7F0C2228()) {
@@ -639,7 +639,7 @@ void AGreatCarapace::ChooseAttack()
 void AGreatCarapace::HitAttackPosition()
 {
     TUINT32 uiCount = 0;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(
         s_avAttackPositions[m_iAttackPosition], m_afKnockbackRanges[m_iAttackPosition], &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
@@ -904,8 +904,8 @@ TBOOL AGreatCarapace::IsBound(ABaseEntity *a_pEntity)
 void AGreatCarapace::HitSandBlast()
 {
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults =
-        TUnk80135530::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fSandBlastRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F0C6D70(GetPosition(), m_fSandBlastRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TMatrix44 oMatrix;
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iSandBlastNode, &oMatrix);
     TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);

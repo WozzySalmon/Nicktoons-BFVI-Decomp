@@ -1,17 +1,17 @@
 #ifndef GAME_TUNK7F0785C0_H
 #define GAME_TUNK7F0785C0_H
 
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 
 class APlayerEntity;
-class TUnk7F18D968;
-class TUnk7F18DC14;
+class T2GUIPolygon;
+class T2GUIRectangle;
 
 // The location icon (0x7C bytes; TUnk7F21B410 in Nicktoons Unite!): a picture
 // of a player with an arrow around it that points at where they are. It sits
 // at the edge of the screen when they are off it. Code in
 // game/Unk7F0785C0.cpp.
-class TUnk7F0785C0 : public TUnk7F18BD34 {
+class TUnk7F0785C0 : public T2GUIElement {
 public:
     TUnk7F0785C0();
     virtual ~TUnk7F0785C0();
@@ -30,8 +30,8 @@ public:
     void SetArrowColour(TUINT32 a_uiColour);
     void ShowPictures(TBOOL a_bVisible);
 
-    TUnk7F18D968 *m_pArrow;  // 0x54
-    TUnk7F18DC14 *m_pIcon;   // 0x58
+    T2GUIPolygon *m_pArrow;  // 0x54
+    T2GUIRectangle *m_pIcon;   // 0x58
     TFLOAT m_fIconWidth;     // 0x5C
     TFLOAT m_fIconHeight;    // 0x60
     APlayerEntity *m_pOwner; // 0x64

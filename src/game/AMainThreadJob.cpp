@@ -179,18 +179,18 @@ void AKeyframeLibStreamJob::Process()
     m_szFileName[0] = '\0';
 }
 
-void TUnk7F006274::InitJob(const TCHAR *a_szFileName, TKeyframeLibrary **a_ppLibrary)
+void AKeyLibLoaderJob::InitJob(const TCHAR *a_szFileName, TKeyframeLibrary **a_ppLibrary)
 {
     m_oStreamJob.InitJob(a_szFileName);
     m_ppLibrary = a_ppLibrary;
 }
 
-void TUnk7F006274::BeginJob()
+void AKeyLibLoaderJob::BeginJob()
 {
     AAssetStreaming::ms_pSingleton->m_oFileStream.AddStream(&m_oStreamJob);
 }
 
-TBOOL TUnk7F006274::RunJob()
+TBOOL AKeyLibLoaderJob::RunJob()
 {
     if (m_oStreamJob.m_bIsProcessed) {
         if (m_ppLibrary)

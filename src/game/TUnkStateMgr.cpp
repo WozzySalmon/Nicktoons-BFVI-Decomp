@@ -5,10 +5,10 @@
 #include "game/AApplication.h"
 #include "game/AGameState.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F18DC14.h"
-#include "game/TUnk80135224.h"
+#include "game/T2GUIRectangle.h"
+#include "game/AGUIManager.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "toshi/TMath.h"
 
 
@@ -42,7 +42,7 @@ void TUnkStateMgr::Create()
     TFLOAT fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
 
-    m_pFade = new (g_apPoolBlocks[0]) TUnk7F18DC14();
+    m_pFade = new (g_apPoolBlocks[0]) T2GUIRectangle();
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_pFade->Unk7F18DC94(fWidth, fHeight);
@@ -52,11 +52,11 @@ void TUnkStateMgr::Create()
     m_pFade->SetVisible(TFALSE);
     m_pFade->SetAlpha(fAlpha);
     m_pFade->SetUnk50(0x1D);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
 
-    TFLOAT fOffset = (fHeight - TUnk80135224::ms_pSingleton->GetRootElement()->GetHeight()) * 0.5f;
+    TFLOAT fOffset = (fHeight - AGUIManager::ms_pSingleton->GetRootElement()->GetHeight()) * 0.5f;
     m_fTopBarHeight = fHeight * 0.12053572f;
-    m_pTopBar = new (g_apPoolBlocks[0]) TUnk7F18DC14();
+    m_pTopBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pTopBar->Unk7F18DC94(fWidth, m_fTopBarHeight);
     m_pTopBar->SetAnchors(1, 1);
     m_pTopBar->SetColour(0xFF);
@@ -65,7 +65,7 @@ void TUnkStateMgr::Create()
     m_pTopBar->SetUnk50(0x1D);
 
     m_fBottomBarHeight = fHeight * 0.16517858f;
-    m_pBottomBar = new (g_apPoolBlocks[0]) TUnk7F18DC14();
+    m_pBottomBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBottomBar->Unk7F18DC94(fWidth, m_fBottomBarHeight);
     m_pBottomBar->SetAnchors(7, 7);
     m_pBottomBar->SetColour(0xFF);
@@ -73,8 +73,8 @@ void TUnkStateMgr::Create()
     m_pBottomBar->SetVisible(TFALSE);
     m_pBottomBar->SetUnk50(0x1D);
 
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pTopBar);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pBottomBar);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pTopBar);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pBottomBar);
     PushState(new (g_apPoolBlocks[0]) AGameState());
 }
 
@@ -176,7 +176,7 @@ void TUnkStateMgr::PopAllStates()
 void TUnkStateMgr::SetFadeVisible(TBOOL a_bVisible)
 {
     m_pFade->SetVisible(a_bVisible);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pFade);
 }
 
 void TUnkStateMgr::SetFadeAlpha(TFLOAT a_fAlpha)

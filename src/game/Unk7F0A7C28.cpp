@@ -6,14 +6,14 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F021D00.h"
-#include "game/TUnk7F00C870.h"
+#include "game/ACheatManager.h"
+#include "game/AVibrationManager.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F0A7C60.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 
 void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");
@@ -136,9 +136,9 @@ void TUnk7F0A7F4C::Unk7F0A7FC4()
     else
         m_uiUnkC = 1;
     fn_7F015F7C(Unk7F0A816C());
-    TBOOL bHasManager = TUnk7F00C870::ms_pSingleton != TNULL;
+    TBOOL bHasManager = AVibrationManager::ms_pSingleton != TNULL;
     if (bHasManager) {
-        TUnk7F00C870::ms_pSingleton->SetEnabled(m_uiUnkD == 1);
+        AVibrationManager::ms_pSingleton->SetEnabled(m_uiUnkD == 1);
     }
     lbl_80135098->Unk7F00A3B4(m_uiUnkE);
     lbl_801350EC->SetFoundFlags(m_uiUnk10);

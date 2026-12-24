@@ -7,9 +7,9 @@
 #include "game/ACharEntity.h"
 #include "game/AConsoleVar.h"
 #include "game/APathfindingComponent.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/TMath.h"
 
 // The largest TFLOAT.
@@ -341,11 +341,11 @@ TBOOL AAIBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, T
     return TTRUE;
 }
 
-TBOOL AAIBehaviour::EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, TUnk7F082750 *a_pIgnore, TINT a_iUnk)
+TBOOL AAIBehaviour::EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnk)
 {
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(
         *a_pPosition, TVector4::VEC_POSY, a_fDistance, a_pIgnore, TNULL, 0, GetCharOwner()->GetCollisionMask(), 4);
-    if (TUnk7F0BE9A4::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
+    if (AGndMotorComponent::IsStandableCollisionObject(pHit, TVector4::VEC_ZERO)) {
         a_pPosition->y += a_fDistance;
         return TTRUE;
     }

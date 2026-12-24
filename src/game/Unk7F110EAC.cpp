@@ -9,7 +9,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerSchedule.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk8013558C.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");

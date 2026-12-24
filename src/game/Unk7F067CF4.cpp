@@ -18,5 +18,5 @@ void TUnk7F067CF4::Tick(TFLOAT a_fDeltaTime)
     TMath::SinCos(m_fAngle2, fSin2, fCos2);
     m_oPicture1.GetTransform().SetTranslation(fCos1 * m_fRadius1, fSin1 * m_fRadius1);
     m_oPicture2.GetTransform().SetTranslation(fCos2 * m_fRadius2, fSin2 * m_fRadius2);
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }

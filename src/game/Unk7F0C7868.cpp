@@ -4,7 +4,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
 #include "game/TUnk7F0C7868.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TSphere.h"

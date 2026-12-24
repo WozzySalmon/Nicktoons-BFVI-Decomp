@@ -3,7 +3,7 @@
 
 #include "game/APlayerEntity.h"
 #include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "toshi/TMatrix44.h"
 
 // Small helpers that the player characters' files share: their player's stick
@@ -21,7 +21,7 @@ static inline TBOOL HasStick(APlayerEntity *a_pPlayer)
     if (!a_pPlayer->m_iUnk120)
         return TFALSE;
     TVector2 vStick;
-    TUnk80135098::ms_pSingleton->GetStick(&vStick, a_pPlayer->m_pEntry->GetController());
+    AInputManager2::ms_pSingleton->GetStick(&vStick, a_pPlayer->m_pEntry->GetController());
     return vStick.MagnitudeSq() > g_fEpsilon;
 }
 
@@ -30,7 +30,7 @@ static inline TBOOL IsJumpDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Jump) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Jump, a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Jump, a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -46,7 +46,7 @@ static inline TBOOL IsAttackDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Attack) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(a_pPlayer->GetAttackAction(), a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->IsActionDown(a_pPlayer->GetAttackAction(), a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -62,7 +62,7 @@ static inline TBOOL IsSpecialDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Special) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(a_pPlayer->GetSpecialAction(), a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->IsActionDown(a_pPlayer->GetSpecialAction(), a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -78,7 +78,7 @@ static inline TBOOL IsUseDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Use) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Use, a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Use, a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }
@@ -94,7 +94,7 @@ static inline TBOOL IsSwapDown(APlayerEntity *a_pPlayer)
 {
     TBOOL bDown = TFALSE;
     if (!(a_pPlayer->m_uiButtons & APlayerEntity::BUTTON_Swap) &&
-        TUnk80135098::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Swap, a_pPlayer->m_pEntry->GetController()))
+        AInputManager2::ms_pSingleton->IsActionDown(APlayerEntity::ACTION_Swap, a_pPlayer->m_pEntry->GetController()))
         bDown = TTRUE;
     return bDown;
 }

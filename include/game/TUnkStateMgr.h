@@ -5,7 +5,7 @@
 #include "toshi/T2Vector.h"
 
 class AGameState;
-class TUnk7F18DC14;
+class T2GUIRectangle;
 
 // The stack of game states (0x64 bytes), kept in lbl_801351C8. It also fades
 // the screen and shows the black bars of the cut scenes. Code in
@@ -52,12 +52,12 @@ public:
     TFLOAT m_fFadeTime;          // 0x34
     TFLOAT m_fFadeDuration;      // 0x38: 0.0f when it doesn't fade
     TBOOL m_bFadeOut;            // 0x3C
-    TUnk7F18DC14 *m_pFade;       // 0x40
+    T2GUIRectangle *m_pFade;       // 0x40
     TFLOAT m_fBarsTime;          // 0x44
     TFLOAT m_fBarsDuration;      // 0x48: 0.0f when they don't move
     TBOOL m_bShowBars;           // 0x4C
-    TUnk7F18DC14 *m_pTopBar;     // 0x50
-    TUnk7F18DC14 *m_pBottomBar;  // 0x54
+    T2GUIRectangle *m_pTopBar;     // 0x50
+    T2GUIRectangle *m_pBottomBar;  // 0x54
     TFLOAT m_fTopBarHeight;      // 0x58
     TFLOAT m_fBottomBarHeight;   // 0x5C
 };

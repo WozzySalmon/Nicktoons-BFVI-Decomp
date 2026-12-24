@@ -14,7 +14,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Reset();
     // Starts with these settings, for one more element (or TNULL).
-    virtual void Start(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnk80);
+    virtual void Start(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnk80);
 
     void Init();
     static void GetDefaults(TUnk7F0676F4 &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80);

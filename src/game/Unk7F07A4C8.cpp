@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk80135250.h"
 #include "toshi/TMemory.h"
 
@@ -69,7 +69,7 @@ void TUnk80135250::Unk7F07A6D0(TUnk7F07A048 *a_pPicture)
     }
 }
 
-TBOOL TUnk80135250::Functor::HitIgnorableObject(TUnk7F082750 *a_pObject)
+TBOOL TUnk80135250::Functor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     if (!a_pObject || !a_pObject->GetOwner() || !a_pObject->GetOwner()->IsA(&ABaseEntity::ms_oClass))
         return TFALSE;

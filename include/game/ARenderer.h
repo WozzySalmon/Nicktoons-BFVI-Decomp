@@ -11,7 +11,7 @@
 
 class ACamera;
 class ARenderer;
-class TUnk7F18DC14;
+class T2GUIRectangle;
 
 template <> class TSingleton<ARenderer> {
 public:
@@ -106,7 +106,7 @@ public:
     Colour m_oAmbientColour;                 // 0x60
     TINT m_iUnk70;                           // 0x70
     TBOOL m_bSkipFrame;                      // 0x74
-    TUnk7F18DC14 *m_pRectangle;              // 0x78: black, for RenderFade
+    T2GUIRectangle *m_pRectangle;              // 0x78: black, for RenderFade
 };
 
 inline TSingleton<ARenderer>::TSingleton()

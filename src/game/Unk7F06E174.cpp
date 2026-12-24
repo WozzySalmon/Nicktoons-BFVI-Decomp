@@ -6,10 +6,10 @@
 #include "game/TUnk7F0664BC.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F06E174.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 TUnk7F06E174::TUnk7F06E174(const TWCHAR *a_wszLabel, const TUnk7F06E174Style *a_pStyle)
-    : TUnk7F07347C(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374), m_pStyle(a_pStyle)
+    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_pStyle(a_pStyle)
 {
     Init(a_wszLabel);
     ShowFrame(TFALSE);
@@ -29,7 +29,7 @@ void TUnk7F06E174::Tick(TFLOAT a_fDeltaTime)
 {
     m_oInput.Unk7F008E50(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F06E174::Init(const TWCHAR *a_wszLabel)
@@ -58,7 +58,7 @@ void TUnk7F06E174::Init(const TWCHAR *a_wszLabel)
     m_oUnderlineArea.GetDimensions(fAreaWidth, fAreaHeight);
 
     // Below the last line.
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TINT iNumLines = TMath::FloorToInt(pFont->GetTextHeightWrapped(a_wszLabel, fTextWidth, 1.0f) / pFont->GetLineHeight());
     TFLOAT fMargin = pFont->GetLinesMargin();
     m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnk608 * ((iNumLines - 1) * fMargin + fAreaHeight) * 0.5f);
@@ -114,7 +114,7 @@ void TUnk7F06E174::SetStyle(const TUnk7F07347CStyle *a_pStyle)
 
 void TUnk7F06E174::InitAnimation()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oSettings;
     oSettings.m_iUnk0C = 0;
     oSettings.m_iUnk18 = 2;

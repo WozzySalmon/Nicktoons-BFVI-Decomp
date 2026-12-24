@@ -28,10 +28,10 @@ public:
     void Show(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy);
     void SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy);
     // Adds an element at the end of a row.
-    void AddToRow(TINT a_iRow, TUnk7F18BD34 *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap);
+    void AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap);
     void UpdateLayout();
 
-    TUnk7F18BD34 m_aRows[NUM_ROWS];         // 0xD8
+    T2GUIElement m_aRows[NUM_ROWS];         // 0xD8
     TUnk7F071B74 m_aTexts[NUM_TEXTS];       // 0x1D4
     TUnk7F0703CC m_aIcons[NUM_ICONS]; // 0x7A4
     TWCHAR m_awCount[10];                   // 0xA7C

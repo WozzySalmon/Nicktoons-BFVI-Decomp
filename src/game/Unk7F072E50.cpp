@@ -10,7 +10,7 @@
 #include "game/AWorldMaterialHAL.h"
 #include "game/TUnk7F072E50.h"
 #include "game/TUnk7F28E5DC.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk80196104.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -39,7 +39,7 @@ void TUnk7F072E50::Load()
 {
     AAssetStreaming *pStreaming = AAssetStreaming::ms_pSingleton;
     m_pTexturesJob = static_cast<AMatLibLoaderJob *>(pStreaming->GetJob(AMainThreadJob::TYPE_MatLib));
-    m_pKeyframesJob = static_cast<TUnk7F006274 *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream));
+    m_pKeyframesJob = static_cast<AKeyLibLoaderJob *>(pStreaming->GetJob(AMainThreadJob::TYPE_KeyframeLibStream));
     m_pTexturesJob->InitJob("data/gui/gui.ttl", new TTRB());
     m_pKeyframesJob->InitJob("data/gui/gui.tkl", TNULL);
     pStreaming->AddMainThreadJob(m_pTexturesJob);
@@ -83,7 +83,7 @@ void TUnk7F072E50::Render(TFLOAT a_fDistance)
     } else {
         fn_800259D8(0);
     }
-    ACamera *pCamera = TUnk80135134::ms_pSingleton->Unk7F029DBC();
+    ACamera *pCamera = ACameraManager::ms_pSingleton->Unk7F029DBC();
     if (lbl_801361C0 < pCamera->m_oMatrix.m_fFOV)
         a_fDistance -= 2.0f;
     TMatrix44 oMatrix = pCamera->GetMatrix();

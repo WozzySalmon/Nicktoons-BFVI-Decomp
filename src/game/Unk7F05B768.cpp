@@ -7,7 +7,7 @@
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F0AF39C.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 TUnk7F05B768::TUnk7F05B768()
 {
@@ -22,7 +22,7 @@ TUnk7F05B768::~TUnk7F05B768()
 
 void TUnk7F05B768::Init()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     for (TINT i = 0; i < NUM_TIMES; i++) {
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
@@ -31,8 +31,8 @@ void TUnk7F05B768::Init()
     }
     SetElementScale(&m_aTimes[TIME_Now], pData->m_fUnk9A8);
     SetElementScale(&m_aTimes[TIME_ToBeat], pData->m_fUnk9AC);
-    m_aTimes[TIME_Now].SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnkDC);
-    m_aTimes[TIME_ToBeat].SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnkF4);
+    m_aTimes[TIME_Now].SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkDC);
+    m_aTimes[TIME_ToBeat].SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkF4);
     m_oPicture.Unk7F18DCA0(T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk9A4), TTRUE);
     AddChildTail(&m_oPicture);
     TFLOAT fWidth, fHeight;
@@ -54,7 +54,7 @@ void TUnk7F05B768::ShowTimes()
 
 void TUnk7F05B768::GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pPositions = TUnk80135224::ms_pSingleton->m_pUnk58->m_avUnk994;
+    const TVector2 *pPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avUnk994;
     a_rfX = pPositions[a_iTime].x;
     a_rfY = pPositions[a_iTime].y;
 }
@@ -62,5 +62,5 @@ void TUnk7F05B768::GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY)
 void TUnk7F05B768::Tick(TFLOAT a_fDeltaTime)
 {
     m_aTimes[TIME_Now].SetTime(TUnk7F0AF39C::ms_pSingleton->m_fTime);
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }

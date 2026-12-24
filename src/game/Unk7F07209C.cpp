@@ -40,7 +40,7 @@ void TUnk7F0720E8::Tick(TFLOAT a_fDeltaTime)
         if (-(m_fY + GetLineHeight()) > m_fScreenHeight)
             SetVisible(TFALSE);
         SetTransform(0.0f, m_fY, 0.0f);
-        TUnk7F18DF4C::Tick(a_fDeltaTime);
+        T2GUITextBox::Tick(a_fDeltaTime);
     }
 }
 

@@ -5,7 +5,7 @@
 #include "toshi/TViewport.h"
 #include "game/AXYZViewportManager.h"
 #include "game/TUnk7F0748AC.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
 TUnk7F0748AC::TUnk7F0748AC(AXYZViewportManager *a_pViewports)
     : m_pViewports(a_pViewports), m_iUnk58(1)

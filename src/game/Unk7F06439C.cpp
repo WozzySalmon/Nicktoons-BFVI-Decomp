@@ -3,8 +3,8 @@
 #include "toshi/TObject.h"
 #include "game/ACheatsEntryMenuState.h"
 #include "game/GUICommon.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 TDEFINE_CLASS(ACheatsEntryMenuState, ABaseMenuState, 0x10000, 4);
 
@@ -12,7 +12,7 @@ ACheatsEntryMenuState::ACheatsEntryMenuState()
 {
     m_oUnk2C.Hide();
     m_iUnk15C4 = 0;
-    TUnk80135098::ms_pSingleton->Unk7F00A374(9);
+    AInputManager2::ms_pSingleton->Unk7F00A374(9);
     m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
 }
 
@@ -23,14 +23,14 @@ ACheatsEntryMenuState::~ACheatsEntryMenuState()
 
 void ACheatsEntryMenuState::OnInsertion()
 {
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oScreen);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oScreen);
     ABaseMenuState::OnInsertion();
 }
 
 void ACheatsEntryMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    TUnk80135098::ms_pSingleton->Unk7F00A374(9);
+    AInputManager2::ms_pSingleton->Unk7F00A374(9);
 }
 
 void ACheatsEntryMenuState::OnRemoval()

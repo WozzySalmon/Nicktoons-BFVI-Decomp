@@ -7,7 +7,7 @@
 #include "game/ATurfMonster.h"
 #include "game/AEntityParams.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/TMemory.h"
 
 TDEFINE_CLASS(ATurfMonster, APropPlatform, 0x10000, 16);
@@ -49,7 +49,7 @@ void ATurfMonster::Tick(TFLOAT a_fDeltaTime)
 void ATurfMonster::HitEntities()
 {
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetData()->m_fHitRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetData()->m_fHitRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20) || pEntity->IsFlagged(0x10000)) {

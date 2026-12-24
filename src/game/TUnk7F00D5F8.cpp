@@ -3,7 +3,7 @@
 #include "toshi/TEmptyName.h"
 #include "game/TUnk7F00D5F8.h"
 #include "game/ABINKMoviePlayer.h"
-#include "game/TUnk7F00C870.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk7F28E5DC.h"
 #include "game/TUnk800AD4F0.h"
 #include "game/TUnk80196104.h"
@@ -148,10 +148,10 @@ void TUnk7F00D5F8::Pause()
         m_bMoviePlaying = TFALSE;
     }
 
-    TBOOL bVibration = TUnk7F00C870::ms_pSingleton != TNULL;
+    TBOOL bVibration = AVibrationManager::ms_pSingleton != TNULL;
     if (bVibration) {
-        m_bWasPaused = TUnk7F00C870::ms_pSingleton->IsFlagged(TUnk7F00C870::FLAG_PAUSED);
-        TUnk7F00C870::ms_pSingleton->Pause();
+        m_bWasPaused = AVibrationManager::ms_pSingleton->IsFlagged(AVibrationManager::FLAG_PAUSED);
+        AVibrationManager::ms_pSingleton->Pause();
     }
 }
 
@@ -175,11 +175,11 @@ void TUnk7F00D5F8::Resume()
         }
     }
 
-    TBOOL bVibration = TUnk7F00C870::ms_pSingleton != TNULL;
+    TBOOL bVibration = AVibrationManager::ms_pSingleton != TNULL;
     if (bVibration) {
         if (m_bWasPaused)
-            TUnk7F00C870::ms_pSingleton->m_uiFlags |= TUnk7F00C870::FLAG_PAUSED;
+            AVibrationManager::ms_pSingleton->m_uiFlags |= AVibrationManager::FLAG_PAUSED;
         else
-            TUnk7F00C870::ms_pSingleton->m_uiFlags &= ~TUnk7F00C870::FLAG_PAUSED;
+            AVibrationManager::ms_pSingleton->m_uiFlags &= ~AVibrationManager::FLAG_PAUSED;
     }
 }

@@ -6,15 +6,15 @@
 #include "game/AEntityModelComponent.h"
 #include "game/AModelInstance.h"
 #include "game/ATurretBob.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F119B44.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 

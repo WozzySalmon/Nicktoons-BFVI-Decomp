@@ -2,7 +2,7 @@
 #define GAME_ACONFIRMATIONSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 
 // Asks a question with two answers: 1 or 2 goes to the caller's variable
 // (code in game/Unk7F03CF5C.cpp).
@@ -21,14 +21,14 @@ public:
     virtual void OnDeactivate();
     virtual TINT Unk7F045B0C() { return TTRUE; }
 
-    void Unk7F03D2F0(const TUnk80135098Controller &a_rcController);
+    void Unk7F03D2F0(const AInputDeviceHandle &a_rcController);
 
     TINT *m_pAnswer;           // 0x15CC
     const TWCHAR *m_pQuestion;         // 0x15D0
     const TWCHAR *m_pYes;              // 0x15D4
     const TWCHAR *m_pNo;               // 0x15D8
     TBOOL m_bInGame;           // 0x15DC
-    TUnk80135098Controller m_oController; // 0x15E0: whose controller may answer
+    AInputDeviceHandle m_oController; // 0x15E0: whose controller may answer
 };
 
 inline AConfirmationState::AConfirmationState() {}

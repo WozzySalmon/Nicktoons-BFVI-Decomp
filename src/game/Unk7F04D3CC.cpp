@@ -10,11 +10,11 @@
 #include "toshi/T2Locale.h"
 #include "game/ALocaleManager.h"
 #include "game/TUnk80135090.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135760.h"
+#include "game/AInputManager2.h"
+#include "game/T2GUI.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 TDEFINE_CLASS(AFrontEndMovieState, AGameState, 0x10000, 4);
 
@@ -141,7 +141,7 @@ void AFrontEndMovieState::OnActivate()
     lbl_80135098->Unk7F00A374(7);
     m_oInput.Unk7F00976C(0x27, 0, -1.0f);
     m_oInput.Unk7F00976C(0x28, 0, -1.0f);
-    TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     pRoot->AddChildHead(&m_oBackground);
     TFLOAT fWidth;
     TFLOAT fHeight;

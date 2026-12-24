@@ -3,7 +3,7 @@
 #include "game/ARockMonsterBehaviour.h"
 #include "game/AAINavigator.h"
 #include "game/APathfindingComponent.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 
 ARockMonsterSchedule::ARockMonsterSchedule(ABaseEntity *a_pEntity)
     : AEnemySchedule(a_pEntity),

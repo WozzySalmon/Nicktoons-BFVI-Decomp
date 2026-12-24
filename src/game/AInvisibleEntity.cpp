@@ -6,8 +6,8 @@ TDEFINE_CLASS_NORUNTIME(AInvisibleEntity, ABaseEntity, 0x0, 1);
 
 AInvisibleEntity::AInvisibleEntity()
 {
-    m_pCollision = new TUnk7F082750(this, 1, 0);
-    m_pCollision->m_uiFlags80 |= TUnk7F082750::FLAG_ORIENTED;
+    m_pCollision = new ACollisionObject(this, 1, 0);
+    m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
 }
 
 AInvisibleEntity::~AInvisibleEntity()

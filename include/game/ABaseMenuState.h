@@ -2,10 +2,10 @@
 #define GAME_ABASEMENUSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F0694B0.h"
 #include "game/TUnk7F06B4D4.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 
 // The base of every menu screen's state (0x15CC bytes).
 class ABaseMenuState : public AGameState {
@@ -35,7 +35,7 @@ public:
     TUnk7F06B4D4 m_oUnk2C;   // 0x2C: the list of texts
     TUnk7F0694B0 m_oUnk290;  // 0x290: the button prompts
     TINT m_iUnk159C;         // 0x159C: the entry chosen, or -1
-    TUnk7F008A70 m_oUnk15A0; // 0x15A0
+    AInputHelper m_oUnk15A0; // 0x15A0
     TINT m_iUnk15C0;         // 0x15C0
     TINT m_iUnk15C4;         // 0x15C4
     TINT m_iUnk15C8;         // 0x15C8: the menu's number

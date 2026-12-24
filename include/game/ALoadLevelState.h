@@ -3,14 +3,14 @@
 
 #include "game/AGameState.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk7F18DC14.h"
+#include "game/T2GUIRectangle.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
 class AModelInstance;
 class ATRBLoaderJob;
 class TTRB;
-class TUnk7F0C73AC;
+class AEntityLoader;
 class TUnk80135084;
 class TUnk80135090;
 
@@ -89,7 +89,7 @@ public:
     TUnk80135084 *m_pModels;         // 0x30
     TUnk80135090 *m_pCharacters;     // 0x34
     TINT m_eState;                   // 0x38
-    TUnk7F0C73AC *m_pEntities;       // 0x3C
+    AEntityLoader *m_pEntities;       // 0x3C
     TString8 m_strLevel;             // 0x40
     ATRBLoaderJob *m_pJob;           // 0x4C
     TTRB *m_pTRB;                    // 0x50
@@ -102,7 +102,7 @@ public:
     AModelInstance *m_pModel;        // 0x34C
     TCHAR m_szModel[0x100];          // 0x350
     TFLOAT m_fFade;                  // 0x450
-    TUnk7F18DC14 m_oPicture;         // 0x454
+    T2GUIRectangle m_oPicture;         // 0x454
     TVector4 m_vAngles;              // 0x4D0
     TVector4 m_vSpeeds;              // 0x4E0
 };

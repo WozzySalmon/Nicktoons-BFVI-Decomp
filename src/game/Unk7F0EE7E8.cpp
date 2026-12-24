@@ -24,13 +24,13 @@
 #include "game/AVortexMonster.h"
 #include "game/TUnk7F081788.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/ACollisionObject.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135530.h"
-#include "game/TUnk80135554.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
+#include "game/AEntityHash.h"
+#include "game/AWaypointData.h"
 #include "game/TUnk8013558C.h"
 
 extern T2GlobalAllocator lbl_80136388;
@@ -95,7 +95,7 @@ AVortexMonster::~AVortexMonster()
 void AVortexMonster::Create()
 {
     AVisibleEntity::Create();
-    m_pCollision = new TUnk7F082750(this, 1, -1);
+    m_pCollision = new ACollisionObject(this, 1, -1);
     TUnk7F081788 *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
     if (pMeshes) {
         TUnk7F081F48 *pMesh = new TUnk7F081F48();
@@ -103,7 +103,7 @@ void AVortexMonster::Create()
         GetCollisionObject()->m_pUnk84 = pMesh;
     }
     m_oHealthBar.Init();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oHealthBar);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oHealthBar);
     m_oHealthBar.SetAnchors(1, 1);
     m_oHealthBar.SetTransform(0.0f, 20.0f, 0.0f);
     m_oHealthBar.Hide();
@@ -112,7 +112,7 @@ void AVortexMonster::Create()
 void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
 {
     AVisibleEntity::ProcessParams(a_pParams);
-    TUnk7F0CB7D4::ProcessParams(a_pParams);
+    ATriggerUtil::ProcessParams(a_pParams);
     TINT iFloor = 0;
     a_pParams->Unk7F0C8D90(&iFloor, "FloorStage");
     m_iFloor = --iFloor;
@@ -197,7 +197,7 @@ void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
 
 void AVortexMonster::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
     m_oVomitFX.Initialize("Chr_VMonster_OozeVomit");
     m_oTailFX.Initialize("Chr_VortexMonster_Tail");
     TMatrix44 oMatrix;
@@ -206,7 +206,7 @@ void AVortexMonster::PostCreate()
     SetBBox(*GetData()->m_pHalfSize);
     TINT iStage = GetHealthStage();
     SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][m_iPoint]).m_pUnk08->m_vUnk30);
-    TUnk7F0C54F4::ms_pSingleton->Unk7F0C59E0(6, 2, TFALSE);
+    AEntityFactory::ms_pSingleton->Unk7F0C59E0(6, 2, TFALSE);
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_VortexOozeBall, 4);
     FindLookAts(m_iPath);
     m_fUnk68 = 20.0f;
@@ -217,7 +217,7 @@ void AVortexMonster::FindLookAts(TINT a_iPath)
 {
     for (TINT i = 0; i < MAX_LOOKATS; i++)
         m_avLookAts[i] = TVector4::VEC_ZERO;
-    T2DList<ABaseEntity> &rEntities = TUnk7F0C54F4::ms_pSingleton->m_oEntities;
+    T2DList<ABaseEntity> &rEntities = AEntityFactory::ms_pSingleton->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = rEntities.Begin(); it != rEntities.End(); ++it) {
         if (it->IsA(&AVortexLookAt::ms_oClass)) {
             AVortexLookAt *pLookAt = (AVortexLookAt *)(ABaseEntity *)it;
@@ -255,9 +255,9 @@ void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
             GetState() != STATE_Vomit && GetState() != STATE_EndVomit) {
             m_fNoFlinchTime = 3.0f;
             SetState(STATE_Flinch);
-            TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.2f, 1.0f);
+            ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.2f, 1.0f);
         } else {
-            TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.05f, 0.5f);
+            ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.05f, 0.5f);
         }
     } else if (a_rcPacket.m_iUnk0 == 1) {
         if (!m_bActive) {
@@ -784,8 +784,8 @@ void AVortexMonster::HitFists()
     TVector4 vCenter = (vRight - vLeft) * 0.5f + vLeft;
     vCenter.y += 2.0f;
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults =
-        TUnk80135530::ms_pSingleton->Unk7F0C6D70(vCenter, GetData()->m_fFistRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F0C6D70(vCenter, GetData()->m_fFistRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity == this)
@@ -807,7 +807,7 @@ void AVortexMonster::HitFists()
         AEntityIOPacket oPacket(7, &oMessage);
         pEntity->HandleEntityIO(this, oPacket);
     }
-    TUnk80135134::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
+    ACameraManager::ms_pSingleton->Unk7F029DBC()->Unk7F0296C0(2, 0.1f, 1.0f);
 }
 
 TVector4 AVortexMonster::GetBallTarget(const TVector4 &a_rcPlayer, TINT a_iBall)
@@ -849,7 +849,7 @@ void AVortexMonster::HitVomit()
     TVector4 vDirection(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
     TVector4 vCenter = vStart + vDirection * (GetData()->m_fVomitRange * 0.5f);
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = TUnk80135530::ms_pSingleton->Unk7F0C6D70(vCenter, GetData()->m_fVomitRange * 0.5f + 1.0f, &uiCount, TNULL,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F0C6D70(vCenter, GetData()->m_fVomitRange * 0.5f + 1.0f, &uiCount, TNULL,
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;

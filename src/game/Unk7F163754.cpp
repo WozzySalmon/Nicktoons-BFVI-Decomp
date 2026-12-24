@@ -5,7 +5,7 @@
 #include "game/AEntityIOPacket.h"
 #include "game/APlayerEntity.h"
 #include "game/ASandMonster.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk7F163804.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/TMatrix44.h"

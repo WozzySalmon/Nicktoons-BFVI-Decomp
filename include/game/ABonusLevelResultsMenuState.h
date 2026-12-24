@@ -2,7 +2,7 @@
 #define GAME_ABONUSLEVELRESULTSMENUSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F05CF2C.h"
 #include "game/TUnk7F071B74.h"
 #include "toshi/T2Array.h"
@@ -47,10 +47,10 @@ public:
     void RemoveElements();
 
     TString16 m_strTitle;                     // 0x15CC
-    TUnk7F008A70 m_oInput;                    // 0x15D8
-    T2Array<TUnk7F18BD34 *, NUM_ELEMENTS> m_apElements; // 0x15F8
+    AInputHelper m_oInput;                    // 0x15D8
+    T2Array<T2GUIElement *, NUM_ELEMENTS> m_apElements; // 0x15F8
     T2Array<PlayerLine, NUM_PLAYERS> m_aPlayers;     // 0x1608
-    TUnk7F18BD34 m_oBox;                      // 0x2478
+    T2GUIElement m_oBox;                      // 0x2478
     TBOOL m_bLeave;                           // 0x24CC
     TINT m_iAnswer;                           // 0x24D0: whether to leave
 };

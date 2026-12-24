@@ -6,7 +6,7 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
 #include "game/TUnk7F13BCD0.h"

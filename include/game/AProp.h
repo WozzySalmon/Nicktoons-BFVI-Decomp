@@ -2,13 +2,13 @@
 #define GAME_APROP_H
 
 #include "game/AVisibleEntity.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 
 class TAnimation;
-class TUnk7F082750;
+class ACollisionObject;
 
 // The base of the level's props (0x140 bytes).
-class AProp : public AVisibleEntity, public TUnk7F0CB7D4 {
+class AProp : public AVisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -21,7 +21,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void SetPosition(const TVector4 &a_rcVec);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
-    virtual TUnk7F082750 *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
+    virtual ACollisionObject *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
     virtual void SetBBox(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual TVector4 GetBasePosition();
     virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
@@ -42,7 +42,7 @@ public:
 
     const TCHAR *m_szMesh;       // 0x130: only while the mesh is loaded
     TINT m_iUnk134;              // 0x134: the animation played last
-    TUnk7F082750 *m_pUnk138;     // 0x138: its collision object
+    ACollisionObject *m_pUnk138;     // 0x138: its collision object
     TINT m_iUnk13c;              // 0x13C: 1 when it has its mesh
 };
 

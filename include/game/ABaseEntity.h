@@ -4,9 +4,9 @@
 #include "game/AEntityIOPacket.h"
 #include "game/TUnk7F0C7868.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F0C57D4Type.h"
+#include "game/AEntityTypeData.h"
 #include "toshi/T2DList.h"
-#include "game/TUnk7F0C57D4Type.h"
+#include "game/AEntityTypeData.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
@@ -14,12 +14,12 @@
 #include "toshi/TVector4.h"
 
 class AEntityParams;
-class TUnk7F082750;
+class ACollisionObject;
 class APathfindingComponent;
 class AEntityModelComponent;
 class AEntityPoseController;
 class AEntityStateComponent;
-struct TUnk7F0C6A88Item;
+struct AEntityHashRef;
 
 class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
     TDECLARE_CLASS();
@@ -50,7 +50,7 @@ public:
     virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
     virtual void OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal);
     virtual void PreRenderUpdate() __asm__("PreRenderUpdate__11ABaseEntity");
-    virtual TUnk7F082750 *GetCollisionObject() __asm__("GetCollisionObject__11ABaseEntity");
+    virtual ACollisionObject *GetCollisionObject() __asm__("GetCollisionObject__11ABaseEntity");
     virtual TFLOAT GetStepUpHeight();
     virtual TINT HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void SetBBox(TVector4 a_oVec);
@@ -115,8 +115,8 @@ public:
     TUnk7F0CFlags *m_pFlags;
     // The event that must have happened before it can be used.
     TString8 *m_pUnk74;
-    TUnk7F0C57D4Type *m_pUnk78; // its type
-    TUnk7F0C6A88Item *m_pGridItems; // the first of its places in the grid
+    AEntityTypeData *m_pUnk78; // its type
+    AEntityHashRef *m_pGridItems; // the first of its places in the grid
     TUnk7F0C7868::Cube *m_pOctreeCube; // where it is in the octree
 };
 
@@ -188,7 +188,7 @@ inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOP
 inline TVector4 ABaseEntity::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
 inline void ABaseEntity::OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal) {}
 inline void ABaseEntity::PreRenderUpdate() {}
-inline TUnk7F082750 *ABaseEntity::GetCollisionObject() { return TNULL; }
+inline ACollisionObject *ABaseEntity::GetCollisionObject() { return TNULL; }
 inline TFLOAT ABaseEntity::GetStepUpHeight() { return 0.3f; }
 inline TINT ABaseEntity::HandleFallenThroughWorld() { return 0; }
 inline TINT ABaseEntity::Unk7F0C2990() { return 0; }

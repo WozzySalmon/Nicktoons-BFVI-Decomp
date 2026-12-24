@@ -6,7 +6,7 @@
 
 // The button prompts of a screen, in a row (0x130C bytes). Code in
 // game/Unk7F0694B0.cpp.
-class TUnk7F0694B0 : public TUnk7F18BD34 {
+class TUnk7F0694B0 : public T2GUIElement {
 public:
     enum {
         MAX_PROMPTS = 5

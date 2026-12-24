@@ -6,7 +6,7 @@
 #include "game/GameWorld.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"

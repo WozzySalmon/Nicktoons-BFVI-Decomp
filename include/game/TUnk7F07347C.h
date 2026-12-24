@@ -2,15 +2,15 @@
 #define GAME_TUNK7F07347C_H
 
 #include "game/GUIStyles.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Array.h"
 
-class TUnk7F18D968;
+class T2GUIPolygon;
 struct T2GUITextureSection;
 
 // A box with a frame (0xD8 bytes; TUnk7F21A4EC in Nicktoons Unite!). Code in
 // game/Unk7F07347C.cpp.
-class TUnk7F07347C : public TUnk7F18BD34 {
+class TUnk7F07347C : public T2GUIElement {
 public:
     // The pictures of the frame.
     enum {
@@ -47,12 +47,12 @@ public:
     void GetCornerSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
 
     TUINT8 m_aUnk54[4];
-    TUnk7F18D968 *m_apPictures[NUM_PICTURES];        // 0x58
+    T2GUIPolygon *m_apPictures[NUM_PICTURES];        // 0x58
     T2Array<T2GUITextureSection *, NUM_PICTURES> m_apSections; // 0x78
     T2GUITextureSection *m_apSmallSections[4];       // 0x98
-    TUnk7F18D968 *m_pFill;                           // 0xA8
+    T2GUIPolygon *m_pFill;                           // 0xA8
     TBOOL m_bSlanted;                                // 0xAC
-    TUnk7F18BD34 *m_pContent;                        // 0xB0: what is inside the frame
+    T2GUIElement *m_pContent;                        // 0xB0: what is inside the frame
     TBOOL m_bFillParent;                             // 0xB4
     const TUnk7F07347CStyle *m_pStyle;               // 0xB8
     TFLOAT m_fSlant;                                 // 0xBC

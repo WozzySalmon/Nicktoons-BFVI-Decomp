@@ -5,8 +5,8 @@
 #include "game/AAISteer.h"
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
 
@@ -48,7 +48,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
 
     m_vToGoal = a_rcGoal.GetGoal() - GetEntity()->GetPosition();
 
-    TUnk7F0BE9A4 *pMotor = GetPathfinding(GetEntity())->GetMotor();
+    AGndMotorComponent *pMotor = GetPathfinding(GetEntity())->GetMotor();
     TFLOAT fDistance = TMath::Max(GetPathfinding(GetEntity())->GetEntity()->GetHalfSize().x,
                                   GetPathfinding(GetEntity())->GetEntity()->GetHalfSize().z) *
                        s_fEntityDiagonal;
@@ -58,7 +58,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
     m_uiBlockerSide = 0;
     m_pBlocker = TNULL;
 
-    TUnk7F082750 *pObject = rObstruction.m_pObject;
+    ACollisionObject *pObject = rObstruction.m_pObject;
 
     if (pObject != TNULL && (pObject->m_iType == 1 || pObject->m_iType == 2)) {
         ABaseEntity *pBlocker = (ABaseEntity *)pObject->m_pOwner;

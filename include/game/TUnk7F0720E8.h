@@ -1,11 +1,11 @@
 #ifndef GAME_TUNK7F0720E8_H
 #define GAME_TUNK7F0720E8_H
 
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 
 // A line of the credits (0x84 bytes): a text that rises, and is hidden once it
 // is above the screen. Code in game/Unk7F07209C.cpp.
-class TUnk7F0720E8 : public TUnk7F18DF4C {
+class TUnk7F0720E8 : public T2GUITextBox {
 public:
     TUnk7F0720E8();
     virtual ~TUnk7F0720E8();

@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F079B34_H
 #define GAME_TUNK7F079B34_H
 
-#include "game/TUnk7F18DC14.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextBox.h"
 
 class T2GUIFont;
 
 // The time left in a bonus level: a picture, a turning spiral and the seconds
 // (0x1DC bytes). Code in game/Unk7F079B34.cpp.
-class TUnk7F079B34 : public TUnk7F18BD34 {
+class TUnk7F079B34 : public T2GUIElement {
 public:
     TUnk7F079B34();
     virtual ~TUnk7F079B34();
@@ -21,10 +21,10 @@ public:
     // Shows the time.
     void SetTime(TFLOAT a_fTime);
 
-    TUnk7F18DC14 m_oPicture; // 0x54
-    TUnk7F18DC14 m_oSpiral;  // 0xCC
+    T2GUIRectangle m_oPicture; // 0x54
+    T2GUIRectangle m_oSpiral;  // 0xCC
     TWCHAR m_wszTime[4];     // 0x144
-    TUnk7F18DF4C m_oText;    // 0x14C
+    T2GUITextBox m_oText;    // 0x14C
     TBOOL m_bFlash;          // 0x1C8: the other colour is on
     TFLOAT m_fFlashTime;     // 0x1CC: until it changes
     TFLOAT m_fAngle;         // 0x1D0

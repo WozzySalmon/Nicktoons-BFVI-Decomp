@@ -7,11 +7,11 @@
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F05F168.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
 
 TUnk7F05F168::TUnk7F05F168()
-    : m_pFrameStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC)
+    : m_pFrameStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC)
 {
     Init();
 }
@@ -63,12 +63,12 @@ void TUnk7F05F168::SetKeyText(const TWCHAR *a_wszText)
 
 void TUnk7F05F168::UpdateSize()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     SetDimensions(pData->m_vUnk6DC.x, pData->m_vUnk6DC.y);
 }
 
 TUnk7F05F4C0::TUnk7F05F4C0()
-    : m_oTable(NUM_ROWS, NUM_COLUMNS, TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk6E4, TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk6E8)
+    : m_oTable(NUM_ROWS, NUM_COLUMNS, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6E4, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6E8)
 {
     Reset();
     Init();
@@ -106,7 +106,7 @@ void TUnk7F05F4C0::Init()
     SetDimensions(fWidth, fHeight);
     AddChildTail(&m_oTable);
     UpdatePosition();
-    TUnk80135098::ms_pSingleton->Unk7F00A374(9);
+    AInputManager2::ms_pSingleton->Unk7F00A374(9);
     m_oInput.Unk7F00976C(2, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(3, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(4, TFALSE, -1.0f);
@@ -119,7 +119,7 @@ void TUnk7F05F4C0::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateInput(a_fDeltaTime);
     UpdateKeys();
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F05F4C0::UpdateKeys()
@@ -169,7 +169,7 @@ void TUnk7F05F4C0::UpdatePosition()
     m_oTable.GetDimensions(fWidth, fHeight);
     TFLOAT fKeyWidth, fKeyHeight;
     m_aKeys[0].m_oButton.GetDimensions(fKeyWidth, fKeyHeight);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fX = -fWidth * 0.5f + fKeyWidth * 0.5f + pData->m_fUnk6E8 * 0.5f;
     TFLOAT fY = -fHeight * 0.5f + fKeyHeight * 0.5f + pData->m_fUnk6E4 * 0.5f;
     m_oTable.m_oTransform.SetTranslation(fX, fY);

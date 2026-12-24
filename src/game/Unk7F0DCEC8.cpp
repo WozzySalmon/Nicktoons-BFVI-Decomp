@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/AAISchedule.h"
 #include "game/ATurfGrunt.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 
 TDEFINE_CLASS_NORUNTIME(ATurfGrunt, AEnemy, 0x10000, 1);
 

@@ -11,7 +11,7 @@
 #include "game/AJobQueue.h"
 #include "game/APathfindingComponent.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TScheduleTable.h"
 

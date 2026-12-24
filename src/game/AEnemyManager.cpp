@@ -18,8 +18,8 @@
 #include "game/ASandGruntMissileBehaviour.h"
 #include "game/ASandMonsterBehaviour.h"
 #include "game/AVegieBruteBehaviour.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AGndMotorComponent.h"
+#include "game/AEntityFactory.h"
 
 static AConsoleVar s_oEnemyShowUpdates("enemy_show_updates", false);
 
@@ -241,7 +241,7 @@ AEnemy *AEnemyManager::FindTimedOutEnemy(TINT a_iType)
 }
 
 AEnemy *AEnemyManager::CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iPickupType,
-                                   TINT a_iNumPickups, TBOOL a_bUnk, TINT a_iSource, TUnk80135554Path *a_pPath, TINT a_iPathPoint)
+                                   TINT a_iNumPickups, TBOOL a_bUnk, TINT a_iSource, AWaypointDataPath *a_pPath, TINT a_iPathPoint)
 {
     AEnemy *pEnemy = TNULL;
     if (!m_aFreeLists[a_iType].IsEmpty()) {

@@ -27,7 +27,7 @@ void TUnk7F06CD00::Deselect()
     TUnk7F06E174::Deselect();
 }
 
-TUnk7F18BD34 *TUnk7F06CD00::GetValueElement()
+T2GUIElement *TUnk7F06CD00::GetValueElement()
 {
     return &m_oChoice;
 }

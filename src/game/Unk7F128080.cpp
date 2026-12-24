@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "toshi/T2Vector.h"
 #include "game/APropTrigger.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 
 class APropTeleport : public APropTrigger {
     TDECLARE_CLASS();
@@ -57,7 +57,7 @@ void APropTeleport::Create()
 {
     APropTrigger::Create();
     GetCollisionObject()->m_vCenter = GetPosition();
-    TUnk7F082750 *pBox = GetCollisionObject();
+    ACollisionObject *pBox = GetCollisionObject();
     pBox->m_vHalfSize = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     pBox->m_uiFlags80 |= 6;
 }

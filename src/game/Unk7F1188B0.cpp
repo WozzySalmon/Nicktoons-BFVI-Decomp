@@ -8,7 +8,7 @@
 #include "game/AGenericProjectile.h"
 #include "game/APlayerEntity.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 

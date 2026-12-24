@@ -1,12 +1,12 @@
 #ifndef GAME_TUNK7F01C094_H
 #define GAME_TUNK7F01C094_H
 
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 #include "toshi/T2DynamicVector.h"
 
 // A list of sounds on the screen, with how many there are and what they take
 // (0x6DDC bytes). Code in game/Unk7F01C094.cpp.
-class TUnk7F01C094 : public TUnk7F18BD34 {
+class TUnk7F01C094 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 20
@@ -23,7 +23,7 @@ public:
 
     // A text with its buffer (0x27C bytes).
     struct Text {
-        TUnk7F18DF4C m_oText;      // 0x0
+        T2GUITextBox m_oText;      // 0x0
         TWCHAR m_wszBuffer[0x100]; // 0x7C
     };
 

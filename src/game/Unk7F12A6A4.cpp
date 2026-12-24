@@ -17,8 +17,8 @@
 #include "game/APropTurret.h"
 #include "game/APropTurretBase.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnk8013558C.h"
 
@@ -29,7 +29,7 @@ extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 class TurretViewFunctor : public ACollisionFunctor {
 public:
     virtual ~TurretViewFunctor() {}
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject)
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject)
     {
         if (a_pObject && a_pObject->m_pOwner && a_pObject->m_pOwner->IsA(&ABaseEntity::ms_oClass)) {
             ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
@@ -94,7 +94,7 @@ void APropTurret::ProcessParams(AEntityParams *a_pParams)
 void APropTurret::PostCreate()
 {
     SetBBox(TVector4(0.5f, 0.8f, 0.5f));
-    GetCollisionObject()->m_uiFlags80 &= ~TUnk7F082750::FLAG_ORIENTED;
+    GetCollisionObject()->m_uiFlags80 &= ~ACollisionObject::FLAG_ORIENTED;
     TINT iType = PROJECTILETYPE_TurretFish;
     for (TINT i = 0; i < NUM_MISSILES; i++) {
         if (s_aiNumTurrets[i] > 0) {
@@ -204,7 +204,7 @@ TBOOL APropTurret::FindTarget()
     vDirection.Normalise();
     TurretViewFunctor oFunctor;
     TFLOAT fDistance = m_fVisualRange;
-    TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(vEye, vDirection, fDistance, GetCollisionObject(), &oFunctor, 0, -0xB1, 0x27);
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(vEye, vDirection, fDistance, GetCollisionObject(), &oFunctor, 0, -0xB1, 0x27);
     if (pHit && pHit->m_pOwner != m_pTarget) {
         m_pTarget = TNULL;
         return TFALSE;

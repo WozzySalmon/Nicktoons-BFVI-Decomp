@@ -6,7 +6,7 @@
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/TUnk7F0697A0.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80196104.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
@@ -33,12 +33,12 @@ void GCSaveLoadState::ShowMessage(TINT a_iText, TINT a_iAnswer1)
     m_iChoice = 0;
     m_iAnswer1 = a_iAnswer1;
     m_pMenu = new TUnk7F06B4D4();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
-    m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iText), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pMenu->SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iText), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_pMenu->Layout(0);
     m_pMenu->SetState(2);
     m_pMenu->LockUntilOpen(1);
@@ -50,21 +50,21 @@ void GCSaveLoadState::Ask2(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iAnswer1 = a_iAnswer1;
     m_iAnswer2 = a_iAnswer2;
     m_pMenu = new TUnk7F06B4D4();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     if (a_iTitle != -1)
-        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_pMenu->AddText(a_wszText, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
+        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
     if (a_iLabel1 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel2 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pMenu->SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel2), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_pMenu->Layout(a_iSelected == m_iAnswer1 ? 0 : 1);
     m_pMenu->SetState(2);
     m_pMenu->LockUntilOpen(1);
@@ -81,25 +81,25 @@ void GCSaveLoadState::Ask3(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iAnswer1 = a_iAnswer1;
     m_iAnswer2 = a_iAnswer2;
     m_pMenu = new TUnk7F06B4D4();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     if (a_iTitle != -1)
-        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_pMenu->AddText(a_wszText, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
+        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
     if (a_iLabel1 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel2 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel2), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel3 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer3), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pMenu->SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel3), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_pMenu->Layout(a_iSelected == m_iAnswer1 ? 0 : (a_iSelected == m_iAnswer2 ? 1 : 2));
     m_pMenu->SetState(2);
     m_pMenu->LockUntilOpen(1);
@@ -119,31 +119,31 @@ void GCSaveLoadState::Ask4(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iAnswer4 = a_iAnswer4;
     // The screen's size, not used.
     TFLOAT fWidth, fHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     m_pMenu = new TUnk7F06B4D4();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
     if (a_iTitle != -1)
-        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_pMenu->AddText(a_wszText, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk4C);
+        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
     if (a_iLabel1 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel1), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel1), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel2 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer2), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel2), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel2), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel3 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer3), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel3), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel3), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     if (a_iLabel4 == -1)
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer4), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer4), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     else
-        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel4), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pMenu->SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+        m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(a_iLabel4), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_pMenu->SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_pMenu->Layout(a_iSelected == m_iAnswer1 ? 0 : (a_iSelected == m_iAnswer2 ? 1 : (a_iSelected == m_iAnswer3 ? 2 : 3)));
     m_pMenu->SetState(2);
     m_pMenu->LockUntilOpen(1);
@@ -183,5 +183,5 @@ void GCSaveLoadState::ShowPrompts(TINT a_iPrompts)
     m_oPrompts.SetAnchors(7, 7);
     m_oPrompts.SetTransform(0.0f, -TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
     m_oPrompts.SetUnk50(0x40);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompts);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oPrompts);
 }

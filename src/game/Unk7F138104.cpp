@@ -68,7 +68,7 @@ void APropCoconukeTree::ProcessParams(AEntityParams *a_pProperties)
 void APropCoconukeTree::PostCreate()
 {
     AProp::PostCreate();
-    m_pCoconuke = (APropCoconuke *)TUnk7F0CB7D4::Unk7F0CB934(0);
+    m_pCoconuke = (APropCoconuke *)ATriggerUtil::Unk7F0CB934(0);
     m_iAnimInteract = Unk7F0CB0E4("anim_interact");
     m_iCocoNode = GetModelComponent()->m_pModelInstance->GetNode("cocolocator");
 }

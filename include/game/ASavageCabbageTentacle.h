@@ -58,7 +58,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual void PreRenderUpdate();
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
     virtual TINT Unk7F0C29AC() { return m_iLargeTipState == TIP_Attack; }
@@ -96,7 +96,7 @@ public:
     TINT m_aiAnimations[NUM_STATES];    // 0x98
     TUnk7F1648D0 m_oFX;                 // 0xB0
     AEntityModelComponent *m_pLargeTip; // 0x130
-    TUnk7F082750 *m_pCollision;         // 0x134: the large tip's
+    ACollisionObject *m_pCollision;         // 0x134: the large tip's
     TINT m_aiLargeTipAnimations[NUM_TIP_STATES]; // 0x138
     TBOOL m_bLargeTip;                  // 0x150: it is out
     TFLOAT m_fLargeTipTime;             // 0x154: of its animation
@@ -111,7 +111,7 @@ public:
     TBOOL m_abSmallTips[MAX_SMALL_TIPS];         // 0x21C: they are out
     TFLOAT m_afSmallTipTimes[MAX_SMALL_TIPS];    // 0x234
     TINT m_aiSmallTipStates[MAX_SMALL_TIPS];     // 0x24C
-    TUnk7F082750 *m_pSmallCollision;             // 0x264
+    ACollisionObject *m_pSmallCollision;             // 0x264
     AModelInstance *m_apSmallShadows[MAX_SMALL_TIPS]; // 0x268
     TVector4 m_vAttackPosition;                  // 0x280
     TINT m_iSmallTip;                            // 0x290: the next one

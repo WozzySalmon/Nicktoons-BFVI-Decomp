@@ -14,10 +14,10 @@
 #include "game/APlayerEntity.h"
 #include "game/APropTriggerEnemyGroup.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk80135554.h"
+#include "game/AGndMotorComponent.h"
+#include "game/AWaypointData.h"
 #include "game/AEnemyManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TParticleEffect.h"
@@ -655,14 +655,14 @@ void AEnemy::SetBBox(TVector4 a_vHalfSize)
     GetCollisionObject()->SetHalfSize(a_vHalfSize);
 }
 
-void AEnemy::SetPath(TUnk80135554Path *a_pPath, TINT a_iPoint)
+void AEnemy::SetPath(AWaypointDataPath *a_pPath, TINT a_iPoint)
 {
     m_bPathLoops = TFALSE;
     m_pPath = a_pPath;
     m_iPathStart = a_iPoint;
     m_iPathPoint = a_iPoint;
     if (a_pPath) {
-        TUnk80135554Point &rPoint = a_pPath->GetPoint(a_iPoint);
+        AWaypointDataPoint &rPoint = a_pPath->GetPoint(a_iPoint);
         for (TINT i = 0; i < rPoint.m_iNumNext; i++) {
             if (rPoint.m_pNext[i].m_iPoint == 0) {
                 m_bPathLoops = TTRUE;

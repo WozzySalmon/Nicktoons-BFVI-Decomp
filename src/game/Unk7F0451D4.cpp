@@ -5,10 +5,10 @@
 #include "toshi/TInputDeviceKeyboard.h"
 #include "toshi/TInputInterface.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 #include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 #include "game/TUnkStateMgr.h"
 
 
@@ -22,7 +22,7 @@ TClass AGameState::ms_oClass("AGameState", &TObject::ms_oClass, AGameState::Crea
                        sizeof(AGameState), 4);
 
 ATextureLibrary *lbl_801351BC = TNULL;       // the picture's texture
-TUnk7F18BD34 *lbl_801351C0 = TNULL; // the element over the screen
+T2GUIElement *lbl_801351C0 = TNULL; // the element over the screen
 T2GUIMaterial *lbl_801351C4 = TNULL; // its material
 
 // Stripped from the retail binary, which only keeps its two constants: made

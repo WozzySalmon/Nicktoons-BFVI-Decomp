@@ -5,9 +5,9 @@
 #include "game/AAISchedule.h"
 #include "game/AEntityComponents.h"
 #include "game/ASandGrunt.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AEnemyManager.h"
 
 TDEFINE_CLASS_NORUNTIME(ASandGrunt, AEnemy, 0x10000, 1);
@@ -190,7 +190,7 @@ TBOOL ASandGrunt::SetTeleport(const TVector4 &a_rcPosition)
     vFrom.y -= fHeight;
     TFLOAT fDistance = 0.1f;
     TFLOAT fStep;
-    if (TUnk7F07DB04::GetSingleton()->Unk7F07C420(vFrom, GetCollisionObject()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
+    if (ACollisionManager2::GetSingleton()->Unk7F07C420(vFrom, GetCollisionObject()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
                                                   GetCollisionObject(), TNULL, 2, m_iUnk60, 0x27) != TNULL)
         return TFALSE;
     m_vTeleport = vPoint;

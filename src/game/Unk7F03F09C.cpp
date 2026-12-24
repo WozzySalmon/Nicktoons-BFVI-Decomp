@@ -27,29 +27,29 @@
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F00C870.h"
-#include "game/TUnk7F021D00.h"
+#include "game/AVibrationManager.h"
+#include "game/ACheatManager.h"
 #include "game/TUnk7F033410.h"
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F077878.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F090230.h"
 #include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/AEntityFactory.h"
 #include "game/TUnk7F110A9C.h"
 #include "game/TUnk80135084.h"
 #include "game/TUnk80135090.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135224.h"
+#include "game/ACameraManager.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk7F072E50.h"
 #include "game/TUnk80135248.h"
 #include "game/TUnk80135250.h"
 #include "game/TUnk80135254.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80135548.h"
+#include "game/AGndMotorManager.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 
@@ -63,7 +63,7 @@ AInGameState::AInGameState()
     : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(lbl_801352C8->GetCurrentLevelName()), m_bHasTarget(TFALSE),
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bUnk9C(TFALSE), m_bFadedIn(TFALSE)
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A374(2);
+    AInputManager2::ms_pSingleton->Unk7F00A374(2);
     if (!lbl_801352C8->IsInBonusLevel() || TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
         TUnk8013558C::ms_pSingleton->AssignCharacters();
 }
@@ -118,7 +118,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_8013530C->Unk7F090230(a_fDeltaTime);
             APickupManager::ms_pSingleton->Update(a_fDeltaTime);
             lbl_801355BC->Unk7F14500C(a_fDeltaTime);
-            TUnk80135548::ms_pSingleton->Update(a_fDeltaTime);
+            AGndMotorManager::ms_pSingleton->Update(a_fDeltaTime);
             AJobQueue::ms_Instance->Update(a_fDeltaTime);
             lbl_801350EC->Update();
             lbl_8013524C->Update(a_fDeltaTime);
@@ -157,11 +157,11 @@ void AInGameState::OnInsertion()
     m_pUnk60 = new (g_apPoolBlocks[0]) TUnk7F110A9C();
     m_pUnk60->SetVisible(TFALSE);
     m_pUnk60->SetAnchors(0, 0);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     APickupData::ms_pSingleton->CreatePickups();
     lbl_801350EC->Enable(TTRUE, TTRUE);
     lbl_8013524C->Show();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(lbl_8013524C);
     TUnk7F0AF39C::ms_pSingleton->SetLevel(lbl_801352C8->m_iLevel);
     TUnk7F0AF39C::ms_pSingleton->Start(1);
     new TUnk80135248();
@@ -180,7 +180,7 @@ void AInGameState::OnInsertion()
 
 void AInGameState::OnRemoval()
 {
-    TUnk7F00C870::ms_pSingleton->Reset();
+    AVibrationManager::ms_pSingleton->Reset();
     TUnk8013558C::ms_pSingleton->ClearCharacters();
     TUnkStateMgr::ms_pSingleton->SetFadeVisible(TFALSE);
     TUnkStateMgr::ms_pSingleton->SetFadeAlpha(0.0f);
@@ -191,7 +191,7 @@ void AInGameState::OnRemoval()
     TUnk801350BC::ms_pSingleton->Unk7F0128C0();
     ASimpleVOManager::ms_pSingleton->Stop();
     fn_7F015CF8();
-    delete TUnk80135548::ms_pSingleton;
+    delete AGndMotorManager::ms_pSingleton;
     TParticleSystem::s_pSingleton->StopAllParticles();
     AEnemyManager::ms_pSingleton->DestroyPools();
     lbl_8013552C->Unk7F0C54A0();
@@ -220,10 +220,10 @@ void AInGameState::OnRemoval()
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
-    TUnk80135224::ms_pSingleton->UnloadLibrary(2);
-    TUnk80135224::ms_pSingleton->UnloadLibrary(3);
-    TUnk80135224::ms_pSingleton->UnloadLibrary(4);
-    TUnk80135224::ms_pSingleton->UnloadLibrary(5);
+    AGUIManager::ms_pSingleton->UnloadLibrary(2);
+    AGUIManager::ms_pSingleton->UnloadLibrary(3);
+    AGUIManager::ms_pSingleton->UnloadLibrary(4);
+    AGUIManager::ms_pSingleton->UnloadLibrary(5);
     lbl_801352C8->ShowLoading(0);
 
     TUnk7F086C1C *pGame = lbl_801352C8;
@@ -258,7 +258,7 @@ void AInGameState::OnRemoval()
 
 void AInGameState::OnActivate()
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A374(2);
+    AInputManager2::ms_pSingleton->Unk7F00A374(2);
     m_oButtons.Reset();
     g_oTheApp.SetRenderWorld(TTRUE);
     g_oTheApp.SetPaused(AStaticCVars::cvPauseGame.GetBool());
@@ -271,23 +271,23 @@ void AInGameState::OnActivate()
 
 void AInGameState::OnDeactivate()
 {
-    TUnk7F00C870::ms_pSingleton->Reset();
+    AVibrationManager::ms_pSingleton->Reset();
     AGameState::OnDeactivate();
 }
 
 void AInGameState::UpdateMouseClick()
 {
-    if (TUnk80135098::ms_pSingleton->Unk7F00A9E4()) {
+    if (AInputManager2::ms_pSingleton->Unk7F00A9E4()) {
         TVector2 vScreen;
         TVector4 vOrigin(TVector4::VEC_ZERO);
         TVector4 vDirection(TVector4::VEC_ZERO);
         TINT iX, iY;
-        TUnk80135098::ms_pSingleton->Unk7F00A9EC(&iX, &iY);
+        AInputManager2::ms_pSingleton->Unk7F00A9EC(&iX, &iY);
         vScreen.x = iX;
         vScreen.y = iY;
         ARenderer::ms_pSingleton->GetScreenRay(lbl_80135134->Unk7F029DBC(), vScreen, vOrigin.AsVector3(), vDirection.AsVector3());
         TFLOAT fDistance = 1000.0f;
-        if (TUnk7F07DB04::ms_pSingleton->Unk7F07D228(vOrigin, vDirection, fDistance, TNULL, TNULL, 0, -177, 0x27)) {
+        if (ACollisionManager2::ms_pSingleton->Unk7F07D228(vOrigin, vDirection, fDistance, TNULL, TNULL, 0, -177, 0x27)) {
             m_vTarget = vOrigin + vDirection * fDistance;
             m_bHasTarget = TTRUE;
         } else {

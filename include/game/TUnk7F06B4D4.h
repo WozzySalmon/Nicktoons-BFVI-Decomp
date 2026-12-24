@@ -83,7 +83,7 @@ public:
 
     const TUnk7F06B4D4Style *m_pMenuStyle;     // 0xD8
     T2Vector<TUnk7F07347C *, 10> m_aEntries;   // 0xDC: what can be marked
-    T2Vector<TUnk7F18BD34 *, 10> m_aElements;  // 0x108: these and the texts
+    T2Vector<T2GUIElement *, 10> m_aElements;  // 0x108: these and the texts
     TINT m_iCurrent;                           // 0x134: the entry that is marked
     TFLOAT m_fDelay;                           // 0x138: until the pad counts again
     TINT m_iLastPressed;                       // 0x13C

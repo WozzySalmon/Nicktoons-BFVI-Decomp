@@ -8,7 +8,7 @@
 #include "game/ALocaleManager.h"
 #include "game/GUICommon.h"
 #include "game/TUnk7F0676F4.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80135248.h"
 
 TUnk80135248::TUnk80135248()
@@ -42,10 +42,10 @@ void TUnk80135248::UnloadTRB()
 
 void TUnk80135248::Init()
 {
-    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oText.SetAnchors(7, 7);
     m_oText.SetTransform(0.0f, -m_pData->m_fUnk04, 0.0f);
-    m_oText.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk464, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oText.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oText.SetUnk50(9);
     m_oText.EnableSounds(TFALSE);
     m_oCost.SetUnk50(9);
@@ -62,7 +62,7 @@ void TUnk80135248::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     if (m_eState == STATE_FadeOut || m_eState == STATE_Hidden) {
         m_oCost.Show(a_iCount, a_iPickup, a_iTrophy);
         SetState(STATE_FadeIn);
-        m_fTime = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk890;
+        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk890;
     } else if (m_iNumCosts <= MAX_COSTS - 1) {
         Cost &rCost = m_aCosts[m_iNumCosts++];
         rCost.m_iCount = a_iCount;
@@ -96,7 +96,7 @@ void TUnk80135248::ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk)
     m_oCost.RemoveSelf();
     m_oText.SetText(m_awText);
     m_oText.RemoveSelf();
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     m_fTime = fTime;
 }
 
@@ -108,7 +108,7 @@ void TUnk80135248::Update(TFLOAT a_fDeltaTime)
         Cost &rCost = m_aCosts[--m_iNumCosts];
         m_oCost.Show(rCost.m_iCount, rCost.m_iPickup, rCost.m_iTrophy);
         SetState(STATE_FadeIn);
-        m_fTime = TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk890;
+        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk890;
     }
     m_oFade.Update(a_fDeltaTime);
     switch (m_eState) {
@@ -181,7 +181,7 @@ TFLOAT TUnk80135248::GetTop()
 
 TFLOAT TUnk80135248::GetReadTime(const TWCHAR *a_wszText)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fUnit = 1.0f;
     TFLOAT fTime = 0.2f;
     switch (((ALocaleManager *)T2Locale::ms_pSingleton)->GetConsoleLanguage()) {

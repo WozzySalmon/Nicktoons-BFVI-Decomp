@@ -7,11 +7,11 @@
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135554.h"
+#include "game/AGndMotorComponent.h"
+#include "game/ACameraManager.h"
+#include "game/AWaypointData.h"
 #include "game/APropDeathZone.h"
 #include "game/TUnk8013558C.h"
 #include "toshi/T2DList.h"
@@ -53,7 +53,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     if (a_pProperties->m_iPairCount > 0) {
-        TUnk80135554Path oPath = lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
+        AWaypointDataPath oPath = lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
         m_vRespawnPoint = oPath.GetPoint(0).m_pUnk08->m_vUnk30;
         m_uiZoneFlags |= FLAG_HasRespawnPoint;
     }

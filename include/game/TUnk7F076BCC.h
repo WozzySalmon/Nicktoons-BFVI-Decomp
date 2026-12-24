@@ -10,7 +10,7 @@ class TUnk7F10E30CEntry;
 
 // A player's part of the display (0x1110 bytes): their face, and what they
 // have left. Code in game/Unk7F076BCC.cpp.
-class TUnk7F076BCC : public TUnk7F18BD34 {
+class TUnk7F076BCC : public T2GUIElement {
 public:
     // How the player is, by their health.
     enum {

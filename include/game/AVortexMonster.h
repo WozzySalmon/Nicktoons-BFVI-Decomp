@@ -4,11 +4,11 @@
 #include "game/AFXCompositionInstance.h"
 #include "game/AVisibleEntity.h"
 #include "game/TUnk7F076038.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 #include "toshi/TString8.h"
 #include "toshi/TUnk7F173460.h"
 
-struct TUnk80135554Path;
+struct AWaypointDataPath;
 
 // The settings of the vortex monster (its type's data).
 struct AVortexMonsterData {
@@ -48,7 +48,7 @@ struct AVortexMonsterData {
 // The vortex monster, a boss (0xE00 bytes). It fights on three floors; on the
 // first it throws balls that enemies come out of, on the next it also vomits,
 // and on the last it hits with its fists. Code in game/Unk7F0EE7E8.cpp.
-class AVortexMonster : public AVisibleEntity, public TUnk7F0CB7D4 {
+class AVortexMonster : public AVisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -105,7 +105,7 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // Before GetCollisionObject, as the original writes them out.
     virtual TINT Unk7F0C29AC() { return TTRUE; }
-    virtual TUnk7F082750 *GetCollisionObject() { return m_pCollision; }
+    virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
     virtual void OnEnterState(TINT a_iState);
@@ -148,8 +148,8 @@ private:
     AVortexMonsterData *GetData() const TSTRIPPED;
 
 public:
-    TUnk7F082750 *m_pCollision; // 0x130
-    TUnk80135554Path *m_pPath;  // 0x134
+    ACollisionObject *m_pCollision; // 0x130
+    AWaypointDataPath *m_pPath;  // 0x134
     TUnk7F076038 m_oHealthBar;  // 0x138
     TINT m_aiPoints[NUM_FLOORS][NUM_PHASES][NUM_HEALTH_STAGES][MAX_POINTS]; // 0x44C: -1 at the end
     TVector4 m_avLookAts[MAX_LOOKATS]; // 0xAA0: by the path's point; VEC_ZERO for none

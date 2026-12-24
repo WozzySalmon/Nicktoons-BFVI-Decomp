@@ -7,12 +7,12 @@
 #include "game/ABaseEntity.h"
 #include "game/AProp.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F022458.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/AInstanceRenderer.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0909E0.h"
-#include "game/TUnk7F090298.h"
+#include "game/AShadow.h"
 
 struct ShadowColour {
     ShadowColour(TUINT32 a_uiColour) : m_uiColour(a_uiColour) {}
@@ -25,7 +25,7 @@ struct ShadowType {
     ShadowColour m_oColour; // 0x4
 };
 
-TMatrix44 lbl_800CC420[TUnk7F090298::MAX_SHADOWS];
+TMatrix44 lbl_800CC420[AShadow::MAX_SHADOWS];
 
 // Const, so the constructor can read a name before it stores the position.
 extern const ShadowType lbl_800CC820[];
@@ -40,27 +40,27 @@ const ShadowType lbl_800CC820[] = {
 };
 
 // The shadows of this frame, and how many rays were cast in it.
-extern TUnk7F090298 *lbl_8011F810[TUnk7F090298::MAX_SHADOWS];
+extern AShadow *lbl_8011F810[AShadow::MAX_SHADOWS];
 TINT lbl_80135310 = 0;
 TINT lbl_80135314 = 0;
 
-TUnk7F090298::TUnk7F090298(TINT a_iType, TFLOAT a_fUnk)
+AShadow::AShadow(TINT a_iType, TFLOAT a_fUnk)
 {
     m_vPosition = TVector4::VEC_ZERO;
     m_ucFlags = FLAG_UPDATE;
     m_uiType = a_iType;
     m_uiFrames = 1;
     m_fOpacity = 0.0f;
-    m_iUnk20 = TUnk7F022458::ms_pSingleton->AddModel(lbl_800CC820[a_iType].m_szModel);
-    TUnk7F022458::ms_pSingleton->SetMaterials(m_iUnk20);
+    m_iUnk20 = AInstanceRenderer::ms_pSingleton->AddModel(lbl_800CC820[a_iType].m_szModel);
+    AInstanceRenderer::ms_pSingleton->SetMaterials(m_iUnk20);
 }
 
-TUnk7F090298::~TUnk7F090298()
+AShadow::~AShadow()
 {
-    TUnk7F022458::ms_pSingleton->RemoveModel(m_iUnk20);
+    AInstanceRenderer::ms_pSingleton->RemoveModel(m_iUnk20);
 }
 
-void TUnk7F090298::Unk7F09037C(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject, TBOOL a_bUpdate)
+void AShadow::Unk7F09037C(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
 {
     if (m_ucFlags & FLAG_HIDDEN)
         m_ucFlags &= ~FLAG_VISIBLE;
@@ -68,7 +68,7 @@ void TUnk7F090298::Unk7F09037C(const TVector4 &a_rcPosition, TUnk7F082750 *a_pOb
         Unk7F0903B4(a_rcPosition, a_pObject, a_bUpdate);
 }
 
-void TUnk7F090298::Unk7F0903B4(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject, TBOOL a_bUpdate)
+void AShadow::Unk7F0903B4(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
 {
     if (lbl_80135314 < MAX_RAYS) {
         m_uiFrames--;
@@ -89,7 +89,7 @@ void TUnk7F090298::Unk7F0903B4(const TVector4 &a_rcPosition, TUnk7F082750 *a_pOb
     }
 }
 
-void TUnk7F090298::FindGround(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObject)
+void AShadow::FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObject)
 {
     m_ucFlags &= ~(FLAG_VISIBLE | FLAG_ON_GROUND);
     TUnk7F0909E0 oFunctor;
@@ -100,8 +100,8 @@ void TUnk7F090298::FindGround(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObj
     TUnk7F081930Items oHits;
     TVector4 vStart = a_rcPosition;
     vStart.y -= 0.2f;
-    TUnk7F082750 *pGround =
-        TUnk7F07DB04::ms_pSingleton->Unk7F07C9F4(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, iFlags, ~0xB0, 4);
+    ACollisionObject *pGround =
+        ACollisionManager2::ms_pSingleton->Unk7F07C9F4(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, iFlags, ~0xB0, 4);
     m_uiFrames = ARandom::ms_pSingleton->m_oRandom.GetInt(20) + 10;
     if (pGround) {
         TUnk7F081930Items *pHits = &oHits;
@@ -136,13 +136,13 @@ void TUnk7F090298::FindGround(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObj
     }
 }
 
-void TUnk7F090298::DrawAll()
+void AShadow::DrawAll()
 {
     if (lbl_80135310 == 0)
         return;
     TMatrix44 *pMatrices = lbl_800CC420;
     for (TINT i = 0; i < lbl_80135310; i++) {
-        TUnk7F090298 *pShadow = lbl_8011F810[i];
+        AShadow *pShadow = lbl_8011F810[i];
         TMatrix44 &rMatrix = pMatrices[i];
         rMatrix.AsBasisVector4(BASISVECTOR_UP).Set(pShadow->m_fNormalX, pShadow->m_fNormalY, pShadow->m_fNormalZ, 0.0f);
         rMatrix.AsBasisVector4(BASISVECTOR_RIGHT).Set(-1.0f, 0.0f, 0.0f, 0.0f);
@@ -155,17 +155,17 @@ void TUnk7F090298::DrawAll()
         rTranslation.w = 1.0f;
     }
     for (TINT i = 0; i < lbl_80135310; i++) {
-        TUnk7F090298 *pShadow = lbl_8011F810[i];
-        TUnk7F022458::ms_pSingleton->Add(pShadow->m_iUnk20, &lbl_800CC420[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
+        AShadow *pShadow = lbl_8011F810[i];
+        AInstanceRenderer::ms_pSingleton->Add(pShadow->m_iUnk20, &lbl_800CC420[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
                                          lbl_800CC820[pShadow->m_uiType].m_oColour.m_uiColour);
     }
     lbl_80135310 = 0;
 }
 
-inline TBOOL TUnk7F0909E0::HitIgnorableObject(TUnk7F082750 *a_pObject)
+inline TBOOL TUnk7F0909E0::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     return !a_pObject->GetOwner()->IsA(&AProp::ms_oClass);
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F090298_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT AShadow_Stripped() { return -1.0f; }

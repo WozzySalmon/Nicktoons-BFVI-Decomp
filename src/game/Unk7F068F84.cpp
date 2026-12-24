@@ -6,7 +6,7 @@
 #include "game/GUICommon.h"
 #include "game/TUnk7F0664BC.h"
 #include "game/TUnk7F068F84.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 
 TUnk7F068F84::TUnk7F068F84(TINT a_iAction, TFLOAT a_fScale)
 {
@@ -23,8 +23,8 @@ void TUnk7F068F84::Init(TINT a_iAction, TFLOAT a_fScale, TINT a_iMode)
 {
     m_oTransform.Scale(a_fScale, a_fScale);
     if (a_iMode == MODE_Current)
-        a_iMode = TUnk80135098::ms_pSingleton->m_iUnk134;
-    TUnk7F00AB2C &rActions = TUnk80135098::ms_pSingleton->m_oActions;
+        a_iMode = AInputManager2::ms_pSingleton->m_iUnk134;
+    AInputMap &rActions = AInputManager2::ms_pSingleton->m_oActions;
     TINT iText = rActions.GetText(rActions.GetActions(a_iMode), a_iAction);
     TStringManager::String16Copy(m_awText, T2Locale::ms_pSingleton->GetString(iText), 0x20);
     T2GUIFont *pFont = lbl_80135214;

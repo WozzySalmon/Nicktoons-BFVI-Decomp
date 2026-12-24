@@ -6,7 +6,7 @@
 
 // A bar that shows a value, as an enemy's health (0x314 bytes). Code in
 // game/Unk7F076038.cpp.
-class TUnk7F076038 : public TUnk7F18BD34 {
+class TUnk7F076038 : public T2GUIElement {
 public:
     enum {
         BAR_Back,

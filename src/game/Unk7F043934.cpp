@@ -6,7 +6,7 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F06B4D4.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
 #include "game/MainMenuStates.h"
 #include "game/TUnk7F043934.h"
@@ -36,15 +36,15 @@ TUnk7F043934::~TUnk7F043934()
 
 void TUnk7F043934::OnInsertion()
 {
-    m_oUnk2C.AddButton(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC,
-                          &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
     fn_7F045014();

@@ -4,4 +4,4 @@
 #pragma implementation "TUnk7F086CF4.h"
 #include "game/TUnk7F086CF4.h"
 
-TBOOL ACollisionFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject) { return TFALSE; }
+TBOOL ACollisionFunctor::HitIgnorableObject(ACollisionObject *a_pObject) { return TFALSE; }

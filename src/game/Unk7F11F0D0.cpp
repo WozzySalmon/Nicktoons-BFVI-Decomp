@@ -1,7 +1,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "game/APropClimbable.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 
 class AEntityParams;

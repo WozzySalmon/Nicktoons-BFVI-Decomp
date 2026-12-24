@@ -3,7 +3,7 @@
 #include "toshi/TEmptyName.h"
 #include "game/TUnk7F032FE4.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/AModelFactory.h"

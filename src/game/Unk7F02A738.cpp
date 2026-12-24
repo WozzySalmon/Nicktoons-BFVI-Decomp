@@ -15,7 +15,7 @@
 #include "game/AModelInstance.h"
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk8013558C.h"
 
 extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");

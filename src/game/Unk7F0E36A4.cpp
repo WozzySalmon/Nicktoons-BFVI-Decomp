@@ -11,10 +11,10 @@
 #include "game/AProjectileManager.h"
 #include "game/APropCrustyShell.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
-#include "game/TUnk7F0BE9A4.h"
-#include "game/TUnk7F0C54F4.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
+#include "game/AEntityFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/AModelFactory.h"
@@ -471,7 +471,7 @@ void ACrustyArmoured::FindShell()
                 TVector4 vDirection;
                 vDirection = ms_ppShells[i]->GetPosition() - GetEyePosition();
                 vDirection.Normalise();
-                TUnk7F082750 *pHit = TUnk7F07DB04::GetSingleton()->Unk7F07D228(GetEyePosition(), vDirection, fHitDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
+                ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F07D228(GetEyePosition(), vDirection, fHitDistance, GetCollisionObject(), TNULL, 0, ~0xB0, 39);
                 if (!pHit || pHit->m_pOwner == ms_ppShells[i]) {
                     fClosest = fDistance;
                     pClosest = ms_ppShells[i];

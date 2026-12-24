@@ -6,10 +6,10 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F07237C.h"
 #include "game/AAutosaveManager.h"
-#include "game/TUnk7F18BD34.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
@@ -40,7 +40,7 @@ TBOOL AAutosaveWaitState::OnUpdate(TFLOAT a_fDeltaTime)
 void AAutosaveWaitState::OnInsertion()
 {
     m_oText.SetUnk50(0x40);
-    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(0x65));
     m_oText.Show();
     AGameState::OnInsertion();

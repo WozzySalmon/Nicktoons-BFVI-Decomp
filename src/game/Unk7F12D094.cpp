@@ -4,7 +4,7 @@
 #include "game/APlayerEntity.h"
 #include "game/APropWindZone.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector3.h"
@@ -51,7 +51,7 @@ APropWindZone::~APropWindZone()
 void APropWindZone::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
-    TUnk7F0CB7D4::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     TINT iType;
     a_pProperties->Unk7F0C8D90(&iType, "Type");
     m_iType = iType;
@@ -62,7 +62,7 @@ void APropWindZone::ProcessParams(AEntityParams *a_pProperties)
 
 void APropWindZone::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
 }
 
 void APropWindZone::SetPosition(const TVector4 &a_rcPosition)

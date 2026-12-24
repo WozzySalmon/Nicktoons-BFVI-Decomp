@@ -6,7 +6,7 @@
 class AAIBehaviour;
 class AAIHint;
 class AAISchedule;
-class TUnk7F0BE9A4;
+class AGndMotorComponent;
 
 // A character driven by the AI (OpenToshi's; 0x170 bytes): it has a motor, a
 // path finding, a behaviour and a schedule, and runs the states of its current
@@ -62,13 +62,13 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // The push on something that touches it (OpenToshi's GetReactionForce).
     virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
-    virtual TUnk7F082750 *GetCollisionObject() __asm__("Unk7F0C4A08__11ACharEntity");
+    virtual ACollisionObject *GetCollisionObject() __asm__("Unk7F0C4A08__11ACharEntity");
     // How high it can step up.
     virtual TFLOAT GetStepUpHeight() __asm__("Unk7F0C4A10__11ACharEntity");
 
     virtual AAISchedule *GetSchedule() __asm__("Unk7F0C49F0__11ACharEntity");
     virtual AAIBehaviour *GetBehaviour() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual TUnk7F0BE9A4 *GetMotor() __asm__("Unk7F0C4848__11ACharEntity");
+    virtual AGndMotorComponent *GetMotor() __asm__("Unk7F0C4848__11ACharEntity");
     virtual TFLOAT GetVisualRange() __asm__("Unk7F0C4A1C__11ACharEntity");
     virtual TFLOAT GetWalkSpeed() __asm__("Unk7F0C4A28__11ACharEntity");
     virtual TFLOAT GetRunSpeed() __asm__("Unk7F0C4A34__11ACharEntity");
@@ -154,8 +154,8 @@ public:
     TINT m_iRecoil;                     // 0x134: -1 for none
     TVector4 m_vRecoilDirection; // 0x140
     TINT m_eCurrentTask;                // 0x150: -1 for none
-    TUnk7F0BE9A4 *m_pMotor;             // 0x154
-    TUnk7F082750 *m_pCollision;         // 0x158
+    AGndMotorComponent *m_pMotor;             // 0x154
+    ACollisionObject *m_pCollision;         // 0x158
     AAIBehaviour *m_pBehaviour;         // 0x15C
     AAISchedule *m_pSchedule;           // 0x160
     APathfindingComponent *m_pPathfinding; // 0x164
@@ -169,7 +169,7 @@ inline TBOOL ACharEntity::HasFinishedTask(TINT a_eTask) const { return m_eCurren
 inline AAISchedule *ACharEntity::GetSchedule() { return m_pSchedule; }
 inline AAIBehaviour *ACharEntity::GetBehaviour() { return m_pBehaviour; }
 inline APathfindingComponent *ACharEntity::GetPathfinding() { return m_pPathfinding; }
-inline TUnk7F082750 *ACharEntity::GetCollisionObject() { return m_pCollision; }
+inline ACollisionObject *ACharEntity::GetCollisionObject() { return m_pCollision; }
 inline TFLOAT ACharEntity::GetStepUpHeight() { return 0.2f; }
 inline TFLOAT ACharEntity::GetVisualRange() { return 5.0f; }
 inline TFLOAT ACharEntity::GetWalkSpeed() { return 1.5f; }

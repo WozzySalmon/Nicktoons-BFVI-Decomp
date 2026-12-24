@@ -5,10 +5,10 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AProp.h"
 #include "game/ASimpleVOManager.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F086C1C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnk80135248.h"
 #include "game/TUnk80135250.h"
 #include "toshi/TParticleEffect.h"
@@ -179,7 +179,7 @@ void APropDecoration::ShowMessage()
         TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
-        lbl_80135248->ShowText(strMessage.GetString(), TUnk80135224::ms_pSingleton->m_pUnk58->m_fUnk894);
+        lbl_80135248->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk894);
     }
 }
 

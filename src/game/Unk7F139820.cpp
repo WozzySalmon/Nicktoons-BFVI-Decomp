@@ -3,10 +3,10 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/APropTrigger.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80135554.h"
+#include "game/AWaypointData.h"
 #include "game/TUnk8013558C.h"
 
 class APropPlayerTeleport : public APropTrigger {
@@ -45,9 +45,9 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
 
-    TUnk80135554Path &rPath = lbl_80135554->m_pUnk08->m_pUnk04[a_pProperties->m_pPairs[0].m_iUnk0];
-    TUnk80135554Point &rPoint = rPath.GetPoint(rPath.FindStart());
-    TUnk80135554Point &rNext = rPath.GetPoint(rPoint.m_pNext[0].m_iPoint);
+    AWaypointDataPath &rPath = lbl_80135554->m_pUnk08->m_pUnk04[a_pProperties->m_pPairs[0].m_iUnk0];
+    AWaypointDataPoint &rPoint = rPath.GetPoint(rPath.FindStart());
+    AWaypointDataPoint &rNext = rPath.GetPoint(rPoint.m_pNext[0].m_iPoint);
     m_avDestinations[0] = rPoint.m_pUnk08->m_vUnk30;
     m_avDestinations[1] = rNext.m_pUnk08->m_vUnk30;
 }

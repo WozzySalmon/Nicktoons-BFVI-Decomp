@@ -4,9 +4,9 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/TUnk7F070B68.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135224.h"
-#include "game/TUnk80135760.h"
+#include "game/AInputManager2.h"
+#include "game/AGUIManager.h"
+#include "game/T2GUI.h"
 
 TUnk7F070B68::TUnk7F070B68()
     : m_iNumPages(0), m_iPage(0), m_iState(STATE_Still), m_fUnk300(0.0f), m_bClosed(TFALSE)
@@ -24,7 +24,7 @@ TUnk7F070B68::~TUnk7F070B68()
 
 void TUnk7F070B68::Init()
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A374(8);
+    AInputManager2::ms_pSingleton->Unk7F00A374(8);
     m_oInput.Unk7F00976C(0x29, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(0x2A, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
@@ -33,7 +33,7 @@ void TUnk7F070B68::Init()
     TFLOAT fWidth, fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fContentWidth, fContentHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fContentWidth, fContentHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fContentWidth, fContentHeight);
     for (TINT i = 0; i < MAX_PAGES; i++) {
         m_aPages[i].m_oFrame.SetAnchors(3, 3);
         m_aPages[i].m_oContent.SetAnchors(4, 4);
@@ -67,7 +67,7 @@ void TUnk7F070B68::SetNumPages(TINT a_iNumPages)
     m_iNumPages = a_iNumPages;
 }
 
-TUnk7F18BD34 *TUnk7F070B68::GetPage(TINT a_iPage)
+T2GUIElement *TUnk7F070B68::GetPage(TINT a_iPage)
 {
     return &m_aPages[a_iPage].m_oContent;
 }
@@ -85,7 +85,7 @@ void TUnk7F070B68::Tick(TFLOAT a_fDeltaTime)
         UpdateSlide(a_fDeltaTime);
         break;
     }
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F070B68::UpdateInput(TFLOAT a_fDeltaTime)

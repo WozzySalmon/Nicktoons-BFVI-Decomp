@@ -18,9 +18,9 @@
 #include "game/TUnk7F0703CC.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F07347C.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
@@ -52,7 +52,7 @@ void ATrophyViewerState::OnInsertion()
     TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
     pMusic->Unk7F0128C0();
     pMusic->Unk7F011FA0(0x1D, 1.0f, 30.0f);
-    TUnk80135098::ms_pSingleton->Unk7F00A374(0);
+    AInputManager2::ms_pSingleton->Unk7F00A374(0);
     m_oInput.Unk7F00976C(0, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(8, TFALSE, -1.0f);
     m_oInput.Unk7F00976C(9, TFALSE, -1.0f);
@@ -60,25 +60,25 @@ void ATrophyViewerState::OnInsertion()
     iGroups &= ~8;
     Unk7F18C6E4(iGroups);
     TFLOAT fScreenWidth, fScreenHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
 
-    m_pFrame = new (g_apPoolBlocks[0]) TUnk7F07347C(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame = new (g_apPoolBlocks[0]) TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
     m_pFrame->SetAnchors(1, 1);
-    m_pFrame->SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
     m_pFrame->SetTransform(0.0f, 10.0f, 0.0f);
     m_pFrame->SetDimensions(610.0f, 410.0f);
     m_pFrame->m_bClipContent = TTRUE;
 
-    m_pTitle = new (g_apPoolBlocks[0]) TUnk7F071B74(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTitle = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(m_aPages[0].m_iTitle), TTRUE);
     m_pTitle->SetWidth(610.0f);
     m_pTitle->SetAlign(1);
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
-    m_pPrompts = new (g_apPoolBlocks[0]) TUnk7F18DC14();
+    m_pPrompts = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBack = new (g_apPoolBlocks[0]) TUnk7F0691A0(0, 0, T2Locale::ms_pSingleton->GetString(6));
     m_pBack->SetAnchors(3, 3);
     TFLOAT fX = m_pBack->GetWidth() + 30.0f;
@@ -172,7 +172,7 @@ void ATrophyViewerState::OnInsertion()
     }
 
     TFLOAT fRootWidth, fRootHeight;
-    TUnk80135224::ms_pSingleton->GetRootElement()->GetDimensions(fRootWidth, fRootHeight);
+    AGUIManager::ms_pSingleton->GetRootElement()->GetDimensions(fRootWidth, fRootHeight);
     m_oRoot.SetDimensions(fRootWidth, fRootHeight);
     m_oRoot.AddChildTail(m_pFrame);
     m_oRoot.AddChildTail(m_pPrompts);
@@ -191,7 +191,7 @@ void ATrophyViewerState::OnActivate()
     TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050EAC();
     m_oInput.Unk7F008D94();
     m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oRoot);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oRoot);
     AGameState::OnActivate();
 }
 
@@ -265,74 +265,74 @@ void ATrophyViewerState::OnRemoval()
     TUnk801350BC::ms_pSingleton->Unk7F01276C(5.0f);
 
     for (TINT i = 0; i < 4; i++) {
-        TUnk7F18BD34 *p = m_aPages[i].m_pElement;
+        T2GUIElement *p = m_aPages[i].m_pElement;
         p->RemoveSelf();
     }
 
     {
-        TUnk7F18BD34 *p = m_pTitle;
+        T2GUIElement *p = m_pTitle;
         p->RemoveSelf();
         delete m_pTitle;
         m_pTitle = TNULL;
     }
 
     {
-        TUnk7F18BD34 *p = m_pFrame;
+        T2GUIElement *p = m_pFrame;
         p->RemoveSelf();
         delete m_pFrame;
         m_pFrame = TNULL;
     }
 
     {
-        TUnk7F18BD34 *p = m_pPlay;
+        T2GUIElement *p = m_pPlay;
         p->RemoveSelf();
         delete m_pPlay;
     }
 
     {
-        TUnk7F18BD34 *p = m_pMove;
+        T2GUIElement *p = m_pMove;
         p->RemoveSelf();
         delete m_pMove;
     }
 
     {
-        TUnk7F18BD34 *p = m_pBack;
+        T2GUIElement *p = m_pBack;
         p->RemoveSelf();
         delete m_pBack;
     }
 
     {
-        TUnk7F18BD34 *p = m_pPrompts;
+        T2GUIElement *p = m_pPrompts;
         p->RemoveSelf();
         delete m_pPrompts;
     }
 
     {
-        TUnk7F18BD34 *p = m_pLeftText;
+        T2GUIElement *p = m_pLeftText;
         p->RemoveSelf();
         delete m_pLeftText;
     }
 
     {
-        TUnk7F18BD34 *p = m_pLeftArrow;
+        T2GUIElement *p = m_pLeftArrow;
         p->RemoveSelf();
         delete m_pLeftArrow;
     }
 
     {
-        TUnk7F18BD34 *p = m_pRightText;
+        T2GUIElement *p = m_pRightText;
         p->RemoveSelf();
         delete m_pRightText;
     }
 
     {
-        TUnk7F18BD34 *p = m_pLeftArrow;
+        T2GUIElement *p = m_pLeftArrow;
         p->RemoveSelf();
         delete m_pRightArrow;
     }
 
     g_oTheApp.SetPaused(TFALSE);
     Unk7F18C6E4(lbl_80135764 | 9);
-    TUnk80135098::ms_pSingleton->m_oUnk138 = TUnk80135098Controller();
+    AInputManager2::ms_pSingleton->m_oUnk138 = AInputDeviceHandle();
     AGameState::OnRemoval();
 }

@@ -88,8 +88,8 @@ void TUnk8013558C::Unk7F10D6F8()
 
 void TUnk8013558C::AssignCharacters()
 {
-    TUnk80135098::ms_pSingleton->Unk7F00A0E4();
-    TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+    AInputManager2::ms_pSingleton->Unk7F00A0E4();
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     pInput->Update(0.1f);
     TINT iNumPads = pInput->Unk7F00A198();
     if (iNumPads == 0) {
@@ -106,7 +106,7 @@ void TUnk8013558C::AssignCharacters()
         m_oUnk04.PushBack(m_oUnk1C.PopBack());
 
     if (iNumPads == 0) {
-        TUnk80135098Controller oController = *pInput->Unk7F00A9FC(0);
+        AInputDeviceHandle oController = *pInput->Unk7F00A9FC(0);
         oController.m_pUnk0 = lbl_80135238;
         AddPlayer(0, oController);
     } else {
@@ -135,9 +135,9 @@ void TUnk8013558C::AssignCharacters()
                         }
                     }
                 }
-                TUnk80135098::ms_pSingleton->AddController(m_oUnk04.At(i)->GetController());
+                AInputManager2::ms_pSingleton->AddController(m_oUnk04.At(i)->GetController());
             } else {
-                TUnk80135098Controller oController = *pInput->Unk7F00A9FC(iController++);
+                AInputDeviceHandle oController = *pInput->Unk7F00A9FC(iController++);
                 while (HasController(oController) == TTRUE)
                     oController = *pInput->Unk7F00A9FC(iController++);
                 AddPlayer(i, oController);
@@ -146,7 +146,7 @@ void TUnk8013558C::AssignCharacters()
     }
 }
 
-void TUnk8013558C::AddPlayer(TINT a_iPlayer, const TUnk80135098Controller &a_rcController)
+void TUnk8013558C::AddPlayer(TINT a_iPlayer, const AInputDeviceHandle &a_rcController)
 {
     m_oUnk04.At(a_iPlayer)->Reset();
     for (TINT i = 0; i < m_oUnk24.Size(); i++) {
@@ -157,7 +157,7 @@ void TUnk8013558C::AddPlayer(TINT a_iPlayer, const TUnk80135098Controller &a_rcC
         }
     }
     m_oUnk04.At(a_iPlayer)->SetController(a_rcController);
-    TUnk80135098::ms_pSingleton->AddController(a_rcController);
+    AInputManager2::ms_pSingleton->AddController(a_rcController);
 }
 
 void TUnk8013558C::ClearCharacters()
@@ -167,7 +167,7 @@ void TUnk8013558C::ClearCharacters()
         m_oUnk04.At(i)->Reset();
 }
 
-TBOOL TUnk8013558C::HasController(const TUnk80135098Controller &a_rcController)
+TBOOL TUnk8013558C::HasController(const AInputDeviceHandle &a_rcController)
 {
     for (TINT i = 0; i < m_oUnk04.Size(); i++) {
         if (a_rcController == m_oUnk04.At(i)->m_oController)
@@ -206,9 +206,9 @@ void TUnk8013558C::ReplaceCharacter(APlayerEntity *a_pOld, APlayerEntity *a_pNew
 void TUnk8013558C::RemovePlayer(APlayerEntity *a_pCharacter)
 {
     TUnk7F10E30CEntry *pPlayer = a_pCharacter->m_pEntry;
-    TUnk80135098::ms_pSingleton->RemoveController(pPlayer->GetController());
+    AInputManager2::ms_pSingleton->RemoveController(pPlayer->GetController());
     a_pCharacter->SetPlayer(TNULL, TTRUE);
-    pPlayer->SetController(TUnk80135098Controller());
+    pPlayer->SetController(AInputDeviceHandle());
     pPlayer->SetCharacter(TNULL);
     pPlayer->Reset();
     m_oUnk1C.PushBack(pPlayer);
@@ -219,10 +219,10 @@ void TUnk8013558C::RemovePlayer(APlayerEntity *a_pCharacter)
 
 void TUnk8013558C::Unk7F10E048()
 {
-    TUnk80135098Controller oNone = g_oNoController;
+    AInputDeviceHandle oNone = g_oNoController;
     while (m_oUnk04.Size() > 0) {
         TUnk7F10E30CEntry *pPlayer = m_oUnk04.Back();
-        TUnk80135098::ms_pSingleton->RemoveController(pPlayer->GetController());
+        AInputManager2::ms_pSingleton->RemoveController(pPlayer->GetController());
         pPlayer->SetController(oNone);
         m_oUnk1C.PushBack(pPlayer);
         m_oUnk04.PopBack();
@@ -267,7 +267,7 @@ TUnk7F10E30CEntry *TUnk8013558C::Unk7F10E2B8(TINT a_iPlayer)
     return TNULL;
 }
 
-TUnk7F10E30CEntry *TUnk8013558C::Unk7F10E30C(TUnk80135098Controller *a_pController)
+TUnk7F10E30CEntry *TUnk8013558C::Unk7F10E30C(AInputDeviceHandle *a_pController)
 {
     for (TINT i = 0; i < m_oUnk04.Size(); i++) {
         if (*a_pController == m_oUnk04.At(i)->m_oController)
@@ -321,10 +321,10 @@ void TUnk8013558C::Unk7F10E4EC(TINT a_iUnk)
 
 void TUnk8013558C::Unk7F10E558(TFLOAT a_fDeltaTime)
 {
-    TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < pInput->Unk7F00A198(); i++) {
-            TUnk80135098Controller *pController = pInput->Unk7F00A9FC(i);
+            AInputDeviceHandle *pController = pInput->Unk7F00A9FC(i);
             if (!HasController(*pController) && pInput->IsActionDown(0x10, *pController)) {
                 APlayerEntity *pCharacter = GetFreeCharacter();
                 if (pCharacter != TNULL) {

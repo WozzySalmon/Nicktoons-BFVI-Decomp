@@ -11,7 +11,7 @@
 #include "game/TUnk7F06A4D8.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk7F0726C4.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
@@ -58,7 +58,7 @@ void TUnk7F06A4D8::Tick(TFLOAT a_fDeltaTime)
         Layout();
         UpdateInput(a_fDeltaTime);
         UpdateColours();
-        TUnk7F18BD34::Tick(a_fDeltaTime);
+        T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
@@ -152,7 +152,7 @@ void TUnk7F06A4D8::UpdateColours()
         for (TINT i = 0; i < iNumVisible; i++) {
             TINT iValue = m_aVisible.At(i);
             TUnk7F06A4D8Entry &rEntry = m_aEntries.At(iValue);
-            TUnk7F18BD34 *pElement = rEntry.m_pElement;
+            T2GUIElement *pElement = rEntry.m_pElement;
             if (m_bActive == TTRUE) {
                 if (!rEntry.m_bOwnColour) {
                     if (m_iChosen == i)
@@ -182,7 +182,7 @@ void TUnk7F06A4D8::UpdateColours()
 
 void TUnk7F06A4D8::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
 {
-    TUnk7F071B74 *pText = new (g_apPoolBlocks[0]) TUnk7F071B74(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk04);
+    TUnk7F071B74 *pText = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     T2GUIFont *pFont = Unk7F066560(m_pStyle->m_iFont);
     pText->SetFont(pFont, pFont->GetTextWidth(a_wszText, 1.0f));
     pText->ShowText(a_wszText, TTRUE);

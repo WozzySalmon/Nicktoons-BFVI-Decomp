@@ -7,16 +7,16 @@
 
 #include "game/ABaseEntity.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 
 class TUnk7F086C6C : public ACollisionFunctor {
 public:
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
-    virtual TBOOL HitNonSolidObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
     virtual ~TUnk7F086C6C();
 };
 
-inline TBOOL TUnk7F086C6C::HitIgnorableObject(TUnk7F082750 *a_pObject)
+inline TBOOL TUnk7F086C6C::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
     if ((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && !pEntity->IsFlagged(4))
@@ -24,7 +24,7 @@ inline TBOOL TUnk7F086C6C::HitIgnorableObject(TUnk7F082750 *a_pObject)
     return TFALSE;
 }
 
-inline TBOOL TUnk7F086C6C::HitNonSolidObject(TUnk7F082750 *a_pObject)
+inline TBOOL TUnk7F086C6C::HitNonSolidObject(ACollisionObject *a_pObject)
 {
     if (a_pObject)
         return TFALSE;

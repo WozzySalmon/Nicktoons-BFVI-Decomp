@@ -6,12 +6,12 @@
 #include "game/APickupParrotFeather.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnk7F07DB04.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8013558C.h"
 
-extern TUnk7F07DB04 *lbl_80135258 __asm__("lbl_80135258");
+extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
 TClass *APickupParrotFeather::GetClass() const { return &ms_oClass; }
@@ -96,7 +96,7 @@ void APickupParrotFeather::UpdateDrop(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    TUnk7F082750 *pHit = lbl_80135258->Unk7F07C0D8(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
+    ACollisionObject *pHit = lbl_80135258->Unk7F07C0D8(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
     if (pHit) {
         m_uiPickupState = 5;
         m_fTimeLeft = GetLifeTime();

@@ -1,21 +1,21 @@
 #ifndef GAME_TUNK7F0211C4_H
 #define GAME_TUNK7F0211C4_H
 
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
 // Shows how much of a memory pool is used (0x6CC bytes). Nothing makes it: its
 // constructor was removed. Code in game/Unk7F0211C4.cpp.
-class TUnk7F0211C4 : public TUnk7F18BD34, public TUnkSingletonBase<TUnk7F0211C4> {
+class TUnk7F0211C4 : public T2GUIElement, public TUnkSingletonBase<TUnk7F0211C4> {
 public:
     enum {
         NUM_LINES = 12
     };
 
     struct Line {
-        TUnk7F18DF4C m_oElement; // 0x0
+        T2GUITextBox m_oElement; // 0x0
         TString16 m_strText;     // 0x7C
     };
 

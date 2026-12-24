@@ -6,13 +6,13 @@
 #include "toshi/TVector4.h"
 
 class ACharEntity;
-class TUnk7F082750;
+class ACollisionObject;
 
 // An object that an entity touched while it moved (0x60 bytes).
 struct TUnk7F0C9FFCItem {
     TUnk7F0C9FFCItem() {}
 
-    TUnk7F082750 *m_pObject;                         // 0x0
+    ACollisionObject *m_pObject;                         // 0x0
     TVector4 m_vNormal; // 0x10
     TCHAR m_szGroup[0x40];                           // 0x20: the collision group it hit
 };
@@ -27,7 +27,7 @@ public:
         return *(TUnk7F0C9FFCItem *)(a_iIndex * sizeof(TUnk7F0C9FFCItem) + (TUINT)pItems);
     }
     // Adds an object, once.
-    void Add(TUnk7F082750 *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup);
+    void Add(ACollisionObject *a_pObject, const TVector4 &a_rcNormal, const TCHAR *a_szGroup);
 };
 
 // Moves the entity by a_rcMove, or as far as it can: the way it went, with

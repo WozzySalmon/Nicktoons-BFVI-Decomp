@@ -8,9 +8,9 @@
 #include "game/APlayerEntity.h"
 #include "game/ASandMonster.h"
 #include "game/AStaticCVars.h"
-#include "game/TUnk7F0BE9A4.h"
+#include "game/AGndMotorComponent.h"
 #include "game/TUnk8013558C.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk80135580.h"
 
 class ARockMonster {

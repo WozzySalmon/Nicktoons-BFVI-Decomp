@@ -8,7 +8,7 @@
 #include "game/AProjectileSeedPod.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
 TClass *AProjectileSeedPod::GetClass() const { return &ms_oClass; }
 TObject *AProjectileSeedPod::CreateTObject() { return new AProjectileSeedPod(0xB); }
@@ -30,7 +30,7 @@ AProjectileSeedPod::~AProjectileSeedPod() {}
 void AProjectileSeedPod::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     TUINT32 uiCount;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         ABaseEntity *pOwner = m_pOwner;

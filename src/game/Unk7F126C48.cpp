@@ -4,9 +4,9 @@
 #include "game/AEntityIOPacket.h"
 #include "game/AProp.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk80135530.h"
+#include "game/AEntityHash.h"
 
 class APropStamper : public AProp {
     TDECLARE_CLASS();
@@ -105,7 +105,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
 void APropStamper::Stamp()
 {
     TUINT32 uiCount = 0;
-    TUnk7F0C4B38Result *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
+    AEntityHashResult *pResults = lbl_80135530->Unk7F0C6D70(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;

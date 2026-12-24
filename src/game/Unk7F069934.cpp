@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F069934.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 
 // Removed functions; only their numbers are left.
 static TSTRIPPED TFLOAT TUnk7F069934_Stripped1() { return 0.0f; }
@@ -30,14 +30,14 @@ void TUnk7F069934::Tick(TFLOAT a_fDeltaTime)
             m_fDelay -= a_fDeltaTime;
         } else {
             UpdateInput(a_fDeltaTime);
-            TUnk7F18BD34::Tick(a_fDeltaTime);
+            T2GUIElement::Tick(a_fDeltaTime);
         }
     }
 }
 
 void TUnk7F069934::UpdateInput(TFLOAT a_fDeltaTime)
 {
-    TUnk80135098 *pInput = TUnk80135098::ms_pSingleton;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (pInput->Unk7F00A960(4) == TTRUE) {
         if (m_iChoice == 0)
             Choose(1);

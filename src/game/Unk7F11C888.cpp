@@ -20,12 +20,12 @@
 #include "game/APropCatapult.h"
 #include "game/ARenderer.h"
 #include "game/TUnk7F07A048.h"
-#include "game/TUnk7F07DB04.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk80135134.h"
+#include "game/ACameraManager.h"
 #include "game/TUnk80135250.h"
-#include "game/TUnk80135760.h"
+#include "game/T2GUI.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -56,7 +56,7 @@ APropCatapult::APropCatapult()
         m_apModels[i] = TNULL;
         m_aiNodes[i] = -1;
     }
-    TUnk7F18BD34 *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("bg1");
     m_oCrosshair.Unk7F18DC94(32.0f, 32.0f);
     m_oCrosshair.SetColour(s_auiCrosshairColours[0]);
@@ -177,7 +177,7 @@ void APropCatapult::PostCreate()
         m_apModels[k]->Unk7F0268FC(oMatrix.GetTranslation());
     }
     InitAmmo();
-    GetCollisionObject()->m_uiFlags80 &= ~TUnk7F082750::FLAG_ORIENTED;
+    GetCollisionObject()->m_uiFlags80 &= ~ACollisionObject::FLAG_ORIENTED;
 }
 
 void APropCatapult::InitAmmo()
@@ -468,7 +468,7 @@ void APropCatapult::UpdateCrosshair(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = vDirection.NormaliseMag();
         TFLOAT fStep = 0.0f;
         TVector4 vNormal;
-        if (TUnk7F07DB04::GetSingleton()->Unk7F07D674(vOld, m_fCollisionRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
+        if (ACollisionManager2::GetSingleton()->Unk7F07D674(vOld, m_fCollisionRadius, vDirection, fDistance, &vNormal, 0.0f, &fStep, TNULL,
                                                       GetCollisionObject(), 0x140, 0, 0x27)) {
             vPosition = vOld + vDirection * fDistance;
             break;
@@ -482,7 +482,7 @@ void APropCatapult::UpdateCrosshair(TFLOAT a_fDeltaTime)
         m_vTarget += vDirection;
     }
     TVector2 vScreen;
-    ARenderer::ms_pSingleton->ProjectToScreen(TUnk80135134::ms_pSingleton->Unk7F029DBC(), m_vTarget, vScreen);
+    ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->Unk7F029DBC(), m_vTarget, vScreen);
     m_oCrosshair.SetTransform((TINT16)vScreen.x, (TINT16)vScreen.y, 0.0f);
 }
 

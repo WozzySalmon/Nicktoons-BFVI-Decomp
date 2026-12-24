@@ -9,12 +9,12 @@
 #include "game/TUnk7F06CE24.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
 TUnk7F06CE24::TUnk7F06CE24(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
-    : TUnk7F07347C(TFALSE, TFALSE, &TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk374)
+    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374)
 {
     Create(a_iNumber, a_pSlot, a_wszEmpty, a_bUnk);
     ShowFrame(TFALSE);
@@ -37,12 +37,12 @@ void TUnk7F06CE24::Tick(TFLOAT a_fDeltaTime)
 {
     m_oInput.Unk7F008E50(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
-    TUnk7F18BD34::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
 
     // The cursor.
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnk664[0]);
@@ -62,7 +62,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     // The slot's number.
     TStringManager::String16Format(m_aTexts[TEXT_Number].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(0x6A), a_iNumber);
     m_aTexts[TEXT_Number].m_oText.ShowText(m_aTexts[TEXT_Number].m_awText, TTRUE);
-    m_aTexts[TEXT_Number].m_oText.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_aTexts[TEXT_Number].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     TFLOAT fNumberWidth, fNumberHeight;
     m_aTexts[TEXT_Number].m_oText.GetDimensions(fNumberWidth, fNumberHeight);
     m_aTexts[TEXT_Number].m_oText.GetTransform().Scale(pData->m_fUnk654, pData->m_fUnk654);
@@ -176,7 +176,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
 
 void TUnk7F06CE24::SetEnabled(TBOOL a_bEnabled)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (a_bEnabled == TTRUE)
         SetTextColour(PackColour(pData->m_afUnk614[0], pData->m_afUnk614[1], pData->m_afUnk614[2], 1.0f));
     else
@@ -186,7 +186,7 @@ void TUnk7F06CE24::SetEnabled(TBOOL a_bEnabled)
 
 void TUnk7F06CE24::Select()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     SetTextColour(PackColour(pData->m_afUnk62C[0], pData->m_afUnk62C[1], pData->m_afUnk62C[2], 1.0f));
     m_oCursor.Show();
     m_oScale.SetPlaying(TTRUE, TFALSE);
@@ -194,7 +194,7 @@ void TUnk7F06CE24::Select()
 
 void TUnk7F06CE24::Deselect()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (m_bEnabled == TTRUE) {
         SetTextColour(PackColour(pData->m_afUnk614[0], pData->m_afUnk614[1], pData->m_afUnk614[2], 1.0f));
         m_oScale.SetPlaying(TFALSE, TTRUE);
@@ -206,12 +206,12 @@ void TUnk7F06CE24::Deselect()
 void TUnk7F06CE24::SetTextColour(TUINT32 a_uiColour)
 {
     for (TINT i = 0; i < NUM_TEXTS; i++)
-        m_aTexts[i].m_oText.TUnk7F18BD34::SetColour(a_uiColour);
+        m_aTexts[i].m_oText.T2GUIElement::SetColour(a_uiColour);
 }
 
 void TUnk7F06CE24::InitAnimation()
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TUnk7F0676F4 oSettings;
     oSettings.m_iUnk0C = 0;
     oSettings.m_iUnk18 = 2;
@@ -230,7 +230,7 @@ void TUnk7F06CE24::UpdateScale(TFLOAT a_fDeltaTime)
 
 T2GUITextureSection *TUnk7F06CE24::GetLevelSection(TINT a_iLevel)
 {
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     const TCHAR *szName = TNULL;
     switch (a_iLevel) {
     case 0:

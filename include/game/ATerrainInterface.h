@@ -101,7 +101,7 @@ public:
     ATerrainLODBlock *AllocateLODBlock(TINT a_eLODType, ATerrainVISGroup *a_pGroup);
     AModelLoaderJob *GetFreeModelLoaderJob();
     ASectionDoneJob *GetFreeSectionLoaderJob();
-    TUnk7F006274 *GetFreeKeylibLoaderJob();
+    AKeyLibLoaderJob *GetFreeKeylibLoaderJob();
     TUnk7F005FCC *GetFreeMatlibLoaderJob();
     ACollisionDoneJob *GetFreeCollisionLoaderJob();
 
@@ -126,7 +126,7 @@ public:
     t_OnVISGroupChanged m_cbOnVISGroupChanged;     // 0x10
     AModelLoaderJob m_aModelLoaderJobs[MAX_NUM_MODEL_LOADER_JOBS];           // 0x14
     TUnk7F005FCC m_aMatlibLoaderJobs[MAX_NUM_MATLIB_LOADER_JOBS];            // 0x9A14
-    TUnk7F006274 m_aKeylibLoaderJobs[MAX_NUM_KEYLIB_LOADER_JOBS];            // 0xA194
+    AKeyLibLoaderJob m_aKeylibLoaderJobs[MAX_NUM_KEYLIB_LOADER_JOBS];            // 0xA194
     ASectionDoneJob m_aSectionDoneJobs[MAX_NUM_SECTION_LOADER_JOBS];         // 0xA5A4
     ACollisionDoneJob m_aCollisionDoneJobs[MAX_NUM_COLLISION_LOADER_JOBS];   // 0xA9A4
     JobSlot *m_pJobs;                              // 0xC1A4

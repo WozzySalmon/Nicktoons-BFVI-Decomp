@@ -9,18 +9,18 @@
 #include "game/APlayerEntity.h"
 #include "game/APropWalkTo.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80135098.h"
-#include "game/TUnk80135134.h"
-#include "game/TUnk80135554.h"
+#include "game/AInputManager2.h"
+#include "game/ACameraManager.h"
+#include "game/AWaypointData.h"
 #include "game/TUnk80135580.h"
 #include "game/TUnk8013558C.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
 // The camera manager. As an array (like g_apPoolBlocks): the compiler then
 // keeps the read in Finish after the store before it, as in the original.
-extern TUnk80135134 *g_apCameraManager[1] __asm__("lbl_80135134");
+extern ACameraManager *g_apCameraManager[1] __asm__("lbl_80135134");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 TDEFINE_CLASS(APropWalkTo, APropTrigger, 0x10000, 16);
@@ -100,7 +100,7 @@ void APropWalkTo::Trigger()
     APropTrigger::Trigger();
     if (m_bBlackOnTrigger) {
         TUnkStateMgr::ms_pSingleton->FadeIn(1.0f);
-        ((AGameCamera *)lbl_80135134->m_apCameras[TUnk80135134::CAMERA_Game])->m_bReset = TTRUE;
+        ((AGameCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->m_bReset = TTRUE;
     }
     FindPlayers();
     lbl_80135098->Unk7F00A374(3);
@@ -118,7 +118,7 @@ void APropWalkTo::Trigger()
                     m_apPlayers[i]->SetForced(2);
             }
             m_apPlayers[i]->StartMoved(m_bWalk);
-            TUnk80135554Path *pPath = m_apPaths[i];
+            AWaypointDataPath *pPath = m_apPaths[i];
             TVector4 vPosition = pPath->GetPoint(m_aiPoints[i]).m_pUnk08->m_vUnk30;
             m_apPlayers[i]->SetPosition(vPosition);
             StartPoint(i);
@@ -135,11 +135,11 @@ TBOOL APropWalkTo::CanObjectTrigger(TObject *a_pObject)
     return APropTrigger::CanObjectTrigger(a_pObject);
 }
 
-TUnk80135554Point *APropWalkTo::GetNextPoint(TINT a_iCharacter, TINT a_iPoint, TINT *a_piNext)
+AWaypointDataPoint *APropWalkTo::GetNextPoint(TINT a_iCharacter, TINT a_iPoint, TINT *a_piNext)
 {
-    TUnk80135554Point &rPoint = m_apPaths[a_iCharacter]->GetPoint(a_iPoint);
-    TUnk80135554Point *pNext = TNULL;
-    TUnk80135554Point *pSecond = TNULL;
+    AWaypointDataPoint &rPoint = m_apPaths[a_iCharacter]->GetPoint(a_iPoint);
+    AWaypointDataPoint *pNext = TNULL;
+    AWaypointDataPoint *pSecond = TNULL;
     TINT iNext = -1;
     for (TINT i = 0; i < rPoint.m_iNumNext; i++) {
         if (rPoint.m_pNext[i].m_iUnk02 & 1) {
@@ -165,14 +165,14 @@ void APropWalkTo::Finish()
 {
     m_bActive = TFALSE;
     m_pFlags->m_uFlags &= ~0x100;
-    if (g_apCameraManager[0]->m_iUnk04 != TUnk80135134::CAMERA_Scripted)
+    if (g_apCameraManager[0]->m_iUnk04 != ACameraManager::CAMERA_Scripted)
         lbl_80135098->Unk7F00A374(2);
 }
 
 void APropWalkTo::StartPoint(TINT a_iCharacter)
 {
-    TUnk80135554Point &rPoint = m_apPaths[a_iCharacter]->GetPoint(m_aiPoints[a_iCharacter]);
-    TUnk80135554Point *pNext = GetNextPoint(a_iCharacter, m_aiPoints[a_iCharacter], &m_aiNextPoints[a_iCharacter]);
+    AWaypointDataPoint &rPoint = m_apPaths[a_iCharacter]->GetPoint(m_aiPoints[a_iCharacter]);
+    AWaypointDataPoint *pNext = GetNextPoint(a_iCharacter, m_aiPoints[a_iCharacter], &m_aiNextPoints[a_iCharacter]);
     if (pNext) {
         TVector4 vFrom = rPoint.m_pUnk08->m_vUnk30;
         TVector4 vTo = pNext->m_pUnk08->m_vUnk30;
@@ -187,9 +187,9 @@ void APropWalkTo::StartPoint(TINT a_iCharacter)
 
 void APropWalkTo::MovePlayer(TINT a_iCharacter)
 {
-    TUnk80135554Path *pPath = m_apPaths[a_iCharacter];
-    TUnk80135554Point &rFrom = pPath->GetPoint(m_aiPoints[a_iCharacter]);
-    TUnk80135554Point &rTo = pPath->GetPoint(m_aiNextPoints[a_iCharacter]);
+    AWaypointDataPath *pPath = m_apPaths[a_iCharacter];
+    AWaypointDataPoint &rFrom = pPath->GetPoint(m_aiPoints[a_iCharacter]);
+    AWaypointDataPoint &rTo = pPath->GetPoint(m_aiNextPoints[a_iCharacter]);
     TVector4 vFrom = rFrom.m_pUnk08->m_vUnk30;
     TVector4 vTo = rTo.m_pUnk08->m_vUnk30;
     TVector4::Lerp3(vTo, vTo, vFrom, m_afTimesLeft[a_iCharacter] / m_afTimes[a_iCharacter]);

@@ -7,11 +7,11 @@
 #include "game/ABaseEntity.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0CB7D4.h"
+#include "game/ATriggerUtil.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
-class ACounter : public ABaseEntity, public TUnk7F0CB7D4 {
+class ACounter : public ABaseEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -46,13 +46,13 @@ ACounter::~ACounter() {}
 
 void ACounter::PostCreate()
 {
-    TUnk7F0CB7D4::PostCreate();
+    ATriggerUtil::PostCreate();
 }
 
 void ACounter::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
-    TUnk7F0CB7D4::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8D90(&m_iCount, "Count");
 }
 

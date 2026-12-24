@@ -4,8 +4,8 @@
 #include "game/AProp.h"
 
 class TUnk7F166FE4;
-struct TUnk80135554Path;
-struct TUnk80135554Point;
+struct AWaypointDataPath;
+struct AWaypointDataPoint;
 
 // How a platform goes down and up again when somebody lands on it, and how it
 // bobs (0x24 bytes).
@@ -101,7 +101,7 @@ public:
     // The curve from a point to the next, and the two points after it.
     void PlanForward(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT *a_piNext);
     void PlanReverse(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT *a_piNext);
-    TUnk80135554Point *GetNextPoint(TINT a_iPoint, TBOOL a_bReverse, TBOOL a_bBranch, TINT *a_piNext);
+    AWaypointDataPoint *GetNextPoint(TINT a_iPoint, TBOOL a_bReverse, TBOOL a_bBranch, TINT *a_piNext);
     TBOOL IsPathEnd(TINT a_iPoint, TBOOL a_bReverse);
     void FaceAlong(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TFLOAT a_fDeltaTime, TVector4 &a_rvUp);
     // The longest way between two points of the path.
@@ -115,7 +115,7 @@ public:
     TAnimation *m_pAnimation;         // 0x148
     TFLOAT m_fSpeed;                  // 0x14C
     TFLOAT m_fProgress;               // 0x150: 0 to 1 along the curve
-    TUnk80135554Path *m_pPath;        // 0x154
+    AWaypointDataPath *m_pPath;        // 0x154
     TINT m_iStartPoint;               // 0x158
     TFLOAT m_fWaitTime;               // 0x15C
     TFLOAT m_fLongest;                // 0x160

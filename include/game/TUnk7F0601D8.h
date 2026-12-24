@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F0601D8_H
 #define GAME_TUNK7F0601D8_H
 
-#include "game/TUnk7F008A70.h"
+#include "game/AInputHelper.h"
 #include "game/TUnk7F071B74.h"
-#include "game/TUnk7F18DC14.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextBox.h"
 
 // The levels in the trophy viewer (0x818 bytes): their pictures in three rows,
 // and what is found in the selected one. Code in game/Unk7F0601D8.cpp.
-class TUnk7F0601D8 : public TUnk7F18BD34 {
+class TUnk7F0601D8 : public T2GUIElement {
 public:
     enum {
         NUM_ROWS = 3,
@@ -16,8 +16,8 @@ public:
     };
 
     struct Level {
-        TUnk7F18DC14 m_oPicture; // 0x0
-        TUnk7F18DC14 m_oFrame;   // 0x78
+        T2GUIRectangle m_oPicture; // 0x0
+        T2GUIRectangle m_oFrame;   // 0x78
         const TCHAR *m_szLevel;  // 0xF0
         TINT m_iName;            // 0xF4
         TFLOAT m_fWidth;         // 0xF8: of the picture
@@ -46,9 +46,9 @@ public:
     TINT m_iColumn;                          // 0x58
     TINT m_iRow;                             // 0x5C
     TFLOAT m_fTime;                          // 0x60: the angle of the selected one's pulse
-    TUnk7F18DF4C m_oName;                    // 0x64
-    TUnk7F008A70 m_oInput;                   // 0xE0
-    TUnk7F18DC14 m_aFinds[NUM_FINDS];         // 0x100
+    T2GUITextBox m_oName;                    // 0x64
+    AInputHelper m_oInput;                   // 0xE0
+    T2GUIRectangle m_aFinds[NUM_FINDS];         // 0x100
     TBOOL *m_pbCanPlay;                      // 0x6A0: whether the selected level is done
     TUnk7F071B74 m_oText;                    // 0x6A4
 };

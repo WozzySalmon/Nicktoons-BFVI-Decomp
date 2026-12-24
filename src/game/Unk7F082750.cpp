@@ -1,5 +1,5 @@
-// Unit 0x7F082750-0x7F085F78: TUnk7F082750, the collision object
-// (include/game/TUnk7F082750.h), from Nicktoons Unite!'s with turned boxes.
+// Unit 0x7F082750-0x7F085F78: ACollisionObject, the collision object
+// (include/game/ACollisionObject.h), from Nicktoons Unite!'s with turned boxes.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMath.h"
@@ -7,7 +7,7 @@
 #include "toshi/TPlane.h"
 #include "toshi/TUnk7F18EDFC.h"
 #include "game/TUnk7F081F48.h"
-#include "game/TUnk7F082750.h"
+#include "game/ACollisionObject.h"
 
 extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
@@ -21,7 +21,7 @@ static const TVector4 s_avCorners[8] = {
     TVector4(-1.0f, -1.0f, 1.0f), TVector4(-1.0f, -1.0f, -1.0f), TVector4(1.0f, -1.0f, -1.0f), TVector4(1.0f, -1.0f, 1.0f)
 };
 
-TUnk7F082750::TUnk7F082750(TObject *a_pOwner, TINT a_iType, TINT a_iFlags)
+ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iType, TINT a_iFlags)
 {
     m_vCenter = TVector4::VEC_ZERO;
     m_vHalfSize = TVector4::VEC_ZERO;
@@ -34,11 +34,11 @@ TUnk7F082750::TUnk7F082750(TObject *a_pOwner, TINT a_iType, TINT a_iFlags)
     m_fUnk94 = -1.0f;
 }
 
-TUnk7F082750::~TUnk7F082750()
+ACollisionObject::~ACollisionObject()
 {
 }
 
-TBOOL TUnk7F082750::Unk7F0828A4(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+TBOOL ACollisionObject::Unk7F0828A4(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                                 TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
@@ -90,7 +90,7 @@ TBOOL TUnk7F082750::Unk7F0828A4(const TVector4 &a_rcCenter, const TVector4 &a_rc
     return bResult;
 }
 
-TBOOL TUnk7F082750::Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
+TBOOL ACollisionObject::Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
@@ -103,7 +103,7 @@ TBOOL TUnk7F082750::Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rc
     return bResult;
 }
 
-TBOOL TUnk7F082750::Unk7F082BC4(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+TBOOL ACollisionObject::Unk7F082BC4(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                                 TUnk7F081930Items *a_pHits, TINT a_iUnk)
 {
     TBOOL bResult;
@@ -135,7 +135,7 @@ static inline void SetNormal(TVector4 &a_rOut, const TVector4 &a_rPlane)
 // against the box a_rBoxCenter +- a_rBoxHalf: each face is two triangles.
 // The nearest hit before *a_pDistance is kept: its distance goes back to
 // *a_pDistance and its face normal (w 1.0f) to *a_pOut.
-TBOOL TUnk7F082750::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
+TBOOL ACollisionObject::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                                 TVector4 *a_pOut, const TVector4 &a_rBoxCenter, TVector4 a_rBoxHalf)
 {
     TBOOL bHit = TFALSE;
@@ -225,7 +225,7 @@ TBOOL TUnk7F082750::Unk7F082CC0(const TVector4 &a_rCenter, TFLOAT a_fRadius, con
     return bHit;
 }
 
-TBOOL TUnk7F082750::Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
+TBOOL ACollisionObject::Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
                                 TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask)
 {
     TBOOL bResult;
@@ -240,7 +240,7 @@ TBOOL TUnk7F082750::Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, co
     return bResult;
 }
 
-TBOOL TUnk7F082750::Unk7F083A34(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
+TBOOL ACollisionObject::Unk7F083A34(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
 {
     TVector4 vDelta = a_rSphere - a_rCenter;
     TFLOAT fX = __builtin_fabsf(vDelta.x);
@@ -273,7 +273,7 @@ TBOOL TUnk7F082750::Unk7F083A34(const TVector4 &a_rSphere, const TVector4 &a_rCe
     }
 }
 
-TBOOL TUnk7F082750::Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
+TBOOL ACollisionObject::Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     if (m_pUnk84 != TNULL)
         return m_pUnk84->Unk7F08211C(a_rcSphere, a_rfDepth, a_rvNormal, a_uiMask, a_pFunctor);
@@ -286,7 +286,7 @@ TBOOL TUnk7F082750::Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, T
     return Unk7F083A34(a_rcSphere, m_vCenter, m_vHalfSize);
 }
 
-void TUnk7F082750::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
+void ACollisionObject::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
 {
     if (m_pUnk84 != TNULL) {
         m_pUnk84->Unk7F0826D0(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
@@ -298,7 +298,7 @@ void TUnk7F082750::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcH
     }
 }
 
-TBOOL TUnk7F082750::Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
+TBOOL ACollisionObject::Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
@@ -311,7 +311,7 @@ TBOOL TUnk7F082750::Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rc
     return bResult;
 }
 
-TBOOL TUnk7F082750::Unk7F083DC0(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
+TBOOL ACollisionObject::Unk7F083DC0(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
                                 const TMatrix44 &a_rcMatrix, TVector4 a_vHalfSize, TFLOAT &a_rfDistance)
 {
     TVector4 vOrigin = a_rcOrigin;
@@ -323,7 +323,7 @@ TBOOL TUnk7F082750::Unk7F083DC0(const TVector4 &a_rcOrigin, const TVector4 &a_rc
 }
 
 // The same for a turned box: its axes are the matrix's.
-TBOOL TUnk7F082750::Unk7F083EA8(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
+TBOOL ACollisionObject::Unk7F083EA8(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                                 TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TMatrix44 &a_rMatrix, const TVector4 &a_rBoxHalf)
 {
     TBOOL bHit = TFALSE;
@@ -425,7 +425,7 @@ static inline TVector4 Transform(const TMatrix44 &a_rcMatrix, const TVector4 &a_
 
 // A box moving along a_rcDirection against a turned one: the places where the
 // two start and stop touching along each of the 15 axes that can part them.
-TBOOL TUnk7F082750::Unk7F0852FC(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+TBOOL ACollisionObject::Unk7F0852FC(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                                 TFLOAT &a_rfDistance, TVector4 &a_rvNormal, const TVector4 &a_rcBoxCenter, const TMatrix44 &a_rcMatrix,
                                 const TVector4 &a_rcBoxHalf, ACollisionFunctor *a_pFunctor)
 {
@@ -586,13 +586,13 @@ if (fMax < fBoxMin) {
 }
 
 // The distance something (0x68 in the owner) says, or the one given.
-void TUnk7F082750::Unk7F085B8C()
+void ACollisionObject::Unk7F085B8C()
 {
     m_uiFlags80 &= ~FLAG_UNK2;
     m_fUnk94 = *(TFLOAT *)((TUINT8 *)m_pOwner + 0x68);
 }
 
-void TUnk7F082750::Unk7F085BA8(TFLOAT a_fValue)
+void ACollisionObject::Unk7F085BA8(TFLOAT a_fValue)
 {
     m_fUnk94 = a_fValue;
     m_uiFlags80 &= ~FLAG_UNK2;
@@ -606,7 +606,7 @@ struct TUnk7F085BBCVector {
 };
 
 // Half the size of the box around the turned box.
-void TUnk7F082750::Unk7F085BBC()
+void ACollisionObject::Unk7F085BBC()
 {
     m_uiFlags80 &= ~FLAG_BOUNDS_DIRTY;
     TUnk7F085BBCVector aAxes[3] = {

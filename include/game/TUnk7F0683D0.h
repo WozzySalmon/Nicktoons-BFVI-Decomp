@@ -5,7 +5,7 @@
 #include "game/TUnk7F0677D4.h"
 #include "game/TUnk7F067E14.h"
 #include "game/TUnk7F07347C.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 
 // A button with a text: an entry of a menu's list or a button of the AI
 // network editor (0x364 bytes). Code in game/Unk7F068314.cpp.
@@ -55,9 +55,9 @@ public:
     void SetFlag210(TUINT a_uiFlag, TBOOL a_bSet) TSTRIPPED;
 
     const TUnk7F0683D0Style *m_pTextStyle; // 0xD8
-    TUnk7F18BD34 m_oContent;               // 0xDC: what grows and shrinks: the text
-    TUnk7F18BD34 m_oUnderlineArea;         // 0x130
-    TUnk7F18DF4C m_oText;                  // 0x184
+    T2GUIElement m_oContent;               // 0xDC: what grows and shrinks: the text
+    T2GUIElement m_oUnderlineArea;         // 0x130
+    T2GUITextBox m_oText;                  // 0x184
     t_Callback m_pfnCallback;              // 0x200: called when it is pressed
     void *m_pUserData;                     // 0x204
     const TWCHAR *m_wszText;               // 0x208

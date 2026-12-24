@@ -11,12 +11,12 @@
 #include "game/TUnk7F05023C.h"
 #include "game/TUnk7F0683D0.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135098.h"
+#include "game/AInputManager2.h"
 #include "game/TUnk801350BC.h"
-#include "game/TUnk80135224.h"
+#include "game/AGUIManager.h"
 #include "game/TUnkStateMgr.h"
 
-extern TUnk80135098 *lbl_80135098 __asm__("lbl_80135098");
+extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
 void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F044E18");
@@ -42,10 +42,10 @@ void ASplashScreenState::OnInsertion()
 {
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
     fn_7F044E18(strBackground.GetBuffer(), 0);
-    TUnk80135224Data *pData = TUnk80135224::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(544));
-    m_oText.SetStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk3EC);
-    m_oText.SetTextStyle(&TUnk80135224::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetAnchors(7, 7);
@@ -93,7 +93,7 @@ void ASplashScreenState::OnDeactivate()
 
 void ASplashScreenState::OnActivate()
 {
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
+    AGUIManager::ms_pSingleton->GetRootElement()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
     lbl_80135098->Unk7F00A374(4);
     Unk7F044FA8(13, 7, 0.0f, 0.0f);

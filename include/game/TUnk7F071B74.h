@@ -4,11 +4,11 @@
 #include "game/GUIStyles.h"
 #include "game/TUnk7F06F378.h"
 #include "game/TUnk7F070970.h"
-#include "game/TUnk7F18DF4C.h"
+#include "game/T2GUITextBox.h"
 
 // A text that can fade and change its size (0x174 bytes). Code in
 // game/Unk7F071B74.cpp.
-class TUnk7F071B74 : public TUnk7F18DF4C {
+class TUnk7F071B74 : public T2GUITextBox {
 public:
     // m_uiFlags170
     enum {
@@ -30,8 +30,8 @@ public:
     void SetFlag170(TUINT32 a_uiFlag, TBOOL a_bSet);
     void SetStyle(const TUnk7F071B74Style *a_pStyle);
     void ResetColour();
-    void StartFade(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
-    void StartScaling(const TUnk7F0676F4 &a_rcSettings, TUnk7F18BD34 *a_pElement);
+    void StartFade(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement);
+    void StartScaling(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement);
 
     TBOOL IsFlag170(TUINT8 a_uiFlag) const TSTRIPPED;
 
