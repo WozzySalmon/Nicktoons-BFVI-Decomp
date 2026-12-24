@@ -50,8 +50,8 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_No
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextWidth = fWidth * 0.9f;
-    m_oText.SetUnk50(0x40);
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
+    m_oText.SetGroups(0x40);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oText.Hide();
     m_oText.SetAnchors(4, 4);
     pRoot->AddChildHead(&m_oText);

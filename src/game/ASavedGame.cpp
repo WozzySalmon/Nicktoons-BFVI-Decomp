@@ -17,7 +17,7 @@ ABonusLevelRecord::ABonusLevelRecord()
 
 void ABonusLevelRecord::Reset()
 {
-    m_fUnk0 = -1.0f;
+    m_fBestTime = -1.0f;
     m_iUnk4 = 0;
     m_iUnk6 = 0;
     m_iUnk8 = 0;
@@ -25,7 +25,7 @@ void ABonusLevelRecord::Reset()
 
 TBOOL ABonusLevelRecord::IsValid()
 {
-    if (m_fUnk0 < 0.0f && m_fUnk0 != -1.0f)
+    if (m_fBestTime < 0.0f && m_fBestTime != -1.0f)
         return TFALSE;
     if (m_iUnk4 < 0)
         return TFALSE;
@@ -41,11 +41,11 @@ void AGameProgress::Clear()
 {
     m_iEvent = -1;
     m_iLevel = -1;
-    m_iUnk8 = 0;
-    m_iUnkC = 0;
-    m_iUnk10 = 0;
-    m_iUnk14 = 0;
-    m_iUnk18 = 0;
+    m_iLevelsDone = 0;
+    m_iEventsDone1 = 0;
+    m_iEventsDone2 = 0;
+    m_iSubQuestEvents1 = 0;
+    m_iSubQuestEvents2 = 0;
 }
 
 TBOOL AGameProgress::IsSet()
@@ -67,10 +67,10 @@ void ASavedGame::Reset()
         m_aoBonusRecords[i].Reset();
     for (TINT i = 0; i < 13; i++)
         m_auiUnkD8[i] = 0;
-    m_uiUnk154 = 0;
+    m_uiCostumes = 0;
     TUtil::MemClear(m_aaiCounts, sizeof(m_aaiCounts));
     TUtil::MemClear(m_au16DemolitionCounts, sizeof(m_au16DemolitionCounts));
-    m_iUnkD4 = 0;
+    m_iTerrainGroup = 0;
 }
 
 TBOOL ASavedGame::IsValid()
@@ -85,7 +85,7 @@ TBOOL ASavedGame::IsValid()
         }
     }
 
-    if (m_iUnkD4 < 0)
+    if (m_iTerrainGroup < 0)
         return TFALSE;
 
     for (TINT i = 0; i < 13; i++) {
@@ -98,5 +98,5 @@ TBOOL ASavedGame::IsValid()
             return TFALSE;
     }
 
-    return m_uiUnk154 <= 0x3F;
+    return m_uiCostumes <= 0x3F;
 }

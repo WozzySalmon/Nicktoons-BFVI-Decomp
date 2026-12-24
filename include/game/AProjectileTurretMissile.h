@@ -24,9 +24,9 @@ public:
     virtual void Disappear();
 
 
-    AModelInstance *m_pUnk2E0;
-    TINT m_iUnk2E4;
-    TFLOAT m_fUnk2E8;
+    AModelInstance *m_pModelInstance;
+    TINT m_iSequence;
+    TFLOAT m_fLifeTime;
 };
 
 #endif

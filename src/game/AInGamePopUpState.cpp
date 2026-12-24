@@ -17,9 +17,9 @@ void AInGamePopUpState::OnInsertion()
 {
     const TWCHAR *wszTitle = TS16_LITERAL("\000I\000n\000G\000a\000m\000e\000 \000R\000e\000w\000a\000r\000d\000 \000P\000o\000p\000U\000p\000");
     const TWCHAR *wszButton = T2Locale::ms_pSingleton->GetString(0x39);
-    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oMenu.AddButton(wszButton, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddButton(wszButton, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     m_oInput.AddMapping(6, TFALSE, -1.0f);
     m_oInput.Update(0.0f);

@@ -48,22 +48,22 @@ struct AGUIManagerData {
     TFLOAT m_fSmallFrameWidth;                // 0x554: a frame less wide than this uses the small pictures
     AGUISliderStyle m_oUnk558;      // 0x558
     AGUISliderStyle m_oUnk56C;      // 0x56C
-    AGUIMenuStyle m_oUnk580;      // 0x580
+    AGUIMenuStyle m_oMenuStyle;      // 0x580
     AGUIMenuStyle m_oUnk590;      // 0x590
     TUINT8 m_aUnk5A0[0x5B0 - 0x5A0];
     AGUIMenuStyle m_oUnk5B0;      // 0x5B0
     AGUIMenuSliderStyle m_oUnk5C0;      // 0x5C0
     TFLOAT m_fMenuOpenShort;                 // 0x5C8: a menu's animation when it opens: of the shorter side
-    TFLOAT m_fUnk5CC;                 // 0x5CC
-    TFLOAT m_fUnk5D0;                 // 0x5D0
-    TFLOAT m_fUnk5D4;                 // 0x5D4
+    TFLOAT m_fMenuOpenShortMin;                 // 0x5CC
+    TFLOAT m_fMenuOpenShortEnd;                 // 0x5D0
+    TFLOAT m_fMenuOpenShortPeriod;                 // 0x5D4
     TFLOAT m_fMenuOpenLong;                 // 0x5D8: and of the longer one
-    TFLOAT m_fUnk5DC;                 // 0x5DC
-    TFLOAT m_fUnk5E0;                 // 0x5E0
-    TFLOAT m_fUnk5E4;                 // 0x5E4
+    TFLOAT m_fMenuOpenLongMin;                 // 0x5DC
+    TFLOAT m_fMenuOpenLongEnd;                 // 0x5E0
+    TFLOAT m_fMenuOpenLongPeriod;                 // 0x5E4
     TFLOAT m_fSelectAnimation;          // 0x5E8: the animation of a chosen text button
-    TFLOAT m_fUnk5EC;          // 0x5EC
-    TFLOAT m_fUnk5F0;          // 0x5F0
+    TFLOAT m_fSelectMin;          // 0x5EC
+    TFLOAT m_fSelectPeriod;          // 0x5F0
     const TCHAR *m_aszUnderline[4]; // 0x5F4: the pictures of its underline,
     TFLOAT m_fUnderlineDelay;          // 0x604: how long each is shown,
     TFLOAT m_fUnderlineOffset;          // 0x608: how far below the text it is
@@ -74,11 +74,11 @@ struct AGUIManagerData {
     TFLOAT m_afSlotSelectedColour[3];      // 0x62C: and the selected one
     TFLOAT m_fSlotTextWidth;          // 0x638: the width of its texts,
     TFLOAT m_fSlotGap;          // 0x63C: the gaps between its parts
-    TFLOAT m_fUnk640;          // 0x640
-    TFLOAT m_fUnk644;          // 0x644
+    TFLOAT m_fSlotNumberGap;          // 0x640
+    TFLOAT m_fSlotTextGap;          // 0x644
     TFLOAT m_fSlotLineGap;          // 0x648: between the lines
     TFLOAT m_fSlotMargin;          // 0x64C: and its margins
-    TFLOAT m_fUnk650;          // 0x650
+    TFLOAT m_fSlotMarginY;          // 0x650
     TFLOAT m_fSlotNumberScale;          // 0x654: the scale of its number,
     TFLOAT m_fSlotTextScale;          // 0x658: of its texts,
     TFLOAT m_fSlotPictureScale;          // 0x65C: of its picture
@@ -142,7 +142,7 @@ struct AGUIManagerData {
     TFLOAT m_fPauseTextTop;          // 0x870: and the text's from the top
     TFLOAT m_fPauseGap;          // 0x874: the gap between its elements,
     TFLOAT m_fPauseFade;          // 0x878: and the fades of two of them
-    TFLOAT m_fUnk87C;          // 0x87C
+    TFLOAT m_fPauseFadePeriod;          // 0x87C
     TFLOAT m_fCounterPictureScale;          // 0x880: a player's name over a counter: the scale of their picture
     TFLOAT m_fCounterNumberScale;          // 0x884: and of the number of pickups,
     TFLOAT m_fCounterGap;          // 0x888: the gap between them
@@ -173,8 +173,8 @@ struct AGUIManagerData {
     TVector2 m_avBonusResultParts[7];    // 0x8F0: where the parts of the bonus levels' result
     TUINT8 m_aUnk928[0x4];     // screens go
     TFLOAT m_fRoundWonAnimation;          // 0x92C: the animation of a won round
-    TFLOAT m_fUnk930;          // 0x930
-    TFLOAT m_fUnk934;          // 0x934
+    TFLOAT m_fRoundWonEndScale;          // 0x930
+    TFLOAT m_fRoundWonPeriod;          // 0x934
     TFLOAT m_fBonusResultBoxSize;          // 0x938: the size of the result screens' box
     TFLOAT m_fUnk93C;          // 0x93C
     TVector2 m_avUnk940[4];    // 0x940
@@ -189,7 +189,7 @@ struct AGUIManagerData {
     TVector2 m_avBonusTimes[2];    // 0x994: where the times of a bonus level are,
     const TCHAR *m_szBonusTimesPicture;   // 0x9A4: the picture behind them
     TFLOAT m_fBonusTimesScale;          // 0x9A8: and their scales
-    TFLOAT m_fUnk9AC;          // 0x9AC
+    TFLOAT m_fTimeToBeatScale;          // 0x9AC
     TVector2 m_vBonusTimesPosition;        // 0x9B0: where they all are
     TFLOAT m_afBonusTimesColour[3];      // 0x9B8: the picture's colour
     TFLOAT m_fAutosaveRight;          // 0x9C4: the autosave text's distance from the right,
@@ -236,7 +236,7 @@ public:
     AViewportBorders *m_pViewportLines;                // 0x4C
     T2GUIElement *m_pRootElement;                  // 0x50
     TTRB *m_pTRB;                                  // 0x54
-    AGUIManagerData *m_pUnk58;                    // 0x58
+    AGUIManagerData *m_pData;                    // 0x58
 };
 
 #endif

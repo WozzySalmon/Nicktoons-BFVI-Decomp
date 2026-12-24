@@ -33,14 +33,14 @@ void ALoadGameMenuState::OnInsertion()
 {
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
     T2Locale::ms_pSingleton->GetString(0x48); // not used
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
         ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);
         AGUISaveSlot *pItem = m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
         pItem->SetEnabled(rSlot.m_iUsed);
     }
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }

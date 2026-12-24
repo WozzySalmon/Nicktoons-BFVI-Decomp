@@ -225,7 +225,7 @@ void APlayerHudPanel::InitText()
 {
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5D), TTRUE);
     m_oText.m_oTransform.Rotate(s_fTextAngle);
-    const AGUITextStyle *pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oDeadPlayerText;
+    const AGUITextStyle *pStyle = &AGUIManager::ms_pSingleton->m_pData->m_oDeadPlayerText;
     m_oText.SetStyle(pStyle);
     SetElementRGB(&m_oText, pStyle->m_afColour[0], pStyle->m_afColour[1], pStyle->m_afColour[2]);
 }

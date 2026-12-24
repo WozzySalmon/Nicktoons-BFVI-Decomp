@@ -59,8 +59,8 @@ struct ACrustyArmouredData {
     TFLOAT m_fAttackRangeOptimal1; // 0xD0
     TFLOAT m_fAttackRecoverTime1; // 0xD4
     TFLOAT m_fBoomerangSide; // 0xD8: how fast it turns
-    TFLOAT m_fUnkDC; // 0xDC
-    TFLOAT m_fUnkE0; // 0xE0
+    TFLOAT m_fBoomerangTurnSpeed; // 0xDC
+    TFLOAT m_fBoomerangSpin; // 0xE0
     TFLOAT m_fBoomerangHeight; // 0xE4: how high it flies
     TFLOAT m_fBoomerangMinSpeed; // 0xE8: its lowest speed
     TFLOAT m_fBoomerangMaxSpeed; // 0xEC: its highest speed

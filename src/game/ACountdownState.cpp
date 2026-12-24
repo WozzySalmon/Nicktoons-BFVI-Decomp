@@ -15,7 +15,7 @@ TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
 
 ACountdownState::ACountdownState(TFLOAT a_fTime)
-    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oUnk40(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34)
+    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oText(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34)
 {
 }
 
@@ -25,11 +25,11 @@ void ACountdownState::OnInsertion()
 {
     AAnimatedValueSettings oAnim1 = Unk7F049744();
     AAnimatedValueSettings oAnim2 = Unk7F04981C();
-    GetUnk40().StartScaling(oAnim1, &m_oUnk40);
-    GetUnk40().StartFade(oAnim2, &m_oUnk40);
-    GetUnk40().SetFlag170(AGUIText::FLAG170_Scales, TTRUE);
-    GetUnk40().SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
-    GetUnk40().m_uiFlags170 |= AGUIText::FLAG170_Animated;
+    GetText().StartScaling(oAnim1, &m_oText);
+    GetText().StartFade(oAnim2, &m_oText);
+    GetText().SetFlag170(AGUIText::FLAG170_Scales, TTRUE);
+    GetText().SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
+    GetText().m_uiFlags170 |= AGUIText::FLAG170_Animated;
     m_iCount = fn_7F169F80(m_fTime + 1.0f);
     ShowCount();
     AGameState::OnInsertion();
@@ -41,12 +41,12 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fTime < -1.0f)
         return TTRUE;
 
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TINT iCount = fn_7F169F80(m_fTime + 1.0f);
     if (pData->m_fCountdownScaleTime < (TFLOAT)iCount - m_fTime) {
         if (m_iState == 1) {
-            GetUnk40().m_oFade.Reset();
-            GetUnk40().PlayFade(TTRUE);
+            GetText().m_oFade.Reset();
+            GetText().PlayFade(TTRUE);
             m_iState = 0;
         }
     }
@@ -59,19 +59,19 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ACountdownState::OnRemoval()
 {
-    GetUnk40().RemoveSelf();
+    GetText().RemoveSelf();
     AGameState::OnRemoval();
 }
 
 void ACountdownState::OnActivate()
 {
-    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk40);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     AGameState::OnActivate();
 }
 
 void ACountdownState::OnDeactivate()
 {
-    GetUnk40().RemoveSelf();
+    GetText().RemoveSelf();
     AGameState::OnDeactivate();
 }
 
@@ -85,17 +85,17 @@ void ACountdownState::ShowCount()
         PlaySoundEx(12, 0, 1.0f, 0.25f);
         TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), T2Locale::ms_pSingleton->GetString(0x84));
     }
-    GetUnk40().ShowText(m_wszText, TTRUE);
-    SetElementScale(&GetUnk40(), 0.0f);
-    GetUnk40().m_oScaling.Reset();
-    GetUnk40().PlayScaling(TTRUE);
-    GetUnk40().T2GUIElement::SetAlpha(1.0f);
+    GetText().ShowText(m_wszText, TTRUE);
+    SetElementScale(&GetText(), 0.0f);
+    GetText().m_oScaling.Reset();
+    GetText().PlayScaling(TTRUE);
+    GetText().T2GUIElement::SetAlpha(1.0f);
     m_iState = 1;
 }
 
 AAnimatedValueSettings ACountdownState::Unk7F049744()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oAnim;
     oAnim.m_iHasStopValue = 1;
     oAnim.m_iMode = 0;
@@ -110,7 +110,7 @@ AAnimatedValueSettings ACountdownState::Unk7F049744()
 
 AAnimatedValueSettings ACountdownState::Unk7F04981C()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oAnim;
     oAnim.m_fMax = 1.0f;
     oAnim.m_iMode = 1;

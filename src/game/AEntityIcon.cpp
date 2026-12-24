@@ -20,7 +20,7 @@ AEntityIcon::AEntityIcon()
     m_fPictureWidth = 0.0f;
     m_fPictureHeight = 0.0f;
     m_bTurns = TTRUE;
-    SetUnk50(1);
+    SetGroups(1);
     SetAnchors(0, 4);
     m_oPicture.CreateBuffers(4);
     m_oPicture.SetColour(0xFFFFFFFF);

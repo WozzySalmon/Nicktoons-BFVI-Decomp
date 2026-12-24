@@ -35,11 +35,11 @@ AInGameMenuState::~AInGameMenuState() {}
 
 void AInGameMenuState::OnInsertion()
 {
-    m_oMenu.AddText(TS16_LITERAL("\000I\000n\000 \000G\000a\000m\000e\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oMenu.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000D\000o\000 \000N\000o\000t\000h\000i\000n\000g\0002\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000D\000o\000 \000N\000o\000t\000h\000i\000n\000g\0003\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(TS16_LITERAL("\000I\000n\000 \000G\000a\000m\000e\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000D\000o\000 \000N\000o\000t\000h\000i\000n\000g\0002\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000D\000o\000 \000N\000o\000t\000h\000i\000n\000g\0003\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }

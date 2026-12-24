@@ -56,9 +56,9 @@ void ARockMonster::OnEnterState(TINT a_iState)
     case STATE_JumpUp:
     case STATE_JumpFly:
     case STATE_Appear:
-        m_iOldCollisionMask = m_iUnk60;
+        m_iOldCollisionMask = m_iCollisionMask;
         m_iOldCollisionGroup = GetCollisionObject()->m_iGroups;
-        m_iUnk60 = m_iOldCollisionGroup & ~0x101;
+        m_iCollisionMask = m_iOldCollisionGroup & ~0x101;
         GetCollisionObject()->m_iGroups = m_iOldCollisionGroup & ~0x101;
         break;
     case STATE_JumpLand:
@@ -85,7 +85,7 @@ void ARockMonster::OnLeaveState(TINT a_iState)
     case STATE_JumpUp:
     case STATE_JumpFly:
     case STATE_Appear:
-        m_iUnk60 = m_iOldCollisionMask;
+        m_iCollisionMask = m_iOldCollisionMask;
         GetCollisionObject()->m_iGroups = m_iOldCollisionGroup;
         break;
     default:
@@ -96,7 +96,7 @@ void ARockMonster::OnLeaveState(TINT a_iState)
 
 void ARockMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 3:
     case 4:
         // Something it touches while it is in the air is hit.
@@ -295,7 +295,7 @@ TBOOL ARockMonster::UpdateJumpBackState(TFLOAT a_fDeltaTime)
     return bResult;
 }
 
-TFLOAT ARockMonster::GetQuicksandScale() { return GetData()->m_fUnk2C; }
+TFLOAT ARockMonster::GetQuicksandScale() { return GetData()->m_fQuicksandScale; }
 
 void ARockMonster::Kill()
 {

@@ -24,11 +24,11 @@ ABaseEntity::ABaseEntity()
     m_iEntityID = -1;
     m_oMatrix = TMatrix44::IDENTITY;
     m_oVec50 = TVector4::VEC_ZERO;
-    m_iUnk60 = -1;
+    m_iCollisionMask = -1;
     m_uiSearch = 0;
-    m_fUnk68 = 1.0f;
+    m_fEntityRadius = 1.0f;
     m_fStateTime = 0.0f;
-    m_pUnk74 = TNULL;
+    m_pUnlockEvent = TNULL;
     m_pTypeData = TNULL;
     m_pGridItems = TNULL;
     m_pOctreeCube = TNULL;
@@ -101,23 +101,23 @@ TBOOL ABaseEntity::HasPoseFinished()
 void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
 {
     m_oVec50 = a_oHalfSize;
-    m_fUnk68 = a_oHalfSize.Magnitude();
+    m_fEntityRadius = a_oHalfSize.Magnitude();
 }
 
 TBOOL ABaseEntity::DoLevelEvent()
 {
-    if (m_pUnk74) {
+    if (m_pUnlockEvent) {
         AGameEventManager *pUnk = lbl_801352C8;
-        return pUnk->DoEvent(*m_pUnk74, pUnk->IsInBaseCamp() || pUnk->IsInBonusLevel()) != 0;
+        return pUnk->DoEvent(*m_pUnlockEvent, pUnk->IsInBaseCamp() || pUnk->IsInBonusLevel()) != 0;
     }
     return TTRUE;
 }
 
 void ABaseEntity::DeleteLevelEvent()
 {
-    if (m_pUnk74) {
-        delete m_pUnk74;
-        m_pUnk74 = TNULL;
+    if (m_pUnlockEvent) {
+        delete m_pUnlockEvent;
+        m_pUnlockEvent = TNULL;
     }
 }
 
@@ -132,7 +132,7 @@ void ABaseEntity::ProcessParams(AEntityParams *a_pProperties)
         const TCHAR *szEvent;
         a_pProperties->GetValue(&szEvent, "EventName");
         if (TStringManager::String8Length(szEvent)) {
-            m_pUnk74 = new TString8(szEvent);
+            m_pUnlockEvent = new TString8(szEvent);
             lbl_801352C8->SetEventEntity(szEvent, this);
         }
     }

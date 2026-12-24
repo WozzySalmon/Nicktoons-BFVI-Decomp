@@ -107,7 +107,7 @@ void APlayerManager::AssignCharacters()
 
     if (iNumPads == 0) {
         AInputDeviceHandle oController = *pInput->GetControllerHandle(0);
-        oController.m_pUnk0 = lbl_80135238;
+        oController.m_pDevice = lbl_80135238;
         AddPlayer(0, oController);
     } else {
         TINT iNumPlayers = m_oPlayers.Size();

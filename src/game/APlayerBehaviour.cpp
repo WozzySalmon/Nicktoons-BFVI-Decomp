@@ -55,7 +55,7 @@ void APlayerBehaviour::ResetComponent()
 
 void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    m_fTeleportTimer = !IsPlaying(GetEntity()) ? m_fTeleportTimer - a_fDeltaTime : lbl_80135580->m_fUnkEC;
+    m_fTeleportTimer = !IsPlaying(GetEntity()) ? m_fTeleportTimer - a_fDeltaTime : lbl_80135580->m_fTeleportTime;
     AAIBehaviour::Tick(a_fDeltaTime);
 }
 
@@ -84,9 +84,9 @@ void APlayerBehaviour::UpdateEnvironment()
     if (GetAttackPoint(pPlayer, &vGoal, 4.5f) && vGoal.IsEqual(m_vFollowedPosition) != TTRUE) {
         APlayerSettings *pSettings = lbl_80135580;
         TFLOAT fDistanceSq = TVector4::DistanceSq(vGoal, vPosition);
-        TFLOAT fFar = pSettings->m_fUnk11C;
+        TFLOAT fFar = pSettings->m_fFollowFarDistance;
         if (fDistanceSq <= fFar * fFar) {
-            TFLOAT fNear = pSettings->m_fFollowCircleDistance + pSettings->m_fUnk114;
+            TFLOAT fNear = pSettings->m_fFollowCircleDistance + pSettings->m_fFollowStartDistance;
             bFollow = fDistanceSq > fNear * fNear;
         }
     }
@@ -117,7 +117,7 @@ TBOOL APlayerBehaviour::TryTeleport()
 TBOOL APlayerBehaviour::StartTeleportSearch()
 {
     if (AAINetwork::IsSingletonCreated()) {
-        m_fTeleportTimer = lbl_80135580->m_fUnkEC;
+        m_fTeleportTimer = lbl_80135580->m_fTeleportTime;
         APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         if (pPlayer != TNULL) {
             m_oTeleport.StartSearch(pPlayer->GetPosition(), 100, GetTeleportSearchRange(pPlayer->GetPosition()), pPlayer, GetPlayer());
@@ -134,11 +134,11 @@ TFLOAT APlayerBehaviour::GetTeleportViewDistance()
 
 void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    switch (a_rPacket.m_iUnk0) {
+    switch (a_rPacket.m_iMessage) {
     case 5:
     case 6:
     case 7: {
-        AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pUnk4;
+        AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pData;
         if (!GetPlayer()->CanBeHit(pHit->m_eType))
             break;
         if (pHit->m_eType == 0x15) {
@@ -147,7 +147,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
             GetPlayer()->SetTrapped(0);
         } else {
             GetPlayer()->SetTrapped(0);
-            if (GetPlayer()->Unk86() && a_rPacket.m_iUnk0 == 6 && CanFight(a_pEntity)) {
+            if (GetPlayer()->Unk86() && a_rPacket.m_iMessage == 6 && CanFight(a_pEntity)) {
                 FaceEntity(a_pEntity, TTRUE);
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
@@ -166,9 +166,9 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
         break;
     }
     case 0x20: {
-        ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rPacket.m_pUnk4;
+        ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rPacket.m_pData;
         if (GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime)) {
-            GetPlayer()->SetTrapped(1, pHit->m_fUnk30);
+            GetPlayer()->SetTrapped(1, pHit->m_fTrapTime);
         } else if (GetPlayer()->Unk86()) {
             FaceEntity(a_pEntity, TTRUE);
             if (!pHit->m_vDirection.IsNormalised(0.05f)) {
@@ -231,7 +231,7 @@ TBOOL APlayerBehaviour::HasClosePlayerMoved()
     APlayerEntity *pClosest = TNULL;
     TBOOL bNear = TFALSE;
     TFLOAT fClosest = 3.4028235e38f;
-    TFLOAT fNear = lbl_80135580->m_fUnk120;
+    TFLOAT fNear = lbl_80135580->m_fFollowNearDistance;
     fNear *= fNear;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = apPlayers[i];

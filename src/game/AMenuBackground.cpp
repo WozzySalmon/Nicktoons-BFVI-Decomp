@@ -85,7 +85,7 @@ AMenuBackground::AMenuBackground()
 {
     m_iType = Type_None;
     m_bShown = TFALSE;
-    m_pUnk94 = TNULL;
+    m_pVortex = TNULL;
     m_iUnk98 = 0;
     LoadData();
 }
@@ -97,8 +97,8 @@ AMenuBackground::~AMenuBackground()
 
 void AMenuBackground::Destroy()
 {
-    m_pUnk94->Unload();
-    delete m_pUnk94;
+    m_pVortex->Unload();
+    delete m_pVortex;
 }
 
 void AMenuBackground::LoadData()
@@ -459,26 +459,26 @@ void AMenuBackground::ShowType1()
 {
     m_bShown = TTRUE;
     m_iUnk98 = 1;
-    m_pUnk94->m_bShown = 1;
+    m_pVortex->m_bShown = 1;
 }
 
 void AMenuBackground::HideType1()
 {
     m_bShown = TFALSE;
     m_iUnk98 = 0;
-    m_pUnk94->m_bShown = 0;
+    m_pVortex->m_bShown = 0;
 }
 
 void AMenuBackground::ShowType2()
 {
     m_bShown = TTRUE;
-    m_pUnk94->m_bShown = 1;
+    m_pVortex->m_bShown = 1;
 }
 
 void AMenuBackground::HideType2()
 {
     m_bShown = TFALSE;
-    m_pUnk94->m_bShown = 0;
+    m_pVortex->m_bShown = 0;
 }
 
 void AMenuBackground::ShowMovie()
@@ -535,8 +535,8 @@ void AMenuBackground::Create()
     m_oUnk14.Create(fWidth, fHeight);
     m_oUnk14.SetColour(((TINT)(pData->m_afColour[0] * 255.0f) << 24) | ((TINT)(pData->m_afColour[1] * 255.0f) << 16) |
                        ((TINT)(pData->m_afColour[2] * 255.0f) << 8) | 0xFF);
-    m_pUnk94 = new AMenuVortex();
-    m_pUnk94->Load();
+    m_pVortex = new AMenuVortex();
+    m_pVortex->Load();
 }
 
 void AMenuBackground::Unk7F05100C()
@@ -631,6 +631,6 @@ void AMenuBackground::SetType(TINT a_iType)
 
 void AMenuBackground::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk94 != TNULL)
-        m_pUnk94->Update(a_fDeltaTime);
+    if (m_pVortex != TNULL)
+        m_pVortex->Update(a_fDeltaTime);
 }

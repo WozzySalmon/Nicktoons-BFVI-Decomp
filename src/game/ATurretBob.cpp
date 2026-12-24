@@ -68,10 +68,10 @@ void ATurretBob::OnLeaveState(TINT a_iState)
 
 void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 28: {
         m_pPlayer = (ACharEntity *)a_pCaller;
-        ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pUnk4;
+        ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pData;
         m_fPitch = pStart->m_fPitch;
         m_oController = pStart->m_oController;
         SetState(STATE_Start);

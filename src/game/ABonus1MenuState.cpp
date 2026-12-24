@@ -37,14 +37,14 @@ ABonus1MenuState::~ABonus1MenuState() {}
 
 void ABonus1MenuState::OnInsertion()
 {
-    m_oMenu.AddText(TS16_LITERAL("\000B\000o\000n\000u\000s\000 \000S\000e\000l\000e\000c\000t\000i\000o\000n\000 \000A\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0001\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0002\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0003\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0004\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0005\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0006\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(TS16_LITERAL("\000B\000o\000n\000u\000s\000 \000S\000e\000l\000e\000c\000t\000i\000o\000n\000 \000A\000"), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0001\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0002\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0003\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0004\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0005\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000B\000o\000n\000u\000s\0006\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }

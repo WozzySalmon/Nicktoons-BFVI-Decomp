@@ -25,7 +25,7 @@ public:
     TFLOAT UnkStripped3() TSTRIPPED;
 
     AModelInstance *m_pModelInstance; // 0x300
-    TBOOL m_bUnk304;                  // 0x304
+    TBOOL m_bLoaded;                  // 0x304
     TINT m_iBone;                     // 0x308
     TINT m_iSequence;                 // 0x30C
     TFLOAT m_fUnk310;                 // 0x310

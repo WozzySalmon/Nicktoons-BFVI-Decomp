@@ -21,9 +21,9 @@ void TParticleMaterial::Create()
 {
     ATexture *pTexture = AMaterialLibraryManagerList::ms_pSingleton->FindTexture(m_szTexture, TNULL, TNULL);
     if (pTexture)
-        m_pTexture = pTexture->m_oUnk00.m_pTexture;
+        m_pTexture = pTexture->m_oData.m_pTexture;
     if (m_pTexture == TNULL)
-        m_pTexture = lbl_80135748->m_pUnk08;
+        m_pTexture = lbl_80135748->m_pChecker;
     ASysMaterial *pMaterial = ASysShader::GetSingleton()->CreateMaterial(m_szName);
     m_pMaterial = pMaterial;
     pMaterial->m_pTextures[0] = m_pTexture;

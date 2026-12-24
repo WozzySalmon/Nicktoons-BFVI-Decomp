@@ -28,7 +28,7 @@ struct APropCatapultData {
     TFLOAT m_fFireSpeed;       // 0x4C
 };
 
-inline APropCatapultData *CatapultData(const AVisibleEntity *a_pCatapult) { return (APropCatapultData *)a_pCatapult->m_pTypeData->m_pUnk14; }
+inline APropCatapultData *CatapultData(const AVisibleEntity *a_pCatapult) { return (APropCatapultData *)a_pCatapult->m_pTypeData->m_pMain; }
 
 class AUsePrompt;
 

@@ -12,10 +12,10 @@
 #include "game/AGUIManager.h"
 
 ACheatPanel::ACheatPanel()
-    : m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame), m_bAccepted(TFALSE)
+    : m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame), m_bAccepted(TFALSE)
 {
     Init();
-    SetUnk50(4);
+    SetGroups(4);
 }
 
 ACheatPanel::~ACheatPanel()
@@ -26,9 +26,9 @@ ACheatPanel::~ACheatPanel()
 
 void ACheatPanel::Init()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(0x71), TTRUE);
-    m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     m_oBox.SetDimensions(pData->m_vCheatBoxSize.x, pData->m_vCheatBoxSize.y);
     m_oTitle.SetAnchors(0, 0);
     m_oKeys.SetAnchors(0, 0);

@@ -133,7 +133,7 @@ void APropTrigger::StartDelay(TINT a_iMessage, TFLOAT a_fDelay)
 
 void APropTrigger::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 3 || a_rcPacket.m_iUnk0 == 1) {
+    if (a_rcPacket.m_iMessage == 3 || a_rcPacket.m_iMessage == 1) {
         if ((!m_bTriggered || !m_bTriggerOnce) && CanObjectTrigger(a_pCaller)) {
             if (HasUnlockEvent()) {
                 DoLevelEvent();
@@ -146,22 +146,22 @@ void APropTrigger::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
                 m_bTriggered = TTRUE;
             }
         }
-    } else if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
+    } else if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
         if (m_fDelay <= 0.0f) {
             m_pTriggeredBy = a_pCaller;
-            if (a_rcPacket.m_iUnk0 == 9)
+            if (a_rcPacket.m_iMessage == 9)
                 Trigger(9);
             else
                 Trigger();
             m_bTriggered = TTRUE;
         } else {
-            if (a_rcPacket.m_iUnk0 == 9)
+            if (a_rcPacket.m_iMessage == 9)
                 StartDelay(9, m_fDelay);
             else
                 StartDelay(m_fDelay);
             m_bTriggered = TTRUE;
         }
-    } else if (a_rcPacket.m_iUnk0 == 10) {
+    } else if (a_rcPacket.m_iMessage == 10) {
         Untrigger();
         m_bTriggered = TFALSE;
     }

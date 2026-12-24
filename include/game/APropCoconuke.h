@@ -29,7 +29,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL IsInteractable() { return TTRUE; }
-    virtual TFLOAT GetInteractionRadius() { return m_fUnk68 + 0.3f; }
+    virtual TFLOAT GetInteractionRadius() { return m_fEntityRadius + 0.3f; }
 
     void Explode();
     void PlayExplosion(const TVector4 &a_rcPosition);
@@ -48,7 +48,7 @@ public:
     TFLOAT m_fGroundY;          // 0x170
     TINT m_iSoundID;            // 0x174
     AFXCompositionInstance m_oEffect;     // 0x180
-    AUsePrompt *m_pUnk250;    // 0x250
+    AUsePrompt *m_pUsePrompt;    // 0x250
 };
 
 #endif

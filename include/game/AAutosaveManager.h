@@ -49,7 +49,7 @@ public:
     void UpdateFade(TFLOAT a_fDeltaTime);
 
     // Inline everywhere: the original has no copy of it.
-    TBOOL IsUnk35C() const TSTRIPPED;
+    TBOOL WasCardChanged() const TSTRIPPED;
 
     // 0x0 is TSingleton (an empty base takes a word here).
     TINT m_eState;                 // 0x4
@@ -62,7 +62,7 @@ public:
     TINT m_iCardChanged;                // 0x35C: 1 or 2 when the memory card was changed
 };
 
-inline TBOOL AAutosaveManager::IsUnk35C() const
+inline TBOOL AAutosaveManager::WasCardChanged() const
 {
     return m_iCardChanged != 0;
 }

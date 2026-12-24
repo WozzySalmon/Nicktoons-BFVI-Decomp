@@ -50,7 +50,7 @@ public:
     TINT m_iChannel;          // 0xC
     TINT m_iSound;            // 0x10: the sound's number, or -1
     const TCHAR *m_szText;    // 0x14
-    ASubtitle *m_pUnk18;   // 0x18
+    ASubtitle *m_pSubtitle;   // 0x18
     TINT m_iPaused;            // 0x1C: 1 while nothing is to be updated
 };
 

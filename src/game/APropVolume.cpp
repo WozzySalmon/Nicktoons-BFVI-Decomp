@@ -86,8 +86,8 @@ TVector4 APropVolume::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     AInvisibleEntity *pSender = (AInvisibleEntity *)a_pEntity;
-    if (a_rPacket.m_iUnk0 == 3) {
-        AEntityTouch *pTouch = (AEntityTouch *)a_rPacket.m_pUnk4;
+    if (a_rPacket.m_iMessage == 3) {
+        AEntityTouch *pTouch = (AEntityTouch *)a_rPacket.m_pData;
         if (m_iUnkAC == 0) {
             return;
         }
@@ -114,7 +114,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
         AAttackMessage oHit(0, pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
         AEntityIOPacket oPacket(7, &oHit);
         pSender->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
-    } else if (a_rPacket.m_iUnk0 == 1) {
+    } else if (a_rPacket.m_iMessage == 1) {
         if (m_iUnkA4 != 0) {
             m_iUnkAC ^= 1;
         }

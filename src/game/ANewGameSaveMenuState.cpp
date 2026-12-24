@@ -45,7 +45,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case 1: {
         m_iState = 2;
-        if (AAutosaveManager::GetSingleton()->IsUnk35C()) {
+        if (AAutosaveManager::GetSingleton()->WasCardChanged()) {
             CopyGameToSlot();
         } else {
             m_pFile->m_pData->GetSlot(m_iSlot).m_oGame.Reset();
@@ -96,7 +96,7 @@ void ANewGameSaveMenuState::OnRemoval()
     }
     default:
         delete m_pFile;
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     }

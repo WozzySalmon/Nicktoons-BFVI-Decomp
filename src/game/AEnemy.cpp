@@ -56,8 +56,8 @@ AEnemy::~AEnemy() {}
 void AEnemy::Create()
 {
     ACharEntity::Create();
-    GetModelComponent()->m_pModelInstance->m_pUnk4C->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
-    GetPathfinding()->m_fUnk28 = 0.0f;
+    GetModelComponent()->m_pModelInstance->m_pSceneObject->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
+    GetPathfinding()->m_fJumpSpeed = 0.0f;
     SetUseNetwork(TTRUE);
 }
 
@@ -82,7 +82,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         InitialiseComponents();
         m_iHealth = GetMaxLife();
         m_iRecoil = -1;
-        m_iUnk60 = 2;
+        m_iCollisionMask = 2;
         m_pCollision->m_iGroups = ~0xB0;
         SetAlpha(1.0f);
         ResetCollisionFlags();
@@ -393,7 +393,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
 {
     if (IsDead())
         return;
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 14:
         m_iHealth = 0;
         break;
@@ -402,7 +402,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
             return;
         if (GetSchedule()->GetActiveSchedule() == BASESCHEDULE_Recoil)
             return;
-        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pData;
         if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
@@ -413,7 +413,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
     case 5: {
         if (IsInvulnerable())
             return;
-        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pData;
         if (!pAttack->m_vDirection.IsNormalised(0.05f)) {
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
@@ -421,7 +421,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
         if (((ACharEntity *)a_pCaller)->m_bHuman)
             TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
         APlayer *pEntry = TNULL;
-        if (a_rcPacket.m_iUnk0 == 5 && ((ACharEntity *)a_pCaller)->m_bHuman == TTRUE) {
+        if (a_rcPacket.m_iMessage == 5 && ((ACharEntity *)a_pCaller)->m_bHuman == TTRUE) {
             pEntry = ((APlayerEntity *)a_pCaller)->m_pEntry;
             pEntry->AddHitEnergy();
         }
@@ -443,9 +443,9 @@ void AEnemy::ForgetEnemy(ABaseEntity *a_pEntity)
 
 void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
 {
-    m_iUnk60 = 0x10;
+    m_iCollisionMask = 0x10;
     GetCollisionObject()->m_iGroups = 0x40;
-    AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
+    AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pData;
     if (pAttack) {
         SetRecoil(5, pAttack->m_vDirection);
         SpawnPickups();
@@ -513,7 +513,7 @@ void AEnemy::SetTimeRatio(TFLOAT a_fTime, TFLOAT a_fMaxTime)
 void AEnemy::SetAlpha(TFLOAT a_fAlpha)
 {
     SetShadowHidden(a_fAlpha == 0.0f);
-    GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(a_fAlpha);
+    GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(a_fAlpha);
 }
 
 void AEnemy::InitIdleState() { SetState(STATE_Idle); }
@@ -675,7 +675,7 @@ void AEnemy::SetPath(AWaypointDataPath *a_pPath, TINT a_iPoint)
 TVector4 AEnemy::GetPathPoint()
 {
     if (m_pPath && m_iPathPoint >= 0) {
-        TVector4 vPoint = m_pPath->GetPoint(m_iPathPoint).m_pUnk08->m_vPosition;
+        TVector4 vPoint = m_pPath->GetPoint(m_iPathPoint).m_pNode->m_vPosition;
         return vPoint;
     }
     return TVector4::VEC_ZERO;

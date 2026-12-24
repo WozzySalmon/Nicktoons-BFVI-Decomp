@@ -18,22 +18,22 @@ public:
     TRenderPacket *GetNextPacket() const { return m_pNextPacket; }
     TMesh *GetMesh() const { return m_pMesh; }
 
-    void SetAmbientColour(const TVector3 &a_rcColour) { m_oUnk58 = a_rcColour; }
-    void SetLightColour(const TVector3 &a_rcColour) { m_oUnk64 = a_rcColour; }
-    void SetLightDirection(const TVector3 &a_rcDirection) { m_oUnk70 = a_rcDirection; }
-    void SetAlpha(TFLOAT a_fAlpha) { m_auiUnk7C = (TUINT8)(a_fAlpha * 255.0f); }
+    void SetAmbientColour(const TVector3 &a_rcColour) { m_vAmbientColour = a_rcColour; }
+    void SetLightColour(const TVector3 &a_rcColour) { m_vLightColour = a_rcColour; }
+    void SetLightDirection(const TVector3 &a_rcDirection) { m_vLightDirection = a_rcDirection; }
+    void SetAlpha(TFLOAT a_fAlpha) { m_uiAlpha = (TUINT8)(a_fAlpha * 255.0f); }
     void SetUnk7D(TFLOAT a_fUnk) { m_uiUnk7D = (TUINT8)(a_fUnk * 255.0f); }
 
     TRenderPacket *m_pNextPacket; // 0x0
     TUINT8 m_aUnk04[0x4];         // 0x4
     TMesh *m_pMesh;               // 0x8
     TMatrix44 m_oModelViewMatrix; // 0x10
-    TUINT32 m_uiUnk50;            // 0x50
-    TMaterial *m_pUnk54;          // 0x54
-    TVector3 m_oUnk58;            // 0x58
-    TVector3 m_oUnk64;            // 0x64
-    TVector3 m_oUnk70;            // 0x70
-    TUINT8 m_auiUnk7C;            // 0x7C
+    TUINT32 m_uiSkeletonInstance;            // 0x50
+    TMaterial *m_pMaterial;          // 0x54
+    TVector3 m_vAmbientColour;            // 0x58
+    TVector3 m_vLightColour;            // 0x64
+    TVector3 m_vLightDirection;            // 0x70
+    TUINT8 m_uiAlpha;            // 0x7C
     TUINT8 m_uiUnk7D;             // 0x7D
     TUINT8 m_aUnk7E[0x12];        // 0x7E..0x8F (sizeof == 0x90)
 };

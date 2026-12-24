@@ -42,50 +42,50 @@ TClass AProjectileTurretMissile::ms_oClass("AProjectileTurretMissile", &AGeneric
 
 AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk)
     : AGenericProjectile(a_iUnk, new AProjectileSphereCollision(this, a_fUnk, -0x93, 0)),
-      m_pUnk2E0(TNULL),
-      m_iUnk2E4(-1)
+      m_pModelInstance(TNULL),
+      m_iSequence(-1)
 {
     if (a_szName != TNULL)
     {
-        m_pUnk2E0 = AModelFactory::ms_pSingleton->CreateInstance(a_szName, 1);
-        m_pUnk2E0->m_uiUnk5C &= ~1;
+        m_pModelInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szName, 1);
+        m_pModelInstance->m_uiFlags &= ~1;
     }
 }
 
 AProjectileTurretMissile::~AProjectileTurretMissile()
 {
-    if (m_pUnk2E0 != TNULL)
-        AModelFactory::ms_pSingleton->DestroyInstance(m_pUnk2E0);
+    if (m_pModelInstance != TNULL)
+        AModelFactory::ms_pSingleton->DestroyInstance(m_pModelInstance);
 }
 
 void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)
 {
     AGenericProjectile::Activate(a_pUnk);
-    if (m_pUnk2E0 != TNULL) {
-        m_pUnk2E0->m_uiUnk5C |= 1;
-        if (m_iUnk2E4 != -1)
-            fn_7F028614(m_pUnk2E0->m_pUnk48, m_iUnk2E4, 0.0f, 1.0f, 1.0f);
-        m_pUnk2E0->Update(0.1f);
+    if (m_pModelInstance != TNULL) {
+        m_pModelInstance->m_uiFlags |= 1;
+        if (m_iSequence != -1)
+            fn_7F028614(m_pModelInstance->m_pAnimInterface, m_iSequence, 0.0f, 1.0f, 1.0f);
+        m_pModelInstance->Update(0.1f);
         UpdateModel();
     }
-    m_fUnk2E8 = 10.5f;
+    m_fLifeTime = 10.5f;
 }
 
 void AProjectileTurretMissile::Disappear()
 {
-    if (m_pUnk2E0 != TNULL)
+    if (m_pModelInstance != TNULL)
     {
-        if (m_iUnk2E4 != -1)
-            fn_7F02885C(m_pUnk2E0->m_pUnk48, 0.0f);
-        m_pUnk2E0->m_uiUnk5C &= ~1;
+        if (m_iSequence != -1)
+            fn_7F02885C(m_pModelInstance->m_pAnimInterface, 0.0f);
+        m_pModelInstance->m_uiFlags &= ~1;
     }
     AGenericProjectile::Deactivate(1);
 }
 
 void AProjectileTurretMissile::Tick(TFLOAT a_fDeltaTime)
 {
-    m_fUnk2E8 -= a_fDeltaTime;
-    if (m_fUnk2E8 < 0.0f)
+    m_fLifeTime -= a_fDeltaTime;
+    if (m_fLifeTime < 0.0f)
         Disappear();
     else
     {
@@ -97,11 +97,11 @@ void AProjectileTurretMissile::Tick(TFLOAT a_fDeltaTime)
 // Turns the model to where the missile flies.
 void AProjectileTurretMissile::UpdateModel()
 {
-    if (m_pUnk2E0 != TNULL) {
+    if (m_pModelInstance != TNULL) {
         TMatrix44 oMatrix;
         GetMatrix(oMatrix);
         static TMatrix44 s_oTurn(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-        m_pUnk2E0->SetMatrix(oMatrix * s_oTurn);
+        m_pModelInstance->SetMatrix(oMatrix * s_oTurn);
     }
 }
 

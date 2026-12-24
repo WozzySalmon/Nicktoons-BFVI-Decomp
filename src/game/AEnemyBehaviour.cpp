@@ -248,7 +248,7 @@ void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
 
 void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    switch (a_rPacket.m_iUnk0) {
+    switch (a_rPacket.m_iMessage) {
     case 0xE: {
         TVector4 vDirection = TVector4::VEC_ZERO;
         GetEnemyOwner()->SetRecoil(0, vDirection);
@@ -275,7 +275,7 @@ void AEnemyBehaviour::BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_r
         m_pSchedule->StartSchedule(BASESCHEDULE_Death);
     } else {
         JustBeenAttacked(a_pEntity);
-        AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pUnk4;
+        AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pData;
         GetEnemyOwner()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
         m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
     }
@@ -285,7 +285,7 @@ TBOOL AEnemyBehaviour::Unk7F0CFFFC(ABaseEntity *a_pEntity, const AEntityIOPacket
 {
     if (a_pEntity == GetEntity())
         return TFALSE;
-    TINT eType = ((AAttackMessage *)a_rPacket.m_pUnk4)->m_eType;
+    TINT eType = ((AAttackMessage *)a_rPacket.m_pData)->m_eType;
     if (eType == 0x14 || eType == 0x1F)
         return TTRUE;
     return TFALSE;
@@ -673,7 +673,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     if (lbl_8013558C->m_oPlayers.Size() == 2 && pPlayer->m_bHuman) {
         APlayerManager *pPlayers = lbl_8013558C;
         APlayer *pData = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(pPlayer));
-        fHits = fHitFactor * ((TFLOAT)pData->m_iHealth / (TFLOAT)lbl_80135580->m_iUnk04);
+        fHits = fHitFactor * ((TFLOAT)pData->m_iHealth / (TFLOAT)lbl_80135580->m_iMaxHealth);
         fHealth = fHealthFactor * (pData->m_fEnergy / lbl_80135580->m_fMaxEnergy);
     }
 

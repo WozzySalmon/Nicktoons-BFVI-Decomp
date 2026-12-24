@@ -25,8 +25,8 @@ public:
 
     TBOOL IsFlag(TUINT32 a_uiFlag) const TSTRIPPED;
 
-    TFLOAT m_aUnk54[4];         // 0x54
-    TFLOAT m_aUnk64[4];         // 0x64
+    TFLOAT m_afOffsetU[4];         // 0x54
+    TFLOAT m_afOffsetV[4];         // 0x64
     TUINT8 m_uiAlphaReference;  // 0x74
     TUINT8 m_abUnk75[4];        // 0x75
     TUINT8 m_aUnk79[3];         // 0x79

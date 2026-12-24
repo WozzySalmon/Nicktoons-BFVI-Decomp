@@ -80,10 +80,10 @@ void APropTriggerConstantEnemy::Tick(TFLOAT a_fDeltaTime)
                         m_iEnemyToSpawn = i;
                         AWaypointDataPath *pPath = PickPath();
                         AWaypointDataPoint &rStart = pPath->GetPoint(pPath->FindStart());
-                        rInfo.m_vPosition = rStart.m_pUnk08->m_vPosition;
+                        rInfo.m_vPosition = rStart.m_pNode->m_vPosition;
                         rInfo.m_pPath = pPath;
                         rInfo.m_eState = EnemyInfo::STATE_Fired;
-                        TVector4 vTarget = rStart.m_pUnk08->m_vPosition;
+                        TVector4 vTarget = rStart.m_pNode->m_vPosition;
                         m_pGenerator->Fire(vTarget);
                         break;
                     }
@@ -138,12 +138,12 @@ void APropTriggerConstantEnemy::OnLanded(const TVector4 &a_rcPosition)
 void APropTriggerConstantEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     APropTriggerEnemyGroup::HandleEntityIO(a_pCaller, a_rcPacket);
-    if (a_rcPacket.m_iUnk0 == 11) {
+    if (a_rcPacket.m_iMessage == 11) {
         m_eState = TRIGGERSTATE_Finished;
         TriggerAllTargets(this);
         m_pFlags->m_uFlags &= ~0x100;
         m_pFlags->m_uFlags |= 0x4000;
-    } else if (a_rcPacket.m_iUnk0 == 10) {
+    } else if (a_rcPacket.m_iMessage == 10) {
         m_iNumAlive = 0;
         if (m_pGenerator)
             m_pGenerator->HandleEntityIO(this, a_rcPacket);

@@ -131,7 +131,7 @@ static TBOOL HasAlpha(TTextureResourceHAL *a_pTexture)
 
 static TTextureResourceHAL *GetInvalidTexture()
 {
-    return lbl_80135748->m_pUnk08;
+    return lbl_80135748->m_pChecker;
 }
 
 static AModelFileMaterial *FindFileMaterial(const TString8 &a_rcName)
@@ -395,7 +395,7 @@ static void SetMaterialTexture(TMaterial *a_pMaterial, const TCHAR *a_szTexture,
     AT2TextureNode *pNode = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szTexture);
     if (pNode == TNULL || (pTexture = pNode->m_pTexture) == TNULL) {
         ATextureLibraryManager::ms_pSingleton->Unk7F0317F8();
-        pTexture = lbl_80135748->m_pUnk08;
+        pTexture = lbl_80135748->m_pChecker;
     }
     if (a_pMaterial->IsA(&ASkinMaterial::ms_oClass) || a_pMaterial->IsA(&AWorldMaterial::ms_oClass))
         a_pMaterial->SetTexture(a_iTexture, pTexture);

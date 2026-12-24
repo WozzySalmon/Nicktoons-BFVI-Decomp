@@ -70,7 +70,7 @@ TFLOAT APropDecoration::UnkStripped0() { return 0.0f; }
 void APropDecoration::PostCreate()
 {
     AProp::PostCreate();
-    if (lbl_801352C8->IsSubQuestDone(m_pUnk74->m_pBuffer))
+    if (lbl_801352C8->IsSubQuestDone(m_pUnlockEvent->m_pBuffer))
         m_bFound = TTRUE;
     UpdateVisibility(m_bFound);
     ms_iEffect = TParticleSystem::s_pSingleton->GetEffectManager()->FindEffect("Chr_MagicPoof");
@@ -78,7 +78,7 @@ void APropDecoration::PostCreate()
 
 void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 2:
         if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !lbl_801352C8->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_bHuman) {
             TParticleEffectManager *pManager = TParticleSystem::s_pSingleton->GetEffectManager();
@@ -95,8 +95,8 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             SetVisible(TFALSE);
             SetHash(0);
             AEntityIOPacket oPacket;
-            oPacket.m_iUnk0 = 34;
-            oPacket.m_pUnk4 = TNULL;
+            oPacket.m_iMessage = 34;
+            oPacket.m_pData = TNULL;
             a_pCaller->HandleEntityIO(this, oPacket);
             SetTargetable(TFALSE);
             ShowMessage();
@@ -162,7 +162,7 @@ void APropDecoration::ShowMessage()
 {
     AGameEventManager *pGame = lbl_801352C8;
     TINT iKind;
-    TINT iLevel = pGame->FindBonusItem(m_pUnk74->m_pBuffer, &iKind);
+    TINT iLevel = pGame->FindBonusItem(m_pUnlockEvent->m_pBuffer, &iKind);
     if (iLevel != -1) {
         TBOOL bAll = TTRUE;
         for (TINT i = 0; i < 4; i++) {
@@ -179,7 +179,7 @@ void APropDecoration::ShowMessage()
         TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
-        lbl_80135248->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk894);
+        lbl_80135248->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pData->m_fUnk894);
     }
 }
 

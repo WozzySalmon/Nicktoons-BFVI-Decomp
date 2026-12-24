@@ -502,7 +502,7 @@ void ACollisionManager2::CollectHits(ACollisionHitPool *a_pHits, const ACollisio
     }
     if ((a_pQuery->m_iFlags & 1) == 0) {
         TUINT32 uiCount;
-        AEntityHashResult *pResults = lbl_80135530->Query(rcCentre, fRadius, &uiCount, a_pQuery->m_pUnk40, 0, 500, 0, 1);
+        AEntityHashResult *pResults = lbl_80135530->Query(rcCentre, fRadius, &uiCount, a_pQuery->m_pFilter, 0, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_pQuery->m_iFlags & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;

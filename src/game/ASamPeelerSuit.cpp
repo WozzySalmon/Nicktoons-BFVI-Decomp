@@ -47,8 +47,8 @@ void ASamPeelerSuit::Tick(TFLOAT a_fDeltaTime)
 
 void ASamPeelerSuit::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 21 && ((TINT *)a_rcPacket.m_pUnk4)[0] == 19) {
-        TFLOAT fTime = ((TINT *)a_rcPacket.m_pUnk4)[1];
+    if (a_rcPacket.m_iMessage == 21 && ((TINT *)a_rcPacket.m_pData)[0] == 19) {
+        TFLOAT fTime = ((TINT *)a_rcPacket.m_pData)[1];
         m_pEntry->StartInvulnerability(fTime);
         m_pEntry->StartDamageBoost(fTime, ((APickupSamPowerSuit *)a_pCaller)->GetFactor());
         m_pEntry->StartUnlimitedEnergy(fTime);

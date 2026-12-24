@@ -779,7 +779,7 @@ inline void AAINetworkProbeEntity::LoadPlayerData()
     TFLOAT *pMain = (TFLOAT *)pTRB->GetSymbolAddress("Main");
     m_pPathfinding->SetFlag(APathfindingComponent::FLAG_Jump);
     m_pPathfinding->SetFlag(APathfindingComponent::FLAG_DoubleJump);
-    m_pPathfinding->m_fUnk28 = pMain[9];
+    m_pPathfinding->m_fJumpSpeed = pMain[9];
     m_pMotor->m_fSpeed = pMain[4];
     if (pTRB)
         delete pTRB;
@@ -855,7 +855,7 @@ void AAINetwork::BuildLinks()
             // Only the nodes the probe entity can stand at.
             TVector4 vPosition = pNode->m_vPosition;
             vPosition.y -= pEntity->GetHalfSize().y;
-            if (pWorld->CollideAABB(vPosition, pEntity->GetHalfSize(), pEntity->GetCollisionObject(), &oFilter, 8, pEntity->m_iUnk60,
+            if (pWorld->CollideAABB(vPosition, pEntity->GetHalfSize(), pEntity->GetCollisionObject(), &oFilter, 8, pEntity->m_iCollisionMask,
                                     0x27) != TNULL)
                 continue;
 

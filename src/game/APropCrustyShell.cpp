@@ -27,7 +27,7 @@ APropCrustyShell::APropCrustyShell()
     SetVisible(TFALSE);
     SetHash(0);
     m_pFlags->m_uFlags |= 0x100;
-    m_iUnk60 = 0;
+    m_iCollisionMask = 0;
 }
 
 APropCrustyShell::~APropCrustyShell()
@@ -49,7 +49,7 @@ void APropCrustyShell::SetBBox(TVector4 a_vHalfSize)
 {
     TVector4 vHalfSize(0.4f, 0.3f, 0.4f, 1.0f);
     ABaseEntity::SetBBox(vHalfSize);
-    m_fUnk68 = vHalfSize.Magnitude();
+    m_fEntityRadius = vHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(vHalfSize);
 }
 
@@ -72,14 +72,14 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
         if (a_bHiding) {
             SetState(STATE_Hiding);
         } else {
-            m_iUnk60 = 0;
+            m_iCollisionMask = 0;
             SetState(STATE_Worn);
             ACrustyArmoured *pOwner = m_pOwner;
             m_fExplosionRadius = pOwner->GetShellRadius();
             m_iExplosionDamage = pOwner->GetShellDamage();
             m_iExplosionRecoil = pOwner->GetShellRecoil();
         }
-        GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
+        GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(1.0f);
         SetVisible(TTRUE);
     } else {
         SetState(STATE_Free);
@@ -107,7 +107,7 @@ void APropCrustyShell::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPac
 {
     if (GetState() < 0)
         return;
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 2:
         if (GetState() != STATE_Uncovered && GetState() != STATE_Worn && GetState() != STATE_Thrown && GetState() != STATE_Hiding)
             OnHit(a_pCaller, a_rcPacket);
@@ -123,7 +123,7 @@ void APropCrustyShell::OnHit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
 {
     if (m_pOwner) {
         if (GetState() == STATE_Hiding) {
-            m_iUnk60 = 0;
+            m_iCollisionMask = 0;
             GetCollisionObject()->m_iGroups = 0;
             SetState(STATE_Uncovered);
         }
@@ -174,7 +174,7 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
         break;
     case STATE_FadeOut: {
         TFLOAT fAlpha = TMath::Max(0.0f, 1.0f - m_fStateTime);
-        GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fAlpha);
+        GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(fAlpha);
         if (fAlpha == 0.0f)
             SetState(STATE_Free);
         break;
@@ -203,7 +203,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Hiding:
-        m_iUnk60 = 0x200;
+        m_iCollisionMask = 0x200;
         GetCollisionObject()->m_iGroups = ~0xB0;
         break;
     case STATE_Exploding: {
@@ -229,7 +229,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Idle:
-        m_iUnk60 = 0x200;
+        m_iCollisionMask = 0x200;
         GetCollisionObject()->m_iGroups = ~0xB0;
         break;
     case STATE_Thrown:
@@ -237,11 +237,11 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         break;
     case STATE_Worn:
         GetCollisionObject()->m_iGroups = 0;
-        m_iUnk60 = 0;
+        m_iCollisionMask = 0;
         break;
     case STATE_FadeOut:
         GetCollisionObject()->m_iGroups = 0x40;
-        m_iUnk60 = 0x40;
+        m_iCollisionMask = 0x40;
         break;
     case STATE_Free:
         SetVisible(TFALSE);

@@ -26,7 +26,7 @@ void AScriptedCamera::InitialiseClass() {}
 void AScriptedCamera::DeinitialiseClass() {}
 
 AScriptedCamera::AScriptedCamera()
-    : ACamera(), m_pModelInstance(TNULL), m_bUnk304(TFALSE), m_iBone(-1), m_iSequence(-1),
+    : ACamera(), m_pModelInstance(TNULL), m_bLoaded(TFALSE), m_iBone(-1), m_iSequence(-1),
       m_fUnk310(0.0f), m_pAnimation(TNULL)
 {
 }
@@ -40,10 +40,10 @@ TBOOL AScriptedCamera::InitialiseActor(const TCHAR *a_szFileName)
 {
     if (AModelFactory::ms_pSingleton->HasModel(a_szFileName)) {
         m_pModelInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szFileName, 1);
-        m_bUnk304 = m_pModelInstance->m_pUnk44->IsLoaded();
+        m_bLoaded = m_pModelInstance->m_pModel->IsLoaded();
         m_iBone = fn_7F0269B4(m_pModelInstance, "ss_cam_pos");
     }
-    return m_bUnk304;
+    return m_bLoaded;
 }
 
 void AScriptedCamera::DeinitialiseActor()
@@ -56,23 +56,23 @@ void AScriptedCamera::DeinitialiseActor()
 
 void AScriptedCamera::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_bUnk304) {
-        if (m_pModelInstance->m_pUnk4C != TNULL)
+    if (m_bLoaded) {
+        if (m_pModelInstance->m_pSceneObject != TNULL)
             UpdateAnimation(m_pModelInstance, a_fDeltaTime);
 
         if (IsAnimating()) {
             m_fUnk310 += a_fDeltaTime;
 
-            TSkeletonInstance *pSkeleton = m_pModelInstance->m_pUnk48->m_pSkeleton;
+            TSkeletonInstance *pSkeleton = m_pModelInstance->m_pAnimInterface->m_pSkeleton;
             if (pSkeleton->GetAnimationCount() != 0)
                 pSkeleton->UpdateState(TFALSE);
 
-            pSkeleton = m_pModelInstance->m_pUnk48->m_pSkeleton;
+            pSkeleton = m_pModelInstance->m_pAnimInterface->m_pSkeleton;
             TMatrix44 mMatrix = pSkeleton->GetBoneTransformCurrent(m_iBone);
             fn_7F16CFA4(&mMatrix, lbl_80136CB0);
             SetMatrix(mMatrix);
 
-            if (m_pModelInstance->m_pUnk48->IsAnimationFinished((TINT16)m_iSequence))
+            if (m_pModelInstance->m_pAnimInterface->IsAnimationFinished((TINT16)m_iSequence))
                 StopAnimation();
         }
     }
@@ -81,11 +81,11 @@ void AScriptedCamera::Update(TFLOAT a_fDeltaTime)
 
 TBOOL AScriptedCamera::PlayAnimation(const TCHAR *a_szName)
 {
-    m_iSequence = fn_7F028700(m_pModelInstance->m_pUnk48, a_szName);
+    m_iSequence = fn_7F028700(m_pModelInstance->m_pAnimInterface, a_szName);
     if (m_iSequence == -1)
         return TFALSE;
 
-    m_pAnimation = fn_7F028614(m_pModelInstance->m_pUnk48, (TINT16)m_iSequence, 0.0f, 1.0f, 1.0f);
+    m_pAnimation = fn_7F028614(m_pModelInstance->m_pAnimInterface, (TINT16)m_iSequence, 0.0f, 1.0f, 1.0f);
     if (m_pAnimation != TNULL) {
         m_fUnk310 = 0.0f;
         return TTRUE;
@@ -98,7 +98,7 @@ TBOOL AScriptedCamera::IsAnimating()
     if (m_iSequence == -1)
         return TFALSE;
 
-    return GetAnimation(m_pModelInstance->m_pUnk48, (TINT16)m_iSequence) != 0;
+    return GetAnimation(m_pModelInstance->m_pAnimInterface, (TINT16)m_iSequence) != 0;
 }
 
 TFLOAT AScriptedCamera::UnkStripped1() { return 0.0f; }
@@ -106,7 +106,7 @@ TFLOAT AScriptedCamera::UnkStripped2() { return 0.0f; }
 
 void AScriptedCamera::StopAnimation()
 {
-    fn_7F02885C(m_pModelInstance->m_pUnk48, 0.0f);
+    fn_7F02885C(m_pModelInstance->m_pAnimInterface, 0.0f);
     m_pAnimation = TNULL;
 }
 

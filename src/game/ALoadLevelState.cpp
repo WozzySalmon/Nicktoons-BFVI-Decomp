@@ -291,10 +291,10 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * s_fModelDistance;
         m_pModel->SetMatrix(oMatrix);
         if (m_eState <= STATE_CreateEntities) {
-            TFLOAT fOpacity = m_pModel->m_pUnk4C->m_fOpacity;
+            TFLOAT fOpacity = m_pModel->m_pSceneObject->m_fOpacity;
             if (fOpacity < 1.0f) {
                 fOpacity = TMath::Min(fOpacity + a_fDeltaTime * 6.0f, 1.0f);
-                m_pModel->m_pUnk4C->SetOpacity(fOpacity);
+                m_pModel->m_pSceneObject->SetOpacity(fOpacity);
             }
         }
     }
@@ -513,12 +513,12 @@ void ALoadLevelState::GetPictureName(TCHAR *a_szOut)
 
 void ALoadLevelState::CreateTexts()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TINT iName, iHint;
     GetTexts(iName, iHint);
     m_oName.SetAnchors(7, 7);
-    m_oName.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oLevelNameText);
+    m_oName.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oLevelNameText);
     m_oName.ResetColour();
     m_oName.SetAlpha(0.0f);
     if (iName != -1)
@@ -526,7 +526,7 @@ void ALoadLevelState::CreateTexts()
     m_oName.SetTransform(0.0f, -pData->m_fLoadingNameBottom, 0.0f);
     pRoot->AddChildTail(&m_oName);
     m_oHint.SetAnchors(7, 1);
-    m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oHintText);
+    m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oHintText);
     m_oHint.ResetColour();
     m_oHint.SetAlpha(0.0f);
     if (iHint != -1)
@@ -540,12 +540,12 @@ void ALoadLevelState::CreateModel()
 {
     m_pModel = AModelFactory::ms_pSingleton->CreateInstance(m_szModel, TTRUE);
     m_pModel->SetVisible(TTRUE);
-    m_pModel->m_uiUnk5C |= AModelInstance::FLAG_RenderOnLoadingScreen;
+    m_pModel->m_uiFlags |= AModelInstance::FLAG_RenderOnLoadingScreen;
     m_pModel->SetUseOwnLight(TTRUE);
     m_pModel->SetUseOwnAmbient(TTRUE);
     m_pModel->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel->m_pUnk4C->SetOpacity(0.0f);
-    m_pModel->m_uiUnk5C |= 0xC00;
+    m_pModel->m_pSceneObject->SetOpacity(0.0f);
+    m_pModel->m_uiFlags |= 0xC00;
     PlayAnimation("load");
     ACameraManager *pCameras = lbl_80135134;
     pCameras->SetCurrentCamera(ACameraManager::CAMERA_Free);
@@ -596,13 +596,13 @@ void ALoadLevelState::WaitForModel(TFLOAT a_fDeltaTime)
 
 void ALoadLevelState::FadeOutModel(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fOpacity = m_pModel->m_pUnk4C->m_fOpacity;
+    TFLOAT fOpacity = m_pModel->m_pSceneObject->m_fOpacity;
     fOpacity -= a_fDeltaTime * 4.0f;
     if (fOpacity <= 0.0f) {
-        m_pModel->m_pUnk4C->SetOpacity(0.0f);
+        m_pModel->m_pSceneObject->SetOpacity(0.0f);
         SetState(STATE_FadeOut);
     } else {
-        m_pModel->m_pUnk4C->SetOpacity(fOpacity);
+        m_pModel->m_pSceneObject->SetOpacity(fOpacity);
     }
 }
 
@@ -680,14 +680,14 @@ void ALoadLevelState::RemoveAll()
     m_oName.RemoveSelf();
     m_oHint.RemoveSelf();
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TFALSE;
-    m_pModel->m_pUnk48->StopAllAnims(0.15f);
+    m_pModel->m_pAnimInterface->StopAllAnims(0.15f);
     m_pModel->SetUseOwnAmbient(TFALSE);
     AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
 }
 
 void ALoadLevelState::PlayAnimation(const TCHAR *a_szName)
 {
-    TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
+    TModelAnimInterface *pAnimations = m_pModel->m_pAnimInterface;
     TINT iSequence = pAnimations->GetAnimID(a_szName);
     pAnimations->StopAllAnims(0.15f);
     TAnimation *pAnimation = pAnimations->AddAnim(iSequence, 0.15f, 1.0f, 1.0f);

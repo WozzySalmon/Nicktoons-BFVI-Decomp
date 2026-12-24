@@ -26,7 +26,7 @@ ABreakpointComponent::~ABreakpointComponent()
 
 void ABreakpointComponent::TickImp()
 {
-    TModelAnimInterface *pAnimInterface = m_pModel->m_pUnk48;
+    TModelAnimInterface *pAnimInterface = m_pModel->m_pAnimInterface;
     T2SList<Sequence>::Iterator it = m_oList.Begin();
     T2SList<Sequence>::Iterator itEnd = m_oList.End();
     for (; it != itEnd; it++) {

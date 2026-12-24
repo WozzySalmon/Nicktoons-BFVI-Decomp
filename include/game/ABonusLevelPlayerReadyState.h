@@ -24,7 +24,7 @@ public:
     AInputDeviceHandle m_oController; // 0x15CC: the player's
     TString16 m_strTitle;                 // 0x15D4
     TString16 m_strText;                  // 0x15E0
-    AInputHelper m_oUnk15EC;              // 0x15EC
+    AInputHelper m_oButtons;              // 0x15EC
     AGUIText m_oPrompt;               // 0x160C
     AGUIText m_oText;                 // 0x1780
 };

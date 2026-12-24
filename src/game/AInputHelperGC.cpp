@@ -22,12 +22,12 @@ TBOOL AInputHelper::IsJustDown(TINT a_iAction)
 AInputHelperResult AInputHelper::IsJustDownWithResult(TINT a_iAction)
 {
     AInputHelperResult oResult;
-    oResult.m_iUnk0 = TFALSE;
+    oResult.m_iPressed = TFALSE;
     oResult.m_oController = AInputDeviceHandle();
     for (TINT i = 0; i < 2; i++) {
         TBOOL bPressed = IsJustDown(a_iAction, i);
         if (bPressed == TTRUE) {
-            oResult.m_iUnk0 = bPressed;
+            oResult.m_iPressed = bPressed;
             oResult.m_oController = *lbl_80135098->GetControllerHandle(i);
             return oResult;
         }

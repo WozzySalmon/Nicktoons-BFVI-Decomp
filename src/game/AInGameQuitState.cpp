@@ -37,11 +37,11 @@ void AInGameQuitState::OnInsertion()
     const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *p4 = T2Locale::ms_pSingleton->GetString(0x32);
 
-    m_oMenu.AddText(p1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oMenu.AddText(p2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
-    m_oMenu.AddButton(p3, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(p4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(p1, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(p2, &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
+    m_oMenu.AddButton(p3, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(p4, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(1);
     ABaseMenuState::OnInsertion();
 }

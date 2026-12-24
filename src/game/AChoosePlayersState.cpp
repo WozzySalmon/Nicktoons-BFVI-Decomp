@@ -51,10 +51,10 @@ void AChoosePlayersState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
     const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(0x45);
     const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pOne = m_oMenu.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_pTwo = m_oMenu.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_pOne = m_oMenu.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_pTwo = m_oMenu.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_iPlayers = lbl_80135098->GetConnectedDeviceCount();
     if (m_iPlayers == 2) {
         m_oMenu.Layout(1);

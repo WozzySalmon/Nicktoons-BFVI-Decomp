@@ -76,7 +76,7 @@ void AAIHint::ProcessParams(AEntityParams *a_pProps)
         m_uiFlags |= Flag_UseOnce;
 
     if (a_pProps->m_iPairCount > 0)
-        m_pPath = &lbl_80135554->m_pUnk08->m_pUnk04[a_pProps->m_pPairs[0].m_iUnk0];
+        m_pPath = &lbl_80135554->m_pFile->m_pPaths[a_pProps->m_pPairs[0].m_iUnk0];
 }
 
 const TCHAR *AAIHint::GetAnimation() const
@@ -91,7 +91,7 @@ void AAIHint::ClearHash()
 
 void AAIHint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_rPacket.m_iUnk0 == 3) {
+    if (a_rPacket.m_iMessage == 3) {
         AEntityIOPacket oPacket(33, TNULL);
         ((AInvisibleEntity *)a_pEntity)->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
     }
@@ -102,5 +102,5 @@ const TVector4 &AAIHint::GetPosition()
 {
     if (m_pPath == TNULL)
         return ABaseEntity::GetPosition();
-    return m_pPath->GetPoint(ARandom::GetSingleton()->m_oRandom.GetInt(m_pPath->m_iCount)).m_pUnk08->m_vPosition;
+    return m_pPath->GetPoint(ARandom::GetSingleton()->m_oRandom.GetInt(m_pPath->m_iCount)).m_pNode->m_vPosition;
 }

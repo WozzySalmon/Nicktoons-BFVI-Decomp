@@ -42,7 +42,7 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
         case 0: {
             m_pModel = new AEntityModelComponent(this, "InnerLeaves.trb");
             m_oFX.Initialize("InnerLeaves.trb", m_pModel);
-            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pAnimInterface;
             m_aiAnimations[STATE_Closed] = pAnim->GetAnimID("closed_inl");
             m_aiAnimations[STATE_Closing] = pAnim->GetAnimID("closing_inl");
             m_aiAnimations[STATE_Open30] = pAnim->GetAnimID("open30_inl");
@@ -58,7 +58,7 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
         case 1: {
             m_pModel = new AEntityModelComponent(this, "MiddleLeaves.trb");
             m_oFX.Initialize("MiddleLeaves.trb", m_pModel);
-            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pAnimInterface;
             m_aiAnimations[STATE_Closed] = pAnim->GetAnimID("closed_mdl");
             m_aiAnimations[STATE_Closing] = pAnim->GetAnimID("closing_mdl");
             m_aiAnimations[STATE_Open30] = pAnim->GetAnimID("open30_mdl");
@@ -74,7 +74,7 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
         case 2: {
             m_pModel = new AEntityModelComponent(this, "OuterLeaves.trb");
             m_oFX.Initialize("OuterLeaves.trb", m_pModel);
-            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+            TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pAnimInterface;
             m_aiAnimations[STATE_Closed] = pAnim->GetAnimID("closed_otl");
             m_aiAnimations[STATE_Closing] = pAnim->GetAnimID("closing_otl");
             m_aiAnimations[STATE_Open30] = pAnim->GetAnimID("open30_otl");
@@ -90,14 +90,14 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
     }
     if (m_pCollision == TNULL) {
         m_pCollision = new ACollisionObject(this, 1, -1);
-        ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pModel->m_pCollision;
         ACollisionModelInstance *pInstance = new ACollisionModelInstance();
-        pInstance->Create(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
+        pInstance->Create(pMeshes, m_pModel->m_pModelInstance->m_pSceneObject);
         m_pCollision->m_pModelInstance = pInstance;
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pCollision->m_iGroups = 0;
     }
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
     SetState(STATE_Closed);
 }
 
@@ -124,7 +124,7 @@ void ASavageCabbageLeaves::Tick(TFLOAT a_fDeltaTime)
 void ASavageCabbageLeaves::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
 }
 
 void ASavageCabbageLeaves::SetVisible(TBOOL a_bVisible)
@@ -193,7 +193,7 @@ void ASavageCabbageLeaves::StopMunching()
 
 void ASavageCabbageLeaves::OnEnterState(TINT a_iState)
 {
-    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pAnimInterface;
     TFLOAT fBlend = 0.1f;
     pAnim->StopAllAnims(fBlend);
     pAnim->AddAnim(m_aiAnimations[a_iState], fBlend, 1.0f, 1.0f);
@@ -223,19 +223,19 @@ void ASavageCabbageLeaves::UpdateState(TFLOAT a_fDeltaTime)
 {
     switch (m_iEntityState) {
         case STATE_Open30:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open30]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_Open30]))
                 SetState(STATE_Open30Loop);
             break;
         case STATE_Open60:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open60]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_Open60]))
                 SetState(STATE_Open60Loop);
             break;
         case STATE_Open100:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open100]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_Open100]))
                 SetState(STATE_Open100Loop);
             break;
         case STATE_Closing:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Closing]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_Closing]))
                 SetState(STATE_Closed);
             break;
         case STATE_Open30Loop:

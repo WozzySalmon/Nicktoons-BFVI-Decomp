@@ -22,7 +22,7 @@ AUsePrompt::AUsePrompt()
     : m_pOwner(TNULL), m_oElement(48, 1.0f)
 {
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oElement);
-    m_oElement.SetUnk50(1);
+    m_oElement.SetGroups(1);
     m_oElement.SetAnchors(0, 4);
     Hide();
 }

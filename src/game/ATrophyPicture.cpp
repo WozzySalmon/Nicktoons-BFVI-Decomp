@@ -90,7 +90,7 @@ void ATrophyPicture::ShowBack(TBOOL a_bShow)
 
 void ATrophyPicture::ShowSelected(TBOOL a_bSelected)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     if (a_bSelected == TTRUE)
         SetLook(1.0f, pData->m_fTrophySelectedScale);
     else

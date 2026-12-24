@@ -25,19 +25,19 @@ TClass AEndOfGameState::ms_oClass("AEndOfGameState", &ABaseMenuState::ms_oClass,
 
 AEndOfGameState::AEndOfGameState()
 {
-    m_iUnk15C0 = 1;
+    m_iNoBack = 1;
     lbl_80135098->SetContext(0);
-    m_oUnk15CC.AddMapping(1, 0, -1.0f);
-    m_oUnk15CC.Update(0.0f);
+    m_oButtons.AddMapping(1, 0, -1.0f);
+    m_oButtons.Update(0.0f);
 }
 
 AEndOfGameState::~AEndOfGameState() {}
 
 void AEndOfGameState::OnInsertion()
 {
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x76), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x77), &AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x76), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x77), &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
@@ -57,8 +57,8 @@ void AEndOfGameState::OnActivate()
 
 TBOOL AEndOfGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oUnk15CC.Update(a_fDeltaTime);
-    if (m_oMenu.m_iState == AGUIMenu::STATE_Open && m_oUnk15CC.IsJustDown(1))
+    m_oButtons.Update(a_fDeltaTime);
+    if (m_oMenu.m_iState == AGUIMenu::STATE_Open && m_oButtons.IsJustDown(1))
         SetChosenEntry(0);
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

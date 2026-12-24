@@ -115,8 +115,8 @@ void ABonusGame::Start(TBOOL a_bFirst)
 {
     m_oTimer.Init();
     m_oTimes.Init();
-    m_oTimer.SetUnk50(1);
-    m_oTimes.SetUnk50(1);
+    m_oTimer.SetGroups(1);
+    m_oTimes.SetGroups(1);
     m_fTime = 0.0f;
     m_iUnk4C = 0;
     m_iNumKills = 0;
@@ -211,7 +211,7 @@ void ABonusGame::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_Countdown:
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ACountdownState::ms_oClass)) {
-            AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+            AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
             m_oTimer.Update(m_pLevel->m_fTimeLimit, TTRUE, a_fDeltaTime, 15.0f);
             T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
             if (m_iPlayer == 0) {
@@ -332,8 +332,8 @@ void ABonusGame::SaveTime()
                 fTotal += m_aafTimes[1][i] > m_aafTimes[0][i] ? m_aafTimes[0][i] : m_aafTimes[1][i];
             }
         }
-        if (rBest.m_fUnk0 > fTotal || rBest.m_fUnk0 < 0.0f)
-            rBest.m_fUnk0 = fTotal;
+        if (rBest.m_fBestTime > fTotal || rBest.m_fBestTime < 0.0f)
+            rBest.m_fBestTime = fTotal;
         ASaveSlot &rSlot = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex);
         rSlot.m_iUsed = 1;
         TUtil::MemCopy(&rSlot.m_oGame, g_oTheApp.m_pCurrentGame, sizeof(ASavedGame));
@@ -343,7 +343,7 @@ void ABonusGame::SaveTime()
 void ABonusGame::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeconds)
 {
     TINT iLevel = lbl_801352C8->GetBonusLevel(a_iTrophy);
-    TFLOAT fTime = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_aoBonusRecords[iLevel].m_fUnk0;
+    TFLOAT fTime = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_aoBonusRecords[iLevel].m_fBestTime;
     a_riMinutes = fTime / 60.0f;
     a_riSeconds = fTime - a_riMinutes * 60.0f;
 }
@@ -422,7 +422,7 @@ void ABonusGame::Restart()
 static inline TINT GetNumPlayers() { return APlayerManager::GetSingleton()->m_oPlayers.Size(); }
 
 // The most health a character has.
-static inline TINT GetMaxHealth() { return APlayerEntity::ms_pData->m_iUnk04; }
+static inline TINT GetMaxHealth() { return APlayerEntity::ms_pData->m_iMaxHealth; }
 
 // Gives a player all of the health.
 static inline void Heal(APlayer *a_pPlayer) { a_pPlayer->AddHealth(GetMaxHealth()); }

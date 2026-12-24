@@ -62,7 +62,7 @@ void ATurfMonster::HitEntities()
                 oHit.m_vPosition = GetPosition();
                 oHit.m_vDirection = GetPosition() - pEntity->GetPosition();
                 AEntityIOPacket oPacket(7);
-                oPacket.m_pUnk4 = &oHit;
+                oPacket.m_pData = &oHit;
                 pEntity->HandleEntityIO(this, oPacket);
             }
         }

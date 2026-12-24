@@ -21,7 +21,7 @@ struct ACollisionManager2BoxQuery {
         m_iMask = -1;
         m_iUnk38 = 0x27;
         m_pIgnored = TNULL;
-        m_pUnk40 = TNULL;
+        m_pFilter = TNULL;
         m_iUnk44 = 0;
         m_fUnk48 = -1.0f;
         m_fUnk4C = -1.0f;
@@ -35,7 +35,7 @@ struct ACollisionManager2BoxQuery {
     TINT m_iMask;                                     // 0x34
     TINT m_iUnk38;                                    // 0x38
     ACollisionObject *m_pIgnored;                         // 0x3C
-    AEntityHashFilter *m_pUnk40;                                   // 0x40
+    AEntityHashFilter *m_pFilter;                                   // 0x40
     TINT m_iUnk44;                                    // 0x44
     TFLOAT m_fUnk48;                                  // 0x48
     TFLOAT m_fUnk4C;                                  // 0x4C

@@ -20,7 +20,7 @@ struct TPickupData {
 extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 inline TINT APickupSamPowerSuit::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-inline TFLOAT APickupSamPowerSuit::GetFactor() { return lbl_801355B4->m_pData->m_fUnk94; }
+inline TFLOAT APickupSamPowerSuit::GetFactor() { return lbl_801355B4->m_pData->m_fDamageFactor; }
 inline const TCHAR *APickupSamPowerSuit::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
 inline TFLOAT APickupSamPowerSuit::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
 inline TINT APickupSamPowerSuit::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }

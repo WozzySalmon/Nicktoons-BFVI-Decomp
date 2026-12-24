@@ -32,7 +32,7 @@ void ABonusLevelTimer::Init()
     m_oSpiral.SetAnchors(4, 4);
     AddChildTail(&m_oSpiral);
     SetTime(0.0f);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fScale = pData->m_fBonusTimerScale;
     m_oText.SetFont(m_pFont, 0.0f);
     m_oText.SetText(m_wszTime);
@@ -62,7 +62,7 @@ void ABonusLevelTimer::Update(TFLOAT a_fTime, TBOOL a_bCountsDown, TFLOAT a_fDel
         bLow = a_fTime >= a_fLowTime;
     else if (a_fTime <= a_fLowTime)
         bLow = TTRUE;
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TUINT32 uiColour = PackColour(pData->m_afBonusTimerColour[0], pData->m_afBonusTimerColour[1], pData->m_afBonusTimerColour[2], 1.0f);
     if (bLow) {
         if (m_bFlash)
@@ -86,5 +86,5 @@ void ABonusLevelTimer::SetTime(TFLOAT a_fTime)
     TINT iTime = TMath::CeilToInt(a_fTime);
     iTime = TMath::Max(iTime, 0);
     TStringManager::String16Format(m_wszTime, 4, (const TWCHAR *)"\0%\0d\0", iTime);
-    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, AGUIManager::ms_pSingleton->m_pUnk58->m_fBonusTimerScale));
+    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, AGUIManager::ms_pSingleton->m_pData->m_fBonusTimerScale));
 }

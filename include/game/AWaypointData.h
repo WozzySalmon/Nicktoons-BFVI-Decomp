@@ -21,12 +21,12 @@ struct AWaypointDataPoint {
 
     TUINT32 m_uiFlags;
     TFLOAT m_fWaitTime; // 0x4: how long a platform waits there; negative: until it gets a packet
-    AWaypointDataNode *m_pUnk08;
+    AWaypointDataNode *m_pNode;
     TINT m_iNumNext;
     // The points after it.
     struct Next {
         TINT16 m_iPoint; // its number
-        TINT16 m_iUnk02;
+        TINT16 m_iFlags;
     };
     Next *m_pNext;
 };
@@ -44,7 +44,7 @@ struct AWaypointDataPath {
 
 struct AWaypointDataFile {
     TUINT8 m_aUnk00[0x4];
-    AWaypointDataPath *m_pUnk04;
+    AWaypointDataPath *m_pPaths;
 };
 
 // Loads the paths of a level and keeps them (0x10 bytes). Code in
@@ -61,7 +61,7 @@ struct AWaypointData {
 
     TUINT8 m_aUnk00[0x4];
     ATRBLoaderJob *m_pJob;       // 0x4: while it is loading
-    AWaypointDataFile *m_pUnk08;
+    AWaypointDataFile *m_pFile;
     TTRB *m_pTRB;               // 0xC
 };
 
@@ -91,7 +91,7 @@ inline TINT AWaypointDataPath::FindStart() const
 }
 
 inline AWaypointDataPoint &AWaypointDataPath::GetPoint(TINT a_iIndex) const { return m_pPoints[a_iIndex]; }
-inline AWaypointDataPath &AWaypointData::GetPath(TINT a_iIndex) const { return m_pUnk08->m_pUnk04[a_iIndex]; }
+inline AWaypointDataPath &AWaypointData::GetPath(TINT a_iIndex) const { return m_pFile->m_pPaths[a_iIndex]; }
 inline void AWaypointData::ToggleFlag(TINT a_iPoint, TINT a_iPath) { GetPath(a_iPath).GetPoint(a_iPoint).ToggleFlag(); }
 
 extern AWaypointData *lbl_80135554 __asm__("lbl_80135554");

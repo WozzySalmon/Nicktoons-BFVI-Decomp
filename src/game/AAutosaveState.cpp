@@ -147,7 +147,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
 
 void AAutosaveManager::UpdateTextPosition()
 {
-    AGUIManagerData *pStyle = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pStyle = AGUIManager::ms_pSingleton->m_pData;
     T2GUITransform &rTransform = m_oText.GetTransform();
     if (lbl_80135248->IsShown())
         rTransform.SetTranslation(-pStyle->m_fAutosaveRight, -pStyle->m_fAutosaveHudBottom - lbl_80135248->GetTop());

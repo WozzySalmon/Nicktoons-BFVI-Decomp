@@ -85,7 +85,7 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
 
     m_pModel = new AEntityModelComponent(this, "Tentacle.trb");
     m_oFX.Initialize("Tentacle.trb", m_pModel);
-    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pAnimInterface;
     m_aiAnimations[STATE_Idle] = pAnim->GetAnimID("idle_t");
     m_aiAnimations[STATE_StartAttack] = pAnim->GetAnimID("attackstart_t");
     m_aiAnimations[STATE_Attack] = pAnim->GetAnimID("attackloop_t");
@@ -95,7 +95,7 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
 
     m_pLargeTip = new AEntityModelComponent(this, "LargeTip.trb");
     m_oLargeTipFX.Initialize("LargeTip.trb", m_pLargeTip);
-    TModelAnimInterface *pLargeAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pLargeAnim = m_pLargeTip->m_pModelInstance->m_pAnimInterface;
     m_aiLargeTipAnimations[TIP_StartAttack] = pLargeAnim->GetAnimID("attackstart_lgt");
     m_aiLargeTipAnimations[TIP_Attack] = pLargeAnim->GetAnimID("attackloop_lgt");
     m_aiLargeTipAnimations[TIP_EndAttack] = pLargeAnim->GetAnimID("attackend_lgt");
@@ -110,7 +110,7 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
         m_apSmallTips[i] = new AEntityModelComponent(this, "SmallTip.trb");
         m_apSmallTipFX[i]->Initialize("SmallTip.trb", m_apSmallTips[i]);
     }
-    TModelAnimInterface *pSmallAnim = m_apSmallTips[0]->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pSmallAnim = m_apSmallTips[0]->m_pModelInstance->m_pAnimInterface;
     m_aiSmallTipAnimations[TIP_StartAttack] = pSmallAnim->GetAnimID("attackstart_smt");
     m_aiSmallTipAnimations[TIP_Attack] = pSmallAnim->GetAnimID("attackloop_smt");
     m_aiSmallTipAnimations[TIP_EndAttack] = pSmallAnim->GetAnimID("attackend_smt");
@@ -134,7 +134,7 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
         m_pSmallCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pSmallCollision->m_iGroups = 0;
     }
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
     m_fAnimationOffset = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.75f);
 
     m_pLargeShadow = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", TTRUE);
@@ -150,11 +150,11 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
 
 void ASavageCabbageTentacle::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5 && m_iEntityState != STATE_Dead) {
-        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    if (a_rcPacket.m_iMessage == 5 && m_iEntityState != STATE_Dead) {
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
         m_iHits += pMessage->m_iDamage;
         if (m_iHits >= m_pOwner->m_oTentacle.m_iHitPoints) {
-            TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+            TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pAnimInterface;
             TFLOAT fBlend = 0.25f;
             pAnim->StopAllAnims(fBlend);
             pAnim->AddAnim(m_aiLargeTipAnimations[TIP_Death], fBlend, 1.0f, 1.0f);
@@ -165,7 +165,7 @@ void ASavageCabbageTentacle::HandleEntityIO(ABaseEntity *a_pCaller, const AEntit
             m_iStep = STEP_None;
             m_pCollision->m_iGroups = 0;
         } else {
-            TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+            TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pAnimInterface;
             TFLOAT fBlend = 0.25f;
             pAnim->StopAllAnims(fBlend);
             pAnim->AddAnim(m_aiLargeTipAnimations[TIP_Flinch], fBlend, 1.0f, 1.0f);
@@ -187,7 +187,7 @@ void ASavageCabbageTentacle::SetMatrix(const TMatrix44 &a_rcMatrix)
 void ASavageCabbageTentacle::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
     if (m_pCollision)
         m_pCollision->SetHalfSize(a_vHalfSize);
 }
@@ -266,7 +266,7 @@ void ASavageCabbageTentacle::Recover()
     m_iHits = 0;
     m_fShrinkTime = 0.75f;
     if (m_bLargeTip) {
-        pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+        pAnim = m_pLargeTip->m_pModelInstance->m_pAnimInterface;
         TFLOAT fBlend = 0.15f;
         pAnim->StopAllAnims(fBlend);
         pAnim->AddAnim(m_aiLargeTipAnimations[TIP_Recover], fBlend, 1.0f, 1.0f);
@@ -276,7 +276,7 @@ void ASavageCabbageTentacle::Recover()
     }
     for (TINT i = 0; i < m_iNumSmallTips; i++) {
         if (m_abSmallTips[i]) {
-            pAnim = m_apSmallTips[i]->m_pModelInstance->m_pUnk48;
+            pAnim = m_apSmallTips[i]->m_pModelInstance->m_pAnimInterface;
             TFLOAT fBlend = 0.15f;
             pAnim->StopAllAnims(fBlend);
             pAnim->AddAnim(m_aiSmallTipAnimations[TIP_Recover], fBlend, 1.0f, 1.0f);
@@ -289,7 +289,7 @@ void ASavageCabbageTentacle::Recover()
 
 void ASavageCabbageTentacle::OnEnterState(TINT a_iState)
 {
-    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pAnimInterface;
     TFLOAT fBlend = 0.15f;
     pAnim->StopAllAnims(fBlend);
     TAnimation *pAnimation = pAnim->AddAnim(m_aiAnimations[a_iState], fBlend, 1.0f, 1.0f);
@@ -307,7 +307,7 @@ void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_Idle:
             break;
         case STATE_StartAttack:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_StartAttack])) {
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_StartAttack])) {
                 ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, m_pOwner->m_fShakePenetrate, 1.0f);
                 SetState(STATE_Attack);
                 m_iStep = STEP_Delay;
@@ -364,7 +364,7 @@ void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_EndAttack:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_EndAttack]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_EndAttack]))
                 SetState(STATE_Idle);
             break;
         case STATE_Recover: {
@@ -373,7 +373,7 @@ void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
                 m_fShrinkTime = 0.0f;
             TFLOAT fScale = TMath::Lerp(1.0f, 0.5f, m_fShrinkTime / 0.75f);
             SetScale(m_pLargeTip->m_pModelInstance, fScale);
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Recover]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnimations[STATE_Recover]))
                 SetState(STATE_Idle);
             break;
         }
@@ -450,7 +450,7 @@ void ASavageCabbageTentacle::StartSmallTip()
     TVector4 vUp(oMatrix.AsBasisVector3(BASISVECTOR_UP) * m_pSmallCollision->m_vHalfSize.y);
     TVector4 vCenter = m_vAttackPosition - vUp;
     m_pSmallCollision->SetCenter(vCenter);
-    TModelAnimInterface *pAnim = m_apSmallTips[m_iSmallTip]->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_apSmallTips[m_iSmallTip]->m_pModelInstance->m_pAnimInterface;
     TFLOAT fBlend = 0.05f;
     pAnim->StopAllAnims(fBlend);
     pAnim->AddAnim(m_aiSmallTipAnimations[TIP_StartAttack], fBlend, 1.0f, 1.0f);
@@ -473,7 +473,7 @@ void ASavageCabbageTentacle::StartLargeTip()
     TVector4 vUp(oMatrix.AsBasisVector3(BASISVECTOR_UP) * m_pCollision->m_vHalfSize.y);
     TVector4 vCenter = m_vAttackPosition - vUp;
     m_pCollision->SetCenter(vCenter);
-    TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pAnimInterface;
     TFLOAT fBlend = 0.05f;
     pAnim->StopAllAnims(fBlend);
     pAnim->AddAnim(m_aiLargeTipAnimations[TIP_StartAttack], fBlend, 1.0f, 1.0f);
@@ -491,7 +491,7 @@ void ASavageCabbageTentacle::UpdateSmallTips(TFLOAT a_fDeltaTime)
         if (!m_abSmallTips[i])
             continue;
         m_afSmallTipTimes[i] += a_fDeltaTime;
-        TModelAnimInterface *pAnim = m_apSmallTips[i]->m_pModelInstance->m_pUnk48;
+        TModelAnimInterface *pAnim = m_apSmallTips[i]->m_pModelInstance->m_pAnimInterface;
         switch (m_aiSmallTipStates[i]) {
             case TIP_StartAttack:
                 CheckSmallTipHits(i);
@@ -544,7 +544,7 @@ void ASavageCabbageTentacle::UpdateLargeTip(TFLOAT a_fDeltaTime)
     if (!m_bLargeTip)
         return;
     m_fLargeTipTime += a_fDeltaTime;
-    TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_pLargeTip->m_pModelInstance->m_pAnimInterface;
     switch (m_iLargeTipState) {
         case TIP_StartAttack:
             CheckLargeTipHits();

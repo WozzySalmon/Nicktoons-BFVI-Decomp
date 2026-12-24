@@ -61,7 +61,7 @@ void AShakerComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPac
     if (a_pCaller) {
         vDirection = a_pCaller->GetPosition() - m_pOwner->GetPosition();
     } else {
-        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
         TVector4 vFrom = pMessage ? pMessage->m_vPosition : TVector4::VEC_ZERO;
         vDirection = vFrom - m_pOwner->GetPosition();
     }

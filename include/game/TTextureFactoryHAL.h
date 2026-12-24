@@ -13,8 +13,8 @@ public:
                               TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1);
 
     TUINT8 *m_pUnk00;           // 0x0
-    TTextureResourceHAL *m_pUnk04;     // 0x4
-    TTextureResourceHAL *m_pUnk08;     // 0x8
+    TTextureResourceHAL *m_pWhite;     // 0x4
+    TTextureResourceHAL *m_pChecker;     // 0x8
 };
 
 #endif

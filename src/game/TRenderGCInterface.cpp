@@ -34,7 +34,7 @@ TClass TRenderGCInterface::ms_oClass("TRenderGCInterface", &TRenderInterface::ms
                        sizeof(TRenderGCInterface), 16);
 
 TRenderGCInterface::TRenderGCInterface()
-    : m_pUnk6A4(TNULL)
+    : m_pTextureFactory(TNULL)
 {
 }
 
@@ -47,7 +47,7 @@ TINT TRenderGCInterface::Create()
 {
     if (!TRenderInterface::Create())
         return 0;
-    m_pUnk6A4 = new TTextureFactoryHAL();
+    m_pTextureFactory = new TTextureFactoryHAL();
     return 1;
 }
 
@@ -57,8 +57,8 @@ TINT TRenderGCInterface::Destroy()
         return 1;
     FlushDyingResources();
     DestroySystemResources();
-    delete m_pUnk6A4;
-    m_pUnk6A4 = TNULL;
+    delete m_pTextureFactory;
+    m_pTextureFactory = TNULL;
     DestroyDisplay();
     return TRenderInterface::Destroy();
 }

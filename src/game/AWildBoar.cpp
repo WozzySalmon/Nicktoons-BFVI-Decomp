@@ -46,7 +46,7 @@ void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         m_pSchedule->StartSchedule(25);
         SetAlpha(1.0f);
         GetPathfinding()->m_iCollisionFlags = 4;
-        m_iUnk60 = 0x10;
+        m_iCollisionMask = 0x10;
         GetCollisionObject()->m_iGroups = ~0x2B0;
     }
 }
@@ -75,7 +75,7 @@ TFLOAT AWildBoar::GetRecoilFactor() { return 0.0f; }
 
 void AWildBoar::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
+    if (a_rcPacket.m_iMessage == 5 || a_rcPacket.m_iMessage == 7) {
         if (m_fHitTimer > 0.0f)
             return;
         m_fHitTimer = 2.5f;

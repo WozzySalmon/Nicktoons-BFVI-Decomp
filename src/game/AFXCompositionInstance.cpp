@@ -46,7 +46,7 @@ TBOOL AFXCompositionInstance::Initialize(const TCHAR *a_szName)
     if (m_pFXData->m_pModels->m_iNumModels > 0) {
         for (TINT i = 0; i < m_pFXData->m_pModels->m_iNumModels; i++) {
             m_apModels[i] = AModelFactory::ms_pSingleton->CreateInstance(m_pFXData->m_pModels->m_aszNames[i], 1);
-            m_apModels[i]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
+            m_apModels[i]->m_uiFlags &= ~AModelInstance::FLAG_Visible;
         }
     }
     if (m_pFXData->m_pParticleSystems->m_iNumParticles > 0) {
@@ -82,9 +82,9 @@ void AFXCompositionInstance::TriggerEffect(const TMatrix44 &a_rcTransform)
             m_apRunningCommands[i] = TNULL;
         for (TINT i = 0; i < m_pFXData->m_pModels->m_iNumModels; i++) {
             m_apModels[i]->SetMatrix(m_oTransform);
-            m_apModels[i]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
+            m_apModels[i]->m_uiFlags &= ~AModelInstance::FLAG_Visible;
             m_apModels[i]->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-            m_apModels[i]->m_pUnk4C->m_eFlags &= ~TModelSceneObject::FLAGS_OPACITY;
+            m_apModels[i]->m_pSceneObject->m_eFlags &= ~TModelSceneObject::FLAGS_OPACITY;
         }
     }
 }
@@ -133,7 +133,7 @@ void AFXCompositionInstance::StopInstant()
             }
         }
         for (TINT i = 0; i < m_pFXData->m_pModels->m_iNumModels; i++)
-            m_apModels[i]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
+            m_apModels[i]->m_uiFlags &= ~AModelInstance::FLAG_Visible;
         for (TINT i = 0; i < MAX_RUNNING_COMMANDS; i++)
             m_apRunningCommands[i] = TNULL;
     }
@@ -250,7 +250,7 @@ void AFXCompositionInstance::SetFinished()
             }
         }
         for (TINT i = 0; i < m_pFXData->m_pModels->m_iNumModels; i++)
-            m_apModels[i]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
+            m_apModels[i]->m_uiFlags &= ~AModelInstance::FLAG_Visible;
         for (TINT i = 0; i < MAX_RUNNING_COMMANDS; i++)
             m_apRunningCommands[i] = TNULL;
     }

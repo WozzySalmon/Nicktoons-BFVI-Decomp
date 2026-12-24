@@ -117,7 +117,7 @@ AWorldMaterialHAL::AWorldMaterialHAL()
 {
     for (TINT i = 0; i < 4; i++) {
         m_auiUnk74[i] = 1;
-        m_aUnk60[i] = 0.0f;
+        m_afOffsetU[i] = 0.0f;
         m_aiStageModes[i] = 1;
         m_aiUnk8C[i] = 1;
     }
@@ -260,7 +260,7 @@ void AWorldMaterialHAL::PreRender()
             }
 
             GXMatrix oMatrix;
-            fn_8001F104(&oMatrix, m_aUnk60[i], m_aUnk68[i], 0.0f);
+            fn_8001F104(&oMatrix, m_afOffsetU[i], m_afOffsetV[i], 0.0f);
             fn_8003EC28(&oMatrix, lbl_8007C310[i], 1);
             fn_8003ADCC(lbl_8007C330[i], 1, 4, lbl_8007C310[i], 0, 0x7D);
             fn_8003DFD8(iStage, 0, 0);
@@ -503,7 +503,7 @@ TBOOL AWorldMeshHAL::Render()
     TRenderContext *pContext = pRenderer->GetCurrentContext();
     TRenderPacket *pPacket = m_pMaterial->m_pRegMaterial->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
-    pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
+    pPacket->m_uiSkeletonInstance = (TUINT32)pContext->m_pCurrentSkeletonInstance;
     pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
@@ -520,9 +520,9 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = static_cast<TRenderPacket *>(a_pRenderPacket);
     AWorldMeshData *pData = static_cast<AWorldMeshHAL *>(pPacket->m_pMesh)->m_pData;
-    AWorldMaterialHAL *pMaterial = static_cast<AWorldMaterialHAL *>(pPacket->m_pUnk54);
-    TUINT8 uiAlpha = pPacket->m_auiUnk7C;
-    TVector3 vColour = pPacket->m_oUnk58;
+    AWorldMaterialHAL *pMaterial = static_cast<AWorldMaterialHAL *>(pPacket->m_pMaterial);
+    TUINT8 uiAlpha = pPacket->m_uiAlpha;
+    TVector3 vColour = pPacket->m_vAmbientColour;
     GXColor oColour = { (TUINT8)(vColour.x * 255.0f), (TUINT8)(vColour.y * 255.0f), (TUINT8)(vColour.z * 255.0f), uiAlpha };
     fn_8003C848(4, oColour);
 
@@ -554,10 +554,10 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     }
 
     fn_8003A55C();
-    fn_80039CD4(9, pData->m_uiUnk35);
+    fn_80039CD4(9, pData->m_uiPositionType);
     fn_80039CD4(11, pData->m_uiHasAlpha & 0x7F);
-    fn_80039CD4(13, pData->m_uiUnk37);
-    fn_8003A594(0, 9, 1, 3, pData->m_uiUnk34);
+    fn_80039CD4(13, pData->m_uiTexCoordType);
+    fn_8003A594(0, 9, 1, 3, pData->m_uiPositionFrac);
     fn_8003A594(0, 11, 0, iColours, 0);
     fn_8003A594(0, 13, 1, 3, 8);
     fn_8003ADBC();

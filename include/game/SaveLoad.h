@@ -24,7 +24,7 @@ public:
     virtual void Unk25() = 0;
     virtual TINT GetResult() = 0;
 
-    TINT m_iUnk2C;
+    TINT m_iOldRenderMask;
 };
 
 #endif

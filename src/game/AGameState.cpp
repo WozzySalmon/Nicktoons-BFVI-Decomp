@@ -54,7 +54,7 @@ AGameState::AGameState()
     : m_oInputButtons(1, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0))
 {
     m_iUnk24 = 0;
-    m_bUnk28 = TFALSE;
+    m_uiStateFlags = TFALSE;
     m_oInputButtons.AddButton(TInputDeviceKeyboard::KEY_GRAVE);
 }
 

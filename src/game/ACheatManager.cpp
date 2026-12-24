@@ -88,7 +88,7 @@ void ACheatManager::Update()
     TINT iNumControllers = pInput->GetConnectedDeviceCount();
     for (TINT i = 0; i < iNumControllers; i++) {
         if (m_abHeld[i] == TTRUE) {
-            m_aButtons[i].m_pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pUnk0;
+            m_aButtons[i].m_pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pDevice;
             for (TINT j = 0; j < NUM_BUTTONS; j++) {
                 TINT iButton = m_aiButtons[j];
                 if (m_aButtons[i].IsButtonPressed(iButton)) {
@@ -153,7 +153,7 @@ TBOOL ACheatManager::UpdateHoldButtons()
     TINT iNumControllers = pInput->GetConnectedDeviceCount();
     for (TINT i = 0; i < iNumControllers; i++) {
         m_abHeld[i] = TTRUE;
-        TInputDevice *pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pUnk0;
+        TInputDevice *pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pDevice;
         m_aHoldButtons[i].m_pDevice = pDevice;
         for (TINT j = 0; j < NUM_HOLD_BUTTONS; j++) {
             AInputButtons &rButtons = m_aHoldButtons[i];

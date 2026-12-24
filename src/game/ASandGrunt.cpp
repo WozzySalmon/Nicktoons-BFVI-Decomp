@@ -191,7 +191,7 @@ TBOOL ASandGrunt::SetTeleport(const TVector4 &a_rcPosition)
     TFLOAT fDistance = 0.1f;
     TFLOAT fStep;
     if (ACollisionManager2::GetSingleton()->CollideSweptAABB(vFrom, GetCollisionObject()->GetHalfSize(), TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                                  GetCollisionObject(), TNULL, 2, m_iUnk60, 0x27) != TNULL)
+                                                  GetCollisionObject(), TNULL, 2, m_iCollisionMask, 0x27) != TNULL)
         return TFALSE;
     m_vTeleport = vPoint;
     return TTRUE;

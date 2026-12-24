@@ -26,7 +26,7 @@ TFLOAT ATerrainLoadingStallState::UnkStripped() { return -1.0f; }
 ATerrainLoadingStallState::ATerrainLoadingStallState()
     : m_iOldMask(0)
 {
-    m_oText.SetUnk50(0x80);
+    m_oText.SetGroups(0x80);
 }
 
 ATerrainLoadingStallState::~ATerrainLoadingStallState() {}

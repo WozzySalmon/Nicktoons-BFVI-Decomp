@@ -80,7 +80,7 @@ void LoadModelSounds()
     T2DList<ABaseEntity> *pEntities = &lbl_8013552C->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = pEntities->Begin(); it != pEntities->End(); ++it) {
         if (it->IsA(&AVisibleEntity::ms_oClass))
-            fn_7F027BC0(it->GetModelComponent()->m_pModelInstance->m_pUnk54);
+            fn_7F027BC0(it->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
     }
 
     AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
@@ -89,7 +89,7 @@ void LoadModelSounds()
         pSquad = pManager->GetActiveList(i);
         if (pManager->GetNumEnemies(i) > 0) {
             AEnemy *pEnemy = pManager->CreateEnemy(i, TVector4::VEC_ZERO, TVector4::VEC_POSX, 0, 1, 0, -1, 0, -1);
-            fn_7F027BC0(pEnemy->GetModelComponent()->m_pModelInstance->m_pUnk54);
+            fn_7F027BC0(pEnemy->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
             pManager->ReleaseEnemy(pEnemy);
         }
     }

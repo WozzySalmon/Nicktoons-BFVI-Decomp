@@ -143,13 +143,13 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
     const TCHAR *szDebris;
     a_pParams->GetValue(&szDebris, "CarapaceDebris");
     CreateParts(szDebris);
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
     if (!GetCollisionObject()) {
         m_pCollision = new ACollisionObject(this, 1, -1);
-        ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pModel->m_pCollision;
         if (pMeshes) {
             ACollisionModelInstance *pMesh = new ACollisionModelInstance();
-            pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
+            pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pSceneObject);
             m_pCollision->m_pModelInstance = pMesh;
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());
@@ -671,7 +671,7 @@ void AGreatCarapace::HitAttackPosition()
 
 void AGreatCarapace::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    TINT iType = a_rcPacket.m_iUnk0;
+    TINT iType = a_rcPacket.m_iMessage;
     if (iType == 10) {
         Reset();
     } else if (iType == 1) {
@@ -776,7 +776,7 @@ void AGreatCarapace::SetMatrix(const TMatrix44 &a_rcMatrix)
 void AGreatCarapace::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
     m_pCollision->SetHalfSize(a_vHalfSize);
     m_pCollision->m_iGroups = -0xB1;
 }

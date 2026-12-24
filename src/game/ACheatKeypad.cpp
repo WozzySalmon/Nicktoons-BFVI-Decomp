@@ -11,7 +11,7 @@
 #include "game/AGUIManager.h"
 
 ACheatKey::ACheatKey()
-    : m_pFrameStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame)
+    : m_pFrameStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame)
 {
     Init();
 }
@@ -63,12 +63,12 @@ void ACheatKey::SetKeyText(const TWCHAR *a_wszText)
 
 void ACheatKey::UpdateSize()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     SetDimensions(pData->m_vCheatKeySize.x, pData->m_vCheatKeySize.y);
 }
 
 ACheatKeypad::ACheatKeypad()
-    : m_oTable(NUM_ROWS, NUM_COLUMNS, AGUIManager::ms_pSingleton->m_pUnk58->m_fCheatKeyGap, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6E8)
+    : m_oTable(NUM_ROWS, NUM_COLUMNS, AGUIManager::ms_pSingleton->m_pData->m_fCheatKeyGap, AGUIManager::ms_pSingleton->m_pData->m_fUnk6E8)
 {
     Reset();
     Init();
@@ -169,7 +169,7 @@ void ACheatKeypad::UpdatePosition()
     m_oTable.GetDimensions(fWidth, fHeight);
     TFLOAT fKeyWidth, fKeyHeight;
     m_aKeys[0].m_oButton.GetDimensions(fKeyWidth, fKeyHeight);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fX = -fWidth * 0.5f + fKeyWidth * 0.5f + pData->m_fUnk6E8 * 0.5f;
     TFLOAT fY = -fHeight * 0.5f + fKeyHeight * 0.5f + pData->m_fCheatKeyGap * 0.5f;
     m_oTable.m_oTransform.SetTranslation(fX, fY);

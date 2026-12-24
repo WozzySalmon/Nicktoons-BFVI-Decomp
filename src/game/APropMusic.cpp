@@ -66,7 +66,7 @@ void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
 {
     if (m_bTriggered == TTRUE && m_bTriggerOnce == TTRUE)
         return;
-    if ((a_rPacket.m_iUnk0 == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
+    if ((a_rPacket.m_iMessage == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == 1) {
         AMusicManager *pMusic = AMusicManager::ms_pSingleton;
         if (!pMusic->IsTrackPlaying(m_iMusicID))
             pMusic->QueuePlay(m_iMusicID, 1.0f, 30.0f);

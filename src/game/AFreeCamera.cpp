@@ -59,7 +59,7 @@ void ACameraManager::Unload()
 
 TDEFINE_CLASS(AFreeCamera, ACamera, 0x10001, 16);
 
-AFreeCamera::AFreeCamera() : m_bDisabled(TFALSE), m_fSpeed(6.0f), m_oController(lbl_80135098->m_aUnk4[0])
+AFreeCamera::AFreeCamera() : m_bDisabled(TFALSE), m_fSpeed(6.0f), m_oController(lbl_80135098->m_aControllers[0])
 {
 }
 

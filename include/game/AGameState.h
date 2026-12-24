@@ -11,7 +11,7 @@ class AGameState : public TObject, public T2DList<AGameState>::Node {
     TDECLARE_CLASS();
 
 public:
-    // m_bUnk28
+    // m_uiStateFlags
     enum {
         FLAG_Active = 1,
         FLAG_Inserted = 2,
@@ -47,17 +47,17 @@ public:
     T2DList<AGameState> m_ChildStates; // 0xC
     AInputButtons m_oInputButtons;             // 0x14: the keyboard key it watches
     TINT m_iUnk24;                     // 0x24
-    TUINT8 m_bUnk28;                   // 0x28
+    TUINT8 m_uiStateFlags;                   // 0x28
 };
 
-inline TUINT8 AGameState::GetFlags() const { return m_bUnk28; }
+inline TUINT8 AGameState::GetFlags() const { return m_uiStateFlags; }
 inline TUINT8 AGameState::GetFlags(TUINT8 a_uiMask) const { return GetFlags() & a_uiMask; }
 
 inline void AGameState::DoDeactivate()
 {
     if (GetFlags(FLAG_Active)) {
         OnDeactivate();
-        m_bUnk28 &= ~FLAG_Active;
+        m_uiStateFlags &= ~FLAG_Active;
     }
 }
 
@@ -65,7 +65,7 @@ inline void AGameState::DoRemoval()
 {
     if (GetFlags(FLAG_Inserted)) {
         OnRemoval();
-        m_bUnk28 &= ~FLAG_Inserted;
+        m_uiStateFlags &= ~FLAG_Inserted;
     }
 }
 

@@ -91,14 +91,14 @@ void AMenuVortex::Render(TFLOAT a_fDistance)
     oMatrix.Unk7F293218(g_fHalfPi);
     m_pInstance->SetMatrix(oMatrix);
     SetScale(m_pInstance, 10.0f);
-    m_pInstance->m_pUnk4C->SetOpacity(m_fAlpha);
+    m_pInstance->m_pSceneObject->SetOpacity(m_fAlpha);
     m_pModel->RenderAllInstances();
 }
 
 void AMenuVortex::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(1.0f / 60.0f, a_fDeltaTime);
-    TModelLOD &rLOD = m_pInstance->m_pUnk4C->m_pModelInstance->GetModel()->m_LODs[0];
+    TModelLOD &rLOD = m_pInstance->m_pSceneObject->m_pModelInstance->GetModel()->m_LODs[0];
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         AWorldMaterialHAL *pMaterial = (AWorldMaterialHAL *)rLOD.ppMeshes[i]->m_pMaterial;
         pMaterial->m_aiStageModes[0] = 0;

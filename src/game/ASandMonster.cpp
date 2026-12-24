@@ -43,7 +43,7 @@ void ASandMonster::OnDataLoad()
     SetBBox(*GetData()->m_pvHalfSize);
     // How fast it must jump to get that high, and how fast to get far enough.
     TFLOAT fSpeed = fn_7F1E897C(2.0f * GetData()->m_fJumpHeight * GetData()->m_fJumpGravity);
-    GetPathfinding()->m_fUnk28 = fSpeed;
+    GetPathfinding()->m_fJumpSpeed = fSpeed;
     m_fJumpSpeed = GetData()->m_fAttackRange0Max / (fSpeed / GetData()->m_fJumpGravity);
     AEnemy::OnDataLoad();
 }
@@ -54,7 +54,7 @@ void ASandMonster::Create()
     m_iMouthNode = GetModelComponent()->m_pModelInstance->GetNode("locator_mouth");
     SetStunned(TFALSE);
     m_iInvulnerable = 0;
-    GetPathfinding()->m_fUnk28 = 0.0f;
+    GetPathfinding()->m_fJumpSpeed = 0.0f;
 }
 
 void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
@@ -102,9 +102,9 @@ void ASandMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
 {
     if (m_iInvulnerable || GetState() == STATE_TeleportIn || GetState() == STATE_TeleportOut)
         return;
-    if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
+    if (a_rcPacket.m_iMessage == 5 || a_rcPacket.m_iMessage == 7) {
         if (!IsStunned()) {
-            AAttackMessage *pHit = (AAttackMessage *)a_rcPacket.m_pUnk4;
+            AAttackMessage *pHit = (AAttackMessage *)a_rcPacket.m_pData;
             if (m_iNumHits > GetData()->m_iMaxHits || m_bBlocking || pHit->m_eType == 14) {
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetPosition() - pHit->m_vPosition;
@@ -475,7 +475,7 @@ void ASandMonster::HitGround(const TVector4 &a_rcPosition)
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if ((pEntity->GetFlags() & 0x8) || (pEntity->GetFlags() & 0x10)) {
             oHit.m_vDirection = a_rcPosition - pEntity->GetPosition();
-            oPacket.m_pUnk4 = &oHit;
+            oPacket.m_pData = &oHit;
             pEntity->HandleEntityIO(this, oPacket);
         }
     }

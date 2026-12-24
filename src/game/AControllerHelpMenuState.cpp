@@ -88,18 +88,18 @@ void AControllerHelpMenuState::OnInsertion()
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oMenu.AddText(pText, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pLayoutItem = m_oMenu.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_oMenu.AddText(pText, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_pLayoutItem = m_oMenu.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pLayoutItem->AddValue(apText[0], apText[1], TTRUE);
     m_pLayoutItem->AddValue(apText[2], apText[3], TTRUE);
     TINT iLayout = GetLayout();
     m_pLayoutItem->m_oValues.Choose(iLayout);
-    m_pVibrationItem = m_oMenu.AddChoice(m_awszVibration, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVibrationItem = m_oMenu.AddChoice(m_awszVibration, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pVibrationItem->AddValue(pText4, TTRUE);
     m_pVibrationItem->AddValue(pText5, TTRUE);
     TINT iVibration = GetVibrationChoice(GetVibration());
     m_pVibrationItem->m_oValues.Choose(iVibration);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk590);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oUnk590);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
@@ -129,7 +129,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     TINT iVibration = m_pVibrationItem->m_oValues.GetChosen();
     if (GetVibrationChoice(GetVibration()) != iVibration) {
         AInputDeviceHandle *pSlot = lbl_80135098->GetDeviceHandle(m_pVibrationItem->m_oValues.m_pLastController);
-        SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iUnk4);
+        SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iIndex);
     }
     if (m_oMenu.IsPressed() == 1)
         m_iChosen = m_oMenu.GetPressed();
@@ -143,8 +143,8 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
-    m_oUnk15A0.Update(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
+    m_oMenuInput.Update(a_fDeltaTime);
+    if (m_iNoBack == 0 && m_oMenuInput.IsJustDown(0) != 0) {
         m_oMenu.PlayBackSound();
         return TTRUE;
     }

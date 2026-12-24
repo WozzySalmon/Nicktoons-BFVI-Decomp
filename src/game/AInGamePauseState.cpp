@@ -47,18 +47,18 @@ void AInGamePauseState::OnInsertion()
     const TWCHAR *wszAutosave = T2Locale::ms_pSingleton->GetString(0x2A);
     const TWCHAR *wszQuit = T2Locale::ms_pSingleton->GetString(0x2D);
     const TWCHAR *wszLeave = T2Locale::ms_pSingleton->GetString(0x43);
-    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oMenu.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText)->SetEnabled(m_bBaseCamp);
-    m_oMenu.AddButton(wszAudio, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(wszControls, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText)->SetEnabled(m_bBaseCamp);
+    m_oMenu.AddButton(wszAudio, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(wszControls, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     if (!TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled)
-        m_oMenu.AddButton(wszAutosave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+        m_oMenu.AddButton(wszAutosave, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     if (m_bQuit == TTRUE)
-        m_oMenu.AddButton(wszQuit, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+        m_oMenu.AddButton(wszQuit, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     else
-        m_oMenu.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+        m_oMenu.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     m_oInput.AddMapping(6, TFALSE, -1.0f);
     m_oInput.Update(0.0f);
@@ -74,7 +74,7 @@ void AInGamePauseState::OnInsertion()
         AGameEventManager::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
-        AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+        AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
         m_oLeft.SetAnchors(3, 3);
         m_oRight.SetAnchors(0, 2);
         TFLOAT fScreenWidth, fScreenHeight;
@@ -101,7 +101,7 @@ void AInGamePauseState::OnInsertion()
 
         m_oHint.SetAnchors(1, 7);
         m_oHint.m_oTransform.SetTranslation(0.0f, pData->m_fPauseTextTop);
-        m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkAC);
+        m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnkAC);
         m_oHint.SetAlpha(0.0f);
         m_oFade.AddElement(&m_oHint);
         if (pGame->IsInBaseCamp() == TTRUE) {
@@ -229,7 +229,7 @@ void AInGamePauseState::InitBaseCampOption()
 
 void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pParent)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth;
     TFLOAT fHeight;
     a_pElement->GetDimensions(fWidth, fHeight);
@@ -246,12 +246,12 @@ void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pPare
 
 void AInGamePauseState::StartFades()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oParams;
     oParams.m_iHasStopValue = 1;
     oParams.m_fMax = 1.0f;
     oParams.m_iMode = 0;
-    oParams.m_fPeriod = pData->m_fUnk87C;
+    oParams.m_fPeriod = pData->m_fPauseFadePeriod;
     oParams.m_fMin = 0.0f;
     oParams.m_fStartValue = 0.0f;
     oParams.m_fStopValue = 1.0f;

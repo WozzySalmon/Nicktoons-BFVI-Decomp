@@ -61,7 +61,7 @@ TINT AInstanceRenderer::AddModel(const TCHAR *a_szName)
     }
     Model &rModel = m_aModels[iModel];
     rModel.m_pInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szName, 1);
-    rModel.m_pInstance->m_uiUnk5C &= ~0x1000;
+    rModel.m_pInstance->m_uiFlags &= ~0x1000;
     strcpy(rModel.m_szName, a_szName);
     rModel.m_uiMaxCount = SMALL_BUFFER_SIZE;
     rModel.m_pBuffer = AllocateBuffer(BUFFERTYPE_Small);
@@ -136,9 +136,9 @@ void AInstanceRenderer::RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuff
         pLast = a_pBuffer->m_ppTransforms[i];
         oTransform.SetTranslation(*a_pBuffer->m_ppPositions[i]);
         a_pInstance->SetMatrix(oTransform);
-        a_pInstance->m_pUnk4C->SetOpacity(a_pBuffer->m_pOpacities[i]);
+        a_pInstance->m_pSceneObject->SetOpacity(a_pBuffer->m_pOpacities[i]);
         a_pInstance->SetAmbientColour(a_pBuffer->m_pColours[i]);
-        a_pInstance->CullAndRender(a_pInstance->m_pUnk4C);
+        a_pInstance->CullAndRender(a_pInstance->m_pSceneObject);
     }
 }
 
@@ -177,7 +177,7 @@ void AInstanceRenderer::FreeBuffer(Buffer *a_pBuffer)
 
 void AInstanceRenderer::SetMaterials(TINT a_iModel)
 {
-    TModel *pModel = m_aModels[a_iModel].m_pInstance->m_pUnk4C->m_pModelInstance->m_pModel;
+    TModel *pModel = m_aModels[a_iModel].m_pInstance->m_pSceneObject->m_pModelInstance->m_pModel;
     TINT iNumLODs = pModel->m_iNumLODs;
     for (TINT i = 0; i < iNumLODs; i++) {
         TModelLOD &rLOD = pModel->m_LODs[i];

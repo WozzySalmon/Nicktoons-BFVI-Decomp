@@ -29,9 +29,9 @@ public:
     void CreateFXBreakpointComponent();
 
     AEntityModelComponent *m_pModelComponent; // 0x90
-    AEntityPoseController *m_pUnk94;                   // 0x94
-    AEntityStateComponent *m_pUnk98;                   // 0x98
-    AFXBreakpointComponent m_oUnk9C;                    // 0x9C
+    AEntityPoseController *m_pPoseController;                   // 0x94
+    AEntityStateComponent *m_pStateComponent;                   // 0x98
+    AFXBreakpointComponent m_oFXBreakpoints;                    // 0x9C
     // Set while the model still has to be shown or hidden.
     TBOOL m_bVisibilityChanged;               // 0x118
 };

@@ -94,7 +94,7 @@ void APropHint::PostCreate()
         TBOOL bHasIcon = m_iIconType != -1;
         SetHasNews(bHasIcon && pGame->GetLastDoneLevel() == pGame->GetLevelIndex(m_szLevelComplete));
     }
-    if (m_pUnk74 && pGame->IsSubQuestDone(m_pUnk74->m_pBuffer))
+    if (m_pUnlockEvent && pGame->IsSubQuestDone(m_pUnlockEvent->m_pBuffer))
         bHidden = TTRUE;
     if (bHidden == TTRUE) {
         GetCollisionObject()->m_iGroups = 0;
@@ -105,12 +105,12 @@ void APropHint::PostCreate()
 
 void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 1 && !m_bStartHidden) {
+    if (a_rcPacket.m_iMessage == 1 && !m_bStartHidden) {
         if (m_eState == HINTSTATE_Idle && IsFlagged(4)) {
             StartHint();
             m_pFlags->m_uFlags &= ~0x4000;
         }
-    } else if (a_rcPacket.m_iUnk0 == 2) {
+    } else if (a_rcPacket.m_iMessage == 2) {
         if (GetSoundData()->GetCategory(m_iVoice) != 4 && m_iText < 0) {
             // It has nothing to say.
             TriggerAllTargets(this);
@@ -118,7 +118,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
             StartHint();
             m_pFlags->m_uFlags &= ~0x4000;
         }
-    } else if (a_rcPacket.m_iUnk0 == 1 && m_bStartHidden == TTRUE && !IsFlagged(4)) {
+    } else if (a_rcPacket.m_iMessage == 1 && m_bStartHidden == TTRUE && !IsFlagged(4)) {
         GetCollisionObject()->m_iGroups = ~0xB0;
         SetVisible(TTRUE);
         SetHash(1);
@@ -141,7 +141,7 @@ void APropHint::StartHint()
     }
     AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
     m_eState = HINTSTATE_Hint;
-    if (m_pUnk74)
+    if (m_pUnlockEvent)
         DoLevelEvent();
 }
 

@@ -58,24 +58,24 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
     }
     if (!m_pCollision) {
         m_pCollision = new ACollisionObject(this, 2, -1);
-        ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pModel->m_pCollision;
         if (pMeshes) {
             ACollisionModelInstance *pMesh = new ACollisionModelInstance();
-            pMesh->Create(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
+            pMesh->Create(pMeshes, m_pModel->m_pModelInstance->m_pSceneObject);
             m_pCollision->m_pModelInstance = pMesh;
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());
         }
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
     m_pCollision->m_iGroups = -0xB1;
 }
 
 void AGreatCarapaceBack::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5) {
-        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    if (a_rcPacket.m_iMessage == 5) {
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
         if (pMessage->m_eType == 0x10)
             m_pOwner->OnPartHit(a_pCaller, m_iPart);
     }
@@ -98,7 +98,7 @@ void AGreatCarapaceBack::SetMatrix(const TMatrix44 &a_rcMatrix)
 void AGreatCarapaceBack::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
     if (m_pCollision) {
         m_pCollision->SetHalfSize(a_vHalfSize);
         m_pCollision->m_iGroups = -0xB1;

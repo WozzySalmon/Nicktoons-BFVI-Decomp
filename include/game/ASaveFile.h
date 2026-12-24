@@ -31,7 +31,7 @@ public:
 
 class ABonusLevelRecord {
 public:
-    TFLOAT m_fUnk0;
+    TFLOAT m_fBestTime;
     TINT16 m_iUnk4;
     TINT16 m_iUnk6;
     TINT m_iUnk8;
@@ -45,11 +45,11 @@ class AGameProgress {
 public:
     TINT m_iLevel;
     TINT m_iEvent;
-    TINT m_iUnk8;
-    TINT m_iUnkC;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-    TINT m_iUnk18;
+    TINT m_iLevelsDone;
+    TINT m_iEventsDone1;
+    TINT m_iEventsDone2;
+    TINT m_iSubQuestEvents1;
+    TINT m_iSubQuestEvents2;
 
     AGameProgress();
     void Clear();
@@ -63,11 +63,11 @@ public:
 
     TINT m_aaiCounts[22][2]; // 0x1C: the pickups of each type that each player has
     TUINT16 m_au16DemolitionCounts[4]; // 0xCC
-    TINT m_iUnkD4;          // 0xD4
+    TINT m_iTerrainGroup;          // 0xD4
     TUINT8 m_auiUnkD8[13];  // 0xD8
     TUINT8 m_aUnkE5[3];     // 0xE5
     ABonusLevelRecord m_aoBonusRecords[9]; // 0xE8
-    TUINT8 m_uiUnk154;      // 0x154
+    TUINT8 m_uiCostumes;      // 0x154
 
     void Reset() ;
     TBOOL IsValid() ;

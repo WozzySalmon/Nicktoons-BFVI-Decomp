@@ -248,20 +248,20 @@ inline void APropTriggerEnemyGroup::ReleaseAllEnemies()
 
 void APropTriggerEnemyGroup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 11) {
+    if (a_rcPacket.m_iMessage == 11) {
         m_bNoSpawn = TTRUE;
         m_pFlags->m_uFlags &= ~0x4000;
-    } else if (a_rcPacket.m_iUnk0 == 22) {
+    } else if (a_rcPacket.m_iMessage == 22) {
         m_pFlags->m_uFlags &= ~0x4000;
         FlagEnemyAsSuicider((AEnemy *)a_pCaller);
-    } else if (a_rcPacket.m_iUnk0 == 9) {
+    } else if (a_rcPacket.m_iMessage == 9) {
         m_pFlags->m_uFlags &= ~0x4000;
         if (m_eState != TRIGGERSTATE_Idle)
             ReleaseAllEnemies();
         m_iCurrentWave = m_iNumWaves;
         SpawnGroupAllDeadUpdate(0.0f);
         return;
-    } else if (a_rcPacket.m_iUnk0 == 10) {
+    } else if (a_rcPacket.m_iMessage == 10) {
         m_pFlags->m_uFlags &= ~0x4000;
         if (m_eState != TRIGGERSTATE_Idle)
             ReleaseAllEnemies();
@@ -270,7 +270,7 @@ void APropTriggerEnemyGroup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntit
         m_bTriggered = TFALSE;
         m_eState = TRIGGERSTATE_Idle;
         return;
-    } else if (a_rcPacket.m_iUnk0 == 3 || a_rcPacket.m_iUnk0 == 1) {
+    } else if (a_rcPacket.m_iMessage == 3 || a_rcPacket.m_iMessage == 1) {
         m_pFlags->m_uFlags &= ~0x4000;
         if (m_bNoSpawn == TTRUE)
             return;

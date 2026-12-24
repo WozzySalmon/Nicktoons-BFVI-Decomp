@@ -24,7 +24,7 @@ TClass APropCoconuke::ms_oClass("APropCoconuke", &AProp::ms_oClass, APropCoconuk
                        sizeof(APropCoconuke), 16);
 
 APropCoconuke::APropCoconuke()
-    : m_eState(State_Idle), m_bHasEffect(TFALSE), m_bActive(TFALSE), m_iSoundID(-1), m_pUnk250(TNULL)
+    : m_eState(State_Idle), m_bHasEffect(TFALSE), m_bActive(TFALSE), m_iSoundID(-1), m_pUsePrompt(TNULL)
 {
 }
 
@@ -54,7 +54,7 @@ void APropCoconuke::PostCreate()
 {
     AProp::PostCreate();
     m_pPickupable = new APickupableComponent(this, m_iDamage, m_iRecoil, m_fDamageRadius);
-    m_iUnk60 = 0;
+    m_iCollisionMask = 0;
     GetCollisionObject()->m_iGroups = 0;
     SetVisible(TFALSE);
     SetHash(0);
@@ -137,7 +137,7 @@ void APropCoconuke::Drop(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOA
     SetVisible(TTRUE);
     SetHash(1);
     m_vVelocity = a_rcDir;
-    m_iUnk60 = 0;
+    m_iCollisionMask = 0;
     GetCollisionObject()->m_iGroups = 0;
     m_bActive = TTRUE;
     m_fGroundY = a_fTime;
@@ -147,13 +147,13 @@ void APropCoconuke::Drop(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOA
 void APropCoconuke::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
-        if (m_pUnk250 == TNULL) {
-            m_pUnk250 = lbl_80135250->AddPicture(0);
-            m_pUnk250->m_pOwner = this;
+        if (m_pUsePrompt == TNULL) {
+            m_pUsePrompt = lbl_80135250->AddPicture(0);
+            m_pUsePrompt->m_pOwner = this;
         }
-    } else if (m_pUnk250 != TNULL) {
-        lbl_80135250->RemovePicture(m_pUnk250);
-        m_pUnk250 = TNULL;
+    } else if (m_pUsePrompt != TNULL) {
+        lbl_80135250->RemovePicture(m_pUsePrompt);
+        m_pUsePrompt = TNULL;
     }
 }
 

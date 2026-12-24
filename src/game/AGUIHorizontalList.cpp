@@ -78,12 +78,12 @@ void AGUIHorizontalList::UpdateInput(TFLOAT a_fDeltaTime)
 {
     AInputHelperResult oPrevious = m_oInput.IsJustDownWithResult(4);
     AInputHelperResult oNext = m_oInput.IsJustDownWithResult(5);
-    if (oPrevious.m_iUnk0 == TTRUE) {
-        m_pLastController = oPrevious.m_oController.m_pUnk0;
+    if (oPrevious.m_iPressed == TTRUE) {
+        m_pLastController = oPrevious.m_oController.m_pDevice;
         ChoosePrevious();
     }
-    if (oNext.m_iUnk0 == TTRUE) {
-        m_pLastController = oNext.m_oController.m_pUnk0;
+    if (oNext.m_iPressed == TTRUE) {
+        m_pLastController = oNext.m_oController.m_pDevice;
         ChooseNext(TTRUE);
     }
 }

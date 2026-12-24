@@ -44,7 +44,7 @@ void ACostumePrice::Init()
 
 void ACostumePrice::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TStringManager::String16Format(m_awCount, 5, TS16_LITERAL("\000%\000d\000"), a_iCount);
     m_oCount.ShowText(m_awCount, TTRUE);
     SetElementScale(&m_oCount, pData->m_fTrophyNumberScale);
@@ -65,7 +65,7 @@ void ACostumePrice::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
 void ACostumePrice::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
@@ -127,7 +127,7 @@ void ATrophyCostumes::Init()
     m_oInput.AddMapping(1, TFALSE, -1.0f);
     m_oText.SetAnchors(1, 1);
     m_oPrice.SetAnchors(1, 1);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oText.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
     m_oPrice.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
     SetElementScale(&m_oText, pData->m_fTrophyTextScale);
@@ -255,13 +255,13 @@ void ATrophyCostumes::PlayMoveSound()
 
 TFLOAT ATrophyCostumes::GetAngle(TINT a_iTrophy)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aCostumeTrophies;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pData->m_aCostumeTrophies;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void ATrophyCostumes::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aCostumeTrophies;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pData->m_aCostumeTrophies;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }

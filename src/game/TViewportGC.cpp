@@ -41,7 +41,7 @@ void TViewport::ChangeSKU(ChangeEvent *a_pEvent)
 
 void TViewport::BeginSKU()
 {
-    if (m_aUnk14 != TTRUE)
+    if (m_bDefaultBeginRender != TTRUE)
         return;
 
     const TVideoState::Mode &rcMode = lbl_800AD4F0.m_oMode;
@@ -82,7 +82,7 @@ void TViewport::BeginSKU()
     fn_8003EE0C(iX, iY, iWidth, iHeight);
 
     TINT iClear = (m_bAllowBackgroundClear == TTRUE);
-    if (m_aUnk10 == TTRUE)
+    if (m_bAllowDepthClear == TTRUE)
         iClear |= 2;
 
     fn_8003E6EC(1);
@@ -112,7 +112,7 @@ void TViewport::BeginSKU()
 
     fn_8003BAF4(0);
     fn_8003E6C0((TUINT8)m_bAllowBackgroundClear);
-    fn_8003E718(1, 7, (TUINT8)m_aUnk10);
+    fn_8003E718(1, 7, (TUINT8)m_bAllowDepthClear);
     fn_8003E0A0(7, 0x80, 1, 0, 0);
     fn_8003C96C(0, 0, 0, 1, 1, 0, 2);
     fn_8003C96C(2, 0, 1, 1, 0, 0, 2);

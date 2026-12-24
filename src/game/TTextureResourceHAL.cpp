@@ -37,10 +37,10 @@ TTextureResourceHAL::~TTextureResourceHAL()
     if (!(m_uiFlags & 0x08000000)) {
         if (m_pData)
             TFree(m_pData);
-        if (m_pUnk64)
-            TFree(m_pUnk64);
-        if (m_pUnk68)
-            TFree(m_pUnk68);
+        if (m_pPalette1)
+            TFree(m_pPalette1);
+        if (m_pPalette2)
+            TFree(m_pPalette2);
     }
 }
 
@@ -51,15 +51,15 @@ void TTextureResourceHAL::Delete()
 
 void TTextureResourceHAL::SetWrap(TUINT a_ui0, TUINT a_ui1)
 {
-    m_uiUnk78 = a_ui0;
-    m_uiUnk7C = a_ui1;
+    m_uiWrapS = a_ui0;
+    m_uiWrapT = a_ui1;
     InitTexObjects();
 }
 
 void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
 {
-    m_uiUnk84 = a_ui0;
-    m_uiUnk88 = a_ui1;
+    m_uiMagFilter = a_ui0;
+    m_uiMinFilter = a_ui1;
     InitTexObjects();
 }
 
@@ -68,14 +68,14 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
 {
     m_iPaletteFormat = a_ui1;
     m_pData = TNULL;
-    m_uiUnk60 = 0;
-    m_pUnk64 = TNULL;
-    m_pUnk68 = TNULL;
-    m_uiUnk6C = 0;
+    m_uiTlut = 0;
+    m_pPalette1 = TNULL;
+    m_pPalette2 = TNULL;
+    m_uiPaletteEntries = 0;
     m_iFormat = a_ui0;
-    m_uiUnk78 = 1;
-    m_uiUnk7C = 1;
-    m_uiUnk80 = 0;
+    m_uiWrapS = 1;
+    m_uiWrapT = 1;
+    m_uiMaxAniso = 0;
     if ((TUINT)(a_ui0 - 8) <= 2U)
         a_ui4 |= 0x20000000;
     if (a_ui5 != 0 && a_ui0 != 14)
@@ -83,15 +83,15 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
     m_uiFlags = a_ui4 | 0x80000000;
     m_auiSize98[0] = (TUINT16)a_ui2;
     m_auiSize98[1] = (TUINT16)a_ui3;
-    m_uiUnk9C = a_ui5;
-    m_uiUnk84 = 1;
-    m_uiUnk88 = a_ui5 != 0 ? 3 : 1;
-    m_fUnk8C = 0.0f;
-    m_fUnk90 = (TFLOAT)(a_ui5 + 1);
-    m_fUnk94 = 0.0f;
+    m_uiNumMipLevels = a_ui5;
+    m_uiMagFilter = 1;
+    m_uiMinFilter = a_ui5 != 0 ? 3 : 1;
+    m_fMinLOD = 0.0f;
+    m_fMaxLOD = (TFLOAT)(a_ui5 + 1);
+    m_fLODBias = 0.0f;
     if (a_ui4 & 0x20) {
-        m_uiUnk78 = 0;
-        m_uiUnk7C = 0;
+        m_uiWrapS = 0;
+        m_uiWrapT = 0;
     }
 
     TUINT uiBytes = GetBitsPerTexel(a_ui0);
@@ -120,12 +120,12 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
         m_pData = (TUINT8 *)a_pData;
         m_uiFlags |= 0x08000000;
         if (m_uiFlags & 0x20000000) {
-            m_pUnk64 = a_pUnk0;
-            m_pUnk68 = a_pUnk1;
+            m_pPalette1 = a_pUnk0;
+            m_pPalette2 = a_pUnk1;
             switch ((TINT)m_iFormat) {
-                case 8: m_uiUnk6C = 0x10; break;
-                case 9: m_uiUnk6C = 0x100; break;
-                case 10: m_uiUnk6C = 0x4000; break;
+                case 8: m_uiPaletteEntries = 0x10; break;
+                case 9: m_uiPaletteEntries = 0x100; break;
+                case 10: m_uiPaletteEntries = 0x4000; break;
             }
         }
         fn_80013F34(m_pData, m_uiSize);
@@ -140,23 +140,23 @@ void TTextureResourceHAL::InitTexObjects()
 {
     TUINT32 uiFlags = m_uiFlags;
     if (!(uiFlags & 0x20000000)) {
-        fn_8003CCA4(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iFormat, m_uiUnk78,
-                    m_uiUnk7C, (uiFlags >> 28) & 1);
+        fn_8003CCA4(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iFormat, m_uiWrapS,
+                    m_uiWrapT, (uiFlags >> 28) & 1);
     } else if (uiFlags & 0x10) {
-        fn_8003D28C(m_aObj48, m_pUnk64, 0, m_uiUnk6C);
-        fn_8003D28C(m_aObj54, m_pUnk68, 0, m_uiUnk6C);
-        fn_8003CEF0(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiUnk78, m_uiUnk7C,
+        fn_8003D28C(m_aObj48, m_pPalette1, 0, m_uiPaletteEntries);
+        fn_8003D28C(m_aObj54, m_pPalette2, 0, m_uiPaletteEntries);
+        fn_8003CEF0(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT,
                     0, 0);
-        fn_8003CEF0(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiUnk78, m_uiUnk7C,
+        fn_8003CEF0(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT,
                     0, 1);
     } else {
-        fn_8003CEF0(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iFormat, m_uiUnk78,
-                    m_uiUnk7C, (uiFlags >> 28) & 1, m_uiUnk60);
-        fn_8003D28C(m_aObj48, m_pUnk64, m_iPaletteFormat, m_uiUnk6C);
+        fn_8003CEF0(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iFormat, m_uiWrapS,
+                    m_uiWrapT, (uiFlags >> 28) & 1, m_uiTlut);
+        fn_8003D28C(m_aObj48, m_pPalette1, m_iPaletteFormat, m_uiPaletteEntries);
     }
     TUINT32 uiFlags2 = m_uiFlags;
-    fn_8003CF38(this, m_uiUnk88, m_uiUnk84, m_fUnk8C, m_fUnk90, m_fUnk94, uiFlags2 & 1,
-                (uiFlags2 >> 1) & 1, m_uiUnk80);
+    fn_8003CF38(this, m_uiMinFilter, m_uiMagFilter, m_fMinLOD, m_fMaxLOD, m_fLODBias, uiFlags2 & 1,
+                (uiFlags2 >> 1) & 1, m_uiMaxAniso);
 }
 
 TUINT TTextureResourceHAL::GetBitsPerTexel(TINT a_iFormat) const
@@ -198,10 +198,10 @@ TINT TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
     TUINT32 uiFlags = m_uiFlags;
     if (uiFlags & 0x20000000) {
         if (uiFlags & 0x10) {
-            fn_8003D2C4(m_aObj48, m_uiUnk60);
+            fn_8003D2C4(m_aObj48, m_uiTlut);
             fn_8003D2C4(m_aObj54, 1);
         } else {
-            fn_8003D2C4(m_aObj48, m_uiUnk60);
+            fn_8003D2C4(m_aObj48, m_uiTlut);
         }
     }
     if (m_uiFlags & 0x10) {
@@ -217,15 +217,15 @@ TINT TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
 
 void TTextureResourceHAL::BindDual(TINT a_iUnk0)
 {
-    if ((TINT8)a_iUnk0 != (TINT)m_uiUnk60) {
-        m_uiUnk60 = (TINT8)a_iUnk0;
-        fn_8003CEF0(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiUnk78, m_uiUnk7C, 0,
+    if ((TINT8)a_iUnk0 != (TINT)m_uiTlut) {
+        m_uiTlut = (TINT8)a_iUnk0;
+        fn_8003CEF0(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0,
                     (TINT8)a_iUnk0);
-        fn_8003CEF0(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiUnk78, m_uiUnk7C, 0,
-                    m_uiUnk60 + 1);
+        fn_8003CEF0(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0,
+                    m_uiTlut + 1);
     }
-    fn_8003D2C4(m_aObj48, m_uiUnk60);
-    fn_8003D2C4(m_aObj54, m_uiUnk60 + 1);
+    fn_8003D2C4(m_aObj48, m_uiTlut);
+    fn_8003D2C4(m_aObj54, m_uiTlut + 1);
     fn_8003D238(this, a_iUnk0);
     fn_8003D238(m_aObj20, a_iUnk0 + 1);
 }
@@ -233,7 +233,7 @@ void TTextureResourceHAL::BindDual(TINT a_iUnk0)
 void TTextureResourceHAL::BindToMap(TINT a_iUnk0)
 {
     if (m_uiFlags & 0x20000000)
-        fn_8003D2C4(m_aObj48, m_uiUnk60);
+        fn_8003D2C4(m_aObj48, m_uiTlut);
     fn_8003D238(this, a_iUnk0);
 }
 
@@ -275,7 +275,7 @@ void TTextureResourceHAL::GenerateMipmaps()
     TUINT32 uiDst = uiSrc + ((((TINT)(m_auiSize98[0] * m_auiSize98[1] * uiBytes) >> 3) + 0x1F) & ~0x1F);
     TINT uiLevel = 0;
 
-    while (uiLevel < (TINT)m_uiUnk9C) {
+    while (uiLevel < (TINT)m_uiNumMipLevels) {
         uiW >>= 1;
         uiH >>= 1;
         TINT uiDstPos = 0;
@@ -352,7 +352,7 @@ void TTextureResourceHAL::Tile4Bit()
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
 
-    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiNumMipLevels + 1; iLevel++) {
         for (TUINT uiRow = 0; uiRow < uiH; uiRow += 8) {
             TUtil::MemCopy(aLocal, pSrcBase + ((uiW * uiRow) >> 1), (uiW * 8) >> 1);
             for (TUINT uiX = 0; uiX < uiW; uiX += 8) {
@@ -382,7 +382,7 @@ void TTextureResourceHAL::Tile8Bit()
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
 
-    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiNumMipLevels + 1; iLevel++) {
         for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow, uiW * 4);
             for (TUINT uiX = 0; uiX < uiW; uiX += 8) {
@@ -420,7 +420,7 @@ void TTextureResourceHAL::Tile16Bit()
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
 
-    for (iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+    for (iLevel = 0; iLevel < (TINT)m_uiNumMipLevels + 1; iLevel++) {
         for (uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow * 2, uiW * 8);
             for (uiX = 0; uiX < uiW; uiX += 4) {
@@ -449,7 +449,7 @@ void TTextureResourceHAL::Tile32Bit()
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
 
-    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiNumMipLevels + 1; iLevel++) {
         for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow * 4, uiW * 0x10);
             for (TUINT uiX = 0; uiX < uiW; uiX += 4) {
@@ -497,10 +497,10 @@ void TTextureResourceHAL::Unlock()
 TTextureFactoryHAL::TTextureFactoryHAL()
 {
     lbl_80135748 = this;
-    m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    m_pUnk08 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    TUINT16 *p0 = (TUINT16 *)m_pUnk04->Lock();
-    TUINT16 *p1 = (TUINT16 *)m_pUnk08->Lock();
+    m_pWhite = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pChecker = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    TUINT16 *p0 = (TUINT16 *)m_pWhite->Lock();
+    TUINT16 *p1 = (TUINT16 *)m_pChecker->Lock();
     TUINT16 uiColor0 = 0xFFFF;
     TUINT16 uiColor1 = 0xF81F;
     TUINT16 uiColor2 = 0x4008;
@@ -515,10 +515,10 @@ TTextureFactoryHAL::TTextureFactoryHAL()
             p1++;
         }
     }
-    m_pUnk04->Unlock();
-    m_pUnk08->Unlock();
-    m_pUnk08->SetFilter(0, 0);
-    m_pUnk04->SetFilter(0, 0);
+    m_pWhite->Unlock();
+    m_pChecker->Unlock();
+    m_pChecker->SetFilter(0, 0);
+    m_pWhite->SetFilter(0, 0);
 }
 
 TTextureFactoryHAL::~TTextureFactoryHAL()

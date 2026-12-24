@@ -60,7 +60,7 @@ void AAmbientLight::ProcessParams(AEntityParams *a_pProperties)
 void AAmbientLight::LightEntity(ABaseEntity *a_pEntity)
 {
     const TVector4 &rcPosition = a_pEntity->m_oMatrix.GetTranslation();
-    TFLOAT fRadiusSq = m_fUnk68 * m_fUnk68;
+    TFLOAT fRadiusSq = m_fEntityRadius * m_fEntityRadius;
     AModelInstance *pModel = a_pEntity->GetModelComponent()->m_pModelInstance;
     TFLOAT fDistanceSq = TVector4::DistanceSq(m_oMatrix.GetTranslation(), rcPosition);
     if (fDistanceSq > fRadiusSq) {
@@ -79,7 +79,7 @@ void AAmbientLight::LightEntity(ABaseEntity *a_pEntity)
 // The light's colour at a_fDistance, mixed with the world's ambient light.
 void AAmbientLight::GetColour(const TVector4 &a_rcPosition, TFLOAT a_fDistance, TUINT8 &a_ruiR, TUINT8 &a_ruiG, TUINT8 &a_ruiB)
 {
-    TFLOAT fFade = powf(a_fDistance / m_fUnk68, 4.0f);
+    TFLOAT fFade = powf(a_fDistance / m_fEntityRadius, 4.0f);
     TMath::Clip(fFade, 0.0f, 1.0f);
     TFLOAT fR;
     TFLOAT fG;

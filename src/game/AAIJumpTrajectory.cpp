@@ -38,7 +38,7 @@ AAIJumpTrajectory::AAIJumpTrajectory()
     m_fCreateTotalTime = 0.0f;
     m_fTimeScale = 1.0f;
     m_bActive = TFALSE;
-    m_bUnk50 = TFALSE;
+    m_bIgnoreClimbable = TFALSE;
     m_oTrajectory.Reset();
 }
 
@@ -194,7 +194,7 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
     // The start has to be on the ground.
     AGndMotorComponent *pMotor = GetPathfinding(m_pOwner)->GetMotor();
     if (!m_pOwner->GetPosition().IsEqual(a_vStart) || !pMotor->IsOnGround(g_fOnGroundTime)) {
-        if (!IsValidPosition(a_vStart, m_pOwner->m_fUnk68 * 1.1917535f))
+        if (!IsValidPosition(a_vStart, m_pOwner->m_fEntityRadius * 1.1917535f))
             return TFALSE;
     }
 
@@ -202,7 +202,7 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
         return TFALSE;
 
     TFLOAT fSpeed = pMotor->m_fSpeed;
-    TFLOAT fJumpSpeed = GetPathfinding(m_pOwner)->m_fUnk28;
+    TFLOAT fJumpSpeed = GetPathfinding(m_pOwner)->m_fJumpSpeed;
     TFLOAT fGravity = TMath::Abs(pMotor->GetGravity());
 
     m_oTrajectory.m_vAcceleration.x = 0.0f;
@@ -319,7 +319,7 @@ TBOOL AAIJumpTrajectory::CheckJumpCollision(TFLOAT a_fTime)
 
     ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideAABB(
         vPosition, m_pOwner->GetCollisionObject()->GetHalfSize(), m_pOwner->GetCollisionObject(), TNULL, 2, m_pOwner->GetCollisionMask(), 0x27);
-    if (pHit != TNULL && (!m_bUnk50 || !IsClimbable(pHit->m_pOwner))) {
+    if (pHit != TNULL && (!m_bIgnoreClimbable || !IsClimbable(pHit->m_pOwner))) {
         m_bActive = TFALSE;
         return m_fTime > m_oTrajectory.m_fTotalTime * 0.98f;
     }
@@ -415,7 +415,7 @@ void AAIJumpTrajectory::CollectHits(ACollisionHitPool *a_pHits, ABaseEntity *a_p
         iFlags |= 2;
 
     ACollisionManager2BoxQuery oQuery;
-    oQuery.m_pUnk40 = TNULL;
+    oQuery.m_pFilter = TNULL;
     oQuery.m_iUnk00 = 2;
     oQuery.m_vCentre = vCentre;
     oQuery.m_vExtents = vExtents;

@@ -106,8 +106,8 @@ void ATriggerUtil::Unk7F0CBC24(ABaseEntity *a_pEntity)
     while (it != itEnd) {
         if (it->m_pEntity) {
             AEntityIOPacket oPacket;
-            oPacket.m_iUnk0 = 10;
-            oPacket.m_pUnk4 = TNULL;
+            oPacket.m_iMessage = 10;
+            oPacket.m_pData = TNULL;
             it->m_pEntity->HandleEntityIO(a_pEntity, oPacket);
         }
         it++;

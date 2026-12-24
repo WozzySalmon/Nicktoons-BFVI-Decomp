@@ -76,7 +76,7 @@ public:
     TUINT GetFlags() const TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
     void AddFlags(TUINT a_uiFlags) TSTRIPPED;
-    // Whether it waits for an event (m_pUnk74).
+    // Whether it waits for an event (m_pUnlockEvent).
     TBOOL HasUnlockEvent() const TSTRIPPED;
     // What its collision queries look for.
     TINT GetCollisionMask() const TSTRIPPED;
@@ -108,13 +108,13 @@ public:
     TINT16 m_iEntityID; // the ID
     TMatrix44 m_oMatrix;
     TVector4 m_oVec50;
-    TINT m_iUnk60;
+    TINT m_iCollisionMask;
     TUINT m_uiSearch; // 0x64: the last search of the grid that found it
-    TFLOAT m_fUnk68;
+    TFLOAT m_fEntityRadius;
     TFLOAT m_fStateTime; // how long it has been in the state
     AEntityFlags *m_pFlags;
     // The event that must have happened before it can be used.
-    TString8 *m_pUnk74;
+    TString8 *m_pUnlockEvent;
     AEntityTypeData *m_pTypeData; // its type
     AEntityHashRef *m_pGridItems; // the first of its places in the grid
     AEntityOctree::Cube *m_pOctreeCube; // where it is in the octree
@@ -128,9 +128,9 @@ inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
 inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
 inline void ABaseEntity::AddFlags(TUINT a_uiFlags) { *(TUINT *)m_pFlags |= a_uiFlags; }
-inline TBOOL ABaseEntity::HasUnlockEvent() const { return m_pUnk74 != TNULL; }
-inline void *ABaseEntity::GetTypeData() const { return m_pTypeData->m_pUnk14; }
-inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
+inline TBOOL ABaseEntity::HasUnlockEvent() const { return m_pUnlockEvent != TNULL; }
+inline void *ABaseEntity::GetTypeData() const { return m_pTypeData->m_pMain; }
+inline TINT ABaseEntity::GetCollisionMask() const { return m_iCollisionMask; }
 inline void ABaseEntity::SetLOD(TINT a_iLOD)
 {
     if ((GetFlags() & 0xE00) != a_iLOD)

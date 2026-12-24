@@ -50,12 +50,12 @@ public:
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    ALoadingText m_oUnk2C;   // 0x2c
+    ALoadingText m_oLoadingText;   // 0x2c
     TINT m_iAction;          // 0x3a8
     AGameEventManager::Event *m_pEvent; // 0x3ac
-    AEnterLevelAction m_oUnk3B0;  // 0x3b0
-    ALoadNextLevelAction m_oUnk3F4;  // 0x3f4
-    TINT m_iUnk3FC;          // 0x3fc
+    AEnterLevelAction m_oEnterLevel;  // 0x3b0
+    ALoadNextLevelAction m_oLoadNextLevel;  // 0x3f4
+    TINT m_iOldRenderMask;          // 0x3fc
 };
 
 #endif

@@ -52,10 +52,10 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 
 void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    TINT iType = a_rPacket.m_iUnk0;
+    TINT iType = a_rPacket.m_iMessage;
     if (iType == 2) {
         if (m_iUnk140 == 0 || m_iUnk144 == 0) {
-            TBOOL bHasModel = (m_pUnk74 != TNULL);
+            TBOOL bHasModel = (m_pUnlockEvent != TNULL);
             if (bHasModel) {
                 DoLevelEvent();
             } else {

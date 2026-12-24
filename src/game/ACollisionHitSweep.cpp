@@ -158,7 +158,7 @@ ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVect
                 fDistance = a_rfDistance;
                 if (TCollision::AABBSweptvsAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, pItems[j].m_vCenter, pItems[j].m_vHalfSize, a_rvNormal, fDistance)) {
                     pHit = TNULL;
-                    pObject = (ACollisionObject *)rHits.AtUnsafe(i)->m_iUnk00;
+                    pObject = (ACollisionObject *)rHits.AtUnsafe(i)->m_iObject;
                     a_rvNormal = TVector4::VEC_ZERO;
                     a_rfDistance = fDistance;
                 }
@@ -184,7 +184,7 @@ ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVect
                         if (bHit && fDistance <= a_rfDistance && fDot < fBest) {
                             fBest = fDot;
                             pHit = pTriangle;
-                            pObject = (ACollisionObject *)rHits.AtUnsafe(i)->m_iUnk00;
+                            pObject = (ACollisionObject *)rHits.AtUnsafe(i)->m_iObject;
                             a_rvNormal = pItems[j].m_vCenter;
                             a_rfDistance = fDistance;
                         }

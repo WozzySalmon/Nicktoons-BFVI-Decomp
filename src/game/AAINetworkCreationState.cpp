@@ -126,7 +126,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new Button(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oEditorButtonText);
+        m_apButtons[i] = new Button(&AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oEditorButtonText);
         m_apButtons[i]->SetEnabled(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((Button::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);

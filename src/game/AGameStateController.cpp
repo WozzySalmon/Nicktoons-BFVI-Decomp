@@ -51,7 +51,7 @@ void AGameStateController::Create()
     m_pFade->SetColour(0xFF);
     m_pFade->SetVisible(TFALSE);
     m_pFade->SetAlpha(fAlpha);
-    m_pFade->SetUnk50(0x1D);
+    m_pFade->SetGroups(0x1D);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pFade);
 
     TFLOAT fOffset = (fHeight - AGUIManager::ms_pSingleton->GetSafeArea()->GetHeight()) * 0.5f;
@@ -62,7 +62,7 @@ void AGameStateController::Create()
     m_pTopBar->SetColour(0xFF);
     m_pTopBar->SetTransform(0.0f, -fOffset, 0.0f);
     m_pTopBar->SetVisible(TFALSE);
-    m_pTopBar->SetUnk50(0x1D);
+    m_pTopBar->SetGroups(0x1D);
 
     m_fBottomBarHeight = fHeight * 0.16517858f;
     m_pBottomBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
@@ -71,7 +71,7 @@ void AGameStateController::Create()
     m_pBottomBar->SetColour(0xFF);
     m_pBottomBar->SetTransform(0.0f, fOffset, 0.0f);
     m_pBottomBar->SetVisible(TFALSE);
-    m_pBottomBar->SetUnk50(0x1D);
+    m_pBottomBar->SetGroups(0x1D);
 
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pTopBar);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pBottomBar);
@@ -82,7 +82,7 @@ void AGameStateController::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
     if (GetCurrentState()->OnUpdate(a_fDeltaTime) == TTRUE) {
-        if (!(IsCreated(lbl_801352EC) && lbl_801352EC->IsUnkC45C() && (lbl_801352EC->HasAnyLODsLoading() || lbl_801352EC->HasAnyLODsQueued())))
+        if (!(IsCreated(lbl_801352EC) && lbl_801352EC->HasVIS() && (lbl_801352EC->HasAnyLODsLoading() || lbl_801352EC->HasAnyLODsQueued())))
             GetCurrentState()->RemoveSelf();
     }
     UpdateFade(a_fDeltaTime);
@@ -103,23 +103,23 @@ void AGameStateController::PushState(AGameState *a_pState)
 {
     m_bPushing = TTRUE;
     if (!m_vStates.IsEmpty()) {
-        if (!(m_vStates.Back()->m_bUnk28 & AGameState::FLAG_Suspended)) {
+        if (!(m_vStates.Back()->m_uiStateFlags & AGameState::FLAG_Suspended)) {
             m_vStates.Back()->OnSuspend();
-            m_vStates.Back()->m_bUnk28 |= AGameState::FLAG_Suspended;
+            m_vStates.Back()->m_uiStateFlags |= AGameState::FLAG_Suspended;
         }
-        if (m_vStates.Back()->m_bUnk28 & AGameState::FLAG_Active) {
+        if (m_vStates.Back()->m_uiStateFlags & AGameState::FLAG_Active) {
             m_vStates.Back()->OnDeactivate();
-            m_vStates.Back()->m_bUnk28 &= ~AGameState::FLAG_Active;
+            m_vStates.Back()->m_uiStateFlags &= ~AGameState::FLAG_Active;
         }
     }
     m_vStates.PushBack(a_pState);
-    if (!(a_pState->m_bUnk28 & AGameState::FLAG_Inserted)) {
+    if (!(a_pState->m_uiStateFlags & AGameState::FLAG_Inserted)) {
         a_pState->OnInsertion();
-        a_pState->m_bUnk28 |= AGameState::FLAG_Inserted;
+        a_pState->m_uiStateFlags |= AGameState::FLAG_Inserted;
     }
-    if ((a_pState->m_bUnk28 & AGameState::FLAG_Active) == 0) {
+    if ((a_pState->m_uiStateFlags & AGameState::FLAG_Active) == 0) {
         a_pState->OnActivate();
-        a_pState->m_bUnk28 |= AGameState::FLAG_Active;
+        a_pState->m_uiStateFlags |= AGameState::FLAG_Active;
     }
     m_bPushing = TFALSE;
 }
@@ -141,13 +141,13 @@ void AGameStateController::PopState(AGameState *a_pState)
     if (m_vStates.Size() == 1) {
         g_oTheApp.TApplication::Destroy();
     } else {
-        if (m_vStates.Back()->m_bUnk28 & AGameState::FLAG_Suspended) {
+        if (m_vStates.Back()->m_uiStateFlags & AGameState::FLAG_Suspended) {
             m_vStates.Back()->OnResume(pState);
-            m_vStates.Back()->m_bUnk28 &= ~AGameState::FLAG_Suspended;
+            m_vStates.Back()->m_uiStateFlags &= ~AGameState::FLAG_Suspended;
         }
-        if ((m_vStates.Back()->m_bUnk28 & AGameState::FLAG_Active) == 0) {
+        if ((m_vStates.Back()->m_uiStateFlags & AGameState::FLAG_Active) == 0) {
             m_vStates.Back()->OnActivate();
-            m_vStates.Back()->m_bUnk28 |= AGameState::FLAG_Active;
+            m_vStates.Back()->m_uiStateFlags |= AGameState::FLAG_Active;
         }
     }
     delete pState;

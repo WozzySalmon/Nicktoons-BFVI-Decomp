@@ -72,8 +72,8 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
-    m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID("ANIM_Lever_IDLE");
-    m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID("ANIM_Lever_PULL");
+    m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimID("ANIM_Lever_IDLE");
+    m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimID("ANIM_Lever_PULL");
     AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
@@ -96,7 +96,7 @@ void APropLever::Pull()
 
 void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
 {
-    switch (a_rPacket.m_iUnk0) {
+    switch (a_rPacket.m_iMessage) {
     case 1:
         if (!m_bPulling) {
             m_iPulls++;
@@ -112,8 +112,8 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
             oPlace.m_avUnk[1] = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
             oPlace.m_avUnk[0] = GetPosition() - oPlace.m_avUnk[1] * ((Data *)GetTypeData())->m_fDistance;
             AEntityIOPacket oPacket;
-            oPacket.m_iUnk0 = 0x13;
-            oPacket.m_pUnk4 = &oPlace;
+            oPacket.m_iMessage = 0x13;
+            oPacket.m_pData = &oPlace;
             a_pCaller->HandleEntityIO(this, oPacket);
         }
         break;

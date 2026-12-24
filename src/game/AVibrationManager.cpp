@@ -83,7 +83,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
                 rRequest.Reset();
         }
         if (rRequest.m_fTime == rRequest.m_fLength) {
-            TINT iController = rRequest.m_pController->m_iUnk4;
+            TINT iController = rRequest.m_pController->m_iIndex;
             if (iController != 4 && CheckHigherPriority(aiPriorities[iController], rRequest.m_iPriority) == TTRUE) {
                 aiRequests[iController] = j;
                 aiPriorities[iController] = rRequest.m_iPriority;
@@ -109,7 +109,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
             TINT iRequest = aiRequests[k];
             if (iRequest == -1)
                 continue;
-            TInputGCDeviceController *pController = (TInputGCDeviceController *)pInput->GetControllerHandle(k)->m_pUnk0;
+            TInputGCDeviceController *pController = (TInputGCDeviceController *)pInput->GetControllerHandle(k)->m_pDevice;
             if (!pController || pController != GetMotor(pController)->m_pController)
                 continue;
             TVibrator *pMotor = GetMotor(pController);

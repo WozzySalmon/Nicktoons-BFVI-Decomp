@@ -19,7 +19,7 @@ void AT2TextureNode::Load(void *a_pDescription)
 void AT2TextureNode::Share(ATexture *a_pTexture)
 {
     strcpy(m_szName, a_pTexture->m_oName.m_pBuffer);
-    m_pLoaded = &a_pTexture->m_oUnk00;
+    m_pLoaded = &a_pTexture->m_oData;
     m_pTexture = m_pLoaded->m_pTexture;
     m_bShared = TTRUE;
 }
@@ -40,7 +40,7 @@ void AT2TextureNode::Unload()
 void AT2TextureNode::Print()
 {
     TDebug_FinalPrintf("Texture [%s]\n", m_szName);
-    TDebug_FinalPrintf("\tSize (%d, %d)\n", m_pTexture->m_uiUnk6C, m_pTexture->m_iFormat);
+    TDebug_FinalPrintf("\tSize (%d, %d)\n", m_pTexture->m_uiPaletteEntries, m_pTexture->m_iFormat);
     switch (m_pTexture->m_uiFlags) {
     case 0:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_RGB565'\n");

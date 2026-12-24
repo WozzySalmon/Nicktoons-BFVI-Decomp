@@ -145,7 +145,7 @@ void APropTurret::UpdateState(TFLOAT a_fDeltaTime)
             TFLOAT fTime = GetTimeInState();
             if (fTime > 1.0f) {
                 TFLOAT fOpacity = 1.0f - (fTime - 1.0f) / (GetAnimationLength() - 1.0f);
-                GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fOpacity);
+                GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(fOpacity);
             }
             if (m_fDeathFlyDelay != -1.0f && m_fDeathYVelocity != -1.0f && fTime > m_fDeathFlyDelay) {
                 TVector4 vPosition = m_oMatrix.GetTranslation();
@@ -268,7 +268,7 @@ void APropTurret::Shoot(const TVector4 &a_rcPosition)
         // At the side of the target that is closer.
         TVector4 vToTurret = GetPosition() - m_vTarget;
         vToTurret.NormaliseXZ();
-        vToTurret.Multiply(m_pTarget->m_fUnk68);
+        vToTurret.Multiply(m_pTarget->m_fEntityRadius);
         vToTurret.y += m_pTarget->GetHalfSize().y;
         m_vTarget += vToTurret;
     }
@@ -296,7 +296,7 @@ void APropTurret::Shoot(const TVector4 &a_rcPosition)
 
 void APropTurret::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5)
+    if (a_rcPacket.m_iMessage == 5)
         SetState(STATE_Destroyed);
 }
 
@@ -399,7 +399,7 @@ void APropTurret::Turn(TFLOAT a_fDeltaTime)
 
 void APropTurret::PlayTurnAnimation(TFLOAT a_fAngle, const ACharEntity::TurnSettings &a_rcSettings)
 {
-    TModelAnimInterface *pAnim = GetModelComponent()->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     if (a_fAngle < 0.0f && a_fAngle < -a_rcSettings.m_fMinAngle) {
         if (!pAnim->GetAnimation(m_iTurnLeftAnim))
             pAnim->AddAnim(m_iTurnLeftAnim, 0.15f, 1.0f, 1.0f);
@@ -422,7 +422,7 @@ void APropTurret::UpdateDirection()
 
 TFLOAT APropTurret::GetAnimationLength()
 {
-    return GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnims[m_iState]);
+    return GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimationLength(m_aiAnims[m_iState]);
 }
 
 void APropTurret::SetVisible(TBOOL a_bVisible)
@@ -444,7 +444,7 @@ void APropTurret::Reset()
     m_vTarget = TVector4::VEC_ZERO;
     SetHash(1);
     SetVisible(TTRUE);
-    GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
+    GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(1.0f);
     if (m_pBase) {
         m_pBase->SetHash(1);
         m_pBase->SetVisible(TTRUE);

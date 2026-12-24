@@ -113,7 +113,7 @@ void AGameEventManager::SubQuest::ClearEntities()
 
 AGameEventManager::AGameEventManager()
     : m_pGameData(TNULL), m_pLevelData(TNULL), m_pBonusTRB(TNULL), m_pBonusData(TNULL), m_iLevel(-1), m_bQuiet(TFALSE),
-      m_iUnk3E0(0), m_iContinuing(0), m_iUnk428(0), m_iInLevel(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
+      m_iUnk3E0(0), m_iContinuing(0), m_iSecretBonus(0), m_iInLevel(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
 {
     Load();
     AInputManager2::ms_pSingleton->SetContext(2);
@@ -787,7 +787,7 @@ TBOOL AGameEventManager::IsInBaseCamp()
     return TFALSE;
 }
 
-void AGameEventManager::SetUnk428(TINT a_iUnk) { m_iUnk428 = a_iUnk; }
+void AGameEventManager::SetSecretBonus(TINT a_iUnk) { m_iSecretBonus = a_iUnk; }
 
 TBOOL AGameEventManager::Unk7F089F78()
 {
@@ -797,7 +797,7 @@ TBOOL AGameEventManager::Unk7F089F78()
     return bUnk;
 }
 
-TINT AGameEventManager::GetUnk428() { return m_iUnk428; }
+TINT AGameEventManager::GetSecretBonus() { return m_iSecretBonus; }
 
 TBOOL AGameEventManager::IsInSecretBonusLevel()
 {
@@ -875,7 +875,7 @@ void AGameEventManager::ContinueGame()
     m_oSaved = *g_oTheApp.m_pCurrentGame;
     for (TINT i = 0; i < m_pGameData->m_iNumLevels; i++) {
         TUINT32 uiFlag = 1 << i;
-        if (m_oSaved.m_iUnk8 & uiFlag)
+        if (m_oSaved.m_iLevelsDone & uiFlag)
             m_pGameData->m_pLevels[i].m_oFlags.Set(LevelFlags::FLAG_Done);
         else
             m_pGameData->m_pLevels[i].m_oFlags.Clear(LevelFlags::FLAG_Done);
@@ -921,18 +921,18 @@ void AGameEventManager::SaveLevel(TINT a_iLevel, ASavedGame *a_pGame, TBOOL a_bE
             if (bNew == TTRUE || a_bAlways == TTRUE) {
                 a_pGame->m_iEvent = 1;
                 a_pGame->m_iLevel = a_iLevel;
-                a_pGame->m_iUnkC = 0;
-                a_pGame->m_iUnk10 = 0;
+                a_pGame->m_iEventsDone1 = 0;
+                a_pGame->m_iEventsDone2 = 0;
                 APickupManager::ms_pSingleton->SaveCounts(a_pGame);
                 APickupManager::ms_pSingleton->SaveDemolitionCounts(a_pGame);
                 m_oSaved = *a_pGame;
-                a_pGame->m_iUnkD4 = 0;
+                a_pGame->m_iTerrainGroup = 0;
                 ASavedGame *pCurrent = g_oTheApp.m_pCurrentGame;
                 pCurrent->m_iEvent = 1;
                 pCurrent->m_iLevel = a_iLevel;
-                pCurrent->m_iUnkC = 0;
-                pCurrent->m_iUnk10 = 0;
-                pCurrent->m_iUnkD4 = 0;
+                pCurrent->m_iEventsDone1 = 0;
+                pCurrent->m_iEventsDone2 = 0;
+                pCurrent->m_iTerrainGroup = 0;
             }
         }
         TBOOL bEvents = TFALSE;
@@ -946,15 +946,15 @@ void AGameEventManager::SaveProgress(AGameProgress *a_pGame, TBOOL a_bEvents)
 {
     for (TINT i = 0; i < m_pGameData->m_iNumLevels; i++) {
         if (m_pGameData->m_pLevels[i].m_oFlags.IsSet(LevelFlags::FLAG_Done))
-            a_pGame->m_iUnk8 |= 1 << i;
+            a_pGame->m_iLevelsDone |= 1 << i;
     }
     if (m_pLevelData && a_bEvents == TTRUE) {
         for (TINT i = 0; i < m_pLevelData->m_iNumEvents; i++) {
             if (m_pLevelData->m_pEvents[i].m_bDone == TTRUE) {
                 if (i < 32)
-                    a_pGame->m_iUnkC |= 1 << i;
+                    a_pGame->m_iEventsDone1 |= 1 << i;
                 else
-                    a_pGame->m_iUnk10 |= 1 << (i - 32);
+                    a_pGame->m_iEventsDone2 |= 1 << (i - 32);
             }
         }
     }
@@ -973,9 +973,9 @@ void AGameEventManager::SaveSubQuests(AGameProgress *a_pGame)
             Event oEvent = oSubQuest.m_pEvents[i];
             if (oEvent.m_bDone == TTRUE) {
                 if (i < 32)
-                    a_pGame->m_iUnk14 |= 1 << i;
+                    a_pGame->m_iSubQuestEvents1 |= 1 << i;
                 else
-                    a_pGame->m_iUnk18 |= 1 << (i - 32);
+                    a_pGame->m_iSubQuestEvents2 |= 1 << (i - 32);
             }
         }
     }
@@ -986,15 +986,15 @@ void AGameEventManager::QuickSave()
     TINT iEvent = m_pLevelData->m_iCurrent;
     m_oSaved.m_iLevel = m_iLevel;
     m_oSaved.m_iEvent = iEvent;
-    m_oSaved.m_iUnk8 = 0;
-    m_oSaved.m_iUnkC = 0;
-    m_oSaved.m_iUnk10 = 0;
-    m_oSaved.m_iUnk14 = 0;
-    m_oSaved.m_iUnk18 = 0;
+    m_oSaved.m_iLevelsDone = 0;
+    m_oSaved.m_iEventsDone1 = 0;
+    m_oSaved.m_iEventsDone2 = 0;
+    m_oSaved.m_iSubQuestEvents1 = 0;
+    m_oSaved.m_iSubQuestEvents2 = 0;
     SaveProgress(&m_oSaved, TTRUE);
     ASavedGame *pGame = g_oTheApp.m_pCurrentGame;
     static_cast<AGameProgress &>(*pGame) = m_oSaved;
-    pGame->m_iUnkD4 = lbl_801352EC->m_iCurrentGroup;
+    pGame->m_iTerrainGroup = lbl_801352EC->m_iCurrentGroup;
     if (!IsInBonusLevel()) {
         TINT iLosses = lbl_801352E8;
         pGame->m_auiUnkD8[m_iLevel] = iLosses;
@@ -1006,8 +1006,8 @@ void AGameEventManager::QuickSave()
 
 void AGameEventManager::SaveAndAutosave()
 {
-    m_oSaved.m_iUnk14 = 0;
-    m_oSaved.m_iUnk18 = 0;
+    m_oSaved.m_iSubQuestEvents1 = 0;
+    m_oSaved.m_iSubQuestEvents2 = 0;
     SaveSubQuests(&m_oSaved);
     static_cast<AGameProgress &>(*g_oTheApp.m_pCurrentGame) = m_oSaved;
     AAutosaveManager::ms_pSingleton->Save();
@@ -1019,9 +1019,9 @@ void AGameEventManager::RestoreSaved()
         for (TINT i = 0; i < m_pLevelData->m_iNumEvents; i++) {
             TINT iDone;
             if (i < 32)
-                iDone = m_oSaved.m_iUnkC & (1 << i);
+                iDone = m_oSaved.m_iEventsDone1 & (1 << i);
             else
-                iDone = m_oSaved.m_iUnk10 & (1 << (i - 32));
+                iDone = m_oSaved.m_iEventsDone2 & (1 << (i - 32));
             if (iDone) {
                 if (!m_pLevelData->m_pEvents[i].m_bDone)
                     SetEventDone(&m_pLevelData->m_pEvents[i]);
@@ -1074,9 +1074,9 @@ void AGameEventManager::RestoreSubQuests()
         for (TINT i = 0; i < oSubQuest.m_iNumEvents; i++) {
             TINT iDone;
             if (i < 32)
-                iDone = m_oSaved.m_iUnk14 & (1 << i);
+                iDone = m_oSaved.m_iSubQuestEvents1 & (1 << i);
             else
-                iDone = m_oSaved.m_iUnk18 & (1 << (i - 32));
+                iDone = m_oSaved.m_iSubQuestEvents2 & (1 << (i - 32));
             if (iDone) {
                 if (!oSubQuest.m_pEvents[i].m_bDone)
                     SetEventDone(&oSubQuest.m_pEvents[i]);
@@ -1222,7 +1222,7 @@ TINT AGameEventManager::GetNumDone(const ASavedGame &a_rcGame)
     TINT iNumLevels = m_pGameData->m_iNumLevels - NUM_LEVELS_NOT_COUNTED;
     for (TINT i = 0; i < iNumLevels; i++) {
         TUINT32 uiFlag = 1 << i;
-        if (a_rcGame.m_iUnk8 & uiFlag)
+        if (a_rcGame.m_iLevelsDone & uiFlag)
             iNumDone++;
     }
     return iNumDone;
@@ -1362,13 +1362,13 @@ static TSTRIPPED const TCHAR *AGameEventManager_Stripped3()
 
 void AGameEventManager::Unk7F08BAA8()
 {
-    SetUnk428(IsInSecretBonusLevel());
+    SetSecretBonus(IsInSecretBonusLevel());
     m_iInLevel = 1;
 }
 
 void AGameEventManager::Unk7F08BAE8()
 {
-    SetUnk428(0);
+    SetSecretBonus(0);
     m_iInLevel = 0;
 }
 
@@ -1453,7 +1453,7 @@ void AGameEventManager::CreateLoadingText()
     m_pLoadingText->GetDimensions(fWidth, fHeight);
     m_pLoadingText->SetAnchors(4, 3);
     m_pLoadingText->SetTransform(-fWidth * 0.5f, 0.0f, 0.0f);
-    m_pLoadingText->SetUnk50(0x80);
+    m_pLoadingText->SetGroups(0x80);
 }
 
 void AGameEventManager::ShowLoading(TBOOL a_bShow)

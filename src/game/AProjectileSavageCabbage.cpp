@@ -98,7 +98,7 @@ void AProjectileSavageCabbage::OnHitWorld(AProjectileHit *a_pHit)
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
         ASimpleAttackMessage oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
-        oPacket.m_pUnk4 = &oHit;
+        oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
         if ((pPlayer->GetFlags() & 0x10) && pPlayer->m_pEntry)
@@ -116,7 +116,7 @@ void AProjectileSavageCabbage::OnHitPlayer(AProjectileHit *a_pHit)
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
         ASimpleAttackMessage oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
-        oPacket.m_pUnk4 = &oHit;
+        oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
         if ((pPlayer->GetFlags() & 0x10) && pPlayer->m_pEntry)

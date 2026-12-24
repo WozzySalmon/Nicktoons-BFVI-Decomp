@@ -31,7 +31,7 @@ AInputDeviceHandle g_oNoController;
 
 AInputManager2::AInputManager2() : m_iContext(MODE_None), m_oActiveDevice(), m_pLastController(TNULL), m_iVibration(0)
 {
-    TUtil::MemClear(m_aUnk4, sizeof(m_aUnk4[0]));
+    TUtil::MemClear(m_aControllers, sizeof(m_aControllers[0]));
 
     TKernelInterface::GetSingleton()->LoadInterface(TString8("TInputGCInterface"));
     const TClass *pClass = TClass::Find("TInputGCInterface", TNULL);
@@ -64,20 +64,20 @@ void AInputManager2::Update(TFLOAT a_fDeltaTime)
 
 void AInputManager2::AddInGameController(const AInputDeviceHandle &a_rcController)
 {
-    if (m_aUnk14.End() == m_aUnk14.Find(a_rcController))
-        m_aUnk14.PushBack(a_rcController);
+    if (m_oInGameControllers.End() == m_oInGameControllers.Find(a_rcController))
+        m_oInGameControllers.PushBack(a_rcController);
 }
 
 void AInputManager2::RemoveInGameController(const AInputDeviceHandle &a_rcController)
 {
-    TUnk801350A0::Iterator it = m_aUnk14.Find(a_rcController);
-    if (m_aUnk14.End() != it)
-        m_aUnk14.Erase(TUnk801350A0::Iterator(it));
+    TUnk801350A0::Iterator it = m_oInGameControllers.Find(a_rcController);
+    if (m_oInGameControllers.End() != it)
+        m_oInGameControllers.Erase(TUnk801350A0::Iterator(it));
 }
 
 void AInputManager2::RemoveAllInGameControllers()
 {
-    m_aUnk14.Clear();
+    m_oInGameControllers.Clear();
 }
 
 // The name of a controller, for messages.
@@ -114,7 +114,7 @@ TINT AInputManager2::GetConnectedDeviceCount()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++) {
-        if (m_aUnk4[i].IsUsed() == TTRUE)
+        if (m_aControllers[i].IsUsed() == TTRUE)
             iCount++;
     }
     return iCount;
@@ -160,28 +160,28 @@ void AInputManager2::SetDeviceButtonConfig(TINT a_iValue)
     g_oTheApp.m_pSaveFile->m_pData->m_oSettings.SetButtonConfig(a_iValue);
     m_iVibration = a_iValue;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++)
-        m_aUnk148[i] = a_iValue;
+        m_aiVibration[i] = a_iValue;
 }
 
 void AInputManager2::SetPerDeviceButtonConfig(TINT a_iIndex, TINT a_iValue)
 {
-    m_aUnk148[a_iIndex] = a_iValue;
+    m_aiVibration[a_iIndex] = a_iValue;
 }
 
 TINT AInputManager2::GetPerDeviceButtonConfig(TINT a_iIndex)
 {
-    return m_aUnk148[a_iIndex];
+    return m_aiVibration[a_iIndex];
 }
 
 void AInputManager2::ResetPerDeviceButtonConfig()
 {
     for (TINT i = 0; i < NUM_CONTROLLERS; i++)
-        m_aUnk148[i] = m_iVibration;
+        m_aiVibration[i] = m_iVibration;
 }
 
 AInputDeviceHandle *AInputManager2::GetDeviceHandle(void *a_pDevice)
 {
-    AInputDeviceHandle *pController = m_aUnk4;
+    AInputDeviceHandle *pController = m_aControllers;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++, pController++) {
         if (a_pDevice == pController->GetPointer())
             return pController;
@@ -191,7 +191,7 @@ AInputDeviceHandle *AInputManager2::GetDeviceHandle(void *a_pDevice)
 
 AInputDeviceHandle *AInputManager2::GetDeviceHandle(TINT a_iIndex)
 {
-    return &m_aUnk4[a_iIndex];
+    return &m_aControllers[a_iIndex];
 }
 
 template <> TUnk801350A0::Iterator TUnk801350A0::End()

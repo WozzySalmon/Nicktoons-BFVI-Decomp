@@ -37,7 +37,7 @@ void AGUIDoubleText::UpdateSize()
     TFLOAT fWidth2, fHeight2;
     m_oText2.GetDimensions(fWidth2, fHeight2);
     TFLOAT fWidth = TMath::Max(fWidth1, fWidth2);
-    TFLOAT fHeight = AGUIManager::ms_pSingleton->m_pUnk58->m_fDoubleTextHeight + 10.0f;
+    TFLOAT fHeight = AGUIManager::ms_pSingleton->m_pData->m_fDoubleTextHeight + 10.0f;
     SetDimensions(fWidth, fHeight);
 }
 

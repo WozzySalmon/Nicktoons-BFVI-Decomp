@@ -85,7 +85,7 @@ void ACreateSaveGameMenuState::OnRemoval()
 {
     switch (m_iResult) {
     case 0:
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();
         break;
     case 2: {
@@ -94,7 +94,7 @@ void ACreateSaveGameMenuState::OnRemoval()
         break;
     }
     default:
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     }

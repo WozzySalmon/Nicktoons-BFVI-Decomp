@@ -74,12 +74,12 @@ static inline void DestroyShader(T *a_pShader)
 }
 
 ARenderer::ARenderer()
-    : m_iUnk04(0), m_pViewport(TNULL), m_pViewportManager(TNULL), m_pUnk10(TNULL), m_fFar(140.0f), m_iUnk18(0), m_iUnk1C(0),
+    : m_iUnk04(0), m_pViewport(TNULL), m_pViewportManager(TNULL), m_pMainViewport(TNULL), m_fFar(140.0f), m_iUnk18(0), m_iUnk1C(0),
       m_iUnk20(0), m_iUnk24(0), m_iUnk30(0), m_oFrameEmitter(this)
 {
     m_bRenderGUI = TTRUE;
     m_uiBackgroundColour = 0xFF000000;
-    m_bUnk4C = TFALSE;
+    m_bShowViewports = TFALSE;
     m_bIsLoadingScreen = TFALSE;
     m_oAmbientColour = s_oAmbientColour;
     m_iUnk70 = 0;
@@ -124,7 +124,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
     if (bRenderMovie == TTRUE) {
         if (m_bUnk54 == TTRUE) {
             GetAppCamera();
-            AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
+            AGUIManager::ms_pSingleton->ShowViewportLines(m_bShowViewports);
             InitialiseViewPort();
             RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TFALSE);
             RenderGUI(TFALSE);
@@ -133,7 +133,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             RenderGUI(TFALSE);
         }
     } else if (bRenderWorld == TTRUE) {
-        if (m_bUnk4C) {
+        if (m_bShowViewports) {
             TViewport *pViewport = m_pViewportManager->GetCurrentViewport();
             m_pViewportManager->SetMargins(0, 0, 0, 0);
             m_pViewportManager->SetFullScreen(TTRUE);
@@ -144,7 +144,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         }
 
         GetAppCamera();
-        AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
+        AGUIManager::ms_pSingleton->ShowViewportLines(m_bShowViewports);
         InitialiseViewPort();
 
         if (AMenuVortex::ms_pSingleton && AMenuVortex::ms_pSingleton->m_bShown) {
@@ -170,7 +170,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         RenderGUI(TFALSE);
     } else if (m_bIsLoadingScreen == TTRUE) {
         GetAppCamera();
-        AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
+        AGUIManager::ms_pSingleton->ShowViewportLines(m_bShowViewports);
         InitialiseViewPort();
         RenderLoadingScreen(a_fDeltaTime);
         RenderGUI(TFALSE);
@@ -286,8 +286,8 @@ void ARenderer::Destroy()
     m_pViewportManager = TNULL;
     if (m_pViewport)
         delete m_pViewport;
-    if (m_pUnk10)
-        delete m_pUnk10;
+    if (m_pMainViewport)
+        delete m_pMainViewport;
     fn_7F024478();
     DestroyShader(ASkinShader::GetSingleton());
     DestroyShader(ASpriteShader::ms_pSingleton);
@@ -388,7 +388,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 void ARenderer::RenderFocusModel(TFLOAT a_fDeltaTime)
 {
     if (g_oTheApp.m_bRenderWorld)
-        lbl_80135130->CullAndRender(lbl_80135130->m_pUnk4C);
+        lbl_80135130->CullAndRender(lbl_80135130->m_pSceneObject);
 }
 
 void ARenderer::RenderHUD(TFLOAT a_fDeltaTime)

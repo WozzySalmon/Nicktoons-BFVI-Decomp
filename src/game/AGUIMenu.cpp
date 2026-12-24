@@ -17,7 +17,7 @@ typedef T2Vector<AGUIFrame *, 10> Entries;
 typedef T2Vector<T2GUIElement *, 10> Elements;
 
 AGUIMenu::AGUIMenu()
-    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame), m_pMenuStyle(TNULL),
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame), m_pMenuStyle(TNULL),
       m_iCurrent(0), m_fDelay(0.2f), m_iLastPressed(-1), m_iPressed(-1), m_bSounds(TTRUE), m_bLockUntilOpen(TFALSE),
       m_iState(STATE_Open), m_fTime(0.0f)
 {
@@ -340,32 +340,32 @@ void AGUIMenu::SetState(TINT a_iState)
 
 void AGUIMenu::InitAnimations()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oShort;
     oShort.m_iHasStopValue = 1;
     oShort.m_iMode = 0;
     oShort.m_fMax = pData->m_fMenuOpenShort;
-    oShort.m_fPeriod = pData->m_fUnk5D4;
-    oShort.m_fMin = pData->m_fUnk5CC;
-    oShort.m_fStartValue = pData->m_fUnk5CC;
-    oShort.m_fStopValue = pData->m_fUnk5D0;
+    oShort.m_fPeriod = pData->m_fMenuOpenShortPeriod;
+    oShort.m_fMin = pData->m_fMenuOpenShortMin;
+    oShort.m_fStartValue = pData->m_fMenuOpenShortMin;
+    oShort.m_fStopValue = pData->m_fMenuOpenShortEnd;
     oShort.m_iCount = 2;
     m_oShortSide.SetSettings(oShort);
     AAnimatedValueSettings oLong;
     oLong.m_iHasStopValue = 1;
     oLong.m_iMode = 0;
     oLong.m_fMax = pData->m_fMenuOpenLong;
-    oLong.m_fPeriod = pData->m_fUnk5E4;
-    oLong.m_fMin = pData->m_fUnk5DC;
-    oLong.m_fStartValue = pData->m_fUnk5DC;
-    oLong.m_fStopValue = pData->m_fUnk5E0;
+    oLong.m_fPeriod = pData->m_fMenuOpenLongPeriod;
+    oLong.m_fMin = pData->m_fMenuOpenLongMin;
+    oLong.m_fStartValue = pData->m_fMenuOpenLongMin;
+    oLong.m_fStopValue = pData->m_fMenuOpenLongEnd;
     oLong.m_iCount = 2;
     m_oLongSide.SetSettings(oLong);
 }
 
 void AGUIMenu::UpdateAnimation(TFLOAT a_fDeltaTime)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_fTime += a_fDeltaTime;
     m_oTransform.SetIdentity();
     m_oRotation.Update(a_fDeltaTime);

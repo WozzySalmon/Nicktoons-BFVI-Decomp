@@ -37,8 +37,8 @@ void ATimmy::PostCreate()
     m_pCosmo = (AFairy *)AEntityFactory::ms_pSingleton->CreateEntity("ACosmo");
     m_pWanda = (AFairy *)AEntityFactory::ms_pSingleton->CreateEntity("AWanda");
     m_pMallet = AModelFactory::ms_pSingleton->CreateInstance("prop_cmallet.trb", TTRUE);
-    TINT iAnimation = m_pMallet->m_pUnk48->GetAnimID("idle");
-    m_pMallet->m_pUnk48->AddAnim(iAnimation, 0.15f, 1.0f, 1.0f);
+    TINT iAnimation = m_pMallet->m_pAnimInterface->GetAnimID("idle");
+    m_pMallet->m_pAnimInterface->AddAnim(iAnimation, 0.15f, 1.0f, 1.0f);
     m_pMallet->SetVisible(TFALSE);
     m_iMalletNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
 }

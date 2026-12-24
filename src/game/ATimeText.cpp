@@ -9,7 +9,7 @@
 #include "game/AGUIManager.h"
 
 ATimeText::Part::Part()
-    : m_oText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkC4), m_strText(TS16_LITERAL("\000")), m_fScale(1.0f), m_fGap(0.0f)
+    : m_oText(&AGUIManager::ms_pSingleton->m_pData->m_oUnkC4), m_strText(TS16_LITERAL("\000")), m_fScale(1.0f), m_fGap(0.0f)
 {
 }
 
@@ -23,7 +23,7 @@ ATimeText::~ATimeText()
 
 void ATimeText::SetTime(TFLOAT a_fTime)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TINT iMinutes, iSeconds, iHundredths;
     SplitTime(a_fTime, iMinutes, iSeconds, iHundredths);
     if (a_fTime != -1.0f) {

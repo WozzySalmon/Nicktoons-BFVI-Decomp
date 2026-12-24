@@ -64,7 +64,7 @@ void APickupableComponent::ResetComponent()
 
 void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
         case 2:
             if (m_iState == STATE_Idle) {
                 AEntityIOPacket oPacket(23, TNULL);
@@ -76,7 +76,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
             break;
         case 24:
         case 25: {
-            const ThrowData *pThrow = (const ThrowData *)a_rcPacket.m_pUnk4;
+            const ThrowData *pThrow = (const ThrowData *)a_rcPacket.m_pData;
             if (pThrow->m_bThrow) {
                 TMatrix44::MatToQuat(m_qOrientation, m_pOwner->GetTransform());
                 m_iState = STATE_Thrown;

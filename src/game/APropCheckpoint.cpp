@@ -33,22 +33,22 @@ void APropCheckpoint::PostCreate() {}
 void APropCheckpoint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     TObject *pObject = (TObject *)a_pEntity;
-    if (a_rPacket.m_iUnk0 == 3 && pObject->IsA(&APlayerEntity::ms_oClass) &&
+    if (a_rPacket.m_iMessage == 3 && pObject->IsA(&APlayerEntity::ms_oClass) &&
         static_cast<APlayerEntity *>(pObject)->m_bHuman != 0)
     {
         if (m_iReached == 0)
             m_iReached = DoLevelEvent();
     }
-    else if (a_rPacket.m_iUnk0 == 1)
+    else if (a_rPacket.m_iMessage == 1)
     {
         if (m_iReached == 0)
             m_iReached = DoLevelEvent();
     }
-    else if (a_rPacket.m_iUnk0 == 8 || a_rPacket.m_iUnk0 == 9)
+    else if (a_rPacket.m_iMessage == 8 || a_rPacket.m_iMessage == 9)
     {
         m_iReached = 1;
     }
-    else if (a_rPacket.m_iUnk0 == 10)
+    else if (a_rPacket.m_iMessage == 10)
     {
         m_iReached = 0;
     }

@@ -56,7 +56,7 @@ void APropFXSurface::ProcessParams(AEntityParams *a_pProperties)
 
 void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if ((GetFlags() & 0xE00) != 0x800 || a_rcPacket.m_iUnk0 != 3 || ms_oFreeVisitors.IsEmpty())
+    if ((GetFlags() & 0xE00) != 0x800 || a_rcPacket.m_iMessage != 3 || ms_oFreeVisitors.IsEmpty())
         return;
     if (!a_pCaller->IsA(&ACharEntity::ms_oClass))
         return;
@@ -77,7 +77,7 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 break;
         }
         if (i < NUM_SLOTS) {
-            if (a_rcPacket.m_iUnk0 == 3) {
+            if (a_rcPacket.m_iMessage == 3) {
                 if (m_aSlots[i].m_aEffects[EFFECT_Enter].HasEffect() == TTRUE) {
                     TMatrix44 oMatrix;
                     GetEffectMatrix(a_pCaller, oMatrix);

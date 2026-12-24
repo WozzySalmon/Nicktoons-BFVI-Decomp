@@ -82,7 +82,7 @@ void AGUIFrame::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight, T
                                     TFLOAT a_fWidth)
 {
     T2GUITextureSection *pSection;
-    if (m_bUseSmallSections == TTRUE && a_fWidth < AGUIManager::ms_pSingleton->m_pUnk58->m_fSmallFrameWidth) {
+    if (m_bUseSmallSections == TTRUE && a_fWidth < AGUIManager::ms_pSingleton->m_pData->m_fSmallFrameWidth) {
         pSection = m_apSmallSections[a_iPicture];
         if (!m_bSmallSections)
             m_apPictures[a_iPicture]->SetMaterial(pSection->m_pMaterial);
@@ -134,7 +134,7 @@ void AGUIFrame::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight, T
 void AGUIFrame::UpdateVertical(TINT a_iPicture, TINT a_iTop, TINT a_iBottom, TBOOL a_bLeft, TBOOL a_bSlanted, TFLOAT a_fHeight)
 {
     T2GUITextureSection *pSection;
-    if (m_bUseSmallSections == TTRUE && a_fHeight < AGUIManager::ms_pSingleton->m_pUnk58->m_fSmallFrameWidth) {
+    if (m_bUseSmallSections == TTRUE && a_fHeight < AGUIManager::ms_pSingleton->m_pData->m_fSmallFrameWidth) {
         pSection = m_apSmallSections[a_iPicture];
         if (!m_bSmallSections)
             m_apPictures[a_iPicture]->SetMaterial(pSection->m_pMaterial);

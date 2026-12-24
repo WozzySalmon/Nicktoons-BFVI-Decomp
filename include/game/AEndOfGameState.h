@@ -16,7 +16,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
 
-    AInputHelper m_oUnk15CC; // 0x15CC
+    AInputHelper m_oButtons; // 0x15CC
 };
 
 #endif

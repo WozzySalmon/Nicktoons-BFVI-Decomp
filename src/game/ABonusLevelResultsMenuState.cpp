@@ -39,7 +39,7 @@ ABonusLevelResultsMenuState::~ABonusLevelResultsMenuState() {}
 void ABonusLevelResultsMenuState::Init()
 {
     lbl_8013558C->m_oPlayers.Size();
-    m_iUnk15C0 = 1;
+    m_iNoBack = 1;
     lbl_80135098->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
     m_oInput.Update(0.0f);
@@ -52,7 +52,7 @@ void ABonusLevelResultsMenuState::Init()
     m_apElements[1] = &m_aPlayers[1].m_oText;
     m_apElements[2] = &m_aPlayers[0].m_oRounds;
     m_apElements[3] = &m_aPlayers[1].m_oRounds;
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
@@ -80,9 +80,9 @@ void ABonusLevelResultsMenuState::Init()
 
 void ABonusLevelResultsMenuState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, pBox);
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -150,7 +150,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelResultsMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avUnk940;
+    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pData->m_avUnk940;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

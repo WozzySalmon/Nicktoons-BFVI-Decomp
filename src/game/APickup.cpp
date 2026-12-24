@@ -136,7 +136,7 @@ void APickup::InitCollision()
 void APickup::SetBBox(TVector4 a_vHalfSize)
 {
     m_pCollision->SetHalfSize(a_vHalfSize);
-    m_fUnk68 = 2.0f;
+    m_fEntityRadius = 2.0f;
     ABaseEntity::SetBBox(a_vHalfSize);
 }
 
@@ -336,7 +336,7 @@ void APickup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
 {
     if ((m_uiPickupFlags & PICKUPFLAG_Disabled) || m_uiPickupState == PICKUPSTATE_Respawning)
         return;
-    if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
+    if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
         APlayerEntity *apPlayers[4];
         lbl_8013558C->GetPlayerEntities(apPlayers);
         Collect(apPlayers[0]);
@@ -349,7 +349,7 @@ void APickup::Collect(ABaseEntity *a_pCollector)
     CollectData oData;
     AEntityIOPacket oPacket(21, TNULL);
     oData.Set(m_uiPickupType, GetAmount());
-    oPacket.m_pUnk4 = &oData;
+    oPacket.m_pData = &oData;
     a_pCollector->HandleEntityIO(this, oPacket);
     OnCollected();
     if (HasUnlockEvent())

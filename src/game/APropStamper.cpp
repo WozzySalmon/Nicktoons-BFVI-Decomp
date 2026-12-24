@@ -120,8 +120,8 @@ void APropStamper::Stamp()
             vDirection.Normalise();
             AAttackMessage oHit(0, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
             AEntityIOPacket oPacket;
-            oPacket.m_iUnk0 = 7;
-            oPacket.m_pUnk4 = &oHit;
+            oPacket.m_iMessage = 7;
+            oPacket.m_pData = &oHit;
             pEntity->HandleEntityIO(this, oPacket);
         }
     }
@@ -129,7 +129,7 @@ void APropStamper::Stamp()
 
 void APropStamper::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 1) {
+    if (a_rcPacket.m_iMessage == 1) {
         switch (m_eState) {
         case STATE_Off:
             if (!m_bStampOnce || !m_bStamped)
@@ -140,7 +140,7 @@ void APropStamper::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
             m_eState = STATE_Off;
             break;
         }
-    } else if (a_rcPacket.m_iUnk0 == 11) {
+    } else if (a_rcPacket.m_iMessage == 11) {
         m_eState = STATE_Off;
     }
 }
@@ -150,7 +150,7 @@ void APropStamper::Unk7F127220() {}
 void APropStamper::SetBBox(TVector4 a_vHalfSize)
 {
     AProp::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(a_vHalfSize);
     GetCollisionObject()->m_iGroups = -0xb1;
 }

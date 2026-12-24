@@ -13,7 +13,7 @@ AWaypointData::AWaypointData(const TCHAR *a_szFileName)
 {
     lbl_80135554 = this;
     m_pJob = TNULL;
-    m_pUnk08 = TNULL;
+    m_pFile = TNULL;
     m_pTRB = TNULL;
     m_pJob = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
     m_pJob->InitJob(new TTRB(), a_szFileName);
@@ -31,7 +31,7 @@ TBOOL AWaypointData::Update()
 {
     if (m_pJob->IsFinished()) {
         m_pTRB = m_pJob->GetTRB();
-        m_pUnk08 = (AWaypointDataFile *)m_pTRB->GetSymbolAddress("Main");
+        m_pFile = (AWaypointDataFile *)m_pTRB->GetSymbolAddress("Main");
         AAssetStreaming::ms_pSingleton->FreeJob(m_pJob);
         m_pJob = TNULL;
         return TTRUE;

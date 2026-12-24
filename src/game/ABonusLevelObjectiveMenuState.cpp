@@ -41,9 +41,9 @@ ABonusLevelObjectiveMenuState::~ABonusLevelObjectiveMenuState() {}
 
 void ABonusLevelObjectiveMenuState::OnInsertion()
 {
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x7f), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_oMenu.AddButton(T2Locale::ms_pSingleton->GetString(0x80), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x7f), &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+    m_oMenu.AddButton(T2Locale::ms_pSingleton->GetString(0x80), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }

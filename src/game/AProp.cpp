@@ -60,23 +60,23 @@ void AProp::CreateCollisionObject()
 {
     if (!GetCollisionObject()) {
         m_pCollisionObject = new ACollisionObject(this, 1, -1);
-        ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pModel->m_pCollision;
         if (pMeshes) {
             ACollisionModelInstance *pInstance = new ACollisionModelInstance();
-            pInstance->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
+            pInstance->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pSceneObject);
             GetCollisionObject()->m_pModelInstance = pInstance;
         } else {
             GetCollisionObject()->SetHalfSize(m_oVec50);
         }
         m_pCollisionObject->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
 }
 
 void AProp::SetBBox(TVector4 a_oHalfSize)
 {
     ABaseEntity::SetBBox(a_oHalfSize);
-    m_fUnk68 = a_oHalfSize.Magnitude();
+    m_fEntityRadius = a_oHalfSize.Magnitude();
     m_pCollisionObject->SetHalfSize(a_oHalfSize);
     m_pCollisionObject->m_iGroups = -0xb1;
 }
@@ -113,12 +113,12 @@ void AProp::Tick(TFLOAT a_fDeltaTime)
 
 TINT AProp::CreateManualAnimation(const TCHAR *a_szName)
 {
-    return GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID(a_szName);
+    return GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimID(a_szName);
 }
 
 TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk)
 {
-    TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     pInterface->StopAllAnims(0.15f);
     TAnimation *pAnimation = pInterface->AddAnim(a_iAnim, a_fTime, a_fBlendIn, a_fUnk);
     if (!pAnimation)
@@ -134,7 +134,7 @@ TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fT
 
 TBOOL AProp::IsManualAnimationFinished(TINT a_iAnim)
 {
-    TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     TAnimation *pAnimation = pInterface->GetAnimation(a_iAnim);
     if (pAnimation && pAnimation->m_fTotalTime >= pAnimation->GetDuration()) {
         pInterface->StopAnim(a_iAnim, 0.15f);
@@ -145,12 +145,12 @@ TBOOL AProp::IsManualAnimationFinished(TINT a_iAnim)
 
 void AProp::KillManualAllAnimations()
 {
-    GetModelComponent()->m_pModelInstance->m_pUnk48->StopAllAnims(0.15f);
+    GetModelComponent()->m_pModelInstance->m_pAnimInterface->StopAllAnims(0.15f);
 }
 
 TAnimation *AProp::GetPlayingManualAnimation()
 {
-    TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimation(m_iLastAnimation);
+    TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimation(m_iLastAnimation);
     if (pAnimation && pAnimation->m_fTotalTime > 0.0f && pAnimation->m_fTotalTime < pAnimation->GetSequencePtr()->GetDuration())
         return pAnimation;
     return TNULL;

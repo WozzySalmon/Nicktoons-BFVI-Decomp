@@ -43,7 +43,7 @@ AEnemy *AEnemyWrapper::SpawnEnemy(TINT a_iPickupType, TINT a_iPickupCount, AWayp
 {
     TVector4 vPosition = GetPosition();
     if (a_pPath) {
-        vPosition = a_pPath->GetPoint(a_pPath->FindStart()).m_pUnk08->m_vPosition;
+        vPosition = a_pPath->GetPoint(a_pPath->FindStart()).m_pNode->m_vPosition;
         m_pPath = a_pPath;
         m_iPathPoint = a_pPath->FindStart();
     }

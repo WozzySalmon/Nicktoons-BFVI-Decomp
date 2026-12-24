@@ -33,10 +33,10 @@ public:
         TFLOAT m_fUnk0C;
         Currency m_aCurrencies[6];  // 0x10
         TINT m_aiFeatherPrices[3];  // 0x88
-        TFLOAT m_fUnk94;
-        TFLOAT m_fUnk98;
+        TFLOAT m_fDamageFactor;
+        TFLOAT m_fSpeedFactor;
         TFLOAT m_fDropDelay;        // 0x9C: until a dropped one looks for a player
-        TINT m_iUnkA0;              // 0xA0
+        TINT m_iUnlockCount;              // 0xA0
     };
 
     APickupData();

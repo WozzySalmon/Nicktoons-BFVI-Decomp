@@ -8,7 +8,7 @@
 AGUIUnderline::AGUIUnderline()
     : m_pElement(TNULL)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[0]));
     AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[1]));
     AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[2]));
@@ -31,7 +31,7 @@ void AGUIUnderline::Tick(TFLOAT a_fDeltaTime)
     if (m_pElement) {
         TFLOAT fWidth, fHeight;
         m_pElement->GetDimensions(fWidth, fHeight);
-        SetFixedSize(fWidth, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnderlineHeight);
+        SetFixedSize(fWidth, AGUIManager::ms_pSingleton->m_pData->m_fUnderlineHeight);
     }
     AGUIAnimatedPicture::Tick(a_fDeltaTime);
 }

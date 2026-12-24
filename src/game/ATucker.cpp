@@ -91,7 +91,7 @@ void ATucker::Create()
 
 const TCHAR *ATucker::GetModelName()
 {
-    return ((AEntityTRBData *)m_pTypeData->m_pUnk14)->m_szModelName;
+    return ((AEntityTRBData *)m_pTypeData->m_pMain)->m_szModelName;
 }
 
 TFLOAT ATucker::UnkStripped() { return -1.0f; }

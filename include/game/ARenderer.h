@@ -86,7 +86,7 @@ public:
     TINT m_iUnk04;                           // 0x4
     TViewport *m_pViewport;                  // 0x8: the GUI's
     AXYZViewportManager *m_pViewportManager; // 0xC
-    TViewport *m_pUnk10;                     // 0x10
+    TViewport *m_pMainViewport;                     // 0x10
     TFLOAT m_fFar;                           // 0x14
     TINT m_iUnk18;                           // 0x18
     TINT m_iUnk1C;                           // 0x1C
@@ -98,7 +98,7 @@ public:
     TGenericEmitter m_oFrameEmitter;         // 0x34
     TGenericDList m_oList;                   // 0x40
     TBOOL m_bRenderGUI;                      // 0x48
-    TBOOL m_bUnk4C;                          // 0x4C
+    TBOOL m_bShowViewports;                          // 0x4C
     TBOOL m_bIsLoadingScreen;                // 0x50
     TBOOL m_bUnk54;                          // 0x54
     TUINT32 m_uiBackgroundColour;            // 0x58

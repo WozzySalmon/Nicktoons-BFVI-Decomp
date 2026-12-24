@@ -57,7 +57,7 @@ void APropHunting::PostCreate()
 
 void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    TINT iType = a_rcPacket.m_iUnk0;
+    TINT iType = a_rcPacket.m_iMessage;
     if (iType == 8 || iType == 9) {
         Hit(a_pCaller, a_rcPacket);
         DeleteLevelEvent();

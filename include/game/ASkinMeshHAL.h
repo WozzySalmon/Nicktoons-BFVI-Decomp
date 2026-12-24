@@ -36,10 +36,10 @@ public:
     TINT m_iCount;              // 0x10
     const TCHAR *m_szMaterial;  // 0x14
     ASkinMeshBoneTable *m_pBones; // 0x18
-    TUINT8 m_uiUnk1C;           // 0x1C
+    TUINT8 m_uiPositionFrac;           // 0x1C
     TUINT8 m_uiHasColours;           // 0x1D: 0x80 when it has colours instead of normals
     TUINT8 m_uiHasAlpha;           // 0x1E: 0x80 when they have alpha
-    TUINT8 m_uiUnk1F;           // 0x1F
+    TUINT8 m_uiTexCoordType;           // 0x1F
 };
 
 // The GameCube version of the skin shader's mesh (0x20 bytes). Code in
@@ -54,7 +54,7 @@ public:
 
     TBOOL SetData(void *a_pData);
 
-    ASkinMeshData *m_pUnk18;
+    ASkinMeshData *m_pData;
     TUINT32 m_iUnk1C;
 };
 

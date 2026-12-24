@@ -58,7 +58,7 @@ void ACounter::ProcessParams(AEntityParams *a_pProperties)
 
 void ACounter::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 16:
         m_bActive = TTRUE;
         break;

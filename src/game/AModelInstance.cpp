@@ -45,12 +45,12 @@ static inline void SetRow(TMatrix44 &a_rMatrix, BASISVECTOR a_eRow, const TVecto
 
 AModelInstance::AModelInstance(AModel *a_pModel, TBOOL a_bSounds)
     : m_vFacing(0.0f, 0.0f, 0.0f, 0.0f), m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_vLightDirection(1.0f, 0.0f, 0.0f, 0.0f), m_fFacingAngle(0.0f),
-      m_pUnk44(a_pModel), m_pUnk48(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL), m_pUnk54(TNULL), m_pUnk58(TNULL), m_uiUnk5C(0x1101)
+      m_pModel(a_pModel), m_pAnimInterface(TNULL), m_pSceneObject(TNULL), m_pCollisionInstance(TNULL), m_pSoundBreakpoints(TNULL), m_pBreakpoints(TNULL), m_uiFlags(0x1101)
 {
-    m_pUnk48 = new TModelAnimInterface();
+    m_pAnimInterface = new TModelAnimInterface();
     if (a_bSounds)
-        m_pUnk54 = new ASoundBreakpointComponent(this);
-    m_pUnk58 = new ABreakpointComponent(this);
+        m_pSoundBreakpoints = new ASoundBreakpointComponent(this);
+    m_pBreakpoints = new ABreakpointComponent(this);
     m_uiLightColour = 0xA3A3A300;
     m_uiAmbientColour = 0xA3A3A300;
 }
@@ -58,67 +58,67 @@ AModelInstance::AModelInstance(AModel *a_pModel, TBOOL a_bSounds)
 AModelInstance::~AModelInstance()
 {
     ReleaseSceneObject();
-    delete m_pUnk54;
-    delete m_pUnk58;
-    delete m_pUnk48;
+    delete m_pSoundBreakpoints;
+    delete m_pBreakpoints;
+    delete m_pAnimInterface;
 }
 
 void AModelInstance::SetSceneObject(TModelSceneObject *a_pUnk)
 {
-    m_pUnk4C = a_pUnk;
+    m_pSceneObject = a_pUnk;
     TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
     pModelInstance->m_fnCustomRenderCb = RenderModelInstance;
     pModelInstance->m_pCustomRenderCbUserData = this;
-    m_pUnk48->SetSkeletonInstance(pModelInstance->m_pSkeletonInstance);
-    if (m_pUnk44->m_pCollision != TNULL) {
-        m_pUnk50 = new ACollisionModelInstance();
-        m_pUnk50->Create(m_pUnk44->m_pCollision, a_pUnk);
+    m_pAnimInterface->SetSkeletonInstance(pModelInstance->m_pSkeletonInstance);
+    if (m_pModel->m_pCollision != TNULL) {
+        m_pCollisionInstance = new ACollisionModelInstance();
+        m_pCollisionInstance->Create(m_pModel->m_pCollision, a_pUnk);
     }
-    if (m_pUnk54 != TNULL)
-        m_pUnk54->PatchAnimIDs();
+    if (m_pSoundBreakpoints != TNULL)
+        m_pSoundBreakpoints->PatchAnimIDs();
 }
 
 void AModelInstance::ReleaseSceneObject()
 {
-    delete m_pUnk50;
-    m_pUnk50 = TNULL;
-    m_pUnk4C->Delete();
-    m_pUnk4C = TNULL;
-    if (m_pUnk48)
-        m_pUnk48->SetSkeletonInstance(TNULL);
+    delete m_pCollisionInstance;
+    m_pCollisionInstance = TNULL;
+    m_pSceneObject->Delete();
+    m_pSceneObject = TNULL;
+    if (m_pAnimInterface)
+        m_pAnimInterface->SetSkeletonInstance(TNULL);
 }
 
 void AModelInstance::Render()
 {
-    if (m_pUnk4C && IsFlagged(FLAG_Visible)) {
+    if (m_pSceneObject && IsFlagged(FLAG_Visible)) {
         UpdateFacing();
         if (IsFlagged(FLAG_DrawnLater))
             lbl_80135130 = this;
         else
-            CullAndRender(m_pUnk4C);
+            CullAndRender(m_pSceneObject);
     }
 }
 
 void AModelInstance::UpdateAnimation(TFLOAT a_fDeltaTime)
 {
-    if (!IsFlagged(FLAG_NoAnimation) && m_pUnk48->GetAnimationCount() > 0) {
-        if (m_pUnk54 && m_pUnk54->m_pTable)
-            m_pUnk54->Update();
-        if (!m_pUnk58->m_oList.IsEmpty())
-            m_pUnk58->TickImp();
+    if (!IsFlagged(FLAG_NoAnimation) && m_pAnimInterface->GetAnimationCount() > 0) {
+        if (m_pSoundBreakpoints && m_pSoundBreakpoints->m_pTable)
+            m_pSoundBreakpoints->Update();
+        if (!m_pBreakpoints->m_oList.IsEmpty())
+            m_pBreakpoints->TickImp();
     }
-    m_pUnk4C->Update(a_fDeltaTime);
+    m_pSceneObject->Update(a_fDeltaTime);
 }
 
 void AModelInstance::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    if (m_pUnk4C)
-        m_pUnk4C->m_TransformObject.SetMatrix(a_rcMatrix);
+    if (m_pSceneObject)
+        m_pSceneObject->m_TransformObject.SetMatrix(a_rcMatrix);
 }
 
 void AModelInstance::GetMatrix(TMatrix44 &a_rOut)
 {
-    a_rOut = m_pUnk4C->m_TransformObject.m_Matrix;
+    a_rOut = m_pSceneObject->m_TransformObject.m_Matrix;
 }
 
 void AModelInstance::SetPosition(const TVector4 &a_rcPosition)
@@ -138,7 +138,7 @@ void AModelInstance::GetPosition(TVector4 &a_rvPosition)
 
 TINT AModelInstance::GetNode(const TCHAR *a_szBone)
 {
-    TSkeletonInstance *pSkeleton = m_pUnk48->m_pSkeleton;
+    TSkeletonInstance *pSkeleton = m_pAnimInterface->m_pSkeleton;
     if (pSkeleton)
         return pSkeleton->GetBoneID(a_szBone);
     return -1;
@@ -146,7 +146,7 @@ TINT AModelInstance::GetNode(const TCHAR *a_szBone)
 
 void AModelInstance::GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix)
 {
-    TSkeletonInstance *pSkeleton = m_pUnk48->m_pSkeleton;
+    TSkeletonInstance *pSkeleton = m_pAnimInterface->m_pSkeleton;
     if (pSkeleton) {
         pSkeleton->GetBoneTransformCurrent(a_iNode, *a_pMatrix);
         a_pMatrix->GetTranslation().Multiply(m_vScale);
@@ -155,12 +155,12 @@ void AModelInstance::GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix)
 
 void AModelInstance::GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix)
 {
-    TSkeletonInstance *pSkeleton = m_pUnk48->m_pSkeleton;
+    TSkeletonInstance *pSkeleton = m_pAnimInterface->m_pSkeleton;
     if (pSkeleton) {
         TMatrix44 oBone;
         pSkeleton->GetBoneTransformCurrent(a_iNode, oBone);
         oBone.GetTranslation().Multiply(m_vScale);
-        *a_pMatrix = m_pUnk4C->m_TransformObject.m_Matrix;
+        *a_pMatrix = m_pSceneObject->m_TransformObject.m_Matrix;
         a_pMatrix->Multiply(oBone);
     }
 }
@@ -214,16 +214,16 @@ void AModelInstance::FaceCamera()
 
 void AModelInstance::UpdateFacing()
 {
-    if (m_uiUnk5C & FLAG_FacesCamera)
+    if (m_uiFlags & FLAG_FacesCamera)
         FaceCamera();
 }
 
 void AModelInstance::SetUseOwnLight(TBOOL a_bFlag)
 {
     if (a_bFlag)
-        m_uiUnk5C |= FLAG_OwnLight;
+        m_uiFlags |= FLAG_OwnLight;
     else
-        m_uiUnk5C &= ~FLAG_OwnLight;
+        m_uiFlags &= ~FLAG_OwnLight;
 }
 
 void AModelInstance::SetLightDirection(const TVector4 &a_rcDirection)
@@ -240,9 +240,9 @@ void AModelInstance::SetLightColour(TUINT32 a_uiColour)
 void AModelInstance::SetUseOwnAmbient(TBOOL a_bFlag)
 {
     if (a_bFlag)
-        m_uiUnk5C |= FLAG_OwnAmbient;
+        m_uiFlags |= FLAG_OwnAmbient;
     else
-        m_uiUnk5C &= ~FLAG_OwnAmbient;
+        m_uiFlags &= ~FLAG_OwnAmbient;
 }
 
 void AModelInstance::SetAmbientColour(TUINT32 a_uiColour)
@@ -324,8 +324,8 @@ TBOOL AModelInstance::CullAndRender(TModelSceneObject *a_pUnk)
     a_pUnk->m_pModelInstance->SetLOD(0);
     pContext->m_fAlphaBlend = 1.0f;
     a_pUnk->m_TransformObject.Push();
-    if (m_pUnk4C->m_eFlags & TModelSceneObject::FLAGS_OPACITY)
-        pContext->m_fAlphaBlend = m_pUnk4C->m_fOpacity;
+    if (m_pSceneObject->m_eFlags & TModelSceneObject::FLAGS_OPACITY)
+        pContext->m_fAlphaBlend = m_pSceneObject->m_fOpacity;
     a_pUnk->m_pModelInstance->m_fnCustomRenderCb(a_pUnk->m_pModelInstance, a_pUnk->m_pModelInstance->m_pCustomRenderCbUserData);
     a_pUnk->m_TransformObject.Pop();
     return TTRUE;

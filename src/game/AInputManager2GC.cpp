@@ -11,12 +11,12 @@ void AInputManager2::UpdateControllers()
     TINT iDevice = 0;
     TINT iCount = 0;
     for (TINT i = 0; i < 2; i++) {
-        m_aUnk4[i].Clear();
+        m_aControllers[i].Clear();
         TInputGCDeviceController *pController;
         while ((pController = (TInputGCDeviceController *)pInterface->GetDeviceByIndex(&TInputGCDeviceController::ms_oClass, iDevice++)) != TNULL) {
             if (pController->IsEnabled() && pController->GetPortIndex() < 2) {
-                m_aUnk4[i].m_pUnk0 = pController;
-                m_aUnk4[i].m_iUnk4 = iCount;
+                m_aControllers[i].m_pDevice = pController;
+                m_aControllers[i].m_iIndex = iCount;
                 TBOOL bCreated = AVibrationManager::ms_pSingleton != TNULL;
                 if (bCreated)
                     AVibrationManager::ms_pSingleton->Alloc(pController);
@@ -31,8 +31,8 @@ void AInputManager2::GetCameraAimAxis(TVector2 *a_pOut, AInputDeviceHandle *a_pS
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
-    if (a_pSlot->m_pUnk0) {
-        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pSlot->m_pUnk0;
+    if (a_pSlot->m_pDevice) {
+        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pSlot->m_pDevice;
         a_pOut->x = pController->m_fSubStickX;
         a_pOut->y = pController->m_fSubStickY;
     }
@@ -42,8 +42,8 @@ void AInputManager2::GetCameraMoveAxis(TVector2 *a_pOut, AInputDeviceHandle *a_p
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
-    if (a_pSlot->m_pUnk0) {
-        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pSlot->m_pUnk0;
+    if (a_pSlot->m_pDevice) {
+        TInputGCDeviceController *pController = (TInputGCDeviceController *)a_pSlot->m_pDevice;
         a_pOut->x = pController->m_fStickX;
         a_pOut->y = -pController->m_fStickY;
     }
@@ -72,7 +72,7 @@ TBOOL AInputManager2::GetButtonDown(TINT a_iAction, const AInputDeviceHandle &a_
 TBOOL AInputManager2::GetButtonDown(TINT a_iAction)
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk4[i].IsUsed() && GetButtonDown(a_iAction, m_aUnk4[i]))
+        if (m_aControllers[i].IsUsed() && GetButtonDown(a_iAction, m_aControllers[i]))
             return TTRUE;
     }
     return TFALSE;
@@ -88,7 +88,7 @@ void AInputManager2::GetCursorXY(TINT *a_pOut1, TINT *a_pOut2)
 
 AInputDeviceHandle *AInputManager2::GetControllerHandle(TINT a_iIndex)
 {
-    return &m_aUnk4[a_iIndex];
+    return &m_aControllers[a_iIndex];
 }
 
 TINT AInputManager2::GetDevicePort(TInputDevice *a_pDevice)
@@ -101,9 +101,9 @@ TINT AInputManager2::GetDevicePort(TInputDevice *a_pDevice)
 TBOOL AInputManager2::IsAnyButtonPressed()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk4[i].IsUsed() == TTRUE) {
+        if (m_aControllers[i].IsUsed() == TTRUE) {
             for (TINT iButton = 0x10000; iButton <= TInputDeviceController::VIRTSTK_DPAD; iButton++) {
-                if (((TInputGCDeviceController *)m_aUnk4[i].GetPointer())->IsDown(iButton) == TTRUE)
+                if (((TInputGCDeviceController *)m_aControllers[i].GetPointer())->IsDown(iButton) == TTRUE)
                     return TTRUE;
             }
         }

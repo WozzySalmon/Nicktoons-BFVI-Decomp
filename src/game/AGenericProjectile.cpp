@@ -251,7 +251,7 @@ void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
         if (m_pOwner->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10))
             continue;
         TVector4 vDirection = pEntity->GetPosition() - a_rcPosition;
-        TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fUnk68;
+        TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fEntityRadius;
         if (fDistance > m_fRadius)
             continue;
         vDirection.NormaliseXZ();

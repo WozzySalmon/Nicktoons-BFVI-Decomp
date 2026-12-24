@@ -42,18 +42,18 @@ void AProjectileCrustyBoomerang::Launch()
     vHalfWay.NormaliseXZ();
     vHalfWay *= fDistance * 0.5f;
     SetState(STATE_Out);
-    TVector4 vSide = vHalfWay * pOwner->Unk7F0E54F0();
+    TVector4 vSide = vHalfWay * pOwner->GetBoomerangSide();
     vSide.RotateY(g_fHalfPi);
     m_vOutPoint = m_vTarget - vHalfWay + vSide;
     m_vOutPoint.y = m_vStart.y;
-    m_vOutPoint.y -= pOwner->Unk7F0E5530();
+    m_vOutPoint.y -= pOwner->GetBoomerangHeight();
     vSide.RotateY(g_fPi);
     m_vBackPoint = m_vTarget - vHalfWay + vSide;
     m_vBackPoint.y = m_vStart.y;
     TVector4 vVelocity = m_vOutPoint - m_vStart;
     vVelocity.Normalise();
     m_vFacing = vVelocity;
-    vVelocity.Multiply(pOwner->Unk7F0E5520());
+    vVelocity.Multiply(pOwner->GetBoomerangMaxSpeed());
     SetVelocity(vVelocity);
 }
 
@@ -67,7 +67,7 @@ void AProjectileCrustyBoomerang::Tick(TFLOAT a_fDeltaTime)
 {
     AGenericProjectile::Tick(a_fDeltaTime);
     ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
-    m_vFacing.RotateY(a_fDeltaTime * g_fTwoPi * pOwner->Unk7F0E5510());
+    m_vFacing.RotateY(a_fDeltaTime * g_fTwoPi * pOwner->GetBoomerangSpin());
     switch (m_eState) {
     case STATE_None:
         break;
@@ -87,7 +87,7 @@ void AProjectileCrustyBoomerang::Tick(TFLOAT a_fDeltaTime)
     }
     case STATE_Turn: {
         TVector4 vVelocity = GetVelocity();
-        vVelocity.RotateY(-pOwner->Unk7F0E5520() * pOwner->Unk7F0E54F0() * a_fDeltaTime);
+        vVelocity.RotateY(-pOwner->GetBoomerangMaxSpeed() * pOwner->GetBoomerangSide() * a_fDeltaTime);
         SetVelocity(vVelocity);
         TVector4 vDirection = m_vTarget - GetPosition();
         vDirection.y = m_vStart.y - GetPosition().y;
@@ -109,7 +109,7 @@ void AProjectileCrustyBoomerang::Tick(TFLOAT a_fDeltaTime)
         break;
     case STATE_Curve: {
         TVector4 vVelocity = GetVelocity();
-        vVelocity.RotateY(-pOwner->Unk7F0E5500() * a_fDeltaTime);
+        vVelocity.RotateY(-pOwner->GetBoomerangTurnSpeed() * a_fDeltaTime);
         vVelocity.Normalise();
         vVelocity.Multiply(GetSpeed());
         SetVelocity(vVelocity);
@@ -145,13 +145,13 @@ void AProjectileCrustyBoomerang::SetState(TINT a_eState)
 TFLOAT AProjectileCrustyBoomerang::GetSpeed()
 {
     ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
-    TFLOAT fRange = pOwner->Unk7F0E5520() - pOwner->Unk7F0E5540();
+    TFLOAT fRange = pOwner->GetBoomerangMaxSpeed() - pOwner->GetBoomerangMinSpeed();
     TFLOAT fHeight = m_vStart.y - m_vPosition.y;
-    TFLOAT fSpeed = pOwner->Unk7F0E5520() - fRange * (fHeight / (pOwner->Unk7F0E5530() - 0.05f));
-    if (fSpeed > pOwner->Unk7F0E5520())
-        fSpeed = pOwner->Unk7F0E5520();
-    else if (fSpeed < pOwner->Unk7F0E5540())
-        fSpeed = pOwner->Unk7F0E5540();
+    TFLOAT fSpeed = pOwner->GetBoomerangMaxSpeed() - fRange * (fHeight / (pOwner->GetBoomerangHeight() - 0.05f));
+    if (fSpeed > pOwner->GetBoomerangMaxSpeed())
+        fSpeed = pOwner->GetBoomerangMaxSpeed();
+    else if (fSpeed < pOwner->GetBoomerangMinSpeed())
+        fSpeed = pOwner->GetBoomerangMinSpeed();
     return fSpeed;
 }
 

@@ -40,7 +40,7 @@ void ASkinMaterial::SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bUnk)
 }
 
 ASkinMesh::ASkinMesh()
-    : m_uiUnk10(0), m_pUnk14(TNULL)
+    : m_uiUnk10(0), m_pOwnMaterial(TNULL)
 {
 }
 
@@ -51,7 +51,7 @@ ASkinMesh::~ASkinMesh()
 void ASkinMesh::OnDestroy()
 {
     AModelLoader::DestroyMaterial(m_pMaterial);
-    if (m_pUnk14 != TNULL)
-        AModelLoader::DestroyMaterial(m_pUnk14);
+    if (m_pOwnMaterial != TNULL)
+        AModelLoader::DestroyMaterial(m_pOwnMaterial);
     TMesh::OnDestroy();
 }

@@ -20,20 +20,20 @@ TDEFINE_CLASS_NORUNTIME(SaveLoad, AGameState, 0x10000, 1);
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 SaveLoad::SaveLoad()
-    : m_iUnk2C(0)
+    : m_iOldRenderMask(0)
 {
     lbl_80135098->SetContext(0);
 }
 
 void SaveLoad::OnActivate()
 {
-    m_iUnk2C = lbl_80135764;
+    m_iOldRenderMask = lbl_80135764;
     SetRenderMask(0x40);
     AGameState::OnActivate();
 }
 
 void SaveLoad::OnDeactivate()
 {
-    SetRenderMask(m_iUnk2C);
+    SetRenderMask(m_iOldRenderMask);
     AGameState::OnDeactivate();
 }

@@ -54,7 +54,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     if (a_pProperties->m_iPairCount > 0) {
         AWaypointDataPath oPath = lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
-        m_vRespawnPoint = oPath.GetPoint(0).m_pUnk08->m_vPosition;
+        m_vRespawnPoint = oPath.GetPoint(0).m_pNode->m_vPosition;
         m_uiZoneFlags |= FLAG_HasRespawnPoint;
     }
     TBOOL bActive = TTRUE;
@@ -79,7 +79,7 @@ void APropDeathZone::PostCreate()
 
 void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 3) {
+    if (a_rcPacket.m_iMessage == 3) {
         if (!IsZoneFlag(FLAG_Active))
             return;
         if (!(a_pCaller->GetFlags() & 0x10)) {
@@ -118,9 +118,9 @@ void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         m_oVictims.PushBack(pVictim);
         m_pFlags->m_uFlags |= 0x100;
         m_pFlags->m_uFlags &= ~0x4000;
-    } else if (a_rcPacket.m_iUnk0 == 1) {
+    } else if (a_rcPacket.m_iMessage == 1) {
         SetActive(!IsZoneFlag(FLAG_Active));
-    } else if (a_rcPacket.m_iUnk0 == 10) {
+    } else if (a_rcPacket.m_iMessage == 10) {
         if (!m_oVictims.IsEmpty()) {
             T2DList<Victim>::Iterator it = m_oVictims.Begin();
             while (it != m_oVictims.End()) {

@@ -187,7 +187,7 @@ TBOOL ACharacterLoader::IsLoading(TFLOAT a_fDeltaTime)
             return TTRUE;
     }
     for (i = 0; i < m_oModels.Count(); i++) {
-        if (!(m_oModels.AtUnsafe(i)->m_pUnk44->m_uiFlags & 2))
+        if (!(m_oModels.AtUnsafe(i)->m_pModel->m_uiFlags & 2))
             return TTRUE;
     }
 

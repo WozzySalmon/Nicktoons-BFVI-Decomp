@@ -87,7 +87,7 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case STATE_Loading:
         if (!AAssetStreaming::ms_pSingleton->HasActiveJobs()
-            && (!IsCreated(lbl_801352EC) || !lbl_801352EC->IsUnkC45C() || (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()))) {
+            && (!IsCreated(lbl_801352EC) || !lbl_801352EC->HasVIS() || (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()))) {
             m_oText.RemoveSelf();
             g_oTheApp.SetRenderWorld(TFALSE);
             AMusicManager::ms_pSingleton->PauseNow();
@@ -194,7 +194,7 @@ void AMovieState::OnRemoval()
 
 TINT AMovieState::CheckForControllerRemoval()
 {
-    return !AInputManager2::ms_pSingleton->m_aUnk14.IsEmpty();
+    return !AInputManager2::ms_pSingleton->m_oInGameControllers.IsEmpty();
 }
 
 void AMovieState::PlaceText()

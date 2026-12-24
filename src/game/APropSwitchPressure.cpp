@@ -113,9 +113,9 @@ void APropSwitchPressure::Unk7F127CE0() {}
 
 void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5) {
+    if (a_rcPacket.m_iMessage == 5) {
         // An attack; 14 is a slam.
-        if (*(TINT *)a_rcPacket.m_pUnk4 == 14 && m_eState == STATE_Idle) {
+        if (*(TINT *)a_rcPacket.m_pData == 14 && m_eState == STATE_Idle) {
             m_fPressTimer = 0.2f;
             if (HasUnlockEvent()) {
                 DoLevelEvent();
@@ -124,7 +124,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
                 m_eState = STATE_Pressing;
             }
         }
-    } else if (a_rcPacket.m_iUnk0 == 3) {
+    } else if (a_rcPacket.m_iMessage == 3) {
         if (!m_bSlam) {
             m_fPressTimer = 0.2f;
             if (m_eState == STATE_Idle) {
@@ -136,7 +136,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
                 }
             }
         }
-    } else if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
+    } else if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
         if (m_eState == STATE_Idle) {
             m_fPressTimer = 0.2f;
             AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);

@@ -42,14 +42,14 @@ public:
     TINT m_iUnk34;            // 0x34
     TINT m_iState;            // 0x38
     ALevelInput m_oButtons;  // 0x3C
-    APlayerDebugDisplay *m_pUnk60;   // 0x60
+    APlayerDebugDisplay *m_pPlayerDebug;   // 0x60
     TString8 m_strLevel;      // 0x64
     TBOOL m_bHasTarget;       // 0x70: of the mouse
     TVector4 m_vTarget;       // 0x80
     TBOOL m_bWaiting;         // 0x90: black until the level is ready
     TFLOAT m_fWait;           // 0x94
     TBOOL m_bToMainMenu;      // 0x98
-    TBOOL m_bUnk9C;           // 0x9C
+    TBOOL m_bLastMovie;           // 0x9C
     TBOOL m_bFadedIn;         // 0xA0
 };
 

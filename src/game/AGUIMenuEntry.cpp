@@ -9,7 +9,7 @@
 #include "game/AGUIManager.h"
 
 AGUIMenuEntry::AGUIMenuEntry(const TWCHAR *a_wszLabel, const AGUIMenuEntryStyle *a_pStyle)
-    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame), m_pStyle(a_pStyle)
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame), m_pStyle(a_pStyle)
 {
     Init(a_wszLabel);
     ShowFrame(TFALSE);
@@ -58,7 +58,7 @@ void AGUIMenuEntry::Init(const TWCHAR *a_wszLabel)
     m_oUnderlineArea.GetDimensions(fAreaWidth, fAreaHeight);
 
     // Below the last line.
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TINT iNumLines = TMath::FloorToInt(pFont->GetTextHeightWrapped(a_wszLabel, fTextWidth, 1.0f) / pFont->GetLineHeight());
     TFLOAT fMargin = pFont->GetLinesMargin();
     m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnderlineOffset * ((iNumLines - 1) * fMargin + fAreaHeight) * 0.5f);
@@ -114,13 +114,13 @@ void AGUIMenuEntry::SetStyle(const AGUIFrameStyle *a_pStyle)
 
 void AGUIMenuEntry::InitAnimation()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 0;
     oSettings.m_iMode = 2;
     oSettings.m_fMax = pData->m_fSelectAnimation;
-    oSettings.m_fPeriod = pData->m_fUnk5F0;
-    oSettings.m_fMin = pData->m_fUnk5EC;
+    oSettings.m_fPeriod = pData->m_fSelectPeriod;
+    oSettings.m_fMin = pData->m_fSelectMin;
     oSettings.m_fStartValue = 1.0f;
     m_oScale.SetSettings(oSettings);
 }

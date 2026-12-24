@@ -154,13 +154,13 @@ void ASavageCabbage::Create()
     m_iSpitNode = m_apHeads[1]->m_pModelInstance->GetNode("ch_locator_spit");
     m_iVomitNode = m_apHeads[2]->m_pModelInstance->GetNode("ch_locator_vomit");
 
-    TModelAnimInterface *pAnim = m_apHeads[0]->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = m_apHeads[0]->m_pModelInstance->m_pAnimInterface;
     m_aAnimations[0].m_aiIDs[ANIMATION_Idle] = pAnim->GetAnimID("idle_h1");
     m_aAnimations[0].m_aiIDs[ANIMATION_AmusingIdle] = pAnim->GetAnimID("amusingidle_h1");
     m_aAnimations[0].m_aiIDs[ANIMATION_Angry] = pAnim->GetAnimID("angry_h1");
     m_aAnimations[0].m_aiIDs[ANIMATION_Flinch] = pAnim->GetAnimID("flinch_h1");
     m_aAnimations[0].m_aiIDs[ANIMATION_Death] = pAnim->GetAnimID("death_h1");
-    TModelAnimInterface *pAnim2 = m_apHeads[1]->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim2 = m_apHeads[1]->m_pModelInstance->m_pAnimInterface;
     m_aAnimations[1].m_aiIDs[ANIMATION_Idle] = pAnim2->GetAnimID("idle_h2");
     m_aAnimations[1].m_aiIDs[ANIMATION_AmusingIdle] = pAnim2->GetAnimID("amusingidle_h2");
     m_aAnimations[1].m_aiIDs[ANIMATION_Angry] = pAnim2->GetAnimID("angry_h2");
@@ -168,7 +168,7 @@ void ASavageCabbage::Create()
     m_aAnimations[1].m_aiIDs[ANIMATION_Death] = pAnim2->GetAnimID("death_h2");
     m_aAnimations[1].m_aiIDs[ANIMATION_Spit] = pAnim2->GetAnimID("spit_h2");
     m_aAnimations[1].m_aiIDs[ANIMATION_SpitUp] = pAnim2->GetAnimID("spitup_h2");
-    TModelAnimInterface *pAnim3 = m_apHeads[2]->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim3 = m_apHeads[2]->m_pModelInstance->m_pAnimInterface;
     m_aAnimations[2].m_aiIDs[ANIMATION_Idle] = pAnim3->GetAnimID("idle_h3");
     m_aAnimations[2].m_aiIDs[ANIMATION_AmusingIdle] = pAnim3->GetAnimID("amusingidle_h3");
     m_aAnimations[2].m_aiIDs[ANIMATION_Angry] = pAnim3->GetAnimID("angry_h3");
@@ -193,22 +193,22 @@ void ASavageCabbage::Create()
     m_pState = new AEntityStateComponent(this);
 
     if (!m_pCollision) {
-        ACollisionModelSet *pMeshes = m_apHeads[0]->m_pModelInstance->m_pUnk44->m_pCollision;
+        ACollisionModelSet *pMeshes = m_apHeads[0]->m_pModelInstance->m_pModel->m_pCollision;
         m_apMeshes[0] = new ACollisionModelInstance();
-        m_apMeshes[0]->Create(pMeshes, m_apHeads[0]->m_pModelInstance->m_pUnk4C);
-        pMeshes = m_apHeads[1]->m_pModelInstance->m_pUnk44->m_pCollision;
+        m_apMeshes[0]->Create(pMeshes, m_apHeads[0]->m_pModelInstance->m_pSceneObject);
+        pMeshes = m_apHeads[1]->m_pModelInstance->m_pModel->m_pCollision;
         m_apMeshes[1] = new ACollisionModelInstance();
-        m_apMeshes[1]->Create(pMeshes, m_apHeads[1]->m_pModelInstance->m_pUnk4C);
-        pMeshes = m_apHeads[2]->m_pModelInstance->m_pUnk44->m_pCollision;
+        m_apMeshes[1]->Create(pMeshes, m_apHeads[1]->m_pModelInstance->m_pSceneObject);
+        pMeshes = m_apHeads[2]->m_pModelInstance->m_pModel->m_pCollision;
         m_apMeshes[2] = new ACollisionModelInstance();
-        m_apMeshes[2]->Create(pMeshes, m_apHeads[2]->m_pModelInstance->m_pUnk4C);
+        m_apMeshes[2]->Create(pMeshes, m_apHeads[2]->m_pModelInstance->m_pSceneObject);
         m_pCollision = new ACollisionObject(this, 1, 0);
         m_pCollision->SetHalfSize(s_avHeadSizes[0]);
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pCollision->m_iGroups = -0xB1;
         m_pCollision->m_pModelInstance = m_apMeshes[0];
     }
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
 
     // The original hides the first head's effects each time.
     m_oHeadFX1.Initialize("CabbageHead1.trb", m_apHeads[0]);
@@ -438,7 +438,7 @@ void ASavageCabbage::Tick(TFLOAT a_fDeltaTime)
 // Not a member: a member's own copy would leave its 1.0f in .rodata.
 static inline void PlayAnimation(ASavageCabbage *a_pCabbage, TINT a_iAnimation, TFLOAT a_fBlend)
 {
-    TModelAnimInterface *pAnim = a_pCabbage->m_apHeads[a_pCabbage->m_iHead]->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnim = a_pCabbage->m_apHeads[a_pCabbage->m_iHead]->m_pModelInstance->m_pAnimInterface;
     pAnim->StopAllAnims(a_fBlend);
     const ASavageCabbage::HeadAnimations *pHeads = a_pCabbage->m_aAnimations;
     pAnim->AddAnim(pHeads[a_pCabbage->m_iHead].m_aiIDs[a_iAnimation], a_fBlend, 1.0f, 1.0f);
@@ -842,8 +842,8 @@ inline void ASavageCabbage::HitAllAround(TFLOAT a_fRadius)
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
     AEntityIOPacket oPacket;
-    oPacket.m_iUnk0 = 6;
-    oPacket.m_pUnk4 = &oMessage;
+    oPacket.m_iMessage = 6;
+    oPacket.m_pData = &oMessage;
     for (TUINT32 i = 0; i < uiCount; i++)
         pResults[i].m_pEntity->HandleEntityIO(this, oPacket);
 }
@@ -1051,13 +1051,13 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
 
 void ASavageCabbage::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 != 5 || m_iEntityState == STATE_NextHead)
+    if (a_rcPacket.m_iMessage != 5 || m_iEntityState == STATE_NextHead)
         return;
     TBOOL bCanBeHit = GetNumDeadTentacles() == NUM_TENTACLES;
     if (bCanBeHit != TTRUE || m_fNoHitTime > 0.0f)
         return;
     m_fNoHitTime = 0.25f;
-    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
     if (!m_bInvulnerable)
         m_iHits += pMessage->m_iDamage;
     if (m_iHits >= m_aiHitPoints[m_iHead]) {
@@ -1101,7 +1101,7 @@ void ASavageCabbage::SetMatrix(const TMatrix44 &a_rcMatrix)
 void ASavageCabbage::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
 }
 
 void ASavageCabbage::SetPosition(const TVector4 &a_rcPosition)

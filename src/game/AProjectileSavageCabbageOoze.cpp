@@ -48,7 +48,7 @@ void AProjectileSavageCabbageOoze::OnHitWorld(AProjectileHit *a_pHit)
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         AAttackMessage oHit(0, m_vPosition, ((TUnk7F15A74COwner *)m_pOwner)->m_iDamage, ((TUnk7F15A74COwner *)m_pOwner)->m_iRecoil, TVector4::VEC_ZERO, 0);
-        oPacket.m_pUnk4 = &oHit;
+        oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
 }
@@ -61,7 +61,7 @@ void AProjectileSavageCabbageOoze::OnHitPlayer(AProjectileHit *a_pHit)
     AEntityIOPacket oPacket(6, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         AAttackMessage oHit(0, m_vPosition, ((TUnk7F15A74COwner *)m_pOwner)->m_iDamage, ((TUnk7F15A74COwner *)m_pOwner)->m_iRecoil, TVector4::VEC_ZERO, 0);
-        oPacket.m_pUnk4 = &oHit;
+        oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
 }

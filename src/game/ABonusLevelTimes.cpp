@@ -22,7 +22,7 @@ ABonusLevelTimes::~ABonusLevelTimes()
 
 void ABonusLevelTimes::Init()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     for (TINT i = 0; i < NUM_TIMES; i++) {
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
@@ -30,9 +30,9 @@ void ABonusLevelTimes::Init()
         m_aTimes[i].SetAnchors(1, 4);
     }
     SetElementScale(&m_aTimes[TIME_Now], pData->m_fBonusTimesScale);
-    SetElementScale(&m_aTimes[TIME_ToBeat], pData->m_fUnk9AC);
-    m_aTimes[TIME_Now].SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oBonusTimeText);
-    m_aTimes[TIME_ToBeat].SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkF4);
+    SetElementScale(&m_aTimes[TIME_ToBeat], pData->m_fTimeToBeatScale);
+    m_aTimes[TIME_Now].SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oBonusTimeText);
+    m_aTimes[TIME_ToBeat].SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnkF4);
     m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection(pData->m_szBonusTimesPicture), TTRUE);
     AddChildTail(&m_oPicture);
     TFLOAT fWidth, fHeight;
@@ -54,7 +54,7 @@ void ABonusLevelTimes::ShowTimes()
 
 void ABonusLevelTimes::GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avBonusTimes;
+    const TVector2 *pPositions = AGUIManager::ms_pSingleton->m_pData->m_avBonusTimes;
     a_rfX = pPositions[a_iTime].x;
     a_rfY = pPositions[a_iTime].y;
 }

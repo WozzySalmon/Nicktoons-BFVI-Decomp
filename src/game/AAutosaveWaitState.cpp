@@ -39,8 +39,8 @@ TBOOL AAutosaveWaitState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AAutosaveWaitState::OnInsertion()
 {
-    m_oText.SetUnk50(0x40);
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
+    m_oText.SetGroups(0x40);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(0x65));
     m_oText.Show();
     AGameState::OnInsertion();

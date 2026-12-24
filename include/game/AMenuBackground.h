@@ -67,7 +67,7 @@ public:
     T2GUIRectangle m_oUnk14;     // 0x14
     TINT m_iType;              // 0x8C
     TBOOL m_bShown;            // 0x90
-    AMenuVortex *m_pUnk94;    // 0x94
+    AMenuVortex *m_pVortex;    // 0x94
     TINT m_iUnk98;             // 0x98
 
     virtual ~AMenuBackground();

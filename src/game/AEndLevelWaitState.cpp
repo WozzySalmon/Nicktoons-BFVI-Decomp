@@ -52,21 +52,21 @@ void ALoadNextLevelAction::Set(AGameEventManager::Event *a_pEvent, TBOOL a_bQuie
 TFLOAT AEndLevelWaitState::UnkStripped() { return -1.0f; }
 
 AEndLevelWaitState::AEndLevelWaitState()
-    : m_iAction(ACTION_None), m_pEvent(TNULL), m_iUnk3FC(0)
+    : m_iAction(ACTION_None), m_pEvent(TNULL), m_iOldRenderMask(0)
 {
-    m_oUnk2C.SetUnk50(0x80);
+    m_oLoadingText.SetGroups(0x80);
 }
 
 AEndLevelWaitState::~AEndLevelWaitState()
 {
-    m_oUnk2C.RemoveSelf();
+    m_oLoadingText.RemoveSelf();
 }
 
 void AEndLevelWaitState::OnActivate()
 {
-    m_iUnk3FC = lbl_80135764;
+    m_iOldRenderMask = lbl_80135764;
     SetRenderMask(0x80);
-    lbl_80135760->GetRootElement()->AddChildTail(&m_oUnk2C);
+    lbl_80135760->GetRootElement()->AddChildTail(&m_oLoadingText);
     AGameState::OnActivate();
     lbl_801351E8->ShowForState(0x41);
     lbl_801351E8->Show();
@@ -74,9 +74,9 @@ void AEndLevelWaitState::OnActivate()
 
 void AEndLevelWaitState::OnDeactivate()
 {
-    SetRenderMask(m_iUnk3FC);
+    SetRenderMask(m_iOldRenderMask);
     lbl_801351E8->Hide();
-    m_oUnk2C.RemoveSelf();
+    m_oLoadingText.RemoveSelf();
     AGameState::OnDeactivate();
 }
 
@@ -88,10 +88,10 @@ void AEndLevelWaitState::OnRemoval()
         pUnk->EndLevel(m_pEvent);
         break;
     case ACTION_EnterLevel:
-        pUnk->EnterLevel(m_oUnk3B0.m_szName, m_oUnk3B0.m_bQuiet);
+        pUnk->EnterLevel(m_oEnterLevel.m_szName, m_oEnterLevel.m_bQuiet);
         break;
     case ACTION_LoadNextLevel:
-        pUnk->LoadNextLevel(m_oUnk3F4.m_pEvent, m_oUnk3F4.m_bQuiet);
+        pUnk->LoadNextLevel(m_oLoadNextLevel.m_pEvent, m_oLoadNextLevel.m_bQuiet);
         break;
     }
     AGameState::OnRemoval();
@@ -116,10 +116,10 @@ void AEndLevelWaitState::SetEvent(AGameEventManager::Event *a_pEvent)
 
 void AEndLevelWaitState::SetLevel(const TCHAR *a_szName, TBOOL a_bQuiet)
 {
-    m_oUnk3B0.Set(a_szName, a_bQuiet);
+    m_oEnterLevel.Set(a_szName, a_bQuiet);
 }
 
 void AEndLevelWaitState::SetNextLevel(AGameEventManager::Event *a_pEvent, TBOOL a_bQuiet)
 {
-    m_oUnk3F4.Set(a_pEvent, a_bQuiet);
+    m_oLoadNextLevel.Set(a_pEvent, a_bQuiet);
 }

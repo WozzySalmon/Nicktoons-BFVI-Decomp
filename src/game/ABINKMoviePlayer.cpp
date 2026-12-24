@@ -92,7 +92,7 @@ ABINKMoviePlayer::ABINKMoviePlayer()
     m_pElement = new (g_apPoolBlocks[0]) AGUIPicture();
     m_pElement->Create(640.0f, 480.0f);
     m_pElement->SetColour(0xFF);
-    m_pElement->SetUnk50(0x10);
+    m_pElement->SetGroups(0x10);
 }
 
 ABINKMoviePlayer::~ABINKMoviePlayer()

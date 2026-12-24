@@ -23,7 +23,7 @@ extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 inline TINT APickupSpeedBoost::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
 inline TINT APickupSpeedBoost::GetFadeTime() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
-inline TFLOAT APickupSpeedBoost::GetFactor() { return lbl_801355B4->m_pData->m_fUnk98; }
+inline TFLOAT APickupSpeedBoost::GetFactor() { return lbl_801355B4->m_pData->m_fSpeedFactor; }
 inline const TCHAR *APickupSpeedBoost::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
 inline TFLOAT APickupSpeedBoost::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
 inline TINT APickupSpeedBoost::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }

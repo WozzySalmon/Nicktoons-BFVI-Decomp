@@ -23,14 +23,14 @@ APlayerDebugDisplay::APlayerDebugDisplay()
         m_aTexts[i].SetTransform(0.0f, lbl_80135214->GetLineHeight() * (TFLOAT)(i + 1), 0.0f);
         AddChildTail(&m_aTexts[i]);
     }
-    SetUnk50(1);
+    SetGroups(1);
 }
 
 APlayerDebugDisplay::~APlayerDebugDisplay() {}
 
 void APlayerDebugDisplay::Tick(TFLOAT a_fDeltaTime)
 {
-    TINT iMaxHealth = APlayerEntity::ms_pData->m_iUnk04;
+    TINT iMaxHealth = APlayerEntity::ms_pData->m_iMaxHealth;
     TINT iController = -1;
     for (TINT i = 0; i < NUM_LINES; i++) {
         APlayer *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(i);

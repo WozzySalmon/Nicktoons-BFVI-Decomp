@@ -129,9 +129,9 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
 
         TVector4 vPosition = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-        if (pInput->GetButtonDown(3, pInput->m_aUnk4[0]))
+        if (pInput->GetButtonDown(3, pInput->m_aControllers[0]))
             vPosition.y += a_fDeltaTime * 10.0f;
-        else if (pInput->GetButtonDown(2, pInput->m_aUnk4[0]))
+        else if (pInput->GetButtonDown(2, pInput->m_aControllers[0]))
             vPosition.y -= a_fDeltaTime * 10.0f;
         lbl_80135134->GetCurrentCamera()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         break;

@@ -39,7 +39,7 @@ public:
     void FlushOrderTables();
 
     DisplayParams m_oDisplayParams; // 0x690
-    TTextureFactoryHAL *m_pUnk6A4;      // 0x6A4
+    TTextureFactoryHAL *m_pTextureFactory;      // 0x6A4
     TGenericDList m_oOrderTables; // 0x6A8
 };
 

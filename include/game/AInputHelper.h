@@ -7,7 +7,7 @@
 
 // What IsJustDownWithResult finds: whether an action was pressed and by whom.
 struct AInputHelperResult {
-    TINT m_iUnk0;
+    TINT m_iPressed;
     AInputDeviceHandle m_oController;
 };
 

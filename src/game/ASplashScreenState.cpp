@@ -42,10 +42,10 @@ void ASplashScreenState::OnInsertion()
 {
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
     ShowBackgroundPicture(strBackground.GetBuffer(), 0);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(544));
-    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame);
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetAnchors(7, 7);

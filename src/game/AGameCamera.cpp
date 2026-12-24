@@ -252,12 +252,12 @@ void AGameCamera::Update(TFLOAT a_fDeltaTime)
 inline void AGameCamera::SetCelebrating(TBOOL a_bCelebrating)
 {
     AModelInstance *pInstance = m_pCelebratingPlayer->GetModelComponent()->m_pModelInstance;
-    TINT iFlags = pInstance->m_uiUnk5C;
+    TINT iFlags = pInstance->m_uiFlags;
     if (a_bCelebrating)
         iFlags |= 0x2000;
     else
         iFlags &= ~0x2000;
-    pInstance->m_uiUnk5C = iFlags;
+    pInstance->m_uiFlags = iFlags;
     AEnemyManager::ms_pSingleton->PauseForCutscene(a_bCelebrating);
     m_bCelebrating = a_bCelebrating;
 }

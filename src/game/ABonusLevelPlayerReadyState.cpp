@@ -20,12 +20,12 @@ extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 TDEFINE_CLASS_NORUNTIME(ABonusLevelPlayerReadyState, ABaseMenuState, 0x10000, 1);
 
 ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_iPlayer)
-    : m_oPrompt(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkAC)
+    : m_oPrompt(&AGUIManager::ms_pSingleton->m_pData->m_oUnkAC)
 {
-    m_iUnk15C0 = 1;
+    m_iNoBack = 1;
     lbl_80135098->SetContext(0);
-    m_oUnk15EC.AddMapping(1, 0, -1.0f);
-    m_oUnk15EC.Update(0.0f);
+    m_oButtons.AddMapping(1, 0, -1.0f);
+    m_oButtons.Update(0.0f);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
     m_strText.Format(T2Locale::ms_pSingleton->GetString(141), a_iPlayer + 1);
@@ -39,9 +39,9 @@ ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 
 void ABonusLevelPlayerReadyState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, pBox);
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
     m_oText.SetAnchors(7, 4);
@@ -57,7 +57,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     if (fTextWidth > fWidth - pBox->m_fMargin)
         fNewWidth = fTextWidth + pBox->m_fMargin;
     m_oMenu.SetDimensions(fNewWidth, fHeight);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
@@ -72,11 +72,11 @@ void ABonusLevelPlayerReadyState::OnRemoval()
 
 TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_oUnk15EC.Update(a_fDeltaTime);
+    m_oButtons.Update(a_fDeltaTime);
     if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
-        AInputHelperResult oResult = m_oUnk15EC.IsJustDownWithResult(1);
-        TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
-        if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
+        AInputHelperResult oResult = m_oButtons.IsJustDownWithResult(1);
+        TBOOL bSamePlayer = oResult.m_oController.m_pDevice == m_oController.m_pDevice;
+        if (oResult.m_iPressed == 1 && bSamePlayer == TTRUE)
             SetChosenEntry(0);
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);

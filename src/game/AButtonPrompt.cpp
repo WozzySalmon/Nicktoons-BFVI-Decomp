@@ -38,11 +38,11 @@ void AButtonPrompt::Init(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
     TStringManager::String16Copy(m_awText, a_wszText, 0x20);
     m_oButton.ShowText(m_awButton, TTRUE);
     m_oButton.SetAnchors(3, 3);
-    m_oButton.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oPromptButtonText);
+    m_oButton.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oPromptButtonText);
     m_oButton.ResetColour();
     m_oText.ShowText(m_awText, TTRUE);
     m_oText.SetAnchors(5, 5);
-    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oText.ResetColour();
     UpdateSize();
     AddChildTail(&m_oButton);

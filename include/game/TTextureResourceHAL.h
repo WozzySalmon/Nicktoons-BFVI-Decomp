@@ -50,25 +50,25 @@ public:
     TUINT32 m_uiFlags;     // 0x44
     TUINT8 m_aObj48[0x0C]; // 0x48
     TUINT8 m_aObj54[0x0C]; // 0x54
-    TUINT32 m_uiUnk60;     // 0x60
-    void *m_pUnk64;        // 0x64
-    void *m_pUnk68;        // 0x68
-    TUINT16 m_uiUnk6C;     // 0x6C
+    TUINT32 m_uiTlut;     // 0x60
+    void *m_pPalette1;        // 0x64
+    void *m_pPalette2;        // 0x68
+    TUINT16 m_uiPaletteEntries;     // 0x6C
     TUINT32 m_iFormat;      // 0x70: the GX format
     TUINT32 m_iPaletteFormat;      // 0x74: the format of its palette
-    TUINT32 m_uiUnk78;     // 0x78
-    TUINT32 m_uiUnk7C;     // 0x7C
-    TUINT32 m_uiUnk80;     // 0x80
-    TUINT32 m_uiUnk84;     // 0x84
-    TUINT32 m_uiUnk88;     // 0x88
-    TFLOAT m_fUnk8C;       // 0x8C
-    TFLOAT m_fUnk90;       // 0x90
-    TFLOAT m_fUnk94;       // 0x94
+    TUINT32 m_uiWrapS;     // 0x78
+    TUINT32 m_uiWrapT;     // 0x7C
+    TUINT32 m_uiMaxAniso;     // 0x80
+    TUINT32 m_uiMagFilter;     // 0x84
+    TUINT32 m_uiMinFilter;     // 0x88
+    TFLOAT m_fMinLOD;       // 0x8C
+    TFLOAT m_fMaxLOD;       // 0x90
+    TFLOAT m_fLODBias;       // 0x94
     union {
         TUINT32 m_uiUnk98;      // 0x98
         TUINT16 m_auiSize98[2]; // 0x98
     };
-    TUINT32 m_uiUnk9C; // 0x9C
+    TUINT32 m_uiNumMipLevels; // 0x9C
     TUINT32 m_uiSize;  // 0xA0
 };
 

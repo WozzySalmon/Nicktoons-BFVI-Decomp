@@ -42,13 +42,13 @@ void AMessageBox::UnloadTRB()
 
 void AMessageBox::Init()
 {
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oText.SetAnchors(7, 7);
     m_oText.SetTransform(0.0f, -m_pData->m_fBottomMargin, 0.0f);
-    m_oText.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oText.SetUnk50(9);
+    m_oText.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oUnk464, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
+    m_oText.SetGroups(9);
     m_oText.EnableSounds(TFALSE);
-    m_oCost.SetUnk50(9);
+    m_oCost.SetGroups(9);
     TStringManager::String16Copy(m_awText, TS16_LITERAL("\000"));
 }
 
@@ -62,7 +62,7 @@ void AMessageBox::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     if (m_eState == STATE_FadeOut || m_eState == STATE_Hidden) {
         m_oCost.Show(a_iCount, a_iPickup, a_iTrophy);
         SetState(STATE_FadeIn);
-        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fCostMessageTime;
+        m_fTime = AGUIManager::ms_pSingleton->m_pData->m_fCostMessageTime;
     } else if (m_iNumCosts <= MAX_COSTS - 1) {
         Cost &rCost = m_aCosts[m_iNumCosts++];
         rCost.m_iCount = a_iCount;
@@ -108,7 +108,7 @@ void AMessageBox::Update(TFLOAT a_fDeltaTime)
         Cost &rCost = m_aCosts[--m_iNumCosts];
         m_oCost.Show(rCost.m_iCount, rCost.m_iPickup, rCost.m_iTrophy);
         SetState(STATE_FadeIn);
-        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fCostMessageTime;
+        m_fTime = AGUIManager::ms_pSingleton->m_pData->m_fCostMessageTime;
     }
     m_oFade.Update(a_fDeltaTime);
     switch (m_eState) {
@@ -181,7 +181,7 @@ TFLOAT AMessageBox::GetTop()
 
 TFLOAT AMessageBox::GetReadTime(const TWCHAR *a_wszText)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fUnit = 1.0f;
     TFLOAT fTime = 0.2f;
     switch (((ALocaleManager *)T2Locale::ms_pSingleton)->GetConsoleLanguage()) {

@@ -34,10 +34,10 @@ APropHUBCheckpoint::~APropHUBCheckpoint() {}
 
 TBOOL APropHUBCheckpoint::DoLevelEvent()
 {
-    if (m_pUnk74) {
-        if (lbl_801352C8->DoEvent(*m_pUnk74, 1)) {
-            delete m_pUnk74;
-            m_pUnk74 = TNULL;
+    if (m_pUnlockEvent) {
+        if (lbl_801352C8->DoEvent(*m_pUnlockEvent, 1)) {
+            delete m_pUnlockEvent;
+            m_pUnlockEvent = TNULL;
             return TTRUE;
         }
         return TFALSE;

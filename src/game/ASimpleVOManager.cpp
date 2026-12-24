@@ -34,7 +34,7 @@ signed char fn_7F1B0780(TINT a_iChannel);                   // whether it plays
 }
 
 ASimpleVOManager::ASimpleVOManager()
-    : m_iStream(0), m_iState(STATE_CLOSED), m_iChannel(-1), m_iSound(-1), m_szText(""), m_pUnk18(TNULL), m_iPaused(0)
+    : m_iStream(0), m_iState(STATE_CLOSED), m_iChannel(-1), m_iSound(-1), m_szText(""), m_pSubtitle(TNULL), m_iPaused(0)
 {
 }
 
@@ -69,7 +69,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             m_iState = STATE_PLAYING;
             StopSubtitle();
             if (!lbl_80135248->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
-                m_pUnk18 = ASubtitleManager::ms_pSingleton->Start(m_szText, MakeMask(0), -1.0f, 0);
+                m_pSubtitle = ASubtitleManager::ms_pSingleton->Start(m_szText, MakeMask(0), -1.0f, 0);
         }
         break;
     case STATE_PLAYING:
@@ -77,8 +77,8 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             StopSubtitle();
             m_iState = STATE_READY;
         }
-        if (m_pUnk18)
-            m_pUnk18->Update(a_fDeltaTime);
+        if (m_pSubtitle)
+            m_pSubtitle->Update(a_fDeltaTime);
         lbl_801352EC->IsLoaded();
         break;
     case STATE_PAUSED:
@@ -112,9 +112,9 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
 
 void ASimpleVOManager::StopSubtitle()
 {
-    if (m_pUnk18) {
-        ASubtitleManager::ms_pSingleton->Stop(m_pUnk18);
-        m_pUnk18 = TNULL;
+    if (m_pSubtitle) {
+        ASubtitleManager::ms_pSingleton->Stop(m_pSubtitle);
+        m_pSubtitle = TNULL;
     }
     m_iSound = -1;
 }
@@ -173,13 +173,13 @@ void ASimpleVOManager::SetPaused(TBOOL a_bPause)
     if (a_bPause == TTRUE) {
         if (m_iState == STATE_PLAYING) {
             m_iState = STATE_PAUSED;
-            if (m_pUnk18)
-                m_pUnk18->GetText().SetVisible(TFALSE);
+            if (m_pSubtitle)
+                m_pSubtitle->GetText().SetVisible(TFALSE);
         }
     } else {
         m_iState = STATE_PLAYING;
-        if (m_pUnk18)
-            m_pUnk18->GetText().SetVisible(TTRUE);
+        if (m_pSubtitle)
+            m_pSubtitle->GetText().SetVisible(TTRUE);
     }
 }
 

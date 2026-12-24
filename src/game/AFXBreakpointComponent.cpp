@@ -54,7 +54,7 @@ void AFXBreakpointComponent::Initialize(const TCHAR *a_szModelName)
     else
         m_pData = (Data *)m_pTRB->GetSymbolAddress("Main");
     if (m_pData) {
-        TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
+        TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pAnimInterface;
         m_pCompositions = new AFXCompositionInstance[m_pData->m_iNumFX];
         for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
             m_pData->m_pFX[i].m_iAnimationID = pAnimInterface->GetAnimID(m_pData->m_pFX[i].m_szAnimation);
@@ -84,7 +84,7 @@ void AFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
     if (m_pOwner->IsA(&ACharEntity::ms_oClass) == TTRUE)
         iSurface = ((ACharEntity *)m_pOwner)->GetMotor()->m_pSurface->m_iUnk00;
 
-    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
         FX &rFX = m_pData->m_pFX[i];
         TAnimation *pAnimation = pAnimInterface->GetAnimation(rFX.m_iAnimationID);

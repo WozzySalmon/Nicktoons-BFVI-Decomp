@@ -195,9 +195,9 @@ public:
     TBOOL IsLastEvent();
     TBOOL PlayLastMovie();
     TBOOL IsInBaseCamp();
-    void SetUnk428(TINT a_iUnk);
+    void SetSecretBonus(TINT a_iUnk);
     TBOOL Unk7F089F78();
-    TINT GetUnk428();
+    TINT GetSecretBonus();
     TBOOL IsInSecretBonusLevel();
     TBOOL IsInBonusLevel();
     TBOOL IsBaseCamp(const TCHAR *a_szLevel);
@@ -288,7 +288,7 @@ public:
     TString8 m_strMovie2;        // 0x40C
     TString8 m_strNextEvent;     // 0x418: waits until the movie is over
     TINT m_iContinuing;              // 0x424: 1 when a saved game goes on
-    TINT m_iUnk428;              // 0x428
+    TINT m_iSecretBonus;              // 0x428
     TINT m_iInLevel;              // 0x42C: 1 in a level
     THashTable m_oLevelNames;    // 0x430
     THashTable m_oSubQuestNames; // 0x45C

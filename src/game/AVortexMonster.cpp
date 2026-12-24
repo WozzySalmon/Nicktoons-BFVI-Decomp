@@ -96,10 +96,10 @@ void AVortexMonster::Create()
 {
     AVisibleEntity::Create();
     m_pCollision = new ACollisionObject(this, 1, -1);
-    ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
+    ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pModel->m_pCollision;
     if (pMeshes) {
         ACollisionModelInstance *pMesh = new ACollisionModelInstance();
-        pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
+        pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pSceneObject);
         GetCollisionObject()->m_pModelInstance = pMesh;
     }
     m_oHealthBar.Init();
@@ -205,11 +205,11 @@ void AVortexMonster::PostCreate()
     m_oTailFX.TriggerEffect(oMatrix);
     SetBBox(*GetData()->m_pHalfSize);
     TINT iStage = GetHealthStage();
-    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][m_iPoint]).m_pUnk08->m_vPosition);
+    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][m_iPoint]).m_pNode->m_vPosition);
     AEntityFactory::ms_pSingleton->AddEnemyCount(6, 2, TFALSE);
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_VortexOozeBall, 4);
     FindLookAts(m_iPath);
-    m_fUnk68 = 20.0f;
+    m_fEntityRadius = 20.0f;
     SetState(STATE_Move);
 }
 
@@ -230,7 +230,7 @@ void AVortexMonster::FindLookAts(TINT a_iPath)
 TVector4 AVortexMonster::GetPointPosition(TINT a_iPoint)
 {
     TINT iStage = m_iPhase == PHASE_Fist ? 0 : GetHealthStage();
-    return m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][a_iPoint]).m_pUnk08->m_vPosition;
+    return m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][a_iPoint]).m_pNode->m_vPosition;
 }
 
 TINT AVortexMonster::GetPoint(TINT a_iPoint)
@@ -241,10 +241,10 @@ TINT AVortexMonster::GetPoint(TINT a_iPoint)
 
 void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 7) {
+    if (a_rcPacket.m_iMessage == 7) {
         if (GetState() == STATE_Vomit || GetState() == STATE_Flinch)
             return;
-        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
         m_iHealth -= pMessage->m_iDamage;
         if (m_iHealth < 0)
             m_iHealth = 0;
@@ -259,7 +259,7 @@ void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         } else {
             ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.05f, 0.5f);
         }
-    } else if (a_rcPacket.m_iUnk0 == 1) {
+    } else if (a_rcPacket.m_iMessage == 1) {
         if (!m_bActive) {
             m_pFlags->m_uFlags |= 0x100;
             m_pFlags->m_uFlags &= ~0x4000;
@@ -480,17 +480,17 @@ TINT AVortexMonster::MoveToPlayer()
     } else {
         vPlayer = APlayerManager::ms_pSingleton->GetPlayer(0)->m_pPlayer->GetPosition();
     }
-    TVector4 vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][0]).m_pUnk08->m_vPosition;
+    TVector4 vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][0]).m_pNode->m_vPosition;
     TINT iClosest = 0;
     TFLOAT fClosest = TVector4::DistanceSq(vPlayer, vPoint);
     for (TINT i = 1; i < MAX_POINTS && GetPoint(i) != -1; i++) {
-        vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][i]).m_pUnk08->m_vPosition;
+        vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][i]).m_pNode->m_vPosition;
         if (TVector4::DistanceSq(vPlayer, vPoint) < fClosest) {
             fClosest = TVector4::DistanceSq(vPlayer, vPoint);
             iClosest = i;
         }
     }
-    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][iClosest]).m_pUnk08->m_vPosition);
+    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][iClosest]).m_pNode->m_vPosition);
     return iClosest;
 }
 
@@ -726,7 +726,7 @@ void AVortexMonster::Unk7F0F1318() {}
 void AVortexMonster::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
     m_pCollision->SetHalfSize(a_vHalfSize);
     m_pCollision->m_iGroups = -0xB1;
 }

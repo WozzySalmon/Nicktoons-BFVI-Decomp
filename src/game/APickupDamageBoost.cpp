@@ -23,7 +23,7 @@ extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 inline TINT APickupDamageBoost::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
 inline TINT APickupDamageBoost::GetFadeTime() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
-inline TFLOAT APickupDamageBoost::GetFactor() { return lbl_801355B4->m_pData->m_fUnk94; }
+inline TFLOAT APickupDamageBoost::GetFactor() { return lbl_801355B4->m_pData->m_fDamageFactor; }
 inline const TCHAR *APickupDamageBoost::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
 inline TFLOAT APickupDamageBoost::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
 inline TINT APickupDamageBoost::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }

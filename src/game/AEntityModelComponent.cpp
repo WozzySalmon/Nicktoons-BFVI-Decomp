@@ -17,7 +17,7 @@ AEntityModelComponent::AEntityModelComponent(ABaseEntity *a_pEntity, const TCHAR
     : AEntityComponent(a_pEntity)
 {
     m_pModelInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szModelName, 1);
-    m_bModelLoaded = m_pModelInstance->m_pUnk44->IsLoaded();
+    m_bModelLoaded = m_pModelInstance->m_pModel->IsLoaded();
 }
 
 AEntityModelComponent::~AEntityModelComponent()

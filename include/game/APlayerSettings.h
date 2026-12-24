@@ -10,7 +10,7 @@
 class APlayerSettings {
 public:
     TINT m_iUnk00;
-    TINT m_iUnk04;
+    TINT m_iMaxHealth;
     TFLOAT m_fSwapRange; // 0x8: how far away a character can be to change to it
     TFLOAT m_fSwapDistanceWeight; // 0xC: how much its distance counts, not the angle to it
     TFLOAT m_fRunSpeed; // 0x10: how fast it runs
@@ -24,9 +24,9 @@ public:
     TFLOAT m_fWallLeapHeight; // 0x30: how high it leaps along a wall
     TFLOAT m_fAcceleration; // 0x34: the acceleration by the stick
     TFLOAT m_fMaxEnergy; // 0x38: the most energy
-    TFLOAT m_fUnk3C;
-    TFLOAT m_fUnk40;
-    TFLOAT m_fUnk44;
+    TFLOAT m_fEnergyRefillLimit;
+    TFLOAT m_fEnergyRefillSpeed;
+    TFLOAT m_fEnergyPerDamage;
     TFLOAT m_fHitEnergy;
     TFLOAT m_fKillEnergy;
     TFLOAT m_fSkidRunTime; // 0x50: how long it runs before it needs a moment to stop
@@ -52,11 +52,11 @@ public:
     TFLOAT m_fPoundMaxFallSpeed; // 0xD0: the most it falls then
     TFLOAT m_fPoundRange; // 0xD4: how far it reaches
     TINT m_iPoundDamage;   // 0xD8: its damage and its recoil
-    TINT m_iUnkDC;
+    TINT m_iPoundRecoil;
     TFLOAT m_fPoundShake; // 0xE0: how it shakes the camera
-    TFLOAT m_fUnkE4;
+    TFLOAT m_fPoundShakeTime;
     TFLOAT m_fTeleportViewDistance;
-    TFLOAT m_fUnkEC;
+    TFLOAT m_fTeleportTime;
     TFLOAT m_fNearNodesTime;
     TFLOAT m_fLostTeleportTime; // 0xF4: how long it is out of sight before it teleports
     TFLOAT m_fLostSoundTime; // 0xF8: and before the sound of that
@@ -65,16 +65,16 @@ public:
     TFLOAT m_fCompanionRetryTime; // 0x104: and between its tries
     TUINT8 m_aUnk108[0x4];
     TFLOAT m_fFollowMinDistance; // 0x10C: how far from it the followers of a player go, at least and at most
-    TFLOAT m_fUnk110;
-    TFLOAT m_fUnk114;
+    TFLOAT m_fFollowMaxDistance;
+    TFLOAT m_fFollowStartDistance;
     TFLOAT m_fFollowCircleDistance; // 0x118: the middle of their circle is this far behind it
-    TFLOAT m_fUnk11C;
-    TFLOAT m_fUnk120;
+    TFLOAT m_fFollowFarDistance;
+    TFLOAT m_fFollowNearDistance;
     TFLOAT m_fRecoilTime1; // 0x124: how long recoils 1 to 5 take
-    TFLOAT m_fUnk128;
-    TFLOAT m_fUnk12C;
-    TFLOAT m_fUnk130;
-    TFLOAT m_fUnk134;
+    TFLOAT m_fRecoilTime2;
+    TFLOAT m_fRecoilTime3;
+    TFLOAT m_fRecoilTime4;
+    TFLOAT m_fRecoilTime5;
     TFLOAT m_fLevel9SpecialRange; // 0x138: the range of the special attack in level 9
 };
 

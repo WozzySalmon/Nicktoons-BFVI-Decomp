@@ -17,7 +17,7 @@ class TModelSceneObject;
 // game/AModelInstance.cpp.
 class AModelInstance : public T2DList<AModelInstance>::Node {
 public:
-    // m_uiUnk5C
+    // m_uiFlags
     enum {
         FLAG_Visible = 0x1,
         FLAG_FacesCamera = 0x2,
@@ -78,34 +78,34 @@ public:
     TVector4 m_vScale;              // 0x20 (w 1.0f)
     TVector4 m_vLightDirection;     // 0x30
     TFLOAT m_fFacingAngle;          // 0x40
-    AModel *m_pUnk44;          // 0x44
-    TModelAnimInterface *m_pUnk48;  // 0x48
-    TModelSceneObject *m_pUnk4C;         // 0x4C
-    ACollisionModelInstance *m_pUnk50;         // 0x50
-    ASoundBreakpointComponent *m_pUnk54;         // 0x54
-    ABreakpointComponent *m_pUnk58;         // 0x58
-    TUINT16 m_uiUnk5C;              // 0x5C
+    AModel *m_pModel;          // 0x44
+    TModelAnimInterface *m_pAnimInterface;  // 0x48
+    TModelSceneObject *m_pSceneObject;         // 0x4C
+    ACollisionModelInstance *m_pCollisionInstance;         // 0x50
+    ASoundBreakpointComponent *m_pSoundBreakpoints;         // 0x54
+    ABreakpointComponent *m_pBreakpoints;         // 0x58
+    TUINT16 m_uiFlags;              // 0x5C
 };
 
 inline void AModelInstance::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk4C != TNULL)
+    if (m_pSceneObject != TNULL)
         UpdateAnimation(a_fDeltaTime);
 }
 
 inline void AModelInstance::SetVisible(TBOOL a_bVisible)
 {
     if (a_bVisible)
-        m_uiUnk5C |= FLAG_Visible;
+        m_uiFlags |= FLAG_Visible;
     else
-        m_uiUnk5C &= ~FLAG_Visible;
+        m_uiFlags &= ~FLAG_Visible;
 }
 
 // The same scale on all axes. Not a member: AModelInstance.cpp, which has a copy
 // of every inline member's constants, has none for this 1.0f.
 inline void SetScale(AModelInstance *a_pInstance, TFLOAT a_fScale) { a_pInstance->m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
-inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiUnk5C & a_uiFlag) != 0; }
+inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
 inline TBOOL AModelInstance::IsVisible() const { return IsFlagged(FLAG_Visible); }
-inline TBOOL AModelInstance::IsRenderable() const { return m_pUnk4C != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_Unk1000); }
+inline TBOOL AModelInstance::IsRenderable() const { return m_pSceneObject != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_Unk1000); }
 
 #endif

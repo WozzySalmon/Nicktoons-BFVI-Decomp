@@ -99,10 +99,10 @@ AAnimatedValueSettings APlayerHudCounter::GetScaling()
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 1;
     oSettings.m_iMode = 0;
-    oSettings.m_fMax = pData->m_oPictureScaling.m_fUnk0C;
+    oSettings.m_fMax = pData->m_oPictureScaling.m_fMax;
     oSettings.m_fPeriod = pData->m_oPictureScaling.m_fTime;
-    oSettings.m_fMin = pData->m_oPictureScaling.m_fUnk08;
-    oSettings.m_fStartValue = pData->m_oPictureScaling.m_fUnk08;
+    oSettings.m_fMin = pData->m_oPictureScaling.m_fMin;
+    oSettings.m_fStartValue = pData->m_oPictureScaling.m_fMin;
     oSettings.m_fStopValue = pData->m_oPictureScaling.m_fScale;
     oSettings.m_iCount = 2;
     return oSettings;

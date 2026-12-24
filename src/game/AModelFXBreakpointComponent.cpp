@@ -66,7 +66,7 @@ void AModelFXBreakpointComponent::Initialize(const TCHAR *a_szModelName, AEntity
     TStringManager::String8ToLowerCase(szName);
     m_pData = (Data *)m_pResource->GetTRBData(szName);
     if (m_pData) {
-        TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pUnk48;
+        TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pAnimInterface;
         m_pCompositions = new AFXCompositionInstance[m_pData->m_iNumFX];
         for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
             m_pData->m_pFX[i].m_iAnimationID = pAnimInterface->GetAnimID(m_pData->m_pFX[i].m_szAnimation);
@@ -86,7 +86,7 @@ void AModelFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
     if ((m_pOwner->GetFlags() & 0xE00) != 0x800 || !IsEnabled())
         return;
 
-    TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pAnimInterface;
     for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
         FX &rFX = m_pData->m_pFX[i];
         TAnimation *pAnimation = pAnimInterface->GetAnimation(rFX.m_iAnimationID);

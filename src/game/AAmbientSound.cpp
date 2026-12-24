@@ -147,7 +147,7 @@ void AAmbientSound::OnLODChanging(TINT a_iLOD)
 
 void AAmbientSound::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
 {
-    TINT iEvent = a_rPacket.m_iUnk0;
+    TINT iEvent = a_rPacket.m_iMessage;
     if (iEvent == 1) {
         if (m_bOn != 0 && m_iHandle >= 0) {
             StopSound(m_iHandle, 0.0f);

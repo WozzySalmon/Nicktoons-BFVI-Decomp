@@ -109,7 +109,7 @@ public:
     static TINT GetNoOpVISGroup();
     static TINT GetForcedVISGroup();
 
-    TBOOL IsUnkC45C() const TSTRIPPED;
+    TBOOL HasVIS() const TSTRIPPED;
 
     static ATerrainInterface *ms_pSingleton __asm__("lbl_801352EC");
     static TINT ms_iForcedGroup __asm__("lbl_801352FC");
@@ -156,7 +156,7 @@ public:
     // 0xC47C: vtable
 };
 
-inline TBOOL ATerrainInterface::IsUnkC45C() const { return m_pVIS != TNULL; }
+inline TBOOL ATerrainInterface::HasVIS() const { return m_pVIS != TNULL; }
 
 extern ATerrainInterface *lbl_801352EC __asm__("lbl_801352EC");
 

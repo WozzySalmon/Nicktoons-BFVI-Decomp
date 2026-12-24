@@ -62,12 +62,12 @@ void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL
     a_rSettings.m_iHasStopValue = 1;
     a_rSettings.m_iMode = 0;
     a_rSettings.m_fMax = 1.0f;
-    a_rSettings.m_fPeriod = AGUIManager::ms_pSingleton->m_pUnk58->m_fRotateSpeed;
+    a_rSettings.m_fPeriod = AGUIManager::ms_pSingleton->m_pData->m_fRotateSpeed;
     a_rSettings.m_fMin = 0.0f;
     a_rSettings.m_fStartValue = 0.0f;
     a_rSettings.m_fStopValue = 1.0f;
-    a_rbForwards = AGUIManager::ms_pSingleton->m_pUnk58->m_bRotateBackwards == TFALSE;
-    a_rfUnk80 = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk758;
+    a_rbForwards = AGUIManager::ms_pSingleton->m_pData->m_bRotateBackwards == TFALSE;
+    a_rfUnk80 = AGUIManager::ms_pSingleton->m_pData->m_fUnk758;
 }
 
 void AGUIRotateAnimation::Reset()

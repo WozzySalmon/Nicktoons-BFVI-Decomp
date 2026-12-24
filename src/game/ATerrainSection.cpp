@@ -193,7 +193,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
 {
     TBOOL bLoaded;
     m_iPreviousGroup = -1;
-    m_iCurrentGroup = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_iUnkD4;
+    m_iCurrentGroup = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_iTerrainGroup;
     TTRB *pCollisionTRB = TNULL;
     AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     if (pGame->IsInBaseCamp() == TTRUE) {

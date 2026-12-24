@@ -30,7 +30,7 @@ private:
     TString8 m_strPicture;    // 0x15F0
     TBOOL m_bFirst;           // 0x15FC: the first picture isn't shown yet
     TBOOL m_bPromptsHidden;   // 0x1600: while a picture loads
-    T2GUIRectangle m_oUnk1604;  // 0x1604
+    T2GUIRectangle m_oBackground;  // 0x1604
 };
 
 #endif

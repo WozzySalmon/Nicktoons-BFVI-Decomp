@@ -38,7 +38,7 @@ void AParrot::ProcessParams(AEntityParams *a_pProperties)
 
 void AParrot::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 1 && !m_bHit) {
+    if (a_rcPacket.m_iMessage == 1 && !m_bHit) {
         m_bHit = TTRUE;
         SetVisible(TTRUE);
         m_iState = STATE_Hit;

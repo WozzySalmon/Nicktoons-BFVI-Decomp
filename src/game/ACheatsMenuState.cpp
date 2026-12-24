@@ -70,25 +70,25 @@ void ACheatsMenuState::OnInsertion()
     const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->IsFound(i) == 1) {
             TINT iTextId = lbl_801350EC->GetText(i);
             const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-            m_apItems[i] = m_oMenu.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk244, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+            m_apItems[i] = m_oMenu.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk244, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
             m_apItems[i]->AddValue(pText3, TTRUE);
             m_apItems[i]->AddValue(pText4, TTRUE);
             TINT iValue = GetChoice(lbl_801350EC->GetValue(i));
             m_apItems[i]->m_oValues.Choose(iValue);
         } else {
-            AGUIButton *pItem = m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+            AGUIButton *pItem = m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
             pItem->SetEnabled(TFALSE);
         }
     }
 
-    m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
@@ -161,8 +161,8 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iSaveState = 2;
         return TFALSE;
     }
-    m_oUnk15A0.Update(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
+    m_oMenuInput.Update(a_fDeltaTime);
+    if (m_iNoBack == 0 && m_oMenuInput.IsJustDown(0) != 0) {
         m_oMenu.PlayBackSound();
         return TTRUE;
     }

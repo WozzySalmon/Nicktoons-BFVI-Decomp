@@ -44,12 +44,12 @@ TBOOL AModelViewerState::OnUpdate(TFLOAT a_fDeltaTime)
             m_pTextures = m_pTexturesJob->m_pLibrary;
         }
     } else {
-        if (m_pModel->m_pUnk44->IsLoaded()) {
-            m_pModel->m_pUnk4C->SetOpacity(1.0f);
+        if (m_pModel->m_pModel->IsLoaded()) {
+            m_pModel->m_pSceneObject->SetOpacity(1.0f);
             m_pModel->SetVisible(TTRUE);
         }
         m_pModel->Update(a_fDeltaTime);
-        TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
+        TModelAnimInterface *pAnimations = m_pModel->m_pAnimInterface;
         if (pAnimations && GetSequenceCount(pAnimations) != 0) {
             if (m_iSequence == -1) {
                 m_iSequence = 0;
@@ -62,7 +62,7 @@ TBOOL AModelViewerState::OnUpdate(TFLOAT a_fDeltaTime)
                 pAnimations->AddAnim(m_iSequence, 0.15f, 1.0f, 1.0f);
             }
         }
-        if (AInputManager2::ms_pSingleton->GetButtonDown(1, AInputManager2::ms_pSingleton->m_aUnk4[0]))
+        if (AInputManager2::ms_pSingleton->GetButtonDown(1, AInputManager2::ms_pSingleton->m_aControllers[0]))
             PlayNext();
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -70,7 +70,7 @@ TBOOL AModelViewerState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AModelViewerState::PlayNext()
 {
-    TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
+    TModelAnimInterface *pAnimations = m_pModel->m_pAnimInterface;
     if (pAnimations) {
         m_iSequence++;
         if (m_iSequence >= GetSequenceCount(pAnimations))

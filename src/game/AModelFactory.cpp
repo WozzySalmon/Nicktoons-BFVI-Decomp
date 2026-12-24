@@ -57,7 +57,7 @@ void AModelFactory::DestroyInstance(AModelInstance *a_pInstance)
     Models::Iterator it, itEnd;
     it = m_lModels.Begin();
     itEnd = m_lModels.End();
-    AModel *pModel = a_pInstance->m_pUnk44;
+    AModel *pModel = a_pInstance->m_pModel;
     for (; it != itEnd; ++it) {
         if (pModel->m_strFileName.CompareNoCase(it->m_strFileName.GetBuffer(), -1) == 0) {
             pModel->DestroyInstance(a_pInstance);

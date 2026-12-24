@@ -169,7 +169,7 @@ void ATrophyMedals::CreateMedals()
     oRandom.SetSeed(0x6041980);
     TINT iMedal = 0;
     TINT iRow, iColumn;
-    TFLOAT fMaxAngle = AGUIManager::ms_pSingleton->m_pUnk58->m_fMedalAngle;
+    TFLOAT fMaxAngle = AGUIManager::ms_pSingleton->m_pData->m_fMedalAngle;
     for (TINT i = 0; i < NUM_MEDALS; i++)
         m_afAngles[i] = oRandom.GetFloatMinMax(-fMaxAngle, fMaxAngle);
 
@@ -282,7 +282,7 @@ void ATrophyMedals::UpdateText()
 
 void ATrophyMedals::UpdateLook()
 {
-    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fTrophyAlpha;
+    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pData->m_fTrophyAlpha;
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++) {
             T2GUIElement *pMedal = m_oTable.GetElement(iRow, iColumn);

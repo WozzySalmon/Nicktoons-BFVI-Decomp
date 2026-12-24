@@ -83,7 +83,7 @@ void APropCoconukeTree::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPa
 {
     if (m_fTimeLeft > 0.0f)
         return;
-    if (a_rPacket.m_iUnk0 == 5 || a_rPacket.m_iUnk0 == 7 || a_rPacket.m_iUnk0 == 1)
+    if (a_rPacket.m_iMessage == 5 || a_rPacket.m_iMessage == 7 || a_rPacket.m_iMessage == 1)
         DropCoconuke();
 }
 

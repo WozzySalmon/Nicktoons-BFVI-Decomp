@@ -30,7 +30,7 @@ void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->GetValue(&m_fSolidTime, "SolidTime");
-    m_iUnk60 = 2;
+    m_iCollisionMask = 2;
     GetCollisionObject()->m_iGroups = 2;
 }
 
@@ -67,7 +67,7 @@ TINT APropQuicksand::TryTrap(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
 
 void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_rPacket.m_iUnk0 != 3)
+    if (a_rPacket.m_iMessage != 3)
         return;
 
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;

@@ -14,7 +14,7 @@
 extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 AGUISaveSlot::AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
-    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame)
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame)
 {
     Create(a_iNumber, a_pSlot, a_wszEmpty, a_bUnk);
     ShowFrame(TFALSE);
@@ -42,7 +42,7 @@ void AGUISaveSlot::Tick(TFLOAT a_fDeltaTime)
 
 void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
 
     // The cursor.
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(pData->m_aszCursor[0]);
@@ -62,7 +62,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     // The slot's number.
     TStringManager::String16Format(m_aTexts[TEXT_Number].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(0x6A), a_iNumber);
     m_aTexts[TEXT_Number].m_oText.ShowText(m_aTexts[TEXT_Number].m_awText, TTRUE);
-    m_aTexts[TEXT_Number].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_aTexts[TEXT_Number].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     TFLOAT fNumberWidth, fNumberHeight;
     m_aTexts[TEXT_Number].m_oText.GetDimensions(fNumberWidth, fNumberHeight);
     m_aTexts[TEXT_Number].m_oText.GetTransform().Scale(pData->m_fSlotNumberScale, pData->m_fSlotNumberScale);
@@ -129,7 +129,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         fTextHeight = fEmptyHeight;
     TFLOAT fTextWidth = pData->m_fSlotTextWidth;
     m_oTextArea.SetAnchors(3, 3);
-    TFLOAT fX = fCursorWidth + pData->m_fSlotGap + fNumberWidth + pData->m_fUnk640;
+    TFLOAT fX = fCursorWidth + pData->m_fSlotGap + fNumberWidth + pData->m_fSlotNumberGap;
     m_oTextArea.GetTransform().SetTranslation(fX, 0.0f);
     m_oTextArea.SetDimensions(fTextWidth, fTextHeight);
 
@@ -145,7 +145,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     m_oPicture.SetAnchors(3, 3);
     TFLOAT fPictureWidth, fPictureHeight;
     m_oPicture.GetDimensions(fPictureWidth, fPictureHeight);
-    TFLOAT fPictureX = fX + fTextWidth + pData->m_fUnk644 + fPictureWidth;
+    TFLOAT fPictureX = fX + fTextWidth + pData->m_fSlotTextGap + fPictureWidth;
     m_oPicture.GetTransform().SetTranslation(fPictureX, 0.0f);
     m_oPicture.GetTransform().Scale(pData->m_fSlotPictureScale, pData->m_fSlotPictureScale);
     fPictureWidth *= pData->m_fSlotPictureScale;
@@ -170,13 +170,13 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         m_oTextArea.AddChildTail(&m_aTexts[TEXT_Empty].m_oText);
     }
     AddChildTail(&m_oContent);
-    SetDimensions(fWidth + pData->m_fSlotMargin, fHeight + pData->m_fUnk650);
+    SetDimensions(fWidth + pData->m_fSlotMargin, fHeight + pData->m_fSlotMarginY);
     m_oInput.AddMapping(1, TFALSE, -1.0f);
 }
 
 void AGUISaveSlot::SetEnabled(TBOOL a_bEnabled)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     if (a_bEnabled == TTRUE)
         SetTextColour(PackColour(pData->m_afSlotColour[0], pData->m_afSlotColour[1], pData->m_afSlotColour[2], 1.0f));
     else
@@ -186,7 +186,7 @@ void AGUISaveSlot::SetEnabled(TBOOL a_bEnabled)
 
 void AGUISaveSlot::Select()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     SetTextColour(PackColour(pData->m_afSlotSelectedColour[0], pData->m_afSlotSelectedColour[1], pData->m_afSlotSelectedColour[2], 1.0f));
     m_oCursor.Show();
     m_oScale.SetPlaying(TTRUE, TFALSE);
@@ -194,7 +194,7 @@ void AGUISaveSlot::Select()
 
 void AGUISaveSlot::Deselect()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     if (m_bEnabled == TTRUE) {
         SetTextColour(PackColour(pData->m_afSlotColour[0], pData->m_afSlotColour[1], pData->m_afSlotColour[2], 1.0f));
         m_oScale.SetPlaying(TFALSE, TTRUE);
@@ -211,13 +211,13 @@ void AGUISaveSlot::SetTextColour(TUINT32 a_uiColour)
 
 void AGUISaveSlot::InitAnimation()
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 0;
     oSettings.m_iMode = 2;
     oSettings.m_fMax = pData->m_fSelectAnimation;
-    oSettings.m_fPeriod = pData->m_fUnk5F0;
-    oSettings.m_fMin = pData->m_fUnk5EC;
+    oSettings.m_fPeriod = pData->m_fSelectPeriod;
+    oSettings.m_fMin = pData->m_fSelectMin;
     oSettings.m_fStartValue = 1.0f;
     m_oScale.SetSettings(oSettings);
 }
@@ -230,7 +230,7 @@ void AGUISaveSlot::UpdateScale(TFLOAT a_fDeltaTime)
 
 T2GUITextureSection *AGUISaveSlot::GetLevelSection(TINT a_iLevel)
 {
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     const TCHAR *szName = TNULL;
     switch (a_iLevel) {
     case 0:

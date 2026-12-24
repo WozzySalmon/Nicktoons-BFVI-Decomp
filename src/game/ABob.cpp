@@ -171,10 +171,10 @@ void ABob::OnLeaveState(TINT a_iState)
 
 void ABob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 28: {
         // He becomes the turret, which gets the packet too.
-        ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pUnk4;
+        ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pData;
         pStart->m_oController = m_pEntry->GetController();
         m_pTurret = pStart->m_pTurret;
         m_pTurret->HandleEntityIO(this, a_rcPacket);

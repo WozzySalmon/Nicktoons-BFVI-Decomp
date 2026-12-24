@@ -61,7 +61,7 @@ TDEFINE_CLASS(AInGameState, AGameState, 0x0, 16);
 
 AInGameState::AInGameState()
     : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(lbl_801352C8->GetCurrentLevelName()), m_bHasTarget(TFALSE),
-      m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bUnk9C(TFALSE), m_bFadedIn(TFALSE)
+      m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bLastMovie(TFALSE), m_bFadedIn(TFALSE)
 {
     AInputManager2::ms_pSingleton->SetContext(2);
     if (!lbl_801352C8->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oPlayers.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
@@ -154,10 +154,10 @@ void AInGameState::OnInsertion()
         pCamera->m_bReset = TTRUE;
     }
     m_oButtons.Start();
-    m_pUnk60 = new (g_apPoolBlocks[0]) APlayerDebugDisplay();
-    m_pUnk60->SetVisible(TFALSE);
-    m_pUnk60->SetAnchors(0, 0);
-    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pUnk60);
+    m_pPlayerDebug = new (g_apPoolBlocks[0]) APlayerDebugDisplay();
+    m_pPlayerDebug->SetVisible(TFALSE);
+    m_pPlayerDebug->SetAnchors(0, 0);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pPlayerDebug);
     APickupData::ms_pSingleton->CreatePickups();
     lbl_801350EC->Enable(TTRUE, TTRUE);
     lbl_8013524C->Show();
@@ -208,8 +208,8 @@ void AInGameState::OnRemoval()
     TSingleton<AFXCompositionManager>::ms_pSingleton->UnLoad();
     ABonusGame::ms_pSingleton->Stop();
     AGameState::OnRemoval();
-    m_pUnk60->RemoveSelf();
-    delete m_pUnk60;
+    m_pPlayerDebug->RemoveSelf();
+    delete m_pPlayerDebug;
     TParticleSystem::s_pSingleton->Destroy();
     lbl_801352EC->Destroy();
     delete AWorldLight::ms_pSingleton;
@@ -229,7 +229,7 @@ void AInGameState::OnRemoval()
     AGameEventManager *pGame = lbl_801352C8;
     if (pGame->PlayLastMovie()) {
         ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
-        m_bUnk9C = TTRUE;
+        m_bLastMovie = TTRUE;
     } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oUnk04.m_iUnk4 == 1) {
         AEndLevelMenuState *pState = new (g_apPoolBlocks[0]) AEndLevelMenuState(m_strLevel);
         if (m_bToMainMenu == TTRUE)
@@ -243,9 +243,9 @@ void AInGameState::OnRemoval()
 
     if (m_bEnd && !m_bToMainMenu && !ABonusGame::ms_pSingleton->m_bKeepRound) {
         pGame->SaveNextLevel();
-        TINT iUnk = pGame->GetUnk428();
+        TINT iUnk = pGame->GetSecretBonus();
         if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iUnk) {
-            if (!m_bUnk9C)
+            if (!m_bLastMovie)
                 pGame->ShowEndLevelSave();
             else
                 ((AMovieState *)AGameStateController::ms_pSingleton->GetCurrentState())->m_bAutosaves = 1;

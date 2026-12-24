@@ -8,7 +8,7 @@
 TDEFINE_CLASS_NORUNTIME(AVisibleEntity, ABaseEntity, 0x0, 1);
 
 AVisibleEntity::AVisibleEntity()
-    : m_pModelComponent(TNULL), m_pUnk94(TNULL), m_pUnk98(TNULL), m_oUnk9C(this), m_bVisibilityChanged(TTRUE)
+    : m_pModelComponent(TNULL), m_pPoseController(TNULL), m_pStateComponent(TNULL), m_oFXBreakpoints(this), m_bVisibilityChanged(TTRUE)
 {
     AVisibleEntity::SetVisible(TTRUE);
     m_pFlags->m_uFlags |= 0x40000;
@@ -23,9 +23,9 @@ static TFLOAT UnkStripped()
 
 AVisibleEntity::~AVisibleEntity()
 {
-    delete m_pUnk94;
+    delete m_pPoseController;
     delete m_pModelComponent;
-    delete m_pUnk98;
+    delete m_pStateComponent;
 }
 
 void AVisibleEntity::Create()
@@ -39,8 +39,8 @@ void AVisibleEntity::Create()
 
 void AVisibleEntity::CreatePoseController()
 {
-    AAnimationPoseList *pPoses = AAnimationPoseFactory::ms_pSingleton->GetPoseList(m_pTypeData->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
-    m_pUnk94 = new AEntityPoseController(this, pPoses);
+    AAnimationPoseList *pPoses = AAnimationPoseFactory::ms_pSingleton->GetPoseList(m_pTypeData->m_strName, m_pModelComponent->m_pModelInstance->m_pModel);
+    m_pPoseController = new AEntityPoseController(this, pPoses);
 }
 
 void AVisibleEntity::CreateModelComponent()
@@ -50,18 +50,18 @@ void AVisibleEntity::CreateModelComponent()
 
 void AVisibleEntity::CreateStateComponent()
 {
-    m_pUnk98 = new AEntityStateComponent(this);
+    m_pStateComponent = new AEntityStateComponent(this);
 }
 
 void AVisibleEntity::CreateFXBreakpointComponent()
 {
-    m_oUnk9C.Initialize(GetModelName());
+    m_oFXBreakpoints.Initialize(GetModelName());
 }
 
 void AVisibleEntity::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk94)
-        m_pUnk94->Tick(a_fDeltaTime);
+    if (m_pPoseController)
+        m_pPoseController->Tick(a_fDeltaTime);
     if (m_pModelComponent) {
         if (m_bVisibilityChanged) {
             m_bVisibilityChanged = TFALSE;
@@ -70,9 +70,9 @@ void AVisibleEntity::Tick(TFLOAT a_fDeltaTime)
         }
         m_pModelComponent->Tick(a_fDeltaTime);
     }
-    m_oUnk9C.Tick(a_fDeltaTime);
-    if (m_pUnk98)
-        m_pUnk98->Tick(a_fDeltaTime);
+    m_oFXBreakpoints.Tick(a_fDeltaTime);
+    if (m_pStateComponent)
+        m_pStateComponent->Tick(a_fDeltaTime);
     ABaseEntity::Tick(a_fDeltaTime);
 }
 
@@ -107,10 +107,10 @@ void AVisibleEntity::SetVisible(TBOOL a_bVisible)
     } else {
         m_bVisibilityChanged = TTRUE;
     }
-    m_oUnk9C.SetVisible(a_bVisible);
+    m_oFXBreakpoints.SetVisible(a_bVisible);
 }
 
 inline AEntityModelComponent *AVisibleEntity::GetModelComponent() { return m_pModelComponent; }
-inline AEntityPoseController *AVisibleEntity::GetPoseController() { return m_pUnk94; }
-inline AEntityStateComponent *AVisibleEntity::GetStateComponent() { return m_pUnk98; }
-inline AFXBreakpointComponent *AVisibleEntity::GetFXBreakpointComponent() { return &m_oUnk9C; }
+inline AEntityPoseController *AVisibleEntity::GetPoseController() { return m_pPoseController; }
+inline AEntityStateComponent *AVisibleEntity::GetStateComponent() { return m_pStateComponent; }
+inline AFXBreakpointComponent *AVisibleEntity::GetFXBreakpointComponent() { return &m_oFXBreakpoints; }

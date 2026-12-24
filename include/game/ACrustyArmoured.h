@@ -74,12 +74,12 @@ public:
     virtual void ResetBadJumps();
 
     // For its boomerang and its shell.
-    TFLOAT Unk7F0E54F0();
-    TFLOAT Unk7F0E5500();
-    TFLOAT Unk7F0E5510();
-    TFLOAT Unk7F0E5520();
-    TFLOAT Unk7F0E5530();
-    TFLOAT Unk7F0E5540();
+    TFLOAT GetBoomerangSide();
+    TFLOAT GetBoomerangTurnSpeed();
+    TFLOAT GetBoomerangSpin();
+    TFLOAT GetBoomerangMaxSpeed();
+    TFLOAT GetBoomerangHeight();
+    TFLOAT GetBoomerangMinSpeed();
     TINT GetShellDamage();
     TINT GetShellRecoil();
     TFLOAT GetShellRadius();

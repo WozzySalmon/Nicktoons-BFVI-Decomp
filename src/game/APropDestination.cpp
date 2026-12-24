@@ -51,7 +51,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
 {
     if (m_bReached == TTRUE)
         return;
-    if ((a_rPacket.m_iUnk0 == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
+    if ((a_rPacket.m_iMessage == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == 1) {
         fn_7F1413B4(&GetPosition());
         if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
             ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;

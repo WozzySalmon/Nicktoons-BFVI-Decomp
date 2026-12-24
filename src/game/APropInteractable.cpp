@@ -209,20 +209,20 @@ void APropInteractable::PostCreate()
 void APropInteractable::PlayIdleAnimation()
 {
     if (!AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f)) {
-        GetModelComponent()->m_pModelInstance->m_pUnk48->SetInvalidPose();
+        GetModelComponent()->m_pModelInstance->m_pAnimInterface->SetInvalidPose();
         m_iLastAnimation = -1;
     }
 }
 
 void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 9 || (a_rcPacket.m_iUnk0 == 8 && !m_bUnlocked)) {
+    if (a_rcPacket.m_iMessage == 9 || (a_rcPacket.m_iMessage == 8 && !m_bUnlocked)) {
         OnTouch(a_pCaller, a_rcPacket);
         OnAttack(a_pCaller, a_rcPacket);
         OnInteract(a_pCaller, a_rcPacket);
         OnTriggered(a_pCaller, a_rcPacket);
         m_bDone = TTRUE;
-    } else if (a_rcPacket.m_iUnk0 == 10) {
+    } else if (a_rcPacket.m_iMessage == 10) {
         m_bUnlocked = TFALSE;
         if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_DestroyOnInteract) || m_oFlags.IsSet(FLAG_DestroyOnTriggered) ||
             !m_oFlags.IsSet(FLAG_Indestructible) || m_oFlags.IsSet(FLAG_FadeOutOnAnimationEnd)) {
@@ -247,7 +247,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
         m_iHitPoints = m_iMaxHitPoints;
         Unk7F0CBC24(this);
     } else if (!m_bDone && HasUnlockEvent()) {
-        switch (a_rcPacket.m_iUnk0) {
+        switch (a_rcPacket.m_iMessage) {
             case 3:
                 if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_TriggerOnTouch) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnTouch) || m_oFlags.IsSet(FLAG_DamageOnTouch))
@@ -274,7 +274,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
             m_pPickupable->HandleEntityIO(a_pCaller, a_rcPacket);
     } else if (!m_oFlags.IsSet(FLAG_Timeout)) {
         TBOOL bReacted = TFALSE;
-        switch (a_rcPacket.m_iUnk0) {
+        switch (a_rcPacket.m_iMessage) {
             case 3:
                 bReacted = OnTouch(a_pCaller, a_rcPacket);
                 break;
@@ -325,8 +325,8 @@ TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &
         DamageEntity(a_pCaller);
         bReacted = TTRUE;
     }
-    if (a_rcPacket.m_iUnk0 != 8 && a_rcPacket.m_iUnk0 != 9 &&
-        TStringManager::String8CompareNoCase(((TouchData *)a_rcPacket.m_pUnk4)->m_szSurface, "mat", -1) == 0) {
+    if (a_rcPacket.m_iMessage != 8 && a_rcPacket.m_iMessage != 9 &&
+        TStringManager::String8CompareNoCase(((TouchData *)a_rcPacket.m_pData)->m_szSurface, "mat", -1) == 0) {
         m_pMat->AddEntity(a_pCaller);
         bReacted = TTRUE;
     }
@@ -335,11 +335,11 @@ TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &
 
 TBOOL APropInteractable::IsHitBy(const AEntityIOPacket &a_rcPacket)
 {
-    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
     if (!pMessage)
         return TTRUE;
     if (m_oFlags.IsSet(FLAG_BigBash))
-        return pMessage->m_iUnk40 == 1;
+        return pMessage->m_iDamageBoost == 1;
     if (m_oFlags.IsSet(FLAG_JumpSlam))
         return pMessage->m_eType == 14;
     return TTRUE;
@@ -356,7 +356,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
         if (!ACameraManager::ms_pSingleton->GetCurrentCamera()->IsInViewCone(GetBasePosition(), fRadius, 100.0f))
             return TFALSE;
     }
-    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
     TINT iDamage = 100;
     if (pMessage)
         iDamage = pMessage->m_iDamage;
@@ -390,7 +390,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
         bReacted = TTRUE;
     }
     if (!m_oFlags.IsSet(FLAG_Indestructible)) {
-        if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
+        if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
             m_iHitPoints = 0;
             StartDestruction(a_pCaller);
         } else if (IsHitBy(a_rcPacket)) {
@@ -586,9 +586,9 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             m_fTimer -= a_fDeltaTime;
             TFLOAT fOpacity = m_fTimer / m_fFadeOutTime;
             TMath::Clip(fOpacity, 0.0f, 1.0f);
-            GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fOpacity);
+            GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(fOpacity);
             if (m_fTimer < 0.0f) {
-                GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(0.0f);
+                GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(0.0f);
                 SetVisible(TFALSE);
                 SetHash(0);
                 m_iState = STATE_Idle;
@@ -642,7 +642,7 @@ void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
             if (CanRespawnAt(m_oStartMatrix.GetTranslation())) {
                 SetVisible(TTRUE);
                 SetHash(1);
-                GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(0.0f);
+                GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(0.0f);
                 m_iState = STATE_FadeIn;
                 m_fTimer = m_fFadeInTime;
                 m_pFlags->m_uFlags &= ~0x100;
@@ -653,9 +653,9 @@ void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
         m_fTimer -= a_fDeltaTime;
         TFLOAT fOpacity = 1.0f - m_fTimer / m_fFadeOutTime;
         TMath::Clip(fOpacity, 0.0f, 1.0f);
-        GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fOpacity);
+        GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(fOpacity);
         if (m_fTimer < 0.0f) {
-            GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
+            GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(1.0f);
             m_iState = STATE_Idle;
             PlayIdleAnimation();
             m_iHitPoints = m_iMaxHitPoints;
@@ -738,7 +738,7 @@ void APropInteractable::PlayFX(TVector4 a_vPosition, TBOOL a_bExplosion)
 TFLOAT APropInteractable::GetInteractionRadius()
 {
     if (m_oFlags.IsSet(FLAG_Pickupable))
-        return m_fUnk68 + 0.3f;
+        return m_fEntityRadius + 0.3f;
     return 2.5f;
 }
 

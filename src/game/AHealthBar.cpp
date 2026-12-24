@@ -33,7 +33,7 @@ void AHealthBar::Init()
         AddChildTail(&m_aBars[i]);
     }
     SetDimensions(300.0f, 15.0f);
-    SetUnk50(1);
+    SetGroups(1);
 }
 
 void AHealthBar::SetValue(TINT a_iValue)

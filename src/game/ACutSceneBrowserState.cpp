@@ -39,7 +39,7 @@ ACutSceneBrowserState::ACutSceneBrowserState()
 {
     m_pList = TNULL;
     m_bButtonHeld = TFALSE;
-    m_oUnk15A0.AddMapping(1, 0, -1.0f);
+    m_oMenuInput.AddMapping(1, 0, -1.0f);
 }
 
 ACutSceneBrowserState::~ACutSceneBrowserState() {}
@@ -64,8 +64,8 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oMenu.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pList = m_oMenu.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_oMenu.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_pList = m_oMenu.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
         TINT iMovie = GetMovie(i);
@@ -82,7 +82,7 @@ void ACutSceneBrowserState::OnInsertion()
 
     m_pList->UpdateLayout();
     m_pList->m_oValues.Choose(0);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
@@ -90,20 +90,20 @@ void ACutSceneBrowserState::OnInsertion()
 TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (AGameStateController::ms_pSingleton->GetCurrentState() == this) {
-        m_oUnk15A0.Update(a_fDeltaTime);
-        if (m_iUnk15C0 == 0) {
-            if (m_oUnk15A0.IsJustDown(0) != 0) {
+        m_oMenuInput.Update(a_fDeltaTime);
+        if (m_iNoBack == 0) {
+            if (m_oMenuInput.IsJustDown(0) != 0) {
                 m_oMenu.PlayBackSound();
                 return TTRUE;
             }
         }
         if (m_bButtonHeld == TTRUE) {
-            if (m_oUnk15A0.IsJustDown(1) == 0)
+            if (m_oMenuInput.IsJustDown(1) == 0)
                 m_bButtonHeld = TFALSE;
         }
         TINT iSelected = -1;
         if (!m_bButtonHeld) {
-            if (m_oUnk15A0.IsJustDown(1) == 1)
+            if (m_oMenuInput.IsJustDown(1) == 1)
                 iSelected = m_pList->m_oValues.GetChosen();
         }
         if (iSelected > -1) {

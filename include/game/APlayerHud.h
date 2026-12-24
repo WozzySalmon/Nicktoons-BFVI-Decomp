@@ -32,8 +32,8 @@ struct APlayerHudData {
     struct Scaling {
         TFLOAT m_fScale;
         TFLOAT m_fTime;
-        TFLOAT m_fUnk08;
-        TFLOAT m_fUnk0C;
+        TFLOAT m_fMin;
+        TFLOAT m_fMax;
     };
 
     TUINT8 m_aUnk00[0x10];

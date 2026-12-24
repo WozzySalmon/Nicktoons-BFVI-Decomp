@@ -39,7 +39,7 @@ void APropWaterSoak::ProcessParams(AEntityParams *a_pProperties)
 
 void APropWaterSoak::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 2) {
+    if (a_rcPacket.m_iMessage == 2) {
         if (a_pCaller->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
             ((APlayerEntity *)a_pCaller)->GetCharacter();
         }

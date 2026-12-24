@@ -95,7 +95,7 @@ public:
     TFLOAT m_fTime;                 // 0x44
     TFLOAT m_fTimeScale;            // 0x48
     TBOOL m_bActive;                // 0x4C
-    TBOOL m_bUnk50;                 // 0x50
+    TBOOL m_bIgnoreClimbable;                 // 0x50
     Trajectory m_oTrajectory;       // 0x60
 };
 

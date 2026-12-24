@@ -18,7 +18,7 @@ TClass ANoUsedSlotsMenuState::ms_oClass("ANoUsedSlotsMenuState", &ABaseMenuState
 
 ANoUsedSlotsMenuState::ANoUsedSlotsMenuState()
 {
-    m_iUnk15C0 = 1;
+    m_iNoBack = 1;
 }
 
 ANoUsedSlotsMenuState::~ANoUsedSlotsMenuState() {}
@@ -27,9 +27,9 @@ void ANoUsedSlotsMenuState::OnInsertion()
 {
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1da);
     const TWCHAR *pBack = T2Locale::ms_pSingleton->GetString(0x64);
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_oMenu.AddButton(pBack, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+    m_oMenu.AddButton(pBack, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }

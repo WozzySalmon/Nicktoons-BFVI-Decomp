@@ -90,10 +90,10 @@ void APropGenerator::PostCreate()
 
 void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5) {
+    if (a_rcPacket.m_iMessage == 5) {
         if (GetState() == STATE_Idle || GetState() == STATE_Firing) {
             if (!m_bInvulnerable) {
-                m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pUnk4)->m_iDamage;
+                m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pData)->m_iDamage;
                 if (m_oImpactFX.IsFinished()) {
                     m_oImpactFX.TriggerEffect(m_oMatrix);
                     PlaySoundAtPosition(m_iImpactSound, GetPosition(), -1, -1.0f);
@@ -109,7 +109,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 SetState(STATE_Hit);
             }
         }
-    } else if (a_rcPacket.m_iUnk0 == 10) {
+    } else if (a_rcPacket.m_iMessage == 10) {
         m_pFlags->m_uFlags &= ~0x4000;
         m_iHitPoints = m_iMaxHitPoints;
         SetState(STATE_Idle);

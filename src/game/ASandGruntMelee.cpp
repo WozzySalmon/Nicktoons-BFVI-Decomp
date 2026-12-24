@@ -52,8 +52,8 @@ void ASandGruntMelee::SetVisible(TBOOL a_bVisible)
 void ASandGruntMelee::SetAlpha(TFLOAT a_fAlpha)
 {
     if (m_pLeftFist && m_pRightFist) {
-        m_pLeftFist->m_pUnk4C->SetOpacity(a_fAlpha);
-        m_pRightFist->m_pUnk4C->SetOpacity(a_fAlpha);
+        m_pLeftFist->m_pSceneObject->SetOpacity(a_fAlpha);
+        m_pRightFist->m_pSceneObject->SetOpacity(a_fAlpha);
     }
     AEnemy::SetAlpha(a_fAlpha);
 }

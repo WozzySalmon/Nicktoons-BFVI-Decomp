@@ -35,9 +35,9 @@ public:
     AGUIMenu m_oMenu;   // 0x2C: the list of texts
     AButtonPromptBar m_oPrompts;  // 0x290: the button prompts
     TINT m_iChosen;         // 0x159C: the entry chosen, or -1
-    AInputHelper m_oUnk15A0; // 0x15A0
-    TINT m_iUnk15C0;         // 0x15C0
-    TINT m_iUnk15C4;         // 0x15C4
+    AInputHelper m_oMenuInput; // 0x15A0
+    TINT m_iNoBack;         // 0x15C0
+    TINT m_iShowPrompts;         // 0x15C4
     TINT m_iMenuID;         // 0x15C8: the menu's number
 };
 

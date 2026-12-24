@@ -62,16 +62,16 @@ void ATrophyViewerState::OnInsertion()
     TFLOAT fScreenWidth, fScreenHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
 
-    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame);
+    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
     m_pFrame->SetAnchors(1, 1);
-    m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame);
+    m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->SetTransform(0.0f, 10.0f, 0.0f);
     m_pFrame->SetDimensions(610.0f, 410.0f);
     m_pFrame->m_bClipContent = TTRUE;
 
-    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(m_aPages[0].m_iTitle), TTRUE);
     m_pTitle->SetWidth(610.0f);
     m_pTitle->SetAlign(1);

@@ -24,7 +24,7 @@ void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TDEFINE_CLASS(AFlythroughState, AGameState, 0x10000, 4);
 
 AFlythroughState::AFlythroughState(const TCHAR *a_szAnimation)
-    : m_oAnimation(a_szAnimation), m_iState(0), m_iUnk3C(0)
+    : m_oAnimation(a_szAnimation), m_iState(0), m_iSkip(0)
 {
 }
 
@@ -50,11 +50,11 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if ((lbl_80135098->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
-        (m_iState != 1 && m_iUnk3C == 1)) {
+        (m_iState != 1 && m_iSkip == 1)) {
         static_cast<AScriptedCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted])->StopAnimation();
         AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         m_iState = 1;
-        m_iUnk3C = 0;
+        m_iSkip = 0;
     }
 
     lbl_8013552C->Tick(a_fDeltaTime, 0);

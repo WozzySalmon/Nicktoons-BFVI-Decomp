@@ -7,9 +7,9 @@
 struct TParrotFeatherData {
     TUINT8 m_aUnk00[0x4];
     const TCHAR *m_szModel;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TINT m_iUnk10;
+    TINT m_iAmount;
+    TFLOAT m_fDyingTime;
+    TINT m_iNumFlashes;
     TFLOAT m_fLifeTime; // 0x14: how long a feather that landed stays
 };
 
@@ -25,10 +25,10 @@ public:
     virtual void Drop(ABaseEntity *a_pEntity, const TVector4 &a_rcVelocity);
     virtual void UpdateDrop(TFLOAT a_fDeltaTime);
     virtual void SetOrigin(const TVector4 &a_rcOrigin) { m_vOrigin = a_rcOrigin; }
-    virtual TINT GetAmount() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
+    virtual TINT GetAmount() { return ((TParrotFeatherData *)GetTypeData())->m_iAmount; }
     virtual const TCHAR *GetModelName() { return ((TParrotFeatherData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT GetDyingTime() { return ((TParrotFeatherData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT GetNumFlashes() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk10; }
+    virtual TFLOAT GetDyingTime() { return ((TParrotFeatherData *)GetTypeData())->m_fDyingTime; }
+    virtual TINT GetNumFlashes() { return ((TParrotFeatherData *)GetTypeData())->m_iNumFlashes; }
     virtual TFLOAT GetLifeTime() { return ((TParrotFeatherData *)GetTypeData())->m_fLifeTime; }
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left

@@ -222,9 +222,9 @@ AMusicManager::AMusicManager()
 {
     m_oSaved.Reset();
     m_iLoops = 1;
-    m_iUnk48 = 0;
+    m_iPaused = 0;
     m_iUnk4C = 0;
-    m_iUnk50 = 0;
+    m_iPauseLocked = 0;
 }
 
 AMusicManager::~AMusicManager()
@@ -356,7 +356,7 @@ void AMusicManager::QueueFadeOut(TFLOAT a_fDuration)
 
 void AMusicManager::QueuePause(TBOOL a_bPause, TFLOAT a_fDuration)
 {
-    if (a_bPause || m_iUnk50 != 1)
+    if (a_bPause || m_iPauseLocked != 1)
         QueuePause(a_bPause, a_fDuration, 1);
 }
 
@@ -374,9 +374,9 @@ void AMusicManager::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
     if (a_bPause == TFALSE && IsCurrentCommand(3) == TTRUE)
         return;
     if (a_iArg3 == 0)
-        m_iUnk50 = a_bPause;
+        m_iPauseLocked = a_bPause;
     else
-        m_iUnk50 = 0;
+        m_iPauseLocked = 0;
     if (a_bPause)
         QueueCommand(new (g_apPoolBlocks[0]) AMusicPauseCommand(this, a_fDuration));
     else
@@ -458,9 +458,9 @@ void AMusicManager::SetPaused(TBOOL a_bPause)
     if (IsPlaying()) {
         PauseSound(m_iVoice, a_bPause);
         if (a_bPause) {
-            if (m_iUnk48 == 1) {
+            if (m_iPaused == 1) {
                 fn_7F1ADDA8();
-                m_iUnk48 = 0;
+                m_iPaused = 0;
                 ASimpleVOManager::ms_pSingleton->m_iPaused = 0;
             }
             m_iState = 3;
@@ -545,7 +545,7 @@ void AMusicManager::PauseNow()
 
 void AMusicManager::Unk7F012938(TINT a_iUnk)
 {
-    m_iUnk48 = a_iUnk;
+    m_iPaused = a_iUnk;
     if (ASimpleVOManager::IsSingletonCreated() == TTRUE)
         ASimpleVOManager::ms_pSingleton->m_iPaused = a_iUnk;
 }

@@ -234,7 +234,7 @@ void AEntityOctree::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlan
         T2DList<Item>::Iterator itEnd = a_pCube->m_oItems.End();
         for (; it != itEnd; ++it) {
             ABaseEntity *pEntity = it->m_pEntity;
-            TSphere oSphere(pEntity->GetBasePosition().AsVector3(), pEntity->m_fUnk68);
+            TSphere oSphere(pEntity->GetBasePosition().AsVector3(), pEntity->m_fEntityRadius);
             if (a_iClipFlags == 0 || TRenderContext::CullSphereToFrustumSimple(oSphere, a_pPlanes, a_iClipFlags) == TTRUE) {
                 pEntity->SetLOD(0x800);
             }

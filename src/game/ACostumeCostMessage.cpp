@@ -16,7 +16,7 @@
 extern const TINT g_aiCostumeTexts[ACostumeCostMessage::NUM_TEXTS] = { 0x178, -1, 0x179, 0x17A };
 
 ACostumeCostMessage::ACostumeCostMessage()
-    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame)
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame)
 {
 }
 
@@ -36,9 +36,9 @@ void ACostumeCostMessage::Show(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     AddToRow(ROW_First, &m_aTexts[0], TTRUE, 0.0f);
     AddToRow(ROW_First, &m_aTexts[1], TFALSE, 7.0f);
     AddToRow(ROW_First, &m_aTexts[2], TFALSE, 7.0f);
-    AddToRow(ROW_First, &m_aIcons[0], TFALSE, AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterGap);
+    AddToRow(ROW_First, &m_aIcons[0], TFALSE, AGUIManager::ms_pSingleton->m_pData->m_fCounterGap);
     AddToRow(ROW_Second, &m_aTexts[3], TTRUE, 0.0f);
-    AddToRow(ROW_Second, &m_aIcons[1], TFALSE, AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterGap);
+    AddToRow(ROW_Second, &m_aIcons[1], TFALSE, AGUIManager::ms_pSingleton->m_pData->m_fCounterGap);
     UpdateLayout();
 }
 
@@ -61,10 +61,10 @@ void ACostumeCostMessage::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTroph
     m_aIcons[1].SetMaterial(pSection, TTRUE);
     TFLOAT fWidth, fHeight;
     m_aIcons[1].GetDimensions(fWidth, fHeight);
-    m_aIcons[1].SetDimensions(fWidth * AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterPictureScale, fHeight * AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterPictureScale);
+    m_aIcons[1].SetDimensions(fWidth * AGUIManager::ms_pSingleton->m_pData->m_fCounterPictureScale, fHeight * AGUIManager::ms_pSingleton->m_pData->m_fCounterPictureScale);
     m_aTexts[1].GetDimensions(fWidth, fHeight);
-    m_aTexts[1].SetFixedSize(TTRUE, fWidth * AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterNumberScale, fHeight * AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterNumberScale);
-    m_aTexts[1].SetScale(AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterNumberScale);
+    m_aTexts[1].SetFixedSize(TTRUE, fWidth * AGUIManager::ms_pSingleton->m_pData->m_fCounterNumberScale, fHeight * AGUIManager::ms_pSingleton->m_pData->m_fCounterNumberScale);
+    m_aTexts[1].SetScale(AGUIManager::ms_pSingleton->m_pData->m_fCounterNumberScale);
 }
 
 void ACostumeCostMessage::AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap)
@@ -96,11 +96,11 @@ void ACostumeCostMessage::UpdateLayout()
         m_aRows[i].GetDimensions(afWidths[i], afHeights[i]);
     m_aRows[ROW_Both].SetDimensions(TMath::Max(afWidths[0], afWidths[1]), afHeights[0] + afHeights[1]);
 
-    const AGUIMenuStyle &rStyle = AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580;
+    const AGUIMenuStyle &rStyle = AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle;
     m_aRows[ROW_Both].GetDimensions(afWidths[0], afHeights[0]);
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(afWidths[1], afHeights[1]);
-    SetDimensions(afWidths[1] * AGUIManager::ms_pSingleton->m_pUnk58->m_fCounterWidth + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
-    SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464);
+    SetDimensions(afWidths[1] * AGUIManager::ms_pSingleton->m_pData->m_fCounterWidth + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
+    SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk464);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(this);
 }
 

@@ -20,7 +20,7 @@ public:
 
     // The projection matrix (transposed from the one the two projection
     // functions build; passed to fn_8003E9DC with 0 or 1).
-    TMatrix44 m_oUnk3D0; // 0x3D0
+    TMatrix44 m_oProjectionMatrix; // 0x3D0
 };
 
 class TViewportBase {
@@ -97,8 +97,8 @@ public:
     void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA);
 
     TBOOL m_bAllowBackgroundClear; // 0xC
-    TBOOL m_aUnk10;             // 0x10
-    TBOOL m_aUnk14;             // 0x14
+    TBOOL m_bAllowDepthClear;             // 0x10
+    TBOOL m_bDefaultBeginRender;             // 0x14
     TBOOL m_aUnk18;             // 0x18
     TBOOL m_bInViewport;        // 0x1C
     TRenderContextGC m_oRenderContext; // 0x20

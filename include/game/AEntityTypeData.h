@@ -13,7 +13,7 @@ struct AEntityTypeData {
     const TClass *m_pClass; // 0x4
     TString8 m_strName;     // 0x8
     // The file's data; each class has its own layout.
-    void *m_pUnk14;         // 0x14
+    void *m_pMain;         // 0x14
 };
 
 #endif

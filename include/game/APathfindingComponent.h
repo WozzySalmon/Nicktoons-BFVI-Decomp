@@ -65,7 +65,7 @@ public:
     AAINavigator *m_pNavigator;   // 0x1C
     TINT m_iCollisionFlags;       // 0x20
     TUINT8 m_uiFlags;             // 0x24
-    TFLOAT m_fUnk28;              // 0x28
+    TFLOAT m_fJumpSpeed;              // 0x28
     Obstruction m_oObstruction;   // 0x30
 };
 

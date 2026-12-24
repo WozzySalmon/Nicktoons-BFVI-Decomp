@@ -35,7 +35,7 @@ AArtMenuState::AArtMenuState() : m_iPicture(1), m_bFirst(TTRUE), m_bPromptsHidde
 
 AArtMenuState::~AArtMenuState()
 {
-    m_oUnk1604.RemoveSelf();
+    m_oBackground.RemoveSelf();
 }
 
 void AArtMenuState::OnActivate()
@@ -45,10 +45,10 @@ void AArtMenuState::OnActivate()
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    m_oUnk1604.Create(fWidth, fHeight);
+    m_oBackground.Create(fWidth, fHeight);
     TFLOAT fOffset = 0.0f;
-    m_oUnk1604.SetColour(0xFF);
-    m_oUnk1604.SetAlpha(1.0f);
+    m_oBackground.SetColour(0xFF);
+    m_oBackground.SetAlpha(1.0f);
     ABaseMenuState::OnActivate();
     PlaceButtonPrompts(3, 7, fOffset, fOffset);
     AInputManager2::ms_pSingleton->SetContext(5);
@@ -57,7 +57,7 @@ void AArtMenuState::OnActivate()
 
 void AArtMenuState::OnDeactivate()
 {
-    m_oUnk1604.RemoveSelf();
+    m_oBackground.RemoveSelf();
     ABaseMenuState::OnDeactivate();
 }
 
@@ -81,7 +81,7 @@ TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_bFirst == TTRUE && IsPictureLoaded() == TTRUE) {
         ShowBackgroundPicture(GetPictureName(), 1);
-        lbl_80135760->GetRootElement()->AddChildHead(&m_oUnk1604);
+        lbl_80135760->GetRootElement()->AddChildHead(&m_oBackground);
         m_bFirst = TFALSE;
     }
     if (UpdateInput(a_fDeltaTime) == TTRUE)
@@ -106,7 +106,7 @@ TBOOL AArtMenuState::UpdateInput(TFLOAT a_fDeltaTime)
     if (bChanged == TTRUE && !m_bFirst && !lbl_800CB640.GetState()) {
         HideBackgroundPicture();
         ShowBackgroundPicture(GetPictureName(), 1);
-        lbl_80135760->GetRootElement()->AddChildHead(&m_oUnk1604);
+        lbl_80135760->GetRootElement()->AddChildHead(&m_oBackground);
     }
     return TFALSE;
 }

@@ -38,7 +38,7 @@ ABonusLevelSucceedTimeMenuState::~ABonusLevelSucceedTimeMenuState() {}
 void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT a_fTime)
 {
     m_oController = lbl_8013558C->GetPlayerAt(a_iPlayer)->m_oController;
-    m_iUnk15C0 = 1;
+    m_iNoBack = 1;
     lbl_80135098->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
     m_oInput.Update(0.0f);
@@ -58,7 +58,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_apElements[4] = &m_aPlayers[1].m_oTime;
     m_apElements[5] = &m_aPlayers[0].m_oRounds;
     m_apElements[6] = &m_aPlayers[1].m_oRounds;
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
     if (lbl_8013558C->m_oPlayers.Size() == 1)
@@ -102,9 +102,9 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, pBox);
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -162,8 +162,8 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oInput.Update(a_fDeltaTime);
         if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
             AInputHelperResult oResult = m_oInput.IsJustDownWithResult(1);
-            TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
-            if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {
+            TBOOL bSamePlayer = oResult.m_oController.m_pDevice == m_oController.m_pDevice;
+            if (oResult.m_iPressed == 1 && bSamePlayer == TTRUE) {
                 if (m_bLast == TTRUE) {
                     AConfirmationState *pState =
                         new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
@@ -186,7 +186,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelSucceedTimeMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avBonusResultParts;
+    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pData->m_avBonusResultParts;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

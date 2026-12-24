@@ -35,11 +35,11 @@ void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
             pUsed = pShader->CreateMaterial(TNULL);
             pUsed->Create(0);
             pUsed->SetFlags(1, TFALSE);
-            pUsed->SetTexture(0, pTextures->m_pUnk08);
+            pUsed->SetTexture(0, pTextures->m_pChecker);
             pUsed->SetTextureNum(1);
         }
         pMesh->m_pMaterial = pUsed;
-        pMesh->m_pUnk14 = pMaterial2;
+        pMesh->m_pOwnMaterial = pMaterial2;
         a_pLOD->ppMeshes[iMesh] = pMesh;
     }
 }

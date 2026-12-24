@@ -27,7 +27,7 @@ TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
     m_oInput.Update(a_fDeltaTime);
 
     AInputHelperResult oPause = m_oInput.IsJustDownWithResult(6);
-    if (oPause.m_iUnk0 == TTRUE) {
+    if (oPause.m_iPressed == TTRUE) {
         APlayer *pPlayer = APlayerManager::ms_pSingleton->FindPlayer(&oPause.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_bHuman == TTRUE && !APlayerManager::ms_pSingleton->Unk7F10EC08()) {
             g_oTheApp.SetPaused(TTRUE);
@@ -40,7 +40,7 @@ TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
     }
 
     AInputHelperResult oTrophies = m_oInput.IsJustDownWithResult(7);
-    if (oTrophies.m_iUnk0 == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
+    if (oTrophies.m_iPressed == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
         APlayer *pPlayer = APlayerManager::ms_pSingleton->FindPlayer(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_bHuman == TTRUE) {
             g_oTheApp.SetPaused(TTRUE);

@@ -30,15 +30,15 @@ TBOOL lbl_801351B8 = TTRUE; // whether no picture is behind the menu
 
 AFullScreenPicture lbl_800CB640; // the picture behind the menu
 
-static inline void SetBackgroundUnk50(TINT a_iUnk) { lbl_800CB640.SetUnk50(a_iUnk); }
+static inline void SetBackgroundUnk50(TINT a_iUnk) { lbl_800CB640.SetGroups(a_iUnk); }
 
 ABaseMenuState::ABaseMenuState()
-    : m_iChosen(-1), m_iUnk15C0(0), m_iUnk15C4(1), m_iMenuID(-1)
+    : m_iChosen(-1), m_iNoBack(0), m_iShowPrompts(1), m_iMenuID(-1)
 {
     lbl_80135098->SetContext(0);
-    m_oUnk15A0.AddMapping(0, 0, -1.0f);
-    m_oUnk15A0.Update(0.0f);
-    m_oMenu.SetUnk50(4);
+    m_oMenuInput.AddMapping(0, 0, -1.0f);
+    m_oMenuInput.Update(0.0f);
+    m_oMenu.SetGroups(4);
     SetBackgroundUnk50(29);
 }
 
@@ -50,8 +50,8 @@ TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iChosen = m_oMenu.GetPressed();
     if (m_iChosen > -1)
         return TTRUE;
-    m_oUnk15A0.Update(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0)) {
+    m_oMenuInput.Update(a_fDeltaTime);
+    if (m_iNoBack == 0 && m_oMenuInput.IsJustDown(0)) {
         m_oMenu.PlayBackSound();
         return TTRUE;
     }
@@ -88,8 +88,8 @@ void ABaseMenuState::OnActivate()
     lbl_80135098->SetContext(0);
     m_oMenu.RemoveSelf();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oMenu);
-    if (m_iUnk15C4 == 1)
-        ShowButtonPrompts(m_iUnk15C0 == 0);
+    if (m_iShowPrompts == 1)
+        ShowButtonPrompts(m_iNoBack == 0);
     AGameState::OnActivate();
 }
 
@@ -144,7 +144,7 @@ void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
     m_oPrompts.SetAnchors(7, 7);
     m_oPrompts.GetTransform().GetTranslation(fX, fY);
     m_oPrompts.GetTransform().SetTranslation(fX, fY - AButtonPromptManager::ms_pSingleton->m_pData->m_fBottomMargin);
-    m_oPrompts.SetUnk50(4);
+    m_oPrompts.SetGroups(4);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompts);
 }
 
@@ -166,7 +166,7 @@ void PlayMenuMusic()
 
 TINT ABaseMenuState::CheckForControllerRemoval()
 {
-    return !lbl_80135098->m_aUnk14.IsEmpty();
+    return !lbl_80135098->m_oInGameControllers.IsEmpty();
 }
 
 void ABaseMenuState::Unk7F045AF8()

@@ -31,7 +31,7 @@ ACrustyArmoured::ACrustyArmoured()
       m_pBoomerang(TNULL), m_fShellTimer(-1.0f), m_iLookAnim(-1), m_iNumBadJumps(0), m_fBadJumpTimer(0.0f)
 {
     m_pEyes = AModelFactory::ms_pSingleton->CreateInstance("CrustyEyes.trb", 1);
-    m_pEyes->m_uiUnk5C &= ~1;
+    m_pEyes->m_uiFlags &= ~1;
 }
 
 ACrustyArmoured::~ACrustyArmoured()
@@ -73,7 +73,7 @@ void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
                 GetMotor()->m_bEnabled = 0;
                 m_pShell->SetPosition(GetPosition());
                 m_pShell->SetFacing(vFacing);
-                m_pEyes->m_uiUnk5C |= 1;
+                m_pEyes->m_uiFlags |= 1;
             } else {
                 TMatrix44 oMatrix;
                 GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
@@ -100,14 +100,14 @@ void ACrustyArmoured::OnDataLoad()
 void ACrustyArmoured::PostCreate()
 {
     AEnemy::PostCreate();
-    m_iLookAnim = m_pEyes->m_pUnk48->GetAnimID("Look");
+    m_iLookAnim = m_pEyes->m_pAnimInterface->GetAnimID("Look");
 }
 
 void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
-    if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->GetAnimation(m_iLookAnim))
-        m_pEyes->m_pUnk48->AddAnim(m_iLookAnim, 0.15f, 1.0f, 1.0f);
+    if (m_iLookAnim >= 0 && !m_pEyes->m_pAnimInterface->GetAnimation(m_iLookAnim))
+        m_pEyes->m_pAnimInterface->AddAnim(m_iLookAnim, 0.15f, 1.0f, 1.0f);
     if (m_pShell) {
         if (m_iEntityState == STATE_Hide) {
             if (m_pShell->GetState() == APropCrustyShell::STATE_Uncovered) {
@@ -187,12 +187,12 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
         break;
     case STATE_Hide:
         SetVisible(TFALSE);
-        m_iUnk60 = 0;
+        m_iCollisionMask = 0;
         m_pCollision->m_iGroups = 0;
         break;
     case STATE_Appear:
         SetVisible(TTRUE);
-        m_iUnk60 = 2;
+        m_iCollisionMask = 2;
         m_pCollision->m_iGroups = ~0xB0;
         GetMotor()->m_bEnabled = 1;
         CheckMeleeCollision(0.0f, 6, 23, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
@@ -204,7 +204,7 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
         break;
     case STATE_PickUp: {
         m_pTargetShell->GetCollisionObject()->m_iGroups = 0;
-        m_pTargetShell->m_iUnk60 = 0;
+        m_pTargetShell->m_iCollisionMask = 0;
         SetPosition(m_pTargetShell->GetPosition());
         TVector4 vFacing = m_pTargetShell->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
         vFacing.w = 1.0f;
@@ -233,7 +233,7 @@ void ACrustyArmoured::OnLeaveState(TINT a_iState)
     switch (a_iState) {
     case STATE_Hide:
         if (m_pEyes)
-            m_pEyes->m_uiUnk5C &= ~1;
+            m_pEyes->m_uiFlags &= ~1;
     case STATE_ThrowEnd:
         ThrowBoomerang();
         break;
@@ -248,7 +248,7 @@ void ACrustyArmoured::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
     if (m_bHiding || m_eCurrentTask == ACrustyArmouredSchedule::TASK_PickUpShell)
         return;
     AEnemy::HandleEntityIO(a_pCaller, a_rcPacket);
-    if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
+    if (a_rcPacket.m_iMessage == 5 || a_rcPacket.m_iMessage == 7) {
         if (m_pShell && m_iShellHealth <= 0) {
             // It loses its shell, which flies away from the one who hit it.
             m_bLostShell = TTRUE;
@@ -402,9 +402,9 @@ void ACrustyArmoured::CheckAttackCollision()
 
 TBOOL ACrustyArmoured::CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult)
 {
-    TFLOAT fRadius = m_fUnk68;
+    TFLOAT fRadius = m_fEntityRadius;
     if (GetBehaviour()->GetSelectedEnemy())
-        fRadius += GetBehaviour()->GetSelectedEnemy()->m_fUnk68;
+        fRadius += GetBehaviour()->GetSelectedEnemy()->m_fEntityRadius;
     fRadius *= fRadius;
     TBOOL bResult = a_iResult != 4 && TVector4::DistanceSq(GetPosition(), a_rvGoal) <= fRadius;
     if (!bResult) {
@@ -535,17 +535,17 @@ TFLOAT ACrustyArmoured::GetWidthScale() { return GetData()->m_fWidthScale; }
 
 TFLOAT ACrustyArmoured::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
 
-TFLOAT ACrustyArmoured::Unk7F0E54F0() { return GetData()->m_fBoomerangSide; }
+TFLOAT ACrustyArmoured::GetBoomerangSide() { return GetData()->m_fBoomerangSide; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5500() { return GetData()->m_fUnkDC; }
+TFLOAT ACrustyArmoured::GetBoomerangTurnSpeed() { return GetData()->m_fBoomerangTurnSpeed; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5510() { return GetData()->m_fUnkE0; }
+TFLOAT ACrustyArmoured::GetBoomerangSpin() { return GetData()->m_fBoomerangSpin; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5520() { return GetData()->m_fBoomerangMaxSpeed; }
+TFLOAT ACrustyArmoured::GetBoomerangMaxSpeed() { return GetData()->m_fBoomerangMaxSpeed; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5530() { return GetData()->m_fBoomerangHeight; }
+TFLOAT ACrustyArmoured::GetBoomerangHeight() { return GetData()->m_fBoomerangHeight; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5540() { return GetData()->m_fBoomerangMinSpeed; }
+TFLOAT ACrustyArmoured::GetBoomerangMinSpeed() { return GetData()->m_fBoomerangMinSpeed; }
 
 TINT ACrustyArmoured::GetShellDamage() { return GetData()->m_iShellDamage; }
 

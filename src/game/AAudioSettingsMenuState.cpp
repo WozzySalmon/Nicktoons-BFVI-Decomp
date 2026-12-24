@@ -83,30 +83,30 @@ void AAudioSettingsMenuState::OnInsertion()
     apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
     apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
 
-    m_pModeItem = m_oMenu.AddChoice(pMode, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pModeItem = m_oMenu.AddChoice(pMode, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pModeItem->AddValue(pMode0, TTRUE);
     m_pModeItem->AddValue(pMode1, TTRUE);
     TINT iMode = GetSpeakerMode();
     m_pModeItem->m_oValues.Choose(iMode);
 
-    m_pSubtitlesItem = m_oMenu.AddChoice(pSubtitles, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pSubtitlesItem = m_oMenu.AddChoice(pSubtitles, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pSubtitlesItem->AddValue(apSubtitles[0], TTRUE);
     m_pSubtitlesItem->AddValue(apSubtitles[1], TTRUE);
     m_pSubtitlesItem->AddValue(apSubtitles[2], TTRUE);
     m_pSubtitlesItem->m_oValues.Choose(g_oTheApp.m_pSaveFile->m_pData->m_oSettings.m_uiSubtitles);
 
-    m_pVolumeItem1 = m_oMenu.AddBar(pVolume1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVolumeItem1 = m_oMenu.AddBar(pVolume1, &AGUIManager::ms_pSingleton->m_pData->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pData->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pVolumeItem1->m_oBar.SetValue(m_fOldVolume1);
     m_pVolumeItem1->SetSound(TFALSE);
-    m_pVolumeItem2 = m_oMenu.AddBar(pVolume2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVolumeItem2 = m_oMenu.AddBar(pVolume2, &AGUIManager::ms_pSingleton->m_pData->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pData->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pVolumeItem2->m_oBar.SetValue(m_fOldVolume2);
-    m_pVolumeItem3 = m_oMenu.AddBar(pVolume3, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVolumeItem3 = m_oMenu.AddBar(pVolume3, &AGUIManager::ms_pSingleton->m_pData->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pData->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
     m_pVolumeItem3->m_oBar.SetValue(m_fOldVolume3);
     m_pVolumeItem3->SetSound(TFALSE);
 
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
@@ -193,8 +193,8 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->PushState(pState);
         return TFALSE;
     }
-    m_oUnk15A0.Update(a_fDeltaTime);
-    if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
+    m_oMenuInput.Update(a_fDeltaTime);
+    if (m_iNoBack == 0 && m_oMenuInput.IsJustDown(0) != 0) {
         m_oMenu.PlayBackSound();
         return TTRUE;
     }

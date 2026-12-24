@@ -65,7 +65,7 @@ AEntityHashRef *AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
     Remove(a_pEntity);
     TVector4 vPosition;
     vPosition = a_pEntity->GetBasePosition();
-    TFLOAT fRadius = a_pEntity->m_fUnk68;
+    TFLOAT fRadius = a_pEntity->m_fEntityRadius;
     TFLOAT fMinX = vPosition.x - fRadius;
     TFLOAT fMaxX = vPosition.x + fRadius;
     TFLOAT fMinZ = vPosition.z - fRadius;
@@ -158,7 +158,7 @@ TBOOL AEntityHash::QueryList(AEntityHashRef *a_pList, const TVector4 &a_rcPositi
             continue;
         TVector4 vOffset;
         vOffset = pEntity->GetBasePosition();
-        TFLOAT fRadius = pEntity->m_fUnk68;
+        TFLOAT fRadius = pEntity->m_fEntityRadius;
         vOffset -= a_rcPosition;
         TFLOAT fDistanceSq;
         if (!a_bHeight)

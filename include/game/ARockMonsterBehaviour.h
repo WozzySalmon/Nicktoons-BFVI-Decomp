@@ -18,7 +18,7 @@ struct ARockMonsterData {
     TFLOAT m_fFleeRange; // 0x20
     TFLOAT m_fRecoilFactor; // 0x24
     TINT m_iMaxRecoils; // 0x28
-    TFLOAT m_fUnk2C;
+    TFLOAT m_fQuicksandScale;
     TINT m_iMaxTasks; // 0x30
     TFLOAT m_fLOSMemoryTime; // 0x34
     TFLOAT m_fAttackedTimeOut; // 0x38

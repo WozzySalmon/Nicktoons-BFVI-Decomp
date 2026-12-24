@@ -31,7 +31,7 @@ void AEntityPoseController::SetPoseForState(TINT a_iCurState, TINT a_iNewState)
     TINT iID;
     TFLOAT fMult;
     TINT eType = GetPoseForState(a_iNewState, iID, fMult);
-    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pAnimInterface;
 
     if (eType == POSETYPE_None) {
         pAnimInterface->SetInvalidPose();
@@ -85,7 +85,7 @@ TINT AEntityPoseController::GetPoseForState(TINT a_iState, TINT &a_rOutID, TFLOA
         if (!szAnimName)
             pPoseMap->m_pStates[a_iState].m_iAnim = -1;
         else if (pPoseMap->m_pStates[a_iState].m_iAnim < 0)
-            pPoseMap->m_pStates[a_iState].m_iAnim = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID(szAnimName);
+            pPoseMap->m_pStates[a_iState].m_iAnim = m_pOwner->GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimID(szAnimName);
         a_rOutID = pPoseMap->m_pStates[a_iState].m_iAnim;
         return POSETYPE_Anim;
     }
@@ -97,7 +97,7 @@ TFLOAT AEntityPoseController::GetPoseLength(TINT a_iState)
     TINT iID;
     TFLOAT fMult;
     TINT eType = GetPoseForState(a_iState, iID, fMult);
-    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
+    TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     if (eType != POSETYPE_None) {
         if (eType == POSETYPE_Pose) {
             AAnimationPose *pPose = m_pPoseInformation->GetPose(iID);

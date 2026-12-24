@@ -29,7 +29,7 @@ ANewGameMenuState::~ANewGameMenuState() {}
 void ANewGameMenuState::OnInsertion()
 {
     TINT iFirstFree = -1;
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     for (TINT i = 0; i < 3; i++) {
         ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);
         m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
@@ -38,7 +38,7 @@ void ANewGameMenuState::OnInsertion()
     }
     if (iFirstFree == -1)
         iFirstFree = 0;
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(iFirstFree);
     ABaseMenuState::OnInsertion();
 }
@@ -62,7 +62,7 @@ void ANewGameMenuState::OnRemoval()
         PickSlot(m_iChosen);
     } else {
         delete m_pFile;
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();
     }
     ABaseMenuState::OnRemoval();

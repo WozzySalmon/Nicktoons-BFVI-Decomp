@@ -73,14 +73,14 @@ void APropWater::Tick(TFLOAT a_fDeltaTime)
 void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
-    if (a_rPacket.m_iUnk0 == 2) {
+    if (a_rPacket.m_iMessage == 2) {
         if (pEntity->IsA(&ABob::ms_oClass) && m_bOn == TTRUE) {
             ATurretBobStart oData;
             oData.m_fPitch = m_fElevation;
             oData.m_pTurret = lbl_801355A0;
             pEntity->HandleEntityIO((ABaseEntity *)(TObject *)this, AEntityIOPacket(28, &oData));
         }
-    } else if (a_rPacket.m_iUnk0 == 1) {
+    } else if (a_rPacket.m_iMessage == 1) {
         m_bOn ^= 1;
     }
 }

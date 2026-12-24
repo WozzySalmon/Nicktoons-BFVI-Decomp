@@ -11,28 +11,28 @@ class TVector2;
 // One of the input manager's controllers: the device and its index. Made as
 // nobody's.
 struct AInputDeviceHandle {
-    AInputDeviceHandle() : m_pUnk0(TNULL), m_iUnk4(0) {}
+    AInputDeviceHandle() : m_pDevice(TNULL), m_iIndex(0) {}
 
     void Clear()
     {
-        m_pUnk0 = TNULL;
-        m_iUnk4 = 0;
+        m_pDevice = TNULL;
+        m_iIndex = 0;
     }
-    TBOOL IsUsed() const { return m_pUnk0 != TNULL; }
+    TBOOL IsUsed() const { return m_pDevice != TNULL; }
     TBOOL IsValid() const
     {
         TBOOL bValid = TTRUE;
-        if (m_pUnk0 == TNULL)
+        if (m_pDevice == TNULL)
             bValid = TFALSE;
         return bValid;
     }
-    void *GetPointer() const { return m_pUnk0; }
-    TINT GetIndex() const { return m_iUnk4; }
+    void *GetPointer() const { return m_pDevice; }
+    TINT GetIndex() const { return m_iIndex; }
     // The same device.
-    TBOOL operator==(const AInputDeviceHandle &a_rcOther) const { return m_pUnk0 == a_rcOther.m_pUnk0; }
+    TBOOL operator==(const AInputDeviceHandle &a_rcOther) const { return m_pDevice == a_rcOther.m_pDevice; }
 
-    void *m_pUnk0;
-    TINT m_iUnk4;
+    void *m_pDevice;
+    TINT m_iIndex;
 };
 
 // No controller.
@@ -95,14 +95,14 @@ public:
 
     static AInputManager2 *ms_pSingleton __asm__("lbl_80135098");
 
-    AInputDeviceHandle m_aUnk4[NUM_CONTROLLERS]; // 0x4
-    TUnk801350A0 m_aUnk14;                     // 0x14
+    AInputDeviceHandle m_aControllers[NUM_CONTROLLERS]; // 0x4
+    TUnk801350A0 m_oInGameControllers;                     // 0x14
     AInputMap m_oActions;                   // 0x28
     TINT m_iContext;                            // 0x134: the control mode
     AInputDeviceHandle m_oActiveDevice;                         // 0x138: the only one that counts, if any
     void *m_pLastController;                   // 0x140: whose button was found last
     TINT m_iVibration;                            // 0x144: whether the pads vibrate
-    TINT m_aUnk148[NUM_CONTROLLERS];           // 0x148
+    TINT m_aiVibration[NUM_CONTROLLERS];           // 0x148
 };
 
 #endif

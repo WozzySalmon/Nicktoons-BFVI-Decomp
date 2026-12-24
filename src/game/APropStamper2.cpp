@@ -77,7 +77,7 @@ void APropStamper2::PostCreate()
     m_vEnd.Add(m_oMatrix.AsBasisVector3(BASISVECTOR_UP) * m_fDistance);
     TFLOAT fUp = TVector4::DotProduct3(TVector4::VEC_POSY, m_oMatrix.AsBasisVector4(BASISVECTOR_UP));
     m_bVertical = fUp >= 0.9f || fUp <= -0.9f;
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
     if (m_bUseCollision)
         GetCollisionObject()->m_iGroups = 0x103;
     else
@@ -158,7 +158,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
 
 void APropStamper2::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 != 1)
+    if (a_rcPacket.m_iMessage != 1)
         return;
     switch (m_iState) {
         case STATE_Stopped:

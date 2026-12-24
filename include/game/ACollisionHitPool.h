@@ -26,14 +26,14 @@ struct ACollisionHits {
         TUINT8 m_aUnk51[0xF];
     };
 
-    ACollisionHits(TINT a_iUnk) : m_iUnk00(a_iUnk), m_iCount(0) {}
+    ACollisionHits(TINT a_iUnk) : m_iObject(a_iUnk), m_iCount(0) {}
     void Clear()
     {
         m_iCount = 0;
-        m_iUnk00 = 0;
+        m_iObject = 0;
     }
 
-    TINT m_iUnk00;      // 0x0
+    TINT m_iObject;      // 0x0
     TINT m_iCount;      // 0x4
     TUINT8 m_aUnk08[8];
     Item m_aItems[203]; // 0x10

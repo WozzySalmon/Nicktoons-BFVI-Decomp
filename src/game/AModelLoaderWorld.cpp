@@ -47,7 +47,7 @@ static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const AWorldCellRef &a_rC
                 pUsed = pShader->CreateMaterial(TNULL);
                 pUsed->Create(0);
                 pUsed->SetFlags(1, TFALSE);
-                pUsed->SetTexture(0, pTextures->m_pUnk08);
+                pUsed->SetTexture(0, pTextures->m_pChecker);
                 pUsed->SetTextureNum(1);
             }
             if (pMesh->GetColourType() == 2 && pUsed->m_eBlendMode == 0)

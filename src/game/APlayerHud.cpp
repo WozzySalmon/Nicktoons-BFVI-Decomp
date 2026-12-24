@@ -19,7 +19,7 @@ extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 APlayerHud::APlayerHud()
     : m_pTRB(TNULL), m_pData(TNULL), m_iNumPlayers(-1), m_fJoinTime(0.0f)
 {
-    SetUnk50(1);
+    SetGroups(1);
     LoadTRB();
     Unk7F0782AC();
     InitFlashes();
@@ -94,7 +94,7 @@ void APlayerHud::Show()
     m_oPrompts.ShowPrompts(11);
     m_oPrompts.SetAnchors(6, 6);
     m_oPrompts.SetVisible(lbl_801352C8->IsInBaseCamp());
-    m_oPrompts.SetUnk50(1);
+    m_oPrompts.SetGroups(1);
     pRoot->AddChildTail(&m_oPrompts);
 
     m_oJoin.ShowText(T2Locale::ms_pSingleton->GetString(0x1CA), TTRUE);
@@ -117,7 +117,7 @@ void APlayerHud::UpdatePlayers()
 
 TINT APlayerHud::GetPanel(APlayer *a_pPlayer)
 {
-    return AInputManager2::GetDevicePort((TInputDevice *)a_pPlayer->m_oController.m_pUnk0);
+    return AInputManager2::GetDevicePort((TInputDevice *)a_pPlayer->m_oController.m_pDevice);
 }
 
 void APlayerHud::Update(TFLOAT a_fDeltaTime)
@@ -197,10 +197,10 @@ AAnimatedValueSettings APlayerHud::GetFaceScaling()
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 1;
     oSettings.m_iMode = 0;
-    oSettings.m_fMax = pData->m_oFaceScaling.m_fUnk0C;
+    oSettings.m_fMax = pData->m_oFaceScaling.m_fMax;
     oSettings.m_fPeriod = pData->m_oFaceScaling.m_fTime;
-    oSettings.m_fMin = pData->m_oFaceScaling.m_fUnk08;
-    oSettings.m_fStartValue = pData->m_oFaceScaling.m_fUnk08;
+    oSettings.m_fMin = pData->m_oFaceScaling.m_fMin;
+    oSettings.m_fStartValue = pData->m_oFaceScaling.m_fMin;
     oSettings.m_fStopValue = pData->m_oFaceScaling.m_fScale;
     oSettings.m_iCount = 2;
     return oSettings;

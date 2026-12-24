@@ -42,7 +42,7 @@ void AProjectileSeedPod::OnHitWorld(AProjectileHit *a_pHit)
         if (m_pOwner->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10))
             continue;
         TVector4 vDirection = pEntity->m_oMatrix.GetTranslation() - a_pHit->m_vPosition;
-        TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fUnk68;
+        TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fEntityRadius;
         if (fDistance > m_fRadius)
             continue;
         vDirection.NormaliseXZ();

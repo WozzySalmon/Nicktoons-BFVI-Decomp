@@ -29,11 +29,11 @@ public:
     TINT m_iCount;   // 0x30
     TINT m_iState;   // 0x34
     TWCHAR m_wszText[4]; // 0x38
-    AGUIText &GetUnk40() TSTRIPPED;
+    AGUIText &GetText() TSTRIPPED;
 
-    AGUIText m_oUnk40; // 0x40
+    AGUIText m_oText; // 0x40
 };
 
-inline AGUIText &ACountdownState::GetUnk40() { return m_oUnk40; }
+inline AGUIText &ACountdownState::GetText() { return m_oText; }
 
 #endif

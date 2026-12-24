@@ -103,7 +103,7 @@ void APickupManager::AddPickups(TINT a_iType, TINT a_iPlayer, TINT a_iCount)
 
 void APickupManager::CheckUnlock(TINT a_iType)
 {
-    if (GetCount(a_iType) != lbl_801355B4->m_pData->m_iUnkA0)
+    if (GetCount(a_iType) != lbl_801355B4->m_pData->m_iUnlockCount)
         return;
     TINT iLeft = lbl_801355B4->GetPrice(a_iType, 3) - GetCount(a_iType);
     if (iLeft > 0) {

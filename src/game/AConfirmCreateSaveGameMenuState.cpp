@@ -36,10 +36,10 @@ void AConfirmCreateSaveGameMenuState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1db);
     const TWCHAR *pYes = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *pNo = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_oMenu.AddButton(pYes, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.AddButton(pNo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+    m_oMenu.AddButton(pYes, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddButton(pNo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(1);
     ABaseMenuState::OnInsertion();
 }
@@ -56,7 +56,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     }
     case 1: {
         FreeSaveFile();
-        TBOOL bFlag = AAutosaveManager::GetSingleton()->IsUnk35C();
+        TBOOL bFlag = AAutosaveManager::GetSingleton()->WasCardChanged();
         if (bFlag) {
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             if (AAutosaveManager::GetSingleton()->m_iCardChanged == 2)
@@ -77,7 +77,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     }
     default:
         FreeSaveFile();
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();
         break;
     }

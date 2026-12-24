@@ -60,8 +60,8 @@ public:
 
     TTexture *m_aTextures[4];
     BLENDMODE m_eBlendMode;
-    TFLOAT m_aUnk60[2];
-    TFLOAT m_aUnk68[2];
+    TFLOAT m_afOffsetU[2];
+    TFLOAT m_afOffsetV[2];
 };
 
 class AWorldMesh : public AMesh {

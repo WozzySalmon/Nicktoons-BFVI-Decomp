@@ -312,11 +312,11 @@ void APropCatapult::PreRenderUpdate()
 
 void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (m_bDestroyable && a_rcPacket.m_iUnk0 == 6) {
+    if (m_bDestroyable && a_rcPacket.m_iMessage == 6) {
         Explode();
         return;
     }
-    if (a_rcPacket.m_iUnk0 == 10) {
+    if (a_rcPacket.m_iMessage == 10) {
         SetVisible(TTRUE);
         SetHash(1);
         m_bHasAmmo = TTRUE;
@@ -324,13 +324,13 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     }
     if (!(a_pCaller->GetFlags() & 0x10))
         return;
-    if (a_rcPacket.m_iUnk0 == 2 && m_pUser) {
+    if (a_rcPacket.m_iMessage == 2 && m_pUser) {
         Release();
         return;
     }
     switch (GetState()) {
         case STATE_Free:
-            if (a_rcPacket.m_iUnk0 == 2 && m_bHasAmmo == TTRUE && m_fNoUseTime <= 0.0f) {
+            if (a_rcPacket.m_iMessage == 2 && m_bHasAmmo == TTRUE && m_fNoUseTime <= 0.0f) {
                 SetState(STATE_Loaded);
                 m_pUser = a_pCaller;
                 m_vUserStart = a_pCaller->GetPosition();
@@ -350,7 +350,7 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             }
             break;
         case STATE_Loaded:
-            if (a_pCaller == m_pUser && a_rcPacket.m_iUnk0 == 20 && ((UseData *)a_rcPacket.m_pUnk4)->m_eType == 0) {
+            if (a_pCaller == m_pUser && a_rcPacket.m_iMessage == 20 && ((UseData *)a_rcPacket.m_pData)->m_eType == 0) {
                 SetState(STATE_Fire);
                 UseData oUse(0);
                 AEntityIOPacket oPacket(20, &oUse);

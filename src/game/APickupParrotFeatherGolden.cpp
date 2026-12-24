@@ -8,10 +8,10 @@ class APickupParrotFeatherGolden : public APickupParrotFeather {
 public:
     APickupParrotFeatherGolden();
 
-    virtual TINT GetAmount() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk08; }
+    virtual TINT GetAmount() { return ((TParrotFeatherData *)GetTypeData())->m_iAmount; }
     virtual const TCHAR *GetModelName() { return ((TParrotFeatherData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT GetDyingTime() { return ((TParrotFeatherData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT GetNumFlashes() { return ((TParrotFeatherData *)GetTypeData())->m_iUnk10; }
+    virtual TFLOAT GetDyingTime() { return ((TParrotFeatherData *)GetTypeData())->m_fDyingTime; }
+    virtual TINT GetNumFlashes() { return ((TParrotFeatherData *)GetTypeData())->m_iNumFlashes; }
     virtual TFLOAT GetLifeTime() { return ((TParrotFeatherData *)GetTypeData())->m_fLifeTime; }
 };
 

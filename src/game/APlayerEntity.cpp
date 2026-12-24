@@ -201,14 +201,14 @@ void APlayerEntity::DeinitialiseStatic()
 void APlayerEntity::OnDataLoad()
 {
     GetMotor()->m_fTerminalVelocity = ms_pData->m_fMaxFallSpeed;
-    GetPathfinding()->m_fUnk28 = ms_pData->m_fJumpSpeed;
+    GetPathfinding()->m_fJumpSpeed = ms_pData->m_fJumpSpeed;
     GetPathfinding();
 }
 
 void APlayerEntity::PostCreate()
 {
     TVector4 vHalfSize(0.15f, 0.65f, 0.15f);
-    m_fUnk68 = vHalfSize.Magnitude();
+    m_fEntityRadius = vHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(vHalfSize);
     SetBBox(vHalfSize);
     m_vRespawnPoint = GetPosition();
@@ -227,7 +227,7 @@ void APlayerEntity::Create()
     GetPathfinding()->m_bEnabled = TTRUE;
     GetBehaviour()->m_bEnabled = TTRUE;
     GetSchedule()->m_bEnabled = TTRUE;
-    m_iUnk60 = 1;
+    m_iCollisionMask = 1;
     m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
 }
 
@@ -253,7 +253,7 @@ void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
         GetBehaviour()->ResetComponent();
         GetSchedule()->m_bEnabled = TTRUE;
         GetSchedule()->ResetComponent();
-        m_iUnk60 = 1;
+        m_iCollisionMask = 1;
     } else {
         m_bHuman = TTRUE;
         m_eCurrentTask = TASK_Invalid;
@@ -262,7 +262,7 @@ void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
         GetBehaviour()->m_bEnabled = TFALSE;
         GetSchedule()->ResetComponent();
         GetSchedule()->m_bEnabled = TFALSE;
-        m_iUnk60 = 0x100;
+        m_iCollisionMask = 0x100;
         StopMoved();
         SetState(GetMoveState());
         m_uiButtons |= BUTTON_Swap;
@@ -298,7 +298,7 @@ static inline void Negate(TVector4 &a_rOut, const TVector4 &a_rcVec)
 
 void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    switch (a_rcPacket.m_iUnk0) {
+    switch (a_rcPacket.m_iMessage) {
     case 5:
         if (m_bHuman && IsCatapultState(m_iEntityState))
             break;
@@ -306,10 +306,10 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 7: {
         if (!m_bHuman && Unk86())
             break;
-        AAttackMessage *pMessage = (AAttackMessage *)a_rcPacket.m_pUnk4;
+        AAttackMessage *pMessage = (AAttackMessage *)a_rcPacket.m_pData;
         if (CanBeHit(pMessage->m_eType) != TTRUE)
             break;
-        if (a_rcPacket.m_iUnk0 == 6 && IsInCatapult())
+        if (a_rcPacket.m_iMessage == 6 && IsInCatapult())
             ((APropCatapult *)m_pUsable)->Release();
         if (!pMessage->m_vDirection.IsNormalised(0.05f)) {
             pMessage->m_vDirection = GetPosition() - pMessage->m_vPosition;
@@ -341,14 +341,14 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         TINT iDamage = 2;
         if (pMessage->m_eType != 0xF)
             iDamage = pMessage->m_iDamage;
-        if (m_bHuman == TTRUE && a_rcPacket.m_iUnk0 != 5)
+        if (m_bHuman == TTRUE && a_rcPacket.m_iMessage != 5)
             m_pEntry->TakeDamage(iDamage);
         break;
     }
     case 0x20: {
         if (!m_bHuman && Unk86())
             break;
-        ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rcPacket.m_pUnk4;
+        ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rcPacket.m_pData;
         if (CanBeHit(0x25) != TTRUE)
             break;
         if (!pHit->m_vDirection.IsNormalised(0.05f)) {
@@ -373,7 +373,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 m_uiPlayerFlags &= ~FLAG_CanDoubleJump;
         }
         if (GetMotor()->IsOnGround(g_fOnGroundTime)) {
-            SetTrapped(TTRUE, pHit->m_fUnk30);
+            SetTrapped(TTRUE, pHit->m_fTrapTime);
         } else {
             SetTrapped(TFALSE);
             if (m_bHuman == TTRUE)
@@ -399,7 +399,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         m_uiZoneFlags |= ZONEFLAG_NoJump;
         break;
     case 0x14:
-        switch (*(TINT *)a_rcPacket.m_pUnk4) {
+        switch (*(TINT *)a_rcPacket.m_pData) {
         case 0:
             SetState(GetStates()->m_iCatapultFire);
             break;
@@ -422,7 +422,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 0x13:
         if (m_bHuman) {
             SetForced(0);
-            ((APlayerBehaviour *)GetBehaviour())->SetHintPlace(((const TVector4 *)a_rcPacket.m_pUnk4)[0], ((const TVector4 *)a_rcPacket.m_pUnk4)[1]);
+            ((APlayerBehaviour *)GetBehaviour())->SetHintPlace(((const TVector4 *)a_rcPacket.m_pData)[0], ((const TVector4 *)a_rcPacket.m_pData)[1]);
         }
         break;
     case 0xE: {
@@ -439,13 +439,13 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         m_uiPlayerFlags |= FLAG_AltIdle;
         break;
     case 0x1A:
-        if (*(TINT *)a_rcPacket.m_pUnk4)
+        if (*(TINT *)a_rcPacket.m_pData)
             m_uiPlayerFlags |= FLAG_InBobbingWind;
         else
             m_uiPlayerFlags |= FLAG_InWind;
         break;
     case 0x15: {
-        const TINT *piPickup = (const TINT *)a_rcPacket.m_pUnk4;
+        const TINT *piPickup = (const TINT *)a_rcPacket.m_pData;
         TINT iType = piPickup[0];
         switch (iType) {
         case 0xE:
@@ -551,8 +551,8 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         GetMotor()->m_fTerminalVelocity = ms_pData->m_fPoundMaxFallSpeed;
         GetMotor()->SetCustomGravity(ms_pData->m_fPoundGravity);
     } else if (a_iState == pStates->m_iPoundLand) {
-        Attack(0.0f, 5, 14, -1.0f, ms_pData->m_fPoundRange, 0.2f, 0, ms_pData->m_iUnkDC);
-        ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, ms_pData->m_fPoundShake, ms_pData->m_fUnkE4);
+        Attack(0.0f, 5, 14, -1.0f, ms_pData->m_fPoundRange, 0.2f, 0, ms_pData->m_iPoundRecoil);
+        ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, ms_pData->m_fPoundShake, ms_pData->m_fPoundShakeTime);
         Vibrate(8);
     } else if (IsFloatState(a_iState) == TTRUE) {
         GetMotor()->SetCustomFriction(*ms_pData->m_pvWindFriction);
@@ -918,7 +918,7 @@ void APlayerEntity::UpdateClimbing(TFLOAT a_fDeltaTime)
             TVector4 vNormal;
             TFLOAT fStep;
             if (ACollisionManager2::GetSingleton()->CollideSweptAABB(vPosition, vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
-                                                          GetCollisionObject(), TNULL, 0, m_iUnk60, 0x27))
+                                                          GetCollisionObject(), TNULL, 0, m_iCollisionMask, 0x27))
                 vPosition.y += fDistance - 0.02f + vHalfSize.y;
             else
                 vPosition.y = fTop - 0.02f;
@@ -1168,7 +1168,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         AGroundFunctor oFunctor;
         TFLOAT fDistance = 1.0f;
         vPosition.y -= 0.1f;
-        if (!ACollisionManager2::GetSingleton()->CollideRaySolidFast(vPosition, TVector4::VEC_POSY, fDistance, GetCollisionObject(), &oFunctor, 0, m_iUnk60,
+        if (!ACollisionManager2::GetSingleton()->CollideRaySolidFast(vPosition, TVector4::VEC_POSY, fDistance, GetCollisionObject(), &oFunctor, 0, m_iCollisionMask,
                                                        0x27))
             GetMotor()->SetVelocity(TVector4::VEC_ZERO);
     }
@@ -1386,7 +1386,7 @@ void APlayerEntity::FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngl
     }
     TVector4 vForward = oGround.ProjectPoint(vDirection);
     vForward.Normalise();
-    TVector4 vFrom = GetPosition() - vForward * m_fUnk68;
+    TVector4 vFrom = GetPosition() - vForward * m_fEntityRadius;
 
     TUINT32 uiCount;
     ATargetFilter oFilter;
@@ -1992,7 +1992,7 @@ void APlayerEntity::UpdatePound(TFLOAT a_fDeltaTime)
             if (GetMotor()->m_iState == 2 && CanHit((ABaseEntity *)GetMotor()->m_pGroundObject)) {
                 TVector4 vDirection = ((ABaseEntity *)GetMotor()->m_pGroundObject)->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
-                AAttackMessage oMessage(14, GetPosition(), ms_pData->m_iPoundDamage, ms_pData->m_iUnkDC, vDirection, 0);
+                AAttackMessage oMessage(14, GetPosition(), ms_pData->m_iPoundDamage, ms_pData->m_iPoundRecoil, vDirection, 0);
                 AEntityIOPacket oPacket(5, &oMessage);
                 ((ABaseEntity *)GetMotor()->m_pGroundObject)->HandleEntityIO(this, oPacket);
                 if (((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(0x20) ||
@@ -2035,7 +2035,7 @@ TBOOL APlayerEntity::UpdateHintState(TFLOAT a_fDeltaTime)
     if (!(pHint->m_uiFlags & AAIHint::Flag_ScheduleIdle) &&
         ((pHint->m_uiFlags & AAIHint::Flag_RepeatAnimation) || !(m_uiPlayerFlags & FLAG_HintDone))) {
         m_fHintTime -= a_fDeltaTime;
-        TModelAnimInterface *pAnimations = GetModelComponent()->m_pModelInstance->m_pUnk48;
+        TModelAnimInterface *pAnimations = GetModelComponent()->m_pModelInstance->m_pAnimInterface;
         if (!(m_uiPlayerFlags & FLAG_HintAnimation)) {
             if (m_fHintTime <= 0.0f) {
                 m_iHintAnimation = pAnimations->GetAnimID(pHint->GetAnimation());
@@ -2096,7 +2096,7 @@ TBOOL APlayerEntity::HasBlownUpEnemy(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a
         if (!pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iGroups))
             continue;
         TVector4 vTo = pEntity->GetPosition() - GetPosition();
-        if (vTo.MagnitudeXZ() - pEntity->m_fUnk68 > a_fRange)
+        if (vTo.MagnitudeXZ() - pEntity->m_fEntityRadius > a_fRange)
             continue;
         if (fBottom < pEntity->GetPosition().y - pEntity->GetHalfSize().y - pEntity->GetHalfSize().y || fTop > pEntity->GetPosition().y)
             continue;
@@ -2129,12 +2129,12 @@ void APlayerEntity::SetInDeathZone(TBOOL a_bInDeathZone)
             OnLODChanging(0x800);
         m_pFlags->m_uFlags &= ~0xE00;
         m_pFlags->m_uFlags |= 0x1800;
-        m_iUnk60 = m_bHuman ? 0x100 : 1;
+        m_iCollisionMask = m_bHuman ? 0x100 : 1;
     } else {
         TVector4 vVelocity = GetMotor()->GetVelocity();
         vVelocity.y = vVelocity.y < 0.0f ? 0.0f : vVelocity.y;
         GetMotor()->SetVelocity(vVelocity);
-        m_iUnk60 = 0;
+        m_iCollisionMask = 0;
         if (m_pShell) {
             m_pShell->HandleEntityIO(this, AEntityIOPacket::ms_oPacket14);
             m_pShell = TNULL;
@@ -2285,7 +2285,7 @@ TBOOL APlayerEntity::TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround
     TVector4 vCenter = a_rcPosition;
     TFLOAT fHalfHeight = GetHalfSize().y;
     vCenter.y -= fHalfHeight;
-    if (ACollisionManager2::GetSingleton()->CollideAABB(vCenter, GetHalfSize(), TNULL, TNULL, 2, m_iUnk60, 0x27))
+    if (ACollisionManager2::GetSingleton()->CollideAABB(vCenter, GetHalfSize(), TNULL, TNULL, 2, m_iCollisionMask, 0x27))
         return TFALSE;
     TBOOL bOnWorld = TTRUE;
     if (a_bFindGround) {
@@ -2374,7 +2374,7 @@ void APlayerEntity::AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage
     APlayer *pEntry = m_pEntry;
     if (pEntry) {
         pMessage->m_iDamage = (TUINT)((TFLOAT)(TUINT)pMessage->m_iDamage * pEntry->GetDamageFactor());
-        pMessage->m_iUnk40 = pEntry->HasDamageBoost();
+        pMessage->m_iDamageBoost = pEntry->HasDamageBoost();
     } else {
         pMessage->m_iDamage = 0;
     }
@@ -2404,13 +2404,13 @@ TFLOAT APlayerEntity::GetRecoilTime()
     case 1:
         return ms_pData->m_fRecoilTime1;
     case 2:
-        return ms_pData->m_fUnk128;
+        return ms_pData->m_fRecoilTime2;
     case 4:
-        return ms_pData->m_fUnk130;
+        return ms_pData->m_fRecoilTime4;
     case 3:
-        return ms_pData->m_fUnk12C;
+        return ms_pData->m_fRecoilTime3;
     case 5:
-        return ms_pData->m_fUnk134;
+        return ms_pData->m_fRecoilTime5;
     default:
         return 0.0f;
     }

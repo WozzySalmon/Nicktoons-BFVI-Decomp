@@ -104,9 +104,9 @@ public:
     T2SList<AMusicCommand> m_oHeld;   // 0x28: commands queued while held
     AMusicPosition m_oSaved;            // 0x2C
     TINT m_iLoops;                          // 0x44: 1: the track starts again
-    TINT m_iUnk48;                          // 0x48
+    TINT m_iPaused;                          // 0x48
     TINT m_iUnk4C;                          // 0x4C
-    TINT m_iUnk50;                          // 0x50
+    TINT m_iPauseLocked;                          // 0x50
 };
 
 #endif

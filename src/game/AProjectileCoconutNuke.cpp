@@ -16,7 +16,7 @@ AProjectileCoconutNuke::AProjectileCoconutNuke()
 {
     m_pModel = AModelFactory::ms_pSingleton->CreateInstance("ALL_coconuke.trb", 1);
     m_pModel->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel->m_uiUnk5C &= ~1;
+    m_pModel->m_uiFlags &= ~1;
 }
 
 AProjectileCoconutNuke::~AProjectileCoconutNuke()
@@ -33,14 +33,14 @@ void AProjectileCoconutNuke::Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
     m_uiProjectileFlags |= 0xC;
     AGenericProjectile::Activate(a_pOwner);
     ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fRadius;
-    m_pModel->m_uiUnk5C |= 1;
+    m_pModel->m_uiFlags |= 1;
     m_pModel->Update(0.1f);
     m_pModel->SetPosition(m_vPosition);
 }
 
 void AProjectileCoconutNuke::Deactivate(TBOOL a_bExplode)
 {
-    m_pModel->m_uiUnk5C &= ~1;
+    m_pModel->m_uiFlags &= ~1;
     AGenericProjectile::Deactivate(a_bExplode);
 }
 

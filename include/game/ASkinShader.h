@@ -74,7 +74,7 @@ public:
     virtual void OnDestroy();
 
     TUINT32 m_uiUnk10;
-    TMaterial *m_pUnk14;
+    TMaterial *m_pOwnMaterial;
 };
 
 inline void ASkinShader::EnableRenderEnvMap(TBOOL a_bEnable) {}

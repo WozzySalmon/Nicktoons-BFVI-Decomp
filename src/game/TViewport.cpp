@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 
 TViewport::TViewport(TBOOL a_bFlag)
-    : m_bAllowBackgroundClear(TTRUE), m_aUnk10(TTRUE), m_aUnk14(TTRUE), m_aUnk18(TTRUE), m_bInViewport(TFALSE),
+    : m_bAllowBackgroundClear(TTRUE), m_bAllowDepthClear(TTRUE), m_bDefaultBeginRender(TTRUE), m_aUnk18(TTRUE), m_bInViewport(TFALSE),
       m_oRenderContext(TRenderInterface::GetSingleton())
 {
     m_pRenderCtx = TRenderInterface::GetSingleton()->CreateRenderContext();
@@ -153,8 +153,8 @@ TBOOL TViewport::AllowBackgroundClear(TBOOL a_bAllow)
 
 TBOOL TViewport::AllowDepthClear(TBOOL a_bAllow)
 {
-    TBOOL bOld = m_aUnk10;
-    m_aUnk10 = a_bAllow;
+    TBOOL bOld = m_bAllowDepthClear;
+    m_bAllowDepthClear = a_bAllow;
     ChangeEvent aEvent[1] = { ChangeEvent_AllowDepthClear };
     ChangeSKU(aEvent);
     return bOld;
@@ -162,8 +162,8 @@ TBOOL TViewport::AllowDepthClear(TBOOL a_bAllow)
 
 TBOOL TViewport::EnableDefaultBeginRender(TBOOL a_bEnable)
 {
-    TBOOL bOld = m_aUnk14;
-    m_aUnk14 = a_bEnable;
+    TBOOL bOld = m_bDefaultBeginRender;
+    m_bDefaultBeginRender = a_bEnable;
     return bOld;
 }
 

@@ -23,7 +23,7 @@ public:
 
     TString8 m_oAnimation; // 0x2C: the camera's animation
     TINT m_iState;         // 0x38
-    TINT m_iUnk3C;         // 0x3C
+    TINT m_iSkip;         // 0x3C
 };
 
 #endif

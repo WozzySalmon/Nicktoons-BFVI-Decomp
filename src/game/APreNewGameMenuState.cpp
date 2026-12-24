@@ -36,7 +36,7 @@ TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iState == 1) {
         m_iState = 2;
         AFrontEndNewGameLoad *pLoad = new AFrontEndNewGameLoad(this, m_pFile);
-        if (AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (AAutosaveManager::GetSingleton()->WasCardChanged())
             pLoad->Unk25();
         else
             pLoad->StartNewGameLoad();
@@ -107,7 +107,7 @@ void APreNewGameMenuState::OnRemoval()
         break;
     }
     case 3: {
-        if (AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (AAutosaveManager::GetSingleton()->WasCardChanged())
             CopyGameToSlot();
         AConfirmCreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmCreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
@@ -115,7 +115,7 @@ void APreNewGameMenuState::OnRemoval()
         break;
     }
     case 4: {
-        if (AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (AAutosaveManager::GetSingleton()->WasCardChanged())
             CopyGameToSlot();
         ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
@@ -124,7 +124,7 @@ void APreNewGameMenuState::OnRemoval()
     }
     case 6:
         FreeSaveFile();
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C()) {
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged()) {
             g_oTheApp.SetSlot(0);
             g_oTheApp.m_pCurrentGame->Reset();
             ASaveSlot &rSlot = g_oTheApp.m_pSaveFile->m_pData->GetSlot(0);
@@ -135,7 +135,7 @@ void APreNewGameMenuState::OnRemoval()
         break;
     case 7:
         FreeSaveFile();
-        if (!AAutosaveManager::GetSingleton()->IsUnk35C())
+        if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();
         break;
     }

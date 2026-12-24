@@ -52,7 +52,7 @@ void ACharEntity::Create()
     m_iHealth = GetMaxLife();
     AGndMotorComponent *pMotor = GetMotor();
     pMotor->m_fSpeed = GetRunSpeed();
-    m_fUnk68 = rHalfSize.Magnitude();
+    m_fEntityRadius = rHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(rHalfSize);
     if (IsFlagged(0x100)) {
         AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
@@ -109,7 +109,7 @@ void ACharEntity::Tick(TFLOAT a_fDeltaTime)
     if (!m_bHuman)
         UpdateStatesForTask(a_fDeltaTime);
     // The footsteps sound like the ground.
-    GetModelComponent()->m_pModelInstance->m_pUnk54->m_iSurface = m_pMotor->m_pSurface->m_iType;
+    GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints->m_iSurface = m_pMotor->m_pSurface->m_iType;
 }
 
 void ACharEntity::UpdateComponents(TFLOAT a_fDeltaTime)
@@ -132,7 +132,7 @@ void ACharEntity::UpdateComponents(TFLOAT a_fDeltaTime)
 
 void ACharEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 0x21)
+    if (a_rcPacket.m_iMessage == 0x21)
         m_pHint = (AAIHint *)a_pCaller;
     if (!m_bHuman && m_pBehaviour)
         m_pBehaviour->HandleEntityIO(a_pCaller, a_rcPacket);

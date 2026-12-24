@@ -14,7 +14,7 @@
 
 void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData);
 
-static inline void ClearFlag(AModelInstance *a_pModel, TUINT a_uiFlag) { a_pModel->m_uiUnk5C &= ~a_uiFlag; }
+static inline void ClearFlag(AModelInstance *a_pModel, TUINT a_uiFlag) { a_pModel->m_uiFlags &= ~a_uiFlag; }
 
 // NonMatching: 3 instructions around the test of bIsSkin. The original tests a
 // copy of it against 0 (mr r0,r28; cmpwi r0,0), after a check of the flag that is
@@ -33,12 +33,12 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
         if (pModel->IsFlagged(AModelInstance::FLAG_FindShader)) {
             bWorld = rLOD.ppMeshes[0]->IsExactly(&AWorldMeshHAL::ms_oClass);
             if (bWorld) {
-                pModel->m_uiUnk5C |= AModelInstance::FLAG_WorldShader;
+                pModel->m_uiFlags |= AModelInstance::FLAG_WorldShader;
             } else {
                 const TBOOL bIsSkin = rLOD.ppMeshes[0]->IsExactly(&ASkinMeshHAL::ms_oClass);
                 bSkin = bIsSkin;
                 if (bIsSkin == TTRUE)
-                    pModel->m_uiUnk5C |= AModelInstance::FLAG_SkinShader;
+                    pModel->m_uiFlags |= AModelInstance::FLAG_SkinShader;
             }
             ClearFlag(pModel, AModelInstance::FLAG_FindShader);
         } else if (pModel->IsFlagged(AModelInstance::FLAG_WorldShader)) {
@@ -60,11 +60,11 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
             ((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_bUnk100 = TFALSE;
             AMaterialManager::ms_pSingleton->UpdateUVs(a_pInstance);
         }
-        if (pModel->m_uiUnk5C & AModelInstance::FLAG_OwnLight)
+        if (pModel->m_uiFlags & AModelInstance::FLAG_OwnLight)
             pModel->ApplyOwnLight();
         else if (AWorldLight::ms_pSingleton)
             pModel->ApplyWorldLight();
-        if (pModel->m_uiUnk5C & AModelInstance::FLAG_OwnAmbient)
+        if (pModel->m_uiFlags & AModelInstance::FLAG_OwnAmbient)
             pModel->ApplyOwnAmbient();
         else if (AWorldLight::ms_pSingleton)
             pModel->ApplyWorldAmbient();
@@ -76,7 +76,7 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
             ASkinMesh *pMesh = (ASkinMesh *)rLOD.ppMeshes[i];
             if (bOtherMaterial) {
                 pMaterial = pMesh->m_pMaterial;
-                pMesh->m_pMaterial = pMesh->m_pUnk14;
+                pMesh->m_pMaterial = pMesh->m_pOwnMaterial;
             }
             pMesh->Render();
             if (bOtherMaterial)

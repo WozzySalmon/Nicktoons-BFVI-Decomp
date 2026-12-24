@@ -61,15 +61,15 @@ ACostumeManager::~ACostumeManager() {}
 
 TBOOL ACostumeManager::IsWorn(TINT a_iCostume)
 {
-    return (g_oTheApp.m_pCurrentGame->m_uiUnk154 >> a_iCostume) & 1;
+    return (g_oTheApp.m_pCurrentGame->m_uiCostumes >> a_iCostume) & 1;
 }
 
 void ACostumeManager::SetWorn(TINT a_iCostume, TBOOL a_bValue)
 {
     if (a_bValue == 1) {
-        g_oTheApp.m_pCurrentGame->m_uiUnk154 |= (1 << a_iCostume);
+        g_oTheApp.m_pCurrentGame->m_uiCostumes |= (1 << a_iCostume);
     } else {
-        g_oTheApp.m_pCurrentGame->m_uiUnk154 &= ~(1 << a_iCostume);
+        g_oTheApp.m_pCurrentGame->m_uiCostumes &= ~(1 << a_iCostume);
     }
 }
 
@@ -161,5 +161,5 @@ const TCHAR *ACostumeManager::GetFileName(const TCHAR *a_szPath)
 
 void ACostumeManager::Save()
 {
-    g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_uiUnk154 = g_oTheApp.m_pCurrentGame->m_uiUnk154;
+    g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_uiCostumes = g_oTheApp.m_pCurrentGame->m_uiCostumes;
 }

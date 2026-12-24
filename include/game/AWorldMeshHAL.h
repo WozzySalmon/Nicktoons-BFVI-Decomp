@@ -24,10 +24,10 @@ struct AWorldMeshData {
     TUINT32 m_uiDisplayListSize; // 0x28
     const TCHAR *m_szMaterial; // 0x2C
     TUINT8 m_aUnk30[4];        // 0x30
-    TUINT8 m_uiUnk34;          // 0x34
-    TUINT8 m_uiUnk35;          // 0x35
+    TUINT8 m_uiPositionFrac;          // 0x34
+    TUINT8 m_uiPositionType;          // 0x35
     TUINT8 m_uiHasAlpha;          // 0x36: 0x80 when the vertices' colours have alpha
-    TUINT8 m_uiUnk37;          // 0x37
+    TUINT8 m_uiTexCoordType;          // 0x37
 };
 
 // The GameCube version of the world shader's mesh (0x20 bytes). Code in

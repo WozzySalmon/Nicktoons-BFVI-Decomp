@@ -153,7 +153,7 @@ AEntityTypeData *AEntityFactory::AddTypeData(const TCHAR *a_szName, TTRB *a_pTRB
     AEntityTypeData *pType = new AEntityTypeData();
     pType->m_strName = a_szName;
     pType->m_pTRB = a_pTRB;
-    pType->m_pUnk14 = a_pTRB->GetSymbolAddress("Main");
+    pType->m_pMain = a_pTRB->GetSymbolAddress("Main");
     pType->m_pClass = TClass::Find(*(const TCHAR **)pType->m_pTRB->GetSymbolAddress("Main"), &ABaseEntity::ms_oClass);
     m_oTypes.Push(pType);
     return pType;

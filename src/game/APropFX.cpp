@@ -114,7 +114,7 @@ void APropFX::OnLODChanging(TINT a_iUnk)
 
 void APropFX::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    switch (a_rPacket.m_iUnk0) {
+    switch (a_rPacket.m_iMessage) {
     case 1:
         if (!(m_uiState & STATE_ON))
             m_uiState |= STATE_ON;

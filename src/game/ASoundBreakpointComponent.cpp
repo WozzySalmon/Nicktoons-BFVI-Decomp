@@ -65,7 +65,7 @@ ASoundBreakpointComponent::~ASoundBreakpointComponent()
 void ASoundBreakpointComponent::FindTable()
 {
     m_pTable = TNULL;
-    const TString8 &rcName = m_pModel->m_pUnk44->m_strName;
+    const TString8 &rcName = m_pModel->m_pModel->m_strName;
     Data *pData = (Data *)m_pResource->m_pMain;
     for (TINT i = 0; i < pData->m_iNumTables; i++) {
         if (rcName.CompareNoCase(pData->m_pTables[i].m_szName, -1) == 0) {
@@ -95,7 +95,7 @@ void ASoundBreakpointComponent::PatchAnimIDs()
 {
     if (m_pTable) {
         for (TINT i = 0; i < m_pTable->m_iNumEntries; i++)
-            m_pTable->m_pEntries[i].m_iSequence = m_pModel->m_pUnk48->GetAnimID(m_pTable->m_pEntries[i].m_szName);
+            m_pTable->m_pEntries[i].m_iSequence = m_pModel->m_pAnimInterface->GetAnimID(m_pTable->m_pEntries[i].m_szName);
     }
 }
 
@@ -103,7 +103,7 @@ static inline void EraseSound(Sounds &a_rSounds, TINT a_iIndex) { a_rSounds.Eras
 static inline ASoundBreakpointComponent::Sound &GetSound(Sounds &a_rSounds, TINT a_iIndex) { return a_rSounds.At(a_iIndex); }
 void ASoundBreakpointComponent::Update()
 {
-    TModelAnimInterface *pAnimInterface = m_pModel->m_pUnk48;
+    TModelAnimInterface *pAnimInterface = m_pModel->m_pAnimInterface;
     TFLOAT fDeltaTime = TKernelInterface::GetSingleton()->m_pScheduler->m_DeltaTime;
     for (TINT i = 0; i < m_pTable->m_iNumEntries; i++) {
         if (m_pTable->m_pEntries[i].m_iSequence < 0)

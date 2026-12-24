@@ -28,18 +28,18 @@ typedef T2Vector<TINT, 12> TSoundIntArray;
 // Four words the play functions pass by value: the first is unused, the other
 // three go to the voice.
 struct TSoundExtra {
-    TSoundExtra() : m_i0(0), m_i1(-1), m_i2(-2), m_i3(-1) {}
+    TSoundExtra() : m_i0(0), m_iStartTime(-1), m_iSample(-2), m_iChannel(-1) {}
 
     // The music plays set the words through these (direct stores give the
     // original's copy a different order).
-    void SetUnk3(TINT a_iUnk) { m_i3 = a_iUnk; }
-    void SetUnk1(TINT a_iUnk) { m_i1 = a_iUnk; }
-    void SetUnk2(TINT a_iUnk) { m_i2 = a_iUnk; }
+    void SetChannel(TINT a_iUnk) { m_iChannel = a_iUnk; }
+    void SetStartTime(TINT a_iUnk) { m_iStartTime = a_iUnk; }
+    void SetSample(TINT a_iUnk) { m_iSample = a_iUnk; }
 
     TINT m_i0;
-    TINT m_i1;
-    TINT m_i2;
-    TINT m_i3;
+    TINT m_iStartTime;
+    TINT m_iSample;
+    TINT m_iChannel;
 };
 
 // A sound of a bank in Banks.trb (0x10 bytes).
@@ -187,7 +187,7 @@ struct ASoundGroup {
     TINT m_iUnk4;                   // 0x4
     TINT m_iUnk8;                   // 0x8
     TFLOAT m_fVolume;               // 0xC
-    TFLOAT m_fUnk10;                // 0x10
+    TFLOAT m_fOldVolume;                // 0x10
     T2DList<ASoundVoice> m_oVoices; // 0x14, its playing voices
 };
 
@@ -319,7 +319,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TVector4 m_vPosition;              // 0x30
     TFLOAT m_fVolume;                  // 0x40
     TFLOAT m_fPitch;                   // 0x44
-    TINT m_iUnk48;                     // 0x48
+    TINT m_iNumSamples;                     // 0x48
     T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
     ASoundVoiceBuffer m_oCommands;        // 0x54
     T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60: at the start and at the end

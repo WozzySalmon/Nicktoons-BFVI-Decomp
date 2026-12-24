@@ -120,9 +120,9 @@ void APropWindZone::Tick(TFLOAT a_fDeltaTime)
 
 void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 1) {
+    if (a_rcPacket.m_iMessage == 1) {
         SetWindOn(m_bWindOn ^ 1);
-    } else if (a_rcPacket.m_iUnk0 == 3) {
+    } else if (a_rcPacket.m_iMessage == 3) {
         if (m_bWindOn && m_bBlowing) {
             if (a_pCaller->GetFlags() & 0x10) {
                 Wind oWind;
@@ -134,7 +134,7 @@ void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 AEntityIOPacket oPacket(26, pWind);
                 a_pCaller->HandleEntityIO(this, oPacket);
             } else if (a_pCaller->IsFlagged(0x20)) {
-                const TVector4 &rcPosition = *(const TVector4 *)a_rcPacket.m_pUnk4;
+                const TVector4 &rcPosition = *(const TVector4 *)a_rcPacket.m_pData;
                 TVector4 vDirection;
                 vDirection = a_pCaller->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
@@ -143,7 +143,7 @@ void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 a_pCaller->HandleEntityIO(this, oPacket);
             }
         }
-    } else if (a_rcPacket.m_iUnk0 == 11) {
+    } else if (a_rcPacket.m_iMessage == 11) {
         SetWindOn(TFALSE);
     }
 }

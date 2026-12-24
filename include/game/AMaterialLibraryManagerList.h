@@ -42,7 +42,7 @@ public:
 
 // A texture, by name (0x14 bytes).
 struct ATexture {
-    ATextureData m_oUnk00; // 0x0
+    ATextureData m_oData; // 0x0
     TString8 m_oName;      // 0x8
 };
 

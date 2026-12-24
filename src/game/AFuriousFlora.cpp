@@ -188,7 +188,7 @@ void AFuriousFlora::ThrowProjectile()
         if (GetBehaviour()->GetSelectedEnemy()) {
             TVector4 vDirection = vPosition - vTarget;
             vDirection.NormaliseXZ();
-            vDirection.Multiply(GetBehaviour()->GetSelectedEnemy()->m_fUnk68);
+            vDirection.Multiply(GetBehaviour()->GetSelectedEnemy()->m_fEntityRadius);
             vTarget += vDirection;
         }
         TVector4 vDirection = vTarget - vPosition;

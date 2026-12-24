@@ -39,7 +39,7 @@ ACollisionHits *ACollisionHitPool::Allocate(TINT a_iUnk)
     ACollisionHits *pHits = TNULL;
     pHits = m_oFree.Top();
     m_oFree.Pop();
-    pHits->m_iUnk00 = a_iUnk;
+    pHits->m_iObject = a_iUnk;
     m_oInUse.Push(pHits);
     return pHits;
 }

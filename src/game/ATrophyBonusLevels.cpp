@@ -35,7 +35,7 @@ void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
     m_oText.RemoveSelf();
     m_oTime.RemoveSelf();
     m_oTimeArea.RemoveSelf();
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TINT iMinutes = -1;
     TINT iSeconds = -1;
     if (a_iLevel <= 5)
@@ -65,7 +65,7 @@ void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
 void ABonusLevelBestTime::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
@@ -122,7 +122,7 @@ void ABonusLevelPlaces::ShowLevel(TINT a_iLevel)
 void ABonusLevelPlaces::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
@@ -185,7 +185,7 @@ void ATrophyBonusLevels::Init()
     m_oInput.AddMapping(1, TFALSE, -1.0f);
     m_oTime.SetAnchors(1, 1);
     m_oPlaces.SetAnchors(1, 1);
-    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
+    AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oTime.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
     m_oPlaces.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
     SetElementScale(&m_oTime, pData->m_fTrophyTextScale);
@@ -285,13 +285,13 @@ void ATrophyBonusLevels::PlayMoveSound()
 
 TFLOAT ATrophyBonusLevels::GetAngle(TINT a_iTrophy)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aBonusTrophies;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pData->m_aBonusTrophies;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void ATrophyBonusLevels::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aBonusTrophies;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pData->m_aBonusTrophies;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }

@@ -31,14 +31,14 @@ void AGreatCarapaceHead::CreateHead(AGreatCarapace *a_pOwner)
         m_pCollision->SetHalfSize(GetHalfSize());
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
-    m_iUnk60 = 0x200;
+    m_iCollisionMask = 0x200;
     m_pCollision->m_iGroups = -0xB1;
 }
 
 void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 == 5) {
-        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
+    if (a_rcPacket.m_iMessage == 5) {
+        const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
         if (pMessage->m_eType == 0x10)
             m_pOwner->OnHeadHit(a_pCaller);
     }
@@ -59,7 +59,7 @@ void AGreatCarapaceHead::SetMatrix(const TMatrix44 &a_rcMatrix)
 void AGreatCarapaceHead::SetBBox(TVector4 a_vHalfSize)
 {
     ABaseEntity::SetBBox(a_vHalfSize);
-    m_fUnk68 = a_vHalfSize.Magnitude();
+    m_fEntityRadius = a_vHalfSize.Magnitude();
     if (m_pCollision) {
         m_pCollision->SetHalfSize(a_vHalfSize);
         m_pCollision->m_iGroups = -0xB1;

@@ -13,7 +13,7 @@ void APathfindingComponent::Obstruction::Reset()
 }
 
 APathfindingComponent::APathfindingComponent(ABaseEntity *a_pEntity, AGndMotorComponent *a_pMotor)
-    : AEntityComponent(a_pEntity), m_pMotor(a_pMotor), m_iCollisionFlags(0), m_uiFlags(0), m_fUnk28(0.0f)
+    : AEntityComponent(a_pEntity), m_pMotor(a_pMotor), m_iCollisionFlags(0), m_uiFlags(0), m_fJumpSpeed(0.0f)
 {
     m_pMoveProbe = new AAIMoveProbe(a_pEntity);
     m_pSteer = new AAISteer(a_pEntity);

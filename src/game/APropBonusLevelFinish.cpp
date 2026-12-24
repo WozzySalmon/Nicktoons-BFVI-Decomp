@@ -53,8 +53,8 @@ void APropBonusLevelFinish::PostCreate()
 
 void APropBonusLevelFinish::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if ((a_rPacket.m_iUnk0 == 3 || a_rPacket.m_iUnk0 == 1) && m_iUnkB4 == 0)
-        ABonusGame::ms_pSingleton->EndRound(a_pEntity, a_rPacket.m_iUnk0);
+    if ((a_rPacket.m_iMessage == 3 || a_rPacket.m_iMessage == 1) && m_iUnkB4 == 0)
+        ABonusGame::ms_pSingleton->EndRound(a_pEntity, a_rPacket.m_iMessage);
 }
 
 TFLOAT APropBonusLevelFinish::UnkStripped() { return -1.0f; }

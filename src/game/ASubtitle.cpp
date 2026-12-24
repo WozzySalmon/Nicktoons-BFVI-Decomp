@@ -100,6 +100,6 @@ void ASubtitle::Show()
     m_oText.SetFixedSize(TTRUE, fWidth - 80.0f, 60.0f);
     m_oText.SetText(m_wszText);
     m_oText.Show();
-    m_oText.SetUnk50(0x10);
+    m_oText.SetGroups(0x10);
     pRoot->AddChildTail(&m_oText);
 }

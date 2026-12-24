@@ -25,7 +25,7 @@ AModelProjectile::AModelProjectile(TINT a_iType, const TCHAR *a_szModel)
     if (a_szModel) {
         m_pModel = AModelFactory::ms_pSingleton->CreateInstance(a_szModel, 1);
         m_pModel->SetVisible(TFALSE);
-        m_iSequence = m_pModel->m_pUnk48->GetAnimID("anim_loop");
+        m_iSequence = m_pModel->m_pAnimInterface->GetAnimID("anim_loop");
     }
 }
 
@@ -42,7 +42,7 @@ void AModelProjectile::Activate(ABaseEntity *a_pOwner)
     AGenericProjectile::Activate(a_pOwner);
     if (m_pModel) {
         m_pModel->SetVisible(TTRUE);
-        m_pModel->m_pUnk48->AddAnim(m_iSequence, 0.0f, 1.0f, 1.0f);
+        m_pModel->m_pAnimInterface->AddAnim(m_iSequence, 0.0f, 1.0f, 1.0f);
         m_pModel->Update(0.1f);
     }
     UpdateModel();
@@ -51,7 +51,7 @@ void AModelProjectile::Activate(ABaseEntity *a_pOwner)
 void AModelProjectile::Stop()
 {
     if (m_pModel) {
-        m_pModel->m_pUnk48->StopAllAnims(0.0f);
+        m_pModel->m_pAnimInterface->StopAllAnims(0.0f);
         m_pModel->SetVisible(TFALSE);
     }
     AGenericProjectile::Deactivate(TTRUE);

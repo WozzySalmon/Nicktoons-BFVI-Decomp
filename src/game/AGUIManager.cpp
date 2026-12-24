@@ -32,7 +32,7 @@ const TCHAR *lbl_8007C3D8[AGUIManager::NUM_LIBRARIES] = {
 };
 
 AGUIManager::AGUIManager()
-    : m_pViewportLines(TNULL), m_pRootElement(TNULL), m_pTRB(TNULL), m_pUnk58(TNULL)
+    : m_pViewportLines(TNULL), m_pRootElement(TNULL), m_pTRB(TNULL), m_pData(TNULL)
 {
     TUtil::MemClear(m_apLibraries, sizeof(m_apLibraries));
     for (TINT i = 0; i < NUM_LIBRARIES; i++) {
@@ -67,7 +67,7 @@ void AGUIManager::LoadTRB()
     m_pTRB = new TTRB();
     if (m_pTRB->Load(strFile.GetBuffer(), 0) != TTRB::ERROR_OK)
         return;
-    m_pUnk58 = static_cast<AGUIManagerData *>(m_pTRB->GetSymbolAddress("Main"));
+    m_pData = static_cast<AGUIManagerData *>(m_pTRB->GetSymbolAddress("Main"));
 }
 
 void AGUIManager::UnloadTRB()
@@ -75,7 +75,7 @@ void AGUIManager::UnloadTRB()
     if (m_pTRB)
         delete m_pTRB;
     m_pTRB = TNULL;
-    m_pUnk58 = TNULL;
+    m_pData = TNULL;
 }
 
 void AGUIManager::Update(TFLOAT a_fDeltaTime)
@@ -116,7 +116,7 @@ void AGUIManager::CreateSafeArea()
     m_pRootElement->SetDimensions(fWidth - (TFLOAT)lbl_8013522C - (TFLOAT)lbl_80135230,
                                   fHeight - (TFLOAT)lbl_80135228 - (TFLOAT)lbl_80135234);
     pRoot->AddChildTail(m_pRootElement);
-    m_pRootElement->SetUnk50(0xFD);
+    m_pRootElement->SetGroups(0xFD);
 }
 
 T2GUIElement *AGUIManager::GetSafeArea()

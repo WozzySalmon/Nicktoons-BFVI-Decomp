@@ -29,7 +29,7 @@ static inline void SetModelScale(AModelInstance *a_pModel, TFLOAT a_fScale)
 
 static inline void SetModelOpacity(AModelInstance *a_pModel, TFLOAT a_fOpacity)
 {
-    TModelSceneObject *pSceneObject = a_pModel->m_pUnk4C;
+    TModelSceneObject *pSceneObject = a_pModel->m_pSceneObject;
     pSceneObject->m_eFlags |= TModelSceneObject::FLAGS_OPACITY;
     pSceneObject->m_fOpacity = a_fOpacity;
 }
@@ -49,10 +49,10 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
 {
     switch (m_eType) {
     case TYPE_SHOW:
-        a_rInstance.m_apModels[m_oModelParams.m_iModel]->m_uiUnk5C |= AModelInstance::FLAG_Visible;
+        a_rInstance.m_apModels[m_oModelParams.m_iModel]->m_uiFlags |= AModelInstance::FLAG_Visible;
         break;
     case TYPE_HIDE:
-        a_rInstance.m_apModels[m_oModelParams.m_iModel]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
+        a_rInstance.m_apModels[m_oModelParams.m_iModel]->m_uiFlags &= ~AModelInstance::FLAG_Visible;
         break;
     case TYPE_SCALE: {
         if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {
