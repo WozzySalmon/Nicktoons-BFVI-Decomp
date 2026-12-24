@@ -21,10 +21,10 @@ No game files are included. You need your own copy of the game.
   original SN linker, and both files come out byte-identical.
 - Every function of the game and its engine has source code. 10,922 of 10,943
   match in objdiff's strict mode (1,559,764 of 1,577,636 bytes, 98.87%), and 668
-  of the 686 units are linked from source (1,447,332 bytes). The 30 that are left
+  of the 686 units are linked from source (1,502,616 bytes). The 21 that are left
   differ in a few registers, the order of a few instructions or unused stack
   space; `config/GU6E78/attempts.tsv` says for each what is known.
-- With the SDK and the middleware, which stay as original bytes, that is 69.11%
+- With the SDK and the middleware, which stay as original bytes, that is 69.28%
   of all code.
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as
