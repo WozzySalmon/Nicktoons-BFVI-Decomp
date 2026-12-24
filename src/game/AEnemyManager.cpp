@@ -333,7 +333,7 @@ void AEnemyManager::ReplaceLeader(AEnemy *a_pEnemy)
         EnemyList::Iterator it = m_aActiveLists[iType].Begin();
         EnemyList::Iterator itEnd = m_aActiveLists[iType].End();
         for (; it != itEnd; ++it)
-            static_cast<AEnemyBehaviour *>(it->m_pEnemy->GetBehaviour())->Unk7F0D15CC(a_pEnemy);
+            static_cast<AEnemyBehaviour *>(it->m_pEnemy->GetBehaviour())->RemoveLeader(a_pEnemy);
         RemoveTarget(a_pEnemy);
     }
 }

@@ -17,9 +17,9 @@ AJobQueue::~AJobQueue()
 
 void AJobQueue::DestroyFreeLists()
 {
-    m_FreeJobs.Unk7F05EC1C();
-    m_PendingJobs.Unk7F05EC1C();
-    m_DoneJobs.Unk7F05EC1C();
+    m_FreeJobs.RemoveAll();
+    m_PendingJobs.RemoveAll();
+    m_DoneJobs.RemoveAll();
 }
 
 void AJobQueue::Update(TFLOAT a_fDeltaTime)

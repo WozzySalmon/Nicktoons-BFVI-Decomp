@@ -196,7 +196,7 @@ static void FreeLevelData(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlign
 
 void TUnk7F086C1C::LoadLevel(const TString8 &a_rcLevel)
 {
-    TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+    TUnk80196104::ms_pSingleton->ExitOnReset(1);
     FreeLevel();
     m_pSubQuestData->ClearEntities();
 
@@ -209,7 +209,7 @@ void TUnk7F086C1C::LoadLevel(const TString8 &a_rcLevel)
         m_pLevelData = TNULL;
         return;
     }
-    TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+    TUnk80196104::ms_pSingleton->ExitOnReset(1);
     m_pLevelData = (LevelData *)m_oLevelTRB.GetSymbolAddress("LevelData");
     m_iLevel = GetLevelIndex(a_rcLevel);
     Level &rLevel = m_pGameData->m_pLevels[m_iLevel];
@@ -217,7 +217,7 @@ void TUnk7F086C1C::LoadLevel(const TString8 &a_rcLevel)
         m_pGameData->m_pLevels[i].m_oFlags.Clear(LevelFlags::FLAG_Finished);
     rLevel.m_oFlags.Set(LevelFlags::FLAG_Current);
     SaveLevel(m_iLevel, TNULL, TTRUE, TFALSE);
-    TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+    TUnk80196104::ms_pSingleton->ExitOnReset(1);
 }
 
 void TUnk7F086C1C::FreeLevel()
@@ -228,7 +228,7 @@ void TUnk7F086C1C::FreeLevel()
 
 void TUnk7F086C1C::LeaveLevel()
 {
-    m_oSaved.Unk7F0A7A10();
+    m_oSaved.Clear();
     m_iLevel = -1;
     FreeLevel();
     for (TINT i = 0; i < m_pGameData->m_iNumLevels; i++)
@@ -237,7 +237,7 @@ void TUnk7F086C1C::LeaveLevel()
 
 void TUnk7F086C1C::ClearSaved()
 {
-    m_oSaved.Unk7F0A7A10();
+    m_oSaved.Clear();
 }
 
 void TUnk7F086C1C::Reset()
@@ -336,7 +336,7 @@ TBOOL TUnk7F086C1C::DoLastEvent()
                 return TTRUE;
             }
             AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
-            pState->Unk7F050CE4(0);
+            pState->Enter(0);
         }
     }
     LeaveLevel();
@@ -924,7 +924,7 @@ void TUnk7F086C1C::SaveLevel(TINT a_iLevel, TUnk7F0A7A5C *a_pGame, TBOOL a_bEven
                 a_pGame->m_iUnkC = 0;
                 a_pGame->m_iUnk10 = 0;
                 APickupManager::ms_pSingleton->SaveCounts(a_pGame);
-                APickupManager::ms_pSingleton->Unk7F13B9EC(a_pGame);
+                APickupManager::ms_pSingleton->SaveDemolitionCounts(a_pGame);
                 m_oSaved = *a_pGame;
                 a_pGame->m_iUnkD4 = 0;
                 TUnk7F0A7A5C *pCurrent = g_oTheApp.m_pUnk2C;
@@ -1000,7 +1000,7 @@ void TUnk7F086C1C::QuickSave()
         pGame->m_auiUnkD8[m_iLevel] = iLosses;
     }
     APickupManager::ms_pSingleton->SaveCounts(TNULL);
-    APickupManager::ms_pSingleton->Unk7F13B9EC(TNULL);
+    APickupManager::ms_pSingleton->SaveDemolitionCounts(TNULL);
     AAutosaveManager::ms_pSingleton->Save();
 }
 
@@ -1044,7 +1044,7 @@ void TUnk7F086C1C::RestoreSaved()
 
 void TUnk7F086C1C::MoveToStart()
 {
-    TUnk8013558C::ms_pSingleton->Unk7F10D6F8();
+    TUnk8013558C::ms_pSingleton->TeleportToStart();
     if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
         ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
 }
@@ -1056,12 +1056,12 @@ const TVector4 &TUnk7F086C1C::GetStartPosition()
         if (pEntity)
             return pEntity->GetPosition();
         else
-            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->m_vStartPosition;
+            return TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->m_vStartPosition;
     } else {
         if (m_iLevel > -1)
-            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->m_vStartPosition;
+            return TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->m_vStartPosition;
         else
-            return TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->GetPosition();
+            return TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->GetPosition();
     }
 }
 
@@ -1463,15 +1463,15 @@ void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
         TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TFALSE;
         TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
         CreateLoadingText();
-        pBackground->Unk7F0510CC(1);
-        pBackground->Unk7F050EAC();
+        pBackground->SetType(1);
+        pBackground->Show();
         AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pLoadingText);
         m_iOldGroups = lbl_80135764;
-        Unk7F18C6E4(0x80);
+        SetRenderMask(0x80);
         m_bShowLoading = TTRUE;
     } else {
         if (m_bShowLoading == TTRUE) {
-            Unk7F18C6E4(m_iOldGroups);
+            SetRenderMask(m_iOldGroups);
             m_bShowLoading = TFALSE;
         }
         DeleteLoadingText();
@@ -1481,7 +1481,7 @@ void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
 void TUnk7F086C1C::ShowOnlyLoading()
 {
     if (m_bShowLoading == TTRUE)
-        Unk7F18C6E4(0x80);
+        SetRenderMask(0x80);
 }
 
 template <>

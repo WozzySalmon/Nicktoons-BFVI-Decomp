@@ -181,7 +181,7 @@ void AEnemyBehaviour::UpdateEnvironment()
         APlayerEntity *apPlayers[4];
         TFLOAT fRange = GetEnemyOwner()->GetVisualRange();
         fRange *= fRange;
-        lbl_8013558C->Unk7F10E480(apPlayers);
+        lbl_8013558C->GetCharacters(apPlayers);
         for (TINT i = 0; i < 4; i++) {
             if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(4) &&
                 TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) <= fRange &&
@@ -193,11 +193,11 @@ void AEnemyBehaviour::UpdateEnvironment()
 
     if (Unk7F0D2718()) {
         if (!HasLeader() || (IsLeader() && m_iNumFollowers <= 0))
-            Unk7F0CFABC();
+            ChooseLeader();
     }
 }
 
-void AEnemyBehaviour::Unk7F0CFABC()
+void AEnemyBehaviour::ChooseLeader()
 {
     AEnemy *pOwner = GetEnemyOwner();
     ACharEntity *pBest = GetEnemyOwner();
@@ -373,7 +373,7 @@ void AEnemyBehaviour::ClearTasks()
     }
 }
 
-TINT AEnemyBehaviour::Unk7F0D0410(TINT a_eSchedule, TINT *a_pSince)
+TINT AEnemyBehaviour::GetNumFinished(TINT a_eSchedule, TINT *a_pSince)
 {
     if (m_oTasks.IsEmpty())
         return 0;
@@ -552,7 +552,7 @@ TBOOL AEnemyBehaviour::ShouldSelectNewEnemy(TBOOL a_bSelect)
     return TFALSE;
 }
 
-void AEnemyBehaviour::Unk7F0D0E74(ABaseEntity *a_pEnemy, TBOOL a_bUnk)
+void AEnemyBehaviour::ChangeSelectedEnemy(ABaseEntity *a_pEnemy, TBOOL a_bUnk)
 {
     if (IsEnemy(a_pEnemy) && !IsKnownEnemy(a_pEnemy))
         AddToEnemyList(a_pEnemy);
@@ -576,10 +576,10 @@ AAIBehaviour::Enemy *AEnemyBehaviour::SelectEnemyNode()
 
     switch (GetSelectEnemyType()) {
     case 3:
-        return Unk7F0D1008();
+        return GetFreeEnemy();
     case 1:
     case 2:
-        return Unk7F0D10F0();
+        return GetSquadEnemy();
     }
 
     switch (GetMobBehaviourType()) {
@@ -593,7 +593,7 @@ AAIBehaviour::Enemy *AEnemyBehaviour::SelectEnemyNode()
 }
 
 // The first enemy that is already the selected one or nobody else's.
-AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D1008()
+AAIBehaviour::Enemy *AEnemyBehaviour::GetFreeEnemy()
 {
     EnemyList::Iterator it;
     EnemyList::Iterator itEnd;
@@ -610,7 +610,7 @@ AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D1008()
 
 // The leader chooses freely; the others the first enemy (from the last with
 // type 1) that some of the squad have but not too many.
-AAIBehaviour::Enemy *AEnemyBehaviour::Unk7F0D10F0()
+AAIBehaviour::Enemy *AEnemyBehaviour::GetSquadEnemy()
 {
     EnemyList::Iterator it;
     EnemyList::Iterator itEnd;
@@ -680,7 +680,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
 
     if (lbl_8013558C->m_oUnk04.Size() == 2 && pPlayer->m_iUnk120) {
         TUnk8013558C *pPlayers = lbl_8013558C;
-        TUnk7F10E30CEntry *pData = pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(pPlayer));
+        TUnk7F10E30CEntry *pData = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(pPlayer));
         fHits = fHitFactor * ((TFLOAT)pData->m_iUnk18 / (TFLOAT)lbl_80135580->m_iUnk04);
         fHealth = fHealthFactor * (pData->m_fUnk1C / lbl_80135580->m_fUnk38);
     }
@@ -696,7 +696,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     return fDistance + fFrustration + fTarget - fHits - fHuman - fHealth;
 }
 
-void AEnemyBehaviour::Unk7F0D15CC(ACharEntity *a_pLeader)
+void AEnemyBehaviour::RemoveLeader(ACharEntity *a_pLeader)
 {
     if (m_pLeader == a_pLeader) {
         m_pLeader = TNULL;
@@ -716,7 +716,7 @@ void AEnemyBehaviour::SetLeader(ACharEntity *a_pLeader)
         ((AEnemyBehaviour *)a_pLeader->GetBehaviour())->AddFollower(GetEnemyOwner());
 }
 
-TBOOL AEnemyBehaviour::Unk7F0D1680()
+TBOOL AEnemyBehaviour::IsInLeaderRange()
 {
     if (m_pUnkDC == TNULL)
         return TTRUE;
@@ -812,7 +812,7 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
         vOffset = vDirection;
         vOffset.RotateY((TFLOAT)GetSideOffset(i) * fAngle);
         vPoint = vTarget + vOffset;
-        if (a_bCheckGround && !Unk7F0D1F7C(a_pEnemy, vPoint, vSize, a_bCheckView))
+        if (a_bCheckGround && !GetGroundPoint(a_pEnemy, vPoint, vSize, a_bCheckView))
             continue;
 
         ACollisionObject *pHit = TNULL;
@@ -845,7 +845,7 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
     return SURROUNDRESULT_NoPoint;
 }
 
-TBOOL AEnemyBehaviour::Unk7F0D1F7C(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, const TVector4 &a_rcSize, TBOOL a_bCheckView)
+TBOOL AEnemyBehaviour::GetGroundPoint(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, const TVector4 &a_rcSize, TBOOL a_bCheckView)
 {
     TFLOAT fHeight = a_rcSize.y;
     TVector4 vStart;
@@ -985,7 +985,7 @@ inline TUINT32 AEnemyBehaviour::IsEnabled() const
 
 inline void AEnemyBehaviour::SetSelectedEnemy(ABaseEntity *a_pEnemy)
 {
-    Unk7F0D0E74(a_pEnemy, TFALSE);
+    ChangeSelectedEnemy(a_pEnemy, TFALSE);
 }
 
 inline TINT AEnemyBehaviour::GetSelectEnemyType()

@@ -30,7 +30,7 @@ void AEnemyWrapper::ProcessParams(AEntityParams *a_pProperties)
     TINT iType;
     a_pProperties->GetValue(&iType, "EnemyType");
     m_iEnemyType = iType;
-    a_pProperties->Unk7F0C8EF8(&m_bStartHidden, "StartHidden");
+    a_pProperties->GetBoolValue(&m_bStartHidden, "StartHidden");
     if (a_pProperties->m_iPairCount > 0) {
         m_pPath = &lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
         m_iPathPoint = a_pProperties->m_pPairs[0].m_iUnk4;

@@ -98,10 +98,10 @@ void ACheckAutosaveMenuState::OnRemoval()
 {
     if (m_iState == 3) {
         AInGameEnableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameEnableAutosaveState();
-        pState->Unk7F050CE4(9);
+        pState->Enter(9);
     } else {
         AInGameDisableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
-        pState->Unk7F050CE4(10);
+        pState->Enter(10);
     }
     m_oUnk2C.Show();
     m_oUnk290.Show();

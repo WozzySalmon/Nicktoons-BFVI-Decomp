@@ -25,7 +25,7 @@ APickupManager::APickupManager()
         fAngle += fStep;
     }
     ClearCounts();
-    Unk7F13BA24();
+    ClearDemolitionCounts();
 }
 
 APickupManager::~APickupManager()
@@ -61,7 +61,7 @@ void APickupManager::ClearLevelCounts()
     TUtil::MemClear(m_aaiLevelCounts, sizeof(m_aaiLevelCounts));
 }
 
-void APickupManager::Unk7F13B9BC()
+void APickupManager::LoadDemolitionCounts()
 {
     TUnk7F0A7A5C *pOther = g_oTheApp.m_pUnk2C;
     for (TINT i = 0; i < 4; i++) {
@@ -69,7 +69,7 @@ void APickupManager::Unk7F13B9BC()
     }
 }
 
-void APickupManager::Unk7F13B9EC(TUnk7F0A7A5C *a_pOther)
+void APickupManager::SaveDemolitionCounts(TUnk7F0A7A5C *a_pOther)
 {
     if (a_pOther == TNULL) {
         a_pOther = g_oTheApp.m_pUnk2C;
@@ -79,17 +79,17 @@ void APickupManager::Unk7F13B9EC(TUnk7F0A7A5C *a_pOther)
     }
 }
 
-void APickupManager::Unk7F13BA24()
+void APickupManager::ClearDemolitionCounts()
 {
     TUtil::MemClear(m_au16Unk370, sizeof(m_au16Unk370));
 }
 
-void APickupManager::Unk7F13BA4C(TINT a_iIndex)
+void APickupManager::AddDemolition(TINT a_iIndex)
 {
     m_au16Unk370[a_iIndex]++;
 }
 
-TINT APickupManager::Unk7F13BA64(TINT a_iIndex)
+TINT APickupManager::GetDemolitionCount(TINT a_iIndex)
 {
     return m_au16Unk370[a_iIndex];
 }

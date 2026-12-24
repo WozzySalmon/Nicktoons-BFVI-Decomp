@@ -30,7 +30,7 @@ void TModelAnimInterface::StopAnim(TINT16 a_iSequence, TFLOAT a_fTime)
     }
 }
 
-TAnimation *TModelAnimInterface::Unk7F0286CC(TINT16 a_iSequence)
+TAnimation *TModelAnimInterface::GetAnimation(TINT16 a_iSequence)
 {
     if (m_pSkeleton)
         return m_pSkeleton->GetAnimation(a_iSequence);

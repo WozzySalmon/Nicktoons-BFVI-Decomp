@@ -35,7 +35,7 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     const TCHAR *GetAnimation() const;
-    void Unk7F1460D4();
+    void ClearHash();
     const TVector4 &GetPosition();
 
     TBOOL IsFlagged(TUINT32 a_uiFlag) const TSTRIPPED;

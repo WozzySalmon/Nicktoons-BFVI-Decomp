@@ -37,8 +37,8 @@ public:
 
     // Puts the pictures on the screen and takes them away.
     void ShowFinds(TBOOL a_bShow);
-    void Unk7F04F5D0();
-    void Unk7F04F624();
+    void InitQuitOption();
+    void InitBaseCampOption();
     void AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pParent);
     void StartFades();
 

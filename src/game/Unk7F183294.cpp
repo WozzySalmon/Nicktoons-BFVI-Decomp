@@ -77,7 +77,7 @@ TBOOL TIndexPoolResource::Create(TIndexFactoryResourceInterface *a_pFactory, TUI
         return TFALSE;
 
     TBOOL bFlag = TFALSE;
-    TUINT32 uiSize = (a_uiMaxIndices * Unk7F18372C()->m_IndexFormat.m_uiIndexSize + 0x1F) & ~0x1F;
+    TUINT32 uiSize = (a_uiMaxIndices * GetFactory()->m_IndexFormat.m_uiIndexSize + 0x1F) & ~0x1F;
     if (a_uiFlags & 0x20)
         bFlag = TTRUE;
     TUINT uiType = m_uiFlags & 7;
@@ -164,7 +164,7 @@ void TIndexPoolResource::Unlock(TUINT16 a_uiNewNumIndices)
     m_uiNumIndices = a_uiNewNumIndices;
 
     TUINT8 *pData = (TUINT8 *)m_pUnk38->Unk18();
-    TUINT32 uiSize = a_uiNewNumIndices * Unk7F18372C()->m_IndexFormat.m_uiIndexSize;
+    TUINT32 uiSize = a_uiNewNumIndices * GetFactory()->m_IndexFormat.m_uiIndexSize;
     TUINT32 uiPad = ((uiSize + 0x1F) & ~0x1F) - uiSize;
 
     if (uiPad)
@@ -173,12 +173,12 @@ void TIndexPoolResource::Unlock(TUINT16 a_uiNewNumIndices)
     m_pUnk38->Unk10();
 }
 
-void *TIndexPoolResource::Unk7F1836F4()
+void *TIndexPoolResource::GetIndices()
 {
     return m_pUnk38->Unk18();
 }
 
-TIndexFactoryResourceInterface *TIndexPoolResource::Unk7F18372C() const
+TIndexFactoryResourceInterface *TIndexPoolResource::GetFactory() const
 {
     return m_pFactory;
 }

@@ -16,7 +16,7 @@ public:
     TAnimation *AddAnim(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
     void StopAnim(TINT16 a_iSequence, TFLOAT a_fTime);
     // The animation that plays this sequence, or TNULL.
-    TAnimation *Unk7F0286CC(TINT16 a_iSequence);
+    TAnimation *GetAnimation(TINT16 a_iSequence);
     // Has it ended?
     TBOOL IsAnimationFinished(TINT16 a_iSequence);
     // Blends out what is playing.

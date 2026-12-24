@@ -107,7 +107,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
                 iSelected = m_pList->m_oValues.GetChosen();
         }
         if (iSelected > -1) {
-            TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);
+            TUnk801350BC::ms_pSingleton->QueuePause(1, 0.0f, 0);
             const TCHAR *szMovie = TNULL;
             for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
                 TINT iMovie = GetMovie(i);
@@ -140,7 +140,7 @@ TBOOL ACutSceneBrowserState::IsLevelDone(const TCHAR *a_szLevel)
 
 void ACutSceneBrowserState::OnDeactivate()
 {
-    lbl_801351E8->Unk7F050E54();
+    lbl_801351E8->Hide();
     ABaseMenuState::OnDeactivate();
 }
 
@@ -152,10 +152,10 @@ void ACutSceneBrowserState::OnRemoval()
 
 void ACutSceneBrowserState::OnActivate()
 {
-    lbl_801351E8->Unk7F050EAC();
+    lbl_801351E8->Show();
     m_bButtonHeld = TTRUE;
-    Unk7F18C6E4(lbl_80135764 & ~1);
-    TUnk801350BC::ms_pSingleton->Unk7F0121C8(0, 0.0f, 0);
+    SetRenderMask(lbl_80135764 & ~1);
+    TUnk801350BC::ms_pSingleton->QueuePause(0, 0.0f, 0);
     ABaseMenuState::OnActivate();
 }
 

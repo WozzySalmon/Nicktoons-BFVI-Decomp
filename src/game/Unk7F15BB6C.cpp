@@ -19,7 +19,7 @@ AProjectileVortexOozeBall::AProjectileVortexOozeBall()
 
 AProjectileVortexOozeBall::~AProjectileVortexOozeBall() {}
 
-void AProjectileVortexOozeBall::Unk7F15BCAC(TFLOAT a_fRadius)
+void AProjectileVortexOozeBall::SetRadius(TFLOAT a_fRadius)
 {
     ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fRadius;
 }

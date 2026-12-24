@@ -110,14 +110,14 @@ void TUnk7F077878::UpdatePlayers()
         m_aPanels[i].m_pPlayer = TNULL;
     TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
     for (TINT i = 0; i < m_iNumPlayers; i++) {
-        TUnk7F10E30CEntry *pPlayer = pPlayers->Unk7F10E2B8(i);
+        TUnk7F10E30CEntry *pPlayer = pPlayers->GetPlayerAt(i);
         m_aPanels[GetPanel(pPlayer)].m_pPlayer = pPlayer;
     }
 }
 
 TINT TUnk7F077878::GetPanel(TUnk7F10E30CEntry *a_pPlayer)
 {
-    return AInputManager2::Unk7F00AA0C((TInputDevice *)a_pPlayer->m_oController.m_pUnk0);
+    return AInputManager2::GetDevicePort((TInputDevice *)a_pPlayer->m_oController.m_pUnk0);
 }
 
 void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
@@ -144,7 +144,7 @@ void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
     if (!lbl_801352C8->IsInBonusLevel()) {
         for (TINT i = 0; i < NUM_PANELS; i++) {
             if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < AInputManager2::ms_pSingleton->GetConnectedDeviceCount()) {
-                m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));
+                m_oJoin.SetAnchors(GetPanelAnchor(i), GetPanelAnchor(i));
                 m_oJoin.Show();
             }
         }
@@ -172,7 +172,7 @@ void TUnk7F077878::UpdatePanels()
         if (!m_aPanels[i].m_pPlayer) {
             m_aPanels[i].SetVisible(TFALSE);
             if (m_iNumPlayers < AInputManager2::ms_pSingleton->GetConnectedDeviceCount()) {
-                m_oJoin.SetAnchors(Unk7F0781C0(i), Unk7F0781C0(i));
+                m_oJoin.SetAnchors(GetPanelAnchor(i), GetPanelAnchor(i));
                 m_oJoin.Show();
             }
         } else {
@@ -181,12 +181,12 @@ void TUnk7F077878::UpdatePanels()
     }
 }
 
-TINT TUnk7F077878::Unk7F0781AC(TINT a_iPanel)
+TINT TUnk7F077878::GetContentAnchor(TINT a_iPanel)
 {
     return a_iPanel == 0 ? 0 : 2;
 }
 
-TINT TUnk7F077878::Unk7F0781C0(TINT a_iPanel)
+TINT TUnk7F077878::GetPanelAnchor(TINT a_iPanel)
 {
     return a_iPanel == 0 ? 0 : 2;
 }

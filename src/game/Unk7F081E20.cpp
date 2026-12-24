@@ -32,15 +32,15 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
     return a_fValue < 1.0f ? -1.0f : a_fValue;
 }
 
-void Unk7F081E20(const TUnk7F081930Item *a_pHit, const TVector4 **a_ppVertices)
+void GetHitTriangle(const TUnk7F081930Item *a_pHit, const TVector4 **a_ppVertices)
 {
     a_pHit->m_pList->GetCollisionData(a_pHit->m_iMesh)->GetTriangle(a_pHit->m_iTriangle, a_ppVertices);
 }
 
-TVector4 Unk7F081EA4(const TUnk7F081930Item *a_pHit)
+TVector4 GetHitNormal(const TUnk7F081930Item *a_pHit)
 {
     const TVector4 *apVertices[3];
-    Unk7F081E20(a_pHit, apVertices);
+    GetHitTriangle(a_pHit, apVertices);
     TVector4 vNormal;
     TMath::TriangleUnscaledNormalCounterClockwise(vNormal, apVertices);
     vNormal.Normalise();
@@ -101,13 +101,13 @@ TBOOL ACollisionModelInstance::CollideSphere(const TVector4 &a_rcSphere, TFLOAT 
     return bResult;
 }
 
-TBOOL ACollisionModelInstance::Unk7F0821D0(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfTime,
+TBOOL ACollisionModelInstance::CollideSweptAABB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfTime,
                                TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->Unk7F080414(this, a_rcCenter, a_rcHalfSize, a_rcDirection, a_rfTime, a_rvNormal, a_fMaxStep, a_rfStep, a_uiMask, a_pFunctor) != 0);
+        bResult = (bResult != 0) | (MESH(i)->CollideSweptAABB(this, a_rcCenter, a_rcHalfSize, a_rcDirection, a_rfTime, a_rvNormal, a_fMaxStep, a_rfStep, a_uiMask, a_pFunctor) != 0);
     return bResult;
 }
 
@@ -129,18 +129,18 @@ void ACollisionModelInstance::GetTransformForBone(TINT a_iBone, TMatrix44 &a_rOu
     if (a_iBone < 0)
         a_rOutMatrix = m_pInstance->m_TransformObject.GetLocalMatrix();
     else
-        Unk7F0824D4(a_iBone, a_rOutMatrix);
+        ComputeBoneMatrix(a_iBone, a_rOutMatrix);
 }
 
-TMatrix44 &ACollisionModelInstance::Unk7F082468(TINT a_iBone)
+TMatrix44 &ACollisionModelInstance::GetBoneMatrix(TINT a_iBone)
 {
     if (a_iBone < 0)
         return m_pInstance->m_TransformObject.GetLocalMatrix();
-    Unk7F0824D4(a_iBone, m_oBoneMatrix);
+    ComputeBoneMatrix(a_iBone, m_oBoneMatrix);
     return m_oBoneMatrix;
 }
 
-void ACollisionModelInstance::Unk7F0824D4(TINT a_iBone, TMatrix44 &a_rOutMatrix)
+void ACollisionModelInstance::ComputeBoneMatrix(TINT a_iBone, TMatrix44 &a_rOutMatrix)
 {
     TMatrix44 oBone;
     m_pInstance->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, oBone);
@@ -148,12 +148,12 @@ void ACollisionModelInstance::Unk7F0824D4(TINT a_iBone, TMatrix44 &a_rOutMatrix)
     a_rOutMatrix.Multiply(oBone);
 }
 
-TBOOL ACollisionModelInstance::Unk7F082624(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
+TBOOL ACollisionModelInstance::CollideAABB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->Unk7F07FC6C(this, a_rcCenter, a_rcHalfSize, a_uiMask, a_pFunctor) != 0);
+        bResult = (bResult != 0) | (MESH(i)->CollideAABB(this, a_rcCenter, a_rcHalfSize, a_uiMask, a_pFunctor) != 0);
     return bResult;
 }
 

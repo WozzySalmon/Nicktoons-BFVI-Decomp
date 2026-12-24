@@ -44,7 +44,7 @@ TBOOL APreLoadGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-void APreLoadGameMenuState::Unk7F059098()
+void APreLoadGameMenuState::FreeSaveFile()
 {
     delete m_pFile;
     m_pFile = TNULL;
@@ -65,18 +65,18 @@ void APreLoadGameMenuState::OnRemoval()
     case 3: {
         ALoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) ALoadGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Unk7F050CE4(0x1);
+        pMenu->Enter(0x1);
         break;
     }
     case 4: {
         ANoUsedSlotsMenuState *pMenu = new (g_apPoolBlocks[0]) ANoUsedSlotsMenuState();
-        pMenu->Unk7F050CE4(0x2b);
-        Unk7F059098();
+        pMenu->Enter(0x2b);
+        FreeSaveFile();
         break;
     }
     default:
-        Unk7F059098();
-        Unk7F044DEC();
+        FreeSaveFile();
+        GoBack();
         break;
     }
     m_oUnk2C.Show();
@@ -84,7 +84,7 @@ void APreLoadGameMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-void APreLoadGameMenuState::Unk7F059228(TBOOL a_bResult)
+void APreLoadGameMenuState::OnLoadResult(TBOOL a_bResult)
 {
     if (a_bResult) {
         TBOOL bUsed = TFALSE;

@@ -37,7 +37,7 @@ public:
     virtual ~APropTurret();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void PostCreate();
-    virtual void ProcessParams(AEntityParams *a_pParams) __asm__("Unk7F12A8CC__11APropTurretP13AEntityParams");
+    virtual void ProcessParams(AEntityParams *a_pParams);
     virtual void SetVisible(TBOOL a_bVisible);
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);

@@ -217,7 +217,7 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
                 m_fSearchTimer = 0.1f;
                 m_pPlayer = FindPlayer(ms_fRangeSq);
                 if (m_pPlayer)
-                    m_uiPlayer = lbl_8013558C->Unk7F10EB48(m_pPlayer);
+                    m_uiPlayer = lbl_8013558C->GetPlayerIndex(m_pPlayer);
             }
         }
         return;
@@ -228,7 +228,7 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = vMove.Magnitude();
     TVector4 vNormal;
     TFLOAT fStep;
-    if (m_pPlayer->GetCollisionObject()->Unk7F0828A4(GetBasePosition(), GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep, 0x27, 0))
+    if (m_pPlayer->GetCollisionObject()->CollideSweptAABB(GetBasePosition(), GetHalfSize(), vDirection, fDistance, vNormal, 0.0f, fStep, 0x27, 0))
         ReachPlayer();
     else {
         APickup::SetPosition(GetPosition() + vMove);
@@ -238,13 +238,13 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
 
 APlayerEntity *APickup::FindPlayer(TFLOAT a_fRangeSq)
 {
-    return lbl_8013558C->Unk7F10E1D4(GetPosition(), a_fRangeSq, TTRUE);
+    return lbl_8013558C->GetCharacterInRange(GetPosition(), a_fRangeSq, TTRUE);
 }
 
 void APickup::ReachPlayer()
 {
     APlayerEntity *pPlayer = TNULL;
-    TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E2B8(m_uiPlayer);
+    TUnk7F10E30CEntry *pEntry = lbl_8013558C->GetPlayerAt(m_uiPlayer);
     if (pEntry)
         pPlayer = pEntry->m_pPlayer;
     if (pPlayer) {
@@ -338,9 +338,9 @@ void APickup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
         return;
     if (a_rcPacket.m_iUnk0 == 8 || a_rcPacket.m_iUnk0 == 9) {
         APlayerEntity *apPlayers[4];
-        lbl_8013558C->Unk7F10E410(apPlayers);
+        lbl_8013558C->GetPlayerEntities(apPlayers);
         Collect(apPlayers[0]);
-        Unk7F0C2360();
+        DeleteLevelEvent();
     }
 }
 
@@ -353,7 +353,7 @@ void APickup::Collect(ABaseEntity *a_pCollector)
     a_pCollector->HandleEntityIO(this, oPacket);
     OnCollected();
     if (HasUnlockEvent())
-        Unk7F0C22DC();
+        DoLevelEvent();
 }
 
 void APickup::SetDisabled(TBOOL a_bDisabled)

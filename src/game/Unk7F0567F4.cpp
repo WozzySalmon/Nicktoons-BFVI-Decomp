@@ -39,8 +39,8 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case 1: {
         m_iState = 2;
-        Unk7F0569BC();
-        Unk7F056AB0();
+        StartNewGame();
+        FreeSaveFile();
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
         pSave->Unk24();
         AGameStateController::ms_pSingleton->PushState(pSave);
@@ -53,21 +53,21 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 }
 
 // Starts a new game in the first slot.
-void ACreateSaveGameMenuState::Unk7F0569BC()
+void ACreateSaveGameMenuState::StartNewGame()
 {
     TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(0);
-    rSlot.m_oUnk4.Unk7F0A7AB4();
+    rSlot.m_oUnk4.Reset();
     rSlot.m_iUnk0 = 1;
     lbl_801352C8->SaveLevel(0, &rSlot.m_oUnk4, 1, 0);
     // The file in memory becomes this one, but keeps its settings.
     TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-    g_oTheApp.m_pUnk28->Unk7F0A7F20(m_pFile);
+    g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
     TUtil::MemCopy(g_oTheApp.m_pUnk2C, &rSlot.m_oUnk4, sizeof(TUnk7F0A7A5C));
     g_oTheApp.SetSlot(0);
 }
 
-void ACreateSaveGameMenuState::Unk7F056AB0()
+void ACreateSaveGameMenuState::FreeSaveFile()
 {
     delete m_pFile;
     m_pFile = TNULL;
@@ -86,11 +86,11 @@ void ACreateSaveGameMenuState::OnRemoval()
     switch (m_iResult) {
     case 0:
         if (!AAutosaveManager::GetSingleton()->IsUnk35C())
-            Unk7F044DEC();
+            GoBack();
         break;
     case 2: {
         ANewGameRestartMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
-        pMenu->Unk7F050CE4(0x26);
+        pMenu->Enter(0x26);
         break;
     }
     default:

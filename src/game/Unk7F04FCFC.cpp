@@ -19,7 +19,7 @@ extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
 
-void fn_7F045014() __asm__("fn_7F045014");
+void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 
 TClass *AMainMenuState::GetClass() const { return &ms_oClass; }
 TObject *AMainMenuState::CreateTObject() { return (TObject *)new AMainMenuState(); }
@@ -40,7 +40,7 @@ AMainMenuState::~AMainMenuState() {}
 void AMainMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 void AMainMenuState::OnDeactivate()
@@ -65,13 +65,13 @@ void AMainMenuState::OnInsertion()
     m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
-    fn_7F045014();
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
+    PlayMenuMusic();
     lbl_80135098->ResetPerDeviceButtonConfig();
     lbl_801352C8->Reset();
     lbl_801355B0->ClearCounts();
-    lbl_801355B0->Unk7F13BA24();
-    lbl_8013558C->Unk7F10E048();
+    lbl_801355B0->ClearDemolitionCounts();
+    lbl_8013558C->RemoveAllPlayers();
     lbl_80135098->RemoveAllInGameControllers();
 }
 
@@ -81,27 +81,27 @@ void AMainMenuState::OnRemoval()
     case 0: {
         AAutosaveManager::GetSingleton()->m_iUnk35C = 0;
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
-        pMenu->Unk7F050CE4(0x20);
+        pMenu->Enter(0x20);
         break;
     }
     case 1: {
         APreLoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreLoadGameMenuState();
-        pMenu->Unk7F050CE4(0x28);
+        pMenu->Enter(0x28);
         break;
     }
     case 2: {
         AOptionsMenuState *pMenu = new (g_apPoolBlocks[0]) AOptionsMenuState();
-        pMenu->Unk7F050CE4(2);
+        pMenu->Enter(2);
         break;
     }
     case 3: {
         AExtrasMenuState *pMenu = new (g_apPoolBlocks[0]) AExtrasMenuState();
-        pMenu->Unk7F050CE4(3);
+        pMenu->Enter(3);
         break;
     }
     case 4: {
         ACreditsMenuState *pMenu = new (g_apPoolBlocks[0]) ACreditsMenuState();
-        pMenu->Unk7F050CE4(4);
+        pMenu->Enter(4);
         break;
     }
     }

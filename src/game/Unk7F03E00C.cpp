@@ -34,7 +34,7 @@ extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 
-void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
+void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 
 TDEFINE_CLASS(AFlythroughState, AGameState, 0x10000, 4);
 
@@ -73,12 +73,12 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     lbl_8013552C->Tick(a_fDeltaTime, 0);
-    lbl_8013558C->Unk7F10E558(a_fDeltaTime);
+    lbl_8013558C->Update(a_fDeltaTime);
     AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
     AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
-    lbl_8013530C->Unk7F090230(a_fDeltaTime);
+    lbl_8013530C->Update(a_fDeltaTime);
     lbl_801355B0->Update(a_fDeltaTime);
-    lbl_801355BC->Unk7F14500C(a_fDeltaTime);
+    lbl_801355BC->UpdateNextLight(a_fDeltaTime);
     AJobQueue::GetInstance()->Update(a_fDeltaTime);
     lbl_80135248->Update(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -91,7 +91,7 @@ void AFlythroughState::OnInsertion()
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     AEnemyManager::ms_pSingleton->PauseForCutscene(1);
     lbl_80135098->SetContext(3);
-    Unk7F18C6E4(lbl_80135764 & ~1);
+    SetRenderMask(lbl_80135764 & ~1);
     AGameStateController::ms_pSingleton->SetWidescreen(1, 0.0f);
     AGameState::OnInsertion();
 }
@@ -101,7 +101,7 @@ void AFlythroughState::OnRemoval()
     lbl_80135134->SetCurrentCamera(0);
     AEnemyManager::ms_pSingleton->PauseForCutscene(0);
     lbl_80135098->SetContext(2);
-    Unk7F18C6E4(lbl_80135764 | 1);
+    SetRenderMask(lbl_80135764 | 1);
     AGameStateController::ms_pSingleton->SetWidescreen(0, 0.0f);
     AGameStateController::ms_pSingleton->FadeFromBlack(0.5f);
     AGameState::OnRemoval();

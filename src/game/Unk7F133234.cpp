@@ -54,12 +54,12 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     m_iAnimSpawn = CreateManualAnimation("anim_spawn");
     m_iAnimIdle = CreateManualAnimation("anim_idle");
     m_iAnimInteract = CreateManualAnimation("anim_interact");
-    a_pProperties->Unk7F0C8EF8(&m_bStartHidden, "StartHidden");
+    a_pProperties->GetBoolValue(&m_bStartHidden, "StartHidden");
     if (m_bStartHidden)
         Hide();
     else
         AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
-    a_pProperties->Unk7F0C8EF8(&m_bDestroyAfterHint, "DestroyAfterHint");
+    a_pProperties->GetBoolValue(&m_bDestroyAfterHint, "DestroyAfterHint");
     if (m_bDestroyAfterHint) {
         m_iAnimDestroy = CreateManualAnimation("anim_destroy");
         a_pProperties->GetValue(&m_fDestroyDelay, "DestroyDelay");
@@ -72,7 +72,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
         m_iIconType = -1;
     else
         m_iIconType = iIconType;
-    a_pProperties->Unk7F0C8EF8(&m_bCanShowInteractIcon, "CanShowInteractIcon");
+    a_pProperties->GetBoolValue(&m_bCanShowInteractIcon, "CanShowInteractIcon");
     const TCHAR *szQuestion;
     a_pProperties->GetValue(&szQuestion, "ConfirmationDialogLocaleID");
     if (TStringManager::String8Length(szQuestion) != 0)
@@ -142,7 +142,7 @@ void APropHint::StartHint()
     AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
     m_eState = HINTSTATE_Hint;
     if (m_pUnk74)
-        Unk7F0C22DC();
+        DoLevelEvent();
 }
 
 void APropHint::Tick(TFLOAT a_fDeltaTime)
@@ -187,7 +187,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
             Hide();
     }
     if (m_bHasNews == TTRUE && (GetFlags() & 0xE00) == 0x800 && ++m_iIconFrames > 120) {
-        lbl_80135254->Unk7F07B38C(m_pIcon);
+        lbl_80135254->RemoveIcon(m_pIcon);
         m_pIcon = TNULL;
     }
     if (IsFlagged(4))
@@ -214,9 +214,9 @@ void APropHint::ShowIcon(TBOOL a_bShow)
     if (a_bShow) {
         m_iIconFrames = 0;
         if (!m_pIcon && m_iIconType != -1)
-            m_pIcon = lbl_80135254->Unk7F07B2E0(this, m_iIconType, 0);
+            m_pIcon = lbl_80135254->AddIcon(this, m_iIconType, 0);
     } else {
-        lbl_80135254->Unk7F07B38C(m_pIcon);
+        lbl_80135254->RemoveIcon(m_pIcon);
         m_pIcon = TNULL;
     }
 }
@@ -232,11 +232,11 @@ void APropHint::ShowInteractIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (!m_pInteractIcon) {
-            m_pInteractIcon = lbl_80135250->Unk7F07A63C(0);
+            m_pInteractIcon = lbl_80135250->AddPicture(0);
             m_pInteractIcon->m_pOwner = this;
         }
     } else if (m_pInteractIcon) {
-        lbl_80135250->Unk7F07A6D0(m_pInteractIcon);
+        lbl_80135250->RemovePicture(m_pInteractIcon);
         m_pInteractIcon = TNULL;
     }
 }

@@ -31,12 +31,12 @@ extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 // A player's entry of the score display.
 class TUnk7F10E30CEntry {
 public:
-    void Unk7F0FE470() __asm__("Unk7F0FE470__17TUnk7F10E30CEntry");
-    void Unk7F0FE4D8() __asm__("Unk7F0FE4D8__17TUnk7F10E30CEntry");
+    void AddHitEnergy() __asm__("AddHitEnergy__17TUnk7F10E30CEntry");
+    void AddKillEnergy() __asm__("AddKillEnergy__17TUnk7F10E30CEntry");
 };
 
 // What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).
-TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
+TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
 
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 
@@ -423,10 +423,10 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
         TUnk7F10E30CEntry *pEntry = TNULL;
         if (a_rcPacket.m_iUnk0 == 5 && ((ACharEntity *)a_pCaller)->m_iUnk120 == TTRUE) {
             pEntry = ((APlayerEntity *)a_pCaller)->m_pEntry;
-            pEntry->Unk7F0FE470();
+            pEntry->AddHitEnergy();
         }
         if (IsDead() && pEntry)
-            pEntry->Unk7F0FE4D8();
+            pEntry->AddKillEnergy();
         break;
     }
     }
@@ -485,7 +485,7 @@ TINT AEnemy::HandleFallenThroughWorld()
 void AEnemy::SpawnPickups()
 {
     for (TINT i = 0; i < m_iNumPickups; i++) {
-        TVector4 vVelocity = Fn7F141030(2, 4.0f, 10.0f, 4);
+        TVector4 vVelocity = RandomVelocity(2, 4.0f, 10.0f, 4);
         APickup *pPickup = lbl_801355B4->GetPickup(m_iPickupType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());

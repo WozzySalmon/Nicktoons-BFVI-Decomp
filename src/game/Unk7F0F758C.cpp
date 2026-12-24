@@ -110,7 +110,7 @@ void ASavageCabbageLeaves::SetMatrix(const TMatrix44 &a_rcMatrix)
 void ASavageCabbageLeaves::SetPosition(const TVector4 &a_rcPosition)
 {
     ABaseEntity::SetPosition(a_rcPosition);
-    m_pModel->m_pModelInstance->Unk7F0268FC(a_rcPosition);
+    m_pModel->m_pModelInstance->SetPosition(a_rcPosition);
 }
 
 void ASavageCabbageLeaves::Tick(TFLOAT a_fDeltaTime)

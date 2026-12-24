@@ -115,7 +115,7 @@ void ABonusLevelResultsMenuState::OnActivate()
     for (TINT i = 0; i < NUM_ELEMENTS; i++)
         m_oBox.AddChildTail(m_apElements[i]);
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelResultsMenuState::OnDeactivate()

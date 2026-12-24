@@ -15,7 +15,7 @@
 
 typedef TUnk7F081930Items::Iterator HitIterator;
 
-TString8 fn_7F174818(const TCHAR *a_szPath, TBOOL a_bExtension) __asm__("fn_7F174818");
+TString8 GetFileName(const TCHAR *a_szPath, TBOOL a_bExtension) __asm__("GetFileName__FPCci");
 
 extern const TCHAR *lbl_8013571C __asm__("lbl_8013571C");
 
@@ -196,7 +196,7 @@ void ATerrainVISGroup::LoadCollision(TTRB *a_pTRB)
             pTRB = a_pTRB;
         }
         AModelLoaderJob *pModelJob = pTerrain->GetFreeModelLoaderJob();
-        TString8 strName = fn_7F174818(m_szCollision, TFALSE);
+        TString8 strName = GetFileName(m_szCollision, TFALSE);
         strName.MakeLower();
         if (!a_pTRB)
             pModelJob->InitJob(&m_pCollision->m_oModel, pTRB, m_szCollision);

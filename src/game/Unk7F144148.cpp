@@ -63,15 +63,15 @@ void AAmbientLight::Unk37(ABaseEntity *a_pEntity)
     AModelInstance *pModel = ((TUnkModelComponent *)a_pEntity->GetModelComponent())->m_pModel;
     TFLOAT fDistanceSq = TVector4::DistanceSq(m_oMatrix.GetTranslation(), rcPosition);
     if (fDistanceSq > fRadiusSq) {
-        pModel->Unk7F027010(TFALSE);
+        pModel->SetUseOwnAmbient(TFALSE);
     } else {
         TUINT8 uiR;
         TUINT8 uiG;
         TUINT8 uiB;
         GetColour(rcPosition, sqrtf(fDistanceSq), uiR, uiG, uiB);
         TUINT32 uiColour = LightColour(uiR * (1.0f / 255.0f), uiG * (1.0f / 255.0f), uiB * (1.0f / 255.0f));
-        pModel->Unk7F027010(TTRUE);
-        pModel->Unk7F027038(uiColour);
+        pModel->SetUseOwnAmbient(TTRUE);
+        pModel->SetAmbientColour(uiColour);
     }
 }
 

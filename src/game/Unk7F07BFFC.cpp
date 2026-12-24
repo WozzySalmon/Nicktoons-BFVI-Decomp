@@ -57,7 +57,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcFrom, cons
                 bSkip = a_pFilter->HitIgnorableObject(pObject) == TTRUE;
             if (bSkip)
                 continue;
-            if (pObject->Unk7F083D00(a_rcFrom, a_rcTo, a_iUnk3, a_pFilter)) {
+            if (pObject->CollideAABB(a_rcFrom, a_rcTo, a_iUnk3, a_pFilter)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject)))
                     return pObject;
             }
@@ -80,7 +80,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcFrom, cons
                 bSkip = a_pFilter->HitIgnorableObject(pObject) == TTRUE;
             if (bSkip)
                 continue;
-            if (pObject->Unk7F083D00(a_rcFrom, a_rcTo, a_iUnk3, a_pFilter)) {
+            if (pObject->CollideAABB(a_rcFrom, a_rcTo, a_iUnk3, a_pFilter)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject)))
                     return pObject;
             }
@@ -121,7 +121,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                 continue;
             TVector4 vNormal;
             a_rfDistance = fBest;
-            if (pObject->Unk7F0828A4(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, a_rfStep, a_iUnk,
+            if (pObject->CollideSweptAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, a_rfStep, a_iUnk,
                                      a_pFunctor)) {
                 if (a_rfDistance >= fBest)
                     continue;
@@ -162,7 +162,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                 continue;
             TVector4 vNormal;
             a_rfDistance = fBest;
-            if (pObject->Unk7F0828A4(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, a_rfStep, a_iUnk,
+            if (pObject->CollideSweptAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, a_rfDistance, vNormal, a_fStepHeight, a_rfStep, a_iUnk,
                                      a_pFunctor)) {
                 if (a_rfDistance >= fBest)
                     continue;
@@ -227,7 +227,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rcStart, cons
             if (TMath::RayVsCircle3D(a_rcStart, a_rcDirection, pObject->m_vCenter, pObject->GetRadius(), fNear, fFar) <= 0)
                 continue;
             a_rfDistance = fInitial;
-            if (pObject->Unk7F082BC4(a_rcStart, a_rcDirection, a_rfDistance, a_pHits, a_iUnk2)) {
+            if (pObject->CollideRay(a_rcStart, a_rcDirection, a_rfDistance, a_pHits, a_iUnk2)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
                         return pResults[i].m_pEntity->GetCollisionObject();
@@ -254,7 +254,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rcStart, cons
             a_rfDistance = fInitial;
             if (a_pIgnore == pObject)
                 continue;
-            if (pObject->Unk7F082BC4(a_rcStart, a_rcDirection, a_rfDistance, a_pHits, a_iUnk2)) {
+            if (pObject->CollideRay(a_rcStart, a_rcDirection, a_rfDistance, a_pHits, a_iUnk2)) {
                 if (pObject->IsInGroup(a_iMask) || (a_pFilter && a_pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
                         return pObject;
@@ -302,7 +302,7 @@ TBOOL ACollisionManager2::CollideRayUp(TFLOAT &a_rfDistance, ACollisionObject *a
             TUnk7F081930Items::Iterator end = pHits->End();
             if (it != end) {
                 a_rvGround = a_rcStart + TVector4::VEC_POSY * a_rfDistance;
-                TVector4 vNormal = Unk7F081EA4(it.Get());
+                TVector4 vNormal = GetHitNormal(it.Get());
                 a_rvNormal = vNormal;
                 return TTRUE;
             }
@@ -342,7 +342,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rcSt
             if (bSkip)
                 continue;
             a_rfDistance = fBest;
-            if (pObject->Unk7F082B14(a_rcStart, a_rcDirection, a_rfDistance, a_iUnk2)) {
+            if (pObject->CollideRay(a_rcStart, a_rcDirection, a_rfDistance, a_iUnk2)) {
                 if (pObject->IsInGroup(a_iMask)) {
                     if (a_rfDistance >= fBest)
                         continue;
@@ -369,7 +369,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rcSt
             a_rfDistance = fBest;
             if (a_pIgnore == pObject)
                 continue;
-            if (pObject->Unk7F082B14(a_rcStart, a_rcDirection, a_rfDistance, a_iUnk2)) {
+            if (pObject->CollideRay(a_rcStart, a_rcDirection, a_rfDistance, a_iUnk2)) {
                 if (pObject->IsInGroup(a_iMask)) {
                     if (a_rfDistance >= fBest)
                         continue;
@@ -412,7 +412,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
             if (bSkip)
                 continue;
             a_rfDistance = fBest;
-            if (pObject->Unk7F083978(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fMaxStep, a_pfStep,
+            if (pObject->CollideSweptSphere(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fMaxStep, a_pfStep,
                                      a_pFunctor, a_uiGroupMask)) {
                 if (a_rfDistance >= fBest)
                     continue;
@@ -445,7 +445,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
             if (bSkip)
                 continue;
             a_rfDistance = fBest;
-            if (pObject->Unk7F083978(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fMaxStep, a_pfStep,
+            if (pObject->CollideSweptSphere(a_rcStart, a_fRadius, a_rcDirection, &a_rfDistance, a_pvNormal, a_fMaxStep, a_pfStep,
                                      a_pFunctor, a_uiGroupMask)) {
                 if (a_rfDistance >= fBest)
                     continue;
@@ -472,12 +472,12 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
     return pResult;
 }
 
-void ACollisionManager2::Unk7F07DB04(ACollisionObject *a_pUnk)
+void ACollisionManager2::AddObject(ACollisionObject *a_pUnk)
 {
     m_oList.PushBack(a_pUnk);
 }
 
-void ACollisionManager2::Unk7F07DB28(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk)
+void ACollisionManager2::CollectHits(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk)
 {
     const TVector4 &rcCentre = a_pQuery->m_vCentre;
     const TVector4 &rcExtents = a_pQuery->m_vExtents;
@@ -494,10 +494,10 @@ void ACollisionManager2::Unk7F07DB28(TUnk7F07B414 *a_pHits, const ACollisionMana
                 continue;
             if (!SphereVsAABB(rcCentre, fRadius, pObject->m_vMin, pObject->m_vMax))
                 continue;
-            TUnk7F07B414Hits *pHits = a_pHits->Unk7F07B508((TINT)pObject);
-            pObject->Unk7F083C38(rcCentre, rcExtents, pHits, a_iUnk);
+            TUnk7F07B414Hits *pHits = a_pHits->Allocate((TINT)pObject);
+            pObject->CollideBox(rcCentre, rcExtents, pHits, a_iUnk);
             if (pHits->m_iCount <= 0)
-                a_pHits->Unk7F07B590(pHits);
+                a_pHits->Free(pHits);
         }
     }
     if ((a_pQuery->m_iFlags & 1) == 0) {
@@ -513,12 +513,12 @@ void ACollisionManager2::Unk7F07DB28(TUnk7F07B414 *a_pHits, const ACollisionMana
                 continue;
             if (!pObject->IsInGroup(a_pQuery->m_iMask))
                 continue;
-            TUnk7F07B414Hits *pHits = a_pHits->Unk7F07B508((TINT)pObject);
+            TUnk7F07B414Hits *pHits = a_pHits->Allocate((TINT)pObject);
             if (!pHits)
                 break;
-            pObject->Unk7F083C38(rcCentre, rcExtents, pHits, a_iUnk);
+            pObject->CollideBox(rcCentre, rcExtents, pHits, a_iUnk);
             if (pHits->m_iCount <= 0)
-                a_pHits->Unk7F07B590(pHits);
+                a_pHits->Free(pHits);
         }
     }
 }

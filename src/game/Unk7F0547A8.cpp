@@ -20,7 +20,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    TBOOL Unk7F054B78();
+    TBOOL CloseWithParent();
 };
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -57,27 +57,27 @@ void AAct2MenuState::OnRemoval()
         g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_iUnk0 = 1;
     switch (m_iUnk159C) {
     case 0:
-        bLeft = Unk7F054B78();
+        bLeft = CloseWithParent();
         lbl_801352C8->SetLevelDone(TString8("A1L5"));
         lbl_801352C8->DoEvent(TString8("HUB2-001"), 0);
         break;
     case 1:
-        bLeft = Unk7F054B78();
+        bLeft = CloseWithParent();
         lbl_801352C8->SetRequiredDone(TString8("A2L1"));
         lbl_801352C8->DoEvent(TString8("A2L1-001"), 0);
         break;
     case 2:
-        bLeft = Unk7F054B78();
+        bLeft = CloseWithParent();
         lbl_801352C8->SetRequiredDone(TString8("A2L2"));
         lbl_801352C8->DoEvent(TString8("A2L2-001"), 0);
         break;
     case 3:
-        bLeft = Unk7F054B78();
+        bLeft = CloseWithParent();
         lbl_801352C8->SetRequiredDone(TString8("A2L4"));
         lbl_801352C8->DoEvent(TString8("A2L4-001"), 0);
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     if (!bLeft)
@@ -85,10 +85,10 @@ void AAct2MenuState::OnRemoval()
 }
 
 // Leaves this menu and the state below it when it was opened as state 0x18.
-TBOOL AAct2MenuState::Unk7F054B78()
+TBOOL AAct2MenuState::CloseWithParent()
 {
     TBOOL bLeft = TFALSE;
-    if (Unk7F045174() == 0x18) {
+    if (GetMenuID() == 0x18) {
         bLeft = TTRUE;
         ABaseMenuState::OnRemoval();
         AGameStateController::ms_pSingleton->PopCurrentState();

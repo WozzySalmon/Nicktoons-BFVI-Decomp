@@ -44,7 +44,7 @@ AFairy::~AFairy() {}
 void AFairy::Create()
 {
     AVisibleEntity::Create();
-    m_pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E378(5);
+    m_pPlayer = TUnk8013558C::ms_pSingleton->FindCharacter(5);
     TVector4 vPosition = m_pPlayer->GetPosition();
     vPosition.y -= GetFairyData()->m_fHeight;
     vPosition.x += GetFairyData()->m_fOrbitRadius;

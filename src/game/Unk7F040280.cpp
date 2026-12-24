@@ -80,7 +80,7 @@ ALoadLevelState::ALoadLevelState(const TCHAR *a_szLevel)
       m_vAngles(TVector4::VEC_ZERO), m_vSpeeds(TVector4::VEC_ZERO)
 {
     g_pLoadLevelState = this;
-    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+    TUnk801350BC::ms_pSingleton->StopAll();
     m_oName.SetAlpha(0.0f);
     m_oHint.SetAlpha(0.0f);
 }
@@ -214,13 +214,13 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_WaitForEffects:
         if (TSingleton<AFXCompositionManager>::ms_pSingleton->IsDoneLoading()) {
-            TSingleton<AProjectileManager>::ms_pSingleton->Unk7F15DEC8("data/FXProjectiles.trb");
-            TUnk7F090D4C::ms_pSingleton->Unk7F090EDC();
+            TSingleton<AProjectileManager>::ms_pSingleton->StartLoading("data/FXProjectiles.trb");
+            TUnk7F090D4C::ms_pSingleton->Initialise();
             SetState(STATE_WaitForProjectiles);
         }
         break;
     case STATE_WaitForProjectiles:
-        if (TSingleton<AProjectileManager>::ms_pSingleton->Unk7F15DF3C()) {
+        if (TSingleton<AProjectileManager>::ms_pSingleton->UpdateLoading()) {
             TINT iLevel = lbl_801352C8->GetCurrentLevelNumber();
             if (iLevel == -1)
                 iLevel = 1;
@@ -265,7 +265,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     case STATE_CreateEntities:
         if (!m_pEntities->Update(a_fDeltaTime)) {
-            TSingleton<TUnk80196104>::ms_pSingleton->Unk7F1794D0(1);
+            TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
             LoadModelSounds();
             delete m_pEntities;
             m_pEntities = TNULL;
@@ -285,8 +285,8 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_pModel) {
         m_pModel->Update(a_fDeltaTime);
-        m_pModel->Unk7F027038(0xD68EE2FF);
-        m_pModel->Unk7F027010(TTRUE);
+        m_pModel->SetAmbientColour(0xD68EE2FF);
+        m_pModel->SetUseOwnAmbient(TTRUE);
         TMatrix44 oMatrix = lbl_80135134->GetCurrentCamera()->GetMatrix();
         oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * s_fModelDistance;
         m_pModel->SetMatrix(oMatrix);
@@ -340,9 +340,9 @@ void ALoadLevelState::SetState(STATE a_eState)
         strList += "/FileList.txt";
         TFile *pFile = TFile::Create(TString8(strList.GetBuffer()), TFILEMODE_READ);
         pFile->Destroy();
-        TSingleton<TUnk80196104>::ms_pSingleton->Unk7F1794D0(1);
-        m_pCharacters->Unk7F007B9C(strFolder.GetBuffer());
-        m_pCharacters->Unk7F007DF8();
+        TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
+        m_pCharacters->ReadFileList(strFolder.GetBuffer());
+        m_pCharacters->StartLoading();
         break;
     }
     case STATE_FindCollision: {
@@ -428,7 +428,7 @@ void ALoadLevelState::UpdateModels(TFLOAT a_fDeltaTime)
                 SetState(STATE_LoadCameras);
         }
     } else {
-        if (!m_pCharacters->Unk7F007FEC(a_fDeltaTime))
+        if (!m_pCharacters->UpdateLoading(a_fDeltaTime))
             SetState(STATE_LoadCameras);
     }
 }
@@ -541,8 +541,8 @@ void ALoadLevelState::CreateModel()
     m_pModel = AModelFactory::ms_pSingleton->CreateInstance(m_szModel, TTRUE);
     m_pModel->SetVisible(TTRUE);
     m_pModel->m_uiUnk5C |= AModelInstance::FLAG_RenderOnLoadingScreen;
-    m_pModel->Unk7F026FA8(TTRUE);
-    m_pModel->Unk7F027010(TTRUE);
+    m_pModel->SetUseOwnLight(TTRUE);
+    m_pModel->SetUseOwnAmbient(TTRUE);
     m_pModel->SetMatrix(TMatrix44::IDENTITY);
     m_pModel->m_pUnk4C->SetOpacity(0.0f);
     m_pModel->m_uiUnk5C |= 0xC00;
@@ -567,7 +567,7 @@ void ALoadLevelState::LoadPlayers()
 {
     m_pModels = new TUnk80135084(TFALSE);
     m_pModels->LoadFileList("Data/CAvatars");
-    TSingleton<TUnk80196104>::ms_pSingleton->Unk7F1794D0(1);
+    TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
     m_bNoCharacters = IsLevelWithoutCharacters(m_strLevel.GetBuffer());
     if (!m_bNoCharacters) {
         TString8 strFolder("data/");
@@ -576,7 +576,7 @@ void ALoadLevelState::LoadPlayers()
         strList += "/FileList.txt";
         TFile *pFile = TFile::Create(TString8(strList.GetBuffer()), TFILEMODE_READ);
         pFile->Destroy();
-        TSingleton<TUnk80196104>::ms_pSingleton->Unk7F1794D0(1);
+        TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
         m_pModels->LoadFileList(strFolder.GetBuffer());
     }
     for (TINT i = 0; i < 2; i++) {
@@ -681,7 +681,7 @@ void ALoadLevelState::RemoveAll()
     m_oHint.RemoveSelf();
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TFALSE;
     m_pModel->m_pUnk48->StopAllAnims(0.15f);
-    m_pModel->Unk7F027010(TFALSE);
+    m_pModel->SetUseOwnAmbient(TFALSE);
     AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
 }
 

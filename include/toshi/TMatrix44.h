@@ -96,7 +96,7 @@ public:
         return matResult;
     }
     // this = a_rcMatrix * a_fScalar.
-    void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
+    void MultiplyScalar(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
     // Inverts a matrix without scale in place (TCameraObject::Render).
     void InvertOrthogonal();
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only

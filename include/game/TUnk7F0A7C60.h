@@ -15,18 +15,18 @@ public:
     TUINT8 m_uiUnkF;  // 0x0F
     TUINT8 m_uiUnk10; // 0x10
 
-    void Unk7F0A8118(TFLOAT a_fValue);
-    void Unk7F0A8138(void *a_pValue);
-    void Unk7F0A8120(TFLOAT a_fValue);
-    void Unk7F0A8128(TFLOAT a_fValue);
-    void Unk7F0A8130(TUINT8 a_uiValue);
-    void Unk7F0A8154(TUINT8 a_uiValue);
-    void Unk7F0A815C(TUINT8 a_uiValue);
-    void Unk7F0A8164(TUINT8 a_uiValue);
-    TUINT8 Unk7F0A816C();
-    void Unk7F0A7F4C() __asm__("fn_7F0A7F4C");
-    TBOOL Unk7F0A8074() __asm__("fn_7F0A8074");
-    void Unk7F0A7FC4() __asm__("fn_7F0A7FC4");
+    void SetEffectsVolume(TFLOAT a_fValue);
+    void SetVibration(void *a_pValue);
+    void SetSpeechVolume(TFLOAT a_fValue);
+    void SetMusicVolume(TFLOAT a_fValue);
+    void SetSpeakerMode(TUINT8 a_uiValue);
+    void SetButtonConfig(TUINT8 a_uiValue);
+    void SetSubtitles(TUINT8 a_uiValue);
+    void SetFoundCheats(TUINT8 a_uiValue);
+    TUINT8 GetSpeakerMode();
+    void Reset() ;
+    TBOOL IsValid() ;
+    void Apply() ;
 };
 
 class TUnk7F0A7938 {
@@ -37,8 +37,8 @@ public:
     TINT m_iUnk8;
 
     TUnk7F0A7938();
-    void Unk7F0A7968();
-    TBOOL Unk7F0A798C() __asm__("fn_7F0A798C");
+    void Reset();
+    TBOOL IsValid() ;
 };
 
 class TUnk7F0A79E0 {
@@ -52,14 +52,14 @@ public:
     TINT m_iUnk18;
 
     TUnk7F0A79E0();
-    void Unk7F0A7A10();
-    TBOOL Unk7F0A7A38();
+    void Clear();
+    TBOOL IsSet();
 };
 
 // One game's progress.
 class TUnk7F0A7A5C : public TUnk7F0A79E0 {
 public:
-    TUnk7F0A7A5C() __asm__("fn_7F0A7A5C");
+    TUnk7F0A7A5C() ;
 
     TINT m_aaiCounts[22][2]; // 0x1C: the pickups of each type that each player has
     TUINT16 m_au16UnkCC[4]; // 0xCC
@@ -69,8 +69,8 @@ public:
     TUnk7F0A7938 m_aoUnkE8[9]; // 0xE8
     TUINT8 m_uiUnk154;      // 0x154
 
-    void Unk7F0A7AB4() __asm__("fn_7F0A7AB4");
-    TBOOL Unk7F0A7B44() __asm__("fn_7F0A7B44");
+    void Reset() ;
+    TBOOL IsValid() ;
 };
 
 // A save slot: whether it is used, and its game.
@@ -81,7 +81,7 @@ public:
     TINT m_iUnk0;
     TUnk7F0A7A5C m_oUnk4;
 
-    TBOOL Unk7F0A7C28() __asm__("fn_7F0A7C28");
+    TBOOL IsValid() ;
 };
 
 // A save file: header, three slots, settings.
@@ -93,7 +93,7 @@ public:
     TUnk7F0A7C28Record m_aoUnkC[3];
     TUnk7F0A7F4C m_oUnk420;
 
-    void Unk7F0A7D38();
+    void ResetSettings();
     TUnk7F0A7C28Record &GetSlot(TINT a_iIndex) { return m_aoUnkC[a_iIndex]; }
 };
 
@@ -101,7 +101,7 @@ public:
 // aligned pointer to its header.
 class TUnk7F0A7C60 {
 public:
-    TUnk7F0A7C60() __asm__("fn_7F0A7C60");
+    TUnk7F0A7C60() ;
     ~TUnk7F0A7C60();
 
     TUINT m_uiUnk0;
@@ -109,12 +109,12 @@ public:
     TUINT8 *m_pUnk8;
     TUnk7F0A7D38 *m_pUnkC;
 
-    void Unk7F0A7D5C();
-    void Unk7F0A7DE4();
-    void Unk7F0A7F20(TUnk7F0A7C60 *a_pSrc);
-    TINT Unk7F0A7ED4() __asm__("fn_7F0A7ED4");
-    void Unk7F0A7D80() __asm__("fn_7F0A7D80");
-    TBOOL Unk7F0A7E18() __asm__("fn_7F0A7E18");
+    void ResetSettings();
+    void UpdateChecksum();
+    void CopyFrom(TUnk7F0A7C60 *a_pSrc);
+    TINT ComputeChecksum() ;
+    void ResetHeader() ;
+    TBOOL IsValid() ;
 };
 
 #endif

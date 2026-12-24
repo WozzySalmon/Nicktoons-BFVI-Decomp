@@ -29,7 +29,7 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
     m_strText.Format(T2Locale::ms_pSingleton->GetString(141), a_iPlayer + 1);
-    m_oController = lbl_8013558C->Unk7F10E2B8(a_iPlayer)->m_oController;
+    m_oController = lbl_8013558C->GetPlayerAt(a_iPlayer)->m_oController;
 }
 
 ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
@@ -87,7 +87,7 @@ void ABonusLevelPlayerReadyState::OnActivate()
     m_oUnk2C.m_pContent->AddChildTail(&m_oText);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompt);
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelPlayerReadyState::OnDeactivate()

@@ -77,46 +77,46 @@ void AArtistMenuState::OnRemoval()
     switch (m_iUnk159C) {
     case 0: {
         TINT iId = 0x2e;
-        if (Unk7F045174() == 0x16)
+        if (GetMenuID() == 0x16)
             iId = 0x17;
         AAct1MenuState *pState = new (g_apPoolBlocks[0]) AAct1MenuState();
-        pState->Unk7F050CE4(iId);
+        pState->Enter(iId);
         break;
     }
     case 1: {
         TINT iId = 0x2f;
-        if (Unk7F045174() == 0x16)
+        if (GetMenuID() == 0x16)
             iId = 0x18;
         AAct2MenuState *pState = new (g_apPoolBlocks[0]) AAct2MenuState();
-        pState->Unk7F050CE4(iId);
+        pState->Enter(iId);
         break;
     }
     case 2: {
         TINT iId = 0x30;
-        if (Unk7F045174() == 0x16)
+        if (GetMenuID() == 0x16)
             iId = 0x19;
         AAct3MenuState *pState = new (g_apPoolBlocks[0]) AAct3MenuState();
-        pState->Unk7F050CE4(iId);
+        pState->Enter(iId);
         break;
     }
     case 3: {
         TINT iId = 0x31;
-        if (Unk7F045174() == 0x16)
+        if (GetMenuID() == 0x16)
             iId = 0x1a;
         ABonus1MenuState *pState = new (g_apPoolBlocks[0]) ABonus1MenuState();
-        pState->Unk7F050CE4(iId);
+        pState->Enter(iId);
         break;
     }
     case 4: {
         TINT iId = 0x32;
-        if (Unk7F045174() == 0x16)
+        if (GetMenuID() == 0x16)
             iId = 0x1b;
         ABonus2MenuState *pState = new (g_apPoolBlocks[0]) ABonus2MenuState();
-        pState->Unk7F050CE4(iId);
+        pState->Enter(iId);
         break;
     }
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

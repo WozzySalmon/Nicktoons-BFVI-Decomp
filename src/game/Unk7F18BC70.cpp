@@ -283,7 +283,7 @@ void T2GUIElement::SetAlpha(TFLOAT a_fAlpha)
     m_uiColour |= (TUINT32)(a_fAlpha * 255.0f);
 }
 
-void Unk7F18C6E4(TINT a_iMask)
+void SetRenderMask(TINT a_iMask)
 {
     lbl_80135764 = a_iMask;
 }

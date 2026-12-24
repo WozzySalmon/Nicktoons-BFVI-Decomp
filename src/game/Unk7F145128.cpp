@@ -75,16 +75,16 @@ void APointLight::Unk37(ABaseEntity *a_pEntity)
     AModelInstance *pModel = ((TUnkModelComponent *)a_pEntity->GetModelComponent())->m_pModel;
     TFLOAT fDistanceSq = TVector4::DistanceSq(m_oMatrix.GetTranslation(), rcPosition);
     if (fDistanceSq > fRadiusSq) {
-        pModel->Unk7F026FA8(TFALSE);
+        pModel->SetUseOwnLight(TFALSE);
     } else {
         TUINT8 uiR;
         TUINT8 uiG;
         TUINT8 uiB;
         TVector4 vDirection;
         GetLight(rcPosition, sqrtf(fDistanceSq), uiR, uiG, uiB, vDirection);
-        pModel->Unk7F026FA8(TTRUE);
-        pModel->Unk7F027008(LightColour(uiR * (1.0f / 255.0f), uiG * (1.0f / 255.0f), uiB * (1.0f / 255.0f)));
-        pModel->Unk7F026FD0(vDirection);
+        pModel->SetUseOwnLight(TTRUE);
+        pModel->SetLightColour(LightColour(uiR * (1.0f / 255.0f), uiG * (1.0f / 255.0f), uiB * (1.0f / 255.0f)));
+        pModel->SetLightDirection(vDirection);
     }
 }
 

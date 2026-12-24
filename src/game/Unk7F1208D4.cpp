@@ -41,10 +41,10 @@
 extern T2GlobalAllocator lbl_80136388;
 
 // The pickup with this name, or 23 (game/Unk7F13CB74.cpp).
-TINT Unk7F13CB74(const TCHAR *a_szName);
+TINT GetPickupType(const TCHAR *a_szName);
 
 // A random speed for a thing that is dropped (game/Unk7F140DF0.cpp).
-TVector4 Fn7F140DF0(TVector4 a_vDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F140DF0");
+TVector4 RandomVelocityAlong(TVector4 a_vDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1, TINT a_iUnk2) __asm__("RandomVelocityAlong__FR8TVector4PC8TVector4iiff");
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -86,24 +86,24 @@ APropInteractable::~APropInteractable()
 void APropInteractable::ProcessParams(AEntityParams *a_pParams)
 {
     AProp::ProcessParams(a_pParams);
-    m_pMat->Unk7F1670D8();
+    m_pMat->FindAnimations();
     TBOOL bValue = TFALSE;
-    a_pParams->Unk7F0C8EF8(&bValue, "Pickupable");
+    a_pParams->GetBoolValue(&bValue, "Pickupable");
     m_oFlags.Set(FLAG_Pickupable, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "HasShadow");
+    a_pParams->GetBoolValue(&bValue, "HasShadow");
     if (bValue)
         m_pShadow = new AShadow(0, 1.0f);
-    a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnTouch");
+    a_pParams->GetBoolValue(&bValue, "DestroyOnTouch");
     m_oFlags.Set(FLAG_DestroyOnTouch, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnTouch");
+    a_pParams->GetBoolValue(&bValue, "AnimateOnTouch");
     m_oFlags.Set(FLAG_AnimateOnTouch, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnTouch");
+    a_pParams->GetBoolValue(&bValue, "TriggerOnTouch");
     m_oFlags.Set(FLAG_TriggerOnTouch, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnTouch");
+    a_pParams->GetBoolValue(&bValue, "SpawnPickupsOnTouch");
     m_oFlags.Set(FLAG_SpawnPickupsOnTouch, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "DamageOnTouch");
+    a_pParams->GetBoolValue(&bValue, "DamageOnTouch");
     m_oFlags.Set(FLAG_DamageOnTouch, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnAttack");
+    a_pParams->GetBoolValue(&bValue, "AnimateOnAttack");
     m_oFlags.Set(FLAG_AnimateOnAttack, bValue);
     if (bValue) {
         const TCHAR *szImpact = TNULL;
@@ -114,47 +114,47 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
         }
         m_iImpactSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szImpact));
     }
-    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnAttack");
+    a_pParams->GetBoolValue(&bValue, "TriggerOnAttack");
     m_oFlags.Set(FLAG_TriggerOnAttack, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnAttack");
+    a_pParams->GetBoolValue(&bValue, "SpawnPickupsOnAttack");
     m_oFlags.Set(FLAG_SpawnPickupsOnAttack, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnInteract");
+    a_pParams->GetBoolValue(&bValue, "DestroyOnInteract");
     m_oFlags.Set(FLAG_DestroyOnInteract, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnInteract");
+    a_pParams->GetBoolValue(&bValue, "AnimateOnInteract");
     m_oFlags.Set(FLAG_AnimateOnInteract, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnInteract");
+    a_pParams->GetBoolValue(&bValue, "TriggerOnInteract");
     m_oFlags.Set(FLAG_TriggerOnInteract, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnInteract");
+    a_pParams->GetBoolValue(&bValue, "SpawnPickupsOnInteract");
     m_oFlags.Set(FLAG_SpawnPickupsOnInteract, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "DestroyOnTriggered");
+    a_pParams->GetBoolValue(&bValue, "DestroyOnTriggered");
     m_oFlags.Set(FLAG_DestroyOnTriggered, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnTriggered");
+    a_pParams->GetBoolValue(&bValue, "AnimateOnTriggered");
     m_oFlags.Set(FLAG_AnimateOnTriggered, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnTriggered");
+    a_pParams->GetBoolValue(&bValue, "SpawnPickupsOnTriggered");
     m_oFlags.Set(FLAG_SpawnPickupsOnTriggered, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnDestroy");
+    a_pParams->GetBoolValue(&bValue, "TriggerOnDestroy");
     m_oFlags.Set(FLAG_TriggerOnDestroy, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnDestroy");
+    a_pParams->GetBoolValue(&bValue, "SpawnPickupsOnDestroy");
     m_oFlags.Set(FLAG_SpawnPickupsOnDestroy, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "RespawnOnDestroy");
+    a_pParams->GetBoolValue(&bValue, "RespawnOnDestroy");
     m_oFlags.Set(FLAG_RespawnOnDestroy, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "CameraShakeOnAnimationEnd");
+    a_pParams->GetBoolValue(&bValue, "CameraShakeOnAnimationEnd");
     m_oFlags.Set(FLAG_CameraShakeOnAnimationEnd, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "BigBash");
+    a_pParams->GetBoolValue(&bValue, "BigBash");
     m_oFlags.Set(FLAG_BigBash, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "JumpSlam");
+    a_pParams->GetBoolValue(&bValue, "JumpSlam");
     m_oFlags.Set(FLAG_JumpSlam, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "CodedAnimation");
+    a_pParams->GetBoolValue(&bValue, "CodedAnimation");
     m_oFlags.Set(FLAG_CodedAnimation, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "AnimateOnce");
+    a_pParams->GetBoolValue(&bValue, "AnimateOnce");
     m_oFlags.Set(FLAG_AnimateOnce, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnce");
+    a_pParams->GetBoolValue(&bValue, "TriggerOnce");
     m_oFlags.Set(FLAG_TriggerOnce, bValue);
-    a_pParams->Unk7F0C8EF8(&bValue, "SpawnPickupsOnce");
+    a_pParams->GetBoolValue(&bValue, "SpawnPickupsOnce");
     m_oFlags.Set(FLAG_SpawnPickupsOnce, bValue);
     const TCHAR *szPickup;
     a_pParams->GetValue(&szPickup, "PickupType");
-    m_iPickupType = Unk7F13CB74(szPickup);
+    m_iPickupType = GetPickupType(szPickup);
     a_pParams->GetValue(&m_iPickupCount, "PickupCount");
     a_pParams->GetValue(&m_iMaxHitPoints, "HitPoints");
     m_iHitPoints = m_iMaxHitPoints;
@@ -191,7 +191,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     if (m_oFlags.IsSet(FLAG_BigBash) && !m_pShaker)
         m_pShaker = new AShakerComponent(this);
     a_pParams->GetValue(&m_fTimeoutTime, "TimeoutTime");
-    a_pParams->Unk7F0C8EF8(&bValue, "FadeOutOnAnimationEnd");
+    a_pParams->GetBoolValue(&bValue, "FadeOutOnAnimationEnd");
     m_oFlags.Set(FLAG_FadeOutOnAnimationEnd, bValue);
     a_pParams->GetValue(&m_fFadeOutTime, "FadeOutTime");
     a_pParams->GetValue(&m_fFadeInTime, "FadeInTime");
@@ -251,7 +251,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
             case 3:
                 if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_TriggerOnTouch) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnTouch) || m_oFlags.IsSet(FLAG_DamageOnTouch))
-                    Unk7F0C22DC();
+                    DoLevelEvent();
                 break;
             case 5:
             case 7:
@@ -261,12 +261,12 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
             case 2:
                 if (m_oFlags.IsSet(FLAG_DestroyOnInteract) || m_oFlags.IsSet(FLAG_AnimateOnInteract) || m_oFlags.IsSet(FLAG_TriggerOnInteract) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnInteract))
-                    Unk7F0C22DC();
+                    DoLevelEvent();
                 break;
             case 1:
                 if (m_oFlags.IsSet(FLAG_DestroyOnTriggered) || m_oFlags.IsSet(FLAG_AnimateOnTriggered) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnTriggered))
-                    Unk7F0C22DC();
+                    DoLevelEvent();
                 break;
         }
     } else if (m_oFlags.IsSet(FLAG_Pickupable)) {
@@ -327,7 +327,7 @@ TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &
     }
     if (a_rcPacket.m_iUnk0 != 8 && a_rcPacket.m_iUnk0 != 9 &&
         TStringManager::String8CompareNoCase(((TouchData *)a_rcPacket.m_pUnk4)->m_szSurface, "mat", -1) == 0) {
-        m_pMat->Unk7F167114(a_pCaller);
+        m_pMat->AddEntity(a_pCaller);
         bReacted = TTRUE;
     }
     return bReacted;
@@ -372,7 +372,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
                 m_iState = STATE_Animating;
             } else {
                 PlayAnimation(m_iInteractAnim);
-                Unk7F0C22DC();
+                DoLevelEvent();
             }
         } else if (!m_oFlags.IsSet(FLAG_HasAnimated)) {
             m_pShaker->HandleEntityIO(a_pCaller, a_rcPacket);
@@ -399,7 +399,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
             else
                 m_iHitPoints -= iDamage;
             if (m_iHitPoints <= 0) {
-                Unk7F0C22DC();
+                DoLevelEvent();
                 StartDestruction(a_pCaller);
             } else if (!bAnimated) {
                 PlayRumble(a_pCaller, 4);
@@ -545,7 +545,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     m_iState = STATE_Idle;
                 }
                 if (m_oFlags.IsSet(FLAG_CameraShakeOnAnimationEnd))
-                    ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 0.4f);
+                    ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 0.4f);
             }
             break;
         case STATE_WaitForDestruction:
@@ -707,7 +707,7 @@ void APropInteractable::SpawnPickups(ABaseEntity *a_pCaller)
     for (TINT i = 0; i < m_iPickupCount; i++) {
         TVector4 vVelocity = vDirection;
         vVelocity.RotateY(DegToRad(ARandom::GetSingleton()->m_oRandom.GetInt(90) - 45));
-        vVelocity = Fn7F140DF0(vVelocity, fSpeed, fHeight, 2, 4);
+        vVelocity = RandomVelocityAlong(vVelocity, fSpeed, fHeight, 2, 4);
         APickup *pPickup = APickupData::ms_pSingleton->GetPickup(m_iPickupType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());
@@ -768,10 +768,10 @@ void APropInteractable::PlayRumble(ABaseEntity *a_pPlayer, TINT a_iEffect)
         AVibrationManager::ms_pSingleton->Play(oController.GetIndex(), a_iEffect, -1, 0, 0);
 }
 
-TBOOL APropInteractable::Unk7F0C22DC()
+TBOOL APropInteractable::DoLevelEvent()
 {
     m_bUnlocked = TTRUE;
-    return AProp::Unk7F0C22DC();
+    return AProp::DoLevelEvent();
 }
 
 void APropInteractable::StartSpawningPickups(ABaseEntity *a_pCaller)
@@ -789,11 +789,11 @@ void APropInteractable::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (!m_pIcon) {
-            m_pIcon = TUnk80135250::ms_pSingleton->Unk7F07A63C(0);
+            m_pIcon = TUnk80135250::ms_pSingleton->AddPicture(0);
             m_pIcon->m_pOwner = this;
         }
     } else if (m_pIcon) {
-        TUnk80135250::ms_pSingleton->Unk7F07A6D0(m_pIcon);
+        TUnk80135250::ms_pSingleton->RemovePicture(m_pIcon);
         m_pIcon = TNULL;
     }
 }

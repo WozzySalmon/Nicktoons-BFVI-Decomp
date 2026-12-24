@@ -86,7 +86,7 @@ void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E17
 void fn_8003AD78(TINT a_i0, void *a_p1, TINT a_i2) __asm__("fn_8003AD78");
 void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
 void fn_8003EB54(TUnk30 *a_p0, TINT a_i1) __asm__("fn_8003EB54");
-void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
+void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix);
 
 TClass *ASysShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *ASysShaderHAL::CreateTObject() { return (TObject *)new ASysShaderHAL(); }
@@ -175,17 +175,17 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TVertexPoolResource *pVertexPool = static_cast<TVertexPoolResource *>(pMesh->GetVertexPool());
     TIndexPoolResource *pIndexPool = static_cast<TIndexPoolResource *>(pMesh->GetIndexPool());
 
-    TUINT8 *pStream0 = pVertexPool->Unk7F187318(0);
-    TUINT8 *pStream1 = pVertexPool->Unk7F187318(1);
-    TUINT8 *pStream2 = pVertexPool->Unk7F187318(2);
+    TUINT8 *pStream0 = pVertexPool->GetStream(0);
+    TUINT8 *pStream1 = pVertexPool->GetStream(1);
+    TUINT8 *pStream2 = pVertexPool->GetStream(2);
     fn_8003AD78(9, pStream0, 0xC);
     fn_8003AD78(0xB, pStream1, 4);
     fn_8003AD78(0xD, pStream2, 8);
-    fn_7F1855A4(&oModelView, &pPacket->m_oModelViewMatrix);
+    ConvertMatrixToGX(&oModelView, &pPacket->m_oModelViewMatrix);
     fn_8003EB54(&oModelView, 0);
     fn_8003B8D4(0x98, 0, pIndexPool->m_uiNumIndices);
 
-    TUINT8 *pIndices = (TUINT8 *)pIndexPool->Unk7F1836F4();
+    TUINT8 *pIndices = (TUINT8 *)pIndexPool->GetIndices();
     GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
     TUINT32 i = 0;
     while (i < pIndexPool->m_uiNumIndices) {
@@ -293,7 +293,7 @@ void ASysMaterialHAL::PreRender()
     if (pTexture) {
         fn_8003DCDC(0, 0);
         fn_8003E30C(1);
-        pTexture->Unk7F185DE8(0, 0);
+        pTexture->Bind(0, 0);
         fn_8003B04C(1);
         fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
     } else {

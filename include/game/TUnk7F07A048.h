@@ -13,7 +13,7 @@ public:
     TUnk7F07A048() __asm__("fn_7F07A048");
     virtual ~TUnk7F07A048();
 
-    void Unk7F07A128() __asm__("fn_7F07A128");
+    void Hide();
     // Shows it, with the button of a kind of use.
     void Show(TINT a_iKind) TSTRIPPED;
     // Puts it on the screen where the entity is, if that can be seen.

@@ -44,23 +44,23 @@ TUnk7F18585C::~TUnk7F18585C()
     }
 }
 
-void TUnk7F18585C::Unk7F1857D8()
+void TUnk7F18585C::Delete()
 {
     delete this;
 }
 
-void TUnk7F18585C::Unk7F185804(TUINT a_ui0, TUINT a_ui1)
+void TUnk7F18585C::SetWrap(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk78 = a_ui0;
     m_uiUnk7C = a_ui1;
-    Unk7F185B6C();
+    InitTexObjects();
 }
 
-void TUnk7F18585C::Unk7F185830(TUINT a_ui0, TUINT a_ui1)
+void TUnk7F18585C::SetFilter(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk84 = a_ui0;
     m_uiUnk88 = a_ui1;
-    Unk7F185B6C();
+    InitTexObjects();
 }
 
 TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
@@ -96,7 +96,7 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
 
     TUINT uiBytes = GetBitsPerTexel(a_ui0);
     TUINT uiW = a_ui2, uiH = a_ui3;
-    Unk7F185D64(&uiW, &uiH, uiBytes);
+    AlignToTile(&uiW, &uiH, uiBytes);
     TUINT uiSize = (uiW * uiH * uiBytes) >> 3;
     {
         TUINT16 uiMipW = m_auiSize98[0];
@@ -109,7 +109,7 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
             uiMipH = TMath::Max(uiMipH, (TUINT16)1);
             uiW = uiMipW;
             uiH = uiMipH;
-            Unk7F185D64(&uiW, &uiH, uiBytes);
+            AlignToTile(&uiW, &uiH, uiBytes);
             uiSize += (uiW * uiH * uiBytes) >> 3;
         }
     }
@@ -130,13 +130,13 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
         }
         fn_80013F34(m_pData, m_uiSize);
     }
-    Unk7F185B6C();
+    InitTexObjects();
     if ((TUINT)(m_iUnk70 - 5) <= 1 || m_iUnk70 == 14 ||
         (m_iUnk74 == 2 && (TUINT)(m_iUnk70 - 8) <= 2))
         m_uiFlags |= 0x40;
 }
 
-void TUnk7F18585C::Unk7F185B6C()
+void TUnk7F18585C::InitTexObjects()
 {
     TUINT32 uiFlags = m_uiFlags;
     if (!(uiFlags & 0x20000000)) {
@@ -170,7 +170,7 @@ TUINT TUnk7F18585C::GetBitsPerTexel(TINT a_iFormat) const
     }
 }
 
-void TUnk7F18585C::Unk7F185D64(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
+void TUnk7F18585C::AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
 {
     switch (a_uiType) {
         case 16:
@@ -189,7 +189,7 @@ void TUnk7F18585C::Unk7F185D64(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
     }
 }
 
-TINT TUnk7F18585C::Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1)
+TINT TUnk7F18585C::Bind(TINT a_iUnk0, TINT a_iUnk1)
 {
     TINT iResult = 1;
     fn_8003E30C(1);
@@ -208,14 +208,14 @@ TINT TUnk7F18585C::Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1)
         fn_8003D238(this, a_iUnk0);
         iResult = 2;
         fn_8003D238(m_aObj20, 1);
-        Unk7F185FE0(a_iUnk1);
+        SetupDualStages(a_iUnk1);
     } else {
         fn_8003D238(this, a_iUnk0);
     }
     return iResult;
 }
 
-void TUnk7F18585C::Unk7F185EC8(TINT a_iUnk0)
+void TUnk7F18585C::BindDual(TINT a_iUnk0)
 {
     if ((TINT8)a_iUnk0 != (TINT)m_uiUnk60) {
         m_uiUnk60 = (TINT8)a_iUnk0;
@@ -230,14 +230,14 @@ void TUnk7F18585C::Unk7F185EC8(TINT a_iUnk0)
     fn_8003D238(m_aObj20, a_iUnk0 + 1);
 }
 
-void TUnk7F18585C::Unk7F185F90(TINT a_iUnk0)
+void TUnk7F18585C::BindToMap(TINT a_iUnk0)
 {
     if (m_uiFlags & 0x20000000)
         fn_8003D2C4(m_aObj48, m_uiUnk60);
     fn_8003D238(this, a_iUnk0);
 }
 
-void TUnk7F18585C::Unk7F185FE0(TUINT a_ui0)
+void TUnk7F18585C::SetupDualStages(TUINT a_ui0)
 {
     GXColor aColor0 = { 0xFF, 0xFF, 0, 0 };
     GXColor aColor1 = { 0, 0, 0xFF, 0xFF };
@@ -266,7 +266,7 @@ void TUnk7F18585C::Unk7F185FE0(TUINT a_ui0)
     }
 }
 
-void TUnk7F18585C::Unk7F1861FC()
+void TUnk7F18585C::GenerateMipmaps()
 {
     TUINT16 uiW = m_auiSize98[0];
     TUINT16 uiH = m_auiSize98[1];
@@ -316,35 +316,35 @@ void TUnk7F18585C::Unk7F1861FC()
     }
 }
 
-void TUnk7F18585C::Unk7F1863CC()
+void TUnk7F18585C::TileData()
 {
     switch ((TINT)m_iUnk70) {
         case 0:
         case 8:
         case 14:
-            Unk7F186488();
+            Tile4Bit();
             break;
         case 1:
         case 2:
         case 9:
         case 17:
-            Unk7F18659C();
+            Tile8Bit();
             break;
         case 3:
         case 4:
         case 5:
         case 10:
         case 19:
-            Unk7F1866C0();
+            Tile16Bit();
             break;
         case 6:
         case 22:
-            Unk7F1867D0();
+            Tile32Bit();
             break;
     }
 }
 
-void TUnk7F18585C::Unk7F186488()
+void TUnk7F18585C::Tile4Bit()
 {
     TUINT8 aLocal[0x800];
     TUINT8 *pSrcBase = m_pData;
@@ -374,7 +374,7 @@ void TUnk7F18585C::Unk7F186488()
     }
 }
 
-void TUnk7F18585C::Unk7F18659C()
+void TUnk7F18585C::Tile8Bit()
 {
     TUINT8 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -407,7 +407,7 @@ void TUnk7F18585C::Unk7F18659C()
     }
 }
 
-void TUnk7F18585C::Unk7F1866C0()
+void TUnk7F18585C::Tile16Bit()
 {
     TINT iLevel;
     TUINT uiRow;
@@ -441,7 +441,7 @@ void TUnk7F18585C::Unk7F1866C0()
     }
 }
 
-void TUnk7F18585C::Unk7F1867D0()
+void TUnk7F18585C::Tile32Bit()
 {
     TUINT16 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -477,20 +477,20 @@ void TUnk7F18585C::Unk7F1867D0()
 }
 
 
-void *TUnk7F18585C::Unk7F186904()
+void *TUnk7F18585C::Lock()
 {
     fn_80013F08(m_pData, m_uiSize);
     m_uiFlags = (m_uiFlags | 0x40000000) & 0x7FFFFFFF;
     return m_pData;
 }
 
-void TUnk7F18585C::Unk7F18694C()
+void TUnk7F18585C::Unlock()
 {
     m_uiFlags = (m_uiFlags & 0xBFFFFFFF) | 0x80000000;
     if (m_uiFlags & 4)
-        Unk7F1861FC();
+        GenerateMipmaps();
     if (!(m_uiFlags & 8))
-        Unk7F1863CC();
+        TileData();
     fn_80013F34(m_pData, m_uiSize);
 }
 
@@ -499,8 +499,8 @@ TUnk7F1869B0::TUnk7F1869B0()
     lbl_80135748 = this;
     m_pUnk04 = Unk7F186B18(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     m_pUnk08 = Unk7F186B18(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    TUINT16 *p0 = (TUINT16 *)m_pUnk04->Unk7F186904();
-    TUINT16 *p1 = (TUINT16 *)m_pUnk08->Unk7F186904();
+    TUINT16 *p0 = (TUINT16 *)m_pUnk04->Lock();
+    TUINT16 *p1 = (TUINT16 *)m_pUnk08->Lock();
     TUINT16 uiColor0 = 0xFFFF;
     TUINT16 uiColor1 = 0xF81F;
     TUINT16 uiColor2 = 0x4008;
@@ -515,10 +515,10 @@ TUnk7F1869B0::TUnk7F1869B0()
             p1++;
         }
     }
-    m_pUnk04->Unk7F18694C();
-    m_pUnk08->Unk7F18694C();
-    m_pUnk08->Unk7F185830(0, 0);
-    m_pUnk04->Unk7F185830(0, 0);
+    m_pUnk04->Unlock();
+    m_pUnk08->Unlock();
+    m_pUnk08->SetFilter(0, 0);
+    m_pUnk04->SetFilter(0, 0);
 }
 
 TUnk7F1869B0::~TUnk7F1869B0()

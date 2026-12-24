@@ -47,7 +47,7 @@ void APropWalkTo::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_aiCharacters[1], "Character2");
     a_pProperties->GetValue(&m_aiCharacters[2], "Character3");
     a_pProperties->GetValue(&m_aiCharacters[3], "Character4");
-    a_pProperties->Unk7F0C8EF8(&m_bBlackOnTrigger, "BlackOnTrigger");
+    a_pProperties->GetBoolValue(&m_bBlackOnTrigger, "BlackOnTrigger");
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         m_apPaths[i] = &lbl_80135554->GetPath(a_pProperties->m_pPairs[i].m_iUnk0);
         m_aiPoints[i] = m_aiStarts[i] = a_pProperties->m_pPairs[i].m_iUnk4;
@@ -76,7 +76,7 @@ void APropWalkTo::Tick(TFLOAT a_fDeltaTime)
                         // The end of its path.
                         m_abDone[i] = TTRUE;
                         m_apPlayers[i]->SetForced(4);
-                        ((APlayerBehaviour *)m_apPlayers[i]->GetBehaviour())->Unk7F166AFC(4);
+                        ((APlayerBehaviour *)m_apPlayers[i]->GetBehaviour())->SetForcedSchedule(4);
                         if (!m_apPlayers[i]->m_pEntry)
                             m_apPlayers[i]->GetPathfinding()->m_pNavigator->ClearGoal(TTRUE);
                         iNumDone++;
@@ -158,7 +158,7 @@ AWaypointDataPoint *APropWalkTo::GetNextPoint(TINT a_iCharacter, TINT a_iPoint, 
 void APropWalkTo::FindPlayers()
 {
     for (TINT i = 0; i < m_iNumCharacters; i++)
-        m_apPlayers[i] = lbl_8013558C->Unk7F10E378(m_aiCharacters[i]);
+        m_apPlayers[i] = lbl_8013558C->FindCharacter(m_aiCharacters[i]);
 }
 
 void APropWalkTo::Finish()

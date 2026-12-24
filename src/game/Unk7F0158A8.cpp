@@ -81,14 +81,14 @@ void SetMasterVolume(TINT a_iUnk)
 // The volumes of the options menu: the music's...
 void SetMusicVolume(TFLOAT a_fVolume)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8128(a_fVolume);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetMusicVolume(a_fVolume);
     ASoundManager::GetSingleton()->SetCategoryVolume(2, a_fVolume, 0.0f);
 }
 
 // ...the effects'...
 void SetEffectsVolume(TFLOAT a_fVolume)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8118(a_fVolume);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetEffectsVolume(a_fVolume);
     ASoundManager::GetSingleton()->SetCategoryVolume(3, a_fVolume, 0.0f);
     ASoundManager::GetSingleton()->SetCategoryVolume(0, a_fVolume, 0.0f);
 }
@@ -96,7 +96,7 @@ void SetEffectsVolume(TFLOAT a_fVolume)
 // ...and the speech's.
 void SetSpeechVolume(TFLOAT a_fVolume)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8120(a_fVolume);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetSpeechVolume(a_fVolume);
     ASoundManager::GetSingleton()->SetCategoryVolume(4, a_fVolume, 0.0f);
     ASimpleVOManager::ms_pSingleton->SetVolume(a_fVolume);
 }
@@ -211,7 +211,7 @@ void SetSpeakerMode(TINT a_iMode)
         pManager->SetSpeakerMode(4);
         break;
     }
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8130(a_iMode);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetSpeakerMode(a_iMode);
 }
 
 TINT GetSpeakerMode()

@@ -58,7 +58,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
         m_uiZoneFlags |= FLAG_HasRespawnPoint;
     }
     TBOOL bActive = TTRUE;
-    a_pProperties->Unk7F0C8EF8(&bActive, "Active");
+    a_pProperties->GetBoolValue(&bActive, "Active");
     SetActive(bActive);
     a_pProperties->GetValue(&m_szLevelCompleteDependency, "LevelCompleteDependency");
     a_pProperties->GetValue(&m_szLevelEndDependency, "LevelEndDependency");
@@ -161,7 +161,7 @@ void APropDeathZone::UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime)
         a_pVictim->m_eState = Victim::STATE_Respawned;
         TVector4 vPosition = a_pVictim->m_pPlayer->m_vRespawnPoint;
         if (a_pVictim->m_pPlayer->m_iUnk120) {
-            APlayerEntity *pMain = lbl_8013558C->Unk7F10E2B8(lbl_8013558C->m_iUnk50)->m_pPlayer;
+            APlayerEntity *pMain = lbl_8013558C->GetPlayerAt(lbl_8013558C->m_iUnk50)->m_pPlayer;
             if (pMain != a_pVictim->m_pPlayer && !lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(vPosition) &&
                 a_pVictim->m_pPlayer->TeleportTo(pMain, 0))
                 return;

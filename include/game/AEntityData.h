@@ -35,10 +35,10 @@ public:
     void Unload();
     // The type with this name; a path's folders are left out.
     Entry *Find(const TCHAR *a_szName);
-    TTRB *Unk7F0C4FF8(const TCHAR *a_szName);
+    TTRB *GetEntityData(const TCHAR *a_szName);
     TTRB *GetFXBreakpointData(const TCHAR *a_szName);
     TTRB *GetPoseMapData(const TCHAR *a_szName);
-    TTRB *Unk7F0C5064(const TCHAR *a_szName);
+    TTRB *GetPoseData(const TCHAR *a_szName);
     TTRB *GetStateData(const TCHAR *a_szName);
 
     static TTRB *LoadFile(const TCHAR *a_szName);

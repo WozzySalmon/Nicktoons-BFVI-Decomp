@@ -95,7 +95,7 @@ TUnk7F05023C::~TUnk7F05023C()
     FreeData();
 }
 
-void TUnk7F05023C::Unk7F05030C()
+void TUnk7F05023C::Destroy()
 {
     m_pUnk94->Unload();
     delete m_pUnk94;
@@ -117,11 +117,11 @@ void TUnk7F05023C::FreeData()
     m_pData = TNULL;
 }
 
-void fn_7F05043C(TINT a_iId) __asm__("fn_7F05043C");
-void fn_7F050AAC(TINT a_iId) __asm__("fn_7F050AAC");
+void EnterMenuState(TINT a_iId) ;
+void EnterParentMenuState(TINT a_iId) ;
 
 // Enters the state with the number a_iId.
-void fn_7F05043C(TINT a_iId)
+void EnterMenuState(TINT a_iId)
 {
     ABaseMenuState *pState = TNULL;
     switch (a_iId) {
@@ -254,11 +254,11 @@ void fn_7F05043C(TINT a_iId)
         pState = new (g_apPoolBlocks[0]) ABonusLevelObjectiveMenuState();
         break;
     }
-    pState->Unk7F050CE4(a_iId);
+    pState->Enter(a_iId);
 }
 
 // Enters the state that a_iId's state goes back to.
-void fn_7F050AAC(TINT a_iId)
+void EnterParentMenuState(TINT a_iId)
 {
     TINT iParent = -1;
     switch (a_iId) {
@@ -435,10 +435,10 @@ void fn_7F050AAC(TINT a_iId)
         iParent = 0;
         break;
     }
-    fn_7F05043C(iParent);
+    EnterMenuState(iParent);
 }
 
-void ABaseMenuState::Unk7F050CE4(TINT a_iUnk)
+void ABaseMenuState::Enter(TINT a_iUnk)
 {
     m_iUnk15C8 = a_iUnk;
     AGameStateController::ms_pSingleton->PushState(this);
@@ -455,76 +455,76 @@ void TUnk7F05023C::Unk7F050D20(TINT a_iUnk4)
     m_oUnk04.m_iUnk4 = a_iUnk4;
 }
 
-void TUnk7F05023C::Unk7F050D28()
+void TUnk7F05023C::ShowType1()
 {
     m_bShown = TTRUE;
     m_iUnk98 = 1;
     m_pUnk94->m_bShown = 1;
 }
 
-void TUnk7F05023C::Unk7F050D40()
+void TUnk7F05023C::HideType1()
 {
     m_bShown = TFALSE;
     m_iUnk98 = 0;
     m_pUnk94->m_bShown = 0;
 }
 
-void TUnk7F05023C::Unk7F050D58()
+void TUnk7F05023C::ShowType2()
 {
     m_bShown = TTRUE;
     m_pUnk94->m_bShown = 1;
 }
 
-void TUnk7F05023C::Unk7F050D6C()
+void TUnk7F05023C::HideType2()
 {
     m_bShown = TFALSE;
     m_pUnk94->m_bShown = 0;
 }
 
-void TUnk7F05023C::Unk7F050D80()
+void TUnk7F05023C::ShowMovie()
 {
     if (!lbl_801350A8->IsMoviePlaying())
         lbl_801350A8->PlayMovie("Test", 11, 0.0f, 0);
     m_bShown = TTRUE;
 }
 
-void TUnk7F05023C::Unk7F050E08()
+void TUnk7F05023C::HideMovie()
 {
     lbl_801350A8->StopMovie();
     m_bShown = TFALSE;
 }
 
-void TUnk7F05023C::Unk7F050E54()
+void TUnk7F05023C::Hide()
 {
     switch (m_iType) {
     case Type_Unk1:
-        Unk7F050D40();
+        HideType1();
         break;
     case Type_Unk2:
-        Unk7F050D6C();
+        HideType2();
         break;
     case Type_Movie:
-        Unk7F050E08();
+        HideMovie();
         break;
     }
 }
 
-void TUnk7F05023C::Unk7F050EAC()
+void TUnk7F05023C::Show()
 {
     switch (m_iType) {
     case Type_Unk1:
-        Unk7F050D28();
+        ShowType1();
         break;
     case Type_Unk2:
-        Unk7F050D58();
+        ShowType2();
         break;
     case Type_Movie:
-        Unk7F050D80();
+        ShowMovie();
         break;
     }
 }
 
-void TUnk7F05023C::Unk7F050F04()
+void TUnk7F05023C::Create()
 {
     TUnk7F05023CData *pData = m_pData;
     TFLOAT fWidth;
@@ -544,7 +544,7 @@ void TUnk7F05023C::Unk7F05100C()
 }
 
 // Shows what goes behind the state with the number a_iState.
-void TUnk7F05023C::Unk7F051010(TINT a_iState)
+void TUnk7F05023C::ShowForState(TINT a_iState)
 {
     TINT iType;
     switch (a_iState) {
@@ -617,19 +617,19 @@ void TUnk7F05023C::Unk7F051010(TINT a_iState)
         iType = Type_None;
         break;
     }
-    Unk7F0510CC(iType);
+    SetType(iType);
 }
 
-void TUnk7F05023C::Unk7F0510CC(TINT a_iType)
+void TUnk7F05023C::SetType(TINT a_iType)
 {
     if (m_iType != a_iType || !m_bShown) {
-        Unk7F050E54();
+        Hide();
         m_iType = a_iType;
-        Unk7F050EAC();
+        Show();
     }
 }
 
-void TUnk7F05023C::Unk7F051124(TFLOAT a_fDeltaTime)
+void TUnk7F05023C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk94 != TNULL)
         m_pUnk94->Update(a_fDeltaTime);

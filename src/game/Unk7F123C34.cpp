@@ -25,7 +25,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
-TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
+TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
 extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
@@ -112,29 +112,29 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     TBOOL bValue;
-    m_pMat->Unk7F1670D8();
+    m_pMat->FindAnimations();
     a_pProperties->GetValue(&m_fSpeed, "Speed");
     a_pProperties->GetValue(&m_fDistance, "Distance");
     a_pProperties->GetValue(&m_fAccelDown, "AccelDown");
     a_pProperties->GetValue(&m_fAccelUp, "AccelUp");
-    a_pProperties->Unk7F0C8EF8(&bValue, "Linear");
+    a_pProperties->GetBoolValue(&bValue, "Linear");
     SetPlatformFlag(PLATFORMFLAG_Linear, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "Continuous");
+    a_pProperties->GetBoolValue(&bValue, "Continuous");
     SetPlatformFlag(PLATFORMFLAG_Continuous, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "Reset");
+    a_pProperties->GetBoolValue(&bValue, "Reset");
     SetPlatformFlag(PLATFORMFLAG_Reset, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "Reverse");
+    a_pProperties->GetBoolValue(&bValue, "Reverse");
     SetPlatformFlag(PLATFORMFLAG_Reverse, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "RotateYOnly");
+    a_pProperties->GetBoolValue(&bValue, "RotateYOnly");
     SetPlatformFlag(PLATFORMFLAG_RotateYOnly, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "LockAllAxis");
+    a_pProperties->GetBoolValue(&bValue, "LockAllAxis");
     SetPlatformFlag(PLATFORMFLAG_LockAllAxis, bValue);
     bValue = TTRUE;
-    a_pProperties->Unk7F0C8EF8(&bValue, "LinearSpeed");
+    a_pProperties->GetBoolValue(&bValue, "LinearSpeed");
     SetPlatformFlag(PLATFORMFLAG_LinearSpeed, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "DamageOnTouch");
+    a_pProperties->GetBoolValue(&bValue, "DamageOnTouch");
     SetPlatformFlag(PLATFORMFLAG_DamageOnTouch, bValue);
-    a_pProperties->Unk7F0C8EF8(&bValue, "UnbalancePlayers");
+    a_pProperties->GetBoolValue(&bValue, "UnbalancePlayers");
     SetPlatformFlag(PLATFORMFLAG_UnbalancePlayers, bValue);
     a_pProperties->GetValue(&m_iHitPoints, "HitPoints");
     if (m_iHitPoints == -1)
@@ -142,15 +142,15 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_fDamageRadius, "DamageRadius");
     a_pProperties->GetValue(&m_iDamage, "Damage");
     a_pProperties->GetValue(&m_iRecoil, "Recoil");
-    a_pProperties->Unk7F0C8EF8(&bValue, "PlayTouchAnimation");
+    a_pProperties->GetBoolValue(&bValue, "PlayTouchAnimation");
     if (bValue)
         m_iAnimTouch = CreateManualAnimation("anim_touch");
-    a_pProperties->Unk7F0C8EF8(&bValue, "Oscillation");
+    a_pProperties->GetBoolValue(&bValue, "Oscillation");
     if (bValue == TTRUE) {
         m_oOscillator.Start(m_fAccelDown, m_fAccelUp, m_fDistance, 0.0f);
         m_oOscillator.SetFlag(APlatformOscillator::FLAG_Bob);
     }
-    a_pProperties->Unk7F0C8EF8(&bValue, "BobOnEnd");
+    a_pProperties->GetBoolValue(&bValue, "BobOnEnd");
     if (bValue == TTRUE) {
         m_oOscillator.SetFlag(APlatformOscillator::FLAG_BobOnEnd);
         a_pProperties->GetValue(&m_fDampening, "DampeningSpeed");
@@ -205,7 +205,7 @@ void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             // y points down: it stands on the platform.
             if (-pTouch->m_vNormal.y > g_fGroundCos) {
                 if ((m_uiPlatformFlags & PLATFORMFLAG_Mat) && TStringManager::String8CompareNoCase(pTouch->m_szGroup, "mat") == 0)
-                    m_pMat->Unk7F167114(a_pCaller);
+                    m_pMat->AddEntity(a_pCaller);
                 if (m_iAnimTouch >= 0 && !GetPlayingManualAnimation() && m_fTouchTimer <= 0.0f)
                     m_pAnimation = AddManualAnimation(m_iAnimTouch, 0.0f, 0.15f, 1.0f, 1.0f);
                 if (HasPlatformFlag(PLATFORMFLAG_UnbalancePlayers))
@@ -248,7 +248,7 @@ void APropPlatform::Shatter()
     const TFLOAT fGravity = 9.8f;
     TVector4 vVelocity = TVector4::VEC_ZERO;
     for (TINT i = 0; i < 10; i++) {
-        vVelocity = Fn7F141030(2, GetHalfSize().x + 5.0f, GetHalfSize().y + 7.0f, 4);
+        vVelocity = RandomVelocity(2, GetHalfSize().x + 5.0f, GetHalfSize().y + 7.0f, 4);
         AProjectileDebris *pDebris = (AProjectileDebris *)AProjectileManager::GetSingleton()->CreateProjectile(7);
         if (pDebris) {
             pDebris->Activate(this);

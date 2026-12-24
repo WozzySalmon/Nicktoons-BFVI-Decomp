@@ -108,7 +108,7 @@ void ASoundBreakpointComponent::Update()
     for (TINT i = 0; i < m_pTable->m_iNumEntries; i++) {
         if (m_pTable->m_pEntries[i].m_iSequence < 0)
             continue;
-        TAnimation *pAnimation = pAnimInterface->Unk7F0286CC(m_pTable->m_pEntries[i].m_iSequence);
+        TAnimation *pAnimation = pAnimInterface->GetAnimation(m_pTable->m_pEntries[i].m_iSequence);
         if (pAnimation) {
             for (TINT j = 0; j < m_pTable->m_pEntries[i].m_iNumBreakpoints; j++) {
                 UpdateTrackingSounds(i, j);
@@ -119,7 +119,7 @@ void ASoundBreakpointComponent::Update()
                     TFLOAT fEnd = fStart + fDeltaTime * pAnimation->GetSpeed();
                     if (fTime >= fStart && fTime <= fEnd) {
                         TMatrix44 oMatrix;
-                        m_pModel->Unk7F02688C(oMatrix);
+                        m_pModel->GetMatrix(oMatrix);
                         TINT iSurface = -1;
                         if (m_pTable->m_pEntries[i].m_pBreakpoints[j].m_bSurface)
                             iSurface = m_iSurface;
@@ -192,7 +192,7 @@ void ASoundBreakpointComponent::UpdateTrackingSounds(TINT a_iEntry, TINT a_iBrea
     TINT iVoice = m_oSounds.At(a_iIndex).m_iVoice;
     if (iVoice != -1 && m_pTable->m_pEntries[a_iEntry].m_pBreakpoints[a_iBreakpoint].m_bFollows == TTRUE) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        m_pModel->Unk7F02688C(oMatrix);
+        m_pModel->GetMatrix(oMatrix);
         TVector4 vPosition = TVector4::VEC_ZERO;
         oMatrix.GetTranslation(vPosition);
         SetSoundPosition(iVoice, vPosition, 0.0f);

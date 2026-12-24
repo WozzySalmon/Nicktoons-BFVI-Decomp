@@ -131,7 +131,7 @@ void APropCatapult::ProcessParams(AEntityParams *a_pParams)
     m_pAmmoModel->SetMatrix(TMatrix44::IDENTITY);
     const TCHAR *szExplosion;
     a_pParams->GetValue(&szExplosion, "ExplosionFX");
-    a_pParams->Unk7F0C8EF8(&m_bDestroyable, "DestroyableByEnemy");
+    a_pParams->GetBoolValue(&m_bDestroyable, "DestroyableByEnemy");
     if (TStringManager::String8Length(szExplosion) != 0) {
         m_oExplosionFX.Initialize(szExplosion);
         m_bHasExplosion = TTRUE;
@@ -165,7 +165,7 @@ void APropCatapult::PostCreate()
     }
     TMatrix44 oMatrix;
     pInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
-    m_pAmmoModel->Unk7F0268FC(oMatrix.GetTranslation());
+    m_pAmmoModel->SetPosition(oMatrix.GetTranslation());
     m_pAmmoModel->SetVisible(TFALSE);
     if (m_bOwnNodes)
         pInstance = GetModelComponent()->m_pModelInstance;
@@ -174,7 +174,7 @@ void APropCatapult::PostCreate()
     for (TINT k = 0; k < NUM_AMMO; k++) {
         m_apModels[k]->SetVisible(TTRUE);
         pInstance->GetBoneMatrix(m_aiNodes[k], &oMatrix);
-        m_apModels[k]->Unk7F0268FC(oMatrix.GetTranslation());
+        m_apModels[k]->SetPosition(oMatrix.GetTranslation());
     }
     InitAmmo();
     GetCollisionObject()->m_uiFlags80 &= ~ACollisionObject::FLAG_ORIENTED;
@@ -208,7 +208,7 @@ void APropCatapult::Tick(TFLOAT a_fDeltaTime)
 void APropCatapult::SetPosition(const TVector4 &a_rcPosition)
 {
     AProp::SetPosition(a_rcPosition);
-    m_pBaseModel->Unk7F0268FC(a_rcPosition);
+    m_pBaseModel->SetPosition(a_rcPosition);
 }
 
 void APropCatapult::SetVisible(TBOOL a_bVisible)
@@ -292,7 +292,7 @@ void APropCatapult::UpdateAmmo(TFLOAT a_fDeltaTime)
     }
     if (m_pUser) {
         GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
-        m_pAmmoModel->Unk7F0268FC(oMatrix.GetTranslation());
+        m_pAmmoModel->SetPosition(oMatrix.GetTranslation());
     }
 }
 
@@ -490,11 +490,11 @@ void APropCatapult::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (!m_pIcon) {
-            m_pIcon = TUnk80135250::ms_pSingleton->Unk7F07A63C(0);
+            m_pIcon = TUnk80135250::ms_pSingleton->AddPicture(0);
             m_pIcon->m_pOwner = this;
         }
     } else if (m_pIcon) {
-        TUnk80135250::ms_pSingleton->Unk7F07A6D0(m_pIcon);
+        TUnk80135250::ms_pSingleton->RemovePicture(m_pIcon);
         m_pIcon = TNULL;
     }
 }

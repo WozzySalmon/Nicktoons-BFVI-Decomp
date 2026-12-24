@@ -11,7 +11,7 @@ ASandMonsterBehaviour::~ASandMonsterBehaviour() {}
 
 ABaseEntity *ASandMonsterBehaviour::SelectEnemy()
 {
-    ABaseEntity *pEnemy = ((ASandMonster *)m_pOwner)->Unk7F0D92B8();
+    ABaseEntity *pEnemy = ((ASandMonster *)m_pOwner)->GetBreathVictim();
     if (!pEnemy)
         pEnemy = AEnemyBehaviour::SelectEnemy();
     return pEnemy;
@@ -78,7 +78,7 @@ TFLOAT ASandMonsterBehaviour::GetAttackRangeOptimal()
 void ASandMonsterBehaviour::SelectSchedule()
 {
     if (CanChooseSchedule()) {
-        if (((ASandMonster *)m_pOwner)->Unk7F0D920C())
+        if (((ASandMonster *)m_pOwner)->CheckAttackFailed())
             GetEnemyOwner()->GetSchedule()->StartSchedule(BASESCHEDULE_Patrol);
         else
             AEnemyBehaviour::SelectSchedule();
@@ -88,9 +88,9 @@ void ASandMonsterBehaviour::SelectSchedule()
 TINT ASandMonsterBehaviour::GetAttackTypeForRanges(TINT a_iRanges)
 {
     ASandMonster *pOwner = (ASandMonster *)m_pOwner;
-    if (pOwner->Unk7F0D9234())
+    if (pOwner->HasVictim())
         return 0;
-    if (pOwner->Unk7F0D9268())
+    if (pOwner->IsBreathOver())
         return 1;
     return -1;
 }
@@ -99,8 +99,8 @@ void ASandMonsterBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
     if (a_eSchedule == BASESCHEDULE_Attack && m_iAttackType == 1 && a_iResult == 1) {
         ASandMonster *pOwner = (ASandMonster *)m_pOwner;
-        if (!pOwner->Unk7F0D9268())
-            pOwner->Unk7F0D9294();
+        if (!pOwner->IsBreathOver())
+            pOwner->StopBreath();
     }
     AEnemyBehaviour::OnScheduleFinished(a_eSchedule, a_iResult);
 }

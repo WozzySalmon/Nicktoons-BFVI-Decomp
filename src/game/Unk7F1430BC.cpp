@@ -29,7 +29,7 @@ APropHunting::~APropHunting()
 void APropHunting::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8EF8(&m_bCodedAnimation, "CodedAnimation");
+    a_pProperties->GetBoolValue(&m_bCodedAnimation, "CodedAnimation");
     m_bCodedAnimation = TTRUE;
     if (!m_bCodedAnimation) {
         m_iAnimIdle = CreateManualAnimation("anim_idle");
@@ -60,9 +60,9 @@ void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
     TINT iType = a_rcPacket.m_iUnk0;
     if (iType == 8 || iType == 9) {
         Hit(a_pCaller, a_rcPacket);
-        Unk7F0C2360();
+        DeleteLevelEvent();
     } else if (HasUnlockEvent()) {
-        Unk7F0C22DC();
+        DoLevelEvent();
     } else if (iType == 5 || iType == 7) {
         Hit(a_pCaller, a_rcPacket);
     }

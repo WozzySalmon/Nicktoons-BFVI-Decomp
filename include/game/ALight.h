@@ -27,7 +27,7 @@ public:
     TUnk7F144F04();
     ~TUnk7F144F04();
 
-    void Unk7F14500C(TFLOAT a_fDelta);
+    void UpdateNextLight(TFLOAT a_fDelta);
     void AddLight(ALight *a_pLight);
     ALightNode *AllocNode();
     void FreeNode(ALightNode *a_pNode);

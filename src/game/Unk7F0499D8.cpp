@@ -20,8 +20,8 @@ extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C");
 extern TINT lbl_801351B4 __asm__("lbl_801351B4"); // the menus' music
 extern const TINT lbl_80136A78 __asm__("lbl_80136A78"); // the usual one
 
-void fn_7F044EB0() __asm__("fn_7F044EB0");
-void fn_7F045014() __asm__("fn_7F045014");
+void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
+void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 
 TDEFINE_CLASS(ACreditsMenuState, ABaseMenuState, 0x10000, 4);
 
@@ -125,7 +125,7 @@ void ACreditsMenuState::OnInsertion()
     m_aLines[m_iLine].GetDimensions(m_fWidth, m_fHeight);
 
     lbl_801351B4 = 25;
-    fn_7F045014();
+    PlayMenuMusic();
     ABaseMenuState::OnInsertion();
     lbl_80135098->SetContext(6);
     m_oUnk2C.RemoveSelf();
@@ -134,18 +134,18 @@ void ACreditsMenuState::OnInsertion()
 void ACreditsMenuState::OnRemoval()
 {
     lbl_801351B4 = lbl_80136A78;
-    fn_7F044EB0();
+    HideBackgroundPicture();
     if (m_bEndOfGame == TTRUE) {
         TUnk7F086C1C *pLevels = lbl_801352C8;
         pLevels->SetLevelDone(TString8("A3L3"));
         pLevels->SaveLevel(12, TNULL, 0, 1);
         pLevels->SaveLevel(12, g_oTheApp.m_pUnk2C, 0, 1);
     }
-    Unk7F044DEC();
+    GoBack();
     ABaseMenuState::OnRemoval();
     if (m_bEndOfGame == TTRUE) {
         AEndOfGameState *pState = new (g_apPoolBlocks[0]) AEndOfGameState();
-        pState->Unk7F050CE4(5);
+        pState->Enter(5);
     }
 }
 

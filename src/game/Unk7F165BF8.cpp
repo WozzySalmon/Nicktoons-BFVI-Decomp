@@ -23,7 +23,7 @@ extern TUnk80135580 *lbl_80135580;
 
 // game/Unk7F14A068.cpp
 TINT fn_7F14A768(ABaseEntity *a_pEntity);
-TFLOAT fn_7F14A924(const TVector4 &a_rcPosition);
+TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition);
 
 // The data of the packets 5 to 7: a hit.
 struct TUnk7F1660A8Hit {
@@ -66,7 +66,7 @@ void APlayerBehaviour::ResetComponent()
     m_pSchedule = GetPlayer()->GetSchedule();
     TUnk7F14A068 *pTeleport = &m_oTeleport;
     if (pTeleport->m_bActive)
-        pTeleport->Unk7F14A220();
+        pTeleport->EndSearch();
     AAIBehaviour::ResetComponent();
 }
 
@@ -88,7 +88,7 @@ void APlayerBehaviour::UpdateEnvironment()
         return;
     }
 
-    APlayerEntity *pPlayer = lbl_8013558C->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+    APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
     if (pPlayer == TNULL) {
         m_uiUnk10 &= ~1;
         return;
@@ -113,11 +113,11 @@ void APlayerBehaviour::UpdateEnvironment()
         m_uiUnk10 &= ~1;
 }
 
-TBOOL APlayerBehaviour::Unk7F165F00()
+TBOOL APlayerBehaviour::TryTeleport()
 {
     TUnk7F14A068 *pTeleport = &m_oTeleport;
     if (pTeleport->m_bActive) {
-        if (pTeleport->Unk7F14A23C())
+        if (pTeleport->UpdateSearch())
             m_pSchedule->StartSchedule(BASESCHEDULE_Idle);
         else if (pTeleport->m_bFound)
             GetPlayer()->Teleport(m_oTeleport.m_vPosition);
@@ -131,20 +131,20 @@ TBOOL APlayerBehaviour::Unk7F165F00()
     return fn_7F14A768(GetPlayer()) == 1;
 }
 
-TBOOL APlayerBehaviour::Unk7F165FE4()
+TBOOL APlayerBehaviour::StartTeleportSearch()
 {
     if (AAINetwork::IsSingletonCreated()) {
         m_fTeleportTimer = lbl_80135580->m_fUnkEC;
-        APlayerEntity *pPlayer = lbl_8013558C->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+        APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         if (pPlayer != TNULL) {
-            m_oTeleport.Unk7F14A0F8(pPlayer->GetPosition(), 100, fn_7F14A924(pPlayer->GetPosition()), pPlayer, GetPlayer());
+            m_oTeleport.StartSearch(pPlayer->GetPosition(), 100, GetTeleportSearchRange(pPlayer->GetPosition()), pPlayer, GetPlayer());
             return TTRUE;
         }
     }
     return TFALSE;
 }
 
-TFLOAT APlayerBehaviour::Unk7F16609C()
+TFLOAT APlayerBehaviour::GetTeleportViewDistance()
 {
     return lbl_80135580->m_fUnkE8;
 }
@@ -164,7 +164,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
             GetPlayer()->SetTrapped(0);
         } else {
             GetPlayer()->SetTrapped(0);
-            if (GetPlayer()->Unk86() && a_rPacket.m_iUnk0 == 6 && Unk7F166EC8(a_pEntity)) {
+            if (GetPlayer()->Unk86() && a_rPacket.m_iUnk0 == 6 && CanFight(a_pEntity)) {
                 FaceEntity(a_pEntity, TTRUE);
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
@@ -219,7 +219,7 @@ void APlayerBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
 {
     AAIBehaviour::JustBeenAttacked(a_pAttacker);
     if (a_pAttacker->IsFlagged(0x20)) {
-        if (Unk7F166EC8(a_pAttacker))
+        if (CanFight(a_pAttacker))
             m_eAttacker = ATTACKER_Other;
         else
             m_eAttacker = ATTACKER_Monster;
@@ -227,23 +227,23 @@ void APlayerBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
     }
 }
 
-TBOOL APlayerBehaviour::Unk7F1665A4(TVector4 &a_rvPosition, APlayerEntity *a_pPlayer)
+TBOOL APlayerBehaviour::GetFollowPoint(TVector4 &a_rvPosition, APlayerEntity *a_pPlayer)
 {
     if (a_pPlayer == TNULL)
-        a_pPlayer = lbl_8013558C->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+        a_pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
     if (a_pPlayer == TNULL)
         return TFALSE;
 
     GetAttackPoint(a_pPlayer, &m_vFollowedPosition, 4.5f);
-    a_rvPosition = lbl_8013558C->Unk7F10EA28(a_pPlayer, GetPlayer());
+    a_rvPosition = lbl_8013558C->GetFollowPosition(a_pPlayer, GetPlayer());
     return !TVector4::VEC_ZERO.IsEqual(a_rvPosition);
 }
 
-TBOOL APlayerBehaviour::Unk7F16667C()
+TBOOL APlayerBehaviour::HasClosePlayerMoved()
 {
     TVector4 vPosition = GetEntity()->GetPosition();
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->Unk7F10E480(apPlayers);
+    lbl_8013558C->GetCharacters(apPlayers);
 
     APlayerEntity *pClosest = TNULL;
     TBOOL bNear = TFALSE;
@@ -287,11 +287,11 @@ void APlayerBehaviour::SelectSchedule()
     }
     if (GetPlayer()->m_bMoved || lbl_80135134->m_iUnk04 == 1)
         return;
-    if (Unk7F166B04() || Unk7F166D5C() || Unk7F165F00())
+    if (TryForcedSchedule() || TryHint() || TryTeleport())
         return;
     if (m_fScheduleTimer > 0.0f)
         return;
-    if (GetPlayer()->Unk7F1088E4())
+    if (GetPlayer()->IsPlayedOrFloating())
         return;
 
     TINT eSchedule = BASESCHEDULE_Idle;
@@ -302,9 +302,9 @@ void APlayerBehaviour::SelectSchedule()
         SetSelectedEnemy(m_pAttacker);
         if (m_eAttacker == ATTACKER_Monster)
             eSchedule = BASESCHEDULE_Flee;
-        else if (GetPlayer()->Unk85() == 1 && Unk7F166EC8(m_pAttacker) && Unk7F166E88(m_pAttacker->GetPosition()))
+        else if (GetPlayer()->Unk85() == 1 && CanFight(m_pAttacker) && IsNear(m_pAttacker->GetPosition()))
             eSchedule = BASESCHEDULE_Attack;
-        else if (Unk7F16667C() == TTRUE)
+        else if (HasClosePlayerMoved() == TTRUE)
             eSchedule = BASESCHEDULE_GotoLeader;
     } else {
         if (IsUnk10Flagged(1))
@@ -328,12 +328,12 @@ void APlayerBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
     AAIBehaviour::OnScheduleFinished(a_eSchedule, a_iResult);
 }
 
-void APlayerBehaviour::Unk7F166AFC(TINT a_eForced)
+void APlayerBehaviour::SetForcedSchedule(TINT a_eForced)
 {
     m_eForced = a_eForced;
 }
 
-TBOOL APlayerBehaviour::Unk7F166B04()
+TBOOL APlayerBehaviour::TryForcedSchedule()
 {
     switch (m_eForced) {
     case 0:
@@ -362,23 +362,23 @@ APlayerEntity *APlayerBehaviour::GetPlayer()
     return (APlayerEntity *)m_pOwner;
 }
 
-void APlayerBehaviour::Unk7F166C30(TVector4 &a_rvPosition, TVector4 &a_rvFacing)
+void APlayerBehaviour::GetHintPlace(TVector4 &a_rvPosition, TVector4 &a_rvFacing)
 {
     a_rvPosition = m_vHintPosition;
     a_rvFacing = m_vHintFacing;
 }
 
-void APlayerBehaviour::Unk7F166C7C(const TVector4 &a_rcPosition, const TVector4 &a_rcFacing)
+void APlayerBehaviour::SetHintPlace(const TVector4 &a_rcPosition, const TVector4 &a_rcFacing)
 {
     m_vHintFacing = a_rcFacing;
     m_vHintPosition = a_rcPosition;
 }
 
-TBOOL APlayerBehaviour::Unk7F166CC8(AAIHint *a_pHint)
+TBOOL APlayerBehaviour::CanUseHint(AAIHint *a_pHint)
 {
     // The same flag twice, as in the original.
     if (a_pHint->IsFlagged(AAIHint::Flag_Condition1) || a_pHint->IsFlagged(AAIHint::Flag_Condition1)) {
-        APlayerEntity *pPlayer = lbl_8013558C->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+        APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         if (pPlayer == TNULL)
             return TFALSE;
         if (pPlayer->m_pHint != a_pHint)
@@ -387,13 +387,13 @@ TBOOL APlayerBehaviour::Unk7F166CC8(AAIHint *a_pHint)
     return TTRUE;
 }
 
-TBOOL APlayerBehaviour::Unk7F166D5C()
+TBOOL APlayerBehaviour::TryHint()
 {
     AAIHint *pHint = ((ACharEntity *)m_pOwner)->m_pHint;
     if (pHint != TNULL && (pHint->m_uiFlags & AAIHint::Flag_Affects0)) {
-        if (!Unk7F166CC8(pHint))
+        if (!CanUseHint(pHint))
             return TFALSE;
-        Unk7F166C7C(pHint->GetPosition(), pHint->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
+        SetHintPlace(pHint->GetPosition(), pHint->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
         m_pHint = pHint;
         m_pSchedule->StartSchedule(0x14);
         return TTRUE;
@@ -422,30 +422,30 @@ TFLOAT APlayerBehaviour::GetAttackRangeOptimal()
     return 0.8f;
 }
 
-TBOOL APlayerBehaviour::Unk7F166E50(const TVector4 &a_rcPosition, TINT a_iAttackType)
+TBOOL APlayerBehaviour::IsInAttackRange(const TVector4 &a_rcPosition, TINT a_iAttackType)
 {
     if (a_iAttackType != 0)
         return TFALSE;
     return WithinAttackRange(a_rcPosition, 0);
 }
 
-TBOOL APlayerBehaviour::Unk7F166E88(const TVector4 &a_rcPosition)
+TBOOL APlayerBehaviour::IsNear(const TVector4 &a_rcPosition)
 {
     return TVector4::DistanceSq(GetEntity()->GetPosition(), a_rcPosition) <= 3.5f * 3.5f;
 }
 
-TBOOL APlayerBehaviour::Unk7F166EC8(ABaseEntity *a_pEntity)
+TBOOL APlayerBehaviour::CanFight(ABaseEntity *a_pEntity)
 {
     if (a_pEntity == TNULL)
         return TFALSE;
     return !a_pEntity->IsA(&ARockMonster::ms_oClass) && !a_pEntity->IsA(&ASandMonster::ms_oClass);
 }
 
-TBOOL APlayerBehaviour::Unk7F166F64()
+TBOOL APlayerBehaviour::IsSelectedEnemyInRange()
 {
     if (m_pSelectedEnemy == TNULL)
         return TFALSE;
-    return Unk7F166E50(m_pSelectedEnemy->GetPosition(), 0);
+    return IsInAttackRange(m_pSelectedEnemy->GetPosition(), 0);
 }
 
 TUINT32 APlayerBehaviour::IsEnabled() const

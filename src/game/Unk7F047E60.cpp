@@ -75,7 +75,7 @@ void AChoosePlayersState::OnRemoval()
         lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

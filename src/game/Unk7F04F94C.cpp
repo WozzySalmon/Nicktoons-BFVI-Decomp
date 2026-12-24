@@ -62,10 +62,10 @@ void AInGameQuitState::OnRemoval()
         return;
     }
     case 1:
-        Unk7F044DEC();
+        GoBack();
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

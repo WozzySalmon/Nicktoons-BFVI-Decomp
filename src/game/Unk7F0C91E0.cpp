@@ -10,7 +10,7 @@ AGndMotorManager::AGndMotorManager()
 
 AGndMotorManager::~AGndMotorManager()
 {
-    m_oMotors.Unk7F05EC1C();
+    m_oMotors.RemoveAll();
 }
 
 void AGndMotorManager::Add(AGndMotorComponent *a_pMotor)

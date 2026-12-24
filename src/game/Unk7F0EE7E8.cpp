@@ -206,7 +206,7 @@ void AVortexMonster::PostCreate()
     SetBBox(*GetData()->m_pHalfSize);
     TINT iStage = GetHealthStage();
     SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][m_iPoint]).m_pUnk08->m_vUnk30);
-    AEntityFactory::ms_pSingleton->Unk7F0C59E0(6, 2, TFALSE);
+    AEntityFactory::ms_pSingleton->AddEnemyCount(6, 2, TFALSE);
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_VortexOozeBall, 4);
     FindLookAts(m_iPath);
     m_fUnk68 = 20.0f;
@@ -255,9 +255,9 @@ void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
             GetState() != STATE_Vomit && GetState() != STATE_EndVomit) {
             m_fNoFlinchTime = 3.0f;
             SetState(STATE_Flinch);
-            ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.2f, 1.0f);
+            ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.2f, 1.0f);
         } else {
-            ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.05f, 0.5f);
+            ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.05f, 0.5f);
         }
     } else if (a_rcPacket.m_iUnk0 == 1) {
         if (!m_bActive) {
@@ -652,7 +652,7 @@ void AVortexMonster::UpdateMovement(TFLOAT a_fDeltaTime, TBOOL a_bVomiting)
 
 void AVortexMonster::ThrowBalls()
 {
-    TVector4 vPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E0E8(GetPosition(), TFALSE)->GetPosition();
+    TVector4 vPlayer = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetPosition(), TFALSE)->GetPosition();
     TMatrix44 oMatrix;
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iThrowNode, &oMatrix);
     TVector4 vStart = oMatrix.GetTranslation();
@@ -682,7 +682,7 @@ void AVortexMonster::ThrowBalls()
             pBall->Activate(this);
             pBall->m_uiProjectileFlags |= AGenericProjectile::FLAG_Collides | AGenericProjectile::FLAG_HasLifetime;
             pBall->SetTarget(vTarget);
-            pBall->Unk7F15BCAC(GetData()->m_fBallRadius);
+            pBall->SetRadius(GetData()->m_fBallRadius);
         }
     }
     for (TINT n = 0; n < MAX_BALLS; n++) {
@@ -807,7 +807,7 @@ void AVortexMonster::HitFists()
         AEntityIOPacket oPacket(7, &oMessage);
         pEntity->HandleEntityIO(this, oPacket);
     }
-    ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
+    ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
 }
 
 TVector4 AVortexMonster::GetBallTarget(const TVector4 &a_rcPlayer, TINT a_iBall)

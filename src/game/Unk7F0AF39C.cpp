@@ -351,13 +351,13 @@ void TUnk7F0AF39C::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeco
 void TUnk7F0AF39C::PushMenuState(ABaseMenuState *a_pState, TINT a_iValue)
 {
     g_oTheApp.SetPaused(TTRUE);
-    a_pState->Unk7F050CE4(a_iValue);
+    a_pState->Enter(a_iValue);
 }
 
 void TUnk7F0AF39C::ChangePlayer()
 {
-    TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(m_iPlayer);
-    APlayerEntity *pCharacter = TUnk8013558C::ms_pSingleton->Unk7F10E400(0);
+    TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(m_iPlayer);
+    APlayerEntity *pCharacter = TUnk8013558C::ms_pSingleton->GetCharacterAt(0);
     pPlayer->SetCharacter(pCharacter);
     pCharacter->SetPlayer(pPlayer, TFALSE);
     if (m_iPlayer == 0)
@@ -432,9 +432,9 @@ static inline void SnapPose(APlayerEntity *a_pCharacter) { a_pCharacter->GetPose
 void TUnk7F0AF39C::ResetPlayers()
 {
     for (TINT i = 0; i < GetNumPlayers(); i++) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::GetSingleton()->Unk7F10E2B8(i);
+        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::GetSingleton()->GetPlayerAt(i);
         Heal(pPlayer);
-        TUnk7F090D4C::GetSingleton()->Unk7F0912A0(pPlayer->GetCharacter());
+        TUnk7F090D4C::GetSingleton()->StopEffects(pPlayer->GetCharacter());
         pPlayer->GetCharacter()->StopMoving();
         SnapPose(pPlayer->GetCharacter());
         pPlayer->ResetPickups();

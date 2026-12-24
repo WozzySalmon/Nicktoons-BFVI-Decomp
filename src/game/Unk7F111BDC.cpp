@@ -309,7 +309,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
                             // He bounces off a wall.
                             SetState(STATE_SlideEnd);
                             GetMotor()->Launch(m_vSlideDirection * -GetData()->m_fCrashSpeed, m_fStateLength, GetData()->m_fCrashDrag, TFALSE);
-                            ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
+                            ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, GetData()->m_fCrashShake, GetData()->m_fCrashShakeTime);
                             return;
                         }
                     } else {

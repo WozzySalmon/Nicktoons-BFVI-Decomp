@@ -524,7 +524,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   slot just before a `TVector4`, with a small array 0x14 or 0x10 bytes after
   the vector, was one local struct `{ TINT; TVector4 (aligned 16); ...;
   corners[3] }` of which only the vector and the corners are used
-  (ACollisionModel::Unk7F07FC6C, the box test against a mesh). Unite's same
+  (ACollisionModel::CollideAABB, the box test against a mesh). Unite's same
   function, `Unk7F065F5C` in `game/Unk7F064A8C.cpp`, has a `DEADLOCAL` there
   that this explains. Before parking a gap, check whether a struct the file
   already has fits over it.
@@ -533,7 +533,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 
 - **A braced list cleared with `memset` although all members are given:** the
   element is a struct, not an array of floats: a C++ struct's own name counts
-  as a member, so the list looks incomplete (`ACollisionObject::Unk7F085BBC`). The
+  as a member, so the list looks incomplete (`ACollisionObject::UpdateBounds`). The
   list goes through a copy when its values come through a pointer.
 
 - **Order of the slots of one statement's temporaries:** they are free again

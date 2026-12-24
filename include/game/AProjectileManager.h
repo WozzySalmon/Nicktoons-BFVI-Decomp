@@ -61,9 +61,9 @@ public:
     virtual ~AProjectileManager();
 
     // Starts loading the data file.
-    void Unk7F15DEC8(const TCHAR *a_szFileName);
+    void StartLoading(const TCHAR *a_szFileName);
     // TTRUE once the data file is loaded.
-    TBOOL Unk7F15DF3C();
+    TBOOL UpdateLoading();
     void DeletePools();
     // Makes the pool of a_eType, if it has none yet.
     void InitPool(TINT a_eType, TUINT a_uiSize);

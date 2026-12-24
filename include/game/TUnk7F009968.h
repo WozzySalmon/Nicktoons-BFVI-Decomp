@@ -28,15 +28,15 @@ public:
     // The same as the constructor.
     void Create(TINT a_iCapacity, TInputDevice *a_pDevice);
     // Adds a button.
-    void Unk7F009A88(TINT a_iDoodad);
+    void AddButton(TINT a_iDoodad);
     // Whether that button has just been pressed.
-    TBOOL Unk7F009C40(TINT a_iDoodad);
+    TBOOL IsButtonPressed(TINT a_iDoodad);
     // Reads the device and sets the state of each button.
     void Update();
     // Whether that button is held.
-    TBOOL Unk7F009C90(TINT a_iDoodad);
+    TBOOL IsButtonHeld(TINT a_iDoodad);
     // Whether that button has just been released.
-    TBOOL Unk7F009CE0(TINT a_iDoodad);
+    TBOOL IsButtonReleased(TINT a_iDoodad);
 
     Entry *m_pEntries;       // 0x0
     TINT m_iCount;           // 0x4

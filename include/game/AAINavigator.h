@@ -76,7 +76,7 @@ public:
     TINT GetMoveType() const TSTRIPPED;
     TBOOL IsOtherPathValid() const TSTRIPPED;
     // Makes both paths invalid.
-    void Unk7F147628();
+    void InvalidatePaths();
 
 private:
     void SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, const TVector4 *a_pFacing);

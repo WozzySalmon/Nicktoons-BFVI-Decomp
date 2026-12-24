@@ -70,7 +70,7 @@ public:
     virtual void AddedNewEnemy(Enemy *a_pEnemy);
     virtual TBOOL GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, TFLOAT a_fGroundDistance);
 
-    virtual void Unk7F0D0E74(ABaseEntity *a_pEnemy, TBOOL a_bUnk);
+    virtual void ChangeSelectedEnemy(ABaseEntity *a_pEnemy, TBOOL a_bUnk);
     // How enemies are chosen: 1 and 2 in a squad with a leader, 3 only the
     // ones no other enemy has.
     virtual TINT GetSelectEnemyType();
@@ -96,22 +96,22 @@ public:
     static void PauseForCutscene(TBOOL a_bPause);
 
     void UpdateEnemyList(TFLOAT a_fDeltaTime);
-    void Unk7F0CFABC();
+    void ChooseLeader();
     void BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     TBOOL Unk7F0CFFFC(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     void UpdateFrustration(TBOOL a_bReset);
     void ClearTasks();
     // How often a_eSchedule ran since it finished well; how many schedules
     // ago that was goes to a_pSince (-1: never).
-    TINT Unk7F0D0410(TINT a_eSchedule, TINT *a_pSince);
+    TINT GetNumFinished(TINT a_eSchedule, TINT *a_pSince);
     TBOOL CanChooseSchedule();
     TBOOL ShouldSelectNewEnemy(TBOOL a_bSelect);
     Enemy *SelectEnemyNode();
-    Enemy *Unk7F0D1008();
-    Enemy *Unk7F0D10F0();
-    void Unk7F0D15CC(ACharEntity *a_pLeader);
+    Enemy *GetFreeEnemy();
+    Enemy *GetSquadEnemy();
+    void RemoveLeader(ACharEntity *a_pLeader);
     void SetLeader(ACharEntity *a_pLeader);
-    TBOOL Unk7F0D1680();
+    TBOOL IsInLeaderRange();
     TBOOL IsNearLeader();
     void Unk7F0D17C0(ACharEntity *a_pMember);
     // Where the enemy (TNULL: the selected one) will be in a_fTime seconds,
@@ -120,7 +120,7 @@ public:
     // A point beside the enemy (TNULL: the selected one) to attack from.
     TINT GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pEnemy, TFLOAT a_fDistance, TBOOL a_bCheckGround,
                           TBOOL a_bCheckView, TBOOL a_bCheckSpace, TBOOL a_bCheckFree, const TVector4 &a_rcDirection);
-    TBOOL Unk7F0D1F7C(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, const TVector4 &a_rcSize, TBOOL a_bCheckView);
+    TBOOL GetGroundPoint(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint, const TVector4 &a_rcSize, TBOOL a_bCheckView);
     // How many enemies fit around a player at a_rfDistance (-1.0f: becomes
     // the optimal range); even, at least 2.
     TINT GetNumSurroundPoints(TFLOAT &a_rfDistance, TFLOAT a_fWidth);

@@ -24,7 +24,7 @@ void TUnk7F2B3F60::Update()
             ComputeOrthographicFrustum();
         }
     }
-    Unk7F184F34();
+    ApplyProjection();
 }
 
 void TUnk7F2B3F60::ComputeOrthographicProjection()
@@ -129,7 +129,7 @@ void TUnk7F2B3F60::ComputeOrthographicFrustum()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::Unk7F184F34()
+void TUnk7F2B3F60::ApplyProjection()
 {
     if (m_eCameraMode == 0)
         fn_8003E9DC(m_oUnk3D0, 0);

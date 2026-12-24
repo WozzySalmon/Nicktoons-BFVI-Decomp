@@ -55,7 +55,7 @@ AGameState::AGameState()
 {
     m_iUnk24 = 0;
     m_bUnk28 = TFALSE;
-    m_oUnk14.Unk7F009A88(TInputDeviceKeyboard::KEY_GRAVE);
+    m_oUnk14.AddButton(TInputDeviceKeyboard::KEY_GRAVE);
 }
 
 AGameState::~AGameState()
@@ -75,7 +75,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (CanActivateConsoleState() == TTRUE)
-        m_oUnk14.Unk7F009C40(TInputDeviceKeyboard::KEY_GRAVE);
+        m_oUnk14.IsButtonPressed(TInputDeviceKeyboard::KEY_GRAVE);
     return TFALSE;
 }
 

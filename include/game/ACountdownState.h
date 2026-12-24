@@ -21,7 +21,7 @@ public:
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval();
 
-    void Unk7F049644() __asm__("fn_7F049644");
+    void ShowCount();
     TUnk7F0676F4 Unk7F049744() __asm__("fn_7F049744");
     TUnk7F0676F4 Unk7F04981C() __asm__("fn_7F04981C");
 

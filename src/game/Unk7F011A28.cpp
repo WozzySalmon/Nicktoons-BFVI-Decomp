@@ -246,7 +246,7 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
     NextCommand:
         if (!m_oQueue.IsEmpty()) {
             m_pCommand = static_cast<TUnk801350BCCommand *>(m_oQueue.PopFront());
-            if (!Unk7F011D2C(m_pCommand)) {
+            if (!IsCommandValid(m_pCommand)) {
                 delete m_pCommand;
                 m_pCommand = TNULL;
             } else {
@@ -273,24 +273,24 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
     case 2:
         m_fUnk10 -= a_fDeltaTime;
         if (m_fUnk10 <= 0.0f)
-            Unk7F011FA0(m_iUnk08, 1.0f, 30.0f);
+            QueuePlay(m_iUnk08, 1.0f, 30.0f);
         break;
     case 0:
         break;
     }
 }
 
-TBOOL TUnk801350BC::Unk7F011D2C(TUnk801350BCCommand *a_pCommand)
+TBOOL TUnk801350BC::IsCommandValid(TUnk801350BCCommand *a_pCommand)
 {
     if (a_pCommand) {
         switch (a_pCommand->GetType()) {
         case 2:
-            if (IsPaused() == TTRUE && !Unk7F012960(3))
+            if (IsPaused() == TTRUE && !IsCurrentCommand(3))
                 return TFALSE;
             break;
         case 3:
         case 5:
-            if (!IsPaused() && !Unk7F012960(2))
+            if (!IsPaused() && !IsCurrentCommand(2))
                 return TFALSE;
             break;
         }
@@ -300,7 +300,7 @@ TBOOL TUnk801350BC::Unk7F011D2C(TUnk801350BCCommand *a_pCommand)
     return TTRUE;
 }
 
-void TUnk801350BC::Unk7F011DE4(TBOOL a_bHold)
+void TUnk801350BC::HoldQueue(TBOOL a_bHold)
 {
     if (a_bHold) {
         m_iHold = 1;
@@ -310,7 +310,7 @@ void TUnk801350BC::Unk7F011DE4(TBOOL a_bHold)
         m_iHold = a_bHold;
         while (!m_oHeld.IsEmpty()) {
             TUnk801350BCCommand *pCommand = static_cast<TUnk801350BCCommand *>(m_oHeld.PopFront());
-            if (Unk7F011D2C(pCommand) == TTRUE)
+            if (IsCommandValid(pCommand) == TTRUE)
                 m_oQueue.PushBack(pCommand);
         }
     }
@@ -324,7 +324,7 @@ void TUnk801350BC::QueueCommand(TUnk801350BCCommand *a_pCommand)
         m_oQueue.PushBack(a_pCommand);
 }
 
-void TUnk801350BC::Unk7F011EB8()
+void TUnk801350BC::ClearQueue()
 {
     m_oQueue.DeleteAll();
     m_oHeld.DeleteAll();
@@ -332,14 +332,14 @@ void TUnk801350BC::Unk7F011EB8()
     m_pCommand = TNULL;
 }
 
-void TUnk801350BC::Unk7F011FA0(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void TUnk801350BC::QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iUnk08 = a_iId;
     QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCPlay(this, a_iId, a_fUnk1));
 }
 
-void TUnk801350BC::Unk7F01202C(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void TUnk801350BC::QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iUnk08 = a_iTrack;
@@ -349,29 +349,29 @@ void TUnk801350BC::Unk7F01202C(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLO
         QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCStream(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fUnk1));
 }
 
-void TUnk801350BC::Unk7F01211C(TFLOAT a_fDuration)
+void TUnk801350BC::QueueFadeOut(TFLOAT a_fDuration)
 {
     QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCFadeOut(this, a_fDuration));
 }
 
-void TUnk801350BC::Unk7F012190(TBOOL a_bPause, TFLOAT a_fDuration)
+void TUnk801350BC::QueuePause(TBOOL a_bPause, TFLOAT a_fDuration)
 {
     if (a_bPause || m_iUnk50 != 1)
-        Unk7F0121C8(a_bPause, a_fDuration, 1);
+        QueuePause(a_bPause, a_fDuration, 1);
 }
 
-void TUnk801350BC::Unk7F0121C8(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
+void TUnk801350BC::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
 {
     if (m_iHold == 1) {
-        if (!Unk7F012320(m_oHeld, a_bPause))
+        if (!CanQueuePause(m_oHeld, a_bPause))
             return;
     } else {
-        if (!Unk7F012320(m_oQueue, a_bPause))
+        if (!CanQueuePause(m_oQueue, a_bPause))
             return;
     }
-    if (a_bPause == TTRUE && Unk7F012960(2) == TTRUE)
+    if (a_bPause == TTRUE && IsCurrentCommand(2) == TTRUE)
         return;
-    if (a_bPause == TFALSE && Unk7F012960(3) == TTRUE)
+    if (a_bPause == TFALSE && IsCurrentCommand(3) == TTRUE)
         return;
     if (a_iArg3 == 0)
         m_iUnk50 = a_bPause;
@@ -386,7 +386,7 @@ void TUnk801350BC::Unk7F0121C8(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
 // Whether the list's first command allows another one that pauses (or
 // resumes). A waiting one that does the opposite is deleted: the two cancel
 // each other out.
-TBOOL TUnk801350BC::Unk7F012320(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_bPause)
+TBOOL TUnk801350BC::CanQueuePause(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_bPause)
 {
     T2SList<TUnk801350BCCommand>::Iterator it(a_rList.Begin());
     T2SList<TUnk801350BCCommand>::Iterator itEnd(a_rList.End());
@@ -480,7 +480,7 @@ void TUnk801350BC::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
         m_iState = 0;
 }
 
-void TUnk801350BC::Unk7F0126E8(TBOOL a_bOnlyTrack, TINT a_iTrack)
+void TUnk801350BC::SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack)
 {
     if (m_iState == 1 || m_iState == 2) {
         if (a_bOnlyTrack == TTRUE && a_iTrack != m_iUnk08)
@@ -496,7 +496,7 @@ void TUnk801350BC::Unk7F0126E8(TBOOL a_bOnlyTrack, TINT a_iTrack)
     }
 }
 
-TBOOL TUnk801350BC::Unk7F01276C(TFLOAT a_fDuration)
+TBOOL TUnk801350BC::ResumeSaved(TFLOAT a_fDuration)
 {
     m_iUnk08 = m_oSaved.m_iTrack;
     if (m_oSaved.m_iTrack == -1 || m_oSaved.m_iUnk8 == -2)
@@ -509,11 +509,11 @@ TBOOL TUnk801350BC::Unk7F01276C(TFLOAT a_fDuration)
     }
     if (m_oSaved.m_iUnk14 == 1)
         iPosition = 0;
-    Unk7F01202C(m_oSaved.m_iTrack, m_oSaved.m_iUnk8, iPosition, a_fDuration, 30.0f);
+    QueuePlay(m_oSaved.m_iTrack, m_oSaved.m_iUnk8, iPosition, a_fDuration, 30.0f);
     return TTRUE;
 }
 
-TBOOL TUnk801350BC::Unk7F0127EC(TINT a_iTrack)
+TBOOL TUnk801350BC::IsTrackPlaying(TINT a_iTrack)
 {
     TBOOL bPlaying = TFALSE;
     if (m_iUnk04 != -1)
@@ -528,17 +528,17 @@ TBOOL TUnk801350BC::Unk7F0127EC(TINT a_iTrack)
     return bPlaying;
 }
 
-void TUnk801350BC::Unk7F0128C0()
+void TUnk801350BC::StopAll()
 {
-    Unk7F011EB8();
+    ClearQueue();
     Stop();
     ResetSound();
     fn_7F1ADDA8();
 }
 
-void TUnk801350BC::Unk7F0128FC()
+void TUnk801350BC::PauseNow()
 {
-    Unk7F011EB8();
+    ClearQueue();
     SetPaused(TTRUE);
     fn_7F1ADDA8();
 }
@@ -550,7 +550,7 @@ void TUnk801350BC::Unk7F012938(TINT a_iUnk)
         ASimpleVOManager::ms_pSingleton->m_iUnk1C = a_iUnk;
 }
 
-TBOOL TUnk801350BC::Unk7F012960(TINT a_iType)
+TBOOL TUnk801350BC::IsCurrentCommand(TINT a_iType)
 {
     TBOOL bIs = TFALSE;
     if (m_pCommand)

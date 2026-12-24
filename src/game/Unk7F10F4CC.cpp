@@ -62,13 +62,13 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case 1: {
-        m_pLeader = TUnk8013558C::ms_pSingleton->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+        m_pLeader = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         GetPlayer()->StartStatesForTask(13);
         m_bNextPath = TFALSE;
         m_bFollowNextPath = TFALSE;
-        m_pNavigator->Unk7F147628();
+        m_pNavigator->InvalidatePaths();
         TVector4 vGoal;
-        if (m_pPlayerBehaviour->Unk7F1665A4(vGoal, m_pLeader) && StartPathBuildJob(GetEntity()->GetPosition(), vGoal, TFALSE))
+        if (m_pPlayerBehaviour->GetFollowPoint(vGoal, m_pLeader) && StartPathBuildJob(GetEntity()->GetPosition(), vGoal, TFALSE))
             break;
         CancelPathBuildJob();
         return TFALSE;
@@ -81,7 +81,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
     case TASK_GoToHint: {
         TVector4 vPosition;
         TVector4 vFacing;
-        m_pPlayerBehaviour->Unk7F166C30(vPosition, vFacing);
+        m_pPlayerBehaviour->GetHintPlace(vPosition, vFacing);
         m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(
             GetEntity()->GetPosition(), vPosition, a_eTask == TASK_GoToHint ? 1.0f : 0.0001f, TFALSE,
             a_eTask != TASK_GoToHint ? &vFacing : TNULL, 0, 0);
@@ -90,7 +90,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
     case TASK_Hint:
         GetPlayer()->StartStatesForTask(TASK_Hint);
         if (m_pPlayerBehaviour->m_pHint && (m_pPlayerBehaviour->m_pHint->m_uiFlags & AAIHint::Flag_UseOnce))
-            m_pPlayerBehaviour->m_pHint->Unk7F1460D4();
+            m_pPlayerBehaviour->m_pHint->ClearHash();
         break;
     case TASK_Cower:
     case TASK_InteractLever:
@@ -145,10 +145,10 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         AAIHint *pHint = m_pPlayerBehaviour->m_pHint;
         if (!pHint)
             break;
-        if (!m_pPlayerBehaviour->Unk7F166CC8(pHint)) {
+        if (!m_pPlayerBehaviour->CanUseHint(pHint)) {
             OnTaskFinished(TASK_Hint, TFALSE);
         } else if (pHint->m_uiFlags & AAIHint::Flag_FacePlayer) {
-            APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+            APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
             if (!pPlayer) {
                 OnTaskFailed(TASK_Hint);
             } else {
@@ -185,12 +185,12 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         else
             GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fUnk10;
         if (m_pNavigator->IsNearEndGoal(2.0f) && !m_bNextPath && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime) == TTRUE) {
-            APlayerEntity *pLeader = TUnk8013558C::ms_pSingleton->Unk7F10E0E8(GetEntity()->GetPosition(), TTRUE);
+            APlayerEntity *pLeader = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
             if (pLeader && pLeader->GetPosition().IsEqual(m_pPlayerBehaviour->m_vFollowedPosition) != TTRUE) {
                 m_pLeader = pLeader;
                 m_fGotoAttackTimer = GetGotoAttackTimeUpdate();
                 TVector4 vGoal;
-                if (m_pPlayerBehaviour->Unk7F1665A4(vGoal, m_pLeader)) {
+                if (m_pPlayerBehaviour->GetFollowPoint(vGoal, m_pLeader)) {
                     TVector4 vStart;
                     TBOOL bNearEnd = m_pNavigator->IsNearEndGoal(2.0f);
                     if (bNearEnd)
@@ -262,7 +262,7 @@ void APlayerSchedule::OnTaskFailed(TINT a_eTask)
         break;
     case 8:
         if (m_pPlayerBehaviour->GetSelectedEnemy() &&
-            m_pPlayerBehaviour->Unk7F166E50(m_pPlayerBehaviour->GetSelectedEnemy()->GetPosition(), 0)) {
+            m_pPlayerBehaviour->IsInAttackRange(m_pPlayerBehaviour->GetSelectedEnemy()->GetPosition(), 0)) {
             OnTaskFinished(8, TFALSE);
             return;
         }
@@ -326,7 +326,7 @@ TBOOL APlayerSchedule::FindPlayerToAvoid(TVector4 &a_rvDirection, ABaseEntity *&
     const TFLOAT fMaxTime = 1.0f;
     const TFLOAT fTimeStep = 0.25f;
     for (TINT i = 0; i < pPlayers->m_oUnk04.Size(); i++) {
-        APlayerEntity *pPlayer = pPlayers->Unk7F10E2B8(i)->m_pPlayer;
+        APlayerEntity *pPlayer = pPlayers->GetPlayerAt(i)->m_pPlayer;
         TVector4 vVelocity = pPlayer->GetMotor()->GetVelocity();
         if (TVector4::VEC_ZERO == vVelocity)
             continue;

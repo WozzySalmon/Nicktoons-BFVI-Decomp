@@ -80,7 +80,7 @@ void TUnk7F05FBD0::Tick(TFLOAT a_fDeltaTime)
             TINT iCheat = rCode.m_iCheat;
             lbl_801350EC->SetFound(iCheat, TTRUE);
             TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-            rSettings.Unk7F0A8164(rSettings.m_uiUnk10 | (1 << iCheat));
+            rSettings.SetFoundCheats(rSettings.m_uiUnk10 | (1 << iCheat));
         }
     } else {
         m_aPrompts[PROMPT_Accept].SetVisible(TFALSE);

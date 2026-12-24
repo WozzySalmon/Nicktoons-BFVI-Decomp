@@ -82,9 +82,9 @@ void ACollectiblesMenuState::OnInsertion()
 void ACollectiblesMenuState::OnRemoval()
 {
     if (m_iUnk159C == 0)
-        Unk7F044DEC();
+        GoBack();
     else
-        Unk7F044DEC();
+        GoBack();
     ABaseMenuState::OnRemoval();
 }
 

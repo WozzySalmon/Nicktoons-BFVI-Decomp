@@ -90,8 +90,8 @@ public:
     virtual TBOOL Create(TVertexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxVertices,
                          TUINT16 a_uiFlags);
 
-    TUINT8 *Unk7F187318(TUINT a_uiStream);
-    TVertexFactoryResourceInterface *Unk7F187370() const;
+    TUINT8 *GetStream(TUINT a_uiStream);
+    TVertexFactoryResourceInterface *GetFactory() const;
 
     TUINT8 m_aUnk38[4];       // 0x38
     TUINT32 m_aUnk3C[8];      // 0x3C: offsets into the vertex buffer

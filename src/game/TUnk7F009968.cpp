@@ -36,7 +36,7 @@ void TUnk7F009968::Create(TINT a_iCapacity, TInputDevice *a_pDevice)
     TUtil::MemSet(m_pEntries, 0, sizeof(Entry) * a_iCapacity);
 }
 
-void TUnk7F009968::Unk7F009A88(TINT a_iDoodad)
+void TUnk7F009968::AddButton(TINT a_iDoodad)
 {
     m_pEntries[m_iCount++].m_iDoodad = a_iDoodad;
 }
@@ -71,7 +71,7 @@ void TUnk7F009968::Update()
     }
 }
 
-TBOOL TUnk7F009968::Unk7F009C40(TINT a_iDoodad)
+TBOOL TUnk7F009968::IsButtonPressed(TINT a_iDoodad)
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_iDoodad == a_iDoodad)
@@ -80,7 +80,7 @@ TBOOL TUnk7F009968::Unk7F009C40(TINT a_iDoodad)
     return TFALSE;
 }
 
-TBOOL TUnk7F009968::Unk7F009C90(TINT a_iDoodad)
+TBOOL TUnk7F009968::IsButtonHeld(TINT a_iDoodad)
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_iDoodad == a_iDoodad)
@@ -89,7 +89,7 @@ TBOOL TUnk7F009968::Unk7F009C90(TINT a_iDoodad)
     return TFALSE;
 }
 
-TBOOL TUnk7F009968::Unk7F009CE0(TINT a_iDoodad)
+TBOOL TUnk7F009968::IsButtonReleased(TINT a_iDoodad)
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_iDoodad == a_iDoodad)

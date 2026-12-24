@@ -134,7 +134,7 @@ ATerrainInterface::~ATerrainInterface()
 {
     TRenderGCInterface *pRenderer = TRenderGCInterface::GetSingleton();
     m_bIsLoaded = TFALSE;
-    pRenderer->Unk7F18522C();
+    pRenderer->WaitForEndOfRender();
     if (m_pVIS) {
         UpdateUsedBlocks(ATerrainLODType_High);
         UpdateUsedBlocks(ATerrainLODType_Low);
@@ -351,9 +351,9 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
                     fMaxDistance = fDistance;
             }
         }
-        a_pModel->m_oCollisionObject.Unk7F085BA8(fMaxDistance + 3.0f);
+        a_pModel->m_oCollisionObject.SetRadius(fMaxDistance + 3.0f);
         a_pModel->m_oCollisionObject.SetWorldBounds(vMin, vMax);
-        ACollisionManager2::ms_pSingleton->Unk7F07DB04(&a_pModel->m_oCollisionObject);
+        ACollisionManager2::ms_pSingleton->AddObject(&a_pModel->m_oCollisionObject);
     }
 
     WorldDatabase *pDatabase = (WorldDatabase *)pModel->m_pTRB->GetSymbolAddress("Database");
@@ -648,8 +648,8 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
     case ATerrainInterface::POSITION_Player: {
         a_rfDistance = 12.0f;
         TINT iPlayer = TUnk8013558C::ms_pSingleton->m_iUnk50;
-        if (TUnk8013558C::ms_pSingleton->Unk7F10E2B8(iPlayer) && TUnk8013558C::ms_pSingleton->Unk7F10E2B8(iPlayer)->m_pPlayer) {
-            APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(iPlayer)->m_pPlayer;
+        if (TUnk8013558C::ms_pSingleton->GetPlayerAt(iPlayer) && TUnk8013558C::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer) {
+            APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer;
             if (pPlayer->m_bInDeathZone) {
                 a_rvPosition = pPlayer->m_vRespawnPoint;
                 a_rvPosition.y -= 0.2f;

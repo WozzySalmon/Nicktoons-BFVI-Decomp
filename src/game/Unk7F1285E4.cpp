@@ -7,13 +7,13 @@
 
 class APropPrimary : public TObject {
 public:
-    virtual void Unk7F128938(TFLOAT a_fUnk) __asm__("Unk7F0CB0C4__5APropf");
+    virtual void Tick(TFLOAT a_fUnk) __asm__("Tick__5APropf");
     virtual void Unk7F0CC204() __asm__("OnLODChanging__14AVisibleEntityi");
-    virtual void Unk7F0CAA60() __asm__("Unk7F0CAA60__5AProp");
-    virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Unk7F0CAA60() __asm__("Create__5AProp");
+    virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
     virtual void Destroy() __asm__("Destroy__11ABaseEntity");
     virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
+    virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
     virtual void GetAnimationSpeed() __asm__("GetAnimationSpeed__11ABaseEntity");
     virtual void Unk7F0CC2B0() __asm__("SetVisible__14AVisibleEntityi");
     virtual void Unk7F0CAD70() __asm__("SetPosition__5APropRC8TVector4");
@@ -23,25 +23,25 @@ public:
     virtual void Unk7F0CC3F8() __asm__("GetPoseController__14AVisibleEntity");
     virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
     virtual void Unk7F0CC400() __asm__("GetStateComponent__14AVisibleEntity");
-    virtual void Unk7F128854(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
+    virtual void HandleEntityIO(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void GetReactionForce() __asm__("GetReactionForce__11ABaseEntityPvP11ABaseEntity");
     virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
     virtual void Unk7F0CC1B8() __asm__("PreRenderUpdate__14AVisibleEntity");
-    virtual void Unk7F0CB45C() __asm__("Unk7F0CB45C__5AProp");
+    virtual void Unk7F0CB45C() __asm__("GetCollisionObject__5AProp");
     virtual void GetStepUpHeight() __asm__("GetStepUpHeight__11ABaseEntity");
     virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void Unk7F0CACCC() __asm__("Unk7F0CACCC__5APropG8TVector4");
+    virtual void Unk7F0CACCC() __asm__("SetBBox__5APropG8TVector4");
     virtual void Unk7F0CAEA8() __asm__("GetBasePosition__5AProp");
     virtual void IsInteractable() __asm__("IsInteractable__11ABaseEntity");
     virtual void GetInteractionPriority() __asm__("GetInteractionPriority__11ABaseEntity");
     virtual void GetInteractionRadius() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void IsTargetable() __asm__("IsTargetable__11ABaseEntity");
-    virtual void Unk7F0CB46C() __asm__("Unk7F0CB46C__5AProp");
-    virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual void Unk7F0CB46C() __asm__("GetTargettingPriority__5AProp");
+    virtual void DoLevelEvent() __asm__("DoLevelEvent__11ABaseEntity");
     virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
     virtual void GetFXBreakpointComponent() __asm__("GetFXBreakpointComponent__14AVisibleEntity");
-    virtual void Unk7F0CB464() __asm__("Unk7F0CB464__5AProp");
+    virtual void Unk7F0CB464() __asm__("GetModelName__5AProp");
     virtual void SetMesh() __asm__("SetMesh__5APropPCc");
 
     TUINT8 m_aUnk0[0x6c]; // 0x4..0x6f
@@ -52,8 +52,8 @@ public:
 class APropSecondary {
 public:
     virtual ~APropSecondary();
-    virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
-    virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
+    virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
     virtual void TriggerAllTargets() __asm__("TriggerAllTargets__12ATriggerUtilP11ABaseEntity");
     virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
     virtual void GetMessageToSend() __asm__("GetMessageToSend__12ATriggerUtil");
@@ -67,7 +67,7 @@ public:
 
     AProp() __asm__("__5AProp");
     virtual ~AProp();
-    virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
+    virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
 
     TINT CreateManualAnimation(const TCHAR *a_szName) __asm__("CreateManualAnimation__5APropPCc");
     void AddManualAnimation(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("AddManualAnimation__5APropiffff");
@@ -91,13 +91,13 @@ public:
     virtual void ResetComponent();
     virtual TINT IsEnabled();
     virtual void HandleEntityIO();
-    virtual void Unk7F1670D8();
+    virtual void FindAnimations();
 };
 
 class TUnk7F166FE4 : public TWatcherPoly {
 public:
     TUnk7F166FE4(void *a_pParent) __asm__("__12TUnk7F166FE4P11ABaseEntity");
-    void Unk7F167114(void *a_pArg) __asm__("Unk7F167114__12TUnk7F166FE4P11ABaseEntity");
+    void AddEntity(void *a_pArg) __asm__("AddEntity__12TUnk7F166FE4P11ABaseEntity");
 
     TUINT8 m_aUnk[0x1c]; // 0xc..0x27
 };
@@ -122,12 +122,12 @@ class APropTramp : public AProp {
 public:
     APropTramp();
     virtual ~APropTramp();
-    virtual void Unk7F128938(TFLOAT a_fUnk);
-    virtual void Unk7F12875C(void *a_pProps);
-    virtual void Unk7F128854(void *a_pArg, void *a_pEvent);
-    virtual void Unk7F0CAAF0() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Tick(TFLOAT a_fUnk);
+    virtual void ProcessParams(void *a_pProps);
+    virtual void HandleEntityIO(void *a_pArg, void *a_pEvent);
+    virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
 
-    void Unk7F1288D8();
+    void Activate();
 
     TINT m_iState;                   // 0x140
     TINT m_iAnimIdleOff;             // 0x144
@@ -159,33 +159,33 @@ APropTramp::~APropTramp()
     delete m_pUnk150;
 }
 
-void APropTramp::Unk7F12875C(void *a_pProps)
+void APropTramp::ProcessParams(void *a_pProps)
 {
-    AProp::Unk7F12875C(a_pProps);
+    AProp::ProcessParams(a_pProps);
 
     TBOOL bTrampolineOn = TFALSE;
-    ((AEntityParams *)a_pProps)->Unk7F0C8EF8(&bTrampolineOn, "TrampolineOn");
+    ((AEntityParams *)a_pProps)->GetBoolValue(&bTrampolineOn, "TrampolineOn");
     m_iState = (bTrampolineOn == TTRUE) ? 2 : 0;
 
-    m_pUnk150->Unk7F1670D8();
+    m_pUnk150->FindAnimations();
     m_iAnimIdleOff = CreateManualAnimation("anim_idleoff");
     m_iAnimIdleOn = CreateManualAnimation("anim_idleon");
     m_iAnimActivate = CreateManualAnimation("anim_activate");
     AddManualAnimation(m_iState == 0 ? m_iAnimIdleOff : m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
-void APropTramp::Unk7F128854(void *a_pArg, void *a_pEvent)
+void APropTramp::HandleEntityIO(void *a_pArg, void *a_pEvent)
 {
     TCollisionEvent *pEvent = (TCollisionEvent *)a_pEvent;
     if (pEvent->m_iType == 3) {
         if (CompareName(pEvent->m_pMaterial->m_szName, "mat", -1) == 0 && m_iState == 2)
-            m_pUnk150->Unk7F167114(a_pArg);
+            m_pUnk150->AddEntity(a_pArg);
     } else if (pEvent->m_iType == 1) {
-        Unk7F1288D8();
+        Activate();
     }
 }
 
-void APropTramp::Unk7F1288D8()
+void APropTramp::Activate()
 {
     if (m_iState == 0) {
         AddManualAnimation(m_iAnimActivate, 0.0f, 0.15f, 1.0f, 1.0f);
@@ -193,9 +193,9 @@ void APropTramp::Unk7F1288D8()
     }
 }
 
-void APropTramp::Unk7F128938(TFLOAT a_fUnk)
+void APropTramp::Tick(TFLOAT a_fUnk)
 {
-    AProp::Unk7F128938(a_fUnk);
+    AProp::Tick(a_fUnk);
     m_pUnk150->Unk7F167250(a_fUnk);
     if (m_iState == 1) {
         if (IsManualAnimationFinished(m_iAnimActivate)) {

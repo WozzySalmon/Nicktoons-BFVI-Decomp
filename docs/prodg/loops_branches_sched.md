@@ -1667,7 +1667,7 @@ does the same as the default.
 
 `subi; cmplwi r9,1` with the result unused: both arms of the `if` had the same
 statements, and the last jump pass merged them after the compare was already
-fixed (`TUnk7F14ADCC::Unk7F14AEC4`: the obstruction is filled in both arms).
+fixed (`TUnk7F14ADCC::CanClimb`: the obstruction is filled in both arms).
 
 ## One pointer for all of a loop's item reads
 
@@ -1684,14 +1684,14 @@ fn_7F066A50 wait on this).
 
 `TFLOAT f = a; if (!(f >= b)) f = b; return f;` in an inline function that
 takes both by reference. By value, with a ternary, or with `TMath::Max` the
-code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
+code has more moves (RotateHalfSize in game/Unk7F07DE98).
 
 - **A loop's first test against a plain zero** (`lwz r0,count; cmpwi r0,0; ble`, with `li rI,0` only for the counter, where `for (i = 0; i < n; i++)` gives `cmpw rI,r0; bge`): the test is an inline function returning `TBOOL`: `for (TINT i = 0; IsValidFlags(i); i++)` (`AEntityFactory::AddEntity`; found by the permuter).
 - **Only the product is reduced to a running sum in a loop** (`mullw` before the loop and `subis/addi` for `x * K1` at its end, but `x * K1 + z * K2` added again in each round): the sum's variable is changed afterwards (`iHash &= 0x1FF;`), so it isn't a "general induction variable". In one expression the whole sum is reduced (`AEntityHash::GetCell`).
 - **`lis` of float constants moved far up, across calls, while their `lfs` stays at the use:** the constants are `const TFLOAT` locals. Literals in the call keep both together; plain `TFLOAT` locals take `f29`-`f31` (`Unk7F0C6230`: `const TFLOAT fMin = -1200.0f, fMax = 1200.0f;`).
 - **A register swap where a flag set before a `break` needs a higher priority:** the original has the same `bFlag = TTRUE; break;` in both arms of a nested `if (a) { if (b) {..} } else {..}`, merged after register allocation. `if (!a || b)` compiles to the same instructions but counts one use fewer (`FindGroundContact`, fn_7F0BF0B0).
 - **`fmr f1,fN` right after `fmr fN,f1` and a compare** (a value passed on although it is still in `f1`): an early return, `if (fDistance <= fMin) return 3;`, not `if (fDistance > fMin) { ... }` (`FlyToGoal`, fn_7F0C0E70).
-- **A store one place too late before a call, everything else equal:** the callee's parameter order. The copy of a float argument that is already in `f1` is deleted, but still takes a scheduler slot, so `(TFLOAT, const TVector4 &, ...)` and `(const TVector4 &, TFLOAT, ...)` differ in the caller by one swap (`Unk7F14B2A0`; the mangled names of both are our guess).
+- **A store one place too late before a call, everything else equal:** the callee's parameter order. The copy of a float argument that is already in `f1` is deleted, but still takes a scheduler slot, so `(TFLOAT, const TVector4 &, ...)` and `(const TVector4 &, TFLOAT, ...)` differ in the caller by one swap (`GetNextPosition`; the mangled names of both are our guess).
 - **`add rX,index,base` against `add rX,base,index`** for `items[i]` read twice: the items come from an inline getter, `m_oTouched.GetArray()[i]`; `At(i)` with a pointer local gives the other order.
 - **`x == 1 || x == 2` kept as two compares** (ours: `addi; cmplwi 1`): `x` comes from an inline getter, `GetState() == 1 || GetState() == 2` (APropGenerator).
 - **`beq` to the call of the base version, the class's own case after it:** `switch (type) { case 0: ...; default: return Base::F(); }`; an `if` gives the other order (the enemies' GetAttackRange).
@@ -1715,7 +1715,7 @@ code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
 - **Two copies of a tail shared, but the registers of two locals swapped:**
   write the tail in each branch (`if (x) { r = f(); if (r) g(); } else { r =
   h(); if (r) g(); }`) and let cross-jumping merge them
-  (`ACollisionObject::Unk7F082BC4`).
+  (`ACollisionObject::CollideRay`).
 
 - **`li r3,0` as a block of its own at the end:** the result is kept in a
   variable (`TBOOL bResult; ... bResult = TFALSE; return bResult;`). `return
@@ -1810,7 +1810,7 @@ issued where the original has the load, and the load's `insn_list` names the sto
 ## Addresses in a loop that aren't turned into running pointers
 
 `&pItems[j]` in a loop becomes a pointer that is stepped, and so does every
-address derived from it, except when one of these holds (`fn_7F07BB60`, 107 to 0; the log is `tools/rtlinspect.py SRC FUNC --pass loop --raw`):
+address derived from it, except when one of these holds (`CollideSweptAABBWithHits`, 107 to 0; the log is `tools/rtlinspect.py SRC FUNC --pass loop --raw`):
 
 - The pointer is a local set inside an `if` (`pTriangle = &pItems[j];`) and a
   label comes between it and the use, such as the start of an `else`: "conditionally
@@ -1841,7 +1841,7 @@ variable used for two things: `iPoint` for both points
 three assignments and a copy give the same instructions, but the braces also emit
 a `clobber` of the array, which takes a slot in the first scheduling pass and
 goes away later. One such slot moves the registers of the stores
-(fn_7F07BB60's end).
+(CollideSweptAABBWithHits's end).
 
 ## `ori r0,r0,4` and `ori r9,r0,1` stay two steps: a local changed in place, and a constant loaded between the stores
 

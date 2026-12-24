@@ -104,7 +104,7 @@ void TUnk7F044260::OnRemoval()
     lbl_8013552C->DestroyAllEntities();
     AEnemyManager::ms_pSingleton->DestroyPools();
     AProjectileManager::ms_pSingleton->DeletePools();
-    lbl_80135084->Unk7F006C50();
+    lbl_80135084->ReleaseAll();
     delete lbl_80135084;
     AEntityFramework::Shutdown();
     m_oPanel.RemoveSelf();

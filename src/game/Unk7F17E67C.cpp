@@ -8,8 +8,8 @@
 #define TRENDERINTERFACE_DEFINE_INLINES
 #include "toshi/TRenderInterface.h"
 
-// Unk7F185628 of the GameCube renderer (game/Unk7F18499C.cpp).
-void fn_7F185628(TRenderInterface *a_pRenderer) __asm__("Unk7F185628__18TRenderGCInterface");
+// FlushOrderTables of the GameCube renderer (game/Unk7F18499C.cpp).
+void FlushOrderTables(TRenderInterface *a_pRenderer) __asm__("FlushOrderTables__18TRenderGCInterface");
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 
@@ -95,7 +95,7 @@ TBOOL TRenderInterface::CreateSystemResources()
 
 void TRenderInterface::DestroySystemResources()
 {
-    Unk7F17F188();
+    DestroyAllResources();
 }
 
 TBOOL TRenderInterface::DestroyDisplay()
@@ -113,7 +113,7 @@ TBOOL TRenderInterface::Update(TFLOAT a_fDeltaTime)
 TBOOL TRenderInterface::BeginScene()
 {
     m_uiFrameCount += 1;
-    m_oMatrixStack.Unk7F055528();
+    m_oMatrixStack.Reset();
     m_oMatrixStack.Top().Identity();
     return TTRUE;
 }
@@ -250,7 +250,7 @@ void TRenderInterface::DeleteResourceAtomic(TResource *a_pResource)
     }
 }
 
-void TRenderInterface::Unk7F17F188()
+void TRenderInterface::DestroyAllResources()
 {
     DestroyResourceRecurse(m_Resources.ChildOfRoot());
     FlushDyingResources();
@@ -279,7 +279,7 @@ void TRenderInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 
 void TRenderInterface::BeginEndSceneHAL()
 {
-    fn_7F185628(ms_pSingleton);
+    FlushOrderTables(ms_pSingleton);
 }
 
 void TRenderInterface::GetScreenOffset(TVector2 &a_rVec)

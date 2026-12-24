@@ -16,7 +16,7 @@ public:
     void ComputePerspectiveFrustum();
     void ComputePerspectiveProjection();
     void ComputeOrthographicFrustum();
-    void Unk7F184F34();
+    void ApplyProjection();
 
     // The projection matrix (transposed from the one the two projection
     // functions build; passed to fn_8003E9DC with 0 or 1).
@@ -67,8 +67,8 @@ public:
     virtual void BeginSKU() __asm__("fn_7F187498"); // slot 1
     virtual void EndSKU();   // slot 2
     virtual void ChangeSKU(ChangeEvent *a_pEvent); // slot 3
-    virtual void Unk05() __asm__("fn_7F187468");    // slot 4
-    virtual void Unk06() __asm__("fn_7F187490");    // slot 5
+    virtual void InitialiseSKU();    // slot 4
+    virtual void DeinitialiseSKU();    // slot 5
 
     TFLOAT GetX();
     TFLOAT GetY();

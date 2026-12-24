@@ -293,8 +293,8 @@ TBOOL ASavageCabbage::CanGrab()
 {
     if (m_apTentacles[0]->IsAttacking() || m_apTentacles[1]->IsAttacking() || m_apTentacles[2]->IsAttacking())
         return TFALSE;
-    TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
-    TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1);
+    TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
+    TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->GetPlayerAt(1);
     if (!pEntry1 && !pEntry2)
         return TFALSE;
     APlayerEntity *pPlayer1 = pEntry1->m_pPlayer;
@@ -344,7 +344,7 @@ void ASavageCabbage::SelectHead(TINT a_iHead)
 
 void ASavageCabbage::TurnToPlayer(TFLOAT a_fDeltaTime)
 {
-    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
     if (!pEntry)
         return;
     APlayerEntity *pPlayer = pEntry->m_pPlayer;
@@ -355,7 +355,7 @@ void ASavageCabbage::TurnToPlayer(TFLOAT a_fDeltaTime)
     vToPlayer.y = 0.0f;
     vToPlayer.NormaliseXZ();
     TMatrix44 oMatrix;
-    m_apHeads[m_iHead]->m_pModelInstance->Unk7F02688C(oMatrix);
+    m_apHeads[m_iHead]->m_pModelInstance->GetMatrix(oMatrix);
     TFLOAT fDeadZone = 0.05f;
     TFLOAT fMaxSpeed = g_fHalfPi * 0.5f;
     TFLOAT fMinSpeed = 0.1f;
@@ -466,7 +466,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 for (TINT i = 0; i < NUM_TENTACLES; i++)
                     m_apTentacles[i]->Recover();
                 APlayerEntity *apPlayers[MAX_PLAYERS];
-                TUnk8013558C::ms_pSingleton->Unk7F10E480(apPlayers);
+                TUnk8013558C::ms_pSingleton->GetCharacters(apPlayers);
                 for (TINT i = 0; i < MAX_PLAYERS; i++) {
                     TVector4 vToPlayer = apPlayers[i]->GetPosition() - GetPosition();
                     TFLOAT fDistance = vToPlayer.MagnitudeXZ();
@@ -512,8 +512,8 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
             if (m_pCaught) {
                 m_apTentacles[GetRandomTentacle(-1)]->Attack(m_pCaught->m_pEntry, 0.0f);
                 if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2) {
-                    APlayerEntity *pPlayer1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer;
-                    APlayerEntity *pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+                    APlayerEntity *pPlayer1 = TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer;
+                    APlayerEntity *pPlayer2 = TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
                     if (pPlayer2 != m_pCaught)
                         m_apTentacles[GetRandomTentacle(-1)]->Attack(pPlayer2->m_pEntry, 0.0f);
                     else if (pPlayer1 != pPlayer2)
@@ -521,12 +521,12 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 }
                 m_pCaught = TNULL;
             } else {
-                TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+                TUnk7F10E30CEntry *pEntry1 = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
                 if (!pEntry1) {
                     SetState(STATE_Angry);
                     break;
                 }
-                TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1);
+                TUnk7F10E30CEntry *pEntry2 = TUnk8013558C::ms_pSingleton->GetPlayerAt(1);
                 APlayerEntity *pPlayer1 = pEntry1->m_pPlayer;
                 APlayerEntity *pPlayer2 = TNULL;
                 if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
@@ -557,14 +557,14 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
             PlayAnimation(this, ANIMATION_Spit, 0.1f);
             break;
         case STATE_Spit: {
-            TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+            TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
             if (!pEntry) {
                 SetState(STATE_Angry);
                 break;
             }
             APlayerEntity *pPlayer;
             if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
-                pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+                pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
             else
                 pPlayer = pEntry->m_pPlayer;
             TMatrix44 oMatrix;
@@ -596,14 +596,14 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
             PlayAnimation(this, ANIMATION_SpitUp, 0.1f);
             break;
         case STATE_SpitUp: {
-            TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+            TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
             if (!pEntry) {
                 SetState(STATE_Angry);
                 break;
             }
             APlayerEntity *pPlayer;
             if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
-                pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+                pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
             else
                 pPlayer = pEntry->m_pPlayer;
             TMatrix44 oMatrix;
@@ -640,12 +640,12 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
             TVector4 vRight;
             m_oVomitFX.TriggerEffect(oMatrix);
             PlayAnimation(this, ANIMATION_VomitLoop, 0.1f);
-            m_apHeads[m_iHead]->m_pModelInstance->Unk7F02688C(oMatrix);
+            m_apHeads[m_iHead]->m_pModelInstance->GetMatrix(oMatrix);
             m_vVomitStart = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
             m_vVomitStart.Multiply(-1.0f);
             if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2) {
                 // From one player to the other.
-                APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+                APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
                 m_vVomitTarget = pPlayer->GetPosition() - GetPosition();
                 m_vVomitTarget.NormaliseXZ();
                 m_bVomitTwoPlayers = TTRUE;
@@ -858,7 +858,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                 if (m_fNoTentacleTime > m_fResetTime) {
                     SetState(STATE_Shake);
                 } else if (HasStateTimedOut()) {
-                    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+                    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
                     if (pEntry) {
                         APlayerEntity *pPlayer = pEntry->m_pPlayer;
                         if (pPlayer->IsDead() || pPlayer->m_bInDeathZone)
@@ -883,7 +883,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                     else
                         SetState(STATE_Idle);
                 } else {
-                    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+                    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
                     if (pEntry) {
                         APlayerEntity *pPlayer = pEntry->m_pPlayer;
                         if (pPlayer->IsDead() || pPlayer->m_bInDeathZone)
@@ -1006,7 +1006,7 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
             break;
         case STATE_AmusingIdle:
             if (HasStateTimedOut()) {
-                TVector4 vToPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer->GetPosition();
+                TVector4 vToPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->GetPosition();
                 vToPlayer.Substract(GetPosition());
                 if (vToPlayer.MagnitudeXZ() < 10.0f)
                     SetState(STATE_StartVomit);
@@ -1108,7 +1108,7 @@ void ASavageCabbage::SetPosition(const TVector4 &a_rcPosition)
 {
     ABaseEntity::SetPosition(a_rcPosition);
     const TMatrix44 &rcMatrix = GetTransform();
-    m_apHeads[m_iHead]->m_pModelInstance->Unk7F0268FC(a_rcPosition + TVector4::VEC_POSY);
+    m_apHeads[m_iHead]->m_pModelInstance->SetPosition(a_rcPosition + TVector4::VEC_POSY);
     TVector4 vUp;
     vUp = rcMatrix.AsBasisVector3(BASISVECTOR_UP) * m_pCollision->m_vHalfSize.y;
     TVector4 vCenter = a_rcPosition - vUp;
@@ -1137,7 +1137,7 @@ void ASavageCabbage::PreRenderUpdate()
 TBOOL ASavageCabbage::UpdateVomit(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
-    m_apHeads[m_iHead]->m_pModelInstance->Unk7F02688C(oMatrix);
+    m_apHeads[m_iHead]->m_pModelInstance->GetMatrix(oMatrix);
     TFLOAT fDeadZone = 0.05f;
     TFLOAT fMaxSpeed = m_fVomitTurnSpeed * g_fHalfPi;
     TFLOAT fMinSpeed = 0.1f;
@@ -1243,8 +1243,8 @@ void ASavageCabbage::CheckVomitHits()
             TVector4 vHalfSize;
             if (pEntity->GetCollisionObject()->m_pUnk84) {
                 ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
-                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
-                vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
+                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldHalfSize(pMeshes);
+                vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldCenter(pMeshes);
                 vCenter.y += vHalfSize.y;
             } else {
                 vCenter = pEntity->GetPosition();
@@ -1273,13 +1273,13 @@ TBOOL ASavageCabbage::CanGrabAfterSpitUp()
 {
     if (GetNumDeadTentacles() == NUM_TENTACLES)
         return TFALSE;
-    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0);
+    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(0);
     if (!pEntry)
         return TFALSE;
     APlayerEntity *pPlayer1 = pEntry->m_pPlayer;
     APlayerEntity *pPlayer2 = TNULL;
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
-        pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_pPlayer;
+        pPlayer2 = TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
     if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_bInDeathZone) {
         if (pPlayer1->IsDead() != TTRUE && pPlayer1->m_bInDeathZone != 1 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
             pPlayer1->GetMotor()->m_iState == 1)

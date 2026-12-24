@@ -117,7 +117,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         bRenderMovie = TTRUE;
 
     ThrowFrameEvent();
-    TUnk7F2B38EC::Unk7F1842D4();
+    TUnk7F2B38EC::DestroyBuffers();
     pRender->Update(a_fDeltaTime);
     pRender->BeginScene();
 
@@ -310,13 +310,13 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
 
     TRenderContext *pOldContext = pRender->GetCurrentContext();
     pRender->SetCurrentContext(pViewport->m_pRenderCtx);
-    pStack->Unk7F055528();
+    pStack->Reset();
     pStack->Top().Identity();
 
     pViewport->AllowBackgroundClear(TTRUE);
     pViewport->Begin();
     pCameraObject->Render();
-    pStack->Unk7F055548(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
+    pStack->Push(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
     TCameraObject *pOldCamera = pViewport->m_pRenderCtx->m_pCamera;
     pViewport->m_pRenderCtx->m_pCamera = pCameraObject;
 
@@ -388,7 +388,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 void ARenderer::RenderFocusModel(TFLOAT a_fDeltaTime)
 {
     if (g_oTheApp.m_bRenderWorld)
-        lbl_80135130->Unk7F027668(lbl_80135130->m_pUnk4C);
+        lbl_80135130->CullAndRender(lbl_80135130->m_pUnk4C);
 }
 
 void ARenderer::RenderHUD(TFLOAT a_fDeltaTime)
@@ -405,13 +405,13 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime, TViewport *a_pViewport, TCa
     TRenderContext *pOldContext = pRender->GetCurrentContext();
     TMatrixStack *pStack = &pRender->m_oMatrixStack;
     pRender->SetCurrentContext(a_pViewport->m_pRenderCtx);
-    pStack->Unk7F055528();
+    pStack->Reset();
     pStack->Top().Identity();
 
     a_pViewport->AllowBackgroundClear(a_bAllowBackgroundClear);
     a_pViewport->Begin();
     a_pCameraObject->Render();
-    pStack->Unk7F055548(a_pViewport->m_pRenderCtx->m_oWorldViewMatrix);
+    pStack->Push(a_pViewport->m_pRenderCtx->m_oWorldViewMatrix);
     TCameraObject *pOldCamera = a_pViewport->m_pRenderCtx->m_pCamera;
     a_pViewport->m_pRenderCtx->m_pCamera = a_pCameraObject;
 

@@ -62,9 +62,9 @@ void TUnk7F076BCC::UpdateLayout()
 {
     TUnk7F077878 *pDisplay = lbl_8013524C;
     TINT iPanel = pDisplay->GetPanel(m_pPlayer);
-    TINT iAnchor = pDisplay->Unk7F0781C0(iPanel);
+    TINT iAnchor = pDisplay->GetPanelAnchor(iPanel);
     m_oBack.SetAnchors(iAnchor, iAnchor);
-    TINT iNumberAnchor = pDisplay->Unk7F0781AC(iPanel);
+    TINT iNumberAnchor = pDisplay->GetContentAnchor(iPanel);
     m_oNumber.SetAnchors(iNumberAnchor, iNumberAnchor);
     if (iAnchor == 2) {
         if (!IsPictureMirrored(&m_oFace))

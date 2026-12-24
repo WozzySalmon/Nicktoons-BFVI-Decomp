@@ -52,22 +52,22 @@ public:
     TUnk7F163804(ASandMonster *a_pOwner);
     virtual ~TUnk7F163804();
 
-    void Unk7F1639E0(); // its start
-    void Unk7F1639F8(); // its end
-    void Unk7F163B80(); // stops it at once
-    void Unk7F163BA0(TFLOAT a_fDeltaTime);
+    void Start(); // its start
+    void BeginBreathing(); // its end
+    void Stop(); // stops it at once
+    void Update(TFLOAT a_fDeltaTime);
     // Holds the players that are near a_rcPosition.
     void CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius);
     // The one of what it holds to attack from a_rcPosition, or TNULL.
-    APlayerEntity *Unk7F164048(const TVector4 &a_rcPosition);
+    APlayerEntity *GetClosestVictim(const TVector4 &a_rcPosition);
     // Whether it holds a player.
-    TBOOL Unk7F1640E8();
+    TBOOL HasVictim();
     TBOOL IsEffectPlaying();
     TBOOL IsVictim(APlayerEntity *a_pPlayer);
     void UpdateVictims(TFLOAT a_fDeltaTime);
     void Release(Victim &a_rVictim);
     Victim *GetFreeVictim();
-    TBOOL Unk7F164524();
+    TBOOL IsActive();
 
     ASandMonster *m_pOwner;         // 0xC
     TVector4 m_vPosition;           // 0x10

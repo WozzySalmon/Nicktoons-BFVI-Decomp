@@ -35,7 +35,7 @@ void ACheatsEntryMenuState::OnActivate()
 
 void ACheatsEntryMenuState::OnRemoval()
 {
-    Unk7F044DEC();
+    GoBack();
     ABaseMenuState::OnRemoval();
 }
 

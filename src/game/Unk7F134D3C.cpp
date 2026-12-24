@@ -173,13 +173,13 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     case INTERACTIONTYPE_Art: {
         g_oTheApp.SetPaused(1);
         AArtMenuState *pState = new (g_apPoolBlocks[0]) AArtMenuState();
-        pState->Unk7F050CE4(0x11);
+        pState->Enter(0x11);
         return;
     }
     case INTERACTIONTYPE_CutScenes: {
         g_oTheApp.SetPaused(1);
         ACutSceneBrowserState *pState = new (g_apPoolBlocks[0]) ACutSceneBrowserState();
-        pState->Unk7F050CE4(0x13);
+        pState->Enter(0x13);
         return;
     }
     case INTERACTIONTYPE_Trophies:
@@ -198,7 +198,7 @@ void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
     if (m_iBuildingState != STATE_Hidden) {
-        if (lbl_8013558C->Unk7F10E1D4(GetPosition(), m_fInteractionRadius, TTRUE) != TNULL) {
+        if (lbl_8013558C->GetCharacterInRange(GetPosition(), m_fInteractionRadius, TTRUE) != TNULL) {
             if (!m_bPlayerNear) {
                 TINT iDescription;
                 TUnk80135248 *pPopup = lbl_80135248;

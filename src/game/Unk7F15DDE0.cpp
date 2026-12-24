@@ -73,14 +73,14 @@ AProjectileManager::~AProjectileManager()
     m_pTRB = TNULL;
 }
 
-void AProjectileManager::Unk7F15DEC8(const TCHAR *a_szFileName)
+void AProjectileManager::StartLoading(const TCHAR *a_szFileName)
 {
     m_pResource = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
     m_pResource->InitJob(new TTRB(), a_szFileName);
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pResource);
 }
 
-TBOOL AProjectileManager::Unk7F15DF3C()
+TBOOL AProjectileManager::UpdateLoading()
 {
     if (m_pResource != TNULL && m_pResource->IsFinished()) {
         m_pTRB = m_pResource->GetTRB();

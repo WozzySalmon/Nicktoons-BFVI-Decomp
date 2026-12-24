@@ -99,7 +99,7 @@ TParticleSystem::~TParticleSystem()
 {
     StopAllParticles();
     s_pSingleton = TNULL;
-    TRenderGCInterface::GetSingleton()->Unk7F18522C();
+    TRenderGCInterface::GetSingleton()->WaitForEndOfRender();
     DestroyMeshes();
     Destroy();
     delete m_pEffectManager;
@@ -107,7 +107,7 @@ TParticleSystem::~TParticleSystem()
 
 void TParticleSystem::Destroy()
 {
-    TRenderGCInterface::GetSingleton()->Unk7F18522C();
+    TRenderGCInterface::GetSingleton()->WaitForEndOfRender();
     if (m_pTextures) {
         if (m_fnTexturesDestroyed)
             m_fnTexturesDestroyed(m_pTextures);
@@ -314,7 +314,7 @@ void TParticleSystem::LoadTRB(TTRB *a_pTRB, TTRB *a_pTexturesTRB, const TCHAR *a
     m_pTextures = AMaterialLibraryManagerList::ms_pSingleton->CreateLibraryFromTRB(m_pTexturesTRB, szPath);
     if (m_fnTexturesLoaded)
         m_fnTexturesLoaded(m_pTextures);
-    TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+    TUnk80196104::GetSingleton()->ExitOnReset(1);
     m_pTRB = a_pTRB;
     TUINT32 *puiVersion = (TUINT32 *)a_pTRB->GetSymbolAddress("Header");
     if (*puiVersion == 0x01000003) {

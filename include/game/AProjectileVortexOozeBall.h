@@ -14,7 +14,7 @@ public:
     virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
     virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
 
-    void Unk7F15BCAC(TFLOAT a_fRadius);
+    void SetRadius(TFLOAT a_fRadius);
     void SetTarget(TVector4 a_vTarget) TSTRIPPED;
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

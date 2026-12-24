@@ -273,12 +273,12 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
 
     APlayerEntity *pPlayer1;
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 0)
-        pPlayer1 = TUnk8013558C::ms_pSingleton->Unk7F10E400(0);
+        pPlayer1 = TUnk8013558C::ms_pSingleton->GetCharacterAt(0);
     else
-        pPlayer1 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(TUnk8013558C::ms_pSingleton->m_iUnk50)->m_pPlayer;
+        pPlayer1 = TUnk8013558C::ms_pSingleton->GetPlayerAt(TUnk8013558C::ms_pSingleton->m_iUnk50)->m_pPlayer;
     APlayerEntity *pPlayer2 = TNULL;
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
-        pPlayer2 = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(TUnk8013558C::ms_pSingleton->GetOtherPlayer())->m_pPlayer;
+        pPlayer2 = TUnk8013558C::ms_pSingleton->GetPlayerAt(TUnk8013558C::ms_pSingleton->GetOtherPlayer())->m_pPlayer;
 
     m_bCatapult = !pPlayer2 && pPlayer1->IsInCatapult();
 
@@ -764,7 +764,7 @@ void AGameCamera::UpdateCylinder(TFLOAT &a_rfFOV, TFLOAT a_fDistance, TBOOL a_bT
 
 void AGameCamera::UpdateCatapult()
 {
-    APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_pPlayer;
+    APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer;
 
     TVector4 vBack;
     vBack.Set(pPlayer->GetTransform().AsBasisVector3(BASISVECTOR_FORWARD));
@@ -790,10 +790,10 @@ void AGameCamera::UpdateCatapult()
             TVector4 vAxis;
             vAxis.CrossProduct(vFlat, vBack);
             vAxis.Normalise();
-            vBack = TVector4::Unk7F299680(vStart, vAxis, fMaxPitch);
+            vBack = TVector4::RotateAboutAxis(vStart, vAxis, fMaxPitch);
             vBack.Normalise();
             vBack.Multiply(m_cvCataRear.GetFloat());
-            vUp = TVector4::Unk7F299680(TVector4::VEC_NEGY, vAxis, fMaxPitch);
+            vUp = TVector4::RotateAboutAxis(TVector4::VEC_NEGY, vAxis, fMaxPitch);
             vUp.Normalise();
             vUp.Multiply(m_cvCataUp.GetFloat());
             bLimited = TTRUE;

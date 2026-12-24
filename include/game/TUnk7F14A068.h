@@ -18,12 +18,12 @@ public:
 
     // Starts a search: the network nodes near a_rcPosition (at most
     // a_iMaxNodes within a_fRange) are the candidates.
-    void Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
+    void StartSearch(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
                      ABaseEntity *a_pEntity);
     // Ends the search.
-    void Unk7F14A220();
+    void EndSearch();
     // Tries the next candidates; TTRUE while there are more.
-    TBOOL Unk7F14A23C();
+    TBOOL UpdateSearch();
 
     AAINetwork::ClosestNodes m_oNodes;                // 0x0: the candidates
     AAINetwork::ClosestNodes::Iterator m_itCandidate; // 0xFA4: the next one

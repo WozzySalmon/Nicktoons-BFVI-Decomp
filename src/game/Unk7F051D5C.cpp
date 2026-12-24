@@ -19,9 +19,9 @@
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
-void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F044E18");
-void fn_7F044EB0() __asm__("fn_7F044EB0");
-void fn_7F045014() __asm__("fn_7F045014");
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
+void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
+void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 
 TClass *ASplashScreenState::GetClass() const { return &ms_oClass; }
 TObject *ASplashScreenState::CreateTObject() { return (TObject *)new ASplashScreenState(); }
@@ -41,7 +41,7 @@ ASplashScreenState::ASplashScreenState()
 void ASplashScreenState::OnInsertion()
 {
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
-    fn_7F044E18(strBackground.GetBuffer(), 0);
+    ShowBackgroundPicture(strBackground.GetBuffer(), 0);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(544));
     m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC);
@@ -51,18 +51,18 @@ void ASplashScreenState::OnInsertion()
     m_oText.SetAnchors(7, 7);
     m_oText.m_oTransform.SetTranslation(pData->m_fUnkA08, -pData->m_fUnkA0C);
     ABaseMenuState::OnInsertion();
-    Unk7F044FA8(13, 7, 0.0f, 0.0f);
-    fn_7F045014();
+    PlaceButtonPrompts(13, 7, 0.0f, 0.0f);
+    PlayMenuMusic();
 }
 
 void ASplashScreenState::OnRemoval()
 {
-    fn_7F044EB0();
+    HideBackgroundPicture();
     if (m_iNext == Next_MainMenu) {
         AMainMenuState *pMenu = new (g_apPoolBlocks[0]) AMainMenuState();
-        pMenu->Unk7F050CE4(0);
+        pMenu->Enter(0);
     } else {
-        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+        TUnk801350BC::ms_pSingleton->StopAll();
         TUnk7F043D8C *pMovie = new (g_apPoolBlocks[0]) TUnk7F043D8C(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
         pMovie->m_bAnyButton = 1;
         AGameStateController::ms_pSingleton->PushState(pMovie);
@@ -86,7 +86,7 @@ TBOOL ASplashScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ASplashScreenState::OnDeactivate()
 {
-    lbl_801351E8->Unk7F050E54();
+    lbl_801351E8->Hide();
     m_oText.RemoveSelf();
     ABaseMenuState::OnDeactivate();
 }
@@ -96,7 +96,7 @@ void ASplashScreenState::OnActivate()
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
     lbl_80135098->SetContext(4);
-    Unk7F044FA8(13, 7, 0.0f, 0.0f);
-    lbl_801351E8->Unk7F051010(0x40);
-    lbl_801351E8->Unk7F050EAC();
+    PlaceButtonPrompts(13, 7, 0.0f, 0.0f);
+    lbl_801351E8->ShowForState(0x40);
+    lbl_801351E8->Show();
 }

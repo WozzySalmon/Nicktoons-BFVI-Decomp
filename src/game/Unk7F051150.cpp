@@ -50,16 +50,16 @@ void AOptionsMenuState::OnRemoval()
     switch (m_iUnk159C) {
     case 0: {
         AAudioSettingsMenuState *pMenu = new AAudioSettingsMenuState();
-        pMenu->Unk7F050CE4(0xF);
+        pMenu->Enter(0xF);
         break;
     }
     case 1: {
         AControllerHelpMenuState *pMenu = new AControllerHelpMenuState();
-        pMenu->Unk7F050CE4(0x10);
+        pMenu->Enter(0x10);
         break;
     }
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

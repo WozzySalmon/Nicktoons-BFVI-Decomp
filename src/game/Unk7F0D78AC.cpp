@@ -67,7 +67,7 @@ void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
             GetSchedule()->StartSchedule(31);
         }
     } else {
-        m_pBreath->Unk7F163B80();
+        m_pBreath->Stop();
     }
     AEnemy::SetActive(a_bActive, a_bUnk);
 }
@@ -88,7 +88,7 @@ TFLOAT ASandMonster::GetVisualRange() { return GetData()->m_fVisualRange; }
 
 TINT ASandMonster::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 
-TFLOAT ASandMonster::Unk7F0D7D38() { return GetData()->m_fQuicksandScale; }
+TFLOAT ASandMonster::GetQuicksandScale() { return GetData()->m_fQuicksandScale; }
 
 TFLOAT ASandMonster::GetUnkB4() { return GetData()->m_fUnkB4; }
 
@@ -171,13 +171,13 @@ void ASandMonster::OnEnterState(TINT a_iState)
         HitGround(GetPosition() + GetTransform().AsBasisVector4(BASISVECTOR_FORWARD) * 1.2f);
         break;
     case STATE_BreathStart:
-        m_pBreath->Unk7F1639E0();
+        m_pBreath->Start();
         break;
     case STATE_BreathEnd:
-        m_pBreath->Unk7F1639F8();
+        m_pBreath->BeginBreathing();
         break;
     case STATE_BreathRecover:
-        m_pBreath->Unk7F163B80();
+        m_pBreath->Stop();
         m_bCanJump = TTRUE;
         break;
     case STATE_StunStart:
@@ -208,7 +208,7 @@ void ASandMonster::OnLeaveState(TINT a_iState)
 void ASandMonster::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pBreath)
-        m_pBreath->Unk7F163BA0(a_fDeltaTime);
+        m_pBreath->Update(a_fDeltaTime);
     ASandGrunt::Tick(a_fDeltaTime);
 }
 
@@ -300,7 +300,7 @@ void ASandMonster::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case 6:
-        m_pBreath->Unk7F163B80();
+        m_pBreath->Stop();
         if (Unk91())
             m_fStunTimer = GetData()->m_fStunTime;
         break;
@@ -321,7 +321,7 @@ void ASandMonster::InitTask34State() { SetState(STATE_StunStart); }
 TBOOL ASandMonster::UpdateDeathState(TFLOAT a_fDeltaTime)
 {
     if (m_pBreath)
-        return AEnemy::UpdateDeathState(a_fDeltaTime) && Unk7F0D9268();
+        return AEnemy::UpdateDeathState(a_fDeltaTime) && IsBreathOver();
     return AEnemy::UpdateDeathState(a_fDeltaTime);
 }
 
@@ -435,7 +435,7 @@ void ASandMonster::InitJump()
     }
     if (m_oTrajectory.IsActive())
         m_oTrajectory.SetActive(TFALSE);
-    ABaseEntity *pTarget = Unk7F0D92B8();
+    ABaseEntity *pTarget = GetBreathVictim();
     if (pTarget) {
         GetBehaviour()->SetSelectedEnemy(pTarget);
     } else {
@@ -481,7 +481,7 @@ void ASandMonster::HitGround(const TVector4 &a_rcPosition)
     }
 }
 
-TBOOL ASandMonster::Unk7F0D920C()
+TBOOL ASandMonster::CheckAttackFailed()
 {
     if (m_bAttackFailed) {
         m_bAttackFailed = TFALSE;
@@ -490,18 +490,18 @@ TBOOL ASandMonster::Unk7F0D920C()
     return TFALSE;
 }
 
-TBOOL ASandMonster::Unk7F0D9234()
+TBOOL ASandMonster::HasVictim()
 {
     if (m_pBreath)
-        return m_pBreath->Unk7F1640E8();
+        return m_pBreath->HasVictim();
     return TTRUE;
 }
 
-TBOOL ASandMonster::Unk7F0D9268() { return !m_pBreath->Unk7F164524(); }
+TBOOL ASandMonster::IsBreathOver() { return !m_pBreath->IsActive(); }
 
-void ASandMonster::Unk7F0D9294() { m_pBreath->Unk7F163B80(); }
+void ASandMonster::StopBreath() { m_pBreath->Stop(); }
 
-ABaseEntity *ASandMonster::Unk7F0D92B8() { return m_pBreath->Unk7F164048(GetPosition()); }
+ABaseEntity *ASandMonster::GetBreathVictim() { return m_pBreath->GetClosestVictim(GetPosition()); }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.

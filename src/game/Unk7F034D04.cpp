@@ -108,7 +108,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    fn_7F1855A4(&oModelView, &oTransform);
+    ConvertMatrixToGX(&oModelView, &oTransform);
     fn_8003EB54(&oModelView, 0);
     fn_8003EBF4(0);
     fn_8003BAF4(0);
@@ -127,7 +127,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pMaterial->m_pTextures[0];
     fn_8003E6C0(1);
     if (pTexture != TNULL) {
-        pTexture->Unk7F185DE8(0, 0);
+        pTexture->Bind(0, 0);
         fn_8003C930(1);
         fn_8003DCDC(0, 0);
         fn_8003B04C(1);
@@ -184,7 +184,7 @@ void ASpriteShader::RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TF
     GXColor oWhite = { 0xFF, 0xFF, 0xFF, 0xFF };
     fn_8003C760(4, oWhite);
     fn_8003C848(5, oWhite);
-    fn_7F1855A4(&oModelView, &oTransform);
+    ConvertMatrixToGX(&oModelView, &oTransform);
     fn_8003EB54(&oModelView, 0);
     fn_8003EBF4(0);
     fn_8003BAF4(0);
@@ -215,7 +215,7 @@ void ASpriteShader::RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TF
 
     TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
-        pTexture->Unk7F185DE8(0, 0);
+        pTexture->Bind(0, 0);
         fn_8003C930(1);
         fn_8003DCDC(0, 0);
         fn_8003B04C(1);
@@ -253,7 +253,7 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    fn_7F1855A4(&oModelView, &oTransform);
+    ConvertMatrixToGX(&oModelView, &oTransform);
     fn_8003EB54(&oModelView, 0);
     fn_8003EBF4(0);
     fn_8003BAF4(0);
@@ -283,7 +283,7 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
 
     TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
-        pTexture->Unk7F185DE8(0, 0);
+        pTexture->Bind(0, 0);
         fn_8003C930(1);
         fn_8003DCDC(0, 0);
         fn_8003B04C(1);
@@ -359,7 +359,7 @@ void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFL
 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    fn_7F1855A4(&oModelView, &oTransform);
+    ConvertMatrixToGX(&oModelView, &oTransform);
     fn_8003EB54(&oModelView, 0);
     fn_8003EBF4(0);
     fn_8003BAF4(0);
@@ -401,7 +401,7 @@ void ASpriteShader::BeginMeshGeneration()
 void ASpriteShader::EndMeshGeneration()
 {
     if (m_itCurrentMesh != m_lMeshes.End()) {
-        ASpriteMesh *pMesh = Unk7F036308();
+        ASpriteMesh *pMesh = GetCurrentMesh();
         pMesh->Unlock((TUINT16)m_iNumVertices, (TUINT16)m_iNumIndices);
         if (pMesh->m_uiNumIndices != 0) {
             pMesh->Validate();
@@ -410,7 +410,7 @@ void ASpriteShader::EndMeshGeneration()
     }
 }
 
-ASpriteMesh *ASpriteShader::Unk7F036308()
+ASpriteMesh *ASpriteShader::GetCurrentMesh()
 {
     return m_itCurrentMesh->m_pMesh;
 }

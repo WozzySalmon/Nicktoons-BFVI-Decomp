@@ -44,7 +44,7 @@ public:
     void SoundOff();
     void SoundOn();
     // Shows the whole picture again.
-    void Unk7F010C60();
+    void ResetDisplayCopy();
     void CloseMovie();
 
     TBOOL m_bIsPlaying;             // 0x24

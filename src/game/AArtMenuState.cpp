@@ -12,8 +12,8 @@ extern TUnk7F065C84 lbl_800CB640; // the picture behind the menu
 static inline TBOOL IsPictureLoaded() { return !lbl_800CB640.GetState(); }
 
 // Shows a picture behind the menu, and takes it away.
-void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F044E18");
-void fn_7F044EB0() __asm__("fn_7F044EB0");
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
+void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
 
 TClass *AArtMenuState::GetClass() const { return &ms_oClass; }
 TObject *AArtMenuState::CreateTObject() { return (TObject *)new AArtMenuState(); }
@@ -50,7 +50,7 @@ void AArtMenuState::OnActivate()
     m_oUnk1604.SetColour(0xFF);
     m_oUnk1604.SetAlpha(1.0f);
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(3, 7, fOffset, fOffset);
+    PlaceButtonPrompts(3, 7, fOffset, fOffset);
     AInputManager2::ms_pSingleton->SetContext(5);
     m_oUnk2C.RemoveSelf();
 }
@@ -80,7 +80,7 @@ TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (m_bFirst == TTRUE && IsPictureLoaded() == TTRUE) {
-        fn_7F044E18(GetPictureName(), 1);
+        ShowBackgroundPicture(GetPictureName(), 1);
         lbl_80135760->GetRootElement()->AddChildHead(&m_oUnk1604);
         m_bFirst = TFALSE;
     }
@@ -104,8 +104,8 @@ TBOOL AArtMenuState::UpdateInput(TFLOAT a_fDeltaTime)
     }
 
     if (bChanged == TTRUE && !m_bFirst && !lbl_800CB640.GetState()) {
-        fn_7F044EB0();
-        fn_7F044E18(GetPictureName(), 1);
+        HideBackgroundPicture();
+        ShowBackgroundPicture(GetPictureName(), 1);
         lbl_80135760->GetRootElement()->AddChildHead(&m_oUnk1604);
     }
     return TFALSE;
@@ -113,7 +113,7 @@ TBOOL AArtMenuState::UpdateInput(TFLOAT a_fDeltaTime)
 
 void AArtMenuState::OnRemoval()
 {
-    fn_7F044EB0();
+    HideBackgroundPicture();
     g_oTheApp.SetPaused(TFALSE);
     ABaseMenuState::OnRemoval();
 }

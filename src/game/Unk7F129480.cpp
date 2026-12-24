@@ -42,7 +42,7 @@ void APropTriggerEnemyGroup::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_fConstantDelayTime, "ConstantDelayTime");
     a_pProperties->GetValue(&m_fWaveDelay, "Delay");
     m_fWaveTimer = m_fWaveDelay;
-    a_pProperties->Unk7F0C8EF8(&m_bSpawnOnTriggerOnly, "SpawnOnTriggerOnly");
+    a_pProperties->GetBoolValue(&m_bSpawnOnTriggerOnly, "SpawnOnTriggerOnly");
     TINT iPickupType;
     a_pProperties->GetValue(&iPickupType, "PickupType");
     m_iPickupType = iPickupType;
@@ -230,7 +230,7 @@ void APropTriggerEnemyGroup::ReserveEnemies()
     for (TINT i = 0; i < NUM_ENEMYTYPES; i++) {
         TINT iCount = oCounts[i];
         if (iCount > 0)
-            lbl_8013552C->Unk7F0C59E0(i, iCount + 4, TFALSE);
+            lbl_8013552C->AddEnemyCount(i, iCount + 4, TFALSE);
     }
 }
 

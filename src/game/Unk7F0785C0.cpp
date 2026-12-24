@@ -110,10 +110,10 @@ void TUnk7F0785C0::Tick(TFLOAT a_fDeltaTime)
             SetVisible(m_bUnk74);
             if ((m_pOwner->GetFlags() & 0xE00) != 0x800) {
                 m_fScale = 1.0f;
-                Unk7F078E60(a_fDeltaTime);
+                UpdateShown(a_fDeltaTime);
             } else {
                 m_fScale = 0.8f;
-                Unk7F078E98(a_fDeltaTime);
+                UpdateHidden(a_fDeltaTime);
             }
         }
     }
@@ -166,13 +166,13 @@ void TUnk7F0785C0::UpdatePosition()
     SetTransform(vScreen.x, vScreen.y, 0.0f);
 }
 
-void TUnk7F0785C0::Unk7F078E60(TFLOAT a_fDeltaTime)
+void TUnk7F0785C0::UpdateShown(TFLOAT a_fDeltaTime)
 {
     ShowPictures(TTRUE);
     UpdatePosition();
 }
 
-void TUnk7F0785C0::Unk7F078E98(TFLOAT a_fDeltaTime)
+void TUnk7F0785C0::UpdateHidden(TFLOAT a_fDeltaTime)
 {
     ShowPictures(TFALSE);
 }

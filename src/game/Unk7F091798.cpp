@@ -89,14 +89,14 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
             vPosition += rTransform.AsBasisVector4(BASISVECTOR_RIGHT) * m_oBlendVecParams.m_afTo[0];
             vPosition += rTransform.AsBasisVector4(BASISVECTOR_UP) * -m_oBlendVecParams.m_afTo[1];
             vPosition += rTransform.AsBasisVector4(BASISVECTOR_FORWARD) * m_oBlendVecParams.m_afTo[2];
-            a_rInstance.m_apModels[m_oBlendVecParams.m_iModel]->Unk7F0268FC(vPosition);
+            a_rInstance.m_apModels[m_oBlendVecParams.m_iModel]->SetPosition(vPosition);
             return TTRUE;
         }
         TFLOAT fBlend = CalculateBlendValue((a_fTime - m_fTime) / m_oBlendVecParams.m_fDuration);
         vPosition += rTransform.AsBasisVector4(BASISVECTOR_RIGHT) * (fBlend * (m_oBlendVecParams.m_afTo[0] - m_oBlendVecParams.m_afFrom[0]) + m_oBlendVecParams.m_afFrom[0]);
         vPosition += rTransform.AsBasisVector4(BASISVECTOR_UP) * -(fBlend * (m_oBlendVecParams.m_afTo[1] - m_oBlendVecParams.m_afFrom[1]) + m_oBlendVecParams.m_afFrom[1]);
         vPosition += rTransform.AsBasisVector4(BASISVECTOR_FORWARD) * (fBlend * (m_oBlendVecParams.m_afTo[2] - m_oBlendVecParams.m_afFrom[2]) + m_oBlendVecParams.m_afFrom[2]);
-        a_rInstance.m_apModels[m_oBlendVecParams.m_iModel]->Unk7F0268FC(vPosition);
+        a_rInstance.m_apModels[m_oBlendVecParams.m_iModel]->SetPosition(vPosition);
         return TFALSE;
     }
 #define EXECUTE_TRANSLATE_AXIS(BASIS, SIGN)                                                                                                      \
@@ -105,12 +105,12 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         TVector4 vPosition = rTransform.GetTranslation();                                                                                        \
         if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {                                                                                \
             vPosition += rTransform.AsBasisVector4(BASIS) * SIGN(m_oBlendParams.m_fTo);                                                          \
-            a_rInstance.m_apModels[m_oBlendParams.m_iModel]->Unk7F0268FC(vPosition);                                                             \
+            a_rInstance.m_apModels[m_oBlendParams.m_iModel]->SetPosition(vPosition);                                                             \
             return TTRUE;                                                                                                                        \
         }                                                                                                                                        \
         TFLOAT fBlend = CalculateBlendValue((a_fTime - m_fTime) / m_oBlendParams.m_fDuration);                                                   \
         vPosition += rTransform.AsBasisVector4(BASIS) * SIGN(fBlend * (m_oBlendParams.m_fTo - m_oBlendParams.m_fFrom) + m_oBlendParams.m_fFrom); \
-        a_rInstance.m_apModels[m_oBlendParams.m_iModel]->Unk7F0268FC(vPosition);                                                                 \
+        a_rInstance.m_apModels[m_oBlendParams.m_iModel]->SetPosition(vPosition);                                                                 \
         return TFALSE;                                                                                                                           \
     }
     case TYPE_TRANSLATEX:
@@ -122,7 +122,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
 #define EXECUTE_ROTATE_AXIS(ROTATE)                                                                              \
     {                                                                                                            \
         TMatrix44 oTransform;                                                                                    \
-        a_rInstance.m_apModels[m_oBlendParams.m_iModel]->Unk7F02688C(oTransform);                                \
+        a_rInstance.m_apModels[m_oBlendParams.m_iModel]->GetMatrix(oTransform);                                \
         TVector4 vPosition = oTransform.GetTranslation();                                                        \
         oTransform = a_rInstance.m_oTransform;                                                                   \
         if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {                                                \
@@ -249,7 +249,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         if (m_oSpinParams.m_fSpeed == 0.0f)                                                                                     \
             return TTRUE;                                                                                                       \
         TMatrix44 oTransform;                                                                                                   \
-        a_rInstance.m_apModels[m_oSpinParams.m_iModel]->Unk7F02688C(oTransform);                                                \
+        a_rInstance.m_apModels[m_oSpinParams.m_iModel]->GetMatrix(oTransform);                                                \
         oTransform.ROTATE(lbl_80136CB4 * m_oSpinParams.m_fSpeed * a_fDeltaTime);                                                \
         a_rInstance.m_apModels[m_oSpinParams.m_iModel]->SetMatrix(oTransform);                                                  \
         return TFALSE;                                                                                                          \
@@ -333,7 +333,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
 #define EXECUTE_SET_ROTATION(ROTATE)                                                                                                          \
     {                                                                                                                                         \
         TMatrix44 oTransform;                                                                                                                 \
-        a_rInstance.m_apModels[m_oSetRotationsParams.m_iModel]->Unk7F02688C(oTransform);                                                      \
+        a_rInstance.m_apModels[m_oSetRotationsParams.m_iModel]->GetMatrix(oTransform);                                                      \
         oTransform.ROTATE(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(m_oSetRotationsParams.m_fMin, m_oSetRotationsParams.m_fMax));     \
         a_rInstance.m_apModels[m_oSetRotationsParams.m_iModel]->SetMatrix(oTransform);                                                        \
         break;                                                                                                                                \

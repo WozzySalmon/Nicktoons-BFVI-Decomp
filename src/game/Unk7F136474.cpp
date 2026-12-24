@@ -17,7 +17,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
-    TINT Unk7F13663C(ABaseEntity *a_pEntity);
+    TINT GetPlayerNumber(ABaseEntity *a_pEntity);
 
     TBOOL m_bReached; // 0xA0
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
@@ -51,7 +51,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
 {
     if (m_bReached == TTRUE)
         return;
-    if ((a_rPacket.m_iUnk0 == 3 && Unk7F13663C(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
+    if ((a_rPacket.m_iUnk0 == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
         fn_7F1413B4(&GetPosition());
         if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
             ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
@@ -60,7 +60,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
 }
 
 // The number of the player a_pEntity is, or 0.
-TINT APropDestination::Unk7F13663C(ABaseEntity *a_pEntity)
+TINT APropDestination::GetPlayerNumber(ABaseEntity *a_pEntity)
 {
     TINT iPlayer = 0;
     TObject *pObject = (TObject *)a_pEntity;

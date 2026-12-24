@@ -43,27 +43,27 @@ void ANewGameMenuState::OnInsertion()
     ABaseMenuState::OnInsertion();
 }
 
-void ANewGameMenuState::Unk7F057360(TINT a_iSlot)
+void ANewGameMenuState::PickSlot(TINT a_iSlot)
 {
     if (m_pFile->m_pUnkC->GetSlot(a_iSlot).m_iUnk0) {
         AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TTRUE);
-        pMenu->Unk7F050CE4(0x23);
+        pMenu->Enter(0x23);
     } else {
         AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TFALSE);
-        pMenu->Unk7F050CE4(0x23);
+        pMenu->Enter(0x23);
     }
 }
 
 void ANewGameMenuState::OnRemoval()
 {
     if (m_iUnk159C >= 0 && m_iUnk159C < 3) {
-        Unk7F057360(m_iUnk159C);
+        PickSlot(m_iUnk159C);
     } else {
         delete m_pFile;
         if (!AAutosaveManager::GetSingleton()->IsUnk35C())
-            Unk7F044DEC();
+            GoBack();
     }
     ABaseMenuState::OnRemoval();
 }

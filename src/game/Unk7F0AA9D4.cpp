@@ -15,10 +15,10 @@ TUnk7F0AA9D4::TUnk7F0AA9D4()
     m_iStep = 0;
     for (TINT i = 0; i < 3; i++) {
         TUnk7F0A7D38 *pData = m_pSKU->m_pSaveData->m_pUnkC;
-        pData->GetSlot(i).m_oUnk4.Unk7F0A7AB4();
+        pData->GetSlot(i).m_oUnk4.Reset();
         pData->GetSlot(i).m_iUnk0 = 0;
     }
-    m_pSKU->m_pSaveData->Unk7F0A7D5C();
+    m_pSKU->m_pSaveData->ResetSettings();
     SetStep(1);
 }
 

@@ -142,7 +142,7 @@ void TUnk7F065C84::CreatePictures()
                 (A2GUIMaterial *)lbl_80135760->GetRenderer()->CreateMaterial(strTexture.GetBuffer());
             pMaterial->SetBlendMode(1);
             m_apPictures[iPicture]->m_pMaterial = (T2GUIMaterial *)pMaterial;
-            ((TUnk7F18585C *)pMaterial->m_pTextures[0])->Unk7F185804(0, 0);
+            ((TUnk7F18585C *)pMaterial->m_pTextures[0])->SetWrap(0, 0);
             TFLOAT fV = 1.0f;
             TVector2 *pUVs = m_apPictures[iPicture]->m_pUVs;
             if (iRow > 0)

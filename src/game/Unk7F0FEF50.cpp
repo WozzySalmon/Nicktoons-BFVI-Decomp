@@ -279,7 +279,7 @@ void APlayerEntity::SetForced(TINT a_eForced)
         TUnk7F10E30CEntry *pEntry = m_pEntry;
         SetPlayer(TNULL, TFALSE);
         m_pEntry = pEntry;
-        ((APlayerBehaviour *)GetBehaviour())->Unk7F166AFC(a_eForced);
+        ((APlayerBehaviour *)GetBehaviour())->SetForcedSchedule(a_eForced);
         return;
     }
     if (!m_iUnk120 && m_pEntry)
@@ -422,14 +422,14 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 0x13:
         if (m_iUnk120) {
             SetForced(0);
-            ((APlayerBehaviour *)GetBehaviour())->Unk7F166C7C(((const TVector4 *)a_rcPacket.m_pUnk4)[0], ((const TVector4 *)a_rcPacket.m_pUnk4)[1]);
+            ((APlayerBehaviour *)GetBehaviour())->SetHintPlace(((const TVector4 *)a_rcPacket.m_pUnk4)[0], ((const TVector4 *)a_rcPacket.m_pUnk4)[1]);
         }
         break;
     case 0xE: {
         m_uiPlayerFlags |= FLAG_NoRespawnPoint;
         TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
-        if (pPlayers->Unk7F10E2B8(pPlayers->m_iUnk50)->m_pPlayer == this && pPlayers->m_oUnk04.Size() == 2)
-            pPlayers->Unk7F10EBF4();
+        if (pPlayers->GetPlayerAt(pPlayers->m_iUnk50)->m_pPlayer == this && pPlayers->m_oUnk04.Size() == 2)
+            pPlayers->SwapPlayers();
         break;
     }
     case 0x1B:
@@ -449,12 +449,12 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         TINT iType = piPickup[0];
         switch (iType) {
         case 0xE:
-            TUnk7F090D4C::ms_pSingleton->Unk7F090FCC(this, 1);
+            TUnk7F090D4C::ms_pSingleton->PlayEffect(this, 1);
             if (m_pEntry)
                 m_pEntry->AddHealth(piPickup[1]);
             break;
         case 0xF:
-            TUnk7F090D4C::ms_pSingleton->Unk7F090FCC(this, 0);
+            TUnk7F090D4C::ms_pSingleton->PlayEffect(this, 0);
             if (m_pEntry)
                 m_pEntry->AddEnergy(piPickup[1]);
             break;
@@ -474,7 +474,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             break;
         }
         TINT iCount = piPickup[1];
-        APickupManager::ms_pSingleton->AddPickups(iType, TUnk8013558C::ms_pSingleton->Unk7F10EB48(this), iCount);
+        APickupManager::ms_pSingleton->AddPickups(iType, TUnk8013558C::ms_pSingleton->GetPlayerIndex(this), iCount);
         break;
     }
     case 0x17: {
@@ -552,7 +552,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         GetMotor()->SetCustomGravity(ms_pData->m_fUnkC8);
     } else if (a_iState == pStates->m_iPoundLand) {
         Attack(0.0f, 5, 14, -1.0f, ms_pData->m_fUnkD4, 0.2f, 0, ms_pData->m_iUnkDC);
-        ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, ms_pData->m_fUnkE0, ms_pData->m_fUnkE4);
+        ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, ms_pData->m_fUnkE0, ms_pData->m_fUnkE4);
         Vibrate(8);
     } else if (IsFloatState(a_iState) == TTRUE) {
         GetMotor()->SetCustomFriction(*ms_pData->m_pvUnk5C);
@@ -566,8 +566,8 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         m_fBounceSpeed = 2.0f;
     } else if (a_iState == pStates->m_iDead) {
         TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
-        if (pPlayers->m_oUnk04.Size() > 1 && pPlayers->Unk7F10E2B8(pPlayers->m_iUnk50) == m_pEntry)
-            pPlayers->Unk7F10EBF4();
+        if (pPlayers->m_oUnk04.Size() > 1 && pPlayers->GetPlayerAt(pPlayers->m_iUnk50) == m_pEntry)
+            pPlayers->SwapPlayers();
     }
     if (m_pShell && !IsAnyShellState(GetStates(), a_iState)) {
         APickupableComponent::ThrowData oData(TFALSE, TVector4::VEC_ZERO);
@@ -1116,7 +1116,7 @@ void APlayerEntity::Unk115(TFLOAT a_fDeltaTime) {}
 void APlayerEntity::UpdateAICombo(TFLOAT a_fDeltaTime)
 {
     if (!m_iUnk120 && !HasPlayerFlag(FLAG_NextAttack) && CanGoOnAttacking() == TTRUE) {
-        if (((APlayerBehaviour *)GetBehaviour())->Unk7F166F64())
+        if (((APlayerBehaviour *)GetBehaviour())->IsSelectedEnemyInRange())
             m_uiPlayerFlags |= FLAG_NextAttack;
         else
             m_uiPlayerFlags &= ~FLAG_NextAttack;
@@ -1414,7 +1414,7 @@ void APlayerEntity::FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngl
         TVector4 vAxis;
         vAxis.CrossProduct(TVector4::VEC_NEGY, vAlong);
         vAxis.Normalise();
-        TFLOAT fHeight = TMath::Abs(TVector4::Unk7F299680(vAlong, vAxis, a_fAngle).y);
+        TFLOAT fHeight = TMath::Abs(TVector4::RotateAboutAxis(vAlong, vAxis, a_fAngle).y);
         TFLOAT fLowest = GetBasePosition().y + fHeight;
         TFLOAT fHighest = GetBasePosition().y - fHeight;
         if (fTop > fLowest || fBottom < fHighest)
@@ -1808,7 +1808,7 @@ void APlayerEntity::SetTrapped(TBOOL a_bTrapped, TFLOAT a_fTime)
         m_oTrapFX.TriggerEffect(GetTransform());
 }
 
-TBOOL APlayerEntity::Unk7F1088E4()
+TBOOL APlayerEntity::IsPlayedOrFloating()
 {
     if (!m_iUnk120)
         return IsFloatState(m_iUnk0C) != TFALSE;
@@ -2048,7 +2048,7 @@ TBOOL APlayerEntity::UpdateHintState(TFLOAT a_fDeltaTime)
                     m_fHintTime = 100.0f;
                 }
             }
-        } else if (!pAnimations->Unk7F0286CC(m_iHintAnimation) || pAnimations->IsAnimationFinished(m_iHintAnimation)) {
+        } else if (!pAnimations->GetAnimation(m_iHintAnimation) || pAnimations->IsAnimationFinished(m_iHintAnimation)) {
             GetPoseController()->SetStateDirty();
             m_fHintTime = pHint->m_fRepeatDelay;
             m_uiPlayerFlags |= FLAG_HintDone;
@@ -2217,7 +2217,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
     TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
     if (!pPlayers->m_oUnk04.Size())
         return;
-    APlayerEntity *pMain = pPlayers->Unk7F10E2B8(pPlayers->m_iUnk50)->m_pPlayer;
+    APlayerEntity *pMain = pPlayers->GetPlayerAt(pPlayers->m_iUnk50)->m_pPlayer;
     if (m_iUnk120) {
         if (this == pMain)
             return;
@@ -2227,7 +2227,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
         if (m_fLostTime > ms_pData->m_fUnkF4 && TeleportTo(pMain, TFALSE)) {
             if (m_pEntry->m_iUnk18 <= 0)
                 m_pEntry->Refill();
-            TUnk8013558C::ms_pSingleton->Unk7F10EBF4();
+            TUnk8013558C::ms_pSingleton->SwapPlayers();
         }
     } else {
         if (m_pSchedule->IsScheduleActive(APlayerSchedule::PLAYERSCHEDULE_AIHint) || m_bInDeathZone == TTRUE)
@@ -2300,7 +2300,7 @@ TBOOL APlayerEntity::TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround
     SetState(GetStates()->m_iIdle);
     if (m_iUnk120) {
         TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
-        pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(this))->HideIcon();
+        pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(this))->HideIcon();
     }
     SetPosition(a_rcPosition);
     ResetMotor(bOnWorld);
@@ -2323,7 +2323,7 @@ void APlayerEntity::Teleport(const TVector4 &a_rcPosition)
     SetPosition(a_rcPosition);
     ResetMotor(TTRUE);
     if (!m_pEntry) {
-        GetSchedule()->Unk7F16150C();
+        GetSchedule()->FinishCurrentTask();
         GetSchedule()->StartSchedule(BASESCHEDULE_Idle);
     } else if (IsClimbState(m_iUnk0C) == TTRUE) {
         SetState(GetStates()->m_iIdle);
@@ -2333,7 +2333,7 @@ void APlayerEntity::Teleport(const TVector4 &a_rcPosition)
 const TVector4 &APlayerEntity::GetFacing()
 {
     TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
-    TUnk7F10E30CEntry *pPlayer = pPlayers->Unk7F10E2B8(pPlayers->Unk7F10EB48(this));
+    TUnk7F10E30CEntry *pPlayer = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(this));
     if (pPlayer && TVector4::VEC_ZERO.IsEqual(pPlayer->m_oUnkC0.m_vDirection) != TTRUE)
         return pPlayer->m_oUnkC0.m_vDirection;
     return GetMotor()->m_vFacing;
@@ -2356,7 +2356,7 @@ void APlayerEntity::Vibrate(TINT a_iKind)
 {
     if (m_pEntry) {
         if (m_pEntry->GetController().IsValid() == TTRUE)
-            AVibrationManager::ms_pSingleton->Play(m_pEntry->GetController().GetIndex(), a_iKind, TUnk8013558C::ms_pSingleton->Unk7F10EB48(this), 0, 0);
+            AVibrationManager::ms_pSingleton->Play(m_pEntry->GetController().GetIndex(), a_iKind, TUnk8013558C::ms_pSingleton->GetPlayerIndex(this), 0, 0);
     }
 }
 

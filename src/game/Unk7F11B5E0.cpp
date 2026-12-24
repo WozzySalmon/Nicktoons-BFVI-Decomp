@@ -84,7 +84,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
                 TVector4 vAxis;
                 vAxis.CrossProduct(TVector4::VEC_POSY, vDirection);
                 vAxis.Normalise();
-                vDirection = TVector4::Unk7F299680(vDirection, vAxis, sm_pData->m_fThrowAngle);
+                vDirection = TVector4::RotateAboutAxis(vDirection, vAxis, sm_pData->m_fThrowAngle);
                 vDirection.Normalise();
                 m_vVelocity = vDirection * sm_pData->m_fThrowSpeed;
                 m_pOwner->GetCollisionObject()->m_iUnk8C = -0x1B1;
@@ -164,7 +164,7 @@ void APickupableComponent::DamageNearbyEntities(TVector4 a_vDirection)
             TVector4 vSphere = m_pOwner->GetBasePosition();
             vSphere.w = fRadius;
             TFLOAT fDepth;
-            if (pEntity->GetCollisionObject()->Unk7F083B64(vSphere, fDepth, vNormal, 0xFFFFFFFF, TNULL))
+            if (pEntity->GetCollisionObject()->CollideSphere(vSphere, fDepth, vNormal, 0xFFFFFFFF, TNULL))
                 pEntity->HandleEntityIO(m_pOwner, oPacket);
         }
     }

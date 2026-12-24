@@ -23,7 +23,7 @@ public:
         Entry *m_pEntries; // 0x4
     };
 
-    TUnk7F013714() __asm__("fn_7F013714");
+    TUnk7F013714() ;
     virtual ~TUnk7F013714();
 
     // Starts loading the file.

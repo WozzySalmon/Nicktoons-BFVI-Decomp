@@ -25,8 +25,8 @@ public:
     void UpdateShape(TFLOAT a_fAngle);
     void UpdatePosition();
     // Shows the pictures and places them.
-    void Unk7F078E60(TFLOAT a_fDeltaTime);
-    void Unk7F078E98(TFLOAT a_fDeltaTime);
+    void UpdateShown(TFLOAT a_fDeltaTime);
+    void UpdateHidden(TFLOAT a_fDeltaTime);
     void SetArrowColour(TUINT32 a_uiColour);
     void ShowPictures(TBOOL a_bVisible);
 

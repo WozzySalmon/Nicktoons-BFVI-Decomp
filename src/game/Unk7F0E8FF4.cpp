@@ -400,7 +400,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_BreakCatapult:
             if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
                 APlayerEntity *pPlayer = (APlayerEntity *)m_apCatapults[1]->m_pUser;
                 if (pPlayer) {
                     m_apCatapults[1]->Release();
@@ -429,7 +429,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_Break2:
             if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
                 AEntityIOPacket oPacket(1, TNULL);
                 GetEntityTarget(1)->HandleEntityIO(this, oPacket);
             }
@@ -442,7 +442,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_Break3:
             if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
                 AEntityIOPacket oPacket(1, TNULL);
                 GetEntityTarget(0)->HandleEntityIO(this, oPacket);
             }
@@ -470,7 +470,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_AttackAgain1 + 4:
             if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
-                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
                 HitAttackPosition();
             }
             if (HasPoseFinished()) {
@@ -614,7 +614,7 @@ void AGreatCarapace::ChooseAttack()
     TFLOAT fClosest = 3.4028235e+38f;
     if (m_iPlayer == -1 || (m_iPlayer == 1 && TUnk8013558C::ms_pSingleton->m_oUnk04.Size() != 2))
         m_iPlayer = 0;
-    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->Unk7F10E2B8(m_iPlayer);
+    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(m_iPlayer);
     if (pEntry) {
         APlayerEntity *pPlayer = pEntry->m_pPlayer;
         for (TINT i = 0; i < NUM_ATTACK_POSITIONS; i++) {
@@ -722,7 +722,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
     PlaySoundAtPosition(0x348, vPosition, -1, -1.0f);
     TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
-        m_iPlayer = TUnk8013558C::ms_pSingleton->Unk7F10EB48(pPlayer);
+        m_iPlayer = TUnk8013558C::ms_pSingleton->GetPlayerIndex(pPlayer);
 }
 
 void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
@@ -759,7 +759,7 @@ void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
     }
     TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
-        m_iPlayer = TUnk8013558C::ms_pSingleton->Unk7F10EB48(pPlayer);
+        m_iPlayer = TUnk8013558C::ms_pSingleton->GetPlayerIndex(pPlayer);
     m_bHasHit = TFALSE;
 }
 
@@ -926,8 +926,8 @@ void AGreatCarapace::HitSandBlast()
             TVector4 vHalfSize;
             if (pEntity->GetCollisionObject()->m_pUnk84) {
                 ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
-                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
-                vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
+                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldHalfSize(pMeshes);
+                vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldCenter(pMeshes);
                 vCenter.y += vHalfSize.y;
             } else {
                 vCenter = pEntity->GetPosition();

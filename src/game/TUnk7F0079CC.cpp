@@ -37,7 +37,7 @@ TUnk80135090::~TUnk80135090()
         lbl_80135090 = TNULL;
 }
 
-void TUnk80135090::Unk7F007B9C(const TCHAR *a_szFolder)
+void TUnk80135090::ReadFileList(const TCHAR *a_szFolder)
 {
     TString8 strList(a_szFolder);
     TString8 strFile;
@@ -64,14 +64,14 @@ void TUnk80135090::Unk7F007B9C(const TCHAR *a_szFolder)
         } else if (IsModel(szLine)) {
             if (HasModel(szLine))
                 fn_80007FF0(szMessage, "The model [%s] is being loaded twice, is it in Common already?", szLine);
-            if (!Unk7F007474(pCharacter->m_strKeyLibrary) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine))
+            if (!IsPlayerFile(pCharacter->m_strKeyLibrary) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine))
                 pCharacter->m_astrModels[pCharacter->m_iNumModels++] = strFile;
         }
     }
     pFile->Destroy();
 }
 
-TBOOL TUnk80135090::Unk7F007DF8()
+TBOOL TUnk80135090::StartLoading()
 {
     m_eState = STATE_StartKeyLibrary;
     m_iCurrent = 0;
@@ -84,7 +84,7 @@ void TUnk80135090::Unload()
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         TUnk7F0079CCCharacter &rCharacter = m_aCharacters[i];
         ATextureLibraryManager::ms_pSingleton->DestroyLibrary(rCharacter.m_pTextures);
-        TBOOL bPlayer = Unk7F007474(rCharacter.m_strKeyLibrary);
+        TBOOL bPlayer = IsPlayerFile(rCharacter.m_strKeyLibrary);
         for (TINT j = 0; j < rCharacter.m_iNumModels; j++) {
             const TCHAR *szModel;
             if (bPlayer)
@@ -118,7 +118,7 @@ const TCHAR *TUnk80135090::GetName(const TCHAR *a_szFile)
     return s_szName;
 }
 
-TBOOL TUnk80135090::Unk7F007FEC(TFLOAT a_fDeltaTime)
+TBOOL TUnk80135090::UpdateLoading(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_StartKeyLibrary: {
@@ -164,7 +164,7 @@ TBOOL TUnk80135090::Unk7F007FEC(TFLOAT a_fDeltaTime)
         m_aCharacters[m_iCurrent].m_pTextures = ATextureLibraryManager::ms_pSingleton->Unk7F0313AC(m_aCharacters[m_iCurrent].m_pTRB);
         ATextureLibraryManager::ms_szPrefix = TNULL;
 
-        TBOOL bPlayer = Unk7F007474(m_aCharacters[m_iCurrent].m_strKeyLibrary);
+        TBOOL bPlayer = IsPlayerFile(m_aCharacters[m_iCurrent].m_strKeyLibrary);
         for (TINT i = 0; i < m_aCharacters[m_iCurrent].m_iNumModels; i++) {
             const TCHAR *szModel;
             if (bPlayer)

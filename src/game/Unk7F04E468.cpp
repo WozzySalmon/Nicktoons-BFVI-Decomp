@@ -25,7 +25,7 @@ extern void *lbl_8013558C __asm__("lbl_8013558C");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F04E620Entry *fn_7F10E30C(void *a_pManager, void *a_pKey) __asm__("Unk7F10E30C__12TUnk8013558CP18AInputDeviceHandle");
+TUnk7F04E620Entry *FindPlayer(void *a_pManager, void *a_pKey) __asm__("FindPlayer__12TUnk8013558CP18AInputDeviceHandle");
 void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__12TUnk8013558CP13APlayerEntity");
 
 TClass *AInGameLeaveState::GetClass() const { return &ms_oClass; }
@@ -61,7 +61,7 @@ void AInGameLeaveState::OnRemoval()
         AInputManager2 *pGlobal = lbl_80135098;
         void *pManager = lbl_8013558C;
         AInputDeviceHandle oKey = pGlobal->m_oUnk138;
-        TUnk7F04E620Entry *pEntry = fn_7F10E30C(pManager, &oKey);
+        TUnk7F04E620Entry *pEntry = FindPlayer(pManager, &oKey);
         fn_7F10DF60(pManager, pEntry->m_pUnk10);
         AInputDeviceHandle oZero;
         pGlobal->m_oUnk138 = oZero;
@@ -69,10 +69,10 @@ void AInGameLeaveState::OnRemoval()
         break;
     }
     case 1:
-        ABaseMenuState::Unk7F044DEC();
+        ABaseMenuState::GoBack();
         break;
     default:
-        ABaseMenuState::Unk7F044DEC();
+        ABaseMenuState::GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

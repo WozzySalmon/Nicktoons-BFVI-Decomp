@@ -102,7 +102,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
             pPlayers = lbl_8013558C;
         for (TINT k = 0; k < NUM_MOTORS; k++) {
             if (aiPlayers[k] != -1 && pPlayers) {
-                TUnk7F10E30CEntry *pPlayer = pPlayers->Unk7F10E2B8(aiPlayers[k]);
+                TUnk7F10E30CEntry *pPlayer = pPlayers->GetPlayerAt(aiPlayers[k]);
                 if (!pPlayer || !pPlayer->m_pPlayer)
                     continue;
             }
@@ -166,7 +166,7 @@ TINT AVibrationManager::Play(TINT a_iController, TINT a_iEffect, TINT a_iPlayer,
         return -1;
 
     Request oRequest;
-    oRequest.m_pController = lbl_80135098->Unk7F00A4B0(a_iController);
+    oRequest.m_pController = lbl_80135098->GetDeviceHandle(a_iController);
     oRequest.m_iPlayer = a_iPlayer;
     oRequest.m_iPriority = a_iPriority;
     oRequest.m_iEffect = a_iEffect;
@@ -254,7 +254,7 @@ void AVibrationManager::CreateMotors()
 
 void AVibrationManager::SetEnabled(TBOOL a_bEnabled)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8138((void *)a_bEnabled);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetVibration((void *)a_bEnabled);
     for (TINT i = 0; i < m_iNumMotors; i++) {
         if (m_pMotors[i].m_pController)
             m_pMotors[i].Enable(a_bEnabled);
@@ -336,7 +336,7 @@ void AVibrationManager::PlayForPlayers(TINT a_iEffect)
     TINT iNumPlayers = pPlayers->m_oUnk04.Size();
     TUnk7F10E30CEntry *pPlayer;
     for (TINT i = 0; i < iNumPlayers; i++) {
-        pPlayer = pPlayers->Unk7F10E2B8(i);
+        pPlayer = pPlayers->GetPlayerAt(i);
         if (pPlayer) {
             if ((m_iPlayers == 0 || m_iPlayers == 2) && i == 0) {
                 AInputDeviceHandle oController = pPlayer->m_oController;

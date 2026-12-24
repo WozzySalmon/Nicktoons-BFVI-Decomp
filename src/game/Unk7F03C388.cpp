@@ -63,7 +63,7 @@ public:
 
 class TUnk7F011A28 {
 public:
-    TUnk7F011A28() __asm__("fn_7F011A28");
+    TUnk7F011A28() __asm__("__12TUnk801350BC");
 
     TUINT8 m_aUnk[0x54];
 };
@@ -142,14 +142,14 @@ TClass AAppInitState::ms_oClass("AAppInitState", &AGameState::ms_oClass, AAppIni
 AAppInitState::AAppInitState() {}
 AAppInitState::~AAppInitState() {}
 
-void fn_7F03C464(AMaterialLibrary *a_pArg) __asm__("fn_7F03C464");
-void fn_7F03C464(AMaterialLibrary *a_pArg)
+void OnParticleTexturesLoaded(AMaterialLibrary *a_pArg);
+void OnParticleTexturesLoaded(AMaterialLibrary *a_pArg)
 {
     lbl_80135190 = ATextureLibraryManager::ms_pSingleton->AddLibrary(a_pArg);
 }
 
-void fn_7F03C490(AMaterialLibrary *a_pArg) __asm__("fn_7F03C490");
-void fn_7F03C490(AMaterialLibrary *a_pArg)
+void OnParticleTexturesDestroyed(AMaterialLibrary *a_pArg);
+void OnParticleTexturesDestroyed(AMaterialLibrary *a_pArg)
 {
     ATextureLibraryManager::ms_pSingleton->DestroyLibrary(lbl_80135190);
     lbl_80135190 = TNULL;
@@ -183,24 +183,24 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new ASoundManager();
         ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
         pUnkD0->OnCreate();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         pUnkD0->LoadData();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         new TUnk7F011A28();
         new TUnk7F012FF8();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         StartLevelSoundLoad(0);
         do {
             UpdateLevelSoundLoad();
-            TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-            TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+            TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+            TUnk80196104::GetSingleton()->ExitOnReset(1);
         } while (IsLevelSoundLoading() == 1);
         SetMasterVolume(0xff);
         TUnk7F0A7F4C &rObj = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
         SetMusicVolume(rObj.m_fUnk8);
         SetEffectsVolume(rObj.m_fUnk0);
         SetSpeechVolume(rObj.m_fUnk4);
-        SetSpeakerMode(rObj.Unk7F0A816C());
+        SetSpeakerMode(rObj.GetSpeakerMode());
         fn_7F00FF48();
         lbl_801350A8->OnCreate();
         new ASubtitleManager();
@@ -210,8 +210,8 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new AMaterialLibraryManagerList();
         TParticleSystem::ACreateData oConfig;
         TParticleSystem *pParticleSystem = new TParticleSystem(oConfig);
-        pParticleSystem->m_fnTexturesLoaded = fn_7F03C464;
-        pParticleSystem->m_fnTexturesDestroyed = fn_7F03C490;
+        pParticleSystem->m_fnTexturesLoaded = OnParticleTexturesLoaded;
+        pParticleSystem->m_fnTexturesDestroyed = OnParticleTexturesDestroyed;
         new AFXCompositionManager();
         T2GUIFontManager::Open("data/gui/fonts.trb");
         AFontManager::Create();
@@ -223,9 +223,9 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new AModelLoader();
         new TUnk7F025AD4();
         ACutSceneBrowserState::LoadData();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-        lbl_801351E8->Unk7F050F04();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        lbl_801351E8->Create();
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         new TUnk7F0AF39C();
         return TTRUE;
     }

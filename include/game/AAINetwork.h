@@ -154,7 +154,7 @@ public:
 
     // Searches from a_pStart for a_pGoal; TTRUE if it is found or a node of
     // segment a_iSegment is linked on the way.
-    TBOOL Unk7F14F2EC(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
+    TBOOL IsNodeReachable(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
     // The A* path from a_pStart to a_pGoal: m_apPath (the goal first,
     // a_rPathLength nodes), or TNULL. a_iStaleFlags goes to MoveCost;
     // a_iUnk is unused.
@@ -175,31 +175,31 @@ public:
     // Does nothing.
     void Unk7F150830(TFLOAT a_fDeltaTime);
     // Deletes the links flagged 1 of every node.
-    void Unk7F150834();
+    void DeleteFlaggedLinks();
     // Deletes every link.
-    void Unk7F1508A4();
+    void DeleteAllLinks();
     // The editor's Auto Build button: links every node to the nearby nodes
     // that a probe entity can move to, then divides the nodes into segments
     // and removes the links that aren't needed.
-    void Unk7F150914();
+    void BuildLinks();
     // Removes a node's links whose ends have another path that isn't much
     // longer.
-    void Unk7F150D30(AAINode *a_pNode);
+    void DeleteUnneededLinks(AAINode *a_pNode);
     // Gives every node a segment: nodes that can reach each other share one.
-    void Unk7F150EF0();
+    void AssignSegments();
     // Deletes every link of a_pNode.
-    void Unk7F15147C(AAINode *a_pNode);
+    void DeleteNodeLinks(AAINode *a_pNode);
     // Deletes the links flagged 1 of a_pNode.
-    void Unk7F1514E8(AAINode *a_pNode);
+    void DeleteFlaggedNodeLinks(AAINode *a_pNode);
     // Adds to a_pNearby the nodes within 10 units of a_pNode that aren't
     // linked to it (and aren't flagged 0x10).
-    void Unk7F151588(AAINode *a_pNode, NodeArray *a_pNearby);
+    void GetNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby);
     // Deletes the nodes without links, and the nodes whose only link goes
     // to a node with only that link.
-    void Unk7F151664();
+    void DeleteLooseNodes();
     // Links a_pNode to each node of a_pNearby that a_pProbeEntity's move
     // probe can walk to and back (within twice its height), or else jump.
-    void Unk7F151764(AAINode *a_pNode, NodeArray *a_pNearby, AInvisibleEntity *a_pProbeEntity);
+    void LinkNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby, AInvisibleEntity *a_pProbeEntity);
 
     // Puts nodes on a floor triangle: one in its middle, or first splits it in
     // three when it is big. Not used.
@@ -207,8 +207,8 @@ public:
 
     // Delete a node or a link, unless it is in the loader's arrays (a node
     // there is only taken out of the hash).
-    void Unk7F151920(AAINode *a_pNode);
-    void Unk7F151978(AAILink *a_pLink);
+    void FreeNode(AAINode *a_pNode);
+    void FreeLink(AAILink *a_pLink);
 
     // Adds 256 entries to the A* pool.
     void FillAStarPool()

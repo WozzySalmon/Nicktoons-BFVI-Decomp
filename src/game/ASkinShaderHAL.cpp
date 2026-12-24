@@ -232,10 +232,10 @@ void ASkinMaterialHAL::PreRender()
             bAlpha |= pTexture->IsUnk40();
             TBOOL bTwoMaps = pTexture->IsUnk10();
             if (bTwoMaps == TTRUE) {
-                pTexture->Unk7F185EC8(iMap);
+                pTexture->BindDual(iMap);
                 iMap += 2;
             } else {
-                pTexture->Unk7F185DE8(iMap, 0);
+                pTexture->Bind(iMap, 0);
                 iMap++;
             }
 
@@ -519,16 +519,16 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
             oMatrix.Multiply(rModelView, pSkeleton->m_pBones[pEntry->m_auiBones[0]]);
         } else {
             TMatrix44 oWeighted;
-            oWeighted.Unk7F292D94(pSkeleton->m_pBones[pEntry->m_auiBones[0]], pEntry->m_afWeights[0]);
+            oWeighted.MultiplyScalar(pSkeleton->m_pBones[pEntry->m_auiBones[0]], pEntry->m_afWeights[0]);
             for (TINT j = 1; j < iCount; j++) {
                 TMatrix44 oTemp;
-                oTemp.Unk7F292D94(pSkeleton->m_pBones[pEntry->m_auiBones[j]], pEntry->m_afWeights[j]);
+                oTemp.MultiplyScalar(pSkeleton->m_pBones[pEntry->m_auiBones[j]], pEntry->m_afWeights[j]);
                 oWeighted += oTemp;
             }
             oMatrix.Multiply(rModelView, oWeighted);
         }
 
-        fn_7F1855A4(&aMatrices[i], &oMatrix);
+        ConvertMatrixToGX(&aMatrices[i], &oMatrix);
         fn_8001F00C(&aMatrices[i], &oInverse);
         aNormalMatrices[i].m_af[0][0] = oInverse.m_af[0][0];
         aNormalMatrices[i].m_af[0][1] = oInverse.m_af[1][0];
@@ -555,7 +555,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     }
 }
 
-TBOOL ASkinMeshHAL::Unk7F0397D0(void *a_pData)
+TBOOL ASkinMeshHAL::SetData(void *a_pData)
 {
     Validate();
     m_pUnk18 = (TUnkMeshData *)a_pData;

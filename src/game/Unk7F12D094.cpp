@@ -55,7 +55,7 @@ void APropWindZone::ProcessParams(AEntityParams *a_pProperties)
     TINT iType;
     a_pProperties->GetValue(&iType, "Type");
     m_iType = iType;
-    a_pProperties->Unk7F0C8EF8(&m_bWindOn, "WindOn");
+    a_pProperties->GetBoolValue(&m_bWindOn, "WindOn");
     a_pProperties->GetValue(&m_fOnDuration, "OnDuration");
     a_pProperties->GetValue(&m_fOffDuration, "OffDuration");
 }

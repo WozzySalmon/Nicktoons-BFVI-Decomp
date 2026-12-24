@@ -99,7 +99,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
         GetPathfinding(GetEntity())->GetSteer()->RenderConstraints();
 
     if (pWaypoint != TNULL) {
-        CurrentPath()->m_oPath.InsertBefore(CurrentPath()->m_oPath.Unk7F1BD934(m_pCurrentWaypoint), pWaypoint);
+        CurrentPath()->m_oPath.InsertBefore(CurrentPath()->m_oPath.GetIterator(m_pCurrentWaypoint), pWaypoint);
         // Not used.
         TVector4 vFacing = m_pCurrentWaypoint->m_vPosition - pWaypoint->m_vPosition;
         vFacing.NormaliseXZ();
@@ -419,7 +419,7 @@ void AAINavigator::ActivateAuxPath()
     m_eState = STATE_Moving;
 }
 
-void AAINavigator::Unk7F147628()
+void AAINavigator::InvalidatePaths()
 {
     m_abPathInvalid[m_iCurrentPath] = TTRUE;
     m_abPathInvalid[m_iCurrentPath == 0] = TTRUE;

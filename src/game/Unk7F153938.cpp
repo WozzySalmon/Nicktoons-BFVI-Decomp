@@ -51,13 +51,13 @@ AAINetworkCreationState::AAINetworkCreationState()
     ms_iNumInstances++;
     m_pMouseButtons = new TUnk7F009968(3, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceMouse::ms_oClass, 0));
     m_pKeys = new TUnk7F009968(5, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0));
-    m_pMouseButtons->Unk7F009A88(TInputDeviceMouse::BUTTON_1);
-    m_pMouseButtons->Unk7F009A88(TInputDeviceMouse::BUTTON_2);
-    m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_C);
-    m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_L);
-    m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_DECIMAL);
-    m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_ADD);
-    m_pKeys->Unk7F009A88(TInputDeviceKeyboard::KEY_SUBTRACT);
+    m_pMouseButtons->AddButton(TInputDeviceMouse::BUTTON_1);
+    m_pMouseButtons->AddButton(TInputDeviceMouse::BUTTON_2);
+    m_pKeys->AddButton(TInputDeviceKeyboard::KEY_C);
+    m_pKeys->AddButton(TInputDeviceKeyboard::KEY_L);
+    m_pKeys->AddButton(TInputDeviceKeyboard::KEY_DECIMAL);
+    m_pKeys->AddButton(TInputDeviceKeyboard::KEY_ADD);
+    m_pKeys->AddButton(TInputDeviceKeyboard::KEY_SUBTRACT);
     lbl_80135098->SetContext(0);
     TUtil::MemClear(m_apButtons, sizeof(m_apButtons));
     m_pSelf = this;
@@ -201,7 +201,7 @@ void AAINetworkCreationState::OnDeactivate()
 // delete the selected node, build the links, and move the node up and down.
 void AAINetworkCreationState::UpdateInput()
 {
-    if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_C)) {
+    if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_C)) {
         m_bFreeCamera ^= 1;
         lbl_80135134->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
         if (!m_bFreeCamera) {
@@ -221,38 +221,38 @@ void AAINetworkCreationState::UpdateInput()
             return;
     }
 
-    if (m_pMouseButtons->Unk7F009C40(TInputDeviceMouse::BUTTON_1)) {
+    if (m_pMouseButtons->IsButtonPressed(TInputDeviceMouse::BUTTON_1)) {
         m_aPointerButtons[0].m_bHeld = TTRUE;
         OnPointerButtonDown(0);
-    } else if (m_pMouseButtons->Unk7F009C90(TInputDeviceMouse::BUTTON_1)) {
+    } else if (m_pMouseButtons->IsButtonHeld(TInputDeviceMouse::BUTTON_1)) {
         OnPointerButtonHeld(0);
-    } else if (m_pMouseButtons->Unk7F009CE0(TInputDeviceMouse::BUTTON_1)) {
+    } else if (m_pMouseButtons->IsButtonReleased(TInputDeviceMouse::BUTTON_1)) {
         m_aPointerButtons[0].m_bHeld = TFALSE;
         OnPointerButtonUp(0);
     }
 
-    if (m_pMouseButtons->Unk7F009C40(TInputDeviceMouse::BUTTON_2)) {
+    if (m_pMouseButtons->IsButtonPressed(TInputDeviceMouse::BUTTON_2)) {
         m_aPointerButtons[1].m_bHeld = TTRUE;
         OnPointerButtonDown(1);
-    } else if (m_pMouseButtons->Unk7F009C90(TInputDeviceMouse::BUTTON_2)) {
+    } else if (m_pMouseButtons->IsButtonHeld(TInputDeviceMouse::BUTTON_2)) {
         OnPointerButtonHeld(1);
-    } else if (m_pMouseButtons->Unk7F009CE0(TInputDeviceMouse::BUTTON_2)) {
+    } else if (m_pMouseButtons->IsButtonReleased(TInputDeviceMouse::BUTTON_2)) {
         m_aPointerButtons[1].m_bHeld = TFALSE;
         OnPointerButtonUp(1);
     }
 
-    if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_DECIMAL)) {
+    if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_DECIMAL)) {
         OnDeleteNode(TNULL, TNULL);
-    } else if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_L)) {
-        AAINetwork::GetSingleton()->Unk7F150914();
+    } else if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_L)) {
+        AAINetwork::GetSingleton()->BuildLinks();
         m_bUnkDC = TFALSE;
-    } else if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_ADD)) {
+    } else if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_ADD)) {
         if (m_pSelectedNode) {
             TVector4 vPosition = m_pSelectedNode->m_vPosition;
             vPosition.y += 0.1f;
             m_pSelectedNode->m_vPosition = vPosition;
         }
-    } else if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_SUBTRACT)) {
+    } else if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_SUBTRACT)) {
         if (m_pSelectedNode) {
             TVector4 vPosition = m_pSelectedNode->m_vPosition;
             vPosition.y -= 0.1f;
@@ -378,19 +378,19 @@ TBOOL AAINetworkCreationState::OnSave(Button *a_pButton, CallbackData *a_pData)
 
 void AAINetworkCreationState::OnAutoLinkButton(Button *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F150914();
+    AAINetwork::GetSingleton()->BuildLinks();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearAutoLinksButton(Button *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F150834();
+    AAINetwork::GetSingleton()->DeleteFlaggedLinks();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearLinksButton(Button *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F1508A4();
+    AAINetwork::GetSingleton()->DeleteAllLinks();
     (*a_pData)->m_bUnkDC = TFALSE;
 }
 

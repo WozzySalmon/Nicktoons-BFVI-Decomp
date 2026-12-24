@@ -7,7 +7,7 @@
 class APreNewGameMenuState;
 
 
-void fn_7F058090(APreNewGameMenuState *a_pOwner, TINT a_iResult) __asm__("Unk7F058090__20APreNewGameMenuStatei");
+void OnResult(APreNewGameMenuState *a_pOwner, TINT a_iResult) __asm__("OnResult__20APreNewGameMenuStatei");
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndNewGameLoad, SaveLoadSKU, 0x10000, 1);
 
@@ -20,7 +20,7 @@ AFrontEndNewGameLoad::AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, TUnk7
 void AFrontEndNewGameLoad::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    fn_7F058090(m_pOwner, Unk26());
+    OnResult(m_pOwner, Unk26());
 }
 
 TBOOL AFrontEndNewGameLoad::WasControllerRemoved()

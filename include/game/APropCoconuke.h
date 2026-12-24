@@ -31,10 +31,10 @@ public:
     virtual TBOOL IsInteractable() { return TTRUE; }
     virtual TFLOAT GetInteractionRadius() { return m_fUnk68 + 0.3f; }
 
-    void Unk7F138CD8();
-    void Unk7F138DA4(const TVector4 &a_rcPosition);
-    void Unk7F138EA0(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOAT a_fTime);
-    void Unk7F138F9C(TBOOL a_bShow);
+    void Explode();
+    void PlayExplosion(const TVector4 &a_rcPosition);
+    void Drop(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOAT a_fTime);
+    void ShowIcon(TBOOL a_bShow);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TINT m_eState;              // 0x140

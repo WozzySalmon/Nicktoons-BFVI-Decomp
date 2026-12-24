@@ -28,11 +28,11 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 
     AInputHelperResult oPause = m_oInput.IsJustDownWithResult(6);
     if (oPause.m_iUnk0 == TTRUE) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E30C(&oPause.m_oController);
+        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->FindPlayer(&oPause.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE && !TUnk8013558C::ms_pSingleton->Unk7F10EC08()) {
             g_oTheApp.SetPaused(TTRUE);
             AInGamePauseState *pState = new (g_apPoolBlocks[0]) AInGamePauseState();
-            pState->Unk7F050CE4(6);
+            pState->Enter(6);
             AInputManager2::ms_pSingleton->m_oUnk138 = oPause.m_oController;
             if (TSingleton<AAutosaveManager>::ms_pSingleton->m_eState != AAutosaveManager::STATE_Idle)
                 AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());
@@ -41,7 +41,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 
     AInputHelperResult oTrophies = m_oInput.IsJustDownWithResult(7);
     if (oTrophies.m_iUnk0 == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->Unk7F10E30C(&oTrophies.m_oController);
+        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->FindPlayer(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE) {
             g_oTheApp.SetPaused(TTRUE);
             AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());

@@ -21,7 +21,7 @@ void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
         TUnkMeshData *pData = static_cast<TUnkMeshData *>(a_pTRB->GetSymbolAddress(TModel::TranslateSymbolName(szName)));
         ASkinMesh *pMesh = pShader->CreateMesh(TNULL);
-        static_cast<ASkinMeshHAL *>(pMesh)->Unk7F0397D0(pData);
+        static_cast<ASkinMeshHAL *>(pMesh)->SetData(pData);
 
         TMaterial *pMaterial = TNULL;
         TMaterial *pMaterial2 = TNULL;

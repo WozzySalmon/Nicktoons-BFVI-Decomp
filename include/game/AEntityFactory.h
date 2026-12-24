@@ -65,7 +65,7 @@ public:
     void Unk7F0C5920() __asm__("fn_7F0C5920");
     // The level needs a_iCount enemies of this kind: more of them with a_bAdd,
     // else at least that many.
-    void Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd) __asm__("fn_7F0C59E0");
+    void AddEnemyCount(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd);
     // Makes the enemies.
     void CreatePools();
     // Finds the entities in view or close to the player.

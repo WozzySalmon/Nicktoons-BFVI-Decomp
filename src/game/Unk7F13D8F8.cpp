@@ -29,7 +29,7 @@ public:
 };
 
 
-TINT Unk7F13CB74(const TCHAR *a_szName);
+TINT GetPickupType(const TCHAR *a_szName);
 
 TClass *APickupGeneric::GetClass() const { return &ms_oClass; }
 
@@ -60,7 +60,7 @@ void APickupGeneric::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szType;
     a_pProperties->GetValue(&szType, "PickupType");
-    m_uiPickupType = Unk7F13CB74(szType);
+    m_uiPickupType = GetPickupType(szType);
     APickup::ProcessParams(a_pProperties);
 }
 

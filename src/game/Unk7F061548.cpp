@@ -225,7 +225,7 @@ void TUnk7F061548::CreateMedals()
     for (TINT i = 0; i < NUM_DEMOLITION_MEDALS; i++, iMedal++) {
         TUnk7F0703CC &rMedal = m_aDemolitionMedals[i];
         T2GUITextureSection *pSection;
-        if (APickupManager::ms_pSingleton->Unk7F13BA64(i) >= 6) {
+        if (APickupManager::ms_pSingleton->GetDemolitionCount(i) >= 6) {
             pSection = T2GUITextureSectionManager::GetTextureSection(s_aDemolitionMedals[i].m_szPicture);
             m_abDemolitionMedals[i] = TTRUE;
         } else {
@@ -267,7 +267,7 @@ void TUnk7F061548::UpdateText()
         }
     } else if (iMedal < NUM_MEDALS) {
         iMedal -= NUM_PICKUP_MEDALS + NUM_ITEM_MEDALS;
-        TINT iCount = APickupManager::ms_pSingleton->Unk7F13BA64(iMedal);
+        TINT iCount = APickupManager::ms_pSingleton->GetDemolitionCount(iMedal);
         if (!m_abDemolitionMedals[iMedal]) {
             m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
             m_strText.Format(T2Locale::ms_pSingleton->GetString(s_aDemolitionMedals[iMedal].m_iText), 6 - iCount);

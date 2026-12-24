@@ -15,8 +15,8 @@ public:
     TMatrix44 &Top();
     void PushNull();
     TMatrix44 *Pop();
-    void Unk7F055528();
-    void Unk7F055548(const TMatrix44 &a_rMatrix);
+    void Reset();
+    void Push(const TMatrix44 &a_rMatrix);
     TBOOL IsEmpty();
 
     TINT m_iTop;               // 0x0

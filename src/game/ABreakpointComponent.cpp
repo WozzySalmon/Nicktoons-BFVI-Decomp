@@ -32,7 +32,7 @@ void ABreakpointComponent::TickImp()
     for (; it != itEnd; it++) {
         if (it->m_iSequence < 0)
             continue;
-        TAnimation *pAnimation = pAnimInterface->Unk7F0286CC(it->m_iSequence);
+        TAnimation *pAnimation = pAnimInterface->GetAnimation(it->m_iSequence);
         if (pAnimation == TNULL)
             continue;
 

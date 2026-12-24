@@ -72,7 +72,7 @@ public:
     virtual void Unk7F036B7C(TINT a_iUnk) = 0;
 
     virtual void SetMaterial(ASpriteMaterial *a_pMaterial);
-    virtual void Unk7F036648(TINT a_iUnk) { m_uiColour = a_iUnk; }
+    virtual void SetColour(TINT a_iUnk) { m_uiColour = a_iUnk; }
     virtual void Unk7F036BA0() = 0;
 
     virtual void SetTransform(const TMatrix44 &a_rcTransform);
@@ -100,7 +100,7 @@ public:
 
     void RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ);
 
-    ASpriteMesh *Unk7F036308();
+    ASpriteMesh *GetCurrentMesh();
 
     TUINT32 m_uiFlags;                                    // 0x10
     TUINT32 m_uiUnk14;                                    // 0x14

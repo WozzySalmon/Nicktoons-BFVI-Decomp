@@ -309,7 +309,7 @@ void TVector4::ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_r
     Normalise();
 }
 
-TVector4 TVector4::Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle)
+TVector4 TVector4::RotateAboutAxis(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle)
 {
     TVector4 oCross;
     oCross.CrossProduct(a_rcAxis, a_rcVec);

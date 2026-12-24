@@ -98,7 +98,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
         break;
     }
     case 33: {
-        if (m_pEnemyBehaviour->Unk7F0D1680()) {
+        if (m_pEnemyBehaviour->IsInLeaderRange()) {
             OnTaskFinished(33, TFALSE);
             return TTRUE;
         }

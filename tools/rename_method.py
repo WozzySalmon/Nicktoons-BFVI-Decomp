@@ -64,7 +64,7 @@ def main():
 
     def keeps(m):
         """An fn_ in a label or in the symbols: tools/unlabel.py's work."""
-        return m[1].startswith("fn_") and (f in MANGLED or m.string[:m.start()].endswith('__asm__("'))
+        return m[1].startswith("fn_") and (f in MANGLED and m.string[m.end():m.end() + 2] != "__" or m.string[:m.start()].endswith('__asm__("'))
 
     for f, t in texts.items():
         n = sum(not keeps(m) for m in word.finditer(t))

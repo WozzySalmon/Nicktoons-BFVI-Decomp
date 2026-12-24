@@ -33,7 +33,7 @@ TUnk7F07A9E0::~TUnk7F07A9E0()
     RemoveSelf();
 }
 
-void TUnk7F07A9E0::Unk7F07AAEC(ABaseEntity *a_pOwner)
+void TUnk7F07A9E0::SetOwner(ABaseEntity *a_pOwner)
 {
     if (m_pOwner == TNULL)
         m_bTurns = TTRUE;

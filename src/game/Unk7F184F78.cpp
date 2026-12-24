@@ -24,7 +24,7 @@ struct TUnk30 {
     TFLOAT m_af[3][4];
 };
 
-void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
+void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix);
 
 // The scene events carry no data the listeners use.
 struct TUnk7F18524CEvent {
@@ -96,7 +96,7 @@ TINT TRenderGCInterface::Update(TFLOAT a_fDeltaTime)
     return 1;
 }
 
-void TRenderGCInterface::Unk7F18522C()
+void TRenderGCInterface::WaitForEndOfRender()
 {
     fn_8003B4AC();
 }
@@ -186,7 +186,7 @@ void TRenderGCInterface::CreateDebugText() {}
 void TRenderGCInterface::DestroyDebugText() {}
 
 // The matrix as GX takes it (three rows of four, y and z turned round).
-void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
+void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
 {
     a_pOut->m_af[0][0] = a_pMatrix->m_f11;
     a_pOut->m_af[0][1] = a_pMatrix->m_f21;
@@ -202,7 +202,7 @@ void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
     a_pOut->m_af[2][3] = -a_pMatrix->m_f43;
 }
 
-void TRenderGCInterface::Unk7F185628()
+void TRenderGCInterface::FlushOrderTables()
 {
     TGenericDList::TNode *pNode = m_oOrderTables.Begin();
     TGenericDList::TNode *pEnd = m_oOrderTables.End();

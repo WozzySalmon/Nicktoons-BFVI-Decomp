@@ -42,24 +42,24 @@ public:
 
     TUnk7F05023C();
 
-    void Unk7F05030C();
+    void Destroy();
     void LoadData();
     void FreeData();
     void Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8);
     void Unk7F050D20(TINT a_iUnk4);
-    void Unk7F050D28();
-    void Unk7F050D40();
-    void Unk7F050D58();
-    void Unk7F050D6C();
-    void Unk7F050D80();
-    void Unk7F050E08();
-    void Unk7F050E54();
-    void Unk7F050EAC();
-    void Unk7F050F04();
+    void ShowType1();
+    void HideType1();
+    void ShowType2();
+    void HideType2();
+    void ShowMovie();
+    void HideMovie();
+    void Hide();
+    void Show();
+    void Create();
     void Unk7F05100C();
-    void Unk7F051010(TINT a_iState);
-    void Unk7F0510CC(TINT a_iType);
-    void Unk7F051124(TFLOAT a_fDeltaTime);
+    void ShowForState(TINT a_iState);
+    void SetType(TINT a_iType);
+    void Update(TFLOAT a_fDeltaTime);
 
     TUnk7F050228 m_oUnk04;     // 0x4
     TTRB *m_pTRB;              // 0xC

@@ -48,6 +48,6 @@ extern T2GUI *lbl_80135760 __asm__("lbl_80135760");
 
 // Which of the root's elements are drawn (made from their T2GUIElement::m_iUnk50).
 extern TINT lbl_80135764 __asm__("lbl_80135764");
-void Unk7F18C6E4(TINT a_iMask) __asm__("fn_7F18C6E4");
+void SetRenderMask(TINT a_iMask);
 
 #endif

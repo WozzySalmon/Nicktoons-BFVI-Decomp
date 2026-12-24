@@ -64,7 +64,7 @@ void APropRipZipper::Fire()
         GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iCoconukeNode, &oMatrix);
         pProjectile->m_vPosition = oMatrix.GetTranslation();
         pProjectile->m_uiProjectileFlags &= ~1;
-        pProjectile->Unk7F159668(this, m_fCollisionRadius);
+        pProjectile->ActivateWithRadius(this, m_fCollisionRadius);
         pProjectile->m_vVelocity = vVelocity;
         pProjectile->SetAcceleration(TVector4(0.0f, m_fGravity, 0.0f));
         pProjectile->m_uiProjectileFlags |= 3;

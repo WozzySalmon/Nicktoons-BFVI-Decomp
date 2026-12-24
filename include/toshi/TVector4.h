@@ -130,7 +130,7 @@ public:
     // (AZombieBase::Unk7F1A5BB0).
     static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
-    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
+    static TVector4 RotateAboutAxis(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
     // OpenToshi's MultiplyAdd: base + a * b (xyz), with base's w.
     void MultiplyAdd(const TVector4 &a_rcBase, const TVector4 &a_rcA, const TVector4 &a_rcB);
 

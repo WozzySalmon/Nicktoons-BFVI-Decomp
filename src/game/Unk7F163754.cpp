@@ -49,13 +49,13 @@ TUnk7F163804::TUnk7F163804(ASandMonster *a_pOwner)
 
 TUnk7F163804::~TUnk7F163804() {}
 
-void TUnk7F163804::Unk7F1639E0()
+void TUnk7F163804::Start()
 {
     if (m_eState == STATE_None)
         m_eState = STATE_Starting;
 }
 
-void TUnk7F163804::Unk7F1639F8()
+void TUnk7F163804::BeginBreathing()
 {
     if (m_eState == STATE_Starting) {
         m_eState = STATE_Breathing;
@@ -75,7 +75,7 @@ void TUnk7F163804::Unk7F1639F8()
     }
 }
 
-void TUnk7F163804::Unk7F163B80()
+void TUnk7F163804::Stop()
 {
     switch (m_eState) {
     case STATE_Starting:
@@ -85,7 +85,7 @@ void TUnk7F163804::Unk7F163B80()
     }
 }
 
-void TUnk7F163804::Unk7F163BA0(TFLOAT a_fDeltaTime)
+void TUnk7F163804::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_None:
@@ -96,17 +96,17 @@ void TUnk7F163804::Unk7F163BA0(TFLOAT a_fDeltaTime)
         CatchPlayers(m_vPosition + m_pOwner->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD), 0.5f);
         CatchPlayers(m_vPosition + m_pOwner->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD) * 2.0f, 1.0f);
         CatchPlayers(m_vPosition + m_pOwner->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD) * 2.0f * 2.0f, 1.5f);
-        if (Unk7F1640E8() || IsEffectPlaying())
+        if (HasVictim() || IsEffectPlaying())
             UpdateVictims(a_fDeltaTime);
         break;
     case STATE_Stopped:
-        if (Unk7F1640E8() || IsEffectPlaying())
+        if (HasVictim() || IsEffectPlaying())
             m_eState = STATE_Ending;
         else
             m_eState = STATE_None;
         break;
     case STATE_Ending:
-        if (Unk7F1640E8() || IsEffectPlaying())
+        if (HasVictim() || IsEffectPlaying())
             UpdateVictims(a_fDeltaTime);
         else
             m_eState = STATE_None;
@@ -117,7 +117,7 @@ void TUnk7F163804::Unk7F163BA0(TFLOAT a_fDeltaTime)
 void TUnk7F163804::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
 {
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->Unk7F10E480(apPlayers);
+    lbl_8013558C->GetCharacters(apPlayers);
     TFLOAT fRadiusSq = a_fRadius * a_fRadius;
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && TVector4::DistanceSqXZ(apPlayers[i]->GetPosition(), a_rcPosition) < fRadiusSq && !IsVictim(apPlayers[i]) &&
@@ -136,7 +136,7 @@ void TUnk7F163804::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
     }
 }
 
-APlayerEntity *TUnk7F163804::Unk7F164048(const TVector4 &a_rcPosition)
+APlayerEntity *TUnk7F163804::GetClosestVictim(const TVector4 &a_rcPosition)
 {
     APlayerEntity *pBest = TNULL;
     TFLOAT fBest = 3.4028235e38f;
@@ -152,7 +152,7 @@ APlayerEntity *TUnk7F163804::Unk7F164048(const TVector4 &a_rcPosition)
     return pBest;
 }
 
-TBOOL TUnk7F163804::Unk7F1640E8()
+TBOOL TUnk7F163804::HasVictim()
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         if (m_aVictims[i].m_fTime > 0.0f)
@@ -226,10 +226,10 @@ TUnk7F163804::Victim *TUnk7F163804::GetFreeVictim()
     return TNULL;
 }
 
-TBOOL TUnk7F163804::Unk7F164524()
+TBOOL TUnk7F163804::IsActive()
 {
     TBOOL bActive = TFALSE;
-    if (m_eState != STATE_None || Unk7F1640E8() || IsEffectPlaying())
+    if (m_eState != STATE_None || HasVictim() || IsEffectPlaying())
         bActive = TTRUE;
     return bActive;
 }

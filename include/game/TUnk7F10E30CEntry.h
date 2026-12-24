@@ -35,8 +35,8 @@ public:
     // Loses health; that gives it a bit of energy.
     void TakeDamage(TINT a_iDamage);
     // Two more ways to get energy.
-    void Unk7F0FE470();
-    void Unk7F0FE4D8();
+    void AddHitEnergy();
+    void AddKillEnergy();
     // Uses up energy, times the factor by the cheat.
     void UseEnergy(TFLOAT a_fEnergy);
     TFLOAT GetEnergyFactor();

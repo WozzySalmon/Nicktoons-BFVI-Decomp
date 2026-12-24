@@ -72,10 +72,10 @@ void AConfirmLoadLevelState::OnRemoval()
         return;
     }
     case 1:
-        Unk7F044DEC();
+        GoBack();
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();
@@ -84,13 +84,13 @@ void AConfirmLoadLevelState::OnRemoval()
 void AConfirmLoadLevelState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_801351E8->Unk7F051010(0x3F);
-    lbl_801351E8->Unk7F050EAC();
+    lbl_801351E8->ShowForState(0x3F);
+    lbl_801351E8->Show();
 }
 
 void AConfirmLoadLevelState::OnDeactivate()
 {
-    lbl_801351E8->Unk7F050E54();
+    lbl_801351E8->Hide();
     ABaseMenuState::OnDeactivate();
 }
 

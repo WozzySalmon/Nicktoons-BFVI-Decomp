@@ -210,8 +210,8 @@ static inline TINT CountChars(TINT a_iFirst, TINT a_iLast)
 
 // The file's name without its folders and, unless a_bExtension is set, without
 // its extension.
-TString8 fn_7F174818(const TCHAR *a_szPath, TBOOL a_bExtension) __asm__("fn_7F174818");
-TString8 fn_7F174818(const TCHAR *a_szPath, TBOOL a_bExtension)
+TString8 GetFileName(const TCHAR *a_szPath, TBOOL a_bExtension);
+TString8 GetFileName(const TCHAR *a_szPath, TBOOL a_bExtension)
 {
     TINT iLength = strlen(a_szPath);
     TINT iSlash = -1;

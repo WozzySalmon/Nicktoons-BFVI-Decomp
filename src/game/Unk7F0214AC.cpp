@@ -50,7 +50,7 @@ void ACheatManager::InitButtons()
     m_aiButtons[7] = 0x1000C;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
         for (TINT j = 0; j < NUM_CONTROLLERS; j++)
-            m_aButtons[j].Unk7F009A88(m_aiButtons[i]);
+            m_aButtons[j].AddButton(m_aiButtons[i]);
     }
 }
 
@@ -59,7 +59,7 @@ void ACheatManager::InitHoldButtons()
     m_aiHoldButtons[0] = 0x1000D;
     for (TINT i = 0; i < NUM_HOLD_BUTTONS; i++) {
         for (TINT j = 0; j < NUM_CONTROLLERS; j++)
-            m_aHoldButtons[j].Unk7F009A88(m_aiHoldButtons[i]);
+            m_aHoldButtons[j].AddButton(m_aiHoldButtons[i]);
     }
 }
 
@@ -91,7 +91,7 @@ void ACheatManager::Update()
             m_aButtons[i].m_pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pUnk0;
             for (TINT j = 0; j < NUM_BUTTONS; j++) {
                 TINT iButton = m_aiButtons[j];
-                if (m_aButtons[i].Unk7F009C40(iButton)) {
+                if (m_aButtons[i].IsButtonPressed(iButton)) {
                     if (i == 0) {
                         m_aiKeys1[m_iPos1++] = iButton;
                         TMath::Wrap(m_iPos1, 0, MAX_KEYS - 1);
@@ -158,7 +158,7 @@ TBOOL ACheatManager::UpdateHoldButtons()
         for (TINT j = 0; j < NUM_HOLD_BUTTONS; j++) {
             TUnk7F009968 &rButtons = m_aHoldButtons[i];
             const TINT &riButton = m_aiHoldButtons[j];
-            if (!rButtons.Unk7F009C90(riButton)) {
+            if (!rButtons.IsButtonHeld(riButton)) {
                 m_abHeld[i] = TFALSE;
                 break;
             }

@@ -8,7 +8,7 @@ class APreLoadGameMenuState;
 
 class APreLoadGameMenuState {
 public:
-    void Unk7F059228(TBOOL a_bResult) __asm__("Unk7F059228__21APreLoadGameMenuStatei");
+    void OnLoadResult(TBOOL a_bResult) __asm__("OnLoadResult__21APreLoadGameMenuStatei");
 };
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndLoadGameLoad, SaveLoadSKU, 0x10000, 1);
@@ -22,5 +22,5 @@ AFrontEndLoadGameLoad::AFrontEndLoadGameLoad(APreLoadGameMenuState *a_pMenuState
 void AFrontEndLoadGameLoad::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    m_pMenuState->Unk7F059228(Unk26() == 1);
+    m_pMenuState->OnLoadResult(Unk26() == 1);
 }

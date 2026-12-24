@@ -86,11 +86,11 @@ public:
                               ACollisionFunctor *a_pFunctor, ACollisionObject *a_pIgnore, TINT a_iMask, TINT a_iFlags,
                               TUINT a_uiGroupMask);
     // Puts what a box touches in a_pHits.
-    void Unk7F07DB28(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk) __asm__("fn_7F07DB28");
-    void Unk7F07DB04(ACollisionObject *a_pUnk) __asm__("fn_7F07DB04");
+    void CollectHits(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk) ;
+    void AddObject(ACollisionObject *a_pUnk) ;
     // A debug print with its body compiled out. It can't be inlined because
     // of its `...`; OPCODE's files call the copy in this class's unit.
-    static void Unk7F07DE4C(const TCHAR *a_szFormat, ...) {}
+    static void DebugPrint(const TCHAR *a_szFormat, ...) {}
 
     T2DList<ACollisionObject> m_oList; // 0x0
 };

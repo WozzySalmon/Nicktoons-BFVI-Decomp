@@ -50,19 +50,19 @@ void ALoadGameMenuState::SetFile(TUnk7F0A7C60 *a_pFile)
     m_pFile = a_pFile;
 }
 
-void ALoadGameMenuState::Unk7F05895C(TINT a_iSlot)
+void ALoadGameMenuState::LoadSlot(TINT a_iSlot)
 {
     // The file in memory becomes this one, but keeps its settings.
     TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-    g_oTheApp.m_pUnk28->Unk7F0A7F20(m_pFile);
+    g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
     TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(a_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
     g_oTheApp.SetSlot(a_iSlot);
-    Unk7F058A40();
+    FreeSaveFile();
     lbl_801352C8->ContinueGame();
 }
 
-void ALoadGameMenuState::Unk7F058A40()
+void ALoadGameMenuState::FreeSaveFile()
 {
     delete m_pFile;
     m_pFile = TNULL;
@@ -72,17 +72,17 @@ void ALoadGameMenuState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 0:
-        Unk7F05895C(0);
+        LoadSlot(0);
         break;
     case 1:
-        Unk7F05895C(1);
+        LoadSlot(1);
         break;
     case 2:
-        Unk7F05895C(2);
+        LoadSlot(2);
         break;
     default:
-        Unk7F058A40();
-        Unk7F044DEC();
+        FreeSaveFile();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

@@ -42,16 +42,16 @@ void AExtrasMenuState::OnRemoval()
     switch (m_iUnk159C) {
     case 0: {
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
-        pMenu->Unk7F050CE4(0x12);
+        pMenu->Enter(0x12);
         break;
     }
     case 1: {
         ACheatsMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsMenuState();
-        pMenu->Unk7F050CE4(0x14);
+        pMenu->Enter(0x14);
         break;
     }
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

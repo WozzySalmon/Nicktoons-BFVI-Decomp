@@ -17,7 +17,7 @@ public:
     virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk);
     virtual void OnHitEntity(TUnk7F15C448Result *a_pUnk);
 
-    void Unk7F159668(ABaseEntity *a_pOwner, TFLOAT a_fUnk);
+    void ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fUnk);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

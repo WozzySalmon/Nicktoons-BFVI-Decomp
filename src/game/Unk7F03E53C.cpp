@@ -165,7 +165,7 @@ void AFXPreviewState::OnRemoval()
         AModelFactory::ms_pSingleton->DestroyInstance(m_apModels[i]);
         m_apModels[i] = TNULL;
     }
-    lbl_80135084->Unk7F006C50();
+    lbl_80135084->ReleaseAll();
     delete lbl_80135084;
     delete TUnk7F033410::ms_pSingleton;
     delete ATRBResourceFactory::ms_pSingleton;

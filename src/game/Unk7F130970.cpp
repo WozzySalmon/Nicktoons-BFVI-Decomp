@@ -61,12 +61,12 @@ void APropFX::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
 
     TBOOL bOnce = TFALSE;
-    a_pProperties->Unk7F0C8EF8(&bOnce, "StopAfterTriggered");
+    a_pProperties->GetBoolValue(&bOnce, "StopAfterTriggered");
     if (bOnce == TTRUE)
         m_uiState |= STATE_ONCE;
 
     TBOOL bOn = TFALSE;
-    a_pProperties->Unk7F0C8EF8(&bOn, "On");
+    a_pProperties->GetBoolValue(&bOn, "On");
     if (bOn == TTRUE)
         m_uiState |= STATE_ON;
 

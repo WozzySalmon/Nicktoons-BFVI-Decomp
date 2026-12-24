@@ -85,7 +85,7 @@ void ABonus1MenuState::OnRemoval()
         lbl_801352C8->DoEvent(TString8("BON6-001"), 0);
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

@@ -55,17 +55,17 @@ void AAutosaveWaitState::OnRemoval()
 void AAutosaveWaitState::OnActivate()
 {
     m_iOldMask = lbl_80135764;
-    Unk7F18C6E4(0x40);
-    lbl_801351E8->Unk7F051010(0x42);
-    lbl_801351E8->Unk7F050EAC();
+    SetRenderMask(0x40);
+    lbl_801351E8->ShowForState(0x42);
+    lbl_801351E8->Show();
     lbl_80135760->GetRootElement()->AddChildTail(&m_oText);
     AGameState::OnActivate();
 }
 
 void AAutosaveWaitState::OnDeactivate()
 {
-    Unk7F18C6E4(m_iOldMask);
-    lbl_801351E8->Unk7F050E54();
+    SetRenderMask(m_iOldMask);
+    lbl_801351E8->Hide();
     m_oText.RemoveSelf();
     AGameState::OnDeactivate();
 }

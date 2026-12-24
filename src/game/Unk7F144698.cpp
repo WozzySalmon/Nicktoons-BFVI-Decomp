@@ -8,6 +8,8 @@
 #include "game/TUnk7F033410.h"
 
 
+class AEntityParams;
+
 extern TINT32 lbl_801355B8;
 
 class ABaseEntity : public TObject {
@@ -17,10 +19,10 @@ public:
     virtual void v3() __asm__("Tick__11ABaseEntityf");
     virtual void v4() __asm__("OnLODChanging__11ABaseEntityi");
     virtual void v5() __asm__("Create__11ABaseEntity");
-    virtual void v6() __asm__("PostCreate__11ABaseEntity");
+    virtual void PostCreate() __asm__("PostCreate__11ABaseEntity");
     virtual void v7() __asm__("Destroy__11ABaseEntity");
     virtual void v8() __asm__("OnDataLoad__11ABaseEntity");
-    virtual void v9() __asm__("ProcessParams__11ABaseEntityP13AEntityParams");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("ProcessParams__11ABaseEntityP13AEntityParams");
     virtual void v10() __asm__("GetAnimationSpeed__11ABaseEntity");
     virtual void v11() __asm__("SetVisible__11ABaseEntityi");
     virtual void v12() __asm__("SetPosition__11ABaseEntityRC8TVector4");
@@ -44,7 +46,7 @@ public:
     virtual void v30() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void v31() __asm__("IsTargetable__11ABaseEntity");
     virtual void v32() __asm__("GetTargettingPriority__11ABaseEntity");
-    virtual void v33() __asm__("fn_7F0C22DC");
+    virtual void v33() __asm__("DoLevelEvent__11ABaseEntity");
     virtual void v34() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void v35() __asm__("OnEnterState__11ABaseEntityi");
 
@@ -62,8 +64,8 @@ public:
     ALight() __asm__("__6ALight");
     virtual ~ALight();
 
-    virtual void v6() __asm__("PostCreate__6ALight");
-    virtual void v9() __asm__("ProcessParams__6ALightP13AEntityParams");
+    virtual void PostCreate() __asm__("PostCreate__6ALight");
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("ProcessParams__6ALightP13AEntityParams");
     virtual void v22() __asm__("PreRenderUpdate__6ALight");
     virtual void v36() __asm__("Unk36__6ALight");
     virtual void v37() = 0;
@@ -81,8 +83,8 @@ class ADirectionalLight : public ALight {
 public:
     ADirectionalLight();
     virtual ~ADirectionalLight();
-    virtual void v6() __asm__("fn_7F1447B8");
-    virtual void v9() __asm__("fn_7F1447FC");
+    virtual void PostCreate();
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void v37() __asm__("fn_7F1448B4");
     virtual void v38() __asm__("fn_7F1448B8");
 };
@@ -103,14 +105,14 @@ ADirectionalLight::~ADirectionalLight() {
     lbl_801355B8--;
 }
 
-void ADirectionalLight::v6() {
+void ADirectionalLight::PostCreate() {
     TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
     pWorld->SetDirection(*(TVector4 *)m_aUnk30);
     pWorld->SetColour(m_uiColor);
 }
 
-void ADirectionalLight::v9() {
-    ALight::v9();
+void ADirectionalLight::ProcessParams(AEntityParams *a_pProperties) {
+    ALight::ProcessParams(a_pProperties);
 }
 
 TClass ADirectionalLight::ms_oClass("ADirectionalLight", &ALight::ms_oClass, ADirectionalLight::CreateTObject, ADirectionalLight::CreateTObjectInPlace,

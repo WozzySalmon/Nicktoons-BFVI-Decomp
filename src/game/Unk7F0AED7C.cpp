@@ -8,7 +8,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 
-TINT Unk7F0A8174(TINT a_iIndex);
+TINT MakeMask(TINT a_iIndex);
 
 ASubtitleManager *ASubtitleManager::ms_pSingleton = TNULL;
 
@@ -88,7 +88,7 @@ static inline TBOOL IsInMask(TINT a_iBit, TINT a_iMask) { return (a_iBit & a_iMa
 ASubtitle *ASubtitleManager::Start(const TCHAR *a_szName, TINT a_iMask, TFLOAT a_fLength, TBOOL a_bUpdate)
 {
     TUINT8 uiSetting = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF;
-    if (uiSetting == 2 || !IsInMask(Unk7F0A8174(uiSetting), a_iMask))
+    if (uiSetting == 2 || !IsInMask(MakeMask(uiSetting), a_iMask))
         return TNULL;
     ASubtitle *pSubtitles = TNULL;
     ASubtitleSubHeader *pData = (ASubtitleSubHeader *)FindSubtitles(a_szName);

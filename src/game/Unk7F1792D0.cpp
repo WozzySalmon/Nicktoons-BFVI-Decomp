@@ -47,8 +47,8 @@ static inline void OSInitFastCast()
 }
 
 // Gives the whole arena to one SDK heap.
-void fn_7F1792D0() __asm__("fn_7F1792D0");
-void fn_7F1792D0()
+void InitialiseHeap();
+void InitialiseHeap()
 {
     fn_80013C1C();
     fn_80013C14();
@@ -62,14 +62,14 @@ void fn_7F1792D0()
     fn_80013C2C(uiArenaHi);
 }
 
-void *fn_7F179344(TUINT a_uiSize) __asm__("fn_7F179344");
-void *fn_7F179344(TUINT a_uiSize)
+void *AllocateMemory(TUINT a_uiSize);
+void *AllocateMemory(TUINT a_uiSize)
 {
     return TMalloc(a_uiSize, TNULL, TNULL, -1);
 }
 
-void fn_7F179370() __asm__("fn_7F179370");
-void fn_7F179370()
+void InitialiseGC();
+void InitialiseGC()
 {
     fn_8001248C();
     fn_80014BF8("\nGCInit...\n====================\n");
@@ -78,8 +78,8 @@ void fn_7F179370()
     fn_80024328();
     fn_80026BF8();
     fn_8003295C();
-    fn_7F1792D0();
-    lbl_80135EF0 = fn_7F179344;
+    InitialiseHeap();
+    lbl_80135EF0 = AllocateMemory;
     lbl_80135EF4 = TFree;
     fn_80014BF8("\nGCInit Done...\n====================\n");
 }

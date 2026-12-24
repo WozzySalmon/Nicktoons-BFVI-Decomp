@@ -125,7 +125,7 @@ void AInstanceRenderer::Render()
 void AInstanceRenderer::RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuffer, TINT a_iCount)
 {
     const TMatrix44 *pLast = TNULL;
-    a_pInstance->Unk7F027010(TTRUE);
+    a_pInstance->SetUseOwnAmbient(TTRUE);
     TMatrix44 oTransform;
     for (TINT i = 0; i < a_iCount; i++) {
         if (pLast != a_pBuffer->m_ppTransforms[i]) {
@@ -137,8 +137,8 @@ void AInstanceRenderer::RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuff
         oTransform.SetTranslation(*a_pBuffer->m_ppPositions[i]);
         a_pInstance->SetMatrix(oTransform);
         a_pInstance->m_pUnk4C->SetOpacity(a_pBuffer->m_pOpacities[i]);
-        a_pInstance->Unk7F027038(a_pBuffer->m_pColours[i]);
-        a_pInstance->Unk7F027668(a_pInstance->m_pUnk4C);
+        a_pInstance->SetAmbientColour(a_pBuffer->m_pColours[i]);
+        a_pInstance->CullAndRender(a_pInstance->m_pUnk4C);
     }
 }
 

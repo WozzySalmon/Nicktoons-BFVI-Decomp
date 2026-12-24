@@ -27,7 +27,7 @@ APropDoor::~APropDoor() {}
 void APropDoor::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8EF8(&m_bStartOpen, "StartOpen");
+    a_pProperties->GetBoolValue(&m_bStartOpen, "StartOpen");
     m_iAnimOpen = CreateManualAnimation("anim_open");
     m_iAnimClose = CreateManualAnimation("anim_close");
     if (m_bStartOpen != TFALSE) {

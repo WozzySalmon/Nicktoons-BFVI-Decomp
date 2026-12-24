@@ -34,7 +34,7 @@ void TUnk80135254::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TUnk7F07A9E0 *TUnk80135254::Unk7F07B2E0(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL a_bTurns)
+TUnk7F07A9E0 *TUnk80135254::AddIcon(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL a_bTurns)
 {
     TINT iFree = -1;
     for (TINT i = 0; i < MAX_ICONS; i++) {
@@ -43,19 +43,19 @@ TUnk7F07A9E0 *TUnk80135254::Unk7F07B2E0(ABaseEntity *a_pEntity, TINT a_iIcon, TB
             break;
         }
     }
-    m_apIcons[iFree]->Unk7F07AAEC(a_pEntity);
+    m_apIcons[iFree]->SetOwner(a_pEntity);
     m_apIcons[iFree]->m_bTurns = a_bTurns;
     m_apIcons[iFree]->SetIcon(s_aszIcons[a_iIcon]);
     return m_apIcons[iFree];
 }
 
-void TUnk80135254::Unk7F07B38C(TUnk7F07A9E0 *a_pIcon)
+void TUnk80135254::RemoveIcon(TUnk7F07A9E0 *a_pIcon)
 {
     if (a_pIcon) {
         for (TINT i = 0; i < MAX_ICONS; i++) {
             if (a_pIcon == m_apIcons[i]) {
                 a_pIcon->SetVisible(TFALSE);
-                m_apIcons[i]->Unk7F07AAEC(TNULL);
+                m_apIcons[i]->SetOwner(TNULL);
                 return;
             }
         }

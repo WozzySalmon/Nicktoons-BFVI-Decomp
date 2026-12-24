@@ -158,7 +158,7 @@ TBOOL AProjectileSavageCabbage::PlaceShadow(ACollisionObject *a_pGround, TFLOAT 
         m_pShadow->SetMatrix(oTransform);
         TVector4 vPosition = m_vShadow + TVector4::VEC_POSY * (a_fDistance - 0.1f);
         vPosition.y += -0.02f;
-        m_pShadow->Unk7F0268FC(vPosition);
+        m_pShadow->SetPosition(vPosition);
         return TTRUE;
     }
     return TFALSE;

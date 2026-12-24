@@ -52,7 +52,7 @@ void AModel::Update()
         itEnd = m_lInstances.End();
         for (; it != itEnd; ++it) {
             TUnk7F17BC10 *pObject = CreateSceneObject(m_pModel);
-            it->Unk7F026618(pObject);
+            it->SetSceneObject(pObject);
         }
         AAssetStreaming::ms_pSingleton->FreeJob(m_pJob);
         m_pJob = TNULL;
@@ -87,7 +87,7 @@ void AModel::LoadFromTRB(const TCHAR *a_szName, TTRB *a_pTRB)
     itEnd = m_lInstances.End();
     for (; it != itEnd; ++it) {
         TUnk7F17BC10 *pObject = CreateSceneObject(m_pModel);
-        it->Unk7F026618(pObject);
+        it->SetSceneObject(pObject);
     }
     m_uiFlags |= FLAG_Loaded;
     m_uiFlags |= FLAG_Keep;
@@ -96,12 +96,12 @@ void AModel::LoadFromTRB(const TCHAR *a_szName, TTRB *a_pTRB)
 void AModel::Unload()
 {
     if (m_pModel != TNULL) {
-        static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->Unk7F18522C();
+        static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->WaitForEndOfRender();
         Instances::Iterator it, itEnd;
         it = m_lInstances.Begin();
         itEnd = m_lInstances.End();
         for (; it != itEnd; ++it)
-            it->Unk7F0266B4();
+            it->ReleaseSceneObject();
         delete m_pCollision;
         m_pCollision = TNULL;
         delete m_pModel;
@@ -114,7 +114,7 @@ AModelInstance *AModel::CreateInstance(TBOOL a_bSounds)
 {
     AModelInstance *pInstance = new AModelInstance(this, a_bSounds);
     if (IsFlagged(FLAG_Loaded))
-        pInstance->Unk7F026618(CreateSceneObject(m_pModel));
+        pInstance->SetSceneObject(CreateSceneObject(m_pModel));
     m_lInstances.PushBack(pInstance);
     return pInstance;
 }
@@ -132,7 +132,7 @@ void AModel::RenderAllInstances()
     itEnd = m_lInstances.End();
     for (; it != itEnd; ++it) {
         if (it->IsRenderable())
-            it->Unk7F026718();
+            it->Render();
     }
 }
 
@@ -143,7 +143,7 @@ void AModel::RenderLoadingScreenInstances()
     itEnd = m_lInstances.End();
     for (; it != itEnd; ++it) {
         if (it->IsFlagged(AModelInstance::FLAG_RenderOnLoadingScreen))
-            it->Unk7F026718();
+            it->Render();
     }
 }
 

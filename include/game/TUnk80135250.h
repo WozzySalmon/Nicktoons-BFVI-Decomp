@@ -26,8 +26,8 @@ public:
 
     void Update(TFLOAT a_fDeltaTime);
     // One that isn't in use, or TNULL; and gives it back.
-    TUnk7F07A048 *Unk7F07A63C(TINT a_iKind);
-    void Unk7F07A6D0(TUnk7F07A048 *a_pPicture);
+    TUnk7F07A048 *AddPicture(TINT a_iKind);
+    void RemovePicture(TUnk7F07A048 *a_pPicture);
 
     T2DList<TUnk7F07A048> m_oFree;  // 0x4
     T2DList<TUnk7F07A048> m_oInUse; // 0xC

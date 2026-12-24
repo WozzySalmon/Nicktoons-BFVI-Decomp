@@ -57,21 +57,21 @@ void AConfirmationState::OnRemoval()
 void AConfirmationState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_801351E8->Unk7F051010(0x3F);
-    lbl_801351E8->Unk7F050EAC();
+    lbl_801351E8->ShowForState(0x3F);
+    lbl_801351E8->Show();
     if (!m_bInGame)
-        Unk7F044FA8(0, 7, 0.0f, 0.0f);
+        PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
     lbl_80135098->m_oUnk138 = m_oController;
 }
 
 void AConfirmationState::OnDeactivate()
 {
-    lbl_801351E8->Unk7F050E54();
+    lbl_801351E8->Hide();
     ABaseMenuState::OnDeactivate();
     lbl_80135098->m_oUnk138 = AInputDeviceHandle();
 }
 
-void AConfirmationState::Unk7F03D2F0(const AInputDeviceHandle &a_rcController)
+void AConfirmationState::SetController(const AInputDeviceHandle &a_rcController)
 {
     m_oController = a_rcController;
 }

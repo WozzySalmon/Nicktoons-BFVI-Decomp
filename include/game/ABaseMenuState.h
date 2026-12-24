@@ -22,14 +22,14 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval();
-    virtual TINT Unk7F045174() { return m_iUnk15C8; }
+    virtual TINT GetMenuID() { return m_iUnk15C8; }
 
     void Unk7F044C88(TINT a_iState);
     // Goes back to the menu before this one.
-    void Unk7F044DEC();
-    void Unk7F044EFC(TBOOL a_bUnk);
-    void Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4);
-    void Unk7F050CE4(TINT a_iArg) __asm__("Unk7F050CE4__14ABaseMenuStatei");
+    void GoBack();
+    void ShowButtonPrompts(TBOOL a_bUnk);
+    void PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4);
+    void Enter(TINT a_iArg) __asm__("Enter__14ABaseMenuStatei");
     TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
 
     TUnk7F06B4D4 m_oUnk2C;   // 0x2C: the list of texts

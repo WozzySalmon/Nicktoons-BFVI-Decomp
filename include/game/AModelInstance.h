@@ -36,37 +36,37 @@ public:
     AModelInstance(AModel *a_pModel, TBOOL a_bSounds);
     virtual ~AModelInstance();
 
-    void Unk7F026FA8(TBOOL a_bFlag);
-    void Unk7F027010(TBOOL a_bFlag);
-    void Unk7F02688C(TMatrix44 &a_rOut);
+    void SetUseOwnLight(TBOOL a_bFlag);
+    void SetUseOwnAmbient(TBOOL a_bFlag);
+    void GetMatrix(TMatrix44 &a_rOut);
     // Draws it.
-    void Unk7F026718();
-    void Unk7F0267A0(TFLOAT a_fDeltaTime);
+    void Render();
+    void UpdateAnimation(TFLOAT a_fDeltaTime);
     void Update(TFLOAT a_fDeltaTime) TSTRIPPED;
-    void Unk7F0268FC(const TVector4 &a_rcPosition);
+    void SetPosition(const TVector4 &a_rcPosition);
     void GetPosition(TVector4 &a_rvPosition);
     // Turns it to the camera, if it is one of those.
-    void Unk7F026F7C();
+    void UpdateFacing();
     // Removed by the linker: only its 0.0f is left.
     TBOOL HasFacingAngle() const TSTRIPPED;
-    void Unk7F026B78();
-    void Unk7F026FD0(const TVector4 &a_rcDirection);
-    void Unk7F027008(TUINT32 a_uiColour);
-    void Unk7F027038(TUINT32 a_uiColour);
-    TBOOL Unk7F027668(TUnk7F17BC10 *a_pUnk);
+    void FaceCamera();
+    void SetLightDirection(const TVector4 &a_rcDirection);
+    void SetLightColour(TUINT32 a_uiColour);
+    void SetAmbientColour(TUINT32 a_uiColour);
+    TBOOL CullAndRender(TUnk7F17BC10 *a_pUnk);
     // Give the renderer the model's own light, or the world's.
-    void Unk7F027040();
-    void Unk7F027260();
-    void Unk7F027508();
-    void Unk7F0275D4();
+    void ApplyOwnLight();
+    void ApplyWorldLight();
+    void ApplyOwnAmbient();
+    void ApplyWorldAmbient();
     void SetMatrix(const TMatrix44 &a_rcMatrix);
     TINT GetNode(const TCHAR *a_szBone);
     // A bone's matrix in the model, and in the world.
     void GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix);
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix);
     // Takes the scene object, and deletes it.
-    void Unk7F026618(TUnk7F17BC10 *a_pUnk);
-    void Unk7F0266B4();
+    void SetSceneObject(TUnk7F17BC10 *a_pUnk);
+    void ReleaseSceneObject();
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
     TBOOL IsVisible() const TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
@@ -90,7 +90,7 @@ public:
 inline void AModelInstance::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk4C != TNULL)
-        Unk7F0267A0(a_fDeltaTime);
+        UpdateAnimation(a_fDeltaTime);
 }
 
 inline void AModelInstance::SetVisible(TBOOL a_bVisible)

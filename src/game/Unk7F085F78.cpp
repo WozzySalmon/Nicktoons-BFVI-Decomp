@@ -26,7 +26,7 @@ public:
     AOBBTests();
     virtual ~AOBBTests();
 
-    void Unk7F086204();
+    void RunTests();
 
     ACollisionObject *m_pUnk;
 };
@@ -52,8 +52,8 @@ AOBBTests::AOBBTests()
     m_pUnk->SetHalfSize(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     m_pUnk->SetMatrix(lbl_800CFD90);
     m_pUnk->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-    m_pUnk->Unk7F085BA8(1000.0f);
-    lbl_80135258->Unk7F07DB04(m_pUnk);
+    m_pUnk->SetRadius(1000.0f);
+    lbl_80135258->AddObject(m_pUnk);
 }
 
 AOBBTests::~AOBBTests()
@@ -158,7 +158,7 @@ static TSTRIPPED void AOBBTests_Stripped7(TFLOAT *a_pOut)
     a_pOut[7] = -3.0f;
 }
 
-void AOBBTests::Unk7F086204()
+void AOBBTests::RunTests()
 {
     TUnk7F086BAC unk(m_pUnk);
     m_pUnk->m_vCenter = lbl_800CFFF0;

@@ -7,7 +7,7 @@ class AOBBTests {
 public:
     AOBBTests();
     ~AOBBTests();
-    void Unk7F086204();
+    void RunTests();
 
     TUINT8 m_aUnk00[0x4];
 };
@@ -31,7 +31,7 @@ TUnk7F03CEA8::~TUnk7F03CEA8() {}
 TBOOL TUnk7F03CEA8::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AOBBTests oTests;
-    oTests.Unk7F086204();
+    oTests.RunTests();
     return TTRUE;
 }
 

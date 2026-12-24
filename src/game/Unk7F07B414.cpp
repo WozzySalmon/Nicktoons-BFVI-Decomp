@@ -25,14 +25,14 @@ TUnk7F07B414::TUnk7F07B414()
 
 TUnk7F07B414::~TUnk7F07B414()
 {
-    Unk7F07B650();
+    Destroy();
     while (!m_oFree.IsEmpty()) {
         delete m_oFree.Top();
         m_oFree.Pop();
     }
 }
 
-TUnk7F07B414Hits *TUnk7F07B414::Unk7F07B508(TINT a_iUnk)
+TUnk7F07B414Hits *TUnk7F07B414::Allocate(TINT a_iUnk)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
@@ -44,14 +44,14 @@ TUnk7F07B414Hits *TUnk7F07B414::Unk7F07B508(TINT a_iUnk)
     return pHits;
 }
 
-void TUnk7F07B414::Unk7F07B590(TUnk7F07B414Hits *a_pHits)
+void TUnk7F07B414::Free(TUnk7F07B414Hits *a_pHits)
 {
     m_oInUse.Pop();
     a_pHits->Clear();
     m_oFree.Push(a_pHits);
 }
 
-void TUnk7F07B414::Unk7F07B5E0()
+void TUnk7F07B414::FreeAll()
 {
     while (!m_oInUse.IsEmpty()) {
         TUnk7F07B414Hits *pHits = m_oInUse.Top();
@@ -61,7 +61,7 @@ void TUnk7F07B414::Unk7F07B5E0()
     }
 }
 
-void TUnk7F07B414::Unk7F07B650()
+void TUnk7F07B414::Destroy()
 {
     while (!m_oInUse.IsEmpty()) {
         TUnk7F07B414Hits *pHits = m_oInUse.Top();

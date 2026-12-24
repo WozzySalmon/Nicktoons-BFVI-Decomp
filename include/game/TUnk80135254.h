@@ -20,8 +20,8 @@ public:
 
     void Update(TFLOAT a_fDeltaTime);
     // An icon above an entity, and takes it away.
-    TUnk7F07A9E0 *Unk7F07B2E0(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL a_bTurns);
-    void Unk7F07B38C(TUnk7F07A9E0 *a_pIcon);
+    TUnk7F07A9E0 *AddIcon(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL a_bTurns);
+    void RemoveIcon(TUnk7F07A9E0 *a_pIcon);
 
     TUnk7F07A9E0 *m_apIcons[MAX_ICONS]; // 0x4
 };

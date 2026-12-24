@@ -27,13 +27,13 @@ public:
     TUnk8013558C();
     ~TUnk8013558C();
 
-    void Unk7F10E558(TFLOAT a_fDeltaTime);
+    void Update(TFLOAT a_fDeltaTime);
 
     // Puts a character in the list, sorted by its number.
     void AddCharacter(APlayerEntity *a_pCharacter);
     // Teleports the characters there, each a bit apart.
     void SetPosition(const TVector4 &a_rcPosition);
-    void Unk7F10D6F8();
+    void TeleportToStart();
     // Gives the characters to the controllers there are.
     void AssignCharacters();
     void AddPlayer(TINT a_iPlayer, const AInputDeviceHandle &a_rcController);
@@ -47,39 +47,39 @@ public:
     void ChangeCharacter(APlayerEntity *a_pFrom, APlayerEntity *a_pTo);
     void ReplaceCharacter(APlayerEntity *a_pOld, APlayerEntity *a_pNew);
     void RemovePlayer(APlayerEntity *a_pCharacter);
-    void Unk7F10E048();
+    void RemoveAllPlayers();
 
-    TUnk7F10E30CEntry *Unk7F10E2B8(TINT a_iPlayer);
+    TUnk7F10E30CEntry *GetPlayerAt(TINT a_iPlayer);
     // The main player, or the other one.
     TUnk7F10E30CEntry *GetPlayer(TINT a_iOther) TSTRIPPED;
     // The players' entities, TNULL for those not playing.
-    void Unk7F10E480(APlayerEntity **a_ppOut);
+    void GetCharacters(APlayerEntity **a_ppOut);
     // The player with this controller.
-    TUnk7F10E30CEntry *Unk7F10E30C(AInputDeviceHandle *a_pController);
+    TUnk7F10E30CEntry *FindPlayer(AInputDeviceHandle *a_pController);
     // The player closest to a_rcPosition; only those a human plays with
     // a_bHuman.
-    APlayerEntity *Unk7F10E0E8(const TVector4 &a_rcPosition, TBOOL a_bHuman);
+    APlayerEntity *GetClosestCharacter(const TVector4 &a_rcPosition, TBOOL a_bHuman);
     // The entity of a character (its number in the level's data), or TNULL.
-    APlayerEntity *Unk7F10E378(TINT a_iCharacter);
-    APlayerEntity *Unk7F10E400(TINT a_iIndex);
+    APlayerEntity *FindCharacter(TINT a_iCharacter);
+    APlayerEntity *GetCharacterAt(TINT a_iIndex);
     // The two players' entities, TNULL for one that isn't playing.
-    void Unk7F10E410(APlayerEntity **a_ppOut);
-    void Unk7F10E4EC(TINT a_iUnk);
+    void GetPlayerEntities(APlayerEntity **a_ppOut);
+    void SetTrapped(TINT a_iUnk);
     // A player closer to a_rcPosition than a_fRange (the last in the list).
-    APlayerEntity *Unk7F10E1D4(const TVector4 &a_rcPosition, TFLOAT a_fRange, TBOOL a_bHuman);
-    TVector4 Unk7F10EA28(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower);
+    APlayerEntity *GetCharacterInRange(const TVector4 &a_rcPosition, TFLOAT a_fRange, TBOOL a_bHuman);
+    TVector4 GetFollowPosition(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower);
     // The index of the player with this entity.
-    TINT Unk7F10EB48(void *a_pEntity);
+    TINT GetPlayerIndex(void *a_pEntity);
     // The player who isn't the main one, or -1.
     TINT GetOtherPlayer();
-    void Unk7F10EBF4();
+    void SwapPlayers();
     TBOOL Unk7F10EC08();
-    void Unk7F10EC9C();
+    void MarkButtonsUsed();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
 private:
-    void Unk7F10E8CC(TFLOAT a_fDeltaTime);
-    void Unk7F10E950();
+    void UpdateNearNodes(TFLOAT a_fDeltaTime);
+    void UpdateNextEnvironment();
 
 public:
     static TUnk8013558C *ms_pSingleton __asm__("lbl_8013558C");
@@ -97,7 +97,7 @@ public:
 
 inline TUnk7F10E30CEntry *TUnk8013558C::GetPlayer(TINT a_iOther)
 {
-    return Unk7F10E2B8(a_iOther == 0 ? m_iUnk50 : GetOtherPlayer());
+    return GetPlayerAt(a_iOther == 0 ? m_iUnk50 : GetOtherPlayer());
 }
 
 extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");

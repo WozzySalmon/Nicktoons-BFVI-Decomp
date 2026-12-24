@@ -35,6 +35,6 @@ void AInGameEnableAutosaveState::OnInsertion()
 
 void AInGameEnableAutosaveState::OnRemoval()
 {
-    Unk7F044DEC();
+    GoBack();
     ABaseMenuState::OnRemoval();
 }

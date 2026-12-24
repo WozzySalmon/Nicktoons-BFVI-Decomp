@@ -91,7 +91,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
                 }
             }
             m_bFound = TTRUE;
-            Unk7F0C22DC();
+            DoLevelEvent();
             SetVisible(TFALSE);
             SetHash(0);
             AEntityIOPacket oPacket;
@@ -150,10 +150,10 @@ void APropDecoration::OnLODChanging(TINT a_iLOD)
 void APropDecoration::SetTargetable(TBOOL a_bTargetable)
 {
     if (a_bTargetable) {
-        m_pTarget = lbl_80135250->Unk7F07A63C(0);
+        m_pTarget = lbl_80135250->AddPicture(0);
         m_pTarget->m_pOwner = this;
     } else if (m_pTarget) {
-        lbl_80135250->Unk7F07A6D0(m_pTarget);
+        lbl_80135250->RemovePicture(m_pTarget);
         m_pTarget = TNULL;
     }
 }

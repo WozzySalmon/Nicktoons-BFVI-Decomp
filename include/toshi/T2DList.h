@@ -112,14 +112,14 @@ public:
     // An iterator at a_pItem, returned by value (its callers have the
     // by-value call's crclr). The AAINavigator unit has the only copy
     // (0x7F1BD934); the name is not known.
-    Iterator Unk7F1BD934(T *a_pItem) const;
+    Iterator GetIterator(T *a_pItem) const;
     // Inserts a_pItem after the root (AModelLoader's copies, whose
     // callers pass only the item).
     void InsertAfter(T *a_pItem);
     // Empties the list without deleting the items (T2GenericDList::Clear).
     // AModelLoader's unit has the only copy (0x7F05EC1C); the name is not
     // known.
-    void Unk7F05EC1C();
+    void RemoveAll();
 };
 
 template <class T>
@@ -129,7 +129,7 @@ T2DList<T>::Iterator::Iterator(const T2DList *a_pList)
 }
 
 template <class T>
-typename T2DList<T>::Iterator T2DList<T>::Unk7F1BD934(T *a_pItem) const
+typename T2DList<T>::Iterator T2DList<T>::GetIterator(T *a_pItem) const
 {
     return Iterator(a_pItem);
 }
@@ -228,7 +228,7 @@ void T2DList<T>::InsertAfter(T *a_pItem)
 }
 
 template <class T>
-void T2DList<T>::Unk7F05EC1C()
+void T2DList<T>::RemoveAll()
 {
     T2GenericDList::Clear();
 }

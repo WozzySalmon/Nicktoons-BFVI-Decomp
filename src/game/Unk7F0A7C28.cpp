@@ -26,10 +26,10 @@ void SetSpeakerMode(TINT a_iValue) __asm__("SetSpeakerMode__Fi");
 
 TINT fn_800194E8() __asm__("fn_800194E8");
 
-TBOOL TUnk7F0A7C28Record::Unk7F0A7C28()
+TBOOL TUnk7F0A7C28Record::IsValid()
 {
     if (m_iUnk0 != 0)
-        return m_oUnk4.Unk7F0A7B44();
+        return m_oUnk4.IsValid();
     return TTRUE;
 }
 
@@ -43,7 +43,7 @@ TUnk7F0A7C60::TUnk7F0A7C60()
     m_pUnkC = (TUnk7F0A7D38 *)(m_pUnk8 + 0x2040);
     TUtil::MemCopy(m_pUnkC, "NT", 2);
     m_pUnkC->m_iUnk4 = iSize;
-    Unk7F0A7D5C();
+    ResetSettings();
 }
 
 TUnk7F0A7C60::~TUnk7F0A7C60()
@@ -51,17 +51,17 @@ TUnk7F0A7C60::~TUnk7F0A7C60()
     TFree(m_pUnk8);
 }
 
-void TUnk7F0A7D38::Unk7F0A7D38()
+void TUnk7F0A7D38::ResetSettings()
 {
-    m_oUnk420.Unk7F0A7F4C();
+    m_oUnk420.Reset();
 }
 
-void TUnk7F0A7C60::Unk7F0A7D5C()
+void TUnk7F0A7C60::ResetSettings()
 {
-    m_pUnkC->Unk7F0A7D38();
+    m_pUnkC->ResetSettings();
 }
 
-void TUnk7F0A7C60::Unk7F0A7D80()
+void TUnk7F0A7C60::ResetHeader()
 {
     TUtil::MemSet(m_pUnkC, 0, 0xC);
     TUtil::MemCopy(m_pUnkC, "NT", 2);
@@ -69,12 +69,12 @@ void TUnk7F0A7C60::Unk7F0A7D80()
     m_pUnkC->m_iUnk8 = 0;
 }
 
-void TUnk7F0A7C60::Unk7F0A7DE4()
+void TUnk7F0A7C60::UpdateChecksum()
 {
-    m_pUnkC->m_iUnk8 = Unk7F0A7ED4();
+    m_pUnkC->m_iUnk8 = ComputeChecksum();
 }
 
-TBOOL TUnk7F0A7C60::Unk7F0A7E18()
+TBOOL TUnk7F0A7C60::IsValid()
 {
     if (TStringManager::String8CompareNoCase(m_pUnkC->m_szMagic, "NT", 2) != 0)
         return TFALSE;
@@ -82,14 +82,14 @@ TBOOL TUnk7F0A7C60::Unk7F0A7E18()
     if (m_pUnkC->m_iUnk4 != 0x434)
         return TFALSE;
 
-    if (m_pUnkC->m_iUnk8 != Unk7F0A7ED4())
+    if (m_pUnkC->m_iUnk8 != ComputeChecksum())
         return TFALSE;
 
-    if (!m_pUnkC->m_oUnk420.Unk7F0A8074())
+    if (!m_pUnkC->m_oUnk420.IsValid())
         return TFALSE;
 
     for (TINT i = 0; i < 3; i++) {
-        if (!m_pUnkC->m_aoUnkC[i].Unk7F0A7C28())
+        if (!m_pUnkC->m_aoUnkC[i].IsValid())
             return TFALSE;
     }
 
@@ -97,7 +97,7 @@ TBOOL TUnk7F0A7C60::Unk7F0A7E18()
 }
 
 // The file's checksum, worked out with the checksum field set to 0.
-TINT TUnk7F0A7C60::Unk7F0A7ED4()
+TINT TUnk7F0A7C60::ComputeChecksum()
 {
     TINT iOld = m_pUnkC->m_iUnk8;
     m_pUnkC->m_iUnk8 = 0;
@@ -106,12 +106,12 @@ TINT TUnk7F0A7C60::Unk7F0A7ED4()
     return iSum;
 }
 
-void TUnk7F0A7C60::Unk7F0A7F20(TUnk7F0A7C60 *a_pSrc)
+void TUnk7F0A7C60::CopyFrom(TUnk7F0A7C60 *a_pSrc)
 {
     TUtil::MemCopy(m_pUnk8, a_pSrc->m_pUnk8, m_uiUnk0);
 }
 
-void TUnk7F0A7F4C::Unk7F0A7F4C()
+void TUnk7F0A7F4C::Reset()
 {
     m_fUnk0 = 1.0f;
     m_fUnk4 = 1.0f;
@@ -126,16 +126,16 @@ void TUnk7F0A7F4C::Unk7F0A7F4C()
     m_uiUnk10 = 0;
 }
 
-void TUnk7F0A7F4C::Unk7F0A7FC4()
+void TUnk7F0A7F4C::Apply()
 {
-    SetEffectsVolume(m_fUnk0);
-    SetSpeechVolume(m_fUnk4);
-    SetMusicVolume(m_fUnk8);
+    ::SetEffectsVolume(m_fUnk0);
+    ::SetSpeechVolume(m_fUnk4);
+    ::SetMusicVolume(m_fUnk8);
     if (fn_800194E8() == 0)
         m_uiUnkC = 0;
     else
         m_uiUnkC = 1;
-    SetSpeakerMode(Unk7F0A816C());
+    ::SetSpeakerMode(GetSpeakerMode());
     TBOOL bHasManager = AVibrationManager::ms_pSingleton != TNULL;
     if (bHasManager) {
         AVibrationManager::ms_pSingleton->SetEnabled(m_uiUnkD == 1);
@@ -144,7 +144,7 @@ void TUnk7F0A7F4C::Unk7F0A7FC4()
     lbl_801350EC->SetFoundFlags(m_uiUnk10);
 }
 
-TBOOL TUnk7F0A7F4C::Unk7F0A8074()
+TBOOL TUnk7F0A7F4C::IsValid()
 {
     if (m_fUnk0 < 0.0f || m_fUnk0 > 1.0f)
         return TFALSE;
@@ -159,27 +159,27 @@ TBOOL TUnk7F0A7F4C::Unk7F0A8074()
     return m_uiUnk10 <= 0x1F;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8118(TFLOAT a_fValue)
+void TUnk7F0A7F4C::SetEffectsVolume(TFLOAT a_fValue)
 {
     m_fUnk0 = a_fValue;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8120(TFLOAT a_fValue)
+void TUnk7F0A7F4C::SetSpeechVolume(TFLOAT a_fValue)
 {
     m_fUnk4 = a_fValue;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8128(TFLOAT a_fValue)
+void TUnk7F0A7F4C::SetMusicVolume(TFLOAT a_fValue)
 {
     m_fUnk8 = a_fValue;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8130(TUINT8 a_uiValue)
+void TUnk7F0A7F4C::SetSpeakerMode(TUINT8 a_uiValue)
 {
     m_uiUnkC = a_uiValue;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8138(void *a_pValue)
+void TUnk7F0A7F4C::SetVibration(void *a_pValue)
 {
     if (a_pValue != TNULL)
         m_uiUnkD = 1;
@@ -187,32 +187,32 @@ void TUnk7F0A7F4C::Unk7F0A8138(void *a_pValue)
         m_uiUnkD = 0;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8154(TUINT8 a_uiValue)
+void TUnk7F0A7F4C::SetButtonConfig(TUINT8 a_uiValue)
 {
     m_uiUnkE = a_uiValue;
 }
 
-void TUnk7F0A7F4C::Unk7F0A815C(TUINT8 a_uiValue)
+void TUnk7F0A7F4C::SetSubtitles(TUINT8 a_uiValue)
 {
     m_uiUnkF = a_uiValue;
 }
 
-void TUnk7F0A7F4C::Unk7F0A8164(TUINT8 a_uiValue)
+void TUnk7F0A7F4C::SetFoundCheats(TUINT8 a_uiValue)
 {
     m_uiUnk10 = a_uiValue;
 }
 
-TUINT8 TUnk7F0A7F4C::Unk7F0A816C()
+TUINT8 TUnk7F0A7F4C::GetSpeakerMode()
 {
     return m_uiUnkC;
 }
 
-TINT Unk7F0A8174(TINT a_iIndex)
+TINT MakeMask(TINT a_iIndex)
 {
     return 1 << a_iIndex;
 }
 
-TINT Unk7F0A8180(TINT a_iIndex1, TINT a_iIndex2)
+TINT MakeMask(TINT a_iIndex1, TINT a_iIndex2)
 {
     return (1 << a_iIndex1) | (1 << a_iIndex2);
 }

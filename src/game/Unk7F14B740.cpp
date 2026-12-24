@@ -69,7 +69,7 @@ void AAIJumpTrajectory::Init()
 
 void AAIJumpTrajectory::Destroy()
 {
-    s_pHitsPool->Unk7F07B650();
+    s_pHitsPool->Destroy();
     if (s_pHitsPool)
         delete s_pHitsPool;
     s_pHitsPool = TNULL;
@@ -214,7 +214,7 @@ TBOOL AAIJumpTrajectory::CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart
     m_oTrajectory.m_fSecondJumpTime = -1.0f;
 
     if (a_pObstruction != TNULL)
-        Unk7F14CD74(s_pHitsPool, a_pOwner, a_vStart, a_vGoal, a_uiFlags, 0.5f * fJumpSpeed * fJumpSpeed / fGravity);
+        CollectHits(s_pHitsPool, a_pOwner, a_vStart, a_vGoal, a_uiFlags, 0.5f * fJumpSpeed * fJumpSpeed / fGravity);
 
     // The heights above the lower end.
     a_vStart.y = -a_vStart.y;
@@ -319,7 +319,7 @@ TBOOL AAIJumpTrajectory::CheckJumpCollision(TFLOAT a_fTime)
 
     ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideAABB(
         vPosition, m_pOwner->GetCollisionObject()->GetHalfSize(), m_pOwner->GetCollisionObject(), TNULL, 2, m_pOwner->GetCollisionMask(), 0x27);
-    if (pHit != TNULL && (!m_bUnk50 || !Unk7F14B670(pHit->m_pOwner))) {
+    if (pHit != TNULL && (!m_bUnk50 || !IsClimbable(pHit->m_pOwner))) {
         m_bActive = TFALSE;
         return m_fTime > m_oTrajectory.m_fTotalTime * 0.98f;
     }
@@ -354,7 +354,7 @@ TBOOL AAIJumpTrajectory::CheckFullJumpCollision(TUINT a_uiFlags, APathfindingCom
 
         vDirection /= fLength;
         TFLOAT fUnk;
-        ACollisionObject *pHit = fn_7F07BB60(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
+        ACollisionObject *pHit = CollideSweptAABBWithHits(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
                                          a_uiFlags, fUnk);
 
         // Only landing at the end of the jump on standable ground is fine.
@@ -379,7 +379,7 @@ static inline TBOOL IsFlagSet(TUINT a_uiFlags, TUINT a_uiFlag)
     return (a_uiFlags & a_uiFlag) != 0;
 }
 
-void AAIJumpTrajectory::Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart,
+void AAIJumpTrajectory::CollectHits(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart,
                                     const TVector4 &a_rvGoal, TUINT a_uiFlags, TFLOAT a_fHeight)
 {
     TVector4 vExtents;
@@ -404,7 +404,7 @@ void AAIJumpTrajectory::Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner
     }
 
     TINT iFlags = 0;
-    a_pHits->Unk7F07B5E0();
+    a_pHits->FreeAll();
     if (IsFlagSet(a_uiFlags, 2))
         iFlags = 8;
     if (IsFlagSet(a_uiFlags, 0x20))
@@ -423,7 +423,7 @@ void AAIJumpTrajectory::Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner
     oQuery.m_iFlags = iFlags;
     oQuery.m_pIgnored = a_pOwner->GetCollisionObject();
     oQuery.m_iMask |= 4;
-    ACollisionManager2::GetSingleton()->Unk7F07DB28(a_pHits, &oQuery, 1);
+    ACollisionManager2::GetSingleton()->CollectHits(a_pHits, &oQuery, 1);
 }
 
 void AAIJumpTrajectory::Unk7F14D1D8(TBOOL a_bClear)

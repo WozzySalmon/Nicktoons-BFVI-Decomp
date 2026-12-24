@@ -44,7 +44,7 @@ public:
     virtual void GetInteractionRadius() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void IsTargetable() __asm__("IsTargetable__11ABaseEntity");
     virtual void GetTargettingPriority() __asm__("GetTargettingPriority__11ABaseEntity");
-    virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual void DoLevelEvent() __asm__("DoLevelEvent__11ABaseEntity");
     virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
     virtual void GetFXBreakpointComponent() __asm__("GetFXBreakpointComponent__14AVisibleEntity");

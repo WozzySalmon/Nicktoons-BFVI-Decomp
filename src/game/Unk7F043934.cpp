@@ -22,9 +22,9 @@ public:
 };
 
 
-void fn_7F044EB0() __asm__("fn_7F044EB0");
+void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
 
-void fn_7F045014() __asm__("fn_7F045014");
+void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 
 TUnk7F043934::TUnk7F043934()
 {
@@ -47,27 +47,27 @@ void TUnk7F043934::OnInsertion()
                           &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oUnk2C.Layout(0);
     ABaseMenuState::OnInsertion();
-    fn_7F045014();
+    PlayMenuMusic();
 }
 
 void TUnk7F043934::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 1:
-        fn_7F044EB0();
-        (new (g_apPoolBlocks[0]) ATestLevelSelectState())->Unk7F050CE4(0x1d);
+        HideBackgroundPicture();
+        (new (g_apPoolBlocks[0]) ATestLevelSelectState())->Enter(0x1d);
         break;
     case 0:
-        fn_7F044EB0();
-        (new (g_apPoolBlocks[0]) AArtistMenuState())->Unk7F050CE4(0x1c);
+        HideBackgroundPicture();
+        (new (g_apPoolBlocks[0]) AArtistMenuState())->Enter(0x1c);
         break;
     case 2:
-        fn_7F044EB0();
-        (new (g_apPoolBlocks[0]) AMainMenuState())->Unk7F050CE4(0);
+        HideBackgroundPicture();
+        (new (g_apPoolBlocks[0]) AMainMenuState())->Enter(0);
         break;
     default:
-        fn_7F044EB0();
-        Unk7F044DEC();
+        HideBackgroundPicture();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

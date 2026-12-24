@@ -9,8 +9,8 @@ public:
     TUnk7F090230() __asm__("fn_7F090168");
     ~TUnk7F090230();
 
-    void Unk7F090230(TFLOAT a_fDelta) __asm__("fn_7F090230");
-    void Unk7F090254() __asm__("fn_7F090254");
+    void Update(TFLOAT a_fDelta);
+    void DestroyEffects();
 };
 
 extern TUnk7F090230 *lbl_8013530C __asm__("lbl_8013530C");

@@ -26,7 +26,7 @@ void ATurfMonster::ProcessParams(AEntityParams *a_pProperties)
     APropPlatform::ProcessParams(a_pProperties);
     AProjectileManager::GetSingleton()->InitPool(6, 4);
     TBOOL bPlantTurret = TFALSE;
-    a_pProperties->Unk7F0C8EF8(&bPlantTurret, "PlantTurret");
+    a_pProperties->GetBoolValue(&bPlantTurret, "PlantTurret");
     m_uiPlatformFlags &= ~(PLATFORMFLAG_Mat | PLATFORMFLAG_Oscillate);
     m_uiPlatformFlags |= PLATFORMFLAG_UnbalancePlayers;
 }

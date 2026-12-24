@@ -28,7 +28,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void PostCreate();
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("Unk7F136998__14APropGeneratorPv");
+    virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT IsTargetable();
     virtual TINT GetTargettingPriority();

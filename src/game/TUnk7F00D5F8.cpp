@@ -89,7 +89,7 @@ void TUnk7F00D5F8::Show()
         if (szStatus)
             szMessage = szStatus;
         if (iStatus != -1)
-            TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+            TUnk80196104::GetSingleton()->ExitOnReset(1);
         fn_7F1ADDA8();
         fn_8004256C();
         fn_800421D4(45, (rcMode.m_uiHeight >> 1) - 36, szMessage);
@@ -143,7 +143,7 @@ void TUnk7F00D5F8::Pause()
         pPlayer->SoundOff();
         m_bMoviePlaying = pPlayer->IsMoviePlaying();
         m_uiMovieFrame = pPlayer->m_iFrame;
-        pPlayer->Unk7F010C60();
+        pPlayer->ResetDisplayCopy();
     } else {
         m_bMoviePlaying = TFALSE;
     }

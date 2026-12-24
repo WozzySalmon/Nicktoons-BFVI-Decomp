@@ -145,11 +145,11 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         fn_80013F64(lbl_800AD4F0.m_pFrameBuffer, ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
     } else {
         TUINT32 uiColour = 0xFFFFFFFF;
-        void *pPixels = m_pTexture->Unk7F186904();
+        void *pPixels = m_pTexture->Lock();
         BinkCopyToBuffer(m_hBink, pPixels, m_pTexture->m_auiSize98[0] * 4, m_pTexture->m_auiSize98[1], 0, 0, 0x80000005);
         fn_80013F64(pPixels, m_pTexture->m_auiSize98[0] * m_pTexture->m_auiSize98[1] * 4);
         fn_8003D488();
-        m_pTexture->Unk7F18694C();
+        m_pTexture->Unlock();
 
         TFLOAT fZero = 0.0f;
         TUINT uiWidth = m_pTexture->m_auiSize98[0];
@@ -176,7 +176,7 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         fn_8003A594(1, 9, 1, 4, 0);
         fn_8003A594(1, 13, 1, 4, 0);
         fn_8003A594(1, 11, 1, 5, 0);
-        m_pTexture->Unk7F185DE8(0, 0);
+        m_pTexture->Bind(0, 0);
         fn_8003B04C(1);
         fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
         fn_8003C930(1);
@@ -232,8 +232,8 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     TCHAR szFileName[0x100];
     strcpy(m_szMovieName, a_szName);
     fn_80007FF0(szFileName, "Data/Movies/%s.bik", m_szMovieName);
-    TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-    TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+    TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+    TUnk80196104::GetSingleton()->ExitOnReset(1);
 
     TFile *pFile = TFile::Create(TString8(szFileName, TNULL), TFILEMODE_READ);
     if (pFile) {
@@ -251,7 +251,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
 
     BinkSetIOSize(0x20000);
     m_hBink = BinkOpen(szFileName, 0x01004000);
-    TUnk80196104::GetSingleton()->Unk7F1794D0(0);
+    TUnk80196104::GetSingleton()->ExitOnReset(0);
 
     if (m_hBink == TNULL) {
         BinkGetError();
@@ -326,7 +326,7 @@ void ABINKMoviePlayer::SoundOn()
         BinkSetSoundOnOff(m_hBink, 1);
 }
 
-void ABINKMoviePlayer::Unk7F010C60()
+void ABINKMoviePlayer::ResetDisplayCopy()
 {
     fn_8003BCD4(0, 0, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
     fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
@@ -340,10 +340,10 @@ void ABINKMoviePlayer::CloseMovie()
         BinkClose(m_hBink);
         m_hBink = TNULL;
     }
-    Unk7F010C60();
+    ResetDisplayCopy();
     m_pElement->RemoveSelf();
     if (m_bToTexture == TTRUE) {
-        m_pTexture->Unk7F1857D8();
+        m_pTexture->Delete();
         m_pTexture = TNULL;
         m_bToTexture = TFALSE;
     }

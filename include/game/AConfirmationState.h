@@ -21,7 +21,7 @@ public:
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval() { return TTRUE; }
 
-    void Unk7F03D2F0(const AInputDeviceHandle &a_rcController);
+    void SetController(const AInputDeviceHandle &a_rcController);
 
     TINT *m_pAnswer;           // 0x15CC
     const TWCHAR *m_pQuestion;         // 0x15D0

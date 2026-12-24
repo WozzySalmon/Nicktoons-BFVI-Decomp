@@ -44,7 +44,7 @@ AInputManager2::AInputManager2() : m_iUnk134(MODE_None), m_oUnk138(), m_pLastCon
     for (TINT i = 0; i < 5; i++) {
         Update(0.1f);
         TThread::Sleep(200);
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
     }
     Update(0.1f);
     GetNumPads();
@@ -157,7 +157,7 @@ void AInputManager2::LoadDeviceButtonConfigFromSave(TINT a_iValue)
 
 void AInputManager2::SetDeviceButtonConfig(TINT a_iValue)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8154(a_iValue);
+    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetButtonConfig(a_iValue);
     m_iUnk144 = a_iValue;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++)
         m_aUnk148[i] = a_iValue;
@@ -189,7 +189,7 @@ AInputDeviceHandle *AInputManager2::GetDeviceHandle(void *a_pDevice)
     return TNULL;
 }
 
-AInputDeviceHandle *AInputManager2::Unk7F00A4B0(TINT a_iIndex)
+AInputDeviceHandle *AInputManager2::GetDeviceHandle(TINT a_iIndex)
 {
     return &m_aUnk4[a_iIndex];
 }

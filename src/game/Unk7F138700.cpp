@@ -66,7 +66,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
     if (!m_bActive)
         return;
     if (m_pPickupable->m_iState == APickupableComponent::STATE_Dropped)
-        Unk7F138CD8();
+        Explode();
     switch (m_eState) {
     case State_Triggered:
         if (m_pPickupable->IsThrown() == TTRUE) {
@@ -98,7 +98,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
     TBOOL bShow = TFALSE;
     if (m_eState == State_Idle && IsFlagged(1 << 2) && (m_pFlags->m_uFlags & 0xE00) == 0x800)
         bShow = TTRUE;
-    Unk7F138F9C(bShow);
+    ShowIcon(bShow);
 }
 
 void APropCoconuke::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
@@ -107,7 +107,7 @@ void APropCoconuke::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket
         m_pPickupable->HandleEntityIO(a_pEntity, a_rPacket);
 }
 
-void APropCoconuke::Unk7F138CD8()
+void APropCoconuke::Explode()
 {
     m_pFlags->m_uFlags &= ~0x100;
     m_eState = State_Idle;
@@ -115,12 +115,12 @@ void APropCoconuke::Unk7F138CD8()
     SetHash(0);
     TVector4 vPosition = m_oMatrix.GetTranslation();
     vPosition.y -= m_oVec50.y;
-    Unk7F138DA4(vPosition);
+    PlayExplosion(vPosition);
     m_pPickupable->ResetComponent();
     m_bActive = TFALSE;
 }
 
-void APropCoconuke::Unk7F138DA4(const TVector4 &a_rcPosition)
+void APropCoconuke::PlayExplosion(const TVector4 &a_rcPosition)
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.GetTranslation() = a_rcPosition;
@@ -130,7 +130,7 @@ void APropCoconuke::Unk7F138DA4(const TVector4 &a_rcPosition)
     }
 }
 
-void APropCoconuke::Unk7F138EA0(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOAT a_fTime)
+void APropCoconuke::Drop(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOAT a_fTime)
 {
     SetMatrix(TMatrix44::IDENTITY);
     SetPosition(a_rcPos);
@@ -144,15 +144,15 @@ void APropCoconuke::Unk7F138EA0(const TVector4 &a_rcPos, const TVector4 &a_rcDir
     m_eState = State_Falling;
 }
 
-void APropCoconuke::Unk7F138F9C(TBOOL a_bShow)
+void APropCoconuke::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (m_pUnk250 == TNULL) {
-            m_pUnk250 = lbl_80135250->Unk7F07A63C(0);
+            m_pUnk250 = lbl_80135250->AddPicture(0);
             m_pUnk250->m_pOwner = this;
         }
     } else if (m_pUnk250 != TNULL) {
-        lbl_80135250->Unk7F07A6D0(m_pUnk250);
+        lbl_80135250->RemovePicture(m_pUnk250);
         m_pUnk250 = TNULL;
     }
 }

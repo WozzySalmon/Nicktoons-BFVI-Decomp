@@ -252,10 +252,10 @@ void AWorldMaterialHAL::PreRender()
             bAlpha |= pTexture->IsUnk40();
             TBOOL bTwoMaps = pTexture->IsUnk10();
             if (bTwoMaps == TTRUE) {
-                pTexture->Unk7F185EC8(iMap);
+                pTexture->BindDual(iMap);
                 iMap += 2;
             } else {
-                pTexture->Unk7F185F90(iMap);
+                pTexture->BindToMap(iMap);
                 iMap++;
             }
 
@@ -569,7 +569,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     oOffset.SetTranslation3(pData->m_fX, pData->m_fY, pData->m_fZ);
     pPacket->m_oModelViewMatrix = pPacket->m_oModelViewMatrix * oOffset;
     TUnk30 oModelView;
-    fn_7F1855A4(&oModelView, &pPacket->m_oModelViewMatrix);
+    ConvertMatrixToGX(&oModelView, &pPacket->m_oModelViewMatrix);
     fn_8003EB54(&oModelView, 0);
     fn_8003EBF4(0);
     pData->Draw();

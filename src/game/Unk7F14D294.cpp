@@ -122,7 +122,7 @@ void AAIMoveProbe::Init()
 
 void AAIMoveProbe::Destroy()
 {
-    s_pProbeHitsPool->Unk7F07B650();
+    s_pProbeHitsPool->Destroy();
     if (s_pProbeHitsPool)
         delete s_pProbeHitsPool;
     s_pProbeHitsPool = TNULL;
@@ -392,7 +392,7 @@ TINT AAIMoveProbe::CheckClimbMove(const TVector4 &a_rvStart, const TVector4 &a_r
     ResetObstruction();
     TUnk7F14ADCC oClimb;
     APathfindingComponent::Obstruction &rObstruction = GetPathfinding(GetEntity())->GetObstruction();
-    if (oClimb.Unk7F14AEC4(GetEntity(), a_rvStart, a_rvGoal, 0.01f, a_uiFlags, &rObstruction))
+    if (oClimb.CanClimb(GetEntity(), a_rvStart, a_rvGoal, 0.01f, a_uiFlags, &rObstruction))
         return PROBERESULT_Clear;
     if (rObstruction.m_pObject != TNULL) {
         if (IsEntityObject(rObstruction.m_pObject))

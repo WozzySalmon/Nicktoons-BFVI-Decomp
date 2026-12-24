@@ -54,7 +54,7 @@ TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
             if (m_iSequence == -1) {
                 m_iSequence = 0;
                 pAnimations->AddAnim(0, 0.15f, 1.0f, 1.0f);
-            } else if (!pAnimations->Unk7F0286CC(m_iSequence)) {
+            } else if (!pAnimations->GetAnimation(m_iSequence)) {
                 m_iSequence++;
                 if (m_iSequence >= GetSequenceCount(pAnimations))
                     m_iSequence = 0;

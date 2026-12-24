@@ -33,7 +33,7 @@ AAnimationPoseList::~AAnimationPoseList()
 void AAnimationPoseList::Load()
 {
     Unload();
-    m_pTRB = AEntityData::ms_pSingleton->Unk7F0C5064(m_strName.GetBuffer());
+    m_pTRB = AEntityData::ms_pSingleton->GetPoseData(m_strName.GetBuffer());
     m_pTRBInfo = (TRBInfo *)m_pTRB->GetSymbolAddress("Main");
     CreatePoseHash();
 }

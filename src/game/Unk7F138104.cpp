@@ -28,7 +28,7 @@ public:
     virtual TBOOL IsTargetable() { return TTRUE; }
     virtual TBOOL Unk7F1386A0() { return TTRUE; }
 
-    void Unk7F138374();
+    void DropCoconuke();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TINT m_iAnimInteract;       // 0x140
@@ -84,10 +84,10 @@ void APropCoconukeTree::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPa
     if (m_fTimeLeft > 0.0f)
         return;
     if (a_rPacket.m_iUnk0 == 5 || a_rPacket.m_iUnk0 == 7 || a_rPacket.m_iUnk0 == 1)
-        Unk7F138374();
+        DropCoconuke();
 }
 
-void APropCoconukeTree::Unk7F138374()
+void APropCoconukeTree::DropCoconuke()
 {
     m_fTimeLeft = m_fAttackTimeout;
     AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
@@ -104,7 +104,7 @@ void APropCoconukeTree::Unk7F138374()
     vDir.Add(vDirY);
     vDir.NormaliseXZ();
     vDir *= 2.0f;
-    m_pCoconuke->Unk7F138EA0(vPos, vDir, m_oMatrix.GetTranslation().y);
+    m_pCoconuke->Drop(vPos, vDir, m_oMatrix.GetTranslation().y);
     PlaySoundAtPosition(0x3a, vPos, -1, -1.0f);
 }
 

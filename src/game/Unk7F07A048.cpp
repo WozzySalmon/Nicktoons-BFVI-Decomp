@@ -24,14 +24,14 @@ TUnk7F07A048::TUnk7F07A048()
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oElement);
     m_oElement.SetUnk50(1);
     m_oElement.SetAnchors(0, 4);
-    Unk7F07A128();
+    Hide();
 }
 
 TUnk7F07A048::~TUnk7F07A048()
 {
 }
 
-void TUnk7F07A048::Unk7F07A128()
+void TUnk7F07A048::Hide()
 {
     m_oElement.SetAlpha(0.75f);
     m_oElement.SetVisible(TFALSE);

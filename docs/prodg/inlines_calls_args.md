@@ -1250,7 +1250,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 The integer and float arguments use separate registers, so a wrong order of the
 parameters still gives the right registers. Only the order of the moves (in the
 caller, and of the saves in the function itself) shows it:
-`Unk7F14A0F8(pos, count, fRange, pPlayer, pEntity)`, not `(..., pPlayer, fRange, ...)`.
+`StartSearch(pos, count, fRange, pPlayer, pEntity)`, not `(..., pPlayer, fRange, ...)`.
 
 ### `li 1; andi.; bne; li 0; cmpwi` for a flag test
 
@@ -1268,7 +1268,7 @@ original forms an address again that ours keeps (or the other way round),
 change the kind of call, not the variables: `a.DotProduct3(b)` against
 `TVector4::DotProduct3(a, b)`. A list used through inline members shares one
 register only through a reference local (`Hits &rHits = oHits;`).
-ACollisionModel::Unk7F080414 (580 instructions) went from 295 differing to 0 with
+ACollisionModel::CollideSweptAABB (580 instructions) went from 295 differing to 0 with
 those two changes; fn_7F0CA0B8 with the first.
 
 ## Found while finishing this game

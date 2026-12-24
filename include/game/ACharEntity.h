@@ -58,31 +58,31 @@ public:
     virtual void OnLODChanging(TINT a_iLOD);
     virtual void Create();
     virtual void SetPosition(const TVector4 &a_rcPosition);
-    virtual APathfindingComponent *GetPathfinding() __asm__("Unk7F0C4A00__11ACharEntity");
+    virtual APathfindingComponent *GetPathfinding();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // The push on something that touches it (OpenToshi's GetReactionForce).
     virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
-    virtual ACollisionObject *GetCollisionObject() __asm__("Unk7F0C4A08__11ACharEntity");
+    virtual ACollisionObject *GetCollisionObject();
     // How high it can step up.
-    virtual TFLOAT GetStepUpHeight() __asm__("Unk7F0C4A10__11ACharEntity");
+    virtual TFLOAT GetStepUpHeight();
 
-    virtual AAISchedule *GetSchedule() __asm__("Unk7F0C49F0__11ACharEntity");
-    virtual AAIBehaviour *GetBehaviour() __asm__("Unk7F0C49F8__11ACharEntity");
-    virtual AGndMotorComponent *GetMotor() __asm__("Unk7F0C4848__11ACharEntity");
-    virtual TFLOAT GetVisualRange() __asm__("Unk7F0C4A1C__11ACharEntity");
-    virtual TFLOAT GetWalkSpeed() __asm__("Unk7F0C4A28__11ACharEntity");
-    virtual TFLOAT GetRunSpeed() __asm__("Unk7F0C4A34__11ACharEntity");
-    virtual TFLOAT GetFleeRange() __asm__("Unk7F0C4A40__11ACharEntity");
+    virtual AAISchedule *GetSchedule();
+    virtual AAIBehaviour *GetBehaviour();
+    virtual AGndMotorComponent *GetMotor();
+    virtual TFLOAT GetVisualRange();
+    virtual TFLOAT GetWalkSpeed();
+    virtual TFLOAT GetRunSpeed();
+    virtual TFLOAT GetFleeRange();
     // Runs the states of an AI task (AAISchedule::StartTask).
     virtual void StartStatesForTask(TINT a_eTask);
     virtual TINT Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
     virtual void HandleTaskFailed(TINT a_eTask);
     virtual void HandleTaskFinished(TINT a_eTask, TBOOL a_bScheduleDone);
-    virtual TINT GetMaxLife() __asm__("Unk7F0C4A54__11ACharEntity");
-    virtual TBOOL IsDead() __asm__("Unk7F0C4A5C__11ACharEntity");
+    virtual TINT GetMaxLife();
+    virtual TBOOL IsDead();
     // Is thrown back by a hit of this kind.
     virtual void ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection);
-    virtual void OnRecoil(TINT a_iRecoil) __asm__("Unk7F0C4A74__11ACharEntity");
+    virtual void OnRecoil(TINT a_iRecoil);
     virtual void CreateBehaviour() = 0;
     virtual void CreateSchedule() = 0;
     virtual void InitialiseComponents();
@@ -92,31 +92,31 @@ public:
     virtual TINT CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_iAttackType, TFLOAT a_fMinDot, TFLOAT a_fRadius,
                                      TFLOAT a_fHeight, TFLOAT a_fForward, TINT a_iDamage, TINT a_iRecoil);
     // Whether its melee attacks hit this one.
-    virtual TBOOL CanHit(ABaseEntity *a_pEntity) __asm__("Unk7F0C4A78__11ACharEntity");
+    virtual TBOOL CanHit(ABaseEntity *a_pEntity);
     virtual void UpdateComponents(TFLOAT a_fDeltaTime);
     virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime);
     virtual void UpdateFacing(TFLOAT a_fDeltaTime);
     virtual TVector4 GetDesiredFacing();
     virtual const TurnSettings *GetTurnSettings();
-    virtual TBOOL UpdateKnock(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4A80__11ACharEntity");
-    virtual TFLOAT GetRecoilFactor() __asm__("Unk7F0C4A88__11ACharEntity");
-    virtual void AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage) __asm__("Unk7F0C4A94__11ACharEntity");
+    virtual TBOOL UpdateKnock(TFLOAT a_fDeltaTime);
+    virtual TFLOAT GetRecoilFactor();
+    virtual void AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage);
     // The states of the tasks: Init starts one, Update returns TTRUE at its
     // end.
-    virtual void InitIdleState() __asm__("Unk7F0C4A98__11ACharEntity");
-    virtual TBOOL UpdateIdleState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4A9C__11ACharEntity");
-    virtual void InitFidgetState() __asm__("Unk7F0C4AA4__11ACharEntity");
-    virtual TBOOL UpdateFidgetState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AA8__11ACharEntity");
-    virtual void InitMoveState() __asm__("Unk7F0C4AB0__11ACharEntity");
-    virtual TBOOL UpdateMoveState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AB4__11ACharEntity");
-    virtual void InitAttackState() __asm__("Unk7F0C4ABC__11ACharEntity");
-    virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AC0__11ACharEntity");
+    virtual void InitIdleState();
+    virtual TBOOL UpdateIdleState(TFLOAT a_fDeltaTime);
+    virtual void InitFidgetState();
+    virtual TBOOL UpdateFidgetState(TFLOAT a_fDeltaTime);
+    virtual void InitMoveState();
+    virtual TBOOL UpdateMoveState(TFLOAT a_fDeltaTime);
+    virtual void InitAttackState();
+    virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime);
     virtual void InitRecoilState();
     virtual TBOOL UpdateRecoilState(TFLOAT a_fDeltaTime);
-    virtual void InitBlockState() __asm__("Unk7F0C4AC8__11ACharEntity");
-    virtual TBOOL UpdateBlockState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4ACC__11ACharEntity");
-    virtual void InitDeathState() __asm__("Unk7F0C4AD4__11ACharEntity");
-    virtual TBOOL UpdateDeathState(TFLOAT a_fDeltaTime) __asm__("Unk7F0C4AD8__11ACharEntity");
+    virtual void InitBlockState();
+    virtual TBOOL UpdateBlockState(TFLOAT a_fDeltaTime);
+    virtual void InitDeathState();
+    virtual TBOOL UpdateDeathState(TFLOAT a_fDeltaTime);
 
     // Load and free ms_pEntityData.
     static void InitialiseStatic();

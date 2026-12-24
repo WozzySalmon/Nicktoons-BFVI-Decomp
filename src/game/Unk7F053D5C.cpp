@@ -54,7 +54,7 @@ void AVideoMenuState::OnRemoval()
     case 2:
     case 3: {
         TCHAR *szName = m_szUnk15CC;
-        TUnk801350BC::ms_pSingleton->Unk7F0121C8(1, 0.0f, 0);
+        TUnk801350BC::ms_pSingleton->QueuePause(1, 0.0f, 0);
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
         pMenu->m_iUnk15C8 = 0x12;
         TString8 strName(s_aszMovies[m_iUnk159C]);
@@ -63,7 +63,7 @@ void AVideoMenuState::OnRemoval()
         break;
     }
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();
@@ -72,5 +72,5 @@ void AVideoMenuState::OnRemoval()
 void AVideoMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    TUnk801350BC::ms_pSingleton->Unk7F0121C8(0, 0.0f, 0);
+    TUnk801350BC::ms_pSingleton->QueuePause(0, 0.0f, 0);
 }

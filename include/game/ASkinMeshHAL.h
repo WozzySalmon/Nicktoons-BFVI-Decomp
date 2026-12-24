@@ -52,7 +52,7 @@ public:
     virtual TBOOL Render();
     virtual void OnDestroy();
 
-    TBOOL Unk7F0397D0(void *a_pData);
+    TBOOL SetData(void *a_pData);
 
     TUnkMeshData *m_pUnk18;
     TUINT32 m_iUnk1C;

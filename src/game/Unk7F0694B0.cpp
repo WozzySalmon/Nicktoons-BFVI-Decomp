@@ -22,7 +22,7 @@ void TUnk7F0694B0::ShowPrompts(TINT a_iSet)
     m_iSet = a_iSet;
     RemovePrompts();
     if (a_iSet != TUnk7F0697A0::SET_None) {
-        const TUnk7F0697A0::Set *pSet = Unk7F069920(m_iSet);
+        const TUnk7F0697A0::Set *pSet = GetButtonPromptSet(m_iSet);
         TINT iNumPrompts = pSet->m_iNumPrompts;
         TFLOAT fTotalWidth = 0.0f;
         TFLOAT fMaxHeight = 0.0f;

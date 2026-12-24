@@ -41,7 +41,7 @@ ABaseEntity::~ABaseEntity()
     lbl_80135530->Remove(this);
     if (m_iUnk0E >= 0)
         sm_EntityHash[m_iUnk0E] = TNULL;
-    Unk7F0C2360();
+    DeleteLevelEvent();
 
     for (NameMap::Iterator it = sm_oNameMap.Begin(); it != sm_oNameMap.End(); ++it) {
         if (it->GetSecond() == m_iUnk0E) {
@@ -104,7 +104,7 @@ void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
     m_fUnk68 = a_oHalfSize.Magnitude();
 }
 
-TBOOL ABaseEntity::Unk7F0C22DC()
+TBOOL ABaseEntity::DoLevelEvent()
 {
     if (m_pUnk74) {
         TUnk7F086C1C *pUnk = lbl_801352C8;
@@ -113,7 +113,7 @@ TBOOL ABaseEntity::Unk7F0C22DC()
     return TTRUE;
 }
 
-void ABaseEntity::Unk7F0C2360()
+void ABaseEntity::DeleteLevelEvent()
 {
     if (m_pUnk74) {
         delete m_pUnk74;

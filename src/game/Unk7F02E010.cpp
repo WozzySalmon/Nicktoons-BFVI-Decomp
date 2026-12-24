@@ -37,7 +37,7 @@ void AMovePCCamera::Release()
             m_pCharacter->SetPosition(vPosition);
         else
             m_pCharacter->SetPosition(GetMatrix().GetTranslation() + GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD) * 1.0f);
-        TUnk8013558C::ms_pSingleton->Unk7F10E4EC(0);
+        TUnk8013558C::ms_pSingleton->SetTrapped(0);
         m_pCharacter->GetMotor()->m_bEnabled = m_bMotorEnabled;
         m_pCharacter->SetVisible(m_bWasVisible);
         m_pCharacter = TNULL;

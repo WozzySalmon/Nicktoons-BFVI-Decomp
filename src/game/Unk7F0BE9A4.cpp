@@ -93,7 +93,7 @@ AGndMotorComponent::AGndMotorComponent(ABaseEntity *a_pOwner)
       m_vDesiredFacing(TVector4::VEC_POSZ), m_fLaunchTime(0.0f), m_fLaunchDrag(0.0f), m_iMoveType(MOVETYPE_Walk),
       m_fMoveDeltaTime(0.0f), m_iStuckCount(0), m_fLastGroundVelocityY(0.0f), m_uiFlags(0), m_pSurface(TNULL), m_iMoveResult(3)
 {
-    m_pSurface = Unk7F086C60();
+    m_pSurface = GetDefaultSurface();
 }
 
 AGndMotorComponent::~AGndMotorComponent()
@@ -173,12 +173,12 @@ void AGndMotorComponent::UpdateGroundContact(TFLOAT a_fDeltaTime)
         }
         m_vGroundNormal = oContact.m_vNormal;
         m_fGroundDistance = oContact.m_fDistance;
-        m_pSurface = Unk7F086C1C(oContact.m_iSurface);
+        m_pSurface = GetSurface(oContact.m_iSurface);
     } else {
         m_pGroundObject = TNULL;
         m_iState = STATE_InAir;
         m_fGroundDistance = g_fMaxFloat;
-        m_pSurface = Unk7F086C60();
+        m_pSurface = GetDefaultSurface();
     }
 }
 
@@ -505,7 +505,7 @@ void AGndMotorComponent::UpdateAIClimb(TFLOAT a_fDeltaTime)
 {
     TVector4 vPosition;
     TVector4 vVelocity = m_vVelocity;
-    if (m_oClimb.Unk7F14B2A0(a_fDeltaTime, vVelocity, vPosition)) {
+    if (m_oClimb.GetNextPosition(a_fDeltaTime, vVelocity, vPosition)) {
         TVector4 vNewPosition;
         TVector4 vFrameMove = vVelocity * a_fDeltaTime;
         TVector4 vMoved = AMoveHelper::PerformClampedMove((ACharEntity *)GetEntity(), vFrameMove, vNewPosition, &m_oTouched);
@@ -582,15 +582,15 @@ TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
 
 TINT AGndMotorComponent::ClimbToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
-    if (!m_oClimb.Unk7F14AE58(a_rcGoal.m_vGoal)) {
+    if (!m_oClimb.SetRequestedGoal(a_rcGoal.m_vGoal)) {
         ABaseEntity *pEntity = GetEntity();
         const TVector4 &rPosition = pEntity->GetPosition();
         const TVector4 &rGoal = a_rcGoal.GetGoal();
         TUINT uiFlags = GetEntity()->GetPathfinding()->GetCollisionFlags();
-        return m_oClimb.Unk7F14AEC4(pEntity, rPosition, rGoal, a_rcGoal.m_fRadius, uiFlags, TNULL) == TTRUE ? 3 : 0;
+        return m_oClimb.CanClimb(pEntity, rPosition, rGoal, a_rcGoal.m_fRadius, uiFlags, TNULL) == TTRUE ? 3 : 0;
     }
     TVector4 vVelocity;
-    if (!m_oClimb.Unk7F14B188(vVelocity, a_fDeltaTime)) {
+    if (!m_oClimb.GetVelocity(vVelocity, a_fDeltaTime)) {
         m_vVelocity = vVelocity;
         return 3;
     }

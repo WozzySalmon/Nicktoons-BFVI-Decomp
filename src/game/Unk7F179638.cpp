@@ -31,8 +31,8 @@ TMatrix44 g_aForwardMatrices[128] __asm__("lbl_800D0220");
 TSkeletonBoneState g_aBoneStates[128] __asm__("lbl_800D2220");
 
 // Decompress a key.
-void fn_7F179638(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut) __asm__("fn_7F179638");
-void fn_7F179638(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut)
+void UnpackQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut);
+void UnpackQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut)
 {
     a_pOut->x = a_pKey->x * (1.0f / 32767);
     a_pOut->y = a_pKey->y * (1.0f / 32767);
@@ -54,8 +54,8 @@ struct TSkeletonScaleData {
     TFLOAT x, y, z, w;
 } s_vTranslationScale __asm__("lbl_8007D630") = { 1.0f / 256, 1.0f / 256, 1.0f / 256, 0.0f };
 
-void fn_7F1796F4(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut) __asm__("fn_7F1796F4");
-void fn_7F1796F4(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut)
+void UnpackTranslation(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut);
+void UnpackTranslation(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut)
 {
     a_pOut->x = a_pKey->x * TKeyframeLibrary::ms_vTranslationScale.x;
     a_pOut->y = a_pKey->y * TKeyframeLibrary::ms_vTranslationScale.y;
@@ -515,29 +515,29 @@ void TSkeletonInstance::UpdateState(TBOOL a_bForceUpdate)
                 if (it == itBaseBegin) {
                     bHasBase = TTRUE;
                     fWeightTotalRatio = fWeightRatio;
-                    fn_7F179638(pFromQuat, &quatFrom);
-                    fn_7F179638(pToQuat, &quatTo);
+                    UnpackQuaternion(pFromQuat, &quatFrom);
+                    UnpackQuaternion(pToQuat, &quatTo);
                     rBoneState.m_Rotation.Nlerp(quatFrom, quatTo, fLerpProgress);
 
                     if (pSeqBone->IsTranslateAnimated()) {
                         pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey[2]];
                         pToTrans = &rKeyLibrary.m_pTranslations[pToKey[2]];
-                        fn_7F1796F4(pFromTrans, &transFrom);
-                        fn_7F1796F4(pToTrans, &transTo);
+                        UnpackTranslation(pFromTrans, &transFrom);
+                        UnpackTranslation(pToTrans, &transTo);
                         rBoneState.m_Position.Lerp(transFrom.AsVector3(), transTo.AsVector3(), fLerpProgress);
                     } else {
                         rBoneState.m_Position = pBone->m_Position;
                     }
                 } else {
-                    fn_7F179638(pFromQuat, &quatFrom);
-                    fn_7F179638(pToQuat, &quatTo);
+                    UnpackQuaternion(pFromQuat, &quatFrom);
+                    UnpackQuaternion(pToQuat, &quatTo);
                     rotation.Nlerp(quatFrom, quatTo, fLerpProgress);
 
                     if (pSeqBone->IsTranslateAnimated()) {
                         pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey[2]];
                         pToTrans = &rKeyLibrary.m_pTranslations[pToKey[2]];
-                        fn_7F1796F4(pFromTrans, &transFrom);
-                        fn_7F1796F4(pToTrans, &transTo);
+                        UnpackTranslation(pFromTrans, &transFrom);
+                        UnpackTranslation(pToTrans, &transTo);
                         position.Lerp3(transFrom, transTo, fLerpProgress);
                     }
 
@@ -566,16 +566,16 @@ void TSkeletonInstance::UpdateState(TBOOL a_bForceUpdate)
                     pFromQuat = &rKeyLibrary.m_pQuaternions[pFromKey[1]];
                     pToQuat = &rKeyLibrary.m_pQuaternions[pToKey[1]];
 
-                    fn_7F179638(pFromQuat, &quatFrom);
-                    fn_7F179638(pToQuat, &quatTo);
+                    UnpackQuaternion(pFromQuat, &quatFrom);
+                    UnpackQuaternion(pToQuat, &quatTo);
                     rotation.Nlerp(quatFrom, quatTo, fLerpProgress);
                     rBoneState.m_Rotation.Nlerp(rotation, pAnim->m_fWeight);
 
                     if (pSeqBone->IsTranslateAnimated()) {
                         pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey[2]];
                         pToTrans = &rKeyLibrary.m_pTranslations[pToKey[2]];
-                        fn_7F1796F4(pFromTrans, &transFrom);
-                        fn_7F1796F4(pToTrans, &transTo);
+                        UnpackTranslation(pFromTrans, &transFrom);
+                        UnpackTranslation(pToTrans, &transTo);
                         position.Lerp3(transFrom, transTo, fLerpProgress);
                         rBoneState.m_Position.Lerp(position.AsVector3(), pAnim->m_fWeight);
                     } else {

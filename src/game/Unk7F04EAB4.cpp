@@ -27,8 +27,8 @@ TDEFINE_CLASS(AInGamePauseState, ABaseMenuState, 0x10000, 4);
 AInGamePauseState::AInGamePauseState()
     : m_bQuit(TFALSE), m_bBaseCamp(TTRUE)
 {
-    Unk7F04F5D0();
-    Unk7F04F624();
+    InitQuitOption();
+    InitBaseCampOption();
 }
 
 AInGamePauseState::~AInGamePauseState()
@@ -125,32 +125,32 @@ void AInGamePauseState::OnRemoval()
     switch (m_iUnk159C) {
     case ENTRY_BaseCamp: {
         AReturnToBaseCampState *pState = new (g_apPoolBlocks[0]) AReturnToBaseCampState();
-        pState->Unk7F050CE4(14);
+        pState->Enter(14);
         break;
     }
     case ENTRY_Audio: {
         AAudioSettingsMenuState *pState = new (g_apPoolBlocks[0]) AAudioSettingsMenuState();
-        pState->Unk7F050CE4(7);
+        pState->Enter(7);
         break;
     }
     case ENTRY_Controls: {
         AControllerHelpMenuState *pState = new (g_apPoolBlocks[0]) AControllerHelpMenuState();
-        pState->Unk7F050CE4(8);
+        pState->Enter(8);
         break;
     }
     case ENTRY_Autosave:
         if (!TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled) {
             ACheckAutosaveMenuState *pState = new (g_apPoolBlocks[0]) ACheckAutosaveMenuState();
-            pState->Unk7F050CE4(11);
+            pState->Enter(11);
             break;
         }
     case ENTRY_Leave:
         if (m_bQuit == TTRUE) {
             AInGameQuitState *pState = new (g_apPoolBlocks[0]) AInGameQuitState();
-            pState->Unk7F050CE4(12);
+            pState->Enter(12);
         } else {
             AInGameLeaveState *pState = new (g_apPoolBlocks[0]) AInGameLeaveState();
-            pState->Unk7F050CE4(13);
+            pState->Enter(13);
         }
         break;
     default:
@@ -215,13 +215,13 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }
 
-void AInGamePauseState::Unk7F04F5D0()
+void AInGamePauseState::InitQuitOption()
 {
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
         m_bQuit = TTRUE;
 }
 
-void AInGamePauseState::Unk7F04F624()
+void AInGamePauseState::InitBaseCampOption()
 {
     TUnk7F086C1C *pUnk = lbl_801352C8;
     m_bBaseCamp = (!pUnk->IsInBaseCamp() && pUnk->IsLevelOpen(TString8(pUnk->GetLevelFile(10)))) || pUnk->IsInBonusLevel();

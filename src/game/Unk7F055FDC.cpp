@@ -51,40 +51,40 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     case 0: {
         ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Unk7F050CE4(0x24);
+        pMenu->Enter(0x24);
         break;
     }
     case 1: {
-        Unk7F056338();
+        FreeSaveFile();
         TBOOL bFlag = AAutosaveManager::GetSingleton()->IsUnk35C();
         if (bFlag) {
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             if (AAutosaveManager::GetSingleton()->m_iUnk35C == 2)
                 pMenu->m_iUnk15CC = 0;
-            pMenu->Unk7F050CE4(0xa);
+            pMenu->Enter(0xa);
         } else {
             g_oTheApp.SetSlot(0);
-            g_oTheApp.m_pUnk2C->Unk7F0A7AB4();
+            g_oTheApp.m_pUnk2C->Reset();
             TUnk7F0A7D38 *pData = g_oTheApp.m_pUnk28->m_pUnkC;
-            pData->GetSlot(0).m_oUnk4.Unk7F0A7AB4();
+            pData->GetSlot(0).m_oUnk4.Reset();
             pData->GetSlot(0).m_iUnk0 = iChoice;
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             pMenu->m_iUnk15CC = bFlag;
-            pMenu->Unk7F050CE4(0xa);
+            pMenu->Enter(0xa);
         }
         break;
     }
     default:
-        Unk7F056338();
+        FreeSaveFile();
         if (!AAutosaveManager::GetSingleton()->IsUnk35C())
-            Unk7F044DEC();
+            GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();
 }
 
-void AConfirmCreateSaveGameMenuState::Unk7F056338()
+void AConfirmCreateSaveGameMenuState::FreeSaveFile()
 {
     delete m_pFile;
     m_pFile = TNULL;

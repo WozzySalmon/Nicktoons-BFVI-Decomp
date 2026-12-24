@@ -139,7 +139,7 @@ ASoundManager::~ASoundManager()
     fn_7F1B0364(0x12, 0);
     Reset();
     for (TINT i = 0; i < 16; i++)
-        m_aGroups[i].m_oVoices.Unk7F05EC1C();
+        m_aGroups[i].m_oVoices.RemoveAll();
     ASoundBank::DestroyAll();
     ShutdownFMOD();
 }
@@ -922,7 +922,7 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
             pSound->m_uiFlags |= 0x40;
         }
         TINT iState = fn_7F1B7900(iStream);
-        TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
+        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
         if (iState == -1) {
             pSound->m_uiFlags &= ~0x40;
             pVoice->Reset();

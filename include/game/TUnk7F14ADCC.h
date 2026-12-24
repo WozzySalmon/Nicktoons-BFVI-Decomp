@@ -5,7 +5,7 @@
 #include "game/APathfindingComponent.h"
 #include "toshi/TVector4.h"
 
-// What Unk7F14B3F0 reads of a character that can climb.
+// What SnapToWall reads of a character that can climb.
 class TUnk7F14B3F0Owner : public ABaseEntity {
 public:
     TUINT8 m_aUnk90[0x140];                          // 0x90
@@ -22,20 +22,20 @@ public:
     virtual ~TUnk7F14ADCC();
 
     // Keeps a_rcGoal as the requested goal; TFALSE if it's a new one.
-    TBOOL Unk7F14AE58(const TVector4 &a_rcGoal);
+    TBOOL SetRequestedGoal(const TVector4 &a_rcGoal);
     // Can a_pOwner climb from a_rcStart to a_rcGoal? What blocks it goes to
     // a_pObstruction.
-    TBOOL Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
+    TBOOL CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
                       TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction);
     // The velocity to the goal; TTRUE when the owner is there. The time isn't
     // used.
-    TBOOL Unk7F14B188(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime);
+    TBOOL GetVelocity(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime);
     // Where a_rcVelocity takes the owner; TFALSE if it doesn't move.
-    TBOOL Unk7F14B2A0(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition);
-    void Unk7F14B3AC();
+    TBOOL GetNextPosition(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition);
+    void Reset();
     // Moves a_rvGoal onto the climbable wall in front of it; TFALSE if
     // there's none within a_fDistance.
-    static TBOOL Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance);
+    static TBOOL SnapToWall(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -48,6 +48,6 @@ public:
 };
 
 // Is the object an APropClimbable?
-TBOOL Unk7F14B670(TObject *a_pObject);
+TBOOL IsClimbable(TObject *a_pObject);
 
 #endif

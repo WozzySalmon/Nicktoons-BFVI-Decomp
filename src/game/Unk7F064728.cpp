@@ -108,15 +108,15 @@ void ACheatsMenuState::OnRemoval()
                 lbl_801350EC->SetValue(i, iOn);
             }
         }
-        Unk7F044DEC();
+        GoBack();
         break;
     case 5: {
         ACheatsEntryMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsEntryMenuState();
-        pMenu->Unk7F050CE4(0x15);
+        pMenu->Enter(0x15);
         break;
     }
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

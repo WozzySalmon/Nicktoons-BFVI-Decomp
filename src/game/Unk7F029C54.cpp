@@ -51,7 +51,7 @@ void ACameraManager::SetCurrentCamera(TINT a_iIndex)
     }
 }
 
-void ACameraManager::Unk7F029E38()
+void ACameraManager::Unload()
 {
     static_cast<AGameCamera *>(m_apCameras[CAMERA_Game])->Unload();
     static_cast<AScriptedCamera *>(m_apCameras[CAMERA_Scripted])->DeinitialiseActor();

@@ -80,9 +80,9 @@ public:
     TFLOAT Unk7F0E5520();
     TFLOAT Unk7F0E5530();
     TFLOAT Unk7F0E5540();
-    TINT Unk7F0E5550();
-    TINT Unk7F0E5560();
-    TFLOAT Unk7F0E5570();
+    TINT GetShellDamage();
+    TINT GetShellRecoil();
+    TFLOAT GetShellRadius();
 
     // The shells, kept for all crabs.
     static void CreateShells(TINT a_iNumCrabs);

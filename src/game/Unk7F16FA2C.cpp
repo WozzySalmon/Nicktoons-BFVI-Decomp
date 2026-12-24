@@ -21,9 +21,9 @@ TINT fn_80009834(const TWCHAR *a_wszString);                                 // 
 
 // In src/game/Unk7F17910C.cpp: the case-insensitive wcsncmp and wcscmp, and the
 // integer to text conversion.
-TINT fn_7F17910C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("fn_7F17910C");
-TINT fn_7F1791BC(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_7F1791BC");
-TCHAR *fn_7F17923C(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("fn_7F17923C");
+TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("CompareNoCase16__FPCUsT0Ui");
+TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("CompareNoCase16__FPCUsT0");
+TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("IntToString__FiPci");
 
 // newlib's ctype table.
 extern const TCHAR lbl_8007B7D9[];
@@ -130,7 +130,7 @@ const TCHAR *TStringManager::String8FindString(const TCHAR *a_szString, const TC
 
 TCHAR *TStringManager::String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix)
 {
-    return fn_7F17923C(a_iValue, a_szString, a_iRadix);
+    return IntToString(a_iValue, a_szString, a_iRadix);
 }
 
 TCHAR TStringManager::CharToLower(TINT a_iChar)
@@ -160,7 +160,7 @@ TINT TStringManager::String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB,
 
 TINT TStringManager::String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength)
 {
-    return a_iLength != -1 ? fn_7F17910C(a_wszA, a_wszB, a_iLength) : fn_7F1791BC(a_wszA, a_wszB);
+    return a_iLength != -1 ? CompareNoCase16(a_wszA, a_wszB, a_iLength) : CompareNoCase16(a_wszA, a_wszB);
 }
 
 TWCHAR *TStringManager::String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength)

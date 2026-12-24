@@ -22,11 +22,11 @@ TUnk7F087060::~TUnk7F087060()
 {
 }
 
-TBOOL TUnk7F087060::Unk7F08709C(void *a_pDescription)
+TBOOL TUnk7F087060::Create(void *a_pDescription)
 {
     TTextureDescription *pDesc = static_cast<TTextureDescription *>(a_pDescription);
 
-    Unk7F087230();
+    Destroy();
 
     TINT iFlags = 0;
     TUINT uiFormat = 6;
@@ -54,10 +54,10 @@ TBOOL TUnk7F087060::Unk7F08709C(void *a_pDescription)
     return TTRUE;
 }
 
-void TUnk7F087060::Unk7F087230()
+void TUnk7F087060::Destroy()
 {
     if (m_pTexture != TNULL) {
-        m_pTexture->Unk7F1857D8();
+        m_pTexture->Delete();
         m_pTexture = TNULL;
     }
 }
@@ -74,7 +74,7 @@ AMaterialLibrary::~AMaterialLibrary()
 void AMaterialLibrary::DestroyTextures()
 {
     for (TINT i = 0; i < m_oTextures.Size(); i++) {
-        m_oTextures.m_pData[i].m_oUnk00.Unk7F087230();
+        m_oTextures.m_pData[i].m_oUnk00.Destroy();
         m_oTextures.m_pData[i].m_oName = "";
     }
     m_oTextures.m_pData = TNULL;
@@ -119,7 +119,7 @@ TBOOL AMaterialLibrary::LoadTTLData(void *a_pTextures)
         if (AMaterialLibraryManagerList::ms_iUnk801352BC == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             ATexture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;
-            pTexture->m_oUnk00.Unk7F08709C(pDesc);
+            pTexture->m_oUnk00.Create(pDesc);
         }
     }
     return TTRUE;

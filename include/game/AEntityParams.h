@@ -29,7 +29,7 @@ public:
     TBOOL GetBool(TBOOL *a_pOut, const TCHAR *a_szName);
     TBOOL GetFloat(TFLOAT *a_pOut, const TCHAR *a_szName);
     TBOOL GetValue(TFLOAT *a_pOut, const TCHAR *a_szName);
-    TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);
+    TBOOL GetBoolValue(TBOOL *a_pOut, const TCHAR *a_szName);
     TBOOL GetVector(TVector4 *a_pOut, const TCHAR *a_szName);
     TBOOL GetValue(TVector4 *a_pOut, const TCHAR *a_szName);
     TBOOL GetString(const TCHAR **a_ppOut, const TCHAR *a_szName);

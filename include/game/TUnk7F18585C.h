@@ -12,26 +12,26 @@ public:
 
     // Frees the pixels and palettes unless they were given to it.
     ~TUnk7F18585C();
-    void Unk7F1857D8();
-    void Unk7F185804(TUINT a_ui0, TUINT a_ui1);
+    void Delete();
+    void SetWrap(TUINT a_ui0, TUINT a_ui1);
 
     TUINT GetBitsPerTexel(TINT a_iFormat) const;
-    void Unk7F185D64(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
-    TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
-    void Unk7F185EC8(TINT a_iUnk0);
-    void Unk7F185F90(TINT a_iUnk0);
-    void Unk7F185FE0(TUINT a_ui0);
-    void Unk7F1863CC();
-    void Unk7F186488();
-    void Unk7F18659C();
-    void Unk7F1866C0();
-    void Unk7F1867D0();
+    void AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
+    TINT Bind(TINT a_iUnk0, TINT a_iUnk1);
+    void BindDual(TINT a_iUnk0);
+    void BindToMap(TINT a_iUnk0);
+    void SetupDualStages(TUINT a_ui0);
+    void TileData();
+    void Tile4Bit();
+    void Tile8Bit();
+    void Tile16Bit();
+    void Tile32Bit();
 
-    void Unk7F185B6C();
-    void Unk7F185830(TUINT a_ui0, TUINT a_ui1);
-    void Unk7F1861FC();
-    void *Unk7F186904();
-    void Unk7F18694C();
+    void InitTexObjects();
+    void SetFilter(TUINT a_ui0, TUINT a_ui1);
+    void GenerateMipmaps();
+    void *Lock();
+    void Unlock();
 
     // It takes two of GX's textures.
     TBOOL IsUnk10() const

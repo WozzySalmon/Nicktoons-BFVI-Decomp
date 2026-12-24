@@ -52,7 +52,7 @@ void TUnk7F10E30CEntry::Reset()
 void TUnk7F10E30CEntry::SetCharacter(APlayerEntity *a_pCharacter)
 {
     if (m_pPlayer)
-        TUnk7F090D4C::GetSingleton()->Unk7F0913A4(m_pPlayer, a_pCharacter);
+        TUnk7F090D4C::GetSingleton()->MoveEffects(m_pPlayer, a_pCharacter);
     m_pPlayer = a_pCharacter;
     if (a_pCharacter)
         m_iUnk14 = a_pCharacter->GetCharacter();
@@ -78,15 +78,15 @@ void TUnk7F10E30CEntry::TakeDamage(TINT a_iDamage)
     m_iUnk18 = TMath::Max(m_iUnk18 - a_iDamage, 0);
     m_fUnk1C = TMath::Min(m_fUnk1C + (TFLOAT)a_iDamage * APlayerEntity::ms_pData->m_fUnk44, GetMaxEnergy());
     if (m_iUnk18 <= 0)
-        TUnk7F090D4C::GetSingleton()->Unk7F0912A0(m_pPlayer);
+        TUnk7F090D4C::GetSingleton()->StopEffects(m_pPlayer);
 }
 
-void TUnk7F10E30CEntry::Unk7F0FE470()
+void TUnk7F10E30CEntry::AddHitEnergy()
 {
     m_fUnk1C = TMath::Min(m_fUnk1C + APlayerEntity::ms_pData->m_fUnk48, GetMaxEnergy());
 }
 
-void TUnk7F10E30CEntry::Unk7F0FE4D8()
+void TUnk7F10E30CEntry::AddKillEnergy()
 {
     TUnk7F0AF39C::ms_pSingleton->m_iUnk50++;
     m_iUnk20++;
@@ -120,7 +120,7 @@ void TUnk7F10E30CEntry::Update(TFLOAT a_fDeltaTime)
             TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
             TINT iNumPlayers = pPlayers->m_oUnk04.Size();
             for (TINT i = 0; i < iNumPlayers; i++)
-                pPlayers->Unk7F10E2B8(i)->LimitEnergy();
+                pPlayers->GetPlayerAt(i)->LimitEnergy();
         }
     }
 
@@ -139,17 +139,17 @@ void TUnk7F10E30CEntry::UpdatePickups(TFLOAT a_fDeltaTime)
     if (m_fSpeedTime > 0.0f) {
         m_fSpeedTime -= a_fDeltaTime;
         if (m_fSpeedTime <= 0.0f)
-            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOST);
+            TUnk7F090D4C::GetSingleton()->StopEffect(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOST);
     }
     if (m_fDamageTime > 0.0f) {
         m_fDamageTime -= a_fDeltaTime;
         if (m_fDamageTime <= 0.0f)
-            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOST);
+            TUnk7F090D4C::GetSingleton()->StopEffect(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOST);
     }
     if (m_fInvulnerableTime > 0.0f) {
         m_fInvulnerableTime -= a_fDeltaTime;
         if (m_fInvulnerableTime <= 0.0f)
-            TUnk7F090D4C::GetSingleton()->Unk7F091164(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITY);
+            TUnk7F090D4C::GetSingleton()->StopEffect(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITY);
     }
     if (m_fUnlimitedEnergyTime > 0.0f)
         m_fUnlimitedEnergyTime -= a_fDeltaTime;
@@ -190,8 +190,8 @@ void TUnk7F10E30CEntry::StartSpeedBoost(TFLOAT a_fTime, TFLOAT a_fFadeTime, TFLO
     m_fSpeedTime = a_fTime;
     m_fSpeedFadeTime = a_fFadeTime;
     m_fSpeedFactor = a_fFactor;
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOSTPICKUP);
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOST);
+    TUnk7F090D4C::GetSingleton()->PlayEffect(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOSTPICKUP);
+    TUnk7F090D4C::GetSingleton()->PlayEffect(m_pPlayer, TUnk7F090D4C::TYPE_SPEEDBOOST);
 }
 
 TFLOAT TUnk7F10E30CEntry::GetSpeedFactor()
@@ -207,8 +207,8 @@ void TUnk7F10E30CEntry::StartDamageBoost(TFLOAT a_fTime, TFLOAT a_fFactor)
 {
     m_fDamageTime = a_fTime;
     m_fDamageFactor = a_fFactor;
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOSTPICKUP);
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOST);
+    TUnk7F090D4C::GetSingleton()->PlayEffect(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOSTPICKUP);
+    TUnk7F090D4C::GetSingleton()->PlayEffect(m_pPlayer, TUnk7F090D4C::TYPE_DAMAGEBOOST);
 }
 
 TFLOAT TUnk7F10E30CEntry::GetDamageFactor()
@@ -224,8 +224,8 @@ void TUnk7F10E30CEntry::StartInvulnerability(TFLOAT a_fTime)
 {
     m_iUnk18 = APlayerEntity::ms_pData->m_iUnk04;
     m_fInvulnerableTime = a_fTime;
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITYPICKUP);
-    TUnk7F090D4C::GetSingleton()->Unk7F090FCC(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITY);
+    TUnk7F090D4C::GetSingleton()->PlayEffect(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITYPICKUP);
+    TUnk7F090D4C::GetSingleton()->PlayEffect(m_pPlayer, TUnk7F090D4C::TYPE_INVULNERABILITY);
 }
 
 void TUnk7F10E30CEntry::StartUnlimitedEnergy(TFLOAT a_fTime)
@@ -237,12 +237,12 @@ void TUnk7F10E30CEntry::StartUnlimitedEnergy(TFLOAT a_fTime)
 void TUnk7F10E30CEntry::LoadControls()
 {
     if (m_oController.IsValid() == TTRUE)
-        SetControls(AInputManager2::ms_pSingleton->GetPerDeviceButtonConfig(AInputManager2::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0)));
+        SetControls(AInputManager2::ms_pSingleton->GetPerDeviceButtonConfig(AInputManager2::GetDevicePort((TInputDevice *)m_oController.m_pUnk0)));
 }
 
 void TUnk7F10E30CEntry::SetControls(TINT a_iControls)
 {
-    AInputManager2::ms_pSingleton->SetPerDeviceButtonConfig(AInputManager2::Unk7F00AA0C((TInputDevice *)m_oController.m_pUnk0), a_iControls);
+    AInputManager2::ms_pSingleton->SetPerDeviceButtonConfig(AInputManager2::GetDevicePort((TInputDevice *)m_oController.m_pUnk0), a_iControls);
     if (a_iControls == 0) {
         m_iUnk124 = 14;
         m_iUnk120 = 13;

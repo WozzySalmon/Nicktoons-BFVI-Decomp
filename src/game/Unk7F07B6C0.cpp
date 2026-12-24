@@ -138,7 +138,7 @@ void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxSte
     }
 }
 
-ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                           TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
                           TFLOAT &a_rfStep)
 {

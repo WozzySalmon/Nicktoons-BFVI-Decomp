@@ -91,7 +91,7 @@ AInputDeviceHandle *AInputManager2::GetControllerHandle(TINT a_iIndex)
     return &m_aUnk4[a_iIndex];
 }
 
-TINT AInputManager2::Unk7F00AA0C(TInputDevice *a_pDevice)
+TINT AInputManager2::GetDevicePort(TInputDevice *a_pDevice)
 {
     if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass))
         return ((TInputGCDeviceController *)a_pDevice)->GetPortIndex();

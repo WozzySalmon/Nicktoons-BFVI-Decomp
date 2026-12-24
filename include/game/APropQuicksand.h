@@ -17,7 +17,7 @@ public:
     virtual void PostCreate();
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
-    TINT Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale);
+    TINT TryTrap(AInvisibleEntity *a_pEntity, TFLOAT a_fScale);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TBOOL m_bSolid;       // 0xB0

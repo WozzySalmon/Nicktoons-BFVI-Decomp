@@ -21,10 +21,10 @@ TUnk7F0C7868::TUnk7F0C7868()
 TUnk7F0C7868::~TUnk7F0C7868()
 {
     for (TINT i = 0; i < MAX_NODES; i++)
-        m_aCubes[i].m_oItems.Unk7F05EC1C();
-    m_oRoot.m_oItems.Unk7F05EC1C();
-    m_oFreeCubes.Unk7F05EC1C();
-    m_oFreeItems.Unk7F05EC1C();
+        m_aCubes[i].m_oItems.RemoveAll();
+    m_oRoot.m_oItems.RemoveAll();
+    m_oFreeCubes.RemoveAll();
+    m_oFreeItems.RemoveAll();
 }
 
 void TUnk7F0C7868::Init(T2DList<ABaseEntity> &a_rEntities)

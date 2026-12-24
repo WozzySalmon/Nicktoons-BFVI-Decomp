@@ -206,7 +206,7 @@ inline TBOOL AGndMotorComponent::IsFlagged(TUINT a_uiFlag) const { return (m_uiF
 
 // The surface with a collision group's number, and the one of everything else
 // (OpenToshi's CollisionSurfaces, game/ACollisionSurfaces.cpp).
-const AGndMotorComponent::Surface *Unk7F086C1C(TINT a_iSurface) __asm__("fn_7F086C1C");
-const AGndMotorComponent::Surface *Unk7F086C60();
+const AGndMotorComponent::Surface *GetSurface(TINT a_iSurface) ;
+const AGndMotorComponent::Surface *GetDefaultSurface();
 
 #endif

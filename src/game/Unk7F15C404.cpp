@@ -24,12 +24,12 @@ TUnk7F15C428::TUnk7F15C428(AGenericProjectile *a_pOwner, TINT a_iMask, TINT a_iF
     m_iMask = a_iMask;
 }
 
-void TUnk7F15C428::Unk7F15C448(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
+void TUnk7F15C428::CheckMove(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
 {
     if (TVector4::DistanceSq(a_rcFrom, a_rcTo) < g_fEpsilon)
         return;
     TUnk7F15C448Result oResult;
-    if (Unk7F15C7A4(a_rcFrom, a_rcTo, oResult)) {
+    if (Collide(a_rcFrom, a_rcTo, oResult)) {
         if (oResult.m_pEntity) {
             if (oResult.m_pEntity->GetFlags() & 0x10)
                 m_pOwner->OnHitPlayer(&oResult);
@@ -42,7 +42,7 @@ void TUnk7F15C428::Unk7F15C448(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
     }
 }
 
-TBOOL TUnk7F15C568::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+TBOOL TUnk7F15C568::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
@@ -64,7 +64,7 @@ TUnk7F15C758::TUnk7F15C758(AGenericProjectile *a_pOwner, TFLOAT a_fRadius, TINT 
 {
 }
 
-TBOOL TUnk7F15C758::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+TBOOL TUnk7F15C758::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
@@ -81,7 +81,7 @@ TBOOL TUnk7F15C758::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo
     return TFALSE;
 }
 
-TBOOL TUnk7F15C994::Unk7F15C7A4(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+TBOOL TUnk7F15C994::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
@@ -160,7 +160,7 @@ void AGenericProjectile::Tick(TFLOAT a_fDeltaTime)
     TVector4 vOld = m_vPosition;
     m_vPosition += m_vVelocity * a_fDeltaTime;
     if (m_pCollision && HasFlag(FLAG_Collides) == TTRUE)
-        m_pCollision->Unk7F15C448(vOld, m_vPosition);
+        m_pCollision->CheckMove(vOld, m_vPosition);
     TMatrix44 oTransform = TMatrix44::IDENTITY;
     oTransform.SetTranslation(m_vPosition);
     m_aFX[FX_Flying].SetTransform(oTransform);

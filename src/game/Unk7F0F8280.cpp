@@ -308,7 +308,7 @@ void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
             break;
         case STATE_StartAttack:
             if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_StartAttack])) {
-                ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, m_pOwner->m_fShakePenetrate, 1.0f);
+                ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, m_pOwner->m_fShakePenetrate, 1.0f);
                 SetState(STATE_Attack);
                 m_iStep = STEP_Delay;
             }
@@ -457,7 +457,7 @@ void ASavageCabbageTentacle::StartSmallTip()
     m_aiSmallTipStates[m_iSmallTip] = TIP_StartAttack;
     m_afSmallTipTimes[m_iSmallTip] = 0.0f;
     m_iNumSmallAttacks++;
-    ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, m_pOwner->m_fShakeSmall, 0.75f);
+    ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, m_pOwner->m_fShakeSmall, 0.75f);
     CheckSmallTipHits(m_iSmallTip);
 }
 
@@ -480,7 +480,7 @@ void ASavageCabbageTentacle::StartLargeTip()
     m_bLargeTip = TTRUE;
     m_iLargeTipState = TIP_StartAttack;
     m_fLargeTipTime = 0.0f;
-    ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, m_pOwner->m_fShakeLarge, 1.0f);
+    ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, m_pOwner->m_fShakeLarge, 1.0f);
     CheckLargeTipHits();
 }
 
@@ -614,7 +614,7 @@ void ASavageCabbageTentacle::UpdateLargeTip(TFLOAT a_fDeltaTime)
 void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
 {
     TMatrix44 oMatrix;
-    m_apSmallTips[a_iTip]->m_pModelInstance->Unk7F02688C(oMatrix);
+    m_apSmallTips[a_iTip]->m_pModelInstance->GetMatrix(oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     vPosition.y -= m_pSmallCollision->m_vHalfSize.y;
     m_pSmallCollision->m_iUnk8C = -0xB1;
@@ -624,7 +624,7 @@ void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
-            m_pSmallCollision->Unk7F083D00(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
+            m_pSmallCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
             TVector4 vDirection = pEntity->GetPosition() - vPosition;
             vDirection.y = 0.0f;
             vDirection.NormaliseXZ();
@@ -640,7 +640,7 @@ void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
 void ASavageCabbageTentacle::CheckLargeTipHits()
 {
     TMatrix44 oMatrix;
-    m_pLargeTip->m_pModelInstance->Unk7F02688C(oMatrix);
+    m_pLargeTip->m_pModelInstance->GetMatrix(oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     vPosition.y -= m_pCollision->m_vHalfSize.y;
     m_pCollision->m_iUnk8C = -0xB1;
@@ -650,7 +650,7 @@ void ASavageCabbageTentacle::CheckLargeTipHits()
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
-            m_pCollision->Unk7F083D00(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
+            m_pCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
             TVector4 vDirection = pEntity->GetPosition() - vPosition;
             vDirection.y = 0.0f;
             vDirection.NormaliseXZ();
@@ -666,7 +666,7 @@ void ASavageCabbageTentacle::CheckLargeTipHits()
 TBOOL ASavageCabbageTentacle::IsLargeTipTouched()
 {
     TMatrix44 oMatrix;
-    m_pLargeTip->m_pModelInstance->Unk7F02688C(oMatrix);
+    m_pLargeTip->m_pModelInstance->GetMatrix(oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     const TVector4 &rcHalfSize = m_pCollision->GetHalfSize();
     vPosition.y -= rcHalfSize.y;
@@ -675,7 +675,7 @@ TBOOL ASavageCabbageTentacle::IsLargeTipTouched()
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
-            m_pCollision->Unk7F083D00(pEntity->GetBasePosition(), pEntity->GetHalfSize() - TVector4(0.1f, 0.1f, 0.1f, 1.0f),
+            m_pCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize() - TVector4(0.1f, 0.1f, 0.1f, 1.0f),
                                       pEntity->GetCollisionMask(), TNULL) == TTRUE)
             return TTRUE;
     }
@@ -703,7 +703,7 @@ void ASavageCabbageTentacle::PlaceLargeShadow(const TVector4 &a_rcPosition)
         m_pLargeShadow->SetMatrix(oMatrix);
         TVector4 vPosition = a_rcPosition + TVector4::VEC_POSY * (fDistance - 0.1f);
         vPosition.y += -0.02f;
-        m_pLargeShadow->Unk7F0268FC(vPosition);
+        m_pLargeShadow->SetPosition(vPosition);
     } else {
         m_pLargeShadow->SetVisible(TFALSE);
     }
@@ -730,7 +730,7 @@ void ASavageCabbageTentacle::PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcP
         m_apSmallShadows[a_iTip]->SetMatrix(oMatrix);
         TVector4 vPosition = a_rcPosition + TVector4::VEC_POSY * (fDistance - 0.1f);
         vPosition.y += -0.02f;
-        m_apSmallShadows[a_iTip]->Unk7F0268FC(vPosition);
+        m_apSmallShadows[a_iTip]->SetPosition(vPosition);
     } else {
         m_apSmallShadows[a_iTip]->SetVisible(TFALSE);
     }

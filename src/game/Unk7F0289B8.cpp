@@ -61,13 +61,13 @@ void fn_7F0289B8(TModelInstance *a_pInstance, void *a_pUserData)
             AMaterialManager::ms_pSingleton->UpdateUVs(a_pInstance);
         }
         if (pModel->m_uiUnk5C & AModelInstance::FLAG_OwnLight)
-            pModel->Unk7F027040();
+            pModel->ApplyOwnLight();
         else if (TUnk7F033410::ms_pSingleton)
-            pModel->Unk7F027260();
+            pModel->ApplyWorldLight();
         if (pModel->m_uiUnk5C & AModelInstance::FLAG_OwnAmbient)
-            pModel->Unk7F027508();
+            pModel->ApplyOwnAmbient();
         else if (TUnk7F033410::ms_pSingleton)
-            pModel->Unk7F0275D4();
+            pModel->ApplyWorldAmbient();
         TMaterial *pMaterial = TNULL;
         TBOOL bOtherMaterial = TFALSE;
         if (bSkin && pModel->IsFlagged(AModelInstance::FLAG_OtherMaterial))

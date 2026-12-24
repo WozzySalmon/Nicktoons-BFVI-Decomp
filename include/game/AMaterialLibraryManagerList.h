@@ -32,9 +32,9 @@ public:
     ~TUnk7F087060();
 
     // Makes the texture from a description of the file.
-    TBOOL Unk7F08709C(void *a_pDescription);
+    TBOOL Create(void *a_pDescription);
     // Frees it.
-    void Unk7F087230();
+    void Destroy();
 
     TINT m_iUnk00;            // 0x0
     TUnk7F18585C *m_pTexture; // 0x4
@@ -82,7 +82,7 @@ public:
     AMaterialLibraryManagerList();
     ~AMaterialLibraryManagerList();
 
-    void Unk7F086DB0();
+    void DeleteFiles();
     // Adds the textures of a TRB; TNULL when it has none.
     AMaterialLibrary *CreateLibraryFromTRB(TTRB *a_pTRB, const TCHAR *a_szName);
     // Removes and deletes them.

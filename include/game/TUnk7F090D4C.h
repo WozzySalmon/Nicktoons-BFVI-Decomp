@@ -56,17 +56,17 @@ public:
     TUnk7F090D4C();
     virtual ~TUnk7F090D4C();
 
-    void Unk7F090EDC();
+    void Initialise();
     // Plays an effect of a type at an entity, if it isn't playing already.
-    TBOOL Unk7F090FCC(AVisibleEntity *a_pEntity, TINT a_eType);
+    TBOOL PlayEffect(AVisibleEntity *a_pEntity, TINT a_eType);
     // Stops an entity's effect of a type.
-    void Unk7F091164(AVisibleEntity *a_pEntity, TINT a_eType);
+    void StopEffect(AVisibleEntity *a_pEntity, TINT a_eType);
     // Stops all effects of an entity.
-    void Unk7F0912A0(AVisibleEntity *a_pEntity);
+    void StopEffects(AVisibleEntity *a_pEntity);
     // Moves an entity's effects to another one, or frees them.
-    void Unk7F0913A4(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNewEntity);
-    TBOOL Unk7F091454(AVisibleEntity *a_pEntity, TINT a_eType);
-    void Unk7F091590(TFLOAT a_fDeltaTime);
+    void MoveEffects(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNewEntity);
+    TBOOL IsPlaying(AVisibleEntity *a_pEntity, TINT a_eType);
+    void Update(TFLOAT a_fDeltaTime);
     // The linker left it out; only its -1.0f is there. What it did is unknown.
     TFLOAT UnkStripped() const TSTRIPPED;
 

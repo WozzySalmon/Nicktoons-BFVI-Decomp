@@ -42,7 +42,7 @@ AGUIManager::AGUIManager()
     m_pViewportLines = new TUnk7F0748AC(ARenderer::ms_pSingleton->m_pViewportManager);
     lbl_80135760->GetRootElement()->AddChildTail(m_pViewportLines);
     CreateSafeArea();
-    Unk7F18C6E4(0xFD);
+    SetRenderMask(0xFD);
 }
 
 AGUIManager::~AGUIManager()

@@ -284,7 +284,7 @@ public:
     void SetTrapped(TBOOL a_bTrapped);
     void SetTrapped(TBOOL a_bTrapped, TFLOAT a_fTime);
     // Is it played, or not in the wind?
-    TBOOL Unk7F1088E4();
+    TBOOL IsPlayedOrFloating();
     void UpdateShadow();
     // Moves a_rvPosition to a place near it where there is room.
     void FindFreePosition(TVector4 &a_rvPosition);

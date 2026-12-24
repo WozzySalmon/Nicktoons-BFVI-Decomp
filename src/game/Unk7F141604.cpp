@@ -14,7 +14,7 @@
 #include "toshi/TMemory.h"
 
 // A random speed for something that is dropped (game/Unk7F140DF0.cpp).
-TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
+TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
 
 TDEFINE_CLASS(AWildBoar, AEnemy, 0x10000, 16);
 
@@ -162,7 +162,7 @@ TBOOL AWildBoar::UpdateMoveState(TFLOAT a_fDeltaTime)
 ABaseEntity *AWildBoar::GetClosestPlayer()
 {
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->Unk7F10E480(apPlayers);
+    lbl_8013558C->GetCharacters(apPlayers);
     TFLOAT fClosest = GetVisualRange() * GetVisualRange();
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < 4; i++) {
@@ -186,7 +186,7 @@ TBOOL AWildBoar::UpdateTask28State(TFLOAT a_fDeltaTime) { return HasStateTimedOu
 void AWildBoar::DropPickup(TINT a_iType)
 {
     if (m_iNumDropped < GetData()->m_iNumPickups || a_iType == 1) {
-        TVector4 vVelocity = Fn7F141030(2, GetData()->m_fDropSpeed, GetData()->m_fDropSpeedUp, 4);
+        TVector4 vVelocity = RandomVelocity(2, GetData()->m_fDropSpeed, GetData()->m_fDropSpeedUp, 4);
         APickup *pPickup = lbl_801355B4->GetPickup(a_iType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());

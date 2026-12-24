@@ -12,11 +12,11 @@ TUnk7F090D4C::TUnk7F090D4C()
 
 TUnk7F090D4C::~TUnk7F090D4C()
 {
-    m_oUsedNodes.Unk7F05EC1C();
-    m_oFreeNodes.Unk7F05EC1C();
+    m_oUsedNodes.RemoveAll();
+    m_oFreeNodes.RemoveAll();
 }
 
-void TUnk7F090D4C::Unk7F090EDC()
+void TUnk7F090D4C::Initialise()
 {
     for (TINT i = 0; i < NUM_EFFECTS; i++) {
         m_aEffects[TYPE_AMMOPICKUP][i].Initialize("FXC_AmmoPickUp");
@@ -30,9 +30,9 @@ void TUnk7F090D4C::Unk7F090EDC()
     }
 }
 
-TBOOL TUnk7F090D4C::Unk7F090FCC(AVisibleEntity *a_pEntity, TINT a_eType)
+TBOOL TUnk7F090D4C::PlayEffect(AVisibleEntity *a_pEntity, TINT a_eType)
 {
-    if (Unk7F091454(a_pEntity, a_eType) || m_oFreeNodes.IsEmpty())
+    if (IsPlaying(a_pEntity, a_eType) || m_oFreeNodes.IsEmpty())
         return TFALSE;
     AFXCompositionInstance *pEffect = TNULL;
     for (TINT i = 0; i < NUM_EFFECTS; i++) {
@@ -53,7 +53,7 @@ TBOOL TUnk7F090D4C::Unk7F090FCC(AVisibleEntity *a_pEntity, TINT a_eType)
     return TTRUE;
 }
 
-void TUnk7F090D4C::Unk7F091164(AVisibleEntity *a_pEntity, TINT a_eType)
+void TUnk7F090D4C::StopEffect(AVisibleEntity *a_pEntity, TINT a_eType)
 {
     T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
@@ -71,7 +71,7 @@ void TUnk7F090D4C::Unk7F091164(AVisibleEntity *a_pEntity, TINT a_eType)
     }
 }
 
-void TUnk7F090D4C::Unk7F0912A0(AVisibleEntity *a_pEntity)
+void TUnk7F090D4C::StopEffects(AVisibleEntity *a_pEntity)
 {
     T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
@@ -83,7 +83,7 @@ void TUnk7F090D4C::Unk7F0912A0(AVisibleEntity *a_pEntity)
     }
 }
 
-void TUnk7F090D4C::Unk7F0913A4(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNewEntity)
+void TUnk7F090D4C::MoveEffects(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNewEntity)
 {
     T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
     while (it != m_oUsedNodes.End()) {
@@ -100,7 +100,7 @@ void TUnk7F090D4C::Unk7F0913A4(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNew
     }
 }
 
-TBOOL TUnk7F090D4C::Unk7F091454(AVisibleEntity *a_pEntity, TINT a_eType)
+TBOOL TUnk7F090D4C::IsPlaying(AVisibleEntity *a_pEntity, TINT a_eType)
 {
     T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
@@ -117,7 +117,7 @@ TBOOL TUnk7F090D4C::Unk7F091454(AVisibleEntity *a_pEntity, TINT a_eType)
     return TFALSE;
 }
 
-void TUnk7F090D4C::Unk7F091590(TFLOAT a_fDeltaTime)
+void TUnk7F090D4C::Update(TFLOAT a_fDeltaTime)
 {
     T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;

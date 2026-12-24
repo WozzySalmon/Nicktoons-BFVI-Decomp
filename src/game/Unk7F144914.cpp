@@ -67,8 +67,8 @@ void ALight::Unk36()
     while (!m_oList.IsEmpty()) {
         pNode = m_oList.PopBack();
         AModelInstance *pModel = ((TUnkModelComponent *)pNode->m_pEntity->GetModelComponent())->m_pModel;
-        pModel->Unk7F026FA8(TFALSE);
-        pModel->Unk7F027010(TFALSE);
+        pModel->SetUseOwnLight(TFALSE);
+        pModel->SetUseOwnAmbient(TFALSE);
         pManager->FreeNode(pNode);
     }
     TUINT32 uiArea = ((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00;

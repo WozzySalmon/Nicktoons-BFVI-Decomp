@@ -22,7 +22,7 @@ AProjectileRipZipper::AProjectileRipZipper()
 
 AProjectileRipZipper::~AProjectileRipZipper() {}
 
-void AProjectileRipZipper::Unk7F159668(ABaseEntity *a_pOwner, TFLOAT a_fUnk)
+void AProjectileRipZipper::ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fUnk)
 {
     m_iAttackType = 0;
     m_iDamage = 4;

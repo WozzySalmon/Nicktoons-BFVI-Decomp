@@ -21,7 +21,7 @@ AMaterialLibraryManagerList::~AMaterialLibraryManagerList()
 {
 }
 
-void AMaterialLibraryManagerList::Unk7F086DB0()
+void AMaterialLibraryManagerList::DeleteFiles()
 {
     m_oFiles.DeleteAll();
 }

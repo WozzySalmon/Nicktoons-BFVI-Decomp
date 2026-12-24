@@ -10,7 +10,7 @@ class AProjectileTurretMissile : public AGenericProjectile {
     TDECLARE_CLASS();
 
 public:
-    void Unk7F15B7CC();
+    void UpdateModel();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
     AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk);
     virtual ~AProjectileTurretMissile();

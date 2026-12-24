@@ -34,7 +34,7 @@ public:
     ACamera *GetCurrentCamera();
     // Changes to camera a_iIndex.
     void SetCurrentCamera(TINT a_iIndex);
-    void Unk7F029E38();
+    void Unload();
 
     // 0x0 is TSingleton (an empty base takes a word here).
     TINT m_iUnk04;                      // 0x4: the camera in use

@@ -17,10 +17,10 @@ public:
     virtual ~TUnk7F166FE4();
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Finds the mat in the model.
-    virtual void Unk7F1670D8();
+    virtual void FindAnimations();
 
     // A player is on it.
-    void Unk7F167114(ABaseEntity *a_pEntity);
+    void AddEntity(ABaseEntity *a_pEntity);
 
     TINT m_iAnimBounce;    // 0xC
     Entities m_oEntities;  // 0x10

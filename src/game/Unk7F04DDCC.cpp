@@ -80,7 +80,7 @@ extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 void Unlink(T2GenericDList::Node *a_pNode) __asm__("Unlink__16T2GUIElementNode");
 void AddChildTail(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__12TUnk7F06F378");
-void Unk7F04E248();
+void CreateHealthText();
 
 class AHealthMenuState : public AGameState {
     TDECLARE_CLASS();
@@ -94,8 +94,8 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    TBOOL Unk7F04E0EC(TFLOAT a_fDeltaTime) __asm__("fn_7F04E0EC");
-    TBOOL Unk7F04E148(TFLOAT a_fDeltaTime) __asm__("fn_7F04E148");
+    TBOOL ShowTextAfterDelay(TFLOAT a_fDeltaTime) ;
+    TBOOL WaitForButton(TFLOAT a_fDeltaTime) ;
 
     TINT m_iState;   // 0x2c
     TFLOAT m_fTimer; // 0x30
@@ -164,13 +164,13 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         break;
     case 1:
-        if (!Unk7F04E0EC(a_fDeltaTime)) {
+        if (!ShowTextAfterDelay(a_fDeltaTime)) {
             m_iState = 2;
             m_fTimer = 58.5f;
         }
         break;
     case 2:
-        if (!Unk7F04E148(a_fDeltaTime)) {
+        if (!WaitForButton(a_fDeltaTime)) {
             m_iState = 3;
         }
         break;
@@ -181,7 +181,7 @@ TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 }
 
 // Starts showing the text once the timer has run out.
-TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
+TBOOL AHealthMenuState::ShowTextAfterDelay(TFLOAT a_fDeltaTime)
 {
     if (m_fTimer <= 0.0f) {
         if (s_pText) {
@@ -194,7 +194,7 @@ TBOOL AHealthMenuState::Unk7F04E0EC(TFLOAT a_fDeltaTime)
 }
 
 // Waits for a button or the end of the timer, then takes the text away.
-TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
+TBOOL AHealthMenuState::WaitForButton(TFLOAT a_fDeltaTime)
 {
     if (lbl_80135098->IsAnyButtonPressed() == TTRUE || m_fTimer < 0.0f) {
         TUnk7F0703CC *pText = s_pText;
@@ -205,21 +205,21 @@ TBOOL AHealthMenuState::Unk7F04E148(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void Unk7F04E1B8()
+void CreateHealthPicture()
 {
     s_pPicture = new TUnk7F065C84();
     s_pPicture->Unk7F065D24(s_szPicture, 0);
 }
 
-void Unk7F04E200()
+void ShowHealthScreen()
 {
     void *pList = lbl_80135760->m_pUnk4;
     AddChildTail(pList, s_pPicture);
-    Unk7F04E248();
+    CreateHealthText();
     AddChildTail(pList, s_pText);
 }
 
-void Unk7F04E248()
+void CreateHealthText()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;

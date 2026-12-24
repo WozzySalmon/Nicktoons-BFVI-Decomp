@@ -115,8 +115,8 @@ void SaveLoadSKU::Unk16()
 void SaveLoadSKU::Unk17()
 {
     FillFileHeader();
-    m_pSaveData->Unk7F0A7D80();
-    m_pSaveData->Unk7F0A7DE4();
+    m_pSaveData->ResetHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk4;
     m_pJob = new TUnk7F0A9044();
 }
@@ -124,8 +124,8 @@ void SaveLoadSKU::Unk17()
 void SaveLoadSKU::Unk18()
 {
     FillFileHeader();
-    m_pSaveData->Unk7F0A7D80();
-    m_pSaveData->Unk7F0A7DE4();
+    m_pSaveData->ResetHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk5;
     m_pJob = new TUnk7F0A9044();
 }
@@ -133,8 +133,8 @@ void SaveLoadSKU::Unk18()
 void SaveLoadSKU::Unk19()
 {
     FillFileHeader();
-    m_pSaveData->Unk7F0A7D80();
-    m_pSaveData->Unk7F0A7DE4();
+    m_pSaveData->ResetHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk6;
     m_pJob = new TUnk7F0A9044();
 }
@@ -142,8 +142,8 @@ void SaveLoadSKU::Unk19()
 void SaveLoadSKU::Unk20()
 {
     FillFileHeader();
-    m_pSaveData->Unk7F0A7D80();
-    m_pSaveData->Unk7F0A7DE4();
+    m_pSaveData->ResetHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Autosave;
     m_pJob = new TUnk7F0A9044();
 }
@@ -157,8 +157,8 @@ void SaveLoadSKU::Unk21()
 void SaveLoadSKU::Unk24()
 {
     FillFileHeader();
-    m_pSaveData->Unk7F0A7D80();
-    m_pSaveData->Unk7F0A7DE4();
+    m_pSaveData->ResetHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk3;
     m_pJob = new TUnk7F0A9044();
 }
@@ -239,15 +239,15 @@ void SaveLoadSKU::FillFileHeader()
 void SaveLoadSKU::OnActivate()
 {
     TUnk7F05023C *pBackground = TSingleton<TUnk7F05023C>::ms_pSingleton;
-    pBackground->Unk7F051010(0x3C);
-    pBackground->Unk7F050EAC();
+    pBackground->ShowForState(0x3C);
+    pBackground->Show();
     m_oText.Show();
     SaveLoad::OnActivate();
 }
 
 void SaveLoadSKU::OnDeactivate()
 {
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050E54();
+    TSingleton<TUnk7F05023C>::ms_pSingleton->Hide();
     m_oText.Hide();
     SaveLoad::OnDeactivate();
 }

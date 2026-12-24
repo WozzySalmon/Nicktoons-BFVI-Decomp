@@ -26,12 +26,12 @@ void fn_8001EFE0(TUnk30 *a_pMatrix) __asm__("fn_8001EFE0");
 void fn_8003E6EC(TINT a_i0) __asm__("fn_8003E6EC");
 void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
 
-void TViewport::Unk05()
+void TViewport::InitialiseSKU()
 {
     m_oRenderContext.SetCameraMode(1);
 }
 
-void TViewport::Unk06()
+void TViewport::DeinitialiseSKU()
 {
 }
 

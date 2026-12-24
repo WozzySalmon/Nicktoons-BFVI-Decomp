@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TStringManager.h"
 
-TINT Unk7F13CB74(const TCHAR *a_szName)
+TINT GetPickupType(const TCHAR *a_szName)
 {
     if (TStringManager::String8Compare(a_szName, "PICKUPTYPE_BoarTusks", -1) == 0)
         return 0;

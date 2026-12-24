@@ -109,7 +109,7 @@ void TUnk80135084::LoadFileList(const TCHAR *a_szFolder)
             if (HasModel(szLine))
                 fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             TUnk7F0065B4 *pCharacter = &m_aCharacters.Data()[m_iNumCharacters - 1];
-            if (!Unk7F007474(pCharacter->m_oKeyLibrary.m_szName) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine)) {
+            if (!IsPlayerFile(pCharacter->m_oKeyLibrary.m_szName) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine)) {
                 TUnk7F006554 *pModel = pCharacter->m_aModels.PushBack();
                 pModel->m_szName = (TCHAR *)TMalloc(strFile.Length() + 1, g_apPoolBlocks[0], TNULL, -1);
                 strcpy(pModel->m_szName, strFile.GetBuffer());
@@ -144,7 +144,7 @@ TBOOL TUnk80135084::Load()
         TINT iNumModels = m_aCharacters.At(i).m_iNumModels;
         for (TINT j = 0; j < iNumModels; j++) {
             if (!rCharacter.m_aModels.At(j).m_bLoading) {
-                if (Unk7F007474(rCharacter.m_oKeyLibrary.m_szName)) {
+                if (IsPlayerFile(rCharacter.m_oKeyLibrary.m_szName)) {
                     const TCHAR *szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(rCharacter.m_aModels.At(j).m_szName);
                     m_oModels.Push(pModelManager->CreateInstance(rCharacter.m_aModels.At(j).m_szName, szModel, 0));
                 } else {
@@ -158,7 +158,7 @@ TBOOL TUnk80135084::Load()
     return TTRUE;
 }
 
-void TUnk80135084::Unk7F006C50()
+void TUnk80135084::ReleaseAll()
 {
     AModelFactory *pModelManager = AModelFactory::ms_pSingleton;
     while (!m_oModels.IsEmpty())
@@ -324,7 +324,7 @@ TBOOL TUnk80135084::HasKeyLibrary(const TCHAR *a_szFile)
     return TFALSE;
 }
 
-TBOOL Unk7F007474(const TCHAR *a_szFile)
+TBOOL IsPlayerFile(const TCHAR *a_szFile)
 {
     TBOOL bResult = TFALSE;
     if (TStringManager::String8FindString(a_szFile, "avatars") || TStringManager::String8FindString(a_szFile, "players"))

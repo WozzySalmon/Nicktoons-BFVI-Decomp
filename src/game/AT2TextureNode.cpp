@@ -10,7 +10,7 @@
 void AT2TextureNode::Load(void *a_pDescription)
 {
     m_pLoaded = new TUnk7F087060();
-    m_pLoaded->Unk7F08709C(a_pDescription);
+    m_pLoaded->Create(a_pDescription);
     strcpy(m_szName, static_cast<TTextureDescription *>(a_pDescription)->m_szName);
     m_pTexture = m_pLoaded->m_pTexture;
     m_bShared = TFALSE;
@@ -28,7 +28,7 @@ void AT2TextureNode::Unload()
 {
     m_pTexture = TNULL;
     if (!m_bShared) {
-        m_pLoaded->Unk7F087230();
+        m_pLoaded->Destroy();
         delete m_pLoaded;
     }
     m_pLoaded = TNULL;

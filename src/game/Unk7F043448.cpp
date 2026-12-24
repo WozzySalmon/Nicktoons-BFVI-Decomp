@@ -74,12 +74,12 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     if (m_iState == State_FadingOut || m_iState == State_FadingIn) {
         lbl_8013552C->Tick(a_fDeltaTime, 0);
-        lbl_8013558C->Unk7F10E558(a_fDeltaTime);
+        lbl_8013558C->Update(a_fDeltaTime);
         AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
         AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
-        lbl_8013530C->Unk7F090230(a_fDeltaTime);
+        lbl_8013530C->Update(a_fDeltaTime);
         lbl_801355B0->Update(a_fDeltaTime);
-        lbl_801355BC->Unk7F14500C(a_fDeltaTime);
+        lbl_801355BC->UpdateNextLight(a_fDeltaTime);
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }

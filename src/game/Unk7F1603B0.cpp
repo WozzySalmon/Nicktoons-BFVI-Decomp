@@ -339,7 +339,7 @@ TBOOL AAISchedule::CanScheduleInterrupt(TINT a_eSchedule)
     return m_pScheduleManager->GetScheduleList()->m_iPriority <= pList->m_iPriority;
 }
 
-void AAISchedule::Unk7F16150C()
+void AAISchedule::FinishCurrentTask()
 {
     if (m_bScheduleActive)
         OnTaskFinished(m_pScheduleManager->GetCurrentTask(), TTRUE);

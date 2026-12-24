@@ -57,13 +57,13 @@ AModelInstance::AModelInstance(AModel *a_pModel, TBOOL a_bSounds)
 
 AModelInstance::~AModelInstance()
 {
-    Unk7F0266B4();
+    ReleaseSceneObject();
     delete m_pUnk54;
     delete m_pUnk58;
     delete m_pUnk48;
 }
 
-void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
+void AModelInstance::SetSceneObject(TUnk7F17BC10 *a_pUnk)
 {
     m_pUnk4C = a_pUnk;
     TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
@@ -78,7 +78,7 @@ void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
         m_pUnk54->PatchAnimIDs();
 }
 
-void AModelInstance::Unk7F0266B4()
+void AModelInstance::ReleaseSceneObject()
 {
     delete m_pUnk50;
     m_pUnk50 = TNULL;
@@ -88,18 +88,18 @@ void AModelInstance::Unk7F0266B4()
         m_pUnk48->SetSkeletonInstance(TNULL);
 }
 
-void AModelInstance::Unk7F026718()
+void AModelInstance::Render()
 {
     if (m_pUnk4C && IsFlagged(FLAG_Visible)) {
-        Unk7F026F7C();
+        UpdateFacing();
         if (IsFlagged(FLAG_DrawnLater))
             lbl_80135130 = this;
         else
-            Unk7F027668(m_pUnk4C);
+            CullAndRender(m_pUnk4C);
     }
 }
 
-void AModelInstance::Unk7F0267A0(TFLOAT a_fDeltaTime)
+void AModelInstance::UpdateAnimation(TFLOAT a_fDeltaTime)
 {
     if (!IsFlagged(FLAG_NoAnimation) && m_pUnk48->GetAnimationCount() > 0) {
         if (m_pUnk54 && m_pUnk54->m_pTable)
@@ -116,15 +116,15 @@ void AModelInstance::SetMatrix(const TMatrix44 &a_rcMatrix)
         m_pUnk4C->m_TransformObject.SetMatrix(a_rcMatrix);
 }
 
-void AModelInstance::Unk7F02688C(TMatrix44 &a_rOut)
+void AModelInstance::GetMatrix(TMatrix44 &a_rOut)
 {
     a_rOut = m_pUnk4C->m_TransformObject.m_Matrix;
 }
 
-void AModelInstance::Unk7F0268FC(const TVector4 &a_rcPosition)
+void AModelInstance::SetPosition(const TVector4 &a_rcPosition)
 {
     TMatrix44 oMatrix;
-    Unk7F02688C(oMatrix);
+    GetMatrix(oMatrix);
     oMatrix.GetTranslation() = a_rcPosition;
     SetMatrix(oMatrix);
 }
@@ -132,7 +132,7 @@ void AModelInstance::Unk7F0268FC(const TVector4 &a_rcPosition)
 void AModelInstance::GetPosition(TVector4 &a_rvPosition)
 {
     TMatrix44 oMatrix;
-    Unk7F02688C(oMatrix);
+    GetMatrix(oMatrix);
     a_rvPosition = oMatrix.GetTranslation();
 }
 
@@ -170,7 +170,7 @@ TBOOL AModelInstance::HasFacingAngle() const
     return m_fFacingAngle != 0.0f;
 }
 
-void AModelInstance::Unk7F026B78()
+void AModelInstance::FaceCamera()
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     if (m_vFacing.MagnitudeSq() < 0.01f) {
@@ -212,13 +212,13 @@ void AModelInstance::Unk7F026B78()
     SetMatrix(oMatrix);
 }
 
-void AModelInstance::Unk7F026F7C()
+void AModelInstance::UpdateFacing()
 {
     if (m_uiUnk5C & FLAG_FacesCamera)
-        Unk7F026B78();
+        FaceCamera();
 }
 
-void AModelInstance::Unk7F026FA8(TBOOL a_bFlag)
+void AModelInstance::SetUseOwnLight(TBOOL a_bFlag)
 {
     if (a_bFlag)
         m_uiUnk5C |= FLAG_OwnLight;
@@ -226,18 +226,18 @@ void AModelInstance::Unk7F026FA8(TBOOL a_bFlag)
         m_uiUnk5C &= ~FLAG_OwnLight;
 }
 
-void AModelInstance::Unk7F026FD0(const TVector4 &a_rcDirection)
+void AModelInstance::SetLightDirection(const TVector4 &a_rcDirection)
 {
     m_vLightDirection.Set(a_rcDirection.x, a_rcDirection.y, a_rcDirection.z, 1.0f);
     m_vLightDirection.w = 0.0f;
 }
 
-void AModelInstance::Unk7F027008(TUINT32 a_uiColour)
+void AModelInstance::SetLightColour(TUINT32 a_uiColour)
 {
     m_uiLightColour = a_uiColour;
 }
 
-void AModelInstance::Unk7F027010(TBOOL a_bFlag)
+void AModelInstance::SetUseOwnAmbient(TBOOL a_bFlag)
 {
     if (a_bFlag)
         m_uiUnk5C |= FLAG_OwnAmbient;
@@ -245,12 +245,12 @@ void AModelInstance::Unk7F027010(TBOOL a_bFlag)
         m_uiUnk5C &= ~FLAG_OwnAmbient;
 }
 
-void AModelInstance::Unk7F027038(TUINT32 a_uiColour)
+void AModelInstance::SetAmbientColour(TUINT32 a_uiColour)
 {
     m_uiAmbientColour = a_uiColour;
 }
 
-void AModelInstance::Unk7F027040()
+void AModelInstance::ApplyOwnLight()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TMatrix44 oDirection = TMatrix44::ZERO;
@@ -264,7 +264,7 @@ void AModelInstance::Unk7F027040()
     pRenderer->SetLightColourMatrix(oColour);
 }
 
-void AModelInstance::Unk7F027260()
+void AModelInstance::ApplyWorldLight()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TMatrix44 oDirection = TMatrix44::ZERO;
@@ -286,14 +286,14 @@ void AModelInstance::Unk7F027260()
     pRenderer->SetLightColourMatrix(oColour);
 }
 
-void AModelInstance::Unk7F027508()
+void AModelInstance::ApplyOwnAmbient()
 {
     TFLOAT fR, fG, fB;
     UnpackColour(m_uiAmbientColour, fR, fG, fB);
     TRenderInterface::GetSingleton()->GetCurrentContext()->SetAmbientColour(fR, fG, fB);
 }
 
-void AModelInstance::Unk7F0275D4()
+void AModelInstance::ApplyWorldAmbient()
 {
     TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
@@ -305,7 +305,7 @@ void AModelInstance::Unk7F0275D4()
     }
 }
 
-TBOOL AModelInstance::Unk7F027668(TUnk7F17BC10 *a_pUnk)
+TBOOL AModelInstance::CullAndRender(TUnk7F17BC10 *a_pUnk)
 {
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     const TSphere &rcBounding = a_pUnk->m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere;

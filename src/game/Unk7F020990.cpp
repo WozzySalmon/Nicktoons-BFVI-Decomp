@@ -76,8 +76,8 @@ TINT ASoundBankFile::UnloadSounds()
     TINT iFSB = m_iFSB;
     if (Unk7F1AD210(iFSB) == -2) {
         while (Unk7F1AD210(iFSB) == -2) {
-            TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-            TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+            TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+            TUnk80196104::GetSingleton()->ExitOnReset(1);
             TThread::Sleep(5);
         }
     }
@@ -91,8 +91,8 @@ void ASoundBankFile::UpdateLoad()
 {
     TINT iStatus = Unk7F1AD210(m_iUnk58);
     if (iStatus == -2) {
-        TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         return;
     }
     if (iStatus != 0) {
@@ -169,8 +169,8 @@ TINT ASoundBankStream::UnloadSounds()
     if (iFSB) {
         if (Unk7F1B7900(iFSB) == -2) {
             while (Unk7F1B7900(iFSB) == -2) {
-                TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-                TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+                TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+                TUnk80196104::GetSingleton()->ExitOnReset(1);
                 TThread::Sleep(5);
             }
         }

@@ -43,6 +43,6 @@ public:
     Data *m_pData;// 0x8
 };
 
-const TUnk7F0697A0::Set *Unk7F069920(TINT a_iSet);
+const TUnk7F0697A0::Set *GetButtonPromptSet(TINT a_iSet);
 
 #endif

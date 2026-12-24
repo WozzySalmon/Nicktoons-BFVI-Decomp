@@ -63,9 +63,9 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             AEntityData::ms_pSingleton->Load("data/entities/eDataMap.trb");
             m_bEntityDataLoaded = TTRUE;
             new TUnk80135090(1);
-            lbl_80135090->Unk7F007B9C("data/Common");
-            lbl_80135090->Unk7F007DF8();
-        } else if (!lbl_80135090->Unk7F007FEC(a_fDeltaTime)) {
+            lbl_80135090->ReadFileList("data/Common");
+            lbl_80135090->StartLoading();
+        } else if (!lbl_80135090->UpdateLoading(a_fDeltaTime)) {
             if (HasBackgroundStoppedShowing() == TTRUE)
                 GoToNextMovie(STATE_NICK);
         }

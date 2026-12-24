@@ -106,7 +106,7 @@ void ACrustyArmoured::PostCreate()
 void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
-    if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->Unk7F0286CC(m_iLookAnim))
+    if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->GetAnimation(m_iLookAnim))
         m_pEyes->m_pUnk48->AddAnim(m_iLookAnim, 0.15f, 1.0f, 1.0f);
     if (m_pShell) {
         if (m_iUnk0C == STATE_Hide) {
@@ -547,11 +547,11 @@ TFLOAT ACrustyArmoured::Unk7F0E5530() { return GetData()->m_fUnkE4; }
 
 TFLOAT ACrustyArmoured::Unk7F0E5540() { return GetData()->m_fUnkE8; }
 
-TINT ACrustyArmoured::Unk7F0E5550() { return GetData()->m_iShellDamage; }
+TINT ACrustyArmoured::GetShellDamage() { return GetData()->m_iShellDamage; }
 
-TINT ACrustyArmoured::Unk7F0E5560() { return GetData()->m_iShellRecoil; }
+TINT ACrustyArmoured::GetShellRecoil() { return GetData()->m_iShellRecoil; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5570() { return GetData()->m_fShellRadius; }
+TFLOAT ACrustyArmoured::GetShellRadius() { return GetData()->m_fShellRadius; }
 
 TFLOAT ACrustyArmoured::GetJumpSpeed()
 {

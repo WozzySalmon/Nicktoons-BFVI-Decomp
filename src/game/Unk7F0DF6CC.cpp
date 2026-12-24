@@ -127,7 +127,7 @@ TINT ARockMonsterBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_b
     TINT iType = AAIBehaviour::ChooseAttack(a_rcPosition, a_bSet, a_bChooseRange);
     TBOOL bMelee = TFALSE;
     if (iType == 2) {
-        if (Unk7F0D0410(BASESCHEDULE_Attack, TNULL) > 0 && m_iSurroundResult != SURROUNDRESULT_Found)
+        if (GetNumFinished(BASESCHEDULE_Attack, TNULL) > 0 && m_iSurroundResult != SURROUNDRESULT_Found)
             bMelee = TTRUE;
         bMelee = bMelee || ((ARockMonster *)m_pOwner)->m_iNumBadJumps > 3;
     }

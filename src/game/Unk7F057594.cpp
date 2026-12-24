@@ -39,10 +39,10 @@ void ANewGameRestartMenuState::OnRemoval()
 {
     if (m_iUnk159C == 0) {
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
-        pMenu->Unk7F050CE4(0x20);
+        pMenu->Enter(0x20);
     } else {
         if (!AAutosaveManager::GetSingleton()->IsUnk35C())
-            Unk7F044DEC();
+            GoBack();
     }
     ABaseMenuState::OnRemoval();
 }

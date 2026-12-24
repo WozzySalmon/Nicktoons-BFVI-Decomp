@@ -33,7 +33,7 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
     a_pProperties->GetValue(&m_fDelay, "Delay");
     m_iNumWaypoints = a_pProperties->m_iPairCount;
     for (TINT i = 0; i < a_pProperties->m_iPairCount; i++) {
@@ -136,7 +136,7 @@ void APropTrigger::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
     if (a_rcPacket.m_iUnk0 == 3 || a_rcPacket.m_iUnk0 == 1) {
         if ((!m_bTriggered || !m_bTriggerOnce) && CanObjectTrigger(a_pCaller)) {
             if (HasUnlockEvent()) {
-                Unk7F0C22DC();
+                DoLevelEvent();
             } else if (m_fDelay <= 0.0f) {
                 m_pTriggeredBy = a_pCaller;
                 Trigger();

@@ -12,9 +12,9 @@
         TClass oCopy = g_oClass;              \
     }
 
-void fn_7F00DAF8() __asm__("fn_7F00DAF8");
+void LinkAllClasses();
 
-void fn_7F00DAF8()
+void LinkAllClasses()
 {
     KEEP_CLASS("_11ABaseEntity.ms_oClass")
     KEEP_CLASS("_6ADanny.ms_oClass")

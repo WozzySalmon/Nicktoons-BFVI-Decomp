@@ -85,10 +85,10 @@ GCSaveLoadState *TUnk7F0AB6AC::Run(TFLOAT a_fDeltaTime)
                 if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1)
                     return new TUnk7F0ABB1C(0, 1);
                 return new TUnk7F0ABB1C(0, 0);
-            } else if (m_pSKU->m_pSaveData->Unk7F0A7E18()) {
+            } else if (m_pSKU->m_pSaveData->IsValid()) {
                 m_pSKU->m_iResult = 1;
                 if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Load)
-                    m_pSKU->m_pSaveData->m_pUnkC->m_oUnk420.Unk7F0A7FC4();
+                    m_pSKU->m_pSaveData->m_pUnkC->m_oUnk420.Apply();
                 delete this;
                 return new TUnk7F0ABB1C(1, 0);
             }

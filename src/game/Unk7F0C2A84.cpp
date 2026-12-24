@@ -184,8 +184,8 @@ TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_i
             TVector4 vHalfSize;
             if (pEntity->GetCollisionObject()->m_pUnk84) {
                 ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
-                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F0816D4(pMeshes);
-                vPosition = pMeshes->m_pMeshes->GetMeshes()[j]->Unk7F081620(pMeshes);
+                vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldHalfSize(pMeshes);
+                vPosition = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldCenter(pMeshes);
                 vPosition.y += vHalfSize.y;
             } else {
                 vPosition = pEntity->GetPosition();

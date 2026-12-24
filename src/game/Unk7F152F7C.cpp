@@ -52,7 +52,7 @@ AAIWaypoint *AAIPath::ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget
         pWaypoint->m_fRadius = 0.01f;
         pWaypoint->m_pNode = TNULL;
         pWaypoint->m_uiFlags = 0;
-        m_oPath.InsertAfter(m_oPath.Unk7F1BD934(a_pTarget), pWaypoint);
+        m_oPath.InsertAfter(m_oPath.GetIterator(a_pTarget), pWaypoint);
         RemoveWaypoints(a_pStart, a_pTarget);
         return pWaypoint;
     }

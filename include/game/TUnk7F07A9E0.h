@@ -15,7 +15,7 @@ public:
     virtual ~TUnk7F07A9E0();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F07AAEC(ABaseEntity *a_pOwner);
+    void SetOwner(ABaseEntity *a_pOwner);
     void SetIcon(const TCHAR *a_szName);
     void UpdateShape();
     void UpdatePosition();

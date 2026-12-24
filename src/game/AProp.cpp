@@ -135,7 +135,7 @@ TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fT
 TBOOL AProp::IsManualAnimationFinished(TINT a_iAnim)
 {
     TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pUnk48;
-    TAnimation *pAnimation = pInterface->Unk7F0286CC(a_iAnim);
+    TAnimation *pAnimation = pInterface->GetAnimation(a_iAnim);
     if (pAnimation && pAnimation->m_fTotalTime >= pAnimation->GetDuration()) {
         pInterface->StopAnim(a_iAnim, 0.15f);
         return TTRUE;
@@ -150,7 +150,7 @@ void AProp::KillManualAllAnimations()
 
 TAnimation *AProp::GetPlayingManualAnimation()
 {
-    TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F0286CC(m_iUnk134);
+    TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimation(m_iUnk134);
     if (pAnimation && pAnimation->m_fTotalTime > 0.0f && pAnimation->m_fTotalTime < pAnimation->GetSequencePtr()->GetDuration())
         return pAnimation;
     return TNULL;

@@ -89,7 +89,7 @@ void TUnk7F1648D0::Tick(TFLOAT a_fDeltaTime)
     TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pUnk48;
     for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
         FX &rFX = m_pData->m_pFX[i];
-        TAnimation *pAnimation = pAnimInterface->Unk7F0286CC(rFX.m_iAnimationID);
+        TAnimation *pAnimation = pAnimInterface->GetAnimation(rFX.m_iAnimationID);
         if (pAnimation) {
             if (rFX.m_iIndex < 0)
                 continue;
@@ -176,12 +176,12 @@ void TUnk7F1648D0::TriggerBreakpoint(FX *a_pFX)
         }
     } else if (a_pFX->m_uiFlags & AFXBreakpointComponent::FXFLAG_Decal) {
         TMatrix44 oTransform;
-        m_pModel->m_pModelInstance->Unk7F02688C(oTransform);
+        m_pModel->m_pModelInstance->GetMatrix(oTransform);
         ComputeDecalMatrix(oTransform);
         m_pCompositions[a_pFX->m_iIndex].TriggerEffect(oTransform);
     } else {
         TMatrix44 oTransform;
-        m_pModel->m_pModelInstance->Unk7F02688C(oTransform);
+        m_pModel->m_pModelInstance->GetMatrix(oTransform);
         m_pCompositions[a_pFX->m_iIndex].TriggerEffect(oTransform);
     }
 }
@@ -233,7 +233,7 @@ void TUnk7F1648D0::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
     if (pGround) {
         TVector4 vNormal = TVector4::VEC_NEGY;
         if (pGround->m_iType == 0)
-            vNormal = Unk7F081EA4(oHits.GetArray());
+            vNormal = GetHitNormal(oHits.GetArray());
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         a_rMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);

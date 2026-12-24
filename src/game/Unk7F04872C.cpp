@@ -69,9 +69,9 @@ AControllerHelpMenuState::~AControllerHelpMenuState() {}
 void AControllerHelpMenuState::OnInsertion()
 {
     const TWCHAR *pText;
-    if (Unk7F045174() == 8) {
+    if (GetMenuID() == 8) {
         pText = T2Locale::ms_pSingleton->GetString(0x21b);
-        TINT iIndex = AInputManager2::Unk7F00AA0C((TInputDevice *)lbl_80135098->m_oUnk138.GetPointer());
+        TINT iIndex = AInputManager2::GetDevicePort((TInputDevice *)lbl_80135098->m_oUnk138.GetPointer());
         TStringManager::String16Format(m_awszLayout, 0x80, T2Locale::ms_pSingleton->GetString(0x21e), iIndex + 1);
         TStringManager::String16Format(m_awszVibration, 0x80, T2Locale::ms_pSingleton->GetString(0x21d), iIndex + 1);
     } else {
@@ -109,10 +109,10 @@ void AControllerHelpMenuState::OnRemoval()
     switch (m_iUnk159C) {
     case 0:
     case 1:
-        Unk7F044DEC();
+        GoBack();
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         RestoreSettings();
         break;
     }
@@ -134,7 +134,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_oUnk2C.IsPressed() == 1)
         m_iUnk159C = m_oUnk2C.GetPressed();
     if (m_iUnk159C > -1) {
-        if (Unk7F045174() == 8)
+        if (GetMenuID() == 8)
             return TTRUE;
         m_oUnk2C.Hide();
         m_oUnk2C.SetEnabled(TFALSE);
@@ -228,7 +228,7 @@ TINT AControllerHelpMenuState::GetLayout()
     TBOOL bHasController = pInput->m_oUnk138.GetPointer() != TNULL;
     if (!bHasController)
         return pInput->m_iUnk144;
-    return pInput->GetPerDeviceButtonConfig(AInputManager2::Unk7F00AA0C((TInputDevice *)pInput->m_oUnk138.GetPointer()));
+    return pInput->GetPerDeviceButtonConfig(AInputManager2::GetDevicePort((TInputDevice *)pInput->m_oUnk138.GetPointer()));
 }
 
 void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
@@ -239,7 +239,7 @@ void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
     if (!bHasController) {
         pInput->SetDeviceButtonConfig(a_iLayout);
     } else {
-        TUnk7F10E30CEntry *pEntry = lbl_8013558C->Unk7F10E30C(&oController);
+        TUnk7F10E30CEntry *pEntry = lbl_8013558C->FindPlayer(&oController);
         pEntry->SetControls(a_iLayout);
     }
 }

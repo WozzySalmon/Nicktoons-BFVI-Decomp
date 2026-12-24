@@ -61,10 +61,10 @@ void ASamPeelerSuit::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
 void ASamPeelerSuit::SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk)
 {
     if (!a_pEntry && a_bUnk) {
-        TUnk7F090D4C::ms_pSingleton->Unk7F091164(m_pSam, 3);
-        TUnk7F090D4C::ms_pSingleton->Unk7F091164(m_pSam, 4);
-        TUnk7F090D4C::ms_pSingleton->Unk7F091164(this, 3);
-        TUnk7F090D4C::ms_pSingleton->Unk7F091164(this, 4);
+        TUnk7F090D4C::ms_pSingleton->StopEffect(m_pSam, 3);
+        TUnk7F090D4C::ms_pSingleton->StopEffect(m_pSam, 4);
+        TUnk7F090D4C::ms_pSingleton->StopEffect(this, 3);
+        TUnk7F090D4C::ms_pSingleton->StopEffect(this, 4);
         m_pSam->SetInSuit(TFALSE);
         m_pSam->SetPlayer(TNULL, TFALSE);
     }

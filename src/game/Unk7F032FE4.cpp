@@ -75,9 +75,9 @@ void TUnk7F032FE4::Render()
         vPosition.y = TMath::Min(m_fHeight, vPosition.y);
 
     if (m_pDome) {
-        m_pDome->Unk7F0268FC(vPosition);
+        m_pDome->SetPosition(vPosition);
         m_pDome->SetVisible(TTRUE);
-        m_pDome->Unk7F026718();
+        m_pDome->Render();
         m_pDome->SetVisible(TFALSE);
     }
 
@@ -96,7 +96,7 @@ void TUnk7F032FE4::Render()
         if (m_apBreezes[i]) {
             m_apBreezes[i]->SetMatrix(oMatrix);
             m_apBreezes[i]->SetVisible(TTRUE);
-            m_apBreezes[i]->Unk7F026718();
+            m_apBreezes[i]->Render();
             m_apBreezes[i]->SetVisible(TFALSE);
         }
     }

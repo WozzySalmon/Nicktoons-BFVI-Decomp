@@ -14,8 +14,8 @@ static inline TWCHAR ToLower16(TWCHAR a_wcChar)
     return (a_wcChar >= 'A' && a_wcChar <= 'Z') ? a_wcChar + ('a' - 'A') : a_wcChar;
 }
 
-TINT fn_7F17910C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount) __asm__("fn_7F17910C");
-TINT fn_7F17910C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
+TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount);
+TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
 {
     TWCHAR wcA = ToLower16(*a_wszA);
     TWCHAR wcB = ToLower16(*a_wszB);
@@ -30,8 +30,8 @@ TINT fn_7F17910C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
     return wcA - wcB;
 }
 
-TINT fn_7F1791BC(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_7F1791BC");
-TINT fn_7F1791BC(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
+TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB);
+TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
 {
     TWCHAR wcA = ToLower16(*a_wszA);
     TWCHAR wcB = ToLower16(*a_wszB);
@@ -42,8 +42,8 @@ TINT fn_7F1791BC(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
     return wcA - wcB;
 }
 
-TCHAR *fn_7F17923C(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("fn_7F17923C");
-TCHAR *fn_7F17923C(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix)
+TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix);
+TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix)
 {
     switch (a_iRadix) {
     case 8:

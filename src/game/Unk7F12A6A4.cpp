@@ -191,7 +191,7 @@ void APropTurret::UpdateState(TFLOAT a_fDeltaTime)
 
 TBOOL APropTurret::FindTarget()
 {
-    m_pTarget = TUnk8013558C::ms_pSingleton->Unk7F10E0E8(GetPosition(), TTRUE);
+    m_pTarget = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetPosition(), TTRUE);
     if (!m_pTarget)
         return TFALSE;
     if (TVector4::DistanceSq(m_pTarget->GetPosition(), GetPosition()) > m_fVisualRange * m_fVisualRange) {
@@ -401,10 +401,10 @@ void APropTurret::PlayTurnAnimation(TFLOAT a_fAngle, const ACharEntity::TurnSett
 {
     TModelAnimInterface *pAnim = GetModelComponent()->m_pModelInstance->m_pUnk48;
     if (a_fAngle < 0.0f && a_fAngle < -a_rcSettings.m_fMinAngle) {
-        if (!pAnim->Unk7F0286CC(m_iTurnLeftAnim))
+        if (!pAnim->GetAnimation(m_iTurnLeftAnim))
             pAnim->AddAnim(m_iTurnLeftAnim, 0.15f, 1.0f, 1.0f);
     } else if (a_fAngle > 0.0f && a_fAngle > a_rcSettings.m_fMinAngle) {
-        if (!pAnim->Unk7F0286CC(m_iTurnRightAnim))
+        if (!pAnim->GetAnimation(m_iTurnRightAnim))
             pAnim->AddAnim(m_iTurnRightAnim, 0.15f, 1.0f, 1.0f);
     } else {
         pAnim->StopAnim(m_iTurnLeftAnim, 0.15f);

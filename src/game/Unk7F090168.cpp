@@ -20,12 +20,12 @@ TUnk7F090230::~TUnk7F090230()
     lbl_8013530C = TNULL;
 }
 
-void TUnk7F090230::Unk7F090230(TFLOAT a_fDelta)
+void TUnk7F090230::Update(TFLOAT a_fDelta)
 {
-    TUnk7F090D4C::GetSingleton()->Unk7F091590(a_fDelta);
+    TUnk7F090D4C::GetSingleton()->Update(a_fDelta);
 }
 
-void TUnk7F090230::Unk7F090254()
+void TUnk7F090230::DestroyEffects()
 {
     delete TUnk7F090D4C::GetSingleton();
 }

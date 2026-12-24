@@ -35,7 +35,7 @@ void APropSky::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
 
     TBOOL bFixed = TTRUE;
-    a_pProperties->Unk7F0C8EF8(&bFixed, "Fixed");
+    a_pProperties->GetBoolValue(&bFixed, "Fixed");
 
     TUnk7F032FE4Meshes oMeshes;
     const TCHAR *szDome = TNULL;

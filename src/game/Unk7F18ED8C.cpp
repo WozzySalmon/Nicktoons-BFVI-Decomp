@@ -24,7 +24,7 @@ static TSTRIPPED double TUnk7F28E5DC_Stripped()
     return 0.0;
 }
 
-void TUnk7F28E5DC::Unk7F18EDCC()
+void TUnk7F28E5DC::InvokeCallback()
 {
     if (m_fnCallback)
         m_fnCallback();

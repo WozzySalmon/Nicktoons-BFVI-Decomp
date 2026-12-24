@@ -38,8 +38,8 @@ APropAIBarrier::~APropAIBarrier() {}
 void APropAIBarrier::ProcessParams(AEntityParams *a_pProperties)
 {
     ABaseEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8EF8(&m_bBlockNPC, "BlockNPC");
-    a_pProperties->Unk7F0C8EF8(&m_bBlockEnemies, "BlockEnemies");
+    a_pProperties->GetBoolValue(&m_bBlockNPC, "BlockNPC");
+    a_pProperties->GetBoolValue(&m_bBlockEnemies, "BlockEnemies");
 
     TINT iFlags = 0;
     if (m_bBlockNPC != TFALSE)

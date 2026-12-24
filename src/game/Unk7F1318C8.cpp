@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/APropTeleportBlocker.h"
 
-TBOOL fn_7F0C8EF8(AEntityParams *a_pProperties, TINT *a_pValue, const char *a_pName) __asm__("Unk7F0C8EF8__13AEntityParamsPiPCc");
+TBOOL GetBoolValue(AEntityParams *a_pProperties, TINT *a_pValue, const char *a_pName) __asm__("GetBoolValue__13AEntityParamsPiPCc");
 
 TClass *APropTeleportBlocker::GetClass() const { return &ms_oClass; }
 TObject *APropTeleportBlocker::CreateTObject() { return (TObject *)new APropTeleportBlocker(); }
@@ -26,6 +26,6 @@ APropTeleportBlocker::~APropTeleportBlocker() {}
 void APropTeleportBlocker::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
-    fn_7F0C8EF8(a_pProperties, &m_iPreventTeleportIn, "PreventTeleportIn");
-    fn_7F0C8EF8(a_pProperties, &m_iPreventTeleportOut, "PreventTeleportOut");
+    GetBoolValue(a_pProperties, &m_iPreventTeleportIn, "PreventTeleportIn");
+    GetBoolValue(a_pProperties, &m_iPreventTeleportOut, "PreventTeleportOut");
 }

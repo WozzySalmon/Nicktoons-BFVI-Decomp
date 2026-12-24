@@ -17,7 +17,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
-    TINT Unk7F1343A0(ABaseEntity *a_pEntity);
+    TINT GetPlayerNumber(ABaseEntity *a_pEntity);
 
     TINT m_iMusicID;     // 0xA0
     TBOOL m_bTriggered;  // 0xA4
@@ -56,7 +56,7 @@ void APropMusic::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     const TCHAR *szMusic;
     a_pProperties->GetValue(&szMusic, "MusicID");
-    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
     TUnk7F014BB4 *pUnk = GetSoundData();
     m_iMusicID = FindSound(szMusic);
     pUnk->GetCategory(m_iMusicID);
@@ -66,16 +66,16 @@ void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
 {
     if (m_bTriggered == TTRUE && m_bTriggerOnce == TTRUE)
         return;
-    if ((a_rPacket.m_iUnk0 == 3 && Unk7F1343A0(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
+    if ((a_rPacket.m_iUnk0 == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
         TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
-        if (!pMusic->Unk7F0127EC(m_iMusicID))
-            pMusic->Unk7F011FA0(m_iMusicID, 1.0f, 30.0f);
+        if (!pMusic->IsTrackPlaying(m_iMusicID))
+            pMusic->QueuePlay(m_iMusicID, 1.0f, 30.0f);
         m_bTriggered = TTRUE;
     }
 }
 
 // The number of the player a_pEntity is, or 0.
-TINT APropMusic::Unk7F1343A0(ABaseEntity *a_pEntity)
+TINT APropMusic::GetPlayerNumber(ABaseEntity *a_pEntity)
 {
     TINT iPlayer = 0;
     TObject *pObject = (TObject *)a_pEntity;

@@ -43,7 +43,7 @@ public:
 };
 
 // Fills the list of free nodes, and frees them.
-void fn_7F0CB9B4() __asm__("fn_7F0CB9B4");
-void fn_7F0CBA3C() __asm__("fn_7F0CBA3C");
+void InitialiseTriggerNodes();
+void DestroyTriggerNodes();
 
 #endif

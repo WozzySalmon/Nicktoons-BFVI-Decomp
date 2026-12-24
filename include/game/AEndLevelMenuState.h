@@ -34,7 +34,7 @@ public:
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval() { return 1; }
 
-    void Unk7F04AF44();
+    void PlayEndLevelMusic();
     void CreatePickups();
     void RemovePickups();
     void CreateFinds();

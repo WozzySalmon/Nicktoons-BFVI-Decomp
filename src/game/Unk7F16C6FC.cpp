@@ -134,7 +134,7 @@ void TMatrix44::Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
                         pLeft3[j] * pRight3[i * 4];
 }
 
-void TMatrix44::Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar)
+void TMatrix44::MultiplyScalar(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar)
 {
     for (TINT i = 0; i < 4; i++)
         for (TINT j = 0; j < 4; j++)

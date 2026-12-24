@@ -87,7 +87,7 @@ void AFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
     TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
     for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
         FX &rFX = m_pData->m_pFX[i];
-        TAnimation *pAnimation = pAnimInterface->Unk7F0286CC(rFX.m_iAnimationID);
+        TAnimation *pAnimation = pAnimInterface->GetAnimation(rFX.m_iAnimationID);
         if (pAnimation) {
             if (rFX.m_iIndex < 0)
                 continue;
@@ -227,7 +227,7 @@ void AFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
     if (pGround) {
         TVector4 vNormal = TVector4::VEC_NEGY;
         if (pGround->m_iType == 0)
-            vNormal = Unk7F081EA4(oHits.GetArray());
+            vNormal = GetHitNormal(oHits.GetArray());
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         a_rMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);

@@ -63,7 +63,7 @@ void TUnk7F0697A0::UnloadTRB()
     m_pData = TNULL;
 }
 
-const TUnk7F0697A0::Set *Unk7F069920(TINT a_iSet)
+const TUnk7F0697A0::Set *GetButtonPromptSet(TINT a_iSet)
 {
     return &g_aButtonPromptSets[a_iSet];
 }

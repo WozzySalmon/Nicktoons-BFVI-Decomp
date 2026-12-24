@@ -31,7 +31,7 @@ TBOOL AEntityParams::GetValue(TFLOAT *a_pOut, const TCHAR *a_szName)
     return TFALSE;
 }
 
-TBOOL AEntityParams::Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName)
+TBOOL AEntityParams::GetBoolValue(TBOOL *a_pOut, const TCHAR *a_szName)
 {
     TINT iLength = TStringManager::String8Length(a_szName);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -69,7 +69,7 @@ TBOOL AEntityParams::GetFloat(TFLOAT *a_pOut, const TCHAR *a_szName)
 
 TBOOL AEntityParams::GetBool(TBOOL *a_pOut, const TCHAR *a_szName)
 {
-    return Unk7F0C8EF8(a_pOut, a_szName);
+    return GetBoolValue(a_pOut, a_szName);
 }
 
 TBOOL AEntityParams::GetVector(TVector4 *a_pOut, const TCHAR *a_szName)

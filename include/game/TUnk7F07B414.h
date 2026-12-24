@@ -6,7 +6,7 @@
 
 // What a box touches (0x4C30 bytes): boxes, and triangles from the meshes.
 struct TUnk7F07B414Hits {
-    // fn_7F07BB60's switch has a case besides the two that are used (its number
+    // CollideSweptAABBWithHits's switch has a case besides the two that are used (its number
     // is a guess) and a default that do the same as the triangle's.
     enum TYPE {
         TYPE_Triangle,
@@ -46,10 +46,10 @@ public:
     TUnk7F07B414() __asm__("fn_7F07B414");
     ~TUnk7F07B414();
 
-    TUnk7F07B414Hits *Unk7F07B508(TINT a_iUnk) __asm__("fn_7F07B508");
-    void Unk7F07B590(TUnk7F07B414Hits *a_pHits) __asm__("fn_7F07B590");
-    void Unk7F07B5E0() __asm__("fn_7F07B5E0");
-    void Unk7F07B650() __asm__("fn_7F07B650");
+    TUnk7F07B414Hits *Allocate(TINT a_iUnk);
+    void Free(TUnk7F07B414Hits *a_pHits);
+    void FreeAll();
+    void Destroy();
 
     TStack<TUnk7F07B414Hits *, 32> m_oFree;  // 0x0
     TStack<TUnk7F07B414Hits *, 32> m_oInUse; // 0x84
@@ -60,8 +60,8 @@ class ACollisionObject;
 
 // A box moving along a_rcDirection against the hits of a pool: the object it
 // hits, with the distance (the range goes in) and the normal.
-ACollisionObject *fn_7F07BB60(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                           TFLOAT &a_rfDistance, TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal,
-                          TFLOAT a_fUnk, TUINT &a_ruiUnk, TFLOAT &a_rfUnk) __asm__("fn_7F07BB60");
+                          TFLOAT a_fUnk, TUINT &a_ruiUnk, TFLOAT &a_rfUnk);
 
 #endif

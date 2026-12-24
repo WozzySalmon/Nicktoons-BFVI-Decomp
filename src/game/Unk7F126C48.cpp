@@ -71,7 +71,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_fGapDelay, "GapDelay");
     a_pProperties->GetValue(&m_iDamage, "Damage");
     a_pProperties->GetValue(&m_iRecoil, "Recoil");
-    a_pProperties->Unk7F0C8EF8(&m_bStampOnce, "StampOnce");
+    a_pProperties->GetBoolValue(&m_bStampOnce, "StampOnce");
     m_iStampAnim = CreateManualAnimation("anim_stamp");
     if (m_fInitDelay == -1.0f)
         m_eState = STATE_Off;
@@ -110,7 +110,7 @@ void APropStamper::Stamp()
     for (TUINT i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
-            GetCollisionObject()->Unk7F083D00(pEntity->GetCollisionObject()->m_vCenter, pEntity->GetCollisionObject()->GetHalfSize(), 1, TNULL) == TTRUE) {
+            GetCollisionObject()->CollideAABB(pEntity->GetCollisionObject()->m_vCenter, pEntity->GetCollisionObject()->GetHalfSize(), 1, TNULL) == TTRUE) {
             TVector4 vDirection;
             const TVector4 &rUp = GetTransform().AsBasisVector4(BASISVECTOR_UP);
             if (TVector4::DotProduct3(TVector4::VEC_POSY, rUp) == 1.0f)

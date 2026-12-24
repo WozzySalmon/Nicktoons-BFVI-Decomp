@@ -54,13 +54,13 @@ public:
     // A box, with the list of the triangles it touches.
     void CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
                      TUINT a_uiMask);
-    TBOOL Unk7F07FC6C(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
-                      ACollisionFunctor *a_pFunctor) __asm__("fn_7F07FC6C");
+    TBOOL CollideAABB(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
+                      ACollisionFunctor *a_pFunctor);
     // A box moving along a_rcDirection: when it hits, the normal, and how far
     // it would have to step up (see GetTriangleStepHeight).
-    TBOOL Unk7F080414(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+    TBOOL CollideSweptAABB(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                       TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
-                      ACollisionFunctor *a_pFunctor) __asm__("fn_7F080414");
+                      ACollisionFunctor *a_pFunctor);
     // A moving sphere, with the same.
     TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                       TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
@@ -69,8 +69,8 @@ public:
     TModelCollisionData *GetCollisionData();
 
     // The middle and half the size of the box around the mesh, in the world.
-    TVector4 Unk7F081620(ACollisionModelInstance *a_pList) __asm__("fn_7F081620");
-    TVector4 Unk7F0816D4(ACollisionModelInstance *a_pList) __asm__("fn_7F0816D4");
+    TVector4 GetWorldCenter(ACollisionModelInstance *a_pList);
+    TVector4 GetWorldHalfSize(ACollisionModelInstance *a_pList);
 
     // A sphere around the mesh. OPCODE's points are aligned to 16, which gives
     // the class its size.

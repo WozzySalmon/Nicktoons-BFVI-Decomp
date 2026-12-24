@@ -37,12 +37,12 @@ void APropCheckpoint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPack
         static_cast<APlayerEntity *>(pObject)->m_iUnk120 != 0)
     {
         if (m_iUnkA0 == 0)
-            m_iUnkA0 = Unk7F0C22DC();
+            m_iUnkA0 = DoLevelEvent();
     }
     else if (a_rPacket.m_iUnk0 == 1)
     {
         if (m_iUnkA0 == 0)
-            m_iUnkA0 = Unk7F0C22DC();
+            m_iUnkA0 = DoLevelEvent();
     }
     else if (a_rPacket.m_iUnk0 == 8 || a_rPacket.m_iUnk0 == 9)
     {

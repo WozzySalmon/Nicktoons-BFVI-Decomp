@@ -82,7 +82,7 @@ public:
     TBOOL CheckFullJumpCollision(TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction,
                                  TUnk7F07B414 *a_pHits);
     // Gathers the collision objects around the whole jump.
-    void Unk7F14CD74(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
+    void CollectHits(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
                      TUINT a_uiFlags, TFLOAT a_fHeight);
     // Does nothing (it is told if the jump is clear).
     void Unk7F14D1D8(TBOOL a_bClear);

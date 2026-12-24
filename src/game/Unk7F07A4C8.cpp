@@ -41,7 +41,7 @@ void TUnk80135250::Update(TFLOAT a_fDeltaTime)
         it->Update(a_fDeltaTime);
 }
 
-TUnk7F07A048 *TUnk80135250::Unk7F07A63C(TINT a_iKind)
+TUnk7F07A048 *TUnk80135250::AddPicture(TINT a_iKind)
 {
     if (m_oFree.Size() == 0)
         return TNULL;
@@ -51,7 +51,7 @@ TUnk7F07A048 *TUnk80135250::Unk7F07A63C(TINT a_iKind)
     return pPicture;
 }
 
-void TUnk80135250::Unk7F07A6D0(TUnk7F07A048 *a_pPicture)
+void TUnk80135250::RemovePicture(TUnk7F07A048 *a_pPicture)
 {
     if (a_pPicture) {
         T2DList<TUnk7F07A048>::Iterator it = m_oInUse.Begin();
@@ -60,7 +60,7 @@ void TUnk80135250::Unk7F07A6D0(TUnk7F07A048 *a_pPicture)
             TUnk7F07A048 *pPicture = it;
             ++it;
             if (pPicture == a_pPicture) {
-                pPicture->Unk7F07A128();
+                pPicture->Hide();
                 pPicture->Remove();
                 m_oFree.InsertAfter(pPicture);
                 return;

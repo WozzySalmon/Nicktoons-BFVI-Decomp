@@ -66,11 +66,11 @@ APropSwitchPressure::~APropSwitchPressure() {}
 void APropSwitchPressure::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
     a_pProperties->GetValue(&m_fDeactivationDelay, "DeactivationDelay");
-    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnRelease, "TriggerOnRelease");
-    a_pProperties->Unk7F0C8EF8(&m_bStateDependent, "StateDependent");
-    a_pProperties->Unk7F0C8EF8(&m_bSlam, "Slam");
+    a_pProperties->GetBoolValue(&m_bTriggerOnRelease, "TriggerOnRelease");
+    a_pProperties->GetBoolValue(&m_bStateDependent, "StateDependent");
+    a_pProperties->GetBoolValue(&m_bSlam, "Slam");
     if (m_bSlam)
         m_pFlags->m_uFlags |= 0x40;
     m_iPressAnim = CreateManualAnimation("anim_press");
@@ -118,7 +118,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
         if (*(TINT *)a_rcPacket.m_pUnk4 == 14 && m_eState == STATE_Idle) {
             m_fPressTimer = 0.2f;
             if (HasUnlockEvent()) {
-                Unk7F0C22DC();
+                DoLevelEvent();
             } else {
                 AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                 m_eState = STATE_Pressing;
@@ -129,7 +129,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
             m_fPressTimer = 0.2f;
             if (m_eState == STATE_Idle) {
                 if (HasUnlockEvent()) {
-                    Unk7F0C22DC();
+                    DoLevelEvent();
                 } else {
                     AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
                     m_eState = STATE_Pressing;
@@ -141,7 +141,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
             m_fPressTimer = 0.2f;
             AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
             m_eState = STATE_Pressing;
-            Unk7F0C2360();
+            DeleteLevelEvent();
         }
     }
 }

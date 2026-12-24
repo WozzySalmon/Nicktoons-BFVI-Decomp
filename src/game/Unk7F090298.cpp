@@ -116,7 +116,7 @@ void AShadow::FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObje
             }
         }
         if (iNearest >= 0) {
-            TVector4 vNormal = Unk7F081EA4(&pHits->At(iNearest));
+            TVector4 vNormal = GetHitNormal(&pHits->At(iNearest));
             if (vNormal.y <= -0.5f) {
                 m_fNormalX = vNormal.x;
                 m_fNormalY = vNormal.y;

@@ -71,7 +71,7 @@ TFLOAT APropLever::UnkStripped0() { return 0.0f; }
 void APropLever::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
     m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID("ANIM_Lever_IDLE");
     m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID("ANIM_Lever_PULL");
     AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
@@ -101,7 +101,7 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
         if (!m_bPulling) {
             m_iPulls++;
             if (!m_bUnk150 && HasUnlockEvent())
-                Unk7F0C22DC();
+                DoLevelEvent();
             else
                 Pull();
         }
@@ -143,12 +143,12 @@ void APropLever::SetTargetable(TBOOL a_bTargetable)
 {
     if (a_bTargetable) {
         if (m_pTarget == TNULL) {
-            m_pTarget = lbl_80135250->Unk7F07A63C(0);
+            m_pTarget = lbl_80135250->AddPicture(0);
             m_pTarget->m_pOwner = this;
         }
     } else {
         if (m_pTarget != TNULL) {
-            lbl_80135250->Unk7F07A6D0(m_pTarget);
+            lbl_80135250->RemovePicture(m_pTarget);
             m_pTarget = TNULL;
         }
     }

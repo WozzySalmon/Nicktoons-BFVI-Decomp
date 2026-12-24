@@ -15,10 +15,10 @@ TUnk7F144F04::TUnk7F144F04()
 TUnk7F144F04::~TUnk7F144F04()
 {
     lbl_801355BC = TNULL;
-    m_oFreeNodes.Unk7F05EC1C();
+    m_oFreeNodes.RemoveAll();
 }
 
-void TUnk7F144F04::Unk7F14500C(TFLOAT a_fDelta)
+void TUnk7F144F04::UpdateNextLight(TFLOAT a_fDelta)
 {
     if (m_iNumLights != 0) {
         ALight *pLight = m_apLights[m_iLightIndex];

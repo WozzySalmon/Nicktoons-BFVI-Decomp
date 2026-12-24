@@ -35,8 +35,8 @@ public:
     virtual void CreateDebugText();
     virtual void DestroyDebugText();
     // OpenToshi's WaitForEndOfRender, from its callers.
-    void Unk7F18522C();
-    void Unk7F185628();
+    void WaitForEndOfRender();
+    void FlushOrderTables();
 
     DisplayParams m_oDisplayParams; // 0x690
     TUnk7F1869B0 *m_pUnk6A4;      // 0x6A4

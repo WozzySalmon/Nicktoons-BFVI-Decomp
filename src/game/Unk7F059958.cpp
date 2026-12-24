@@ -51,12 +51,12 @@ void ABonusLevelObjectiveMenuState::OnInsertion()
 void ABonusLevelObjectiveMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelObjectiveMenuState::OnRemoval()
 {
     ABaseMenuState::OnRemoval();
     if (m_pUnk15CC)
-        m_pUnk15CC->Unk7F050CE4(m_iUnk15D0);
+        m_pUnk15CC->Enter(m_iUnk15D0);
 }

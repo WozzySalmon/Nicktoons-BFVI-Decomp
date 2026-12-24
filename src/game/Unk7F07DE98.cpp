@@ -105,8 +105,8 @@ typedef T2Vector<TUnk7F07F25CRecord, 100> TUnk7F07F25CVector;
 typedef T2SortedVector<TUnk7F07F25CRecord, TUnk7F07F25CVector, TUnk7F07F25CSort> TUnk7F07F25CHits;
 
 // Half the size of the box around the box a_rcHalfSize turned by a_rcMatrix.
-void fn_7F07DE98(TVector4 &a_rvOut, const TVector4 &a_rcHalfSize, const TMatrix44 &a_rcMatrix) __asm__("fn_7F07DE98");
-void fn_7F07DE98(TVector4 &a_rvOut, const TVector4 &a_rcHalfSize, const TMatrix44 &a_rcMatrix)
+void RotateHalfSize(TVector4 &a_rvOut, const TVector4 &a_rcHalfSize, const TMatrix44 &a_rcMatrix);
+void RotateHalfSize(TVector4 &a_rvOut, const TVector4 &a_rcHalfSize, const TMatrix44 &a_rcMatrix)
 {
     TVector4 avAxes[3];
     avAxes[0].Set(a_rcHalfSize.x, 0.0f, 0.0f, 1.0f);
@@ -318,7 +318,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
                                 TUnk7F081930Items *a_pHits, TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    const TMatrix44 &rMatrix = a_pList->Unk7F082468(pMesh->m_iBoneID);
+    const TMatrix44 &rMatrix = a_pList->GetBoneMatrix(pMesh->m_iBoneID);
     {
         TVector4 vCenter = m_vCenter;
         rMatrix.TransformVector(vCenter);
@@ -400,7 +400,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
                                 TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    const TMatrix44 &rMatrix = a_pList->Unk7F082468(pMesh->m_iBoneID);
+    const TMatrix44 &rMatrix = a_pList->GetBoneMatrix(pMesh->m_iBoneID);
     TVector4 vCenter = m_vCenter;
     rMatrix.TransformVector(vCenter);
     TFLOAT fNear;
@@ -542,7 +542,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
                                TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    const TMatrix44 &rMatrix = a_pList->Unk7F082468(pMesh->m_iBoneID);
+    const TMatrix44 &rMatrix = a_pList->GetBoneMatrix(pMesh->m_iBoneID);
     TBOOL bTurned = TFALSE;
     TBOOL bMoved = rMatrix.GetTranslation().MagnitudeSq() > g_fEpsilon;
     if (rMatrix.m_f11 < 0.99f || rMatrix.m_f22 < 0.99f || rMatrix.m_f33 < 0.99f)
@@ -557,7 +557,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
     else
         vCenter = a_rcCenter;
     if (bTurned)
-        fn_7F07DE98(vHalfSize, a_rcHalfSize, oInverse);
+        RotateHalfSize(vHalfSize, a_rcHalfSize, oInverse);
     else
         vHalfSize = a_rcHalfSize;
 
@@ -595,7 +595,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
     }
 }
 
-TBOOL ACollisionModel::Unk7F07FC6C(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
+TBOOL ACollisionModel::CollideAABB(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
     TVector4 vCenter;
@@ -607,7 +607,7 @@ TBOOL ACollisionModel::Unk7F07FC6C(ACollisionModelInstance *a_pList, const TVect
     oInverse.InvertOrthogonal();
     TMatrix44::TransformVector(vCenter, oInverse, a_rcCenter);
     if (pMesh->m_iBoneID >= 0)
-        fn_7F07DE98(vHalfSize, a_rcHalfSize, oInverse);
+        RotateHalfSize(vHalfSize, a_rcHalfSize, oInverse);
     else
         vHalfSize = a_rcHalfSize;
 
@@ -749,13 +749,13 @@ void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, const TVector4 &
     }
 }
 
-TBOOL ACollisionModel::Unk7F080414(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                                 TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
                                 ACollisionFunctor *a_pFunctor)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
     TBOOL bTurned = TFALSE;
-    const TMatrix44 &rMatrix = a_pList->Unk7F082468(pMesh->m_iBoneID);
+    const TMatrix44 &rMatrix = a_pList->GetBoneMatrix(pMesh->m_iBoneID);
     TBOOL bMoved = rMatrix.GetTranslation().MagnitudeSq() > g_fEpsilon;
     if (rMatrix.m_f11 < 0.99f || rMatrix.m_f22 < 0.99f || rMatrix.m_f33 < 0.99f)
         bTurned = TTRUE;
@@ -775,7 +775,7 @@ TBOOL ACollisionModel::Unk7F080414(ACollisionModelInstance *a_pList, const TVect
     else
         vCenter = a_rcCenter;
     if (bTurned)
-        fn_7F07DE98(vHalfSize, a_rcHalfSize, oInverse);
+        RotateHalfSize(vHalfSize, a_rcHalfSize, oInverse);
     else
         vHalfSize = a_rcHalfSize;
 
@@ -1058,7 +1058,7 @@ TModelCollisionData *ACollisionModel::GetCollisionData()
     return &m_pModel->m_pCollisionMeshes[m_iMesh];
 }
 
-TVector4 ACollisionModel::Unk7F081620(ACollisionModelInstance *a_pList)
+TVector4 ACollisionModel::GetWorldCenter(ACollisionModelInstance *a_pList)
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -1069,7 +1069,7 @@ TVector4 ACollisionModel::Unk7F081620(ACollisionModelInstance *a_pList)
     return vCenter;
 }
 
-TVector4 ACollisionModel::Unk7F0816D4(ACollisionModelInstance *a_pList)
+TVector4 ACollisionModel::GetWorldHalfSize(ACollisionModelInstance *a_pList)
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -1077,7 +1077,7 @@ TVector4 ACollisionModel::Unk7F0816D4(ACollisionModelInstance *a_pList)
     const Opcode::CollisionAABB &rBox = m_pTree->GetRootBox();
     TVector4 vHalfSize(rBox.mExtents.x, rBox.mExtents.y, rBox.mExtents.z);
     TVector4 vTurned;
-    fn_7F07DE98(vTurned, vHalfSize, oMatrix);
+    RotateHalfSize(vTurned, vHalfSize, oMatrix);
     return vTurned;
 }
 

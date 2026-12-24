@@ -96,8 +96,8 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     void UpdatePanels();
     // The anchors in a panel, and of the panel.
-    TINT Unk7F0781AC(TINT a_iPanel);
-    TINT Unk7F0781C0(TINT a_iPanel);
+    TINT GetContentAnchor(TINT a_iPanel);
+    TINT GetPanelAnchor(TINT a_iPanel);
     TUnk7F0676F4 GetFaceScaling();
     void Unk7F0782AC();
     const TCHAR *GetBackPicture();

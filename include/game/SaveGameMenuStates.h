@@ -21,10 +21,10 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void Unk7F058090(TINT a_iResult);
-    void Unk7F05810C();
+    void OnResult(TINT a_iResult);
+    void FreeSaveFile();
     void SetState(TINT a_iState);
-    void Unk7F0581CC();
+    void CopyGameToSlot();
 
     TINT m_iState;         // 0x15CC
     TUnk7F0A7C60 *m_pFile; // 0x15D0
@@ -41,7 +41,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void Unk7F057360(TINT a_iSlot);
+    void PickSlot(TINT a_iSlot);
     void SetFile(TUnk7F0A7C60 *a_pFile);
 
     TUINT8 m_aUnk15CC[0x600]; // 0x15CC
@@ -78,7 +78,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void Unk7F0579BC();
+    void CopyGameToSlot();
     void SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot);
 
     TUnk7F0A7C60 *m_pFile; // 0x15CC
@@ -111,7 +111,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void Unk7F056338();
+    void FreeSaveFile();
     void SetFile(TUnk7F0A7C60 *a_pFile);
 
     TUnk7F0A7C60 *m_pFile; // 0x15CC
@@ -129,8 +129,8 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void Unk7F0569BC();
-    void Unk7F056AB0();
+    void StartNewGame();
+    void FreeSaveFile();
     void SetFile(TUnk7F0A7C60 *a_pFile);
 
     TUnk7F0A7C60 *m_pFile; // 0x15CC
@@ -150,8 +150,8 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void Unk7F059098();
-    void Unk7F059228(TBOOL a_bResult);
+    void FreeSaveFile();
+    void OnLoadResult(TBOOL a_bResult);
 
     TINT m_iState;         // 0x15CC
     TUnk7F0A7C60 *m_pFile; // 0x15D0
@@ -169,8 +169,8 @@ public:
     virtual void OnRemoval();
 
     void SetFile(TUnk7F0A7C60 *a_pFile);
-    void Unk7F05895C(TINT a_iSlot);
-    void Unk7F058A40();
+    void LoadSlot(TINT a_iSlot);
+    void FreeSaveFile();
 
     TUINT8 m_aUnk15CC[0x600]; // 0x15CC
     TUnk7F0A7C60 *m_pFile; // 0x1BCC

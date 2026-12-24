@@ -69,7 +69,7 @@ void AEntityFramework::Startup()
     new AEnemyManager();
     AAIMoveProbe::Init();
     AAIJumpTrajectory::Init();
-    fn_7F0CB9B4();
+    InitialiseTriggerNodes();
     Unk7F11FED8();
     Unk7F12D188();
     Unk7F136094();
@@ -79,7 +79,7 @@ void AEntityFramework::Startup()
     new AGndMotorManager();
     new APlatformManager();
     lbl_801355B0->LoadCounts();
-    lbl_801355B0->Unk7F13B9BC();
+    lbl_801355B0->LoadDemolitionCounts();
     new TUnk7F077878();
     new TUnk7F013714();
     new TUnk80135250();
@@ -93,13 +93,13 @@ void AEntityFramework::Shutdown()
     delete TUnk7F013714::ms_pSingleton;
     delete lbl_8013524C;
     lbl_801355B0->SaveCounts(TNULL);
-    lbl_801355B0->Unk7F13B9EC(TNULL);
+    lbl_801355B0->SaveDemolitionCounts(TNULL);
     delete AProjectileManager::ms_pSingleton;
     AAIJumpTrajectory::Destroy();
     AAIMoveProbe::Destroy();
     AAIWaypoint::sm_FreeList.DeleteAll();
     delete AEnemyManager::ms_pSingleton;
-    fn_7F0CBA3C();
+    DestroyTriggerNodes();
     Unk7F11FF30();
     Unk7F12D1E0();
     Unk7F1360FC();

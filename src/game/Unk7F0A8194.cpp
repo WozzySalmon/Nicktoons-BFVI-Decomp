@@ -13,7 +13,7 @@
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 
-void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
+void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 
 TDEFINE_CLASS_NORUNTIME(SaveLoad, AGameState, 0x10000, 1);
 
@@ -28,12 +28,12 @@ SaveLoad::SaveLoad()
 void SaveLoad::OnActivate()
 {
     m_iUnk2C = lbl_80135764;
-    Unk7F18C6E4(0x40);
+    SetRenderMask(0x40);
     AGameState::OnActivate();
 }
 
 void SaveLoad::OnDeactivate()
 {
-    Unk7F18C6E4(m_iUnk2C);
+    SetRenderMask(m_iUnk2C);
     AGameState::OnDeactivate();
 }

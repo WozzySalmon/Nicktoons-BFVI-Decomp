@@ -40,7 +40,7 @@ public:
     TBOOL Load();
     TBOOL LoadModel(const TCHAR *a_szModel);
     // Lets go of all of them.
-    void Unk7F006C50();
+    void ReleaseAll();
     // Whether it is still loading.
     TBOOL IsLoading(TFLOAT a_fDeltaTime);
 
@@ -66,7 +66,7 @@ private:
 };
 
 // Whether a file belongs to a character that the player can be.
-TBOOL Unk7F007474(const TCHAR *a_szFile);
+TBOOL IsPlayerFile(const TCHAR *a_szFile);
 
 extern TUnk80135084 *lbl_80135084 __asm__("lbl_80135084");
 extern TUnk80135084 *lbl_80135088 __asm__("lbl_80135088");

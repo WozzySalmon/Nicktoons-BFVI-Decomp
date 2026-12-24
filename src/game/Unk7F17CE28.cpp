@@ -64,10 +64,10 @@ TModelCollisionData::TModelCollisionData()
 
 TModelCollisionData::~TModelCollisionData()
 {
-    Unk7F17CEF4();
+    Free();
 }
 
-void TModelCollisionData::Unk7F17CEF4()
+void TModelCollisionData::Free()
 {
     if (m_pVertices)
         TFree(m_pVertices);

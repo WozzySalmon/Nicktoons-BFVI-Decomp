@@ -61,16 +61,16 @@ APropVolume::~APropVolume() {}
 void APropVolume::ProcessParams(AEntityParams *a_pProps)
 {
     AInvisibleEntity::ProcessParams(a_pProps);
-    a_pProps->Unk7F0C8EF8(&m_iUnkA0, "SwitchBlockOnTriggered");
-    a_pProps->Unk7F0C8EF8(&m_iUnkA4, "SwitchAttackOnTriggered");
-    a_pProps->Unk7F0C8EF8(&m_iUnkA8, "Block");
-    a_pProps->Unk7F0C8EF8(&m_iUnkAC, "Attack");
+    a_pProps->GetBoolValue(&m_iUnkA0, "SwitchBlockOnTriggered");
+    a_pProps->GetBoolValue(&m_iUnkA4, "SwitchAttackOnTriggered");
+    a_pProps->GetBoolValue(&m_iUnkA8, "Block");
+    a_pProps->GetBoolValue(&m_iUnkAC, "Attack");
     if (m_iUnkA8 == 1 || m_iUnkAC == 1) {
         GetCollisionObject()->m_iUnk8C = -1;
     }
     a_pProps->GetValue(&m_iUnkB0, "Damage");
     a_pProps->GetValue(&m_iUnkB4, "Recoil");
-    a_pProps->Unk7F0C8EF8(&m_iUnkB8, "AffectEnemies");
+    a_pProps->GetBoolValue(&m_iUnkB8, "AffectEnemies");
 }
 
 TVector4 APropVolume::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)

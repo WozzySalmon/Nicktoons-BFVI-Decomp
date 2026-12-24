@@ -84,7 +84,7 @@ const TCHAR *AAIHint::GetAnimation() const
     return m_strAnimation.m_pBuffer;
 }
 
-void AAIHint::Unk7F1460D4()
+void AAIHint::ClearHash()
 {
     fn_7F0C2134(this, 0);
 }

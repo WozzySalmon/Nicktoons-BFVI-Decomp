@@ -60,7 +60,7 @@ public:
     TBOOL IsInViewCone(const TVector4 &a_rcCenter, TFLOAT a_fRadius, TFLOAT a_fLength);
     void SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes);
     // Starts a shake.
-    void Unk7F0296C0(TINT a_iMode, TFLOAT a_fStart, TFLOAT a_fDuration);
+    void AddShake(TINT a_iMode, TFLOAT a_fStart, TFLOAT a_fDuration);
     // Moves the shake matrix by all shakes together.
     void UpdateShake();
 

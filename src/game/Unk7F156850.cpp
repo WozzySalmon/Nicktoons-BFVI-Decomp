@@ -35,7 +35,7 @@ void AProjectileCoconutNuke::Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
     ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fRadius;
     m_pModel->m_uiUnk5C |= 1;
     m_pModel->Update(0.1f);
-    m_pModel->Unk7F0268FC(m_vPosition);
+    m_pModel->SetPosition(m_vPosition);
 }
 
 void AProjectileCoconutNuke::Deactivate(TBOOL a_bExplode)
@@ -47,7 +47,7 @@ void AProjectileCoconutNuke::Deactivate(TBOOL a_bExplode)
 void AProjectileCoconutNuke::Tick(TFLOAT a_fDeltaTime)
 {
     AGenericProjectile::Tick(a_fDeltaTime);
-    m_pModel->Unk7F0268FC(m_vPosition);
+    m_pModel->SetPosition(m_vPosition);
 }
 
 void AProjectileCoconutNuke::OnHitWorld(TUnk7F15C448Result *a_pHit)

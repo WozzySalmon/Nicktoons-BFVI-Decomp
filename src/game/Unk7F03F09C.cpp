@@ -112,12 +112,12 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
 
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
             lbl_8013552C->Tick(a_fDeltaTime, 0);
-            TUnk8013558C::ms_pSingleton->Unk7F10E558(a_fDeltaTime);
+            TUnk8013558C::ms_pSingleton->Update(a_fDeltaTime);
             TSingleton<AProjectileManager>::ms_pSingleton->Tick(a_fDeltaTime);
             AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
-            lbl_8013530C->Unk7F090230(a_fDeltaTime);
+            lbl_8013530C->Update(a_fDeltaTime);
             APickupManager::ms_pSingleton->Update(a_fDeltaTime);
-            lbl_801355BC->Unk7F14500C(a_fDeltaTime);
+            lbl_801355BC->UpdateNextLight(a_fDeltaTime);
             AGndMotorManager::ms_pSingleton->Update(a_fDeltaTime);
             AJobQueue::ms_Instance->Update(a_fDeltaTime);
             lbl_801350EC->Update();
@@ -188,17 +188,17 @@ void AInGameState::OnRemoval()
     TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
     delete lbl_80135248;
     lbl_801350EC->Enable(TFALSE, TTRUE);
-    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+    TUnk801350BC::ms_pSingleton->StopAll();
     ASimpleVOManager::ms_pSingleton->Stop();
     UnloadLevelSounds();
     delete AGndMotorManager::ms_pSingleton;
     TParticleSystem::s_pSingleton->StopAllParticles();
     AEnemyManager::ms_pSingleton->DestroyPools();
     lbl_8013552C->DestroyAllEntities();
-    lbl_80135134->Unk7F029E38();
+    lbl_80135134->Unload();
     TSingleton<AProjectileManager>::ms_pSingleton->DeletePools();
-    lbl_8013530C->Unk7F090254();
-    lbl_80135084->Unk7F006C50();
+    lbl_8013530C->DestroyEffects();
+    lbl_80135084->ReleaseAll();
     delete lbl_80135084;
     if (lbl_8013508C) {
         lbl_8013508C->Unload();
@@ -238,7 +238,7 @@ void AInGameState::OnRemoval()
     } else if (!pGame->DoLastEvent()) {
         m_bToMainMenu = TTRUE;
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
-        pState->Unk7F050CE4(0);
+        pState->Enter(0);
     }
 
     if (m_bEnd && !m_bToMainMenu && !TUnk7F0AF39C::ms_pSingleton->m_bUnk1C) {
@@ -265,7 +265,7 @@ void AInGameState::OnActivate()
     AGameState::OnActivate();
     TUnk7F033410 *pLight = TUnk7F033410::ms_pSingleton;
     ARenderer::ms_pSingleton->SetBackgroundColour(TMath::Round(pLight->m_pMain->m_pBackground[0] * 255.0f), TMath::Round(pLight->m_pMain->m_pBackground[1] * 255.0f), TMath::Round(pLight->m_pMain->m_pBackground[2] * 255.0f));
-    TUnk8013558C::ms_pSingleton->Unk7F10EC9C();
+    TUnk8013558C::ms_pSingleton->MarkButtonsUsed();
     ARenderer::ms_pSingleton->m_oAmbientColour = *(ARenderer::Colour *)pLight->m_pMain->m_pColour;
 }
 

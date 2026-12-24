@@ -28,8 +28,8 @@
 extern T2GlobalAllocator lbl_80136388;
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
-void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
-TINT Unk7F0A8180(TINT a_iIndex1, TINT a_iIndex2);
+void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
+TINT MakeMask(TINT a_iIndex1, TINT a_iIndex2);
 
 static inline TBOOL IsCreated(void *a_pObject) { return a_pObject != TNULL; }
 
@@ -66,7 +66,7 @@ void AMovieState::OnActivate()
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     m_iOldMode = pInput->m_iUnk134;
     m_iOldGroups = lbl_80135764;
-    Unk7F18C6E4(16);
+    SetRenderMask(16);
     TFLOAT fWidth, fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
@@ -90,13 +90,13 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             && (!IsCreated(lbl_801352EC) || !lbl_801352EC->IsUnkC45C() || (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()))) {
             m_oText.RemoveSelf();
             g_oTheApp.SetRenderWorld(TFALSE);
-            TUnk801350BC::ms_pSingleton->Unk7F0128FC();
+            TUnk801350BC::ms_pSingleton->PauseNow();
             PlayMovie(0);
         } else {
             if (m_bShowBackground == TTRUE) {
                 TUnk7F05023C *pBackground = TSingleton<TUnk7F05023C>::ms_pSingleton;
-                pBackground->Unk7F0510CC(1);
-                pBackground->Unk7F050EAC();
+                pBackground->SetType(1);
+                pBackground->Show();
                 m_bShowBackground = TFALSE;
             }
             AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
@@ -130,7 +130,7 @@ void AMovieState::PlayMovie(TINT a_iFlags)
 {
     ((ALocaleManager *)T2Locale::ms_pSingleton)->GetMovieLanguage();
     TString8 strName(m_aMovies.At(m_iMovie));
-    m_pSubtitles = ASubtitleManager::ms_pSingleton->Start(strName, Unk7F0A8180(0, 1), -1.0f, 0);
+    m_pSubtitles = ASubtitleManager::ms_pSingleton->Start(strName, MakeMask(0, 1), -1.0f, 0);
     if (m_bOfLanguage == TTRUE) {
         strName.Concat("_", -1);
         strName.Concat(((ALocaleManager *)T2Locale::ms_pSingleton)->GetLanguageName(), -1);
@@ -165,15 +165,15 @@ void AMovieState::OnDeactivate()
         ASubtitleManager::ms_pSingleton->m_bPaused = 1;
     }
     AInputManager2::ms_pSingleton->SetContext(m_iOldMode);
-    Unk7F18C6E4(m_iOldGroups);
+    SetRenderMask(m_iOldGroups);
     g_oTheApp.SetRenderWorld(TTRUE);
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050E54();
+    TSingleton<TUnk7F05023C>::ms_pSingleton->Hide();
     m_oText.RemoveSelf();
 }
 
 void AMovieState::OnRemoval()
 {
-    TUnk801350BC::ms_pSingleton->Unk7F0121C8(TFALSE, 1.0f, 0);
+    TUnk801350BC::ms_pSingleton->QueuePause(TFALSE, 1.0f, 0);
     TUnk7F086C1C *pGame = lbl_801352C8;
     TString8 strName(m_aMovies[0]);
     if (strName.Find("Hub", 0) != -1 && AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
@@ -185,7 +185,7 @@ void AMovieState::OnRemoval()
     if (m_bCredits == TTRUE) {
         ACreditsMenuState *pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
         pState->m_bEndOfGame = TTRUE;
-        pState->Unk7F050CE4(4);
+        pState->Enter(4);
     } else if (m_iUnk480 == TTRUE) {
         pGame->ShowEndLevelSave();
         g_oTheApp.SetPaused(TFALSE);

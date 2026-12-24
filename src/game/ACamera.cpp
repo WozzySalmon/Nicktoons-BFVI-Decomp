@@ -169,7 +169,7 @@ TBOOL ACamera::IsPointInsideFrustum(const TVector4 &a_rcPoint)
     return TTRUE;
 }
 
-void ACamera::Unk7F0296C0(TINT a_iMode, TFLOAT a_fStart, TFLOAT a_fDuration)
+void ACamera::AddShake(TINT a_iMode, TFLOAT a_fStart, TFLOAT a_fDuration)
 {
     if (m_iNumShakes < MAX_SHAKES) {
         m_aShakes[m_iNumShakes].Init(TVector4::VEC_ZERO, a_fStart, a_fDuration, 1.8446743e19f, 1.8446743e19f, a_iMode);

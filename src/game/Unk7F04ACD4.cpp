@@ -60,7 +60,7 @@ TBOOL AEndLevelMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iState == STATE_Loading) {
         if (AAssetStreaming::ms_pSingleton->HasActiveJobs())
             return AGameState::OnUpdate(a_fDeltaTime);
-        Unk7F04AF44();
+        PlayEndLevelMusic();
         CreatePickups();
         m_iState = STATE_Pickups;
     }
@@ -89,11 +89,11 @@ void AEndLevelMenuState::OnInsertion()
     AGameState::OnInsertion();
 }
 
-void AEndLevelMenuState::Unk7F04AF44()
+void AEndLevelMenuState::PlayEndLevelMusic()
 {
     if (TUnk801350BC::ms_pSingleton->m_iUnk08 != 0x1D) {
-        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
-        TUnk801350BC::ms_pSingleton->Unk7F011FA0(0x1D, 1.0f, 30.0f);
+        TUnk801350BC::ms_pSingleton->StopAll();
+        TUnk801350BC::ms_pSingleton->QueuePlay(0x1D, 1.0f, 30.0f);
     }
 }
 
@@ -127,7 +127,7 @@ void AEndLevelMenuState::CreatePickups()
     TINT iTotal1 = 0;
     TINT iTotal2 = 0;
     m_pFace1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->Unk7F10E2B8(0)->m_iUnk14]), TTRUE);
+    m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_iUnk14]), TTRUE);
     m_pFace1->SetAnchors(4, 4);
     m_pName1 = new (g_apPoolBlocks[0]) TUnk7F071B74();
     m_pName1->ShowText(T2Locale::ms_pSingleton->GetString(0x52), TTRUE);
@@ -152,7 +152,7 @@ void AEndLevelMenuState::CreatePickups()
 
     m_pFace2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1)
-        m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->Unk7F10E2B8(1)->m_iUnk14]), TTRUE);
+        m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_iUnk14]), TTRUE);
     m_pFace2->SetAnchors(4, 4);
     m_pName2 = new (g_apPoolBlocks[0]) TUnk7F071B74();
     m_pName2->ShowText(T2Locale::ms_pSingleton->GetString(0x53), TTRUE);
@@ -443,7 +443,7 @@ void AEndLevelMenuState::RemoveFinds()
 
 void AEndLevelMenuState::OnRemoval()
 {
-    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+    TUnk801350BC::ms_pSingleton->StopAll();
 
     if (m_iState == STATE_Pickups)
         RemovePickups();
@@ -465,7 +465,7 @@ void AEndLevelMenuState::OnRemoval()
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
     } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 0) {
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
-        pState->Unk7F050CE4(0);
+        pState->Enter(0);
     }
 
     lbl_801351E8->Unk7F050D14(0, 2);
@@ -475,15 +475,15 @@ void AEndLevelMenuState::OnRemoval()
 
 void AEndLevelMenuState::OnActivate()
 {
-    lbl_801351E8->Unk7F051010(0x3B);
-    lbl_801351E8->Unk7F050EAC();
+    lbl_801351E8->ShowForState(0x3B);
+    lbl_801351E8->Show();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
 }
 
 void AEndLevelMenuState::OnDeactivate()
 {
     m_oRoot.RemoveSelf();
-    lbl_801351E8->Unk7F050E54();
+    lbl_801351E8->Hide();
 }
 
 void AEndLevelMenuState::Unk7F04C818()

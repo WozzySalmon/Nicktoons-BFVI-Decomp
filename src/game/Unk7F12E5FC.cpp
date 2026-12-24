@@ -75,9 +75,9 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
             m_iUnk60 = 0;
             SetState(STATE_Worn);
             ACrustyArmoured *pOwner = m_pOwner;
-            m_fExplosionRadius = pOwner->Unk7F0E5570();
-            m_iExplosionDamage = pOwner->Unk7F0E5550();
-            m_iExplosionRecoil = pOwner->Unk7F0E5560();
+            m_fExplosionRadius = pOwner->GetShellRadius();
+            m_iExplosionDamage = pOwner->GetShellDamage();
+            m_iExplosionRecoil = pOwner->GetShellRecoil();
         }
         GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
         SetVisible(TTRUE);

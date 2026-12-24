@@ -111,20 +111,20 @@ public:
     virtual AEntityStateComponent *GetStateComponent() { return m_pState; }
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual void PreRenderUpdate();
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("Unk7F0F6408__14ASavageCabbageRC8TVector4");
+    virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
     virtual TINT IsTargetable() { return TTRUE; }
-    virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F5354__14ASavageCabbagei");
+    virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
 
     // A tentacle died: the leaves open further.
-    void OpenLeaves() __asm__("Unk7F0F369C__14ASavageCabbage");
+    void OpenLeaves();
     // A ball hit a player: the tentacles take them.
     void Catch(APlayerEntity *a_pPlayer);
 
 private:
-    void UpdateTentacles() __asm__("Unk7F0F3538__14ASavageCabbage");
-    TINT GetNumDeadTentacles() __asm__("Unk7F0F35A0__14ASavageCabbage");
+    void UpdateTentacles();
+    TINT GetNumDeadTentacles();
     // The index of a living tentacle that isn't a_iExcept, or -1.
     TINT GetRandomTentacle(TINT a_iExcept);
     TBOOL CanGrab();

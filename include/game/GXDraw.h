@@ -45,7 +45,7 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
     pRegisters->m_oFIFO.m_fValue = a_fT;
 }
 
-void fn_7F1855A4(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F1855A4");
+void ConvertMatrixToGX(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) ;
 void fn_8003EB54(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003EB54");
 void fn_8003EBF4(TINT a_iUnk) __asm__("fn_8003EBF4");
 void fn_8003BAF4(TINT a_iUnk) __asm__("fn_8003BAF4");

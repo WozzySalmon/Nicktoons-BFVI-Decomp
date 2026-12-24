@@ -59,7 +59,7 @@ public:
     virtual void fn_7F0C29A0() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void fn_7F0C29AC() __asm__("IsTargetable__11ABaseEntity");
     virtual void fn_7F0C29B4() __asm__("GetTargettingPriority__11ABaseEntity");
-    virtual TBOOL fn_7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual TBOOL DoLevelEvent() __asm__("DoLevelEvent__11ABaseEntity");
     virtual TFLOAT OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
 

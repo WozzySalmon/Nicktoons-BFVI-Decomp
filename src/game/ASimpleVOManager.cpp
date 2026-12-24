@@ -13,7 +13,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TThread.h"
 
-TINT Unk7F0A8174(TINT a_iIndex);
+TINT MakeMask(TINT a_iIndex);
 
 // FMOD's functions (their names are unknown).
 extern "C" {
@@ -69,7 +69,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             m_iState = STATE_PLAYING;
             StopSubtitle();
             if (!lbl_80135248->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
-                m_pUnk18 = ASubtitleManager::ms_pSingleton->Start(m_szText, Unk7F0A8174(0), -1.0f, 0);
+                m_pUnk18 = ASubtitleManager::ms_pSingleton->Start(m_szText, MakeMask(0), -1.0f, 0);
         }
         break;
     case STATE_PLAYING:

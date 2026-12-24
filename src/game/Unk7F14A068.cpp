@@ -51,7 +51,7 @@ TUnk7F14A068::~TUnk7F14A068()
 {
 }
 
-void TUnk7F14A068::Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
+void TUnk7F14A068::StartSearch(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
                                ABaseEntity *a_pEntity)
 {
     m_oNodes.Clear();
@@ -72,14 +72,14 @@ void TUnk7F14A068::Unk7F14A0F8(const TVector4 &a_rcPosition, TINT a_iMaxNodes, T
     m_itCandidate = m_oNodes.Begin();
 }
 
-void TUnk7F14A068::Unk7F14A220()
+void TUnk7F14A068::EndSearch()
 {
     m_bActive = TFALSE;
     if (s_pActiveSearch == this)
         s_pActiveSearch = TNULL;
 }
 
-TBOOL TUnk7F14A068::Unk7F14A23C()
+TBOOL TUnk7F14A068::UpdateSearch()
 {
     if (s_pActiveSearch == TNULL)
         s_pActiveSearch = this;
@@ -88,7 +88,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
 
     if (m_pPlayerNode == TNULL) {
         m_bFound = TFALSE;
-        Unk7F14A220();
+        EndSearch();
         return TFALSE;
     }
 
@@ -156,7 +156,7 @@ TBOOL TUnk7F14A068::Unk7F14A23C()
         m_vPosition = m_pBestNode->m_vPosition;
         m_bFound = TTRUE;
     }
-    Unk7F14A220();
+    EndSearch();
     return TFALSE;
 }
 
@@ -178,12 +178,12 @@ TINT fn_7F14A768(ABaseEntity *a_pEntity)
     TFLOAT fFarthest = 0.0f;
     for (TINT i = 0; i < 4; i++)
         fFarthest = TMath::Max(pCamera->m_aViewPlanes[i].GetDistance(a_pEntity->GetPosition()), fFarthest);
-    if (fFarthest > pBehaviour->Unk7F16609C())
-        return pBehaviour->Unk7F165FE4() ? 1 : 2;
+    if (fFarthest > pBehaviour->GetTeleportViewDistance())
+        return pBehaviour->StartTeleportSearch() ? 1 : 2;
     return 0;
 }
 
-TFLOAT fn_7F14A924(const TVector4 &a_rcPosition)
+TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition)
 {
     ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     TFLOAT fHalfFOV = pCamera->m_oMatrix.m_fFOV * 0.5f;

@@ -22,7 +22,7 @@
 #include "game/TUnk801350BC.h"
 #include "game/AGUIManager.h"
 
-void Unk7F18C6E4(TINT a_iValue) __asm__("fn_7F18C6E4");
+void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
 TDEFINE_CLASS(ATrophyViewerState, AGameState, 0x10000, 4);
@@ -38,7 +38,7 @@ ATrophyViewerState::ATrophyViewerState()
     m_aPages[2].m_bCanPlay = TFALSE;
     m_aPages[3].m_iTitle = 0x14D;
     m_aPages[3].m_bCanPlay = TFALSE;
-    TUnk801350BC::ms_pSingleton->Unk7F0126E8(TFALSE, -1);
+    TUnk801350BC::ms_pSingleton->SavePosition(TFALSE, -1);
 }
 
 ATrophyViewerState::~ATrophyViewerState()
@@ -50,15 +50,15 @@ ATrophyViewerState::~ATrophyViewerState()
 void ATrophyViewerState::OnInsertion()
 {
     TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
-    pMusic->Unk7F0128C0();
-    pMusic->Unk7F011FA0(0x1D, 1.0f, 30.0f);
+    pMusic->StopAll();
+    pMusic->QueuePlay(0x1D, 1.0f, 30.0f);
     AInputManager2::ms_pSingleton->SetContext(0);
     m_oInput.AddMapping(0, TFALSE, -1.0f);
     m_oInput.AddMapping(8, TFALSE, -1.0f);
     m_oInput.AddMapping(9, TFALSE, -1.0f);
     TINT iGroups = lbl_80135764 & ~1;
     iGroups &= ~8;
-    Unk7F18C6E4(iGroups);
+    SetRenderMask(iGroups);
     TFLOAT fScreenWidth, fScreenHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
 
@@ -187,8 +187,8 @@ void ATrophyViewerState::OnInsertion()
 
 void ATrophyViewerState::OnActivate()
 {
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F051010(0x34);
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050EAC();
+    TSingleton<TUnk7F05023C>::ms_pSingleton->ShowForState(0x34);
+    TSingleton<TUnk7F05023C>::ms_pSingleton->Show();
     m_oInput.ResetJustDown();
     m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
@@ -197,7 +197,7 @@ void ATrophyViewerState::OnActivate()
 
 void ATrophyViewerState::OnDeactivate()
 {
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Unk7F050E54();
+    TSingleton<TUnk7F05023C>::ms_pSingleton->Hide();
     m_aPages[m_iPage].m_pElement->SetVisible(TFALSE);
     m_oRoot.RemoveSelf();
     AGameState::OnDeactivate();
@@ -261,8 +261,8 @@ TBOOL ATrophyViewerState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ATrophyViewerState::OnRemoval()
 {
-    TUnk801350BC::ms_pSingleton->Unk7F0128C0();
-    TUnk801350BC::ms_pSingleton->Unk7F01276C(5.0f);
+    TUnk801350BC::ms_pSingleton->StopAll();
+    TUnk801350BC::ms_pSingleton->ResumeSaved(5.0f);
 
     for (TINT i = 0; i < 4; i++) {
         T2GUIElement *p = m_aPages[i].m_pElement;
@@ -332,7 +332,7 @@ void ATrophyViewerState::OnRemoval()
     }
 
     g_oTheApp.SetPaused(TFALSE);
-    Unk7F18C6E4(lbl_80135764 | 9);
+    SetRenderMask(lbl_80135764 | 9);
     AInputManager2::ms_pSingleton->m_oUnk138 = AInputDeviceHandle();
     AGameState::OnRemoval();
 }

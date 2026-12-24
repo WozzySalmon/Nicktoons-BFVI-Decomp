@@ -19,30 +19,30 @@ public:
     enum {
         FLAG_ORIENTED = 1,     // the box is turned by m_oMatrix
         FLAG_UNK2 = 2,
-        FLAG_BOUNDS_DIRTY = 4, // Unk7F085BBC works out m_vBounds
+        FLAG_BOUNDS_DIRTY = 4, // UpdateBounds works out m_vBounds
     };
 
     ACollisionObject(TObject *a_pOwner, TINT a_iType, TINT a_iFlags);
     virtual ~ACollisionObject();
 
     // A moving box.
-    TBOOL Unk7F0828A4(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+    TBOOL CollideSweptAABB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                       TFLOAT &a_rfDistance, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
-                      ACollisionFunctor *a_pFunctor) __asm__("fn_7F0828A4");
+                      ACollisionFunctor *a_pFunctor) ;
     // A ray; the last argument is for the meshes.
-    TBOOL Unk7F082B14(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
-        __asm__("fn_7F082B14");
-    TBOOL Unk7F082BC4(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                      TUnk7F081930Items *a_pHits, TINT a_iUnk) __asm__("fn_7F082BC4");
+    TBOOL CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
+        ;
+    TBOOL CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
+                      TUnk7F081930Items *a_pHits, TINT a_iUnk) ;
     // A moving sphere.
-    TBOOL Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
-                      TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask) __asm__("fn_7F083978");
+    TBOOL CollideSweptSphere(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
+                      TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask) ;
     // A sphere (radius in w).
-    TBOOL Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083B64");
+    TBOOL CollideSphere(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) ;
     // A box, with the list of what it touches.
-    void Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
-        __asm__("fn_7F083C38");
-    TBOOL Unk7F083D00(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) __asm__("fn_7F083D00");
+    void CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
+        ;
+    TBOOL CollideAABB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) ;
     const TVector4 &GetCenter() const TSTRIPPED;
     const TVector4 &GetHalfSize() const TSTRIPPED;
     TBOOL IsOriented() const TSTRIPPED;
@@ -63,22 +63,22 @@ public:
     void SetModelInstance(ACollisionModelInstance *a_pInstance) TSTRIPPED;
     void SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax) TSTRIPPED;
     void Unk7F085B8C();
-    void Unk7F085BA8(TFLOAT a_fValue);
-    void Unk7F085BBC() __asm__("fn_7F085BBC");
+    void SetRadius(TFLOAT a_fValue);
+    void UpdateBounds() ;
 
-    static TBOOL Unk7F082CC0(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+    static TBOOL SweptSphereVsAABB(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                              TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
-                             TVector4 a_vBoxHalf) __asm__("fn_7F082CC0");
+                             TVector4 a_vBoxHalf) ;
     static TBOOL SphereIntersectsAABB(const TVector4 &a_rcSphere, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize);
-    static TBOOL Unk7F083DC0(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
+    static TBOOL RayVsOBB(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
                              const TMatrix44 &a_rcMatrix, TVector4 a_vHalfSize, TFLOAT &a_rfDistance)
-        __asm__("fn_7F083DC0");
-    static TBOOL Unk7F083EA8(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+        ;
+    static TBOOL SweptSphereVsOBB(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                              TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
-                             const TMatrix44 &a_rcMatrix, const TVector4 &a_rcBoxHalf) __asm__("fn_7F083EA8");
-    static TBOOL Unk7F0852FC(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
+                             const TMatrix44 &a_rcMatrix, const TVector4 &a_rcBoxHalf) ;
+    static TBOOL SweptAABBVsOBB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                              TFLOAT &a_rfDistance, TVector4 &a_rvNormal, const TVector4 &a_rcBoxCenter, const TMatrix44 &a_rcMatrix,
-                             const TVector4 &a_rcBoxHalf, ACollisionFunctor *a_pFunctor) __asm__("fn_7F0852FC");
+                             const TVector4 &a_rcBoxHalf, ACollisionFunctor *a_pFunctor) ;
 
     // The object is allocated with 0xD0 bytes, so something in it is aligned
     // to 16.
@@ -127,7 +127,7 @@ inline const TVector4 &ACollisionObject::GetBounds()
 {
     if (IsOriented()) {
         if (m_uiFlags80 & FLAG_BOUNDS_DIRTY)
-            Unk7F085BBC();
+            UpdateBounds();
         return m_vBounds;
     }
     return m_vHalfSize;

@@ -50,7 +50,7 @@ void APropQuicksand::Tick(TFLOAT a_fDeltaTime)
 }
 
 // If a_pEntity is well inside the box, the sand goes solid for a while.
-TINT APropQuicksand::Unk7F1268FC(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
+TINT APropQuicksand::TryTrap(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
 {
     const TVector4 &rSize = m_oVec50;
     const TVector4 &rOther = a_pEntity->m_oVec50;
@@ -82,15 +82,15 @@ void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacke
         return;
     TClass *pSandClass = &ASandMonster::ms_oClass;
     if (pEntity->GetClass()->IsA(pSandClass)) {
-        TFLOAT fScale = ((ASandMonster *)pEntity)->Unk7F0D7D38();
-        if (Unk7F1268FC(pEntity, fScale) == 1) {
+        TFLOAT fScale = ((ASandMonster *)pEntity)->GetQuicksandScale();
+        if (TryTrap(pEntity, fScale) == 1) {
             ((ASandMonster *)pEntity)->Unk7F0D8BD4();
         }
     } else {
         TClass *pRockClass = &ARockMonster::ms_oClass;
         if (pEntity->GetClass()->IsA(pRockClass)) {
-            TFLOAT fScale = ((ARockMonster *)pEntity)->Unk7F0DEF90();
-            if (Unk7F1268FC(pEntity, fScale) == 1) {
+            TFLOAT fScale = ((ARockMonster *)pEntity)->GetQuicksandScale();
+            if (TryTrap(pEntity, fScale) == 1) {
                 ((ARockMonster *)pEntity)->Kill();
             }
         }

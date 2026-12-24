@@ -86,11 +86,11 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
-        __asm__("Unk7F0EB68C__14AGreatCarapacePvP15AEntityIOPacket");
+       ;
     virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
-    virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0EA6F0__14AGreatCarapace");
+    virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();
 
@@ -109,12 +109,12 @@ private:
     void HitAttackPosition();
     // Starts the fight again.
     void Reset();
-    TBOOL HasBound() __asm__("Unk7F0EC328__14AGreatCarapace");
-    TBOOL IsPlayingFX() __asm__("Unk7F0EC364__14AGreatCarapace");
+    TBOOL HasBound();
+    TBOOL IsPlayingFX();
     void UpdateBound(TFLOAT a_fDeltaTime);
-    void Release(Bound *a_pBound) __asm__("Unk7F0EC67C__14AGreatCarapacePQ214AGreatCarapace6TStage");
-    Bound *GetFreeBound() __asm__("Unk7F0EC6D0__14AGreatCarapace");
-    TBOOL IsBound(ABaseEntity *a_pEntity) __asm__("Unk7F0EC700__14AGreatCarapacei");
+    void Release(Bound *a_pBound);
+    Bound *GetFreeBound();
+    TBOOL IsBound(ABaseEntity *a_pEntity);
     // Binds or hits what the sand blast reaches.
     void HitSandBlast();
     void Unk7F0ECC64() __asm__("Unk7F0ECC64__14AGreatCarapace");

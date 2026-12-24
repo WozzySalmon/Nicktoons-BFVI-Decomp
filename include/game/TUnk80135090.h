@@ -37,12 +37,12 @@ public:
     virtual ~TUnk80135090();
 
     // The folder with the files.
-    void Unk7F007B9C(const TCHAR *a_szFolder);
+    void ReadFileList(const TCHAR *a_szFolder);
     // Starts loading.
-    TBOOL Unk7F007DF8();
+    TBOOL StartLoading();
     void Unload();
     // Whether it is still loading.
-    TBOOL Unk7F007FEC(TFLOAT a_fDeltaTime);
+    TBOOL UpdateLoading(TFLOAT a_fDeltaTime);
 
 private:
     // A file's name without its folder and its end, in small letters.

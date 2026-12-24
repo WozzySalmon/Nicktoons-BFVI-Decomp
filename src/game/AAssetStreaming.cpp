@@ -77,9 +77,9 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
             if (m_oJobs.IsEmpty()) {
                 TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
                 if (IsCreated(pMusic) && IsCreated(ASimpleVOManager::ms_pSingleton) && m_bMusicHeld == TTRUE) {
-                    pMusic->Unk7F011DE4(TFALSE);
+                    pMusic->HoldQueue(TFALSE);
                     pMusic->Unk7F012938(TFALSE);
-                    pMusic->Unk7F012190(TFALSE, 1.0f);
+                    pMusic->QueuePause(TFALSE, 1.0f);
                     m_bMusicHeld = TFALSE;
                 }
             }
@@ -161,8 +161,8 @@ void AAssetStreaming::HoldMusic()
 {
     TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
     m_bMusicHeld = TTRUE;
-    pMusic->Unk7F012190(TTRUE, 1.0f);
-    pMusic->Unk7F011DE4(TTRUE);
+    pMusic->QueuePause(TTRUE, 1.0f);
+    pMusic->HoldQueue(TTRUE);
     pMusic->Unk7F012938(TTRUE);
 }
 

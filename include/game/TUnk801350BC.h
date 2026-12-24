@@ -48,47 +48,47 @@ struct TUnk801350BCParams {
 // Unite!.
 class TUnk801350BC : public TUnkSingletonBase<TUnk801350BC> {
 public:
-    TUnk801350BC() __asm__("fn_7F011A28");
+    TUnk801350BC() ;
     ~TUnk801350BC();
 
     void Update(TFLOAT a_fDeltaTime);
     // Whether the command still has something to do: pausing the paused music
     // hasn't, nor has resuming music that plays.
-    TBOOL Unk7F011D2C(TUnk801350BCCommand *a_pCommand) __asm__("fn_7F011D2C");
+    TBOOL IsCommandValid(TUnk801350BCCommand *a_pCommand) ;
     // Holds the queue, or lets it go on.
-    void Unk7F011DE4(TBOOL a_bHold) __asm__("fn_7F011DE4");
+    void HoldQueue(TBOOL a_bHold) ;
     // Queues a command (on the second list while the queue is held).
     void QueueCommand(TUnk801350BCCommand *a_pCommand);
     // Deletes every queued command and the current one.
-    void Unk7F011EB8() __asm__("fn_7F011EB8");
+    void ClearQueue() ;
     // Plays a track, with a fade in of a_fUnk1. When it has ended it starts
     // again after a random pause of up to a_fUnk2.
-    void Unk7F011FA0(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F011FA0");
-    void Unk7F01202C(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F01202C");
-    void Unk7F01211C(TFLOAT a_fDuration) __asm__("fn_7F01211C");
-    void Unk7F012190(TBOOL a_bPause, TFLOAT a_fDuration) __asm__("fn_7F012190");
+    void QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2) ;
+    void QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2) ;
+    void QueueFadeOut(TFLOAT a_fDuration) ;
+    void QueuePause(TBOOL a_bPause, TFLOAT a_fDuration) ;
     // Pauses (or resumes) the music with a fade.
-    void Unk7F0121C8(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3) __asm__("fn_7F0121C8");
-    TBOOL Unk7F012320(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_bPause) __asm__("fn_7F012320");
+    void QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3) ;
+    TBOOL CanQueuePause(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_bPause) ;
     TBOOL IsPaused();
     void Stop();
-    void Play(TINT a_iTrack) __asm__("Unk7F01252C__12TUnk801350BCi");
+    void Play(TINT a_iTrack);
     TFLOAT GetGroupVolume();
     void SetVolume(TFLOAT a_fVolume);
     TBOOL IsPlaying();
     void SetPaused(TBOOL a_bPause);
     void PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
     // Keeps which track plays (if a_bOnlyTrack, only if it is a_iTrack).
-    void Unk7F0126E8(TBOOL a_bOnlyTrack, TINT a_iTrack) __asm__("fn_7F0126E8");
-    // Plays the track that Unk7F0126E8 kept.
-    TBOOL Unk7F01276C(TFLOAT a_fValue) __asm__("fn_7F01276C");
+    void SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack) ;
+    // Plays the track that SavePosition kept.
+    TBOOL ResumeSaved(TFLOAT a_fValue) ;
     // Whether the track plays or is about to.
-    TBOOL Unk7F0127EC(TINT a_iTrack) __asm__("fn_7F0127EC");
-    void Unk7F0128C0() __asm__("fn_7F0128C0");
-    void Unk7F0128FC() __asm__("Unk7F0128FC__12TUnk801350BC");
+    TBOOL IsTrackPlaying(TINT a_iTrack) ;
+    void StopAll() ;
+    void PauseNow() __asm__("PauseNow__12TUnk801350BC");
     void Unk7F012938(TINT a_iUnk) __asm__("fn_7F012938");
     // Whether the current command is of this type.
-    TBOOL Unk7F012960(TINT a_iType) __asm__("fn_7F012960");
+    TBOOL IsCurrentCommand(TINT a_iType) ;
 
     static TUnk801350BC *ms_pSingleton __asm__("lbl_801350BC");
 

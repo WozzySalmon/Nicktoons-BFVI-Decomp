@@ -31,23 +31,23 @@ public:
     virtual ~ASavageCabbageLeaves();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void SetVisible(TBOOL a_bVisible);
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("Unk7F0F7C00__20ASavageCabbageLeavesRC8TVector4");
+    virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void PreRenderUpdate();
     virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
-    virtual void SetBBox(TVector4 a_vHalfSize) __asm__("Unk7F0F7CD4__20ASavageCabbageLeavesG8TVector4");
-    virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F8058__20ASavageCabbageLeaves");
+    virtual void SetBBox(TVector4 a_vHalfSize);
+    virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     // Which ring: 0 is the inner one.
-    virtual void CreateRing(TINT a_iRing) __asm__("Unk7F0F7738__20ASavageCabbageLeavesi");
+    virtual void CreateRing(TINT a_iRing);
 
     // The next step of opening.
     void OpenMore();
-    void Close() __asm__("Unk7F0F7ECC__20ASavageCabbageLeaves");
-    void Shake() __asm__("Unk7F0F7EFC__20ASavageCabbageLeaves");
-    void StopShaking() __asm__("Unk7F0F7F20__20ASavageCabbageLeaves");
-    void Munch() __asm__("Unk7F0F7F50__20ASavageCabbageLeaves");
-    void StopMunching() __asm__("Unk7F0F7F74__20ASavageCabbageLeaves");
+    void Close();
+    void Shake();
+    void StopShaking();
+    void Munch();
+    void StopMunching();
 
 private:
     void UpdateState(TFLOAT a_fDeltaTime);

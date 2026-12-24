@@ -52,7 +52,7 @@ void AEndOfGameState::OnRemoval()
 void AEndOfGameState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 TBOOL AEndOfGameState::OnUpdate(TFLOAT a_fDeltaTime)

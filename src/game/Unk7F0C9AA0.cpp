@@ -35,7 +35,7 @@ public:
 };
 
 // The entity's own position when the middle of its box is at a_rcCenter.
-void Unk7F0CA7B4(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVector4 &a_rvPosition);
+void CenterToPosition(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVector4 &a_rvPosition);
 
 static inline TBOOL HasFlag(TINT a_iFlags, TINT a_iFlag)
 {
@@ -54,7 +54,7 @@ TVector4 AMoveHelper::PerformClampedMove(ACharEntity *a_pEntity, const TVector4 
     vDirection = vEnd - vStart;
     TFLOAT fDistance = vDirection.Magnitude();
     if (fDistance <= 0.0f) {
-        Unk7F0CA7B4(a_pEntity, vStart, a_rvPosition);
+        CenterToPosition(a_pEntity, vStart, a_rvPosition);
         return a_rcMove;
     }
     TFLOAT fLeft = fDistance;
@@ -80,7 +80,7 @@ TVector4 AMoveHelper::PerformClampedMove(ACharEntity *a_pEntity, const TVector4 
     TFLOAT fStep;
     if (!ACollisionManager2::GetSingleton()->CollideSweptAABB(vStart, a_pEntity->GetHalfSize(), vDirection, fLeft, vNormal, fStepHeight, fStep,
                                    a_pEntity->GetCollisionObject(), &oFunctor, iFlags, a_pEntity->GetCollisionMask(), 4)) {
-        Unk7F0CA7B4(a_pEntity, vEnd, a_rvPosition);
+        CenterToPosition(a_pEntity, vEnd, a_rvPosition);
         return a_rcMove;
     }
 
@@ -90,18 +90,18 @@ TVector4 AMoveHelper::PerformClampedMove(ACharEntity *a_pEntity, const TVector4 
         vStart.y -= fStep;
         TVector4 vPosition;
         if (SlideMove(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
-            Unk7F0CA7B4(a_pEntity, vPosition, a_rvPosition);
+            CenterToPosition(a_pEntity, vPosition, a_rvPosition);
             return vMove;
         }
     } else {
         TVector4 vPosition;
         if (SlideMove(a_pEntity, vStart, vMove, vPosition, a_pTouched)) {
-            Unk7F0CA7B4(a_pEntity, vPosition, a_rvPosition);
+            CenterToPosition(a_pEntity, vPosition, a_rvPosition);
             return vMove;
         }
     }
 
-    Unk7F0CA7B4(a_pEntity, a_pEntity->GetBasePosition(), a_rvPosition);
+    CenterToPosition(a_pEntity, a_pEntity->GetBasePosition(), a_rvPosition);
     if (a_pTouched) {
         while (a_pTouched->Size() > iNumTouched)
             a_pTouched->PopBack();
@@ -124,7 +124,7 @@ void AMoveHelperTouchList::Add(ACollisionObject *a_pObject, const TVector4 &a_rc
 }
 
 // Inline, but defined after its uses: the compiler writes it out.
-inline void Unk7F0CA7B4(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVector4 &a_rvPosition)
+inline void CenterToPosition(ACharEntity *a_pEntity, const TVector4 &a_rcCenter, TVector4 &a_rvPosition)
 {
     a_rvPosition = a_rcCenter;
     a_rvPosition.y += a_pEntity->GetHalfSize().y;

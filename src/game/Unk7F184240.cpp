@@ -25,7 +25,7 @@ void TUnk7F2B38EC::Unk20()
 }
 
 // Deletes the buffers on the list.
-void TUnk7F2B38EC::Unk7F1842D4()
+void TUnk7F2B38EC::DestroyBuffers()
 {
     TGenericDList::TNode *pNode = lbl_801363A0.Begin();
     while (pNode != lbl_801363A0.End()) {
@@ -35,7 +35,7 @@ void TUnk7F2B38EC::Unk7F1842D4()
     }
 }
 
-void TUnk7F2B38EC::Unk7F2B3968()
+void TUnk7F2B38EC::Clear()
 {
     TUINT8 *p = (TUINT8 *)Unk18();
     TUINT8 *pEnd = p + m_uiSize;
@@ -59,7 +59,7 @@ TUnk7F2B39D4::~TUnk7F2B39D4() { TFree(m_pData); }
 void *TUnk7F2B39D4::Unk08()
 {
     if (m_uiFlags & 1)
-        Unk7F2B3968();
+        Clear();
     m_uiFlags = (m_uiFlags | 0x20000) & ~0x10000;
     return m_pData;
 }
@@ -101,7 +101,7 @@ void *TUnk7F2B3B28::Unk08()
     if ((TINT)m_uiCurrent >= (TINT)m_uiNumBuffers)
         m_uiCurrent = 0;
     if (m_uiFlags & 1)
-        Unk7F2B3968();
+        Clear();
     m_uiFlags = (m_uiFlags | 0x20000) & ~0x10000;
     return m_aBuffers[m_uiCurrent].m_pData;
 }
@@ -137,7 +137,7 @@ TUnk7F2B3DA0::~TUnk7F2B3DA0() { TFree(m_pData); }
 void *TUnk7F2B3DA0::Unk08()
 {
     if (m_uiFlags & 1)
-        Unk7F2B3968();
+        Clear();
     m_uiFlags = (m_uiFlags | 0x20000) & ~0x10000;
     return m_pData;
 }

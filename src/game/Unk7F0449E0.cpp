@@ -14,7 +14,7 @@
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
 
-void fn_7F050AAC(TINT a_iId) __asm__("fn_7F050AAC");
+void EnterParentMenuState(TINT a_iId) __asm__("EnterParentMenuState__Fi");
 
 TClass *ABaseMenuState::GetClass() const { return &ms_oClass; }
 TObject *ABaseMenuState::CreateTObject() { return (TObject *)new ABaseMenuState(); }
@@ -83,36 +83,36 @@ void ABaseMenuState::OnRemoval()
 
 void ABaseMenuState::OnActivate()
 {
-    lbl_801351E8->Unk7F051010(m_iUnk15C8);
-    lbl_801351E8->Unk7F050EAC();
+    lbl_801351E8->ShowForState(m_iUnk15C8);
+    lbl_801351E8->Show();
     lbl_80135098->SetContext(0);
     m_oUnk2C.RemoveSelf();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk2C);
     if (m_iUnk15C4 == 1)
-        Unk7F044EFC(m_iUnk15C0 == 0);
+        ShowButtonPrompts(m_iUnk15C0 == 0);
     AGameState::OnActivate();
 }
 
 void ABaseMenuState::OnDeactivate()
 {
-    lbl_801351E8->Unk7F050E54();
+    lbl_801351E8->Hide();
     m_oUnk2C.RemoveSelf();
     m_oUnk290.Dismiss();
     AGameState::OnDeactivate();
 }
 
-void ABaseMenuState::Unk7F044DEC()
+void ABaseMenuState::GoBack()
 {
     if (m_iUnk15C8 != -1)
-        fn_7F050AAC(m_iUnk15C8);
+        EnterParentMenuState(m_iUnk15C8);
 }
 
-void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F044E18");
-void fn_7F044EB0() __asm__("fn_7F044EB0");
-void fn_7F045014() __asm__("fn_7F045014");
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) ;
+void HideBackgroundPicture() ;
+void PlayMenuMusic() ;
 
 // Shows a picture behind the menu.
-void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk)
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk)
 {
     T2GUIElement *pRoot = lbl_80135760->GetRootElement();
     pRoot->AddChildHead(&lbl_800CB640);
@@ -127,14 +127,14 @@ void fn_7F044E18(const TCHAR *a_szName, TINT a_iUnk)
 }
 
 // Takes it away again.
-void fn_7F044EB0()
+void HideBackgroundPicture()
 {
     lbl_800CB640.RemoveSelf();
     lbl_800CB640.Unload();
     lbl_801351B8 = TTRUE;
 }
 
-void ABaseMenuState::Unk7F044EFC(TBOOL a_bUnk)
+void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
 {
     TFLOAT fX;
     TFLOAT fY;
@@ -148,7 +148,7 @@ void ABaseMenuState::Unk7F044EFC(TBOOL a_bUnk)
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk290);
 }
 
-void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)
+void ABaseMenuState::PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)
 {
     m_oUnk290.ShowPrompts(a_iArg1);
     m_oUnk290.SetAnchors(a_iArg2, a_iArg2);
@@ -156,11 +156,11 @@ void ABaseMenuState::Unk7F044FA8(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFL
 }
 
 // Plays the menus' music if it isn't playing.
-void fn_7F045014()
+void PlayMenuMusic()
 {
     if (lbl_801351B4 != TUnk801350BC::ms_pSingleton->m_iUnk08) {
-        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
-        TUnk801350BC::ms_pSingleton->Unk7F011FA0(lbl_801351B4, 1.0f, 30.0f);
+        TUnk801350BC::ms_pSingleton->StopAll();
+        TUnk801350BC::ms_pSingleton->QueuePlay(lbl_801351B4, 1.0f, 30.0f);
     }
 }
 

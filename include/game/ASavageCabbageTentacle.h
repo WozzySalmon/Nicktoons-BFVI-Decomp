@@ -53,7 +53,7 @@ public:
     ASavageCabbageTentacle(ASavageCabbage *a_pOwner = TNULL);
     virtual ~ASavageCabbageTentacle();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void SetVisible(TBOOL a_bVisible) __asm__("Unk7F0F90C0__22ASavageCabbageTentacleb");
+    virtual void SetVisible(TBOOL a_bVisible);
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
@@ -62,18 +62,18 @@ public:
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
     virtual TINT IsTargetable() { return m_iLargeTipState == TIP_Attack; }
-    virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F94F8__22ASavageCabbageTentacle");
+    virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     // Makes it, with a number of small tips.
     virtual void CreateTentacle(TINT a_iNumSmallTips);
 
     // Moves it with the cabbage's roots.
-    void SetTransform(const TMatrix44 &a_rcMatrix) __asm__("Unk7F0F91A8__22ASavageCabbageTentacle");
+    void SetTransform(const TMatrix44 &a_rcMatrix);
     // Attacks a player after a_fDelay.
-    void Attack(TUnk7F10E30CEntry *a_pTarget, TFLOAT a_fDelay) __asm__("Unk7F0F92D8__22ASavageCabbageTentaclePvf");
+    void Attack(TUnk7F10E30CEntry *a_pTarget, TFLOAT a_fDelay);
     // Grows back.
     void Recover();
-    TBOOL IsAttacking() const __asm__("Unk7F0FB8D0__C22ASavageCabbageTentacle");
+    TBOOL IsAttacking() const;
 
 private:
     void UpdateState(TFLOAT a_fDeltaTime);
@@ -88,7 +88,7 @@ private:
     TBOOL IsLargeTipTouched();
     void PlaceLargeShadow(const TVector4 &a_rcPosition);
     void PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcPosition);
-    TINT GetFreeSmallTip() const __asm__("Unk7F0FB878__C22ASavageCabbageTentacle");
+    TINT GetFreeSmallTip() const;
 
 public:
     ASavageCabbage *m_pOwner;           // 0x90

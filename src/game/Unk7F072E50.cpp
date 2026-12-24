@@ -45,8 +45,8 @@ void TUnk7F072E50::Load()
     pStreaming->AddMainThreadJob(m_pTexturesJob);
     pStreaming->AddMainThreadJob(m_pKeyframesJob);
     while (pStreaming->HasActiveJobs()) {
-        TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         pStreaming->Update(0.0f);
     }
     m_pTextures = m_pTexturesJob->m_pLibrary;
@@ -57,8 +57,8 @@ void TUnk7F072E50::Load()
     m_pModel = new AModel("data/gui/vortex.trb");
     m_pModel->Load();
     while (!m_pModel->IsLoaded()) {
-        TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-        TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+        TUnk80196104::GetSingleton()->ExitOnReset(1);
         pStreaming->Update(0.0f);
         m_pModel->Update();
     }

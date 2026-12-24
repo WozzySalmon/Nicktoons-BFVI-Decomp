@@ -77,7 +77,7 @@ public:
     TBOOL UpdateSwingState();
     void InitJumpBackState();
     TBOOL UpdateJumpBackState(TFLOAT a_fDeltaTime);
-    TFLOAT Unk7F0DEF90();
+    TFLOAT GetQuicksandScale();
     void Kill();
     ARockMonsterData *GetData() const TSTRIPPED;
 

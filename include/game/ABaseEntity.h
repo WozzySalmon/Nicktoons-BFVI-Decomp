@@ -60,7 +60,7 @@ public:
     virtual TFLOAT GetInteractionRadius();
     virtual TINT IsTargetable() __asm__("IsTargetable__11ABaseEntity");
     virtual TINT GetTargettingPriority() __asm__("GetTargettingPriority__11ABaseEntity");
-    virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
+    virtual TBOOL DoLevelEvent();
     virtual void OnLeaveState(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
 
@@ -98,7 +98,7 @@ public:
     // Whether the state's animations have ended.
     TBOOL HasStateTimedOut();
     TBOOL HasPoseFinished();
-    void Unk7F0C2360() __asm__("fn_7F0C2360");
+    void DeleteLevelEvent();
 
     // The entities by their ID, and the IDs of the ones with a name.
     static ABaseEntity *sm_EntityHash[1024] __asm__("lbl_8007C5F8");

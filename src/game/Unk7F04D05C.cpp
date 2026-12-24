@@ -73,7 +73,7 @@ void AFailedAutosaveMenuState::OnRemoval()
     case 1: {
         AAutosaveManager::GetSingleton()->OnSaveFinished(-6);
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
-        pMenu->Unk7F050CE4(0xa);
+        pMenu->Enter(0xa);
         break;
     }
     default:

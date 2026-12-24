@@ -108,7 +108,7 @@ public:
     ~TModelCollisionData();
 
     // Frees the vertices and indices and clears the groups.
-    void Unk7F17CEF4();
+    void Free();
     // The group that a_iFace is in (OpenBarnyard's?).
     TINT GetGroupForTriangleImp(TINT a_iFace);
     // The three vertices of a triangle.

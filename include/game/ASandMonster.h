@@ -73,7 +73,7 @@ public:
     virtual TFLOAT GetUnkB8();
     virtual TFLOAT GetUnkBC();
 
-    TFLOAT Unk7F0D7D38();
+    TFLOAT GetQuicksandScale();
     void Unk7F0D8BD4(); // the quicksand has it; does nothing
     void PushBack(const TVector4 &a_rcDirection);
     // Stunned it can't be hurt; after it, it has all its health again.
@@ -81,11 +81,11 @@ public:
     void InitJump();
     void HitGround(const TVector4 &a_rcPosition);
     // Whether the last attack failed; forgets it.
-    TBOOL Unk7F0D920C();
-    TBOOL Unk7F0D9234();
-    TBOOL Unk7F0D9268();
-    void Unk7F0D9294();
-    ABaseEntity *Unk7F0D92B8();
+    TBOOL CheckAttackFailed();
+    TBOOL HasVictim();
+    TBOOL IsBreathOver();
+    void StopBreath();
+    ABaseEntity *GetBreathVictim();
 
     ASandMonsterData *GetData() const TSTRIPPED;
 

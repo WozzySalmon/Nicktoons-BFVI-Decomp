@@ -55,7 +55,7 @@ void AProjectileGroundEruption::Deactivate(TBOOL a_bExplode)
     if (a_bExplode) {
         APlayerEntity *apPlayers[4];
         ATurfGruntMelee *pOwner = (ATurfGruntMelee *)m_pOwner;
-        lbl_8013558C->Unk7F10E480(apPlayers);
+        lbl_8013558C->GetCharacters(apPlayers);
         TFLOAT fRange = pOwner->Unk7F0DD5F8();
         TFLOAT fRangeSq = fRange * fRange;
         for (TINT i = 0; i < 4; i++) {

@@ -39,6 +39,6 @@ void AInGameDisableAutosaveState::OnInsertion()
 void AInGameDisableAutosaveState::OnRemoval()
 {
     if (m_iUnk15CC)
-        Unk7F044DEC();
+        GoBack();
     ABaseMenuState::OnRemoval();
 }

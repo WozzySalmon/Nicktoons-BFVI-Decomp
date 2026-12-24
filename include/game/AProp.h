@@ -15,17 +15,17 @@ public:
     AProp() __asm__("__5AProp");
     virtual ~AProp();
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Unk7F0CB0C4__5APropf");
-    virtual void Create() __asm__("Unk7F0CAA60__5AProp");
-    virtual void PostCreate() __asm__("Unk7F0CAAF0__5AProp");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Create();
+    virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void SetPosition(const TVector4 &a_rcVec);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
-    virtual ACollisionObject *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
-    virtual void SetBBox(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
+    virtual ACollisionObject *GetCollisionObject();
+    virtual void SetBBox(TVector4 a_oVec);
     virtual TVector4 GetBasePosition();
-    virtual TINT GetTargettingPriority() __asm__("Unk7F0CB46C__5AProp");
-    virtual const TCHAR *GetModelName() __asm__("Unk7F0CB464__5AProp");
+    virtual TINT GetTargettingPriority();
+    virtual const TCHAR *GetModelName();
     // Gives the prop a mesh, the first time.
     virtual void SetMesh(const TCHAR *a_szMesh);
 

@@ -31,7 +31,7 @@ void ACountdownState::OnInsertion()
     GetUnk40().SetFlag170(TUnk7F071B74::FLAG170_Fades, TTRUE);
     GetUnk40().m_uiFlags170 |= TUnk7F071B74::FLAG170_Animated;
     m_iCount = fn_7F169F80(m_fTime + 1.0f);
-    Unk7F049644();
+    ShowCount();
     AGameState::OnInsertion();
 }
 
@@ -52,7 +52,7 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     if (m_iCount != iCount) {
         m_iCount = iCount;
-        Unk7F049644();
+        ShowCount();
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }
@@ -76,7 +76,7 @@ void ACountdownState::OnDeactivate()
 }
 
 // Shows the count (or, at zero, a text) and starts its animation.
-void ACountdownState::Unk7F049644()
+void ACountdownState::ShowCount()
 {
     if (m_iCount != 0) {
         PlaySoundEx(11, 0, 1.0f, 0.25f);

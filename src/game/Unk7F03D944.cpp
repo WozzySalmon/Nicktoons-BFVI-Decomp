@@ -31,6 +31,6 @@ void AEndLevelSaveState::OnRemoval()
     if (Unk26() == -7) {
         AAutosaveManager::GetSingleton()->m_iUnk35C = 2;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
-        pMenu->Unk7F050CE4(0x22);
+        pMenu->Enter(0x22);
     }
 }

@@ -113,7 +113,7 @@ TUnk7F013D50::~TUnk7F013D50()
 
 void TUnk7F013D50::CreateRows()
 {
-    TUnk801350BC::ms_pSingleton->Unk7F01211C(1.0f);
+    TUnk801350BC::ms_pSingleton->QueueFadeOut(1.0f);
     AInputManager2 *pInput = lbl_80135098;
     m_iOldMask = pInput->m_iUnk134;
     pInput->SetContext(0);
@@ -217,7 +217,7 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
                     } else {
                         switch (rData.GetCategory(m_iSound)) {
                         case 2:
-                            TUnk801350BC::ms_pSingleton->Unk7F01211C(1.0f);
+                            TUnk801350BC::ms_pSingleton->QueueFadeOut(1.0f);
                             m_iVoice = PlayMusic(szName);
                             break;
                         case 4:

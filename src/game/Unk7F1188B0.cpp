@@ -18,9 +18,9 @@ class AWanda : public AFairy {
 public:
     AWanda();
     virtual ~AWanda();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Unk7F118DC8__6AWandaf");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Tick__6AWandaf");
     virtual void OnEnterState(TINT a_iState);
-    virtual const TCHAR *GetModelName() __asm__("Unk7F1189AC__6AWanda");
+    virtual const TCHAR *GetModelName() __asm__("GetModelName__6AWanda");
     virtual TBOOL CanAttack();
 
     TFLOAT m_fNoAttackTime; // 0x160

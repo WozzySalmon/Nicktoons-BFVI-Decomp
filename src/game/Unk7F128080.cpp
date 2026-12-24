@@ -16,7 +16,7 @@ public:
     virtual void Create();
     virtual void Trigger();
 
-    void Unk7F128350(TFLOAT a_fDeltaTime, TBOOL a_bAll);
+    void UpdateWaiting(TFLOAT a_fDeltaTime, TBOOL a_bAll);
 
     // An entity that waits to be moved.
     struct Waiting {
@@ -65,7 +65,7 @@ void APropTeleport::Create()
 void APropTeleport::Tick(TFLOAT a_fDeltaTime)
 {
     APropTrigger::Tick(a_fDeltaTime);
-    Unk7F128350(a_fDeltaTime, TFALSE);
+    UpdateWaiting(a_fDeltaTime, TFALSE);
 }
 
 void APropTeleport::Trigger()
@@ -86,7 +86,7 @@ void APropTeleport::Trigger()
 }
 
 // Moves the entities whose time is up (or all of them).
-void APropTeleport::Unk7F128350(TFLOAT a_fDeltaTime, TBOOL a_bAll)
+void APropTeleport::UpdateWaiting(TFLOAT a_fDeltaTime, TBOOL a_bAll)
 {
     for (TINT i = 0; i < m_oWaiting.Size();) {
         m_oWaiting.At(i).m_fTime -= a_fDeltaTime;

@@ -162,7 +162,7 @@ void A2GUIRenderer::SetMaterial(T2GUIMaterial *a_pMaterial)
                 fn_8003E66C(1, 5, 1, 15);
                 break;
             }
-            pTexture->Unk7F185DE8(0, 0);
+            pTexture->Bind(0, 0);
             fn_8003B04C(1);
             fn_8003E170(0, 0, 0, 4);
             fn_8003DCDC(0, 0);

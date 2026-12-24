@@ -102,7 +102,7 @@ AEntityData::Entry *AEntityData::Find(const TCHAR *a_szName)
     return TNULL;
 }
 
-TTRB *AEntityData::Unk7F0C4FF8(const TCHAR *a_szName)
+TTRB *AEntityData::GetEntityData(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk18;
 }
@@ -117,7 +117,7 @@ TTRB *AEntityData::GetPoseMapData(const TCHAR *a_szName)
     return Find(a_szName)->m_pUnk1C;
 }
 
-TTRB *AEntityData::Unk7F0C5064(const TCHAR *a_szName)
+TTRB *AEntityData::GetPoseData(const TCHAR *a_szName)
 {
     return Find(a_szName)->m_pUnk20;
 }

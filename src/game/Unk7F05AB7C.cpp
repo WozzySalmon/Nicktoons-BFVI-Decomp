@@ -37,7 +37,7 @@ ABonusLevelSucceedTimeMenuState::~ABonusLevelSucceedTimeMenuState() {}
 
 void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT a_fTime)
 {
-    m_oController = lbl_8013558C->Unk7F10E2B8(a_iPlayer)->m_oController;
+    m_oController = lbl_8013558C->GetPlayerAt(a_iPlayer)->m_oController;
     m_iUnk15C0 = 1;
     lbl_80135098->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
@@ -141,7 +141,7 @@ void ABonusLevelSucceedTimeMenuState::OnActivate()
         m_oBox.AddChildTail(m_apElements[3]);
     }
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelSucceedTimeMenuState::OnDeactivate()
@@ -169,7 +169,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                         new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
                                                                    T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
                     AInputDeviceHandle oController = oResult.m_oController;
-                    pState->Unk7F03D2F0(oController);
+                    pState->SetController(oController);
                     AGameStateController::ms_pSingleton->PushState(pState);
                 } else {
                     Unk7F044C88(0);

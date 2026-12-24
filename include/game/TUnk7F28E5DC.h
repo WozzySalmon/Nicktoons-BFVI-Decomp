@@ -12,7 +12,7 @@ public:
 
     TUnk7F28E5DC(t_Callback a_fnCallback);
     ~TUnk7F28E5DC();
-    void Unk7F18EDCC() __asm__("fn_7F18EDCC");
+    void InvokeCallback();
 
     static TUnk7F28E5DC *ms_pInstance __asm__("lbl_80135778");
 

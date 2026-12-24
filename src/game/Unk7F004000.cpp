@@ -115,8 +115,8 @@ AApplication::~AApplication()
     delete TUnk80196104::GetSingleton();
 }
 
-void Unk7F004100() __asm__("fn_7F004100");
-void Unk7F004100()
+void ExitApplication();
+void ExitApplication()
 {
     g_oTheApp.Exit(TFALSE);
 }
@@ -163,8 +163,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (a_fDeltaTime > m_fMaxDeltaTime)
         a_fDeltaTime = m_fMaxDeltaTime;
-    TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
-    TUnk80196104::GetSingleton()->Unk7F1794D0(1);
+    TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+    TUnk80196104::GetSingleton()->ExitOnReset(1);
 
     TKernelInterface *pKernel = TKernelInterface::GetSingleton();
     m_fTime = pKernel->m_pScheduler->m_TotalTime;
@@ -192,7 +192,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         if (IsCreated(AGUIManager::ms_pSingleton))
             AGUIManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(TUnk7F05023C::ms_pSingleton))
-            TUnk7F05023C::ms_pSingleton->Unk7F051124(a_fDeltaTime);
+            TUnk7F05023C::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AFXCompositionManager::ms_pSingleton))
             AFXCompositionManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(lbl_801352EC))
@@ -238,7 +238,7 @@ TBOOL AApplication::OnDestroy()
         delete lbl_801352EC;
         UnloadLevelSounds(0);
         delete lbl_8013558C;
-        TUnk801350BC::ms_pSingleton->Unk7F0128C0();
+        TUnk801350BC::ms_pSingleton->StopAll();
         delete ASimpleVOManager::ms_pSingleton;
         delete TUnk801350BC::ms_pSingleton;
         delete ASubtitleManager::ms_pSingleton;
@@ -252,7 +252,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pUnk2C;
         m_pUnk2C = TNULL;
         SaveLoadSKU::FreeIcons();
-        TUnk7F05023C::ms_pSingleton->Unk7F05030C();
+        TUnk7F05023C::ms_pSingleton->Destroy();
         ACollisionModel::DestroyStaticCache();
         lbl_80135090->Unload();
         delete lbl_80135090;
@@ -280,7 +280,7 @@ TBOOL AApplication::OnDestroy()
         if (IsCreated(TParticleSystem::GetSingleton()))
             delete TParticleSystem::GetSingleton();
         if (IsCreated(AMaterialLibraryManagerList::ms_pSingleton)) {
-            AMaterialLibraryManagerList::ms_pSingleton->Unk7F086DB0();
+            AMaterialLibraryManagerList::ms_pSingleton->DeleteFiles();
             delete AMaterialLibraryManagerList::ms_pSingleton;
         }
         if (m_pStates != TNULL) {
@@ -344,8 +344,8 @@ void AApplication::SetPaused(TBOOL a_bPaused)
         iFlags |= 0x10;
     else
         iFlags &= ~0x10;
-    Unk7F18C6E4(iFlags);
-    TUnk801350BC::ms_pSingleton->Unk7F0121C8(a_bPaused, 1.0f, 0);
+    SetRenderMask(iFlags);
+    TUnk801350BC::ms_pSingleton->QueuePause(a_bPaused, 1.0f, 0);
     ASimpleVOManager::ms_pSingleton->SetPaused(a_bPaused);
     PauseSoundCategory(4, a_bPaused);
     PauseSoundCategory(3, a_bPaused);

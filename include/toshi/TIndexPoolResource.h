@@ -21,8 +21,8 @@ public:
     virtual void Unlock(TUINT16 a_uiNewNumIndices);
     virtual TBOOL Create(TIndexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxIndices, TUINT16 a_uiFlags);
 
-    void *Unk7F1836F4();
-    TIndexFactoryResourceInterface *Unk7F18372C() const;
+    void *GetIndices();
+    TIndexFactoryResourceInterface *GetFactory() const;
 
     TUnk7F184240 *m_pUnk38; // 0x38
 };

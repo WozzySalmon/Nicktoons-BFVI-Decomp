@@ -127,7 +127,7 @@ public:
     void DeleteResourceAtomic(TResource *a_pResource);
     // Destroys every resource in the tree and deletes them
     // (DestroySystemResources calls it).
-    void Unk7F17F188();
+    void DestroyAllResources();
     TResource *GetSystemResource(TINT a_eResource);
     TRenderContext *GetCurrentContext();
     TRenderContext *SetCurrentContext(TRenderContext *a_pContext);

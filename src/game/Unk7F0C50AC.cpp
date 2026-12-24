@@ -145,7 +145,7 @@ AEntityTypeData *AEntityFactory::AddPrecachedTypeData(const TCHAR *a_szName)
         if (m_oTypes.AtUnsafe(i)->m_strName.CompareNoCase(a_szName, -1) == 0)
             return m_oTypes.AtUnsafe(i);
     }
-    return AddTypeData(a_szName, AEntityData::ms_pSingleton->Unk7F0C4FF8(a_szName));
+    return AddTypeData(a_szName, AEntityData::ms_pSingleton->GetEntityData(a_szName));
 }
 
 AEntityTypeData *AEntityFactory::AddTypeData(const TCHAR *a_szName, TTRB *a_pTRB)
@@ -176,7 +176,7 @@ void AEntityFactory::Unk7F0C5920()
         it->HandleEntityIO(TNULL, oPacket);
 }
 
-void AEntityFactory::Unk7F0C59E0(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
+void AEntityFactory::AddEnemyCount(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
 {
     EnemyCounts::Iterator it;
     it = m_oEnemyCounts.Find(a_iKind);
@@ -201,11 +201,11 @@ void AEntityFactory::CreatePools()
     EnemyCounts::Iterator itEnd = m_oEnemyCounts.End();
     AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
     for (it = m_oEnemyCounts.Begin(); it != itEnd; ++it) {
-        TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+        TUnk80196104::ms_pSingleton->ExitOnReset(1);
         Unk7F0D7710(it->m_First);
         iCount += it->m_Second.m_iCount;
         pManager->InitEnemyPool(it->m_First, it->m_Second.m_iCount);
-        TUnk80196104::ms_pSingleton->Unk7F1794D0(1);
+        TUnk80196104::ms_pSingleton->ExitOnReset(1);
     }
     m_oEnemyCounts.Clear();
     pManager->InitEnemyUpdatePool(iCount);
@@ -217,8 +217,8 @@ void AEntityFactory::UpdateEntitiesLOD()
     m_oOctree.Cull();
     TVector4 vCentre = TVector4::VEC_ZERO;
     TINT iPlayer = lbl_8013558C->m_iUnk50;
-    if (lbl_8013558C->Unk7F10E2B8(iPlayer) && lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)
-        vCentre = ((ABaseEntity *)lbl_8013558C->Unk7F10E2B8(iPlayer)->m_pPlayer)->GetPosition();
+    if (lbl_8013558C->GetPlayerAt(iPlayer) && lbl_8013558C->GetPlayerAt(iPlayer)->m_pPlayer)
+        vCentre = ((ABaseEntity *)lbl_8013558C->GetPlayerAt(iPlayer)->m_pPlayer)->GetPosition();
     TUINT32 uiCount;
     AEntityHashResult *pResults = lbl_80135530->Query(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
     for (TUINT32 i = 0; i < uiCount; i++) {

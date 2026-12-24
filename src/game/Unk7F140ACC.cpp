@@ -43,7 +43,7 @@ APickupSamPowerSuit::APickupSamPowerSuit()
 APlayerEntity *APickupSamPowerSuit::FindPlayer(TFLOAT a_fRange)
 {
     APlayerEntity *apPlayers[4];
-    TUnk8013558C::ms_pSingleton->Unk7F10E480(apPlayers);
+    TUnk8013558C::ms_pSingleton->GetCharacters(apPlayers);
     TFLOAT fRangeSq = a_fRange * a_fRange;
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && apPlayers[i]->GetCharacter() == 4) {

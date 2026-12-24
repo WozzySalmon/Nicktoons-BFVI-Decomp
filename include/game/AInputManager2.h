@@ -74,7 +74,7 @@ public:
     // Whether a button of an action is down, on any controller.
     TBOOL GetButtonDown(TINT a_iAction);
     // The port of a device, or 0 when it isn't a pad.
-    static TINT Unk7F00AA0C(TInputDevice *a_pDevice);
+    static TINT GetDevicePort(TInputDevice *a_pDevice);
     // Whether any button is down.
     TBOOL IsAnyButtonPressed();
     void SetContext(TINT a_iUnk);
@@ -83,7 +83,7 @@ public:
     AInputDeviceHandle *GetDeviceHandle(void *a_pDevice);
     void SetPerDeviceButtonConfig(TINT a_iIndex, TINT a_iValue);
     TINT GetPerDeviceButtonConfig(TINT a_iIndex);
-    AInputDeviceHandle *Unk7F00A4B0(TINT a_iIndex);
+    AInputDeviceHandle *GetDeviceHandle(TINT a_iIndex);
     void ResetPerDeviceButtonConfig();
     void RemoveAllInGameControllers();
 

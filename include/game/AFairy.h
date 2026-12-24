@@ -85,13 +85,13 @@ public:
     virtual ~AFairy();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Create() __asm__("Unk7F0FCCC8__6AFairy");
+    virtual void Create();
     virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     virtual TBOOL CanAttack() = 0;
 
     TBOOL IsTumbling() const TSTRIPPED;
-    Data *GetFairyData() __asm__("Unk7F0FCDA8__6AFairy");
+    Data *GetFairyData();
     void Decelerate(TFLOAT a_fDeceleration, TFLOAT a_fDeltaTime);
     TVector4 GetOrbitPosition(TFLOAT a_fAngle);
     // Towards its place in the orbit; TTRUE when it is there.

@@ -61,7 +61,7 @@ public:
     virtual TFLOAT GetGotoAttackTimeUpdate() = 0;
 
     // Ends the current task and its schedule.
-    void Unk7F16150C();
+    void FinishCurrentTask();
     // When the navigator is done: -1 failed, 1 reached (2: the auxiliary path
     // goes on), 0 still moving; a_bFinishTask fails or finishes the current
     // task.

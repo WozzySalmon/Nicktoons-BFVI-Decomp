@@ -66,7 +66,7 @@ void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)
         if (m_iUnk2E4 != -1)
             fn_7F028614(m_pUnk2E0->m_pUnk48, m_iUnk2E4, 0.0f, 1.0f, 1.0f);
         m_pUnk2E0->Update(0.1f);
-        Unk7F15B7CC();
+        UpdateModel();
     }
     m_fUnk2E8 = 10.5f;
 }
@@ -90,12 +90,12 @@ void AProjectileTurretMissile::Tick(TFLOAT a_fDeltaTime)
     else
     {
         AGenericProjectile::Tick(a_fDeltaTime);
-        Unk7F15B7CC();
+        UpdateModel();
     }
 }
 
 // Turns the model to where the missile flies.
-void AProjectileTurretMissile::Unk7F15B7CC()
+void AProjectileTurretMissile::UpdateModel()
 {
     if (m_pUnk2E0 != TNULL) {
         TMatrix44 oMatrix;

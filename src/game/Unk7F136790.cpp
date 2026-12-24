@@ -160,7 +160,7 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
             }
             TriggerAllTargets(this);
             if (m_iUnk32C >= 0)
-                lbl_801355B0->Unk7F13BA4C(m_iUnk32C);
+                lbl_801355B0->AddDemolition(m_iUnk32C);
             if (m_bRespawn) {
                 SetState(STATE_Dead);
                 m_fRespawnTimer = m_fRespawnDelay;

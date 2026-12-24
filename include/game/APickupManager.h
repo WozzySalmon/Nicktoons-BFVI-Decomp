@@ -27,11 +27,11 @@ public:
     void SaveCounts(TUnk7F0A7A5C *a_pOther);
     void ClearCounts();
     void ClearLevelCounts();
-    void Unk7F13B9BC();
-    void Unk7F13B9EC(TUnk7F0A7A5C *a_pOther);
-    void Unk7F13BA24();
-    void Unk7F13BA4C(TINT a_iIndex);
-    TINT Unk7F13BA64(TINT a_iIndex);
+    void LoadDemolitionCounts();
+    void SaveDemolitionCounts(TUnk7F0A7A5C *a_pOther);
+    void ClearDemolitionCounts();
+    void AddDemolition(TINT a_iIndex);
+    TINT GetDemolitionCount(TINT a_iIndex);
     // A player got some of a type.
     void AddPickups(TINT a_iType, TINT a_iPlayer, TINT a_iCount);
     // Unlocks what enough of a type gives.

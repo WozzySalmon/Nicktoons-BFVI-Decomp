@@ -37,7 +37,7 @@ TUnk7F14ADCC::~TUnk7F14ADCC()
 {
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14AE58(const TVector4 &a_rcGoal)
+TBOOL TUnk7F14ADCC::SetRequestedGoal(const TVector4 &a_rcGoal)
 {
     if (m_vRequestedGoal.IsEqual(a_rcGoal))
         return TTRUE;
@@ -45,15 +45,15 @@ TBOOL TUnk7F14ADCC::Unk7F14AE58(const TVector4 &a_rcGoal)
     return TFALSE;
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
+TBOOL TUnk7F14ADCC::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
                                 TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction)
 {
     m_pOwner = a_pOwner;
     m_vRequestedGoal = a_rcGoal;
     m_vGoal = a_rcGoal;
     m_fUnk34 = a_fUnk;
-    if (!Unk7F14B3F0(a_pOwner, m_vGoal, 0.5f)) {
-        Unk7F14B3AC();
+    if (!SnapToWall(a_pOwner, m_vGoal, 0.5f)) {
+        Reset();
         return TFALSE;
     }
 
@@ -94,7 +94,7 @@ TBOOL TUnk7F14ADCC::Unk7F14AEC4(ABaseEntity *a_pOwner, const TVector4 &a_rcStart
     return TTRUE;
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14B188(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
+TBOOL TUnk7F14ADCC::GetVelocity(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
 {
     TVector4 vToGoal = m_vGoal - m_pOwner->GetPosition();
     vToGoal.w = 1.0f;
@@ -106,7 +106,7 @@ TBOOL TUnk7F14ADCC::Unk7F14B188(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14B2A0(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition)
+TBOOL TUnk7F14ADCC::GetNextPosition(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition)
 {
     if (TVector4::VEC_ZERO.IsEqual(a_rcVelocity))
         return TFALSE;
@@ -116,14 +116,14 @@ TBOOL TUnk7F14ADCC::Unk7F14B2A0(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocit
     return TTRUE;
 }
 
-void TUnk7F14ADCC::Unk7F14B3AC()
+void TUnk7F14ADCC::Reset()
 {
     m_iUnk30 = 0;
     m_vGoal = TVector4::VEC_ZERO;
     m_fUnk34 = -1.0f;
 }
 
-TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)
+TBOOL TUnk7F14ADCC::SnapToWall(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)
 {
     TUnk7F14B3F0Owner *pOwner = (TUnk7F14B3F0Owner *)a_pOwner;
     if ((pOwner->GetFlags() & 0x10) && pOwner->m_iUnk1E0) {
@@ -134,7 +134,7 @@ TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOA
         vDirection.Negate3();
         ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(vStart, vDirection, a_fDistance,
                                                                        pOwner->GetCollisionObject(), TNULL, 0, 2, 0x27);
-        if (pHit != TNULL && Unk7F14B670(pHit->m_pOwner)) {
+        if (pHit != TNULL && IsClimbable(pHit->m_pOwner)) {
             a_rvGoal = vStart + vDirection * (a_fDistance + pOwner->GetCollisionObject()->GetHalfSize().x);
             return TTRUE;
         }
@@ -142,7 +142,7 @@ TBOOL TUnk7F14ADCC::Unk7F14B3F0(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOA
     return TFALSE;
 }
 
-TBOOL Unk7F14B670(TObject *a_pObject)
+TBOOL IsClimbable(TObject *a_pObject)
 {
     TBOOL bClimbable = TFALSE;
     if (a_pObject != TNULL && a_pObject->IsA(&APropClimbable::ms_oClass))

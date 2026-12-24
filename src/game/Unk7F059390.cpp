@@ -22,7 +22,7 @@ TDEFINE_CLASS_NORUNTIME(ABonusLevelFailMenuState, ABaseMenuState, 0x10000, 1);
 
 ABonusLevelFailMenuState::ABonusLevelFailMenuState(TINT a_iRound, TINT a_iPlayer)
 {
-    m_oController = lbl_8013558C->Unk7F10E2B8(a_iPlayer)->m_oController;
+    m_oController = lbl_8013558C->GetPlayerAt(a_iPlayer)->m_oController;
     m_iUnk15C0 = 1;
     lbl_80135098->SetContext(0);
     m_oUnk15EC.AddMapping(1, 0, -1.0f);
@@ -83,7 +83,7 @@ void ABonusLevelFailMenuState::OnActivate()
 {
     m_oUnk2C.m_pContent->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
-    Unk7F044FA8(0, 7, 0.0f, 0.0f);
+    PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
 }
 
 void ABonusLevelFailMenuState::OnDeactivate()

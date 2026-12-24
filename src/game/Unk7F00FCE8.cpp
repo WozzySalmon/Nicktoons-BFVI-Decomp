@@ -11,10 +11,10 @@
 #include "toshi/TUtil.h"
 
 extern "C" void fn_80010A7C(); // libsn's set-up
-void fn_7F179370(int a_iArgc, char **a_ppszArgv) __asm__("fn_7F179370");
-void fn_7F021144(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment) __asm__("Unk7F021144__FPQ27TMemory8MemBlockUiUi");
+void InitialiseGC(int a_iArgc, char **a_ppszArgv) __asm__("InitialiseGC__Fv");
+void OnOutOfMemory(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment) __asm__("OnOutOfMemory__FPQ27TMemory8MemBlockUiUi");
 void DestroyPool(TINT a_iPool);
-void fn_7F00DAF8() __asm__("fn_7F00DAF8"); // keeps the classes that are made by name
+void LinkAllClasses() __asm__("LinkAllClasses__Fv"); // keeps the classes that are made by name
 
 extern void (*lbl_801356C0)(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment); // when no memory is left
 extern T2Allocator *(*lbl_801356E4)();
@@ -29,14 +29,14 @@ TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pData)
     return TTRUE;
 }
 
-int fn_7F00FD28(int argc, char **argv) __asm__("fn_7F00FD28");
-int fn_7F00FD28(int argc, char **argv)
+int GameMain(int argc, char **argv);
+int GameMain(int argc, char **argv)
 {
     fn_80010A7C();
-    fn_7F179370(argc, argv);
+    InitialiseGC(argc, argv);
     TUtil::ToshiCreate("", 0, 0);
-    lbl_801356C0 = fn_7F021144;
-    fn_7F00DAF8();
+    lbl_801356C0 = OnOutOfMemory;
+    LinkAllClasses();
     if (g_oTheApp.Create("NickToons06 - (c) Blue Tongue Software", argc, argv) == TTRUE) {
         TMemory::DebugPrintHALMemInfo(TNULL);
         g_oTheApp.Execute();

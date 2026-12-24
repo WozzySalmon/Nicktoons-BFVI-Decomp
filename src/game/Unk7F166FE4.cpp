@@ -13,12 +13,12 @@ TUnk7F166FE4::~TUnk7F166FE4()
     m_oEntities.Clear();
 }
 
-void TUnk7F166FE4::Unk7F1670D8()
+void TUnk7F166FE4::FindAnimations()
 {
     m_iAnimBounce = ((AProp *)m_pOwner)->CreateManualAnimation("anim_bounce");
 }
 
-void TUnk7F166FE4::Unk7F167114(ABaseEntity *a_pEntity)
+void TUnk7F166FE4::AddEntity(ABaseEntity *a_pEntity)
 {
     if (a_pEntity->GetFlags() & 0x10) {
         // One of each class.

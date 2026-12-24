@@ -9,8 +9,8 @@
 // The free nodes.
 T2SList<ATriggerUtilNode> lbl_801362A0;
 
-void fn_7F0CB9D4() __asm__("fn_7F0CB9D4");
-ATriggerUtilNode *fn_7F0CBA8C() __asm__("fn_7F0CBA8C");
+void AddFreeTriggerNodes();
+ATriggerUtilNode *GetFreeTriggerNode();
 
 ATriggerUtil::ATriggerUtil()
 {
@@ -25,7 +25,7 @@ ATriggerUtil::~ATriggerUtil()
 void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
 {
     for (TINT i = 0; i < a_pProperties->m_iNumLinks; i++) {
-        ATriggerUtilNode *pNode = fn_7F0CBA8C();
+        ATriggerUtilNode *pNode = GetFreeTriggerNode();
         pNode->m_iID = a_pProperties->m_piLinks[i];
         m_oList.PushBack(pNode);
     }
@@ -50,28 +50,28 @@ ABaseEntity *ATriggerUtil::GetEntityTarget(TINT a_iIndex)
     return TNULL;
 }
 
-void fn_7F0CB9B4()
+void InitialiseTriggerNodes()
 {
-    fn_7F0CB9D4();
+    AddFreeTriggerNodes();
 }
 
 // Adds 0x80 free nodes.
-void fn_7F0CB9D4()
+void AddFreeTriggerNodes()
 {
     for (TINT i = 0; i < 0x80; i++)
         lbl_801362A0.PushBack(new ATriggerUtilNode);
 }
 
-void fn_7F0CBA3C()
+void DestroyTriggerNodes()
 {
     while (!lbl_801362A0.IsEmpty())
         delete static_cast<ATriggerUtilNode *>(lbl_801362A0.PopBack());
 }
 
-ATriggerUtilNode *fn_7F0CBA8C()
+ATriggerUtilNode *GetFreeTriggerNode()
 {
     if (lbl_801362A0.IsEmpty())
-        fn_7F0CB9D4();
+        AddFreeTriggerNodes();
     return static_cast<ATriggerUtilNode *>(lbl_801362A0.PopBack());
 }
 

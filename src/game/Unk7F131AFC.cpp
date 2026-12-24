@@ -38,7 +38,7 @@ void APropStamper2::ProcessParams(AEntityParams *a_pParams)
     a_pParams->GetValue(&m_fGapDelay, "GapDelay");
     a_pParams->GetValue(&m_iDamage, "Damage");
     a_pParams->GetValue(&m_iRecoil, "Recoil");
-    a_pParams->Unk7F0C8EF8(&m_bStampOnce, "StampOnce");
+    a_pParams->GetBoolValue(&m_bStampOnce, "StampOnce");
     if (m_fInitDelay == -1.0f)
         m_iState = STATE_Stopped;
     m_fTimer = m_fInitDelay;
@@ -50,12 +50,12 @@ void APropStamper2::ProcessParams(AEntityParams *a_pParams)
     a_pParams->GetValue(&m_fHoldDelay, "HoldDelay");
     a_pParams->GetValue(&m_fDistance, "Distance");
     m_fStampTime = m_fDistance / fStampSpeed;
-    a_pParams->Unk7F0C8EF8(&bAltReturnSpeed, "AltReturnSpeed");
+    a_pParams->GetBoolValue(&bAltReturnSpeed, "AltReturnSpeed");
     a_pParams->GetValue(&fReturnSpeed, "ReturnSpeed");
-    a_pParams->Unk7F0C8EF8(&m_bCauseDamage, "CauseDamage");
-    a_pParams->Unk7F0C8EF8(&m_bStampDown, "StampDown");
-    a_pParams->Unk7F0C8EF8(&m_bTwoWayKnock, "TwoWayKnock");
-    a_pParams->Unk7F0C8EF8(&m_bUseCollision, "UseCollision");
+    a_pParams->GetBoolValue(&m_bCauseDamage, "CauseDamage");
+    a_pParams->GetBoolValue(&m_bStampDown, "StampDown");
+    a_pParams->GetBoolValue(&m_bTwoWayKnock, "TwoWayKnock");
+    a_pParams->GetBoolValue(&m_bUseCollision, "UseCollision");
     if (bAltReturnSpeed)
         m_fReturnTime = m_fDistance / fReturnSpeed;
     else

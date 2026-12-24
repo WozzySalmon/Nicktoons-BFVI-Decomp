@@ -18,7 +18,7 @@ public:
 class TUnk7F2B38EC : public TUnk7F2B3908 {
 public:
     TUnk7F2B38EC();
-    static void Unk7F1842D4();
+    static void DestroyBuffers();
 
     virtual void *Unk08() = 0;
     virtual void Unk10() = 0;
@@ -27,7 +27,7 @@ public:
     virtual void Unk28();
     virtual ~TUnk7F2B38EC();
 
-    void Unk7F2B3968();
+    void Clear();
 };
 
 class TUnk7F2B39D4 : public TUnk7F2B38EC {

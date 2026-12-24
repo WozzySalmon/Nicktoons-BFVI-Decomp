@@ -4,8 +4,8 @@
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
 
-TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F140DF0");
-TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+TVector4 &RandomVelocityAlong(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+TVector4 &RandomVelocityAlong(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TVector4 oVec;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -26,8 +26,8 @@ TVector4 &Fn7F140DF0(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TI
     return a_rOut;
 }
 
-TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("fn_7F141030");
-TVector4 Fn7F141030(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     TVector4 oVec = TVector4::VEC_ZERO;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;

@@ -115,7 +115,7 @@ void TUnk7F119B44::Update(TFLOAT a_fDeltaTime)
                     vDirection.NormaliseXZ();
                     oHit.m_vPosition = vPosition;
                     oHit.m_vDirection = vDirection;
-                    pStream->m_pHit->HandleEntityIO(lbl_8013558C->Unk7F10E378(0), oPacket);
+                    pStream->m_pHit->HandleEntityIO(lbl_8013558C->FindCharacter(0), oPacket);
                 }
             }
             if (pStream->m_fFront > 3.0f)

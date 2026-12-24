@@ -295,7 +295,7 @@ TBOOL ARockMonster::UpdateJumpBackState(TFLOAT a_fDeltaTime)
     return bResult;
 }
 
-TFLOAT ARockMonster::Unk7F0DEF90() { return GetData()->m_fUnk2C; }
+TFLOAT ARockMonster::GetQuicksandScale() { return GetData()->m_fUnk2C; }
 
 void ARockMonster::Kill()
 {

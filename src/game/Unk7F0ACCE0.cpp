@@ -163,7 +163,7 @@ GCSaveLoadState *GCSaveLoadState::Run(TFLOAT a_fDeltaTime)
 
 TBOOL GCSaveLoadState::IsResetPressed()
 {
-    return TSingleton<TUnk80196104>::ms_pSingleton->Unk7F179514(1);
+    return TSingleton<TUnk80196104>::ms_pSingleton->IsReset(1);
 }
 
 void GCSaveLoadState::DeleteMenu()

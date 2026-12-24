@@ -102,7 +102,7 @@ void APickupParrotFeather::UpdateDrop(TFLOAT a_fDeltaTime)
         m_fTimeLeft = GetLifeTime();
         if (pHit->m_iType == 1 || pHit->m_iType == 2) {
             if (pHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
-                m_uiPlayer = lbl_8013558C->Unk7F10EB48(pHit->m_pOwner);
+                m_uiPlayer = lbl_8013558C->GetPlayerIndex(pHit->m_pOwner);
                 ReachPlayer();
             }
         }

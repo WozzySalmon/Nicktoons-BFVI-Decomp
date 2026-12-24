@@ -13,7 +13,7 @@ public:
     APropHUBCheckpoint();
     virtual ~APropHUBCheckpoint();
 
-    virtual TBOOL Unk7F0C22DC();
+    virtual TBOOL DoLevelEvent();
 };
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
@@ -32,7 +32,7 @@ APropHUBCheckpoint::APropHUBCheckpoint() {}
 
 APropHUBCheckpoint::~APropHUBCheckpoint() {}
 
-TBOOL APropHUBCheckpoint::Unk7F0C22DC()
+TBOOL APropHUBCheckpoint::DoLevelEvent()
 {
     if (m_pUnk74) {
         if (lbl_801352C8->DoEvent(*m_pUnk74, 1)) {

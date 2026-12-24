@@ -69,7 +69,7 @@ void ATestLevelSelectState::OnRemoval()
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel05"));
         break;
     default:
-        Unk7F044DEC();
+        GoBack();
         break;
     }
     ABaseMenuState::OnRemoval();

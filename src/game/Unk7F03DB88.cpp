@@ -65,17 +65,17 @@ AEndLevelWaitState::~AEndLevelWaitState()
 void AEndLevelWaitState::OnActivate()
 {
     m_iUnk3FC = lbl_80135764;
-    Unk7F18C6E4(0x80);
+    SetRenderMask(0x80);
     lbl_80135760->GetRootElement()->AddChildTail(&m_oUnk2C);
     AGameState::OnActivate();
-    lbl_801351E8->Unk7F051010(0x41);
-    lbl_801351E8->Unk7F050EAC();
+    lbl_801351E8->ShowForState(0x41);
+    lbl_801351E8->Show();
 }
 
 void AEndLevelWaitState::OnDeactivate()
 {
-    Unk7F18C6E4(m_iUnk3FC);
-    lbl_801351E8->Unk7F050E54();
+    SetRenderMask(m_iUnk3FC);
+    lbl_801351E8->Hide();
     m_oUnk2C.RemoveSelf();
     AGameState::OnDeactivate();
 }

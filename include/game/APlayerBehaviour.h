@@ -44,30 +44,30 @@ public:
     virtual TFLOAT GetAttackRangeOptimal();
     // Where to follow a_pPlayer (TNULL: the closest human); TFALSE if there's
     // nowhere to go.
-    virtual TBOOL Unk7F1665A4(TVector4 &a_rvPosition, APlayerEntity *a_pPlayer);
-    virtual TBOOL Unk7F166E50(const TVector4 &a_rcPosition, TINT a_iAttackType);
+    virtual TBOOL GetFollowPoint(TVector4 &a_rvPosition, APlayerEntity *a_pPlayer);
+    virtual TBOOL IsInAttackRange(const TVector4 &a_rcPosition, TINT a_iAttackType);
     // Each starts a schedule if there's a reason to: a forced one, the
     // teleport search, a hint.
-    virtual TBOOL Unk7F166B04();
-    virtual TBOOL Unk7F165F00();
-    virtual TBOOL Unk7F166D5C();
+    virtual TBOOL TryForcedSchedule();
+    virtual TBOOL TryTeleport();
+    virtual TBOOL TryHint();
 
     // Starts the search for a place to teleport to.
-    TBOOL Unk7F165FE4();
+    TBOOL StartTeleportSearch();
     // How far outside the view it has to be to teleport.
-    TFLOAT Unk7F16609C();
+    TFLOAT GetTeleportViewDistance();
     // Is the closest human player near and somewhere else than last time?
-    TBOOL Unk7F16667C();
-    void Unk7F166AFC(TINT a_eForced);
+    TBOOL HasClosePlayerMoved();
+    void SetForcedSchedule(TINT a_eForced);
     APlayerEntity *GetPlayer();
-    void Unk7F166C30(TVector4 &a_rvPosition, TVector4 &a_rvFacing);
-    void Unk7F166C7C(const TVector4 &a_rcPosition, const TVector4 &a_rcFacing);
+    void GetHintPlace(TVector4 &a_rvPosition, TVector4 &a_rvFacing);
+    void SetHintPlace(const TVector4 &a_rcPosition, const TVector4 &a_rcFacing);
     // Is a_pHint for it now?
-    TBOOL Unk7F166CC8(AAIHint *a_pHint);
-    TBOOL Unk7F166E88(const TVector4 &a_rcPosition);
+    TBOOL CanUseHint(AAIHint *a_pHint);
+    TBOOL IsNear(const TVector4 &a_rcPosition);
     // TFALSE for the rock and sand monsters, which it can't fight.
-    TBOOL Unk7F166EC8(ABaseEntity *a_pEntity);
-    TBOOL Unk7F166F64();
+    TBOOL CanFight(ABaseEntity *a_pEntity);
+    TBOOL IsSelectedEnemyInRange();
 
     TBOOL IsUnk10Flagged(TUINT a_uiFlag) const TSTRIPPED;
 

@@ -33,14 +33,14 @@ void ADamnBirdEgg::Update(TFLOAT a_fDeltaTime)
         TFLOAT fTime = m_pBird->GetStateTime();
         if (fTime < 0.2f) {
             TVector4 vPosition = m_vVelocity * fTime + m_vStart;
-            m_pModel->Unk7F0268FC(vPosition);
+            m_pModel->SetPosition(vPosition);
         }
         m_pModel->Update(a_fDeltaTime);
         break;
     }
     case STATE_Hatch: {
         m_pModel->Update(a_fDeltaTime);
-        TAnimation *pAnimation = m_pModel->m_pUnk48->Unk7F0286CC(m_aiAnims[m_eState]);
+        TAnimation *pAnimation = m_pModel->m_pUnk48->GetAnimation(m_aiAnims[m_eState]);
         // It fades out.
         TFLOAT fAlpha = TMath::Max(0.0f, 1.0f - pAnimation->m_fTotalTime / pAnimation->GetDuration());
         m_pModel->m_pUnk4C->SetOpacity(fAlpha);
@@ -66,7 +66,7 @@ void ADamnBirdEgg::SetState(TINT a_eState)
         vTarget.y -= 1.75f;
         m_vVelocity = vTarget - m_vStart;
         m_vVelocity.Divide(0.2f);
-        m_pModel->Unk7F0268FC(m_vStart);
+        m_pModel->SetPosition(m_vStart);
         m_pModel->SetVisible(TTRUE);
         m_pModel->m_pUnk48->AddAnim(m_aiAnims[m_eState], 0.15f, 1.0f, 1.0f);
         break;

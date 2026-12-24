@@ -12,7 +12,7 @@ class APropSwitch : public AProp {
     TDECLARE_CLASS();
 
 public:
-    void Unk7F0C2360() __asm__("fn_7F0C2360");
+    void DeleteLevelEvent() __asm__("DeleteLevelEvent__11ABaseEntity");
     APropSwitch();
     virtual ~APropSwitch();
 
@@ -25,7 +25,7 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-void Unk7F0C8EF8(AEntityParams *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("Unk7F0C8EF8__13AEntityParamsPiPCc");
+void GetBoolValue(AEntityParams *a_pProperties, TINT *a_pOut, const TCHAR *a_szName) __asm__("GetBoolValue__13AEntityParamsPiPCc");
 
 TClass *APropSwitch::GetClass() const { return &ms_oClass; }
 TObject *APropSwitch::CreateTObject() { return (TObject *)new APropSwitch(); }
@@ -47,7 +47,7 @@ APropSwitch::~APropSwitch() {}
 void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    Unk7F0C8EF8(a_pProperties, &m_iUnk144, "TriggerOnce");
+    GetBoolValue(a_pProperties, &m_iUnk144, "TriggerOnce");
 }
 
 void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
@@ -57,7 +57,7 @@ void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
         if (m_iUnk140 == 0 || m_iUnk144 == 0) {
             TBOOL bHasModel = (m_pUnk74 != TNULL);
             if (bHasModel) {
-                Unk7F0C22DC();
+                DoLevelEvent();
             } else {
                 m_iUnk140 = 1;
                 TriggerAllTargets(this);
@@ -67,7 +67,7 @@ void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
         if (m_iUnk140 == 0 || m_iUnk144 == 0) {
             m_iUnk140 = 1;
             TriggerAllTargets(this);
-            Unk7F0C2360();
+            DeleteLevelEvent();
         }
     }
 }

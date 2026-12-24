@@ -7,7 +7,7 @@ AGndMotorComponent::Surface g_aSurfaces[8] = {
     {4, 4, "surface_water"},         {5, 5, "surface_metal"}, {6, 6, "surface_grass"}, {7, 7, "surface_wood"},
 };
 
-const AGndMotorComponent::Surface *Unk7F086C1C(TINT a_iSurface)
+const AGndMotorComponent::Surface *GetSurface(TINT a_iSurface)
 {
     for (TINT i = 0; i < 8; i++) {
         TINT iFlag = 1 << (i + 8);
@@ -17,7 +17,7 @@ const AGndMotorComponent::Surface *Unk7F086C1C(TINT a_iSurface)
     return &g_aSurfaces[0];
 }
 
-const AGndMotorComponent::Surface *Unk7F086C60()
+const AGndMotorComponent::Surface *GetDefaultSurface()
 {
     return &g_aSurfaces[0];
 }
