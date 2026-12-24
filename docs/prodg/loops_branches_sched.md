@@ -1855,3 +1855,21 @@ register allocation, then removes the store, which is why it isn't in the code
 (ATerrainInterface::CreateModelInstance, 307 to 0; 1,900 orders without the local
 didn't help). In general: a store that must have existed in the middle of
 compiling but isn't in the original points to this.
+
+## `li r3,0; stw r3,x` where any register would do: the zero belongs to another variable
+
+A constant that is stored comes from the register of a variable that holds the same
+value. `T *pNotFound = TNULL; TBOOL bFound = TFALSE;` stores `bFound`'s zero from
+`pNotFound`'s register, and that is `r3` because the loop sets the pointer from a
+call's result. The `= TNULL` itself leaves nothing else behind. So look at what else
+lives in that register later (TUnk7F05BF0C::ShowLevel, unmoved by 1,000 forms of
+`bFound`).
+
+## `this` copied to `r9`, or a loaded pointer in `r0` and copied to `r3` for the call: a store that writes a member back unchanged
+
+`T *p = m_pBuffer; m_pBuffer = p;` (also through any inline that hands the pointer
+on, `m_pBuffer = Same(m_pBuffer);`) is only removed after register allocation, by
+`reload_cse_regs`. Until then `this` and the pointer live longer than the final code
+shows, which moves them out of `r3`. `m_pBuffer = m_pBuffer;` written directly is
+removed at once and does nothing. TString8's non-const `operator[]` and `MakeLower`
+match with it; their const counterparts don't have it.

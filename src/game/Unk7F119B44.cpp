@@ -64,9 +64,10 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
     TFLOAT fTime = a_pStream->m_fBack;
     TVector4 vPosition = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
     // FRAMEGAP: 32 bytes before the loop's vectors that nothing uses. With two
-    // unused vectors here only r23 and r24 are swapped, and that depends on the
-    // number of a constant's label (.LC31 here, 100 or more in the original): the
-    // original's file included about 70 more constants, so more headers.
+    // unused vectors here only r23 and r24 are swapped. They are right when the
+    // function has 7 to 18 more instructions at the time of GCSE, which are gone
+    // later (175 to 179 hash buckets, not 171): so probably a block of code that the
+    // compiler finds out late is never reached, with the two vectors in it.
     for (fTime += 0.25f; fTime <= a_pStream->m_fFront + 0.25f; fTime += 0.25f) {
         TVector4 vNext = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
         TVector4 vDirection = vNext - vPosition;
