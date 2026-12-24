@@ -60,7 +60,7 @@ public:
     // Does a probe result block the move?
     TBOOL IsBlocked(TINT a_eProbeResult);
 
-    TINT GetStaleFlags() const { return m_iStaleFlags; }
+    TINT GetStaleFlags() const TSTRIPPED;
 
 private:
     ABaseEntity *GetEntity() const TSTRIPPED;
@@ -69,6 +69,8 @@ private:
     AAINodeCache m_oStartCache; // 0x10
     AAINodeCache m_oEndCache;   // 0x40
 };
+
+inline TINT AAIPathFinder::GetStaleFlags() const { return m_iStaleFlags; }
 
 inline ABaseEntity *AAIPathFinder::GetEntity() const
 {

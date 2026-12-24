@@ -290,8 +290,9 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AA
     TINT iNumNodes = a_rCache.m_iFilledSize;
     TVector4 vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
-    // FRAMEGAP: the original has 16 unused bytes here (a TVector4 no
-    // instruction touches); everything else matches.
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction touches
+    // (Nicktoons Unite!'s version has them too). The type and name are guesses.
+    TVector4 vUnused;
     APathfindingComponent *pPathfinding = GetPathfinding(GetEntity());
     TBOOL bJump = pPathfinding->CanJump();
     TBOOL bGround = pPathfinding->IsFlagged(APathfindingComponent::FLAG_Walk);

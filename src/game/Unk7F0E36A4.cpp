@@ -464,7 +464,9 @@ void ACrustyArmoured::FindShell()
             !ms_ppShells[i]->IsState8Or9()) {
             TFLOAT fDistance = TVector4::DistanceSq(GetPosition(), ms_ppShells[i]->GetPosition());
             if (fDistance < fClosest) {
-                // FRAMEGAP: 16 bytes before vDirection's slot that nothing uses.
+                // DEADLOCAL: 16 bytes of the original's frame, before vDirection,
+                // that no instruction touches. The type and name are guesses.
+                TVector4 vUnused;
                 TFLOAT fHitDistance = fRange;
                 TVector4 vDirection;
                 vDirection = ms_ppShells[i]->GetPosition() - GetEyePosition();

@@ -725,8 +725,9 @@ void TUnk7F0BE9A4::ResolveAABBCollisions()
         { 0.0f, 0.0f, 1.0f, 1.0f },
     };
     TVector4 vPosition = GetEntity()->GetBasePosition();
-    // FRAMEGAP: 16 bytes at 0x18 of the frame: an unused `TVector4 vNormal;` here
-    // (which OpenToshi has) makes the function match.
+    // DEADLOCAL: 16 bytes of the original's frame (0x18) that no instruction
+    // touches. OpenToshi has this local here; its type and name are guesses.
+    TVector4 vNormal;
     TVector4 vHalfSize = GetEntity()->GetHalfSize();
     TUnk7F082750 *pObject = TUnk7F07DB04::GetSingleton()->Unk7F07C0D8(vPosition, vHalfSize, GetEntity()->GetCollisionObject(), TNULL, 2,
                                                                      GetEntity()->GetCollisionMask(), 0x27);

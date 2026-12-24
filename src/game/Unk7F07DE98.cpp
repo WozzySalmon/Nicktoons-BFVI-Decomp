@@ -477,8 +477,10 @@ TBOOL TUnk7F07E208::Unk7F07F25C(TUnk7F081F48 *a_pList, const TVector4 &a_rcSpher
     if (iCount > 100)
         iCount = 100;
 
-    // FRAMEGAP: 16 bytes of the original's frame before vWorld, which no
-    // instruction touches (Nicktoons Unite!'s version has them too).
+    // DEADLOCAL: 16 bytes of the original's frame, before vWorld, that no
+    // instruction touches (Nicktoons Unite!'s version has them too). The type and
+    // name are guesses, after the two vectors fn_7F080D24 has at this place.
+    TVector4 vPlaneNormal;
     TVector4 vWorld;
     TUnk7F07F25CHits oHits;
     TUnk7F07F25CRecord oHit;

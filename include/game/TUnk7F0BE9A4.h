@@ -119,8 +119,6 @@ public:
     void SetCustomGravity(TFLOAT a_fGravity) TSTRIPPED;
     void SetCustomTraction(const TVector4 &a_rcTraction) TSTRIPPED;
     void SetCustomFriction(const TVector4 &a_rcFriction) TSTRIPPED;
-    // Is it thrown, and still moving?
-    TBOOL IsLaunched() const TSTRIPPED;
 
     static Data *sm_pData __asm__("lbl_80135518");
     static TTRB *sm_pTRB __asm__("lbl_8013551C");
@@ -199,11 +197,6 @@ inline void TUnk7F0BE9A4::SetCustomFriction(const TVector4 &a_rcFriction)
 {
     m_vCustomFriction = a_rcFriction;
     m_uiFlags |= 4;
-}
-
-inline TBOOL TUnk7F0BE9A4::IsLaunched() const
-{
-    return m_fLaunchTime > 0.0f && m_vVelocity.MagnitudeSq() > 0.0f;
 }
 
 inline void TUnk7F0BE9A4::SetFacing(const TVector4 &a_rcFacing) { m_vFacing = a_rcFacing; }

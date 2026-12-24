@@ -8,7 +8,7 @@ class APropTurretBase : public AVisibleEntity {
     TDECLARE_CLASS();
 
 public:
-    APropTurretBase() {}
+    APropTurretBase() TSTRIPPED;
     APropTurretBase(const TCHAR *a_szModelName);
     virtual ~APropTurretBase() {}
     virtual const TCHAR *GetModelName() { return m_szModelName; }
@@ -19,5 +19,7 @@ public:
     const TCHAR *m_szModelName;  // 0x120
     TVector4 m_vTurretPosition;  // 0x130: where the turret's node is, once asked for
 };
+
+inline APropTurretBase::APropTurretBase() {}
 
 #endif

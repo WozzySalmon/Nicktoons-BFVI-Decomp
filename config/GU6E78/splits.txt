@@ -1836,11 +1836,13 @@ lib/opcode:
 	.vmtext     start:0x7F0B0C54 end:0x7F0BE9A4
 	.ctors      start:0x7F1EB420 end:0x7F1EB424
 	.dtors      start:0x7F1EB95C end:0x7F1EB960
+	.sbss       start:0x80136254 end:0x80136258
 
 game/Unk7F0BE9A4.cpp:
 	.vmtext     start:0x7F0BE9A4 end:0x7F0C1DC4
 	.ctors      start:0x7F1EB424 end:0x7F1EB428
 	.rodata     start:0x80057200 end:0x80057560
+	.sbss       start:0x80136258 end:0x8013625C
 
 game/Unk7F0C1DC4.cpp:
 	.vmtext     start:0x7F0C1DC4 end:0x7F0C2A84

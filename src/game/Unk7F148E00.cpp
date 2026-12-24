@@ -199,8 +199,9 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
 void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 {
     TVector4 vFacing = GetPathfinding(GetEntity())->GetMotor()->GetDesiredFacing();
-    // FRAMEGAP: the original has 16 unused bytes here (a TVector4 no
-    // instruction touches); everything else matches.
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction touches
+    // (Nicktoons Unite!'s version has them too). The type and name are guesses.
+    TVector4 vUnused;
 
     if (vFacing.MagnitudeSqXZ() > 0.0f) {
         AAIMoveProbe *pProbe = GetPathfinding(GetEntity())->GetMoveProbe();
@@ -290,6 +291,12 @@ void AAISteer::ResetComponent()
     m_pLastBlocker = TNULL;
     m_pBlocker = TNULL;
     m_fLastSolution = -10000.0f;
+}
+
+// Left out by the original linker; only its constant is left.
+static TSTRIPPED TFLOAT AAISteer_Stripped()
+{
+    return -1.0f;
 }
 
 void AAISteer::RenderConstraints()

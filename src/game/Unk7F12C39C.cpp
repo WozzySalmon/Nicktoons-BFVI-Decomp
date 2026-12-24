@@ -21,9 +21,10 @@ TVector4 &APropTurretBase::GetTurretPosition()
     if (m_vTurretPosition.IsEqual(TVector4::VEC_ZERO)) {
         GetModelComponent()->m_pModelInstance->SetMatrix(m_oMatrix);
         TINT iNode = GetModelComponent()->m_pModelInstance->GetNode("CH_TurretNode");
-        // FRAMEGAP: the original's frame has an unused 16-byte slot at 0x48
-        // (after oMatrix) that no instruction touches.
         TMatrix44 oMatrix;
+        // DEADLOCAL: 16 bytes of the original's frame (0x48, after oMatrix) that no
+        // instruction touches. The type and name are guesses.
+        TVector4 vUnused;
         GetModelComponent()->m_pModelInstance->GetBoneMatrix(iNode, &oMatrix);
         m_vTurretPosition = oMatrix.GetTranslation();
     }

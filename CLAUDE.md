@@ -194,11 +194,16 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
   `a < b`, never `!(a >= b)`: `docs/compiler.md`); if a function is still off by
   a few instructions, leave it `NonMatching` with a note instead of faking a
   match.
-- **No padding locals:** don't declare an unused local (one no instruction
-  touches) only to recreate a gap in the original's stack frame. Leave the
-  function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
-  `parked`, and come back to it with `rg FRAMEGAP src/`. Same for dummy locals
-  (`// DUMMYLOCAL:`).
+- **Unused locals only as marked `DEADLOCAL`s:** an unused local (one no
+  instruction touches) that recreates a gap in the original's stack frame is
+  allowed (owner's decision, 2026-12-24) only when the whole function is
+  `VERIFIED` with it, with a plain engine type and a `// DEADLOCAL:` comment
+  above it: the gap's size, and that type and name are guesses. Look for a
+  real source first (a temporary, an inline's local). If the function still
+  differs with it, don't add it: leave a `// FRAMEGAP:` comment at the spot and
+  log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`. Any other
+  dummy (a value computed and not used, a dead read, `x++; x--;`, an empty loop)
+  is still not written: `// DUMMYLOCAL:` at the spot, saying what matched.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg/` (and update
   `docs/prodg/INDEX.md` with `tools/prodg_index.py --fix`), engine-wide Toshi

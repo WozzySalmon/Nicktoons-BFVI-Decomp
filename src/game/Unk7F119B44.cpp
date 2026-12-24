@@ -63,7 +63,10 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
     TVector4 vGravity = TVector4::VEC_POSY * m_fGravity;
     TFLOAT fTime = a_pStream->m_fBack;
     TVector4 vPosition = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
-    // FRAMEGAP: 32 bytes before the loop's vectors that nothing uses.
+    // FRAMEGAP: 32 bytes before the loop's vectors that nothing uses. With two
+    // unused vectors here only r23 and r24 are swapped, and that depends on the
+    // number of a constant's label (.LC31 here, 100 or more in the original): the
+    // original's file included about 70 more constants, so more headers.
     for (fTime += 0.25f; fTime <= a_pStream->m_fFront + 0.25f; fTime += 0.25f) {
         TVector4 vNext = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
         TVector4 vDirection = vNext - vPosition;

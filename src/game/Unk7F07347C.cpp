@@ -221,8 +221,10 @@ void TUnk7F07347C::UpdateCorner(TINT a_iPicture, TBOOL a_bLeft, TBOOL a_bTop, TB
     pPoints[1].Set(fX1 + fSlant, fY0);
     pPoints[2].Set(fX0 + fSlant, fY1);
     pPoints[3].Set(fX1 + fSlant, fY1);
-    // FRAMEGAP: 8 bytes after avUVs that no instruction touches.
     TVector2 avUVs[4];
+    // DEADLOCAL: 8 bytes of the original's frame that no instruction touches (as
+    // in Nicktoons Unite!'s version). The type and name are guesses.
+    TVector2 vUnused;
     avUVs[0].Set(m_apSections[a_iPicture]->m_afUV[0], m_apSections[a_iPicture]->m_afUV[1]);
     avUVs[1].Set(m_apSections[a_iPicture]->m_afUV[2], m_apSections[a_iPicture]->m_afUV[3]);
     avUVs[2].Set(m_apSections[a_iPicture]->m_afUV[6], m_apSections[a_iPicture]->m_afUV[7]);

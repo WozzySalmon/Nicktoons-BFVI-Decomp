@@ -264,8 +264,10 @@ void APropCatapult::UpdateAmmo(TFLOAT a_fDeltaTime)
         pInstance = GetModelComponent()->m_pModelInstance;
     else
         pInstance = m_pBaseModel;
-    // FRAMEGAP: the original's frame has two unused 16-byte slots before oNext
-    // that no instruction touches; the rest matches.
+    // DEADLOCAL: two 16-byte slots of the original's frame, before oNext, that
+    // no instruction touches. The types and names are guesses.
+    TVector4 vUnused1;
+    TVector4 vUnused2;
     TMatrix44 oNext;
     TMatrix44 oMatrix;
     for (TINT i = 0; i < NUM_AMMO; i++) {

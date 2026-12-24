@@ -340,14 +340,15 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   that emit nothing are not written here (see "Frame gaps" below).
 
 <!-- archive: L2175-L2186 -->
-- **Frame gaps (`FRAMEGAP`):** when the original's frame has a slot no
-  instruction touches and only an unused local reproduces it, the project
-  does not write that local (CLAUDE.md, "No padding locals"). The spot gets a
-  `// FRAMEGAP:` comment saying the slot's size and offset, and the function
-  is logged `parked`. Find them with `rg FRAMEGAP src/`; the aim is to find
-  what real code left the slot (a temporary, an inline's local, a block
-  scope, a local reference: `TString8 &rString = oString;` read once left
-  an 8-byte slot and one more saved register in ALoadingScreenState).
+- **Frame gaps (`FRAMEGAP`, `DEADLOCAL`):** the original's frame has a slot no
+  instruction touches. First look for real code that left it (a temporary, an
+  inline's local, a block scope, a local reference: `TString8 &rString =
+  oString;` read once left an 8-byte slot and one more saved register in
+  ALoadingScreenState). If only an unused local reproduces it and the whole
+  function then matches, it is written with a `// DEADLOCAL:` comment (CLAUDE.md,
+  "Unused locals only as marked `DEADLOCAL`s", since 2026-12-24); if the function
+  still differs, the spot gets a `// FRAMEGAP:` comment and the function is logged
+  `parked`.
   The older padding locals were removed the same way (12 files; APlayerBehaviour
   and AGiantClam stopped linking). A second opinion (the Neon review) judged
   most of them likely dead locals in the original source, so the gaps may

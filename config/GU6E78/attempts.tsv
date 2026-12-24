@@ -12892,3 +12892,15 @@ CreateMedals__12TUnk7F061548	game/Unk7F061548	7F061BF0	claude	2026-12-24	parked	
 NormalizeMag__8TVector2	game/Unk7F171DD4	7F171E04	claude	2026-12-24	parked	17 differ: the 0.0f result should win f1 over the squared length; 26,000 generated forms
 Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-24	closer	3 differ; 130 more forms of the scale (order, helpers, constants inside inlines)
 fn_7F049644	game/Unk7F0492D8	7F049644	claude	2026-12-24	closer	4 differ; the sound call through 39 inlines with each set of constants inside
+GetClosestReachableNode__13AAIPathFinderRC8TVector4R12AAINodeCacheRiiUl	game/Unk7F1476D4	7F148444	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+fn_7F11D64C	game/Unk7F11C888	7F11D64C	claude	2026-12-24	matched	two, DEADLOCAL (owner's decision); unit linked
+fn_7F0C1314	game/Unk7F0BE9A4	7F0C1314	claude	2026-12-24	matched	OpenToshi's vNormal, DEADLOCAL (owner's decision); unit linked
+AddMoveConstraints__8AAISteerf	game/Unk7F148E00	7F149998	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+UpdateCorner__12TUnk7F07347Ciiiiii	game/Unk7F07347C	7F073E70	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+fn_7F07F25C	game/Unk7F07DE98	7F07F25C	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+SetFromEulerYX__11TQuaternionPCf	game/Unk7F16E1F4	7F16EB1C	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+FindShell__15ACrustyArmoured	game/Unk7F0E36A4	7F0E50F0	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+fn_7F12C4C4	game/Unk7F12C39C	7F12C4C4	claude	2026-12-24	matched	DEADLOCAL (owner's decision); unit linked
+RenderIfVisible__12TUnk7F17BC10	game/Unk7F17BC10	7F17BDBC	claude	2026-12-24	matched	Unite's shape (rScale, SceneMax by reference, SetFade, vDiff.Substract) and a 64-byte DEADLOCAL; unit linked
+FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	claude	2026-12-24	parked	"FRAMEGAP; with two unused vectors 4 differ (r23/r24): equal priorities, decided by the GCSE bucket of "".LC31"". Matches when the label is 100 or more (68+ more constants before it): the original included more headers. No single header does it"
+fn_7F0C6D70	game/Unk7F0C6820	7F0C6D70	claude	2026-12-24	parked	FRAMEGAP; with an unused vector 3 differ: the load of the search number is 2 insns later in the original (evolve.py, 2,200 tries)

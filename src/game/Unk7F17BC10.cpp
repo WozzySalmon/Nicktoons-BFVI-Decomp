@@ -20,10 +20,7 @@ static TFLOAT s_fContextFade2End __asm__("lbl_80135708") = 23.0f;
 template <class T>
 static inline const T &SceneMax(const T &a_rA, const T &a_rB)
 {
-    const T *p = &a_rA;
-    if (a_rA < a_rB)
-        p = &a_rB;
-    return *p;
+    return a_rA < a_rB ? a_rB : a_rA;
 }
 
 // The flags are set to 0 before 3: the zero is kept in a saved register
@@ -73,30 +70,67 @@ void TUnk7F17BC10::Update(TFLOAT a_fDeltaTime)
     m_pModelInstance->Update(a_fDeltaTime);
 }
 
+// Left out by the original linker; only its constant is left.
+static TSTRIPPED TFLOAT TUnk7F17BC10_Stripped()
+{
+    return 0.0f;
+}
+
+// Turns one of the context's two fades off (the helpers' names are guesses).
+static inline void ClearFade(TRenderContext *a_pContext, TUINT32 a_eFlag, TFLOAT &a_rfFade, TFLOAT a_fFade)
+{
+    a_pContext->m_eFlags &= ~a_eFlag;
+    a_rfFade = a_fFade;
+}
+
+// Full up to a_fStart, then falling to nothing at a_fEnd.
+static inline void SetFade(TRenderContext *a_pContext, TUINT32 a_eFlag, TFLOAT &a_rfFade, TFLOAT a_fDistance,
+                           TFLOAT a_fStart, TFLOAT a_fEnd)
+{
+    if (a_fDistance < a_fEnd) {
+        a_pContext->m_eFlags |= a_eFlag;
+        if (a_fDistance > a_fStart)
+            a_rfFade = 1.0f - (a_fDistance - a_fStart) / (a_fEnd - a_fStart);
+        else
+            a_rfFade = 1.0f;
+    } else {
+        ClearFade(a_pContext, a_eFlag, a_rfFade, 0.0f);
+    }
+}
+
+static inline void TransformSphere(TSphere &a_rSphere, const TMatrix44 &a_rcMatrix)
+{
+    TMatrix44::TransformVector(a_rSphere.m_Origin, a_rcMatrix, a_rSphere.m_Origin);
+}
+
 TBOOL TUnk7F17BC10::RenderIfVisible()
 {
+    // The field of view the detail distances are for. The original's constants
+    // start with this 1.0f, as in Nicktoons Unite!'s version; the name is a guess.
+    const TFLOAT fReferenceFOV = 1.0f;
+
     if (!IsSkeletonUpdateEnabled())
         return TFALSE;
 
-    // FRAMEGAP: the original's frame is 64 bytes larger: 0x18..0x57 is never
-    // touched (a 64-byte local, a matrix, optimised away), and the camera
-    // offset at 0x8 has its own slot below the sphere at 0x58.
     TTransformObject *pTransform = &m_TransformObject;
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     const TSphere &rcBounding = m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere;
     TUINT32 uiOldClipFlags = pContext->m_uiClipFlags;
     TINT iClipFlags = uiOldClipFlags;
 
-    TSphere oBounding;
-    oBounding.m_Origin = TVector3(rcBounding.m_Origin.x * m_TransformObject.m_vScale.x,
-                                  rcBounding.m_Origin.y * m_TransformObject.m_vScale.y,
-                                  rcBounding.m_Origin.z * m_TransformObject.m_vScale.z);
-    oBounding.m_fRadius = rcBounding.m_fRadius;
-    oBounding.m_fRadius *= SceneMax(SceneMax(m_TransformObject.m_vScale.x, m_TransformObject.m_vScale.y),
-                                    m_TransformObject.m_vScale.z);
+    TVector3 vDiff;
+    // DEADLOCAL: 64 bytes of the original's frame (0x18), between vDiff and the
+    // sphere, that no instruction touches (Nicktoons Unite!'s version has them
+    // too). The type and name are guesses.
+    TMatrix44 mUnused;
+    const TVector3 &rScale = m_TransformObject.m_vScale;
+    TSphere oBounding(TVector3(rcBounding.m_Origin.x * rScale.x, rcBounding.m_Origin.y * rScale.y,
+                               rcBounding.m_Origin.z * rScale.z),
+                      rcBounding.m_fRadius);
+    oBounding.m_fRadius *= SceneMax(SceneMax(rScale.x, rScale.y), rScale.z);
 
     TMatrix44 oMatrix = pTransform->GetLocalMatrix();
-    TMatrix44::TransformVector(oBounding.m_Origin, oMatrix, oBounding.m_Origin);
+    TransformSphere(oBounding, oMatrix);
 
     if (oBounding.m_fRadius > 0.0f) {
         iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetWorldPlanes(), uiOldClipFlags, -1);
@@ -112,10 +146,7 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
 
     TCameraObject *pCamera = pContext->m_pCamera;
     const TVector3 &rCameraPos = pCamera->GetTransformObject().GetTranslation();
-    TVector3 vDiff;
-    vDiff.x = oBounding.m_Origin.x - rCameraPos.x;
-    vDiff.y = oBounding.m_Origin.y - rCameraPos.y;
-    vDiff.z = oBounding.m_Origin.z - rCameraPos.z;
+    vDiff.Substract(oBounding.m_Origin, rCameraPos);
     TFLOAT fDistance = vDiff.Magnitude();
 
     if (m_eFlags & FLAGS_OPACITY) {
@@ -139,8 +170,8 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     TINT iLOD = 0;
     TFLOAT fLODDistance = fDistance;
     TFLOAT fFOV = pContext->m_pCamera->GetFOV();
-    if (fFOV < 1.0f)
-        fLODDistance = fDistance - (1.0f - fFOV) * 16.0f;
+    if (fFOV < fReferenceFOV)
+        fLODDistance = fDistance - (fReferenceFOV - fFOV) * 16.0f;
 
     for (TINT i = pModel->m_iNumLODs - 1; i > 0; i--) {
         if (fLODDistance > pModel->m_aLODDistances[i - 1]) {
@@ -152,33 +183,14 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     if (iLOD >= pModel->m_iNumLODs)
         iLOD = pModel->m_iNumLODs - 1;
 
-    if (fDistance < s_fContextFade1End) {
-        pContext->m_eFlags |= 0x400;
-        pContext->m_vUnk170.w = (fDistance <= s_fContextFade1Start)
-                                  ? 1.0f
-                                  : 1.0f - (fDistance - s_fContextFade1Start) /
-                                               (s_fContextFade1End - s_fContextFade1Start);
-    } else {
-        pContext->m_eFlags &= ~0x400;
-        pContext->m_vUnk170.w = 0.0f;
-    }
-
-    if (fDistance < s_fContextFade2End) {
-        pContext->m_eFlags |= 0x800;
-        pContext->m_fUnk3B4 = (fDistance <= s_fContextFade2Start)
-                                  ? 1.0f
-                                  : 1.0f - (fDistance - s_fContextFade2Start) /
-                                               (s_fContextFade2End - s_fContextFade2Start);
-    } else {
-        pContext->m_eFlags &= ~0x800;
-        pContext->m_fUnk3B4 = 0.0f;
-    }
+    SetFade(pContext, 0x400, pContext->m_vUnk170.w, fDistance, s_fContextFade1Start, s_fContextFade1End);
+    SetFade(pContext, 0x800, pContext->m_fUnk3B4, fDistance, s_fContextFade2Start, s_fContextFade2End);
 
     m_pModelInstance->SetLOD(iLOD);
     pTransform->Push();
     pContext->m_uiClipFlags = iClipFlags;
 
-    fFOV = pContext->m_fUnk3B8;
+    TFLOAT fOldShadeCoeff = pContext->m_fUnk3B8;
     TFLOAT fOldAlphaBlend = pContext->m_fUnk3B0;
     pContext->m_fUnk3B8 = m_fShadeCoeff;
 
@@ -193,8 +205,8 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     if (bAlphaBlend)
         pContext->m_fUnk3B0 = fOldAlphaBlend;
 
-    pContext->m_fUnk3B8 = fFOV;
     pContext->m_uiClipFlags = uiOldClipFlags;
+    pContext->m_fUnk3B8 = fOldShadeCoeff;
     pTransform->Pop();
     return TTRUE;
 }

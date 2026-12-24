@@ -257,8 +257,10 @@ void TQuaternion::SetFromEulerYX(const TFLOAT *a_pfAngles)
     qX.z = 0.0f;
     qX.w = fCos;
     fn_7F16A050(a_pfAngles[1] * 0.5f, fSin, fCos);
-    // FRAMEGAP: 16 unused bytes after qY (a third quaternion, for the Z axis?).
     TQuaternion qY;
+    // DEADLOCAL: 16 bytes of the original's frame, after qY, that no instruction
+    // touches. The type and name are guesses (a third one, for the Z axis?).
+    TQuaternion qZ;
     qY.x = 0.0f;
     qY.y = fSin;
     qY.z = 0.0f;

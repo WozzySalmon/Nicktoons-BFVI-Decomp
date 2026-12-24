@@ -1124,6 +1124,13 @@ void APlayerEntity::UpdateAICombo(TFLOAT a_fDeltaTime)
     }
 }
 
+// Is it thrown, and still moving? Not a member: the motor's own file would have
+// its constant.
+static inline TBOOL IsLaunched(const TUnk7F0BE9A4 *a_pMotor)
+{
+    return a_pMotor->m_fLaunchTime > 0.0f && a_pMotor->m_vVelocity.MagnitudeSq() > 0.0f;
+}
+
 void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
 {
     if ((HasPlayerFlag(FLAG_NextAttack) || IsAttackPressed(this) == TTRUE) && CanGoOnAttacking() == TTRUE) {
@@ -1156,7 +1163,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         if (m_iUnk120 == TTRUE)
             m_pEntry->UseEnergy(GetSpecialCost());
     }
-    if (Unk129(m_iUnk0C) == TTRUE && GetMotor()->IsLaunched() == TTRUE) {
+    if (Unk129(m_iUnk0C) == TTRUE && IsLaunched(GetMotor()) == TTRUE) {
         // Don't lunge off an edge.
         TVector4 vPosition = GetPosition();
         AGroundFunctor oFunctor;
