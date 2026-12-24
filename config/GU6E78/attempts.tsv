@@ -12950,3 +12950,4 @@ AABBvsOBB__10TCollisionRC8TVector4G8TVector4T2RC9TMatrix44T1	game/Unk7F18EDFC	7F
 Unk7F026B78__14AModelInstance	game/AModelInstance	7F026B78	claude	2026-12-24	matched	TMatrix44::SetBasisVector for the three rows (its w is a ?: on the row number) and Negate3(v) with the vector itself as argument
 ProcessParams__19APropPlayerTeleportP13AEntityParams	game/Unk7F139820	7F139920	claude	2026-12-24	matched	one TINT iPoint for both points: a variable with two sets is placed by global, not tied to its product by local-alloc
 CreateMedals__12TUnk7F061548	game/Unk7F061548	7F061BF0	claude	2026-12-24	matched	iRow and iColumn are two variables of the whole function, set in each of the three loops (column first)
+SelectLevel__12TUnk7F0601D8ii	game/Unk7F0601D8	7F060D68	claude	2026-12-24	matched	m_oText.GetTransform().SetTranslation(...) with the first picture's transform in a reference (found by evolve.py, seed 22)

@@ -283,7 +283,8 @@ void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
         }
         TFLOAT fLastWidth, fLastHeight;
         m_aFinds[0].GetDimensions(fLastWidth, fLastHeight);
-        m_oText.m_oTransform.SetTranslation(m_aFinds[0].GetTransform().m_aVectors[2].x - 5.0f, m_aFinds[0].GetTransform().m_aVectors[2].y - fLastHeight * fPictureScale);
+        const T2GUITransform &rTransform = m_aFinds[0].GetTransform();
+        m_oText.GetTransform().SetTranslation(rTransform.m_aVectors[2].x - 5.0f, rTransform.m_aVectors[2].y - fLastHeight * fPictureScale);
         m_oText.SetVisible(bDone);
         SetElementScale(&m_oText, 0.75f);
     }
