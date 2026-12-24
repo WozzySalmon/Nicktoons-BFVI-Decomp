@@ -65,11 +65,13 @@ void AFairy::OnEnterState(TINT a_iState)
             // Away from the player, in a random direction.
             TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
             TVector4 vMove = m_pPlayer->GetMotor()->m_vVelocity;
-            TFLOAT fUp = rRandom.GetFloat();
-            TFLOAT fSide = 1.0f - fUp;
-            fSide *= rRandom.GetFloat();
-            // DUMMYLOCAL: matches with an unused local for the third part here
-            // (1.0f - fUp - fSide); m_vVelocity.z uses fSide again.
+            // Three random parts of 1.
+            TFLOAT fUp = rRandom.GetFloatMinMax(0.0f, 1.0f);
+            TFLOAT fSide = rRandom.GetFloatMinMax(0.0f, 1.0f - fUp);
+            // DEADCODE: nothing uses the third part; m_vVelocity.z below takes fSide
+            // a second time, probably a mistake of the original's. The function
+            // matches only with it. The name is a guess.
+            TFLOAT fForward = 1.0f - fUp - fSide;
             m_vVelocity.y = -fn_7F1E897C(fUp);
             m_vVelocity.x = SignOf(vMove.x) * fn_7F1E897C(fSide);
             m_vVelocity.z = SignOf(vMove.z) * fn_7F1E897C(fSide);

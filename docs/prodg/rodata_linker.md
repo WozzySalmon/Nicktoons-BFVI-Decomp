@@ -796,3 +796,15 @@ the range in the reader's file dtk stops on the order).
 - **An `extern const` array needs its size in the declaration:** without it the
   array isn't reached through r13. `extern const T a[1]; const T a[] = {...};`
   writes it out at once, `static const` only at the end.
+
+## The order of a function's float constants shows calls that folded away
+
+GCC gives a constant its place in the pool when it first meets it, also when the
+use then folds to nothing. So constants that come "too early" are arguments of an
+inline: `0.0f, 1.0f` in front of a random number's own two constants means
+`GetFloatMinMax(0.0f, 1.0f)`, which compiles to the same instructions as
+`GetFloat()` (AFairy::OnEnterState); `0.05f` in front of the `1.0f` of
+`0.05f * (fSine + 1.0f) + 1.0f` means an inline that takes the 0.05f
+(TUnk7F05D300::Tick). `tools/fncmp.py` compares each constant's value and not
+its place, so a function can be `VERIFIED` and its file still not link: compare
+the pools with `tools/poolmap.py UNIT`, for unfinished functions too.

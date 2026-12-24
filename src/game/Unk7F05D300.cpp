@@ -113,12 +113,16 @@ void TUnk7F05D300::SetLook(TFLOAT a_fAlpha, TFLOAT a_fScale)
     m_oBack.m_oTransform.Scale(a_fScale, a_fScale);
 }
 
+// 1 to 1 + 2 * a_fAmount, for a sine. Its amount is a parameter: the original's
+// constants have the 0.05f before the 1.0f. The name is a guess.
+static inline TFLOAT Pulse(TFLOAT a_fAmount, TFLOAT a_fSine) { return a_fAmount * (a_fSine + 1.0f) + 1.0f; }
+
 void TUnk7F05D300::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_uiState > STATE_Shown) {
         m_fTime += a_fDeltaTime * 4.0f;
         TMath::NormaliseAngle(m_fTime);
-        TFLOAT fScale = 0.05f * (Unk7F1E8E0C(m_fTime) + 1.0f) + 1.0f;
+        TFLOAT fScale = Pulse(0.05f, Unk7F1E8E0C(m_fTime));
         TFLOAT fX, fY;
         m_oPicture.m_oTransform.GetTranslation(fX, fY);
         m_oPicture.m_oTransform.SetIdentity();

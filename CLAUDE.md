@@ -201,9 +201,11 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
   above it: the gap's size, and that type and name are guesses. Look for a
   real source first (a temporary, an inline's local). If the function still
   differs with it, don't add it: leave a `// FRAMEGAP:` comment at the spot and
-  log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`. Any other
-  dummy (a value computed and not used, a dead read, `x++; x--;`, an empty loop)
-  is still not written: `// DUMMYLOCAL:` at the spot, saying what matched.
+  log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`. A value
+  computed and not used is written only when the owner says yes to that one,
+  with a `// DEADCODE:` comment that says why the original had it (so far:
+  AFairy's `fForward`, 2026-12-24). Any other dummy (a dead read, `x++; x--;`, an
+  empty loop) is not written: `// DUMMYLOCAL:` at the spot, saying what matched.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg/` (and update
   `docs/prodg/INDEX.md` with `tools/prodg_index.py --fix`), engine-wide Toshi
