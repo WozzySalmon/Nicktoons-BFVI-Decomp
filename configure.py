@@ -462,7 +462,7 @@ config.libs = [
             Object(Matching, "game/Unk7F0CB4CC.cpp"),
             Object(Matching, "game/Unk7F0CB7D4.cpp"),
             Object(Matching, "game/Unk7F0CF19C.cpp"),
-            Object(NonMatching, "game/Unk7F0D2C6C.cpp"),
+            Object(Matching, "game/Unk7F0D2C6C.cpp"),
             Object(Matching, "game/AEnemyManager.cpp"),
             Object(Matching, "game/Unk7F0D93E4.cpp"),
             Object(Matching, "game/Unk7F0D98B4.cpp"),
