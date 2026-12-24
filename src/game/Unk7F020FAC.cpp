@@ -4,11 +4,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderName.h"
-
-class TUnk7F020990 {
-public:
-    void Unk7F020FAC() __asm__("fn_7F020FAC");
-};
+#include "game/ASoundBankFSB.h"
 
 // The virtual-memory area that main.dol maps (address and size).
 extern void *g_pVirtualMemory __asm__("lbl_80196B40");
@@ -41,7 +37,7 @@ TMemory::MemBlock *g_apPoolBlocks[2] __asm__("lbl_801361A0") = { Unk7F175EFC(), 
 
 T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
 
-void TUnk7F020990::Unk7F020FAC() {}
+void ASoundBankStream::UpdateLoad() {}
 
 void CreatePool(TINT a_iPool)
 {

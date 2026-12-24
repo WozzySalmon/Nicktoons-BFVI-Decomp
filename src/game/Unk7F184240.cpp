@@ -120,7 +120,7 @@ void TGCDoubleBuffer::Unk28()
     m_aBuffers[m_uiCurrent].m_uiPad = m_uiUnk0C;
 }
 
-TUnk7F2B3DA0::TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
+TGCImmediateBuffer::TGCImmediateBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_uiFlags = a_bFlag;
@@ -132,9 +132,9 @@ TUnk7F2B3DA0::TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
     m_pData = (TUINT8 *)TMemalign((a_uiAlignment + 0x1F) & ~0x1F, uiSize, TNULL);
 }
 
-TUnk7F2B3DA0::~TUnk7F2B3DA0() { TFree(m_pData); }
+TGCImmediateBuffer::~TGCImmediateBuffer() { TFree(m_pData); }
 
-void *TUnk7F2B3DA0::Lock()
+void *TGCImmediateBuffer::Lock()
 {
     if (m_uiFlags & 1)
         Clear();
@@ -142,18 +142,18 @@ void *TUnk7F2B3DA0::Lock()
     return m_pData;
 }
 
-void TUnk7F2B3DA0::Unlock()
+void TGCImmediateBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     fn_80013F34(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B3DA0::GetData() { return m_pData; }
+void *TGCImmediateBuffer::GetData() { return m_pData; }
 
-void TUnk7F2B3DA0::Release()
+void TGCImmediateBuffer::Release()
 {
     if (this)
         delete this;
 }
 
-void TUnk7F2B3DA0::Unk28() { TGCBuffer::Unk28(); }
+void TGCImmediateBuffer::Unk28() { TGCBuffer::Unk28(); }

@@ -7,6 +7,7 @@
 #include "game/AAISchedule.h"
 #include "game/AConsoleVar.h"
 #include "game/AEnemyBehaviour.h"
+#include "game/AAttackMessage.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APathfindingComponent.h"
 #include "game/APlayerEntity.h"
@@ -33,15 +34,6 @@ static TBOOL s_bPausedForCutscene = TFALSE;
 static AConsoleVar s_cvEnemyShowSurroundPosition("enemy_show_surround_position", false);
 static AConsoleVar s_cvEnemyShowLeader("enemy_show_leader", false);
 static AConsoleVar s_cvEnemyShowEnemyList("enemy_show_enemy_list", false);
-
-// The data of the packets 5 to 7: a hit.
-struct TUnk7F0CFF18Hit {
-    TINT m_eType;                                       // 0x00
-    TVector4 m_vPosition;  // 0x10
-    TINT m_iUnk20;                                      // 0x20
-    TINT m_iUnk24;                                      // 0x24
-    TVector4 m_vDirection; // 0x30
-};
 
 AEnemyBehaviour::AEnemyBehaviour(ABaseEntity *a_pEntity)
     : AAIBehaviour(a_pEntity), m_pSchedule(TNULL), m_pNavigator(TNULL), m_pLeader(TNULL), m_pUnkDC(TNULL),
@@ -283,8 +275,8 @@ void AEnemyBehaviour::BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_r
         m_pSchedule->StartSchedule(BASESCHEDULE_Death);
     } else {
         JustBeenAttacked(a_pEntity);
-        TUnk7F0CFF18Hit *pHit = (TUnk7F0CFF18Hit *)a_rPacket.m_pUnk4;
-        GetEnemyOwner()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
+        AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pUnk4;
+        GetEnemyOwner()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
         m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
     }
 }
@@ -293,7 +285,7 @@ TBOOL AEnemyBehaviour::Unk7F0CFFFC(ABaseEntity *a_pEntity, const AEntityIOPacket
 {
     if (a_pEntity == GetEntity())
         return TFALSE;
-    TINT eType = ((TUnk7F0CFF18Hit *)a_rPacket.m_pUnk4)->m_eType;
+    TINT eType = ((AAttackMessage *)a_rPacket.m_pUnk4)->m_eType;
     if (eType == 0x14 || eType == 0x1F)
         return TTRUE;
     return TFALSE;

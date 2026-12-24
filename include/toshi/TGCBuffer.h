@@ -59,10 +59,10 @@ public:
     Buffer m_aBuffers[2]; // 0x20
 };
 
-class TUnk7F2B3DA0 : public TGCBuffer {
+class TGCImmediateBuffer : public TGCBuffer {
 public:
-    TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
-    virtual ~TUnk7F2B3DA0();
+    TGCImmediateBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
+    virtual ~TGCImmediateBuffer();
 
     virtual void *Lock();
     virtual void Unlock();

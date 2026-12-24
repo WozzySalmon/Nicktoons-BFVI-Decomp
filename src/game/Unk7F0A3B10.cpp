@@ -3,6 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ASysShader.h"
 #include "game/AMaterialLibraryManagerList.h"
+#include "game/TTextureFactoryHAL.h"
 #include "toshi/TGenericParticles.h"
 #include "toshi/TMath.h"
 #include "toshi/TParticleMaterial.h"
@@ -14,12 +15,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/Unk7F17BC10.h"
 
-struct TUnk7F0A3B10Invalid {
-    TUINT8 m_aUnk00[8];
-    void *m_pTexture; // 0x8
-};
-
-extern TUnk7F0A3B10Invalid *lbl_80135748;
+extern TTextureFactoryHAL *lbl_80135748;
 
 void TParticleMaterial::Create()
 {
@@ -27,7 +23,7 @@ void TParticleMaterial::Create()
     if (pTexture)
         m_pTexture = pTexture->m_oUnk00.m_pTexture;
     if (m_pTexture == TNULL)
-        m_pTexture = lbl_80135748->m_pTexture;
+        m_pTexture = lbl_80135748->m_pUnk08;
     ASysMaterial *pMaterial = ASysShader::GetSingleton()->CreateMaterial(m_szName);
     m_pMaterial = pMaterial;
     pMaterial->m_pTextures[0] = m_pTexture;

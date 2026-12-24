@@ -5,7 +5,7 @@
 #include "toshi/TObject.h"
 
 class TIndexFactoryResourceInterface;
-class TUnk7F184240;
+class TGCBuffer;
 
 class TIndexPoolResource : public TIndexPoolResourceInterface {
     TDECLARE_CLASS();
@@ -24,7 +24,7 @@ public:
     void *GetIndices();
     TIndexFactoryResourceInterface *GetFactory() const;
 
-    TUnk7F184240 *m_pUnk38; // 0x38
+    TGCBuffer *m_pUnk38; // 0x38
 };
 
 #endif

@@ -5,6 +5,7 @@
 #include "game/AAINetwork.h"
 #include "game/AAISchedule.h"
 #include "game/APlayerBehaviour.h"
+#include "game/AAttackMessage.h"
 #include "game/APlayerEntity.h"
 #include "game/ASandMonster.h"
 #include "game/AStaticCVars.h"
@@ -24,24 +25,6 @@ extern APlayerSettings *lbl_80135580;
 // game/Unk7F14A068.cpp
 TINT TryStartTeleport(ABaseEntity *a_pEntity);
 TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition);
-
-// The data of the packets 5 to 7: a hit.
-struct TUnk7F1660A8Hit {
-    TINT m_eType;                                       // 0x00
-    TVector4 m_vPosition;  // 0x10
-    TINT m_iUnk20;                                      // 0x20
-    TINT m_iUnk24;                                      // 0x24
-    TVector4 m_vDirection; // 0x30
-};
-
-// The data of the packet 0x20: another hit.
-struct TUnk7F1660A8Hit2 {
-    TVector4 m_vPosition;                               // 0x00
-    TINT m_iUnk10;                                      // 0x10
-    TINT m_iUnk14;                                      // 0x14
-    TVector4 m_vDirection; // 0x20
-    TFLOAT m_fUnk30;                                    // 0x30
-};
 
 // Is it on the screen, playing? (bits 9 to 11 of the flags)
 static inline TBOOL IsPlaying(ABaseEntity *a_pEntity)
@@ -155,7 +138,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     case 5:
     case 6:
     case 7: {
-        TUnk7F1660A8Hit *pHit = (TUnk7F1660A8Hit *)a_rPacket.m_pUnk4;
+        AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pUnk4;
         if (!GetPlayer()->CanBeHit(pHit->m_eType))
             break;
         if (pHit->m_eType == 0x15) {
@@ -170,20 +153,20 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
                     pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
                     pHit->m_vDirection.NormaliseXZ();
                 }
-                GetPlayer()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
+                GetPlayer()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
                 m_pSchedule->StartSchedule(BASESCHEDULE_Block);
             } else {
                 JustBeenAttacked(a_pEntity);
                 if (pHit->m_eType == 0x25 && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime))
                     break;
-                GetPlayer()->SetRecoil(pHit->m_iUnk24, pHit->m_vDirection);
+                GetPlayer()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
                 m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
             }
         }
         break;
     }
     case 0x20: {
-        TUnk7F1660A8Hit2 *pHit = (TUnk7F1660A8Hit2 *)a_rPacket.m_pUnk4;
+        ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rPacket.m_pUnk4;
         if (GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetPlayer()->SetTrapped(1, pHit->m_fUnk30);
         } else if (GetPlayer()->Unk86()) {
@@ -192,11 +175,11 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
                 pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
                 pHit->m_vDirection.NormaliseXZ();
             }
-            GetPlayer()->SetRecoil(pHit->m_iUnk14, pHit->m_vDirection);
+            GetPlayer()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
             m_pSchedule->StartSchedule(BASESCHEDULE_Block);
         } else {
             JustBeenAttacked(a_pEntity);
-            GetPlayer()->SetRecoil(pHit->m_iUnk14, pHit->m_vDirection);
+            GetPlayer()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
             m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
         }
         break;

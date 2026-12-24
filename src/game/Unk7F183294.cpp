@@ -3,6 +3,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResource.h"
+#include "toshi/TGCBuffer.h"
 
 struct TIndexFactoryFormat {
     TUINT32 m_uiIndexSize;
@@ -14,55 +15,6 @@ public:
     TIndexFactoryFormat m_IndexFormat;  // 0x30
     TUINT16 m_uiMaxStaticIndices;       // 0x34
     TUINT32 m_uiFlags;                  // 0x38
-};
-
-class TUnk7F184240;
-
-class TUnk7F183908 {
-public:
-    TUnk7F184240 *m_pNext; // 0x0
-    TUnk7F184240 *m_pPrev; // 0x4
-    TUINT8 *m_pData;       // 0x8
-    TUINT32 m_uiUnk0C;     // 0xC
-    TUINT32 m_uiSize;      // 0x10
-    TUINT32 m_uiFlags;     // 0x14
-};
-
-class TUnk7F184240 : public TUnk7F183908 {
-public:
-    TUnk7F184240() __asm__("__9TGCBuffer");
-    virtual void *Lock();
-    virtual void Unlock();
-    virtual void *GetData();
-    virtual void Release();
-    virtual void Unk28();
-    virtual ~TUnk7F184240();
-};
-
-class TUnk7F1843AC : public TUnk7F184240 {
-public:
-    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__15TGCSingleBufferUiUii");
-};
-
-class TUnk7F184500 : public TUnk7F184240 {
-public:
-    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__15TGCDoubleBufferUiUii");
-
-    TINT16 m_uiNumBuffers; // 0x1C
-    TINT16 m_uiCurrent;    // 0x1E
-    struct Buffer {
-        TUINT8 *m_pData; // 0x0
-        TUINT32 m_uiPad; // 0x4
-    };
-    Buffer m_aBuffers[2]; // 0x20
-};
-
-class TUnk7F184738 : public TUnk7F184240 {
-public:
-    TUnk7F184738(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3DA0UiUii");
-
-    TUINT32 m_uiUnk1C; // 0x1C
-    TUINT32 m_uiUnk20; // 0x20
 };
 
 TDEFINE_CLASS(TIndexPoolResource, TIndexPoolResourceInterface, 0x10000, 4);
@@ -84,13 +36,13 @@ TBOOL TIndexPoolResource::Create(TIndexFactoryResourceInterface *a_pFactory, TUI
 
     switch (uiType) {
         case 1:
-            m_pUnk38 = new TUnk7F1843AC(uiSize, 0x20, bFlag);
+            m_pUnk38 = new TGCSingleBuffer(uiSize, 0x20, bFlag);
             break;
         case 2:
-            m_pUnk38 = new TUnk7F184500(uiSize, 0x20, bFlag);
+            m_pUnk38 = new TGCDoubleBuffer(uiSize, 0x20, bFlag);
             break;
         case 4:
-            m_pUnk38 = new TUnk7F184738(uiSize, 0x20, bFlag);
+            m_pUnk38 = new TGCImmediateBuffer(uiSize, 0x20, bFlag);
             break;
     }
 

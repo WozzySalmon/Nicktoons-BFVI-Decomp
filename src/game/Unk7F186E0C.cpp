@@ -41,13 +41,13 @@ TBOOL TVertexPoolResource::Create(TVertexFactoryResourceInterface *a_pFactory, T
 
     switch (uiType) {
         case 1:
-            m_pUnk5C = new TUnk7F1843AC(uiSize, 0x20, bFlag);
+            m_pUnk5C = new TGCSingleBuffer(uiSize, 0x20, bFlag);
             break;
         case 2:
-            m_pUnk5C = new TUnk7F184500(uiSize, 0x20, bFlag);
+            m_pUnk5C = new TGCDoubleBuffer(uiSize, 0x20, bFlag);
             break;
         case 4:
-            m_pUnk5C = new TUnk7F184738(uiSize, 0x20, bFlag);
+            m_pUnk5C = new TGCImmediateBuffer(uiSize, 0x20, bFlag);
             break;
     }
 

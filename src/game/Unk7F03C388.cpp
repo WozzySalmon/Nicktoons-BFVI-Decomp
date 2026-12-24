@@ -40,6 +40,14 @@
 #include "game/AMenuBackground.h"
 #include "game/AFontManager.h"
 #include "game/ACollisionModelSet.h"
+#include "game/AMusicManager.h"
+#include "game/ASimpleVOManager.h"
+#include "game/ACollisionManager2.h"
+#include "game/AMaterialManager.h"
+#include "game/AModelFactory.h"
+#include "game/AModelLoader.h"
+#include "game/ARandom.h"
+#include "game/AGUIManager.h"
 
 class ASaveLoadStartAppState : public AGameState {
 public:
@@ -56,62 +64,6 @@ public:
     TUINT8 m_aUnk[0x8];
 };
 
-class TUnk7F067140 {
-public:
-    void Unk7F067318() __asm__("LoadTRB__11AGUIManager");
-};
-
-class TUnk7F011A28 {
-public:
-    TUnk7F011A28() __asm__("__13AMusicManager");
-
-    TUINT8 m_aUnk[0x54];
-};
-
-class TUnk7F012FF8 {
-public:
-    TUnk7F012FF8() __asm__("__16ASimpleVOManager");
-
-    TUINT8 m_aUnk[0x20];
-};
-
-class ARandom {
-public:
-    ARandom() __asm__("__7ARandom");
-
-    TUINT8 m_aUnk[0x9c];
-};
-
-
-class TUnk7F07BFFC {
-public:
-    TUnk7F07BFFC() __asm__("__18ACollisionManager2");
-
-    TUINT8 m_aUnk[0x10];
-};
-
-class TUnk7F032684 {
-public:
-    TUnk7F032684() __asm__("__16AMaterialManager");
-
-    TUINT8 m_aUnk[0x15c];
-};
-
-class AModelLoader {
-public:
-    AModelLoader() __asm__("__12AModelLoader");
-
-    TUINT8 m_aUnk[0x148];
-};
-
-class TUnk7F025AD4 {
-public:
-    TUnk7F025AD4() __asm__("__13AModelFactory");
-
-    TUINT8 m_aUnk[0x10];
-};
-
-extern TUnk7F067140 *lbl_80135224;
 extern ATextureLibrary *lbl_80135190;
 extern AMenuBackground *lbl_801351E8;
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
@@ -127,8 +79,6 @@ void SetEffectsVolume(TFLOAT a_fUnk) __asm__("SetEffectsVolume__Ff");
 void SetSpeechVolume(TFLOAT a_fUnk) __asm__("SetSpeechVolume__Ff");
 void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__Fi");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
-
-void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("LoadLibrary__11AGUIManageri");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
 TObject *AAppInitState::CreateTObject() { return (TObject *)new AAppInitState(); }
@@ -157,8 +107,8 @@ void OnParticleTexturesDestroyed(AMaterialLibrary *a_pArg)
 
 void AAppInitState::OnInsertion()
 {
-    fn_7F067474(lbl_80135224, 0);
-    fn_7F067474(lbl_80135224, 1);
+    AGUIManager::ms_pSingleton->LoadLibrary(0);
+    AGUIManager::ms_pSingleton->LoadLibrary(1);
     AGameState::OnInsertion();
 }
 
@@ -167,7 +117,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
     if (AAssetStreaming::ms_pSingleton->HasActiveJobs() == 0) {
         fn_7F0110B0();
         g_oTheApp.CreateSaveData();
-        lbl_80135224->Unk7F067318();
+        AGUIManager::ms_pSingleton->LoadTRB();
         static_cast<AGameCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->LoadSettings();
 
         new AVibrationManager();
@@ -186,8 +136,8 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         TResetMonitor::GetSingleton()->ExitOnReset(1);
         pUnkD0->LoadData();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
-        new TUnk7F011A28();
-        new TUnk7F012FF8();
+        new AMusicManager();
+        new ASimpleVOManager();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
         StartLevelSoundLoad(0);
         do {
@@ -217,11 +167,11 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         AFontManager::Create();
         new AAutosaveManager();
         new ATerrainInterface(0);
-        new TUnk7F07BFFC();
+        new ACollisionManager2();
         ACollisionModel::CreateStaticCache();
-        new TUnk7F032684();
+        new AMaterialManager();
         new AModelLoader();
-        new TUnk7F025AD4();
+        new AModelFactory();
         ACutSceneBrowserState::LoadData();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
         lbl_801351E8->Create();

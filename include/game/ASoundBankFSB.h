@@ -23,7 +23,7 @@ public:
     ASoundBankStream(TINT a_iBank, const TCHAR *a_szPath);
     virtual TINT LoadSounds(const TCHAR *a_szPath);
     virtual TINT UnloadSounds();
-    virtual void UpdateLoad() __asm__("fn_7F020FAC");
+    virtual void UpdateLoad();
     virtual ~ASoundBankStream();
 };
 

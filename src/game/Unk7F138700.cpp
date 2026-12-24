@@ -8,7 +8,7 @@
 #include "game/APropCoconuke.h"
 #include "game/AEntityParams.h"
 #include "game/APickupableComponent.h"
-#include "game/TUnk7F13509CData.h"
+#include "game/ACollisionObject.h"
 #include "game/AUsePromptManager.h"
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
@@ -55,7 +55,7 @@ void APropCoconuke::PostCreate()
     AProp::PostCreate();
     m_pPickupable = new APickupableComponent(this, m_iDamage, m_iRecoil, m_fDamageRadius);
     m_iUnk60 = 0;
-    ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;
+    GetCollisionObject()->m_iUnk8C = 0;
     SetVisible(TFALSE);
     SetHash(0);
 }
@@ -138,7 +138,7 @@ void APropCoconuke::Drop(const TVector4 &a_rcPos, const TVector4 &a_rcDir, TFLOA
     SetHash(1);
     m_vVelocity = a_rcDir;
     m_iUnk60 = 0;
-    ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;
+    GetCollisionObject()->m_iUnk8C = 0;
     m_bActive = TTRUE;
     m_fGroundY = a_fTime;
     m_eState = State_Falling;

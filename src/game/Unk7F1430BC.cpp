@@ -6,7 +6,7 @@
 #include "game/AShakerComponent.h"
 #include "game/ADebrisSoundData.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F13509CData.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TStringManager.h"
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
@@ -52,7 +52,7 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
 void APropHunting::PostCreate()
 {
     AProp::PostCreate();
-    ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = ~0xB0;
+    GetCollisionObject()->m_iUnk8C = ~0xB0;
 }
 
 void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
