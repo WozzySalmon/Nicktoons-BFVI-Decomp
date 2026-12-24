@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F06E174.h"
 
@@ -89,7 +89,7 @@ void TUnk7F06EA74::UpdateNumber()
     TCHAR szNumber[16];
     TStringManager::String8IntToString(TMath::Round(m_oBar.GetValue() * 10.0f), szNumber, 10);
     TStringManager::StringCharToUnicode(m_awNumber, szNumber, -1);
-    m_oNumber.SetFont(Unk7F066560(m_pNumberStyle->m_iFont), m_pNumberStyle->m_fWidth);
+    m_oNumber.SetFont(AFontManager::GetFont(m_pNumberStyle->m_iFont), m_pNumberStyle->m_fWidth);
     m_oNumber.ShowText(m_awNumber, TTRUE);
     m_oNumber.SetWidth(m_pNumberStyle->m_fWidth);
 }

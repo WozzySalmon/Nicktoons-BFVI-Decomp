@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0664BC_H
-#define GAME_TUNK7F0664BC_H
+#ifndef GAME_AFONTMANAGER_H
+#define GAME_AFONTMANAGER_H
 
 #include "toshi/Defines.h"
 
@@ -11,9 +11,13 @@ extern T2GUIFont *lbl_80135218 __asm__("lbl_80135218"); // DebugFont
 extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C"); // CCThatsAllFolks_18
 extern TBOOL lbl_80135220 __asm__("lbl_80135220");
 
-// Take the fonts from the font manager, and give them back.
-void Unk7F0664BC();
-void Unk7F066510();
-T2GUIFont *Unk7F066560(TINT a_iFont);
+// OpenToshi's class of this name does the same with its three fonts.
+class AFontManager {
+public:
+    // Take the fonts from the font manager, and give them back.
+    static void Create();
+    static void Destroy();
+    static T2GUIFont *GetFont(TINT a_iFont);
+};
 
 #endif

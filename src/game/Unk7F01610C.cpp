@@ -1531,7 +1531,7 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
     if (a_uiFlags & 8) {
         TINT iSample;
         if ((a_uiFlags & 0x80) && pSound->m_pTrackCounts[a_iTrack] > 1)
-            iSample = pSound->Unk7F015294(a_iTrack, a_iStart, a_iEnd);
+            iSample = pSound->GetRandomSampleWeighted(a_iTrack, a_iStart, a_iEnd);
         else
             iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
         if ((a_uiFlags & 0x10) && a_pVoice->m_iUnkA4 != -1) {
@@ -1588,7 +1588,7 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
         } else if (a_uiFlags & 0x10) {
             TINT iSample;
             if ((a_uiFlags & 0x80) && pSound->m_pTrackCounts[a_iTrack] > 1)
-                iSample = pSound->Unk7F015294(a_iTrack, a_iStart, a_iEnd);
+                iSample = pSound->GetRandomSampleWeighted(a_iTrack, a_iStart, a_iEnd);
             else
                 iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
             Unk7F01ABD8(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);

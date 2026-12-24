@@ -37,7 +37,7 @@ TBOOL TUnk7F014BB4::Unk7F014CAC()
 
     Unk7F015578();
     Unk7F014D5C();
-    Unk7F015744();
+    MakeStringToIDHashTable();
     return TTRUE;
 }
 
@@ -110,7 +110,7 @@ TINT ASoundDef::Unk7F014F0C(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_rP
     case 6:
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         if ((a_uiFlags & 0x80) && m_pTrackCounts[a_iTrack] > 1)
-            iSample = Unk7F015294(a_iTrack, a_iStart, a_iEnd);
+            iSample = GetRandomSampleWeighted(a_iTrack, a_iStart, a_iEnd);
         else
             iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
         break;
@@ -151,7 +151,7 @@ void TUnk7F014BB4::Unk7F015148(ASoundBank *a_pBank)
     }
 }
 
-TINT ASoundDef::Unk7F015294(TINT a_iTrack, TINT a_iStart, TINT a_iEnd)
+TINT ASoundDef::GetRandomSampleWeighted(TINT a_iTrack, TINT a_iStart, TINT a_iEnd)
 {
     TINT iCount = m_pTrackCounts[a_iTrack];
     TArray<TINT> aWeights(10, 0);
@@ -223,7 +223,7 @@ TINT TUnk7F014BB4::Unk7F0156F0(const TCHAR *a_szName)
     return -1;
 }
 
-void TUnk7F014BB4::Unk7F015744()
+void TUnk7F014BB4::MakeStringToIDHashTable()
 {
     ASoundDefs *pSounds = m_pSounds;
     TINT iCount = pSounds->m_iCount;

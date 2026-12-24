@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "game/PoolBlocks.h"
 #include "game/AMemoryScreen.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 
 // Removed by the linker: only its numbers are left.
 AMemoryScreen::AMemoryScreen()

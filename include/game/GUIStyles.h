@@ -8,7 +8,7 @@
 
 // How a text looks.
 struct TUnk7F071B74Style {
-    TINT m_iFont;         // 0x0: of Unk7F066560
+    TINT m_iFont;         // 0x0: of AFontManager::GetFont
     TFLOAT m_afColour[3]; // 0x4
     TFLOAT m_fWidth;      // 0x10: a part of the screen's, or -1 for what the text needs
     TFLOAT m_fScale;      // 0x14
@@ -16,7 +16,7 @@ struct TUnk7F071B74Style {
 
 // How the text of a button looks (0x3C bytes).
 struct TUnk7F0683D0Style {
-    TINT m_iFont;                    // 0x0: of Unk7F066560
+    TINT m_iFont;                    // 0x0: of AFontManager::GetFont
     TFLOAT m_afHighlightedColour[3]; // 0x4
     TFLOAT m_afPressedColour[3];     // 0x10
     TFLOAT m_afColour[3];            // 0x1C
@@ -39,7 +39,7 @@ struct TUnk7F07347CStyle {
 
 // How the values one of which is chosen look (0x60 bytes).
 struct TUnk7F06A4D8Style {
-    TINT m_iFont;                          // 0x0: of Unk7F066560
+    TINT m_iFont;                          // 0x0: of AFontManager::GetFont
     TFLOAT m_afHighlightedColour[3];       // 0x4: a value while the entry is selected,
     TFLOAT m_afColour[3];                  // 0x10: and while it isn't
     TFLOAT m_afChosenColour[3];            // 0x1C: the chosen value while it isn't,

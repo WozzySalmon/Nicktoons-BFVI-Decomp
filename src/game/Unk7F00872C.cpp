@@ -36,7 +36,7 @@ T2Allocator *Unk7F00872C()
     return &g_aPoolAllocators[0];
 }
 
-TBOOL Unk7F008738(TClass *a_pClass, void *a_pData)
+TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pData)
 {
     if (!a_pClass->IsInitialized())
         a_pClass->Initialize();
@@ -59,7 +59,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     if (!m_pRenderer->CreateInterface())
         return TFALSE;
     new TUnk7F00D5F8();
-    TObject::ms_oClass.RecurseTree(TNULL, TNULL, Unk7F008738, TNULL);
+    TObject::ms_oClass.RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
     TUnk80196104::GetSingleton()->Unk7F1794D0(1);
     T2GUI::CreateSingleton();
     Unk7F18D37C();

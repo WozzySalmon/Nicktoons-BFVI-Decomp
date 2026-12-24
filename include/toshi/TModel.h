@@ -169,6 +169,8 @@ public:
     typedef TBOOL (*t_ModelLoaderTRBCallback)(TTRB *a_pTRB, TModel *a_pModel);
 
     TModel();
+    // The name with the prefix of the asset pack that is loading, if there is one.
+    static const TCHAR *TranslateSymbolName(const TCHAR *a_szName);
     virtual TBOOL Create(const TCHAR *a_szFileName, TBOOL a_bLoad) = 0;
     virtual TBOOL Create(TTMD *a_pTMD, TBOOL a_bLoad) = 0;
     virtual void Delete() = 0;

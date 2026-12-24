@@ -19,7 +19,6 @@
 
 extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
-const TCHAR *Unk7F17D7D4(const TCHAR *a_szName) __asm__("fn_7F17D7D4");
 extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
@@ -52,10 +51,10 @@ TINT lbl_801352B0 = 0;
 
 // The colliders that all the queries share, and what they found (0x370
 // bytes).
-class TUnk7F07DFF8 {
+class AOpcodeCache {
 public:
-    TUnk7F07DFF8() __asm__("fn_7F07DFF8");
-    ~TUnk7F07DFF8();
+    AOpcodeCache();
+    ~AOpcodeCache();
 
     Opcode::RayCollider m_oRayCollider;       // 0x0
     Opcode::CollisionFaces m_oFaces;          // 0xB0
@@ -68,7 +67,7 @@ public:
     Opcode::LSSCache m_oCapsuleCache;         // 0x310
 };
 
-TUnk7F07DFF8 *lbl_801352B4 = TNULL;
+AOpcodeCache *lbl_801352B4 = TNULL;
 
 // The larger of the two numbers.
 static inline TFLOAT Larger(const TFLOAT &a_rf1, const TFLOAT &a_rf2)
@@ -130,12 +129,12 @@ static TFLOAT UnkStripped0()
     return 1.414f;
 }
 
-TUnk7F07DFF8::TUnk7F07DFF8()
+AOpcodeCache::AOpcodeCache()
 {
     m_uiRayCache = (TUINT)-1;
 }
 
-TUnk7F07DFF8::~TUnk7F07DFF8()
+AOpcodeCache::~AOpcodeCache()
 {
 }
 
@@ -153,10 +152,9 @@ ACollisionModel::~ACollisionModel()
     delete m_pTree;
 }
 
-void fn_7F07E308() __asm__("fn_7F07E308");
-void fn_7F07E308()
+void ACollisionModel::CreateStaticCache()
 {
-    lbl_801352B4 = new TUnk7F07DFF8();
+    lbl_801352B4 = new AOpcodeCache();
     lbl_801352B4->m_oBoxCache.TouchedPrimitives.SetSize(0x400);
     lbl_801352B4->m_oBoxCache.TouchedPrimitives.SetGrowthFactor(0.0f);
     lbl_801352B4->m_oSphereCache.TouchedPrimitives.SetSize(0x400);
@@ -171,8 +169,7 @@ void fn_7F07E308()
     lbl_801352B4->m_oBoxCollider.mFlags &= ~3;
 }
 
-void fn_7F07E4B8() __asm__("fn_7F07E4B8");
-void fn_7F07E4B8()
+void ACollisionModel::DestroyStaticCache()
 {
     if (lbl_801352B4)
         delete lbl_801352B4;
@@ -202,7 +199,7 @@ TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
     // The file can have the tree.
     TCHAR szName[0x40];
     fn_80007FF0(szName, "CollisionTree_%d", a_iMesh);
-    void *pTree = a_pModel->m_pTRB->GetSymbolAddress(Unk7F17D7D4(szName));
+    void *pTree = a_pModel->m_pTRB->GetSymbolAddress(TModel::TranslateSymbolName(szName));
     if (pTree) {
         TINT iNumTris = (TINT)pCollision->m_uiNumIndices / 3;
         m_pMesh->mNbTris = iNumTris;

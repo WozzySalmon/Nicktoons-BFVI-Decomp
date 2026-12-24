@@ -78,7 +78,7 @@ struct ASoundDef {
     // sample's bank, or -1.
     TINT Unk7F0150A8(TINT a_iSound);
     // Picks one of the samples at random, each as likely as its weight.
-    TINT Unk7F015294(TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
+    TINT GetRandomSampleWeighted(TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
 
     const TCHAR *m_szName;  // 0x0
     TINT m_iUnk04;          // 0x4
@@ -146,7 +146,7 @@ public:
     TBOOL Unk7F015668(TINT a_iSound);
     // The number of the sound with this name, or -1.
     TINT Unk7F0156F0(const TCHAR *a_szName);
-    void Unk7F015744();
+    void MakeStringToIDHashTable();
     static TBOOL Unk7F0157DC(void *a_pName1, void *a_pName2, TINT a_iSize);
 
     const ASoundBankDef &GetBank(TINT a_iBank) const TSTRIPPED;

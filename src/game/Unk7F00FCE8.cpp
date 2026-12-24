@@ -21,8 +21,8 @@ extern T2Allocator *(*lbl_801356E4)();
 extern T2Allocator *(*lbl_801356EC)();
 
 
-TBOOL fn_7F00FCE8(TClass *a_pClass, void *a_pData) __asm__("fn_7F00FCE8");
-TBOOL fn_7F00FCE8(TClass *a_pClass, void *a_pData)
+TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pData);
+TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pData)
 {
     if (a_pClass->IsInitialized())
         a_pClass->Deinitialize();
@@ -41,7 +41,7 @@ int fn_7F00FD28(int argc, char **argv)
         TMemory::DebugPrintHALMemInfo(TNULL);
         g_oTheApp.Execute();
     }
-    TObject::ms_oClass.RecurseTree(TNULL, TNULL, fn_7F00FCE8, TNULL);
+    TObject::ms_oClass.RecurseTree(TNULL, TNULL, DeinitialiseClassCallback, TNULL);
     TFreeList::DeinitialiseAll();
     lbl_801356EC = TString8::GetDefaultAllocatorCB;
     lbl_801356E4 = TString8::GetDefaultAllocatorCB;

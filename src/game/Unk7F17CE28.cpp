@@ -13,7 +13,6 @@
 // SN's C library: sprintf.
 extern "C" int fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...);
 
-const TCHAR *Unk7F17D7D4(const TCHAR *a_szName) __asm__("fn_7F17D7D4");
 extern const TCHAR *lbl_8013571C __asm__("lbl_8013571C");
 extern TCHAR lbl_800D32B0[] __asm__("lbl_800D32B0");
 
@@ -139,9 +138,9 @@ TBOOL TModel::LoadTRB(TTRB *a_pTRB, TBOOL a_bIsAssetFile)
 
 TBOOL TModel::LoadTRB()
 {
-    TTMDSkeletonHeader *pSkeletonHeader = (TTMDSkeletonHeader *)m_pTRB->GetSymbolAddress(Unk7F17D7D4("SkeletonHeader"));
+    TTMDSkeletonHeader *pSkeletonHeader = (TTMDSkeletonHeader *)m_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("SkeletonHeader"));
     if (pSkeletonHeader) {
-        m_pSkeleton = (TSkeleton *)m_pTRB->GetSymbolAddress(Unk7F17D7D4("Skeleton"));
+        m_pSkeleton = (TSkeleton *)m_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Skeleton"));
         TKeyframeLibrary *pLibrary = GetKeyframeLibraryManager().GetLibrary(pSkeletonHeader->m_szTKLName);
         m_pSkeleton->m_KeyLibraryInstance.CreateEx(pLibrary, pSkeletonHeader->m_iTKeyCount,
                                                    pSkeletonHeader->m_iQKeyCount, pSkeletonHeader->m_iSKeyCount,
@@ -149,7 +148,7 @@ TBOOL TModel::LoadTRB()
                                                    pSkeletonHeader->m_iSBaseIndex);
     }
 
-    TTMDCollisionHeader *pCollisionHeader = (TTMDCollisionHeader *)m_pTRB->GetSymbolAddress(Unk7F17D7D4("Collision"));
+    TTMDCollisionHeader *pCollisionHeader = (TTMDCollisionHeader *)m_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Collision"));
     m_iNumCollisionMeshes = pCollisionHeader->m_iNumMeshes;
     m_pCollisionMeshes = new TModelCollisionData[pCollisionHeader->m_iNumMeshes];
 
@@ -264,7 +263,7 @@ void TModelInstance::Render()
 }
 
 // The names in a model's file start with the prefix, if there is one.
-const TCHAR *Unk7F17D7D4(const TCHAR *a_szName)
+const TCHAR *TModel::TranslateSymbolName(const TCHAR *a_szName)
 {
     if (lbl_8013571C) {
         fn_80007FF0(lbl_800D32B0, "%s_%s", lbl_8013571C, a_szName);

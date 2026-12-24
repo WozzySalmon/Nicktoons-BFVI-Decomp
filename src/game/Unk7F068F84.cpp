@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F068F84.h"
 #include "game/AInputManager2.h"
 

@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F07237C.h"
 #include "game/AGUIManager.h"
@@ -25,7 +25,7 @@ void TUnk7F07237C::SetText(const TWCHAR *a_wszText)
     TFLOAT fWidth, fHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     if (pStyle->m_fWidth == -1.0f) {
-        TFLOAT fTextWidth = GetLongestLineWidth(a_wszText, Unk7F066560(pStyle->m_iFont), fWidth * 0.85f, 1.0f);
+        TFLOAT fTextWidth = GetLongestLineWidth(a_wszText, AFontManager::GetFont(pStyle->m_iFont), fWidth * 0.85f, 1.0f);
         m_pText->SetWidth(fTextWidth);
     }
     Layout(0);

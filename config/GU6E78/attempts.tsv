@@ -2534,7 +2534,7 @@ __9TMaterial	game/Unk7F180328	7F180524	deepseek-v4.1-flash	2026-12-20	matched	jo
 __static_initialization_and_destruction_0	game/Unk7F180328	7F18B5D0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F180328_ds2 landed
 CreatePoolResource__22TVertexFactoryResourceUsUs	game/Unk7F185760	7F186C98	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 Create__22TVertexFactoryResourceP20TVertexFactoryFormatUsUl	game/Unk7F185760	7F186C78	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
-Unk7F185CBC__C12TUnk7F18585Ci	game/Unk7F185760	7F185CBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
+GetBitsPerTexel__C12TUnk7F18585Ci	game/Unk7F185760	7F185CBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 Unk7F185D64__12TUnk7F18585CPUiT1Ui	game/Unk7F185760	7F185D64	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 Unk7F185DE8__12TUnk7F18585Cii	game/Unk7F185760	7F185DE8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 Unk7F185EC8__12TUnk7F18585Ci	game/Unk7F185760	7F185EC8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
@@ -4012,7 +4012,7 @@ Unk7F0D9F88__9AWildBoari	game/Unk7F140DF0	7F141C18	deepseek-v4.1-flash	2026-12-2
 _._9AWildBoar	game/Unk7F140DF0	7F1416E0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F140DF0_ds4 landed
 fn_7F140DF0	game/Unk7F140DF0	7F140DF0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F140DF0_ds4 landed
 fn_7F141030	game/Unk7F140DF0	7F141030	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F140DF0_ds4 landed
-Unk7F184BD8__12TUnk7F2B3F60	game/Unk7F18499C	7F184BD8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F18499C_ds4 landed
+ComputePerspectiveFrustum__12TUnk7F2B3F60	game/Unk7F18499C	7F184BD8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F18499C_ds4 landed
 fn_7F012FF8	game/Unk7F011A28	7F012FF8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds4
 fn_7F014A48	game/Unk7F011A28	7F014A48	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds4
 fn_7F01436C	game/Unk7F011A28	7F01436C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds4
@@ -8183,7 +8183,7 @@ GetWorldPlanes__14TRenderContext	game/Unk7F17DBBC	7F17E1DC	claude	2026-12-22	mat
 GetWorldPlanes__14TRenderContextP6TPlanei	game/Unk7F17DBBC	7F17E2CC	claude	2026-12-22	matched	ported from Unite
 CullSphereToFrustum__14TRenderContextRC7TSpherePC6TPlaneii	game/Unk7F17DBBC	7F17E338	claude	2026-12-22	matched	ported from Unite
 CullSphereToFrustumSimple__14TRenderContextRC7TSpherePC6TPlane	game/Unk7F17DBBC	7F17E3D8	claude	2026-12-22	matched	ported from Unite
-Unk7F17E448__14TRenderContextRC8TVector4T1PC6TPlaneii	game/Unk7F17DBBC	7F17E448	claude	2026-12-22	matched	ported from Unite
+CullAABoxToFrustum__14TRenderContextRC8TVector4T1PC6TPlaneii	game/Unk7F17DBBC	7F17E448	claude	2026-12-22	matched	ported from Unite
 GetViewModelMatrix__14TRenderContext	game/Unk7F17DBBC	7F17E538	claude	2026-12-22	matched	ported from Unite
 Unk7F17E59C__14TRenderContext	game/Unk7F17DBBC	7F17E59C	claude	2026-12-22	matched	ported from Unite
 ComputePerspectiveProjection__14TRenderContextR9TMatrix44RCQ214TRenderContext14VIEWPORTPARAMSRCQ214TRenderContext16PROJECTIONPARAMS	game/Unk7F17DBBC	7F17E5B4	claude	2026-12-22	matched	ported from Unite
@@ -8241,10 +8241,10 @@ CreatePool__30TIndexFactoryResourceInterfaceUsUl	game/Unk7F17C508	7F17C5E0	claud
 __9TViewporti	game/Unk7F1818E0	7F1818E0	claude	2026-12-22	matched	ported from Unite or rewritten
 Unk7F181EC4__9TViewportPv	game/Unk7F1818E0	7F181EC4	claude	2026-12-22	matched	ported from Unite or rewritten
 __21TIndexFactoryResource	game/Unk7F183024	7F183094	claude	2026-12-22	matched	ported from Unite or rewritten
-Unk7F184A74__12TUnk7F2B3F60	game/Unk7F18499C	7F184A74	claude	2026-12-22	matched	ported from Unite or rewritten
-Unk7F184BD8__12TUnk7F2B3F60	game/Unk7F18499C	7F184BD8	claude	2026-12-22	matched	ported from Unite or rewritten
-Unk7F184D64__12TUnk7F2B3F60	game/Unk7F18499C	7F184D64	claude	2026-12-22	matched	ported from Unite or rewritten
-Unk7F184E44__12TUnk7F2B3F60	game/Unk7F18499C	7F184E44	claude	2026-12-22	matched	ported from Unite or rewritten
+ComputeOrthographicProjection__12TUnk7F2B3F60	game/Unk7F18499C	7F184A74	claude	2026-12-22	matched	ported from Unite or rewritten
+ComputePerspectiveFrustum__12TUnk7F2B3F60	game/Unk7F18499C	7F184BD8	claude	2026-12-22	matched	ported from Unite or rewritten
+ComputePerspectiveProjection__12TUnk7F2B3F60	game/Unk7F18499C	7F184D64	claude	2026-12-22	matched	ported from Unite or rewritten
+ComputeOrthographicFrustum__12TUnk7F2B3F60	game/Unk7F18499C	7F184E44	claude	2026-12-22	matched	ported from Unite or rewritten
 Destroy__18TRenderGCInterface	game/Unk7F184F78	7F185108	claude	2026-12-22	matched	ported from Unite or rewritten
 CreateModel__18TRenderGCInterfacePCci	game/Unk7F184F78	7F1853F8	claude	2026-12-22	matched	ported from Unite or rewritten
 fn_7F1855A4	game/Unk7F184F78	7F1855A4	claude	2026-12-22	matched	ported from Unite or rewritten
@@ -8633,11 +8633,11 @@ Unk7F014E48__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E48	claude	2026-12-22	matched
 Unk7F014F0C__9ASoundDefiUiRt8T2Vector2Zii12ii	game/Unk7F014BB4	7F014F0C	claude	2026-12-22	matched	sound files
 Unk7F0150A8__9ASoundDefi	game/Unk7F014BB4	7F0150A8	claude	2026-12-22	matched	sound files
 Unk7F015148__12TUnk7F014BB4P10ASoundBank	game/Unk7F014BB4	7F015148	claude	2026-12-22	matched	sound files
-Unk7F015294__9ASoundDefiii	game/Unk7F014BB4	7F015294	claude	2026-12-22	matched	sound files
+GetRandomSampleWeighted__9ASoundDefiii	game/Unk7F014BB4	7F015294	claude	2026-12-22	matched	sound files
 Unk7F015578__12TUnk7F014BB4	game/Unk7F014BB4	7F015578	claude	2026-12-22	matched	sound files
 Unk7F015668__12TUnk7F014BB4i	game/Unk7F014BB4	7F015668	claude	2026-12-22	matched	sound files
 Unk7F0156F0__12TUnk7F014BB4PCc	game/Unk7F014BB4	7F0156F0	claude	2026-12-22	matched	sound files
-Unk7F015744__12TUnk7F014BB4	game/Unk7F014BB4	7F015744	claude	2026-12-22	matched	sound files
+MakeStringToIDHashTable__12TUnk7F014BB4	game/Unk7F014BB4	7F015744	claude	2026-12-22	matched	sound files
 Unk7F0157DC__12TUnk7F014BB4PvT1i	game/Unk7F014BB4	7F0157DC	claude	2026-12-22	matched	sound files
 IsEmpty__Ct8T2Vector2Zii12	game/Unk7F014BB4	7F015808	claude	2026-12-22	matched	sound files
 Clear__t8T2Vector2Zii12	game/Unk7F014BB4	7F015848	claude	2026-12-22	matched	sound files
@@ -9262,7 +9262,7 @@ End__Ct7T2DList1ZQ212TUnk8013556011SquadMember	game/ASoundDebugState	7F014AB4	cl
 WasControllerRemoved__16ASoundDebugState	game/ASoundDebugState	7F014B54	claude	2026-12-23	matched	Written from the asm: the sound test's list and state
 fn_7F07DE98	game/Unk7F07DE98	7F07DE98	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07DFF8	game/Unk7F07DE98	7F07DFF8	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
-_._12TUnk7F07DFF8	game/Unk7F07DE98	7F07E16C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
+_._12AOpcodeCache	game/Unk7F07DE98	7F07E16C	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07E208	game/Unk7F07DE98	7F07E208	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 _._15ACollisionModel	game/Unk7F07DE98	7F07E280	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
 fn_7F07E4B8	game/Unk7F07DE98	7F07E4B8	claude	2026-12-23	matched	Ported from Unite's Unk7F064A8C to this game's OPCODE version (include/opcode/Opcode.h)
@@ -10893,7 +10893,7 @@ IsModel__12TUnk80135090PCc	game/TUnk7F0079CC	7F008450	claude	2026-12-23	matched	
 HasModel__12TUnk80135090PCc	game/TUnk7F0079CC	7F0084B4	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 HasTextures__12TUnk80135090PCc	game/TUnk7F0079CC	7F0085B4	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 HasKeyLibrary__12TUnk80135090PCc	game/TUnk7F0079CC	7F008670	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
-Unk7F008738__FP6TClassPv	game/Unk7F00872C	7F008738	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
+InitialiseClassCallback__FP6TClassPv	game/Unk7F00872C	7F008738	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 OnCreate__12AApplicationiPPc	game/Unk7F00872C	7F008778	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 __12AInputHelper	game/AInputHelper	7F008A70	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 _._12AInputHelper	game/AInputHelper	7F008AC0	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
@@ -11244,9 +11244,9 @@ SetPicture__12TUnk7F065C84PCci	game/Unk7F065C84	7F065D24	claude	2026-12-23	match
 Unload__12TUnk7F065C84	game/Unk7F065C84	7F065DAC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 LoadLibrary__12TUnk7F065C84PCci	game/Unk7F065C84	7F065E8C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 Tick__12TUnk7F065C84f	game/Unk7F065C84	7F066030	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
-Unk7F0664BC__Fv	game/Unk7F0664BC	7F0664BC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
-Unk7F066510__Fv	game/Unk7F0664BC	7F066510	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
-Unk7F066560__Fi	game/Unk7F0664BC	7F066560	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Create__12AFontManager	game/Unk7F0664BC	7F0664BC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+Destroy__12AFontManager	game/Unk7F0664BC	7F066510	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+GetFont__12AFontManageri	game/Unk7F0664BC	7F066560	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 UnpackColour__FUlRfN31	game/Unk7F0665A4	7F0665C8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 SetElementRGB__FP12T2GUIElementfff	game/Unk7F0665A4	7F066688	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 GetColourDistance__FUlUl	game/Unk7F0665A4	7F06676C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
@@ -12934,3 +12934,4 @@ OnInsertion__15ALoadLevelState	game/Unk7F040280	7F041170	claude	2026-12-24	nocha
 fn_7F0C538C	game/Unk7F0C50AC	7F0C538C	claude	2026-12-24	matched	bFound (DEADCODE, owner's yes)
 Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-24	matched	fScale = 1.0f after the if (DEADCODE, owner's yes)
 LoadFromFile__17ATerrainInterfacePCci	game/Unk7F08C314	7F08CED8	claude	2026-12-24	matched	bLoaded = TFALSE after the TRBContext, = TTRUE after m_bIsLoaded = TTRUE (DEADCODE, owner's yes)
+fn_7F18F8C0	game/Unk7F18EDFC	7F18F8C0	claude	2026-12-24	parked	TCollision::AABBvsOBB: OpenToshi's layout of the first loop (a[i] in the expression, pointers for a and T, basis vectors), 252 forms, best 19; still 14 with the current source

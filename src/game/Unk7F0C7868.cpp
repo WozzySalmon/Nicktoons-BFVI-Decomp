@@ -225,7 +225,7 @@ void TUnk7F0C7868::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlane
 {
     if (a_iClipFlags) {
         TFLOAT fHalfSize = a_pCube->m_iSize >> 1;
-        a_iClipFlags = TRenderContext::Unk7F17E448(a_pCube->m_vCentre, TVector4(fHalfSize, fHalfSize, fHalfSize), a_pPlanes, a_iClipFlags, -1);
+        a_iClipFlags = TRenderContext::CullAABoxToFrustum(a_pCube->m_vCentre, TVector4(fHalfSize, fHalfSize, fHalfSize), a_pPlanes, a_iClipFlags, -1);
         if (a_iClipFlags < 0)
             return;
     }

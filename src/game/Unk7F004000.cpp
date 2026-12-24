@@ -63,6 +63,7 @@
 #include "toshi/TScheduler.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUnk7F173460.h"
+#include "game/AFontManager.h"
 
 extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 
@@ -79,8 +80,6 @@ void fn_80018700(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_80018700"
 void fn_8003C104(TUINT32 *a_puiColour, TUINT32 a_uiDepth) __asm__("fn_8003C104");
 void fn_8003B4AC() __asm__("fn_8003B4AC");
 
-void fn_7F07E4B8() __asm__("fn_7F07E4B8");
-void fn_7F066510() __asm__("Unk7F066510__Fv");
 void fn_7F18D384() __asm__("fn_7F18D384");
 void fn_7F0110B4() __asm__("fn_7F0110B4");
 
@@ -254,7 +253,7 @@ TBOOL AApplication::OnDestroy()
         m_pUnk2C = TNULL;
         SaveLoadSKU::FreeIcons();
         TUnk7F05023C::ms_pSingleton->Unk7F05030C();
-        fn_7F07E4B8();
+        ACollisionModel::DestroyStaticCache();
         lbl_80135090->Unload();
         delete lbl_80135090;
         delete ACollisionManager2::ms_pSingleton;
@@ -267,7 +266,7 @@ TBOOL AApplication::OnDestroy()
         delete AEntityData::ms_pSingleton;
         AGameState::DestroyLoadIcon();
         T2GUITextureSectionManager::Close();
-        fn_7F066510();
+        AFontManager::Destroy();
         AGUIManager::ms_pSingleton->UnloadLibrary(0);
         AGUIManager::ms_pSingleton->UnloadLibrary(1);
         m_pStates->UnloadGUI();

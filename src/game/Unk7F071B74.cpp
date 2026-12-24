@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071B74.h"
 #include "game/AGUIManager.h"
@@ -29,7 +29,7 @@ TUnk7F071B74::~TUnk7F071B74()
 
 void TUnk7F071B74::ApplyStyle()
 {
-    T2GUIFont *pFont = Unk7F066560(m_pStyle->m_iFont);
+    T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     TFLOAT fWidth, fHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     if (m_pStyle->m_fWidth == -1.0f)

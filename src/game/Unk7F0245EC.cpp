@@ -8,7 +8,6 @@
 #include "game/ASkinShader.h"
 #include "game/TUnk7F1869B0.h"
 
-const TCHAR *Unk7F17D7D4(const TCHAR *a_szName) __asm__("fn_7F17D7D4");
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
 
@@ -20,7 +19,7 @@ void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
     for (TINT iMesh = 0; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
-        TUnkMeshData *pData = static_cast<TUnkMeshData *>(a_pTRB->GetSymbolAddress(Unk7F17D7D4(szName)));
+        TUnkMeshData *pData = static_cast<TUnkMeshData *>(a_pTRB->GetSymbolAddress(TModel::TranslateSymbolName(szName)));
         ASkinMesh *pMesh = pShader->CreateMesh(TNULL);
         static_cast<ASkinMeshHAL *>(pMesh)->Unk7F0397D0(pData);
 

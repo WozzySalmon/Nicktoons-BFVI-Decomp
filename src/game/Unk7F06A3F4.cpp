@@ -6,7 +6,7 @@
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F06A4D8.h"
 #include "game/TUnk7F071B74.h"
@@ -183,7 +183,7 @@ void TUnk7F06A4D8::UpdateColours()
 void TUnk7F06A4D8::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
 {
     TUnk7F071B74 *pText = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
-    T2GUIFont *pFont = Unk7F066560(m_pStyle->m_iFont);
+    T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     pText->SetFont(pFont, pFont->GetTextWidth(a_wszText, 1.0f));
     pText->ShowText(a_wszText, TTRUE);
     TUnk7F06A4D8Entry oEntry;

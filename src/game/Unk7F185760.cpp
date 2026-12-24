@@ -94,7 +94,7 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
         m_uiUnk7C = 0;
     }
 
-    TUINT uiBytes = Unk7F185CBC(a_ui0);
+    TUINT uiBytes = GetBitsPerTexel(a_ui0);
     TUINT uiW = a_ui2, uiH = a_ui3;
     Unk7F185D64(&uiW, &uiH, uiBytes);
     TUINT uiSize = (uiW * uiH * uiBytes) >> 3;
@@ -159,7 +159,7 @@ void TUnk7F18585C::Unk7F185B6C()
                 (uiFlags2 >> 1) & 1, m_uiUnk80);
 }
 
-TUINT TUnk7F18585C::Unk7F185CBC(TINT a_iFormat) const
+TUINT TUnk7F18585C::GetBitsPerTexel(TINT a_iFormat) const
 {
     switch (a_iFormat) {
         case 0: case 8: case 14: return 4;
@@ -270,7 +270,7 @@ void TUnk7F18585C::Unk7F1861FC()
 {
     TUINT16 uiW = m_auiSize98[0];
     TUINT16 uiH = m_auiSize98[1];
-    TINT uiBytes = (TINT)Unk7F185CBC(m_iUnk70);
+    TINT uiBytes = (TINT)GetBitsPerTexel(m_iUnk70);
     TUINT32 uiSrc = (TUINT32)m_pData;
     TUINT32 uiDst = uiSrc + ((((TINT)(m_auiSize98[0] * m_auiSize98[1] * uiBytes) >> 3) + 0x1F) & ~0x1F);
     TINT uiLevel = 0;

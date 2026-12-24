@@ -37,6 +37,10 @@ class ACollisionModel {
 public:
     ACollisionModel();
 
+    // The memory that Opcode's queries work in: one for all models.
+    static void CreateStaticCache();
+    static void DestroyStaticCache();
+
     TBOOL Create(TINT a_iMesh, TModel *a_pModel);
     void Reset();
     // A ray, with the list of what it hits (if any).

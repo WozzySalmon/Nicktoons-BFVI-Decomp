@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F0683D0.h"
 #include "game/AInputManager2.h"
@@ -16,14 +16,14 @@ void *lbl_80135238 = TNULL;
 TUnk7F0683D0::TUnk7F0683D0()
     : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374),
       m_pTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C), m_pfnCallback(TNULL), m_pUserData(TNULL),
-      m_pFont(Unk7F066560(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
+      m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
 }
 
 TUnk7F0683D0::TUnk7F0683D0(const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7F0683D0Style *a_pTextStyle)
     : TUnk7F07347C(TFALSE, TFALSE, a_pFrameStyle), m_pTextStyle(a_pTextStyle), m_pfnCallback(TNULL), m_pUserData(TNULL),
-      m_pFont(Unk7F066560(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
+      m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
 }
@@ -53,7 +53,7 @@ void TUnk7F0683D0::Init()
 void TUnk7F0683D0::SetTextStyle(const TUnk7F0683D0Style *a_pStyle)
 {
     m_pTextStyle = a_pStyle;
-    m_pFont = Unk7F066560(a_pStyle->m_iFont);
+    m_pFont = AFontManager::GetFont(a_pStyle->m_iFont);
     m_oText.SetFont(m_pFont);
     SetText(m_wszText);
 }

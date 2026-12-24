@@ -15,7 +15,7 @@ public:
     void Unk7F1857D8();
     void Unk7F185804(TUINT a_ui0, TUINT a_ui1);
 
-    TUINT Unk7F185CBC(TINT a_iFormat) const;
+    TUINT GetBitsPerTexel(TINT a_iFormat) const;
     void Unk7F185D64(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
     TINT Unk7F185DE8(TINT a_iUnk0, TINT a_iUnk1);
     void Unk7F185EC8(TINT a_iUnk0);

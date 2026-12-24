@@ -8,7 +8,6 @@
 #include "game/AWorldShader.h"
 #include "game/TUnk7F1869B0.h"
 
-const TCHAR *Unk7F17D7D4(const TCHAR *a_szName) __asm__("fn_7F17D7D4");
 
 extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
 
@@ -66,7 +65,7 @@ static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const TUnkCellRef &a_rCel
 void AModelLoader::LoadWorldMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileLOD *a_pInfo)
 {
     s_iMeshIndex = 0;
-    AWorldDatabase *pDatabase = static_cast<AWorldDatabase *>(a_pModel->m_pTRB->GetSymbolAddress(Unk7F17D7D4("Database")));
+    AWorldDatabase *pDatabase = static_cast<AWorldDatabase *>(a_pModel->m_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Database")));
     for (TINT i = 0; i < pDatabase->m_iNumModels; i++) {
         AWorldModel *pModel = pDatabase->m_ppModels[i];
         TINT iNumCells = pModel->m_iNumCells;

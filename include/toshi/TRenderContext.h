@@ -117,7 +117,7 @@ public:
     // a_iUnk isn't used.
     static TBOOL CullSphereToFrustumSimple(const TSphere &a_rSphere, const TPlane *a_pPlanes, TINT a_iUnk);
     // The same as CullSphereToFrustum for a box.
-    static TINT Unk7F17E448(const TVector4 &a_rcCentre, const TVector4 &a_rcHalfExtents, const TPlane *a_pPlanes,
+    static TINT CullAABoxToFrustum(const TVector4 &a_rcCentre, const TVector4 &a_rcHalfExtents, const TPlane *a_pPlanes,
                             TINT a_iClipFlags, TINT a_iClipFlagsMask);
     // The inverse of the model view matrix.
     const TMatrix44 &GetViewModelMatrix();

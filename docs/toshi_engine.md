@@ -174,6 +174,8 @@ front here (`AMoveHelperTouchList`).
 | `AMoveHelper` and the functors `MoveHelperFunctor`, `SlideCollisionFunctor` | `fn_7F0C9AA0`, `TUnk7F0CA710`, `TUnk7F0CA7E8` | list of 5 touched objects; `PreFilterSweptAABBPoly` is the same |
 | `AEntityFramework` | `fn_7F0C6230`, `fn_7F0C647C`, `fn_7F0C66E0` | `Startup` makes the same systems in the same order |
 | `TCollision` | `fn_7F18EDFC` to `fn_7F18F8C0` | the same six box tests in the same order |
+| `AFontManager` | `TUnk7F0664BC.h` | takes and gives back three fonts and sets a flag; `GetFont` by number |
+| `AOpcodeCache` | `TUnk7F07DFF8` | OpenBarnyard's `ACollisionModel::CreateStaticCache` fills the same caches the same way |
 
 Only the role is the same, so they keep their address: the music
 (`TUnk801350BC`, `AMusicManager` there) and the players (`TUnk8013558C`,

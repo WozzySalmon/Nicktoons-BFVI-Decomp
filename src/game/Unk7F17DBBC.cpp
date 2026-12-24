@@ -184,7 +184,7 @@ TBOOL TRenderContext::CullSphereToFrustumSimple(const TSphere &a_rSphere, const 
     return TTRUE;
 }
 
-TINT TRenderContext::Unk7F17E448(const TVector4 &a_rcCentre, const TVector4 &a_rcHalfExtents, const TPlane *a_pPlanes,
+TINT TRenderContext::CullAABoxToFrustum(const TVector4 &a_rcCentre, const TVector4 &a_rcHalfExtents, const TPlane *a_pPlanes,
                                  TINT a_iClipFlags, TINT a_iClipFlagsMask)
 {
     TINT iLeftPlanes = a_iClipFlags & a_iClipFlagsMask;

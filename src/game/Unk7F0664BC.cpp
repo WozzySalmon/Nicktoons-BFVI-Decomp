@@ -1,14 +1,14 @@
 // The fonts of the GUI.
 #include <new>
 #include "game/T2GUIFontManager.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 
 T2GUIFont *lbl_80135214 = TNULL;
 T2GUIFont *lbl_80135218 = TNULL;
 T2GUIFont *lbl_8013521C = TNULL;
 TBOOL lbl_80135220 = TFALSE; // they are loaded
 
-void Unk7F0664BC()
+void AFontManager::Create()
 {
     lbl_80135214 = T2GUIFontManager::FindFont("Rekord_16");
     lbl_80135218 = T2GUIFontManager::FindFont("DebugFont");
@@ -16,7 +16,7 @@ void Unk7F0664BC()
     lbl_80135220 = TTRUE;
 }
 
-void Unk7F066510()
+void AFontManager::Destroy()
 {
     T2GUIFontManager::ReleaseFont(lbl_80135214);
     lbl_80135214 = TNULL;
@@ -27,7 +27,7 @@ void Unk7F066510()
     lbl_80135220 = TFALSE;
 }
 
-T2GUIFont *Unk7F066560(TINT a_iFont)
+T2GUIFont *AFontManager::GetFont(TINT a_iFont)
 {
     switch (a_iFont) {
     case 0:

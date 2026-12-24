@@ -12,10 +12,10 @@ public:
     ~TUnk7F2B3F60();
 
     void Update();
-    void Unk7F184A74();
-    void Unk7F184BD8();
-    void Unk7F184D64();
-    void Unk7F184E44();
+    void ComputeOrthographicProjection();
+    void ComputePerspectiveFrustum();
+    void ComputePerspectiveProjection();
+    void ComputeOrthographicFrustum();
     void Unk7F184F34();
 
     // The projection matrix (transposed from the one the two projection

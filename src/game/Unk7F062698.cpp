@@ -8,7 +8,7 @@
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F062698.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
 

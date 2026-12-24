@@ -14,7 +14,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0601D8.h"
 #include "game/TUnk7F0637FC.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F0A7C60.h"

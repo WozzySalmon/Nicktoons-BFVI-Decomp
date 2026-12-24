@@ -7,7 +7,6 @@
 #include "game/AModelLoader.h"
 #include "game/ASkinShader.h"
 
-const TCHAR *Unk7F17D7D4(const TCHAR *a_szName) __asm__("fn_7F17D7D4");
 
 extern AModelFileMaterials lbl_801153C0 __asm__("lbl_801153C0");
 extern AModelFileMaterial s_aFileMaterials[] __asm__("lbl_800ADBC0");
@@ -19,8 +18,8 @@ extern "C" void fn_7F024478() {}
 TBOOL AModelLoader::LoadTRB(TTRB *a_pTRB, TModel *a_pModel)
 {
     TUINT32 uiLOD = 0;
-    AModelFileHeader *pHeader = static_cast<AModelFileHeader *>(a_pTRB->GetSymbolAddress(Unk7F17D7D4("Header")));
-    AModelFileMaterials *pMaterials = static_cast<AModelFileMaterials *>(a_pTRB->GetSymbolAddress(Unk7F17D7D4("Materials")));
+    AModelFileHeader *pHeader = static_cast<AModelFileHeader *>(a_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Header")));
+    AModelFileMaterials *pMaterials = static_cast<AModelFileMaterials *>(a_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Materials")));
     TUtil::MemCopy(s_aFileMaterials, pMaterials + 1, pMaterials->m_uiSize);
     lbl_801153C0 = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;

@@ -16,7 +16,7 @@
 #include "game/PoolBlocks.h"
 #include "game/AVibrationManager.h"
 #include "game/TUnk7F05023C.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F077878.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F090D4C.h"

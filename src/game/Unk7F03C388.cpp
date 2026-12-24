@@ -38,6 +38,8 @@
 #include "game/ACameraManager.h"
 #include "game/TUnk7F086C1C.h"
 #include "game/TUnk7F05023C.h"
+#include "game/AFontManager.h"
+#include "game/ACollisionModelSet.h"
 
 class ASaveLoadStartAppState : public AGameState {
 public:
@@ -125,8 +127,6 @@ void fn_7F015BD8(TFLOAT a_fUnk) __asm__("fn_7F015BD8");
 void fn_7F015C48(TFLOAT a_fUnk) __asm__("fn_7F015C48");
 void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
-void fn_7F0664BC() __asm__("Unk7F0664BC__Fv");
-void fn_7F07E308() __asm__("fn_7F07E308");
 
 void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("LoadLibrary__11AGUIManageri");
 
@@ -214,11 +214,11 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         pParticleSystem->m_fnTexturesDestroyed = fn_7F03C490;
         new AFXCompositionManager();
         T2GUIFontManager::Open("data/gui/fonts.trb");
-        fn_7F0664BC();
+        AFontManager::Create();
         new AAutosaveManager();
         new ATerrainInterface(0);
         new TUnk7F07BFFC();
-        fn_7F07E308();
+        ACollisionModel::CreateStaticCache();
         new TUnk7F032684();
         new AModelLoader();
         new TUnk7F025AD4();

@@ -3,7 +3,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0664BC.h"
+#include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F06E174.h"
 #include "game/AGUIManager.h"
@@ -34,7 +34,7 @@ void TUnk7F06E174::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F06E174::Init(const TWCHAR *a_wszLabel)
 {
-    T2GUIFont *pFont = Unk7F066560(m_pStyle->m_iFont);
+    T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     m_oLabel.SetFont(pFont, m_pStyle->m_fLabelWidth);
     m_oLabel.ShowText(a_wszLabel, TFALSE);
     m_oLabel.SetColour(PackColour(m_pStyle->m_afHighlightedColour[0], m_pStyle->m_afHighlightedColour[1], m_pStyle->m_afHighlightedColour[2], 1.0f));
