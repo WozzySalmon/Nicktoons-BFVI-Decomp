@@ -1873,3 +1873,11 @@ on, `m_pBuffer = Same(m_pBuffer);`) is only removed after register allocation, b
 shows, which moves them out of `r3`. `m_pBuffer = m_pBuffer;` written directly is
 removed at once and does nothing. TString8's non-const `operator[]` and `MakeLower`
 match with it; their const counterparts don't have it.
+
+## `mr r0,r28; cmpwi r0,0` where `combine` should have made `adde.`: a check in between that is never true
+
+A copy and its test stay apart only if the copy gets a second value in between, in a
+branch that goes away after `combine`: `T b = a; if (a & 2) b = 0; if (b)` with an `a` that
+is 0 or 1, or an inline with two returns. cse doesn't know which bits a value can have, only
+`combine` does, so the label is still there when it looks at the copy. Found by Gemini 4
+Neon (fn_7F0289B8). Without the second value the code is joined again.

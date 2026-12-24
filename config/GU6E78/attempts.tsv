@@ -12966,3 +12966,8 @@ fn_7F187498	game/Unk7F187468	7F187498	claude	2026-12-24	nochange	corner coordina
 fn_7F0289B8	game/Unk7F0289B8	7F0289B8	claude	2026-12-24	nochange	types of the flags, helpers that return the result, all switches with labels 0-3 (845), bScaled shared: none
 __vc__8TString8i	game/Unk7F1771F0	7F178668	claude	2026-12-24	matched	GetWritableBuffer: the pointer read and written back (DEADCODE, owner's yes)
 MakeLower__8TString8	game/Unk7F1771F0	7F178560	claude	2026-12-24	matched	GetWritableBuffer, as operator[]
+fn_7F0289B8	game/Unk7F0289B8	7F0289B8	gemini-4-neon	2026-12-24	closer	a dummy VERIFIES: TBOOL bCheck = bSkin; if (bSkin & 2) bCheck = TFALSE; if (bCheck). A never-true check that only combine folds, with a second value for the copy. 59 forms; docs/units/game/Unk7F0289B8.md
+fn_7F0289B8	game/Unk7F0289B8	7F0289B8	claude	2026-12-24	nochange	about 20 different never-true checks give the same bytes; checks of the model's flags don't (5 at best)
+fn_7F187498	game/Unk7F187468	7F187498	gemini-4-neon	2026-12-24	nochange	sched1 has the exact order with the depth read directly; sched2 ties at priority 42 and the colour byte has more dependents. 37 forms; docs/units/game/Unk7F187468.md
+FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	gemini-4-neon	2026-12-24	nochange	exact hash values: 348-359, 364-367 or 372-379 insns at GCSE; the two vectors aren't in a closed block. 42 forms; docs/units/game/Unk7F119B44.md
+FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	claude	2026-12-24	nochange	the missing insns can sit right after the loop (a dummy there VERIFIES with two unused vectors: a never-true test, or the two default lines five times); setters, defaults and one pHit don't
