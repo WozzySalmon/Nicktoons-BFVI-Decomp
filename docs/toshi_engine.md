@@ -183,9 +183,11 @@ Only the role is the same, so they keep their address: the music
 
 ## Function names: whose they are
 
-The disc has no function names. A name is the developers' own only when the code
-is the same as in OpenToshi, OpenBarnyard or OpenJPOG. The others are ours and say
-what the function's code does. A few also needed a caller to make sense of the
+The disc has no function names (class names are there, as text in each `TClass`).
+Where the code is the same as in OpenToshi, OpenBarnyard or OpenJPOG, we use their
+name. Those are fan decompilations too: some of their names are the developers' own
+(OpenJPOG's game came with the engine in DLLs, which list function names), others
+may be their authors'. The rest are ours and say what the function's code does. A few also needed a caller to make sense of the
 code, so trust them less:
 
 - `AddHitEnergy`, `AddKillEnergy` (`TUnk7F10E30CEntry`): both add energy; an enemy
