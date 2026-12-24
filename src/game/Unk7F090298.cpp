@@ -27,7 +27,9 @@ struct ShadowType {
 
 TMatrix44 lbl_800CC420[TUnk7F090298::MAX_SHADOWS];
 
-ShadowType lbl_800CC820[] = {
+// Const, so the constructor can read a name before it stores the position.
+extern const ShadowType lbl_800CC820[];
+const ShadowType lbl_800CC820[] = {
     { "Fx_Shadow.trb", ShadowColour(0xFFFFFFFF) },
     { "Fx_ShadowBright.trb", ShadowColour(0x0094E6FF) },
     { "Fx_ShadowBright.trb", ShadowColour(0xFAA000FF) },
@@ -91,6 +93,7 @@ void TUnk7F090298::FindGround(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObj
 {
     m_ucFlags &= ~(FLAG_VISIBLE | FLAG_ON_GROUND);
     TUnk7F0909E0 oFunctor;
+    TINT iFlags = 0;
     TFLOAT fDistance = 6.0f;
     if (m_uiType == 0)
         fDistance += fDistance;
@@ -98,20 +101,22 @@ void TUnk7F090298::FindGround(const TVector4 &a_rcPosition, TUnk7F082750 *a_pObj
     TVector4 vStart = a_rcPosition;
     vStart.y -= 0.2f;
     TUnk7F082750 *pGround =
-        TUnk7F07DB04::ms_pSingleton->Unk7F07C9F4(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, 0, ~0xB0, 4);
+        TUnk7F07DB04::ms_pSingleton->Unk7F07C9F4(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, iFlags, ~0xB0, 4);
     m_uiFrames = ARandom::ms_pSingleton->m_oRandom.GetInt(20) + 10;
     if (pGround) {
-        TINT iNumHits = oHits.Size();
+        TUnk7F081930Items *pHits = &oHits;
+        TINT iNumHits = pHits->Size();
         TFLOAT fNearest = 9999.0f;
         TINT iNearest = -1;
         for (TINT i = 0; i < iNumHits; i++) {
-            if (!oHits.m_aItems[i].m_pOwner && oHits.m_aItems[i].m_fDistance < fNearest) {
-                fNearest = oHits.m_aItems[i].m_fDistance;
+            TUnk7F081930Item &rItem = pHits->At(i);
+            if (!rItem.m_pOwner && rItem.m_fDistance < fNearest) {
+                fNearest = rItem.m_fDistance;
                 iNearest = i;
             }
         }
         if (iNearest >= 0) {
-            TVector4 vNormal = Unk7F081EA4(&oHits.m_aItems[iNearest]);
+            TVector4 vNormal = Unk7F081EA4(&pHits->At(iNearest));
             if (vNormal.y <= -0.5f) {
                 m_fNormalX = vNormal.x;
                 m_fNormalY = vNormal.y;

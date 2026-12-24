@@ -1449,3 +1449,32 @@ label with two jumps to it, where CSE forgets what is equal. After that GCSE's
 copy propagation puts the test's register in. So the place where the original
 changes registers is the end of CSE's block, not a second variable's scope: look
 for what uses the *first* register after the loop.
+
+## A zero loaded early or shared by stores it has nothing to do with: a variable that is 0 and used again later
+
+Signs: `li rN,0` before other loads where ours has it later; one `li r0,0` for two
+stores; a second zero next to a loop counter's; a fresh `li r0,0` before the
+first test of a loop. CSE replaces every 0 by the register holding the 0 that is
+used *last* in the function, so some variable is set to 0 there and used further
+down. To find where: put `TINT zF;` at the top, `zF = 0;` at each spot and
+`zF = 1;` at a later one (a diagnosis, not code to keep). Then look for the real
+variable:
+
+- a local passed as an argument that is written as a literal in ours:
+  `TINT iFlags = 0;` ... `Unk7F07C9F4(..., iFlags, ~0xB0, 4)`
+  (`TUnk7F090298::FindGround`);
+- a flag the loop sets and only an assert read (`bFound`: the entity system's
+  two table loops); then nothing in the code uses it: ask the owner
+  (`DEADCODE`).
+
+The same goes for a float constant: a `1.0f` still wanted after an `if` moves
+the loads inside it (`TUnk7F05D300::Tick`).
+
+## Stores of a struct copy after a table read that comes later in the source: the table is const
+
+The scheduler may move a load above earlier stores only when they can't overlap;
+a read of a `const` table can't be changed by a store. The shadow's constructor
+copies `TVector4::VEC_ZERO` into the position and then reads
+`lbl_800CC820[a_iType].m_szModel`; the original stores the position last. With
+`const ShadowType lbl_800CC820[]` it matches (23 to 0; no order of the
+statements does it). That holds for a table built by a constructor in `.bss` too.

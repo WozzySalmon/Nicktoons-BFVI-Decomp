@@ -12919,3 +12919,5 @@ MoveAllFinishedJobs__17ATerrainInterfaceRt7T2SList1ZQ217ATerrainInterface7JobSlo
 Load__12TUnk7F086C1C	game/Unk7F087AD0	7F087E88	claude	2026-12-24	matched	an inline TBOOL (Load() == ERROR_OK) compared with != TTRUE, for all three loads: its label keeps CSE's path from reaching the second TNULL
 fn_7F049644	game/Unk7F0492D8	7F049644	claude	2026-12-24	matched	fn_7F015A64 was declared void here; it returns a TINT: a call that sets r3 orders li r3/li r4 the other way
 Hash__11AAINodeHashP7AAINode	game/Unk7F152690	7F1528D8	claude	2026-12-24	matched	the bucket indexed directly and passed to an inline T2SList::PushBack: an inline's argument is expanded as one sum, which puts the constant last
+FindGround__12TUnk7F090298RC8TVector4P12TUnk7F082750	game/Unk7F090298	7F090478	claude	2026-12-24	matched	a local TINT iFlags = 0 passed to the search (a zero that outlives the hit list's constructor), the list through a pointer set in the if, At(i) and an item reference
+__12TUnk7F090298if	game/Unk7F090298	7F090298	claude	2026-12-24	matched	the table of models is const: its read may pass the stores of the position
