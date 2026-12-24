@@ -58,6 +58,9 @@ Each rewrite is one that has been the real answer for some function:
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
           inline helper that returns it (GetGruntType; `({ ... })` stands
           for it)
+  ptr     an object reached through a pointer taken first: `T *p = &a->m_oX;
+          p->Get(i)` for `a->m_oX.Get(i)` (APlayerEntity::UpdateClimbing:
+          the last 6 of 1,510 instructions)
   getter  a member read or an array's address through an inline accessor
           (MutGet, MutRef and MutItems stand for them; fn_7F078188's
           GetVectors, TPlane's GetNormal), or
@@ -241,7 +244,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null", "ptr"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -504,6 +507,44 @@ class Mutator:
                 n += 1
                 first = block[at[0][0]].start
                 self.add(f"ref {e}", (first, first, f"__typeof__({e}) &rTmp{n} = {e}; "), *[(a, b, f"rTmp{n}") for _, a, b in at])
+
+    def do_ptr(self):
+        """`a->b()->m_oX.Get(i)` through `T *p = &a->b()->m_oX;`, for one use or all in the statement."""
+        t, n = self.t, 0
+        for block in self.lists():
+            for s in block:
+                if s.kind in ("label", "for", "while", "do"):
+                    continue
+                stop = s.head[1] if s.head else s.end
+                found = {}
+                for m in re.finditer(r"(?<=[\w)\]])\.(?=[A-Za-z_])", t[s.start:stop]):
+                    b = i = s.start + m.start()
+                    while i > s.start:  # back over the postfix expression in front of the dot
+                        c = t[i - 1]
+                        if c in ")]":
+                            depth, i = 1, i - 1
+                            while depth and i > s.start:
+                                i -= 1
+                                depth += (t[i] in ")]") - (t[i] in "([")
+                        elif c.isalnum() or c in "_.":
+                            i -= 1
+                        elif t[i - 2:i] in ("->", "::"):
+                            i -= 2
+                        else:
+                            break
+                    e = self.src[i:b]
+                    if re.match(r"[A-Za-z_]", e) and not re.match(r"(return|new|delete)\b", e):
+                        found.setdefault(e, []).append((i, b + 1))
+                before = t[:s.start].rstrip()
+                bare = before and before[-1] not in "{};:"
+                if bare and self.decl(s):
+                    continue
+                for e, at in found.items():
+                    for k, uses in enumerate([at] if len(at) == 1 else [at, *([u] for u in at)]):
+                        n += 1
+                        edits = [(s.start, s.start, ("{ " if bare else "") + f"__typeof__({e}) *pTmp{n} = &{e}; ")]
+                        edits += [(a, b, f"pTmp{n}->") for a, b in uses]
+                        self.add(f"ptr {e[-40:]} {k}", *edits, *([(s.end, s.end, " }")] if bare else []))
 
     def do_swap(self):
         flip = {"==": "!=", "!=": "=="}

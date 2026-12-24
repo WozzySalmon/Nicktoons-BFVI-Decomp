@@ -12876,3 +12876,5 @@ FindPath__10AAINetworkP7AAINodeT1P11ABaseEntityRiiiPf	game/Unk7F14E714	7F14F998	
 GetClosestNode__10AAINetworkRC8TVector4fPP7AAINodei	game/Unk7F14E714	7F14EAE0	claude	2026-12-23	matched	counter set twice, as in Unite's GetClosestNode
 __aml__11TQuaternionRC11TQuaternion	game/Unk7F16E1F4	7F16E24C	claude	2026-12-23	matched	all sixteen products in locals first, then the sums
 SetFromEulerYX__11TQuaternionPCf	game/Unk7F16E1F4	7F16EB1C	claude	2026-12-23	parked	FRAMEGAP: 16 unused bytes after qY, everything else the same; 187 forms of the two quaternions tried
+Create__15TParticleSystemRCQ215TParticleSystem11ACreateData	game/Unk7F0A4938	7F0A600C	claude	2026-12-23	matched	the shared buffers' log2 and mask in their own inline that takes the size (as Unite's fn_7F21EAB0); unit linked with all five types' statics instantiated here
+UpdateClimbing__13APlayerEntityf	game/Unk7F0FEF50	7F102B80	claude	2026-12-23	matched	the matrix through a pointer before the row is read (TMatrix44 *pMatrix = &...->m_oMatrix); unit linked

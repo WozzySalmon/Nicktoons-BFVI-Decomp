@@ -24,22 +24,24 @@ public:
     TSharedBuffer() : m_oArray(4, MAX_NODES) {}
     ~TSharedBuffer() { SetSize(0); }
 
+    // Works out the shift and mask for nodes of a_iSize elements (a power of
+    // two): its log2 is the exponent of a float. The name is made up.
+    static void SetNodeSize(TINT a_iSize)
+    {
+        TFLOAT fSize = a_iSize;
+        ms_iMainIndexShift = (*(TINT *)&fSize >> 23) - 0x7F;
+        ms_iSubIndexMask = (1 << ms_iMainIndexShift) - 1;
+    }
+
     // Makes a_iNumNodes nodes and puts them in the free list.
-    // FRAMEGAP: the original gives each fSize a stack slot of its own after
-    // Resize's parameter; here all of a function's share one (see
-    // docs/prodg/stack_frames_temps.md, "A float read as an int").
     static void CreateSharedBuffers(TINT a_iNumNodes)
     {
         ms_iNumNodes = a_iNumNodes;
         ms_oFreeList.SetNumElements(a_iNumNodes);
-        TINT iSize = BUFSIZE;
         ms_pNodes = new TNode[ms_iNumNodes];
         for (TINT i = 0; i < ms_iNumNodes; i++)
             ms_oFreeList[i] = &ms_pNodes[i];
-        // log2 of the size, from the exponent of a float.
-        TFLOAT fSize = iSize;
-        ms_iMainIndexShift = (*(TINT *)&fSize >> 23) - 0x7F;
-        ms_iSubIndexMask = (1 << ms_iMainIndexShift) - 1;
+        SetNodeSize(BUFSIZE);
     }
 
     static void DestroySharedBuffers()

@@ -18,6 +18,29 @@
 
 TParticleSystem *TParticleSystem::s_pSingleton = TNULL;
 
+// The static members of the five buffer types. Unk7F09427C.cpp has the index
+// constants of the first four as well, and those are the ones the code uses.
+template TSharedBuffer<TFLOAT, 32>::TNode *TSharedBuffer<TFLOAT, 32>::ms_pNodes;
+template TINT TSharedBuffer<TFLOAT, 32>::ms_iNumNodes;
+template TSharedBuffer<TVector4, 32>::TNode *TSharedBuffer<TVector4, 32>::ms_pNodes;
+template TINT TSharedBuffer<TVector4, 32>::ms_iNumNodes;
+template TSharedBuffer<TUINT8, 32>::TNode *TSharedBuffer<TUINT8, 32>::ms_pNodes;
+template TINT TSharedBuffer<TUINT8, 32>::ms_iNumNodes;
+template TSharedBuffer<TUINT32, 32>::TNode *TSharedBuffer<TUINT32, 32>::ms_pNodes;
+template TINT TSharedBuffer<TUINT32, 32>::ms_iNumNodes;
+template TSharedBuffer<TQuaternion, 32>::TNode *TSharedBuffer<TQuaternion, 32>::ms_pNodes;
+template TINT TSharedBuffer<TQuaternion, 32>::ms_iNumNodes;
+template TINT TSharedBuffer<TFLOAT, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TFLOAT, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TVector4, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TVector4, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TUINT8, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TUINT8, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TUINT32, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TUINT32, 32>::ms_iSubIndexMask;
+template TINT TSharedBuffer<TQuaternion, 32>::ms_iMainIndexShift;
+template TINT TSharedBuffer<TQuaternion, 32>::ms_iSubIndexMask;
+
 TParticleSystem::ACreateData::ACreateData()
 {
     m_iMaxFloats = 16000;
@@ -53,6 +76,23 @@ TParticleSystem::TParticleSystem(const ACreateData &a_rcCreateData)
     }
     s_pCreatingSystem = this;
     Create(a_rcCreateData);
+}
+
+TParticleSystem::TParticlesNode::~TParticlesNode()
+{
+    // Every node destroys the shared buffers; after the first one they are
+    // already empty.
+    TParticleFloatBuffer::DestroySharedBuffers();
+    TParticleV4Buffer::DestroySharedBuffers();
+    TParticleUCharBuffer::DestroySharedBuffers();
+    TParticleUIntBuffer::DestroySharedBuffers();
+    TParticleQuatBuffer::DestroySharedBuffers();
+}
+
+TParticleSystem::AMeshNode::~AMeshNode()
+{
+    if (m_pMesh)
+        m_pMesh->DestroyResource();
 }
 
 TParticleSystem::~TParticleSystem()
@@ -480,21 +520,4 @@ void TParticleSystem::SetModelView(const TMatrix44 &a_rcModelView)
     }
     pRender->GetCurrentContext()->SetModelViewMatrix(a_rcModelView);
     GetParticleOffsets();
-}
-
-TParticleSystem::AMeshNode::~AMeshNode()
-{
-    if (m_pMesh)
-        m_pMesh->DestroyResource();
-}
-
-TParticleSystem::TParticlesNode::~TParticlesNode()
-{
-    // Every node destroys the shared buffers; after the first one they are
-    // already empty.
-    TParticleFloatBuffer::DestroySharedBuffers();
-    TParticleV4Buffer::DestroySharedBuffers();
-    TParticleUCharBuffer::DestroySharedBuffers();
-    TParticleUIntBuffer::DestroySharedBuffers();
-    TParticleQuatBuffer::DestroySharedBuffers();
 }

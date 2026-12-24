@@ -1423,3 +1423,12 @@ are an inline member function of the nested struct.
 - **Pointer of a loop reduced or not:** the loop pass makes a pointer of its
   own for an address when `lifetime * threshold * (benefit - 2) >= insns of the
   loop`; `&pItems[j].m_x` has benefit 10, `&pItem->m_x` with `pItem++` 2.
+
+## A copied matrix row whose index is in r0 and not r9: take the matrix through a pointer
+
+`vEnd = GetCollisionObject()->m_oMatrix.AsBasisVector4(eAxis);` puts the row's
+offset in r9; the original had it in r0, with the stack address formed earlier.
+`TMatrix44 *pMatrix = &GetCollisionObject()->m_oMatrix;` and then
+`pMatrix->AsBasisVector4(eAxis)` gives that (APlayerEntity::UpdateClimbing, 6 of
+1,510 instructions). A reference to the matrix doesn't. `tools/mutate.py` and
+`tools/evolve.py` try it as `ptr`.

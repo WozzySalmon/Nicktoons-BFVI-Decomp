@@ -10,14 +10,14 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
-| [`class_vtables_templates.md`](class_vtables_templates.md) | 34 | 404 | 25.3 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 34 | 421 | 26.4 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 95 | 798 | 49.7 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 540 | 36.7 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1704 | 106.9 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1285 | 80.0 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1425 | 90.2 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1434 | 90.7 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -65,6 +65,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:380` (new) — An inline function's constant in the wrong unit
 - `class_vtables_templates.md:397` — Inline virtual functions after the template functions, without the class's own vtable
 - `class_vtables_templates.md:403` — Order of template members in the file
+- `class_vtables_templates.md:406` — Linking a file that owns a class: every inline member is emitted there, in the order written; vtables of local classes come out in reverse; template statics in two files
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 
@@ -902,6 +903,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1413` — Fields of a local read through a pointer (`lfs f0,0(r31)`) in one half of a function and from the stack in the other
 - `regs_loads_stores.md:1419` — All float registers of a vector step are one lower than ours
 - `regs_loads_stores.md:1423` — Pointer of a loop reduced or not
+- `regs_loads_stores.md:1427` — a copied matrix row whose offset is in r0 where ours has r9: reach the matrix through a pointer taken first
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

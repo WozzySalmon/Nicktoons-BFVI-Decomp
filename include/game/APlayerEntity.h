@@ -333,8 +333,6 @@ public:
     void StopMoved() TSTRIPPED;
     void SetRespawnPoint(const TVector4 &a_rcPosition) TSTRIPPED;
 
-    static TINT GetMaxHealth() { return ms_pData->m_iUnk04; }
-
     // What all characters share.
     static TUnk80135580 *ms_pData __asm__("lbl_80135580");
     static TTRB *ms_pPlayerTRB __asm__("lbl_8013557C");
@@ -437,6 +435,51 @@ inline TBOOL APlayerEntity::IsClimbState(TINT a_iState)
     return TFALSE;
 }
 
+// The original emits these in this order in Unk7F0FEF50.cpp.
+inline TINT APlayerEntity::GetCharacter() { return -1; }
+inline TBOOL APlayerEntity::IsTrapped() { return m_bTrapped; }
+inline TINT APlayerEntity::Unk85() { return 0; }
+inline TINT APlayerEntity::Unk86() { return 0; }
+inline TINT APlayerEntity::Unk102() { return -1; }
+inline TINT APlayerEntity::Unk103() { return 0; }
+inline TINT APlayerEntity::GetNextAttackState(TINT a_iState) { return -1; }
+inline TBOOL APlayerEntity::Unk128(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk129(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk141(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk145(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk147(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk149(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk151(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::Unk153(TINT a_iState) { return TFALSE; }
+inline void APlayerEntity::InitCowerState() {}
+inline TBOOL APlayerEntity::UpdateCowerState() { return TTRUE; }
+inline TFLOAT APlayerEntity::GetStepUpHeight() { return ms_pData->m_fUnk58; }
+
+inline TBOOL APlayerEntity::IsAttackState(TINT a_iState)
+{
+    TBOOL bResult = TFALSE;
+    if (Unk129(a_iState) || Unk128(a_iState) || GetStates()->m_iShellThrow == a_iState)
+        bResult = TTRUE;
+    return bResult;
+}
+
+inline TBOOL APlayerEntity::IsMoveState(TINT a_iState)
+{
+    const States *pStates = GetStates();
+    if (pStates->m_iIdle == a_iState || pStates->m_iWalk == a_iState || pStates->m_iRun == a_iState || pStates->m_iRunStop == a_iState ||
+        pStates->m_iWadeIdle == a_iState || pStates->m_iWade == a_iState || pStates->m_iAltIdle == a_iState || pStates->m_iRestart == a_iState)
+        return TTRUE;
+    return IsFidgetState(a_iState) == TTRUE;
+}
+
+inline TBOOL APlayerEntity::CanClimb()
+{
+    if (GetClimbStates()->m_iIdle != -1 && (IsMoveState(m_iUnk0C) == TTRUE || GetStates()->m_iFall == m_iUnk0C ||
+                                            IsJumpState(m_iUnk0C) == TTRUE || Unk153(m_iUnk0C) == TTRUE))
+        return TTRUE;
+    return TFALSE;
+}
+
 inline TBOOL APlayerEntity::IsRecoilState(TINT a_iState)
 {
     const States *pStates = GetStates();
@@ -446,5 +489,7 @@ inline TBOOL APlayerEntity::IsRecoilState(TINT a_iState)
         return TTRUE;
     return TFALSE;
 }
+
+inline TBOOL APlayerEntity::IsFloatState(TINT a_iState) { return GetStates()->m_iFloat == a_iState; }
 
 #endif

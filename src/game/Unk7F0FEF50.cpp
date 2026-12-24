@@ -67,25 +67,10 @@ extern ACharEntity::TurnSettings s_oAttackTurnSettings __asm__("lbl_8011F864");
 extern ACharEntity::TurnSettings s_oTurnSettings __asm__("lbl_8011F850");
 extern ACharEntity::TurnSettings s_oFloatTurnSettings __asm__("lbl_8011F878");
 
-// What it can change to: another player character.
-class APlayerFilter : public TUnk7F0C6D70Filter {
+// Doesn't hit what can be climbed.
+class ANotClimbableFunctor : public ACollisionFunctor {
 public:
-    APlayerFilter(ABaseEntity *a_pSelf) : m_pSelf(a_pSelf) {}
-    virtual TBOOL Accept(ABaseEntity *a_pEntity);
-
-    ABaseEntity *m_pSelf; // 0x4
-};
-
-// What it can use.
-class AUsableFilter : public TUnk7F0C6D70Filter {
-public:
-    virtual TBOOL Accept(ABaseEntity *a_pEntity);
-};
-
-// What it can attack.
-class ATargetFilter : public TUnk7F0C6D70Filter {
-public:
-    virtual TBOOL Accept(ABaseEntity *a_pEntity);
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
 };
 
 // Finds ground that isn't too steep to stand on.
@@ -94,10 +79,25 @@ public:
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
 };
 
-// Doesn't hit what can be climbed.
-class ANotClimbableFunctor : public ACollisionFunctor {
+// What it can attack.
+class ATargetFilter : public TUnk7F0C6D70Filter {
 public:
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual TBOOL Accept(ABaseEntity *a_pEntity);
+};
+
+// What it can use.
+class AUsableFilter : public TUnk7F0C6D70Filter {
+public:
+    virtual TBOOL Accept(ABaseEntity *a_pEntity);
+};
+
+// What it can change to: another player character.
+class APlayerFilter : public TUnk7F0C6D70Filter {
+public:
+    APlayerFilter(ABaseEntity *a_pSelf) : m_pSelf(a_pSelf) {}
+    virtual TBOOL Accept(ABaseEntity *a_pEntity);
+
+    ABaseEntity *m_pSelf; // 0x4
 };
 
 // Turns between the axes of the models' bones.
@@ -952,7 +952,8 @@ void APlayerEntity::UpdateClimbing(TFLOAT a_fDeltaTime)
         TVector4 vEnd = TVector4::VEC_ZERO;
         if (GetSide(oPlane1, GetPosition()) == GetSide(oPlane2, GetPosition())) {
             bAtEnd = TTRUE;
-            vEnd = m_pClimbable->GetCollisionObject()->m_oMatrix.AsBasisVector4((BASISVECTOR)iAxis);
+            TMatrix44 *pMatrix = &m_pClimbable->GetCollisionObject()->m_oMatrix;
+            vEnd = pMatrix->AsBasisVector4((BASISVECTOR)iAxis);
             if (GetSide(oPlane1, GetPosition()) <= 0.0f)
                 vEnd.Negate3();
         }
@@ -2423,52 +2424,6 @@ static TSTRIPPED TFLOAT APlayerEntity_Stripped()
 {
     return -1.0f;
 }
-
-inline TINT APlayerEntity::GetCharacter() { return -1; }
-inline TBOOL APlayerEntity::IsTrapped() { return m_bTrapped; }
-inline TINT APlayerEntity::Unk85() { return 0; }
-inline TINT APlayerEntity::Unk86() { return 0; }
-inline TINT APlayerEntity::Unk102() { return -1; }
-inline TINT APlayerEntity::Unk103() { return 0; }
-inline TINT APlayerEntity::GetNextAttackState(TINT a_iState) { return -1; }
-inline TBOOL APlayerEntity::Unk128(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk129(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk141(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk145(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk147(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk149(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk151(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk153(TINT a_iState) { return TFALSE; }
-inline void APlayerEntity::InitCowerState() {}
-inline TBOOL APlayerEntity::UpdateCowerState() { return TTRUE; }
-inline TFLOAT APlayerEntity::GetStepUpHeight() { return ms_pData->m_fUnk58; }
-
-inline TBOOL APlayerEntity::IsAttackState(TINT a_iState)
-{
-    TBOOL bResult = TFALSE;
-    if (Unk129(a_iState) || Unk128(a_iState) || GetStates()->m_iShellThrow == a_iState)
-        bResult = TTRUE;
-    return bResult;
-}
-
-inline TBOOL APlayerEntity::IsMoveState(TINT a_iState)
-{
-    const States *pStates = GetStates();
-    if (pStates->m_iIdle == a_iState || pStates->m_iWalk == a_iState || pStates->m_iRun == a_iState || pStates->m_iRunStop == a_iState ||
-        pStates->m_iWadeIdle == a_iState || pStates->m_iWade == a_iState || pStates->m_iAltIdle == a_iState || pStates->m_iRestart == a_iState)
-        return TTRUE;
-    return IsFidgetState(a_iState) == TTRUE;
-}
-
-inline TBOOL APlayerEntity::CanClimb()
-{
-    if (GetClimbStates()->m_iIdle != -1 && (IsMoveState(m_iUnk0C) == TTRUE || GetStates()->m_iFall == m_iUnk0C ||
-                                            IsJumpState(m_iUnk0C) == TTRUE || Unk153(m_iUnk0C) == TTRUE))
-        return TTRUE;
-    return TFALSE;
-}
-
-inline TBOOL APlayerEntity::IsFloatState(TINT a_iState) { return GetStates()->m_iFloat == a_iState; }
 
 inline TBOOL ANotClimbableFunctor::HitIgnorableObject(TUnk7F082750 *a_pObject)
 {

@@ -402,3 +402,20 @@ that base's first): `TUnk7F06F378` has the pointer at 0x30 and its own data at
 
 - **Order of template members in the file:** explicit instantiations (`template
   T C<X>::F();`) before the first use set it.
+
+## Linking a file that owns a class: its inline members and small vtables
+
+- **Every inline member function of a class is emitted in the file that has the
+  class's vtable**, called or not, static ones too. An inline accessor made up
+  for another file therefore adds a function the original doesn't have (12 bytes
+  in APlayerEntity's file): write it as a free inline in the file that needs it.
+- **They come out in the order their bodies are written**, header first. When
+  some are in the header and the rest in the .cpp, the order is wrong: put them
+  all in the header in the original's order (APlayerEntity::IsRecoilState).
+- **Vtables of classes defined in one .cpp come out in reverse:** the class
+  defined last has the first vtable. The original's order in `.rodata`, read
+  backwards, is the order to define them in (Unk7F0FEF50's functors and filters).
+- **A template's static data can be in two files:** TSharedBuffer's index
+  constants are in Unk7F09427C and again in Unk7F0A4938 (`template TINT
+  TSharedBuffer<TFLOAT, 32>::ms_iMainIndexShift;` in both); the linker uses the
+  first and keeps the second copy's space.

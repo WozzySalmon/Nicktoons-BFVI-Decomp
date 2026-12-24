@@ -421,8 +421,11 @@ void TUnk7F0AF39C::Restart()
 
 static inline TINT GetNumPlayers() { return TUnk8013558C::GetSingleton()->m_oUnk04.Size(); }
 
+// The most health a character has.
+static inline TINT GetMaxHealth() { return APlayerEntity::ms_pData->m_iUnk04; }
+
 // Gives a player all of the health.
-static inline void Heal(TUnk7F10E30CEntry *a_pPlayer) { a_pPlayer->AddHealth(APlayerEntity::GetMaxHealth()); }
+static inline void Heal(TUnk7F10E30CEntry *a_pPlayer) { a_pPlayer->AddHealth(GetMaxHealth()); }
 // Its next pose doesn't fade in.
 static inline void SnapPose(APlayerEntity *a_pCharacter) { a_pCharacter->GetPoseController()->SetNoBlend(TTRUE); }
 

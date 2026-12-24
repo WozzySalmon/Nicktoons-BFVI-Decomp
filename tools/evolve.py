@@ -2,7 +2,8 @@
 """Evolve one function toward a match: a pool of versions, many rounds.
 
 Usage: tools/evolve.py UNIT FUNC [SECONDS] [SEED] [--from FILE] [--out DIR] [-j JOBS]
-       (UNIT like game/ACrocker, FUNC the name in symbols.txt)
+       (UNIT like game/ACrocker, FUNC the name in symbols.txt, or
+       COMPILED=NAME when the source gives it another one)
 
 tools/mutate.py goes on from its single best result; this keeps up to 60
 versions and applies one or two random rewrites to any of them, so it gets
@@ -147,6 +148,8 @@ def sums(body):
 
 class Function:
     def __init__(self, unit, func, start_from):
+        func, _, target = func.partition("=")  # COMPILED=ORIGINAL, for one not renamed yet
+        target = target or func
         text = (M.ROOT / f"src/{unit}.cpp").read_text()
         start = M.find_start(unit, func)
         if start is None:
@@ -155,14 +158,14 @@ class Function:
             head = text[start:start + 60]
             text = Path(start_from).read_text()
             start = text.index(head)
-        self.func, self.text = func, text
+        self.func, self.target, self.text = func, target, text
         self.begin = M.blank(text).index("{", start) + 1
         self.end = text.index("\n}\n", self.begin)
         self.body = text[self.begin:self.end]
         self.small = M.trim(text, self.begin, self.end)
         self.at = self.small.find(text[self.begin - 1:self.end])
         self.unit = N.source_unit(Path(f"src/{unit}.cpp"))
-        self.theirs = N.target_words(func, hint_unit=self.unit)
+        self.theirs = N.target_words(target, hint_unit=self.unit)
         self.their_shape = [N._norm_insn(x, "noreg") for x in self.theirs]
         self.their_meaning = meaning(self.theirs)
         N.symbols()  # fill the caches before the threads start
@@ -192,7 +195,7 @@ class Function:
             if elf is None or elf.function(self.func) is None:
                 return None
             ours = N.object_words(elf, obj, self.func, need_text=True)
-            result, differ, _ = N.compare(elf, ours, self.theirs, verbose=False, target=self.func)
+            result, differ, _ = N.compare(elf, ours, self.theirs, verbose=False, target=self.target)
             shape = [N._norm_insn(x, "noreg") for x in ours]
             noreg, swapped = 0, set()
             for tag, a, b, c, d in difflib.SequenceMatcher(None, self.their_shape, shape, autojunk=False).get_opcodes():
