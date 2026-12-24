@@ -13,3 +13,8 @@ another version of OPCODE. Its data is linked up; two functions are left:
   ours. The same open problem as `TParticleSystem::Create`: every float read as
   an integer has a stack slot of its own. Tried: `IR()` as a reference and a
   pointer cast, a union, a local copy, a reference made before the branch.
+  Reading it as `*(volatile TUINT *)&a_fEntry` in `Container::Add(float)`
+  gives all 108 instructions (fncmp `VERIFIED`), so nothing else in the
+  function is wrong; it is a banned hack, so it is not used. 15 plain forms
+  (const parameter, const reference, inline `IR()` by reference, pointer and
+  const reference, one-word structs, a template store, a float store) don't.

@@ -460,7 +460,8 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   `put_addressof_into_stack` (function.c `purge_addressof_1`), which only
   happens for a volatile or BLKmode access or an address that escapes
   (used outside a MEM). `*(volatile TINT *)&f` reproduces the frame
-  exactly (fn_7F21EAB0: 109 -> 27 differing, the rest registers) but is a
+  exactly (fn_7F21EAB0: 109 -> 27 differing, the rest registers; BFVI's
+  fn_7F07E308, OPCODE's `Container::Add(float)`: 60 -> 0) but is a
   banned hack; a `TFLOAT[3]` (BLKmode) gets expand-time 16-byte slots.
 
 - **Spill slots of hoisted addresses come out in another order: count the
