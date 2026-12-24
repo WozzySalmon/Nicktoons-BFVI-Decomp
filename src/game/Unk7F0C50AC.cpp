@@ -56,9 +56,13 @@ void TUnk7F0C54F4::Unk7F0C52E8(ABaseEntity *a_pEntity)
     m_oEntities.PushBack(a_pEntity);
     if (m_oOctree.IsReady() == TTRUE)
         m_oOctree.Insert(a_pEntity);
-    for (TINT i = 0; IsValidFlags(i); i++) {
+    // DEADCODE: nothing reads bFound (an assert's, probably). Its 0 is what the
+    // original's first test and first store use (Unk7F0C538C).
+    TBOOL bFound = TFALSE;
+    for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (m_pFlags[i].m_pOwner == a_pEntity) {
             m_pFlags[i].m_iUnk08 = TTRUE;
+            bFound = TTRUE;
             break;
         }
     }
@@ -69,9 +73,12 @@ void TUnk7F0C54F4::Unk7F0C538C(ABaseEntity *a_pEntity)
     if (m_oOctree.IsReady() == TTRUE)
         m_oOctree.Remove(a_pEntity);
     a_pEntity->Remove();
-    for (TINT i = 0; IsValidFlags(i); i++) {
+    // DEADCODE: nothing reads bFound, as above.
+    TBOOL bFound = TFALSE;
+    for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (m_pFlags[i].m_pOwner == a_pEntity) {
             m_pFlags[i].m_iUnk08 = TFALSE;
+            bFound = TTRUE;
             break;
         }
     }
@@ -224,4 +231,11 @@ void TUnk7F0C54F4::Unk7F0C5C00()
         else if (!pEntity->IsFlagged(0x1000))
             pEntity->SetLOD(0x400);
     }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT TUnk7F0C54F4_Stripped()
+{
+    return -1.0f;
 }

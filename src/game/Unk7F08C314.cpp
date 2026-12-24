@@ -191,6 +191,7 @@ void ATerrainInterface::WaitUntilLoaded()
 
 TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisionFile)
 {
+    TBOOL bLoaded;
     m_iPreviousGroup = -1;
     m_iCurrentGroup = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_iUnkD4;
     TTRB *pCollisionTRB = TNULL;
@@ -200,8 +201,11 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
             m_iCurrentGroup = 1;
     }
 
-    ATerrainLODBlock::TRBContext oContext; // not used
     m_bIsLoaded = TFALSE;
+    ATerrainLODBlock::TRBContext oContext; // not used
+    // DEADCODE: nothing reads bLoaded (the name is a guess). The original's stores
+    // above and the first test of the high blocks' loop use its 0.
+    bLoaded = TFALSE;
     m_oVISTRB.Close();
     m_oVISTRB.Load(a_szPath, 0);
     m_pVIS = (ATerrainVIS *)m_oVISTRB.GetSymbolAddress("terrainvis");
@@ -253,6 +257,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
             m_pVIS->m_pGroups[i].LoadCollision(m_pCollisionTRB);
     }
     m_bIsLoaded = TTRUE;
+    bLoaded = TTRUE;
     return pCollisionTRB;
 }
 

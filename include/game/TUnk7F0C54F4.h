@@ -80,9 +80,6 @@ public:
         return pFlags;
     }
 
-    // Whether a_iIndex is one of the table's entries in use.
-    TBOOL IsValidFlags(TINT a_iIndex) const { return a_iIndex < m_iFlagsCount; }
-
     static TUnk7F0C54F4 *ms_pSingleton __asm__("lbl_8013552C");
 
     // 0x0 is the empty base.

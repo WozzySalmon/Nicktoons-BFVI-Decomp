@@ -19,12 +19,12 @@ No game files are included. You need your own copy of the game.
 - The build splits `vmtext.bin` into 686 game and engine units plus `lib/opcode`
   and `lib/vmtext_libs`, and `main.dol` into 12 objects, relinks them with the
   original SN linker, and both files come out byte-identical.
-- Every function of the game and its engine has source code. 10,922 of 10,943
-  match in objdiff's strict mode (1,559,764 of 1,577,636 bytes, 98.87%), and 668
-  of the 686 units are linked from source (1,502,616 bytes). The 21 that are left
+- Every function of the game and its engine has source code. 10,925 of 10,943
+  match in objdiff's strict mode (1,561,384 of 1,577,636 bytes, 98.97%), and 670
+  of the 686 units are linked from source (1,509,112 bytes). The 18 that are left
   differ in a few registers, the order of a few instructions or unused stack
   space; `config/GU6E78/attempts.tsv` says for each what is known.
-- With the SDK and the middleware, which stay as original bytes, that is 69.28%
+- With the SDK and the middleware, which stay as original bytes, that is 69.35%
   of all code.
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as

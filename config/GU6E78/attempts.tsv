@@ -12931,3 +12931,6 @@ ShowLevel__12TUnk7F05BF0Ci	game/Unk7F05BB40	7F05C0CC	claude	2026-12-24	nochange	
 fn_7F0289B8	game/Unk7F0289B8	7F0289B8	claude	2026-12-24	nochange	the copy of bSkin that is tested sits in r0: a variable first set before the block and used after it, not across a call. Chained with bWorld or bOtherMaterial gives 11 (a saved register); 8-bit types 7
 fn_7F07BB60	game/Unk7F07B6C0	7F07BB60	claude	2026-12-24	closer	253 vs 257, 92 differ, three running pointers as in the original: pItem++ beside the index, pTriangle = &pItems[j] taken before the dot product
 OnInsertion__15ALoadLevelState	game/Unk7F040280	7F041170	claude	2026-12-24	nochange	an object with an empty destructor (1 to 8 bytes) gives the frame; the two arrays are base + index there, 830 ways to reach them don't
+fn_7F0C538C	game/Unk7F0C50AC	7F0C538C	claude	2026-12-24	matched	bFound (DEADCODE, owner's yes)
+Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-24	matched	fScale = 1.0f after the if (DEADCODE, owner's yes)
+LoadFromFile__17ATerrainInterfacePCci	game/Unk7F08C314	7F08CED8	claude	2026-12-24	matched	bLoaded = TFALSE after the TRBContext, = TTRUE after m_bIsLoaded = TTRUE (DEADCODE, owner's yes)

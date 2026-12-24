@@ -119,10 +119,11 @@ static inline TFLOAT Pulse(TFLOAT a_fAmount, TFLOAT a_fSine) { return a_fAmount 
 
 void TUnk7F05D300::Tick(TFLOAT a_fDeltaTime)
 {
+    TFLOAT fScale;
     if (m_uiState > STATE_Shown) {
         m_fTime += a_fDeltaTime * 4.0f;
         TMath::NormaliseAngle(m_fTime);
-        TFLOAT fScale = Pulse(0.05f, Unk7F1E8E0C(m_fTime));
+        fScale = Pulse(0.05f, Unk7F1E8E0C(m_fTime));
         TFLOAT fX, fY;
         m_oPicture.m_oTransform.GetTranslation(fX, fY);
         m_oPicture.m_oTransform.SetIdentity();
@@ -134,4 +135,7 @@ void TUnk7F05D300::Tick(TFLOAT a_fDeltaTime)
         m_oBack.m_oTransform.Rotate(m_fAngle);
         m_oBack.m_oTransform.Scale(fScale, fScale);
     }
+    // DEADCODE: nothing reads the scale after this. The original still wants a
+    // 1.0f here: it loads the 0.05f above later because of it.
+    fScale = 1.0f;
 }
