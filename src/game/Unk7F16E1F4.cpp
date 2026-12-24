@@ -39,11 +39,28 @@ void TPlane::Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2,
 
 TQuaternion &TQuaternion::operator*=(const TQuaternion &a_rcQuat)
 {
-    TFLOAT fX = x * a_rcQuat.w + w * a_rcQuat.x + y * a_rcQuat.z - z * a_rcQuat.y;
-    TFLOAT fY = y * a_rcQuat.w + w * a_rcQuat.y + z * a_rcQuat.x - x * a_rcQuat.z;
-    TFLOAT fZ = z * a_rcQuat.w + w * a_rcQuat.z + x * a_rcQuat.y - y * a_rcQuat.x;
-    TFLOAT fW = w * a_rcQuat.w - x * a_rcQuat.x - y * a_rcQuat.y - z * a_rcQuat.z;
-    Set(fX, fY, fZ, fW);
+    // All sixteen products first, in order: the original's instruction order
+    // needs that.
+    TFLOAT fXX = x * a_rcQuat.x;
+    TFLOAT fXY = x * a_rcQuat.y;
+    TFLOAT fXZ = x * a_rcQuat.z;
+    TFLOAT fXW = x * a_rcQuat.w;
+    TFLOAT fYX = y * a_rcQuat.x;
+    TFLOAT fYY = y * a_rcQuat.y;
+    TFLOAT fYZ = y * a_rcQuat.z;
+    TFLOAT fYW = y * a_rcQuat.w;
+    TFLOAT fZX = z * a_rcQuat.x;
+    TFLOAT fZY = z * a_rcQuat.y;
+    TFLOAT fZZ = z * a_rcQuat.z;
+    TFLOAT fZW = z * a_rcQuat.w;
+    TFLOAT fWX = w * a_rcQuat.x;
+    TFLOAT fWY = w * a_rcQuat.y;
+    TFLOAT fWZ = w * a_rcQuat.z;
+    TFLOAT fWW = w * a_rcQuat.w;
+    Set(fXW + fWX + fYZ - fZY,
+        fYW + fWY + fZX - fXZ,
+        fZW + fWZ + fXY - fYX,
+        fWW - fXX - fYY - fZZ);
     return *this;
 }
 
@@ -240,6 +257,7 @@ void TQuaternion::SetFromEulerYX(const TFLOAT *a_pfAngles)
     qX.z = 0.0f;
     qX.w = fCos;
     fn_7F16A050(a_pfAngles[1] * 0.5f, fSin, fCos);
+    // FRAMEGAP: 16 unused bytes after qY (a third quaternion, for the Z axis?).
     TQuaternion qY;
     qY.x = 0.0f;
     qY.y = fSin;

@@ -113,7 +113,11 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
     TUINT uiNumNodes = 0;
     SortedNodeRef *pRefs = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, 0xFF);
 
-    for (TUINT i = 0; i < uiNumNodes; i++) {
+    // The counter is set twice: the original starts it as a copy of pClosest's
+    // zero (`mr r6,r29`), which only a second set gives. Nicktoons Unite!'s
+    // GetClosestNode has the same instruction and the same source.
+    TUINT i = 0;
+    for (i = 0; i < uiNumNodes; i++) {
         TBOOL bIgnored = TFALSE;
 
         if (a_iNumIgnore > 0) {
@@ -411,95 +415,100 @@ AAINode **AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, ABaseEntity 
         AStarNode *pCurNode = oOpenList.PopFront();
         pCurNode->m_pNode->ClearFlag(AAINode::FLAG_InOpenList);
 
-        if (pCurNode->m_pNode->m_oLinks.Size() != 0) {
-            if (pCurNode->m_pNode == a_pGoal) {
-                if (a_pCost)
-                    *a_pCost = pCurNode->m_pParent->m_fTotal;
+        if (pCurNode->m_pNode->m_oLinks.Size() == 0) {
+            oClosedList.PushBack(pCurNode);
+            pCurNode->m_pNode->SetFlag(AAINode::FLAG_InClosedList);
+            pCurNode->m_pNode->m_pAStarNode = pCurNode;
+            continue;
+        }
 
-                for (AStarNode *pPathNode = pCurNode; pPathNode != TNULL; pPathNode = pPathNode->m_pParent) {
-                    pPathNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
-                    m_apPath[a_rPathLength++] = pPathNode->m_pNode;
-                }
+        if (pCurNode->m_pNode == a_pGoal) {
+            if (a_pCost)
+                *a_pCost = pCurNode->m_pParent->m_fTotal;
 
-                m_oAStarPool.PushBack(pCurNode);
-                pCurNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
-
-                while (!oClosedList.IsEmpty()) {
-                    pNode = oClosedList.PopBack();
-                    pNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
-                    m_oAStarPool.PushBack(pNode);
-                }
-
-                while (!oOpenList.IsEmpty()) {
-                    pNode = oOpenList.PopBack();
-                    pNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
-                    m_oAStarPool.PushBack(pNode);
-                }
-
-                return m_apPath;
+            for (AStarNode *pPathNode = pCurNode; pPathNode != TNULL; pPathNode = pPathNode->m_pParent) {
+                pPathNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
+                m_apPath[a_rPathLength++] = pPathNode->m_pNode;
             }
 
-            T2DynamicVector<AAILink *> &rLinks = pCurNode->m_pNode->m_oLinks;
-            itEnd = rLinks.End();
-            it = rLinks.Begin();
+            m_oAStarPool.PushBack(pCurNode);
+            pCurNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
 
-            for (; it != itEnd; ++it) {
-                AAINode *pOtherNode = it.Value()->GetOtherNode(pCurNode->m_pNode);
+            while (!oClosedList.IsEmpty()) {
+                pNode = oClosedList.PopBack();
+                pNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
+                m_oAStarPool.PushBack(pNode);
+            }
 
-                TFLOAT fCost = pCurNode->m_fCost + MoveCost(pCurNode->m_pNode, pOtherNode, a_pEntity, a_iStaleFlags);
-                if (fCost > fMaxCost)
+            while (!oOpenList.IsEmpty()) {
+                pNode = oOpenList.PopBack();
+                pNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList | AAINode::FLAG_InOpenList);
+                m_oAStarPool.PushBack(pNode);
+            }
+
+            return m_apPath;
+        }
+
+        T2DynamicVector<AAILink *> &rLinks = pCurNode->m_pNode->m_oLinks;
+        itEnd = rLinks.End();
+        it = rLinks.Begin();
+
+        for (; it != itEnd; ++it) {
+            AAINode *pOtherNode = it.Value()->GetOtherNode(pCurNode->m_pNode);
+
+            TFLOAT fCost = pCurNode->m_fCost + MoveCost(pCurNode->m_pNode, pOtherNode, a_pEntity, a_iStaleFlags);
+            if (fCost > fMaxCost)
+                continue;
+
+            AStarNode *pOpenNode;
+            if (pOtherNode->IsFlagged(AAINode::FLAG_InOpenList)) {
+                pOpenNode = pOtherNode->m_pAStarNode;
+                if (pOpenNode && pOpenNode->m_fCost <= fCost)
                     continue;
+            } else {
+                pOpenNode = TNULL;
+            }
 
-                AStarNode *pOpenNode;
-                if (pOtherNode->IsFlagged(AAINode::FLAG_InOpenList)) {
-                    pOpenNode = pOtherNode->m_pAStarNode;
-                    if (pOpenNode && pOpenNode->m_fCost <= fCost)
-                        continue;
-                } else {
-                    pOpenNode = TNULL;
-                }
+            AStarNode *pClosedNode;
+            if (pOtherNode->IsFlagged(AAINode::FLAG_InClosedList)) {
+                pClosedNode = pOtherNode->m_pAStarNode;
+                if (pClosedNode && pClosedNode->m_fCost <= fCost)
+                    continue;
+            } else {
+                pClosedNode = TNULL;
+            }
 
-                AStarNode *pClosedNode;
-                if (pOtherNode->IsFlagged(AAINode::FLAG_InClosedList)) {
-                    pClosedNode = pOtherNode->m_pAStarNode;
-                    if (pClosedNode && pClosedNode->m_fCost <= fCost)
-                        continue;
-                } else {
-                    pClosedNode = TNULL;
-                }
+            AStarNode *pComparisonNode;
 
-                AStarNode *pComparisonNode;
+            if (pOpenNode) {
+                pComparisonNode = pOpenNode;
+                pComparisonNode->m_pParent = pCurNode;
+            } else if (pClosedNode) {
+                // Reopened
+                pComparisonNode = pClosedNode;
+                pComparisonNode->m_pParent = pCurNode;
+                pClosedNode->Remove();
+                pComparisonNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList);
+            } else {
+                if (m_oAStarPool.IsEmpty())
+                    FillAStarPool();
 
-                if (pOpenNode) {
-                    pComparisonNode = pOpenNode;
-                    pComparisonNode->m_pParent = pCurNode;
-                } else if (pClosedNode) {
-                    // Reopened
-                    pComparisonNode = pClosedNode;
-                    pComparisonNode->m_pParent = pCurNode;
-                    pClosedNode->Remove();
-                    pComparisonNode->m_pNode->ClearFlag(AAINode::FLAG_InClosedList);
-                } else {
-                    if (m_oAStarPool.IsEmpty())
-                        FillAStarPool();
+                pComparisonNode = m_oAStarPool.PopBack();
+                pComparisonNode->m_pNode = it.Value()->GetOtherNode(pCurNode->m_pNode);
+                pComparisonNode->m_pParent = pCurNode;
+                pComparisonNode->m_fCost = 0.0f;
+                pComparisonNode->m_fGuess = 0.0f;
+                pComparisonNode->m_fTotal = 0.0f;
+            }
 
-                    pComparisonNode = m_oAStarPool.PopBack();
-                    pComparisonNode->m_pNode = it.Value()->GetOtherNode(pCurNode->m_pNode);
-                    pComparisonNode->m_pParent = pCurNode;
-                    pComparisonNode->m_fCost = 0.0f;
-                    pComparisonNode->m_fGuess = 0.0f;
-                    pComparisonNode->m_fTotal = 0.0f;
-                }
+            pComparisonNode->m_fCost = fCost;
+            pComparisonNode->m_fGuess = AStarHeuristic(pComparisonNode->m_pNode, a_pGoal);
+            pComparisonNode->m_fTotal = pComparisonNode->m_fCost + pComparisonNode->m_fGuess;
 
-                pComparisonNode->m_fCost = fCost;
-                pComparisonNode->m_fGuess = AStarHeuristic(pComparisonNode->m_pNode, a_pGoal);
-                pComparisonNode->m_fTotal = pComparisonNode->m_fCost + pComparisonNode->m_fGuess;
-
-                if (pOpenNode == TNULL) {
-                    oOpenList.Push(pComparisonNode);
-                    pComparisonNode->m_pNode->SetFlag(AAINode::FLAG_InOpenList);
-                    pComparisonNode->m_pNode->m_pAStarNode = pComparisonNode;
-                }
+            if (pOpenNode == TNULL) {
+                oOpenList.Push(pComparisonNode);
+                pComparisonNode->m_pNode->SetFlag(AAINode::FLAG_InOpenList);
+                pComparisonNode->m_pNode->m_pAStarNode = pComparisonNode;
             }
         }
 

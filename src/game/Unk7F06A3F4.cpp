@@ -150,7 +150,8 @@ void TUnk7F06A4D8::UpdateColours()
     if (m_aEntries.Size() != 0) {
         TINT iNumVisible = m_aVisible.Size();
         for (TINT i = 0; i < iNumVisible; i++) {
-            TUnk7F06A4D8Entry &rEntry = m_aEntries.At(m_aVisible.At(i));
+            TINT iValue = m_aVisible.At(i);
+            TUnk7F06A4D8Entry &rEntry = m_aEntries.At(iValue);
             TUnk7F18BD34 *pElement = rEntry.m_pElement;
             if (m_bActive == TTRUE) {
                 if (!rEntry.m_bOwnColour) {

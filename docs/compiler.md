@@ -33,7 +33,7 @@ The build's compiler pack (`build/compilers/ProDG/`) has:
 | 3.8.1 | GCC 2.95.2 SN BUILD v1.54 |
 | 3.9.3 | GCC 2.95.3 SN BUILD v1.76 |
 
-**The game code was built with 3.9.3** (`PRODG_VERSION` in `configure.py`; the
+**The game code was built with 3.9.3, or a version close to it that we don't have** (`PRODG_VERSION` in `configure.py`; the
 tools read it from there). Until 2026-12-23 the project used 3.7, like
 *Nicktoons Unite!*. The evidence:
 
@@ -46,6 +46,10 @@ tools read it from there). Until 2026-12-23 the project used 3.7, like
   `*(TINT *)&fValue`): 3.9.3 gives each its own stack slot, made in the order of
   the code. The older versions keep the float in a register and use one shared
   slot. See `docs/prodg/stack_frames_temps.md`.
+
+- *Nicktoons Unite!* says the same (tested 2026-12-23 on a copy, without its
+  `-g`, which 3.9.3's assembler can't take): 0 of 15,646 functions worse,
+  `Unk7F0379D8` from 58 to 5 and `fn_7F21EAB0` from 102 to 20.
 
 It went unseen because 3.9.3 failed on every unit with `__asm__("fn_...")` names
 ("Unrecognised opcode .l_f"): it writes a label `.L_fNAME_s:` before each

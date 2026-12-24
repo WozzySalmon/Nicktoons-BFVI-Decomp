@@ -15,8 +15,6 @@
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
-// The quaternion of Euler angles.
-void Unk7F16EB1C(TQuaternion &a_rOut, const TVector3 &a_rcEuler) __asm__("fn_7F16EB1C");
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
@@ -126,7 +124,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         m_qRotation.GetEulerXYZ(vEuler);
         vEuler.z = 0.0f;
         vEuler.x = 0.0f;
-        Unk7F16EB1C(qUpright, vEuler);
+        qUpright.SetFromEulerYX(&vEuler.x);
         TQuaternion::Slerp(m_qRotation, m_qRotation, qUpright, a_fDeltaTime * 5.0f);
         oMatrix.SetFromQuaternion(m_qRotation);
         oMatrix.SetTranslation(GetPosition());

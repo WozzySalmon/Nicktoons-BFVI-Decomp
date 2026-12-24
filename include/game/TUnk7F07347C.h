@@ -3,6 +3,7 @@
 
 #include "game/GUIStyles.h"
 #include "game/TUnk7F18BD34.h"
+#include "toshi/T2Array.h"
 
 class TUnk7F18D968;
 struct T2GUITextureSection;
@@ -47,7 +48,7 @@ public:
 
     TUINT8 m_aUnk54[4];
     TUnk7F18D968 *m_apPictures[NUM_PICTURES];        // 0x58
-    T2GUITextureSection *m_apSections[NUM_PICTURES]; // 0x78
+    T2Array<T2GUITextureSection *, NUM_PICTURES> m_apSections; // 0x78
     T2GUITextureSection *m_apSmallSections[4];       // 0x98
     TUnk7F18D968 *m_pFill;                           // 0xA8
     TBOOL m_bSlanted;                                // 0xAC

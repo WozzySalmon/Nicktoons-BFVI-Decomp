@@ -94,27 +94,28 @@ ATerrainInterface::ATerrainInterface(TINT a_iStartGroup)
 {
     m_pJobs = new JobSlot[NUM_TOTAL_JOBS];
     JobSlot *pSlot = m_pJobs;
-    for (TUINT i = 0; i < MAX_NUM_MODEL_LOADER_JOBS; i++, pSlot++) {
+    TUINT i;
+    for (i = 0; i < MAX_NUM_MODEL_LOADER_JOBS; i++, pSlot++) {
         m_aModelLoaderJobs[i].SetCanBeCancelled(TTRUE);
         pSlot->m_pJob = &m_aModelLoaderJobs[i];
         pSlot->InsertAfter(&m_llFreeModelLoaderJobs.m_oRoot);
     }
-    for (TUINT i = 0; i < MAX_NUM_KEYLIB_LOADER_JOBS; i++, pSlot++) {
+    for (i = 0; i < MAX_NUM_KEYLIB_LOADER_JOBS; i++, pSlot++) {
         m_aKeylibLoaderJobs[i].SetCanBeCancelled(TTRUE);
         pSlot->m_pJob = &m_aKeylibLoaderJobs[i];
         pSlot->InsertAfter(&m_llFreeKeylibLoaderJobs.m_oRoot);
     }
-    for (TUINT i = 0; i < MAX_NUM_MATLIB_LOADER_JOBS; i++, pSlot++) {
+    for (i = 0; i < MAX_NUM_MATLIB_LOADER_JOBS; i++, pSlot++) {
         m_aMatlibLoaderJobs[i].SetCanBeCancelled(TTRUE);
         pSlot->m_pJob = &m_aMatlibLoaderJobs[i];
         pSlot->InsertAfter(&m_llFreeMatlibLoaderJobs.m_oRoot);
     }
-    for (TUINT i = 0; i < MAX_NUM_SECTION_LOADER_JOBS; i++, pSlot++) {
+    for (i = 0; i < MAX_NUM_SECTION_LOADER_JOBS; i++, pSlot++) {
         m_aSectionDoneJobs[i].SetCanBeCancelled(TTRUE);
         pSlot->m_pJob = &m_aSectionDoneJobs[i];
         pSlot->InsertAfter(&m_llFreeSectionLoaderJobs.m_oRoot);
     }
-    for (TUINT i = 0; i < MAX_NUM_COLLISION_LOADER_JOBS; i++, pSlot++) {
+    for (i = 0; i < MAX_NUM_COLLISION_LOADER_JOBS; i++, pSlot++) {
         m_aCollisionDoneJobs[i].SetCanBeCancelled(TTRUE);
         pSlot->m_pJob = &m_aCollisionDoneJobs[i];
         pSlot->InsertAfter(&m_llFreeCollisionLoaderJobs.m_oRoot);

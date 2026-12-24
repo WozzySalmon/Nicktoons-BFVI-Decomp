@@ -1685,3 +1685,20 @@ code has more moves (fn_7F07DE98 in game/Unk7F07DE98).
 - **`iNext == 3` or `i == 2`:** the test that wraps an index is on the variable
   that is changed; the other one is merged with the loop's own test
   (`TMath::SweptSphereVsTriangle`).
+
+## Same instructions in another order in a formula: search the order of the operations
+
+When a function without branches differs only in the order of its instructions
+(and so in registers), the source's operations came in another order. Terms and
+statements moved around may never reach it: `TQuaternion::operator*=` didn't
+match in about 250,000 such spellings. What found it (2026-12-23):
+
+1. Write every load, product and sum as its own local, one per line. Any legal
+   order of those lines is then one version of the function.
+2. Search the orders with random moves (200 functions per file compile at once:
+   thousands of versions in seconds), scored by how many pairs of results are out
+   of order. This gave an exact match in 12,800 tries.
+3. Collect many exact orders and list which pairs always come in the same order.
+   Here: all products before the sums, those of x, y and z before those of w.
+4. Write the plain source with that shape. The answer was all sixteen products
+   in locals in order (`fXX = x * q.x; fXY = x * q.y; ...`), then the four sums.
