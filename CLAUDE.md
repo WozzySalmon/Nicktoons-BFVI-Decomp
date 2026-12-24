@@ -84,6 +84,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      `tools/gcseorder.py`, `tools/scheddump.sh`, `tools/fpbranches.py`,
      `tools/trysub.py`, `tools/sweep.py`, `tools/varmerge.py`, `tools/flagdiag.py`,
      `tools/vtcheck.py`.
+   - **Search tools (try these before the permuter):** `tools/evolve.py UNIT FUNC
+     [SECONDS]` combines rewrites that were the real answer somewhere
+     (`tools/mutate.py` lists them) and is right far more often than the permuter;
+     `tools/manyforms.py` ranks thousands of hand-made spellings of one small
+     function in a second. Read what a hit changed and write it naturally.
    - **Permuter:** `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]`
      and `tools/permute_batch.py [--top N] [-s SECONDS] [-j THREADS] [--skip-existing]`.
      Only `fncmp`'s `VERIFIED` counts; treat permuter hits as hints and write

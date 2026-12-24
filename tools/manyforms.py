@@ -102,6 +102,10 @@ def scores(func, forms, sig, includes=(), base=None, prelude="", jobs=10, chunk=
     scores.error = ""
     res = []
     with tempfile.TemporaryDirectory(dir="/dev/shm", prefix="manyforms.") as tmp, ThreadPoolExecutor(jobs) as pool:
+        # The code all forms share must compile, or every form would be tried alone.
+        build(tmp, [(0, ("", "throw_away: goto throw_away;"))], "first")
+        if not (Path(tmp) / "first.o").exists():
+            raise SystemExit("manyforms: SIG, BASE, INCLUDES or PRELUDE doesn't compile:\n" + scores.error)
         numbered = list(enumerate(items))
         parts = [numbered[k:k + chunk] for k in range(0, len(numbered), chunk)]
         for got in pool.map(lambda p: build(tmp, p[1], f"m{p[0]}_"), enumerate(parts)):

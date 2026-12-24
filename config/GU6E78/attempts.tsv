@@ -12886,3 +12886,9 @@ fn_7F140B9C	game/Unk7F140ACC	7F140B9C	claude	2026-12-24	matched	FindPlayer: the 
 fn_7F18EEA0	game/Unk7F18EDFC	7F18EEA0	claude	2026-12-24	matched	x = y = z = 0, w = 1 in an inline, the sign in a local
 Seek__12TUnk7F192BF0ii	game/Unk7F192BF0	7F192ED8	claude	2026-12-24	closer	57 vs 58, 28 differ (was 35): the switch has a third, empty case; left: the original reads m_iFilePos back after the store (mr r0,r11; mr r4,r0). An empty loop doesn't give it
 fn_7F18F8C0	game/Unk7F18EDFC	7F18F8C0	claude	2026-12-24	parked	14 differ, first loop; 520 generated forms of that loop (accessors, order, row pointers) none better
+__12TUnk7F090298if	game/Unk7F090298	7F090298	claude	2026-12-24	closer	39 vs 39, 14 differ (was 23) with m_fOpacity = 0.0f in an inline; the original loads the model's name before it stores the position and opacity. 6,300 forms (orders, inlines, an inline that takes the name)
+Unk7F026B78__14AModelInstance	game/AModelInstance	7F026B78	claude	2026-12-24	parked	12 differ; the w = 1.0f and w = 0.0f stores in inlines, every combination: no change
+CreateMedals__12TUnk7F061548	game/Unk7F061548	7F061BF0	claude	2026-12-24	parked	18 differ, all from one temporary in r6 (original r5); one helper for the three loops, SetPictureSection, row/column locals: no change
+NormalizeMag__8TVector2	game/Unk7F171DD4	7F171E04	claude	2026-12-24	parked	17 differ: the 0.0f result should win f1 over the squared length; 26,000 generated forms
+Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-24	closer	3 differ; 130 more forms of the scale (order, helpers, constants inside inlines)
+fn_7F049644	game/Unk7F0492D8	7F049644	claude	2026-12-24	closer	4 differ; the sound call through 39 inlines with each set of constants inside
