@@ -53,7 +53,7 @@ public:
     virtual ~TUnk7F163804();
 
     void Start(); // its start
-    void BeginBreathing(); // its end
+    void BeginBreathing(); // the start is over
     void Stop(); // stops it at once
     void Update(TFLOAT a_fDeltaTime);
     // Holds the players that are near a_rcPosition.

@@ -180,3 +180,22 @@ front here (`AMoveHelperTouchList`).
 Only the role is the same, so they keep their address: the music
 (`TUnk801350BC`, `AMusicManager` there) and the players (`TUnk8013558C`,
 `APlayerManager`).
+
+## Function names: whose they are
+
+The disc has no function names. A name is the developers' own only when the code
+is the same as in OpenToshi, OpenBarnyard or OpenJPOG. The others are ours and say
+what the function's code does. A few also needed a caller to make sense of the
+code, so trust them less:
+
+- `AddHitEnergy`, `AddKillEnergy` (`TUnk7F10E30CEntry`): both add energy; an enemy
+  calls them when a player hits or kills it.
+- `LoadDemolitionCounts` and the four after it (`APickupManager`): four counters;
+  the awards screen shows them as the demolition medals.
+- `StartSettingsSave`, `StartEndLevelSave` and the other `Start...` of `SaveLoad`:
+  the code only tells a save from a load; which one it is comes from the class that
+  calls it (`InGameOptionsTrySavingState`, `AEndLevelSaveState`, ...).
+- `GetLostSound` (`APlayerEntity`): a sound's number, played when it is left behind.
+
+Left without a name on purpose: empty functions, functions that only return a
+constant, and getters of data whose meaning isn't known.

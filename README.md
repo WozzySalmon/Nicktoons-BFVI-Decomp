@@ -24,9 +24,10 @@ No game files are included. You need your own copy of the game.
   of the 689 units are linked from source (1,571,900 bytes). The 3 that are left
   differ in a few registers, the order of a few instructions or unused stack
   space; `config/GU6E78/attempts.tsv` says for each what is known.
-- 9,109 of the 9,975 functions that the developers wrote have a name. The other 866
-  and 285 classes keep their address as a name until something proves the real one
-  (`docs/toshi_engine.md` lists the proofs so far).
+- 9,811 of the 9,975 functions that the developers wrote have a name. The other 164
+  (many are empty) and 285 classes keep an address or a number as a name until something
+  proves a better one (`docs/toshi_engine.md` lists the proofs so far). Many names
+  only describe what the code does: the developers' own aren't on the disc.
 - With the SDK and the middleware, which stay as original bytes, that is 69.90%
   of all code.
 - Units marked `Matching` in `configure.py` are linked from source, with their
