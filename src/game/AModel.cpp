@@ -21,7 +21,12 @@ typedef T2DList<AModelInstance> Instances;
 static inline TUnk7F17BC10 *CreateSceneObject(TManagedModel *a_pModel)
 {
     TUnk7F17BC10 *pObject = a_pModel->CreateSceneObject("res");
-    pObject->SetFadeDistances(200.0f, 210.0f);
+    // Not SetFadeDistances: that one stores the end first.
+    TFLOAT fStart = 200.0f;
+    TFLOAT fEnd = 210.0f;
+    pObject->m_fFadeStart = fStart;
+    pObject->m_fFadeEnd = fEnd;
+    pObject->m_fFadeRangeInv = 1.0f / (fEnd - fStart);
     pObject->EnableDistanceCulling();
     return pObject;
 }

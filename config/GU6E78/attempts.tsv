@@ -12957,3 +12957,4 @@ fn_7F0289B8	game/Unk7F0289B8	7F0289B8	claude	2026-12-24	nochange	one TBOOL share
 FindHit__12TUnk7F119B44PQ212TUnk7F119B446Stream	game/Unk7F119B44	7F119DE0	claude	2026-12-24	parked	measured how many constants each header adds: at most 11 (FMODErrors.h 20), 14 unrelated headers together reach .LC91, not 100. Not added: it would only shift a label
 CreateModelInstance__17ATerrainInterfaceP15ATerrainSectionPCcT2	game/Unk7F08C314	7F08D4B0	claude	2026-12-24	nochange	evolve.py again (864 tries): no
 ShowLevel__12TUnk7F05BF0Ci	game/Unk7F05BB40	7F05C0CC	claude	2026-12-24	nochange	evolve.py (2,855 tries): 4 lined up, 7 by position, not better
+CreateModelInstance__17ATerrainInterfaceP15ATerrainSectionPCcT2	game/Unk7F08C314	7F08D4B0	claude	2026-12-24	matched	SetOpacity changes the flags in a local (cse can't join |4 and |1 then), SetFadeDistances between the two (its constants' loads keep the first store until flow2) and stores the end first

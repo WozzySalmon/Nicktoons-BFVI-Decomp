@@ -1842,3 +1842,16 @@ three assignments and a copy give the same instructions, but the braces also emi
 a `clobber` of the array, which takes a slot in the first scheduling pass and
 goes away later. One such slot moves the registers of the stores
 (fn_7F07BB60's end).
+
+## `ori r0,r0,4` and `ori r9,r0,1` stay two steps: a local changed in place, and a constant loaded between the stores
+
+`p->flags |= 4; p->flags |= 1;` becomes one `ori 5`: cse knows what the first
+register holds and joins the constants. With `u = p->flags; u |= 4; p->flags = u;`
+the register that held the old value is the one that changes, and cse has nothing
+to join. The first store must also outlive `flow`, or `combine` joins the two: a
+float constant loaded between the stores (`lfs f,LC@l(r)`) keeps it, as `flow`
+takes every such load for a read that may touch it. The second `flow`, after
+register allocation, then removes the store, which is why it isn't in the code
+(ATerrainInterface::CreateModelInstance, 307 to 0; 1,900 orders without the local
+didn't help). In general: a store that must have existed in the middle of
+compiling but isn't in the original points to this.

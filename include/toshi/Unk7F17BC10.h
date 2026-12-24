@@ -34,15 +34,19 @@ public:
     // m_vFadeDistances), with the reciprocal of the fade range.
     void SetFadeDistances(TFLOAT a_fStart, TFLOAT a_fEnd)
     {
-        m_fFadeStart = a_fStart;
         m_fFadeEnd = a_fEnd;
+        m_fFadeStart = a_fStart;
         m_fFadeRangeInv = 1.0f / (a_fEnd - a_fStart);
     }
 
-    // Below 1 it is see-through.
+    // Below 1 it is see-through. The flags go through a local:
+    // ATerrainInterface::CreateModelInstance sets another flag after it, and the
+    // compiler would otherwise join the two.
     void SetOpacity(TFLOAT a_fOpacity)
     {
-        m_eFlags |= FLAGS_OPACITY;
+        TUINT32 eFlags = m_eFlags;
+        eFlags |= FLAGS_OPACITY;
+        m_eFlags = eFlags;
         m_fOpacity = a_fOpacity;
     }
 

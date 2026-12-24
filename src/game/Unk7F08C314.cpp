@@ -303,8 +303,8 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
     a_pModel->m_pSceneObject = pSceneObject;
     pSceneObject->m_TransformObject.SetTranslate(TVector3::VEC_ZERO);
     pSceneObject->SetOpacity(1.0f);
-    pSceneObject->m_eFlags |= TUnk7F17BC10::FLAGS_SKELETON_UPDATE;
     pSceneObject->SetFadeDistances(10000000.0f, 10000001.0f);
+    pSceneObject->m_eFlags |= TUnk7F17BC10::FLAGS_SKELETON_UPDATE;
 
     TModel *pModel = pSceneObject->m_pModelInstance->m_pModel;
     if (pModel->m_iNumCollisionMeshes > 0) {
