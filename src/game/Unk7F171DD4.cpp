@@ -34,18 +34,21 @@ static TSTRIPPED void TVector2_SetUnitY(TVector2 &a_rVec)
     a_rVec.Set(0.0f, 1.0f);
 }
 
+// TMath's OneOverSqrt (OpenToshi) and the same for a plain number; inlines, or
+// their 1.0f is loaded elsewhere.
+static inline TFLOAT OneOverSqrt(TFLOAT a_fX) { return 1.0f / fn_7F1E897C(a_fX); }
+static inline TFLOAT OneOver(TFLOAT a_fX) { return 1.0f / a_fX; }
+
 TFLOAT TVector2::NormalizeMag()
 {
-    TFLOAT fMagSq = x * x + y * y;
-    TFLOAT fMag = 0.0f;
-    if (fMagSq == 0.0f) {
-        Set(1.0f, 0.0f);
-    } else {
-        TFLOAT fOneOverMag = 1.0f / fn_7F1E897C(fMagSq);
-        fMag = 1.0f / fOneOverMag;
-        Set(x * fOneOverMag, y * fOneOverMag);
+    TFLOAT fMag = MagnitudeSq();
+    if (fMag != 0.0f) {
+        fMag = OneOverSqrt(fMag);
+        Multiply(fMag);
+        return OneOver(fMag);
     }
-    return fMag;
+    Set(1.0f, 0.0f);
+    return 0.0f;
 }
 
 static TSTRIPPED void TVector2_SetUnitX(TVector2 &a_rVec)
