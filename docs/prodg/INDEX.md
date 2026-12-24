@@ -16,7 +16,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 541 | 36.8 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1743 | 109.1 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1295 | 80.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1307 | 81.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1451 | 91.8 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
@@ -741,6 +741,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1280` — An extra argument stored for a function that never reads it
 - `inlines_calls_args.md:1284` — Out-parameter getter
 - `inlines_calls_args.md:1287` — a call's arguments loaded in the other order (`li r4` before `li r3`): the called function's return type is wrong (`void` or not), use the header's declaration
+- `inlines_calls_args.md:1297` — an array element's address summed products first and constant last (`(y*4 + (x*256 + this)) + 8`): it is the argument (or `this`) of an inline function, indexed directly and not through an accessor
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

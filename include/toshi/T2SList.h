@@ -72,6 +72,10 @@ public:
     Iterator Begin() const { return Iterator(T2GenericSList::Begin()); }
     Iterator End() const { return Iterator(T2GenericSList::End()); }
 
+    // Typed, as in OpenToshi. An inline: the address of the list it is called
+    // on is then worked out as one sum (AAINodeHash::Hash).
+    void PushBack(T2GenericSList::Node *a_pNode) { T2GenericSList::PushBack(a_pNode); }
+
     // Deletes every node (AAINetwork).
     void DeleteAll()
     {

@@ -1293,3 +1293,15 @@ matches (ACountdownState, after 39 inlines and every argument type had failed).
 So include the header with the real declaration instead of writing one in the
 .cpp, and when nothing else moves such a swap, flip the return type of each
 function called near it (whole game: `tools/headermut.py --check`).
+
+## An element's address as `(y*4 + (x*256 + this)) + 8` where ours has `this + (x*256 + 8) + y*4`: it is an argument of an inline function
+
+The argument of an inlined function is expanded in the mode for addresses
+(`EXPAND_SUM`): GCC writes the whole expression as one sum, products first and
+the constant last. The argument of a real call, a returned reference and a local
+are worked out one operation at a time, with the constant folded into the first
+index. So `m_aBuckets[x & 63][y & 63].PushBack(pRef)` gives the first form when
+`PushBack` is an inline of the class (`T2SList<T>::PushBack`, which calls the
+base's), and not through an accessor `GetBucket(x, y)`: the accessor returns a
+pointer that is already computed (`AAINodeHash::Hash`, in both Nicktoons games;
+4,600 other spellings of the index don't give it).
