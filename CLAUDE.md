@@ -27,7 +27,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   (`backfill` rebuilds past days). Hand-written milestones: `docs/milestones.md`.
 - **First C draft of a function:** `tools/m2c.sh FUNC` (m2c in `.venv`, GCC C++ mode).
 - **Manual ProDG compile:**
-  `SN_NGC_PATH=build/compilers/ProDG/3.7 build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -c x.cpp -o x.o`,
+  `SN_NGC_PATH=build/compilers/ProDG/3.9.3 build/tools/wibo build/compilers/ProDG/3.9.3/ngccc.exe -O2 -c x.cpp -o x.o`,
   then `build/binutils/powerpc-eabi-objdump -d x.o`.
 
 ## Choosing what to work on

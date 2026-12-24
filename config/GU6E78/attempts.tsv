@@ -12865,3 +12865,5 @@ Tick__12TUnk7F05D300f	game/Unk7F05D300	7F05D990	claude	2026-12-23	closer	83 vs 8
 fn_7F07E308	game/Unk7F07DE98	7F07E308	claude	2026-12-23	parked	0 of 108 differ with a volatile read of the float in Container::Add(float) (banned hack, not used); 15 plain forms leave 60: see docs/units/Unk7F07DE98.md
 fn_7F16E24C	game/Unk7F16E1F4	7F16E24C	claude	2026-12-23	nochange	same arithmetic, only order and registers differ; about 250,000 generated spellings (statement and term order, swapped factors, components in locals, split sums) gave no match
 ShowLevel__12TUnk7F05BF0Ci	game/Unk7F05BB40	7F05C0CC	claude	2026-12-23	nochange	14 more forms (where bFound, i and pGame are declared, do-while, no pGame local): none under 6 differ
+fn_7F07E308	game/Unk7F07DE98	7F07E308	claude	2026-12-23	matched	ProDG 3.9.3 instead of 3.7: the plain source matches
+PlayMovie__16ABINKMoviePlayerPCcUlfUl	game/ABINKMoviePlayer	7F0107E8	claude	2026-12-23	matched	ProDG 3.9.3 instead of 3.7: the plain source matches; unit linked

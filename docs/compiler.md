@@ -33,9 +33,28 @@ The build's compiler pack (`build/compilers/ProDG/`) has:
 | 3.8.1 | GCC 2.95.2 SN BUILD v1.54 |
 | 3.9.3 | GCC 2.95.3 SN BUILD v1.76 |
 
-`configure.py` defaults to `ProDG/3.7` (`PRODG_VERSION`), matching *Nicktoons Unite!*.
-Test new matches across versions with `tools/fncmp.py ... -v all` whenever a
-codegen discrepancy appears.
+**The game code was built with 3.9.3** (`PRODG_VERSION` in `configure.py`; the
+tools read it from there). Until 2026-12-23 the project used 3.7, like
+*Nicktoons Unite!*. The evidence:
+
+- All 10,942 functions of `src/` were compiled with both: none that matches with
+  3.7 stops matching with 3.9.3, and every function that differs between the two
+  is better with 3.9.3. `fn_7F07E308` (OPCODE's `Container::Add(float)`) went
+  from 60 differing instructions to 0 and `ABINKMoviePlayer::PlayMovie` from 2
+  to 0, both with plain source; `TParticleSystem::Create` from 78 to 36.
+- What differs is a float read as an integer (`(TUINT &)fValue`,
+  `*(TINT *)&fValue`): 3.9.3 gives each its own stack slot, made in the order of
+  the code. The older versions keep the float in a register and use one shared
+  slot. See `docs/prodg/stack_frames_temps.md`.
+
+It went unseen because 3.9.3 failed on every unit with `__asm__("fn_...")` names
+("Unrecognised opcode .l_f"): it writes a label `.L_fNAME_s:` before each
+function, and a name given with `__asm__` puts GCC's `*` into it, which NgcAs
+can't read. `tools/prodg_cc.py` (`fix_function_labels`) takes the `*` out.
+
+Two other differences of 3.9.3: its dump files (`-da`) are called
+`x.1A2B.TMP.greg`, not `x.i.greg`, and an object has only the sections the file
+uses (so `gcc2_compiled.` is undefined in a file without code; harmless).
 
 ## Flags
 
