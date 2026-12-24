@@ -92,6 +92,7 @@ TINT TUnk7F192BF0::Tell()
 
 void TUnk7F192BF0::Seek(TINT a_iOrigin, TINT a_iOffset)
 {
+    TINT iBlock = 0;
     TINT iPosition = 0;
     switch (a_iOrigin) {
     case 0:
@@ -108,8 +109,9 @@ void TUnk7F192BF0::Seek(TINT a_iOrigin, TINT a_iOffset)
         m_iBufferPos += iPosition - m_iPosition;
         m_iPosition = iPosition;
     } else {
-        m_iFilePos = iPosition / m_iBufferSize * m_iBufferSize;
-        m_fnSeek(0, m_iFilePos, m_pUserData);
+        iBlock = iPosition / m_iBufferSize * m_iBufferSize;
+        m_iFilePos = iBlock;
+        m_fnSeek(0, iBlock, m_pUserData);
         m_iBufferPos = iPosition - m_iFilePos;
         m_iPosition = m_iFilePos + m_iBufferPos;
         m_iFilePos += m_fnRead(m_pBuffer, m_iBufferSize, m_pUserData);

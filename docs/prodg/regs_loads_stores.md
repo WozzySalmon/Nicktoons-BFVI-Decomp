@@ -1478,3 +1478,14 @@ copies `TVector4::VEC_ZERO` into the position and then reads
 `lbl_800CC820[a_iType].m_szModel`; the original stores the position last. With
 `const ShadowType lbl_800CC820[]` it matches (23 to 0; no order of the
 statements does it). That holds for a table built by a constructor in `.bss` too.
+
+## A value copied once more before its uses (`mr r0,r11; mr r4,r0; stw r0`): its variable is declared and initialised at the function's top
+
+A value worked out again in a branch is replaced by the register that already
+holds it. A local of the branch then disappears (`mr r4,r11; stw r11`). A
+variable that was first set *before* the block keeps its own register, so the
+copy stays: CSE prefers a register that is alive outside the block
+(`make_regs_eqv`: the first use before the block's start, the last after its
+end). `TUnk7F192BF0::Seek`: `TINT iBlock = 0;` at the top and `iBlock = ...` in
+the branch, 28 differing instructions to 0; without the `= 0`, or with the
+declaration in the branch, nothing changes.

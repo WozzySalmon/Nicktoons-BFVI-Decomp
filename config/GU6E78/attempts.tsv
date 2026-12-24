@@ -12921,3 +12921,4 @@ fn_7F049644	game/Unk7F0492D8	7F049644	claude	2026-12-24	matched	fn_7F015A64 was 
 Hash__11AAINodeHashP7AAINode	game/Unk7F152690	7F1528D8	claude	2026-12-24	matched	the bucket indexed directly and passed to an inline T2SList::PushBack: an inline's argument is expanded as one sum, which puts the constant last
 FindGround__12TUnk7F090298RC8TVector4P12TUnk7F082750	game/Unk7F090298	7F090478	claude	2026-12-24	matched	a local TINT iFlags = 0 passed to the search (a zero that outlives the hit list's constructor), the list through a pointer set in the if, At(i) and an item reference
 __12TUnk7F090298if	game/Unk7F090298	7F090298	claude	2026-12-24	matched	the table of models is const: its read may pass the stores of the position
+Seek__12TUnk7F192BF0ii	game/Unk7F192BF0	7F192ED8	claude	2026-12-24	matched	TINT iBlock = 0 declared at the top and set in the branch: a variable first set before the block keeps its own register (mr r0,r11)

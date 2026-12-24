@@ -17,7 +17,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1743 | 109.1 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1307 | 81.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1480 | 93.3 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1491 | 94.0 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -915,6 +915,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1436` — `mr r30,r31` at the top of a loop, r30 read in its first half and r31 in the rest: the variable is used again after the loop, declare it once before both
 - `regs_loads_stores.md:1453` — a zero loaded early, or one `li r0,0` for unrelated stores: a variable that is 0 and used again later (a local passed as an argument, a `bFound` flag); how to find the spot
 - `regs_loads_stores.md:1473` — stores of a struct copy come after a table read that is later in the source: the table is `const`
+- `regs_loads_stores.md:1482` — a value copied once more before its uses (`mr r0,r11; mr r4,r0; stw r0`): the variable is declared and initialised at the function's top, not in the branch
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 
