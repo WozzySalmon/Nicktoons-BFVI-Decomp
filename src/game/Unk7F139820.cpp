@@ -46,8 +46,10 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
     APropTrigger::ProcessParams(a_pProperties);
 
     AWaypointDataPath &rPath = lbl_80135554->m_pUnk08->m_pUnk04[a_pProperties->m_pPairs[0].m_iUnk0];
-    AWaypointDataPoint &rPoint = rPath.GetPoint(rPath.FindStart());
-    AWaypointDataPoint &rNext = rPath.GetPoint(rPoint.m_pNext[0].m_iPoint);
+    TINT iPoint = rPath.FindStart();
+    AWaypointDataPoint &rPoint = rPath.GetPoint(iPoint);
+    iPoint = rPoint.m_pNext[0].m_iPoint;
+    AWaypointDataPoint &rNext = rPath.GetPoint(iPoint);
     m_avDestinations[0] = rPoint.m_pUnk08->m_vUnk30;
     m_avDestinations[1] = rNext.m_pUnk08->m_vUnk30;
 }
