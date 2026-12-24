@@ -122,7 +122,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    `config/GU6E78/rejected_renames.tsv`; add wrong names there).
    `tools/unlabel.py [--apply]` does it for every matched function whose
    declaration has a name and still a `__asm__("fn_...")` label: the compiler
-   gives the exact mangled name, and the labels go.
+   gives the exact mangled name, and the labels go. `tools/rename_class.py OLD=NEW`
+   and `tools/rename_method.py CLASS::OLD=NEW` rename a proven class or method
+   everywhere (source, headers, symbols, logs).
    - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
      objdiff stops pairing it), **except** per-unit compiler-generated
      functions (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`),

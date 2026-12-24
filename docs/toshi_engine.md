@@ -145,7 +145,10 @@ When replacing a stub with real source:
 
 These classes had address names. Each is the same class as OpenToshi's (de Blob,
 the engine's next game), shown by its code or numbers, not only by its role.
-Method names that are equal there come from the same comparison.
+Method names that are equal there come from the same comparison
+(`tools/rename_method.py`): the body does the same, or a virtual function has the
+same place and default. Types inside a class there have the class's name in
+front here (`AMoveHelperTouchList`).
 
 | Class | Was | Proof |
 |---|---|---|
@@ -163,6 +166,14 @@ Method names that are equal there come from the same comparison.
 | `ABreakpointComponent`, `AShadow`, `AKeyLibLoaderJob` | `TUnk7F024FD4`, `TUnk7F090298`, `TUnk7F006274` | same members and methods (the last also in OpenBarnyard) |
 | `ACollisionObject`, `ACollisionManager2` | `TUnk7F082750`, `TUnk7F07DB04` | `CollideSweptAABB` has the same ten arguments in the same order |
 | `T2GUI`, `T2GUIContext`, `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `A2GUIRenderer` | `TUnk80135760`, `TUnk7F18BB70`, `TUnk7F18BD34`, ... | the engine's GUI: the same virtual functions in the same order |
+| `ACollisionModel`, `ACollisionModelSet`, `ACollisionModelInstance` | `TUnk7F07E208`, `TUnk7F081788`, `TUnk7F081F48` | OpenBarnyard: a mesh as an Opcode tree, a vector of 32 of them, and the instance that asks each mesh in turn; `Create`, `GetCollisionData`, `GetTransformForBone` are the same |
+| `AMaterialLibrary`, `AMaterialLibraryManagerList`, `ATexture` | `TUnk7F087270`, `TUnk7F086D6C`, `TUnk7F086EB4Texture` | OpenBarnyard: the `TTL` symbol, `DestroyTextures`, and `List`'s `FindTexture` with its two out arguments (`List` is inside `AMaterialLibraryManager` there) |
+| `AGameStateController` | `TUnkStateMgr` | 10 states, `ResetStack`, `PopCurrentState`, the delta time cut to 0.1, the two bars of `SetWidescreen` |
+| `TVibrator` | `TUnk7F18B6C0` | all 7 methods, in the same order, with the same two flags |
+| `AMemoryScreen` | `TUnk7F0211C4` | the 0.1 s timer and `Tick`; the texts of the memory pools |
+| `AMoveHelper` and the functors `MoveHelperFunctor`, `SlideCollisionFunctor` | `fn_7F0C9AA0`, `TUnk7F0CA710`, `TUnk7F0CA7E8` | list of 5 touched objects; `PreFilterSweptAABBPoly` is the same |
+| `AEntityFramework` | `fn_7F0C6230`, `fn_7F0C647C`, `fn_7F0C66E0` | `Startup` makes the same systems in the same order |
+| `TCollision` | `fn_7F18EDFC` to `fn_7F18F8C0` | the same six box tests in the same order |
 
 Only the role is the same, so they keep their address: the music
 (`TUnk801350BC`, `AMusicManager` there) and the players (`TUnk8013558C`,
