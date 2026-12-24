@@ -168,6 +168,7 @@ void TUnk7F061548::CreateMedals()
     TRandom oRandom;
     oRandom.SetSeed(0x6041980);
     TINT iMedal = 0;
+    TINT iRow, iColumn;
     TFLOAT fMaxAngle = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk850;
     for (TINT i = 0; i < NUM_MEDALS; i++)
         m_afAngles[i] = oRandom.GetFloatMinMax(-fMaxAngle, fMaxAngle);
@@ -186,7 +187,9 @@ void TUnk7F061548::CreateMedals()
         rMedal.SetMaterial(pSection, TFALSE);
         rMedal.SetAnchors(0, 0);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
-        m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
+        iColumn = iMedal / NUM_ROWS;
+        iRow = iMedal % NUM_ROWS;
+        m_oTable.AddElement(&rMedal, iRow, iColumn);
     }
 
     TBOOL bAll = TTRUE;
@@ -214,7 +217,9 @@ void TUnk7F061548::CreateMedals()
         rMedal.SetMaterial(pSection, TFALSE);
         rMedal.SetAnchors(0, 0);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
-        m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
+        iColumn = iMedal / NUM_ROWS;
+        iRow = iMedal % NUM_ROWS;
+        m_oTable.AddElement(&rMedal, iRow, iColumn);
     }
 
     for (TINT i = 0; i < NUM_DEMOLITION_MEDALS; i++, iMedal++) {
@@ -231,7 +236,9 @@ void TUnk7F061548::CreateMedals()
         rMedal.SetMaterial(pSection, TFALSE);
         rMedal.SetAnchors(0, 0);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
-        m_oTable.AddElement(&rMedal, iMedal % NUM_ROWS, iMedal / NUM_ROWS);
+        iColumn = iMedal / NUM_ROWS;
+        iRow = iMedal % NUM_ROWS;
+        m_oTable.AddElement(&rMedal, iRow, iColumn);
     }
     m_oTable.Tick(0.0f);
 }

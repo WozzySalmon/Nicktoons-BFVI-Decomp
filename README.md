@@ -19,15 +19,15 @@ No game files are included. You need your own copy of the game.
 - The build splits `vmtext.bin` into 686 game and engine units plus `lib/opcode`
   and `lib/vmtext_libs`, and `main.dol` into 12 objects, relinks them with the
   original SN linker, and both files come out byte-identical.
-- Every function of the game and its engine has source code. 10,933 of 10,943
-  match in objdiff's strict mode (1,567,700 of 1,577,636 bytes, 99.37%), and 677
-  of the 686 units are linked from source (1,538,108 bytes). The 10 that are left
+- Every function of the game and its engine has source code. 10,934 of 10,943
+  match in objdiff's strict mode (1,569,136 of 1,577,636 bytes, 99.46%), and 678
+  of the 686 units are linked from source (1,542,316 bytes). The 9 that are left
   differ in a few registers, the order of a few instructions or unused stack
   space; `config/GU6E78/attempts.tsv` says for each what is known.
 - 9,109 of the 9,975 functions that the developers wrote have a name. The other 866
   and 285 classes keep their address as a name until something proves the real one
   (`docs/toshi_engine.md` lists the proofs so far).
-- With the SDK and the middleware, which stay as original bytes, that is 69.63%
+- With the SDK and the middleware, which stay as original bytes, that is 69.70%
   of all code.
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as
