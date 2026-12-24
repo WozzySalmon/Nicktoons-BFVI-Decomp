@@ -3,13 +3,13 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/ACountdownState.h"
+#include "game/SoundFunctions.h"
 #include "game/TUnk7F0676F4.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/TUnk7F071B74.h"
 #include "game/TUnk80135224.h"
 #include "toshi/T2Locale.h"
 
-void fn_7F015A64(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4) __asm__("fn_7F015A64");
 TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
@@ -57,6 +57,24 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
+void ACountdownState::OnRemoval()
+{
+    GetUnk40().RemoveSelf();
+    AGameState::OnRemoval();
+}
+
+void ACountdownState::OnActivate()
+{
+    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk40);
+    AGameState::OnActivate();
+}
+
+void ACountdownState::OnDeactivate()
+{
+    GetUnk40().RemoveSelf();
+    AGameState::OnDeactivate();
+}
+
 // Shows the count (or, at zero, a text) and starts its animation.
 void ACountdownState::Unk7F049644()
 {
@@ -69,7 +87,7 @@ void ACountdownState::Unk7F049644()
     }
     GetUnk40().ShowText(m_wszText, TTRUE);
     SetElementScale(&GetUnk40(), 0.0f);
-    m_oUnk40.m_oScaling.Reset();
+    GetUnk40().m_oScaling.Reset();
     GetUnk40().PlayScaling(TTRUE);
     GetUnk40().TUnk7F18BD34::SetAlpha(1.0f);
     m_iState = 1;
@@ -102,25 +120,8 @@ TUnk7F0676F4 ACountdownState::Unk7F04981C()
     return oAnim;
 }
 
-void ACountdownState::OnRemoval()
-{
-    m_oUnk40.RemoveSelf();
-    AGameState::OnRemoval();
-}
-
-void ACountdownState::OnActivate()
-{
-    TUnk80135224::ms_pSingleton->GetRootElement()->AddChildTail(&m_oUnk40);
-    AGameState::OnActivate();
-}
-
-void ACountdownState::OnDeactivate()
-{
-    m_oUnk40.RemoveSelf();
-    AGameState::OnDeactivate();
-}
-
-TINT ACountdownState::Unk7F045B0C()
+// Inline (only the vtable needs it), so GCC writes it last.
+inline TINT ACountdownState::Unk7F045B0C()
 {
     return TTRUE;
 }

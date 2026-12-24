@@ -29,9 +29,11 @@ public:
     TINT m_iCount;   // 0x30
     TINT m_iState;   // 0x34
     TWCHAR m_wszText[4]; // 0x38
-    TUnk7F071B74 m_oUnk40;
+    TUnk7F071B74 &GetUnk40() TSTRIPPED;
 
-    TUnk7F071B74 &GetUnk40() { return m_oUnk40; }
+    TUnk7F071B74 m_oUnk40; // 0x40
 };
+
+inline TUnk7F071B74 &ACountdownState::GetUnk40() { return m_oUnk40; }
 
 #endif
