@@ -8,7 +8,7 @@
 // string once the pool exists (AApplication::CreateUnk59C4). The game has
 // 638 of them, built in the static initialisers of 89 units. Not in the other
 // Toshi games: the class and function names are made up. The code is at the
-// start of src/toshi/TString.cpp.
+// start of src/game/TString16.cpp.
 class TPString8Static {
 public:
     TPString8Static(const TCHAR *a_szString = TNULL);

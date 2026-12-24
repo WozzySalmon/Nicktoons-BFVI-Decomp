@@ -808,3 +808,15 @@ inline: `0.0f, 1.0f` in front of a random number's own two constants means
 (TUnk7F05D300::Tick). `tools/fncmp.py` compares each constant's value and not
 its place, so a function can be `VERIFIED` and its file still not link: compare
 the pools with `tools/poolmap.py UNIT`, for unfinished functions too.
+
+## Several `bad_alloc` strings in a row are several source files
+
+Every file that includes `<new>` starts its `.rodata` with its own `"bad_alloc"`.
+A stretch with four of them that no unit owns, next to one unit, means that unit is
+four files (game/Unk7F1771F0: TString16, TString8, the queue and its locks,
+TThread). `tools/splitunit.py` cuts it up; the variables in `.sdata` can confirm a
+border, as each string class has its pair there. A vtable among them that no code
+points to comes from a function the linker removed: for a class with only pure
+virtual functions a `TSTRIPPED` function that copies an object of a derived class
+writes it (a constructor alone doesn't, as the compiler drops the first of the
+two stores).

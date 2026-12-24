@@ -6,7 +6,7 @@
 class T2Allocator;
 
 // Toshi's 8-bit string (0xC bytes). Names as in OpenBarnyard. The code is in
-// src/toshi/TString.cpp, in the order of the declarations below.
+// src/game/TString8.cpp, in the order of the declarations below.
 class TString8 {
 public:
     static T2Allocator *GetDefaultAllocatorCB(); // fn_7F29FF84
@@ -15,7 +15,7 @@ public:
     TString8(T2Allocator *a_pAllocator = TNULL);
     TString8(TINT a_iLength, T2Allocator *a_pAllocator = TNULL);                  // fn_7F2A0020
     TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL);
-    TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A00F0
+    TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL) TSTRIPPED;          // fn_7F2A00F0
     TString8(const TString8 &a_rSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A0150
     ~TString8();                                                          // fn_7F2A01B0
 
@@ -31,7 +31,7 @@ public:
     TString8 Left(TINT a_iCount) const { return Mid(0, a_iCount); }
 
     void Copy(const TCHAR *a_szSrc, TINT a_iSize = -1);   // fn_7F2A04E4
-    void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1); // fn_7F2A0578
+    void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1) TSTRIPPED; // fn_7F2A0578
     void Copy(const TString8 &a_rSrc, TINT a_iSize = -1); // fn_7F2A0604
     TString8 &Format(const TCHAR *a_szFormat, ...);
 
@@ -45,7 +45,7 @@ public:
 
     // fn_7F2A0A54, between Remove and Find, is an empty function. The game calls
     // it with a TString8 right after Format (a debug print compiled out?). Its
-    // name and arguments are unknown: TString.cpp defines it as a free
+    // name and arguments are unknown: TString8.cpp defines it as a free
     // function under its address name.
     TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;     // fn_7F2A0A58
     TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;             // fn_7F2A0AC4
@@ -88,7 +88,7 @@ public:
     TString8 *operator+=(const TCHAR *a_szString);
     TString8 operator+(const TString8 &a_rString) const;     // fn_7F2A0DDC
     TString8 operator+(const TCHAR *a_szString) const;       // fn_7F2A0E40
-    friend TString8 operator+(const TCHAR *a_szString, const TString8 &a_rString); // fn_7F2A0EC4
+    friend TString8 operator+(const TCHAR *a_szString, const TString8 &a_rString) TSTRIPPED; // fn_7F2A0EC4
     TBOOL operator==(const TString8 &a_rString) const;       // fn_7F2A0F28
     TBOOL operator==(const TCHAR *a_szString) const;         // fn_7F2A0F70
     // The string as a number. The name is unknown.

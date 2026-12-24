@@ -3527,10 +3527,25 @@ game/Unk7F176ED8.cpp:
 	.rodata     start:0x8007444C end:0x8007446C align:4
 	.bss        start:0x800D0098 end:0x800D00C0 align:4
 
-game/Unk7F1771F0.cpp:
-	.vmtext     start:0x7F1771F0 end:0x7F17910C
+game/TString16.cpp:
+	.vmtext     start:0x7F1771F0 end:0x7F177A1C
+	.rodata     start:0x8007446C end:0x80074478
+	.sdata      start:0x801356E0 end:0x801356E8
+
+game/TString8.cpp:
+	.vmtext     start:0x7F177A1C end:0x7F1788C8
+	.rodata     start:0x80074478 end:0x80074484
+	.sdata      start:0x801356E8 end:0x801356F0
+
+game/Unk7F1788C8.cpp:
+	.vmtext     start:0x7F1788C8 end:0x7F178C04
+	.rodata     start:0x80074484 end:0x80074490
+
+game/TThread.cpp:
+	.vmtext     start:0x7F178C04 end:0x7F17910C
 	.ctors      start:0x7F1EB6E8 end:0x7F1EB6EC
 	.dtors      start:0x7F1EBBD0 end:0x7F1EBBD4
+	.rodata     start:0x80074490 end:0x800744B8
 	.bss        start:0x800D00C0 end:0x800D00E0
 
 game/Unk7F17910C.cpp:
