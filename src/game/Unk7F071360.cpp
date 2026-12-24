@@ -6,20 +6,20 @@
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F071360.h"
+#include "game/AGUISlider.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
-TUnk7F071360::TUnk7F071360()
+AGUISlider::AGUISlider()
     : m_bActive(TTRUE), m_pStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk558), m_fDelay(0.2f), m_fValue(0.0f), m_bSound(TTRUE)
 {
     Create();
 }
 
 // A removed function; only its numbers are left (as another constructor's).
-static TSTRIPPED TFLOAT TUnk7F071360_Stripped(TFLOAT a_fValue) { return a_fValue > 0.2f ? a_fValue : 0.0f; }
+static TSTRIPPED TFLOAT AGUISlider_Stripped(TFLOAT a_fValue) { return a_fValue > 0.2f ? a_fValue : 0.0f; }
 
-TUnk7F071360::~TUnk7F071360()
+AGUISlider::~AGUISlider()
 {
     m_oLeft.RemoveSelf();
     m_oRight.RemoveSelf();
@@ -27,13 +27,13 @@ TUnk7F071360::~TUnk7F071360()
     m_oMiddle.RemoveSelf();
 }
 
-void TUnk7F071360::Tick(TFLOAT a_fDeltaTime)
+void AGUISlider::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateInput(a_fDeltaTime);
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F071360::Create()
+void AGUISlider::Create()
 {
     SetPictureSection(&m_oLeft, T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_szLeft));
     m_oLeft.SetAnchors(3, 5);
@@ -67,7 +67,7 @@ void TUnk7F071360::Create()
     AddChildTail(&m_oMiddle);
 }
 
-void TUnk7F071360::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void AGUISlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     TFLOAT fLeftWidth, fLeftHeight;
     m_oLeft.GetDimensions(fLeftWidth, fLeftHeight);
@@ -79,7 +79,7 @@ void TUnk7F071360::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = TMath::Max(fLeftHeight, fMiddleHeight, fRightHeight);
 }
 
-void TUnk7F071360::UpdateInput(TFLOAT a_fDeltaTime)
+void AGUISlider::UpdateInput(TFLOAT a_fDeltaTime)
 {
     if (m_bActive) {
         if (m_fDelay > 0.0f) {
@@ -97,7 +97,7 @@ void TUnk7F071360::UpdateInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F071360::Step(TINT a_iDirection)
+void AGUISlider::Step(TINT a_iDirection)
 {
     if (m_bSound == TTRUE)
         PlaySound(6, -1);
@@ -122,7 +122,7 @@ void TUnk7F071360::Step(TINT a_iDirection)
     m_oKnob.SetTransform(fNewX, fY, 0.0f);
 }
 
-void TUnk7F071360::MoveKnob(TFLOAT a_fValue)
+void AGUISlider::MoveKnob(TFLOAT a_fValue)
 {
     TFLOAT fX, fY;
     m_oKnob.GetTransform().GetTranslation(fX, fY);
@@ -131,14 +131,14 @@ void TUnk7F071360::MoveKnob(TFLOAT a_fValue)
     m_oKnob.SetTransform(a_fValue * fWidth, fY, 0.0f);
 }
 
-void TUnk7F071360::SetValue(TFLOAT a_fValue)
+void AGUISlider::SetValue(TFLOAT a_fValue)
 {
     TMath::Clip(a_fValue, 0.0f, 1.0f);
     m_fValue = a_fValue;
     MoveKnob(a_fValue);
 }
 
-void TUnk7F071360::SetStyle(const TUnk7F071360Style *a_pStyle)
+void AGUISlider::SetStyle(const AGUISliderStyle *a_pStyle)
 {
     m_pStyle = a_pStyle;
     Create();

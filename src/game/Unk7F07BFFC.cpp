@@ -17,7 +17,7 @@
 
 // A hit object that isn't solid: the functor hears of it once the nearest
 // solid hit is known.
-struct TUnk7F07DDACItem {
+struct ANonSolidHit {
     TFLOAT m_fDistance;      // 0x0
     ACollisionObject *m_pObject; // 0x4
 };
@@ -94,7 +94,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                                         ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFunctor, TINT a_iFlags,
                                         TUINT32 a_uiMask, TINT a_iUnk)
 {
-    TStack<TUnk7F07DDACItem, 64> oNonSolid(-1);
+    TStack<ANonSolidHit, 64> oNonSolid(-1);
     ACollisionObject *pResult = TNULL;
     TFLOAT fBest = a_rfDistance;
     a_rfStep = -2.0f;
@@ -127,7 +127,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                     continue;
                 if (!pObject->IsInGroup(a_uiMask)) {
                     if (a_pFunctor) {
-                        TUnk7F07DDACItem oItem = { a_rfDistance, pObject };
+                        ANonSolidHit oItem = { a_rfDistance, pObject };
                         oNonSolid.Push(oItem);
                     }
                 } else {
@@ -168,7 +168,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                     continue;
                 if (!pObject->IsInGroup(a_uiMask)) {
                     if (a_pFunctor) {
-                        TUnk7F07DDACItem oItem = { a_rfDistance, pObject };
+                        ANonSolidHit oItem = { a_rfDistance, pObject };
                         oNonSolid.Push(oItem);
                     }
                 } else {
@@ -199,7 +199,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
 }
 
 ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                                        TUnk7F081930Items *a_pHits, ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter,
+                                        ACollisionRayHits *a_pHits, ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter,
                                         TINT a_iUnk, TINT a_iMask, TINT a_iUnk2)
 {
     TFLOAT fInitial = a_rfDistance;
@@ -282,7 +282,7 @@ TBOOL ACollisionManager2::CollideRayUp(TFLOAT &a_rfDistance, ACollisionObject *a
     if (fInitial <= 0.0f)
         return TFALSE;
     {
-        TUnk7F081930Items oHits;
+        ACollisionRayHits oHits;
         ACollisionObject *pHit = GetSingleton()->CollideRay(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 10,
                                                          -0xB1, 0x27);
         if (pHit && (TUINT)(pHit->m_iType - 1) <= 1 && a_rfDistance >= 0.0f) {
@@ -293,13 +293,13 @@ TBOOL ACollisionManager2::CollideRayUp(TFLOAT &a_rfDistance, ACollisionObject *a
     }
     a_rfDistance = fInitial;
     {
-        TUnk7F081930Items oHits;
+        ACollisionRayHits oHits;
         ACollisionObject *pHit = GetSingleton()->CollideRay(a_rcStart, TVector4::VEC_POSY, a_rfDistance, &oHits, a_pIgnore, TNULL, 1,
                                                          -0xB1, 0x27);
         if (pHit) {
-            TUnk7F081930Items *pHits = &oHits;
-            TUnk7F081930Items::Iterator it = pHits->Begin();
-            TUnk7F081930Items::Iterator end = pHits->End();
+            ACollisionRayHits *pHits = &oHits;
+            ACollisionRayHits::Iterator it = pHits->Begin();
+            ACollisionRayHits::Iterator end = pHits->End();
             if (it != end) {
                 a_rvGround = a_rcStart + TVector4::VEC_POSY * a_rfDistance;
                 TVector4 vNormal = GetHitNormal(it.Get());
@@ -395,7 +395,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
 {
     ACollisionObject *pResult = TNULL;
     TFLOAT fBest = a_rfDistance;
-    TStack<TUnk7F07DDACItem, 64> oNonSolid(-1);
+    TStack<ANonSolidHit, 64> oNonSolid(-1);
     TFLOAT fRadius = fBest * 0.5f;
     TVector4 vCentre = a_rcStart + a_rcDirection * fRadius;
     fRadius += a_fRadius;
@@ -424,7 +424,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
                     a_rfDistance = 0.0f;
                     return pResult;
                 } else if (a_pFunctor) {
-                    TUnk7F07DDACItem oItem = { a_rfDistance, pObject };
+                    ANonSolidHit oItem = { a_rfDistance, pObject };
                     oNonSolid.Push(oItem);
                 }
             }
@@ -457,7 +457,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
                     a_rfDistance = 0.0f;
                     return pResult;
                 } else if (a_pFunctor) {
-                    TUnk7F07DDACItem oItem = { a_rfDistance, pObject };
+                    ANonSolidHit oItem = { a_rfDistance, pObject };
                     oNonSolid.Push(oItem);
                 }
             }
@@ -477,7 +477,7 @@ void ACollisionManager2::AddObject(ACollisionObject *a_pUnk)
     m_oList.PushBack(a_pUnk);
 }
 
-void ACollisionManager2::CollectHits(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk)
+void ACollisionManager2::CollectHits(ACollisionHitPool *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk)
 {
     const TVector4 &rcCentre = a_pQuery->m_vCentre;
     const TVector4 &rcExtents = a_pQuery->m_vExtents;
@@ -494,7 +494,7 @@ void ACollisionManager2::CollectHits(TUnk7F07B414 *a_pHits, const ACollisionMana
                 continue;
             if (!SphereVsAABB(rcCentre, fRadius, pObject->m_vMin, pObject->m_vMax))
                 continue;
-            TUnk7F07B414Hits *pHits = a_pHits->Allocate((TINT)pObject);
+            ACollisionHits *pHits = a_pHits->Allocate((TINT)pObject);
             pObject->CollideBox(rcCentre, rcExtents, pHits, a_iUnk);
             if (pHits->m_iCount <= 0)
                 a_pHits->Free(pHits);
@@ -513,7 +513,7 @@ void ACollisionManager2::CollectHits(TUnk7F07B414 *a_pHits, const ACollisionMana
                 continue;
             if (!pObject->IsInGroup(a_pQuery->m_iMask))
                 continue;
-            TUnk7F07B414Hits *pHits = a_pHits->Allocate((TINT)pObject);
+            ACollisionHits *pHits = a_pHits->Allocate((TINT)pObject);
             if (!pHits)
                 break;
             pObject->CollideBox(rcCentre, rcExtents, pHits, a_iUnk);

@@ -10,9 +10,9 @@
 #include "game/APickupSamPowerSuit.h"
 #include "game/AProjectileManager.h"
 #include "game/ASamPeelerSuit.h"
-#include "game/TUnk7F090D4C.h"
+#include "game/ACharacterEffects.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/APlayer.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
 extern const TFLOAT g_fNearGround __asm__("lbl_80136BB0");
@@ -58,13 +58,13 @@ void ASamPeelerSuit::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
     }
 }
 
-void ASamPeelerSuit::SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk)
+void ASamPeelerSuit::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
 {
     if (!a_pEntry && a_bUnk) {
-        TUnk7F090D4C::ms_pSingleton->StopEffect(m_pSam, 3);
-        TUnk7F090D4C::ms_pSingleton->StopEffect(m_pSam, 4);
-        TUnk7F090D4C::ms_pSingleton->StopEffect(this, 3);
-        TUnk7F090D4C::ms_pSingleton->StopEffect(this, 4);
+        ACharacterEffects::ms_pSingleton->StopEffect(m_pSam, 3);
+        ACharacterEffects::ms_pSingleton->StopEffect(m_pSam, 4);
+        ACharacterEffects::ms_pSingleton->StopEffect(this, 3);
+        ACharacterEffects::ms_pSingleton->StopEffect(this, 4);
         m_pSam->SetInSuit(TFALSE);
         m_pSam->SetPlayer(TNULL, TFALSE);
     }

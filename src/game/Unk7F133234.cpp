@@ -11,17 +11,17 @@
 #include "game/AApplication.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F087668.h"
-#include "game/TUnk80135248.h"
-#include "game/TUnk80135250.h"
-#include "game/TUnk80135254.h"
+#include "game/AGameEventManager.h"
+#include "game/ALocaleEnumMap.h"
+#include "game/AMessageBox.h"
+#include "game/AUsePromptManager.h"
+#include "game/AEntityIconManager.h"
 #include "game/AGameStateController.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS(APropHint, AProp, 0x10000, 16);
 
@@ -47,7 +47,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     AProp::ProcessParams(a_pProperties);
     const TCHAR *szText;
     a_pProperties->GetValue(&szText, "TextID");
-    m_iText = TUnk7F087668::ms_pSingleton->GetStringID(szText);
+    m_iText = ALocaleEnumMap::ms_pSingleton->GetStringID(szText);
     const TCHAR *szVoice;
     a_pProperties->GetValue(&szVoice, "VO_ID");
     m_iVoice = GetSoundData()->FindSound(szVoice);
@@ -76,13 +76,13 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szQuestion;
     a_pProperties->GetValue(&szQuestion, "ConfirmationDialogLocaleID");
     if (TStringManager::String8Length(szQuestion) != 0)
-        m_iQuestion = TUnk7F087668::ms_pSingleton->GetStringID(szQuestion);
+        m_iQuestion = ALocaleEnumMap::ms_pSingleton->GetStringID(szQuestion);
 }
 
 void APropHint::PostCreate()
 {
     AProp::PostCreate();
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     TBOOL bHidden = m_bStartHidden;
     if (TStringManager::String8Compare(m_szLevelEnd, "") != 0) {
         if (pGame->IsLevelDone(m_szLevelEnd) == TTRUE)

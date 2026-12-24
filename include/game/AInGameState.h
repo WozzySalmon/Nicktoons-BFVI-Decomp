@@ -2,11 +2,11 @@
 #define GAME_AINGAMESTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F03FFA4.h"
+#include "game/ALevelInput.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F110A9C;
+class APlayerDebugDisplay;
 
 // A running level (0xB0 bytes): updates everything in it. Code in
 // game/Unk7F03F09C.cpp.
@@ -41,8 +41,8 @@ public:
     TINT m_iUnk30;            // 0x30
     TINT m_iUnk34;            // 0x34
     TINT m_iState;            // 0x38
-    TUnk7F03FFA4 m_oButtons;  // 0x3C
-    TUnk7F110A9C *m_pUnk60;   // 0x60
+    ALevelInput m_oButtons;  // 0x3C
+    APlayerDebugDisplay *m_pUnk60;   // 0x60
     TString8 m_strLevel;      // 0x64
     TBOOL m_bHasTarget;       // 0x70: of the mouse
     TVector4 m_vTarget;       // 0x80

@@ -1,4 +1,4 @@
-// Unit 0x7F0A7938-0x7F0A7C28: TUnk7F0A7A5C, one game's progress in a save file.
+// Unit 0x7F0A7938-0x7F0A7C28: ASavedGame, one game's progress in a save file.
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TStringManager.h"
@@ -8,14 +8,14 @@
 #include "game/AVibrationManager.h"
 #include "game/SaveLoad.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 
-TUnk7F0A7938::TUnk7F0A7938()
+ABonusLevelRecord::ABonusLevelRecord()
 {
     Reset();
 }
 
-void TUnk7F0A7938::Reset()
+void ABonusLevelRecord::Reset()
 {
     m_fUnk0 = -1.0f;
     m_iUnk4 = 0;
@@ -23,7 +23,7 @@ void TUnk7F0A7938::Reset()
     m_iUnk8 = 0;
 }
 
-TBOOL TUnk7F0A7938::IsValid()
+TBOOL ABonusLevelRecord::IsValid()
 {
     if (m_fUnk0 < 0.0f && m_fUnk0 != -1.0f)
         return TFALSE;
@@ -32,12 +32,12 @@ TBOOL TUnk7F0A7938::IsValid()
     return m_iUnk6 >= 0;
 }
 
-TUnk7F0A79E0::TUnk7F0A79E0()
+AGameProgress::AGameProgress()
 {
     Clear();
 }
 
-void TUnk7F0A79E0::Clear()
+void AGameProgress::Clear()
 {
     m_iUnk4 = -1;
     m_iUnk0 = -1;
@@ -48,19 +48,19 @@ void TUnk7F0A79E0::Clear()
     m_iUnk18 = 0;
 }
 
-TBOOL TUnk7F0A79E0::IsSet()
+TBOOL AGameProgress::IsSet()
 {
     if (m_iUnk4 < 0)
         return TFALSE;
     return m_iUnk0 >= 0;
 }
 
-TUnk7F0A7A5C::TUnk7F0A7A5C()
+ASavedGame::ASavedGame()
 {
     Reset();
 }
 
-void TUnk7F0A7A5C::Reset()
+void ASavedGame::Reset()
 {
     Clear();
     for (TINT i = 0; i < 9; i++)
@@ -73,7 +73,7 @@ void TUnk7F0A7A5C::Reset()
     m_iUnkD4 = 0;
 }
 
-TBOOL TUnk7F0A7A5C::IsValid()
+TBOOL ASavedGame::IsValid()
 {
     if (!IsSet())
         return TFALSE;

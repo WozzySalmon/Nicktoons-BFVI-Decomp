@@ -4,7 +4,7 @@
 #include "toshi/TString8.h"
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/TUnk7F0CFlags.h"
 
 class APropSpawnPoint : public AInvisibleEntity {
@@ -20,10 +20,10 @@ public:
     TBOOL m_bActive; // 0xA0
 };
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern void *lbl_8013558C __asm__("lbl_8013558C");
 
-void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("SetPosition__12TUnk8013558CRC8TVector4");
+void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("SetPosition__14APlayerManagerRC8TVector4");
 
 TClass *APropSpawnPoint::GetClass() const { return &ms_oClass; }
 TObject *APropSpawnPoint::CreateTObject() { return (TObject *)new APropSpawnPoint(); }
@@ -47,7 +47,7 @@ void APropSpawnPoint::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szLevel;
     a_pProperties->GetString(&szLevel, "ActivateAfterLevel");
-    TUnk7F086C1C *pUnk = lbl_801352C8;
+    AGameEventManager *pUnk = lbl_801352C8;
     m_bActive = pUnk->GetLastDoneLevel() == pUnk->GetLevelIndex(TString8(szLevel));
 }
 

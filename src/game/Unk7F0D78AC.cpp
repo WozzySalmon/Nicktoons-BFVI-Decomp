@@ -14,7 +14,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk7F163804.h"
+#include "game/ASandBreath.h"
 #include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -30,7 +30,7 @@ ASandMonster::ASandMonster()
     : m_fJumpSpeed(0.0f), m_iMouthNode(-1), m_fStunTimer(-1.0f), m_bStunned(TFALSE), m_iUnk304(0), m_iNumHits(0), m_bBlocking(TFALSE),
       m_bCanJump(TFALSE)
 {
-    m_pBreath = new TUnk7F163804(this);
+    m_pBreath = new ASandBreath(this);
 }
 
 ASandMonster::~ASandMonster()

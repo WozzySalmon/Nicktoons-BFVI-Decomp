@@ -4,8 +4,8 @@
 #include "game/AProp.h"
 #include "game/AShadow.h"
 
-class TUnk7F07A048;
-class TUnk7F07A9E0;
+class AUsePrompt;
+class AEntityIcon;
 
 // The data of the APropHint.
 struct APropHintData {
@@ -65,10 +65,10 @@ public:
     TBOOL m_bDestroyAfterHint;             // 0x198
     TFLOAT m_fDestroyDelay;                // 0x19C
     TFLOAT m_fDestroyTimer;                // 0x1A0
-    TUnk7F07A9E0 *m_pIcon;                 // 0x1A4
+    AEntityIcon *m_pIcon;                 // 0x1A4
     TBOOL m_bHasNews;                      // 0x1A8
     TINT m_iIconFrames;                    // 0x1AC: since it came near
-    TUnk7F07A048 *m_pInteractIcon;         // 0x1B0
+    AUsePrompt *m_pInteractIcon;         // 0x1B0
     TBOOL m_bCanShowInteractIcon;          // 0x1B4
     TINT m_iQuestion;                      // 0x1B8: its text, or -1
     TINT m_iAnswer;                        // 0x1BC

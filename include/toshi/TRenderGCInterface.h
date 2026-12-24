@@ -4,7 +4,7 @@
 #include "toshi/TDList.h"
 #include "toshi/TRenderInterface.h"
 
-class TUnk7F1869B0;
+class TTextureFactoryHAL;
 
 // The GameCube renderer. Code in game/Unk7F184F78.cpp.
 class TRenderGCInterface : public TRenderInterface {
@@ -39,7 +39,7 @@ public:
     void FlushOrderTables();
 
     DisplayParams m_oDisplayParams; // 0x690
-    TUnk7F1869B0 *m_pUnk6A4;      // 0x6A4
+    TTextureFactoryHAL *m_pUnk6A4;      // 0x6A4
     TGenericDList m_oOrderTables; // 0x6A8
 };
 

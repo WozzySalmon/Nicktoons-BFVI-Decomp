@@ -15,14 +15,14 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AEnemyManager.h"
-#include "game/TUnk80135580.h"
+#include "game/APlayerSettings.h"
 #include "toshi/TMath.h"
 
 extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC"); // pi
 extern const TFLOAT lbl_80136C48 __asm__("lbl_80136C48");
-extern TUnk80135580 *lbl_80135580;
+extern APlayerSettings *lbl_80135580;
 
 // How many players are playing.
 
@@ -679,8 +679,8 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
         fFrustration = 0.0f;
 
     if (lbl_8013558C->m_oUnk04.Size() == 2 && pPlayer->m_iUnk120) {
-        TUnk8013558C *pPlayers = lbl_8013558C;
-        TUnk7F10E30CEntry *pData = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(pPlayer));
+        APlayerManager *pPlayers = lbl_8013558C;
+        APlayer *pData = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(pPlayer));
         fHits = fHitFactor * ((TFLOAT)pData->m_iUnk18 / (TFLOAT)lbl_80135580->m_iUnk04);
         fHealth = fHealthFactor * (pData->m_fUnk1C / lbl_80135580->m_fUnk38);
     }

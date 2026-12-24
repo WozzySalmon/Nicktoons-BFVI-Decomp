@@ -178,7 +178,7 @@ front here (`AMoveHelperTouchList`).
 | `AOpcodeCache` | `TUnk7F07DFF8` | OpenBarnyard's `ACollisionModel::CreateStaticCache` fills the same caches the same way |
 
 Only the role is the same, so they keep their address: the music
-(`TUnk801350BC`, `AMusicManager` there) and the players (`TUnk8013558C`,
+(`AMusicManager`, `AMusicManager` there) and the players (`APlayerManager`,
 `APlayerManager`).
 
 ## Function names: whose they are
@@ -190,7 +190,7 @@ name. Those are fan decompilations too: some of their names are the developers' 
 may be their authors'. The rest are ours and say what the function's code does. A few also needed a caller to make sense of the
 code, so trust them less:
 
-- `AddHitEnergy`, `AddKillEnergy` (`TUnk7F10E30CEntry`): both add energy; an enemy
+- `AddHitEnergy`, `AddKillEnergy` (`APlayer`): both add energy; an enemy
   calls them when a player hits or kills it.
 - `LoadDemolitionCounts` and the four after it (`APickupManager`): four counters;
   the awards screen shows them as the demolition medals.

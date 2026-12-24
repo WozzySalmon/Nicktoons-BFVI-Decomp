@@ -14,12 +14,12 @@
 #include "game/ARenderer.h"
 #include "game/PoolBlocks.h"
 #include "game/AInstanceRenderer.h"
-#include "game/TUnk7F032FE4.h"
+#include "game/ASky.h"
 #include "game/AEntityFactory.h"
 #include "game/T2GUIRectangle.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk7F072E50.h"
+#include "game/AMenuVortex.h"
 #include "game/ATerrainInterface.h"
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
@@ -30,7 +30,7 @@
 #include "toshi/TOrderTable.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TRenderInterface.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 
 extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 
@@ -117,7 +117,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         bRenderMovie = TTRUE;
 
     ThrowFrameEvent();
-    TUnk7F2B38EC::DestroyBuffers();
+    TGCBuffer::DestroyBuffers();
     pRender->Update(a_fDeltaTime);
     pRender->BeginScene();
 
@@ -147,8 +147,8 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         AGUIManager::ms_pSingleton->ShowViewportLines(m_bUnk4C);
         InitialiseViewPort();
 
-        if (TUnk7F072E50::ms_pSingleton && TUnk7F072E50::ms_pSingleton->m_bShown) {
-            if (TUnk7F072E50::ms_pSingleton->m_bBehindWorld) {
+        if (AMenuVortex::ms_pSingleton && AMenuVortex::ms_pSingleton->m_bShown) {
+            if (AMenuVortex::ms_pSingleton->m_bBehindWorld) {
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TTRUE);
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), MainScene, TFALSE);
                 RenderFade(a_fDeltaTime);
@@ -344,8 +344,8 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
     AMaterialManager::ms_pSingleton->m_uiFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
     AMaterialManager::ms_pSingleton->m_fTime = a_fDeltaTime;
     AGameStateController::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
-    if (TUnk7F072E50::ms_pSingleton)
-        TUnk7F072E50::ms_pSingleton->Render(14.0f);
+    if (AMenuVortex::ms_pSingleton)
+        AMenuVortex::ms_pSingleton->Render(14.0f);
     if (IsCreated(AModelFactory::ms_pSingleton))
         AModelFactory::ms_pSingleton->RenderLoadingScreenInstances();
 
@@ -375,13 +375,13 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
             lbl_801352EC->Render();
         if (AInstanceRenderer::ms_pSingleton)
             AInstanceRenderer::ms_pSingleton->Render();
-        if (IsCreated(TUnk7F032FE4::ms_pSingleton))
-            TUnk7F032FE4::ms_pSingleton->Render();
+        if (IsCreated(ASky::ms_pSingleton))
+            ASky::ms_pSingleton->Render();
         if (IsCreated(TParticleSystem::GetSingleton()))
             TParticleSystem::GetSingleton()->Render();
     } else {
-        if (IsCreated(TUnk7F032FE4::ms_pSingleton))
-            TUnk7F032FE4::ms_pSingleton->Render();
+        if (IsCreated(ASky::ms_pSingleton))
+            ASky::ms_pSingleton->Render();
     }
 }
 
@@ -393,7 +393,7 @@ void ARenderer::RenderFocusModel(TFLOAT a_fDeltaTime)
 
 void ARenderer::RenderHUD(TFLOAT a_fDeltaTime)
 {
-    TUnk7F072E50::ms_pSingleton->Render(14.0f);
+    AMenuVortex::ms_pSingleton->Render(14.0f);
 }
 
 void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime, TViewport *a_pViewport, TCameraObject *a_pCameraObject,

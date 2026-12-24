@@ -15,7 +15,7 @@
 #include "game/APropExplosionFilter.h"
 #include "game/AEntityParams.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk7F166FE4.h"
+#include "game/ABounceMatComponent.h"
 #include "game/AEntityHash.h"
 #include "game/AWaypointData.h"
 #include "game/APlatformManager.h"
@@ -96,7 +96,7 @@ APropPlatform::APropPlatform()
       m_fAccelDown(20.0f), m_fAccelUp(1.0f), m_fDampening(0.2f), m_iHitPoints(-1), m_fDamageRadius(0.0f), m_iDamage(0), m_iRecoil(0),
       m_fAngularSpeed(0.0f)
 {
-    m_pMat = new TUnk7F166FE4(this);
+    m_pMat = new ABounceMatComponent(this);
     for (TINT i = 0; i < 2; i++)
         m_aiNext[i] = -1;
     m_pFlags->m_uFlags |= 0x40;

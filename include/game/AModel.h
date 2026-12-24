@@ -8,7 +8,7 @@
 class AModelInstance;
 class TManagedModel;
 class ACollisionModelSet;
-class TUnk7F17BC10;
+class TModelSceneObject;
 
 // A model file with its instances (0x3C bytes; OpenToshi's AModel2). Code in
 // game/AModel.cpp.

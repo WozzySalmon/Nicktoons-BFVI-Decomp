@@ -8,21 +8,21 @@
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05C2E8.h"
-#include "game/TUnk7F062698.h"
+#include "game/ATrophyBonusLevels.h"
+#include "game/APickupCount.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0B070C.h"
+#include "game/AGameEventManager.h"
+#include "game/ACostumeManager.h"
 #include "game/AGUIManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F05DADC::TUnk7F05DADC()
+ACostumePrice::ACostumePrice()
 {
     Init();
 }
 
-TUnk7F05DADC::~TUnk7F05DADC()
+ACostumePrice::~ACostumePrice()
 {
     m_oCount.RemoveSelf();
     m_oPicture.RemoveSelf();
@@ -32,7 +32,7 @@ TUnk7F05DADC::~TUnk7F05DADC()
     m_oText3.RemoveSelf();
 }
 
-void TUnk7F05DADC::Init()
+void ACostumePrice::Init()
 {
     const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(0x16D);
     const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(0x16E);
@@ -42,7 +42,7 @@ void TUnk7F05DADC::Init()
     m_oText3.ShowText(wszText3, TTRUE);
 }
 
-void TUnk7F05DADC::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
+void ACostumePrice::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TStringManager::String16Format(m_awCount, 5, TS16_LITERAL("\000%\000d\000"), a_iCount);
@@ -62,7 +62,7 @@ void TUnk7F05DADC::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
     AddRight(&m_oText3);
 }
 
-void TUnk7F05DADC::AddRight(T2GUIElement *a_pElement)
+void ACostumePrice::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -80,18 +80,18 @@ static const TCHAR *s_szCostumeLocked = "QuestionMark";
 static const TCHAR *s_szCostumeBack = "SecretCostumes2";
 static const TCHAR *s_szCostumeLockedBack = "SecretCostumes";
 
-TUnk7F05DEE8::TUnk7F05DEE8(TFLOAT a_fWidth, TFLOAT a_fHeight)
+ATrophyCostumes::ATrophyCostumes(TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_iRow(0), m_iColumn(0)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     Init();
 }
 
-TUnk7F05DEE8::~TUnk7F05DEE8()
+ATrophyCostumes::~ATrophyCostumes()
 {
 }
 
-void TUnk7F05DEE8::Tick(TFLOAT a_fDeltaTime)
+void ATrophyCostumes::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         UpdateInput(a_fDeltaTime);
@@ -99,19 +99,19 @@ void TUnk7F05DEE8::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F05DEE8::Init()
+void ATrophyCostumes::Init()
 {
-    TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
+    ACostumeManager *pCostumes = ACostumeManager::ms_pSingleton;
     TINT i = 0;
     do {
         m_aTrophies[i].Init(s_szCostumeLocked, s_szCostumeBack, s_szCostumeLockedBack, i, GetAngle(i));
         if (IsUnlocked(i) == TTRUE) {
             if (pCostumes->IsWorn(i) == TTRUE)
-                m_aTrophies[i].SetState(TUnk7F05D300::STATE_Shown);
+                m_aTrophies[i].SetState(ATrophyPicture::STATE_Shown);
             else
-                m_aTrophies[i].SetState(TUnk7F05D300::STATE_Unlocked);
+                m_aTrophies[i].SetState(ATrophyPicture::STATE_Unlocked);
         } else {
-            m_aTrophies[i].SetState(TUnk7F05D300::STATE_Locked);
+            m_aTrophies[i].SetState(ATrophyPicture::STATE_Locked);
         }
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
@@ -134,7 +134,7 @@ void TUnk7F05DEE8::Init()
     SetElementScale(&m_oPrice, pData->m_fUnk844);
 }
 
-TBOOL TUnk7F05DEE8::IsUnlocked(TINT a_iTrophy)
+TBOOL ATrophyCostumes::IsUnlocked(TINT a_iTrophy)
 {
     // The level that must be done for each.
     T2Array<TINT, NUM_TROPHIES> aiLevels;
@@ -144,38 +144,38 @@ TBOOL TUnk7F05DEE8::IsUnlocked(TINT a_iTrophy)
     aiLevels[4] = 2;
     aiLevels[5] = 3;
     aiLevels[3] = 5;
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     TINT iLevel = aiLevels[a_iTrophy];
     if (iLevel == -1)
         return TTRUE;
     return pGame->IsLevelDone(TString8(pGame->GetLevelFile(iLevel)));
 }
 
-TBOOL TUnk7F05DEE8::IsCurrentUnlocked()
+TBOOL ATrophyCostumes::IsCurrentUnlocked()
 {
     return IsUnlocked(m_iRow * NUM_COLUMNS + m_iColumn);
 }
 
-void TUnk7F05DEE8::SelectCurrent(TBOOL a_bSelected)
+void ATrophyCostumes::SelectCurrent(TBOOL a_bSelected)
 {
     SelectTrophy(m_iRow * NUM_COLUMNS + m_iColumn, a_bSelected);
 }
 
-void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
+void ATrophyCostumes::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
 {
     if (IsUnlocked(a_iTrophy)) {
-        TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
+        ACostumeManager *pCostumes = ACostumeManager::ms_pSingleton;
         TBOOL bOn = pCostumes->IsWorn(a_iTrophy);
         if (bOn == TTRUE) {
             if (a_bSelected == TTRUE)
-                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedShown);
+                m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_SelectedShown);
             else
-                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Shown);
+                m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_Shown);
         } else {
             if (a_bSelected == TTRUE)
-                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedUnlocked);
+                m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_SelectedUnlocked);
             else
-                m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Unlocked);
+                m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_Unlocked);
         }
         if (pCostumes->CanBuy(a_iTrophy) == TTRUE) {
             if (bOn == TTRUE) {
@@ -198,7 +198,7 @@ void TUnk7F05DEE8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
     }
 }
 
-void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
+void ATrophyCostumes::UpdateInput(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(2) == TTRUE) {
@@ -235,7 +235,7 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         SelectCurrent(TTRUE);
     }
     if (m_oInput.IsJustDown(1) == TTRUE) {
-        TUnk7F0B070C *pCostumes = TUnk7F0B070C::ms_pSingleton;
+        ACostumeManager *pCostumes = ACostumeManager::ms_pSingleton;
         TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
         if (pCostumes->CanBuy(iTrophy) == TTRUE) {
             pCostumes->SetWorn(iTrophy, pCostumes->IsWorn(iTrophy) ^ TTRUE);
@@ -248,25 +248,25 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F05DEE8::PlayMoveSound()
+void ATrophyCostumes::PlayMoveSound()
 {
     PlaySound(2, -1);
 }
 
-TFLOAT TUnk7F05DEE8::GetAngle(TINT a_iTrophy)
+TFLOAT ATrophyCostumes::GetAngle(TINT a_iTrophy)
 {
     const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk7E4;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
-void TUnk7F05DEE8::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
+void ATrophyCostumes::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk7E4;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }
 
-void TUnk7F05DEE8::SetVisible(TBOOL a_bVisible)
+void ATrophyCostumes::SetVisible(TBOOL a_bVisible)
 {
     if (a_bVisible == TTRUE) {
         for (TINT i = 0; i < NUM_TROPHIES; i++)

@@ -14,7 +14,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
@@ -31,7 +31,7 @@ APatrick::~APatrick() {}
 void APatrick::Create()
 {
     APlayerEntity::Create();
-    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    APlayerManager::ms_pSingleton->AddCharacter(this);
 }
 
 void APatrick::CreateBehaviour() { m_pBehaviour = new APlayerBehaviour(this); }

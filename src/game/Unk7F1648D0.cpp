@@ -1,8 +1,8 @@
-// TUnk7F1648D0, which plays the effects of the breakpoints in the animations of
+// AModelFXBreakpointComponent, which plays the effects of the breakpoints in the animations of
 // an entity's own model.
-// Copies of the tables of TUnk7F0909E0 and ATRBResource are here too.
+// Copies of the tables of AShadowGroundFunctor and ATRBResource are here too.
 #pragma implementation "ATRBResource.h"
-#pragma implementation "TUnk7F0909E0.h"
+#pragma implementation "AShadowGroundFunctor.h"
 #define ATRBRESOURCE_SECOND_COPY
 
 #include <new>
@@ -12,7 +12,7 @@
 #include "game/AFXCompositionInstance.h"
 #include "game/AModelInstance.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F1648D0.h"
+#include "game/AModelFXBreakpointComponent.h"
 #include "game/ACollisionModelInstance.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -24,26 +24,26 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
 
 #include "game/ATRBResourceFactory.h"
-#include "game/TUnk7F0909E0.h"
+#include "game/AShadowGroundFunctor.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 // Its data file.
-class TUnk7F1656BC : public ATRBResource {
+class AModelFXBreakpointResource : public ATRBResource {
 public:
-    TUnk7F1656BC(const TCHAR *a_szName, const TCHAR *a_szPath) : ATRBResource(a_szName, a_szPath) {}
-    virtual ~TUnk7F1656BC() {}
+    AModelFXBreakpointResource(const TCHAR *a_szName, const TCHAR *a_szPath) : ATRBResource(a_szName, a_szPath) {}
+    virtual ~AModelFXBreakpointResource() {}
     virtual const TCHAR *GetExtension() { return "FXBreakpoints.trb"; }
 };
 
-TUnk7F1648D0::TUnk7F1648D0(ABaseEntity *a_pEntity)
+AModelFXBreakpointComponent::AModelFXBreakpointComponent(ABaseEntity *a_pEntity)
     : AEntityComponent(a_pEntity), m_pResource(TNULL), m_pModel(TNULL), m_pCompositions(TNULL), m_pData(TNULL)
 {
     for (TINT i = 0; i < MAX_ACTIVE_FX; i++)
         m_apActiveFX[i] = TNULL;
 }
 
-TUnk7F1648D0::~TUnk7F1648D0()
+AModelFXBreakpointComponent::~AModelFXBreakpointComponent()
 {
     delete[] m_pCompositions;
     m_pCompositions = TNULL;
@@ -51,13 +51,13 @@ TUnk7F1648D0::~TUnk7F1648D0()
         ATRBResourceFactory::ms_pSingleton->DestroyResource(m_pResource);
 }
 
-void TUnk7F1648D0::Initialize(const TCHAR *a_szModelName, AEntityModelComponent *a_pModel)
+void AModelFXBreakpointComponent::Initialize(const TCHAR *a_szModelName, AEntityModelComponent *a_pModel)
 {
     m_pModel = a_pModel;
     TString8 strName(m_pOwner->m_pUnk78->m_strName.GetBuffer());
     strName += "FXBreakpointCompResource";
     ATRBResourceFactory *pFactory = ATRBResourceFactory::ms_pSingleton;
-    m_pResource = pFactory->GetResource<TUnk7F1656BC>(strName.GetBuffer(), m_pOwner->m_pUnk78->m_strName.GetBuffer());
+    m_pResource = pFactory->GetResource<AModelFXBreakpointResource>(strName.GetBuffer(), m_pOwner->m_pUnk78->m_strName.GetBuffer());
     const TCHAR *szFile = a_szModelName;
     for (const TCHAR *pSlash = TStringManager::String8FindChar(szFile, '/'); pSlash; pSlash = TStringManager::String8FindChar(szFile, '/'))
         szFile = pSlash + 1;
@@ -76,7 +76,7 @@ void TUnk7F1648D0::Initialize(const TCHAR *a_szModelName, AEntityModelComponent 
     }
 }
 
-void TUnk7F1648D0::Tick(TFLOAT a_fDeltaTime)
+void AModelFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_pData)
         return;
@@ -147,7 +147,7 @@ void TUnk7F1648D0::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1648D0::TriggerBreakpoint(FX *a_pFX)
+void AModelFXBreakpointComponent::TriggerBreakpoint(FX *a_pFX)
 {
     if (a_pFX->m_iBone >= 0) {
         TMatrix44 oBone;
@@ -186,7 +186,7 @@ void TUnk7F1648D0::TriggerBreakpoint(FX *a_pFX)
     }
 }
 
-void TUnk7F1648D0::UpdateBoneAttachedFX()
+void AModelFXBreakpointComponent::UpdateBoneAttachedFX()
 {
     for (TINT i = 0; i < MAX_ATTACHED_FX; i++) {
         if (m_aAttached[i].m_pFX) {
@@ -207,7 +207,7 @@ void TUnk7F1648D0::UpdateBoneAttachedFX()
     }
 }
 
-void TUnk7F1648D0::SetVisible(TBOOL a_bVisible)
+void AModelFXBreakpointComponent::SetVisible(TBOOL a_bVisible)
 {
     m_bEnabled = a_bVisible;
     if (m_pData && !a_bVisible) {
@@ -222,12 +222,12 @@ void TUnk7F1648D0::SetVisible(TBOOL a_bVisible)
     }
 }
 
-void TUnk7F1648D0::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
+void AModelFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
 {
     TVector4 vPosition = a_rMatrix.GetTranslation();
-    TUnk7F0909E0 oFunctor;
+    AShadowGroundFunctor oFunctor;
     TFLOAT fDistance = 6.0f;
-    TUnk7F081930Items oHits;
+    ACollisionRayHits oHits;
     ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance, &oHits,
                                                                      m_pOwner->GetCollisionObject(), &oFunctor, 0, -0xB1, 4);
     if (pGround) {
@@ -245,7 +245,7 @@ void TUnk7F1648D0::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F1648D0_Stripped()
+static TSTRIPPED TFLOAT AModelFXBreakpointComponent_Stripped()
 {
     return -1.0f;
 }

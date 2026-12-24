@@ -5,8 +5,8 @@
 #include "game/AAIJumpTrajectory.h"
 #include "game/ABaseEntity.h"
 #include "game/AConsoleVar.h"
-#include "game/TUnk7F14ADCC.h"
-#include "game/TUnk7F07B414.h"
+#include "game/AAIClimb.h"
+#include "game/ACollisionHitPool.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionObject.h"
@@ -21,7 +21,7 @@ extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 static AConsoleVar s_cvShowTrajectory("ai_jump_trajectory", false);
 
 // The hit lists of the jump tests.
-static TUnk7F07B414 *s_pHitsPool = TNULL;
+static ACollisionHitPool *s_pHitsPool = TNULL;
 
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
@@ -64,7 +64,7 @@ AAIJumpTrajectory::~AAIJumpTrajectory()
 
 void AAIJumpTrajectory::Init()
 {
-    s_pHitsPool = new TUnk7F07B414;
+    s_pHitsPool = new ACollisionHitPool;
 }
 
 void AAIJumpTrajectory::Destroy()
@@ -77,7 +77,7 @@ void AAIJumpTrajectory::Destroy()
 
 TBOOL AAIJumpTrajectory::CheckSingleJump(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fGravity,
                                          TFLOAT a_fJumpSpeed, TFLOAT a_fDistance, TFLOAT a_fSpeed, TUINT a_uiFlags,
-                                         APathfindingComponent::Obstruction *a_pObstruction, TUnk7F07B414 *a_pHits)
+                                         APathfindingComponent::Obstruction *a_pObstruction, ACollisionHitPool *a_pHits)
 {
     // The top of the jump has to reach the higher end.
     TFLOAT fHighest = TMath::Max(a_rvStart.y, a_rvGoal.y);
@@ -126,7 +126,7 @@ TBOOL AAIJumpTrajectory::CheckSingleJump(const TVector4 &a_rvStart, const TVecto
 
 TBOOL AAIJumpTrajectory::CheckDoubleJump(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fGravity,
                                          TFLOAT a_fJumpSpeed, TFLOAT a_fDistance, TFLOAT a_fSpeed, TUINT a_uiFlags,
-                                         APathfindingComponent::Obstruction *a_pObstruction, TUnk7F07B414 *a_pHits)
+                                         APathfindingComponent::Obstruction *a_pObstruction, ACollisionHitPool *a_pHits)
 {
     if (!GetPathfinding(m_pOwner)->IsFlagged(APathfindingComponent::FLAG_DoubleJump))
         return TFALSE;
@@ -327,7 +327,7 @@ TBOOL AAIJumpTrajectory::CheckJumpCollision(TFLOAT a_fTime)
 }
 
 TBOOL AAIJumpTrajectory::CheckFullJumpCollision(TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction,
-                                                TUnk7F07B414 *a_pHits)
+                                                ACollisionHitPool *a_pHits)
 {
     // The jump is played through and restored afterwards.
     Trajectory oSaved = m_oTrajectory;
@@ -379,7 +379,7 @@ static inline TBOOL IsFlagSet(TUINT a_uiFlags, TUINT a_uiFlag)
     return (a_uiFlags & a_uiFlag) != 0;
 }
 
-void AAIJumpTrajectory::CollectHits(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart,
+void AAIJumpTrajectory::CollectHits(ACollisionHitPool *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart,
                                     const TVector4 &a_rvGoal, TUINT a_uiFlags, TFLOAT a_fHeight)
 {
     TVector4 vExtents;

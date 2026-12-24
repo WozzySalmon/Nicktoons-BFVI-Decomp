@@ -3,7 +3,7 @@
 
 #include "game/ABaseMenuState.h"
 
-class TUnk7F06DE8C;
+class AGUIMenuChoice;
 
 // The menu with a controller's layout and whether it vibrates (0x17E0 bytes).
 // Code in game/Unk7F04872C.cpp.
@@ -33,8 +33,8 @@ public:
     TINT GetLayout();
     void SetLayout(TINT a_iLayout);
 
-    TUnk7F06DE8C *m_pLayoutItem;    // 0x15CC
-    TUnk7F06DE8C *m_pVibrationItem; // 0x15D0
+    AGUIMenuChoice *m_pLayoutItem;    // 0x15CC
+    AGUIMenuChoice *m_pVibrationItem; // 0x15D0
     TINT m_iOldLayout;                  // 0x15D4
     TINT m_iOldVibration;               // 0x15D8
     TINT m_iSaved;                      // 0x15DC

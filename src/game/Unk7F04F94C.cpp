@@ -4,7 +4,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "game/AGameStateController.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"
 #include "game/ABaseMenuState.h"
 #include "game/InGameMenuStates.h"
@@ -12,9 +12,9 @@
 
 extern void *lbl_801351E8 __asm__("lbl_801351E8");
 
-void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__12TUnk7F05023Cii");
+void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__15AMenuBackgroundii");
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 TClass *AInGameQuitState::GetClass() const { return &ms_oClass; }
@@ -51,7 +51,7 @@ void AInGameQuitState::OnRemoval()
     switch (m_iUnk159C) {
     case 0: {
         lbl_80135098->m_oUnk138 = AInputDeviceHandle();
-        TUnk7F086C1C *pUnk = lbl_801352C8;
+        AGameEventManager *pUnk = lbl_801352C8;
         if (pUnk->IsInBaseCamp() == 0 && pUnk->IsInBonusLevel() == 0)
             fn_7F050D14(lbl_801351E8, 1, 0);
         pUnk->SaveSubQuests(TNULL);

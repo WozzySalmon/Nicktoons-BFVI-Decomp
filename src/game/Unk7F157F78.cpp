@@ -15,14 +15,14 @@ TClass AProjectileGenOoze::ms_oClass("AProjectileGenOoze", &AGenericProjectile::
                        sizeof(AProjectileGenOoze), 16);
 
 AProjectileGenOoze::AProjectileGenOoze()
-    : AGenericProjectile(0x10, new TUnk7F15C758(this, 0.279f, -0xb1, 0))
+    : AGenericProjectile(0x10, new AProjectileSphereCollision(this, 0.279f, -0xb1, 0))
 {
     m_vTarget = TVector4::VEC_ZERO;
 }
 
 AProjectileGenOoze::~AProjectileGenOoze() {}
 
-void AProjectileGenOoze::OnHitWorld(TUnk7F15C448Result *a_pUnk)
+void AProjectileGenOoze::OnHitWorld(AProjectileHit *a_pUnk)
 {
     TVector4 vTarget = m_vTarget;
     ((APropGenerator *)m_pOwner)->m_pTrigger->OnLanded(vTarget);

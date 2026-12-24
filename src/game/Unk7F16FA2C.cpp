@@ -35,7 +35,7 @@ static inline const TCHAR *BoolToString(TBOOL a_bValue)
     return a_bValue ? "True" : "False";
 }
 
-TUnk80135688 *TUnk80135688::ms_pInstance = TNULL;
+TStringPools *TStringPools::ms_pInstance = TNULL;
 
 static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
 {
@@ -43,25 +43,25 @@ static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
 }
 
 
-TUnk80135688::TUnk80135688()
+TStringPools::TStringPools()
 {
     ms_pInstance = this;
     m_pString8Pool = TNULL;
     m_pString16Pool = TNULL;
 }
 
-TUnk80135688::~TUnk80135688()
+TStringPools::~TStringPools()
 {
     ms_pInstance = TNULL;
 }
 
-TBOOL TUnk80135688::Create()
+TBOOL TStringPools::Create()
 {
-    new TUnk80135688;
+    new TStringPools;
     return TTRUE;
 }
 
-void TUnk80135688::Destroy()
+void TStringPools::Destroy()
 {
     delete ms_pInstance;
 }

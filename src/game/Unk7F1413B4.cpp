@@ -2,7 +2,7 @@
 #include <new>
 #include "game/ABaseEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 TVector4 GetPlayerPlace(TINT a_iPlayer, const TVector4 &a_rcPosition);
 

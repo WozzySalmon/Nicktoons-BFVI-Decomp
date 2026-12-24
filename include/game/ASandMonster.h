@@ -4,7 +4,7 @@
 #include "game/AAIJumpTrajectory.h"
 #include "game/ASandGrunt.h"
 
-class TUnk7F163804;
+class ASandBreath;
 struct ASandMonsterData;
 
 // The big sand grunt, which jumps at the players. Weakened, it stands stunned (0x320 bytes). Code in
@@ -93,7 +93,7 @@ public:
     TVector4 m_vLanding;             // 0x2E0: the top of its jump
     TFLOAT m_fJumpSpeed;             // 0x2F0
     TINT m_iMouthNode;               // 0x2F4
-    TUnk7F163804 *m_pBreath;         // 0x2F8
+    ASandBreath *m_pBreath;         // 0x2F8
     TFLOAT m_fStunTimer;             // 0x2FC
     TBOOL m_bStunned;                // 0x300
     TINT m_iUnk304;                  // 0x304: nothing can hit it

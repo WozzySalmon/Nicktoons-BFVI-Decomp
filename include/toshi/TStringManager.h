@@ -9,16 +9,16 @@ class TPString16Pool;
 
 // Holds the game's two string pools (0xC bytes; one instance), as in Nicktoons
 // Unite!.
-class TUnk80135688 {
+class TStringPools {
 public:
-    TUnk80135688();
-    ~TUnk80135688();
+    TStringPools();
+    ~TStringPools();
 
     // Creates the instance (returns TTRUE) and destroys it.
     static TBOOL Create();
     static void Destroy();
 
-    static TUnk80135688 *ms_pInstance __asm__("lbl_80135688");
+    static TStringPools *ms_pInstance __asm__("lbl_80135688");
 
     TINT m_iUnk00;                   // 0x0: not used here
     TPString8Pool *m_pString8Pool;   // 0x4

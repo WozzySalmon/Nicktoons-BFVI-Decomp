@@ -8,7 +8,7 @@
 #include "game/ASoundBreakpointComponent.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk7F033410.h"
+#include "game/AWorldLight.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
 #include "toshi/TModelAnimInterface.h"
@@ -63,7 +63,7 @@ AModelInstance::~AModelInstance()
     delete m_pUnk48;
 }
 
-void AModelInstance::SetSceneObject(TUnk7F17BC10 *a_pUnk)
+void AModelInstance::SetSceneObject(TModelSceneObject *a_pUnk)
 {
     m_pUnk4C = a_pUnk;
     TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
@@ -269,7 +269,7 @@ void AModelInstance::ApplyWorldLight()
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TMatrix44 oDirection = TMatrix44::ZERO;
     TMatrix44 oColour = TMatrix44::ZERO;
-    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
+    AWorldLight *pWorld = AWorldLight::ms_pSingleton;
     if (pWorld) {
         TFLOAT fR, fG, fB;
         UnpackColour(pWorld->m_uiColour, fR, fG, fB);
@@ -295,7 +295,7 @@ void AModelInstance::ApplyOwnAmbient()
 
 void AModelInstance::ApplyWorldAmbient()
 {
-    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
+    AWorldLight *pWorld = AWorldLight::ms_pSingleton;
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     if (pWorld) {
         TFLOAT *pfColour = pWorld->m_pMain->m_pColour;
@@ -305,7 +305,7 @@ void AModelInstance::ApplyWorldAmbient()
     }
 }
 
-TBOOL AModelInstance::CullAndRender(TUnk7F17BC10 *a_pUnk)
+TBOOL AModelInstance::CullAndRender(TModelSceneObject *a_pUnk)
 {
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     const TSphere &rcBounding = a_pUnk->m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere;
@@ -324,7 +324,7 @@ TBOOL AModelInstance::CullAndRender(TUnk7F17BC10 *a_pUnk)
     a_pUnk->m_pModelInstance->SetLOD(0);
     pContext->m_fUnk3B0 = 1.0f;
     a_pUnk->m_TransformObject.Push();
-    if (m_pUnk4C->m_eFlags & TUnk7F17BC10::FLAGS_OPACITY)
+    if (m_pUnk4C->m_eFlags & TModelSceneObject::FLAGS_OPACITY)
         pContext->m_fUnk3B0 = m_pUnk4C->m_fOpacity;
     a_pUnk->m_pModelInstance->m_fnCustomRenderCb(a_pUnk->m_pModelInstance, a_pUnk->m_pModelInstance->m_pCustomRenderCbUserData);
     a_pUnk->m_TransformObject.Pop();

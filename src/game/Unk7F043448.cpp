@@ -5,7 +5,7 @@
 #include "toshi/TObject.h"
 #include "game/APlayerDeathState.h"
 #include "game/GameWorld.h"
-#include "game/TUnk7F06FFA8.h"
+#include "game/ALoadingText.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 #include "game/ATerrainInterface.h"

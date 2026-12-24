@@ -1,13 +1,13 @@
-// TUnk7F165750, which way a player goes.
+// APlayerTrail, which way a player goes.
 #include <new>
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk7F165750.h"
+#include "game/APlayer.h"
+#include "game/APlayerTrail.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMemory.h"
 #include "toshi/TScheduler.h"
 
-TUnk7F165750::TUnk7F165750() : m_fTimer(0.5f), m_vAverage(TVector4::VEC_ZERO), m_vDirection(TVector4::VEC_ZERO)
+APlayerTrail::APlayerTrail() : m_fTimer(0.5f), m_vAverage(TVector4::VEC_ZERO), m_vDirection(TVector4::VEC_ZERO)
 {
     for (TINT i = 0; i < NUM_SAMPLES; i++) {
         Sample *pSample = new Sample;
@@ -17,12 +17,12 @@ TUnk7F165750::TUnk7F165750() : m_fTimer(0.5f), m_vAverage(TVector4::VEC_ZERO), m
     }
 }
 
-TUnk7F165750::~TUnk7F165750()
+APlayerTrail::~APlayerTrail()
 {
     m_oSamples.DeleteAll();
 }
 
-void TUnk7F165750::Update(TFLOAT a_fDeltaTime)
+void APlayerTrail::Update(TFLOAT a_fDeltaTime)
 {
     if (!m_pOwner->m_pPlayer)
         return;
@@ -64,7 +64,7 @@ void TUnk7F165750::Update(TFLOAT a_fDeltaTime)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F165750_Stripped()
+static TSTRIPPED TFLOAT APlayerTrail_Stripped()
 {
     return -1.0f;
 }

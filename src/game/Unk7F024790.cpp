@@ -6,10 +6,10 @@
 #include "game/AWorldMeshHAL.h"
 #include "game/AWorldModel.h"
 #include "game/AWorldShader.h"
-#include "game/TUnk7F1869B0.h"
+#include "game/TTextureFactoryHAL.h"
 
 
-extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
 
 static TINT s_iMeshIndex __asm__("lbl_801361BC");
 
@@ -26,7 +26,7 @@ struct TUnkCellRef {
 static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const TUnkCellRef &a_rCell, TModelLOD *a_pLOD)
 {
     AWorldShader *pShader = AWorldShader::ms_pSingleton;
-    TUnk7F1869B0 *pTextures = lbl_80135748;
+    TTextureFactoryHAL *pTextures = lbl_80135748;
     if (a_pNode->IsLeaf()) {
         const TINT16 *pIndices = a_pNode->GetMeshIndices();
         for (TINT i = 0; i < a_pNode->GetNumMeshes(); i++) {

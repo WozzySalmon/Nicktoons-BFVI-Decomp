@@ -9,7 +9,7 @@
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndNewGameSave, SaveLoadSKU, 0x10000, 1);
 
-AFrontEndNewGameSave::AFrontEndNewGameSave(TINT *a_piResult, TUnk7F0A7C60 *a_pSaveData)
+AFrontEndNewGameSave::AFrontEndNewGameSave(TINT *a_piResult, ASaveFile *a_pSaveData)
     : SaveLoadSKU(a_pSaveData, 1)
 {
     m_piResult = a_piResult;

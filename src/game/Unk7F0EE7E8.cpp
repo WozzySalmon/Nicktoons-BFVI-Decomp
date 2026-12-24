@@ -31,16 +31,16 @@
 #include "game/AGUIManager.h"
 #include "game/AEntityHash.h"
 #include "game/AWaypointData.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
-template <> void TUnk7F173460Stack<TString8>::PopBack();
-template <> void TUnk7F173460Stack<TString8>::Clear();
-template <> TINT TUnk7F173460Stack<TString8>::Size() const;
-template <> TString8 &TUnk7F173460Stack<TString8>::At(TINT a_iIndex);
-template <> TString8 &TUnk7F173460Stack<TString8>::Back();
-template <> void TUnk7F173460Stack<TString8>::PushBack(const TString8 &a_rcItem);
+template <> void T2DynamicStack<TString8>::PopBack();
+template <> void T2DynamicStack<TString8>::Clear();
+template <> TINT T2DynamicStack<TString8>::Size() const;
+template <> TString8 &T2DynamicStack<TString8>::At(TINT a_iIndex);
+template <> TString8 &T2DynamicStack<TString8>::Back();
+template <> void T2DynamicStack<TString8>::PushBack(const TString8 &a_rcItem);
 
 static const TCHAR *s_szVortexMonsterModel = "vortexmonster.trb";
 
@@ -474,11 +474,11 @@ void AVortexMonster::UpdateFistPhase(TFLOAT a_fDeltaTime)
 TINT AVortexMonster::MoveToPlayer()
 {
     TVector4 vPlayer;
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1) {
+    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
         TINT iOther = ARandom::GetSingleton()->m_oRandom.GetInt(2);
-        vPlayer = TUnk8013558C::ms_pSingleton->GetPlayer(iOther)->m_pPlayer->GetPosition();
+        vPlayer = APlayerManager::ms_pSingleton->GetPlayer(iOther)->m_pPlayer->GetPosition();
     } else {
-        vPlayer = TUnk8013558C::ms_pSingleton->GetPlayer(0)->m_pPlayer->GetPosition();
+        vPlayer = APlayerManager::ms_pSingleton->GetPlayer(0)->m_pPlayer->GetPosition();
     }
     TVector4 vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][0]).m_pUnk08->m_vUnk30;
     TINT iClosest = 0;
@@ -652,7 +652,7 @@ void AVortexMonster::UpdateMovement(TFLOAT a_fDeltaTime, TBOOL a_bVomiting)
 
 void AVortexMonster::ThrowBalls()
 {
-    TVector4 vPlayer = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetPosition(), TFALSE)->GetPosition();
+    TVector4 vPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetPosition(), TFALSE)->GetPosition();
     TMatrix44 oMatrix;
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iThrowNode, &oMatrix);
     TVector4 vStart = oMatrix.GetTranslation();
@@ -909,36 +909,36 @@ void AVortexMonster::SplitString(const TCHAR *a_szText, StringStack &a_rStrings)
 
 // The template's functions, specialised so that they come here, before the
 // static initialiser, as in the original.
-template <> void TUnk7F173460Stack<TString8>::PopBack()
+template <> void T2DynamicStack<TString8>::PopBack()
 {
     TINT iIndex = m_iCount - 1;
     ((TString8 *)((TUINT8 *)GetBlocks()[iIndex / m_iBlockItems] + (iIndex % m_iBlockItems) * m_iItemSize))->~TString8();
     Pop();
 }
 
-template <> void TUnk7F173460Stack<TString8>::Clear()
+template <> void T2DynamicStack<TString8>::Clear()
 {
     while (m_iCount != 0)
         PopBack();
 }
 
-template <> TINT TUnk7F173460Stack<TString8>::Size() const
+template <> TINT T2DynamicStack<TString8>::Size() const
 {
     return m_iCount;
 }
 
-template <> TString8 &TUnk7F173460Stack<TString8>::At(TINT a_iIndex)
+template <> TString8 &T2DynamicStack<TString8>::At(TINT a_iIndex)
 {
     return *(TString8 *)((TUINT8 *)GetBlocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }
 
-template <> TString8 &TUnk7F173460Stack<TString8>::Back()
+template <> TString8 &T2DynamicStack<TString8>::Back()
 {
     TINT iIndex = m_iCount - 1;
     return *(TString8 *)((TUINT8 *)GetBlocks()[iIndex / m_iBlockItems] + (iIndex % m_iBlockItems) * m_iItemSize);
 }
 
-template <> void TUnk7F173460Stack<TString8>::PushBack(const TString8 &a_rcItem)
+template <> void T2DynamicStack<TString8>::PushBack(const TString8 &a_rcItem)
 {
     Push();
     new (&Back()) TString8(a_rcItem);

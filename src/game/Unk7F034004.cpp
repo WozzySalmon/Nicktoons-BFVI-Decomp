@@ -10,7 +10,7 @@
 #include "toshi/TMesh.h"
 #include "game/ASysShaderHAL.h"
 #include "game/GXColor.h"
-#include "game/TUnk7F18585C.h"
+#include "game/TTextureResourceHAL.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TRenderPacket.h"
 #include "toshi/TRenderContext.h"
@@ -287,7 +287,7 @@ void ASysMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable)
 
 void ASysMaterialHAL::PreRender()
 {
-    TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pTextures[0];
+    TTextureResourceHAL *pTexture = (TTextureResourceHAL *)m_pTextures[0];
     lbl_80135158 = 1;
 
     if (pTexture) {

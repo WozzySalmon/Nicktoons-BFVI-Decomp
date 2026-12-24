@@ -5,7 +5,7 @@
 #include "game/AInputManager2.h"
 
 class ACharEntity;
-class TUnk7F119B44;
+class ABubbleStreams;
 
 // The data of ATurretBob.
 struct ATurretBobData {
@@ -63,7 +63,7 @@ public:
     ATurretBobData *GetData() const TSTRIPPED;
 
     ACharEntity *m_pPlayer;              // 0x120
-    TUnk7F119B44 *m_pBubbles;            // 0x124
+    ABubbleStreams *m_pBubbles;            // 0x124
     TINT m_iNozzleNode;                  // 0x128
     AInputDeviceHandle m_oController; // 0x12C
     TFLOAT m_fPitch;                     // 0x134

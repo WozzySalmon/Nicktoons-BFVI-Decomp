@@ -1,14 +1,14 @@
-// Unit 0x7F0ADAC0-0x7F0ADCD0: TUnk7F0ADAC0, the memory-card job before the
-// first load (include/game/TUnk7F0ADAC0.h).
+// Unit 0x7F0ADAC0-0x7F0ADCD0: GCStartTextState, the memory-card job before the
+// first load (include/game/GCStartTextState.h).
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F0ADAC0.h"
+#include "game/GCStartTextState.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
-TUnk7F0ADAC0::TUnk7F0ADAC0(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2)
+GCStartTextState::GCStartTextState(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2)
 {
     m_fTime = a_fTime;
     m_fTime2 = a_fTime2;
@@ -17,7 +17,7 @@ TUnk7F0ADAC0::TUnk7F0ADAC0(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_f
     m_oButtons.AddMapping(1, 0, -1.0f);
 }
 
-GCSaveLoadState *TUnk7F0ADAC0::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCStartTextState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -39,11 +39,11 @@ GCSaveLoadState *TUnk7F0ADAC0::Run(TFLOAT a_fDeltaTime)
     }
     if (bDone) {
         delete this;
-        return new TUnk7F0A9044();
+        return new GCCheckCardState();
     }
     return this;
 }
 
-TUnk7F0ADAC0::~TUnk7F0ADAC0()
+GCStartTextState::~GCStartTextState()
 {
 }

@@ -30,7 +30,7 @@ public:
 
 class TUnk7F184240 : public TUnk7F183908 {
 public:
-    TUnk7F184240() __asm__("__12TUnk7F2B38EC");
+    TUnk7F184240() __asm__("__9TGCBuffer");
     virtual void *Lock();
     virtual void Unlock();
     virtual void *GetData();
@@ -41,12 +41,12 @@ public:
 
 class TUnk7F1843AC : public TUnk7F184240 {
 public:
-    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B39D4UiUii");
+    TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__15TGCSingleBufferUiUii");
 };
 
 class TUnk7F184500 : public TUnk7F184240 {
 public:
-    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3B28UiUii");
+    TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__15TGCDoubleBufferUiUii");
 
     TINT16 m_uiNumBuffers; // 0x1C
     TINT16 m_uiCurrent;    // 0x1E

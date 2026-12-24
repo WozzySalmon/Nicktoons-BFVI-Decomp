@@ -1,31 +1,31 @@
 // Updates the effects that play at characters.
 #include <new>
-#include "game/TUnk7F090230.h"
-#include "game/TUnk7F090D4C.h"
+#include "game/ALevelEffects.h"
+#include "game/ACharacterEffects.h"
 
-TUnk7F090230 *lbl_8013530C = TNULL;
+ALevelEffects *lbl_8013530C = TNULL;
 
 static inline TBOOL IsCreated(void *a_pObject) { return a_pObject ? TTRUE : TFALSE; }
 
-TUnk7F090230::TUnk7F090230()
+ALevelEffects::ALevelEffects()
 {
     lbl_8013530C = this;
-    new TUnk7F090D4C;
+    new ACharacterEffects;
 }
 
-TUnk7F090230::~TUnk7F090230()
+ALevelEffects::~ALevelEffects()
 {
-    if (IsCreated(TUnk7F090D4C::GetSingleton()) == TTRUE)
-        delete TUnk7F090D4C::GetSingleton();
+    if (IsCreated(ACharacterEffects::GetSingleton()) == TTRUE)
+        delete ACharacterEffects::GetSingleton();
     lbl_8013530C = TNULL;
 }
 
-void TUnk7F090230::Update(TFLOAT a_fDelta)
+void ALevelEffects::Update(TFLOAT a_fDelta)
 {
-    TUnk7F090D4C::GetSingleton()->Update(a_fDelta);
+    ACharacterEffects::GetSingleton()->Update(a_fDelta);
 }
 
-void TUnk7F090230::DestroyEffects()
+void ALevelEffects::DestroyEffects()
 {
-    delete TUnk7F090D4C::GetSingleton();
+    delete ACharacterEffects::GetSingleton();
 }

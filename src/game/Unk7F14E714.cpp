@@ -13,7 +13,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TMath.h"
@@ -70,12 +70,12 @@ void AAINetwork::Clear()
 {
     if (m_iUnk0C == 0) {
         while (!m_pLinks->IsEmpty()) {
-            TUnk80196104::ms_pSingleton->ExitOnReset(1);
+            TResetMonitor::ms_pSingleton->ExitOnReset(1);
             FreeLink((AAILink *)m_pLinks->PopBack());
         }
 
         while (!m_pNodes->IsEmpty()) {
-            TUnk80196104::ms_pSingleton->ExitOnReset(1);
+            TResetMonitor::ms_pSingleton->ExitOnReset(1);
             FreeNode((AAINode *)m_pNodes->PopBack());
         }
     }
@@ -574,7 +574,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEn
 void AAINetwork::InitLoad()
 {
     m_iLoadState = LOADSTATE_Alloc;
-    TUnk80196104::ms_pSingleton->ExitOnReset(1);
+    TResetMonitor::ms_pSingleton->ExitOnReset(1);
     Clear();
 
     if (m_pNodeHash)
@@ -684,7 +684,7 @@ void AAINetwork::LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNode
 {
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         if (i == 5000)
-            TUnk80196104::ms_pSingleton->ExitOnReset(1);
+            TResetMonitor::ms_pSingleton->ExitOnReset(1);
 
         AAINode *pNodeA = a_ppNodes[a_pLinks[i].m_iNodeA];
         AAINode *pNodeB = a_ppNodes[a_pLinks[i].m_iNodeB];

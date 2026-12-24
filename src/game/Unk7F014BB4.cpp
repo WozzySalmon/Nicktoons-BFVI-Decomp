@@ -9,11 +9,11 @@
 #include "game/ASoundBank.h"
 #include "game/ASoundManager.h"
 
-TUnk7F014BB4::TUnk7F014BB4()
+ASoundData::ASoundData()
 {
 }
 
-TUnk7F014BB4::~TUnk7F014BB4()
+ASoundData::~ASoundData()
 {
     m_oSoundFile.Close();
     m_oBanksFile.Close();
@@ -21,11 +21,11 @@ TUnk7F014BB4::~TUnk7F014BB4()
     m_oNames.Destroy();
 }
 
-void TUnk7F014BB4::Unk7F014CA8()
+void ASoundData::Unk7F014CA8()
 {
 }
 
-TBOOL TUnk7F014BB4::Load()
+TBOOL ASoundData::Load()
 {
     if (m_oSoundFile.Load("data/sound/Sound.trb", 0) != TTRB::ERROR_OK)
         return TFALSE;
@@ -41,7 +41,7 @@ TBOOL TUnk7F014BB4::Load()
     return TTRUE;
 }
 
-TBOOL TUnk7F014BB4::LoadLevels()
+TBOOL ASoundData::LoadLevels()
 {
     if (m_oLevelsFile.Load("data/sound/LevelFSBData.trb", 0) != TTRB::ERROR_OK)
         return TFALSE;
@@ -49,7 +49,7 @@ TBOOL TUnk7F014BB4::LoadLevels()
     return TTRUE;
 }
 
-TBOOL TUnk7F014BB4::IsLooping(TINT a_iSound)
+TBOOL ASoundData::IsLooping(TINT a_iSound)
 {
     TBOOL bResult = TFALSE;
     if (a_iSound != -1)
@@ -57,7 +57,7 @@ TBOOL TUnk7F014BB4::IsLooping(TINT a_iSound)
     return bResult;
 }
 
-TBOOL TUnk7F014BB4::IsPositional(TINT a_iSound)
+TBOOL ASoundData::IsPositional(TINT a_iSound)
 {
     TBOOL bResult = TFALSE;
     if (a_iSound != -1)
@@ -65,17 +65,17 @@ TBOOL TUnk7F014BB4::IsPositional(TINT a_iSound)
     return bResult;
 }
 
-TINT TUnk7F014BB4::GetCategory(TINT a_iSound)
+TINT ASoundData::GetCategory(TINT a_iSound)
 {
     return m_pSounds->m_pSounds[a_iSound].m_iGroup;
 }
 
-const TCHAR *TUnk7F014BB4::GetName(TINT a_iSound)
+const TCHAR *ASoundData::GetName(TINT a_iSound)
 {
     return m_pSounds->m_pSounds[a_iSound].m_szName;
 }
 
-TFLOAT TUnk7F014BB4::GetLength(TINT a_iSound)
+TFLOAT ASoundData::GetLength(TINT a_iSound)
 {
     TFLOAT fLength = 0.0f;
     if (a_iSound != -1) {
@@ -138,7 +138,7 @@ TINT ASoundDef::FindSample(TINT a_iSound)
     return iFound;
 }
 
-void TUnk7F014BB4::ScaleFrequencies(ASoundBank *a_pBank)
+void ASoundData::ScaleFrequencies(ASoundBank *a_pBank)
 {
     for (TINT i = 0; i < m_pSounds->m_iCount; i++) {
         ASoundDef oSound = m_pSounds->m_pSounds[i];
@@ -176,7 +176,7 @@ TINT ASoundDef::GetRandomSampleWeighted(TINT a_iTrack, TINT a_iStart, TINT a_iEn
     return aTable[ARandom::ms_pSingleton->m_oRandom.GetInt(iTotal)];
 }
 
-void TUnk7F014BB4::CreateBanks()
+void ASoundData::CreateBanks()
 {
     for (TUINT i = 0; i < 50; i++) {
         ASoundBank *pBank = ASoundBank::Find(i);
@@ -196,13 +196,13 @@ void TUnk7F014BB4::CreateBanks()
     }
 }
 
-TINT TUnk7F014BB4::GetFirstSample(TINT a_iSound)
+TINT ASoundData::GetFirstSample(TINT a_iSound)
 {
     ASoundDef &rSound = m_pSounds->m_pSounds[a_iSound];
     return rSound.m_pSamples[0];
 }
 
-TBOOL TUnk7F014BB4::IsLoaded(TINT a_iSound)
+TBOOL ASoundData::IsLoaded(TINT a_iSound)
 {
     ASoundDef *pSound = &m_pSounds->m_pSounds[a_iSound];
     for (TINT i = 0; i < pSound->m_iNumSamples; i++) {
@@ -213,7 +213,7 @@ TBOOL TUnk7F014BB4::IsLoaded(TINT a_iSound)
     return TTRUE;
 }
 
-TINT TUnk7F014BB4::FindSound(const TCHAR *a_szName)
+TINT ASoundData::FindSound(const TCHAR *a_szName)
 {
     TCHAR szName[0x80];
     TStringManager::String8Copy(szName, a_szName, sizeof(szName));
@@ -223,7 +223,7 @@ TINT TUnk7F014BB4::FindSound(const TCHAR *a_szName)
     return -1;
 }
 
-void TUnk7F014BB4::MakeStringToIDHashTable()
+void ASoundData::MakeStringToIDHashTable()
 {
     ASoundDefs *pSounds = m_pSounds;
     TINT iCount = pSounds->m_iCount;
@@ -236,7 +236,7 @@ void TUnk7F014BB4::MakeStringToIDHashTable()
     }
 }
 
-TBOOL TUnk7F014BB4::CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize)
+TBOOL ASoundData::CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize)
 {
     return TStringManager::String8Compare((const TCHAR *)a_pName1, (const TCHAR *)a_pName2, -1) == 0;
 }

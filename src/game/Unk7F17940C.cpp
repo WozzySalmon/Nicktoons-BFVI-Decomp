@@ -1,30 +1,30 @@
-// Unit 0x7F17940C-0x7F179538: TUnk80196104 (include/game/TUnk80196104.h), the
+// Unit 0x7F17940C-0x7F179538: TResetMonitor (include/game/TResetMonitor.h), the
 // reset watcher.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk80196104.h"
-#include "game/TUnk7F2AF838.h"
+#include "game/TResetMonitor.h"
+#include "game/TResetThread.h"
 
-TUnk80196104::TUnk80196104(void (*a_fnExit)())
+TResetMonitor::TResetMonitor(void (*a_fnExit)())
 {
     m_fnExit = a_fnExit;
-    m_pThread = new TUnk7F2AF838;
+    m_pThread = new TResetThread;
     m_pThread->Start();
 }
 
-TUnk80196104::~TUnk80196104()
+TResetMonitor::~TResetMonitor()
 {
     if (m_pThread)
         delete m_pThread;
 }
 
-void TUnk80196104::ExitOnReset(TINT a_iUnk)
+void TResetMonitor::ExitOnReset(TINT a_iUnk)
 {
     if (m_pThread->IsReset())
         m_fnExit();
 }
 
-TBOOL TUnk80196104::IsReset(TINT a_iUnk)
+TBOOL TResetMonitor::IsReset(TINT a_iUnk)
 {
     return m_pThread->IsReset();
 }

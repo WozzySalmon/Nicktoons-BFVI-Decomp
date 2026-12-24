@@ -6,16 +6,16 @@
 #include "game/AModelLoader.h"
 #include "game/ASkinMeshHAL.h"
 #include "game/ASkinShader.h"
-#include "game/TUnk7F1869B0.h"
+#include "game/TTextureFactoryHAL.h"
 
 
-extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
 
 void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileLOD *a_pInfo)
 {
     TINT iNumMeshes = a_pInfo->m_iNumMeshes + a_pInfo->m_iNumMeshes2;
     ASkinShader *pShader = ASkinShader::ms_pSingleton;
-    TUnk7F1869B0 *pTextures = lbl_80135748;
+    TTextureFactoryHAL *pTextures = lbl_80135748;
     for (TINT iMesh = 0; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);

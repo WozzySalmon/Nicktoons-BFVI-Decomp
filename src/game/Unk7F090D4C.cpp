@@ -2,21 +2,21 @@
 // boosts), a pool of ten compositions of each type.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F090D4C.h"
+#include "game/ACharacterEffects.h"
 
-TUnk7F090D4C::TUnk7F090D4C()
+ACharacterEffects::ACharacterEffects()
 {
     for (TINT i = 0; i < NUM_NODES; i++)
         m_oFreeNodes.PushBack(&m_aNodes[i]);
 }
 
-TUnk7F090D4C::~TUnk7F090D4C()
+ACharacterEffects::~ACharacterEffects()
 {
     m_oUsedNodes.RemoveAll();
     m_oFreeNodes.RemoveAll();
 }
 
-void TUnk7F090D4C::Initialise()
+void ACharacterEffects::Initialise()
 {
     for (TINT i = 0; i < NUM_EFFECTS; i++) {
         m_aEffects[TYPE_AMMOPICKUP][i].Initialize("FXC_AmmoPickUp");
@@ -30,7 +30,7 @@ void TUnk7F090D4C::Initialise()
     }
 }
 
-TBOOL TUnk7F090D4C::PlayEffect(AVisibleEntity *a_pEntity, TINT a_eType)
+TBOOL ACharacterEffects::PlayEffect(AVisibleEntity *a_pEntity, TINT a_eType)
 {
     if (IsPlaying(a_pEntity, a_eType) || m_oFreeNodes.IsEmpty())
         return TFALSE;
@@ -43,7 +43,7 @@ TBOOL TUnk7F090D4C::PlayEffect(AVisibleEntity *a_pEntity, TINT a_eType)
     }
     if (pEffect == TNULL)
         return TFALSE;
-    TUnk7F091798Node *pNode = m_oFreeNodes.PopBack();
+    ACharacterEffectNode *pNode = m_oFreeNodes.PopBack();
     pNode->m_pEntity = a_pEntity;
     pNode->m_pEffect = pEffect;
     TMatrix44 oTransform = TMatrix44::IDENTITY;
@@ -53,12 +53,12 @@ TBOOL TUnk7F090D4C::PlayEffect(AVisibleEntity *a_pEntity, TINT a_eType)
     return TTRUE;
 }
 
-void TUnk7F090D4C::StopEffect(AVisibleEntity *a_pEntity, TINT a_eType)
+void ACharacterEffects::StopEffect(AVisibleEntity *a_pEntity, TINT a_eType)
 {
-    T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
+    T2DList<ACharacterEffectNode>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
     while (it != m_oUsedNodes.End()) {
-        TUnk7F091798Node *pNode = it;
+        ACharacterEffectNode *pNode = it;
         ++it;
         if (pNode->GetEntity() == a_pEntity) {
             for (TINT i = 0; i < NUM_EFFECTS; i++) {
@@ -71,23 +71,23 @@ void TUnk7F090D4C::StopEffect(AVisibleEntity *a_pEntity, TINT a_eType)
     }
 }
 
-void TUnk7F090D4C::StopEffects(AVisibleEntity *a_pEntity)
+void ACharacterEffects::StopEffects(AVisibleEntity *a_pEntity)
 {
-    T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
+    T2DList<ACharacterEffectNode>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
     while (it != m_oUsedNodes.End()) {
-        TUnk7F091798Node *pNode = it;
+        ACharacterEffectNode *pNode = it;
         ++it;
         if (pNode->GetEntity() == a_pEntity)
             pNode->GetEffect()->Stop();
     }
 }
 
-void TUnk7F090D4C::MoveEffects(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNewEntity)
+void ACharacterEffects::MoveEffects(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNewEntity)
 {
-    T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
+    T2DList<ACharacterEffectNode>::Iterator it = m_oUsedNodes.Begin();
     while (it != m_oUsedNodes.End()) {
-        TUnk7F091798Node *pNode = it;
+        ACharacterEffectNode *pNode = it;
         ++it;
         if (pNode->GetEntity() == a_pEntity) {
             if (a_pNewEntity == TNULL) {
@@ -100,12 +100,12 @@ void TUnk7F090D4C::MoveEffects(AVisibleEntity *a_pEntity, AVisibleEntity *a_pNew
     }
 }
 
-TBOOL TUnk7F090D4C::IsPlaying(AVisibleEntity *a_pEntity, TINT a_eType)
+TBOOL ACharacterEffects::IsPlaying(AVisibleEntity *a_pEntity, TINT a_eType)
 {
-    T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
+    T2DList<ACharacterEffectNode>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
     while (it != m_oUsedNodes.End()) {
-        TUnk7F091798Node *pNode = it;
+        ACharacterEffectNode *pNode = it;
         ++it;
         if (pNode->GetEntity() == a_pEntity) {
             for (TINT i = 0; i < NUM_EFFECTS; i++) {
@@ -117,12 +117,12 @@ TBOOL TUnk7F090D4C::IsPlaying(AVisibleEntity *a_pEntity, TINT a_eType)
     return TFALSE;
 }
 
-void TUnk7F090D4C::Update(TFLOAT a_fDeltaTime)
+void ACharacterEffects::Update(TFLOAT a_fDeltaTime)
 {
-    T2DList<TUnk7F091798Node>::Iterator it = m_oUsedNodes.Begin();
+    T2DList<ACharacterEffectNode>::Iterator it = m_oUsedNodes.Begin();
     TMatrix44 oTransform = TMatrix44::IDENTITY;
     while (it != m_oUsedNodes.End()) {
-        TUnk7F091798Node *pNode = it;
+        ACharacterEffectNode *pNode = it;
         ++it;
         oTransform.SetTranslation(pNode->GetEntity()->GetPosition());
         pNode->GetEffect()->SetTransform(oTransform);
@@ -133,7 +133,7 @@ void TUnk7F090D4C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT TUnk7F090D4C::UnkStripped() const
+TFLOAT ACharacterEffects::UnkStripped() const
 {
     return -1.0f;
 }

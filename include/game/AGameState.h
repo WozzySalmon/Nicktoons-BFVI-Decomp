@@ -3,7 +3,7 @@
 
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
-#include "game/TUnk7F009968.h"
+#include "game/AInputButtons.h"
 
 // The base of the game's states, as in OpenBarnyard. The states are kept in a
 // stack (game/AGameStateController.h), and each can have child states.
@@ -45,7 +45,7 @@ public:
     TUINT8 GetFlags(TUINT8 a_uiMask) const TSTRIPPED;
 
     T2DList<AGameState> m_ChildStates; // 0xC
-    TUnk7F009968 m_oUnk14;             // 0x14: the keyboard key it watches
+    AInputButtons m_oUnk14;             // 0x14: the keyboard key it watches
     TINT m_iUnk24;                     // 0x24
     TUINT8 m_bUnk28;                   // 0x28
 };

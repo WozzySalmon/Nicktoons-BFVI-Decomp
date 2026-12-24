@@ -9,7 +9,7 @@
 #include "game/ATurfGruntMelee.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
 {
@@ -20,7 +20,7 @@ inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
 }
 
 extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 extern TFLOAT lbl_80136C44 __asm__("lbl_80136C44");
 
 TClass *AProjectileGroundEruption::GetClass() const { return &ms_oClass; }
@@ -33,7 +33,7 @@ TClass AProjectileGroundEruption::ms_oClass("AProjectileGroundEruption", &AGener
                        sizeof(AProjectileGroundEruption), 16);
 
 AProjectileGroundEruption::AProjectileGroundEruption(const TCHAR *a_szEffect, TINT a_iType)
-    : AGenericProjectile(a_iType, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_iEffect(0), m_fDistance(0.0f), m_bStopped(TFALSE)
+    : AGenericProjectile(a_iType, new AProjectileSphereCollision(this, 0.279f, -0x93, 0)), m_iEffect(0), m_fDistance(0.0f), m_bStopped(TFALSE)
 {
     for (TINT i = 0; i < NUM_EFFECTS; i++)
         m_aEffects[i].Initialize(a_szEffect);
@@ -130,7 +130,7 @@ void AProjectileGroundEruption::Erupt()
     }
 }
 
-void AProjectileGroundEruption::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileGroundEruption::OnHitPlayer(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     if (!m_bStopped)

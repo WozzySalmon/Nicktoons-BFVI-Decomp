@@ -5,8 +5,8 @@
 #include "toshi/TString8.h"
 #include "game/ABaseMenuState.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
 
 class ABonus2MenuState : public ABaseMenuState {
@@ -20,7 +20,7 @@ public:
     virtual void OnRemoval();
 };
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ABonus2MenuState::GetClass() const { return &ms_oClass; }
 TObject *ABonus2MenuState::CreateTObject() { return (TObject *)new ABonus2MenuState(); }

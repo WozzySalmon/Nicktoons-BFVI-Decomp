@@ -11,7 +11,7 @@ void OnResult(APreNewGameMenuState *a_pOwner, TINT a_iResult) __asm__("OnResult_
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndNewGameLoad, SaveLoadSKU, 0x10000, 1);
 
-AFrontEndNewGameLoad::AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, TUnk7F0A7C60 *a_pSaveData)
+AFrontEndNewGameLoad::AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, ASaveFile *a_pSaveData)
     : SaveLoadSKU(a_pSaveData, TTRUE)
 {
     m_pOwner = a_pOwner;

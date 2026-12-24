@@ -1,6 +1,6 @@
 // Unit 0x7F090A98-0x7F090B58: a shadow: only its destructor and an angle are
 // left of it.
-#pragma implementation "TUnk7F0909E0.h"
+#pragma implementation "AShadowGroundFunctor.h"
 
 #include <new>
 #include "game/AModelFactory.h"
@@ -18,7 +18,7 @@ public:
 };
 
 // After the class: the original has their tables in this order.
-#include "game/TUnk7F0909E0.h"
+#include "game/AShadowGroundFunctor.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
 {

@@ -19,12 +19,12 @@
 #include "game/AProjectileManager.h"
 #include "game/APropCatapult.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F07A048.h"
+#include "game/AUsePrompt.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk80135250.h"
+#include "game/AUsePromptManager.h"
 #include "game/T2GUI.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
@@ -490,11 +490,11 @@ void APropCatapult::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (!m_pIcon) {
-            m_pIcon = TUnk80135250::ms_pSingleton->AddPicture(0);
+            m_pIcon = AUsePromptManager::ms_pSingleton->AddPicture(0);
             m_pIcon->m_pOwner = this;
         }
     } else if (m_pIcon) {
-        TUnk80135250::ms_pSingleton->RemovePicture(m_pIcon);
+        AUsePromptManager::ms_pSingleton->RemovePicture(m_pIcon);
         m_pIcon = TNULL;
     }
 }

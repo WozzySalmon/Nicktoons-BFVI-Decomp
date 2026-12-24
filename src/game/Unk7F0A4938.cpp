@@ -3,7 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "game/ASysShader.h"
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/TGenericParticles.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleMaterial.h"
@@ -314,7 +314,7 @@ void TParticleSystem::LoadTRB(TTRB *a_pTRB, TTRB *a_pTexturesTRB, const TCHAR *a
     m_pTextures = AMaterialLibraryManagerList::ms_pSingleton->CreateLibraryFromTRB(m_pTexturesTRB, szPath);
     if (m_fnTexturesLoaded)
         m_fnTexturesLoaded(m_pTextures);
-    TUnk80196104::GetSingleton()->ExitOnReset(1);
+    TResetMonitor::GetSingleton()->ExitOnReset(1);
     m_pTRB = a_pTRB;
     TUINT32 *puiVersion = (TUINT32 *)a_pTRB->GetSymbolAddress("Header");
     if (*puiVersion == 0x01000003) {

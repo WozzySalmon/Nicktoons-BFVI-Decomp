@@ -5,7 +5,7 @@
 #include "game/AFrontEndSaveStates.h"
 #include "game/ANoUsedSlotsMenuState.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
@@ -53,7 +53,7 @@ void APreLoadGameMenuState::FreeSaveFile()
 void APreLoadGameMenuState::OnInsertion()
 {
     m_iState = 1;
-    m_pFile = new TUnk7F0A7C60();
+    m_pFile = new ASaveFile();
     m_oUnk2C.Hide();
     m_oUnk290.Hide();
     ABaseMenuState::OnInsertion();

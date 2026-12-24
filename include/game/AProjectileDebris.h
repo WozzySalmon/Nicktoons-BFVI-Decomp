@@ -14,7 +14,7 @@ public:
 
     virtual void Activate(ABaseEntity *a_pUnk);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk);
+    virtual void OnHitWorld(AProjectileHit *a_pUnk);
 
     void Unk7F157AA0(TINT a_iUnk);
     void Disappear();

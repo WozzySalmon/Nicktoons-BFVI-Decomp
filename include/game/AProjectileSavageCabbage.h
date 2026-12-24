@@ -16,8 +16,8 @@ public:
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Deactivate(TBOOL a_bExplode);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
 
     // Puts the model where the projectile is.
     void UpdateModel();

@@ -13,7 +13,7 @@
 #include "game/ATerrainInterface.h"
 #include "game/ATextureLibraryManager.h"
 
-typedef TUnk7F081930Items::Iterator HitIterator;
+typedef ACollisionRayHits::Iterator HitIterator;
 
 TString8 GetFileName(const TCHAR *a_szPath, TBOOL a_bExtension) __asm__("GetFileName__FPCci");
 
@@ -42,7 +42,7 @@ ATerrainVISGroup *ATerrainVISGroup::FindUnloadedGroupBelow(const TVector4 &a_rcP
         TVector4 vStart = a_rcPosition;
         vStart.y -= 200.0f;
         ATerrainInterface *pTerrain = ATerrainInterface::ms_pSingleton;
-        TUnk7F081930Items oHits;
+        ACollisionRayHits oHits;
         if (!m_pCollision->m_oCollisionInstance.CollideRay(vStart, TVector4::VEC_POSY, fDistance, &oHits, 0x27))
             return TNULL;
         HitIterator it = oHits.Begin();
@@ -216,7 +216,7 @@ void ATerrainVISGroup::LoadMatlib(TINT a_eLODType)
         pBlock = m_ppHighBlocks[m_uiHighMatLibBlock];
     else
         pBlock = m_ppLowBlocks[m_uiLowMatLibBlock];
-    TUnk7F005FCC *pJob = ATerrainInterface::ms_pSingleton->GetFreeMatlibLoaderJob();
+    AMatLibBlockLoaderJob *pJob = ATerrainInterface::ms_pSingleton->GetFreeMatlibLoaderJob();
     if (a_eLODType == ATerrainLODType_High) {
         m_pHighMatLibTRB = new (pBlock->GetMemBlock()) TTRB();
         pBlock->SetupTRB(m_pHighMatLibTRB, &pBlock->m_oContext);
@@ -407,9 +407,9 @@ AKeyLibLoaderJob *ATerrainInterface::GetFreeKeylibLoaderJob()
     return static_cast<AKeyLibLoaderJob *>(GetFreeJob(m_llFreeKeylibLoaderJobs, m_llUsedKeylibLoaderJobs));
 }
 
-TUnk7F005FCC *ATerrainInterface::GetFreeMatlibLoaderJob()
+AMatLibBlockLoaderJob *ATerrainInterface::GetFreeMatlibLoaderJob()
 {
-    return static_cast<TUnk7F005FCC *>(GetFreeJob(m_llFreeMatlibLoaderJobs, m_llUsedMatlibLoaderJobs));
+    return static_cast<AMatLibBlockLoaderJob *>(GetFreeJob(m_llFreeMatlibLoaderJobs, m_llUsedMatlibLoaderJobs));
 }
 
 ACollisionDoneJob *ATerrainInterface::GetFreeCollisionLoaderJob()

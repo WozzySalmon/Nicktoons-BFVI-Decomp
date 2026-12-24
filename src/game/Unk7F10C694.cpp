@@ -1,4 +1,4 @@
-// Unit 0x7F10C694-0x7F10D2DC: TUnk7F10C694 (include/game/TUnk7F10C694.h).
+// Unit 0x7F10C694-0x7F10D2DC: AFollowPositions (include/game/AFollowPositions.h).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ACharEntity.h"
@@ -7,8 +7,8 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F10C694.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/AFollowPositions.h"
+#include "game/APlayer.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
@@ -25,25 +25,25 @@ public:
     ACollisionObject *m_pIgnored; // 0x4
 };
 
-template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack();
-template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::GetIterator(TINT a_iIndex);
-template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::Erase(const Iterator &a_rIterator);
-template <> void TUnk7F10C694::Followers::Clear();
+template <> AFollowPositions::Follower *AFollowPositions::Followers::PushBack();
+template <> AFollowPositions::Followers::Iterator AFollowPositions::Followers::GetIterator(TINT a_iIndex);
+template <> AFollowPositions::Followers::Iterator AFollowPositions::Followers::Erase(const Iterator &a_rIterator);
+template <> void AFollowPositions::Followers::Clear();
 
-TUnk7F10C694::TUnk7F10C694(TUnk7F10E30CEntry *a_pPlayer)
+AFollowPositions::AFollowPositions(APlayer *a_pPlayer)
     : m_pPlayer(a_pPlayer)
 {
 }
 
-TUnk7F10C694::~TUnk7F10C694() {}
+AFollowPositions::~AFollowPositions() {}
 
-void TUnk7F10C694::Add(ABaseEntity *a_pEntity)
+void AFollowPositions::Add(ABaseEntity *a_pEntity)
 {
     m_oFollowers.PushBack()->m_pEntity = a_pEntity;
     Update();
 }
 
-const TVector4 &TUnk7F10C694::GetPosition(ABaseEntity *a_pEntity)
+const TVector4 &AFollowPositions::GetPosition(ABaseEntity *a_pEntity)
 {
     for (TINT i = 0; i < m_oFollowers.Size(); i++) {
         if (m_oFollowers.m_aItems[i].m_pEntity == a_pEntity)
@@ -52,7 +52,7 @@ const TVector4 &TUnk7F10C694::GetPosition(ABaseEntity *a_pEntity)
     return TVector4::VEC_ZERO;
 }
 
-void TUnk7F10C694::Remove(ABaseEntity *a_pEntity)
+void AFollowPositions::Remove(ABaseEntity *a_pEntity)
 {
     for (TINT i = 0; i < m_oFollowers.Size(); i++) {
         Follower *pFollowers = m_oFollowers.GetArray();
@@ -65,14 +65,14 @@ void TUnk7F10C694::Remove(ABaseEntity *a_pEntity)
     }
 }
 
-void TUnk7F10C694::Clear()
+void AFollowPositions::Clear()
 {
     for (TINT i = 0; i < m_oFollowers.Size(); i++)
         m_oFollowers.m_aItems[i].m_pEntity = TNULL;
     m_oFollowers.Clear();
 }
 
-TBOOL TUnk7F10C694::Contains(ABaseEntity *a_pEntity)
+TBOOL AFollowPositions::Contains(ABaseEntity *a_pEntity)
 {
     for (TINT i = 0; i < m_oFollowers.Size(); i++) {
         if (m_oFollowers.m_aItems[i].m_pEntity == a_pEntity)
@@ -81,7 +81,7 @@ TBOOL TUnk7F10C694::Contains(ABaseEntity *a_pEntity)
     return TFALSE;
 }
 
-void TUnk7F10C694::Update()
+void AFollowPositions::Update()
 {
     if (m_oFollowers.Size() <= 0)
         return;
@@ -129,7 +129,7 @@ void TUnk7F10C694::Update()
     }
 }
 
-void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, TVector4 &a_rvPlace)
+void AFollowPositions::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, TVector4 &a_rvPlace)
 {
     TFLOAT fDistance = APlayerEntity::ms_pData->m_fUnk110;
     TFLOAT fMinDistance = APlayerEntity::ms_pData->m_fUnk10C;
@@ -159,44 +159,44 @@ void TUnk7F10C694::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, T
     a_rvPlace = TVector4::VEC_ZERO;
 }
 
-void TUnk7F10C694::Unk7F10D020() {}
+void AFollowPositions::Unk7F10D020() {}
 
 // T2Vector's own code (toshi/T2Vector.h), written out so that it comes here.
-template <> TUnk7F10C694::Follower *TUnk7F10C694::Followers::PushBack()
+template <> AFollowPositions::Follower *AFollowPositions::Followers::PushBack()
 {
     return &m_aItems[m_iNumElements++];
 }
 
-template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::GetIterator(TINT a_iIndex)
+template <> AFollowPositions::Followers::Iterator AFollowPositions::Followers::GetIterator(TINT a_iIndex)
 {
     return Iterator(a_iIndex, this);
 }
 
-template <> TUnk7F10C694::Followers::Iterator TUnk7F10C694::Followers::Erase(const Iterator &a_rIterator)
+template <> AFollowPositions::Followers::Iterator AFollowPositions::Followers::Erase(const Iterator &a_rIterator)
 {
     for (TINT i = a_rIterator.m_iIndex; i < m_iNumElements - 1; i++)
         m_aItems[i] = m_aItems[i + 1];
 
-    m_aItems[m_iNumElements - 1] = TUnk7F10C694::Follower();
+    m_aItems[m_iNumElements - 1] = AFollowPositions::Follower();
     m_iNumElements--;
     return Iterator(a_rIterator.m_iIndex, this);
 }
 
-template <> void TUnk7F10C694::Followers::Clear()
+template <> void AFollowPositions::Followers::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
-        m_aItems[i] = TUnk7F10C694::Follower();
+        m_aItems[i] = AFollowPositions::Follower();
 
     m_iNumElements = 0;
 }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F10C694_Stripped()
+static TSTRIPPED TFLOAT AFollowPositions_Stripped()
 {
     return -1.0f;
 }
 
-inline TUnk7F10C694::FollowerBase::FollowerBase() { m_pEntity = TNULL; }
+inline AFollowPositions::FollowerBase::FollowerBase() { m_pEntity = TNULL; }
 
 inline TBOOL AIgnoreFunctor::HitIgnorableObject(ACollisionObject *a_pObject) { return m_pIgnored == a_pObject; }

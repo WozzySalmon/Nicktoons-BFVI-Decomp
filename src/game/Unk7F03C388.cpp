@@ -1,10 +1,10 @@
 // Registers class AAppInitState.
 // Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
-#include "game/TUnk7F0697A0.h"
+#include "game/AButtonPromptManager.h"
 #include "game/AGameStateController.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/AVibrationManager.h"
 #include "game/ACutSceneBrowserState.h"
 #include "game/AFrontEndMovieState.h"
@@ -14,10 +14,10 @@
 #include "toshi/TObject.h"
 #include "game/AFXCompositionManager.h"
 #include "game/ASubtitleManager.h"
-#include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F0B070C.h"
+#include "game/ABonusGame.h"
+#include "game/ACostumeManager.h"
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TParticleSystem.h"
 #include "game/ASoundManager.h"
 #include "game/AMoviePlayer.h"
@@ -27,23 +27,23 @@
 #include "game/ATextureLibraryManager.h"
 #include "game/AAssetStreaming.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/T2GUIFontManager.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F28E5DC.h"
-#include "game/TUnk7F04229C.h"
+#include "game/TLoadingCallback.h"
+#include "game/AModelViewerState.h"
 #include "game/ACheatManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AGameCamera.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F05023C.h"
+#include "game/AGameEventManager.h"
+#include "game/AMenuBackground.h"
 #include "game/AFontManager.h"
 #include "game/ACollisionModelSet.h"
 
 class ASaveLoadStartAppState : public AGameState {
 public:
-    ASaveLoadStartAppState(void *a_pData, TBOOL a_bFlag) __asm__("__22ASaveLoadStartAppStateP12TUnk7F0A7C60i");
+    ASaveLoadStartAppState(void *a_pData, TBOOL a_bFlag) __asm__("__22ASaveLoadStartAppStateP9ASaveFilei");
     virtual void Unk27();
 
     TUINT8 m_aUnk[0x2a8];
@@ -63,7 +63,7 @@ public:
 
 class TUnk7F011A28 {
 public:
-    TUnk7F011A28() __asm__("__12TUnk801350BC");
+    TUnk7F011A28() __asm__("__13AMusicManager");
 
     TUINT8 m_aUnk[0x54];
 };
@@ -113,7 +113,7 @@ public:
 
 extern TUnk7F067140 *lbl_80135224;
 extern ATextureLibrary *lbl_80135190;
-extern TUnk7F05023C *lbl_801351E8;
+extern AMenuBackground *lbl_801351E8;
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
@@ -171,32 +171,32 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         static_cast<AGameCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->LoadSettings();
 
         new AVibrationManager();
-        new TUnk7F05023C();
-        new TUnk7F0697A0();
-        new TUnk7F086C1C();
+        new AMenuBackground();
+        new AButtonPromptManager();
+        new AGameEventManager();
         new APickupManager();
-        new TUnk7F0B070C();
+        new ACostumeManager();
         new ACheatManager();
-        new TUnk8013558C();
+        new APlayerManager();
         ALocaleManager::Create();
         fn_7F011128();
         new ASoundManager();
         ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
         pUnkD0->OnCreate();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         pUnkD0->LoadData();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         new TUnk7F011A28();
         new TUnk7F012FF8();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         StartLevelSoundLoad(0);
         do {
             UpdateLevelSoundLoad();
-            TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-            TUnk80196104::GetSingleton()->ExitOnReset(1);
+            TLoadingCallback::ms_pInstance->InvokeCallback();
+            TResetMonitor::GetSingleton()->ExitOnReset(1);
         } while (IsLevelSoundLoading() == 1);
         SetMasterVolume(0xff);
-        TUnk7F0A7F4C &rObj = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+        AGameSettings &rObj = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
         SetMusicVolume(rObj.m_fUnk8);
         SetEffectsVolume(rObj.m_fUnk0);
         SetSpeechVolume(rObj.m_fUnk4);
@@ -223,10 +223,10 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new AModelLoader();
         new TUnk7F025AD4();
         ACutSceneBrowserState::LoadData();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         lbl_801351E8->Create();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
-        new TUnk7F0AF39C();
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
+        new ABonusGame();
         return TTRUE;
     }
 
@@ -239,7 +239,7 @@ void AAppInitState::OnRemoval()
     AGameState::OnRemoval();
 
     if (g_oTheApp.m_bModelView != 0)
-        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F04229C());
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AModelViewerState());
     else
         AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AFrontEndMovieState());
 

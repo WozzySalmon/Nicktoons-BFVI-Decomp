@@ -1,25 +1,25 @@
 // Unit 0x7F192AB8-0x7F192BF0: the GameCube renderer's screen capture
-// (include/toshi/TUnk7F192AB8.h).
+// (include/toshi/TRenderCaptureGC.h).
 
 #include <new>
 #include "toshi/TMemory.h"
-#include "toshi/TUnk7F192AB8.h"
+#include "toshi/TRenderCaptureGC.h"
 
 extern "C" void fn_80008D68(void *a_pMemory); // free, probably
 
-TUnk7F192AB8::TUnk7F192AB8()
+TRenderCaptureGC::TRenderCaptureGC()
 {
     m_iUnk14 = 0;
     m_iUnk18 = 0;
     m_pBuffer = TNULL;
 }
 
-TUnk7F192AB8::~TUnk7F192AB8()
+TRenderCaptureGC::~TRenderCaptureGC()
 {
-    TUnk7F192AB8::ReleaseBuffer();
+    TRenderCaptureGC::ReleaseBuffer();
 }
 
-TBOOL TUnk7F192AB8::Create(TINT a_eFormat, TINT a_iWidth, TINT a_iHeight)
+TBOOL TRenderCaptureGC::Create(TINT a_eFormat, TINT a_iWidth, TINT a_iHeight)
 {
     m_eFormat = a_eFormat;
     m_iWidth = a_iWidth;
@@ -27,32 +27,32 @@ TBOOL TUnk7F192AB8::Create(TINT a_eFormat, TINT a_iWidth, TINT a_iHeight)
     return TTRUE;
 }
 
-void TUnk7F192AB8::Destroy()
+void TRenderCaptureGC::Destroy()
 {
     ReleaseBuffer();
 }
 
-TBOOL TUnk7F192AB8::Request()
+TBOOL TRenderCaptureGC::Request()
 {
     return TTRUE;
 }
 
-TBOOL TUnk7F192AB8::Wait()
+TBOOL TRenderCaptureGC::Wait()
 {
     return TTRUE;
 }
 
-TBOOL TUnk7F192AB8::Poll()
+TBOOL TRenderCaptureGC::Poll()
 {
     return m_pBuffer ? TTRUE : TFALSE;
 }
 
-void *TUnk7F192AB8::ObtainBuffer()
+void *TRenderCaptureGC::ObtainBuffer()
 {
     return m_pBuffer;
 }
 
-void TUnk7F192AB8::ReleaseBuffer()
+void TRenderCaptureGC::ReleaseBuffer()
 {
     if (m_pBuffer) {
         fn_80008D68(m_pBuffer);

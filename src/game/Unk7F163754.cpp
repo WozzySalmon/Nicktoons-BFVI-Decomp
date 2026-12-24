@@ -6,8 +6,8 @@
 #include "game/APlayerEntity.h"
 #include "game/ASandMonster.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F163804.h"
-#include "game/TUnk8013558C.h"
+#include "game/ASandBreath.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMatrix44.h"
 
 extern const TFLOAT lbl_80136B44 __asm__("lbl_80136B44");
@@ -36,7 +36,7 @@ TBOOL Unk7F163754(TINT a_iUnk)
     return TFALSE;
 }
 
-TUnk7F163804::TUnk7F163804(ASandMonster *a_pOwner)
+ASandBreath::ASandBreath(ASandMonster *a_pOwner)
     : m_pOwner(a_pOwner), m_eState(STATE_None), m_oCatch(21, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
       m_oRelease(22, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0)
 {
@@ -47,15 +47,15 @@ TUnk7F163804::TUnk7F163804(ASandMonster *a_pOwner)
     }
 }
 
-TUnk7F163804::~TUnk7F163804() {}
+ASandBreath::~ASandBreath() {}
 
-void TUnk7F163804::Start()
+void ASandBreath::Start()
 {
     if (m_eState == STATE_None)
         m_eState = STATE_Starting;
 }
 
-void TUnk7F163804::BeginBreathing()
+void ASandBreath::BeginBreathing()
 {
     if (m_eState == STATE_Starting) {
         m_eState = STATE_Breathing;
@@ -75,7 +75,7 @@ void TUnk7F163804::BeginBreathing()
     }
 }
 
-void TUnk7F163804::Stop()
+void ASandBreath::Stop()
 {
     switch (m_eState) {
     case STATE_Starting:
@@ -85,7 +85,7 @@ void TUnk7F163804::Stop()
     }
 }
 
-void TUnk7F163804::Update(TFLOAT a_fDeltaTime)
+void ASandBreath::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_None:
@@ -114,7 +114,7 @@ void TUnk7F163804::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F163804::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
+void ASandBreath::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
 {
     APlayerEntity *apPlayers[4];
     lbl_8013558C->GetCharacters(apPlayers);
@@ -136,7 +136,7 @@ void TUnk7F163804::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
     }
 }
 
-APlayerEntity *TUnk7F163804::GetClosestVictim(const TVector4 &a_rcPosition)
+APlayerEntity *ASandBreath::GetClosestVictim(const TVector4 &a_rcPosition)
 {
     APlayerEntity *pBest = TNULL;
     TFLOAT fBest = 3.4028235e38f;
@@ -152,7 +152,7 @@ APlayerEntity *TUnk7F163804::GetClosestVictim(const TVector4 &a_rcPosition)
     return pBest;
 }
 
-TBOOL TUnk7F163804::HasVictim()
+TBOOL ASandBreath::HasVictim()
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         if (m_aVictims[i].m_fTime > 0.0f)
@@ -161,7 +161,7 @@ TBOOL TUnk7F163804::HasVictim()
     return TFALSE;
 }
 
-TBOOL TUnk7F163804::IsEffectPlaying()
+TBOOL ASandBreath::IsEffectPlaying()
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         if (!m_aVictims[i].m_oPile.IsFinished() || !m_aVictims[i].m_oShake.IsFinished() || !m_aVictims[i].m_oFree.IsFinished())
@@ -170,7 +170,7 @@ TBOOL TUnk7F163804::IsEffectPlaying()
     return TFALSE;
 }
 
-TBOOL TUnk7F163804::IsVictim(APlayerEntity *a_pPlayer)
+TBOOL ASandBreath::IsVictim(APlayerEntity *a_pPlayer)
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         if (m_aVictims[i].m_pPlayer == a_pPlayer)
@@ -179,7 +179,7 @@ TBOOL TUnk7F163804::IsVictim(APlayerEntity *a_pPlayer)
     return TFALSE;
 }
 
-void TUnk7F163804::UpdateVictims(TFLOAT a_fDeltaTime)
+void ASandBreath::UpdateVictims(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         Victim &rVictim = m_aVictims[i];
@@ -211,13 +211,13 @@ void TUnk7F163804::UpdateVictims(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F163804::Release(Victim &a_rVictim)
+void ASandBreath::Release(Victim &a_rVictim)
 {
     AEntityIOPacket oPacket(6, &m_oRelease);
     a_rVictim.m_pPlayer->HandleEntityIO(m_pOwner, oPacket);
 }
 
-TUnk7F163804::Victim *TUnk7F163804::GetFreeVictim()
+ASandBreath::Victim *ASandBreath::GetFreeVictim()
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         if (!m_aVictims[i].m_pPlayer)
@@ -226,7 +226,7 @@ TUnk7F163804::Victim *TUnk7F163804::GetFreeVictim()
     return TNULL;
 }
 
-TBOOL TUnk7F163804::IsActive()
+TBOOL ASandBreath::IsActive()
 {
     TBOOL bActive = TFALSE;
     if (m_eState != STATE_None || HasVictim() || IsEffectPlaying())
@@ -236,7 +236,7 @@ TBOOL TUnk7F163804::IsActive()
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F163804_Stripped()
+static TSTRIPPED TFLOAT ASandBreath_Stripped()
 {
     return -1.0f;
 }

@@ -112,7 +112,7 @@ public:
     TBOOL IsCreated();
     TBOOL IsDisplayCreated();
     // The renderer's resource tree.
-    TUnk7F17F3F4 *GetResources();
+    TResourceTree *GetResources();
     // Makes a resource of a class, gives it a name and attaches it to a
     // parent (the root if a_pParent is TNULL).
     TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent);
@@ -156,7 +156,7 @@ public:
     void *m_pDebugText;                                // 0x120
     void *m_pInvalidTexture;                           // 0x124
     TNodeList<TRenderAdapter> m_AdapterList;           // 0x128
-    TUnk7F17F3F4 m_Resources;                          // 0x138
+    TResourceTree m_Resources;                          // 0x138
     TUINT32 m_uiResourceCount;                         // 0x150
     TUINT32 m_uiFrameCount;                            // 0x154
     TBOOL m_bHasDyingResources;                        // 0x158
@@ -172,7 +172,7 @@ public:
 // Takes a_pNode out of the tree; with a_bFlag its children go to its parent.
 // It calls itself (through ReInsert), so GCC writes one copy of this inline
 // function, after the renderer's static initialiser as in the original.
-inline TResource *TUnk7F17F3F4::Remove(TResource *a_pNode, TBOOL a_bFlag)
+inline TResource *TResourceTree::Remove(TResource *a_pNode, TBOOL a_bFlag)
 {
     TResource &node = *a_pNode;
     TNodeTree<TResource> *nodeRoot = node.Tree();
@@ -215,7 +215,7 @@ inline TResource *TUnk7F17F3F4::Remove(TResource *a_pNode, TBOOL a_bFlag)
 // its unit writes DeleteRecurse after the class's inline
 // virtual functions, as the original does: GCC keeps out-of-line copies of
 // inline functions in the order their bodies were first compiled.
-inline TUnk7F17F3F4::~TUnk7F17F3F4()
+inline TResourceTree::~TResourceTree()
 {
 }
 

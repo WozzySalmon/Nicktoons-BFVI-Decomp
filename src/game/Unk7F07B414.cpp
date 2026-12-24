@@ -1,29 +1,29 @@
-// Unit 0x7F07B414-0x7F07B6C0: TUnk7F07B414 (include/game/TUnk7F07B414.h), a pool of
+// Unit 0x7F07B414-0x7F07B6C0: ACollisionHitPool (include/game/ACollisionHitPool.h), a pool of
 // lists for what a box touches.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F07B414.h"
+#include "game/ACollisionHitPool.h"
 
 // The linker left these functions out; only their constants are left of them.
-static TSTRIPPED void TUnk7F07B414_Stripped1(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped2(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped3(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped4(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped5(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped6(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped7(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
-static TSTRIPPED void TUnk7F07B414_Stripped8(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped1(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped2(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped3(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped4(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped5(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped6(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped7(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void ACollisionHitPool_Stripped8(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
 
-TUnk7F07B414::TUnk7F07B414()
+ACollisionHitPool::ACollisionHitPool()
     : m_oFree(-1), m_oInUse(-1)
 {
     for (TINT i = 0; i < 32; i++) {
-        TUnk7F07B414Hits *pHits = new TUnk7F07B414Hits(0);
+        ACollisionHits *pHits = new ACollisionHits(0);
         m_oFree.Push(pHits);
     }
 }
 
-TUnk7F07B414::~TUnk7F07B414()
+ACollisionHitPool::~ACollisionHitPool()
 {
     Destroy();
     while (!m_oFree.IsEmpty()) {
@@ -32,11 +32,11 @@ TUnk7F07B414::~TUnk7F07B414()
     }
 }
 
-TUnk7F07B414Hits *TUnk7F07B414::Allocate(TINT a_iUnk)
+ACollisionHits *ACollisionHitPool::Allocate(TINT a_iUnk)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
-    TUnk7F07B414Hits *pHits = TNULL;
+    ACollisionHits *pHits = TNULL;
     pHits = m_oFree.Top();
     m_oFree.Pop();
     pHits->m_iUnk00 = a_iUnk;
@@ -44,27 +44,27 @@ TUnk7F07B414Hits *TUnk7F07B414::Allocate(TINT a_iUnk)
     return pHits;
 }
 
-void TUnk7F07B414::Free(TUnk7F07B414Hits *a_pHits)
+void ACollisionHitPool::Free(ACollisionHits *a_pHits)
 {
     m_oInUse.Pop();
     a_pHits->Clear();
     m_oFree.Push(a_pHits);
 }
 
-void TUnk7F07B414::FreeAll()
+void ACollisionHitPool::FreeAll()
 {
     while (!m_oInUse.IsEmpty()) {
-        TUnk7F07B414Hits *pHits = m_oInUse.Top();
+        ACollisionHits *pHits = m_oInUse.Top();
         m_oInUse.Pop();
         pHits->Clear();
         m_oFree.Push(pHits);
     }
 }
 
-void TUnk7F07B414::Destroy()
+void ACollisionHitPool::Destroy()
 {
     while (!m_oInUse.IsEmpty()) {
-        TUnk7F07B414Hits *pHits = m_oInUse.Top();
+        ACollisionHits *pHits = m_oInUse.Top();
         m_oInUse.Pop();
         pHits->Clear();
         m_oFree.Push(pHits);

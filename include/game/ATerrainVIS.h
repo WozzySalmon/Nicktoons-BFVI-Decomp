@@ -15,7 +15,7 @@
 class ATerrainVISGroup;
 class ATextureLibrary;
 class TKeyframeLibrary;
-class TUnk7F17BC10;
+class TModelSceneObject;
 
 // The terrain of a level (OpenBarnyard's ATerrainInterface has the same). It
 // is split into groups; what is seen from each of them is known, and the
@@ -50,7 +50,7 @@ public:
     T2GenericSList::Node *GetListNode() TSTRIPPED;
 
     TManagedModel m_oModel;               // 0x8
-    TUnk7F17BC10 *m_pSceneObject;         // 0xC
+    TModelSceneObject *m_pSceneObject;         // 0xC
     AWorldVis m_oWorldVis;                // 0x10
     ACollisionModelSet *m_pCollisionMeshes;     // 0x4C
     ACollisionModelInstance m_oCollisionInstance;    // 0x50
@@ -105,7 +105,7 @@ public:
     TFLOAT m_fLastAccessTime;       // 0x18
     TUINT m_uiHeapSize;             // 0x1C
     TMemory::MemBlock *m_pMemBlock; // 0x20
-    TUnk800AEA30 m_oAllocator;      // 0x24
+    T2MemoryAllocator m_oAllocator;      // 0x24
     TBOOL m_bUnused;                // 0x2C
 };
 

@@ -2,28 +2,28 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F069934.h"
+#include "game/AGUIToggle.h"
 #include "game/AInputManager2.h"
 
 // Removed functions; only their numbers are left.
-static TSTRIPPED TFLOAT TUnk7F069934_Stripped1() { return 0.0f; }
-static TSTRIPPED TFLOAT TUnk7F069934_Stripped2() { return 0.0f; }
-static TSTRIPPED TFLOAT TUnk7F069934_Stripped3() { return 0.0f; }
-static TSTRIPPED TFLOAT TUnk7F069934_Stripped4(TFLOAT a_fValue) { return a_fValue > 0.0f ? a_fValue : 1.0f; }
+static TSTRIPPED TFLOAT AGUIToggle_Stripped1() { return 0.0f; }
+static TSTRIPPED TFLOAT AGUIToggle_Stripped2() { return 0.0f; }
+static TSTRIPPED TFLOAT AGUIToggle_Stripped3() { return 0.0f; }
+static TSTRIPPED TFLOAT AGUIToggle_Stripped4(TFLOAT a_fValue) { return a_fValue > 0.0f ? a_fValue : 1.0f; }
 
-TUnk7F069934::~TUnk7F069934()
+AGUIToggle::~AGUIToggle()
 {
     m_oText1.RemoveSelf();
     m_oText2.RemoveSelf();
 }
 
-void TUnk7F069934::SetActive(TBOOL a_bActive)
+void AGUIToggle::SetActive(TBOOL a_bActive)
 {
     m_bActive = a_bActive;
     Choose(m_iChoice);
 }
 
-void TUnk7F069934::Tick(TFLOAT a_fDeltaTime)
+void AGUIToggle::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_bActive) {
         if (m_fDelay > 0.0f) {
@@ -35,7 +35,7 @@ void TUnk7F069934::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F069934::UpdateInput(TFLOAT a_fDeltaTime)
+void AGUIToggle::UpdateInput(TFLOAT a_fDeltaTime)
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (pInput->GetButtonDown(4) == TTRUE) {
@@ -53,7 +53,7 @@ void TUnk7F069934::UpdateInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F069934::Choose(TINT a_iChoice)
+void AGUIToggle::Choose(TINT a_iChoice)
 {
     m_iChoice = a_iChoice;
     if (m_bActive) {

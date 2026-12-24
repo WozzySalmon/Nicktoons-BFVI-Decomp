@@ -4,25 +4,25 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TStringManager.h"
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TUnk7F1869B0.h"
+#include "game/TTextureFactoryHAL.h"
 
 // The file's "TTL" symbol.
-struct TUnk7F087444Textures {
+struct TTL {
     TINT m_iNum;                      // 0x0
     TTextureDescription *m_pItems; // 0x4
 };
 
-TUnk7F087060::TUnk7F087060()
+ATextureData::ATextureData()
 {
     m_iUnk00 = 0;
     m_pTexture = TNULL;
 }
 
-TUnk7F087060::~TUnk7F087060()
+ATextureData::~ATextureData()
 {
 }
 
-TBOOL TUnk7F087060::Create(void *a_pDescription)
+TBOOL ATextureData::Create(void *a_pDescription)
 {
     TTextureDescription *pDesc = static_cast<TTextureDescription *>(a_pDescription);
 
@@ -31,7 +31,7 @@ TBOOL TUnk7F087060::Create(void *a_pDescription)
     TINT iFlags = 0;
     TUINT uiFormat = 6;
     TUINT uiType = 1;
-    TUnk7F1869B0 *pFactory = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_pUnk6A4;
+    TTextureFactoryHAL *pFactory = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_pUnk6A4;
     switch (pDesc->m_uiFormat) {
     case 0x301: uiFormat = 0; break;
     case 0x302: uiFormat = 2; break;
@@ -54,7 +54,7 @@ TBOOL TUnk7F087060::Create(void *a_pDescription)
     return TTRUE;
 }
 
-void TUnk7F087060::Destroy()
+void ATextureData::Destroy()
 {
     if (m_pTexture != TNULL) {
         m_pTexture->Delete();
@@ -90,10 +90,10 @@ TBOOL AMaterialLibrary::LoadTRBFile(TTRB *a_pTRB)
 
 TBOOL AMaterialLibrary::LoadTTLData(void *a_pTextures)
 {
-    TUnk7F087444Textures *pTextures = static_cast<TUnk7F087444Textures *>(a_pTextures);
+    TTL *pTextures = static_cast<TTL *>(a_pTextures);
     TINT iCount = 0;
     DestroyTextures();
-    TUnk7F087270Textures *pArray;
+    ATextureArray *pArray;
     if (AMaterialLibraryManagerList::ms_iUnk801352BC == 1) {
         TINT i = 0;
         AMaterialLibraryManagerList *pLoader = AMaterialLibraryManagerList::ms_pSingleton;

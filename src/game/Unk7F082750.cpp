@@ -104,7 +104,7 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a
 }
 
 TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                                TUnk7F081930Items *a_pHits, TINT a_iUnk)
+                                ACollisionRayHits *a_pHits, TINT a_iUnk)
 {
     TBOOL bResult;
     if (m_pUnk84 != TNULL) {
@@ -286,13 +286,13 @@ TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rcSphere, TFLOAT &a_rfDe
     return SphereIntersectsAABB(a_rcSphere, m_vCenter, m_vHalfSize);
 }
 
-void ACollisionObject::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
+void ACollisionObject::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits, TINT a_iUnk)
 {
     if (m_pUnk84 != TNULL) {
         m_pUnk84->CollideBox(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
     } else if (TCollision::AABBvsAABB(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize)) {
-        TUnk7F07B414Hits::Item *pItem = &a_pHits->m_aItems[a_pHits->m_iCount++];
-        pItem->m_uiType = TUnk7F07B414Hits::TYPE_Box;
+        ACollisionHits::Item *pItem = &a_pHits->m_aItems[a_pHits->m_iCount++];
+        pItem->m_uiType = ACollisionHits::TYPE_Box;
         pItem->m_vCenter = m_vCenter;
         pItem->m_vHalfSize = m_vHalfSize;
     }
@@ -599,7 +599,7 @@ void ACollisionObject::SetRadius(TFLOAT a_fValue)
 }
 
 // A vector that a braced list can set (TVector4 has constructors).
-struct TUnk7F085BBCVector {
+struct AVectorInit {
     TFLOAT x, y, z, w;
 
     TVector4 &AsVector4() { return *(TVector4 *)this; }
@@ -609,7 +609,7 @@ struct TUnk7F085BBCVector {
 void ACollisionObject::UpdateBounds()
 {
     m_uiFlags80 &= ~FLAG_BOUNDS_DIRTY;
-    TUnk7F085BBCVector aAxes[3] = {
+    AVectorInit aAxes[3] = {
         { m_vHalfSize.x, 0.0f, 0.0f, 1.0f },
         { 0.0f, m_vHalfSize.y, 0.0f, 1.0f },
         { 0.0f, 0.0f, m_vHalfSize.z, 1.0f },
@@ -634,4 +634,4 @@ static TFLOAT UnkStripped0()
     return -1.0f;
 }
 
-template TUnk7F081930Item &T2Vector<TUnk7F081930Item, 256>::Back();
+template ACollisionRayHit &T2Vector<ACollisionRayHit, 256>::Back();

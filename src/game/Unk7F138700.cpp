@@ -3,13 +3,13 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F013714.h"
+#include "game/ADebrisSoundData.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropCoconuke.h"
 #include "game/AEntityParams.h"
 #include "game/APickupableComponent.h"
 #include "game/TUnk7F13509CData.h"
-#include "game/TUnk80135250.h"
+#include "game/AUsePromptManager.h"
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
 TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
@@ -45,7 +45,7 @@ void APropCoconuke::ProcessParams(AEntityParams *a_pProperties)
         m_oEffect.Initialize(szEffect);
         m_bHasEffect = TTRUE;
     }
-    m_iSoundID = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
+    m_iSoundID = FindSound(ADebrisSoundData::ms_pSingleton->GetSound(szEffect));
     if (m_iSoundID == -1)
         m_iSoundID = 84;
 }

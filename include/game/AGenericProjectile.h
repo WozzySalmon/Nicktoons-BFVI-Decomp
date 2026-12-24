@@ -4,7 +4,7 @@
 #include "game/AFXCompositionInstance.h"
 #include "game/AProjectile.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk7F15C428.h"
+#include "game/AProjectileCollision.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
@@ -31,21 +31,21 @@ public:
         FX_Count
     };
 
-    AGenericProjectile(TINT a_iType, TUnk7F15C428 *a_pCollision);
+    AGenericProjectile(TINT a_iType, AProjectileCollision *a_pCollision);
     virtual ~AGenericProjectile();
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Deactivate(TBOOL a_bExplode);
     // What it hits.
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit) {}
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit) {}
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit) {}
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit) {}
+    virtual void OnHitWorld(AProjectileHit *a_pHit) {}
+    virtual void OnHitEnemy(AProjectileHit *a_pHit) {}
+    virtual void OnHitPlayer(AProjectileHit *a_pHit) {}
+    virtual void OnHitEntity(AProjectileHit *a_pHit) {}
     // The packet its hits are sent with; it depends on who fired it.
     virtual TINT GetHitPacket();
 
     // Hurts an entity.
-    void HitEntity(TUnk7F15C448Result *a_pHit);
+    void HitEntity(AProjectileHit *a_pHit);
     void Damage(ABaseEntity *a_pEntity);
     // Hurts everything in its radius.
     void DamageAround(const TVector4 &a_rcPosition);
@@ -70,7 +70,7 @@ public:
     TVector4 m_vPosition;                   // 0x20
     TVector4 m_vVelocity;                   // 0x30
     TVector4 m_vAcceleration;               // 0x40
-    TUnk7F15C428 *m_pCollision;             // 0x50
+    AProjectileCollision *m_pCollision;             // 0x50
     TINT m_iAttackType;                     // 0x54
     TINT m_iDamage;                         // 0x58
     TINT m_iRecoil;                         // 0x5C

@@ -1,8 +1,8 @@
 // Unit 0x7F0785C0-0x7F078F7C: the location icon
-// (include/game/TUnk7F0785C0.h), from Nicktoons Unite!'s game/Unk7F21B410.cpp.
+// (include/game/ALocationIcon.h), from Nicktoons Unite!'s game/Unk7F21B410.cpp.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "game/TUnk7F0785C0.h"
+#include "game/ALocationIcon.h"
 #include "game/APlayerEntity.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ARenderer.h"
@@ -18,7 +18,7 @@
 extern const TFLOAT lbl_80136CAC; // pi
 extern const TFLOAT lbl_80136CB0; // half pi
 
-TUnk7F0785C0::TUnk7F0785C0()
+ALocationIcon::ALocationIcon()
 {
     m_pOwner = TNULL;
     m_bUnk74 = TFALSE;
@@ -46,7 +46,7 @@ TUnk7F0785C0::TUnk7F0785C0()
     Hide();
 }
 
-TUnk7F0785C0::~TUnk7F0785C0()
+ALocationIcon::~ALocationIcon()
 {
     m_pArrow->RemoveSelf();
     delete m_pArrow;
@@ -55,7 +55,7 @@ TUnk7F0785C0::~TUnk7F0785C0()
     RemoveSelf();
 }
 
-void TUnk7F0785C0::SetIcon(const TCHAR *a_szName)
+void ALocationIcon::SetIcon(const TCHAR *a_szName)
 {
     T2GUITextureSection *pSection;
     if (!m_pArrow->m_pMaterial) {
@@ -75,7 +75,7 @@ void TUnk7F0785C0::SetIcon(const TCHAR *a_szName)
     m_pIcon->SetMaterial(pSection, TFALSE);
 }
 
-void TUnk7F0785C0::SetOwner(APlayerEntity *a_pOwner)
+void ALocationIcon::SetOwner(APlayerEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     if (!a_pOwner)
@@ -84,7 +84,7 @@ void TUnk7F0785C0::SetOwner(APlayerEntity *a_pOwner)
         SetIcon(a_pOwner->GetIconSection());
 }
 
-void TUnk7F0785C0::UpdateShape(TFLOAT a_fAngle)
+void ALocationIcon::UpdateShape(TFLOAT a_fAngle)
 {
     TVector2 *pCorners = m_pArrow->m_pPoints;
     pCorners[0].Set(m_fScale * -7.5f, m_fScale * 10.0f);
@@ -98,7 +98,7 @@ void TUnk7F0785C0::UpdateShape(TFLOAT a_fAngle)
     m_pIcon->SetDimensions(m_fIconWidth * m_fScale, m_fIconHeight * m_fScale);
 }
 
-void TUnk7F0785C0::Tick(TFLOAT a_fDeltaTime)
+void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner && m_bUnk74) {
         if (m_bUnk78) {
@@ -119,7 +119,7 @@ void TUnk7F0785C0::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0785C0::UpdatePosition()
+void ALocationIcon::UpdatePosition()
 {
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->GetEyePosition();
@@ -166,28 +166,28 @@ void TUnk7F0785C0::UpdatePosition()
     SetTransform(vScreen.x, vScreen.y, 0.0f);
 }
 
-void TUnk7F0785C0::UpdateShown(TFLOAT a_fDeltaTime)
+void ALocationIcon::UpdateShown(TFLOAT a_fDeltaTime)
 {
     ShowPictures(TTRUE);
     UpdatePosition();
 }
 
-void TUnk7F0785C0::UpdateHidden(TFLOAT a_fDeltaTime)
+void ALocationIcon::UpdateHidden(TFLOAT a_fDeltaTime)
 {
     ShowPictures(TFALSE);
 }
 
-void TUnk7F0785C0::Render()
+void ALocationIcon::Render()
 {
     T2GUIElement::Render();
 }
 
-void TUnk7F0785C0::SetArrowColour(TUINT32 a_uiColour)
+void ALocationIcon::SetArrowColour(TUINT32 a_uiColour)
 {
     m_pArrow->SetColour(a_uiColour);
 }
 
-void TUnk7F0785C0::ShowPictures(TBOOL a_bVisible)
+void ALocationIcon::ShowPictures(TBOOL a_bVisible)
 {
     m_pArrow->SetVisible(a_bVisible);
     m_pIcon->SetVisible(a_bVisible);
@@ -195,4 +195,4 @@ void TUnk7F0785C0::ShowPictures(TBOOL a_bVisible)
 
 // The original's last constant, -1.0f, belongs to no function left in the
 // file.
-static TSTRIPPED TFLOAT TUnk7F0785C0_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT ALocationIcon_Stripped() { return -1.0f; }

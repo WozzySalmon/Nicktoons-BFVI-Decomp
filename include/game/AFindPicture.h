@@ -1,0 +1,46 @@
+#ifndef GAME_AFINDPICTURE_H
+#define GAME_AFINDPICTURE_H
+
+#include "game/AGUITable.h"
+#include "game/AGUIPicture.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/TString8.h"
+
+// The name of the picture of something found in the levels, and of the one
+// that shows it isn't found. Code in game/Unk7F0637FC.cpp.
+const TCHAR *GetFindPicture(TINT a_iFind);
+const TCHAR *GetFindPictureNotFound(TINT a_iFind);
+
+// The picture of such a thing (0x58 bytes). Code in game/Unk7F0637FC.cpp.
+class AFindPicture : public T2GUIElement {
+public:
+    AFindPicture(TINT a_iFind, TINT a_iAnchor);
+    virtual ~AFindPicture();
+
+    AGUIPolygon *m_pPicture; // 0x54
+};
+
+// A table of those of a level (0xA4 bytes). Code in game/Unk7F0637FC.cpp.
+class AFindTable : public AGUITable {
+public:
+    enum {
+        LAYOUT_Row,
+        LAYOUT_Column,
+        LAYOUT_TwoRows
+    };
+
+    AFindTable(const TCHAR *a_szLevel, TINT a_iLayout, TINT a_iFirst, TINT a_iCount, TFLOAT a_fRowGap, TFLOAT a_fColumnGap);
+    virtual ~AFindTable();
+
+    // Makes the pictures.
+    void Create();
+    void AddFind(TINT a_iFind);
+
+    TString8 m_strLevel;                      // 0x74
+    TINT m_iLayout;                           // 0x80
+    T2DynamicVector<T2GUIElement *> m_aFinds; // 0x84
+    TINT m_iFirst;                            // 0x9C: of the level's
+    TINT m_iCount;                            // 0xA0
+};
+
+#endif

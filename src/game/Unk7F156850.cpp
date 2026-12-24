@@ -12,7 +12,7 @@
 TDEFINE_CLASS(AProjectileCoconutNuke, AGenericProjectile, 0x10000, 16);
 
 AProjectileCoconutNuke::AProjectileCoconutNuke()
-    : AGenericProjectile(1, new TUnk7F15C758(this, 0.0f, 320, 0)), m_pModel(TNULL)
+    : AGenericProjectile(1, new AProjectileSphereCollision(this, 0.0f, 320, 0)), m_pModel(TNULL)
 {
     m_pModel = AModelFactory::ms_pSingleton->CreateInstance("ALL_coconuke.trb", 1);
     m_pModel->SetMatrix(TMatrix44::IDENTITY);
@@ -32,7 +32,7 @@ void AProjectileCoconutNuke::Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
     m_iRecoil = 5;
     m_uiProjectileFlags |= 0xC;
     AGenericProjectile::Activate(a_pOwner);
-    ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fRadius;
+    ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fRadius;
     m_pModel->m_uiUnk5C |= 1;
     m_pModel->Update(0.1f);
     m_pModel->SetPosition(m_vPosition);
@@ -50,18 +50,18 @@ void AProjectileCoconutNuke::Tick(TFLOAT a_fDeltaTime)
     m_pModel->SetPosition(m_vPosition);
 }
 
-void AProjectileCoconutNuke::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileCoconutNuke::OnHitWorld(AProjectileHit *a_pHit)
 {
     Deactivate(TTRUE);
 }
 
-void AProjectileCoconutNuke::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectileCoconutNuke::OnHitEnemy(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Deactivate(TTRUE);
 }
 
-void AProjectileCoconutNuke::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileCoconutNuke::OnHitPlayer(AProjectileHit *a_pHit)
 {
     if (a_pHit->m_pEntity != GetOwner()) {
         m_iDamage = 0;
@@ -70,7 +70,7 @@ void AProjectileCoconutNuke::OnHitPlayer(TUnk7F15C448Result *a_pHit)
     }
 }
 
-void AProjectileCoconutNuke::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectileCoconutNuke::OnHitEntity(AProjectileHit *a_pHit)
 {
     if (!a_pHit->m_pEntity->IsA(&APropCatapult::ms_oClass)) {
         AGenericProjectile::HitEntity(a_pHit);

@@ -24,7 +24,7 @@ TFLOAT lbl_801361C0 = DegToRad(60.0f);
 TVector4 lbl_800CA960(1339.0f, -10.0f, 1495.0f, 1.0f);
 TVector4 lbl_800CA970(0.0f, -1.0f, 0.0f, 1.0f);
 
-void TUnk7F028E10::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TFLOAT a_fNear, TFLOAT a_fFar, TINT a_iMode)
+void ACameraShake::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TFLOAT a_fNear, TFLOAT a_fFar, TINT a_iMode)
 {
     m_vPosition = a_rcVec;
     m_fTime = 0.0f;
@@ -37,7 +37,7 @@ void TUnk7F028E10::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDura
     m_fValue = 0.0f;
 }
 
-TBOOL TUnk7F028E10::Update(TFLOAT a_fDeltaTime)
+TBOOL ACameraShake::Update(TFLOAT a_fDeltaTime)
 {
     m_fTime += a_fDeltaTime;
     if (m_fTime > m_fDuration)
@@ -185,7 +185,7 @@ void ACamera::UpdateShake()
         TFLOAT fTotal = 0.0f;
         TVector4 vCamera = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         for (TINT i = 0; i < m_iNumShakes; i++) {
-            TUnk7F028E10 *pShake = &m_aShakes[i];
+            ACameraShake *pShake = &m_aShakes[i];
             vDelta = pShake->m_vPosition;
             vDelta.x = vDelta.x - vCamera.x;
             vDelta.y = vDelta.y - vCamera.y;

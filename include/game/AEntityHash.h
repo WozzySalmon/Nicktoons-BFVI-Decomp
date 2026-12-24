@@ -29,24 +29,24 @@ public:
 };
 
 // All but one.
-class TUnk7F0C7298 : public AEntityHashFilter {
+class AAllButOneFilter : public AEntityHashFilter {
 public:
-    TUnk7F0C7298(ABaseEntity *a_pIgnore) TSTRIPPED;
+    AAllButOneFilter(ABaseEntity *a_pIgnore) TSTRIPPED;
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
 
     ABaseEntity *m_pIgnore; // 0x4
 };
 
-inline TUnk7F0C7298::TUnk7F0C7298(ABaseEntity *a_pIgnore) : m_pIgnore(a_pIgnore) {}
+inline AAllButOneFilter::AAllButOneFilter(ABaseEntity *a_pIgnore) : m_pIgnore(a_pIgnore) {}
 
 // The ones with a model (flag 0x40000).
-class TUnk7F0C726C : public AEntityHashFilter {
+class AHasModelFilter : public AEntityHashFilter {
 public:
-    TUnk7F0C726C() TSTRIPPED;
+    AHasModelFilter() TSTRIPPED;
     virtual TBOOL Accept(ABaseEntity *a_pEntity);
 };
 
-inline TUnk7F0C726C::TUnk7F0C726C() {}
+inline AHasModelFilter::AHasModelFilter() {}
 
 struct AEntityHashBucket;
 

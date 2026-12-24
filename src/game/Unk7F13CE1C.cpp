@@ -7,12 +7,12 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 TClass *APickupParrotFeather::GetClass() const { return &ms_oClass; }
 

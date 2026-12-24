@@ -120,10 +120,10 @@ public:
 inline AKeyLibLoaderJob::AKeyLibLoaderJob() {}
 
 // Loads a library of textures into a memory block (0xC0 bytes).
-class TUnk7F005FCC : public AMainThreadJob {
+class AMatLibBlockLoaderJob : public AMainThreadJob {
 public:
-    TUnk7F005FCC();
-    virtual ~TUnk7F005FCC();
+    AMatLibBlockLoaderJob();
+    virtual ~AMatLibBlockLoaderJob();
     virtual TINT GetType() { return TYPE_Unk7; }
     virtual void BeginJob();
     virtual TBOOL RunJob();

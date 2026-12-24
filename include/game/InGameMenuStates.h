@@ -3,8 +3,8 @@
 
 #include "game/ABaseMenuState.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F06F378.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIFadeAnimation.h"
+#include "game/AGUIText.h"
 #include "game/T2GUIRectangle.h"
 #include "toshi/T2Array.h"
 
@@ -48,9 +48,9 @@ public:
     T2GUIElement m_oLeft;                   // 0x15F4: the pictures' two columns
     T2GUIElement m_oRight;                  // 0x1648
     T2Array<T2GUIRectangle, MAX_FINDS> m_aFinds; // 0x169C
-    TUnk7F06F378 m_oFade;                   // 0x1B4C: of the pictures and the text
-    TUnk7F06F378 m_oUnk1BC4;                // 0x1BC4
-    TUnk7F071B74 m_oHint;                   // 0x1C3C: what to do
+    AGUIFadeAnimation m_oFade;                   // 0x1B4C: of the pictures and the text
+    AGUIFadeAnimation m_oUnk1BC4;                // 0x1BC4
+    AGUIText m_oHint;                   // 0x1C3C: what to do
 };
 
 // Asks before leaving the game for the main menu. Code in game/Unk7F04F94C.cpp.

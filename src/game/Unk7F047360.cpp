@@ -7,10 +7,10 @@
 #include "game/SaveLoadSKU.h"
 #include "game/SoundFunctions.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F06E174.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGUIMenuEntry.h"
+#include "game/ASaveFile.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
@@ -114,7 +114,7 @@ void AAudioSettingsMenuState::OnInsertion()
 void AAudioSettingsMenuState::OnRemoval()
 {
     if (GetMenuID() == 7) {
-        TUnk801350BC *pAudio = TUnk801350BC::ms_pSingleton;
+        AMusicManager *pAudio = AMusicManager::ms_pSingleton;
         if (!pAudio->IsPaused())
             pAudio->QueuePause(1, 1.0f, 0);
     }
@@ -144,7 +144,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         SetSpeakerMode(iMode);
 
     TINT iSubtitles = m_pSubtitlesItem->m_oValues.GetChosen();
-    TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+    AGameSettings &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
     if (rSettings.m_uiUnkF != iSubtitles)
         rSettings.SetSubtitles(iSubtitles);
 
@@ -162,7 +162,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (GetMenuID() == 7) {
         TINT iMarked = m_oUnk2C.GetCurrent();
-        TUnk801350BC *pAudio = TUnk801350BC::ms_pSingleton;
+        AMusicManager *pAudio = AMusicManager::ms_pSingleton;
         if (m_iMarked != iMarked) {
             m_iMarked = iMarked;
             if (iMarked == 2) {

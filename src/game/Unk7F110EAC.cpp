@@ -10,7 +10,7 @@
 #include "game/APlayerSchedule.h"
 #include "game/AProjectileManager.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
 extern const TFLOAT g_fNearGround __asm__("lbl_80136BB0");
@@ -25,7 +25,7 @@ ADanny::~ADanny() {}
 void ADanny::Create()
 {
     APlayerEntity::Create();
-    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    APlayerManager::ms_pSingleton->AddCharacter(this);
     AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_EctoBolt, 20);
     m_iBoltNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
 }

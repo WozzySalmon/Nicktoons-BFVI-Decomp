@@ -1,9 +1,9 @@
 #ifndef GAME_AAUTOSAVEMANAGER_H
 #define GAME_AAUTOSAVEMANAGER_H
 
-#include "game/TUnk7F06F378.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGUIFadeAnimation.h"
+#include "game/AGUIText.h"
+#include "game/ASaveFile.h"
 #include "toshi/TSingleton.h"
 
 class SaveLoadSKU;
@@ -44,7 +44,7 @@ public:
     void UpdateTextPosition();
     // Starts an autosave.
     void Save();
-    void GetFade(TINT a_iIconState, TUnk7F0676F4 &a_rParams);
+    void GetFade(TINT a_iIconState, AAnimatedValueSettings &a_rParams);
     void StartFade(TINT a_iIconState);
     void UpdateFade(TFLOAT a_fDeltaTime);
 
@@ -55,10 +55,10 @@ public:
     TINT m_eState;                 // 0x4
     TINT m_iIconState;             // 0x8
     TBOOL m_bEnabled;              // 0xC
-    TUnk7F0A7C28Record m_oBackup;  // 0x10
+    ASaveSlot m_oBackup;  // 0x10
     SaveLoadSKU *m_pAutosaveState; // 0x16C
-    TUnk7F071B74 m_oText;          // 0x170
-    TUnk7F06F378 m_oFade;          // 0x2E4
+    AGUIText m_oText;          // 0x170
+    AGUIFadeAnimation m_oFade;          // 0x2E4
     TINT m_iUnk35C;                // 0x35C: 1 or 2 when the memory card was changed
 };
 

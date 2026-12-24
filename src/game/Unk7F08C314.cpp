@@ -19,11 +19,11 @@
 #include "game/ASkinShader.h"
 #include "game/AWorldMeshHAL.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
+#include "game/APlayer.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
 extern TINT lbl_80135304 __asm__("lbl_80135304");
@@ -195,7 +195,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
     m_iPreviousGroup = -1;
     m_iCurrentGroup = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_iUnkD4;
     TTRB *pCollisionTRB = TNULL;
-    TUnk7F086C1C *pGame = TUnk7F086C1C::ms_pSingleton;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     if (pGame->IsInBaseCamp() == TTRUE) {
         if (!pGame->IsLevelDone(TString8("A2L2")) && pGame->IsLevelDone(TString8("A2L1")) == TTRUE)
             m_iCurrentGroup = 1;
@@ -238,7 +238,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(pKeylibJob);
 
     if (*m_pVIS->m_szMatLib != '\0') {
-        TUnk7F005FCC *pMatlibJob = GetFreeMatlibLoaderJob();
+        AMatLibBlockLoaderJob *pMatlibJob = GetFreeMatlibLoaderJob();
         ATerrainLODBlock *pBlock = m_pVIS->m_pPersistantBlock;
         m_pVIS->m_pMatLibTRB = new (pBlock->GetMemBlock()) TTRB();
         pBlock->SetupTRB(m_pVIS->m_pMatLibTRB, &pBlock->m_oContext);
@@ -297,14 +297,14 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
     if (!HasModel(a_pModel->m_oModel) || !IsModelCreated(a_pModel->m_oModel.GetModel()))
         a_pModel->m_oModel.Create(a_szFileName);
 
-    TUnk7F17BC10 *pSceneObject = a_pModel->m_oModel.CreateSceneObject("terrain");
+    TModelSceneObject *pSceneObject = a_pModel->m_oModel.CreateSceneObject("terrain");
     TVector3 vUnk1(1.0f, 0.0f, 0.0f);
     TVector3 vUnk2(256.0f, -20.0f, 256.0f);
     a_pModel->m_pSceneObject = pSceneObject;
     pSceneObject->m_TransformObject.SetTranslate(TVector3::VEC_ZERO);
     pSceneObject->SetOpacity(1.0f);
     pSceneObject->SetFadeDistances(10000000.0f, 10000001.0f);
-    pSceneObject->m_eFlags |= TUnk7F17BC10::FLAGS_SKELETON_UPDATE;
+    pSceneObject->m_eFlags |= TModelSceneObject::FLAGS_SKELETON_UPDATE;
 
     TModel *pModel = pSceneObject->m_pModelInstance->m_pModel;
     if (pModel->m_iNumCollisionMeshes > 0) {
@@ -434,8 +434,8 @@ void ATerrainInterface::Update(TFLOAT a_fDeltaTime)
 
     if (m_iCurrentGroup >= 0 && m_iPreviousGroup != m_iCurrentGroup) {
         // Going back and forth between two groups doesn't load them each time.
-        if (m_iGroupBefore == m_iCurrentGroup && m_fTimeBack < 0.5f && IsCreated(TUnk7F086C1C::ms_pSingleton) &&
-            !TUnk7F086C1C::ms_pSingleton->Unk7F089F78()) {
+        if (m_iGroupBefore == m_iCurrentGroup && m_fTimeBack < 0.5f && IsCreated(AGameEventManager::ms_pSingleton) &&
+            !AGameEventManager::ms_pSingleton->Unk7F089F78()) {
             m_fTimeBack += a_fDeltaTime;
         } else {
             m_fTimeBack = 0.0f;
@@ -647,9 +647,9 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
     }
     case ATerrainInterface::POSITION_Player: {
         a_rfDistance = 12.0f;
-        TINT iPlayer = TUnk8013558C::ms_pSingleton->m_iUnk50;
-        if (TUnk8013558C::ms_pSingleton->GetPlayerAt(iPlayer) && TUnk8013558C::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer) {
-            APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer;
+        TINT iPlayer = APlayerManager::ms_pSingleton->m_iUnk50;
+        if (APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer) && APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer) {
+            APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer;
             if (pPlayer->m_bInDeathZone) {
                 a_rvPosition = pPlayer->m_vRespawnPoint;
                 a_rvPosition.y -= 0.2f;
@@ -663,7 +663,7 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
     }
     case ATerrainInterface::POSITION_Start: {
         a_rfDistance = 20.0f;
-        const TVector4 &rcStart = TUnk7F086C1C::ms_pSingleton->GetStartPosition();
+        const TVector4 &rcStart = AGameEventManager::ms_pSingleton->GetStartPosition();
         a_rvPosition = rcStart + TVector4::VEC_NEGY * 2.0f;
         return TTRUE;
     }
@@ -688,7 +688,7 @@ void ATerrainInterface::DestroyModelData(ATerrainSection *a_pModel)
 void ATerrainSection::Render()
 {
     if (m_bCreated) {
-        m_pSceneObject->m_eFlags |= TUnk7F17BC10::FLAGS_SKELETON_UPDATE;
+        m_pSceneObject->m_eFlags |= TModelSceneObject::FLAGS_SKELETON_UPDATE;
         m_pSceneObject->RenderIfVisible();
     }
 }

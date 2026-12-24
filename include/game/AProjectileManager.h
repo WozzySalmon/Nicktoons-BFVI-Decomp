@@ -11,7 +11,7 @@ class ATRBLoaderJob;
 // The projectile types, named after the classes AProjectileManager makes for
 // them.
 enum PROJECTILETYPE {
-    PROJECTILETYPE_Unk7F168020,
+    PROJECTILETYPE_SandGruntBall,
     PROJECTILETYPE_CoconutNuke,
     PROJECTILETYPE_EctoBolt,
     PROJECTILETYPE_CrustyBoomerang,
@@ -29,7 +29,7 @@ enum PROJECTILETYPE {
     PROJECTILETYPE_TurretCrystal,
     PROJECTILETYPE_GenOoze,
     PROJECTILETYPE_SavageCabbage,
-    PROJECTILETYPE_Unk7F167CB0,
+    PROJECTILETYPE_SandGruntBall2,
     PROJECTILETYPE_OozeGroundEruption,
     PROJECTILETYPE_VegieBruteSeedPod,
     PROJECTILETYPE_VortexOozeBall,

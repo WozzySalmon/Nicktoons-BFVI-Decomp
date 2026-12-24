@@ -20,7 +20,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
@@ -191,7 +191,7 @@ void APropTurret::UpdateState(TFLOAT a_fDeltaTime)
 
 TBOOL APropTurret::FindTarget()
 {
-    m_pTarget = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetPosition(), TTRUE);
+    m_pTarget = APlayerManager::ms_pSingleton->GetClosestCharacter(GetPosition(), TTRUE);
     if (!m_pTarget)
         return TFALSE;
     if (TVector4::DistanceSq(m_pTarget->GetPosition(), GetPosition()) > m_fVisualRange * m_fVisualRange) {

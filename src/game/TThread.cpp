@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TThread.h"
-#include "game/TUnk7F2AF838.h"
+#include "game/TResetThread.h"
 
 // The Nintendo SDK functions (main.dol) keep their address names.
 struct OSAlarm;
@@ -145,7 +145,7 @@ TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
 // Stands in for a function the linker removed. Only TThread's vtable is left of
 // it, which the compiler writes where a thread is copied (or made and used
 // before the class derived from it sets its own). The real one is unknown.
-static TSTRIPPED TThread *TThread_Stripped(void *a_pPtr, const TUnk7F2AF838 &a_rcThread) { return new (a_pPtr) TUnk7F2AF838(a_rcThread); }
+static TSTRIPPED TThread *TThread_Stripped(void *a_pPtr, const TResetThread &a_rcThread) { return new (a_pPtr) TResetThread(a_rcThread); }
 
 TThreadManager *TThreadManager::ms_pSingleton;
 TThreadManager g_oThreadManager __asm__("lbl_800D00C0");

@@ -5,8 +5,8 @@
 #include "game/ABaseEntity.h"
 #include "game/ACamera.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F009968.h"
-#include "game/TUnk7F0683D0.h"
+#include "game/AInputButtons.h"
+#include "game/AGUIButton.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
 
@@ -46,7 +46,7 @@ public:
         NUM_BUTTONS
     };
 
-    typedef TUnk7F0683D0 Button;
+    typedef AGUIButton Button;
 
     // A pointer button: held, and for how long.
     struct PointerButton {
@@ -140,8 +140,8 @@ public:
     T2DynamicVector<HiddenEntity> m_oHiddenEntities;          // 0xC4
     TBOOL m_bUnkDC;                                           // 0xDC: cleared by the build buttons
     TBOOL m_bQuit;                                            // 0xE0
-    TUnk7F009968 *m_pMouseButtons;                            // 0xE4
-    TUnk7F009968 *m_pKeys;                                    // 0xE8
+    AInputButtons *m_pMouseButtons;                            // 0xE4
+    AInputButtons *m_pKeys;                                    // 0xE8
     TINT m_iOldCameraIndex;                                   // 0xEC
 };
 

@@ -14,7 +14,7 @@ class AWorldMaterial;
 class TMaterialLibrary;
 class TModel;
 class TShader;
-class TUnk7F18585C;
+class TTextureResourceHAL;
 struct AWorldTreeNode;
 struct AWorldCell;
 struct TModelLOD;

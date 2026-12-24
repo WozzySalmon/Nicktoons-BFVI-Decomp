@@ -2,19 +2,19 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F076038.h"
+#include "game/AHealthBar.h"
 
-static TUINT32 s_auiColours[TUnk7F076038::NUM_BARS] __asm__("lbl_80136220");
+static TUINT32 s_auiColours[AHealthBar::NUM_BARS] __asm__("lbl_80136220");
 
-TUnk7F076038::TUnk7F076038() {}
+AHealthBar::AHealthBar() {}
 
-TUnk7F076038::~TUnk7F076038()
+AHealthBar::~AHealthBar()
 {
     for (TINT i = 0; i < NUM_BARS; i++)
         m_aBars[i].RemoveSelf();
 }
 
-void TUnk7F076038::Init()
+void AHealthBar::Init()
 {
     s_auiColours[BAR_Back] = 0xFF0000FF;
     s_auiColours[BAR_Value] = 0x00FF00FF;
@@ -36,12 +36,12 @@ void TUnk7F076038::Init()
     SetUnk50(1);
 }
 
-void TUnk7F076038::SetValue(TINT a_iValue)
+void AHealthBar::SetValue(TINT a_iValue)
 {
     m_iValue = a_iValue;
     TFLOAT fWidth = (TFLOAT)a_iValue / m_iMax * 150.0f;
     TFLOAT fHalfHeight = 7.0f;
-    TUnk7F0701C0 &rBar = m_aBars[BAR_Value];
+    AGUIPolygon &rBar = m_aBars[BAR_Value];
     TVector2 *pPoints = rBar.GetPoints();
     pPoints[0].Set(-fWidth, -fHalfHeight);
     pPoints[1].Set(fWidth, -fHalfHeight);

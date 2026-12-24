@@ -1,27 +1,27 @@
-// Unit 0x7F192BF0-0x7F192FC0: TUnk7F192BF0 (include/toshi/TUnk7F192BF0.h), a
+// Unit 0x7F192BF0-0x7F192FC0: TBufferedReader (include/toshi/TBufferedReader.h), a
 // buffered reader.
 
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
-#include "toshi/TUnk7F192BF0.h"
+#include "toshi/TBufferedReader.h"
 
 // Nintendo's SDK: writes a range out of the data cache.
 extern "C" void fn_80013F34(void *a_pStart, TUINT a_uiSize); // DCStoreRange or DCFlushRange
 
-TUnk7F192BF0::TUnk7F192BF0(TINT a_iSize, TINT a_iAlignment)
+TBufferedReader::TBufferedReader(TINT a_iSize, TINT a_iAlignment)
     : m_pBuffer(TNULL), m_iBufferSize(a_iSize), m_iAlignment(a_iAlignment), m_iBufferPos(0), m_eMode(MODE_CLOSED),
       m_pUserData(TNULL), m_fnWrite(TNULL), m_fnRead(TNULL), m_fnSeek(TNULL)
 {
     m_pBuffer = TMemalign(a_iAlignment, a_iSize, TNULL);
 }
 
-TUnk7F192BF0::~TUnk7F192BF0()
+TBufferedReader::~TBufferedReader()
 {
     TFree(m_pBuffer);
 }
 
-void TUnk7F192BF0::Open(TINT a_eMode, TINT a_iFileSize, void *a_pUserData)
+void TBufferedReader::Open(TINT a_eMode, TINT a_iFileSize, void *a_pUserData)
 {
     m_pUserData = a_pUserData;
     m_eMode = a_eMode;
@@ -31,7 +31,7 @@ void TUnk7F192BF0::Open(TINT a_eMode, TINT a_iFileSize, void *a_pUserData)
     m_iPosition = 0;
 }
 
-void TUnk7F192BF0::Close()
+void TBufferedReader::Close()
 {
     if (m_eMode == MODE_WRITE && m_iBufferPos > 0)
         m_fnWrite(m_pBuffer, m_iBufferPos, m_pUserData);
@@ -39,7 +39,7 @@ void TUnk7F192BF0::Close()
     m_pUserData = TNULL;
 }
 
-TINT TUnk7F192BF0::Read(void *a_pBuffer, TINT a_iSize)
+TINT TBufferedReader::Read(void *a_pBuffer, TINT a_iSize)
 {
     TUINT8 *pDst = (TUINT8 *)a_pBuffer;
     if (Tell() + a_iSize > m_iFileSize)
@@ -85,12 +85,12 @@ TINT TUnk7F192BF0::Read(void *a_pBuffer, TINT a_iSize)
     return a_iSize;
 }
 
-TINT TUnk7F192BF0::Tell()
+TINT TBufferedReader::Tell()
 {
     return m_iPosition;
 }
 
-void TUnk7F192BF0::Seek(TINT a_iOrigin, TINT a_iOffset)
+void TBufferedReader::Seek(TINT a_iOrigin, TINT a_iOffset)
 {
     TINT iBlock = 0;
     TINT iPosition = 0;

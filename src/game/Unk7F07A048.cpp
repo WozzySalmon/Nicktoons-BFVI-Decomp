@@ -1,14 +1,14 @@
-// TUnk7F07A048, a button's picture below an entity.
+// AUsePrompt, a button's picture below an entity.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
 #include "game/ABaseEntity.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F07A048.h"
+#include "game/AUsePrompt.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80135250.h"
+#include "game/AUsePromptManager.h"
 #include "game/T2GUI.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
@@ -18,7 +18,7 @@ extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
 extern TINT lbl_80135228 __asm__("lbl_80135228");
 extern TINT lbl_8013522C __asm__("lbl_8013522C");
 
-TUnk7F07A048::TUnk7F07A048()
+AUsePrompt::AUsePrompt()
     : m_pOwner(TNULL), m_oElement(48, 1.0f)
 {
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oElement);
@@ -27,18 +27,18 @@ TUnk7F07A048::TUnk7F07A048()
     Hide();
 }
 
-TUnk7F07A048::~TUnk7F07A048()
+AUsePrompt::~AUsePrompt()
 {
 }
 
-void TUnk7F07A048::Hide()
+void AUsePrompt::Hide()
 {
     m_oElement.SetAlpha(0.75f);
     m_oElement.SetVisible(TFALSE);
     m_pOwner = TNULL;
 }
 
-void TUnk7F07A048::Update(TFLOAT a_fDeltaTime)
+void AUsePrompt::Update(TFLOAT a_fDeltaTime)
 {
     if (!m_pOwner || (m_pOwner->GetFlags() & 0xE00) != 0x800) {
         m_oElement.Hide();
@@ -79,5 +79,5 @@ void TUnk7F07A048::Update(TFLOAT a_fDeltaTime)
 }
 
 // Left out by the linker; their constants are still there.
-static TSTRIPPED TFLOAT TUnk7F07A048_Stripped(TFLOAT a_fValue) { return (a_fValue + 5.0f) * 0.7f + a_fValue * 20.0f + a_fValue * a_fValue * 1.167f; }
-static TSTRIPPED TFLOAT TUnk7F07A048_Stripped2() { return -1.0f; }
+static TSTRIPPED TFLOAT AUsePrompt_Stripped(TFLOAT a_fValue) { return (a_fValue + 5.0f) * 0.7f + a_fValue * 20.0f + a_fValue * a_fValue * 1.167f; }
+static TSTRIPPED TFLOAT AUsePrompt_Stripped2() { return -1.0f; }

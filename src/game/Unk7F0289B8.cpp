@@ -6,7 +6,7 @@
 #include "game/AWorldMeshHAL.h"
 #include "game/ASkinMeshHAL.h"
 #include "game/AWorldShaderHAL.h"
-#include "game/TUnk7F033410.h"
+#include "game/AWorldLight.h"
 #include "toshi/TModel.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TRenderInterface.h"
@@ -62,11 +62,11 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
         }
         if (pModel->m_uiUnk5C & AModelInstance::FLAG_OwnLight)
             pModel->ApplyOwnLight();
-        else if (TUnk7F033410::ms_pSingleton)
+        else if (AWorldLight::ms_pSingleton)
             pModel->ApplyWorldLight();
         if (pModel->m_uiUnk5C & AModelInstance::FLAG_OwnAmbient)
             pModel->ApplyOwnAmbient();
-        else if (TUnk7F033410::ms_pSingleton)
+        else if (AWorldLight::ms_pSingleton)
             pModel->ApplyWorldAmbient();
         TMaterial *pMaterial = TNULL;
         TBOOL bOtherMaterial = TFALSE;

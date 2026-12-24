@@ -14,7 +14,7 @@ public:
 
     const TCHAR *m_szName;     // 0x0
     TManagedModel *m_pModel;   // 0x4
-    TUnk7F17BC10 *m_pInstance; // 0x8
+    TModelSceneObject *m_pInstance; // 0x8
 };
 
 // The models of a TRB (0x10 bytes).

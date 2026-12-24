@@ -10,11 +10,11 @@
 #include "game/ATextureLibraryManager.h"
 #include "game/AWorldMaterialHAL.h"
 #include "game/AWorldShader.h"
-#include "game/TUnk7F1869B0.h"
+#include "game/TTextureFactoryHAL.h"
 #include "string.h"
 
 extern TBOOL (*lbl_8013570C)(void *a_pFile, TModel *a_pModel) __asm__("lbl_8013570C");
-extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
 
 // The "Materials" symbol of the file being loaded.
 extern AModelFileMaterials lbl_801153C0 __asm__("lbl_801153C0");
@@ -119,7 +119,7 @@ static TMaterial *GetCreatedMaterial(const TString8 &a_rcName)
     return pMaterial;
 }
 
-static TBOOL HasAlpha(TUnk7F18585C *a_pTexture)
+static TBOOL HasAlpha(TTextureResourceHAL *a_pTexture)
 {
     TBOOL bAlpha = TFALSE;
     if (a_pTexture->GetGXFormat() == 5 || a_pTexture->GetGXFormat() == 6 ||
@@ -129,7 +129,7 @@ static TBOOL HasAlpha(TUnk7F18585C *a_pTexture)
     return bAlpha;
 }
 
-static TUnk7F18585C *GetInvalidTexture()
+static TTextureResourceHAL *GetInvalidTexture()
 {
     return lbl_80135748->m_pUnk08;
 }
@@ -147,9 +147,9 @@ static AModelFileMaterial *FindFileMaterial(const TString8 &a_rcName)
     return pFound;
 }
 
-static TUnk7F18585C *GetSecondTexture(TMaterialLibrary *a_pLibrary)
+static TTextureResourceHAL *GetSecondTexture(TMaterialLibrary *a_pLibrary)
 {
-    TUnk7F18585C *pTexture = TNULL;
+    TTextureResourceHAL *pTexture = TNULL;
     const TCHAR *szTexture = a_pLibrary->GetTextureName(1);
     AT2TextureNode *pNode = ATextureLibraryManager::ms_pSingleton->FindTexture(szTexture);
     if (pNode) {
@@ -222,7 +222,7 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
         return;
     }
 
-    TUnk7F18585C *pTexture = TNULL;
+    TTextureResourceHAL *pTexture = TNULL;
     const TCHAR *szTexture = "";
     if (a_rpLibrary)
         szTexture = a_rpLibrary->GetTextureName(0);
@@ -391,7 +391,7 @@ void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
 
 static void SetMaterialTexture(TMaterial *a_pMaterial, const TCHAR *a_szTexture, TINT a_iTexture)
 {
-    TUnk7F18585C *pTexture;
+    TTextureResourceHAL *pTexture;
     AT2TextureNode *pNode = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szTexture);
     if (pNode == TNULL || (pTexture = pNode->m_pTexture) == TNULL) {
         ATextureLibraryManager::ms_pSingleton->Unk7F0317F8();

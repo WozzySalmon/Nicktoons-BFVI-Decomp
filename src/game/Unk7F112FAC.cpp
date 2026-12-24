@@ -13,8 +13,8 @@
 #include "game/AProjectileManager.h"
 #include "game/ATurretBob.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayer.h"
+#include "game/APlayerManager.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
 extern const TFLOAT g_fNearGround __asm__("lbl_80136BB0");
@@ -45,7 +45,7 @@ void ABob::Create()
 {
     AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_Bubble, 20);
     APlayerEntity::Create();
-    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    APlayerManager::ms_pSingleton->AddCharacter(this);
     m_iRightHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
     m_iLeftHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_l_locator");
     m_iBubbleNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");

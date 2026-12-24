@@ -23,13 +23,13 @@
 #include "game/ACollisionModelSet.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AEntityFactory.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/ACameraManager.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
@@ -501,7 +501,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             }
             if (HasPoseFinished()) {
                 if (m_iNumBreaks == 3) {
-                    TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A1L5-003"), 0);
+                    AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L5-003"), 0);
                 } else {
                     m_iPosition = POSITION_Water;
                     SetPosition(m_avPositions[POSITION_Water]);
@@ -529,7 +529,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 SetPosition(vPosition);
             }
             if (HasStateTimedOut())
-                TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A1L5-003"), 0);
+                AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L5-003"), 0);
             break;
         case STATE_StepForward:
             if (HasStateTimedOut()) {
@@ -612,9 +612,9 @@ void AGreatCarapace::ChooseAttack()
 {
     TINT iClosest = 0;
     TFLOAT fClosest = 3.4028235e+38f;
-    if (m_iPlayer == -1 || (m_iPlayer == 1 && TUnk8013558C::ms_pSingleton->m_oUnk04.Size() != 2))
+    if (m_iPlayer == -1 || (m_iPlayer == 1 && APlayerManager::ms_pSingleton->m_oUnk04.Size() != 2))
         m_iPlayer = 0;
-    TUnk7F10E30CEntry *pEntry = TUnk8013558C::ms_pSingleton->GetPlayerAt(m_iPlayer);
+    APlayer *pEntry = APlayerManager::ms_pSingleton->GetPlayerAt(m_iPlayer);
     if (pEntry) {
         APlayerEntity *pPlayer = pEntry->m_pPlayer;
         for (TINT i = 0; i < NUM_ATTACK_POSITIONS; i++) {
@@ -722,7 +722,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
     PlaySoundAtPosition(0x348, vPosition, -1, -1.0f);
     TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
-        m_iPlayer = TUnk8013558C::ms_pSingleton->GetPlayerIndex(pPlayer);
+        m_iPlayer = APlayerManager::ms_pSingleton->GetPlayerIndex(pPlayer);
 }
 
 void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
@@ -739,7 +739,7 @@ void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
             if (!m_bUnk1B4 && m_iNumBreaks != 3) {
                 SetPosition(m_avPositions[POSITION_Far]);
                 SetState(STATE_Idle);
-                TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A1L5-006"), 0);
+                AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L5-006"), 0);
                 m_bUnk1B4 = TTRUE;
             } else if (m_iNumBreaks == 3) {
                 SetState(STATE_Death);
@@ -759,7 +759,7 @@ void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
     }
     TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
-        m_iPlayer = TUnk8013558C::ms_pSingleton->GetPlayerIndex(pPlayer);
+        m_iPlayer = APlayerManager::ms_pSingleton->GetPlayerIndex(pPlayer);
     m_bHasHit = TFALSE;
 }
 

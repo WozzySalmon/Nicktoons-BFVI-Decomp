@@ -5,7 +5,7 @@
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2DList.h"
 #include "toshi/TTRB.h"
-#include "toshi/TUnk7F173460.h"
+#include "toshi/T2GenericDynamicStack.h"
 
 // A texture of a loaded library (0x58 bytes). Code in game/AT2TextureNode.cpp.
 class AT2TextureNode : public T2DList<AT2TextureNode>::Node {
@@ -21,10 +21,10 @@ public:
     void Unload();
     void Print() TSTRIPPED;
 
-    TUnk7F087060 *m_pLoaded;  // 0x8
+    ATextureData *m_pLoaded;  // 0x8
     TCHAR m_szName[0x40];     // 0xC
     TINT m_iUseCount;         // 0x4C
-    TUnk7F18585C *m_pTexture; // 0x50
+    TTextureResourceHAL *m_pTexture; // 0x50
     TBOOL m_bShared;          // 0x54: the texture isn't freed with this
 };
 
@@ -33,7 +33,7 @@ class ATextureLibrary : public T2DList<ATextureLibrary>::Node {
 public:
     ATextureLibrary();
 
-    TUnk7F173460Stack<AT2TextureNode *> m_oTextures; // 0x8
+    T2DynamicStack<AT2TextureNode *> m_oTextures; // 0x8
     void *m_pFile;                                   // 0x2C: its TTRB, or the AMaterialLibrary
     TBOOL m_bShared;                                 // 0x30: a AMaterialLibrary
 };

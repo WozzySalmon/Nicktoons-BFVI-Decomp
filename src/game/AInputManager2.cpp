@@ -2,8 +2,8 @@
 #include <new>
 #include "game/AInputManager2.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/TUnk80196104.h"
+#include "game/ASaveFile.h"
+#include "game/TResetMonitor.h"
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/TKernelInterface.h"
@@ -44,7 +44,7 @@ AInputManager2::AInputManager2() : m_iUnk134(MODE_None), m_oUnk138(), m_pLastCon
     for (TINT i = 0; i < 5; i++) {
         Update(0.1f);
         TThread::Sleep(200);
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
     }
     Update(0.1f);
     GetNumPads();

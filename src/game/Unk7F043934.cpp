@@ -4,12 +4,12 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F06B4D4.h"
+#include "game/AGUIMenu.h"
 #include "game/ABaseMenuState.h"
 #include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
 #include "game/MainMenuStates.h"
-#include "game/TUnk7F043934.h"
+#include "game/ADebugMenuState.h"
 
 class ATestLevelSelectState : public ABaseMenuState {
 public:
@@ -26,15 +26,15 @@ void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
 
 void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 
-TUnk7F043934::TUnk7F043934()
+ADebugMenuState::ADebugMenuState()
 {
 }
 
-TUnk7F043934::~TUnk7F043934()
+ADebugMenuState::~ADebugMenuState()
 {
 }
 
-void TUnk7F043934::OnInsertion()
+void ADebugMenuState::OnInsertion()
 {
     m_oUnk2C.AddButton(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
                           &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
@@ -50,7 +50,7 @@ void TUnk7F043934::OnInsertion()
     PlayMenuMusic();
 }
 
-void TUnk7F043934::OnRemoval()
+void ADebugMenuState::OnRemoval()
 {
     switch (m_iUnk159C) {
     case 1:

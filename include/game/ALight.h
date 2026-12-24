@@ -17,15 +17,15 @@ public:
 };
 
 // The level's lights (0x1E0 bytes; code in game/Unk7F144F04.cpp).
-class TUnk7F144F04 {
+class ALightManager {
 public:
     enum {
         MAX_LIGHTS = 20,
         MAX_NODES = 32
     };
 
-    TUnk7F144F04();
-    ~TUnk7F144F04();
+    ALightManager();
+    ~ALightManager();
 
     void UpdateNextLight(TFLOAT a_fDelta);
     void AddLight(ALight *a_pLight);
@@ -39,7 +39,7 @@ public:
     T2DList<ALightNode> m_oFreeNodes; // 0x1D8
 };
 
-extern TUnk7F144F04 *lbl_801355BC __asm__("lbl_801355BC");
+extern ALightManager *lbl_801355BC __asm__("lbl_801355BC");
 
 // What an entity's model component points at.
 struct TUnkModelComponent {

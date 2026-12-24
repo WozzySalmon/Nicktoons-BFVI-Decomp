@@ -7,7 +7,7 @@
 #include "game/FMODErrors.h"
 #include "game/SoundFunctions.h"
 #include "game/ASubtitleManager.h"
-#include "game/TUnk80135248.h"
+#include "game/AMessageBox.h"
 #include "game/ATerrainInterface.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
@@ -62,7 +62,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
     case STATE_LOADING:
         if (iState == 0) {
             m_iChannel = fn_7F1B649C(GetSpeechChannel(), m_iStream);
-            TUnk7F014BB4 *pData = GetSoundData();
+            ASoundData *pData = GetSoundData();
             fn_7F1AF628(m_iChannel, pData->GetBank(3).m_pSounds[pData->GetSound(m_iSound).m_pSamples[0]].m_iFrequency);
             fn_7F1B0208(m_iChannel, 0xFF);
             fn_7F1AFADC(m_iChannel, 0x80);
@@ -201,7 +201,7 @@ void ASimpleVOManager::UpdateVolume()
 void ASimpleVOManager::Play(TINT a_iSound)
 {
     m_iSound = a_iSound;
-    TUnk7F014BB4 *pData = GetSoundData();
+    ASoundData *pData = GetSoundData();
     ms_pSingleton->PlayStream(pData->GetFirstSample(a_iSound), pData->GetName(a_iSound));
 }
 

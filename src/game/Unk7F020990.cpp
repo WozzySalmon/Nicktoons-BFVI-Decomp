@@ -8,8 +8,8 @@
 #include "toshi/TThread.h"
 #include "game/ASoundFileInfo.h"
 #include "game/ASoundBankFSB.h"
-#include "game/TUnk7F28E5DC.h"
-#include "game/TUnk80196104.h"
+#include "game/TLoadingCallback.h"
+#include "game/TResetMonitor.h"
 
 TINT Unk7F1AD210(TINT a_iFSB) __asm__("fn_7F1AD210");
 
@@ -76,8 +76,8 @@ TINT ASoundBankFile::UnloadSounds()
     TINT iFSB = m_iFSB;
     if (Unk7F1AD210(iFSB) == -2) {
         while (Unk7F1AD210(iFSB) == -2) {
-            TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-            TUnk80196104::GetSingleton()->ExitOnReset(1);
+            TLoadingCallback::ms_pInstance->InvokeCallback();
+            TResetMonitor::GetSingleton()->ExitOnReset(1);
             TThread::Sleep(5);
         }
     }
@@ -91,8 +91,8 @@ void ASoundBankFile::UpdateLoad()
 {
     TINT iStatus = Unk7F1AD210(m_iUnk58);
     if (iStatus == -2) {
-        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TLoadingCallback::ms_pInstance->InvokeCallback();
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         return;
     }
     if (iStatus != 0) {
@@ -169,8 +169,8 @@ TINT ASoundBankStream::UnloadSounds()
     if (iFSB) {
         if (Unk7F1B7900(iFSB) == -2) {
             while (Unk7F1B7900(iFSB) == -2) {
-                TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-                TUnk80196104::GetSingleton()->ExitOnReset(1);
+                TLoadingCallback::ms_pInstance->InvokeCallback();
+                TResetMonitor::GetSingleton()->ExitOnReset(1);
                 TThread::Sleep(5);
             }
         }

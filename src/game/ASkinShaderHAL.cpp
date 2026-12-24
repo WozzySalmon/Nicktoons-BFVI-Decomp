@@ -16,7 +16,7 @@
 #include "game/ASkinMaterialHAL.h"
 #include "game/ASkinMeshHAL.h"
 #include "game/GXDraw.h"
-#include "game/TUnk7F18585C.h"
+#include "game/TTextureResourceHAL.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TRenderPacket.h"
 
@@ -218,7 +218,7 @@ void ASkinMaterialHAL::PreRender()
     TINT iNumTextures = m_iNumTextures;
     if (iNumTextures > 1) {
         for (TINT i = 1; i < iNumTextures; i++) {
-            TUnk7F18585C *pTexture = static_cast<TUnk7F18585C *>(m_pTextures[i]);
+            TTextureResourceHAL *pTexture = static_cast<TTextureResourceHAL *>(m_pTextures[i]);
             if (pTexture && pTexture->IsUnk10())
                 m_iNumTextures = 1;
         }
@@ -227,7 +227,7 @@ void ASkinMaterialHAL::PreRender()
 
     TINT iNumStages = 0;
     for (TINT i = 0; i < iNumTextures; i++) {
-        TUnk7F18585C *pTexture = static_cast<TUnk7F18585C *>(m_pTextures[i]);
+        TTextureResourceHAL *pTexture = static_cast<TTextureResourceHAL *>(m_pTextures[i]);
         if (pTexture) {
             bAlpha |= pTexture->IsUnk40();
             TBOOL bTwoMaps = pTexture->IsUnk10();

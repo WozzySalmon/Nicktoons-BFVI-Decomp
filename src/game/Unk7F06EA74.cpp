@@ -6,21 +6,21 @@
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F06E174.h"
+#include "game/AGUIMenuEntry.h"
 
-TUnk7F06EA74::TUnk7F06EA74(const TWCHAR *a_wszLabel, const TUnk7F071360Style *a_pBarStyle, const TUnk7F06EA74Style *a_pNumberStyle, const TUnk7F06E174Style *a_pStyle)
-    : TUnk7F06E174(a_wszLabel, a_pStyle), m_pBarStyle(a_pBarStyle), m_pNumberStyle(a_pNumberStyle)
+AGUIMenuSlider::AGUIMenuSlider(const TWCHAR *a_wszLabel, const AGUISliderStyle *a_pBarStyle, const AGUIMenuSliderStyle *a_pNumberStyle, const AGUIMenuEntryStyle *a_pStyle)
+    : AGUIMenuEntry(a_wszLabel, a_pStyle), m_pBarStyle(a_pBarStyle), m_pNumberStyle(a_pNumberStyle)
 {
     Init();
 }
 
-TUnk7F06EA74::~TUnk7F06EA74()
+AGUIMenuSlider::~AGUIMenuSlider()
 {
     m_oBar.RemoveSelf();
     m_oNumber.RemoveSelf();
 }
 
-void TUnk7F06EA74::Init()
+void AGUIMenuSlider::Init()
 {
     UpdateNumber();
     m_oNumber.SetAnchors(5, 5);
@@ -35,7 +35,7 @@ void TUnk7F06EA74::Init()
     m_oNumber.AddChildTail(&m_oBar);
 }
 
-void TUnk7F06EA74::UpdateSize()
+void AGUIMenuSlider::UpdateSize()
 {
     TFLOAT fCornerWidth, fCornerHeight;
     GetCornerSize(fCornerWidth, fCornerHeight);
@@ -53,38 +53,38 @@ void TUnk7F06EA74::UpdateSize()
     SetDimensions(fWidth, fHeight);
 }
 
-void TUnk7F06EA74::SetEnabled(TBOOL a_bEnabled)
+void AGUIMenuSlider::SetEnabled(TBOOL a_bEnabled)
 {
     if (a_bEnabled)
         m_oNumber.SetColour(PackColour(m_pStyle->m_afHighlightedColour[0], m_pStyle->m_afHighlightedColour[1], m_pStyle->m_afHighlightedColour[2], 1.0f));
     else
         m_oNumber.SetColour(PackColour(m_pStyle->m_afDisabledColour[0], m_pStyle->m_afDisabledColour[1], m_pStyle->m_afDisabledColour[2], 1.0f));
     m_oBar.SetActive(a_bEnabled);
-    TUnk7F06E174::SetEnabled(a_bEnabled);
+    AGUIMenuEntry::SetEnabled(a_bEnabled);
 }
 
-void TUnk7F06EA74::Select()
+void AGUIMenuSlider::Select()
 {
     m_oNumber.SetColour(PackColour(m_pStyle->m_afSelectedColour[0], m_pStyle->m_afSelectedColour[1], m_pStyle->m_afSelectedColour[2], 1.0f));
     m_oBar.SetActive(TTRUE);
-    TUnk7F06E174::Select();
+    AGUIMenuEntry::Select();
 }
 
-void TUnk7F06EA74::Deselect()
+void AGUIMenuSlider::Deselect()
 {
     if (m_bEnabled == TTRUE)
         m_oNumber.SetColour(PackColour(m_pStyle->m_afHighlightedColour[0], m_pStyle->m_afHighlightedColour[1], m_pStyle->m_afHighlightedColour[2], 1.0f));
     m_oBar.SetActive(TFALSE);
-    TUnk7F06E174::Deselect();
+    AGUIMenuEntry::Deselect();
 }
 
-void TUnk7F06EA74::Tick(TFLOAT a_fDeltaTime)
+void AGUIMenuSlider::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateNumber();
-    TUnk7F06E174::Tick(a_fDeltaTime);
+    AGUIMenuEntry::Tick(a_fDeltaTime);
 }
 
-void TUnk7F06EA74::UpdateNumber()
+void AGUIMenuSlider::UpdateNumber()
 {
     TCHAR szNumber[16];
     TStringManager::String8IntToString(TMath::Round(m_oBar.GetValue() * 10.0f), szNumber, 10);
@@ -94,9 +94,9 @@ void TUnk7F06EA74::UpdateNumber()
     m_oNumber.SetWidth(m_pNumberStyle->m_fWidth);
 }
 
-void TUnk7F06EA74::UpdateScale(TFLOAT a_fDeltaTime)
+void AGUIMenuSlider::UpdateScale(TFLOAT a_fDeltaTime)
 {
-    TUnk7F06E174::UpdateScale(a_fDeltaTime);
+    AGUIMenuEntry::UpdateScale(a_fDeltaTime);
     SetElementScale(&m_oNumber, 1.0f, m_oScale.GetValue());
     // The bar is in the number's element: it keeps its size.
     SetElementScale(&m_oBar, 1.0f, 1.0f / m_oScale.GetValue());

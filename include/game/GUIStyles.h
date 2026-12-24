@@ -7,7 +7,7 @@
 // (AGUIManagerData).
 
 // How a text looks.
-struct TUnk7F071B74Style {
+struct AGUITextStyle {
     TINT m_iFont;         // 0x0: of AFontManager::GetFont
     TFLOAT m_afColour[3]; // 0x4
     TFLOAT m_fWidth;      // 0x10: a part of the screen's, or -1 for what the text needs
@@ -15,7 +15,7 @@ struct TUnk7F071B74Style {
 };
 
 // How the text of a button looks (0x3C bytes).
-struct TUnk7F0683D0Style {
+struct AGUIButtonStyle {
     TINT m_iFont;                    // 0x0: of AFontManager::GetFont
     TFLOAT m_afHighlightedColour[3]; // 0x4
     TFLOAT m_afPressedColour[3];     // 0x10
@@ -26,7 +26,7 @@ struct TUnk7F0683D0Style {
 };
 
 // How a framed box looks (0x78 bytes).
-struct TUnk7F07347CStyle {
+struct AGUIFrameStyle {
     const TCHAR *m_aszSections[8];      // 0x0: the four sides and the four corners
     const TCHAR *m_aszSmallSections[4]; // 0x20: the sides of a box that isn't wide
     TINT m_aiAnchors[8];                // 0x30
@@ -38,7 +38,7 @@ struct TUnk7F07347CStyle {
 };
 
 // How the values one of which is chosen look (0x60 bytes).
-struct TUnk7F06A4D8Style {
+struct AGUIValueListStyle {
     TINT m_iFont;                          // 0x0: of AFontManager::GetFont
     TFLOAT m_afHighlightedColour[3];       // 0x4: a value while the entry is selected,
     TFLOAT m_afColour[3];                  // 0x10: and while it isn't
@@ -54,7 +54,7 @@ struct TUnk7F06A4D8Style {
 };
 
 // How an entry of a menu with a label looks (0x38 bytes).
-struct TUnk7F06E174Style {
+struct AGUIMenuEntryStyle {
     TINT m_iFont;                    // 0x0
     TFLOAT m_afHighlightedColour[3]; // 0x4
     TFLOAT m_afDisabledColour[3];    // 0x10
@@ -66,7 +66,7 @@ struct TUnk7F06E174Style {
 };
 
 // How a bar with a knob looks (0x14 bytes).
-struct TUnk7F071360Style {
+struct AGUISliderStyle {
     const TCHAR *m_szLeft;   // 0x0: its pictures
     const TCHAR *m_szMiddle; // 0x4
     const TCHAR *m_szRight;  // 0x8
@@ -75,13 +75,13 @@ struct TUnk7F071360Style {
 };
 
 // How the number next to it looks (8 bytes).
-struct TUnk7F06EA74Style {
+struct AGUIMenuSliderStyle {
     TINT m_iFont;    // 0x0
     TFLOAT m_fWidth; // 0x4
 };
 
 // How the elements of a menu are placed (0x10 bytes).
-struct TUnk7F06B4D4Style {
+struct AGUIMenuStyle {
     TFLOAT m_fTop;    // 0x0: above the first,
     TFLOAT m_fBottom; // 0x4: below the last,
     TFLOAT m_fGap;    // 0x8: and between them

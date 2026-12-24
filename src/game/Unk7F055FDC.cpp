@@ -6,14 +6,14 @@
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AConfirmCreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmCreateSaveGameMenuState::CreateTObject() { return (TObject *)new AConfirmCreateSaveGameMenuState(); }
@@ -65,7 +65,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
         } else {
             g_oTheApp.SetSlot(0);
             g_oTheApp.m_pUnk2C->Reset();
-            TUnk7F0A7D38 *pData = g_oTheApp.m_pUnk28->m_pUnkC;
+            ASaveFileData *pData = g_oTheApp.m_pUnk28->m_pUnkC;
             pData->GetSlot(0).m_oUnk4.Reset();
             pData->GetSlot(0).m_iUnk0 = iChoice;
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
@@ -90,7 +90,7 @@ void AConfirmCreateSaveGameMenuState::FreeSaveFile()
     m_pFile = TNULL;
 }
 
-void AConfirmCreateSaveGameMenuState::SetFile(TUnk7F0A7C60 *a_pFile)
+void AConfirmCreateSaveGameMenuState::SetFile(ASaveFile *a_pFile)
 {
     m_pFile = a_pFile;
 }

@@ -1,4 +1,4 @@
-// Unit 0x7F0AAF6C-0x7F0AB6AC: TUnk7F0AAF6C, the memory-card job that
+// Unit 0x7F0AAF6C-0x7F0AB6AC: GCFormatCardState, the memory-card job that
 // formats the card (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
@@ -9,7 +9,7 @@
 #include "toshi/TMemory.h"
 
 
-TUnk7F0AAF6C::TUnk7F0AAF6C(TINT a_iUnk1, TBOOL a_bMessage)
+GCFormatCardState::GCFormatCardState(TINT a_iUnk1, TBOOL a_bMessage)
 {
     m_iUnk1358 = a_iUnk1;
     m_bMessage = a_bMessage;
@@ -17,11 +17,11 @@ TUnk7F0AAF6C::TUnk7F0AAF6C(TINT a_iUnk1, TBOOL a_bMessage)
     SetStep(1);
 }
 
-TUnk7F0AAF6C::~TUnk7F0AAF6C()
+GCFormatCardState::~GCFormatCardState()
 {
 }
 
-void TUnk7F0AAF6C::Cancel()
+void GCFormatCardState::Cancel()
 {
     if (m_iStep == 3) {
         while (m_iStep != 5)
@@ -29,7 +29,7 @@ void TUnk7F0AAF6C::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F0AAF6C::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -48,12 +48,12 @@ GCSaveLoadState *TUnk7F0AAF6C::Run(TFLOAT a_fDeltaTime)
             delete this;
             if (m_bMessage) {
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new TUnk7F0AA8D4(0x1CF);
+                return new GCMessageState(0x1CF);
             }
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F0A9044();
+            return new GCCheckCardState();
         case 3:
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1) {
                 m_pSKU->m_iResult = -6;
@@ -71,7 +71,7 @@ GCSaveLoadState *TUnk7F0AAF6C::Run(TFLOAT a_fDeltaTime)
         switch (m_iChoice) {
         case 2:
             delete this;
-            return new TUnk7F0A9044();
+            return new GCCheckCardState();
         case 1:
             SetStep(3);
             break;
@@ -100,7 +100,7 @@ GCSaveLoadState *TUnk7F0AAF6C::Run(TFLOAT a_fDeltaTime)
             case SaveLoadSKU::MODE_Unk6:
             case SaveLoadSKU::MODE_Autosave:
                 delete this;
-                return new TUnk7F0AC32C(1);
+                return new GCSaveFileState(1);
             default:
                 m_pSKU->m_iResult = 1;
                 delete this;
@@ -110,10 +110,10 @@ GCSaveLoadState *TUnk7F0AAF6C::Run(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -1;
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1 || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk9) {
                 delete this;
-                return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 1);
+                return new GCQuestionState(0x1EE, 0, 0, 0, 1);
             }
             delete this;
-            return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 0);
+            return new GCQuestionState(0x1EE, 0, 0, 0, 0);
         default:
             SetStep(4);
             break;
@@ -128,21 +128,21 @@ GCSaveLoadState *TUnk7F0AAF6C::Run(TFLOAT a_fDeltaTime)
                 m_pSKU->m_iResult = -1;
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new TUnk7F0AA8D4(0x1CF);
+                return new GCMessageState(0x1CF);
             }
             m_pSKU->m_iResult = -6;
             delete this;
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F0A9044();
+            return new GCCheckCardState();
         }
         break;
     }
     return this;
 }
 
-void TUnk7F0AAF6C::SetStep(TINT a_iStep)
+void GCFormatCardState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {

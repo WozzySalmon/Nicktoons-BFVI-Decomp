@@ -1,4 +1,4 @@
-// Unit 0x7F0AF39C-0x7F0B070C: TUnk7F0AF39C, the bonus game.
+// Unit 0x7F0AF39C-0x7F0B070C: ABonusGame, the bonus game.
 #include <new>
 #include "game/AApplication.h"
 #include "game/AAssetStreaming.h"
@@ -15,17 +15,17 @@
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk7F05023C.h"
+#include "game/AMenuBackground.h"
 #include "game/AFontManager.h"
-#include "game/TUnk7F077878.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F090D4C.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/APlayerHud.h"
+#include "game/AGameEventManager.h"
+#include "game/ACharacterEffects.h"
+#include "game/ASaveFile.h"
+#include "game/ABonusGame.h"
 #include "game/AEntityFactory.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 #include "toshi/TMath.h"
 #include "toshi/TString16.h"
@@ -35,13 +35,13 @@
 
 void MovePlayersToEntity(ABaseEntity *a_pEntity);
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F0AF39C *TUnk7F0AF39C::ms_pSingleton = TNULL;
+ABonusGame *ABonusGame::ms_pSingleton = TNULL;
 // Stops the time of a round.
 static TBOOL s_bStopTime __asm__("lbl_80135500") = TFALSE;
 
-TUnk7F0AF39C::TUnk7F0AF39C()
+ABonusGame::ABonusGame()
     : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pMain(TNULL), m_pLevel(TNULL), m_iRound(0), m_iFrames(0), m_bUnk1C(TFALSE), m_bRoundOver(TFALSE),
       m_iPlayer(0), m_fTime(0.0f), m_fTimeLimit(0.0f), m_iUnk4C(0), m_iUnk50(0), m_eState(STATE_None)
 {
@@ -73,9 +73,9 @@ TUnk7F0AF39C::TUnk7F0AF39C()
     m_oText2.Show();
 }
 
-TUnk7F0AF39C::~TUnk7F0AF39C() { Stop(); }
+ABonusGame::~ABonusGame() { Stop(); }
 
-void TUnk7F0AF39C::Load(const TCHAR *a_szPath)
+void ABonusGame::Load(const TCHAR *a_szPath)
 {
     ATRBLoaderJob *pJob = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
     m_pLoadJob = pJob;
@@ -83,11 +83,11 @@ void TUnk7F0AF39C::Load(const TCHAR *a_szPath)
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pLoadJob);
 }
 
-TBOOL TUnk7F0AF39C::IsLoaded()
+TBOOL ABonusGame::IsLoaded()
 {
     if (m_pLoadJob && m_pLoadJob->IsFinished()) {
         m_pTRB = m_pLoadJob->GetTRB();
-        m_pMain = static_cast<TUnk7F0AF39CMain *>(m_pTRB->GetSymbolAddress("Main"));
+        m_pMain = static_cast<ABonusGameData *>(m_pTRB->GetSymbolAddress("Main"));
         if (!m_pMain)
             return TFALSE;
         AAssetStreaming::ms_pSingleton->FreeJob(m_pLoadJob);
@@ -97,7 +97,7 @@ TBOOL TUnk7F0AF39C::IsLoaded()
     return TFALSE;
 }
 
-void TUnk7F0AF39C::SetLevel(TINT a_iLevel)
+void ABonusGame::SetLevel(TINT a_iLevel)
 {
     if (a_iLevel == -1 || m_pMain == TNULL) {
         m_pLevel = TNULL;
@@ -106,12 +106,12 @@ void TUnk7F0AF39C::SetLevel(TINT a_iLevel)
     m_pLevel = &m_pMain->m_aRecords[a_iLevel];
     m_iBonusLevel = lbl_801352C8->m_iLevel - 13;
     if (m_iBonusLevel >= 0) {
-        TUnk7F0A7938 &rBest = g_oTheApp.m_pUnk2C->m_aoUnkE8[m_iBonusLevel];
+        ABonusLevelRecord &rBest = g_oTheApp.m_pUnk2C->m_aoUnkE8[m_iBonusLevel];
         rBest.m_iUnk8 = 1;
     }
 }
 
-void TUnk7F0AF39C::Start(TBOOL a_bFirst)
+void ABonusGame::Start(TBOOL a_bFirst)
 {
     m_oTimer.Init();
     m_oTimes.Init();
@@ -130,7 +130,7 @@ void TUnk7F0AF39C::Start(TBOOL a_bFirst)
     }
     if (m_pLevel && m_pLevel->m_bBonusLevel) {
         lbl_801352C8->ClearSaved();
-        if (a_bFirst == TTRUE && TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1) {
+        if (a_bFirst == TTRUE && APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
             m_iPlayer = 1;
             ChangePlayer();
         }
@@ -151,9 +151,9 @@ void TUnk7F0AF39C::Start(TBOOL a_bFirst)
     }
 }
 
-void TUnk7F0AF39C::AddTime(TFLOAT a_fTime) { m_fTimeLimit += a_fTime; }
+void ABonusGame::AddTime(TFLOAT a_fTime) { m_fTimeLimit += a_fTime; }
 
-void TUnk7F0AF39C::Stop()
+void ABonusGame::Stop()
 {
     m_oTimer.Deinit();
     m_oTimer.RemoveSelf();
@@ -169,7 +169,7 @@ void TUnk7F0AF39C::Stop()
         AVibrationManager::ms_pSingleton->m_iPlayers = 2;
 }
 
-void TUnk7F0AF39C::Update(TFLOAT a_fDeltaTime)
+void ABonusGame::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pLevel == TNULL || m_eState == STATE_None)
         return;
@@ -247,7 +247,7 @@ void TUnk7F0AF39C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0AF39C::EndRound(ABaseEntity *a_pEntity, TINT a_iUnk)
+void ABonusGame::EndRound(ABaseEntity *a_pEntity, TINT a_iUnk)
 {
     m_oTimer.RemoveSelf();
     m_oTimes.RemoveSelf();
@@ -256,14 +256,14 @@ void TUnk7F0AF39C::EndRound(ABaseEntity *a_pEntity, TINT a_iUnk)
     m_eState = STATE_None;
     m_bRoundOver = TTRUE;
     m_aafTimes[m_iPlayer][m_iRound] = m_fTime;
-    if (m_iRound == NUM_ROUNDS - 1 && (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 1 || m_iPlayer == 1))
+    if (m_iRound == NUM_ROUNDS - 1 && (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 1 || m_iPlayer == 1))
         SaveTime();
     PushMenuState(new (g_apPoolBlocks[0]) ABonusLevelSucceedTimeMenuState(m_iRound, m_iPlayer, m_fTime), 0x37);
 }
 
-void TUnk7F0AF39C::Next()
+void ABonusGame::Next()
 {
-    if ((TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 1 || m_iPlayer == 1) && m_bRoundOver) {
+    if ((APlayerManager::ms_pSingleton->m_oUnk04.Size() == 1 || m_iPlayer == 1) && m_bRoundOver) {
         m_bRoundOver = TFALSE;
         m_iRound++;
         ResetPlayers();
@@ -274,11 +274,11 @@ void TUnk7F0AF39C::Next()
             Start(TFALSE);
         } else {
             m_bRoundOver = TTRUE;
-            if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1) {
+            if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
                 PushMenuState(new (g_apPoolBlocks[0]) ABonusLevelResultsMenuState(), 0x37);
             } else {
                 lbl_801352C8->SkipToEndLevel();
-                TUnk7F05023C::ms_pSingleton->Unk7F050D14(0, 1);
+                AMenuBackground::ms_pSingleton->Unk7F050D14(0, 1);
             }
         }
     } else {
@@ -286,9 +286,9 @@ void TUnk7F0AF39C::Next()
     }
 }
 
-void TUnk7F0AF39C::NextPlayer()
+void ABonusGame::NextPlayer()
 {
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1) {
+    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
         TINT iPlayer = 1;
         if (m_iPlayer == 1)
             iPlayer = 0;
@@ -300,7 +300,7 @@ void TUnk7F0AF39C::NextPlayer()
     ResetRound();
 }
 
-void TUnk7F0AF39C::ResetRound()
+void ABonusGame::ResetRound()
 {
     MovePlayersToEntity(lbl_801352C8->GetCurrentEvent()->m_pEntity);
     if (ACameraManager::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
@@ -316,10 +316,10 @@ void TUnk7F0AF39C::ResetRound()
     }
 }
 
-void TUnk7F0AF39C::SaveTime()
+void ABonusGame::SaveTime()
 {
     if (m_iBonusLevel > -1 && m_bRoundOver == TTRUE) {
-        TUnk7F0A7938 &rBest = g_oTheApp.m_pUnk2C->m_aoUnkE8[m_iBonusLevel];
+        ABonusLevelRecord &rBest = g_oTheApp.m_pUnk2C->m_aoUnkE8[m_iBonusLevel];
         // The best time of each round.
         TFLOAT fTotal = 0.0f;
         for (TINT i = 0; i < NUM_ROUNDS; i++) {
@@ -334,13 +334,13 @@ void TUnk7F0AF39C::SaveTime()
         }
         if (rBest.m_fUnk0 > fTotal || rBest.m_fUnk0 < 0.0f)
             rBest.m_fUnk0 = fTotal;
-        TUnk7F0A7C28Record &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
+        ASaveSlot &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
         rSlot.m_iUnk0 = 1;
-        TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(TUnk7F0A7A5C));
+        TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(ASavedGame));
     }
 }
 
-void TUnk7F0AF39C::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeconds)
+void ABonusGame::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeconds)
 {
     TINT iLevel = lbl_801352C8->GetBonusLevel(a_iTrophy);
     TFLOAT fTime = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_aoUnkE8[iLevel].m_fUnk0;
@@ -348,31 +348,31 @@ void TUnk7F0AF39C::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeco
     a_riSeconds = fTime - a_riMinutes * 60.0f;
 }
 
-void TUnk7F0AF39C::PushMenuState(ABaseMenuState *a_pState, TINT a_iValue)
+void ABonusGame::PushMenuState(ABaseMenuState *a_pState, TINT a_iValue)
 {
     g_oTheApp.SetPaused(TTRUE);
     a_pState->Enter(a_iValue);
 }
 
-void TUnk7F0AF39C::ChangePlayer()
+void ABonusGame::ChangePlayer()
 {
-    TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(m_iPlayer);
-    APlayerEntity *pCharacter = TUnk8013558C::ms_pSingleton->GetCharacterAt(0);
+    APlayer *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(m_iPlayer);
+    APlayerEntity *pCharacter = APlayerManager::ms_pSingleton->GetCharacterAt(0);
     pPlayer->SetCharacter(pCharacter);
     pCharacter->SetPlayer(pPlayer, TFALSE);
     if (m_iPlayer == 0)
         AVibrationManager::ms_pSingleton->m_iPlayers = 0;
     else if (m_iPlayer == 1)
         AVibrationManager::ms_pSingleton->m_iPlayers = 1;
-    TUnk7F077878::ms_pSingleton->m_aPanels[m_iPlayer == 0].SetVisible(TFALSE);
-    TUnk7F077878::ms_pSingleton->m_aPanels[m_iPlayer].SetVisible(TTRUE);
+    APlayerHud::ms_pSingleton->m_aPanels[m_iPlayer == 0].SetVisible(TFALSE);
+    APlayerHud::ms_pSingleton->m_aPanels[m_iPlayer].SetVisible(TTRUE);
 }
 
-TFLOAT TUnk7F0AF39C::GetTime(TINT a_iPlayer, TINT a_iRound) { return m_aafTimes[a_iPlayer][a_iRound]; }
+TFLOAT ABonusGame::GetTime(TINT a_iPlayer, TINT a_iRound) { return m_aafTimes[a_iPlayer][a_iRound]; }
 
-TBOOL TUnk7F0AF39C::HasTime(TINT a_iPlayer, TINT a_iRound) { return m_aafTimes[a_iPlayer][a_iRound] != -1.0f; }
+TBOOL ABonusGame::HasTime(TINT a_iPlayer, TINT a_iRound) { return m_aafTimes[a_iPlayer][a_iRound] != -1.0f; }
 
-TBOOL TUnk7F0AF39C::HaveOthersTime(TINT a_iPlayer, TINT a_iRound)
+TBOOL ABonusGame::HaveOthersTime(TINT a_iPlayer, TINT a_iRound)
 {
     for (TINT i = 0; i < NUM_PLAYERS; i++) {
         if (a_iPlayer != i && !HasTime(i, a_iRound))
@@ -381,7 +381,7 @@ TBOOL TUnk7F0AF39C::HaveOthersTime(TINT a_iPlayer, TINT a_iRound)
     return TTRUE;
 }
 
-TINT TUnk7F0AF39C::GetRoundWinner(TINT a_iRound)
+TINT ABonusGame::GetRoundWinner(TINT a_iRound)
 {
     TINT iPlayer;
     if (m_aafTimes[0][a_iRound] == -1.0f)
@@ -396,7 +396,7 @@ TINT TUnk7F0AF39C::GetRoundWinner(TINT a_iRound)
     return iPlayer;
 }
 
-TBOOL TUnk7F0AF39C::GetWinner()
+TBOOL ABonusGame::GetWinner()
 {
     TINT iWon1 = 0;
     TINT iWon2 = 0;
@@ -412,29 +412,29 @@ TBOOL TUnk7F0AF39C::GetWinner()
     return iWon1 < iWon2;
 }
 
-void TUnk7F0AF39C::Restart()
+void ABonusGame::Restart()
 {
     lbl_801352C8->SetCurrentEvent(1);
     Start(TTRUE);
     ResetRound();
 }
 
-static inline TINT GetNumPlayers() { return TUnk8013558C::GetSingleton()->m_oUnk04.Size(); }
+static inline TINT GetNumPlayers() { return APlayerManager::GetSingleton()->m_oUnk04.Size(); }
 
 // The most health a character has.
 static inline TINT GetMaxHealth() { return APlayerEntity::ms_pData->m_iUnk04; }
 
 // Gives a player all of the health.
-static inline void Heal(TUnk7F10E30CEntry *a_pPlayer) { a_pPlayer->AddHealth(GetMaxHealth()); }
+static inline void Heal(APlayer *a_pPlayer) { a_pPlayer->AddHealth(GetMaxHealth()); }
 // Its next pose doesn't fade in.
 static inline void SnapPose(APlayerEntity *a_pCharacter) { a_pCharacter->GetPoseController()->SetNoBlend(TTRUE); }
 
-void TUnk7F0AF39C::ResetPlayers()
+void ABonusGame::ResetPlayers()
 {
     for (TINT i = 0; i < GetNumPlayers(); i++) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::GetSingleton()->GetPlayerAt(i);
+        APlayer *pPlayer = APlayerManager::GetSingleton()->GetPlayerAt(i);
         Heal(pPlayer);
-        TUnk7F090D4C::GetSingleton()->StopEffects(pPlayer->GetCharacter());
+        ACharacterEffects::GetSingleton()->StopEffects(pPlayer->GetCharacter());
         pPlayer->GetCharacter()->StopMoving();
         SnapPose(pPlayer->GetCharacter());
         pPlayer->ResetPickups();
@@ -444,7 +444,7 @@ void TUnk7F0AF39C::ResetPlayers()
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F0AF39C_Stripped()
+static TSTRIPPED TFLOAT ABonusGame_Stripped()
 {
     return -1.0f;
 }

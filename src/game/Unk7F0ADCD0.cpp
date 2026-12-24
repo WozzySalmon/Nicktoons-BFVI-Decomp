@@ -9,13 +9,13 @@
 #include "game/SaveLoadSKU.h"
 #include "game/T2GUIFont.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
-#include "game/TUnk80135248.h"
+#include "game/AMessageBox.h"
 
 // The HUD, as far as it is used here.
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
@@ -160,7 +160,7 @@ void AAutosaveManager::Save()
     if (m_bEnabled && !AMoviePlayer::GetSingleton()->IsMoviePlaying() && m_eState == STATE_Idle) {
         m_eState = STATE_Start;
         StartFade(ICONSTATE_FadeIn);
-        TUnk7F0A7C28Record &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
+        ASaveSlot &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
         TUtil::MemCopy(&m_oBackup, &rSlot, sizeof(m_oBackup));
         rSlot.m_iUnk0 = 1;
         TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(rSlot.m_oUnk4));
@@ -175,7 +175,7 @@ static inline TFLOAT GetAlpha(const T2GUIElement &a_rcElement)
 }
 
 // The fade starts from the text's alpha if the other fade is running.
-void AAutosaveManager::GetFade(TINT a_iIconState, TUnk7F0676F4 &a_rParams)
+void AAutosaveManager::GetFade(TINT a_iIconState, AAnimatedValueSettings &a_rParams)
 {
     switch (a_iIconState) {
     case ICONSTATE_FadeIn:
@@ -209,7 +209,7 @@ void AAutosaveManager::StartFade(TINT a_iIconState)
 {
     if (a_iIconState == ICONSTATE_FadeIn)
         AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
-    TUnk7F0676F4 oParams;
+    AAnimatedValueSettings oParams;
     GetFade(a_iIconState, oParams);
     m_oFade.RemoveElement(&m_oText);
     m_oFade.Start(oParams, &m_oText);

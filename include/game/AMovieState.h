@@ -3,7 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F06FFA8.h"
+#include "game/ALoadingText.h"
 #include "game/T2GUIRectangle.h"
 #include "toshi/T2DynamicVector.h"
 
@@ -50,7 +50,7 @@ public:
     TINT m_iOldMode;               // 0xD4: the control mode before
     AInputHelper m_oInput;         // 0xD8
     TINT m_iOldGroups;             // 0xF8: the GUI's groups before
-    TUnk7F06FFA8 m_oText;          // 0xFC: while it loads
+    ALoadingText m_oText;          // 0xFC: while it loads
     TBOOL m_bAnyButton;            // 0x478: ends it
     TBOOL m_bShowBackground;       // 0x47C
     TBOOL m_iUnk480;               // 0x480: autosaves at the end

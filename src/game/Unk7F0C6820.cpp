@@ -236,14 +236,14 @@ static TFLOAT UnkStripped()
     return -1.0f;
 }
 
-TBOOL TUnk7F0C726C::Accept(ABaseEntity *a_pEntity)
+TBOOL AHasModelFilter::Accept(ABaseEntity *a_pEntity)
 {
     if (a_pEntity->IsFlagged(0x40000))
         return TTRUE;
     return TFALSE;
 }
 
-TBOOL TUnk7F0C7298::Accept(ABaseEntity *a_pEntity)
+TBOOL AAllButOneFilter::Accept(ABaseEntity *a_pEntity)
 {
     return m_pIgnore != a_pEntity;
 }

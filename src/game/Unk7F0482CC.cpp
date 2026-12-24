@@ -2,10 +2,10 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F070B68.h"
+#include "game/AGUIPages.h"
 #include "game/T2GUIFont.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIText.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
@@ -26,11 +26,11 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
 
-    TUnk7F070B68 m_oPages; // 0x15CC
-    TUnk7F071B74 m_oText1; // 0x1938
-    TUnk7F071B74 m_oText2;
-    TUnk7F071B74 m_oText3;
-    TUnk7F071B74 m_oText4;
+    AGUIPages m_oPages; // 0x15CC
+    AGUIText m_oText1; // 0x1938
+    AGUIText m_oText2;
+    AGUIText m_oText3;
+    AGUIText m_oText4;
 };
 
 

@@ -23,25 +23,25 @@
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F06FFA8.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/AMenuBackground.h"
+#include "game/ALoadingText.h"
+#include "game/AGameEventManager.h"
+#include "game/APlayer.h"
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk7F072E50.h"
-#include "game/TUnk8013558C.h"
+#include "game/AMenuVortex.h"
+#include "game/APlayerManager.h"
 #include "game/T2GUI.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/ATerrainInterface.h"
 #include "game/AGameStateController.h"
 #include "toshi/T2GlobalAllocator.h"
 
 void MovePlayersTo(const TVector4 &a_rcPosition);
 
-extern TUnk800AEA30 g_aPoolAllocators[2] __asm__("lbl_800ADA48");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 template <> void T2Vector<TINT, 11>::PushBack(const TINT &a_rItem);
 
@@ -54,27 +54,27 @@ struct ActionName {
 };
 
 extern const ActionName g_aActionNames[] = {
-    { "NOT_SET", TUnk7F086C1C::ACTION_NotSet },
-    { "PLAY_MOVIE", TUnk7F086C1C::ACTION_PlayMovie },
-    { "GREYBOX_FLYTHROUGH", TUnk7F086C1C::ACTION_GreyboxFlythrough },
-    { "LOAD_LEVEL", TUnk7F086C1C::ACTION_LoadLevel },
-    { "END_LEVEL", TUnk7F086C1C::ACTION_EndLevel },
-    { "SPAWN_ENEMIES", TUnk7F086C1C::ACTION_SpawnEnemies },
-    { "PUZZLE_START", TUnk7F086C1C::ACTION_PuzzleStart },
-    { "QUICK_SAVE", TUnk7F086C1C::ACTION_QuickSave },
-    { "HUB_LOAD", TUnk7F086C1C::ACTION_HubLoad },
-    { "POPUP_SCREEN", TUnk7F086C1C::ACTION_PopupScreen },
-    { "PLAY_VO", TUnk7F086C1C::ACTION_PlayVO }
+    { "NOT_SET", AGameEventManager::ACTION_NotSet },
+    { "PLAY_MOVIE", AGameEventManager::ACTION_PlayMovie },
+    { "GREYBOX_FLYTHROUGH", AGameEventManager::ACTION_GreyboxFlythrough },
+    { "LOAD_LEVEL", AGameEventManager::ACTION_LoadLevel },
+    { "END_LEVEL", AGameEventManager::ACTION_EndLevel },
+    { "SPAWN_ENEMIES", AGameEventManager::ACTION_SpawnEnemies },
+    { "PUZZLE_START", AGameEventManager::ACTION_PuzzleStart },
+    { "QUICK_SAVE", AGameEventManager::ACTION_QuickSave },
+    { "HUB_LOAD", AGameEventManager::ACTION_HubLoad },
+    { "POPUP_SCREEN", AGameEventManager::ACTION_PopupScreen },
+    { "PLAY_VO", AGameEventManager::ACTION_PlayVO }
 };
 
 // A removed function.
 static TSTRIPPED const TCHAR *GetActionName(TINT a_iAction) { return g_aActionNames[a_iAction].m_szName; }
 
-inline void TUnk7F086C1C::LevelFlags::Set(TUINT32 a_uiFlags) { m_uiFlags |= a_uiFlags; }
-inline void TUnk7F086C1C::LevelFlags::Clear(TUINT32 a_uiFlags) { m_uiFlags &= ~a_uiFlags; }
-inline TBOOL TUnk7F086C1C::LevelFlags::IsSet(TUINT32 a_uiFlags) const { return (m_uiFlags & a_uiFlags) ? TTRUE : TFALSE; }
+inline void AGameEventManager::LevelFlags::Set(TUINT32 a_uiFlags) { m_uiFlags |= a_uiFlags; }
+inline void AGameEventManager::LevelFlags::Clear(TUINT32 a_uiFlags) { m_uiFlags &= ~a_uiFlags; }
+inline TBOOL AGameEventManager::LevelFlags::IsSet(TUINT32 a_uiFlags) const { return (m_uiFlags & a_uiFlags) ? TTRUE : TFALSE; }
 
-inline void TUnk7F086C1C::DeleteLoadingText()
+inline void AGameEventManager::DeleteLoadingText()
 {
     if (m_pLoadingText) {
         m_pLoadingText->RemoveSelf();
@@ -83,21 +83,21 @@ inline void TUnk7F086C1C::DeleteLoadingText()
     }
 }
 
-TUnk7F086C1C *TUnk7F086C1C::ms_pSingleton = TNULL;
+AGameEventManager *AGameEventManager::ms_pSingleton = TNULL;
 
-void TUnk7F086C1C::SubQuestData::Reset()
+void AGameEventManager::SubQuestData::Reset()
 {
     for (TINT i = 0; i < m_iNumSubQuests; i++)
         m_pSubQuests[i].Reset();
 }
 
-void TUnk7F086C1C::SubQuestData::ClearEntities()
+void AGameEventManager::SubQuestData::ClearEntities()
 {
     for (TINT i = 0; i < m_iNumSubQuests; i++)
         m_pSubQuests[i].ClearEntities();
 }
 
-void TUnk7F086C1C::SubQuest::Reset()
+void AGameEventManager::SubQuest::Reset()
 {
     for (TINT i = 0; i < m_iNumEvents; i++) {
         m_pEvents[i].m_bDone = TFALSE;
@@ -105,13 +105,13 @@ void TUnk7F086C1C::SubQuest::Reset()
     }
 }
 
-void TUnk7F086C1C::SubQuest::ClearEntities()
+void AGameEventManager::SubQuest::ClearEntities()
 {
     for (TINT i = 0; i < m_iNumEvents; i++)
         m_pEvents[i].m_pEntity = TNULL;
 }
 
-TUnk7F086C1C::TUnk7F086C1C()
+AGameEventManager::AGameEventManager()
     : m_pGameData(TNULL), m_pLevelData(TNULL), m_pBonusTRB(TNULL), m_pBonusData(TNULL), m_iLevel(-1), m_bQuiet(TFALSE),
       m_iUnk3E0(0), m_iUnk424(0), m_iUnk428(0), m_iUnk42C(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
 {
@@ -119,7 +119,7 @@ TUnk7F086C1C::TUnk7F086C1C()
     AInputManager2::ms_pSingleton->SetContext(2);
 }
 
-TUnk7F086C1C::~TUnk7F086C1C()
+AGameEventManager::~AGameEventManager()
 {
     Free();
     FreeLevel();
@@ -128,7 +128,7 @@ TUnk7F086C1C::~TUnk7F086C1C()
     DeleteLoadingText();
 }
 
-void TUnk7F086C1C::Update(TFLOAT a_fDeltaTime)
+void AGameEventManager::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk494 != 0)
         return;
@@ -148,7 +148,7 @@ static inline TBOOL LoadTRB(TTRB &a_rTRB, const TCHAR *a_szFileName)
     return a_rTRB.Load(a_szFileName, 0) == TTRB::ERROR_OK;
 }
 
-void TUnk7F086C1C::Load()
+void AGameEventManager::Load()
 {
     if (LoadTRB(m_oGameTRB, "Data/GEMData/LevelData.trb") != TTRUE) {
         delete m_pGameData;
@@ -171,7 +171,7 @@ void TUnk7F086C1C::Load()
     CreateNameTables();
 }
 
-void TUnk7F086C1C::Free()
+void AGameEventManager::Free()
 {
     m_pGameData = TNULL;
     m_oGameTRB.Close();
@@ -194,9 +194,9 @@ static void FreeLevelData(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlign
     g_aPoolAllocators[0].Free(a_pMem);
 }
 
-void TUnk7F086C1C::LoadLevel(const TString8 &a_rcLevel)
+void AGameEventManager::LoadLevel(const TString8 &a_rcLevel)
 {
-    TUnk80196104::ms_pSingleton->ExitOnReset(1);
+    TResetMonitor::ms_pSingleton->ExitOnReset(1);
     FreeLevel();
     m_pSubQuestData->ClearEntities();
 
@@ -209,7 +209,7 @@ void TUnk7F086C1C::LoadLevel(const TString8 &a_rcLevel)
         m_pLevelData = TNULL;
         return;
     }
-    TUnk80196104::ms_pSingleton->ExitOnReset(1);
+    TResetMonitor::ms_pSingleton->ExitOnReset(1);
     m_pLevelData = (LevelData *)m_oLevelTRB.GetSymbolAddress("LevelData");
     m_iLevel = GetLevelIndex(a_rcLevel);
     Level &rLevel = m_pGameData->m_pLevels[m_iLevel];
@@ -217,16 +217,16 @@ void TUnk7F086C1C::LoadLevel(const TString8 &a_rcLevel)
         m_pGameData->m_pLevels[i].m_oFlags.Clear(LevelFlags::FLAG_Finished);
     rLevel.m_oFlags.Set(LevelFlags::FLAG_Current);
     SaveLevel(m_iLevel, TNULL, TTRUE, TFALSE);
-    TUnk80196104::ms_pSingleton->ExitOnReset(1);
+    TResetMonitor::ms_pSingleton->ExitOnReset(1);
 }
 
-void TUnk7F086C1C::FreeLevel()
+void AGameEventManager::FreeLevel()
 {
     m_pLevelData = TNULL;
     m_oLevelTRB.Close();
 }
 
-void TUnk7F086C1C::LeaveLevel()
+void AGameEventManager::LeaveLevel()
 {
     m_oSaved.Clear();
     m_iLevel = -1;
@@ -235,12 +235,12 @@ void TUnk7F086C1C::LeaveLevel()
         m_pGameData->m_pLevels[i].m_oFlags.Clear(LevelFlags::FLAG_Finished);
 }
 
-void TUnk7F086C1C::ClearSaved()
+void AGameEventManager::ClearSaved()
 {
     m_oSaved.Clear();
 }
 
-void TUnk7F086C1C::Reset()
+void AGameEventManager::Reset()
 {
     for (TINT i = 0; i < m_pGameData->m_iNumLevels; i++) {
         m_pGameData->m_pLevels[i].m_oFlags.Clear(LevelFlags::FLAG_Done);
@@ -251,7 +251,7 @@ void TUnk7F086C1C::Reset()
     m_iLevel = -1;
 }
 
-void TUnk7F086C1C::SetEventEntity(const TCHAR *a_szEvent, ABaseEntity *a_pEntity)
+void AGameEventManager::SetEventEntity(const TCHAR *a_szEvent, ABaseEntity *a_pEntity)
 {
     TString8 strName(a_szEvent);
     TINT iId = SplitEventName(strName);
@@ -275,7 +275,7 @@ void TUnk7F086C1C::SetEventEntity(const TCHAR *a_szEvent, ABaseEntity *a_pEntity
 }
 
 // Only a loop is left of what it did (a print?).
-void TUnk7F086C1C::Unk7F088530()
+void AGameEventManager::Unk7F088530()
 {
     const TCHAR *szLevel = GetCurrentLevelName();
     if (IsInBaseCamp() || IsSubQuest(TString8(szLevel)) || !m_pLevelData)
@@ -285,7 +285,7 @@ void TUnk7F086C1C::Unk7F088530()
     }
 }
 
-void TUnk7F086C1C::DoNextEvent()
+void AGameEventManager::DoNextEvent()
 {
     if (m_iLevel > -1 && m_pLevelData->m_iCurrent > -1 && m_pLevelData->m_iCurrent < m_pLevelData->m_iNumEvents - 1) {
         Event *pEvent = &m_pLevelData->m_pEvents[m_pLevelData->m_iCurrent];
@@ -307,7 +307,7 @@ void TUnk7F086C1C::DoNextEvent()
     }
 }
 
-void TUnk7F086C1C::GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet)
+void AGameEventManager::GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet)
 {
     ReplaceBaseCampName(a_rLevel);
     if (lbl_801352EC->IsLoaded() == 0) {
@@ -320,7 +320,7 @@ void TUnk7F086C1C::GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet)
     }
 }
 
-TBOOL TUnk7F086C1C::DoLastEvent()
+TBOOL AGameEventManager::DoLastEvent()
 {
     Event *pEvent = GetCurrentEvent();
     if (pEvent) {
@@ -343,7 +343,7 @@ TBOOL TUnk7F086C1C::DoLastEvent()
     return TFALSE;
 }
 
-void TUnk7F086C1C::StartLevel()
+void AGameEventManager::StartLevel()
 {
     if (m_pLevelData->m_pEvents[1].m_iAction == ACTION_PlayMovie) {
         DoNextEvent();
@@ -354,7 +354,7 @@ void TUnk7F086C1C::StartLevel()
     }
 }
 
-void TUnk7F086C1C::SkipToEvent(TINT a_iAction)
+void AGameEventManager::SkipToEvent(TINT a_iAction)
 {
     if (m_iLevel > -1 && m_pLevelData->m_iCurrent < m_pLevelData->m_iNumEvents - 2) {
         TINT iLast = 0;
@@ -379,7 +379,7 @@ void TUnk7F086C1C::SkipToEvent(TINT a_iAction)
     }
 }
 
-void TUnk7F086C1C::SkipToEndLevel()
+void AGameEventManager::SkipToEndLevel()
 {
     for (TINT i = m_pLevelData->m_iCurrent + 1; i < m_pLevelData->m_iNumEvents; i++) {
         if (m_pLevelData->m_pEvents[i].m_iAction == ACTION_EndLevel) {
@@ -392,13 +392,13 @@ void TUnk7F086C1C::SkipToEndLevel()
     }
 }
 
-void TUnk7F086C1C::SetFinished(LevelFlags &a_rFlags)
+void AGameEventManager::SetFinished(LevelFlags &a_rFlags)
 {
     a_rFlags.Set(LevelFlags::FLAG_Finished | LevelFlags::FLAG_Done);
     a_rFlags.Clear(LevelFlags::FLAG_Current);
 }
 
-void TUnk7F086C1C::OnEventStarted(Event *a_pEvent)
+void AGameEventManager::OnEventStarted(Event *a_pEvent)
 {
     if (a_pEvent->m_pEntity && a_pEvent->m_iAction != ACTION_EndLevel) {
         AEntityIOPacket oPacket(8, TNULL);
@@ -406,7 +406,7 @@ void TUnk7F086C1C::OnEventStarted(Event *a_pEvent)
     }
 }
 
-void TUnk7F086C1C::SetEventDone(Event *a_pEvent)
+void AGameEventManager::SetEventDone(Event *a_pEvent)
 {
     a_pEvent->m_bDone = TTRUE;
     if (a_pEvent->m_pEntity) {
@@ -415,7 +415,7 @@ void TUnk7F086C1C::SetEventDone(Event *a_pEvent)
     }
 }
 
-void TUnk7F086C1C::SetEventNotDone(Event *a_pEvent)
+void AGameEventManager::SetEventNotDone(Event *a_pEvent)
 {
     a_pEvent->m_bDone = TFALSE;
     if (a_pEvent->m_pEntity) {
@@ -424,7 +424,7 @@ void TUnk7F086C1C::SetEventNotDone(Event *a_pEvent)
     }
 }
 
-TINT TUnk7F086C1C::GetEventIndex(TINT a_iId)
+TINT AGameEventManager::GetEventIndex(TINT a_iId)
 {
     if (m_iLevel < 0)
         return -1;
@@ -435,24 +435,24 @@ TINT TUnk7F086C1C::GetEventIndex(TINT a_iId)
     return -1;
 }
 
-const TCHAR *TUnk7F086C1C::GetCurrentLevelName()
+const TCHAR *AGameEventManager::GetCurrentLevelName()
 {
     return m_pGameData->m_pLevels[m_iLevel].m_szName;
 }
 
-const TCHAR *TUnk7F086C1C::GetLevelFile(TINT a_iLevel)
+const TCHAR *AGameEventManager::GetLevelFile(TINT a_iLevel)
 {
     return m_pGameData->m_pLevels[a_iLevel].m_szName;
 }
 
 // Removed functions: only their strings and a number are left.
-static TSTRIPPED TBOOL TUnk7F086C1C_Stripped(const TString8 &a_rcName)
+static TSTRIPPED TBOOL AGameEventManager_Stripped(const TString8 &a_rcName)
 {
     return a_rcName.Find("-") > 0 || a_rcName == "HUB1" || a_rcName == "HUB2" || a_rcName == "HUB3";
 }
-static TSTRIPPED TFLOAT TUnk7F086C1C_Stripped0() { return 0.0f; }
+static TSTRIPPED TFLOAT AGameEventManager_Stripped0() { return 0.0f; }
 
-const TWCHAR *TUnk7F086C1C::GetLevelName(TINT a_iLevel)
+const TWCHAR *AGameEventManager::GetLevelName(TINT a_iLevel)
 {
     switch (a_iLevel) {
     case 0:
@@ -485,14 +485,14 @@ const TWCHAR *TUnk7F086C1C::GetLevelName(TINT a_iLevel)
     return TS16_LITERAL("\000");
 }
 
-TBOOL TUnk7F086C1C::IsSubQuest(const TString8 &a_rcName)
+TBOOL AGameEventManager::IsSubQuest(const TString8 &a_rcName)
 {
     if (!m_pSubQuestData)
         return TFALSE;
     return GetSubQuestIndex(a_rcName) != -1 ? TTRUE : TFALSE;
 }
 
-TBOOL TUnk7F086C1C::DoSubQuestEvent(const TString8 &a_rcSubQuest, TINT a_iEvent)
+TBOOL AGameEventManager::DoSubQuestEvent(const TString8 &a_rcSubQuest, TINT a_iEvent)
 {
     TINT iSubQuest = GetSubQuestIndex(a_rcSubQuest);
     if (iSubQuest != -1) {
@@ -514,7 +514,7 @@ TBOOL TUnk7F086C1C::DoSubQuestEvent(const TString8 &a_rcSubQuest, TINT a_iEvent)
     return TFALSE;
 }
 
-TBOOL TUnk7F086C1C::HasLevelFlags(const TString8 &a_rcLevel, TUINT32 a_uiFlags)
+TBOOL AGameEventManager::HasLevelFlags(const TString8 &a_rcLevel, TUINT32 a_uiFlags)
 {
     TINT iSubQuest = GetSubQuestIndex(a_rcLevel);
     TINT iLevel = GetLevelIndex(a_rcLevel);
@@ -525,7 +525,7 @@ TBOOL TUnk7F086C1C::HasLevelFlags(const TString8 &a_rcLevel, TUINT32 a_uiFlags)
     return TFALSE;
 }
 
-TBOOL TUnk7F086C1C::IsLevelOpen(const TString8 &a_rcLevel)
+TBOOL AGameEventManager::IsLevelOpen(const TString8 &a_rcLevel)
 {
     TINT iSubQuest = GetSubQuestIndex(a_rcLevel);
     Level *pLevel = TNULL;
@@ -542,13 +542,13 @@ TBOOL TUnk7F086C1C::IsLevelOpen(const TString8 &a_rcLevel)
     return TTRUE;
 }
 
-void TUnk7F086C1C::MoveToEntity(ABaseEntity *a_pEntity)
+void AGameEventManager::MoveToEntity(ABaseEntity *a_pEntity)
 {
     if (a_pEntity)
         MoveTo(a_pEntity->GetPosition());
 }
 
-void TUnk7F086C1C::MoveTo(const TVector4 &a_rcPosition)
+void AGameEventManager::MoveTo(const TVector4 &a_rcPosition)
 {
     if (!IsInBaseCamp()) {
         MovePlayersTo(a_rcPosition);
@@ -557,7 +557,7 @@ void TUnk7F086C1C::MoveTo(const TVector4 &a_rcPosition)
     }
 }
 
-TString8 TUnk7F086C1C::FormatEventId(TINT a_iId)
+TString8 AGameEventManager::FormatEventId(TINT a_iId)
 {
     TString8 strId("");
     if (a_iId <= 99)
@@ -570,7 +570,7 @@ TString8 TUnk7F086C1C::FormatEventId(TINT a_iId)
     return strId;
 }
 
-TINT TUnk7F086C1C::SplitEventName(TString8 &a_rName)
+TINT AGameEventManager::SplitEventName(TString8 &a_rName)
 {
     TINT iLength = a_rName.Length();
     TString8 strName(a_rName);
@@ -581,7 +581,7 @@ TINT TUnk7F086C1C::SplitEventName(TString8 &a_rName)
     return strId.ToInt();
 }
 
-TBOOL TUnk7F086C1C::GoToBaseCamp()
+TBOOL AGameEventManager::GoToBaseCamp()
 {
     TString8 strEvent = GetCurrentEventName();
     IsInBaseCamp();
@@ -591,7 +591,7 @@ TBOOL TUnk7F086C1C::GoToBaseCamp()
     return TTRUE;
 }
 
-TBOOL TUnk7F086C1C::DoEvent(const TString8 &a_rcEvent, TBOOL a_bQuiet)
+TBOOL AGameEventManager::DoEvent(const TString8 &a_rcEvent, TBOOL a_bQuiet)
 {
     TString8 strLevel(a_rcEvent);
     TBOOL bStart = TFALSE;
@@ -634,14 +634,14 @@ TBOOL TUnk7F086C1C::DoEvent(const TString8 &a_rcEvent, TBOOL a_bQuiet)
     return bStart;
 }
 
-void TUnk7F086C1C::EndInGame()
+void AGameEventManager::EndInGame()
 {
     ((AInGameState *)AGameStateController::ms_pSingleton->GetCurrentState())->m_bEnd = TTRUE;
     if (AAutosaveManager::ms_pSingleton->m_eState != AAutosaveManager::STATE_Idle)
         AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());
 }
 
-void TUnk7F086C1C::StartEvent(Event *a_pEvent)
+void AGameEventManager::StartEvent(Event *a_pEvent)
 {
     TString8 strArgument(a_pEvent->m_szArgument);
     a_pEvent->m_bDone = TTRUE;
@@ -705,7 +705,7 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
     }
     // It goes on with the next one.
     case ACTION_PlayVO: {
-        TUnk7F014BB4 *pSounds = GetSoundData();
+        ASoundData *pSounds = GetSoundData();
         TINT iSound = pSounds->FindSound(strArgument);
         pSounds->GetCategory(iSound);
         ASimpleVOManager::ms_pSingleton->Play(iSound);
@@ -719,20 +719,20 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
     }
 }
 
-TUnk7F086C1C::Event *TUnk7F086C1C::GetCurrentEvent()
+AGameEventManager::Event *AGameEventManager::GetCurrentEvent()
 {
     if (m_iLevel >= 0)
         return &m_pLevelData->m_pEvents[m_pLevelData->m_iCurrent];
     return TNULL;
 }
 
-void TUnk7F086C1C::SetCurrentEvent(TINT a_iEvent)
+void AGameEventManager::SetCurrentEvent(TINT a_iEvent)
 {
     IsInBonusLevel();
     m_pLevelData->m_iCurrent = a_iEvent;
 }
 
-TString8 TUnk7F086C1C::GetCurrentEventName()
+TString8 AGameEventManager::GetCurrentEventName()
 {
     TString8 strName;
     if (m_iLevel >= 0) {
@@ -746,7 +746,7 @@ TString8 TUnk7F086C1C::GetCurrentEventName()
     return strName;
 }
 
-TBOOL TUnk7F086C1C::IsLastEvent()
+TBOOL AGameEventManager::IsLastEvent()
 {
     if (m_pLevelData) {
         if (m_pLevelData->m_iCurrent == 0 || m_pLevelData->m_iCurrent == 1)
@@ -757,7 +757,7 @@ TBOOL TUnk7F086C1C::IsLastEvent()
     return TFALSE;
 }
 
-TBOOL TUnk7F086C1C::PlayLastMovie()
+TBOOL AGameEventManager::PlayLastMovie()
 {
     if (!IsInBaseCamp() && IsLastEvent()) {
         Event *pEvent = GetCurrentEvent();
@@ -777,7 +777,7 @@ TBOOL TUnk7F086C1C::PlayLastMovie()
     return TFALSE;
 }
 
-TBOOL TUnk7F086C1C::IsInBaseCamp()
+TBOOL AGameEventManager::IsInBaseCamp()
 {
     if (m_pGameData && m_iLevel >= 0 &&
         (TStringManager::String8CompareNoCase(m_pGameData->m_pLevels[m_iLevel].m_szName, "HUB1") == 0 ||
@@ -787,9 +787,9 @@ TBOOL TUnk7F086C1C::IsInBaseCamp()
     return TFALSE;
 }
 
-void TUnk7F086C1C::SetUnk428(TINT a_iUnk) { m_iUnk428 = a_iUnk; }
+void AGameEventManager::SetUnk428(TINT a_iUnk) { m_iUnk428 = a_iUnk; }
 
-TBOOL TUnk7F086C1C::Unk7F089F78()
+TBOOL AGameEventManager::Unk7F089F78()
 {
     TBOOL bUnk = TFALSE;
     if (IsInBaseCamp() == TTRUE || IsInBonusLevel() == TTRUE || m_iLevel == 5)
@@ -797,16 +797,16 @@ TBOOL TUnk7F086C1C::Unk7F089F78()
     return bUnk;
 }
 
-TINT TUnk7F086C1C::GetUnk428() { return m_iUnk428; }
+TINT AGameEventManager::GetUnk428() { return m_iUnk428; }
 
-TBOOL TUnk7F086C1C::IsInSecretBonusLevel()
+TBOOL AGameEventManager::IsInSecretBonusLevel()
 {
     if (!m_pGameData || m_iLevel < 0)
         return TFALSE;
     return TStringManager::String8CompareNoCase(m_pGameData->m_pLevels[m_iLevel].m_szName, "BON9") == 0;
 }
 
-TBOOL TUnk7F086C1C::IsInBonusLevel()
+TBOOL AGameEventManager::IsInBonusLevel()
 {
     if (m_pGameData && m_iLevel >= 0) {
         const TCHAR *szLevel = m_pGameData->m_pLevels[m_iLevel].m_szName;
@@ -820,7 +820,7 @@ TBOOL TUnk7F086C1C::IsInBonusLevel()
     return TFALSE;
 }
 
-TBOOL TUnk7F086C1C::IsBaseCamp(const TCHAR *a_szLevel)
+TBOOL AGameEventManager::IsBaseCamp(const TCHAR *a_szLevel)
 {
     TBOOL bBaseCamp = TFALSE;
     if (TStringManager::String8CompareNoCase(a_szLevel, "HUB1") == 0 || TStringManager::String8CompareNoCase(a_szLevel, "HUB2") == 0 ||
@@ -829,24 +829,24 @@ TBOOL TUnk7F086C1C::IsBaseCamp(const TCHAR *a_szLevel)
     return bBaseCamp;
 }
 
-TBOOL TUnk7F086C1C::IsBaseCamp(TINT a_iLevel)
+TBOOL AGameEventManager::IsBaseCamp(TINT a_iLevel)
 {
     return a_iLevel >= LEVEL_BaseCamp1 && a_iLevel <= LEVEL_BaseCamp3;
 }
 
-void TUnk7F086C1C::Unk7F08A230()
+void AGameEventManager::Unk7F08A230()
 {
     RestoreSaved();
 }
 
-TINT TUnk7F086C1C::GetCurrentLevelNumber()
+TINT AGameEventManager::GetCurrentLevelNumber()
 {
     if (m_iLevel < 0)
         return -1;
     return m_pGameData->m_pLevels[m_iLevel].m_iNumber;
 }
 
-TBOOL TUnk7F086C1C::CanStartEvent(TINT a_iId)
+TBOOL AGameEventManager::CanStartEvent(TINT a_iId)
 {
     if (m_iLevel < 0)
         return TFALSE;
@@ -863,13 +863,13 @@ TBOOL TUnk7F086C1C::CanStartEvent(TINT a_iId)
     return TFALSE;
 }
 
-void TUnk7F086C1C::Unk7F08A2F8()
+void AGameEventManager::Unk7F08A2F8()
 {
     RestoreSaved();
     m_iUnk424 = 0;
 }
 
-void TUnk7F086C1C::ContinueGame()
+void AGameEventManager::ContinueGame()
 {
     m_iUnk424 = 1;
     m_oSaved = *g_oTheApp.m_pUnk2C;
@@ -888,7 +888,7 @@ void TUnk7F086C1C::ContinueGame()
     RestoreSubQuests();
 }
 
-void TUnk7F086C1C::SaveNextLevel()
+void AGameEventManager::SaveNextLevel()
 {
     Event *pEvent = GetCurrentEvent();
     if (pEvent->m_iAction == ACTION_LoadLevel || pEvent->m_iAction == ACTION_EndLevel) {
@@ -904,7 +904,7 @@ void TUnk7F086C1C::SaveNextLevel()
     }
 }
 
-void TUnk7F086C1C::SaveLevel(TINT a_iLevel, TUnk7F0A7A5C *a_pGame, TBOOL a_bEvents, TBOOL a_bAlways)
+void AGameEventManager::SaveLevel(TINT a_iLevel, ASavedGame *a_pGame, TBOOL a_bEvents, TBOOL a_bAlways)
 {
     if (!a_pGame)
         a_pGame = &g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4;
@@ -927,7 +927,7 @@ void TUnk7F086C1C::SaveLevel(TINT a_iLevel, TUnk7F0A7A5C *a_pGame, TBOOL a_bEven
                 APickupManager::ms_pSingleton->SaveDemolitionCounts(a_pGame);
                 m_oSaved = *a_pGame;
                 a_pGame->m_iUnkD4 = 0;
-                TUnk7F0A7A5C *pCurrent = g_oTheApp.m_pUnk2C;
+                ASavedGame *pCurrent = g_oTheApp.m_pUnk2C;
                 pCurrent->m_iUnk4 = 1;
                 pCurrent->m_iUnk0 = a_iLevel;
                 pCurrent->m_iUnkC = 0;
@@ -942,7 +942,7 @@ void TUnk7F086C1C::SaveLevel(TINT a_iLevel, TUnk7F0A7A5C *a_pGame, TBOOL a_bEven
     }
 }
 
-void TUnk7F086C1C::SaveProgress(TUnk7F0A79E0 *a_pGame, TBOOL a_bEvents)
+void AGameEventManager::SaveProgress(AGameProgress *a_pGame, TBOOL a_bEvents)
 {
     for (TINT i = 0; i < m_pGameData->m_iNumLevels; i++) {
         if (m_pGameData->m_pLevels[i].m_oFlags.IsSet(LevelFlags::FLAG_Done))
@@ -961,7 +961,7 @@ void TUnk7F086C1C::SaveProgress(TUnk7F0A79E0 *a_pGame, TBOOL a_bEvents)
     SaveSubQuests(a_pGame);
 }
 
-void TUnk7F086C1C::SaveSubQuests(TUnk7F0A79E0 *a_pGame)
+void AGameEventManager::SaveSubQuests(AGameProgress *a_pGame)
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     if (!a_pGame)
@@ -981,7 +981,7 @@ void TUnk7F086C1C::SaveSubQuests(TUnk7F0A79E0 *a_pGame)
     }
 }
 
-void TUnk7F086C1C::QuickSave()
+void AGameEventManager::QuickSave()
 {
     TINT iEvent = m_pLevelData->m_iCurrent;
     m_oSaved.m_iUnk0 = m_iLevel;
@@ -992,8 +992,8 @@ void TUnk7F086C1C::QuickSave()
     m_oSaved.m_iUnk14 = 0;
     m_oSaved.m_iUnk18 = 0;
     SaveProgress(&m_oSaved, TTRUE);
-    TUnk7F0A7A5C *pGame = g_oTheApp.m_pUnk2C;
-    static_cast<TUnk7F0A79E0 &>(*pGame) = m_oSaved;
+    ASavedGame *pGame = g_oTheApp.m_pUnk2C;
+    static_cast<AGameProgress &>(*pGame) = m_oSaved;
     pGame->m_iUnkD4 = lbl_801352EC->m_iCurrentGroup;
     if (!IsInBonusLevel()) {
         TINT iLosses = lbl_801352E8;
@@ -1004,16 +1004,16 @@ void TUnk7F086C1C::QuickSave()
     AAutosaveManager::ms_pSingleton->Save();
 }
 
-void TUnk7F086C1C::SaveAndAutosave()
+void AGameEventManager::SaveAndAutosave()
 {
     m_oSaved.m_iUnk14 = 0;
     m_oSaved.m_iUnk18 = 0;
     SaveSubQuests(&m_oSaved);
-    static_cast<TUnk7F0A79E0 &>(*g_oTheApp.m_pUnk2C) = m_oSaved;
+    static_cast<AGameProgress &>(*g_oTheApp.m_pUnk2C) = m_oSaved;
     AAutosaveManager::ms_pSingleton->Save();
 }
 
-void TUnk7F086C1C::RestoreSaved()
+void AGameEventManager::RestoreSaved()
 {
     if (m_oSaved.m_iUnk4 > -1 && m_oSaved.m_iUnk0 > -1) {
         for (TINT i = 0; i < m_pLevelData->m_iNumEvents; i++) {
@@ -1042,30 +1042,30 @@ void TUnk7F086C1C::RestoreSaved()
     }
 }
 
-void TUnk7F086C1C::MoveToStart()
+void AGameEventManager::MoveToStart()
 {
-    TUnk8013558C::ms_pSingleton->TeleportToStart();
+    APlayerManager::ms_pSingleton->TeleportToStart();
     if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
         ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
 }
 
-const TVector4 &TUnk7F086C1C::GetStartPosition()
+const TVector4 &AGameEventManager::GetStartPosition()
 {
     if (m_oSaved.m_iUnk4 > -1 && m_oSaved.m_iUnk0 > -1) {
         ABaseEntity *pEntity = m_pLevelData->m_pEvents[m_oSaved.m_iUnk4].m_pEntity;
         if (pEntity)
             return pEntity->GetPosition();
         else
-            return TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->m_vStartPosition;
+            return APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->m_vStartPosition;
     } else {
         if (m_iLevel > -1)
-            return TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->m_vStartPosition;
+            return APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->m_vStartPosition;
         else
-            return TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->GetPosition();
+            return APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_pPlayer->GetPosition();
     }
 }
 
-void TUnk7F086C1C::RestoreSubQuests()
+void AGameEventManager::RestoreSubQuests()
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     if (m_pSubQuestData) {
@@ -1088,7 +1088,7 @@ void TUnk7F086C1C::RestoreSubQuests()
     }
 }
 
-TBOOL TUnk7F086C1C::IsSubQuestDone(const TCHAR *a_szEvent)
+TBOOL AGameEventManager::IsSubQuestDone(const TCHAR *a_szEvent)
 {
     TString8 strName(a_szEvent);
     TINT iId = SplitEventName(strName);
@@ -1105,7 +1105,7 @@ TBOOL TUnk7F086C1C::IsSubQuestDone(const TCHAR *a_szEvent)
 
 static TBOOL CompareNames(void *a_pFirst, void *a_pSecond, TINT a_iSize);
 
-void TUnk7F086C1C::CreateNameTables()
+void AGameEventManager::CreateNameTables()
 {
     TINT iNumLevels = m_pGameData->m_iNumLevels;
     m_oLevelNames.Create(iNumLevels, MAX_NAME, iNumLevels, iNumLevels);
@@ -1131,7 +1131,7 @@ static TBOOL CompareNames(void *a_pFirst, void *a_pSecond, TINT a_iSize)
     return TStringManager::String8Compare((const TCHAR *)a_pFirst, (const TCHAR *)a_pSecond) == 0;
 }
 
-TINT TUnk7F086C1C::GetSubQuestIndex(const TString8 &a_rcName)
+TINT AGameEventManager::GetSubQuestIndex(const TString8 &a_rcName)
 {
     TCHAR szName[MAX_NAME];
     TStringManager::String8Copy(szName, a_rcName, MAX_NAME);
@@ -1141,7 +1141,7 @@ TINT TUnk7F086C1C::GetSubQuestIndex(const TString8 &a_rcName)
     return -1;
 }
 
-TINT TUnk7F086C1C::GetLevelIndex(const TString8 &a_rcLevel)
+TINT AGameEventManager::GetLevelIndex(const TString8 &a_rcLevel)
 {
     TCHAR szName[MAX_NAME];
     TStringManager::String8Copy(szName, a_rcLevel, MAX_NAME);
@@ -1151,7 +1151,7 @@ TINT TUnk7F086C1C::GetLevelIndex(const TString8 &a_rcLevel)
     return -1;
 }
 
-void TUnk7F086C1C::SetBaseCampsDone(TINT a_iLevel)
+void AGameEventManager::SetBaseCampsDone(TINT a_iLevel)
 {
     if (IsRequired(a_iLevel, LEVEL_BaseCamp3, TTRUE) == TTRUE)
         m_pGameData->m_pLevels[LEVEL_BaseCamp3].m_oFlags.Set(LevelFlags::FLAG_Done);
@@ -1161,7 +1161,7 @@ void TUnk7F086C1C::SetBaseCampsDone(TINT a_iLevel)
         m_pGameData->m_pLevels[LEVEL_BaseCamp1].m_oFlags.Set(LevelFlags::FLAG_Done);
 }
 
-void TUnk7F086C1C::SetRequiredDone(const TString8 &a_rcLevel)
+void AGameEventManager::SetRequiredDone(const TString8 &a_rcLevel)
 {
     TINT iSubQuest = GetSubQuestIndex(a_rcLevel);
     Level *pLevel = TNULL;
@@ -1176,7 +1176,7 @@ void TUnk7F086C1C::SetRequiredDone(const TString8 &a_rcLevel)
         SetLevelDone(TString8(pLevel->m_aszRequired[i]));
 }
 
-void TUnk7F086C1C::SetLevelDone(const TString8 &a_rcLevel)
+void AGameEventManager::SetLevelDone(const TString8 &a_rcLevel)
 {
     TINT iSubQuest = GetSubQuestIndex(a_rcLevel);
     Level *pLevel = TNULL;
@@ -1191,7 +1191,7 @@ void TUnk7F086C1C::SetLevelDone(const TString8 &a_rcLevel)
         SetLevelDone(TString8(pLevel->m_aszRequired[i]));
 }
 
-TBOOL TUnk7F086C1C::IsRequired(TINT a_iLevel, TINT a_iRequired, TBOOL a_bBaseCamp)
+TBOOL AGameEventManager::IsRequired(TINT a_iLevel, TINT a_iRequired, TBOOL a_bBaseCamp)
 {
     if (a_iLevel == a_iRequired)
         return TFALSE;
@@ -1216,7 +1216,7 @@ TBOOL TUnk7F086C1C::IsRequired(TINT a_iLevel, TINT a_iRequired, TBOOL a_bBaseCam
     return bRequired;
 }
 
-TINT TUnk7F086C1C::GetNumDone(const TUnk7F0A7A5C &a_rcGame)
+TINT AGameEventManager::GetNumDone(const ASavedGame &a_rcGame)
 {
     TINT iNumDone = 0;
     TINT iNumLevels = m_pGameData->m_iNumLevels - NUM_LEVELS_NOT_COUNTED;
@@ -1228,7 +1228,7 @@ TINT TUnk7F086C1C::GetNumDone(const TUnk7F0A7A5C &a_rcGame)
     return iNumDone;
 }
 
-TINT TUnk7F086C1C::GetNumFound(const TUnk7F0A7A5C &a_rcGame)
+TINT AGameEventManager::GetNumFound(const ASavedGame &a_rcGame)
 {
     TINT iNumFound = 0;
     for (TINT i = 0; i < 6; i++) {
@@ -1238,17 +1238,17 @@ TINT TUnk7F086C1C::GetNumFound(const TUnk7F0A7A5C &a_rcGame)
     return iNumFound;
 }
 
-void TUnk7F086C1C::UpdateBonusLevels()
+void AGameEventManager::UpdateBonusLevels()
 {
     for (TINT i = 0; i < BonusData::NUM_LEVELS; i++) {
         if (IsBonusLevelOpen(i) == TTRUE) {
-            TUnk7F0A7938 &rBonus = g_oTheApp.m_pUnk2C->m_aoUnkE8[i];
+            ABonusLevelRecord &rBonus = g_oTheApp.m_pUnk2C->m_aoUnkE8[i];
             rBonus.m_iUnk8 = TTRUE;
         }
     }
 }
 
-TBOOL TUnk7F086C1C::IsBonusLevelOpen(TINT a_iLevel)
+TBOOL AGameEventManager::IsBonusLevelOpen(TINT a_iLevel)
 {
     TBOOL bOpen = TTRUE;
     for (TINT i = 0; i < BonusData::NUM_LEVELS; i++) {
@@ -1263,7 +1263,7 @@ TBOOL TUnk7F086C1C::IsBonusLevelOpen(TINT a_iLevel)
     return TFALSE;
 }
 
-TINT TUnk7F086C1C::GetBonusLevel(TINT a_iTrophy)
+TINT AGameEventManager::GetBonusLevel(TINT a_iTrophy)
 {
     for (TINT i = 0; i < BonusData::NUM_LEVELS; i++) {
         if (m_pBonusData->m_aLevels[i].m_iTrophy == a_iTrophy)
@@ -1272,7 +1272,7 @@ TINT TUnk7F086C1C::GetBonusLevel(TINT a_iTrophy)
     return -1;
 }
 
-void TUnk7F086C1C::GetFinds(const TString8 &a_rcLevel, Finds &a_rFinds)
+void AGameEventManager::GetFinds(const TString8 &a_rcLevel, Finds &a_rFinds)
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     TINT iSubQuest = GetSubQuestIndex(TString8(s_szSubQuest));
@@ -1283,7 +1283,7 @@ void TUnk7F086C1C::GetFinds(const TString8 &a_rcLevel, Finds &a_rFinds)
     }
 }
 
-TBOOL TUnk7F086C1C::IsFound(TINT a_iFind)
+TBOOL AGameEventManager::IsFound(TINT a_iFind)
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     TINT iSubQuest = GetSubQuestIndex(TString8(s_szSubQuest));
@@ -1295,7 +1295,7 @@ TBOOL TUnk7F086C1C::IsFound(TINT a_iFind)
     return TFALSE;
 }
 
-TINT TUnk7F086C1C::FindBonusItem(const TCHAR *a_szName, TINT *a_piItem)
+TINT AGameEventManager::FindBonusItem(const TCHAR *a_szName, TINT *a_piItem)
 {
     *a_piItem = -1;
     for (TINT i = 0; i < BonusData::NUM_LEVELS; i++) {
@@ -1319,7 +1319,7 @@ TINT TUnk7F086C1C::FindBonusItem(const TCHAR *a_szName, TINT *a_piItem)
     return -1;
 }
 
-const TCHAR *TUnk7F086C1C::GetBonusPicture(TINT a_iTrophy, TINT a_iItem, TBOOL *a_pbFound)
+const TCHAR *AGameEventManager::GetBonusPicture(TINT a_iTrophy, TINT a_iItem, TBOOL *a_pbFound)
 {
     for (TINT i = 0; i < BonusData::NUM_LEVELS; i++) {
         if (m_pBonusData->m_aLevels[i].m_iTrophy == a_iTrophy) {
@@ -1344,42 +1344,42 @@ const TCHAR *TUnk7F086C1C::GetBonusPicture(TINT a_iTrophy, TINT a_iItem, TBOOL *
 }
 
 // Removed functions: only their pointers to the sub quest's name are left.
-static TSTRIPPED const TCHAR *TUnk7F086C1C_Stripped1()
+static TSTRIPPED const TCHAR *AGameEventManager_Stripped1()
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     return s_szSubQuest;
 }
-static TSTRIPPED const TCHAR *TUnk7F086C1C_Stripped2()
+static TSTRIPPED const TCHAR *AGameEventManager_Stripped2()
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     return s_szSubQuest;
 }
-static TSTRIPPED const TCHAR *TUnk7F086C1C_Stripped3()
+static TSTRIPPED const TCHAR *AGameEventManager_Stripped3()
 {
     static const TCHAR *s_szSubQuest = "ITEM";
     return s_szSubQuest;
 }
 
-void TUnk7F086C1C::Unk7F08BAA8()
+void AGameEventManager::Unk7F08BAA8()
 {
     SetUnk428(IsInSecretBonusLevel());
     m_iUnk42C = 1;
 }
 
-void TUnk7F086C1C::Unk7F08BAE8()
+void AGameEventManager::Unk7F08BAE8()
 {
     SetUnk428(0);
     m_iUnk42C = 0;
 }
 
-void TUnk7F086C1C::ShowEndLevelSave()
+void AGameEventManager::ShowEndLevelSave()
 {
     AEndLevelSaveState *pState = new (g_apPoolBlocks[0]) AEndLevelSaveState();
     pState->StartEndLevelSave();
     AGameStateController::ms_pSingleton->PushState(pState);
 }
 
-void TUnk7F086C1C::EndLevel(Event *a_pEvent)
+void AGameEventManager::EndLevel(Event *a_pEvent)
 {
     if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
         lbl_801351E8->Unk7F050D20(1);
@@ -1389,7 +1389,7 @@ void TUnk7F086C1C::EndLevel(Event *a_pEvent)
     SaveLevel(GetLevelIndex(strLevel), TNULL, TTRUE, TFALSE);
 }
 
-void TUnk7F086C1C::EnterLevel(const TCHAR *a_szLevel, TBOOL a_bQuiet)
+void AGameEventManager::EnterLevel(const TCHAR *a_szLevel, TBOOL a_bQuiet)
 {
     TStringManager::String8Compare("", a_szLevel);
     if (IsLevelOpen(TString8(a_szLevel))) {
@@ -1402,7 +1402,7 @@ void TUnk7F086C1C::EnterLevel(const TCHAR *a_szLevel, TBOOL a_bQuiet)
     }
 }
 
-void TUnk7F086C1C::LoadNextLevel(Event *a_pEvent, TBOOL a_bQuiet)
+void AGameEventManager::LoadNextLevel(Event *a_pEvent, TBOOL a_bQuiet)
 {
     if (a_bQuiet == TTRUE) {
         if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
@@ -1414,7 +1414,7 @@ void TUnk7F086C1C::LoadNextLevel(Event *a_pEvent, TBOOL a_bQuiet)
     AGameStateController::ms_pSingleton->PushState(pState);
 }
 
-TINT TUnk7F086C1C::GetLastDoneLevel()
+TINT AGameEventManager::GetLastDoneLevel()
 {
     TINT iNumLevels = m_pGameData->m_iNumLevels - NUM_LEVELS_NOT_COUNTED;
     TINT iLevel;
@@ -1425,7 +1425,7 @@ TINT TUnk7F086C1C::GetLastDoneLevel()
     return iLevel - 1;
 }
 
-TINT TUnk7F086C1C::GetLastBaseCamp()
+TINT AGameEventManager::GetLastBaseCamp()
 {
     if (IsLevelOpen(TString8("HUB3")) == TTRUE)
         return LEVEL_BaseCamp3;
@@ -1436,7 +1436,7 @@ TINT TUnk7F086C1C::GetLastBaseCamp()
     return -1;
 }
 
-void TUnk7F086C1C::ReplaceBaseCampName(TString8 &a_rLevel)
+void AGameEventManager::ReplaceBaseCampName(TString8 &a_rLevel)
 {
     if (TStringManager::String8Compare(a_rLevel.m_pBuffer, "BASE") == 0) {
         TINT iLevel = GetLastBaseCamp();
@@ -1446,9 +1446,9 @@ void TUnk7F086C1C::ReplaceBaseCampName(TString8 &a_rLevel)
     }
 }
 
-void TUnk7F086C1C::CreateLoadingText()
+void AGameEventManager::CreateLoadingText()
 {
-    m_pLoadingText = new (g_apPoolBlocks[0]) TUnk7F06FFA8();
+    m_pLoadingText = new (g_apPoolBlocks[0]) ALoadingText();
     TFLOAT fWidth, fHeight;
     m_pLoadingText->GetDimensions(fWidth, fHeight);
     m_pLoadingText->SetAnchors(4, 3);
@@ -1456,12 +1456,12 @@ void TUnk7F086C1C::CreateLoadingText()
     m_pLoadingText->SetUnk50(0x80);
 }
 
-void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
+void AGameEventManager::ShowLoading(TBOOL a_bShow)
 {
-    TUnk7F05023C *pBackground = lbl_801351E8;
+    AMenuBackground *pBackground = lbl_801351E8;
     if (a_bShow == TTRUE) {
-        TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TFALSE;
-        TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
+        AMenuVortex::ms_pSingleton->m_bBehindWorld = TFALSE;
+        AMenuVortex::ms_pSingleton->m_fAlpha = 1.0f;
         CreateLoadingText();
         pBackground->SetType(1);
         pBackground->Show();
@@ -1478,7 +1478,7 @@ void TUnk7F086C1C::ShowLoading(TBOOL a_bShow)
     }
 }
 
-void TUnk7F086C1C::ShowOnlyLoading()
+void AGameEventManager::ShowOnlyLoading()
 {
     if (m_bShowLoading == TTRUE)
         SetRenderMask(0x80);
@@ -1492,4 +1492,4 @@ void T2Vector<TINT, 11>::PushBack(const TINT &a_rItem)
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F086C1C_Stripped4() { return -1.0f; }
+static TSTRIPPED TFLOAT AGameEventManager_Stripped4() { return -1.0f; }

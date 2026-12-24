@@ -2,23 +2,23 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "game/T2GUIFont.h"
-#include "game/TUnk7F079B34.h"
+#include "game/ABonusLevelTimer.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/AGUIManager.h"
 
 extern T2GUIFont *lbl_8013521C;
 
-TUnk7F079B34::TUnk7F079B34()
+ABonusLevelTimer::ABonusLevelTimer()
     : m_bFlash(TFALSE), m_fFlashTime(0.0f), m_fAngle(0.0f), m_bCreated(TFALSE), m_pFont(lbl_8013521C)
 {
 }
 
-TUnk7F079B34::~TUnk7F079B34()
+ABonusLevelTimer::~ABonusLevelTimer()
 {
 }
 
-void TUnk7F079B34::Init()
+void ABonusLevelTimer::Init()
 {
     if (m_bCreated)
         return;
@@ -44,7 +44,7 @@ void TUnk7F079B34::Init()
     AddChildTail(&m_oText);
 }
 
-void TUnk7F079B34::Deinit()
+void ABonusLevelTimer::Deinit()
 {
     if (m_bCreated) {
         m_bCreated = TFALSE;
@@ -54,7 +54,7 @@ void TUnk7F079B34::Deinit()
     }
 }
 
-void TUnk7F079B34::Update(TFLOAT a_fTime, TBOOL a_bCountsDown, TFLOAT a_fDeltaTime, TFLOAT a_fLowTime)
+void ABonusLevelTimer::Update(TFLOAT a_fTime, TBOOL a_bCountsDown, TFLOAT a_fDeltaTime, TFLOAT a_fLowTime)
 {
     SetTime(a_fTime);
     TBOOL bLow = TFALSE;
@@ -80,7 +80,7 @@ void TUnk7F079B34::Update(TFLOAT a_fTime, TBOOL a_bCountsDown, TFLOAT a_fDeltaTi
     m_oText.SetColour(uiColour);
 }
 
-void TUnk7F079B34::SetTime(TFLOAT a_fTime)
+void ABonusLevelTimer::SetTime(TFLOAT a_fTime)
 {
     // The format is "%d" in 16-bit characters (this compiler's L"" has 32-bit ones).
     TINT iTime = TMath::CeilToInt(a_fTime);

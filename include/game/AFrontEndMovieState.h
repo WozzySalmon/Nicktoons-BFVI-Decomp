@@ -3,7 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F065C84.h"
+#include "game/AFullScreenPicture.h"
 
 // The legal text and the logos when the game starts, while it loads what all
 // levels share (0x158 bytes; OpenToshi's). Code in game/Unk7F04D3CC.cpp.
@@ -43,7 +43,7 @@ public:
 
     static const TCHAR *scm_szAssetName[NUM_STATES];
 
-    TUnk7F065C84 m_oBackground;   // 0x2C
+    AFullScreenPicture m_oBackground;   // 0x2C
     TFLOAT m_fBackgroundLeftTime; // 0x124
     STATE m_eState;               // 0x128
     TBOOL m_bSkipMovie;           // 0x12C

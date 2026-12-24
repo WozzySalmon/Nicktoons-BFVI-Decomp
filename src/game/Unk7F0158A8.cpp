@@ -6,7 +6,7 @@
 #include "game/ASimpleVOManager.h"
 #include "game/ASoundManager.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 
 
 TINT FindSound(const TCHAR *a_szName)
@@ -229,7 +229,7 @@ TINT GetSpeechChannel()
     return 0x11;
 }
 
-TUnk7F014BB4 *GetSoundData()
+ASoundData *GetSoundData()
 {
     return &ASoundManager::GetSingleton()->m_oData;
 }

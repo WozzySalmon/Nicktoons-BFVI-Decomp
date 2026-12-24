@@ -1,7 +1,7 @@
 #ifndef GAME_ASOUNDMANAGER_H
 #define GAME_ASOUNDMANAGER_H
 
-#include "game/TUnk7F01C5A0.h"
+#include "game/ASoundReverb.h"
 #include "toshi/T2Array.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2SortedList.h"
@@ -123,10 +123,10 @@ struct ASoundLevelDefs {
 };
 
 // The three sound data files (0x3FC bytes). Code in game/Unk7F014BB4.cpp.
-class TUnk7F014BB4 {
+class ASoundData {
 public:
-    TUnk7F014BB4();
-    virtual ~TUnk7F014BB4();
+    ASoundData();
+    virtual ~ASoundData();
 
     void Unk7F014CA8();
     // Loads the files and creates the banks.
@@ -162,17 +162,17 @@ public:
     THashTable m_oNames;        // 0x3CC
 };
 
-inline const ASoundBankDef &TUnk7F014BB4::GetBank(TINT a_iBank) const
+inline const ASoundBankDef &ASoundData::GetBank(TINT a_iBank) const
 {
     return m_pBanks->m_pBanks[a_iBank];
 }
 
-inline const ASoundDef &TUnk7F014BB4::GetSound(TINT a_iSound) const
+inline const ASoundDef &ASoundData::GetSound(TINT a_iSound) const
 {
     return m_pSounds->m_pSounds[a_iSound];
 }
 
-inline TINT TUnk7F014BB4::GetSoundIndex(const ASoundDef *a_pSound) const
+inline TINT ASoundData::GetSoundIndex(const ASoundDef *a_pSound) const
 {
     return a_pSound - m_pSounds->m_pSounds;
 }
@@ -530,14 +530,14 @@ public:
     TINT m_iSpeakerMode;                    // 0x7AEC (2: mono, 4: stereo)
     TSoundExtra m_oUnk7AF0;                 // 0x7AF0
     TINT m_iUnk7B00;                        // 0x7B00
-    TUnk7F014BB4 m_oData;                   // 0x7B04
+    ASoundData m_oData;                   // 0x7B04
     TGenericListener m_oListener;           // 0x7F00
     TINT m_iLevel;                          // 0x7F14: whose banks are loaded, or -1
     TINT m_iUnk7F18;                        // 0x7F18: the size of the audio memory
     TINT m_iUnk7F1C;                        // 0x7F1C: and where it is
     TINT m_iUnk7F20;                        // 0x7F20: the size of FMOD's memory
     void *m_pUnk7F24;                       // 0x7F24
-    TUnk7F01C5A0 m_oReverb;                 // 0x7F28
+    ASoundReverb m_oReverb;                 // 0x7F28
     TINT m_iLoadState;                      // 0x7F40 (0: done, 1: start a bank, 2: wait for it)
     TINT m_iLoadBank;                       // 0x7F44
     TINT m_iLoadLevel;                      // 0x7F48

@@ -1468,7 +1468,7 @@ variable:
   (`DEADCODE`).
 
 The same goes for a float constant: a `1.0f` still wanted after an `if` moves
-the loads inside it (`TUnk7F05D300::Tick`).
+the loads inside it (`ATrophyPicture::Tick`).
 
 ## Stores of a struct copy after a table read that comes later in the source: the table is const
 
@@ -1486,6 +1486,6 @@ holds it. A local of the branch then disappears (`mr r4,r11; stw r11`). A
 variable that was first set *before* the block keeps its own register, so the
 copy stays: CSE prefers a register that is alive outside the block
 (`make_regs_eqv`: the first use before the block's start, the last after its
-end). `TUnk7F192BF0::Seek`: `TINT iBlock = 0;` at the top and `iBlock = ...` in
+end). `TBufferedReader::Seek`: `TINT iBlock = 0;` at the top and `iBlock = ...` in
 the branch, 28 differing instructions to 0; without the `= 0`, or with the
 declaration in the branch, nothing changes.

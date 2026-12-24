@@ -8,7 +8,7 @@
 class AMatLibLoaderJob;
 class ATextureLibrary;
 class TTRB;
-class TUnk7F0748AC;
+class AViewportBorders;
 class T2GUIElement;
 
 // The text styles the menu screens pass with each text (at +0x58 of the
@@ -22,37 +22,37 @@ struct AGUIManagerData {
         TFLOAT m_fTime; // 0x4
     };
 
-    TUnk7F071B74Style m_oUnk04;       // 0x4: the style texts have at first
-    TUnk7F071B74Style m_oUnk1C;       // 0x1C: a button in a prompt
-    TUnk7F071B74Style m_oUnk34;       // 0x34
-    TUnk7F071B74Style m_oUnk4C;       // 0x4C
-    TUnk7F071B74Style m_oUnk64;       // 0x64: the text over a dead player
-    TUnk7F071B74Style m_oUnk7C;       // 0x7C: the loading screen: the level's name,
-    TUnk7F071B74Style m_oUnk94;       // 0x94: and the hint
-    TUnk7F071B74Style m_oUnkAC;       // 0xAC
-    TUnk7F071B74Style m_oUnkC4;       // 0xC4
-    TUnk7F071B74Style m_oUnkDC;       // 0xDC: the times of a bonus level
-    TUnk7F071B74Style m_oUnkF4;       // 0xF4
-    TUnk7F0683D0Style m_oUnk10C;      // 0x10C: the text of a button
-    TUnk7F0683D0Style m_oUnk148;      // 0x148: the text of a button of the AI network editor
+    AGUITextStyle m_oUnk04;       // 0x4: the style texts have at first
+    AGUITextStyle m_oUnk1C;       // 0x1C: a button in a prompt
+    AGUITextStyle m_oUnk34;       // 0x34
+    AGUITextStyle m_oUnk4C;       // 0x4C
+    AGUITextStyle m_oUnk64;       // 0x64: the text over a dead player
+    AGUITextStyle m_oUnk7C;       // 0x7C: the loading screen: the level's name,
+    AGUITextStyle m_oUnk94;       // 0x94: and the hint
+    AGUITextStyle m_oUnkAC;       // 0xAC
+    AGUITextStyle m_oUnkC4;       // 0xC4
+    AGUITextStyle m_oUnkDC;       // 0xDC: the times of a bonus level
+    AGUITextStyle m_oUnkF4;       // 0xF4
+    AGUIButtonStyle m_oUnk10C;      // 0x10C: the text of a button
+    AGUIButtonStyle m_oUnk148;      // 0x148: the text of a button of the AI network editor
     TUINT8 m_aUnk184[0x1E4 - 0x184];
-    TUnk7F06A4D8Style m_oUnk1E4;      // 0x1E4
-    TUnk7F06A4D8Style m_oUnk244;      // 0x244
-    TUnk7F06A4D8Style m_oUnk2A4;      // 0x2A4
+    AGUIValueListStyle m_oUnk1E4;      // 0x1E4
+    AGUIValueListStyle m_oUnk244;      // 0x244
+    AGUIValueListStyle m_oUnk2A4;      // 0x2A4
     TUINT8 m_aUnk304[0x33C - 0x304];
-    TUnk7F06E174Style m_oUnk33C;      // 0x33C
-    TUnk7F07347CStyle m_oUnk374;      // 0x374: the frame of a menu
-    TUnk7F07347CStyle m_oUnk3EC;      // 0x3EC: a button's frame
-    TUnk7F07347CStyle m_oUnk464;      // 0x464
-    TUnk7F07347CStyle m_oUnk4DC;      // 0x4DC: the frame of a cheat's name
+    AGUIMenuEntryStyle m_oUnk33C;      // 0x33C
+    AGUIFrameStyle m_oUnk374;      // 0x374: the frame of a menu
+    AGUIFrameStyle m_oUnk3EC;      // 0x3EC: a button's frame
+    AGUIFrameStyle m_oUnk464;      // 0x464
+    AGUIFrameStyle m_oUnk4DC;      // 0x4DC: the frame of a cheat's name
     TFLOAT m_fUnk554;                // 0x554: a frame less wide than this uses the small pictures
-    TUnk7F071360Style m_oUnk558;      // 0x558
-    TUnk7F071360Style m_oUnk56C;      // 0x56C
-    TUnk7F06B4D4Style m_oUnk580;      // 0x580
-    TUnk7F06B4D4Style m_oUnk590;      // 0x590
+    AGUISliderStyle m_oUnk558;      // 0x558
+    AGUISliderStyle m_oUnk56C;      // 0x56C
+    AGUIMenuStyle m_oUnk580;      // 0x580
+    AGUIMenuStyle m_oUnk590;      // 0x590
     TUINT8 m_aUnk5A0[0x5B0 - 0x5A0];
-    TUnk7F06B4D4Style m_oUnk5B0;      // 0x5B0
-    TUnk7F06EA74Style m_oUnk5C0;      // 0x5C0
+    AGUIMenuStyle m_oUnk5B0;      // 0x5B0
+    AGUIMenuSliderStyle m_oUnk5C0;      // 0x5C0
     TFLOAT m_fUnk5C8;                 // 0x5C8: a menu's animation when it opens: of the shorter side
     TFLOAT m_fUnk5CC;                 // 0x5CC
     TFLOAT m_fUnk5D0;                 // 0x5D0
@@ -233,7 +233,7 @@ public:
 
     ATextureLibrary *m_apLibraries[NUM_LIBRARIES]; // 0x4
     Job m_aJobs[NUM_LIBRARIES];                    // 0x1C
-    TUnk7F0748AC *m_pViewportLines;                // 0x4C
+    AViewportBorders *m_pViewportLines;                // 0x4C
     T2GUIElement *m_pRootElement;                  // 0x50
     TTRB *m_pTRB;                                  // 0x54
     AGUIManagerData *m_pUnk58;                    // 0x58

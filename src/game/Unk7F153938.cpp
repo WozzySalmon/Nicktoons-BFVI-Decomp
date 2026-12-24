@@ -49,8 +49,8 @@ AAINetworkCreationState::AAINetworkCreationState()
       m_bUnkDC(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
-    m_pMouseButtons = new TUnk7F009968(3, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceMouse::ms_oClass, 0));
-    m_pKeys = new TUnk7F009968(5, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0));
+    m_pMouseButtons = new AInputButtons(3, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceMouse::ms_oClass, 0));
+    m_pKeys = new AInputButtons(5, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0));
     m_pMouseButtons->AddButton(TInputDeviceMouse::BUTTON_1);
     m_pMouseButtons->AddButton(TInputDeviceMouse::BUTTON_2);
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_C);
@@ -532,7 +532,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
         *a_pRayDirection = vDirection;
 
     TFLOAT fDistance = 100.0f;
-    TUnk7F081930Items oHits;
+    ACollisionRayHits oHits;
     ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iType == 0) {
         a_rOut = vStart + vDirection * fDistance;

@@ -5,17 +5,17 @@
 #include "game/ABaseMenuState.h"
 #include "game/InGameMenuStates.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AMenuBackground.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *AReturnToBaseCampState::GetClass() const { return &ms_oClass; }
 TObject *AReturnToBaseCampState::CreateTObject() { return (TObject *)new AReturnToBaseCampState(); }
@@ -53,7 +53,7 @@ void AReturnToBaseCampState::OnRemoval()
         AInputDeviceHandle oZero;
         lbl_80135098->m_oUnk138 = oZero;
 
-        TUnk7F086C1C *pUnk = lbl_801352C8;
+        AGameEventManager *pUnk = lbl_801352C8;
         if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel()) {
             lbl_801351E8->Unk7F050D14(1, 1);
         } else {

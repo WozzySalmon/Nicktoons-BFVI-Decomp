@@ -18,8 +18,8 @@ struct AAttackMessage {
 };
 
 // The simpler data of packet 32 (0x60 bytes).
-struct TUnk7F15AC88Hit {
-    TUnk7F15AC88Hit(const TVector4 &a_rcPosition, TINT a_iDamage, TINT a_iRecoil, const TVector4 &a_rcDirection, TFLOAT a_fUnk)
+struct ASimpleAttackMessage {
+    ASimpleAttackMessage(const TVector4 &a_rcPosition, TINT a_iDamage, TINT a_iRecoil, const TVector4 &a_rcDirection, TFLOAT a_fUnk)
         : m_vPosition(a_rcPosition), m_iDamage(a_iDamage), m_iRecoil(a_iRecoil), m_vDirection(a_rcDirection), m_fUnk30(a_fUnk)
     {
     }

@@ -1,10 +1,10 @@
-// Unit 0x7F144F04-0x7F145128: TUnk7F144F04, which holds the level's lights.
+// Unit 0x7F144F04-0x7F145128: ALightManager, which holds the level's lights.
 #include <new>
 #include "game/ALight.h"
 
 ALightNode::ALightNode() {}
 
-TUnk7F144F04::TUnk7F144F04()
+ALightManager::ALightManager()
     : m_iNumLights(0), m_iLightIndex(0)
 {
     lbl_801355BC = this;
@@ -12,13 +12,13 @@ TUnk7F144F04::TUnk7F144F04()
         m_oFreeNodes.PushBack(&m_aNodes[i]);
 }
 
-TUnk7F144F04::~TUnk7F144F04()
+ALightManager::~ALightManager()
 {
     lbl_801355BC = TNULL;
     m_oFreeNodes.RemoveAll();
 }
 
-void TUnk7F144F04::UpdateNextLight(TFLOAT a_fDelta)
+void ALightManager::UpdateNextLight(TFLOAT a_fDelta)
 {
     if (m_iNumLights != 0) {
         ALight *pLight = m_apLights[m_iLightIndex];
@@ -29,12 +29,12 @@ void TUnk7F144F04::UpdateNextLight(TFLOAT a_fDelta)
     }
 }
 
-void TUnk7F144F04::AddLight(ALight *a_pLight)
+void ALightManager::AddLight(ALight *a_pLight)
 {
     m_apLights[m_iNumLights++] = a_pLight;
 }
 
-ALightNode *TUnk7F144F04::AllocNode()
+ALightNode *ALightManager::AllocNode()
 {
     ALightNode *pNode;
     if (!m_oFreeNodes.IsEmpty())
@@ -44,7 +44,7 @@ ALightNode *TUnk7F144F04::AllocNode()
     return pNode;
 }
 
-void TUnk7F144F04::FreeNode(ALightNode *a_pNode)
+void ALightManager::FreeNode(ALightNode *a_pNode)
 {
     m_oFreeNodes.PushBack(a_pNode);
 }

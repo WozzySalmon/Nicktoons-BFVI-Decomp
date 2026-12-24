@@ -3,10 +3,10 @@
 
 #include "game/AFXCompositionInstance.h"
 #include "game/AVisibleEntity.h"
-#include "game/TUnk7F076038.h"
+#include "game/AHealthBar.h"
 #include "game/ATriggerUtil.h"
 #include "toshi/TString8.h"
-#include "toshi/TUnk7F173460.h"
+#include "toshi/T2GenericDynamicStack.h"
 
 struct AWaypointDataPath;
 
@@ -87,7 +87,7 @@ public:
         STATE_Death
     };
 
-    typedef TUnk7F173460Stack<TString8> StringStack;
+    typedef T2DynamicStack<TString8> StringStack;
 
     struct Ball {
         TINT m_iUnk0;
@@ -150,7 +150,7 @@ private:
 public:
     ACollisionObject *m_pCollision; // 0x130
     AWaypointDataPath *m_pPath;  // 0x134
-    TUnk7F076038 m_oHealthBar;  // 0x138
+    AHealthBar m_oHealthBar;  // 0x138
     TINT m_aiPoints[NUM_FLOORS][NUM_PHASES][NUM_HEALTH_STAGES][MAX_POINTS]; // 0x44C: -1 at the end
     TVector4 m_avLookAts[MAX_LOOKATS]; // 0xAA0: by the path's point; VEC_ZERO for none
     TINT m_iPhase;              // 0xBE0

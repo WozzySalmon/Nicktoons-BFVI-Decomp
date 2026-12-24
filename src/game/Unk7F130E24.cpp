@@ -12,12 +12,12 @@
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 #include "game/AWaypointData.h"
-#include "game/TUnk80135580.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerSettings.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk80135580 *lbl_80135580 __asm__("lbl_80135580");
+extern APlayerSettings *lbl_80135580 __asm__("lbl_80135580");
 // The camera manager. As an array (like g_apPoolBlocks): the compiler then
 // keeps the read in Finish after the store before it, as in the original.
 extern ACameraManager *g_apCameraManager[1] __asm__("lbl_80135134");

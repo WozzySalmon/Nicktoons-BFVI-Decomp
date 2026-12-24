@@ -7,24 +7,24 @@
 #include "toshi/TTRB.h"
 #include "game/ALocaleManager.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0676F4.h"
+#include "game/AAnimatedValueSettings.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80135248.h"
+#include "game/AMessageBox.h"
 
-TUnk80135248::TUnk80135248()
+AMessageBox::AMessageBox()
     : m_fTime(-1.0f), m_eState(STATE_Hidden), m_iNumCosts(0)
 {
     LoadTRB();
     Init();
 }
 
-TUnk80135248::~TUnk80135248()
+AMessageBox::~AMessageBox()
 {
     UnloadTRB();
     m_oText.RemoveSelf();
 }
 
-void TUnk80135248::LoadTRB()
+void AMessageBox::LoadTRB()
 {
     TString8 strPath("data/gui/popuptextboxdata.trb");
     m_pTRB = new TTRB();
@@ -33,14 +33,14 @@ void TUnk80135248::LoadTRB()
     m_pData = (Data *)m_pTRB->GetSymbolAddress("Main");
 }
 
-void TUnk80135248::UnloadTRB()
+void AMessageBox::UnloadTRB()
 {
     delete m_pTRB;
     m_pTRB = TNULL;
     m_pData = TNULL;
 }
 
-void TUnk80135248::Init()
+void AMessageBox::Init()
 {
     m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     m_oText.SetAnchors(7, 7);
@@ -52,12 +52,12 @@ void TUnk80135248::Init()
     TStringManager::String16Copy(m_awText, TS16_LITERAL("\000"));
 }
 
-void TUnk80135248::ShowText(TINT a_iText, TFLOAT a_fUnk)
+void AMessageBox::ShowText(TINT a_iText, TFLOAT a_fUnk)
 {
     ShowText(T2Locale::ms_pSingleton->GetString(a_iText), a_fUnk);
 }
 
-void TUnk80135248::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
+void AMessageBox::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
 {
     if (m_eState == STATE_FadeOut || m_eState == STATE_Hidden) {
         m_oCost.Show(a_iCount, a_iPickup, a_iTrophy);
@@ -71,17 +71,17 @@ void TUnk80135248::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     }
 }
 
-void TUnk80135248::HideText()
+void AMessageBox::HideText()
 {
     m_oText.Hide();
 }
 
-void TUnk80135248::UnhideText()
+void AMessageBox::UnhideText()
 {
     m_oText.Show();
 }
 
-void TUnk80135248::ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk)
+void AMessageBox::ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk)
 {
     TFLOAT fTime = GetReadTime(a_wszText);
     if (TStringManager::String16Compare(a_wszText, m_awText, 0x100) != 0 || m_eState == STATE_FadeOut || m_eState == STATE_Hidden) {
@@ -100,7 +100,7 @@ void TUnk80135248::ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk)
     m_fTime = fTime;
 }
 
-void TUnk80135248::Update(TFLOAT a_fDeltaTime)
+void AMessageBox::Update(TFLOAT a_fDeltaTime)
 {
     if (m_eState == STATE_Hidden) {
         if (m_iNumCosts == 0)
@@ -132,7 +132,7 @@ void TUnk80135248::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk80135248::GetFade(TINT a_eState, TUnk7F0676F4 &a_rSettings)
+void AMessageBox::GetFade(TINT a_eState, AAnimatedValueSettings &a_rSettings)
 {
     switch (a_eState) {
     case STATE_FadeIn:
@@ -159,9 +159,9 @@ void TUnk80135248::GetFade(TINT a_eState, TUnk7F0676F4 &a_rSettings)
     }
 }
 
-void TUnk80135248::SetState(TINT a_eState)
+void AMessageBox::SetState(TINT a_eState)
 {
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     GetFade(a_eState, oSettings);
     m_oFade.RemoveElement(&m_oText);
     m_oFade.Start(oSettings, &m_oText);
@@ -172,14 +172,14 @@ void TUnk80135248::SetState(TINT a_eState)
     m_eState = a_eState;
 }
 
-TFLOAT TUnk80135248::GetTop()
+TFLOAT AMessageBox::GetTop()
 {
     TFLOAT fWidth, fHeight;
     m_oText.GetDimensions(fWidth, fHeight);
     return m_pData->m_fUnk04 + fHeight;
 }
 
-TFLOAT TUnk80135248::GetReadTime(const TWCHAR *a_wszText)
+TFLOAT AMessageBox::GetReadTime(const TWCHAR *a_wszText)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TFLOAT fUnit = 1.0f;

@@ -2,32 +2,32 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F06E174.h"
+#include "game/AGUIMenuEntry.h"
 
-TUnk7F06CD00::~TUnk7F06CD00()
+AGUIMenuToggle::~AGUIMenuToggle()
 {
     m_oChoice.RemoveSelf();
 }
 
-void TUnk7F06CD00::SetEnabled(TBOOL a_bEnabled)
+void AGUIMenuToggle::SetEnabled(TBOOL a_bEnabled)
 {
     m_oChoice.SetActive(a_bEnabled);
-    TUnk7F06E174::SetEnabled(a_bEnabled);
+    AGUIMenuEntry::SetEnabled(a_bEnabled);
 }
 
-void TUnk7F06CD00::Select()
+void AGUIMenuToggle::Select()
 {
     m_oChoice.SetActive(TTRUE);
-    TUnk7F06E174::Select();
+    AGUIMenuEntry::Select();
 }
 
-void TUnk7F06CD00::Deselect()
+void AGUIMenuToggle::Deselect()
 {
     m_oChoice.SetActive(TFALSE);
-    TUnk7F06E174::Deselect();
+    AGUIMenuEntry::Deselect();
 }
 
-T2GUIElement *TUnk7F06CD00::GetValueElement()
+T2GUIElement *AGUIMenuToggle::GetValueElement()
 {
     return &m_oChoice;
 }

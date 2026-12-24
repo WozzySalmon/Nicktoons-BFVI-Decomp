@@ -25,33 +25,33 @@
 #include "game/T2GUIFontManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk7F00D5F8.h"
+#include "game/ADiscErrorScreen.h"
 #include "game/ACheatManager.h"
-#include "game/TUnk7F05023C.h"
+#include "game/AMenuBackground.h"
 #include "game/T2GUIElement.h"
 #include "toshi/T2Vector.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionModelSet.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/ASubtitleManager.h"
-#include "game/TUnk7F0AF39C.h"
-#include "game/TUnk7F0B070C.h"
+#include "game/ABonusGame.h"
+#include "game/ACostumeManager.h"
 #include "game/AEntityFactory.h"
-#include "game/TUnk7F10C694.h"
-#include "game/TUnk7F28E5DC.h"
-#include "game/TUnk80135090.h"
+#include "game/AFollowPositions.h"
+#include "game/TLoadingCallback.h"
+#include "game/ACharacterStreamer.h"
 #include "game/AInputManager2.h"
 #include "game/AAnimationPoseFactory.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk7F0697A0.h"
-#include "game/TUnk801350BC.h"
+#include "game/AButtonPromptManager.h"
+#include "game/AMusicManager.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/T2GUI.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/AGameStateController.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
@@ -62,10 +62,10 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TScheduler.h"
 #include "toshi/TStringManager.h"
-#include "toshi/TUnk7F173460.h"
+#include "toshi/T2GenericDynamicStack.h"
 #include "game/AFontManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // The console's library.
 void fn_8003B2E4() __asm__("fn_8003B2E4");
@@ -84,13 +84,13 @@ void fn_7F18D384() __asm__("fn_7F18D384");
 void fn_7F0110B4() __asm__("fn_7F0110B4");
 
 template <> TINT T2Vector<ACollisionModel *, 32>::Size() const;
-template <> TINT T2Vector<TUnk7F081930Item, 256>::Size() const;
-template <> TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack();
+template <> TINT T2Vector<ACollisionRayHit, 256>::Size() const;
+template <> ACollisionRayHit *T2Vector<ACollisionRayHit, 256>::PushBack();
 template <> TBOOL T2DList<AModelInstance>::IsEmpty() const;
 template <> TBOOL T2DList<AModel>::IsEmpty() const;
-template <> void TUnk7F173460Stack<AT2TextureNode *>::PopBack();
-template <> void TUnk7F173460Stack<AT2TextureNode *>::Clear();
-template <> TINT T2DynamicVector<TUnk7F10E30CEntry *>::Size() const;
+template <> void T2DynamicStack<AT2TextureNode *>::PopBack();
+template <> void T2DynamicStack<AT2TextureNode *>::Clear();
+template <> TINT T2DynamicVector<APlayer *>::Size() const;
 template <> TINT T2DynamicVector<APlayerEntity *>::Size() const;
 template <> void T2DynamicVector<TUINT>::Clear();
 
@@ -111,8 +111,8 @@ AApplication::AApplication()
 
 AApplication::~AApplication()
 {
-    delete TUnk7F00D5F8::ms_pSingleton;
-    delete TUnk80196104::GetSingleton();
+    delete ADiscErrorScreen::ms_pSingleton;
+    delete TResetMonitor::GetSingleton();
 }
 
 void ExitApplication();
@@ -163,8 +163,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (a_fDeltaTime > m_fMaxDeltaTime)
         a_fDeltaTime = m_fMaxDeltaTime;
-    TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-    TUnk80196104::GetSingleton()->ExitOnReset(1);
+    TLoadingCallback::ms_pInstance->InvokeCallback();
+    TResetMonitor::GetSingleton()->ExitOnReset(1);
 
     TKernelInterface *pKernel = TKernelInterface::GetSingleton();
     m_fTime = pKernel->m_pScheduler->m_TotalTime;
@@ -191,8 +191,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_80135134->Update(a_fDeltaTime);
         if (IsCreated(AGUIManager::ms_pSingleton))
             AGUIManager::ms_pSingleton->Update(a_fDeltaTime);
-        if (IsCreated(TUnk7F05023C::ms_pSingleton))
-            TUnk7F05023C::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(AMenuBackground::ms_pSingleton))
+            AMenuBackground::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AFXCompositionManager::ms_pSingleton))
             AFXCompositionManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(lbl_801352EC))
@@ -203,8 +203,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             ASubtitleManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AAutosaveManager::GetSingleton()))
             AAutosaveManager::GetSingleton()->Update(a_fDeltaTime);
-        if (IsCreated(TUnk7F0AF39C::ms_pSingleton))
-            TUnk7F0AF39C::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(ABonusGame::ms_pSingleton))
+            ABonusGame::ms_pSingleton->Update(a_fDeltaTime);
 
         if (!m_bPaused && m_bCreated) {
             if (IsCreated(TParticleSystem::GetSingleton()))
@@ -238,9 +238,9 @@ TBOOL AApplication::OnDestroy()
         delete lbl_801352EC;
         UnloadLevelSounds(0);
         delete lbl_8013558C;
-        TUnk801350BC::ms_pSingleton->StopAll();
+        AMusicManager::ms_pSingleton->StopAll();
         delete ASimpleVOManager::ms_pSingleton;
-        delete TUnk801350BC::ms_pSingleton;
+        delete AMusicManager::ms_pSingleton;
         delete ASubtitleManager::ms_pSingleton;
         AMoviePlayer::ms_pSingleton->OnDestroy();
         delete AMoviePlayer::ms_pSingleton;
@@ -252,7 +252,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pUnk2C;
         m_pUnk2C = TNULL;
         SaveLoadSKU::FreeIcons();
-        TUnk7F05023C::ms_pSingleton->Destroy();
+        AMenuBackground::ms_pSingleton->Destroy();
         ACollisionModel::DestroyStaticCache();
         lbl_80135090->Unload();
         delete lbl_80135090;
@@ -270,8 +270,8 @@ TBOOL AApplication::OnDestroy()
         AGUIManager::ms_pSingleton->UnloadLibrary(0);
         AGUIManager::ms_pSingleton->UnloadLibrary(1);
         m_pStates->UnloadGUI();
-        delete TUnk7F0697A0::ms_pSingleton;
-        delete TUnk7F05023C::ms_pSingleton;
+        delete AButtonPromptManager::ms_pSingleton;
+        delete AMenuBackground::ms_pSingleton;
         delete AGUIManager::ms_pSingleton;
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F18D384();
@@ -295,9 +295,9 @@ TBOOL AApplication::OnDestroy()
         delete AInputManager2::ms_pSingleton;
         delete AVibrationManager::ms_pSingleton;
         delete lbl_801352C8;
-        delete TUnk7F0B070C::ms_pSingleton;
+        delete ACostumeManager::ms_pSingleton;
         delete APickupManager::ms_pSingleton;
-        delete TUnk7F0AF39C::ms_pSingleton;
+        delete ABonusGame::ms_pSingleton;
         TKernelInterface::GetSingleton()->m_pScheduler->DestroyAllTasks();
         T2GUI::DestroySingleton();
         if (m_pRenderer != TNULL) {
@@ -345,7 +345,7 @@ void AApplication::SetPaused(TBOOL a_bPaused)
     else
         iFlags &= ~0x10;
     SetRenderMask(iFlags);
-    TUnk801350BC::ms_pSingleton->QueuePause(a_bPaused, 1.0f, 0);
+    AMusicManager::ms_pSingleton->QueuePause(a_bPaused, 1.0f, 0);
     ASimpleVOManager::ms_pSingleton->SetPaused(a_bPaused);
     PauseSoundCategory(4, a_bPaused);
     PauseSoundCategory(3, a_bPaused);
@@ -376,8 +376,8 @@ TFLOAT AApplication::UnkStripped() { return -1.0f; }
 
 void AApplication::UpdateSound(TFLOAT a_fDeltaTime)
 {
-    if (IsCreated(TUnk801350BC::ms_pSingleton))
-        TUnk801350BC::ms_pSingleton->Update(a_fDeltaTime);
+    if (IsCreated(AMusicManager::ms_pSingleton))
+        AMusicManager::ms_pSingleton->Update(a_fDeltaTime);
     if (IsCreated(ASoundManager::GetSingleton()))
         ASoundManager::GetSingleton()->OnUpdate(a_fDeltaTime);
     if (IsCreated(ASimpleVOManager::ms_pSingleton))
@@ -392,8 +392,8 @@ void AApplication::SetSlot(TINT a_iSlot)
 void AApplication::CreateSaveData()
 {
     SaveLoadSKU::LoadIcons();
-    m_pUnk2C = new TUnk7F0A7A5C();
-    m_pUnk28 = new TUnk7F0A7C60();
+    m_pUnk2C = new ASavedGame();
+    m_pUnk28 = new ASaveFile();
 }
 
 // Copies of the containers' functions, which the linker kept here.
@@ -409,12 +409,12 @@ template <> TINT T2Vector<ACollisionModel *, 32>::Size() const
     return m_iNumElements;
 }
 
-template <> TINT T2Vector<TUnk7F081930Item, 256>::Size() const
+template <> TINT T2Vector<ACollisionRayHit, 256>::Size() const
 {
     return m_iNumElements;
 }
 
-template <> TUnk7F081930Item *T2Vector<TUnk7F081930Item, 256>::PushBack()
+template <> ACollisionRayHit *T2Vector<ACollisionRayHit, 256>::PushBack()
 {
     return &m_aItems[m_iNumElements++];
 }
@@ -429,12 +429,12 @@ template <> TBOOL T2DList<AModel>::IsEmpty() const
     return m_oRoot.m_pNext == &m_oRoot;
 }
 
-template <> void TUnk7F173460Stack<AT2TextureNode *>::PopBack()
+template <> void T2DynamicStack<AT2TextureNode *>::PopBack()
 {
     Pop();
 }
 
-template <> void TUnk7F173460Stack<AT2TextureNode *>::Clear()
+template <> void T2DynamicStack<AT2TextureNode *>::Clear()
 {
     while (m_iCount != 0)
         PopBack();
@@ -445,12 +445,12 @@ template <> TBOOL TUnk801350A0::IsEmpty() const
     return m_iNumElements == 0;
 }
 
-template <> TINT TUnk7F10C694::Followers::Size() const
+template <> TINT AFollowPositions::Followers::Size() const
 {
     return m_iNumElements;
 }
 
-template <> TINT T2DynamicVector<TUnk7F10E30CEntry *>::Size() const
+template <> TINT T2DynamicVector<APlayer *>::Size() const
 {
     return m_iNumElements;
 }

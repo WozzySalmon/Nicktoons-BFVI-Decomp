@@ -2,13 +2,13 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0625B8.h"
+#include "game/ALevelPickupsBox.h"
 
 // The order of the kinds of pickups.
 static const TINT s_aiPickups[7] = { 4, 0, 10, 8, 2, 12, 6 };
 
 // The removed constructor; only its strings and numbers are left.
-static TSTRIPPED TINT TUnk7F0625B8_Stripped(TFLOAT *a_pfOut, TINT a_iIndex)
+static TSTRIPPED TINT ALevelPickupsBox_Stripped(TFLOAT *a_pfOut, TINT a_iIndex)
 {
     TString16().Format(TS16_LITERAL("\000%\000s\000 \000%\000d\000 \000/\000 \000%\000d\000\n\000"));
     a_pfOut[0] = 5.0f;
@@ -18,7 +18,7 @@ static TSTRIPPED TINT TUnk7F0625B8_Stripped(TFLOAT *a_pfOut, TINT a_iIndex)
     return s_aiPickups[a_iIndex];
 }
 
-TUnk7F0625B8::~TUnk7F0625B8()
+ALevelPickupsBox::~ALevelPickupsBox()
 {
     m_oTable.RemoveElement(&m_oText1);
     m_oTable.RemoveElement(&m_oCounts);

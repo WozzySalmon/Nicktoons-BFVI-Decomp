@@ -3,8 +3,8 @@
 
 #include "game/ABaseMenuState.h"
 
-class TUnk7F06DE8C;
-class TUnk7F06EA74;
+class AGUIMenuChoice;
+class AGUIMenuSlider;
 
 // The menu with the volumes and the subtitles (0x1600 bytes). Code in
 // game/Unk7F047360.cpp.
@@ -25,11 +25,11 @@ public:
     void KeepSettings();
     void RestoreSettings();
 
-    TUnk7F06DE8C *m_pModeItem;      // 0x15CC: mono or stereo
-    TUnk7F06DE8C *m_pSubtitlesItem; // 0x15D0
-    TUnk7F06EA74 *m_pVolumeItem1; // 0x15D4
-    TUnk7F06EA74 *m_pVolumeItem2; // 0x15D8
-    TUnk7F06EA74 *m_pVolumeItem3; // 0x15DC
+    AGUIMenuChoice *m_pModeItem;      // 0x15CC: mono or stereo
+    AGUIMenuChoice *m_pSubtitlesItem; // 0x15D0
+    AGUIMenuSlider *m_pVolumeItem1; // 0x15D4
+    AGUIMenuSlider *m_pVolumeItem2; // 0x15D8
+    AGUIMenuSlider *m_pVolumeItem3; // 0x15DC
     TINT m_iOldMode;                    // 0x15E0
     TUINT8 m_uiOldSubtitles;            // 0x15E4
     TFLOAT m_fOldVolume1;               // 0x15E8

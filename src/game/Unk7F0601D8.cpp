@@ -12,16 +12,16 @@
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0601D8.h"
-#include "game/TUnk7F0637FC.h"
+#include "game/ATrophyLevels.h"
+#include "game/AFindPicture.h"
 #include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
@@ -56,25 +56,25 @@ struct ActInfo {
     TINT m_iNumLevels;
 };
 
-static const ActInfo s_aActs[TUnk7F0601D8::NUM_ROWS] = {
+static const ActInfo s_aActs[ATrophyLevels::NUM_ROWS] = {
     { s_aAct1Levels, 3 },
     { s_aAct2Levels, 4 },
     { s_aAct3Levels, 3 },
 };
 
-TUnk7F0601D8::TUnk7F0601D8(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
+ATrophyLevels::ATrophyLevels(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
     : m_pRows(TNULL), m_iColumn(0), m_iRow(0), m_fTime(0.0f), m_pbCanPlay(a_pbCanPlay)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     Create();
 }
 
-TUnk7F0601D8::~TUnk7F0601D8()
+ATrophyLevels::~ATrophyLevels()
 {
     RemoveAll();
 }
 
-void TUnk7F0601D8::Tick(TFLOAT a_fDeltaTime)
+void ATrophyLevels::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         m_fTime += a_fDeltaTime * 4.0f;
@@ -85,14 +85,14 @@ void TUnk7F0601D8::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0601D8::Create()
+void ATrophyLevels::Create()
 {
     TFLOAT fScreenWidth, fScreenHeight;
     GetDimensions(fScreenWidth, fScreenHeight);
     TFLOAT fMaxWidth = 0.0f;
     TFLOAT fMaxHeight = 0.0f;
     TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     m_pRows = new Row[NUM_ROWS];
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         const ActInfo &rAct = s_aActs[iRow];
@@ -170,7 +170,7 @@ void TUnk7F0601D8::Create()
     }
 }
 
-void TUnk7F0601D8::RemoveAll()
+void ATrophyLevels::RemoveAll()
 {
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         Row &rRow = m_pRows[iRow];
@@ -186,7 +186,7 @@ void TUnk7F0601D8::RemoveAll()
         m_aFinds[i].RemoveSelf();
 }
 
-void TUnk7F0601D8::UpdateInput(TFLOAT a_fDeltaTime)
+void ATrophyLevels::UpdateInput(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(2)) {
@@ -208,20 +208,20 @@ void TUnk7F0601D8::UpdateInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0601D8::PlayMoveSound()
+void ATrophyLevels::PlayMoveSound()
 {
     PlaySound(2, -1);
 }
 
-TUnk7F0601D8::Level *TUnk7F0601D8::GetSelected()
+ATrophyLevels::Level *ATrophyLevels::GetSelected()
 {
     return &m_pRows[m_iRow].m_pLevels[m_iColumn];
 }
 
-void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
+void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
 {
     TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     Level *pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
     m_oName.SetText(T2Locale::ms_pSingleton->GetString(pLevel->m_iName));
     pLevel->m_oPicture.SetAlpha(fAlpha);
@@ -258,14 +258,14 @@ void TUnk7F0601D8::SelectLevel(TINT a_iColumn, TINT a_iRow)
     pLevel->m_oFrame.SetDimensions(pLevel->m_fFrameWidth * fScale, pLevel->m_fFrameHeight * fScale);
 
     // What is left of the costumes, from the right.
-    TUnk7F086C1C::Finds oFinds;
+    AGameEventManager::Finds oFinds;
     TFLOAT fX = 0.0f;
     TINT iPicture = 0;
     TFLOAT fWidth, fHeight;
     pGame->GetFinds(TString8(pLevel->m_szLevel), oFinds);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (pGame->IsLevelDone(TString8(pLevel->m_szLevel))) {
-        TUnk7F0A7A5C &rGame = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4;
+        ASavedGame &rGame = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4;
         TINT iLeft = (TINT8)rGame.m_auiUnkD8[pGame->GetLevelIndex(TString8(pLevel->m_szLevel))];
         TINT iNumLeft = TMath::Max(5 - iLeft, 1);
         TFLOAT fPictureScale = pData->m_fUnk864;

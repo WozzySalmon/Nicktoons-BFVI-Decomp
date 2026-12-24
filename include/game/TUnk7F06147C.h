@@ -1,10 +1,10 @@
 #ifndef GAME_TUNK7F06147C_H
 #define GAME_TUNK7F06147C_H
 
-#include "game/TUnk7F0637FC.h"
-#include "game/TUnk7F06F588.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F07347C.h"
+#include "game/AFindPicture.h"
+#include "game/AGUITable.h"
+#include "game/AGUIText.h"
+#include "game/AGUIFrame.h"
 #include "toshi/TString16.h"
 
 // Classes of which only the destructor is left in the game.
@@ -21,14 +21,14 @@ public:
 };
 
 // A box with what a level has. Code in game/Unk7F060120.cpp.
-class TUnk7F060120 : public TUnk7F07347C {
+class ALevelFindsBox : public AGUIFrame {
 public:
-    TUnk7F060120();
-    virtual ~TUnk7F060120();
+    ALevelFindsBox();
+    virtual ~ALevelFindsBox();
 
-    TUnk7F06F588 m_oTable;    // 0xD8
-    TUnk7F071B74 m_oText;     // 0x14C
-    TUnk7F064078 m_oPlaces;   // 0x2C0
+    AGUITable m_oTable;    // 0xD8
+    AGUIText m_oText;     // 0x14C
+    AFindTable m_oPlaces;   // 0x2C0
     TUnk7F06147C m_oUnk364;   // 0x364
 };
 

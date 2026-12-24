@@ -6,31 +6,31 @@
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05F168.h"
+#include "game/ACheatKey.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
-TUnk7F05F168::TUnk7F05F168()
+ACheatKey::ACheatKey()
     : m_pFrameStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC)
 {
     Init();
 }
 
-TUnk7F05F168::~TUnk7F05F168()
+ACheatKey::~ACheatKey()
 {
 }
 
-void TUnk7F05F168::Select()
+void ACheatKey::Select()
 {
-    TUnk7F0683D0::Select();
+    AGUIButton::Select();
 }
 
-void TUnk7F05F168::Deselect()
+void ACheatKey::Deselect()
 {
-    TUnk7F0683D0::Deselect();
+    AGUIButton::Deselect();
 }
 
-void TUnk7F05F168::SetEnabled(TBOOL a_bEnabled)
+void ACheatKey::SetEnabled(TBOOL a_bEnabled)
 {
     if (a_bEnabled == TTRUE) {
         m_oNormal.RemoveSelf();
@@ -39,10 +39,10 @@ void TUnk7F05F168::SetEnabled(TBOOL a_bEnabled)
         m_oOver.RemoveSelf();
         AddChildHead(&m_oNormal);
     }
-    TUnk7F0683D0::SetEnabled(a_bEnabled);
+    AGUIButton::SetEnabled(a_bEnabled);
 }
 
-void TUnk7F05F168::Init()
+void ACheatKey::Init()
 {
     T2GUITextureSection *pNormal = T2GUITextureSectionManager::GetTextureSection("CheatNormal");
     T2GUITextureSection *pOver = T2GUITextureSectionManager::GetTextureSection("CheatOver");
@@ -54,27 +54,27 @@ void TUnk7F05F168::Init()
     UpdateSize();
 }
 
-void TUnk7F05F168::SetKeyText(const TWCHAR *a_wszText)
+void ACheatKey::SetKeyText(const TWCHAR *a_wszText)
 {
     SetText(a_wszText);
     SetStyle(m_pFrameStyle);
     UpdateSize();
 }
 
-void TUnk7F05F168::UpdateSize()
+void ACheatKey::UpdateSize()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     SetDimensions(pData->m_vUnk6DC.x, pData->m_vUnk6DC.y);
 }
 
-TUnk7F05F4C0::TUnk7F05F4C0()
+ACheatKeypad::ACheatKeypad()
     : m_oTable(NUM_ROWS, NUM_COLUMNS, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6E4, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6E8)
 {
     Reset();
     Init();
 }
 
-TUnk7F05F4C0::~TUnk7F05F4C0()
+ACheatKeypad::~ACheatKeypad()
 {
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++)
@@ -83,7 +83,7 @@ TUnk7F05F4C0::~TUnk7F05F4C0()
     m_oTable.RemoveSelf();
 }
 
-void TUnk7F05F4C0::Init()
+void ACheatKeypad::Init()
 {
     TStringManager::String16Copy(m_aKeys[0].m_awText, TS16_LITERAL("\0001\000"), -1);
     TStringManager::String16Copy(m_aKeys[1].m_awText, TS16_LITERAL("\0002\000"), -1);
@@ -115,14 +115,14 @@ void TUnk7F05F4C0::Init()
     UpdateKeys();
 }
 
-void TUnk7F05F4C0::Tick(TFLOAT a_fDeltaTime)
+void ACheatKeypad::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateInput(a_fDeltaTime);
     UpdateKeys();
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F05F4C0::UpdateKeys()
+void ACheatKeypad::UpdateKeys()
 {
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++) {
@@ -136,7 +136,7 @@ void TUnk7F05F4C0::UpdateKeys()
     }
 }
 
-void TUnk7F05F4C0::UpdateInput(TFLOAT a_fDeltaTime)
+void ACheatKeypad::UpdateInput(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(2) == TTRUE) {
@@ -162,7 +162,7 @@ void TUnk7F05F4C0::UpdateInput(TFLOAT a_fDeltaTime)
         m_iPressed = -1;
 }
 
-void TUnk7F05F4C0::UpdatePosition()
+void ACheatKeypad::UpdatePosition()
 {
     m_oTable.Tick(0.0f);
     TFLOAT fWidth, fHeight;
@@ -175,12 +175,12 @@ void TUnk7F05F4C0::UpdatePosition()
     m_oTable.m_oTransform.SetTranslation(fX, fY);
 }
 
-void TUnk7F05F4C0::PlayMoveSound()
+void ACheatKeypad::PlayMoveSound()
 {
     PlaySound(2, -1);
 }
 
-void TUnk7F05F4C0::Reset()
+void ACheatKeypad::Reset()
 {
     m_iRow = 0;
     m_iColumn = 0;

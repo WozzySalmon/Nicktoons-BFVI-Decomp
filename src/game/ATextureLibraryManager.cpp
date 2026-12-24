@@ -30,10 +30,10 @@ template <> void T2DList<ATextureLibrary>::PushBack(ATextureLibrary *a_pItem);
 template <> TBOOL T2DList<AT2TextureNode>::IsEmpty() const;
 template <> AT2TextureNode *T2DList<AT2TextureNode>::PopBack();
 template <> void T2DList<AT2TextureNode>::PushBack(AT2TextureNode *a_pItem);
-template <> AT2TextureNode *&TUnk7F173460Stack<AT2TextureNode *>::Back();
-template <> void TUnk7F173460Stack<AT2TextureNode *>::PushBack(AT2TextureNode *const &a_rcItem);
-template <> TINT TUnk7F173460Stack<AT2TextureNode *>::Size() const;
-template <> AT2TextureNode *&TUnk7F173460Stack<AT2TextureNode *>::At(TINT a_iIndex);
+template <> AT2TextureNode *&T2DynamicStack<AT2TextureNode *>::Back();
+template <> void T2DynamicStack<AT2TextureNode *>::PushBack(AT2TextureNode *const &a_rcItem);
+template <> TINT T2DynamicStack<AT2TextureNode *>::Size() const;
+template <> AT2TextureNode *&T2DynamicStack<AT2TextureNode *>::At(TINT a_iIndex);
 template <> AT2TextureNode *T2DList<AT2TextureNode>::PopFront();
 template <> void T2DList<AT2TextureNode>::DeleteAll();
 
@@ -201,24 +201,24 @@ template <> void T2DList<AT2TextureNode>::PushBack(AT2TextureNode *a_pItem)
     a_pItem->InsertBefore(&m_oRoot);
 }
 
-template <> AT2TextureNode *&TUnk7F173460Stack<AT2TextureNode *>::Back()
+template <> AT2TextureNode *&T2DynamicStack<AT2TextureNode *>::Back()
 {
     TINT iIndex = m_iCount - 1;
     return *(AT2TextureNode **)((TUINT8 *)GetBlocks()[iIndex / m_iBlockItems] + (iIndex % m_iBlockItems) * m_iItemSize);
 }
 
-template <> void TUnk7F173460Stack<AT2TextureNode *>::PushBack(AT2TextureNode *const &a_rcItem)
+template <> void T2DynamicStack<AT2TextureNode *>::PushBack(AT2TextureNode *const &a_rcItem)
 {
     Push();
     new (&Back()) AT2TextureNode *(a_rcItem);
 }
 
-template <> TINT TUnk7F173460Stack<AT2TextureNode *>::Size() const
+template <> TINT T2DynamicStack<AT2TextureNode *>::Size() const
 {
     return m_iCount;
 }
 
-template <> AT2TextureNode *&TUnk7F173460Stack<AT2TextureNode *>::At(TINT a_iIndex)
+template <> AT2TextureNode *&T2DynamicStack<AT2TextureNode *>::At(TINT a_iIndex)
 {
     return *(AT2TextureNode **)((TUINT8 *)GetBlocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }

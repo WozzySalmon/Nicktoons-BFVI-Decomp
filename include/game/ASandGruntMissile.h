@@ -4,7 +4,7 @@
 #include "game/ASandGrunt.h"
 
 struct ASandGruntMissileData;
-class TUnk7F158A78;
+class AModelProjectile;
 
 // A sand grunt that throws projectiles (0x230 bytes). Code in
 // game/Unk7F0DBA30.cpp.
@@ -62,7 +62,7 @@ public:
     ASandGruntMissileData *GetData() const TSTRIPPED;
 
     TINT m_iHandNode;            // 0x220
-    TUnk7F158A78 *m_pProjectile; // 0x224: the one in its hand
+    AModelProjectile *m_pProjectile; // 0x224: the one in its hand
 };
 
 inline TBOOL ASandGruntMissile::IsLoaded() const { return m_pProjectile != TNULL; }

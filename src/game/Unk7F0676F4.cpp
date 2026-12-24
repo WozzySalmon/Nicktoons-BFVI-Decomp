@@ -2,18 +2,18 @@
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0677D4.h"
+#include "game/AAnimatedValue.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue); // cosf
 
-TUnk7F0676F4::TUnk7F0676F4()
+AAnimatedValueSettings::AAnimatedValueSettings()
     : m_fUnk00(1.0f), m_fUnk04(0.0f), m_fUnk08(0.0f), m_iUnk0C(0), m_fUnk10(1.0f), m_fUnk14(1.0f), m_iUnk18(1), m_iUnk1C(1)
 {
 }
 
-TUnk7F0676F4 TUnk7F0676F4::operator=(const TUnk7F0676F4 &a_rcOther)
+AAnimatedValueSettings AAnimatedValueSettings::operator=(const AAnimatedValueSettings &a_rcOther)
 {
     m_fUnk00 = a_rcOther.m_fUnk00;
     m_fUnk04 = a_rcOther.m_fUnk04;
@@ -26,17 +26,17 @@ TUnk7F0676F4 TUnk7F0676F4::operator=(const TUnk7F0676F4 &a_rcOther)
     return *this;
 }
 
-TUnk7F0677D4::TUnk7F0677D4()
+AAnimatedValue::AAnimatedValue()
     : m_fValue(0.0f), m_fRange(0.0f), m_fFrequency(0.0f), m_fStartTime(0.0f), m_fTime(0.0f), m_fEndTime(0.0f), m_bPlaying(TFALSE)
 {
     Init(m_oSettings);
 }
 
-TUnk7F0677D4::~TUnk7F0677D4()
+AAnimatedValue::~AAnimatedValue()
 {
 }
 
-void TUnk7F0677D4::Init(const TUnk7F0676F4 &a_rcSettings)
+void AAnimatedValue::Init(const AAnimatedValueSettings &a_rcSettings)
 {
     m_fRange = a_rcSettings.m_fUnk00 - a_rcSettings.m_fUnk04;
     m_fValue = (a_rcSettings.m_fUnk10 - a_rcSettings.m_fUnk04) / m_fRange;
@@ -74,7 +74,7 @@ void TUnk7F0677D4::Init(const TUnk7F0676F4 &a_rcSettings)
     }
 }
 
-TFLOAT TUnk7F0677D4::GetTime(TFLOAT a_fValue)
+TFLOAT AAnimatedValue::GetTime(TFLOAT a_fValue)
 {
     TFLOAT fTime = 0.0f;
     switch (m_oSettings.m_iUnk18) {
@@ -90,7 +90,7 @@ TFLOAT TUnk7F0677D4::GetTime(TFLOAT a_fValue)
     return fTime;
 }
 
-void TUnk7F0677D4::SetPlaying(TBOOL a_bPlaying, TBOOL a_bReset)
+void AAnimatedValue::SetPlaying(TBOOL a_bPlaying, TBOOL a_bReset)
 {
     if (a_bReset == TTRUE)
         Reset();
@@ -98,14 +98,14 @@ void TUnk7F0677D4::SetPlaying(TBOOL a_bPlaying, TBOOL a_bReset)
     m_bFinished = TFALSE;
 }
 
-void TUnk7F0677D4::Reset()
+void AAnimatedValue::Reset()
 {
     m_fTime = 0.0f;
     m_fValue = (m_oSettings.m_fUnk10 - m_oSettings.m_fUnk04) / m_fRange;
     m_fStartTime = GetTime(m_fValue);
 }
 
-void TUnk7F0677D4::Update(TFLOAT a_fDeltaTime)
+void AAnimatedValue::Update(TFLOAT a_fDeltaTime)
 {
     if (!m_bPlaying) {
         m_bFinished = TTRUE;
@@ -132,12 +132,12 @@ void TUnk7F0677D4::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT TUnk7F0677D4::GetValue()
+TFLOAT AAnimatedValue::GetValue()
 {
     return m_fValue * m_fRange + m_oSettings.m_fUnk04;
 }
 
-void TUnk7F0677D4::SetSettings(const TUnk7F0676F4 &a_rcSettings)
+void AAnimatedValue::SetSettings(const AAnimatedValueSettings &a_rcSettings)
 {
     m_oSettings = a_rcSettings;
     Init(m_oSettings);

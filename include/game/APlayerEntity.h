@@ -4,14 +4,14 @@
 #include "game/ACharEntity.h"
 #include "game/AFXCompositionInstance.h"
 #include "game/AShadow.h"
-#include "game/TUnk80135580.h"
+#include "game/APlayerSettings.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 
 class APropClimbable;
 class APropCrustyShell;
 class TTRB;
-class TUnk7F10E30CEntry;
+class APlayer;
 
 // A character that a player or the AI plays (0x4E0 bytes, abstract): it walks,
 // jumps, climbs, attacks, throws shells, sits in catapults and gets hurt. The
@@ -171,7 +171,7 @@ public:
     // Which character it is.
     virtual TINT GetCharacter();
     // Gives it to a player, or with TNULL to the AI.
-    virtual void SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk);
+    virtual void SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk);
     // Caught by the savage cabbage.
     virtual TBOOL IsTrapped();
     // Does its player push buttons to get free?
@@ -188,7 +188,7 @@ public:
     // How many special attacks it has energy for.
     virtual TINT GetNumSpecials();
     virtual TFLOAT GetTargetRange() = 0;
-    // The texture section of its icon (TUnk7F0785C0).
+    // The texture section of its icon (ALocationIcon).
     virtual const TCHAR *GetIconSection() = 0;
     virtual TINT GetLostSound();
     // Can it be hit (by a_iType) now?
@@ -334,14 +334,14 @@ public:
     void SetRespawnPoint(const TVector4 &a_rcPosition) TSTRIPPED;
 
     // What all characters share.
-    static TUnk80135580 *ms_pData __asm__("lbl_80135580");
+    static APlayerSettings *ms_pData __asm__("lbl_80135580");
     static TTRB *ms_pPlayerTRB __asm__("lbl_8013557C");
 
     TFLOAT m_fStateLength;       // 0x170: of the fidget or of using something
     TUINT m_uiButtons;           // 0x174
     ABaseEntity *m_pShell;       // 0x178: the shell it carries
     AShadow m_oShadow;      // 0x180
-    TUnk7F10E30CEntry *m_pEntry; // 0x1B0: its player, or TNULL
+    APlayer *m_pEntry; // 0x1B0: its player, or TNULL
     ABaseEntity *m_pTarget;      // 0x1B4
     ABaseEntity *m_pUsable;      // 0x1B8: what it can use, or the catapult it is in
     TUINT m_uiPlayerFlags;       // 0x1BC

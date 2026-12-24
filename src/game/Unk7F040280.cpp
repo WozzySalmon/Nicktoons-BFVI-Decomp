@@ -30,26 +30,26 @@
 #include "game/AScriptedCamera.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F013714.h"
-#include "game/TUnk7F033410.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F090D4C.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/ADebrisSoundData.h"
+#include "game/AWorldLight.h"
+#include "game/AGameEventManager.h"
+#include "game/ACharacterEffects.h"
+#include "game/ABonusGame.h"
 #include "game/AEntityLoader.h"
-#include "game/TUnk80135084.h"
-#include "game/TUnk80135090.h"
+#include "game/ACharacterLoader.h"
+#include "game/ACharacterStreamer.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk7F072E50.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMenuVortex.h"
+#include "game/AMusicManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AWaypointData.h"
 #include "game/T2GUI.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern TINT lbl_801352E8 __asm__("lbl_801352E8");
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
@@ -80,7 +80,7 @@ ALoadLevelState::ALoadLevelState(const TCHAR *a_szLevel)
       m_vAngles(TVector4::VEC_ZERO), m_vSpeeds(TVector4::VEC_ZERO)
 {
     g_pLoadLevelState = this;
-    TUnk801350BC::ms_pSingleton->StopAll();
+    AMusicManager::ms_pSingleton->StopAll();
     m_oName.SetAlpha(0.0f);
     m_oHint.SetAlpha(0.0f);
 }
@@ -103,9 +103,9 @@ static inline TFLOAT GetAlpha(const T2GUIElement &a_rcElement)
 TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     Unk7F04116C();
-    TUnk7F072E50::ms_pSingleton->m_bShown = TTRUE;
+    AMenuVortex::ms_pSingleton->m_bShown = TTRUE;
     if (m_eState <= STATE_CreateEntities) {
-        TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
+        AMenuVortex::ms_pSingleton->m_fAlpha = 1.0f;
         TFLOAT fAlpha = GetAlpha(m_oPicture);
         if (fAlpha > 0.0f) {
             fAlpha = TMath::Max(fAlpha - a_fDeltaTime * 6.0f, 0.0f);
@@ -114,7 +114,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             m_oHint.SetAlpha(1.0f - fAlpha);
         }
     } else {
-        TUnk7F072E50::ms_pSingleton->m_fAlpha = GetAlpha(m_oName);
+        AMenuVortex::ms_pSingleton->m_fAlpha = GetAlpha(m_oName);
     }
 
     switch (m_eState) {
@@ -191,12 +191,12 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             AAssetStreaming::ms_pSingleton->FreeJob(m_pTexturesJob);
             m_pJob = TNULL;
             m_pTexturesJob = TNULL;
-            TUnk7F0AF39C::ms_pSingleton->Load("data/BonusLevelData.trb");
+            ABonusGame::ms_pSingleton->Load("data/BonusLevelData.trb");
             SetState(STATE_WaitForBonusData);
         }
         break;
     case STATE_WaitForBonusData:
-        if (TUnk7F0AF39C::ms_pSingleton->IsLoaded() == TTRUE)
+        if (ABonusGame::ms_pSingleton->IsLoaded() == TTRUE)
             SetState(STATE_LoadNetwork);
         break;
     case STATE_LoadNetwork:
@@ -215,7 +215,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
     case STATE_WaitForEffects:
         if (TSingleton<AFXCompositionManager>::ms_pSingleton->IsDoneLoading()) {
             TSingleton<AProjectileManager>::ms_pSingleton->StartLoading("data/FXProjectiles.trb");
-            TUnk7F090D4C::ms_pSingleton->Initialise();
+            ACharacterEffects::ms_pSingleton->Initialise();
             SetState(STATE_WaitForProjectiles);
         }
         break;
@@ -230,14 +230,14 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_LoadSounds:
         if (!IsLevelSoundLoading()) {
-            TUnk7F013714::ms_pSingleton->Load();
+            ADebrisSoundData::ms_pSingleton->Load();
             SetState(STATE_WaitForSounds);
         } else {
             UpdateLevelSoundLoad();
         }
         break;
     case STATE_WaitForSounds:
-        if (TUnk7F013714::ms_pSingleton->IsLoaded() == TTRUE) {
+        if (ADebrisSoundData::ms_pSingleton->IsLoaded() == TTRUE) {
             AGUIManager::ms_pSingleton->LoadLibrary(2);
             AGUIManager::ms_pSingleton->LoadLibrary(3);
             AGUIManager::ms_pSingleton->LoadLibrary(4);
@@ -253,7 +253,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
     case STATE_StartEntities: {
         TString8 strLighting;
         GetPath("Lighting.trb", strLighting);
-        TUnk7F033410 *pLight = new TUnk7F033410();
+        AWorldLight *pLight = new AWorldLight();
         pLight->Load(strLighting);
         lbl_801352E8 = 0;
         TString8 strFolder("data/");
@@ -265,7 +265,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     case STATE_CreateEntities:
         if (!m_pEntities->Update(a_fDeltaTime)) {
-            TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
+            TSingleton<TResetMonitor>::ms_pSingleton->ExitOnReset(1);
             LoadModelSounds();
             delete m_pEntities;
             m_pEntities = TNULL;
@@ -333,14 +333,14 @@ void ALoadLevelState::SetState(STATE a_eState)
         break;
     }
     case STATE_LoadCharacters: {
-        m_pCharacters = new TUnk80135090(TFALSE);
+        m_pCharacters = new ACharacterStreamer(TFALSE);
         TString8 strFolder("data/");
         strFolder += m_strLevel;
         TString8 strList(strFolder);
         strList += "/FileList.txt";
         TFile *pFile = TFile::Create(TString8(strList.GetBuffer()), TFILEMODE_READ);
         pFile->Destroy();
-        TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
+        TSingleton<TResetMonitor>::ms_pSingleton->ExitOnReset(1);
         m_pCharacters->ReadFileList(strFolder.GetBuffer());
         m_pCharacters->StartLoading();
         break;
@@ -373,8 +373,8 @@ void ALoadLevelState::Unk7F04116C() {}
 
 void ALoadLevelState::OnInsertion()
 {
-    TUnk7F072E50::ms_pSingleton->m_bShown = TTRUE;
-    TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
+    AMenuVortex::ms_pSingleton->m_bShown = TTRUE;
+    AMenuVortex::ms_pSingleton->m_fAlpha = 1.0f;
     g_oTheApp.m_pRenderer->Update(0.0f);
     g_oTheApp.SetRenderWorld(TFALSE);
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TTRUE;
@@ -387,7 +387,7 @@ void ALoadLevelState::OnInsertion()
 
 void ALoadLevelState::OnRemoval()
 {
-    TUnk7F072E50::ms_pSingleton->m_bShown = TFALSE;
+    AMenuVortex::ms_pSingleton->m_bShown = TFALSE;
     lbl_80135134->GetCurrentCamera()->Lock(TFALSE);
     lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {
@@ -565,9 +565,9 @@ TBOOL ALoadLevelState::IsLevelWithoutCharacters(const TCHAR *a_szLevel)
 
 void ALoadLevelState::LoadPlayers()
 {
-    m_pModels = new TUnk80135084(TFALSE);
+    m_pModels = new ACharacterLoader(TFALSE);
     m_pModels->LoadFileList("Data/CAvatars");
-    TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
+    TSingleton<TResetMonitor>::ms_pSingleton->ExitOnReset(1);
     m_bNoCharacters = IsLevelWithoutCharacters(m_strLevel.GetBuffer());
     if (!m_bNoCharacters) {
         TString8 strFolder("data/");
@@ -576,7 +576,7 @@ void ALoadLevelState::LoadPlayers()
         strList += "/FileList.txt";
         TFile *pFile = TFile::Create(TString8(strList.GetBuffer()), TFILEMODE_READ);
         pFile->Destroy();
-        TSingleton<TUnk80196104>::ms_pSingleton->ExitOnReset(1);
+        TSingleton<TResetMonitor>::ms_pSingleton->ExitOnReset(1);
         m_pModels->LoadFileList(strFolder.GetBuffer());
     }
     for (TINT i = 0; i < 2; i++) {

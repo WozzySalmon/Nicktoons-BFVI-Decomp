@@ -7,8 +7,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TThread.h"
 #include "toshi/TMath.h"
-#include "game/TUnk7F28E5DC.h"
-#include "game/TUnk80196104.h"
+#include "game/TLoadingCallback.h"
+#include "game/TResetMonitor.h"
 #include <string.h>
 
 TINT Unk80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");      // sprintf
@@ -177,12 +177,12 @@ TINT TNativeFile::ReadAligned(void *a_pBuffer, TINT a_iSize)
     if (pThread == TNULL) {
         DVDReadAsyncPrio(&m_oFileInfo.m_oInfo, a_pBuffer, a_iSize, m_iPosition, DVDCallback, 2);
         while (DVDGetCommandBlockStatus(&m_oFileInfo.m_oInfo.cb) != 0) {
-            TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-            TUnk80196104::GetSingleton()->ExitOnReset(1);
+            TLoadingCallback::ms_pInstance->InvokeCallback();
+            TResetMonitor::GetSingleton()->ExitOnReset(1);
         }
     } else {
         m_oFileInfo.m_iResult = DVDReadPrio(&m_oFileInfo.m_oInfo, a_pBuffer, a_iSize, m_iPosition, 2);
-        if (TUnk80196104::GetSingleton()->IsReset(1) || m_oFileInfo.m_iResult == -1)
+        if (TResetMonitor::GetSingleton()->IsReset(1) || m_oFileInfo.m_iResult == -1)
             TThread::ExitCurrent();
     }
 
@@ -262,7 +262,7 @@ TBOOL TNativeFile::Open(const TString8 &a_rcFileName, TFILEMODE a_eMode)
 
     m_iPosition = 0;
     m_iSize = m_oFileInfo.m_oInfo.length;
-    m_oReader.Open(TUnk7F192BF0::MODE_READ, m_iSize, this);
+    m_oReader.Open(TBufferedReader::MODE_READ, m_iSize, this);
     return TTRUE;
 }
 

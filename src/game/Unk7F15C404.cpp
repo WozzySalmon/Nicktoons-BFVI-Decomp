@@ -17,18 +17,18 @@ extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 TDEFINE_CLASS_NORUNTIME(AGenericProjectile, AProjectile, 0x0, 1);
 
-TUnk7F15C428::TUnk7F15C428(AGenericProjectile *a_pOwner, TINT a_iMask, TINT a_iFlags)
+AProjectileCollision::AProjectileCollision(AGenericProjectile *a_pOwner, TINT a_iMask, TINT a_iFlags)
 {
     m_pOwner = a_pOwner;
     m_iFlags = a_iFlags;
     m_iMask = a_iMask;
 }
 
-void TUnk7F15C428::CheckMove(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
+void AProjectileCollision::CheckMove(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
 {
     if (TVector4::DistanceSq(a_rcFrom, a_rcTo) < g_fEpsilon)
         return;
-    TUnk7F15C448Result oResult;
+    AProjectileHit oResult;
     if (Collide(a_rcFrom, a_rcTo, oResult)) {
         if (oResult.m_pEntity) {
             if (oResult.m_pEntity->GetFlags() & 0x10)
@@ -42,7 +42,7 @@ void TUnk7F15C428::CheckMove(const TVector4 &a_rcFrom, const TVector4 &a_rcTo)
     }
 }
 
-TBOOL TUnk7F15C568::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+TBOOL AProjectileBoxCollision::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, AProjectileHit &a_rResult)
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
@@ -59,12 +59,12 @@ TBOOL TUnk7F15C568::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TU
     return TFALSE;
 }
 
-TUnk7F15C758::TUnk7F15C758(AGenericProjectile *a_pOwner, TFLOAT a_fRadius, TINT a_iMask, TINT a_iFlags)
-    : TUnk7F15C428(a_pOwner, a_iMask, a_iFlags), m_fRadius(a_fRadius)
+AProjectileSphereCollision::AProjectileSphereCollision(AGenericProjectile *a_pOwner, TFLOAT a_fRadius, TINT a_iMask, TINT a_iFlags)
+    : AProjectileCollision(a_pOwner, a_iMask, a_iFlags), m_fRadius(a_fRadius)
 {
 }
 
-TBOOL TUnk7F15C758::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+TBOOL AProjectileSphereCollision::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, AProjectileHit &a_rResult)
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
@@ -81,7 +81,7 @@ TBOOL TUnk7F15C758::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TU
     return TFALSE;
 }
 
-TBOOL TUnk7F15C994::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TUnk7F15C448Result &a_rResult)
+TBOOL AProjectileRayCollision::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, AProjectileHit &a_rResult)
 {
     TVector4 vDirection = a_rcTo - a_rcFrom;
     TFLOAT fDistance = vDirection.NormaliseMag();
@@ -95,7 +95,7 @@ TBOOL TUnk7F15C994::Collide(const TVector4 &a_rcFrom, const TVector4 &a_rcTo, TU
     return TFALSE;
 }
 
-AGenericProjectile::AGenericProjectile(TINT a_iType, TUnk7F15C428 *a_pCollision)
+AGenericProjectile::AGenericProjectile(TINT a_iType, AProjectileCollision *a_pCollision)
     : m_fTime(-1.0f), m_fLifetime(8.0f), m_vPosition(TVector4::VEC_ZERO), m_vVelocity(TVector4::VEC_ZERO), m_vAcceleration(TVector4::VEC_ZERO),
       m_pCollision(a_pCollision), m_iAttackType(0), m_iDamage(0), m_iRecoil(0), m_fRadius(0.0f),
       m_uiProjectileFlags(FLAG_Collides | FLAG_HasLifetime), m_pEffect(TNULL)
@@ -195,7 +195,7 @@ void AGenericProjectile::Deactivate(TBOOL a_bExplode)
     m_uiProjectileFlags &= ~FLAG_Unk4;
 }
 
-void AGenericProjectile::HitEntity(TUnk7F15C448Result *a_pHit)
+void AGenericProjectile::HitEntity(AProjectileHit *a_pHit)
 {
     Damage(a_pHit->m_pEntity);
 }

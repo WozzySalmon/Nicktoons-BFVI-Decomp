@@ -3,7 +3,7 @@
 
 #include "game/ABaseMenuState.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIText.h"
 #include "game/AInputManager2.h"
 #include "toshi/TString16.h"
 
@@ -25,8 +25,8 @@ public:
     TString16 m_strTitle;                 // 0x15D4
     TString16 m_strText;                  // 0x15E0
     AInputHelper m_oUnk15EC;              // 0x15EC
-    TUnk7F071B74 m_oPrompt;               // 0x160C
-    TUnk7F071B74 m_oText;                 // 0x1780
+    AGUIText m_oPrompt;               // 0x160C
+    AGUIText m_oText;                 // 0x1780
 };
 
 #endif

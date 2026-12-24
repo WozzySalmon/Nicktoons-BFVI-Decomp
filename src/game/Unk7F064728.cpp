@@ -9,8 +9,8 @@
 #include "game/SaveLoadSKU.h"
 #include "game/ACheatManager.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F0683D0.h"
-#include "game/TUnk7F06E174.h"
+#include "game/AGUIButton.h"
+#include "game/AGUIMenuEntry.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
@@ -82,7 +82,7 @@ void ACheatsMenuState::OnInsertion()
             TINT iValue = GetChoice(lbl_801350EC->GetValue(i));
             m_apItems[i]->m_oValues.Choose(iValue);
         } else {
-            TUnk7F0683D0 *pItem = m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+            AGUIButton *pItem = m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
             pItem->SetEnabled(TFALSE);
         }
     }
@@ -102,7 +102,7 @@ void ACheatsMenuState::OnRemoval()
     case 3:
     case 4:
         for (TINT i = 0; i < NUM_CHEATS; i++) {
-            TUnk7F06DE8C *pItem = m_apItems[i];
+            AGUIMenuChoice *pItem = m_apItems[i];
             if (pItem) {
                 TINT iOn = GetOn(pItem->m_oValues.GetChosen());
                 lbl_801350EC->SetValue(i, iOn);

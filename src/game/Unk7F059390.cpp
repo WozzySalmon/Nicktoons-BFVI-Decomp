@@ -5,18 +5,18 @@
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
 #include "game/ABonusLevelFailMenuState.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/ABonusGame.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGUIText.h"
+#include "game/AGameEventManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
+extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelFailMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -40,7 +40,7 @@ ABonusLevelFailMenuState::~ABonusLevelFailMenuState()
 void ABonusLevelFailMenuState::OnInsertion()
 {
     m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk7F06B4D4Style *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
     m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
     m_oUnk2C.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
@@ -64,13 +64,13 @@ void ABonusLevelFailMenuState::OnRemoval()
 {
     m_oText.RemoveSelf();
     ABaseMenuState::OnRemoval();
-    TUnk7F0AF39C::ms_pSingleton->Next();
+    ABonusGame::ms_pSingleton->Next();
 }
 
 TBOOL ABonusLevelFailMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15EC.Update(a_fDeltaTime);
-    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
+    if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
         AInputHelperResult oResult = m_oUnk15EC.IsJustDownWithResult(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)

@@ -805,7 +805,7 @@ inline: `0.0f, 1.0f` in front of a random number's own two constants means
 `GetFloatMinMax(0.0f, 1.0f)`, which compiles to the same instructions as
 `GetFloat()` (AFairy::OnEnterState); `0.05f` in front of the `1.0f` of
 `0.05f * (fSine + 1.0f) + 1.0f` means an inline that takes the 0.05f
-(TUnk7F05D300::Tick). `tools/fncmp.py` compares each constant's value and not
+(ATrophyPicture::Tick). `tools/fncmp.py` compares each constant's value and not
 its place, so a function can be `VERIFIED` and its file still not link: compare
 the pools with `tools/poolmap.py UNIT`, for unfinished functions too.
 

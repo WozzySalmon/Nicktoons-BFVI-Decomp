@@ -7,17 +7,17 @@
 #include "game/ASplashScreenState.h"
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F043D8C.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F0683D0.h"
+#include "game/ATextMovieState.h"
+#include "game/AMenuBackground.h"
+#include "game/AGUIButton.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
 void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
@@ -62,8 +62,8 @@ void ASplashScreenState::OnRemoval()
         AMainMenuState *pMenu = new (g_apPoolBlocks[0]) AMainMenuState();
         pMenu->Enter(0);
     } else {
-        TUnk801350BC::ms_pSingleton->StopAll();
-        TUnk7F043D8C *pMovie = new (g_apPoolBlocks[0]) TUnk7F043D8C(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
+        AMusicManager::ms_pSingleton->StopAll();
+        ATextMovieState *pMovie = new (g_apPoolBlocks[0]) ATextMovieState(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
         pMovie->m_bAnyButton = 1;
         AGameStateController::ms_pSingleton->PushState(pMovie);
     }
@@ -77,7 +77,7 @@ TBOOL ASplashScreenState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iNext = Next_Movie;
         return TTRUE;
     }
-    if ((m_oText.m_iState == TUnk7F0683D0::STATE_Pressed) == TTRUE) {
+    if ((m_oText.m_iState == AGUIButton::STATE_Pressed) == TTRUE) {
         m_iNext = Next_MainMenu;
         return TTRUE;
     }

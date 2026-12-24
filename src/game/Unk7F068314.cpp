@@ -6,29 +6,29 @@
 #include "game/SoundFunctions.h"
 #include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F0683D0.h"
+#include "game/AGUIButton.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
 // The controller that pressed a button last.
 void *lbl_80135238 = TNULL;
 
-TUnk7F0683D0::TUnk7F0683D0()
-    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374),
+AGUIButton::AGUIButton()
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374),
       m_pTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C), m_pfnCallback(TNULL), m_pUserData(TNULL),
       m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
 }
 
-TUnk7F0683D0::TUnk7F0683D0(const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7F0683D0Style *a_pTextStyle)
-    : TUnk7F07347C(TFALSE, TFALSE, a_pFrameStyle), m_pTextStyle(a_pTextStyle), m_pfnCallback(TNULL), m_pUserData(TNULL),
+AGUIButton::AGUIButton(const AGUIFrameStyle *a_pFrameStyle, const AGUIButtonStyle *a_pTextStyle)
+    : AGUIFrame(TFALSE, TFALSE, a_pFrameStyle), m_pTextStyle(a_pTextStyle), m_pfnCallback(TNULL), m_pUserData(TNULL),
       m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
 }
 
-TUnk7F0683D0::~TUnk7F0683D0()
+AGUIButton::~AGUIButton()
 {
     m_oText.RemoveSelf();
     m_oContent.RemoveSelf();
@@ -36,7 +36,7 @@ TUnk7F0683D0::~TUnk7F0683D0()
     m_oUnderlineArea.RemoveSelf();
 }
 
-void TUnk7F0683D0::Init()
+void AGUIButton::Init()
 {
     m_oContent.SetAnchors(4, 4);
     m_oUnderlineArea.SetAnchors(7, 7);
@@ -50,7 +50,7 @@ void TUnk7F0683D0::Init()
     m_oUnderline.SetElement(&m_oUnderlineArea);
 }
 
-void TUnk7F0683D0::SetTextStyle(const TUnk7F0683D0Style *a_pStyle)
+void AGUIButton::SetTextStyle(const AGUIButtonStyle *a_pStyle)
 {
     m_pTextStyle = a_pStyle;
     m_pFont = AFontManager::GetFont(a_pStyle->m_iFont);
@@ -58,13 +58,13 @@ void TUnk7F0683D0::SetTextStyle(const TUnk7F0683D0Style *a_pStyle)
     SetText(m_wszText);
 }
 
-void TUnk7F0683D0::SetStyle(const TUnk7F07347CStyle *a_pStyle)
+void AGUIButton::SetStyle(const AGUIFrameStyle *a_pStyle)
 {
-    TUnk7F07347C::SetStyle(a_pStyle);
+    AGUIFrame::SetStyle(a_pStyle);
     SetText(m_wszText);
 }
 
-void TUnk7F0683D0::SetText(const TWCHAR *a_wszText)
+void AGUIButton::SetText(const TWCHAR *a_wszText)
 {
     TFLOAT fScreenWidth, fScreenHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
@@ -94,13 +94,13 @@ void TUnk7F0683D0::SetText(const TWCHAR *a_wszText)
     m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnk608 * fTextHeight * 0.5f);
 }
 
-void TUnk7F0683D0::SetEnabled(TBOOL a_bEnabled)
+void AGUIButton::SetEnabled(TBOOL a_bEnabled)
 {
     SetHighlighted(a_bEnabled, TTRUE);
     m_bEnabled = a_bEnabled;
 }
 
-void TUnk7F0683D0::SetHighlighted(TBOOL a_bHighlighted, TBOOL a_bForce)
+void AGUIButton::SetHighlighted(TBOOL a_bHighlighted, TBOOL a_bForce)
 {
     SetFlag210(FLAG210_Highlighted, a_bHighlighted);
     if (a_bHighlighted) {
@@ -116,21 +116,21 @@ void TUnk7F0683D0::SetHighlighted(TBOOL a_bHighlighted, TBOOL a_bForce)
     }
 }
 
-void TUnk7F0683D0::Select()
+void AGUIButton::Select()
 {
     SetHighlighted(TTRUE, TFALSE);
     m_oText.SetColour(PackColour(m_pTextStyle->m_afSelectedColour[0], m_pTextStyle->m_afSelectedColour[1], m_pTextStyle->m_afSelectedColour[2], 1.0f));
     m_uiFlags210 |= FLAG210_Selected;
 }
 
-void TUnk7F0683D0::Deselect()
+void AGUIButton::Deselect()
 {
     SetHighlighted(TFALSE, TTRUE);
     m_oText.SetColour(PackColour(m_pTextStyle->m_afHighlightedColour[0], m_pTextStyle->m_afHighlightedColour[1], m_pTextStyle->m_afHighlightedColour[2], 1.0f));
     m_uiFlags210 &= ~FLAG210_Selected;
 }
 
-void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
+void AGUIButton::Tick(TFLOAT a_fDeltaTime)
 {
     m_uiFlags210 &= ~FLAG210_Down;
     if (IsFlagged(FLAG210_Highlighted) == TTRUE && !IsFlagged(FLAG210_Locked)) {
@@ -166,7 +166,7 @@ void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F0683D0::ResetColour()
+void AGUIButton::ResetColour()
 {
     m_oText.SetColour(PackColour(m_pTextStyle->m_afHighlightedColour[0], m_pTextStyle->m_afHighlightedColour[1], m_pTextStyle->m_afHighlightedColour[2], 1.0f));
     m_bNotPressed = TTRUE;
@@ -174,16 +174,16 @@ void TUnk7F0683D0::ResetColour()
         m_oText.SetColour(PackColour(m_pTextStyle->m_afSelectedColour[0], m_pTextStyle->m_afSelectedColour[1], m_pTextStyle->m_afSelectedColour[2], 1.0f));
 }
 
-void TUnk7F0683D0::Release()
+void AGUIButton::Release()
 {
     m_iState = STATE_Wait;
     ResetColour();
 }
 
-void TUnk7F0683D0::InitAnimation()
+void AGUIButton::InitAnimation()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 0;
     oSettings.m_iUnk18 = 2;
     oSettings.m_fUnk00 = pData->m_fUnk5E8;
@@ -193,18 +193,18 @@ void TUnk7F0683D0::InitAnimation()
     m_oScale.SetSettings(oSettings);
 }
 
-void TUnk7F0683D0::UpdateScale(TFLOAT a_fDeltaTime)
+void AGUIButton::UpdateScale(TFLOAT a_fDeltaTime)
 {
     m_oScale.Update(a_fDeltaTime);
     SetElementScale(&m_oContent, 1.0f, m_oScale.GetValue());
 }
 
-void TUnk7F0683D0::SetLocked(TBOOL a_bLocked)
+void AGUIButton::SetLocked(TBOOL a_bLocked)
 {
     SetFlag210(FLAG210_Locked, a_bLocked);
 }
 
-TBOOL TUnk7F0683D0::IsPressed()
+TBOOL AGUIButton::IsPressed()
 {
     return m_iState == STATE_Pressed;
 }

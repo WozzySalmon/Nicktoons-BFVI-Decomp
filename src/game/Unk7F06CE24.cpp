@@ -6,22 +6,22 @@
 #include "toshi/TStringManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F06CE24.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGUISaveSlot.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F06CE24::TUnk7F06CE24(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
-    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374)
+AGUISaveSlot::AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374)
 {
     Create(a_iNumber, a_pSlot, a_wszEmpty, a_bUnk);
     ShowFrame(TFALSE);
     InitAnimation();
 }
 
-TUnk7F06CE24::~TUnk7F06CE24()
+AGUISaveSlot::~AGUISaveSlot()
 {
     m_aTexts[TEXT_Level].m_oText.RemoveSelf();
     m_aTexts[TEXT_Percent].m_oText.RemoveSelf();
@@ -33,14 +33,14 @@ TUnk7F06CE24::~TUnk7F06CE24()
     m_oPicture.RemoveSelf();
 }
 
-void TUnk7F06CE24::Tick(TFLOAT a_fDeltaTime)
+void AGUISaveSlot::Tick(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
+void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
 
@@ -80,11 +80,11 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     T2GUITextureSection *pNoPicture = TNULL;
     TINT iLevel = -1;
     if (a_pSlot->m_iUnk0 == TTRUE) {
-        TUnk7F0A7A5C &rGame = a_pSlot->m_oUnk4;
+        ASavedGame &rGame = a_pSlot->m_oUnk4;
         iLevel = rGame.m_iUnk0;
         if (iLevel == -1)
             iLevel = 0;
-        TUnk7F086C1C *pGame = lbl_801352C8;
+        AGameEventManager *pGame = lbl_801352C8;
         TStringManager::String16Copy(m_aTexts[TEXT_Level].m_awText, pGame->GetLevelName(iLevel), 0x100);
         m_aTexts[TEXT_Level].m_oText.ShowText(m_aTexts[TEXT_Level].m_awText, TTRUE);
         m_aTexts[TEXT_Level].m_oText.GetDimensions(fLevelWidth, fLevelHeight);
@@ -174,7 +174,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     m_oInput.AddMapping(1, TFALSE, -1.0f);
 }
 
-void TUnk7F06CE24::SetEnabled(TBOOL a_bEnabled)
+void AGUISaveSlot::SetEnabled(TBOOL a_bEnabled)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (a_bEnabled == TTRUE)
@@ -184,7 +184,7 @@ void TUnk7F06CE24::SetEnabled(TBOOL a_bEnabled)
     m_bEnabled = a_bEnabled;
 }
 
-void TUnk7F06CE24::Select()
+void AGUISaveSlot::Select()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     SetTextColour(PackColour(pData->m_afUnk62C[0], pData->m_afUnk62C[1], pData->m_afUnk62C[2], 1.0f));
@@ -192,7 +192,7 @@ void TUnk7F06CE24::Select()
     m_oScale.SetPlaying(TTRUE, TFALSE);
 }
 
-void TUnk7F06CE24::Deselect()
+void AGUISaveSlot::Deselect()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (m_bEnabled == TTRUE) {
@@ -203,16 +203,16 @@ void TUnk7F06CE24::Deselect()
     }
 }
 
-void TUnk7F06CE24::SetTextColour(TUINT32 a_uiColour)
+void AGUISaveSlot::SetTextColour(TUINT32 a_uiColour)
 {
     for (TINT i = 0; i < NUM_TEXTS; i++)
         m_aTexts[i].m_oText.T2GUIElement::SetColour(a_uiColour);
 }
 
-void TUnk7F06CE24::InitAnimation()
+void AGUISaveSlot::InitAnimation()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 0;
     oSettings.m_iUnk18 = 2;
     oSettings.m_fUnk00 = pData->m_fUnk5E8;
@@ -222,13 +222,13 @@ void TUnk7F06CE24::InitAnimation()
     m_oScale.SetSettings(oSettings);
 }
 
-void TUnk7F06CE24::UpdateScale(TFLOAT a_fDeltaTime)
+void AGUISaveSlot::UpdateScale(TFLOAT a_fDeltaTime)
 {
     m_oScale.Update(a_fDeltaTime);
     SetElementScale(&m_oNumberArea, 1.0f, m_oScale.GetValue());
 }
 
-T2GUITextureSection *TUnk7F06CE24::GetLevelSection(TINT a_iLevel)
+T2GUITextureSection *AGUISaveSlot::GetLevelSection(TINT a_iLevel)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     const TCHAR *szName = TNULL;
@@ -278,7 +278,7 @@ T2GUITextureSection *TUnk7F06CE24::GetLevelSection(TINT a_iLevel)
     return T2GUITextureSectionManager::GetTextureSection(szBuffer);
 }
 
-TBOOL TUnk7F06CE24::IsPressed()
+TBOOL AGUISaveSlot::IsPressed()
 {
     return m_oScale.IsFinished() ? TFALSE : m_oInput.IsJustDown(1);
 }

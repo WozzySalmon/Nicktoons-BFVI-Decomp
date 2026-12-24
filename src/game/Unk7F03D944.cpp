@@ -9,7 +9,7 @@
 #include "game/AInputHelper.h"
 #include "game/AAutosaveManager.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F13BCD0.h"
+#include "game/APickupStatsDisplay.h"
 
 
 TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);

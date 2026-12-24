@@ -3,19 +3,19 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0726C4.h"
+#include "game/AGUIDoubleText.h"
 #include "game/AGUIManager.h"
 
-TUnk7F0726C4::TUnk7F0726C4()
+AGUIDoubleText::AGUIDoubleText()
 {
     Init();
 }
 
-TUnk7F0726C4::~TUnk7F0726C4()
+AGUIDoubleText::~AGUIDoubleText()
 {
 }
 
-void TUnk7F0726C4::Init()
+void AGUIDoubleText::Init()
 {
     m_oText1.SetAnchors(0, 0);
     m_oText2.SetAnchors(6, 6);
@@ -23,14 +23,14 @@ void TUnk7F0726C4::Init()
     AddChildTail(&m_oText2);
 }
 
-void TUnk7F0726C4::SetTexts(const TWCHAR *a_wszText1, const TWCHAR *a_wszText2)
+void AGUIDoubleText::SetTexts(const TWCHAR *a_wszText1, const TWCHAR *a_wszText2)
 {
     m_oText1.ShowText(a_wszText1, TTRUE);
     m_oText2.ShowText(a_wszText2, TTRUE);
     UpdateSize();
 }
 
-void TUnk7F0726C4::UpdateSize()
+void AGUIDoubleText::UpdateSize()
 {
     TFLOAT fWidth1, fHeight1;
     m_oText1.GetDimensions(fWidth1, fHeight1);
@@ -41,7 +41,7 @@ void TUnk7F0726C4::UpdateSize()
     SetDimensions(fWidth, fHeight);
 }
 
-void TUnk7F0726C4::SetColour(TUINT32 a_uiColour)
+void AGUIDoubleText::SetColour(TUINT32 a_uiColour)
 {
     m_oText1.SetColour(a_uiColour);
     m_oText2.SetColour(a_uiColour);

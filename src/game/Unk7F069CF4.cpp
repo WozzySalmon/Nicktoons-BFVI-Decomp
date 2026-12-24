@@ -3,27 +3,27 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F069CF4.h"
+#include "game/AGUIColourAnimation.h"
 
-TUnk7F069CF4::TUnk7F069CF4()
-    : TUnk7F069FD0(TNULL), m_uiFrom(0), m_uiTo(0)
+AGUIColourAnimation::AGUIColourAnimation()
+    : AGUIAnimation(TNULL), m_uiFrom(0), m_uiTo(0)
 {
 }
 
-TUnk7F069CF4::~TUnk7F069CF4()
+AGUIColourAnimation::~AGUIColourAnimation()
 {
 }
 
-void TUnk7F069CF4::Start(T2GUIElement *a_pElement, TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
+void AGUIColourAnimation::Start(T2GUIElement *a_pElement, TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
 {
     SetColours(a_uiFrom, a_uiTo, a_fTime);
     AddElement(a_pElement);
     m_oValue.SetPlaying(TTRUE, TFALSE);
 }
 
-void TUnk7F069CF4::SetColours(TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
+void AGUIColourAnimation::SetColours(TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
 {
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     oSettings.m_fUnk00 = GetColourDistance(a_uiFrom, a_uiTo);
     oSettings.m_iUnk0C = 0;
     oSettings.m_fUnk04 = 0.0f;
@@ -35,7 +35,7 @@ void TUnk7F069CF4::SetColours(TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
     m_uiTo = a_uiTo;
 }
 
-void TUnk7F069CF4::Update(TFLOAT a_fDeltaTime)
+void AGUIColourAnimation::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bPlaying) {
         m_oValue.Update(a_fDeltaTime);
@@ -54,12 +54,12 @@ void TUnk7F069CF4::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F069CF4::Reset()
+void AGUIColourAnimation::Reset()
 {
     m_oValue.Reset();
 }
 
-void TUnk7F069CF4::SetPlaying(TBOOL a_bPlaying)
+void AGUIColourAnimation::SetPlaying(TBOOL a_bPlaying)
 {
     m_oValue.SetPlaying(a_bPlaying, TFALSE);
     m_bPlaying = a_bPlaying;

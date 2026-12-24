@@ -11,7 +11,7 @@
 #include "game/ARandom.h"
 #include "game/AGndMotorComponent.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
@@ -44,7 +44,7 @@ AFairy::~AFairy() {}
 void AFairy::Create()
 {
     AVisibleEntity::Create();
-    m_pPlayer = TUnk8013558C::ms_pSingleton->FindCharacter(5);
+    m_pPlayer = APlayerManager::ms_pSingleton->FindCharacter(5);
     TVector4 vPosition = m_pPlayer->GetPosition();
     vPosition.y -= GetFairyData()->m_fHeight;
     vPosition.x += GetFairyData()->m_fOrbitRadius;

@@ -1,10 +1,10 @@
-// Unit 0x7F0AC32C-0x7F0ACA44: TUnk7F0AC32C, the memory-card job that writes
+// Unit 0x7F0AC32C-0x7F0ACA44: GCSaveFileState, the memory-card job that writes
 // the save file (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
@@ -18,7 +18,7 @@
 #define CARD_SET_ICON_SPEED(stat, n, f) \
     ((stat)->m_uiIconSpeed = (TUINT16)(((stat)->m_uiIconSpeed & ~(3 << (2 * (n)))) | ((f) << (2 * (n)))))
 
-TUnk7F0AC32C::TUnk7F0AC32C(TINT a_iUnk)
+GCSaveFileState::GCSaveFileState(TINT a_iUnk)
 {
     m_iStep = 0;
     m_iFileNo = -1;
@@ -32,7 +32,7 @@ TUnk7F0AC32C::TUnk7F0AC32C(TINT a_iUnk)
     }
 }
 
-void TUnk7F0AC32C::Cancel()
+void GCSaveFileState::Cancel()
 {
     switch (m_iStep) {
     case 2:
@@ -44,7 +44,7 @@ void TUnk7F0AC32C::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F0AC32C::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -99,67 +99,67 @@ GCSaveLoadState *TUnk7F0AC32C::Run(TFLOAT a_fDeltaTime)
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 1);
+                return new GCQuestionState(0x1EE, 0, 0, 0, 1);
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new TUnk7F0ACA44(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iUnk13DC);
             default:
                 m_pSKU->m_iResult = -5;
                 delete this;
-                return new TUnk7F0ACA44(0, 1);
+                return new GCSaveFinishedState(0, 1);
             }
         case SaveLoadSKU::MODE_Unk3:
             switch (m_pSKU->m_iCardResult) {
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 1);
+                return new GCQuestionState(0x1EE, 0, 0, 0, 1);
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new TUnk7F0ACA44(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iUnk13DC);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ACA44(0, 1);
+                return new GCSaveFinishedState(0, 1);
             }
         case SaveLoadSKU::MODE_Unk4:
             switch (m_pSKU->m_iCardResult) {
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 0);
+                return new GCQuestionState(0x1EE, 0, 0, 0, 0);
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new TUnk7F0ACA44(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iUnk13DC);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ACA44(0, 1);
+                return new GCSaveFinishedState(0, 1);
             }
         default:
             switch (m_pSKU->m_iCardResult) {
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 0);
+                return new GCQuestionState(0x1EE, 0, 0, 0, 0);
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new TUnk7F0ACA44(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iUnk13DC);
             default:
                 m_pSKU->m_iResult = -5;
                 delete this;
-                return new TUnk7F0ACA44(0, 1);
+                return new GCSaveFinishedState(0, 1);
             }
         }
     }
     return this;
 }
 
-void TUnk7F0AC32C::SetStep(TINT a_iStep)
+void GCSaveFileState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {
@@ -210,6 +210,6 @@ void TUnk7F0AC32C::SetStep(TINT a_iStep)
     }
 }
 
-TUnk7F0AC32C::~TUnk7F0AC32C()
+GCSaveFileState::~GCSaveFileState()
 {
 }

@@ -8,7 +8,7 @@
 #include "game/ARandom.h"
 #include "game/ASandGruntMissile.h"
 #include "game/ASandGruntMissileBehaviour.h"
-#include "game/TUnk7F158A78.h"
+#include "game/AModelProjectile.h"
 #include "toshi/TMemory.h"
 
 TDEFINE_CLASS(ASandGruntMissile, ASandGrunt, 0x10000, 16);
@@ -86,7 +86,7 @@ void ASandGruntMissile::OnEnterState(TINT a_iState)
         ThrowProjectile();
         break;
     case STATE_Reload:
-        m_pProjectile = (TUnk7F158A78 *)AProjectileManager::GetSingleton()->CreateProjectile(GetProjectileType());
+        m_pProjectile = (AModelProjectile *)AProjectileManager::GetSingleton()->CreateProjectile(GetProjectileType());
         if (m_pProjectile) {
             UpdateProjectile();
             m_pProjectile->SetModelVisible(TTRUE);
@@ -234,7 +234,7 @@ TFLOAT ASandGruntMissile::GetVisualRange() { return GetData()->m_fVisualRange; }
 TINT ASandGruntMissile::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 TFLOAT ASandGruntMissile::GetWidthScale() { return GetData()->m_fWidthScale; }
 TFLOAT ASandGruntMissile::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
-TINT ASandGruntMissile::GetProjectileType() { return PROJECTILETYPE_Unk7F168020; }
+TINT ASandGruntMissile::GetProjectileType() { return PROJECTILETYPE_SandGruntBall; }
 TFLOAT ASandGruntMissile::GetLeaderRange() { return GetData()->m_fLeaderRange * GetData()->m_fLeaderRange; }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 
 class ABaseEntity;
-class TUnk7F07B414;
+class ACollisionHitPool;
 
 // The parabola of an AI character's jump (OpenToshi's), 0xC0 bytes:
 // position(t) = m_vStart + m_vVelocity * t + m_vAcceleration * t * t,
@@ -58,10 +58,10 @@ public:
 
     TBOOL CheckSingleJump(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fGravity, TFLOAT a_fJumpSpeed,
                           TFLOAT a_fDistance, TFLOAT a_fSpeed, TUINT a_uiFlags,
-                          APathfindingComponent::Obstruction *a_pObstruction, TUnk7F07B414 *a_pHits);
+                          APathfindingComponent::Obstruction *a_pObstruction, ACollisionHitPool *a_pHits);
     TBOOL CheckDoubleJump(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fGravity, TFLOAT a_fJumpSpeed,
                           TFLOAT a_fDistance, TFLOAT a_fSpeed, TUINT a_uiFlags,
-                          APathfindingComponent::Obstruction *a_pObstruction, TUnk7F07B414 *a_pHits);
+                          APathfindingComponent::Obstruction *a_pObstruction, ACollisionHitPool *a_pHits);
     // Can a_pOwner jump from a_vStart to a_vGoal? What blocks it goes to
     // a_pObstruction.
     TBOOL CheckValidJump(ABaseEntity *a_pOwner, TVector4 a_vStart, TVector4 a_vGoal, TUINT a_uiFlags,
@@ -80,9 +80,9 @@ public:
     TBOOL IsValidPosition(TVector4 &a_rvPosition, TFLOAT a_fHeight);
     TBOOL CheckJumpCollision(TFLOAT a_fTime);
     TBOOL CheckFullJumpCollision(TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction,
-                                 TUnk7F07B414 *a_pHits);
+                                 ACollisionHitPool *a_pHits);
     // Gathers the collision objects around the whole jump.
-    void CollectHits(TUnk7F07B414 *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
+    void CollectHits(ACollisionHitPool *a_pHits, ABaseEntity *a_pOwner, const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
                      TUINT a_uiFlags, TFLOAT a_fHeight);
     // Does nothing (it is told if the jump is clear).
     void Unk7F14D1D8(TBOOL a_bClear);

@@ -3,7 +3,7 @@
 
 #include "game/AEnemyTypeData.h"
 #include "game/AEnemySchedule.h"
-#include "game/TUnk7F164580.h"
+#include "game/ATurfGruntBehaviour.h"
 
 // The data of an ATurfGruntMelee.
 struct ATurfGruntMeleeData : public AEnemyTypeData {
@@ -21,7 +21,7 @@ struct ATurfGruntMeleeData : public AEnemyTypeData {
 };
 
 // Its behaviour (code in game/Unk7F0DD94C.cpp).
-class ATurfGruntMeleeBehaviour : public TUnk7F164580 {
+class ATurfGruntMeleeBehaviour : public ATurfGruntBehaviour {
 public:
     ATurfGruntMeleeBehaviour(ABaseEntity *a_pEntity);
     virtual ~ATurfGruntMeleeBehaviour();

@@ -2,7 +2,7 @@
 #define GAME_ABASEENTITY_H
 
 #include "game/AEntityIOPacket.h"
-#include "game/TUnk7F0C7868.h"
+#include "game/AEntityOctree.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/AEntityTypeData.h"
 #include "toshi/T2DList.h"
@@ -117,7 +117,7 @@ public:
     TString8 *m_pUnk74;
     AEntityTypeData *m_pUnk78; // its type
     AEntityHashRef *m_pGridItems; // the first of its places in the grid
-    TUnk7F0C7868::Cube *m_pOctreeCube; // where it is in the octree
+    AEntityOctree::Cube *m_pOctreeCube; // where it is in the octree
 };
 
 inline TINT ABaseEntity::GetState() const { return m_iUnk0C; }

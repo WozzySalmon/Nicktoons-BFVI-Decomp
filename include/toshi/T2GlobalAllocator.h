@@ -18,9 +18,9 @@ public:
     virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TMemalign(a_uiAlignment, a_uiSize); }
 };
 
-class TUnk800AEA30 : public T2Allocator {
+class T2MemoryAllocator : public T2Allocator {
 public:
-    TUnk800AEA30() TSTRIPPED;
+    T2MemoryAllocator() TSTRIPPED;
 
     virtual void *Malloc(TUINT a_uiSize) { return TMalloc(a_uiSize, m_pMemBlock); }
     virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TMemalign(a_uiAlignment, a_uiSize, m_pMemBlock); }
@@ -35,7 +35,7 @@ public:
     TMemory::MemBlock *m_pMemBlock; // 0x4
 };
 
-inline TUnk800AEA30::TUnk800AEA30() : m_pMemBlock(TNULL)
+inline T2MemoryAllocator::T2MemoryAllocator() : m_pMemBlock(TNULL)
 {
 }
 

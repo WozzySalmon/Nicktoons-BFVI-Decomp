@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F07B414.h"
+#include "game/ACollisionHitPool.h"
 #include "game/ACollisionModelSet.h"
 #include "game/ACollisionModelInstance.h"
 #include "opcode/Opcode.h"
@@ -80,8 +80,8 @@ static inline TFLOAT Larger(const TFLOAT &a_rf1, const TFLOAT &a_rf2)
 
 // A triangle that a sphere or box touches: its collision group, its plane's
 // normal and its three corners.
-struct TUnk7F07F25CRecord {
-    TUnk7F07F25CRecord() {}
+struct ATriangleHit {
+    ATriangleHit() {}
 
     TINT m_iGroup;                                   // 0x0
     TVector4 m_vNormal; // 0x10
@@ -90,8 +90,8 @@ struct TUnk7F07F25CRecord {
 };
 
 // Sorts them by m_fUnk20.
-struct TUnk7F07F25CSort {
-    TINT operator()(const TUnk7F07F25CRecord &a_rcRecord1, const TUnk7F07F25CRecord &a_rcRecord2) const
+struct ATriangleHitSort {
+    TINT operator()(const ATriangleHit &a_rcRecord1, const ATriangleHit &a_rcRecord2) const
     {
         if (a_rcRecord2.m_fUnk20 < a_rcRecord1.m_fUnk20)
             return 1;
@@ -101,8 +101,8 @@ struct TUnk7F07F25CSort {
     }
 };
 
-typedef T2Vector<TUnk7F07F25CRecord, 100> TUnk7F07F25CVector;
-typedef T2SortedVector<TUnk7F07F25CRecord, TUnk7F07F25CVector, TUnk7F07F25CSort> TUnk7F07F25CHits;
+typedef T2Vector<ATriangleHit, 100> ATriangleHitVector;
+typedef T2SortedVector<ATriangleHit, ATriangleHitVector, ATriangleHitSort> ATriangleHits;
 
 // Half the size of the box around the box a_rcHalfSize turned by a_rcMatrix.
 void RotateHalfSize(TVector4 &a_rvOut, const TVector4 &a_rcHalfSize, const TMatrix44 &a_rcMatrix);
@@ -315,7 +315,7 @@ void ACollisionModel::Reset()
 }
 
 TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                                TUnk7F081930Items *a_pHits, TUINT a_uiMask)
+                                ACollisionRayHits *a_pHits, TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
     const TMatrix44 &rMatrix = a_pList->GetBoneMatrix(pMesh->m_iBoneID);
@@ -375,7 +375,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
                 if (rGroup.uiUnk3 & a_uiMask) {
-                    TUnk7F081930Item *pItem = a_pHits->PushBack();
+                    ACollisionRayHit *pItem = a_pHits->PushBack();
                     pItem->m_pList = a_pList;
                     pItem->m_iMesh = m_iMesh;
                     pItem->m_iTriangle = pFace->mFaceID;
@@ -383,7 +383,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
                 }
             }
             if (bFound) {
-                TUnk7F081930Item *pItem = a_pHits->PushBack();
+                ACollisionRayHit *pItem = a_pHits->PushBack();
                 pItem->m_pList = a_pList;
                 pItem->m_iMesh = m_iMesh;
                 pItem->m_iTriangle = iBest;
@@ -480,8 +480,8 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
     // name are guesses, after the two vectors fn_7F080D24 has at this place.
     TVector4 vPlaneNormal;
     TVector4 vWorld;
-    TUnk7F07F25CHits oHits;
-    TUnk7F07F25CRecord oHit;
+    ATriangleHits oHits;
+    ATriangleHit oHit;
     TPlane oPlane;
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = pFaces[i];
@@ -510,7 +510,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
     TFLOAT fDepth = 0.0f;
     TPlane oPlane2;
     for (TINT j = 0; j < iCount; j++) {
-        TUnk7F07F25CRecord &rHit = oHits.m_aItems[j];
+        ATriangleHit &rHit = oHits.m_aItems[j];
         oPlane2.Set(rHit.m_apVertices[0]->AsVector3(), rHit.m_apVertices[1]->AsVector3(), rHit.m_apVertices[2]->AsVector3());
         TFLOAT fDistance = TMath::Abs(oPlane2.GetDistance(vCenter));
         if (fDistance >= oSphere.mRadius)
@@ -538,7 +538,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
     return iHits > 0;
 }
 
-void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
+void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits,
                                TUINT a_uiMask)
 {
     TModelCollisionData *pMesh = &m_pModel->m_pCollisionMeshes[m_iMesh];
@@ -570,13 +570,13 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
         TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
         const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
         TINT iNumHits = a_pHits->m_iCount;
-        TUnk7F07B414Hits::Item *pItem = &a_pHits->m_aItems[iNumHits];
+        ACollisionHits::Item *pItem = &a_pHits->m_aItems[iNumHits];
         for (TINT i = 0; i < iNumFaces; i++) {
             TINT iFace = pFaces[i];
             TINT iGroup = pCollision->GetGroup(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
             if (rGroup.uiUnk3 & a_uiMask) {
-                pItem->m_uiType = TUnk7F07B414Hits::TYPE_Triangle;
+                pItem->m_uiType = ACollisionHits::TYPE_Triangle;
                 pCollision->GetTriangle(iFace, pItem->m_apVertices);
                 TMath::TriangleUnscaledNormalCounterClockwise(pItem->m_vCenter, pItem->m_apVertices);
                 pItem->m_vCenter.Normalise();
@@ -621,7 +621,7 @@ TBOOL ACollisionModel::CollideAABB(ACollisionModelInstance *a_pList, const TVect
         TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
         const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
         TVector4 vWorld;
-        TUnk7F07F25CRecord oRecord;
+        ATriangleHit oRecord;
         for (TINT i = 0; i < iNumFaces; i++) {
             TINT iFace = pFaces[i];
             pCollision->GetTriangle(iFace, oRecord.m_apVertices);
@@ -788,13 +788,13 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
     oBox.mExtents = vSweptHalfSize;
     lbl_801352B4->m_oBoxCollider.Collide(lbl_801352B4->m_oBoxCache, oBox, *m_pTree);
     if (lbl_801352B4->m_oBoxCollider.GetContactStatus()) {
-        TUnk7F07F25CHits oHits;
-        TUnk7F07F25CHits &rHits = oHits;
+        ATriangleHits oHits;
+        ATriangleHits &rHits = oHits;
         TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
         const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
         TVector4 vWorld;
         {
-            TUnk7F07F25CRecord aRecords[100];
+            ATriangleHit aRecords[100];
             TVector4 vSide1;
             TVector4 vSide2;
             for (TINT i = 0; i < iNumFaces; i++) {
@@ -840,10 +840,10 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
         iNumFaces = rHits.Size();
         if (iNumFaces <= 0)
             return TFALSE;
-        TUnk7F07F25CRecord *pBest = TNULL;
+        ATriangleHit *pBest = TNULL;
         TBOOL bHit = TFALSE;
         for (TINT j = 0; j < iNumFaces; j++) {
-            TUnk7F07F25CRecord &rRecord = rHits.m_aItems[j];
+            ATriangleHit &rRecord = rHits.m_aItems[j];
             TFLOAT fOldTime = a_rfTime;
             if (TCollision::AABBSweptvsTriangle(vCenter, vHalfSize, vDirection, rRecord.m_apVertices, a_rfTime) && a_rfTime < fOldTime) {
                 bHit = TTRUE;
@@ -886,9 +886,9 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
 
 // A triangle the moving sphere touches: its collision group, its plane, the
 // sphere's distance from the plane and its three corners.
-struct TUnk7F080D24Record {
-    TUnk7F080D24Record() {}
-    TUnk7F080D24Record &operator=(const TUnk7F080D24Record &a_rcOther)
+struct ASweptTriangleHit {
+    ASweptTriangleHit() {}
+    ASweptTriangleHit &operator=(const ASweptTriangleHit &a_rcOther)
     {
         m_iGroup = a_rcOther.m_iGroup;
         m_oPlane = a_rcOther.m_oPlane;
@@ -905,8 +905,8 @@ struct TUnk7F080D24Record {
 };
 
 // Sorts them by the distance.
-struct TUnk7F080D24Sort {
-    TINT operator()(const TUnk7F080D24Record &a_rcRecord1, const TUnk7F080D24Record &a_rcRecord2) const
+struct ASweptTriangleHitSort {
+    TINT operator()(const ASweptTriangleHit &a_rcRecord1, const ASweptTriangleHit &a_rcRecord2) const
     {
         TFLOAT fDifference = a_rcRecord1.m_fDistance - a_rcRecord2.m_fDistance;
         if (fDifference > 0.0f)
@@ -917,8 +917,8 @@ struct TUnk7F080D24Sort {
     }
 };
 
-typedef T2Vector<TUnk7F080D24Record, 100> TUnk7F080D24Vector;
-typedef T2SortedVector<TUnk7F080D24Record, TUnk7F080D24Vector, TUnk7F080D24Sort> TUnk7F080D24Hits;
+typedef T2Vector<ASweptTriangleHit, 100> ASweptTriangleHitVector;
+typedef T2SortedVector<ASweptTriangleHit, ASweptTriangleHitVector, ASweptTriangleHitSort> ASweptTriangleHits;
 
 TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                                 TFLOAT &a_rfTime, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TFLOAT &a_rfStep, TUINT a_uiMask,
@@ -947,7 +947,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, cons
     oCapsule.mRadius = a_fRadius;
     lbl_801352B4->m_oCapsuleCollider.Collide(lbl_801352B4->m_oCapsuleCache, oCapsule, *m_pTree, TNULL, TNULL);
 
-    TUnk7F080D24Hits oHits;
+    ASweptTriangleHits oHits;
     if (lbl_801352B4->m_oCapsuleCollider.GetContactStatus()) {
         TVector4 vNormal(0.0f, 0.0f, 0.0f, 1.0f);
         TVector4 vWorld;
@@ -958,7 +958,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, cons
         if (iCount > 100)
             iCount = 100;
 
-        TUnk7F080D24Record oHit;
+        ASweptTriangleHit oHit;
         TPlane oPlane;
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
@@ -988,7 +988,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, cons
         iCount = oHits.Size();
         TFLOAT fBottom = rcStart.y + a_fRadius;
         for (TINT j = 0; j < iCount; j++) {
-            TUnk7F080D24Record &rHit = oHits.m_aItems[j];
+            ASweptTriangleHit &rHit = oHits.m_aItems[j];
             TVector4 vFrom;
             vFrom = rcStart;
             TVector4 vHitNormal;

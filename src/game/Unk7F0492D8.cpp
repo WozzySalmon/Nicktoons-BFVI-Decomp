@@ -4,9 +4,9 @@
 #include "toshi/TObject.h"
 #include "game/ACountdownState.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F0676F4.h"
+#include "game/AAnimatedValueSettings.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIText.h"
 #include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 
@@ -23,13 +23,13 @@ ACountdownState::~ACountdownState() {}
 
 void ACountdownState::OnInsertion()
 {
-    TUnk7F0676F4 oAnim1 = Unk7F049744();
-    TUnk7F0676F4 oAnim2 = Unk7F04981C();
+    AAnimatedValueSettings oAnim1 = Unk7F049744();
+    AAnimatedValueSettings oAnim2 = Unk7F04981C();
     GetUnk40().StartScaling(oAnim1, &m_oUnk40);
     GetUnk40().StartFade(oAnim2, &m_oUnk40);
-    GetUnk40().SetFlag170(TUnk7F071B74::FLAG170_Scales, TTRUE);
-    GetUnk40().SetFlag170(TUnk7F071B74::FLAG170_Fades, TTRUE);
-    GetUnk40().m_uiFlags170 |= TUnk7F071B74::FLAG170_Animated;
+    GetUnk40().SetFlag170(AGUIText::FLAG170_Scales, TTRUE);
+    GetUnk40().SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
+    GetUnk40().m_uiFlags170 |= AGUIText::FLAG170_Animated;
     m_iCount = fn_7F169F80(m_fTime + 1.0f);
     ShowCount();
     AGameState::OnInsertion();
@@ -93,10 +93,10 @@ void ACountdownState::ShowCount()
     m_iState = 1;
 }
 
-TUnk7F0676F4 ACountdownState::Unk7F049744()
+AAnimatedValueSettings ACountdownState::Unk7F049744()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oAnim;
+    AAnimatedValueSettings oAnim;
     oAnim.m_iUnk0C = 1;
     oAnim.m_iUnk18 = 0;
     oAnim.m_fUnk00 = pData->m_fUnk8D4;
@@ -108,10 +108,10 @@ TUnk7F0676F4 ACountdownState::Unk7F049744()
     return oAnim;
 }
 
-TUnk7F0676F4 ACountdownState::Unk7F04981C()
+AAnimatedValueSettings ACountdownState::Unk7F04981C()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oAnim;
+    AAnimatedValueSettings oAnim;
     oAnim.m_fUnk00 = 1.0f;
     oAnim.m_iUnk18 = 1;
     oAnim.m_fUnk14 = pData->m_fUnk8CC;

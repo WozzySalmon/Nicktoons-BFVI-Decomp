@@ -1,7 +1,7 @@
 // Unit 0x7F0AED7C-0x7F0AF39C: ASubtitleManager, the subtitles that are shown.
 #include <new>
 #include "game/AApplication.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/ASubtitleManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"

@@ -1,7 +1,7 @@
 // AProjectileSavageCabbage, the ball that the savage cabbage spits, with a
 // shadow under it.
-// A copy of the table of TUnk7F0909E0 is here too.
-#pragma implementation "TUnk7F0909E0.h"
+// A copy of the table of AShadowGroundFunctor is here too.
+#pragma implementation "AShadowGroundFunctor.h"
 
 #include <new>
 #include "toshi/TTextureNames.h"
@@ -33,7 +33,7 @@ TMatrix44 lbl_800CF780(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 // After the class: the copy of its table comes before the class's.
-#include "game/TUnk7F0909E0.h"
+#include "game/AShadowGroundFunctor.h"
 
 TDEFINE_CLASS(AProjectileSavageCabbage, AGenericProjectile, 0x10000, 16);
 
@@ -41,7 +41,7 @@ TDEFINE_CLASS(AProjectileSavageCabbage, AGenericProjectile, 0x10000, 16);
 static const TFLOAT s_fMaxShadowSlope = DegToRad(50.0f);
 
 AProjectileSavageCabbage::AProjectileSavageCabbage()
-    : AGenericProjectile(17, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_fBlastRadius(2.0f), m_pModel(TNULL), m_pShadow(TNULL),
+    : AGenericProjectile(17, new AProjectileSphereCollision(this, 0.279f, -0x93, 0)), m_fBlastRadius(2.0f), m_pModel(TNULL), m_pShadow(TNULL),
       m_vShadow(TVector4::VEC_ZERO)
 {
     m_pModel = AModelFactory::ms_pSingleton->CreateInstance("seedped.trb", 1);
@@ -88,7 +88,7 @@ void AProjectileSavageCabbage::UpdateModel()
     m_pModel->SetMatrix(oTransform * lbl_800CF780);
 }
 
-void AProjectileSavageCabbage::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileSavageCabbage::OnHitWorld(AProjectileHit *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
@@ -97,7 +97,7 @@ void AProjectileSavageCabbage::OnHitWorld(TUnk7F15C448Result *a_pHit)
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
-        TUnk7F15AC88Hit oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
+        ASimpleAttackMessage oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
         oPacket.m_pUnk4 = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
@@ -106,7 +106,7 @@ void AProjectileSavageCabbage::OnHitWorld(TUnk7F15C448Result *a_pHit)
     }
 }
 
-void AProjectileSavageCabbage::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileSavageCabbage::OnHitPlayer(AProjectileHit *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
@@ -115,7 +115,7 @@ void AProjectileSavageCabbage::OnHitPlayer(TUnk7F15C448Result *a_pHit)
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
-        TUnk7F15AC88Hit oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
+        ASimpleAttackMessage oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
         oPacket.m_pUnk4 = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
@@ -132,8 +132,8 @@ void AProjectileSavageCabbage::UpdateShadow()
             TMath::Abs(m_vShadow.y - vPosition.y) > g_fEpsilon) {
             m_vShadow = vPosition;
             m_pShadow->SetVisible(TTRUE);
-            TUnk7F0909E0 oFunctor;
-            TUnk7F081930Items oHits;
+            AShadowGroundFunctor oFunctor;
+            ACollisionRayHits oHits;
             TFLOAT fDistance = 30.0f;
             ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
                                                                              &oHits, TNULL, &oFunctor, 0, -0xB1, 4);

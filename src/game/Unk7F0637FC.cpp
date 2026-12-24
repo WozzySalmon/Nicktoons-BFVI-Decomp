@@ -6,18 +6,18 @@
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0637FC.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AFindPicture.h"
+#include "game/AGUIText.h"
+#include "game/AGameEventManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F0637FC::TUnk7F0637FC(TINT a_iFind, TINT a_iAnchor)
+AFindPicture::AFindPicture(TINT a_iFind, TINT a_iAnchor)
 {
-    m_pPicture = new (g_apPoolBlocks[0]) TUnk7F0701C0();
+    m_pPicture = new (g_apPoolBlocks[0]) AGUIPolygon();
     m_pPicture->CreateBuffers(4);
-    m_pPicture->SetFlag158(TUnk7F071B74::FLAG170_Fades, TTRUE);
+    m_pPicture->SetFlag158(AGUIText::FLAG170_Fades, TTRUE);
     const TCHAR *szPicture;
     if (lbl_801352C8->IsFound(a_iFind))
         szPicture = GetFindPicture(a_iFind);
@@ -47,7 +47,7 @@ TUnk7F0637FC::TUnk7F0637FC(TINT a_iFind, TINT a_iAnchor)
     SetAnchors(0, 0);
 }
 
-TUnk7F0637FC::~TUnk7F0637FC()
+AFindPicture::~AFindPicture()
 {
     m_pPicture->RemoveSelf();
     delete m_pPicture;
@@ -195,21 +195,21 @@ const TCHAR *GetFindPictureNotFound(TINT a_iFind)
     return "PlaceholderSalvageUnfound";
 }
 
-TUnk7F064078::TUnk7F064078(const TCHAR *a_szLevel, TINT a_iLayout, TINT a_iFirst, TINT a_iCount, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
-    : TUnk7F06F588(a_iLayout == LAYOUT_Column ? a_iCount : 1, a_iLayout == LAYOUT_Row ? a_iCount : 2, a_fRowGap, a_fColumnGap),
+AFindTable::AFindTable(const TCHAR *a_szLevel, TINT a_iLayout, TINT a_iFirst, TINT a_iCount, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
+    : AGUITable(a_iLayout == LAYOUT_Column ? a_iCount : 1, a_iLayout == LAYOUT_Row ? a_iCount : 2, a_fRowGap, a_fColumnGap),
       m_strLevel(a_szLevel), m_iLayout(a_iLayout), m_aFinds(&lbl_80136388, a_iCount, 1), m_iFirst(a_iFirst), m_iCount(a_iCount)
 {
 }
 
-void TUnk7F064078::Create()
+void AFindTable::Create()
 {
-    TUnk7F086C1C::Finds oFinds;
+    AGameEventManager::Finds oFinds;
     lbl_801352C8->GetFinds(m_strLevel, oFinds);
     for (TINT i = m_iFirst; i < oFinds.Size() && i < m_iFirst + m_iCount; i++)
         AddFind(oFinds.At(i));
 }
 
-TUnk7F064078::~TUnk7F064078()
+AFindTable::~AFindTable()
 {
     for (TINT i = 0; i < m_aFinds.Size(); i++) {
         RemoveElement(m_aFinds.At(i));
@@ -218,9 +218,9 @@ TUnk7F064078::~TUnk7F064078()
     m_aFinds.Clear();
 }
 
-void TUnk7F064078::AddFind(TINT a_iFind)
+void AFindTable::AddFind(TINT a_iFind)
 {
-    TUnk7F0637FC *pFind = new (g_apPoolBlocks[0]) TUnk7F0637FC(a_iFind, m_iLayout == LAYOUT_Column ? 0 : 1);
+    AFindPicture *pFind = new (g_apPoolBlocks[0]) AFindPicture(a_iFind, m_iLayout == LAYOUT_Column ? 0 : 1);
     pFind->SetAnchors(0, 0);
     m_aFinds.PushBack(pFind);
     if (m_iLayout == LAYOUT_Row)

@@ -9,7 +9,7 @@
 #include "game/AWildBoarBehaviour.h"
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 

@@ -3,8 +3,8 @@
 
 #include "game/ABaseMenuState.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F05CF2C.h"
-#include "game/TUnk7F071B74.h"
+#include "game/ABonusLevelRounds.h"
+#include "game/AGUIText.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
@@ -24,14 +24,14 @@ public:
         TextLine();
 
         TString16 m_strText;  // 0x0
-        TUnk7F071B74 m_oText; // 0xC
+        AGUIText m_oText; // 0xC
     };
 
     // What is shown of a player.
     struct PlayerLine : public TextLine {
         PlayerLine();
 
-        TUnk7F05CF2C m_oRounds; // 0x180
+        ABonusLevelRounds m_oRounds; // 0x180
     };
 
     ABonusLevelResultsMenuState();

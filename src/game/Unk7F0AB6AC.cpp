@@ -1,10 +1,10 @@
-// Unit 0x7F0AB6AC-0x7F0ABB1C: TUnk7F0AB6AC, the memory-card job that loads
+// Unit 0x7F0AB6AC-0x7F0ABB1C: GCLoadFileState, the memory-card job that loads
 // the save file (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
@@ -14,14 +14,14 @@
 extern const TCHAR g_acSaveGameName[4] = { 'G', 'U', '6', 'E' };
 extern const TCHAR g_acSaveCompany[3] = { '7', '8', '\0' };
 
-TUnk7F0AB6AC::TUnk7F0AB6AC()
+GCLoadFileState::GCLoadFileState()
 {
     m_iStep = 0;
     m_bWrongGame = TFALSE;
     m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1DF), 5.0f);
 }
 
-void TUnk7F0AB6AC::Cancel()
+void GCLoadFileState::Cancel()
 {
     if (m_iStep == 1) {
         while (m_iStep != 3)
@@ -29,7 +29,7 @@ void TUnk7F0AB6AC::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F0AB6AC::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -78,28 +78,28 @@ GCSaveLoadState *TUnk7F0AB6AC::Run(TFLOAT a_fDeltaTime)
             if (m_pSKU->m_iCardResult == -5) {
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F0ABE3C(0x1EE, 0, 0, 0, 0);
+                return new GCQuestionState(0x1EE, 0, 0, 0, 0);
             } else if (m_pSKU->m_iCardResult != 0) {
                 m_pSKU->m_iResult = -5;
                 delete this;
                 if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1)
-                    return new TUnk7F0ABB1C(0, 1);
-                return new TUnk7F0ABB1C(0, 0);
+                    return new GCFinishedState(0, 1);
+                return new GCFinishedState(0, 0);
             } else if (m_pSKU->m_pSaveData->IsValid()) {
                 m_pSKU->m_iResult = 1;
                 if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Load)
                     m_pSKU->m_pSaveData->m_pUnkC->m_oUnk420.Apply();
                 delete this;
-                return new TUnk7F0ABB1C(1, 0);
+                return new GCFinishedState(1, 0);
             }
         }
         m_pSKU->m_iResult = -3;
         delete this;
-        return new TUnk7F0AA9D4();
+        return new GCDeleteFileState();
     }
     return this;
 }
 
-TUnk7F0AB6AC::~TUnk7F0AB6AC()
+GCLoadFileState::~GCLoadFileState()
 {
 }

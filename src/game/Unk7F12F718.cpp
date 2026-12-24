@@ -5,7 +5,7 @@
 #include "game/AModelInstance.h"
 #include "game/AProp.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80135250.h"
+#include "game/AUsePromptManager.h"
 #include "toshi/TModelAnimInterface.h"
 
 class APropLever : public AProp {
@@ -47,7 +47,7 @@ public:
     TINT16 m_iPullAnim;        // 0x14A
     TBOOL m_bPulling;          // 0x14C
     TBOOL m_bUnk150;           // 0x150: set by packets 8 and 9
-    TUnk7F07A048 *m_pTarget;   // 0x154
+    AUsePrompt *m_pTarget;   // 0x154
 };
 
 TClass *APropLever::GetClass() const { return &ms_oClass; }

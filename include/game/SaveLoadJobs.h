@@ -5,14 +5,14 @@
 
 // The memory-card jobs (GCSaveLoadState), each in its own file
 // (game/Unk7F0A9044.cpp to game/Unk7F0ACA44.cpp). The names are the addresses
-// of their constructors; Nicktoons Unite! has them all but TUnk7F0AA8D4.
+// of their constructors; Nicktoons Unite! has them all but GCMessageState.
 
 // The first job of every operation (0x1368 bytes): checks the card in slot A
 // and mounts it, then starts the job for SaveLoadSKU's mode.
-class TUnk7F0A9044 : public GCSaveLoadState {
+class GCCheckCardState : public GCSaveLoadState {
 public:
-    TUnk7F0A9044();
-    virtual ~TUnk7F0A9044();
+    GCCheckCardState();
+    virtual ~GCCheckCardState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
@@ -22,27 +22,27 @@ public:
 
 // Looks for the save file and the free space on the card, then starts the
 // job for the mode.
-class TUnk7F0AA100 : public GCSaveLoadState {
+class GCFindFileState : public GCSaveLoadState {
 public:
-    TUnk7F0AA100();
-    virtual ~TUnk7F0AA100();
+    GCFindFileState();
+    virtual ~GCFindFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 };
 
 // Shows a message with one answer, then ends the operation.
-class TUnk7F0AA8D4 : public GCSaveLoadState {
+class GCMessageState : public GCSaveLoadState {
 public:
-    TUnk7F0AA8D4(TINT a_iText);
-    virtual ~TUnk7F0AA8D4();
+    GCMessageState(TINT a_iText);
+    virtual ~GCMessageState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 };
 
 // Asks whether to delete a save file that can't be read, and deletes it
 // (0x1358 bytes). It clears the three save slots first.
-class TUnk7F0AA9D4 : public GCSaveLoadState {
+class GCDeleteFileState : public GCSaveLoadState {
 public:
-    TUnk7F0AA9D4();
-    virtual ~TUnk7F0AA9D4();
+    GCDeleteFileState();
+    virtual ~GCDeleteFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
@@ -53,10 +53,10 @@ public:
 };
 
 // Asks whether to format the card, and formats it (0x1360 bytes).
-class TUnk7F0AAF6C : public GCSaveLoadState {
+class GCFormatCardState : public GCSaveLoadState {
 public:
-    TUnk7F0AAF6C(TINT a_iUnk1, TBOOL a_bMessage);
-    virtual ~TUnk7F0AAF6C();
+    GCFormatCardState(TINT a_iUnk1, TBOOL a_bMessage);
+    virtual ~GCFormatCardState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
@@ -95,10 +95,10 @@ struct TUnkCardStat {
 
 // Loads the save file (0x1370 bytes): checks that it is this game's, reads it
 // into the save data and checks that.
-class TUnk7F0AB6AC : public GCSaveLoadState {
+class GCLoadFileState : public GCSaveLoadState {
 public:
-    TUnk7F0AB6AC();
-    virtual ~TUnk7F0AB6AC();
+    GCLoadFileState();
+    virtual ~GCLoadFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
@@ -109,12 +109,12 @@ public:
 
 // The end of an operation (0x1360 bytes): with a_bSucceeded it shows a
 // message for 1.5 seconds, else it asks whether to retry.
-class TUnk7F0ABB1C : public GCSaveLoadState {
+class GCFinishedState : public GCSaveLoadState {
 public:
-    TUnk7F0ABB1C(TBOOL a_bSucceeded, TBOOL a_bMessage);
+    GCFinishedState(TBOOL a_bSucceeded, TBOOL a_bMessage);
     // Removed by the linker (its constants are still there).
-    TSTRIPPED TUnk7F0ABB1C();
-    virtual ~TUnk7F0ABB1C();
+    TSTRIPPED GCFinishedState();
+    virtual ~GCFinishedState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
     TBOOL m_bSucceeded; // 0x1354
@@ -123,10 +123,10 @@ public:
 };
 
 // Shows the text a_iText with two or three answers (0x1364 bytes).
-class TUnk7F0ABE3C : public GCSaveLoadState {
+class GCQuestionState : public GCSaveLoadState {
 public:
-    TUnk7F0ABE3C(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage);
-    virtual ~TUnk7F0ABE3C();
+    GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage);
+    virtual ~GCQuestionState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk1354;  // 0x1354: a_iUnk2: the first answer's result is -6
@@ -139,19 +139,19 @@ public:
 // has the address of its destructor): while the card stays unmounted the
 // first answer saves and the second ends with -6; once it is back the
 // operation starts again.
-class TUnk7F0AC1E4 : public GCSaveLoadState {
+class GCCardRemovedState : public GCSaveLoadState {
 public:
-    TSTRIPPED TUnk7F0AC1E4();
-    virtual ~TUnk7F0AC1E4();
+    TSTRIPPED GCCardRemovedState();
+    virtual ~GCCardRemovedState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 };
 
 // Saves (0x13E4 bytes): opens the save file or creates it, writes the save
 // data, closes it and sets its icon and comment.
-class TUnk7F0AC32C : public GCSaveLoadState {
+class GCSaveFileState : public GCSaveLoadState {
 public:
-    TUnk7F0AC32C(TINT a_iUnk);
-    virtual ~TUnk7F0AC32C();
+    GCSaveFileState(TINT a_iUnk);
+    virtual ~GCSaveFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
@@ -168,10 +168,10 @@ public:
 
 // The end of a save (0x135C bytes): with a_bSucceeded it shows a message for
 // 1.5 seconds, else it asks whether to retry.
-class TUnk7F0ACA44 : public GCSaveLoadState {
+class GCSaveFinishedState : public GCSaveLoadState {
 public:
-    TUnk7F0ACA44(TBOOL a_bSucceeded, TINT a_iUnk);
-    virtual ~TUnk7F0ACA44();
+    GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk);
+    virtual ~GCSaveFinishedState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
     TBOOL m_bSucceeded; // 0x1354

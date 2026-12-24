@@ -9,7 +9,7 @@
 #include "game/AApplication.h"
 #include "toshi/T2Locale.h"
 #include "game/ALocaleManager.h"
-#include "game/TUnk80135090.h"
+#include "game/ACharacterStreamer.h"
 #include "game/AInputManager2.h"
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
@@ -62,7 +62,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             new AEntityData();
             AEntityData::ms_pSingleton->Load("data/entities/eDataMap.trb");
             m_bEntityDataLoaded = TTRUE;
-            new TUnk80135090(1);
+            new ACharacterStreamer(1);
             lbl_80135090->ReadFileList("data/Common");
             lbl_80135090->StartLoading();
         } else if (!lbl_80135090->UpdateLoading(a_fDeltaTime)) {

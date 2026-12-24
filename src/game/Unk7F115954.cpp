@@ -10,9 +10,9 @@
 #include "game/APlayerSchedule.h"
 #include "game/AProjectileManager.h"
 #include "game/ASandy.h"
-#include "game/TUnk7F0B070C.h"
+#include "game/ACostumeManager.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
 extern const TFLOAT g_fNearGround __asm__("lbl_80136BB0");
@@ -39,9 +39,9 @@ ASandy::~ASandy()
 
 void ASandy::Create()
 {
-    TUnk7F0B070C::ms_pSingleton->IsWorn(3);
+    ACostumeManager::ms_pSingleton->IsWorn(3);
     APlayerEntity::Create();
-    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    APlayerManager::ms_pSingleton->AddCharacter(this);
     AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_ThrowingStar, 20);
     m_iRightHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
     m_iLeftHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_l_locator");

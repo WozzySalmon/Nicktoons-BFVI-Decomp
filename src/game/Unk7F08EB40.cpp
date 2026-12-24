@@ -69,7 +69,7 @@ ATerrainLODBlock::ATerrainLODBlock(TUINT a_uiHeapSize, const TCHAR *a_szName)
     : m_pGroup(TNULL), m_eLODType(ATerrainLODType_None), m_fLastAccessTime(0.0f),
       m_uiHeapSize(a_uiHeapSize), m_pMemBlock(Unk7F175EFC()), m_bUnused(TTRUE)
 {
-    TUnk800AEA30 *pAllocator = &m_oAllocator;
+    T2MemoryAllocator *pAllocator = &m_oAllocator;
     m_pMemBlock = TMemory::GetSingleton()->CreateMemBlock(m_uiHeapSize, a_szName, TMemory::GetSingleton()->GetGlobalBlock(), 0);
     pAllocator->m_pMemBlock = m_pMemBlock;
 }

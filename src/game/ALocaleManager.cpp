@@ -1,7 +1,7 @@
 // The game's language files (Unite's game/ALocaleManager.cpp).
 #include <new>
 #include "game/ALocaleManager.h"
-#include "game/TUnk7F087668.h"
+#include "game/ALocaleEnumMap.h"
 #include "toshi/TMemory.h"
 
 // The SDK's OSGetLanguage (0: English, 1: German, 2: French, 3: Spanish,
@@ -39,7 +39,7 @@ ALocaleManager::~ALocaleManager()
 void ALocaleManager::Create()
 {
     new ALocaleManager;
-    new TUnk7F087668("data/locale/enumMap.trb");
+    new ALocaleEnumMap("data/locale/enumMap.trb");
     T2Locale::ms_pSingleton->SetLanguage(0);
 }
 
@@ -47,8 +47,8 @@ void ALocaleManager::Destroy()
 {
     if (T2Locale::ms_pSingleton != TNULL)
         delete T2Locale::ms_pSingleton;
-    if (TUnk7F087668::ms_pSingleton != TNULL)
-        delete TUnk7F087668::ms_pSingleton;
+    if (ALocaleEnumMap::ms_pSingleton != TNULL)
+        delete ALocaleEnumMap::ms_pSingleton;
 }
 
 const TCHAR *ALocaleManager::GetLanguageName(TINT a_iLang)

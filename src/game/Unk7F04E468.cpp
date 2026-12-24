@@ -4,7 +4,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk7F06B4D4.h"
+#include "game/AGUIMenu.h"
 #include "game/ABaseMenuState.h"
 #include "game/InGameMenuStates.h"
 #include "game/AGUIManager.h"
@@ -25,8 +25,8 @@ extern void *lbl_8013558C __asm__("lbl_8013558C");
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 extern TUnk7F04E620State *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F04E620Entry *FindPlayer(void *a_pManager, void *a_pKey) __asm__("FindPlayer__12TUnk8013558CP18AInputDeviceHandle");
-void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__12TUnk8013558CP13APlayerEntity");
+TUnk7F04E620Entry *FindPlayer(void *a_pManager, void *a_pKey) __asm__("FindPlayer__14APlayerManagerP18AInputDeviceHandle");
+void fn_7F10DF60(void *a_pManager, void *a_pObject) __asm__("RemovePlayer__14APlayerManagerP13APlayerEntity");
 
 TClass *AInGameLeaveState::GetClass() const { return &ms_oClass; }
 TObject *AInGameLeaveState::CreateTObject() { return (TObject *)new AInGameLeaveState(); }

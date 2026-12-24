@@ -22,13 +22,13 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-class TUnk7F014BB4 {
+class ASoundData {
 public:
     TINT GetCategory(TINT a_iIndex);
-    TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__12TUnk7F014BB4PCc");
+    TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__10ASoundDataPCc");
 };
 
-TUnk7F014BB4 *GetSoundData() __asm__("GetSoundData__Fv");
+ASoundData *GetSoundData() __asm__("GetSoundData__Fv");
 
 TClass *APropTriggerVO::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerVO::CreateTObject() { return (TObject *)new APropTriggerVO(); }
@@ -48,7 +48,7 @@ void APropTriggerVO::ProcessParams(AEntityParams *a_pProperties)
     APropTrigger::ProcessParams(a_pProperties);
     const TCHAR *szVoice;
     a_pProperties->GetValue(&szVoice, "VO_ID");
-    TUnk7F014BB4 *pUnk = GetSoundData();
+    ASoundData *pUnk = GetSoundData();
     m_iVoiceID = pUnk->FindSound(szVoice);
     pUnk->GetCategory(m_iVoiceID);
 }

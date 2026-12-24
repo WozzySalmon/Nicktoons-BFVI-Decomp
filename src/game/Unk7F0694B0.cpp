@@ -4,25 +4,25 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0694B0.h"
-#include "game/TUnk7F0697A0.h"
+#include "game/AButtonPromptBar.h"
+#include "game/AButtonPromptManager.h"
 
-TUnk7F0694B0::TUnk7F0694B0()
-    : m_iSet(TUnk7F0697A0::SET_None), m_iUnk1304(0), m_iNumPrompts(0)
+AButtonPromptBar::AButtonPromptBar()
+    : m_iSet(AButtonPromptManager::SET_None), m_iUnk1304(0), m_iNumPrompts(0)
 {
 }
 
-TUnk7F0694B0::~TUnk7F0694B0()
+AButtonPromptBar::~AButtonPromptBar()
 {
     RemovePrompts();
 }
 
-void TUnk7F0694B0::ShowPrompts(TINT a_iSet)
+void AButtonPromptBar::ShowPrompts(TINT a_iSet)
 {
     m_iSet = a_iSet;
     RemovePrompts();
-    if (a_iSet != TUnk7F0697A0::SET_None) {
-        const TUnk7F0697A0::Set *pSet = GetButtonPromptSet(m_iSet);
+    if (a_iSet != AButtonPromptManager::SET_None) {
+        const AButtonPromptManager::Set *pSet = GetButtonPromptSet(m_iSet);
         TINT iNumPrompts = pSet->m_iNumPrompts;
         TFLOAT fTotalWidth = 0.0f;
         TFLOAT fMaxHeight = 0.0f;
@@ -42,15 +42,15 @@ void TUnk7F0694B0::ShowPrompts(TINT a_iSet)
 }
 
 // A removed function; only its numbers are left.
-static TSTRIPPED TFLOAT TUnk7F0694B0_Stripped2(TFLOAT a_fValue) { return a_fValue > 0.0f ? a_fValue : 10.0f; }
+static TSTRIPPED TFLOAT AButtonPromptBar_Stripped2(TFLOAT a_fValue) { return a_fValue > 0.0f ? a_fValue : 10.0f; }
 
-void TUnk7F0694B0::RemovePrompts()
+void AButtonPromptBar::RemovePrompts()
 {
     for (TINT i = 0; i < MAX_PROMPTS; i++)
         m_aPrompts[i].RemoveSelf();
 }
 
-void TUnk7F0694B0::Dismiss()
+void AButtonPromptBar::Dismiss()
 {
     RemovePrompts();
     RemoveSelf();

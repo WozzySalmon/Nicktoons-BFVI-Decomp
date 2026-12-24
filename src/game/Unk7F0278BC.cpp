@@ -20,10 +20,10 @@
 #include "toshi/TVector4.h"
 
 // Its data file.
-class TUnk7F02854C : public ATRBResource {
+class ASoundBreakpointResource : public ATRBResource {
 public:
-    TUnk7F02854C(const TCHAR *a_szName, const TCHAR *a_szPath) : ATRBResource(a_szName, a_szPath) {}
-    virtual ~TUnk7F02854C() {}
+    ASoundBreakpointResource(const TCHAR *a_szName, const TCHAR *a_szPath) : ATRBResource(a_szName, a_szPath) {}
+    virtual ~ASoundBreakpointResource() {}
     virtual const TCHAR *GetExtension() { return "soundBreakpoints.trb"; }
 };
 
@@ -46,7 +46,7 @@ template Sounds::Iterator Sounds::Erase(const Iterator &a_rIterator);
 
 ASoundBreakpointComponent::ASoundBreakpointComponent(AModelInstance *a_pModel) : m_pModel(a_pModel), m_iSurface(1), m_pTable(TNULL)
 {
-    m_pResource = ATRBResourceFactory::ms_pSingleton->GetResource<TUnk7F02854C>("SoundBreakpointResource", "data/Sound");
+    m_pResource = ATRBResourceFactory::ms_pSingleton->GetResource<ASoundBreakpointResource>("SoundBreakpointResource", "data/Sound");
     FindTable();
 }
 

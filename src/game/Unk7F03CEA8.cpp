@@ -12,11 +12,11 @@ public:
     TUINT8 m_aUnk00[0x4];
 };
 
-class TUnk7F03CEA8 : public AGameState {
+class AOBBTestState : public AGameState {
 public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    virtual ~TUnk7F03CEA8();
+    virtual ~AOBBTestState();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -24,27 +24,27 @@ public:
     virtual void OnDeactivate();
 };
 
-TFLOAT TUnk7F03CEA8::UnkStripped() { return -1.0f; }
+TFLOAT AOBBTestState::UnkStripped() { return -1.0f; }
 
-TUnk7F03CEA8::~TUnk7F03CEA8() {}
+AOBBTestState::~AOBBTestState() {}
 
-TBOOL TUnk7F03CEA8::OnUpdate(TFLOAT a_fDeltaTime)
+TBOOL AOBBTestState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AOBBTests oTests;
     oTests.RunTests();
     return TTRUE;
 }
 
-void TUnk7F03CEA8::OnInsertion() {}
+void AOBBTestState::OnInsertion() {}
 
-void TUnk7F03CEA8::OnRemoval() {}
+void AOBBTestState::OnRemoval() {}
 
-void TUnk7F03CEA8::OnActivate()
+void AOBBTestState::OnActivate()
 {
     AGameState::OnActivate();
 }
 
-void TUnk7F03CEA8::OnDeactivate()
+void AOBBTestState::OnDeactivate()
 {
     AGameState::OnDeactivate();
 }

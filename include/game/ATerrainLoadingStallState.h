@@ -2,7 +2,7 @@
 #define GAME_ATERRAINLOADINGSTALLSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F06FFA8.h"
+#include "game/ALoadingText.h"
 
 // Stops the game until the terrain under the players is loaded (0x3AC bytes).
 // Code in game/Unk7F043F4C.cpp.
@@ -18,7 +18,7 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TUnk7F06FFA8 m_oText; // 0x2C
+    ALoadingText m_oText; // 0x2C
     TINT m_iOldMask;      // 0x3A8
 };
 

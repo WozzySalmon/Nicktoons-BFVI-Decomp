@@ -4,7 +4,7 @@
 #include "game/ATurfGruntMeleeBehaviour.h"
 
 ATurfGruntMeleeBehaviour::ATurfGruntMeleeBehaviour(ABaseEntity *a_pEntity)
-    : TUnk7F164580(a_pEntity)
+    : ATurfGruntBehaviour(a_pEntity)
 {
 }
 
@@ -13,14 +13,14 @@ ATurfGruntMeleeBehaviour::~ATurfGruntMeleeBehaviour() {}
 TINT ATurfGruntMeleeBehaviour::SelectIdleSchedule()
 {
     if (((ATurfGrunt *)m_pOwner)->m_bHidden == TFALSE)
-        return TUnk7F164580::SelectIdleSchedule();
+        return ATurfGruntBehaviour::SelectIdleSchedule();
     return AEnemySchedule::ENEMYSCHEDULE_Hidden;
 }
 
 TINT ATurfGruntMeleeBehaviour::SelectAttackSchedule()
 {
     if (((ATurfGrunt *)m_pOwner)->m_bHidden == TFALSE)
-        return TUnk7F164580::SelectAttackSchedule();
+        return ATurfGruntBehaviour::SelectAttackSchedule();
     return AEnemySchedule::ENEMYSCHEDULE_Spawn;
 }
 

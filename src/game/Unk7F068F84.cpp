@@ -5,21 +5,21 @@
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
-#include "game/TUnk7F068F84.h"
+#include "game/AButtonSign.h"
 #include "game/AInputManager2.h"
 
-TUnk7F068F84::TUnk7F068F84(TINT a_iAction, TFLOAT a_fScale)
+AButtonSign::AButtonSign(TINT a_iAction, TFLOAT a_fScale)
 {
     if (a_iAction != ACTION_None)
         Init(a_iAction, a_fScale, MODE_Current);
 }
 
-TUnk7F068F84::~TUnk7F068F84()
+AButtonSign::~AButtonSign()
 {
     m_oText.RemoveSelf();
 }
 
-void TUnk7F068F84::Init(TINT a_iAction, TFLOAT a_fScale, TINT a_iMode)
+void AButtonSign::Init(TINT a_iAction, TFLOAT a_fScale, TINT a_iMode)
 {
     m_oTransform.Scale(a_fScale, a_fScale);
     if (a_iMode == MODE_Current)

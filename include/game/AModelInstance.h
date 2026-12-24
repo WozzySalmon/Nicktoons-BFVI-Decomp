@@ -10,7 +10,7 @@ class AModel;
 class ASoundBreakpointComponent;
 class ACollisionModelInstance;
 class ABreakpointComponent;
-class TUnk7F17BC10;
+class TModelSceneObject;
 
 // A model in the world (0x70 bytes): the scene object that draws it, its
 // animations, its collision meshes and its light. Code in
@@ -53,7 +53,7 @@ public:
     void SetLightDirection(const TVector4 &a_rcDirection);
     void SetLightColour(TUINT32 a_uiColour);
     void SetAmbientColour(TUINT32 a_uiColour);
-    TBOOL CullAndRender(TUnk7F17BC10 *a_pUnk);
+    TBOOL CullAndRender(TModelSceneObject *a_pUnk);
     // Give the renderer the model's own light, or the world's.
     void ApplyOwnLight();
     void ApplyWorldLight();
@@ -65,7 +65,7 @@ public:
     void GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix);
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix);
     // Takes the scene object, and deletes it.
-    void SetSceneObject(TUnk7F17BC10 *a_pUnk);
+    void SetSceneObject(TModelSceneObject *a_pUnk);
     void ReleaseSceneObject();
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
     TBOOL IsVisible() const TSTRIPPED;
@@ -80,7 +80,7 @@ public:
     TFLOAT m_fFacingAngle;          // 0x40
     AModel *m_pUnk44;          // 0x44
     TModelAnimInterface *m_pUnk48;  // 0x48
-    TUnk7F17BC10 *m_pUnk4C;         // 0x4C
+    TModelSceneObject *m_pUnk4C;         // 0x4C
     ACollisionModelInstance *m_pUnk50;         // 0x50
     ASoundBreakpointComponent *m_pUnk54;         // 0x54
     ABreakpointComponent *m_pUnk58;         // 0x58

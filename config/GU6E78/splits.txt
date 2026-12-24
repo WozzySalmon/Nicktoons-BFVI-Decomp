@@ -31,7 +31,7 @@ game/Unk7F006554.cpp:
 	.vmtext     start:0x7F006554 end:0x7F0065B4
 	.rodata     start:0x80043AF0 end:0x80043B00
 
-game/TUnk7F0065B4.cpp:
+game/ACharacterFiles.cpp:
 	.vmtext     start:0x7F0065B4 end:0x7F0079CC
 	.rodata     start:0x80043B00 end:0x80043BE8
 	.sdata      start:0x80135084 end:0x8013508C
@@ -57,7 +57,7 @@ game/Unk7F00976C.cpp:
 	.vmtext     start:0x7F00976C end:0x7F009968
 	.rodata     start:0x80043D70 end:0x80043D7C
 
-game/TUnk7F009968.cpp:
+game/AInputButtons.cpp:
 	.vmtext     start:0x7F009968 end:0x7F009D30
 	.rodata     start:0x80043D7C end:0x80043D88
 
@@ -86,7 +86,7 @@ game/AVibrationManager.cpp:
 	.data       start:0x8007C1D8 end:0x8007C2D8
 	.sdata      start:0x8013509C end:0x801350A0
 
-game/TUnk7F00D5F8.cpp:
+game/ADiscErrorScreen.cpp:
 	.vmtext     start:0x7F00D5F8 end:0x7F00DAF8
 	.rodata     start:0x80043EA0 end:0x80043EC4
 	.bss        start:0x800AD6C0 end:0x800AD700
@@ -1432,7 +1432,7 @@ game/AMaterialLibrary.cpp:
 	.vmtext     start:0x7F087060 end:0x7F087668
 	.rodata     start:0x8005414C end:0x80054160
 
-game/TUnk7F087668.cpp:
+game/ALocaleEnumMap.cpp:
 	.vmtext     start:0x7F087668 end:0x7F0877E0
 	.rodata     start:0x80054160 end:0x80054180
 	.sdata      start:0x801352C0 end:0x801352C4

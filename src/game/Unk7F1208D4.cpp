@@ -26,16 +26,16 @@
 #include "game/AShakerComponent.h"
 #include "game/SoundFunctions.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk7F013714.h"
-#include "game/TUnk7F07A048.h"
+#include "game/ADebrisSoundData.h"
+#include "game/AUsePrompt.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/AShadow.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk7F166FE4.h"
+#include "game/APlayer.h"
+#include "game/ABounceMatComponent.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk80135250.h"
+#include "game/AUsePromptManager.h"
 #include "game/AEntityHash.h"
 
 extern T2GlobalAllocator lbl_80136388;
@@ -72,7 +72,7 @@ APropInteractable::APropInteractable()
       m_iExplosionSound(-1), m_pShadow(TNULL), m_pIcon(TNULL)
 {
     m_pFlags->m_uFlags |= 0x40;
-    m_pMat = new TUnk7F166FE4(this);
+    m_pMat = new ABounceMatComponent(this);
 }
 
 APropInteractable::~APropInteractable()
@@ -112,7 +112,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
             m_oImpactFX.Initialize(szImpact);
             m_oFlags.Set(FLAG_HasImpactFX);
         }
-        m_iImpactSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szImpact));
+        m_iImpactSound = FindSound(ADebrisSoundData::ms_pSingleton->GetSound(szImpact));
     }
     a_pParams->GetBoolValue(&bValue, "TriggerOnAttack");
     m_oFlags.Set(FLAG_TriggerOnAttack, bValue);
@@ -167,7 +167,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
             m_oExplosionFX.Initialize(szExplosion);
             m_oFlags.Set(FLAG_HasExplosionFX);
         }
-        m_iExplosionSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szExplosion));
+        m_iExplosionSound = FindSound(ADebrisSoundData::ms_pSingleton->GetSound(szExplosion));
     }
     if (m_iExplosionSound == -1) {
         const TCHAR *szSound = TNULL;
@@ -760,7 +760,7 @@ void APropInteractable::PlayRumble(ABaseEntity *a_pPlayer, TINT a_iEffect)
 {
     if (!a_pPlayer || !(a_pPlayer->GetFlags() & 0x10))
         return;
-    TUnk7F10E30CEntry *pEntry = ((APlayerEntity *)a_pPlayer)->m_pEntry;
+    APlayer *pEntry = ((APlayerEntity *)a_pPlayer)->m_pEntry;
     if (!pEntry)
         return;
     AInputDeviceHandle oController = pEntry->GetController();
@@ -789,11 +789,11 @@ void APropInteractable::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (!m_pIcon) {
-            m_pIcon = TUnk80135250::ms_pSingleton->AddPicture(0);
+            m_pIcon = AUsePromptManager::ms_pSingleton->AddPicture(0);
             m_pIcon->m_pOwner = this;
         }
     } else if (m_pIcon) {
-        TUnk80135250::ms_pSingleton->RemovePicture(m_pIcon);
+        AUsePromptManager::ms_pSingleton->RemovePicture(m_pIcon);
         m_pIcon = TNULL;
     }
 }

@@ -2,32 +2,32 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0705DC.h"
+#include "game/AGUIRotateAnimation.h"
 #include "game/T2GUIElement.h"
 #include "game/AGUIManager.h"
 
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
-TUnk7F0705DC::TUnk7F0705DC()
-    : TUnk7F069FD0(TNULL), m_bForwards(TTRUE), m_bRemoveScale(TFALSE), m_fUnk80(1.0f), m_fUnk84(0.0f)
+AGUIRotateAnimation::AGUIRotateAnimation()
+    : AGUIAnimation(TNULL), m_bForwards(TTRUE), m_bRemoveScale(TFALSE), m_fUnk80(1.0f), m_fUnk84(0.0f)
 {
     Init();
 }
 
-TUnk7F0705DC::~TUnk7F0705DC()
+AGUIRotateAnimation::~AGUIRotateAnimation()
 {
 }
 
-void TUnk7F0705DC::Init()
+void AGUIRotateAnimation::Init()
 {
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     TBOOL bForwards;
     TFLOAT fUnk80;
     GetDefaults(oSettings, bForwards, fUnk80);
     Start(oSettings, TNULL, bForwards, fUnk80);
 }
 
-void TUnk7F0705DC::Start(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnk80)
+void AGUIRotateAnimation::Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnk80)
 {
     m_oValue.SetSettings(a_rcSettings);
     AddElement(a_pElement);
@@ -36,7 +36,7 @@ void TUnk7F0705DC::Start(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElem
     m_oValue.SetPlaying(TTRUE, TFALSE);
 }
 
-void TUnk7F0705DC::Update(TFLOAT a_fDeltaTime)
+void AGUIRotateAnimation::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bPlaying) {
         m_oValue.Update(a_fDeltaTime);
@@ -57,7 +57,7 @@ void TUnk7F0705DC::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0705DC::GetDefaults(TUnk7F0676F4 &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80)
+void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80)
 {
     a_rSettings.m_iUnk0C = 1;
     a_rSettings.m_iUnk18 = 0;
@@ -70,16 +70,16 @@ void TUnk7F0705DC::GetDefaults(TUnk7F0676F4 &a_rSettings, TBOOL &a_rbForwards, T
     a_rfUnk80 = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk758;
 }
 
-void TUnk7F0705DC::Reset()
+void AGUIRotateAnimation::Reset()
 {
     m_fUnk84 = 0.0f;
     m_oValue.Reset();
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F0705DC_Stripped() { return 0.0f; }
+static TSTRIPPED TFLOAT AGUIRotateAnimation_Stripped() { return 0.0f; }
 
-void TUnk7F0705DC::SetPlaying(TBOOL a_bPlaying)
+void AGUIRotateAnimation::SetPlaying(TBOOL a_bPlaying)
 {
     m_oValue.SetPlaying(a_bPlaying, TFALSE);
     m_bPlaying = a_bPlaying;

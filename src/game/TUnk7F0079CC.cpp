@@ -1,11 +1,11 @@
 // The characters that are always loaded, and those of the level.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "game/TUnk80135090.h"
+#include "game/ACharacterStreamer.h"
 #include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/TUnk7F0B070C.h"
-#include "game/TUnk80135084.h"
+#include "game/ACostumeManager.h"
+#include "game/ACharacterLoader.h"
 #include "toshi/TFile.h"
 #include "toshi/TKeyframeLibraryManager.h"
 #include "game/AModelFactory.h"
@@ -15,10 +15,10 @@
 
 extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
 
-TUnk80135090 *lbl_8013508C = TNULL;
-TUnk80135090 *lbl_80135090 = TNULL;
+ACharacterStreamer *lbl_8013508C = TNULL;
+ACharacterStreamer *lbl_80135090 = TNULL;
 
-TUnk80135090::TUnk80135090(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL), m_pTRBJob(TNULL), m_iUnk8(-1)
+ACharacterStreamer::ACharacterStreamer(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL), m_pTRBJob(TNULL), m_iUnk8(-1)
 {
     m_iNumCharacters = 0;
     m_iCurrent = 0;
@@ -29,7 +29,7 @@ TUnk80135090::TUnk80135090(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL), m_pTRBJob
         lbl_8013508C = this;
 }
 
-TUnk80135090::~TUnk80135090()
+ACharacterStreamer::~ACharacterStreamer()
 {
     if (this == lbl_8013508C)
         lbl_8013508C = TNULL;
@@ -37,7 +37,7 @@ TUnk80135090::~TUnk80135090()
         lbl_80135090 = TNULL;
 }
 
-void TUnk80135090::ReadFileList(const TCHAR *a_szFolder)
+void ACharacterStreamer::ReadFileList(const TCHAR *a_szFolder)
 {
     TString8 strList(a_szFolder);
     TString8 strFile;
@@ -46,7 +46,7 @@ void TUnk80135090::ReadFileList(const TCHAR *a_szFolder)
     if (pFile == TNULL)
         return;
 
-    TUnk7F0079CCCharacter *pCharacter = TNULL;
+    ACharacterStreamerFiles *pCharacter = TNULL;
     TCHAR szLine[256];
     TCHAR szMessage[256];
     while (pFile->ReadLine(szLine, sizeof(szLine))) {
@@ -64,31 +64,31 @@ void TUnk80135090::ReadFileList(const TCHAR *a_szFolder)
         } else if (IsModel(szLine)) {
             if (HasModel(szLine))
                 fn_80007FF0(szMessage, "The model [%s] is being loaded twice, is it in Common already?", szLine);
-            if (!IsPlayerFile(pCharacter->m_strKeyLibrary) || TUnk7F0B070C::ms_pSingleton->IsModelUsed(szLine))
+            if (!IsPlayerFile(pCharacter->m_strKeyLibrary) || ACostumeManager::ms_pSingleton->IsModelUsed(szLine))
                 pCharacter->m_astrModels[pCharacter->m_iNumModels++] = strFile;
         }
     }
     pFile->Destroy();
 }
 
-TBOOL TUnk80135090::StartLoading()
+TBOOL ACharacterStreamer::StartLoading()
 {
     m_eState = STATE_StartKeyLibrary;
     m_iCurrent = 0;
     return TTRUE;
 }
 
-void TUnk80135090::Unload()
+void ACharacterStreamer::Unload()
 {
     TKeyframeLibraryManager *pKeyLibraries = &TRenderInterface::ms_pSingleton->m_oKeyframeLibraryManager;
     for (TINT i = 0; i < m_iNumCharacters; i++) {
-        TUnk7F0079CCCharacter &rCharacter = m_aCharacters[i];
+        ACharacterStreamerFiles &rCharacter = m_aCharacters[i];
         ATextureLibraryManager::ms_pSingleton->DestroyLibrary(rCharacter.m_pTextures);
         TBOOL bPlayer = IsPlayerFile(rCharacter.m_strKeyLibrary);
         for (TINT j = 0; j < rCharacter.m_iNumModels; j++) {
             const TCHAR *szModel;
             if (bPlayer)
-                szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(rCharacter.m_astrModels[j]);
+                szModel = ACostumeManager::ms_pSingleton->GetBaseModel(rCharacter.m_astrModels[j]);
             else
                 szModel = rCharacter.m_astrModels[j].GetBuffer();
             AModelFactory::ms_pSingleton->RemoveModel(szModel);
@@ -99,7 +99,7 @@ void TUnk80135090::Unload()
     m_iNumCharacters = 0;
 }
 
-const TCHAR *TUnk80135090::GetName(const TCHAR *a_szFile)
+const TCHAR *ACharacterStreamer::GetName(const TCHAR *a_szFile)
 {
     static TCHAR s_szName[0x100] __asm__("lbl_800AD5C0");
 
@@ -118,7 +118,7 @@ const TCHAR *TUnk80135090::GetName(const TCHAR *a_szFile)
     return s_szName;
 }
 
-TBOOL TUnk80135090::UpdateLoading(TFLOAT a_fDeltaTime)
+TBOOL ACharacterStreamer::UpdateLoading(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_StartKeyLibrary: {
@@ -168,7 +168,7 @@ TBOOL TUnk80135090::UpdateLoading(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < m_aCharacters[m_iCurrent].m_iNumModels; i++) {
             const TCHAR *szModel;
             if (bPlayer)
-                szModel = TUnk7F0B070C::ms_pSingleton->GetBaseModel(m_aCharacters[m_iCurrent].m_astrModels[i]);
+                szModel = ACostumeManager::ms_pSingleton->GetBaseModel(m_aCharacters[m_iCurrent].m_astrModels[i]);
             else
                 szModel = m_aCharacters[m_iCurrent].m_astrModels[i].GetBuffer();
             AModelFactory::ms_pSingleton->AddModel(GetName(m_aCharacters[m_iCurrent].m_astrModels[i]), szModel, m_aCharacters[m_iCurrent].m_pTRB);
@@ -190,25 +190,25 @@ TBOOL TUnk80135090::UpdateLoading(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-TBOOL TUnk80135090::IsKeyLibrary(const TCHAR *a_szFile)
+TBOOL ACharacterStreamer::IsKeyLibrary(const TCHAR *a_szFile)
 {
     TINT iLength = TStringManager::String8Length(a_szFile);
     return a_szFile[iLength - 3] == 't' && a_szFile[iLength - 2] == 'k' && a_szFile[iLength - 1] == 'l';
 }
 
-TBOOL TUnk80135090::IsTextures(const TCHAR *a_szFile)
+TBOOL ACharacterStreamer::IsTextures(const TCHAR *a_szFile)
 {
     TINT iLength = TStringManager::String8Length(a_szFile);
     return a_szFile[iLength - 3] == 't' && a_szFile[iLength - 2] == 't' && a_szFile[iLength - 1] == 'l';
 }
 
-TBOOL TUnk80135090::IsModel(const TCHAR *a_szFile)
+TBOOL ACharacterStreamer::IsModel(const TCHAR *a_szFile)
 {
     TINT iLength = TStringManager::String8Length(a_szFile);
     return a_szFile[iLength - 3] == 't' && a_szFile[iLength - 2] == 'r' && a_szFile[iLength - 1] == 'b';
 }
 
-TBOOL TUnk80135090::HasModel(const TCHAR *a_szFile)
+TBOOL ACharacterStreamer::HasModel(const TCHAR *a_szFile)
 {
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         for (TINT j = 0; j < m_aCharacters[i].m_iNumModels; j++) {
@@ -229,7 +229,7 @@ TBOOL TUnk80135090::HasModel(const TCHAR *a_szFile)
     return TFALSE;
 }
 
-TBOOL TUnk80135090::HasTextures(const TCHAR *a_szFile)
+TBOOL ACharacterStreamer::HasTextures(const TCHAR *a_szFile)
 {
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         const TCHAR *szPath = m_aCharacters[i].m_strTextures;
@@ -248,7 +248,7 @@ TBOOL TUnk80135090::HasTextures(const TCHAR *a_szFile)
     return TFALSE;
 }
 
-TBOOL TUnk80135090::HasKeyLibrary(const TCHAR *a_szFile)
+TBOOL ACharacterStreamer::HasKeyLibrary(const TCHAR *a_szFile)
 {
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         const TCHAR *szPath = m_aCharacters[i].m_strKeyLibrary;

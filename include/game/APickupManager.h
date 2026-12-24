@@ -4,7 +4,7 @@
 #include "game/TUnkSingletonBase.h"
 #include "toshi/TMatrix44.h"
 
-class TUnk7F0A7A5C;
+class ASavedGame;
 
 // What the players have collected, and the spin of the pickups (OpenToshi's
 // APickupManager has that): 0x390 bytes, the object at lbl_801355B0. Code in
@@ -24,11 +24,11 @@ public:
 
     // Copy the counts from and to a_pOther (TNULL: the main saved game).
     void LoadCounts();
-    void SaveCounts(TUnk7F0A7A5C *a_pOther);
+    void SaveCounts(ASavedGame *a_pOther);
     void ClearCounts();
     void ClearLevelCounts();
     void LoadDemolitionCounts();
-    void SaveDemolitionCounts(TUnk7F0A7A5C *a_pOther);
+    void SaveDemolitionCounts(ASavedGame *a_pOther);
     void ClearDemolitionCounts();
     void AddDemolition(TINT a_iIndex);
     TINT GetDemolitionCount(TINT a_iIndex);

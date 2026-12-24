@@ -1,20 +1,20 @@
-// Unit 0x7F0AA9D4-0x7F0AAF6C: TUnk7F0AA9D4, the memory-card job that
+// Unit 0x7F0AA9D4-0x7F0AAF6C: GCDeleteFileState, the memory-card job that
 // deletes a save file it can't read (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
 
-TUnk7F0AA9D4::TUnk7F0AA9D4()
+GCDeleteFileState::GCDeleteFileState()
 {
     m_iStep = 0;
     for (TINT i = 0; i < 3; i++) {
-        TUnk7F0A7D38 *pData = m_pSKU->m_pSaveData->m_pUnkC;
+        ASaveFileData *pData = m_pSKU->m_pSaveData->m_pUnkC;
         pData->GetSlot(i).m_oUnk4.Reset();
         pData->GetSlot(i).m_iUnk0 = 0;
     }
@@ -22,11 +22,11 @@ TUnk7F0AA9D4::TUnk7F0AA9D4()
     SetStep(1);
 }
 
-TUnk7F0AA9D4::~TUnk7F0AA9D4()
+GCDeleteFileState::~GCDeleteFileState()
 {
 }
 
-void TUnk7F0AA9D4::Cancel()
+void GCDeleteFileState::Cancel()
 {
     if (m_iStep == 2) {
         while (m_iStep != 4)
@@ -34,7 +34,7 @@ void TUnk7F0AA9D4::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F0AA9D4::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCDeleteFileState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -48,14 +48,14 @@ GCSaveLoadState *TUnk7F0AA9D4::Run(TFLOAT a_fDeltaTime)
                 m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk9) {
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new TUnk7F0AA8D4(0x1CF);
+                return new GCMessageState(0x1CF);
             }
             m_pSKU->m_iResult = -3;
             delete this;
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F0A9044();
+            return new GCCheckCardState();
         case 3:
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1) {
                 m_pSKU->m_iResult = -6;
@@ -99,20 +99,20 @@ GCSaveLoadState *TUnk7F0AA9D4::Run(TFLOAT a_fDeltaTime)
             case SaveLoadSKU::MODE_Unk9:
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new TUnk7F0AA8D4(0x1CF);
+                return new GCMessageState(0x1CF);
             }
             delete this;
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F0A9044();
+            return new GCCheckCardState();
         }
         break;
     }
     return this;
 }
 
-void TUnk7F0AA9D4::SetStep(TINT a_iStep)
+void GCDeleteFileState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {

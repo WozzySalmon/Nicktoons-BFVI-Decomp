@@ -1,7 +1,7 @@
 #ifndef GAME_ACHEATMANAGER_H
 #define GAME_ACHEATMANAGER_H
 
-#include "game/TUnk7F009968.h"
+#include "game/AInputButtons.h"
 #include "game/AInputManager2.h"
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2Array.h"
@@ -57,8 +57,8 @@ public:
     TINT m_iPos2;                                           // 0x58
     TBOOL m_bEnabled;                                       // 0x5C
     TBOOL m_bUnk60;                                         // 0x60
-    T2Array<TUnk7F009968, NUM_CONTROLLERS> m_aButtons;      // 0x64
-    T2Array<TUnk7F009968, NUM_CONTROLLERS> m_aHoldButtons;  // 0x84: have to be held
+    T2Array<AInputButtons, NUM_CONTROLLERS> m_aButtons;      // 0x64
+    T2Array<AInputButtons, NUM_CONTROLLERS> m_aHoldButtons;  // 0x84: have to be held
     T2Array<TINT, NUM_BUTTONS> m_aiButtons; // 0xA4
     TINT m_aiHoldButtons[NUM_HOLD_BUTTONS];                 // 0xC4
     T2Array<TBOOL, NUM_CONTROLLERS> m_abHeld; // 0xC8

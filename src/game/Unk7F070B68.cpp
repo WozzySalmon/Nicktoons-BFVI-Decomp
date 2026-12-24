@@ -3,18 +3,18 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F070B68.h"
+#include "game/AGUIPages.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 
-TUnk7F070B68::TUnk7F070B68()
+AGUIPages::AGUIPages()
     : m_iNumPages(0), m_iPage(0), m_iState(STATE_Still), m_fUnk300(0.0f), m_bClosed(TFALSE)
 {
     Init();
 }
 
-TUnk7F070B68::~TUnk7F070B68()
+AGUIPages::~AGUIPages()
 {
     for (TINT i = 0; i < MAX_PAGES; i++) {
         m_aPages[i].m_oContent.RemoveSelf();
@@ -22,7 +22,7 @@ TUnk7F070B68::~TUnk7F070B68()
     }
 }
 
-void TUnk7F070B68::Init()
+void AGUIPages::Init()
 {
     AInputManager2::ms_pSingleton->SetContext(8);
     m_oInput.AddMapping(0x29, TFALSE, -1.0f);
@@ -46,11 +46,11 @@ void TUnk7F070B68::Init()
     InitAnimation();
 }
 
-void TUnk7F070B68::InitAnimation()
+void AGUIPages::InitAnimation()
 {
     TFLOAT fWidth, fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 1;
     oSettings.m_iUnk18 = 0;
     oSettings.m_fUnk00 = fWidth + 20.0f;
@@ -62,17 +62,17 @@ void TUnk7F070B68::InitAnimation()
     m_oSlide.SetSettings(oSettings);
 }
 
-void TUnk7F070B68::SetNumPages(TINT a_iNumPages)
+void AGUIPages::SetNumPages(TINT a_iNumPages)
 {
     m_iNumPages = a_iNumPages;
 }
 
-T2GUIElement *TUnk7F070B68::GetPage(TINT a_iPage)
+T2GUIElement *AGUIPages::GetPage(TINT a_iPage)
 {
     return &m_aPages[a_iPage].m_oContent;
 }
 
-void TUnk7F070B68::Tick(TFLOAT a_fDeltaTime)
+void AGUIPages::Tick(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case STATE_Still:
@@ -88,7 +88,7 @@ void TUnk7F070B68::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F070B68::UpdateInput(TFLOAT a_fDeltaTime)
+void AGUIPages::UpdateInput(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(0x29) == TTRUE)
@@ -101,7 +101,7 @@ void TUnk7F070B68::UpdateInput(TFLOAT a_fDeltaTime)
         m_bClosed = TTRUE;
 }
 
-void TUnk7F070B68::ShowNext()
+void AGUIPages::ShowNext()
 {
     m_oSlide.SetPlaying(TTRUE, TFALSE);
     m_iState = STATE_ToNext;
@@ -111,7 +111,7 @@ void TUnk7F070B68::ShowNext()
     AddChildTail(&m_aPages[m_iPage].m_oFrame);
 }
 
-void TUnk7F070B68::ShowPrevious()
+void AGUIPages::ShowPrevious()
 {
     m_oSlide.SetPlaying(TTRUE, TFALSE);
     m_iState = STATE_ToPrevious;
@@ -121,7 +121,7 @@ void TUnk7F070B68::ShowPrevious()
     AddChildTail(&m_aPages[m_iPage].m_oFrame);
 }
 
-void TUnk7F070B68::UpdateSlide(TFLOAT a_fDeltaTime)
+void AGUIPages::UpdateSlide(TFLOAT a_fDeltaTime)
 {
     m_oSlide.Update(a_fDeltaTime);
     TFLOAT fWidth, fHeight;
@@ -145,7 +145,7 @@ void TUnk7F070B68::UpdateSlide(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F070B68::RemoveOthers(TINT a_iPage1, TINT a_iPage2)
+void AGUIPages::RemoveOthers(TINT a_iPage1, TINT a_iPage2)
 {
     for (TINT i = 0; i < m_iNumPages; i++) {
         if (a_iPage1 != i && a_iPage2 != i)

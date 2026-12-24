@@ -6,12 +6,12 @@
 #include "game/APlayerEntity.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F119B44.h"
+#include "game/ABubbleStreams.h"
 #include "game/AAttackMessage.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMemory.h"
 
-TUnk7F119B44::TUnk7F119B44(ABaseEntity *a_pOwner, TFLOAT a_fSpeed, TFLOAT a_fGravity, TINT a_iDamage, TINT a_iRecoil)
+ABubbleStreams::ABubbleStreams(ABaseEntity *a_pOwner, TFLOAT a_fSpeed, TFLOAT a_fGravity, TINT a_iDamage, TINT a_iRecoil)
     : m_pOwner(a_pOwner), m_fSpeed(a_fSpeed), m_fGravity(a_fGravity), m_iDamage(a_iDamage), m_iRecoil(a_iRecoil), m_bAllEnded(TTRUE),
       m_iCurrent(NO_STREAM), m_iNumStreams(NUM_STREAMS)
 {
@@ -22,12 +22,12 @@ TUnk7F119B44::TUnk7F119B44(ABaseEntity *a_pOwner, TFLOAT a_fSpeed, TFLOAT a_fGra
     }
 }
 
-TUnk7F119B44::~TUnk7F119B44()
+ABubbleStreams::~ABubbleStreams()
 {
     TFree(m_pStreams);
 }
 
-TINT TUnk7F119B44::GetFreeStream()
+TINT ABubbleStreams::GetFreeStream()
 {
     for (TINT i = 0; i < m_iNumStreams; i++) {
         if (m_pStreams[i].m_fFront < m_pStreams[i].m_fBack)
@@ -36,13 +36,13 @@ TINT TUnk7F119B44::GetFreeStream()
     return -1;
 }
 
-void TUnk7F119B44::Squirt(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection)
+void ABubbleStreams::Squirt(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection)
 {
     if (m_iCurrent == NO_STREAM || TVector4::DotProduct3(m_pStreams[m_iCurrent].m_vDirection, a_rcDirection) < 0.99f)
         StartStream(a_rcFrom, a_rcDirection);
 }
 
-void TUnk7F119B44::StartStream(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection)
+void ABubbleStreams::StartStream(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection)
 {
     TINT iStream = GetFreeStream();
     if (iStream != -1) {
@@ -56,7 +56,7 @@ void TUnk7F119B44::StartStream(const TVector4 &a_rcFrom, const TVector4 &a_rcDir
     }
 }
 
-void TUnk7F119B44::FindHit(Stream *a_pStream)
+void ABubbleStreams::FindHit(Stream *a_pStream)
 {
     a_pStream->m_fTimer = 0.25f;
     TVector4 vVelocity = a_pStream->m_vDirection * m_fSpeed;
@@ -87,9 +87,9 @@ void TUnk7F119B44::FindHit(Stream *a_pStream)
     a_pStream->m_fHitTime = 3.0f;
 }
 
-void TUnk7F119B44::EndStream() { m_iCurrent = NO_STREAM; }
+void ABubbleStreams::EndStream() { m_iCurrent = NO_STREAM; }
 
-void TUnk7F119B44::Update(TFLOAT a_fDeltaTime)
+void ABubbleStreams::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bAllEnded == TTRUE)
         return;
@@ -129,7 +129,7 @@ void TUnk7F119B44::Update(TFLOAT a_fDeltaTime)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F119B44_Stripped()
+static TSTRIPPED TFLOAT ABubbleStreams_Stripped()
 {
     return -1.0f;
 }

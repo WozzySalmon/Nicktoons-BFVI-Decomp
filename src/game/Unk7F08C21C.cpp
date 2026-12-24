@@ -22,7 +22,7 @@ const TWCHAR *lbl_8007C480[] = {
     TS16_LITERAL("\000E\000m\000i\000t\000t\000e\000r\000 \000B\000u\000d\000g\000e\000t\000 \000E\000x\000c\000e\000e\000d\000e\000d\000!\000")
 };
 
-class TUnk7F08C21C : public T2GUIElement {
+class ABudgetDisplay : public T2GUIElement {
 public:
     enum {
         NUM_BUDGETS = 12,
@@ -39,8 +39,8 @@ public:
         TUINT8 m_aUnk7C[0x10];
     };
 
-    TUnk7F08C21C() TSTRIPPED;
-    virtual ~TUnk7F08C21C();
+    ABudgetDisplay() TSTRIPPED;
+    virtual ~ABudgetDisplay();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
     Budget m_aBudgets[NUM_BUDGETS];    // 0x54
@@ -49,19 +49,19 @@ public:
 };
 
 // Removed functions; only their texts and numbers are left.
-TUnk7F08C21C::TUnk7F08C21C()
+ABudgetDisplay::ABudgetDisplay()
 {
     m_aBudgets[0].m_oElement.SetText(TS16_LITERAL("\000N\000/\000A\000"));
 }
-static TSTRIPPED TFLOAT TUnk7F08C21C_Stripped1(TINT a_iIndex, TFLOAT a_fValue)
+static TSTRIPPED TFLOAT ABudgetDisplay_Stripped1(TINT a_iIndex, TFLOAT a_fValue)
 {
     if (a_fValue < 0.0f)
         a_fValue = 1.0f;
     return (a_fValue * 640.0f + 0.8f) * a_iIndex + -13.0f;
 }
-static TSTRIPPED TFLOAT TUnk7F08C21C_Stripped2() { return -1.0f; }
+static TSTRIPPED TFLOAT ABudgetDisplay_Stripped2() { return -1.0f; }
 
-TUnk7F08C21C::~TUnk7F08C21C()
+ABudgetDisplay::~ABudgetDisplay()
 {
     for (TINT i = 0; i < NUM_BUDGETS; i++)
         m_aBudgets[i].m_oElement.RemoveSelf();
@@ -69,4 +69,4 @@ TUnk7F08C21C::~TUnk7F08C21C()
         m_aWarnings[i].m_oElement.RemoveSelf();
 }
 
-void TUnk7F08C21C::Tick(TFLOAT a_fDeltaTime) {}
+void ABudgetDisplay::Tick(TFLOAT a_fDeltaTime) {}

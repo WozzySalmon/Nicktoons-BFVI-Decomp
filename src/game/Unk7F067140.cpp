@@ -9,7 +9,7 @@
 #include "game/ARenderer.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0748AC.h"
+#include "game/AViewportBorders.h"
 #include "game/T2GUIElement.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
@@ -39,7 +39,7 @@ AGUIManager::AGUIManager()
         m_aJobs[i].m_bLoading = TFALSE;
         m_aJobs[i].m_pJob = new AMatLibLoaderJob();
     }
-    m_pViewportLines = new TUnk7F0748AC(ARenderer::ms_pSingleton->m_pViewportManager);
+    m_pViewportLines = new AViewportBorders(ARenderer::ms_pSingleton->m_pViewportManager);
     lbl_80135760->GetRootElement()->AddChildTail(m_pViewportLines);
     CreateSafeArea();
     SetRenderMask(0xFD);

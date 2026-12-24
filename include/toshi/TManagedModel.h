@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 class TModel;
-class TUnk7F17BC10;
+class TModelSceneObject;
 
 // Holds one model (4 bytes), with the model's lifetime and scene-object
 // creation, as in OpenBarnyard.
@@ -18,7 +18,7 @@ public:
     TBOOL SetModel(TModel *a_pModel);
     void Destroy();
     // The name isn't used.
-    TUnk7F17BC10 *CreateSceneObject(const TCHAR *a_szName);
+    TModelSceneObject *CreateSceneObject(const TCHAR *a_szName);
 
     TModel *GetModel() const { return m_pModel; }
 

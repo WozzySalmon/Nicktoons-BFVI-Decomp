@@ -7,7 +7,7 @@
 #include "game/AWorldMaterialHAL.h"
 #include "game/AWorldMeshHAL.h"
 #include "game/GXDraw.h"
-#include "game/TUnk7F18585C.h"
+#include "game/TTextureResourceHAL.h"
 
 extern TINT lbl_8007C310[];
 extern TINT lbl_8007C330[];
@@ -238,7 +238,7 @@ void AWorldMaterialHAL::PreRender()
     TINT iNumTextures = m_iNumTextures;
     if (iNumTextures > 1) {
         for (TINT i = 1; i < iNumTextures; i++) {
-            TUnk7F18585C *pTexture = static_cast<TUnk7F18585C *>(m_pTextures[i]);
+            TTextureResourceHAL *pTexture = static_cast<TTextureResourceHAL *>(m_pTextures[i]);
             if (pTexture && pTexture->IsUnk10())
                 m_iNumTextures = 1;
         }
@@ -247,7 +247,7 @@ void AWorldMaterialHAL::PreRender()
 
     TINT iNumStages = 0;
     for (TINT i = 0; i < iNumTextures; i++) {
-        TUnk7F18585C *pTexture = static_cast<TUnk7F18585C *>(m_pTextures[i]);
+        TTextureResourceHAL *pTexture = static_cast<TTextureResourceHAL *>(m_pTextures[i]);
         if (pTexture) {
             bAlpha |= pTexture->IsUnk40();
             TBOOL bTwoMaps = pTexture->IsUnk10();

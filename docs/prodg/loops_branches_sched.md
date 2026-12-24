@@ -1667,7 +1667,7 @@ does the same as the default.
 
 `subi; cmplwi r9,1` with the result unused: both arms of the `if` had the same
 statements, and the last jump pass merged them after the compare was already
-fixed (`TUnk7F14ADCC::CanClimb`: the obstruction is filled in both arms).
+fixed (`AAIClimb::CanClimb`: the obstruction is filled in both arms).
 
 ## One pointer for all of a loop's item reads
 
@@ -1772,7 +1772,7 @@ to 0). `renew` in the same tools.
 
 `cmpwi r4,1; beq; bgt default; cmpwi r4,0; bne default` tests the middle value
 first: the switch has three cases (0, 1, 2) and the third does nothing. With two
-cases the compiler tests 0, then 1 (TUnk7F192BF0::Seek).
+cases the compiler tests 0, then 1 (TBufferedReader::Seek).
 
 ## Two stack stores before a loop in the other order (and one merged with the loop's end): the last one reads the variable the first set
 
@@ -1833,7 +1833,7 @@ register of what is computed from it. So a temporary that is in another
 register than ours, or doesn't share its product's register, can mean one
 variable used for two things: `iPoint` for both points
 (`APropPlayerTeleport::ProcessParams`), `iRow` and `iColumn` for three loops
-(`TUnk7F061548::CreateMedals`, 18 to 0 after 270 forms with locals per loop).
+(`ATrophyMedals::CreateMedals`, 18 to 0 after 270 forms with locals per loop).
 
 ## An array built and copied: `{ a, b, c }` leaves a clobber that the scheduler counts
 
@@ -1862,7 +1862,7 @@ A constant that is stored comes from the register of a variable that holds the s
 value. `T *pNotFound = TNULL; TBOOL bFound = TFALSE;` stores `bFound`'s zero from
 `pNotFound`'s register, and that is `r3` because the loop sets the pointer from a
 call's result. The `= TNULL` itself leaves nothing else behind. So look at what else
-lives in that register later (TUnk7F05BF0C::ShowLevel, unmoved by 1,000 forms of
+lives in that register later (ABonusLevelPlaces::ShowLevel, unmoved by 1,000 forms of
 `bFound`).
 
 ## `this` copied to `r9`, or a loaded pointer in `r0` and copied to `r3` for the call: a store that writes a member back unchanged

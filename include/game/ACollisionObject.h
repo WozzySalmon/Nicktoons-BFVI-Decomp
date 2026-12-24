@@ -5,7 +5,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 #include "game/ACollisionModelSet.h"
-#include "game/TUnk7F07B414.h"
+#include "game/ACollisionHitPool.h"
 
 class ABaseEntity;
 class TObject;
@@ -33,14 +33,14 @@ public:
     TBOOL CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
         ;
     TBOOL CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                      TUnk7F081930Items *a_pHits, TINT a_iUnk) ;
+                      ACollisionRayHits *a_pHits, TINT a_iUnk) ;
     // A moving sphere.
     TBOOL CollideSweptSphere(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection, TFLOAT *a_pfDistance,
                       TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask) ;
     // A sphere (radius in w).
     TBOOL CollideSphere(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) ;
     // A box, with the list of what it touches.
-    void CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)
+    void CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits, TINT a_iUnk)
         ;
     TBOOL CollideAABB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor) ;
     const TVector4 &GetCenter() const TSTRIPPED;

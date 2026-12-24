@@ -23,8 +23,8 @@ class AProjectileSavageCabbageOoze : public AGenericProjectile {
 public:
     AProjectileSavageCabbageOoze();
     virtual ~AProjectileSavageCabbageOoze();
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TFLOAT m_fBlastRadius; // 0x2E0
@@ -33,14 +33,14 @@ public:
 TDEFINE_CLASS(AProjectileSavageCabbageOoze, AGenericProjectile, 0x10000, 16);
 
 AProjectileSavageCabbageOoze::AProjectileSavageCabbageOoze()
-    : AGenericProjectile(22, new TUnk7F15C758(this, 0.279f, -0x93, 0))
+    : AGenericProjectile(22, new AProjectileSphereCollision(this, 0.279f, -0x93, 0))
 {
     m_fBlastRadius = 2.0f;
 }
 
 AProjectileSavageCabbageOoze::~AProjectileSavageCabbageOoze() {}
 
-void AProjectileSavageCabbageOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileSavageCabbageOoze::OnHitWorld(AProjectileHit *a_pHit)
 {
     Deactivate(1);
     TUINT32 uiCount;
@@ -53,7 +53,7 @@ void AProjectileSavageCabbageOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
     }
 }
 
-void AProjectileSavageCabbageOoze::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileSavageCabbageOoze::OnHitPlayer(AProjectileHit *a_pHit)
 {
     Deactivate(1);
     TUINT32 uiCount;

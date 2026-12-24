@@ -11,7 +11,7 @@ typedef AInputMap::ActionMap ActionMap;
 typedef AInputMap::Buttons Buttons;
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk800AEA30 g_aPoolAllocators[2] __asm__("lbl_800ADA48");
+extern T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
 
 template <> EntryTree::T2RedBlackTree(T2Allocator *a_pAllocator);
 template <> EntryTree::~T2RedBlackTree();

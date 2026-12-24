@@ -2,8 +2,8 @@
 #include <new>
 #include "game/AApplication.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/TUnk8013558C.h"
+#include "game/ASaveFile.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMemory.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
@@ -96,13 +96,13 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
     AInputManager2 *pInput = lbl_80135098;
     TBOOL bInput = pInput != TNULL;
     if (bInput == TTRUE) {
-        TUnk8013558C *pPlayers = TNULL;
+        APlayerManager *pPlayers = TNULL;
         TBOOL bPlayers = lbl_8013558C != TNULL;
         if (bPlayers == TTRUE)
             pPlayers = lbl_8013558C;
         for (TINT k = 0; k < NUM_MOTORS; k++) {
             if (aiPlayers[k] != -1 && pPlayers) {
-                TUnk7F10E30CEntry *pPlayer = pPlayers->GetPlayerAt(aiPlayers[k]);
+                APlayer *pPlayer = pPlayers->GetPlayerAt(aiPlayers[k]);
                 if (!pPlayer || !pPlayer->m_pPlayer)
                     continue;
             }
@@ -332,9 +332,9 @@ TVibrator *AVibrationManager::GetMotor(TINT a_iMotor)
 
 void AVibrationManager::PlayForPlayers(TINT a_iEffect)
 {
-    TUnk8013558C *pPlayers = lbl_8013558C;
+    APlayerManager *pPlayers = lbl_8013558C;
     TINT iNumPlayers = pPlayers->m_oUnk04.Size();
-    TUnk7F10E30CEntry *pPlayer;
+    APlayer *pPlayer;
     for (TINT i = 0; i < iNumPlayers; i++) {
         pPlayer = pPlayers->GetPlayerAt(i);
         if (pPlayer) {

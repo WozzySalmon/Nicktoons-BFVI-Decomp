@@ -2,11 +2,11 @@
 #define GAME_ASAVAGECABBAGETENTACLE_H
 
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F1648D0.h"
+#include "game/AModelFXBreakpointComponent.h"
 
 class ASavageCabbage;
 class AModelInstance;
-class TUnk7F10E30CEntry;
+class APlayer;
 
 // One of the three tentacles at the roots of the savage cabbage (0x2E0
 // bytes). It attacks a player from below: first with up to six small tips
@@ -70,7 +70,7 @@ public:
     // Moves it with the cabbage's roots.
     void SetTransform(const TMatrix44 &a_rcMatrix);
     // Attacks a player after a_fDelay.
-    void Attack(TUnk7F10E30CEntry *a_pTarget, TFLOAT a_fDelay);
+    void Attack(APlayer *a_pTarget, TFLOAT a_fDelay);
     // Grows back.
     void Recover();
     TBOOL IsAttacking() const;
@@ -94,7 +94,7 @@ public:
     ASavageCabbage *m_pOwner;           // 0x90
     AEntityModelComponent *m_pModel;    // 0x94
     TINT m_aiAnimations[NUM_STATES];    // 0x98
-    TUnk7F1648D0 m_oFX;                 // 0xB0
+    AModelFXBreakpointComponent m_oFX;                 // 0xB0
     AEntityModelComponent *m_pLargeTip; // 0x130
     ACollisionObject *m_pCollision;         // 0x134: the large tip's
     TINT m_aiLargeTipAnimations[NUM_TIP_STATES]; // 0x138
@@ -104,7 +104,7 @@ public:
     TINT m_iLargeTipState;              // 0x15C
     TINT m_iHits;                       // 0x160: the damage it has taken
     AModelInstance *m_pLargeShadow;     // 0x164
-    TUnk7F1648D0 m_oLargeTipFX;         // 0x168
+    AModelFXBreakpointComponent m_oLargeTipFX;         // 0x168
     TINT m_iNumSmallTips;               // 0x1E8
     AEntityModelComponent *m_apSmallTips[MAX_SMALL_TIPS]; // 0x1EC
     TINT m_aiSmallTipAnimations[NUM_TIP_STATES];          // 0x204: no flinch
@@ -115,8 +115,8 @@ public:
     AModelInstance *m_apSmallShadows[MAX_SMALL_TIPS]; // 0x268
     TVector4 m_vAttackPosition;                  // 0x280
     TINT m_iSmallTip;                            // 0x290: the next one
-    TUnk7F1648D0 *m_apSmallTipFX[MAX_SMALL_TIPS]; // 0x294
-    TUnk7F10E30CEntry *m_pTarget;                // 0x2AC
+    AModelFXBreakpointComponent *m_apSmallTipFX[MAX_SMALL_TIPS]; // 0x294
+    APlayer *m_pTarget;                // 0x2AC
     TVector4 m_vLastTarget;                      // 0x2B0: where it was in the last frame
     TINT m_iStep;                                // 0x2C0
     TFLOAT m_fStepTime;                          // 0x2C4

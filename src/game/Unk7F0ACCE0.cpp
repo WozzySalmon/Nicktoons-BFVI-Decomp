@@ -4,10 +4,10 @@
 #include "toshi/TRenderName.h"
 #include "game/GCSaveLoadState.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F06B4D4.h"
-#include "game/TUnk7F0697A0.h"
+#include "game/AGUIMenu.h"
+#include "game/AButtonPromptManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
@@ -32,7 +32,7 @@ void GCSaveLoadState::ShowMessage(TINT a_iText, TINT a_iAnswer1)
 {
     m_iChoice = 0;
     m_iAnswer1 = a_iAnswer1;
-    m_pMenu = new TUnk7F06B4D4();
+    m_pMenu = new AGUIMenu();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
@@ -49,7 +49,7 @@ void GCSaveLoadState::Ask2(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iChoice = 0;
     m_iAnswer1 = a_iAnswer1;
     m_iAnswer2 = a_iAnswer2;
-    m_pMenu = new TUnk7F06B4D4();
+    m_pMenu = new AGUIMenu();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
@@ -80,7 +80,7 @@ void GCSaveLoadState::Ask3(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     m_iChoice = 0;
     m_iAnswer1 = a_iAnswer1;
     m_iAnswer2 = a_iAnswer2;
-    m_pMenu = new TUnk7F06B4D4();
+    m_pMenu = new AGUIMenu();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
@@ -120,7 +120,7 @@ void GCSaveLoadState::Ask4(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     // The screen's size, not used.
     TFLOAT fWidth, fHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F06B4D4();
+    m_pMenu = new AGUIMenu();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetUnk50(0x40);
@@ -163,7 +163,7 @@ GCSaveLoadState *GCSaveLoadState::Run(TFLOAT a_fDeltaTime)
 
 TBOOL GCSaveLoadState::IsResetPressed()
 {
-    return TSingleton<TUnk80196104>::ms_pSingleton->IsReset(1);
+    return TSingleton<TResetMonitor>::ms_pSingleton->IsReset(1);
 }
 
 void GCSaveLoadState::DeleteMenu()
@@ -181,7 +181,7 @@ void GCSaveLoadState::ShowPrompts(TINT a_iPrompts)
     m_oPrompts.Dismiss();
     m_oPrompts.ShowPrompts(a_iPrompts);
     m_oPrompts.SetAnchors(7, 7);
-    m_oPrompts.SetTransform(0.0f, -TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
+    m_oPrompts.SetTransform(0.0f, -AButtonPromptManager::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
     m_oPrompts.SetUnk50(0x40);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompts);
 }

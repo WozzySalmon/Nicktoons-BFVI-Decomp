@@ -10,7 +10,7 @@
 #include "game/ATimmy.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AEntityFactory.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TModelAnimInterface.h"
 
 extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
@@ -27,7 +27,7 @@ ATimmy::~ATimmy() { AModelFactory::ms_pSingleton->DestroyInstance(m_pMallet); }
 void ATimmy::Create()
 {
     APlayerEntity::Create();
-    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    APlayerManager::ms_pSingleton->AddCharacter(this);
     m_pFlags->m_uFlags |= 0x100;
 }
 

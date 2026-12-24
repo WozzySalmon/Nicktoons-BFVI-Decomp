@@ -12,7 +12,7 @@
 TDEFINE_CLASS(AProjectileVortexOozeBall, AGenericProjectile, 0x10000, 16);
 
 AProjectileVortexOozeBall::AProjectileVortexOozeBall()
-    : AGenericProjectile(0x15, new TUnk7F15C758(this, 0.5f, -0x93, 0)),
+    : AGenericProjectile(0x15, new AProjectileSphereCollision(this, 0.5f, -0x93, 0)),
       m_vTarget(TVector4::VEC_ZERO)
 {
 }
@@ -21,10 +21,10 @@ AProjectileVortexOozeBall::~AProjectileVortexOozeBall() {}
 
 void AProjectileVortexOozeBall::SetRadius(TFLOAT a_fRadius)
 {
-    ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fRadius;
+    ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fRadius;
 }
 
-void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileVortexOozeBall::OnHitWorld(AProjectileHit *a_pHit)
 {
     TVector4 vTarget = m_vTarget;
     ((AVortexMonster *)m_pOwner)->CreateEnemy(vTarget);
@@ -56,7 +56,7 @@ void AProjectileVortexOozeBall::OnHitWorld(TUnk7F15C448Result *a_pHit)
     Deactivate(1);
 }
 
-void AProjectileVortexOozeBall::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileVortexOozeBall::OnHitPlayer(AProjectileHit *a_pHit)
 {
     TUINT32 uiCount;
     AEntityHashResult *pResults = lbl_80135530->Query(

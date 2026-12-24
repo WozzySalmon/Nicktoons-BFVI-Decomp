@@ -6,10 +6,10 @@
 #include "game/AAIJumpTrajectory.h"
 #include "game/ABaseEntity.h"
 #include "game/APathfindingComponent.h"
-#include "game/TUnk7F07B414.h"
+#include "game/ACollisionHitPool.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F14ADCC.h"
+#include "game/AAIClimb.h"
 #include "toshi/TMath.h"
 #include "toshi/TPlane.h"
 #include "toshi/TString8.h"
@@ -23,7 +23,7 @@ extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 // The pool of hit lists of the probes (only made and deleted here).
-static TUnk7F07B414 *s_pProbeHitsPool = TNULL;
+static ACollisionHitPool *s_pProbeHitsPool = TNULL;
 
 // The collision functors of the probes (OpenToshi's names).
 
@@ -117,7 +117,7 @@ static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 
 void AAIMoveProbe::Init()
 {
-    s_pProbeHitsPool = new TUnk7F07B414;
+    s_pProbeHitsPool = new ACollisionHitPool;
 }
 
 void AAIMoveProbe::Destroy()
@@ -390,7 +390,7 @@ static TSTRIPPED TFLOAT AAIMoveProbe_StrippedIsStandablePosition(TFLOAT a_fUnk)
 TINT AAIMoveProbe::CheckClimbMove(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TUINT a_uiFlags)
 {
     ResetObstruction();
-    TUnk7F14ADCC oClimb;
+    AAIClimb oClimb;
     APathfindingComponent::Obstruction &rObstruction = GetPathfinding(GetEntity())->GetObstruction();
     if (oClimb.CanClimb(GetEntity(), a_rvStart, a_rvGoal, 0.01f, a_uiFlags, &rObstruction))
         return PROBERESULT_Clear;

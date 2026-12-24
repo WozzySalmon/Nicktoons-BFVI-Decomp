@@ -10,7 +10,7 @@ class ACollisionFunctor;
 class TModel;
 class TModelCollisionData;
 class ACollisionModelInstance;
-struct TUnk7F07B414Hits;
+struct ACollisionHits;
 
 namespace Opcode {
 class MeshInterface;
@@ -18,8 +18,8 @@ class Model;
 }
 
 // A triangle a ray hit (0x14 bytes).
-struct TUnk7F081930Item {
-    TUnk7F081930Item() : m_pList(TNULL), m_iMesh(-1), m_iTriangle(-1), m_fDistance(-1.0f), m_pOwner(TNULL) {}
+struct ACollisionRayHit {
+    ACollisionRayHit() : m_pList(TNULL), m_iMesh(-1), m_iTriangle(-1), m_fDistance(-1.0f), m_pOwner(TNULL) {}
 
     ACollisionModelInstance *m_pList; // 0x0
     TINT m_iMesh;          // 0x4
@@ -28,7 +28,7 @@ struct TUnk7F081930Item {
     void *m_pOwner;        // 0x10: the owner of the collision object
 };
 
-typedef T2Vector<TUnk7F081930Item, 256> TUnk7F081930Items;
+typedef T2Vector<ACollisionRayHit, 256> ACollisionRayHits;
 
 // One collision mesh of a model (0x30 bytes; TUnk7F06741C in Nicktoons
 // Unite!). Its tests take the list (ACollisionModelInstance) of the instance they are for.
@@ -45,14 +45,14 @@ public:
     void Reset();
     // A ray, with the list of what it hits (if any).
     TBOOL CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                      TUnk7F081930Items *a_pHits, TUINT a_uiMask);
+                      ACollisionRayHits *a_pHits, TUINT a_uiMask);
     TBOOL CollideRay(ACollisionModelInstance *a_pList, const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
                       TUINT a_uiMask);
     // A sphere (radius in w).
     TBOOL CollideSphere(ACollisionModelInstance *a_pList, const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask,
                       ACollisionFunctor *a_pFunctor);
     // A box, with the list of the triangles it touches.
-    void CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits,
+    void CollideBox(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits,
                      TUINT a_uiMask);
     TBOOL CollideAABB(ACollisionModelInstance *a_pList, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask,
                       ACollisionFunctor *a_pFunctor);

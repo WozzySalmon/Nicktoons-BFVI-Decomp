@@ -9,7 +9,7 @@
 #include "game/SaveLoad.h"
 #include "game/AInputManager2.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 
 extern TINT lbl_80135764 __asm__("lbl_80135764");
 

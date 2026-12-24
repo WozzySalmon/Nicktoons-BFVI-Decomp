@@ -10,7 +10,7 @@ class AProjectileTurretCrystal : public AProjectileTurretMissile {
 public:
     AProjectileTurretCrystal();
 
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
 };
 
 TClass AProjectileTurretCrystal::ms_oClass("AProjectileTurretCrystal", &AProjectileTurretMissile::ms_oClass, AProjectileTurretCrystal::CreateTObject, AProjectileTurretCrystal::CreateTObjectInPlace,
@@ -32,7 +32,7 @@ AProjectileTurretCrystal::AProjectileTurretCrystal()
 {
 }
 
-void AProjectileTurretCrystal::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileTurretCrystal::OnHitWorld(AProjectileHit *a_pHit)
 {
     m_fRadius = 0.5f;
     DamageAround(a_pHit->m_vPosition);

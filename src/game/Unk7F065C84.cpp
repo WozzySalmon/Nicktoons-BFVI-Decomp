@@ -9,8 +9,8 @@
 #include "game/A2GUIMaterial.h"
 #include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/TUnk7F065C84.h"
-#include "game/TUnk7F18585C.h"
+#include "game/AFullScreenPicture.h"
+#include "game/TTextureResourceHAL.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUI.h"
 
@@ -20,21 +20,21 @@ TFLOAT lbl_8013520C = 0.0f;
 TFLOAT lbl_80135210 = 0.0f;
 
 // The sizes of the textures; the last row is only used to 192 of its 256.
-extern const TINT lbl_80050A20[TUnk7F065C84::NUM_COLUMNS] = { 256, 256, 128 };
-static const TINT s_aiRowHeights[TUnk7F065C84::NUM_ROWS] = { 256, 192 };
+extern const TINT lbl_80050A20[AFullScreenPicture::NUM_COLUMNS] = { 256, 256, 128 };
+static const TINT s_aiRowHeights[AFullScreenPicture::NUM_ROWS] = { 256, 192 };
 
-TUnk7F065C84::TUnk7F065C84()
+AFullScreenPicture::AFullScreenPicture()
     : m_pLibrary(TNULL), m_pJob(TNULL), m_eState(STATE_Idle)
 {
     TUtil::MemClear(m_apPictures, sizeof(m_apPictures));
 }
 
-TUnk7F065C84::~TUnk7F065C84()
+AFullScreenPicture::~AFullScreenPicture()
 {
     Unload();
 }
 
-void TUnk7F065C84::SetPicture(const TCHAR *a_szName, TBOOL a_bInBackground)
+void AFullScreenPicture::SetPicture(const TCHAR *a_szName, TBOOL a_bInBackground)
 {
     Unload();
     TStringManager::String8Copy(m_szName, a_szName, sizeof(m_szName));
@@ -49,7 +49,7 @@ void TUnk7F065C84::SetPicture(const TCHAR *a_szName, TBOOL a_bInBackground)
     }
 }
 
-void TUnk7F065C84::Unload()
+void AFullScreenPicture::Unload()
 {
     for (TINT i = 0; i < NUM_ROWS * NUM_COLUMNS; i++) {
         if (m_apPictures[i]) {
@@ -69,7 +69,7 @@ void TUnk7F065C84::Unload()
     }
 }
 
-void TUnk7F065C84::LoadLibrary(const TCHAR *a_szName, TBOOL a_bInBackground)
+void AFullScreenPicture::LoadLibrary(const TCHAR *a_szName, TBOOL a_bInBackground)
 {
     TString8 strSuffix("16");
     TString8 strName(a_szName);
@@ -92,7 +92,7 @@ void TUnk7F065C84::LoadLibrary(const TCHAR *a_szName, TBOOL a_bInBackground)
     }
 }
 
-void TUnk7F065C84::Tick(TFLOAT a_fDeltaTime)
+void AFullScreenPicture::Tick(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_Idle:
@@ -114,7 +114,7 @@ void TUnk7F065C84::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F065C84::CreatePictures()
+void AFullScreenPicture::CreatePictures()
 {
     SetAnchors(0, 0);
     TINT iY = 0;
@@ -142,7 +142,7 @@ void TUnk7F065C84::CreatePictures()
                 (A2GUIMaterial *)lbl_80135760->GetRenderer()->CreateMaterial(strTexture.GetBuffer());
             pMaterial->SetBlendMode(1);
             m_apPictures[iPicture]->m_pMaterial = (T2GUIMaterial *)pMaterial;
-            ((TUnk7F18585C *)pMaterial->m_pTextures[0])->SetWrap(0, 0);
+            ((TTextureResourceHAL *)pMaterial->m_pTextures[0])->SetWrap(0, 0);
             TFLOAT fV = 1.0f;
             TVector2 *pUVs = m_apPictures[iPicture]->m_pUVs;
             if (iRow > 0)

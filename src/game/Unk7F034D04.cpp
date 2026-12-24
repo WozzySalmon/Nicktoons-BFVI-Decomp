@@ -4,7 +4,7 @@
 #include "game/ASpriteShader.h"
 #include "toshi/TRenderInterface.h"
 #include "game/GXColor.h"
-#include "game/TUnk7F18585C.h"
+#include "game/TTextureResourceHAL.h"
 #include "game/GXDraw.h"
 
 extern const TVector2 lbl_80136360[] __asm__("_8TVector2.VEC_ZERO");
@@ -124,7 +124,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
     fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
 
-    TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pMaterial->m_pTextures[0];
+    TTextureResourceHAL *pTexture = (TTextureResourceHAL *)m_pMaterial->m_pTextures[0];
     fn_8003E6C0(1);
     if (pTexture != TNULL) {
         pTexture->Bind(0, 0);
@@ -213,7 +213,7 @@ void ASpriteShader::RenderRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TF
         break;
     }
 
-    TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pMaterial->m_pTextures[0];
+    TTextureResourceHAL *pTexture = (TTextureResourceHAL *)m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
         pTexture->Bind(0, 0);
         fn_8003C930(1);
@@ -281,7 +281,7 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
         break;
     }
 
-    TUnk7F18585C *pTexture = (TUnk7F18585C *)m_pMaterial->m_pTextures[0];
+    TTextureResourceHAL *pTexture = (TTextureResourceHAL *)m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
         pTexture->Bind(0, 0);
         fn_8003C930(1);

@@ -5,8 +5,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TUtil.h"
 #include "game/GXColor.h"
-#include "game/TUnk7F18585C.h"
-#include "game/TUnk7F1869B0.h"
+#include "game/TTextureResourceHAL.h"
+#include "game/TTextureFactoryHAL.h"
 
 // Nintendo's GX library and the data cache functions.
 void fn_8003D238(void *a_pObj, TINT a_iUnk) __asm__("fn_8003D238");
@@ -30,9 +30,9 @@ void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i
 void fn_80013F34(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F34");
 void fn_80013F08(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F08");
 
-extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
 
-TUnk7F18585C::~TUnk7F18585C()
+TTextureResourceHAL::~TTextureResourceHAL()
 {
     if (!(m_uiFlags & 0x08000000)) {
         if (m_pData)
@@ -44,26 +44,26 @@ TUnk7F18585C::~TUnk7F18585C()
     }
 }
 
-void TUnk7F18585C::Delete()
+void TTextureResourceHAL::Delete()
 {
     delete this;
 }
 
-void TUnk7F18585C::SetWrap(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetWrap(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk78 = a_ui0;
     m_uiUnk7C = a_ui1;
     InitTexObjects();
 }
 
-void TUnk7F18585C::SetFilter(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk84 = a_ui0;
     m_uiUnk88 = a_ui1;
     InitTexObjects();
 }
 
-TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                              TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1)
 {
     m_iUnk74 = a_ui1;
@@ -136,7 +136,7 @@ TUnk7F18585C::TUnk7F18585C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
         m_uiFlags |= 0x40;
 }
 
-void TUnk7F18585C::InitTexObjects()
+void TTextureResourceHAL::InitTexObjects()
 {
     TUINT32 uiFlags = m_uiFlags;
     if (!(uiFlags & 0x20000000)) {
@@ -159,7 +159,7 @@ void TUnk7F18585C::InitTexObjects()
                 (uiFlags2 >> 1) & 1, m_uiUnk80);
 }
 
-TUINT TUnk7F18585C::GetBitsPerTexel(TINT a_iFormat) const
+TUINT TTextureResourceHAL::GetBitsPerTexel(TINT a_iFormat) const
 {
     switch (a_iFormat) {
         case 0: case 8: case 14: return 4;
@@ -170,7 +170,7 @@ TUINT TUnk7F18585C::GetBitsPerTexel(TINT a_iFormat) const
     }
 }
 
-void TUnk7F18585C::AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
+void TTextureResourceHAL::AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
 {
     switch (a_uiType) {
         case 16:
@@ -189,7 +189,7 @@ void TUnk7F18585C::AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
     }
 }
 
-TINT TUnk7F18585C::Bind(TINT a_iUnk0, TINT a_iUnk1)
+TINT TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
 {
     TINT iResult = 1;
     fn_8003E30C(1);
@@ -215,7 +215,7 @@ TINT TUnk7F18585C::Bind(TINT a_iUnk0, TINT a_iUnk1)
     return iResult;
 }
 
-void TUnk7F18585C::BindDual(TINT a_iUnk0)
+void TTextureResourceHAL::BindDual(TINT a_iUnk0)
 {
     if ((TINT8)a_iUnk0 != (TINT)m_uiUnk60) {
         m_uiUnk60 = (TINT8)a_iUnk0;
@@ -230,14 +230,14 @@ void TUnk7F18585C::BindDual(TINT a_iUnk0)
     fn_8003D238(m_aObj20, a_iUnk0 + 1);
 }
 
-void TUnk7F18585C::BindToMap(TINT a_iUnk0)
+void TTextureResourceHAL::BindToMap(TINT a_iUnk0)
 {
     if (m_uiFlags & 0x20000000)
         fn_8003D2C4(m_aObj48, m_uiUnk60);
     fn_8003D238(this, a_iUnk0);
 }
 
-void TUnk7F18585C::SetupDualStages(TUINT a_ui0)
+void TTextureResourceHAL::SetupDualStages(TUINT a_ui0)
 {
     GXColor aColor0 = { 0xFF, 0xFF, 0, 0 };
     GXColor aColor1 = { 0, 0, 0xFF, 0xFF };
@@ -266,7 +266,7 @@ void TUnk7F18585C::SetupDualStages(TUINT a_ui0)
     }
 }
 
-void TUnk7F18585C::GenerateMipmaps()
+void TTextureResourceHAL::GenerateMipmaps()
 {
     TUINT16 uiW = m_auiSize98[0];
     TUINT16 uiH = m_auiSize98[1];
@@ -316,7 +316,7 @@ void TUnk7F18585C::GenerateMipmaps()
     }
 }
 
-void TUnk7F18585C::TileData()
+void TTextureResourceHAL::TileData()
 {
     switch ((TINT)m_iUnk70) {
         case 0:
@@ -344,7 +344,7 @@ void TUnk7F18585C::TileData()
     }
 }
 
-void TUnk7F18585C::Tile4Bit()
+void TTextureResourceHAL::Tile4Bit()
 {
     TUINT8 aLocal[0x800];
     TUINT8 *pSrcBase = m_pData;
@@ -374,7 +374,7 @@ void TUnk7F18585C::Tile4Bit()
     }
 }
 
-void TUnk7F18585C::Tile8Bit()
+void TTextureResourceHAL::Tile8Bit()
 {
     TUINT8 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -407,7 +407,7 @@ void TUnk7F18585C::Tile8Bit()
     }
 }
 
-void TUnk7F18585C::Tile16Bit()
+void TTextureResourceHAL::Tile16Bit()
 {
     TINT iLevel;
     TUINT uiRow;
@@ -441,7 +441,7 @@ void TUnk7F18585C::Tile16Bit()
     }
 }
 
-void TUnk7F18585C::Tile32Bit()
+void TTextureResourceHAL::Tile32Bit()
 {
     TUINT16 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -477,14 +477,14 @@ void TUnk7F18585C::Tile32Bit()
 }
 
 
-void *TUnk7F18585C::Lock()
+void *TTextureResourceHAL::Lock()
 {
     fn_80013F08(m_pData, m_uiSize);
     m_uiFlags = (m_uiFlags | 0x40000000) & 0x7FFFFFFF;
     return m_pData;
 }
 
-void TUnk7F18585C::Unlock()
+void TTextureResourceHAL::Unlock()
 {
     m_uiFlags = (m_uiFlags & 0xBFFFFFFF) | 0x80000000;
     if (m_uiFlags & 4)
@@ -494,7 +494,7 @@ void TUnk7F18585C::Unlock()
     fn_80013F34(m_pData, m_uiSize);
 }
 
-TUnk7F1869B0::TUnk7F1869B0()
+TTextureFactoryHAL::TTextureFactoryHAL()
 {
     lbl_80135748 = this;
     m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
@@ -521,14 +521,14 @@ TUnk7F1869B0::TUnk7F1869B0()
     m_pUnk04->SetFilter(0, 0);
 }
 
-TUnk7F1869B0::~TUnk7F1869B0()
+TTextureFactoryHAL::~TTextureFactoryHAL()
 {
     lbl_80135748 = TNULL;
 }
 
-TUnk7F18585C *TUnk7F1869B0::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,
+TTextureResourceHAL *TTextureFactoryHAL::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,
                                         TUINT a_ui4, TUINT a_ui5, void *a_pData, void *a_pUnk0,
                                         void *a_pUnk1)
 {
-    return new TUnk7F18585C(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_pData, a_pUnk0, a_pUnk1);
+    return new TTextureResourceHAL(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_pData, a_pUnk0, a_pUnk1);
 }

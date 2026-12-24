@@ -6,20 +6,20 @@
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0691A0.h"
+#include "game/AButtonPrompt.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
-TUnk7F0691A0::TUnk7F0691A0()
+AButtonPrompt::AButtonPrompt()
 {
 }
 
-TUnk7F0691A0::TUnk7F0691A0(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
+AButtonPrompt::AButtonPrompt(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
 {
     Init(a_iMode, a_iAction, a_wszText);
 }
 
-TUnk7F0691A0::~TUnk7F0691A0()
+AButtonPrompt::~AButtonPrompt()
 {
     // DEADCODE: nothing uses this reference. The original works out the button's
     // address before the call below, so something here mentioned the button; what
@@ -29,7 +29,7 @@ TUnk7F0691A0::~TUnk7F0691A0()
     m_oText.RemoveSelf();
 }
 
-void TUnk7F0691A0::Init(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
+void AButtonPrompt::Init(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
 {
     AInputMap &rActions = AInputManager2::ms_pSingleton->m_oActions;
     TINT iText = rActions.GetText(rActions.GetActions(a_iMode), a_iAction);
@@ -49,7 +49,7 @@ void TUnk7F0691A0::Init(TINT a_iMode, TINT a_iAction, const TWCHAR *a_wszText)
     AddChildTail(&m_oText);
 }
 
-void TUnk7F0691A0::UpdateSize()
+void AButtonPrompt::UpdateSize()
 {
     TFLOAT fButtonWidth, fButtonHeight;
     m_oButton.GetDimensions(fButtonWidth, fButtonHeight);

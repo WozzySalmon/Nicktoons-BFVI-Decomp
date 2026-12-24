@@ -3,7 +3,7 @@
 #include "toshi/TObject.h"
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F032FE4.h"
+#include "game/ASky.h"
 
 class APropSky : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -37,7 +37,7 @@ void APropSky::ProcessParams(AEntityParams *a_pProperties)
     TBOOL bFixed = TTRUE;
     a_pProperties->GetBoolValue(&bFixed, "Fixed");
 
-    TUnk7F032FE4Meshes oMeshes;
+    ASkyModels oMeshes;
     const TCHAR *szDome = TNULL;
     a_pProperties->GetValue(&szDome, "DomeMesh");
     oMeshes.m_aszNames[0] = szDome;
@@ -51,18 +51,18 @@ void APropSky::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&szBreeze3, "Breeze3Mesh");
     oMeshes.m_aszNames[3] = szBreeze3;
 
-    TUnk7F032FE4 *pSky = new TUnk7F032FE4();
+    ASky *pSky = new ASky();
     pSky->Create(oMeshes.m_aszNames, bFixed);
 }
 
 void APropSky::PostCreate()
 {
-    TUnk7F032FE4::ms_pSingleton->m_fHeight = GetPosition().y;
+    ASky::ms_pSingleton->m_fHeight = GetPosition().y;
 }
 
 void APropSky::Destroy()
 {
-    if (TUnk7F032FE4::ms_pSingleton)
-        delete TUnk7F032FE4::ms_pSingleton;
+    if (ASky::ms_pSingleton)
+        delete ASky::ms_pSingleton;
     AInvisibleEntity::Destroy();
 }

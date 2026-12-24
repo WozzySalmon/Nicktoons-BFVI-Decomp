@@ -14,17 +14,17 @@
 #include "game/AModelInstance.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/ATRBResourceFactory.h"
-#include "game/TUnk7F04229C.h"
+#include "game/AModelViewerState.h"
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 
-TUnk7F04229C::TUnk7F04229C()
+AModelViewerState::AModelViewerState()
     : m_iUnk2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
 {
     AInputManager2::ms_pSingleton->SetContext(0);
 }
 
-TUnk7F04229C::~TUnk7F04229C() {}
+AModelViewerState::~AModelViewerState() {}
 
 // How many animations the model has.
 static inline TINT16 GetSequenceCount(TModelAnimInterface *a_pAnimations)
@@ -34,7 +34,7 @@ static inline TINT16 GetSequenceCount(TModelAnimInterface *a_pAnimations)
     return a_pAnimations->m_pSkeleton->GetSkeleton()->m_iSequenceCount;
 }
 
-TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
+TBOOL AModelViewerState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (!m_bLoaded) {
         if (!AAssetStreaming::ms_pSingleton->HasActiveJobs()) {
@@ -68,7 +68,7 @@ TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-void TUnk7F04229C::PlayNext()
+void AModelViewerState::PlayNext()
 {
     TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
     if (pAnimations) {
@@ -80,7 +80,7 @@ void TUnk7F04229C::PlayNext()
     }
 }
 
-void TUnk7F04229C::OnInsertion()
+void AModelViewerState::OnInsertion()
 {
     new ATRBResourceFactory();
     AGameState::OnInsertion();
@@ -94,7 +94,7 @@ void TUnk7F04229C::OnInsertion()
     lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Free);
 }
 
-void TUnk7F04229C::OnRemoval()
+void AModelViewerState::OnRemoval()
 {
     AAssetStreaming::ms_pSingleton->FreeJob(m_pKeyframesJob);
     AAssetStreaming::ms_pSingleton->FreeJob(m_pTexturesJob);
@@ -106,4 +106,4 @@ void TUnk7F04229C::OnRemoval()
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F04229C_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT AModelViewerState_Stripped() { return -1.0f; }

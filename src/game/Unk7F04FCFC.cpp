@@ -6,18 +6,18 @@
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AAutosaveManager.h"
 #include "game/APickupManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 

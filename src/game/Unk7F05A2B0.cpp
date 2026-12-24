@@ -6,22 +6,22 @@
 #include "game/ABonusLevelResultsMenuState.h"
 #include "game/PoolBlocks.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F05CF2C.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/AMenuBackground.h"
+#include "game/ABonusLevelRounds.h"
+#include "game/AGUIText.h"
+#include "game/AGameEventManager.h"
+#include "game/ABonusGame.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelResultsMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -43,7 +43,7 @@ void ABonusLevelResultsMenuState::Init()
     lbl_80135098->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
     m_oInput.Update(0.0f);
-    TUnk7F0AF39C *pBonus = TUnk7F0AF39C::ms_pSingleton;
+    ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetWinner();
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(138), strLevel.GetString(), iWinner + 1);
@@ -81,7 +81,7 @@ void ABonusLevelResultsMenuState::Init()
 void ABonusLevelResultsMenuState::OnInsertion()
 {
     m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    TUnk7F06B4D4Style *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
     m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
     m_oUnk2C.Layout(0);
     TFLOAT fWidth;
@@ -102,7 +102,7 @@ void ABonusLevelResultsMenuState::OnRemoval()
     RemoveElements();
     ABaseMenuState::OnRemoval();
     if (m_bLeave == TTRUE) {
-        TUnk7F0AF39C::ms_pSingleton->Restart();
+        ABonusGame::ms_pSingleton->Restart();
     } else {
         lbl_801352C8->SkipToEndLevel();
         lbl_801351E8->Unk7F050D14(0, 1);
@@ -134,7 +134,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         SetChosenEntry(0);
     } else {
         m_oInput.Update(a_fDeltaTime);
-        if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
+        if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
             if (m_oInput.IsJustDown(1) == 1) {
                 AConfirmationState *pState =
                     new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),

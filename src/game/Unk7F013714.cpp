@@ -1,27 +1,27 @@
-// Unit 0x7F013714-0x7F013A94: TUnk7F013714, the sounds of the debris.
+// Unit 0x7F013714-0x7F013A94: ADebrisSoundData, the sounds of the debris.
 #include <new>
-#include "game/TUnk7F013714.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/ADebrisSoundData.h"
+#include "game/AGameEventManager.h"
 #include "game/AAssetStreaming.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F013714::TUnk7F013714()
+ADebrisSoundData::ADebrisSoundData()
     : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pData(TNULL)
 {
 }
 
-TUnk7F013714::~TUnk7F013714()
+ADebrisSoundData::~ADebrisSoundData()
 {
     Unload();
     m_oNames.Destroy();
 }
 
-void TUnk7F013714::Load()
+void ADebrisSoundData::Load()
 {
     TString8 strPath("data/sound/DebrisSoundData.trb");
     ATRBLoaderJob *pJob = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
@@ -30,7 +30,7 @@ void TUnk7F013714::Load()
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pLoadJob);
 }
 
-TBOOL TUnk7F013714::IsLoaded()
+TBOOL ADebrisSoundData::IsLoaded()
 {
     if (m_pLoadJob && m_pLoadJob->IsFinished()) {
         m_pTRB = m_pLoadJob->GetTRB();
@@ -45,7 +45,7 @@ TBOOL TUnk7F013714::IsLoaded()
     return TFALSE;
 }
 
-void TUnk7F013714::Unload()
+void ADebrisSoundData::Unload()
 {
     if (m_pTRB)
         delete m_pTRB;
@@ -53,7 +53,7 @@ void TUnk7F013714::Unload()
     m_pData = TNULL;
 }
 
-const TCHAR *TUnk7F013714::GetSound(const TCHAR *a_szName)
+const TCHAR *ADebrisSoundData::GetSound(const TCHAR *a_szName)
 {
     TINT iLevel = lbl_801352C8->m_iLevel;
     THashTable::HashNode *pNode;
@@ -69,7 +69,7 @@ const TCHAR *TUnk7F013714::GetSound(const TCHAR *a_szName)
     return m_pData->m_pEntries[pNode->iItemIndex].m_pszSounds[iLevel];
 }
 
-void TUnk7F013714::CreateTable()
+void ADebrisSoundData::CreateTable()
 {
     TINT iCount = m_pData->m_iCount;
     m_oNames.Create(iCount, 0x80, iCount, iCount);
@@ -81,7 +81,7 @@ void TUnk7F013714::CreateTable()
     }
 }
 
-TBOOL TUnk7F013714::CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize)
+TBOOL ADebrisSoundData::CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize)
 {
     return TStringManager::String8Compare((const TCHAR *)a_pName1, (const TCHAR *)a_pName2, -1) == 0;
 }

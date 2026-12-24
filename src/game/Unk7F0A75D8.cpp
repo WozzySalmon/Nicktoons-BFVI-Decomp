@@ -12,7 +12,7 @@
 #include "toshi/TParticles.h"
 #include "toshi/TTestParticles.h"
 #include "toshi/TParticleSystem.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 
 void TTestParticles::SetPosition(TParticleMesh *a_pMesh, TINT a_iVertIndex, TINT a_iParticle, TParticles *a_pParticles)
 {

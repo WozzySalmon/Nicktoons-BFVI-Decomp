@@ -2,13 +2,13 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F067CF4.h"
+#include "game/AGUICirclingPictures.h"
 
-TUnk7F067CF4::~TUnk7F067CF4()
+AGUICirclingPictures::~AGUICirclingPictures()
 {
 }
 
-void TUnk7F067CF4::Tick(TFLOAT a_fDeltaTime)
+void AGUICirclingPictures::Tick(TFLOAT a_fDeltaTime)
 {
     m_fAngle1 += a_fDeltaTime * m_fSpeed1;
     m_fAngle2 -= a_fDeltaTime * m_fSpeed2;

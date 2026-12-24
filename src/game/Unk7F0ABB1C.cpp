@@ -1,4 +1,4 @@
-// Unit 0x7F0ABB1C-0x7F0ABE3C: TUnk7F0ABB1C, the memory-card job that ends
+// Unit 0x7F0ABB1C-0x7F0ABE3C: GCFinishedState, the memory-card job that ends
 // a load (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
@@ -9,7 +9,7 @@
 #include "toshi/TMemory.h"
 
 
-TUnk7F0ABB1C::TUnk7F0ABB1C(TBOOL a_bSucceeded, TBOOL a_bMessage)
+GCFinishedState::GCFinishedState(TBOOL a_bSucceeded, TBOOL a_bMessage)
 {
     m_bMessage = a_bMessage;
     m_fTime = 0.0f;
@@ -33,18 +33,18 @@ TUnk7F0ABB1C::TUnk7F0ABB1C(TBOOL a_bSucceeded, TBOOL a_bMessage)
     }
 }
 
-TUnk7F0ABB1C::TUnk7F0ABB1C()
+GCFinishedState::GCFinishedState()
 {
     m_fTime = 0.0f;
     m_bSucceeded = TTRUE;
     m_pSKU->ShowText(TNULL, 5.0f);
 }
 
-TUnk7F0ABB1C::~TUnk7F0ABB1C()
+GCFinishedState::~GCFinishedState()
 {
 }
 
-GCSaveLoadState *TUnk7F0ABB1C::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCFinishedState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -61,14 +61,14 @@ GCSaveLoadState *TUnk7F0ABB1C::Run(TFLOAT a_fDeltaTime)
     switch (m_iChoice) {
     case 1:
         delete this;
-        return new TUnk7F0A9044();
+        return new GCCheckCardState();
     case 2:
         if (m_pSKU->m_iResult == -1 && (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1 || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk9))
             m_pSKU->m_iResult = 0;
         if (m_bMessage) {
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-            return new TUnk7F0AA8D4(0x1CF);
+            return new GCMessageState(0x1CF);
         }
         delete this;
         return TNULL;

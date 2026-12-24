@@ -2,7 +2,7 @@
 #include <new>
 #include "game/APickup.h"
 #include "game/APickupData.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AEntityFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TParticleEffect.h"
@@ -10,7 +10,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its string is
 // left.

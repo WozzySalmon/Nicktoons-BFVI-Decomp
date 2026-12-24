@@ -3,7 +3,7 @@
 
 #include "game/ABaseMenuState.h"
 
-class TUnk7F0A7C60;
+class ASaveFile;
 
 // The front end menus for new, loaded and saved games. They pass the save file
 // they read (m_pFile) from one to the next; each class has its own file.
@@ -27,7 +27,7 @@ public:
     void CopyGameToSlot();
 
     TINT m_iState;         // 0x15CC
-    TUnk7F0A7C60 *m_pFile; // 0x15D0
+    ASaveFile *m_pFile; // 0x15D0
 };
 
 // Picks the slot for a new game.
@@ -42,10 +42,10 @@ public:
     virtual void OnRemoval();
 
     void PickSlot(TINT a_iSlot);
-    void SetFile(TUnk7F0A7C60 *a_pFile);
+    void SetFile(ASaveFile *a_pFile);
 
     TUINT8 m_aUnk15CC[0x600]; // 0x15CC
-    TUnk7F0A7C60 *m_pFile; // 0x1BCC
+    ASaveFile *m_pFile; // 0x1BCC
 };
 
 // Asks before saving to a slot (another text when the slot is in use).
@@ -59,9 +59,9 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot, TBOOL a_bUsed);
+    void SetSlot(ASaveFile *a_pFile, TINT a_iSlot, TBOOL a_bUsed);
 
-    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    ASaveFile *m_pFile; // 0x15CC
     TINT m_iSlot;          // 0x15D0
     TBOOL m_bUsed;         // 0x15D4
 };
@@ -79,9 +79,9 @@ public:
     virtual void OnRemoval();
 
     void CopyGameToSlot();
-    void SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot);
+    void SetSlot(ASaveFile *a_pFile, TINT a_iSlot);
 
-    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    ASaveFile *m_pFile; // 0x15CC
     TINT m_iSlot;          // 0x15D0
     TINT m_iState;         // 0x15D4
     TINT m_iResult;        // 0x15D8: written by AFrontEndNewGameSave
@@ -112,9 +112,9 @@ public:
     virtual void OnRemoval();
 
     void FreeSaveFile();
-    void SetFile(TUnk7F0A7C60 *a_pFile);
+    void SetFile(ASaveFile *a_pFile);
 
-    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    ASaveFile *m_pFile; // 0x15CC
 };
 
 // Makes the save file, with the new game in the first slot.
@@ -131,9 +131,9 @@ public:
 
     void StartNewGame();
     void FreeSaveFile();
-    void SetFile(TUnk7F0A7C60 *a_pFile);
+    void SetFile(ASaveFile *a_pFile);
 
-    TUnk7F0A7C60 *m_pFile; // 0x15CC
+    ASaveFile *m_pFile; // 0x15CC
     TINT m_iState;         // 0x15D0
     TINT m_iResult;        // 0x15D4: written by AFrontEndNewGameSave
 };
@@ -154,7 +154,7 @@ public:
     void OnLoadResult(TBOOL a_bResult);
 
     TINT m_iState;         // 0x15CC
-    TUnk7F0A7C60 *m_pFile; // 0x15D0
+    ASaveFile *m_pFile; // 0x15D0
 };
 
 // Picks the game to load.
@@ -168,12 +168,12 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    void SetFile(TUnk7F0A7C60 *a_pFile);
+    void SetFile(ASaveFile *a_pFile);
     void LoadSlot(TINT a_iSlot);
     void FreeSaveFile();
 
     TUINT8 m_aUnk15CC[0x600]; // 0x15CC
-    TUnk7F0A7C60 *m_pFile; // 0x1BCC
+    ASaveFile *m_pFile; // 0x1BCC
 };
 
 // Asks before saving when the memory card has changed.

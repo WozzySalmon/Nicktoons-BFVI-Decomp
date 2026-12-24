@@ -7,16 +7,16 @@
 #include "toshi/TTRB.h"
 #include "game/GUICommon.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F077878.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/APlayerHud.h"
+#include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80135248.h"
-#include "game/TUnk8013558C.h"
+#include "game/AMessageBox.h"
+#include "game/APlayerManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F077878::TUnk7F077878()
+APlayerHud::APlayerHud()
     : m_pTRB(TNULL), m_pData(TNULL), m_iNumPlayers(-1), m_fJoinTime(0.0f)
 {
     SetUnk50(1);
@@ -25,41 +25,41 @@ TUnk7F077878::TUnk7F077878()
     InitFlashes();
 }
 
-TUnk7F077878::~TUnk7F077878()
+APlayerHud::~APlayerHud()
 {
     UnloadTRB();
 }
 
-void TUnk7F077878::LoadTRB()
+void APlayerHud::LoadTRB()
 {
     TString8 strPath("data/gui/playerhuddata.trb");
     m_pTRB = new TTRB();
     if (m_pTRB->Load(strPath.GetBuffer(), 0) != TTRB::ERROR_OK)
         return;
-    m_pData = (TUnk7F077878Data *)m_pTRB->GetSymbolAddress("Main");
+    m_pData = (APlayerHudData *)m_pTRB->GetSymbolAddress("Main");
 }
 
-void TUnk7F077878::UnloadTRB()
+void APlayerHud::UnloadTRB()
 {
     delete m_pTRB;
     m_pTRB = TNULL;
     m_pData = TNULL;
 }
 
-TUINT32 TUnk7F077878::GetColour(TINT a_iState)
+TUINT32 APlayerHud::GetColour(TINT a_iState)
 {
     TINT iColour = a_iState * 3;
     const TFLOAT *pfColours = m_pData->m_afColours;
     return PackColour(pfColours[iColour], pfColours[iColour + 1], pfColours[iColour + 2], 1.0f);
 }
 
-const TCHAR *TUnk7F077878::GetFacePicture(TINT a_iCharacter, TINT a_iState)
+const TCHAR *APlayerHud::GetFacePicture(TINT a_iCharacter, TINT a_iState)
 {
     const TCHAR *const *pszFaces = m_pData->m_aszFaces;
     return pszFaces[a_iCharacter * 4 + a_iState];
 }
 
-const TCHAR *TUnk7F077878::GetDeadPicture(TINT a_iIndex)
+const TCHAR *APlayerHud::GetDeadPicture(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 1:
@@ -72,12 +72,12 @@ const TCHAR *TUnk7F077878::GetDeadPicture(TINT a_iIndex)
     return "";
 }
 
-TFLOAT TUnk7F077878::GetDeadDelay()
+TFLOAT APlayerHud::GetDeadDelay()
 {
     return m_pData->m_fDeadDelay;
 }
 
-void TUnk7F077878::Show()
+void APlayerHud::Show()
 {
     T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TFLOAT fWidth, fHeight;
@@ -104,25 +104,25 @@ void TUnk7F077878::Show()
     m_fJoinTime = 0.0f;
 }
 
-void TUnk7F077878::UpdatePlayers()
+void APlayerHud::UpdatePlayers()
 {
     for (TINT i = 0; i < NUM_PANELS; i++)
         m_aPanels[i].m_pPlayer = TNULL;
-    TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     for (TINT i = 0; i < m_iNumPlayers; i++) {
-        TUnk7F10E30CEntry *pPlayer = pPlayers->GetPlayerAt(i);
+        APlayer *pPlayer = pPlayers->GetPlayerAt(i);
         m_aPanels[GetPanel(pPlayer)].m_pPlayer = pPlayer;
     }
 }
 
-TINT TUnk7F077878::GetPanel(TUnk7F10E30CEntry *a_pPlayer)
+TINT APlayerHud::GetPanel(APlayer *a_pPlayer)
 {
     return AInputManager2::GetDevicePort((TInputDevice *)a_pPlayer->m_oController.m_pUnk0);
 }
 
-void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
+void APlayerHud::Update(TFLOAT a_fDeltaTime)
 {
-    TINT iNumPlayers = TUnk8013558C::ms_pSingleton->m_oUnk04.Size();
+    TINT iNumPlayers = APlayerManager::ms_pSingleton->m_oUnk04.Size();
     if (m_iNumPlayers != iNumPlayers) {
         m_iNumPlayers = iNumPlayers;
         UpdatePlayers();
@@ -166,7 +166,7 @@ void TUnk7F077878::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F077878::UpdatePanels()
+void APlayerHud::UpdatePanels()
 {
     for (TINT i = 0; i < NUM_PANELS; i++) {
         if (!m_aPanels[i].m_pPlayer) {
@@ -181,20 +181,20 @@ void TUnk7F077878::UpdatePanels()
     }
 }
 
-TINT TUnk7F077878::GetContentAnchor(TINT a_iPanel)
+TINT APlayerHud::GetContentAnchor(TINT a_iPanel)
 {
     return a_iPanel == 0 ? 0 : 2;
 }
 
-TINT TUnk7F077878::GetPanelAnchor(TINT a_iPanel)
+TINT APlayerHud::GetPanelAnchor(TINT a_iPanel)
 {
     return a_iPanel == 0 ? 0 : 2;
 }
 
-TUnk7F0676F4 TUnk7F077878::GetFaceScaling()
+AAnimatedValueSettings APlayerHud::GetFaceScaling()
 {
-    const TUnk7F077878Data *pData = lbl_8013524C->m_pData;
-    TUnk7F0676F4 oSettings;
+    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 1;
     oSettings.m_iUnk18 = 0;
     oSettings.m_fUnk00 = pData->m_oFaceScaling.m_fUnk0C;
@@ -206,44 +206,44 @@ TUnk7F0676F4 TUnk7F077878::GetFaceScaling()
     return oSettings;
 }
 
-void TUnk7F077878::Unk7F0782AC() {}
+void APlayerHud::Unk7F0782AC() {}
 
-const TCHAR *TUnk7F077878::GetBackPicture()
+const TCHAR *APlayerHud::GetBackPicture()
 {
     return lbl_8013524C->m_pData->m_szBack;
 }
 
-const TCHAR *TUnk7F077878::GetHighlightedPicture()
+const TCHAR *APlayerHud::GetHighlightedPicture()
 {
     return lbl_8013524C->m_pData->m_szHighlighted;
 }
 
-void TUnk7F077878::SetHighlighted(TBOOL a_bHighlighted)
+void APlayerHud::SetHighlighted(TBOOL a_bHighlighted)
 {
     for (TINT i = 0; i < NUM_PANELS; i++)
         m_aPanels[i].SetHighlighted(a_bHighlighted);
 }
 
-void TUnk7F077878::InitFlashes()
+void APlayerHud::InitFlashes()
 {
     // The green and the blue are the wrong way round, as in the original.
-    const TUnk7F077878Data *pData = m_pData;
+    const APlayerHudData *pData = m_pData;
     m_aFlashes[0].Start(TNULL, PackColour(pData->m_aFlashes[0].m_oFrom.r, pData->m_aFlashes[0].m_oFrom.b, pData->m_aFlashes[0].m_oFrom.g, 1.0f), PackColour(pData->m_aFlashes[0].m_oTo.r, pData->m_aFlashes[0].m_oTo.b, pData->m_aFlashes[0].m_oTo.g, 1.0f), pData->m_aFlashes[0].m_fTime);
     m_aFlashes[1].Start(TNULL, PackColour(pData->m_aFlashes[1].m_oFrom.r, pData->m_aFlashes[1].m_oFrom.b, pData->m_aFlashes[1].m_oFrom.g, 1.0f), PackColour(pData->m_aFlashes[1].m_oTo.r, pData->m_aFlashes[1].m_oTo.b, pData->m_aFlashes[1].m_oTo.g, 1.0f), pData->m_aFlashes[1].m_fTime);
 }
 
-void TUnk7F077878::AddFlash(T2GUIElement *a_pElement, TINT a_iFlash)
+void APlayerHud::AddFlash(T2GUIElement *a_pElement, TINT a_iFlash)
 {
-    TUnk7F069CF4 &rFlash = m_aFlashes[a_iFlash];
+    AGUIColourAnimation &rFlash = m_aFlashes[a_iFlash];
     if (rFlash.m_oElements.Size() == 0)
         rFlash.Reset();
     rFlash.SetPlaying(TTRUE);
     rFlash.AddElement(a_pElement);
 }
 
-void TUnk7F077878::RemoveFlash(T2GUIElement *a_pElement, TINT a_iFlash)
+void APlayerHud::RemoveFlash(T2GUIElement *a_pElement, TINT a_iFlash)
 {
-    TUnk7F069CF4 &rFlash = m_aFlashes[a_iFlash];
+    AGUIColourAnimation &rFlash = m_aFlashes[a_iFlash];
     rFlash.RemoveElement(a_pElement);
     if (rFlash.m_oElements.Size() == 0)
         rFlash.SetPlaying(TFALSE);

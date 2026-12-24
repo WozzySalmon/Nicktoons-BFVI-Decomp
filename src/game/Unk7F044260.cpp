@@ -1,4 +1,4 @@
-// TUnk7F044260, a state for trying out an enemy. Nothing makes one.
+// AEnemyTestState, a state for trying out an enemy. Nothing makes one.
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/ACamera.h"
@@ -6,12 +6,12 @@
 #include "game/AProjectileManager.h"
 #include "game/PoolBlocks.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F043934.h"
-#include "game/TUnk7F0703CC.h"
-#include "game/TUnk7F071B74.h"
+#include "game/ADebugMenuState.h"
+#include "game/AGUIPicture.h"
+#include "game/AGUIText.h"
 #include "game/AEntityFactory.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80135084.h"
+#include "game/ACharacterLoader.h"
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
@@ -25,7 +25,7 @@ class T2GUIFont;
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 
 
-class TUnk7F044260 : public AGameState {
+class AEnemyTestState : public AGameState {
 public:
     // m_iState: a few frames with the loading text first
     enum {
@@ -35,8 +35,8 @@ public:
         STATE_Run = 3
     };
 
-    TUnk7F044260() TSTRIPPED;
-    virtual ~TUnk7F044260();
+    AEnemyTestState() TSTRIPPED;
+    virtual ~AEnemyTestState();
 
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
@@ -47,15 +47,15 @@ public:
     TINT m_iState;            // 0x2C
     TFLOAT m_fUnk30;          // 0x30
     AInputHelper m_oInput;    // 0x34
-    TUnk7F071B74 m_oText;     // 0x54
-    TUnk7F0703CC m_oPanel;    // 0x1C8
+    AGUIText m_oText;     // 0x54
+    AGUIPicture m_oPanel;    // 0x1C8
 };
 
-TUnk7F044260::TUnk7F044260() : m_iState(STATE_Frame1), m_fUnk30(0.0f) {}
+AEnemyTestState::AEnemyTestState() : m_iState(STATE_Frame1), m_fUnk30(0.0f) {}
 
-TUnk7F044260::~TUnk7F044260() {}
+AEnemyTestState::~AEnemyTestState() {}
 
-TBOOL TUnk7F044260::OnUpdate(TFLOAT a_fDeltaTime)
+TBOOL AEnemyTestState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     switch (m_iState) {
@@ -78,7 +78,7 @@ TBOOL TUnk7F044260::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-void TUnk7F044260::OnInsertion()
+void AEnemyTestState::OnInsertion()
 {
     AGameState::OnInsertion();
     lbl_80135134->GetCurrentCamera()->LookAt(TVector4(-10.0f, -20.0f, 0.0f, 1.0f), TVector4(20.0f, 0.0f, 0.0f, 1.0f));
@@ -98,7 +98,7 @@ void TUnk7F044260::OnInsertion()
     m_fUnk30 = 0.0f;
 }
 
-void TUnk7F044260::OnRemoval()
+void AEnemyTestState::OnRemoval()
 {
     lbl_801352EC->Destroy();
     lbl_8013552C->DestroyAllEntities();
@@ -110,20 +110,20 @@ void TUnk7F044260::OnRemoval()
     m_oPanel.RemoveSelf();
     m_oText.RemoveSelf();
     AGameState::OnRemoval();
-    AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) TUnk7F043934());
+    AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ADebugMenuState());
 }
 
-void TUnk7F044260::OnActivate()
+void AEnemyTestState::OnActivate()
 {
     lbl_80135098->SetContext(0);
     m_oInput.Update(0.0f);
     AGameState::OnActivate();
 }
 
-void TUnk7F044260::OnDeactivate()
+void AEnemyTestState::OnDeactivate()
 {
     AGameState::OnDeactivate();
 }
 
 // Left out by the linker; its constant is still there.
-static TSTRIPPED TFLOAT TUnk7F044260_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT AEnemyTestState_Stripped() { return -1.0f; }

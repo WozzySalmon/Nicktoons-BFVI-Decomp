@@ -7,16 +7,16 @@
 #include "game/APropGenerator.h"
 #include "game/AShakerComponent.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F013714.h"
+#include "game/ADebrisSoundData.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/APickupManager.h"
 #include "game/AAttackMessage.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
 
 TClass *APropGenerator::GetClass() const { return &ms_oClass; }
@@ -58,12 +58,12 @@ void APropGenerator::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetValue(&szName, "ExplosionFX");
         if (TStringManager::String8Length(szName) != 0)
             m_oExplosionFX.Initialize(szName);
-        m_iExplosionSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szName));
+        m_iExplosionSound = FindSound(ADebrisSoundData::ms_pSingleton->GetSound(szName));
     }
     a_pProperties->GetValue(&szName, "ImpactFX");
     if (TStringManager::String8Length(szName) != 0)
         m_oImpactFX.Initialize(szName);
-    m_iImpactSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szName));
+    m_iImpactSound = FindSound(ADebrisSoundData::ms_pSingleton->GetSound(szName));
     a_pProperties->GetValue(&m_fRespawnDelay, "DelayRespawn");
     if (m_fRespawnDelay < 0.0f)
         m_bRespawn = TFALSE;
@@ -77,7 +77,7 @@ void APropGenerator::PostCreate()
 {
     AProp::PostCreate();
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_GenOoze, 5);
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.

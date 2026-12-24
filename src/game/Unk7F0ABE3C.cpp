@@ -1,4 +1,4 @@
-// Unit 0x7F0ABE3C-0x7F0AC1E4: TUnk7F0ABE3C, the memory-card job that shows
+// Unit 0x7F0ABE3C-0x7F0AC1E4: GCQuestionState, the memory-card job that shows
 // a message with answers (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
@@ -9,7 +9,7 @@
 #include "toshi/TMemory.h"
 
 
-TUnk7F0ABE3C::TUnk7F0ABE3C(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage)
+GCQuestionState::GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage)
 {
     m_iUnk1354 = a_iUnk2;
     m_bCanQuit = a_bCanQuit;
@@ -26,11 +26,11 @@ TUnk7F0ABE3C::TUnk7F0ABE3C(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_
         Ask2(a_iText, 0x60, 0x60, 0x60, -1, a_iUnk2 ? 0x61 : 0x66, 0x5F);
 }
 
-TUnk7F0ABE3C::~TUnk7F0ABE3C()
+GCQuestionState::~GCQuestionState()
 {
 }
 
-GCSaveLoadState *TUnk7F0ABE3C::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCQuestionState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -41,7 +41,7 @@ GCSaveLoadState *TUnk7F0ABE3C::Run(TFLOAT a_fDeltaTime)
         if (m_bMessage && !m_iUnk135C) {
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-            return new TUnk7F0AA8D4(0x1CF);
+            return new GCMessageState(0x1CF);
         }
         if (m_iUnk1354 || m_iUnk135C || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk8)
             m_pSKU->m_iResult = -6;
@@ -54,7 +54,7 @@ GCSaveLoadState *TUnk7F0ABE3C::Run(TFLOAT a_fDeltaTime)
             if (m_bMessage) {
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new TUnk7F0AA8D4(0x1CF);
+                return new GCMessageState(0x1CF);
             }
             m_pSKU->m_iResult = 0;
             delete this;
@@ -62,14 +62,14 @@ GCSaveLoadState *TUnk7F0ABE3C::Run(TFLOAT a_fDeltaTime)
         }
         m_pSKU->UnmountIfNeeded();
         delete this;
-        return new TUnk7F0A9044();
+        return new GCCheckCardState();
     case 3:
         if (m_bCanQuit) {
             g_oTheApp.Exit(TTRUE);
         } else if (m_iUnk135C) {
             m_pSKU->UnmountIfNeeded();
             delete this;
-            return new TUnk7F0A9044();
+            return new GCCheckCardState();
         }
         break;
     }

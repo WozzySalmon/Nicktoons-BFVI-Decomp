@@ -1,19 +1,19 @@
 // A line of the credits.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0720E8.h"
+#include "game/ACreditsLine.h"
 
-TUnk7F0720E8::TUnk7F0720E8()
+ACreditsLine::ACreditsLine()
     : m_fScreenHeight(0.0f), m_fY(0.0f)
 {
 }
 
-TUnk7F0720E8::~TUnk7F0720E8()
+ACreditsLine::~ACreditsLine()
 {
     RemoveSelf();
 }
 
-void TUnk7F0720E8::Init(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void ACreditsLine::Init(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fScreenHeight = a_fHeight;
     SetFont(TNULL, a_fWidth);
@@ -21,7 +21,7 @@ void TUnk7F0720E8::Init(TFLOAT a_fWidth, TFLOAT a_fHeight)
     SetVisible(TFALSE);
 }
 
-void TUnk7F0720E8::Show(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TFLOAT a_fGap)
+void ACreditsLine::Show(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TFLOAT a_fGap)
 {
     SetText(a_wszText);
     m_pFont = a_pFont;
@@ -33,7 +33,7 @@ void TUnk7F0720E8::Show(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TFLOAT a_fG
     SetVisible(TTRUE);
 }
 
-void TUnk7F0720E8::Tick(TFLOAT a_fDeltaTime)
+void ACreditsLine::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible() == TTRUE) {
         m_fY -= a_fDeltaTime * 100.0f;
@@ -44,7 +44,7 @@ void TUnk7F0720E8::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F0720E8::IsOnScreen()
+TBOOL ACreditsLine::IsOnScreen()
 {
     return m_fY <= 0.0f;
 }

@@ -94,10 +94,10 @@ public:
     virtual void FindAnimations();
 };
 
-class TUnk7F166FE4 : public TWatcherPoly {
+class ABounceMatComponent : public TWatcherPoly {
 public:
-    TUnk7F166FE4(void *a_pParent) __asm__("__12TUnk7F166FE4P11ABaseEntity");
-    void AddEntity(void *a_pArg) __asm__("AddEntity__12TUnk7F166FE4P11ABaseEntity");
+    ABounceMatComponent(void *a_pParent) __asm__("__19ABounceMatComponentP11ABaseEntity");
+    void AddEntity(void *a_pArg) __asm__("AddEntity__19ABounceMatComponentP11ABaseEntity");
 
     TUINT8 m_aUnk[0x1c]; // 0xc..0x27
 };
@@ -133,7 +133,7 @@ public:
     TINT m_iAnimIdleOff;             // 0x144
     TINT m_iAnimIdleOn;              // 0x148
     TINT m_iAnimActivate;            // 0x14c
-    TUnk7F166FE4 *m_pUnk150;         // 0x150
+    ABounceMatComponent *m_pUnk150;         // 0x150
     TUINT8 m_aUnk[0xc];              // 0x154..0x15f
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
@@ -151,7 +151,7 @@ APropTramp::APropTramp()
     : AProp(), m_iState(0), m_iAnimIdleOff(-1), m_iAnimIdleOn(-1), m_iAnimActivate(-1)
 {
     m_pFlags->m_uiFlags |= 0x100000;
-    m_pUnk150 = new TUnk7F166FE4(this);
+    m_pUnk150 = new ABounceMatComponent(this);
 }
 
 APropTramp::~APropTramp()

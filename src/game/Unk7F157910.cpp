@@ -17,7 +17,7 @@ TClass AProjectileDebris::ms_oClass("AProjectileDebris", &AGenericProjectile::ms
                        sizeof(AProjectileDebris), 16);
 
 AProjectileDebris::AProjectileDebris()
-    : AGenericProjectile(7, new TUnk7F15C758(this, 0.3f, -0xB1, 1))
+    : AGenericProjectile(7, new AProjectileSphereCollision(this, 0.3f, -0xB1, 1))
 {
     m_iUnk2E0 = 0;
     m_fUnk2E4 = 0.0f;
@@ -53,7 +53,7 @@ void AProjectileDebris::Tick(TFLOAT a_fDeltaTime)
     AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileDebris::OnHitWorld(TUnk7F15C448Result *a_pUnk)
+void AProjectileDebris::OnHitWorld(AProjectileHit *a_pUnk)
 {
     if (m_iUnk2E0 <= 1) {
         TVector4 vDirection = m_vVelocity;

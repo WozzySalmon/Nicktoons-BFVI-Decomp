@@ -46,7 +46,7 @@ TBOOL TUtil::ToshiCreate(const TCHAR *a_szCommandLine, TUINT a_uiHeapSize, TUINT
     TMemory::Initialise(a_uiHeapSize, a_uiReservedSize);
     TKernelInterface::Create();
     TFileManager::Create();
-    TUnk80135688::Create();
+    TStringPools::Create();
     Create();
     return TTRUE;
 }
@@ -55,7 +55,7 @@ void TUtil::ToshiDestroy()
 {
     TFreeList::DeinitialiseAll();
     Destroy();
-    TUnk80135688::Destroy();
+    TStringPools::Destroy();
     TFileManager::Destroy();
     TKernelInterface::Destroy();
     TMemory::Deinitialise();

@@ -13,9 +13,9 @@ public:
 
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
 
     void Reset();
 };
@@ -30,7 +30,7 @@ TClass AProjectileBubble::ms_oClass("AProjectileBubble", &AGenericProjectile::ms
                        sizeof(AProjectileBubble), 16);
 
 AProjectileBubble::AProjectileBubble()
-    : AGenericProjectile(4, new TUnk7F15C758(this, 0.15f, 0x140, 0))
+    : AGenericProjectile(4, new AProjectileSphereCollision(this, 0.15f, 0x140, 0))
 {
 }
 
@@ -51,20 +51,20 @@ void AProjectileBubble::Tick(TFLOAT a_fDeltaTime)
     AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileBubble::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileBubble::OnHitWorld(AProjectileHit *a_pHit)
 {
     DamageAround(a_pHit->m_vPosition);
     Reset();
 }
 
-void AProjectileBubble::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectileBubble::OnHitEnemy(AProjectileHit *a_pHit)
 {
     DamageAround(a_pHit->m_vPosition);
     AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }
 
-void AProjectileBubble::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectileBubble::OnHitEntity(AProjectileHit *a_pHit)
 {
     DamageAround(a_pHit->m_vPosition);
     AGenericProjectile::HitEntity(a_pHit);

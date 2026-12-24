@@ -2,10 +2,10 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F067E14.h"
+#include "game/AGUIUnderline.h"
 #include "game/AGUIManager.h"
 
-TUnk7F067E14::TUnk7F067E14()
+AGUIUnderline::AGUIUnderline()
     : m_pElement(TNULL)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -17,21 +17,21 @@ TUnk7F067E14::TUnk7F067E14()
     m_bFixedSize = TTRUE;
 }
 
-TUnk7F067E14::~TUnk7F067E14()
+AGUIUnderline::~AGUIUnderline()
 {
 }
 
-void TUnk7F067E14::SetElement(T2GUIElement *a_pElement)
+void AGUIUnderline::SetElement(T2GUIElement *a_pElement)
 {
     m_pElement = a_pElement;
 }
 
-void TUnk7F067E14::Tick(TFLOAT a_fDeltaTime)
+void AGUIUnderline::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pElement) {
         TFLOAT fWidth, fHeight;
         m_pElement->GetDimensions(fWidth, fHeight);
         SetFixedSize(fWidth, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk60C);
     }
-    TUnk7F067F80::Tick(a_fDeltaTime);
+    AGUIAnimatedPicture::Tick(a_fDeltaTime);
 }

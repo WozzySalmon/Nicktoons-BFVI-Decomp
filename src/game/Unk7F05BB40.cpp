@@ -10,27 +10,27 @@
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05C2E8.h"
+#include "game/ATrophyBonusLevels.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/AGameEventManager.h"
+#include "game/ABonusGame.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F05BB40::TUnk7F05BB40()
+ABonusLevelBestTime::ABonusLevelBestTime()
 {
 }
 
-TUnk7F05BB40::~TUnk7F05BB40()
+ABonusLevelBestTime::~ABonusLevelBestTime()
 {
     m_oText.RemoveSelf();
     m_oTime.RemoveSelf();
     m_oTimeArea.RemoveSelf();
 }
 
-void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
+void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
 {
     m_oText.RemoveSelf();
     m_oTime.RemoveSelf();
@@ -39,7 +39,7 @@ void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
     TINT iMinutes = -1;
     TINT iSeconds = -1;
     if (a_iLevel <= 5)
-        TUnk7F0AF39C::ms_pSingleton->GetBestTime(a_iLevel, iMinutes, iSeconds);
+        ABonusGame::ms_pSingleton->GetBestTime(a_iLevel, iMinutes, iSeconds);
     if (iMinutes != -1 && iSeconds != -1) {
         m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x172), TTRUE);
         if (iSeconds <= 9)
@@ -62,7 +62,7 @@ void TUnk7F05BB40::ShowLevel(TINT a_iLevel)
     }
 }
 
-void TUnk7F05BB40::AddRight(T2GUIElement *a_pElement)
+void ABonusLevelBestTime::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -75,12 +75,12 @@ void TUnk7F05BB40::AddRight(T2GUIElement *a_pElement)
     AddChildTail(a_pElement);
 }
 
-TUnk7F05BF0C::TUnk7F05BF0C()
+ABonusLevelPlaces::ABonusLevelPlaces()
 {
     Init();
 }
 
-TUnk7F05BF0C::~TUnk7F05BF0C()
+ABonusLevelPlaces::~ABonusLevelPlaces()
 {
     m_oText1.RemoveSelf();
     for (TINT i = 0; i < NUM_PLACES; i++)
@@ -88,7 +88,7 @@ TUnk7F05BF0C::~TUnk7F05BF0C()
     m_oText2.RemoveSelf();
 }
 
-void TUnk7F05BF0C::Init()
+void ABonusLevelPlaces::Init()
 {
     const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(0x170);
     const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(0x171);
@@ -96,9 +96,9 @@ void TUnk7F05BF0C::Init()
     m_oText2.ShowText(wszText2, TTRUE);
 }
 
-void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
+void ABonusLevelPlaces::ShowLevel(TINT a_iLevel)
 {
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     SetDimensions(0.0f, 0.0f);
     AddRight(&m_oText1);
     T2GUITextureSection *pFound = TNULL;
@@ -119,7 +119,7 @@ void TUnk7F05BF0C::ShowLevel(TINT a_iLevel)
     AddRight(&m_oText2);
 }
 
-void TUnk7F05BF0C::AddRight(T2GUIElement *a_pElement)
+void ABonusLevelPlaces::AddRight(T2GUIElement *a_pElement)
 {
     a_pElement->SetAnchors(3, 3);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -137,14 +137,14 @@ static const TCHAR *s_szLevelLocked = "QuestionMark";
 static const TCHAR *s_szLevelBack = "SecretPlaces";
 static const TCHAR *s_szLevelLockedBack = "SecretPlaces";
 
-TUnk7F05C2E8::TUnk7F05C2E8(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
+ATrophyBonusLevels::ATrophyBonusLevels(TFLOAT a_fWidth, TFLOAT a_fHeight, TBOOL *a_pbCanPlay)
     : m_iRow(0), m_iColumn(0), m_pbCanPlay(a_pbCanPlay)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
     Init();
 }
 
-TUnk7F05C2E8::~TUnk7F05C2E8()
+ATrophyBonusLevels::~ATrophyBonusLevels()
 {
     TINT i = 0;
     do {
@@ -154,7 +154,7 @@ TUnk7F05C2E8::~TUnk7F05C2E8()
     m_oPlaces.RemoveSelf();
 }
 
-void TUnk7F05C2E8::Tick(TFLOAT a_fDeltaTime)
+void ATrophyBonusLevels::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         UpdateInput(a_fDeltaTime);
@@ -162,15 +162,15 @@ void TUnk7F05C2E8::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F05C2E8::Init()
+void ATrophyBonusLevels::Init()
 {
     TINT i = 0;
     do {
         m_aTrophies[i].Init(s_szLevelLocked, s_szLevelBack, s_szLevelLockedBack, i, GetAngle(i));
         if (IsOpen(i) == TTRUE)
-            m_aTrophies[i].SetState(TUnk7F05D300::STATE_Shown);
+            m_aTrophies[i].SetState(ATrophyPicture::STATE_Shown);
         else
-            m_aTrophies[i].SetState(TUnk7F05D300::STATE_Locked);
+            m_aTrophies[i].SetState(ATrophyPicture::STATE_Locked);
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
         m_aTrophies[i].m_oTransform.SetTranslation(fX, fY);
@@ -192,34 +192,34 @@ void TUnk7F05C2E8::Init()
     SetElementScale(&m_oPlaces, pData->m_fUnk844);
 }
 
-TBOOL TUnk7F05C2E8::IsOpen(TINT a_iTrophy)
+TBOOL ATrophyBonusLevels::IsOpen(TINT a_iTrophy)
 {
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     TINT iLevel = pGame->GetBonusLevel(a_iTrophy);
     return pGame->IsBonusLevelOpen(iLevel);
 }
 
-void TUnk7F05C2E8::SelectCurrent(TBOOL a_bSelected)
+void ATrophyBonusLevels::SelectCurrent(TBOOL a_bSelected)
 {
     SelectTrophy(m_iRow * NUM_COLUMNS + m_iColumn, a_bSelected);
 }
 
-void TUnk7F05C2E8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
+void ATrophyBonusLevels::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
 {
     TBOOL bOpen = IsOpen(a_iTrophy);
     *m_pbCanPlay = TFALSE;
     if (bOpen == TTRUE) {
         if (a_bSelected == TTRUE) {
-            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedShown);
+            m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_SelectedShown);
             *m_pbCanPlay = a_iTrophy < NUM_LEVELS;
         } else {
-            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Shown);
+            m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_Shown);
         }
     } else {
         if (a_bSelected == TTRUE)
-            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_SelectedLocked);
+            m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_SelectedLocked);
         else
-            m_aTrophies[a_iTrophy].SetState(TUnk7F05D300::STATE_Locked);
+            m_aTrophies[a_iTrophy].SetState(ATrophyPicture::STATE_Locked);
     }
     if (bOpen == TTRUE) {
         m_oPlaces.RemoveSelf();
@@ -232,7 +232,7 @@ void TUnk7F05C2E8::SelectTrophy(TINT a_iTrophy, TBOOL a_bSelected)
     }
 }
 
-void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
+void ATrophyBonusLevels::UpdateInput(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(2) == TTRUE) {
@@ -278,25 +278,25 @@ void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F05C2E8::PlayMoveSound()
+void ATrophyBonusLevels::PlayMoveSound()
 {
     PlaySound(2, -1);
 }
 
-TFLOAT TUnk7F05C2E8::GetAngle(TINT a_iTrophy)
+TFLOAT ATrophyBonusLevels::GetAngle(TINT a_iTrophy)
 {
     const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
-void TUnk7F05C2E8::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
+void ATrophyBonusLevels::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     const AGUIManagerData::TUnk784 *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }
 
-void TUnk7F05C2E8::SetVisible(TBOOL a_bVisible)
+void ATrophyBonusLevels::SetVisible(TBOOL a_bVisible)
 {
     if (a_bVisible == TTRUE) {
         for (TINT i = 0; i < NUM_TROPHIES; i++)

@@ -3,19 +3,19 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F06A4D8.h"
+#include "game/AGUIValueList.h"
 
-TUnk7F0728C4::TUnk7F0728C4(TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pStyle)
-    : TUnk7F06A4D8(a_iNumVisible, a_pStyle)
+AGUIVerticalList::AGUIVerticalList(TINT a_iNumVisible, const AGUIValueListStyle *a_pStyle)
+    : AGUIValueList(a_iNumVisible, a_pStyle)
 {
     Init();
 }
 
-TUnk7F0728C4::~TUnk7F0728C4()
+AGUIVerticalList::~AGUIVerticalList()
 {
 }
 
-void TUnk7F0728C4::Init()
+void AGUIVerticalList::Init()
 {
     m_oInput.AddMapping(2, TTRUE, g_fRepeatTime);
     m_oInput.AddMapping(3, TTRUE, g_fRepeatTime);
@@ -39,7 +39,7 @@ void TUnk7F0728C4::Init()
         AddChildTail(&m_aArrows[i]);
 }
 
-void TUnk7F0728C4::Layout()
+void AGUIVerticalList::Layout()
 {
     TFLOAT fMaxWidth = 0.0f;
     TFLOAT fY = 0.0f;
@@ -71,7 +71,7 @@ void TUnk7F0728C4::Layout()
     SetDimensions(fMaxWidth, fY);
 }
 
-void TUnk7F0728C4::UpdateInput(TFLOAT a_fDeltaTime)
+void AGUIVerticalList::UpdateInput(TFLOAT a_fDeltaTime)
 {
     TINT iNumVisible = m_aVisible.Size();
     TINT iNumEntries = m_aEntries.Size();
@@ -85,10 +85,10 @@ void TUnk7F0728C4::UpdateInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0728C4::UpdateColours()
+void AGUIVerticalList::UpdateColours()
 {
     const TFLOAT fAlpha = 0.2f;
-    TUnk7F06A4D8::UpdateColours();
+    AGUIValueList::UpdateColours();
     TINT iNumVisible = m_aVisible.Size();
     TINT iNumEntries = m_aEntries.Size();
     // There is nothing more this way.

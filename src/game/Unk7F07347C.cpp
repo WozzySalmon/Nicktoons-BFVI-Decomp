@@ -6,12 +6,12 @@
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F07347C.h"
+#include "game/AGUIFrame.h"
 #include "game/T2GUIPolygon.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 
-TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07347CStyle *a_pStyle)
+AGUIFrame::AGUIFrame(TBOOL a_bSlanted, TBOOL a_bFillParent, const AGUIFrameStyle *a_pStyle)
 {
     m_bSlanted = a_bSlanted;
     m_bFillParent = a_bFillParent;
@@ -53,7 +53,7 @@ TUnk7F07347C::TUnk7F07347C(TBOOL a_bSlanted, TBOOL a_bFillParent, const TUnk7F07
     TMemory::GetSingleton()->SetGlobalBlock(pOldBlock);
 }
 
-TUnk7F07347C::~TUnk7F07347C()
+AGUIFrame::~AGUIFrame()
 {
     m_pFill->RemoveSelf();
     delete m_pFill;
@@ -65,7 +65,7 @@ TUnk7F07347C::~TUnk7F07347C()
     }
 }
 
-void TUnk7F07347C::ShowFrame(TBOOL a_bShow)
+void AGUIFrame::ShowFrame(TBOOL a_bShow)
 {
     m_bFrameShown = a_bShow;
     if (m_pFill)
@@ -78,7 +78,7 @@ void TUnk7F07347C::ShowFrame(TBOOL a_bShow)
     }
 }
 
-void TUnk7F07347C::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight, TBOOL a_bTop, TBOOL a_bSlanted,
+void AGUIFrame::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight, TBOOL a_bTop, TBOOL a_bSlanted,
                                     TFLOAT a_fWidth)
 {
     T2GUITextureSection *pSection;
@@ -131,7 +131,7 @@ void TUnk7F07347C::UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight
     }
 }
 
-void TUnk7F07347C::UpdateVertical(TINT a_iPicture, TINT a_iTop, TINT a_iBottom, TBOOL a_bLeft, TBOOL a_bSlanted, TFLOAT a_fHeight)
+void AGUIFrame::UpdateVertical(TINT a_iPicture, TINT a_iTop, TINT a_iBottom, TBOOL a_bLeft, TBOOL a_bSlanted, TFLOAT a_fHeight)
 {
     T2GUITextureSection *pSection;
     if (m_bUseSmallSections == TTRUE && a_fHeight < AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk554) {
@@ -189,7 +189,7 @@ void TUnk7F07347C::UpdateVertical(TINT a_iPicture, TINT a_iTop, TINT a_iBottom, 
     }
 }
 
-void TUnk7F07347C::UpdateCorner(TINT a_iPicture, TBOOL a_bLeft, TBOOL a_bTop, TBOOL a_bMirrorX, TBOOL a_bMirrorY, TBOOL a_bSlanted)
+void AGUIFrame::UpdateCorner(TINT a_iPicture, TBOOL a_bLeft, TBOOL a_bTop, TBOOL a_bMirrorX, TBOOL a_bMirrorY, TBOOL a_bSlanted)
 {
     TFLOAT fWidth = m_apSections[a_iPicture]->GetWidth();
     TFLOAT fHeight = m_apSections[a_iPicture]->GetHeight();
@@ -241,7 +241,7 @@ void TUnk7F07347C::UpdateCorner(TINT a_iPicture, TBOOL a_bLeft, TBOOL a_bTop, TB
         pUVs[i] = avUVs[i];
 }
 
-void TUnk7F07347C::GetCornerSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void AGUIFrame::GetCornerSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     a_rfHeight = 2.0f * m_apSections[0]->GetHeight();
     a_rfWidth = 2.0f * m_apSections[0]->GetHeight();
@@ -249,7 +249,7 @@ void TUnk7F07347C::GetCornerSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
         a_rfWidth = m_fSlant * 10.0f + a_rfWidth;
 }
 
-void TUnk7F07347C::Render()
+void AGUIFrame::Render()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -311,12 +311,12 @@ void TUnk7F07347C::Render()
     }
 }
 
-void TUnk7F07347C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void AGUIFrame::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
-void TUnk7F07347C::SetStyle(const TUnk7F07347CStyle *a_pStyle)
+void AGUIFrame::SetStyle(const AGUIFrameStyle *a_pStyle)
 {
     m_pStyle = a_pStyle;
     TUINT32 uiColour = PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f);
@@ -332,7 +332,7 @@ void TUnk7F07347C::SetStyle(const TUnk7F07347CStyle *a_pStyle)
                                   m_pStyle->m_afFillColour[3]));
 }
 
-void TUnk7F07347C::SetAlpha(TFLOAT a_fAlpha)
+void AGUIFrame::SetAlpha(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < NUM_PICTURES; i++) {
         if (m_apPictures[i])

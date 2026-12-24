@@ -11,8 +11,8 @@ class AProjectileVortexOozeBall : public AGenericProjectile {
 public:
     AProjectileVortexOozeBall();
     virtual ~AProjectileVortexOozeBall();
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
 
     void SetRadius(TFLOAT a_fRadius);
     void SetTarget(TVector4 a_vTarget) TSTRIPPED;

@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
@@ -31,7 +31,7 @@ void ANewGameMenuState::OnInsertion()
     TINT iFirstFree = -1;
     m_oUnk2C.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     for (TINT i = 0; i < 3; i++) {
-        TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(i);
+        ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(i);
         m_oUnk2C.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
         if (rSlot.m_iUnk0 == 0 && iFirstFree == -1)
             iFirstFree = i;
@@ -68,7 +68,7 @@ void ANewGameMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-void ANewGameMenuState::SetFile(TUnk7F0A7C60 *a_pFile)
+void ANewGameMenuState::SetFile(ASaveFile *a_pFile)
 {
     m_pFile = a_pFile;
 }

@@ -5,7 +5,7 @@
 #include "game/APickupSamPowerSuit.h"
 #include "game/APlayerEntity.h"
 #include "game/APickupData.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 // The type's data (APickup::GetTypeData).
 struct TPickupData {
@@ -43,7 +43,7 @@ APickupSamPowerSuit::APickupSamPowerSuit()
 APlayerEntity *APickupSamPowerSuit::FindPlayer(TFLOAT a_fRange)
 {
     APlayerEntity *apPlayers[4];
-    TUnk8013558C::ms_pSingleton->GetCharacters(apPlayers);
+    APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
     TFLOAT fRangeSq = a_fRange * a_fRange;
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && apPlayers[i]->GetCharacter() == 4) {

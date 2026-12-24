@@ -14,7 +14,7 @@ class AFrontEndNewGameLoad : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, TUnk7F0A7C60 *a_pSaveData);
+    AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, ASaveFile *a_pSaveData);
     virtual ~AFrontEndNewGameLoad() {};
     virtual TBOOL WasControllerRemoved();
     virtual void OnRemoval();
@@ -27,13 +27,13 @@ class AFrontEndNewGameSave : public SaveLoadSKU {
     TDECLARE_CLASS();
 
 public:
-    AFrontEndNewGameSave(TINT *a_piResult, TUnk7F0A7C60 *a_pSaveData);
+    AFrontEndNewGameSave(TINT *a_piResult, ASaveFile *a_pSaveData);
     virtual ~AFrontEndNewGameSave() {};
     virtual TBOOL WasControllerRemoved();
     virtual void OnRemoval();
 
     TINT *m_piResult;               // 0x2D4
-    TUnk7F0A7C60 *m_pGivenSaveData; // 0x2D8
+    ASaveFile *m_pGivenSaveData; // 0x2D8
 };
 
 // Loads for APreLoadGameMenuState and tells it whether that worked.
@@ -42,7 +42,7 @@ class AFrontEndLoadGameLoad : public SaveLoadSKU {
 
 public:
     virtual ~AFrontEndLoadGameLoad() {};
-    AFrontEndLoadGameLoad(APreLoadGameMenuState *a_pMenuState, TUnk7F0A7C60 *a_pSaveData);
+    AFrontEndLoadGameLoad(APreLoadGameMenuState *a_pMenuState, ASaveFile *a_pSaveData);
     virtual void OnRemoval();
 
     APreLoadGameMenuState *m_pMenuState; // 0x2D4

@@ -29,10 +29,10 @@ extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 
 // A player's entry of the score display.
-class TUnk7F10E30CEntry {
+class APlayer {
 public:
-    void AddHitEnergy() __asm__("AddHitEnergy__17TUnk7F10E30CEntry");
-    void AddKillEnergy() __asm__("AddKillEnergy__17TUnk7F10E30CEntry");
+    void AddHitEnergy() __asm__("AddHitEnergy__7APlayer");
+    void AddKillEnergy() __asm__("AddKillEnergy__7APlayer");
 };
 
 // What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).
@@ -420,7 +420,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
         }
         if (((ACharEntity *)a_pCaller)->m_iUnk120)
             TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
-        TUnk7F10E30CEntry *pEntry = TNULL;
+        APlayer *pEntry = TNULL;
         if (a_rcPacket.m_iUnk0 == 5 && ((ACharEntity *)a_pCaller)->m_iUnk120 == TTRUE) {
             pEntry = ((APlayerEntity *)a_pCaller)->m_pEntry;
             pEntry->AddHitEnergy();

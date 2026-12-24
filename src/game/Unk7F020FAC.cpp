@@ -39,7 +39,7 @@ TMemory::MemBlock *Unk7F175EFC() __asm__("fn_7F175EFC");
 
 TMemory::MemBlock *g_apPoolBlocks[2] __asm__("lbl_801361A0") = { Unk7F175EFC(), Unk7F175EFC() };
 
-TUnk800AEA30 g_aPoolAllocators[2] __asm__("lbl_800ADA48");
+T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
 
 void TUnk7F020990::Unk7F020FAC() {}
 
@@ -52,7 +52,7 @@ void CreatePool(TINT a_iPool)
     TMemory::MemBlock *pBlock =
         TMemory::GetSingleton()->CreateMemBlock(s_aPools[a_iPool].m_uiSize, s_aPools[a_iPool].m_szName, pParent, 0);
     g_apPoolBlocks[a_iPool] = pBlock;
-    TUnk800AEA30 *pAllocator = &g_aPoolAllocators[a_iPool];
+    T2MemoryAllocator *pAllocator = &g_aPoolAllocators[a_iPool];
     pAllocator->m_pMemBlock = pBlock;
 }
 
@@ -60,6 +60,6 @@ void DestroyPool(TINT a_iPool)
 {
     TMemory::GetSingleton()->DestroyMemBlock(g_apPoolBlocks[a_iPool]);
     g_apPoolBlocks[a_iPool] = Unk7F175EFC();
-    TUnk800AEA30 *pAllocator = &g_aPoolAllocators[a_iPool];
+    T2MemoryAllocator *pAllocator = &g_aPoolAllocators[a_iPool];
     pAllocator->m_pMemBlock = TNULL;
 }

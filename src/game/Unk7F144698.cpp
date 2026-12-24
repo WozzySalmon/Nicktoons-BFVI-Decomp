@@ -5,7 +5,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-#include "game/TUnk7F033410.h"
+#include "game/AWorldLight.h"
 
 
 class AEntityParams;
@@ -101,12 +101,12 @@ ADirectionalLight::ADirectionalLight() {
 }
 
 ADirectionalLight::~ADirectionalLight() {
-    TUnk7F033410::ms_pSingleton->Reset();
+    AWorldLight::ms_pSingleton->Reset();
     lbl_801355B8--;
 }
 
 void ADirectionalLight::PostCreate() {
-    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
+    AWorldLight *pWorld = AWorldLight::ms_pSingleton;
     pWorld->SetDirection(*(TVector4 *)m_aUnk30);
     pWorld->SetColour(m_uiColor);
 }

@@ -84,7 +84,7 @@ void AFXCompositionInstance::TriggerEffect(const TMatrix44 &a_rcTransform)
             m_apModels[i]->SetMatrix(m_oTransform);
             m_apModels[i]->m_uiUnk5C &= ~AModelInstance::FLAG_Visible;
             m_apModels[i]->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-            m_apModels[i]->m_pUnk4C->m_eFlags &= ~TUnk7F17BC10::FLAGS_OPACITY;
+            m_apModels[i]->m_pUnk4C->m_eFlags &= ~TModelSceneObject::FLAGS_OPACITY;
         }
     }
 }

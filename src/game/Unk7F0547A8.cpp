@@ -5,8 +5,8 @@
 #include "toshi/TString8.h"
 #include "game/ABaseMenuState.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
@@ -23,7 +23,7 @@ public:
     TBOOL CloseWithParent();
 };
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AAct2MenuState::GetClass() const { return &ms_oClass; }
 TObject *AAct2MenuState::CreateTObject() { return (TObject *)new AAct2MenuState(); }

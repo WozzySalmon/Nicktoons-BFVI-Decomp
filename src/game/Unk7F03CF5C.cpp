@@ -3,12 +3,12 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AConfirmationState.h"
-#include "game/TUnk7F05023C.h"
+#include "game/AMenuBackground.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80135248.h"
+#include "game/AMessageBox.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *AConfirmationState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmationState::CreateTObject() { return (TObject *)new AConfirmationState(); }

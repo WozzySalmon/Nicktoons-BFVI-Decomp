@@ -9,7 +9,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F14ADCC.h"
+#include "game/AAIClimb.h"
 
 extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
@@ -20,12 +20,12 @@ static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 }
 
 // Skips the climbable props.
-class TUnk7F14B6D8 : public ACollisionFunctor {
+class AIgnoreClimbableFunctor : public ACollisionFunctor {
 public:
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 };
 
-TUnk7F14ADCC::TUnk7F14ADCC()
+AAIClimb::AAIClimb()
 {
     m_pOwner = TNULL;
     m_vGoal = TVector4::VEC_ZERO;
@@ -33,11 +33,11 @@ TUnk7F14ADCC::TUnk7F14ADCC()
     m_fUnk34 = -1.0f;
 }
 
-TUnk7F14ADCC::~TUnk7F14ADCC()
+AAIClimb::~AAIClimb()
 {
 }
 
-TBOOL TUnk7F14ADCC::SetRequestedGoal(const TVector4 &a_rcGoal)
+TBOOL AAIClimb::SetRequestedGoal(const TVector4 &a_rcGoal)
 {
     if (m_vRequestedGoal.IsEqual(a_rcGoal))
         return TTRUE;
@@ -45,7 +45,7 @@ TBOOL TUnk7F14ADCC::SetRequestedGoal(const TVector4 &a_rcGoal)
     return TFALSE;
 }
 
-TBOOL TUnk7F14ADCC::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
+TBOOL AAIClimb::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
                                 TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction)
 {
     m_pOwner = a_pOwner;
@@ -72,7 +72,7 @@ TBOOL TUnk7F14ADCC::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, c
     if (a_uiFlags & 2)
         iFlags = 10;
 
-    TUnk7F14B6D8 oFunctor;
+    AIgnoreClimbableFunctor oFunctor;
     TFLOAT fStep;
     ACollisionObject *pHit = pWorld->CollideSweptAABB(vStart, rcHalfSize, vDirection, fDistance, vNormal, 0.0f, fStep,
                                              m_pOwner->GetCollisionObject(), &oFunctor, iFlags,
@@ -94,7 +94,7 @@ TBOOL TUnk7F14ADCC::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, c
     return TTRUE;
 }
 
-TBOOL TUnk7F14ADCC::GetVelocity(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
+TBOOL AAIClimb::GetVelocity(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
 {
     TVector4 vToGoal = m_vGoal - m_pOwner->GetPosition();
     vToGoal.w = 1.0f;
@@ -106,7 +106,7 @@ TBOOL TUnk7F14ADCC::GetVelocity(TVector4 &a_rvVelocity, TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-TBOOL TUnk7F14ADCC::GetNextPosition(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition)
+TBOOL AAIClimb::GetNextPosition(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocity, TVector4 &a_rvPosition)
 {
     if (TVector4::VEC_ZERO.IsEqual(a_rcVelocity))
         return TFALSE;
@@ -116,16 +116,16 @@ TBOOL TUnk7F14ADCC::GetNextPosition(TFLOAT a_fDeltaTime, const TVector4 &a_rcVel
     return TTRUE;
 }
 
-void TUnk7F14ADCC::Reset()
+void AAIClimb::Reset()
 {
     m_iUnk30 = 0;
     m_vGoal = TVector4::VEC_ZERO;
     m_fUnk34 = -1.0f;
 }
 
-TBOOL TUnk7F14ADCC::SnapToWall(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)
+TBOOL AAIClimb::SnapToWall(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)
 {
-    TUnk7F14B3F0Owner *pOwner = (TUnk7F14B3F0Owner *)a_pOwner;
+    AClimbOwner *pOwner = (AClimbOwner *)a_pOwner;
     if ((pOwner->GetFlags() & 0x10) && pOwner->m_iUnk1E0) {
         // Back from the goal, against the wall.
         TVector4 vDirection = pOwner->m_vUnk1D0;
@@ -150,14 +150,14 @@ TBOOL IsClimbable(TObject *a_pObject)
     return bClimbable;
 }
 
-TBOOL TUnk7F14B6D8::HitIgnorableObject(ACollisionObject *a_pObject)
+TBOOL AIgnoreClimbableFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     if (a_pObject != TNULL && a_pObject->m_pOwner->IsA(&APropClimbable::ms_oClass))
         return TTRUE;
     return TFALSE;
 }
 
-TFLOAT TUnk7F14ADCC::UnkStripped()
+TFLOAT AAIClimb::UnkStripped()
 {
     return -1.0f;
 }

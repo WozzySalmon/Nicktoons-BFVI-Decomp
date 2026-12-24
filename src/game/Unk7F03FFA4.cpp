@@ -8,19 +8,19 @@
 #include "game/GUICommon.h"
 #include "game/InGameMenuStates.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F03FFA4.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/ALevelInput.h"
+#include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
-TUnk7F03FFA4::TUnk7F03FFA4() {}
+ALevelInput::ALevelInput() {}
 
-TUnk7F03FFA4::~TUnk7F03FFA4() {}
+ALevelInput::~ALevelInput() {}
 
-TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
+TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
 {
     if (lbl_801352C8->m_bShowLoading)
         return TFALSE;
@@ -28,8 +28,8 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 
     AInputHelperResult oPause = m_oInput.IsJustDownWithResult(6);
     if (oPause.m_iUnk0 == TTRUE) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->FindPlayer(&oPause.m_oController);
-        if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE && !TUnk8013558C::ms_pSingleton->Unk7F10EC08()) {
+        APlayer *pPlayer = APlayerManager::ms_pSingleton->FindPlayer(&oPause.m_oController);
+        if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE && !APlayerManager::ms_pSingleton->Unk7F10EC08()) {
             g_oTheApp.SetPaused(TTRUE);
             AInGamePauseState *pState = new (g_apPoolBlocks[0]) AInGamePauseState();
             pState->Enter(6);
@@ -41,7 +41,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
 
     AInputHelperResult oTrophies = m_oInput.IsJustDownWithResult(7);
     if (oTrophies.m_iUnk0 == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->FindPlayer(&oTrophies.m_oController);
+        APlayer *pPlayer = APlayerManager::ms_pSingleton->FindPlayer(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_iUnk120 == TTRUE) {
             g_oTheApp.SetPaused(TTRUE);
             AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) ATrophyViewerState());
@@ -51,7 +51,7 @@ TBOOL TUnk7F03FFA4::Update(TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-void TUnk7F03FFA4::Start()
+void ALevelInput::Start()
 {
     m_oInput.AddMapping(6, TFALSE, -1.0f);
     m_oInput.AddMapping(7, TFALSE, -1.0f);
@@ -59,15 +59,15 @@ void TUnk7F03FFA4::Start()
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F03FFA4_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT ALevelInput_Stripped() { return -1.0f; }
 
-void TUnk7F03FFA4::Stop()
+void ALevelInput::Stop()
 {
     m_oInput.Destroy();
     lbl_801352C8->Unk7F08BAE8();
 }
 
-void TUnk7F03FFA4::Reset()
+void ALevelInput::Reset()
 {
     m_oInput.ResetJustDown();
 }

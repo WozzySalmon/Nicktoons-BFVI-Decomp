@@ -13,13 +13,13 @@
 #include "game/AStaticCVars.h"
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk80135580.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerSettings.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TCollision.h"
 
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern TUnk80135580 *lbl_80135580;
+extern APlayerSettings *lbl_80135580;
 
 extern TScheduleTable<APlayerSchedule::NUM_SCHEDULES> s_aPlayerSchedules;
 
@@ -62,7 +62,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case 1: {
-        m_pLeader = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+        m_pLeader = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         GetPlayer()->StartStatesForTask(13);
         m_bNextPath = TFALSE;
         m_bFollowNextPath = TFALSE;
@@ -148,7 +148,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         if (!m_pPlayerBehaviour->CanUseHint(pHint)) {
             OnTaskFinished(TASK_Hint, TFALSE);
         } else if (pHint->m_uiFlags & AAIHint::Flag_FacePlayer) {
-            APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+            APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
             if (!pPlayer) {
                 OnTaskFailed(TASK_Hint);
             } else {
@@ -185,7 +185,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         else
             GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fUnk10;
         if (m_pNavigator->IsNearEndGoal(2.0f) && !m_bNextPath && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime) == TTRUE) {
-            APlayerEntity *pLeader = TUnk8013558C::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+            APlayerEntity *pLeader = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
             if (pLeader && pLeader->GetPosition().IsEqual(m_pPlayerBehaviour->m_vFollowedPosition) != TTRUE) {
                 m_pLeader = pLeader;
                 m_fGotoAttackTimer = GetGotoAttackTimeUpdate();
@@ -321,7 +321,7 @@ TBOOL APlayerSchedule::GetAvoidPosition(const TVector4 &a_rcDirection, ABaseEnti
 
 TBOOL APlayerSchedule::FindPlayerToAvoid(TVector4 &a_rvDirection, ABaseEntity *&a_rpPlayer)
 {
-    TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     TBOOL bHit = TFALSE;
     const TFLOAT fMaxTime = 1.0f;
     const TFLOAT fTimeStep = 0.25f;

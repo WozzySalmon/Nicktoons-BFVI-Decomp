@@ -17,7 +17,7 @@ public:
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Deactivate(TBOOL a_bExplode);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
 
     void SetTarget(const TVector4 &a_rcTarget) TSTRIPPED;
 

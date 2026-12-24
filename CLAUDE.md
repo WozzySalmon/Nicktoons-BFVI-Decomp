@@ -220,8 +220,8 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
   log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`. A value
   computed and not used is written only when the owner says yes to that one,
   with a `// DEADCODE:` comment that says why the original had it (so far:
-  AFairy's `fForward`, `~TUnk7F0691A0`'s `rButton`, `bFound` in the entity
-  system's two table loops, `TUnk7F05D300::Tick`'s last `fScale` and
+  AFairy's `fForward`, `~AButtonPrompt`'s `rButton`, `bFound` in the entity
+  system's two table loops, `ATrophyPicture::Tick`'s last `fScale` and
   `LoadFromFile`'s `bLoaded` and `TString8::GetWritableBuffer`'s write-back,
   2026-12-24). Any other dummy (a dead read, `x++; x--;`, an
   empty loop) is not written: `// DUMMYLOCAL:` at the spot, saying what matched.

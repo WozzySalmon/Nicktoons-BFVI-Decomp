@@ -4,8 +4,8 @@
 #include "toshi/TApplication.h"
 
 class ARenderer;
-class TUnk7F0A7A5C;
-class TUnk7F0A7C60;
+class ASavedGame;
+class ASaveFile;
 class AGameStateController;
 
 // The game (Nicktoons Unite!'s AApplication, 0x64 bytes). Code in
@@ -33,8 +33,8 @@ public:
     TINT m_iUnk1C;              // 0x1C
     ARenderer *m_pRenderer;     // 0x20
     AGameStateController *m_pStates;    // 0x24
-    TUnk7F0A7C60 *m_pUnk28;     // 0x28: the save file
-    TUnk7F0A7A5C *m_pUnk2C;     // 0x2C: the current game
+    ASaveFile *m_pUnk28;     // 0x28: the save file
+    ASavedGame *m_pUnk2C;     // 0x2C: the current game
     TINT m_iIndex;              // 0x30: its slot
     TBOOL m_bRenderWorld;       // 0x34
     TBOOL m_bPaused;            // 0x38

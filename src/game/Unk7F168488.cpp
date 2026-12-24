@@ -10,7 +10,7 @@ class AProjectileTurretOoze : public AProjectileTurretMissile {
 public:
     AProjectileTurretOoze();
 
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
 };
 
 TClass *AProjectileTurretOoze::GetClass() const { return &ms_oClass; }
@@ -27,7 +27,7 @@ AProjectileTurretOoze::AProjectileTurretOoze()
 {
 }
 
-void AProjectileTurretOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileTurretOoze::OnHitWorld(AProjectileHit *a_pHit)
 {
     m_fRadius = 0.5f;
     DamageAround(a_pHit->m_vPosition);

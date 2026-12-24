@@ -14,9 +14,9 @@ public:
 
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
 
     void Reset();
 
@@ -32,7 +32,7 @@ TClass AProjectileThrowingStar::ms_oClass("AProjectileThrowingStar", &AGenericPr
                        sizeof(AProjectileThrowingStar), 16);
 
 AProjectileThrowingStar::AProjectileThrowingStar()
-    : AGenericProjectile(0xa, new TUnk7F15C758(this, 0.1f, 0x140, 0))
+    : AGenericProjectile(0xa, new AProjectileSphereCollision(this, 0.1f, 0x140, 0))
 {
 }
 
@@ -53,18 +53,18 @@ void AProjectileThrowingStar::Tick(TFLOAT a_fDeltaTime)
     AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileThrowingStar::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileThrowingStar::OnHitWorld(AProjectileHit *a_pHit)
 {
     Reset();
 }
 
-void AProjectileThrowingStar::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectileThrowingStar::OnHitEnemy(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }
 
-void AProjectileThrowingStar::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectileThrowingStar::OnHitEntity(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();

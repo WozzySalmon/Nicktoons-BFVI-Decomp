@@ -9,11 +9,11 @@
 // Nintendo's GX library: GXSetProjection.
 void fn_8003E9DC(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("fn_8003E9DC");
 
-TUnk7F2B3F60::TUnk7F2B3F60(TRenderInterface *a_pRenderer) : TRenderContext(a_pRenderer) {}
+TRenderContextGC::TRenderContextGC(TRenderInterface *a_pRenderer) : TRenderContext(a_pRenderer) {}
 
-TUnk7F2B3F60::~TUnk7F2B3F60() {}
+TRenderContextGC::~TRenderContextGC() {}
 
-void TUnk7F2B3F60::Update()
+void TRenderContextGC::Update()
 {
     if (IsDirty() == 1) {
         if (m_eCameraMode == 0) {
@@ -27,7 +27,7 @@ void TUnk7F2B3F60::Update()
     ApplyProjection();
 }
 
-void TUnk7F2B3F60::ComputeOrthographicProjection()
+void TRenderContextGC::ComputeOrthographicProjection()
 {
     PROJECTIONPARAMS oProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -61,7 +61,7 @@ void TUnk7F2B3F60::ComputeOrthographicProjection()
     m_oUnk3D0.Transpose(oMatrix);
 }
 
-void TUnk7F2B3F60::ComputePerspectiveFrustum()
+void TRenderContextGC::ComputePerspectiveFrustum()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -87,7 +87,7 @@ void TUnk7F2B3F60::ComputePerspectiveFrustum()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::ComputePerspectiveProjection()
+void TRenderContextGC::ComputePerspectiveProjection()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -111,7 +111,7 @@ void TUnk7F2B3F60::ComputePerspectiveProjection()
     m_oUnk3D0.Transpose(oMatrix);
 }
 
-void TUnk7F2B3F60::ComputeOrthographicFrustum()
+void TRenderContextGC::ComputeOrthographicFrustum()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -129,7 +129,7 @@ void TUnk7F2B3F60::ComputeOrthographicFrustum()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::ApplyProjection()
+void TRenderContextGC::ApplyProjection()
 {
     if (m_eCameraMode == 0)
         fn_8003E9DC(m_oUnk3D0, 0);

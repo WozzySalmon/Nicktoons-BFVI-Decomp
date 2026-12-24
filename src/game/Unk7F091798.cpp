@@ -29,8 +29,8 @@ static inline void SetModelScale(AModelInstance *a_pModel, TFLOAT a_fScale)
 
 static inline void SetModelOpacity(AModelInstance *a_pModel, TFLOAT a_fOpacity)
 {
-    TUnk7F17BC10 *pSceneObject = a_pModel->m_pUnk4C;
-    pSceneObject->m_eFlags |= TUnk7F17BC10::FLAGS_OPACITY;
+    TModelSceneObject *pSceneObject = a_pModel->m_pUnk4C;
+    pSceneObject->m_eFlags |= TModelSceneObject::FLAGS_OPACITY;
     pSceneObject->m_fOpacity = a_fOpacity;
 }
 

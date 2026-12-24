@@ -1,15 +1,15 @@
 // Unit 0x7F0C7868-0x7F0C8D90: the octree that finds the entities in view
-// (include/game/TUnk7F0C7868.h).
+// (include/game/AEntityOctree.h).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F0C7868.h"
+#include "game/AEntityOctree.h"
 #include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TSphere.h"
 
-TUnk7F0C7868::TUnk7F0C7868()
+AEntityOctree::AEntityOctree()
     : m_bReady(TFALSE), m_iMinSize(2)
 {
     for (TINT i = 0; i < MAX_NODES; i++)
@@ -18,7 +18,7 @@ TUnk7F0C7868::TUnk7F0C7868()
         m_oFreeItems.PushBack(&m_aItems[i]);
 }
 
-TUnk7F0C7868::~TUnk7F0C7868()
+AEntityOctree::~AEntityOctree()
 {
     for (TINT i = 0; i < MAX_NODES; i++)
         m_aCubes[i].m_oItems.RemoveAll();
@@ -27,7 +27,7 @@ TUnk7F0C7868::~TUnk7F0C7868()
     m_oFreeItems.RemoveAll();
 }
 
-void TUnk7F0C7868::Init(T2DList<ABaseEntity> &a_rEntities)
+void AEntityOctree::Init(T2DList<ABaseEntity> &a_rEntities)
 {
     TFLOAT fMinX = 0.0f, fMaxX = 0.0f;
     TFLOAT fMinY = 0.0f, fMaxY = 0.0f;
@@ -85,13 +85,13 @@ void TUnk7F0C7868::Init(T2DList<ABaseEntity> &a_rEntities)
     m_bReady = TTRUE;
 }
 
-void TUnk7F0C7868::Insert(ABaseEntity *a_pEntity)
+void AEntityOctree::Insert(ABaseEntity *a_pEntity)
 {
     if (!a_pEntity->IsFlagged(0x2000))
         Insert(a_pEntity, &m_oRoot);
 }
 
-void TUnk7F0C7868::Remove(ABaseEntity *a_pEntity)
+void AEntityOctree::Remove(ABaseEntity *a_pEntity)
 {
     if (a_pEntity->IsFlagged(0x2000))
         return;
@@ -115,13 +115,13 @@ void TUnk7F0C7868::Remove(ABaseEntity *a_pEntity)
     }
 }
 
-void TUnk7F0C7868::Cull()
+void AEntityOctree::Cull()
 {
     const TPlane *pPlanes = lbl_80135134->GetCurrentCamera()->m_aViewPlanes;
     Cull(&m_oRoot, 0x3F, pPlanes);
 }
 
-void TUnk7F0C7868::Update(ABaseEntity *a_pEntity)
+void AEntityOctree::Update(ABaseEntity *a_pEntity)
 {
     if (a_pEntity->IsFlagged(0x2000))
         return;
@@ -155,12 +155,12 @@ void TUnk7F0C7868::Update(ABaseEntity *a_pEntity)
     }
 }
 
-void TUnk7F0C7868::DebugDraw()
+void AEntityOctree::DebugDraw()
 {
     DebugDraw(&m_oRoot, 0);
 }
 
-TINT TUnk7F0C7868::GetChildIndex(ABaseEntity *a_pEntity, Cube *a_pCube)
+TINT AEntityOctree::GetChildIndex(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
     if (a_pCube->m_iSize != m_iMinSize) {
         TVector4 vPosition = a_pEntity->GetBasePosition();
@@ -200,7 +200,7 @@ TINT TUnk7F0C7868::GetChildIndex(ABaseEntity *a_pEntity, Cube *a_pCube)
     return -1;
 }
 
-inline void TUnk7F0C7868::AddItem(ABaseEntity *a_pEntity, Cube *a_pCube)
+inline void AEntityOctree::AddItem(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
     Item *pItem = m_oFreeItems.PopFront();
     a_pEntity->m_pOctreeCube = a_pCube;
@@ -208,7 +208,7 @@ inline void TUnk7F0C7868::AddItem(ABaseEntity *a_pEntity, Cube *a_pCube)
     a_pCube->m_oItems.PushBack(pItem);
 }
 
-void TUnk7F0C7868::Insert(ABaseEntity *a_pEntity, Cube *a_pCube)
+void AEntityOctree::Insert(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
     Cube *pChild = GetChild(a_pCube, GetChildIndex(a_pEntity, a_pCube));
     if (pChild) {
@@ -221,7 +221,7 @@ void TUnk7F0C7868::Insert(ABaseEntity *a_pEntity, Cube *a_pCube)
     }
 }
 
-void TUnk7F0C7868::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlanes)
+void AEntityOctree::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlanes)
 {
     if (a_iClipFlags) {
         TFLOAT fHalfSize = a_pCube->m_iSize >> 1;
@@ -246,7 +246,7 @@ void TUnk7F0C7868::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlane
     }
 }
 
-TUnk7F0C7868::Cube *TUnk7F0C7868::GetChild(Cube *a_pCube, TINT a_iIndex)
+AEntityOctree::Cube *AEntityOctree::GetChild(Cube *a_pCube, TINT a_iIndex)
 {
     if (a_iIndex < 0)
         return TNULL;
@@ -274,7 +274,7 @@ TUnk7F0C7868::Cube *TUnk7F0C7868::GetChild(Cube *a_pCube, TINT a_iIndex)
     return pChild;
 }
 
-void TUnk7F0C7868::RemoveItem(ABaseEntity *a_pEntity, Cube *a_pCube)
+void AEntityOctree::RemoveItem(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
     T2DList<Item>::Iterator it = a_pCube->m_oItems.Begin();
     T2DList<Item>::Iterator itEnd = a_pCube->m_oItems.End();
@@ -290,13 +290,13 @@ void TUnk7F0C7868::RemoveItem(ABaseEntity *a_pEntity, Cube *a_pCube)
     }
 }
 
-void TUnk7F0C7868::DebugDraw(Cube *a_pCube, TINT a_iDepth)
+void AEntityOctree::DebugDraw(Cube *a_pCube, TINT a_iDepth)
 {
 }
 
 // Inline, but defined after its uses: the compiler writes it out at the end of
 // the unit.
-inline TBOOL TUnk7F0C7868::Contains(ABaseEntity *a_pEntity, Cube *a_pCube)
+inline TBOOL AEntityOctree::Contains(ABaseEntity *a_pEntity, Cube *a_pCube)
 {
     TVector4 vPosition = a_pEntity->GetBasePosition();
     TVector4 vHalfSize = a_pEntity->GetHalfSize();

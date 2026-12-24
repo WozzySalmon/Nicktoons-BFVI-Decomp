@@ -11,7 +11,7 @@ class TModelInstance;
 // the transform at 0x8 and a byte for the flags). Here TSceneObject is
 // another class (a TObject, game/Unk7F1816E8.cpp), so this one keeps an
 // address name. The code is in src/game/Unk7F17BC10.cpp.
-class TUnk7F17BC10 {
+class TModelSceneObject {
 public:
     enum FLAGS {
         FLAGS_SKELETON_UPDATE = 1,
@@ -20,8 +20,8 @@ public:
         FLAGS_HAS_INSTANCE = 8
     };
 
-    TUnk7F17BC10();
-    ~TUnk7F17BC10();
+    TModelSceneObject();
+    ~TModelSceneObject();
 
     TBOOL Create(TManagedModel *a_pModelRef);
     void DestroyModelInstance();

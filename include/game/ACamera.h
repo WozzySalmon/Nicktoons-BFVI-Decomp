@@ -12,9 +12,9 @@ extern TFLOAT lbl_801361C0 __asm__("lbl_801361C0");
 class ACamera;
 
 // One of a camera's shakes.
-class TUnk7F028E10 {
+class ACameraShake {
 public:
-    TUnk7F028E10() {}
+    ACameraShake() {}
     void Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TFLOAT a_fNear, TFLOAT a_fFar, TINT a_iMode);
     // Lets the time pass; TFALSE when it is over.
     TBOOL Update(TFLOAT a_fDeltaTime);
@@ -89,7 +89,7 @@ public:
 
     CameraMatrix m_oMatrix;        // 0x10
     TPlane m_aViewPlanes[6];       // 0xB0
-    TUnk7F028E10 m_aShakes[MAX_SHAKES]; // 0x110
+    ACameraShake m_aShakes[MAX_SHAKES]; // 0x110
     TINT m_iNumShakes;             // 0x2F0
 };
 

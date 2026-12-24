@@ -2,7 +2,7 @@
 #define GAME_ASAVAGECABBAGELEAVES_H
 
 #include "game/ABaseEntity.h"
-#include "game/TUnk7F1648D0.h"
+#include "game/AModelFXBreakpointComponent.h"
 
 class ASavageCabbage;
 
@@ -57,7 +57,7 @@ private:
     TINT m_iRing;                    // 0xBC
     AEntityModelComponent *m_pModel; // 0xC0
     ACollisionObject *m_pCollision;      // 0xC4
-    TUnk7F1648D0 m_oFX;              // 0xC8
+    AModelFXBreakpointComponent m_oFX;              // 0xC8
 };
 
 #endif

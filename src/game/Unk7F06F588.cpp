@@ -3,9 +3,9 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F06F588.h"
+#include "game/AGUITable.h"
 
-TUnk7F06F588::TUnk7F06F588(TINT a_iNumRows, TINT a_iNumColumns, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
+AGUITable::AGUITable(TINT a_iNumRows, TINT a_iNumColumns, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
     : m_bPlaced(TFALSE), m_iNumRows(a_iNumRows), m_iNumColumns(a_iNumColumns), m_fRowGap(a_fRowGap), m_fColumnGap(a_fColumnGap)
 {
     m_pHeights = new TFLOAT[m_iNumRows];
@@ -15,21 +15,21 @@ TUnk7F06F588::TUnk7F06F588(TINT a_iNumRows, TINT a_iNumColumns, TFLOAT a_fRowGap
         m_ppElements[i] = TNULL;
 }
 
-TUnk7F06F588::~TUnk7F06F588()
+AGUITable::~AGUITable()
 {
     TFree(m_pWidths);
     TFree(m_pHeights);
     TFree(m_ppElements);
 }
 
-void TUnk7F06F588::AddElement(T2GUIElement *a_pElement, TINT a_iRow, TINT a_iColumn)
+void AGUITable::AddElement(T2GUIElement *a_pElement, TINT a_iRow, TINT a_iColumn)
 {
     m_ppElements[a_iRow * m_iNumColumns + a_iColumn] = a_pElement;
     m_bPlaced = TFALSE;
     AddChildTail(a_pElement);
 }
 
-void TUnk7F06F588::RemoveElement(T2GUIElement *a_pElement)
+void AGUITable::RemoveElement(T2GUIElement *a_pElement)
 {
     for (TINT i = 0; i < m_iNumRows * m_iNumColumns; i++) {
         if (m_ppElements[i] == a_pElement)
@@ -39,19 +39,19 @@ void TUnk7F06F588::RemoveElement(T2GUIElement *a_pElement)
     a_pElement->RemoveSelf();
 }
 
-T2GUIElement *TUnk7F06F588::GetElement(TINT a_iRow, TINT a_iColumn)
+T2GUIElement *AGUITable::GetElement(TINT a_iRow, TINT a_iColumn)
 {
     return m_ppElements[a_iRow * m_iNumColumns + a_iColumn];
 }
 
-void TUnk7F06F588::Tick(TFLOAT a_fDeltaTime)
+void AGUITable::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_bPlaced)
         Layout();
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F06F588::Layout()
+void AGUITable::Layout()
 {
     for (TINT i = 0; i < m_iNumRows; i++)
         m_pHeights[i] = 0.0f;

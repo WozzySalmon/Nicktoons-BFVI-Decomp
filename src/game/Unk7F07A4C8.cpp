@@ -1,11 +1,11 @@
-// TUnk80135250, the pictures of the button that uses an entity.
+// AUsePromptManager, the pictures of the button that uses an entity.
 #define ACOLLISIONFUNCTOR_DEFINE_INLINES
 
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/ABaseEntity.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk80135250.h"
+#include "game/AUsePromptManager.h"
 #include "toshi/TMemory.h"
 
 // The button of each kind of use. (Not static: the original has it before
@@ -13,51 +13,51 @@
 extern const TINT s_aiButtons[1];
 const TINT s_aiButtons[] = { 15 };
 
-inline void TUnk7F07A048::Show(TINT a_iKind)
+inline void AUsePrompt::Show(TINT a_iKind)
 {
     m_oElement.Show();
     m_oElement.Init(s_aiButtons[a_iKind], 1.0f, 2);
 }
 
-const TINT TUnk80135250::MAX_PICTURES = 50;
+const TINT AUsePromptManager::MAX_PICTURES = 50;
 
-TUnk80135250::TUnk80135250()
+AUsePromptManager::AUsePromptManager()
 {
     for (TINT i = 0; i < MAX_PICTURES; i++)
-        m_oFree.PushBack(new TUnk7F07A048());
+        m_oFree.PushBack(new AUsePrompt());
 }
 
-TUnk80135250::~TUnk80135250()
+AUsePromptManager::~AUsePromptManager()
 {
     m_oFree.DeleteAll();
     m_oInUse.DeleteAll();
 }
 
-void TUnk80135250::Update(TFLOAT a_fDeltaTime)
+void AUsePromptManager::Update(TFLOAT a_fDeltaTime)
 {
-    T2DList<TUnk7F07A048>::Iterator it = m_oInUse.Begin();
-    T2DList<TUnk7F07A048>::Iterator itEnd = m_oInUse.End();
+    T2DList<AUsePrompt>::Iterator it = m_oInUse.Begin();
+    T2DList<AUsePrompt>::Iterator itEnd = m_oInUse.End();
     for (; it != itEnd; ++it)
         it->Update(a_fDeltaTime);
 }
 
-TUnk7F07A048 *TUnk80135250::AddPicture(TINT a_iKind)
+AUsePrompt *AUsePromptManager::AddPicture(TINT a_iKind)
 {
     if (m_oFree.Size() == 0)
         return TNULL;
-    TUnk7F07A048 *pPicture = m_oFree.PopBack();
+    AUsePrompt *pPicture = m_oFree.PopBack();
     m_oInUse.InsertAfter(pPicture);
     pPicture->Show(a_iKind);
     return pPicture;
 }
 
-void TUnk80135250::RemovePicture(TUnk7F07A048 *a_pPicture)
+void AUsePromptManager::RemovePicture(AUsePrompt *a_pPicture)
 {
     if (a_pPicture) {
-        T2DList<TUnk7F07A048>::Iterator it = m_oInUse.Begin();
-        T2DList<TUnk7F07A048>::Iterator itEnd = m_oInUse.End();
+        T2DList<AUsePrompt>::Iterator it = m_oInUse.Begin();
+        T2DList<AUsePrompt>::Iterator itEnd = m_oInUse.End();
         for (; it != itEnd;) {
-            TUnk7F07A048 *pPicture = it;
+            AUsePrompt *pPicture = it;
             ++it;
             if (pPicture == a_pPicture) {
                 pPicture->Hide();
@@ -69,7 +69,7 @@ void TUnk80135250::RemovePicture(TUnk7F07A048 *a_pPicture)
     }
 }
 
-TBOOL TUnk80135250::Functor::HitIgnorableObject(ACollisionObject *a_pObject)
+TBOOL AUsePromptManager::Functor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     if (!a_pObject || !a_pObject->GetOwner() || !a_pObject->GetOwner()->IsA(&ABaseEntity::ms_oClass))
         return TFALSE;
@@ -77,4 +77,4 @@ TBOOL TUnk80135250::Functor::HitIgnorableObject(ACollisionObject *a_pObject)
 }
 
 // Left out by the linker; its constant is still there.
-static TSTRIPPED TFLOAT TUnk80135250_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT AUsePromptManager_Stripped() { return -1.0f; }

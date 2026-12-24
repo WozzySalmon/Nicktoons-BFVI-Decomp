@@ -1,27 +1,27 @@
 // An animation that scales GUI elements.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F070970.h"
+#include "game/AGUIScaleAnimation.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/T2GUIElement.h"
 
-TUnk7F070970::TUnk7F070970()
-    : TUnk7F069FD0(TNULL)
+AGUIScaleAnimation::AGUIScaleAnimation()
+    : AGUIAnimation(TNULL)
 {
 }
 
-TUnk7F070970::~TUnk7F070970()
+AGUIScaleAnimation::~AGUIScaleAnimation()
 {
 }
 
-void TUnk7F070970::Start(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
+void AGUIScaleAnimation::Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oValue.SetSettings(a_rcSettings);
     AddElement(a_pElement);
     m_oValue.SetPlaying(TTRUE, TFALSE);
 }
 
-void TUnk7F070970::Update(TFLOAT a_fDeltaTime)
+void AGUIScaleAnimation::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bPlaying) {
         m_oValue.Update(a_fDeltaTime);
@@ -33,12 +33,12 @@ void TUnk7F070970::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F070970::Reset()
+void AGUIScaleAnimation::Reset()
 {
     m_oValue.Reset();
 }
 
-void TUnk7F070970::SetPlaying(TBOOL a_bPlaying)
+void AGUIScaleAnimation::SetPlaying(TBOOL a_bPlaying)
 {
     m_oValue.SetPlaying(a_bPlaying, TFALSE);
     m_bPlaying = a_bPlaying;

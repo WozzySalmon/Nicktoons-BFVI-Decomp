@@ -5,26 +5,26 @@
 #include "game/AApplication.h"
 #include "game/GUICommon.h"
 #include "game/ACheatManager.h"
-#include "game/TUnk7F05FBD0.h"
+#include "game/ACheatPanel.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
-TUnk7F05FBD0::TUnk7F05FBD0()
+ACheatPanel::ACheatPanel()
     : m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_bAccepted(TFALSE)
 {
     Init();
     SetUnk50(4);
 }
 
-TUnk7F05FBD0::~TUnk7F05FBD0()
+ACheatPanel::~ACheatPanel()
 {
     m_oTitle.RemoveSelf();
     m_oKeys.RemoveSelf();
 }
 
-void TUnk7F05FBD0::Init()
+void ACheatPanel::Init()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(0x71), TTRUE);
@@ -65,12 +65,12 @@ void TUnk7F05FBD0::Init()
     m_aPrompts[4].ShowPrompts(9);
 }
 
-void TUnk7F05FBD0::Tick(TFLOAT a_fDeltaTime)
+void ACheatPanel::Tick(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     if (m_oKeys.m_iPressed != -1)
         m_oCode.AddDigit(m_oKeys.m_iPressed);
-    TUnk7F05E8C0 &rCode = m_oCode;
+    ACheatCode &rCode = m_oCode;
     if (m_oInput.IsJustDown(0x2D) == TTRUE)
         rCode.RemoveDigit();
     if (rCode.m_bFound == TTRUE) {
@@ -79,7 +79,7 @@ void TUnk7F05FBD0::Tick(TFLOAT a_fDeltaTime)
             m_bAccepted = TTRUE;
             TINT iCheat = rCode.m_iCheat;
             lbl_801350EC->SetFound(iCheat, TTRUE);
-            TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+            AGameSettings &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
             rSettings.SetFoundCheats(rSettings.m_uiUnk10 | (1 << iCheat));
         }
     } else {

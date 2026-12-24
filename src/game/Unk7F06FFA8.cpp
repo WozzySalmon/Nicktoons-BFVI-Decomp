@@ -6,19 +6,19 @@
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F06FFA8.h"
+#include "game/ALoadingText.h"
 
-TUnk7F06FFA8::TUnk7F06FFA8()
+ALoadingText::ALoadingText()
     : m_iNumDots(0), m_fTime(0.0f)
 {
     ShowText(T2Locale::ms_pSingleton->GetString(0x5E), TTRUE);
 }
 
-TUnk7F06FFA8::~TUnk7F06FFA8()
+ALoadingText::~ALoadingText()
 {
 }
 
-void TUnk7F06FFA8::Tick(TFLOAT a_fDeltaTime)
+void ALoadingText::Tick(TFLOAT a_fDeltaTime)
 {
     m_fTime += a_fDeltaTime;
     if (m_fTime > 0.5f) {
@@ -33,5 +33,5 @@ void TUnk7F06FFA8::Tick(TFLOAT a_fDeltaTime)
         TStringManager::String16Copy(m_awText, strText.GetString(), 0x100);
         ShowText(m_awText, TTRUE);
     }
-    TUnk7F071B74::Tick(a_fDeltaTime);
+    AGUIText::Tick(a_fDeltaTime);
 }

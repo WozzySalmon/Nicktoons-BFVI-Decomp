@@ -4,8 +4,8 @@
 #include "game/AMoviePlayer.h"
 #include "toshi/TMemory.h"
 
-class TUnk7F0703CC;
-class TUnk7F18585C;
+class AGUIPicture;
+class TTextureResourceHAL;
 
 // RAD's Bink movie (only the fields that are used).
 struct BINK {
@@ -58,10 +58,10 @@ public:
     TUINT32 m_uiTrack;              // 0x140
     PLAYFLAGS m_eFlags;             // 0x144
     void *m_apSoundFuncs[2];        // 0x148
-    TUnk7F0703CC *m_pElement;       // 0x150: black, behind the movie
+    AGUIPicture *m_pElement;       // 0x150: black, behind the movie
     TMemory::MemBlock *m_pMemBlock; // 0x154
     TINT m_iStartFrame;             // 0x158: or -1
-    TUnk7F18585C *m_pTexture;       // 0x15C
+    TTextureResourceHAL *m_pTexture;       // 0x15C
 };
 
 #endif

@@ -4,24 +4,24 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05D300.h"
-#include "game/TUnk7F077878.h"
+#include "game/ATrophyPicture.h"
+#include "game/APlayerHud.h"
 #include "game/AGUIManager.h"
 
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
-TUnk7F05D300::TUnk7F05D300()
+ATrophyPicture::ATrophyPicture()
     : m_uiState(STATE_Locked), m_pLocked(TNULL), m_pBack(TNULL), m_pLockedBack(TNULL), m_iTrophy(-1), m_fAngle(0.0f), m_fTime(0.0f)
 {
 }
 
-TUnk7F05D300::~TUnk7F05D300()
+ATrophyPicture::~ATrophyPicture()
 {
     m_oBack.RemoveSelf();
     m_oPicture.RemoveSelf();
 }
 
-void TUnk7F05D300::Init(const TCHAR *a_szLocked, const TCHAR *a_szBack, const TCHAR *a_szLockedBack, TINT a_iTrophy, TFLOAT a_fAngle)
+void ATrophyPicture::Init(const TCHAR *a_szLocked, const TCHAR *a_szBack, const TCHAR *a_szLockedBack, TINT a_iTrophy, TFLOAT a_fAngle)
 {
     m_pLocked = T2GUITextureSectionManager::GetTextureSection(a_szLocked);
     m_pBack = T2GUITextureSectionManager::GetTextureSection(a_szBack);
@@ -32,7 +32,7 @@ void TUnk7F05D300::Init(const TCHAR *a_szLocked, const TCHAR *a_szBack, const TC
     AddChildTail(&m_oPicture);
 }
 
-void TUnk7F05D300::SetState(TINT a_iState)
+void ATrophyPicture::SetState(TINT a_iState)
 {
     m_uiState = a_iState;
     TBOOL bPicture = TFALSE;
@@ -65,7 +65,7 @@ void TUnk7F05D300::SetState(TINT a_iState)
     m_fTime = 0.0f;
 }
 
-void TUnk7F05D300::ShowPicture(TBOOL a_bShow)
+void ATrophyPicture::ShowPicture(TBOOL a_bShow)
 {
     if (a_bShow == TTRUE) {
         T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(m_iTrophy, 0));
@@ -77,7 +77,7 @@ void TUnk7F05D300::ShowPicture(TBOOL a_bShow)
     }
 }
 
-void TUnk7F05D300::ShowBack(TBOOL a_bShow)
+void ATrophyPicture::ShowBack(TBOOL a_bShow)
 {
     if (a_bShow == TTRUE) {
         m_oBack.SetMaterial(m_pBack, TFALSE);
@@ -88,7 +88,7 @@ void TUnk7F05D300::ShowBack(TBOOL a_bShow)
     }
 }
 
-void TUnk7F05D300::ShowSelected(TBOOL a_bSelected)
+void ATrophyPicture::ShowSelected(TBOOL a_bSelected)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (a_bSelected == TTRUE)
@@ -102,7 +102,7 @@ void TUnk7F05D300::ShowSelected(TBOOL a_bSelected)
     SetDimensions(TMath::Max(fWidth, fBackWidth), TMath::Max(fHeight, fBackHeight));
 }
 
-void TUnk7F05D300::SetLook(TFLOAT a_fAlpha, TFLOAT a_fScale)
+void ATrophyPicture::SetLook(TFLOAT a_fAlpha, TFLOAT a_fScale)
 {
     m_oPicture.m_oTransform.SetIdentity();
     m_oPicture.SetAlpha(a_fAlpha);
@@ -117,7 +117,7 @@ void TUnk7F05D300::SetLook(TFLOAT a_fAlpha, TFLOAT a_fScale)
 // constants have the 0.05f before the 1.0f. The name is a guess.
 static inline TFLOAT Pulse(TFLOAT a_fAmount, TFLOAT a_fSine) { return a_fAmount * (a_fSine + 1.0f) + 1.0f; }
 
-void TUnk7F05D300::Tick(TFLOAT a_fDeltaTime)
+void ATrophyPicture::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fScale;
     if (m_uiState > STATE_Shown) {

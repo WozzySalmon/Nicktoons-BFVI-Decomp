@@ -30,7 +30,7 @@ struct APropCatapultData {
 
 inline APropCatapultData *CatapultData(const AVisibleEntity *a_pCatapult) { return (APropCatapultData *)a_pCatapult->m_pUnk78->m_pUnk14; }
 
-class TUnk7F07A048;
+class AUsePrompt;
 
 // A catapult a player can climb into, aim and fire (0x370 bytes). Code in
 // game/Unk7F11C888.cpp.
@@ -128,7 +128,7 @@ public:
     TVector4 m_vTarget;             // 0x2E0
     T2GUIRectangle m_oCrosshair;      // 0x2F0
     TINT m_iCrosshair;              // 0x368: 1 or 2, for two players
-    TUnk7F07A048 *m_pIcon;          // 0x36C
+    AUsePrompt *m_pIcon;          // 0x36C
 };
 
 #endif

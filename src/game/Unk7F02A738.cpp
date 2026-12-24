@@ -16,7 +16,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/APlayerEntity.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 
@@ -166,7 +166,7 @@ void AGameCamera::Unload()
 
 void AGameCamera::Update(TFLOAT a_fDeltaTime)
 {
-    if (TUnk8013558C::IsSingletonCreated() && TUnk8013558C::ms_pSingleton->m_oUnk24.Size() != 0 && m_pTRB && !g_oTheApp.m_bPaused) {
+    if (APlayerManager::IsSingletonCreated() && APlayerManager::ms_pSingleton->m_oUnk24.Size() != 0 && m_pTRB && !g_oTheApp.m_bPaused) {
         static TVector4 s_vPosition = m_oMatrix.m_mMatrix.GetTranslation();
         static TFLOAT s_fFOV;
         static TFLOAT s_fBlend;
@@ -272,13 +272,13 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
     a_rvOffset.Set(0.0f, 0.0f, 0.0f, 1.0f);
 
     APlayerEntity *pPlayer1;
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 0)
-        pPlayer1 = TUnk8013558C::ms_pSingleton->GetCharacterAt(0);
+    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 0)
+        pPlayer1 = APlayerManager::ms_pSingleton->GetCharacterAt(0);
     else
-        pPlayer1 = TUnk8013558C::ms_pSingleton->GetPlayerAt(TUnk8013558C::ms_pSingleton->m_iUnk50)->m_pPlayer;
+        pPlayer1 = APlayerManager::ms_pSingleton->GetPlayerAt(APlayerManager::ms_pSingleton->m_iUnk50)->m_pPlayer;
     APlayerEntity *pPlayer2 = TNULL;
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 2)
-        pPlayer2 = TUnk8013558C::ms_pSingleton->GetPlayerAt(TUnk8013558C::ms_pSingleton->GetOtherPlayer())->m_pPlayer;
+    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2)
+        pPlayer2 = APlayerManager::ms_pSingleton->GetPlayerAt(APlayerManager::ms_pSingleton->GetOtherPlayer())->m_pPlayer;
 
     m_bCatapult = !pPlayer2 && pPlayer1->IsInCatapult();
 
@@ -764,7 +764,7 @@ void AGameCamera::UpdateCylinder(TFLOAT &a_rfFOV, TFLOAT a_fDistance, TBOOL a_bT
 
 void AGameCamera::UpdateCatapult()
 {
-    APlayerEntity *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_pPlayer;
+    APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_pPlayer;
 
     TVector4 vBack;
     vBack.Set(pPlayer->GetTransform().AsBasisVector3(BASISVECTOR_FORWARD));

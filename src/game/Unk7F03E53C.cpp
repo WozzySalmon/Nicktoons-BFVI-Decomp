@@ -11,8 +11,8 @@
 #include "game/AModelFactory.h"
 #include "game/AModelInstance.h"
 #include "game/ATRBResourceFactory.h"
-#include "game/TUnk7F033410.h"
-#include "game/TUnk80135084.h"
+#include "game/AWorldLight.h"
+#include "game/ACharacterLoader.h"
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 
@@ -144,13 +144,13 @@ void AFXPreviewState::OnInsertion()
 {
     new ATRBResourceFactory();
     TString8 strLighting("data/FxPreviewLevel/Lighting.trb");
-    TUnk7F033410 *pLight = new TUnk7F033410();
+    AWorldLight *pLight = new AWorldLight();
     pLight->Load(strLighting);
     AGameState::OnInsertion();
     lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Free);
     lbl_80135134->GetCurrentCamera()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
-    new TUnk80135084(TFALSE);
-    TUnk80135084 *pModels = lbl_80135084;
+    new ACharacterLoader(TFALSE);
+    ACharacterLoader *pModels = lbl_80135084;
     pModels->LoadFileList("data/cavatars");
     pModels->LoadFileList("data/FxPreviewLevel");
     pModels->Load();
@@ -167,7 +167,7 @@ void AFXPreviewState::OnRemoval()
     }
     lbl_80135084->ReleaseAll();
     delete lbl_80135084;
-    delete TUnk7F033410::ms_pSingleton;
+    delete AWorldLight::ms_pSingleton;
     delete ATRBResourceFactory::ms_pSingleton;
     AGameState::OnRemoval();
 }

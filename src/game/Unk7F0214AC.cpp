@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "game/ACheatManager.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/APlayer.h"
 
 // The codes on the pad: numbers in m_aiButtons, and what each does.
 struct PadCode {
@@ -15,11 +15,11 @@ struct PadCode {
 };
 
 extern const PadCode g_aPadCodes[5] = {
-    { { 0, 4, 1, 4, 1, 0 }, 6, TUnk7F10E30CEntry::ToggleUnlimitedHealth },
-    { { 0, 4, 0, 4, 0, 0 }, 6, TUnk7F10E30CEntry::ToggleUnlimitedPower },
-    { { 0, 4, 1, 4, 1, 1 }, 6, TUnk7F10E30CEntry::ToggleDamageBoost },
-    { { 0, 4, 1, 4, 2, 1 }, 6, TUnk7F10E30CEntry::ToggleHalfPowerDrain },
-    { { 0, 4, 1, 4, 2, 2 }, 6, TUnk7F10E30CEntry::ToggleExtraAmmoSlot },
+    { { 0, 4, 1, 4, 1, 0 }, 6, APlayer::ToggleUnlimitedHealth },
+    { { 0, 4, 0, 4, 0, 0 }, 6, APlayer::ToggleUnlimitedPower },
+    { { 0, 4, 1, 4, 1, 1 }, 6, APlayer::ToggleDamageBoost },
+    { { 0, 4, 1, 4, 2, 1 }, 6, APlayer::ToggleHalfPowerDrain },
+    { { 0, 4, 1, 4, 2, 2 }, 6, APlayer::ToggleExtraAmmoSlot },
 };
 
 ACheatManager::ACheatManager()
@@ -156,7 +156,7 @@ TBOOL ACheatManager::UpdateHoldButtons()
         TInputDevice *pDevice = (TInputDevice *)pInput->GetControllerHandle(i)->m_pUnk0;
         m_aHoldButtons[i].m_pDevice = pDevice;
         for (TINT j = 0; j < NUM_HOLD_BUTTONS; j++) {
-            TUnk7F009968 &rButtons = m_aHoldButtons[i];
+            AInputButtons &rButtons = m_aHoldButtons[i];
             const TINT &riButton = m_aiHoldButtons[j];
             if (!rButtons.IsButtonHeld(riButton)) {
                 m_abHeld[i] = TFALSE;
@@ -171,24 +171,24 @@ void ACheatManager::InitCheats()
 {
     m_aCheats[0].m_uiCode = 0x49ED;
     m_aCheats[0].m_iText = 0x78;
-    m_aCheats[0].m_fnSet = TUnk7F10E30CEntry::SetCheat;
-    m_aCheats[0].m_fnGet = TUnk7F10E30CEntry::GetCheat;
+    m_aCheats[0].m_fnSet = APlayer::SetCheat;
+    m_aCheats[0].m_fnGet = APlayer::GetCheat;
     m_aCheats[1].m_uiCode = 0x6017;
     m_aCheats[1].m_iText = 0x79;
-    m_aCheats[1].m_fnSet = TUnk7F10E30CEntry::SetCheat;
-    m_aCheats[1].m_fnGet = TUnk7F10E30CEntry::GetCheat;
+    m_aCheats[1].m_fnSet = APlayer::SetCheat;
+    m_aCheats[1].m_fnGet = APlayer::GetCheat;
     m_aCheats[2].m_uiCode = 0x13D46;
     m_aCheats[2].m_iText = 0x7B;
-    m_aCheats[2].m_fnSet = TUnk7F10E30CEntry::SetCheat;
-    m_aCheats[2].m_fnGet = TUnk7F10E30CEntry::GetCheat;
+    m_aCheats[2].m_fnSet = APlayer::SetCheat;
+    m_aCheats[2].m_fnGet = APlayer::GetCheat;
     m_aCheats[3].m_uiCode = 0x173BF;
     m_aCheats[3].m_iText = 0x7C;
-    m_aCheats[3].m_fnSet = TUnk7F10E30CEntry::SetCheat;
-    m_aCheats[3].m_fnGet = TUnk7F10E30CEntry::GetCheat;
+    m_aCheats[3].m_fnSet = APlayer::SetCheat;
+    m_aCheats[3].m_fnGet = APlayer::GetCheat;
     m_aCheats[4].m_uiCode = 0x11E7A;
     m_aCheats[4].m_iText = 0x7D;
-    m_aCheats[4].m_fnSet = TUnk7F10E30CEntry::SetCheat;
-    m_aCheats[4].m_fnGet = TUnk7F10E30CEntry::GetCheat;
+    m_aCheats[4].m_fnSet = APlayer::SetCheat;
+    m_aCheats[4].m_fnGet = APlayer::GetCheat;
     for (TINT i = 0; i < NUM_CHEATS; i++)
         m_aCheats[i].m_bFound = TFALSE;
 }

@@ -4,24 +4,24 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F0697A0.h"
+#include "game/AButtonPromptManager.h"
 
-TUnk7F0697A0 *TUnk7F0697A0::ms_pSingleton = TNULL;
+AButtonPromptManager *AButtonPromptManager::ms_pSingleton = TNULL;
 
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts0[] = { { 0, 1, 0 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts1[] = { { 0, 1, 0 }, { 0, 0, 1 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts2[] = { { 0, 0, 2 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts3[] = { { 5, 0x26, 4 }, { 5, 0x25, 5 }, { 5, 0, 6 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts4[] = { { 6, 0, 6 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts5[] = { { 9, 0x2C, 0xC } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts6[] = { { 9, 1, 0xD } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts7[] = { { 9, 0x2D, 0xE } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts8[] = { { 9, 0x2E, 0xF } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts9[] = { { 9, 0, 1 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts10[] = { { 0, 1, 0x12 }, { 0, 0, 6 } };
-extern const TUnk7F0697A0::Prompt g_aButtonPrompts11[] = { { 2, 7, 0x13 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts0[] = { { 0, 1, 0 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts1[] = { { 0, 1, 0 }, { 0, 0, 1 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts2[] = { { 0, 0, 2 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts3[] = { { 5, 0x26, 4 }, { 5, 0x25, 5 }, { 5, 0, 6 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts4[] = { { 6, 0, 6 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts5[] = { { 9, 0x2C, 0xC } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts6[] = { { 9, 1, 0xD } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts7[] = { { 9, 0x2D, 0xE } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts8[] = { { 9, 0x2E, 0xF } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts9[] = { { 9, 0, 1 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts10[] = { { 0, 1, 0x12 }, { 0, 0, 6 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts11[] = { { 2, 7, 0x13 } };
 
-extern const TUnk7F0697A0::Set g_aButtonPromptSets[] = {
+extern const AButtonPromptManager::Set g_aButtonPromptSets[] = {
     { g_aButtonPrompts0, sizeof(g_aButtonPrompts0) / sizeof(g_aButtonPrompts0[0]) },
     { g_aButtonPrompts1, sizeof(g_aButtonPrompts1) / sizeof(g_aButtonPrompts1[0]) },
     { g_aButtonPrompts2, sizeof(g_aButtonPrompts2) / sizeof(g_aButtonPrompts2[0]) },
@@ -36,17 +36,17 @@ extern const TUnk7F0697A0::Set g_aButtonPromptSets[] = {
     { g_aButtonPrompts11, sizeof(g_aButtonPrompts11) / sizeof(g_aButtonPrompts11[0]) },
 };
 
-TUnk7F0697A0::TUnk7F0697A0()
+AButtonPromptManager::AButtonPromptManager()
 {
     LoadTRB();
 }
 
-TUnk7F0697A0::~TUnk7F0697A0()
+AButtonPromptManager::~AButtonPromptManager()
 {
     UnloadTRB();
 }
 
-void TUnk7F0697A0::LoadTRB()
+void AButtonPromptManager::LoadTRB()
 {
     TString8 strFile("data/gui/promptdisplaydata.trb");
     m_pTRB = new TTRB();
@@ -55,7 +55,7 @@ void TUnk7F0697A0::LoadTRB()
     m_pData = static_cast<Data *>(m_pTRB->GetSymbolAddress("Main"));
 }
 
-void TUnk7F0697A0::UnloadTRB()
+void AButtonPromptManager::UnloadTRB()
 {
     if (m_pTRB)
         delete m_pTRB;
@@ -63,7 +63,7 @@ void TUnk7F0697A0::UnloadTRB()
     m_pData = TNULL;
 }
 
-const TUnk7F0697A0::Set *GetButtonPromptSet(TINT a_iSet)
+const AButtonPromptManager::Set *GetButtonPromptSet(TINT a_iSet)
 {
     return &g_aButtonPromptSets[a_iSet];
 }

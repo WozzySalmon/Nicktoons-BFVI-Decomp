@@ -5,10 +5,10 @@
 #include "game/AInputHelper.h"
 #include "game/T2GUIElement.h"
 
-class TUnk7F0691A0;
-class TUnk7F0701C0;
-class TUnk7F071B74;
-class TUnk7F07347C;
+class AButtonPrompt;
+class AGUIPolygon;
+class AGUIText;
+class AGUIFrame;
 class T2GUIRectangle;
 
 // The trophies that have been won (0x10C bytes): four pages that slide in from
@@ -45,17 +45,17 @@ public:
 
     TINT m_iState;                // 0x2C
     TFLOAT m_fTime;               // 0x30: since the page was changed
-    TUnk7F07347C *m_pFrame;       // 0x34
-    TUnk7F071B74 *m_pTitle;       // 0x38
+    AGUIFrame *m_pFrame;       // 0x34
+    AGUIText *m_pTitle;       // 0x38
     T2GUIElement m_oRoot;         // 0x3C
     T2GUIRectangle *m_pPrompts;     // 0x90: what the next three are in
-    TUnk7F0691A0 *m_pBack;        // 0x94
-    TUnk7F0691A0 *m_pPlay;        // 0x98
-    TUnk7F0691A0 *m_pMove;        // 0x9C
-    TUnk7F0701C0 *m_pLeftArrow;   // 0xA0
-    TUnk7F071B74 *m_pLeftText;    // 0xA4
-    TUnk7F0701C0 *m_pRightArrow;  // 0xA8
-    TUnk7F071B74 *m_pRightText;   // 0xAC
+    AButtonPrompt *m_pBack;        // 0x94
+    AButtonPrompt *m_pPlay;        // 0x98
+    AButtonPrompt *m_pMove;        // 0x9C
+    AGUIPolygon *m_pLeftArrow;   // 0xA0
+    AGUIText *m_pLeftText;    // 0xA4
+    AGUIPolygon *m_pRightArrow;  // 0xA8
+    AGUIText *m_pRightText;   // 0xAC
     Page m_aPages[NUM_PAGES];     // 0xB0
     TINT m_iPage;                 // 0xE0
     TINT m_iOldPage;              // 0xE4

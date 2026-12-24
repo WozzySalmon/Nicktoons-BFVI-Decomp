@@ -4,10 +4,10 @@
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIText.h"
 #include "game/AGUIManager.h"
 
-TUnk7F071B74::TUnk7F071B74()
+AGUIText::AGUIText()
 {
     m_uiFlags170 = 0;
     m_pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04;
@@ -15,7 +15,7 @@ TUnk7F071B74::TUnk7F071B74()
     SetColour(PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f));
 }
 
-TUnk7F071B74::TUnk7F071B74(const TUnk7F071B74Style *a_pStyle)
+AGUIText::AGUIText(const AGUITextStyle *a_pStyle)
 {
     m_uiFlags170 = 0;
     m_pStyle = a_pStyle;
@@ -23,11 +23,11 @@ TUnk7F071B74::TUnk7F071B74(const TUnk7F071B74Style *a_pStyle)
     SetColour(PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f));
 }
 
-TUnk7F071B74::~TUnk7F071B74()
+AGUIText::~AGUIText()
 {
 }
 
-void TUnk7F071B74::ApplyStyle()
+void AGUIText::ApplyStyle()
 {
     T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     TFLOAT fWidth, fHeight;
@@ -39,24 +39,24 @@ void TUnk7F071B74::ApplyStyle()
     SetScale(m_pStyle->m_fScale);
 }
 
-void TUnk7F071B74::ShowText(const TWCHAR *a_wszText, TBOOL a_bApplyStyle)
+void AGUIText::ShowText(const TWCHAR *a_wszText, TBOOL a_bApplyStyle)
 {
     SetText(a_wszText);
     if (a_bApplyStyle == TTRUE)
         ApplyStyle();
 }
 
-void TUnk7F071B74::PlayFade(TBOOL a_bPlaying)
+void AGUIText::PlayFade(TBOOL a_bPlaying)
 {
     m_oFade.SetPlaying(a_bPlaying);
 }
 
-void TUnk7F071B74::PlayScaling(TBOOL a_bPlaying)
+void AGUIText::PlayScaling(TBOOL a_bPlaying)
 {
     m_oScaling.SetPlaying(a_bPlaying);
 }
 
-void TUnk7F071B74::SetFlag170(TUINT32 a_uiFlag, TBOOL a_bSet)
+void AGUIText::SetFlag170(TUINT32 a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet)
         m_uiFlags170 |= a_uiFlag;
@@ -64,7 +64,7 @@ void TUnk7F071B74::SetFlag170(TUINT32 a_uiFlag, TBOOL a_bSet)
         m_uiFlags170 &= ~a_uiFlag;
 }
 
-void TUnk7F071B74::Tick(TFLOAT a_fDeltaTime)
+void AGUIText::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsFlag170(FLAG170_Animated)) {
         if (IsFlag170(FLAG170_Fades))
@@ -75,23 +75,23 @@ void TUnk7F071B74::Tick(TFLOAT a_fDeltaTime)
     T2GUITextBox::Tick(a_fDeltaTime);
 }
 
-void TUnk7F071B74::SetStyle(const TUnk7F071B74Style *a_pStyle)
+void AGUIText::SetStyle(const AGUITextStyle *a_pStyle)
 {
     m_pStyle = a_pStyle;
     ApplyStyle();
 }
 
-void TUnk7F071B74::ResetColour()
+void AGUIText::ResetColour()
 {
     SetColour(PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f));
 }
 
-void TUnk7F071B74::StartFade(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
+void AGUIText::StartFade(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oFade.Start(a_rcSettings, a_pElement);
 }
 
-void TUnk7F071B74::StartScaling(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
+void AGUIText::StartScaling(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oScaling.Start(a_rcSettings, a_pElement);
 }

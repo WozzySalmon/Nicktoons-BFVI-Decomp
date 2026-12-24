@@ -1,24 +1,24 @@
-// Unit 0x7F011A28-0x7F012FF8: TUnk801350BC, the music (TUnk80195710 in
+// Unit 0x7F011A28-0x7F012FF8: AMusicManager, the music (TUnk80195710 in
 // Nicktoons Unite!).
 #include <new>
 #include "game/ARandom.h"
 #include "game/ASimpleVOManager.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 
 // The music commands.
 
 // Type 1: fades the music out and stops it.
-class TUnk801350BCFadeOut : public TUnk801350BCCommand {
+class AMusicFadeOutCommand : public AMusicCommand {
 public:
-    TUnk801350BCFadeOut(TUnk801350BC *a_pManager, TFLOAT a_fDuration)
+    AMusicFadeOutCommand(AMusicManager *a_pManager, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_fDuration = a_fDuration;
         m_fTimeLeft = a_fDuration;
     }
-    virtual ~TUnk801350BCFadeOut() {}
+    virtual ~AMusicFadeOutCommand() {}
     virtual TINT GetType() { return 1; }
     virtual void Start() {}
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
@@ -43,16 +43,16 @@ public:
 };
 
 // Type 0: starts a track and fades it in over m_fDuration.
-class TUnk801350BCPlay : public TUnk801350BCCommand {
+class AMusicPlayCommand : public AMusicCommand {
 public:
-    TUnk801350BCPlay(TUnk801350BC *a_pManager, TINT a_iTrack, TFLOAT a_fDuration)
+    AMusicPlayCommand(AMusicManager *a_pManager, TINT a_iTrack, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
     }
-    virtual ~TUnk801350BCPlay() {}
+    virtual ~AMusicPlayCommand() {}
     virtual TINT GetType() { return 0; }
     virtual TINT GetTrack() { return m_iTrack; }
     virtual void Start()
@@ -88,15 +88,15 @@ public:
 };
 
 // Type 2: fades the music out and pauses it.
-class TUnk801350BCPause : public TUnk801350BCCommand {
+class AMusicPauseCommand : public AMusicCommand {
 public:
-    TUnk801350BCPause(TUnk801350BC *a_pManager, TFLOAT a_fDuration)
+    AMusicPauseCommand(AMusicManager *a_pManager, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_fTimeLeft = a_fDuration;
         m_fDuration = a_fDuration;
     }
-    virtual ~TUnk801350BCPause() {}
+    virtual ~AMusicPauseCommand() {}
     virtual TINT GetType() { return 2; }
     virtual void Start() {}
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
@@ -123,15 +123,15 @@ public:
 };
 
 // Type 3: resumes the music with a fade in.
-class TUnk801350BCResume : public TUnk801350BCCommand {
+class AMusicResumeCommand : public AMusicCommand {
 public:
-    TUnk801350BCResume(TUnk801350BC *a_pManager, TFLOAT a_fDuration)
+    AMusicResumeCommand(AMusicManager *a_pManager, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
     }
-    virtual ~TUnk801350BCResume() {}
+    virtual ~AMusicResumeCommand() {}
     virtual TINT GetType() { return 3; }
     virtual void Start()
     {
@@ -169,9 +169,9 @@ public:
 
 // Type 4: starts a streamed track (a track and two values for the
 // sound manager) and fades it in over m_fDuration.
-class TUnk801350BCStream : public TUnk801350BCCommand {
+class AMusicStreamCommand : public AMusicCommand {
 public:
-    TUnk801350BCStream(TUnk801350BC *a_pManager, TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
+    AMusicStreamCommand(AMusicManager *a_pManager, TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
@@ -180,7 +180,7 @@ public:
         m_fDuration = a_fDuration;
         m_iUnk1C = a_iUnk1C;
     }
-    virtual ~TUnk801350BCStream() {}
+    virtual ~AMusicStreamCommand() {}
     virtual TINT GetType() { return 4; }
     virtual TINT GetTrack() { return m_iTrack; }
     virtual void Start()
@@ -217,7 +217,7 @@ public:
     TINT m_iUnk1C;      // 0x1C
 };
 
-TUnk801350BC::TUnk801350BC()
+AMusicManager::AMusicManager()
     : m_iUnk04(-1), m_iUnk08(-1), m_iUnk0C(-1), m_fUnk10(0.0f), m_fUnk14(0.0f), m_iState(0), m_pCommand(TNULL), m_iHold(0)
 {
     m_oSaved.Reset();
@@ -227,13 +227,13 @@ TUnk801350BC::TUnk801350BC()
     m_iUnk50 = 0;
 }
 
-TUnk801350BC::~TUnk801350BC()
+AMusicManager::~AMusicManager()
 {
 }
 
 // Runs the current command, takes the next one from the queue, and restarts
 // the track after a random pause when it has ended.
-void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
+void AMusicManager::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pCommand != TNULL) {
         if (m_pCommand->Update(a_fDeltaTime) != 0) {
@@ -245,7 +245,7 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
     } else {
     NextCommand:
         if (!m_oQueue.IsEmpty()) {
-            m_pCommand = static_cast<TUnk801350BCCommand *>(m_oQueue.PopFront());
+            m_pCommand = static_cast<AMusicCommand *>(m_oQueue.PopFront());
             if (!IsCommandValid(m_pCommand)) {
                 delete m_pCommand;
                 m_pCommand = TNULL;
@@ -280,7 +280,7 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk801350BC::IsCommandValid(TUnk801350BCCommand *a_pCommand)
+TBOOL AMusicManager::IsCommandValid(AMusicCommand *a_pCommand)
 {
     if (a_pCommand) {
         switch (a_pCommand->GetType()) {
@@ -300,7 +300,7 @@ TBOOL TUnk801350BC::IsCommandValid(TUnk801350BCCommand *a_pCommand)
     return TTRUE;
 }
 
-void TUnk801350BC::HoldQueue(TBOOL a_bHold)
+void AMusicManager::HoldQueue(TBOOL a_bHold)
 {
     if (a_bHold) {
         m_iHold = 1;
@@ -309,14 +309,14 @@ void TUnk801350BC::HoldQueue(TBOOL a_bHold)
     if (m_iHold != 0) {
         m_iHold = a_bHold;
         while (!m_oHeld.IsEmpty()) {
-            TUnk801350BCCommand *pCommand = static_cast<TUnk801350BCCommand *>(m_oHeld.PopFront());
+            AMusicCommand *pCommand = static_cast<AMusicCommand *>(m_oHeld.PopFront());
             if (IsCommandValid(pCommand) == TTRUE)
                 m_oQueue.PushBack(pCommand);
         }
     }
 }
 
-void TUnk801350BC::QueueCommand(TUnk801350BCCommand *a_pCommand)
+void AMusicManager::QueueCommand(AMusicCommand *a_pCommand)
 {
     if (m_iHold != 0)
         m_oHeld.PushBack(a_pCommand);
@@ -324,7 +324,7 @@ void TUnk801350BC::QueueCommand(TUnk801350BCCommand *a_pCommand)
         m_oQueue.PushBack(a_pCommand);
 }
 
-void TUnk801350BC::ClearQueue()
+void AMusicManager::ClearQueue()
 {
     m_oQueue.DeleteAll();
     m_oHeld.DeleteAll();
@@ -332,35 +332,35 @@ void TUnk801350BC::ClearQueue()
     m_pCommand = TNULL;
 }
 
-void TUnk801350BC::QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AMusicManager::QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iUnk08 = a_iId;
-    QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCPlay(this, a_iId, a_fUnk1));
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iId, a_fUnk1));
 }
 
-void TUnk801350BC::QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AMusicManager::QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iUnk08 = a_iTrack;
     if (a_iUnk1C == 0)
-        QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCPlay(this, a_iTrack, a_fUnk1));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iTrack, a_fUnk1));
     else
-        QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCStream(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fUnk1));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicStreamCommand(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fUnk1));
 }
 
-void TUnk801350BC::QueueFadeOut(TFLOAT a_fDuration)
+void AMusicManager::QueueFadeOut(TFLOAT a_fDuration)
 {
-    QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCFadeOut(this, a_fDuration));
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicFadeOutCommand(this, a_fDuration));
 }
 
-void TUnk801350BC::QueuePause(TBOOL a_bPause, TFLOAT a_fDuration)
+void AMusicManager::QueuePause(TBOOL a_bPause, TFLOAT a_fDuration)
 {
     if (a_bPause || m_iUnk50 != 1)
         QueuePause(a_bPause, a_fDuration, 1);
 }
 
-void TUnk801350BC::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
+void AMusicManager::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
 {
     if (m_iHold == 1) {
         if (!CanQueuePause(m_oHeld, a_bPause))
@@ -378,29 +378,29 @@ void TUnk801350BC::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
     else
         m_iUnk50 = 0;
     if (a_bPause)
-        QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCPause(this, a_fDuration));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicPauseCommand(this, a_fDuration));
     else
-        QueueCommand(new (g_apPoolBlocks[0]) TUnk801350BCResume(this, a_fDuration));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicResumeCommand(this, a_fDuration));
 }
 
 // Whether the list's first command allows another one that pauses (or
 // resumes). A waiting one that does the opposite is deleted: the two cancel
 // each other out.
-TBOOL TUnk801350BC::CanQueuePause(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_bPause)
+TBOOL AMusicManager::CanQueuePause(T2SList<AMusicCommand> &a_rList, TBOOL a_bPause)
 {
-    T2SList<TUnk801350BCCommand>::Iterator it(a_rList.Begin());
-    T2SList<TUnk801350BCCommand>::Iterator itEnd(a_rList.End());
+    T2SList<AMusicCommand>::Iterator it(a_rList.Begin());
+    T2SList<AMusicCommand>::Iterator itEnd(a_rList.End());
     if (it != itEnd) {
         if (a_bPause == TTRUE) {
             if (it->GetType() == 3) {
-                delete static_cast<TUnk801350BCCommand *>(a_rList.PopFront());
+                delete static_cast<AMusicCommand *>(a_rList.PopFront());
                 return TFALSE;
             }
             if (it->GetType() == 2)
                 return TFALSE;
         } else {
             if (it->GetType() == 2) {
-                delete static_cast<TUnk801350BCCommand *>(a_rList.PopFront());
+                delete static_cast<AMusicCommand *>(a_rList.PopFront());
                 return TFALSE;
             }
             if (it->GetType() == 3)
@@ -410,14 +410,14 @@ TBOOL TUnk801350BC::CanQueuePause(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a
     return TTRUE;
 }
 
-TBOOL TUnk801350BC::IsPaused()
+TBOOL AMusicManager::IsPaused()
 {
     if (m_iUnk04 != -1)
         return m_iState == 3 && IsSoundPaused(m_iUnk04);
     return m_iState == 3;
 }
 
-void TUnk801350BC::Stop()
+void AMusicManager::Stop()
 {
     if (m_iUnk04 != -1) {
         StopSound(m_iUnk04, 0.0f);
@@ -427,7 +427,7 @@ void TUnk801350BC::Stop()
     }
 }
 
-void TUnk801350BC::Play(TINT a_iTrack)
+void AMusicManager::Play(TINT a_iTrack)
 {
     m_iUnk08 = a_iTrack;
     m_iUnk04 = PlayMusic(a_iTrack);
@@ -437,23 +437,23 @@ void TUnk801350BC::Play(TINT a_iTrack)
         m_iState = 0;
 }
 
-TFLOAT TUnk801350BC::GetGroupVolume()
+TFLOAT AMusicManager::GetGroupVolume()
 {
     return GetSoundCategoryVolume(2);
 }
 
-void TUnk801350BC::SetVolume(TFLOAT a_fVolume)
+void AMusicManager::SetVolume(TFLOAT a_fVolume)
 {
     if (IsPlaying())
         SetSoundVolume(m_iUnk04, a_fVolume * GetGroupVolume(), 0.0f);
 }
 
-TBOOL TUnk801350BC::IsPlaying()
+TBOOL AMusicManager::IsPlaying()
 {
     return m_iUnk04 != -1;
 }
 
-void TUnk801350BC::SetPaused(TBOOL a_bPause)
+void AMusicManager::SetPaused(TBOOL a_bPause)
 {
     if (IsPlaying()) {
         PauseSound(m_iUnk04, a_bPause);
@@ -470,7 +470,7 @@ void TUnk801350BC::SetPaused(TBOOL a_bPause)
     }
 }
 
-void TUnk801350BC::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
+void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk08 = a_iTrack;
     m_iUnk04 = PlayMusicFrom(a_iTrack, a_iUnk1, a_iUnk2);
@@ -480,7 +480,7 @@ void TUnk801350BC::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
         m_iState = 0;
 }
 
-void TUnk801350BC::SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack)
+void AMusicManager::SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack)
 {
     if (m_iState == 1 || m_iState == 2) {
         if (a_bOnlyTrack == TTRUE && a_iTrack != m_iUnk08)
@@ -496,7 +496,7 @@ void TUnk801350BC::SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack)
     }
 }
 
-TBOOL TUnk801350BC::ResumeSaved(TFLOAT a_fDuration)
+TBOOL AMusicManager::ResumeSaved(TFLOAT a_fDuration)
 {
     m_iUnk08 = m_oSaved.m_iTrack;
     if (m_oSaved.m_iTrack == -1 || m_oSaved.m_iUnk8 == -2)
@@ -513,13 +513,13 @@ TBOOL TUnk801350BC::ResumeSaved(TFLOAT a_fDuration)
     return TTRUE;
 }
 
-TBOOL TUnk801350BC::IsTrackPlaying(TINT a_iTrack)
+TBOOL AMusicManager::IsTrackPlaying(TINT a_iTrack)
 {
     TBOOL bPlaying = TFALSE;
     if (m_iUnk04 != -1)
         bPlaying = m_iUnk08 == a_iTrack;
-    T2SList<TUnk801350BCCommand>::Iterator it(m_oQueue.Begin());
-    T2SList<TUnk801350BCCommand>::Iterator itEnd(m_oQueue.End());
+    T2SList<AMusicCommand>::Iterator it(m_oQueue.Begin());
+    T2SList<AMusicCommand>::Iterator itEnd(m_oQueue.End());
     while (it != itEnd) {
         if (it->GetType() == 0 && it->GetTrack() == a_iTrack)
             bPlaying = TTRUE;
@@ -528,7 +528,7 @@ TBOOL TUnk801350BC::IsTrackPlaying(TINT a_iTrack)
     return bPlaying;
 }
 
-void TUnk801350BC::StopAll()
+void AMusicManager::StopAll()
 {
     ClearQueue();
     Stop();
@@ -536,21 +536,21 @@ void TUnk801350BC::StopAll()
     fn_7F1ADDA8();
 }
 
-void TUnk801350BC::PauseNow()
+void AMusicManager::PauseNow()
 {
     ClearQueue();
     SetPaused(TTRUE);
     fn_7F1ADDA8();
 }
 
-void TUnk801350BC::Unk7F012938(TINT a_iUnk)
+void AMusicManager::Unk7F012938(TINT a_iUnk)
 {
     m_iUnk48 = a_iUnk;
     if (ASimpleVOManager::IsSingletonCreated() == TTRUE)
         ASimpleVOManager::ms_pSingleton->m_iUnk1C = a_iUnk;
 }
 
-TBOOL TUnk801350BC::IsCurrentCommand(TINT a_iType)
+TBOOL AMusicManager::IsCurrentCommand(TINT a_iType)
 {
     TBOOL bIs = TFALSE;
     if (m_pCommand)
@@ -561,8 +561,8 @@ TBOOL TUnk801350BC::IsCurrentCommand(TINT a_iType)
 // A stand-in for a function the original linker removed: it ran a command's
 // destructor directly, which puts the commands' base vtable and destructor
 // where the original has them.
-static void UnkStripped(TUnk801350BCCommand *a_pCommand) TSTRIPPED;
-static void UnkStripped(TUnk801350BCCommand *a_pCommand)
+static void UnkStripped(AMusicCommand *a_pCommand) TSTRIPPED;
+static void UnkStripped(AMusicCommand *a_pCommand)
 {
-    a_pCommand->TUnk801350BCCommand::~TUnk801350BCCommand();
+    a_pCommand->AMusicCommand::~AMusicCommand();
 }

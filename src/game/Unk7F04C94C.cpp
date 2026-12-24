@@ -5,14 +5,14 @@
 #include "game/AEndOfGameState.h"
 #include "game/AApplication.h"
 #include "game/AInputHelper.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AEndOfGameState::GetClass() const { return &ms_oClass; }
 TObject *AEndOfGameState::CreateTObject() { return (TObject *)new AEndOfGameState(); }
@@ -58,7 +58,7 @@ void AEndOfGameState::OnActivate()
 TBOOL AEndOfGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15CC.Update(a_fDeltaTime);
-    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open && m_oUnk15CC.IsJustDown(1))
+    if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open && m_oUnk15CC.IsJustDown(1))
         SetChosenEntry(0);
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

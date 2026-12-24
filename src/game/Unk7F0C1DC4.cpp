@@ -5,14 +5,14 @@
 #include "game/AEntityComponents.h"
 #include "game/GameWorld.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AEntityHash.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS(ABaseEntity, TObject, 0x0, 16);
 
@@ -107,7 +107,7 @@ void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
 TBOOL ABaseEntity::DoLevelEvent()
 {
     if (m_pUnk74) {
-        TUnk7F086C1C *pUnk = lbl_801352C8;
+        AGameEventManager *pUnk = lbl_801352C8;
         return pUnk->DoEvent(*m_pUnk74, pUnk->IsInBaseCamp() || pUnk->IsInBonusLevel()) != 0;
     }
     return TTRUE;

@@ -1,0 +1,67 @@
+#ifndef GAME_AGUIFRAME_H
+#define GAME_AGUIFRAME_H
+
+#include "game/GUIStyles.h"
+#include "game/T2GUIElement.h"
+#include "toshi/T2Array.h"
+
+class T2GUIPolygon;
+struct T2GUITextureSection;
+
+// A box with a frame (0xD8 bytes; TUnk7F21A4EC in Nicktoons Unite!). Code in
+// game/Unk7F07347C.cpp.
+class AGUIFrame : public T2GUIElement {
+public:
+    // The pictures of the frame.
+    enum {
+        PICTURE_Top,
+        PICTURE_Bottom,
+        PICTURE_Left,
+        PICTURE_Right,
+        PICTURE_TopLeft,
+        PICTURE_TopRight,
+        PICTURE_BottomLeft,
+        PICTURE_BottomRight,
+        NUM_PICTURES
+    };
+
+    AGUIFrame(TBOOL a_bSlanted, TBOOL a_bFillParent, const AGUIFrameStyle *a_pStyle);
+    virtual ~AGUIFrame();
+    virtual void Render();
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
+    virtual void SetAlpha(TFLOAT a_fAlpha);
+    virtual void SetStyle(const AGUIFrameStyle *a_pStyle);
+    // For the entries of menus (AGUIButton).
+    virtual void Select() {}
+    virtual void Deselect() {}
+    virtual void SetEnabled(TBOOL a_bEnabled) { m_bEnabled = a_bEnabled; }
+    virtual TBOOL IsPressed() { return TFALSE; }
+    virtual void Release() {}
+    virtual void SetLocked(TBOOL a_bLocked) {}
+
+    void ShowFrame(TBOOL a_bShow);
+    // Lay out a horizontal side, a vertical one and a corner.
+    void UpdateHorizontal(TINT a_iPicture, TINT a_iLeft, TINT a_iRight, TBOOL a_bTop, TBOOL a_bSlanted, TFLOAT a_fWidth);
+    void UpdateVertical(TINT a_iPicture, TINT a_iTop, TINT a_iBottom, TBOOL a_bLeft, TBOOL a_bSlanted, TFLOAT a_fHeight);
+    void UpdateCorner(TINT a_iPicture, TBOOL a_bLeft, TBOOL a_bTop, TBOOL a_bMirrorX, TBOOL a_bMirrorY, TBOOL a_bSlanted);
+    void GetCornerSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+
+    TUINT8 m_aUnk54[4];
+    T2GUIPolygon *m_apPictures[NUM_PICTURES];        // 0x58
+    T2Array<T2GUITextureSection *, NUM_PICTURES> m_apSections; // 0x78
+    T2GUITextureSection *m_apSmallSections[4];       // 0x98
+    T2GUIPolygon *m_pFill;                           // 0xA8
+    TBOOL m_bSlanted;                                // 0xAC
+    T2GUIElement *m_pContent;                        // 0xB0: what is inside the frame
+    TBOOL m_bFillParent;                             // 0xB4
+    const AGUIFrameStyle *m_pStyle;               // 0xB8
+    TFLOAT m_fSlant;                                 // 0xBC
+    TBOOL m_bFrameShown;                             // 0xC0
+    TINT m_iUnkC4;                                   // 0xC4
+    TBOOL m_bEnabled;                                // 0xC8
+    TBOOL m_bUseSmallSections;                       // 0xCC
+    TBOOL m_bSmallSections;                          // 0xD0: they are shown now
+    TBOOL m_bClipContent;                            // 0xD4
+};
+
+#endif

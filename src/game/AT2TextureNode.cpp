@@ -2,14 +2,14 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/TUnk7F18585C.h"
+#include "game/TTextureResourceHAL.h"
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
 #include "string.h"
 
 void AT2TextureNode::Load(void *a_pDescription)
 {
-    m_pLoaded = new TUnk7F087060();
+    m_pLoaded = new ATextureData();
     m_pLoaded->Create(a_pDescription);
     strcpy(m_szName, static_cast<TTextureDescription *>(a_pDescription)->m_szName);
     m_pTexture = m_pLoaded->m_pTexture;

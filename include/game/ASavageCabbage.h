@@ -4,7 +4,7 @@
 #include "game/ABaseEntity.h"
 #include "game/AConsoleVar.h"
 #include "game/AFXCompositionInstance.h"
-#include "game/TUnk7F1648D0.h"
+#include "game/AModelFXBreakpointComponent.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
@@ -153,9 +153,9 @@ public:
     APlayerEntity *m_pCaught;       // 0xA8
     AEntityModelComponent *m_pRoots;             // 0xAC
     AEntityModelComponent *m_apHeads[NUM_HEADS]; // 0xB0
-    TUnk7F1648D0 m_oHeadFX1;        // 0xBC
-    TUnk7F1648D0 m_oHeadFX2;        // 0x13C
-    TUnk7F1648D0 m_oHeadFX3;        // 0x1BC
+    AModelFXBreakpointComponent m_oHeadFX1;        // 0xBC
+    AModelFXBreakpointComponent m_oHeadFX2;        // 0x13C
+    AModelFXBreakpointComponent m_oHeadFX3;        // 0x1BC
     HeadAnimations m_aAnimations[NUM_HEADS]; // 0x23C
     ACollisionObject *m_pCollision;     // 0x2C0
     ACollisionModelInstance *m_apMeshes[NUM_HEADS]; // 0x2C4

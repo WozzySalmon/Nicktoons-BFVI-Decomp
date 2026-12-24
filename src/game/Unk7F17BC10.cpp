@@ -25,19 +25,19 @@ static inline const T &SceneMax(const T &a_rA, const T &a_rB)
 
 // The flags are set to 0 before 3: the zero is kept in a saved register
 // across the transform's constructor only in this form.
-TUnk7F17BC10::TUnk7F17BC10() : m_pModelRef(TNULL), m_pModelInstance(TNULL), m_eFlags(0)
+TModelSceneObject::TModelSceneObject() : m_pModelRef(TNULL), m_pModelInstance(TNULL), m_eFlags(0)
 {
     m_fOpacity = 1.0f;
     m_fShadeCoeff = 0.0f;
     m_eFlags = FLAGS_SKELETON_UPDATE | FLAGS_DISTANCE_CULLING;
 }
 
-TUnk7F17BC10::~TUnk7F17BC10()
+TModelSceneObject::~TModelSceneObject()
 {
     DestroyModelInstance();
 }
 
-TBOOL TUnk7F17BC10::Create(TManagedModel *a_pModelRef)
+TBOOL TModelSceneObject::Create(TManagedModel *a_pModelRef)
 {
     m_eFlags |= FLAGS_HAS_INSTANCE;
     m_pModelRef = a_pModelRef;
@@ -56,7 +56,7 @@ TBOOL TUnk7F17BC10::Create(TManagedModel *a_pModelRef)
     return TTRUE;
 }
 
-void TUnk7F17BC10::DestroyModelInstance()
+void TModelSceneObject::DestroyModelInstance()
 {
     if (m_pModelInstance) {
         m_pModelInstance->Delete();
@@ -65,13 +65,13 @@ void TUnk7F17BC10::DestroyModelInstance()
     }
 }
 
-void TUnk7F17BC10::Update(TFLOAT a_fDeltaTime)
+void TModelSceneObject::Update(TFLOAT a_fDeltaTime)
 {
     m_pModelInstance->Update(a_fDeltaTime);
 }
 
 // Left out by the original linker; only its constant is left.
-static TSTRIPPED TFLOAT TUnk7F17BC10_Stripped()
+static TSTRIPPED TFLOAT TModelSceneObject_Stripped()
 {
     return 0.0f;
 }
@@ -103,7 +103,7 @@ static inline void TransformSphere(TSphere &a_rSphere, const TMatrix44 &a_rcMatr
     TMatrix44::TransformVector(a_rSphere.m_Origin, a_rcMatrix, a_rSphere.m_Origin);
 }
 
-TBOOL TUnk7F17BC10::RenderIfVisible()
+TBOOL TModelSceneObject::RenderIfVisible()
 {
     // The field of view the detail distances are for. The original's constants
     // start with this 1.0f, as in Nicktoons Unite!'s version; the name is a guess.
@@ -211,7 +211,7 @@ TBOOL TUnk7F17BC10::RenderIfVisible()
     return TTRUE;
 }
 
-void TUnk7F17BC10::Delete()
+void TModelSceneObject::Delete()
 {
     if (this)
         delete this;

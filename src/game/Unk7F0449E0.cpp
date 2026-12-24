@@ -3,16 +3,16 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F065C84.h"
+#include "game/AMenuBackground.h"
+#include "game/AFullScreenPicture.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk801350BC.h"
-#include "game/TUnk7F0697A0.h"
+#include "game/AMusicManager.h"
+#include "game/AButtonPromptManager.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 void EnterParentMenuState(TINT a_iId) __asm__("EnterParentMenuState__Fi");
 
@@ -28,7 +28,7 @@ TClass ABaseMenuState::ms_oClass("ABaseMenuState", &AGameState::ms_oClass, ABase
 TINT lbl_801351B4 = 24;     // the menus' music
 TBOOL lbl_801351B8 = TTRUE; // whether no picture is behind the menu
 
-TUnk7F065C84 lbl_800CB640; // the picture behind the menu
+AFullScreenPicture lbl_800CB640; // the picture behind the menu
 
 static inline void SetBackgroundUnk50(TINT a_iUnk) { lbl_800CB640.SetUnk50(a_iUnk); }
 
@@ -143,7 +143,7 @@ void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
     m_oUnk290.GetTransform().SetIdentity();
     m_oUnk290.SetAnchors(7, 7);
     m_oUnk290.GetTransform().GetTranslation(fX, fY);
-    m_oUnk290.GetTransform().SetTranslation(fX, fY - TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08);
+    m_oUnk290.GetTransform().SetTranslation(fX, fY - AButtonPromptManager::ms_pSingleton->m_pData->m_fUnk08);
     m_oUnk290.SetUnk50(4);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk290);
 }
@@ -158,9 +158,9 @@ void ABaseMenuState::PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fAr
 // Plays the menus' music if it isn't playing.
 void PlayMenuMusic()
 {
-    if (lbl_801351B4 != TUnk801350BC::ms_pSingleton->m_iUnk08) {
-        TUnk801350BC::ms_pSingleton->StopAll();
-        TUnk801350BC::ms_pSingleton->QueuePlay(lbl_801351B4, 1.0f, 30.0f);
+    if (lbl_801351B4 != AMusicManager::ms_pSingleton->m_iUnk08) {
+        AMusicManager::ms_pSingleton->StopAll();
+        AMusicManager::ms_pSingleton->QueuePlay(lbl_801351B4, 1.0f, 30.0f);
     }
 }
 

@@ -18,9 +18,9 @@ extern const TCHAR *lbl_8013571C;
 
 typedef T2DList<AModelInstance> Instances;
 
-static inline TUnk7F17BC10 *CreateSceneObject(TManagedModel *a_pModel)
+static inline TModelSceneObject *CreateSceneObject(TManagedModel *a_pModel)
 {
-    TUnk7F17BC10 *pObject = a_pModel->CreateSceneObject("res");
+    TModelSceneObject *pObject = a_pModel->CreateSceneObject("res");
     // Not SetFadeDistances: that one stores the end first.
     TFLOAT fStart = 200.0f;
     TFLOAT fEnd = 210.0f;
@@ -51,7 +51,7 @@ void AModel::Update()
         it = m_lInstances.Begin();
         itEnd = m_lInstances.End();
         for (; it != itEnd; ++it) {
-            TUnk7F17BC10 *pObject = CreateSceneObject(m_pModel);
+            TModelSceneObject *pObject = CreateSceneObject(m_pModel);
             it->SetSceneObject(pObject);
         }
         AAssetStreaming::ms_pSingleton->FreeJob(m_pJob);
@@ -86,7 +86,7 @@ void AModel::LoadFromTRB(const TCHAR *a_szName, TTRB *a_pTRB)
     it = m_lInstances.Begin();
     itEnd = m_lInstances.End();
     for (; it != itEnd; ++it) {
-        TUnk7F17BC10 *pObject = CreateSceneObject(m_pModel);
+        TModelSceneObject *pObject = CreateSceneObject(m_pModel);
         it->SetSceneObject(pObject);
     }
     m_uiFlags |= FLAG_Loaded;

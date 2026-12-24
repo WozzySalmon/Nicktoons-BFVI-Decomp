@@ -17,7 +17,7 @@
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/APickupManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
@@ -244,7 +244,7 @@ APlayerEntity *APickup::FindPlayer(TFLOAT a_fRangeSq)
 void APickup::ReachPlayer()
 {
     APlayerEntity *pPlayer = TNULL;
-    TUnk7F10E30CEntry *pEntry = lbl_8013558C->GetPlayerAt(m_uiPlayer);
+    APlayer *pEntry = lbl_8013558C->GetPlayerAt(m_uiPlayer);
     if (pEntry)
         pPlayer = pEntry->m_pPlayer;
     if (pPlayer) {

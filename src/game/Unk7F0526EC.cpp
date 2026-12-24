@@ -10,16 +10,16 @@
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F05C2E8.h"
-#include "game/TUnk7F0601D8.h"
-#include "game/TUnk7F061548.h"
-#include "game/TUnk7F0691A0.h"
-#include "game/TUnk7F0703CC.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F07347C.h"
+#include "game/AMenuBackground.h"
+#include "game/ATrophyBonusLevels.h"
+#include "game/ATrophyLevels.h"
+#include "game/ATrophyMedals.h"
+#include "game/AButtonPrompt.h"
+#include "game/AGUIPicture.h"
+#include "game/AGUIText.h"
+#include "game/AGUIFrame.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
@@ -38,7 +38,7 @@ ATrophyViewerState::ATrophyViewerState()
     m_aPages[2].m_bCanPlay = TFALSE;
     m_aPages[3].m_iTitle = 0x14D;
     m_aPages[3].m_bCanPlay = TFALSE;
-    TUnk801350BC::ms_pSingleton->SavePosition(TFALSE, -1);
+    AMusicManager::ms_pSingleton->SavePosition(TFALSE, -1);
 }
 
 ATrophyViewerState::~ATrophyViewerState()
@@ -49,7 +49,7 @@ ATrophyViewerState::~ATrophyViewerState()
 
 void ATrophyViewerState::OnInsertion()
 {
-    TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
+    AMusicManager *pMusic = AMusicManager::ms_pSingleton;
     pMusic->StopAll();
     pMusic->QueuePlay(0x1D, 1.0f, 30.0f);
     AInputManager2::ms_pSingleton->SetContext(0);
@@ -62,7 +62,7 @@ void ATrophyViewerState::OnInsertion()
     TFLOAT fScreenWidth, fScreenHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
 
-    m_pFrame = new (g_apPoolBlocks[0]) TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
     m_pFrame->SetAnchors(1, 1);
@@ -71,7 +71,7 @@ void ATrophyViewerState::OnInsertion()
     m_pFrame->SetDimensions(610.0f, 410.0f);
     m_pFrame->m_bClipContent = TTRUE;
 
-    m_pTitle = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(m_aPages[0].m_iTitle), TTRUE);
     m_pTitle->SetWidth(610.0f);
     m_pTitle->SetAlign(1);
@@ -79,14 +79,14 @@ void ATrophyViewerState::OnInsertion()
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
     m_pPrompts = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pBack = new (g_apPoolBlocks[0]) TUnk7F0691A0(0, 0, T2Locale::ms_pSingleton->GetString(6));
+    m_pBack = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0, T2Locale::ms_pSingleton->GetString(6));
     m_pBack->SetAnchors(3, 3);
     TFLOAT fX = m_pBack->GetWidth() + 30.0f;
-    m_pPlay = new (g_apPoolBlocks[0]) TUnk7F0691A0(0, 1, T2Locale::ms_pSingleton->GetString(0x16));
+    m_pPlay = new (g_apPoolBlocks[0]) AButtonPrompt(0, 1, T2Locale::ms_pSingleton->GetString(0x16));
     m_pPlay->SetAnchors(3, 3);
     m_pPlay->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pPlay->GetWidth() + 30.0f;
-    m_pMove = new (g_apPoolBlocks[0]) TUnk7F0691A0(0, 0x2B, T2Locale::ms_pSingleton->GetString(0x11));
+    m_pMove = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0x2B, T2Locale::ms_pSingleton->GetString(0x11));
     m_pMove->SetAnchors(3, 3);
     m_pMove->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pMove->GetWidth();
@@ -99,7 +99,7 @@ void ATrophyViewerState::OnInsertion()
     m_pPrompts->SetAlpha(0.0f);
 
     TFLOAT fMargin = (fScreenWidth - 610.0f) * 0.5f;
-    m_pLeftArrow = new (g_apPoolBlocks[0]) TUnk7F0701C0();
+    m_pLeftArrow = new (g_apPoolBlocks[0]) AGUIPolygon();
     m_pLeftArrow->CreateBuffers(4);
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("Scroll_Left");
     m_pLeftArrow->SetMaterial(pSection->m_pMaterial);
@@ -118,13 +118,13 @@ void ATrophyViewerState::OnInsertion()
     pUVsLeft[3].Set(pSection->m_afUV[4], pSection->m_afUV[5]);
     m_pLeftArrow->SetAnchors(6, 6);
     m_pLeftArrow->SetTransform(fMargin, -5.0f, 0.0f);
-    m_pLeftText = new (g_apPoolBlocks[0]) TUnk7F071B74();
+    m_pLeftText = new (g_apPoolBlocks[0]) AGUIText();
     m_pLeftText->ShowText(T2Locale::ms_pSingleton->GetString(0x1B9), TTRUE);
     m_pLeftText->SetAnchors(6, 6);
     TFLOAT fTextX = fMargin + 20.0f;
     m_pLeftText->SetTransform(fTextX + pSection->GetWidth(), -5.0f, 0.0f);
 
-    m_pRightArrow = new (g_apPoolBlocks[0]) TUnk7F0701C0();
+    m_pRightArrow = new (g_apPoolBlocks[0]) AGUIPolygon();
     m_pRightArrow->CreateBuffers(4);
     pSection = T2GUITextureSectionManager::GetTextureSection("Scroll_Right");
     m_pRightArrow->SetMaterial(pSection->m_pMaterial);
@@ -142,7 +142,7 @@ void ATrophyViewerState::OnInsertion()
     pUVsRight[3].Set(pSection->m_afUV[4], pSection->m_afUV[5]);
     m_pRightArrow->SetAnchors(8, 8);
     m_pRightArrow->SetTransform(-fMargin, -5.0f, 0.0f);
-    m_pRightText = new (g_apPoolBlocks[0]) TUnk7F071B74();
+    m_pRightText = new (g_apPoolBlocks[0]) AGUIText();
     m_pRightText->ShowText(T2Locale::ms_pSingleton->GetString(0x1BB), TTRUE);
     m_pRightText->SetAnchors(8, 8);
     fTextX += pSection->GetWidth();
@@ -155,10 +155,10 @@ void ATrophyViewerState::OnInsertion()
     TFLOAT fPageHeight = 410.0f - fCornerHeight * 2.0f - fTop;
     TFLOAT fContentWidth, fContentHeight;
     m_pFrame->m_pContent->GetDimensions(fContentWidth, fContentHeight);
-    m_aPages[0].m_pElement = new (g_apPoolBlocks[0]) TUnk7F061548(fPageWidth, fPageHeight);
-    m_aPages[1].m_pElement = new (g_apPoolBlocks[0]) TUnk7F0601D8(fPageWidth, fPageHeight, &m_aPages[1].m_bCanPlay);
-    m_aPages[2].m_pElement = new (g_apPoolBlocks[0]) TUnk7F05C2E8(fContentWidth, fContentHeight, &m_aPages[2].m_bCanPlay);
-    m_aPages[3].m_pElement = new (g_apPoolBlocks[0]) TUnk7F05DEE8(fContentWidth, fContentHeight);
+    m_aPages[0].m_pElement = new (g_apPoolBlocks[0]) ATrophyMedals(fPageWidth, fPageHeight);
+    m_aPages[1].m_pElement = new (g_apPoolBlocks[0]) ATrophyLevels(fPageWidth, fPageHeight, &m_aPages[1].m_bCanPlay);
+    m_aPages[2].m_pElement = new (g_apPoolBlocks[0]) ATrophyBonusLevels(fContentWidth, fContentHeight, &m_aPages[2].m_bCanPlay);
+    m_aPages[3].m_pElement = new (g_apPoolBlocks[0]) ATrophyCostumes(fContentWidth, fContentHeight);
     m_fTime = 0.0f;
     m_iPage = 0;
     m_iOldPage = 0;
@@ -187,8 +187,8 @@ void ATrophyViewerState::OnInsertion()
 
 void ATrophyViewerState::OnActivate()
 {
-    TSingleton<TUnk7F05023C>::ms_pSingleton->ShowForState(0x34);
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x34);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
     m_oInput.ResetJustDown();
     m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
@@ -197,7 +197,7 @@ void ATrophyViewerState::OnActivate()
 
 void ATrophyViewerState::OnDeactivate()
 {
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_aPages[m_iPage].m_pElement->SetVisible(TFALSE);
     m_oRoot.RemoveSelf();
     AGameState::OnDeactivate();
@@ -261,8 +261,8 @@ TBOOL ATrophyViewerState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ATrophyViewerState::OnRemoval()
 {
-    TUnk801350BC::ms_pSingleton->StopAll();
-    TUnk801350BC::ms_pSingleton->ResumeSaved(5.0f);
+    AMusicManager::ms_pSingleton->StopAll();
+    AMusicManager::ms_pSingleton->ResumeSaved(5.0f);
 
     for (TINT i = 0; i < 4; i++) {
         T2GUIElement *p = m_aPages[i].m_pElement;

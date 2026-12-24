@@ -4,22 +4,22 @@
 #include "toshi/TMemory.h"
 #include "toshi/TViewport.h"
 #include "game/AXYZViewportManager.h"
-#include "game/TUnk7F0748AC.h"
+#include "game/AViewportBorders.h"
 #include "game/T2GUI.h"
 
-TUnk7F0748AC::TUnk7F0748AC(AXYZViewportManager *a_pViewports)
+AViewportBorders::AViewportBorders(AXYZViewportManager *a_pViewports)
     : m_pViewports(a_pViewports), m_iUnk58(1)
 {
     m_iAnchor = 0;
     m_iPivot = 0;
 }
 
-void TUnk7F0748AC::Tick(TFLOAT a_fDeltaTime)
+void AViewportBorders::Tick(TFLOAT a_fDeltaTime)
 {
     SetDimensions(640.0f, 480.0f);
 }
 
-void TUnk7F0748AC::Render()
+void AViewportBorders::Render()
 {
     T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
 

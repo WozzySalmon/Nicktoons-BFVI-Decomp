@@ -4,7 +4,7 @@
 #include "toshi/T2DList.h"
 #include "game/AInputManager2.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F0676F4.h"
+#include "game/AAnimatedValueSettings.h"
 
 struct TUnkSub78 {
     TUINT8 m_aUnk[0x24];
@@ -37,22 +37,22 @@ public:
     virtual ~TUnkNodeObj();
 };
 
-class TUnk7F065C84 : public TUnkNodeObj {
+class AFullScreenPicture : public TUnkNodeObj {
 public:
-    TUnk7F065C84() __asm__("__12TUnk7F065C84");
-    void Unk7F065D24(const TCHAR *a_pUnk, TINT a_iFlag) __asm__("SetPicture__12TUnk7F065C84PCci");
+    AFullScreenPicture() __asm__("__18AFullScreenPicture");
+    void Unk7F065D24(const TCHAR *a_pUnk, TINT a_iFlag) __asm__("SetPicture__18AFullScreenPicturePCci");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x64];
     TUINT32 m_uiUnk74;
     TUINT8 m_aUnk78[0x80];
 };
 
-class TUnk7F0703CC : public TUnkNodeObj {
+class AGUIPicture : public TUnkNodeObj {
 public:
-    TUnk7F0703CC() __asm__("__12TUnk7F0703CC");
-    void Unk7F070594(TUnk7F0676F4 *a_pStyle, void *a_pParent) __asm__("StartFade__12TUnk7F0703CCRC12TUnk7F0676F4P12T2GUIElement");
-    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("SetFlag168__12TUnk7F0703CCUli");
-    void Unk7F07047C(TBOOL a_bUnk) __asm__("PlayFade__12TUnk7F0703CCi");
+    AGUIPicture() __asm__("__11AGUIPicture");
+    void Unk7F070594(AAnimatedValueSettings *a_pStyle, void *a_pParent) __asm__("StartFade__11AGUIPictureRC22AAnimatedValueSettingsP12T2GUIElement");
+    void Unk7F0704C4(TUINT32 a_uiFlag, TBOOL a_bSet) __asm__("SetFlag168__11AGUIPictureUli");
+    void Unk7F07047C(TBOOL a_bUnk) __asm__("PlayFade__11AGUIPicturei");
     TUINT32 m_uiUnk0C;
     TUINT8 m_aUnk10[0x24];
     TINT m_iUnk34;
@@ -70,8 +70,8 @@ struct TUnk7F35760 {
 };
 
 // The screen's picture and its text.
-static TUnk7F065C84 *s_pPicture = TNULL;
-static TUnk7F0703CC *s_pText = TNULL;
+static AFullScreenPicture *s_pPicture = TNULL;
+static AGUIPicture *s_pText = TNULL;
 static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
@@ -79,7 +79,7 @@ extern TUnk7F35760 *lbl_80135760 __asm__("lbl_80135760");
 
 void Unlink(T2GenericDList::Node *a_pNode) __asm__("Unlink__16T2GUIElementNode");
 void AddChildTail(void *a_pList, T2GenericDList::Node *a_pNode) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
-void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__12TUnk7F06F378");
+void fn_7F06F528(TUnkSub78 *a_pObj) __asm__("Reset__17AGUIFadeAnimation");
 void CreateHealthText();
 
 class AHealthMenuState : public AGameState {
@@ -131,13 +131,13 @@ void AHealthMenuState::OnActivate()
 
 void AHealthMenuState::OnDeactivate()
 {
-    TUnk7F065C84 *pUnk = s_pPicture;
+    AFullScreenPicture *pUnk = s_pPicture;
     Unlink(pUnk);
     pUnk->m_uiUnk0C = 0;
     delete s_pPicture;
     s_pPicture = TNULL;
 
-    TUnk7F0703CC *pScreen = s_pText;
+    AGUIPicture *pScreen = s_pText;
     Unlink(pScreen);
     pScreen->m_uiUnk0C = 0;
     delete s_pText;
@@ -197,7 +197,7 @@ TBOOL AHealthMenuState::ShowTextAfterDelay(TFLOAT a_fDeltaTime)
 TBOOL AHealthMenuState::WaitForButton(TFLOAT a_fDeltaTime)
 {
     if (lbl_80135098->IsAnyButtonPressed() == TTRUE || m_fTimer < 0.0f) {
-        TUnk7F0703CC *pText = s_pText;
+        AGUIPicture *pText = s_pText;
         Unlink(pText);
         pText->m_uiUnk0C = 0;
         return TFALSE;
@@ -207,7 +207,7 @@ TBOOL AHealthMenuState::WaitForButton(TFLOAT a_fDeltaTime)
 
 void CreateHealthPicture()
 {
-    s_pPicture = new TUnk7F065C84();
+    s_pPicture = new AFullScreenPicture();
     s_pPicture->Unk7F065D24(s_szPicture, 0);
 }
 
@@ -225,12 +225,12 @@ void CreateHealthText()
     TFLOAT fHeight;
     lbl_80135760->m_pUnk4->GetDimensions(fWidth, fHeight);
 
-    s_pText = new TUnk7F0703CC();
+    s_pText = new AGUIPicture();
     s_pText->SetDimensions(fWidth + 1.0f, 100.0f);
     s_pText->m_iUnk34 = 7;
     s_pText->m_iUnk38 = 7;
 
-    TUnk7F0676F4 oStyle;
+    AAnimatedValueSettings oStyle;
     oStyle.m_fUnk00 = 1.0f;
     oStyle.m_fUnk04 = 0.0f;
     oStyle.m_fUnk10 = 1.0f;

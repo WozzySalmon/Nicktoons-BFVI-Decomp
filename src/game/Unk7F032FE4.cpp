@@ -1,7 +1,7 @@
 // The sky.
 #include <new>
 #include "toshi/TEmptyName.h"
-#include "game/TUnk7F032FE4.h"
+#include "game/ASky.h"
 #include "game/AModelInstance.h"
 #include "game/ACameraManager.h"
 #include "toshi/TMath.h"
@@ -10,13 +10,13 @@
 #include "toshi/TStringManager.h"
 
 
-TUnk7F032FE4 *TUnk7F032FE4::ms_pSingleton = TNULL;
+ASky *ASky::ms_pSingleton = TNULL;
 
 // The sky of the first level. The linker dropped what used it.
 const TCHAR *g_aszDefaultSky[4] = {"data/common/A01L01_sandbar_sky.trb", "data/common/Fx_SkyDomeBreeze_01.trb",
                                    "data/common/Fx_SkyDomeBreeze_02.trb", "data/common/Fx_SkyDomeBreeze_03.trb"};
 
-TUnk7F032FE4::TUnk7F032FE4()
+ASky::ASky()
 {
     m_pDome = TNULL;
     m_fHeight = 3.6f;
@@ -25,7 +25,7 @@ TUnk7F032FE4::TUnk7F032FE4()
         m_apBreezes[i] = TNULL;
 }
 
-void TUnk7F032FE4::Create(const TCHAR *const *a_ppszMeshes, TBOOL a_bFixed)
+void ASky::Create(const TCHAR *const *a_ppszMeshes, TBOOL a_bFixed)
 {
     // It was checked that there is no sky yet.
     for (TINT j = 0; j < NUM_BREEZES; j++) {
@@ -49,7 +49,7 @@ void TUnk7F032FE4::Create(const TCHAR *const *a_ppszMeshes, TBOOL a_bFixed)
     }
 }
 
-TUnk7F032FE4::~TUnk7F032FE4()
+ASky::~ASky()
 {
     for (TINT i = 0; i < NUM_BREEZES; i++) {
         if (m_apBreezes[i]) {
@@ -65,7 +65,7 @@ TUnk7F032FE4::~TUnk7F032FE4()
     m_fHeight = 3.6f;
 }
 
-void TUnk7F032FE4::Render()
+void ASky::Render()
 {
     ACamera *pCamera = lbl_80135134->GetCurrentCamera();
     TVector4 vPosition = pCamera->GetMatrix().GetTranslation();

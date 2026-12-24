@@ -102,7 +102,7 @@ public:
     AModelLoaderJob *GetFreeModelLoaderJob();
     ASectionDoneJob *GetFreeSectionLoaderJob();
     AKeyLibLoaderJob *GetFreeKeylibLoaderJob();
-    TUnk7F005FCC *GetFreeMatlibLoaderJob();
+    AMatLibBlockLoaderJob *GetFreeMatlibLoaderJob();
     ACollisionDoneJob *GetFreeCollisionLoaderJob();
 
     static TINT GetGroupPlayerIsIn();
@@ -125,7 +125,7 @@ public:
     t_OnModelReady m_cbOnModelLoaded;              // 0xC
     t_OnVISGroupChanged m_cbOnVISGroupChanged;     // 0x10
     AModelLoaderJob m_aModelLoaderJobs[MAX_NUM_MODEL_LOADER_JOBS];           // 0x14
-    TUnk7F005FCC m_aMatlibLoaderJobs[MAX_NUM_MATLIB_LOADER_JOBS];            // 0x9A14
+    AMatLibBlockLoaderJob m_aMatlibLoaderJobs[MAX_NUM_MATLIB_LOADER_JOBS];            // 0x9A14
     AKeyLibLoaderJob m_aKeylibLoaderJobs[MAX_NUM_KEYLIB_LOADER_JOBS];            // 0xA194
     ASectionDoneJob m_aSectionDoneJobs[MAX_NUM_SECTION_LOADER_JOBS];         // 0xA5A4
     ACollisionDoneJob m_aCollisionDoneJobs[MAX_NUM_COLLISION_LOADER_JOBS];   // 0xA9A4

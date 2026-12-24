@@ -5,11 +5,11 @@
 #include "game/AMovieState.h"
 #include "game/PoolBlocks.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F06E174.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AMenuBackground.h"
+#include "game/AGUIMenuEntry.h"
+#include "game/AGameEventManager.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
@@ -28,8 +28,8 @@ struct TCutsceneData {
     Entry *m_pEntries;
 };
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 extern TCutsceneData *lbl_801351D0 __asm__("lbl_801351D0");
 extern TTRB *lbl_801351D4 __asm__("lbl_801351D4");
 
@@ -107,7 +107,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
                 iSelected = m_pList->m_oValues.GetChosen();
         }
         if (iSelected > -1) {
-            TUnk801350BC::ms_pSingleton->QueuePause(1, 0.0f, 0);
+            AMusicManager::ms_pSingleton->QueuePause(1, 0.0f, 0);
             const TCHAR *szMovie = TNULL;
             for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
                 TINT iMovie = GetMovie(i);
@@ -133,7 +133,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
 
 TBOOL ACutSceneBrowserState::IsLevelDone(const TCHAR *a_szLevel)
 {
-    TUnk7F086C1C *pLevels = lbl_801352C8;
+    AGameEventManager *pLevels = lbl_801352C8;
     TString8 strLevel(a_szLevel);
     return pLevels->IsLevelDone(strLevel);
 }
@@ -155,7 +155,7 @@ void ACutSceneBrowserState::OnActivate()
     lbl_801351E8->Show();
     m_bButtonHeld = TTRUE;
     SetRenderMask(lbl_80135764 & ~1);
-    TUnk801350BC::ms_pSingleton->QueuePause(0, 0.0f, 0);
+    AMusicManager::ms_pSingleton->QueuePause(0, 0.0f, 0);
     ABaseMenuState::OnActivate();
 }
 

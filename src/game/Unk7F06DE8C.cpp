@@ -2,20 +2,20 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F06E174.h"
+#include "game/AGUIMenuEntry.h"
 
-TUnk7F06DE8C::TUnk7F06DE8C(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pValueStyle, const TUnk7F06E174Style *a_pStyle)
-    : TUnk7F06E174(a_wszLabel, a_pStyle), m_pValueStyle(a_pValueStyle), m_oValues(a_iNumVisible, a_pValueStyle)
+AGUIMenuChoice::AGUIMenuChoice(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const AGUIValueListStyle *a_pValueStyle, const AGUIMenuEntryStyle *a_pStyle)
+    : AGUIMenuEntry(a_wszLabel, a_pStyle), m_pValueStyle(a_pValueStyle), m_oValues(a_iNumVisible, a_pValueStyle)
 {
     Init(a_wszLabel, a_iNumVisible);
 }
 
-TUnk7F06DE8C::~TUnk7F06DE8C()
+AGUIMenuChoice::~AGUIMenuChoice()
 {
     m_oValues.RemoveSelf();
 }
 
-void TUnk7F06DE8C::Init(const TWCHAR *a_wszLabel, TINT a_iNumVisible)
+void AGUIMenuChoice::Init(const TWCHAR *a_wszLabel, TINT a_iNumVisible)
 {
     m_oValues.SetAnchors(5, 5);
     m_oValues.SetActive(TFALSE);
@@ -24,39 +24,39 @@ void TUnk7F06DE8C::Init(const TWCHAR *a_wszLabel, TINT a_iNumVisible)
     m_oContent.AddChildTail(&m_oValues);
 }
 
-void TUnk7F06DE8C::SetEnabled(TBOOL a_bEnabled)
+void AGUIMenuChoice::SetEnabled(TBOOL a_bEnabled)
 {
     m_oValues.SetActive(a_bEnabled);
-    TUnk7F06E174::SetEnabled(a_bEnabled);
+    AGUIMenuEntry::SetEnabled(a_bEnabled);
 }
 
-void TUnk7F06DE8C::Select()
+void AGUIMenuChoice::Select()
 {
     m_oValues.SetActive(TTRUE);
-    TUnk7F06E174::Select();
+    AGUIMenuEntry::Select();
 }
 
-void TUnk7F06DE8C::Deselect()
+void AGUIMenuChoice::Deselect()
 {
     m_oValues.SetActive(TFALSE);
-    TUnk7F06E174::Deselect();
+    AGUIMenuEntry::Deselect();
 }
 
-void TUnk7F06DE8C::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
+void AGUIMenuChoice::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
 {
     m_oValues.AddValue(a_wszText, a_bEnabled);
     m_oValues.Layout();
     UpdateSize();
 }
 
-void TUnk7F06DE8C::AddValue(const TWCHAR *a_wszText1, const TWCHAR *a_wszText2, TBOOL a_bEnabled)
+void AGUIMenuChoice::AddValue(const TWCHAR *a_wszText1, const TWCHAR *a_wszText2, TBOOL a_bEnabled)
 {
     m_oValues.AddValue(a_wszText1, a_wszText2, a_bEnabled);
     m_oValues.Layout();
     UpdateSize();
 }
 
-void TUnk7F06DE8C::UpdateScale(TFLOAT a_fDeltaTime)
+void AGUIMenuChoice::UpdateScale(TFLOAT a_fDeltaTime)
 {
-    TUnk7F06E174::UpdateScale(a_fDeltaTime);
+    AGUIMenuEntry::UpdateScale(a_fDeltaTime);
 }

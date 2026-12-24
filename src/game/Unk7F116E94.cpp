@@ -15,8 +15,8 @@
 #include "game/ASamPeelerSuit.h"
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayer.h"
+#include "game/APlayerManager.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
@@ -40,7 +40,7 @@ void ASam::ProcessParams(AEntityParams *a_pParams)
 void ASam::Create()
 {
     APlayerEntity::Create();
-    TUnk8013558C::ms_pSingleton->AddCharacter(this);
+    APlayerManager::ms_pSingleton->AddCharacter(this);
     m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("cb_handr");
     AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_Peeler, 10);
 }
@@ -409,7 +409,7 @@ void ASam::SetInSuit(TBOOL a_bInSuit)
         pOld->SetPosition(pNew->GetPosition());
         pOld->GetMotor()->SetVelocity(vNewVelocity);
         pOld->m_pShell = TNULL;
-        TUnk8013558C::ms_pSingleton->ReplaceCharacter(pOld, pNew);
+        APlayerManager::ms_pSingleton->ReplaceCharacter(pOld, pNew);
     }
     TParticleEffectManager *pEffects = TParticleSystem::GetSingleton()->GetEffectManager();
     TINT iEffect = pEffects->FindEffect("Chr_MagicPoof");

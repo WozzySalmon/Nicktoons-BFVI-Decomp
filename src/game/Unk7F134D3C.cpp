@@ -12,16 +12,16 @@
 #include "game/PoolBlocks.h"
 #include "game/AApplication.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F087668.h"
-#include "game/TUnk80135248.h"
-#include "game/TUnk8013558C.h"
+#include "game/AGameEventManager.h"
+#include "game/ALocaleEnumMap.h"
+#include "game/AMessageBox.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropHUBBuilding : public AProp {
     TDECLARE_CLASS();
@@ -108,15 +108,15 @@ void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetFloat(&m_fInteractionRadius, "InteractionRadius");
     const TCHAR *szID;
     if (a_pProperties->GetValue(&szID, "DescriptionID")) {
-        m_iDescription = TUnk7F087668::ms_pSingleton->GetStringID(szID);
+        m_iDescription = ALocaleEnumMap::ms_pSingleton->GetStringID(szID);
         m_iDescription = TMath::Max(0, m_iDescription);
     }
     if (a_pProperties->GetValue(&szID, "UpgradedDescriptionID")) {
-        m_iUpgradedDescription = TUnk7F087668::ms_pSingleton->GetStringID(szID);
+        m_iUpgradedDescription = ALocaleEnumMap::ms_pSingleton->GetStringID(szID);
         m_iUpgradedDescription = TMath::Max(1, m_iUpgradedDescription);
     }
 
-    TUnk7F086C1C *pLevels = lbl_801352C8;
+    AGameEventManager *pLevels = lbl_801352C8;
     if (TStringManager::String8Compare(m_szLevelDependency, "", -1) != 0) {
         if (!pLevels->IsLevelDone(TString8(m_szLevelDependency)))
             m_iBuildingState = STATE_Hidden;
@@ -201,7 +201,7 @@ void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)
         if (lbl_8013558C->GetCharacterInRange(GetPosition(), m_fInteractionRadius, TTRUE) != TNULL) {
             if (!m_bPlayerNear) {
                 TINT iDescription;
-                TUnk80135248 *pPopup = lbl_80135248;
+                AMessageBox *pPopup = lbl_80135248;
                 if (m_iBuildingState == STATE_Normal && m_iInteractionType != INTERACTIONTYPE_Trophies)
                     iDescription = m_iDescription;
                 else

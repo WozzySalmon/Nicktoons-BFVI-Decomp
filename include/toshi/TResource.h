@@ -53,10 +53,10 @@ inline TBOOL TResource::IsDying() const
 // TNodeTree<TResource> as the original compiled it. Remove (with the flag
 // that moves the children to the parent) is a real call. Insert adds the node as the last child, through
 // InsertBefore when the parent has children (as OpenToshi's InsertBefore).
-class TUnk7F17F3F4 : public TNodeTree<TResource> {
+class TResourceTree : public TNodeTree<TResource> {
 public:
     // Defined in toshi/TRenderInterface.h after TRenderInterface (see there).
-    ~TUnk7F17F3F4();
+    ~TResourceTree();
 
     TResource *Remove(TResource *a_pNode, TBOOL a_bFlag);
 

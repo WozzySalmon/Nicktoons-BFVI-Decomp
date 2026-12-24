@@ -2,7 +2,7 @@
 #define GAME_ALOADLEVELSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIText.h"
 #include "game/T2GUIRectangle.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
@@ -11,8 +11,8 @@ class AModelInstance;
 class ATRBLoaderJob;
 class TTRB;
 class AEntityLoader;
-class TUnk80135084;
-class TUnk80135090;
+class ACharacterLoader;
+class ACharacterStreamer;
 
 // The loading screen (0x4F0 bytes): loads a level, one thing after the other,
 // while a model turns in front of a picture. Code in game/Unk7F040280.cpp.
@@ -86,8 +86,8 @@ public:
     void PlayAnimation(const TCHAR *a_szName);
 
     TBOOL m_bNoCharacters;           // 0x2C
-    TUnk80135084 *m_pModels;         // 0x30
-    TUnk80135090 *m_pCharacters;     // 0x34
+    ACharacterLoader *m_pModels;         // 0x30
+    ACharacterStreamer *m_pCharacters;     // 0x34
     TINT m_eState;                   // 0x38
     AEntityLoader *m_pEntities;       // 0x3C
     TString8 m_strLevel;             // 0x40
@@ -97,8 +97,8 @@ public:
     TTRB *m_pTexturesTRB;            // 0x58
     TTRB *m_pTerrainTRB;             // 0x5C
     TBOOL m_bCollision;              // 0x60: whether the level has a collision file
-    TUnk7F071B74 m_oName;            // 0x64
-    TUnk7F071B74 m_oHint;            // 0x1D8
+    AGUIText m_oName;            // 0x64
+    AGUIText m_oHint;            // 0x1D8
     AModelInstance *m_pModel;        // 0x34C
     TCHAR m_szModel[0x100];          // 0x350
     TFLOAT m_fFade;                  // 0x450

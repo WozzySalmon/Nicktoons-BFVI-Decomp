@@ -2,7 +2,7 @@
 #define GAME_ASPLASHSCREENSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F0683D0.h"
+#include "game/AGUIButton.h"
 
 // "Press start" and then the main menu or, if nobody does, a movie. Code in
 // game/Unk7F051D5C.cpp.
@@ -26,7 +26,7 @@ public:
     virtual void OnDeactivate();
 
     TINT m_iNext;         // 0x15CC
-    TUnk7F0683D0 m_oText; // 0x15D0
+    AGUIButton m_oText; // 0x15D0
     TFLOAT m_fTime;       // 0x1934
 };
 

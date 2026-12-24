@@ -1,4 +1,4 @@
-// Unit 0x7F0ACA44-0x7F0ACCE0: TUnk7F0ACA44, the memory-card job that ends
+// Unit 0x7F0ACA44-0x7F0ACCE0: GCSaveFinishedState, the memory-card job that ends
 // a save (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
@@ -9,7 +9,7 @@
 #include "toshi/TMemory.h"
 
 
-TUnk7F0ACA44::TUnk7F0ACA44(TBOOL a_bSucceeded, TINT a_iUnk)
+GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk)
 {
     m_fTime = 0.0f;
     m_bSucceeded = a_bSucceeded;
@@ -26,11 +26,11 @@ TUnk7F0ACA44::TUnk7F0ACA44(TBOOL a_bSucceeded, TINT a_iUnk)
     }
 }
 
-TUnk7F0ACA44::~TUnk7F0ACA44()
+GCSaveFinishedState::~GCSaveFinishedState()
 {
 }
 
-GCSaveLoadState *TUnk7F0ACA44::Run(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCSaveFinishedState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
@@ -47,7 +47,7 @@ GCSaveLoadState *TUnk7F0ACA44::Run(TFLOAT a_fDeltaTime)
     switch (m_iChoice) {
     case 1:
         delete this;
-        return new TUnk7F0A9044();
+        return new GCCheckCardState();
     case 2:
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_Unk3:
@@ -55,7 +55,7 @@ GCSaveLoadState *TUnk7F0ACA44::Run(TFLOAT a_fDeltaTime)
         case SaveLoadSKU::MODE_Unk6:
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-            return new TUnk7F0AA8D4(0x1CF);
+            return new GCMessageState(0x1CF);
         }
         delete this;
         return TNULL;

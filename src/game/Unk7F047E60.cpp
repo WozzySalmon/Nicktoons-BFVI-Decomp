@@ -4,8 +4,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/ABaseMenuState.h"
-#include "game/TUnk7F0683D0.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGUIButton.h"
+#include "game/AGameEventManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
@@ -22,13 +22,13 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    TUnk7F0683D0 *m_pOne;   // 0x15CC
-    TUnk7F0683D0 *m_pTwo;   // 0x15D0: off while there is one controller
+    AGUIButton *m_pOne;   // 0x15CC
+    AGUIButton *m_pTwo;   // 0x15D0: off while there is one controller
     TINT m_iPlayers;        // 0x15D4
 };
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AChoosePlayersState::GetClass() const { return &ms_oClass; }
 TObject *AChoosePlayersState::CreateTObject() { return (TObject *)new AChoosePlayersState(); }

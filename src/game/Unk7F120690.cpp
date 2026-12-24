@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "game/APropCheckpoint.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 
 class APropHUBCheckpoint : public APropCheckpoint {
     TDECLARE_CLASS();
@@ -16,7 +16,7 @@ public:
     virtual TBOOL DoLevelEvent();
 };
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *APropHUBCheckpoint::GetClass() const { return &ms_oClass; }
 TObject *APropHUBCheckpoint::CreateTObject() { return (TObject *)new APropHUBCheckpoint(); }

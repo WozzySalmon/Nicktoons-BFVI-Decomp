@@ -3,27 +3,27 @@
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F067F80.h"
+#include "game/AGUIAnimatedPicture.h"
 
-TUnk7F067F80::TUnk7F067F80()
+AGUIAnimatedPicture::AGUIAnimatedPicture()
     : m_iCurrent(0), m_fDelay(1.0f), m_fTime(0.0f), m_fFixedWidth(0.0f), m_fFixedHeight(0.0f), m_bFixedSize(TFALSE)
 {
     m_oPicture.CreateBuffers(4);
     AddChildTail(&m_oPicture);
 }
 
-TUnk7F067F80::~TUnk7F067F80()
+AGUIAnimatedPicture::~AGUIAnimatedPicture()
 {
     m_oPicture.RemoveSelf();
 }
 
-void TUnk7F067F80::AddSection(T2GUITextureSection *a_pSection)
+void AGUIAnimatedPicture::AddSection(T2GUITextureSection *a_pSection)
 {
     m_oSections.Size();
     m_oSections.PushBack(a_pSection);
 }
 
-void TUnk7F067F80::Tick(TFLOAT a_fDeltaTime)
+void AGUIAnimatedPicture::Tick(TFLOAT a_fDeltaTime)
 {
     m_fTime -= a_fDeltaTime;
     if (m_fTime <= 0.0f) {
@@ -35,7 +35,7 @@ void TUnk7F067F80::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F067F80::ShowCurrentSection()
+void AGUIAnimatedPicture::ShowCurrentSection()
 {
     m_oPicture.SetMaterial(m_oSections.At(m_iCurrent)->m_pMaterial);
     TFLOAT fWidth, fHeight;
@@ -64,12 +64,12 @@ void TUnk7F067F80::ShowCurrentSection()
     SetDimensions(fWidth, fHeight);
 }
 
-void TUnk7F067F80::SetDelay(TFLOAT a_fDelay)
+void AGUIAnimatedPicture::SetDelay(TFLOAT a_fDelay)
 {
     m_fDelay = a_fDelay;
 }
 
-void TUnk7F067F80::SetFixedSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void AGUIAnimatedPicture::SetFixedSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fFixedWidth = a_fWidth;
     m_fFixedHeight = a_fHeight;

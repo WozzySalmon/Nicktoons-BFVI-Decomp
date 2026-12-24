@@ -8,21 +8,21 @@
 #include "game/SoundFunctions.h"
 #include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F06A4D8.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F0726C4.h"
+#include "game/AGUIValueList.h"
+#include "game/AGUIText.h"
+#include "game/AGUIDoubleText.h"
 #include "game/AGUIManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
-TUnk7F06A4D8::TUnk7F06A4D8(TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pStyle)
+AGUIValueList::AGUIValueList(TINT a_iNumVisible, const AGUIValueListStyle *a_pStyle)
     : m_aVisible(&lbl_80136388, a_iNumVisible, a_iNumVisible), m_aEntries(&lbl_80136388, 40, 40), m_pStyle(a_pStyle),
       m_iChosen(-1), m_pLastController(TNULL), m_bActive(TTRUE)
 {
     Init();
 }
 
-TUnk7F06A4D8::~TUnk7F06A4D8()
+AGUIValueList::~AGUIValueList()
 {
     TINT iNumEntries = m_aEntries.Size();
     m_oValues.RemoveSelf();
@@ -34,7 +34,7 @@ TUnk7F06A4D8::~TUnk7F06A4D8()
         m_aArrows[i].RemoveSelf();
 }
 
-void TUnk7F06A4D8::Init()
+void AGUIValueList::Init()
 {
     TINT iNumVisible = m_aVisible.Capacity();
     for (TINT i = 0; i < iNumVisible; i++) {
@@ -45,13 +45,13 @@ void TUnk7F06A4D8::Init()
     AddChildTail(&m_oValues);
 }
 
-void TUnk7F06A4D8::SetActive(TBOOL a_bActive)
+void AGUIValueList::SetActive(TBOOL a_bActive)
 {
     m_bActive = a_bActive;
     UpdateColours();
 }
 
-void TUnk7F06A4D8::Tick(TFLOAT a_fDeltaTime)
+void AGUIValueList::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_bActive) {
         m_oInput.Update(a_fDeltaTime);
@@ -62,7 +62,7 @@ void TUnk7F06A4D8::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F06A4D8::ChoosePrevious()
+void AGUIValueList::ChoosePrevious()
 {
     if (!m_aVisible.IsEmpty()) {
         TINT iNumVisible = m_aVisible.Size();
@@ -89,7 +89,7 @@ void TUnk7F06A4D8::ChoosePrevious()
     }
 }
 
-void TUnk7F06A4D8::ChooseNext(TBOOL a_bSound)
+void AGUIValueList::ChooseNext(TBOOL a_bSound)
 {
     if (!m_aVisible.IsEmpty()) {
         TINT iNumVisible = m_aVisible.Size();
@@ -116,7 +116,7 @@ void TUnk7F06A4D8::ChooseNext(TBOOL a_bSound)
     }
 }
 
-TBOOL TUnk7F06A4D8::IsFirst()
+TBOOL AGUIValueList::IsFirst()
 {
     if (m_iChosen == 0)
         return TTRUE;
@@ -127,7 +127,7 @@ TBOOL TUnk7F06A4D8::IsFirst()
     return TTRUE;
 }
 
-TBOOL TUnk7F06A4D8::IsLast()
+TBOOL AGUIValueList::IsLast()
 {
     TINT iNumVisible = m_aVisible.Size();
     if (iNumVisible == 1) {
@@ -145,13 +145,13 @@ TBOOL TUnk7F06A4D8::IsLast()
     return TTRUE;
 }
 
-void TUnk7F06A4D8::UpdateColours()
+void AGUIValueList::UpdateColours()
 {
     if (m_aEntries.Size() != 0) {
         TINT iNumVisible = m_aVisible.Size();
         for (TINT i = 0; i < iNumVisible; i++) {
             TINT iValue = m_aVisible.At(i);
-            TUnk7F06A4D8Entry &rEntry = m_aEntries.At(iValue);
+            AGUIValueListEntry &rEntry = m_aEntries.At(iValue);
             T2GUIElement *pElement = rEntry.m_pElement;
             if (m_bActive == TTRUE) {
                 if (!rEntry.m_bOwnColour) {
@@ -180,37 +180,37 @@ void TUnk7F06A4D8::UpdateColours()
     }
 }
 
-void TUnk7F06A4D8::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
+void AGUIValueList::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
 {
-    TUnk7F071B74 *pText = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
+    AGUIText *pText = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
     T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     pText->SetFont(pFont, pFont->GetTextWidth(a_wszText, 1.0f));
     pText->ShowText(a_wszText, TTRUE);
-    TUnk7F06A4D8Entry oEntry;
+    AGUIValueListEntry oEntry;
     oEntry.m_pElement = pText;
     oEntry.m_bOwnColour = TFALSE;
     m_aEntries.PushBack(oEntry);
     SetValueEnabled(a_bEnabled, m_aEntries.Size() - 1);
 }
 
-void TUnk7F06A4D8::AddValue(const TWCHAR *a_wszText1, const TWCHAR *a_wszText2, TBOOL a_bEnabled)
+void AGUIValueList::AddValue(const TWCHAR *a_wszText1, const TWCHAR *a_wszText2, TBOOL a_bEnabled)
 {
-    TUnk7F0726C4 *pTexts = new (g_apPoolBlocks[0]) TUnk7F0726C4();
+    AGUIDoubleText *pTexts = new (g_apPoolBlocks[0]) AGUIDoubleText();
     pTexts->SetTexts(a_wszText1, a_wszText2);
-    TUnk7F06A4D8Entry oEntry;
+    AGUIValueListEntry oEntry;
     oEntry.m_pElement = pTexts;
     oEntry.m_bOwnColour = TFALSE;
     m_aEntries.PushBack(oEntry);
     SetValueEnabled(a_bEnabled, m_aEntries.Size() - 1);
 }
 
-void TUnk7F06A4D8::SetValueEnabled(TBOOL a_bEnabled, TINT a_iValue)
+void AGUIValueList::SetValueEnabled(TBOOL a_bEnabled, TINT a_iValue)
 {
     m_aEntries.Size();
     m_aEntries.At(a_iValue).m_bEnabled = a_bEnabled;
 }
 
-void TUnk7F06A4D8::Choose(TINT a_iValue)
+void AGUIValueList::Choose(TINT a_iValue)
 {
     do {
         ChooseNext(TFALSE);

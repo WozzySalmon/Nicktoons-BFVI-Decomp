@@ -7,9 +7,9 @@
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F076BCC.h"
-#include "game/TUnk7F077878.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/APlayerHudPanel.h"
+#include "game/APlayerHud.h"
+#include "game/APlayer.h"
 #include "game/AGUIManager.h"
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
@@ -17,14 +17,14 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 // The angle of the text for a dead player.
 static TFLOAT s_fTextAngle __asm__("lbl_80136228") = g_fHalfPi * -0.3f;
 
-TUnk7F076BCC::TUnk7F076BCC()
+APlayerHudPanel::APlayerHudPanel()
     : m_iCharacter(-1), m_pPlayer(TNULL), m_iHealth(-1), m_iNumber(-1), m_bHurt(TFALSE), m_bHealthLow(TFALSE)
 {
     m_oFace.CreateBuffers(4);
     m_oBack.CreateBuffers(4);
 }
 
-TUnk7F076BCC::~TUnk7F076BCC()
+APlayerHudPanel::~APlayerHudPanel()
 {
     m_oText.RemoveSelf();
     m_oDead.RemoveSelf();
@@ -33,11 +33,11 @@ TUnk7F076BCC::~TUnk7F076BCC()
     m_oNumber.RemoveSelf();
 }
 
-void TUnk7F076BCC::Init()
+void APlayerHudPanel::Init()
 {
-    TUnk7F077878 *pDisplay = lbl_8013524C;
-    const TUnk7F077878Data *pData = pDisplay->m_pData;
-    const TUnk7F0676F4 &rScaling = pDisplay->GetFaceScaling();
+    APlayerHud *pDisplay = lbl_8013524C;
+    const APlayerHudData *pData = pDisplay->m_pData;
+    const AAnimatedValueSettings &rScaling = pDisplay->GetFaceScaling();
     m_oFace.m_oTransform.Scale(pData->m_oFaceScaling.m_fScale, pData->m_oFaceScaling.m_fScale);
     m_oFace.StartScaling(rScaling, &m_oFace);
     m_oFace.SetAnimated(TTRUE);
@@ -58,9 +58,9 @@ void TUnk7F076BCC::Init()
     m_oBack.AddChildTail(&m_oFace);
 }
 
-void TUnk7F076BCC::UpdateLayout()
+void APlayerHudPanel::UpdateLayout()
 {
-    TUnk7F077878 *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = lbl_8013524C;
     TINT iPanel = pDisplay->GetPanel(m_pPlayer);
     TINT iAnchor = pDisplay->GetPanelAnchor(iPanel);
     m_oBack.SetAnchors(iAnchor, iAnchor);
@@ -84,9 +84,9 @@ void TUnk7F076BCC::UpdateLayout()
     SetDimensions(fWidth, fHeight);
 }
 
-void TUnk7F076BCC::ShowState(TINT a_iState)
+void APlayerHudPanel::ShowState(TINT a_iState)
 {
-    TUnk7F077878 *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = lbl_8013524C;
     if (m_pPlayer->m_fInvulnerableTime <= 0.0f && !IsHealthLow())
         m_oBack.SetColour(pDisplay->GetColour(a_iState));
     if (a_iState != STATE_Dead) {
@@ -95,7 +95,7 @@ void TUnk7F076BCC::ShowState(TINT a_iState)
         T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(pDisplay->GetFacePicture(m_iCharacter, a_iState));
         TFLOAT fHalfWidth = pSection->GetWidth() * 0.5f;
         TFLOAT fHalfHeight = pSection->GetHeight() * 0.5f;
-        TUnk7F0701C0 &rFace = m_oFace;
+        AGUIPolygon &rFace = m_oFace;
         rFace.SetMaterial(pSection->m_pMaterial);
         TVector2 *pPoints = rFace.GetPoints();
         pPoints[0].Set(-fHalfWidth, -fHalfHeight);
@@ -123,7 +123,7 @@ void TUnk7F076BCC::ShowState(TINT a_iState)
     }
 }
 
-void TUnk7F076BCC::Tick(TFLOAT a_fDeltaTime)
+void APlayerHudPanel::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_pPlayer) {
         m_iCharacter = -1;
@@ -145,9 +145,9 @@ void TUnk7F076BCC::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-TINT TUnk7F076BCC::GetState()
+TINT APlayerHudPanel::GetState()
 {
-    const TUnk7F077878Data *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = lbl_8013524C->m_pData;
     TINT iHealth = m_pPlayer->m_iUnk18;
     if (iHealth >= pData->m_aiHealths[0])
         return STATE_Happy;
@@ -160,14 +160,14 @@ TINT TUnk7F076BCC::GetState()
     return STATE_Dead;
 }
 
-TINT TUnk7F076BCC::GetCharacter()
+TINT APlayerHudPanel::GetCharacter()
 {
     if (m_pPlayer && m_pPlayer->m_pPlayer)
         return m_pPlayer->m_pPlayer->GetCharacter();
     return -1;
 }
 
-void TUnk7F076BCC::UpdateHealth()
+void APlayerHudPanel::UpdateHealth()
 {
     if (m_pPlayer->m_iUnk18 != m_iHealth) {
         m_iHealth = m_pPlayer->m_iUnk18;
@@ -175,15 +175,15 @@ void TUnk7F076BCC::UpdateHealth()
         ResetFades();
     }
 
-    TUnk7F077878 *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = lbl_8013524C;
     TBOOL bHurt = m_pPlayer->m_fInvulnerableTime > 0.0f;
     if (m_bHurt != bHurt) {
         m_bHurt = bHurt;
         if (bHurt == TTRUE) {
-            pDisplay->AddFlash(&m_oBack, TUnk7F077878::FLASH_Hurt);
+            pDisplay->AddFlash(&m_oBack, APlayerHud::FLASH_Hurt);
             ResetFades();
         } else {
-            pDisplay->RemoveFlash(&m_oBack, TUnk7F077878::FLASH_Hurt);
+            pDisplay->RemoveFlash(&m_oBack, APlayerHud::FLASH_Hurt);
             ShowState(GetState());
         }
     }
@@ -192,16 +192,16 @@ void TUnk7F076BCC::UpdateHealth()
     if (m_bHealthLow != bHealthLow) {
         m_bHealthLow = bHealthLow;
         if (bHealthLow == TTRUE) {
-            pDisplay->AddFlash(&m_oBack, TUnk7F077878::FLASH_HealthLow);
+            pDisplay->AddFlash(&m_oBack, APlayerHud::FLASH_HealthLow);
             ResetFades();
         } else {
-            pDisplay->RemoveFlash(&m_oBack, TUnk7F077878::FLASH_HealthLow);
+            pDisplay->RemoveFlash(&m_oBack, APlayerHud::FLASH_HealthLow);
             ResetFades();
         }
     }
 }
 
-void TUnk7F076BCC::UpdateNumber()
+void APlayerHudPanel::UpdateNumber()
 {
     TINT iNumber = m_pPlayer->m_pPlayer->GetNumSpecials();
     if (iNumber != m_iNumber) {
@@ -210,7 +210,7 @@ void TUnk7F076BCC::UpdateNumber()
     }
 }
 
-void TUnk7F076BCC::ResetFades()
+void APlayerHudPanel::ResetFades()
 {
     m_oFace.SetAlpha(1.0f);
     m_oFace.ResetFade();
@@ -221,21 +221,21 @@ void TUnk7F076BCC::ResetFades()
     m_oNumber.ResetFades();
 }
 
-void TUnk7F076BCC::InitText()
+void APlayerHudPanel::InitText()
 {
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5D), TTRUE);
     m_oText.m_oTransform.Rotate(s_fTextAngle);
-    const TUnk7F071B74Style *pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk64;
+    const AGUITextStyle *pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk64;
     m_oText.SetStyle(pStyle);
     SetElementRGB(&m_oText, pStyle->m_afColour[0], pStyle->m_afColour[1], pStyle->m_afColour[2]);
 }
 
-void TUnk7F076BCC::SetBackPicture(const TCHAR *a_szPicture)
+void APlayerHudPanel::SetBackPicture(const TCHAR *a_szPicture)
 {
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szPicture);
     TFLOAT fHalfWidth = pSection->GetWidth() * 0.5f;
     TFLOAT fHalfHeight = pSection->GetHeight() * 0.5f;
-    TUnk7F0701C0 &rBack = m_oBack;
+    AGUIPolygon &rBack = m_oBack;
     rBack.SetMaterial(pSection->m_pMaterial);
     TVector2 *pPoints = rBack.GetPoints();
     pPoints[0].Set(-fHalfWidth, -fHalfHeight);
@@ -250,9 +250,9 @@ void TUnk7F076BCC::SetBackPicture(const TCHAR *a_szPicture)
     rBack.m_bHasDimensions = TFALSE;
 }
 
-void TUnk7F076BCC::SetHighlighted(TBOOL a_bHighlighted)
+void APlayerHudPanel::SetHighlighted(TBOOL a_bHighlighted)
 {
-    TUnk7F077878 *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = lbl_8013524C;
     if (a_bHighlighted == TTRUE)
         SetBackPicture(pDisplay->GetHighlightedPicture());
     else
@@ -260,12 +260,12 @@ void TUnk7F076BCC::SetHighlighted(TBOOL a_bHighlighted)
     m_oNumber.m_oExtra2.SetVisible(a_bHighlighted);
 }
 
-TBOOL TUnk7F076BCC::IsHealthLow()
+TBOOL APlayerHudPanel::IsHealthLow()
 {
-    const TUnk7F077878Data *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = lbl_8013524C->m_pData;
     TINT iHealth = m_pPlayer->m_iUnk18;
     return iHealth > 0 && iHealth < pData->m_aiHealths[2];
 }
 
 // A removed function; only its number is left.
-static TSTRIPPED TFLOAT TUnk7F076BCC_Stripped() { return -1.0f; }
+static TSTRIPPED TFLOAT APlayerHudPanel_Stripped() { return -1.0f; }

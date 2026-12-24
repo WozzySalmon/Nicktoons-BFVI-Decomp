@@ -2,7 +2,7 @@
 #define GAME_AAUTOSAVEWAITSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F07237C.h"
+#include "game/AGUIMessageMenu.h"
 
 // Shows a text until the autosave is done (0x298 bytes). Code in
 // game/Unk7F03CAF8.cpp.
@@ -20,7 +20,7 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TUnk7F07237C m_oText; // 0x2C
+    AGUIMessageMenu m_oText; // 0x2C
     TINT m_iOldMask; // 0x294
 };
 

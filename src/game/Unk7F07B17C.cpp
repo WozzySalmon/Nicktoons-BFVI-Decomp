@@ -1,23 +1,23 @@
-// TUnk80135254, the icons above the entities.
+// AEntityIconManager, the icons above the entities.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "game/TUnk7F07A9E0.h"
+#include "game/AEntityIcon.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80135254.h"
+#include "game/AEntityIconManager.h"
 #include "toshi/TMemory.h"
 
 
 static const TCHAR *s_aszIcons[] = { "LocationIcon", "OldHermitCrab", "LittleCrab", "Tucker", "InsectQueen" };
 
-TUnk80135254::TUnk80135254()
+AEntityIconManager::AEntityIconManager()
 {
     for (TINT i = 0; i < MAX_ICONS; i++) {
-        m_apIcons[i] = new TUnk7F07A9E0();
+        m_apIcons[i] = new AEntityIcon();
         AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_apIcons[i]);
     }
 }
 
-TUnk80135254::~TUnk80135254()
+AEntityIconManager::~AEntityIconManager()
 {
     for (TINT i = 0; i < MAX_ICONS; i++) {
         delete m_apIcons[i];
@@ -25,16 +25,16 @@ TUnk80135254::~TUnk80135254()
     }
 }
 
-void TUnk80135254::Update(TFLOAT a_fDeltaTime)
+void AEntityIconManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < MAX_ICONS; i++) {
-        TUnk7F07A9E0 *pIcon = m_apIcons[i];
+        AEntityIcon *pIcon = m_apIcons[i];
         if (pIcon->m_pOwner)
             pIcon->Update(a_fDeltaTime);
     }
 }
 
-TUnk7F07A9E0 *TUnk80135254::AddIcon(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL a_bTurns)
+AEntityIcon *AEntityIconManager::AddIcon(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL a_bTurns)
 {
     TINT iFree = -1;
     for (TINT i = 0; i < MAX_ICONS; i++) {
@@ -49,7 +49,7 @@ TUnk7F07A9E0 *TUnk80135254::AddIcon(ABaseEntity *a_pEntity, TINT a_iIcon, TBOOL 
     return m_apIcons[iFree];
 }
 
-void TUnk80135254::RemoveIcon(TUnk7F07A9E0 *a_pIcon)
+void AEntityIconManager::RemoveIcon(AEntityIcon *a_pIcon)
 {
     if (a_pIcon) {
         for (TINT i = 0; i < MAX_ICONS; i++) {

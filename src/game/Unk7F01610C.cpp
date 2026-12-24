@@ -13,7 +13,7 @@
 #include "game/ARandom.h"
 #include "game/ASoundBank.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "game/ACameraManager.h"
 #include "dolphin/dvd.h"
 #include <string.h>
@@ -922,7 +922,7 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
             pSound->m_uiFlags |= 0x40;
         }
         TINT iState = fn_7F1B7900(iStream);
-        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
+        TLoadingCallback::ms_pInstance->InvokeCallback();
         if (iState == -1) {
             pSound->m_uiFlags &= ~0x40;
             pVoice->Reset();

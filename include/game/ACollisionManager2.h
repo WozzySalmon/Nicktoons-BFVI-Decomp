@@ -9,7 +9,7 @@
 class ACollisionFunctor;
 class AEntityHashFilter;
 
-class TUnk7F07B414;
+class ACollisionHitPool;
 
 // A search for what a box touches (TUnk801958E8BoxQuery in Nicktoons
 // Unite!), 0x60 bytes.
@@ -63,7 +63,7 @@ public:
     // The first thing a ray hits, with every hit in a_pHits; the range goes
     // in and the distance out.
     ACollisionObject *CollideRay(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                              TUnk7F081930Items *a_pHits, ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter,
+                              ACollisionRayHits *a_pHits, ACollisionObject *a_pIgnore, ACollisionFunctor *a_pFilter,
                               TINT a_iUnk, TINT a_iMask, TINT a_iUnk2);
     // The first thing a ray hits; the range goes in and the distance out.
     ACollisionObject *CollideRaySolidFast(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
@@ -86,7 +86,7 @@ public:
                               ACollisionFunctor *a_pFunctor, ACollisionObject *a_pIgnore, TINT a_iMask, TINT a_iFlags,
                               TUINT a_uiGroupMask);
     // Puts what a box touches in a_pHits.
-    void CollectHits(TUnk7F07B414 *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk) ;
+    void CollectHits(ACollisionHitPool *a_pHits, const ACollisionManager2BoxQuery *a_pQuery, TINT a_iUnk) ;
     void AddObject(ACollisionObject *a_pUnk) ;
     // A debug print with its body compiled out. It can't be inlined because
     // of its `...`; OPCODE's files call the copy in this class's unit.

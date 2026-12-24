@@ -5,17 +5,17 @@
 #include "toshi/TObject.h"
 #include "game/AEndLevelWaitState.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F06FFA8.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AMenuBackground.h"
+#include "game/AGUIText.h"
+#include "game/ALoadingText.h"
+#include "game/AGameEventManager.h"
 #include "game/T2GUI.h"
 #include "game/ATerrainInterface.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");
 
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AEndLevelWaitState::GetClass() const { return &ms_oClass; }
 TObject *AEndLevelWaitState::CreateTObject() { return (TObject *)new AEndLevelWaitState(); }
@@ -26,24 +26,24 @@ TClass AEndLevelWaitState::ms_oClass("AEndLevelWaitState", &AGameState::ms_oClas
                        AEndLevelWaitState::InitialiseClass, AEndLevelWaitState::DeinitialiseClass, 0x10000,
                        sizeof(AEndLevelWaitState), 4);
 
-TUnk7F03DBF8::TUnk7F03DBF8()
+AEnterLevelAction::AEnterLevelAction()
 {
     m_bQuiet = 0;
 }
 
-void TUnk7F03DBF8::Set(const TCHAR *a_szName, TBOOL a_bQuiet)
+void AEnterLevelAction::Set(const TCHAR *a_szName, TBOOL a_bQuiet)
 {
     String8Copy(m_szName, a_szName, 0x40);
     m_bQuiet = a_bQuiet;
 }
 
-TUnk7F03DC3C::TUnk7F03DC3C()
+ALoadNextLevelAction::ALoadNextLevelAction()
 {
     m_pEvent = TNULL;
     m_bQuiet = 0;
 }
 
-void TUnk7F03DC3C::Set(TUnk7F086C1C::Event *a_pEvent, TBOOL a_bQuiet)
+void ALoadNextLevelAction::Set(AGameEventManager::Event *a_pEvent, TBOOL a_bQuiet)
 {
     m_pEvent = a_pEvent;
     m_bQuiet = a_bQuiet;
@@ -82,7 +82,7 @@ void AEndLevelWaitState::OnDeactivate()
 
 void AEndLevelWaitState::OnRemoval()
 {
-    TUnk7F086C1C *pUnk = lbl_801352C8;
+    AGameEventManager *pUnk = lbl_801352C8;
     switch (m_iAction) {
     case ACTION_EndLevel:
         pUnk->EndLevel(m_pEvent);
@@ -109,7 +109,7 @@ void AEndLevelWaitState::SetAction(TINT a_iAction)
     m_iAction = a_iAction;
 }
 
-void AEndLevelWaitState::SetEvent(TUnk7F086C1C::Event *a_pEvent)
+void AEndLevelWaitState::SetEvent(AGameEventManager::Event *a_pEvent)
 {
     m_pEvent = a_pEvent;
 }
@@ -119,7 +119,7 @@ void AEndLevelWaitState::SetLevel(const TCHAR *a_szName, TBOOL a_bQuiet)
     m_oUnk3B0.Set(a_szName, a_bQuiet);
 }
 
-void AEndLevelWaitState::SetNextLevel(TUnk7F086C1C::Event *a_pEvent, TBOOL a_bQuiet)
+void AEndLevelWaitState::SetNextLevel(AGameEventManager::Event *a_pEvent, TBOOL a_bQuiet)
 {
     m_oUnk3F4.Set(a_pEvent, a_bQuiet);
 }

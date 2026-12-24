@@ -2,7 +2,7 @@
 #define GAME_APLAYERDEATHSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F06FFA8.h"
+#include "game/ALoadingText.h"
 
 // Fades out when the players have died, and waits for the level to start again
 // (0x3B4 bytes). Code in game/Unk7F043448.cpp.
@@ -32,7 +32,7 @@ public:
     TINT m_iState;        // 0x2C
     TFLOAT m_fTime;       // 0x30: in this state
     TFLOAT m_fFadeTime;   // 0x34
-    TUnk7F06FFA8 m_oText; // 0x38: "loading"
+    ALoadingText m_oText; // 0x38: "loading"
 };
 
 #endif

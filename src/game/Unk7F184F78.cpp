@@ -1,6 +1,6 @@
 // Unit 0x7F184F78-0x7F185760: TRenderGCInterface, the GameCube renderer.
 #include <new>
-#include "game/TUnk800AD4F0.h"
+#include "game/TVideoState.h"
 #include "toshi/TObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TDList.h"
@@ -8,14 +8,14 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TModelHAL.h"
 #include "toshi/TOrderTable.h"
-#include "toshi/TUnk7F192AB8.h"
+#include "toshi/TRenderCaptureGC.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TViewport.h"
 
-class TUnk7F1869B0 {
+class TTextureFactoryHAL {
 public:
-    TUnk7F1869B0() __asm__("__12TUnk7F1869B0");
-    ~TUnk7F1869B0();
+    TTextureFactoryHAL() __asm__("__18TTextureFactoryHAL");
+    ~TTextureFactoryHAL();
 
     TUINT8 m_aUnk[0xC];
 };
@@ -59,7 +59,7 @@ TINT TRenderGCInterface::Create()
 {
     if (!TRenderInterface::Create())
         return 0;
-    m_pUnk6A4 = new TUnk7F1869B0();
+    m_pUnk6A4 = new TTextureFactoryHAL();
     return 1;
 }
 
@@ -132,7 +132,7 @@ TRenderInterface::DisplayParams *TRenderGCInterface::GetCurrentDisplayParams()
 
 TRenderCapture *TRenderGCInterface::CreateCapture()
 {
-    return new TUnk7F192AB8;
+    return new TRenderCaptureGC;
 }
 
 void TRenderGCInterface::DestroyCapture(TRenderCapture *a_pCapture)
@@ -143,7 +143,7 @@ void TRenderGCInterface::DestroyCapture(TRenderCapture *a_pCapture)
 
 TRenderContext *TRenderGCInterface::CreateRenderContext()
 {
-    return new TUnk7F2B3F60(this);
+    return new TRenderContextGC(this);
 }
 
 void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)

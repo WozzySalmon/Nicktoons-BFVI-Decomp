@@ -16,7 +16,7 @@ extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 TDEFINE_CLASS(AProjectileCrustyBoomerang, AGenericProjectile, 0x10000, 16);
 
 AProjectileCrustyBoomerang::AProjectileCrustyBoomerang()
-    : AGenericProjectile(3, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_fBest(0.0f)
+    : AGenericProjectile(3, new AProjectileSphereCollision(this, 0.279f, -0x93, 0)), m_fBest(0.0f)
 {
 }
 
@@ -118,13 +118,13 @@ void AProjectileCrustyBoomerang::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileCrustyBoomerang::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileCrustyBoomerang::OnHitWorld(AProjectileHit *a_pHit)
 {
     DamageAround(a_pHit->m_vPosition);
     Stop();
 }
 
-void AProjectileCrustyBoomerang::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileCrustyBoomerang::OnHitPlayer(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Stop();

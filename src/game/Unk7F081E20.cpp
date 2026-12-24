@@ -32,12 +32,12 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
     return a_fValue < 1.0f ? -1.0f : a_fValue;
 }
 
-void GetHitTriangle(const TUnk7F081930Item *a_pHit, const TVector4 **a_ppVertices)
+void GetHitTriangle(const ACollisionRayHit *a_pHit, const TVector4 **a_ppVertices)
 {
     a_pHit->m_pList->GetCollisionData(a_pHit->m_iMesh)->GetTriangle(a_pHit->m_iTriangle, a_ppVertices);
 }
 
-TVector4 GetHitNormal(const TUnk7F081930Item *a_pHit)
+TVector4 GetHitNormal(const ACollisionRayHit *a_pHit)
 {
     const TVector4 *apVertices[3];
     GetHitTriangle(a_pHit, apVertices);
@@ -60,7 +60,7 @@ ACollisionModelInstance::~ACollisionModelInstance()
 {
 }
 
-void ACollisionModelInstance::Create(ACollisionModelSet *a_pMeshes, TUnk7F17BC10 *a_pInstance)
+void ACollisionModelInstance::Create(ACollisionModelSet *a_pMeshes, TModelSceneObject *a_pInstance)
 {
     m_pMeshes = a_pMeshes;
     m_pInstance = a_pInstance;
@@ -71,7 +71,7 @@ TModelCollisionData *ACollisionModelInstance::GetCollisionData(TINT a_iMesh)
     return MESH(a_iMesh)->GetCollisionData();
 }
 
-TBOOL ACollisionModelInstance::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TUnk7F081930Items *a_pHits,
+TBOOL ACollisionModelInstance::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, ACollisionRayHits *a_pHits,
                                TUINT a_uiMask)
 {
     TINT iFirst = m_pMeshes->m_iFirstMesh;
@@ -157,7 +157,7 @@ TBOOL ACollisionModelInstance::CollideAABB(const TVector4 &a_rcCenter, const TVe
     return bResult;
 }
 
-void ACollisionModelInstance::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TUINT a_uiMask)
+void ACollisionModelInstance::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits, TUINT a_uiMask)
 {
     TINT iCount = m_pMeshes->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)

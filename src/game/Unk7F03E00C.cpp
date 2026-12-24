@@ -10,7 +10,7 @@
 #include "game/AInputManager2.h"
 #include "game/GameWorld.h"
 #include "game/AGameStateController.h"
-#include "game/TUnk80135248.h"
+#include "game/AMessageBox.h"
 
 class AScriptedCamera {
 public:

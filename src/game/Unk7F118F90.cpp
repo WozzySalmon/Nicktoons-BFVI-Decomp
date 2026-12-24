@@ -7,7 +7,7 @@
 #include "game/AModelInstance.h"
 #include "game/ATurretBob.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F119B44.h"
+#include "game/ABubbleStreams.h"
 #include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
@@ -34,7 +34,7 @@ const TCHAR *ATurretBob::GetModelName() { return "bobsquirt.trb"; }
 
 void ATurretBob::Create()
 {
-    m_pBubbles = new TUnk7F119B44(this, GetData()->m_fUnk04, GetData()->m_fUnk08, GetData()->m_iUnk20, GetData()->m_iUnk24);
+    m_pBubbles = new ABubbleStreams(this, GetData()->m_fUnk04, GetData()->m_fUnk08, GetData()->m_iUnk20, GetData()->m_iUnk24);
     AVisibleEntity::Create();
 }
 

@@ -16,22 +16,22 @@
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F062698.h"
-#include "game/TUnk7F0637FC.h"
+#include "game/AMenuBackground.h"
+#include "game/APickupCount.h"
+#include "game/AFindPicture.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F0694B0.h"
-#include "game/TUnk7F0697A0.h"
-#include "game/TUnk7F071B74.h"
-#include "game/TUnk7F07347C.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AButtonPromptBar.h"
+#include "game/AButtonPromptManager.h"
+#include "game/AGUIText.h"
+#include "game/AGUIFrame.h"
+#include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // The players' faces.
 static const TCHAR *s_aszFaces[] = {
@@ -91,9 +91,9 @@ void AEndLevelMenuState::OnInsertion()
 
 void AEndLevelMenuState::PlayEndLevelMusic()
 {
-    if (TUnk801350BC::ms_pSingleton->m_iUnk08 != 0x1D) {
-        TUnk801350BC::ms_pSingleton->StopAll();
-        TUnk801350BC::ms_pSingleton->QueuePlay(0x1D, 1.0f, 30.0f);
+    if (AMusicManager::ms_pSingleton->m_iUnk08 != 0x1D) {
+        AMusicManager::ms_pSingleton->StopAll();
+        AMusicManager::ms_pSingleton->QueuePlay(0x1D, 1.0f, 30.0f);
     }
 }
 
@@ -104,7 +104,7 @@ static const TINT s_aiPickups[NUM_PICKUPS] = { 4, 0, 10, 8, 2, 12, 6 };
 void AEndLevelMenuState::CreatePickups()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    m_pFrame = new (g_apPoolBlocks[0]) TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
     m_pFrame->SetAnchors(4, 4);
@@ -112,13 +112,13 @@ void AEndLevelMenuState::CreatePickups()
     m_pFrame->SetDimensions(pData->m_fUnk898, pData->m_fUnk89C);
     m_oRoot.AddChildTail(m_pFrame);
 
-    m_pTitle = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(0x51), TTRUE);
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
-    TUnk7F086C1C *pGame = lbl_801352C8;
-    m_pLevelName = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    AGameEventManager *pGame = lbl_801352C8;
+    m_pLevelName = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pLevelName->ShowText(pGame->GetLevelName(pGame->GetLevelIndex(m_strLevel)), TTRUE);
     m_pLevelName->SetAnchors(1, 1);
     m_pLevelName->SetTransform(0.0f, m_pTitle->GetHeight() + pData->m_fUnk8A0, 0.0f);
@@ -127,9 +127,9 @@ void AEndLevelMenuState::CreatePickups()
     TINT iTotal1 = 0;
     TINT iTotal2 = 0;
     m_pFace1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->GetPlayerAt(0)->m_iUnk14]), TTRUE);
+    m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_iUnk14]), TTRUE);
     m_pFace1->SetAnchors(4, 4);
-    m_pName1 = new (g_apPoolBlocks[0]) TUnk7F071B74();
+    m_pName1 = new (g_apPoolBlocks[0]) AGUIText();
     m_pName1->ShowText(T2Locale::ms_pSingleton->GetString(0x52), TTRUE);
     m_pName1->SetAnchors(7, 1);
     m_pBack1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
@@ -139,7 +139,7 @@ void AEndLevelMenuState::CreatePickups()
     m_pBack1->SetTransform(-pData->m_fUnk8B4, 0.0f, 0.0f);
     m_pBack1->AddChildTail(m_pName1);
     m_pBack1->AddChildTail(m_pFace1);
-    m_pPickups1 = new (g_apPoolBlocks[0]) TUnk7F062BD0(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
+    m_pPickups1 = new (g_apPoolBlocks[0]) APickupCountTable(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
     m_pPickups1->SetAnchors(4, 4);
     m_pPlayer1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pPlayer1->SetDimensions(pData->m_fUnk8A4, pData->m_fUnk8A8);
@@ -151,10 +151,10 @@ void AEndLevelMenuState::CreatePickups()
     m_pFrame->m_pContent->AddChildTail(m_pPlayer1);
 
     m_pFace2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1)
-        m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[TUnk8013558C::ms_pSingleton->GetPlayerAt(1)->m_iUnk14]), TTRUE);
+    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1)
+        m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_iUnk14]), TTRUE);
     m_pFace2->SetAnchors(4, 4);
-    m_pName2 = new (g_apPoolBlocks[0]) TUnk7F071B74();
+    m_pName2 = new (g_apPoolBlocks[0]) AGUIText();
     m_pName2->ShowText(T2Locale::ms_pSingleton->GetString(0x53), TTRUE);
     m_pName2->SetAnchors(7, 1);
     m_pBack2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
@@ -165,7 +165,7 @@ void AEndLevelMenuState::CreatePickups()
     m_pBack2->FlipU();
     m_pBack2->AddChildTail(m_pName2);
     m_pBack2->AddChildTail(m_pFace2);
-    m_pPickups2 = new (g_apPoolBlocks[0]) TUnk7F062BD0(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
+    m_pPickups2 = new (g_apPoolBlocks[0]) APickupCountTable(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
     m_pPickups2->SetAnchors(4, 4);
     m_pPlayer2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pPlayer2->SetDimensions(pData->m_fUnk8A4, pData->m_fUnk8A8);
@@ -174,7 +174,7 @@ void AEndLevelMenuState::CreatePickups()
     m_pPlayer2->SetColour(0);
     m_pPlayer2->AddChildTail(m_pBack2);
     m_pPlayer2->AddChildTail(m_pPickups2);
-    m_pPlayer2->SetVisible(TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1);
+    m_pPlayer2->SetVisible(APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1);
     m_pFrame->m_pContent->AddChildTail(m_pPlayer2);
 
     APickupManager *pPickups = APickupManager::ms_pSingleton;
@@ -190,14 +190,14 @@ void AEndLevelMenuState::CreatePickups()
         }
     }
 
-    m_pTotal = new (g_apPoolBlocks[0]) TUnk7F071B74();
+    m_pTotal = new (g_apPoolBlocks[0]) AGUIText();
     m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(0x54), TTRUE);
     m_pTotal->SetAnchors(6, 8);
     m_pTotal->SetTransform(pData->m_fUnk8AC, 0.0f, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal);
 
     TStringManager::String16Format(m_awTotal1, 4, TS16_LITERAL("\000%\000d\000"), TMath::Min(999, iTotal1));
-    m_pTotal1 = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTotal1 = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTotal1->ShowText(m_awTotal1, TTRUE);
     m_pTotal1->SetAlign(1);
     m_pTotal1->SetAnchors(6, 7);
@@ -205,18 +205,18 @@ void AEndLevelMenuState::CreatePickups()
     m_pFrame->m_pContent->AddChildTail(m_pTotal1);
 
     TStringManager::String16Format(m_awTotal2, 4, TS16_LITERAL("\000%\000d\000"), TMath::Min(999, iTotal2));
-    m_pTotal2 = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTotal2 = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTotal2->ShowText(m_awTotal2, TTRUE);
     m_pTotal2->SetAlign(1);
     m_pTotal2->SetAnchors(8, 7);
     m_pTotal2->SetTransform(-(pData->m_fUnk8A4 * 0.5f + pData->m_fUnk8AC), 0.0f, 0.0f);
-    m_pTotal2->SetVisible(TUnk8013558C::ms_pSingleton->m_oUnk04.Size() > 1);
+    m_pTotal2->SetVisible(APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1);
     m_pFrame->m_pContent->AddChildTail(m_pTotal2);
 
-    m_pPrompts = new (g_apPoolBlocks[0]) TUnk7F0694B0();
+    m_pPrompts = new (g_apPoolBlocks[0]) AButtonPromptBar();
     m_pPrompts->ShowPrompts(0);
     m_pPrompts->SetAnchors(7, 7);
-    m_pPrompts->SetTransform(0.0f, -TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
+    m_pPrompts->SetTransform(0.0f, -AButtonPromptManager::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
     m_oRoot.AddChildTail(m_pPrompts);
 }
 
@@ -319,7 +319,7 @@ void AEndLevelMenuState::RemovePickups()
     }
 
     {
-        TUnk7F0694B0 *p = m_pPrompts;
+        AButtonPromptBar *p = m_pPrompts;
         p->Dismiss();
         delete m_pPrompts;
     }
@@ -328,7 +328,7 @@ void AEndLevelMenuState::RemovePickups()
 void AEndLevelMenuState::CreateFinds()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    m_pFrame = new (g_apPoolBlocks[0]) TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
     m_pFrame->SetAnchors(4, 4);
@@ -336,19 +336,19 @@ void AEndLevelMenuState::CreateFinds()
     m_pFrame->SetDimensions(pData->m_fUnk898, pData->m_fUnk89C);
     m_oRoot.AddChildTail(m_pFrame);
 
-    m_pTitle = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(0x57), TTRUE);
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
-    TUnk7F086C1C *pGame = lbl_801352C8;
-    m_pLevelName = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    AGameEventManager *pGame = lbl_801352C8;
+    m_pLevelName = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pLevelName->ShowText(pGame->GetLevelName(pGame->GetLevelIndex(m_strLevel)), TTRUE);
     m_pLevelName->SetAnchors(1, 1);
     m_pLevelName->SetTransform(0.0f, m_pTitle->GetHeight() + pData->m_fUnk8A0, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pLevelName);
 
-    TUnk7F086C1C::Finds oFinds;
+    AGameEventManager::Finds oFinds;
     pGame->GetFinds(m_strLevel, oFinds);
     TINT iNumFound = 0;
     for (TINT i = 0; i < oFinds.Size(); i++) {
@@ -357,16 +357,16 @@ void AEndLevelMenuState::CreateFinds()
     }
     TINT iNumFinds = oFinds.Size();
     if (iNumFinds > 4) {
-        m_pFinds1 = new (g_apPoolBlocks[0]) TUnk7F064078(m_strLevel, TUnk7F064078::LAYOUT_Row, 0, 4, pData->m_fUnk8C4, pData->m_fUnk8C8);
+        m_pFinds1 = new (g_apPoolBlocks[0]) AFindTable(m_strLevel, AFindTable::LAYOUT_Row, 0, 4, pData->m_fUnk8C4, pData->m_fUnk8C8);
         m_pFinds1->Create();
         m_pFinds1->SetAnchors(4, 7);
-        m_pFinds2 = new (g_apPoolBlocks[0]) TUnk7F064078(m_strLevel, TUnk7F064078::LAYOUT_Row, 4, 4, pData->m_fUnk8C4, pData->m_fUnk8C8);
+        m_pFinds2 = new (g_apPoolBlocks[0]) AFindTable(m_strLevel, AFindTable::LAYOUT_Row, 4, 4, pData->m_fUnk8C4, pData->m_fUnk8C8);
         m_pFinds2->Create();
         m_pFinds2->SetAnchors(4, 1);
         m_pFrame->m_pContent->AddChildTail(m_pFinds1);
         m_pFrame->m_pContent->AddChildTail(m_pFinds2);
     } else {
-        m_pFinds1 = new (g_apPoolBlocks[0]) TUnk7F064078(m_strLevel, TUnk7F064078::LAYOUT_Row, 0, 4, pData->m_fUnk8C4, pData->m_fUnk8C8);
+        m_pFinds1 = new (g_apPoolBlocks[0]) AFindTable(m_strLevel, AFindTable::LAYOUT_Row, 0, 4, pData->m_fUnk8C4, pData->m_fUnk8C8);
         m_pFinds1->Create();
         m_pFinds1->SetAnchors(4, 4);
         m_pFrame->m_pContent->AddChildTail(m_pFinds1);
@@ -374,20 +374,20 @@ void AEndLevelMenuState::CreateFinds()
     }
 
     TStringManager::String16Format(m_awNumFound, 5, TS16_LITERAL("\000%\000d\000/\000%\000d\000"), iNumFound, iNumFinds);
-    m_pNumFound = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pNumFound = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pNumFound->ShowText(m_awNumFound, TTRUE);
     m_pNumFound->SetAnchors(7, 7);
     m_pFrame->m_pContent->AddChildTail(m_pNumFound);
-    m_pTotal = new (g_apPoolBlocks[0]) TUnk7F071B74(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pTotal = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(0x54), TTRUE);
     m_pTotal->SetAnchors(7, 7);
     m_pTotal->SetTransform(0.0f, -m_pNumFound->GetHeight(), 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal);
 
-    m_pPrompts = new (g_apPoolBlocks[0]) TUnk7F0694B0();
+    m_pPrompts = new (g_apPoolBlocks[0]) AButtonPromptBar();
     m_pPrompts->ShowPrompts(0);
     m_pPrompts->SetAnchors(7, 7);
-    m_pPrompts->SetTransform(0.0f, -TUnk7F0697A0::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
+    m_pPrompts->SetTransform(0.0f, -AButtonPromptManager::ms_pSingleton->m_pData->m_fUnk08, 0.0f);
     m_oRoot.AddChildTail(m_pPrompts);
 }
 
@@ -443,7 +443,7 @@ void AEndLevelMenuState::RemoveFinds()
 
 void AEndLevelMenuState::OnRemoval()
 {
-    TUnk801350BC::ms_pSingleton->StopAll();
+    AMusicManager::ms_pSingleton->StopAll();
 
     if (m_iState == STATE_Pickups)
         RemovePickups();
@@ -454,7 +454,7 @@ void AEndLevelMenuState::OnRemoval()
     AGUIManager::ms_pSingleton->UnloadLibrary(3);
     AGUIManager::ms_pSingleton->UnloadLibrary(4);
 
-    TUnk7F086C1C *pMgr = lbl_801352C8;
+    AGameEventManager *pMgr = lbl_801352C8;
     if (lbl_801351E8->m_oUnk04.m_iUnk8 == 2) {
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
         pMgr->DoLastEvent();

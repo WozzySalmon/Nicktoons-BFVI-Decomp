@@ -7,11 +7,11 @@
 #include "game/SaveLoadSKU.h"
 #include "game/AVibrationManager.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F06E174.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/AGUIMenuEntry.h"
+#include "game/APlayer.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 #include "toshi/TStringManager.h"
@@ -239,7 +239,7 @@ void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
     if (!bHasController) {
         pInput->SetDeviceButtonConfig(a_iLayout);
     } else {
-        TUnk7F10E30CEntry *pEntry = lbl_8013558C->FindPlayer(&oController);
+        APlayer *pEntry = lbl_8013558C->FindPlayer(&oController);
         pEntry->SetControls(a_iLayout);
     }
 }

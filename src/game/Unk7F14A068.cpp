@@ -14,7 +14,7 @@
 #include "game/APropTeleportBlocker.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F14A068.h"
+#include "game/ATeleportSearch.h"
 #include "game/ACameraManager.h"
 #include "toshi/TMath.h"
 
@@ -25,7 +25,7 @@ extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
 
 // The search that is running: only one at a time.
-static TUnk7F14A068 *s_pActiveSearch = TNULL;
+static ATeleportSearch *s_pActiveSearch = TNULL;
 static TFLOAT s_fUnusedTeleport = 40.0f;
 // The candidates tried at a time.
 static TINT s_iMaxTries = 20;
@@ -41,17 +41,17 @@ public:
     TBOOL m_bOut;     // 0xC: ignores blockers of teleports out
 };
 
-TUnk7F14A068::TUnk7F14A068()
+ATeleportSearch::ATeleportSearch()
     : m_pPlayerNode(TNULL), m_pPlayer(TNULL), m_pEntity(TNULL), m_bActive(TFALSE), m_bFound(TFALSE),
       m_vPosition(TVector4::VEC_ZERO), m_pBestNode(TNULL), m_fBestCost(g_fMaxFloat)
 {
 }
 
-TUnk7F14A068::~TUnk7F14A068()
+ATeleportSearch::~ATeleportSearch()
 {
 }
 
-void TUnk7F14A068::StartSearch(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
+void ATeleportSearch::StartSearch(const TVector4 &a_rcPosition, TINT a_iMaxNodes, TFLOAT a_fRange, APlayerEntity *a_pPlayer,
                                ABaseEntity *a_pEntity)
 {
     m_oNodes.Clear();
@@ -72,14 +72,14 @@ void TUnk7F14A068::StartSearch(const TVector4 &a_rcPosition, TINT a_iMaxNodes, T
     m_itCandidate = m_oNodes.Begin();
 }
 
-void TUnk7F14A068::EndSearch()
+void ATeleportSearch::EndSearch()
 {
     m_bActive = TFALSE;
     if (s_pActiveSearch == this)
         s_pActiveSearch = TNULL;
 }
 
-TBOOL TUnk7F14A068::UpdateSearch()
+TBOOL ATeleportSearch::UpdateSearch()
 {
     if (s_pActiveSearch == TNULL)
         s_pActiveSearch = this;
@@ -207,12 +207,12 @@ template void T2Vector<AAINodeHash::NodeRef, 500>::Clear();
 
 // Stand-ins for functions the linker removed (TSTRIPPED). Only their
 // constants, -1.0f and 0.0f, are left.
-static TSTRIPPED TFLOAT TUnk7F14A068_Stripped1()
+static TSTRIPPED TFLOAT ATeleportSearch_Stripped1()
 {
     return -1.0f;
 }
 
-static TSTRIPPED TFLOAT TUnk7F14A068_Stripped2()
+static TSTRIPPED TFLOAT ATeleportSearch_Stripped2()
 {
     return 0.0f;
 }

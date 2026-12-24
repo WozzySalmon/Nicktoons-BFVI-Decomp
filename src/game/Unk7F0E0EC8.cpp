@@ -6,7 +6,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AVolcanicGruntMissile.h"
 #include "game/AVolcanicGruntMissileBehaviour.h"
-#include "game/TUnk7F158A78.h"
+#include "game/AModelProjectile.h"
 #include "toshi/TMemory.h"
 
 TDEFINE_CLASS(AVolcanicGruntMissile, ASandGruntMissile, 0x10000, 16);

@@ -31,9 +31,9 @@ public:
     ACollisionObject *m_pUnk;
 };
 
-class TUnk7F086BAC : public ACollisionFunctor {
+class AOBBTestFunctor : public ACollisionFunctor {
 public:
-    TUnk7F086BAC(void *a_pUnk) : m_pUnk4(a_pUnk) {}
+    AOBBTestFunctor(void *a_pUnk) : m_pUnk4(a_pUnk) {}
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 
     void *m_pUnk4;
@@ -160,7 +160,7 @@ static TSTRIPPED void AOBBTests_Stripped7(TFLOAT *a_pOut)
 
 void AOBBTests::RunTests()
 {
-    TUnk7F086BAC unk(m_pUnk);
+    AOBBTestFunctor unk(m_pUnk);
     m_pUnk->m_vCenter = lbl_800CFFF0;
     TVector4 v4 = lbl_800CFFF0;
     TFLOAT fOut;
@@ -228,7 +228,7 @@ TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateT
                        AOBBTests::InitialiseClass, AOBBTests::DeinitialiseClass, 0x0,
                        sizeof(AOBBTests), 4);
 
-inline TBOOL TUnk7F086BAC::HitIgnorableObject(ACollisionObject *a_pObject)
+inline TBOOL AOBBTestFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     return a_pObject != m_pUnk4;
 }

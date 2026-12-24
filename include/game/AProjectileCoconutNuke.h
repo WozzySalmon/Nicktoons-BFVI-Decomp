@@ -14,10 +14,10 @@ public:
     virtual ~AProjectileCoconutNuke();
     virtual void Deactivate(TBOOL a_bExplode);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
 
     void Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left

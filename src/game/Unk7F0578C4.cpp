@@ -7,13 +7,13 @@
 #include "game/AFrontEndSaveStates.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ANewGameSaveMenuState::GetClass() const { return &ms_oClass; }
 TObject *ANewGameSaveMenuState::CreateTObject() { return (TObject *)new ANewGameSaveMenuState(); }
@@ -34,9 +34,9 @@ ANewGameSaveMenuState::~ANewGameSaveMenuState() {}
 // Puts the current game in the picked slot and copies the settings.
 void ANewGameSaveMenuState::CopyGameToSlot()
 {
-    TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(m_iSlot);
+    ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(m_iSlot);
     rSlot.m_iUnk0 = 1;
-    TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(TUnk7F0A7A5C));
+    TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(ASavedGame));
     m_pFile->m_pUnkC->m_oUnk420 = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
 }
 
@@ -54,10 +54,10 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             lbl_801352C8->SaveLevel(0, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, 1, 0);
         }
         // The file in memory becomes this one, but keeps its settings.
-        TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+        AGameSettings oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
         g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
         g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-        TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
+        TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, sizeof(ASavedGame));
         g_oTheApp.SetSlot(m_iSlot);
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
         pSave->StartNewGameSave();
@@ -105,7 +105,7 @@ void ANewGameSaveMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-void ANewGameSaveMenuState::SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot)
+void ANewGameSaveMenuState::SetSlot(ASaveFile *a_pFile, TINT a_iSlot)
 {
     m_pFile = a_pFile;
     m_iSlot = a_iSlot;

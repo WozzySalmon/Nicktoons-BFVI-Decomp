@@ -1,29 +1,29 @@
 // A picture that can fade and change its size.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0703CC.h"
-#include "game/TUnk7F071B74.h"
+#include "game/AGUIPicture.h"
+#include "game/AGUIText.h"
 
-TUnk7F0703CC::TUnk7F0703CC()
+AGUIPicture::AGUIPicture()
 {
     m_uiFlags168 = 0;
 }
 
-TUnk7F0703CC::~TUnk7F0703CC()
+AGUIPicture::~AGUIPicture()
 {
 }
 
-void TUnk7F0703CC::PlayFade(TBOOL a_bPlaying)
+void AGUIPicture::PlayFade(TBOOL a_bPlaying)
 {
     m_oFade.SetPlaying(a_bPlaying);
 }
 
-void TUnk7F0703CC::PlayScaling(TBOOL a_bPlaying)
+void AGUIPicture::PlayScaling(TBOOL a_bPlaying)
 {
     m_oScaling.SetPlaying(a_bPlaying);
 }
 
-void TUnk7F0703CC::SetFlag168(TUINT32 a_uiFlag, TBOOL a_bSet)
+void AGUIPicture::SetFlag168(TUINT32 a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet)
         m_uiFlags168 |= a_uiFlag;
@@ -31,23 +31,23 @@ void TUnk7F0703CC::SetFlag168(TUINT32 a_uiFlag, TBOOL a_bSet)
         m_uiFlags168 &= ~a_uiFlag;
 }
 
-void TUnk7F0703CC::Tick(TFLOAT a_fDeltaTime)
+void AGUIPicture::Tick(TFLOAT a_fDeltaTime)
 {
-    if (IsFlag168(TUnk7F071B74::FLAG170_Animated)) {
-        if (IsFlag168(TUnk7F071B74::FLAG170_Fades))
+    if (IsFlag168(AGUIText::FLAG170_Animated)) {
+        if (IsFlag168(AGUIText::FLAG170_Fades))
             m_oFade.Update(a_fDeltaTime);
-        if (IsFlag168(TUnk7F071B74::FLAG170_Scales))
+        if (IsFlag168(AGUIText::FLAG170_Scales))
             m_oScaling.Update(a_fDeltaTime);
     }
     T2GUIRectangle::Tick(a_fDeltaTime);
 }
 
-void TUnk7F0703CC::StartFade(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
+void AGUIPicture::StartFade(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oFade.Start(a_rcSettings, a_pElement);
 }
 
-void TUnk7F0703CC::StartScaling(const TUnk7F0676F4 &a_rcSettings, T2GUIElement *a_pElement)
+void AGUIPicture::StartScaling(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement)
 {
     m_oScaling.Start(a_rcSettings, a_pElement);
 }

@@ -51,7 +51,7 @@ void AConfirmSaveGameMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-void AConfirmSaveGameMenuState::SetSlot(TUnk7F0A7C60 *a_pFile, TINT a_iSlot, TBOOL a_bUsed)
+void AConfirmSaveGameMenuState::SetSlot(ASaveFile *a_pFile, TINT a_iSlot, TBOOL a_bUsed)
 {
     m_pFile = a_pFile;
     m_iSlot = a_iSlot;

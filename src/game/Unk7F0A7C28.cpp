@@ -1,4 +1,4 @@
-// Unit 0x7F0A7C28-0x7F0A8194: TUnk7F0A7C60, a save file (its slots, settings and checksum).
+// Unit 0x7F0A7C28-0x7F0A8194: ASaveFile, a save file (its slots, settings and checksum).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
@@ -11,7 +11,7 @@
 #include "game/SaveLoad.h"
 #include "game/AInputManager2.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
@@ -26,42 +26,42 @@ void SetSpeakerMode(TINT a_iValue) __asm__("SetSpeakerMode__Fi");
 
 TINT fn_800194E8() __asm__("fn_800194E8");
 
-TBOOL TUnk7F0A7C28Record::IsValid()
+TBOOL ASaveSlot::IsValid()
 {
     if (m_iUnk0 != 0)
         return m_oUnk4.IsValid();
     return TTRUE;
 }
 
-TUnk7F0A7C60::TUnk7F0A7C60()
+ASaveFile::ASaveFile()
 {
     m_uiUnk0 = 0x2474;
     m_uiUnk4 = 0x4000;
     m_pUnk8 = (TUINT8 *)TMemalign(0x20, 0x4000);
     TINT iSize = 0x434;
     TUtil::MemSet(m_pUnk8, 0, m_uiUnk4);
-    m_pUnkC = (TUnk7F0A7D38 *)(m_pUnk8 + 0x2040);
+    m_pUnkC = (ASaveFileData *)(m_pUnk8 + 0x2040);
     TUtil::MemCopy(m_pUnkC, "NT", 2);
     m_pUnkC->m_iUnk4 = iSize;
     ResetSettings();
 }
 
-TUnk7F0A7C60::~TUnk7F0A7C60()
+ASaveFile::~ASaveFile()
 {
     TFree(m_pUnk8);
 }
 
-void TUnk7F0A7D38::ResetSettings()
+void ASaveFileData::ResetSettings()
 {
     m_oUnk420.Reset();
 }
 
-void TUnk7F0A7C60::ResetSettings()
+void ASaveFile::ResetSettings()
 {
     m_pUnkC->ResetSettings();
 }
 
-void TUnk7F0A7C60::ResetHeader()
+void ASaveFile::ResetHeader()
 {
     TUtil::MemSet(m_pUnkC, 0, 0xC);
     TUtil::MemCopy(m_pUnkC, "NT", 2);
@@ -69,12 +69,12 @@ void TUnk7F0A7C60::ResetHeader()
     m_pUnkC->m_iUnk8 = 0;
 }
 
-void TUnk7F0A7C60::UpdateChecksum()
+void ASaveFile::UpdateChecksum()
 {
     m_pUnkC->m_iUnk8 = ComputeChecksum();
 }
 
-TBOOL TUnk7F0A7C60::IsValid()
+TBOOL ASaveFile::IsValid()
 {
     if (TStringManager::String8CompareNoCase(m_pUnkC->m_szMagic, "NT", 2) != 0)
         return TFALSE;
@@ -97,7 +97,7 @@ TBOOL TUnk7F0A7C60::IsValid()
 }
 
 // The file's checksum, worked out with the checksum field set to 0.
-TINT TUnk7F0A7C60::ComputeChecksum()
+TINT ASaveFile::ComputeChecksum()
 {
     TINT iOld = m_pUnkC->m_iUnk8;
     m_pUnkC->m_iUnk8 = 0;
@@ -106,12 +106,12 @@ TINT TUnk7F0A7C60::ComputeChecksum()
     return iSum;
 }
 
-void TUnk7F0A7C60::CopyFrom(TUnk7F0A7C60 *a_pSrc)
+void ASaveFile::CopyFrom(ASaveFile *a_pSrc)
 {
     TUtil::MemCopy(m_pUnk8, a_pSrc->m_pUnk8, m_uiUnk0);
 }
 
-void TUnk7F0A7F4C::Reset()
+void AGameSettings::Reset()
 {
     m_fUnk0 = 1.0f;
     m_fUnk4 = 1.0f;
@@ -126,7 +126,7 @@ void TUnk7F0A7F4C::Reset()
     m_uiUnk10 = 0;
 }
 
-void TUnk7F0A7F4C::Apply()
+void AGameSettings::Apply()
 {
     ::SetEffectsVolume(m_fUnk0);
     ::SetSpeechVolume(m_fUnk4);
@@ -144,7 +144,7 @@ void TUnk7F0A7F4C::Apply()
     lbl_801350EC->SetFoundFlags(m_uiUnk10);
 }
 
-TBOOL TUnk7F0A7F4C::IsValid()
+TBOOL AGameSettings::IsValid()
 {
     if (m_fUnk0 < 0.0f || m_fUnk0 > 1.0f)
         return TFALSE;
@@ -159,27 +159,27 @@ TBOOL TUnk7F0A7F4C::IsValid()
     return m_uiUnk10 <= 0x1F;
 }
 
-void TUnk7F0A7F4C::SetEffectsVolume(TFLOAT a_fValue)
+void AGameSettings::SetEffectsVolume(TFLOAT a_fValue)
 {
     m_fUnk0 = a_fValue;
 }
 
-void TUnk7F0A7F4C::SetSpeechVolume(TFLOAT a_fValue)
+void AGameSettings::SetSpeechVolume(TFLOAT a_fValue)
 {
     m_fUnk4 = a_fValue;
 }
 
-void TUnk7F0A7F4C::SetMusicVolume(TFLOAT a_fValue)
+void AGameSettings::SetMusicVolume(TFLOAT a_fValue)
 {
     m_fUnk8 = a_fValue;
 }
 
-void TUnk7F0A7F4C::SetSpeakerMode(TUINT8 a_uiValue)
+void AGameSettings::SetSpeakerMode(TUINT8 a_uiValue)
 {
     m_uiUnkC = a_uiValue;
 }
 
-void TUnk7F0A7F4C::SetVibration(void *a_pValue)
+void AGameSettings::SetVibration(void *a_pValue)
 {
     if (a_pValue != TNULL)
         m_uiUnkD = 1;
@@ -187,22 +187,22 @@ void TUnk7F0A7F4C::SetVibration(void *a_pValue)
         m_uiUnkD = 0;
 }
 
-void TUnk7F0A7F4C::SetButtonConfig(TUINT8 a_uiValue)
+void AGameSettings::SetButtonConfig(TUINT8 a_uiValue)
 {
     m_uiUnkE = a_uiValue;
 }
 
-void TUnk7F0A7F4C::SetSubtitles(TUINT8 a_uiValue)
+void AGameSettings::SetSubtitles(TUINT8 a_uiValue)
 {
     m_uiUnkF = a_uiValue;
 }
 
-void TUnk7F0A7F4C::SetFoundCheats(TUINT8 a_uiValue)
+void AGameSettings::SetFoundCheats(TUINT8 a_uiValue)
 {
     m_uiUnk10 = a_uiValue;
 }
 
-TUINT8 TUnk7F0A7F4C::GetSpeakerMode()
+TUINT8 AGameSettings::GetSpeakerMode()
 {
     return m_uiUnkC;
 }

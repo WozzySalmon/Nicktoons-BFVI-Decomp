@@ -3,15 +3,15 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AAutosaveWaitState.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F07237C.h"
+#include "game/AMenuBackground.h"
+#include "game/AGUIMessageMenu.h"
 #include "game/AAutosaveManager.h"
 #include "game/T2GUIElement.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 
 TClass *AAutosaveWaitState::GetClass() const { return &ms_oClass; }

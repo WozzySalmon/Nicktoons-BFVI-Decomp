@@ -7,7 +7,7 @@
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F062698.h"
+#include "game/APickupCount.h"
 #include "game/AFontManager.h"
 
 extern T2GlobalAllocator lbl_80136388;
@@ -24,11 +24,11 @@ static const TCHAR *s_aaszPickupPictures[7][2] = {
     { "Shells", "ShellsBig" },
 };
 
-TUnk7F062698::TUnk7F062698(TINT a_iType, TINT a_iCount, TINT a_iLarge)
+APickupCount::APickupCount(TINT a_iType, TINT a_iCount, TINT a_iLarge)
 {
-    m_pPicture = new (g_apPoolBlocks[0]) TUnk7F0701C0();
+    m_pPicture = new (g_apPoolBlocks[0]) AGUIPolygon();
     m_pPicture->CreateBuffers(4);
-    m_pPicture->SetFlag158(TUnk7F071B74::FLAG170_Fades, TTRUE);
+    m_pPicture->SetFlag158(AGUIText::FLAG170_Fades, TTRUE);
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(GetPickupPicture(a_iType, a_iLarge));
     m_pPicture->SetMaterial(pSection->m_pMaterial);
     TFLOAT afHalf[2] = { pSection->GetWidth() * 0.5f, pSection->GetHeight() * 0.5f };
@@ -48,7 +48,7 @@ TUnk7F062698::TUnk7F062698(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     AddChildTail(m_pPicture);
 
     TFLOAT afText[2] = { 0.0f, 0.0f };
-    m_pText = new (g_apPoolBlocks[0]) TUnk7F071B74();
+    m_pText = new (g_apPoolBlocks[0]) AGUIText();
     switch (a_iCount) {
     case COUNT_Total:
         m_strCount.Format(TS16_LITERAL("\000%\000d\000"), APickupManager::ms_pSingleton->GetCount(a_iType));
@@ -62,7 +62,7 @@ TUnk7F062698::TUnk7F062698(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     }
     m_pText->ShowText(m_strCount.GetBuffer(), TTRUE);
     m_pText->SetWidth(lbl_80135214->GetTextWidth(TS16_LITERAL("\0009\0009\0009\000"), 1.0f));
-    m_pText->SetFlag170(TUnk7F071B74::FLAG170_Fades, TTRUE);
+    m_pText->SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
     m_pText->SetAnchors(5, 5);
     m_pText->SetAlign(0);
     m_pText->GetDimensions(afText[0], afText[1]);
@@ -72,7 +72,7 @@ TUnk7F062698::TUnk7F062698(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     SetAnchors(1, 1);
 }
 
-TUnk7F062698::~TUnk7F062698()
+APickupCount::~APickupCount()
 {
     m_pPicture->RemoveSelf();
     delete m_pPicture;
@@ -105,13 +105,13 @@ TUnk7F062B04::~TUnk7F062B04()
     }
 }
 
-TUnk7F062BD0::TUnk7F062BD0(TINT a_iNumRows, TINT a_iNumColumns, TINT a_iLarge, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
-    : TUnk7F06F588(a_iNumRows, a_iNumColumns, a_fRowGap, a_fColumnGap), m_aCounts(&lbl_80136388, a_iNumRows * a_iNumColumns, 1),
+APickupCountTable::APickupCountTable(TINT a_iNumRows, TINT a_iNumColumns, TINT a_iLarge, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
+    : AGUITable(a_iNumRows, a_iNumColumns, a_fRowGap, a_fColumnGap), m_aCounts(&lbl_80136388, a_iNumRows * a_iNumColumns, 1),
       m_iLarge(a_iLarge)
 {
 }
 
-TUnk7F062BD0::~TUnk7F062BD0()
+APickupCountTable::~APickupCountTable()
 {
     for (TINT i = 0; i < m_aCounts.Size(); i++) {
         RemoveElement(m_aCounts.At(i));
@@ -120,9 +120,9 @@ TUnk7F062BD0::~TUnk7F062BD0()
     m_aCounts.Clear();
 }
 
-void TUnk7F062BD0::AddCount(TINT a_iType, TINT a_iCount)
+void APickupCountTable::AddCount(TINT a_iType, TINT a_iCount)
 {
-    TUnk7F062698 *pCount = new (g_apPoolBlocks[0]) TUnk7F062698(a_iType, a_iCount, m_iLarge);
+    APickupCount *pCount = new (g_apPoolBlocks[0]) APickupCount(a_iType, a_iCount, m_iLarge);
     m_aCounts.PushBack(pCount);
     TINT iRow = (m_aCounts.Size() - 1) / m_iNumColumns;
     TINT iNumCounts = m_aCounts.Size();

@@ -13,8 +13,8 @@ public:
 
     AProjectileOozeSpit();
 
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitPlayer(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
     virtual TINT GetHitPacket();
 };
 
@@ -33,13 +33,13 @@ void AProjectileOozeSpit::InitialiseClass() {}
 void AProjectileOozeSpit::DeinitialiseClass() {}
 
 AProjectileOozeSpit::AProjectileOozeSpit()
-    : AGenericProjectile(6, new TUnk7F15C758(this, 0.279f, -0x93, 0))
+    : AGenericProjectile(6, new AProjectileSphereCollision(this, 0.279f, -0x93, 0))
 {
 }
 
 AProjectileOozeSpit::~AProjectileOozeSpit() {}
 
-void AProjectileOozeSpit::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileOozeSpit::OnHitWorld(AProjectileHit *a_pHit)
 {
     TUINT32 uiCount;
     AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), 1.0f, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
@@ -48,7 +48,7 @@ void AProjectileOozeSpit::OnHitWorld(TUnk7F15C448Result *a_pHit)
     Deactivate(TTRUE);
 }
 
-void AProjectileOozeSpit::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileOozeSpit::OnHitPlayer(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Deactivate(TTRUE);

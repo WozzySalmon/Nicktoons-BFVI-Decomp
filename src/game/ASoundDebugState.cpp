@@ -6,7 +6,7 @@
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
 #include "game/ASoundBank.h"
-#include "game/TUnk7F013A94.h"
+#include "game/ASoundListViewer.h"
 #include "game/ASoundDebugState.h"
 #include "game/ASoundManager.h"
 #include "game/AVisibleEntity.h"
@@ -14,7 +14,7 @@
 #include "game/SoundFunctions.h"
 #include "game/T2GUIFont.h"
 #include "game/AApplication.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
 #include "toshi/TMath.h"
@@ -40,8 +40,8 @@ void fn_7F027BC0(ASoundBreakpointComponent *a_pSounds) __asm__("LoadSounds__25AS
 
 // The linker left the constructor out; its console variable's name and two
 // numbers are left (what the numbers were for is a guess).
-static const TCHAR *UnkStripped0(TUnk7F013A94 *a_pList) TSTRIPPED;
-static const TCHAR *UnkStripped0(TUnk7F013A94 *a_pList)
+static const TCHAR *UnkStripped0(ASoundListViewer *a_pList) TSTRIPPED;
+static const TCHAR *UnkStripped0(ASoundListViewer *a_pList)
 {
     a_pList->m_oList.GetTransform().SetTranslation(10.0f, 10.0f);
     return "show_sound_status";
@@ -53,7 +53,7 @@ static TFLOAT UnkStripped1()
     return 10.0f;
 }
 
-TUnk7F013A94::~TUnk7F013A94()
+ASoundListViewer::~ASoundListViewer()
 {
     m_oList.RemoveSelf();
 }
@@ -96,7 +96,7 @@ void LoadModelSounds()
     AEnemyManager::EnemyList::Iterator itEnd = pSquad->End();
 }
 
-TUnk7F013D50::TUnk7F013D50()
+ASoundTestList::ASoundTestList()
     : m_iSelected(1), m_iSound(-1), m_bPlaying(TFALSE), m_iVoice(-1), m_iOldMask(0xB)
 {
     m_fHeldTime = 0.0f;
@@ -104,16 +104,16 @@ TUnk7F013D50::TUnk7F013D50()
     CreateRows();
 }
 
-TUnk7F013D50::~TUnk7F013D50()
+ASoundTestList::~ASoundTestList()
 {
     StopSound(m_iVoice, 0.0f);
     for (TINT i = 0; i < NUM_ROWS; i++)
         m_aRows[i].m_oText.RemoveSelf();
 }
 
-void TUnk7F013D50::CreateRows()
+void ASoundTestList::CreateRows()
 {
-    TUnk801350BC::ms_pSingleton->QueueFadeOut(1.0f);
+    AMusicManager::ms_pSingleton->QueueFadeOut(1.0f);
     AInputManager2 *pInput = lbl_80135098;
     m_iOldMask = pInput->m_iUnk134;
     pInput->SetContext(0);
@@ -143,7 +143,7 @@ void TUnk7F013D50::CreateRows()
     m_oButtons.AddMapping(1, 0, -1.0f);
 }
 
-void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
+void ASoundTestList::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateColours();
     HandleInput(a_fDeltaTime);
@@ -178,7 +178,7 @@ void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F013D50::UpdateColours()
+void ASoundTestList::UpdateColours()
 {
     for (TINT i = 1; i <= ROW_TEST; i++) {
         if (i != m_iSelected)
@@ -188,7 +188,7 @@ void TUnk7F013D50::UpdateColours()
     }
 }
 
-void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
+void ASoundTestList::HandleInput(TFLOAT a_fDeltaTime)
 {
     m_oButtons.Update(a_fDeltaTime);
     if (m_oButtons.IsJustDown(2))
@@ -208,7 +208,7 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
     case ROW_TEST:
         if (m_oButtons.IsJustDown(1) && m_iSound != -1) {
             if (!m_bPlaying) {
-                TUnk7F014BB4 &rData = ASoundManager::ms_pSingleton->m_oData;
+                ASoundData &rData = ASoundManager::ms_pSingleton->m_oData;
                 m_bPlaying = TTRUE;
                 if (m_iVoice == -1) {
                     const TCHAR *szName = rData.m_pSounds->m_pSounds[m_iSound].m_szName;
@@ -217,7 +217,7 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
                     } else {
                         switch (rData.GetCategory(m_iSound)) {
                         case 2:
-                            TUnk801350BC::ms_pSingleton->QueueFadeOut(1.0f);
+                            AMusicManager::ms_pSingleton->QueueFadeOut(1.0f);
                             m_iVoice = PlayMusic(szName);
                             break;
                         case 4:
@@ -249,7 +249,7 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F013D50::LoadBank(ASoundBank *a_pBank)
+void ASoundTestList::LoadBank(ASoundBank *a_pBank)
 {
     a_pBank->LoadSounds(TNULL);
     do {
@@ -257,7 +257,7 @@ void TUnk7F013D50::LoadBank(ASoundBank *a_pBank)
     } while (a_pBank->m_iUnk00 == 1);
 }
 
-void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
+void ASoundTestList::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
 {
     TBOOL bStep = IsStepDue(a_fDeltaTime);
     AInputManager2 *pInput = lbl_80135098;
@@ -286,7 +286,7 @@ void TUnk7F013D50::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F013D50::IsStepDue(TFLOAT a_fDeltaTime)
+TBOOL ASoundTestList::IsStepDue(TFLOAT a_fDeltaTime)
 {
     m_fStepTime += a_fDeltaTime;
     if (m_fStepTime > 0.1f) {

@@ -3,9 +3,9 @@
 
 #include "game/GCSaveLoadState.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk7F07237C.h"
+#include "game/AGUIMessageMenu.h"
 
-class TUnk7F0A7C60;
+class ASaveFile;
 
 // The GameCube's save/load state (0x2D4 bytes; Nicktoons Unite! has it too):
 // it shows the save messages and runs the memory-card jobs. Its virtual
@@ -30,7 +30,7 @@ public:
         MODE_None = 10
     };
 
-    SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk);
+    SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk);
     virtual ~SaveLoadSKU();
 
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -76,11 +76,11 @@ public:
 
     TINT m_iMode;                // 0x30
     GCSaveLoadState *m_pJob;     // 0x34
-    TUnk7F07237C m_oText;        // 0x38
+    AGUIMessageMenu m_oText;        // 0x38
     TUINT8 m_aUnk2A0[0x4];       // 0x2A0
     TFLOAT m_fTextWidth;         // 0x2A4
     TFLOAT m_fTextTime;          // 0x2A8
-    TUnk7F0A7C60 *m_pSaveData;   // 0x2AC
+    ASaveFile *m_pSaveData;   // 0x2AC
     TINT m_iResult;              // 0x2B0
     TBOOL m_bUnmount;            // 0x2B4
     TINT m_iCardResult;          // 0x2B8: the memory-card library's last result

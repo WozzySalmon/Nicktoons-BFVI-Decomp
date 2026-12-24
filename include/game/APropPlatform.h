@@ -3,7 +3,7 @@
 
 #include "game/AProp.h"
 
-class TUnk7F166FE4;
+class ABounceMatComponent;
 struct AWaypointDataPath;
 struct AWaypointDataPoint;
 
@@ -128,7 +128,7 @@ public:
     Curve m_oCurve;                   // 0x1A0
     TINT m_iAnimTouch;                // 0x1E0
     TFLOAT m_fTouchTimer;             // 0x1E4
-    TUnk7F166FE4 *m_pMat;             // 0x1E8
+    ABounceMatComponent *m_pMat;             // 0x1E8
     APlatformOscillator m_oOscillator; // 0x1EC
     TFLOAT m_fDistance;               // 0x210: how far it sinks
     TFLOAT m_fAccelDown;              // 0x214

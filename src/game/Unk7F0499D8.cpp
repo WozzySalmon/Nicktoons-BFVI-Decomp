@@ -5,8 +5,8 @@
 #include "game/ACreditsMenuState.h"
 #include "game/AEndOfGameState.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
@@ -14,7 +14,7 @@
 #include "toshi/TString8.h"
 
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
 extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C");
 extern TINT lbl_801351B4 __asm__("lbl_801351B4"); // the menus' music
@@ -136,7 +136,7 @@ void ACreditsMenuState::OnRemoval()
     lbl_801351B4 = lbl_80136A78;
     HideBackgroundPicture();
     if (m_bEndOfGame == TTRUE) {
-        TUnk7F086C1C *pLevels = lbl_801352C8;
+        AGameEventManager *pLevels = lbl_801352C8;
         pLevels->SetLevelDone(TString8("A3L3"));
         pLevels->SaveLevel(12, TNULL, 0, 1);
         pLevels->SaveLevel(12, g_oTheApp.m_pUnk2C, 0, 1);

@@ -1,10 +1,10 @@
-// Unit 0x7F158A78-0x7F15909C: TUnk7F158A78, a projectile with a model.
+// Unit 0x7F158A78-0x7F15909C: AModelProjectile, a projectile with a model.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
 #include "game/AModelInstance.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F158A78.h"
+#include "game/AModelProjectile.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/AModelFactory.h"
@@ -19,8 +19,8 @@ TMatrix44 lbl_800CF5B0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.
 TMatrix44 lbl_800CF5F0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
 
-TUnk7F158A78::TUnk7F158A78(TINT a_iType, const TCHAR *a_szModel)
-    : AGenericProjectile(a_iType, new TUnk7F15C758(this, 0.279f, -0x93, 0)), m_pModel(TNULL), m_iSequence(0)
+AModelProjectile::AModelProjectile(TINT a_iType, const TCHAR *a_szModel)
+    : AGenericProjectile(a_iType, new AProjectileSphereCollision(this, 0.279f, -0x93, 0)), m_pModel(TNULL), m_iSequence(0)
 {
     if (a_szModel) {
         m_pModel = AModelFactory::ms_pSingleton->CreateInstance(a_szModel, 1);
@@ -29,7 +29,7 @@ TUnk7F158A78::TUnk7F158A78(TINT a_iType, const TCHAR *a_szModel)
     }
 }
 
-TUnk7F158A78::~TUnk7F158A78()
+AModelProjectile::~AModelProjectile()
 {
     if (m_pModel) {
         AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
@@ -37,7 +37,7 @@ TUnk7F158A78::~TUnk7F158A78()
     }
 }
 
-void TUnk7F158A78::Activate(ABaseEntity *a_pOwner)
+void AModelProjectile::Activate(ABaseEntity *a_pOwner)
 {
     AGenericProjectile::Activate(a_pOwner);
     if (m_pModel) {
@@ -48,7 +48,7 @@ void TUnk7F158A78::Activate(ABaseEntity *a_pOwner)
     UpdateModel();
 }
 
-void TUnk7F158A78::Stop()
+void AModelProjectile::Stop()
 {
     if (m_pModel) {
         m_pModel->m_pUnk48->StopAllAnims(0.0f);
@@ -57,19 +57,19 @@ void TUnk7F158A78::Stop()
     AGenericProjectile::Deactivate(TTRUE);
 }
 
-void TUnk7F158A78::SetModelVisible(TBOOL a_bVisible)
+void AModelProjectile::SetModelVisible(TBOOL a_bVisible)
 {
     if (m_pModel)
         m_pModel->SetVisible(a_bVisible);
 }
 
-void TUnk7F158A78::Tick(TFLOAT a_fDeltaTime)
+void AModelProjectile::Tick(TFLOAT a_fDeltaTime)
 {
     AGenericProjectile::Tick(a_fDeltaTime);
     UpdateModel();
 }
 
-void TUnk7F158A78::UpdateModel()
+void AModelProjectile::UpdateModel()
 {
     TMatrix44 oTransform;
     GetMatrix(oTransform);
@@ -77,19 +77,19 @@ void TUnk7F158A78::UpdateModel()
         m_pModel->SetMatrix(oTransform * lbl_800CF5F0);
 }
 
-void TUnk7F158A78::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AModelProjectile::OnHitWorld(AProjectileHit *a_pHit)
 {
     DamageAround(a_pHit->m_vPosition);
     Stop();
 }
 
-void TUnk7F158A78::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AModelProjectile::OnHitPlayer(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Stop();
 }
 
-void TUnk7F158A78::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AModelProjectile::OnHitEntity(AProjectileHit *a_pHit)
 {
     ABaseEntity *pEntity = a_pHit->m_pEntity;
     if (pEntity && pEntity->GetCollisionObject() && (pEntity->GetCollisionObject()->m_iUnk8C & m_pOwner->GetCollisionMask()))
@@ -98,7 +98,7 @@ void TUnk7F158A78::OnHitEntity(TUnk7F15C448Result *a_pHit)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F158A78_Stripped()
+static TSTRIPPED TFLOAT AModelProjectile_Stripped()
 {
     return -1.0f;
 }

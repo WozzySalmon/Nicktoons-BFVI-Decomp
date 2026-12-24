@@ -5,15 +5,15 @@
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F077878.h"
-#include "game/TUnk7F078F7C.h"
+#include "game/APlayerHud.h"
+#include "game/APlayerHudCounter.h"
 
-TUnk7F078F7C::TUnk7F078F7C()
+APlayerHudCounter::APlayerHudCounter()
     : m_iNumber(0)
 {
 }
 
-TUnk7F078F7C::~TUnk7F078F7C()
+APlayerHudCounter::~APlayerHudCounter()
 {
     for (TINT i = 0; i < NUM_PICTURES; i++)
         m_aPictures[i].RemoveSelf();
@@ -21,11 +21,11 @@ TUnk7F078F7C::~TUnk7F078F7C()
     m_oExtra2.RemoveSelf();
 }
 
-void TUnk7F078F7C::Init()
+void APlayerHudCounter::Init()
 {
-    const TUnk7F077878Data *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = lbl_8013524C->m_pData;
     Unk7F0797AC();
-    const TUnk7F0676F4 &rScaling = GetScaling();
+    const AAnimatedValueSettings &rScaling = GetScaling();
     TFLOAT fX = 0.0f;
     TFLOAT fY = 0.0f;
     TFLOAT fMaxX = 0.0f;
@@ -62,7 +62,7 @@ void TUnk7F078F7C::Init()
     SetDimensions(fMaxX, fMaxY);
 }
 
-void TUnk7F078F7C::ResetFades()
+void APlayerHudCounter::ResetFades()
 {
     for (TINT i = 0; i < NUM_PICTURES; i++)
         ResetFade(&m_aPictures[i]);
@@ -70,14 +70,14 @@ void TUnk7F078F7C::ResetFades()
     ResetFade(&m_oExtra2);
 }
 
-void TUnk7F078F7C::ResetFade(TUnk7F0701C0 *a_pPicture)
+void APlayerHudCounter::ResetFade(AGUIPolygon *a_pPicture)
 {
     a_pPicture->SetAlpha(1.0f);
     a_pPicture->ResetFade();
     a_pPicture->PlayFade(TFALSE);
 }
 
-void TUnk7F078F7C::SetNumber(TINT a_iNumber)
+void APlayerHudCounter::SetNumber(TINT a_iNumber)
 {
     for (TINT i = 0; i < NUM_PICTURES; i++) {
         if (i < a_iNumber)
@@ -93,10 +93,10 @@ void TUnk7F078F7C::SetNumber(TINT a_iNumber)
     m_iNumber = a_iNumber;
 }
 
-TUnk7F0676F4 TUnk7F078F7C::GetScaling()
+AAnimatedValueSettings APlayerHudCounter::GetScaling()
 {
-    const TUnk7F077878Data *pData = lbl_8013524C->m_pData;
-    TUnk7F0676F4 oSettings;
+    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 1;
     oSettings.m_iUnk18 = 0;
     oSettings.m_fUnk00 = pData->m_oPictureScaling.m_fUnk0C;
@@ -108,11 +108,11 @@ TUnk7F0676F4 TUnk7F078F7C::GetScaling()
     return oSettings;
 }
 
-void TUnk7F078F7C::Unk7F0797AC() {}
+void APlayerHudCounter::Unk7F0797AC() {}
 
-void TUnk7F078F7C::Mirror()
+void APlayerHudCounter::Mirror()
 {
-    const TUnk7F077878Data *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = lbl_8013524C->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     for (TINT i = 0; i < NUM_PICTURES; i++) {
@@ -136,7 +136,7 @@ void TUnk7F078F7C::Mirror()
     }
 }
 
-void TUnk7F078F7C::ShowSection(TUnk7F0701C0 *a_pPicture, T2GUITextureSection *a_pSection)
+void APlayerHudCounter::ShowSection(AGUIPolygon *a_pPicture, T2GUITextureSection *a_pSection)
 {
     TFLOAT fHalfWidth = a_pSection->GetWidth() * 0.5f;
     TFLOAT fHalfHeight = a_pSection->GetHeight() * 0.5f;

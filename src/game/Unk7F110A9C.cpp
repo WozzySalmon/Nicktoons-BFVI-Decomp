@@ -1,17 +1,17 @@
-// Unit 0x7F110A9C-0x7F110EAC: TUnk7F110A9C (include/game/TUnk7F110A9C.h).
+// Unit 0x7F110A9C-0x7F110EAC: APlayerDebugDisplay (include/game/APlayerDebugDisplay.h).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/APlayerEntity.h"
 #include "game/T2GUIFont.h"
-#include "game/TUnk7F10E30CEntry.h"
-#include "game/TUnk7F110A9C.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayer.h"
+#include "game/APlayerDebugDisplay.h"
+#include "game/APlayerManager.h"
 
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214"); // Rekord_16
 
-TUnk7F110A9C *TUnk7F110A9C::ms_pSingleton = TNULL;
+APlayerDebugDisplay *APlayerDebugDisplay::ms_pSingleton = TNULL;
 
-TUnk7F110A9C::TUnk7F110A9C()
+APlayerDebugDisplay::APlayerDebugDisplay()
 {
     for (TINT i = 0; i < NUM_LINES; i++) {
         m_aTexts[i].SetFont(lbl_80135214, 0.0f);
@@ -26,14 +26,14 @@ TUnk7F110A9C::TUnk7F110A9C()
     SetUnk50(1);
 }
 
-TUnk7F110A9C::~TUnk7F110A9C() {}
+APlayerDebugDisplay::~APlayerDebugDisplay() {}
 
-void TUnk7F110A9C::Tick(TFLOAT a_fDeltaTime)
+void APlayerDebugDisplay::Tick(TFLOAT a_fDeltaTime)
 {
     TINT iMaxHealth = APlayerEntity::ms_pData->m_iUnk04;
     TINT iController = -1;
     for (TINT i = 0; i < NUM_LINES; i++) {
-        TUnk7F10E30CEntry *pPlayer = TUnk8013558C::ms_pSingleton->GetPlayerAt(i);
+        APlayer *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(i);
         if (pPlayer) {
             TFLOAT fMaxEnergy = pPlayer->GetMaxEnergy();
             // "Player %d: Health %d/%d : Power %.1f/%.0f"
@@ -53,7 +53,7 @@ void TUnk7F110A9C::Tick(TFLOAT a_fDeltaTime)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F110A9C_Stripped()
+static TSTRIPPED TFLOAT APlayerDebugDisplay_Stripped()
 {
     return -1.0f;
 }

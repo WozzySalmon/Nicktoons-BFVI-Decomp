@@ -24,7 +24,7 @@ ALight::ALight()
 
 ALight::~ALight()
 {
-    TUnk7F144F04 *pManager = lbl_801355BC;
+    ALightManager *pManager = lbl_801355BC;
     while (!m_oList.IsEmpty()) {
         ALightNode *pNode = m_oList.PopBack();
         pManager->FreeNode(pNode);
@@ -62,7 +62,7 @@ void ALight::ProcessParams(AEntityParams *a_pBlock)
 // searches again if the light is in a visible part of the level.
 void ALight::FindEntities()
 {
-    TUnk7F144F04 *pManager = lbl_801355BC;
+    ALightManager *pManager = lbl_801355BC;
     ALightNode *pNode;
     while (!m_oList.IsEmpty()) {
         pNode = m_oList.PopBack();
@@ -74,7 +74,7 @@ void ALight::FindEntities()
     TUINT32 uiArea = ((TUnk7F0CFlags *)m_pFlags)->m_uFlags & 0xE00;
     if (uiArea == 0x800 || uiArea == 0x400) {
         TUINT32 uiCount;
-        TUnk7F0C726C oFilter;
+        AHasModelFilter oFilter;
         AEntityHashResult *pResults = lbl_80135530->Query(m_oMatrix.GetTranslation(), m_fUnk68, &uiCount, &oFilter, 1, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = pResults[i].m_pEntity;

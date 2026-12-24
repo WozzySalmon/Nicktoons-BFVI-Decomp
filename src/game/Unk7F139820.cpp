@@ -7,7 +7,7 @@
 #include "game/APropTrigger.h"
 #include "game/AEntityParams.h"
 #include "game/AWaypointData.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
 class APropPlayerTeleport : public APropTrigger {
     TDECLARE_CLASS();
@@ -24,7 +24,7 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-extern TUnk8013558C *lbl_8013558C __asm__("lbl_8013558C");
+extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 
 TClass *APropPlayerTeleport::GetClass() const { return &ms_oClass; }
@@ -57,8 +57,8 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 void APropPlayerTeleport::Trigger()
 {
     APropTrigger::Trigger();
-    TUnk7F10E30CEntry *pSlot1 = lbl_8013558C->GetPlayerAt(0);
-    TUnk7F10E30CEntry *pSlot2 = lbl_8013558C->GetPlayerAt(1);
+    APlayer *pSlot1 = lbl_8013558C->GetPlayerAt(0);
+    APlayer *pSlot2 = lbl_8013558C->GetPlayerAt(1);
     if (pSlot1) {
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {

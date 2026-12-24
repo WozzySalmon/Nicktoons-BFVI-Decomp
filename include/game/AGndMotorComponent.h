@@ -5,7 +5,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/AEntityComponent.h"
 #include "game/AMoveHelper.h"
-#include "game/TUnk7F14ADCC.h"
+#include "game/AAIClimb.h"
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
@@ -163,7 +163,7 @@ public:
     TFLOAT m_fLaunchDrag;             // 0x2B4
     TINT m_iMoveType;                 // 0x2B8
     AAIJumpTrajectory m_oJump; // 0x2C0
-    TUnk7F14ADCC m_oClimb; // 0x380
+    AAIClimb m_oClimb; // 0x380
     TFLOAT m_fMoveDeltaTime;          // 0x3C0: of the last MoveToGoal
     TINT m_iStuckCount;               // 0x3C4: -1 when it isn't stuck
     TFLOAT m_fCustomGravity;          // 0x3C8

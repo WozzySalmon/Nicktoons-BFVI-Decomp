@@ -10,7 +10,7 @@ class AGndMotorComponent;
 
 // AAIMoveProbe's collision callbacks: the base's own. Its vtable is this
 // unit's own copy (all its functions are inline or declared elsewhere).
-class TUnk800704C8 : public ACollisionFunctor {
+class AMoveProbeFunctor : public ACollisionFunctor {
 public:
     inline virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
         __asm__("PreFilterSweptAABBPoly__17ACollisionFunctorRC8TVector4PC8TVector4");
@@ -20,7 +20,7 @@ public:
 // walking (the box is swept along the ground step by step), jumping, flying
 // and climbing. What blocks the move goes to the path finding component's
 // obstruction. Code in game/Unk7F14D294.cpp.
-class AAIMoveProbe : public AEntityComponent, public TUnk800704C8 {
+class AAIMoveProbe : public AEntityComponent, public AMoveProbeFunctor {
 public:
     // 0-4 block the move.
     enum PROBERESULT {

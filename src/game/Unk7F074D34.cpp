@@ -11,8 +11,8 @@
 #include "game/GXDraw.h"
 #include "game/PoolBlocks.h"
 #include "game/A2GUIRenderer.h"
-#include "game/TUnk7F18585C.h"
-#include "game/TUnk800AD4F0.h"
+#include "game/TTextureResourceHAL.h"
+#include "game/TVideoState.h"
 #include "game/T2GUI.h"
 
 A2GUIRenderer::A2GUIRenderer()
@@ -71,12 +71,12 @@ TTexture *A2GUIRenderer::GetTexture(const TCHAR *a_szTextureName)
 
 TINT A2GUIRenderer::GetWidth(T2GUIMaterial *a_pMaterial)
 {
-    return ((TUnk7F18585C *)((A2GUIMaterial *)a_pMaterial)->m_pTextures[0])->m_auiSize98[0];
+    return ((TTextureResourceHAL *)((A2GUIMaterial *)a_pMaterial)->m_pTextures[0])->m_auiSize98[0];
 }
 
 TINT A2GUIRenderer::GetHeight(T2GUIMaterial *a_pMaterial)
 {
-    return ((TUnk7F18585C *)((A2GUIMaterial *)a_pMaterial)->m_pTextures[0])->m_auiSize98[1];
+    return ((TTextureResourceHAL *)((A2GUIMaterial *)a_pMaterial)->m_pTextures[0])->m_auiSize98[1];
 }
 
 void A2GUIRenderer::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
@@ -147,7 +147,7 @@ void A2GUIRenderer::SetMaterial(T2GUIMaterial *a_pMaterial)
     A2GUIMaterial *pMaterial = (A2GUIMaterial *)a_pMaterial;
     if (m_pMaterial != pMaterial) {
         if (pMaterial) {
-            TUnk7F18585C *pTexture = (TUnk7F18585C *)pMaterial->m_pTextures[0];
+            TTextureResourceHAL *pTexture = (TTextureResourceHAL *)pMaterial->m_pTextures[0];
             switch (pMaterial->m_eBlendMode) {
             case 0:
                 fn_8003E66C(0, 1, 0, 15);

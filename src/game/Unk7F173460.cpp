@@ -3,18 +3,18 @@
 #include <new>
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
-#include "toshi/TUnk7F173460.h"
+#include "toshi/T2GenericDynamicStack.h"
 
 extern T2GlobalAllocator lbl_80136388;
 
-TUnk7F173460::TUnk7F173460(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+T2GenericDynamicStack::T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
     : m_pAllocator(a_pAllocator), m_iItemSize(0), m_iBlockItems(0), m_iCount(0),
       m_vBlocks(&lbl_80136388, 0x40, 0x40)
 {
     Init(a_pAllocator, a_iBlockItems, a_iItemSize);
 }
 
-void TUnk7F173460::Push()
+void T2GenericDynamicStack::Push()
 {
     if (m_iCount == (m_iCount / m_iBlockItems) * m_iBlockItems) {
         void *pBlock = m_pAllocator->Malloc(m_iBlockItems * m_iItemSize);
@@ -23,7 +23,7 @@ void TUnk7F173460::Push()
     m_iCount++;
 }
 
-void TUnk7F173460::Pop()
+void T2GenericDynamicStack::Pop()
 {
     m_iCount--;
     if (m_iCount == (m_iCount / m_iBlockItems) * m_iBlockItems) {
@@ -33,7 +33,7 @@ void TUnk7F173460::Pop()
     }
 }
 
-void TUnk7F173460::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+void T2GenericDynamicStack::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
 {
     m_pAllocator = a_pAllocator;
     m_iItemSize = a_iItemSize;

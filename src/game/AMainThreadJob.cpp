@@ -118,16 +118,16 @@ void AMatLibLoaderJob::InitJob(const TCHAR *a_szFileName, TTRB *a_pTRB)
     m_pLibrary = TNULL;
 }
 
-TUnk7F005FCC::TUnk7F005FCC()
+AMatLibBlockLoaderJob::AMatLibBlockLoaderJob()
 {
     m_pTRB = TNULL;
     m_pLibrary = TNULL;
     m_pMemBlock = TNULL;
 }
 
-TUnk7F005FCC::~TUnk7F005FCC() {}
+AMatLibBlockLoaderJob::~AMatLibBlockLoaderJob() {}
 
-void TUnk7F005FCC::InitJob(const TCHAR *a_szFileName, TTRB *a_pTRB, ATextureLibrary **a_ppLibrary, TMemory::MemBlock *a_pMemBlock)
+void AMatLibBlockLoaderJob::InitJob(const TCHAR *a_szFileName, TTRB *a_pTRB, ATextureLibrary **a_ppLibrary, TMemory::MemBlock *a_pMemBlock)
 {
     m_oFileName = a_szFileName;
     m_pTRB = a_pTRB;
@@ -136,13 +136,13 @@ void TUnk7F005FCC::InitJob(const TCHAR *a_szFileName, TTRB *a_pTRB, ATextureLibr
     m_ppLibrary = a_ppLibrary;
 }
 
-void TUnk7F005FCC::BeginJob()
+void AMatLibBlockLoaderJob::BeginJob()
 {
     m_oStreamJob.Init(m_pTRB, m_oFileName.m_pBuffer);
     AAssetStreaming::ms_pSingleton->m_oFileStream.AddStream(&m_oStreamJob);
 }
 
-TBOOL TUnk7F005FCC::RunJob()
+TBOOL AMatLibBlockLoaderJob::RunJob()
 {
     TTRBStreamJob *pJob = &m_oStreamJob;
     if (pJob->m_bIsProcessed) {
@@ -159,7 +159,7 @@ TBOOL TUnk7F005FCC::RunJob()
     return TFALSE;
 }
 
-TBOOL TUnk7F005FCC::CancelJob() { return TTRUE; }
+TBOOL AMatLibBlockLoaderJob::CancelJob() { return TTRUE; }
 
 AKeyframeLibStreamJob::AKeyframeLibStreamJob() : TFileStreamJob(TNULL)
 {

@@ -4,7 +4,7 @@
 #include "toshi/TVector4.h"
 
 class ASysMaterial;
-class TUnk7F18585C;
+class TTextureResourceHAL;
 
 // A material of the particles (0x1C bytes), from the TRB, as in OpenToshi.
 class TParticleMaterial {

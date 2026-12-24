@@ -2,10 +2,10 @@
 #define GAME_GCSAVELOADSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnk7F0694B0.h"
+#include "game/AButtonPromptBar.h"
 
 class SaveLoadSKU;
-class TUnk7F06B4D4;
+class AGUIMenu;
 
 // A memory-card job (0x1354 bytes; Nicktoons Unite! has it too): it runs one
 // step of a save or load operation. SaveLoadSKU::OnUpdate calls Run until it
@@ -57,8 +57,8 @@ public:
     TINT m_iAnswer2;          // 0x38
     TINT m_iAnswer3;          // 0x3C
     TINT m_iAnswer4;          // 0x40
-    TUnk7F06B4D4 *m_pMenu;    // 0x44
-    TUnk7F0694B0 m_oPrompts;  // 0x48
+    AGUIMenu *m_pMenu;    // 0x44
+    AButtonPromptBar m_oPrompts;  // 0x48
 };
 
 #endif

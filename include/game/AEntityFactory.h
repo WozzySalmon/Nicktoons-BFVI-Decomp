@@ -2,7 +2,7 @@
 #define GAME_AENTITYFACTORY_H
 
 #include "game/AEntityTypeData.h"
-#include "game/TUnk7F0C7868.h"
+#include "game/AEntityOctree.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/TUnkSingletonBase.h"
 #include "toshi/T2DList.h"
@@ -13,7 +13,7 @@ class ABaseEntity;
 class TTRB;
 
 // How many enemies of a kind the level needs.
-class TUnk7F0C5F14Val {
+class AEnemyCount {
 public:
     void Add(TINT a_iCount) { m_iCount += a_iCount; }
     void Need(TINT a_iCount)
@@ -27,7 +27,7 @@ public:
     TINT m_iTotal; // 0x4
 };
 
-struct TUnk7F0C5F14Comparator {
+struct AEnemyKindComparator {
     static TINT Compare(TINT a, TINT b) { return a - b; }
 };
 
@@ -40,7 +40,7 @@ public:
     };
 
     typedef TStack<AEntityTypeData *, 128> Types;
-    typedef T2Map<TINT, TUnk7F0C5F14Val, TUnk7F0C5F14Comparator> EnemyCounts;
+    typedef T2Map<TINT, AEnemyCount, AEnemyKindComparator> EnemyCounts;
 
     AEntityFactory();
     ~AEntityFactory();
@@ -85,7 +85,7 @@ public:
     // 0x0 is the empty base.
     T2DList<ABaseEntity> m_oEntities; // 0x4
     Types m_oTypes;                   // 0xC
-    TUnk7F0C7868 m_oOctree;           // 0x210
+    AEntityOctree m_oOctree;           // 0x210
     EnemyCounts m_oEnemyCounts;       // 0x332A0
     TUnk7F0CFlags *m_pFlags;          // 0x332B8: the entities' flags
     TINT m_iFlagsCount;               // 0x332BC

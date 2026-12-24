@@ -1,7 +1,7 @@
 // Unit 0x7F0F8280-0x7F0FB9F4: ASavageCabbageTentacle, the tentacles of the
 // savage cabbage (a boss).
-// A copy of the table of TUnk7F0909E0 is here too.
-#pragma implementation "TUnk7F0909E0.h"
+// A copy of the table of AShadowGroundFunctor is here too.
+#pragma implementation "AShadowGroundFunctor.h"
 
 #include <new>
 #include "toshi/TTextureNames.h"
@@ -24,9 +24,9 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0909E0.h"
+#include "game/AShadowGroundFunctor.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/APlayer.h"
 #include "game/ACameraManager.h"
 #include "game/AEntityHash.h"
 
@@ -51,7 +51,7 @@ ASavageCabbageTentacle::ASavageCabbageTentacle(ASavageCabbage *a_pOwner)
     for (TINT i = 0; i < MAX_SMALL_TIPS; i++) {
         m_apSmallTips[i] = TNULL;
         m_abSmallTips[i] = TFALSE;
-        m_apSmallTipFX[i] = new TUnk7F1648D0(m_pOwner);
+        m_apSmallTipFX[i] = new AModelFXBreakpointComponent(m_pOwner);
     }
     const ASavageCabbage::TentacleSettings &rcSettings = a_pOwner->m_oTentacle;
     AStaticCVars::cvCabbageTentaclePredictionLow.m_fValue = rcSettings.m_fPredictionLow;
@@ -248,7 +248,7 @@ void ASavageCabbageTentacle::Tick(TFLOAT a_fDeltaTime)
     ABaseEntity::Tick(a_fDeltaTime);
 }
 
-void ASavageCabbageTentacle::Attack(TUnk7F10E30CEntry *a_pTarget, TFLOAT a_fDelay)
+void ASavageCabbageTentacle::Attack(APlayer *a_pTarget, TFLOAT a_fDelay)
 {
     m_pTarget = a_pTarget;
     m_fStepTime = 0.0f;
@@ -397,7 +397,7 @@ TVector4 ASavageCabbageTentacle::PredictTarget(TFLOAT a_fDeltaTime)
     // The ground under the player.
     TVector4 vTarget = pPlayer->m_vRespawnPoint;
     TVector4 vPlayer = pPlayer->GetPosition();
-    TUnk7F081930Items oHits;
+    ACollisionRayHits oHits;
     TFLOAT fDistance = 20.0f;
     ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(vPlayer + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
                                                                      &oHits, pPlayer->GetCollisionObject(), TNULL, 0, -0xB1, 0x27);
@@ -685,8 +685,8 @@ TBOOL ASavageCabbageTentacle::IsLargeTipTouched()
 void ASavageCabbageTentacle::PlaceLargeShadow(const TVector4 &a_rcPosition)
 {
     m_pLargeShadow->SetVisible(TTRUE);
-    TUnk7F0909E0 oFunctor;
-    TUnk7F081930Items oHits;
+    AShadowGroundFunctor oFunctor;
+    ACollisionRayHits oHits;
     TFLOAT fDistance = 20.0f;
     ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(a_rcPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
                                                                      &oHits, m_pCollision, &oFunctor, 0, -0xB1, 4);
@@ -712,8 +712,8 @@ void ASavageCabbageTentacle::PlaceLargeShadow(const TVector4 &a_rcPosition)
 void ASavageCabbageTentacle::PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcPosition)
 {
     m_apSmallShadows[a_iTip]->SetVisible(TTRUE);
-    TUnk7F0909E0 oFunctor;
-    TUnk7F081930Items oHits;
+    AShadowGroundFunctor oFunctor;
+    ACollisionRayHits oHits;
     TFLOAT fDistance = 20.0f;
     ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(a_rcPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance,
                                                                      &oHits, m_pCollision, &oFunctor, 0, -0xB1, 4);

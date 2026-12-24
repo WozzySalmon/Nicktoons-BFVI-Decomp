@@ -20,14 +20,14 @@ TClass AProjectileSeedPod::ms_oClass("AProjectileSeedPod", &AGenericProjectile::
                        sizeof(AProjectileSeedPod), 16);
 
 AProjectileSeedPod::AProjectileSeedPod(TINT a_iUnk)
-    : AGenericProjectile(a_iUnk, new TUnk7F15C758(this, 0.279f, -0x93, 0))
+    : AGenericProjectile(a_iUnk, new AProjectileSphereCollision(this, 0.279f, -0x93, 0))
 {
     m_fUnk2E0 = 0.0f;
 }
 
 AProjectileSeedPod::~AProjectileSeedPod() {}
 
-void AProjectileSeedPod::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileSeedPod::OnHitWorld(AProjectileHit *a_pHit)
 {
     TUINT32 uiCount;
     AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
@@ -46,18 +46,18 @@ void AProjectileSeedPod::OnHitWorld(TUnk7F15C448Result *a_pHit)
         if (fDistance > m_fRadius)
             continue;
         vDirection.NormaliseXZ();
-        TUnk7F15AC88Hit oHit(GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
+        ASimpleAttackMessage oHit(GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
         AEntityIOPacket oPacket(32, &oHit);
         pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
     Deactivate(1);
 }
 
-void AProjectileSeedPod::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileSeedPod::OnHitPlayer(AProjectileHit *a_pHit)
 {
     TVector4 vDirection = a_pHit->m_pEntity->m_oMatrix.GetTranslation() - GetPosition();
     vDirection.NormaliseXZ();
-    TUnk7F15AC88Hit oHit(GetPosition(), m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
+    ASimpleAttackMessage oHit(GetPosition(), m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
     AEntityIOPacket oPacket(32, &oHit);
     a_pHit->m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     Deactivate(1);

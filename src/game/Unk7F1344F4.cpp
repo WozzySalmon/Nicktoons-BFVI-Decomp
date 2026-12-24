@@ -6,17 +6,17 @@
 #include "game/AProp.h"
 #include "game/ASimpleVOManager.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80135248.h"
-#include "game/TUnk80135250.h"
+#include "game/AMessageBox.h"
+#include "game/AUsePromptManager.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TString16.h"
 #include "toshi/TString8.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropDecoration : public AProp {
     TDECLARE_CLASS();
@@ -44,7 +44,7 @@ public:
     static TINT ms_iEffect __asm__("lbl_801355A4");
 
     TBOOL m_bFound;          // 0x140
-    TUnk7F07A048 *m_pTarget; // 0x144
+    AUsePrompt *m_pTarget; // 0x144
 };
 
 TClass *APropDecoration::GetClass() const { return &ms_oClass; }
@@ -160,7 +160,7 @@ void APropDecoration::SetTargetable(TBOOL a_bTargetable)
 
 void APropDecoration::ShowMessage()
 {
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     TINT iKind;
     TINT iLevel = pGame->FindBonusItem(m_pUnk74->m_pBuffer, &iKind);
     if (iLevel != -1) {

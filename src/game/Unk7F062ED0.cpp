@@ -7,20 +7,20 @@
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F062698.h"
-#include "game/TUnk7F062ED0.h"
-#include "game/TUnk7F077878.h"
+#include "game/APickupCount.h"
+#include "game/ACostumeCostMessage.h"
+#include "game/APlayerHud.h"
 #include "game/AGUIManager.h"
 
 // The texts of the message; the number has none.
-extern const TINT g_aiCostumeTexts[TUnk7F062ED0::NUM_TEXTS] = { 0x178, -1, 0x179, 0x17A };
+extern const TINT g_aiCostumeTexts[ACostumeCostMessage::NUM_TEXTS] = { 0x178, -1, 0x179, 0x17A };
 
-TUnk7F062ED0::TUnk7F062ED0()
-    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374)
+ACostumeCostMessage::ACostumeCostMessage()
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374)
 {
 }
 
-TUnk7F062ED0::~TUnk7F062ED0()
+ACostumeCostMessage::~ACostumeCostMessage()
 {
     for (TINT i = 0; i < NUM_ICONS; i++)
         m_aIcons[i].RemoveSelf();
@@ -30,7 +30,7 @@ TUnk7F062ED0::~TUnk7F062ED0()
         m_aRows[i].RemoveSelf();
 }
 
-void TUnk7F062ED0::Show(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
+void ACostumeCostMessage::Show(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
 {
     SetValues(a_iCount, a_iPickup, a_iTrophy);
     AddToRow(ROW_First, &m_aTexts[0], TTRUE, 0.0f);
@@ -42,7 +42,7 @@ void TUnk7F062ED0::Show(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     UpdateLayout();
 }
 
-void TUnk7F062ED0::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
+void ACostumeCostMessage::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
 {
     for (TINT i = 0; i < NUM_TEXTS; i++) {
         if (g_aiCostumeTexts[i] != -1)
@@ -67,7 +67,7 @@ void TUnk7F062ED0::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     m_aTexts[1].SetScale(AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk884);
 }
 
-void TUnk7F062ED0::AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap)
+void ACostumeCostMessage::AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL a_bFirst, TFLOAT a_fGap)
 {
     if (a_bFirst)
         m_aRows[a_iRow].SetDimensions(0.0f, 0.0f);
@@ -82,7 +82,7 @@ void TUnk7F062ED0::AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL a_bFirs
     m_aRows[a_iRow].SetDimensions(fX + fElementWidth + a_fGap, TMath::Max(fHeight, fElementHeight));
 }
 
-void TUnk7F062ED0::UpdateLayout()
+void ACostumeCostMessage::UpdateLayout()
 {
     m_aRows[ROW_First].SetAnchors(1, 1);
     m_aRows[ROW_Second].SetAnchors(7, 7);
@@ -96,7 +96,7 @@ void TUnk7F062ED0::UpdateLayout()
         m_aRows[i].GetDimensions(afWidths[i], afHeights[i]);
     m_aRows[ROW_Both].SetDimensions(TMath::Max(afWidths[0], afWidths[1]), afHeights[0] + afHeights[1]);
 
-    const TUnk7F06B4D4Style &rStyle = AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580;
+    const AGUIMenuStyle &rStyle = AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580;
     m_aRows[ROW_Both].GetDimensions(afWidths[0], afHeights[0]);
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(afWidths[1], afHeights[1]);
     SetDimensions(afWidths[1] * AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk88C + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
@@ -104,7 +104,7 @@ void TUnk7F062ED0::UpdateLayout()
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(this);
 }
 
-void TUnk7F062ED0::SetAlpha(TFLOAT a_fAlpha)
+void ACostumeCostMessage::SetAlpha(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < NUM_ICONS; i++)
         m_aIcons[i].SetAlpha(a_fAlpha);

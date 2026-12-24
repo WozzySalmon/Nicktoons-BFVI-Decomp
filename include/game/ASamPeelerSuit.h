@@ -63,7 +63,7 @@ public:
     virtual const TCHAR *GetModelName();
     virtual void InitBlockState();
     virtual TBOOL UpdateBlockState(TFLOAT a_fDeltaTime);
-    virtual void SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk);
+    virtual void SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk);
     virtual TFLOAT GetTargetRange();
     virtual const TCHAR *GetIconSection();
     virtual const States *GetStates();

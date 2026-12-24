@@ -1,0 +1,58 @@
+#ifndef GAME_AGUIPICTURE_H
+#define GAME_AGUIPICTURE_H
+
+#include "game/AGUIFadeAnimation.h"
+#include "game/AGUIScaleAnimation.h"
+#include "game/T2GUIPolygon.h"
+#include "game/T2GUIRectangle.h"
+
+// A picture that can fade and change its size (0x16C bytes). Code in
+// game/Unk7F0703CC.cpp.
+class AGUIPicture : public T2GUIRectangle {
+public:
+    AGUIPicture();
+    virtual ~AGUIPicture();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+
+    void PlayFade(TBOOL a_bPlaying);
+    void PlayScaling(TBOOL a_bPlaying);
+    // The flags are AGUIText's.
+    void SetFlag168(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void StartFade(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement);
+    void StartScaling(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement);
+
+    TBOOL IsFlag168(TUINT8 a_uiFlag) const TSTRIPPED;
+
+    AGUIFadeAnimation m_oFade;    // 0x78
+    AGUIScaleAnimation m_oScaling; // 0xF0
+    TUINT8 m_uiFlags168;     // 0x168
+};
+
+inline TBOOL AGUIPicture::IsFlag168(TUINT8 a_uiFlag) const { return (m_uiFlags168 & a_uiFlag) != 0; }
+
+// A textured polygon that can (0x15C bytes). Code in game/Unk7F07016C.cpp.
+class AGUIPolygon : public T2GUIPolygon {
+public:
+    AGUIPolygon();
+    virtual ~AGUIPolygon();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
+
+    void PlayFade(TBOOL a_bPlaying);
+    void PlayScaling(TBOOL a_bPlaying);
+    void SetFlag158(TUINT32 a_uiFlag, TBOOL a_bSet);
+    void StartScaling(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement);
+    void SetAnimated(TBOOL a_bAnimated);
+    void ResetFade();
+    void ResetScaling();
+
+    TBOOL IsFlag158(TUINT8 a_uiFlag) const TSTRIPPED;
+
+    AGUIFadeAnimation m_oFade;    // 0x68
+    AGUIScaleAnimation m_oScaling; // 0xE0
+    TUINT8 m_uiFlags158;     // 0x158
+};
+
+inline TBOOL AGUIPolygon::IsFlag158(TUINT8 a_uiFlag) const { return (m_uiFlags158 & a_uiFlag) != 0; }
+
+#endif

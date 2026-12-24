@@ -4,7 +4,7 @@
 #include "game/APropHunting.h"
 #include "game/ARandom.h"
 #include "game/AShakerComponent.h"
-#include "game/TUnk7F013714.h"
+#include "game/ADebrisSoundData.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F13509CData.h"
 #include "toshi/TStringManager.h"
@@ -45,7 +45,7 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&szEffect, "ImpactFX");
     if (TStringManager::String8Length(szEffect) != 0)
         m_oEffect.Initialize(szEffect);
-    m_iSoundID = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
+    m_iSoundID = FindSound(ADebrisSoundData::ms_pSingleton->GetSound(szEffect));
     SetState(STATE_Idle);
 }
 

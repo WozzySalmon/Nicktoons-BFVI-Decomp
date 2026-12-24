@@ -1,19 +1,19 @@
-// Unit 0x7F168020-0x7F168098: TUnk7F168020, the ball a sand grunt throws.
+// Unit 0x7F168020-0x7F168098: ASandGruntBall, the ball a sand grunt throws.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F158A78.h"
+#include "game/AModelProjectile.h"
 
 // The ball a sand grunt throws.
-class TUnk7F168020 : public TUnk7F158A78 {
+class ASandGruntBall : public AModelProjectile {
 public:
-    TUnk7F168020();
-    virtual ~TUnk7F168020();
+    ASandGruntBall();
+    virtual ~ASandGruntBall();
 };
 
-TUnk7F168020::TUnk7F168020()
-    : TUnk7F158A78(0, "sandgrunt_ball.trb")
+ASandGruntBall::ASandGruntBall()
+    : AModelProjectile(0, "sandgrunt_ball.trb")
 {
 }
 
-TUnk7F168020::~TUnk7F168020() {}
+ASandGruntBall::~ASandGruntBall() {}

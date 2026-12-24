@@ -7,13 +7,13 @@
 #include "toshi/TStringManager.h"
 #include "game/GUICommon.h"
 #include "game/ACheatManager.h"
-#include "game/TUnk7F05E8C0.h"
+#include "game/ACheatCode.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/AGUIManager.h"
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
 
-TUnk7F05E8C0::TUnk7F05E8C0()
+ACheatCode::ACheatCode()
     : m_oDigits(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6FC),
       m_oLines(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6FC),
       m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_iNumDigits(0), m_bFound(TFALSE), m_iCheat(-1)
@@ -21,12 +21,12 @@ TUnk7F05E8C0::TUnk7F05E8C0()
     Init();
 }
 
-TUnk7F05E8C0::~TUnk7F05E8C0()
+ACheatCode::~ACheatCode()
 {
     RemoveAll();
 }
 
-void TUnk7F05E8C0::RemoveAll()
+void ACheatCode::RemoveAll()
 {
     for (TINT i = 0; i < NUM_DIGITS; i++) {
         m_oDigits.RemoveElement(&m_aDigits[i].m_oText);
@@ -38,7 +38,7 @@ void TUnk7F05E8C0::RemoveAll()
     m_oBox.RemoveSelf();
 }
 
-void TUnk7F05E8C0::Init()
+void ACheatCode::Init()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     for (TINT i = 0; i < NUM_DIGITS; i++) {
@@ -65,14 +65,14 @@ void TUnk7F05E8C0::Init()
     SetElementScale(&m_oLines, pData->m_fUnk74C);
 }
 
-void TUnk7F05E8C0::SetDigitText(TINT a_iDigit, const TWCHAR *a_wszText)
+void ACheatCode::SetDigitText(TINT a_iDigit, const TWCHAR *a_wszText)
 {
     Digit &rDigit = m_aDigits[a_iDigit];
     TStringManager::String16Copy(rDigit.m_awText, a_wszText, -1);
     rDigit.m_oText.ShowText(rDigit.m_awText, TTRUE);
 }
 
-void TUnk7F05E8C0::SetDigitsPosition(TFLOAT a_fX, TFLOAT a_fY)
+void ACheatCode::SetDigitsPosition(TFLOAT a_fX, TFLOAT a_fY)
 {
     m_oDigits.Tick(0.0f);
     TFLOAT fWidth, fHeight;
@@ -84,7 +84,7 @@ void TUnk7F05E8C0::SetDigitsPosition(TFLOAT a_fX, TFLOAT a_fY)
     m_oDigits.m_oTransform.SetTranslation(a_fX, a_fY);
 }
 
-void TUnk7F05E8C0::SetLinesPosition(TFLOAT a_fX, TFLOAT a_fY)
+void ACheatCode::SetLinesPosition(TFLOAT a_fX, TFLOAT a_fY)
 {
     m_oLines.Tick(0.0f);
     TFLOAT fWidth, fHeight;
@@ -96,7 +96,7 @@ void TUnk7F05E8C0::SetLinesPosition(TFLOAT a_fX, TFLOAT a_fY)
     m_oLines.m_oTransform.SetTranslation(a_fX, a_fY);
 }
 
-void TUnk7F05E8C0::AddDigit(TINT a_iValue)
+void ACheatCode::AddDigit(TINT a_iValue)
 {
     if (m_iNumDigits < NUM_DIGITS) {
         TString16 strDigit;
@@ -108,7 +108,7 @@ void TUnk7F05E8C0::AddDigit(TINT a_iValue)
     }
 }
 
-void TUnk7F05E8C0::RemoveDigit()
+void ACheatCode::RemoveDigit()
 {
     if (m_iNumDigits != 0) {
         SetDigitText(m_iNumDigits - 1, TS16_LITERAL("\000?\000"));
@@ -117,7 +117,7 @@ void TUnk7F05E8C0::RemoveDigit()
     }
 }
 
-void TUnk7F05E8C0::CheckCode()
+void ACheatCode::CheckCode()
 {
     if (m_iNumDigits < NUM_DIGITS) {
         m_bFound = TFALSE;
@@ -140,7 +140,7 @@ void TUnk7F05E8C0::CheckCode()
     }
 }
 
-void TUnk7F05E8C0::UpdateName()
+void ACheatCode::UpdateName()
 {
     if (!m_bFound) {
         m_oName.RemoveSelf();
@@ -148,7 +148,7 @@ void TUnk7F05E8C0::UpdateName()
     }
 }
 
-void TUnk7F05E8C0::ShowName(TINT a_iCheat)
+void ACheatCode::ShowName(TINT a_iCheat)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TINT iText = lbl_801350EC->GetText(a_iCheat);

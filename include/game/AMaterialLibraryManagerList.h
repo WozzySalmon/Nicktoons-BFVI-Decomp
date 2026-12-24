@@ -6,7 +6,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
-class TUnk7F18585C;
+class TTextureResourceHAL;
 
 // A texture in a texture file or library (0x34 bytes).
 struct TTextureDescription {
@@ -26,10 +26,10 @@ struct TTextureDescription {
 
 // A texture made from a texture file's description (Unite's TUnk7F060D94).
 // Code in game/AMaterialLibrary.cpp.
-class TUnk7F087060 {
+class ATextureData {
 public:
-    TUnk7F087060();
-    ~TUnk7F087060();
+    ATextureData();
+    ~ATextureData();
 
     // Makes the texture from a description of the file.
     TBOOL Create(void *a_pDescription);
@@ -37,18 +37,18 @@ public:
     void Destroy();
 
     TINT m_iUnk00;            // 0x0
-    TUnk7F18585C *m_pTexture; // 0x4
+    TTextureResourceHAL *m_pTexture; // 0x4
 };
 
 // A texture, by name (0x14 bytes).
 struct ATexture {
-    TUnk7F087060 m_oUnk00; // 0x0
+    ATextureData m_oUnk00; // 0x0
     TString8 m_oName;      // 0x8
 };
 
 // The textures of a file: a pointer into the array and their number.
-struct TUnk7F087270Textures {
-    TUnk7F087270Textures() : m_pData(TNULL), m_iCount(0) {}
+struct ATextureArray {
+    ATextureArray() : m_pData(TNULL), m_iCount(0) {}
 
     TINT Size() const { return m_iCount; }
 
@@ -72,7 +72,7 @@ public:
 
     TString8 m_oStr08;                // 0x8
     ATexture *m_pBlock;    // 0x14: the array with its count in front
-    TUnk7F087270Textures m_oTextures; // 0x18
+    ATextureArray m_oTextures; // 0x18
     TTRB m_oUnk20;                    // 0x20
 };
 

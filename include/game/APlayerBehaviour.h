@@ -2,7 +2,7 @@
 #define GAME_APLAYERBEHAVIOUR_H
 
 #include "game/AAIBehaviour.h"
-#include "game/TUnk7F14A068.h"
+#include "game/ATeleportSearch.h"
 
 class AAIHint;
 class AAISchedule;
@@ -77,7 +77,7 @@ public:
     TINT m_eForced;                // 0xDC: a schedule it has to start
     TVector4 m_vHintPosition;      // 0xE0
     TVector4 m_vHintFacing;        // 0xF0
-    TUnk7F14A068 m_oTeleport;      // 0x100
+    ATeleportSearch m_oTeleport;      // 0x100
     TFLOAT m_fTeleportTimer;       // 0x10E0
     TVector4 m_vFollowedPosition; // 0x10F0
     TINT m_iUnk1100;               // 0x1100

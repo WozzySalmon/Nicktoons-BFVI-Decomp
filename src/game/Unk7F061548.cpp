@@ -9,12 +9,12 @@
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F061548.h"
+#include "game/ATrophyMedals.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AGUIManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
@@ -74,7 +74,7 @@ static const DemolitionMedal s_aDemolitionMedals[] = {
     { "DemolitionVolcanic", 0x118, 0x12F, 0x14B },
 };
 
-TUnk7F061548::TUnk7F061548(TFLOAT a_fWidth, TFLOAT a_fHeight)
+ATrophyMedals::ATrophyMedals(TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_oTable(NUM_ROWS, NUM_COLUMNS, 10.0f, 15.0f), m_iColumn(0), m_iRow(0)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
@@ -102,7 +102,7 @@ TUnk7F061548::TUnk7F061548(TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_oInput.AddMapping(4, TFALSE, -1.0f);
 }
 
-TUnk7F061548::~TUnk7F061548()
+ATrophyMedals::~ATrophyMedals()
 {
     m_oText.RemoveSelf();
     m_oName.RemoveSelf();
@@ -114,7 +114,7 @@ TUnk7F061548::~TUnk7F061548()
         m_oTable.RemoveElement(&m_aDemolitionMedals[i]);
 }
 
-void TUnk7F061548::Tick(TFLOAT a_fDeltaTime)
+void ATrophyMedals::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         m_oInput.Update(a_fDeltaTime);
@@ -163,7 +163,7 @@ void TUnk7F061548::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F061548::CreateMedals()
+void ATrophyMedals::CreateMedals()
 {
     TRandom oRandom;
     oRandom.SetSeed(0x6041980);
@@ -174,7 +174,7 @@ void TUnk7F061548::CreateMedals()
         m_afAngles[i] = oRandom.GetFloatMinMax(-fMaxAngle, fMaxAngle);
 
     for (TINT i = 0; i < NUM_PICKUP_MEDALS; i++, iMedal++) {
-        TUnk7F0703CC &rMedal = m_aPickupMedals[i];
+        AGUIPicture &rMedal = m_aPickupMedals[i];
         T2GUITextureSection *pSection;
         if (APickupManager::ms_pSingleton->GetCount(s_aPickupMedals[i].m_iPickup) >= APickupData::ms_pSingleton->GetPrice(s_aPickupMedals[i].m_iPickup, 3)) {
             pSection = T2GUITextureSectionManager::GetTextureSection(s_aPickupMedals[i].m_szPicture);
@@ -194,7 +194,7 @@ void TUnk7F061548::CreateMedals()
 
     TBOOL bAll = TTRUE;
     for (TINT i = 0; i < NUM_ITEM_MEDALS; i++, iMedal++) {
-        TUnk7F0703CC &rMedal = m_aItemMedals[i];
+        AGUIPicture &rMedal = m_aItemMedals[i];
         TBOOL bWon;
         if (i == NUM_ITEM_MEDALS - 1) {
             bWon = bAll;
@@ -223,7 +223,7 @@ void TUnk7F061548::CreateMedals()
     }
 
     for (TINT i = 0; i < NUM_DEMOLITION_MEDALS; i++, iMedal++) {
-        TUnk7F0703CC &rMedal = m_aDemolitionMedals[i];
+        AGUIPicture &rMedal = m_aDemolitionMedals[i];
         T2GUITextureSection *pSection;
         if (APickupManager::ms_pSingleton->GetDemolitionCount(i) >= 6) {
             pSection = T2GUITextureSectionManager::GetTextureSection(s_aDemolitionMedals[i].m_szPicture);
@@ -243,7 +243,7 @@ void TUnk7F061548::CreateMedals()
     m_oTable.Tick(0.0f);
 }
 
-void TUnk7F061548::UpdateText()
+void ATrophyMedals::UpdateText()
 {
     TINT iMedal = m_iRow + m_iColumn * NUM_ROWS;
     if (iMedal < NUM_PICKUP_MEDALS) {
@@ -280,7 +280,7 @@ void TUnk7F061548::UpdateText()
     m_oText.SetScale(0.85f);
 }
 
-void TUnk7F061548::UpdateLook()
+void ATrophyMedals::UpdateLook()
 {
     TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
@@ -297,7 +297,7 @@ void TUnk7F061548::UpdateLook()
     m_oTable.GetElement(m_iRow, m_iColumn)->SetAlpha(1.0f);
 }
 
-void TUnk7F061548::PlayMoveSound()
+void ATrophyMedals::PlayMoveSound()
 {
     PlaySound(2, -1);
 }

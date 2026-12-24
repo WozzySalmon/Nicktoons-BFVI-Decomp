@@ -1,10 +1,10 @@
-// TUnk7F07A9E0, an icon above an entity.
+// AEntityIcon, an icon above an entity.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ARenderer.h"
-#include "game/TUnk7F07A9E0.h"
+#include "game/AEntityIcon.h"
 #include "game/AGUIManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderInterface.h"
@@ -14,7 +14,7 @@
 extern const TFLOAT lbl_80136CAC; // pi
 extern const TFLOAT lbl_80136CB0; // half pi
 
-TUnk7F07A9E0::TUnk7F07A9E0()
+AEntityIcon::AEntityIcon()
 {
     m_pOwner = TNULL;
     m_fPictureWidth = 0.0f;
@@ -28,19 +28,19 @@ TUnk7F07A9E0::TUnk7F07A9E0()
     Hide();
 }
 
-TUnk7F07A9E0::~TUnk7F07A9E0()
+AEntityIcon::~AEntityIcon()
 {
     RemoveSelf();
 }
 
-void TUnk7F07A9E0::SetOwner(ABaseEntity *a_pOwner)
+void AEntityIcon::SetOwner(ABaseEntity *a_pOwner)
 {
     if (m_pOwner == TNULL)
         m_bTurns = TTRUE;
     m_pOwner = a_pOwner;
 }
 
-void TUnk7F07A9E0::SetIcon(const TCHAR *a_szName)
+void AEntityIcon::SetIcon(const TCHAR *a_szName)
 {
     T2GUIPolygon &rPicture = m_oPicture;
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
@@ -57,7 +57,7 @@ void TUnk7F07A9E0::SetIcon(const TCHAR *a_szName)
     rPicture.m_bHasDimensions = TFALSE;
 }
 
-void TUnk7F07A9E0::UpdateShape()
+void AEntityIcon::UpdateShape()
 {
     TVector2 *pCorners = m_oPicture.m_pPoints;
     pCorners[0].Set(-m_fPictureWidth * 0.5f, -m_fPictureHeight * 0.5f);
@@ -70,7 +70,7 @@ void TUnk7F07A9E0::UpdateShape()
     }
 }
 
-void TUnk7F07A9E0::Update(TFLOAT a_fDeltaTime)
+void AEntityIcon::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner->IsFlagged(4)) {
         if ((m_pOwner->GetFlags() & 0xE00) == 0x800) {
@@ -88,7 +88,7 @@ void TUnk7F07A9E0::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F07A9E0::UpdatePosition()
+void AEntityIcon::UpdatePosition()
 {
     TVector2 vScreen;
     TVector4 vPosition = m_pOwner->GetPosition();
@@ -113,7 +113,7 @@ void TUnk7F07A9E0::UpdatePosition()
     SetTransform(fX, fY, 0.0f);
 }
 
-void TUnk7F07A9E0::Turn(TINT a_iRegion)
+void AEntityIcon::Turn(TINT a_iRegion)
 {
     static TFLOAT s_fQuarterPi = lbl_80136CB0 * 0.5f;
     TFLOAT fAngle = 0.0f;

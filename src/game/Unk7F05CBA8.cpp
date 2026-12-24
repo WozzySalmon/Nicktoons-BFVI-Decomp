@@ -3,20 +3,20 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05CF2C.h"
+#include "game/ABonusLevelRounds.h"
 #include "game/TUnk7F0665A4.h"
 #include "game/AGUIManager.h"
 
-TUnk7F05CF2C::Round::Round()
+ABonusLevelRounds::Round::Round()
     : m_fScale(1.0f), m_fGap(0.0f), m_bWon(TFALSE)
 {
 }
 
-TUnk7F05CF2C::TUnk7F05CF2C()
+ABonusLevelRounds::ABonusLevelRounds()
 {
 }
 
-TUnk7F05CF2C::~TUnk7F05CF2C()
+ABonusLevelRounds::~ABonusLevelRounds()
 {
     for (TINT i = 0; i < NUM_ROUNDS; i++) {
         m_aRounds[i].m_oPicture.RemoveSelf();
@@ -24,7 +24,7 @@ TUnk7F05CF2C::~TUnk7F05CF2C()
     }
 }
 
-void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
+void ABonusLevelRounds::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_aRounds[0].m_bWon = a_bWon1;
@@ -32,7 +32,7 @@ void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
     m_aRounds[2].m_bWon = a_bWon3;
     T2GUITextureSection *pWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk960);
     T2GUITextureSection *pNotWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk964);
-    const TUnk7F0676F4 &rAnimation = GetAnimation();
+    const AAnimatedValueSettings &rAnimation = GetAnimation();
     TFLOAT fWidth = 0.0f;
     TFLOAT fHeight = 0.0f;
     for (TINT i = 0; i < NUM_ROUNDS; i++) {
@@ -41,8 +41,8 @@ void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
             pSection = pWon;
             SetElementScale(&m_aRounds[i].m_oPicture, 0.0f);
             m_aRounds[i].m_oPicture.StartScaling(rAnimation, &m_aRounds[i].m_oPicture);
-            m_aRounds[i].m_oPicture.SetFlag168(TUnk7F071B74::FLAG170_Scales, TTRUE);
-            m_aRounds[i].m_oPicture.m_uiFlags168 |= TUnk7F071B74::FLAG170_Animated;
+            m_aRounds[i].m_oPicture.SetFlag168(AGUIText::FLAG170_Scales, TTRUE);
+            m_aRounds[i].m_oPicture.m_uiFlags168 |= AGUIText::FLAG170_Animated;
         } else {
             pSection = pNotWon;
         }
@@ -54,10 +54,10 @@ void TUnk7F05CF2C::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
     }
 }
 
-TUnk7F0676F4 TUnk7F05CF2C::GetAnimation()
+AAnimatedValueSettings ABonusLevelRounds::GetAnimation()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 1;
     oSettings.m_iUnk18 = 0;
     oSettings.m_fUnk00 = pData->m_fUnk92C;
@@ -69,7 +69,7 @@ TUnk7F0676F4 TUnk7F05CF2C::GetAnimation()
     return oSettings;
 }
 
-void TUnk7F05CF2C::Play()
+void ABonusLevelRounds::Play()
 {
     for (TINT i = 0; i < NUM_ROUNDS; i++) {
         if (m_aRounds[i].m_bWon == TTRUE)

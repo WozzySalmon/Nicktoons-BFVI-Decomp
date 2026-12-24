@@ -1,7 +1,7 @@
 // Unit 0x7F01C6B8-0x7F01F6B4: the reverb's presets
-// (include/game/TUnk7F01C5A0.h).
+// (include/game/ASoundReverb.h).
 #include <new>
-#include "game/TUnk7F01C5A0.h"
+#include "game/ASoundReverb.h"
 
 // FMOD's functions for the two auxiliary channels.
 TBOOL fn_7F1B0ED0(TINT a_iAux, TFLOAT a_fDecayTime, TFLOAT a_fReflectionsDelay, TFLOAT a_fReverbDelay,
@@ -20,7 +20,7 @@ TBOOL fn_7F1B0D88(TINT a_iAux) __asm__("fn_7F1B0D88");
 #define FSOUND_PRESET_PSX_DELAY { 7, 0.0f, 0.0f, 0, 0, 0, 4.32f, 0.0f, 0.0f, 0, 0.02f, { 0.0f, 0.0f, 0.0f }, 0, 0.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xF }
 #define FSOUND_PRESET_PSX_PIPE { 5, 0.0f, 0.0f, 0, 0, 0, 2.81f, 0.0f, 0.0f, 0, 0.014f, { 0.0f, 0.0f, 0.0f }, 0, 0.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xF }
 
-void TUnk7F01C5A0::AddPresets()
+void ASoundReverb::AddPresets()
 {
     {
         FSOUND_REVERB_PROPERTIES oProperties = FSOUND_PRESET_PSX_OFF;
@@ -64,7 +64,7 @@ void TUnk7F01C5A0::AddPresets()
     }
 }
 
-TBOOL TUnk7F01C5A0::ApplyPreset(TINT a_iOn, TINT a_iPreset)
+TBOOL ASoundReverb::ApplyPreset(TINT a_iOn, TINT a_iPreset)
 {
     TBOOL bResult = TFALSE;
     if (a_iOn == 1 && a_iPreset != PRESET_Off) {

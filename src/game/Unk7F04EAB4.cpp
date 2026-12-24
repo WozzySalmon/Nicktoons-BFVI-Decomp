@@ -12,15 +12,15 @@
 #include "game/InGameMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F0637FC.h"
-#include "game/TUnk7F0676F4.h"
-#include "game/TUnk7F0683D0.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AFindPicture.h"
+#include "game/AAnimatedValueSettings.h"
+#include "game/AGUIButton.h"
+#include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS(AInGamePauseState, ABaseMenuState, 0x10000, 4);
 
@@ -70,8 +70,8 @@ void AInGamePauseState::OnInsertion()
         static const TINT s_aiHints[10] = { 0x15B, 0x15C, 0x15D, 0x15E, 0x15F, 0x160, 0x161, 0x162, 0x163, 0x164 };
         static const TINT s_aiBonusHints[9] = { 0x165, 0x166, 0x167, 0x168, 0x169, 0x16A, 0x16B, 0x16C };
 
-        TUnk7F086C1C *pGame = lbl_801352C8;
-        TUnk7F086C1C::Finds oFinds;
+        AGameEventManager *pGame = lbl_801352C8;
+        AGameEventManager::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
         AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
@@ -184,8 +184,8 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
     } else {
         m_oLeft.T2GUIElement::SetDimensions(0.0f, 0.0f);
         m_oRight.T2GUIElement::SetDimensions(0.0f, 0.0f);
-        TUnk7F086C1C *pGame = lbl_801352C8;
-        TUnk7F086C1C::Finds oFinds;
+        AGameEventManager *pGame = lbl_801352C8;
+        AGameEventManager::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
         for (TINT i = 0; i < iNumFinds; i++) {
@@ -203,7 +203,7 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
 
 TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
+    if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
         m_oUnk1BC4.Update(a_fDeltaTime);
         m_oFade.Update(a_fDeltaTime);
     }
@@ -217,13 +217,13 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AInGamePauseState::InitQuitOption()
 {
-    if (TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
+    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
         m_bQuit = TTRUE;
 }
 
 void AInGamePauseState::InitBaseCampOption()
 {
-    TUnk7F086C1C *pUnk = lbl_801352C8;
+    AGameEventManager *pUnk = lbl_801352C8;
     m_bBaseCamp = (!pUnk->IsInBaseCamp() && pUnk->IsLevelOpen(TString8(pUnk->GetLevelFile(10)))) || pUnk->IsInBonusLevel();
 }
 
@@ -247,7 +247,7 @@ void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pPare
 void AInGamePauseState::StartFades()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oParams;
+    AAnimatedValueSettings oParams;
     oParams.m_iUnk0C = 1;
     oParams.m_fUnk00 = 1.0f;
     oParams.m_iUnk18 = 0;

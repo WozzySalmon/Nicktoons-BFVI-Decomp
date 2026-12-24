@@ -2,11 +2,11 @@
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/ASaveFile.h"
 #include "game/APickupData.h"
 #include "game/APickupManager.h"
-#include "game/TUnk7F0B070C.h"
-#include "game/TUnk80135248.h"
+#include "game/ACostumeManager.h"
+#include "game/AMessageBox.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
@@ -34,14 +34,14 @@ APickupManager::~APickupManager()
 
 void APickupManager::LoadCounts()
 {
-    TUnk7F0A7A5C *pOther = g_oTheApp.m_pUnk2C;
+    ASavedGame *pOther = g_oTheApp.m_pUnk2C;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++) {
         for (TINT j = 0; j < NUM_PLAYERS; j++)
             m_aaiCounts[i][j] = pOther->m_aaiCounts[i][j];
     }
 }
 
-void APickupManager::SaveCounts(TUnk7F0A7A5C *a_pOther)
+void APickupManager::SaveCounts(ASavedGame *a_pOther)
 {
     if (a_pOther == TNULL)
         a_pOther = g_oTheApp.m_pUnk2C;
@@ -63,13 +63,13 @@ void APickupManager::ClearLevelCounts()
 
 void APickupManager::LoadDemolitionCounts()
 {
-    TUnk7F0A7A5C *pOther = g_oTheApp.m_pUnk2C;
+    ASavedGame *pOther = g_oTheApp.m_pUnk2C;
     for (TINT i = 0; i < 4; i++) {
         m_au16Unk370[i] = pOther->m_au16UnkCC[i];
     }
 }
 
-void APickupManager::SaveDemolitionCounts(TUnk7F0A7A5C *a_pOther)
+void APickupManager::SaveDemolitionCounts(ASavedGame *a_pOther)
 {
     if (a_pOther == TNULL) {
         a_pOther = g_oTheApp.m_pUnk2C;
@@ -107,8 +107,8 @@ void APickupManager::CheckUnlock(TINT a_iType)
         return;
     TINT iLeft = lbl_801355B4->GetPrice(a_iType, 3) - GetCount(a_iType);
     if (iLeft > 0) {
-        TINT iEntry = TUnk7F0B070C::ms_pSingleton->FindByPickupType(a_iType);
-        if (iEntry != -1 && !TUnk7F0B070C::ms_pSingleton->CanBuy(iEntry))
+        TINT iEntry = ACostumeManager::ms_pSingleton->FindByPickupType(a_iType);
+        if (iEntry != -1 && !ACostumeManager::ms_pSingleton->CanBuy(iEntry))
             lbl_80135248->ShowCost(iLeft, a_iType, iEntry);
     }
 }

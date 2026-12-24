@@ -6,13 +6,13 @@
 #include "game/ABINKMoviePlayer.h"
 #include "game/GXDraw.h"
 #include "game/PoolBlocks.h"
-#include "game/TUnk7F0703CC.h"
+#include "game/AGUIPicture.h"
 #include "game/ASubtitleManager.h"
-#include "game/TUnk7F1869B0.h"
-#include "game/TUnk7F28E5DC.h"
-#include "game/TUnk800AD4F0.h"
+#include "game/TTextureFactoryHAL.h"
+#include "game/TLoadingCallback.h"
+#include "game/TVideoState.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/TFile.h"
 #include "toshi/TString8.h"
 #include "toshi/TUtil.h"
@@ -52,7 +52,7 @@ void fn_8003BCD4(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHe
 void fn_8003BD50(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
 }
 
-extern TUnk7F1869B0 *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
 
 void *BinkAlloc(TUINT a_uiSize);
 void BinkFree(void *a_pMem);
@@ -89,7 +89,7 @@ ABINKMoviePlayer::ABINKMoviePlayer()
     m_iStartFrame = -1;
     TUtil::MemSet(m_szMovieName, 0, sizeof(m_szMovieName));
     m_pMemBlock = TMemory::GetSingleton()->CreateMemBlock(0x15E000, "MoviePlayer", TNULL, 0);
-    m_pElement = new (g_apPoolBlocks[0]) TUnk7F0703CC();
+    m_pElement = new (g_apPoolBlocks[0]) AGUIPicture();
     m_pElement->Create(640.0f, 480.0f);
     m_pElement->SetColour(0xFF);
     m_pElement->SetUnk50(0x10);
@@ -232,8 +232,8 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     TCHAR szFileName[0x100];
     strcpy(m_szMovieName, a_szName);
     fn_80007FF0(szFileName, "Data/Movies/%s.bik", m_szMovieName);
-    TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-    TUnk80196104::GetSingleton()->ExitOnReset(1);
+    TLoadingCallback::ms_pInstance->InvokeCallback();
+    TResetMonitor::GetSingleton()->ExitOnReset(1);
 
     TFile *pFile = TFile::Create(TString8(szFileName, TNULL), TFILEMODE_READ);
     if (pFile) {
@@ -251,7 +251,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
 
     BinkSetIOSize(0x20000);
     m_hBink = BinkOpen(szFileName, 0x01004000);
-    TUnk80196104::GetSingleton()->ExitOnReset(0);
+    TResetMonitor::GetSingleton()->ExitOnReset(0);
 
     if (m_hBink == TNULL) {
         BinkGetError();

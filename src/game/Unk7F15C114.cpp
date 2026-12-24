@@ -14,9 +14,9 @@ public:
 
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
 
     void Reset();
 
@@ -32,7 +32,7 @@ TClass AProjectileWandaStar::ms_oClass("AProjectileWandaStar", &AGenericProjecti
                        sizeof(AProjectileWandaStar), 16);
 
 AProjectileWandaStar::AProjectileWandaStar()
-    : AGenericProjectile(8, new TUnk7F15C758(this, 0.1f, 0x140, 0))
+    : AGenericProjectile(8, new AProjectileSphereCollision(this, 0.1f, 0x140, 0))
 {
 }
 
@@ -53,18 +53,18 @@ void AProjectileWandaStar::Tick(TFLOAT a_fDeltaTime)
     AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileWandaStar::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileWandaStar::OnHitWorld(AProjectileHit *a_pHit)
 {
     Reset();
 }
 
-void AProjectileWandaStar::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectileWandaStar::OnHitEnemy(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }
 
-void AProjectileWandaStar::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectileWandaStar::OnHitEntity(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();

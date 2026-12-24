@@ -1,17 +1,17 @@
-// Unit 0x7F167CB0-0x7F167D28: TUnk7F167CB0, another ball of a sand grunt.
+// Unit 0x7F167CB0-0x7F167D28: ASandGruntBall2, another ball of a sand grunt.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "game/TUnk7F158A78.h"
+#include "game/AModelProjectile.h"
 
-class TUnk7F167CB0 : public TUnk7F158A78 {
+class ASandGruntBall2 : public AModelProjectile {
 public:
-    TUnk7F167CB0();
-    virtual ~TUnk7F167CB0();
+    ASandGruntBall2();
+    virtual ~ASandGruntBall2();
 };
 
-TUnk7F167CB0::TUnk7F167CB0()
-    : TUnk7F158A78(0x12, "sandgrunt_ball.trb")
+ASandGruntBall2::ASandGruntBall2()
+    : AModelProjectile(0x12, "sandgrunt_ball.trb")
 {
 }
 
-TUnk7F167CB0::~TUnk7F167CB0() {}
+ASandGruntBall2::~ASandGruntBall2() {}

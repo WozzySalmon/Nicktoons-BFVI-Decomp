@@ -41,7 +41,7 @@ TClass AProjectileTurretMissile::ms_oClass("AProjectileTurretMissile", &AGeneric
                        sizeof(AProjectileTurretMissile), 16);
 
 AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk)
-    : AGenericProjectile(a_iUnk, new TUnk7F15C758(this, a_fUnk, -0x93, 0)),
+    : AGenericProjectile(a_iUnk, new AProjectileSphereCollision(this, a_fUnk, -0x93, 0)),
       m_pUnk2E0(TNULL),
       m_iUnk2E4(-1)
 {
@@ -105,24 +105,24 @@ void AProjectileTurretMissile::UpdateModel()
     }
 }
 
-void AProjectileTurretMissile::OnHitWorld(TUnk7F15C448Result *a_pUnk)
+void AProjectileTurretMissile::OnHitWorld(AProjectileHit *a_pUnk)
 {
     Disappear();
 }
 
-void AProjectileTurretMissile::OnHitPlayer(TUnk7F15C448Result *a_pUnk)
-{
-    HitEntity(a_pUnk);
-    Disappear();
-}
-
-void AProjectileTurretMissile::OnHitEnemy(TUnk7F15C448Result *a_pUnk)
+void AProjectileTurretMissile::OnHitPlayer(AProjectileHit *a_pUnk)
 {
     HitEntity(a_pUnk);
     Disappear();
 }
 
-void AProjectileTurretMissile::OnHitEntity(TUnk7F15C448Result *a_pUnk)
+void AProjectileTurretMissile::OnHitEnemy(AProjectileHit *a_pUnk)
+{
+    HitEntity(a_pUnk);
+    Disappear();
+}
+
+void AProjectileTurretMissile::OnHitEntity(AProjectileHit *a_pUnk)
 {
     HitEntity(a_pUnk);
     Disappear();

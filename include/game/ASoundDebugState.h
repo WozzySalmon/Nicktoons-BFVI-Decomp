@@ -10,7 +10,7 @@ class ASoundBank;
 // The sound test's list (0x4BEC bytes): the memory that is left, a row for
 // each sound bank (a button loads or unloads it), the number of a sound and
 // a row that plays it.
-class TUnk7F013D50 : public T2GUIElement {
+class ASoundTestList : public T2GUIElement {
 public:
     enum {
         ROW_MEMORY = 0,
@@ -26,8 +26,8 @@ public:
         TWCHAR m_wszBuffer[120]; // 0x7C
     };
 
-    TUnk7F013D50() ;
-    virtual ~TUnk7F013D50();
+    ASoundTestList() ;
+    virtual ~ASoundTestList();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
     void CreateRows();
@@ -52,7 +52,7 @@ public:
     TFLOAT m_fStepTime;      // 0x4BE8: the time since the last step
 };
 
-inline TINT TUnk7F013D50::GetOldMask() const { return m_iOldMask; }
+inline TINT ASoundTestList::GetOldMask() const { return m_iOldMask; }
 
 // The sound test (0x4C3C bytes).
 class ASoundDebugState : public AGameState {
@@ -67,7 +67,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
 
-    TUnk7F013D50 m_oList;    // 0x2C
+    ASoundTestList m_oList;    // 0x2C
     AInputHelper m_oButtons; // 0x4C18
     TINT m_iOldMask;         // 0x4C38
 };

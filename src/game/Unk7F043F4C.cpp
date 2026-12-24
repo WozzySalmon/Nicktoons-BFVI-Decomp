@@ -4,13 +4,13 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "game/AGameState.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F06FFA8.h"
+#include "game/AMenuBackground.h"
+#include "game/ALoadingText.h"
 #include "game/T2GUI.h"
 #include "game/ATerrainInterface.h"
 #include "game/ATerrainLoadingStallState.h"
 
-extern TUnk7F05023C *lbl_801351E8 __asm__("lbl_801351E8");
+extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *ATerrainLoadingStallState::GetClass() const { return &ms_oClass; }
 TObject *ATerrainLoadingStallState::CreateTObject() { return (TObject *)new ATerrainLoadingStallState(); }

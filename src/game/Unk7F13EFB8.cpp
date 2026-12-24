@@ -7,7 +7,7 @@
 #include "game/AFXCompositionInstance.h"
 #include "game/TUnk7F0CFlags.h"
 #include "game/APickupData.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/ABonusGame.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
@@ -128,7 +128,7 @@ void APickupBonusLevelTime::SetVisible(TBOOL a_bValue)
 void APickupBonusLevelTime::OnCollected()
 {
     APickupSolid::OnCollected();
-    TUnk7F0AF39C::ms_pSingleton->AddTime(m_fTimeChange);
+    ABonusGame::ms_pSingleton->AddTime(m_fTimeChange);
 }
 
 void APickupBonusLevelTime::OnLODChanging(TINT a_iUnk)

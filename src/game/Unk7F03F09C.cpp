@@ -29,32 +29,32 @@
 #include "game/SoundFunctions.h"
 #include "game/AVibrationManager.h"
 #include "game/ACheatManager.h"
-#include "game/TUnk7F033410.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F077878.h"
+#include "game/AWorldLight.h"
+#include "game/AMenuBackground.h"
+#include "game/APlayerHud.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F090230.h"
-#include "game/TUnk7F0AF39C.h"
+#include "game/AGameEventManager.h"
+#include "game/ALevelEffects.h"
+#include "game/ABonusGame.h"
 #include "game/AEntityFactory.h"
-#include "game/TUnk7F110A9C.h"
-#include "game/TUnk80135084.h"
-#include "game/TUnk80135090.h"
+#include "game/APlayerDebugDisplay.h"
+#include "game/ACharacterLoader.h"
+#include "game/ACharacterStreamer.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
-#include "game/TUnk7F072E50.h"
-#include "game/TUnk80135248.h"
-#include "game/TUnk80135250.h"
-#include "game/TUnk80135254.h"
+#include "game/AMenuVortex.h"
+#include "game/AMessageBox.h"
+#include "game/AUsePromptManager.h"
+#include "game/AEntityIconManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AGndMotorManager.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 
 TDEFINE_CLASS(AInGameState, AGameState, 0x0, 16);
@@ -64,8 +64,8 @@ AInGameState::AInGameState()
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bUnk9C(TFALSE), m_bFadedIn(TFALSE)
 {
     AInputManager2::ms_pSingleton->SetContext(2);
-    if (!lbl_801352C8->IsInBonusLevel() || TUnk8013558C::ms_pSingleton->m_oUnk04.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
-        TUnk8013558C::ms_pSingleton->AssignCharacters();
+    if (!lbl_801352C8->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oUnk04.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
+        APlayerManager::ms_pSingleton->AssignCharacters();
 }
 
 AInGameState::~AInGameState() {}
@@ -112,7 +112,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
 
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
             lbl_8013552C->Tick(a_fDeltaTime, 0);
-            TUnk8013558C::ms_pSingleton->Update(a_fDeltaTime);
+            APlayerManager::ms_pSingleton->Update(a_fDeltaTime);
             TSingleton<AProjectileManager>::ms_pSingleton->Tick(a_fDeltaTime);
             AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
             lbl_8013530C->Update(a_fDeltaTime);
@@ -145,7 +145,7 @@ TBOOL AInGameState::UpdateRunning(TFLOAT a_fDeltaTime)
 
 void AInGameState::OnInsertion()
 {
-    TUnk7F072E50::ms_pSingleton->ShowInFront();
+    AMenuVortex::ms_pSingleton->ShowInFront();
     AGameState::OnInsertion();
     if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass)) {
         AGameCamera *pCamera = (AGameCamera *)lbl_80135134->GetCurrentCamera();
@@ -154,7 +154,7 @@ void AInGameState::OnInsertion()
         pCamera->m_bReset = TTRUE;
     }
     m_oButtons.Start();
-    m_pUnk60 = new (g_apPoolBlocks[0]) TUnk7F110A9C();
+    m_pUnk60 = new (g_apPoolBlocks[0]) APlayerDebugDisplay();
     m_pUnk60->SetVisible(TFALSE);
     m_pUnk60->SetAnchors(0, 0);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pUnk60);
@@ -162,9 +162,9 @@ void AInGameState::OnInsertion()
     lbl_801350EC->Enable(TTRUE, TTRUE);
     lbl_8013524C->Show();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(lbl_8013524C);
-    TUnk7F0AF39C::ms_pSingleton->SetLevel(lbl_801352C8->m_iLevel);
-    TUnk7F0AF39C::ms_pSingleton->Start(1);
-    new TUnk80135248();
+    ABonusGame::ms_pSingleton->SetLevel(lbl_801352C8->m_iLevel);
+    ABonusGame::ms_pSingleton->Start(1);
+    new AMessageBox();
     APickupManager::ms_pSingleton->ClearLevelCounts();
     lbl_801352C8->Unk7F088530();
     if (lbl_801352C8->IsInBonusLevel() == TTRUE) {
@@ -181,14 +181,14 @@ void AInGameState::OnInsertion()
 void AInGameState::OnRemoval()
 {
     AVibrationManager::ms_pSingleton->Reset();
-    TUnk8013558C::ms_pSingleton->ClearCharacters();
+    APlayerManager::ms_pSingleton->ClearCharacters();
     AGameStateController::ms_pSingleton->EnableFade(TFALSE);
     AGameStateController::ms_pSingleton->SetFade(0.0f);
-    TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TTRUE;
-    TUnk7F072E50::ms_pSingleton->m_fAlpha = 1.0f;
+    AMenuVortex::ms_pSingleton->m_bBehindWorld = TTRUE;
+    AMenuVortex::ms_pSingleton->m_fAlpha = 1.0f;
     delete lbl_80135248;
     lbl_801350EC->Enable(TFALSE, TTRUE);
-    TUnk801350BC::ms_pSingleton->StopAll();
+    AMusicManager::ms_pSingleton->StopAll();
     ASimpleVOManager::ms_pSingleton->Stop();
     UnloadLevelSounds();
     delete AGndMotorManager::ms_pSingleton;
@@ -206,13 +206,13 @@ void AInGameState::OnRemoval()
     }
     AEntityFramework::Shutdown();
     TSingleton<AFXCompositionManager>::ms_pSingleton->UnLoad();
-    TUnk7F0AF39C::ms_pSingleton->Stop();
+    ABonusGame::ms_pSingleton->Stop();
     AGameState::OnRemoval();
     m_pUnk60->RemoveSelf();
     delete m_pUnk60;
     TParticleSystem::s_pSingleton->Destroy();
     lbl_801352EC->Destroy();
-    delete TUnk7F033410::ms_pSingleton;
+    delete AWorldLight::ms_pSingleton;
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
@@ -226,11 +226,11 @@ void AInGameState::OnRemoval()
     AGUIManager::ms_pSingleton->UnloadLibrary(5);
     lbl_801352C8->ShowLoading(0);
 
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     if (pGame->PlayLastMovie()) {
         ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
         m_bUnk9C = TTRUE;
-    } else if (TSingleton<TUnk7F05023C>::ms_pSingleton->m_oUnk04.m_iUnk4 == 1) {
+    } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oUnk04.m_iUnk4 == 1) {
         AEndLevelMenuState *pState = new (g_apPoolBlocks[0]) AEndLevelMenuState(m_strLevel);
         if (m_bToMainMenu == TTRUE)
             pState->Unk7F04C818();
@@ -241,7 +241,7 @@ void AInGameState::OnRemoval()
         pState->Enter(0);
     }
 
-    if (m_bEnd && !m_bToMainMenu && !TUnk7F0AF39C::ms_pSingleton->m_bUnk1C) {
+    if (m_bEnd && !m_bToMainMenu && !ABonusGame::ms_pSingleton->m_bUnk1C) {
         pGame->SaveNextLevel();
         TINT iUnk = pGame->GetUnk428();
         if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iUnk) {
@@ -263,9 +263,9 @@ void AInGameState::OnActivate()
     g_oTheApp.SetRenderWorld(TTRUE);
     g_oTheApp.SetPaused(AStaticCVars::cvPauseGame.GetBool());
     AGameState::OnActivate();
-    TUnk7F033410 *pLight = TUnk7F033410::ms_pSingleton;
+    AWorldLight *pLight = AWorldLight::ms_pSingleton;
     ARenderer::ms_pSingleton->SetBackgroundColour(TMath::Round(pLight->m_pMain->m_pBackground[0] * 255.0f), TMath::Round(pLight->m_pMain->m_pBackground[1] * 255.0f), TMath::Round(pLight->m_pMain->m_pBackground[2] * 255.0f));
-    TUnk8013558C::ms_pSingleton->MarkButtonsUsed();
+    APlayerManager::ms_pSingleton->MarkButtonsUsed();
     ARenderer::ms_pSingleton->m_oAmbientColour = *(ARenderer::Colour *)pLight->m_pMain->m_pColour;
 }
 

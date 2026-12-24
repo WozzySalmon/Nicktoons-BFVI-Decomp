@@ -25,7 +25,7 @@
         TUINT8 m_aUnk08[SIZE - 0x8];                    \
     }
 
-PROJECTILE_CLASS(TUnk7F168020, 0x2f0, ());
+PROJECTILE_CLASS(ASandGruntBall, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileCoconutNuke, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileEctoBolt, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, ());
@@ -43,7 +43,7 @@ PROJECTILE_CLASS(AProjectileTurretOoze, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileTurretCrystal, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileGenOoze, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileSavageCabbage, 0x300, () __asm__("__24AProjectileSavageCabbage"));
-PROJECTILE_CLASS(TUnk7F167CB0, 0x2f0, () __asm__("__12TUnk7F167CB0"));
+PROJECTILE_CLASS(ASandGruntBall2, 0x2f0, () __asm__("__15ASandGruntBall2"));
 PROJECTILE_CLASS(AProjectileOozeGroundEruption, 0x710, ());
 PROJECTILE_CLASS(AProjectileVegieBruteSeedPod, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileVortexOozeBall, 0x2f0, ());
@@ -117,10 +117,10 @@ void AProjectileManager::InitPool(TINT a_eType, TUINT a_uiSize)
 
     AProjectile **ppProjectiles = TNULL;
     switch (a_eType) {
-    case PROJECTILETYPE_Unk7F168020: {
+    case PROJECTILETYPE_SandGruntBall: {
         ppProjectiles = new AProjectile *[a_uiSize];
         for (TUINT i = 0; i < a_uiSize; i++)
-            ppProjectiles[i] = new TUnk7F168020();
+            ppProjectiles[i] = new ASandGruntBall();
         break;
     }
     case PROJECTILETYPE_CoconutNuke: {
@@ -225,10 +225,10 @@ void AProjectileManager::InitPool(TINT a_eType, TUINT a_uiSize)
             ppProjectiles[i] = new AProjectileSavageCabbage();
         break;
     }
-    case PROJECTILETYPE_Unk7F167CB0: {
+    case PROJECTILETYPE_SandGruntBall2: {
         ppProjectiles = new AProjectile *[a_uiSize];
         for (TUINT i = 0; i < a_uiSize; i++)
-            ppProjectiles[i] = new TUnk7F167CB0();
+            ppProjectiles[i] = new ASandGruntBall2();
         break;
     }
     case PROJECTILETYPE_OozeGroundEruption: {

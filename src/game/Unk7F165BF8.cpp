@@ -9,9 +9,9 @@
 #include "game/ASandMonster.h"
 #include "game/AStaticCVars.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk80135580.h"
+#include "game/APlayerSettings.h"
 
 class ARockMonster {
 public:
@@ -19,7 +19,7 @@ public:
 };
 
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern TUnk80135580 *lbl_80135580;
+extern APlayerSettings *lbl_80135580;
 
 // game/Unk7F14A068.cpp
 TINT TryStartTeleport(ABaseEntity *a_pEntity);
@@ -64,7 +64,7 @@ APlayerBehaviour::~APlayerBehaviour()
 void APlayerBehaviour::ResetComponent()
 {
     m_pSchedule = GetPlayer()->GetSchedule();
-    TUnk7F14A068 *pTeleport = &m_oTeleport;
+    ATeleportSearch *pTeleport = &m_oTeleport;
     if (pTeleport->m_bActive)
         pTeleport->EndSearch();
     AAIBehaviour::ResetComponent();
@@ -99,7 +99,7 @@ void APlayerBehaviour::UpdateEnvironment()
     TVector4 vGoal;
     TBOOL bFollow = TFALSE;
     if (GetAttackPoint(pPlayer, &vGoal, 4.5f) && vGoal.IsEqual(m_vFollowedPosition) != TTRUE) {
-        TUnk80135580 *pSettings = lbl_80135580;
+        APlayerSettings *pSettings = lbl_80135580;
         TFLOAT fDistanceSq = TVector4::DistanceSq(vGoal, vPosition);
         TFLOAT fFar = pSettings->m_fUnk11C;
         if (fDistanceSq <= fFar * fFar) {
@@ -115,7 +115,7 @@ void APlayerBehaviour::UpdateEnvironment()
 
 TBOOL APlayerBehaviour::TryTeleport()
 {
-    TUnk7F14A068 *pTeleport = &m_oTeleport;
+    ATeleportSearch *pTeleport = &m_oTeleport;
     if (pTeleport->m_bActive) {
         if (pTeleport->UpdateSearch())
             m_pSchedule->StartSchedule(BASESCHEDULE_Idle);

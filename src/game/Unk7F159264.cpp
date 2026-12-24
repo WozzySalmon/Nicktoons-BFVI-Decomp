@@ -15,9 +15,9 @@ public:
 
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
 
     void Reset();
 
@@ -33,7 +33,7 @@ TClass AProjectilePeeler::ms_oClass("AProjectilePeeler", &AGenericProjectile::ms
                        sizeof(AProjectilePeeler), 16);
 
 AProjectilePeeler::AProjectilePeeler()
-    : AGenericProjectile(9, new TUnk7F15C758(this, 0.15f, 0x140, 0)) {}
+    : AGenericProjectile(9, new AProjectileSphereCollision(this, 0.15f, 0x140, 0)) {}
 
 AProjectilePeeler::~AProjectilePeeler() {}
 
@@ -43,15 +43,15 @@ void AProjectilePeeler::Reset() { AGenericProjectile::Deactivate(TTRUE); }
 
 void AProjectilePeeler::Tick(TFLOAT a_fDeltaTime) { AGenericProjectile::Tick(a_fDeltaTime); }
 
-void AProjectilePeeler::OnHitWorld(TUnk7F15C448Result *a_pHit) { Reset(); }
+void AProjectilePeeler::OnHitWorld(AProjectileHit *a_pHit) { Reset(); }
 
-void AProjectilePeeler::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectilePeeler::OnHitEnemy(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }
 
-void AProjectilePeeler::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectilePeeler::OnHitEntity(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();

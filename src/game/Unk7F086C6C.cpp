@@ -1,7 +1,7 @@
-// The collision filter TUnk7F086C6C.
+// The collision filter AVisibleOnlyFunctor.
 #include <new>
-#pragma implementation "TUnk7F086C6C.h"
-#include "game/TUnk7F086C6C.h"
+#pragma implementation "AVisibleOnlyFunctor.h"
+#include "game/AVisibleOnlyFunctor.h"
 
 // Something the linker dropped used -1.0f; only the constant is left.
 TFLOAT Unk7F086C6C_Unused() TSTRIPPED;

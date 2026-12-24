@@ -1,6 +1,6 @@
 // The shadows under characters and pickups.
-#pragma implementation "TUnk7F0909E0.h"
-#define TUNK7F0909E0_DEFINE_INLINES
+#pragma implementation "AShadowGroundFunctor.h"
+#define ASHADOWGROUNDFUNCTOR_DEFINE_INLINES
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
@@ -11,7 +11,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0909E0.h"
+#include "game/AShadowGroundFunctor.h"
 #include "game/AShadow.h"
 
 struct ShadowColour {
@@ -92,24 +92,24 @@ void AShadow::UpdateVisibility(const TVector4 &a_rcPosition, ACollisionObject *a
 void AShadow::FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObject)
 {
     m_ucFlags &= ~(FLAG_VISIBLE | FLAG_ON_GROUND);
-    TUnk7F0909E0 oFunctor;
+    AShadowGroundFunctor oFunctor;
     TINT iFlags = 0;
     TFLOAT fDistance = 6.0f;
     if (m_uiType == 0)
         fDistance += fDistance;
-    TUnk7F081930Items oHits;
+    ACollisionRayHits oHits;
     TVector4 vStart = a_rcPosition;
     vStart.y -= 0.2f;
     ACollisionObject *pGround =
         ACollisionManager2::ms_pSingleton->CollideRay(vStart, TVector4::VEC_POSY, fDistance, &oHits, a_pObject, &oFunctor, iFlags, ~0xB0, 4);
     m_uiFrames = ARandom::ms_pSingleton->m_oRandom.GetInt(20) + 10;
     if (pGround) {
-        TUnk7F081930Items *pHits = &oHits;
+        ACollisionRayHits *pHits = &oHits;
         TINT iNumHits = pHits->Size();
         TFLOAT fNearest = 9999.0f;
         TINT iNearest = -1;
         for (TINT i = 0; i < iNumHits; i++) {
-            TUnk7F081930Item &rItem = pHits->At(i);
+            ACollisionRayHit &rItem = pHits->At(i);
             if (!rItem.m_pOwner && rItem.m_fDistance < fNearest) {
                 fNearest = rItem.m_fDistance;
                 iNearest = i;
@@ -162,7 +162,7 @@ void AShadow::DrawAll()
     lbl_80135310 = 0;
 }
 
-inline TBOOL TUnk7F0909E0::HitIgnorableObject(ACollisionObject *a_pObject)
+inline TBOOL AShadowGroundFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     return !a_pObject->GetOwner()->IsA(&AProp::ms_oClass);
 }

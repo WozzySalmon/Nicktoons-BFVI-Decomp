@@ -1,10 +1,10 @@
 // Unit 0x7F07B6C0-0x7F07BFFC: a box that moves against the lists of what it
-// touches (TUnk7F07B414), and the step it can climb.
+// touches (ACollisionHitPool), and the step it can climb.
 #include <new>
 #include <string.h>
 #include "toshi/TEmptyName.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F07B414.h"
+#include "game/ACollisionHitPool.h"
 #include "toshi/TMath.h"
 #include "toshi/TCollision.h"
 
@@ -19,13 +19,13 @@ template <class T, TINT C>
 TBOOL TStack<T, C>::IsFull() const { return m_iTop > C - 2; }
 
 // Here, so that they come in this order.
-template void TStack<TUnk7F07B414Hits *, 32>::Push(TUnk7F07B414Hits *const &a_rItem);
-template TBOOL TStack<TUnk7F07B414Hits *, 32>::IsEmpty() const;
-template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::Top();
-template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::Pop();
-template TBOOL TStack<TUnk7F07B414Hits *, 32>::IsFull() const;
-template TINT TStack<TUnk7F07B414Hits *, 32>::Count() const;
-template TUnk7F07B414Hits *&TStack<TUnk7F07B414Hits *, 32>::AtUnsafe(TINT a_iIndex);
+template void TStack<ACollisionHits *, 32>::Push(ACollisionHits *const &a_rItem);
+template TBOOL TStack<ACollisionHits *, 32>::IsEmpty() const;
+template ACollisionHits *&TStack<ACollisionHits *, 32>::Top();
+template ACollisionHits *&TStack<ACollisionHits *, 32>::Pop();
+template TBOOL TStack<ACollisionHits *, 32>::IsFull() const;
+template TINT TStack<ACollisionHits *, 32>::Count() const;
+template ACollisionHits *&TStack<ACollisionHits *, 32>::AtUnsafe(TINT a_iIndex);
 
 // The point of an edge that is closest to a_rcPoint, or TFALSE when that is
 // past its ends.
@@ -139,22 +139,22 @@ void GetTriangleStepHeight(const TVector4 *const *a_ppVertices, TFLOAT a_fMaxSte
 }
 
 ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                          TUnk7F07B414 *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
+                          ACollisionHitPool *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal, TFLOAT a_fMaxStep, TUINT &a_ruiUnk,
                           TFLOAT &a_rfStep)
 {
-    TStack<TUnk7F07B414Hits *, 32> &rHits = a_pHits->m_oInUse;
+    TStack<ACollisionHits *, 32> &rHits = a_pHits->m_oInUse;
     const TVector4 *apVertices[3];
     TFLOAT fBest = 1.0f;
     a_rfStep = -1.0f;
     ACollisionObject *pObject = TNULL;
-    TUnk7F07B414Hits::Item *pHit = TNULL;
+    ACollisionHits::Item *pHit = TNULL;
     for (TINT i = 0; i < rHits.Count(); i++) {
-        TUnk7F07B414Hits::Item *pItems = rHits.AtUnsafe(i)->m_aItems;
+        ACollisionHits::Item *pItems = rHits.AtUnsafe(i)->m_aItems;
         TINT iNumItems = rHits.AtUnsafe(i)->m_iCount;
         for (TINT j = 0; j < iNumItems; j++) {
             TFLOAT fDistance;
             switch (pItems[j].m_uiType) {
-            case TUnk7F07B414Hits::TYPE_Box:
+            case ACollisionHits::TYPE_Box:
                 fDistance = a_rfDistance;
                 if (TCollision::AABBSweptvsAABB(a_rcFrom, a_rcHalfSize, a_rcDirection, pItems[j].m_vCenter, pItems[j].m_vHalfSize, a_rvNormal, fDistance)) {
                     pHit = TNULL;
@@ -163,13 +163,13 @@ ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVect
                     a_rfDistance = fDistance;
                 }
                 break;
-            case TUnk7F07B414Hits::TYPE_Triangle:
-            case TUnk7F07B414Hits::TYPE_Unk2:
+            case ACollisionHits::TYPE_Triangle:
+            case ACollisionHits::TYPE_Unk2:
             default:
                 if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItems[j].m_vCenter)) {
                     TFLOAT fDot = a_rcDirection.DotProduct3(pItems[j].m_vCenter);
                     if (fDot < 0.0f) {
-                        TUnk7F07B414Hits::Item *pTriangle = &pItems[j];
+                        ACollisionHits::Item *pTriangle = &pItems[j];
                         fDistance = a_rfDistance;
                         TBOOL bHit;
                         if (pItems[j].m_uiUnk4C) {

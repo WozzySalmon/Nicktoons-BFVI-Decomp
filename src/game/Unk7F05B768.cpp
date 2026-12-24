@@ -3,24 +3,24 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F05CF2C.h"
+#include "game/ABonusLevelRounds.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F0AF39C.h"
-#include "game/TUnk8013558C.h"
+#include "game/ABonusGame.h"
+#include "game/APlayerManager.h"
 #include "game/AGUIManager.h"
 
-TUnk7F05B768::TUnk7F05B768()
+ABonusLevelTimes::ABonusLevelTimes()
 {
 }
 
-TUnk7F05B768::~TUnk7F05B768()
+ABonusLevelTimes::~ABonusLevelTimes()
 {
     m_oPicture.RemoveSelf();
     for (TINT i = 0; i < NUM_TIMES; i++)
         m_aTimes[i].RemoveSelf();
 }
 
-void TUnk7F05B768::Init()
+void ABonusLevelTimes::Init()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     for (TINT i = 0; i < NUM_TIMES; i++) {
@@ -41,26 +41,26 @@ void TUnk7F05B768::Init()
     m_oPicture.SetColour(PackColour(pData->m_afUnk9B8[0], pData->m_afUnk9B8[1], pData->m_afUnk9B8[2], 1.0f));
 }
 
-void TUnk7F05B768::ShowTimes()
+void ABonusLevelTimes::ShowTimes()
 {
     for (TINT i = 0; i < NUM_TIMES; i++)
         m_aTimes[i].RemoveSelf();
-    if (lbl_8013558C->m_oUnk04.Size() > 1 && TUnk7F0AF39C::ms_pSingleton->m_iPlayer == 1) {
-        m_aTimes[TIME_ToBeat].SetTime(TUnk7F0AF39C::ms_pSingleton->GetTime(0, TUnk7F0AF39C::ms_pSingleton->m_iRound));
+    if (lbl_8013558C->m_oUnk04.Size() > 1 && ABonusGame::ms_pSingleton->m_iPlayer == 1) {
+        m_aTimes[TIME_ToBeat].SetTime(ABonusGame::ms_pSingleton->GetTime(0, ABonusGame::ms_pSingleton->m_iRound));
         AddChildTail(&m_aTimes[TIME_ToBeat]);
     }
     AddChildTail(&m_aTimes[TIME_Now]);
 }
 
-void TUnk7F05B768::GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY)
+void ABonusLevelTimes::GetPosition(TINT a_iTime, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     const TVector2 *pPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avUnk994;
     a_rfX = pPositions[a_iTime].x;
     a_rfY = pPositions[a_iTime].y;
 }
 
-void TUnk7F05B768::Tick(TFLOAT a_fDeltaTime)
+void ABonusLevelTimes::Tick(TFLOAT a_fDeltaTime)
 {
-    m_aTimes[TIME_Now].SetTime(TUnk7F0AF39C::ms_pSingleton->m_fTime);
+    m_aTimes[TIME_Now].SetTime(ABonusGame::ms_pSingleton->m_fTime);
     T2GUIElement::Tick(a_fDeltaTime);
 }

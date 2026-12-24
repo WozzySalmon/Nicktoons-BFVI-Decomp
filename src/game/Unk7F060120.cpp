@@ -5,7 +5,7 @@
 #include "game/TUnk7F06147C.h"
 
 // The removed constructor; only its strings and numbers are left.
-static TSTRIPPED void TUnk7F060120_Stripped(TFLOAT *a_pfOut)
+static TSTRIPPED void ALevelFindsBox_Stripped(TFLOAT *a_pfOut)
 {
     a_pfOut[0] = 5.0f;
     a_pfOut[1] = 0.0f;
@@ -13,7 +13,7 @@ static TSTRIPPED void TUnk7F060120_Stripped(TFLOAT *a_pfOut)
     a_pfOut[3] = 20.0f;
 }
 
-TUnk7F060120::~TUnk7F060120()
+ALevelFindsBox::~ALevelFindsBox()
 {
     m_oTable.RemoveElement(&m_oText);
     m_oTable.RemoveElement(&m_oPlaces);

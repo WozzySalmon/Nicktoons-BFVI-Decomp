@@ -1,30 +1,30 @@
-// Unit 0x7F043D8C-0x7F043F4C: TUnk7F043D8C, a movie with a text over it.
+// Unit 0x7F043D8C-0x7F043F4C: ATextMovieState, a movie with a text over it.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
-#include "game/TUnk7F043D8C.h"
+#include "game/ATextMovieState.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
 
 
-TUnk7F043D8C::TUnk7F043D8C(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext)
+ATextMovieState::ATextMovieState(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext)
     : AMovieState(a_szName, a_iArg1, a_iArg2, a_pNext)
 {
     SetText(a_iText);
 }
 
-TUnk7F043D8C::~TUnk7F043D8C()
+ATextMovieState::~ATextMovieState()
 {
     m_oText.RemoveSelf();
 }
 
-void TUnk7F043D8C::PlayMovie(TINT a_iFlags)
+void ATextMovieState::PlayMovie(TINT a_iFlags)
 {
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     AMovieState::PlayMovie(a_iFlags | 8);
 }
 
-void TUnk7F043D8C::SetText(TINT a_iText)
+void ATextMovieState::SetText(TINT a_iText)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(a_iText));

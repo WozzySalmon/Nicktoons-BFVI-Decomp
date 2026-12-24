@@ -1,4 +1,4 @@
-// Unit 0x7F072E50-0x7F07347C: TUnk7F072E50 (include/game/TUnk7F072E50.h), the
+// Unit 0x7F072E50-0x7F07347C: AMenuVortex (include/game/AMenuVortex.h), the
 // vortex behind the menus.
 #include <new>
 #include "toshi/TTextureNames.h"
@@ -8,10 +8,10 @@
 #include "game/AModelInstance.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/AWorldMaterialHAL.h"
-#include "game/TUnk7F072E50.h"
-#include "game/TUnk7F28E5DC.h"
+#include "game/AMenuVortex.h"
+#include "game/TLoadingCallback.h"
 #include "game/ACameraManager.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModel.h"
@@ -22,20 +22,20 @@
 extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
 void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");
 
-TUnk7F072E50 *TUnk7F072E50::ms_pSingleton = TNULL;
+AMenuVortex *AMenuVortex::ms_pSingleton = TNULL;
 // How often it was drawn (only the first time counts).
 static TINT s_iRendered __asm__("lbl_80135244") = 0;
 
-TUnk7F072E50::TUnk7F072E50()
+AMenuVortex::AMenuVortex()
     : m_pTexturesJob(TNULL), m_pKeyframesJob(TNULL), m_pModel(TNULL), m_pInstance(TNULL), m_pTextures(TNULL), m_pKeyframes(TNULL),
       m_bBehindWorld(TTRUE), m_fAlpha(1.0f), m_bShown(TFALSE)
 {
     ms_pSingleton = this;
 }
 
-TUnk7F072E50::~TUnk7F072E50() { ms_pSingleton = TNULL; }
+AMenuVortex::~AMenuVortex() { ms_pSingleton = TNULL; }
 
-void TUnk7F072E50::Load()
+void AMenuVortex::Load()
 {
     AAssetStreaming *pStreaming = AAssetStreaming::ms_pSingleton;
     m_pTexturesJob = static_cast<AMatLibLoaderJob *>(pStreaming->GetJob(AMainThreadJob::TYPE_MatLib));
@@ -45,8 +45,8 @@ void TUnk7F072E50::Load()
     pStreaming->AddMainThreadJob(m_pTexturesJob);
     pStreaming->AddMainThreadJob(m_pKeyframesJob);
     while (pStreaming->HasActiveJobs()) {
-        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TLoadingCallback::ms_pInstance->InvokeCallback();
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         pStreaming->Update(0.0f);
     }
     m_pTextures = m_pTexturesJob->m_pLibrary;
@@ -57,15 +57,15 @@ void TUnk7F072E50::Load()
     m_pModel = new AModel("data/gui/vortex.trb");
     m_pModel->Load();
     while (!m_pModel->IsLoaded()) {
-        TUnk7F28E5DC::ms_pInstance->InvokeCallback();
-        TUnk80196104::GetSingleton()->ExitOnReset(1);
+        TLoadingCallback::ms_pInstance->InvokeCallback();
+        TResetMonitor::GetSingleton()->ExitOnReset(1);
         pStreaming->Update(0.0f);
         m_pModel->Update();
     }
     m_pInstance = m_pModel->CreateInstance(TFALSE);
 }
 
-void TUnk7F072E50::Unload()
+void AMenuVortex::Unload()
 {
     m_pModel->DestroyInstance(m_pInstance);
     delete m_pModel;
@@ -73,7 +73,7 @@ void TUnk7F072E50::Unload()
     ATextureLibraryManager::ms_pSingleton->DestroyLibrary(m_pTextures);
 }
 
-void TUnk7F072E50::Render(TFLOAT a_fDistance)
+void AMenuVortex::Render(TFLOAT a_fDistance)
 {
     if (!m_pModel)
         return;
@@ -95,7 +95,7 @@ void TUnk7F072E50::Render(TFLOAT a_fDistance)
     m_pModel->RenderAllInstances();
 }
 
-void TUnk7F072E50::Update(TFLOAT a_fDeltaTime)
+void AMenuVortex::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(1.0f / 60.0f, a_fDeltaTime);
     TModelLOD &rLOD = m_pInstance->m_pUnk4C->m_pModelInstance->GetModel()->m_LODs[0];

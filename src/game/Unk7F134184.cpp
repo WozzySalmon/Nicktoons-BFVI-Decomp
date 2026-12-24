@@ -5,7 +5,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F0CFlags.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 
 class APropMusic : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -25,13 +25,13 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-class TUnk7F014BB4 {
+class ASoundData {
 public:
     TINT GetCategory(TINT a_iIndex);
 };
 
 
-TUnk7F014BB4 *GetSoundData() __asm__("GetSoundData__Fv");
+ASoundData *GetSoundData() __asm__("GetSoundData__Fv");
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
 
 TClass *APropMusic::GetClass() const { return &ms_oClass; }
@@ -57,7 +57,7 @@ void APropMusic::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szMusic;
     a_pProperties->GetValue(&szMusic, "MusicID");
     a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
-    TUnk7F014BB4 *pUnk = GetSoundData();
+    ASoundData *pUnk = GetSoundData();
     m_iMusicID = FindSound(szMusic);
     pUnk->GetCategory(m_iMusicID);
 }
@@ -67,7 +67,7 @@ void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
     if (m_bTriggered == TTRUE && m_bTriggerOnce == TTRUE)
         return;
     if ((a_rPacket.m_iUnk0 == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iUnk0 == 1) {
-        TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
+        AMusicManager *pMusic = AMusicManager::ms_pSingleton;
         if (!pMusic->IsTrackPlaying(m_iMusicID))
             pMusic->QueuePlay(m_iMusicID, 1.0f, 30.0f);
         m_bTriggered = TTRUE;

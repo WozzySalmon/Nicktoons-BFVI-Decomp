@@ -31,14 +31,14 @@
 #include "game/AVibrationManager.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F090D4C.h"
+#include "game/AGameEventManager.h"
+#include "game/ACharacterEffects.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F163804.h"
+#include "game/ASandBreath.h"
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TModelAnimInterface.h"
 #include "toshi/TParticleEffect.h"
@@ -173,7 +173,7 @@ void APlayerEntity::InitialiseStatic()
         ms_pPlayerTRB = TNULL;
         return;
     }
-    ms_pData = (TUnk80135580 *)ms_pPlayerTRB->GetSymbolAddress("Main");
+    ms_pData = (APlayerSettings *)ms_pPlayerTRB->GetSymbolAddress("Main");
     s_oAttackTurnSettings.m_fMinAngle = ms_pData->m_oUnk8C.m_fMinAngle;
     s_oAttackTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oUnk8C.m_fMaxTurnSpeed;
     s_oAttackTurnSettings.m_fMinTurnSpeed = ms_pData->m_oUnk8C.m_fMinTurnSpeed;
@@ -240,7 +240,7 @@ const ACharEntity::TurnSettings *APlayerEntity::GetTurnSettings()
     return &s_oTurnSettings;
 }
 
-void APlayerEntity::SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk)
+void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
 {
     m_pEntry = a_pEntry;
     m_pTarget = TNULL;
@@ -276,7 +276,7 @@ void APlayerEntity::SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk)
 void APlayerEntity::SetForced(TINT a_eForced)
 {
     if (a_eForced != APlayerBehaviour::FORCED_None) {
-        TUnk7F10E30CEntry *pEntry = m_pEntry;
+        APlayer *pEntry = m_pEntry;
         SetPlayer(TNULL, TFALSE);
         m_pEntry = pEntry;
         ((APlayerBehaviour *)GetBehaviour())->SetForcedSchedule(a_eForced);
@@ -348,7 +348,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     case 0x20: {
         if (!m_iUnk120 && Unk86())
             break;
-        TUnk7F15AC88Hit *pHit = (TUnk7F15AC88Hit *)a_rcPacket.m_pUnk4;
+        ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rcPacket.m_pUnk4;
         if (CanBeHit(0x25) != TTRUE)
             break;
         if (!pHit->m_vDirection.IsNormalised(0.05f)) {
@@ -427,7 +427,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         break;
     case 0xE: {
         m_uiPlayerFlags |= FLAG_NoRespawnPoint;
-        TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         if (pPlayers->GetPlayerAt(pPlayers->m_iUnk50)->m_pPlayer == this && pPlayers->m_oUnk04.Size() == 2)
             pPlayers->SwapPlayers();
         break;
@@ -449,12 +449,12 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         TINT iType = piPickup[0];
         switch (iType) {
         case 0xE:
-            TUnk7F090D4C::ms_pSingleton->PlayEffect(this, 1);
+            ACharacterEffects::ms_pSingleton->PlayEffect(this, 1);
             if (m_pEntry)
                 m_pEntry->AddHealth(piPickup[1]);
             break;
         case 0xF:
-            TUnk7F090D4C::ms_pSingleton->PlayEffect(this, 0);
+            ACharacterEffects::ms_pSingleton->PlayEffect(this, 0);
             if (m_pEntry)
                 m_pEntry->AddEnergy(piPickup[1]);
             break;
@@ -474,7 +474,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             break;
         }
         TINT iCount = piPickup[1];
-        APickupManager::ms_pSingleton->AddPickups(iType, TUnk8013558C::ms_pSingleton->GetPlayerIndex(this), iCount);
+        APickupManager::ms_pSingleton->AddPickups(iType, APlayerManager::ms_pSingleton->GetPlayerIndex(this), iCount);
         break;
     }
     case 0x17: {
@@ -565,7 +565,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
                a_iState == pStates->m_iRunBounceFall) {
         m_fBounceSpeed = 2.0f;
     } else if (a_iState == pStates->m_iDead) {
-        TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         if (pPlayers->m_oUnk04.Size() > 1 && pPlayers->GetPlayerAt(pPlayers->m_iUnk50) == m_pEntry)
             pPlayers->SwapPlayers();
     }
@@ -1156,7 +1156,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
     }
     if (IsSpecialPressed(this) == TTRUE && CanUseSpecial() == TTRUE) {
         m_uiButtons |= BUTTON_Special;
-        TFLOAT fRange = TUnk7F086C1C::ms_pSingleton->m_iLevel == 9 ? ms_pData->m_fUnk138 : GetSpecialRange();
+        TFLOAT fRange = AGameEventManager::ms_pSingleton->m_iLevel == 9 ? ms_pData->m_fUnk138 : GetSpecialRange();
         FindTarget(fRange, GetSpecialMinDot(), GetSpecialAngle());
         SetState(GetSpecialState());
         if (m_iUnk120 == TTRUE)
@@ -1641,7 +1641,7 @@ void APlayerEntity::UpdateDeath(TFLOAT a_fDeltaTime)
         if (HasStateTimedOut() == TTRUE)
             SetState(pStates->m_iDead);
     } else if (pStates->m_iDead == m_iUnk0C) {
-        if (TUnk8013558C::ms_pSingleton->m_bUnk3C == TTRUE) {
+        if (APlayerManager::ms_pSingleton->m_bUnk3C == TTRUE) {
             SetState(pStates->m_iAllDead);
         } else if (HasStateTimedOut() == TTRUE) {
             m_pEntry->Refill();
@@ -1691,7 +1691,7 @@ TBOOL APlayerEntity::CanSwap()
 {
     if (GetBehaviour()->IsEnabled())
         return TFALSE;
-    if (TUnk8013558C::ms_pSingleton->Unk7F10EC08())
+    if (APlayerManager::ms_pSingleton->Unk7F10EC08())
         return TFALSE;
     if (IsMoveState(m_iUnk0C))
         return TTRUE;
@@ -1706,7 +1706,7 @@ void APlayerEntity::UpdateSwap(TFLOAT a_fDeltaTime)
         m_uiButtons |= BUTTON_Swap;
         APlayerEntity *pOther = FindOtherCharacter();
         if (pOther)
-            TUnk8013558C::ms_pSingleton->ChangeCharacter(this, pOther);
+            APlayerManager::ms_pSingleton->ChangeCharacter(this, pOther);
     }
 }
 
@@ -2171,7 +2171,7 @@ void APlayerEntity::UpdateShell(TFLOAT a_fDeltaTime)
     TINT iState = m_iUnk0C;
     if (IsSpecialPressed(this) == TTRUE && (pStates->m_iShellRun == iState || pStates->m_iShellIdle == iState)) {
         m_uiButtons |= BUTTON_Special;
-        TFLOAT fRange = TUnk7F086C1C::ms_pSingleton->m_iLevel == 9 ? ms_pData->m_fUnk138 : GetSpecialRange();
+        TFLOAT fRange = AGameEventManager::ms_pSingleton->m_iLevel == 9 ? ms_pData->m_fUnk138 : GetSpecialRange();
         FindTarget(fRange, GetSpecialMinDot(), GetSpecialAngle());
         SetState(pStates->m_iShellThrow);
     }
@@ -2214,7 +2214,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
         m_fLostTime = 0.0f;
         return;
     }
-    TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     if (!pPlayers->m_oUnk04.Size())
         return;
     APlayerEntity *pMain = pPlayers->GetPlayerAt(pPlayers->m_iUnk50)->m_pPlayer;
@@ -2227,7 +2227,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
         if (m_fLostTime > ms_pData->m_fUnkF4 && TeleportTo(pMain, TFALSE)) {
             if (m_pEntry->m_iUnk18 <= 0)
                 m_pEntry->Refill();
-            TUnk8013558C::ms_pSingleton->SwapPlayers();
+            APlayerManager::ms_pSingleton->SwapPlayers();
         }
     } else {
         if (m_pSchedule->IsScheduleActive(APlayerSchedule::PLAYERSCHEDULE_AIHint) || m_bInDeathZone == TTRUE)
@@ -2299,7 +2299,7 @@ TBOOL APlayerEntity::TryTeleport(const TVector4 &a_rcPosition, TBOOL a_bOnGround
     }
     SetState(GetStates()->m_iIdle);
     if (m_iUnk120) {
-        TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(this))->HideIcon();
     }
     SetPosition(a_rcPosition);
@@ -2332,8 +2332,8 @@ void APlayerEntity::Teleport(const TVector4 &a_rcPosition)
 
 const TVector4 &APlayerEntity::GetFacing()
 {
-    TUnk8013558C *pPlayers = TUnk8013558C::ms_pSingleton;
-    TUnk7F10E30CEntry *pPlayer = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(this));
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
+    APlayer *pPlayer = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(this));
     if (pPlayer && TVector4::VEC_ZERO.IsEqual(pPlayer->m_oUnkC0.m_vDirection) != TTRUE)
         return pPlayer->m_oUnkC0.m_vDirection;
     return GetMotor()->m_vFacing;
@@ -2356,7 +2356,7 @@ void APlayerEntity::Vibrate(TINT a_iKind)
 {
     if (m_pEntry) {
         if (m_pEntry->GetController().IsValid() == TTRUE)
-            AVibrationManager::ms_pSingleton->Play(m_pEntry->GetController().GetIndex(), a_iKind, TUnk8013558C::ms_pSingleton->GetPlayerIndex(this), 0, 0);
+            AVibrationManager::ms_pSingleton->Play(m_pEntry->GetController().GetIndex(), a_iKind, APlayerManager::ms_pSingleton->GetPlayerIndex(this), 0, 0);
     }
 }
 
@@ -2371,7 +2371,7 @@ TFLOAT APlayerEntity::GetSpeedFactor()
 void APlayerEntity::AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage)
 {
     AAttackMessage *pMessage = (AAttackMessage *)a_pMessage;
-    TUnk7F10E30CEntry *pEntry = m_pEntry;
+    APlayer *pEntry = m_pEntry;
     if (pEntry) {
         pMessage->m_iDamage = (TUINT)((TFLOAT)(TUINT)pMessage->m_iDamage * pEntry->GetDamageFactor());
         pMessage->m_iUnk40 = pEntry->HasDamageBoost();

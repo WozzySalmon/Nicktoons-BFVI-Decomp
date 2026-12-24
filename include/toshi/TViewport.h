@@ -6,10 +6,10 @@
 
 // The GameCube's render context (0x410 bytes; one is at TViewport+0x20). The
 // code is in src/game/Unk7F18499C.cpp.
-class TUnk7F2B3F60 : public TRenderContext {
+class TRenderContextGC : public TRenderContext {
 public:
-    TUnk7F2B3F60(TRenderInterface *a_pRenderer);
-    ~TUnk7F2B3F60();
+    TRenderContextGC(TRenderInterface *a_pRenderer);
+    ~TRenderContextGC();
 
     void Update();
     void ComputeOrthographicProjection();
@@ -101,7 +101,7 @@ public:
     TBOOL m_aUnk14;             // 0x14
     TBOOL m_aUnk18;             // 0x18
     TBOOL m_bInViewport;        // 0x1C
-    TUnk7F2B3F60 m_oRenderContext; // 0x20
+    TRenderContextGC m_oRenderContext; // 0x20
 };
 
 #endif

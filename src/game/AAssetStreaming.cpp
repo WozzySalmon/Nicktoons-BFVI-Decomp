@@ -4,11 +4,11 @@
 #include "toshi/TTextureNames.h"
 #include "game/AAssetStreaming.h"
 #include "game/ASimpleVOManager.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk801350BC.h"
+#include "game/AGameEventManager.h"
+#include "game/AMusicManager.h"
 #include "toshi/TMemory.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // How many jobs of each type there are.
 enum { NUM_JOBS = 0x100 };
@@ -75,7 +75,7 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
             m_pCurrentJob->m_bIsFinished = bDone;
             m_pCurrentJob = TNULL;
             if (m_oJobs.IsEmpty()) {
-                TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
+                AMusicManager *pMusic = AMusicManager::ms_pSingleton;
                 if (IsCreated(pMusic) && IsCreated(ASimpleVOManager::ms_pSingleton) && m_bMusicHeld == TTRUE) {
                     pMusic->HoldQueue(TFALSE);
                     pMusic->Unk7F012938(TFALSE);
@@ -85,7 +85,7 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
             }
         }
     } else if (!m_oJobs.IsEmpty()) {
-        TUnk7F086C1C *pLevel = lbl_801352C8;
+        AGameEventManager *pLevel = lbl_801352C8;
         if (IsCreated(pLevel) == TTRUE) {
             // In a level it waits until nobody notices.
             switch (pLevel->m_iUnk42C) {
@@ -148,7 +148,7 @@ void AAssetStreaming::CancelAllJobs()
 
 void AAssetStreaming::AddMainThreadJob(AMainThreadJob *a_pJob)
 {
-    if (!HasActiveJobs() && IsCreated(TUnk801350BC::ms_pSingleton)) {
+    if (!HasActiveJobs() && IsCreated(AMusicManager::ms_pSingleton)) {
         ASimpleVOManager *pVO = ASimpleVOManager::ms_pSingleton;
         if (IsCreated(pVO) && (pVO->IsPlaying() == TTRUE || pVO->m_iState == 2))
             HoldMusic();
@@ -159,7 +159,7 @@ void AAssetStreaming::AddMainThreadJob(AMainThreadJob *a_pJob)
 
 void AAssetStreaming::HoldMusic()
 {
-    TUnk801350BC *pMusic = TUnk801350BC::ms_pSingleton;
+    AMusicManager *pMusic = AMusicManager::ms_pSingleton;
     m_bMusicHeld = TTRUE;
     pMusic->QueuePause(TTRUE, 1.0f);
     pMusic->HoldQueue(TTRUE);

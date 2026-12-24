@@ -11,13 +11,13 @@
 #include "game/AAIWaypoint.h"
 #include "game/ACharEntity.h"
 #include "game/GameWorld.h"
-#include "game/TUnk7F013714.h"
-#include "game/TUnk7F077878.h"
+#include "game/ADebrisSoundData.h"
+#include "game/APlayerHud.h"
 #include "game/ATriggerUtil.h"
 #include "game/ABuildPathJobQueue.h"
 #include "game/AAnimationPoseFactory.h"
-#include "game/TUnk80135250.h"
-#include "game/TUnk80135254.h"
+#include "game/AUsePromptManager.h"
+#include "game/AEntityIconManager.h"
 #include "game/AEntityHash.h"
 #include "game/AGndMotorManager.h"
 #include "game/ATRBResourceFactory.h"
@@ -73,24 +73,24 @@ void AEntityFramework::Startup()
     Unk7F11FED8();
     Unk7F12D188();
     Unk7F136094();
-    new TUnk7F090230();
+    new ALevelEffects();
     new APickupData();
-    new TUnk7F144F04();
+    new ALightManager();
     new AGndMotorManager();
     new APlatformManager();
     lbl_801355B0->LoadCounts();
     lbl_801355B0->LoadDemolitionCounts();
-    new TUnk7F077878();
-    new TUnk7F013714();
-    new TUnk80135250();
-    new TUnk80135254();
+    new APlayerHud();
+    new ADebrisSoundData();
+    new AUsePromptManager();
+    new AEntityIconManager();
 }
 
 void AEntityFramework::Shutdown()
 {
     delete lbl_80135254;
     delete lbl_80135250;
-    delete TUnk7F013714::ms_pSingleton;
+    delete ADebrisSoundData::ms_pSingleton;
     delete lbl_8013524C;
     lbl_801355B0->SaveCounts(TNULL);
     lbl_801355B0->SaveDemolitionCounts(TNULL);

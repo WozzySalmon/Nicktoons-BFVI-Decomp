@@ -14,9 +14,9 @@ public:
 
     virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEnemy(TUnk7F15C448Result *a_pHit);
-    virtual void OnHitEntity(TUnk7F15C448Result *a_pHit);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
 
     void Reset();
 
@@ -32,7 +32,7 @@ TClass AProjectileEctoBolt::ms_oClass("AProjectileEctoBolt", &AGenericProjectile
                        sizeof(AProjectileEctoBolt), 16);
 
 AProjectileEctoBolt::AProjectileEctoBolt()
-    : AGenericProjectile(2, new TUnk7F15C758(this, 0.15f, 0x140, 0))
+    : AGenericProjectile(2, new AProjectileSphereCollision(this, 0.15f, 0x140, 0))
 {
 }
 
@@ -53,18 +53,18 @@ void AProjectileEctoBolt::Tick(TFLOAT a_fDeltaTime)
     AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileEctoBolt::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileEctoBolt::OnHitWorld(AProjectileHit *a_pHit)
 {
     Reset();
 }
 
-void AProjectileEctoBolt::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectileEctoBolt::OnHitEnemy(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();
 }
 
-void AProjectileEctoBolt::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectileEctoBolt::OnHitEntity(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Reset();

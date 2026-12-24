@@ -2,7 +2,7 @@
 #define GAME_APLAYERINLINES_H
 
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F10E30CEntry.h"
+#include "game/APlayer.h"
 #include "game/AInputManager2.h"
 #include "toshi/TMatrix44.h"
 

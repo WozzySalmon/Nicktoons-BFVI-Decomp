@@ -8,19 +8,19 @@
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AGameEventManager.h"
 #include "game/AGndMotorComponent.h"
 #include "game/ACameraManager.h"
 #include "game/AWaypointData.h"
 #include "game/APropDeathZone.h"
-#include "game/TUnk8013558C.h"
+#include "game/APlayerManager.h"
 #include "toshi/T2DList.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 inline TBOOL APropDeathZone::IsZoneFlag(TUINT a_uiFlag) const { return (m_uiZoneFlags & a_uiFlag) != 0; }
 inline void APropDeathZone::SetActive(TBOOL a_bActive)
@@ -66,7 +66,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
 
 void APropDeathZone::PostCreate()
 {
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AGameEventManager *pGame = lbl_801352C8;
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.

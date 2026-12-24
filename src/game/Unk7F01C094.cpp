@@ -1,7 +1,7 @@
 // Unit 0x7F01C094-0x7F01C5A0: the sound list on the screen
-// (include/game/TUnk7F01C094.h).
+// (include/game/ASoundList.h).
 #include <new>
-#include "game/TUnk7F01C094.h"
+#include "game/ASoundList.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -13,18 +13,18 @@ void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax) __asm__("GetSoundMemo
 
 // The linker left the constructor out; its two constants are left (the values
 // they went to are a guess).
-TSTRIPPED TUnk7F01C094::TUnk7F01C094()
+TSTRIPPED ASoundList::ASoundList()
     : m_oEntries(&lbl_80136388, 0, NUM_ROWS), m_fTextTimer(0.25f), m_fMemoryTimer(5.8f)
 {
 }
 
-TUnk7F01C094::~TUnk7F01C094()
+ASoundList::~ASoundList()
 {
     RemoveTexts();
     m_oEntries.Clear();
 }
 
-void TUnk7F01C094::Tick(TFLOAT a_fDeltaTime)
+void ASoundList::Tick(TFLOAT a_fDeltaTime)
 {
     m_fMemoryTimer -= a_fDeltaTime;
     m_fTextTimer -= a_fDeltaTime;
@@ -64,13 +64,13 @@ void TUnk7F01C094::Tick(TFLOAT a_fDeltaTime)
 }
 
 // The linker left these functions out; only their constants are left of them.
-static TSTRIPPED void TUnk7F01C094_Stripped1(TFLOAT *a_pOut)
+static TSTRIPPED void ASoundList_Stripped1(TFLOAT *a_pOut)
 {
     a_pOut[0] = 0.0f;
     a_pOut[1] = 176.0f;
 }
 
-static TSTRIPPED void TUnk7F01C094_Stripped2(TFLOAT *a_pOut)
+static TSTRIPPED void ASoundList_Stripped2(TFLOAT *a_pOut)
 {
     a_pOut[0] = -0.0f;
     a_pOut[1] = 13.0f;
@@ -87,13 +87,13 @@ static TSTRIPPED void TUnk7F01C094_Stripped2(TFLOAT *a_pOut)
     a_pOut[12] = 400.0f;
 }
 
-static TSTRIPPED void TUnk7F01C094_Stripped3(TFLOAT *a_pOut)
+static TSTRIPPED void ASoundList_Stripped3(TFLOAT *a_pOut)
 {
     a_pOut[0] = 0.8f;
     a_pOut[1] = 0.0f;
 }
 
-void TUnk7F01C094::RemoveTexts()
+void ASoundList::RemoveTexts()
 {
     for (TINT i = 0; i < NUM_ROWS; i++)
         m_aValues[i].m_oText.RemoveSelf();

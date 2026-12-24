@@ -4,7 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TViewport.h"
 #include "game/GXDraw.h"
-#include "game/TUnk800AD4F0.h"
+#include "game/TVideoState.h"
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (game/Unk7F184F78.cpp).
@@ -44,7 +44,7 @@ void TViewport::BeginSKU()
     if (m_aUnk14 != TTRUE)
         return;
 
-    const TUnk800AD4F0::Mode &rcMode = lbl_800AD4F0.m_oMode;
+    const TVideoState::Mode &rcMode = lbl_800AD4F0.m_oMode;
     TFLOAT fScale = (TFLOAT)rcMode.m_uiHeight / (TFLOAT)rcMode.m_uiXfbHeight;
     TINT iX = (TINT)GetX();
     TINT iY = (TINT)GetY();

@@ -16,7 +16,7 @@ TClass AProjectileRipZipper::ms_oClass("AProjectileRipZipper", &AGenericProjecti
                        sizeof(AProjectileRipZipper), 16);
 
 AProjectileRipZipper::AProjectileRipZipper()
-    : AGenericProjectile(0x17, new TUnk7F15C758(this, 0.0f, -0x93, 0))
+    : AGenericProjectile(0x17, new AProjectileSphereCollision(this, 0.0f, -0x93, 0))
 {
 }
 
@@ -29,7 +29,7 @@ void AProjectileRipZipper::ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fU
     m_iRecoil = 5;
     m_uiProjectileFlags |= 0xe;
     AGenericProjectile::Activate(a_pOwner);
-    ((TUnk7F15C758 *)m_pCollision)->m_fRadius = a_fUnk;
+    ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fUnk;
 }
 
 void AProjectileRipZipper::Tick(TFLOAT a_fUnk)
@@ -37,18 +37,18 @@ void AProjectileRipZipper::Tick(TFLOAT a_fUnk)
     AGenericProjectile::Tick(a_fUnk);
 }
 
-void AProjectileRipZipper::OnHitWorld(TUnk7F15C448Result *a_pHit)
+void AProjectileRipZipper::OnHitWorld(AProjectileHit *a_pHit)
 {
     Deactivate(TTRUE);
 }
 
-void AProjectileRipZipper::OnHitEnemy(TUnk7F15C448Result *a_pHit)
+void AProjectileRipZipper::OnHitEnemy(AProjectileHit *a_pHit)
 {
     AGenericProjectile::HitEntity(a_pHit);
     Deactivate(TTRUE);
 }
 
-void AProjectileRipZipper::OnHitPlayer(TUnk7F15C448Result *a_pHit)
+void AProjectileRipZipper::OnHitPlayer(AProjectileHit *a_pHit)
 {
     APropCatapult *pCatapult = (APropCatapult *)m_pOwner;
     if (pCatapult->IsA(&APropCatapult::ms_oClass) &&
@@ -60,7 +60,7 @@ void AProjectileRipZipper::OnHitPlayer(TUnk7F15C448Result *a_pHit)
     Deactivate(TTRUE);
 }
 
-void AProjectileRipZipper::OnHitEntity(TUnk7F15C448Result *a_pHit)
+void AProjectileRipZipper::OnHitEntity(AProjectileHit *a_pHit)
 {
     if (a_pHit->m_pEntity != GetOwner())
     {

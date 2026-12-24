@@ -1,7 +1,7 @@
 // AFXBreakpointComponent, OpenToshi's component that plays the effects of the
 // breakpoints in a model's animations.
-// A copy of the table of TUnk7F0909E0 is here too.
-#pragma implementation "TUnk7F0909E0.h"
+// A copy of the table of AShadowGroundFunctor is here too.
+#pragma implementation "AShadowGroundFunctor.h"
 
 #include <new>
 #include "game/ACharEntity.h"
@@ -14,7 +14,7 @@
 #include "game/AProp.h"
 #include "game/APropClimbable.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F0909E0.h"
+#include "game/AShadowGroundFunctor.h"
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionModelInstance.h"
 #include "toshi/TMath.h"
@@ -219,9 +219,9 @@ void AFXBreakpointComponent::SetVisible(TBOOL a_bVisible)
 void AFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
 {
     TVector4 vPosition = a_rMatrix.GetTranslation();
-    TUnk7F0909E0 oFunctor;
+    AShadowGroundFunctor oFunctor;
     TFLOAT fDistance = 6.0f;
-    TUnk7F081930Items oHits;
+    ACollisionRayHits oHits;
     ACollisionObject *pGround = ACollisionManager2::GetSingleton()->CollideRay(vPosition + TVector4::VEC_NEGY * 0.1f, TVector4::VEC_POSY, fDistance, &oHits,
                                                                      m_pOwner->GetCollisionObject(), &oFunctor, 0, -0xB1, 4);
     if (pGround) {

@@ -1,16 +1,16 @@
-// Unit 0x7F0B070C-0x7F0B0C54: TUnk7F0B070C, the costumes that can be bought.
+// Unit 0x7F0B070C-0x7F0B0C54: ACostumeManager, the costumes that can be bought.
 #include <new>
 #include "game/AApplication.h"
 #include "game/APickupData.h"
 #include "game/APickupManager.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0B070C.h"
+#include "game/ASaveFile.h"
+#include "game/ACostumeManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
-TUnk7F0B070C *TUnk7F0B070C::ms_pSingleton = TNULL;
+ACostumeManager *ACostumeManager::ms_pSingleton = TNULL;
 
-TUnk7F0B070C::TUnk7F0B070C()
+ACostumeManager::ACostumeManager()
 {
     m_bFree = TFALSE;
     m_aEntries[COSTUME_Danny].m_szModel = "danny.trb";
@@ -57,14 +57,14 @@ TUnk7F0B070C::TUnk7F0B070C()
     m_aEntries[COSTUME_Sam].m_bSuit = 0;
 }
 
-TUnk7F0B070C::~TUnk7F0B070C() {}
+ACostumeManager::~ACostumeManager() {}
 
-TBOOL TUnk7F0B070C::IsWorn(TINT a_iCostume)
+TBOOL ACostumeManager::IsWorn(TINT a_iCostume)
 {
     return (g_oTheApp.m_pUnk2C->m_uiUnk154 >> a_iCostume) & 1;
 }
 
-void TUnk7F0B070C::SetWorn(TINT a_iCostume, TBOOL a_bValue)
+void ACostumeManager::SetWorn(TINT a_iCostume, TBOOL a_bValue)
 {
     if (a_bValue == 1) {
         g_oTheApp.m_pUnk2C->m_uiUnk154 |= (1 << a_iCostume);
@@ -73,7 +73,7 @@ void TUnk7F0B070C::SetWorn(TINT a_iCostume, TBOOL a_bValue)
     }
 }
 
-TBOOL TUnk7F0B070C::CanBuy(TINT a_iCostume)
+TBOOL ACostumeManager::CanBuy(TINT a_iCostume)
 {
     TBOOL bResult = TFALSE;
     TINT iA = GetCount(a_iCostume);
@@ -83,22 +83,22 @@ TBOOL TUnk7F0B070C::CanBuy(TINT a_iCostume)
     return bResult;
 }
 
-TINT TUnk7F0B070C::GetCount(TINT a_iCostume)
+TINT ACostumeManager::GetCount(TINT a_iCostume)
 {
     return APickupManager::ms_pSingleton->GetCount(m_aEntries[a_iCostume].m_iPickupType);
 }
 
-TINT TUnk7F0B070C::GetPrice(TINT a_iCostume)
+TINT ACostumeManager::GetPrice(TINT a_iCostume)
 {
     return lbl_801355B4->GetPrice(m_aEntries[a_iCostume].m_iPickupType, 3);
 }
 
-TINT TUnk7F0B070C::GetPickupType(TINT a_iCostume)
+TINT ACostumeManager::GetPickupType(TINT a_iCostume)
 {
     return m_aEntries[a_iCostume].m_iPickupType;
 }
 
-TINT TUnk7F0B070C::FindByPickupType(TINT a_iType)
+TINT ACostumeManager::FindByPickupType(TINT a_iType)
 {
     for (TINT i = 0; i < NUM_COSTUMES; i++) {
         if (m_aEntries[i].m_iPickupType == a_iType)
@@ -109,7 +109,7 @@ TINT TUnk7F0B070C::FindByPickupType(TINT a_iType)
 
 // Is a_szModel used now? Of a costume's models that is the one without it or
 // the one with it.
-TBOOL TUnk7F0B070C::IsModelUsed(const TCHAR *a_szModel)
+TBOOL ACostumeManager::IsModelUsed(const TCHAR *a_szModel)
 {
     Entry *pEntry = &m_aEntries[0];
     for (TINT i = 0; i < NUM_COSTUMES; i++, pEntry++) {
@@ -129,7 +129,7 @@ TBOOL TUnk7F0B070C::IsModelUsed(const TCHAR *a_szModel)
     return TTRUE;
 }
 
-const TCHAR *TUnk7F0B070C::GetBaseModel(const TCHAR *a_szPath)
+const TCHAR *ACostumeManager::GetBaseModel(const TCHAR *a_szPath)
 {
     const TCHAR *szName = GetFileName(a_szPath);
     Entry *pEntry = &m_aEntries[0];
@@ -142,7 +142,7 @@ const TCHAR *TUnk7F0B070C::GetBaseModel(const TCHAR *a_szPath)
     return szName;
 }
 
-const TCHAR *TUnk7F0B070C::GetFileName(const TCHAR *a_szPath)
+const TCHAR *ACostumeManager::GetFileName(const TCHAR *a_szPath)
 {
     TINT i = TStringManager::String8Length(a_szPath);
     i--;
@@ -159,7 +159,7 @@ const TCHAR *TUnk7F0B070C::GetFileName(const TCHAR *a_szPath)
     return a_szPath;
 }
 
-void TUnk7F0B070C::Save()
+void ACostumeManager::Save()
 {
     g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_uiUnk154 = g_oTheApp.m_pUnk2C->m_uiUnk154;
 }

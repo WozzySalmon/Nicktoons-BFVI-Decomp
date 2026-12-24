@@ -4,10 +4,10 @@
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadSKU.h"
 #include "game/SaveLoadJobs.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F0A7C60.h"
-#include "game/TUnk7F0A8F68.h"
-#include "game/TUnk7F0ADAC0.h"
+#include "game/AMenuBackground.h"
+#include "game/ASaveFile.h"
+#include "game/ATPLFile.h"
+#include "game/GCStartTextState.h"
 #include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TFile.h"
@@ -31,7 +31,7 @@ const TCHAR *SaveLoadSKU::ms_szFileName = "NToons06";
 void *SaveLoadSKU::ms_pIcon = TNULL;
 void *SaveLoadSKU::ms_pBanner = TNULL;
 
-SaveLoadSKU::SaveLoadSKU(TUnk7F0A7C60 *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_None), m_pJob(TNULL)
+SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_None), m_pJob(TNULL)
 {
     m_fTextTime = 0.0f;
     m_iFileNo = -1;
@@ -109,7 +109,7 @@ void SaveLoadSKU::CancelJob()
 void SaveLoadSKU::StartLoad()
 {
     m_iMode = MODE_Load;
-    m_pJob = new TUnk7F0ADAC0(0x1CE, 0, 5.0f, 30.0f);
+    m_pJob = new GCStartTextState(0x1CE, 0, 5.0f, 30.0f);
 }
 
 void SaveLoadSKU::StartSettingsSave()
@@ -118,7 +118,7 @@ void SaveLoadSKU::StartSettingsSave()
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk4;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartEndLevelSave()
@@ -127,7 +127,7 @@ void SaveLoadSKU::StartEndLevelSave()
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk5;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::Unk19()
@@ -136,7 +136,7 @@ void SaveLoadSKU::Unk19()
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk6;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartAutosave()
@@ -145,13 +145,13 @@ void SaveLoadSKU::StartAutosave()
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Autosave;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartAutosaveCheck()
 {
     m_iMode = MODE_Unk8;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartNewGameSave()
@@ -160,25 +160,25 @@ void SaveLoadSKU::StartNewGameSave()
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = MODE_Unk3;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartLoadGameLoad()
 {
     m_iMode = MODE_Unk2;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartNewGameLoad()
 {
     m_iMode = MODE_Unk1;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::Unk25()
 {
     m_iMode = MODE_Unk9;
-    m_pJob = new TUnk7F0A9044();
+    m_pJob = new GCCheckCardState();
 }
 
 // TTRUE when the operation is over.
@@ -186,7 +186,7 @@ TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AGameState::OnUpdate(a_fDeltaTime);
     if (m_fTextTime > 0.0f) {
-        if (m_oText.GetState() == TUnk7F06B4D4::STATE_Open)
+        if (m_oText.GetState() == AGUIMenu::STATE_Open)
             m_fTextTime -= a_fDeltaTime;
         if (m_fTextTime > 0.0f)
             return TFALSE;
@@ -226,11 +226,11 @@ void SaveLoadSKU::FillFileHeader()
     TStringManager::StringUnicodeToChar(pComment, wszText, -1);
     T2Locale::ms_pSingleton->GetString(wszText2, 0x40, 0x1F7);
     TStringManager::StringUnicodeToChar(pComment2, wszText2, -1);
-    TUnk7F0A8F68 oBanner;
+    ATPLFile oBanner;
     oBanner.m_pFile = ms_pBanner;
     void *pBannerData = oBanner.GetImageData(oBanner.GetImageHeader(0));
     TUtil::MemCopy(pComment + 0x40, pBannerData, 0x1800);
-    TUnk7F0A8F68 oIcon;
+    ATPLFile oIcon;
     oIcon.m_pFile = ms_pIcon;
     void *pIconData = oIcon.GetImageData(oIcon.GetImageHeader(0));
     TUtil::MemCopy(pComment + 0x1840, pIconData, 0x800);
@@ -238,7 +238,7 @@ void SaveLoadSKU::FillFileHeader()
 
 void SaveLoadSKU::OnActivate()
 {
-    TUnk7F05023C *pBackground = TSingleton<TUnk7F05023C>::ms_pSingleton;
+    AMenuBackground *pBackground = TSingleton<AMenuBackground>::ms_pSingleton;
     pBackground->ShowForState(0x3C);
     pBackground->Show();
     m_oText.Show();
@@ -247,7 +247,7 @@ void SaveLoadSKU::OnActivate()
 
 void SaveLoadSKU::OnDeactivate()
 {
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oText.Hide();
     SaveLoad::OnDeactivate();
 }

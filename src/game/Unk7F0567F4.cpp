@@ -7,13 +7,13 @@
 #include "game/AFrontEndSaveStates.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ACreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ACreateSaveGameMenuState::CreateTObject() { return (TObject *)new ACreateSaveGameMenuState(); }
@@ -55,15 +55,15 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 // Starts a new game in the first slot.
 void ACreateSaveGameMenuState::StartNewGame()
 {
-    TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(0);
+    ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(0);
     rSlot.m_oUnk4.Reset();
     rSlot.m_iUnk0 = 1;
     lbl_801352C8->SaveLevel(0, &rSlot.m_oUnk4, 1, 0);
     // The file in memory becomes this one, but keeps its settings.
-    TUnk7F0A7F4C oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+    AGameSettings oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
     g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-    TUtil::MemCopy(g_oTheApp.m_pUnk2C, &rSlot.m_oUnk4, sizeof(TUnk7F0A7A5C));
+    TUtil::MemCopy(g_oTheApp.m_pUnk2C, &rSlot.m_oUnk4, sizeof(ASavedGame));
     g_oTheApp.SetSlot(0);
 }
 
@@ -103,7 +103,7 @@ void ACreateSaveGameMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
 }
 
-void ACreateSaveGameMenuState::SetFile(TUnk7F0A7C60 *a_pFile)
+void ACreateSaveGameMenuState::SetFile(ASaveFile *a_pFile)
 {
     m_pFile = a_pFile;
 }

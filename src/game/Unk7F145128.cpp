@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F033410.h"
+#include "game/AWorldLight.h"
 #include "game/ALight.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F0CFlags.h"
@@ -95,7 +95,7 @@ void APointLight::GetLight(const TVector4 &a_rcPosition, TFLOAT a_fDistance, TUI
 {
     TFLOAT fFade = powf(a_fDistance / m_fUnk68, 4.0f);
     TMath::Clip(fFade, 0.0f, 1.0f);
-    TUnk7F033410 *pWorld = TUnk7F033410::ms_pSingleton;
+    AWorldLight *pWorld = AWorldLight::ms_pSingleton;
     TFLOAT fOwnR;
     TFLOAT fOwnG;
     TFLOAT fOwnB;

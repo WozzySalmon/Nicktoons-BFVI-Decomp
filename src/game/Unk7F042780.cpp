@@ -15,18 +15,18 @@
 #include "game/ARenderer.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/TUnk7F05023C.h"
-#include "game/TUnk7F086C1C.h"
+#include "game/AMenuBackground.h"
+#include "game/AGameEventManager.h"
 #include "game/ASubtitleManager.h"
 #include "game/AInputManager2.h"
-#include "game/TUnk801350BC.h"
+#include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
 
 extern T2GlobalAllocator lbl_80136388;
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TINT MakeMask(TINT a_iIndex1, TINT a_iIndex2);
@@ -90,11 +90,11 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             && (!IsCreated(lbl_801352EC) || !lbl_801352EC->IsUnkC45C() || (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()))) {
             m_oText.RemoveSelf();
             g_oTheApp.SetRenderWorld(TFALSE);
-            TUnk801350BC::ms_pSingleton->PauseNow();
+            AMusicManager::ms_pSingleton->PauseNow();
             PlayMovie(0);
         } else {
             if (m_bShowBackground == TTRUE) {
-                TUnk7F05023C *pBackground = TSingleton<TUnk7F05023C>::ms_pSingleton;
+                AMenuBackground *pBackground = TSingleton<AMenuBackground>::ms_pSingleton;
                 pBackground->SetType(1);
                 pBackground->Show();
                 m_bShowBackground = TFALSE;
@@ -167,14 +167,14 @@ void AMovieState::OnDeactivate()
     AInputManager2::ms_pSingleton->SetContext(m_iOldMode);
     SetRenderMask(m_iOldGroups);
     g_oTheApp.SetRenderWorld(TTRUE);
-    TSingleton<TUnk7F05023C>::ms_pSingleton->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oText.RemoveSelf();
 }
 
 void AMovieState::OnRemoval()
 {
-    TUnk801350BC::ms_pSingleton->QueuePause(TFALSE, 1.0f, 0);
-    TUnk7F086C1C *pGame = lbl_801352C8;
+    AMusicManager::ms_pSingleton->QueuePause(TFALSE, 1.0f, 0);
+    AGameEventManager *pGame = lbl_801352C8;
     TString8 strName(m_aMovies[0]);
     if (strName.Find("Hub", 0) != -1 && AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
         pGame->ShowLoading(1);

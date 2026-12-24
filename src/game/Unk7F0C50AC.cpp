@@ -9,8 +9,8 @@
 #include "game/AEntityFactory.h"
 #include "game/AEntityHash.h"
 #include "game/AEnemyManager.h"
-#include "game/TUnk8013558C.h"
-#include "game/TUnk80196104.h"
+#include "game/APlayerManager.h"
+#include "game/TResetMonitor.h"
 #include "game/AEntityFramework.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TTRB.h"
@@ -187,7 +187,7 @@ void AEntityFactory::AddEnemyCount(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd)
             it->m_Second.Need(a_iCount);
         it->m_Second.AddTotal(a_iCount);
     } else {
-        TUnk7F0C5F14Val oCount;
+        AEnemyCount oCount;
         oCount.m_iCount = a_iCount;
         oCount.m_iTotal = a_iCount;
         m_oEnemyCounts.Insert(a_iKind, oCount);
@@ -201,11 +201,11 @@ void AEntityFactory::CreatePools()
     EnemyCounts::Iterator itEnd = m_oEnemyCounts.End();
     AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
     for (it = m_oEnemyCounts.Begin(); it != itEnd; ++it) {
-        TUnk80196104::ms_pSingleton->ExitOnReset(1);
+        TResetMonitor::ms_pSingleton->ExitOnReset(1);
         Unk7F0D7710(it->m_First);
         iCount += it->m_Second.m_iCount;
         pManager->InitEnemyPool(it->m_First, it->m_Second.m_iCount);
-        TUnk80196104::ms_pSingleton->ExitOnReset(1);
+        TResetMonitor::ms_pSingleton->ExitOnReset(1);
     }
     m_oEnemyCounts.Clear();
     pManager->InitEnemyUpdatePool(iCount);

@@ -5,18 +5,18 @@
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
 #include "game/TUnk7F0665A4.h"
-#include "game/TUnk7F06E174.h"
+#include "game/AGUIMenuEntry.h"
 #include "game/AGUIManager.h"
 
-TUnk7F06E174::TUnk7F06E174(const TWCHAR *a_wszLabel, const TUnk7F06E174Style *a_pStyle)
-    : TUnk7F07347C(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_pStyle(a_pStyle)
+AGUIMenuEntry::AGUIMenuEntry(const TWCHAR *a_wszLabel, const AGUIMenuEntryStyle *a_pStyle)
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_pStyle(a_pStyle)
 {
     Init(a_wszLabel);
     ShowFrame(TFALSE);
     InitAnimation();
 }
 
-TUnk7F06E174::~TUnk7F06E174()
+AGUIMenuEntry::~AGUIMenuEntry()
 {
     m_oLabel.RemoveSelf();
     m_oLabelArea.RemoveSelf();
@@ -25,14 +25,14 @@ TUnk7F06E174::~TUnk7F06E174()
     m_oContent.RemoveSelf();
 }
 
-void TUnk7F06E174::Tick(TFLOAT a_fDeltaTime)
+void AGUIMenuEntry::Tick(TFLOAT a_fDeltaTime)
 {
     m_oInput.Update(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F06E174::Init(const TWCHAR *a_wszLabel)
+void AGUIMenuEntry::Init(const TWCHAR *a_wszLabel)
 {
     T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     m_oLabel.SetFont(pFont, m_pStyle->m_fLabelWidth);
@@ -65,7 +65,7 @@ void TUnk7F06E174::Init(const TWCHAR *a_wszLabel)
     m_oInput.AddMapping(1, TFALSE, -1.0f);
 }
 
-void TUnk7F06E174::UpdateSize()
+void AGUIMenuEntry::UpdateSize()
 {
     TFLOAT fCornerWidth, fCornerHeight;
     GetCornerSize(fCornerWidth, fCornerHeight);
@@ -81,7 +81,7 @@ void TUnk7F06E174::UpdateSize()
     SetDimensions(fWidth, fHeight);
 }
 
-void TUnk7F06E174::SetEnabled(TBOOL a_bEnabled)
+void AGUIMenuEntry::SetEnabled(TBOOL a_bEnabled)
 {
     if (a_bEnabled)
         m_oLabel.SetColour(PackColour(m_pStyle->m_afHighlightedColour[0], m_pStyle->m_afHighlightedColour[1], m_pStyle->m_afHighlightedColour[2], 1.0f));
@@ -90,13 +90,13 @@ void TUnk7F06E174::SetEnabled(TBOOL a_bEnabled)
     m_bEnabled = a_bEnabled;
 }
 
-void TUnk7F06E174::Select()
+void AGUIMenuEntry::Select()
 {
     m_oLabel.SetColour(PackColour(m_pStyle->m_afSelectedColour[0], m_pStyle->m_afSelectedColour[1], m_pStyle->m_afSelectedColour[2], 1.0f));
     m_oScale.SetPlaying(TTRUE, TFALSE);
 }
 
-void TUnk7F06E174::Deselect()
+void AGUIMenuEntry::Deselect()
 {
     if (m_bEnabled == TTRUE) {
         m_oLabel.SetColour(PackColour(m_pStyle->m_afHighlightedColour[0], m_pStyle->m_afHighlightedColour[1], m_pStyle->m_afHighlightedColour[2], 1.0f));
@@ -106,16 +106,16 @@ void TUnk7F06E174::Deselect()
     }
 }
 
-void TUnk7F06E174::SetStyle(const TUnk7F07347CStyle *a_pStyle)
+void AGUIMenuEntry::SetStyle(const AGUIFrameStyle *a_pStyle)
 {
-    TUnk7F07347C::SetStyle(a_pStyle);
+    AGUIFrame::SetStyle(a_pStyle);
     UpdateSize();
 }
 
-void TUnk7F06E174::InitAnimation()
+void AGUIMenuEntry::InitAnimation()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUnk7F0676F4 oSettings;
+    AAnimatedValueSettings oSettings;
     oSettings.m_iUnk0C = 0;
     oSettings.m_iUnk18 = 2;
     oSettings.m_fUnk00 = pData->m_fUnk5E8;
@@ -125,13 +125,13 @@ void TUnk7F06E174::InitAnimation()
     m_oScale.SetSettings(oSettings);
 }
 
-void TUnk7F06E174::UpdateScale(TFLOAT a_fDeltaTime)
+void AGUIMenuEntry::UpdateScale(TFLOAT a_fDeltaTime)
 {
     m_oScale.Update(a_fDeltaTime);
     SetElementScale(&m_oLabel, 1.0f, m_oScale.GetValue());
 }
 
-TBOOL TUnk7F06E174::IsPressed()
+TBOOL AGUIMenuEntry::IsPressed()
 {
     return m_oScale.IsFinished() ? TFALSE : m_oInput.IsJustDown(1);
 }

@@ -3,11 +3,11 @@
 #include "toshi/TEmptyName.h"
 #include "game/AArtMenuState.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F065C84.h"
+#include "game/AFullScreenPicture.h"
 #include "game/T2GUI.h"
 #include "toshi/TMath.h"
 
-extern TUnk7F065C84 lbl_800CB640; // the picture behind the menu
+extern AFullScreenPicture lbl_800CB640; // the picture behind the menu
 
 static inline TBOOL IsPictureLoaded() { return !lbl_800CB640.GetState(); }
 

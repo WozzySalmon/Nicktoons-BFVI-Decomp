@@ -6,7 +6,7 @@
 
 #include "toshi/Defines.h"
 
-class TUnk7F014BB4;
+class ASoundData;
 class TVector4;
 
 TINT FindSound(const TCHAR *a_szName);
@@ -46,7 +46,7 @@ TINT GetStreamSoundSample(TINT a_iVoice);
 void SetSpeakerMode(TINT a_iMode);
 TINT GetSpeakerMode();
 TINT GetSpeechChannel();
-TUnk7F014BB4 *GetSoundData();
+ASoundData *GetSoundData();
 void ResetSound();
 void StopAllSounds();
 TBOOL IsLevelSoundLoading();

@@ -7,13 +7,13 @@
 #include "game/AFrontEndSaveStates.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F086C1C.h"
-#include "game/TUnk7F0A7C60.h"
+#include "game/AGameEventManager.h"
+#include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
-extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
+extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *APreNewGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *APreNewGameMenuState::CreateTObject() { return (TObject *)new APreNewGameMenuState(); }
@@ -81,7 +81,7 @@ void APreNewGameMenuState::SetState(TINT a_iState)
 void APreNewGameMenuState::OnInsertion()
 {
     m_iState = 1;
-    m_pFile = new TUnk7F0A7C60();
+    m_pFile = new ASaveFile();
     m_oUnk2C.Hide();
     m_oUnk290.Hide();
     ABaseMenuState::OnInsertion();
@@ -91,9 +91,9 @@ void APreNewGameMenuState::OnInsertion()
 void APreNewGameMenuState::CopyGameToSlot()
 {
     g_oTheApp.SetSlot(0);
-    TUnk7F0A7C28Record &rSlot = m_pFile->m_pUnkC->GetSlot(0);
+    ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(0);
     rSlot.m_iUnk0 = 1;
-    TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(TUnk7F0A7A5C));
+    TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(ASavedGame));
     m_pFile->m_pUnkC->m_oUnk420 = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
 }
 
@@ -127,7 +127,7 @@ void APreNewGameMenuState::OnRemoval()
         if (!AAutosaveManager::GetSingleton()->IsUnk35C()) {
             g_oTheApp.SetSlot(0);
             g_oTheApp.m_pUnk2C->Reset();
-            TUnk7F0A7C28Record &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(0);
+            ASaveSlot &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(0);
             rSlot.m_oUnk4.Reset();
             rSlot.m_iUnk0 = 1;
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);

@@ -1,7 +1,7 @@
-// Unit 0x7F184240-0x7F18499C: GX data buffers (TUnk7F2B38EC), ported from Nicktoons Unite.
+// Unit 0x7F184240-0x7F18499C: GX data buffers (TGCBuffer), ported from Nicktoons Unite.
 
 #include <new>
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 #include "toshi/TMemory.h"
 #include "toshi/TDList.h"
 
@@ -9,14 +9,14 @@ TGenericDList lbl_801363A0;
 
 extern "C" void fn_80013F34(void *a_pAddr, TUINT a_uiSize); // DCFlushRange
 
-TUnk7F2B38EC::TUnk7F2B38EC() {}
+TGCBuffer::TGCBuffer() {}
 
-TUnk7F2B38EC::~TUnk7F2B38EC() { Remove(); }
+TGCBuffer::~TGCBuffer() { Remove(); }
 
-void TUnk7F2B38EC::Unk28() {}
+void TGCBuffer::Unk28() {}
 
 // Puts the buffer on the list of those to delete.
-void TUnk7F2B38EC::Release()
+void TGCBuffer::Release()
 {
     m_pNext = lbl_801363A0.End();
     m_pPrev = lbl_801363A0.Tail();
@@ -25,17 +25,17 @@ void TUnk7F2B38EC::Release()
 }
 
 // Deletes the buffers on the list.
-void TUnk7F2B38EC::DestroyBuffers()
+void TGCBuffer::DestroyBuffers()
 {
     TGenericDList::TNode *pNode = lbl_801363A0.Begin();
     while (pNode != lbl_801363A0.End()) {
         TGenericDList::TNode *pNext = pNode->Next();
-        delete static_cast<TUnk7F2B38EC *>(pNode);
+        delete static_cast<TGCBuffer *>(pNode);
         pNode = pNext;
     }
 }
 
-void TUnk7F2B38EC::Clear()
+void TGCBuffer::Clear()
 {
     TUINT8 *p = (TUINT8 *)GetData();
     TUINT8 *pEnd = p + m_uiSize;
@@ -45,7 +45,7 @@ void TUnk7F2B38EC::Clear()
     }
 }
 
-TUnk7F2B39D4::TUnk7F2B39D4(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
+TGCSingleBuffer::TGCSingleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_pData = (TUINT8 *)TMemalign((a_uiAlignment + 0x1F) & ~0x1F, uiSize, TNULL);
@@ -54,9 +54,9 @@ TUnk7F2B39D4::TUnk7F2B39D4(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
     m_uiFlags = a_bFlag;
 }
 
-TUnk7F2B39D4::~TUnk7F2B39D4() { TFree(m_pData); }
+TGCSingleBuffer::~TGCSingleBuffer() { TFree(m_pData); }
 
-void *TUnk7F2B39D4::Lock()
+void *TGCSingleBuffer::Lock()
 {
     if (m_uiFlags & 1)
         Clear();
@@ -64,15 +64,15 @@ void *TUnk7F2B39D4::Lock()
     return m_pData;
 }
 
-void TUnk7F2B39D4::Unlock()
+void TGCSingleBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     fn_80013F34(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B39D4::GetData() { return m_pData; }
+void *TGCSingleBuffer::GetData() { return m_pData; }
 
-TUnk7F2B3B28::TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
+TGCDoubleBuffer::TGCDoubleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     TUINT uiAlignment = a_uiAlignment;
@@ -93,9 +93,9 @@ TUnk7F2B3B28::TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
     }
 }
 
-TUnk7F2B3B28::~TUnk7F2B3B28() { TFree(m_pData); }
+TGCDoubleBuffer::~TGCDoubleBuffer() { TFree(m_pData); }
 
-void *TUnk7F2B3B28::Lock()
+void *TGCDoubleBuffer::Lock()
 {
     m_uiCurrent++;
     if ((TINT)m_uiCurrent >= (TINT)m_uiNumBuffers)
@@ -106,17 +106,17 @@ void *TUnk7F2B3B28::Lock()
     return m_aBuffers[m_uiCurrent].m_pData;
 }
 
-void TUnk7F2B3B28::Unlock()
+void TGCDoubleBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     fn_80013F34(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B3B28::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
+void *TGCDoubleBuffer::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
 
-void TUnk7F2B3B28::Unk28()
+void TGCDoubleBuffer::Unk28()
 {
-    TUnk7F2B38EC::Unk28();
+    TGCBuffer::Unk28();
     m_aBuffers[m_uiCurrent].m_uiPad = m_uiUnk0C;
 }
 
@@ -156,4 +156,4 @@ void TUnk7F2B3DA0::Release()
         delete this;
 }
 
-void TUnk7F2B3DA0::Unk28() { TUnk7F2B38EC::Unk28(); }
+void TUnk7F2B3DA0::Unk28() { TGCBuffer::Unk28(); }

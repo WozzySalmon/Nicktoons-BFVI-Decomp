@@ -8,9 +8,9 @@
 
 class APickupableComponent;
 class AShakerComponent;
-class TUnk7F07A048;
+class AUsePrompt;
 class AShadow;
-class TUnk7F166FE4;
+class ABounceMatComponent;
 struct AAttackMessage;
 
 // A prop that players can touch, hit and use (0x3D0 bytes). Its data says what
@@ -148,7 +148,7 @@ public:
     TFLOAT m_fSpawnPickupsDelay; // 0x1E8
     TFLOAT m_fSpawnPickupsTime; // 0x1EC
     APickupableComponent *m_pPickupable; // 0x1F0
-    TUnk7F166FE4 *m_pMat;       // 0x1F4
+    ABounceMatComponent *m_pMat;       // 0x1F4
     AShakerComponent *m_pShaker; // 0x1F8
     AFXCompositionInstance m_oExplosionFX; // 0x200
     AFXCompositionInstance m_oImpactFX;    // 0x2D0
@@ -158,7 +158,7 @@ public:
     TINT m_iImpactSound;        // 0x3C0
     TINT m_iExplosionSound;     // 0x3C4
     AShadow *m_pShadow;    // 0x3C8
-    TUnk7F07A048 *m_pIcon;      // 0x3CC
+    AUsePrompt *m_pIcon;      // 0x3CC
 };
 
 inline APropInteractable::Flags::Flags()

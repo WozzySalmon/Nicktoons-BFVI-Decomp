@@ -6,7 +6,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AOozeSandGrunt.h"
 #include "game/AOozeSandGruntBehaviour.h"
-#include "game/TUnk7F158A78.h"
+#include "game/AModelProjectile.h"
 #include "toshi/TMemory.h"
 
 TDEFINE_CLASS(AOozeSandGrunt, ASandGruntMissile, 0x10000, 16);
@@ -43,7 +43,7 @@ TFLOAT AOozeSandGrunt::GetVisualRange() { return GetData()->m_fVisualRange; }
 TINT AOozeSandGrunt::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 TFLOAT AOozeSandGrunt::GetWidthScale() { return GetData()->m_fWidthScale; }
 TFLOAT AOozeSandGrunt::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
-TINT AOozeSandGrunt::GetProjectileType() { return PROJECTILETYPE_Unk7F167CB0; }
+TINT AOozeSandGrunt::GetProjectileType() { return PROJECTILETYPE_SandGruntBall2; }
 TFLOAT AOozeSandGrunt::GetLeaderRange() { return GetData()->m_fLeaderRange * GetData()->m_fLeaderRange; }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

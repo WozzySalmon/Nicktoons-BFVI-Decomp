@@ -1,4 +1,4 @@
-// Unit 0x7F050228-0x7F051150: TUnk7F05023C, the front end's data and what is
+// Unit 0x7F050228-0x7F051150: AMenuBackground, the front end's data and what is
 // behind the menus, and the table of menu states.
 #include <new>
 #include "toshi/TRenderName.h"
@@ -17,8 +17,8 @@
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
 #include "game/SaveGameMenuStates.h"
-#include "game/TUnk7F043934.h"
-#include "game/TUnk7F05023C.h"
+#include "game/ADebugMenuState.h"
+#include "game/AMenuBackground.h"
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
 
@@ -71,8 +71,8 @@ public:
 
 extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
-inline TSingleton<TUnk7F05023C>::TSingleton() { ms_pSingleton = static_cast<TUnk7F05023C *>(this); }
-inline TSingleton<TUnk7F05023C>::~TSingleton() { ms_pSingleton = TNULL; }
+inline TSingleton<AMenuBackground>::TSingleton() { ms_pSingleton = static_cast<AMenuBackground *>(this); }
+inline TSingleton<AMenuBackground>::~TSingleton() { ms_pSingleton = TNULL; }
 
 TUnk7F050228::TUnk7F050228()
 {
@@ -80,7 +80,7 @@ TUnk7F050228::TUnk7F050228()
     m_iUnk8 = 2;
 }
 
-TUnk7F05023C::TUnk7F05023C()
+AMenuBackground::AMenuBackground()
     : m_pTRB(TNULL), m_pData(TNULL)
 {
     m_iType = Type_None;
@@ -90,27 +90,27 @@ TUnk7F05023C::TUnk7F05023C()
     LoadData();
 }
 
-TUnk7F05023C::~TUnk7F05023C()
+AMenuBackground::~AMenuBackground()
 {
     FreeData();
 }
 
-void TUnk7F05023C::Destroy()
+void AMenuBackground::Destroy()
 {
     m_pUnk94->Unload();
     delete m_pUnk94;
 }
 
-void TUnk7F05023C::LoadData()
+void AMenuBackground::LoadData()
 {
     TString8 strFile("data/gui/frontendmenudata.trb");
     m_pTRB = new TTRB();
     if (m_pTRB->Load(strFile.GetBuffer(), 0) != TTRB::ERROR_OK)
         return;
-    m_pData = (TUnk7F05023CData *)m_pTRB->GetSymbolAddress("Main");
+    m_pData = (AFrontEndMenuData *)m_pTRB->GetSymbolAddress("Main");
 }
 
-void TUnk7F05023C::FreeData()
+void AMenuBackground::FreeData()
 {
     delete m_pTRB;
     m_pTRB = TNULL;
@@ -209,7 +209,7 @@ void EnterMenuState(TINT a_iId)
         pState = new (g_apPoolBlocks[0]) ABonus2MenuState();
         break;
     case 0x33:
-        pState = new (g_apPoolBlocks[0]) TUnk7F043934();
+        pState = new (g_apPoolBlocks[0]) ADebugMenuState();
         break;
     case 0x1f:
         pState = new (g_apPoolBlocks[0]) ANewGameMenuState();
@@ -444,57 +444,57 @@ void ABaseMenuState::Enter(TINT a_iUnk)
     AGameStateController::ms_pSingleton->PushState(this);
 }
 
-void TUnk7F05023C::Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8)
+void AMenuBackground::Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8)
 {
     m_oUnk04.m_iUnk4 = a_iUnk4;
     m_oUnk04.m_iUnk8 = a_iUnk8;
 }
 
-void TUnk7F05023C::Unk7F050D20(TINT a_iUnk4)
+void AMenuBackground::Unk7F050D20(TINT a_iUnk4)
 {
     m_oUnk04.m_iUnk4 = a_iUnk4;
 }
 
-void TUnk7F05023C::ShowType1()
+void AMenuBackground::ShowType1()
 {
     m_bShown = TTRUE;
     m_iUnk98 = 1;
     m_pUnk94->m_bShown = 1;
 }
 
-void TUnk7F05023C::HideType1()
+void AMenuBackground::HideType1()
 {
     m_bShown = TFALSE;
     m_iUnk98 = 0;
     m_pUnk94->m_bShown = 0;
 }
 
-void TUnk7F05023C::ShowType2()
+void AMenuBackground::ShowType2()
 {
     m_bShown = TTRUE;
     m_pUnk94->m_bShown = 1;
 }
 
-void TUnk7F05023C::HideType2()
+void AMenuBackground::HideType2()
 {
     m_bShown = TFALSE;
     m_pUnk94->m_bShown = 0;
 }
 
-void TUnk7F05023C::ShowMovie()
+void AMenuBackground::ShowMovie()
 {
     if (!lbl_801350A8->IsMoviePlaying())
         lbl_801350A8->PlayMovie("Test", 11, 0.0f, 0);
     m_bShown = TTRUE;
 }
 
-void TUnk7F05023C::HideMovie()
+void AMenuBackground::HideMovie()
 {
     lbl_801350A8->StopMovie();
     m_bShown = TFALSE;
 }
 
-void TUnk7F05023C::Hide()
+void AMenuBackground::Hide()
 {
     switch (m_iType) {
     case Type_Unk1:
@@ -509,7 +509,7 @@ void TUnk7F05023C::Hide()
     }
 }
 
-void TUnk7F05023C::Show()
+void AMenuBackground::Show()
 {
     switch (m_iType) {
     case Type_Unk1:
@@ -524,9 +524,9 @@ void TUnk7F05023C::Show()
     }
 }
 
-void TUnk7F05023C::Create()
+void AMenuBackground::Create()
 {
-    TUnk7F05023CData *pData = m_pData;
+    AFrontEndMenuData *pData = m_pData;
     TFLOAT fWidth;
     TFLOAT fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
@@ -535,16 +535,16 @@ void TUnk7F05023C::Create()
     m_oUnk14.Create(fWidth, fHeight);
     m_oUnk14.SetColour(((TINT)(pData->m_afColour[0] * 255.0f) << 24) | ((TINT)(pData->m_afColour[1] * 255.0f) << 16) |
                        ((TINT)(pData->m_afColour[2] * 255.0f) << 8) | 0xFF);
-    m_pUnk94 = new TUnk7F072E50();
+    m_pUnk94 = new AMenuVortex();
     m_pUnk94->Load();
 }
 
-void TUnk7F05023C::Unk7F05100C()
+void AMenuBackground::Unk7F05100C()
 {
 }
 
 // Shows what goes behind the state with the number a_iState.
-void TUnk7F05023C::ShowForState(TINT a_iState)
+void AMenuBackground::ShowForState(TINT a_iState)
 {
     TINT iType;
     switch (a_iState) {
@@ -620,7 +620,7 @@ void TUnk7F05023C::ShowForState(TINT a_iState)
     SetType(iType);
 }
 
-void TUnk7F05023C::SetType(TINT a_iType)
+void AMenuBackground::SetType(TINT a_iType)
 {
     if (m_iType != a_iType || !m_bShown) {
         Hide();
@@ -629,7 +629,7 @@ void TUnk7F05023C::SetType(TINT a_iType)
     }
 }
 
-void TUnk7F05023C::Update(TFLOAT a_fDeltaTime)
+void AMenuBackground::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk94 != TNULL)
         m_pUnk94->Update(a_fDeltaTime);

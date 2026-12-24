@@ -3,19 +3,19 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F06A4D8.h"
+#include "game/AGUIValueList.h"
 
-TUnk7F06FAE0::TUnk7F06FAE0(TINT a_iNumVisible, const TUnk7F06A4D8Style *a_pStyle)
-    : TUnk7F06A4D8(a_iNumVisible, a_pStyle)
+AGUIHorizontalList::AGUIHorizontalList(TINT a_iNumVisible, const AGUIValueListStyle *a_pStyle)
+    : AGUIValueList(a_iNumVisible, a_pStyle)
 {
     Init();
 }
 
-TUnk7F06FAE0::~TUnk7F06FAE0()
+AGUIHorizontalList::~AGUIHorizontalList()
 {
 }
 
-void TUnk7F06FAE0::Init()
+void AGUIHorizontalList::Init()
 {
     m_oInput.AddMapping(4, TTRUE, g_fRepeatTime);
     m_oInput.AddMapping(5, TTRUE, g_fRepeatTime);
@@ -39,7 +39,7 @@ void TUnk7F06FAE0::Init()
         AddChildTail(&m_aArrows[i]);
 }
 
-void TUnk7F06FAE0::Layout()
+void AGUIHorizontalList::Layout()
 {
     TFLOAT fX = 0.0f;
     TFLOAT fMaxHeight = 0.0f;
@@ -74,7 +74,7 @@ void TUnk7F06FAE0::Layout()
         SetDimensions(m_pStyle->m_fWidth, fMaxHeight);
 }
 
-void TUnk7F06FAE0::UpdateInput(TFLOAT a_fDeltaTime)
+void AGUIHorizontalList::UpdateInput(TFLOAT a_fDeltaTime)
 {
     AInputHelperResult oPrevious = m_oInput.IsJustDownWithResult(4);
     AInputHelperResult oNext = m_oInput.IsJustDownWithResult(5);
