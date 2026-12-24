@@ -728,7 +728,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F087270.cpp"),
             Object(Matching, "game/TUnk7F087668.cpp"),
             Object(Matching, "game/ALocaleManager.cpp"),
-            Object(NonMatching, "game/Unk7F087AD0.cpp"),
+            Object(Matching, "game/Unk7F087AD0.cpp"),
             Object(Matching, "game/Unk7F08C204.cpp"),
             Object(Matching, "game/Unk7F08C21C.cpp"),
             Object(NonMatching, "game/Unk7F08C314.cpp"),

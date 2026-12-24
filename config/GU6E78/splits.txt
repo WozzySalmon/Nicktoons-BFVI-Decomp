@@ -1435,7 +1435,7 @@ game/TUnk7F087270.cpp:
 game/TUnk7F087668.cpp:
 	.vmtext     start:0x7F087668 end:0x7F0877E0
 	.rodata     start:0x80054160 end:0x80054180
-	.sdata      start:0x801352C0 end:0x801352C8
+	.sdata      start:0x801352C0 end:0x801352C4
 
 game/ALocaleManager.cpp:
 	.vmtext     start:0x7F0877E0 end:0x7F087AD0
@@ -1445,7 +1445,7 @@ game/ALocaleManager.cpp:
 game/Unk7F087AD0.cpp:
 	.vmtext     start:0x7F087AD0 end:0x7F08C204
 	.rodata     start:0x80054290 end:0x800544F4
-	.sdata      start:0x801352C8 end:0x801352E8
+	.sdata      start:0x801352C8 end:0x801352E8 align:4
 	.sbss       start:0x80136244 end:0x80136250
 
 game/Unk7F08C204.cpp:

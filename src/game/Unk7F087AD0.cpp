@@ -141,17 +141,22 @@ void TUnk7F086C1C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
+// Whether the file could be loaded. An inline: comparing its result with TTRUE
+// is what keeps the first load's 0 out of Load's second TNULL.
+static inline TBOOL LoadTRB(TTRB &a_rTRB, const TCHAR *a_szFileName)
+{
+    return a_rTRB.Load(a_szFileName, 0) == TTRB::ERROR_OK;
+}
+
 void TUnk7F086C1C::Load()
 {
-    // Not the original's code yet: it doesn't use the first Load's result, 0, for
-    // the second TNULL. That needs the end of a loop after the first return.
-    if (m_oGameTRB.Load("Data/GEMData/LevelData.trb", 0) != TTRB::ERROR_OK) {
+    if (LoadTRB(m_oGameTRB, "Data/GEMData/LevelData.trb") != TTRUE) {
         delete m_pGameData;
         m_pGameData = TNULL;
         return;
     }
     m_pGameData = (GameData *)m_oGameTRB.GetSymbolAddress("GameData");
-    if (m_oSubQuestTRB.Load("Data/GEMData/SubQuestData.trb", 0) != TTRB::ERROR_OK) {
+    if (LoadTRB(m_oSubQuestTRB, "Data/GEMData/SubQuestData.trb") != TTRUE) {
         delete m_pSubQuestData;
         m_pSubQuestData = TNULL;
         return;
@@ -160,7 +165,7 @@ void TUnk7F086C1C::Load()
 
     TString8 strBonusData("data/GEMData/GEMBonusData.trb");
     m_pBonusTRB = new TTRB();
-    if (m_pBonusTRB->Load(strBonusData.GetBuffer(), 0) != TTRB::ERROR_OK)
+    if (LoadTRB(*m_pBonusTRB, strBonusData.GetBuffer()) != TTRUE)
         return;
     m_pBonusData = (BonusData *)m_pBonusTRB->GetSymbolAddress("Main");
     CreateNameTables();
