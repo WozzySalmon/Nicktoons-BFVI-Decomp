@@ -419,3 +419,14 @@ that base's first): `TUnk7F06F378` has the pointer at 0x30 and its own data at
   constants are in Unk7F09427C and again in Unk7F0A4938 (`template TINT
   TSharedBuffer<TFLOAT, 32>::ms_iMainIndexShift;` in both); the linker uses the
   first and keeps the second copy's space.
+
+## An iterator with an empty destructor leaves a zero behind
+
+`~Iterator() {}` makes no code, but every temporary iterator (what `End()`
+returns in a loop's test or an `if`) then ends with a cleanup, after which the
+compiler knows a register is 0 and uses it for the next zero it needs. Signs: a
+`li rN,0` before a branch where ours has it after, or a zero in a saved register.
+T2Vector's iterator has one (AAINetwork::GetClosestNodes, 27 to 7 at once after
+thousands of rewrites of the function), as T2SList's, T2DList's, TDList's,
+TNodeList's and TQList's do. Adding it to T2DynamicVector's, T2RedBlackTree's,
+T2DataVector's, TNodeTree's or TArray's changes nothing in the whole game.

@@ -89,6 +89,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      (`tools/mutate.py` lists them) and is right far more often than the permuter;
      `tools/manyforms.py` ranks thousands of hand-made spellings of one small
      function in a second. Read what a hit changed and write it naturally.
+     `tools/headermut.py` changes one thing at a time in the shared headers and
+     shows which unfinished functions get closer; `--check` tests a hit on the
+     whole game in seconds. A function that resists every rewrite may only need
+     a class to be right.
    - **Permuter:** `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]`
      and `tools/permute_batch.py [--top N] [-s SECONDS] [-j THREADS] [--skip-existing]`.
      Only `fncmp`'s `VERIFIED` counts; treat permuter hits as hints and write

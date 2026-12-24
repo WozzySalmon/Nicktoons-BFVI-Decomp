@@ -10,7 +10,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
-| [`class_vtables_templates.md`](class_vtables_templates.md) | 34 | 421 | 26.4 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 34 | 432 | 27.0 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 95 | 810 | 50.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 541 | 36.8 KB | Stack frames, frame gaps, temporaries, and struct copies |
@@ -66,6 +66,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:397` — Inline virtual functions after the template functions, without the class's own vtable
 - `class_vtables_templates.md:403` — Order of template members in the file
 - `class_vtables_templates.md:406` — Linking a file that owns a class: every inline member is emitted there, in the order written; vtables of local classes come out in reverse; template statics in two files
+- `class_vtables_templates.md:423` — an empty `~Iterator() {}` leaves a known zero in a register: `li rN,0` before a branch where ours has it after
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 

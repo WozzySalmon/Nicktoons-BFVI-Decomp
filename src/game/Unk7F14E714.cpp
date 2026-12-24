@@ -151,9 +151,10 @@ void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_r
 {
     TUINT uiNumNodes = 0;
     TFLOAT fRangeSq = a_fRange * a_fRange;
+    TUINT i = 0;
     SortedNodeRef *pNodes = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, a_uiNodeMaskFlags);
 
-    for (TUINT i = 0; i < uiNumNodes; i++) {
+    for (; i < uiNumNodes; i++) {
         SortedNodeRef oRef;
         oRef.m_pNode = pNodes[i].m_pNode;
         oRef.m_fDistSq = pNodes[i].m_fDistSq;
@@ -738,34 +739,9 @@ void AAINetwork::Unk7F1508A4()
 class AAINetworkProbeEntity : public AInvisibleEntity {
 public:
     // Moves like the player.
-    void LoadPlayerData()
-    {
-        TString8 strPath("data/entities/Players/data.trb");
-        TTRB *pTRB = new TTRB;
-        if (pTRB->Load(strPath.m_pBuffer, 0) != TTRB::ERROR_OK) {
-            if (pTRB)
-                delete pTRB;
-            return;
-        }
+    void LoadPlayerData() TSTRIPPED;
 
-        TFLOAT *pMain = (TFLOAT *)pTRB->GetSymbolAddress("Main");
-        m_pPathfinding->SetFlag(APathfindingComponent::FLAG_Jump);
-        m_pPathfinding->SetFlag(APathfindingComponent::FLAG_DoubleJump);
-        m_pPathfinding->m_fUnk28 = pMain[9];
-        m_pMotor->m_fSpeed = pMain[4];
-        if (pTRB)
-            delete pTRB;
-    }
-
-    AAINetworkProbeEntity()
-    {
-        AInvisibleEntity::SetBBox(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
-        m_pMoveProbe = new AAIMoveProbe(this);
-        m_pMotor = new TUnk7F0BE9A4(this);
-        m_pPathfinding = new APathfindingComponent(this, m_pMotor);
-        LoadPlayerData();
-    }
-
+    AAINetworkProbeEntity() TSTRIPPED;
     virtual ~AAINetworkProbeEntity();
     virtual APathfindingComponent *GetPathfinding();
 
@@ -774,6 +750,49 @@ public:
     TUnk7F0BE9A4 *m_pMotor;                // 0xA8
     TINT m_iUnkAC;                         // 0xAC: not set or read here
 };
+
+inline void AAINetworkProbeEntity::LoadPlayerData()
+{
+    TString8 strPath("data/entities/Players/data.trb");
+    TTRB *pTRB = new TTRB;
+    if (pTRB->Load(strPath.m_pBuffer, 0) != TTRB::ERROR_OK) {
+        if (pTRB)
+            delete pTRB;
+        return;
+    }
+
+    TFLOAT *pMain = (TFLOAT *)pTRB->GetSymbolAddress("Main");
+    m_pPathfinding->SetFlag(APathfindingComponent::FLAG_Jump);
+    m_pPathfinding->SetFlag(APathfindingComponent::FLAG_DoubleJump);
+    m_pPathfinding->m_fUnk28 = pMain[9];
+    m_pMotor->m_fSpeed = pMain[4];
+    if (pTRB)
+        delete pTRB;
+}
+
+inline AAINetworkProbeEntity::AAINetworkProbeEntity()
+{
+    AInvisibleEntity::SetBBox(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
+    m_pMoveProbe = new AAIMoveProbe(this);
+    m_pMotor = new TUnk7F0BE9A4(this);
+    m_pPathfinding = new APathfindingComponent(this, m_pMotor);
+    LoadPlayerData();
+}
+
+inline AAINetworkProbeEntity::~AAINetworkProbeEntity()
+{
+    if (m_pMoveProbe)
+        delete m_pMoveProbe;
+    if (m_pMotor)
+        delete m_pMotor;
+    if (m_pPathfinding)
+        delete m_pPathfinding;
+}
+
+inline APathfindingComponent *AAINetworkProbeEntity::GetPathfinding()
+{
+    return m_pPathfinding;
+}
 
 // cos(50 degrees), read from .sdata2 and negated at run time.
 extern const TFLOAT g_fProbeGroundCos __asm__("lbl_80136C44");
@@ -1117,19 +1136,4 @@ void AAINetwork::Unk7F151978(AAILink *a_pLink)
         if (a_pLink)
             delete a_pLink;
     }
-}
-
-AAINetworkProbeEntity::~AAINetworkProbeEntity()
-{
-    if (m_pMoveProbe)
-        delete m_pMoveProbe;
-    if (m_pMotor)
-        delete m_pMotor;
-    if (m_pPathfinding)
-        delete m_pPathfinding;
-}
-
-APathfindingComponent *AAINetworkProbeEntity::GetPathfinding()
-{
-    return m_pPathfinding;
 }
