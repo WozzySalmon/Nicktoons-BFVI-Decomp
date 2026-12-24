@@ -11,7 +11,7 @@ class ATRBLoaderJob;
 
 struct AWaypointDataNode {
     TUINT8 m_aUnk00[0x30];
-    TVector4 m_vUnk30; // 0x30: its position
+    TVector4 m_vPosition; // 0x30: its position
 };
 
 struct AWaypointDataPoint {

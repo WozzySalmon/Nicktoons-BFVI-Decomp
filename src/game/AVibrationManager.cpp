@@ -246,7 +246,7 @@ void AVibrationManager::CreateMotors()
 {
     m_pMotors = new TVibrator[NUM_MOTORS];
     m_iNumMotors = NUM_MOTORS;
-    if (g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkD == 1)
+    if (g_oTheApp.m_pSaveFile->m_pData->m_oSettings.m_uiVibration == 1)
         m_uiFlags |= FLAG_ENABLED;
     else
         m_uiFlags &= ~FLAG_ENABLED;
@@ -254,7 +254,7 @@ void AVibrationManager::CreateMotors()
 
 void AVibrationManager::SetEnabled(TBOOL a_bEnabled)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetVibration((void *)a_bEnabled);
+    g_oTheApp.m_pSaveFile->m_pData->m_oSettings.SetVibration((void *)a_bEnabled);
     for (TINT i = 0; i < m_iNumMotors; i++) {
         if (m_pMotors[i].m_pController)
             m_pMotors[i].Enable(a_bEnabled);
@@ -333,7 +333,7 @@ TVibrator *AVibrationManager::GetMotor(TINT a_iMotor)
 void AVibrationManager::PlayForPlayers(TINT a_iEffect)
 {
     APlayerManager *pPlayers = lbl_8013558C;
-    TINT iNumPlayers = pPlayers->m_oUnk04.Size();
+    TINT iNumPlayers = pPlayers->m_oPlayers.Size();
     APlayer *pPlayer;
     for (TINT i = 0; i < iNumPlayers; i++) {
         pPlayer = pPlayers->GetPlayerAt(i);
@@ -342,7 +342,7 @@ void AVibrationManager::PlayForPlayers(TINT a_iEffect)
                 AInputDeviceHandle oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }
-            if ((m_iPlayers == 1 || m_iPlayers == 2) && lbl_8013558C->m_oUnk04.Size() == 2 && i == 1) {
+            if ((m_iPlayers == 1 || m_iPlayers == 2) && lbl_8013558C->m_oPlayers.Size() == 2 && i == 1) {
                 AInputDeviceHandle oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }

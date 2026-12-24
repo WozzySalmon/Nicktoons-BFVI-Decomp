@@ -53,7 +53,7 @@ void AInputManager2::GetStick(TVector2 *a_pOut, const AInputDeviceHandle &a_rcCo
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
-    if (m_iUnk134 == 2) {
+    if (m_iContext == 2) {
         TInputGCDeviceController *pController = (TInputGCDeviceController *)a_rcController.GetPointer();
         if (pController) {
             a_pOut->x = pController->m_fStickX;
@@ -66,7 +66,7 @@ TBOOL AInputManager2::GetButtonDown(TINT a_iAction, const AInputDeviceHandle &a_
 {
     if (!CheckIfValidDevice(&a_rcController))
         return TFALSE;
-    return GetButtonDown(a_iAction, m_oActions.GetActions(m_iUnk134), a_rcController.GetPointer());
+    return GetButtonDown(a_iAction, m_oActions.GetActions(m_iContext), a_rcController.GetPointer());
 }
 
 TBOOL AInputManager2::GetButtonDown(TINT a_iAction)

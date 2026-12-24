@@ -36,7 +36,7 @@ public:
         TFLOAT m_fTargetRange;      // 0x14
         TFLOAT m_fTargetMinDot;     // 0x18
         TFLOAT m_fTargetAngle;      // 0x1C
-        TFLOAT m_fUnk20;            // 0x20: his special range, and how far ahead Wanda aims without a target
+        TFLOAT m_fSpecialRange;            // 0x20: his special range, and how far ahead Wanda aims without a target
         TFLOAT m_fSpecialMinDot;    // 0x24
         TFLOAT m_fSpecialAngle;     // 0x28
         TFLOAT m_fLungeSpeed;       // 0x2C: of the first two attacks

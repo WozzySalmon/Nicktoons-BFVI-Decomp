@@ -47,7 +47,7 @@ void AOBBTests::DeinitialiseClass() {}
 AOBBTests::AOBBTests()
 {
     m_pUnk = new ACollisionObject(this, 0, -1);
-    m_pUnk->m_iUnk8C = -1;
+    m_pUnk->m_iGroups = -1;
     m_pUnk->m_vCenter = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnk->SetHalfSize(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     m_pUnk->SetMatrix(lbl_800CFD90);

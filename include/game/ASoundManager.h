@@ -181,9 +181,9 @@ struct ASoundVoice;
 
 // A group of sounds, with its volume (0x1C bytes).
 struct ASoundGroup {
-    ASoundGroup() : m_iUnk0(1), m_iUnk4(1), m_iUnk8(0), m_fVolume(1.0f) {}
+    ASoundGroup() : m_iPauses(1), m_iUnk4(1), m_iUnk8(0), m_fVolume(1.0f) {}
 
-    TINT m_iUnk0;                   // 0x0: 1 if it pauses
+    TINT m_iPauses;                   // 0x0: 1 if it pauses
     TINT m_iUnk4;                   // 0x4
     TINT m_iUnk8;                   // 0x8
     TFLOAT m_fVolume;               // 0xC
@@ -202,7 +202,7 @@ struct ASoundCallback : public T2DList<ASoundCallback>::Node {
 // One sample a voice plays (0x1C bytes).
 struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
     ASoundVoicePart()
-        : m_iChannel(-1), m_iUnk10(0), m_fVolume(1.0f), m_iFrequency(44100)
+        : m_iChannel(-1), m_iFlags(0), m_fVolume(1.0f), m_iFrequency(44100)
     {
         m_iSample = -1;
     }
@@ -211,7 +211,7 @@ struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
 
     TINT m_iChannel;   // 0x8: its FMOD channel (-1: none)
     TINT m_iSample;    // 0xC
-    TINT m_iUnk10;     // 0x10
+    TINT m_iFlags;     // 0x10
     TFLOAT m_fVolume;  // 0x14: kept until the channel starts
     TINT m_iFrequency; // 0x18: the same
 };
@@ -233,12 +233,12 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
 
     TINT m_iType;             // 0x8
     TFLOAT m_fEndTime;        // 0xC
-    TINT m_iUnk10;            // 0x10
+    TINT m_iFlags;            // 0x10
     ASoundVoice *m_pVoice;    // 0x14
     TINT m_iSample;           // 0x18
     ASoundVoicePart *m_pPart; // 0x1C
     TVector3 m_vValue;        // 0x20: the new volume or pitch (x), or position
-    TINT m_iUnk2C;            // 0x2C: the track
+    TINT m_iTrack;            // 0x2C: the track
 };
 
 template <> ASoundCommand *T2DList<ASoundCommand>::Front() const;
@@ -309,24 +309,24 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     void Reset();
 
     // 0x0: the node in its group's list of voices
-    TINT m_iUnk8;                      // 0x8, 1 while the voice is in use
+    TINT m_iUsed;                      // 0x8, 1 while the voice is in use
     TINT m_iUnkC;                      // 0xC
     TINT m_iUnk10;                     // 0x10
-    TFLOAT m_fUnk14;                   // 0x14, the start time
+    TFLOAT m_fStartTime;                   // 0x14, the start time
     ASoundDef *m_pSound;               // 0x18
-    TFLOAT m_fUnk1C;                   // 0x1C, when it was paused
-    TINT m_iUnk20;                     // 0x20: a stream's position, kept while paused
+    TFLOAT m_fPauseTime;                   // 0x1C, when it was paused
+    TINT m_iStreamTime;                     // 0x20: a stream's position, kept while paused
     TVector4 m_vPosition;              // 0x30
     TFLOAT m_fVolume;                  // 0x40
     TFLOAT m_fPitch;                   // 0x44
     TINT m_iUnk48;                     // 0x48
     T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
-    ASoundVoiceBuffer m_oUnk54;        // 0x54
+    ASoundVoiceBuffer m_oCommands;        // 0x54
     T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60: at the start and at the end
     TSoundIntArray m_oLoops;           // 0x70: each track's loops left
-    TINT m_iUnkA4;                     // 0xA4
-    TINT m_iUnkA8;                     // 0xA8
-    TINT m_iUnkAC;                     // 0xAC: its reserved channel
+    TINT m_iStartTime;                     // 0xA4
+    TINT m_iStartSample;                     // 0xA8
+    TINT m_iReservedChannel;                     // 0xAC: its reserved channel
     TSoundIntArray m_oPlayed;          // 0xB0: the samples its tracks played
 };
 
@@ -533,10 +533,10 @@ public:
     ASoundData m_oData;                   // 0x7B04
     TGenericListener m_oListener;           // 0x7F00
     TINT m_iLevel;                          // 0x7F14: whose banks are loaded, or -1
-    TINT m_iUnk7F18;                        // 0x7F18: the size of the audio memory
-    TINT m_iUnk7F1C;                        // 0x7F1C: and where it is
-    TINT m_iUnk7F20;                        // 0x7F20: the size of FMOD's memory
-    void *m_pUnk7F24;                       // 0x7F24
+    TINT m_iAudioMemorySize;                        // 0x7F18: the size of the audio memory
+    TINT m_iAudioMemory;                        // 0x7F1C: and where it is
+    TINT m_iFMODMemorySize;                        // 0x7F20: the size of FMOD's memory
+    void *m_pFMODMemory;                       // 0x7F24
     ASoundReverb m_oReverb;                 // 0x7F28
     TINT m_iLoadState;                      // 0x7F40 (0: done, 1: start a bank, 2: wait for it)
     TINT m_iLoadBank;                       // 0x7F44

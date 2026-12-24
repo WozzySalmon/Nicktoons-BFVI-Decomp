@@ -66,8 +66,8 @@ TBOOL AWorldShaderHAL::Create()
     m_iUnkD4 = 0;
     Validate();
     TShader::Create();
-    m_pUnkD8 = CreateMaterial("no_mat");
-    m_pUnkD8->Create(0);
+    m_pNoMaterial = CreateMaterial("no_mat");
+    m_pNoMaterial->Create(0);
     m_bUnk100 = TTRUE;
     return TTRUE;
 }
@@ -118,10 +118,10 @@ AWorldMaterialHAL::AWorldMaterialHAL()
     for (TINT i = 0; i < 4; i++) {
         m_auiUnk74[i] = 1;
         m_aUnk60[i] = 0.0f;
-        m_aiUnk7C[i] = 1;
+        m_aiStageModes[i] = 1;
         m_aiUnk8C[i] = 1;
     }
-    m_aiUnk7C[0] = 0;
+    m_aiStageModes[0] = 0;
     m_uiAlphaReference = 0x80;
 }
 
@@ -184,16 +184,16 @@ void AWorldMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage)
     } else {
         switch (a_eBlendMode) {
         case 0:
-            m_aiUnk7C[a_iStage] = 0;
+            m_aiStageModes[a_iStage] = 0;
             break;
         case 2:
-            m_aiUnk7C[a_iStage] = 1;
+            m_aiStageModes[a_iStage] = 1;
             break;
         case 3:
-            m_aiUnk7C[a_iStage] = 2;
+            m_aiStageModes[a_iStage] = 2;
             break;
         case 5:
-            m_aiUnk7C[a_iStage] = 3;
+            m_aiStageModes[a_iStage] = 3;
             break;
         }
     }
@@ -266,7 +266,7 @@ void AWorldMaterialHAL::PreRender()
             fn_8003DFD8(iStage, 0, 0);
             fn_8003E170(iStage, lbl_8007C330[i], i, 4);
 
-            switch (m_aiUnk7C[i]) {
+            switch (m_aiStageModes[i]) {
             case 0:
             case 6:
                 if (bTwoMaps == TTRUE) {
@@ -411,7 +411,7 @@ void AWorldMaterialHAL::PreRender()
     }
 
     fn_8003C930(1);
-    if (m_aiUnk7C[0] == 6) {
+    if (m_aiStageModes[0] == 6) {
         fn_8003C96C(0, 0, 0, 0, 1, 0, 2);
         fn_8003C96C(2, 0, 0, 1, 1, 0, 2);
     } else {
@@ -507,7 +507,7 @@ TBOOL AWorldMeshHAL::Render()
     pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
-    pPacket->SetAlpha(pContext->m_fUnk3B0);
+    pPacket->SetAlpha(pContext->m_fAlphaBlend);
     return TTRUE;
 }
 
@@ -532,7 +532,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     }
 
     TINT iColours;
-    if (pData->m_uiUnk36 & 0x80) {
+    if (pData->m_uiHasAlpha & 0x80) {
         iColours = 3;
         fn_8003C96C(2, 0, 0, 1, 1, 0, 2);
         fn_8003E0A0(6, 1, 1, 0, 0);
@@ -555,7 +555,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
 
     fn_8003A55C();
     fn_80039CD4(9, pData->m_uiUnk35);
-    fn_80039CD4(11, pData->m_uiUnk36 & 0x7F);
+    fn_80039CD4(11, pData->m_uiHasAlpha & 0x7F);
     fn_80039CD4(13, pData->m_uiUnk37);
     fn_8003A594(0, 9, 1, 3, pData->m_uiUnk34);
     fn_8003A594(0, 11, 0, iColours, 0);

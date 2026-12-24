@@ -54,7 +54,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     if (a_pProperties->m_iPairCount > 0) {
         AWaypointDataPath oPath = lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
-        m_vRespawnPoint = oPath.GetPoint(0).m_pUnk08->m_vUnk30;
+        m_vRespawnPoint = oPath.GetPoint(0).m_pUnk08->m_vPosition;
         m_uiZoneFlags |= FLAG_HasRespawnPoint;
     }
     TBOOL bActive = TTRUE;
@@ -70,7 +70,7 @@ void APropDeathZone::PostCreate()
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.
-        GetCollisionObject()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iGroups = 0;
         SetVisible(TFALSE);
         SetHash(0);
         m_pFlags->m_uFlags |= 0x4000;
@@ -95,7 +95,7 @@ void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         T2DList<Victim>::Iterator it = m_oVictims.Begin();
         T2DList<Victim>::Iterator itEnd = m_oVictims.End();
         for (; it != itEnd; ++it) {
-            if (pPlayer->m_iUnk0E == it->m_pPlayer->m_iUnk0E) {
+            if (pPlayer->m_iEntityID == it->m_pPlayer->m_iEntityID) {
                 if (it->m_eState == Victim::STATE_Respawned) {
                     it->m_eState = Victim::STATE_Waiting;
                     it->m_fRespawnTime = ((Data *)GetTypeData())->m_fRespawnTime;
@@ -160,8 +160,8 @@ void APropDeathZone::UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime)
         a_pVictim->m_pPlayer->SetInDeathZone(TFALSE);
         a_pVictim->m_eState = Victim::STATE_Respawned;
         TVector4 vPosition = a_pVictim->m_pPlayer->m_vRespawnPoint;
-        if (a_pVictim->m_pPlayer->m_iUnk120) {
-            APlayerEntity *pMain = lbl_8013558C->GetPlayerAt(lbl_8013558C->m_iUnk50)->m_pPlayer;
+        if (a_pVictim->m_pPlayer->m_bHuman) {
+            APlayerEntity *pMain = lbl_8013558C->GetPlayerAt(lbl_8013558C->m_iMainPlayer)->m_pPlayer;
             if (pMain != a_pVictim->m_pPlayer && !lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(vPosition) &&
                 a_pVictim->m_pPlayer->TeleportTo(pMain, 0))
                 return;

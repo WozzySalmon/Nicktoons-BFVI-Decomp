@@ -119,7 +119,7 @@ void APropWalkTo::Trigger()
             }
             m_apPlayers[i]->StartMoved(m_bWalk);
             AWaypointDataPath *pPath = m_apPaths[i];
-            TVector4 vPosition = pPath->GetPoint(m_aiPoints[i]).m_pUnk08->m_vUnk30;
+            TVector4 vPosition = pPath->GetPoint(m_aiPoints[i]).m_pUnk08->m_vPosition;
             m_apPlayers[i]->SetPosition(vPosition);
             StartPoint(i);
         }
@@ -165,7 +165,7 @@ void APropWalkTo::Finish()
 {
     m_bActive = TFALSE;
     m_pFlags->m_uFlags &= ~0x100;
-    if (g_apCameraManager[0]->m_iUnk04 != ACameraManager::CAMERA_Scripted)
+    if (g_apCameraManager[0]->m_iCurrentCamera != ACameraManager::CAMERA_Scripted)
         lbl_80135098->SetContext(2);
 }
 
@@ -174,13 +174,13 @@ void APropWalkTo::StartPoint(TINT a_iCharacter)
     AWaypointDataPoint &rPoint = m_apPaths[a_iCharacter]->GetPoint(m_aiPoints[a_iCharacter]);
     AWaypointDataPoint *pNext = GetNextPoint(a_iCharacter, m_aiPoints[a_iCharacter], &m_aiNextPoints[a_iCharacter]);
     if (pNext) {
-        TVector4 vFrom = rPoint.m_pUnk08->m_vUnk30;
-        TVector4 vTo = pNext->m_pUnk08->m_vUnk30;
+        TVector4 vFrom = rPoint.m_pUnk08->m_vPosition;
+        TVector4 vTo = pNext->m_pUnk08->m_vPosition;
         TFLOAT fDistance = TVector4::Distance(vFrom, vTo);
         if (m_bWalk)
-            m_afTimes[a_iCharacter] = fDistance / lbl_80135580->m_fUnk10;
+            m_afTimes[a_iCharacter] = fDistance / lbl_80135580->m_fRunSpeed;
         else
-            m_afTimes[a_iCharacter] = fDistance / lbl_80135580->m_fUnk18;
+            m_afTimes[a_iCharacter] = fDistance / lbl_80135580->m_fWalkSpeed;
         m_afTimesLeft[a_iCharacter] = m_afTimes[a_iCharacter];
     }
 }
@@ -190,8 +190,8 @@ void APropWalkTo::MovePlayer(TINT a_iCharacter)
     AWaypointDataPath *pPath = m_apPaths[a_iCharacter];
     AWaypointDataPoint &rFrom = pPath->GetPoint(m_aiPoints[a_iCharacter]);
     AWaypointDataPoint &rTo = pPath->GetPoint(m_aiNextPoints[a_iCharacter]);
-    TVector4 vFrom = rFrom.m_pUnk08->m_vUnk30;
-    TVector4 vTo = rTo.m_pUnk08->m_vUnk30;
+    TVector4 vFrom = rFrom.m_pUnk08->m_vPosition;
+    TVector4 vTo = rTo.m_pUnk08->m_vPosition;
     TVector4::Lerp3(vTo, vTo, vFrom, m_afTimesLeft[a_iCharacter] / m_afTimes[a_iCharacter]);
     m_apPlayers[a_iCharacter]->SetPosition(vTo);
     m_apPlayers[a_iCharacter]->UpdateShadow();

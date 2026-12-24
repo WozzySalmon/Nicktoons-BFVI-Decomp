@@ -84,20 +84,20 @@ private:
 public:
     static APlayerManager *ms_pSingleton __asm__("lbl_8013558C");
 
-    Players m_oUnk04;                    // 0x4: the players
-    T2DList<APlayer> m_oUnk1C; // 0x1C: the unused ones
-    Characters m_oUnk24;                 // 0x24: the characters
-    TBOOL m_bUnk3C;                                // 0x3C: all are dead
-    TFLOAT m_fUnk40;                               // 0x40: until the level starts again
-    TFLOAT m_fUnk44;                               // 0x44
-    TINT m_iUnk48;                                 // 0x48
-    TINT m_iUnk4C;                                 // 0x4C
-    TINT m_iUnk50;                                 // 0x50: the main player's index
+    Players m_oPlayers;                    // 0x4: the players
+    T2DList<APlayer> m_oUnusedPlayers; // 0x1C: the unused ones
+    Characters m_oCharacters;                 // 0x24: the characters
+    TBOOL m_bAllDead;                                // 0x3C: all are dead
+    TFLOAT m_fRestartTime;                               // 0x40: until the level starts again
+    TFLOAT m_fNearNodesTime;                               // 0x44
+    TINT m_iNearNodesPlayer;                                 // 0x48
+    TINT m_iLastEnvironment;                                 // 0x4C
+    TINT m_iMainPlayer;                                 // 0x50: the main player's index
 };
 
 inline APlayer *APlayerManager::GetPlayer(TINT a_iOther)
 {
-    return GetPlayerAt(a_iOther == 0 ? m_iUnk50 : GetOtherPlayer());
+    return GetPlayerAt(a_iOther == 0 ? m_iMainPlayer : GetOtherPlayer());
 }
 
 extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");

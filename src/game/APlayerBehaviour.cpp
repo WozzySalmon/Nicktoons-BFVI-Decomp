@@ -61,7 +61,7 @@ void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 
 void APlayerBehaviour::UpdateEnvironment()
 {
-    if (lbl_80135134->m_iUnk04 == 1) {
+    if (lbl_80135134->m_iCurrentCamera == 1) {
         m_uiUnk10 &= ~1;
         return;
     }
@@ -86,7 +86,7 @@ void APlayerBehaviour::UpdateEnvironment()
         TFLOAT fDistanceSq = TVector4::DistanceSq(vGoal, vPosition);
         TFLOAT fFar = pSettings->m_fUnk11C;
         if (fDistanceSq <= fFar * fFar) {
-            TFLOAT fNear = pSettings->m_fUnk118 + pSettings->m_fUnk114;
+            TFLOAT fNear = pSettings->m_fFollowCircleDistance + pSettings->m_fUnk114;
             bFollow = fDistanceSq > fNear * fNear;
         }
     }
@@ -129,7 +129,7 @@ TBOOL APlayerBehaviour::StartTeleportSearch()
 
 TFLOAT APlayerBehaviour::GetTeleportViewDistance()
 {
-    return lbl_80135580->m_fUnkE8;
+    return lbl_80135580->m_fTeleportViewDistance;
 }
 
 void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
@@ -237,7 +237,7 @@ TBOOL APlayerBehaviour::HasClosePlayerMoved()
         APlayerEntity *pPlayer = apPlayers[i];
         if (pPlayer != TNULL && pPlayer != GetEntity()) {
             TFLOAT fDistanceSq = TVector4::DistanceSq(vPosition, pPlayer->GetPosition());
-            if (fClosest > fDistanceSq && pPlayer->m_iUnk120) {
+            if (fClosest > fDistanceSq && pPlayer->m_bHuman) {
                 pClosest = pPlayer;
                 fClosest = fDistanceSq;
             }
@@ -268,7 +268,7 @@ void APlayerBehaviour::SelectSchedule()
         GetPlayer()->GetSchedule()->StartSchedule(BASESCHEDULE_Idle);
         return;
     }
-    if (GetPlayer()->m_bMoved || lbl_80135134->m_iUnk04 == 1)
+    if (GetPlayer()->m_bMoved || lbl_80135134->m_iCurrentCamera == 1)
         return;
     if (TryForcedSchedule() || TryHint() || TryTeleport())
         return;

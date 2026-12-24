@@ -41,7 +41,7 @@ void APatrick::CreateSchedule() { m_pSchedule = new APlayerSchedule(this); }
 void APatrick::PreRenderUpdate()
 {
     APlayerEntity::PreRenderUpdate();
-    if (m_iUnk0C == STATE_Slide) {
+    if (m_iEntityState == STATE_Slide) {
         TMatrix44 oMatrix = GetTransform();
         TVector3 vEuler;
         GetEulerXYZ(oMatrix, vEuler);
@@ -105,7 +105,7 @@ void APatrick::OnLeaveState(TINT a_iState)
 
 TBOOL APatrick::CanMove()
 {
-    if (IsSpecialState(m_iUnk0C) == TTRUE)
+    if (IsSpecialState(m_iEntityState) == TTRUE)
         return TFALSE;
     return APlayerEntity::CanMove();
 }
@@ -114,14 +114,14 @@ void APatrick::UpdateAttack(TFLOAT a_fDeltaTime)
 {
     APlayerEntity::UpdateAttack(a_fDeltaTime);
     UpdateSlide(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Attack1:
     case STATE_Attack1Hit:
     case STATE_Attack2:
     case STATE_Attack2Hit:
     case STATE_Attack3:
         if (HasStateTimedOut() == TTRUE)
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
@@ -293,7 +293,7 @@ static inline TFLOAT GetSign(TFLOAT a_fValue)
 
 void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk0C == STATE_Slide) {
+    if (m_iEntityState == STATE_Slide) {
         if (!IsJumpPressed(this)) {
             if (HasPlayerFlag(FLAG_Wading)) {
                 SetState(STATE_WadeJump);
@@ -359,7 +359,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
         }
         GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         SetState(STATE_SlideEnd);
-    } else if (m_iUnk0C == STATE_SlideEnd) {
+    } else if (m_iEntityState == STATE_SlideEnd) {
         if (GetTimeInState() > m_fStateLength)
             SetState(GetMoveState());
     }

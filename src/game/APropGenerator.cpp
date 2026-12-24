@@ -31,7 +31,7 @@ TClass APropGenerator::ms_oClass("APropGenerator", &AProp::ms_oClass, APropGener
 APropGenerator::APropGenerator()
     : m_bInvulnerable(TFALSE), m_bRespawn(TTRUE), m_eState(STATE_Idle), m_iSpawnAnim(-1), m_iIdleAnim(-1), m_iFireAnim(-1),
       m_iDestroyAnim(-1), m_iHitAnim(-1), m_iMaxHitPoints(0), m_iHitPoints(0), m_fRespawnDelay(1.0f), m_fRespawnTimer(0.0f),
-      m_fMissileVelocity(5.0f), m_fMissileMass(1.0f), m_pTrigger(TNULL), m_iUnk32C(-2), m_szLevelCompleteDependency(TNULL),
+      m_fMissileVelocity(5.0f), m_fMissileMass(1.0f), m_pTrigger(TNULL), m_iDemolitionIndex(-2), m_szLevelCompleteDependency(TNULL),
       m_szLevelEndDependency(TNULL)
 {
     m_pFlags->m_uFlags |= 0x40;
@@ -81,7 +81,7 @@ void APropGenerator::PostCreate()
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.
-        GetCollisionObject()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iGroups = 0;
         SetVisible(TFALSE);
         SetHash(0);
         m_pFlags->m_uFlags |= 0x4000;
@@ -159,8 +159,8 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
                 PlaySoundAtPosition(m_iExplosionSound, GetPosition(), -1, -1.0f);
             }
             TriggerAllTargets(this);
-            if (m_iUnk32C >= 0)
-                lbl_801355B0->AddDemolition(m_iUnk32C);
+            if (m_iDemolitionIndex >= 0)
+                lbl_801355B0->AddDemolition(m_iDemolitionIndex);
             if (m_bRespawn) {
                 SetState(STATE_Dead);
                 m_fRespawnTimer = m_fRespawnDelay;

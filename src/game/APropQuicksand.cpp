@@ -31,7 +31,7 @@ void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->GetValue(&m_fSolidTime, "SolidTime");
     m_iUnk60 = 2;
-    GetCollisionObject()->m_iUnk8C = 2;
+    GetCollisionObject()->m_iGroups = 2;
 }
 
 void APropQuicksand::PostCreate()

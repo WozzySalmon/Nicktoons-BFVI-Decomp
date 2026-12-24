@@ -29,18 +29,18 @@ struct AMusicPosition {
     {
         m_iVoice = -1;
         m_iTrack = -1;
-        m_iUnk8 = -2;
-        m_iUnkC = -1;
-        m_iUnk10 = -1;
-        m_iUnk14 = 1;
+        m_iSample = -2;
+        m_iTime = -1;
+        m_iLastTime = -1;
+        m_iFromStart = 1;
     }
 
     TINT m_iVoice;
     TINT m_iTrack;
-    TINT m_iUnk8;
-    TINT m_iUnkC;
-    TINT m_iUnk10;
-    TINT m_iUnk14; // 1: start from the beginning
+    TINT m_iSample;
+    TINT m_iTime;
+    TINT m_iLastTime;
+    TINT m_iFromStart; // 1: start from the beginning
 };
 
 // The music (0x54 bytes): it plays one track at a time through the sound
@@ -92,18 +92,18 @@ public:
 
     static AMusicManager *ms_pSingleton __asm__("lbl_801350BC");
 
-    TINT m_iUnk04;                          // 0x4: the voice, or -1
-    TINT m_iUnk08;                          // 0x8: the track
+    TINT m_iVoice;                          // 0x4: the voice, or -1
+    TINT m_iTrack;                          // 0x8: the track
     TINT m_iUnk0C;                          // 0xC
-    TFLOAT m_fUnk10;                        // 0x10: time until the track starts again
-    TFLOAT m_fUnk14;                        // 0x14: the longest pause
+    TFLOAT m_fRestartTime;                        // 0x10: time until the track starts again
+    TFLOAT m_fMaxPause;                        // 0x14: the longest pause
     TINT m_iState;                          // 0x18: 0: nothing, 1: playing, 2: waiting, 3: paused
     AMusicCommand *m_pCommand;        // 0x1C: the current command
     TINT m_iHold;                           // 0x20: 1 while the queue is held
     T2SList<AMusicCommand> m_oQueue;  // 0x24
     T2SList<AMusicCommand> m_oHeld;   // 0x28: commands queued while held
     AMusicPosition m_oSaved;            // 0x2C
-    TINT m_iUnk44;                          // 0x44: 1: the track starts again
+    TINT m_iLoops;                          // 0x44: 1: the track starts again
     TINT m_iUnk48;                          // 0x48
     TINT m_iUnk4C;                          // 0x4C
     TINT m_iUnk50;                          // 0x50

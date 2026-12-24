@@ -94,7 +94,7 @@ public:
     ABonusGameLevel *m_pLevel;   // 0x10
     TINT m_iRound;                  // 0x14
     TINT m_iFrames;                 // 0x18: of a state that waits
-    TBOOL m_bUnk1C;                 // 0x1C: goes on at the round it was in
+    TBOOL m_bKeepRound;                 // 0x1C: goes on at the round it was in
     TBOOL m_bRoundOver;             // 0x20
     TINT m_iBonusLevel;             // 0x24: the number of the bonus level, or negative
     TINT m_iPlayer;                 // 0x28: whose turn it is
@@ -102,7 +102,7 @@ public:
     TFLOAT m_fTime;                 // 0x44
     TFLOAT m_fTimeLimit;            // 0x48
     TINT m_iUnk4C;                  // 0x4C
-    TINT m_iUnk50;                  // 0x50: what a player has picked up?
+    TINT m_iNumKills;                  // 0x50: what a player has picked up?
     TUINT m_eState;                 // 0x54: STATE
     ABonusLevelTimer m_oTimer;          // 0x58
     ABonusLevelTimes m_oTimes;          // 0x234

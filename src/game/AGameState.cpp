@@ -51,11 +51,11 @@ void AGameState::DestroyLoadIcon()
 }
 
 AGameState::AGameState()
-    : m_oUnk14(1, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0))
+    : m_oInputButtons(1, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0))
 {
     m_iUnk24 = 0;
     m_bUnk28 = TFALSE;
-    m_oUnk14.AddButton(TInputDeviceKeyboard::KEY_GRAVE);
+    m_oInputButtons.AddButton(TInputDeviceKeyboard::KEY_GRAVE);
 }
 
 AGameState::~AGameState()
@@ -75,7 +75,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (CanActivateConsoleState() == TTRUE)
-        m_oUnk14.IsButtonPressed(TInputDeviceKeyboard::KEY_GRAVE);
+        m_oInputButtons.IsButtonPressed(TInputDeviceKeyboard::KEY_GRAVE);
     return TFALSE;
 }
 

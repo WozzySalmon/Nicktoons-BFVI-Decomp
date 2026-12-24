@@ -29,7 +29,7 @@ ASavageCabbageLeaves::~ASavageCabbageLeaves()
 {
     delete m_pModel;
     if (m_pCollision) {
-        delete m_pCollision->m_pUnk84;
+        delete m_pCollision->m_pModelInstance;
         delete m_pCollision;
     }
 }
@@ -93,9 +93,9 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
         ACollisionModelSet *pMeshes = m_pModel->m_pModelInstance->m_pUnk44->m_pCollision;
         ACollisionModelInstance *pInstance = new ACollisionModelInstance();
         pInstance->Create(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
-        m_pCollision->m_pUnk84 = pInstance;
+        m_pCollision->m_pModelInstance = pInstance;
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-        m_pCollision->m_iUnk8C = 0;
+        m_pCollision->m_iGroups = 0;
     }
     m_iUnk60 = 0x200;
     SetState(STATE_Closed);
@@ -149,7 +149,7 @@ void ASavageCabbageLeaves::PreRenderUpdate()
 
 void ASavageCabbageLeaves::OpenMore()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
         case STATE_Closed:
             SetState(STATE_Open30);
             break;
@@ -166,7 +166,7 @@ void ASavageCabbageLeaves::OpenMore()
 
 void ASavageCabbageLeaves::Close()
 {
-    if (m_iUnk0C != STATE_Closed)
+    if (m_iEntityState != STATE_Closed)
         SetState(STATE_Closing);
 }
 
@@ -177,7 +177,7 @@ void ASavageCabbageLeaves::Shake()
 
 void ASavageCabbageLeaves::StopShaking()
 {
-    if (m_iUnk0C == STATE_Shake)
+    if (m_iEntityState == STATE_Shake)
         SetState(STATE_Open100Loop);
 }
 
@@ -205,12 +205,12 @@ void ASavageCabbageLeaves::OnEnterState(TINT a_iState)
         case STATE_Closing:
         case STATE_Closed:
         case STATE_Munch:
-            m_pCollision->m_iUnk8C = 0;
+            m_pCollision->m_iGroups = 0;
             break;
         case STATE_Open100:
         case STATE_Open100Loop:
         case STATE_Shake:
-            m_pCollision->m_iUnk8C = -0xB1;
+            m_pCollision->m_iGroups = -0xB1;
             break;
     }
 }
@@ -221,7 +221,7 @@ void ASavageCabbageLeaves::OnLeaveState(TINT a_iState)
 
 void ASavageCabbageLeaves::UpdateState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
         case STATE_Open30:
             if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open30]))
                 SetState(STATE_Open30Loop);

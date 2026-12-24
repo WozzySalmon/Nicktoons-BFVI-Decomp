@@ -322,10 +322,10 @@ TBOOL AModelInstance::CullAndRender(TModelSceneObject *a_pUnk)
     }
     lbl_80135128++;
     a_pUnk->m_pModelInstance->SetLOD(0);
-    pContext->m_fUnk3B0 = 1.0f;
+    pContext->m_fAlphaBlend = 1.0f;
     a_pUnk->m_TransformObject.Push();
     if (m_pUnk4C->m_eFlags & TModelSceneObject::FLAGS_OPACITY)
-        pContext->m_fUnk3B0 = m_pUnk4C->m_fOpacity;
+        pContext->m_fAlphaBlend = m_pUnk4C->m_fOpacity;
     a_pUnk->m_pModelInstance->m_fnCustomRenderCb(a_pUnk->m_pModelInstance, a_pUnk->m_pModelInstance->m_pCustomRenderCbUserData);
     a_pUnk->m_TransformObject.Pop();
     return TTRUE;

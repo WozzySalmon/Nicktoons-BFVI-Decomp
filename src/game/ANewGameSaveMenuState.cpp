@@ -34,10 +34,10 @@ ANewGameSaveMenuState::~ANewGameSaveMenuState() {}
 // Puts the current game in the picked slot and copies the settings.
 void ANewGameSaveMenuState::CopyGameToSlot()
 {
-    ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(m_iSlot);
-    rSlot.m_iUnk0 = 1;
-    TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(ASavedGame));
-    m_pFile->m_pUnkC->m_oUnk420 = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+    ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(m_iSlot);
+    rSlot.m_iUsed = 1;
+    TUtil::MemCopy(&rSlot.m_oGame, g_oTheApp.m_pCurrentGame, sizeof(ASavedGame));
+    m_pFile->m_pData->m_oSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
 }
 
 TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
@@ -48,18 +48,18 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (AAutosaveManager::GetSingleton()->IsUnk35C()) {
             CopyGameToSlot();
         } else {
-            m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4.Reset();
-            m_bWasUsed = m_pFile->m_pUnkC->GetSlot(m_iSlot).m_iUnk0;
-            m_pFile->m_pUnkC->GetSlot(m_iSlot).m_iUnk0 = 1;
-            lbl_801352C8->SaveLevel(0, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, 1, 0);
+            m_pFile->m_pData->GetSlot(m_iSlot).m_oGame.Reset();
+            m_bWasUsed = m_pFile->m_pData->GetSlot(m_iSlot).m_iUsed;
+            m_pFile->m_pData->GetSlot(m_iSlot).m_iUsed = 1;
+            lbl_801352C8->SaveLevel(0, &m_pFile->m_pData->GetSlot(m_iSlot).m_oGame, 1, 0);
         }
         // The file in memory becomes this one, but keeps its settings.
-        AGameSettings oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-        g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
-        g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-        TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, sizeof(ASavedGame));
+        AGameSettings oSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
+        g_oTheApp.m_pSaveFile->CopyFrom(m_pFile);
+        g_oTheApp.m_pSaveFile->m_pData->m_oSettings = oSettings;
+        TUtil::MemCopy(g_oTheApp.m_pCurrentGame, &m_pFile->m_pData->GetSlot(m_iSlot).m_oGame, sizeof(ASavedGame));
         g_oTheApp.SetSlot(m_iSlot);
-        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
+        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pSaveFile);
         pSave->StartNewGameSave();
         AGameStateController::ms_pSingleton->PushState(pSave);
         break;
@@ -73,8 +73,8 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ANewGameSaveMenuState::OnInsertion()
 {
     m_iState = 1;
-    m_oUnk2C.Hide();
-    m_oUnk290.Hide();
+    m_oMenu.Hide();
+    m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -82,7 +82,7 @@ void ANewGameSaveMenuState::OnRemoval()
 {
     switch (m_iResult) {
     case 0: {
-        m_pFile->m_pUnkC->GetSlot(m_iSlot).m_iUnk0 = m_bWasUsed;
+        m_pFile->m_pData->GetSlot(m_iSlot).m_iUsed = m_bWasUsed;
         ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);
         pMenu->Enter(0x1f);
@@ -100,8 +100,8 @@ void ANewGameSaveMenuState::OnRemoval()
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     }
-    m_oUnk2C.Show();
-    m_oUnk290.Show();
+    m_oMenu.Show();
+    m_oPrompts.Show();
     ABaseMenuState::OnRemoval();
 }
 

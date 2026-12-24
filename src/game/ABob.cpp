@@ -186,9 +186,9 @@ void ABob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPac
         // The turret is over.
         SetMatrix(a_pCaller->GetTransform());
         GetMotor()->SetFacing(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
-        if (m_iUnk0C == STATE_Turret)
+        if (m_iEntityState == STATE_Turret)
             SetState(STATE_TurretEnd);
-        else if (m_iUnk120 == TTRUE && m_pEntry->m_iUnk18 <= 0)
+        else if (m_bHuman == TTRUE && m_pEntry->m_iHealth <= 0)
             SetState(STATE_Dead);
         else
             SetState(STATE_KnockGetUp);
@@ -205,12 +205,12 @@ void ABob::Tick(TFLOAT a_fDeltaTime)
 
 void ABob::UpdateTurret()
 {
-    if (m_iUnk0C == STATE_TurretEnd) {
+    if (m_iEntityState == STATE_TurretEnd) {
         if (GetTimeInState() >= m_fStateLength)
             SetState(GetMoveState());
-    } else if (m_iUnk0C == STATE_TurretThrown) {
+    } else if (m_iEntityState == STATE_TurretThrown) {
         m_pTurret->SetMatrix(GetTransform());
-    } else if (m_iUnk0C != STATE_Turret && m_pTurret) {
+    } else if (m_iEntityState != STATE_Turret && m_pTurret) {
         // Something else has moved him on.
         m_pTurret->HandleEntityIO(this, AEntityIOPacket(30, TNULL));
         m_pTurret = TNULL;
@@ -268,14 +268,14 @@ TBOOL ABob::CanClimbFromState(TINT a_iState)
 void ABob::UpdateAttack(TFLOAT a_fDeltaTime)
 {
     APlayerEntity::UpdateAttack(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Shoot:
     case STATE_ShootHit:
     case STATE_RunShoot:
     case STATE_RunShootHit:
     case STATE_AirShoot:
         if (HasStateTimedOut() == TTRUE)
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_ShootEnd:
     case STATE_RunShootEnd:
@@ -285,7 +285,7 @@ void ABob::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_AirShootHit:
     case STATE_AirShootEnd:
         if (HasStateTimedOut() == TTRUE) {
-            if (m_iUnk0C == STATE_AirShootHit) {
+            if (m_iEntityState == STATE_AirShootHit) {
                 SetState(STATE_AirShootEnd);
             } else {
                 SetState(GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunDoubleJumpFall : STATE_DoubleJumpFall);
@@ -300,7 +300,7 @@ void ABob::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack2Hit:
     case STATE_Attack3:
         if (HasStateTimedOut() == TTRUE)
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
@@ -369,7 +369,7 @@ TFLOAT ABob::GetSpecialCost() { return GetData()->m_fSpecialCost; }
 
 TBOOL ABob::IsSpecialState(TINT a_iState)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Shoot:
     case STATE_ShootHit:
     case STATE_ShootEnd:
@@ -449,7 +449,7 @@ TBOOL ABob::CanMove()
 
 void ABob::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
 {
-    if (m_iUnk0C == STATE_Turret) {
+    if (m_iEntityState == STATE_Turret) {
         // The hit throws the turret.
         m_pTurret->HandleEntityIO(this, AEntityIOPacket(29, TNULL));
         SetState(STATE_TurretThrown);

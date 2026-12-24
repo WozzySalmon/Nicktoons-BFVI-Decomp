@@ -65,11 +65,11 @@ void AVegieBrute::InitCounterState() { SetState(STATE_CounterStart); }
 
 TBOOL AVegieBrute::UpdateCounterState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_CounterStart:
     case STATE_Counter:
         if (HasStateFinished())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_CounterEnd:
         return HasStateFinished();
@@ -83,11 +83,11 @@ void AVegieBrute::InitBlockState() { SetState(26); }
 
 TBOOL AVegieBrute::UpdateBlockState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_BlockStart:
     case STATE_Block:
         if (HasStateFinished())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_BlockEnd:
         return HasStateFinished();
@@ -129,11 +129,11 @@ void AVegieBrute::ThrowProjectile()
     m_pProjectile->SetAcceleration(vGravity);
     m_pProjectile->m_uiProjectileFlags |= 1;
     m_pProjectile->m_uiProjectileFlags |= 2;
-    m_pProjectile->m_fUnk2E0 = GetSeedPodRadius();
+    m_pProjectile->m_fBurstRadius = GetSeedPodRadius();
     m_pProjectile->m_iDamage = GetData()->m_iProjectileDamage;
     m_pProjectile->m_iAttackType = 41;
     m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
-    m_pProjectile->m_fUnk2E0 = GetData()->m_fSeedPodRadius;
+    m_pProjectile->m_fBurstRadius = GetData()->m_fSeedPodRadius;
     m_pProjectile->m_fRadius = GetData()->m_fUnkB8;
     m_pProjectile = TNULL;
 }

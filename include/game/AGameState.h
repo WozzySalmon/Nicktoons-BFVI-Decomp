@@ -45,7 +45,7 @@ public:
     TUINT8 GetFlags(TUINT8 a_uiMask) const TSTRIPPED;
 
     T2DList<AGameState> m_ChildStates; // 0xC
-    AInputButtons m_oUnk14;             // 0x14: the keyboard key it watches
+    AInputButtons m_oInputButtons;             // 0x14: the keyboard key it watches
     TINT m_iUnk24;                     // 0x24
     TUINT8 m_bUnk28;                   // 0x28
 };

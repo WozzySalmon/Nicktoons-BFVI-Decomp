@@ -109,7 +109,7 @@ void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
     if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->GetAnimation(m_iLookAnim))
         m_pEyes->m_pUnk48->AddAnim(m_iLookAnim, 0.15f, 1.0f, 1.0f);
     if (m_pShell) {
-        if (m_iUnk0C == STATE_Hide) {
+        if (m_iEntityState == STATE_Hide) {
             if (m_pShell->GetState() == APropCrustyShell::STATE_Uncovered) {
                 GetSchedule()->StartSchedule(25);
                 m_bHiding = TFALSE;
@@ -156,12 +156,12 @@ void ACrustyArmoured::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case ACrustyArmouredSchedule::TASK_GotoShell:
-        GetCollisionObject()->m_iUnk8C = ~0x2B0;
+        GetCollisionObject()->m_iGroups = ~0x2B0;
         SetState(STATE_Run);
         break;
     case ACrustyArmouredSchedule::TASK_PickUpShell:
         SetState(STATE_PickUpStart);
-        GetCollisionObject()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iGroups = ~0xB0;
         break;
     }
     AEnemy::StartStatesForTask(a_eTask);
@@ -188,12 +188,12 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
     case STATE_Hide:
         SetVisible(TFALSE);
         m_iUnk60 = 0;
-        m_pCollision->m_iUnk8C = 0;
+        m_pCollision->m_iGroups = 0;
         break;
     case STATE_Appear:
         SetVisible(TTRUE);
         m_iUnk60 = 2;
-        m_pCollision->m_iUnk8C = ~0xB0;
+        m_pCollision->m_iGroups = ~0xB0;
         GetMotor()->m_bEnabled = 1;
         CheckMeleeCollision(0.0f, 6, 23, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
@@ -203,7 +203,7 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
         UpdateJump(0.0f);
         break;
     case STATE_PickUp: {
-        m_pTargetShell->GetCollisionObject()->m_iUnk8C = 0;
+        m_pTargetShell->GetCollisionObject()->m_iGroups = 0;
         m_pTargetShell->m_iUnk60 = 0;
         SetPosition(m_pTargetShell->GetPosition());
         TVector4 vFacing = m_pTargetShell->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
@@ -304,25 +304,25 @@ void ACrustyArmoured::InitAttackState()
 
 TBOOL ACrustyArmoured::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_JumpStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         if (HasStateTimedOut()) {
             if (!StartJump(TVector4::VEC_ZERO, TFALSE))
                 return TTRUE;
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         }
         return TFALSE;
     default:
         return TTRUE;
     case STATE_ChargeStart:
         if (HasStateFinished())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_Jump:
     case STATE_Charge:
         if (HasStateTimedOut() || !UpdateJump(a_fDeltaTime))
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_JumpLand:
     case STATE_ThrowRecover:
@@ -331,11 +331,11 @@ TBOOL ACrustyArmoured::UpdateAttackState(TFLOAT a_fDeltaTime)
     case STATE_Throw:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_ThrowEnd:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     }
 }
@@ -425,7 +425,7 @@ void ACrustyArmoured::InitTask28State() { SetState(STATE_Appear); }
 TBOOL ACrustyArmoured::UpdateTask28State(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Appear:
         if (HasStateTimedOut())
             SetState(STATE_Idle);
@@ -491,7 +491,7 @@ TBOOL ACrustyArmoured::UpdatePickUpState()
     case STATE_PickUpStart:
     case STATE_PickUp:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_PickUpEnd:
     default:
@@ -535,17 +535,17 @@ TFLOAT ACrustyArmoured::GetWidthScale() { return GetData()->m_fWidthScale; }
 
 TFLOAT ACrustyArmoured::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
 
-TFLOAT ACrustyArmoured::Unk7F0E54F0() { return GetData()->m_fUnkD8; }
+TFLOAT ACrustyArmoured::Unk7F0E54F0() { return GetData()->m_fBoomerangSide; }
 
 TFLOAT ACrustyArmoured::Unk7F0E5500() { return GetData()->m_fUnkDC; }
 
 TFLOAT ACrustyArmoured::Unk7F0E5510() { return GetData()->m_fUnkE0; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5520() { return GetData()->m_fUnkEC; }
+TFLOAT ACrustyArmoured::Unk7F0E5520() { return GetData()->m_fBoomerangMaxSpeed; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5530() { return GetData()->m_fUnkE4; }
+TFLOAT ACrustyArmoured::Unk7F0E5530() { return GetData()->m_fBoomerangHeight; }
 
-TFLOAT ACrustyArmoured::Unk7F0E5540() { return GetData()->m_fUnkE8; }
+TFLOAT ACrustyArmoured::Unk7F0E5540() { return GetData()->m_fBoomerangMinSpeed; }
 
 TINT ACrustyArmoured::GetShellDamage() { return GetData()->m_iShellDamage; }
 

@@ -29,7 +29,7 @@ void ATurfGrunt::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 
 TBOOL ATurfGrunt::IsInvulnerable()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Dead15:
     case STATE_Dead:
     case STATE_Hidden:
@@ -62,11 +62,11 @@ void ATurfGrunt::OnEnterState(TINT a_iState)
     switch (a_iState) {
     case STATE_Hidden:
         SetVisible(TFALSE);
-        m_pCollision->m_iUnk8C = 0;
+        m_pCollision->m_iGroups = 0;
         break;
     case STATE_Appear:
         SetVisible(TTRUE);
-        m_pCollision->m_iUnk8C = ~0xB0;
+        m_pCollision->m_iGroups = ~0xB0;
         break;
     default:
         AEnemy::OnEnterState(a_iState);

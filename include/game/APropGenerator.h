@@ -61,7 +61,7 @@ public:
     TINT m_iExplosionSound;                 // 0x320
     TINT m_iImpactSound;                    // 0x324
     AShakerComponent *m_pShaker;            // 0x328
-    TINT m_iUnk32C;                         // 0x32C: set by the trigger; counted when it dies
+    TINT m_iDemolitionIndex;                         // 0x32C: set by the trigger; counted when it dies
     const TCHAR *m_szLevelCompleteDependency; // 0x330
     const TCHAR *m_szLevelEndDependency;      // 0x334
 };

@@ -18,7 +18,7 @@ extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 // Does its player move the stick?
 static inline TBOOL HasStick(APlayerEntity *a_pPlayer)
 {
-    if (!a_pPlayer->m_iUnk120)
+    if (!a_pPlayer->m_bHuman)
         return TFALSE;
     TVector2 vStick;
     AInputManager2::ms_pSingleton->GetStick(&vStick, a_pPlayer->m_pEntry->GetController());
@@ -37,7 +37,7 @@ static inline TBOOL IsJumpDown(APlayerEntity *a_pPlayer)
 
 static inline TBOOL IsJumpPressed(APlayerEntity *a_pPlayer)
 {
-    if (!a_pPlayer->m_iUnk120)
+    if (!a_pPlayer->m_bHuman)
         return TFALSE;
     return IsJumpDown(a_pPlayer);
 }
@@ -53,7 +53,7 @@ static inline TBOOL IsAttackDown(APlayerEntity *a_pPlayer)
 
 static inline TBOOL IsAttackPressed(APlayerEntity *a_pPlayer)
 {
-    if (!a_pPlayer->m_iUnk120)
+    if (!a_pPlayer->m_bHuman)
         return TFALSE;
     return IsAttackDown(a_pPlayer);
 }
@@ -69,7 +69,7 @@ static inline TBOOL IsSpecialDown(APlayerEntity *a_pPlayer)
 
 static inline TBOOL IsSpecialPressed(APlayerEntity *a_pPlayer)
 {
-    if (!a_pPlayer->m_iUnk120)
+    if (!a_pPlayer->m_bHuman)
         return TFALSE;
     return IsSpecialDown(a_pPlayer);
 }
@@ -85,7 +85,7 @@ static inline TBOOL IsUseDown(APlayerEntity *a_pPlayer)
 
 static inline TBOOL IsUsePressed(APlayerEntity *a_pPlayer)
 {
-    if (!a_pPlayer->m_iUnk120)
+    if (!a_pPlayer->m_bHuman)
         return TFALSE;
     return IsUseDown(a_pPlayer);
 }
@@ -101,7 +101,7 @@ static inline TBOOL IsSwapDown(APlayerEntity *a_pPlayer)
 
 static inline TBOOL IsSwapPressed(APlayerEntity *a_pPlayer)
 {
-    if (!a_pPlayer->m_iUnk120)
+    if (!a_pPlayer->m_bHuman)
         return TFALSE;
     return IsSwapDown(a_pPlayer);
 }

@@ -42,8 +42,8 @@ ABonusGame *ABonusGame::ms_pSingleton = TNULL;
 static TBOOL s_bStopTime __asm__("lbl_80135500") = TFALSE;
 
 ABonusGame::ABonusGame()
-    : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pMain(TNULL), m_pLevel(TNULL), m_iRound(0), m_iFrames(0), m_bUnk1C(TFALSE), m_bRoundOver(TFALSE),
-      m_iPlayer(0), m_fTime(0.0f), m_fTimeLimit(0.0f), m_iUnk4C(0), m_iUnk50(0), m_eState(STATE_None)
+    : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pMain(TNULL), m_pLevel(TNULL), m_iRound(0), m_iFrames(0), m_bKeepRound(TFALSE), m_bRoundOver(TFALSE),
+      m_iPlayer(0), m_fTime(0.0f), m_fTimeLimit(0.0f), m_iUnk4C(0), m_iNumKills(0), m_eState(STATE_None)
 {
     TFLOAT fWidth, fHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
@@ -106,7 +106,7 @@ void ABonusGame::SetLevel(TINT a_iLevel)
     m_pLevel = &m_pMain->m_aRecords[a_iLevel];
     m_iBonusLevel = lbl_801352C8->m_iLevel - 13;
     if (m_iBonusLevel >= 0) {
-        ABonusLevelRecord &rBest = g_oTheApp.m_pUnk2C->m_aoUnkE8[m_iBonusLevel];
+        ABonusLevelRecord &rBest = g_oTheApp.m_pCurrentGame->m_aoBonusRecords[m_iBonusLevel];
         rBest.m_iUnk8 = 1;
     }
 }
@@ -119,10 +119,10 @@ void ABonusGame::Start(TBOOL a_bFirst)
     m_oTimes.SetUnk50(1);
     m_fTime = 0.0f;
     m_iUnk4C = 0;
-    m_iUnk50 = 0;
+    m_iNumKills = 0;
     m_bRoundOver = TFALSE;
     m_iPlayer = 0;
-    if (a_bFirst == TTRUE && !m_bUnk1C) {
+    if (a_bFirst == TTRUE && !m_bKeepRound) {
         m_iRound = 0;
         for (TINT i = 0; i < NUM_PLAYERS; i++)
             for (TINT j = 0; j < NUM_ROUNDS; j++)
@@ -130,18 +130,18 @@ void ABonusGame::Start(TBOOL a_bFirst)
     }
     if (m_pLevel && m_pLevel->m_bBonusLevel) {
         lbl_801352C8->ClearSaved();
-        if (a_bFirst == TTRUE && APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
+        if (a_bFirst == TTRUE && APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
             m_iPlayer = 1;
             ChangePlayer();
         }
         m_iPlayer = 0;
         ChangePlayer();
-        if (a_bFirst == TTRUE && !m_bUnk1C) {
+        if (a_bFirst == TTRUE && !m_bKeepRound) {
             m_iFrames = 0;
             m_eState = STATE_WaitFirst;
-        } else if (m_bUnk1C == TTRUE) {
+        } else if (m_bKeepRound == TTRUE) {
             m_eState = STATE_SkipToRound;
-            m_bUnk1C = TFALSE;
+            m_bKeepRound = TFALSE;
         } else {
             m_eState = STATE_Wait;
             m_iFrames = 0;
@@ -216,16 +216,16 @@ void ABonusGame::Update(TFLOAT a_fDeltaTime)
             T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
             if (m_iPlayer == 0) {
                 m_oTimer.SetAnchors(2, 2);
-                m_oTimer.GetTransform().SetTranslation(-pData->m_vUnk8DC.x, pData->m_vUnk8DC.y);
+                m_oTimer.GetTransform().SetTranslation(-pData->m_vBonusTimer.x, pData->m_vBonusTimer.y);
             } else {
                 m_oTimer.SetAnchors(0, 0);
-                m_oTimer.GetTransform().SetTranslation(pData->m_vUnk8DC.x, pData->m_vUnk8DC.y);
+                m_oTimer.GetTransform().SetTranslation(pData->m_vBonusTimer.x, pData->m_vBonusTimer.y);
             }
             pRoot->AddChildTail(&m_oTimer);
             m_fTime = 0.0f;
             m_fTimeLimit = m_pLevel->m_fTimeLimit;
             m_oTimes.SetAnchors(6, 6);
-            m_oTimes.GetTransform().SetTranslation(pData->m_vUnk9B0.x, -pData->m_vUnk9B0.y);
+            m_oTimes.GetTransform().SetTranslation(pData->m_vBonusTimesPosition.x, -pData->m_vBonusTimesPosition.y);
             m_oTimes.ShowTimes();
             pRoot->AddChildTail(&m_oTimes);
             m_eState = STATE_Playing;
@@ -256,25 +256,25 @@ void ABonusGame::EndRound(ABaseEntity *a_pEntity, TINT a_iUnk)
     m_eState = STATE_None;
     m_bRoundOver = TTRUE;
     m_aafTimes[m_iPlayer][m_iRound] = m_fTime;
-    if (m_iRound == NUM_ROUNDS - 1 && (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 1 || m_iPlayer == 1))
+    if (m_iRound == NUM_ROUNDS - 1 && (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 1 || m_iPlayer == 1))
         SaveTime();
     PushMenuState(new (g_apPoolBlocks[0]) ABonusLevelSucceedTimeMenuState(m_iRound, m_iPlayer, m_fTime), 0x37);
 }
 
 void ABonusGame::Next()
 {
-    if ((APlayerManager::ms_pSingleton->m_oUnk04.Size() == 1 || m_iPlayer == 1) && m_bRoundOver) {
+    if ((APlayerManager::ms_pSingleton->m_oPlayers.Size() == 1 || m_iPlayer == 1) && m_bRoundOver) {
         m_bRoundOver = TFALSE;
         m_iRound++;
         ResetPlayers();
         lbl_801352C8->SkipToEvent(6);
-        if (ACameraManager::ms_pSingleton->m_iUnk04 == ACameraManager::CAMERA_Game)
+        if (ACameraManager::ms_pSingleton->m_iCurrentCamera == ACameraManager::CAMERA_Game)
             ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
         if (m_iRound < NUM_ROUNDS) {
             Start(TFALSE);
         } else {
             m_bRoundOver = TTRUE;
-            if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
+            if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
                 PushMenuState(new (g_apPoolBlocks[0]) ABonusLevelResultsMenuState(), 0x37);
             } else {
                 lbl_801352C8->SkipToEndLevel();
@@ -288,7 +288,7 @@ void ABonusGame::Next()
 
 void ABonusGame::NextPlayer()
 {
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
         TINT iPlayer = 1;
         if (m_iPlayer == 1)
             iPlayer = 0;
@@ -319,7 +319,7 @@ void ABonusGame::ResetRound()
 void ABonusGame::SaveTime()
 {
     if (m_iBonusLevel > -1 && m_bRoundOver == TTRUE) {
-        ABonusLevelRecord &rBest = g_oTheApp.m_pUnk2C->m_aoUnkE8[m_iBonusLevel];
+        ABonusLevelRecord &rBest = g_oTheApp.m_pCurrentGame->m_aoBonusRecords[m_iBonusLevel];
         // The best time of each round.
         TFLOAT fTotal = 0.0f;
         for (TINT i = 0; i < NUM_ROUNDS; i++) {
@@ -334,16 +334,16 @@ void ABonusGame::SaveTime()
         }
         if (rBest.m_fUnk0 > fTotal || rBest.m_fUnk0 < 0.0f)
             rBest.m_fUnk0 = fTotal;
-        ASaveSlot &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
-        rSlot.m_iUnk0 = 1;
-        TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(ASavedGame));
+        ASaveSlot &rSlot = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex);
+        rSlot.m_iUsed = 1;
+        TUtil::MemCopy(&rSlot.m_oGame, g_oTheApp.m_pCurrentGame, sizeof(ASavedGame));
     }
 }
 
 void ABonusGame::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeconds)
 {
     TINT iLevel = lbl_801352C8->GetBonusLevel(a_iTrophy);
-    TFLOAT fTime = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_aoUnkE8[iLevel].m_fUnk0;
+    TFLOAT fTime = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_aoBonusRecords[iLevel].m_fUnk0;
     a_riMinutes = fTime / 60.0f;
     a_riSeconds = fTime - a_riMinutes * 60.0f;
 }
@@ -419,7 +419,7 @@ void ABonusGame::Restart()
     ResetRound();
 }
 
-static inline TINT GetNumPlayers() { return APlayerManager::GetSingleton()->m_oUnk04.Size(); }
+static inline TINT GetNumPlayers() { return APlayerManager::GetSingleton()->m_oPlayers.Size(); }
 
 // The most health a character has.
 static inline TINT GetMaxHealth() { return APlayerEntity::ms_pData->m_iUnk04; }

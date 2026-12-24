@@ -39,8 +39,8 @@ AGameProgress::AGameProgress()
 
 void AGameProgress::Clear()
 {
-    m_iUnk4 = -1;
-    m_iUnk0 = -1;
+    m_iEvent = -1;
+    m_iLevel = -1;
     m_iUnk8 = 0;
     m_iUnkC = 0;
     m_iUnk10 = 0;
@@ -50,9 +50,9 @@ void AGameProgress::Clear()
 
 TBOOL AGameProgress::IsSet()
 {
-    if (m_iUnk4 < 0)
+    if (m_iEvent < 0)
         return TFALSE;
-    return m_iUnk0 >= 0;
+    return m_iLevel >= 0;
 }
 
 ASavedGame::ASavedGame()
@@ -64,12 +64,12 @@ void ASavedGame::Reset()
 {
     Clear();
     for (TINT i = 0; i < 9; i++)
-        m_aoUnkE8[i].Reset();
+        m_aoBonusRecords[i].Reset();
     for (TINT i = 0; i < 13; i++)
         m_auiUnkD8[i] = 0;
     m_uiUnk154 = 0;
     TUtil::MemClear(m_aaiCounts, sizeof(m_aaiCounts));
-    TUtil::MemClear(m_au16UnkCC, sizeof(m_au16UnkCC));
+    TUtil::MemClear(m_au16DemolitionCounts, sizeof(m_au16DemolitionCounts));
     m_iUnkD4 = 0;
 }
 
@@ -94,7 +94,7 @@ TBOOL ASavedGame::IsValid()
     }
 
     for (TINT i = 0; i < 9; i++) {
-        if (!m_aoUnkE8[i].IsValid())
+        if (!m_aoBonusRecords[i].IsValid())
             return TFALSE;
     }
 

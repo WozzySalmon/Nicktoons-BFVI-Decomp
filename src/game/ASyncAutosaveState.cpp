@@ -19,7 +19,7 @@ public:
 
 TDEFINE_CLASS_NORUNTIME(ASyncAutosaveState, SaveLoadSKU, 0x10000, 1);
 
-ASyncAutosaveState::ASyncAutosaveState() : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
+ASyncAutosaveState::ASyncAutosaveState() : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE)
 {
 }
 

@@ -138,7 +138,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         Move(a_fDeltaTime);
         Turn(a_fDeltaTime);
         if (bInOrbit == TTRUE)
-            SetState(m_pPlayer->IsClimbState(m_pPlayer->m_iUnk0C) ? STATE_OrbitInFront : STATE_Orbit);
+            SetState(m_pPlayer->IsClimbState(m_pPlayer->m_iEntityState) ? STATE_OrbitInFront : STATE_Orbit);
         else
             SetState(STATE_Follow);
     }
@@ -173,7 +173,7 @@ TBOOL AFairy::UpdateVelocity(TFLOAT a_fDeltaTime)
     // A bit faster than in the orbit.
     static TFLOAT s_fSlowSpeed = GetFairyData()->m_fOrbitSpeed * GetFairyData()->m_fOrbitRadius + 0.2f;
     TFLOAT fAngle;
-    if (m_pPlayer->IsClimbState(m_pPlayer->m_iUnk0C)) {
+    if (m_pPlayer->IsClimbState(m_pPlayer->m_iEntityState)) {
         if (m_fAngle <= g_fPi)
             fAngle = m_fAngle;
         else

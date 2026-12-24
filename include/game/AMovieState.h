@@ -53,7 +53,7 @@ public:
     ALoadingText m_oText;          // 0xFC: while it loads
     TBOOL m_bAnyButton;            // 0x478: ends it
     TBOOL m_bShowBackground;       // 0x47C
-    TBOOL m_iUnk480;               // 0x480: autosaves at the end
+    TBOOL m_bAutosaves;               // 0x480: autosaves at the end
     TBOOL m_bCredits;              // 0x484: come after it
     TFLOAT m_fTime;                // 0x488: since it started
 };

@@ -89,8 +89,8 @@ TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ACheckAutosaveMenuState::OnInsertion()
 {
     m_iState = 1;
-    m_oUnk2C.Hide();
-    m_oUnk290.Hide();
+    m_oMenu.Hide();
+    m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -103,8 +103,8 @@ void ACheckAutosaveMenuState::OnRemoval()
         AInGameDisableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         pState->Enter(10);
     }
-    m_oUnk2C.Show();
-    m_oUnk290.Show();
+    m_oMenu.Show();
+    m_oPrompts.Show();
     ABaseMenuState::OnRemoval();
 }
 

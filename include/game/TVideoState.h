@@ -18,7 +18,7 @@ struct TVideoState {
     void *m_pFrameBuffer; // 0x8
     TUINT8 m_aUnk0C[0x8];
     Mode m_oMode;         // 0x14
-    TINT m_iUnk50;        // 0x50: how far into the frame buffer the picture starts
+    TINT m_iFrameBufferOffset;        // 0x50: how far into the frame buffer the picture starts
     TUINT8 m_bUnk54;      // 0x54
 };
 

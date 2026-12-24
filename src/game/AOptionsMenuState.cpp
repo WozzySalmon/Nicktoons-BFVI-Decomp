@@ -37,17 +37,17 @@ void AOptionsMenuState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(28);
     const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(31);
     const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(539);
-    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
 void AOptionsMenuState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0: {
         AAudioSettingsMenuState *pMenu = new AAudioSettingsMenuState();
         pMenu->Enter(0xF);

@@ -63,7 +63,7 @@ void APropTriggerConstantEnemy::PostCreate()
         }
     }
     if (m_pGenerator)
-        m_pGenerator->m_iUnk32C = GetEnemyKind();
+        m_pGenerator->m_iDemolitionIndex = GetEnemyKind();
 }
 
 void APropTriggerConstantEnemy::Tick(TFLOAT a_fDeltaTime)
@@ -80,10 +80,10 @@ void APropTriggerConstantEnemy::Tick(TFLOAT a_fDeltaTime)
                         m_iEnemyToSpawn = i;
                         AWaypointDataPath *pPath = PickPath();
                         AWaypointDataPoint &rStart = pPath->GetPoint(pPath->FindStart());
-                        rInfo.m_vPosition = rStart.m_pUnk08->m_vUnk30;
+                        rInfo.m_vPosition = rStart.m_pUnk08->m_vPosition;
                         rInfo.m_pPath = pPath;
                         rInfo.m_eState = EnemyInfo::STATE_Fired;
-                        TVector4 vTarget = rStart.m_pUnk08->m_vUnk30;
+                        TVector4 vTarget = rStart.m_pUnk08->m_vPosition;
                         m_pGenerator->Fire(vTarget);
                         break;
                     }

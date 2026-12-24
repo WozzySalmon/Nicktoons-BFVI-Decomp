@@ -43,7 +43,7 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
 
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TINT iCount = fn_7F169F80(m_fTime + 1.0f);
-    if (pData->m_fUnk8D0 < (TFLOAT)iCount - m_fTime) {
+    if (pData->m_fCountdownScaleTime < (TFLOAT)iCount - m_fTime) {
         if (m_iState == 1) {
             GetUnk40().m_oFade.Reset();
             GetUnk40().PlayFade(TTRUE);
@@ -97,14 +97,14 @@ AAnimatedValueSettings ACountdownState::Unk7F049744()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     AAnimatedValueSettings oAnim;
-    oAnim.m_iUnk0C = 1;
-    oAnim.m_iUnk18 = 0;
-    oAnim.m_fUnk00 = pData->m_fUnk8D4;
-    oAnim.m_fUnk14 = pData->m_fUnk8D0;
-    oAnim.m_fUnk04 = 0.0f;
-    oAnim.m_fUnk10 = 0.0f;
-    oAnim.m_fUnk08 = pData->m_fUnk8D8;
-    oAnim.m_iUnk1C = 2;
+    oAnim.m_iHasStopValue = 1;
+    oAnim.m_iMode = 0;
+    oAnim.m_fMax = pData->m_fCountdownMaxScale;
+    oAnim.m_fPeriod = pData->m_fCountdownScaleTime;
+    oAnim.m_fMin = 0.0f;
+    oAnim.m_fStartValue = 0.0f;
+    oAnim.m_fStopValue = pData->m_fCountdownEndScale;
+    oAnim.m_iCount = 2;
     return oAnim;
 }
 
@@ -112,11 +112,11 @@ AAnimatedValueSettings ACountdownState::Unk7F04981C()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     AAnimatedValueSettings oAnim;
-    oAnim.m_fUnk00 = 1.0f;
-    oAnim.m_iUnk18 = 1;
-    oAnim.m_fUnk14 = pData->m_fUnk8CC;
-    oAnim.m_fUnk04 = 0.0f;
-    oAnim.m_fUnk10 = 1.0f;
+    oAnim.m_fMax = 1.0f;
+    oAnim.m_iMode = 1;
+    oAnim.m_fPeriod = pData->m_fCountdownFade;
+    oAnim.m_fMin = 0.0f;
+    oAnim.m_fStartValue = 1.0f;
     return oAnim;
 }
 

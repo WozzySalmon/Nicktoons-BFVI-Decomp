@@ -42,7 +42,7 @@ void AAISchedule::ResetComponent()
 {
     m_pBehaviour = GetCharOwner()->GetBehaviour();
     m_pNavigator = GetCharOwner()->GetPathfinding()->GetNavigator();
-    m_bEnabled = GetCharOwner()->m_iUnk120 ^ 1;
+    m_bEnabled = GetCharOwner()->m_bHuman ^ 1;
     m_bScheduleActive = TFALSE;
     m_pScheduleManager->Reset();
 }

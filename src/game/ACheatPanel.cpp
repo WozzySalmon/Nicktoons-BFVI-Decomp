@@ -12,7 +12,7 @@
 #include "game/AGUIManager.h"
 
 ACheatPanel::ACheatPanel()
-    : m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_bAccepted(TFALSE)
+    : m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame), m_bAccepted(TFALSE)
 {
     Init();
     SetUnk50(4);
@@ -29,15 +29,15 @@ void ACheatPanel::Init()
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(0x71), TTRUE);
     m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oBox.SetDimensions(pData->m_vUnk6D4.x, pData->m_vUnk6D4.y);
+    m_oBox.SetDimensions(pData->m_vCheatBoxSize.x, pData->m_vCheatBoxSize.y);
     m_oTitle.SetAnchors(0, 0);
     m_oKeys.SetAnchors(0, 0);
     m_oBox.SetAnchors(0, 0);
     m_oCode.SetAnchors(0, 0);
-    m_oTitle.m_oTransform.SetTranslation(pData->m_vUnk6B4.x, pData->m_vUnk6B4.y);
-    m_oKeys.m_oTransform.SetTranslation(pData->m_vUnk6BC.x, pData->m_vUnk6BC.y);
-    m_oBox.m_oTransform.SetTranslation(pData->m_vUnk6C4.x, pData->m_vUnk6C4.y);
-    m_oCode.m_oTransform.SetTranslation(pData->m_vUnk6CC.x, pData->m_vUnk6CC.y);
+    m_oTitle.m_oTransform.SetTranslation(pData->m_vCheatTitle.x, pData->m_vCheatTitle.y);
+    m_oKeys.m_oTransform.SetTranslation(pData->m_vCheatKeys.x, pData->m_vCheatKeys.y);
+    m_oBox.m_oTransform.SetTranslation(pData->m_vCheatBox.x, pData->m_vCheatBox.y);
+    m_oCode.m_oTransform.SetTranslation(pData->m_vCheatCode.x, pData->m_vCheatCode.y);
     TFLOAT fWidth, fHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);
@@ -48,14 +48,14 @@ void ACheatPanel::Init()
     AInputManager2::ms_pSingleton->SetContext(9);
     m_oInput.AddMapping(0x2D, TFALSE, -1.0f);
     m_oInput.AddMapping(0x2E, TFALSE, -1.0f);
-    const TVector2 *pPositions = pData->m_avUnk724;
+    const TVector2 *pPositions = pData->m_avCheatPrompts;
     for (TINT i = 0; i < NUM_PROMPTS; i++) {
         m_aPrompts[i].m_oTransform.SetTranslation(pPositions[i].x, pPositions[i].y);
         m_aPrompts[i].SetAnchors(0, 0);
         TFLOAT fPromptWidth, fPromptHeight;
         m_aPrompts[i].GetDimensions(fPromptWidth, fPromptHeight);
-        SetElementScale(&m_aPrompts[i], pData->m_fUnk750);
-        m_aPrompts[i].SetDimensions(fPromptWidth * pData->m_fUnk750, fPromptHeight * pData->m_fUnk750);
+        SetElementScale(&m_aPrompts[i], pData->m_fCheatPromptScale);
+        m_aPrompts[i].SetDimensions(fPromptWidth * pData->m_fCheatPromptScale, fPromptHeight * pData->m_fCheatPromptScale);
         AddChildTail(&m_aPrompts[i]);
     }
     m_aPrompts[0].ShowPrompts(5);
@@ -79,8 +79,8 @@ void ACheatPanel::Tick(TFLOAT a_fDeltaTime)
             m_bAccepted = TTRUE;
             TINT iCheat = rCode.m_iCheat;
             lbl_801350EC->SetFound(iCheat, TTRUE);
-            AGameSettings &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-            rSettings.SetFoundCheats(rSettings.m_uiUnk10 | (1 << iCheat));
+            AGameSettings &rSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
+            rSettings.SetFoundCheats(rSettings.m_uiFoundCheats | (1 << iCheat));
         }
     } else {
         m_aPrompts[PROMPT_Accept].SetVisible(TFALSE);

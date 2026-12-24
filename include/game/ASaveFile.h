@@ -6,14 +6,14 @@
 // The settings part of a save file.
 class AGameSettings {
 public:
-    TFLOAT m_fUnk0;   // 0x00
-    TFLOAT m_fUnk4;   // 0x04
-    TFLOAT m_fUnk8;   // 0x08
-    TUINT8 m_uiUnkC;  // 0x0C
-    TUINT8 m_uiUnkD;  // 0x0D
-    TUINT8 m_uiUnkE;  // 0x0E
-    TUINT8 m_uiUnkF;  // 0x0F
-    TUINT8 m_uiUnk10; // 0x10
+    TFLOAT m_fEffectsVolume;   // 0x00
+    TFLOAT m_fSpeechVolume;   // 0x04
+    TFLOAT m_fMusicVolume;   // 0x08
+    TUINT8 m_uiSpeakerMode;  // 0x0C
+    TUINT8 m_uiVibration;  // 0x0D
+    TUINT8 m_uiButtonConfig;  // 0x0E
+    TUINT8 m_uiSubtitles;  // 0x0F
+    TUINT8 m_uiFoundCheats; // 0x10
 
     void SetEffectsVolume(TFLOAT a_fValue);
     void SetVibration(void *a_pValue);
@@ -43,8 +43,8 @@ public:
 
 class AGameProgress {
 public:
-    TINT m_iUnk0;
-    TINT m_iUnk4;
+    TINT m_iLevel;
+    TINT m_iEvent;
     TINT m_iUnk8;
     TINT m_iUnkC;
     TINT m_iUnk10;
@@ -62,11 +62,11 @@ public:
     ASavedGame() ;
 
     TINT m_aaiCounts[22][2]; // 0x1C: the pickups of each type that each player has
-    TUINT16 m_au16UnkCC[4]; // 0xCC
+    TUINT16 m_au16DemolitionCounts[4]; // 0xCC
     TINT m_iUnkD4;          // 0xD4
     TUINT8 m_auiUnkD8[13];  // 0xD8
     TUINT8 m_aUnkE5[3];     // 0xE5
-    ABonusLevelRecord m_aoUnkE8[9]; // 0xE8
+    ABonusLevelRecord m_aoBonusRecords[9]; // 0xE8
     TUINT8 m_uiUnk154;      // 0x154
 
     void Reset() ;
@@ -76,10 +76,10 @@ public:
 // A save slot: whether it is used, and its game.
 class ASaveSlot {
 public:
-    ASaveSlot() { m_iUnk0 = 0; }
+    ASaveSlot() { m_iUsed = 0; }
 
-    TINT m_iUnk0;
-    ASavedGame m_oUnk4;
+    TINT m_iUsed;
+    ASavedGame m_oGame;
 
     TBOOL IsValid() ;
 };
@@ -88,13 +88,13 @@ public:
 class ASaveFileData {
 public:
     TCHAR m_szMagic[4];
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    ASaveSlot m_aoUnkC[3];
-    AGameSettings m_oUnk420;
+    TINT m_iDataSize;
+    TINT m_iChecksum;
+    ASaveSlot m_aoSlots[3];
+    AGameSettings m_oSettings;
 
     void ResetSettings();
-    ASaveSlot &GetSlot(TINT a_iIndex) { return m_aoUnkC[a_iIndex]; }
+    ASaveSlot &GetSlot(TINT a_iIndex) { return m_aoSlots[a_iIndex]; }
 };
 
 // A save file's image: the buffer at 0x8 (freed by the destructor) and the
@@ -104,10 +104,10 @@ public:
     ASaveFile() ;
     ~ASaveFile();
 
-    TUINT m_uiUnk0;
-    TUINT m_uiUnk4;
-    TUINT8 *m_pUnk8;
-    ASaveFileData *m_pUnkC;
+    TUINT m_uiSize;
+    TUINT m_uiBufferSize;
+    TUINT8 *m_pBuffer;
+    ASaveFileData *m_pData;
 
     void ResetSettings();
     void UpdateChecksum();

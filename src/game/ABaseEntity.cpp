@@ -20,16 +20,16 @@ ABaseEntity::NameMap ABaseEntity::sm_oNameMap(&lbl_80136388);
 
 ABaseEntity::ABaseEntity()
 {
-    m_iUnk0C = -1;
-    m_iUnk0E = -1;
+    m_iEntityState = -1;
+    m_iEntityID = -1;
     m_oMatrix = TMatrix44::IDENTITY;
     m_oVec50 = TVector4::VEC_ZERO;
     m_iUnk60 = -1;
     m_uiSearch = 0;
     m_fUnk68 = 1.0f;
-    m_fUnk6C = 0.0f;
+    m_fStateTime = 0.0f;
     m_pUnk74 = TNULL;
-    m_pUnk78 = TNULL;
+    m_pTypeData = TNULL;
     m_pGridItems = TNULL;
     m_pOctreeCube = TNULL;
     m_pFlags = lbl_8013552C->NewFlags(this);
@@ -39,12 +39,12 @@ ABaseEntity::ABaseEntity()
 ABaseEntity::~ABaseEntity()
 {
     lbl_80135530->Remove(this);
-    if (m_iUnk0E >= 0)
-        sm_EntityHash[m_iUnk0E] = TNULL;
+    if (m_iEntityID >= 0)
+        sm_EntityHash[m_iEntityID] = TNULL;
     DeleteLevelEvent();
 
     for (NameMap::Iterator it = sm_oNameMap.Begin(); it != sm_oNameMap.End(); ++it) {
-        if (it->GetSecond() == m_iUnk0E) {
+        if (it->GetSecond() == m_iEntityID) {
             sm_oNameMap.DeleteNode(it.m_pNode);
             delete (T2GenericRedBlackTreeNode *)it.m_pNode;
         }
@@ -53,17 +53,17 @@ ABaseEntity::~ABaseEntity()
 
 void ABaseEntity::SetState(TINT a_iState)
 {
-    if (a_iState != m_iUnk0C) {
-        OnLeaveState(m_iUnk0C);
-        m_iUnk0C = a_iState;
-        m_fUnk6C = 0.0f;
+    if (a_iState != m_iEntityState) {
+        OnLeaveState(m_iEntityState);
+        m_iEntityState = a_iState;
+        m_fStateTime = 0.0f;
         OnEnterState((TINT16)a_iState);
     }
 }
 
 void ABaseEntity::Tick(TFLOAT a_fDeltaTime)
 {
-    m_fUnk6C += a_fDeltaTime;
+    m_fStateTime += a_fDeltaTime;
 }
 
 void ABaseEntity::Create()
@@ -90,12 +90,12 @@ void ABaseEntity::SetHash(TBOOL a_bUnk)
 
 TBOOL ABaseEntity::HasStateTimedOut()
 {
-    return m_fUnk6C >= GetStateComponent()->GetStateLength(m_iUnk0C);
+    return m_fStateTime >= GetStateComponent()->GetStateLength(m_iEntityState);
 }
 
 TBOOL ABaseEntity::HasPoseFinished()
 {
-    return m_fUnk6C >= GetPoseController()->GetPoseLength(m_iUnk0C);
+    return m_fStateTime >= GetPoseController()->GetPoseLength(m_iEntityState);
 }
 
 void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
@@ -127,7 +127,7 @@ void ABaseEntity::ProcessParams(AEntityParams *a_pProperties)
     if (a_pProperties->GetValue(&szName, "IDName")) {
         TString8 sName(szName);
         if (sName.Length() > 0)
-            sm_oNameMap.Insert(sName, m_iUnk0E);
+            sm_oNameMap.Insert(sName, m_iEntityID);
 
         const TCHAR *szEvent;
         a_pProperties->GetValue(&szEvent, "EventName");

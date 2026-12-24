@@ -29,7 +29,7 @@ template <> Buttons::Iterator Buttons::End();
 
 AInputDeviceHandle g_oNoController;
 
-AInputManager2::AInputManager2() : m_iUnk134(MODE_None), m_oUnk138(), m_pLastController(TNULL), m_iUnk144(0)
+AInputManager2::AInputManager2() : m_iContext(MODE_None), m_oActiveDevice(), m_pLastController(TNULL), m_iVibration(0)
 {
     TUtil::MemClear(m_aUnk4, sizeof(m_aUnk4[0]));
 
@@ -139,15 +139,15 @@ TBOOL AInputManager2::GetButtonDown(TINT a_iAction, ActionMap *a_pActions, void 
 
 void AInputManager2::SetContext(TINT a_iUnk)
 {
-    m_iUnk134 = a_iUnk;
+    m_iContext = a_iUnk;
 }
 
 TBOOL AInputManager2::CheckIfValidDevice(const AInputDeviceHandle *a_pController)
 {
-    TBOOL bOnlyOne = m_oUnk138.GetPointer() != TNULL;
+    TBOOL bOnlyOne = m_oActiveDevice.GetPointer() != TNULL;
     if (!bOnlyOne)
         return TTRUE;
-    return a_pController->GetPointer() == m_oUnk138.GetPointer();
+    return a_pController->GetPointer() == m_oActiveDevice.GetPointer();
 }
 
 void AInputManager2::LoadDeviceButtonConfigFromSave(TINT a_iValue)
@@ -157,8 +157,8 @@ void AInputManager2::LoadDeviceButtonConfigFromSave(TINT a_iValue)
 
 void AInputManager2::SetDeviceButtonConfig(TINT a_iValue)
 {
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.SetButtonConfig(a_iValue);
-    m_iUnk144 = a_iValue;
+    g_oTheApp.m_pSaveFile->m_pData->m_oSettings.SetButtonConfig(a_iValue);
+    m_iVibration = a_iValue;
     for (TINT i = 0; i < NUM_CONTROLLERS; i++)
         m_aUnk148[i] = a_iValue;
 }
@@ -176,7 +176,7 @@ TINT AInputManager2::GetPerDeviceButtonConfig(TINT a_iIndex)
 void AInputManager2::ResetPerDeviceButtonConfig()
 {
     for (TINT i = 0; i < NUM_CONTROLLERS; i++)
-        m_aUnk148[i] = m_iUnk144;
+        m_aUnk148[i] = m_iVibration;
 }
 
 AInputDeviceHandle *AInputManager2::GetDeviceHandle(void *a_pDevice)

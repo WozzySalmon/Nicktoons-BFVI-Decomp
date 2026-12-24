@@ -28,8 +28,8 @@ void ATextMovieState::SetText(TINT a_iText)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(a_iText));
-    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC);
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetUnk50(16);

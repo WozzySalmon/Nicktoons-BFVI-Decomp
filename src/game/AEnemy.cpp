@@ -41,7 +41,7 @@ TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUn
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 
 AEnemy::AEnemy()
-    : m_uiEnemyFlags(0), m_fUnk174(0.0f), m_pUnk178(TNULL), m_vJump(TVector4::VEC_ZERO), m_fJumpTime(0.0f), m_fFallTime(0.0f),
+    : m_uiEnemyFlags(0), m_fUnk174(0.0f), m_pSpawner(TNULL), m_vJump(TVector4::VEC_ZERO), m_fJumpTime(0.0f), m_fFallTime(0.0f),
       m_fClosestEnemyDist(g_fMaxFloat), m_iPickupType(0), m_iNumPickups(1), m_fActiveTime(0.0f), m_pTrigger(TNULL), m_pPath(TNULL),
       m_iPathStart(-1), m_iPathPoint(-1), m_bPathLoops(TFALSE), m_oShadow(TFALSE, 1.0f)
 {
@@ -83,7 +83,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         m_iHealth = GetMaxLife();
         m_iRecoil = -1;
         m_iUnk60 = 2;
-        m_pCollision->m_iUnk8C = ~0xB0;
+        m_pCollision->m_iGroups = ~0xB0;
         SetAlpha(1.0f);
         ResetCollisionFlags();
     } else {
@@ -92,7 +92,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         GetBehaviour()->ResetComponent();
         GetSchedule()->ResetComponent();
         GetFXBreakpointComponent()->ResetComponent();
-        m_pUnk178 = TNULL;
+        m_pSpawner = TNULL;
     }
 }
 
@@ -237,7 +237,7 @@ void AEnemy::OnRecoil(TINT a_iRecoil)
 
 TBOOL AEnemy::UpdateKnock(TFLOAT a_fDeltaTime)
 {
-    TINT iState = m_iUnk0C;
+    TINT iState = m_iEntityState;
     if (iState == STATE_KnockLand || iState == STATE_BlownLand) {
         if (HasStateTimedOut() == TTRUE) {
             if (iState == STATE_KnockLand)
@@ -418,10 +418,10 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
             pAttack->m_vDirection = GetPosition() - pAttack->m_vPosition;
             pAttack->m_vDirection.NormaliseXZ();
         }
-        if (((ACharEntity *)a_pCaller)->m_iUnk120)
+        if (((ACharEntity *)a_pCaller)->m_bHuman)
             TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
         APlayer *pEntry = TNULL;
-        if (a_rcPacket.m_iUnk0 == 5 && ((ACharEntity *)a_pCaller)->m_iUnk120 == TTRUE) {
+        if (a_rcPacket.m_iUnk0 == 5 && ((ACharEntity *)a_pCaller)->m_bHuman == TTRUE) {
             pEntry = ((APlayerEntity *)a_pCaller)->m_pEntry;
             pEntry->AddHitEnergy();
         }
@@ -444,7 +444,7 @@ void AEnemy::ForgetEnemy(ABaseEntity *a_pEntity)
 void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
 {
     m_iUnk60 = 0x10;
-    GetCollisionObject()->m_iUnk8C = 0x40;
+    GetCollisionObject()->m_iGroups = 0x40;
     AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pUnk4;
     if (pAttack) {
         SetRecoil(5, pAttack->m_vDirection);
@@ -521,7 +521,7 @@ void AEnemy::InitIdleState() { SetState(STATE_Idle); }
 TBOOL AEnemy::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    if (m_iUnk0C != STATE_Idle)
+    if (m_iEntityState != STATE_Idle)
         bResult = TTRUE;
     ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
     return bResult;
@@ -531,7 +531,7 @@ void AEnemy::InitTask12State() { SetState(STATE_Idle); }
 
 TBOOL AEnemy::UpdateTask12State(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk0C == STATE_Idle)
+    if (m_iEntityState == STATE_Idle)
         return TFALSE;
     return TTRUE;
 }
@@ -541,7 +541,7 @@ void AEnemy::InitFidgetState() { SetState(STATE_Fidget); }
 TBOOL AEnemy::UpdateFidgetState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Fidget:
         if (HasPoseFinished())
             SetState(STATE_Idle);
@@ -578,7 +578,7 @@ void AEnemy::InitDeathState()
 
 TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_BlownUp:
         if (HasStateTimedOut() || GetMotor()->m_vVelocity.y > -g_fEpsilon)
             SetState(STATE_BlownDown);
@@ -600,7 +600,7 @@ TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
             GetMotor()->m_bEnabled = TFALSE;
             SetHash(TFALSE);
         }
-        SetTimeRatio(m_fUnk6C, GetStateComponent()->GetStateLength(m_iUnk0C));
+        SetTimeRatio(m_fStateTime, GetStateComponent()->GetStateLength(m_iEntityState));
         return HasStateTimedOut();
     default:
         return TTRUE;
@@ -623,7 +623,7 @@ void AEnemy::InitFallState() { SetState(STATE_Fall); }
 
 TBOOL AEnemy::UpdateFallState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Fall:
         if (GetMotor()->IsOnGround(g_fOnGroundTime))
             SetState(STATE_FallLand);
@@ -675,7 +675,7 @@ void AEnemy::SetPath(AWaypointDataPath *a_pPath, TINT a_iPoint)
 TVector4 AEnemy::GetPathPoint()
 {
     if (m_pPath && m_iPathPoint >= 0) {
-        TVector4 vPoint = m_pPath->GetPoint(m_iPathPoint).m_pUnk08->m_vUnk30;
+        TVector4 vPoint = m_pPath->GetPoint(m_iPathPoint).m_pUnk08->m_vPosition;
         return vPoint;
     }
     return TVector4::VEC_ZERO;

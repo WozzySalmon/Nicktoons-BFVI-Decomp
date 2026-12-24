@@ -274,7 +274,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
         if (ASubtitleManager::ms_pSingleton->HasSubtitles() == TTRUE) {
             fn_8003BCD4(0, MOVIE_HEIGHT_SUBTITLES, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
-            lbl_800AD4F0.m_iUnk50 = ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
+            lbl_800AD4F0.m_iFrameBufferOffset = ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
         } else {
             lbl_800AD4F0.m_bUnk54 = TFALSE;
         }
@@ -330,7 +330,7 @@ void ABINKMoviePlayer::ResetDisplayCopy()
 {
     fn_8003BCD4(0, 0, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
     fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
-    lbl_800AD4F0.m_iUnk50 = 0;
+    lbl_800AD4F0.m_iFrameBufferOffset = 0;
     lbl_800AD4F0.m_bUnk54 = TTRUE;
 }
 

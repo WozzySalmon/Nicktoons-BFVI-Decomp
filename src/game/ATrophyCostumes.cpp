@@ -47,13 +47,13 @@ void ACostumePrice::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TStringManager::String16Format(m_awCount, 5, TS16_LITERAL("\000%\000d\000"), a_iCount);
     m_oCount.ShowText(m_awCount, TTRUE);
-    SetElementScale(&m_oCount, pData->m_fUnk834);
+    SetElementScale(&m_oCount, pData->m_fTrophyNumberScale);
     TFLOAT fWidth, fHeight;
     m_oCount.GetDimensions(fWidth, fHeight);
-    m_oCountArea.SetDimensions(fWidth * pData->m_fUnk834, fHeight * pData->m_fUnk834);
+    m_oCountArea.SetDimensions(fWidth * pData->m_fTrophyNumberScale, fHeight * pData->m_fTrophyNumberScale);
     m_oCountArea.AddChildTail(&m_oCount);
     m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection(a_szPicture), TTRUE);
-    m_oPicture.SetDimensions(m_oPicture.GetWidth() * pData->m_fUnk84C, m_oPicture.GetHeight() * pData->m_fUnk84C);
+    m_oPicture.SetDimensions(m_oPicture.GetWidth() * pData->m_fTrophyTextPictureScale, m_oPicture.GetHeight() * pData->m_fTrophyTextPictureScale);
     SetDimensions(0.0f, 0.0f);
     AddRight(&m_oText1);
     AddRight(&m_oCountArea);
@@ -70,8 +70,8 @@ void ACostumePrice::AddRight(T2GUIElement *a_pElement)
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
     a_pElement->GetDimensions(fElementWidth, fElementHeight);
-    SetDimensions(fWidth + fElementWidth + pData->m_fUnk838, pData->m_fUnk83C);
-    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fUnk838, 0.0f);
+    SetDimensions(fWidth + fElementWidth + pData->m_fTrophyTextGap, pData->m_fTrophyTextHeight);
+    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fTrophyTextGap, 0.0f);
     AddChildTail(a_pElement);
 }
 
@@ -128,10 +128,10 @@ void ATrophyCostumes::Init()
     m_oText.SetAnchors(1, 1);
     m_oPrice.SetAnchors(1, 1);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    m_oText.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
-    m_oPrice.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
-    SetElementScale(&m_oText, pData->m_fUnk844);
-    SetElementScale(&m_oPrice, pData->m_fUnk844);
+    m_oText.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
+    m_oPrice.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
+    SetElementScale(&m_oText, pData->m_fTrophyTextScale);
+    SetElementScale(&m_oPrice, pData->m_fTrophyTextScale);
 }
 
 TBOOL ATrophyCostumes::IsUnlocked(TINT a_iTrophy)
@@ -255,13 +255,13 @@ void ATrophyCostumes::PlayMoveSound()
 
 TFLOAT ATrophyCostumes::GetAngle(TINT a_iTrophy)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk7E4;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aCostumeTrophies;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void ATrophyCostumes::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk7E4;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aCostumeTrophies;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }

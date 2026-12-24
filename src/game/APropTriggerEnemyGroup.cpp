@@ -290,7 +290,7 @@ TBOOL APropTriggerEnemyGroup::CanObjectTrigger(TObject *a_pObject)
     TBOOL bCanTrigger = APropTrigger::CanObjectTrigger(a_pObject);
     // Only the player that is played, not the other one.
     if (bCanTrigger && a_pObject->IsA(&ACharEntity::ms_oClass))
-        bCanTrigger = ((ACharEntity *)a_pObject)->m_iUnk120;
+        bCanTrigger = ((ACharEntity *)a_pObject)->m_bHuman;
     return bCanTrigger;
 }
 

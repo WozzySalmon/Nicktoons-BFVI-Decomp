@@ -65,7 +65,7 @@ TINT APropDestination::GetPlayerNumber(ABaseEntity *a_pEntity)
     TINT iPlayer = 0;
     TObject *pObject = (TObject *)a_pEntity;
     if (pObject->IsA(&APlayerEntity::ms_oClass) == TTRUE)
-        iPlayer = ((APlayerEntity *)pObject)->m_iUnk120;
+        iPlayer = ((APlayerEntity *)pObject)->m_bHuman;
     return iPlayer;
 }
 

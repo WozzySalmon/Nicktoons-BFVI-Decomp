@@ -28,7 +28,7 @@ TDEFINE_CLASS_NORUNTIME(ACharEntity, AVisibleEntity, 0x10000, 1);
 static AConsoleVar s_cvCharShowMelee("char_show_melee", false);
 
 ACharEntity::ACharEntity()
-    : m_iUnk120(TFALSE), m_iHealth(0), m_fTurnSpeed(0.0f), m_iTurnFlags(0), m_iRecoil(-1), m_vRecoilDirection(TVector4::VEC_ZERO),
+    : m_bHuman(TFALSE), m_iHealth(0), m_fTurnSpeed(0.0f), m_iTurnFlags(0), m_iRecoil(-1), m_vRecoilDirection(TVector4::VEC_ZERO),
       m_eCurrentTask(TASK_Invalid), m_pMotor(TNULL), m_pCollision(TNULL), m_pBehaviour(TNULL), m_pSchedule(TNULL),
       m_pPathfinding(TNULL), m_bAttackFailed(TFALSE), m_pHint(TNULL)
 {
@@ -83,7 +83,7 @@ void ACharEntity::AddComponents()
 {
     m_pMotor = new AGndMotorComponent(this);
     m_pCollision = new ACollisionObject(this, 1, -1);
-    m_pCollision->m_iUnk8C = ~0xB0;
+    m_pCollision->m_iGroups = ~0xB0;
     m_pPathfinding = new APathfindingComponent(this, m_pMotor);
     CreateBehaviour();
     CreateSchedule();
@@ -106,7 +106,7 @@ void ACharEntity::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateComponents(a_fDeltaTime);
     AVisibleEntity::Tick(a_fDeltaTime);
-    if (!m_iUnk120)
+    if (!m_bHuman)
         UpdateStatesForTask(a_fDeltaTime);
     // The footsteps sound like the ground.
     GetModelComponent()->m_pModelInstance->m_pUnk54->m_iSurface = m_pMotor->m_pSurface->m_iType;
@@ -134,7 +134,7 @@ void ACharEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &
 {
     if (a_rcPacket.m_iUnk0 == 0x21)
         m_pHint = (AAIHint *)a_pCaller;
-    if (!m_iUnk120 && m_pBehaviour)
+    if (!m_bHuman && m_pBehaviour)
         m_pBehaviour->HandleEntityIO(a_pCaller, a_rcPacket);
 }
 
@@ -172,18 +172,18 @@ TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_i
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if (this == pEntity || !pEntity->GetCollisionObject())
             continue;
-        if (!pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iUnk8C) || !CanHit(pEntity))
+        if (!pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iGroups) || !CanHit(pEntity))
             continue;
         TINT iNumParts;
-        if (pEntity->GetCollisionObject()->m_pUnk84)
-            iNumParts = pEntity->GetCollisionObject()->m_pUnk84->m_pMeshes->Size();
+        if (pEntity->GetCollisionObject()->m_pModelInstance)
+            iNumParts = pEntity->GetCollisionObject()->m_pModelInstance->m_pMeshes->Size();
         else
             iNumParts = 1;
         for (TINT j = 0; j < iNumParts; j++) {
             TVector4 vPosition;
             TVector4 vHalfSize;
-            if (pEntity->GetCollisionObject()->m_pUnk84) {
-                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
+            if (pEntity->GetCollisionObject()->m_pModelInstance) {
+                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pModelInstance;
                 vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldHalfSize(pMeshes);
                 vPosition = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldCenter(pMeshes);
                 vPosition.y += vHalfSize.y;
@@ -441,7 +441,7 @@ TBOOL ACharEntity::CanOccupyPosition(const TVector4 &a_rcPosition)
 
 TBOOL ACharEntity::HasStateFinished()
 {
-    if (GetStateComponent()->GetStateLength(m_iUnk0C) > 0.0f)
+    if (GetStateComponent()->GetStateLength(m_iEntityState) > 0.0f)
         return HasStateTimedOut();
     else
         return HasPoseFinished();

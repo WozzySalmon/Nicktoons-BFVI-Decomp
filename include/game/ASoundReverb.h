@@ -101,7 +101,7 @@ public:
     TBOOL ApplyPreset(TINT a_iOn, TINT a_iPreset);
 
     ReverbPresetArray m_oPresets; // 0x0
-    TINT m_iUnk10;                // 0x10: the current one
+    TINT m_iPreset;                // 0x10: the current one
 };
 
 #endif

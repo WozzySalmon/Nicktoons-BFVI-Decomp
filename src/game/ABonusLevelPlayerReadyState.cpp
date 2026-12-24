@@ -39,24 +39,24 @@ ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 
 void ABonusLevelPlayerReadyState::OnInsertion()
 {
-    m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
-    m_oUnk2C.Layout(0);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, pBox);
+    m_oMenu.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
     m_oText.SetAnchors(7, 4);
     m_oText.ShowText(m_strText.GetString(), TTRUE);
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
     TFLOAT fHeight;
-    m_oUnk2C.GetDimensions(fWidth, fHeight);
+    m_oMenu.GetDimensions(fWidth, fHeight);
     TFLOAT fTextWidth;
     TFLOAT fTextHeight;
     m_oText.GetDimensions(fTextWidth, fTextHeight);
     TFLOAT fNewWidth = fWidth;
     if (fTextWidth > fWidth - pBox->m_fMargin)
         fNewWidth = fTextWidth + pBox->m_fMargin;
-    m_oUnk2C.SetDimensions(fNewWidth, fHeight);
+    m_oMenu.SetDimensions(fNewWidth, fHeight);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
@@ -73,7 +73,7 @@ void ABonusLevelPlayerReadyState::OnRemoval()
 TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15EC.Update(a_fDeltaTime);
-    if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
+    if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
         AInputHelperResult oResult = m_oUnk15EC.IsJustDownWithResult(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
@@ -84,7 +84,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelPlayerReadyState::OnActivate()
 {
-    m_oUnk2C.m_pContent->AddChildTail(&m_oText);
+    m_oMenu.m_pContent->AddChildTail(&m_oText);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompt);
     ABaseMenuState::OnActivate();
     PlaceButtonPrompts(0, 7, 0.0f, 0.0f);

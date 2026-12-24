@@ -51,14 +51,14 @@ void AGUIPages::InitAnimation()
     TFLOAT fWidth, fHeight;
     lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
     AAnimatedValueSettings oSettings;
-    oSettings.m_iUnk0C = 1;
-    oSettings.m_iUnk18 = 0;
-    oSettings.m_fUnk00 = fWidth + 20.0f;
-    oSettings.m_fUnk14 = 2.0f;
-    oSettings.m_fUnk08 = fWidth;
-    oSettings.m_iUnk1C = 2;
-    oSettings.m_fUnk04 = 0.0f;
-    oSettings.m_fUnk10 = 0.0f;
+    oSettings.m_iHasStopValue = 1;
+    oSettings.m_iMode = 0;
+    oSettings.m_fMax = fWidth + 20.0f;
+    oSettings.m_fPeriod = 2.0f;
+    oSettings.m_fStopValue = fWidth;
+    oSettings.m_iCount = 2;
+    oSettings.m_fMin = 0.0f;
+    oSettings.m_fStartValue = 0.0f;
     m_oSlide.SetSettings(oSettings);
 }
 

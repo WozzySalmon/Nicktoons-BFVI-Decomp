@@ -10,20 +10,20 @@
 
 
 AEntityLoader::AEntityLoader(const TCHAR *a_szPath)
-    : m_pUnk00(TNULL), m_pTRB04(TNULL), m_eState(STATE_Loading), m_pData(TNULL), m_iNumCreated(0)
+    : m_pLoadJob(TNULL), m_pTRB04(TNULL), m_eState(STATE_Loading), m_pData(TNULL), m_iNumCreated(0)
 {
     m_pTRB04 = new TTRB();
-    m_pUnk00 = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
+    m_pLoadJob = static_cast<ATRBLoaderJob *>(AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_TRB));
 
     TString8 strPath(a_szPath);
     strPath += "LevelData.trb";
-    m_pUnk00->InitJob(m_pTRB04, strPath.GetBuffer());
-    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pUnk00);
+    m_pLoadJob->InitJob(m_pTRB04, strPath.GetBuffer());
+    AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pLoadJob);
 }
 
 AEntityLoader::~AEntityLoader()
 {
-    AAssetStreaming::ms_pSingleton->FreeJob(m_pUnk00);
+    AAssetStreaming::ms_pSingleton->FreeJob(m_pLoadJob);
     delete m_pTRB04;
 }
 
@@ -31,7 +31,7 @@ TBOOL AEntityLoader::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_eState) {
     case STATE_Loading:
-        if (m_pUnk00->IsFinished()) {
+        if (m_pLoadJob->IsFinished()) {
             m_eState = STATE_Creating;
             m_pData = (Data *)m_pTRB04->GetSymbolAddress("Main");
             if (m_pData->m_iNumEntities == 0)

@@ -58,7 +58,7 @@ void APropCrustyShell::Initialise(ACrustyArmoured *a_pOwner)
     CreateModelComponent();
     CreateCollision();
     m_pOwner = a_pOwner;
-    GetCollisionObject()->m_iUnk8C = 0;
+    GetCollisionObject()->m_iGroups = 0;
     CreatePickupable();
     SetState(STATE_Free);
 }
@@ -90,7 +90,7 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
 void APropCrustyShell::CreateCollision()
 {
     if (!GetCollisionObject()) {
-        m_pUnk138 = new ACollisionObject(this, 1, -1);
+        m_pCollisionObject = new ACollisionObject(this, 1, -1);
         SetBBox(TVector4::VEC_ZERO);
     }
 }
@@ -124,7 +124,7 @@ void APropCrustyShell::OnHit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
     if (m_pOwner) {
         if (GetState() == STATE_Hiding) {
             m_iUnk60 = 0;
-            GetCollisionObject()->m_iUnk8C = 0;
+            GetCollisionObject()->m_iGroups = 0;
             SetState(STATE_Uncovered);
         }
     } else if (GetState() == STATE_Idle || GetState() == STATE_Targeted) {
@@ -138,7 +138,7 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
     m_pPickupable->Tick(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Thrown: {
         TVector4 vGravity(0.0f, m_fGravity, 0.0f, 1.0f);
         SetPosition(GetPosition() + m_vVelocity * a_fDeltaTime);
@@ -169,11 +169,11 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
         SetState(STATE_Exploding);
         break;
     case STATE_Idle:
-        if (m_fUnk6C > 3.5f)
+        if (m_fStateTime > 3.5f)
             SetState(STATE_FadeOut);
         break;
     case STATE_FadeOut: {
-        TFLOAT fAlpha = TMath::Max(0.0f, 1.0f - m_fUnk6C);
+        TFLOAT fAlpha = TMath::Max(0.0f, 1.0f - m_fStateTime);
         GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(fAlpha);
         if (fAlpha == 0.0f)
             SetState(STATE_Free);
@@ -204,7 +204,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
     switch (a_iState) {
     case STATE_Hiding:
         m_iUnk60 = 0x200;
-        GetCollisionObject()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iGroups = ~0xB0;
         break;
     case STATE_Exploding: {
         SetVisible(TFALSE);
@@ -230,17 +230,17 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
     }
     case STATE_Idle:
         m_iUnk60 = 0x200;
-        GetCollisionObject()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iGroups = ~0xB0;
         break;
     case STATE_Thrown:
-        GetCollisionObject()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iGroups = ~0xB0;
         break;
     case STATE_Worn:
-        GetCollisionObject()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iGroups = 0;
         m_iUnk60 = 0;
         break;
     case STATE_FadeOut:
-        GetCollisionObject()->m_iUnk8C = 0x40;
+        GetCollisionObject()->m_iGroups = 0x40;
         m_iUnk60 = 0x40;
         break;
     case STATE_Free:

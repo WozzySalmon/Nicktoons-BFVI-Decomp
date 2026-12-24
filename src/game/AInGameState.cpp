@@ -64,7 +64,7 @@ AInGameState::AInGameState()
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bUnk9C(TFALSE), m_bFadedIn(TFALSE)
 {
     AInputManager2::ms_pSingleton->SetContext(2);
-    if (!lbl_801352C8->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oUnk04.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
+    if (!lbl_801352C8->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oPlayers.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
         APlayerManager::ms_pSingleton->AssignCharacters();
 }
 
@@ -241,14 +241,14 @@ void AInGameState::OnRemoval()
         pState->Enter(0);
     }
 
-    if (m_bEnd && !m_bToMainMenu && !ABonusGame::ms_pSingleton->m_bUnk1C) {
+    if (m_bEnd && !m_bToMainMenu && !ABonusGame::ms_pSingleton->m_bKeepRound) {
         pGame->SaveNextLevel();
         TINT iUnk = pGame->GetUnk428();
         if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iUnk) {
             if (!m_bUnk9C)
                 pGame->ShowEndLevelSave();
             else
-                ((AMovieState *)AGameStateController::ms_pSingleton->GetCurrentState())->m_iUnk480 = 1;
+                ((AMovieState *)AGameStateController::ms_pSingleton->GetCurrentState())->m_bAutosaves = 1;
         }
     }
     ARenderer::ms_pSingleton->SetBackgroundColour(0, 0, 0);

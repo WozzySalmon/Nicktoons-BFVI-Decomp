@@ -183,7 +183,7 @@ void APropPlatform::PostCreate()
 void APropPlatform::UpdateSpeedScale(TINT a_iPoint1, TINT a_iPoint2)
 {
     if (HasPlatformFlag(PLATFORMFLAG_LinearSpeed))
-        m_fSpeedScale = m_fLongest / TVector4::Distance(m_pPath->GetPoint(a_iPoint1).m_pUnk08->m_vUnk30, m_pPath->GetPoint(a_iPoint2).m_pUnk08->m_vUnk30);
+        m_fSpeedScale = m_fLongest / TVector4::Distance(m_pPath->GetPoint(a_iPoint1).m_pUnk08->m_vPosition, m_pPath->GetPoint(a_iPoint2).m_pUnk08->m_vPosition);
     else
         m_fSpeedScale = 1.0f;
 }
@@ -393,19 +393,19 @@ void APropPlatform::Unk7F12573C() {}
 
 void APropPlatform::PlanForward(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT *a_piNext)
 {
-    TVector4 vFrom = m_pPath->GetPoint(a_iFrom).m_pUnk08->m_vUnk30;
+    TVector4 vFrom = m_pPath->GetPoint(a_iFrom).m_pUnk08->m_vPosition;
     TINT iNext;
     AWaypointDataPoint &rTo = m_pPath->GetPoint(a_iTo);
-    a_rCurve.m_vStart = rTo.m_pUnk08->m_vUnk30;
+    a_rCurve.m_vStart = rTo.m_pUnk08->m_vPosition;
     AWaypointDataPoint *pNext = GetNextPoint(a_iTo, TFALSE, rTo.IsMarked(), &iNext);
-    a_rCurve.m_vEnd = pNext->m_pUnk08->m_vUnk30;
+    a_rCurve.m_vEnd = pNext->m_pUnk08->m_vPosition;
     a_piNext[0] = iNext;
     a_rCurve.m_vStartTangent = a_rCurve.m_vEnd - vFrom;
     a_rCurve.m_vStartTangent.Multiply(0.5f);
     TINT iAfter;
     AWaypointDataPoint *pAfter = GetNextPoint(iNext, TFALSE, pNext->IsMarked(), &iAfter);
     if (pAfter) {
-        a_rCurve.m_vEndTangent = pAfter->m_pUnk08->m_vUnk30 - a_rCurve.m_vStart;
+        a_rCurve.m_vEndTangent = pAfter->m_pUnk08->m_vPosition - a_rCurve.m_vStart;
         a_piNext[1] = iAfter;
     } else {
         a_rCurve.m_vEndTangent = a_rCurve.m_vEnd - a_rCurve.m_vStart;
@@ -416,13 +416,13 @@ void APropPlatform::PlanForward(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT 
 
 void APropPlatform::PlanReverse(TINT a_iFrom, TINT a_iTo, Curve &a_rCurve, TINT *a_piNext)
 {
-    TVector4 vFrom = m_pPath->GetPoint(a_iFrom).m_pUnk08->m_vUnk30;
-    a_rCurve.m_vStart = m_pPath->GetPoint(a_iTo).m_pUnk08->m_vUnk30;
-    a_rCurve.m_vEnd = m_pPath->GetPoint(a_piNext[0]).m_pUnk08->m_vUnk30;
+    TVector4 vFrom = m_pPath->GetPoint(a_iFrom).m_pUnk08->m_vPosition;
+    a_rCurve.m_vStart = m_pPath->GetPoint(a_iTo).m_pUnk08->m_vPosition;
+    a_rCurve.m_vEnd = m_pPath->GetPoint(a_piNext[0]).m_pUnk08->m_vPosition;
     a_rCurve.m_vStartTangent = a_rCurve.m_vEnd - vFrom;
     a_rCurve.m_vStartTangent.Multiply(0.5f);
     if (m_aiNext[1] >= 0)
-        a_rCurve.m_vEndTangent = m_pPath->GetPoint(a_piNext[1]).m_pUnk08->m_vUnk30 - a_rCurve.m_vStart;
+        a_rCurve.m_vEndTangent = m_pPath->GetPoint(a_piNext[1]).m_pUnk08->m_vPosition - a_rCurve.m_vStart;
     else
         a_rCurve.m_vEndTangent = a_rCurve.m_vEnd - a_rCurve.m_vStart;
     a_rCurve.m_vEndTangent.Multiply(0.5f);
@@ -502,10 +502,10 @@ TFLOAT APropPlatform::GetLongestDistance()
         if (i >= m_pPath->m_iCount)
             break;
         AWaypointDataPoint &rPoint = m_pPath->GetPoint(i);
-        const TVector4 &rcPosition = rPoint.m_pUnk08->m_vUnk30;
+        const TVector4 &rcPosition = rPoint.m_pUnk08->m_vPosition;
         for (TINT j = 0; j < rPoint.m_iNumNext; j++) {
             if (rPoint.m_pNext[j].m_iUnk02 & 1) {
-                TFLOAT fDistance = TVector4::Distance(rcPosition, m_pPath->Unk7F126654(rPoint.m_pNext[j].m_iPoint)->m_pUnk08->m_vUnk30);
+                TFLOAT fDistance = TVector4::Distance(rcPosition, m_pPath->Unk7F126654(rPoint.m_pNext[j].m_iPoint)->m_pUnk08->m_vPosition);
                 fLongest = TMath::Max(fDistance, fLongest);
             }
         }

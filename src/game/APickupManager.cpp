@@ -34,7 +34,7 @@ APickupManager::~APickupManager()
 
 void APickupManager::LoadCounts()
 {
-    ASavedGame *pOther = g_oTheApp.m_pUnk2C;
+    ASavedGame *pOther = g_oTheApp.m_pCurrentGame;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++) {
         for (TINT j = 0; j < NUM_PLAYERS; j++)
             m_aaiCounts[i][j] = pOther->m_aaiCounts[i][j];
@@ -44,7 +44,7 @@ void APickupManager::LoadCounts()
 void APickupManager::SaveCounts(ASavedGame *a_pOther)
 {
     if (a_pOther == TNULL)
-        a_pOther = g_oTheApp.m_pUnk2C;
+        a_pOther = g_oTheApp.m_pCurrentGame;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++) {
         for (TINT j = 0; j < NUM_PLAYERS; j++)
             a_pOther->m_aaiCounts[i][j] = m_aaiCounts[i][j];
@@ -63,35 +63,35 @@ void APickupManager::ClearLevelCounts()
 
 void APickupManager::LoadDemolitionCounts()
 {
-    ASavedGame *pOther = g_oTheApp.m_pUnk2C;
+    ASavedGame *pOther = g_oTheApp.m_pCurrentGame;
     for (TINT i = 0; i < 4; i++) {
-        m_au16Unk370[i] = pOther->m_au16UnkCC[i];
+        m_au16DemolitionCounts[i] = pOther->m_au16DemolitionCounts[i];
     }
 }
 
 void APickupManager::SaveDemolitionCounts(ASavedGame *a_pOther)
 {
     if (a_pOther == TNULL) {
-        a_pOther = g_oTheApp.m_pUnk2C;
+        a_pOther = g_oTheApp.m_pCurrentGame;
     }
     for (TINT i = 0; i < 4; i++) {
-        a_pOther->m_au16UnkCC[i] = m_au16Unk370[i];
+        a_pOther->m_au16DemolitionCounts[i] = m_au16DemolitionCounts[i];
     }
 }
 
 void APickupManager::ClearDemolitionCounts()
 {
-    TUtil::MemClear(m_au16Unk370, sizeof(m_au16Unk370));
+    TUtil::MemClear(m_au16DemolitionCounts, sizeof(m_au16DemolitionCounts));
 }
 
 void APickupManager::AddDemolition(TINT a_iIndex)
 {
-    m_au16Unk370[a_iIndex]++;
+    m_au16DemolitionCounts[a_iIndex]++;
 }
 
 TINT APickupManager::GetDemolitionCount(TINT a_iIndex)
 {
-    return m_au16Unk370[a_iIndex];
+    return m_au16DemolitionCounts[a_iIndex];
 }
 
 void APickupManager::AddPickups(TINT a_iType, TINT a_iPlayer, TINT a_iCount)

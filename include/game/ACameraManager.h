@@ -37,7 +37,7 @@ public:
     void Unload();
 
     // 0x0 is TSingleton (an empty base takes a word here).
-    TINT m_iUnk04;                      // 0x4: the camera in use
+    TINT m_iCurrentCamera;                      // 0x4: the camera in use
     ACamera *m_apCameras[NUM_CAMERAS]; // 0x8
 };
 

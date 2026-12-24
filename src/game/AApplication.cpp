@@ -103,7 +103,7 @@ static inline TBOOL IsCreated(T *a_pSingleton)
 }
 
 AApplication::AApplication()
-    : m_iUnk1C(0), m_pRenderer(TNULL), m_pStates(TNULL), m_pUnk28(TNULL), m_pUnk2C(TNULL), m_iIndex(0), m_bRenderWorld(TFALSE),
+    : m_iUnk1C(0), m_pRenderer(TNULL), m_pStates(TNULL), m_pSaveFile(TNULL), m_pCurrentGame(TNULL), m_iIndex(0), m_bRenderWorld(TFALSE),
       m_bPaused(TFALSE), m_bCreated(TFALSE), m_fMaxDeltaTime(0.25f), m_iUnk48(0), m_iWidth(-1), m_iHeight(-1), m_bFullScreen(TFALSE),
       m_bLevelEditor(TFALSE), m_bModelView(TFALSE), m_bFXView(TFALSE)
 {
@@ -247,10 +247,10 @@ TBOOL AApplication::OnDestroy()
         if (IsCreated(ASoundManager::GetSingleton()))
             delete ASoundManager::GetSingleton();
 
-        delete m_pUnk28;
-        m_pUnk28 = TNULL;
-        delete m_pUnk2C;
-        m_pUnk2C = TNULL;
+        delete m_pSaveFile;
+        m_pSaveFile = TNULL;
+        delete m_pCurrentGame;
+        m_pCurrentGame = TNULL;
         SaveLoadSKU::FreeIcons();
         AMenuBackground::ms_pSingleton->Destroy();
         ACollisionModel::DestroyStaticCache();
@@ -392,8 +392,8 @@ void AApplication::SetSlot(TINT a_iSlot)
 void AApplication::CreateSaveData()
 {
     SaveLoadSKU::LoadIcons();
-    m_pUnk2C = new ASavedGame();
-    m_pUnk28 = new ASaveFile();
+    m_pCurrentGame = new ASavedGame();
+    m_pSaveFile = new ASaveFile();
 }
 
 // Copies of the containers' functions, which the linker kept here.

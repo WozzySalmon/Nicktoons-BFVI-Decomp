@@ -35,18 +35,18 @@ ASaveGameMenuState::~ASaveGameMenuState() {}
 
 void ASaveGameMenuState::OnInsertion()
 {
-    m_oUnk2C.AddText(TS16_LITERAL("\000S\000a\000v\000e\000 \000G\000a\000m\000e\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0001\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0002\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0003\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.AddText(TS16_LITERAL("\000S\000a\000v\000e\000 \000G\000a\000m\000e\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0001\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0002\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0003\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
 void ASaveGameMenuState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;

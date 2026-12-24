@@ -171,11 +171,11 @@ void GCSaveFileState::SetStep(TINT a_iStep)
             SetStep(6);
         break;
     case 2:
-        m_pSKU->m_iCardResult = CARDCreateAsync(0, SaveLoadSKU::ms_szFileName, m_pSKU->m_pSaveData->m_uiUnk4, &m_oFile, TNULL);
+        m_pSKU->m_iCardResult = CARDCreateAsync(0, SaveLoadSKU::ms_szFileName, m_pSKU->m_pSaveData->m_uiBufferSize, &m_oFile, TNULL);
         break;
     case 3:
         m_iFileNo = m_oFile.m_iFileNo;
-        m_pSKU->m_iCardResult = CARDWriteAsync(&m_oFile, m_pSKU->m_pSaveData->m_pUnk8, m_pSKU->m_pSaveData->m_uiUnk4, 0, TNULL);
+        m_pSKU->m_iCardResult = CARDWriteAsync(&m_oFile, m_pSKU->m_pSaveData->m_pBuffer, m_pSKU->m_pSaveData->m_uiBufferSize, 0, TNULL);
         break;
     case 4:
         m_pSKU->m_iCardResult = CARDClose(&m_oFile);

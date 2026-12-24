@@ -146,7 +146,7 @@ public:
     static EntityData *ms_pEntityData __asm__("lbl_80135520");
     static TTRB *ms_pTRB __asm__("lbl_80135524");
 
-    TBOOL m_iUnk120;                    // 0x120: a player moves it, not the AI
+    TBOOL m_bHuman;                    // 0x120: a player moves it, not the AI
     TINT m_iHealth;                     // 0x124
     TFLOAT m_fTurnSpeed;                // 0x128
     TINT m_iTurnFlags;                  // 0x12C

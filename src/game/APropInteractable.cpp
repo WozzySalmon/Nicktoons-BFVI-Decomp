@@ -210,7 +210,7 @@ void APropInteractable::PlayIdleAnimation()
 {
     if (!AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f)) {
         GetModelComponent()->m_pModelInstance->m_pUnk48->SetInvalidPose();
-        m_iUnk134 = -1;
+        m_iLastAnimation = -1;
     }
 }
 
@@ -232,7 +232,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
             KillManualAllAnimations();
             PlayIdleAnimation();
             m_iHitPoints = m_iMaxHitPoints;
-            GetCollisionObject()->m_iUnk8C = -0xB1;
+            GetCollisionObject()->m_iGroups = -0xB1;
             SetVisible(TTRUE);
             SetHash(1);
         }
@@ -534,7 +534,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     m_oFlags.Clear(FLAG_Shaking);
                     m_pShaker->Stop();
                 }
-            } else if (IsManualAnimationFinished(m_iUnk134)) {
+            } else if (IsManualAnimationFinished(m_iLastAnimation)) {
                 if (!m_oFlags.IsSet(FLAG_AnimateOnce)) {
                     PlayIdleAnimation();
                     m_iState = STATE_Idle;
@@ -646,7 +646,7 @@ void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
                 m_iState = STATE_FadeIn;
                 m_fTimer = m_fFadeInTime;
                 m_pFlags->m_uFlags &= ~0x100;
-                GetCollisionObject()->m_iUnk8C = -0xB1;
+                GetCollisionObject()->m_iGroups = -0xB1;
             }
         }
     } else if (m_iState == STATE_FadeIn) {
@@ -698,7 +698,7 @@ void APropInteractable::SpawnPickups(ABaseEntity *a_pCaller)
     if (m_iPickupCount <= 0 || m_iPickupType == 23 || !a_pCaller)
         return;
     // Only for a player who is played by a human.
-    if ((a_pCaller->GetFlags() & 0x10) && !((ACharEntity *)a_pCaller)->m_iUnk120)
+    if ((a_pCaller->GetFlags() & 0x10) && !((ACharEntity *)a_pCaller)->m_bHuman)
         return;
     TVector4 vDirection = a_pCaller->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();

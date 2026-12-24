@@ -181,9 +181,9 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         m_fGotoAttackTimer -= a_fDeltaTime;
         if (TVector4::DistanceSq(m_pLeader->GetPosition(), GetEntity()->GetPosition()) > s_fRunDistance * s_fRunDistance)
-            GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fUnk1C;
+            GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fCatchUpSpeed;
         else
-            GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fUnk10;
+            GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fRunSpeed;
         if (m_pNavigator->IsNearEndGoal(2.0f) && !m_bNextPath && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime) == TTRUE) {
             APlayerEntity *pLeader = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
             if (pLeader && pLeader->GetPosition().IsEqual(m_pPlayerBehaviour->m_vFollowedPosition) != TTRUE) {
@@ -249,7 +249,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 void APlayerSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     if (a_eTask == 1)
-        GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fUnk10;
+        GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fRunSpeed;
     CancelPathBuildJob();
     AAISchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
 }
@@ -258,7 +258,7 @@ void APlayerSchedule::OnTaskFailed(TINT a_eTask)
 {
     switch (a_eTask) {
     case 1:
-        GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fUnk10;
+        GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fRunSpeed;
         break;
     case 8:
         if (m_pPlayerBehaviour->GetSelectedEnemy() &&
@@ -325,7 +325,7 @@ TBOOL APlayerSchedule::FindPlayerToAvoid(TVector4 &a_rvDirection, ABaseEntity *&
     TBOOL bHit = TFALSE;
     const TFLOAT fMaxTime = 1.0f;
     const TFLOAT fTimeStep = 0.25f;
-    for (TINT i = 0; i < pPlayers->m_oUnk04.Size(); i++) {
+    for (TINT i = 0; i < pPlayers->m_oPlayers.Size(); i++) {
         APlayerEntity *pPlayer = pPlayers->GetPlayerAt(i)->m_pPlayer;
         TVector4 vVelocity = pPlayer->GetMotor()->GetVelocity();
         if (TVector4::VEC_ZERO == vVelocity)

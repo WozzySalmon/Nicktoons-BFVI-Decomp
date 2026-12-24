@@ -166,7 +166,7 @@ void AGameCamera::Unload()
 
 void AGameCamera::Update(TFLOAT a_fDeltaTime)
 {
-    if (APlayerManager::IsSingletonCreated() && APlayerManager::ms_pSingleton->m_oUnk24.Size() != 0 && m_pTRB && !g_oTheApp.m_bPaused) {
+    if (APlayerManager::IsSingletonCreated() && APlayerManager::ms_pSingleton->m_oCharacters.Size() != 0 && m_pTRB && !g_oTheApp.m_bPaused) {
         static TVector4 s_vPosition = m_oMatrix.m_mMatrix.GetTranslation();
         static TFLOAT s_fFOV;
         static TFLOAT s_fBlend;
@@ -272,12 +272,12 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
     a_rvOffset.Set(0.0f, 0.0f, 0.0f, 1.0f);
 
     APlayerEntity *pPlayer1;
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 0)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 0)
         pPlayer1 = APlayerManager::ms_pSingleton->GetCharacterAt(0);
     else
-        pPlayer1 = APlayerManager::ms_pSingleton->GetPlayerAt(APlayerManager::ms_pSingleton->m_iUnk50)->m_pPlayer;
+        pPlayer1 = APlayerManager::ms_pSingleton->GetPlayerAt(APlayerManager::ms_pSingleton->m_iMainPlayer)->m_pPlayer;
     APlayerEntity *pPlayer2 = TNULL;
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2)
         pPlayer2 = APlayerManager::ms_pSingleton->GetPlayerAt(APlayerManager::ms_pSingleton->GetOtherPlayer())->m_pPlayer;
 
     m_bCatapult = !pPlayer2 && pPlayer1->IsInCatapult();

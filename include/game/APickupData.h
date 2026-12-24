@@ -64,7 +64,7 @@ public:
     TINT m_iNumPickups;    // 0x8
     TTRB *m_pTRB;          // 0xC
     Data *m_pData;         // 0x10
-    TINT m_iUnk14;         // 0x14: the particle effect a picked-up thing gives off
+    TINT m_iParticleEffect;         // 0x14: the particle effect a picked-up thing gives off
 };
 
 extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");

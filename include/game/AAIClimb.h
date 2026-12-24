@@ -9,8 +9,8 @@
 class AClimbOwner : public ABaseEntity {
 public:
     TUINT8 m_aUnk90[0x140];                          // 0x90
-    TVector4 m_vUnk1D0; // 0x1D0: away from the wall
-    TINT m_iUnk1E0;                                  // 0x1E0: set while climbing is possible
+    TVector4 m_vWallNormal; // 0x1D0: away from the wall
+    TINT m_iCanClimb;                                  // 0x1E0: set while climbing is possible
 };
 
 // A climb on an APropClimbable (0x40 bytes): checked by AAIMoveProbe and

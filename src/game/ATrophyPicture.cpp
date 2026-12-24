@@ -92,9 +92,9 @@ void ATrophyPicture::ShowSelected(TBOOL a_bSelected)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (a_bSelected == TTRUE)
-        SetLook(1.0f, pData->m_fUnk780);
+        SetLook(1.0f, pData->m_fTrophySelectedScale);
     else
-        SetLook(pData->m_fUnk778, pData->m_fUnk77C);
+        SetLook(pData->m_fTrophyAlpha, pData->m_fTrophyScale);
     TFLOAT fWidth, fHeight;
     m_oPicture.GetDimensions(fWidth, fHeight);
     TFLOAT fBackWidth, fBackHeight;

@@ -21,10 +21,10 @@ extern const TFLOAT lbl_80136CB0; // half pi
 ALocationIcon::ALocationIcon()
 {
     m_pOwner = TNULL;
-    m_bUnk74 = TFALSE;
+    m_bCanBeSeen = TFALSE;
     m_fScale = 1.0f;
     m_fUnk70 = 0.1f;
-    m_iUnk50 = 1;
+    m_iGroups = 1;
 
     m_pArrow = new T2GUIPolygon();
     m_pArrow->CreateBuffers(4);
@@ -100,14 +100,14 @@ void ALocationIcon::UpdateShape(TFLOAT a_fAngle)
 
 void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_pOwner && m_bUnk74) {
-        if (m_bUnk78) {
+    if (m_pOwner && m_bCanBeSeen) {
+        if (m_bHiddenFrame) {
             SetVisible(TFALSE);
-            m_bUnk78 = TFALSE;
+            m_bHiddenFrame = TFALSE;
         } else if (m_pOwner->m_bInDeathZone) {
             SetVisible(TFALSE);
         } else {
-            SetVisible(m_bUnk74);
+            SetVisible(m_bCanBeSeen);
             if ((m_pOwner->GetFlags() & 0xE00) != 0x800) {
                 m_fScale = 1.0f;
                 UpdateShown(a_fDeltaTime);

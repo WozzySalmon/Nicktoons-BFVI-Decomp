@@ -27,7 +27,7 @@ TClass AConfirmLoadLevelState::ms_oClass("AConfirmLoadLevelState", &ABaseMenuSta
 AConfirmLoadLevelState::AConfirmLoadLevelState() {}
 
 AConfirmLoadLevelState::AConfirmLoadLevelState(const TCHAR *a_szLevel)
-    : m_oUnk15CC(a_szLevel)
+    : m_strLevel(a_szLevel)
 {
 }
 
@@ -38,22 +38,22 @@ void AConfirmLoadLevelState::OnInsertion()
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x10);
     const TWCHAR *wszYes = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *wszNo = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oUnk2C.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(wszYes, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(wszNo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(1);
+    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddButton(wszYes, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(wszNo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(1);
     ABaseMenuState::OnInsertion();
 }
 
 void AConfirmLoadLevelState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0: {
         ABaseMenuState::OnRemoval();
 
         AInputDeviceHandle oZero;
-        lbl_80135098->m_oUnk138 = oZero;
+        lbl_80135098->m_oActiveDevice = oZero;
 
         AGameEventManager *pUnk = lbl_801352C8;
         if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel())
@@ -68,7 +68,7 @@ void AConfirmLoadLevelState::OnRemoval()
             pStates->PopCurrentState();
             pState = pStates->GetCurrentState();
         }
-        lbl_801352C8->GoToLevel(m_oUnk15CC, 1);
+        lbl_801352C8->GoToLevel(m_strLevel, 1);
         return;
     }
     case 1:

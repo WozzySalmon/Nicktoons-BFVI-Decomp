@@ -23,7 +23,7 @@ void AButtonSign::Init(TINT a_iAction, TFLOAT a_fScale, TINT a_iMode)
 {
     m_oTransform.Scale(a_fScale, a_fScale);
     if (a_iMode == MODE_Current)
-        a_iMode = AInputManager2::ms_pSingleton->m_iUnk134;
+        a_iMode = AInputManager2::ms_pSingleton->m_iContext;
     AInputMap &rActions = AInputManager2::ms_pSingleton->m_oActions;
     TINT iText = rActions.GetText(rActions.GetActions(a_iMode), a_iAction);
     TStringManager::String16Copy(m_awText, T2Locale::ms_pSingleton->GetString(iText), 0x20);

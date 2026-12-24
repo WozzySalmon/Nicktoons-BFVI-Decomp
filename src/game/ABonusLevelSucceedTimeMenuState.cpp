@@ -45,7 +45,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetRoundWinner(a_iRound);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
-    if (lbl_8013558C->m_oUnk04.Size() > 1 && a_iPlayer == 0)
+    if (lbl_8013558C->m_oPlayers.Size() > 1 && a_iPlayer == 0)
         m_strTitle.Format(T2Locale::ms_pSingleton->GetString(143), strLevel.GetString(), a_iRound + 1);
     else
         m_strTitle.Format(T2Locale::ms_pSingleton->GetString(137), strLevel.GetString(), iWinner + 1, a_iRound + 1);
@@ -59,10 +59,10 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_apElements[5] = &m_aPlayers[0].m_oRounds;
     m_apElements[6] = &m_aPlayers[1].m_oRounds;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    m_oBox.SetDimensions(pData->m_fUnk938, pData->m_fUnk93C);
+    m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
-    if (lbl_8013558C->m_oUnk04.Size() == 1)
-        m_oBox.m_oTransform.SetTranslation(pData->m_fUnk968, pData->m_fUnk96C);
+    if (lbl_8013558C->m_oPlayers.Size() == 1)
+        m_oBox.m_oTransform.SetTranslation(pData->m_fOnePlayerRounds, pData->m_fUnk96C);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
         TFLOAT fX;
         TFLOAT fY;
@@ -75,7 +75,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     }
 
     m_oRound.m_oText.ShowText(m_oRound.m_strText.GetString(), TTRUE);
-    if (lbl_8013558C->m_oUnk04.Size() > 1) {
+    if (lbl_8013558C->m_oPlayers.Size() > 1) {
         for (TINT i = 0; i < NUM_PLAYERS; i++) {
             m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
             m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
@@ -96,26 +96,26 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
         m_aPlayers[0].m_oText.ShowText(m_aPlayers[0].m_strText.GetString(), TTRUE);
         m_aPlayers[0].m_oTime.SetTime(a_fTime);
     }
-    if (a_iRound == 2 && lbl_8013558C->m_oUnk04.Size() == 1)
+    if (a_iRound == 2 && lbl_8013558C->m_oPlayers.Size() == 1)
         m_bLast = TTRUE;
 }
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
-    m_oUnk2C.Layout(0);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, pBox);
+    m_oMenu.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
-    m_oUnk2C.GetDimensions(fWidth, fHeight);
+    m_oMenu.GetDimensions(fWidth, fHeight);
     TFLOAT fBoxWidth;
     TFLOAT fBoxHeight;
     m_oBox.GetDimensions(fBoxWidth, fBoxHeight);
     TFLOAT fNewWidth = fWidth;
     if (fBoxWidth > fWidth - pBox->m_fMargin)
         fNewWidth = fBoxWidth + pBox->m_fMargin;
-    m_oUnk2C.SetDimensions(fNewWidth, fHeight);
+    m_oMenu.SetDimensions(fNewWidth, fHeight);
     ABaseMenuState::OnInsertion();
 }
 
@@ -131,8 +131,8 @@ void ABonusLevelSucceedTimeMenuState::OnRemoval()
 
 void ABonusLevelSucceedTimeMenuState::OnActivate()
 {
-    m_oUnk2C.m_pContent->AddChildTail(&m_oBox);
-    if (lbl_8013558C->m_oUnk04.Size() > 1) {
+    m_oMenu.m_pContent->AddChildTail(&m_oBox);
+    if (lbl_8013558C->m_oPlayers.Size() > 1) {
         for (TINT i = 0; i < NUM_ELEMENTS; i++)
             m_oBox.AddChildTail(m_apElements[i]);
     } else {
@@ -160,7 +160,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         SetChosenEntry(0);
     } else {
         m_oInput.Update(a_fDeltaTime);
-        if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
+        if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
             AInputHelperResult oResult = m_oInput.IsJustDownWithResult(1);
             TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
             if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE) {
@@ -175,7 +175,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                     SetChosenEntry(0);
                 }
             }
-            if (lbl_8013558C->m_oUnk04.Size() > 1) {
+            if (lbl_8013558C->m_oPlayers.Size() > 1) {
                 for (TINT i = 0; i < NUM_PLAYERS; i++)
                     m_aPlayers[i].m_oRounds.Play();
             }
@@ -186,7 +186,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelSucceedTimeMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avUnk8F0;
+    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pUnk58->m_avBonusResultParts;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

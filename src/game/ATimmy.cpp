@@ -53,7 +53,7 @@ const TCHAR *ATimmy::GetModelName() { return GetData()->m_szModel; }
 TFLOAT ATimmy::GetVisualRange() { return GetData()->m_fVisualRange; }
 TFLOAT ATimmy::GetTargetRange() { return GetData()->m_fTargetRange; }
 TFLOAT ATimmy::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
-TFLOAT ATimmy::GetSpecialRange() { return GetData()->m_fUnk20; }
+TFLOAT ATimmy::GetSpecialRange() { return GetData()->m_fSpecialRange; }
 TFLOAT ATimmy::GetSpecialMinDot() { return GetData()->m_fSpecialMinDot; }
 TFLOAT ATimmy::GetSpecialAngle() { return GetData()->m_fSpecialAngle; }
 TFLOAT ATimmy::GetTargetAngle() { return GetData()->m_fTargetAngle; }
@@ -226,9 +226,9 @@ TBOOL ATimmy::CanUseSpecial()
 
 void ATimmy::UpdateAttack(TFLOAT a_fDeltaTime)
 {
-    TINT iOldState = m_iUnk0C;
+    TINT iOldState = m_iEntityState;
     APlayerEntity::UpdateAttack(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Special:
         // Wanda does it.
         SetState(iOldState);
@@ -240,7 +240,7 @@ void ATimmy::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack2Hit:
     case STATE_Attack3:
         if (HasStateTimedOut() == TTRUE)
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
@@ -265,7 +265,7 @@ void ATimmy::UpdateAttack(TFLOAT a_fDeltaTime)
     }
     if (m_fAttackEndTime >= 0.0f)
         m_fAttackEndTime -= a_fDeltaTime;
-    if (IsMalletState(m_iUnk0C) == TTRUE) {
+    if (IsMalletState(m_iEntityState) == TTRUE) {
         UpdateMallet();
         m_pMallet->Update(a_fDeltaTime);
     } else {

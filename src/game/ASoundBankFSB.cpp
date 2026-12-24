@@ -38,7 +38,7 @@ TINT Unk7F1B6098(const TCHAR *a_szPath, TUINT a_uiMode, TUINT a_uiOffset, TUINT 
 TINT Unk7F1AE030() __asm__("fn_7F1AE030");
 
 ASoundBankFile::ASoundBankFile(TINT a_iIndex, const TCHAR *a_szPath)
-    : ASoundBank(a_iIndex, a_szPath, 0), m_iUnk58(0)
+    : ASoundBank(a_iIndex, a_szPath, 0), m_iLoadingFSB(0)
 {
 }
 
@@ -56,12 +56,12 @@ TINT ASoundBankFile::LoadSounds(const TCHAR *a_szPath)
     ASoundFileInfo oInfo;
     pFileManager->GetFileInfo(strFile, oInfo);
     if (a_szPath == TNULL)
-        m_iUnk58 = Unk7F1AC90C(oInfo.InternalPath.m_pBuffer, oInfo.Offset, oInfo.Length, 0x1000000, 0, 0);
+        m_iLoadingFSB = Unk7F1AC90C(oInfo.InternalPath.m_pBuffer, oInfo.Offset, oInfo.Length, 0x1000000, 0, 0);
     else
-        m_iUnk58 = Unk7F1AC90C(a_szPath, 0, 0, 0x1000000, 0, 0);
-    if (m_iUnk58 == 0)
+        m_iLoadingFSB = Unk7F1AC90C(a_szPath, 0, 0, 0x1000000, 0, 0);
+    if (m_iLoadingFSB == 0)
         iResult = -1;
-    m_iUnk00 = 1;
+    m_iLoading = 1;
     return iResult;
 }
 
@@ -89,7 +89,7 @@ TINT ASoundBankFile::UnloadSounds()
 
 void ASoundBankFile::UpdateLoad()
 {
-    TINT iStatus = Unk7F1AD210(m_iUnk58);
+    TINT iStatus = Unk7F1AD210(m_iLoadingFSB);
     if (iStatus == -2) {
         TLoadingCallback::ms_pInstance->InvokeCallback();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
@@ -100,11 +100,11 @@ void ASoundBankFile::UpdateLoad()
         Unk7F1AAAE0(&iUnk18, &iUnk1C);
         TString8 strPath = GetPath();
     }
-    if (m_iUnk58 != 0) {
-        m_iFSB = m_iUnk58;
-        TINT iCount = Unk7F1ACE38(m_iUnk58);
+    if (m_iLoadingFSB != 0) {
+        m_iFSB = m_iLoadingFSB;
+        TINT iCount = Unk7F1ACE38(m_iLoadingFSB);
         for (TINT i = 0; i < iCount; i++) {
-            TINT iSample = Unk7F1ACEA4(m_iUnk58, i);
+            TINT iSample = Unk7F1ACEA4(m_iLoadingFSB, i);
             if (i != -1) {
                 ASoundBankEntry &rEntry = GetEntry(i);
                 rEntry.m_iIndex = i;
@@ -116,8 +116,8 @@ void ASoundBankFile::UpdateLoad()
             }
         }
         ASoundBank::LoadSounds(TNULL);
-        m_iUnk58 = 0;
-        m_iUnk00 = 0;
+        m_iLoadingFSB = 0;
+        m_iLoading = 0;
     }
 }
 

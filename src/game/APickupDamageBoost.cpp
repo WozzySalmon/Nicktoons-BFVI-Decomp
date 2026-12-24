@@ -72,7 +72,7 @@ void APickupDamageBoost::Hide()
     APickup::Hide();
     if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
-        TINT iIndex = lbl_801355B4->m_iUnk14;
+        TINT iIndex = lbl_801355B4->m_iParticleEffect;
         if (iIndex >= 0) {
             TParticleEffectInstance *pInstance = pManager->StartEffect(pManager->GetEffect(iIndex));
             if (pInstance != TNULL) {

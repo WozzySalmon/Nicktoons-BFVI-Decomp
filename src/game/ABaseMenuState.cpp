@@ -33,12 +33,12 @@ AFullScreenPicture lbl_800CB640; // the picture behind the menu
 static inline void SetBackgroundUnk50(TINT a_iUnk) { lbl_800CB640.SetUnk50(a_iUnk); }
 
 ABaseMenuState::ABaseMenuState()
-    : m_iUnk159C(-1), m_iUnk15C0(0), m_iUnk15C4(1), m_iUnk15C8(-1)
+    : m_iChosen(-1), m_iUnk15C0(0), m_iUnk15C4(1), m_iMenuID(-1)
 {
     lbl_80135098->SetContext(0);
     m_oUnk15A0.AddMapping(0, 0, -1.0f);
     m_oUnk15A0.Update(0.0f);
-    m_oUnk2C.SetUnk50(4);
+    m_oMenu.SetUnk50(4);
     SetBackgroundUnk50(29);
 }
 
@@ -46,13 +46,13 @@ ABaseMenuState::~ABaseMenuState() {}
 
 TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk2C.IsPressed() == TTRUE)
-        m_iUnk159C = m_oUnk2C.GetPressed();
-    if (m_iUnk159C > -1)
+    if (m_oMenu.IsPressed() == TTRUE)
+        m_iChosen = m_oMenu.GetPressed();
+    if (m_iChosen > -1)
         return TTRUE;
     m_oUnk15A0.Update(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0)) {
-        m_oUnk2C.PlayBackSound();
+        m_oMenu.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -60,34 +60,34 @@ TBOOL ABaseMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABaseMenuState::OnInsertion()
 {
-    m_oUnk2C.RemoveSelf();
-    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk2C);
-    m_oUnk2C.SetState(2);
+    m_oMenu.RemoveSelf();
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oMenu);
+    m_oMenu.SetState(2);
     AGameState::OnInsertion();
 }
 
 void ABaseMenuState::SetChosenEntry(TINT a_iState)
 {
-    m_iUnk159C = a_iState;
+    m_iChosen = a_iState;
 }
 
 void ABaseMenuState::OnRemoval()
 {
-    m_oUnk2C.RemoveSelf();
-    m_oUnk290.Dismiss();
+    m_oMenu.RemoveSelf();
+    m_oPrompts.Dismiss();
     if (lbl_801351B8 == TTRUE)
         lbl_800CB640.RemoveSelf();
-    m_oUnk2C.RemoveAll();
+    m_oMenu.RemoveAll();
     AGameState::OnRemoval();
 }
 
 void ABaseMenuState::OnActivate()
 {
-    lbl_801351E8->ShowForState(m_iUnk15C8);
+    lbl_801351E8->ShowForState(m_iMenuID);
     lbl_801351E8->Show();
     lbl_80135098->SetContext(0);
-    m_oUnk2C.RemoveSelf();
-    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk2C);
+    m_oMenu.RemoveSelf();
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oMenu);
     if (m_iUnk15C4 == 1)
         ShowButtonPrompts(m_iUnk15C0 == 0);
     AGameState::OnActivate();
@@ -96,15 +96,15 @@ void ABaseMenuState::OnActivate()
 void ABaseMenuState::OnDeactivate()
 {
     lbl_801351E8->Hide();
-    m_oUnk2C.RemoveSelf();
-    m_oUnk290.Dismiss();
+    m_oMenu.RemoveSelf();
+    m_oPrompts.Dismiss();
     AGameState::OnDeactivate();
 }
 
 void ABaseMenuState::GoBack()
 {
-    if (m_iUnk15C8 != -1)
-        EnterParentMenuState(m_iUnk15C8);
+    if (m_iMenuID != -1)
+        EnterParentMenuState(m_iMenuID);
 }
 
 void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) ;
@@ -138,27 +138,27 @@ void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
 {
     TFLOAT fX;
     TFLOAT fY;
-    m_oUnk290.Dismiss();
-    m_oUnk290.ShowPrompts(a_bUnk);
-    m_oUnk290.GetTransform().SetIdentity();
-    m_oUnk290.SetAnchors(7, 7);
-    m_oUnk290.GetTransform().GetTranslation(fX, fY);
-    m_oUnk290.GetTransform().SetTranslation(fX, fY - AButtonPromptManager::ms_pSingleton->m_pData->m_fUnk08);
-    m_oUnk290.SetUnk50(4);
-    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oUnk290);
+    m_oPrompts.Dismiss();
+    m_oPrompts.ShowPrompts(a_bUnk);
+    m_oPrompts.GetTransform().SetIdentity();
+    m_oPrompts.SetAnchors(7, 7);
+    m_oPrompts.GetTransform().GetTranslation(fX, fY);
+    m_oPrompts.GetTransform().SetTranslation(fX, fY - AButtonPromptManager::ms_pSingleton->m_pData->m_fBottomMargin);
+    m_oPrompts.SetUnk50(4);
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompts);
 }
 
 void ABaseMenuState::PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)
 {
-    m_oUnk290.ShowPrompts(a_iArg1);
-    m_oUnk290.SetAnchors(a_iArg2, a_iArg2);
-    m_oUnk290.SetTransform(a_fArg3, a_fArg4, 0.0f);
+    m_oPrompts.ShowPrompts(a_iArg1);
+    m_oPrompts.SetAnchors(a_iArg2, a_iArg2);
+    m_oPrompts.SetTransform(a_fArg3, a_fArg4, 0.0f);
 }
 
 // Plays the menus' music if it isn't playing.
 void PlayMenuMusic()
 {
-    if (lbl_801351B4 != AMusicManager::ms_pSingleton->m_iUnk08) {
+    if (lbl_801351B4 != AMusicManager::ms_pSingleton->m_iTrack) {
         AMusicManager::ms_pSingleton->StopAll();
         AMusicManager::ms_pSingleton->QueuePlay(lbl_801351B4, 1.0f, 30.0f);
     }

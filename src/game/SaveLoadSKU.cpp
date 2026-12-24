@@ -51,7 +51,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_No
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextWidth = fWidth * 0.9f;
     m_oText.SetUnk50(0x40);
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
     m_oText.Hide();
     m_oText.SetAnchors(4, 4);
     pRoot->AddChildHead(&m_oText);
@@ -216,7 +216,7 @@ void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk)
 
 void SaveLoadSKU::FillFileHeader()
 {
-    TCHAR *pComment = (TCHAR *)m_pSaveData->m_pUnk8;
+    TCHAR *pComment = (TCHAR *)m_pSaveData->m_pBuffer;
     TCHAR *pComment2 = pComment + 0x20;
     TWCHAR wszText[0x20];
     TWCHAR wszText2[0x20];

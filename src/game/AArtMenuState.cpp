@@ -52,7 +52,7 @@ void AArtMenuState::OnActivate()
     ABaseMenuState::OnActivate();
     PlaceButtonPrompts(3, 7, fOffset, fOffset);
     AInputManager2::ms_pSingleton->SetContext(5);
-    m_oUnk2C.RemoveSelf();
+    m_oMenu.RemoveSelf();
 }
 
 void AArtMenuState::OnDeactivate()
@@ -64,7 +64,7 @@ void AArtMenuState::OnDeactivate()
 void AArtMenuState::OnInsertion()
 {
     ABaseMenuState::OnInsertion();
-    m_oUnk2C.RemoveSelf();
+    m_oMenu.RemoveSelf();
 }
 
 TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
@@ -72,11 +72,11 @@ TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (lbl_800CB640.GetState()) {
         if (!m_bPromptsHidden) {
             m_bPromptsHidden = TTRUE;
-            m_oUnk290.Hide();
+            m_oPrompts.Hide();
         }
     } else if (m_bPromptsHidden == TTRUE) {
         m_bPromptsHidden = TFALSE;
-        m_oUnk290.Show();
+        m_oPrompts.Show();
     }
 
     if (m_bFirst == TTRUE && IsPictureLoaded() == TTRUE) {

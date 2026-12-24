@@ -33,7 +33,7 @@ public:
     TUINT8 m_auiUnk74[4];       // 0x74
     TUINT8 m_uiAlphaReference;  // 0x78
     TUINT8 m_uiDepthFlags;      // 0x79: 1 tests the depth, 2 writes it
-    TINT m_aiUnk7C[4];          // 0x7C: how each stage is mixed
+    TINT m_aiStageModes[4];          // 0x7C: how each stage is mixed
     TINT m_aiUnk8C[4];          // 0x8C
 };
 

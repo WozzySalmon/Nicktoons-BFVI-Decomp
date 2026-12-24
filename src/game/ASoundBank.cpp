@@ -12,7 +12,7 @@ extern T2GlobalAllocator lbl_80136388;
 extern const TCHAR *g_szSoundPath __asm__("g_szSoundPath");
 
 ASoundBank::ASoundBank(TINT a_iBank, const TCHAR *a_szPath, TINT a_iStream)
-    : m_iUnk00(0), m_iBank(a_iBank), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&lbl_80136388),
+    : m_iLoading(0), m_iBank(a_iBank), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&lbl_80136388),
       m_bLoaded(TFALSE)
 {
     m_strName = ASoundManager::ms_pSingleton->m_oData.GetBank(a_iBank).m_szName;

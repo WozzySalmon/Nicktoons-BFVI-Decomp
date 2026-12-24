@@ -132,8 +132,8 @@ void AFollowPositions::Update()
 void AFollowPositions::FindPlace(ABaseEntity *a_pLeader, ABaseEntity *a_pFollower, TVector4 &a_rvPlace)
 {
     TFLOAT fDistance = APlayerEntity::ms_pData->m_fUnk110;
-    TFLOAT fMinDistance = APlayerEntity::ms_pData->m_fUnk10C;
-    TVector4 vAhead = (const TVector4 &)a_pLeader->GetTransform().m_f31 * APlayerEntity::ms_pData->m_fUnk118;
+    TFLOAT fMinDistance = APlayerEntity::ms_pData->m_fFollowMinDistance;
+    TVector4 vAhead = (const TVector4 &)a_pLeader->GetTransform().m_f31 * APlayerEntity::ms_pData->m_fFollowCircleDistance;
     TVector4 vFrom = a_pLeader->GetCollisionObject()->GetCenter();
     vFrom -= vAhead;
     AIgnoreFunctor oFunctor(a_pFollower->GetCollisionObject());

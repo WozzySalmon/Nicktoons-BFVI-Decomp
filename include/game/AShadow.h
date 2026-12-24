@@ -53,7 +53,7 @@ public:
     TFLOAT m_fNormalY;    // 0x14
     TFLOAT m_fNormalZ;    // 0x18
     TFLOAT m_fOpacity;    // 0x1C
-    TINT16 m_iUnk20;      // 0x20: its model
+    TINT16 m_iModel;      // 0x20: its model
     TUINT8 m_ucFlags;     // 0x22
     TUINT8 m_uiFrames;    // 0x23: until the next ray
     TUINT8 m_uiType;      // 0x24

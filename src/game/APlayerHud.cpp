@@ -122,7 +122,7 @@ TINT APlayerHud::GetPanel(APlayer *a_pPlayer)
 
 void APlayerHud::Update(TFLOAT a_fDeltaTime)
 {
-    TINT iNumPlayers = APlayerManager::ms_pSingleton->m_oUnk04.Size();
+    TINT iNumPlayers = APlayerManager::ms_pSingleton->m_oPlayers.Size();
     if (m_iNumPlayers != iNumPlayers) {
         m_iNumPlayers = iNumPlayers;
         UpdatePlayers();
@@ -195,14 +195,14 @@ AAnimatedValueSettings APlayerHud::GetFaceScaling()
 {
     const APlayerHudData *pData = lbl_8013524C->m_pData;
     AAnimatedValueSettings oSettings;
-    oSettings.m_iUnk0C = 1;
-    oSettings.m_iUnk18 = 0;
-    oSettings.m_fUnk00 = pData->m_oFaceScaling.m_fUnk0C;
-    oSettings.m_fUnk14 = pData->m_oFaceScaling.m_fTime;
-    oSettings.m_fUnk04 = pData->m_oFaceScaling.m_fUnk08;
-    oSettings.m_fUnk10 = pData->m_oFaceScaling.m_fUnk08;
-    oSettings.m_fUnk08 = pData->m_oFaceScaling.m_fScale;
-    oSettings.m_iUnk1C = 2;
+    oSettings.m_iHasStopValue = 1;
+    oSettings.m_iMode = 0;
+    oSettings.m_fMax = pData->m_oFaceScaling.m_fUnk0C;
+    oSettings.m_fPeriod = pData->m_oFaceScaling.m_fTime;
+    oSettings.m_fMin = pData->m_oFaceScaling.m_fUnk08;
+    oSettings.m_fStartValue = pData->m_oFaceScaling.m_fUnk08;
+    oSettings.m_fStopValue = pData->m_oFaceScaling.m_fScale;
+    oSettings.m_iCount = 2;
     return oSettings;
 }
 

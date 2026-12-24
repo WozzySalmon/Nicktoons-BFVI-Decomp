@@ -99,13 +99,13 @@ void ASandGruntMelee::InitAttackState() { SetState(STATE_AttackStart); }
 
 TBOOL ASandGruntMelee::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_AttackStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         // fall through
     case STATE_Attack:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     default:
         return HasStateTimedOut();

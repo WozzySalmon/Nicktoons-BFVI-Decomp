@@ -39,7 +39,7 @@ void AVisibleEntity::Create()
 
 void AVisibleEntity::CreatePoseController()
 {
-    AAnimationPoseList *pPoses = AAnimationPoseFactory::ms_pSingleton->GetPoseList(m_pUnk78->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
+    AAnimationPoseList *pPoses = AAnimationPoseFactory::ms_pSingleton->GetPoseList(m_pTypeData->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
     m_pUnk94 = new AEntityPoseController(this, pPoses);
 }
 

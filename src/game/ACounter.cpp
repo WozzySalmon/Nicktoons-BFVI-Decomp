@@ -65,10 +65,10 @@ void ACounter::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_r
     case 1:
         if (m_bActive == TTRUE) {
             for (TINT i = 0; i < m_oSeen.Size(); i++) {
-                if (m_oSeen.At(i) == a_pCaller->m_iUnk0E)
+                if (m_oSeen.At(i) == a_pCaller->m_iEntityID)
                     return;
             }
-            m_oSeen.PushBack(a_pCaller->m_iUnk0E);
+            m_oSeen.PushBack(a_pCaller->m_iEntityID);
             m_iNumTriggers++;
             if (m_iNumTriggers >= m_iCount)
                 TriggerAllTargets(this);

@@ -14,9 +14,9 @@ GCDeleteFileState::GCDeleteFileState()
 {
     m_iStep = 0;
     for (TINT i = 0; i < 3; i++) {
-        ASaveFileData *pData = m_pSKU->m_pSaveData->m_pUnkC;
-        pData->GetSlot(i).m_oUnk4.Reset();
-        pData->GetSlot(i).m_iUnk0 = 0;
+        ASaveFileData *pData = m_pSKU->m_pSaveData->m_pData;
+        pData->GetSlot(i).m_oGame.Reset();
+        pData->GetSlot(i).m_iUsed = 0;
     }
     m_pSKU->m_pSaveData->ResetSettings();
     SetStep(1);

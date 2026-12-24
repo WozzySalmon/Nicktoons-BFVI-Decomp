@@ -92,7 +92,7 @@ void AModelProjectile::OnHitPlayer(AProjectileHit *a_pHit)
 void AModelProjectile::OnHitEntity(AProjectileHit *a_pHit)
 {
     ABaseEntity *pEntity = a_pHit->m_pEntity;
-    if (pEntity && pEntity->GetCollisionObject() && (pEntity->GetCollisionObject()->m_iUnk8C & m_pOwner->GetCollisionMask()))
+    if (pEntity && pEntity->GetCollisionObject() && (pEntity->GetCollisionObject()->m_iGroups & m_pOwner->GetCollisionMask()))
         Stop();
 }
 

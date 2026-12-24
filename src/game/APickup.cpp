@@ -74,8 +74,8 @@ APickup::~APickup()
 void APickup::DeleteCollision()
 {
     if (m_pCollision) {
-        if (m_pCollision->m_pUnk84)
-            delete m_pCollision->m_pUnk84;
+        if (m_pCollision->m_pModelInstance)
+            delete m_pCollision->m_pModelInstance;
         if (m_pCollision)
             delete m_pCollision;
     }
@@ -249,7 +249,7 @@ void APickup::ReachPlayer()
         pPlayer = pEntry->m_pPlayer;
     if (pPlayer) {
         Collect(pPlayer);
-        if (pPlayer->m_iUnk120 && !pPlayer->IsDead())
+        if (pPlayer->m_bHuman && !pPlayer->IsDead())
             return;
     }
     OnCollected();
@@ -267,7 +267,7 @@ void APickup::OnCollected()
     PlaySound(m_iSound, -1);
     if (!(m_uiPickupFlags & PICKUPFLAG_NoEffect)) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();
-        TINT iEffect = lbl_801355B4->m_iUnk14;
+        TINT iEffect = lbl_801355B4->m_iParticleEffect;
         if (iEffect >= 0) {
             TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(iEffect));
             if (pEffect) {
@@ -378,7 +378,7 @@ void APickup::CreateCollision()
 {
     if (!GetCollisionObject())
         m_pCollision = new ACollisionObject(this, 1, -1);
-    m_pCollision->m_iUnk8C = 0;
+    m_pCollision->m_iGroups = 0;
     SetVisible(TTRUE);
 }
 
@@ -397,7 +397,7 @@ void APickup::SetVisible(TBOOL a_bVisible)
 void APickup::Splash()
 {
     TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();
-    TINT iEffect = lbl_801355B4->m_iUnk14;
+    TINT iEffect = lbl_801355B4->m_iParticleEffect;
     if (iEffect >= 0) {
         TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(iEffect));
         if (pEffect) {

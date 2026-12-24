@@ -27,7 +27,7 @@ extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 TDEFINE_CLASS(ASandMonster, ASandGrunt, 0x10000, 16);
 
 ASandMonster::ASandMonster()
-    : m_fJumpSpeed(0.0f), m_iMouthNode(-1), m_fStunTimer(-1.0f), m_bStunned(TFALSE), m_iUnk304(0), m_iNumHits(0), m_bBlocking(TFALSE),
+    : m_fJumpSpeed(0.0f), m_iMouthNode(-1), m_fStunTimer(-1.0f), m_bStunned(TFALSE), m_iInvulnerable(0), m_iNumHits(0), m_bBlocking(TFALSE),
       m_bCanJump(TFALSE)
 {
     m_pBreath = new ASandBreath(this);
@@ -53,7 +53,7 @@ void ASandMonster::Create()
     AEnemy::Create();
     m_iMouthNode = GetModelComponent()->m_pModelInstance->GetNode("locator_mouth");
     SetStunned(TFALSE);
-    m_iUnk304 = 0;
+    m_iInvulnerable = 0;
     GetPathfinding()->m_fUnk28 = 0.0f;
 }
 
@@ -61,7 +61,7 @@ void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
     if (a_bActive == TTRUE) {
         SetStunned(TFALSE);
-        m_bAttackFailed = m_bBlocking = m_iUnk304 = TFALSE;
+        m_bAttackFailed = m_bBlocking = m_iInvulnerable = TFALSE;
         if (a_bUnk) {
             m_bHidden = a_bActive;
             GetSchedule()->StartSchedule(31);
@@ -100,7 +100,7 @@ TFLOAT ASandMonster::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
 
 void ASandMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (m_iUnk304 || GetState() == STATE_TeleportIn || GetState() == STATE_TeleportOut)
+    if (m_iInvulnerable || GetState() == STATE_TeleportIn || GetState() == STATE_TeleportOut)
         return;
     if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
         if (!IsStunned()) {
@@ -135,7 +135,7 @@ void ASandMonster::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
 
 TBOOL ASandMonster::IsInvulnerable()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_TeleportIn:
     case STATE_TeleportOut:
         return TTRUE;
@@ -230,7 +230,7 @@ void ASandMonster::InitAttackState()
 
 TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Jump:
         if (m_oTrajectory.IsActive()) {
             if (m_oTrajectory.Update(a_fDeltaTime * GetData()->m_fJumpTimeScale)) {
@@ -242,7 +242,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
             m_oTrajectory.GetVelocity(vVelocity);
             if (vVelocity.y >= 0.0f) {
                 m_vLanding = GetPosition();
-                SetState(m_iUnk0C + 1);
+                SetState(m_iEntityState + 1);
             }
         } else {
             return TTRUE;
@@ -250,7 +250,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
         return TFALSE;
     case STATE_JumpHover:
         if (HasStateTimedOut()) {
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
             m_oTrajectory.SetActive(TFALSE);
         } else {
             SetPosition(m_vLanding);
@@ -260,7 +260,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
         if (GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetMotor()->m_uiFlags &= ~1;
             GetMotor()->m_fSpeed = GetRunSpeed();
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         }
         return TFALSE;
     case STATE_JumpStart:
@@ -268,11 +268,11 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
     case STATE_BreathStart:
     case STATE_Breath:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_BreathEnd:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_BreathRecover:
     case STATE_JumpEnd:
@@ -352,10 +352,10 @@ TBOOL ASandMonster::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 
 TBOOL ASandMonster::UpdateTask34State(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_StunStart:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_Stunned:
         if (m_fStunTimer < 0.0f)
@@ -373,7 +373,7 @@ TBOOL ASandMonster::UpdateTask34State(TFLOAT a_fDeltaTime)
 
 TBOOL ASandMonster::UpdateKnock(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Recoil1:
     case STATE_Recoil2:
     case STATE_Recoil3:

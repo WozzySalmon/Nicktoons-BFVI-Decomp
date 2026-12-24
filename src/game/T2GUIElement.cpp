@@ -61,7 +61,7 @@ T2GUIElement::T2GUIElement() : m_pParent(TNULL)
     m_uiColour = 0xFFFFFFFF;
     m_uiFlags = FLAG_VISIBLE | FLAG_FOCUSED;
     m_fnOnRender = TNULL;
-    m_iUnk50 = -1;
+    m_iGroups = -1;
 }
 
 T2GUIElement::~T2GUIElement()

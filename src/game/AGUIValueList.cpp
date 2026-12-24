@@ -182,7 +182,7 @@ void AGUIValueList::UpdateColours()
 
 void AGUIValueList::AddValue(const TWCHAR *a_wszText, TBOOL a_bEnabled)
 {
-    AGUIText *pText = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
+    AGUIText *pText = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
     T2GUIFont *pFont = AFontManager::GetFont(m_pStyle->m_iFont);
     pText->SetFont(pFont, pFont->GetTextWidth(a_wszText, 1.0f));
     pText->ShowText(a_wszText, TTRUE);

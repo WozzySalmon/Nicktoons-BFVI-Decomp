@@ -47,7 +47,7 @@ void APropAIBarrier::ProcessParams(AEntityParams *a_pProperties)
     if (m_bBlockEnemies != TFALSE)
         iFlags |= 2;
 
-    GetCollisionObject()->m_iUnk8C = iFlags;
+    GetCollisionObject()->m_iGroups = iFlags;
 }
 
 void APropAIBarrier::HandleEntityIO(ABaseEntity *, const AEntityIOPacket &) {}

@@ -52,7 +52,7 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
 void APropHunting::PostCreate()
 {
     AProp::PostCreate();
-    GetCollisionObject()->m_iUnk8C = ~0xB0;
+    GetCollisionObject()->m_iGroups = ~0xB0;
 }
 
 void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -90,7 +90,7 @@ void APropHunting::Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket
 void APropHunting::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Rustle:
     case STATE_Hit:
         if (m_bCodedAnimation) {

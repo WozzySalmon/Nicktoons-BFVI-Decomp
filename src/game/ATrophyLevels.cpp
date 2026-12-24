@@ -91,7 +91,7 @@ void ATrophyLevels::Create()
     GetDimensions(fScreenWidth, fScreenHeight);
     TFLOAT fMaxWidth = 0.0f;
     TFLOAT fMaxHeight = 0.0f;
-    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fTrophyAlpha;
     AGameEventManager *pGame = lbl_801352C8;
     m_pRows = new Row[NUM_ROWS];
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
@@ -220,7 +220,7 @@ ATrophyLevels::Level *ATrophyLevels::GetSelected()
 
 void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
 {
-    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk778;
+    TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pUnk58->m_fTrophyAlpha;
     AGameEventManager *pGame = lbl_801352C8;
     Level *pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
     m_oName.SetText(T2Locale::ms_pSingleton->GetString(pLevel->m_iName));
@@ -265,14 +265,14 @@ void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
     pGame->GetFinds(TString8(pLevel->m_szLevel), oFinds);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     if (pGame->IsLevelDone(TString8(pLevel->m_szLevel))) {
-        ASavedGame &rGame = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4;
+        ASavedGame &rGame = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame;
         TINT iLeft = (TINT8)rGame.m_auiUnkD8[pGame->GetLevelIndex(TString8(pLevel->m_szLevel))];
         TINT iNumLeft = TMath::Max(5 - iLeft, 1);
-        TFLOAT fPictureScale = pData->m_fUnk864;
+        TFLOAT fPictureScale = pData->m_fLevelPictureScale;
         for (; iPicture < iNumLeft; iPicture++) {
             m_aFinds[iPicture].SetAnchors(8, 8);
             m_aFinds[iPicture].m_oTransform.SetIdentity();
-            m_aFinds[iPicture].SetTransform(fX, -pData->m_fUnk868, 0.0f);
+            m_aFinds[iPicture].SetTransform(fX, -pData->m_fLevelPictureBottom, 0.0f);
             m_aFinds[iPicture].m_oTransform.Scale(fPictureScale, fPictureScale);
             m_aFinds[iPicture].SetMaterial(T2GUITextureSectionManager::GetTextureSection("SecretCostumes"), TFALSE);
             m_aFinds[iPicture].SetDimensions(40.0f, 40.0f);
@@ -298,7 +298,7 @@ void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
             TBOOL bFound = pGame->IsFound(iThing);
             m_aFinds[iPicture].SetAnchors(6, 6);
             m_aFinds[iPicture].m_oTransform.SetIdentity();
-            m_aFinds[iPicture].SetTransform(fX, -pData->m_fUnk868, 0.0f);
+            m_aFinds[iPicture].SetTransform(fX, -pData->m_fLevelPictureBottom, 0.0f);
             const TCHAR *szPicture = GetFindPicture(iThing);
             if (bFound) {
                 m_aFinds[iPicture].SetMaterial(T2GUITextureSectionManager::GetTextureSection(szPicture), TTRUE);

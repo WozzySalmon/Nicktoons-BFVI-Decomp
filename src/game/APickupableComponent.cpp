@@ -71,7 +71,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
                 a_pCaller->HandleEntityIO(m_pOwner, oPacket);
                 m_pThrower = a_pCaller;
                 m_iState = STATE_PickedUp;
-                m_pOwner->GetCollisionObject()->m_iUnk8C = 0;
+                m_pOwner->GetCollisionObject()->m_iGroups = 0;
             }
             break;
         case 24:
@@ -87,7 +87,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
                 vDirection = TVector4::RotateAboutAxis(vDirection, vAxis, sm_pData->m_fThrowAngle);
                 vDirection.Normalise();
                 m_vVelocity = vDirection * sm_pData->m_fThrowSpeed;
-                m_pOwner->GetCollisionObject()->m_iUnk8C = -0x1B1;
+                m_pOwner->GetCollisionObject()->m_iGroups = -0x1B1;
                 break;
             }
             m_iState = STATE_Dropped;
@@ -107,7 +107,7 @@ void APickupableComponent::Tick(TFLOAT a_fDeltaTime)
         m_fThrownTime += a_fDeltaTime;
         if (m_fThrownTime > 4.0f) {
             m_iState = STATE_Dropped;
-            m_pOwner->GetCollisionObject()->m_iUnk8C = 0;
+            m_pOwner->GetCollisionObject()->m_iGroups = 0;
         }
     }
 }
@@ -131,7 +131,7 @@ void APickupableComponent::UpdatePosition(TFLOAT a_fDeltaTime)
         if (m_fDamageRadius > 0.0f)
             DamageNearbyEntities(vDirection);
         m_iState = STATE_Dropped;
-        m_pOwner->GetCollisionObject()->m_iUnk8C = 0;
+        m_pOwner->GetCollisionObject()->m_iGroups = 0;
     }
 }
 

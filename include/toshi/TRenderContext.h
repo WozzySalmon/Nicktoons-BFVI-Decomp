@@ -175,11 +175,11 @@ public:
     TPlane m_aGuardWorldPlanes[NUM_PLANES];   // 0x2D0
     TMatrix44 m_oWorldModelMatrix;            // 0x330
     TMatrix44 m_oViewModelMatrix;             // 0x370
-    TFLOAT m_fUnk3B0;                         // 0x3B0: the alpha blend
-    TFLOAT m_fUnk3B4;                         // 0x3B4: a distance fade
-    TFLOAT m_fUnk3B8;                         // 0x3B8: the shade coefficient
+    TFLOAT m_fAlphaBlend;                         // 0x3B0: the alpha blend
+    TFLOAT m_fDistanceFade;                         // 0x3B4: a distance fade
+    TFLOAT m_fShadeCoefficient;                         // 0x3B8: the shade coefficient
     TBOOL m_bUnk3BC;                          // 0x3BC
-    TUINT8 m_aUnk3C0[4];                      // 0x3C0: a colour
+    TUINT8 m_aColour[4];                      // 0x3C0: a colour
     TCameraObject *m_pCamera;                 // 0x3C4
 };
 

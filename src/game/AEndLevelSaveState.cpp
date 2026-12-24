@@ -15,7 +15,7 @@
 TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);
 
 AEndLevelSaveState::AEndLevelSaveState()
-    : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE), m_iUnk2D4(0)
+    : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE), m_iUnk2D4(0)
 {
 }
 
@@ -29,7 +29,7 @@ void AEndLevelSaveState::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
     if (GetResult() == -7) {
-        AAutosaveManager::GetSingleton()->m_iUnk35C = 2;
+        AAutosaveManager::GetSingleton()->m_iCardChanged = 2;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
         pMenu->Enter(0x22);
     }

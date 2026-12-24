@@ -49,9 +49,9 @@ void AInputHelper::AddMapping(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFL
     Entries oEntries;
     AInputManager2 *pInput = lbl_80135098;
     if (m_iMode == ANY_MODE)
-        m_iMode = pInput->m_iUnk134;
+        m_iMode = pInput->m_iContext;
 
-    ActionMap *pActions = pInput->m_oActions.GetActions(pInput->m_iUnk134);
+    ActionMap *pActions = pInput->m_oActions.GetActions(pInput->m_iContext);
     ActionMap::Iterator it = pActions->Find(a_iAction);
     if (it != pActions->End()) {
         Buttons oButtons = it->GetSecond();
@@ -122,7 +122,7 @@ void AInputHelper::Update(TFLOAT a_fDeltaTime)
 void AInputHelper::UpdateButtonInfo(TInputDevice *a_pDevice, AInputHelperButton &a_rEntry)
 {
     TBOOL bDown = a_pDevice->IsDown(a_rEntry.m_iButton);
-    if (m_iMode != lbl_80135098->m_iUnk134)
+    if (m_iMode != lbl_80135098->m_iContext)
         bDown = TFALSE;
 
     a_rEntry.SetPressed(!a_rEntry.IsFlag(AInputHelperButton::FLAG_Down) && bDown == TTRUE);

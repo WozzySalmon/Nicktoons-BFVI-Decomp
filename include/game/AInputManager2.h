@@ -98,10 +98,10 @@ public:
     AInputDeviceHandle m_aUnk4[NUM_CONTROLLERS]; // 0x4
     TUnk801350A0 m_aUnk14;                     // 0x14
     AInputMap m_oActions;                   // 0x28
-    TINT m_iUnk134;                            // 0x134: the control mode
-    AInputDeviceHandle m_oUnk138;                         // 0x138: the only one that counts, if any
+    TINT m_iContext;                            // 0x134: the control mode
+    AInputDeviceHandle m_oActiveDevice;                         // 0x138: the only one that counts, if any
     void *m_pLastController;                   // 0x140: whose button was found last
-    TINT m_iUnk144;                            // 0x144: whether the pads vibrate
+    TINT m_iVibration;                            // 0x144: whether the pads vibrate
     TINT m_aUnk148[NUM_CONTROLLERS];           // 0x148
 };
 

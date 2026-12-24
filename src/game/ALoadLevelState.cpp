@@ -393,7 +393,7 @@ void ALoadLevelState::OnRemoval()
     if (IsTestLevel(m_strLevel) == TTRUE) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         AGameStateController::ms_pSingleton->PushState(pState);
-    } else if (lbl_801352C8->m_iUnk424 == 1) {
+    } else if (lbl_801352C8->m_iContinuing == 1) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         AGameStateController::ms_pSingleton->PushState(pState);
         lbl_801352C8->Unk7F08A2F8();
@@ -518,20 +518,20 @@ void ALoadLevelState::CreateTexts()
     TINT iName, iHint;
     GetTexts(iName, iHint);
     m_oName.SetAnchors(7, 7);
-    m_oName.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk7C);
+    m_oName.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oLevelNameText);
     m_oName.ResetColour();
     m_oName.SetAlpha(0.0f);
     if (iName != -1)
         m_oName.ShowText(T2Locale::ms_pSingleton->GetString(iName), TTRUE);
-    m_oName.SetTransform(0.0f, -pData->m_fUnk770, 0.0f);
+    m_oName.SetTransform(0.0f, -pData->m_fLoadingNameBottom, 0.0f);
     pRoot->AddChildTail(&m_oName);
     m_oHint.SetAnchors(7, 1);
-    m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk94);
+    m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oHintText);
     m_oHint.ResetColour();
     m_oHint.SetAlpha(0.0f);
     if (iHint != -1)
         m_oHint.ShowText(T2Locale::ms_pSingleton->GetString(iHint), TTRUE);
-    m_oHint.SetTransform(0.0f, -pData->m_fUnk774, 0.0f);
+    m_oHint.SetTransform(0.0f, -pData->m_fLoadingHintBottom, 0.0f);
     pRoot->AddChildTail(&m_oHint);
     SetState(STATE_LoadPlayers);
 }

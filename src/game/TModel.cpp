@@ -58,7 +58,7 @@ static inline TKeyframeLibraryManager &GetKeyframeLibraryManager()
 }
 
 TModelCollisionData::TModelCollisionData()
-    : m_pVertices(TNULL), m_uiNumVertices(0), m_pIndices(TNULL), m_uiNumIndices(0), m_bUnk28(TFALSE)
+    : m_pVertices(TNULL), m_uiNumVertices(0), m_pIndices(TNULL), m_uiNumIndices(0), m_bOneGroup(TFALSE)
 {
 }
 
@@ -176,7 +176,7 @@ TBOOL TModel::LoadTRB()
                 m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnk2 = rGroupHeader.pS1[j].uiUnk2;
             }
         }
-        m_pCollisionMeshes[i].m_bUnk28 = m_pCollisionMeshes[i].m_vecCollGroups.Size() == 1;
+        m_pCollisionMeshes[i].m_bOneGroup = m_pCollisionMeshes[i].m_vecCollGroups.Size() == 1;
     }
 
     ms_cbModelLoaderTRB(m_pTRB, this);

@@ -36,7 +36,7 @@ static AConsoleVar s_cvEnemyShowLeader("enemy_show_leader", false);
 static AConsoleVar s_cvEnemyShowEnemyList("enemy_show_enemy_list", false);
 
 AEnemyBehaviour::AEnemyBehaviour(ABaseEntity *a_pEntity)
-    : AAIBehaviour(a_pEntity), m_pSchedule(TNULL), m_pNavigator(TNULL), m_pLeader(TNULL), m_pUnkDC(TNULL),
+    : AAIBehaviour(a_pEntity), m_pSchedule(TNULL), m_pNavigator(TNULL), m_pLeader(TNULL), m_pSquadMember(TNULL),
       m_iNumFollowers(-1), m_iSurroundResult(SURROUNDRESULT_None)
 {
 }
@@ -56,7 +56,7 @@ void AEnemyBehaviour::ResetComponent()
     m_pLeader = TNULL;
     m_iNumFollowers = -1;
     m_iAttackType = -1;
-    m_pUnkDC = TNULL;
+    m_pSquadMember = TNULL;
     m_iSurroundResult = SURROUNDRESULT_None;
     m_pSchedule = GetEnemyOwner()->GetSchedule();
     m_pNavigator = GetEnemyOwner()->GetPathfinding()->GetNavigator();
@@ -236,12 +236,12 @@ void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
     if (!Unk7F0D2718())
         return;
 
-    if (IsLeader() && m_pUnkDC != TNULL) {
+    if (IsLeader() && m_pSquadMember != TNULL) {
         if (m_pSelectedEnemy != TNULL && a_pEnemy == FindInEnemyList(m_pSelectedEnemy))
             Unk7F0D17C0(TNULL);
     } else if (HasLeader()) {
         AEnemyBehaviour *pLeaderBehaviour = (AEnemyBehaviour *)m_pLeader->GetBehaviour();
-        if (a_pEnemy->m_pEnemy == pLeaderBehaviour->m_pSelectedEnemy && pLeaderBehaviour->m_pUnkDC == TNULL)
+        if (a_pEnemy->m_pEnemy == pLeaderBehaviour->m_pSelectedEnemy && pLeaderBehaviour->m_pSquadMember == TNULL)
             pLeaderBehaviour->Unk7F0D17C0(GetEnemyOwner());
     }
 }
@@ -256,7 +256,7 @@ void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPack
         break;
     }
     case 6:
-        if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->IsRecoilState(GetEntity()->m_iUnk0C) &&
+        if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->IsRecoilState(GetEntity()->m_iEntityState) &&
             Unk7F0CFFFC(a_pEntity, a_rPacket))
             BeenHit(a_pEntity, a_rPacket);
         break;
@@ -477,7 +477,7 @@ TINT AEnemyBehaviour::SelectAttackSchedule()
             if (!IsLeader()) {
                 if (HasLeader() && ((AEnemyBehaviour *)m_pLeader->GetBehaviour())->m_pSelectedEnemy != TNULL)
                     return BASESCHEDULE_GotoLeader;
-            } else if (m_pUnkDC != TNULL) {
+            } else if (m_pSquadMember != TNULL) {
                 return 0x1E;
             }
         }
@@ -662,7 +662,7 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     TFLOAT fHits = 0.0f;
     TFLOAT fHuman = 0.0f;
     TFLOAT fHealth = 0.0f;
-    fHuman = pPlayer->m_iUnk120 ? fHumanFactor : 0.0f;
+    fHuman = pPlayer->m_bHuman ? fHumanFactor : 0.0f;
     TFLOAT fDistance = fDistanceFactor * AAIBehaviour::CalculateEnemyThreat(a_pEnemy, a_fMaxDistance, a_fMaxFrustration);
     TFLOAT fFrustration;
     if (a_fMaxFrustration > 0.0f)
@@ -670,11 +670,11 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     else
         fFrustration = 0.0f;
 
-    if (lbl_8013558C->m_oUnk04.Size() == 2 && pPlayer->m_iUnk120) {
+    if (lbl_8013558C->m_oPlayers.Size() == 2 && pPlayer->m_bHuman) {
         APlayerManager *pPlayers = lbl_8013558C;
         APlayer *pData = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(pPlayer));
-        fHits = fHitFactor * ((TFLOAT)pData->m_iUnk18 / (TFLOAT)lbl_80135580->m_iUnk04);
-        fHealth = fHealthFactor * (pData->m_fUnk1C / lbl_80135580->m_fUnk38);
+        fHits = fHitFactor * ((TFLOAT)pData->m_iHealth / (TFLOAT)lbl_80135580->m_iUnk04);
+        fHealth = fHealthFactor * (pData->m_fEnergy / lbl_80135580->m_fMaxEnergy);
     }
 
     TFLOAT fTarget;
@@ -710,10 +710,10 @@ void AEnemyBehaviour::SetLeader(ACharEntity *a_pLeader)
 
 TBOOL AEnemyBehaviour::IsInLeaderRange()
 {
-    if (m_pUnkDC == TNULL)
+    if (m_pSquadMember == TNULL)
         return TTRUE;
     TFLOAT fRange = GetEnemyOwner()->GetLeaderRange() + 1.0f;
-    return GetDistanceSqTo(m_pUnkDC) <= fRange * fRange;
+    return GetDistanceSqTo(m_pSquadMember) <= fRange * fRange;
 }
 
 TBOOL AEnemyBehaviour::IsNearLeader()
@@ -726,7 +726,7 @@ TBOOL AEnemyBehaviour::IsNearLeader()
 
 void AEnemyBehaviour::Unk7F0D17C0(ACharEntity *a_pMember)
 {
-    m_pUnkDC = a_pMember;
+    m_pSquadMember = a_pMember;
 }
 
 TBOOL AEnemyBehaviour::IsEnemy(ABaseEntity *a_pEntity)

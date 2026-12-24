@@ -24,7 +24,7 @@ void ADamnBird::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     m_pEgg->SetState(ADamnBirdEgg::STATE_None);
-    if (a_bActive && m_pUnk178)
+    if (a_bActive && m_pSpawner)
         GetSchedule()->StartSchedule(25);
 }
 
@@ -82,7 +82,7 @@ TBOOL ADamnBird::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_PeckStart || GetState() == STATE_Peck) {
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     }
     return HasStateTimedOut();
@@ -93,7 +93,7 @@ void ADamnBird::InitTask28State() { SetState(22); }
 TBOOL ADamnBird::UpdateTask28State(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_InEgg:
         if (HasStateFinished())
             SetState(STATE_Hatch);
@@ -119,7 +119,7 @@ TBOOL ADamnBird::UpdateFidgetState(TFLOAT a_fDeltaTime)
     return HasStateFinished();
 }
 
-TFLOAT ADamnBird::GetStateTime() { return m_fUnk6C; }
+TFLOAT ADamnBird::GetStateTime() { return m_fStateTime; }
 
 const TCHAR *ADamnBird::GetModelName() { return GetData()->m_szModelName; }
 

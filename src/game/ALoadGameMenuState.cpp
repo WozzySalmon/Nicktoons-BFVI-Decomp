@@ -33,15 +33,15 @@ void ALoadGameMenuState::OnInsertion()
 {
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
     T2Locale::ms_pSingleton->GetString(0x48); // not used
-    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
-        ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(i);
-        AGUISaveSlot *pItem = m_oUnk2C.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
-        pItem->SetEnabled(rSlot.m_iUnk0);
+        ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);
+        AGUISaveSlot *pItem = m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
+        pItem->SetEnabled(rSlot.m_iUsed);
     }
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -53,10 +53,10 @@ void ALoadGameMenuState::SetFile(ASaveFile *a_pFile)
 void ALoadGameMenuState::LoadSlot(TINT a_iSlot)
 {
     // The file in memory becomes this one, but keeps its settings.
-    AGameSettings oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-    g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-    TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(a_iSlot).m_oUnk4, sizeof(ASavedGame));
+    AGameSettings oSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
+    g_oTheApp.m_pSaveFile->CopyFrom(m_pFile);
+    g_oTheApp.m_pSaveFile->m_pData->m_oSettings = oSettings;
+    TUtil::MemCopy(g_oTheApp.m_pCurrentGame, &m_pFile->m_pData->GetSlot(a_iSlot).m_oGame, sizeof(ASavedGame));
     g_oTheApp.SetSlot(a_iSlot);
     FreeSaveFile();
     lbl_801352C8->ContinueGame();
@@ -70,7 +70,7 @@ void ALoadGameMenuState::FreeSaveFile()
 
 void ALoadGameMenuState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0:
         LoadSlot(0);
         break;

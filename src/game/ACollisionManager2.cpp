@@ -131,7 +131,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                         oNonSolid.Push(oItem);
                     }
                 } else {
-                    if (!pObject->m_pUnk84 && a_pFunctor && a_pFunctor->PreFilterSweptAABBPoly(vNormal, TNULL))
+                    if (!pObject->m_pModelInstance && a_pFunctor && a_pFunctor->PreFilterSweptAABBPoly(vNormal, TNULL))
                         continue;
                     fBest = a_rfDistance;
                     a_rvNormal = vNormal;
@@ -172,7 +172,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
                         oNonSolid.Push(oItem);
                     }
                 } else {
-                    if (!pObject->m_pUnk84 && a_pFunctor && a_pFunctor->PreFilterSweptAABBPoly(vNormal, TNULL))
+                    if (!pObject->m_pModelInstance && a_pFunctor && a_pFunctor->PreFilterSweptAABBPoly(vNormal, TNULL))
                         continue;
                     fBest = a_rfDistance;
                     a_rvNormal = vNormal;

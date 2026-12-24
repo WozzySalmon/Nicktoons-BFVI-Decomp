@@ -79,9 +79,9 @@ void APropStamper2::PostCreate()
     m_bVertical = fUp >= 0.9f || fUp <= -0.9f;
     m_iUnk60 = 0x200;
     if (m_bUseCollision)
-        GetCollisionObject()->m_iUnk8C = 0x103;
+        GetCollisionObject()->m_iGroups = 0x103;
     else
-        GetCollisionObject()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iGroups = 0;
     GetCollisionObject()->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     TMatrix44 oMatrix = GetTransform();
     oMatrix.SetTranslation3(0.0f, 0.0f, 0.0f);
@@ -138,7 +138,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
                 m_iState = STATE_Wait;
                 m_fTimer = m_fGapDelay;
                 if (m_bUseCollision)
-                    GetCollisionObject()->m_iUnk8C = 0x103;
+                    GetCollisionObject()->m_iGroups = 0x103;
             } else {
                 TVector4 vPosition = m_vStart;
                 TVector4::Lerp3(vPosition, vPosition, m_vEnd, m_fTimer / m_fReturnTime);

@@ -16,7 +16,7 @@ extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
 
 ACameraManager::ACameraManager()
 {
-    m_iUnk04 = CAMERA_Game;
+    m_iCurrentCamera = CAMERA_Game;
     m_apCameras[CAMERA_Free] = new AFreeCamera();
     m_apCameras[CAMERA_Game] = new AGameCamera();
     m_apCameras[CAMERA_Scripted] = new AScriptedCamera();
@@ -31,23 +31,23 @@ ACameraManager::~ACameraManager()
 
 void ACameraManager::Update(TFLOAT a_fDeltaTime)
 {
-    m_apCameras[m_iUnk04]->Update(a_fDeltaTime);
+    m_apCameras[m_iCurrentCamera]->Update(a_fDeltaTime);
 }
 
 ACamera *ACameraManager::GetCurrentCamera()
 {
-    return m_apCameras[m_iUnk04];
+    return m_apCameras[m_iCurrentCamera];
 }
 
 void ACameraManager::SetCurrentCamera(TINT a_iIndex)
 {
-    if (m_iUnk04 != a_iIndex) {
+    if (m_iCurrentCamera != a_iIndex) {
         if (a_iIndex == CAMERA_Game) {
             static_cast<AGameCamera *>(m_apCameras[a_iIndex])->m_bReset = TTRUE;
-            if (m_iUnk04 == CAMERA_MovePC)
-                static_cast<AMovePCCamera *>(m_apCameras[m_iUnk04])->Release();
+            if (m_iCurrentCamera == CAMERA_MovePC)
+                static_cast<AMovePCCamera *>(m_apCameras[m_iCurrentCamera])->Release();
         }
-        m_iUnk04 = a_iIndex;
+        m_iCurrentCamera = a_iIndex;
     }
 }
 

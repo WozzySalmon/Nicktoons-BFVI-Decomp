@@ -34,7 +34,7 @@ AAIBehaviour::~AAIBehaviour()
 
 void AAIBehaviour::ResetComponent()
 {
-    m_bEnabled = GetCharOwner()->m_iUnk120 ^ 1;
+    m_bEnabled = GetCharOwner()->m_bHuman ^ 1;
     m_uiUnk10 = 0;
     m_uiFlags = 0;
     m_pSelectedEnemy = TNULL;

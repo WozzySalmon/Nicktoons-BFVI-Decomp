@@ -33,8 +33,8 @@ public:
     TINT m_iUnk1C;              // 0x1C
     ARenderer *m_pRenderer;     // 0x20
     AGameStateController *m_pStates;    // 0x24
-    ASaveFile *m_pUnk28;     // 0x28: the save file
-    ASavedGame *m_pUnk2C;     // 0x2C: the current game
+    ASaveFile *m_pSaveFile;     // 0x28: the save file
+    ASavedGame *m_pCurrentGame;     // 0x2C: the current game
     TINT m_iIndex;              // 0x30: its slot
     TBOOL m_bRenderWorld;       // 0x34
     TBOOL m_bPaused;            // 0x38

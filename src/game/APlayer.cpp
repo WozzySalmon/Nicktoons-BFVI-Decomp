@@ -24,12 +24,12 @@ static AConsoleVar s_aCheats[APlayer::NUM_CHEATS] = {
 };
 
 APlayer::APlayer()
-    : m_pPlayer(TNULL), m_iUnk14(-1), m_iUnk18(0), m_fUnk1C(0.0f), m_iUnk20(0), m_oUnk30(this), m_pIcon(TNULL), m_iUnk100(0),
+    : m_pPlayer(TNULL), m_iCharacter(-1), m_iHealth(0), m_fEnergy(0.0f), m_iNumKills(0), m_oFollowPositions(this), m_pIcon(TNULL), m_iInvulnerable(0),
       m_fSpeedTime(0.0f), m_fSpeedFadeTime(0.0f), m_fSpeedFactor(1.0f), m_fDamageTime(0.0f), m_fDamageFactor(1.0f), m_fInvulnerableTime(0.0f),
-      m_fUnlimitedEnergyTime(0.0f), m_iUnk120(13), m_iUnk124(14)
+      m_fUnlimitedEnergyTime(0.0f), m_iSpecialAction(13), m_iAttackAction(14)
 {
     m_bExtraAmmoSlot = s_aCheats[CHEAT_ExtraAmmoSlot].GetInt() ^ 1;
-    m_oUnkC0.m_pOwner = this;
+    m_oTrail.m_pOwner = this;
     for (TINT i = 0; i < NUM_CHEATS; i++) {
     }
 }
@@ -39,13 +39,13 @@ APlayer::~APlayer() {}
 void APlayer::Reset()
 {
     m_pPlayer = TNULL;
-    m_fUnk1C = 0.0f;
-    m_iUnk20 = 0;
-    m_iUnk18 = APlayerEntity::ms_pData->m_iUnk04;
+    m_fEnergy = 0.0f;
+    m_iNumKills = 0;
+    m_iHealth = APlayerEntity::ms_pData->m_iUnk04;
     delete m_pIcon;
     m_pIcon = TNULL;
     ResetPickups();
-    m_oUnk30.Clear();
+    m_oFollowPositions.Clear();
     m_bExtraAmmoSlot = s_aCheats[CHEAT_ExtraAmmoSlot].GetInt() ^ 1;
 }
 
@@ -55,47 +55,47 @@ void APlayer::SetCharacter(APlayerEntity *a_pCharacter)
         ACharacterEffects::GetSingleton()->MoveEffects(m_pPlayer, a_pCharacter);
     m_pPlayer = a_pCharacter;
     if (a_pCharacter)
-        m_iUnk14 = a_pCharacter->GetCharacter();
+        m_iCharacter = a_pCharacter->GetCharacter();
     if (!m_pIcon) {
         m_pIcon = new (g_apPoolBlocks[0]) ALocationIcon;
-        m_pIcon->m_bUnk74 = TTRUE;
+        m_pIcon->m_bCanBeSeen = TTRUE;
     }
     m_pIcon->SetOwner(m_pPlayer);
 }
 
 void APlayer::Refill()
 {
-    m_iUnk18 = APlayerEntity::ms_pData->m_iUnk04;
-    m_fUnk1C = GetMaxEnergy();
+    m_iHealth = APlayerEntity::ms_pData->m_iUnk04;
+    m_fEnergy = GetMaxEnergy();
 }
 
-void APlayer::RefillEnergy() { m_fUnk1C = GetMaxEnergy(); }
+void APlayer::RefillEnergy() { m_fEnergy = GetMaxEnergy(); }
 
 void APlayer::TakeDamage(TINT a_iDamage)
 {
     if (m_fInvulnerableTime > 0.0f)
         return;
-    m_iUnk18 = TMath::Max(m_iUnk18 - a_iDamage, 0);
-    m_fUnk1C = TMath::Min(m_fUnk1C + (TFLOAT)a_iDamage * APlayerEntity::ms_pData->m_fUnk44, GetMaxEnergy());
-    if (m_iUnk18 <= 0)
+    m_iHealth = TMath::Max(m_iHealth - a_iDamage, 0);
+    m_fEnergy = TMath::Min(m_fEnergy + (TFLOAT)a_iDamage * APlayerEntity::ms_pData->m_fUnk44, GetMaxEnergy());
+    if (m_iHealth <= 0)
         ACharacterEffects::GetSingleton()->StopEffects(m_pPlayer);
 }
 
 void APlayer::AddHitEnergy()
 {
-    m_fUnk1C = TMath::Min(m_fUnk1C + APlayerEntity::ms_pData->m_fUnk48, GetMaxEnergy());
+    m_fEnergy = TMath::Min(m_fEnergy + APlayerEntity::ms_pData->m_fHitEnergy, GetMaxEnergy());
 }
 
 void APlayer::AddKillEnergy()
 {
-    ABonusGame::ms_pSingleton->m_iUnk50++;
-    m_iUnk20++;
-    m_fUnk1C = TMath::Min(m_fUnk1C + APlayerEntity::ms_pData->m_fUnk4C, GetMaxEnergy());
+    ABonusGame::ms_pSingleton->m_iNumKills++;
+    m_iNumKills++;
+    m_fEnergy = TMath::Min(m_fEnergy + APlayerEntity::ms_pData->m_fKillEnergy, GetMaxEnergy());
 }
 
 void APlayer::UseEnergy(TFLOAT a_fEnergy)
 {
-    m_fUnk1C = TMath::Max(m_fUnk1C - a_fEnergy * GetEnergyFactor(), 0.0f);
+    m_fEnergy = TMath::Max(m_fEnergy - a_fEnergy * GetEnergyFactor(), 0.0f);
 }
 
 TFLOAT APlayer::GetEnergyFactor()
@@ -108,9 +108,9 @@ TFLOAT APlayer::GetEnergyFactor()
 
 void APlayer::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk1C < APlayerEntity::ms_pData->m_fUnk3C ||
-        (s_aCheats[CHEAT_UnlimitedPower].GetInt() == TTRUE && m_fUnk1C < GetMaxEnergy()))
-        m_fUnk1C += APlayerEntity::ms_pData->m_fUnk40 * a_fDeltaTime;
+    if (m_fEnergy < APlayerEntity::ms_pData->m_fUnk3C ||
+        (s_aCheats[CHEAT_UnlimitedPower].GetInt() == TTRUE && m_fEnergy < GetMaxEnergy()))
+        m_fEnergy += APlayerEntity::ms_pData->m_fUnk40 * a_fDeltaTime;
 
     AConsoleVar &rExtraAmmoSlot = s_aCheats[CHEAT_ExtraAmmoSlot];
     if (m_bExtraAmmoSlot != rExtraAmmoSlot.GetInt()) {
@@ -118,20 +118,20 @@ void APlayer::Update(TFLOAT a_fDeltaTime)
         APlayerHud::ms_pSingleton->SetHighlighted(rExtraAmmoSlot.GetInt());
         if (!rExtraAmmoSlot.GetInt()) {
             APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-            TINT iNumPlayers = pPlayers->m_oUnk04.Size();
+            TINT iNumPlayers = pPlayers->m_oPlayers.Size();
             for (TINT i = 0; i < iNumPlayers; i++)
                 pPlayers->GetPlayerAt(i)->LimitEnergy();
         }
     }
 
-    m_oUnk30.Update();
-    m_oUnkC0.Update(a_fDeltaTime);
+    m_oFollowPositions.Update();
+    m_oTrail.Update(a_fDeltaTime);
     if (m_pPlayer && !APlayerManager::ms_pSingleton->Unk7F10EC08())
         UpdatePickups(a_fDeltaTime);
     if (m_fUnlimitedEnergyTime > 0.0f)
-        m_fUnk1C = GetMaxEnergy();
-    if (s_aCheats[CHEAT_UnlimitedHealth].GetInt() == TTRUE || m_iUnk100 == 1)
-        m_iUnk18 = APlayerEntity::ms_pData->m_iUnk04;
+        m_fEnergy = GetMaxEnergy();
+    if (s_aCheats[CHEAT_UnlimitedHealth].GetInt() == TTRUE || m_iInvulnerable == 1)
+        m_iHealth = APlayerEntity::ms_pData->m_iUnk04;
 }
 
 void APlayer::UpdatePickups(TFLOAT a_fDeltaTime)
@@ -172,17 +172,17 @@ void APlayer::ToggleExtraAmmoSlot() { SetCheat(s_aCheats[CHEAT_ExtraAmmoSlot].Ge
 void APlayer::HideIcon()
 {
     if (m_pIcon)
-        m_pIcon->m_bUnk78 = TTRUE;
+        m_pIcon->m_bHiddenFrame = TTRUE;
 }
 
 void APlayer::AddHealth(TINT a_iHealth)
 {
-    m_iUnk18 = TMath::Min(m_iUnk18 + a_iHealth, APlayerEntity::ms_pData->m_iUnk04);
+    m_iHealth = TMath::Min(m_iHealth + a_iHealth, APlayerEntity::ms_pData->m_iUnk04);
 }
 
 void APlayer::AddEnergy(TINT a_iEnergy)
 {
-    m_fUnk1C = TMath::Min(m_fUnk1C + (TFLOAT)a_iEnergy, GetMaxEnergy());
+    m_fEnergy = TMath::Min(m_fEnergy + (TFLOAT)a_iEnergy, GetMaxEnergy());
 }
 
 void APlayer::StartSpeedBoost(TFLOAT a_fTime, TFLOAT a_fFadeTime, TFLOAT a_fFactor)
@@ -222,7 +222,7 @@ TFLOAT APlayer::GetDamageFactor()
 
 void APlayer::StartInvulnerability(TFLOAT a_fTime)
 {
-    m_iUnk18 = APlayerEntity::ms_pData->m_iUnk04;
+    m_iHealth = APlayerEntity::ms_pData->m_iUnk04;
     m_fInvulnerableTime = a_fTime;
     ACharacterEffects::GetSingleton()->PlayEffect(m_pPlayer, ACharacterEffects::TYPE_INVULNERABILITYPICKUP);
     ACharacterEffects::GetSingleton()->PlayEffect(m_pPlayer, ACharacterEffects::TYPE_INVULNERABILITY);
@@ -244,11 +244,11 @@ void APlayer::SetControls(TINT a_iControls)
 {
     AInputManager2::ms_pSingleton->SetPerDeviceButtonConfig(AInputManager2::GetDevicePort((TInputDevice *)m_oController.m_pUnk0), a_iControls);
     if (a_iControls == 0) {
-        m_iUnk124 = 14;
-        m_iUnk120 = 13;
+        m_iAttackAction = 14;
+        m_iSpecialAction = 13;
     } else if (a_iControls == 1) {
-        m_iUnk124 = 13;
-        m_iUnk120 = 14;
+        m_iAttackAction = 13;
+        m_iSpecialAction = 14;
     }
 }
 
@@ -261,11 +261,11 @@ void APlayer::SetController(AInputDeviceHandle a_oController)
 TFLOAT APlayer::GetMaxEnergy()
 {
     if (s_aCheats[CHEAT_ExtraAmmoSlot].GetInt() == TTRUE)
-        return APlayerEntity::ms_pData->m_fUnk38 + 1.0f;
-    return APlayerEntity::ms_pData->m_fUnk38;
+        return APlayerEntity::ms_pData->m_fMaxEnergy + 1.0f;
+    return APlayerEntity::ms_pData->m_fMaxEnergy;
 }
 
-void APlayer::LimitEnergy() { m_fUnk1C = TMath::Min(m_fUnk1C, GetMaxEnergy()); }
+void APlayer::LimitEnergy() { m_fEnergy = TMath::Min(m_fEnergy, GetMaxEnergy()); }
 
 TINT APlayer::GetCheat(TINT a_iCheat) { return s_aCheats[a_iCheat].GetInt(); }
 

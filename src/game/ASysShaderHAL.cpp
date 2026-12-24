@@ -308,17 +308,17 @@ void ASysMaterialHAL::PreRender()
     case 0:
         if (!pTexture)
             fn_8003E74C(1);
-        else if (pTexture->m_iUnk70 == 5)
+        else if (pTexture->m_iFormat == 5)
             fn_8003E74C(0);
-        else if (pTexture->m_iUnk70 == 6)
+        else if (pTexture->m_iFormat == 6)
             fn_8003E74C(0);
-        else if (pTexture->m_iUnk74 != 2)
+        else if (pTexture->m_iPaletteFormat != 2)
             fn_8003E74C(1);
-        else if (pTexture->m_iUnk70 == 8)
+        else if (pTexture->m_iFormat == 8)
             fn_8003E74C(0);
-        else if (pTexture->m_iUnk70 == 9)
+        else if (pTexture->m_iFormat == 9)
             fn_8003E74C(0);
-        else if (pTexture->m_iUnk70 == 10)
+        else if (pTexture->m_iFormat == 10)
             fn_8003E74C(0);
         else
             fn_8003E74C(1);

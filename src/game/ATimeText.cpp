@@ -33,8 +33,8 @@ void ATimeText::SetTime(TFLOAT a_fTime)
         m_aParts[PART_Seconds].m_strText = TS16_LITERAL("\000?\000?\000?\000?\000?\000?\000");
         m_aParts[PART_Hundredths].m_strText = TS16_LITERAL("\000");
     }
-    m_aParts[PART_Hundredths].m_fScale = pData->m_fUnk8E8;
-    m_aParts[PART_Hundredths].m_fGap = pData->m_fUnk8EC;
+    m_aParts[PART_Hundredths].m_fScale = pData->m_fTimeLastPartScale;
+    m_aParts[PART_Hundredths].m_fGap = pData->m_fTimeLastPartGap;
     SetDimensions(0.0f, 0.0f);
     for (TINT i = 0; i < NUM_PARTS; i++) {
         m_aParts[i].m_oText.ShowText(m_aParts[i].m_strText.GetBuffer(), TTRUE);

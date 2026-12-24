@@ -35,7 +35,7 @@ public:
 TDEFINE_CLASS(AControllerHelpMenuState, ABaseMenuState, 0x10000, 4);
 TDEFINE_CLASS_NORUNTIME(ControllerHelpTrySavingState, SaveLoadSKU, 0x10000, 1);
 
-ControllerHelpTrySavingState::ControllerHelpTrySavingState(AControllerHelpMenuState *a_pMenu) : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
+ControllerHelpTrySavingState::ControllerHelpTrySavingState(AControllerHelpMenuState *a_pMenu) : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE)
 {
     m_pMenu = a_pMenu;
 }
@@ -71,7 +71,7 @@ void AControllerHelpMenuState::OnInsertion()
     const TWCHAR *pText;
     if (GetMenuID() == 8) {
         pText = T2Locale::ms_pSingleton->GetString(0x21b);
-        TINT iIndex = AInputManager2::GetDevicePort((TInputDevice *)lbl_80135098->m_oUnk138.GetPointer());
+        TINT iIndex = AInputManager2::GetDevicePort((TInputDevice *)lbl_80135098->m_oActiveDevice.GetPointer());
         TStringManager::String16Format(m_awszLayout, 0x80, T2Locale::ms_pSingleton->GetString(0x21e), iIndex + 1);
         TStringManager::String16Format(m_awszVibration, 0x80, T2Locale::ms_pSingleton->GetString(0x21d), iIndex + 1);
     } else {
@@ -88,25 +88,25 @@ void AControllerHelpMenuState::OnInsertion()
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oUnk2C.AddText(pText, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pLayoutItem = m_oUnk2C.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_oMenu.AddText(pText, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pLayoutItem = m_oMenu.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
     m_pLayoutItem->AddValue(apText[0], apText[1], TTRUE);
     m_pLayoutItem->AddValue(apText[2], apText[3], TTRUE);
     TINT iLayout = GetLayout();
     m_pLayoutItem->m_oValues.Choose(iLayout);
-    m_pVibrationItem = m_oUnk2C.AddChoice(m_awszVibration, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_pVibrationItem = m_oMenu.AddChoice(m_awszVibration, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
     m_pVibrationItem->AddValue(pText4, TTRUE);
     m_pVibrationItem->AddValue(pText5, TTRUE);
     TINT iVibration = GetVibrationChoice(GetVibration());
     m_pVibrationItem->m_oValues.Choose(iVibration);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk590);
-    m_oUnk2C.Layout(0);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk590);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
 void AControllerHelpMenuState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0:
     case 1:
         GoBack();
@@ -131,13 +131,13 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AInputDeviceHandle *pSlot = lbl_80135098->GetDeviceHandle(m_pVibrationItem->m_oValues.m_pLastController);
         SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iUnk4);
     }
-    if (m_oUnk2C.IsPressed() == 1)
-        m_iUnk159C = m_oUnk2C.GetPressed();
-    if (m_iUnk159C > -1) {
+    if (m_oMenu.IsPressed() == 1)
+        m_iChosen = m_oMenu.GetPressed();
+    if (m_iChosen > -1) {
         if (GetMenuID() == 8)
             return TTRUE;
-        m_oUnk2C.Hide();
-        m_oUnk2C.SetEnabled(TFALSE);
+        m_oMenu.Hide();
+        m_oMenu.SetEnabled(TFALSE);
         ControllerHelpTrySavingState *pState = new ControllerHelpTrySavingState(this);
         pState->StartSettingsSave();
         AGameStateController::ms_pSingleton->PushState(pState);
@@ -145,7 +145,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     m_oUnk15A0.Update(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
-        m_oUnk2C.PlayBackSound();
+        m_oMenu.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -153,15 +153,15 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AControllerHelpMenuState::OnSaved(TBOOL a_bDone)
 {
-    m_oUnk2C.Show();
-    m_oUnk2C.SetEnabled(TTRUE);
+    m_oMenu.Show();
+    m_oMenu.SetEnabled(TTRUE);
     if (a_bDone == TTRUE) {
         ARenderer::ms_pSingleton->m_bSkipFrame = a_bDone;
         m_iSaved = a_bDone;
     } else {
         m_iSaved = 0;
-        m_iUnk159C = -1;
-        m_oUnk2C.Release();
+        m_iChosen = -1;
+        m_oMenu.Release();
     }
 }
 
@@ -198,7 +198,7 @@ void AControllerHelpMenuState::RestoreSettings()
 
 void AControllerHelpMenuState::SetVibration(TINT a_iOn, TBOOL a_bTry, TINT a_iController)
 {
-    AInputDeviceHandle oController = lbl_80135098->m_oUnk138;
+    AInputDeviceHandle oController = lbl_80135098->m_oActiveDevice;
     AVibrationManager *pVibration = AVibrationManager::ms_pSingleton;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController) {
@@ -214,7 +214,7 @@ void AControllerHelpMenuState::SetVibration(TINT a_iOn, TBOOL a_bTry, TINT a_iCo
 
 TINT AControllerHelpMenuState::GetVibration()
 {
-    AInputDeviceHandle oController = lbl_80135098->m_oUnk138;
+    AInputDeviceHandle oController = lbl_80135098->m_oActiveDevice;
     AVibrationManager *pVibration = AVibrationManager::ms_pSingleton;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController)
@@ -225,16 +225,16 @@ TINT AControllerHelpMenuState::GetVibration()
 TINT AControllerHelpMenuState::GetLayout()
 {
     AInputManager2 *pInput = lbl_80135098;
-    TBOOL bHasController = pInput->m_oUnk138.GetPointer() != TNULL;
+    TBOOL bHasController = pInput->m_oActiveDevice.GetPointer() != TNULL;
     if (!bHasController)
-        return pInput->m_iUnk144;
-    return pInput->GetPerDeviceButtonConfig(AInputManager2::GetDevicePort((TInputDevice *)pInput->m_oUnk138.GetPointer()));
+        return pInput->m_iVibration;
+    return pInput->GetPerDeviceButtonConfig(AInputManager2::GetDevicePort((TInputDevice *)pInput->m_oActiveDevice.GetPointer()));
 }
 
 void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
 {
     AInputManager2 *pInput = lbl_80135098;
-    AInputDeviceHandle oController = pInput->m_oUnk138;
+    AInputDeviceHandle oController = pInput->m_oActiveDevice;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController) {
         pInput->SetDeviceButtonConfig(a_iLayout);

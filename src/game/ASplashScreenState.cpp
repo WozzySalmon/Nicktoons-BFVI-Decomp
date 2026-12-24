@@ -35,7 +35,7 @@ TClass ASplashScreenState::ms_oClass("ASplashScreenState", &ABaseMenuState::ms_o
 ASplashScreenState::ASplashScreenState()
     : m_iNext(Next_None), m_fTime(0.0f)
 {
-    m_oUnk2C.Hide();
+    m_oMenu.Hide();
 }
 
 void ASplashScreenState::OnInsertion()
@@ -44,8 +44,8 @@ void ASplashScreenState::OnInsertion()
     ShowBackgroundPicture(strBackground.GetBuffer(), 0);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     m_oText.SetText(T2Locale::ms_pSingleton->GetString(544));
-    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC);
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetAnchors(7, 7);

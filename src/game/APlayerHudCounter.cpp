@@ -97,14 +97,14 @@ AAnimatedValueSettings APlayerHudCounter::GetScaling()
 {
     const APlayerHudData *pData = lbl_8013524C->m_pData;
     AAnimatedValueSettings oSettings;
-    oSettings.m_iUnk0C = 1;
-    oSettings.m_iUnk18 = 0;
-    oSettings.m_fUnk00 = pData->m_oPictureScaling.m_fUnk0C;
-    oSettings.m_fUnk14 = pData->m_oPictureScaling.m_fTime;
-    oSettings.m_fUnk04 = pData->m_oPictureScaling.m_fUnk08;
-    oSettings.m_fUnk10 = pData->m_oPictureScaling.m_fUnk08;
-    oSettings.m_fUnk08 = pData->m_oPictureScaling.m_fScale;
-    oSettings.m_iUnk1C = 2;
+    oSettings.m_iHasStopValue = 1;
+    oSettings.m_iMode = 0;
+    oSettings.m_fMax = pData->m_oPictureScaling.m_fUnk0C;
+    oSettings.m_fPeriod = pData->m_oPictureScaling.m_fTime;
+    oSettings.m_fMin = pData->m_oPictureScaling.m_fUnk08;
+    oSettings.m_fStartValue = pData->m_oPictureScaling.m_fUnk08;
+    oSettings.m_fStopValue = pData->m_oPictureScaling.m_fScale;
+    oSettings.m_iCount = 2;
     return oSettings;
 }
 

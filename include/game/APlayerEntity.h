@@ -404,7 +404,7 @@ inline TBOOL APlayerEntity::IsCatapultState(TINT a_iState)
 inline TBOOL APlayerEntity::IsInCatapult()
 {
     const States *pStates = GetStates();
-    TINT iState = m_iUnk0C;
+    TINT iState = m_iEntityState;
     TBOOL bIn = TFALSE;
     if (pStates->m_iCatapult == iState || pStates->m_iCatapultFire == iState)
         bIn = TTRUE;
@@ -413,7 +413,7 @@ inline TBOOL APlayerEntity::IsInCatapult()
 
 inline TBOOL APlayerEntity::IsDead98State()
 {
-    TINT iState = m_iUnk0C;
+    TINT iState = m_iEntityState;
     return iState == GetStates()->m_iDead;
 }
 
@@ -453,7 +453,7 @@ inline TBOOL APlayerEntity::CanSwapFromState(TINT a_iState) { return TFALSE; }
 inline TBOOL APlayerEntity::CanClimbFromState(TINT a_iState) { return TFALSE; }
 inline void APlayerEntity::InitCowerState() {}
 inline TBOOL APlayerEntity::UpdateCowerState() { return TTRUE; }
-inline TFLOAT APlayerEntity::GetStepUpHeight() { return ms_pData->m_fUnk58; }
+inline TFLOAT APlayerEntity::GetStepUpHeight() { return ms_pData->m_fStepUpHeight; }
 
 inline TBOOL APlayerEntity::IsAttackState(TINT a_iState)
 {
@@ -474,8 +474,8 @@ inline TBOOL APlayerEntity::IsMoveState(TINT a_iState)
 
 inline TBOOL APlayerEntity::CanClimb()
 {
-    if (GetClimbStates()->m_iIdle != -1 && (IsMoveState(m_iUnk0C) == TTRUE || GetStates()->m_iFall == m_iUnk0C ||
-                                            IsJumpState(m_iUnk0C) == TTRUE || CanClimbFromState(m_iUnk0C) == TTRUE))
+    if (GetClimbStates()->m_iIdle != -1 && (IsMoveState(m_iEntityState) == TTRUE || GetStates()->m_iFall == m_iEntityState ||
+                                            IsJumpState(m_iEntityState) == TTRUE || CanClimbFromState(m_iEntityState) == TTRUE))
         return TTRUE;
     return TFALSE;
 }

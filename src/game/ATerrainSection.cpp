@@ -193,7 +193,7 @@ TTRB *ATerrainInterface::LoadFromFile(const TCHAR *a_szPath, TBOOL a_bOneCollisi
 {
     TBOOL bLoaded;
     m_iPreviousGroup = -1;
-    m_iCurrentGroup = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex).m_oUnk4.m_iUnkD4;
+    m_iCurrentGroup = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_iUnkD4;
     TTRB *pCollisionTRB = TNULL;
     AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     if (pGame->IsInBaseCamp() == TTRUE) {
@@ -647,7 +647,7 @@ static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
     }
     case ATerrainInterface::POSITION_Player: {
         a_rfDistance = 12.0f;
-        TINT iPlayer = APlayerManager::ms_pSingleton->m_iUnk50;
+        TINT iPlayer = APlayerManager::ms_pSingleton->m_iMainPlayer;
         if (APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer) && APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer;
             if (pPlayer->m_bInDeathZone) {
@@ -677,7 +677,7 @@ void ATerrainInterface::DestroyModelData(ATerrainSection *a_pModel)
         ACollisionObject &rCollision = a_pModel->m_oCollisionObject;
         if (rCollision.IsLinked()) {
             rCollision.Remove();
-            rCollision.m_pUnk84 = TNULL;
+            rCollision.m_pModelInstance = TNULL;
         }
         T2SList<ATerrainSection>::Iterator it(a_pModel);
         m_llModels.Erase(it);

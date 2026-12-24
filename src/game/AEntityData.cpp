@@ -38,28 +38,28 @@ void AEntityData::Load(const TCHAR *a_szPath)
     m_pTable = (Table *)m_pTRB->GetSymbolAddress("Main");
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
-        if (pEntry->m_szUnk04)
-            pEntry->m_pUnk18 = LoadFile(pEntry->m_szUnk04);
+        if (pEntry->m_szEntityFile)
+            pEntry->m_pEntityTRB = LoadFile(pEntry->m_szEntityFile);
     }
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
-        if (pEntry->m_szUnk08)
-            pEntry->m_pUnk1C = LoadFile(pEntry->m_szUnk08);
+        if (pEntry->m_szPoseMapFile)
+            pEntry->m_pPoseMapTRB = LoadFile(pEntry->m_szPoseMapFile);
     }
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
-        if (pEntry->m_szUnk0C)
-            pEntry->m_pUnk20 = LoadFile(pEntry->m_szUnk0C);
+        if (pEntry->m_szPoseFile)
+            pEntry->m_pPoseTRB = LoadFile(pEntry->m_szPoseFile);
     }
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
-        if (pEntry->m_szUnk10)
-            pEntry->m_pUnk24 = LoadFile(pEntry->m_szUnk10);
+        if (pEntry->m_szStateFile)
+            pEntry->m_pStateTRB = LoadFile(pEntry->m_szStateFile);
     }
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
-        if (pEntry->m_szUnk14)
-            pEntry->m_pUnk28 = LoadFile(pEntry->m_szUnk14);
+        if (pEntry->m_szFXBreakpointFile)
+            pEntry->m_pFXBreakpointTRB = LoadFile(pEntry->m_szFXBreakpointFile);
     }
 }
 
@@ -67,16 +67,16 @@ void AEntityData::Unload()
 {
     for (TINT i = 0; i < m_pTable->m_iCount; i++) {
         Entry *pEntry = &m_pTable->m_pEntries[i];
-        if (pEntry->m_pUnk18)
-            delete pEntry->m_pUnk18;
-        if (pEntry->m_pUnk1C)
-            delete pEntry->m_pUnk1C;
-        if (pEntry->m_pUnk20)
-            delete pEntry->m_pUnk20;
-        if (pEntry->m_pUnk24)
-            delete pEntry->m_pUnk24;
-        if (pEntry->m_pUnk28)
-            delete pEntry->m_pUnk28;
+        if (pEntry->m_pEntityTRB)
+            delete pEntry->m_pEntityTRB;
+        if (pEntry->m_pPoseMapTRB)
+            delete pEntry->m_pPoseMapTRB;
+        if (pEntry->m_pPoseTRB)
+            delete pEntry->m_pPoseTRB;
+        if (pEntry->m_pStateTRB)
+            delete pEntry->m_pStateTRB;
+        if (pEntry->m_pFXBreakpointTRB)
+            delete pEntry->m_pFXBreakpointTRB;
     }
     m_pTable = TNULL;
     if (m_pTRB)
@@ -104,25 +104,25 @@ AEntityData::Entry *AEntityData::Find(const TCHAR *a_szName)
 
 TTRB *AEntityData::GetEntityData(const TCHAR *a_szName)
 {
-    return Find(a_szName)->m_pUnk18;
+    return Find(a_szName)->m_pEntityTRB;
 }
 
 TTRB *AEntityData::GetFXBreakpointData(const TCHAR *a_szName)
 {
-    return Find(a_szName)->m_pUnk28;
+    return Find(a_szName)->m_pFXBreakpointTRB;
 }
 
 TTRB *AEntityData::GetPoseMapData(const TCHAR *a_szName)
 {
-    return Find(a_szName)->m_pUnk1C;
+    return Find(a_szName)->m_pPoseMapTRB;
 }
 
 TTRB *AEntityData::GetPoseData(const TCHAR *a_szName)
 {
-    return Find(a_szName)->m_pUnk20;
+    return Find(a_szName)->m_pPoseTRB;
 }
 
 TTRB *AEntityData::GetStateData(const TCHAR *a_szName)
 {
-    return Find(a_szName)->m_pUnk24;
+    return Find(a_szName)->m_pStateTRB;
 }

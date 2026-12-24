@@ -40,7 +40,7 @@ void AT2TextureNode::Unload()
 void AT2TextureNode::Print()
 {
     TDebug_FinalPrintf("Texture [%s]\n", m_szName);
-    TDebug_FinalPrintf("\tSize (%d, %d)\n", m_pTexture->m_uiUnk6C, m_pTexture->m_iUnk70);
+    TDebug_FinalPrintf("\tSize (%d, %d)\n", m_pTexture->m_uiUnk6C, m_pTexture->m_iFormat);
     switch (m_pTexture->m_uiFlags) {
     case 0:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_RGB565'\n");

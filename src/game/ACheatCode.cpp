@@ -14,9 +14,9 @@
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
 
 ACheatCode::ACheatCode()
-    : m_oDigits(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6FC),
-      m_oLines(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6FC),
-      m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_iNumDigits(0), m_bFound(TFALSE), m_iCheat(-1)
+    : m_oDigits(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pUnk58->m_fCheatDigitGap),
+      m_oLines(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pUnk58->m_fCheatDigitGap),
+      m_oBox(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame), m_iNumDigits(0), m_bFound(TFALSE), m_iCheat(-1)
 {
     Init();
 }
@@ -50,19 +50,19 @@ void ACheatCode::Init()
         m_oDigits.AddElement(&m_aDigits[i].m_oText, 0, i);
         m_oLines.AddElement(&m_aLines[i].m_oText, 0, i);
     }
-    SetDigitsPosition(pData->m_vUnk700.x, pData->m_vUnk700.y);
-    SetLinesPosition(pData->m_vUnk708.x, pData->m_vUnk708.y);
+    SetDigitsPosition(pData->m_vCheatDigits.x, pData->m_vCheatDigits.y);
+    SetLinesPosition(pData->m_vCheatLines.x, pData->m_vCheatLines.y);
     m_oDigits.SetAnchors(0, 0);
     m_oLines.SetAnchors(0, 0);
     AddChildTail(&m_oDigits);
     AddChildTail(&m_oLines);
-    m_oBox.SetDimensions(pData->m_vUnk710.x, pData->m_vUnk710.y);
-    m_oBox.m_oTransform.SetTranslation(pData->m_vUnk718.x, pData->m_vUnk718.y);
-    m_oBox.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4DC);
+    m_oBox.SetDimensions(pData->m_vCheatNameSize.x, pData->m_vCheatNameSize.y);
+    m_oBox.m_oTransform.SetTranslation(pData->m_vCheatName.x, pData->m_vCheatName.y);
+    m_oBox.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oCheatNameFrame);
     m_oBox.SetAnchors(0, 0);
     AddChildTail(&m_oBox);
-    SetElementScale(&m_oDigits, pData->m_fUnk74C);
-    SetElementScale(&m_oLines, pData->m_fUnk74C);
+    SetElementScale(&m_oDigits, pData->m_fCheatDigitScale);
+    SetElementScale(&m_oLines, pData->m_fCheatDigitScale);
 }
 
 void ACheatCode::SetDigitText(TINT a_iDigit, const TWCHAR *a_wszText)
@@ -79,7 +79,7 @@ void ACheatCode::SetDigitsPosition(TFLOAT a_fX, TFLOAT a_fY)
     m_oDigits.GetDimensions(fWidth, fHeight);
     TFLOAT fDigitWidth, fDigitHeight;
     m_aDigits.m_aItems[0].m_oText.GetDimensions(fDigitWidth, fDigitHeight);
-    a_fX = a_fX - fWidth * 0.5f + fDigitWidth * 0.5f + AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6FC * 0.5f;
+    a_fX = a_fX - fWidth * 0.5f + fDigitWidth * 0.5f + AGUIManager::ms_pSingleton->m_pUnk58->m_fCheatDigitGap * 0.5f;
     a_fY = a_fY - fHeight * 0.5f + fDigitHeight * 0.5f;
     m_oDigits.m_oTransform.SetTranslation(a_fX, a_fY);
 }
@@ -91,7 +91,7 @@ void ACheatCode::SetLinesPosition(TFLOAT a_fX, TFLOAT a_fY)
     m_oLines.GetDimensions(fWidth, fHeight);
     TFLOAT fLineWidth, fLineHeight;
     m_aLines.m_aItems[0].m_oText.GetDimensions(fLineWidth, fLineHeight);
-    a_fX = a_fX - fWidth * 0.5f + fLineWidth * 0.5f + AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk6FC * 0.5f;
+    a_fX = a_fX - fWidth * 0.5f + fLineWidth * 0.5f + AGUIManager::ms_pSingleton->m_pUnk58->m_fCheatDigitGap * 0.5f;
     a_fY = a_fY - fHeight * 0.5f + fLineHeight * 0.5f;
     m_oLines.m_oTransform.SetTranslation(a_fX, a_fY);
 }
@@ -154,5 +154,5 @@ void ACheatCode::ShowName(TINT a_iCheat)
     TINT iText = lbl_801350EC->GetText(a_iCheat);
     m_oName.ShowText(T2Locale::ms_pSingleton->GetString(iText), TTRUE);
     m_oBox.AddChildTail(&m_oName);
-    m_oName.SetWidth(pData->m_fUnk720);
+    m_oName.SetWidth(pData->m_fCheatNameWidth);
 }

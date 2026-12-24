@@ -27,17 +27,17 @@ void ANewGameRestartMenuState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1f5);
     const TWCHAR *pRetry = T2Locale::ms_pSingleton->GetString(0x5f);
     const TWCHAR *pLeave = T2Locale::ms_pSingleton->GetString(0x61);
-    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_oUnk2C.AddButton(pRetry, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(pLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_oMenu.AddButton(pRetry, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(pLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
 void ANewGameRestartMenuState::OnRemoval()
 {
-    if (m_iUnk159C == 0) {
+    if (m_iChosen == 0) {
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         pMenu->Enter(0x20);
     } else {

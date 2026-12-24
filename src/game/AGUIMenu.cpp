@@ -17,7 +17,7 @@ typedef T2Vector<AGUIFrame *, 10> Entries;
 typedef T2Vector<T2GUIElement *, 10> Elements;
 
 AGUIMenu::AGUIMenu()
-    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374), m_pMenuStyle(TNULL),
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame), m_pMenuStyle(TNULL),
       m_iCurrent(0), m_fDelay(0.2f), m_iLastPressed(-1), m_iPressed(-1), m_bSounds(TTRUE), m_bLockUntilOpen(TFALSE),
       m_iState(STATE_Open), m_fTime(0.0f)
 {
@@ -342,24 +342,24 @@ void AGUIMenu::InitAnimations()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     AAnimatedValueSettings oShort;
-    oShort.m_iUnk0C = 1;
-    oShort.m_iUnk18 = 0;
-    oShort.m_fUnk00 = pData->m_fUnk5C8;
-    oShort.m_fUnk14 = pData->m_fUnk5D4;
-    oShort.m_fUnk04 = pData->m_fUnk5CC;
-    oShort.m_fUnk10 = pData->m_fUnk5CC;
-    oShort.m_fUnk08 = pData->m_fUnk5D0;
-    oShort.m_iUnk1C = 2;
+    oShort.m_iHasStopValue = 1;
+    oShort.m_iMode = 0;
+    oShort.m_fMax = pData->m_fMenuOpenShort;
+    oShort.m_fPeriod = pData->m_fUnk5D4;
+    oShort.m_fMin = pData->m_fUnk5CC;
+    oShort.m_fStartValue = pData->m_fUnk5CC;
+    oShort.m_fStopValue = pData->m_fUnk5D0;
+    oShort.m_iCount = 2;
     m_oShortSide.SetSettings(oShort);
     AAnimatedValueSettings oLong;
-    oLong.m_iUnk0C = 1;
-    oLong.m_iUnk18 = 0;
-    oLong.m_fUnk00 = pData->m_fUnk5D8;
-    oLong.m_fUnk14 = pData->m_fUnk5E4;
-    oLong.m_fUnk04 = pData->m_fUnk5DC;
-    oLong.m_fUnk10 = pData->m_fUnk5DC;
-    oLong.m_fUnk08 = pData->m_fUnk5E0;
-    oLong.m_iUnk1C = 2;
+    oLong.m_iHasStopValue = 1;
+    oLong.m_iMode = 0;
+    oLong.m_fMax = pData->m_fMenuOpenLong;
+    oLong.m_fPeriod = pData->m_fUnk5E4;
+    oLong.m_fMin = pData->m_fUnk5DC;
+    oLong.m_fStartValue = pData->m_fUnk5DC;
+    oLong.m_fStopValue = pData->m_fUnk5E0;
+    oLong.m_iCount = 2;
     m_oLongSide.SetSettings(oLong);
 }
 
@@ -374,11 +374,11 @@ void AGUIMenu::UpdateAnimation(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case STATE_Closed:
         UpdateTransform();
-        if (m_fTime > pData->m_fUnk764 + pData->m_fUnk760)
+        if (m_fTime > pData->m_fMenuOpenTime + pData->m_fMenuClosedTime)
             SetState(STATE_Animate);
         break;
     case STATE_Opening:
-        if (m_fTime > pData->m_fUnk764)
+        if (m_fTime > pData->m_fMenuOpenTime)
             SetState(STATE_Closed);
         // falls through
     case STATE_Animate:

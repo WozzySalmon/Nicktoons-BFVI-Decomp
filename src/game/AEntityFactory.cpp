@@ -43,7 +43,7 @@ ABaseEntity *AEntityFactory::CreateEntity(const TCHAR *a_szName)
     strPath += a_szName;
     AEntityTypeData *pType = AddPrecachedTypeData(strPath.GetBuffer());
     ABaseEntity *pEntity = (ABaseEntity *)pType->m_pClass->CreateObject();
-    pEntity->m_pUnk78 = pType;
+    pEntity->m_pTypeData = pType;
     pEntity->Create();
     pEntity->OnDataLoad();
     AddEntity(pEntity);
@@ -216,7 +216,7 @@ void AEntityFactory::UpdateEntitiesLOD()
 {
     m_oOctree.Cull();
     TVector4 vCentre = TVector4::VEC_ZERO;
-    TINT iPlayer = lbl_8013558C->m_iUnk50;
+    TINT iPlayer = lbl_8013558C->m_iMainPlayer;
     if (lbl_8013558C->GetPlayerAt(iPlayer) && lbl_8013558C->GetPlayerAt(iPlayer)->m_pPlayer)
         vCentre = ((ABaseEntity *)lbl_8013558C->GetPlayerAt(iPlayer)->m_pPlayer)->GetPosition();
     TUINT32 uiCount;

@@ -86,7 +86,7 @@ AVortexMonster::AVortexMonster()
 AVortexMonster::~AVortexMonster()
 {
     if (m_pCollision) {
-        delete m_pCollision->m_pUnk84;
+        delete m_pCollision->m_pModelInstance;
         delete m_pCollision;
     }
     m_oHealthBar.RemoveSelf();
@@ -100,7 +100,7 @@ void AVortexMonster::Create()
     if (pMeshes) {
         ACollisionModelInstance *pMesh = new ACollisionModelInstance();
         pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
-        GetCollisionObject()->m_pUnk84 = pMesh;
+        GetCollisionObject()->m_pModelInstance = pMesh;
     }
     m_oHealthBar.Init();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oHealthBar);
@@ -205,7 +205,7 @@ void AVortexMonster::PostCreate()
     m_oTailFX.TriggerEffect(oMatrix);
     SetBBox(*GetData()->m_pHalfSize);
     TINT iStage = GetHealthStage();
-    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][m_iPoint]).m_pUnk08->m_vUnk30);
+    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][m_iPoint]).m_pUnk08->m_vPosition);
     AEntityFactory::ms_pSingleton->AddEnemyCount(6, 2, TFALSE);
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_VortexOozeBall, 4);
     FindLookAts(m_iPath);
@@ -230,7 +230,7 @@ void AVortexMonster::FindLookAts(TINT a_iPath)
 TVector4 AVortexMonster::GetPointPosition(TINT a_iPoint)
 {
     TINT iStage = m_iPhase == PHASE_Fist ? 0 : GetHealthStage();
-    return m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][a_iPoint]).m_pUnk08->m_vUnk30;
+    return m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][iStage][a_iPoint]).m_pUnk08->m_vPosition;
 }
 
 TINT AVortexMonster::GetPoint(TINT a_iPoint)
@@ -474,23 +474,23 @@ void AVortexMonster::UpdateFistPhase(TFLOAT a_fDeltaTime)
 TINT AVortexMonster::MoveToPlayer()
 {
     TVector4 vPlayer;
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() > 1) {
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
         TINT iOther = ARandom::GetSingleton()->m_oRandom.GetInt(2);
         vPlayer = APlayerManager::ms_pSingleton->GetPlayer(iOther)->m_pPlayer->GetPosition();
     } else {
         vPlayer = APlayerManager::ms_pSingleton->GetPlayer(0)->m_pPlayer->GetPosition();
     }
-    TVector4 vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][0]).m_pUnk08->m_vUnk30;
+    TVector4 vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][0]).m_pUnk08->m_vPosition;
     TINT iClosest = 0;
     TFLOAT fClosest = TVector4::DistanceSq(vPlayer, vPoint);
     for (TINT i = 1; i < MAX_POINTS && GetPoint(i) != -1; i++) {
-        vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][i]).m_pUnk08->m_vUnk30;
+        vPoint = m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][i]).m_pUnk08->m_vPosition;
         if (TVector4::DistanceSq(vPlayer, vPoint) < fClosest) {
             fClosest = TVector4::DistanceSq(vPlayer, vPoint);
             iClosest = i;
         }
     }
-    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][iClosest]).m_pUnk08->m_vUnk30);
+    SetPosition(m_pPath->GetPoint(m_aiPoints[m_iFloor][m_iPhase][0][iClosest]).m_pUnk08->m_vPosition);
     return iClosest;
 }
 
@@ -728,7 +728,7 @@ void AVortexMonster::SetBBox(TVector4 a_vHalfSize)
     ABaseEntity::SetBBox(a_vHalfSize);
     m_fUnk68 = a_vHalfSize.Magnitude();
     m_pCollision->SetHalfSize(a_vHalfSize);
-    m_pCollision->m_iUnk8C = -0xB1;
+    m_pCollision->m_iGroups = -0xB1;
 }
 
 void AVortexMonster::SetPosition(const TVector4 &a_rcPosition)

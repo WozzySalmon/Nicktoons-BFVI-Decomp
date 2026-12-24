@@ -14,7 +14,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
 
-    TCHAR m_szUnk15CC[0x40]; // 0x15CC: the name of the movie to play
+    TCHAR m_szMovie[0x40]; // 0x15CC: the name of the movie to play
 };
 
 #endif

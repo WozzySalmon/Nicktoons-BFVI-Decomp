@@ -37,7 +37,7 @@ TDEFINE_CLASS_NORUNTIME(AMovieState, AGameState, 0x10000, 1);
 
 AMovieState::AMovieState(const TCHAR *a_szName, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext)
     : m_aMovies(&lbl_80136388, 1, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext), m_iState(STATE_Loading),
-      m_pSubtitles(TNULL), m_iOldMode(AInputManager2::ms_pSingleton->m_iUnk134), m_bAnyButton(TFALSE), m_bShowBackground(TTRUE), m_iUnk480(TFALSE),
+      m_pSubtitles(TNULL), m_iOldMode(AInputManager2::ms_pSingleton->m_iContext), m_bAnyButton(TFALSE), m_bShowBackground(TTRUE), m_bAutosaves(TFALSE),
       m_bCredits(TFALSE), m_fTime(0.0f)
 {
     m_aMovies.PushBack(a_szName);
@@ -46,8 +46,8 @@ AMovieState::AMovieState(const TCHAR *a_szName, TBOOL a_bSound, TBOOL a_bOfLangu
 
 AMovieState::AMovieState(const TCHAR **a_pszNames, TINT a_iNumMovies, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext)
     : m_aMovies(&lbl_80136388, a_iNumMovies, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext),
-      m_iState(STATE_Loading), m_pSubtitles(TNULL), m_iOldMode(AInputManager2::ms_pSingleton->m_iUnk134), m_bAnyButton(TFALSE),
-      m_bShowBackground(TTRUE), m_iUnk480(TFALSE), m_bCredits(TFALSE), m_fTime(0.0f)
+      m_iState(STATE_Loading), m_pSubtitles(TNULL), m_iOldMode(AInputManager2::ms_pSingleton->m_iContext), m_bAnyButton(TFALSE),
+      m_bShowBackground(TTRUE), m_bAutosaves(TFALSE), m_bCredits(TFALSE), m_fTime(0.0f)
 {
     for (TINT i = 0; i < a_iNumMovies; i++)
         m_aMovies.PushBack(a_pszNames[i]);
@@ -64,7 +64,7 @@ void AMovieState::OnInsertion() {}
 void AMovieState::OnActivate()
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-    m_iOldMode = pInput->m_iUnk134;
+    m_iOldMode = pInput->m_iContext;
     m_iOldGroups = lbl_80135764;
     SetRenderMask(16);
     TFLOAT fWidth, fHeight;
@@ -186,7 +186,7 @@ void AMovieState::OnRemoval()
         ACreditsMenuState *pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
         pState->m_bEndOfGame = TTRUE;
         pState->Enter(4);
-    } else if (m_iUnk480 == TTRUE) {
+    } else if (m_bAutosaves == TTRUE) {
         pGame->ShowEndLevelSave();
         g_oTheApp.SetPaused(TFALSE);
     }

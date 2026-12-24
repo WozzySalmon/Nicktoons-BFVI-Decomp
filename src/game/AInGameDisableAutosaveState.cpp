@@ -18,7 +18,7 @@ TClass AInGameDisableAutosaveState::ms_oClass("AInGameDisableAutosaveState", &AB
                        sizeof(AInGameDisableAutosaveState), 4);
 
 AInGameDisableAutosaveState::AInGameDisableAutosaveState()
-    : m_iUnk15CC(1)
+    : m_iGoBackOnLeave(1)
 {
 }
 
@@ -29,16 +29,16 @@ void AInGameDisableAutosaveState::OnInsertion()
     AAutosaveManager::GetSingleton()->m_bEnabled = 0;
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x2c);
     const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x60);
-    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
-    m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
+    m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
 void AInGameDisableAutosaveState::OnRemoval()
 {
-    if (m_iUnk15CC)
+    if (m_iGoBackOnLeave)
         GoBack();
     ABaseMenuState::OnRemoval();
 }

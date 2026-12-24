@@ -34,7 +34,7 @@ signed char fn_7F1B0780(TINT a_iChannel);                   // whether it plays
 }
 
 ASimpleVOManager::ASimpleVOManager()
-    : m_iStream(0), m_iState(STATE_CLOSED), m_iChannel(-1), m_iSound(-1), m_szText(""), m_pUnk18(TNULL), m_iUnk1C(0)
+    : m_iStream(0), m_iState(STATE_CLOSED), m_iChannel(-1), m_iSound(-1), m_szText(""), m_pUnk18(TNULL), m_iPaused(0)
 {
 }
 
@@ -49,7 +49,7 @@ void ASimpleVOManager::Update()
 
 void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk1C == 1)
+    if (m_iPaused == 1)
         return;
     TINT iState = -6;
     if (m_iStream)

@@ -104,24 +104,24 @@ public:
     static ABaseEntity *sm_EntityHash[1024] __asm__("lbl_8007C5F8");
     static NameMap sm_oNameMap __asm__("lbl_800CD3E4");
 
-    TINT16 m_iUnk0C; // the state
-    TINT16 m_iUnk0E; // the ID
+    TINT16 m_iEntityState; // the state
+    TINT16 m_iEntityID; // the ID
     TMatrix44 m_oMatrix;
     TVector4 m_oVec50;
     TINT m_iUnk60;
     TUINT m_uiSearch; // 0x64: the last search of the grid that found it
     TFLOAT m_fUnk68;
-    TFLOAT m_fUnk6C; // how long it has been in the state
+    TFLOAT m_fStateTime; // how long it has been in the state
     AEntityFlags *m_pFlags;
     // The event that must have happened before it can be used.
     TString8 *m_pUnk74;
-    AEntityTypeData *m_pUnk78; // its type
+    AEntityTypeData *m_pTypeData; // its type
     AEntityHashRef *m_pGridItems; // the first of its places in the grid
     AEntityOctree::Cube *m_pOctreeCube; // where it is in the octree
 };
 
-inline TINT ABaseEntity::GetState() const { return m_iUnk0C; }
-inline TFLOAT ABaseEntity::GetTimeInState() const { return m_fUnk6C; }
+inline TINT ABaseEntity::GetState() const { return m_iEntityState; }
+inline TFLOAT ABaseEntity::GetTimeInState() const { return m_fStateTime; }
 inline const TMatrix44 &ABaseEntity::GetTransform() const { return m_oMatrix; }
 inline const TVector4 &ABaseEntity::GetPosition() const { return GetTransform().GetTranslation(); }
 inline const TVector4 &ABaseEntity::GetHalfSize() const { return m_oVec50; }
@@ -129,7 +129,7 @@ inline TUINT ABaseEntity::GetFlags() const { return *(TUINT *)m_pFlags; }
 inline TBOOL ABaseEntity::IsFlagged(TUINT a_uiFlag) const { return (GetFlags() & a_uiFlag) != 0; }
 inline void ABaseEntity::AddFlags(TUINT a_uiFlags) { *(TUINT *)m_pFlags |= a_uiFlags; }
 inline TBOOL ABaseEntity::HasUnlockEvent() const { return m_pUnk74 != TNULL; }
-inline void *ABaseEntity::GetTypeData() const { return m_pUnk78->m_pUnk14; }
+inline void *ABaseEntity::GetTypeData() const { return m_pTypeData->m_pUnk14; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iUnk60; }
 inline void ABaseEntity::SetLOD(TINT a_iLOD)
 {
@@ -141,9 +141,9 @@ inline void ABaseEntity::SetLOD(TINT a_iLOD)
 
 inline void ABaseEntity::SetID(TINT a_iID)
 {
-    if (m_iUnk0E >= 0)
-        sm_EntityHash[m_iUnk0E] = TNULL;
-    m_iUnk0E = a_iID;
+    if (m_iEntityID >= 0)
+        sm_EntityHash[m_iEntityID] = TNULL;
+    m_iEntityID = a_iID;
     sm_EntityHash[a_iID] = this;
 }
 

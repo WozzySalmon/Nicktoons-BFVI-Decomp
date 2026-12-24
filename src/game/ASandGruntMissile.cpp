@@ -126,7 +126,7 @@ void ASandGruntMissile::InitIdleState()
 
 TBOOL ASandGruntMissile::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk0C == STATE_Idle) {
+    if (m_iEntityState == STATE_Idle) {
         m_fUnk174 -= a_fDeltaTime;
         if (m_fUnk174 <= 0.0f) {
             if (m_pProjectile) {
@@ -152,11 +152,11 @@ TBOOL ASandGruntMissile::UpdateAttackState(TFLOAT a_fDeltaTime)
     if (!m_pProjectile)
         return TTRUE;
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_AttackStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_Attack:
         bResult = HasStateTimedOut();
@@ -179,10 +179,10 @@ void ASandGruntMissile::InitReloadState() { SetState(STATE_ReloadStart); }
 TBOOL ASandGruntMissile::UpdateReloadState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_ReloadStart:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_Reload:
         bResult = HasStateTimedOut();

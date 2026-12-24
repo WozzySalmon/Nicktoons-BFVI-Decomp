@@ -8,7 +8,7 @@
 
 AEntityStateComponent::AEntityStateComponent(ABaseEntity *a_pEntity) : AEntityComponent(a_pEntity)
 {
-    m_pStateData = AEntityData::ms_pSingleton->GetStateData(a_pEntity->m_pUnk78->m_strName.GetBuffer());
+    m_pStateData = AEntityData::ms_pSingleton->GetStateData(a_pEntity->m_pTypeData->m_strName.GetBuffer());
 }
 
 AEntityStateComponent::~AEntityStateComponent() {}

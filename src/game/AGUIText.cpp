@@ -10,7 +10,7 @@
 AGUIText::AGUIText()
 {
     m_uiFlags170 = 0;
-    m_pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04;
+    m_pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText;
     ApplyStyle();
     SetColour(PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f));
 }

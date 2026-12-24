@@ -70,9 +70,9 @@ void AInsectGuard::InitAttackState() { SetState(STATE_Attack); }
 
 TBOOL AInsectGuard::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk0C == STATE_Attack) {
+    if (m_iEntityState == STATE_Attack) {
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     }
     return HasStateTimedOut();
@@ -101,7 +101,7 @@ void AInsectGuard::InitDeathState()
 
 TBOOL AInsectGuard::UpdateDeathState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Dead15:
         if (AEnemy::UpdateDeathState(a_fDeltaTime))
             SetState(STATE_Dead);

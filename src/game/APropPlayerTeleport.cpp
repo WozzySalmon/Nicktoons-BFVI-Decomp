@@ -50,8 +50,8 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
     AWaypointDataPoint &rPoint = rPath.GetPoint(iPoint);
     iPoint = rPoint.m_pNext[0].m_iPoint;
     AWaypointDataPoint &rNext = rPath.GetPoint(iPoint);
-    m_avDestinations[0] = rPoint.m_pUnk08->m_vUnk30;
-    m_avDestinations[1] = rNext.m_pUnk08->m_vUnk30;
+    m_avDestinations[0] = rPoint.m_pUnk08->m_vPosition;
+    m_avDestinations[1] = rNext.m_pUnk08->m_vPosition;
 }
 
 void APropPlayerTeleport::Trigger()
@@ -78,7 +78,7 @@ void APropPlayerTeleport::Trigger()
 TBOOL APropPlayerTeleport::CanObjectTrigger(TObject *a_pObject)
 {
     APlayerEntity *pPlayer = (APlayerEntity *)a_pObject;
-    if (pPlayer && (pPlayer->GetFlags() & 0x10) && pPlayer->m_iUnk120 != 0)
+    if (pPlayer && (pPlayer->GetFlags() & 0x10) && pPlayer->m_bHuman != 0)
         return TTRUE;
     return APropTrigger::CanObjectTrigger(a_pObject);
 }

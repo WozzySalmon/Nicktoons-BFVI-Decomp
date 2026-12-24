@@ -49,7 +49,7 @@ APickupData::APickupData()
 {
     m_ppPickups = TNULL;
     m_iNumPickups = 0;
-    m_iUnk14 = -1;
+    m_iParticleEffect = -1;
     LoadData();
 }
 
@@ -61,7 +61,7 @@ APickupData::~APickupData()
 
 void APickupData::CreatePickups()
 {
-    m_iUnk14 = TParticleSystem::GetSingleton()->GetEffectManager()->FindEffect("Chr_GenericPickUp");
+    m_iParticleEffect = TParticleSystem::GetSingleton()->GetEffectManager()->FindEffect("Chr_GenericPickUp");
     m_iNumPickups = 0;
     TINT iLevel = lbl_801352C8->m_iLevel;
     if (iLevel == -1)

@@ -174,7 +174,7 @@ public:
     TVector4 m_vVomitTarget;        // 0x330
     AFXCompositionInstance m_oVomitFX; // 0x340
     APlayerEntity *m_apSwallowed[MAX_PLAYERS]; // 0x410
-    TBOOL m_bUnk420;                // 0x420: hits don't count
+    TBOOL m_bInvulnerable;                // 0x420: hits don't count
     TFLOAT m_fNoHitTime;            // 0x424
     // From here on: the level's settings.
     TINT m_aiHitPoints[NUM_HEADS];  // 0x428

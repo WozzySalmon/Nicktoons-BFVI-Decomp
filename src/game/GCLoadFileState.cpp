@@ -52,7 +52,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
             m_iStep = 2;
             break;
         }
-        m_pSKU->m_iCardResult = CARDReadAsync(&m_oFile, m_pSKU->m_pSaveData->m_pUnk8, m_pSKU->m_pSaveData->m_uiUnk4, 0, TNULL);
+        m_pSKU->m_iCardResult = CARDReadAsync(&m_oFile, m_pSKU->m_pSaveData->m_pBuffer, m_pSKU->m_pSaveData->m_uiBufferSize, 0, TNULL);
         m_iStep = 1;
         break;
     }
@@ -88,7 +88,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
             } else if (m_pSKU->m_pSaveData->IsValid()) {
                 m_pSKU->m_iResult = 1;
                 if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Load)
-                    m_pSKU->m_pSaveData->m_pUnkC->m_oUnk420.Apply();
+                    m_pSKU->m_pSaveData->m_pData->m_oSettings.Apply();
                 delete this;
                 return new GCFinishedState(1, 0);
             }

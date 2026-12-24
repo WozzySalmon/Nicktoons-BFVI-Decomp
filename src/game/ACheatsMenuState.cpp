@@ -32,7 +32,7 @@ public:
 TDEFINE_CLASS(ACheatsMenuState, ABaseMenuState, 0x10000, 4);
 TDEFINE_CLASS_NORUNTIME(CheatTrySavingState, SaveLoadSKU, 0x10000, 1);
 
-CheatTrySavingState::CheatTrySavingState(ACheatsMenuState *a_pMenu) : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
+CheatTrySavingState::CheatTrySavingState(ACheatsMenuState *a_pMenu) : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE)
 {
     m_pMenu = a_pMenu;
 }
@@ -70,32 +70,32 @@ void ACheatsMenuState::OnInsertion()
     const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oUnk2C.AddText(pText0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (lbl_801350EC->IsFound(i) == 1) {
             TINT iTextId = lbl_801350EC->GetText(i);
             const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-            m_apItems[i] = m_oUnk2C.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk244, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+            m_apItems[i] = m_oMenu.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk244, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
             m_apItems[i]->AddValue(pText3, TTRUE);
             m_apItems[i]->AddValue(pText4, TTRUE);
             TINT iValue = GetChoice(lbl_801350EC->GetValue(i));
             m_apItems[i]->m_oValues.Choose(iValue);
         } else {
-            AGUIButton *pItem = m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+            AGUIButton *pItem = m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
             pItem->SetEnabled(TFALSE);
         }
     }
 
-    m_oUnk2C.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
 void ACheatsMenuState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0:
     case 1:
     case 2:
@@ -150,10 +150,10 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iSaveState == 1)
         return TTRUE;
-    if (m_oUnk2C.IsPressed() == 1)
-        m_iUnk159C = m_oUnk2C.GetPressed();
-    if (m_iUnk159C > -1) {
-        if (m_iUnk159C == 5)
+    if (m_oMenu.IsPressed() == 1)
+        m_iChosen = m_oMenu.GetPressed();
+    if (m_iChosen > -1) {
+        if (m_iChosen == 5)
             return TTRUE;
         CheatTrySavingState *pState = new CheatTrySavingState(this);
         pState->StartSettingsSave();
@@ -163,7 +163,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     m_oUnk15A0.Update(a_fDeltaTime);
     if (m_iUnk15C0 == 0 && m_oUnk15A0.IsJustDown(0) != 0) {
-        m_oUnk2C.PlayBackSound();
+        m_oMenu.PlayBackSound();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);

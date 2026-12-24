@@ -87,11 +87,11 @@ public:
     TVector4 m_vBounds;    // 0x30: the half size of the box around the turned box
     TMatrix44 m_oMatrix;   // 0x40
     TUINT32 m_uiFlags80;   // 0x80
-    ACollisionModelInstance *m_pUnk84; // 0x84: the meshes, or TNULL for a box
+    ACollisionModelInstance *m_pModelInstance; // 0x84: the meshes, or TNULL for a box
     TObject *m_pOwner;     // 0x88
-    TINT m_iUnk8C;         // 0x8C: groups?
+    TINT m_iGroups;         // 0x8C: groups?
     TINT m_iType;          // 0x90
-    TFLOAT m_fUnk94;       // 0x94: the radius around the centre
+    TFLOAT m_fRadius;       // 0x94: the radius around the centre
     TVector4 m_vMin;       // 0xA0: the box around it in the world
     TVector4 m_vMax;       // 0xB0
 };
@@ -135,19 +135,19 @@ inline const TVector4 &ACollisionObject::GetBounds()
 
 inline TBOOL ACollisionObject::IsAxisAligned() const
 {
-    return !m_pUnk84 && !IsOriented();
+    return !m_pModelInstance && !IsOriented();
 }
 
 inline TBOOL ACollisionObject::IsInGroup(TINT a_iMask) const
 {
-    return (m_iUnk8C & a_iMask) != 0;
+    return (m_iGroups & a_iMask) != 0;
 }
 
 inline TFLOAT ACollisionObject::GetRadius()
 {
     if (m_uiFlags80 & FLAG_UNK2)
         UseOwnerRadius();
-    return m_fUnk94;
+    return m_fRadius;
 }
 
 inline void ACollisionObject::SetCenter(const TVector4 &a_rcCenter)
@@ -169,7 +169,7 @@ inline void ACollisionObject::SetMatrix(const TMatrix44 &a_rcMatrix)
 
 inline void ACollisionObject::SetModelInstance(ACollisionModelInstance *a_pInstance)
 {
-    m_pUnk84 = a_pInstance;
+    m_pModelInstance = a_pInstance;
 }
 
 inline void ACollisionObject::SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax)

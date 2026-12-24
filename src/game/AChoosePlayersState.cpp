@@ -51,23 +51,23 @@ void AChoosePlayersState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
     const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(0x45);
     const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
-    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pOne = m_oUnk2C.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_pTwo = m_oUnk2C.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pOne = m_oMenu.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_pTwo = m_oMenu.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_iPlayers = lbl_80135098->GetConnectedDeviceCount();
     if (m_iPlayers == 2) {
-        m_oUnk2C.Layout(1);
+        m_oMenu.Layout(1);
     } else {
         m_pTwo->SetEnabled(TFALSE);
-        m_oUnk2C.Layout(0);
+        m_oMenu.Layout(0);
     }
     ABaseMenuState::OnInsertion();
 }
 
 void AChoosePlayersState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 0:
         lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         return;
@@ -90,7 +90,7 @@ TBOOL AChoosePlayersState::OnUpdate(TFLOAT a_fDeltaTime)
             m_pTwo->SetEnabled(TTRUE);
         else
             m_pTwo->SetEnabled(TFALSE);
-        m_oUnk2C.SetCurrent(0);
+        m_oMenu.SetCurrent(0);
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

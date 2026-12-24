@@ -32,7 +32,7 @@ void AGreatCarapaceHead::CreateHead(AGreatCarapace *a_pOwner)
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
     m_iUnk60 = 0x200;
-    m_pCollision->m_iUnk8C = -0xB1;
+    m_pCollision->m_iGroups = -0xB1;
 }
 
 void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -62,7 +62,7 @@ void AGreatCarapaceHead::SetBBox(TVector4 a_vHalfSize)
     m_fUnk68 = a_vHalfSize.Magnitude();
     if (m_pCollision) {
         m_pCollision->SetHalfSize(a_vHalfSize);
-        m_pCollision->m_iUnk8C = -0xB1;
+        m_pCollision->m_iGroups = -0xB1;
     }
 }
 

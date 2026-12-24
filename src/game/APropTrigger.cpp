@@ -172,7 +172,7 @@ TBOOL APropTrigger::CanObjectTrigger(TObject *a_pObject)
     TBOOL bResult = TFALSE;
     if (a_pObject->IsA(&ACharEntity::ms_oClass)) {
         ACharEntity *pEntity = (ACharEntity *)a_pObject;
-        if ((pEntity->GetFlags() & 0x10) && !pEntity->m_iUnk120)
+        if ((pEntity->GetFlags() & 0x10) && !pEntity->m_bHuman)
             return TFALSE;
         if (pEntity->IsFlagged(0x20))
             return TFALSE;

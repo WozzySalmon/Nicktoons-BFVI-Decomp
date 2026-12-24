@@ -64,8 +64,8 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oUnk2C.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_pList = m_oUnk2C.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
+    m_oMenu.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_pList = m_oMenu.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
 
     for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
         TINT iMovie = GetMovie(i);
@@ -82,8 +82,8 @@ void ACutSceneBrowserState::OnInsertion()
 
     m_pList->UpdateLayout();
     m_pList->m_oValues.Choose(0);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }
 
@@ -93,7 +93,7 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk15A0.Update(a_fDeltaTime);
         if (m_iUnk15C0 == 0) {
             if (m_oUnk15A0.IsJustDown(0) != 0) {
-                m_oUnk2C.PlayBackSound();
+                m_oMenu.PlayBackSound();
                 return TTRUE;
             }
         }

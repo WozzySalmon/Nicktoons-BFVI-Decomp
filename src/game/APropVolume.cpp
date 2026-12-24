@@ -66,7 +66,7 @@ void APropVolume::ProcessParams(AEntityParams *a_pProps)
     a_pProps->GetBoolValue(&m_iUnkA8, "Block");
     a_pProps->GetBoolValue(&m_iUnkAC, "Attack");
     if (m_iUnkA8 == 1 || m_iUnkAC == 1) {
-        GetCollisionObject()->m_iUnk8C = -1;
+        GetCollisionObject()->m_iGroups = -1;
     }
     a_pProps->GetValue(&m_iUnkB0, "Damage");
     a_pProps->GetValue(&m_iUnkB4, "Recoil");
@@ -122,9 +122,9 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             m_iUnkA8 ^= 1;
         }
         if (m_iUnkA8 != 0 || m_iUnkAC != 0)
-            GetCollisionObject()->m_iUnk8C = -1;
+            GetCollisionObject()->m_iGroups = -1;
         else
-            GetCollisionObject()->m_iUnk8C = 0;
+            GetCollisionObject()->m_iGroups = 0;
     }
 }
 

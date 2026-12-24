@@ -287,9 +287,9 @@ public:
     TString8 m_strMovie1;        // 0x400
     TString8 m_strMovie2;        // 0x40C
     TString8 m_strNextEvent;     // 0x418: waits until the movie is over
-    TINT m_iUnk424;              // 0x424: 1 when a saved game goes on
+    TINT m_iContinuing;              // 0x424: 1 when a saved game goes on
     TINT m_iUnk428;              // 0x428
-    TINT m_iUnk42C;              // 0x42C: 1 in a level
+    TINT m_iInLevel;              // 0x42C: 1 in a level
     THashTable m_oLevelNames;    // 0x430
     THashTable m_oSubQuestNames; // 0x45C
     ALoadingText *m_pLoadingText; // 0x488

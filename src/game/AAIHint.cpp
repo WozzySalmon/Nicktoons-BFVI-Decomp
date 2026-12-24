@@ -102,5 +102,5 @@ const TVector4 &AAIHint::GetPosition()
 {
     if (m_pPath == TNULL)
         return ABaseEntity::GetPosition();
-    return m_pPath->GetPoint(ARandom::GetSingleton()->m_oRandom.GetInt(m_pPath->m_iCount)).m_pUnk08->m_vUnk30;
+    return m_pPath->GetPoint(ARandom::GetSingleton()->m_oRandom.GetInt(m_pPath->m_iCount)).m_pUnk08->m_vPosition;
 }

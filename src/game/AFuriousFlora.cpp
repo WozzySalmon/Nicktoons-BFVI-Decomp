@@ -94,12 +94,12 @@ void AFuriousFlora::InitAttackState()
 
 TBOOL AFuriousFlora::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_BiteStart:
     case STATE_SpitStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     case STATE_SpitLoad:
         if (!m_pProjectile)
@@ -108,7 +108,7 @@ TBOOL AFuriousFlora::UpdateAttackState(TFLOAT a_fDeltaTime)
     case STATE_Bite:
     case STATE_Spit:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     default:
         return HasStateTimedOut();
@@ -123,7 +123,7 @@ void AFuriousFlora::InitIdleState()
 
 TBOOL AFuriousFlora::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk0C == STATE_Idle) {
+    if (m_iEntityState == STATE_Idle) {
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         m_fUnk174 -= a_fDeltaTime;
         if (m_fUnk174 <= 0.0f) {
@@ -205,11 +205,11 @@ void AFuriousFlora::ThrowProjectile()
         m_pProjectile->SetAcceleration(vGravity);
         m_pProjectile->m_uiProjectileFlags |= 1;
         m_pProjectile->m_uiProjectileFlags |= 2;
-        m_pProjectile->m_fUnk2E0 = GetSeedPodRadius();
+        m_pProjectile->m_fBurstRadius = GetSeedPodRadius();
         m_pProjectile->m_iDamage = GetData()->m_iProjectileDamage;
         m_pProjectile->m_iAttackType = 37;
         m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
-        m_pProjectile->m_fUnk2E0 = GetData()->m_fSeedPodRadius;
+        m_pProjectile->m_fBurstRadius = GetData()->m_fSeedPodRadius;
         m_pProjectile->m_fRadius = GetData()->m_fUnkB4;
         m_pProjectile = TNULL;
     }

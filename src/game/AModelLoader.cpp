@@ -339,8 +339,8 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
             SetWorldBlendMode(a_rpLibrary->GetEntry(1).m_eBlendMode, pWorldMaterial, 1);
             pWorldMaterial->SetTexture(1, GetSecondTexture(a_rpLibrary));
             szTexture2 = a_rpLibrary->GetEntry(1).m_szTexture;
-            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiUnk7C[0] = 5;
-            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiUnk7C[1] = 5;
+            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiStageModes[0] = 5;
+            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiStageModes[1] = 5;
         } else {
             pWorldMaterial->SetTextureNum(1);
         }

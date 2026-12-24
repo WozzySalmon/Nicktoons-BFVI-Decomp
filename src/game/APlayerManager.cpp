@@ -36,42 +36,42 @@ static TVector4 s_avOffsets[APlayerManager::MAX_CHARACTERS] = {
 static AConsoleVar s_cvShowFollowArc("player_show_followarc", false);
 
 APlayerManager::APlayerManager()
-    : m_oUnk04(&lbl_80136388, 4, 0), m_oUnk24(&lbl_80136388, 4, 0), m_bUnk3C(TFALSE), m_fUnk40(0.0f), m_fUnk44(0.0f), m_iUnk48(0),
-      m_iUnk4C(0), m_iUnk50(0)
+    : m_oPlayers(&lbl_80136388, 4, 0), m_oCharacters(&lbl_80136388, 4, 0), m_bAllDead(TFALSE), m_fRestartTime(0.0f), m_fNearNodesTime(0.0f), m_iNearNodesPlayer(0),
+      m_iLastEnvironment(0), m_iMainPlayer(0)
 {
     for (TINT i = 0; i < MAX_PLAYERS; i++)
-        m_oUnk1C.PushBack(new APlayer());
+        m_oUnusedPlayers.PushBack(new APlayer());
     Unk7F10F594();
 }
 
 APlayerManager::~APlayerManager()
 {
-    for (TINT i = 0; i < m_oUnk04.Size(); i++)
-        delete m_oUnk04.At(i);
-    m_oUnk04.Clear();
-    while ((TINT)m_oUnk1C.Size() > 0)
-        delete m_oUnk1C.PopFront();
-    m_oUnk24.Clear();
+    for (TINT i = 0; i < m_oPlayers.Size(); i++)
+        delete m_oPlayers.At(i);
+    m_oPlayers.Clear();
+    while ((TINT)m_oUnusedPlayers.Size() > 0)
+        delete m_oUnusedPlayers.PopFront();
+    m_oCharacters.Clear();
 }
 
 void APlayerManager::AddCharacter(APlayerEntity *a_pCharacter)
 {
     if (a_pCharacter->GetCharacter() == 0) {
-        m_oUnk24.Insert(m_oUnk24.Begin(), a_pCharacter);
+        m_oCharacters.Insert(m_oCharacters.Begin(), a_pCharacter);
     } else if (a_pCharacter->GetCharacter() == 1) {
-        if (m_oUnk24.Size() > 0 && m_oUnk24[0]->GetCharacter() == 0)
-            m_oUnk24.InsertAfter(m_oUnk24.Begin(), a_pCharacter);
+        if (m_oCharacters.Size() > 0 && m_oCharacters[0]->GetCharacter() == 0)
+            m_oCharacters.InsertAfter(m_oCharacters.Begin(), a_pCharacter);
         else
-            m_oUnk24.Insert(m_oUnk24.Begin(), a_pCharacter);
+            m_oCharacters.Insert(m_oCharacters.Begin(), a_pCharacter);
     } else {
-        m_oUnk24.PushBack(a_pCharacter);
+        m_oCharacters.PushBack(a_pCharacter);
     }
 }
 
 void APlayerManager::SetPosition(const TVector4 &a_rcPosition)
 {
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        m_oUnk24.At(i)->SetPosition(a_rcPosition + s_avOffsets[i]);
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        m_oCharacters.At(i)->SetPosition(a_rcPosition + s_avOffsets[i]);
     }
 }
 
@@ -79,8 +79,8 @@ void APlayerManager::TeleportToStart()
 {
     APlayerEntity *apCharacters[MAX_CHARACTERS];
     GetCharacters(apCharacters);
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (apCharacters[i]->IsClimbState(apCharacters[i]->m_iUnk0C))
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        if (apCharacters[i]->IsClimbState(apCharacters[i]->m_iEntityState))
             apCharacters[i]->StopMoving();
         apCharacters[i]->Teleport(apCharacters[i]->m_vStartPosition);
     }
@@ -98,44 +98,44 @@ void APlayerManager::AssignCharacters()
         iNumPads = pInput->GetConnectedDeviceCount();
     }
 
-    while (m_oUnk04.Size() > TMath::Max(iNumPads, 1)) {
-        m_oUnk1C.PushBack(m_oUnk04.Back());
-        m_oUnk04.PopBack();
+    while (m_oPlayers.Size() > TMath::Max(iNumPads, 1)) {
+        m_oUnusedPlayers.PushBack(m_oPlayers.Back());
+        m_oPlayers.PopBack();
     }
-    if (m_oUnk04.Size() == 0)
-        m_oUnk04.PushBack(m_oUnk1C.PopBack());
+    if (m_oPlayers.Size() == 0)
+        m_oPlayers.PushBack(m_oUnusedPlayers.PopBack());
 
     if (iNumPads == 0) {
         AInputDeviceHandle oController = *pInput->GetControllerHandle(0);
         oController.m_pUnk0 = lbl_80135238;
         AddPlayer(0, oController);
     } else {
-        TINT iNumPlayers = m_oUnk04.Size();
+        TINT iNumPlayers = m_oPlayers.Size();
         TINT iController = 0;
-        m_oUnk24.Size();
+        m_oCharacters.Size();
         for (TINT i = 0; i < iNumPlayers; i++) {
-            if (m_oUnk04.At(i)->m_oController.IsUsed()) {
-                for (TINT j = 0; j < m_oUnk24.Size(); j++) {
-                    if (m_oUnk24.At(j)->GetCharacter() == m_oUnk04.At(i)->m_iUnk14 && m_oUnk24.At(j)->m_pEntry == TNULL) {
-                        m_oUnk04.At(i)->SetCharacter(m_oUnk24.At(j));
-                        m_oUnk24.At(j)->SetPlayer(m_oUnk04.At(i), TFALSE);
+            if (m_oPlayers.At(i)->m_oController.IsUsed()) {
+                for (TINT j = 0; j < m_oCharacters.Size(); j++) {
+                    if (m_oCharacters.At(j)->GetCharacter() == m_oPlayers.At(i)->m_iCharacter && m_oCharacters.At(j)->m_pEntry == TNULL) {
+                        m_oPlayers.At(i)->SetCharacter(m_oCharacters.At(j));
+                        m_oCharacters.At(j)->SetPlayer(m_oPlayers.At(i), TFALSE);
                         break;
                     }
                 }
             }
         }
         for (TINT i = 0; i < iNumPlayers; i++) {
-            if (m_oUnk04.At(i)->m_oController.IsUsed()) {
-                if (m_oUnk04.At(i)->m_pPlayer == TNULL) {
-                    for (TINT j = 0; j < m_oUnk24.Size(); j++) {
-                        if (!m_oUnk24.At(j)->m_iUnk120) {
-                            m_oUnk04.At(i)->SetCharacter(m_oUnk24.At(j));
-                            m_oUnk24.At(j)->SetPlayer(m_oUnk04.At(i), TFALSE);
+            if (m_oPlayers.At(i)->m_oController.IsUsed()) {
+                if (m_oPlayers.At(i)->m_pPlayer == TNULL) {
+                    for (TINT j = 0; j < m_oCharacters.Size(); j++) {
+                        if (!m_oCharacters.At(j)->m_bHuman) {
+                            m_oPlayers.At(i)->SetCharacter(m_oCharacters.At(j));
+                            m_oCharacters.At(j)->SetPlayer(m_oPlayers.At(i), TFALSE);
                             break;
                         }
                     }
                 }
-                AInputManager2::ms_pSingleton->AddInGameController(m_oUnk04.At(i)->GetController());
+                AInputManager2::ms_pSingleton->AddInGameController(m_oPlayers.At(i)->GetController());
             } else {
                 AInputDeviceHandle oController = *pInput->GetControllerHandle(iController++);
                 while (HasController(oController) == TTRUE)
@@ -148,29 +148,29 @@ void APlayerManager::AssignCharacters()
 
 void APlayerManager::AddPlayer(TINT a_iPlayer, const AInputDeviceHandle &a_rcController)
 {
-    m_oUnk04.At(a_iPlayer)->Reset();
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (!m_oUnk24.At(i)->m_iUnk120) {
-            m_oUnk04.At(a_iPlayer)->SetCharacter(m_oUnk24.At(i));
-            m_oUnk24.At(i)->SetPlayer(m_oUnk04.At(a_iPlayer), TFALSE);
+    m_oPlayers.At(a_iPlayer)->Reset();
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        if (!m_oCharacters.At(i)->m_bHuman) {
+            m_oPlayers.At(a_iPlayer)->SetCharacter(m_oCharacters.At(i));
+            m_oCharacters.At(i)->SetPlayer(m_oPlayers.At(a_iPlayer), TFALSE);
             break;
         }
     }
-    m_oUnk04.At(a_iPlayer)->SetController(a_rcController);
+    m_oPlayers.At(a_iPlayer)->SetController(a_rcController);
     AInputManager2::ms_pSingleton->AddInGameController(a_rcController);
 }
 
 void APlayerManager::ClearCharacters()
 {
-    m_oUnk24.Clear();
-    for (TINT i = 0; i < m_oUnk04.Size(); i++)
-        m_oUnk04.At(i)->Reset();
+    m_oCharacters.Clear();
+    for (TINT i = 0; i < m_oPlayers.Size(); i++)
+        m_oPlayers.At(i)->Reset();
 }
 
 TBOOL APlayerManager::HasController(const AInputDeviceHandle &a_rcController)
 {
-    for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-        if (a_rcController == m_oUnk04.At(i)->m_oController)
+    for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+        if (a_rcController == m_oPlayers.At(i)->m_oController)
             return TTRUE;
     }
     return TFALSE;
@@ -178,7 +178,7 @@ TBOOL APlayerManager::HasController(const AInputDeviceHandle &a_rcController)
 
 APlayerEntity *APlayerManager::GetFreeCharacter()
 {
-    for (CharacterIterator it = m_oUnk24.Begin(); it != m_oUnk24.End(); ++it) {
+    for (CharacterIterator it = m_oCharacters.Begin(); it != m_oCharacters.End(); ++it) {
         if (it.Value()->m_pEntry == TNULL)
             return it.Value();
     }
@@ -190,15 +190,15 @@ void APlayerManager::ChangeCharacter(APlayerEntity *a_pFrom, APlayerEntity *a_pT
     APlayer *pPlayer = a_pFrom->m_pEntry;
     a_pFrom->SetPlayer(TNULL, TFALSE);
     pPlayer->SetCharacter(a_pTo);
-    if (pPlayer->m_oUnk30.Contains(a_pTo))
-        pPlayer->m_oUnk30.Remove(a_pTo);
+    if (pPlayer->m_oFollowPositions.Contains(a_pTo))
+        pPlayer->m_oFollowPositions.Remove(a_pTo);
     a_pTo->SetPlayer(pPlayer, TFALSE);
 }
 
 void APlayerManager::ReplaceCharacter(APlayerEntity *a_pOld, APlayerEntity *a_pNew)
 {
-    CharacterIterator it = m_oUnk24.Find(a_pOld);
-    m_oUnk24.Erase(it);
+    CharacterIterator it = m_oCharacters.Find(a_pOld);
+    m_oCharacters.Erase(it);
     AddCharacter(a_pNew);
     ChangeCharacter(a_pOld, a_pNew);
 }
@@ -211,35 +211,35 @@ void APlayerManager::RemovePlayer(APlayerEntity *a_pCharacter)
     pPlayer->SetController(AInputDeviceHandle());
     pPlayer->SetCharacter(TNULL);
     pPlayer->Reset();
-    m_oUnk1C.PushBack(pPlayer);
-    Players::Iterator it = m_oUnk04.Find(pPlayer);
-    m_oUnk04.Erase(it);
-    m_iUnk50 = 0;
+    m_oUnusedPlayers.PushBack(pPlayer);
+    Players::Iterator it = m_oPlayers.Find(pPlayer);
+    m_oPlayers.Erase(it);
+    m_iMainPlayer = 0;
 }
 
 void APlayerManager::RemoveAllPlayers()
 {
     AInputDeviceHandle oNone = g_oNoController;
-    while (m_oUnk04.Size() > 0) {
-        APlayer *pPlayer = m_oUnk04.Back();
+    while (m_oPlayers.Size() > 0) {
+        APlayer *pPlayer = m_oPlayers.Back();
         AInputManager2::ms_pSingleton->RemoveInGameController(pPlayer->GetController());
         pPlayer->SetController(oNone);
-        m_oUnk1C.PushBack(pPlayer);
-        m_oUnk04.PopBack();
+        m_oUnusedPlayers.PushBack(pPlayer);
+        m_oPlayers.PopBack();
     }
-    m_iUnk50 = 0;
+    m_iMainPlayer = 0;
 }
 
 APlayerEntity *APlayerManager::GetClosestCharacter(const TVector4 &a_rcPosition, TBOOL a_bHuman)
 {
     TFLOAT fClosest = 3.4028235e38f;
     APlayerEntity *pClosest = TNULL;
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (!a_bHuman || m_oUnk24.At(i)->m_iUnk120 == TTRUE || (m_oUnk24.At(i)->m_bMoved == 1 && m_oUnk24.At(i)->m_pEntry != TNULL)) {
-            TFLOAT fDistanceSq = TVector4::DistanceSq(m_oUnk24.At(i)->GetPosition(), a_rcPosition);
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        if (!a_bHuman || m_oCharacters.At(i)->m_bHuman == TTRUE || (m_oCharacters.At(i)->m_bMoved == 1 && m_oCharacters.At(i)->m_pEntry != TNULL)) {
+            TFLOAT fDistanceSq = TVector4::DistanceSq(m_oCharacters.At(i)->GetPosition(), a_rcPosition);
             if (fDistanceSq < fClosest) {
                 fClosest = fDistanceSq;
-                pClosest = m_oUnk24.At(i);
+                pClosest = m_oCharacters.At(i);
             }
         }
     }
@@ -250,11 +250,11 @@ APlayerEntity *APlayerManager::GetCharacterInRange(const TVector4 &a_rcPosition,
 {
     TFLOAT fRangeSq = a_fRange * a_fRange;
     APlayerEntity *pClosest = TNULL;
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (!a_bHuman || m_oUnk24.At(i)->m_iUnk120 == TTRUE || (m_oUnk24.At(i)->m_bMoved == 1 && m_oUnk24.At(i)->m_pEntry != TNULL)) {
-            TFLOAT fDistanceSq = TVector4::DistanceSq(m_oUnk24.At(i)->GetPosition(), a_rcPosition);
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        if (!a_bHuman || m_oCharacters.At(i)->m_bHuman == TTRUE || (m_oCharacters.At(i)->m_bMoved == 1 && m_oCharacters.At(i)->m_pEntry != TNULL)) {
+            TFLOAT fDistanceSq = TVector4::DistanceSq(m_oCharacters.At(i)->GetPosition(), a_rcPosition);
             if (fDistanceSq < fRangeSq)
-                pClosest = m_oUnk24.At(i);
+                pClosest = m_oCharacters.At(i);
         }
     }
     return pClosest;
@@ -262,39 +262,39 @@ APlayerEntity *APlayerManager::GetCharacterInRange(const TVector4 &a_rcPosition,
 
 APlayer *APlayerManager::GetPlayerAt(TINT a_iPlayer)
 {
-    if (a_iPlayer >= 0 && a_iPlayer < m_oUnk04.Size())
-        return m_oUnk04.At(a_iPlayer);
+    if (a_iPlayer >= 0 && a_iPlayer < m_oPlayers.Size())
+        return m_oPlayers.At(a_iPlayer);
     return TNULL;
 }
 
 APlayer *APlayerManager::FindPlayer(AInputDeviceHandle *a_pController)
 {
-    for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-        if (*a_pController == m_oUnk04.At(i)->m_oController)
-            return m_oUnk04.At(i);
+    for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+        if (*a_pController == m_oPlayers.At(i)->m_oController)
+            return m_oPlayers.At(i);
     }
     return TNULL;
 }
 
 APlayerEntity *APlayerManager::FindCharacter(TINT a_iCharacter)
 {
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        if (m_oUnk24.At(i)->GetCharacter() == a_iCharacter)
-            return m_oUnk24.At(i);
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        if (m_oCharacters.At(i)->GetCharacter() == a_iCharacter)
+            return m_oCharacters.At(i);
     }
     return TNULL;
 }
 
 APlayerEntity *APlayerManager::GetCharacterAt(TINT a_iIndex)
 {
-    return m_oUnk24.At(a_iIndex);
+    return m_oCharacters.At(a_iIndex);
 }
 
 void APlayerManager::GetPlayerEntities(APlayerEntity **a_ppOut)
 {
     for (TINT i = 0; i < MAX_PLAYERS; i++) {
-        if (i < m_oUnk04.Size())
-            a_ppOut[i] = m_oUnk04.At(i)->m_pPlayer;
+        if (i < m_oPlayers.Size())
+            a_ppOut[i] = m_oPlayers.At(i)->m_pPlayer;
         else
             a_ppOut[i] = TNULL;
     }
@@ -303,8 +303,8 @@ void APlayerManager::GetPlayerEntities(APlayerEntity **a_ppOut)
 void APlayerManager::GetCharacters(APlayerEntity **a_ppOut)
 {
     for (TINT i = 0; i < MAX_CHARACTERS; i++) {
-        if (i < m_oUnk24.Size())
-            a_ppOut[i] = m_oUnk24.At(i);
+        if (i < m_oCharacters.Size())
+            a_ppOut[i] = m_oCharacters.At(i);
         else
             a_ppOut[i] = TNULL;
     }
@@ -312,8 +312,8 @@ void APlayerManager::GetCharacters(APlayerEntity **a_ppOut)
 
 void APlayerManager::SetTrapped(TINT a_iUnk)
 {
-    for (TINT i = 0; i < m_oUnk24.Size(); i++) {
-        APlayerEntity *pCharacter = m_oUnk24.At(i);
+    for (TINT i = 0; i < m_oCharacters.Size(); i++) {
+        APlayerEntity *pCharacter = m_oCharacters.At(i);
         if (pCharacter != TNULL)
             pCharacter->SetTrapped(a_iUnk);
     }
@@ -328,47 +328,47 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
             if (!HasController(*pController) && pInput->GetButtonDown(0x10, *pController)) {
                 APlayerEntity *pCharacter = GetFreeCharacter();
                 if (pCharacter != TNULL) {
-                    for (TINT j = 0; j < m_oUnk04.Size(); j++) {
-                        if (m_oUnk04.At(j)->m_oUnk30.Contains(pCharacter))
-                            m_oUnk04.At(j)->m_oUnk30.Remove(pCharacter);
+                    for (TINT j = 0; j < m_oPlayers.Size(); j++) {
+                        if (m_oPlayers.At(j)->m_oFollowPositions.Contains(pCharacter))
+                            m_oPlayers.At(j)->m_oFollowPositions.Remove(pCharacter);
                     }
-                    APlayer *pPlayer = m_oUnk1C.PopBack();
+                    APlayer *pPlayer = m_oUnusedPlayers.PopBack();
                     pPlayer->Reset();
                     pPlayer->SetController(*pController);
                     pPlayer->SetCharacter(pCharacter);
                     pCharacter->SetPlayer(pPlayer, TFALSE);
                     pInput->AddInGameController(*pController);
-                    m_oUnk04.PushBack(pPlayer);
-                    if (m_oUnk04.Size() > 1 && (pCharacter->GetFlags() & 0xE00) != 0x800)
-                        pCharacter->TeleportTo(m_oUnk04.At(m_iUnk50)->m_pPlayer, 0);
+                    m_oPlayers.PushBack(pPlayer);
+                    if (m_oPlayers.Size() > 1 && (pCharacter->GetFlags() & 0xE00) != 0x800)
+                        pCharacter->TeleportTo(m_oPlayers.At(m_iMainPlayer)->m_pPlayer, 0);
                 }
             }
         }
     }
 
-    if (m_fUnk40 > 0.0f) {
-        m_fUnk40 -= a_fDeltaTime;
-        if (m_fUnk40 <= 0.0f) {
-            for (TINT i = 0; i < m_oUnk04.Size(); i++)
-                m_oUnk04.At(i)->m_pPlayer->Restart();
+    if (m_fRestartTime > 0.0f) {
+        m_fRestartTime -= a_fDeltaTime;
+        if (m_fRestartTime <= 0.0f) {
+            for (TINT i = 0; i < m_oPlayers.Size(); i++)
+                m_oPlayers.At(i)->m_pPlayer->Restart();
             lbl_801352C8->Unk7F08A230();
         }
     } else {
-        m_bUnk3C = TTRUE;
-        for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-            m_bUnk3C = m_bUnk3C && m_oUnk04.At(i)->m_pPlayer->IsDead98State();
+        m_bAllDead = TTRUE;
+        for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+            m_bAllDead = m_bAllDead && m_oPlayers.At(i)->m_pPlayer->IsDead98State();
         }
-        if (m_bUnk3C == TTRUE && m_oUnk04.Size() > 0) {
-            m_fUnk40 = 3.0f;
-            APlayerDeathState *pState = new (g_apPoolBlocks[0]) APlayerDeathState(m_fUnk40);
+        if (m_bAllDead == TTRUE && m_oPlayers.Size() > 0) {
+            m_fRestartTime = 3.0f;
+            APlayerDeathState *pState = new (g_apPoolBlocks[0]) APlayerDeathState(m_fRestartTime);
             AGameStateController::ms_pSingleton->PushState(pState);
         }
     }
 
-    for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-        m_oUnk04.At(i)->Update(a_fDeltaTime);
+    for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+        m_oPlayers.At(i)->Update(a_fDeltaTime);
         if (s_cvShowFollowArc.GetInt() == 1)
-            m_oUnk04.At(i)->m_oUnk30.Unk7F10D020();
+            m_oPlayers.At(i)->m_oFollowPositions.Unk7F10D020();
     }
     UpdateNearNodes(a_fDeltaTime);
     UpdateNextEnvironment();
@@ -376,34 +376,34 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
 
 void APlayerManager::UpdateNearNodes(TFLOAT a_fDeltaTime)
 {
-    m_fUnk44 -= a_fDeltaTime;
-    if (m_fUnk44 <= 0.0f) {
-        APlayer *pPlayer = GetPlayerAt(m_iUnk48);
+    m_fNearNodesTime -= a_fDeltaTime;
+    if (m_fNearNodesTime <= 0.0f) {
+        APlayer *pPlayer = GetPlayerAt(m_iNearNodesPlayer);
         if (pPlayer != TNULL) {
             pPlayer->m_pPlayer->MarkNearNodes();
-            m_fUnk44 = lbl_80135580->m_fUnkF0;
+            m_fNearNodesTime = lbl_80135580->m_fNearNodesTime;
         }
-        m_iUnk48++;
-        if (m_iUnk48 > 1)
-            m_iUnk48 = 0;
+        m_iNearNodesPlayer++;
+        if (m_iNearNodesPlayer > 1)
+            m_iNearNodesPlayer = 0;
     }
 }
 
 void APlayerManager::UpdateNextEnvironment()
 {
     TINT iNext = 0;
-    TINT iCount = m_oUnk24.Size();
+    TINT iCount = m_oCharacters.Size();
     TBOOL bFound = TFALSE;
     for (TINT i = 1; i < iCount; i++) {
-        iNext = (m_iUnk4C + i) % iCount;
-        if (m_oUnk24.At(iNext) != TNULL && !m_oUnk24.At(iNext)->m_iUnk120) {
+        iNext = (m_iLastEnvironment + i) % iCount;
+        if (m_oCharacters.At(iNext) != TNULL && !m_oCharacters.At(iNext)->m_bHuman) {
             bFound = TTRUE;
             break;
         }
     }
     if (bFound) {
-        m_oUnk24.At(iNext)->GetBehaviour()->UpdateEnvironment();
-        m_iUnk4C = iNext;
+        m_oCharacters.At(iNext)->GetBehaviour()->UpdateEnvironment();
+        m_iLastEnvironment = iNext;
     }
 }
 
@@ -412,28 +412,28 @@ TFLOAT APlayerManager::UnkStripped() { return -1.0f; }
 TVector4 APlayerManager::GetFollowPosition(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower)
 {
     APlayer *pPlayer = TNULL;
-    for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-        APlayer *pEntry = m_oUnk04.At(i);
+    for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+        APlayer *pEntry = m_oPlayers.At(i);
         if (a_pPlayer == pEntry->m_pPlayer)
             pPlayer = pEntry;
     }
 
-    if (pPlayer->m_oUnk30.Contains(a_pFollower)) {
-        return pPlayer->m_oUnk30.GetPosition(a_pFollower);
+    if (pPlayer->m_oFollowPositions.Contains(a_pFollower)) {
+        return pPlayer->m_oFollowPositions.GetPosition(a_pFollower);
     } else {
-        for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-            if (m_oUnk04.At(i)->m_oUnk30.Contains(a_pFollower))
-                m_oUnk04.At(i)->m_oUnk30.Remove(a_pFollower);
+        for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+            if (m_oPlayers.At(i)->m_oFollowPositions.Contains(a_pFollower))
+                m_oPlayers.At(i)->m_oFollowPositions.Remove(a_pFollower);
         }
-        pPlayer->m_oUnk30.Add(a_pFollower);
+        pPlayer->m_oFollowPositions.Add(a_pFollower);
     }
-    return pPlayer->m_oUnk30.GetPosition(a_pFollower);
+    return pPlayer->m_oFollowPositions.GetPosition(a_pFollower);
 }
 
 TINT APlayerManager::GetPlayerIndex(void *a_pEntity)
 {
-    for (TINT i = 0; i < m_oUnk04.Size(); i++) {
-        APlayer *pPlayer = m_oUnk04.At(i);
+    for (TINT i = 0; i < m_oPlayers.Size(); i++) {
+        APlayer *pPlayer = m_oPlayers.At(i);
         if (pPlayer != TNULL && a_pEntity == pPlayer->m_pPlayer)
             return i;
     }
@@ -442,8 +442,8 @@ TINT APlayerManager::GetPlayerIndex(void *a_pEntity)
 
 TINT APlayerManager::GetOtherPlayer()
 {
-    TINT iPlayer = !m_iUnk50;
-    APlayer *pPlayer = m_oUnk04.At(iPlayer);
+    TINT iPlayer = !m_iMainPlayer;
+    APlayer *pPlayer = m_oPlayers.At(iPlayer);
     if (pPlayer != TNULL && pPlayer->m_pPlayer != TNULL)
         return iPlayer;
     return -1;
@@ -451,12 +451,12 @@ TINT APlayerManager::GetOtherPlayer()
 
 void APlayerManager::SwapPlayers()
 {
-    m_iUnk50 = !m_iUnk50;
+    m_iMainPlayer = !m_iMainPlayer;
 }
 
 TBOOL APlayerManager::Unk7F10EC08()
 {
-    TINT iCount = m_oUnk04.Size();
+    TINT iCount = m_oPlayers.Size();
     for (TINT i = 0; i < iCount; i++) {
         APlayer *pPlayer = GetPlayerAt(i);
         if (pPlayer != TNULL && ((APlayerBehaviour *)pPlayer->m_pPlayer->GetBehaviour())->m_eForced == 3)
@@ -467,6 +467,6 @@ TBOOL APlayerManager::Unk7F10EC08()
 
 void APlayerManager::MarkButtonsUsed()
 {
-    for (TINT i = 0; i < m_oUnk04.Size(); i++)
-        m_oUnk04.At(i)->m_pPlayer->m_uiButtons = -1;
+    for (TINT i = 0; i < m_oPlayers.Size(); i++)
+        m_oPlayers.At(i)->m_pPlayer->m_uiButtons = -1;
 }

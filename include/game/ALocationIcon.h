@@ -38,8 +38,8 @@ public:
     TFLOAT m_fSize;          // 0x68
     TFLOAT m_fScale;         // 0x6C
     TFLOAT m_fUnk70;         // 0x70
-    TBOOL m_bUnk74;          // 0x74: it can be seen
-    TBOOL m_bUnk78;          // 0x78: hidden for one frame
+    TBOOL m_bCanBeSeen;          // 0x74: it can be seen
+    TBOOL m_bHiddenFrame;          // 0x78: hidden for one frame
 };
 
 #endif

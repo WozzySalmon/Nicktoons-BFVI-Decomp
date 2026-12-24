@@ -122,7 +122,7 @@ public:
     TUINT16 *m_pIndices;         // 0xC: three per triangle
     TUINT32 m_uiNumIndices;      // 0x10
     CollGroupVector m_vecCollGroups; // 0x14
-    TBOOL m_bUnk28;              // 0x28: whether it has only one group
+    TBOOL m_bOneGroup;              // 0x28: whether it has only one group
 };
 
 inline void TModelCollisionData::GetTriangle(TINT a_iTriangle, const TVector4 **a_ppVertices) const
@@ -135,7 +135,7 @@ inline void TModelCollisionData::GetTriangle(TINT a_iTriangle, const TVector4 **
 
 inline TINT TModelCollisionData::GetGroup(TINT a_iTriangle)
 {
-    if (m_bUnk28)
+    if (m_bOneGroup)
         return 0;
     return GetGroupForTriangleImp(a_iTriangle);
 }

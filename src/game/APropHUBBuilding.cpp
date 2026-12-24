@@ -145,7 +145,7 @@ void APropHUBBuilding::PostCreate()
     if (m_iBuildingState == STATE_Hidden) {
         SetVisible(TFALSE);
         SetHash(0);
-        GetCollisionObject()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iGroups = 0;
     }
     AProp::PostCreate();
 }

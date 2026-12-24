@@ -88,7 +88,7 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
         AGameEventManager *pLevel = lbl_801352C8;
         if (IsCreated(pLevel) == TTRUE) {
             // In a level it waits until nobody notices.
-            switch (pLevel->m_iUnk42C) {
+            switch (pLevel->m_iInLevel) {
             case 1:
                 if (a_fDeltaTime != 0.0f) {
                     if (m_fWait <= 0.0f) {

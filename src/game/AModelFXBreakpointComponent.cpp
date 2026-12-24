@@ -54,10 +54,10 @@ AModelFXBreakpointComponent::~AModelFXBreakpointComponent()
 void AModelFXBreakpointComponent::Initialize(const TCHAR *a_szModelName, AEntityModelComponent *a_pModel)
 {
     m_pModel = a_pModel;
-    TString8 strName(m_pOwner->m_pUnk78->m_strName.GetBuffer());
+    TString8 strName(m_pOwner->m_pTypeData->m_strName.GetBuffer());
     strName += "FXBreakpointCompResource";
     ATRBResourceFactory *pFactory = ATRBResourceFactory::ms_pSingleton;
-    m_pResource = pFactory->GetResource<AModelFXBreakpointResource>(strName.GetBuffer(), m_pOwner->m_pUnk78->m_strName.GetBuffer());
+    m_pResource = pFactory->GetResource<AModelFXBreakpointResource>(strName.GetBuffer(), m_pOwner->m_pTypeData->m_strName.GetBuffer());
     const TCHAR *szFile = a_szModelName;
     for (const TCHAR *pSlash = TStringManager::String8FindChar(szFile, '/'); pSlash; pSlash = TStringManager::String8FindChar(szFile, '/'))
         szFile = pSlash + 1;

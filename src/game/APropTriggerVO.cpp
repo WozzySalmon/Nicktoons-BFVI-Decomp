@@ -67,7 +67,7 @@ TBOOL APropTriggerVO::CanObjectTrigger(TObject *a_pObject)
 {
     TINT iPlayer = APropTrigger::CanObjectTrigger(a_pObject);
     if (iPlayer != 0 && ((TObject *)a_pObject)->IsA(&APlayerEntity::ms_oClass))
-        iPlayer = ((APlayerEntity *)a_pObject)->m_iUnk120;
+        iPlayer = ((APlayerEntity *)a_pObject)->m_bHuman;
     return iPlayer;
 }
 

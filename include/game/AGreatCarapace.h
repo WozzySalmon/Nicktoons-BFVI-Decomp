@@ -146,7 +146,7 @@ public:
     AGreatCarapaceBack *m_pLeftShoulder; // 0x1A0
     AGreatCarapaceBack *m_pRightShoulder; // 0x1A4
     APropCatapult *m_apCatapults[NUM_CATAPULTS]; // 0x1A8
-    TBOOL m_bUnk1B4;        // 0x1B4: A1L5-006 has happened
+    TBOOL m_bEvent6Done;        // 0x1B4: A1L5-006 has happened
     TINT m_iFlinches;       // 0x1B8
     TFLOAT m_fFlinchTime;   // 0x1BC: then m_iFlinches starts again
     TINT m_iNextState;      // 0x1C0: after the flinch, or -1

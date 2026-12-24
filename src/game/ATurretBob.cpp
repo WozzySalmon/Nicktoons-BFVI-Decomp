@@ -127,7 +127,7 @@ void ATurretBob::Tick(TFLOAT a_fDeltaTime)
 {
     AVisibleEntity::Tick(a_fDeltaTime);
     m_pBubbles->Update(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Idle:
         if (IsLeavePressed() == TTRUE) {
             if (!m_bIgnoreLeave) {
@@ -142,7 +142,7 @@ void ATurretBob::Tick(TFLOAT a_fDeltaTime)
             SetState(STATE_Squirt);
         else
             SetState(STATE_Idle);
-        if (m_iUnk0C == STATE_Squirt) {
+        if (m_iEntityState == STATE_Squirt) {
             TMatrix44 oNozzle;
             GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iNozzleNode, &oNozzle);
             TMatrix44 oMatrix = GetTransform();

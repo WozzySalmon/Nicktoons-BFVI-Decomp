@@ -14,7 +14,7 @@ public:
     // A time in a sequence at which a function is called.
     struct Breakpoint : public T2GenericSList::Node {
         TFLOAT m_fTime;       // 0x4
-        TBOOL m_bUnk8;        // 0x8: also when the animation has ended
+        TBOOL m_bAtEnd;        // 0x8: also when the animation has ended
         Callback m_fnCallback; // 0xC
         void *m_pUserData;    // 0x10
     };

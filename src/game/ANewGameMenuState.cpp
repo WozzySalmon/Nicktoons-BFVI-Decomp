@@ -29,23 +29,23 @@ ANewGameMenuState::~ANewGameMenuState() {}
 void ANewGameMenuState::OnInsertion()
 {
     TINT iFirstFree = -1;
-    m_oUnk2C.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     for (TINT i = 0; i < 3; i++) {
-        ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(i);
-        m_oUnk2C.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
-        if (rSlot.m_iUnk0 == 0 && iFirstFree == -1)
+        ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);
+        m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
+        if (rSlot.m_iUsed == 0 && iFirstFree == -1)
             iFirstFree = i;
     }
     if (iFirstFree == -1)
         iFirstFree = 0;
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(iFirstFree);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(iFirstFree);
     ABaseMenuState::OnInsertion();
 }
 
 void ANewGameMenuState::PickSlot(TINT a_iSlot)
 {
-    if (m_pFile->m_pUnkC->GetSlot(a_iSlot).m_iUnk0) {
+    if (m_pFile->m_pData->GetSlot(a_iSlot).m_iUsed) {
         AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TTRUE);
         pMenu->Enter(0x23);
@@ -58,8 +58,8 @@ void ANewGameMenuState::PickSlot(TINT a_iSlot)
 
 void ANewGameMenuState::OnRemoval()
 {
-    if (m_iUnk159C >= 0 && m_iUnk159C < 3) {
-        PickSlot(m_iUnk159C);
+    if (m_iChosen >= 0 && m_iChosen < 3) {
+        PickSlot(m_iChosen);
     } else {
         delete m_pFile;
         if (!AAutosaveManager::GetSingleton()->IsUnk35C())

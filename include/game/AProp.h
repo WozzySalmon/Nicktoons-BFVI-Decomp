@@ -41,9 +41,9 @@ public:
     void CreateCollisionObject();
 
     const TCHAR *m_szMesh;       // 0x130: only while the mesh is loaded
-    TINT m_iUnk134;              // 0x134: the animation played last
-    ACollisionObject *m_pUnk138;     // 0x138: its collision object
-    TINT m_iUnk13c;              // 0x13C: 1 when it has its mesh
+    TINT m_iLastAnimation;              // 0x134: the animation played last
+    ACollisionObject *m_pCollisionObject;     // 0x138: its collision object
+    TINT m_iHasMesh;              // 0x13C: 1 when it has its mesh
 };
 
 #endif

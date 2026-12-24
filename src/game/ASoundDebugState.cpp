@@ -116,7 +116,7 @@ void ASoundTestList::CreateRows()
 {
     AMusicManager::ms_pSingleton->QueueFadeOut(1.0f);
     AInputManager2 *pInput = lbl_80135098;
-    m_iOldMask = pInput->m_iUnk134;
+    m_iOldMask = pInput->m_iContext;
     pInput->SetContext(0);
 
     TFLOAT fHeight = 0.0f;
@@ -255,7 +255,7 @@ void ASoundTestList::LoadBank(ASoundBank *a_pBank)
     a_pBank->LoadSounds(TNULL);
     do {
         a_pBank->UpdateLoad();
-    } while (a_pBank->m_iUnk00 == 1);
+    } while (a_pBank->m_iLoading == 1);
 }
 
 void ASoundTestList::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)

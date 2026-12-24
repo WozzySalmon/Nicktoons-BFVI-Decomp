@@ -20,7 +20,7 @@ public:
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval();
 
-    TString8 m_oUnk15CC; // 0x15CC: the level's name
+    TString8 m_strLevel; // 0x15CC: the level's name
 };
 
 #endif

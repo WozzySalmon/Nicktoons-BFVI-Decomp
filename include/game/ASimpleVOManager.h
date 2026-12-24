@@ -51,7 +51,7 @@ public:
     TINT m_iSound;            // 0x10: the sound's number, or -1
     const TCHAR *m_szText;    // 0x14
     ASubtitle *m_pUnk18;   // 0x18
-    TINT m_iUnk1C;            // 0x1C: 1 while nothing is to be updated
+    TINT m_iPaused;            // 0x1C: 1 while nothing is to be updated
 };
 
 inline TBOOL ASimpleVOManager::IsReady() const { return m_iState == STATE_READY || m_iState == STATE_CLOSED; }

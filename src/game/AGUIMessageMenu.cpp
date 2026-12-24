@@ -9,9 +9,9 @@
 #include "game/AGUIManager.h"
 
 AGUIMessageMenu::AGUIMessageMenu()
-    : AGUIMenu(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580)
+    : AGUIMenu(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580)
 {
-    m_pText = AddText(TS16_LITERAL("\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_pText = AddText(TS16_LITERAL("\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
 }
 
 AGUIMessageMenu::~AGUIMessageMenu()

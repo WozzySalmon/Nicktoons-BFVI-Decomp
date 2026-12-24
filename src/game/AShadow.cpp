@@ -51,13 +51,13 @@ AShadow::AShadow(TINT a_iType, TFLOAT a_fUnk)
     m_uiType = a_iType;
     m_uiFrames = 1;
     m_fOpacity = 0.0f;
-    m_iUnk20 = AInstanceRenderer::ms_pSingleton->AddModel(lbl_800CC820[a_iType].m_szModel);
-    AInstanceRenderer::ms_pSingleton->SetMaterials(m_iUnk20);
+    m_iModel = AInstanceRenderer::ms_pSingleton->AddModel(lbl_800CC820[a_iType].m_szModel);
+    AInstanceRenderer::ms_pSingleton->SetMaterials(m_iModel);
 }
 
 AShadow::~AShadow()
 {
-    AInstanceRenderer::ms_pSingleton->RemoveModel(m_iUnk20);
+    AInstanceRenderer::ms_pSingleton->RemoveModel(m_iModel);
 }
 
 void AShadow::Update(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
@@ -156,7 +156,7 @@ void AShadow::DrawAll()
     }
     for (TINT i = 0; i < lbl_80135310; i++) {
         AShadow *pShadow = lbl_8011F810[i];
-        AInstanceRenderer::ms_pSingleton->Add(pShadow->m_iUnk20, &lbl_800CC420[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
+        AInstanceRenderer::ms_pSingleton->Add(pShadow->m_iModel, &lbl_800CC420[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
                                          lbl_800CC820[pShadow->m_uiType].m_oColour.m_uiColour);
     }
     lbl_80135310 = 0;

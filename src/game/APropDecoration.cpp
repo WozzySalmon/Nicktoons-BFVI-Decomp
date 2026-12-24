@@ -80,7 +80,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
 {
     switch (a_rcPacket.m_iUnk0) {
     case 2:
-        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !lbl_801352C8->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_iUnk120) {
+        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !lbl_801352C8->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_bHuman) {
             TParticleEffectManager *pManager = TParticleSystem::s_pSingleton->GetEffectManager();
             if (ms_iEffect >= 0) {
                 TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(ms_iEffect));
@@ -119,7 +119,7 @@ void APropDecoration::UpdateVisibility(TBOOL a_bFound)
         SetVisible(a_bFound);
         SetHash(a_bFound);
         if (!a_bFound)
-            GetCollisionObject()->m_iUnk8C = 0;
+            GetCollisionObject()->m_iGroups = 0;
     } else {
         a_bFound ^= TTRUE;
         SetVisible(a_bFound);

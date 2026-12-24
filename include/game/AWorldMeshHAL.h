@@ -26,7 +26,7 @@ struct AWorldMeshData {
     TUINT8 m_aUnk30[4];        // 0x30
     TUINT8 m_uiUnk34;          // 0x34
     TUINT8 m_uiUnk35;          // 0x35
-    TUINT8 m_uiUnk36;          // 0x36: 0x80 when the vertices' colours have alpha
+    TUINT8 m_uiHasAlpha;          // 0x36: 0x80 when the vertices' colours have alpha
     TUINT8 m_uiUnk37;          // 0x37
 };
 
@@ -53,7 +53,7 @@ inline void AWorldMeshHAL::ClearUnk1C(TINT a_iFlags) { m_uiUnk1C &= ~a_iFlags; }
 
 inline TINT AWorldMeshHAL::GetColourType() const
 {
-    TINT iType = m_pData->m_uiUnk36;
+    TINT iType = m_pData->m_uiHasAlpha;
     if (iType & 0x80)
         iType = 2;
     else

@@ -28,23 +28,23 @@ void AChangedMemCardConfirmSaveMenuState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1f4);
     const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oUnk2C.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
-    m_oUnk2C.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(1);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk4C);
+    m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(1);
     ABaseMenuState::OnInsertion();
 }
 
 void AChangedMemCardConfirmSaveMenuState::OnRemoval()
 {
-    if (m_iUnk159C == 0) {
+    if (m_iChosen == 0) {
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         pMenu->Enter(0x20);
     } else {
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
-        if (AAutosaveManager::GetSingleton()->m_iUnk35C == 2)
-            pMenu->m_iUnk15CC = 0;
+        if (AAutosaveManager::GetSingleton()->m_iCardChanged == 2)
+            pMenu->m_iGoBackOnLeave = 0;
         pMenu->Enter(0xa);
     }
     ABaseMenuState::OnRemoval();

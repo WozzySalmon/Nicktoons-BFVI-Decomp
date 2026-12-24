@@ -45,7 +45,7 @@ TClass ACollectiblesMenuState::ms_oClass("ACollectiblesMenuState", &ABaseMenuSta
 
 ACollectiblesMenuState::ACollectiblesMenuState()
 {
-    m_oUnk2C.Hide();
+    m_oMenu.Hide();
 }
 
 ACollectiblesMenuState::~ACollectiblesMenuState() {}
@@ -81,7 +81,7 @@ void ACollectiblesMenuState::OnInsertion()
 
 void ACollectiblesMenuState::OnRemoval()
 {
-    if (m_iUnk159C == 0)
+    if (m_iChosen == 0)
         GoBack();
     else
         GoBack();

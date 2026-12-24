@@ -96,7 +96,7 @@ public:
     ASandBreath *m_pBreath;         // 0x2F8
     TFLOAT m_fStunTimer;             // 0x2FC
     TBOOL m_bStunned;                // 0x300
-    TINT m_iUnk304;                  // 0x304: nothing can hit it
+    TINT m_iInvulnerable;                  // 0x304: nothing can hit it
     TINT m_iNumHits;                 // 0x308: since its last task
     TBOOL m_bBlocking;               // 0x30C
     TBOOL m_bCanJump;                // 0x310

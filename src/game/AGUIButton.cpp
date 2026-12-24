@@ -14,8 +14,8 @@
 void *lbl_80135238 = TNULL;
 
 AGUIButton::AGUIButton()
-    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374),
-      m_pTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C), m_pfnCallback(TNULL), m_pUserData(TNULL),
+    : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame),
+      m_pTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText), m_pfnCallback(TNULL), m_pUserData(TNULL),
       m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
@@ -91,7 +91,7 @@ void AGUIButton::SetText(const TWCHAR *a_wszText)
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     TMath::FloorToInt(m_pFont->GetTextHeightWrapped(a_wszText, fLineWidth, 1.0f) / m_pFont->GetLineHeight());
     m_pFont->GetLinesMargin();
-    m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnk608 * fTextHeight * 0.5f);
+    m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnderlineOffset * fTextHeight * 0.5f);
 }
 
 void AGUIButton::SetEnabled(TBOOL a_bEnabled)
@@ -184,12 +184,12 @@ void AGUIButton::InitAnimation()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     AAnimatedValueSettings oSettings;
-    oSettings.m_iUnk0C = 0;
-    oSettings.m_iUnk18 = 2;
-    oSettings.m_fUnk00 = pData->m_fUnk5E8;
-    oSettings.m_fUnk14 = pData->m_fUnk5F0;
-    oSettings.m_fUnk04 = pData->m_fUnk5EC;
-    oSettings.m_fUnk10 = 1.0f;
+    oSettings.m_iHasStopValue = 0;
+    oSettings.m_iMode = 2;
+    oSettings.m_fMax = pData->m_fSelectAnimation;
+    oSettings.m_fPeriod = pData->m_fUnk5F0;
+    oSettings.m_fMin = pData->m_fUnk5EC;
+    oSettings.m_fStartValue = 1.0f;
     m_oScale.SetSettings(oSettings);
 }
 

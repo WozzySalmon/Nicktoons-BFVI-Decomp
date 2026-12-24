@@ -59,14 +59,14 @@ void AGUIRotateAnimation::Update(TFLOAT a_fDeltaTime)
 
 void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80)
 {
-    a_rSettings.m_iUnk0C = 1;
-    a_rSettings.m_iUnk18 = 0;
-    a_rSettings.m_fUnk00 = 1.0f;
-    a_rSettings.m_fUnk14 = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk754;
-    a_rSettings.m_fUnk04 = 0.0f;
-    a_rSettings.m_fUnk10 = 0.0f;
-    a_rSettings.m_fUnk08 = 1.0f;
-    a_rbForwards = AGUIManager::ms_pSingleton->m_pUnk58->m_bUnk75C == TFALSE;
+    a_rSettings.m_iHasStopValue = 1;
+    a_rSettings.m_iMode = 0;
+    a_rSettings.m_fMax = 1.0f;
+    a_rSettings.m_fPeriod = AGUIManager::ms_pSingleton->m_pUnk58->m_fRotateSpeed;
+    a_rSettings.m_fMin = 0.0f;
+    a_rSettings.m_fStartValue = 0.0f;
+    a_rSettings.m_fStopValue = 1.0f;
+    a_rbForwards = AGUIManager::ms_pSingleton->m_pUnk58->m_bRotateBackwards == TFALSE;
     a_rfUnk80 = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk758;
 }
 

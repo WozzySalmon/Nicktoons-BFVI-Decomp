@@ -57,9 +57,9 @@ void ARockMonster::OnEnterState(TINT a_iState)
     case STATE_JumpFly:
     case STATE_Appear:
         m_iOldCollisionMask = m_iUnk60;
-        m_iOldCollisionGroup = GetCollisionObject()->m_iUnk8C;
+        m_iOldCollisionGroup = GetCollisionObject()->m_iGroups;
         m_iUnk60 = m_iOldCollisionGroup & ~0x101;
-        GetCollisionObject()->m_iUnk8C = m_iOldCollisionGroup & ~0x101;
+        GetCollisionObject()->m_iGroups = m_iOldCollisionGroup & ~0x101;
         break;
     case STATE_JumpLand:
         UpdateJump(0.0f);
@@ -86,7 +86,7 @@ void ARockMonster::OnLeaveState(TINT a_iState)
     case STATE_JumpFly:
     case STATE_Appear:
         m_iUnk60 = m_iOldCollisionMask;
-        GetCollisionObject()->m_iUnk8C = m_iOldCollisionGroup;
+        GetCollisionObject()->m_iGroups = m_iOldCollisionGroup;
         break;
     default:
         AEnemy::OnLeaveState(a_iState);
@@ -100,7 +100,7 @@ void ARockMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
     case 3:
     case 4:
         // Something it touches while it is in the air is hit.
-        switch (m_iUnk0C) {
+        switch (m_iEntityState) {
         case STATE_JumpUp:
         case STATE_JumpFly:
         case STATE_Appear:
@@ -141,7 +141,7 @@ void ARockMonster::InitTask28State() { SetState(30); }
 TBOOL ARockMonster::UpdateTask28State(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Appear: {
         TVector4 vPoint = GetPathPoint();
         if (TVector4::VEC_ZERO == vPoint) {
@@ -193,7 +193,7 @@ TBOOL ARockMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
 
 TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_JumpStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
         UpdateTurnState(a_fDeltaTime);
@@ -223,9 +223,9 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
 
 TBOOL ARockMonster::UpdateSwingState()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_SwingStart:
-        if (m_fUnk6C >= GetData()->m_fSwingStartTime)
+        if (m_fStateTime >= GetData()->m_fSwingStartTime)
             SetState(STATE_Swing);
         return TFALSE;
     case STATE_Swing:
@@ -237,7 +237,7 @@ TBOOL ARockMonster::UpdateSwingState()
             SetState(STATE_SwingEnd);
         return TFALSE;
     default:
-        return m_fUnk6C >= GetData()->m_fSwingEndTime;
+        return m_fStateTime >= GetData()->m_fSwingEndTime;
     }
 }
 
@@ -248,7 +248,7 @@ const ACharEntity::TurnSettings *ARockMonster::GetTurnSettings()
 
 void ARockMonster::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
-    TINT iState = m_iUnk0C;
+    TINT iState = m_iEntityState;
     if (iState == STATE_Idle || iState == STATE_TurnRight || iState == STATE_TurnLeft) {
         TINT iNewState = STATE_Idle;
         switch (m_iTurnFlags) {
@@ -279,7 +279,7 @@ void ARockMonster::InitJumpBackState() { SetState(STATE_JumpBack); }
 TBOOL ARockMonster::UpdateJumpBackState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_JumpBack:
         m_fJumpTime -= a_fDeltaTime;
         if (m_fJumpTime <= 0.0f)
@@ -357,7 +357,7 @@ void ARockMonster::AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage)
 
 TBOOL ARockMonster::IsInvulnerable()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_JumpUp:
     case STATE_JumpFly:
     case STATE_JumpLand:
@@ -409,7 +409,7 @@ TFLOAT ARockMonster::GetFidgetFreq()
 
 TFLOAT ARockMonster::GetStepUpHeight()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_JumpStart:
     case STATE_JumpUp:
     case STATE_JumpFly:

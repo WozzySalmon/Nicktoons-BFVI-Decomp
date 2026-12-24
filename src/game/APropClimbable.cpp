@@ -31,7 +31,7 @@ void APropClimbable::ProcessParams(AEntityParams *a_pReader) {
 }
 
 void APropClimbable::PostCreate() {
-    GetCollisionObject()->m_iUnk8C = -1;
+    GetCollisionObject()->m_iGroups = -1;
 }
 
 void APropClimbable::Tick(TFLOAT a_fValue) {

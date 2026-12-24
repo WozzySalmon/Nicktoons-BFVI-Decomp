@@ -67,7 +67,7 @@ public:
     static BankMap ms_oBanks;
     static BankNameMap ms_oBankNames;
 
-    TINT m_iUnk00;               // 0x0: 1 while it loads
+    TINT m_iLoading;               // 0x0: 1 while it loads
     TINT m_iBank;                // 0x4
     TString8 m_strName;          // 0x8
     TString8 m_strPath;          // 0x14

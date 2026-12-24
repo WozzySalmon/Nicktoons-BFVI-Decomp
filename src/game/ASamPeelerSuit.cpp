@@ -40,7 +40,7 @@ void ASamPeelerSuit::Tick(TFLOAT a_fDeltaTime)
     if (m_pSam->m_bInSuit) {
         APlayerEntity::Tick(a_fDeltaTime);
         // Out of it when both boosts are over.
-        if (m_pEntry && m_iUnk120 && !m_bInDeathZone && !(m_pEntry->m_fDamageTime > 0.0f) && !(m_pEntry->m_fInvulnerableTime > 0.0f))
+        if (m_pEntry && m_bHuman && !m_bInDeathZone && !(m_pEntry->m_fDamageTime > 0.0f) && !(m_pEntry->m_fInvulnerableTime > 0.0f))
             m_pSam->SetInSuit(TFALSE);
     }
 }
@@ -141,11 +141,11 @@ void ASamPeelerSuit::OnEnterState(TINT a_iState)
 void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
 {
     APlayerEntity::UpdateAttack(a_fDeltaTime);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_AirShootHit:
     case STATE_AirShootEnd:
         if (HasStateTimedOut() == TTRUE) {
-            if (m_iUnk0C == STATE_AirShootHit) {
+            if (m_iEntityState == STATE_AirShootHit) {
                 SetState(STATE_AirShootEnd);
             } else {
                 m_bCanDoubleJump = TFALSE;
@@ -166,7 +166,7 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_RunShootHit:
     case STATE_AirShoot:
         if (HasStateTimedOut() == TTRUE)
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         break;
     case STATE_Attack1End:
     case STATE_Attack2End:
@@ -255,7 +255,7 @@ TINT ASamPeelerSuit::GetSpecialState()
 
 TBOOL ASamPeelerSuit::IsSpecialState(TINT a_iState)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Shoot:
     case STATE_ShootHit:
     case STATE_ShootEnd:

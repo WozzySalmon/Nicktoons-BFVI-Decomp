@@ -27,11 +27,11 @@ ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iType, TINT a_iFlag
     m_vHalfSize = TVector4::VEC_ZERO;
     m_oMatrix = TMatrix44::IDENTITY;
     m_uiFlags80 = FLAG_UNK2 | FLAG_BOUNDS_DIRTY;
-    m_pUnk84 = TNULL;
+    m_pModelInstance = TNULL;
     m_pOwner = a_pOwner;
-    m_iUnk8C = a_iFlags;
+    m_iGroups = a_iFlags;
     m_iType = a_iType;
-    m_fUnk94 = -1.0f;
+    m_fRadius = -1.0f;
 }
 
 ACollisionObject::~ACollisionObject()
@@ -44,8 +44,8 @@ TBOOL ACollisionObject::CollideSweptAABB(const TVector4 &a_rcCenter, const TVect
 {
     static TFLOAT s_fStraight = 1.0f - g_fEpsilon;
 
-    if (m_pUnk84 != TNULL) {
-        return m_pUnk84->CollideSweptAABB(a_rcCenter, a_rcHalfSize, a_rcDirection, a_rfDistance, a_rvNormal, a_fMaxStep, a_rfStep, a_uiMask,
+    if (m_pModelInstance != TNULL) {
+        return m_pModelInstance->CollideSweptAABB(a_rcCenter, a_rcHalfSize, a_rcDirection, a_rfDistance, a_rvNormal, a_fMaxStep, a_rfStep, a_uiMask,
                                      a_pFunctor);
     }
     if (IsOriented() && (TMath::Abs(m_oMatrix.m_f11) < s_fStraight || TMath::Abs(m_oMatrix.m_f22) < s_fStraight ||
@@ -93,8 +93,8 @@ TBOOL ACollisionObject::CollideSweptAABB(const TVector4 &a_rcCenter, const TVect
 TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
 {
     TBOOL bResult;
-    if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_iUnk);
+    if (m_pModelInstance != TNULL) {
+        bResult = m_pModelInstance->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_iUnk);
     } else if (!IsOriented()) {
         bResult = TMath::RayVsAABB(a_rcOrigin, a_rcDirection, m_vCenter, m_vHalfSize, a_rfDistance);
     } else {
@@ -107,8 +107,8 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a
                                 ACollisionRayHits *a_pHits, TINT a_iUnk)
 {
     TBOOL bResult;
-    if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_pHits, a_iUnk);
+    if (m_pModelInstance != TNULL) {
+        bResult = m_pModelInstance->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_pHits, a_iUnk);
         if (bResult && (m_iType == 1 || m_iType == 2))
             a_pHits->Back().m_pOwner = m_pOwner;
     } else if (IsOriented()) {
@@ -229,8 +229,8 @@ TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rcCenter, TFLOAT a_
                                 TVector4 *a_pvNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, ACollisionFunctor *a_pFunctor, TUINT a_uiMask)
 {
     TBOOL bResult;
-    if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->CollideSweptSphere(a_rcCenter, a_fRadius, a_rcDirection, *a_pfDistance, *a_pvNormal, a_fMaxStep, *a_pfStep, a_uiMask,
+    if (m_pModelInstance != TNULL) {
+        bResult = m_pModelInstance->CollideSweptSphere(a_rcCenter, a_fRadius, a_rcDirection, *a_pfDistance, *a_pvNormal, a_fMaxStep, *a_pfStep, a_uiMask,
                                         a_pFunctor);
     } else if (!IsOriented()) {
         bResult = SweptSphereVsAABB(a_rcCenter, a_fRadius, a_rcDirection, a_pfDistance, a_pvNormal, m_vCenter, m_vHalfSize);
@@ -275,8 +275,8 @@ TBOOL ACollisionObject::SphereIntersectsAABB(const TVector4 &a_rSphere, const TV
 
 TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rcSphere, TFLOAT &a_rfDepth, TVector4 &a_rvNormal, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
-    if (m_pUnk84 != TNULL)
-        return m_pUnk84->CollideSphere(a_rcSphere, a_rfDepth, a_rvNormal, a_uiMask, a_pFunctor);
+    if (m_pModelInstance != TNULL)
+        return m_pModelInstance->CollideSphere(a_rcSphere, a_rfDepth, a_rvNormal, a_uiMask, a_pFunctor);
     if (IsOriented()) {
         TVector4 vSphere = a_rcSphere;
         vSphere -= m_vCenter;
@@ -288,8 +288,8 @@ TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rcSphere, TFLOAT &a_rfDe
 
 void ACollisionObject::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits, TINT a_iUnk)
 {
-    if (m_pUnk84 != TNULL) {
-        m_pUnk84->CollideBox(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
+    if (m_pModelInstance != TNULL) {
+        m_pModelInstance->CollideBox(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
     } else if (TCollision::AABBvsAABB(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize)) {
         ACollisionHits::Item *pItem = &a_pHits->m_aItems[a_pHits->m_iCount++];
         pItem->m_uiType = ACollisionHits::TYPE_Box;
@@ -301,8 +301,8 @@ void ACollisionObject::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_
 TBOOL ACollisionObject::CollideAABB(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUINT a_uiMask, ACollisionFunctor *a_pFunctor)
 {
     TBOOL bResult;
-    if (m_pUnk84 != TNULL) {
-        bResult = m_pUnk84->CollideAABB(a_rcCenter, a_rcHalfSize, a_uiMask, a_pFunctor);
+    if (m_pModelInstance != TNULL) {
+        bResult = m_pModelInstance->CollideAABB(a_rcCenter, a_rcHalfSize, a_uiMask, a_pFunctor);
     } else if (!IsOriented()) {
         bResult = TCollision::AABBvsAABB(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize);
     } else {
@@ -589,12 +589,12 @@ if (fMax < fBoxMin) {
 void ACollisionObject::UseOwnerRadius()
 {
     m_uiFlags80 &= ~FLAG_UNK2;
-    m_fUnk94 = *(TFLOAT *)((TUINT8 *)m_pOwner + 0x68);
+    m_fRadius = *(TFLOAT *)((TUINT8 *)m_pOwner + 0x68);
 }
 
 void ACollisionObject::SetRadius(TFLOAT a_fValue)
 {
-    m_fUnk94 = a_fValue;
+    m_fRadius = a_fValue;
     m_uiFlags80 &= ~FLAG_UNK2;
 }
 

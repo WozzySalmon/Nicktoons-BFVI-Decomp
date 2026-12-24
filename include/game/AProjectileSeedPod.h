@@ -17,7 +17,7 @@ public:
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TFLOAT m_fUnk2E0; // 0x2E0: the radius of the burst
+    TFLOAT m_fBurstRadius; // 0x2E0: the radius of the burst
 };
 
 #endif

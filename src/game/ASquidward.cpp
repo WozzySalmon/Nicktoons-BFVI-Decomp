@@ -41,7 +41,7 @@ void ASquidward::Create()
 
 const TCHAR *ASquidward::GetModelName()
 {
-    return ((ASquidwardData *)m_pUnk78->m_pUnk14)->m_szModelName;
+    return ((ASquidwardData *)m_pTypeData->m_pUnk14)->m_szModelName;
 }
 
 TFLOAT ASquidward::UnkStripped() { return -1.0f; }

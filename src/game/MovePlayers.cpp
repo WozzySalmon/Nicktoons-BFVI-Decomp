@@ -10,8 +10,8 @@ void MovePlayersTo(const TVector4 &a_rcPosition)
 {
     APlayerEntity *apPlayers[4];
     lbl_8013558C->GetCharacters(apPlayers);
-    for (TINT i = 0; i < lbl_8013558C->m_oUnk24.Size(); i++) {
-        if (apPlayers[i]->IsClimbState(apPlayers[i]->m_iUnk0C))
+    for (TINT i = 0; i < lbl_8013558C->m_oCharacters.Size(); i++) {
+        if (apPlayers[i]->IsClimbState(apPlayers[i]->m_iEntityState))
             apPlayers[i]->StopMoving();
         apPlayers[i]->Teleport(GetPlayerPlace(i, a_rcPosition));
     }
@@ -19,7 +19,7 @@ void MovePlayersTo(const TVector4 &a_rcPosition)
 
 void MovePlayersToEntity(ABaseEntity *a_pEntity)
 {
-    if (lbl_8013558C->GetPlayerAt(lbl_8013558C->m_iUnk50)->m_pPlayer && a_pEntity) {
+    if (lbl_8013558C->GetPlayerAt(lbl_8013558C->m_iMainPlayer)->m_pPlayer && a_pEntity) {
         TVector4 vPosition = a_pEntity->GetPosition();
         vPosition.y -= 0.5f;
         MovePlayersTo(vPosition);

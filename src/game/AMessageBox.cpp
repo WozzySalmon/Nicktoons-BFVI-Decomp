@@ -42,10 +42,10 @@ void AMessageBox::UnloadTRB()
 
 void AMessageBox::Init()
 {
-    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk04);
+    m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oDefaultText);
     m_oText.SetAnchors(7, 7);
-    m_oText.SetTransform(0.0f, -m_pData->m_fUnk04, 0.0f);
-    m_oText.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oText.SetTransform(0.0f, -m_pData->m_fBottomMargin, 0.0f);
+    m_oText.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk464, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
     m_oText.SetUnk50(9);
     m_oText.EnableSounds(TFALSE);
     m_oCost.SetUnk50(9);
@@ -62,7 +62,7 @@ void AMessageBox::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
     if (m_eState == STATE_FadeOut || m_eState == STATE_Hidden) {
         m_oCost.Show(a_iCount, a_iPickup, a_iTrophy);
         SetState(STATE_FadeIn);
-        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk890;
+        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fCostMessageTime;
     } else if (m_iNumCosts <= MAX_COSTS - 1) {
         Cost &rCost = m_aCosts[m_iNumCosts++];
         rCost.m_iCount = a_iCount;
@@ -108,7 +108,7 @@ void AMessageBox::Update(TFLOAT a_fDeltaTime)
         Cost &rCost = m_aCosts[--m_iNumCosts];
         m_oCost.Show(rCost.m_iCount, rCost.m_iPickup, rCost.m_iTrophy);
         SetState(STATE_FadeIn);
-        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk890;
+        m_fTime = AGUIManager::ms_pSingleton->m_pUnk58->m_fCostMessageTime;
     }
     m_oFade.Update(a_fDeltaTime);
     switch (m_eState) {
@@ -136,25 +136,25 @@ void AMessageBox::GetFade(TINT a_eState, AAnimatedValueSettings &a_rSettings)
 {
     switch (a_eState) {
     case STATE_FadeIn:
-        a_rSettings.m_iUnk0C = 1;
-        a_rSettings.m_iUnk18 = 0;
-        a_rSettings.m_fUnk00 = 1.0f;
-        a_rSettings.m_fUnk14 = m_pData->m_fFadeInTime;
-        a_rSettings.m_fUnk04 = 0.0f;
+        a_rSettings.m_iHasStopValue = 1;
+        a_rSettings.m_iMode = 0;
+        a_rSettings.m_fMax = 1.0f;
+        a_rSettings.m_fPeriod = m_pData->m_fFadeInTime;
+        a_rSettings.m_fMin = 0.0f;
         if (m_eState == STATE_FadeOut)
-            a_rSettings.m_fUnk10 = (m_oText.m_uiColour & 0xFF) * (1.0f / 255.0f);
+            a_rSettings.m_fStartValue = (m_oText.m_uiColour & 0xFF) * (1.0f / 255.0f);
         else
-            a_rSettings.m_fUnk10 = 0.0f;
-        a_rSettings.m_fUnk08 = 1.0f;
+            a_rSettings.m_fStartValue = 0.0f;
+        a_rSettings.m_fStopValue = 1.0f;
         break;
     case STATE_FadeOut:
-        a_rSettings.m_iUnk0C = 1;
-        a_rSettings.m_iUnk18 = 1;
-        a_rSettings.m_fUnk00 = 1.0f;
-        a_rSettings.m_fUnk14 = m_pData->m_fFadeOutTime;
-        a_rSettings.m_fUnk04 = 0.0f;
-        a_rSettings.m_fUnk10 = 1.0f;
-        a_rSettings.m_fUnk08 = 0.0f;
+        a_rSettings.m_iHasStopValue = 1;
+        a_rSettings.m_iMode = 1;
+        a_rSettings.m_fMax = 1.0f;
+        a_rSettings.m_fPeriod = m_pData->m_fFadeOutTime;
+        a_rSettings.m_fMin = 0.0f;
+        a_rSettings.m_fStartValue = 1.0f;
+        a_rSettings.m_fStopValue = 0.0f;
         break;
     }
 }
@@ -176,7 +176,7 @@ TFLOAT AMessageBox::GetTop()
 {
     TFLOAT fWidth, fHeight;
     m_oText.GetDimensions(fWidth, fHeight);
-    return m_pData->m_fUnk04 + fHeight;
+    return m_pData->m_fBottomMargin + fHeight;
 }
 
 TFLOAT AMessageBox::GetReadTime(const TWCHAR *a_wszText)

@@ -14,7 +14,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
 
-    TINT m_iUnk15CC; // 0x15CC: whether to call GoBack on leaving
+    TINT m_iGoBackOnLeave; // 0x15CC: whether to call GoBack on leaving
 };
 
 #endif

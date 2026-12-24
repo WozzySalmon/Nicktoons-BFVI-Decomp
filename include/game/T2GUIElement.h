@@ -88,7 +88,7 @@ public:
     TUINT32 m_uiColour;           // 0x44
     TUINT32 m_uiFlags;            // 0x48
     void (*m_fnOnRender)();       // 0x4C: called after the children are drawn
-    TINT m_iUnk50;                // 0x50: the groups it is in
+    TINT m_iGroups;                // 0x50: the groups it is in
 };
 
 // The groups of elements that are drawn now.
@@ -158,12 +158,12 @@ inline T2GUITransform &T2GUIElement::GetTransform()
 
 inline void T2GUIElement::SetUnk50(TINT a_iUnk)
 {
-    m_iUnk50 = a_iUnk;
+    m_iGroups = a_iUnk;
 }
 
 inline TBOOL T2GUIElement::IsVisible() const
 {
-    return (m_uiFlags & FLAG_VISIBLE) && (m_iUnk50 & lbl_80135764);
+    return (m_uiFlags & FLAG_VISIBLE) && (m_iGroups & lbl_80135764);
 }
 
 #endif

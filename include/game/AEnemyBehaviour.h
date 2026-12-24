@@ -142,7 +142,7 @@ public:
     AAISchedule *m_pSchedule;             // 0xD0
     AAINavigator *m_pNavigator;           // 0xD4
     ACharEntity *m_pLeader;               // 0xD8
-    ACharEntity *m_pUnkDC;                // 0xDC: of its squad
+    ACharEntity *m_pSquadMember;                // 0xDC: of its squad
     TINT m_iNumFollowers;                 // 0xE0
     TINT m_iSurroundResult;               // 0xE4: SURROUNDRESULT
     T2DList<AEnemyBehaviourTask> m_oTasks; // 0xE8: the latest first

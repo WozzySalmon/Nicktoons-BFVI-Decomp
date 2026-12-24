@@ -37,7 +37,7 @@ void APlayerDebugDisplay::Tick(TFLOAT a_fDeltaTime)
         if (pPlayer) {
             TFLOAT fMaxEnergy = pPlayer->GetMaxEnergy();
             // "Player %d: Health %d/%d : Power %.1f/%.0f"
-            m_aStrings[i].Format(TS16_LITERAL("\000P\000l\000a\000y\000e\000r\000 \000%\000d\000:\000 \000H\000e\000a\000l\000t\000h\000 \000%\000d\000/\000%\000d\000 \000:\000 \000P\000o\000w\000e\000r\000 \000%\000.\0001\000f\000/\000%\000.\0000\000f\000"), i + 1, pPlayer->m_iUnk18, iMaxHealth, pPlayer->m_fUnk1C,
+            m_aStrings[i].Format(TS16_LITERAL("\000P\000l\000a\000y\000e\000r\000 \000%\000d\000:\000 \000H\000e\000a\000l\000t\000h\000 \000%\000d\000/\000%\000d\000 \000:\000 \000P\000o\000w\000e\000r\000 \000%\000.\0001\000f\000/\000%\000.\0000\000f\000"), i + 1, pPlayer->m_iHealth, iMaxHealth, pPlayer->m_fEnergy,
                                  fMaxEnergy);
             m_aTexts[i].SetText(m_aStrings[i].GetBuffer());
             m_aTexts[i].SetWidth(lbl_80135214->GetTextWidth(m_aStrings[i].GetBuffer(), 1.0f));

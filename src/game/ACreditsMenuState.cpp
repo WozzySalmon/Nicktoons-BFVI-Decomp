@@ -101,8 +101,8 @@ ACreditsMenuState::~ACreditsMenuState() {}
 void ACreditsMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    m_oUnk290.Dismiss();
-    m_oUnk2C.RemoveSelf();
+    m_oPrompts.Dismiss();
+    m_oMenu.RemoveSelf();
     lbl_80135098->SetContext(6);
 }
 
@@ -128,7 +128,7 @@ void ACreditsMenuState::OnInsertion()
     PlayMenuMusic();
     ABaseMenuState::OnInsertion();
     lbl_80135098->SetContext(6);
-    m_oUnk2C.RemoveSelf();
+    m_oMenu.RemoveSelf();
 }
 
 void ACreditsMenuState::OnRemoval()
@@ -139,7 +139,7 @@ void ACreditsMenuState::OnRemoval()
         AGameEventManager *pLevels = lbl_801352C8;
         pLevels->SetLevelDone(TString8("A3L3"));
         pLevels->SaveLevel(12, TNULL, 0, 1);
-        pLevels->SaveLevel(12, g_oTheApp.m_pUnk2C, 0, 1);
+        pLevels->SaveLevel(12, g_oTheApp.m_pCurrentGame, 0, 1);
     }
     GoBack();
     ABaseMenuState::OnRemoval();

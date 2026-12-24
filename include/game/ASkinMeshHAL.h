@@ -37,8 +37,8 @@ public:
     const TCHAR *m_szMaterial;  // 0x14
     ASkinMeshBoneTable *m_pBones; // 0x18
     TUINT8 m_uiUnk1C;           // 0x1C
-    TUINT8 m_uiUnk1D;           // 0x1D: 0x80 when it has colours instead of normals
-    TUINT8 m_uiUnk1E;           // 0x1E: 0x80 when they have alpha
+    TUINT8 m_uiHasColours;           // 0x1D: 0x80 when it has colours instead of normals
+    TUINT8 m_uiHasAlpha;           // 0x1E: 0x80 when they have alpha
     TUINT8 m_uiUnk1F;           // 0x1F
 };
 

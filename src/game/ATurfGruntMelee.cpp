@@ -54,7 +54,7 @@ void ATurfGruntMelee::OnEnterState(TINT a_iState)
 
 void ATurfGruntMelee::InitIdleState()
 {
-    if (m_iUnk0C < 0 || (m_iUnk0C > STATE_Fidget && m_iUnk0C != STATE_Fidget2)) {
+    if (m_iEntityState < 0 || (m_iEntityState > STATE_Fidget && m_iEntityState != STATE_Fidget2)) {
         m_fUnk174 = 1.0f;
         AEnemy::InitIdleState();
     }
@@ -62,7 +62,7 @@ void ATurfGruntMelee::InitIdleState()
 
 TBOOL ATurfGruntMelee::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk0C == STATE_Idle) {
+    if (m_iEntityState == STATE_Idle) {
         m_fUnk174 -= a_fDeltaTime;
         if (m_fUnk174 <= 0.0f) {
             TINT iState;
@@ -83,11 +83,11 @@ void ATurfGruntMelee::InitAttackState() { SetState(STATE_AttackStart); }
 
 TBOOL ATurfGruntMelee::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_AttackStart:
     case STATE_Attack:
         if (HasStateTimedOut())
-            SetState(m_iUnk0C + 1);
+            SetState(m_iEntityState + 1);
         return TFALSE;
     default:
         return HasStateTimedOut();

@@ -61,7 +61,7 @@ void ADamnBirdEgg::SetState(TINT a_eState)
         m_pModel->SetVisible(TFALSE);
         break;
     case STATE_Shake: {
-        m_vStart = m_pBird->m_pUnk178->GetPosition();
+        m_vStart = m_pBird->m_pSpawner->GetPosition();
         TVector4 vTarget = m_pBird->GetPosition();
         vTarget.y -= 1.75f;
         m_vVelocity = vTarget - m_vStart;

@@ -47,7 +47,7 @@ void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         SetAlpha(1.0f);
         GetPathfinding()->m_iCollisionFlags = 4;
         m_iUnk60 = 0x10;
-        GetCollisionObject()->m_iUnk8C = ~0x2B0;
+        GetCollisionObject()->m_iGroups = ~0x2B0;
     }
 }
 
@@ -88,7 +88,7 @@ void AWildBoar::Tick(TFLOAT a_fDeltaTime)
     AEnemy::Tick(a_fDeltaTime);
     if (m_fHitTimer > 0.0f)
         m_fHitTimer -= a_fDeltaTime;
-    if ((GetFlags() & 0xE00) != 0x800 && m_iUnk0C != STATE_Appear) {
+    if ((GetFlags() & 0xE00) != 0x800 && m_iEntityState != STATE_Appear) {
         if (m_fHiddenTime < GetData()->m_fMaxHiddenTime)
             m_fHiddenTime += a_fDeltaTime;
         else
@@ -96,7 +96,7 @@ void AWildBoar::Tick(TFLOAT a_fDeltaTime)
         return;
     }
     m_fHiddenTime = 0.0f;
-    if (m_iUnk0C == STATE_Run) {
+    if (m_iEntityState == STATE_Run) {
         CheckMeleeCollision(0.0f, 6, 29, GetData()->m_fHitMinDot, GetData()->m_fHitRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iDamage, GetData()->m_iRecoil);
         if (IsAtLastPathPoint()) {
@@ -166,7 +166,7 @@ ABaseEntity *AWildBoar::GetClosestPlayer()
     TFLOAT fClosest = GetVisualRange() * GetVisualRange();
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < 4; i++) {
-        if (apPlayers[i] && apPlayers[i]->m_iUnk120) {
+        if (apPlayers[i] && apPlayers[i]->m_bHuman) {
             TFLOAT fDistance = TVector4::DistanceSqXZ(apPlayers[i]->GetPosition(), GetPosition());
             if (fDistance < fClosest) {
                 pClosest = apPlayers[i];

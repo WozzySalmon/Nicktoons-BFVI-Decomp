@@ -47,10 +47,10 @@ void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
         else
             TStringManager::String16Format(m_awTime, 10, TS16_LITERAL("\000%\000d\000:\000%\000d\000"), iMinutes, iSeconds);
         m_oTime.ShowText(m_awTime, TTRUE);
-        SetElementScale(&m_oTime, pData->m_fUnk840);
+        SetElementScale(&m_oTime, pData->m_fTrophyTimeScale);
         TFLOAT fWidth, fHeight;
         m_oTime.GetDimensions(fWidth, fHeight);
-        m_oTimeArea.SetDimensions(fWidth * pData->m_fUnk840, fHeight * pData->m_fUnk840);
+        m_oTimeArea.SetDimensions(fWidth * pData->m_fTrophyTimeScale, fHeight * pData->m_fTrophyTimeScale);
         m_oTimeArea.AddChildTail(&m_oTime);
         SetDimensions(0.0f, 0.0f);
         AddRight(&m_oText);
@@ -70,8 +70,8 @@ void ABonusLevelBestTime::AddRight(T2GUIElement *a_pElement)
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
     a_pElement->GetDimensions(fElementWidth, fElementHeight);
-    SetDimensions(fWidth + fElementWidth + pData->m_fUnk838, pData->m_fUnk83C);
-    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fUnk838, 0.0f);
+    SetDimensions(fWidth + fElementWidth + pData->m_fTrophyTextGap, pData->m_fTrophyTextHeight);
+    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fTrophyTextGap, 0.0f);
     AddChildTail(a_pElement);
 }
 
@@ -127,8 +127,8 @@ void ABonusLevelPlaces::AddRight(T2GUIElement *a_pElement)
     GetDimensions(fWidth, fHeight);
     TFLOAT fElementWidth, fElementHeight;
     a_pElement->GetDimensions(fElementWidth, fElementHeight);
-    SetDimensions(fWidth + fElementWidth + pData->m_fUnk838, pData->m_fUnk83C);
-    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fUnk838, 0.0f);
+    SetDimensions(fWidth + fElementWidth + pData->m_fTrophyTextGap, pData->m_fTrophyTextHeight);
+    a_pElement->m_oTransform.SetTranslation(fWidth + pData->m_fTrophyTextGap, 0.0f);
     AddChildTail(a_pElement);
 }
 
@@ -186,10 +186,10 @@ void ATrophyBonusLevels::Init()
     m_oTime.SetAnchors(1, 1);
     m_oPlaces.SetAnchors(1, 1);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    m_oTime.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
-    m_oPlaces.m_oTransform.SetTranslation(pData->m_vUnk82C.x, pData->m_vUnk82C.y);
-    SetElementScale(&m_oTime, pData->m_fUnk844);
-    SetElementScale(&m_oPlaces, pData->m_fUnk844);
+    m_oTime.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
+    m_oPlaces.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
+    SetElementScale(&m_oTime, pData->m_fTrophyTextScale);
+    SetElementScale(&m_oPlaces, pData->m_fTrophyTextScale);
 }
 
 TBOOL ATrophyBonusLevels::IsOpen(TINT a_iTrophy)
@@ -285,13 +285,13 @@ void ATrophyBonusLevels::PlayMoveSound()
 
 TFLOAT ATrophyBonusLevels::GetAngle(TINT a_iTrophy)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aBonusTrophies;
     return pPlaces[a_iTrophy].m_fAngle;
 }
 
 void ATrophyBonusLevels::GetPosition(TINT a_iTrophy, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aUnk784;
+    const AGUIManagerData::ATrophyPlace *pPlaces = AGUIManager::ms_pSingleton->m_pUnk58->m_aBonusTrophies;
     a_rfX = pPlaces[a_iTrophy].m_vPosition.x;
     a_rfY = pPlaces[a_iTrophy].m_vPosition.y;
 }

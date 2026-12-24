@@ -146,10 +146,10 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
             TResetMonitor::GetSingleton()->ExitOnReset(1);
         } while (IsLevelSoundLoading() == 1);
         SetMasterVolume(0xff);
-        AGameSettings &rObj = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-        SetMusicVolume(rObj.m_fUnk8);
-        SetEffectsVolume(rObj.m_fUnk0);
-        SetSpeechVolume(rObj.m_fUnk4);
+        AGameSettings &rObj = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
+        SetMusicVolume(rObj.m_fMusicVolume);
+        SetEffectsVolume(rObj.m_fEffectsVolume);
+        SetSpeechVolume(rObj.m_fSpeechVolume);
         SetSpeakerMode(rObj.GetSpeakerMode());
         fn_7F00FF48();
         lbl_801350A8->OnCreate();
@@ -193,7 +193,7 @@ void AAppInitState::OnRemoval()
     else
         AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AFrontEndMovieState());
 
-    ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(g_oTheApp.m_pUnk28, 1);
+    ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(g_oTheApp.m_pSaveFile, 1);
     pState->Unk27();
     AGameStateController::ms_pSingleton->PushState(pState);
 

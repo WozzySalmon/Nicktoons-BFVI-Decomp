@@ -76,16 +76,16 @@ public:
 
     AInputDeviceHandle m_oController; // 0x8
     APlayerEntity *m_pPlayer;             // 0x10: its character
-    TINT m_iUnk14;                        // 0x14: the number of the character, or -1
-    TINT m_iUnk18;                        // 0x18: the health
-    TFLOAT m_fUnk1C;                      // 0x1C: the energy
-    TINT m_iUnk20;                        // 0x20
+    TINT m_iCharacter;                        // 0x14: the number of the character, or -1
+    TINT m_iHealth;                        // 0x18: the health
+    TFLOAT m_fEnergy;                      // 0x1C: the energy
+    TINT m_iNumKills;                        // 0x20
     TUINT8 m_aUnk24[0x0C];
-    AFollowPositions m_oUnk30;                // 0x30: the places of its followers
+    AFollowPositions m_oFollowPositions;                // 0x30: the places of its followers
     ALocationIcon *m_pIcon;                // 0xB0: shows where it is
     TUINT8 m_aUnkB4[0x0C];
-    APlayerTrail m_oUnkC0;                // 0xC0: which way it moves
-    TINT m_iUnk100;                       // 0x100: 1 while it can't lose health
+    APlayerTrail m_oTrail;                // 0xC0: which way it moves
+    TINT m_iInvulnerable;                       // 0x100: 1 while it can't lose health
     TFLOAT m_fSpeedTime;                  // 0x104
     TFLOAT m_fSpeedFadeTime;              // 0x108: it wears off from here on
     TFLOAT m_fSpeedFactor;                // 0x10C
@@ -93,8 +93,8 @@ public:
     TFLOAT m_fDamageFactor;               // 0x114
     TFLOAT m_fInvulnerableTime;           // 0x118
     TFLOAT m_fUnlimitedEnergyTime;        // 0x11C
-    TINT m_iUnk120;                       // 0x120: the action of the special attack
-    TINT m_iUnk124;                       // 0x124: and of the attack
+    TINT m_iSpecialAction;                       // 0x120: the action of the special attack
+    TINT m_iAttackAction;                       // 0x124: and of the attack
     TBOOL m_bExtraAmmoSlot;               // 0x128: the cheat, as it was last
     TUINT8 m_aUnk12C[4];
 };

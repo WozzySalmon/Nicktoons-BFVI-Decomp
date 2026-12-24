@@ -160,11 +160,11 @@ void CreateHealthText()
     s_pText->SetAnchors(7, 7);
 
     AAnimatedValueSettings oStyle;
-    oStyle.m_fUnk00 = 1.0f;
-    oStyle.m_fUnk04 = 0.0f;
-    oStyle.m_fUnk10 = 1.0f;
-    oStyle.m_fUnk14 = 1.0f;
-    oStyle.m_iUnk18 = 3;
+    oStyle.m_fMax = 1.0f;
+    oStyle.m_fMin = 0.0f;
+    oStyle.m_fStartValue = 1.0f;
+    oStyle.m_fPeriod = 1.0f;
+    oStyle.m_iMode = 3;
 
     s_pText->SetColour(0xff);
     s_pText->StartFade(oStyle, s_pText);

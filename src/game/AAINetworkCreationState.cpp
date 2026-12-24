@@ -126,7 +126,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new Button(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk148);
+        m_apButtons[i] = new Button(&AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oEditorButtonText);
         m_apButtons[i]->SetEnabled(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((Button::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
@@ -157,7 +157,7 @@ void AAINetworkCreationState::DestroyButtons()
 void AAINetworkCreationState::OnInsertion()
 {
     CreateButtons();
-    m_iOldCameraIndex = lbl_80135134->m_iUnk04;
+    m_iOldCameraIndex = lbl_80135134->m_iCurrentCamera;
     TMatrix44 mCamera = lbl_80135134->GetCurrentCamera()->GetMatrix();
     lbl_80135134->SetCurrentCamera(2);
     lbl_80135134->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);

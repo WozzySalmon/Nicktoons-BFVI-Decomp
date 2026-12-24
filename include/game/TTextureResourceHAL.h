@@ -41,8 +41,8 @@ public:
         return TFALSE;
     }
     bool IsUnk40() const { return (m_uiFlags & 0x40) != 0; }
-    TINT GetGXFormat() const { return m_iUnk70; }
-    TINT GetGXTlutFormat() const { return m_iUnk74; }
+    TINT GetGXFormat() const { return m_iFormat; }
+    TINT GetGXTlutFormat() const { return m_iPaletteFormat; }
 
     TUINT8 m_aObj00[0x20]; // 0x0
     TUINT8 m_aObj20[0x20]; // 0x20
@@ -54,8 +54,8 @@ public:
     void *m_pUnk64;        // 0x64
     void *m_pUnk68;        // 0x68
     TUINT16 m_uiUnk6C;     // 0x6C
-    TUINT32 m_iUnk70;      // 0x70: the GX format
-    TUINT32 m_iUnk74;      // 0x74: the format of its palette
+    TUINT32 m_iFormat;      // 0x70: the GX format
+    TUINT32 m_iPaletteFormat;      // 0x74: the format of its palette
     TUINT32 m_uiUnk78;     // 0x78
     TUINT32 m_uiUnk7C;     // 0x7C
     TUINT32 m_uiUnk80;     // 0x80

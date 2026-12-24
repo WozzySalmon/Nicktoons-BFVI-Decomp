@@ -41,7 +41,7 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         StartNewGame();
         FreeSaveFile();
-        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
+        AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pSaveFile);
         pSave->StartNewGameSave();
         AGameStateController::ms_pSingleton->PushState(pSave);
         break;
@@ -55,15 +55,15 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 // Starts a new game in the first slot.
 void ACreateSaveGameMenuState::StartNewGame()
 {
-    ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(0);
-    rSlot.m_oUnk4.Reset();
-    rSlot.m_iUnk0 = 1;
-    lbl_801352C8->SaveLevel(0, &rSlot.m_oUnk4, 1, 0);
+    ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(0);
+    rSlot.m_oGame.Reset();
+    rSlot.m_iUsed = 1;
+    lbl_801352C8->SaveLevel(0, &rSlot.m_oGame, 1, 0);
     // The file in memory becomes this one, but keeps its settings.
-    AGameSettings oSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-    g_oTheApp.m_pUnk28->CopyFrom(m_pFile);
-    g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420 = oSettings;
-    TUtil::MemCopy(g_oTheApp.m_pUnk2C, &rSlot.m_oUnk4, sizeof(ASavedGame));
+    AGameSettings oSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
+    g_oTheApp.m_pSaveFile->CopyFrom(m_pFile);
+    g_oTheApp.m_pSaveFile->m_pData->m_oSettings = oSettings;
+    TUtil::MemCopy(g_oTheApp.m_pCurrentGame, &rSlot.m_oGame, sizeof(ASavedGame));
     g_oTheApp.SetSlot(0);
 }
 
@@ -76,8 +76,8 @@ void ACreateSaveGameMenuState::FreeSaveFile()
 void ACreateSaveGameMenuState::OnInsertion()
 {
     m_iState = 1;
-    m_oUnk2C.Hide();
-    m_oUnk290.Hide();
+    m_oMenu.Hide();
+    m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -98,8 +98,8 @@ void ACreateSaveGameMenuState::OnRemoval()
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         break;
     }
-    m_oUnk2C.Show();
-    m_oUnk290.Show();
+    m_oMenu.Show();
+    m_oPrompts.Show();
     ABaseMenuState::OnRemoval();
 }
 

@@ -24,12 +24,12 @@ void AGUIColourAnimation::Start(T2GUIElement *a_pElement, TUINT32 a_uiFrom, TUIN
 void AGUIColourAnimation::SetColours(TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_fTime)
 {
     AAnimatedValueSettings oSettings;
-    oSettings.m_fUnk00 = GetColourDistance(a_uiFrom, a_uiTo);
-    oSettings.m_iUnk0C = 0;
-    oSettings.m_fUnk04 = 0.0f;
-    oSettings.m_fUnk10 = 0.0f;
-    oSettings.m_fUnk14 = a_fTime;
-    oSettings.m_iUnk18 = 2;
+    oSettings.m_fMax = GetColourDistance(a_uiFrom, a_uiTo);
+    oSettings.m_iHasStopValue = 0;
+    oSettings.m_fMin = 0.0f;
+    oSettings.m_fStartValue = 0.0f;
+    oSettings.m_fPeriod = a_fTime;
+    oSettings.m_iMode = 2;
     m_oValue.SetSettings(oSettings);
     m_uiFrom = a_uiFrom;
     m_uiTo = a_uiTo;

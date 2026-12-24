@@ -23,7 +23,7 @@ public:
     // Where the prompts are.
     struct Data {
         TUINT8 m_aUnk00[0x8];
-        TFLOAT m_fUnk08; // 0x8: how far they are from the bottom of the screen
+        TFLOAT m_fBottomMargin; // 0x8: how far they are from the bottom of the screen
     };
 
     enum {

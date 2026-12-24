@@ -43,7 +43,7 @@ AFXBreakpointComponent::~AFXBreakpointComponent()
 
 void AFXBreakpointComponent::Initialize(const TCHAR *a_szModelName)
 {
-    m_pTRB = AEntityData::ms_pSingleton->GetFXBreakpointData(m_pOwner->m_pUnk78->m_strName.GetBuffer());
+    m_pTRB = AEntityData::ms_pSingleton->GetFXBreakpointData(m_pOwner->m_pTypeData->m_strName.GetBuffer());
     for (const TCHAR *pSlash = TStringManager::String8FindChar(a_szModelName, '/'); pSlash; pSlash = TStringManager::String8FindChar(a_szModelName, '/'))
         a_szModelName = pSlash + 1;
     TCHAR szName[64];

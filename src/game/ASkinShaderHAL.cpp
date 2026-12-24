@@ -128,9 +128,9 @@ ASkinMaterialHAL::ASkinMaterialHAL()
         m_abUnk75[i] = 0;
         m_aUnk54[i] = 0.0f;
         m_aUnk64[i] = 0.0f;
-        m_aiUnk80[i] = 1;
+        m_aiStageModes[i] = 1;
     }
-    m_aiUnk80[0] = 0;
+    m_aiStageModes[0] = 0;
 }
 
 TBOOL ASkinMaterialHAL::Create(TINT a_eBlendMode)
@@ -251,7 +251,7 @@ void ASkinMaterialHAL::PreRender()
             fn_8003DFD8(iStage, 0, 0);
             fn_8003E170(iStage, i, i, 4);
 
-            switch (m_aiUnk80[i]) {
+            switch (m_aiStageModes[i]) {
             case 0:
                 if (bTwoMaps == TTRUE) {
                     fn_8003DFD8(iStage, 0, 1);
@@ -417,8 +417,8 @@ TBOOL ASkinMeshHAL::Render()
     pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
-    pPacket->SetAlpha(pContext->m_fUnk3B0);
-    pPacket->SetUnk7D(pContext->m_fUnk3B8);
+    pPacket->SetAlpha(pContext->m_fAlphaBlend);
+    pPacket->SetUnk7D(pContext->m_fShadeCoefficient);
     s_oSkinMatrix = pContext->m_oWorldViewMatrix;
     return TTRUE;
 }
@@ -466,17 +466,17 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         fn_8003E0A0(6, pMaterial->m_uiAlphaReference, 1, 0, 0);
     }
 
-    if (pData->m_uiUnk1D & 0x80) {
+    if (pData->m_uiHasColours & 0x80) {
         TINT iColours = 0;
         fn_8003C930(1);
         fn_8003C96C(0, 0, 1, 1, 0, 2, 2);
         fn_8003C96C(2, 0, 1, 1, 0, 2, 2);
         fn_8003A55C();
         fn_80039CD4(0, 1);
-        fn_80039CD4(9, pData->m_uiUnk1D & 0x7F);
-        fn_80039CD4(11, pData->m_uiUnk1E & 0x7F);
+        fn_80039CD4(9, pData->m_uiHasColours & 0x7F);
+        fn_80039CD4(11, pData->m_uiHasAlpha & 0x7F);
         fn_80039CD4(13, pData->m_uiUnk1F);
-        if (pData->m_uiUnk1E & 0x80)
+        if (pData->m_uiHasAlpha & 0x80)
             iColours = 3;
         fn_8003A594(0, 9, 1, 3, pData->m_uiUnk1C);
         fn_8003A594(0, 11, 0, iColours, 0);
@@ -491,8 +491,8 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         fn_8003C96C(2, 1, 0, 0, 0, 2, 2);
         fn_8003A55C();
         fn_80039CD4(0, 1);
-        fn_80039CD4(9, pData->m_uiUnk1D & 0x7F);
-        fn_80039CD4(10, pData->m_uiUnk1E & 0x7F);
+        fn_80039CD4(9, pData->m_uiHasColours & 0x7F);
+        fn_80039CD4(10, pData->m_uiHasAlpha & 0x7F);
         fn_80039CD4(13, pData->m_uiUnk1F);
         fn_8003A594(0, 9, 1, 3, pData->m_uiUnk1C);
         fn_8003A594(0, 10, 0, 1, 6);

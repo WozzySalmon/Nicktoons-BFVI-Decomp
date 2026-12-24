@@ -583,9 +583,9 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
                 if (bTurned || bMoved) {
                     TMatrix44::TransformVectorBatched(&pItem->m_vHalfSize, rMatrix, pItem->m_apVertices, 3);
                     TMatrix44::Unk7F16D3AC(pItem->m_vCenter, rMatrix, pItem->m_vCenter);
-                    pItem->m_uiUnk4C = 0;
+                    pItem->m_uiInWorld = 0;
                 } else {
-                    pItem->m_uiUnk4C = 1;
+                    pItem->m_uiInWorld = 1;
                 }
                 pItem++;
                 iNumHits++;

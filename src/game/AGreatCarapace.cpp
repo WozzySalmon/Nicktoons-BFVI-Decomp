@@ -71,7 +71,7 @@ inline void AGreatCarapace::Bind(APlayerEntity *a_pPlayer)
 AGreatCarapace::AGreatCarapace()
     : m_iPosition(POSITION_Close), m_bActive(TFALSE), m_iNumBreaks(0), m_iPartHits(0), m_iNumAttacks(0), m_iPlayer(-1),
       m_iAttackPosition(-1), m_bHasHit(TFALSE), m_pCollision(TNULL), m_pHead(TNULL), m_pCarapace(TNULL), m_pLeftShoulder(TNULL),
-      m_pRightShoulder(TNULL), m_bUnk1B4(TFALSE), m_iFlinches(0), m_fFlinchTime(0.0f), m_iNextState(-1), m_fSandTime(0.0f),
+      m_pRightShoulder(TNULL), m_bEvent6Done(TFALSE), m_iFlinches(0), m_fFlinchTime(0.0f), m_iNextState(-1), m_fSandTime(0.0f),
       m_oBindMessage(0x15, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
       m_oReleaseMessage(0x16, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
       m_cvShowRanges("carapace_show_ranges", false), m_cvShowSandBlast("carapace_show_sandblast", false)
@@ -97,7 +97,7 @@ AGreatCarapace::AGreatCarapace()
 AGreatCarapace::~AGreatCarapace()
 {
     if (m_pCollision) {
-        delete m_pCollision->m_pUnk84;
+        delete m_pCollision->m_pModelInstance;
         delete m_pCollision;
     }
 }
@@ -150,12 +150,12 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
         if (pMeshes) {
             ACollisionModelInstance *pMesh = new ACollisionModelInstance();
             pMesh->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
-            m_pCollision->m_pUnk84 = pMesh;
+            m_pCollision->m_pModelInstance = pMesh;
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());
         }
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-        m_pCollision->m_iUnk8C = -0xB1;
+        m_pCollision->m_iGroups = -0xB1;
     }
     SetState(STATE_Idle);
 }
@@ -612,7 +612,7 @@ void AGreatCarapace::ChooseAttack()
 {
     TINT iClosest = 0;
     TFLOAT fClosest = 3.4028235e+38f;
-    if (m_iPlayer == -1 || (m_iPlayer == 1 && APlayerManager::ms_pSingleton->m_oUnk04.Size() != 2))
+    if (m_iPlayer == -1 || (m_iPlayer == 1 && APlayerManager::ms_pSingleton->m_oPlayers.Size() != 2))
         m_iPlayer = 0;
     APlayer *pEntry = APlayerManager::ms_pSingleton->GetPlayerAt(m_iPlayer);
     if (pEntry) {
@@ -736,11 +736,11 @@ void AGreatCarapace::OnHeadHit(ABaseEntity *a_pCatapult)
     if (m_iFlinches >= m_iMaxFlinches) {
         m_iNextState = -1;
         if (m_iPosition == POSITION_Far) {
-            if (!m_bUnk1B4 && m_iNumBreaks != 3) {
+            if (!m_bEvent6Done && m_iNumBreaks != 3) {
                 SetPosition(m_avPositions[POSITION_Far]);
                 SetState(STATE_Idle);
                 AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L5-006"), 0);
-                m_bUnk1B4 = TTRUE;
+                m_bEvent6Done = TTRUE;
             } else if (m_iNumBreaks == 3) {
                 SetState(STATE_Death);
             } else {
@@ -778,7 +778,7 @@ void AGreatCarapace::SetBBox(TVector4 a_vHalfSize)
     ABaseEntity::SetBBox(a_vHalfSize);
     m_fUnk68 = a_vHalfSize.Magnitude();
     m_pCollision->SetHalfSize(a_vHalfSize);
-    m_pCollision->m_iUnk8C = -0xB1;
+    m_pCollision->m_iGroups = -0xB1;
 }
 
 void AGreatCarapace::SetPosition(const TVector4 &a_rcPosition)
@@ -805,7 +805,7 @@ void AGreatCarapace::Reset()
     m_iPartHits = 0;
     m_iNumAttacks = 0;
     m_bHasHit = TFALSE;
-    m_bUnk1B4 = TFALSE;
+    m_bEvent6Done = TFALSE;
     m_iPlayer = -1;
     m_iAttackPosition = -1;
     m_pCarapace->Reset();
@@ -917,15 +917,15 @@ void AGreatCarapace::HitSandBlast()
         if (this == pEntity || !(pEntity->GetFlags() & 0x10))
             continue;
         TINT iNumMeshes;
-        if (pEntity->GetCollisionObject()->m_pUnk84)
-            iNumMeshes = pEntity->GetCollisionObject()->m_pUnk84->m_pMeshes->Size();
+        if (pEntity->GetCollisionObject()->m_pModelInstance)
+            iNumMeshes = pEntity->GetCollisionObject()->m_pModelInstance->m_pMeshes->Size();
         else
             iNumMeshes = 1;
         for (TINT j = 0; j < iNumMeshes; j++) {
             TVector4 vCenter;
             TVector4 vHalfSize;
-            if (pEntity->GetCollisionObject()->m_pUnk84) {
-                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
+            if (pEntity->GetCollisionObject()->m_pModelInstance) {
+                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pModelInstance;
                 vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldHalfSize(pMeshes);
                 vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldCenter(pMeshes);
                 vCenter.y += vHalfSize.y;

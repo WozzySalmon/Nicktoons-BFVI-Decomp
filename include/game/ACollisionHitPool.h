@@ -20,7 +20,7 @@ struct ACollisionHits {
         TVector4 m_vCorner2;  // 0x20: the others
         TVector4 m_vCorner3;  // 0x30
         const TVector4 *m_apVertices[3]; // 0x40: the corners in the mesh
-        TUINT8 m_uiUnk4C;     // 0x4C: 1 if the corners in the mesh are the ones in the world
+        TUINT8 m_uiInWorld;     // 0x4C: 1 if the corners in the mesh are the ones in the world
         TUINT8 m_aUnk4D[3];
         TUINT8 m_uiType;      // 0x50: a TYPE
         TUINT8 m_aUnk51[0xF];

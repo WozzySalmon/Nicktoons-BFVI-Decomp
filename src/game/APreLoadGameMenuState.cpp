@@ -54,8 +54,8 @@ void APreLoadGameMenuState::OnInsertion()
 {
     m_iState = 1;
     m_pFile = new ASaveFile();
-    m_oUnk2C.Hide();
-    m_oUnk290.Hide();
+    m_oMenu.Hide();
+    m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -79,8 +79,8 @@ void APreLoadGameMenuState::OnRemoval()
         GoBack();
         break;
     }
-    m_oUnk2C.Show();
-    m_oUnk290.Show();
+    m_oMenu.Show();
+    m_oPrompts.Show();
     ABaseMenuState::OnRemoval();
 }
 
@@ -89,7 +89,7 @@ void APreLoadGameMenuState::OnLoadResult(TBOOL a_bResult)
     if (a_bResult) {
         TBOOL bUsed = TFALSE;
         for (TINT i = 0; i < 3; i++) {
-            if (m_pFile->m_pUnkC->GetSlot(i).m_iUnk0) {
+            if (m_pFile->m_pData->GetSlot(i).m_iUsed) {
                 bUsed = TTRUE;
                 break;
             }

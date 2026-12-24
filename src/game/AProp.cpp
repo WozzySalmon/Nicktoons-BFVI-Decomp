@@ -12,15 +12,15 @@
 TDEFINE_CLASS_NORUNTIME(AProp, AVisibleEntity, 0x0, 1);
 
 AProp::AProp()
-    : m_iUnk134(-1), m_pUnk138(TNULL), m_iUnk13c(0)
+    : m_iLastAnimation(-1), m_pCollisionObject(TNULL), m_iHasMesh(0)
 {
 }
 
 AProp::~AProp()
 {
-    if (m_pUnk138) {
-        delete m_pUnk138->m_pUnk84;
-        delete m_pUnk138;
+    if (m_pCollisionObject) {
+        delete m_pCollisionObject->m_pModelInstance;
+        delete m_pCollisionObject;
     }
 }
 
@@ -47,28 +47,28 @@ void AProp::PostCreate()
 
 void AProp::SetMesh(const TCHAR *a_szMesh)
 {
-    if (m_iUnk13c == 0) {
+    if (m_iHasMesh == 0) {
         m_szMesh = a_szMesh;
         CreateModelComponent();
         m_szMesh = TNULL;
         CreateCollisionObject();
-        m_iUnk13c = 1;
+        m_iHasMesh = 1;
     }
 }
 
 void AProp::CreateCollisionObject()
 {
     if (!GetCollisionObject()) {
-        m_pUnk138 = new ACollisionObject(this, 1, -1);
+        m_pCollisionObject = new ACollisionObject(this, 1, -1);
         ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pUnk44->m_pCollision;
         if (pMeshes) {
             ACollisionModelInstance *pInstance = new ACollisionModelInstance();
             pInstance->Create(pMeshes, GetModelComponent()->m_pModelInstance->m_pUnk4C);
-            GetCollisionObject()->m_pUnk84 = pInstance;
+            GetCollisionObject()->m_pModelInstance = pInstance;
         } else {
             GetCollisionObject()->SetHalfSize(m_oVec50);
         }
-        m_pUnk138->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
+        m_pCollisionObject->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
     m_iUnk60 = 0x200;
 }
@@ -77,8 +77,8 @@ void AProp::SetBBox(TVector4 a_oHalfSize)
 {
     ABaseEntity::SetBBox(a_oHalfSize);
     m_fUnk68 = a_oHalfSize.Magnitude();
-    m_pUnk138->SetHalfSize(a_oHalfSize);
-    m_pUnk138->m_iUnk8C = -0xb1;
+    m_pCollisionObject->SetHalfSize(a_oHalfSize);
+    m_pCollisionObject->m_iGroups = -0xb1;
 }
 
 void AProp::SetPosition(const TVector4 &a_rcPosition)
@@ -86,23 +86,23 @@ void AProp::SetPosition(const TVector4 &a_rcPosition)
     ABaseEntity::SetPosition(a_rcPosition);
     TVector4 vUp;
     vUp.Set(m_oMatrix.AsBasisVector3(BASISVECTOR_UP) * GetCollisionObject()->m_vHalfSize.y);
-    m_pUnk138->SetCenter(a_rcPosition - vUp);
+    m_pCollisionObject->SetCenter(a_rcPosition - vUp);
 }
 
 TVector4 AProp::GetBasePosition()
 {
-    if (m_pUnk138)
-        return m_pUnk138->m_vCenter;
+    if (m_pCollisionObject)
+        return m_pCollisionObject->m_vCenter;
     return ABaseEntity::GetBasePosition();
 }
 
 void AProp::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
     ABaseEntity::SetMatrix(a_rcMatrix);
-    if (m_pUnk138->IsOriented()) {
+    if (m_pCollisionObject->IsOriented()) {
         TMatrix44 oMatrix = a_rcMatrix;
         oMatrix.ClearTranslation();
-        m_pUnk138->SetMatrix(oMatrix);
+        m_pCollisionObject->SetMatrix(oMatrix);
     }
 }
 
@@ -128,7 +128,7 @@ TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fT
     else
         pAnimation->SetTime(a_fStart);
     pAnimation->m_eState = TAnimation::STATE_BLENDING_IN;
-    m_iUnk134 = a_iAnim;
+    m_iLastAnimation = a_iAnim;
     return pAnimation;
 }
 
@@ -150,7 +150,7 @@ void AProp::KillManualAllAnimations()
 
 TAnimation *AProp::GetPlayingManualAnimation()
 {
-    TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimation(m_iUnk134);
+    TAnimation *pAnimation = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimation(m_iLastAnimation);
     if (pAnimation && pAnimation->m_fTotalTime > 0.0f && pAnimation->m_fTotalTime < pAnimation->GetSequencePtr()->GetDuration())
         return pAnimation;
     return TNULL;
@@ -163,6 +163,6 @@ static TFLOAT UnkStripped()
     return -1.0f;
 }
 
-inline ACollisionObject *AProp::GetCollisionObject() { return m_pUnk138; }
+inline ACollisionObject *AProp::GetCollisionObject() { return m_pCollisionObject; }
 inline const TCHAR *AProp::GetModelName() { return m_szMesh; }
 inline TINT AProp::GetTargettingPriority() { return 0; }

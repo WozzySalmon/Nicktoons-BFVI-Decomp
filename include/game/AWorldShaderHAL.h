@@ -39,7 +39,7 @@ public:
     TOrderTable m_aUnk84[3];     // 0x84
     TOrderTable m_oUnkC0;        // 0xC0
     TINT m_iUnkD4;               // 0xD4
-    AWorldMaterial *m_pUnkD8;    // 0xD8: the "no_mat" material
+    AWorldMaterial *m_pNoMaterial;    // 0xD8: the "no_mat" material
     TVector4 m_vUnkE0;           // 0xE0
     TVector4 m_vUnkF0;           // 0xF0
     TBOOL m_bUnk100;             // 0x100

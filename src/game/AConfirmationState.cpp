@@ -32,26 +32,26 @@ AConfirmationState::~AConfirmationState() {}
 void AConfirmationState::OnInsertion()
 {
     lbl_80135248->HideText();
-    m_oUnk2C.LockUntilOpen(1);
-    m_oUnk2C.AddText(m_pQuestion, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(m_pYes, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(m_pNo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(1);
+    m_oMenu.LockUntilOpen(1);
+    m_oMenu.AddText(m_pQuestion, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddButton(m_pYes, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(m_pNo, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(1);
     ABaseMenuState::OnInsertion();
 }
 
 void AConfirmationState::OnRemoval()
 {
     lbl_80135248->UnhideText();
-    if (m_iUnk159C == 0) {
+    if (m_iChosen == 0) {
         *m_pAnswer = 1;
         lbl_80135248->HideText();
     } else {
         *m_pAnswer = 2;
     }
     ABaseMenuState::OnRemoval();
-    lbl_80135098->m_oUnk138 = AInputDeviceHandle();
+    lbl_80135098->m_oActiveDevice = AInputDeviceHandle();
 }
 
 void AConfirmationState::OnActivate()
@@ -61,14 +61,14 @@ void AConfirmationState::OnActivate()
     lbl_801351E8->Show();
     if (!m_bInGame)
         PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
-    lbl_80135098->m_oUnk138 = m_oController;
+    lbl_80135098->m_oActiveDevice = m_oController;
 }
 
 void AConfirmationState::OnDeactivate()
 {
     lbl_801351E8->Hide();
     ABaseMenuState::OnDeactivate();
-    lbl_80135098->m_oUnk138 = AInputDeviceHandle();
+    lbl_80135098->m_oActiveDevice = AInputDeviceHandle();
 }
 
 void AConfirmationState::SetController(const AInputDeviceHandle &a_rcController)

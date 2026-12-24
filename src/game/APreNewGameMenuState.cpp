@@ -82,8 +82,8 @@ void APreNewGameMenuState::OnInsertion()
 {
     m_iState = 1;
     m_pFile = new ASaveFile();
-    m_oUnk2C.Hide();
-    m_oUnk290.Hide();
+    m_oMenu.Hide();
+    m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
 }
 
@@ -91,10 +91,10 @@ void APreNewGameMenuState::OnInsertion()
 void APreNewGameMenuState::CopyGameToSlot()
 {
     g_oTheApp.SetSlot(0);
-    ASaveSlot &rSlot = m_pFile->m_pUnkC->GetSlot(0);
-    rSlot.m_iUnk0 = 1;
-    TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(ASavedGame));
-    m_pFile->m_pUnkC->m_oUnk420 = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
+    ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(0);
+    rSlot.m_iUsed = 1;
+    TUtil::MemCopy(&rSlot.m_oGame, g_oTheApp.m_pCurrentGame, sizeof(ASavedGame));
+    m_pFile->m_pData->m_oSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
 }
 
 void APreNewGameMenuState::OnRemoval()
@@ -126,10 +126,10 @@ void APreNewGameMenuState::OnRemoval()
         FreeSaveFile();
         if (!AAutosaveManager::GetSingleton()->IsUnk35C()) {
             g_oTheApp.SetSlot(0);
-            g_oTheApp.m_pUnk2C->Reset();
-            ASaveSlot &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(0);
-            rSlot.m_oUnk4.Reset();
-            rSlot.m_iUnk0 = 1;
+            g_oTheApp.m_pCurrentGame->Reset();
+            ASaveSlot &rSlot = g_oTheApp.m_pSaveFile->m_pData->GetSlot(0);
+            rSlot.m_oGame.Reset();
+            rSlot.m_iUsed = 1;
             lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
         }
         break;
@@ -139,7 +139,7 @@ void APreNewGameMenuState::OnRemoval()
             GoBack();
         break;
     }
-    m_oUnk2C.Show();
-    m_oUnk290.Show();
+    m_oMenu.Show();
+    m_oPrompts.Show();
     ABaseMenuState::OnRemoval();
 }

@@ -36,23 +36,23 @@ ADebugMenuState::~ADebugMenuState()
 
 void ADebugMenuState::OnInsertion()
 {
-    m_oUnk2C.AddButton(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374,
-                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC,
+    m_oMenu.AddButton(TS16_LITERAL("\000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000e\000l\000e\000c\000t\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(TS16_LITERAL("\000M\000a\000i\000n\000 \000M\000e\000n\000u\000"), &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame,
+                          &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame,
                           &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+    m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
     PlayMenuMusic();
 }
 
 void ADebugMenuState::OnRemoval()
 {
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case 1:
         HideBackgroundPicture();
         (new (g_apPoolBlocks[0]) ATestLevelSelectState())->Enter(0x1d);

@@ -12,7 +12,7 @@
 AEntityPoseController::AEntityPoseController(ABaseEntity *a_pEntity, AAnimationPoseList *a_pPoseInformation)
     : AEntityComponent(a_pEntity), m_iCurrentState(-1), m_iCurrentPose(-1), m_iCurrentAnim(-1), m_pPoseInformation(a_pPoseInformation), m_bNoBlend(TFALSE)
 {
-    m_pPoseMap = AEntityData::ms_pSingleton->GetPoseMapData(a_pEntity->m_pUnk78->m_strName.GetBuffer());
+    m_pPoseMap = AEntityData::ms_pSingleton->GetPoseMapData(a_pEntity->m_pTypeData->m_strName.GetBuffer());
 }
 
 AEntityPoseController::~AEntityPoseController() {}

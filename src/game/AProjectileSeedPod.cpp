@@ -22,7 +22,7 @@ TClass AProjectileSeedPod::ms_oClass("AProjectileSeedPod", &AGenericProjectile::
 AProjectileSeedPod::AProjectileSeedPod(TINT a_iUnk)
     : AGenericProjectile(a_iUnk, new AProjectileSphereCollision(this, 0.279f, -0x93, 0))
 {
-    m_fUnk2E0 = 0.0f;
+    m_fBurstRadius = 0.0f;
 }
 
 AProjectileSeedPod::~AProjectileSeedPod() {}
@@ -46,7 +46,7 @@ void AProjectileSeedPod::OnHitWorld(AProjectileHit *a_pHit)
         if (fDistance > m_fRadius)
             continue;
         vDirection.NormaliseXZ();
-        ASimpleAttackMessage oHit(GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
+        ASimpleAttackMessage oHit(GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, m_fBurstRadius);
         AEntityIOPacket oPacket(32, &oHit);
         pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
@@ -57,7 +57,7 @@ void AProjectileSeedPod::OnHitPlayer(AProjectileHit *a_pHit)
 {
     TVector4 vDirection = a_pHit->m_pEntity->m_oMatrix.GetTranslation() - GetPosition();
     vDirection.NormaliseXZ();
-    ASimpleAttackMessage oHit(GetPosition(), m_iDamage, m_iRecoil, vDirection, m_fUnk2E0);
+    ASimpleAttackMessage oHit(GetPosition(), m_iDamage, m_iRecoil, vDirection, m_fBurstRadius);
     AEntityIOPacket oPacket(32, &oHit);
     a_pHit->m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     Deactivate(1);

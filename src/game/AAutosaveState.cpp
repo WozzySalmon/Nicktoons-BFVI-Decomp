@@ -33,12 +33,12 @@ public:
 
 TDEFINE_CLASS_NORUNTIME(AAutosaveState, SaveLoadSKU, 0x10000, 1);
 
-AAutosaveState::AAutosaveState() : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE)
+AAutosaveState::AAutosaveState() : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE)
 {
 }
 
 AAutosaveManager::AAutosaveManager()
-    : m_eState(STATE_Idle), m_iIconState(ICONSTATE_Hidden), m_bEnabled(TTRUE), m_pAutosaveState(TNULL), m_iUnk35C(0)
+    : m_eState(STATE_Idle), m_iIconState(ICONSTATE_Hidden), m_bEnabled(TTRUE), m_pAutosaveState(TNULL), m_iCardChanged(0)
 {
     SetUpText();
 }
@@ -67,7 +67,7 @@ void AAutosaveManager::OnSaveFinished(TINT a_iResult)
     case -7: {
         RestoreSlot();
         m_eState = STATE_Idle;
-        GetSingleton()->m_iUnk35C = 1;
+        GetSingleton()->m_iCardChanged = 1;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
         pMenu->Enter(0x22);
         break;
@@ -80,7 +80,7 @@ void AAutosaveManager::OnSaveFinished(TINT a_iResult)
 
 void AAutosaveManager::RestoreSlot()
 {
-    TUtil::MemCopy(&g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex), &m_oBackup, sizeof(m_oBackup));
+    TUtil::MemCopy(&g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex), &m_oBackup, sizeof(m_oBackup));
 }
 
 void AAutosaveManager::CancelSave()
@@ -95,7 +95,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_Start: {
         m_eState = STATE_Save;
-        TINT iOldUnk = lbl_80135098->m_iUnk134;
+        TINT iOldUnk = lbl_80135098->m_iContext;
         m_pAutosaveState = new AAutosaveState();
         lbl_80135098->SetContext(iOldUnk);
         break;
@@ -122,7 +122,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
             RestoreSlot();
             m_eState = STATE_Idle;
             g_oTheApp.SetPaused(1);
-            GetSingleton()->m_iUnk35C = 1;
+            GetSingleton()->m_iCardChanged = 1;
             AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
             pMenu->Enter(0x22);
             break;
@@ -150,9 +150,9 @@ void AAutosaveManager::UpdateTextPosition()
     AGUIManagerData *pStyle = AGUIManager::ms_pSingleton->m_pUnk58;
     T2GUITransform &rTransform = m_oText.GetTransform();
     if (lbl_80135248->IsShown())
-        rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9CC - lbl_80135248->GetTop());
+        rTransform.SetTranslation(-pStyle->m_fAutosaveRight, -pStyle->m_fAutosaveHudBottom - lbl_80135248->GetTop());
     else
-        rTransform.SetTranslation(-pStyle->m_fUnk9C4, -pStyle->m_fUnk9C8);
+        rTransform.SetTranslation(-pStyle->m_fAutosaveRight, -pStyle->m_fAutosaveBottom);
 }
 
 void AAutosaveManager::Save()
@@ -160,10 +160,10 @@ void AAutosaveManager::Save()
     if (m_bEnabled && !AMoviePlayer::GetSingleton()->IsMoviePlaying() && m_eState == STATE_Idle) {
         m_eState = STATE_Start;
         StartFade(ICONSTATE_FadeIn);
-        ASaveSlot &rSlot = g_oTheApp.m_pUnk28->m_pUnkC->GetSlot(g_oTheApp.m_iIndex);
+        ASaveSlot &rSlot = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex);
         TUtil::MemCopy(&m_oBackup, &rSlot, sizeof(m_oBackup));
-        rSlot.m_iUnk0 = 1;
-        TUtil::MemCopy(&rSlot.m_oUnk4, g_oTheApp.m_pUnk2C, sizeof(rSlot.m_oUnk4));
+        rSlot.m_iUsed = 1;
+        TUtil::MemCopy(&rSlot.m_oGame, g_oTheApp.m_pCurrentGame, sizeof(rSlot.m_oGame));
     }
 }
 
@@ -179,28 +179,28 @@ void AAutosaveManager::GetFade(TINT a_iIconState, AAnimatedValueSettings &a_rPar
 {
     switch (a_iIconState) {
     case ICONSTATE_FadeIn:
-        a_rParams.m_iUnk0C = 1;
-        a_rParams.m_iUnk18 = 0;
-        a_rParams.m_fUnk00 = 1.0f;
-        a_rParams.m_fUnk14 = 0.2f;
-        a_rParams.m_fUnk04 = 0.0f;
+        a_rParams.m_iHasStopValue = 1;
+        a_rParams.m_iMode = 0;
+        a_rParams.m_fMax = 1.0f;
+        a_rParams.m_fPeriod = 0.2f;
+        a_rParams.m_fMin = 0.0f;
         if (m_iIconState == ICONSTATE_FadeOut)
-            a_rParams.m_fUnk10 = GetAlpha(m_oText);
+            a_rParams.m_fStartValue = GetAlpha(m_oText);
         else
-            a_rParams.m_fUnk10 = 0.0f;
-        a_rParams.m_fUnk08 = 1.0f;
+            a_rParams.m_fStartValue = 0.0f;
+        a_rParams.m_fStopValue = 1.0f;
         break;
     case ICONSTATE_FadeOut:
-        a_rParams.m_iUnk0C = 1;
-        a_rParams.m_iUnk18 = 1;
-        a_rParams.m_fUnk00 = 1.0f;
-        a_rParams.m_fUnk14 = 0.5f;
-        a_rParams.m_fUnk04 = 0.0f;
+        a_rParams.m_iHasStopValue = 1;
+        a_rParams.m_iMode = 1;
+        a_rParams.m_fMax = 1.0f;
+        a_rParams.m_fPeriod = 0.5f;
+        a_rParams.m_fMin = 0.0f;
         if (m_iIconState == ICONSTATE_FadeIn)
-            a_rParams.m_fUnk10 = GetAlpha(m_oText);
+            a_rParams.m_fStartValue = GetAlpha(m_oText);
         else
-            a_rParams.m_fUnk10 = 1.0f;
-        a_rParams.m_fUnk08 = 0.0f;
+            a_rParams.m_fStartValue = 1.0f;
+        a_rParams.m_fStopValue = 0.0f;
         break;
     }
 }

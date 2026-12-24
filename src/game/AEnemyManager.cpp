@@ -279,7 +279,7 @@ AEnemy *AEnemyManager::CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, c
                 pSource = ABaseEntity::sm_EntityHash[a_iSource];
             else
                 pSource = TNULL;
-            pEnemy->m_pUnk178 = pSource;
+            pEnemy->m_pSpawner = pSource;
             return pEnemy;
         }
     }

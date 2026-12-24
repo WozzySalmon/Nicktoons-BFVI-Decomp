@@ -8,7 +8,7 @@ const TCHAR *g_aszReverbPresets[] = {
     "OFF", "ROOM", "STUDIO_A", "STUDIO_B", "STUDIO_C", "HALL", "SPACE", "ECHO", "DELAY", "PIPE",
 };
 
-ASoundReverb::ASoundReverb() : m_oPresets(10, 0), m_iUnk10(PRESET_Off)
+ASoundReverb::ASoundReverb() : m_oPresets(10, 0), m_iPreset(PRESET_Off)
 {
     AddPresets();
 }
@@ -20,6 +20,6 @@ ASoundReverb::~ASoundReverb()
 
 TBOOL ASoundReverb::SetReverb(TINT a_iOn, TINT a_iPreset)
 {
-    m_iUnk10 = a_iPreset;
+    m_iPreset = a_iPreset;
     return ApplyPreset(a_iOn, a_iPreset);
 }

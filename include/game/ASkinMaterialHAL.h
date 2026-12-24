@@ -31,7 +31,7 @@ public:
     TUINT8 m_abUnk75[4];        // 0x75
     TUINT8 m_aUnk79[3];         // 0x79
     TOrderTable *m_pOrderTable; // 0x7C
-    TINT m_aiUnk80[4];          // 0x80: how each stage is mixed
+    TINT m_aiStageModes[4];          // 0x80: how each stage is mixed
 };
 
 inline TBOOL ASkinMaterialHAL::IsFlag(TUINT32 a_uiFlag) const { return (m_eFlags & a_uiFlag) != 0; }

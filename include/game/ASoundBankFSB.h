@@ -14,7 +14,7 @@ public:
     virtual void UpdateLoad();
     virtual ~ASoundBankFile();
 
-    TINT m_iUnk58; // 0x58: the FMOD file while it loads
+    TINT m_iLoadingFSB; // 0x58: the FMOD file while it loads
 };
 
 // Streams its sounds from the file (0x58 bytes).

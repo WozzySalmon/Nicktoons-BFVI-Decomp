@@ -47,7 +47,7 @@ void ASandGrunt::Tick(TFLOAT a_fDeltaTime)
 
 TBOOL ASandGrunt::IsInvulnerable()
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_Dead15:
     case STATE_Dead:
     case STATE_Appear:
@@ -88,12 +88,12 @@ void ASandGrunt::OnEnterState(TINT a_iState)
     switch (a_iState) {
     case STATE_Hidden:
         SetVisible(TFALSE);
-        m_pCollision->m_iUnk8C = 0;
+        m_pCollision->m_iGroups = 0;
         break;
     case STATE_Appear:
         SetVisible(TTRUE);
         SetAlpha(0.0f);
-        m_pCollision->m_iUnk8C = ~0xB0;
+        m_pCollision->m_iGroups = ~0xB0;
         break;
     case STATE_TeleportOut:
         SetAlpha(1.0f);
@@ -139,8 +139,8 @@ TBOOL ASandGrunt::UpdateTask28State(TFLOAT a_fDeltaTime)
 {
     if (HasStateTimedOut())
         return TTRUE;
-    TFLOAT fTime = GetStateTime(m_iUnk0C);
-    SetAlpha(m_fUnk6C / fTime);
+    TFLOAT fTime = GetStateTime(m_iEntityState);
+    SetAlpha(m_fStateTime / fTime);
     return TFALSE;
 }
 
@@ -149,23 +149,23 @@ void ASandGrunt::InitTeleportState() { SetState(STATE_TeleportOut); }
 TBOOL ASandGrunt::UpdateTeleportState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
     case STATE_TeleportOut: {
         if (HasStateTimedOut())
             SetState(STATE_TeleportIn);
-        TFLOAT fTime = GetStateTime(m_iUnk0C);
-        SetAlpha(1.0f - m_fUnk6C / fTime);
+        TFLOAT fTime = GetStateTime(m_iEntityState);
+        SetAlpha(1.0f - m_fStateTime / fTime);
         break;
     }
     case STATE_TeleportIn:
         bResult = HasStateTimedOut();
         if (!bResult) {
             TFLOAT fTime;
-            if (GetStateComponent()->GetStateLength(m_iUnk0C) > 0.0f)
-                fTime = GetStateComponent()->GetStateLength(m_iUnk0C);
+            if (GetStateComponent()->GetStateLength(m_iEntityState) > 0.0f)
+                fTime = GetStateComponent()->GetStateLength(m_iEntityState);
             else
-                fTime = GetPoseController()->GetPoseLength(m_iUnk0C);
-            SetAlpha(m_fUnk6C / fTime);
+                fTime = GetPoseController()->GetPoseLength(m_iEntityState);
+            SetAlpha(m_fStateTime / fTime);
         }
         break;
     default:

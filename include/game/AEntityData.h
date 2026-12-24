@@ -11,16 +11,16 @@ public:
     // unknown.
     struct Entry {
         const TCHAR *m_szName;   // 0x0
-        const TCHAR *m_szUnk04;
-        const TCHAR *m_szUnk08;
-        const TCHAR *m_szUnk0C;
-        const TCHAR *m_szUnk10;
-        const TCHAR *m_szUnk14;
-        TTRB *m_pUnk18;          // m_szUnk04's file
-        TTRB *m_pUnk1C;          // m_szUnk08's
-        TTRB *m_pUnk20;          // m_szUnk0C's
-        TTRB *m_pUnk24;          // m_szUnk10's
-        TTRB *m_pUnk28;          // m_szUnk14's
+        const TCHAR *m_szEntityFile;
+        const TCHAR *m_szPoseMapFile;
+        const TCHAR *m_szPoseFile;
+        const TCHAR *m_szStateFile;
+        const TCHAR *m_szFXBreakpointFile;
+        TTRB *m_pEntityTRB;          // m_szEntityFile's file
+        TTRB *m_pPoseMapTRB;          // m_szPoseMapFile's
+        TTRB *m_pPoseTRB;          // m_szPoseFile's
+        TTRB *m_pStateTRB;          // m_szStateFile's
+        TTRB *m_pFXBreakpointTRB;          // m_szFXBreakpointFile's
     };
 
     struct Table {

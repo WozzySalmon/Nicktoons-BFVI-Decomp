@@ -10,7 +10,7 @@ TDEFINE_CLASS(ACheatsEntryMenuState, ABaseMenuState, 0x10000, 4);
 
 ACheatsEntryMenuState::ACheatsEntryMenuState()
 {
-    m_oUnk2C.Hide();
+    m_oMenu.Hide();
     m_iUnk15C4 = 0;
     AInputManager2::ms_pSingleton->SetContext(9);
     m_oInput.AddMapping(0, TFALSE, -1.0f);

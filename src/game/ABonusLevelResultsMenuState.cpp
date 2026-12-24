@@ -38,7 +38,7 @@ ABonusLevelResultsMenuState::~ABonusLevelResultsMenuState() {}
 
 void ABonusLevelResultsMenuState::Init()
 {
-    lbl_8013558C->m_oUnk04.Size();
+    lbl_8013558C->m_oPlayers.Size();
     m_iUnk15C0 = 1;
     lbl_80135098->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
@@ -53,7 +53,7 @@ void ABonusLevelResultsMenuState::Init()
     m_apElements[2] = &m_aPlayers[0].m_oRounds;
     m_apElements[3] = &m_aPlayers[1].m_oRounds;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    m_oBox.SetDimensions(pData->m_fUnk938, pData->m_fUnk93C);
+    m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
         TFLOAT fX;
@@ -80,20 +80,20 @@ void ABonusLevelResultsMenuState::Init()
 
 void ABonusLevelResultsMenuState::OnInsertion()
 {
-    m_oUnk2C.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
     AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk5B0;
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, pBox);
-    m_oUnk2C.Layout(0);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, pBox);
+    m_oMenu.Layout(0);
     TFLOAT fWidth;
     TFLOAT fHeight;
-    m_oUnk2C.GetDimensions(fWidth, fHeight);
+    m_oMenu.GetDimensions(fWidth, fHeight);
     TFLOAT fBoxWidth;
     TFLOAT fBoxHeight;
     m_oBox.GetDimensions(fBoxWidth, fBoxHeight);
     TFLOAT fNewWidth = fWidth;
     if (fBoxWidth > fWidth - pBox->m_fMargin)
         fNewWidth = fBoxWidth + pBox->m_fMargin;
-    m_oUnk2C.SetDimensions(fNewWidth, fHeight);
+    m_oMenu.SetDimensions(fNewWidth, fHeight);
     ABaseMenuState::OnInsertion();
 }
 
@@ -111,7 +111,7 @@ void ABonusLevelResultsMenuState::OnRemoval()
 
 void ABonusLevelResultsMenuState::OnActivate()
 {
-    m_oUnk2C.m_pContent->AddChildTail(&m_oBox);
+    m_oMenu.m_pContent->AddChildTail(&m_oBox);
     for (TINT i = 0; i < NUM_ELEMENTS; i++)
         m_oBox.AddChildTail(m_apElements[i]);
     ABaseMenuState::OnActivate();
@@ -134,7 +134,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         SetChosenEntry(0);
     } else {
         m_oInput.Update(a_fDeltaTime);
-        if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
+        if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
             if (m_oInput.IsJustDown(1) == 1) {
                 AConfirmationState *pState =
                     new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),

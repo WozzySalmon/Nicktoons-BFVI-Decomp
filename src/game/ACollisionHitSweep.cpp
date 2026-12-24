@@ -172,7 +172,7 @@ ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVect
                         ACollisionHits::Item *pTriangle = &pItems[j];
                         fDistance = a_rfDistance;
                         TBOOL bHit;
-                        if (pItems[j].m_uiUnk4C) {
+                        if (pItems[j].m_uiInWorld) {
                             bHit = TMath::SweptAABBVsTriangle(a_rcFrom, a_rcHalfSize, a_rcDirection, pTriangle->m_apVertices, fDistance);
                         } else {
                             apVertices[0] = &pTriangle->m_vHalfSize;
@@ -199,7 +199,7 @@ ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVect
     if (pObject && pHit) {
         TVector4 vPosition = a_rcFrom;
         vPosition.y += a_rcHalfSize.y;
-        if (pHit->m_uiUnk4C) {
+        if (pHit->m_uiInWorld) {
             TVector4 avVertices[3] = { *pHit->m_apVertices[0], *pHit->m_apVertices[1], *pHit->m_apVertices[2] };
             if (a_pFunctor)
                 a_pFunctor->AABBSweptHitPoly(avVertices, a_rfDistance);

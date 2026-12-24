@@ -440,7 +440,7 @@ void EnterParentMenuState(TINT a_iId)
 
 void ABaseMenuState::Enter(TINT a_iUnk)
 {
-    m_iUnk15C8 = a_iUnk;
+    m_iMenuID = a_iUnk;
     AGameStateController::ms_pSingleton->PushState(this);
 }
 

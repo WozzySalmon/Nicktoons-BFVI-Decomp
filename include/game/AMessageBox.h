@@ -27,7 +27,7 @@ public:
     // Its data, from data/gui/popuptextboxdata.trb.
     struct Data {
         TUINT8 m_aUnk00[4];
-        TFLOAT m_fUnk04;       // 0x4: how far it is from the bottom
+        TFLOAT m_fBottomMargin;       // 0x4: how far it is from the bottom
         TFLOAT m_fFadeInTime;  // 0x8
         TFLOAT m_fFadeOutTime; // 0xC
     };

@@ -167,7 +167,7 @@ TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
         T2DList<Victim>::Iterator it = m_oVictims.Begin();
         T2DList<Victim>::Iterator itEnd = m_oVictims.End();
         for (; it != itEnd; ++it) {
-            if (a_pEntity->m_iUnk0E == it->m_pPlayer->m_iUnk0E) {
+            if (a_pEntity->m_iEntityID == it->m_pPlayer->m_iEntityID) {
                 pVictim = it;
                 pVictim->m_bTouched = TTRUE;
                 break;
@@ -182,7 +182,7 @@ TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
             pVictim->m_vWind = TVector4::VEC_ZERO;
             m_oVictims.PushBack(pVictim);
         }
-        if (pVictim->m_pPlayer->IsRecoilState(pVictim->m_pPlayer->m_iUnk0C) || pVictim->m_pPlayer->IsDeadState(pVictim->m_pPlayer->m_iUnk0C)) {
+        if (pVictim->m_pPlayer->IsRecoilState(pVictim->m_pPlayer->m_iEntityState) || pVictim->m_pPlayer->IsDeadState(pVictim->m_pPlayer->m_iEntityState)) {
             pVictim->m_bTouched = TFALSE;
             return TVector4(0.0f, -0.1f, 0.0f, 1.0f);
         }

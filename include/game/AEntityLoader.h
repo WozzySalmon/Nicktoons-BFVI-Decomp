@@ -28,7 +28,7 @@ public:
         TINT m_iNumEntities;
     };
 
-    ATRBLoaderJob *m_pUnk00; // 0x0: the loading of the file
+    ATRBLoaderJob *m_pLoadJob; // 0x0: the loading of the file
     TTRB *m_pTRB04;         // 0x4
     TINT m_eState;          // 0x8
     Data *m_pData;          // 0xC

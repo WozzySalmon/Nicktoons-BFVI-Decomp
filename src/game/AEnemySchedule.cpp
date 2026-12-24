@@ -102,11 +102,11 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
             OnTaskFinished(33, TFALSE);
             return TTRUE;
         }
-        TVector4 vPoint = GetEnemy()->GetPosition() - m_pEnemyBehaviour->m_pUnkDC->GetPosition();
+        TVector4 vPoint = GetEnemy()->GetPosition() - m_pEnemyBehaviour->m_pSquadMember->GetPosition();
         vPoint.NormaliseXZ();
         // Not used: the original takes the direction for the point.
         TFLOAT fDistance = 1.0f;
-        TVector4 vGoal = m_pEnemyBehaviour->m_pUnkDC->GetPosition() + vPoint;
+        TVector4 vGoal = m_pEnemyBehaviour->m_pSquadMember->GetPosition() + vPoint;
         if (!m_pEnemyBehaviour->EntityGroundPosition(&vPoint, fDistance, GetEntity()->GetCollisionObject(), 0))
             return TFALSE;
         m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f, TFALSE,
@@ -250,7 +250,7 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         m_fRepathTimer -= a_fDeltaTime;
         if (m_fRepathTimer <= 0.0f) {
-            TINT iResult = m_pEnemyBehaviour->GetSurroundPoint(vPoint, m_pEnemyBehaviour->m_pUnkDC, GetEnemy()->GetLeaderRange(), TTRUE,
+            TINT iResult = m_pEnemyBehaviour->GetSurroundPoint(vPoint, m_pEnemyBehaviour->m_pSquadMember, GetEnemy()->GetLeaderRange(), TTRUE,
                                                                TTRUE, TFALSE, TTRUE, TVector4::VEC_ZERO);
             if (iResult == 0)
                 m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f,

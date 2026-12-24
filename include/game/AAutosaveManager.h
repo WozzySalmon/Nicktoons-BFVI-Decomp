@@ -59,12 +59,12 @@ public:
     SaveLoadSKU *m_pAutosaveState; // 0x16C
     AGUIText m_oText;          // 0x170
     AGUIFadeAnimation m_oFade;          // 0x2E4
-    TINT m_iUnk35C;                // 0x35C: 1 or 2 when the memory card was changed
+    TINT m_iCardChanged;                // 0x35C: 1 or 2 when the memory card was changed
 };
 
 inline TBOOL AAutosaveManager::IsUnk35C() const
 {
-    return m_iUnk35C != 0;
+    return m_iCardChanged != 0;
 }
 
 #endif

@@ -30,8 +30,8 @@ void ABonusLevelRounds::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
     m_aRounds[0].m_bWon = a_bWon1;
     m_aRounds[1].m_bWon = a_bWon2;
     m_aRounds[2].m_bWon = a_bWon3;
-    T2GUITextureSection *pWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk960);
-    T2GUITextureSection *pNotWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk964);
+    T2GUITextureSection *pWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szRoundWonPicture);
+    T2GUITextureSection *pNotWon = T2GUITextureSectionManager::GetTextureSection(pData->m_szRoundLostPicture);
     const AAnimatedValueSettings &rAnimation = GetAnimation();
     TFLOAT fWidth = 0.0f;
     TFLOAT fHeight = 0.0f;
@@ -58,14 +58,14 @@ AAnimatedValueSettings ABonusLevelRounds::GetAnimation()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     AAnimatedValueSettings oSettings;
-    oSettings.m_iUnk0C = 1;
-    oSettings.m_iUnk18 = 0;
-    oSettings.m_fUnk00 = pData->m_fUnk92C;
-    oSettings.m_fUnk14 = pData->m_fUnk934;
-    oSettings.m_fUnk04 = 0.0f;
-    oSettings.m_fUnk10 = 0.0f;
-    oSettings.m_fUnk08 = pData->m_fUnk930;
-    oSettings.m_iUnk1C = 2;
+    oSettings.m_iHasStopValue = 1;
+    oSettings.m_iMode = 0;
+    oSettings.m_fMax = pData->m_fRoundWonAnimation;
+    oSettings.m_fPeriod = pData->m_fUnk934;
+    oSettings.m_fMin = 0.0f;
+    oSettings.m_fStartValue = 0.0f;
+    oSettings.m_fStopValue = pData->m_fUnk930;
+    oSettings.m_iCount = 2;
     return oSettings;
 }
 

@@ -97,7 +97,7 @@ void APropHint::PostCreate()
     if (m_pUnk74 && pGame->IsSubQuestDone(m_pUnk74->m_pBuffer))
         bHidden = TTRUE;
     if (bHidden == TTRUE) {
-        GetCollisionObject()->m_iUnk8C = 0;
+        GetCollisionObject()->m_iGroups = 0;
         Hide();
     }
     m_bCanShowInteractIcon = m_bCanShowInteractIcon && !bHidden;
@@ -119,7 +119,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
             m_pFlags->m_uFlags &= ~0x4000;
         }
     } else if (a_rcPacket.m_iUnk0 == 1 && m_bStartHidden == TTRUE && !IsFlagged(4)) {
-        GetCollisionObject()->m_iUnk8C = ~0xB0;
+        GetCollisionObject()->m_iGroups = ~0xB0;
         SetVisible(TTRUE);
         SetHash(1);
         m_eState = HINTSTATE_Spawn;

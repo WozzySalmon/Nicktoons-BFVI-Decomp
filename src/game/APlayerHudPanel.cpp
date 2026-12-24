@@ -148,7 +148,7 @@ void APlayerHudPanel::Tick(TFLOAT a_fDeltaTime)
 TINT APlayerHudPanel::GetState()
 {
     const APlayerHudData *pData = lbl_8013524C->m_pData;
-    TINT iHealth = m_pPlayer->m_iUnk18;
+    TINT iHealth = m_pPlayer->m_iHealth;
     if (iHealth >= pData->m_aiHealths[0])
         return STATE_Happy;
     if (iHealth >= pData->m_aiHealths[1])
@@ -169,8 +169,8 @@ TINT APlayerHudPanel::GetCharacter()
 
 void APlayerHudPanel::UpdateHealth()
 {
-    if (m_pPlayer->m_iUnk18 != m_iHealth) {
-        m_iHealth = m_pPlayer->m_iUnk18;
+    if (m_pPlayer->m_iHealth != m_iHealth) {
+        m_iHealth = m_pPlayer->m_iHealth;
         ShowState(GetState());
         ResetFades();
     }
@@ -225,7 +225,7 @@ void APlayerHudPanel::InitText()
 {
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5D), TTRUE);
     m_oText.m_oTransform.Rotate(s_fTextAngle);
-    const AGUITextStyle *pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk64;
+    const AGUITextStyle *pStyle = &AGUIManager::ms_pSingleton->m_pUnk58->m_oDeadPlayerText;
     m_oText.SetStyle(pStyle);
     SetElementRGB(&m_oText, pStyle->m_afColour[0], pStyle->m_afColour[1], pStyle->m_afColour[2]);
 }
@@ -263,7 +263,7 @@ void APlayerHudPanel::SetHighlighted(TBOOL a_bHighlighted)
 TBOOL APlayerHudPanel::IsHealthLow()
 {
     const APlayerHudData *pData = lbl_8013524C->m_pData;
-    TINT iHealth = m_pPlayer->m_iUnk18;
+    TINT iHealth = m_pPlayer->m_iHealth;
     return iHealth > 0 && iHealth < pData->m_aiHealths[2];
 }
 

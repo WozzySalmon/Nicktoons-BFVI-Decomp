@@ -9,11 +9,11 @@ AGUIUnderline::AGUIUnderline()
     : m_pElement(TNULL)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnk5F4[0]));
-    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnk5F4[1]));
-    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnk5F4[2]));
-    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnk5F4[3]));
-    SetDelay(pData->m_fUnk604);
+    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[0]));
+    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[1]));
+    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[2]));
+    AddSection(T2GUITextureSectionManager::GetTextureSection(pData->m_aszUnderline[3]));
+    SetDelay(pData->m_fUnderlineDelay);
     m_bFixedSize = TTRUE;
 }
 
@@ -31,7 +31,7 @@ void AGUIUnderline::Tick(TFLOAT a_fDeltaTime)
     if (m_pElement) {
         TFLOAT fWidth, fHeight;
         m_pElement->GetDimensions(fWidth, fHeight);
-        SetFixedSize(fWidth, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk60C);
+        SetFixedSize(fWidth, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnderlineHeight);
     }
     AGUIAnimatedPicture::Tick(a_fDeltaTime);
 }

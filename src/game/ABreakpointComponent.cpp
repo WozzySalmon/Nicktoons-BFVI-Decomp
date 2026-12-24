@@ -41,7 +41,7 @@ void ABreakpointComponent::TickImp()
         T2SList<Breakpoint>::Iterator itPointEnd = it->m_oBreakpoints.End();
         for (; itPoint != itPointEnd; itPoint++) {
             TFLOAT fDuration = pAnimation->GetSkeletonInstance()->GetSkeleton()->GetSequence(pAnimation->GetSequence())->GetDuration();
-            if (itPoint->m_bUnk8 || pAnimation->GetTotalTime() <= fDuration) {
+            if (itPoint->m_bAtEnd || pAnimation->GetTotalTime() <= fDuration) {
                 TFLOAT fStart = pAnimation->GetSeqTime();
                 TFLOAT fTime = itPoint->m_fTime;
                 TFLOAT fEnd = pAnimation->GetSeqTime() + fDeltaTime * pAnimation->GetSpeed();

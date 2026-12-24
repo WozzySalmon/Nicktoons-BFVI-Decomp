@@ -59,7 +59,7 @@ static TVector4 s_vSpitOutPosition(0.0f, -4.6f, -2.6f);
 ASavageCabbage::ASavageCabbage()
     : m_bUnk90(TFALSE), m_iStage(0), m_iHead(0), m_bAllDead(TFALSE), m_fWaitTime(0.0f), m_pCaught(TNULL), m_pRoots(TNULL),
       m_oHeadFX1(this), m_oHeadFX2(this), m_oHeadFX3(this), m_pCollision(TNULL), m_iHits(0), m_fTurnSpeed(0.0f), m_pState(TNULL),
-      m_fNoTentacleTime(0.0f), m_iNumSpits(0), m_iNumSpitUps(0), m_bUnk420(TFALSE), m_fNoHitTime(0.0f),
+      m_fNoTentacleTime(0.0f), m_iNumSpits(0), m_iNumSpitUps(0), m_bInvulnerable(TFALSE), m_fNoHitTime(0.0f),
       m_cvSpitVelocity("cabbage_spit_vel", 9.5f), m_cvSpitDrop("cabbage_spit_drop", 5.0f), m_cvSpitMass("cabbage_spit_mass", 1.0f),
       m_cvSpitAir("cabbage_spit_air", 0.25f), m_cvSpitUpVelocity("cabbage_spitup_vel", 9.5f),
       m_cvSpitUpDrop("cabbage_spitup_drop", 5.0f), m_cvSpitUpMass("cabbage_spitup_mass", 3.0f),
@@ -205,8 +205,8 @@ void ASavageCabbage::Create()
         m_pCollision = new ACollisionObject(this, 1, 0);
         m_pCollision->SetHalfSize(s_avHeadSizes[0]);
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-        m_pCollision->m_iUnk8C = -0xB1;
-        m_pCollision->m_pUnk84 = m_apMeshes[0];
+        m_pCollision->m_iGroups = -0xB1;
+        m_pCollision->m_pModelInstance = m_apMeshes[0];
     }
     m_iUnk60 = 0x200;
 
@@ -253,7 +253,7 @@ TINT ASavageCabbage::GetNumDeadTentacles()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < NUM_TENTACLES; i++) {
-        if (m_apTentacles[i]->m_iUnk0C == ASavageCabbageTentacle::STATE_Dead)
+        if (m_apTentacles[i]->m_iEntityState == ASavageCabbageTentacle::STATE_Dead)
             iCount++;
     }
     return iCount;
@@ -263,7 +263,7 @@ TINT ASavageCabbage::GetRandomTentacle(TINT a_iExcept)
 {
     TINT iCount = 0;
     for (TINT i = 0; i < NUM_TENTACLES; i++) {
-        if (m_apTentacles[i]->m_iUnk0C == ASavageCabbageTentacle::STATE_Dead)
+        if (m_apTentacles[i]->m_iEntityState == ASavageCabbageTentacle::STATE_Dead)
             iCount++;
     }
     TINT iAlive = NUM_TENTACLES - iCount;
@@ -273,7 +273,7 @@ TINT ASavageCabbage::GetRandomTentacle(TINT a_iExcept)
     TINT iIndex;
     TINT i;
     for (i = 0, iIndex = 0; i < NUM_TENTACLES; i++) {
-        if (i != a_iExcept && m_apTentacles[i]->m_iUnk0C != ASavageCabbageTentacle::STATE_Dead) {
+        if (i != a_iExcept && m_apTentacles[i]->m_iEntityState != ASavageCabbageTentacle::STATE_Dead) {
             if (iIndex == iRandom)
                 return i;
             iIndex++;
@@ -299,7 +299,7 @@ TBOOL ASavageCabbage::CanGrab()
         return TFALSE;
     APlayerEntity *pPlayer1 = pEntry1->m_pPlayer;
     APlayerEntity *pPlayer2 = TNULL;
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2)
         pPlayer2 = pEntry2->m_pPlayer;
     if (!pPlayer1->IsDead() && !pPlayer1->m_bInDeathZone)
         return TTRUE;
@@ -339,7 +339,7 @@ void ASavageCabbage::SelectHead(TINT a_iHead)
             break;
     }
     m_pCollision->SetHalfSize(s_avHeadSizes[m_iHead]);
-    m_pCollision->m_pUnk84 = m_apMeshes[m_iHead];
+    m_pCollision->m_pModelInstance = m_apMeshes[m_iHead];
 }
 
 void ASavageCabbage::TurnToPlayer(TFLOAT a_fDeltaTime)
@@ -408,7 +408,7 @@ void ASavageCabbage::Tick(TFLOAT a_fDeltaTime)
     if (GetNumDeadTentacles() == NUM_TENTACLES)
         m_fNoTentacleTime += a_fDeltaTime;
 
-    TBOOL bAllDead = APlayerManager::ms_pSingleton->m_bUnk3C;
+    TBOOL bAllDead = APlayerManager::ms_pSingleton->m_bAllDead;
     if (!bAllDead && m_bAllDead == TTRUE) {
         // The players are back: from the start.
         SelectHead(0);
@@ -496,12 +496,12 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 }
                 AFlythroughState *pState = new (g_apPoolBlocks[0]) AFlythroughState("GBCS-00");
                 AGameStateController::ms_pSingleton->PushState(pState);
-                m_bUnk420 = TFALSE;
+                m_bInvulnerable = TFALSE;
                 m_fWaitTime = 10.0f;
             }
             if (!m_oVomitFX.IsFinished())
                 m_oVomitFX.StopInstant();
-            m_pCollision->m_iUnk8C = 0;
+            m_pCollision->m_iGroups = 0;
             break;
         }
         case STATE_Angry:
@@ -511,7 +511,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
             m_iNumSpitUps = 0;
             if (m_pCaught) {
                 m_apTentacles[GetRandomTentacle(-1)]->Attack(m_pCaught->m_pEntry, 0.0f);
-                if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2) {
+                if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2) {
                     APlayerEntity *pPlayer1 = APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_pPlayer;
                     APlayerEntity *pPlayer2 = APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
                     if (pPlayer2 != m_pCaught)
@@ -529,7 +529,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 APlayer *pEntry2 = APlayerManager::ms_pSingleton->GetPlayerAt(1);
                 APlayerEntity *pPlayer1 = pEntry1->m_pPlayer;
                 APlayerEntity *pPlayer2 = TNULL;
-                if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2)
+                if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2)
                     pPlayer2 = pEntry2->m_pPlayer;
                 if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_bInDeathZone) {
                     if (pPlayer1->IsDead() == TTRUE || pPlayer1->m_bInDeathZone == 1) {
@@ -563,7 +563,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 break;
             }
             APlayerEntity *pPlayer;
-            if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
+            if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
                 pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
             else
                 pPlayer = pEntry->m_pPlayer;
@@ -602,7 +602,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                 break;
             }
             APlayerEntity *pPlayer;
-            if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
+            if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2 && ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0)
                 pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
             else
                 pPlayer = pEntry->m_pPlayer;
@@ -643,7 +643,7 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
             m_apHeads[m_iHead]->m_pModelInstance->GetMatrix(oMatrix);
             m_vVomitStart = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
             m_vVomitStart.Multiply(-1.0f);
-            if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2) {
+            if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2) {
                 // From one player to the other.
                 APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
                 m_vVomitTarget = pPlayer->GetPosition() - GetPosition();
@@ -746,14 +746,14 @@ void ASavageCabbage::OnLeaveState(TINT a_iState)
         case STATE_Idle:
             break;
         case STATE_Close:
-            m_pCollision->m_iUnk8C = -0xB1;
+            m_pCollision->m_iGroups = -0xB1;
             break;
     }
 }
 
 void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
         case STATE_Idle:
             if (m_fWaitTime > 0.0f) {
                 m_fWaitTime -= a_fDeltaTime;
@@ -798,7 +798,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
                 SetState(STATE_Grab);
             break;
         case STATE_Grab:
-            if (m_fUnk6C > m_oTentacle.m_fDelay + m_oTentacle.m_iSmallCount * m_oTentacle.m_fInterval + m_oTentacle.m_fLargeAttackLength + 1.0f)
+            if (m_fStateTime > m_oTentacle.m_fDelay + m_oTentacle.m_iSmallCount * m_oTentacle.m_fInterval + m_oTentacle.m_fLargeAttackLength + 1.0f)
                 SetState(STATE_EndGrab);
             break;
         case STATE_EndGrab:
@@ -816,7 +816,7 @@ void ASavageCabbage::UpdateHead1(TFLOAT a_fDeltaTime)
         case STATE_SpitOut2:
         case STATE_SpitOut3:
             if (HasStateTimedOut())
-                SetState(m_iUnk0C + 1);
+                SetState(m_iEntityState + 1);
             break;
         case STATE_SpitOut4:
             if (HasStateTimedOut()) {
@@ -850,7 +850,7 @@ inline void ASavageCabbage::HitAllAround(TFLOAT a_fRadius)
 
 void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
         case STATE_Idle:
             if (m_fWaitTime > 0.0f) {
                 m_fWaitTime -= a_fDeltaTime;
@@ -921,7 +921,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                 SetState(STATE_Grab);
             break;
         case STATE_Grab:
-            if (m_fUnk6C > m_oTentacle.m_fDelay + m_oTentacle.m_iSmallCount * m_oTentacle.m_fInterval + m_oTentacle.m_fLargeAttackLength + 1.0f)
+            if (m_fStateTime > m_oTentacle.m_fDelay + m_oTentacle.m_iSmallCount * m_oTentacle.m_fInterval + m_oTentacle.m_fLargeAttackLength + 1.0f)
                 SetState(STATE_EndGrab);
             break;
         case STATE_EndGrab:
@@ -972,7 +972,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
         case STATE_SpitOut2:
         case STATE_SpitOut3:
             if (HasStateTimedOut())
-                SetState(m_iUnk0C + 1);
+                SetState(m_iEntityState + 1);
             break;
         case STATE_SpitOut4:
             if (HasStateTimedOut()) {
@@ -987,7 +987,7 @@ void ASavageCabbage::UpdateHead2(TFLOAT a_fDeltaTime)
                 AGameEventManager::ms_pSingleton->DoEvent(TString8("A2L4-007"), 0);
                 m_iStage++;
                 HitAllAround(4.0f);
-                m_bUnk420 = TFALSE;
+                m_bInvulnerable = TFALSE;
                 SetState(STATE_Idle);
             }
             break;
@@ -999,7 +999,7 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     m_apHeads[2]->m_pModelInstance->GetBoneMatrix(m_iVomitNode, &oMatrix);
     m_oVomitFX.SetTransform(oMatrix);
-    switch (m_iUnk0C) {
+    switch (m_iEntityState) {
         case STATE_Idle:
             if (HasStateTimedOut())
                 SetState(STATE_AmusingIdle);
@@ -1051,14 +1051,14 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
 
 void ASavageCabbage::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iUnk0 != 5 || m_iUnk0C == STATE_NextHead)
+    if (a_rcPacket.m_iUnk0 != 5 || m_iEntityState == STATE_NextHead)
         return;
     TBOOL bCanBeHit = GetNumDeadTentacles() == NUM_TENTACLES;
     if (bCanBeHit != TTRUE || m_fNoHitTime > 0.0f)
         return;
     m_fNoHitTime = 0.25f;
     const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pUnk4;
-    if (!m_bUnk420)
+    if (!m_bInvulnerable)
         m_iHits += pMessage->m_iDamage;
     if (m_iHits >= m_aiHitPoints[m_iHead]) {
         if (m_iHead == 2) {
@@ -1066,7 +1066,7 @@ void ASavageCabbage::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         } else {
             SelectHead(m_iHead + 1);
             if (m_iHead != 2)
-                m_bUnk420 = TTRUE;
+                m_bInvulnerable = TTRUE;
             if (m_iHead == 2) {
                 AGameEventManager::ms_pSingleton->DoEvent(TString8("A2L4-007"), 0);
                 m_iStage++;
@@ -1081,7 +1081,7 @@ void ASavageCabbage::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         }
     } else if (m_iHead == 2) {
         PlayAnimation(this, ANIMATION_VomitFlinch, 0.1f);
-    } else if (m_iUnk0C == STATE_Shake) {
+    } else if (m_iEntityState == STATE_Shake) {
         PlayAnimation(this, ANIMATION_Flinch, 0.1f);
     } else {
         SetState(STATE_Flinch);
@@ -1230,19 +1230,19 @@ void ASavageCabbage::CheckVomitHits()
     TFLOAT fBottom = fTop - m_cvVomitHeight.GetFloat();
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
-        if (this == pEntity || !pEntity->GetCollisionObject() || !pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iUnk8C) ||
+        if (this == pEntity || !pEntity->GetCollisionObject() || !pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iGroups) ||
             !(pEntity->GetFlags() & 0x10))
             continue;
         TINT iNumMeshes;
-        if (pEntity->GetCollisionObject()->m_pUnk84)
-            iNumMeshes = pEntity->GetCollisionObject()->m_pUnk84->m_pMeshes->Size();
+        if (pEntity->GetCollisionObject()->m_pModelInstance)
+            iNumMeshes = pEntity->GetCollisionObject()->m_pModelInstance->m_pMeshes->Size();
         else
             iNumMeshes = 1;
         for (TINT j = 0; j < iNumMeshes; j++) {
             TVector4 vCenter;
             TVector4 vHalfSize;
-            if (pEntity->GetCollisionObject()->m_pUnk84) {
-                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pUnk84;
+            if (pEntity->GetCollisionObject()->m_pModelInstance) {
+                ACollisionModelInstance *pMeshes = pEntity->GetCollisionObject()->m_pModelInstance;
                 vHalfSize = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldHalfSize(pMeshes);
                 vCenter = pMeshes->m_pMeshes->GetMeshes()[j]->GetWorldCenter(pMeshes);
                 vCenter.y += vHalfSize.y;
@@ -1278,7 +1278,7 @@ TBOOL ASavageCabbage::CanGrabAfterSpitUp()
         return TFALSE;
     APlayerEntity *pPlayer1 = pEntry->m_pPlayer;
     APlayerEntity *pPlayer2 = TNULL;
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == 2)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2)
         pPlayer2 = APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_pPlayer;
     if (pPlayer2 && !pPlayer2->IsDead() && !pPlayer2->m_bInDeathZone) {
         if (pPlayer1->IsDead() != TTRUE && pPlayer1->m_bInDeathZone != 1 && pPlayer1->GetMotor()->IsOnGround(g_fOnGroundTime) &&
@@ -1296,7 +1296,7 @@ TBOOL ASavageCabbage::CanGrabAfterSpitUp()
 
 void ASavageCabbage::Catch(APlayerEntity *a_pPlayer)
 {
-    if (m_pCaught || m_iUnk0C == STATE_StartGrab || m_iUnk0C == STATE_Grab || m_iUnk0C == STATE_EndGrab)
+    if (m_pCaught || m_iEntityState == STATE_StartGrab || m_iEntityState == STATE_Grab || m_iEntityState == STATE_EndGrab)
         return;
     if (a_pPlayer->IsDead() == TTRUE || a_pPlayer->m_bInDeathZone == 1)
         return;

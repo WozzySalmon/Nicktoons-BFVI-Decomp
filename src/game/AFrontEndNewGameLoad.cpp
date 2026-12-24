@@ -25,5 +25,5 @@ void AFrontEndNewGameLoad::OnRemoval()
 
 TBOOL AFrontEndNewGameLoad::WasControllerRemoved()
 {
-    return AAutosaveManager::GetSingleton()->m_iUnk35C != 0;
+    return AAutosaveManager::GetSingleton()->m_iCardChanged != 0;
 }

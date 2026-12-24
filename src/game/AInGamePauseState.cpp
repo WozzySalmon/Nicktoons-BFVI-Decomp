@@ -47,19 +47,19 @@ void AInGamePauseState::OnInsertion()
     const TWCHAR *wszAutosave = T2Locale::ms_pSingleton->GetString(0x2A);
     const TWCHAR *wszQuit = T2Locale::ms_pSingleton->GetString(0x2D);
     const TWCHAR *wszLeave = T2Locale::ms_pSingleton->GetString(0x43);
-    m_oUnk2C.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
-    m_oUnk2C.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C)->SetEnabled(m_bBaseCamp);
-    m_oUnk2C.AddButton(wszAudio, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.AddButton(wszControls, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk34);
+    m_oMenu.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText)->SetEnabled(m_bBaseCamp);
+    m_oMenu.AddButton(wszAudio, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.AddButton(wszControls, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
     if (!TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled)
-        m_oUnk2C.AddButton(wszAutosave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_oMenu.AddButton(wszAutosave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
     if (m_bQuit == TTRUE)
-        m_oUnk2C.AddButton(wszQuit, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
+        m_oMenu.AddButton(wszQuit, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
     else
-        m_oUnk2C.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk10C);
-    m_oUnk2C.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk3EC, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
-    m_oUnk2C.Layout(0);
+        m_oMenu.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonText);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk580);
+    m_oMenu.Layout(0);
     m_oInput.AddMapping(6, TFALSE, -1.0f);
     m_oInput.Update(0.0f);
     StartFades();
@@ -79,8 +79,8 @@ void AInGamePauseState::OnInsertion()
         m_oRight.SetAnchors(0, 2);
         TFLOAT fScreenWidth, fScreenHeight;
         AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
-        m_oLeft.m_oTransform.SetTranslation(pData->m_fUnk86C, 0.0f);
-        m_oRight.m_oTransform.SetTranslation(fScreenWidth - pData->m_fUnk86C * 2.0f, 0.0f);
+        m_oLeft.m_oTransform.SetTranslation(pData->m_fPausePictureSide, 0.0f);
+        m_oRight.m_oTransform.SetTranslation(fScreenWidth - pData->m_fPausePictureSide * 2.0f, 0.0f);
 
         TString8 strNotFound;
         for (TINT i = 0; i < iNumFinds; i++) {
@@ -100,7 +100,7 @@ void AInGamePauseState::OnInsertion()
         }
 
         m_oHint.SetAnchors(1, 7);
-        m_oHint.m_oTransform.SetTranslation(0.0f, pData->m_fUnk870);
+        m_oHint.m_oTransform.SetTranslation(0.0f, pData->m_fPauseTextTop);
         m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnkAC);
         m_oHint.SetAlpha(0.0f);
         m_oFade.AddElement(&m_oHint);
@@ -122,7 +122,7 @@ void AInGamePauseState::OnInsertion()
 void AInGamePauseState::OnRemoval()
 {
     ShowFinds(TFALSE);
-    switch (m_iUnk159C) {
+    switch (m_iChosen) {
     case ENTRY_BaseCamp: {
         AReturnToBaseCampState *pState = new (g_apPoolBlocks[0]) AReturnToBaseCampState();
         pState->Enter(14);
@@ -154,7 +154,7 @@ void AInGamePauseState::OnRemoval()
         }
         break;
     default:
-        AInputManager2::ms_pSingleton->m_oUnk138 = AInputDeviceHandle();
+        AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
         lbl_801352C8->m_iUnk494 = 0;
         break;
     }
@@ -203,7 +203,7 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
 
 TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk2C.m_iState == AGUIMenu::STATE_Open) {
+    if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
         m_oUnk1BC4.Update(a_fDeltaTime);
         m_oFade.Update(a_fDeltaTime);
     }
@@ -217,7 +217,7 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AInGamePauseState::InitQuitOption()
 {
-    if (APlayerManager::ms_pSingleton->m_oUnk04.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
         m_bQuit = TTRUE;
 }
 
@@ -239,8 +239,8 @@ void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pPare
     // The height the parent has so far is where the new element goes.
     TFLOAT fTop = fParentHeight;
     a_pElement->SetAnchors(1, 1);
-    a_pElement->GetTransform().SetTranslation(0.0f, fTop + pData->m_fUnk874);
-    a_pParent->SetDimensions(TMath::Max(fWidth, fParentWidth), fTop + fHeight + pData->m_fUnk874);
+    a_pElement->GetTransform().SetTranslation(0.0f, fTop + pData->m_fPauseGap);
+    a_pParent->SetDimensions(TMath::Max(fWidth, fParentWidth), fTop + fHeight + pData->m_fPauseGap);
     a_pParent->AddChildTail(a_pElement);
 }
 
@@ -248,14 +248,14 @@ void AInGamePauseState::StartFades()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
     AAnimatedValueSettings oParams;
-    oParams.m_iUnk0C = 1;
-    oParams.m_fUnk00 = 1.0f;
-    oParams.m_iUnk18 = 0;
-    oParams.m_fUnk14 = pData->m_fUnk87C;
-    oParams.m_fUnk04 = 0.0f;
-    oParams.m_fUnk10 = 0.0f;
-    oParams.m_fUnk08 = 1.0f;
+    oParams.m_iHasStopValue = 1;
+    oParams.m_fMax = 1.0f;
+    oParams.m_iMode = 0;
+    oParams.m_fPeriod = pData->m_fUnk87C;
+    oParams.m_fMin = 0.0f;
+    oParams.m_fStartValue = 0.0f;
+    oParams.m_fStopValue = 1.0f;
     m_oFade.Start(oParams, TNULL);
-    oParams.m_fUnk08 = pData->m_fUnk878;
+    oParams.m_fStopValue = pData->m_fPauseFade;
     m_oUnk1BC4.Start(oParams, TNULL);
 }

@@ -62,11 +62,11 @@ void ATrophyViewerState::OnInsertion()
     TFLOAT fScreenWidth, fScreenHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
 
-    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
     m_pFrame->SetAnchors(1, 1);
-    m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk374);
+    m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pUnk58->m_oMenuFrame);
     m_pFrame->SetTransform(0.0f, 10.0f, 0.0f);
     m_pFrame->SetDimensions(610.0f, 410.0f);
     m_pFrame->m_bClipContent = TTRUE;
@@ -333,6 +333,6 @@ void ATrophyViewerState::OnRemoval()
 
     g_oTheApp.SetPaused(TFALSE);
     SetRenderMask(lbl_80135764 | 9);
-    AInputManager2::ms_pSingleton->m_oUnk138 = AInputDeviceHandle();
+    AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
     AGameState::OnRemoval();
 }

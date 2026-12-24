@@ -35,7 +35,7 @@ AGreatCarapaceBack::~AGreatCarapaceBack()
 {
     delete m_pModel;
     if (m_pCollision) {
-        delete m_pCollision->m_pUnk84;
+        delete m_pCollision->m_pModelInstance;
         delete m_pCollision;
     }
 }
@@ -62,14 +62,14 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
         if (pMeshes) {
             ACollisionModelInstance *pMesh = new ACollisionModelInstance();
             pMesh->Create(pMeshes, m_pModel->m_pModelInstance->m_pUnk4C);
-            m_pCollision->m_pUnk84 = pMesh;
+            m_pCollision->m_pModelInstance = pMesh;
         } else {
             m_pCollision->SetHalfSize(GetHalfSize());
         }
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
     m_iUnk60 = 0x200;
-    m_pCollision->m_iUnk8C = -0xB1;
+    m_pCollision->m_iGroups = -0xB1;
 }
 
 void AGreatCarapaceBack::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -101,7 +101,7 @@ void AGreatCarapaceBack::SetBBox(TVector4 a_vHalfSize)
     m_fUnk68 = a_vHalfSize.Magnitude();
     if (m_pCollision) {
         m_pCollision->SetHalfSize(a_vHalfSize);
-        m_pCollision->m_iUnk8C = -0xB1;
+        m_pCollision->m_iGroups = -0xB1;
     }
 }
 
@@ -129,9 +129,9 @@ void AGreatCarapaceBack::SetVisible(TBOOL a_bVisible)
         m_pModel->m_pModelInstance->SetVisible(a_bVisible);
     if (m_pCollision) {
         if (a_bVisible)
-            m_pCollision->m_iUnk8C = -0xB1;
+            m_pCollision->m_iGroups = -0xB1;
         else
-            m_pCollision->m_iUnk8C = 0;
+            m_pCollision->m_iGroups = 0;
     }
 }
 

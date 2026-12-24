@@ -33,14 +33,14 @@ void ABonusLevelTimer::Init()
     AddChildTail(&m_oSpiral);
     SetTime(0.0f);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TFLOAT fScale = pData->m_fUnk970;
+    TFLOAT fScale = pData->m_fBonusTimerScale;
     m_oText.SetFont(m_pFont, 0.0f);
     m_oText.SetText(m_wszTime);
     m_oText.SetAnchors(4, 4);
     m_oText.SetScale(fScale);
     m_oText.SetAlign(0);
     m_oText.SetHeight(m_pFont->GetLineHeight() * fScale);
-    m_oText.GetTransform().SetTranslation(pData->m_vUnk974.x, pData->m_vUnk974.y);
+    m_oText.GetTransform().SetTranslation(pData->m_vBonusTimerText.x, pData->m_vBonusTimerText.y);
     AddChildTail(&m_oText);
 }
 
@@ -63,10 +63,10 @@ void ABonusLevelTimer::Update(TFLOAT a_fTime, TBOOL a_bCountsDown, TFLOAT a_fDel
     else if (a_fTime <= a_fLowTime)
         bLow = TTRUE;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pUnk58;
-    TUINT32 uiColour = PackColour(pData->m_afUnk97C[0], pData->m_afUnk97C[1], pData->m_afUnk97C[2], 1.0f);
+    TUINT32 uiColour = PackColour(pData->m_afBonusTimerColour[0], pData->m_afBonusTimerColour[1], pData->m_afBonusTimerColour[2], 1.0f);
     if (bLow) {
         if (m_bFlash)
-            uiColour = PackColour(pData->m_afUnk988[0], pData->m_afUnk988[1], pData->m_afUnk988[2], 1.0f);
+            uiColour = PackColour(pData->m_afBonusTimerLowColour[0], pData->m_afBonusTimerLowColour[1], pData->m_afBonusTimerLowColour[2], 1.0f);
         m_fFlashTime -= a_fDeltaTime;
         if (m_fFlashTime <= 0.0f) {
             m_bFlash ^= TTRUE;
@@ -86,5 +86,5 @@ void ABonusLevelTimer::SetTime(TFLOAT a_fTime)
     TINT iTime = TMath::CeilToInt(a_fTime);
     iTime = TMath::Max(iTime, 0);
     TStringManager::String16Format(m_wszTime, 4, (const TWCHAR *)"\0%\0d\0", iTime);
-    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, AGUIManager::ms_pSingleton->m_pUnk58->m_fUnk970));
+    m_oText.SetWidth(m_pFont->GetTextWidth(m_wszTime, AGUIManager::ms_pSingleton->m_pUnk58->m_fBonusTimerScale));
 }
