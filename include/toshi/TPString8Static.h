@@ -7,8 +7,8 @@
 // into a list, and InitialiseStatic gives every string in the list its pooled
 // string once the pool exists (AApplication::CreateUnk59C4). The game has
 // 638 of them, built in the static initialisers of 89 units. Not in the other
-// Toshi games: the class and function names are made up. The code is at the
-// start of src/game/TString16.cpp.
+// Toshi games: the class and function names are made up. Its code is in
+// Nicktoons Unite! (src/toshi/TString.cpp there); nothing in this game uses it.
 class TPString8Static {
 public:
     TPString8Static(const TCHAR *a_szString = TNULL);
