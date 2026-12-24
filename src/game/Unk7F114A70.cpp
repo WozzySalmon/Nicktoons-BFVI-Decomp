@@ -293,7 +293,7 @@ TINT ATimmy::GetNextAttackState(TINT a_iState)
     return -1;
 }
 
-TBOOL ATimmy::Unk147(TINT a_iState)
+TBOOL ATimmy::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -301,7 +301,7 @@ TBOOL ATimmy::Unk147(TINT a_iState)
     return bResult;
 }
 
-TBOOL ATimmy::Unk129(TINT a_iState)
+TBOOL ATimmy::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -317,7 +317,7 @@ TBOOL ATimmy::Unk129(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ATimmy::Unk141(TINT a_iState)
+TBOOL ATimmy::CanJumpFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -327,7 +327,7 @@ TBOOL ATimmy::Unk141(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ATimmy::Unk151(TINT a_iState)
+TBOOL ATimmy::CanSwapFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -337,7 +337,7 @@ TBOOL ATimmy::Unk151(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ATimmy::Unk145(TINT a_iState)
+TBOOL ATimmy::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -347,7 +347,7 @@ TBOOL ATimmy::Unk145(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ATimmy::Unk153(TINT a_iState)
+TBOOL ATimmy::CanClimbFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -357,7 +357,7 @@ TBOOL ATimmy::Unk153(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ATimmy::Unk149(TINT a_iState)
+TBOOL ATimmy::CanUseFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:

@@ -71,7 +71,7 @@ void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)
     m_fUnk2E8 = 10.5f;
 }
 
-void AProjectileTurretMissile::Unk11()
+void AProjectileTurretMissile::Disappear()
 {
     if (m_pUnk2E0 != TNULL)
     {
@@ -86,7 +86,7 @@ void AProjectileTurretMissile::Tick(TFLOAT a_fDeltaTime)
 {
     m_fUnk2E8 -= a_fDeltaTime;
     if (m_fUnk2E8 < 0.0f)
-        Unk11();
+        Disappear();
     else
     {
         AGenericProjectile::Tick(a_fDeltaTime);
@@ -107,25 +107,25 @@ void AProjectileTurretMissile::UpdateModel()
 
 void AProjectileTurretMissile::OnHitWorld(TUnk7F15C448Result *a_pUnk)
 {
-    Unk11();
+    Disappear();
 }
 
 void AProjectileTurretMissile::OnHitPlayer(TUnk7F15C448Result *a_pUnk)
 {
     HitEntity(a_pUnk);
-    Unk11();
+    Disappear();
 }
 
 void AProjectileTurretMissile::OnHitEnemy(TUnk7F15C448Result *a_pUnk)
 {
     HitEntity(a_pUnk);
-    Unk11();
+    Disappear();
 }
 
 void AProjectileTurretMissile::OnHitEntity(TUnk7F15C448Result *a_pUnk)
 {
     HitEntity(a_pUnk);
-    Unk11();
+    Disappear();
 }
 
 TFLOAT AProjectileTurretMissile::UnkStripped() { return -1.0f; }

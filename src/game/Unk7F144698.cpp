@@ -67,8 +67,8 @@ public:
     virtual void PostCreate() __asm__("PostCreate__6ALight");
     virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("ProcessParams__6ALightP13AEntityParams");
     virtual void v22() __asm__("PreRenderUpdate__6ALight");
-    virtual void v36() __asm__("Unk36__6ALight");
-    virtual void v37() = 0;
+    virtual void v36() __asm__("FindEntities__6ALight");
+    virtual void LightEntity(ABaseEntity *a_pEntity) = 0;
     virtual void v38() = 0;
 
     TUINT32 m_uiColor;
@@ -85,7 +85,7 @@ public:
     virtual ~ADirectionalLight();
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
-    virtual void v37() __asm__("fn_7F1448B4");
+    virtual void LightEntity(ABaseEntity *a_pEntity);
     virtual void v38() __asm__("fn_7F1448B8");
 };
 
@@ -119,5 +119,5 @@ TClass ADirectionalLight::ms_oClass("ADirectionalLight", &ALight::ms_oClass, ADi
                        ADirectionalLight::InitialiseClass, ADirectionalLight::DeinitialiseClass, 0x0,
                        sizeof(ADirectionalLight), 16);
 
-inline void ADirectionalLight::v37() {}
+inline void ADirectionalLight::LightEntity(ABaseEntity *a_pEntity) {}
 inline void ADirectionalLight::v38() {}

@@ -160,7 +160,7 @@ TBOOL TUnk7F14A068::UpdateSearch()
     return TFALSE;
 }
 
-TINT fn_7F14A768(ABaseEntity *a_pEntity)
+TINT TryStartTeleport(ABaseEntity *a_pEntity)
 {
     TeleportBlockerFunctor oFunctor;
     oFunctor.m_bBlocked = TFALSE;

@@ -22,7 +22,7 @@ extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 extern TUnk80135580 *lbl_80135580;
 
 // game/Unk7F14A068.cpp
-TINT fn_7F14A768(ABaseEntity *a_pEntity);
+TINT TryStartTeleport(ABaseEntity *a_pEntity);
 TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition);
 
 // The data of the packets 5 to 7: a hit.
@@ -128,7 +128,7 @@ TBOOL APlayerBehaviour::TryTeleport()
 
     if (m_fTeleportTimer > 0.0f)
         return TFALSE;
-    return fn_7F14A768(GetPlayer()) == 1;
+    return TryStartTeleport(GetPlayer()) == 1;
 }
 
 TBOOL APlayerBehaviour::StartTeleportSearch()

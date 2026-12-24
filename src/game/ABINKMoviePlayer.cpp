@@ -259,7 +259,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     }
 
     if (a_eFlags & PLAYFLAGS_TEXTURE) {
-        m_pTexture = lbl_80135748->Unk7F186B18(6, 2, NextPowerOfTwo(m_hBink->Width), NextPowerOfTwo(m_hBink->Height), 8, 0, TNULL, TNULL, TNULL);
+        m_pTexture = lbl_80135748->CreateTexture(6, 2, NextPowerOfTwo(m_hBink->Width), NextPowerOfTwo(m_hBink->Height), 8, 0, TNULL, TNULL, TNULL);
         m_bToTexture = TTRUE;
     }
 

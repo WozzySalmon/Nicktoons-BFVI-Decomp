@@ -497,8 +497,8 @@ void TUnk7F18585C::Unlock()
 TUnk7F1869B0::TUnk7F1869B0()
 {
     lbl_80135748 = this;
-    m_pUnk04 = Unk7F186B18(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    m_pUnk08 = Unk7F186B18(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pUnk08 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pUnk04->Lock();
     TUINT16 *p1 = (TUINT16 *)m_pUnk08->Lock();
     TUINT16 uiColor0 = 0xFFFF;
@@ -526,7 +526,7 @@ TUnk7F1869B0::~TUnk7F1869B0()
     lbl_80135748 = TNULL;
 }
 
-TUnk7F18585C *TUnk7F1869B0::Unk7F186B18(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,
+TUnk7F18585C *TUnk7F1869B0::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,
                                         TUINT a_ui4, TUINT a_ui5, void *a_pData, void *a_pUnk0,
                                         void *a_pUnk1)
 {

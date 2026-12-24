@@ -24,7 +24,7 @@ public:
     virtual TINT CheckForControllerRemoval();
     virtual TINT GetMenuID() { return m_iUnk15C8; }
 
-    void Unk7F044C88(TINT a_iState);
+    void SetChosenEntry(TINT a_iState);
     // Goes back to the menu before this one.
     void GoBack();
     void ShowButtonPrompts(TBOOL a_bUnk);

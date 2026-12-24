@@ -26,5 +26,5 @@ ASyncAutosaveState::ASyncAutosaveState() : SaveLoadSKU(g_oTheApp.m_pUnk28, TTRUE
 void ASyncAutosaveState::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    AAutosaveManager::GetSingleton()->OnSaveFinished(Unk26());
+    AAutosaveManager::GetSingleton()->OnSaveFinished(GetResult());
 }

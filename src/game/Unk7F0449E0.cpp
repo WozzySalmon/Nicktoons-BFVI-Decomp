@@ -66,7 +66,7 @@ void ABaseMenuState::OnInsertion()
     AGameState::OnInsertion();
 }
 
-void ABaseMenuState::Unk7F044C88(TINT a_iState)
+void ABaseMenuState::SetChosenEntry(TINT a_iState)
 {
     m_iUnk159C = a_iState;
 }

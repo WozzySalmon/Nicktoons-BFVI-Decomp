@@ -75,7 +75,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
     }
     case 2:
         if (m_pPlayerBehaviour->m_pAttacker)
-            ((AEnemy *)m_pPlayerBehaviour->m_pAttacker)->Unk89(GetPlayer());
+            ((AEnemy *)m_pPlayerBehaviour->m_pAttacker)->ForgetEnemy(GetPlayer());
         return AAISchedule::StartTask(2);
     case TASK_WalkToHint:
     case TASK_GoToHint: {

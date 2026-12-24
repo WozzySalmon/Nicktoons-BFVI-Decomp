@@ -39,7 +39,7 @@ TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (AAutosaveManager::GetSingleton()->IsUnk35C())
             pLoad->Unk25();
         else
-            pLoad->Unk23();
+            pLoad->StartNewGameLoad();
         AGameStateController::ms_pSingleton->PushState(pLoad);
         return TFALSE;
     }

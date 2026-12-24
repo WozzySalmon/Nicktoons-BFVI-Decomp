@@ -82,14 +82,14 @@ public:
     virtual TINT GetFidgetState(TINT a_iIndex) { return -1; }
     virtual TBOOL IsFidgetState(TINT a_iState) { return TFALSE; }
     virtual void UpdateAttack(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk128(TINT a_iState);
-    virtual TBOOL Unk129(TINT a_iState);
-    virtual TBOOL Unk141(TINT a_iState);
+    virtual TBOOL IsSpecialState(TINT a_iState);
+    virtual TBOOL IsComboState(TINT a_iState);
+    virtual TBOOL CanJumpFromState(TINT a_iState);
     virtual TBOOL CanDoubleJump();
-    virtual TBOOL Unk145(TINT a_iState);
-    virtual TBOOL Unk147(TINT a_iState);
+    virtual TBOOL CanAttackFromState(TINT a_iState);
+    virtual TBOOL CanChainFromState(TINT a_iState);
     virtual TBOOL CanSwap();
-    virtual TBOOL Unk151(TINT a_iState);
+    virtual TBOOL CanSwapFromState(TINT a_iState);
 
     const Data *GetData() const TSTRIPPED;
 

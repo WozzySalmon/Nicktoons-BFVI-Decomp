@@ -1141,7 +1141,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         m_iNumAttacks++;
         SetState(m_iAttackState);
     }
-    if (IsAttackPressed(this) == TTRUE && Unk129(m_iUnk0C) == TTRUE) {
+    if (IsAttackPressed(this) == TTRUE && IsComboState(m_iUnk0C) == TTRUE) {
         m_uiButtons |= BUTTON_Attack;
         m_uiPlayerFlags |= FLAG_NextAttack;
     }
@@ -1162,7 +1162,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
         if (m_iUnk120 == TTRUE)
             m_pEntry->UseEnergy(GetSpecialCost());
     }
-    if (Unk129(m_iUnk0C) == TTRUE && IsLaunched(GetMotor()) == TTRUE) {
+    if (IsComboState(m_iUnk0C) == TTRUE && IsLaunched(GetMotor()) == TTRUE) {
         // Don't lunge off an edge.
         TVector4 vPosition = GetPosition();
         AGroundFunctor oFunctor;
@@ -1178,7 +1178,7 @@ TBOOL APlayerEntity::CanGoOnAttacking()
 {
     if (IsTrapped() != TTRUE && (HasPlayerFlag(FLAG_HasHit) || HasPlayerFlag(FLAG_Attacking) || s_cvUnlimitedChaining.GetBool()) &&
         GetMotor()->IsOnGround(0.3f))
-        return Unk147(m_iUnk0C);
+        return CanChainFromState(m_iUnk0C);
     return TFALSE;
 }
 
@@ -1274,7 +1274,7 @@ TBOOL APlayerEntity::CanBounce()
     GetStates();
     if (IsJumpState(m_iUnk0C))
         return TTRUE;
-    return Unk141(m_iUnk0C) == TTRUE;
+    return CanJumpFromState(m_iUnk0C) == TTRUE;
 }
 
 TBOOL APlayerEntity::CanJump()
@@ -1298,12 +1298,12 @@ TBOOL APlayerEntity::CanJump()
         m_iUnk0C == pStates->m_iDoubleJumpLand || m_iUnk0C == pStates->m_iRunDoubleJumpLand || m_iUnk0C == pStates->m_iFall ||
         m_iUnk0C == pStates->m_iFallLand)
         return TTRUE;
-    return Unk141(m_iUnk0C) == TTRUE;
+    return CanJumpFromState(m_iUnk0C) == TTRUE;
 }
 
 TBOOL APlayerEntity::CanMove()
 {
-    if (IsClimbState(m_iUnk0C) != TTRUE && IsRecoilState(m_iUnk0C) != TTRUE && IsDeadState(m_iUnk0C) != TTRUE && Unk129(m_iUnk0C) != TTRUE && IsTrapped() != TTRUE && IsCatapultState(m_iUnk0C) != TTRUE && GetStates()->m_iShellPickUp != m_iUnk0C && GetStates()->m_iShellReady != m_iUnk0C && IsPoundState(m_iUnk0C) != TTRUE && GetStates()->m_iWadeJump != m_iUnk0C) {
+    if (IsClimbState(m_iUnk0C) != TTRUE && IsRecoilState(m_iUnk0C) != TTRUE && IsDeadState(m_iUnk0C) != TTRUE && IsComboState(m_iUnk0C) != TTRUE && IsTrapped() != TTRUE && IsCatapultState(m_iUnk0C) != TTRUE && GetStates()->m_iShellPickUp != m_iUnk0C && GetStates()->m_iShellReady != m_iUnk0C && IsPoundState(m_iUnk0C) != TTRUE && GetStates()->m_iWadeJump != m_iUnk0C) {
         if (m_bInDeathZone == TTRUE)
             return TFALSE;
         return TTRUE;
@@ -1347,7 +1347,7 @@ TBOOL APlayerEntity::CanAttack()
         return TFALSE;
     if (IsMoveState(m_iUnk0C) == TTRUE)
         return TTRUE;
-    return Unk145(m_iUnk0C) == TTRUE;
+    return CanAttackFromState(m_iUnk0C) == TTRUE;
 }
 
 TBOOL APlayerEntity::CanUseSpecial()
@@ -1356,7 +1356,7 @@ TBOOL APlayerEntity::CanUseSpecial()
         return TFALSE;
     if (IsMoveState(m_iUnk0C) == TTRUE || IsJumpState(m_iUnk0C) == TTRUE || GetStates()->m_iFall == m_iUnk0C)
         return TTRUE;
-    return Unk145(m_iUnk0C) == TTRUE;
+    return CanAttackFromState(m_iUnk0C) == TTRUE;
 }
 
 TBOOL APlayerEntity::CanUse()
@@ -1366,7 +1366,7 @@ TBOOL APlayerEntity::CanUse()
     TINT iState = m_iUnk0C;
     if (IsMoveState(iState) == TTRUE)
         return TTRUE;
-    if (Unk149(iState) == TTRUE)
+    if (CanUseFromState(iState) == TTRUE)
         return TTRUE;
     return GetStates()->m_iCatapult == iState;
 }
@@ -1695,7 +1695,7 @@ TBOOL APlayerEntity::CanSwap()
         return TFALSE;
     if (IsMoveState(m_iUnk0C))
         return TTRUE;
-    if (Unk151(m_iUnk0C))
+    if (CanSwapFromState(m_iUnk0C))
         return TTRUE;
     return TFALSE;
 }
@@ -1906,7 +1906,7 @@ void APlayerEntity::InitAttackState()
     }
 }
 
-TBOOL APlayerEntity::UpdateAttackState(TFLOAT a_fDeltaTime) { return !Unk129(m_iUnk0C); }
+TBOOL APlayerEntity::UpdateAttackState(TFLOAT a_fDeltaTime) { return !IsComboState(m_iUnk0C); }
 
 void APlayerEntity::InitCelebrateState() { SetState(GetStates()->m_iCelebrate); }
 
@@ -2222,7 +2222,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
         if (this == pMain)
             return;
         if (m_fLostTime < ms_pData->m_fUnkF8 && m_fLostTime + a_fDeltaTime >= ms_pData->m_fUnkF8)
-            PlaySoundAtPosition(Unk93(), GetPosition(), -1, -1.0f);
+            PlaySoundAtPosition(GetLostSound(), GetPosition(), -1, -1.0f);
         m_fLostTime += a_fDeltaTime;
         if (m_fLostTime > ms_pData->m_fUnkF4 && TeleportTo(pMain, TFALSE)) {
             if (m_pEntry->m_iUnk18 <= 0)
@@ -2350,7 +2350,7 @@ TINT APlayerEntity::GetNumSpecials()
     return TMath::FloorToInt(fNumber);
 }
 
-TINT APlayerEntity::Unk93() { return 0x34; }
+TINT APlayerEntity::GetLostSound() { return 0x34; }
 
 void APlayerEntity::Vibrate(TINT a_iKind)
 {

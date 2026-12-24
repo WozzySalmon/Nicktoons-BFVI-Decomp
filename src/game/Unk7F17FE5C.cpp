@@ -46,7 +46,7 @@ TBOOL TSceneObject::Render(TScene &a_rScene)
     return TTRUE;
 }
 
-TBOOL TSceneObject::Unk7F1800C4(TUnk7F1800C4 *a_pUnk)
+TBOOL TSceneObject::CountResources(TUnk7F1800C4 *a_pUnk)
 {
     TResource *pFirst = Child();
     TResource *pNext = TNULL;
@@ -55,7 +55,7 @@ TBOOL TSceneObject::Unk7F1800C4(TUnk7F1800C4 *a_pUnk)
         if (pNext == pFirst)
             pNext = TNULL;
         if (p->m_eState & STATE_SCENEOBJECT)
-            ((TSceneObject *)p)->Unk7F1800C4(a_pUnk);
+            ((TSceneObject *)p)->CountResources(a_pUnk);
         else
             a_pUnk->m_uiFlags += 1;
     }

@@ -62,7 +62,7 @@ public:
     // The meshes it is made of, instead of a box.
     void SetModelInstance(ACollisionModelInstance *a_pInstance) TSTRIPPED;
     void SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax) TSTRIPPED;
-    void Unk7F085B8C();
+    void UseOwnerRadius();
     void SetRadius(TFLOAT a_fValue);
     void UpdateBounds() ;
 
@@ -146,7 +146,7 @@ inline TBOOL ACollisionObject::IsInGroup(TINT a_iMask) const
 inline TFLOAT ACollisionObject::GetRadius()
 {
     if (m_uiFlags80 & FLAG_UNK2)
-        Unk7F085B8C();
+        UseOwnerRadius();
     return m_fUnk94;
 }
 

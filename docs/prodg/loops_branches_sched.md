@@ -1880,4 +1880,4 @@ A copy and its test stay apart only if the copy gets a second value in between, 
 branch that goes away after `combine`: `T b = a; if (a & 2) b = 0; if (b)` with an `a` that
 is 0 or 1, or an inline with two returns. cse doesn't know which bits a value can have, only
 `combine` does, so the label is still there when it looks at the copy. Found by Gemini 4
-Neon (fn_7F0289B8). Without the second value the code is joined again.
+Neon (RenderModelInstance). Without the second value the code is joined again.

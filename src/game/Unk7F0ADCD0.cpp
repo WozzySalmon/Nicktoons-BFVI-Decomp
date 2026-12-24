@@ -102,7 +102,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
     }
     case STATE_Save:
         m_eState = STATE_Saving;
-        m_pAutosaveState->Unk20();
+        m_pAutosaveState->StartAutosave();
         break;
     case STATE_Saving:
         if (m_pAutosaveState->OnUpdate(a_fDeltaTime) == TTRUE) {
@@ -111,7 +111,7 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         }
         break;
     case STATE_Done: {
-        TINT iResult = m_pAutosaveState->Unk26();
+        TINT iResult = m_pAutosaveState->GetResult();
         delete m_pAutosaveState;
         m_pAutosaveState = TNULL;
         switch (iResult) {

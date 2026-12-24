@@ -154,10 +154,10 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TINT iAnswer = m_iAnswer;
     if (iAnswer == 1) {
-        Unk7F044C88(0);
+        SetChosenEntry(0);
         m_bLeave = iAnswer;
     } else if (iAnswer == 2) {
-        Unk7F044C88(0);
+        SetChosenEntry(0);
     } else {
         m_oInput.Update(a_fDeltaTime);
         if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open) {
@@ -172,7 +172,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                     pState->SetController(oController);
                     AGameStateController::ms_pSingleton->PushState(pState);
                 } else {
-                    Unk7F044C88(0);
+                    SetChosenEntry(0);
                 }
             }
             if (lbl_8013558C->m_oUnk04.Size() > 1) {

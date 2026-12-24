@@ -40,7 +40,7 @@ CheatTrySavingState::CheatTrySavingState(ACheatsMenuState *a_pMenu) : SaveLoadSK
 void CheatTrySavingState::OnRemoval()
 {
     TBOOL bDone = TFALSE;
-    switch (Unk26()) {
+    switch (GetResult()) {
     case -6:
     case -5:
     case -4:
@@ -156,7 +156,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iUnk159C == 5)
             return TTRUE;
         CheatTrySavingState *pState = new CheatTrySavingState(this);
-        pState->Unk17();
+        pState->StartSettingsSave();
         AGameStateController::ms_pSingleton->PushState(pState);
         m_iSaveState = 2;
         return TFALSE;

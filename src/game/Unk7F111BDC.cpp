@@ -105,7 +105,7 @@ void APatrick::OnLeaveState(TINT a_iState)
 
 TBOOL APatrick::CanMove()
 {
-    if (Unk128(m_iUnk0C) == TTRUE)
+    if (IsSpecialState(m_iUnk0C) == TTRUE)
         return TFALSE;
     return APlayerEntity::CanMove();
 }
@@ -159,7 +159,7 @@ TINT APatrick::GetNextAttackState(TINT a_iState)
     return -1;
 }
 
-TBOOL APatrick::Unk147(TINT a_iState)
+TBOOL APatrick::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -167,7 +167,7 @@ TBOOL APatrick::Unk147(TINT a_iState)
     return bResult;
 }
 
-TBOOL APatrick::Unk129(TINT a_iState)
+TBOOL APatrick::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -183,9 +183,9 @@ TBOOL APatrick::Unk129(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL APatrick::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd; }
-TBOOL APatrick::Unk151(TINT a_iState) { return a_iState == STATE_AttackEnd; }
-TBOOL APatrick::Unk145(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL APatrick::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL APatrick::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL APatrick::CanAttackFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 
 TINT APatrick::Unk85() { return GetData()->m_bUnkD8 != TFALSE; }
 TINT APatrick::Unk86() { return GetData()->m_bUnkD4 != TFALSE; }
@@ -276,7 +276,7 @@ const APlayerEntity::ClimbStates *APatrick::GetClimbStates() { return &ms_oClimb
 
 const TCHAR *APatrick::GetIconSection() { return GetData()->m_szIcon; }
 
-TBOOL APatrick::Unk128(TINT a_iState) { return a_iState == STATE_Slide || a_iState == STATE_SlideEnd; }
+TBOOL APatrick::IsSpecialState(TINT a_iState) { return a_iState == STATE_Slide || a_iState == STATE_SlideEnd; }
 
 TFLOAT APatrick::GetSpecialCost() { return GetData()->m_fSpecialCost; }
 

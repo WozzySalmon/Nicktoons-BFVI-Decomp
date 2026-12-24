@@ -20,7 +20,7 @@ AFrontEndNewGameLoad::AFrontEndNewGameLoad(APreNewGameMenuState *a_pOwner, TUnk7
 void AFrontEndNewGameLoad::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    OnResult(m_pOwner, Unk26());
+    OnResult(m_pOwner, GetResult());
 }
 
 TBOOL AFrontEndNewGameLoad::WasControllerRemoved()

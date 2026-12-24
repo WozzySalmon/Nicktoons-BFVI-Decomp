@@ -225,7 +225,7 @@ TBOOL ABob::IsRecoilState(TINT a_iState)
     return bResult;
 }
 
-TBOOL ABob::Unk141(TINT a_iState)
+TBOOL ABob::CanJumpFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -235,7 +235,7 @@ TBOOL ABob::Unk141(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ABob::Unk151(TINT a_iState)
+TBOOL ABob::CanSwapFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -245,7 +245,7 @@ TBOOL ABob::Unk151(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ABob::Unk149(TINT a_iState)
+TBOOL ABob::CanUseFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -255,7 +255,7 @@ TBOOL ABob::Unk149(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ABob::Unk153(TINT a_iState)
+TBOOL ABob::CanClimbFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -367,7 +367,7 @@ TINT ABob::GetSpecialState()
 
 TFLOAT ABob::GetSpecialCost() { return GetData()->m_fSpecialCost; }
 
-TBOOL ABob::Unk128(TINT a_iState)
+TBOOL ABob::IsSpecialState(TINT a_iState)
 {
     switch (m_iUnk0C) {
     case STATE_Shoot:
@@ -402,7 +402,7 @@ TINT ABob::GetNextAttackState(TINT a_iState)
     return STATE_Attack1;
 }
 
-TBOOL ABob::Unk129(TINT a_iState)
+TBOOL ABob::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -418,7 +418,7 @@ TBOOL ABob::Unk129(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ABob::Unk147(TINT a_iState)
+TBOOL ABob::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -426,7 +426,7 @@ TBOOL ABob::Unk147(TINT a_iState)
     return bResult;
 }
 
-TBOOL ABob::Unk145(TINT a_iState)
+TBOOL ABob::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:

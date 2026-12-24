@@ -22,7 +22,7 @@ void TUnk7F144F04::UpdateNextLight(TFLOAT a_fDelta)
 {
     if (m_iNumLights != 0) {
         ALight *pLight = m_apLights[m_iLightIndex];
-        pLight->Unk36();
+        pLight->FindEntities();
         if (++m_iLightIndex >= m_iNumLights) {
             m_iLightIndex = 0;
         }

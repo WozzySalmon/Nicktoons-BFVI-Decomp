@@ -73,7 +73,7 @@ void AMaterialManager::UpdateUVs(TModelInstance *a_pInstance)
             TFLOAT fU = 0.0f;
             TFLOAT fV = 0.0f;
             pAnimation->Update(rEntry, fU, fV, m_uiFrame, m_fTime);
-            pMaterial->Unk7F039CD8(0, fU, fV);
+            pMaterial->SetTextureOffset(0, fU, fV);
         }
     }
 }

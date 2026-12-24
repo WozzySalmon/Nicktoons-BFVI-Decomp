@@ -290,7 +290,7 @@ TINT ASam::GetNextAttackState(TINT a_iState)
     return -1;
 }
 
-TBOOL ASam::Unk147(TINT a_iState)
+TBOOL ASam::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -298,7 +298,7 @@ TBOOL ASam::Unk147(TINT a_iState)
     return bResult;
 }
 
-TBOOL ASam::Unk129(TINT a_iState)
+TBOOL ASam::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -323,7 +323,7 @@ TINT ASam::GetSpecialState()
 
 TFLOAT ASam::GetSpecialCost() { return GetData()->m_fSpecialCost; }
 
-TBOOL ASam::Unk128(TINT a_iState)
+TBOOL ASam::IsSpecialState(TINT a_iState)
 {
     switch (m_iUnk0C) {
     case STATE_Shoot:
@@ -340,7 +340,7 @@ TBOOL ASam::Unk128(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASam::Unk145(TINT a_iState)
+TBOOL ASam::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackEnd:
@@ -352,8 +352,8 @@ TBOOL ASam::Unk145(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASam::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd; }
-TBOOL ASam::Unk151(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL ASam::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL ASam::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 
 const TCHAR *ASam::GetIconSection() { return GetData()->m_szIcon; }
 

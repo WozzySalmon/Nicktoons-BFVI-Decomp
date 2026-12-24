@@ -60,7 +60,7 @@ void ALight::ProcessParams(AEntityParams *a_pBlock)
 
 // Lights the entities around the light: gives back the old list, then
 // searches again if the light is in a visible part of the level.
-void ALight::Unk36()
+void ALight::FindEntities()
 {
     TUnk7F144F04 *pManager = lbl_801355BC;
     ALightNode *pNode;
@@ -92,7 +92,7 @@ void ALight::PreRenderUpdate()
     T2DList<ALightNode>::Iterator it = m_oList.Begin();
     T2DList<ALightNode>::Iterator end = m_oList.End();
     while (it != end) {
-        Unk37(it->m_pEntity);
+        LightEntity(it->m_pEntity);
         ++it;
     }
 }

@@ -166,7 +166,7 @@ TINT ADanny::GetNextAttackState(TINT a_iState)
     return -1;
 }
 
-TBOOL ADanny::Unk147(TINT a_iState)
+TBOOL ADanny::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -174,7 +174,7 @@ TBOOL ADanny::Unk147(TINT a_iState)
     return bResult;
 }
 
-TBOOL ADanny::Unk129(TINT a_iState)
+TBOOL ADanny::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -199,7 +199,7 @@ TINT ADanny::GetSpecialState()
 
 TFLOAT ADanny::GetSpecialCost() { return GetData()->m_fSpecialCost; }
 
-TBOOL ADanny::Unk128(TINT a_iState)
+TBOOL ADanny::IsSpecialState(TINT a_iState)
 {
     switch (m_iUnk0C) {
     case STATE_Shoot:
@@ -217,10 +217,10 @@ TBOOL ADanny::Unk128(TINT a_iState)
     }
 }
 
-TBOOL ADanny::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd; }
-TBOOL ADanny::Unk151(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL ADanny::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL ADanny::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 
-TBOOL ADanny::Unk145(TINT a_iState)
+TBOOL ADanny::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackEnd:

@@ -59,6 +59,6 @@ TBOOL AEndOfGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_oUnk15CC.Update(a_fDeltaTime);
     if (m_oUnk2C.m_iState == TUnk7F06B4D4::STATE_Open && m_oUnk15CC.IsJustDown(1))
-        Unk7F044C88(0);
+        SetChosenEntry(0);
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }

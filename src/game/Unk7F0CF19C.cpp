@@ -405,7 +405,7 @@ void AEnemyBehaviour::SelectSchedule()
         return;
     if (GetEnemyOwner()->IsDead())
         return;
-    if (GetEnemyOwner()->Unk91()) {
+    if (GetEnemyOwner()->IsStunned()) {
         GetEnemyOwner()->GetSchedule()->StartSchedule(0x20);
         return;
     }
@@ -431,7 +431,7 @@ TBOOL AEnemyBehaviour::CanChooseSchedule()
 {
     TBOOL bResult = TFALSE;
     if (m_fScheduleTimer <= 0.0f && !GetEnemyOwner()->IsDead())
-        bResult = !GetEnemyOwner()->Unk91();
+        bResult = !GetEnemyOwner()->IsStunned();
     return bResult;
 }
 

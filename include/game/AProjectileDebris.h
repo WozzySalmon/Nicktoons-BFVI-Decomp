@@ -17,7 +17,7 @@ public:
     virtual void OnHitWorld(TUnk7F15C448Result *a_pUnk);
 
     void Unk7F157AA0(TINT a_iUnk);
-    void Unk7F157AA4();
+    void Disappear();
 
     TINT m_iUnk2E0;
     TFLOAT m_fUnk2E4;

@@ -106,13 +106,13 @@ void SaveLoadSKU::CancelJob()
     UnmountIfNeeded();
 }
 
-void SaveLoadSKU::Unk16()
+void SaveLoadSKU::StartLoad()
 {
     m_iMode = MODE_Load;
     m_pJob = new TUnk7F0ADAC0(0x1CE, 0, 5.0f, 30.0f);
 }
 
-void SaveLoadSKU::Unk17()
+void SaveLoadSKU::StartSettingsSave()
 {
     FillFileHeader();
     m_pSaveData->ResetHeader();
@@ -121,7 +121,7 @@ void SaveLoadSKU::Unk17()
     m_pJob = new TUnk7F0A9044();
 }
 
-void SaveLoadSKU::Unk18()
+void SaveLoadSKU::StartEndLevelSave()
 {
     FillFileHeader();
     m_pSaveData->ResetHeader();
@@ -139,7 +139,7 @@ void SaveLoadSKU::Unk19()
     m_pJob = new TUnk7F0A9044();
 }
 
-void SaveLoadSKU::Unk20()
+void SaveLoadSKU::StartAutosave()
 {
     FillFileHeader();
     m_pSaveData->ResetHeader();
@@ -148,13 +148,13 @@ void SaveLoadSKU::Unk20()
     m_pJob = new TUnk7F0A9044();
 }
 
-void SaveLoadSKU::Unk21()
+void SaveLoadSKU::StartAutosaveCheck()
 {
     m_iMode = MODE_Unk8;
     m_pJob = new TUnk7F0A9044();
 }
 
-void SaveLoadSKU::Unk24()
+void SaveLoadSKU::StartNewGameSave()
 {
     FillFileHeader();
     m_pSaveData->ResetHeader();
@@ -163,13 +163,13 @@ void SaveLoadSKU::Unk24()
     m_pJob = new TUnk7F0A9044();
 }
 
-void SaveLoadSKU::Unk22()
+void SaveLoadSKU::StartLoadGameLoad()
 {
     m_iMode = MODE_Unk2;
     m_pJob = new TUnk7F0A9044();
 }
 
-void SaveLoadSKU::Unk23()
+void SaveLoadSKU::StartNewGameLoad()
 {
     m_iMode = MODE_Unk1;
     m_pJob = new TUnk7F0A9044();

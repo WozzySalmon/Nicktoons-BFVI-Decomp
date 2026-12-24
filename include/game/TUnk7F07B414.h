@@ -43,7 +43,7 @@ struct TUnk7F07B414Hits {
 // Code in game/Unk7F07B414.cpp.
 class TUnk7F07B414 {
 public:
-    TUnk7F07B414() __asm__("fn_7F07B414");
+    TUnk7F07B414() ;
     ~TUnk7F07B414();
 
     TUnk7F07B414Hits *Allocate(TINT a_iUnk);

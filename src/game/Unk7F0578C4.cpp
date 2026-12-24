@@ -60,7 +60,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         TUtil::MemCopy(g_oTheApp.m_pUnk2C, &m_pFile->m_pUnkC->GetSlot(m_iSlot).m_oUnk4, sizeof(TUnk7F0A7A5C));
         g_oTheApp.SetSlot(m_iSlot);
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
-        pSave->Unk24();
+        pSave->StartNewGameSave();
         AGameStateController::ms_pSingleton->PushState(pSave);
         break;
     }

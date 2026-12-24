@@ -103,7 +103,7 @@ void ASandMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
     if (m_iUnk304 || GetState() == STATE_TeleportIn || GetState() == STATE_TeleportOut)
         return;
     if (a_rcPacket.m_iUnk0 == 5 || a_rcPacket.m_iUnk0 == 7) {
-        if (!Unk91()) {
+        if (!IsStunned()) {
             AAttackMessage *pHit = (AAttackMessage *)a_rcPacket.m_pUnk4;
             if (m_iNumHits > GetData()->m_iMaxHits || m_bBlocking || pHit->m_eType == 14) {
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
@@ -283,7 +283,7 @@ TBOOL ASandMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
 
 void ASandMonster::InitIdleState()
 {
-    if (Unk91())
+    if (IsStunned())
         SetState(STATE_StunStart);
     else
         SetState(STATE_Idle);
@@ -291,7 +291,7 @@ void ASandMonster::InitIdleState()
 
 TBOOL ASandMonster::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
-    if (!Unk91())
+    if (!IsStunned())
         return AEnemy::UpdateIdleState(a_fDeltaTime);
     return TTRUE;
 }
@@ -301,7 +301,7 @@ void ASandMonster::StartStatesForTask(TINT a_eTask)
     switch (a_eTask) {
     case 6:
         m_pBreath->Stop();
-        if (Unk91())
+        if (IsStunned())
             m_fStunTimer = GetData()->m_fStunTime;
         break;
     case ASandMonsterSchedule::TASK_Stunned:
@@ -378,7 +378,7 @@ TBOOL ASandMonster::UpdateKnock(TFLOAT a_fDeltaTime)
     case STATE_Recoil2:
     case STATE_Recoil3:
         if (HasStateTimedOut() == TTRUE) {
-            if (Unk91())
+            if (IsStunned())
                 SetState(STATE_StunStart);
             else
                 SetState(STATE_Idle);
@@ -396,7 +396,7 @@ const ACharEntity::TurnSettings *ASandMonster::GetTurnSettings()
     return &s_oTurnSettings;
 }
 
-void ASandMonster::Unk104(TFLOAT a_fDeltaTime)
+void ASandMonster::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_Idle || GetState() == STATE_TurnLeft || GetState() == STATE_TurnRight) {
         switch (m_iTurnFlags) {
@@ -512,7 +512,7 @@ static TSTRIPPED TFLOAT ASandMonster_Stripped()
 
 inline TINT ASandMonster::GetSquad() { return 2; }
 
-inline TBOOL ASandMonster::Unk91()
+inline TBOOL ASandMonster::IsStunned()
 {
     return m_bStunned;
 }

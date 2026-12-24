@@ -42,7 +42,7 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         StartNewGame();
         FreeSaveFile();
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pUnk28);
-        pSave->Unk24();
+        pSave->StartNewGameSave();
         AGameStateController::ms_pSingleton->PushState(pSave);
         break;
     }

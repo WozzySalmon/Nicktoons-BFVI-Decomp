@@ -10,7 +10,7 @@ class ABaseEntity;
 // Code in game/Unk7F07A048.cpp.
 class TUnk7F07A048 : public T2DList<TUnk7F07A048>::Node {
 public:
-    TUnk7F07A048() __asm__("fn_7F07A048");
+    TUnk7F07A048() ;
     virtual ~TUnk7F07A048();
 
     void Hide();

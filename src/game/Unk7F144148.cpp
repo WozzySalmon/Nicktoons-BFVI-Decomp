@@ -18,7 +18,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
-    virtual void Unk37(ABaseEntity *a_pEntity);
+    virtual void LightEntity(ABaseEntity *a_pEntity);
     virtual void Unk38();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -56,7 +56,7 @@ void AAmbientLight::ProcessParams(AEntityParams *a_pProperties)
     ALight::ProcessParams(a_pProperties);
 }
 
-void AAmbientLight::Unk37(ABaseEntity *a_pEntity)
+void AAmbientLight::LightEntity(ABaseEntity *a_pEntity)
 {
     const TVector4 &rcPosition = a_pEntity->m_oMatrix.GetTranslation();
     TFLOAT fRadiusSq = m_fUnk68 * m_fUnk68;

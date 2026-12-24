@@ -64,7 +64,7 @@ public:
     TViewport(TBOOL a_bFlag);
     virtual ~TViewport();
 
-    virtual void BeginSKU() __asm__("fn_7F187498"); // slot 1
+    virtual void BeginSKU(); // slot 1
     virtual void EndSKU();   // slot 2
     virtual void ChangeSKU(ChangeEvent *a_pEvent); // slot 3
     virtual void InitialiseSKU();    // slot 4

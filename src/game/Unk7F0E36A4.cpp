@@ -142,7 +142,7 @@ void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
     if (m_fBadJumpTimer > 0.0f) {
         m_fBadJumpTimer -= a_fDeltaTime;
         if (m_fBadJumpTimer <= 0.0f)
-            Unk118();
+            ResetBadJumps();
     }
 }
 
@@ -183,7 +183,7 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Throw:
-        Unk118();
+        ResetBadJumps();
         break;
     case STATE_Hide:
         SetVisible(TFALSE);
@@ -390,7 +390,7 @@ TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
     return a_pEntity->IsA(&AVisibleEntity::ms_oClass);
 }
 
-void ACrustyArmoured::Unk113()
+void ACrustyArmoured::CheckAttackCollision()
 {
     if (GetBehaviour()->GetCurrentAttackType() == 0)
         CheckMeleeCollision(0.0f, 6, 23, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f,
@@ -400,7 +400,7 @@ void ACrustyArmoured::Unk113()
                             0.0f, GetData()->m_iChargeDamage, GetData()->m_iChargeRecoil);
 }
 
-TBOOL ACrustyArmoured::Unk117(TVector4 &a_rvGoal, TINT a_iResult)
+TBOOL ACrustyArmoured::CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult)
 {
     TFLOAT fRadius = m_fUnk68;
     if (GetBehaviour()->GetSelectedEnemy())
@@ -414,7 +414,7 @@ TBOOL ACrustyArmoured::Unk117(TVector4 &a_rvGoal, TINT a_iResult)
     return bResult;
 }
 
-void ACrustyArmoured::Unk118()
+void ACrustyArmoured::ResetBadJumps()
 {
     m_iNumBadJumps = 0;
     m_fBadJumpTimer = 0.0f;
@@ -437,7 +437,7 @@ TBOOL ACrustyArmoured::UpdateTask28State(TFLOAT a_fDeltaTime)
     return bResult;
 }
 
-void ACrustyArmoured::Unk104(TFLOAT a_fDeltaTime)
+void ACrustyArmoured::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_Idle) {
         switch (m_iTurnFlags) {

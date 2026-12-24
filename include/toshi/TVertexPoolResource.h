@@ -18,10 +18,10 @@ public:
     TUINT32 m_uiSize;      // 0x10
     TUINT32 m_uiFlags;     // 0x14
 
-    virtual TUINT8 *Unk08() = 0;
-    virtual void Unk10() = 0;
-    virtual TUINT8 *Unk18() = 0;
-    virtual void Unk20();
+    virtual TUINT8 *Lock() = 0;
+    virtual void Unlock() = 0;
+    virtual TUINT8 *GetData() = 0;
+    virtual void Release();
     virtual void Unk28();
     virtual ~TUnk7F184240();
 };
@@ -32,9 +32,9 @@ public:
     TUnk7F1843AC(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B39D4UiUii");
     virtual ~TUnk7F1843AC();
 
-    virtual TUINT8 *Unk08();
-    virtual void Unk10();
-    virtual TUINT8 *Unk18();
+    virtual TUINT8 *Lock();
+    virtual void Unlock();
+    virtual TUINT8 *GetData();
 };
 
 // Two buffers, alternating; the pointers are at 0x20 and 0x28.
@@ -43,10 +43,10 @@ public:
     TUnk7F184500(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3B28UiUii");
     virtual ~TUnk7F184500();
 
-    virtual TUINT8 *Unk08();
-    virtual void Unk10();
-    virtual TUINT8 *Unk18();
-    virtual void Unk20();
+    virtual TUINT8 *Lock();
+    virtual void Unlock();
+    virtual TUINT8 *GetData();
+    virtual void Release();
     virtual void Unk28();
 
     TUINT16 m_uiNumBuffers; // 0x1C
@@ -64,10 +64,10 @@ public:
     TUnk7F184738(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag) __asm__("__12TUnk7F2B3DA0UiUii");
     virtual ~TUnk7F184738();
 
-    virtual TUINT8 *Unk08();
-    virtual void Unk10();
-    virtual TUINT8 *Unk18();
-    virtual void Unk20();
+    virtual TUINT8 *Lock();
+    virtual void Unlock();
+    virtual TUINT8 *GetData();
+    virtual void Release();
     virtual void Unk28();
 
     TUINT32 m_uiUnk1C; // 0x1C

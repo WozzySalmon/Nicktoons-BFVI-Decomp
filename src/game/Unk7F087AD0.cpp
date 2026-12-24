@@ -1375,7 +1375,7 @@ void TUnk7F086C1C::Unk7F08BAE8()
 void TUnk7F086C1C::ShowEndLevelSave()
 {
     AEndLevelSaveState *pState = new (g_apPoolBlocks[0]) AEndLevelSaveState();
-    pState->Unk18();
+    pState->StartEndLevelSave();
     AGameStateController::ms_pSingleton->PushState(pState);
 }
 

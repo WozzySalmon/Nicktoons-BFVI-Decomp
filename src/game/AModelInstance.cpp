@@ -22,7 +22,7 @@ extern AModelInstance *lbl_80135130 __asm__("lbl_80135130"); // the one to draw 
 extern TINT lbl_80135128 __asm__("lbl_80135128");            // how many were drawn
 
 // Draws the meshes with the instance's light.
-void fn_7F0289B8(TModelInstance *a_pInstance, void *a_pUserData) __asm__("fn_7F0289B8");
+void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData);
 
 static inline void UnpackColour(TUINT32 a_uiColour, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB)
 {
@@ -67,7 +67,7 @@ void AModelInstance::SetSceneObject(TUnk7F17BC10 *a_pUnk)
 {
     m_pUnk4C = a_pUnk;
     TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
-    pModelInstance->m_fnCustomRenderCb = fn_7F0289B8;
+    pModelInstance->m_fnCustomRenderCb = RenderModelInstance;
     pModelInstance->m_pCustomRenderCbUserData = this;
     m_pUnk48->SetSkeletonInstance(pModelInstance->m_pSkeletonInstance);
     if (m_pUnk44->m_pCollision != TNULL) {

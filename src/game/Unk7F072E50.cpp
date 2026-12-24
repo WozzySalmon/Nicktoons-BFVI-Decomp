@@ -104,19 +104,19 @@ void TUnk7F072E50::Update(TFLOAT a_fDeltaTime)
         pMaterial->m_aiUnk7C[0] = 0;
         pMaterial->m_aiUnk7C[1] = 2;
         TFLOAT fU, fV;
-        pMaterial->Unk7F039CF0(&fU, &fV, 0);
+        pMaterial->GetTextureOffset(&fU, &fV, 0);
         fU += a_fDeltaTime * 0.25f;
         if (fU > 1.0f)
             fU -= 1.0f;
         fV -= a_fDeltaTime * 0.25f;
         if (fV < 0.0f)
             fV += 1.0f;
-        pMaterial->Unk7F039CD8(0, fU, fV);
-        pMaterial->Unk7F039CF0(&fU, &fV, 1);
+        pMaterial->SetTextureOffset(0, fU, fV);
+        pMaterial->GetTextureOffset(&fU, &fV, 1);
         fV -= a_fDeltaTime * 0.1f;
         if (fV < 0.0f)
             fV += 1.0f;
-        pMaterial->Unk7F039CD8(1, 0.0f, fV);
+        pMaterial->SetTextureOffset(1, 0.0f, fV);
         pMaterial->Unk7F039FC4(0);
         pMaterial->Unk7F039FC4(1);
     }

@@ -61,17 +61,17 @@ public:
     virtual void TakeDamage(TINT a_iDamage);
     virtual void InitTask28State();
     virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
-    virtual void Unk104(TFLOAT a_fDeltaTime);
+    virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual TBOOL StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk);
     virtual TFLOAT GetJumpSpeed();
     virtual TFLOAT GetJumpMin();
     virtual TFLOAT GetJumpMax();
     virtual TFLOAT GetJumpExtra();
     virtual TBOOL Unk112(ABaseEntity *a_pEntity);
-    virtual void Unk113();
+    virtual void CheckAttackCollision();
     virtual TFLOAT GetWidthScale();
-    virtual TBOOL Unk117(TVector4 &a_rvGoal, TINT a_iResult);
-    virtual void Unk118();
+    virtual TBOOL CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult);
+    virtual void ResetBadJumps();
 
     // For its boomerang and its shell.
     TFLOAT Unk7F0E54F0();

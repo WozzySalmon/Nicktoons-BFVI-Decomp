@@ -16,7 +16,7 @@ TUnk7F2B38EC::~TUnk7F2B38EC() { Remove(); }
 void TUnk7F2B38EC::Unk28() {}
 
 // Puts the buffer on the list of those to delete.
-void TUnk7F2B38EC::Unk20()
+void TUnk7F2B38EC::Release()
 {
     m_pNext = lbl_801363A0.End();
     m_pPrev = lbl_801363A0.Tail();
@@ -37,7 +37,7 @@ void TUnk7F2B38EC::DestroyBuffers()
 
 void TUnk7F2B38EC::Clear()
 {
-    TUINT8 *p = (TUINT8 *)Unk18();
+    TUINT8 *p = (TUINT8 *)GetData();
     TUINT8 *pEnd = p + m_uiSize;
     while (p != pEnd) {
         *(long long *)p = 0;
@@ -56,7 +56,7 @@ TUnk7F2B39D4::TUnk7F2B39D4(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 
 TUnk7F2B39D4::~TUnk7F2B39D4() { TFree(m_pData); }
 
-void *TUnk7F2B39D4::Unk08()
+void *TUnk7F2B39D4::Lock()
 {
     if (m_uiFlags & 1)
         Clear();
@@ -64,13 +64,13 @@ void *TUnk7F2B39D4::Unk08()
     return m_pData;
 }
 
-void TUnk7F2B39D4::Unk10()
+void TUnk7F2B39D4::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     fn_80013F34(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B39D4::Unk18() { return m_pData; }
+void *TUnk7F2B39D4::GetData() { return m_pData; }
 
 TUnk7F2B3B28::TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
@@ -95,7 +95,7 @@ TUnk7F2B3B28::TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 
 TUnk7F2B3B28::~TUnk7F2B3B28() { TFree(m_pData); }
 
-void *TUnk7F2B3B28::Unk08()
+void *TUnk7F2B3B28::Lock()
 {
     m_uiCurrent++;
     if ((TINT)m_uiCurrent >= (TINT)m_uiNumBuffers)
@@ -106,13 +106,13 @@ void *TUnk7F2B3B28::Unk08()
     return m_aBuffers[m_uiCurrent].m_pData;
 }
 
-void TUnk7F2B3B28::Unk10()
+void TUnk7F2B3B28::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     fn_80013F34(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B3B28::Unk18() { return m_aBuffers[m_uiCurrent].m_pData; }
+void *TUnk7F2B3B28::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
 
 void TUnk7F2B3B28::Unk28()
 {
@@ -134,7 +134,7 @@ TUnk7F2B3DA0::TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 
 TUnk7F2B3DA0::~TUnk7F2B3DA0() { TFree(m_pData); }
 
-void *TUnk7F2B3DA0::Unk08()
+void *TUnk7F2B3DA0::Lock()
 {
     if (m_uiFlags & 1)
         Clear();
@@ -142,15 +142,15 @@ void *TUnk7F2B3DA0::Unk08()
     return m_pData;
 }
 
-void TUnk7F2B3DA0::Unk10()
+void TUnk7F2B3DA0::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     fn_80013F34(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B3DA0::Unk18() { return m_pData; }
+void *TUnk7F2B3DA0::GetData() { return m_pData; }
 
-void TUnk7F2B3DA0::Unk20()
+void TUnk7F2B3DA0::Release()
 {
     if (this)
         delete this;

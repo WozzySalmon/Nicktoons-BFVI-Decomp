@@ -42,7 +42,7 @@ void AProjectileDebris::Unk7F157AA0(TINT a_iUnk)
 {
 }
 
-void AProjectileDebris::Unk7F157AA4()
+void AProjectileDebris::Disappear()
 {
     Unk7F157AA0(0);
     AGenericProjectile::Deactivate(1);
@@ -61,6 +61,6 @@ void AProjectileDebris::OnHitWorld(TUnk7F15C448Result *a_pUnk)
         m_vVelocity = vDirection;
         m_iUnk2E0++;
     } else {
-        Unk7F157AA4();
+        Disappear();
     }
 }

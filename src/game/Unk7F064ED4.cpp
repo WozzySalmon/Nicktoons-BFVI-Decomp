@@ -49,7 +49,7 @@ ACheckAutosave::ACheckAutosave(ACheckAutosaveMenuState *a_pScreen)
 
 void ACheckAutosave::OnRemoval()
 {
-    m_pScreen->SetResult(Unk26() == TTRUE);
+    m_pScreen->SetResult(GetResult() == TTRUE);
     SaveLoadSKU::OnRemoval();
 }
 
@@ -75,7 +75,7 @@ TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     case 1: {
         m_iState = 2;
         ACheckAutosave *pAutosave = new ACheckAutosave(this);
-        pAutosave->Unk21();
+        pAutosave->StartAutosaveCheck();
         AGameStateController::ms_pSingleton->PushState(pAutosave);
         break;
     }

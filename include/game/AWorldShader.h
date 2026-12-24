@@ -55,8 +55,8 @@ public:
     virtual void Unk7F039FC4(TINT a_iStage) {}
     virtual TBOOL Create() { return TMaterial::Create(); }
 
-    void Unk7F039CD8(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-    void Unk7F039CF0(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex);
+    void SetTextureOffset(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void GetTextureOffset(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex);
 
     TTexture *m_aTextures[4];
     BLENDMODE m_eBlendMode;

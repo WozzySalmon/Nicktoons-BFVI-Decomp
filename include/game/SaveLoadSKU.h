@@ -17,15 +17,15 @@ class SaveLoadSKU : public SaveLoad {
 public:
     // m_iMode, by the function that starts it
     enum MODE {
-        MODE_Load = 0,       // Unk16
-        MODE_Unk1 = 1,       // Unk23
-        MODE_Unk2 = 2,       // Unk22
-        MODE_Unk3 = 3,       // Unk24
-        MODE_Unk4 = 4,       // Unk17
-        MODE_Unk5 = 5,       // Unk18
+        MODE_Load = 0,       // StartLoad
+        MODE_Unk1 = 1,       // StartNewGameLoad
+        MODE_Unk2 = 2,       // StartLoadGameLoad
+        MODE_Unk3 = 3,       // StartNewGameSave
+        MODE_Unk4 = 4,       // StartSettingsSave
+        MODE_Unk5 = 5,       // StartEndLevelSave
         MODE_Unk6 = 6,       // Unk19
-        MODE_Autosave = 7,   // Unk20: shows nothing
-        MODE_Unk8 = 8,       // Unk21
+        MODE_Autosave = 7,   // StartAutosave: shows nothing
+        MODE_Unk8 = 8,       // StartAutosaveCheck
         MODE_Unk9 = 9,       // Unk25
         MODE_None = 10
     };
@@ -38,18 +38,18 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
+    virtual void StartLoad();
+    virtual void StartSettingsSave();
+    virtual void StartEndLevelSave();
     virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
+    virtual void StartAutosave();
+    virtual void StartAutosaveCheck();
+    virtual void StartLoadGameLoad();
+    virtual void StartNewGameLoad();
+    virtual void StartNewGameSave();
     virtual void Unk25();
     // The operation's result.
-    virtual TINT Unk26() { return m_iResult; }
+    virtual TINT GetResult() { return m_iResult; }
 
     // Loads the memory card file's icon and banner pictures, and frees them.
     static void LoadIcons();

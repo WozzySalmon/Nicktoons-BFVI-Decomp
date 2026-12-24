@@ -38,7 +38,7 @@ InGameOptionsTrySavingState::InGameOptionsTrySavingState(AAudioSettingsMenuState
 void InGameOptionsTrySavingState::OnRemoval()
 {
     TBOOL bDone = TFALSE;
-    switch (Unk26()) {
+    switch (GetResult()) {
     case -1:
     case -4:
     case 1:
@@ -189,7 +189,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.Hide();
         m_oUnk2C.SetEnabled(TFALSE);
         InGameOptionsTrySavingState *pState = new InGameOptionsTrySavingState(this);
-        pState->Unk17();
+        pState->StartSettingsSave();
         AGameStateController::ms_pSingleton->PushState(pState);
         return TFALSE;
     }

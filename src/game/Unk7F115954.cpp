@@ -354,7 +354,7 @@ TINT ASandy::GetNextAttackState(TINT a_iState)
     return -1;
 }
 
-TBOOL ASandy::Unk147(TINT a_iState)
+TBOOL ASandy::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -362,7 +362,7 @@ TBOOL ASandy::Unk147(TINT a_iState)
     return bResult;
 }
 
-TBOOL ASandy::Unk129(TINT a_iState)
+TBOOL ASandy::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -378,7 +378,7 @@ TBOOL ASandy::Unk129(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASandy::Unk141(TINT a_iState)
+TBOOL ASandy::CanJumpFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -388,7 +388,7 @@ TBOOL ASandy::Unk141(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASandy::Unk151(TINT a_iState)
+TBOOL ASandy::CanSwapFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -398,7 +398,7 @@ TBOOL ASandy::Unk151(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASandy::Unk149(TINT a_iState)
+TBOOL ASandy::CanUseFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -408,7 +408,7 @@ TBOOL ASandy::Unk149(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASandy::Unk153(TINT a_iState)
+TBOOL ASandy::CanClimbFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -418,7 +418,7 @@ TBOOL ASandy::Unk153(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASandy::Unk145(TINT a_iState)
+TBOOL ASandy::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackIdle:
@@ -440,7 +440,7 @@ TINT ASandy::GetSpecialState()
 
 TFLOAT ASandy::GetSpecialCost() { return GetData()->m_fSpecialCost; }
 
-TBOOL ASandy::Unk128(TINT a_iState)
+TBOOL ASandy::IsSpecialState(TINT a_iState)
 {
     switch (m_iUnk0C) {
     case STATE_Shoot:

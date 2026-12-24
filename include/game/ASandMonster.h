@@ -65,10 +65,10 @@ public:
     virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
     virtual TBOOL IsInvulnerable();
     virtual TINT GetMaxTasks();
-    virtual TBOOL Unk91();
+    virtual TBOOL IsStunned();
     virtual void InitTask34State();
     virtual TBOOL UpdateTask34State(TFLOAT a_fDeltaTime);
-    virtual void Unk104(TFLOAT a_fDeltaTime);
+    virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual TFLOAT GetUnkB4();
     virtual TFLOAT GetUnkB8();
     virtual TFLOAT GetUnkBC();

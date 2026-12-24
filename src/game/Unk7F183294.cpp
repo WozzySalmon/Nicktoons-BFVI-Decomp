@@ -31,10 +31,10 @@ public:
 class TUnk7F184240 : public TUnk7F183908 {
 public:
     TUnk7F184240() __asm__("__12TUnk7F2B38EC");
-    virtual void *Unk08();
-    virtual void Unk10();
-    virtual void *Unk18();
-    virtual void Unk20();
+    virtual void *Lock();
+    virtual void Unlock();
+    virtual void *GetData();
+    virtual void Release();
     virtual void Unk28();
     virtual ~TUnk7F184240();
 };
@@ -101,7 +101,7 @@ void TIndexPoolResource::OnDestroy()
 {
     Invalidate();
     if (m_pUnk38)
-        m_pUnk38->Unk20();
+        m_pUnk38->Release();
     TIndexPoolResourceInterface::OnDestroy();
 }
 
@@ -148,7 +148,7 @@ TBOOL TIndexPoolResource::Lock(LockBuffer *a_pLockBuffer)
                 break;
         }
 
-        a_pLockBuffer->pBuffer = (TUINT16 *)m_pUnk38->Unk08();
+        a_pLockBuffer->pBuffer = (TUINT16 *)m_pUnk38->Lock();
         return TTRUE;
     }
     return TFALSE;
@@ -163,19 +163,19 @@ void TIndexPoolResource::Unlock(TUINT16 a_uiNewNumIndices)
 
     m_uiNumIndices = a_uiNewNumIndices;
 
-    TUINT8 *pData = (TUINT8 *)m_pUnk38->Unk18();
+    TUINT8 *pData = (TUINT8 *)m_pUnk38->GetData();
     TUINT32 uiSize = a_uiNewNumIndices * GetFactory()->m_IndexFormat.m_uiIndexSize;
     TUINT32 uiPad = ((uiSize + 0x1F) & ~0x1F) - uiSize;
 
     if (uiPad)
         TUtil::MemSet(pData + uiSize, 0, uiPad);
 
-    m_pUnk38->Unk10();
+    m_pUnk38->Unlock();
 }
 
 void *TIndexPoolResource::GetIndices()
 {
-    return m_pUnk38->Unk18();
+    return m_pUnk38->GetData();
 }
 
 TIndexFactoryResourceInterface *TIndexPoolResource::GetFactory() const

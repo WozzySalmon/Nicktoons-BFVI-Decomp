@@ -39,7 +39,7 @@ void ARockMonster::Tick(TFLOAT a_fDeltaTime)
     if (m_fBadJumpTimer > 0.0f) {
         m_fBadJumpTimer -= a_fDeltaTime;
         if (m_fBadJumpTimer <= 0.0f)
-            Unk118();
+            ResetBadJumps();
     }
 }
 
@@ -47,7 +47,7 @@ void ARockMonster::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_SwingStart:
-        Unk118();
+        ResetBadJumps();
         break;
     case STATE_SwingHit:
         CheckMeleeCollision(0.0f, 6, 30, -1.0f, GetData()->m_fSwingRadius, 0.2f, 0.0f, GetData()->m_iAttackDamage,
@@ -150,7 +150,7 @@ TBOOL ARockMonster::UpdateTask28State(TFLOAT a_fDeltaTime)
         } else if (IsAtLastPathPoint() && TVector4::VEC_ZERO == ((ARockMonsterSchedule *)GetSchedule())->m_vVelocity) {
             SetState(STATE_AppearLand);
         } else {
-            Unk113();
+            CheckAttackCollision();
         }
         break;
     }
@@ -196,7 +196,7 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_JumpStart:
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
-        Unk104(a_fDeltaTime);
+        UpdateTurnState(a_fDeltaTime);
         if (HasStateTimedOut())
             SetState(STATE_JumpUp);
         return TFALSE;
@@ -246,7 +246,7 @@ const ACharEntity::TurnSettings *ARockMonster::GetTurnSettings()
     return &s_oTurnSettings;
 }
 
-void ARockMonster::Unk104(TFLOAT a_fDeltaTime)
+void ARockMonster::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
     TINT iState = m_iUnk0C;
     if (iState == STATE_Idle || iState == STATE_TurnRight || iState == STATE_TurnLeft) {
@@ -311,14 +311,14 @@ TBOOL ARockMonster::Unk112(ABaseEntity *a_pEntity)
     return bResult;
 }
 
-TBOOL ARockMonster::Unk117(TVector4 &a_rvGoal, TINT a_iResult)
+TBOOL ARockMonster::CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult)
 {
     m_iNumBadJumps++;
     m_fBadJumpTimer = 3.5f;
     return TFALSE;
 }
 
-void ARockMonster::Unk118()
+void ARockMonster::ResetBadJumps()
 {
     m_iNumBadJumps = 0;
     m_fBadJumpTimer = 0.0f;

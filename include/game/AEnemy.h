@@ -96,9 +96,9 @@ public:
     virtual TFLOAT GetLeaderRange(); // how near it stays to its leader
     virtual TFLOAT GetFidgetFreq();
     // Forgets this one if it is its selected enemy.
-    virtual void Unk89(ABaseEntity *a_pEntity);
+    virtual void ForgetEnemy(ABaseEntity *a_pEntity);
     virtual void TakeDamage(TINT a_iDamage);
-    virtual TBOOL Unk91();
+    virtual TBOOL IsStunned();
     virtual TBOOL CanChangeEnemy();
     virtual void OnInactiveTimeOut();
     virtual void UpdateLowLOD(TFLOAT a_fDeltaTime);
@@ -112,7 +112,7 @@ public:
     virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
     virtual void InitTask34State();
     virtual TBOOL UpdateTask34State(TFLOAT a_fDeltaTime);
-    virtual void Unk104(TFLOAT a_fDeltaTime);
+    virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual void InitFallState();
     virtual TBOOL UpdateFallState(TFLOAT a_fDeltaTime);
     // Jumps to a_rcTarget, or at its selected enemy for VEC_ZERO. Returns
@@ -123,13 +123,13 @@ public:
     virtual TFLOAT GetJumpMax();
     virtual TFLOAT GetJumpExtra(); // how much farther than the enemy
     virtual TBOOL Unk112(ABaseEntity *a_pEntity);
-    virtual void Unk113();
+    virtual void CheckAttackCollision();
     virtual TFLOAT GetWidthScale();
     virtual void SetAlpha(TFLOAT a_fAlpha);
     virtual TBOOL CanPlayFallSchedule();
     // Whether it jumps although AAIMoveProbe::CheckGroundMove says no.
-    virtual TBOOL Unk117(TVector4 &a_rvGoal, TINT a_iResult);
-    virtual void Unk118();
+    virtual TBOOL CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult);
+    virtual void ResetBadJumps();
 
     TBOOL HasEnemyFlag(TUINT a_uiFlag) const TSTRIPPED;
     void SetEnemyFlag(TUINT a_uiFlag, TBOOL a_bSet) TSTRIPPED;

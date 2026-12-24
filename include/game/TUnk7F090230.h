@@ -6,7 +6,7 @@
 // Updates the level's effects (1 byte). Code in game/Unk7F08EB40.cpp.
 class TUnk7F090230 {
 public:
-    TUnk7F090230() __asm__("fn_7F090168");
+    TUnk7F090230() ;
     ~TUnk7F090230();
 
     void Update(TFLOAT a_fDelta);

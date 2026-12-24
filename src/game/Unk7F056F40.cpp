@@ -21,7 +21,7 @@ void AFrontEndNewGameSave::OnRemoval()
     SaveLoadSKU::OnRemoval();
     ARenderer::ms_pSingleton->m_bSkipFrame = 1;
 
-    switch (Unk26()) {
+    switch (GetResult()) {
     case 1:
     case -1:
         *m_piResult = 1;

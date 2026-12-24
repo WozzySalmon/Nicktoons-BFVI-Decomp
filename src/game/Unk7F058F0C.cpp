@@ -32,7 +32,7 @@ TBOOL APreLoadGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     case 1: {
         m_iState = 2;
         AFrontEndLoadGameLoad *pLoad = new AFrontEndLoadGameLoad(this, m_pFile);
-        pLoad->Unk22();
+        pLoad->StartLoadGameLoad();
         AGameStateController::ms_pSingleton->PushState(pLoad);
         break;
     }

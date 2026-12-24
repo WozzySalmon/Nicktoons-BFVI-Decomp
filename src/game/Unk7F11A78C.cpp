@@ -73,7 +73,7 @@ void ASamPeelerSuit::SetPlayer(TUnk7F10E30CEntry *a_pEntry, TBOOL a_bUnk)
 
 TBOOL ASamPeelerSuit::CanSwap() { return TFALSE; }
 
-TBOOL ASamPeelerSuit::Unk151(TINT a_iState) { return TFALSE; }
+TBOOL ASamPeelerSuit::CanSwapFromState(TINT a_iState) { return TFALSE; }
 
 void ASamPeelerSuit::OnEnterState(TINT a_iState)
 {
@@ -186,7 +186,7 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL ASamPeelerSuit::Unk145(TINT a_iState)
+TBOOL ASamPeelerSuit::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackEnd:
@@ -218,7 +218,7 @@ TINT ASamPeelerSuit::GetNextAttackState(TINT a_iState)
     return -1;
 }
 
-TBOOL ASamPeelerSuit::Unk129(TINT a_iState)
+TBOOL ASamPeelerSuit::IsComboState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Attack1:
@@ -234,7 +234,7 @@ TBOOL ASamPeelerSuit::Unk129(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL ASamPeelerSuit::Unk147(TINT a_iState)
+TBOOL ASamPeelerSuit::CanChainFromState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
     if (a_iState == STATE_Attack1End || a_iState == STATE_Attack2End)
@@ -253,7 +253,7 @@ TINT ASamPeelerSuit::GetSpecialState()
     return GetMotor()->GetCurrentSpeed() > g_fMinSpeed ? STATE_RunShoot : STATE_Shoot;
 }
 
-TBOOL ASamPeelerSuit::Unk128(TINT a_iState)
+TBOOL ASamPeelerSuit::IsSpecialState(TINT a_iState)
 {
     switch (m_iUnk0C) {
     case STATE_Shoot:
@@ -297,7 +297,7 @@ TBOOL ASamPeelerSuit::CanDoubleJump()
     return bResult;
 }
 
-TBOOL ASamPeelerSuit::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL ASamPeelerSuit::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 
 void ASamPeelerSuit::InitBlockState() { SetState(STATE_Block); }
 

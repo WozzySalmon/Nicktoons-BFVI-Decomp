@@ -64,14 +64,14 @@ public:
     virtual TFLOAT GetFidgetFreq();
     virtual void InitTask28State();
     virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
-    virtual void Unk104(TFLOAT a_fDeltaTime);
+    virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual TFLOAT GetJumpSpeed();
     virtual TFLOAT GetJumpMin();
     virtual TFLOAT GetJumpMax();
     virtual TFLOAT GetJumpExtra();
     virtual TBOOL Unk112(ABaseEntity *a_pEntity);
-    virtual TBOOL Unk117(TVector4 &a_rvGoal, TINT a_iResult);
-    virtual void Unk118();
+    virtual TBOOL CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult);
+    virtual void ResetBadJumps();
 
     TBOOL UpdateJumpAttackState(TFLOAT a_fDeltaTime);
     TBOOL UpdateSwingState();

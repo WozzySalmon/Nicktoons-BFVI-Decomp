@@ -12,17 +12,17 @@ public:
     virtual ~SaveLoad() {};
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual void Unk16() = 0;
-    virtual void Unk17() = 0;
-    virtual void Unk18() = 0;
+    virtual void StartLoad() = 0;
+    virtual void StartSettingsSave() = 0;
+    virtual void StartEndLevelSave() = 0;
     virtual void Unk19() = 0;
-    virtual void Unk20() = 0;
-    virtual void Unk21() = 0;
-    virtual void Unk22() = 0;
-    virtual void Unk23() = 0;
-    virtual void Unk24() = 0;
+    virtual void StartAutosave() = 0;
+    virtual void StartAutosaveCheck() = 0;
+    virtual void StartLoadGameLoad() = 0;
+    virtual void StartNewGameLoad() = 0;
+    virtual void StartNewGameSave() = 0;
     virtual void Unk25() = 0;
-    virtual TINT Unk26() = 0;
+    virtual TINT GetResult() = 0;
 
     TINT m_iUnk2C;
 };

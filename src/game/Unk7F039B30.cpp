@@ -38,13 +38,13 @@ AWorldMaterial::~AWorldMaterial()
 {
 }
 
-void AWorldMaterial::Unk7F039CD8(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AWorldMaterial::SetTextureOffset(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_aUnk60[a_iIndex] = a_fUnk1;
     m_aUnk68[a_iIndex] = a_fUnk2;
 }
 
-void AWorldMaterial::Unk7F039CF0(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex)
+void AWorldMaterial::GetTextureOffset(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex)
 {
     *a_pfUnk1 = m_aUnk60[a_iIndex];
     *a_pfUnk2 = m_aUnk68[a_iIndex];

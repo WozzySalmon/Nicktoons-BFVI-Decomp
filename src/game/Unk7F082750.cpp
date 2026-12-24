@@ -586,7 +586,7 @@ if (fMax < fBoxMin) {
 }
 
 // The distance something (0x68 in the owner) says, or the one given.
-void ACollisionObject::Unk7F085B8C()
+void ACollisionObject::UseOwnerRadius()
 {
     m_uiFlags80 &= ~FLAG_UNK2;
     m_fUnk94 = *(TFLOAT *)((TUINT8 *)m_pOwner + 0x68);

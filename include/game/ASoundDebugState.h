@@ -26,7 +26,7 @@ public:
         TWCHAR m_wszBuffer[120]; // 0x7C
     };
 
-    TUnk7F013D50() __asm__("fn_7F013D50");
+    TUnk7F013D50() ;
     virtual ~TUnk7F013D50();
     virtual void Tick(TFLOAT a_fDeltaTime);
 

@@ -60,7 +60,7 @@ public:
         TINT m_iSize;           // 0x50: a side's length
     };
 
-    TUnk7F0C7868() __asm__("fn_7F0C7868");
+    TUnk7F0C7868() ;
     ~TUnk7F0C7868();
 
     // Fits the outer cube around the entities.

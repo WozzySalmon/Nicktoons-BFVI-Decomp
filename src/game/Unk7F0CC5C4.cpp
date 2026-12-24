@@ -303,7 +303,7 @@ TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
     case 2:
     case 3:
     case 4:
-        if (!Unk117(vGoal, iResult)) {
+        if (!CanJumpAnyway(vGoal, iResult)) {
             m_bAttackFailed = TTRUE;
             return TFALSE;
         }
@@ -314,14 +314,14 @@ TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
     m_vJump = vDirection * GetJumpSpeed();
     m_fJumpTime = fDistance / GetJumpSpeed();
     LaunchJump(a_bUnk);
-    Unk118();
+    ResetBadJumps();
     return TTRUE;
 }
 
 TBOOL AEnemy::UpdateJump(TFLOAT a_fDeltaTime)
 {
     if (!HasEnemyFlag(ENEMYFLAG_Unk2)) {
-        Unk113();
+        CheckAttackCollision();
         m_fJumpTime -= a_fDeltaTime;
         if (m_fJumpTime <= 0.0f) {
             m_fJumpTime = 0.0f;
@@ -435,7 +435,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
     ACharEntity::HandleEntityIO(a_pCaller, a_rcPacket);
 }
 
-void AEnemy::Unk89(ABaseEntity *a_pEntity)
+void AEnemy::ForgetEnemy(ABaseEntity *a_pEntity)
 {
     if (a_pEntity == GetBehaviour()->GetSelectedEnemy())
         GetBehaviour()->SetSelectedEnemy(TNULL);
@@ -565,7 +565,7 @@ void AEnemy::UpdateFacing(TFLOAT a_fDeltaTime)
 {
     TVector4 vFacing = GetDesiredFacing();
     TurnToFace(a_fDeltaTime, vFacing, *GetTurnSettings());
-    Unk104(a_fDeltaTime);
+    UpdateTurnState(a_fDeltaTime);
 }
 
 void AEnemy::InitDeathState()
@@ -723,7 +723,7 @@ inline void AEnemy::OnAttackTimedOut(ABaseEntity *a_pTarget) {}
 inline TINT AEnemy::GetMaxTasks() { return 0; }
 inline TFLOAT AEnemy::GetLeaderRange() { return 0.0f; }
 inline void AEnemy::TakeDamage(TINT a_iDamage) { m_iHealth -= a_iDamage; }
-inline TBOOL AEnemy::Unk91() { return TFALSE; }
+inline TBOOL AEnemy::IsStunned() { return TFALSE; }
 inline TBOOL AEnemy::CanChangeEnemy() { return TTRUE; }
 inline TBOOL AEnemy::UpdateMoveState(TFLOAT a_fDeltaTime) { return TFALSE; }
 inline void AEnemy::InitTask31State() {}
@@ -732,12 +732,12 @@ inline void AEnemy::InitTask28State() {}
 inline TBOOL AEnemy::UpdateTask28State(TFLOAT a_fDeltaTime) { return TTRUE; }
 inline void AEnemy::InitTask34State() {}
 inline TBOOL AEnemy::UpdateTask34State(TFLOAT a_fDeltaTime) { return TTRUE; }
-inline void AEnemy::Unk104(TFLOAT a_fDeltaTime) {}
+inline void AEnemy::UpdateTurnState(TFLOAT a_fDeltaTime) {}
 inline TFLOAT AEnemy::GetJumpSpeed() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpMin() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpMax() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpExtra() { return 0.0f; }
 inline TBOOL AEnemy::Unk112(ABaseEntity *a_pEntity) { return TFALSE; }
-inline void AEnemy::Unk113() {}
-inline TBOOL AEnemy::Unk117(TVector4 &a_rvGoal, TINT a_iResult) { return TFALSE; }
-inline void AEnemy::Unk118() {}
+inline void AEnemy::CheckAttackCollision() {}
+inline TBOOL AEnemy::CanJumpAnyway(TVector4 &a_rvGoal, TINT a_iResult) { return TFALSE; }
+inline void AEnemy::ResetBadJumps() {}

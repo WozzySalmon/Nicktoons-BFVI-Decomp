@@ -190,7 +190,7 @@ public:
     virtual TFLOAT GetTargetRange() = 0;
     // The texture section of its icon (TUnk7F0785C0).
     virtual const TCHAR *GetIconSection() = 0;
-    virtual TINT Unk93();
+    virtual TINT GetLostSound();
     // Can it be hit (by a_iType) now?
     virtual TBOOL CanBeHit(TINT a_iType);
     virtual const States *GetStates() = 0;
@@ -234,8 +234,8 @@ public:
     virtual TBOOL IsMoveState(TINT a_iState);
     // Any attack.
     virtual TBOOL IsAttackState(TINT a_iState);
-    virtual TBOOL Unk128(TINT a_iState);
-    virtual TBOOL Unk129(TINT a_iState);
+    virtual TBOOL IsSpecialState(TINT a_iState);
+    virtual TBOOL IsComboState(TINT a_iState);
     // Whether it can't be caught in this state.
     virtual TBOOL IsJumpState(TINT a_iState);
     virtual TBOOL IsPoundState(TINT a_iState);
@@ -254,19 +254,19 @@ public:
     virtual TBOOL CanMove();
     virtual TBOOL CanJump();
     virtual TBOOL CanBounce();
-    virtual TBOOL Unk141(TINT a_iState);
+    virtual TBOOL CanJumpFromState(TINT a_iState);
     virtual TBOOL CanDoubleJump();
     virtual TBOOL CanAttack();
     virtual TBOOL CanUseSpecial();
-    virtual TBOOL Unk145(TINT a_iState);
+    virtual TBOOL CanAttackFromState(TINT a_iState);
     virtual TBOOL CanGoOnAttacking();
-    virtual TBOOL Unk147(TINT a_iState);
+    virtual TBOOL CanChainFromState(TINT a_iState);
     virtual TBOOL CanUse();
-    virtual TBOOL Unk149(TINT a_iState);
+    virtual TBOOL CanUseFromState(TINT a_iState);
     virtual TBOOL CanSwap();
-    virtual TBOOL Unk151(TINT a_iState);
+    virtual TBOOL CanSwapFromState(TINT a_iState);
     virtual TBOOL CanClimb();
-    virtual TBOOL Unk153(TINT a_iState);
+    virtual TBOOL CanClimbFromState(TINT a_iState);
     virtual TBOOL CanPound();
     virtual void InitCowerState();
     virtual TBOOL UpdateCowerState();
@@ -443,14 +443,14 @@ inline TINT APlayerEntity::Unk86() { return 0; }
 inline TINT APlayerEntity::Unk102() { return -1; }
 inline TINT APlayerEntity::Unk103() { return 0; }
 inline TINT APlayerEntity::GetNextAttackState(TINT a_iState) { return -1; }
-inline TBOOL APlayerEntity::Unk128(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk129(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk141(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk145(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk147(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk149(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk151(TINT a_iState) { return TFALSE; }
-inline TBOOL APlayerEntity::Unk153(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::IsSpecialState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::IsComboState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::CanJumpFromState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::CanAttackFromState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::CanChainFromState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::CanUseFromState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::CanSwapFromState(TINT a_iState) { return TFALSE; }
+inline TBOOL APlayerEntity::CanClimbFromState(TINT a_iState) { return TFALSE; }
 inline void APlayerEntity::InitCowerState() {}
 inline TBOOL APlayerEntity::UpdateCowerState() { return TTRUE; }
 inline TFLOAT APlayerEntity::GetStepUpHeight() { return ms_pData->m_fUnk58; }
@@ -458,7 +458,7 @@ inline TFLOAT APlayerEntity::GetStepUpHeight() { return ms_pData->m_fUnk58; }
 inline TBOOL APlayerEntity::IsAttackState(TINT a_iState)
 {
     TBOOL bResult = TFALSE;
-    if (Unk129(a_iState) || Unk128(a_iState) || GetStates()->m_iShellThrow == a_iState)
+    if (IsComboState(a_iState) || IsSpecialState(a_iState) || GetStates()->m_iShellThrow == a_iState)
         bResult = TTRUE;
     return bResult;
 }
@@ -475,7 +475,7 @@ inline TBOOL APlayerEntity::IsMoveState(TINT a_iState)
 inline TBOOL APlayerEntity::CanClimb()
 {
     if (GetClimbStates()->m_iIdle != -1 && (IsMoveState(m_iUnk0C) == TTRUE || GetStates()->m_iFall == m_iUnk0C ||
-                                            IsJumpState(m_iUnk0C) == TTRUE || Unk153(m_iUnk0C) == TTRUE))
+                                            IsJumpState(m_iUnk0C) == TTRUE || CanClimbFromState(m_iUnk0C) == TTRUE))
         return TTRUE;
     return TFALSE;
 }

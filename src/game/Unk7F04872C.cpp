@@ -43,7 +43,7 @@ ControllerHelpTrySavingState::ControllerHelpTrySavingState(AControllerHelpMenuSt
 void ControllerHelpTrySavingState::OnRemoval()
 {
     TBOOL bDone = TFALSE;
-    switch (Unk26()) {
+    switch (GetResult()) {
     case -1:
     case -4:
     case 1:
@@ -139,7 +139,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_oUnk2C.Hide();
         m_oUnk2C.SetEnabled(TFALSE);
         ControllerHelpTrySavingState *pState = new ControllerHelpTrySavingState(this);
-        pState->Unk17();
+        pState->StartSettingsSave();
         AGameStateController::ms_pSingleton->PushState(pState);
         return TFALSE;
     }

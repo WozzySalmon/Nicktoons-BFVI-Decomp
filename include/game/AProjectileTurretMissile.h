@@ -21,7 +21,7 @@ public:
     virtual void OnHitPlayer(TUnk7F15C448Result *a_pUnk);
     virtual void OnHitEntity(TUnk7F15C448Result *a_pUnk);
     virtual TINT GetHitPacket() { return 6; }
-    virtual void Unk11();
+    virtual void Disappear();
 
 
     AModelInstance *m_pUnk2E0;

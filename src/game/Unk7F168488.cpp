@@ -31,5 +31,5 @@ void AProjectileTurretOoze::OnHitWorld(TUnk7F15C448Result *a_pHit)
 {
     m_fRadius = 0.5f;
     DamageAround(a_pHit->m_vPosition);
-    Unk11();
+    Disappear();
 }

@@ -57,8 +57,8 @@ public:
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void PreRenderUpdate();
-    virtual void Unk36();                          // looks for the entities in range
-    virtual void Unk37(ABaseEntity *a_pEntity) = 0; // lights an entity
+    virtual void FindEntities();                          // looks for the entities in range
+    virtual void LightEntity(ABaseEntity *a_pEntity) = 0; // lights an entity
     virtual void Unk38() = 0;
 
     TUINT32 m_uiColour;          // 0x90

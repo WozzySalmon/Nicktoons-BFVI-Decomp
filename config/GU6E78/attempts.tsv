@@ -922,7 +922,7 @@ Create__6TScene	game/Unk7F17FB7C	7F17FCF8	deepseek-v4.1-flash	2026-12-20	matched
 _._6TScene	game/Unk7F17FB7C	7F17FC8C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FB7C_ds1 landed
 __6TScene	game/Unk7F17FB7C	7F17FBEC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FB7C_ds1 landed
 Render__12TSceneObjectR6TScene	game/Unk7F17FE5C	7F180034	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FE5C_ds1 landed
-Unk7F1800C4__12TSceneObjectP12TUnk7F1800C4	game/Unk7F17FE5C	7F1800C4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FE5C_ds1 landed
+CountResources__12TSceneObjectP12TUnk7F1800C4	game/Unk7F17FE5C	7F1800C4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FE5C_ds1 landed
 Unk7F18014C__12TSceneObjectP9TMatrix44	game/Unk7F17FE5C	7F18014C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FE5C_ds1 landed
 Update__12TSceneObjectR6TScene	game/Unk7F17FE5C	7F17FFBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FE5C_ds1 landed
 _._12TSceneObject	game/Unk7F17FE5C	7F17FF8C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F17FE5C_ds1 landed
@@ -1227,7 +1227,7 @@ OnRemoval__10ATestState	game/Unk7F044260	7F044890	deepseek-v4.1-flash	2026-12-20
 OnActivate__10ATestState	game/Unk7F044260	7F0448B0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F044260_ds1 rejected in review: destructors called as Destroy(2) / Unk0(3)
 OnDeactivate__10ATestState	game/Unk7F044260	7F0448D0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F044260_ds1 rejected in review: destructors called as Destroy(2) / Unk0(3)
 Unk7F044C28__14ABaseMenuState	game/Unk7F0449E0	7F044C28	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F0449E0_ds1 rejected in review: member pointer alias pMenu = &m_oMenu + destructor called with flag 2
-Unk7F044C88__14ABaseMenuStatei	game/Unk7F0449E0	7F044C88	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F0449E0_ds1 rejected in review: member pointer alias pMenu = &m_oMenu + destructor called with flag 2
+SetChosenEntry__14ABaseMenuStatei	game/Unk7F0449E0	7F044C88	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F0449E0_ds1 rejected in review: member pointer alias pMenu = &m_oMenu + destructor called with flag 2
 Unk7F044D98__14ABaseMenuState	game/Unk7F0449E0	7F044D98	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F0449E0_ds1 rejected in review: member pointer alias pMenu = &m_oMenu + destructor called with flag 2
 GoBack__14ABaseMenuState	game/Unk7F0449E0	7F044DEC	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F0449E0_ds1 rejected in review: member pointer alias pMenu = &m_oMenu + destructor called with flag 2
 HideBackgroundPicture__Fv	game/Unk7F0449E0	7F044EB0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F0449E0_ds1 rejected in review: member pointer alias pMenu = &m_oMenu + destructor called with flag 2
@@ -2228,8 +2228,8 @@ Create__14AWorldMaterial	game/Unk7F039B30	7F039FC8	deepseek-v4.1-flash	2026-12-2
 Create__14AWorldMateriali	game/Unk7F039B30	7F039F78	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
 OnDestroy__10AWorldMesh	game/Unk7F039B30	7F039DA8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
 SetBlendMode__14AWorldMaterialii	game/Unk7F039B30	7F039D10	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
-Unk7F039CD8__14AWorldMaterialiff	game/Unk7F039B30	7F039CD8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
-Unk7F039CF0__14AWorldMaterialPfT1i	game/Unk7F039B30	7F039CF0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
+SetTextureOffset__14AWorldMaterialiff	game/Unk7F039B30	7F039CD8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
+GetTextureOffset__14AWorldMaterialPfT1i	game/Unk7F039B30	7F039CF0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
 _._10AWorldMesh	game/Unk7F039B30	7F039D78	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
 _._12AWorldShader	game/Unk7F039B30	7F039BF0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
 _._14AWorldMaterial	game/Unk7F039B30	7F039CA8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F039B30_ds2 landed
@@ -2543,7 +2543,7 @@ TileData__12TUnk7F18585C	game/Unk7F185760	7F1863CC	deepseek-v4.1-flash	2026-12-2
 Tile4Bit__12TUnk7F18585C	game/Unk7F185760	7F186488	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 Tile8Bit__12TUnk7F18585C	game/Unk7F185760	7F18659C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 Tile16Bit__12TUnk7F18585C	game/Unk7F185760	7F1866C0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
-Unk7F186B18__12TUnk7F1869B0UiUiUiUiUiUiPvN27	game/Unk7F185760	7F186B18	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
+CreateTexture__12TUnk7F1869B0UiUiUiUiUiUiPvN27	game/Unk7F185760	7F186B18	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 _._22TVertexFactoryResource	game/Unk7F185760	7F186C48	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F185760_ds2 landed
 CreateTObjectInPlace__14AOozeSandGruntPv	game/Unk7F0E7CCC	7F0E7D28	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0E7CCC_ds2 landed
 CreateTObject__14AOozeSandGrunt	game/Unk7F0E7CCC	7F0E7CD8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0E7CCC_ds2 landed
@@ -6952,7 +6952,7 @@ Pop__t6TStack2ZP16ACollisionObjecti32	game/Unk7F077878	7F07BFAC	deepseek-v4.1-fl
 __18ACollisionManager2	game/Unk7F077878	7F07BFFC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 _._18ACollisionManager2	game/Unk7F077878	7F07C01C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 GetCollisionData__12TUnk7F080D24	game/Unk7F077878	7F081608	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
-Unk7F085B8C__16ACollisionObject	game/Unk7F077878	7F085B8C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
+UseOwnerRadius__16ACollisionObject	game/Unk7F077878	7F085B8C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F077878_ds12 landed deda099
 fn_7F079A38	game/Unk7F077878	7F079A38	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F077878_ds12
 fn_7F077B9C	game/Unk7F077878	7F077B9C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F077878_ds12
 fn_7F081F48	game/Unk7F077878	7F081F48	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F077878_ds12
@@ -8062,7 +8062,7 @@ __14ABaseMenuState	game/Unk7F0449E0	7F044A50	claude	2026-12-22	matched	rewritten
 _._14ABaseMenuState	game/Unk7F0449E0	7F044B10	claude	2026-12-22	matched	rewritten, linked
 OnUpdate__14ABaseMenuStatef	game/Unk7F0449E0	7F044B78	claude	2026-12-22	matched	rewritten, linked
 OnInsertion__14ABaseMenuState	game/Unk7F0449E0	7F044C28	claude	2026-12-22	matched	rewritten, linked
-Unk7F044C88__14ABaseMenuStatei	game/Unk7F0449E0	7F044C88	claude	2026-12-22	matched	rewritten, linked
+SetChosenEntry__14ABaseMenuStatei	game/Unk7F0449E0	7F044C88	claude	2026-12-22	matched	rewritten, linked
 OnRemoval__14ABaseMenuState	game/Unk7F0449E0	7F044C90	claude	2026-12-22	matched	rewritten, linked
 OnActivate__14ABaseMenuState	game/Unk7F0449E0	7F044D04	claude	2026-12-22	matched	rewritten, linked
 OnDeactivate__14ABaseMenuState	game/Unk7F0449E0	7F044D98	claude	2026-12-22	matched	rewritten, linked

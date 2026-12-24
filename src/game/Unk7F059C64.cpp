@@ -77,7 +77,7 @@ TBOOL ABonusLevelPlayerReadyState::OnUpdate(TFLOAT a_fDeltaTime)
         AInputHelperResult oResult = m_oUnk15EC.IsJustDownWithResult(1);
         TBOOL bSamePlayer = oResult.m_oController.m_pUnk0 == m_oController.m_pUnk0;
         if (oResult.m_iUnk0 == 1 && bSamePlayer == TTRUE)
-            Unk7F044C88(0);
+            SetChosenEntry(0);
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
 }
