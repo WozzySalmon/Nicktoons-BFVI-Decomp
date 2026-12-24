@@ -104,13 +104,14 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
     pOwner->GetCollisionObject();
 
     EnemyList::Iterator it;
+    Enemy *pNode;
     EnemyList oUpdated;
     // Not used.
     m_oEnemies.Size();
     m_uiFlags &= ~FLAG_EnemyInSight;
     it = m_oEnemies.Begin();
     while (it != m_oEnemies.End()) {
-        Enemy *pNode = it;
+        pNode = it;
         TBOOL bInSight = TFALSE;
         ++it;
 
@@ -157,8 +158,10 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
     // Not used.
     oUpdated.Size();
     EnemyList::Iterator itEnd = oUpdated.End();
-    for (it = oUpdated.Begin(); it != itEnd; ++it)
-        it->m_fThreatRating = CalculateEnemyThreat(it, fMaxDistance, fMaxFrustration);
+    for (it = oUpdated.Begin(); it != itEnd; ++it) {
+        pNode = it;
+        pNode->m_fThreatRating = CalculateEnemyThreat(pNode, fMaxDistance, fMaxFrustration);
+    }
 
     while (!oUpdated.IsEmpty())
         m_oEnemies.Push(oUpdated.PopBack());
@@ -962,6 +965,13 @@ void AEnemyBehaviour::PauseForCutscene(TBOOL a_bPause)
 
 void AEnemyBehaviour::Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2)
 {
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constant
+// is left.
+static TSTRIPPED TFLOAT AEnemyBehaviour_Stripped()
+{
+    return -1.0f;
 }
 
 // Inline (only the vtables need them), so GCC writes them last.

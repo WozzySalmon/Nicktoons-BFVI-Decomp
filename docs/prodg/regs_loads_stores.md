@@ -1432,3 +1432,20 @@ offset in r9; the original had it in r0, with the stack address formed earlier.
 `pMatrix->AsBasisVector4(eAxis)` gives that (APlayerEntity::UpdateClimbing, 6 of
 1,510 instructions). A reference to the matrix doesn't. `tools/mutate.py` and
 `tools/evolve.py` try it as `ptr`.
+
+## `mr r30,r31` at the top of a loop, r30 read in its first half and r31 in the rest: the variable is used again after the loop
+
+Ours has one register for the loop's node, the original two that hold the same
+value. The source declares the node once, before both loops, and sets it in
+each (`Enemy *pNode; while (...) { pNode = it; ... } for (...) { pNode = it;
+... }`), where ours had a new local in the first loop and used the iterator in
+the second (`AEnemyBehaviour::UpdateEnemyList`, 273 differing instructions to
+0).
+
+Why: CSE replaces a register by an equal one whose last use comes later in the
+function (`make_regs_eqv`, `REGNO_LAST_UID`). A variable that lives on after the
+loop wins over the register the loop test loaded, but only until the first
+label with two jumps to it, where CSE forgets what is equal. After that GCSE's
+copy propagation puts the test's register in. So the place where the original
+changes registers is the end of CSE's block, not a second variable's scope: look
+for what uses the *first* register after the loop.

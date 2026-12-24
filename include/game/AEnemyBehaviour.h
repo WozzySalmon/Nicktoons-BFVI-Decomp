@@ -8,14 +8,7 @@
 
 class AAINavigator;
 class AAISchedule;
-
-// What enemies see through (OpenToshi's): the visible props, not the
-// characters.
-class AEnemyLOSCollisionFunctor : public ACollisionFunctor {
-public:
-    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
-    virtual ~AEnemyLOSCollisionFunctor();
-};
+class AEnemyLOSCollisionFunctor;
 
 // A schedule the enemy ran and how it ended.
 class AEnemyBehaviourTask : public T2DList<AEnemyBehaviourTask>::Node {
@@ -153,6 +146,14 @@ public:
     TINT m_iNumFollowers;                 // 0xE0
     TINT m_iSurroundResult;               // 0xE4: SURROUNDRESULT
     T2DList<AEnemyBehaviourTask> m_oTasks; // 0xE8: the latest first
+};
+
+// What enemies see through (OpenToshi's): the visible props, not the
+// characters.
+class AEnemyLOSCollisionFunctor : public ACollisionFunctor {
+public:
+    virtual TBOOL HitIgnorableObject(TUnk7F082750 *a_pObject);
+    virtual ~AEnemyLOSCollisionFunctor();
 };
 
 inline TBOOL AEnemyBehaviour::HasLeader() const
