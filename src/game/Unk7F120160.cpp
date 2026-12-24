@@ -28,8 +28,8 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bStartOpen, "StartOpen");
-    m_iAnimOpen = Unk7F0CB0E4("anim_open");
-    m_iAnimClose = Unk7F0CB0E4("anim_close");
+    m_iAnimOpen = CreateManualAnimation("anim_open");
+    m_iAnimClose = CreateManualAnimation("anim_close");
     if (m_bStartOpen != TFALSE) {
         AddManualAnimation(m_iAnimOpen, -1.0f, 0.15f, 1.0f, 1.0f);
         m_eState = State_Open;
@@ -43,10 +43,10 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
     if (m_eState == State_Opening) {
-        if (Unk7F0CB23C(m_iAnimOpen) == TFALSE)
+        if (IsManualAnimationFinished(m_iAnimOpen) == TFALSE)
             m_eState = State_Open;
     } else if (m_eState == State_Closing) {
-        if (Unk7F0CB23C(m_iAnimClose) == TFALSE)
+        if (IsManualAnimationFinished(m_iAnimClose) == TFALSE)
             m_eState = State_Closed;
     }
     Unk7F1203C4();
@@ -67,11 +67,11 @@ void APropDoor::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_
         Close();
     } else if (a_rPacket.m_iUnk0 == 10) {
         if (m_eState == State_Closed) {
-            Unk7F0CB2E0();
+            KillManualAllAnimations();
             AddManualAnimation(m_iAnimClose, 0.0f, 0.15f, 1.0f, 0.0f);
             m_eState = State_Open;
         } else if (m_eState == State_Open) {
-            Unk7F0CB2E0();
+            KillManualAllAnimations();
             AddManualAnimation(m_iAnimOpen, 0.0f, 0.15f, 1.0f, 0.0f);
             m_eState = State_Closed;
         }
@@ -80,14 +80,14 @@ void APropDoor::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_
 
 void APropDoor::Open()
 {
-    Unk7F0CB2E0();
+    KillManualAllAnimations();
     AddManualAnimation(m_iAnimOpen, 0.0f, 0.0f, 1.0f, 1.0f);
     m_eState = State_Opening;
 }
 
 void APropDoor::Close()
 {
-    Unk7F0CB2E0();
+    KillManualAllAnimations();
     AddManualAnimation(m_iAnimClose, 0.0f, 0.0f, 1.0f, 1.0f);
     m_eState = State_Closing;
 }

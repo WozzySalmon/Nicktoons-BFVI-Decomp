@@ -30,7 +30,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C();
+    virtual TINT CheckForControllerRemoval();
     // Plays the current one.
     virtual void PlayMovie(TINT a_iFlags);
 

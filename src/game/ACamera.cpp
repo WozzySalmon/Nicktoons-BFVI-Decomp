@@ -211,6 +211,6 @@ void ACamera::UpdateShake()
     }
 }
 
-inline void ACamera::Unk7F029BF0(TBOOL a_bEnabled) {}
+inline void ACamera::Lock(TBOOL a_bEnabled) {}
 
-inline TBOOL ACamera::Unk7F029BF4() { return TFALSE; }
+inline TBOOL ACamera::IsLocked() { return TFALSE; }

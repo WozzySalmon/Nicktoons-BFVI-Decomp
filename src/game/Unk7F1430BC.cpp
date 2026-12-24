@@ -32,8 +32,8 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F0C8EF8(&m_bCodedAnimation, "CodedAnimation");
     m_bCodedAnimation = TTRUE;
     if (!m_bCodedAnimation) {
-        m_iAnimIdle = Unk7F0CB0E4("anim_idle");
-        m_iAnimDestroy = Unk7F0CB0E4("anim_destroy");
+        m_iAnimIdle = CreateManualAnimation("anim_idle");
+        m_iAnimDestroy = CreateManualAnimation("anim_destroy");
     }
     a_pProperties->GetValue(&m_fMinTime, "MinTime");
     a_pProperties->GetValue(&m_fMaxTime, "MaxTime");
@@ -99,8 +99,8 @@ void APropHunting::Tick(TFLOAT a_fDeltaTime)
                 SetState(STATE_Idle);
                 m_pShaker->Stop();
             }
-        } else if (Unk7F0CB23C(m_iAnimDestroy)) {
-            Unk7F0CB2E0();
+        } else if (IsManualAnimationFinished(m_iAnimDestroy)) {
+            KillManualAllAnimations();
             SetState(STATE_Idle);
         }
         break;

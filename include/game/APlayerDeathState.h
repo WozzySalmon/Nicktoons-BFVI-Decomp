@@ -25,8 +25,8 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
-    virtual TBOOL Unk7F045B04() { return TFALSE; }
-    virtual TINT Unk7F045B0C() { return TTRUE; }
+    virtual TBOOL CanActivateConsoleState() { return TFALSE; }
+    virtual TINT CheckForControllerRemoval() { return TTRUE; }
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TINT m_iState;        // 0x2C

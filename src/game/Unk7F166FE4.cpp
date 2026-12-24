@@ -15,7 +15,7 @@ TUnk7F166FE4::~TUnk7F166FE4()
 
 void TUnk7F166FE4::Unk7F1670D8()
 {
-    m_iAnimBounce = ((AProp *)m_pOwner)->Unk7F0CB0E4("anim_bounce");
+    m_iAnimBounce = ((AProp *)m_pOwner)->CreateManualAnimation("anim_bounce");
 }
 
 void TUnk7F166FE4::Unk7F167114(ABaseEntity *a_pEntity)

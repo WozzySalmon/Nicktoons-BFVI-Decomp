@@ -35,9 +35,9 @@ void AProp::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->GetString(&m_szMesh, "Mesh");
     CreateModelComponent();
-    Unk7F0CC058();
+    CreateFXBreakpointComponent();
     m_szMesh = TNULL;
-    Unk7F0CAB64();
+    CreateCollisionObject();
 }
 
 void AProp::PostCreate()
@@ -45,18 +45,18 @@ void AProp::PostCreate()
     ATriggerUtil::PostCreate();
 }
 
-void AProp::Unk7F0CAB14(const TCHAR *a_szMesh)
+void AProp::SetMesh(const TCHAR *a_szMesh)
 {
     if (m_iUnk13c == 0) {
         m_szMesh = a_szMesh;
         CreateModelComponent();
         m_szMesh = TNULL;
-        Unk7F0CAB64();
+        CreateCollisionObject();
         m_iUnk13c = 1;
     }
 }
 
-void AProp::Unk7F0CAB64()
+void AProp::CreateCollisionObject()
 {
     if (!GetCollisionObject()) {
         m_pUnk138 = new ACollisionObject(this, 1, -1);
@@ -111,16 +111,16 @@ void AProp::Tick(TFLOAT a_fDeltaTime)
     AVisibleEntity::Tick(a_fDeltaTime);
 }
 
-TINT AProp::Unk7F0CB0E4(const TCHAR *a_szName)
+TINT AProp::CreateManualAnimation(const TCHAR *a_szName)
 {
-    return GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700(a_szName);
+    return GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID(a_szName);
 }
 
 TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk)
 {
     TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pUnk48;
-    pInterface->Unk7F02885C(0.15f);
-    TAnimation *pAnimation = pInterface->Unk7F028614(a_iAnim, a_fTime, a_fBlendIn, a_fUnk);
+    pInterface->StopAllAnims(0.15f);
+    TAnimation *pAnimation = pInterface->AddAnim(a_iAnim, a_fTime, a_fBlendIn, a_fUnk);
     if (!pAnimation)
         return TNULL;
     if (a_fStart == -1.0f)
@@ -132,20 +132,20 @@ TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fT
     return pAnimation;
 }
 
-TBOOL AProp::Unk7F0CB23C(TINT a_iAnim)
+TBOOL AProp::IsManualAnimationFinished(TINT a_iAnim)
 {
     TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pUnk48;
     TAnimation *pAnimation = pInterface->Unk7F0286CC(a_iAnim);
     if (pAnimation && pAnimation->m_fTotalTime >= pAnimation->GetDuration()) {
-        pInterface->Unk7F028674(a_iAnim, 0.15f);
+        pInterface->StopAnim(a_iAnim, 0.15f);
         return TTRUE;
     }
     return TFALSE;
 }
 
-void AProp::Unk7F0CB2E0()
+void AProp::KillManualAllAnimations()
 {
-    GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F02885C(0.15f);
+    GetModelComponent()->m_pModelInstance->m_pUnk48->StopAllAnims(0.15f);
 }
 
 TAnimation *AProp::GetPlayingManualAnimation()
@@ -165,4 +165,4 @@ static TFLOAT UnkStripped()
 
 inline ACollisionObject *AProp::GetCollisionObject() { return m_pUnk138; }
 inline const TCHAR *AProp::GetModelName() { return m_szMesh; }
-inline TINT AProp::Unk7F0C29B4() { return 0; }
+inline TINT AProp::GetTargettingPriority() { return 0; }

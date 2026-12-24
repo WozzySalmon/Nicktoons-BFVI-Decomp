@@ -88,9 +88,9 @@ public:
     virtual void ProcessParams(AEntityParams *a_pParams);
     virtual void SetVisible(TBOOL a_bVisible) __asm__("Unk7F122E38__17APropInteractablei");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C2990() { return TTRUE; }
-    virtual TFLOAT Unk7F0C29A0() __asm__("Unk7F1236F4__17APropInteractable");
-    virtual TINT Unk7F0C29AC() { return CanBeAttacked(); }
+    virtual TINT IsInteractable() { return TTRUE; }
+    virtual TFLOAT GetInteractionRadius() __asm__("Unk7F1236F4__17APropInteractable");
+    virtual TINT IsTargetable() { return CanBeAttacked(); }
     virtual TBOOL Unk7F0C22DC() __asm__("Unk7F1238E4__17APropInteractable");
     virtual TBOOL Unk7F123AB8() { return CanBeAttacked(); }
 

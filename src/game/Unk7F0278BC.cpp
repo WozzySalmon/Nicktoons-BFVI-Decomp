@@ -95,7 +95,7 @@ void ASoundBreakpointComponent::PatchAnimIDs()
 {
     if (m_pTable) {
         for (TINT i = 0; i < m_pTable->m_iNumEntries; i++)
-            m_pTable->m_pEntries[i].m_iSequence = m_pModel->m_pUnk48->Unk7F028700(m_pTable->m_pEntries[i].m_szName);
+            m_pTable->m_pEntries[i].m_iSequence = m_pModel->m_pUnk48->GetAnimID(m_pTable->m_pEntries[i].m_szName);
     }
 }
 

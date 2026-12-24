@@ -38,7 +38,7 @@ APropHint::~APropHint() {}
 inline void APropHint::Hide()
 {
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
     m_pFlags->m_uFlags |= 0x4000;
 }
 
@@ -51,9 +51,9 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szVoice;
     a_pProperties->GetValue(&szVoice, "VO_ID");
     m_iVoice = fn_7F016020()->Unk7F0156F0(szVoice);
-    m_iAnimSpawn = Unk7F0CB0E4("anim_spawn");
-    m_iAnimIdle = Unk7F0CB0E4("anim_idle");
-    m_iAnimInteract = Unk7F0CB0E4("anim_interact");
+    m_iAnimSpawn = CreateManualAnimation("anim_spawn");
+    m_iAnimIdle = CreateManualAnimation("anim_idle");
+    m_iAnimInteract = CreateManualAnimation("anim_interact");
     a_pProperties->Unk7F0C8EF8(&m_bStartHidden, "StartHidden");
     if (m_bStartHidden)
         Hide();
@@ -61,7 +61,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
         AddManualAnimation(m_iAnimIdle, 0.0f, 0.15f, 1.0f, 1.0f);
     a_pProperties->Unk7F0C8EF8(&m_bDestroyAfterHint, "DestroyAfterHint");
     if (m_bDestroyAfterHint) {
-        m_iAnimDestroy = Unk7F0CB0E4("anim_destroy");
+        m_iAnimDestroy = CreateManualAnimation("anim_destroy");
         a_pProperties->GetValue(&m_fDestroyDelay, "DestroyDelay");
     }
     a_pProperties->GetValue(&m_szLevelComplete, "LevelCompleteDependency");
@@ -121,7 +121,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
     } else if (a_rcPacket.m_iUnk0 == 1 && m_bStartHidden == TTRUE && !IsFlagged(4)) {
         GetCollisionObject()->m_iUnk8C = ~0xB0;
         SetVisible(TTRUE);
-        Unk7F0C2134(1);
+        SetHash(1);
         m_eState = HINTSTATE_Spawn;
         AddManualAnimation(m_iAnimSpawn, 0.0f, 0.15f, 1.0f, 1.0f);
         m_pFlags->m_uFlags &= ~0x4000;
@@ -157,17 +157,17 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
         }
     }
     if (m_eState == HINTSTATE_Spawn) {
-        if (Unk7F0CB23C(m_iAnimSpawn))
+        if (IsManualAnimationFinished(m_iAnimSpawn))
             StartHint();
     } else if (m_eState == HINTSTATE_Hint) {
         m_fVoiceTime -= a_fDeltaTime;
         if ((ASimpleVOManager::ms_pSingleton->m_iState == ASimpleVOManager::STATE_LOADING || ASimpleVOManager::ms_pSingleton->IsPlaying()) &&
             m_fVoiceTime > 0.0f) {
-            if (Unk7F0CB23C(m_iAnimInteract))
+            if (IsManualAnimationFinished(m_iAnimInteract))
                 AddManualAnimation(m_iAnimInteract, 0.0f, 0.15f, 1.0f, 1.0f);
-        } else if (Unk7F0CB23C(m_iAnimInteract) || (m_iVoice != -1 && m_fVoiceTime <= 0.0f)) {
+        } else if (IsManualAnimationFinished(m_iAnimInteract) || (m_iVoice != -1 && m_fVoiceTime <= 0.0f)) {
             TriggerAllTargets(this);
-            Unk7F0CB2E0();
+            KillManualAllAnimations();
             if (m_bDestroyAfterHint) {
                 m_eState = HINTSTATE_Wait;
                 m_fDestroyTimer = m_fDestroyDelay;
@@ -183,7 +183,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
             AddManualAnimation(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         }
     } else if (m_eState == HINTSTATE_Destroy) {
-        if (Unk7F0CB23C(m_iAnimDestroy))
+        if (IsManualAnimationFinished(m_iAnimDestroy))
             Hide();
     }
     if (m_bHasNews == TTRUE && (GetFlags() & 0xE00) == 0x800 && ++m_iIconFrames > 120) {

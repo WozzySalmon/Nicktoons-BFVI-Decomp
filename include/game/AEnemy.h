@@ -63,8 +63,8 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TINT HandleFallenThroughWorld(); // OpenToshi's HandleFallenThroughWorld
     virtual void SetBBox(TVector4 a_vHalfSize);
-    virtual TINT Unk7F0C29AC();
-    virtual TINT Unk7F0C29B4();
+    virtual TINT IsTargetable();
+    virtual TINT GetTargettingPriority();
     virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     virtual TFLOAT GetFleeRange();

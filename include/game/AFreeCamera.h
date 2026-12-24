@@ -13,8 +13,8 @@ public:
     AFreeCamera();
     virtual ~AFreeCamera();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Unk7F029BF0(TBOOL a_bDisabled) { m_bDisabled = a_bDisabled; }
-    virtual TBOOL Unk7F029BF4() { return m_bDisabled; }
+    virtual void Lock(TBOOL a_bDisabled) { m_bDisabled = a_bDisabled; }
+    virtual TBOOL IsLocked() { return m_bDisabled; }
     // The controller it listens to.
     virtual AInputDeviceHandle GetController() { return m_oController; }
 

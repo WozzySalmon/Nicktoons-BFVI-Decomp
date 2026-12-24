@@ -19,7 +19,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return TTRUE; }
+    virtual TINT CheckForControllerRemoval() { return TTRUE; }
 
     void Unk7F03D2F0(const AInputDeviceHandle &a_rcController);
 

@@ -43,8 +43,8 @@ public:
     virtual ~ACamera();
     virtual void Update(TFLOAT a_fDeltaTime);
     // Switches the camera on or off.
-    virtual void Unk7F029BF0(TBOOL a_bEnabled);
-    virtual TBOOL Unk7F029BF4();
+    virtual void Lock(TBOOL a_bEnabled);
+    virtual TBOOL IsLocked();
 
     // From a point, at a point.
     void LookAt(const TVector4 &a_rcFrom, const TVector4 &a_rcAt);

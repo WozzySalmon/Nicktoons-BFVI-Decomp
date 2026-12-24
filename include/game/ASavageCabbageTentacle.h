@@ -61,7 +61,7 @@ public:
     virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();
-    virtual TINT Unk7F0C29AC() { return m_iLargeTipState == TIP_Attack; }
+    virtual TINT IsTargetable() { return m_iLargeTipState == TIP_Attack; }
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F94F8__22ASavageCabbageTentacle");
     virtual void OnEnterState(TINT a_iState);
     // Makes it, with a number of small tips.

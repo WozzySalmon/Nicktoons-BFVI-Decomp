@@ -36,7 +36,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void SetVisible(TBOOL a_bVisible);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C2990() { return 1; }
+    virtual TINT IsInteractable() { return 1; }
     // Asks the player first if it has a question.
     virtual void TriggerAllTargets(ABaseEntity *a_pEntity);
 

@@ -18,7 +18,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return 1; }
+    virtual TINT CheckForControllerRemoval() { return 1; }
 
     TString8 m_oString; // 0x2c
     TINT m_iUnk38;      // 0x38

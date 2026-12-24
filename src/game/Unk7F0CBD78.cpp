@@ -32,12 +32,12 @@ void AVisibleEntity::Create()
 {
     ABaseEntity::Create();
     CreateModelComponent();
-    Unk7F0CBF2C();
+    CreatePoseController();
     CreateStateComponent();
-    Unk7F0CC058();
+    CreateFXBreakpointComponent();
 }
 
-void AVisibleEntity::Unk7F0CBF2C()
+void AVisibleEntity::CreatePoseController()
 {
     AAnimationPoseList *pPoses = AAnimationPoseFactory::ms_pSingleton->GetPoseList(m_pUnk78->m_strName, m_pModelComponent->m_pModelInstance->m_pUnk44);
     m_pUnk94 = new AEntityPoseController(this, pPoses);
@@ -53,7 +53,7 @@ void AVisibleEntity::CreateStateComponent()
     m_pUnk98 = new AEntityStateComponent(this);
 }
 
-void AVisibleEntity::Unk7F0CC058()
+void AVisibleEntity::CreateFXBreakpointComponent()
 {
     m_oUnk9C.Initialize(GetModelName());
 }
@@ -113,4 +113,4 @@ void AVisibleEntity::SetVisible(TBOOL a_bVisible)
 inline AEntityModelComponent *AVisibleEntity::GetModelComponent() { return m_pModelComponent; }
 inline AEntityPoseController *AVisibleEntity::GetPoseController() { return m_pUnk94; }
 inline AEntityStateComponent *AVisibleEntity::GetStateComponent() { return m_pUnk98; }
-inline AFXBreakpointComponent *AVisibleEntity::Unk7F0CC408() { return &m_oUnk9C; }
+inline AFXBreakpointComponent *AVisibleEntity::GetFXBreakpointComponent() { return &m_oUnk9C; }

@@ -18,9 +18,9 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket);
-    virtual TINT Unk7F0C2990() __asm__("fn_7F12FDF0");
-    virtual TINT Unk7F0C2998() __asm__("fn_7F12FDF8");
-    virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F12FCDC");
+    virtual TINT IsInteractable();
+    virtual TINT GetInteractionPriority();
+    virtual TFLOAT GetInteractionRadius();
 
     void Pull();
     // Whether it can be aimed at.
@@ -72,15 +72,15 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
-    m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_IDLE");
-    m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700("ANIM_Lever_PULL");
+    m_iIdleAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID("ANIM_Lever_IDLE");
+    m_iPullAnim = GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID("ANIM_Lever_PULL");
     AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
 void APropLever::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
-    if (m_bPulling == TTRUE && Unk7F0CB23C(m_iPullAnim)) {
+    if (m_bPulling == TTRUE && IsManualAnimationFinished(m_iPullAnim)) {
         m_bPulling = TFALSE;
         AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
     }
@@ -137,7 +137,7 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
     }
 }
 
-TFLOAT APropLever::Unk7F0C29A0() { return ((Data *)GetTypeData())->m_fUnk4; }
+TFLOAT APropLever::GetInteractionRadius() { return ((Data *)GetTypeData())->m_fUnk4; }
 
 void APropLever::SetTargetable(TBOOL a_bTargetable)
 {
@@ -156,5 +156,5 @@ void APropLever::SetTargetable(TBOOL a_bTargetable)
 
 TFLOAT APropLever::UnkStripped() { return -1.0f; }
 
-inline TINT APropLever::Unk7F0C2990() { return 1; }
-inline TINT APropLever::Unk7F0C2998() { return 1; }
+inline TINT APropLever::IsInteractable() { return 1; }
+inline TINT APropLever::GetInteractionPriority() { return 1; }

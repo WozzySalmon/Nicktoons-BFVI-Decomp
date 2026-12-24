@@ -18,7 +18,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C();
+    virtual TINT CheckForControllerRemoval();
 
     TString8 m_oUnk15CC; // 0x15CC: the level's name
 };

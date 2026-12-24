@@ -359,7 +359,7 @@ const TCHAR *ASam::GetIconSection() { return GetData()->m_szIcon; }
 
 void ASam::InitBlockState() { SetState(STATE_Block); }
 
-TBOOL ASam::UpdateBlockState(TFLOAT a_fDeltaTime) { return Unk7F0C471C(); }
+TBOOL ASam::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 
 void ASam::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
@@ -395,7 +395,7 @@ void ASam::SetInSuit(TBOOL a_bInSuit)
         TVector4 vOldVelocity = pOld->GetMotor()->GetVelocity();
 
         pNew->SetVisible(TTRUE);
-        pNew->Unk7F0C2134(1);
+        pNew->SetHash(1);
         pNew->SetMatrix(oOldTransform);
         pNew->SetPosition(pOld->GetPosition());
         pNew->GetMotor()->SetVelocity(vOldVelocity);
@@ -404,7 +404,7 @@ void ASam::SetInSuit(TBOOL a_bInSuit)
         pNew->SetRespawnPoint(pOld->m_vRespawnPoint);
 
         pOld->SetVisible(TFALSE);
-        pOld->Unk7F0C2134(0);
+        pOld->SetHash(0);
         pOld->SetMatrix(oNewTransform);
         pOld->SetPosition(pNew->GetPosition());
         pOld->GetMotor()->SetVelocity(vNewVelocity);

@@ -182,7 +182,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F011128();
         new ASoundManager();
         ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
-        pUnkD0->Unk7F016854();
+        pUnkD0->OnCreate();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         pUnkD0->Unk7F016814();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);

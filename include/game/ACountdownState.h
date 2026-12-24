@@ -19,7 +19,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C();
+    virtual TINT CheckForControllerRemoval();
 
     void Unk7F049644() __asm__("fn_7F049644");
     TUnk7F0676F4 Unk7F049744() __asm__("fn_7F049744");

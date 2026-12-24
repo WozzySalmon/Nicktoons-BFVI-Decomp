@@ -39,15 +39,15 @@ public:
     virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void SetBBox() __asm__("SetBBox__11ABaseEntityG8TVector4");
     virtual void GetBasePosition() __asm__("GetBasePosition__11ABaseEntity");
-    virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
+    virtual void IsInteractable() __asm__("IsInteractable__11ABaseEntity");
+    virtual void GetInteractionPriority() __asm__("GetInteractionPriority__11ABaseEntity");
+    virtual void GetInteractionRadius() __asm__("fn_7F0C29A0");
+    virtual void IsTargetable() __asm__("IsTargetable__11ABaseEntity");
+    virtual void GetTargettingPriority() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
+    virtual void GetFXBreakpointComponent() __asm__("GetFXBreakpointComponent__14AVisibleEntity");
     virtual const TCHAR *GetModelName() = 0;
 
     void SetState(TINT a_iState) __asm__("SetState__11ABaseEntityi");

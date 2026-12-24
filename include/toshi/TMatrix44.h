@@ -72,11 +72,11 @@ public:
     void Transpose(const TMatrix44 &a_rcMatrix);
     // this = a_rcMatrix1 + a_rcMatrix2 (the skin shader blends bone
     // matrices with it).
-    void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
+    void Add(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
     // this += a_rcMatrix (the skin shader's weighted bone sum).
     TMatrix44 &operator+=(const TMatrix44 &a_rcMatrix)
     {
-        Unk7F292CC4(*this, a_rcMatrix);
+        Add(*this, a_rcMatrix);
         return *this;
     }
     // this = a_rcLeft * a_rcRight.

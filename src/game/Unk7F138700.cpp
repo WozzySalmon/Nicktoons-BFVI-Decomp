@@ -57,7 +57,7 @@ void APropCoconuke::PostCreate()
     m_iUnk60 = 0;
     ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
 }
 
 void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
@@ -112,7 +112,7 @@ void APropCoconuke::Unk7F138CD8()
     m_pFlags->m_uFlags &= ~0x100;
     m_eState = State_Idle;
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
     TVector4 vPosition = m_oMatrix.GetTranslation();
     vPosition.y -= m_oVec50.y;
     Unk7F138DA4(vPosition);
@@ -135,7 +135,7 @@ void APropCoconuke::Unk7F138EA0(const TVector4 &a_rcPos, const TVector4 &a_rcDir
     SetMatrix(TMatrix44::IDENTITY);
     SetPosition(a_rcPos);
     SetVisible(TTRUE);
-    Unk7F0C2134(1);
+    SetHash(1);
     m_vVelocity = a_rcDir;
     m_iUnk60 = 0;
     ((TUnk7F13509CData *)GetCollisionObject())->m_iUnk8C = 0;

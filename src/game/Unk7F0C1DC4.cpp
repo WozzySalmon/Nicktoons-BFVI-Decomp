@@ -75,7 +75,7 @@ void ABaseEntity::Destroy()
 {
 }
 
-void ABaseEntity::Unk7F0C2134(TBOOL a_bUnk)
+void ABaseEntity::SetHash(TBOOL a_bUnk)
 {
     if (!a_bUnk)
         lbl_80135530->Remove(this);
@@ -93,7 +93,7 @@ TBOOL ABaseEntity::HasStateTimedOut()
     return m_fUnk6C >= GetStateComponent()->GetStateLength(m_iUnk0C);
 }
 
-TBOOL ABaseEntity::Unk7F0C2228()
+TBOOL ABaseEntity::HasPoseFinished()
 {
     return m_fUnk6C >= GetPoseController()->GetPoseLength(m_iUnk0C);
 }

@@ -34,13 +34,13 @@ void AEntityPoseController::SetPoseForState(TINT a_iCurState, TINT a_iNewState)
     TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48;
 
     if (eType == POSETYPE_None) {
-        pAnimInterface->Unk7F028814();
+        pAnimInterface->SetInvalidPose();
         m_iCurrentPose = -1;
         m_iCurrentAnim = -1;
     } else if (eType == POSETYPE_Pose) {
         AAnimationPose *pPose = m_pPoseInformation->GetPose(iID);
         if (!pPose) {
-            pAnimInterface->Unk7F028814();
+            pAnimInterface->SetInvalidPose();
             m_iCurrentPose = -1;
             m_iCurrentAnim = -1;
         } else {
@@ -50,7 +50,7 @@ void AEntityPoseController::SetPoseForState(TINT a_iCurState, TINT a_iNewState)
                     fBlendTime = 0.0f;
                 else
                     fBlendTime = m_pOwner->GetStateComponent()->GetStateAnimBlendTime(a_iCurState, a_iNewState);
-                pAnimInterface->Unk7F028748(pPose, fBlendTime, fMult);
+                pAnimInterface->SetPose(pPose, fBlendTime, fMult);
             }
             m_iCurrentAnim = -1;
             m_iCurrentPose = iID;
@@ -62,10 +62,10 @@ void AEntityPoseController::SetPoseForState(TINT a_iCurState, TINT a_iNewState)
                 fBlendTime = 0.0f;
             else
                 fBlendTime = m_pOwner->GetStateComponent()->GetStateAnimBlendTime(a_iCurState, a_iNewState);
-            pAnimInterface->Unk7F02885C(fBlendTime);
-            pAnimInterface->Unk7F028614(iID, fBlendTime, 1.0f, fMult);
+            pAnimInterface->StopAllAnims(fBlendTime);
+            pAnimInterface->AddAnim(iID, fBlendTime, 1.0f, fMult);
         } else if (iID < 0)
-            pAnimInterface->Unk7F028814();
+            pAnimInterface->SetInvalidPose();
         m_iCurrentPose = -1;
         m_iCurrentAnim = iID;
     }
@@ -85,7 +85,7 @@ TINT AEntityPoseController::GetPoseForState(TINT a_iState, TINT &a_rOutID, TFLOA
         if (!szAnimName)
             pPoseMap->m_pStates[a_iState].m_iAnim = -1;
         else if (pPoseMap->m_pStates[a_iState].m_iAnim < 0)
-            pPoseMap->m_pStates[a_iState].m_iAnim = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028700(szAnimName);
+            pPoseMap->m_pStates[a_iState].m_iAnim = m_pOwner->GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimID(szAnimName);
         a_rOutID = pPoseMap->m_pStates[a_iState].m_iAnim;
         return POSETYPE_Anim;
     }
@@ -102,9 +102,9 @@ TFLOAT AEntityPoseController::GetPoseLength(TINT a_iState)
         if (eType == POSETYPE_Pose) {
             AAnimationPose *pPose = m_pPoseInformation->GetPose(iID);
             if (pPose)
-                return pAnimInterface->Unk7F028910(pPose) / fMult;
+                return pAnimInterface->GetPoseLength(pPose) / fMult;
         } else if (eType == POSETYPE_Anim && iID >= 0)
-            return pAnimInterface->Unk7F0288DC(iID) / fMult;
+            return pAnimInterface->GetAnimationLength(iID) / fMult;
     }
     return 0.0f;
 }

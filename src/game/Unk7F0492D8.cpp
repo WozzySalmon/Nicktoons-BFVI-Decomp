@@ -121,7 +121,7 @@ TUnk7F0676F4 ACountdownState::Unk7F04981C()
 }
 
 // Inline (only the vtable needs it), so GCC writes it last.
-inline TINT ACountdownState::Unk7F045B0C()
+inline TINT ACountdownState::CheckForControllerRemoval()
 {
     return TTRUE;
 }

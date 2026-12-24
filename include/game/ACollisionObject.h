@@ -67,8 +67,7 @@ public:
     static TBOOL Unk7F082CC0(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                              TFLOAT *a_pfDistance, TVector4 *a_pvNormal, const TVector4 &a_rcBoxCenter,
                              TVector4 a_vBoxHalf) __asm__("fn_7F082CC0");
-    static TBOOL Unk7F083A34(const TVector4 &a_rcSphere, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize)
-        __asm__("fn_7F083A34");
+    static TBOOL SphereIntersectsAABB(const TVector4 &a_rcSphere, const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize);
     static TBOOL Unk7F083DC0(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
                              const TMatrix44 &a_rcMatrix, TVector4 a_vHalfSize, TFLOAT &a_rfDistance)
         __asm__("fn_7F083DC0");

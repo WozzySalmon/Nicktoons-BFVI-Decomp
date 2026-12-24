@@ -55,11 +55,11 @@ public:
     virtual TINT HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void SetBBox(TVector4 a_oVec);
     virtual TVector4 GetBasePosition();
-    virtual TINT Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual TINT Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual TFLOAT Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual TINT Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual TINT Unk7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
+    virtual TINT IsInteractable() __asm__("IsInteractable__11ABaseEntity");
+    virtual TINT GetInteractionPriority() __asm__("GetInteractionPriority__11ABaseEntity");
+    virtual TFLOAT GetInteractionRadius() __asm__("fn_7F0C29A0");
+    virtual TINT IsTargetable() __asm__("IsTargetable__11ABaseEntity");
+    virtual TINT GetTargettingPriority() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual TBOOL Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void OnLeaveState(TINT a_iState) __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState(TINT a_iState) __asm__("OnEnterState__11ABaseEntityi");
@@ -94,10 +94,10 @@ public:
     typedef T2Map<TString8, TINT, NameComparator> NameMap;
 
     void SetState(TINT a_iState);
-    void Unk7F0C2134(TINT a_iUnk) __asm__("fn_7F0C2134");
+    void SetHash(TINT a_iUnk) __asm__("fn_7F0C2134");
     // Whether the state's animations have ended.
     TBOOL HasStateTimedOut();
-    TBOOL Unk7F0C2228() __asm__("fn_7F0C2228");
+    TBOOL HasPoseFinished() __asm__("fn_7F0C2228");
     void Unk7F0C2360() __asm__("fn_7F0C2360");
 
     // The entities by their ID, and the IDs of the ones with a name.
@@ -191,11 +191,11 @@ inline void ABaseEntity::PreRenderUpdate() {}
 inline ACollisionObject *ABaseEntity::GetCollisionObject() { return TNULL; }
 inline TFLOAT ABaseEntity::GetStepUpHeight() { return 0.3f; }
 inline TINT ABaseEntity::HandleFallenThroughWorld() { return 0; }
-inline TINT ABaseEntity::Unk7F0C2990() { return 0; }
-inline TINT ABaseEntity::Unk7F0C2998() { return 1; }
-inline TFLOAT ABaseEntity::Unk7F0C29A0() { return 2.5f; }
-inline TINT ABaseEntity::Unk7F0C29AC() { return 0; }
-inline TINT ABaseEntity::Unk7F0C29B4() { return 1; }
+inline TINT ABaseEntity::IsInteractable() { return 0; }
+inline TINT ABaseEntity::GetInteractionPriority() { return 1; }
+inline TFLOAT ABaseEntity::GetInteractionRadius() { return 2.5f; }
+inline TINT ABaseEntity::IsTargetable() { return 0; }
+inline TINT ABaseEntity::GetTargettingPriority() { return 1; }
 inline void ABaseEntity::OnLeaveState(TINT a_iState) {}
 inline void ABaseEntity::OnEnterState(TINT a_iState) {}
 

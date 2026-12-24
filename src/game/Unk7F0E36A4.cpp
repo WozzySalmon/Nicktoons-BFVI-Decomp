@@ -100,14 +100,14 @@ void ACrustyArmoured::OnDataLoad()
 void ACrustyArmoured::PostCreate()
 {
     AEnemy::PostCreate();
-    m_iLookAnim = m_pEyes->m_pUnk48->Unk7F028700("Look");
+    m_iLookAnim = m_pEyes->m_pUnk48->GetAnimID("Look");
 }
 
 void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
     if (m_iLookAnim >= 0 && !m_pEyes->m_pUnk48->Unk7F0286CC(m_iLookAnim))
-        m_pEyes->m_pUnk48->Unk7F028614(m_iLookAnim, 0.15f, 1.0f, 1.0f);
+        m_pEyes->m_pUnk48->AddAnim(m_iLookAnim, 0.15f, 1.0f, 1.0f);
     if (m_pShell) {
         if (m_iUnk0C == STATE_Hide) {
             if (m_pShell->GetState() == APropCrustyShell::STATE_Uncovered) {
@@ -316,7 +316,7 @@ TBOOL ACrustyArmoured::UpdateAttackState(TFLOAT a_fDeltaTime)
     default:
         return TTRUE;
     case STATE_ChargeStart:
-        if (Unk7F0C471C())
+        if (HasStateFinished())
             SetState(m_iUnk0C + 1);
         return TFALSE;
     case STATE_Jump:

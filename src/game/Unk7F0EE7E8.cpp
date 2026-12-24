@@ -288,15 +288,15 @@ void AVortexMonster::Tick(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Flinch:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(m_iLastState);
             break;
         case STATE_Submerge:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(STATE_Submerged);
             break;
         case STATE_EndVomit:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(STATE_Submerge);
             break;
     }
@@ -323,10 +323,10 @@ void AVortexMonster::Tick(TFLOAT a_fDeltaTime)
 void AVortexMonster::UpdateDeath()
 {
     if (GetState() == STATE_Leave1 || GetState() == STATE_Leave2 || GetState() == STATE_Death) {
-        if (Unk7F0C2228()) {
+        if (HasPoseFinished()) {
             m_oTailFX.StopInstant();
             SetVisible(TFALSE);
-            Unk7F0C2134(0);
+            SetHash(0);
             TriggerAllTargets(this);
             m_oHealthBar.Hide();
             m_pFlags->m_uFlags &= ~0x100;
@@ -349,7 +349,7 @@ TBOOL AVortexMonster::IsStateDone()
 {
     if (GetStateComponent()->GetStateLength(GetState()) > 0.0f)
         return HasStateTimedOut();
-    return Unk7F0C2228();
+    return HasPoseFinished();
 }
 
 void AVortexMonster::UpdateThrowPhase(TFLOAT a_fDeltaTime)
@@ -372,7 +372,7 @@ void AVortexMonster::UpdateThrowPhase(TFLOAT a_fDeltaTime)
                 SetPosition(GetPointPosition(iNext));
                 m_iPoint = iNext;
                 SetVisible(TTRUE);
-                Unk7F0C2134(1);
+                SetHash(1);
                 SetState(STATE_Emerge);
             }
             break;
@@ -410,16 +410,16 @@ void AVortexMonster::UpdateVomitPhase(TFLOAT a_fDeltaTime)
                 SetPosition(GetPointPosition(iNext));
                 m_iPoint = iNext;
                 SetVisible(TTRUE);
-                Unk7F0C2134(1);
+                SetHash(1);
                 SetState(STATE_Emerge);
             }
             break;
         case STATE_Emerge:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 OnPointReached();
             break;
         case STATE_StartVomit:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(STATE_Vomit);
             break;
         case STATE_Vomit: {
@@ -452,12 +452,12 @@ void AVortexMonster::UpdateFistPhase(TFLOAT a_fDeltaTime)
                     m_iPoint = MoveToPlayer();
                 }
                 SetVisible(TTRUE);
-                Unk7F0C2134(1);
+                SetHash(1);
                 SetState(STATE_Emerge);
             }
             break;
         case STATE_Emerge:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(STATE_StartFist);
             break;
         case STATE_StartFist:
@@ -591,7 +591,7 @@ void AVortexMonster::OnEnterState(TINT a_iState)
 {
     switch (GetState()) {
         case STATE_Submerged:
-            Unk7F0C2134(0);
+            SetHash(0);
             SetVisible(TFALSE);
             m_fSubmergeTime = GetData()->m_fSubmergeTime;
             break;

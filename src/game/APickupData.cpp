@@ -75,7 +75,7 @@ void APickupData::CreatePickups()
             m_ppPickups[iPickup] = CreatePickup(i, TFALSE);
             if (m_ppPickups[iPickup]) {
                 m_ppPickups[iPickup]->Hide();
-                m_ppPickups[iPickup]->Unk7F0C2134(0);
+                m_ppPickups[iPickup]->SetHash(0);
                 m_ppPickups[iPickup]->SetVisible(TFALSE);
             }
             iPickup++;
@@ -101,7 +101,7 @@ APickup *APickupData::GetPickup(TINT a_iType)
         iFirst += s_aaiNumPickups[iLevel][i];
     for (TINT i = iFirst; i < iFirst + iCount; i++) {
         if (m_ppPickups[i] && m_ppPickups[i]->m_uiPickupState == APickup::PICKUPSTATE_Collected) {
-            m_ppPickups[i]->Unk7F0C2134(1);
+            m_ppPickups[i]->SetHash(1);
             m_ppPickups[i]->SetVisible(TTRUE);
             m_ppPickups[i]->Show();
             return m_ppPickups[i];

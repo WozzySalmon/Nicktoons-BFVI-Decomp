@@ -7,7 +7,7 @@ class TMatrix44;
 class TVector4;
 
 // An entity in a level's data file (0x28 bytes): its class, where it is, and
-// its properties by name. Code in game/GetValue.cpp.
+// its properties by name. Code in game/Unk7F0C8D90.cpp.
 class AEntityParams {
 public:
     struct TEntry {
@@ -25,14 +25,14 @@ public:
 
     TBOOL GetValue(TINT *a_pOut, const TCHAR *a_szName);
     // Like the ones below, for values that may be missing.
-    TBOOL GetInt(TINT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C908C");
-    TBOOL GetBool(TBOOL *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90CC");
-    TBOOL GetFloat(TFLOAT *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90AC");
+    TBOOL GetInt(TINT *a_pOut, const TCHAR *a_szName);
+    TBOOL GetBool(TBOOL *a_pOut, const TCHAR *a_szName);
+    TBOOL GetFloat(TFLOAT *a_pOut, const TCHAR *a_szName);
     TBOOL GetValue(TFLOAT *a_pOut, const TCHAR *a_szName);
     TBOOL Unk7F0C8EF8(TBOOL *a_pOut, const TCHAR *a_szName);
-    TBOOL GetVector(TVector4 *a_pOut, const TCHAR *a_szName) __asm__("fn_7F0C90EC");
+    TBOOL GetVector(TVector4 *a_pOut, const TCHAR *a_szName);
     TBOOL GetValue(TVector4 *a_pOut, const TCHAR *a_szName);
-    TBOOL GetString(const TCHAR **a_ppOut, const TCHAR *a_szName) __asm__("fn_7F0C91C0");
+    TBOOL GetString(const TCHAR **a_ppOut, const TCHAR *a_szName);
     TBOOL GetValue(const TCHAR **a_ppOut, const TCHAR *a_szName);
 
     const TCHAR *m_szClass;       // 0x0

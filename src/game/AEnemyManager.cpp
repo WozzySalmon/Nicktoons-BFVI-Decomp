@@ -212,7 +212,7 @@ void AEnemyManager::InitEnemyPool(TINT a_iType, TINT a_iCount)
         AEnemyListNode *pNode = new AEnemyListNode();
         pNode->m_pEnemy = static_cast<AEnemy *>(lbl_8013552C->CreateEntity(szName));
         pNode->m_pEnemy->SetActive(TFALSE, TFALSE);
-        pNode->m_pEnemy->Unk7F0C2134(0);
+        pNode->m_pEnemy->SetHash(0);
         pNode->m_pEnemy->SetVisible(TFALSE);
         lbl_8013552C->RemoveEntity(pNode->m_pEnemy);
         m_aFreeLists[a_iType].PushBack(pNode);

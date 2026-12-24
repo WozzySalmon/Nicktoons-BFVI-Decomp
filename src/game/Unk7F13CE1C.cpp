@@ -52,7 +52,7 @@ void APickupParrotFeather::Tick(TFLOAT a_fDeltaTime)
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft < 0.0f) {
             SetVisible(TFALSE);
-            Unk7F0C2134(0);
+            SetHash(0);
             Hide();
         }
     }

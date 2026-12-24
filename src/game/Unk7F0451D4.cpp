@@ -33,7 +33,7 @@ static TSTRIPPED void SetupLoadIcon()
     lbl_801351C0->SetDimensions(50.0f, 50.0f);
 }
 
-void AGameState::Unk7F045244()
+void AGameState::DestroyLoadIcon()
 {
     if (lbl_801351C0) {
         lbl_801351C0->RemoveSelf();
@@ -74,7 +74,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
         pState->OnUpdate(a_fDeltaTime);
     }
 
-    if (Unk7F045B04() == TTRUE)
+    if (CanActivateConsoleState() == TTRUE)
         m_oUnk14.Unk7F009C40(TInputDeviceKeyboard::KEY_GRAVE);
     return TFALSE;
 }

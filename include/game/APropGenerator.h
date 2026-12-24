@@ -30,8 +30,8 @@ public:
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("Unk7F136998__14APropGeneratorPv");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C29AC() __asm__("fn_7F1374F8");
-    virtual TINT Unk7F0C29B4() __asm__("fn_7F1374F0");
+    virtual TINT IsTargetable();
+    virtual TINT GetTargettingPriority();
     virtual TBOOL IsIdle();
 
     void Fire(const TVector4 &a_rcTarget);

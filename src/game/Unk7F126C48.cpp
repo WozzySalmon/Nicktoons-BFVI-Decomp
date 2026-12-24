@@ -72,7 +72,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_iDamage, "Damage");
     a_pProperties->GetValue(&m_iRecoil, "Recoil");
     a_pProperties->Unk7F0C8EF8(&m_bStampOnce, "StampOnce");
-    m_iStampAnim = Unk7F0CB0E4("anim_stamp");
+    m_iStampAnim = CreateManualAnimation("anim_stamp");
     if (m_fInitDelay == -1.0f)
         m_eState = STATE_Off;
     m_fTimer = m_fInitDelay;
@@ -91,7 +91,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
     case STATE_Stamping:
         if ((GetFlags() & 0xE00) == 0x800)
             Stamp();
-        if (Unk7F0CB23C(m_iStampAnim)) {
+        if (IsManualAnimationFinished(m_iStampAnim)) {
             m_bStamped = TTRUE;
             m_eState = m_bStampOnce ? STATE_Off : STATE_Waiting;
             m_fTimer = m_fGapDelay;

@@ -20,13 +20,13 @@ public:
     virtual AEntityPoseController *GetPoseController();
     virtual AEntityStateComponent *GetStateComponent();
     virtual void PreRenderUpdate();
-    virtual AFXBreakpointComponent *Unk7F0CC408() __asm__("fn_7F0CC408");
+    virtual AFXBreakpointComponent *GetFXBreakpointComponent();
     virtual const TCHAR *GetModelName() = 0;
 
-    void Unk7F0CBF2C() __asm__("fn_7F0CBF2C");
+    void CreatePoseController();
     void CreateModelComponent();
     void CreateStateComponent();
-    void Unk7F0CC058() __asm__("fn_7F0CC058");
+    void CreateFXBreakpointComponent();
 
     AEntityModelComponent *m_pModelComponent; // 0x90
     AEntityPoseController *m_pUnk94;                   // 0x94

@@ -32,8 +32,8 @@ void AParrot::ProcessParams(AEntityParams *a_pProperties)
     m_vDirection = TVector4::VEC_POSX;
     m_vDirection.RotateY(fRad);
     m_vDirection.Normalise();
-    m_iHitAnimation = Unk7F0CB0E4("hit");
-    m_iFlyAnimation = Unk7F0CB0E4("fly");
+    m_iHitAnimation = CreateManualAnimation("hit");
+    m_iFlyAnimation = CreateManualAnimation("fly");
 }
 
 void AParrot::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -55,14 +55,14 @@ void AParrot::Tick(TFLOAT a_fDeltaTime)
 
     switch (m_iState) {
     case STATE_Hit:
-        if (Unk7F0CB23C(m_iHitAnimation)) {
+        if (IsManualAnimationFinished(m_iHitAnimation)) {
             m_iState = STATE_Fly;
             AddManualAnimation(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
             m_fTime = GetData()->m_fFeatherTime;
         }
         break;
     case STATE_Fly:
-        if (Unk7F0CB23C(m_iFlyAnimation))
+        if (IsManualAnimationFinished(m_iFlyAnimation))
             AddManualAnimation(m_iFlyAnimation, 0.0f, 0.15f, 1.0f, 1.0f);
         TVector4 vPosition = GetPosition();
         TVector4 vVelocity = m_vDirection * GetSpeed();
@@ -74,7 +74,7 @@ void AParrot::Tick(TFLOAT a_fDeltaTime)
             // It is far away.
             m_iState = STATE_Wait;
             SetVisible(TFALSE);
-            Unk7F0C2134(0);
+            SetHash(0);
         }
         break;
     }

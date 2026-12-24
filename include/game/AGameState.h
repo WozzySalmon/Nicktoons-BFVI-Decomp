@@ -29,12 +29,12 @@ public:
     virtual void OnResume(AGameState *a_pPrev);
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TBOOL Unk7F045B04() { return TTRUE; }
-    virtual TINT Unk7F045B0C() { return 0; }
-    virtual TINT Unk7F045B14() { return 0; }
+    virtual TBOOL CanActivateConsoleState() { return TTRUE; }
+    virtual TINT CheckForControllerRemoval() { return 0; }
+    virtual TINT PauseOnControllerReinserted() { return 0; }
 
     // Takes the element over the screen away and frees its picture.
-    static void Unk7F045244();
+    static void DestroyLoadIcon();
     // Leaves the state on top of the stack.
     void RemoveSelf();
 

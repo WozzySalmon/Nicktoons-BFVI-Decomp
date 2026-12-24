@@ -321,7 +321,7 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
             szTexture2 = a_rpLibrary->GetEntry(1).m_szTexture;
             pSkinMaterial->SetTextureNum(2);
             pSkinMaterial->SetTexture(1, GetSecondTexture(a_rpLibrary));
-            pSkinMaterial->Unk7F037CEC(1, 1);
+            pSkinMaterial->EnableEnvMap(1, 1);
             pSkinMaterial->SetBlendMode(3, 1);
         } else {
             pSkinMaterial->SetTextureNum(1);

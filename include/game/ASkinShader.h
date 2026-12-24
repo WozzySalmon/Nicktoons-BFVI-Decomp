@@ -59,7 +59,7 @@ public:
     virtual TBOOL Create();
     virtual TBOOL Create(BLENDMODE a_eBlendMode);
     virtual void SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bUnk);
-    virtual void Unk7F037CEC(TINT a_iUnk, TINT a_iIndex) __asm__("fn_7F037CEC");
+    virtual void EnableEnvMap(TINT a_iUnk, TINT a_iIndex);
 
     BLENDMODE m_eBlendMode;
     TINT m_iUnk50;
@@ -98,7 +98,7 @@ inline TBOOL ASkinMaterial::Create(BLENDMODE a_eBlendMode)
     return TMaterial::Create();
 }
 
-inline void ASkinMaterial::Unk7F037CEC(TINT, TINT) {}
+inline void ASkinMaterial::EnableEnvMap(TINT, TINT) {}
 
 inline TBOOL ASkinMaterial::Create()
 {

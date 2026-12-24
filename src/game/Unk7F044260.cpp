@@ -82,7 +82,7 @@ void TUnk7F044260::OnInsertion()
 {
     AGameState::OnInsertion();
     lbl_80135134->GetCurrentCamera()->LookAt(TVector4(-10.0f, -20.0f, 0.0f, 1.0f), TVector4(20.0f, 0.0f, 0.0f, 1.0f));
-    lbl_80135134->GetCurrentCamera()->Unk7F029BF0(TFALSE);
+    lbl_80135134->GetCurrentCamera()->Lock(TFALSE);
 
     m_oText.SetFont(lbl_80135214, 200.0f);
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);

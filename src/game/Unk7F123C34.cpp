@@ -144,7 +144,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_iRecoil, "Recoil");
     a_pProperties->Unk7F0C8EF8(&bValue, "PlayTouchAnimation");
     if (bValue)
-        m_iAnimTouch = Unk7F0CB0E4("anim_touch");
+        m_iAnimTouch = CreateManualAnimation("anim_touch");
     a_pProperties->Unk7F0C8EF8(&bValue, "Oscillation");
     if (bValue == TTRUE) {
         m_oOscillator.Start(m_fAccelDown, m_fAccelUp, m_fDistance, 0.0f);
@@ -155,7 +155,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
         m_oOscillator.SetFlag(APlatformOscillator::FLAG_BobOnEnd);
         a_pProperties->GetValue(&m_fDampening, "DampeningSpeed");
     }
-    m_iAnimIdle = Unk7F0CB0E4("anim_idle");
+    m_iAnimIdle = CreateManualAnimation("anim_idle");
     if (a_pProperties->m_iPairCount > 0) {
         m_pPath = &lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
         m_iStartPoint = m_iPoint = a_pProperties->m_pPairs[0].m_iUnk4;
@@ -197,7 +197,7 @@ void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 DamageAround();
             Shatter();
             SetVisible(TFALSE);
-            Unk7F0C2134(0);
+            SetHash(0);
         }
     } else if (a_rcPacket.m_iUnk0 == 3) {
         if (a_pCaller->GetFlags() & 0x10) {

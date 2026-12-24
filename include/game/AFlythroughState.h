@@ -18,7 +18,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return TTRUE; }
+    virtual TINT CheckForControllerRemoval() { return TTRUE; }
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TString8 m_oAnimation; // 0x2C: the camera's animation

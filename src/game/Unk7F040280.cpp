@@ -389,7 +389,7 @@ void ALoadLevelState::OnInsertion()
 void ALoadLevelState::OnRemoval()
 {
     TUnk7F072E50::ms_pSingleton->m_bShown = TFALSE;
-    lbl_80135134->GetCurrentCamera()->Unk7F029BF0(TFALSE);
+    lbl_80135134->GetCurrentCamera()->Lock(TFALSE);
     lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
@@ -550,7 +550,7 @@ void ALoadLevelState::CreateModel()
     PlayAnimation("load");
     ACameraManager *pCameras = lbl_80135134;
     pCameras->SetCurrentCamera(ACameraManager::CAMERA_Free);
-    pCameras->GetCurrentCamera()->Unk7F029BF0(TTRUE);
+    pCameras->GetCurrentCamera()->Lock(TTRUE);
     pCameras->GetCurrentCamera()->LookAt(TVector4(-3.5f, -1.5f, -4.0f, 1.0f), TVector4(-2.0f, -1.5f, 0.0f, 1.0f));
     SetState(STATE_LoadModels);
 }
@@ -681,7 +681,7 @@ void ALoadLevelState::RemoveAll()
     m_oName.RemoveSelf();
     m_oHint.RemoveSelf();
     ARenderer::ms_pSingleton->m_bIsLoadingScreen = TFALSE;
-    m_pModel->m_pUnk48->Unk7F02885C(0.15f);
+    m_pModel->m_pUnk48->StopAllAnims(0.15f);
     m_pModel->Unk7F027010(TFALSE);
     AModelFactory::ms_pSingleton->DestroyInstance(m_pModel);
 }
@@ -689,9 +689,9 @@ void ALoadLevelState::RemoveAll()
 void ALoadLevelState::PlayAnimation(const TCHAR *a_szName)
 {
     TModelAnimInterface *pAnimations = m_pModel->m_pUnk48;
-    TINT iSequence = pAnimations->Unk7F028700(a_szName);
-    pAnimations->Unk7F02885C(0.15f);
-    TAnimation *pAnimation = pAnimations->Unk7F028614(iSequence, 0.15f, 1.0f, 1.0f);
+    TINT iSequence = pAnimations->GetAnimID(a_szName);
+    pAnimations->StopAllAnims(0.15f);
+    TAnimation *pAnimation = pAnimations->AddAnim(iSequence, 0.15f, 1.0f, 1.0f);
     pAnimation->SetTime(0.0f);
     pAnimation->m_eState = 0;
 }

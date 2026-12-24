@@ -89,8 +89,8 @@ public:
     AGameCamera();
     virtual ~AGameCamera();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Unk7F029BF0(TBOOL a_bEnabled) { m_bEnabled = a_bEnabled; }
-    virtual TBOOL Unk7F029BF4() { return m_bEnabled; }
+    virtual void Lock(TBOOL a_bEnabled) { m_bEnabled = a_bEnabled; }
+    virtual TBOOL IsLocked() { return m_bEnabled; }
 
     // Loads the settings that all levels share.
     void LoadSettings();

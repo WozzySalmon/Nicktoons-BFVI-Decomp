@@ -25,7 +25,7 @@ APropCrustyShell::APropCrustyShell()
     : m_pPickupable(TNULL), m_fExplosionRadius(2.0f), m_iExplosionDamage(1), m_iExplosionRecoil(1)
 {
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
     m_pFlags->m_uFlags |= 0x100;
     m_iUnk60 = 0;
 }
@@ -67,7 +67,7 @@ void APropCrustyShell::SetActive(TBOOL a_bActive, TBOOL a_bHiding)
 {
     if (a_bActive) {
         SetState(STATE_Idle);
-        Unk7F0C2134(1);
+        SetHash(1);
         m_pPickupable->ResetComponent();
         if (a_bHiding) {
             SetState(STATE_Hiding);
@@ -208,7 +208,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         break;
     case STATE_Exploding: {
         SetVisible(TFALSE);
-        Unk7F0C2134(0);
+        SetHash(0);
         TMatrix44 oMatrix = GetTransform();
         TVector4 vPosition = oMatrix.GetTranslation();
         vPosition.y -= GetHalfSize().y;
@@ -245,7 +245,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         break;
     case STATE_Free:
         SetVisible(TFALSE);
-        Unk7F0C2134(0);
+        SetHash(0);
         SetOwner(TNULL);
         break;
     }

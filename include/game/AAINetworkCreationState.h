@@ -57,7 +57,7 @@ public:
     // An entity that Toggle Entity Vis hid, with what to restore.
     struct HiddenEntity {
         TBOOL m_bFlag4;         // 0x0: for SetVisible
-        TBOOL m_bFlag2;         // 0x4: for Unk7F0C2134
+        TBOOL m_bFlag2;         // 0x4: for SetHash
         ABaseEntity *m_pEntity; // 0x8
     };
 

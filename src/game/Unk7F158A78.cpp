@@ -25,7 +25,7 @@ TUnk7F158A78::TUnk7F158A78(TINT a_iType, const TCHAR *a_szModel)
     if (a_szModel) {
         m_pModel = AModelFactory::ms_pSingleton->CreateInstance(a_szModel, 1);
         m_pModel->SetVisible(TFALSE);
-        m_iSequence = m_pModel->m_pUnk48->Unk7F028700("anim_loop");
+        m_iSequence = m_pModel->m_pUnk48->GetAnimID("anim_loop");
     }
 }
 
@@ -42,7 +42,7 @@ void TUnk7F158A78::Activate(ABaseEntity *a_pOwner)
     AGenericProjectile::Activate(a_pOwner);
     if (m_pModel) {
         m_pModel->SetVisible(TTRUE);
-        m_pModel->m_pUnk48->Unk7F028614(m_iSequence, 0.0f, 1.0f, 1.0f);
+        m_pModel->m_pUnk48->AddAnim(m_iSequence, 0.0f, 1.0f, 1.0f);
         m_pModel->Update(0.1f);
     }
     UpdateModel();
@@ -51,7 +51,7 @@ void TUnk7F158A78::Activate(ABaseEntity *a_pOwner)
 void TUnk7F158A78::Stop()
 {
     if (m_pModel) {
-        m_pModel->m_pUnk48->Unk7F02885C(0.0f);
+        m_pModel->m_pUnk48->StopAllAnims(0.0f);
         m_pModel->SetVisible(TFALSE);
     }
     AGenericProjectile::Deactivate(TTRUE);

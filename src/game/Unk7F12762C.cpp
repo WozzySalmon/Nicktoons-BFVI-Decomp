@@ -18,7 +18,7 @@ public:
 
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TBOOL Unk7F0C2990() { return TTRUE; }
+    virtual TBOOL IsInteractable() { return TTRUE; }
 
     TINT m_iUnk140;
     TINT m_iUnk144;

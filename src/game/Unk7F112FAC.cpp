@@ -575,7 +575,7 @@ TBOOL ABob::IsFidgetState(TINT a_iState)
 
 void ABob::InitBlockState() { SetState(STATE_Block); }
 
-TBOOL ABob::UpdateBlockState(TFLOAT a_fDeltaTime) { return Unk7F0C471C(); }
+TBOOL ABob::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 
 TBOOL ABob::CanBeHit(TINT a_iType)
 {

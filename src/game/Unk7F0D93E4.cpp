@@ -77,7 +77,7 @@ TFLOAT ASandMonsterBehaviour::GetAttackRangeOptimal()
 
 void ASandMonsterBehaviour::SelectSchedule()
 {
-    if (Unk7F0D0668()) {
+    if (CanChooseSchedule()) {
         if (((ASandMonster *)m_pOwner)->Unk7F0D920C())
             GetEnemyOwner()->GetSchedule()->StartSchedule(BASESCHEDULE_Patrol);
         else

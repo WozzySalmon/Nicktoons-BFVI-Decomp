@@ -43,7 +43,7 @@ typedef T2Vector<AInputDeviceHandle, 2> TUnk801350A0;
 template <> TBOOL TUnk801350A0::IsEmpty() const;
 
 // The input manager (0x154 bytes), kept in lbl_80135098: it has the pads and
-// the control modes. Code in game/AInputManager2.cpp and game/UpdateControllers.cpp.
+// the control modes. Code in game/AInputManager2.cpp and game/Unk7F00A754.cpp.
 class AInputManager2 : public TUnkSingletonBase<AInputManager2> {
 public:
     enum {

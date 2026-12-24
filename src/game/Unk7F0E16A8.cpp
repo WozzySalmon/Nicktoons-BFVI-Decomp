@@ -82,14 +82,14 @@ void AInsectGuard::InitFidgetState() { SetState(STATE_Fidget); }
 
 TBOOL AInsectGuard::UpdateFidgetState(TFLOAT a_fDeltaTime)
 {
-    return Unk7F0C471C();
+    return HasStateFinished();
 }
 
 void AInsectGuard::InitWarnState() { SetState(STATE_Warn); }
 
 TBOOL AInsectGuard::UpdateWarnState(TFLOAT a_fDeltaTime)
 {
-    return Unk7F0C471C();
+    return HasStateFinished();
 }
 
 void AInsectGuard::InitDeathState()

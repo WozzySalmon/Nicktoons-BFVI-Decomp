@@ -24,21 +24,21 @@ public:
     virtual ACollisionObject *GetCollisionObject() __asm__("Unk7F0CB45C__5AProp");
     virtual void SetBBox(TVector4 a_oVec) __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual TVector4 GetBasePosition();
-    virtual TINT Unk7F0C29B4() __asm__("Unk7F0CB46C__5AProp");
+    virtual TINT GetTargettingPriority() __asm__("Unk7F0CB46C__5AProp");
     virtual const TCHAR *GetModelName() __asm__("Unk7F0CB464__5AProp");
     // Gives the prop a mesh, the first time.
-    virtual void Unk7F0CAB14(const TCHAR *a_szMesh) __asm__("fn_7F0CAB14");
+    virtual void SetMesh(const TCHAR *a_szMesh);
 
-    TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
+    TINT CreateManualAnimation(const TCHAR *a_szName);
     // Plays an animation from a_fStart on (-1: from its end).
     TAnimation *AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
     // Whether that animation has ended; it then stops it.
-    TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
-    void Unk7F0CB2E0() __asm__("fn_7F0CB2E0");
+    TBOOL IsManualAnimationFinished(TINT a_iAnim);
+    void KillManualAllAnimations();
     // The animation played last while it is under way, or TNULL.
     TAnimation *GetPlayingManualAnimation();
     // Makes the collision object, from the model's meshes if it has any.
-    void Unk7F0CAB64() __asm__("fn_7F0CAB64");
+    void CreateCollisionObject();
 
     const TCHAR *m_szMesh;       // 0x130: only while the mesh is loaded
     TINT m_iUnk134;              // 0x134: the animation played last

@@ -160,7 +160,7 @@ void AAINetworkCreationState::OnInsertion()
     m_iOldCameraIndex = lbl_80135134->m_iUnk04;
     TMatrix44 mCamera = lbl_80135134->GetCurrentCamera()->GetMatrix();
     lbl_80135134->SetCurrentCamera(2);
-    lbl_80135134->GetCurrentCamera()->Unk7F029BF0(m_bFreeCamera ^ 1);
+    lbl_80135134->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
     lbl_80135134->GetCurrentCamera()->SetMatrix(mCamera);
     m_apButtons[BUTTON_DELETE_LINK]->SetEnabled(TFALSE);
     m_apButtons[BUTTON_DELETE_NODE]->SetEnabled(TFALSE);
@@ -203,7 +203,7 @@ void AAINetworkCreationState::UpdateInput()
 {
     if (m_pKeys->Unk7F009C40(TInputDeviceKeyboard::KEY_C)) {
         m_bFreeCamera ^= 1;
-        lbl_80135134->GetCurrentCamera()->Unk7F029BF0(m_bFreeCamera ^ 1);
+        lbl_80135134->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
         if (!m_bFreeCamera) {
             m_vCameraForward = m_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
             m_vCameraForward.NormaliseXZ();
@@ -299,7 +299,7 @@ TBOOL AAINetworkCreationState::OnQuit(Button *a_pButton, CallbackData *a_pData)
     if (m_bEntitiesHidden) {
         for (TINT i = 0; i < m_oHiddenEntities.Size(); i++) {
             m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_bFlag4);
-            m_oHiddenEntities.At(i).m_pEntity->Unk7F0C2134(m_oHiddenEntities.At(i).m_bFlag2);
+            m_oHiddenEntities.At(i).m_pEntity->SetHash(m_oHiddenEntities.At(i).m_bFlag2);
         }
         m_bEntitiesHidden = TFALSE;
         m_oHiddenEntities.Clear();
@@ -471,7 +471,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
     if ((*a_pData)->m_bEntitiesHidden) {
         for (TINT i = 0; i < (*a_pData)->m_oHiddenEntities.Size(); i++) {
             (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_bFlag4);
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->Unk7F0C2134((*a_pData)->m_oHiddenEntities.At(i).m_bFlag2);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetHash((*a_pData)->m_oHiddenEntities.At(i).m_bFlag2);
         }
         (*a_pData)->m_bEntitiesHidden = TFALSE;
         (*a_pData)->m_oHiddenEntities.Clear();
@@ -488,7 +488,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
             oHidden.m_bFlag2 = (pEntity->GetFlags() >> 1) & 1;
             oHidden.m_bFlag4 = pEntity->IsFlagged(4);
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
-            pEntity->Unk7F0C2134(TFALSE);
+            pEntity->SetHash(TFALSE);
             pEntity->SetVisible(TFALSE);
         }
         (*a_pData)->m_bEntitiesHidden = TTRUE;

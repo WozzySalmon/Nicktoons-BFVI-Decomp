@@ -14,7 +14,7 @@ public:
 
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C2990() { return TTRUE; }
+    virtual TINT IsInteractable() { return TTRUE; }
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };

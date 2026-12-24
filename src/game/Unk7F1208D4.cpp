@@ -181,9 +181,9 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
     a_pParams->GetValue(&m_iDamage, "Damage");
     a_pParams->GetValue(&m_iRecoil, "Recoil");
     if (!m_oFlags.IsSet(FLAG_CodedAnimation)) {
-        m_iIdleAnim = Unk7F0CB0E4("anim_idle");
-        m_iInteractAnim = Unk7F0CB0E4("anim_interact");
-        m_iDestroyAnim = Unk7F0CB0E4("anim_destroy");
+        m_iIdleAnim = CreateManualAnimation("anim_idle");
+        m_iInteractAnim = CreateManualAnimation("anim_interact");
+        m_iDestroyAnim = CreateManualAnimation("anim_destroy");
         PlayIdleAnimation();
     } else {
         m_pShaker = new AShakerComponent(this);
@@ -209,7 +209,7 @@ void APropInteractable::PostCreate()
 void APropInteractable::PlayIdleAnimation()
 {
     if (!AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f)) {
-        GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F028814();
+        GetModelComponent()->m_pModelInstance->m_pUnk48->SetInvalidPose();
         m_iUnk134 = -1;
     }
 }
@@ -229,18 +229,18 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
             SetMatrix(m_oStartMatrix);
             SetPosition(m_oStartMatrix.GetTranslation());
             m_iState = STATE_Idle;
-            Unk7F0CB2E0();
+            KillManualAllAnimations();
             PlayIdleAnimation();
             m_iHitPoints = m_iMaxHitPoints;
             GetCollisionObject()->m_iUnk8C = -0xB1;
             SetVisible(TTRUE);
-            Unk7F0C2134(1);
+            SetHash(1);
         }
         if (m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnAttack) || m_oFlags.IsSet(FLAG_AnimateOnInteract)) {
             // Back to the start of the animation.
             AddManualAnimation(m_iInteractAnim, 0.0f, 0.15f, 1.0f, 0.0f);
             GetModelComponent()->Tick(0.1f);
-            Unk7F0CB2E0();
+            KillManualAllAnimations();
             m_oFlags.Clear(FLAG_HasAnimated);
         }
         m_bDone = TFALSE;
@@ -484,7 +484,7 @@ void APropInteractable::OnDestroyed()
             DamageNearbyEntities();
     }
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
     TVector4 vPosition = GetPosition();
     vPosition.y -= GetHalfSize().y;
     PlayFX(vPosition, TTRUE);
@@ -534,7 +534,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     m_oFlags.Clear(FLAG_Shaking);
                     m_pShaker->Stop();
                 }
-            } else if (Unk7F0CB23C(m_iUnk134)) {
+            } else if (IsManualAnimationFinished(m_iUnk134)) {
                 if (!m_oFlags.IsSet(FLAG_AnimateOnce)) {
                     PlayIdleAnimation();
                     m_iState = STATE_Idle;
@@ -568,7 +568,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     OnDestroyed();
                     m_pShaker->Stop();
                 }
-            } else if (m_iDestroyAnim == -1 || Unk7F0CB23C(m_iDestroyAnim)) {
+            } else if (m_iDestroyAnim == -1 || IsManualAnimationFinished(m_iDestroyAnim)) {
                 OnDestroyed();
             }
             break;
@@ -577,8 +577,8 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             UpdateRespawn(a_fDeltaTime);
             break;
         case STATE_Idle:
-            if (Unk7F0CB23C(m_iDestroyAnim))
-                Unk7F0CB2E0();
+            if (IsManualAnimationFinished(m_iDestroyAnim))
+                KillManualAllAnimations();
             if (m_oFlags.IsSet(FLAG_Pickupable) && m_pPickupable->IsInUse())
                 m_iState = STATE_PickedUp;
             break;
@@ -590,7 +590,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             if (m_fTimer < 0.0f) {
                 GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(0.0f);
                 SetVisible(TFALSE);
-                Unk7F0C2134(0);
+                SetHash(0);
                 m_iState = STATE_Idle;
             }
             break;
@@ -641,7 +641,7 @@ void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
             SetPosition(m_oStartMatrix.GetTranslation());
             if (CanRespawnAt(m_oStartMatrix.GetTranslation())) {
                 SetVisible(TTRUE);
-                Unk7F0C2134(1);
+                SetHash(1);
                 GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(0.0f);
                 m_iState = STATE_FadeIn;
                 m_fTimer = m_fFadeInTime;
@@ -735,7 +735,7 @@ void APropInteractable::PlayFX(TVector4 a_vPosition, TBOOL a_bExplosion)
     }
 }
 
-TFLOAT APropInteractable::Unk7F0C29A0()
+TFLOAT APropInteractable::GetInteractionRadius()
 {
     if (m_oFlags.IsSet(FLAG_Pickupable))
         return m_fUnk68 + 0.3f;

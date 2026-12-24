@@ -265,7 +265,7 @@ TBOOL AApplication::OnDestroy()
         ACutSceneBrowserState::FreeData();
         AEntityData::ms_pSingleton->Unload();
         delete AEntityData::ms_pSingleton;
-        AGameState::Unk7F045244();
+        AGameState::DestroyLoadIcon();
         T2GUITextureSectionManager::Close();
         fn_7F066510();
         AGUIManager::ms_pSingleton->UnloadLibrary(0);
@@ -380,7 +380,7 @@ void AApplication::UpdateSound(TFLOAT a_fDeltaTime)
     if (IsCreated(TUnk801350BC::ms_pSingleton))
         TUnk801350BC::ms_pSingleton->Update(a_fDeltaTime);
     if (IsCreated(ASoundManager::GetSingleton()))
-        ASoundManager::GetSingleton()->Unk7F0168C8(a_fDeltaTime);
+        ASoundManager::GetSingleton()->OnUpdate(a_fDeltaTime);
     if (IsCreated(ASimpleVOManager::ms_pSingleton))
         ASimpleVOManager::ms_pSingleton->Update(a_fDeltaTime);
 }

@@ -90,7 +90,7 @@ void APickupSolid::UpdateFlashes(TFLOAT a_fDeltaTime)
         }
     } else {
         SetVisible(TFALSE);
-        Unk7F0C2134(0);
+        SetHash(0);
         Hide();
     }
 }

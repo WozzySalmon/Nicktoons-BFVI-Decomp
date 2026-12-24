@@ -39,11 +39,11 @@ public:
     virtual void v25() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void v26() __asm__("SetBBox__11ABaseEntityG8TVector4");
     virtual void v27() __asm__("GetBasePosition__11ABaseEntity");
-    virtual void v28() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void v29() __asm__("Unk7F0C2998__11ABaseEntity");
+    virtual void v28() __asm__("IsInteractable__11ABaseEntity");
+    virtual void v29() __asm__("GetInteractionPriority__11ABaseEntity");
     virtual void v30() __asm__("fn_7F0C29A0");
-    virtual void v31() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void v32() __asm__("Unk7F0C29B4__11ABaseEntity");
+    virtual void v31() __asm__("IsTargetable__11ABaseEntity");
+    virtual void v32() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual void v33() __asm__("fn_7F0C22DC");
     virtual void v34() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void v35() __asm__("OnEnterState__11ABaseEntityi");

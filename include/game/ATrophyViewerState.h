@@ -41,7 +41,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return 1; }
+    virtual TINT CheckForControllerRemoval() { return 1; }
 
     TINT m_iState;                // 0x2C
     TFLOAT m_fTime;               // 0x30: since the page was changed

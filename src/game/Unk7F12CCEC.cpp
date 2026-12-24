@@ -21,8 +21,8 @@ public:
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProps);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TBOOL Unk7F0C2990() { return TTRUE; }
-    virtual TFLOAT Unk7F0C29A0();
+    virtual TBOOL IsInteractable() { return TTRUE; }
+    virtual TFLOAT GetInteractionRadius();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     TBOOL m_bOn;         // 0xA0
@@ -85,7 +85,7 @@ void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
     }
 }
 
-TFLOAT APropWater::Unk7F0C29A0()
+TFLOAT APropWater::GetInteractionRadius()
 {
     return m_oVec50.MagnitudeXZ();
 }

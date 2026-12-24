@@ -25,7 +25,7 @@ public:
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C29AC() { return TTRUE; }
+    virtual TINT IsTargetable() { return TTRUE; }
     virtual void OnEnterState(TINT a_iState);
 
     void Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);

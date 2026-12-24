@@ -20,10 +20,8 @@ TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOA
 void fn_7F015B04(TINT a_iSound, TFLOAT a_fUnk) __asm__("fn_7F015B04");
 TUnkCamera *fn_7F029DBC(void *a_pManager) __asm__("GetCurrentCamera__14ACameraManager");
 TFLOAT fn_7F1726F4(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("DistanceSq__8TVector4RC8TVector4T1");
-TBOOL fn_7F0C91C0(void *a_pProperties, void **a_ppOut, const TCHAR *a_szName)
-    __asm__("fn_7F0C91C0");
-TBOOL fn_7F0C90CC(void *a_pProperties, TBOOL &a_rbOut, const TCHAR *a_szName)
-    __asm__("fn_7F0C90CC");
+TBOOL fn_7F0C91C0(void *a_pProperties, void **a_ppOut, const TCHAR *a_szName) __asm__("GetString__13AEntityParamsPPCcPCc");
+TBOOL fn_7F0C90CC(void *a_pProperties, TBOOL &a_rbOut, const TCHAR *a_szName) __asm__("GetBool__13AEntityParamsPiPCc");
 
 class ABaseEntity : public TObject {
     TDECLARE_CLASS();
@@ -57,11 +55,11 @@ public:
     virtual TBOOL HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void SetBBox(const TVector4 &a_rcVec) __asm__("SetBBox__11ABaseEntityG8TVector4");
     virtual void GetBasePosition(void *a_pOut) __asm__("GetBasePosition__11ABaseEntity");
-    virtual TINT fn_7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual TINT fn_7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
+    virtual TINT fn_7F0C2990() __asm__("IsInteractable__11ABaseEntity");
+    virtual TINT fn_7F0C2998() __asm__("GetInteractionPriority__11ABaseEntity");
     virtual void fn_7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void fn_7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
-    virtual void fn_7F0C29B4() __asm__("Unk7F0C29B4__11ABaseEntity");
+    virtual void fn_7F0C29AC() __asm__("IsTargetable__11ABaseEntity");
+    virtual void fn_7F0C29B4() __asm__("GetTargettingPriority__11ABaseEntity");
     virtual TBOOL fn_7F0C22DC() __asm__("fn_7F0C22DC");
     virtual TFLOAT OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");

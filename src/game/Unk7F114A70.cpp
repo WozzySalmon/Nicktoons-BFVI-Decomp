@@ -37,8 +37,8 @@ void ATimmy::PostCreate()
     m_pCosmo = (AFairy *)AEntityFactory::ms_pSingleton->CreateEntity("ACosmo");
     m_pWanda = (AFairy *)AEntityFactory::ms_pSingleton->CreateEntity("AWanda");
     m_pMallet = AModelFactory::ms_pSingleton->CreateInstance("prop_cmallet.trb", TTRUE);
-    TINT iAnimation = m_pMallet->m_pUnk48->Unk7F028700("idle");
-    m_pMallet->m_pUnk48->Unk7F028614(iAnimation, 0.15f, 1.0f, 1.0f);
+    TINT iAnimation = m_pMallet->m_pUnk48->GetAnimID("idle");
+    m_pMallet->m_pUnk48->AddAnim(iAnimation, 0.15f, 1.0f, 1.0f);
     m_pMallet->SetVisible(TFALSE);
     m_iMalletNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
 }
@@ -401,7 +401,7 @@ void ATimmy::ResetMotor(TBOOL a_bSetRespawnPoint)
 
 void ATimmy::InitBlockState() { SetState(STATE_Block); }
 
-TBOOL ATimmy::UpdateBlockState(TFLOAT a_fDeltaTime) { return Unk7F0C471C(); }
+TBOOL ATimmy::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.

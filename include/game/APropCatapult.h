@@ -66,7 +66,7 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
     virtual void PreRenderUpdate();
-    virtual TBOOL Unk7F0C2990() { return TTRUE; }
+    virtual TBOOL IsInteractable() { return TTRUE; }
     // Throws the player out.
     virtual void Release();
     virtual TFLOAT GetHorizontalRange() { return CatapultData(this)->m_fHorizontalRange; }

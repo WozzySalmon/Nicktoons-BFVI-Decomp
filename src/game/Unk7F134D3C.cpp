@@ -55,8 +55,8 @@ public:
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TBOOL Unk7F0C2990();
-    virtual TFLOAT Unk7F0C29A0();
+    virtual TBOOL IsInteractable();
+    virtual TFLOAT GetInteractionRadius();
     virtual const TCHAR *GetModelName();
 
     Data *GetData() const TSTRIPPED;
@@ -74,12 +74,12 @@ public:
 
 inline APropHUBBuilding::Data *APropHUBBuilding::GetData() const { return (Data *)GetTypeData(); }
 
-inline TBOOL APropHUBBuilding::Unk7F0C2990()
+inline TBOOL APropHUBBuilding::IsInteractable()
 {
     return m_iBuildingState == STATE_Upgraded || m_iInteractionType == INTERACTIONTYPE_Trophies;
 }
 
-inline TFLOAT APropHUBBuilding::Unk7F0C29A0()
+inline TFLOAT APropHUBBuilding::GetInteractionRadius()
 {
     return m_fInteractionRadius;
 }
@@ -144,7 +144,7 @@ void APropHUBBuilding::PostCreate()
 {
     if (m_iBuildingState == STATE_Hidden) {
         SetVisible(TFALSE);
-        Unk7F0C2134(0);
+        SetHash(0);
         GetCollisionObject()->m_iUnk8C = 0;
     }
     AProp::PostCreate();

@@ -12,22 +12,22 @@ public:
     TModelAnimInterface();
     ~TModelAnimInterface();
 
-    TINT Unk7F028700(const TCHAR *a_szName);
-    TAnimation *Unk7F028614(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
-    void Unk7F028674(TINT16 a_iSequence, TFLOAT a_fTime);
+    TINT GetAnimID(const TCHAR *a_szName);
+    TAnimation *AddAnim(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
+    void StopAnim(TINT16 a_iSequence, TFLOAT a_fTime);
     // The animation that plays this sequence, or TNULL.
     TAnimation *Unk7F0286CC(TINT16 a_iSequence);
     // Has it ended?
-    TBOOL Unk7F028888(TINT16 a_iSequence);
+    TBOOL IsAnimationFinished(TINT16 a_iSequence);
     // Blends out what is playing.
-    void Unk7F02885C(TFLOAT a_fTime);
+    void StopAllAnims(TFLOAT a_fTime);
     // Plays a pose (OpenToshi's SetPose), or none.
-    void Unk7F028748(AAnimationPose *a_pPose, TFLOAT a_fBlendTime, TFLOAT a_fSpeed);
-    void Unk7F028814();
+    void SetPose(AAnimationPose *a_pPose, TFLOAT a_fBlendTime, TFLOAT a_fSpeed);
+    void SetInvalidPose();
     // How long an animation or a pose is.
-    TFLOAT Unk7F0288DC(TINT16 a_iSequence);
-    TFLOAT Unk7F028910(AAnimationPose *a_pPose);
-    void Unk7F028740(TSkeletonInstance *a_pSkeleton);
+    TFLOAT GetAnimationLength(TINT16 a_iSequence);
+    TFLOAT GetPoseLength(AAnimationPose *a_pPose);
+    void SetSkeletonInstance(TSkeletonInstance *a_pSkeleton);
 
     // How many animations it is playing.
     TINT GetAnimationCount() const TSTRIPPED;

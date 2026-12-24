@@ -150,7 +150,7 @@ void AInGameState::OnInsertion()
     if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass)) {
         AGameCamera *pCamera = (AGameCamera *)lbl_80135134->GetCurrentCamera();
         pCamera->LookAt(TVector4(0.0f, -5.0f, 13.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
-        pCamera->Unk7F029BF0(TFALSE);
+        pCamera->Lock(TFALSE);
         pCamera->m_bReset = TTRUE;
     }
     m_oButtons.Start();

@@ -11,7 +11,7 @@ ASandGruntMissileBehaviour::~ASandGruntMissileBehaviour() {}
 
 void ASandGruntMissileBehaviour::SelectSchedule()
 {
-    if (Unk7F0D0668()) {
+    if (CanChooseSchedule()) {
         ASandGrunt *pOwner = (ASandGrunt *)GetEnemyOwner();
         if (pOwner->m_bHidden == TFALSE && !((ASandGruntMissile *)pOwner)->IsLoaded())
             GetEnemyOwner()->GetSchedule()->StartSchedule(ASandGruntMissileSchedule::SANDGRUNTMISSILESCHEDULE_Reload);

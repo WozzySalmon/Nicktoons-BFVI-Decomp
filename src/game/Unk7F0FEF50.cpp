@@ -1422,7 +1422,7 @@ void APlayerEntity::FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngl
         fDot = (fDot - a_fMinDot) / (1.0f - a_fMinDot);
         fDot = TMath::Max(fDot, 0.00001f);
         TFLOAT fScore = fDistance / fDot;
-        switch (pEntity->Unk7F0C29B4()) {
+        switch (pEntity->GetTargettingPriority()) {
         case 0:
             fScore *= 2.0f;
             break;
@@ -1506,13 +1506,13 @@ void APlayerEntity::FindUsable()
             if (!fn_7F18F8C0(GetBasePosition(), GetHalfSize(), pEntity->GetBasePosition(), pEntity->GetTransform(), pEntity->GetHalfSize()))
                 continue;
             fDistance = 0.0f;
-        } else if (fDistance > pEntity->Unk7F0C29A0()) {
+        } else if (fDistance > pEntity->GetInteractionRadius()) {
             continue;
         }
         TFLOAT fDot = (TVector4::DotProduct3((const TVector4 &)GetTransform().m_f31, vTo) + 1.0f) * 0.5f;
         fDot = TMath::Max(fDot, 0.0001f);
         fDistance /= fDot;
-        switch (pEntity->Unk7F0C2998()) {
+        switch (pEntity->GetInteractionPriority()) {
         case 0:
             fDistance *= 2.0f;
             break;
@@ -1910,7 +1910,7 @@ TBOOL APlayerEntity::UpdateAttackState(TFLOAT a_fDeltaTime) { return !Unk129(m_i
 
 void APlayerEntity::InitCelebrateState() { SetState(GetStates()->m_iCelebrate); }
 
-TBOOL APlayerEntity::UpdateCelebrateState() { return Unk7F0C471C(); }
+TBOOL APlayerEntity::UpdateCelebrateState() { return HasStateFinished(); }
 
 TBOOL APlayerEntity::IsStruggling()
 {
@@ -2038,17 +2038,17 @@ TBOOL APlayerEntity::UpdateHintState(TFLOAT a_fDeltaTime)
         TModelAnimInterface *pAnimations = GetModelComponent()->m_pModelInstance->m_pUnk48;
         if (!(m_uiPlayerFlags & FLAG_HintAnimation)) {
             if (m_fHintTime <= 0.0f) {
-                m_iHintAnimation = pAnimations->Unk7F028700(pHint->GetAnimation());
-                pAnimations->Unk7F02885C(0.15f);
+                m_iHintAnimation = pAnimations->GetAnimID(pHint->GetAnimation());
+                pAnimations->StopAllAnims(0.15f);
                 if (m_iHintAnimation >= 0) {
-                    pAnimations->Unk7F028614(m_iHintAnimation, 0.15f, 1.0f, 1.0f);
+                    pAnimations->AddAnim(m_iHintAnimation, 0.15f, 1.0f, 1.0f);
                     m_uiPlayerFlags |= FLAG_HintAnimation;
                 } else {
-                    pAnimations->Unk7F028814();
+                    pAnimations->SetInvalidPose();
                     m_fHintTime = 100.0f;
                 }
             }
-        } else if (!pAnimations->Unk7F0286CC(m_iHintAnimation) || pAnimations->Unk7F028888(m_iHintAnimation)) {
+        } else if (!pAnimations->Unk7F0286CC(m_iHintAnimation) || pAnimations->IsAnimationFinished(m_iHintAnimation)) {
             GetPoseController()->SetStateDirty();
             m_fHintTime = pHint->m_fRepeatDelay;
             m_uiPlayerFlags |= FLAG_HintDone;
@@ -2441,9 +2441,9 @@ inline TBOOL ANotClimbableFunctor::HitIgnorableObject(ACollisionObject *a_pObjec
 
 inline TBOOL AGroundFunctor::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return a_rcNormal.y > -g_fMinSlope; }
 
-inline TBOOL ATargetFilter::Accept(ABaseEntity *a_pEntity) { return a_pEntity->Unk7F0C29AC(); }
+inline TBOOL ATargetFilter::Accept(ABaseEntity *a_pEntity) { return a_pEntity->IsTargetable(); }
 
-inline TBOOL AUsableFilter::Accept(ABaseEntity *a_pEntity) { return a_pEntity->Unk7F0C2990(); }
+inline TBOOL AUsableFilter::Accept(ABaseEntity *a_pEntity) { return a_pEntity->IsInteractable(); }
 
 inline TBOOL APlayerFilter::Accept(ABaseEntity *a_pEntity)
 {

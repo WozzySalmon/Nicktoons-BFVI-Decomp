@@ -21,7 +21,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C();
+    virtual TINT CheckForControllerRemoval();
     virtual TINT Unk7F045174() { return m_iUnk15C8; }
 
     void Unk7F044C88(TINT a_iState);

@@ -18,7 +18,7 @@ AEnemyWrapper::AEnemyWrapper()
     : m_iEnemyType(-1), m_bStartHidden(TFALSE), m_iLink(-1), m_pPath(TNULL), m_iPathPoint(-1)
 {
     m_pFlags->m_uFlags |= 0x80;
-    Unk7F0C2134(0);
+    SetHash(0);
     m_pFlags->m_uFlags |= 0x4000;
 }
 

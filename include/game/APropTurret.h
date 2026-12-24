@@ -42,7 +42,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
-    virtual TINT Unk7F0C29AC() { return TTRUE; }
+    virtual TINT IsTargetable() { return TTRUE; }
 
     // Puts it back as at the start.
     void Reset();

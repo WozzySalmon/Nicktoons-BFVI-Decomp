@@ -135,7 +135,7 @@ TINT ACrustyArmouredBehaviour::GetSituation()
 
 void ACrustyArmouredBehaviour::SelectSchedule()
 {
-    if (Unk7F0D0668()) {
+    if (CanChooseSchedule()) {
         if (((ACrustyArmoured *)m_pOwner)->m_bHiding != 0)
             GetEnemyOwner()->GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Hidden);
         else if (((ACrustyArmoured *)m_pOwner)->HasTargetShell())

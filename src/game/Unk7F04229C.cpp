@@ -53,13 +53,13 @@ TBOOL TUnk7F04229C::OnUpdate(TFLOAT a_fDeltaTime)
         if (pAnimations && GetSequenceCount(pAnimations) != 0) {
             if (m_iSequence == -1) {
                 m_iSequence = 0;
-                pAnimations->Unk7F028614(0, 0.15f, 1.0f, 1.0f);
+                pAnimations->AddAnim(0, 0.15f, 1.0f, 1.0f);
             } else if (!pAnimations->Unk7F0286CC(m_iSequence)) {
                 m_iSequence++;
                 if (m_iSequence >= GetSequenceCount(pAnimations))
                     m_iSequence = 0;
-                pAnimations->Unk7F028814();
-                pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
+                pAnimations->SetInvalidPose();
+                pAnimations->AddAnim(m_iSequence, 0.15f, 1.0f, 1.0f);
             }
         }
         if (AInputManager2::ms_pSingleton->GetButtonDown(1, AInputManager2::ms_pSingleton->m_aUnk4[0]))
@@ -75,8 +75,8 @@ void TUnk7F04229C::PlayNext()
         m_iSequence++;
         if (m_iSequence >= GetSequenceCount(pAnimations))
             m_iSequence = 0;
-        pAnimations->Unk7F028814();
-        pAnimations->Unk7F028614(m_iSequence, 0.15f, 1.0f, 1.0f);
+        pAnimations->SetInvalidPose();
+        pAnimations->AddAnim(m_iSequence, 0.15f, 1.0f, 1.0f);
     }
 }
 

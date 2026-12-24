@@ -427,7 +427,7 @@ void AEnemyBehaviour::SelectSchedule()
     GetEnemyOwner()->GetSchedule()->StartSchedule(eSchedule);
 }
 
-TBOOL AEnemyBehaviour::Unk7F0D0668()
+TBOOL AEnemyBehaviour::CanChooseSchedule()
 {
     TBOOL bResult = TFALSE;
     if (m_fScheduleTimer <= 0.0f && !GetEnemyOwner()->IsDead())

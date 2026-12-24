@@ -58,13 +58,13 @@ APropTurret::~APropTurret() { delete m_pBase; }
 void APropTurret::ProcessParams(AEntityParams *a_pParams)
 {
     AProp::ProcessParams(a_pParams);
-    m_aiAnims[STATE_Idle] = Unk7F0CB0E4("idle");
-    m_aiAnims[STATE_Fidget] = Unk7F0CB0E4("Fidget");
-    m_aiAnims[STATE_StartAttack] = Unk7F0CB0E4("Attack_St");
-    m_aiAnims[STATE_EndAttack] = Unk7F0CB0E4("Attack_Ed");
-    m_aiAnims[STATE_Destroyed] = Unk7F0CB0E4("K-Down_St");
-    m_iTurnLeftAnim = Unk7F0CB0E4("Turn_L");
-    m_iTurnRightAnim = Unk7F0CB0E4("Turn_R");
+    m_aiAnims[STATE_Idle] = CreateManualAnimation("idle");
+    m_aiAnims[STATE_Fidget] = CreateManualAnimation("Fidget");
+    m_aiAnims[STATE_StartAttack] = CreateManualAnimation("Attack_St");
+    m_aiAnims[STATE_EndAttack] = CreateManualAnimation("Attack_Ed");
+    m_aiAnims[STATE_Destroyed] = CreateManualAnimation("K-Down_St");
+    m_iTurnLeftAnim = CreateManualAnimation("Turn_L");
+    m_iTurnRightAnim = CreateManualAnimation("Turn_R");
     a_pParams->GetValue(&m_fVisualRange, "VisualRange");
     m_iMissileNode = GetModelComponent()->m_pModelInstance->GetNode("CH_Fish_Locator");
     a_pParams->GetValue(&m_fMissileVelocity, "MissileVelocity");
@@ -79,8 +79,8 @@ void APropTurret::ProcessParams(AEntityParams *a_pParams)
     a_pParams->GetValue(&m_iBurstShots, "BurstShots");
     a_pParams->GetValue(&m_fBurstTiming, "BurstTiming");
     if (m_iBurstShots > 1) {
-        m_aiAnims[STATE_StartBurst] = Unk7F0CB0E4("Attack2_St");
-        m_aiAnims[STATE_EndBurst] = Unk7F0CB0E4("Attack2_Ed");
+        m_aiAnims[STATE_StartBurst] = CreateManualAnimation("Attack2_St");
+        m_aiAnims[STATE_EndBurst] = CreateManualAnimation("Attack2_Ed");
     }
     a_pParams->GetValue(&m_fDeathFlyDelay, "DeathFlyDelay");
     a_pParams->GetValue(&m_fDeathYVelocity, "DeathYVelocity");
@@ -235,7 +235,7 @@ void APropTurret::SetState(TINT a_iState)
             break;
         case STATE_Destroyed:
             if (!m_bUnk1E4)
-                Unk7F0C2134(0);
+                SetHash(0);
             break;
     }
 }
@@ -313,7 +313,7 @@ void APropTurret::UpdateAnimation(TFLOAT a_fDeltaTime)
                 SetState(STATE_Fidget);
             break;
         case STATE_Fidget:
-            if (Unk7F0CB23C(m_aiAnims[STATE_Fidget]))
+            if (IsManualAnimationFinished(m_aiAnims[STATE_Fidget]))
                 SetState(STATE_Idle);
             break;
         case STATE_StartAttack: {
@@ -355,10 +355,10 @@ void APropTurret::Hide()
 {
     m_iState = STATE_Hidden;
     m_vTarget = TVector4::VEC_ZERO;
-    Unk7F0C2134(0);
+    SetHash(0);
     SetVisible(TFALSE);
     if (m_pBase) {
-        m_pBase->Unk7F0C2134(0);
+        m_pBase->SetHash(0);
         m_pBase->SetVisible(TFALSE);
     }
 }
@@ -402,13 +402,13 @@ void APropTurret::PlayTurnAnimation(TFLOAT a_fAngle, const ACharEntity::TurnSett
     TModelAnimInterface *pAnim = GetModelComponent()->m_pModelInstance->m_pUnk48;
     if (a_fAngle < 0.0f && a_fAngle < -a_rcSettings.m_fMinAngle) {
         if (!pAnim->Unk7F0286CC(m_iTurnLeftAnim))
-            pAnim->Unk7F028614(m_iTurnLeftAnim, 0.15f, 1.0f, 1.0f);
+            pAnim->AddAnim(m_iTurnLeftAnim, 0.15f, 1.0f, 1.0f);
     } else if (a_fAngle > 0.0f && a_fAngle > a_rcSettings.m_fMinAngle) {
         if (!pAnim->Unk7F0286CC(m_iTurnRightAnim))
-            pAnim->Unk7F028614(m_iTurnRightAnim, 0.15f, 1.0f, 1.0f);
+            pAnim->AddAnim(m_iTurnRightAnim, 0.15f, 1.0f, 1.0f);
     } else {
-        pAnim->Unk7F028674(m_iTurnLeftAnim, 0.15f);
-        pAnim->Unk7F028674(m_iTurnRightAnim, 0.15f);
+        pAnim->StopAnim(m_iTurnLeftAnim, 0.15f);
+        pAnim->StopAnim(m_iTurnRightAnim, 0.15f);
     }
 }
 
@@ -422,17 +422,17 @@ void APropTurret::UpdateDirection()
 
 TFLOAT APropTurret::GetAnimationLength()
 {
-    return GetModelComponent()->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnims[m_iState]);
+    return GetModelComponent()->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnims[m_iState]);
 }
 
 void APropTurret::SetVisible(TBOOL a_bVisible)
 {
     if (m_iState == STATE_Hidden)
         a_bVisible = TFALSE;
-    Unk7F0C2134(a_bVisible);
+    SetHash(a_bVisible);
     AProp::SetVisible(a_bVisible);
     if (m_pBase) {
-        m_pBase->Unk7F0C2134(a_bVisible);
+        m_pBase->SetHash(a_bVisible);
         m_pBase->SetVisible(a_bVisible);
     }
     m_oShadow.SetFlag2(a_bVisible);
@@ -442,11 +442,11 @@ void APropTurret::Reset()
 {
     m_iState = STATE_Idle;
     m_vTarget = TVector4::VEC_ZERO;
-    Unk7F0C2134(1);
+    SetHash(1);
     SetVisible(TTRUE);
     GetModelComponent()->m_pModelInstance->m_pUnk4C->SetOpacity(1.0f);
     if (m_pBase) {
-        m_pBase->Unk7F0C2134(1);
+        m_pBase->SetHash(1);
         m_pBase->SetVisible(TTRUE);
     }
 }

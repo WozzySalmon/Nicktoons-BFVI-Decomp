@@ -145,7 +145,7 @@ TBOOL ARockMonster::UpdateTask28State(TFLOAT a_fDeltaTime)
     case STATE_Appear: {
         TVector4 vPoint = GetPathPoint();
         if (TVector4::VEC_ZERO == vPoint) {
-            if (Unk7F0C471C())
+            if (HasStateFinished())
                 SetState(STATE_AppearLand);
         } else if (IsAtLastPathPoint() && TVector4::VEC_ZERO == ((ARockMonsterSchedule *)GetSchedule())->m_vVelocity) {
             SetState(STATE_AppearLand);
@@ -155,7 +155,7 @@ TBOOL ARockMonster::UpdateTask28State(TFLOAT a_fDeltaTime)
         break;
     }
     case STATE_AppearLand:
-        return Unk7F0C471C();
+        return HasStateFinished();
     default:
         bResult = TTRUE;
         break;
@@ -203,7 +203,7 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
     case STATE_JumpUp:
         if (!UpdateJump(a_fDeltaTime))
             SetState(STATE_JumpLand);
-        else if (Unk7F0C2228())
+        else if (HasPoseFinished())
             SetState(STATE_JumpFly);
         return TFALSE;
     case STATE_JumpFly:
@@ -211,7 +211,7 @@ TBOOL ARockMonster::UpdateJumpAttackState(TFLOAT a_fDeltaTime)
             SetState(STATE_JumpLand);
         return TFALSE;
     case STATE_JumpLand:
-        if (Unk7F0C2228())
+        if (HasPoseFinished())
             SetState(STATE_JumpEnd);
         return TFALSE;
     case STATE_JumpEnd:
@@ -233,7 +233,7 @@ TBOOL ARockMonster::UpdateSwingState()
             SetState(STATE_SwingHit);
         return TFALSE;
     case STATE_SwingHit:
-        if (Unk7F0C2228())
+        if (HasPoseFinished())
             SetState(STATE_SwingEnd);
         return TFALSE;
     default:
@@ -261,7 +261,7 @@ void ARockMonster::Unk104(TFLOAT a_fDeltaTime)
             iNewState = STATE_TurnRight;
             break;
         }
-        if ((iState == STATE_TurnRight || iState == STATE_TurnLeft) && !Unk7F0C471C())
+        if ((iState == STATE_TurnRight || iState == STATE_TurnLeft) && !HasStateFinished())
             iNewState = iState;
         SetState(iNewState);
     }
@@ -271,7 +271,7 @@ void ARockMonster::InitBlockState() { SetState(32); }
 
 TBOOL ARockMonster::UpdateBlockState(TFLOAT a_fDeltaTime)
 {
-    return Unk7F0C471C();
+    return HasStateFinished();
 }
 
 void ARockMonster::InitJumpBackState() { SetState(STATE_JumpBack); }
@@ -286,7 +286,7 @@ TBOOL ARockMonster::UpdateJumpBackState(TFLOAT a_fDeltaTime)
             SetState(STATE_JumpBackLand);
         break;
     case STATE_JumpBackLand:
-        bResult = Unk7F0C471C();
+        bResult = HasStateFinished();
         break;
     default:
         bResult = TTRUE;

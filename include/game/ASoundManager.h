@@ -306,7 +306,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ~ASoundVoice();
     // Stops the voice: calls its end callbacks, releases its samples and gives
     // its commands, callbacks and parts back to the manager's pools.
-    void Unk7F01A084();
+    void Reset();
 
     // 0x0: the node in its group's list of voices
     TINT m_iUnk8;                      // 0x8, 1 while the voice is in use
@@ -383,11 +383,11 @@ public:
     ~ASoundManager();
 
     // Stops everything and starts the clock again.
-    TBOOL Unk7F016730();
+    TBOOL Reset();
     TBOOL Unk7F016814();
-    void Unk7F016854();
-    static TBOOL Unk7F0168A0(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL Unk7F0168C8(TFLOAT a_fDeltaTime);
+    void OnCreate();
+    static TBOOL OnSystemPause(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     // FMOD's file functions fail from now on.
     void Unk7F01B6A0();
     // The number of the sound that voice a_iVoice plays, or -1.
@@ -395,84 +395,84 @@ public:
 
     // These start sound a_iSound (only its track a_iTrack, unless it is -1) and
     // return the voice, or -1.
-    TINT Unk7F016E40(TINT a_iSound, TINT a_iTrack);
+    TINT PlayCue(TINT a_iSound, TINT a_iTrack);
     TINT Unk7F016E84(TINT a_iSound, TSoundExtra a_oExtra);
     TINT Unk7F016EE8(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay);
-    TINT Unk7F016F1C(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay, TINT a_i1, TINT a_i2, TINT a_i3,
+    TINT PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay, TINT a_i1, TINT a_i2, TINT a_i3,
                      TINT a_iTrack);
     // At a position, unless the camera is further away than a_fDistanceSq
     // (squared; -1: always).
-    TINT Unk7F017134(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fDistanceSq, TINT a_iTrack);
-    TINT Unk7F017170(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay,
+    TINT PlayCueAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fDistanceSq, TINT a_iTrack);
+    TINT PlayCueAtPositionEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay,
                      TFLOAT a_fDistanceSq, TINT a_iTrack);
 
     // Stops a voice, fading it out.
-    void Unk7F01726C(TINT a_iVoice, TFLOAT a_fTime);
-    void Unk7F01728C(TINT a_iVoice, TFLOAT a_fTime);
+    void StopCue(TINT a_iVoice, TFLOAT a_fTime);
+    void StopCueAsync(TINT a_iVoice, TFLOAT a_fTime);
     // Stops every voice; stops one voice at once.
-    void Unk7F0173E4();
+    void StopAllCues();
     void Unk7F01742C(ASoundVoice *a_pVoice);
     // A voice's volume.
     void Unk7F01751C(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime);
-    void Unk7F01753C(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void SetCueVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime);
     void Unk7F0176F8(ASoundVoice *a_pVoice, const TINT &a_rcSample, TFLOAT a_fVolume, ASoundVoicePart *a_pPart);
     // A group's volume.
-    void Unk7F0177F0(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime);
-    TFLOAT Unk7F0178C8(TINT a_iGroup);
+    void SetCategoryVolume(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime);
+    TFLOAT GetCategoryVolume(TINT a_iGroup);
     // A part's frequency, by its pitch.
     void Unk7F0178E8(ASoundVoice *a_pVoice, TFLOAT a_fPitch, ASoundVoicePart *a_pPart);
     // A voice's position.
     void Unk7F01798C(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime);
-    void Unk7F0179AC(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime);
+    void SetCuePosition(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime);
     void Unk7F017B04(ASoundVoice *a_pVoice, const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart);
     // Pauses (1) or unpauses (0) a voice, a group and everything.
-    void Unk7F017B3C(TINT a_iVoice, TINT a_bPause);
+    void PauseCue(TINT a_iVoice, TINT a_bPause);
     void Unk7F017EB4(TINT a_iGroup, TINT a_bPause);
-    void Unk7F017F6C(TINT a_bPause);
+    void PauseAllCues(TINT a_bPause);
     TBOOL Unk7F018124(TINT a_iVoice);
-    TINT Unk7F018168(TINT a_iVoice);
+    TINT IsCueUsed(TINT a_iVoice);
     // Whether a voice is paused, has commands waiting or plays.
-    TBOOL Unk7F018188(TINT a_iVoice);
+    TBOOL IsCuePlaying(TINT a_iVoice);
 
     // Make a command for a voice and queue it.
-    ASoundCommand *Unk7F0184CC(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
+    ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
-    ASoundCommand *Unk7F0185A8(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
+    ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
                                TFLOAT a_fValue, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
-    ASoundCommand *Unk7F018694(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
+    ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
                                const TVector3 &a_rcValue, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F01878C(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
+    void AddEventToCue(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
     // Starts a stream once FMOD has opened it; 1 when it is done with (started
     // or failed), 0 while it is still opening.
-    TINT Unk7F0189DC(ASoundStream *a_pStream, TINT a_iChannel);
+    TINT UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel);
     // Takes a channel from the least important voice.
     TINT Unk7F018F48();
     // A free voice after the last one handed out, or -1.
-    TINT Unk7F019154();
+    TINT GetAvailableCueIndex();
 
     // The command handlers.
-    void Unk7F0191F0(ASoundCommand *a_pCommand);
-    void Unk7F019748(ASoundCommand *a_pCommand);
-    void Unk7F0198E0(ASoundCommand *a_pCommand);
+    void EventHandler_PlaySound(ASoundCommand *a_pCommand);
+    void EventHandler_PlayStream(ASoundCommand *a_pCommand);
+    void EventHandler_StopAudio(ASoundCommand *a_pCommand);
     void Unk7F019908(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart);
-    void Unk7F0199B8(ASoundCommand *a_pCommand);
-    void Unk7F019A00(ASoundCommand *a_pCommand);
-    void Unk7F019A3C(ASoundCommand *a_pCommand);
+    void EventHandler_UpdateChannelVolume(ASoundCommand *a_pCommand);
+    void EventHandler_UpdateChannelFrequency(ASoundCommand *a_pCommand);
+    void EventHandler_UpdatePosition(ASoundCommand *a_pCommand);
 
     // Start and end FMOD.
-    TBOOL Unk7F019D40();
+    TBOOL Initialise();
     void Unk7F019E24(TINT a_iMode);
     void Unk7F019E74();
 
-    TBOOL Unk7F01A298(TINT a_iVoice);
+    TBOOL IsStreamCueActive(TINT a_iVoice);
     TINT Unk7F01A3A8(TINT a_iVoice);
     TINT Unk7F01A3C8(TINT a_iVoice);
     // Remove a voice's commands of a type, set their value, move them on.
-    void Unk7F01A3E8(ASoundVoice *a_pVoice, TINT a_iType);
+    void CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType);
     void Unk7F01A4E4(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue);
     void Unk7F01A5A0(ASoundVoice *a_pVoice, TFLOAT a_fTime);
     // Queue the samples of a track, and one sample.
-    void Unk7F01A654(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
+    void CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
                      TFLOAT a_fDelay, TINT a_iUnk);
     void Unk7F01ABD8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd,
                      TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iUnk);
@@ -483,7 +483,7 @@ public:
     TINT Unk7F01B024(TINT a_iSound);
     TINT Unk7F01B0A8(TINT a_iSound, TINT a_i1, TINT a_i2);
     // Where a streamed voice is, and which sound of its bank it plays.
-    TINT Unk7F01B12C(TINT a_iVoice);
+    TINT GetStreamCueTime(TINT a_iVoice);
     TINT Unk7F01B220(TINT a_iVoice);
     // The seconds since the last reset.
     TFLOAT Unk7F01B2E8();

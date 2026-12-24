@@ -68,11 +68,11 @@ TBOOL AVegieBrute::UpdateCounterState(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_CounterStart:
     case STATE_Counter:
-        if (Unk7F0C471C())
+        if (HasStateFinished())
             SetState(m_iUnk0C + 1);
         break;
     case STATE_CounterEnd:
-        return Unk7F0C471C();
+        return HasStateFinished();
     default:
         return TTRUE;
     }
@@ -86,11 +86,11 @@ TBOOL AVegieBrute::UpdateBlockState(TFLOAT a_fDeltaTime)
     switch (m_iUnk0C) {
     case STATE_BlockStart:
     case STATE_Block:
-        if (Unk7F0C471C())
+        if (HasStateFinished())
             SetState(m_iUnk0C + 1);
         break;
     case STATE_BlockEnd:
-        return Unk7F0C471C();
+        return HasStateFinished();
     default:
         return TTRUE;
     }

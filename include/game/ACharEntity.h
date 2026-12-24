@@ -132,7 +132,7 @@ public:
     TVector4 GetEyePosition();
     TBOOL CanOccupyPosition(const TVector4 &a_rcPosition);
     // Whether the state's sounds or animations have ended.
-    TBOOL Unk7F0C471C() __asm__("fn_7F0C471C");
+    TBOOL HasStateFinished();
     // The path finding's flags.
     void SetCanWalk(TBOOL a_bCanWalk);
     void SetCanJump(TBOOL a_bCanJump);

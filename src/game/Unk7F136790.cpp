@@ -44,11 +44,11 @@ APropGenerator::~APropGenerator() { delete m_pShaker; }
 void APropGenerator::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    m_iSpawnAnim = Unk7F0CB0E4("anim_spawn");
-    m_iIdleAnim = Unk7F0CB0E4("anim_idle");
-    m_iFireAnim = Unk7F0CB0E4("anim_fire");
-    m_iDestroyAnim = Unk7F0CB0E4("anim_destroy");
-    m_iHitAnim = Unk7F0CB0E4("anim_hit");
+    m_iSpawnAnim = CreateManualAnimation("anim_spawn");
+    m_iIdleAnim = CreateManualAnimation("anim_idle");
+    m_iFireAnim = CreateManualAnimation("anim_fire");
+    m_iDestroyAnim = CreateManualAnimation("anim_destroy");
+    m_iHitAnim = CreateManualAnimation("anim_hit");
     a_pProperties->GetValue(&m_iMaxHitPoints, "HitPoints");
     m_iHitPoints = m_iMaxHitPoints;
     const TCHAR *szName = TNULL;
@@ -83,7 +83,7 @@ void APropGenerator::PostCreate()
         // Not in this level's state: it is switched off.
         GetCollisionObject()->m_iUnk8C = 0;
         SetVisible(TFALSE);
-        Unk7F0C2134(0);
+        SetHash(0);
         m_pFlags->m_uFlags |= 0x4000;
     }
 }
@@ -114,7 +114,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         m_iHitPoints = m_iMaxHitPoints;
         SetState(STATE_Idle);
         SetVisible(TTRUE);
-        Unk7F0C2134(1);
+        SetHash(1);
     }
 }
 
@@ -150,9 +150,9 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
     AProp::Tick(a_fDeltaTime);
     switch (m_eState) {
     case STATE_Dying:
-        if (Unk7F0CB23C(m_iDestroyAnim)) {
+        if (IsManualAnimationFinished(m_iDestroyAnim)) {
             SetVisible(TFALSE);
-            Unk7F0C2134(0);
+            SetHash(0);
             m_pShaker->Stop();
             if (m_oExplosionFX.IsFinished()) {
                 m_oExplosionFX.TriggerEffect(m_oMatrix);
@@ -173,17 +173,17 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
         m_fRespawnTimer -= a_fDeltaTime;
         if (m_fRespawnTimer < 0.0f) {
             SetVisible(TTRUE);
-            Unk7F0C2134(1);
+            SetHash(1);
             m_iHitPoints = m_iMaxHitPoints;
             SetState(STATE_Spawning);
         }
         break;
     case STATE_Spawning:
-        if (Unk7F0CB23C(m_iSpawnAnim))
+        if (IsManualAnimationFinished(m_iSpawnAnim))
             SetState(STATE_Idle);
         break;
     case STATE_Firing:
-        if (Unk7F0CB23C(m_iFireAnim))
+        if (IsManualAnimationFinished(m_iFireAnim))
             SetState(STATE_Idle);
         break;
     case STATE_Hit:
@@ -193,7 +193,7 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
                 SetState(STATE_Idle);
                 m_pShaker->Stop();
             }
-        } else if (Unk7F0CB23C(m_iHitAnim)) {
+        } else if (IsManualAnimationFinished(m_iHitAnim)) {
             SetState(STATE_Idle);
         }
         break;
@@ -223,6 +223,6 @@ void APropGenerator::SetState(TINT a_eState)
 
 TFLOAT APropGenerator::UnkStripped() { return -1.0f; }
 
-inline TINT APropGenerator::Unk7F0C29B4() { return 1; }
-inline TINT APropGenerator::Unk7F0C29AC() { return m_eState == STATE_Idle; }
+inline TINT APropGenerator::GetTargettingPriority() { return 1; }
+inline TINT APropGenerator::IsTargetable() { return m_eState == STATE_Idle; }
 inline TBOOL APropGenerator::IsIdle() { return m_eState == STATE_Idle; }

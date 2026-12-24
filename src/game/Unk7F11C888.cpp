@@ -82,7 +82,7 @@ APropCatapult::~APropCatapult()
 void APropCatapult::ProcessParams(AEntityParams *a_pParams)
 {
     AProp::ProcessParams(a_pParams);
-    Unk7F0CBF2C();
+    CreatePoseController();
     CreateStateComponent();
     AModelInstance *pInstance = GetModelComponent()->m_pModelInstance;
     m_iPlayerNode = pInstance->GetNode("locator_player");
@@ -318,7 +318,7 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     }
     if (a_rcPacket.m_iUnk0 == 10) {
         SetVisible(TTRUE);
-        Unk7F0C2134(1);
+        SetHash(1);
         m_bHasAmmo = TTRUE;
         return;
     }
@@ -408,7 +408,7 @@ void APropCatapult::Explode()
     if (m_pUser)
         Release();
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
     m_pBaseModel->SetVisible(TFALSE);
     // The original leaves out the first one.
     for (TINT i = 1; i < NUM_AMMO; i++)

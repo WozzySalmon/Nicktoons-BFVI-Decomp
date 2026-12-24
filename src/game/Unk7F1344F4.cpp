@@ -28,7 +28,7 @@ public:
     virtual void OnLODChanging(TINT a_iLOD);
     virtual void PostCreate();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TINT Unk7F0C2990() __asm__("fn_7F134CD4");
+    virtual TINT IsInteractable();
 
     // It is hidden in its level once it is found, and in the base camp until then.
     void UpdateVisibility(TBOOL a_bFound);
@@ -93,7 +93,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             m_bFound = TTRUE;
             Unk7F0C22DC();
             SetVisible(TFALSE);
-            Unk7F0C2134(0);
+            SetHash(0);
             AEntityIOPacket oPacket;
             oPacket.m_iUnk0 = 34;
             oPacket.m_pUnk4 = TNULL;
@@ -117,13 +117,13 @@ void APropDecoration::UpdateVisibility(TBOOL a_bFound)
 {
     if (lbl_801352C8->IsInBaseCamp()) {
         SetVisible(a_bFound);
-        Unk7F0C2134(a_bFound);
+        SetHash(a_bFound);
         if (!a_bFound)
             GetCollisionObject()->m_iUnk8C = 0;
     } else {
         a_bFound ^= TTRUE;
         SetVisible(a_bFound);
-        Unk7F0C2134(a_bFound);
+        SetHash(a_bFound);
     }
 }
 
@@ -185,4 +185,4 @@ void APropDecoration::ShowMessage()
 
 TFLOAT APropDecoration::UnkStripped() { return -1.0f; }
 
-inline TINT APropDecoration::Unk7F0C2990() { return !m_bFound; }
+inline TINT APropDecoration::IsInteractable() { return !m_bFound; }

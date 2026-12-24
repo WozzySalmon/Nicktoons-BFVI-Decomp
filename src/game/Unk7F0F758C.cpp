@@ -43,48 +43,48 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
             m_pModel = new AEntityModelComponent(this, "InnerLeaves.trb");
             m_oFX.Initialize("InnerLeaves.trb", m_pModel);
             TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
-            m_aiAnimations[STATE_Closed] = pAnim->Unk7F028700("closed_inl");
-            m_aiAnimations[STATE_Closing] = pAnim->Unk7F028700("closing_inl");
-            m_aiAnimations[STATE_Open30] = pAnim->Unk7F028700("open30_inl");
-            m_aiAnimations[STATE_Open60] = pAnim->Unk7F028700("open60_inl");
-            m_aiAnimations[STATE_Open100] = pAnim->Unk7F028700("open100_inl");
-            m_aiAnimations[STATE_Open30Loop] = pAnim->Unk7F028700("open30loop_inl");
-            m_aiAnimations[STATE_Open60Loop] = pAnim->Unk7F028700("open60loop_inl");
-            m_aiAnimations[STATE_Open100Loop] = pAnim->Unk7F028700("open100loop_inl");
-            m_aiAnimations[STATE_Shake] = pAnim->Unk7F028700("shake_inl");
-            m_aiAnimations[STATE_Munch] = pAnim->Unk7F028700("munch_inl");
+            m_aiAnimations[STATE_Closed] = pAnim->GetAnimID("closed_inl");
+            m_aiAnimations[STATE_Closing] = pAnim->GetAnimID("closing_inl");
+            m_aiAnimations[STATE_Open30] = pAnim->GetAnimID("open30_inl");
+            m_aiAnimations[STATE_Open60] = pAnim->GetAnimID("open60_inl");
+            m_aiAnimations[STATE_Open100] = pAnim->GetAnimID("open100_inl");
+            m_aiAnimations[STATE_Open30Loop] = pAnim->GetAnimID("open30loop_inl");
+            m_aiAnimations[STATE_Open60Loop] = pAnim->GetAnimID("open60loop_inl");
+            m_aiAnimations[STATE_Open100Loop] = pAnim->GetAnimID("open100loop_inl");
+            m_aiAnimations[STATE_Shake] = pAnim->GetAnimID("shake_inl");
+            m_aiAnimations[STATE_Munch] = pAnim->GetAnimID("munch_inl");
             break;
         }
         case 1: {
             m_pModel = new AEntityModelComponent(this, "MiddleLeaves.trb");
             m_oFX.Initialize("MiddleLeaves.trb", m_pModel);
             TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
-            m_aiAnimations[STATE_Closed] = pAnim->Unk7F028700("closed_mdl");
-            m_aiAnimations[STATE_Closing] = pAnim->Unk7F028700("closing_mdl");
-            m_aiAnimations[STATE_Open30] = pAnim->Unk7F028700("open30_mdl");
-            m_aiAnimations[STATE_Open60] = pAnim->Unk7F028700("open60_mdl");
-            m_aiAnimations[STATE_Open100] = pAnim->Unk7F028700("open100_mdl");
-            m_aiAnimations[STATE_Open30Loop] = pAnim->Unk7F028700("open30loop_mdl");
-            m_aiAnimations[STATE_Open60Loop] = pAnim->Unk7F028700("open60loop_mdl");
-            m_aiAnimations[STATE_Open100Loop] = pAnim->Unk7F028700("open100loop_mdl");
-            m_aiAnimations[STATE_Shake] = pAnim->Unk7F028700("shake_mdl");
-            m_aiAnimations[STATE_Munch] = pAnim->Unk7F028700("munch_mdl");
+            m_aiAnimations[STATE_Closed] = pAnim->GetAnimID("closed_mdl");
+            m_aiAnimations[STATE_Closing] = pAnim->GetAnimID("closing_mdl");
+            m_aiAnimations[STATE_Open30] = pAnim->GetAnimID("open30_mdl");
+            m_aiAnimations[STATE_Open60] = pAnim->GetAnimID("open60_mdl");
+            m_aiAnimations[STATE_Open100] = pAnim->GetAnimID("open100_mdl");
+            m_aiAnimations[STATE_Open30Loop] = pAnim->GetAnimID("open30loop_mdl");
+            m_aiAnimations[STATE_Open60Loop] = pAnim->GetAnimID("open60loop_mdl");
+            m_aiAnimations[STATE_Open100Loop] = pAnim->GetAnimID("open100loop_mdl");
+            m_aiAnimations[STATE_Shake] = pAnim->GetAnimID("shake_mdl");
+            m_aiAnimations[STATE_Munch] = pAnim->GetAnimID("munch_mdl");
             break;
         }
         case 2: {
             m_pModel = new AEntityModelComponent(this, "OuterLeaves.trb");
             m_oFX.Initialize("OuterLeaves.trb", m_pModel);
             TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
-            m_aiAnimations[STATE_Closed] = pAnim->Unk7F028700("closed_otl");
-            m_aiAnimations[STATE_Closing] = pAnim->Unk7F028700("closing_otl");
-            m_aiAnimations[STATE_Open30] = pAnim->Unk7F028700("open30_otl");
-            m_aiAnimations[STATE_Open60] = pAnim->Unk7F028700("open60_otl");
-            m_aiAnimations[STATE_Open100] = pAnim->Unk7F028700("open100_otl");
-            m_aiAnimations[STATE_Open30Loop] = pAnim->Unk7F028700("open30loop_otl");
-            m_aiAnimations[STATE_Open60Loop] = pAnim->Unk7F028700("open60loop_otl");
-            m_aiAnimations[STATE_Open100Loop] = pAnim->Unk7F028700("open100loop_otl");
-            m_aiAnimations[STATE_Shake] = pAnim->Unk7F028700("shake_otl");
-            m_aiAnimations[STATE_Munch] = pAnim->Unk7F028700("munch_otl");
+            m_aiAnimations[STATE_Closed] = pAnim->GetAnimID("closed_otl");
+            m_aiAnimations[STATE_Closing] = pAnim->GetAnimID("closing_otl");
+            m_aiAnimations[STATE_Open30] = pAnim->GetAnimID("open30_otl");
+            m_aiAnimations[STATE_Open60] = pAnim->GetAnimID("open60_otl");
+            m_aiAnimations[STATE_Open100] = pAnim->GetAnimID("open100_otl");
+            m_aiAnimations[STATE_Open30Loop] = pAnim->GetAnimID("open30loop_otl");
+            m_aiAnimations[STATE_Open60Loop] = pAnim->GetAnimID("open60loop_otl");
+            m_aiAnimations[STATE_Open100Loop] = pAnim->GetAnimID("open100loop_otl");
+            m_aiAnimations[STATE_Shake] = pAnim->GetAnimID("shake_otl");
+            m_aiAnimations[STATE_Munch] = pAnim->GetAnimID("munch_otl");
             break;
         }
     }
@@ -195,8 +195,8 @@ void ASavageCabbageLeaves::OnEnterState(TINT a_iState)
 {
     TModelAnimInterface *pAnim = m_pModel->m_pModelInstance->m_pUnk48;
     TFLOAT fBlend = 0.1f;
-    pAnim->Unk7F02885C(fBlend);
-    pAnim->Unk7F028614(m_aiAnimations[a_iState], fBlend, 1.0f, 1.0f);
+    pAnim->StopAllAnims(fBlend);
+    pAnim->AddAnim(m_aiAnimations[a_iState], fBlend, 1.0f, 1.0f);
     switch (a_iState) {
         case STATE_Open30:
         case STATE_Open30Loop:
@@ -223,19 +223,19 @@ void ASavageCabbageLeaves::UpdateState(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk0C) {
         case STATE_Open30:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Open30]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open30]))
                 SetState(STATE_Open30Loop);
             break;
         case STATE_Open60:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Open60]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open60]))
                 SetState(STATE_Open60Loop);
             break;
         case STATE_Open100:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Open100]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Open100]))
                 SetState(STATE_Open100Loop);
             break;
         case STATE_Closing:
-            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->Unk7F0288DC(m_aiAnimations[STATE_Closing]))
+            if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Closing]))
                 SetState(STATE_Closed);
             break;
         case STATE_Open30Loop:

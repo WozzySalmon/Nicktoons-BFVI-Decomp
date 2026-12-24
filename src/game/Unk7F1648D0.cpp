@@ -69,7 +69,7 @@ void TUnk7F1648D0::Initialize(const TCHAR *a_szModelName, AEntityModelComponent 
         TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pUnk48;
         m_pCompositions = new AFXCompositionInstance[m_pData->m_iNumFX];
         for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
-            m_pData->m_pFX[i].m_iAnimationID = pAnimInterface->Unk7F028700(m_pData->m_pFX[i].m_szAnimation);
+            m_pData->m_pFX[i].m_iAnimationID = pAnimInterface->GetAnimID(m_pData->m_pFX[i].m_szAnimation);
             m_pData->m_pFX[i].m_iIndex = i;
             m_pCompositions[i].Initialize(m_pData->m_pFX[i].m_szComposition);
         }

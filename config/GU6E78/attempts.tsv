@@ -124,9 +124,9 @@ Begin__Ct7T2DList1Z10AGameState	game/Unk7F0451D4	7F045A48	deepseek-v4.1-flash	20
 End__Ct7T2DList1Z10AGameState	game/Unk7F0451D4	7F045A58	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
 Unk7F045AF8__10AGameState	game/Unk7F0451D4	7F045AF8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
 WasControllerRemoved__10AGameState	game/Unk7F0451D4	7F045AFC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
-Unk7F045B04__10AGameState	game/Unk7F0451D4	7F045B04	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
-Unk7F045B0C__10AGameState	game/Unk7F0451D4	7F045B0C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
-Unk7F045B14__10AGameState	game/Unk7F0451D4	7F045B14	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
+CanActivateConsoleState__10AGameState	game/Unk7F0451D4	7F045B04	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
+CheckForControllerRemoval__10AGameState	game/Unk7F0451D4	7F045B0C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
+PauseOnControllerReinserted__10AGameState	game/Unk7F0451D4	7F045B14	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0451D4_ds1 landed
 __27InGameOptionsTrySavingStateP23AAudioSettingsMenuState	game/Unk7F047360	7F0473F4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F047360_ds1 landed
 Unk7F047444__27InGameOptionsTrySavingState	game/Unk7F047360	7F047444	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F047360_ds1 landed
 __23AAudioSettingsMenuState	game/Unk7F047360	7F0474C0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F047360_ds1 landed
@@ -856,16 +856,16 @@ __17TInputGCInterface	game/Unk7F18B414	7F18B484	deepseek-v4.1-flash	2026-12-20	m
 _._17TInputGCInterface	game/Unk7F18B414	7F18B4C0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F18B414_ds1 landed
 Initialise__17TInputGCInterface	game/Unk7F18B414	7F18B508	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F18B414_ds1 landed
 Deinitialise__17TInputGCInterface	game/Unk7F18B414	7F18B598	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F18B414_ds1 landed
-IsFullScreen__12AMoviePlayer	game/UpdateControllers	7F00FF18	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-Mute__12AMoviePlayeri	game/UpdateControllers	7F00FF10	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-OnActivate__12AMoviePlayer	game/UpdateControllers	7F00FED4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-OnDeactivate__12AMoviePlayer	game/UpdateControllers	7F00FED8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-OnUpdate__12AMoviePlayerf	game/UpdateControllers	7F00FEDC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-SetHideMovie__12AMoviePlayeri	game/UpdateControllers	7F00FF38	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-Unk1__12AMoviePlayer	game/UpdateControllers	7F00FF20	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-Unk2__12AMoviePlayer	game/UpdateControllers	7F00FF28	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-Unk3__12AMoviePlayer	game/UpdateControllers	7F00FF30	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
-Unk7F00A9E4__14AInputManager2	game/UpdateControllers	7F00A9E4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+IsFullScreen__12AMoviePlayer	game/Unk7F00A754	7F00FF18	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+Mute__12AMoviePlayeri	game/Unk7F00A754	7F00FF10	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+OnActivate__12AMoviePlayer	game/Unk7F00A754	7F00FED4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+OnDeactivate__12AMoviePlayer	game/Unk7F00A754	7F00FED8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+OnUpdate__12AMoviePlayerf	game/Unk7F00A754	7F00FEDC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+SetHideMovie__12AMoviePlayeri	game/Unk7F00A754	7F00FF38	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+Unk1__12AMoviePlayer	game/Unk7F00A754	7F00FF20	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+Unk2__12AMoviePlayer	game/Unk7F00A754	7F00FF28	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+Unk3__12AMoviePlayer	game/Unk7F00A754	7F00FF30	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
+Unk7F00A9E4__14AInputManager2	game/Unk7F00A754	7F00A9E4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds1 landed
 IsEmpty__Ct7T2DList1Z13TUnk7F0C73AC0	game/Unk7F0C73AC	7F0C8BCC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C73AC_ds1 landed
 IsEmpty__Ct7T2DList1Z13TUnk7F0C73AC1	game/Unk7F0C73AC	7F0C94CC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C73AC_ds1 landed
 Unk7F05EC1C__t7T2DList1Z13TUnk7F0C73AC0	game/Unk7F0C73AC	7F0C8AEC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C73AC_ds1 landed
@@ -880,7 +880,7 @@ _._15APropCheckpoint	game/Unk7F11EDF4	7F11EEB8	deepseek-v4.1-flash	2026-12-20	ma
 __15APropCheckpoint	game/Unk7F11EDF4	7F11EE64	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F11EDF4_ds1 landed
 ProcessParams__14APropWaterSoakPv	game/Unk7F13040C	7F1304E8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 Unk7F0C2938__14APropWaterSoakP7TObjectPi	game/Unk7F13040C	7F130508	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
-Unk7F0C2990__14APropWaterSoak	game/Unk7F13040C	7F130618	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
+IsInteractable__14APropWaterSoak	game/Unk7F13040C	7F130618	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 _._14APropWaterSoak	game/Unk7F13040C	7F1304B8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 __14APropWaterSoak	game/Unk7F13040C	7F13047C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F13040C_ds1 landed
 Unk7F159668__20AProjectileRipZipperP7TObjectf	game/Unk7F159554	7F159668	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F159554_ds1 landed
@@ -2144,16 +2144,16 @@ StopAllRepeats__12TInputDevice	game/Unk7F187468	7F187F20	deepseek-v4.1-flash	202
 ThrowRepeatEvent__12TInputDeviceRt8TEmitter2Z15TInputInterfaceZQ215TInputInterface10InputEventPQ212TInputDevice10RepeatInfof	game/Unk7F187468	7F1880B8	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F187468_ds1 rejected in review: extern C free function standing in for method (fn_7F17E17C)
 Flush__12TInputDevice	game/Unk7F187468	7F188198	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F187468_ds1 rejected in review: extern C free function standing in for method (fn_7F17E17C)
 IsForceFeedbackDevice__12TInputDevice	game/Unk7F187468	7F1881A0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F187468_ds1 rejected in review: extern C free function standing in for method (fn_7F17E17C)
-End__t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/UpdateControllers	7F00B304	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-IsLooping__16ABINKMoviePlayer	game/UpdateControllers	7F010ECC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-IsMoviePaused__16ABINKMoviePlayer	game/UpdateControllers	7F010EC4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-IsMoviePlaying__16ABINKMoviePlayer	game/UpdateControllers	7F010EBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-OnCreate__12AMoviePlayer	game/UpdateControllers	7F00FEBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-OnDestroy__12AMoviePlayer	game/UpdateControllers	7F00FEC8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-SetFullScreen__12AMoviePlayeri	game/UpdateControllers	7F00FF40	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-GetCursorXY__14AInputManager2PiT1	game/UpdateControllers	7F00A9EC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-GetControllerHandle__14AInputManager2i	game/UpdateControllers	7F00A9FC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
-Unk7F00D81C__12TUnk7F00A754	game/UpdateControllers	7F00D81C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+End__t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/Unk7F00A754	7F00B304	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+IsLooping__16ABINKMoviePlayer	game/Unk7F00A754	7F010ECC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+IsMoviePaused__16ABINKMoviePlayer	game/Unk7F00A754	7F010EC4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+IsMoviePlaying__16ABINKMoviePlayer	game/Unk7F00A754	7F010EBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+OnCreate__12AMoviePlayer	game/Unk7F00A754	7F00FEBC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+OnDestroy__12AMoviePlayer	game/Unk7F00A754	7F00FEC8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+SetFullScreen__12AMoviePlayeri	game/Unk7F00A754	7F00FF40	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+GetCursorXY__14AInputManager2PiT1	game/Unk7F00A754	7F00A9EC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+GetControllerHandle__14AInputManager2i	game/Unk7F00A754	7F00A9FC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
+Unk7F00D81C__12TUnk7F00A754	game/Unk7F00A754	7F00D81C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F00A754_ds2 landed
 Unk7F02F8B8__12TUnk7F02EB14	game/Unk7F02EB14	7F02F8B8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F02EB14_ds2 landed
 Unk7F0313AC__22ATextureLibraryManagerPv	game/Unk7F02EB14	7F0313AC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F02EB14_ds2 landed
 Unk7F032660__16TMaterialLibraryi	game/Unk7F02EB14	7F032660	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F02EB14_ds2 landed
@@ -2266,10 +2266,10 @@ GetPathfinding__11ABaseEntity	game/Unk7F0C1DC4	7F0C2928	deepseek-v4.1-flash	2026
 GetStateComponent__11ABaseEntity	game/Unk7F0C1DC4	7F0C2930	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
 GetCollisionObject__11ABaseEntity	game/Unk7F0C1DC4	7F0C2974	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
 HandleFallenThroughWorld__11ABaseEntity	game/Unk7F0C1DC4	7F0C2988	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2990__11ABaseEntity	game/Unk7F0C1DC4	7F0C2990	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C2998__11ABaseEntity	game/Unk7F0C1DC4	7F0C2998	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C29AC__11ABaseEntity	game/Unk7F0C1DC4	7F0C29AC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
-Unk7F0C29B4__11ABaseEntity	game/Unk7F0C1DC4	7F0C29B4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+IsInteractable__11ABaseEntity	game/Unk7F0C1DC4	7F0C2990	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+GetInteractionPriority__11ABaseEntity	game/Unk7F0C1DC4	7F0C2998	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+IsTargetable__11ABaseEntity	game/Unk7F0C1DC4	7F0C29AC	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
+GetTargettingPriority__11ABaseEntity	game/Unk7F0C1DC4	7F0C29B4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C1DC4_ds2 landed
 Unk7F0C4A00__11ACharEntity	game/Unk7F0C2A84	7F0C4A00	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C2A84_ds2 landed
 Unk7F0C4A08__11ACharEntity	game/Unk7F0C2A84	7F0C4A08	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C2A84_ds2 landed
 Unk7F0C4A4C__11ACharEntity	game/Unk7F0C2A84	7F0C4A4C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F0C2A84_ds2 landed
@@ -2658,8 +2658,8 @@ __12TUnk7F0278A8iii	game/Unk7F024474	7F0278A8	deepseek-v4.1-flash	2026-12-20	rej
 __Q2t8T2Vector2Z12TUnk7F0278A8i5_8IteratorPt8T2Vector2Z12TUnk7F0278A8i5i	game/Unk7F024474	7F0283E4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
 GetFileName__C24TSoundBreakpointResource	game/Unk7F024474	7F0285D4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
 __12TUnk7F0285E0	game/Unk7F024474	7F0285E0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
-Unk7F029BF0__7ACamera	game/Unk7F024474	7F029BF0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
-Unk7F029BF4__7ACamera	game/Unk7F024474	7F029BF4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
+Lock__7ACamera	game/Unk7F024474	7F029BF0	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
+IsLocked__7ACamera	game/Unk7F024474	7F029BF4	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F024474_ds2 rejected in review: invented descriptive class and method names (TSoundBreakpointList, TSoundBreakpointResource)
 fn_7F029DD0	game/Unk7F029C54	7F029DD0	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F029C54_ds2
 fn_7F029CFC	game/Unk7F029C54	7F029CFC	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F029C54_ds2
 fn_7F029C54	game/Unk7F029C54	7F029C54	deepseek-v4.1-flash	2026-12-20	nochange	job:game_Unk7F029C54_ds2
@@ -3188,14 +3188,14 @@ fn_7F18B170	game/Unk7F18A844	7F18B170	deepseek-v4.1-flash	2026-12-20	rejected	jo
 fn_7F18AA18	game/Unk7F18A844	7F18AA18	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F18A844_ds2 rejected report got worse
 fn_7F18AA78	game/Unk7F18A844	7F18AA78	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F18A844_ds2 rejected report got worse
 fn_7F18B1BC	game/Unk7F18A844	7F18B1BC	deepseek-v4.1-flash	2026-12-20	rejected	job:game_Unk7F18A844_ds2 rejected report got worse
-PushBack__t8T2Vector2Zii128RCi	game/UpdateControllers	7F00C4CC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-CheckHigherPriority__12TUnk7F00A754ii	game/UpdateControllers	7F00CF24	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-Unk7F00D430__12TUnk7F00A754i	game/UpdateControllers	7F00D430	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-Unk7F010E58__FPv	game/UpdateControllers	7F010E58	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-Unk7F010E78__FUi	game/UpdateControllers	7F010E78	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-Unk7F010E98__Fv	game/UpdateControllers	7F010E98	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-_._t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/UpdateControllers	7F00B184	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
-_._t5T2Map3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2Comparator	game/UpdateControllers	7F00B0E4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+PushBack__t8T2Vector2Zii128RCi	game/Unk7F00A754	7F00C4CC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+CheckHigherPriority__12TUnk7F00A754ii	game/Unk7F00A754	7F00CF24	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+Unk7F00D430__12TUnk7F00A754i	game/Unk7F00A754	7F00D430	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+Unk7F010E58__FPv	game/Unk7F00A754	7F010E58	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+Unk7F010E78__FUi	game/Unk7F00A754	7F010E78	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+Unk7F010E98__Fv	game/Unk7F00A754	7F010E98	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+_._t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/Unk7F00A754	7F00B184	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
+_._t5T2Map3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2Comparator	game/Unk7F00A754	7F00B0E4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds3 landed
 fn_7F026FA8	game/Unk7F024474	7F026FA8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F024474_ds3 landed
 fn_7F027010	game/Unk7F024474	7F027010	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F024474_ds3 landed
 _._13ASpriteShader	game/Unk7F034D04	7F034F04	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F034D04_ds3 landed
@@ -3444,8 +3444,8 @@ fn_7F185FE0	game/Unk7F185760	7F185FE0	deepseek-v4.1-flash	2026-12-21	matched	job
 fn_7F1861FC	game/Unk7F185760	7F1861FC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F185760_ds3 landed
 fn_7F1867D0	game/Unk7F185760	7F1867D0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F185760_ds3 landed
 fn_7F1869B0	game/Unk7F185760	7F1869B0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F185760_ds3 landed
-fn_7F00B094	game/UpdateControllers	7F00B094	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds3
-fn_7F00B134	game/UpdateControllers	7F00B134	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds3
+fn_7F00B094	game/Unk7F00A754	7F00B094	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds3
+fn_7F00B134	game/Unk7F00A754	7F00B134	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds3
 fn_7F013064	game/Unk7F011A28	7F013064	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F011A28_ds3 rejected report got worse
 fn_7F013A68	game/Unk7F011A28	7F013A68	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F011A28_ds3 rejected report got worse
 fn_7F013034	game/Unk7F011A28	7F013034	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F011A28_ds3 rejected report got worse
@@ -3978,16 +3978,16 @@ Unk7F068F70__12TUnk7F0683D0	game/Unk7F065C84	7F068F70	deepseek-v4.1-flash	2026-1
 Unk7F069920__Fi	game/Unk7F065C84	7F069920	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds4 landed
 Unk7F06DC50__12TUnk7F06CE24Ul	game/Unk7F065C84	7F06DC50	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds4 landed
 Unk7F070F00__12TUnk7F070B68i	game/Unk7F065C84	7F070F00	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F065C84_ds4 landed
-BinkAlloc__FUi	game/UpdateControllers	7F010E28	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-SoundOff__16ABINKMoviePlayer	game/UpdateControllers	7F010C00	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-SoundOn__16ABINKMoviePlayer	game/UpdateControllers	7F010C30	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-ThrowEvent__12AMoviePlayeri	game/UpdateControllers	7F00FEE4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-GetCameraAimAxis__14AInputManager2P8TVector2P16TUnk80135098Slot	game/UpdateControllers	7F00A854	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-GetCameraMoveAxis__14AInputManager2P8TVector2P16TUnk80135098Slot	game/UpdateControllers	7F00A884	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-__t14T2RedBlackTree2Zt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorZt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorP11T2Allocator	game/UpdateControllers	7F00B104	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-__t14T2RedBlackTree2Zt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorZt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorP11T2Allocator	game/UpdateControllers	7F00B064	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-__t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorP11T2Allocator	game/UpdateControllers	7F00B154	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
-__t5T2Map3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorP11T2Allocator	game/UpdateControllers	7F00B0B4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+BinkAlloc__FUi	game/Unk7F00A754	7F010E28	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+SoundOff__16ABINKMoviePlayer	game/Unk7F00A754	7F010C00	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+SoundOn__16ABINKMoviePlayer	game/Unk7F00A754	7F010C30	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+ThrowEvent__12AMoviePlayeri	game/Unk7F00A754	7F00FEE4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+GetCameraAimAxis__14AInputManager2P8TVector2P16TUnk80135098Slot	game/Unk7F00A754	7F00A854	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+GetCameraMoveAxis__14AInputManager2P8TVector2P16TUnk80135098Slot	game/Unk7F00A754	7F00A884	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+__t14T2RedBlackTree2Zt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorZt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorP11T2Allocator	game/Unk7F00A754	7F00B104	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+__t14T2RedBlackTree2Zt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorZt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorP11T2Allocator	game/Unk7F00A754	7F00B064	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+__t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorP11T2Allocator	game/Unk7F00A754	7F00B154	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
+__t5T2Map3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorP11T2Allocator	game/Unk7F00A754	7F00B0B4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds4 landed
 GetValue__13AEntityParamsPiPCc	game/Unk7F0C73AC	7F0C8D90	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
 GetValue__13AEntityParamsPfPCc	game/Unk7F0C73AC	7F0C8E44	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
 Unk7F0C8EF8__13AEntityParamsPiPCc	game/Unk7F0C73AC	7F0C8EF8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds4 landed
@@ -4422,12 +4422,12 @@ fn_7F0E1B1C	game/Unk7F0E12EC	7F0E1B1C	deepseek-v4.1-flash	2026-12-21	matched	job
 fn_7F0E1BB4	game/Unk7F0E12EC	7F0E1BB4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0E12EC_ds5 landed
 fn_7F0DE6C4	game/Unk7F0DE2E8	7F0DE6C4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0DE2E8_ds5 landed
 Unk7F119D10__12TUnk7F119B44RC8TVector4T1	game/Unk7F119B44	7F119D10	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F119B44_ds5 landed
-Begin__t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/UpdateControllers	7F00B1A4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
-Clear__t8T2Vector2Zii128	game/UpdateControllers	7F00C6E4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
-Create__16ABINKMoviePlayer	game/UpdateControllers	7F00FF48	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
-StopMovie__16ABINKMoviePlayer	game/UpdateControllers	7F010B74	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
-Unk7F00D318__12TUnk7F00A754P15TUnk7F00A754Key	game/UpdateControllers	7F00D318	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
-Unk7F00D3F4__12TUnk7F00A754i	game/UpdateControllers	7F00D3F4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
+Begin__t5T2Map3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/Unk7F00A754	7F00B1A4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
+Clear__t8T2Vector2Zii128	game/Unk7F00A754	7F00C6E4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
+Create__16ABINKMoviePlayer	game/Unk7F00A754	7F00FF48	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
+StopMovie__16ABINKMoviePlayer	game/Unk7F00A754	7F010B74	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
+Unk7F00D318__12TUnk7F00A754P15TUnk7F00A754Key	game/Unk7F00A754	7F00D318	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
+Unk7F00D3F4__12TUnk7F00A754i	game/Unk7F00A754	7F00D3F4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds5 landed
 fn_7F031BE0	game/Unk7F02EB14	7F031BE0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F02EB14_ds5 landed
 Activate__5TTaski	game/Unk7F16EC74	7F170384	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds5 landed
 CreateFailed__5TTask	game/Unk7F16EC74	7F1702AC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds5 landed
@@ -4475,10 +4475,10 @@ LookAtTarget__9TMatrix44RC8TVector4T1	game/Unk7F16C6FC	7F16D0E4	deepseek-v4.1-fl
 TransformVectorBatched__9TMatrix44P8TVector4RC9TMatrix44PCPC8TVector4i	game/Unk7F16C6FC	7F16D418	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16C6FC_ds5 landed
 RotateVectorBatched__9TMatrix44P8TVector4RC9TMatrix44PC8TVector4i	game/Unk7F16C6FC	7F16D5E8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16C6FC_ds5 landed
 __static_initialization_and_destruction_0	game/Unk7F115954	7F116C54	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F115954_ds5 landed
-fn_7F00D224	game/UpdateControllers	7F00D224	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
-fn_7F010F8C	game/UpdateControllers	7F010F8C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
-fn_7F00B2CC	game/UpdateControllers	7F00B2CC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
-fn_7F00D258	game/UpdateControllers	7F00D258	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
+fn_7F00D224	game/Unk7F00A754	7F00D224	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
+fn_7F010F8C	game/Unk7F00A754	7F010F8C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
+fn_7F00B2CC	game/Unk7F00A754	7F00B2CC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
+fn_7F00D258	game/Unk7F00A754	7F00D258	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds5
 fn_7F011AA8	game/Unk7F011A28	7F011AA8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds5
 fn_7F0124D8	game/Unk7F011A28	7F0124D8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds5
 fn_7F013714	game/Unk7F011A28	7F013714	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds5
@@ -4738,16 +4738,16 @@ fn_7F16ED30	game/Unk7F16EC74	7F16ED30	deepseek-v4.1-flash	2026-12-21	matched	job
 fn_7F16EF78	game/Unk7F16EC74	7F16EF78	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
 fn_7F16F724	game/Unk7F16EC74	7F16F724	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F16EC74_ds6 landed
 __13AEntityLoaderPCc	game/Unk7F0C73AC	7F0C73AC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F0C73AC_ds6 landed
-fn_7F00D5F8	game/UpdateControllers	7F00D5F8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00D6E0	game/UpdateControllers	7F00D6E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00A8B8	game/UpdateControllers	7F00A8B8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00D5B8	game/UpdateControllers	7F00D5B8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00FCE8	game/UpdateControllers	7F00FCE8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00D098	game/UpdateControllers	7F00D098	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00D290	game/UpdateControllers	7F00D290	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00D2D4	game/UpdateControllers	7F00D2D4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F00C828	game/UpdateControllers	7F00C828	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
-fn_7F010F44	game/UpdateControllers	7F010F44	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00D5F8	game/Unk7F00A754	7F00D5F8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00D6E0	game/Unk7F00A754	7F00D6E0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00A8B8	game/Unk7F00A754	7F00A8B8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00D5B8	game/Unk7F00A754	7F00D5B8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00FCE8	game/Unk7F00A754	7F00FCE8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00D098	game/Unk7F00A754	7F00D098	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00D290	game/Unk7F00A754	7F00D290	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00D2D4	game/Unk7F00A754	7F00D2D4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F00C828	game/Unk7F00A754	7F00C828	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
+fn_7F010F44	game/Unk7F00A754	7F010F44	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds6 rejected report got worse
 fn_7F014938	game/Unk7F011A28	7F014938	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds6
 fn_7F014630	game/Unk7F011A28	7F014630	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds6
 fn_7F0148D0	game/Unk7F011A28	7F0148D0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds6
@@ -4881,16 +4881,16 @@ fn_7F17F380	game/Unk7F17CE28	7F17F380	deepseek-v4.1-flash	2026-12-21	rejected	jo
 fn_7F17CE84	game/Unk7F17CE28	7F17CE84	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F17CE28_ds6 rejected report got worse
 fn_7F17E3D8	game/Unk7F17CE28	7F17E3D8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F17CE28_ds6 rejected report got worse
 fn_7F17E1DC	game/Unk7F17CE28	7F17E1DC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F17CE28_ds6 rejected report got worse
-fn_7F00D634	game/UpdateControllers	7F00D634	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F00D71C	game/UpdateControllers	7F00D71C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F00B278	game/UpdateControllers	7F00B278	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F00B3AC	game/UpdateControllers	7F00B3AC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F010BAC	game/UpdateControllers	7F010BAC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F01016C	game/UpdateControllers	7F01016C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F00D03C	game/UpdateControllers	7F00D03C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F00D684	game/UpdateControllers	7F00D684	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F00FE60	game/UpdateControllers	7F00FE60	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
-fn_7F010C60	game/UpdateControllers	7F010C60	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00D634	game/Unk7F00A754	7F00D634	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00D71C	game/Unk7F00A754	7F00D71C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00B278	game/Unk7F00A754	7F00B278	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00B3AC	game/Unk7F00A754	7F00B3AC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F010BAC	game/Unk7F00A754	7F010BAC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F01016C	game/Unk7F00A754	7F01016C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00D03C	game/Unk7F00A754	7F00D03C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00D684	game/Unk7F00A754	7F00D684	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F00FE60	game/Unk7F00A754	7F00FE60	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
+fn_7F010C60	game/Unk7F00A754	7F010C60	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds7
 fn_7F012614	game/Unk7F011A28	7F012614	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds7
 fn_7F0133DC	game/Unk7F011A28	7F0133DC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds7
 fn_7F011A28	game/Unk7F011A28	7F011A28	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds7
@@ -5090,16 +5090,16 @@ Unk7F0064C8__12TUnk7F006308	game/Unk7F005200	7F0064C8	deepseek-v4.1-flash	2026-1
 Unk7F006544__12TUnk7F006504	game/Unk7F005200	7F006544	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds8 landed 8f8c778
 Unk7F00654C__12TUnk7F005FCC	game/Unk7F005200	7F00654C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds8 landed 8f8c778
 Size__Ct8T2Vector2Z18AInputHelperButtoni10	game/Unk7F005200	7F009764	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds8 landed 8f8c778
-fn_7F00FE00	game/UpdateControllers	7F00FE00	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F00CFD8	game/UpdateControllers	7F00CFD8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F00A8F8	game/UpdateControllers	7F00A8F8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F00C67C	game/UpdateControllers	7F00C67C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F00D550	game/UpdateControllers	7F00D550	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F00CD28	game/UpdateControllers	7F00CD28	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F010100	game/UpdateControllers	7F010100	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F00AA0C	game/UpdateControllers	7F00AA0C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F010088	game/UpdateControllers	7F010088	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
-fn_7F010770	game/UpdateControllers	7F010770	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00FE00	game/Unk7F00A754	7F00FE00	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00CFD8	game/Unk7F00A754	7F00CFD8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00A8F8	game/Unk7F00A754	7F00A8F8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00C67C	game/Unk7F00A754	7F00C67C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00D550	game/Unk7F00A754	7F00D550	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00CD28	game/Unk7F00A754	7F00CD28	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F010100	game/Unk7F00A754	7F010100	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F00AA0C	game/Unk7F00A754	7F00AA0C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F010088	game/Unk7F00A754	7F010088	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
+fn_7F010770	game/Unk7F00A754	7F010770	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds8
 fn_7F0110B4	game/Unk7F0110B0	7F0110B4	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0110B0_ds8 rejected in review: hand-writes compiler-generated _GLOBAL_.I/_GLOBAL_.D as manual extern C functions
 fn_7F0110B8	game/Unk7F0110B0	7F0110B8	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0110B0_ds8 rejected in review: hand-writes compiler-generated _GLOBAL_.I/_GLOBAL_.D as manual extern C functions
 fn_7F0110D0	game/Unk7F0110B0	7F0110D0	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F0110B0_ds8 rejected in review: hand-writes compiler-generated _GLOBAL_.I/_GLOBAL_.D as manual extern C functions
@@ -5667,16 +5667,16 @@ IsEmpty__Ct6TStack2ZP12TUnk7F005200i255	game/Unk7F005200	7F007844	deepseek-v4.1-
 IsEmpty__Ct6TStack2ZP12TUnk7F006308i255	game/Unk7F005200	7F007898	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds9 landed b066888
 Unk7F00872C__Fv	game/Unk7F005200	7F00872C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds9 landed b066888
 SetContext__14AInputManager2i	game/Unk7F005200	7F00A374	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds9 landed b066888
-fn_7F00A960	game/UpdateControllers	7F00A960	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F010CBC	game/UpdateControllers	7F010CBC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00CF44	game/UpdateControllers	7F00CF44	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00B1DC	game/UpdateControllers	7F00B1DC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00B310	game/UpdateControllers	7F00B310	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00C924	game/UpdateControllers	7F00C924	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00D0DC	game/UpdateControllers	7F00D0DC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00D180	game/UpdateControllers	7F00D180	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00AA84	game/UpdateControllers	7F00AA84	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
-fn_7F00D34C	game/UpdateControllers	7F00D34C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00A960	game/Unk7F00A754	7F00A960	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F010CBC	game/Unk7F00A754	7F010CBC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00CF44	game/Unk7F00A754	7F00CF44	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00B1DC	game/Unk7F00A754	7F00B1DC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00B310	game/Unk7F00A754	7F00B310	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00C924	game/Unk7F00A754	7F00C924	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00D0DC	game/Unk7F00A754	7F00D0DC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00D180	game/Unk7F00A754	7F00D180	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00AA84	game/Unk7F00A754	7F00AA84	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
+fn_7F00D34C	game/Unk7F00A754	7F00D34C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds9
 fn_7F013520	game/Unk7F011A28	7F013520	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F011A28_ds9 rejected report got worse
 fn_7F012C74	game/Unk7F011A28	7F012C74	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F011A28_ds9 rejected report got worse
 fn_7F0127EC	game/Unk7F011A28	7F0127EC	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F011A28_ds9 rejected report got worse
@@ -6183,16 +6183,16 @@ End__t5T2Map3ZiZ20TUnk7F008B44MapValueZ25TUnk7F008B44MapComparator	game/Unk7F005
 SetPerDeviceButtonConfig__14AInputManager2ii	game/Unk7F005200	7F00A444	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
 GetPerDeviceButtonConfig__14AInputManager2i	game/Unk7F005200	7F00A454	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
 Unk7F00A4B0__14AInputManager2i	game/Unk7F005200	7F00A4B0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds10 landed ffb84fe
-fn_7F00CD94	game/UpdateControllers	7F00CD94	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00D76C	game/UpdateControllers	7F00D76C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00C870	game/UpdateControllers	7F00C870	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00AD44	game/UpdateControllers	7F00AD44	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00D828	game/UpdateControllers	7F00D828	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00AB2C	game/UpdateControllers	7F00AB2C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00FD28	game/UpdateControllers	7F00FD28	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F010D4C	game/UpdateControllers	7F010D4C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00CE40	game/UpdateControllers	7F00CE40	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
-fn_7F00DA04	game/UpdateControllers	7F00DA04	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00CD94	game/Unk7F00A754	7F00CD94	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00D76C	game/Unk7F00A754	7F00D76C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00C870	game/Unk7F00A754	7F00C870	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00AD44	game/Unk7F00A754	7F00AD44	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00D828	game/Unk7F00A754	7F00D828	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00AB2C	game/Unk7F00A754	7F00AB2C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00FD28	game/Unk7F00A754	7F00FD28	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F010D4C	game/Unk7F00A754	7F010D4C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00CE40	game/Unk7F00A754	7F00CE40	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
+fn_7F00DA04	game/Unk7F00A754	7F00DA04	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F00A754_ds10 rejected report got worse
 _._12TUnk7F0129BC	game/Unk7F011A28	7F0129BC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
 _._12TUnk7F0129F8	game/Unk7F011A28	7F0129F8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
 _._12TUnk7F012ADC	game/Unk7F011A28	7F012ADC	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F011A28_ds10 landed ffb84fe
@@ -6602,16 +6602,16 @@ fn_7F009420	game/Unk7F005200	7F009420	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F009434	game/Unk7F005200	7F009434	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F005200_ds11
 fn_7F00A4C0	game/Unk7F005200	7F00A4C0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F005200_ds11
 fn_7F00A4D4	game/Unk7F005200	7F00A4D4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F005200_ds11
-Insert__t14T2RedBlackTree2Zt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorZt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorRCt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2Comparator	game/UpdateControllers	7F00C4F0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds11 landed 703fc27
-Insert__t14T2RedBlackTree2Zt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorZt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorRCt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/UpdateControllers	7F00C720	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds11 landed 703fc27
-fn_7F00AF68	game/UpdateControllers	7F00AF68	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F00FF7C	game/UpdateControllers	7F00FF7C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F00D440	game/UpdateControllers	7F00D440	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F00D8EC	game/UpdateControllers	7F00D8EC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F0101C4	game/UpdateControllers	7F0101C4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F00ABFC	game/UpdateControllers	7F00ABFC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F00AE00	game/UpdateControllers	7F00AE00	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-fn_7F00C9C0	game/UpdateControllers	7F00C9C0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+Insert__t14T2RedBlackTree2Zt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorZt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2ComparatorRCt6T2Pair3Z11TUnkMap2KeyZ13TUnkMap2ValueZ18TUnkMap2Comparator	game/Unk7F00A754	7F00C4F0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds11 landed 703fc27
+Insert__t14T2RedBlackTree2Zt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorZt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparatorRCt6T2Pair3Z10TUnkMapKeyZ12TUnkMapValueZ17TUnkMapComparator	game/Unk7F00A754	7F00C720	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F00A754_ds11 landed 703fc27
+fn_7F00AF68	game/Unk7F00A754	7F00AF68	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F00FF7C	game/Unk7F00A754	7F00FF7C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F00D440	game/Unk7F00A754	7F00D440	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F00D8EC	game/Unk7F00A754	7F00D8EC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F0101C4	game/Unk7F00A754	7F0101C4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F00ABFC	game/Unk7F00A754	7F00ABFC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F00AE00	game/Unk7F00A754	7F00AE00	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
+fn_7F00C9C0	game/Unk7F00A754	7F00C9C0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
 Unk7F014E1C__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E1C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
 Unk7F01564C__12TUnk7F014BB4i	game/Unk7F014BB4	7F01564C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
 IsEmpty__Ct7T2DList1Z17ASoundVoiceBuffer	game/Unk7F014BB4	7F01B834	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
@@ -6888,12 +6888,12 @@ fn_7F007DF8	game/Unk7F005200	7F007DF8	deepseek-v4.1-flash	2026-12-21	matched	job
 _._t14T2RedBlackTree2Zt6T2Pair3ZiZt8T2Vector2Z18AInputHelperButtoni10Z22AInputHelperComparatorZt6T2Pair3ZiZt8T2Vector2Z18AInputHelperButtoni10Z22AInputHelperComparator	game/Unk7F005200	7F009270	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds12 landed deda099
 fn_7F009968	game/Unk7F005200	7F009968	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds12 landed deda099
 fn_7F009A88	game/Unk7F005200	7F009A88	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F005200_ds12 landed deda099
-fn_7F0107E8	game/UpdateControllers	7F0107E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
-fn_7F00C068	game/UpdateControllers	7F00C068	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
-fn_7F0102F8	game/UpdateControllers	7F0102F8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
-fn_7F00B400	game/UpdateControllers	7F00B400	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
-fn_7F00DAF8	game/UpdateControllers	7F00DAF8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
-fn_7F00A754	game/UpdateControllers	7F00A754	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
+fn_7F0107E8	game/Unk7F00A754	7F0107E8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
+fn_7F00C068	game/Unk7F00A754	7F00C068	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
+fn_7F0102F8	game/Unk7F00A754	7F0102F8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
+fn_7F00B400	game/Unk7F00A754	7F00B400	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
+fn_7F00DAF8	game/Unk7F00A754	7F00DAF8	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
+fn_7F00A754	game/Unk7F00A754	7F00A754	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds12
 fn_7F016074	game/Unk7F014BB4	7F016074	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds12 landed deda099
 fn_7F01726C	game/Unk7F014BB4	7F01726C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds12 landed deda099
 fn_7F01751C	game/Unk7F014BB4	7F01751C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds12 landed deda099
@@ -7408,7 +7408,7 @@ OnRemoval__22AConfirmLoadLevelState	game/Unk7F03D404	7F03D638	claude	2026-12-21	
 OnActivate__22AConfirmLoadLevelState	game/Unk7F03D404	7F03D770	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnDeactivate__22AConfirmLoadLevelState	game/Unk7F03D404	7F03D7A4	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 WasControllerRemoved__22AConfirmLoadLevelState	game/Unk7F03D404	7F03D874	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
-Unk7F045B0C__22AConfirmLoadLevelState	game/Unk7F03D404	7F03D87C	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
+CheckForControllerRemoval__22AConfirmLoadLevelState	game/Unk7F03D404	7F03D87C	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 _._18AEndLevelWaitState	game/Unk7F03DB88	7F03DCD0	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnActivate__18AEndLevelWaitState	game/Unk7F03DB88	7F03DD34	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 fn_7F040238	game/Unk7F03FFA4	7F040238	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
@@ -7422,13 +7422,13 @@ _._15ACountdownState	game/Unk7F0492D8	7F04936C	claude	2026-12-21	matched	reworke
 OnRemoval__15ACountdownState	game/Unk7F0492D8	7F04957C	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnActivate__15ACountdownState	game/Unk7F0492D8	7F0495C0	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnDeactivate__15ACountdownState	game/Unk7F0492D8	7F049600	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
-Unk7F045B0C__15ACountdownState	game/Unk7F0492D8	7F049978	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
+CheckForControllerRemoval__15ACountdownState	game/Unk7F0492D8	7F049978	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnUpdate__18AEndLevelMenuStatef	game/Unk7F04ACD4	7F04ADF4	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnInsertion__18AEndLevelMenuState	game/Unk7F04ACD4	7F04AEAC	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnActivate__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C78C	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnDeactivate__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C7D8	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 Unk7F04C818__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C818	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
-Unk7F045B0C__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C8EC	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
+CheckForControllerRemoval__18AEndLevelMenuState	game/Unk7F04ACD4	7F04C8EC	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 __17AInGamePauseState	game/Unk7F04EAB4	7F04EB24	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnActivate__17AInGamePauseState	game/Unk7F04EAB4	7F04F330	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
 OnDeactivate__17AInGamePauseState	game/Unk7F04EAB4	7F04F368	claude	2026-12-21	matched	reworked from a rejected swarm patch or its unit
@@ -7481,7 +7481,7 @@ OnInsertion__22AScriptedSequenceState	game/Unk7F043B3C	7F043C84	claude	2026-12-2
 OnRemoval__22AScriptedSequenceState	game/Unk7F043B3C	7F043C88	claude	2026-12-22	matched	written
 OnActivate__22AScriptedSequenceState	game/Unk7F043B3C	7F043C8C	claude	2026-12-22	matched	written
 OnDeactivate__22AScriptedSequenceState	game/Unk7F043B3C	7F043C90	claude	2026-12-22	matched	written
-Unk7F045B0C__22AScriptedSequenceState	game/Unk7F043B3C	7F043D2C	claude	2026-12-22	matched	written
+CheckForControllerRemoval__22AScriptedSequenceState	game/Unk7F043B3C	7F043D2C	claude	2026-12-22	matched	written
 __16AInGameMenuState	game/Unk7F04E7C0	7F04E830	claude	2026-12-22	matched	written or linked
 OnInsertion__16AInGameMenuState	game/Unk7F04E7C0	7F04E89C	claude	2026-12-22	matched	written or linked
 OnRemoval__16AInGameMenuState	game/Unk7F04E7C0	7F04E974	claude	2026-12-22	matched	written or linked
@@ -7813,7 +7813,7 @@ OnRemoval__16AFlythroughState	game/Unk7F03E00C	7F03E378	claude	2026-12-22	matche
 OnActivate__16AFlythroughState	game/Unk7F03E00C	7F03E3FC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
 OnDeactivate__16AFlythroughState	game/Unk7F03E00C	7F03E41C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
 WasControllerRemoved__16AFlythroughState	game/Unk7F03E00C	7F03E4D4	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
-Unk7F045B0C__16AFlythroughState	game/Unk7F03E00C	7F03E4DC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
+CheckForControllerRemoval__16AFlythroughState	game/Unk7F03E00C	7F03E4DC	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
 __19AChoosePlayersState	game/Unk7F047E60	7F047ED0	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
 OnInsertion__19AChoosePlayersState	game/Unk7F047E60	7F047F44	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
 OnRemoval__19AChoosePlayersState	game/Unk7F047E60	7F04806C	claude	2026-12-22	matched	written/fixed with the shared state, heap-array and enemy headers
@@ -7843,7 +7843,7 @@ PostCreate__17APropCoconukeTree	game/Unk7F138104	7F138268	claude	2026-12-22	matc
 Unk7F0CC0A4__17APropCoconukeTreef	game/Unk7F138104	7F1382E4	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 HandleEntityIO__17APropCoconukeTreeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F138104	7F138324	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F138374__17APropCoconukeTree	game/Unk7F138104	7F138374	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C29AC__17APropCoconukeTree	game/Unk7F138104	7F138698	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+IsTargetable__17APropCoconukeTree	game/Unk7F138104	7F138698	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F1386A0__17APropCoconukeTree	game/Unk7F138104	7F1386A0	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __13APropCoconuke	game/Unk7F138700	7F138770	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._13APropCoconuke	game/Unk7F138700	7F1387DC	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -7854,8 +7854,8 @@ HandleEntityIO__13APropCoconukeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F13870
 Unk7F138CD8__13APropCoconuke	game/Unk7F138700	7F138CD8	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F138DA4__13APropCoconukeRC8TVector4	game/Unk7F138700	7F138DA4	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F138F9C__13APropCoconukei	game/Unk7F138700	7F138F9C	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C2990__13APropCoconuke	game/Unk7F138700	7F1390A0	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
-Unk7F0C29A0__13APropCoconuke	game/Unk7F138700	7F1390A8	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+IsInteractable__13APropCoconuke	game/Unk7F138700	7F1390A0	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
+GetInteractionRadius__13APropCoconuke	game/Unk7F138700	7F1390A8	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 __14APropRipZipper	game/Unk7F139114	7F139184	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 _._14APropRipZipper	game/Unk7F139114	7F1391D8	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
 Unk7F11D1F4__14APropRipZipper	game/Unk7F139114	7F139210	claude	2026-12-22	matched	written with the shared pickup, prop, catapult and packet headers
@@ -7901,7 +7901,7 @@ OnActivate__18AConfirmationState	game/Unk7F03CF5C	7F03D21C	claude	2026-12-22	mat
 OnDeactivate__18AConfirmationState	game/Unk7F03CF5C	7F03D298	claude	2026-12-22	matched	written with the shared menu state headers
 Unk7F03D2F0__18AConfirmationStateRCQ214AInputManager27TUnk138	game/Unk7F03CF5C	7F03D2F0	claude	2026-12-22	matched	written with the shared menu state headers
 WasControllerRemoved__18AConfirmationState	game/Unk7F03CF5C	7F03D39C	claude	2026-12-22	matched	written with the shared menu state headers
-Unk7F045B0C__18AConfirmationState	game/Unk7F03CF5C	7F03D3A4	claude	2026-12-22	matched	written with the shared menu state headers
+CheckForControllerRemoval__18AConfirmationState	game/Unk7F03CF5C	7F03D3A4	claude	2026-12-22	matched	written with the shared menu state headers
 __14AMainMenuState	game/Unk7F04FCFC	7F04FD6C	claude	2026-12-22	matched	written with the shared menu state headers
 OnActivate__14AMainMenuState	game/Unk7F04FCFC	7F04FDE0	claude	2026-12-22	matched	written with the shared menu state headers
 OnDeactivate__14AMainMenuState	game/Unk7F04FCFC	7F04FE28	claude	2026-12-22	matched	written with the shared menu state headers
@@ -8027,8 +8027,8 @@ OnInsertion__17APlayerDeathState	game/Unk7F043448	7F043580	claude	2026-12-22	mat
 OnRemoval__17APlayerDeathState	game/Unk7F043448	7F0435DC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 OnUpdate__17APlayerDeathStatef	game/Unk7F043448	7F043620	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 WasControllerRemoved__17APlayerDeathState	game/Unk7F043448	7F0438C4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
-Unk7F045B04__17APlayerDeathState	game/Unk7F043448	7F0438CC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
-Unk7F045B0C__17APlayerDeathState	game/Unk7F043448	7F0438D4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+CanActivateConsoleState__17APlayerDeathState	game/Unk7F043448	7F0438CC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
+CheckForControllerRemoval__17APlayerDeathState	game/Unk7F043448	7F0438D4	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 ProcessParams__11APropVolumeP13AEntityParams	game/Unk7F12C6D0	7F12C7DC	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 GetReactionForce__11APropVolumePvP20TUnk7F0CVolumeEntity	game/Unk7F12C6D0	7F12C8D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
 HandleEntityIO__11APropVolumeP11ABaseEntityRC15AEntityIOPacket	game/Unk7F12C6D0	7F12C9D0	claude	2026-12-22	matched	written with the shared packet, hit, world and path headers
@@ -8072,13 +8072,13 @@ fn_7F044EB0	game/Unk7F0449E0	7F044EB0	claude	2026-12-22	matched	rewritten, linke
 Unk7F044EFC__14ABaseMenuStatei	game/Unk7F0449E0	7F044EFC	claude	2026-12-22	matched	rewritten, linked
 Unk7F044FA8__14ABaseMenuStateiiff	game/Unk7F0449E0	7F044FA8	claude	2026-12-22	matched	rewritten, linked
 fn_7F045014	game/Unk7F0449E0	7F045014	claude	2026-12-22	matched	rewritten, linked
-Unk7F045B0C__14ABaseMenuState	game/Unk7F0449E0	7F045064	claude	2026-12-22	matched	rewritten, linked
+CheckForControllerRemoval__14ABaseMenuState	game/Unk7F0449E0	7F045064	claude	2026-12-22	matched	rewritten, linked
 Unk7F045AF8__14ABaseMenuState	game/Unk7F0449E0	7F045094	claude	2026-12-22	matched	rewritten, linked
 WasControllerRemoved__14ABaseMenuState	game/Unk7F0449E0	7F04516C	claude	2026-12-22	matched	rewritten, linked
 Unk7F045174__14ABaseMenuState	game/Unk7F0449E0	7F045174	claude	2026-12-22	matched	rewritten, linked
 __12TUnk7F009968iP12TInputDevice	game/Unk7F005200	7F009984	claude	2026-12-22	matched	ported or rewritten, linked
 _._12TUnk7F009968	game/Unk7F005200	7F0099EC	claude	2026-12-22	matched	ported or rewritten, linked
-Unk7F045244__10AGameState	game/Unk7F0451D4	7F045244	claude	2026-12-22	matched	ported or rewritten, linked
+DestroyLoadIcon__10AGameState	game/Unk7F0451D4	7F045244	claude	2026-12-22	matched	ported or rewritten, linked
 __10AGameState	game/Unk7F0451D4	7F045304	claude	2026-12-22	matched	ported or rewritten, linked
 _._10AGameState	game/Unk7F0451D4	7F04539C	claude	2026-12-22	matched	ported or rewritten, linked
 OnUpdate__10AGameStatef	game/Unk7F0451D4	7F0453F4	claude	2026-12-22	matched	ported or rewritten, linked
@@ -8677,47 +8677,47 @@ fn_7F0160B4	game/Unk7F0158A8	7F0160B4	claude	2026-12-22	matched	sound files
 fn_7F0160E0	game/Unk7F0158A8	7F0160E0	claude	2026-12-22	matched	sound files
 __13ASoundManager	game/Unk7F01610C	7F01610C	claude	2026-12-22	matched	sound files
 _._13ASoundManager	game/Unk7F01610C	7F016568	claude	2026-12-22	matched	sound files
-Unk7F016730__13ASoundManager	game/Unk7F01610C	7F016730	claude	2026-12-22	matched	sound files
+Reset__13ASoundManager	game/Unk7F01610C	7F016730	claude	2026-12-22	matched	sound files
 Unk7F016814__13ASoundManager	game/Unk7F01610C	7F016814	claude	2026-12-22	matched	sound files
-Unk7F016854__13ASoundManager	game/Unk7F01610C	7F016854	claude	2026-12-22	matched	sound files
-Unk7F0168A0__13ASoundManagerPvN21	game/Unk7F01610C	7F0168A0	claude	2026-12-22	matched	sound files
+OnCreate__13ASoundManager	game/Unk7F01610C	7F016854	claude	2026-12-22	matched	sound files
+OnSystemPause__13ASoundManagerPvN21	game/Unk7F01610C	7F0168A0	claude	2026-12-22	matched	sound files
 Unk7F016DFC__13ASoundManageri	game/Unk7F01610C	7F016DFC	claude	2026-12-22	matched	sound files
-Unk7F016E40__13ASoundManagerii	game/Unk7F01610C	7F016E40	claude	2026-12-22	matched	sound files
+PlayCue__13ASoundManagerii	game/Unk7F01610C	7F016E40	claude	2026-12-22	matched	sound files
 Unk7F016E84__13ASoundManageriG11TSoundExtra	game/Unk7F01610C	7F016E84	claude	2026-12-22	matched	sound files
 Unk7F016EE8__13ASoundManageriiG11TSoundExtraff	game/Unk7F01610C	7F016EE8	claude	2026-12-22	matched	sound files
-Unk7F017134__13ASoundManageriRC8TVector4fi	game/Unk7F01610C	7F017134	claude	2026-12-22	matched	sound files
-Unk7F01728C__13ASoundManagerif	game/Unk7F01610C	7F01728C	claude	2026-12-22	matched	sound files
-Unk7F0173E4__13ASoundManager	game/Unk7F01610C	7F0173E4	claude	2026-12-22	matched	sound files
+PlayCueAtPosition__13ASoundManageriRC8TVector4fi	game/Unk7F01610C	7F017134	claude	2026-12-22	matched	sound files
+StopCueAsync__13ASoundManagerif	game/Unk7F01610C	7F01728C	claude	2026-12-22	matched	sound files
+StopAllCues__13ASoundManager	game/Unk7F01610C	7F0173E4	claude	2026-12-22	matched	sound files
 Unk7F01742C__13ASoundManagerP11ASoundVoice	game/Unk7F01610C	7F01742C	claude	2026-12-22	matched	sound files
 Unk7F0176F8__13ASoundManagerP11ASoundVoiceRCifP15ASoundVoicePart	game/Unk7F01610C	7F0176F8	claude	2026-12-22	matched	sound files
-Unk7F0177F0__13ASoundManageriff	game/Unk7F01610C	7F0177F0	claude	2026-12-22	matched	sound files
-Unk7F0178C8__13ASoundManageri	game/Unk7F01610C	7F0178C8	claude	2026-12-22	matched	sound files
-Unk7F0179AC__13ASoundManageriRC8TVector4f	game/Unk7F01610C	7F0179AC	claude	2026-12-22	matched	sound files
+SetCategoryVolume__13ASoundManageriff	game/Unk7F01610C	7F0177F0	claude	2026-12-22	matched	sound files
+GetCategoryVolume__13ASoundManageri	game/Unk7F01610C	7F0178C8	claude	2026-12-22	matched	sound files
+SetCuePosition__13ASoundManageriRC8TVector4f	game/Unk7F01610C	7F0179AC	claude	2026-12-22	matched	sound files
 Unk7F017B04__13ASoundManagerP11ASoundVoiceRC8TVector3P15ASoundVoicePart	game/Unk7F01610C	7F017B04	claude	2026-12-22	matched	sound files
-Unk7F017B3C__13ASoundManagerii	game/Unk7F01610C	7F017B3C	claude	2026-12-22	matched	sound files
+PauseCue__13ASoundManagerii	game/Unk7F01610C	7F017B3C	claude	2026-12-22	matched	sound files
 Unk7F017EB4__13ASoundManagerii	game/Unk7F01610C	7F017EB4	claude	2026-12-22	matched	sound files
-Unk7F017F6C__13ASoundManageri	game/Unk7F01610C	7F017F6C	claude	2026-12-22	matched	sound files
+PauseAllCues__13ASoundManageri	game/Unk7F01610C	7F017F6C	claude	2026-12-22	matched	sound files
 Unk7F018124__13ASoundManageri	game/Unk7F01610C	7F018124	claude	2026-12-22	matched	sound files
-Unk7F018188__13ASoundManageri	game/Unk7F01610C	7F018188	claude	2026-12-22	matched	sound files
+IsCuePlaying__13ASoundManageri	game/Unk7F01610C	7F018188	claude	2026-12-22	matched	sound files
 fn_7F01830C	game/Unk7F01610C	7F01830C	claude	2026-12-22	matched	sound files
-Unk7F01878C__13ASoundManagerP11ASoundVoiceP13ASoundCommand	game/Unk7F01610C	7F01878C	claude	2026-12-22	matched	sound files
+AddEventToCue__13ASoundManagerP11ASoundVoiceP13ASoundCommand	game/Unk7F01610C	7F01878C	claude	2026-12-22	matched	sound files
 Unk7F018F48__13ASoundManager	game/Unk7F01610C	7F018F48	claude	2026-12-22	matched	sound files
-Unk7F0198E0__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0198E0	claude	2026-12-22	matched	sound files
+EventHandler_StopAudio__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0198E0	claude	2026-12-22	matched	sound files
 Unk7F019908__13ASoundManagerP11ASoundVoiceP15ASoundVoicePart	game/Unk7F01610C	7F019908	claude	2026-12-22	matched	sound files
-Unk7F0199B8__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0199B8	claude	2026-12-22	matched	sound files
-Unk7F019A00__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019A00	claude	2026-12-22	matched	sound files
-Unk7F019A3C__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019A3C	claude	2026-12-22	matched	sound files
+EventHandler_UpdateChannelVolume__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0199B8	claude	2026-12-22	matched	sound files
+EventHandler_UpdateChannelFrequency__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019A00	claude	2026-12-22	matched	sound files
+EventHandler_UpdatePosition__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019A3C	claude	2026-12-22	matched	sound files
 fn_7F019A78	game/Unk7F01610C	7F019A78	claude	2026-12-22	matched	sound files
 fn_7F019B48	game/Unk7F01610C	7F019B48	claude	2026-12-22	matched	sound files
 fn_7F019CC4	game/Unk7F01610C	7F019CC4	claude	2026-12-22	matched	sound files
-Unk7F019D40__13ASoundManager	game/Unk7F01610C	7F019D40	claude	2026-12-22	matched	sound files
+Initialise__13ASoundManager	game/Unk7F01610C	7F019D40	claude	2026-12-22	matched	sound files
 Unk7F019E24__13ASoundManageri	game/Unk7F01610C	7F019E24	claude	2026-12-22	matched	sound files
 Unk7F019E74__13ASoundManager	game/Unk7F01610C	7F019E74	claude	2026-12-22	matched	sound files
 _._13ASoundCommand	game/Unk7F01610C	7F019EEC	claude	2026-12-22	matched	sound files
 __11ASoundVoice	game/Unk7F01610C	7F019F14	claude	2026-12-22	matched	sound files
 _._11ASoundVoice	game/Unk7F01610C	7F01A018	claude	2026-12-22	matched	sound files
-Unk7F01A084__11ASoundVoice	game/Unk7F01610C	7F01A084	claude	2026-12-22	matched	sound files
-Unk7F01A3E8__13ASoundManagerP11ASoundVoicei	game/Unk7F01610C	7F01A3E8	claude	2026-12-22	matched	sound files
+Reset__11ASoundVoice	game/Unk7F01610C	7F01A084	claude	2026-12-22	matched	sound files
+CancelCueEvents__13ASoundManagerP11ASoundVoicei	game/Unk7F01610C	7F01A3E8	claude	2026-12-22	matched	sound files
 Unk7F01A4E4__13ASoundManagerP11ASoundVoiceif	game/Unk7F01610C	7F01A4E4	claude	2026-12-22	matched	sound files
 Unk7F01A5A0__13ASoundManagerP11ASoundVoicef	game/Unk7F01610C	7F01A5A0	claude	2026-12-22	matched	sound files
 Unk7F01AFA0__13ASoundManageri	game/Unk7F01610C	7F01AFA0	claude	2026-12-22	matched	sound files
@@ -8812,24 +8812,24 @@ __t14T2RedBlackTree2Zt6T2Pair3ZiZP10ASoundBankZ25ASoundBankIndexComparatorZt6T2P
 __t5T2Map3ZiZP10ASoundBankZ25ASoundBankIndexComparatorP11T2Allocator	game/Unk7F01F6B4	7F0207AC	claude	2026-12-22	matched	sound files
 __t14T2RedBlackTree2Zt6T2Pair3ZPCcZiZ24ASoundBankNameComparatorZt6T2Pair3ZPCcZiZ24ASoundBankNameComparatorP11T2Allocator	game/Unk7F01F6B4	7F0207FC	claude	2026-12-22	matched	sound files
 __t5T2Map3ZPCcZiZ24ASoundBankNameComparatorP11T2Allocator	game/Unk7F01F6B4	7F02084C	claude	2026-12-22	matched	sound files
-Unk7F0168C8__13ASoundManagerf	game/Unk7F01610C	7F0168C8	claude	2026-12-22	matched	sound manager
-Unk7F016F1C__13ASoundManagerififiiii	game/Unk7F01610C	7F016F1C	claude	2026-12-22	matched	sound manager
-Unk7F017170__13ASoundManageriRC8TVector4fiffi	game/Unk7F01610C	7F017170	claude	2026-12-22	matched	sound manager
-Unk7F01753C__13ASoundManageriff	game/Unk7F01610C	7F01753C	claude	2026-12-22	matched	sound manager
+OnUpdate__13ASoundManagerf	game/Unk7F01610C	7F0168C8	claude	2026-12-22	matched	sound manager
+PlayCueEx__13ASoundManagerififiiii	game/Unk7F01610C	7F016F1C	claude	2026-12-22	matched	sound manager
+PlayCueAtPositionEx__13ASoundManageriRC8TVector4fiffi	game/Unk7F01610C	7F017170	claude	2026-12-22	matched	sound manager
+SetCueVolume__13ASoundManageriff	game/Unk7F01610C	7F01753C	claude	2026-12-22	matched	sound manager
 Unk7F0178E8__13ASoundManagerP11ASoundVoicefP15ASoundVoicePart	game/Unk7F01610C	7F0178E8	claude	2026-12-22	matched	sound manager
-Unk7F0184CC__13ASoundManagerifP11ASoundVoiceRCiP15ASoundVoicePartii	game/Unk7F01610C	7F0184CC	claude	2026-12-22	matched	sound manager
-Unk7F0185A8__13ASoundManagerifP11ASoundVoiceRCifP15ASoundVoicePartii	game/Unk7F01610C	7F0185A8	claude	2026-12-22	matched	sound manager
-Unk7F018694__13ASoundManagerifP11ASoundVoiceRCiRC8TVector3P15ASoundVoicePartii	game/Unk7F01610C	7F018694	claude	2026-12-22	matched	sound manager
-Unk7F0189DC__13ASoundManagerP12ASoundStreami	game/Unk7F01610C	7F0189DC	claude	2026-12-22	matched	sound manager
-Unk7F019154__13ASoundManager	game/Unk7F01610C	7F019154	claude	2026-12-22	matched	sound manager
-Unk7F0191F0__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0191F0	claude	2026-12-22	matched	sound manager
-Unk7F019748__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019748	claude	2026-12-22	matched	sound manager
+CreateSoundEvent__13ASoundManagerifP11ASoundVoiceRCiP15ASoundVoicePartii	game/Unk7F01610C	7F0184CC	claude	2026-12-22	matched	sound manager
+CreateSoundEvent__13ASoundManagerifP11ASoundVoiceRCifP15ASoundVoicePartii	game/Unk7F01610C	7F0185A8	claude	2026-12-22	matched	sound manager
+CreateSoundEvent__13ASoundManagerifP11ASoundVoiceRCiRC8TVector3P15ASoundVoicePartii	game/Unk7F01610C	7F018694	claude	2026-12-22	matched	sound manager
+UpdateStreamCue__13ASoundManagerP12ASoundStreami	game/Unk7F01610C	7F0189DC	claude	2026-12-22	matched	sound manager
+GetAvailableCueIndex__13ASoundManager	game/Unk7F01610C	7F019154	claude	2026-12-22	matched	sound manager
+EventHandler_PlaySound__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0191F0	claude	2026-12-22	matched	sound manager
+EventHandler_PlayStream__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019748	claude	2026-12-22	matched	sound manager
 fn_7F019BA4	game/Unk7F01610C	7F019BA4	claude	2026-12-22	matched	sound manager
 __13ASoundCommand	game/Unk7F01610C	7F019EB0	claude	2026-12-22	matched	sound manager
-Unk7F01A298__13ASoundManageri	game/Unk7F01610C	7F01A298	claude	2026-12-22	matched	sound manager
-Unk7F01A654__13ASoundManagerP11ASoundVoiceiiiUlfi	game/Unk7F01610C	7F01A654	claude	2026-12-22	matched	sound manager
+IsStreamCueActive__13ASoundManageri	game/Unk7F01610C	7F01A298	claude	2026-12-22	matched	sound manager
+CreatePlaySoundEvent__13ASoundManagerP11ASoundVoiceiiiUlfi	game/Unk7F01610C	7F01A654	claude	2026-12-22	matched	sound manager
 Unk7F01ABD8__13ASoundManagerP11ASoundVoiceiiiiUlfi	game/Unk7F01610C	7F01ABD8	claude	2026-12-22	matched	sound manager
-Unk7F01B12C__13ASoundManageri	game/Unk7F01610C	7F01B12C	claude	2026-12-22	matched	sound manager
+GetStreamCueTime__13ASoundManageri	game/Unk7F01610C	7F01B12C	claude	2026-12-22	matched	sound manager
 Unk7F01B350__13ASoundManagerP9ASoundDefP15ASoundVoicePart	game/Unk7F01610C	7F01B350	claude	2026-12-22	matched	sound manager
 __12TUnk7F01C5A0	game/Unk7F01C5A0	7F01C5A0	claude	2026-12-22	matched	reverb presets
 _._12TUnk7F01C5A0	game/Unk7F01C5A0	7F01C5F8	claude	2026-12-22	matched	reverb presets
@@ -8841,7 +8841,7 @@ RemoveTexts__12TUnk7F01C094	game/Unk7F01C094	7F01C44C	claude	2026-12-22	matched	
 Size__Ct15T2DynamicVector1ZQ212TUnk7F01C0945Entry	game/Unk7F01C094	7F01C528	claude	2026-12-22	matched	sound list
 _._t15T2DynamicVector1ZQ212TUnk7F01C0945Entry	game/Unk7F01C094	7F01C530	claude	2026-12-22	matched	sound list
 Tick__12TUnk7F01C094f	game/Unk7F01C094	7F01C1B0	claude	2026-12-22	matched	sound list
-fn_7F00DAF8	game/UpdateControllers	7F00DAF8	claude	2026-12-22	matched	class list, console variables
+fn_7F00DAF8	game/Unk7F00A754	7F00DAF8	claude	2026-12-22	matched	class list, console variables
 fn_7F0110B4	game/Unk7F0110B0	7F0110B4	claude	2026-12-22	matched	class list, console variables
 __11AConsoleVarPCcf	game/Unk7F0110B0	7F0110B8	claude	2026-12-22	matched	class list, console variables
 __11AConsoleVarPCci	game/Unk7F0110B0	7F0110D0	claude	2026-12-22	matched	class list, console variables
@@ -9133,8 +9133,8 @@ MoveForward__11AFreeCameraf	game/Unk7F029C54	7F02A228	claude	2026-12-22	matched	
 Turn__11AFreeCameraf	game/Unk7F029C54	7F02A5C4	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
 Tilt__11AFreeCameraf	game/Unk7F029C54	7F02A5E8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
 SetSpeed__11AFreeCameraf	game/Unk7F029C54	7F02A614	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
-Unk7F029BF0__11AFreeCamerai	game/Unk7F029C54	7F02A6B8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
-Unk7F029BF4__11AFreeCamera	game/Unk7F029C54	7F02A6C0	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+Lock__11AFreeCamerai	game/Unk7F029C54	7F02A6B8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
+IsLocked__11AFreeCamera	game/Unk7F029C54	7F02A6C0	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
 GetController__11AFreeCamera	game/Unk7F029C54	7F02A6C8	claude	2026-12-22	matched	from Unite's AFreeCamera and the disassembly
 MoveLeft__11AFreeCameraf	game/Unk7F029C54	7F02A35C	claude	2026-12-22	parked	77 vs 77, 4 differ: lis of the 1.0f before the addi of vAxis (first scheduling pass tie); MoveBackward/MoveForward match with the same source. ~25 forms and a permuter run (1.2M tries) tried
 MoveRight__11AFreeCameraf	game/Unk7F029C54	7F02A490	claude	2026-12-22	parked	77 vs 77, 4 differ: lis of the 1.0f before the addi of vAxis (first scheduling pass tie); MoveBackward/MoveForward match with the same source. ~25 forms and a permuter run (1.2M tries) tried
@@ -9387,16 +9387,16 @@ End__Ct7T2DList1ZQ212TUnk7F0C78684Item	game/Unk7F0C7868	7F0C8BF0	claude	2026-12-
 PopFront__t7T2DList1ZQ212TUnk7F0C78684Cube	game/Unk7F0C7868	7F0C8BF8	claude	2026-12-23	matched	whole unit written
 InsertAfter__t7T2DList1ZQ212TUnk7F0C78684ItemPQ212TUnk7F0C78684Item	game/Unk7F0C7868	7F0C8C2C	claude	2026-12-23	matched	whole unit written
 Contains__12TUnk7F0C7868P11ABaseEntityPQ212TUnk7F0C78684Cube	game/Unk7F0C7868	7F0C8C58	claude	2026-12-23	matched	whole unit written
-GetValue__13AEntityParamsPiPCc	game/GetValue	7F0C8D90	claude	2026-12-23	matched	whole unit written
-GetValue__13AEntityParamsPfPCc	game/GetValue	7F0C8E44	claude	2026-12-23	matched	whole unit written
-Unk7F0C8EF8__13AEntityParamsPiPCc	game/GetValue	7F0C8EF8	claude	2026-12-23	matched	whole unit written
-GetValue__13AEntityParamsP8TVector4PCc	game/GetValue	7F0C8FBC	claude	2026-12-23	matched	whole unit written
-fn_7F0C908C	game/GetValue	7F0C908C	claude	2026-12-23	matched	whole unit written
-fn_7F0C90AC	game/GetValue	7F0C90AC	claude	2026-12-23	matched	whole unit written
-fn_7F0C90CC	game/GetValue	7F0C90CC	claude	2026-12-23	matched	whole unit written
-fn_7F0C90EC	game/GetValue	7F0C90EC	claude	2026-12-23	matched	whole unit written
-GetValue__13AEntityParamsPPCcPCc	game/GetValue	7F0C910C	claude	2026-12-23	matched	whole unit written
-fn_7F0C91C0	game/GetValue	7F0C91C0	claude	2026-12-23	matched	whole unit written
+GetValue__13AEntityParamsPiPCc	game/Unk7F0C8D90	7F0C8D90	claude	2026-12-23	matched	whole unit written
+GetValue__13AEntityParamsPfPCc	game/Unk7F0C8D90	7F0C8E44	claude	2026-12-23	matched	whole unit written
+Unk7F0C8EF8__13AEntityParamsPiPCc	game/Unk7F0C8D90	7F0C8EF8	claude	2026-12-23	matched	whole unit written
+GetValue__13AEntityParamsP8TVector4PCc	game/Unk7F0C8D90	7F0C8FBC	claude	2026-12-23	matched	whole unit written
+fn_7F0C908C	game/Unk7F0C8D90	7F0C908C	claude	2026-12-23	matched	whole unit written
+fn_7F0C90AC	game/Unk7F0C8D90	7F0C90AC	claude	2026-12-23	matched	whole unit written
+fn_7F0C90CC	game/Unk7F0C8D90	7F0C90CC	claude	2026-12-23	matched	whole unit written
+fn_7F0C90EC	game/Unk7F0C8D90	7F0C90EC	claude	2026-12-23	matched	whole unit written
+GetValue__13AEntityParamsPPCcPCc	game/Unk7F0C8D90	7F0C910C	claude	2026-12-23	matched	whole unit written
+fn_7F0C91C0	game/Unk7F0C8D90	7F0C91C0	claude	2026-12-23	matched	whole unit written
 fn_7F0C91E0	game/Unk7F0C91E0	7F0C91E0	claude	2026-12-23	matched	whole unit written
 _._16AGndMotorManager	game/Unk7F0C91E0	7F0C9200	claude	2026-12-23	matched	whole unit written
 fn_7F0C924C	game/Unk7F0C91E0	7F0C924C	claude	2026-12-23	matched	whole unit written
@@ -10030,7 +10030,7 @@ HandleEntityIO__12APropHuntingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1430BC
 Hit__12APropHuntingP11ABaseEntityRC15AEntityIOPacket	game/Unk7F1430BC	7F1434B8	claude	2026-12-23	matched	AProp subclass
 Tick__12APropHuntingf	game/Unk7F1430BC	7F1435E4	claude	2026-12-23	matched	AProp subclass
 OnEnterState__12APropHuntingi	game/Unk7F1430BC	7F14371C	claude	2026-12-23	matched	AProp subclass
-Unk7F0C29AC__12APropHunting	game/Unk7F1430BC	7F1438EC	claude	2026-12-23	matched	AProp subclass
+IsTargetable__12APropHunting	game/Unk7F1430BC	7F1438EC	claude	2026-12-23	matched	AProp subclass
 FindShell__15ACrustyArmoured	game/Unk7F0E36A4	7F0E50F0	claude	2026-12-23	parked	FRAMEGAP: all instructions match; 16 unused bytes of stack before vDirection
 __15ACrustyArmoured	game/Unk7F0E36A4	7F0E3714	claude	2026-12-23	matched	real class, from the asm
 _._15ACrustyArmoured	game/Unk7F0E36A4	7F0E37C0	claude	2026-12-23	matched	real class, from the asm
@@ -10080,7 +10080,7 @@ OnEnterState__16APropCrustyShelli	game/Unk7F12E5FC	7F12F22C	claude	2026-12-23	ma
 SetOwner__16APropCrustyShellP15ACrustyArmoured	game/Unk7F12E5FC	7F12F594	claude	2026-12-23	matched	real class, from the asm
 PutOn__16APropCrustyShellP15ACrustyArmoured	game/Unk7F12E5FC	7F12F59C	claude	2026-12-23	matched	real class, from the asm
 SetTargeted__16APropCrustyShelli	game/Unk7F12E5FC	7F12F5D4	claude	2026-12-23	matched	real class, from the asm
-Unk7F0C2990__16APropCrustyShell	game/Unk7F12E5FC	7F12F6B8	claude	2026-12-23	matched	real class, from the asm
+IsInteractable__16APropCrustyShell	game/Unk7F12E5FC	7F12F6B8	claude	2026-12-23	matched	real class, from the asm
 __26AProjectileCrustyBoomerang	game/Unk7F156D28	7F156D98	claude	2026-12-23	matched	real class, from the asm
 SetOwner__26AProjectileCrustyBoomerangPv	game/Unk7F156D28	7F156E48	claude	2026-12-23	matched	real class, from the asm
 Launch__26AProjectileCrustyBoomerang	game/Unk7F156D28	7F156E68	claude	2026-12-23	matched	real class, from the asm
@@ -10229,7 +10229,7 @@ SetHasNews__9APropHinti	game/Unk7F133234	7F133F24	claude	2026-12-23	matched	inli
 ShowInteractIcon__9APropHinti	game/Unk7F133234	7F133F54	claude	2026-12-23	matched	inline wrappers with reference parameters
 TriggerAllTargets__9APropHintP11ABaseEntity	game/Unk7F133234	7F133FC0	claude	2026-12-23	matched	inline wrappers with reference parameters
 Unk7F134088__9APropHint	game/Unk7F133234	7F134088	claude	2026-12-23	matched	inline wrappers with reference parameters
-Unk7F0C2990__9APropHint	game/Unk7F133234	7F134124	claude	2026-12-23	matched	inline wrappers with reference parameters
+IsInteractable__9APropHint	game/Unk7F133234	7F134124	claude	2026-12-23	matched	inline wrappers with reference parameters
 __16APlatformManager	game/Unk7F123C34	7F123C34	claude	2026-12-23	matched	real class, from the asm
 _._16APlatformManager	game/Unk7F123C34	7F123C44	claude	2026-12-23	matched	real class, from the asm
 AddPlatform__16APlatformManagerP13APropPlatformP17AWaypointDataPath	game/Unk7F123C34	7F123D20	claude	2026-12-23	matched	real class, from the asm
@@ -10609,8 +10609,8 @@ SetViewPlanes__7ACameraPC6TPlanei	game/ACamera	7F029608	claude	2026-12-23	matche
 IsPointInsideFrustum__7ACameraRC8TVector4	game/ACamera	7F02965C	claude	2026-12-23	matched	ported from Nicktoons Unite
 Unk7F0296C0__7ACameraiff	game/ACamera	7F0296C0	claude	2026-12-23	matched	ported from Nicktoons Unite
 UpdateShake__7ACamera	game/ACamera	7F029728	claude	2026-12-23	matched	ported from Nicktoons Unite
-Unk7F029BF0__7ACamerai	game/ACamera	7F029BF0	claude	2026-12-23	matched	ported from Nicktoons Unite
-Unk7F029BF4__7ACamera	game/ACamera	7F029BF4	claude	2026-12-23	matched	ported from Nicktoons Unite
+Lock__7ACamerai	game/ACamera	7F029BF0	claude	2026-12-23	matched	ported from Nicktoons Unite
+IsLocked__7ACamera	game/ACamera	7F029BF4	claude	2026-12-23	matched	ported from Nicktoons Unite
 Unk7F0266B4__14AModelInstance	game/AModelInstance	7F0266B4	claude	2026-12-23	matched	ported from Unite and the asm
 Unk7F026718__14AModelInstance	game/AModelInstance	7F026718	claude	2026-12-23	matched	ported from Unite and the asm
 Unk7F0267A0__14AModelInstancef	game/AModelInstance	7F0267A0	claude	2026-12-23	matched	ported from Unite and the asm
@@ -10739,12 +10739,12 @@ Create__12TUnk7F032FE4PCPCci	game/Unk7F032FE4	7F033020	claude	2026-12-23	matched
 _._12TUnk7F032FE4	game/Unk7F032FE4	7F03313C	claude	2026-12-23	matched	from Unite
 Render__12TUnk7F032FE4	game/Unk7F032FE4	7F0331D8	claude	2026-12-23	matched	from Unite
 PlayMovie__16ABINKMoviePlayerPCcUlfUl	game/ABINKMoviePlayer	7F0107E8	claude	2026-12-23	closer	2 instructions off: the stack slot of the first of two float-to-int conversions (0x12C, ours 0x130); 60 variants of the power-of-two helper tried
-UpdateControllers__14AInputManager2	game/UpdateControllers	7F00A754	claude	2026-12-23	matched	from Unite
-Unk7F00A8B8__14AInputManager2P8TVector2PQ214AInputManager27TUnk138	game/UpdateControllers	7F00A8B8	claude	2026-12-23	matched	from Unite
-Unk7F00A8F8__14AInputManager2iPQ214AInputManager27TUnk138	game/UpdateControllers	7F00A8F8	claude	2026-12-23	matched	from Unite
-GetButtonDown__14AInputManager2i	game/UpdateControllers	7F00A960	claude	2026-12-23	matched	from Unite
-Unk7F00AA0C__14AInputManager2P12TInputDevice	game/UpdateControllers	7F00AA0C	claude	2026-12-23	matched	from Unite
-IsAnyButtonPressed__14AInputManager2	game/UpdateControllers	7F00AA84	claude	2026-12-23	matched	from Unite
+UpdateControllers__14AInputManager2	game/Unk7F00A754	7F00A754	claude	2026-12-23	matched	from Unite
+Unk7F00A8B8__14AInputManager2P8TVector2PQ214AInputManager27TUnk138	game/Unk7F00A754	7F00A8B8	claude	2026-12-23	matched	from Unite
+Unk7F00A8F8__14AInputManager2iPQ214AInputManager27TUnk138	game/Unk7F00A754	7F00A8F8	claude	2026-12-23	matched	from Unite
+GetButtonDown__14AInputManager2i	game/Unk7F00A754	7F00A960	claude	2026-12-23	matched	from Unite
+Unk7F00AA0C__14AInputManager2P12TInputDevice	game/Unk7F00A754	7F00AA0C	claude	2026-12-23	matched	from Unite
+IsAnyButtonPressed__14AInputManager2	game/Unk7F00A754	7F00AA84	claude	2026-12-23	matched	from Unite
 __9AInputMap	game/AInputMap	7F00AB2C	claude	2026-12-23	matched	from Unite
 _._9AInputMap	game/AInputMap	7F00ABFC	claude	2026-12-23	matched	from Unite
 GetActions__9AInputMapi	game/AInputMap	7F00AD44	claude	2026-12-23	matched	from Unite
@@ -10910,10 +10910,10 @@ End__t8T2Vector2Zii4	game/AInputHelper	7F009434	claude	2026-12-23	matched	writte
 PushBack__t8T2Vector2Z18AInputHelperButtoni4RC18AInputHelperButton	game/AInputHelper	7F009448	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 Insert__t14T2RedBlackTree2Zt6T2Pair3ZUiZt8T2Vector2Z18AInputHelperButtoni4Z22AInputHelperComparatorZt6T2Pair3ZUiZt8T2Vector2Z18AInputHelperButtoni4Z22AInputHelperComparatorRCt6T2Pair3ZUiZt8T2Vector2Z18AInputHelperButtoni4Z22AInputHelperComparator	game/AInputHelper	7F009488	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 Insert__t5T2Map3ZUiZt8T2Vector2Z18AInputHelperButtoni4Z22AInputHelperComparatorRCUiRCt8T2Vector2Z18AInputHelperButtoni4	game/AInputHelper	7F0096B4	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
-AddMapping__12AInputHelperiif	game/AddMapping	7F00976C	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
-IsJustDown__12AInputHelperi	game/AddMapping	7F0097D0	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
-IsJustDownWithResult__12AInputHelperi	game/AddMapping	7F009830	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
-UpdateButtonInfo__12AInputHelperR18AInputHelperButtoni	game/AddMapping	7F009918	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
+AddMapping__12AInputHelperiif	game/Unk7F00976C	7F00976C	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
+IsJustDown__12AInputHelperi	game/Unk7F00976C	7F0097D0	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
+IsJustDownWithResult__12AInputHelperi	game/Unk7F00976C	7F009830	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
+UpdateButtonInfo__12AInputHelperR18AInputHelperButtoni	game/Unk7F00976C	7F009918	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 Create__12TUnk7F009968iP12TInputDevice	game/TUnk7F009968	7F009A30	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 Update__12TUnk7F009968	game/TUnk7F009968	7F009AA4	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
 Unk7F009C40__12TUnk7F009968i	game/TUnk7F009968	7F009C40	claude	2026-12-23	matched	written from the disassembly, with OpenBarnyard's AAssetStreaming and Nicktoons Unite! as references
@@ -11169,7 +11169,7 @@ SetLight__14ASkinShaderHALiRC8TVector3f	game/ASkinShaderHAL	7F039A70	claude	2026
 RemoveLight__14ASkinShaderHALi	game/ASkinShaderHAL	7F039A74	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 Unk30__14ASkinShaderHAL	game/ASkinShaderHAL	7F039A78	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 Unk31__14ASkinShaderHAL	game/ASkinShaderHAL	7F039A7C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
-Unk7F037CEC__16ASkinMaterialHALii	game/ASkinShaderHAL	7F039AA8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
+EnableEnvMap__16ASkinMaterialHALii	game/ASkinShaderHAL	7F039AA8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! as reference
 __13AEnemyManager	game/AEnemyManager	7F0D4380	claude	2026-12-23	matched	written from the disassembly, with OpenToshi as reference
 _._13AEnemyManager	game/AEnemyManager	7F0D4498	claude	2026-12-23	matched	written from the disassembly, with OpenToshi as reference
 DestroyPools__13AEnemyManager	game/AEnemyManager	7F0D45D8	claude	2026-12-23	matched	written from the disassembly, with OpenToshi as reference
@@ -11801,7 +11801,7 @@ OnDeactivate__18ATrophyViewerState	game/Unk7F0526EC	7F053494	claude	2026-12-23	m
 OnUpdate__18ATrophyViewerStatef	game/Unk7F0526EC	7F05350C	claude	2026-12-23	matched	written with the GUI's classes
 OnRemoval__18ATrophyViewerState	game/Unk7F0526EC	7F053970	claude	2026-12-23	matched	written with the GUI's classes
 WasControllerRemoved__18ATrophyViewerState	game/Unk7F0526EC	7F053CF4	claude	2026-12-23	matched	written with the GUI's classes
-Unk7F045B0C__18ATrophyViewerState	game/Unk7F0526EC	7F053CFC	claude	2026-12-23	matched	written with the GUI's classes
+CheckForControllerRemoval__18ATrophyViewerState	game/Unk7F0526EC	7F053CFC	claude	2026-12-23	matched	written with the GUI's classes
 __12TUnk7F05C2E8ffPi	game/Unk7F05BB40	7F05C2E8	claude	2026-12-23	matched	written with the GUI's classes
 __18AEndLevelMenuStateRC8TString8	game/Unk7F04ACD4	7F04ACF8	claude	2026-12-23	matched	written with the GUI's classes
 Unk7F04AF44__18AEndLevelMenuState	game/Unk7F04ACD4	7F04AF44	claude	2026-12-23	matched	written with the GUI's classes
@@ -11848,8 +11848,8 @@ OnActivate__12AInGameState	game/Unk7F03F09C	7F03FB5C	claude	2026-12-23	matched	w
 OnDeactivate__12AInGameState	game/Unk7F03F09C	7F03FC68	claude	2026-12-23	matched	written from its disassembly
 UpdateMouseClick__12AInGameState	game/Unk7F03F09C	7F03FCA0	claude	2026-12-23	matched	written from its disassembly
 WasControllerRemoved__12AInGameState	game/Unk7F03F09C	7F03FE98	claude	2026-12-23	matched	written from its disassembly
-Unk7F045B0C__12AInGameState	game/Unk7F03F09C	7F03FF3C	claude	2026-12-23	matched	written from its disassembly
-Unk7F045B14__12AInGameState	game/Unk7F03F09C	7F03FF44	claude	2026-12-23	matched	written from its disassembly
+CheckForControllerRemoval__12AInGameState	game/Unk7F03F09C	7F03FF3C	claude	2026-12-23	matched	written from its disassembly
+PauseOnControllerReinserted__12AInGameState	game/Unk7F03F09C	7F03FF44	claude	2026-12-23	matched	written from its disassembly
 __12TUnk7F04229C	game/Unk7F04229C	7F04229C	claude	2026-12-23	matched	written from its disassembly
 _._12TUnk7F04229C	game/Unk7F04229C	7F0422F8	claude	2026-12-23	matched	written from its disassembly
 OnUpdate__12TUnk7F04229Cf	game/Unk7F04229C	7F042328	claude	2026-12-23	matched	written from its disassembly
@@ -11868,7 +11868,7 @@ StopMovie__11AMovieState	game/Unk7F042780	7F042F08	claude	2026-12-23	matched	wri
 IsMovieDone__11AMovieState	game/Unk7F042780	7F042F74	claude	2026-12-23	matched	written from its disassembly
 OnDeactivate__11AMovieState	game/Unk7F042780	7F042FB0	claude	2026-12-23	matched	written from its disassembly
 OnRemoval__11AMovieState	game/Unk7F042780	7F043068	claude	2026-12-23	matched	written from its disassembly
-Unk7F045B0C__11AMovieState	game/Unk7F042780	7F0431B4	claude	2026-12-23	matched	written from its disassembly
+CheckForControllerRemoval__11AMovieState	game/Unk7F042780	7F0431B4	claude	2026-12-23	matched	written from its disassembly
 PlaceText__11AMovieState	game/Unk7F042780	7F0431E4	claude	2026-12-23	matched	written from its disassembly
 Clear__t15T2DynamicVector1ZPCc	game/Unk7F042780	7F043254	claude	2026-12-23	matched	written from its disassembly
 PushBack__t15T2DynamicVector1ZPCcRCPCc	game/Unk7F042780	7F043274	claude	2026-12-23	matched	written from its disassembly
@@ -12210,8 +12210,8 @@ SetViews__11AGameCameraiii	game/Unk7F02A738	7F02D018	claude	2026-12-23	matched	m
 UpdateZoom__11AGameCamerafif	game/Unk7F02A738	7F02D618	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
 FindCylinder__11AGameCameraRC8TVector4	game/Unk7F02A738	7F02D6E8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
 UpdateCatapult__11AGameCamera	game/Unk7F02A738	7F02DAA8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
-Unk7F029BF0__11AGameCamerai	game/Unk7F02A738	7F02DFA8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
-Unk7F029BF4__11AGameCamera	game/Unk7F02A738	7F02DFB0	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+Lock__11AGameCamerai	game/Unk7F02A738	7F02DFA8	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
+IsLocked__11AGameCamera	game/Unk7F02A738	7F02DFB0	claude	2026-12-23	matched	matched: whole camera rewritten with real members, lists and console variables
 fn_7F0F2464	game/Unk7F0F23F4	7F0F2464	claude	2026-12-23	matched	matched: whole boss written from the disassembly (heads, tentacles, spit, vomit)
 _._14ASavageCabbage	game/Unk7F0F23F4	7F0F2718	claude	2026-12-23	matched	matched: whole boss written from the disassembly (heads, tentacles, spit, vomit)
 fn_7F0F29D8	game/Unk7F0F23F4	7F0F29D8	claude	2026-12-23	matched	matched: whole boss written from the disassembly (heads, tentacles, spit, vomit)
@@ -12359,7 +12359,7 @@ Size__Ct17TUnk7F173460Stack1Z8TString8	game/Unk7F0EE7E8	7F0F2238	claude	2026-12-
 At__t17TUnk7F173460Stack1Z8TString8i	game/Unk7F0EE7E8	7F0F2240	claude	2026-12-23	matched	written from the disassembly with the full class
 Back__t17TUnk7F173460Stack1Z8TString8	game/Unk7F0EE7E8	7F0F226C	claude	2026-12-23	matched	written from the disassembly with the full class
 PushBack__t17TUnk7F173460Stack1Z8TString8RC8TString8	game/Unk7F0EE7E8	7F0F22A0	claude	2026-12-23	matched	written from the disassembly with the full class
-Unk7F0C29AC__14AVortexMonster	game/Unk7F0EE7E8	7F0F2384	claude	2026-12-23	matched	written from the disassembly with the full class
+IsTargetable__14AVortexMonster	game/Unk7F0EE7E8	7F0F2384	claude	2026-12-23	matched	written from the disassembly with the full class
 GetCollisionObject__14AVortexMonster	game/Unk7F0EE7E8	7F0F238C	claude	2026-12-23	matched	written from the disassembly with the full class
 GetModelName__14AVortexMonster	game/Unk7F0EE7E8	7F0F2394	claude	2026-12-23	matched	written from the disassembly with the full class
 fn_7F12A714	game/Unk7F12A6A4	7F12A714	claude	2026-12-23	matched	written from the disassembly with the full class
@@ -12382,7 +12382,7 @@ fn_7F12BF00	game/Unk7F12A6A4	7F12BF00	claude	2026-12-23	matched	written from the
 fn_7F12BF5C	game/Unk7F12A6A4	7F12BF5C	claude	2026-12-23	matched	written from the disassembly with the full class
 fn_7F12C008	game/Unk7F12A6A4	7F12C008	claude	2026-12-23	matched	written from the disassembly with the full class
 fn_7F12C0F4	game/Unk7F12A6A4	7F12C0F4	claude	2026-12-23	matched	written from the disassembly with the full class
-Unk7F0C29AC__11APropTurret	game/Unk7F12A6A4	7F12C254	claude	2026-12-23	matched	written from the disassembly with the full class
+IsTargetable__11APropTurret	game/Unk7F12A6A4	7F12C254	claude	2026-12-23	matched	written from the disassembly with the full class
 _._17TurretViewFunctor	game/Unk7F12A6A4	7F12C25C	claude	2026-12-23	matched	written from the disassembly with the full class
 HitIgnorableObject__17TurretViewFunctorP16ACollisionObject	game/Unk7F12A6A4	7F12C290	claude	2026-12-23	matched	written from the disassembly with the full class
 fn_7F11D64C	game/Unk7F11C888	7F11D64C	claude	2026-12-23	parked	FRAMEGAP: all instructions match, but the original's frame has two unused 16-byte slots at 0x8 and 0x18, before the function-level oNext and oMatrix (two unused TVector4 locals make it VERIFIED)
@@ -12770,17 +12770,17 @@ PushBack__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ225ASoundBreakpoin
 Erase__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ2t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5_8Iterator	game/Unk7F0278BC	7F0283F4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 __19TModelAnimInterface	game/Unk7F0285E0	7F0285E0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 _._19TModelAnimInterface	game/Unk7F0285E0	7F0285EC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028614__19TModelAnimInterfacesfff	game/Unk7F0285E0	7F028614	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028674__19TModelAnimInterfacesf	game/Unk7F0285E0	7F028674	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+AddAnim__19TModelAnimInterfacesfff	game/Unk7F0285E0	7F028614	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+StopAnim__19TModelAnimInterfacesf	game/Unk7F0285E0	7F028674	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 Unk7F0286CC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0286CC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028700__19TModelAnimInterfacePCc	game/Unk7F0285E0	7F028700	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028740__19TModelAnimInterfaceP17TSkeletonInstance	game/Unk7F0285E0	7F028740	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028748__19TModelAnimInterfaceP14AAnimationPoseff	game/Unk7F0285E0	7F028748	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028814__19TModelAnimInterface	game/Unk7F0285E0	7F028814	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F02885C__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028888__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F0288DC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028910__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetAnimID__19TModelAnimInterfacePCc	game/Unk7F0285E0	7F028700	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+SetSkeletonInstance__19TModelAnimInterfaceP17TSkeletonInstance	game/Unk7F0285E0	7F028740	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+SetPose__19TModelAnimInterfaceP14AAnimationPoseff	game/Unk7F0285E0	7F028748	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+SetInvalidPose__19TModelAnimInterface	game/Unk7F0285E0	7F028814	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+StopAllAnims__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+IsAnimationFinished__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetAnimationLength__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetPoseLength__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 __Q225ASoundBreakpointComponent5Sound	game/Unk7F0278BC	7F027890	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 __Q225ASoundBreakpointComponent5Soundiii	game/Unk7F0278BC	7F0278A8	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 __25ASoundBreakpointComponentP14AModelInstance	game/Unk7F0278BC	7F0278BC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
@@ -12798,17 +12798,17 @@ GetIterator__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5i	game/Unk7F0278BC
 Erase__t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5RCQ2t8T2Vector2ZQ225ASoundBreakpointComponent5Soundi5_8Iterator	game/Unk7F0278BC	7F0283F4	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 __19TModelAnimInterface	game/Unk7F0285E0	7F0285E0	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 _._19TModelAnimInterface	game/Unk7F0285E0	7F0285EC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028614__19TModelAnimInterfacesfff	game/Unk7F0285E0	7F028614	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028674__19TModelAnimInterfacesf	game/Unk7F0285E0	7F028674	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+AddAnim__19TModelAnimInterfacesfff	game/Unk7F0285E0	7F028614	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+StopAnim__19TModelAnimInterfacesf	game/Unk7F0285E0	7F028674	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 Unk7F0286CC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0286CC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028700__19TModelAnimInterfacePCc	game/Unk7F0285E0	7F028700	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028740__19TModelAnimInterfaceP17TSkeletonInstance	game/Unk7F0285E0	7F028740	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028748__19TModelAnimInterfaceP14AAnimationPoseff	game/Unk7F0285E0	7F028748	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028814__19TModelAnimInterface	game/Unk7F0285E0	7F028814	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F02885C__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028888__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F0288DC__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
-Unk7F028910__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetAnimID__19TModelAnimInterfacePCc	game/Unk7F0285E0	7F028700	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+SetSkeletonInstance__19TModelAnimInterfaceP17TSkeletonInstance	game/Unk7F0285E0	7F028740	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+SetPose__19TModelAnimInterfaceP14AAnimationPoseff	game/Unk7F0285E0	7F028748	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+SetInvalidPose__19TModelAnimInterface	game/Unk7F0285E0	7F028814	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+StopAllAnims__19TModelAnimInterfacef	game/Unk7F0285E0	7F02885C	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+IsAnimationFinished__19TModelAnimInterfaces	game/Unk7F0285E0	7F028888	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetAnimationLength__19TModelAnimInterfaces	game/Unk7F0285E0	7F0288DC	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
+GetPoseLength__19TModelAnimInterfaceP14AAnimationPose	game/Unk7F0285E0	7F028910	claude	2026-12-23	matched	OpenToshi's ASoundBreakpointComponent; the animation interface from the disassembly
 __7AParrot	game/Unk7F14394C	7F1439BC	claude	2026-12-23	matched	written from the disassembly
 _._7AParrot	game/Unk7F14394C	7F143A64	claude	2026-12-23	matched	written from the disassembly
 ProcessParams__7AParrotP13AEntityParams	game/Unk7F14394C	7F143A9C	claude	2026-12-23	matched	written from the disassembly

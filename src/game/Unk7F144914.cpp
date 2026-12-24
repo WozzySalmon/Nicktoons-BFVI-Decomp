@@ -11,9 +11,9 @@
 #include "game/AEntityHash.h"
 
 TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
-void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("fn_7F0C90EC");
-void fn_7F0C90CC(void *, TBOOL *, const char *) __asm__("fn_7F0C90CC");
-void fn_7F0C90AC(void *, TFLOAT *, const char *) __asm__("fn_7F0C90AC");
+void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("GetVector__13AEntityParamsP8TVector4PCc");
+void fn_7F0C90CC(void *, TBOOL *, const char *) __asm__("GetBool__13AEntityParamsPiPCc");
+void fn_7F0C90AC(void *, TFLOAT *, const char *) __asm__("GetFloat__13AEntityParamsPfPCc");
 
 TDEFINE_CLASS_NORUNTIME(ALight, ABaseEntity, 0x0, 1);
 

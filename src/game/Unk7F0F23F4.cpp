@@ -155,30 +155,30 @@ void ASavageCabbage::Create()
     m_iVomitNode = m_apHeads[2]->m_pModelInstance->GetNode("ch_locator_vomit");
 
     TModelAnimInterface *pAnim = m_apHeads[0]->m_pModelInstance->m_pUnk48;
-    m_aAnimations[0].m_aiIDs[ANIMATION_Idle] = pAnim->Unk7F028700("idle_h1");
-    m_aAnimations[0].m_aiIDs[ANIMATION_AmusingIdle] = pAnim->Unk7F028700("amusingidle_h1");
-    m_aAnimations[0].m_aiIDs[ANIMATION_Angry] = pAnim->Unk7F028700("angry_h1");
-    m_aAnimations[0].m_aiIDs[ANIMATION_Flinch] = pAnim->Unk7F028700("flinch_h1");
-    m_aAnimations[0].m_aiIDs[ANIMATION_Death] = pAnim->Unk7F028700("death_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Idle] = pAnim->GetAnimID("idle_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_AmusingIdle] = pAnim->GetAnimID("amusingidle_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Angry] = pAnim->GetAnimID("angry_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Flinch] = pAnim->GetAnimID("flinch_h1");
+    m_aAnimations[0].m_aiIDs[ANIMATION_Death] = pAnim->GetAnimID("death_h1");
     TModelAnimInterface *pAnim2 = m_apHeads[1]->m_pModelInstance->m_pUnk48;
-    m_aAnimations[1].m_aiIDs[ANIMATION_Idle] = pAnim2->Unk7F028700("idle_h2");
-    m_aAnimations[1].m_aiIDs[ANIMATION_AmusingIdle] = pAnim2->Unk7F028700("amusingidle_h2");
-    m_aAnimations[1].m_aiIDs[ANIMATION_Angry] = pAnim2->Unk7F028700("angry_h2");
-    m_aAnimations[1].m_aiIDs[ANIMATION_Flinch] = pAnim2->Unk7F028700("flinch_h2");
-    m_aAnimations[1].m_aiIDs[ANIMATION_Death] = pAnim2->Unk7F028700("death_h2");
-    m_aAnimations[1].m_aiIDs[ANIMATION_Spit] = pAnim2->Unk7F028700("spit_h2");
-    m_aAnimations[1].m_aiIDs[ANIMATION_SpitUp] = pAnim2->Unk7F028700("spitup_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Idle] = pAnim2->GetAnimID("idle_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_AmusingIdle] = pAnim2->GetAnimID("amusingidle_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Angry] = pAnim2->GetAnimID("angry_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Flinch] = pAnim2->GetAnimID("flinch_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Death] = pAnim2->GetAnimID("death_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_Spit] = pAnim2->GetAnimID("spit_h2");
+    m_aAnimations[1].m_aiIDs[ANIMATION_SpitUp] = pAnim2->GetAnimID("spitup_h2");
     TModelAnimInterface *pAnim3 = m_apHeads[2]->m_pModelInstance->m_pUnk48;
-    m_aAnimations[2].m_aiIDs[ANIMATION_Idle] = pAnim3->Unk7F028700("idle_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_AmusingIdle] = pAnim3->Unk7F028700("amusingidle_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_Angry] = pAnim3->Unk7F028700("angry_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_Flinch] = pAnim3->Unk7F028700("flinch_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_Death] = pAnim3->Unk7F028700("death_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_VomitStart] = pAnim3->Unk7F028700("vomitstart_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_VomitLoop] = pAnim3->Unk7F028700("vomitloop_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_VomitEnd] = pAnim3->Unk7F028700("vomitend_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_VomitFlinch] = pAnim3->Unk7F028700("vomitflinch_h3");
-    m_aAnimations[2].m_aiIDs[ANIMATION_Spit] = pAnim3->Unk7F028700("vomitstart_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Idle] = pAnim3->GetAnimID("idle_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_AmusingIdle] = pAnim3->GetAnimID("amusingidle_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Angry] = pAnim3->GetAnimID("angry_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Flinch] = pAnim3->GetAnimID("flinch_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Death] = pAnim3->GetAnimID("death_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitStart] = pAnim3->GetAnimID("vomitstart_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitLoop] = pAnim3->GetAnimID("vomitloop_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitEnd] = pAnim3->GetAnimID("vomitend_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_VomitFlinch] = pAnim3->GetAnimID("vomitflinch_h3");
+    m_aAnimations[2].m_aiIDs[ANIMATION_Spit] = pAnim3->GetAnimID("vomitstart_h3");
 
     for (TINT i = 0; i < NUM_LEAVES; i++) {
         m_apLeaves[i] = new ASavageCabbageLeaves(this);
@@ -439,9 +439,9 @@ void ASavageCabbage::Tick(TFLOAT a_fDeltaTime)
 static inline void PlayAnimation(ASavageCabbage *a_pCabbage, TINT a_iAnimation, TFLOAT a_fBlend)
 {
     TModelAnimInterface *pAnim = a_pCabbage->m_apHeads[a_pCabbage->m_iHead]->m_pModelInstance->m_pUnk48;
-    pAnim->Unk7F02885C(a_fBlend);
+    pAnim->StopAllAnims(a_fBlend);
     const ASavageCabbage::HeadAnimations *pHeads = a_pCabbage->m_aAnimations;
-    pAnim->Unk7F028614(pHeads[a_pCabbage->m_iHead].m_aiIDs[a_iAnimation], a_fBlend, 1.0f, 1.0f);
+    pAnim->AddAnim(pHeads[a_pCabbage->m_iHead].m_aiIDs[a_iAnimation], a_fBlend, 1.0f, 1.0f);
 }
 
 void ASavageCabbage::OnEnterState(TINT a_iState)

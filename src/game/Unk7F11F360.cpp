@@ -72,7 +72,7 @@ void APropDeathZone::PostCreate()
         // Not in this level's state: it is switched off.
         GetCollisionObject()->m_iUnk8C = 0;
         SetVisible(TFALSE);
-        Unk7F0C2134(0);
+        SetHash(0);
         m_pFlags->m_uFlags |= 0x4000;
     }
 }

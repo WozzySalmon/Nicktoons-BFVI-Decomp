@@ -18,8 +18,8 @@ ADamnBirdEgg::ADamnBirdEgg(ADamnBird *a_pBird)
     m_pModel->SetVisible(TFALSE);
     m_pModel->m_pUnk4C->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
     m_iBirdNode = m_pModel->GetNode("locator_bird");
-    m_aiAnims[STATE_Shake] = m_pModel->m_pUnk48->Unk7F028700("shake");
-    m_aiAnims[STATE_Hatch] = m_pModel->m_pUnk48->Unk7F028700("hatch");
+    m_aiAnims[STATE_Shake] = m_pModel->m_pUnk48->GetAnimID("shake");
+    m_aiAnims[STATE_Hatch] = m_pModel->m_pUnk48->GetAnimID("hatch");
 }
 
 ADamnBirdEgg::~ADamnBirdEgg() { AModelFactory::ms_pSingleton->DestroyInstance(m_pModel); }
@@ -54,7 +54,7 @@ void ADamnBirdEgg::Update(TFLOAT a_fDeltaTime)
 void ADamnBirdEgg::SetState(TINT a_eState)
 {
     m_eState = a_eState;
-    m_pModel->m_pUnk48->Unk7F02885C(0.15f);
+    m_pModel->m_pUnk48->StopAllAnims(0.15f);
     switch (m_eState) {
     case STATE_None:
         m_pModel->m_pUnk4C->SetOpacity(1.0f);
@@ -68,12 +68,12 @@ void ADamnBirdEgg::SetState(TINT a_eState)
         m_vVelocity.Divide(0.2f);
         m_pModel->Unk7F0268FC(m_vStart);
         m_pModel->SetVisible(TTRUE);
-        m_pModel->m_pUnk48->Unk7F028614(m_aiAnims[m_eState], 0.15f, 1.0f, 1.0f);
+        m_pModel->m_pUnk48->AddAnim(m_aiAnims[m_eState], 0.15f, 1.0f, 1.0f);
         break;
     }
     case STATE_Hatch:
         m_pModel->SetVisible(TTRUE);
-        m_pModel->m_pUnk48->Unk7F028614(m_aiAnims[m_eState], 0.15f, 1.0f, 1.0f);
+        m_pModel->m_pUnk48->AddAnim(m_aiAnims[m_eState], 0.15f, 1.0f, 1.0f);
         break;
     }
 }

@@ -31,7 +31,7 @@ void ASamPeelerSuit::Create()
 void ASamPeelerSuit::PostCreate()
 {
     SetVisible(TFALSE);
-    Unk7F0C2134(0);
+    SetHash(0);
     APlayerEntity::PostCreate();
 }
 
@@ -301,7 +301,7 @@ TBOOL ASamPeelerSuit::Unk141(TINT a_iState) { return a_iState == STATE_AttackEnd
 
 void ASamPeelerSuit::InitBlockState() { SetState(STATE_Block); }
 
-TBOOL ASamPeelerSuit::UpdateBlockState(TFLOAT a_fDeltaTime) { return Unk7F0C471C(); }
+TBOOL ASamPeelerSuit::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 
 const APlayerEntity::States ASamPeelerSuit::ms_oStates = {
     STATE_Idle,

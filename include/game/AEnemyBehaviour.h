@@ -104,7 +104,7 @@ public:
     // How often a_eSchedule ran since it finished well; how many schedules
     // ago that was goes to a_pSince (-1: never).
     TINT Unk7F0D0410(TINT a_eSchedule, TINT *a_pSince);
-    TBOOL Unk7F0D0668();
+    TBOOL CanChooseSchedule();
     TBOOL ShouldSelectNewEnemy(TBOOL a_bSelect);
     Enemy *SelectEnemyNode();
     Enemy *Unk7F0D1008();

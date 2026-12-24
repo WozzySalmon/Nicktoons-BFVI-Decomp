@@ -291,7 +291,7 @@ void APickup::Despawn()
         m_pPlayer = TNULL;
         SetPosition(m_vSpawnPosition);
     } else {
-        Unk7F0C2134(0);
+        SetHash(0);
         Hide();
     }
 }

@@ -35,7 +35,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     virtual void SetBBox(TVector4 a_vHalfSize);
-    virtual TINT Unk7F0C2990() { return 1; }
+    virtual TINT IsInteractable() { return 1; }
     virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
     virtual const TCHAR *GetModelName();

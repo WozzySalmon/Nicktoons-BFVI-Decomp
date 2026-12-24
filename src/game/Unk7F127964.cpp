@@ -73,8 +73,8 @@ void APropSwitchPressure::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F0C8EF8(&m_bSlam, "Slam");
     if (m_bSlam)
         m_pFlags->m_uFlags |= 0x40;
-    m_iPressAnim = Unk7F0CB0E4("anim_press");
-    m_iReleaseAnim = Unk7F0CB0E4("anim_release");
+    m_iPressAnim = CreateManualAnimation("anim_press");
+    m_iReleaseAnim = CreateManualAnimation("anim_release");
 }
 
 void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
@@ -94,13 +94,13 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
         }
     }
     if (m_eState == STATE_Pressing) {
-        if (Unk7F0CB23C(m_iPressAnim)) {
+        if (IsManualAnimationFinished(m_iPressAnim)) {
             m_eState = STATE_Pressed;
             TriggerAllTargets(this);
             m_bTriggered = TTRUE;
         }
     } else if (m_eState == STATE_Releasing) {
-        if (Unk7F0CB23C(m_iReleaseAnim)) {
+        if (IsManualAnimationFinished(m_iReleaseAnim)) {
             m_eState = STATE_Idle;
             if (m_bTriggerOnRelease)
                 TriggerAllTargets(this);

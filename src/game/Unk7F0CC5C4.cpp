@@ -75,7 +75,7 @@ void AEnemy::ReleaseToWrapper()
 void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
 {
     SetEnemyFlag(ENEMYFLAG_Active, a_bActive);
-    Unk7F0C2134(a_bActive);
+    SetHash(a_bActive);
     SetVisible(a_bActive);
     if (a_bActive == TTRUE) {
         SetState(STATE_Idle);
@@ -91,7 +91,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         GetPathfinding()->ResetComponent();
         GetBehaviour()->ResetComponent();
         GetSchedule()->ResetComponent();
-        Unk7F0CC408()->ResetComponent();
+        GetFXBreakpointComponent()->ResetComponent();
         m_pUnk178 = TNULL;
     }
 }
@@ -543,7 +543,7 @@ TBOOL AEnemy::UpdateFidgetState(TFLOAT a_fDeltaTime)
     TBOOL bResult = TFALSE;
     switch (m_iUnk0C) {
     case STATE_Fidget:
-        if (Unk7F0C2228())
+        if (HasPoseFinished())
             SetState(STATE_Idle);
         break;
     default:
@@ -592,13 +592,13 @@ TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
     case STATE_Dead15:
         if (GetMotor()->IsEnabled() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetMotor()->m_bEnabled = TFALSE;
-            Unk7F0C2134(TFALSE);
+            SetHash(TFALSE);
         }
         return HasStateTimedOut();
     case STATE_Dead:
         if (GetMotor()->IsEnabled() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetMotor()->m_bEnabled = TFALSE;
-            Unk7F0C2134(TFALSE);
+            SetHash(TFALSE);
         }
         SetTimeRatio(m_fUnk6C, GetStateComponent()->GetStateLength(m_iUnk0C));
         return HasStateTimedOut();
@@ -629,7 +629,7 @@ TBOOL AEnemy::UpdateFallState(TFLOAT a_fDeltaTime)
             SetState(STATE_FallLand);
         return TFALSE;
     case STATE_FallLand:
-        return Unk7F0C471C();
+        return HasStateFinished();
     default:
         return TTRUE;
     }
@@ -717,8 +717,8 @@ static TSTRIPPED TFLOAT AEnemy_Stripped()
 
 // The inline virtual functions, in the original's order.
 inline TBOOL AEnemy::IsInvulnerable() { return TFALSE; }
-inline TINT AEnemy::Unk7F0C29AC() { return 1; }
-inline TINT AEnemy::Unk7F0C29B4() { return 1; }
+inline TINT AEnemy::IsTargetable() { return 1; }
+inline TINT AEnemy::GetTargettingPriority() { return 1; }
 inline void AEnemy::OnAttackTimedOut(ABaseEntity *a_pTarget) {}
 inline TINT AEnemy::GetMaxTasks() { return 0; }
 inline TFLOAT AEnemy::GetLeaderRange() { return 0.0f; }

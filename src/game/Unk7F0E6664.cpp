@@ -95,15 +95,15 @@ TBOOL ADamnBird::UpdateTask28State(TFLOAT a_fDeltaTime)
     TBOOL bResult = TFALSE;
     switch (m_iUnk0C) {
     case STATE_InEgg:
-        if (Unk7F0C471C())
+        if (HasStateFinished())
             SetState(STATE_Hatch);
         break;
     case STATE_Hatch:
-        if (Unk7F0C471C() || GetMotor()->IsOnGround(g_fOnGroundTime))
+        if (HasStateFinished() || GetMotor()->IsOnGround(g_fOnGroundTime))
             SetState(STATE_HatchLand);
         break;
     case STATE_HatchLand:
-        bResult = Unk7F0C471C();
+        bResult = HasStateFinished();
         break;
     }
     return bResult;
@@ -116,7 +116,7 @@ void ADamnBird::InitFidgetState()
 
 TBOOL ADamnBird::UpdateFidgetState(TFLOAT a_fDeltaTime)
 {
-    return Unk7F0C471C();
+    return HasStateFinished();
 }
 
 TFLOAT ADamnBird::GetStateTime() { return m_fUnk6C; }

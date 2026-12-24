@@ -164,7 +164,7 @@ void fn_7F045014()
     }
 }
 
-TINT ABaseMenuState::Unk7F045B0C()
+TINT ABaseMenuState::CheckForControllerRemoval()
 {
     return !lbl_80135098->m_aUnk14.IsEmpty();
 }

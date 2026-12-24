@@ -29,8 +29,8 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return m_bFadedIn; }
-    virtual TINT Unk7F045B14() { return 1; }
+    virtual TINT CheckForControllerRemoval() { return m_bFadedIn; }
+    virtual TINT PauseOnControllerReinserted() { return 1; }
 
     // TTRUE when the level has to end.
     TBOOL UpdateRunning(TFLOAT a_fDeltaTime);

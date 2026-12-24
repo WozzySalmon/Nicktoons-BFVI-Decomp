@@ -99,7 +99,7 @@ inline TBOOL AConfirmLoadLevelState::WasControllerRemoved()
     return TTRUE;
 }
 
-inline TINT AConfirmLoadLevelState::Unk7F045B0C()
+inline TINT AConfirmLoadLevelState::CheckForControllerRemoval()
 {
     return TTRUE;
 }

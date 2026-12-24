@@ -391,7 +391,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 TVector4::Lerp3(vPosition, vPosition, m_avPositions[m_iPosition + 1], m_fMoveTime / m_fMoveLength);
                 SetPosition(vPosition);
             }
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_iPosition++;
                 SetPosition(m_avPositions[m_iPosition]);
                 SetState(STATE_Idle);
@@ -420,7 +420,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                         m_aSandDebrisFX[1].TriggerEffect(m_apCatapults[1]->GetTransform());
                 }
             }
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_bHasHit = TFALSE;
                 m_bBreakShown1 = TTRUE;
                 SetState(STATE_Idle);
@@ -433,7 +433,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 AEntityIOPacket oPacket(1, TNULL);
                 GetEntityTarget(1)->HandleEntityIO(this, oPacket);
             }
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_bHasHit = TFALSE;
                 m_bBreakShown2 = TTRUE;
                 SetState(STATE_Idle);
@@ -446,14 +446,14 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 AEntityIOPacket oPacket(1, TNULL);
                 GetEntityTarget(0)->HandleEntityIO(this, oPacket);
             }
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_bHasHit = TFALSE;
                 m_bBreakShown3 = TTRUE;
                 SetState(STATE_Idle);
             }
             break;
         case STATE_StartAttack:
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_iNumAttacks = m_aiNumAttacks[m_iNumBreaks];
                 ChooseAttack();
             }
@@ -473,7 +473,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 ACameraManager::ms_pSingleton->GetCurrentCamera()->Unk7F0296C0(2, 0.1f, 1.0f);
                 HitAttackPosition();
             }
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_iNumAttacks--;
                 if (m_iNumAttacks == 0) {
                     m_iAttackPosition = -1;
@@ -485,11 +485,11 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_EndAttack:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(STATE_Recover);
             break;
         case STATE_Recover:
-            if (Unk7F0C2228())
+            if (HasPoseFinished())
                 SetState(STATE_Idle);
             break;
         case STATE_FallIntoWater:
@@ -499,7 +499,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 TVector4::Lerp3(vPosition, vPosition, m_avPositions[POSITION_Water], m_fMoveTime / m_fMoveLength);
                 SetPosition(vPosition);
             }
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 if (m_iNumBreaks == 3) {
                     TUnk7F086C1C::ms_pSingleton->DoEvent(TString8("A1L5-003"), 0);
                 } else {
@@ -514,7 +514,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             TVector4 vPosition = m_avPositions[POSITION_Water];
             TVector4::Lerp3(vPosition, vPosition, m_avPositions[POSITION_Far], m_fMoveTime / m_fMoveLength);
             SetPosition(vPosition);
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_iPosition = POSITION_Far;
                 SetPosition(m_avPositions[POSITION_Far]);
                 SetState(STATE_Idle);
@@ -539,7 +539,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 TVector4 vPosition = m_avPositions[POSITION_Medium];
                 TVector4::Lerp3(vPosition, vPosition, m_avPositions[POSITION_Close], m_fMoveTime / m_fMoveLength);
                 SetPosition(vPosition);
-                if (Unk7F0C2228()) {
+                if (HasPoseFinished()) {
                     m_iPosition = POSITION_Close;
                     SetPosition(m_avPositions[POSITION_Close]);
                     SetState(STATE_StartSandBlast);
@@ -555,7 +555,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                 m_iPosition = POSITION_Close;
             else if (m_fMoveTime >= m_fMoveLength * 0.4f)
                 m_iPosition = POSITION_Medium;
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 m_iPosition = POSITION_Close;
                 SetPosition(m_avPositions[POSITION_Close]);
                 if (m_iNumBreaks > 0 && !m_bBreakShown1)
@@ -572,7 +572,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
         case STATE_Flinch1:
         case STATE_Flinch1 + 1:
         case STATE_Flinch1 + 2:
-            if (Unk7F0C2228()) {
+            if (HasPoseFinished()) {
                 if (m_iNextState == -1) {
                     SetState(STATE_Idle);
                 } else {

@@ -32,17 +32,17 @@ public:
     virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
     virtual void Unk7F0CACCC() __asm__("Unk7F0CACCC__5APropG8TVector4");
     virtual void Unk7F0CAEA8() __asm__("GetBasePosition__5AProp");
-    virtual void Unk7F0C2990() __asm__("Unk7F0C2990__11ABaseEntity");
-    virtual void Unk7F0C2998() __asm__("Unk7F0C2998__11ABaseEntity");
-    virtual void Unk7F0C29A0() __asm__("fn_7F0C29A0");
-    virtual void Unk7F0C29AC() __asm__("Unk7F0C29AC__11ABaseEntity");
+    virtual void IsInteractable() __asm__("IsInteractable__11ABaseEntity");
+    virtual void GetInteractionPriority() __asm__("GetInteractionPriority__11ABaseEntity");
+    virtual void GetInteractionRadius() __asm__("fn_7F0C29A0");
+    virtual void IsTargetable() __asm__("IsTargetable__11ABaseEntity");
     virtual void Unk7F0CB46C() __asm__("Unk7F0CB46C__5AProp");
     virtual void Unk7F0C22DC() __asm__("fn_7F0C22DC");
     virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
-    virtual void Unk7F0CC408() __asm__("fn_7F0CC408");
+    virtual void GetFXBreakpointComponent() __asm__("GetFXBreakpointComponent__14AVisibleEntity");
     virtual void Unk7F0CB464() __asm__("Unk7F0CB464__5AProp");
-    virtual void Unk7F0CAB14() __asm__("fn_7F0CAB14");
+    virtual void SetMesh() __asm__("SetMesh__5APropPCc");
 
     TUINT8 m_aUnk0[0x6c]; // 0x4..0x6f
     TPropFlags *m_pFlags;  // 0x70
@@ -69,9 +69,9 @@ public:
     virtual ~AProp();
     virtual void Unk7F12875C(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
 
-    TINT Unk7F0CB0E4(const TCHAR *a_szName) __asm__("fn_7F0CB0E4");
+    TINT CreateManualAnimation(const TCHAR *a_szName) __asm__("CreateManualAnimation__5APropPCc");
     void AddManualAnimation(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("AddManualAnimation__5APropiffff");
-    TBOOL Unk7F0CB23C(TINT a_iAnim) __asm__("fn_7F0CB23C");
+    TBOOL IsManualAnimationFinished(TINT a_iAnim) __asm__("IsManualAnimationFinished__5APropi");
 
     TUINT8 m_aUnk[0x18]; // 0x128..0x13f
 };
@@ -168,9 +168,9 @@ void APropTramp::Unk7F12875C(void *a_pProps)
     m_iState = (bTrampolineOn == TTRUE) ? 2 : 0;
 
     m_pUnk150->Unk7F1670D8();
-    m_iAnimIdleOff = Unk7F0CB0E4("anim_idleoff");
-    m_iAnimIdleOn = Unk7F0CB0E4("anim_idleon");
-    m_iAnimActivate = Unk7F0CB0E4("anim_activate");
+    m_iAnimIdleOff = CreateManualAnimation("anim_idleoff");
+    m_iAnimIdleOn = CreateManualAnimation("anim_idleon");
+    m_iAnimActivate = CreateManualAnimation("anim_activate");
     AddManualAnimation(m_iState == 0 ? m_iAnimIdleOff : m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
 }
 
@@ -198,7 +198,7 @@ void APropTramp::Unk7F128938(TFLOAT a_fUnk)
     AProp::Unk7F128938(a_fUnk);
     m_pUnk150->Unk7F167250(a_fUnk);
     if (m_iState == 1) {
-        if (Unk7F0CB23C(m_iAnimActivate)) {
+        if (IsManualAnimationFinished(m_iAnimActivate)) {
             AddManualAnimation(m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);
             m_iState = 2;
         }

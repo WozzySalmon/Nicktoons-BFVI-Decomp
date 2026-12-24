@@ -5,7 +5,8 @@ Usage: tools/rename_method.py [CLASS::]OLD=NEW ... [--from FILE] [--apply]
 
 OLD is a name with an address in it (Unk7F00A198), so it is one function (and
 its overrides) wherever it stands: calls, declarations, comments, __asm__
-labels, and the mangled names in symbols.txt and attempts.tsv. The class is
+labels, and the mangled names in symbols.txt and attempts.tsv. File names made
+from the same address (game/Unk7F00A754, Unk7F00A754.cpp) stay. The class is
 only checked. FILE holds one pair a line; # starts a comment.
 
 Refuses an OLD that isn't in the source or has no address, and a NEW that would
@@ -54,7 +55,7 @@ def main():
         if cls and not re.search(rf"\b{cls}::{old}\b|^{old}__C?{len(cls)}{cls}", code + "\n" + symbols, re.M):
             sys.exit(f"{old} isn't a method of {cls}")
 
-    word = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(map(re.escape, pairs)) + r")(?=__|(?![A-Za-z0-9_]))")
+    word = re.compile(r"(?<![A-Za-z0-9_/])(" + "|".join(map(re.escape, pairs)) + r")(?=__|(?![A-Za-z0-9_]))(?!\.(?:cpp|h|md|o)\b)")
     changed, count = {}, Counter()
     for f, t in texts.items():
         new, n = word.subn(lambda m: pairs[m[1]], t)

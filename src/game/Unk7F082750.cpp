@@ -240,7 +240,7 @@ TBOOL ACollisionObject::Unk7F083978(const TVector4 &a_rcCenter, TFLOAT a_fRadius
     return bResult;
 }
 
-TBOOL ACollisionObject::Unk7F083A34(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
+TBOOL ACollisionObject::SphereIntersectsAABB(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
 {
     TVector4 vDelta = a_rSphere - a_rCenter;
     TFLOAT fX = __builtin_fabsf(vDelta.x);
@@ -281,9 +281,9 @@ TBOOL ACollisionObject::Unk7F083B64(const TVector4 &a_rcSphere, TFLOAT &a_rfDept
         TVector4 vSphere = a_rcSphere;
         vSphere -= m_vCenter;
         m_oMatrix.RotateVector(vSphere);
-        return Unk7F083A34(vSphere, TVector4::VEC_ZERO, m_vHalfSize);
+        return SphereIntersectsAABB(vSphere, TVector4::VEC_ZERO, m_vHalfSize);
     }
-    return Unk7F083A34(a_rcSphere, m_vCenter, m_vHalfSize);
+    return SphereIntersectsAABB(a_rcSphere, m_vCenter, m_vHalfSize);
 }
 
 void ACollisionObject::Unk7F083C38(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, TUnk7F07B414Hits *a_pHits, TINT a_iUnk)

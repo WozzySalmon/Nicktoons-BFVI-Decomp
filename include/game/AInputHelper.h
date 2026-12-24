@@ -61,7 +61,7 @@ struct AInputHelperComparator {
 extern const TFLOAT g_fRepeatTime __asm__("lbl_80136AB0");
 
 // The actions a menu waits for, with each one's buttons for each controller
-// (0x20 bytes). Code in game/AInputHelper.cpp and game/AddMapping.cpp.
+// (0x20 bytes). Code in game/AInputHelper.cpp and game/Unk7F00976C.cpp.
 class AInputHelper {
 public:
     enum {

@@ -32,7 +32,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk7F045B0C() { return 1; }
+    virtual TINT CheckForControllerRemoval() { return 1; }
 
     void Unk7F04AF44();
     void CreatePickups();

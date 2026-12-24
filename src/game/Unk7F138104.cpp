@@ -25,7 +25,7 @@ public:
     virtual void PostCreate();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TBOOL Unk7F0C29AC() { return TTRUE; }
+    virtual TBOOL IsTargetable() { return TTRUE; }
     virtual TBOOL Unk7F1386A0() { return TTRUE; }
 
     void Unk7F138374();
@@ -69,7 +69,7 @@ void APropCoconukeTree::PostCreate()
 {
     AProp::PostCreate();
     m_pCoconuke = (APropCoconuke *)ATriggerUtil::GetEntityTarget(0);
-    m_iAnimInteract = Unk7F0CB0E4("anim_interact");
+    m_iAnimInteract = CreateManualAnimation("anim_interact");
     m_iCocoNode = GetModelComponent()->m_pModelInstance->GetNode("cocolocator");
 }
 

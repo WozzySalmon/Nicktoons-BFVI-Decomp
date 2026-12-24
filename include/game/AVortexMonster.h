@@ -104,7 +104,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
     // Before GetCollisionObject, as the original writes them out.
-    virtual TINT Unk7F0C29AC() { return TTRUE; }
+    virtual TINT IsTargetable() { return TTRUE; }
     virtual ACollisionObject *GetCollisionObject() { return m_pCollision; }
     virtual void SetBBox(TVector4 a_vHalfSize);
     virtual TVector4 GetBasePosition();

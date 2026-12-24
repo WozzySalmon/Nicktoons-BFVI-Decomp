@@ -69,7 +69,7 @@ void AModelInstance::Unk7F026618(TUnk7F17BC10 *a_pUnk)
     TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
     pModelInstance->m_fnCustomRenderCb = fn_7F0289B8;
     pModelInstance->m_pCustomRenderCbUserData = this;
-    m_pUnk48->Unk7F028740(pModelInstance->m_pSkeletonInstance);
+    m_pUnk48->SetSkeletonInstance(pModelInstance->m_pSkeletonInstance);
     if (m_pUnk44->m_pCollision != TNULL) {
         m_pUnk50 = new TUnk7F081F48();
         m_pUnk50->Init(m_pUnk44->m_pCollision, a_pUnk);
@@ -85,7 +85,7 @@ void AModelInstance::Unk7F0266B4()
     m_pUnk4C->Delete();
     m_pUnk4C = TNULL;
     if (m_pUnk48)
-        m_pUnk48->Unk7F028740(TNULL);
+        m_pUnk48->SetSkeletonInstance(TNULL);
 }
 
 void AModelInstance::Unk7F026718()

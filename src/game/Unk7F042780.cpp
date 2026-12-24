@@ -192,7 +192,7 @@ void AMovieState::OnRemoval()
     }
 }
 
-TINT AMovieState::Unk7F045B0C()
+TINT AMovieState::CheckForControllerRemoval()
 {
     return !AInputManager2::ms_pSingleton->m_aUnk14.IsEmpty();
 }

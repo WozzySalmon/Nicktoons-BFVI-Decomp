@@ -439,12 +439,12 @@ TBOOL ACharEntity::CanOccupyPosition(const TVector4 &a_rcPosition)
                                                       GetCollisionMask(), 0x27) == TNULL;
 }
 
-TBOOL ACharEntity::Unk7F0C471C()
+TBOOL ACharEntity::HasStateFinished()
 {
     if (GetStateComponent()->GetStateLength(m_iUnk0C) > 0.0f)
         return HasStateTimedOut();
     else
-        return Unk7F0C2228();
+        return HasPoseFinished();
 }
 
 void ACharEntity::OnLODChanging(TINT a_iLOD)

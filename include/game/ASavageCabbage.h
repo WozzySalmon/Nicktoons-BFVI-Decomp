@@ -113,7 +113,7 @@ public:
     virtual void PreRenderUpdate();
     virtual void SetBBox(TVector4 a_vHalfSize) __asm__("Unk7F0F6408__14ASavageCabbageRC8TVector4");
     virtual TVector4 GetBasePosition();
-    virtual TINT Unk7F0C29AC() { return TTRUE; }
+    virtual TINT IsTargetable() { return TTRUE; }
     virtual void OnLeaveState(TINT a_iState) __asm__("Unk7F0F5354__14ASavageCabbagei");
     virtual void OnEnterState(TINT a_iState);
 

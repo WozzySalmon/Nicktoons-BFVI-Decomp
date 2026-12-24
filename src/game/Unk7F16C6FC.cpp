@@ -111,7 +111,7 @@ void TMatrix44::Transpose(const TMatrix44 &a_rcMatrix)
         a_rcMatrix.m_f14, a_rcMatrix.m_f24, a_rcMatrix.m_f34, a_rcMatrix.m_f44);
 }
 
-void TMatrix44::Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2)
+void TMatrix44::Add(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2)
 {
     for (TINT i = 0; i < 4; i++)
         for (TINT j = 0; j < 4; j++)
