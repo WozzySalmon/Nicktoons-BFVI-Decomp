@@ -50,13 +50,24 @@ public:
     TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;     // fn_7F2A0A58
     TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;             // fn_7F2A0AC4
     TINT FindReverse(TCHAR a_cFind, TINT a_iPos = -1) const;     // fn_7F2A0B30
-    TString8 &MakeUpper();                                       // fn_7F2A0BB4
+    TString8 &MakeUpper() TSTRIPPED; // removed by the linker: nothing calls it
     TString8 &MakeLower();                                       // fn_7F2A0BF4
     void Truncate(TINT a_iLength);                               // fn_7F2A0C34
 
     // Always inlined (AVideoMenuState::OnRemoval keeps the string's address in
     // a register for it), so its real name is unknown.
     const TCHAR *GetBuffer() const { return m_pBuffer; }
+    // The buffer, to change its characters (the name is a guess).
+    TCHAR *GetWritableBuffer()
+    {
+        // DEADCODE: writing the pointer back changes nothing. operator[] and
+        // MakeLower, the two that let the text be changed, only match with it: it
+        // keeps this and the pointer in use for longer. Probably a step that made
+        // sure the buffer may be written to, switched off in this build.
+        TCHAR *pBuffer = m_pBuffer;
+        m_pBuffer = pBuffer;
+        return pBuffer;
+    }
     TINT Length() const { return m_iStrLen; }
     TBOOL IsEmpty() const { return m_iStrLen == 0; }
     // The last a_iCount characters (inline: the call is to Mid). Toshi 2.0's

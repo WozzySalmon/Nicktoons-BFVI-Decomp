@@ -221,7 +221,8 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
   with a `// DEADCODE:` comment that says why the original had it (so far:
   AFairy's `fForward`, `~TUnk7F0691A0`'s `rButton`, `bFound` in the entity
   system's two table loops, `TUnk7F05D300::Tick`'s last `fScale` and
-  `LoadFromFile`'s `bLoaded`, 2026-12-24). Any other dummy (a dead read, `x++; x--;`, an
+  `LoadFromFile`'s `bLoaded` and `TString8::GetWritableBuffer`'s write-back,
+  2026-12-24). Any other dummy (a dead read, `x++; x--;`, an
   empty loop) is not written: `// DUMMYLOCAL:` at the spot, saying what matched.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg/` (and update

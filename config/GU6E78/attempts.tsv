@@ -12964,3 +12964,5 @@ __vc__8TString8i	game/Unk7F1771F0	7F178668	claude	2026-12-24	closer	VERIFIED wit
 MakeLower__8TString8	game/Unk7F1771F0	7F178560	claude	2026-12-24	closer	VERIFIED with the same write-back as operator[], inside the if before strlwr
 fn_7F187498	game/Unk7F187468	7F187498	claude	2026-12-24	nochange	corner coordinates in variables that change, arrays, z by value/reference/const (240 forms): 6 at best
 fn_7F0289B8	game/Unk7F0289B8	7F0289B8	claude	2026-12-24	nochange	types of the flags, helpers that return the result, all switches with labels 0-3 (845), bScaled shared: none
+__vc__8TString8i	game/Unk7F1771F0	7F178668	claude	2026-12-24	matched	GetWritableBuffer: the pointer read and written back (DEADCODE, owner's yes)
+MakeLower__8TString8	game/Unk7F1771F0	7F178560	claude	2026-12-24	matched	GetWritableBuffer, as operator[]

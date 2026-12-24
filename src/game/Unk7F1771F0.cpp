@@ -659,7 +659,7 @@ TString8 &TString8::MakeUpper()
 TString8 &TString8::MakeLower()
 {
     if (m_pBuffer) {
-        strlwr(m_pBuffer);
+        strlwr(GetWritableBuffer());
     }
     return *this;
 }
@@ -696,7 +696,7 @@ const TCHAR &TString8::operator[](TINT a_iIndex) const
 
 TCHAR &TString8::operator[](TINT a_iIndex)
 {
-    return m_pBuffer[a_iIndex];
+    return GetWritableBuffer()[a_iIndex];
 }
 
 TString8 &TString8::operator=(const TString8 &a_rSrc)
