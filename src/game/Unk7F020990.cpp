@@ -87,7 +87,7 @@ TINT ASoundBankFile::UnloadSounds()
     return 0;
 }
 
-void ASoundBankFile::Unk7F020064()
+void ASoundBankFile::UpdateLoad()
 {
     TINT iStatus = Unk7F1AD210(m_iUnk58);
     if (iStatus == -2) {

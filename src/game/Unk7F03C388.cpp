@@ -118,14 +118,14 @@ extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSi
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
 void fn_7F011128() __asm__("RegisterStaticCVars__12AStaticCVars");
-void fn_7F015CA8(TINT a_iUnk) __asm__("fn_7F015CA8");
-void fn_7F016090() __asm__("fn_7F016090");
-TINT fn_7F016074() __asm__("fn_7F016074");
-void fn_7F015B5C(TINT a_iUnk) __asm__("fn_7F015B5C");
-void fn_7F015B84(TFLOAT a_fUnk) __asm__("fn_7F015B84");
-void fn_7F015BD8(TFLOAT a_fUnk) __asm__("fn_7F015BD8");
-void fn_7F015C48(TFLOAT a_fUnk) __asm__("fn_7F015C48");
-void fn_7F015F7C(TINT a_iUnk) __asm__("fn_7F015F7C");
+void StartLevelSoundLoad(TINT a_iUnk) __asm__("StartLevelSoundLoad__Fi");
+void UpdateLevelSoundLoad() __asm__("UpdateLevelSoundLoad__Fv");
+TINT IsLevelSoundLoading() __asm__("IsLevelSoundLoading__Fv");
+void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__Fi");
+void SetMusicVolume(TFLOAT a_fUnk) __asm__("SetMusicVolume__Ff");
+void SetEffectsVolume(TFLOAT a_fUnk) __asm__("SetEffectsVolume__Ff");
+void SetSpeechVolume(TFLOAT a_fUnk) __asm__("SetSpeechVolume__Ff");
+void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__Fi");
 void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
 
 void fn_7F067474(void *a_pManager, TINT a_iValue) __asm__("LoadLibrary__11AGUIManageri");
@@ -184,23 +184,23 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
         pUnkD0->OnCreate();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-        pUnkD0->Unk7F016814();
+        pUnkD0->LoadData();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
         new TUnk7F011A28();
         new TUnk7F012FF8();
         TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-        fn_7F015CA8(0);
+        StartLevelSoundLoad(0);
         do {
-            fn_7F016090();
+            UpdateLevelSoundLoad();
             TUnk7F28E5DC::ms_pInstance->Unk7F18EDCC();
             TUnk80196104::GetSingleton()->Unk7F1794D0(1);
-        } while (fn_7F016074() == 1);
-        fn_7F015B5C(0xff);
+        } while (IsLevelSoundLoading() == 1);
+        SetMasterVolume(0xff);
         TUnk7F0A7F4C &rObj = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
-        fn_7F015B84(rObj.m_fUnk8);
-        fn_7F015BD8(rObj.m_fUnk0);
-        fn_7F015C48(rObj.m_fUnk4);
-        fn_7F015F7C(rObj.Unk7F0A816C());
+        SetMusicVolume(rObj.m_fUnk8);
+        SetEffectsVolume(rObj.m_fUnk0);
+        SetSpeechVolume(rObj.m_fUnk4);
+        SetSpeakerMode(rObj.Unk7F0A816C());
         fn_7F00FF48();
         lbl_801350A8->OnCreate();
         new ASubtitleManager();

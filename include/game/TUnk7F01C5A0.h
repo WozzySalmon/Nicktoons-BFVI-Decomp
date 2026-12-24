@@ -94,11 +94,11 @@ public:
     virtual ~TUnk7F01C5A0();
 
     // Turns reverb a_iPreset on (a_iOn 1) or the reverb off.
-    TBOOL Unk7F01C68C(TINT a_iOn, TINT a_iPreset);
+    TBOOL SetReverb(TINT a_iOn, TINT a_iPreset);
 
     // Fills the array with the presets.
-    void Unk7F01C6B8();
-    TBOOL Unk7F01F470(TINT a_iOn, TINT a_iPreset);
+    void AddPresets();
+    TBOOL ApplyPreset(TINT a_iOn, TINT a_iPreset);
 
     ReverbPresetArray m_oPresets; // 0x0
     TINT m_iUnk10;                // 0x10: the current one

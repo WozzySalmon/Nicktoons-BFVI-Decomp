@@ -177,7 +177,7 @@ void TUnk7F05F4C0::UpdatePosition()
 
 void TUnk7F05F4C0::PlayMoveSound()
 {
-    fn_7F015A34(2, -1);
+    PlaySound(2, -1);
 }
 
 void TUnk7F05F4C0::Reset()

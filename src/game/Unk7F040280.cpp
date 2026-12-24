@@ -53,7 +53,7 @@ extern TUnk7F086C1C *lbl_801352C8 __asm__("lbl_801352C8");
 extern TINT lbl_801352E8 __asm__("lbl_801352E8");
 extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
 
-void Unk7F013B88() __asm__("fn_7F013B88");
+void LoadModelSounds() __asm__("LoadModelSounds__Fv");
 
 // The one that is loading, or TNULL.
 ALoadLevelState *g_pLoadLevelState __asm__("lbl_801351A0") = TNULL;
@@ -224,16 +224,16 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             TINT iLevel = lbl_801352C8->GetCurrentLevelNumber();
             if (iLevel == -1)
                 iLevel = 1;
-            fn_7F015CA8(iLevel);
+            StartLevelSoundLoad(iLevel);
             SetState(STATE_LoadSounds);
         }
         break;
     case STATE_LoadSounds:
-        if (!fn_7F016074()) {
+        if (!IsLevelSoundLoading()) {
             TUnk7F013714::ms_pSingleton->Load();
             SetState(STATE_WaitForSounds);
         } else {
-            fn_7F016090();
+            UpdateLevelSoundLoad();
         }
         break;
     case STATE_WaitForSounds:
@@ -266,7 +266,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
     case STATE_CreateEntities:
         if (!m_pEntities->Update(a_fDeltaTime)) {
             TSingleton<TUnk80196104>::ms_pSingleton->Unk7F1794D0(1);
-            Unk7F013B88();
+            LoadModelSounds();
             delete m_pEntities;
             m_pEntities = TNULL;
             SetState(STATE_FadeOutModel);

@@ -41,7 +41,7 @@ public:
     virtual TINT GetHandle(TINT a_iIndex, TINT a_iUnk);
     virtual void Release(TINT a_iIndex) {}
     // Called while the bank loads.
-    virtual void Unk7F020064();
+    virtual void UpdateLoad();
     virtual ~ASoundBank();
 
     // Creates the bank a_iBank of the sound data (without loading it).

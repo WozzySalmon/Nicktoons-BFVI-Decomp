@@ -79,10 +79,10 @@ void ACountdownState::OnDeactivate()
 void ACountdownState::Unk7F049644()
 {
     if (m_iCount != 0) {
-        fn_7F015A64(11, 0, 1.0f, 0.25f);
+        PlaySoundEx(11, 0, 1.0f, 0.25f);
         TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000d\000"), m_iCount);
     } else {
-        fn_7F015A64(12, 0, 1.0f, 0.25f);
+        PlaySoundEx(12, 0, 1.0f, 0.25f);
         TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), T2Locale::ms_pSingleton->GetString(0x84));
     }
     GetUnk40().ShowText(m_wszText, TTRUE);

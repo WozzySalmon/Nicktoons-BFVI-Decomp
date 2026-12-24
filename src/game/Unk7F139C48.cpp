@@ -264,7 +264,7 @@ void APickup::SetPosition(const TVector4 &a_rcPosition)
 
 void APickup::OnCollected()
 {
-    fn_7F015A34(m_iSound, -1);
+    PlaySound(m_iSound, -1);
     if (!(m_uiPickupFlags & PICKUPFLAG_NoEffect)) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();
         TINT iEffect = lbl_801355B4->m_iUnk14;

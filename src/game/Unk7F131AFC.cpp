@@ -63,10 +63,10 @@ void APropStamper2::ProcessParams(AEntityParams *a_pParams)
 
     const TCHAR *szSoundIn;
     a_pParams->GetString(&szSoundIn, "SoundIDIn");
-    m_iSoundIn = fn_7F0158A8(szSoundIn);
+    m_iSoundIn = FindSound(szSoundIn);
     const TCHAR *szSoundOut;
     a_pParams->GetString(&szSoundOut, "SoundIDOut");
-    m_iSoundOut = fn_7F0158A8(szSoundOut);
+    m_iSoundOut = FindSound(szSoundOut);
 }
 
 void APropStamper2::PostCreate()
@@ -285,9 +285,9 @@ void APropStamper2::PlaySound(TINT a_iSound)
 {
     TVector4 vPosition = GetPosition();
     if (m_iSound == -1)
-        m_iSound = fn_7F0159FC(a_iSound, vPosition, -1, -1.0f);
+        m_iSound = PlaySoundAtPosition(a_iSound, vPosition, -1, -1.0f);
     else
-        fn_7F015E28(m_iSound, vPosition, 0.0f);
+        SetSoundPosition(m_iSound, vPosition, 0.0f);
 }
 
 void APropStamper2::SetSoundEnabled(TBOOL a_bEnabled)
@@ -302,7 +302,7 @@ void APropStamper2::SetSoundEnabled(TBOOL a_bEnabled)
 void APropStamper2::StopSound()
 {
     if (m_iSound != -1) {
-        fn_7F015B04(m_iSound, 0.0f);
+        ::StopSound(m_iSound, 0.0f);
         m_iSound = -1;
     }
 }

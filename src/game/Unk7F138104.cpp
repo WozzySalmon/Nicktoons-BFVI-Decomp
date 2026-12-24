@@ -39,8 +39,7 @@ public:
     TUINT8 m_aUnk154[0x160 - 0x154];
 };
 
-TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk)
-    __asm__("fn_7F0159FC");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TClass *APropCoconukeTree::GetClass() const { return &ms_oClass; }
 TObject *APropCoconukeTree::CreateTObject() { return (TObject *)new APropCoconukeTree(); }
@@ -106,7 +105,7 @@ void APropCoconukeTree::Unk7F138374()
     vDir.NormaliseXZ();
     vDir *= 2.0f;
     m_pCoconuke->Unk7F138EA0(vPos, vDir, m_oMatrix.GetTranslation().y);
-    fn_7F0159FC(0x3a, vPos, -1, -1.0f);
+    PlaySoundAtPosition(0x3a, vPos, -1, -1.0f);
 }
 
 TFLOAT APropCoconukeTree::UnkStripped() { return -1.0f; }

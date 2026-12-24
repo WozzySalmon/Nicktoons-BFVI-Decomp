@@ -14,10 +14,9 @@ public:
 
 extern void *lbl_80135134;
 
-TINT fn_7F0158A8(void *a_pName) __asm__("fn_7F0158A8");
-TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk)
-    __asm__("fn_7F0159FC");
-void fn_7F015B04(TINT a_iSound, TFLOAT a_fUnk) __asm__("fn_7F015B04");
+TINT FindSound(void *a_pName) __asm__("FindSound__FPCc");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
+void StopSound(TINT a_iSound, TFLOAT a_fUnk) __asm__("StopSound__Fif");
 TUnkCamera *fn_7F029DBC(void *a_pManager) __asm__("GetCurrentCamera__14ACameraManager");
 TFLOAT fn_7F1726F4(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) __asm__("DistanceSq__8TVector4RC8TVector4T1");
 TBOOL fn_7F0C91C0(void *a_pProperties, void **a_ppOut, const TCHAR *a_szName) __asm__("GetString__13AEntityParamsPPCcPCc");
@@ -117,7 +116,7 @@ void AAmbientSound::ProcessParams(AEntityParams *a_pProperties)
     ABaseEntity::ProcessParams(a_pProperties);
     void *pSoundID;
     fn_7F0C91C0(a_pProperties, &pSoundID, "SoundID");
-    m_iSoundID = fn_7F0158A8(pSoundID);
+    m_iSoundID = FindSound(pSoundID);
     fn_7F0C90CC(a_pProperties, m_bOn, "On");
 }
 
@@ -128,7 +127,7 @@ void AAmbientSound::Tick(TFLOAT a_fDelta)
     ABaseEntity::Tick(a_fDelta);
     TUnkCamera *pCamera = fn_7F029DBC(lbl_80135134);
     if (fn_7F1726F4(pCamera->m_vPosition, m_vPosition) > s_fMaxDistanceSq) {
-        fn_7F015B04(m_iHandle, 0.0f);
+        StopSound(m_iHandle, 0.0f);
         m_iHandle = -1;
         *m_puiFlags |= 0x4000;
         *m_puiFlags &= ~0x100;
@@ -138,7 +137,7 @@ void AAmbientSound::Tick(TFLOAT a_fDelta)
 void AAmbientSound::OnLODChanging(TINT a_iLOD)
 {
     if (m_bOn != 0 && a_iLOD != 0x200 && m_iHandle < 0) {
-        m_iHandle = fn_7F0159FC(m_iSoundID, m_vPosition, -1, -1.0f);
+        m_iHandle = PlaySoundAtPosition(m_iSoundID, m_vPosition, -1, -1.0f);
         if (m_iHandle >= 0) {
             *m_puiFlags &= ~0x4000;
             *m_puiFlags |= 0x100;
@@ -151,12 +150,12 @@ void AAmbientSound::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     TINT iEvent = a_rPacket.m_iUnk0;
     if (iEvent == 1) {
         if (m_bOn != 0 && m_iHandle >= 0) {
-            fn_7F015B04(m_iHandle, 0.0f);
+            StopSound(m_iHandle, 0.0f);
                 m_iHandle = -1;
                 *m_puiFlags |= 0x4000;
                 *m_puiFlags &= ~0x100;
         } else if (m_bOn == 0 && (*m_puiFlags & 0xE00) != 0x200) {
-            m_iHandle = fn_7F0159FC(m_iSoundID, m_vPosition, -1, -1.0f);
+            m_iHandle = PlaySoundAtPosition(m_iSoundID, m_vPosition, -1, -1.0f);
             if (m_iHandle >= 0) {
                 *m_puiFlags &= ~0x4000;
                 *m_puiFlags |= 0x100;
@@ -168,7 +167,7 @@ void AAmbientSound::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             m_bOn = TTRUE;
     } else if (iEvent == 0xB) {
         if (m_bOn != 0 && m_iHandle >= 0) {
-            fn_7F015B04(m_iHandle, 0.0f);
+            StopSound(m_iHandle, 0.0f);
             m_iHandle = -1;
             *m_puiFlags |= 0x4000;
             *m_puiFlags &= ~0x100;

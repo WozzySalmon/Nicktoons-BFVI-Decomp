@@ -30,7 +30,7 @@ public:
     virtual ~TUnk7F013D50();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void Unk7F013EA4() __asm__("fn_7F013EA4");
+    void CreateRows();
     // Colours the rows: the selected one is green.
     void UpdateColours();
     void HandleInput(TFLOAT a_fDeltaTime);

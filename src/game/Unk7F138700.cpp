@@ -11,8 +11,8 @@
 #include "game/TUnk7F13509CData.h"
 #include "game/TUnk80135250.h"
 
-TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
-TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0159FC");
+TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TClass *APropCoconuke::GetClass() const { return &ms_oClass; }
 TObject *APropCoconuke::CreateTObject() { return (TObject *)new APropCoconuke(); }
@@ -45,7 +45,7 @@ void APropCoconuke::ProcessParams(AEntityParams *a_pProperties)
         m_oEffect.Initialize(szEffect);
         m_bHasEffect = TTRUE;
     }
-    m_iSoundID = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
+    m_iSoundID = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
     if (m_iSoundID == -1)
         m_iSoundID = 84;
 }
@@ -87,7 +87,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
         if (vPosition.y > m_fGroundY) {
             vPosition.y = m_fGroundY;
             m_eState = State_Idle;
-            fn_7F0159FC(58, vPosition, -1, -1.0f);
+            PlaySoundAtPosition(58, vPosition, -1, -1.0f);
         }
         SetPosition(vPosition);
         break;
@@ -126,7 +126,7 @@ void APropCoconuke::Unk7F138DA4(const TVector4 &a_rcPosition)
     oMatrix.GetTranslation() = a_rcPosition;
     if (m_bHasEffect && m_oEffect.IsFinished()) {
         m_oEffect.TriggerEffect(oMatrix);
-        fn_7F0159FC(m_iSoundID, m_oMatrix.GetTranslation(), -1, -1.0f);
+        PlaySoundAtPosition(m_iSoundID, m_oMatrix.GetTranslation(), -1, -1.0f);
     }
 }
 

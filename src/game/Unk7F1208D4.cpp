@@ -112,7 +112,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
             m_oImpactFX.Initialize(szImpact);
             m_oFlags.Set(FLAG_HasImpactFX);
         }
-        m_iImpactSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szImpact));
+        m_iImpactSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szImpact));
     }
     a_pParams->Unk7F0C8EF8(&bValue, "TriggerOnAttack");
     m_oFlags.Set(FLAG_TriggerOnAttack, bValue);
@@ -167,13 +167,13 @@ void APropInteractable::ProcessParams(AEntityParams *a_pParams)
             m_oExplosionFX.Initialize(szExplosion);
             m_oFlags.Set(FLAG_HasExplosionFX);
         }
-        m_iExplosionSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szExplosion));
+        m_iExplosionSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szExplosion));
     }
     if (m_iExplosionSound == -1) {
         const TCHAR *szSound = TNULL;
         a_pParams->GetValue(&szSound, "ExplosionSoundID");
         if (TStringManager::String8Length(szSound) != 0)
-            m_iExplosionSound = fn_7F0158A8(szSound);
+            m_iExplosionSound = FindSound(szSound);
     }
     a_pParams->GetValue(&m_fDestructionDelay, "DestructionDelay");
     a_pParams->GetValue(&m_fRespawnDelay, "RespawnDelay");
@@ -727,11 +727,11 @@ void APropInteractable::PlayFX(TVector4 a_vPosition, TBOOL a_bExplosion)
     if (a_bExplosion) {
         if (m_oFlags.IsSet(FLAG_HasExplosionFX) && m_oExplosionFX.IsFinished()) {
             m_oExplosionFX.TriggerEffect(oMatrix);
-            fn_7F0159FC(m_iExplosionSound, GetPosition(), -1, -1.0f);
+            PlaySoundAtPosition(m_iExplosionSound, GetPosition(), -1, -1.0f);
         }
     } else if (m_oFlags.IsSet(FLAG_HasImpactFX) && m_oImpactFX.IsFinished()) {
         m_oImpactFX.TriggerEffect(oMatrix);
-        fn_7F0159FC(m_iImpactSound, GetPosition(), -1, -1.0f);
+        PlaySoundAtPosition(m_iImpactSound, GetPosition(), -1, -1.0f);
     }
 }
 

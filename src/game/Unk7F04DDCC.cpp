@@ -86,7 +86,7 @@ class AHealthMenuState : public AGameState {
     TDECLARE_CLASS();
 
 public:
-    void Unk7F016050() __asm__("fn_7F016050");
+    void StopAllSounds() __asm__("StopAllSounds__Fv");
     AHealthMenuState();
     virtual ~AHealthMenuState();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -120,7 +120,7 @@ AHealthMenuState::~AHealthMenuState() {}
 
 void AHealthMenuState::OnInsertion()
 {
-    Unk7F016050();
+    StopAllSounds();
     AGameState::OnInsertion();
 }
 
@@ -148,7 +148,7 @@ void AHealthMenuState::OnDeactivate()
 
 void AHealthMenuState::OnRemoval()
 {
-    Unk7F016050();
+    StopAllSounds();
     AGameState::OnRemoval();
 }
 

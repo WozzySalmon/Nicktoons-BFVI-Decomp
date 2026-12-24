@@ -148,7 +148,7 @@ void TUnk7F0683D0::Tick(TFLOAT a_fDeltaTime)
                     m_pfnCallback(this, m_pUserData);
                 m_oText.SetColour(PackColour(m_pTextStyle->m_afPressedColour[0], m_pTextStyle->m_afPressedColour[1], m_pTextStyle->m_afPressedColour[2], 1.0f));
                 m_bNotPressed = TFALSE;
-                fn_7F015A34(3, -1);
+                PlaySound(3, -1);
             }
             break;
         case STATE_Pressed:

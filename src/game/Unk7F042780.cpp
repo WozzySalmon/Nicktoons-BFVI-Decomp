@@ -138,7 +138,7 @@ void AMovieState::PlayMovie(TINT a_iFlags)
     TINT iTrack = 0;
     if (m_bSound == TTRUE)
         iTrack = ((ALocaleManager *)T2Locale::ms_pSingleton)->GetMovieLanguage();
-    TBOOL bPlaying = TSingleton<AMoviePlayer>::ms_pSingleton->PlayMovie(strName.GetBuffer(), iTrack, fn_7F015E58(4), a_iFlags);
+    TBOOL bPlaying = TSingleton<AMoviePlayer>::ms_pSingleton->PlayMovie(strName.GetBuffer(), iTrack, GetSoundCategoryVolume(4), a_iFlags);
     m_iState = !bPlaying ? STATE_Done : STATE_Playing;
     m_fTime = 0.0f;
 }

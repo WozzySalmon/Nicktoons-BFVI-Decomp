@@ -9,7 +9,7 @@
 extern T2GlobalAllocator lbl_80136388;
 
 // FMOD's memory now and at most.
-void fn_7F013B08(TINT &a_riCurrent, TINT &a_riMax) __asm__("fn_7F013B08");
+void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax) __asm__("GetSoundMemoryStats__FRiT0");
 
 // The linker left the constructor out; its two constants are left (the values
 // they went to are a guess).
@@ -54,7 +54,7 @@ void TUnk7F01C094::Tick(TFLOAT a_fDeltaTime)
     if (m_fMemoryTimer < 0.0f) {
         TINT iCurrent;
         TINT iMax;
-        fn_7F013B08(iCurrent, iMax);
+        GetSoundMemoryStats(iCurrent, iMax);
         TStringManager::String16Format(m_oMemory.m_wszBuffer, 0x100, TS16_LITERAL("\000M\000e\000m\000 \000C\000:\000 \000%\000d\000 \000F\000:\000 \000%\000d\000 \000T\000 \000:\000 \000%\000d\000"), iCurrent, iMax - iCurrent, iMax);
         m_oMemory.m_oText.SetText(m_oMemory.m_wszBuffer);
         m_fMemoryTimer += 5.8f;

@@ -100,7 +100,7 @@ void TUnk7F071360::UpdateInput(TFLOAT a_fDeltaTime)
 void TUnk7F071360::Step(TINT a_iDirection)
 {
     if (m_bSound == TTRUE)
-        fn_7F015A34(6, -1);
+        PlaySound(6, -1);
     TFLOAT fStep = 0.1f;
     TFLOAT fX, fY;
     m_oKnob.GetTransform().GetTranslation(fX, fY);

@@ -299,7 +299,7 @@ void TUnk7F06B4D4::SetStyles(const TUnk7F07347CStyle *a_pFrameStyle, const TUnk7
 void TUnk7F06B4D4::PlaySound(TINT a_iSound)
 {
     if (m_bSounds == TTRUE)
-        fn_7F015A34(a_iSound, -1);
+        ::PlaySound(a_iSound, -1);
 }
 
 void TUnk7F06B4D4::SetState(TINT a_iState)

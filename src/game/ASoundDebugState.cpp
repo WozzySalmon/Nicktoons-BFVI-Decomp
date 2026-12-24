@@ -32,9 +32,9 @@ extern TFLOAT lbl_801350CC __asm__("lbl_801350CC");
 extern "C" void fn_7F1AAAE0(TUINT *a_pCurrent, TUINT *a_pMax);
 extern "C" void fn_7F1B1264(TINT *a_pUsed);
 
-void fn_7F013B08(TINT &a_riCurrent, TINT &a_riMax) __asm__("fn_7F013B08");
-TINT fn_7F013B50() __asm__("fn_7F013B50");
-void fn_7F013B88() __asm__("fn_7F013B88");
+void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax);
+TINT GetSoundMemoryLeft();
+void LoadModelSounds();
 // Whether the sounds of a model's animations are loaded.
 void fn_7F027BC0(ASoundBreakpointComponent *a_pSounds) __asm__("LoadSounds__25ASoundBreakpointComponent");
 
@@ -58,7 +58,7 @@ TUnk7F013A94::~TUnk7F013A94()
     m_oList.RemoveSelf();
 }
 
-void fn_7F013B08(TINT &a_riCurrent, TINT &a_riMax)
+void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax)
 {
     TUINT uiCurrent;
     TUINT uiMax;
@@ -67,14 +67,14 @@ void fn_7F013B08(TINT &a_riCurrent, TINT &a_riMax)
     a_riMax = uiMax;
 }
 
-TINT fn_7F013B50()
+TINT GetSoundMemoryLeft()
 {
     TINT iUsed = -1;
     fn_7F1B1264(&iUsed);
     return iUsed - 250000;
 }
 
-void fn_7F013B88()
+void LoadModelSounds()
 {
     T2DList<ABaseEntity> *pEntities = &lbl_8013552C->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = pEntities->Begin(); it != pEntities->End(); ++it) {
@@ -101,17 +101,17 @@ TUnk7F013D50::TUnk7F013D50()
 {
     m_fHeldTime = 0.0f;
     m_fStepTime = 0.0f;
-    Unk7F013EA4();
+    CreateRows();
 }
 
 TUnk7F013D50::~TUnk7F013D50()
 {
-    fn_7F015B04(m_iVoice, 0.0f);
+    StopSound(m_iVoice, 0.0f);
     for (TINT i = 0; i < NUM_ROWS; i++)
         m_aRows[i].m_oText.RemoveSelf();
 }
 
-void TUnk7F013D50::Unk7F013EA4()
+void TUnk7F013D50::CreateRows()
 {
     TUnk801350BC::ms_pSingleton->Unk7F01211C(1.0f);
     AInputManager2 *pInput = lbl_80135098;
@@ -150,7 +150,7 @@ void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
     lbl_801350CC += a_fDeltaTime;
     if (lbl_801350CC >= 0.5f) {
         lbl_801350CC -= 0.5f;
-        TStringManager::String16Format(m_aRows[ROW_MEMORY].m_wszBuffer, 120, TS16_LITERAL("\000M\000e\000m\000o\000r\000y\000 \000L\000e\000f\000t\000 \000(\000K\000B\000)\000:\000 \000%\000.\0003\000f\000"), fn_7F013B50() * 0.001f);
+        TStringManager::String16Format(m_aRows[ROW_MEMORY].m_wszBuffer, 120, TS16_LITERAL("\000M\000e\000m\000o\000r\000y\000 \000L\000e\000f\000t\000 \000(\000K\000B\000)\000:\000 \000%\000.\0003\000f\000"), GetSoundMemoryLeft() * 0.001f);
         m_aRows[ROW_MEMORY].m_oText.SetText(m_aRows[ROW_MEMORY].m_wszBuffer);
 
         TString16 strName;
@@ -167,7 +167,7 @@ void TUnk7F013D50::Tick(TFLOAT a_fDeltaTime)
 
         TString16 strSound("Invalid Sound");
         if (m_iSound != -1)
-            strSound = ASoundManager::ms_pSingleton->m_oData.Unk7F014E34(m_iSound);
+            strSound = ASoundManager::ms_pSingleton->m_oData.GetName(m_iSound);
         TStringManager::String16Format(m_aRows[ROW_SOUND].m_wszBuffer, 120, TS16_LITERAL("\000S\000o\000u\000n\000d\000I\000d\000:\000 \000%\000d\000 \000(\000%\000s\000)\000"), m_iSound, strSound.GetString());
         m_aRows[ROW_SOUND].m_oText.SetText(m_aRows[ROW_SOUND].m_wszBuffer);
 
@@ -212,26 +212,26 @@ void TUnk7F013D50::HandleInput(TFLOAT a_fDeltaTime)
                 m_bPlaying = TTRUE;
                 if (m_iVoice == -1) {
                     const TCHAR *szName = rData.m_pSounds->m_pSounds[m_iSound].m_szName;
-                    if (rData.Unk7F014DF0(m_iSound) == TTRUE) {
-                        m_iVoice = fn_7F0158D4(szName, lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation(), -1, -1.0f);
+                    if (rData.IsPositional(m_iSound) == TTRUE) {
+                        m_iVoice = PlaySoundAtPosition(szName, lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation(), -1, -1.0f);
                     } else {
-                        switch (rData.Unk7F014E1C(m_iSound)) {
+                        switch (rData.GetCategory(m_iSound)) {
                         case 2:
                             TUnk801350BC::ms_pSingleton->Unk7F01211C(1.0f);
-                            m_iVoice = fn_7F01597C(szName);
+                            m_iVoice = PlayMusic(szName);
                             break;
                         case 4:
-                            m_iVoice = fn_7F0159BC(szName);
+                            m_iVoice = PlaySpeech(szName);
                             break;
                         case 0:
                         case 3:
-                            m_iVoice = fn_7F015934(szName, -1);
+                            m_iVoice = PlaySound(szName, -1);
                             break;
                         }
                     }
                 }
             } else if (m_iVoice != -1) {
-                fn_7F015B04(m_iVoice, 0.0f);
+                StopSound(m_iVoice, 0.0f);
                 m_iVoice = -1;
                 m_bPlaying = TFALSE;
             }
@@ -253,7 +253,7 @@ void TUnk7F013D50::LoadBank(ASoundBank *a_pBank)
 {
     a_pBank->LoadSounds(TNULL);
     do {
-        a_pBank->Unk7F020064();
+        a_pBank->UpdateLoad();
     } while (a_pBank->m_iUnk00 == 1);
 }
 

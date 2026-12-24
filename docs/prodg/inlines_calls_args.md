@@ -1287,7 +1287,7 @@ those two changes; fn_7F0CA0B8 with the first.
 ## The arguments of one call are loaded in the other order (`li r4,0; li r3,11`): the called function's return type is wrong
 
 A call that returns a value sets r3, and that extra set changes which argument
-the scheduler loads first. `fn_7F015A64(11, 0, 1.0f, 0.25f)` declared `void` in
+the scheduler loads first. `PlaySoundEx(11, 0, 1.0f, 0.25f)` declared `void` in
 the .cpp gave `li r3` before `li r4`; with its real type (`TINT`) the function
 matches (ACountdownState, after 39 inlines and every argument type had failed).
 So include the header with the real declaration instead of writing one in the

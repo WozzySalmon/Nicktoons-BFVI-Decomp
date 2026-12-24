@@ -9,6 +9,10 @@ labels, and the mangled names in symbols.txt and attempts.tsv. File names made
 from the same address (game/Unk7F00A754, Unk7F00A754.cpp) stay. The class is
 only checked. FILE holds one pair a line; # starts a comment.
 
+An fn_7F0158A8 is renamed in the code only: its __asm__ labels, symbols.txt and
+the log keep the address, and tools/unlabel.py --apply then puts the mangled
+name there. The declaration needs its __asm__ label for that.
+
 Refuses an OLD that isn't in the source or has no address, and a NEW that would
 make one symbol out of two. Says when the class already has a NEW with other
 arguments. Not checked: a derived class that would then hide or override a
@@ -57,8 +61,14 @@ def main():
 
     word = re.compile(r"(?<![A-Za-z0-9_/])(" + "|".join(map(re.escape, pairs)) + r")(?=__|(?![A-Za-z0-9_]))(?!\.(?:cpp|h|md|o)\b)")
     changed, count = {}, Counter()
+
+    def keeps(m):
+        """An fn_ in a label or in the symbols: tools/unlabel.py's work."""
+        return m[1].startswith("fn_") and (f in MANGLED or m.string[:m.start()].endswith('__asm__("'))
+
     for f, t in texts.items():
-        new, n = word.subn(lambda m: pairs[m[1]], t)
+        n = sum(not keeps(m) for m in word.finditer(t))
+        new = word.sub(lambda m: m[0] if keeps(m) else pairs[m[1]], t)
         if n:
             changed[f] = new
             count["symbols" if f == MANGLED[0] else "files"] += n if f == MANGLED[0] else 1

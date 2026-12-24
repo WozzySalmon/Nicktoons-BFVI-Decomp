@@ -705,9 +705,9 @@ void TUnk7F086C1C::StartEvent(Event *a_pEvent)
     }
     // It goes on with the next one.
     case ACTION_PlayVO: {
-        TUnk7F014BB4 *pSounds = fn_7F016020();
-        TINT iSound = pSounds->Unk7F0156F0(strArgument);
-        pSounds->Unk7F014E1C(iSound);
+        TUnk7F014BB4 *pSounds = GetSoundData();
+        TINT iSound = pSounds->FindSound(strArgument);
+        pSounds->GetCategory(iSound);
         ASimpleVOManager::ms_pSingleton->Play(iSound);
         break;
     }

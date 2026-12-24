@@ -56,7 +56,7 @@ ASoundBreakpointComponent::~ASoundBreakpointComponent()
         TINT iNumSounds = m_oSounds.Size();
         for (TINT i = 0; i < iNumSounds; i++) {
             if (m_oSounds.m_aItems[i].m_iVoice != -1)
-                fn_7F015B04(m_oSounds.m_aItems[i].m_iVoice, 0.0f);
+                StopSound(m_oSounds.m_aItems[i].m_iVoice, 0.0f);
         }
     }
     ATRBResourceFactory::ms_pSingleton->DestroyResource(m_pResource);
@@ -74,7 +74,7 @@ void ASoundBreakpointComponent::FindTable()
                 for (TINT j = 0; j < m_pTable->m_iNumEntries; j++)
                     for (TINT k = 0; k < m_pTable->m_pEntries[j].m_iNumBreakpoints; k++) {
                         Breakpoint *pBreakpoint = &m_pTable->m_pEntries[j].m_pBreakpoints[k];
-                        pBreakpoint->m_iSound = fn_7F0158A8(pBreakpoint->m_szName);
+                        pBreakpoint->m_iSound = FindSound(pBreakpoint->m_szName);
                     }
             }
             break;
@@ -87,7 +87,7 @@ void ASoundBreakpointComponent::LoadSounds()
     if (m_pTable) {
         for (TINT i = 0; i < m_pTable->m_iNumEntries; i++)
             for (TINT j = 0; j < m_pTable->m_pEntries[i].m_iNumBreakpoints; j++)
-                fn_7F0160E0(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound);
+                IsSoundLoaded(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound);
     }
 }
 
@@ -124,12 +124,12 @@ void ASoundBreakpointComponent::Update()
                         if (m_pTable->m_pEntries[i].m_pBreakpoints[j].m_bSurface)
                             iSurface = m_iSurface;
                         TBOOL bTrack = TFALSE;
-                        if (fn_7F0160B4(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound) ||
+                        if (IsSoundLooping(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound) ||
                             m_pTable->m_pEntries[i].m_pBreakpoints[j].m_bFollows == TTRUE ||
                             m_pTable->m_pEntries[i].m_pBreakpoints[j].m_bStops == TTRUE)
                             bTrack = TTRUE;
                         if (bTrack != TTRUE || (m_oSounds.Size() < m_oSounds.GetMaxSize() && CheckSound(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound))) {
-                            TINT iVoice = fn_7F0159FC(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound, oMatrix.GetTranslation(), iSurface, -1.0f);
+                            TINT iVoice = PlaySoundAtPosition(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound, oMatrix.GetTranslation(), iSurface, -1.0f);
                             if (bTrack == TTRUE)
                                 m_oSounds.PushBack(Sound(j, i, iVoice));
                         }
@@ -147,9 +147,9 @@ void ASoundBreakpointComponent::Update()
                         if (GetSound(m_oSounds, k).m_iEntry == i && GetSound(m_oSounds, k).m_iBreakpoint == j) {
                             UpdateTrackingSounds(i, j, k);
                             TINT iVoice = GetSound(m_oSounds, k).m_iVoice;
-                            if (iVoice != -1 && (fn_7F0160B4(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound) == TTRUE ||
+                            if (iVoice != -1 && (IsSoundLooping(m_pTable->m_pEntries[i].m_pBreakpoints[j].m_iSound) == TTRUE ||
                                                  m_pTable->m_pEntries[i].m_pBreakpoints[j].m_bStops == TTRUE)) {
-                                fn_7F015B04(iVoice, 0.0f);
+                                StopSound(iVoice, 0.0f);
                                 m_oSounds.Erase(m_oSounds.GetIterator(k));
                                 bErased = TTRUE;
                             }
@@ -169,7 +169,7 @@ void ASoundBreakpointComponent::Update()
         TINT iNumSounds = m_oSounds.Size();
         for (TINT i = 0; i < iNumSounds; i++) {
             TINT iVoice = GetSound(m_oSounds, i).m_iVoice;
-            if (!fn_7F015D58(iVoice) && !fn_7F015DA8(iVoice)) {
+            if (!IsSoundUsed(iVoice) && !IsStreamSoundActive(iVoice)) {
                 bErased = TTRUE;
                 m_oSounds.Erase(m_oSounds.GetIterator(i));
                 break;
@@ -195,7 +195,7 @@ void ASoundBreakpointComponent::UpdateTrackingSounds(TINT a_iEntry, TINT a_iBrea
         m_pModel->Unk7F02688C(oMatrix);
         TVector4 vPosition = TVector4::VEC_ZERO;
         oMatrix.GetTranslation(vPosition);
-        fn_7F015E28(iVoice, vPosition, 0.0f);
+        SetSoundPosition(iVoice, vPosition, 0.0f);
     }
 }
 
@@ -205,7 +205,7 @@ TBOOL ASoundBreakpointComponent::CheckSound(TINT a_iSound)
     for (TINT i = 0; i < iNumSounds; i++) {
         TINT iVoice = m_oSounds.m_aItems[i].m_iVoice;
         if (iVoice != -1) {
-            TINT iSound = fn_7F015F04(iVoice);
+            TINT iSound = GetPlayingSound(iVoice);
             if (iSound != -1 && iSound == a_iSound)
                 return TFALSE;
         }

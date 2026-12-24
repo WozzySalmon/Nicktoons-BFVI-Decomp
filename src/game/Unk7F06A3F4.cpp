@@ -84,7 +84,7 @@ void TUnk7F06A4D8::ChoosePrevious()
         if (!m_aEntries.At(m_aVisible.At(m_iChosen)).m_bEnabled)
             ChoosePrevious();
         else
-            fn_7F015A34(7, -1);
+            PlaySound(7, -1);
         Layout();
     }
 }
@@ -111,7 +111,7 @@ void TUnk7F06A4D8::ChooseNext(TBOOL a_bSound)
         if (!m_aEntries.At(m_aVisible.At(m_iChosen)).m_bEnabled)
             ChooseNext(TTRUE);
         else if (a_bSound == TTRUE)
-            fn_7F015A34(7, -1);
+            PlaySound(7, -1);
         Layout();
     }
 }

@@ -204,13 +204,13 @@ void TUnk7F0601D8::UpdateInput(TFLOAT a_fDeltaTime)
     } else if (m_oInput.IsJustDown(1) && *m_pbCanPlay) {
         Level *pLevel = GetSelected();
         AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(pLevel->m_szLevel));
-        fn_7F015A34(3, -1);
+        PlaySound(3, -1);
     }
 }
 
 void TUnk7F0601D8::PlayMoveSound()
 {
-    fn_7F015A34(2, -1);
+    PlaySound(2, -1);
 }
 
 TUnk7F0601D8::Level *TUnk7F0601D8::GetSelected()

@@ -42,7 +42,7 @@ ASimpleVOManager::~ASimpleVOManager()
 {
 }
 
-void ASimpleVOManager::Unk7F013064()
+void ASimpleVOManager::Update()
 {
     Update(0.0f);
 }
@@ -61,20 +61,20 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_LOADING:
         if (iState == 0) {
-            m_iChannel = fn_7F1B649C(fn_7F016018(), m_iStream);
-            TUnk7F014BB4 *pData = fn_7F016020();
+            m_iChannel = fn_7F1B649C(GetSpeechChannel(), m_iStream);
+            TUnk7F014BB4 *pData = GetSoundData();
             fn_7F1AF628(m_iChannel, pData->GetBank(3).m_pSounds[pData->GetSound(m_iSound).m_pSamples[0]].m_iFrequency);
             fn_7F1B0208(m_iChannel, 0xFF);
             fn_7F1AFADC(m_iChannel, 0x80);
             m_iState = STATE_PLAYING;
-            Unk7F0132E4();
+            StopSubtitle();
             if (!lbl_80135248->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
                 m_pUnk18 = ASubtitleManager::ms_pSingleton->Start(m_szText, Unk7F0A8174(0), -1.0f, 0);
         }
         break;
     case STATE_PLAYING:
         if (!IsPlaying() && !IsPaused()) {
-            Unk7F0132E4();
+            StopSubtitle();
             m_iState = STATE_READY;
         }
         if (m_pUnk18)
@@ -89,7 +89,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         if (iState == 0) {
             fn_7F1B68D8(m_iStream);
             m_iState = STATE_READY;
-            Unk7F0132E4();
+            StopSubtitle();
         }
         break;
     case STATE_CLOSING:
@@ -97,7 +97,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             fn_7F1B6208(m_iStream);
             m_iStream = 0;
             m_iState = STATE_CLOSED;
-            Unk7F0132E4();
+            StopSubtitle();
         }
         break;
     case STATE_READY:
@@ -110,7 +110,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
     UpdateVolume();
 }
 
-void ASimpleVOManager::Unk7F0132E4()
+void ASimpleVOManager::StopSubtitle()
 {
     if (m_pUnk18) {
         ASubtitleManager::ms_pSingleton->Stop(m_pUnk18);
@@ -201,8 +201,8 @@ void ASimpleVOManager::UpdateVolume()
 void ASimpleVOManager::Play(TINT a_iSound)
 {
     m_iSound = a_iSound;
-    TUnk7F014BB4 *pData = fn_7F016020();
-    ms_pSingleton->PlayStream(pData->Unk7F01564C(a_iSound), pData->Unk7F014E34(a_iSound));
+    TUnk7F014BB4 *pData = GetSoundData();
+    ms_pSingleton->PlayStream(pData->GetFirstSample(a_iSound), pData->GetName(a_iSound));
 }
 
 // Stand-ins for functions the original linker removed. Their strings and

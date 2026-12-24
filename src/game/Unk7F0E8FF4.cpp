@@ -692,7 +692,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
         m_pRightShoulder->SetVisible(TFALSE);
         oMatrix = m_pRightShoulder->GetTransform();
         oMatrix.GetTranslation(vPosition);
-        fn_7F0159FC(0x34B, vPosition, -1, -1.0f);
+        PlaySoundAtPosition(0x34B, vPosition, -1, -1.0f);
         if (m_oBreakFX.IsFinished()) {
             TMatrix44 oTransform = m_pRightShoulder->GetTransform();
             m_oBreakFX.TriggerEffect(oTransform);
@@ -702,7 +702,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
         m_pLeftShoulder->SetVisible(TFALSE);
         oMatrix = m_pLeftShoulder->GetTransform();
         oMatrix.GetTranslation(vPosition);
-        fn_7F0159FC(0x34B, vPosition, -1, -1.0f);
+        PlaySoundAtPosition(0x34B, vPosition, -1, -1.0f);
         if (m_oBreakFX.IsFinished()) {
             TMatrix44 oTransform = m_pLeftShoulder->GetTransform();
             m_oBreakFX.TriggerEffect(oTransform);
@@ -710,7 +710,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
     } else if (m_iPartHits == m_aiBreakHits[2]) {
         m_iNumBreaks = 3;
         m_pCarapace->SetVisible(TFALSE);
-        fn_7F0159FC(0x34B, vPosition, -1, -1.0f);
+        PlaySoundAtPosition(0x34B, vPosition, -1, -1.0f);
         if (m_oBreakFX.IsFinished()) {
             TMatrix44 oTransform = m_pCarapace->GetTransform();
             m_oBreakFX.TriggerEffect(oTransform);
@@ -719,7 +719,7 @@ void AGreatCarapace::OnPartHit(ABaseEntity *a_pCatapult, TINT a_iPart)
     m_pCarapace->StartShaking();
     m_pLeftShoulder->StartShaking();
     m_pRightShoulder->StartShaking();
-    fn_7F0159FC(0x348, vPosition, -1, -1.0f);
+    PlaySoundAtPosition(0x348, vPosition, -1, -1.0f);
     TObject *pPlayer = ((APropCatapult *)a_pCatapult)->m_pUser;
     if (pPlayer)
         m_iPlayer = TUnk8013558C::ms_pSingleton->Unk7F10EB48(pPlayer);

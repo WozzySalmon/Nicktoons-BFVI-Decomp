@@ -4909,7 +4909,7 @@ Front__Ct7T2DList1Z12ASoundStream	game/Unk7F014BB4	7F01B848	deepseek-v4.1-flash	
 End__Ct7T2DList1Z12ASoundStream	game/Unk7F014BB4	7F01B8A0	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds7 landed 8ae4540
 End__Ct7T2DList1Z15ASoundVoicePart	game/Unk7F014BB4	7F01B904	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds7 landed 8ae4540
 End__Ct7T2DList1Z11ASoundVoice	game/Unk7F014BB4	7F01B91C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds7 landed 8ae4540
-Unk7F020064__12TUnk7F01F6B4	game/Unk7F014BB4	7F020064	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds7 landed 8ae4540
+UpdateLoad__12TUnk7F01F6B4	game/Unk7F014BB4	7F020064	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds7 landed 8ae4540
 Unk7F020934__12TUnk7F01F6B4	game/Unk7F014BB4	7F020934	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds7 landed 8ae4540
 fn_7F02688C	game/Unk7F024474	7F02688C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F024474_ds7 landed 8ae4540
 fn_7F027C74	game/Unk7F024474	7F027C74	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F024474_ds7 landed 8ae4540
@@ -5698,7 +5698,7 @@ fn_7F01B890	game/Unk7F014BB4	7F01B890	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F01B8F4	game/Unk7F014BB4	7F01B8F4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds9
 fn_7F01B90C	game/Unk7F014BB4	7F01B90C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F014BB4_ds9
 LoadSounds__14ASoundBankFilePCc	game/Unk7F020990	7F020A08	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F020990_ds9 landed b066888
-Unk7F020064__14ASoundBankFile	game/Unk7F020990	7F020BD8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F020990_ds9 landed b066888
+UpdateLoad__14ASoundBankFile	game/Unk7F020990	7F020BD8	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F020990_ds9 landed b066888
 LoadSounds__16ASoundBankStreamPCc	game/Unk7F020990	7F020D88	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F020990_ds9 landed b066888
 fn_7F021D0C	game/Unk7F021144	7F021D0C	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds9 rejected report got worse
 fn_7F021D90	game/Unk7F021144	7F021D90	deepseek-v4.1-flash	2026-12-21	rejected	job:game_Unk7F021144_ds9 rejected report got worse
@@ -6203,7 +6203,7 @@ fn_7F011AFC	game/Unk7F011A28	7F011AFC	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F01308C	game/Unk7F011A28	7F01308C	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
 fn_7F0143B0	game/Unk7F011A28	7F0143B0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
 fn_7F0140A4	game/Unk7F011A28	7F0140A4	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F011A28_ds10
-Unk7F014E34__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E34	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
+GetName__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E34	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
 Begin__t8T2Vector2Zii12	game/Unk7F014BB4	7F015818	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
 End__t8T2Vector2Zii12	game/Unk7F014BB4	7F01582C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
 IsEmpty__Ct7T2DList1Z12ASoundStream	game/Unk7F014BB4	7F01B788	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds10 landed ffb84fe
@@ -6612,8 +6612,8 @@ fn_7F0101C4	game/Unk7F00A754	7F0101C4	deepseek-v4.1-flash	2026-12-21	nochange	jo
 fn_7F00ABFC	game/Unk7F00A754	7F00ABFC	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
 fn_7F00AE00	game/Unk7F00A754	7F00AE00	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
 fn_7F00C9C0	game/Unk7F00A754	7F00C9C0	deepseek-v4.1-flash	2026-12-21	nochange	job:game_Unk7F00A754_ds11
-Unk7F014E1C__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E1C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
-Unk7F01564C__12TUnk7F014BB4i	game/Unk7F014BB4	7F01564C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
+GetCategory__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E1C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
+GetFirstSample__12TUnk7F014BB4i	game/Unk7F014BB4	7F01564C	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
 IsEmpty__Ct7T2DList1Z17ASoundVoiceBuffer	game/Unk7F014BB4	7F01B834	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
 IsEmpty__Ct7T2DList1Z14ASoundCallback	game/Unk7F014BB4	7F01BA28	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
 IsEmpty__Ct7T2DList1Z15ASoundVoicePart	game/Unk7F014BB4	7F01BAD4	deepseek-v4.1-flash	2026-12-21	matched	job:game_Unk7F014BB4_ds11 landed 703fc27
@@ -8625,20 +8625,20 @@ fn_7F18EEA0	game/Unk7F18EDFC	7F18EEA0	claude	2026-12-22	parked	7 insns: 1.0f is 
 fn_7F18F8C0	game/Unk7F18EDFC	7F18F8C0	claude	2026-12-22	parked	14 insns, all in the first loop: a_vHalfSize1[i] is loaded right after the first store in the original; permuter got 10 with a row pointer for one read; tried load positions, const/non-const, parameter types
 __12TUnk7F014BB4	game/Unk7F014BB4	7F014BB4	claude	2026-12-22	matched	sound files
 _._12TUnk7F014BB4	game/Unk7F014BB4	7F014C08	claude	2026-12-22	matched	sound files
-Unk7F014CAC__12TUnk7F014BB4	game/Unk7F014BB4	7F014CAC	claude	2026-12-22	matched	sound files
-Unk7F014D5C__12TUnk7F014BB4	game/Unk7F014BB4	7F014D5C	claude	2026-12-22	matched	sound files
-Unk7F014DC4__12TUnk7F014BB4i	game/Unk7F014BB4	7F014DC4	claude	2026-12-22	matched	sound files
-Unk7F014DF0__12TUnk7F014BB4i	game/Unk7F014BB4	7F014DF0	claude	2026-12-22	matched	sound files
-Unk7F014E48__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E48	claude	2026-12-22	matched	sound files
-Unk7F014F0C__9ASoundDefiUiRt8T2Vector2Zii12ii	game/Unk7F014BB4	7F014F0C	claude	2026-12-22	matched	sound files
-Unk7F0150A8__9ASoundDefi	game/Unk7F014BB4	7F0150A8	claude	2026-12-22	matched	sound files
-Unk7F015148__12TUnk7F014BB4P10ASoundBank	game/Unk7F014BB4	7F015148	claude	2026-12-22	matched	sound files
+Load__12TUnk7F014BB4	game/Unk7F014BB4	7F014CAC	claude	2026-12-22	matched	sound files
+LoadLevels__12TUnk7F014BB4	game/Unk7F014BB4	7F014D5C	claude	2026-12-22	matched	sound files
+IsLooping__12TUnk7F014BB4i	game/Unk7F014BB4	7F014DC4	claude	2026-12-22	matched	sound files
+IsPositional__12TUnk7F014BB4i	game/Unk7F014BB4	7F014DF0	claude	2026-12-22	matched	sound files
+GetLength__12TUnk7F014BB4i	game/Unk7F014BB4	7F014E48	claude	2026-12-22	matched	sound files
+GetNextSample__9ASoundDefiUiRt8T2Vector2Zii12ii	game/Unk7F014BB4	7F014F0C	claude	2026-12-22	matched	sound files
+FindSample__9ASoundDefi	game/Unk7F014BB4	7F0150A8	claude	2026-12-22	matched	sound files
+ScaleFrequencies__12TUnk7F014BB4P10ASoundBank	game/Unk7F014BB4	7F015148	claude	2026-12-22	matched	sound files
 GetRandomSampleWeighted__9ASoundDefiii	game/Unk7F014BB4	7F015294	claude	2026-12-22	matched	sound files
-Unk7F015578__12TUnk7F014BB4	game/Unk7F014BB4	7F015578	claude	2026-12-22	matched	sound files
-Unk7F015668__12TUnk7F014BB4i	game/Unk7F014BB4	7F015668	claude	2026-12-22	matched	sound files
-Unk7F0156F0__12TUnk7F014BB4PCc	game/Unk7F014BB4	7F0156F0	claude	2026-12-22	matched	sound files
+CreateBanks__12TUnk7F014BB4	game/Unk7F014BB4	7F015578	claude	2026-12-22	matched	sound files
+IsLoaded__12TUnk7F014BB4i	game/Unk7F014BB4	7F015668	claude	2026-12-22	matched	sound files
+FindSound__12TUnk7F014BB4PCc	game/Unk7F014BB4	7F0156F0	claude	2026-12-22	matched	sound files
 MakeStringToIDHashTable__12TUnk7F014BB4	game/Unk7F014BB4	7F015744	claude	2026-12-22	matched	sound files
-Unk7F0157DC__12TUnk7F014BB4PvT1i	game/Unk7F014BB4	7F0157DC	claude	2026-12-22	matched	sound files
+CompareNames__12TUnk7F014BB4PvT1i	game/Unk7F014BB4	7F0157DC	claude	2026-12-22	matched	sound files
 IsEmpty__Ct8T2Vector2Zii12	game/Unk7F014BB4	7F015808	claude	2026-12-22	matched	sound files
 Clear__t8T2Vector2Zii12	game/Unk7F014BB4	7F015848	claude	2026-12-22	matched	sound files
 fn_7F0158A8	game/Unk7F0158A8	7F0158A8	claude	2026-12-22	matched	sound files
@@ -8678,32 +8678,32 @@ fn_7F0160E0	game/Unk7F0158A8	7F0160E0	claude	2026-12-22	matched	sound files
 __13ASoundManager	game/Unk7F01610C	7F01610C	claude	2026-12-22	matched	sound files
 _._13ASoundManager	game/Unk7F01610C	7F016568	claude	2026-12-22	matched	sound files
 Reset__13ASoundManager	game/Unk7F01610C	7F016730	claude	2026-12-22	matched	sound files
-Unk7F016814__13ASoundManager	game/Unk7F01610C	7F016814	claude	2026-12-22	matched	sound files
+LoadData__13ASoundManager	game/Unk7F01610C	7F016814	claude	2026-12-22	matched	sound files
 OnCreate__13ASoundManager	game/Unk7F01610C	7F016854	claude	2026-12-22	matched	sound files
 OnSystemPause__13ASoundManagerPvN21	game/Unk7F01610C	7F0168A0	claude	2026-12-22	matched	sound files
-Unk7F016DFC__13ASoundManageri	game/Unk7F01610C	7F016DFC	claude	2026-12-22	matched	sound files
+GetCueSound__13ASoundManageri	game/Unk7F01610C	7F016DFC	claude	2026-12-22	matched	sound files
 PlayCue__13ASoundManagerii	game/Unk7F01610C	7F016E40	claude	2026-12-22	matched	sound files
-Unk7F016E84__13ASoundManageriG11TSoundExtra	game/Unk7F01610C	7F016E84	claude	2026-12-22	matched	sound files
-Unk7F016EE8__13ASoundManageriiG11TSoundExtraff	game/Unk7F01610C	7F016EE8	claude	2026-12-22	matched	sound files
+PlayCue__13ASoundManageriG11TSoundExtra	game/Unk7F01610C	7F016E84	claude	2026-12-22	matched	sound files
+PlayCueEx__13ASoundManageriiG11TSoundExtraff	game/Unk7F01610C	7F016EE8	claude	2026-12-22	matched	sound files
 PlayCueAtPosition__13ASoundManageriRC8TVector4fi	game/Unk7F01610C	7F017134	claude	2026-12-22	matched	sound files
 StopCueAsync__13ASoundManagerif	game/Unk7F01610C	7F01728C	claude	2026-12-22	matched	sound files
 StopAllCues__13ASoundManager	game/Unk7F01610C	7F0173E4	claude	2026-12-22	matched	sound files
-Unk7F01742C__13ASoundManagerP11ASoundVoice	game/Unk7F01610C	7F01742C	claude	2026-12-22	matched	sound files
-Unk7F0176F8__13ASoundManagerP11ASoundVoiceRCifP15ASoundVoicePart	game/Unk7F01610C	7F0176F8	claude	2026-12-22	matched	sound files
+StopVoice__13ASoundManagerP11ASoundVoice	game/Unk7F01610C	7F01742C	claude	2026-12-22	matched	sound files
+UpdateChannelVolume__13ASoundManagerP11ASoundVoiceRCifP15ASoundVoicePart	game/Unk7F01610C	7F0176F8	claude	2026-12-22	matched	sound files
 SetCategoryVolume__13ASoundManageriff	game/Unk7F01610C	7F0177F0	claude	2026-12-22	matched	sound files
 GetCategoryVolume__13ASoundManageri	game/Unk7F01610C	7F0178C8	claude	2026-12-22	matched	sound files
 SetCuePosition__13ASoundManageriRC8TVector4f	game/Unk7F01610C	7F0179AC	claude	2026-12-22	matched	sound files
-Unk7F017B04__13ASoundManagerP11ASoundVoiceRC8TVector3P15ASoundVoicePart	game/Unk7F01610C	7F017B04	claude	2026-12-22	matched	sound files
+UpdateChannelPosition__13ASoundManagerP11ASoundVoiceRC8TVector3P15ASoundVoicePart	game/Unk7F01610C	7F017B04	claude	2026-12-22	matched	sound files
 PauseCue__13ASoundManagerii	game/Unk7F01610C	7F017B3C	claude	2026-12-22	matched	sound files
-Unk7F017EB4__13ASoundManagerii	game/Unk7F01610C	7F017EB4	claude	2026-12-22	matched	sound files
+PauseCategory__13ASoundManagerii	game/Unk7F01610C	7F017EB4	claude	2026-12-22	matched	sound files
 PauseAllCues__13ASoundManageri	game/Unk7F01610C	7F017F6C	claude	2026-12-22	matched	sound files
-Unk7F018124__13ASoundManageri	game/Unk7F01610C	7F018124	claude	2026-12-22	matched	sound files
+IsCuePaused__13ASoundManageri	game/Unk7F01610C	7F018124	claude	2026-12-22	matched	sound files
 IsCuePlaying__13ASoundManageri	game/Unk7F01610C	7F018188	claude	2026-12-22	matched	sound files
 fn_7F01830C	game/Unk7F01610C	7F01830C	claude	2026-12-22	matched	sound files
 AddEventToCue__13ASoundManagerP11ASoundVoiceP13ASoundCommand	game/Unk7F01610C	7F01878C	claude	2026-12-22	matched	sound files
-Unk7F018F48__13ASoundManager	game/Unk7F01610C	7F018F48	claude	2026-12-22	matched	sound files
+StealChannel__13ASoundManager	game/Unk7F01610C	7F018F48	claude	2026-12-22	matched	sound files
 EventHandler_StopAudio__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0198E0	claude	2026-12-22	matched	sound files
-Unk7F019908__13ASoundManagerP11ASoundVoiceP15ASoundVoicePart	game/Unk7F01610C	7F019908	claude	2026-12-22	matched	sound files
+StopVoicePart__13ASoundManagerP11ASoundVoiceP15ASoundVoicePart	game/Unk7F01610C	7F019908	claude	2026-12-22	matched	sound files
 EventHandler_UpdateChannelVolume__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F0199B8	claude	2026-12-22	matched	sound files
 EventHandler_UpdateChannelFrequency__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019A00	claude	2026-12-22	matched	sound files
 EventHandler_UpdatePosition__13ASoundManagerP13ASoundCommand	game/Unk7F01610C	7F019A3C	claude	2026-12-22	matched	sound files
@@ -8711,25 +8711,25 @@ fn_7F019A78	game/Unk7F01610C	7F019A78	claude	2026-12-22	matched	sound files
 fn_7F019B48	game/Unk7F01610C	7F019B48	claude	2026-12-22	matched	sound files
 fn_7F019CC4	game/Unk7F01610C	7F019CC4	claude	2026-12-22	matched	sound files
 Initialise__13ASoundManager	game/Unk7F01610C	7F019D40	claude	2026-12-22	matched	sound files
-Unk7F019E24__13ASoundManageri	game/Unk7F01610C	7F019E24	claude	2026-12-22	matched	sound files
-Unk7F019E74__13ASoundManager	game/Unk7F01610C	7F019E74	claude	2026-12-22	matched	sound files
+SetSpeakerMode__13ASoundManageri	game/Unk7F01610C	7F019E24	claude	2026-12-22	matched	sound files
+ShutdownFMOD__13ASoundManager	game/Unk7F01610C	7F019E74	claude	2026-12-22	matched	sound files
 _._13ASoundCommand	game/Unk7F01610C	7F019EEC	claude	2026-12-22	matched	sound files
 __11ASoundVoice	game/Unk7F01610C	7F019F14	claude	2026-12-22	matched	sound files
 _._11ASoundVoice	game/Unk7F01610C	7F01A018	claude	2026-12-22	matched	sound files
 Reset__11ASoundVoice	game/Unk7F01610C	7F01A084	claude	2026-12-22	matched	sound files
 CancelCueEvents__13ASoundManagerP11ASoundVoicei	game/Unk7F01610C	7F01A3E8	claude	2026-12-22	matched	sound files
-Unk7F01A4E4__13ASoundManagerP11ASoundVoiceif	game/Unk7F01610C	7F01A4E4	claude	2026-12-22	matched	sound files
-Unk7F01A5A0__13ASoundManagerP11ASoundVoicef	game/Unk7F01610C	7F01A5A0	claude	2026-12-22	matched	sound files
-Unk7F01AFA0__13ASoundManageri	game/Unk7F01610C	7F01AFA0	claude	2026-12-22	matched	sound files
-Unk7F01B024__13ASoundManageri	game/Unk7F01610C	7F01B024	claude	2026-12-22	matched	sound files
-Unk7F01B0A8__13ASoundManageriii	game/Unk7F01610C	7F01B0A8	claude	2026-12-22	matched	sound files
-Unk7F01B220__13ASoundManageri	game/Unk7F01610C	7F01B220	claude	2026-12-22	matched	sound files
-Unk7F01B2E8__13ASoundManager	game/Unk7F01610C	7F01B2E8	claude	2026-12-22	matched	sound files
-Unk7F01B38C__13ASoundManageri	game/Unk7F01610C	7F01B38C	claude	2026-12-22	matched	sound files
-Unk7F01B3C4__13ASoundManager	game/Unk7F01610C	7F01B3C4	claude	2026-12-22	matched	sound files
-Unk7F01B3E8__13ASoundManageri	game/Unk7F01610C	7F01B3E8	claude	2026-12-22	matched	sound files
-Unk7F01B4A4__13ASoundManagerii	game/Unk7F01610C	7F01B4A4	claude	2026-12-22	matched	sound files
-Unk7F01B4C8__13ASoundManager	game/Unk7F01610C	7F01B4C8	claude	2026-12-22	matched	sound files
+SetCommandValues__13ASoundManagerP11ASoundVoiceif	game/Unk7F01610C	7F01A4E4	claude	2026-12-22	matched	sound files
+DelayCommands__13ASoundManagerP11ASoundVoicef	game/Unk7F01610C	7F01A5A0	claude	2026-12-22	matched	sound files
+PlayMusic__13ASoundManageri	game/Unk7F01610C	7F01AFA0	claude	2026-12-22	matched	sound files
+PlaySpeech__13ASoundManageri	game/Unk7F01610C	7F01B024	claude	2026-12-22	matched	sound files
+PlayMusicFrom__13ASoundManageriii	game/Unk7F01610C	7F01B0A8	claude	2026-12-22	matched	sound files
+GetStreamCueSample__13ASoundManageri	game/Unk7F01610C	7F01B220	claude	2026-12-22	matched	sound files
+GetTime__13ASoundManager	game/Unk7F01610C	7F01B2E8	claude	2026-12-22	matched	sound files
+StartLevelLoad__13ASoundManageri	game/Unk7F01610C	7F01B38C	claude	2026-12-22	matched	sound files
+UnloadLevel__13ASoundManager	game/Unk7F01610C	7F01B3C4	claude	2026-12-22	matched	sound files
+UnloadLevel__13ASoundManageri	game/Unk7F01610C	7F01B3E8	claude	2026-12-22	matched	sound files
+SetReverb__13ASoundManagerii	game/Unk7F01610C	7F01B4A4	claude	2026-12-22	matched	sound files
+UpdateLevelLoad__13ASoundManager	game/Unk7F01610C	7F01B4C8	claude	2026-12-22	matched	sound files
 fn_7F01B6A0	game/Unk7F01610C	7F01B6A0	claude	2026-12-22	matched	sound files
 Unk7F05EC1C__t7T2DList1Z11ASoundVoice	game/Unk7F01610C	7F01B6AC	claude	2026-12-22	matched	sound files
 Begin__Ct7T2DList1Z17ASoundVoiceBuffer	game/Unk7F01610C	7F01B6CC	claude	2026-12-22	matched	sound files
@@ -8816,7 +8816,7 @@ OnUpdate__13ASoundManagerf	game/Unk7F01610C	7F0168C8	claude	2026-12-22	matched	s
 PlayCueEx__13ASoundManagerififiiii	game/Unk7F01610C	7F016F1C	claude	2026-12-22	matched	sound manager
 PlayCueAtPositionEx__13ASoundManageriRC8TVector4fiffi	game/Unk7F01610C	7F017170	claude	2026-12-22	matched	sound manager
 SetCueVolume__13ASoundManageriff	game/Unk7F01610C	7F01753C	claude	2026-12-22	matched	sound manager
-Unk7F0178E8__13ASoundManagerP11ASoundVoicefP15ASoundVoicePart	game/Unk7F01610C	7F0178E8	claude	2026-12-22	matched	sound manager
+UpdateChannelFrequency__13ASoundManagerP11ASoundVoicefP15ASoundVoicePart	game/Unk7F01610C	7F0178E8	claude	2026-12-22	matched	sound manager
 CreateSoundEvent__13ASoundManagerifP11ASoundVoiceRCiP15ASoundVoicePartii	game/Unk7F01610C	7F0184CC	claude	2026-12-22	matched	sound manager
 CreateSoundEvent__13ASoundManagerifP11ASoundVoiceRCifP15ASoundVoicePartii	game/Unk7F01610C	7F0185A8	claude	2026-12-22	matched	sound manager
 CreateSoundEvent__13ASoundManagerifP11ASoundVoiceRCiRC8TVector3P15ASoundVoicePartii	game/Unk7F01610C	7F018694	claude	2026-12-22	matched	sound manager
@@ -8828,14 +8828,14 @@ fn_7F019BA4	game/Unk7F01610C	7F019BA4	claude	2026-12-22	matched	sound manager
 __13ASoundCommand	game/Unk7F01610C	7F019EB0	claude	2026-12-22	matched	sound manager
 IsStreamCueActive__13ASoundManageri	game/Unk7F01610C	7F01A298	claude	2026-12-22	matched	sound manager
 CreatePlaySoundEvent__13ASoundManagerP11ASoundVoiceiiiUlfi	game/Unk7F01610C	7F01A654	claude	2026-12-22	matched	sound manager
-Unk7F01ABD8__13ASoundManagerP11ASoundVoiceiiiiUlfi	game/Unk7F01610C	7F01ABD8	claude	2026-12-22	matched	sound manager
+QueueSample__13ASoundManagerP11ASoundVoiceiiiiUlfi	game/Unk7F01610C	7F01ABD8	claude	2026-12-22	matched	sound manager
 GetStreamCueTime__13ASoundManageri	game/Unk7F01610C	7F01B12C	claude	2026-12-22	matched	sound manager
-Unk7F01B350__13ASoundManagerP9ASoundDefP15ASoundVoicePart	game/Unk7F01610C	7F01B350	claude	2026-12-22	matched	sound manager
+GetSampleFrequency__13ASoundManagerP9ASoundDefP15ASoundVoicePart	game/Unk7F01610C	7F01B350	claude	2026-12-22	matched	sound manager
 __12TUnk7F01C5A0	game/Unk7F01C5A0	7F01C5A0	claude	2026-12-22	matched	reverb presets
 _._12TUnk7F01C5A0	game/Unk7F01C5A0	7F01C5F8	claude	2026-12-22	matched	reverb presets
-Unk7F01C68C__12TUnk7F01C5A0ii	game/Unk7F01C5A0	7F01C68C	claude	2026-12-22	matched	reverb presets
-Unk7F01C6B8__12TUnk7F01C5A0	game/Unk7F01C6B8	7F01C6B8	claude	2026-12-22	matched	reverb presets
-Unk7F01F470__12TUnk7F01C5A0ii	game/Unk7F01C6B8	7F01F470	claude	2026-12-22	matched	reverb presets
+SetReverb__12TUnk7F01C5A0ii	game/Unk7F01C5A0	7F01C68C	claude	2026-12-22	matched	reverb presets
+AddPresets__12TUnk7F01C5A0	game/Unk7F01C6B8	7F01C6B8	claude	2026-12-22	matched	reverb presets
+ApplyPreset__12TUnk7F01C5A0ii	game/Unk7F01C6B8	7F01F470	claude	2026-12-22	matched	reverb presets
 _._12TUnk7F01C094	game/Unk7F01C094	7F01C094	claude	2026-12-22	matched	sound list
 RemoveTexts__12TUnk7F01C094	game/Unk7F01C094	7F01C44C	claude	2026-12-22	matched	sound list
 Size__Ct15T2DynamicVector1ZQ212TUnk7F01C0945Entry	game/Unk7F01C094	7F01C528	claude	2026-12-22	matched	sound list
@@ -10971,7 +10971,7 @@ Size__Ct7T2DList1Z13ASoundCommand	game/Unk7F004000	7F005108	claude	2026-12-23	ma
 IsEmpty__Ct7T2DList1Z13ASoundCommand	game/Unk7F004000	7F005128	claude	2026-12-23	matched	written from the disassembly
 Begin__Ct7T2DList1Z13ASoundCommand	game/Unk7F004000	7F00513C	claude	2026-12-23	matched	written from the disassembly
 fn_7F00514C	game/Unk7F004000	7F00514C	claude	2026-12-23	matched	written from the disassembly
-Unk7F01B6A0__13ASoundManager	game/Unk7F01610C	7F01B6A0	claude	2026-12-23	matched	written from the disassembly
+DisableFileAccess__13ASoundManager	game/Unk7F01610C	7F01B6A0	claude	2026-12-23	matched	written from the disassembly
 Unk7F051124__12TUnk7F05023Cf	game/Unk7F050228	7F051124	claude	2026-12-23	matched	written from the disassembly
 Unk7F087DE8__12TUnk7F086C1Cf	game/Unk7F087AD0	7F087DE8	claude	2026-12-23	matched	written from the disassembly
 __20AGameStateController	game/AGameStateController	7F045B74	claude	2026-12-23	matched	written from the disassembly

@@ -9,84 +9,84 @@
 #include "game/TUnk7F0A7C60.h"
 
 
-TINT fn_7F0158A8(const TCHAR *a_szName)
+TINT FindSound(const TCHAR *a_szName)
 {
-    return ASoundManager::GetSingleton()->m_oData.Unk7F0156F0(a_szName);
+    return ASoundManager::GetSingleton()->m_oData.FindSound(a_szName);
 }
 
-TINT fn_7F0158D4(const TCHAR *a_szName, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq)
-{
-    ASoundManager *pManager = ASoundManager::GetSingleton();
-    return pManager->PlayCueAtPosition(pManager->m_oData.Unk7F0156F0(a_szName), a_rcPosition, a_fDistanceSq, a_iTrack);
-}
-
-TINT fn_7F015934(const TCHAR *a_szName, TINT a_iTrack)
+TINT PlaySoundAtPosition(const TCHAR *a_szName, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq)
 {
     ASoundManager *pManager = ASoundManager::GetSingleton();
-    return pManager->PlayCue(pManager->m_oData.Unk7F0156F0(a_szName), a_iTrack);
+    return pManager->PlayCueAtPosition(pManager->m_oData.FindSound(a_szName), a_rcPosition, a_fDistanceSq, a_iTrack);
 }
 
-TINT fn_7F01597C(const TCHAR *a_szName)
+TINT PlaySound(const TCHAR *a_szName, TINT a_iTrack)
 {
     ASoundManager *pManager = ASoundManager::GetSingleton();
-    return pManager->Unk7F01AFA0(pManager->m_oData.Unk7F0156F0(a_szName));
+    return pManager->PlayCue(pManager->m_oData.FindSound(a_szName), a_iTrack);
 }
 
-TINT fn_7F0159BC(const TCHAR *a_szName)
+TINT PlayMusic(const TCHAR *a_szName)
 {
     ASoundManager *pManager = ASoundManager::GetSingleton();
-    return pManager->Unk7F01B024(pManager->m_oData.Unk7F0156F0(a_szName));
+    return pManager->PlayMusic(pManager->m_oData.FindSound(a_szName));
 }
 
-TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq)
+TINT PlaySpeech(const TCHAR *a_szName)
+{
+    ASoundManager *pManager = ASoundManager::GetSingleton();
+    return pManager->PlaySpeech(pManager->m_oData.FindSound(a_szName));
+}
+
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq)
 {
     return ASoundManager::GetSingleton()->PlayCueAtPosition(a_iSound, a_rcPosition, a_fDistanceSq, a_iTrack);
 }
 
-TINT fn_7F015A34(TINT a_iSound, TINT a_iTrack)
+TINT PlaySound(TINT a_iSound, TINT a_iTrack)
 {
     return ASoundManager::GetSingleton()->PlayCue(a_iSound, a_iTrack);
 }
 
-TINT fn_7F015A64(TINT a_iSound, TINT a_i0, TFLOAT a_fVolume, TFLOAT a_fDelay)
+TINT PlaySoundEx(TINT a_iSound, TINT a_i0, TFLOAT a_fVolume, TFLOAT a_fDelay)
 {
     return ASoundManager::GetSingleton()->PlayCueEx(a_iSound, a_fVolume, a_i0, a_fDelay, -1, -2, -1, -1);
 }
 
-TINT fn_7F015AA4(TINT a_iSound)
+TINT PlayMusic(TINT a_iSound)
 {
-    return ASoundManager::GetSingleton()->Unk7F01AFA0(a_iSound);
+    return ASoundManager::GetSingleton()->PlayMusic(a_iSound);
 }
 
-TINT fn_7F015ACC(TINT a_iSound, TINT a_i1, TINT a_i2)
+TINT PlayMusicFrom(TINT a_iSound, TINT a_i1, TINT a_i2)
 {
-    return ASoundManager::GetSingleton()->Unk7F01B0A8(a_iSound, a_i1, a_i2);
+    return ASoundManager::GetSingleton()->PlayMusicFrom(a_iSound, a_i1, a_i2);
 }
 
-void fn_7F015B04(TINT a_iVoice, TFLOAT a_fTime)
+void StopSound(TINT a_iVoice, TFLOAT a_fTime)
 {
     ASoundManager::GetSingleton()->StopCue(a_iVoice, a_fTime);
 }
 
-void fn_7F015B2C(TINT a_iGroup, TINT a_bPause)
+void PauseSoundCategory(TINT a_iGroup, TINT a_bPause)
 {
-    ASoundManager::GetSingleton()->Unk7F017EB4(a_iGroup, a_bPause);
+    ASoundManager::GetSingleton()->PauseCategory(a_iGroup, a_bPause);
 }
 
-void fn_7F015B5C(TINT a_iUnk)
+void SetMasterVolume(TINT a_iUnk)
 {
-    ASoundManager::GetSingleton()->Unk7F01AF7C(a_iUnk);
+    ASoundManager::GetSingleton()->SetMasterVolume(a_iUnk);
 }
 
 // The volumes of the options menu: the music's...
-void fn_7F015B84(TFLOAT a_fVolume)
+void SetMusicVolume(TFLOAT a_fVolume)
 {
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8128(a_fVolume);
     ASoundManager::GetSingleton()->SetCategoryVolume(2, a_fVolume, 0.0f);
 }
 
 // ...the effects'...
-void fn_7F015BD8(TFLOAT a_fVolume)
+void SetEffectsVolume(TFLOAT a_fVolume)
 {
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8118(a_fVolume);
     ASoundManager::GetSingleton()->SetCategoryVolume(3, a_fVolume, 0.0f);
@@ -94,7 +94,7 @@ void fn_7F015BD8(TFLOAT a_fVolume)
 }
 
 // ...and the speech's.
-void fn_7F015C48(TFLOAT a_fVolume)
+void SetSpeechVolume(TFLOAT a_fVolume)
 {
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8120(a_fVolume);
     ASoundManager::GetSingleton()->SetCategoryVolume(4, a_fVolume, 0.0f);
@@ -108,113 +108,113 @@ void TSTRIPPED fn_7F0158A8_Stripped(TINT a_iVoice)
     ASoundManager::GetSingleton()->StopCue(a_iVoice, 0.0f);
 }
 
-TBOOL fn_7F015CA8(TINT a_iLevel)
+TBOOL StartLevelSoundLoad(TINT a_iLevel)
 {
-    return ASoundManager::GetSingleton()->Unk7F01B38C(a_iLevel);
+    return ASoundManager::GetSingleton()->StartLevelLoad(a_iLevel);
 }
 
-TBOOL fn_7F015CD0(TINT a_iLevel)
+TBOOL UnloadLevelSounds(TINT a_iLevel)
 {
-    return ASoundManager::GetSingleton()->Unk7F01B3E8(a_iLevel);
+    return ASoundManager::GetSingleton()->UnloadLevel(a_iLevel);
 }
 
-TBOOL fn_7F015CF8()
+TBOOL UnloadLevelSounds()
 {
-    return ASoundManager::GetSingleton()->Unk7F01B3C4();
+    return ASoundManager::GetSingleton()->UnloadLevel();
 }
 
-void fn_7F015D1C(TINT a_iUnk1, TINT a_iUnk2)
+void SetSoundReverb(TINT a_iUnk1, TINT a_iUnk2)
 {
-    ASoundManager::GetSingleton()->Unk7F01B4A4(a_iUnk1, a_iUnk2);
+    ASoundManager::GetSingleton()->SetReverb(a_iUnk1, a_iUnk2);
 }
 
-TINT fn_7F015D4C()
+TINT GetSoundReverb()
 {
     return ASoundManager::GetSingleton()->m_oReverb.m_iUnk10;
 }
 
-TINT fn_7F015D58(TINT a_iVoice)
+TINT IsSoundUsed(TINT a_iVoice)
 {
     return ASoundManager::GetSingleton()->IsCueUsed(a_iVoice);
 }
 
-TBOOL fn_7F015D80(TINT a_iVoice)
+TBOOL IsSoundPaused(TINT a_iVoice)
 {
-    return ASoundManager::GetSingleton()->Unk7F018124(a_iVoice);
+    return ASoundManager::GetSingleton()->IsCuePaused(a_iVoice);
 }
 
-TBOOL fn_7F015DA8(TINT a_iVoice)
+TBOOL IsStreamSoundActive(TINT a_iVoice)
 {
     return ASoundManager::GetSingleton()->IsStreamCueActive(a_iVoice);
 }
 
-void fn_7F015DD0(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime)
+void SetSoundVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime)
 {
     ASoundManager::GetSingleton()->Unk7F01751C(a_iVoice, a_fVolume, a_fTime);
 }
 
-void fn_7F015DF8(TINT a_iVoice, TINT a_bPause)
+void PauseSound(TINT a_iVoice, TINT a_bPause)
 {
     ASoundManager::GetSingleton()->PauseCue(a_iVoice, a_bPause);
 }
 
-void fn_7F015E28(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime)
+void SetSoundPosition(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime)
 {
     ASoundManager::GetSingleton()->Unk7F01798C(a_iVoice, a_rcPosition, a_fTime);
 }
 
-TFLOAT fn_7F015E58(TINT a_iGroup)
+TFLOAT GetSoundCategoryVolume(TINT a_iGroup)
 {
     return ASoundManager::GetSingleton()->GetCategoryVolume(a_iGroup);
 }
 
-TFLOAT fn_7F015E80()
+TFLOAT GetMusicVolume()
 {
     return ASoundManager::GetSingleton()->GetCategoryVolume(2);
 }
 
-TFLOAT fn_7F015EA8()
+TFLOAT GetEffectsVolume()
 {
     ASoundManager::GetSingleton()->GetCategoryVolume(3);
     return ASoundManager::GetSingleton()->GetCategoryVolume(0);
 }
 
-TFLOAT fn_7F015EDC()
+TFLOAT GetSpeechVolume()
 {
     return ASoundManager::GetSingleton()->GetCategoryVolume(4);
 }
 
-TINT fn_7F015F04(TINT a_iVoice)
+TINT GetPlayingSound(TINT a_iVoice)
 {
-    return ASoundManager::GetSingleton()->Unk7F016DFC(a_iVoice);
+    return ASoundManager::GetSingleton()->GetCueSound(a_iVoice);
 }
 
-TINT fn_7F015F2C(TINT a_iVoice)
+TINT GetStreamSoundTime(TINT a_iVoice)
 {
     return ASoundManager::GetSingleton()->GetStreamCueTime(a_iVoice);
 }
 
-TINT fn_7F015F54(TINT a_iVoice)
+TINT GetStreamSoundSample(TINT a_iVoice)
 {
-    return ASoundManager::GetSingleton()->Unk7F01B220(a_iVoice);
+    return ASoundManager::GetSingleton()->GetStreamCueSample(a_iVoice);
 }
 
 // Mono (0) or stereo (1).
-void fn_7F015F7C(TINT a_iMode)
+void SetSpeakerMode(TINT a_iMode)
 {
     ASoundManager *pManager = ASoundManager::GetSingleton();
     switch (a_iMode) {
     case 0:
-        pManager->Unk7F019E24(2);
+        pManager->SetSpeakerMode(2);
         break;
     case 1:
-        pManager->Unk7F019E24(4);
+        pManager->SetSpeakerMode(4);
         break;
     }
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A8130(a_iMode);
 }
 
-TINT fn_7F015FEC()
+TINT GetSpeakerMode()
 {
     TINT iMode = ASoundManager::GetSingleton()->m_iSpeakerMode;
     if (iMode == 2)
@@ -224,42 +224,42 @@ TINT fn_7F015FEC()
     return 2;
 }
 
-TINT fn_7F016018()
+TINT GetSpeechChannel()
 {
     return 0x11;
 }
 
-TUnk7F014BB4 *fn_7F016020()
+TUnk7F014BB4 *GetSoundData()
 {
     return &ASoundManager::GetSingleton()->m_oData;
 }
 
-void fn_7F01602C()
+void ResetSound()
 {
     ASoundManager::GetSingleton()->Reset();
 }
 
-void fn_7F016050()
+void StopAllSounds()
 {
     ASoundManager::GetSingleton()->StopAllCues();
 }
 
-TBOOL fn_7F016074()
+TBOOL IsLevelSoundLoading()
 {
     return (TUINT)(ASoundManager::GetSingleton()->m_iLoadState - 1) <= 1;
 }
 
-void fn_7F016090()
+void UpdateLevelSoundLoad()
 {
-    ASoundManager::GetSingleton()->Unk7F01B4C8();
+    ASoundManager::GetSingleton()->UpdateLevelLoad();
 }
 
-TBOOL fn_7F0160B4(TINT a_iSound)
+TBOOL IsSoundLooping(TINT a_iSound)
 {
-    return ASoundManager::GetSingleton()->m_oData.Unk7F014DC4(a_iSound);
+    return ASoundManager::GetSingleton()->m_oData.IsLooping(a_iSound);
 }
 
-TBOOL fn_7F0160E0(TINT a_iSound)
+TBOOL IsSoundLoaded(TINT a_iSound)
 {
-    return ASoundManager::GetSingleton()->m_oData.Unk7F015668(a_iSound);
+    return ASoundManager::GetSingleton()->m_oData.IsLoaded(a_iSound);
 }

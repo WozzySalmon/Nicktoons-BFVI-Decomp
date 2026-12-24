@@ -16,13 +16,13 @@
 extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 
-void fn_7F015B84(TFLOAT a_fValue) __asm__("fn_7F015B84");
+void SetMusicVolume(TFLOAT a_fValue) __asm__("SetMusicVolume__Ff");
 
-void fn_7F015BD8(TFLOAT a_fValue) __asm__("fn_7F015BD8");
+void SetEffectsVolume(TFLOAT a_fValue) __asm__("SetEffectsVolume__Ff");
 
-void fn_7F015C48(TFLOAT a_fValue) __asm__("fn_7F015C48");
+void SetSpeechVolume(TFLOAT a_fValue) __asm__("SetSpeechVolume__Ff");
 
-void fn_7F015F7C(TINT a_iValue) __asm__("fn_7F015F7C");
+void SetSpeakerMode(TINT a_iValue) __asm__("SetSpeakerMode__Fi");
 
 TINT fn_800194E8() __asm__("fn_800194E8");
 
@@ -128,14 +128,14 @@ void TUnk7F0A7F4C::Unk7F0A7F4C()
 
 void TUnk7F0A7F4C::Unk7F0A7FC4()
 {
-    fn_7F015BD8(m_fUnk0);
-    fn_7F015C48(m_fUnk4);
-    fn_7F015B84(m_fUnk8);
+    SetEffectsVolume(m_fUnk0);
+    SetSpeechVolume(m_fUnk4);
+    SetMusicVolume(m_fUnk8);
     if (fn_800194E8() == 0)
         m_uiUnkC = 0;
     else
         m_uiUnkC = 1;
-    fn_7F015F7C(Unk7F0A816C());
+    SetSpeakerMode(Unk7F0A816C());
     TBOOL bHasManager = AVibrationManager::ms_pSingleton != TNULL;
     if (bHasManager) {
         AVibrationManager::ms_pSingleton->SetEnabled(m_uiUnkD == 1);

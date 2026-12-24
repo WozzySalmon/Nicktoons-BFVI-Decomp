@@ -138,7 +138,7 @@ void AApplication::Exit(TBOOL a_bToMenu)
     fn_8002583C();
     fn_800247D8();
     if (IsCreated(ASoundManager::GetSingleton()))
-        ASoundManager::GetSingleton()->Unk7F01B6A0();
+        ASoundManager::GetSingleton()->DisableFileAccess();
     TINT iResult = fn_80022160();
     switch (iResult) {
     case -1:
@@ -236,7 +236,7 @@ TBOOL AApplication::OnDestroy()
         if (TRenderInterface::ms_pSingleton != TNULL)
             TRenderInterface::ms_pSingleton->FlushDyingResources();
         delete lbl_801352EC;
-        fn_7F015CD0(0);
+        UnloadLevelSounds(0);
         delete lbl_8013558C;
         TUnk801350BC::ms_pSingleton->Unk7F0128C0();
         delete ASimpleVOManager::ms_pSingleton;
@@ -347,8 +347,8 @@ void AApplication::SetPaused(TBOOL a_bPaused)
     Unk7F18C6E4(iFlags);
     TUnk801350BC::ms_pSingleton->Unk7F0121C8(a_bPaused, 1.0f, 0);
     ASimpleVOManager::ms_pSingleton->SetPaused(a_bPaused);
-    fn_7F015B2C(4, a_bPaused);
-    fn_7F015B2C(3, a_bPaused);
+    PauseSoundCategory(4, a_bPaused);
+    PauseSoundCategory(3, a_bPaused);
 }
 
 void AApplication::Unk7F004D64() {}

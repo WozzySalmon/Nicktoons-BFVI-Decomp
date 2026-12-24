@@ -299,5 +299,5 @@ void TUnk7F061548::UpdateLook()
 
 void TUnk7F061548::PlayMoveSound()
 {
-    fn_7F015A34(2, -1);
+    PlaySound(2, -1);
 }

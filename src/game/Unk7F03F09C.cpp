@@ -190,7 +190,7 @@ void AInGameState::OnRemoval()
     lbl_801350EC->Enable(TFALSE, TTRUE);
     TUnk801350BC::ms_pSingleton->Unk7F0128C0();
     ASimpleVOManager::ms_pSingleton->Stop();
-    fn_7F015CF8();
+    UnloadLevelSounds();
     delete AGndMotorManager::ms_pSingleton;
     TParticleSystem::s_pSingleton->StopAllParticles();
     AEnemyManager::ms_pSingleton->DestroyPools();

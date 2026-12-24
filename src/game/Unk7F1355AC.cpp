@@ -8,7 +8,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TCollision.h"
 
-TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0159FC");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TDEFINE_CLASS(APropFXSurface, AInvisibleEntity, 0x10000, 16);
 T2DList<APropFXSurface::Visitor> APropFXSurface::ms_oFreeVisitors;
@@ -83,7 +83,7 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                     GetEffectMatrix(a_pCaller, oMatrix);
                     m_aSlots[i].m_aEffects[EFFECT_Enter].TriggerEffect(oMatrix);
                     if (m_iSoundID != -1)
-                        fn_7F0159FC(m_iSoundID, oMatrix.GetTranslation(), -1, -1.0f);
+                        PlaySoundAtPosition(m_iSoundID, oMatrix.GetTranslation(), -1, -1.0f);
                 }
                 Visitor *pVisitor = ms_oFreeVisitors.PopBack();
                 pVisitor->m_pEntity = a_pCaller;

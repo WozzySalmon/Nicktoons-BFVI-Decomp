@@ -87,7 +87,7 @@ TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
 TINT ASoundManager::ms_iPauseCount = 0;
 const TCHAR *g_szSoundFileSystem = "local";
 const TCHAR *g_szSoundPath = "Data/Sound/";
-// Set for good by ASoundManager::Unk7F01B6A0: FMOD's file functions then fail.
+// Set for good by ASoundManager::DisableFileAccess: FMOD's file functions then fail.
 TBOOL g_bSoundFilesOff = TFALSE;
 
 inline ASoundManager::CommandHandlers::CommandHandlers()
@@ -104,13 +104,13 @@ static inline void ToFMODVector(TVector3 &a_rOut, const TVector4 &a_rcVec)
 }
 
 // A name for FMOD's error, without the ones that don't matter.
-const TCHAR *fn_7F01830C(TINT a_iError) __asm__("fn_7F01830C");
+const TCHAR *GetFMODErrorName(TINT a_iError) ;
 
 static inline void CheckFMODError()
 {
     TINT iError = fn_7F1AE030();
     if (iError != 0 && iError != 14)
-        fn_7F01830C(iError);
+        GetFMODErrorName(iError);
 }
 
 ASoundManager::ASoundManager()
@@ -141,7 +141,7 @@ ASoundManager::~ASoundManager()
     for (TINT i = 0; i < 16; i++)
         m_aGroups[i].m_oVoices.Unk7F05EC1C();
     ASoundBank::DestroyAll();
-    Unk7F019E74();
+    ShutdownFMOD();
 }
 
 TBOOL ASoundManager::Reset()
@@ -158,9 +158,9 @@ TBOOL ASoundManager::Reset()
     return TTRUE;
 }
 
-TBOOL ASoundManager::Unk7F016814()
+TBOOL ASoundManager::LoadData()
 {
-    TBOOL bResult = m_oData.Unk7F014CAC();
+    TBOOL bResult = m_oData.Load();
     TUINT uiCurrent;
     TUINT uiMax;
     fn_7F1AAAE0(&uiCurrent, &uiMax);
@@ -191,7 +191,7 @@ static inline void CopyAxis(TVector4 &a_rDst, const TVector4 &a_rAxis)
 TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (ms_iPauseCount == 0) {
-        TFLOAT fTime = Unk7F01B2E8();
+        TFLOAT fTime = GetTime();
         ASoundVoiceBuffer *pBuffer;
         while (!m_oCommandVoices.IsEmpty() && (pBuffer = m_oCommandVoices.Front())->m_pCommands->Front()->m_fEndTime <= fTime) {
             while (TTRUE) {
@@ -263,7 +263,7 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedOne()
     return 1.0f;
 }
 
-TINT ASoundManager::Unk7F016DFC(TINT a_iVoice)
+TINT ASoundManager::GetCueSound(TINT a_iVoice)
 {
     TINT iSound = -1;
     if (a_iVoice != -1) {
@@ -279,12 +279,12 @@ TINT ASoundManager::PlayCue(TINT a_iSound, TINT a_iTrack)
     return PlayCueEx(a_iSound, 1.0f, 0, 0.0f, -1, -2, -1, a_iTrack);
 }
 
-TINT ASoundManager::Unk7F016E84(TINT a_iSound, TSoundExtra a_oExtra)
+TINT ASoundManager::PlayCue(TINT a_iSound, TSoundExtra a_oExtra)
 {
-    return Unk7F016EE8(a_iSound, 0, a_oExtra, 1.0f, 0.0f);
+    return PlayCueEx(a_iSound, 0, a_oExtra, 1.0f, 0.0f);
 }
 
-TINT ASoundManager::Unk7F016EE8(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay)
+TINT ASoundManager::PlayCueEx(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay)
 {
     return PlayCueEx(a_iSound, a_fVolume, a_i0, a_fDelay, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3, -1);
 }
@@ -303,12 +303,12 @@ TINT ASoundManager::PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT
             pVoice->m_iUnkA4 = a_i1;
             pVoice->m_iUnkA8 = a_i2;
             pVoice->m_iUnkAC = a_i3;
-            pVoice->m_fUnk14 = Unk7F01B2E8();
+            pVoice->m_fUnk14 = GetTime();
             m_aGroups[pSound->m_iGroup].m_oVoices.PushBack(pVoice);
             TUINT32 uiFlags = pSound->m_uiFlags;
             if (a_i0 == 1) {
                 uiFlags |= 1;
-                pVoice->m_fUnk1C = Unk7F01B2E8();
+                pVoice->m_fUnk1C = GetTime();
             }
             if (a_fVolume > 1.0f)
                 a_fVolume = 1.0f;
@@ -387,7 +387,7 @@ void ASoundManager::StopCueAsync(TINT a_iVoice, TFLOAT a_fTime)
             return;
         }
     } else if (a_fTime == 0.0f) {
-        Unk7F01742C(pVoice);
+        StopVoice(pVoice);
         return;
     }
     // Without a step to the next part: the original never leaves this loop.
@@ -410,10 +410,10 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedZero2()
 void ASoundManager::StopAllCues()
 {
     for (TINT i = 0; i < 128; i++)
-        Unk7F01742C(GetVoice(i));
+        StopVoice(GetVoice(i));
 }
 
-void ASoundManager::Unk7F01742C(ASoundVoice *a_pVoice)
+void ASoundManager::StopVoice(ASoundVoice *a_pVoice)
 {
     ASoundDef *pSound = a_pVoice->m_pSound;
     if (a_pVoice->m_fUnk14 <= 0.0f)
@@ -452,18 +452,18 @@ void ASoundManager::SetCueVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime
         if (pPart->m_iChannel != -1) {
             if (a_fTime == 0.0f) {
                 TUINT uiSample = pPart->m_iSample;
-                Unk7F0176F8(pVoice, uiSample, fVolume, pPart);
+                UpdateChannelVolume(pVoice, uiSample, fVolume, pPart);
             } else
                 CreateSoundEvent(3, a_fTime, pVoice, pPart->m_iSample, fVolume, pPart, 0, -1);
         } else {
             pPart->m_fVolume = fVolume;
         }
         if (pSound->m_uiFlags & 0x10)
-            Unk7F01A4E4(pVoice, 1, fVolume);
+            SetCommandValues(pVoice, 1, fVolume);
     }
 }
 
-void ASoundManager::Unk7F0176F8(ASoundVoice *a_pVoice, const TINT &a_rcSample, TFLOAT a_fVolume, ASoundVoicePart *a_pPart)
+void ASoundManager::UpdateChannelVolume(ASoundVoice *a_pVoice, const TINT &a_rcSample, TFLOAT a_fVolume, ASoundVoicePart *a_pPart)
 {
     if (a_pVoice->m_pSound == TNULL)
         return;
@@ -553,11 +553,11 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedToFloat(TINT a_iValue)
     return (TFLOAT)a_iValue;
 }
 
-void ASoundManager::Unk7F0178E8(ASoundVoice *a_pVoice, TFLOAT a_fPitch, ASoundVoicePart *a_pPart)
+void ASoundManager::UpdateChannelFrequency(ASoundVoice *a_pVoice, TFLOAT a_fPitch, ASoundVoicePart *a_pPart)
 {
     if (a_pVoice->m_pSound == TNULL)
         return;
-    a_pPart->m_iFrequency = (TFLOAT)Unk7F01B350(a_pVoice->m_pSound, a_pPart) * a_fPitch * a_pVoice->m_fPitch;
+    a_pPart->m_iFrequency = (TFLOAT)GetSampleFrequency(a_pVoice->m_pSound, a_pPart) * a_fPitch * a_pVoice->m_fPitch;
     fn_7F1AF71C(a_pPart->m_iChannel);
     fn_7F1AF628(a_pPart->m_iChannel, a_pPart->m_iFrequency);
 }
@@ -595,14 +595,14 @@ void ASoundManager::SetCuePosition(TINT a_iVoice, const TVector4 &a_rcPosition, 
         if (pPart->m_iChannel != -1) {
             TVector3 vPosition(a_rcPosition.x, a_rcPosition.y, -a_rcPosition.z);
             if (a_fTime == 0.0f)
-                Unk7F017B04(pVoice, vPosition, pPart);
+                UpdateChannelPosition(pVoice, vPosition, pPart);
             else
                 CreateSoundEvent(6, a_fTime, pVoice, pPart->m_iSample, vPosition, pPart, 0, -1);
         }
     }
 }
 
-void ASoundManager::Unk7F017B04(ASoundVoice *a_pVoice, const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart)
+void ASoundManager::UpdateChannelPosition(ASoundVoice *a_pVoice, const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart)
 {
     if (a_pVoice->m_pSound == TNULL)
         return;
@@ -648,7 +648,7 @@ void ASoundManager::PauseCue(TINT a_iVoice, TINT a_bPause)
 {
     if (a_iVoice == -1)
         return;
-    if (a_bPause == Unk7F018124(a_iVoice))
+    if (a_bPause == IsCuePaused(a_iVoice))
         return;
     ASoundVoice *pVoice = GetVoice(a_iVoice);
     if (pVoice->m_fUnk14 <= 0.0f)
@@ -657,7 +657,7 @@ void ASoundManager::PauseCue(TINT a_iVoice, TINT a_bPause)
     if (a_bPause == TTRUE) {
         if (pVoice->m_fUnk1C >= 0.0f)
             return;
-        pVoice->m_fUnk1C = Unk7F01B2E8();
+        pVoice->m_fUnk1C = GetTime();
         if (pVoice->m_oUnk54.IsLinked() == TTRUE)
             pVoice->m_oUnk54.Remove();
         for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
@@ -675,10 +675,10 @@ void ASoundManager::PauseCue(TINT a_iVoice, TINT a_bPause)
         if (pVoice->m_fUnk1C <= 0.0f)
             return;
         ASoundVoiceBuffer *pBuffer = &pVoice->m_oUnk54;
-        TFLOAT fPaused = Unk7F01B2E8() - pVoice->m_fUnk1C;
+        TFLOAT fPaused = GetTime() - pVoice->m_fUnk1C;
         pVoice->m_fUnk1C = -1.0f;
         pVoice->m_fUnk14 += fPaused;
-        Unk7F01A5A0(pVoice, fPaused);
+        DelayCommands(pVoice, fPaused);
         if (!pBuffer->IsLinked() && !pBuffer->m_pCommands->IsEmpty())
             m_oCommandVoices.Push(pBuffer);
         for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
@@ -689,7 +689,7 @@ void ASoundManager::PauseCue(TINT a_iVoice, TINT a_bPause)
     }
 }
 
-void ASoundManager::Unk7F017EB4(TINT a_iGroup, TINT a_bPause)
+void ASoundManager::PauseCategory(TINT a_iGroup, TINT a_bPause)
 {
     if (a_iGroup != -1) {
         T2DList<ASoundVoice> *pVoices = &m_aGroups[a_iGroup].m_oVoices;
@@ -724,12 +724,12 @@ void ASoundManager::PauseAllCues(TINT a_bPause)
                     }
                 }
             }
-            Unk7F01B2E8();
+            GetTime();
         }
     }
 }
 
-TBOOL ASoundManager::Unk7F018124(TINT a_iVoice)
+TBOOL ASoundManager::IsCuePaused(TINT a_iVoice)
 {
     TINT iResult = 0;
     if (a_iVoice != -1) {
@@ -782,7 +782,7 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedZero11()
     return 0.0f;
 }
 
-const TCHAR *fn_7F01830C(TINT a_iError)
+const TCHAR *GetFMODErrorName(TINT a_iError)
 {
     switch (a_iError) {
     case 0:
@@ -841,7 +841,7 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
         pCommand->m_iSample = a_rcSample;
         pCommand->m_pPart = a_pPart;
         pCommand->m_iUnk10 = a_iUnk1;
-        pCommand->m_fEndTime = Unk7F01B2E8() + a_fTime;
+        pCommand->m_fEndTime = GetTime() + a_fTime;
         pCommand->m_iUnk2C = a_iUnk2;
         AddEventToCue(a_pVoice, pCommand);
     }
@@ -860,7 +860,7 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
         pCommand->m_pPart = a_pPart;
         pCommand->m_iUnk10 = a_iUnk1;
         pCommand->m_vValue.x = a_fValue;
-        pCommand->m_fEndTime = Unk7F01B2E8() + a_fTime;
+        pCommand->m_fEndTime = GetTime() + a_fTime;
         pCommand->m_iUnk2C = a_iUnk2;
         AddEventToCue(a_pVoice, pCommand);
     }
@@ -881,7 +881,7 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
         pCommand->m_vValue.x = a_rcValue.x;
         pCommand->m_vValue.y = a_rcValue.y;
         pCommand->m_vValue.z = a_rcValue.z;
-        pCommand->m_fEndTime = Unk7F01B2E8() + a_fTime;
+        pCommand->m_fEndTime = GetTime() + a_fTime;
         pCommand->m_iUnk2C = a_iUnk2;
         AddEventToCue(a_pVoice, pCommand);
     }
@@ -944,7 +944,7 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
                     pPart->m_iChannel = fn_7F1B64C4(-1, iStream, TNULL, TTRUE);
                 }
                 if (pPart->m_iChannel == -1)
-                    pPart->m_iChannel = fn_7F1B64C4(Unk7F018F48(), iStream, TNULL, TTRUE);
+                    pPart->m_iChannel = fn_7F1B64C4(StealChannel(), iStream, TNULL, TTRUE);
             } else {
                 pPart->m_iChannel = fn_7F1B64C4(a_iChannel, iStream, TNULL, TTRUE);
             }
@@ -1020,7 +1020,7 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
 
 // Frees a channel: stops every part of the voice whose channel has the lowest
 // priority (the whole voice when it has no parts) and returns that channel.
-TINT ASoundManager::Unk7F018F48()
+TINT ASoundManager::StealChannel()
 {
     TINT iChannel = -1;
     ASoundVoice *pBest = TNULL;
@@ -1052,7 +1052,7 @@ TINT ASoundManager::Unk7F018F48()
                 CancelCueEvents(pBest, 4);
                 CancelCueEvents(pBest, 6);
                 CancelCueEvents(pBest, 7);
-                Unk7F019908(pBest, it);
+                StopVoicePart(pBest, it);
             }
         }
     }
@@ -1098,7 +1098,7 @@ void ASoundManager::EventHandler_PlaySound(ASoundCommand *a_pCommand)
         pPart->m_iUnk10 = a_pCommand->m_iUnk10;
         TINT iBank = pSound->m_pBanks[pPart->m_iSample];
         TINT iSample = pSound->m_pSamples[pPart->m_iSample];
-        pPart->m_iFrequency = (TFLOAT)Unk7F01B350(pSound, pPart) * a_pCommand->m_vValue.y;
+        pPart->m_iFrequency = (TFLOAT)GetSampleFrequency(pSound, pPart) * a_pCommand->m_vValue.y;
         TINT iHandle = ASoundBank::Find(iBank)->GetRawHandle(iSample);
         TUINT uiMode = fn_7F1B316C(iHandle);
         CheckFMODError();
@@ -1184,7 +1184,7 @@ void ASoundManager::EventHandler_PlayStream(ASoundCommand *a_pCommand)
         pPart->m_iSample = a_pCommand->m_iSample;
         pPart->m_fVolume = a_pCommand->m_vValue.x * pVoice->m_fVolume;
         TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
-        pPart->m_iFrequency = Unk7F01B350(pSound, pPart);
+        pPart->m_iFrequency = GetSampleFrequency(pSound, pPart);
         pPart->m_iUnk10 = a_pCommand->m_iUnk10 & ~0x20;
         if (m_oStreamPool.HasFreeObjects()) {
             ASoundStream *pStream = m_oStreamPool.New<ASoundStream>();
@@ -1198,10 +1198,10 @@ void ASoundManager::EventHandler_PlayStream(ASoundCommand *a_pCommand)
 
 void ASoundManager::EventHandler_StopAudio(ASoundCommand *a_pCommand)
 {
-    Unk7F019908(a_pCommand->m_pVoice, a_pCommand->m_pPart);
+    StopVoicePart(a_pCommand->m_pVoice, a_pCommand->m_pPart);
 }
 
-void ASoundManager::Unk7F019908(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart)
+void ASoundManager::StopVoicePart(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart)
 {
     ASoundDef *pSound = a_pVoice->m_pSound;
     if (pSound == TNULL)
@@ -1221,7 +1221,7 @@ void ASoundManager::EventHandler_UpdateChannelVolume(ASoundCommand *a_pCommand)
     if (pVoice->m_pSound == TNULL)
         return;
     ASoundVoicePart *pPart = a_pCommand->m_pPart;
-    Unk7F0176F8(pVoice, pPart->GetSample(), a_pCommand->m_vValue.x, pPart);
+    UpdateChannelVolume(pVoice, pPart->GetSample(), a_pCommand->m_vValue.x, pPart);
 }
 
 void ASoundManager::EventHandler_UpdateChannelFrequency(ASoundCommand *a_pCommand)
@@ -1229,14 +1229,14 @@ void ASoundManager::EventHandler_UpdateChannelFrequency(ASoundCommand *a_pComman
     ASoundVoice *pVoice = a_pCommand->m_pVoice;
     if (pVoice->m_pSound == TNULL)
         return;
-    Unk7F0178E8(pVoice, a_pCommand->m_vValue.x, a_pCommand->m_pPart);
+    UpdateChannelFrequency(pVoice, a_pCommand->m_vValue.x, a_pCommand->m_pPart);
 }
 
 void ASoundManager::EventHandler_UpdatePosition(ASoundCommand *a_pCommand)
 {
     if (a_pCommand->m_pVoice->m_pSound == TNULL)
         return;
-    Unk7F017B04(a_pCommand->m_pVoice, a_pCommand->m_vValue, a_pCommand->m_pPart);
+    UpdateChannelPosition(a_pCommand->m_pVoice, a_pCommand->m_vValue, a_pCommand->m_pPart);
 }
 
 // FMOD's file functions, over the SDK's DVD library.
@@ -1253,13 +1253,13 @@ extern void *lbl_801357B4;
 // Reads a_iSize bytes from the file's position.
 extern "C" TINT fn_7F1AB5C8(ASoundFile *a_pFile, void *a_pBuffer, TINT a_iSize, TINT a_iPosition);
 
-void *fn_7F019A78(const TCHAR *a_szName, const TCHAR *a_szMode) __asm__("fn_7F019A78");
-TINT fn_7F019B48(void *a_pFile) __asm__("fn_7F019B48");
-TINT fn_7F019BA4(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile) __asm__("fn_7F019BA4");
-TINT fn_7F019CC4(void *a_pFile, TINT a_iOffset, TINT a_iOrigin) __asm__("fn_7F019CC4");
-TINT fn_7F019D24(void *a_pFile) __asm__("fn_7F019D24");
+void *SoundFileOpen(const TCHAR *a_szName, const TCHAR *a_szMode) ;
+TINT SoundFileClose(void *a_pFile) ;
+TINT SoundFileRead(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile) ;
+TINT SoundFileSeek(void *a_pFile, TINT a_iOffset, TINT a_iOrigin) ;
+TINT SoundFileTell(void *a_pFile) ;
 
-void *fn_7F019A78(const TCHAR *a_szName, const TCHAR *a_szMode)
+void *SoundFileOpen(const TCHAR *a_szName, const TCHAR *a_szMode)
 {
     if (g_bSoundFilesOff)
         return TNULL;
@@ -1279,7 +1279,7 @@ void *fn_7F019A78(const TCHAR *a_szName, const TCHAR *a_szMode)
     return pFile;
 }
 
-TINT fn_7F019B48(void *a_pFile)
+TINT SoundFileClose(void *a_pFile)
 {
     if (g_bSoundFilesOff)
         return 0;
@@ -1288,7 +1288,7 @@ TINT fn_7F019B48(void *a_pFile)
     return 1;
 }
 
-TINT fn_7F019BA4(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile)
+TINT SoundFileRead(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile)
 {
     ASoundFile *pFile = (ASoundFile *)a_pFile;
     if (g_bSoundFilesOff)
@@ -1325,7 +1325,7 @@ TINT fn_7F019BA4(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile)
     return iRead;
 }
 
-TINT fn_7F019CC4(void *a_pFile, TINT a_iOffset, TINT a_iOrigin)
+TINT SoundFileSeek(void *a_pFile, TINT a_iOffset, TINT a_iOrigin)
 {
     ASoundFile *pFile = (ASoundFile *)a_pFile;
     if (g_bSoundFilesOff)
@@ -1348,7 +1348,7 @@ TINT fn_7F019CC4(void *a_pFile, TINT a_iOffset, TINT a_iOrigin)
     return iPosition;
 }
 
-TINT fn_7F019D24(void *a_pFile)
+TINT SoundFileTell(void *a_pFile)
 {
     if (g_bSoundFilesOff)
         return -1;
@@ -1380,7 +1380,7 @@ TBOOL ASoundManager::Initialise()
     return bResult;
 }
 
-void ASoundManager::Unk7F019E24(TINT a_iMode)
+void ASoundManager::SetSpeakerMode(TINT a_iMode)
 {
     m_iSpeakerMode = a_iMode;
     fn_7F1ADF20(a_iMode);
@@ -1390,7 +1390,7 @@ void ASoundManager::Unk7F019E24(TINT a_iMode)
         fn_80019568(1);
 }
 
-void ASoundManager::Unk7F019E74()
+void ASoundManager::ShutdownFMOD()
 {
     fn_7F1ADBA4();
     TFree(m_pUnk7F24);
@@ -1497,7 +1497,7 @@ void ASoundManager::CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType)
     }
 }
 
-void ASoundManager::Unk7F01A4E4(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue)
+void ASoundManager::SetCommandValues(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue)
 {
     T2DList<ASoundCommand>::Iterator it, itEnd;
     it = a_pVoice->m_oUnk54.m_pCommands->Begin();
@@ -1508,7 +1508,7 @@ void ASoundManager::Unk7F01A4E4(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fV
     }
 }
 
-void ASoundManager::Unk7F01A5A0(ASoundVoice *a_pVoice, TFLOAT a_fTime)
+void ASoundManager::DelayCommands(ASoundVoice *a_pVoice, TFLOAT a_fTime)
 {
     T2DList<ASoundCommand>::Iterator it, itEnd;
     it = a_pVoice->m_oUnk54.m_pCommands->Begin();
@@ -1538,11 +1538,11 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
             if (a_pVoice->m_iUnkA8 == -1)
                 iSample = a_iStart;
             else
-                iSample = pSound->Unk7F0150A8(a_pVoice->m_iUnkA8);
+                iSample = pSound->FindSample(a_pVoice->m_iUnkA8);
         }
         ASoundVoice *pVoice = GetVoice(a_pVoice - m_oVoices.m_aVoices);
         if (pVoice->m_pSound->m_pTrackModes[a_iTrack] != -1)
-            iSample = pSound->Unk7F014F0C(a_iTrack, a_uiFlags, pVoice->m_oPlayed, a_iStart, a_iEnd);
+            iSample = pSound->GetNextSample(a_iTrack, a_uiFlags, pVoice->m_oPlayed, a_iStart, a_iEnd);
         if (iSample == -1)
             iSample = a_iStart;
         TINT iMin = iSample * 2;
@@ -1581,27 +1581,27 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
             return;
         ASoundVoice *pVoice = GetVoice(a_pVoice - m_oVoices.m_aVoices);
         if (pVoice->m_pSound->m_pTrackModes[a_iTrack] != -1) {
-            TINT iSample = pSound->Unk7F014F0C(a_iTrack, a_uiFlags, pVoice->m_oPlayed, a_iStart, a_iEnd);
+            TINT iSample = pSound->GetNextSample(a_iTrack, a_uiFlags, pVoice->m_oPlayed, a_iStart, a_iEnd);
             if (iSample == -1)
                 iSample = a_iStart;
-            Unk7F01ABD8(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+            QueueSample(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
         } else if (a_uiFlags & 0x10) {
             TINT iSample;
             if ((a_uiFlags & 0x80) && pSound->m_pTrackCounts[a_iTrack] > 1)
                 iSample = pSound->GetRandomSampleWeighted(a_iTrack, a_iStart, a_iEnd);
             else
                 iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
-            Unk7F01ABD8(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+            QueueSample(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
         } else {
             for (TINT i = a_iStart; i < a_iEnd; i++)
-                Unk7F01ABD8(a_pVoice, i, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+                QueueSample(a_pVoice, i, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
         }
     }
 }
 
 // Queues one sample. With a timed start (a_iUnk 0), it starts after the
 // previous one in the range (streamed) or the longest one in it.
-void ASoundManager::Unk7F01ABD8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd,
+void ASoundManager::QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd,
                                 TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iUnk)
 {
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
@@ -1650,32 +1650,32 @@ void ASoundManager::Unk7F01ABD8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
     CreateSoundEvent(iStream, fStart, a_pVoice, iSample, vParams, TNULL, a_uiFlags, a_iTrack);
 }
 
-void ASoundManager::Unk7F01AF7C(TINT a_iUnk)
+void ASoundManager::SetMasterVolume(TINT a_iUnk)
 {
     fn_7F1AD3CC(a_iUnk);
 }
 
-TINT ASoundManager::Unk7F01AFA0(TINT a_iSound)
+TINT ASoundManager::PlayMusic(TINT a_iSound)
 {
     if (a_iSound == -1)
         return -1;
     TSoundExtra oExtra;
     oExtra.m_i0 = 1;
     oExtra.SetUnk3(0x12);
-    return Unk7F016E84(a_iSound, oExtra);
+    return PlayCue(a_iSound, oExtra);
 }
 
-TINT ASoundManager::Unk7F01B024(TINT a_iSound)
+TINT ASoundManager::PlaySpeech(TINT a_iSound)
 {
     if (a_iSound == -1)
         return -1;
     TSoundExtra oExtra;
     oExtra.m_i0 = 1;
     oExtra.SetUnk3(0x11);
-    return Unk7F016E84(a_iSound, oExtra);
+    return PlayCue(a_iSound, oExtra);
 }
 
-TINT ASoundManager::Unk7F01B0A8(TINT a_iSound, TINT a_i1, TINT a_i2)
+TINT ASoundManager::PlayMusicFrom(TINT a_iSound, TINT a_i1, TINT a_i2)
 {
     if (a_iSound == -1)
         return -1;
@@ -1683,7 +1683,7 @@ TINT ASoundManager::Unk7F01B0A8(TINT a_iSound, TINT a_i1, TINT a_i2)
     oExtra.m_i0 = 1;
     oExtra.SetUnk1(a_i1);
     oExtra.SetUnk2(a_i2);
-    return Unk7F016E84(a_iSound, oExtra);
+    return PlayCue(a_iSound, oExtra);
 }
 
 TINT ASoundManager::GetStreamCueTime(TINT a_iVoice)
@@ -1708,7 +1708,7 @@ TINT ASoundManager::GetStreamCueTime(TINT a_iVoice)
     return iTime;
 }
 
-TINT ASoundManager::Unk7F01B220(TINT a_iVoice)
+TINT ASoundManager::GetStreamCueSample(TINT a_iVoice)
 {
     TINT iSample = -2;
     if (a_iVoice == -1)
@@ -1725,26 +1725,26 @@ TINT ASoundManager::Unk7F01B220(TINT a_iVoice)
     return iSample;
 }
 
-TFLOAT ASoundManager::Unk7F01B2E8()
+TFLOAT ASoundManager::GetTime()
 {
     m_oTimer.Update();
     m_fTime += m_oTimer.GetDelta();
     return m_fTime;
 }
 
-TFLOAT ASoundManager::Unk7F01B32C(TINT a_iSound)
+TFLOAT ASoundManager::GetSoundLength(TINT a_iSound)
 {
-    return m_oData.Unk7F014E48(a_iSound);
+    return m_oData.GetLength(a_iSound);
 }
 
-TINT ASoundManager::Unk7F01B350(ASoundDef *a_pSound, ASoundVoicePart *a_pPart)
+TINT ASoundManager::GetSampleFrequency(ASoundDef *a_pSound, ASoundVoicePart *a_pPart)
 {
     TINT iBank = a_pSound->m_pBanks[a_pPart->m_iSample];
     TINT iSample = a_pSound->m_pSamples[a_pPart->m_iSample];
     return m_oData.GetBank(iBank).m_pSounds[iSample].m_iFrequency;
 }
 
-TBOOL ASoundManager::Unk7F01B38C(TINT a_iLevel)
+TBOOL ASoundManager::StartLevelLoad(TINT a_iLevel)
 {
     m_iLevel = a_iLevel;
     if (a_iLevel == -1)
@@ -1756,12 +1756,12 @@ TBOOL ASoundManager::Unk7F01B38C(TINT a_iLevel)
     return TTRUE;
 }
 
-TBOOL ASoundManager::Unk7F01B3C4()
+TBOOL ASoundManager::UnloadLevel()
 {
-    return Unk7F01B3E8(m_iLevel);
+    return UnloadLevel(m_iLevel);
 }
 
-TBOOL ASoundManager::Unk7F01B3E8(TINT a_iLevel)
+TBOOL ASoundManager::UnloadLevel(TINT a_iLevel)
 {
     if (a_iLevel == -1)
         return TFALSE;
@@ -1776,12 +1776,12 @@ TBOOL ASoundManager::Unk7F01B3E8(TINT a_iLevel)
     return TTRUE;
 }
 
-void ASoundManager::Unk7F01B4A4(TINT a_iUnk1, TINT a_iUnk2)
+void ASoundManager::SetReverb(TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_oReverb.Unk7F01C68C(a_iUnk1, a_iUnk2);
+    m_oReverb.SetReverb(a_iUnk1, a_iUnk2);
 }
 
-void ASoundManager::Unk7F01B4C8()
+void ASoundManager::UpdateLevelLoad()
 {
     ASoundLevelDef *pLevel = &m_oData.m_pLevels->m_pLevels[m_iLoadLevel];
     ASoundBank *pBank = ASoundBank::Find(pLevel->m_pBankNames[m_iLoadBank]);
@@ -1794,7 +1794,7 @@ void ASoundManager::Unk7F01B4C8()
             pSpeech->Open(strPath.GetBuffer());
             m_iLoadState = 2;
         } else {
-            pSpeech->Unk7F013064();
+            pSpeech->Update();
             if (pSpeech->IsReady() == TTRUE) {
                 m_iLoadState = 1;
                 m_iLoadBank++;
@@ -1805,7 +1805,7 @@ void ASoundManager::Unk7F01B4C8()
             stricmp(pLevel->m_pBankNames[m_iLoadBank], "vo");
         if (m_iLoadState == 1 && pBank->LoadSounds(TNULL) == 0)
             m_iLoadState = 2;
-        pBank->Unk7F020064();
+        pBank->UpdateLoad();
         if (pBank->m_iUnk00 != 1) {
             m_iLoadState = 1;
             m_iLoadBank++;
@@ -1817,7 +1817,7 @@ void ASoundManager::Unk7F01B4C8()
     }
 }
 
-void ASoundManager::Unk7F01B6A0()
+void ASoundManager::DisableFileAccess()
 {
     g_bSoundFilesOff = TTRUE;
 }

@@ -88,7 +88,7 @@ void AAudioSettingsMenuState::OnInsertion()
     m_pModeItem = m_oUnk2C.AddChoice(pMode, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
     m_pModeItem->AddValue(pMode0, TTRUE);
     m_pModeItem->AddValue(pMode1, TTRUE);
-    TINT iMode = fn_7F015FEC();
+    TINT iMode = GetSpeakerMode();
     m_pModeItem->m_oValues.Choose(iMode);
 
     m_pSubtitlesItem = m_oUnk2C.AddChoice(pSubtitles, TTRUE, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pUnk58->m_oUnk33C);
@@ -140,8 +140,8 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
 
     TINT iMode = m_pModeItem->m_oValues.GetChosen();
-    if (fn_7F015FEC() != iMode)
-        fn_7F015F7C(iMode);
+    if (GetSpeakerMode() != iMode)
+        SetSpeakerMode(iMode);
 
     TINT iSubtitles = m_pSubtitlesItem->m_oValues.GetChosen();
     TUnk7F0A7F4C &rSettings = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420;
@@ -151,13 +151,13 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     TFLOAT fVolume1 = m_pVolumeItem1->m_oBar.GetValue();
     TFLOAT fVolume2 = m_pVolumeItem2->m_oBar.GetValue();
     TFLOAT fVolume3 = m_pVolumeItem3->m_oBar.GetValue();
-    if (fn_7F015E80() != fVolume1)
-        fn_7F015B84(fVolume1);
-    if (fn_7F015EA8() != fVolume2)
-        fn_7F015BD8(fVolume2);
-    if (fn_7F015EDC() != fVolume3) {
-        fn_7F015C48(fVolume3);
-        fn_7F015A64(5, 0, fVolume3, 0.0f);
+    if (GetMusicVolume() != fVolume1)
+        SetMusicVolume(fVolume1);
+    if (GetEffectsVolume() != fVolume2)
+        SetEffectsVolume(fVolume2);
+    if (GetSpeechVolume() != fVolume3) {
+        SetSpeechVolume(fVolume3);
+        PlaySoundEx(5, 0, fVolume3, 0.0f);
     }
 
     if (Unk7F045174() == 7) {
@@ -217,18 +217,18 @@ void AAudioSettingsMenuState::OnSaved(TBOOL a_bDone)
 
 void AAudioSettingsMenuState::KeepSettings()
 {
-    m_iOldMode = fn_7F015FEC();
+    m_iOldMode = GetSpeakerMode();
     m_uiOldSubtitles = g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.m_uiUnkF;
-    m_fOldVolume1 = fn_7F015E80();
-    m_fOldVolume2 = fn_7F015EA8();
-    m_fOldVolume3 = fn_7F015EDC();
+    m_fOldVolume1 = GetMusicVolume();
+    m_fOldVolume2 = GetEffectsVolume();
+    m_fOldVolume3 = GetSpeechVolume();
 }
 
 void AAudioSettingsMenuState::RestoreSettings()
 {
-    fn_7F015F7C(m_iOldMode);
+    SetSpeakerMode(m_iOldMode);
     g_oTheApp.m_pUnk28->m_pUnkC->m_oUnk420.Unk7F0A815C(m_uiOldSubtitles);
-    fn_7F015B84(m_fOldVolume1);
-    fn_7F015BD8(m_fOldVolume2);
-    fn_7F015C48(m_fOldVolume3);
+    SetMusicVolume(m_fOldVolume1);
+    SetEffectsVolume(m_fOldVolume2);
+    SetSpeechVolume(m_fOldVolume3);
 }

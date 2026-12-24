@@ -2222,7 +2222,7 @@ void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
         if (this == pMain)
             return;
         if (m_fLostTime < ms_pData->m_fUnkF8 && m_fLostTime + a_fDeltaTime >= ms_pData->m_fUnkF8)
-            fn_7F0159FC(Unk93(), GetPosition(), -1, -1.0f);
+            PlaySoundAtPosition(Unk93(), GetPosition(), -1, -1.0f);
         m_fLostTime += a_fDeltaTime;
         if (m_fLostTime > ms_pData->m_fUnkF4 && TeleportTo(pMain, TFALSE)) {
             if (m_pEntry->m_iUnk18 <= 0)

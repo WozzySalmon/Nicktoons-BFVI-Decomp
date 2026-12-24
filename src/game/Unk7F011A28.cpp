@@ -256,7 +256,7 @@ void TUnk801350BC::Update(TFLOAT a_fDeltaTime)
     }
     switch (m_iState) {
     case 1: {
-        TINT iPlaying = fn_7F015D58(m_iUnk04);
+        TINT iPlaying = IsSoundUsed(m_iUnk04);
         if (iPlaying == 0 && m_iUnk44 == 1) {
             TFLOAT fGap = m_fUnk14;
             if (fGap >= 0.0f) {
@@ -413,14 +413,14 @@ TBOOL TUnk801350BC::Unk7F012320(T2SList<TUnk801350BCCommand> &a_rList, TBOOL a_b
 TBOOL TUnk801350BC::IsPaused()
 {
     if (m_iUnk04 != -1)
-        return m_iState == 3 && fn_7F015D80(m_iUnk04);
+        return m_iState == 3 && IsSoundPaused(m_iUnk04);
     return m_iState == 3;
 }
 
 void TUnk801350BC::Stop()
 {
     if (m_iUnk04 != -1) {
-        fn_7F015B04(m_iUnk04, 0.0f);
+        StopSound(m_iUnk04, 0.0f);
         m_iUnk04 = -1;
         m_iState = 0;
         m_iUnk08 = -1;
@@ -430,7 +430,7 @@ void TUnk801350BC::Stop()
 void TUnk801350BC::Play(TINT a_iTrack)
 {
     m_iUnk08 = a_iTrack;
-    m_iUnk04 = fn_7F015AA4(a_iTrack);
+    m_iUnk04 = PlayMusic(a_iTrack);
     if (m_iUnk04 != -1)
         m_iState = 1;
     else
@@ -439,13 +439,13 @@ void TUnk801350BC::Play(TINT a_iTrack)
 
 TFLOAT TUnk801350BC::GetGroupVolume()
 {
-    return fn_7F015E58(2);
+    return GetSoundCategoryVolume(2);
 }
 
 void TUnk801350BC::SetVolume(TFLOAT a_fVolume)
 {
     if (IsPlaying())
-        fn_7F015DD0(m_iUnk04, a_fVolume * GetGroupVolume(), 0.0f);
+        SetSoundVolume(m_iUnk04, a_fVolume * GetGroupVolume(), 0.0f);
 }
 
 TBOOL TUnk801350BC::IsPlaying()
@@ -456,7 +456,7 @@ TBOOL TUnk801350BC::IsPlaying()
 void TUnk801350BC::SetPaused(TBOOL a_bPause)
 {
     if (IsPlaying()) {
-        fn_7F015DF8(m_iUnk04, a_bPause);
+        PauseSound(m_iUnk04, a_bPause);
         if (a_bPause) {
             if (m_iUnk48 == 1) {
                 fn_7F1ADDA8();
@@ -473,7 +473,7 @@ void TUnk801350BC::SetPaused(TBOOL a_bPause)
 void TUnk801350BC::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk08 = a_iTrack;
-    m_iUnk04 = fn_7F015ACC(a_iTrack, a_iUnk1, a_iUnk2);
+    m_iUnk04 = PlayMusicFrom(a_iTrack, a_iUnk1, a_iUnk2);
     if (m_iUnk04 != -1)
         m_iState = 1;
     else
@@ -486,9 +486,9 @@ void TUnk801350BC::Unk7F0126E8(TBOOL a_bOnlyTrack, TINT a_iTrack)
         if (a_bOnlyTrack == TTRUE && a_iTrack != m_iUnk08)
             return;
         m_oSaved.m_iTrack = m_iUnk08;
-        m_oSaved.m_iUnk8 = fn_7F015F54(m_iUnk04);
+        m_oSaved.m_iUnk8 = GetStreamSoundSample(m_iUnk04);
         m_oSaved.m_iVoice = m_iUnk04;
-        m_oSaved.m_iUnkC = fn_7F015F2C(m_iUnk04);
+        m_oSaved.m_iUnkC = GetStreamSoundTime(m_iUnk04);
         if (m_oSaved.m_iUnkC >= 0) {
             m_oSaved.m_iUnk10 = m_oSaved.m_iUnkC;
             m_oSaved.m_iUnk14 = 0;
@@ -532,7 +532,7 @@ void TUnk801350BC::Unk7F0128C0()
 {
     Unk7F011EB8();
     Stop();
-    fn_7F01602C();
+    ResetSound();
     fn_7F1ADDA8();
 }
 

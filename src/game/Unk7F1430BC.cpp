@@ -9,8 +9,8 @@
 #include "game/TUnk7F13509CData.h"
 #include "toshi/TStringManager.h"
 
-TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
-TINT fn_7F0159FC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0159FC");
+TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TDEFINE_CLASS(APropHunting, AProp, 0x10000, 16);
 
@@ -45,7 +45,7 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&szEffect, "ImpactFX");
     if (TStringManager::String8Length(szEffect) != 0)
         m_oEffect.Initialize(szEffect);
-    m_iSoundID = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
+    m_iSoundID = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szEffect));
     SetState(STATE_Idle);
 }
 
@@ -81,7 +81,7 @@ void APropHunting::Hit(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket
             AddManualAnimation(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         if (m_oEffect.IsFinished() && m_oEffect.HasEffect() == TTRUE) {
             m_oEffect.TriggerEffect(m_oMatrix);
-            fn_7F0159FC(m_iSoundID, GetPosition(), -1, -1.0f);
+            PlaySoundAtPosition(m_iSoundID, GetPosition(), -1, -1.0f);
         }
         SetState(STATE_Hit);
     }

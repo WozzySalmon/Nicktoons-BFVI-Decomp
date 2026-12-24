@@ -22,8 +22,8 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-TINT fn_7F015D4C() __asm__("fn_7F015D4C");
-void fn_7F015D1C(TBOOL a_bUnk, TINT a_iReverbType) __asm__("fn_7F015D1C");
+TINT GetSoundReverb() __asm__("GetSoundReverb__Fv");
+void SetSoundReverb(TBOOL a_bUnk, TINT a_iReverbType) __asm__("SetSoundReverb__Fii");
 
 TClass *APropTriggerReverb::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerReverb::CreateTObject() { return (TObject *)new APropTriggerReverb(); }
@@ -48,8 +48,8 @@ void APropTriggerReverb::ProcessParams(AEntityParams *a_pProperties)
 
 void APropTriggerReverb::Trigger()
 {
-    if (fn_7F015D4C() != m_iReverbType)
-        fn_7F015D1C(TTRUE, m_iReverbType);
+    if (GetSoundReverb() != m_iReverbType)
+        SetSoundReverb(TTRUE, m_iReverbType);
 }
 
 void APropTriggerReverb::SetReverbType(TINT a_iType)

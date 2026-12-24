@@ -240,17 +240,17 @@ void TUnk7F05DEE8::UpdateInput(TFLOAT a_fDeltaTime)
         if (pCostumes->CanBuy(iTrophy) == TTRUE) {
             pCostumes->SetWorn(iTrophy, pCostumes->IsWorn(iTrophy) ^ TTRUE);
             pCostumes->Save();
-            fn_7F015A34(3, -1);
+            PlaySound(3, -1);
             SelectCurrent(TTRUE);
         } else {
-            fn_7F015A34(1, -1);
+            PlaySound(1, -1);
         }
     }
 }
 
 void TUnk7F05DEE8::PlayMoveSound()
 {
-    fn_7F015A34(2, -1);
+    PlaySound(2, -1);
 }
 
 TFLOAT TUnk7F05DEE8::GetAngle(TINT a_iTrophy)

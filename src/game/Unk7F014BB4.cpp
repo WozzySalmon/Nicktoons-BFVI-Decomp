@@ -25,7 +25,7 @@ void TUnk7F014BB4::Unk7F014CA8()
 {
 }
 
-TBOOL TUnk7F014BB4::Unk7F014CAC()
+TBOOL TUnk7F014BB4::Load()
 {
     if (m_oSoundFile.Load("data/sound/Sound.trb", 0) != TTRB::ERROR_OK)
         return TFALSE;
@@ -35,13 +35,13 @@ TBOOL TUnk7F014BB4::Unk7F014CAC()
         return TFALSE;
     m_pBanks = (ASoundBankDefs *)m_oBanksFile.GetSymbolAddress("WaveBanksData");
 
-    Unk7F015578();
-    Unk7F014D5C();
+    CreateBanks();
+    LoadLevels();
     MakeStringToIDHashTable();
     return TTRUE;
 }
 
-TBOOL TUnk7F014BB4::Unk7F014D5C()
+TBOOL TUnk7F014BB4::LoadLevels()
 {
     if (m_oLevelsFile.Load("data/sound/LevelFSBData.trb", 0) != TTRB::ERROR_OK)
         return TFALSE;
@@ -49,7 +49,7 @@ TBOOL TUnk7F014BB4::Unk7F014D5C()
     return TTRUE;
 }
 
-TBOOL TUnk7F014BB4::Unk7F014DC4(TINT a_iSound)
+TBOOL TUnk7F014BB4::IsLooping(TINT a_iSound)
 {
     TBOOL bResult = TFALSE;
     if (a_iSound != -1)
@@ -57,7 +57,7 @@ TBOOL TUnk7F014BB4::Unk7F014DC4(TINT a_iSound)
     return bResult;
 }
 
-TBOOL TUnk7F014BB4::Unk7F014DF0(TINT a_iSound)
+TBOOL TUnk7F014BB4::IsPositional(TINT a_iSound)
 {
     TBOOL bResult = TFALSE;
     if (a_iSound != -1)
@@ -65,17 +65,17 @@ TBOOL TUnk7F014BB4::Unk7F014DF0(TINT a_iSound)
     return bResult;
 }
 
-TINT TUnk7F014BB4::Unk7F014E1C(TINT a_iSound)
+TINT TUnk7F014BB4::GetCategory(TINT a_iSound)
 {
     return m_pSounds->m_pSounds[a_iSound].m_iGroup;
 }
 
-const TCHAR *TUnk7F014BB4::Unk7F014E34(TINT a_iSound)
+const TCHAR *TUnk7F014BB4::GetName(TINT a_iSound)
 {
     return m_pSounds->m_pSounds[a_iSound].m_szName;
 }
 
-TFLOAT TUnk7F014BB4::Unk7F014E48(TINT a_iSound)
+TFLOAT TUnk7F014BB4::GetLength(TINT a_iSound)
 {
     TFLOAT fLength = 0.0f;
     if (a_iSound != -1) {
@@ -85,7 +85,7 @@ TFLOAT TUnk7F014BB4::Unk7F014E48(TINT a_iSound)
     return fLength;
 }
 
-TINT ASoundDef::Unk7F014F0C(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_rPlayed, TINT a_iStart, TINT a_iEnd)
+TINT ASoundDef::GetNextSample(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_rPlayed, TINT a_iStart, TINT a_iEnd)
 {
     TINT iSample = -1;
     switch (m_pTrackModes[a_iTrack]) {
@@ -123,7 +123,7 @@ TINT ASoundDef::Unk7F014F0C(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_rP
     return iSample;
 }
 
-TINT ASoundDef::Unk7F0150A8(TINT a_iSound)
+TINT ASoundDef::FindSample(TINT a_iSound)
 {
     TINT iFound = -1;
     const TCHAR *szName = ASoundBank::Find(m_pBanks[0])->GetName(a_iSound);
@@ -138,7 +138,7 @@ TINT ASoundDef::Unk7F0150A8(TINT a_iSound)
     return iFound;
 }
 
-void TUnk7F014BB4::Unk7F015148(ASoundBank *a_pBank)
+void TUnk7F014BB4::ScaleFrequencies(ASoundBank *a_pBank)
 {
     for (TINT i = 0; i < m_pSounds->m_iCount; i++) {
         ASoundDef oSound = m_pSounds->m_pSounds[i];
@@ -176,7 +176,7 @@ TINT ASoundDef::GetRandomSampleWeighted(TINT a_iTrack, TINT a_iStart, TINT a_iEn
     return aTable[ARandom::ms_pSingleton->m_oRandom.GetInt(iTotal)];
 }
 
-void TUnk7F014BB4::Unk7F015578()
+void TUnk7F014BB4::CreateBanks()
 {
     for (TUINT i = 0; i < 50; i++) {
         ASoundBank *pBank = ASoundBank::Find(i);
@@ -196,13 +196,13 @@ void TUnk7F014BB4::Unk7F015578()
     }
 }
 
-TINT TUnk7F014BB4::Unk7F01564C(TINT a_iSound)
+TINT TUnk7F014BB4::GetFirstSample(TINT a_iSound)
 {
     ASoundDef &rSound = m_pSounds->m_pSounds[a_iSound];
     return rSound.m_pSamples[0];
 }
 
-TBOOL TUnk7F014BB4::Unk7F015668(TINT a_iSound)
+TBOOL TUnk7F014BB4::IsLoaded(TINT a_iSound)
 {
     ASoundDef *pSound = &m_pSounds->m_pSounds[a_iSound];
     for (TINT i = 0; i < pSound->m_iNumSamples; i++) {
@@ -213,7 +213,7 @@ TBOOL TUnk7F014BB4::Unk7F015668(TINT a_iSound)
     return TTRUE;
 }
 
-TINT TUnk7F014BB4::Unk7F0156F0(const TCHAR *a_szName)
+TINT TUnk7F014BB4::FindSound(const TCHAR *a_szName)
 {
     TCHAR szName[0x80];
     TStringManager::String8Copy(szName, a_szName, sizeof(szName));
@@ -228,7 +228,7 @@ void TUnk7F014BB4::MakeStringToIDHashTable()
     ASoundDefs *pSounds = m_pSounds;
     TINT iCount = pSounds->m_iCount;
     m_oNames.Create(iCount, 0x80, iCount, iCount);
-    m_oNames.SetItemCompareFunction(Unk7F0157DC);
+    m_oNames.SetItemCompareFunction(CompareNames);
     for (TINT i = 0; i < iCount; i++) {
         TCHAR szName[0x80];
         TStringManager::String8Copy(szName, pSounds->m_pSounds[i].m_szName, sizeof(szName));
@@ -236,7 +236,7 @@ void TUnk7F014BB4::MakeStringToIDHashTable()
     }
 }
 
-TBOOL TUnk7F014BB4::Unk7F0157DC(void *a_pName1, void *a_pName2, TINT a_iSize)
+TBOOL TUnk7F014BB4::CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize)
 {
     return TStringManager::String8Compare((const TCHAR *)a_pName1, (const TCHAR *)a_pName2, -1) == 0;
 }

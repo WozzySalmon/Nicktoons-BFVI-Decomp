@@ -20,7 +20,7 @@ TBOOL fn_7F1B0D88(TINT a_iAux) __asm__("fn_7F1B0D88");
 #define FSOUND_PRESET_PSX_DELAY { 7, 0.0f, 0.0f, 0, 0, 0, 4.32f, 0.0f, 0.0f, 0, 0.02f, { 0.0f, 0.0f, 0.0f }, 0, 0.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xF }
 #define FSOUND_PRESET_PSX_PIPE { 5, 0.0f, 0.0f, 0, 0, 0, 2.81f, 0.0f, 0.0f, 0, 0.014f, { 0.0f, 0.0f, 0.0f }, 0, 0.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xF }
 
-void TUnk7F01C5A0::Unk7F01C6B8()
+void TUnk7F01C5A0::AddPresets()
 {
     {
         FSOUND_REVERB_PROPERTIES oProperties = FSOUND_PRESET_PSX_OFF;
@@ -64,7 +64,7 @@ void TUnk7F01C5A0::Unk7F01C6B8()
     }
 }
 
-TBOOL TUnk7F01C5A0::Unk7F01F470(TINT a_iOn, TINT a_iPreset)
+TBOOL TUnk7F01C5A0::ApplyPreset(TINT a_iOn, TINT a_iPreset)
 {
     TBOOL bResult = TFALSE;
     if (a_iOn == 1 && a_iPreset != PRESET_Off) {

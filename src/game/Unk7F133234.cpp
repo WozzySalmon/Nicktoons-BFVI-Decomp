@@ -50,7 +50,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
     m_iText = TUnk7F087668::ms_pSingleton->GetStringID(szText);
     const TCHAR *szVoice;
     a_pProperties->GetValue(&szVoice, "VO_ID");
-    m_iVoice = fn_7F016020()->Unk7F0156F0(szVoice);
+    m_iVoice = GetSoundData()->FindSound(szVoice);
     m_iAnimSpawn = CreateManualAnimation("anim_spawn");
     m_iAnimIdle = CreateManualAnimation("anim_idle");
     m_iAnimInteract = CreateManualAnimation("anim_interact");
@@ -111,7 +111,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
             m_pFlags->m_uFlags &= ~0x4000;
         }
     } else if (a_rcPacket.m_iUnk0 == 2) {
-        if (fn_7F016020()->Unk7F014E1C(m_iVoice) != 4 && m_iText < 0) {
+        if (GetSoundData()->GetCategory(m_iVoice) != 4 && m_iText < 0) {
             // It has nothing to say.
             TriggerAllTargets(this);
         } else if (m_eState != HINTSTATE_Hint) {
@@ -132,10 +132,10 @@ void APropHint::StartHint()
 {
     if (m_iText >= 0)
         lbl_80135248->ShowText(m_iText, GetData()->m_fTextTime);
-    if (fn_7F016020()->Unk7F014E1C(m_iVoice) == 4) {
+    if (GetSoundData()->GetCategory(m_iVoice) == 4) {
         ASimpleVOManager::ms_pSingleton->Stop();
         ASimpleVOManager::ms_pSingleton->Play(m_iVoice);
-        m_fVoiceTime = ASoundManager::GetSingleton()->Unk7F01B32C(m_iVoice);
+        m_fVoiceTime = ASoundManager::GetSingleton()->GetSoundLength(m_iVoice);
         if (m_iVoice == 720)
             m_fVoiceTime += 0.5f;
     }

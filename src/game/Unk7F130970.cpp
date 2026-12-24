@@ -33,8 +33,8 @@ public:
     TINT m_iSoundID;          // 0x180
 };
 
-TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
-void fn_7F0159FC(TINT a_iSoundID, const TVector4 *a_pPosition, TFLOAT a_fUnk, TINT a_iUnk) __asm__("fn_7F0159FC");
+TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
+void PlaySoundAtPosition(TINT a_iSoundID, const TVector4 *a_pPosition, TFLOAT a_fUnk, TINT a_iUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TClass *APropFX::GetClass() const { return &ms_oClass; }
 TObject *APropFX::CreateTObject() { return (TObject *)new APropFX(); }
@@ -77,7 +77,7 @@ void APropFX::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szSound = TNULL;
     a_pProperties->GetValue(&szSound, "FXSoundID");
     if (TStringManager::String8Length(szSound) != 0)
-        m_iSoundID = fn_7F0158A8(szSound);
+        m_iSoundID = FindSound(szSound);
 }
 
 void APropFX::Tick(TFLOAT a_fDeltaTime)
@@ -93,7 +93,7 @@ void APropFX::Tick(TFLOAT a_fDeltaTime)
                     m_oEffect.TriggerEffect(GetTransform());
                     m_uiState |= STATE_PLAYED;
                     if (m_iSoundID != -1)
-                        fn_7F0159FC(m_iSoundID, &GetPosition(), -1.0f, -1);
+                        PlaySoundAtPosition(m_iSoundID, &GetPosition(), -1.0f, -1);
                 } else {
                     m_uiState &= ~(STATE_PLAYED | STATE_ON);
                 }

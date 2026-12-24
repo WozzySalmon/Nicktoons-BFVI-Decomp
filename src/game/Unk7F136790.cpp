@@ -58,12 +58,12 @@ void APropGenerator::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetValue(&szName, "ExplosionFX");
         if (TStringManager::String8Length(szName) != 0)
             m_oExplosionFX.Initialize(szName);
-        m_iExplosionSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szName));
+        m_iExplosionSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szName));
     }
     a_pProperties->GetValue(&szName, "ImpactFX");
     if (TStringManager::String8Length(szName) != 0)
         m_oImpactFX.Initialize(szName);
-    m_iImpactSound = fn_7F0158A8(TUnk7F013714::ms_pSingleton->GetSound(szName));
+    m_iImpactSound = FindSound(TUnk7F013714::ms_pSingleton->GetSound(szName));
     a_pProperties->GetValue(&m_fRespawnDelay, "DelayRespawn");
     if (m_fRespawnDelay < 0.0f)
         m_bRespawn = TFALSE;
@@ -96,7 +96,7 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pUnk4)->m_iDamage;
                 if (m_oImpactFX.IsFinished()) {
                     m_oImpactFX.TriggerEffect(m_oMatrix);
-                    fn_7F0159FC(m_iImpactSound, GetPosition(), -1, -1.0f);
+                    PlaySoundAtPosition(m_iImpactSound, GetPosition(), -1, -1.0f);
                 }
                 if (m_iHitPoints <= 0)
                     SetState(STATE_Dying);
@@ -156,7 +156,7 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
             m_pShaker->Stop();
             if (m_oExplosionFX.IsFinished()) {
                 m_oExplosionFX.TriggerEffect(m_oMatrix);
-                fn_7F0159FC(m_iExplosionSound, GetPosition(), -1, -1.0f);
+                PlaySoundAtPosition(m_iExplosionSound, GetPosition(), -1, -1.0f);
             }
             TriggerAllTargets(this);
             if (m_iUnk32C >= 0)

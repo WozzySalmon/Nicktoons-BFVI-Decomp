@@ -167,7 +167,7 @@ const TCHAR *ASoundBank::GetName(TINT a_iIndex)
 
 TINT ASoundBank::LoadSounds(const TCHAR *a_szPath)
 {
-    ASoundManager::ms_pSingleton->m_oData.Unk7F015148(this);
+    ASoundManager::ms_pSingleton->m_oData.ScaleFrequencies(this);
     m_bLoaded = TTRUE;
     return 0;
 }
@@ -178,6 +178,6 @@ TINT ASoundBank::UnloadSounds()
     return 0;
 }
 
-void ASoundBank::Unk7F020064()
+void ASoundBank::UpdateLoad()
 {
 }

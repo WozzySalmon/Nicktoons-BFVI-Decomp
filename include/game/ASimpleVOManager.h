@@ -25,10 +25,10 @@ public:
     ASimpleVOManager();
     ~ASimpleVOManager();
 
-    void Unk7F013064() __asm__("fn_7F013064");
+    void Update();
     void Update(TFLOAT a_fDeltaTime);
     // Takes the speaker's picture off the screen.
-    void Unk7F0132E4() __asm__("fn_7F0132E4");
+    void StopSubtitle();
     void Open(const TCHAR *a_szFile);
     void Close(TBOOL a_bWait);
     void PlayStream(TINT a_iStream, const TCHAR *a_szText);

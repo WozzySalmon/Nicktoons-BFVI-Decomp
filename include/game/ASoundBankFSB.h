@@ -11,7 +11,7 @@ public:
     ASoundBankFile(TINT a_iBank, const TCHAR *a_szPath);
     virtual TINT LoadSounds(const TCHAR *a_szPath);
     virtual TINT UnloadSounds();
-    virtual void Unk7F020064();
+    virtual void UpdateLoad();
     virtual ~ASoundBankFile();
 
     TINT m_iUnk58; // 0x58: the FMOD file while it loads
@@ -23,7 +23,7 @@ public:
     ASoundBankStream(TINT a_iBank, const TCHAR *a_szPath);
     virtual TINT LoadSounds(const TCHAR *a_szPath);
     virtual TINT UnloadSounds();
-    virtual void Unk7F020064() __asm__("fn_7F020FAC");
+    virtual void UpdateLoad() __asm__("fn_7F020FAC");
     virtual ~ASoundBankStream();
 };
 

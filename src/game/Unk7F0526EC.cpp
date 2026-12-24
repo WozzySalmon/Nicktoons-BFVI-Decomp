@@ -217,7 +217,7 @@ TBOOL ATrophyViewerState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iState = m_oInput.IsJustDown(8) ? STATE_FromRight : STATE_FromLeft;
             TMath::Wrap(m_iPage, 0, NUM_PAGES - 1);
             m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);
-            fn_7F015A34(7, -1);
+            PlaySound(7, -1);
         }
         m_pPlay->SetVisible(m_aPages[m_iPage].m_bCanPlay);
     } else {

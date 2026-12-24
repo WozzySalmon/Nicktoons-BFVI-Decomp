@@ -27,12 +27,12 @@ public:
 
 class TUnk7F014BB4 {
 public:
-    TINT Unk7F014E1C(TINT a_iIndex);
+    TINT GetCategory(TINT a_iIndex);
 };
 
 
-TUnk7F014BB4 *fn_7F016020() __asm__("fn_7F016020");
-TINT fn_7F0158A8(const TCHAR *a_szName) __asm__("fn_7F0158A8");
+TUnk7F014BB4 *GetSoundData() __asm__("GetSoundData__Fv");
+TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
 
 TClass *APropMusic::GetClass() const { return &ms_oClass; }
 TObject *APropMusic::CreateTObject() { return (TObject *)new APropMusic(); }
@@ -57,9 +57,9 @@ void APropMusic::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szMusic;
     a_pProperties->GetValue(&szMusic, "MusicID");
     a_pProperties->Unk7F0C8EF8(&m_bTriggerOnce, "TriggerOnce");
-    TUnk7F014BB4 *pUnk = fn_7F016020();
-    m_iMusicID = fn_7F0158A8(szMusic);
-    pUnk->Unk7F014E1C(m_iMusicID);
+    TUnk7F014BB4 *pUnk = GetSoundData();
+    m_iMusicID = FindSound(szMusic);
+    pUnk->GetCategory(m_iMusicID);
 }
 
 void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

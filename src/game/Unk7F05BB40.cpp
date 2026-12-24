@@ -268,19 +268,19 @@ void TUnk7F05C2E8::UpdateInput(TFLOAT a_fDeltaTime)
                 TString8 strLevel;
                 strLevel.Format("BON%d", iLevel + 1);
                 AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(strLevel.GetBuffer()));
-                fn_7F015A34(3, -1);
+                PlaySound(3, -1);
             } else {
-                fn_7F015A34(1, -1);
+                PlaySound(1, -1);
             }
         } else {
-            fn_7F015A34(1, -1);
+            PlaySound(1, -1);
         }
     }
 }
 
 void TUnk7F05C2E8::PlayMoveSound()
 {
-    fn_7F015A34(2, -1);
+    PlaySound(2, -1);
 }
 
 TFLOAT TUnk7F05C2E8::GetAngle(TINT a_iTrophy)

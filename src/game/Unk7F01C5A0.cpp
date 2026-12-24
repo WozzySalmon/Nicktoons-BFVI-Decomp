@@ -10,7 +10,7 @@ const TCHAR *g_aszReverbPresets[] = {
 
 TUnk7F01C5A0::TUnk7F01C5A0() : m_oPresets(10, 0), m_iUnk10(PRESET_Off)
 {
-    Unk7F01C6B8();
+    AddPresets();
 }
 
 TUnk7F01C5A0::~TUnk7F01C5A0()
@@ -18,8 +18,8 @@ TUnk7F01C5A0::~TUnk7F01C5A0()
     m_oPresets.FreeData();
 }
 
-TBOOL TUnk7F01C5A0::Unk7F01C68C(TINT a_iOn, TINT a_iPreset)
+TBOOL TUnk7F01C5A0::SetReverb(TINT a_iOn, TINT a_iPreset)
 {
     m_iUnk10 = a_iPreset;
-    return Unk7F01F470(a_iOn, a_iPreset);
+    return ApplyPreset(a_iOn, a_iPreset);
 }
