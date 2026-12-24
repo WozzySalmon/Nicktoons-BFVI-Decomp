@@ -302,17 +302,16 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
     TVector3 vUnk2(256.0f, -20.0f, 256.0f);
     a_pModel->m_pSceneObject = pSceneObject;
     pSceneObject->m_TransformObject.SetTranslate(TVector3::VEC_ZERO);
-    pSceneObject->SetFadeDistances(10000000.0f, 10000001.0f);
     pSceneObject->SetOpacity(1.0f);
     pSceneObject->m_eFlags |= TUnk7F17BC10::FLAGS_SKELETON_UPDATE;
+    pSceneObject->SetFadeDistances(10000000.0f, 10000001.0f);
 
     TModel *pModel = pSceneObject->m_pModelInstance->m_pModel;
     if (pModel->m_iNumCollisionMeshes > 0) {
         a_pModel->m_pCollisionMeshes = new ACollisionModelSet();
         a_pModel->m_pCollisionMeshes->Create(pModel);
         a_pModel->m_oCollisionInstance.Create(a_pModel->m_pCollisionMeshes, pSceneObject);
-        ACollisionObject &rCollision = a_pModel->m_oCollisionObject;
-        rCollision.m_pUnk84 = &a_pModel->m_oCollisionInstance;
+        a_pModel->m_oCollisionObject.SetModelInstance(&a_pModel->m_oCollisionInstance);
 
         // The middle of all vertices.
         TVector4 vCenter(0.0f, 0.0f, 0.0f, 1.0f);
@@ -326,7 +325,7 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
                 vCenter += pVertices[k];
             iNumVertices += iCount;
         }
-        vCenter.Divide((TFLOAT)iNumVertices);
+        vCenter /= iNumVertices;
         a_pModel->m_oCollisionObject.SetCenter(vCenter);
 
         TINT iNumMeshes = pSceneObject->m_pModelInstance->m_pModel->m_iNumCollisionMeshes;
@@ -352,9 +351,9 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
                     fMaxDistance = fDistance;
             }
         }
-        rCollision.Unk7F085BA8(fMaxDistance + 3.0f);
+        a_pModel->m_oCollisionObject.Unk7F085BA8(fMaxDistance + 3.0f);
         a_pModel->m_oCollisionObject.SetWorldBounds(vMin, vMax);
-        ACollisionManager2::ms_pSingleton->Unk7F07DB04(&rCollision);
+        ACollisionManager2::ms_pSingleton->Unk7F07DB04(&a_pModel->m_oCollisionObject);
     }
 
     WorldDatabase *pDatabase = (WorldDatabase *)pModel->m_pTRB->GetSymbolAddress("Database");

@@ -59,6 +59,8 @@ public:
     ABaseEntity *GetEntity() const TSTRIPPED;
     TFLOAT GetRadius() TSTRIPPED;
     void SetMatrix(const TMatrix44 &a_rcMatrix) TSTRIPPED;
+    // The meshes it is made of, instead of a box.
+    void SetModelInstance(ACollisionModelInstance *a_pInstance) TSTRIPPED;
     void SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax) TSTRIPPED;
     void Unk7F085B8C();
     void Unk7F085BA8(TFLOAT a_fValue);
@@ -163,6 +165,11 @@ inline void ACollisionObject::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
     m_oMatrix = a_rcMatrix;
     m_uiFlags80 |= FLAG_BOUNDS_DIRTY;
+}
+
+inline void ACollisionObject::SetModelInstance(ACollisionModelInstance *a_pInstance)
+{
+    m_pUnk84 = a_pInstance;
 }
 
 inline void ACollisionObject::SetWorldBounds(const TVector4 &a_rcMin, const TVector4 &a_rcMax)

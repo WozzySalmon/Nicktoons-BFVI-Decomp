@@ -26,6 +26,9 @@ block_relocations:
 # inside the vtables of the music's commands (game/Unk7F011A28).
 - source: .data:0x8007DB44
 - source: .data:0x8007DE90
+# In another one: equals the middle of "ENEMYSCHEDULE_Spawn"
+# (game/Unk7F0D2C6C).
+- source: .data:0x800A206C
 
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.

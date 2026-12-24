@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 95 | 810 | 50.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 541 | 36.8 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1743 | 109.1 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1786 | 111.6 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1307 | 81.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1491 | 94.0 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
@@ -504,20 +504,23 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1500` — an index multiply recomputed in the loop for one statement, taken from before the loop for another: a built-in subscript (`v.Data()[k]`), not an inline `operator[]` (one register set twice blocks CSE and loop motion)
 - `loops_branches_sched.md:1525` — a compare kept in cr3 across calls and early returns jumping to one shared `li r3,1`: several `return TTRUE` checks written as one `||` condition (CSE follows into the next test)
 - `loops_branches_sched.md:1548` — an empty `do {} while (0)` or a dead test (`if (!s.IsEmpty()) {}`) ends CSE's path and matches some near misses, but this build's release TASSERT is compiled out completely (calls too): a hint about the pass, not source
+- `loops_branches_sched.md:1591` — a certain test after a mask (`x &= 511; if (x < 0)`): no instruction, but nothing moves across it, stores before it survive flow (textbook hash, AEntityHash)
+- `loops_branches_sched.md:1610` — `break` or `return TTRUE` in a switch decides which copy of an equal case end stays: the last or the first
+- `loops_branches_sched.md:1623` — by value or by const reference, and an unused result: visible only in the caller, or as a local that sits in r3
 - `loops_branches_sched.md:1600` (new) — Which arm of an `if` with two returns comes first
 - `loops_branches_sched.md:1615` (new) — A `switch` where every handled case returns the same value
 - `loops_branches_sched.md:1623` (new) — A comparison with no branch after it
 - `loops_branches_sched.md:1658` — A constant inside a loop is hoisted to another loop than ours: count the loop's insns
-- `loops_branches_sched.md:1667` — A `while (A && B)` loop with only `A` tested at the bottom
+- `loops_branches_sched.md:1710` — A `while (A && B)` loop with only `A` tested at the bottom
 - `loops_branches_sched.md:1672` — Two copies of a tail shared, but the registers of two locals swapped
-- `loops_branches_sched.md:1677` — `li r3,0` as a block of its own at the end
-- `loops_branches_sched.md:1681` — Switch cases: the order of the blocks is the source's, the comparison tree is balanced by value
-- `loops_branches_sched.md:1685` — `iNext == 3` or `i == 2`
+- `loops_branches_sched.md:1720` — `li r3,0` as a block of its own at the end
+- `loops_branches_sched.md:1724` — Switch cases: the order of the blocks is the source's, the comparison tree is balanced by value
+- `loops_branches_sched.md:1728` — `iNext == 3` or `i == 2`
 - `loops_branches_sched.md:1689` — Same instructions in another order in a formula: search every order of its loads, products and sums, then write the shape they share (TQuaternion `operator*=`: all products in locals first)
-- `loops_branches_sched.md:1706` — a float constant or `li` loaded at another place in the schedule: the store that uses it is in an inline with the constant in its body
-- `loops_branches_sched.md:1719` — an addition done before a call where the original does it after: a new local instead of reusing the variable
+- `loops_branches_sched.md:1749` — a float constant or `li` loaded at another place in the schedule: the store that uses it is in an inline with the constant in its body
+- `loops_branches_sched.md:1762` — an addition done before a call where the original does it after: a new local instead of reusing the variable
 - `loops_branches_sched.md:1728` — `cmpwi 1; beq; bgt; cmpwi 0; bne`: a switch with a third, empty case
-- `loops_branches_sched.md:1734` — two stack stores of one register before a loop in the other order, or merged with the loop's end: `next = Begin(); it = next;` instead of `it = Begin(); next = it;`
+- `loops_branches_sched.md:1777` — two stack stores of one register before a loop in the other order, or merged with the loop's end: `next = Begin(); it = next;` instead of `it = Begin(); next = it;`
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

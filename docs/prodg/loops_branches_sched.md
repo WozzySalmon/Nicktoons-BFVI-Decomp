@@ -1588,6 +1588,49 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   matched instead with `TGUIPropertySpec::GetEnumCount` written as an `if`
   with two returns rather than `?:` (Neon's review 6).
 
+## A test that only combine can fold leaves a wall behind
+
+- **What it does:** `iHash &= 511; if (iHash < 0) iHash += 512;` leaves no
+  instruction: combine sees that the sign bit is clear and the jump goes. But
+  flow has already cut the block there, and the first scheduler and combine
+  itself still work with that cut. So nothing moves across the place, two steps
+  that would melt together stay apart (`mr r0,r28; cmpwi r0,0`), and flow
+  doesn't see that a store before it is dead.
+- **The sign:** the original finishes one calculation completely before the
+  next starts, where ours mixes them, and an empty `do { } while (0)` there
+  (above) makes it match. Then look for a real test whose outcome is certain,
+  but only after the value was masked, shifted or widened: a textbook's last
+  step, a range check of a byte.
+- **Example:** `AEntityHash::GetCell` is Christer Ericson's hash (Real-Time
+  Collision Detection, 7.1.3: `0x8DA6B343`, `0xD8163841`) with his
+  `if (n < 0) n += NUM_BUCKETS;`. It matched `Add` and `Query` at once.
+- A test the front end can fold (`unsigned < 0`) or that cse can fold does
+  nothing. Search the code's odd constants: the source may be a known text.
+
+## Which copy of equal case ends survives
+
+- Cross-jumping looks at the jumps in order and merges each into the most
+  recent one with the same tail. A `break` goes to the label after the switch,
+  a `return TTRUE` first becomes a jump to it, and that puts it at the head of
+  the list. So for tails that end in `break` the **last** copy stays; for tails
+  that end in an explicit return the **first** one does.
+- `AEnemySchedule::StartTask` (457 instructions) matched with one consistent
+  style: `if (!x) return TFALSE;` for each check, `OnTaskFinished(...); return
+  TTRUE;`, and `break` for the rest. One case written as `if (x) { ... } return
+  TFALSE;` was enough to spoil it. Search all styles at once
+  (`tools/manyforms.py`), not one at a time.
+
+## A parameter's kind shows only in the caller
+
+- `f(Iterator)` and `f(const Iterator &)` compile to the same function (a class
+  by value is passed by address), so a matching callee proves nothing.
+  `T2DList::InsertAfter` was guessed by value; the caller
+  (`AAIPath::ShortcutPath`) needed the reference: with it the temporary's
+  address stays in one saved register for both calls.
+- The same for a result nobody uses: when a local sits in `r3` where ours has
+  another register up to the end of the function, the function returns it
+  (`AEntityHash::Add`).
+
 ## Hardware registers
 
 - **Repeated stores to the GX FIFO (`-0x8000(rN)` after `lis rN,0xCC01`) need
