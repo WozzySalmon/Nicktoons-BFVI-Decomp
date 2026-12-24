@@ -31,6 +31,14 @@ TBOOL fn_7F18EDFC(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
     return TTRUE;
 }
 
+// The origin (OPCODE's Point::Zero does the same). An inline: with the 1.0f in
+// it, fn_7F18EEA0 loads the constant where the original does.
+static inline void SetOrigin(TVector4 &a_rVector)
+{
+    a_rVector.x = a_rVector.y = a_rVector.z = 0.0f;
+    a_rVector.w = 1.0f;
+}
+
 TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, const TVector4 &a_rcDirection,
                   const TVector4 &a_rcCenter2, const TVector4 &a_rcHalfSize2, TVector4 &a_rNormal,
                   TFLOAT &a_rfDistance)
@@ -75,9 +83,9 @@ TBOOL fn_7F18EEA0(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfSize1, co
     }
 
     if (fEnter <= fExit && fEnter <= a_rfDistance) {
-        a_rNormal.x = a_rNormal.y = a_rNormal.z = 0.0f;
-        a_rNormal.w = 1.0f;
-        a_rNormal.AsArray()[iAxis] = -GetSign(a_rcDirection[iAxis]);
+        SetOrigin(a_rNormal);
+        TFLOAT fSign = GetSign(a_rcDirection[iAxis]);
+        a_rNormal[iAxis] = -fSign;
         a_rfDistance = TMath::Max(0.0f, fEnter);
         return TTRUE;
     }

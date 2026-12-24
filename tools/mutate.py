@@ -61,6 +61,12 @@ Each rewrite is one that has been the real answer for some function:
   ptr     an object reached through a pointer taken first: `T *p = &a->m_oX;
           p->Get(i)` for `a->m_oX.Get(i)` (APlayerEntity::UpdateClimbing:
           the last 6 of 1,510 instructions)
+  renew   a variable worked on again gets a new local from there on:
+          `T xNew = x + e;` for `x += e;` (Unk7F06CE24's Create: only a value
+          that lives between two calls stays between them in the schedule)
+  konst   `x.w = 1.0f;` or `x.Set(0, 1.0f);` through an inline that has the
+          constants in its body: they are loaded at another moment (all of
+          AFreeCamera's moves, AInGameState::OnInsertion, fn_7F18EEA0)
   getter  a member read or an array's address through an inline accessor
           (MutGet, MutRef and MutItems stand for them; fn_7F078188's
           GetVectors, TPlane's GetNormal), or
@@ -244,7 +250,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null", "ptr"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null", "ptr", "renew", "konst"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -507,6 +513,38 @@ class Mutator:
                 n += 1
                 first = block[at[0][0]].start
                 self.add(f"ref {e}", (first, first, f"__typeof__({e}) &rTmp{n} = {e}; "), *[(a, b, f"rTmp{n}") for _, a, b in at])
+
+    def do_renew(self):
+        """`x += e;` as a new local that takes over from there: `T xNew = x + e;`"""
+        n = 0
+        for block in self.lists():
+            for s in block:
+                m = re.match(r"(" + IDENT + r") ([-+*/]?)= (.*);\s*\Z", self.t[s.start:s.end], re.S) if s.kind == "simple" else None
+                if not m or m[1].startswith("m_") or any(z.kind == "label" for z in block):
+                    continue
+                later = self.uses(m[1], s.end, block[-1].end)
+                if not later or not re.search(r"(?:" + TYPE + r")" + re.escape(m[1]) + r"\b|, " + re.escape(m[1]) + r"\b", self.t[:s.start]):
+                    continue
+                n += 1
+                e = self.src[s.start + m.start(3):s.start + m.end(3)]
+                new = f"{m[1]}New{n}"
+                value = f"{m[1]} {m[2]} ({e})" if m[2] and re.search(r"[-+]", e) and m[2] != "+" else f"{m[1]} {m[2]} {e}" if m[2] else e
+                self.add(f"renew {m[1]}", (s.start, s.end, f"__typeof__({m[1]}) {new} = {value};"), *[(a, a + len(m[1]), new) for a in later])
+
+    def do_konst(self):
+        """`x.m_f = 1.0f;` or `x.Call(0, 1.0f);` through an inline with the constants in it."""
+        const = r"-?[\d.]+f?|0x[0-9a-fA-F]+|TTRUE|TFALSE|TNULL"
+        for block in self.lists():
+            for s in block:
+                if s.kind != "simple":
+                    continue
+                x = self.src[s.start:s.end]
+                m = re.fullmatch(r"(?:([A-Za-z_][\w.>()\[\]:-]*?)(\.|->))?((?:\w+\.)?\w+(?:\(\)\[\d+\])?)( = (?:" + const + r")|\((?:" + const + r")(?:, (?:" + const + r"))*\));", x)
+                if not m or not m[1] and not m[3].startswith("m_"):
+                    continue
+                name = f"MutK{sum(map(ord, m[3] + m[4]))}x{len(m[3])}"
+                obj = "*this" if not m[1] else m[1] if m[2] == "." else f"*{m[1]}"
+                self.add(f"konst {x[:30]}", (s.start, s.end, f"{name}({obj});/*HELP template <class T> static inline void {name}(T &a_r) {{ a_r.{m[3]}{m[4]}; }} */"))
 
     def do_ptr(self):
         """`a->b()->m_oX.Get(i)` through `T *p = &a->b()->m_oX;`, for one use or all in the statement."""
@@ -980,9 +1018,11 @@ def apply(body, edits):
 
 
 def with_helpers(text, begin):
-    """Puts HELPERS in front of the definition whose body starts at begin."""
+    """Puts HELPERS, and the inlines that `konst` wrote as /*HELP ... */ in the
+    body, in front of the definition whose body starts at begin."""
     at = text.rfind("\n\n", 0, begin) + 2
-    return text[:at] + HELPERS + text[at:]
+    own = "".join(m + "\n" for m in dict.fromkeys(re.findall(r"/\*HELP (.*?) \*/", text[begin:])))
+    return text[:at] + HELPERS + own + "\n" + re.sub(r"/\*HELP .*? \*/", "", text[at:])
 
 
 def find_start(unit, func):
@@ -1087,7 +1127,7 @@ def main():
 def search(a, text, begin, end, body, past):
     """One round: prints it; returns (label, body) of a strictly better, unfinished result."""
     muts = Mutator(body).run()
-    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref)\(", b) else src
+    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref|K\w+)\(", b) else src
     make = lambda b: helped(text[:begin] + b + text[end:], begin, b)
     seen, todo = {body}, []
     for label, edits in muts:
@@ -1097,7 +1137,7 @@ def search(a, text, begin, end, body, past):
             todo.append((label, edits, b))
     small = trim(text, begin, end)
     k = small.find(text[begin - 1:end])
-    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref)\(", b) else src
+    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref|K\w+)\(", b) else src
     full, base = sweep(a.unit, a.func, [helped(text, begin, body), helped(small, k + 1, body) if k >= 0 else text], a.j)
     if k >= 0 and full and base == full:
         make_try = lambda b: helped(small[:k + 1] + b + small[k + 1 + end - begin:], k + 1, b)

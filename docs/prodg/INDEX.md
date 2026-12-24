@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 95 | 798 | 49.7 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 540 | 36.7 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1704 | 106.9 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1732 | 108.4 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1285 | 80.0 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1434 | 90.7 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
@@ -512,6 +512,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1681` — Switch cases: the order of the blocks is the source's, the comparison tree is balanced by value
 - `loops_branches_sched.md:1685` — `iNext == 3` or `i == 2`
 - `loops_branches_sched.md:1689` — Same instructions in another order in a formula: search every order of its loads, products and sums, then write the shape they share (TQuaternion `operator*=`: all products in locals first)
+- `loops_branches_sched.md:1706` — a float constant or `li` loaded at another place in the schedule: the store that uses it is in an inline with the constant in its body
+- `loops_branches_sched.md:1719` — an addition done before a call where the original does it after: a new local instead of reusing the variable
+- `loops_branches_sched.md:1728` — `cmpwi 1; beq; bgt; cmpwi 0; bne`: a switch with a third, empty case
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

@@ -145,8 +145,7 @@ TBOOL AInGameState::UpdateRunning(TFLOAT a_fDeltaTime)
 
 void AInGameState::OnInsertion()
 {
-    TUnk7F072E50::ms_pSingleton->m_fAlpha = 0.8f;
-    TUnk7F072E50::ms_pSingleton->m_bBehindWorld = TFALSE;
+    TUnk7F072E50::ms_pSingleton->ShowInFront();
     AGameState::OnInsertion();
     if (lbl_80135134->Unk7F029DBC()->IsA(&AGameCamera::ms_oClass)) {
         AGameCamera *pCamera = (AGameCamera *)lbl_80135134->Unk7F029DBC();

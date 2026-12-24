@@ -77,7 +77,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     TFLOAT fPercentWidth = 0.0f, fPercentHeight = 0.0f;
     TFLOAT fCountWidth = 0.0f, fCountHeight = 0.0f;
     TFLOAT fEmptyWidth = 0.0f, fEmptyHeight = 0.0f;
-    T2GUITextureSection *pPicture = TNULL;
+    T2GUITextureSection *pNoPicture = TNULL;
     TINT iLevel = -1;
     if (a_pSlot->m_iUnk0 == TTRUE) {
         TUnk7F0A7A5C &rGame = a_pSlot->m_oUnk4;
@@ -134,6 +134,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     m_oTextArea.SetDimensions(fTextWidth, fTextHeight);
 
     // The picture.
+    T2GUITextureSection *pPicture = pNoPicture;
     if (iLevel != -1)
         pPicture = GetLevelSection(iLevel);
     else if (a_bUnk == TTRUE)
@@ -144,20 +145,18 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
     m_oPicture.SetAnchors(3, 3);
     TFLOAT fPictureWidth, fPictureHeight;
     m_oPicture.GetDimensions(fPictureWidth, fPictureHeight);
-    fX += fTextWidth;
-    fX += pData->m_fUnk644;
-    fX += fPictureWidth;
-    m_oPicture.GetTransform().SetTranslation(fX, 0.0f);
+    TFLOAT fPictureX = fX + fTextWidth + pData->m_fUnk644 + fPictureWidth;
+    m_oPicture.GetTransform().SetTranslation(fPictureX, 0.0f);
     m_oPicture.GetTransform().Scale(pData->m_fUnk65C, pData->m_fUnk65C);
     fPictureWidth *= pData->m_fUnk65C;
     fPictureHeight *= pData->m_fUnk65C;
     m_oPicture.SetDimensions(fPictureWidth, fPictureHeight);
 
     // All of it.
-    fX += fPictureWidth;
+    TFLOAT fWidth = fPictureX + fPictureWidth;
     TFLOAT fMaxHeight = TMath::Max(fCursorHeight, fNumberHeight, fTextHeight);
     TFLOAT fHeight = TMath::Max(fMaxHeight, fPictureHeight);
-    m_oContent.SetDimensions(fX, fHeight);
+    m_oContent.SetDimensions(fWidth, fHeight);
     m_oContent.AddChildTail(&m_oCursor);
     m_oContent.AddChildTail(&m_oNumberArea);
     m_oContent.AddChildTail(&m_oTextArea);
@@ -171,7 +170,7 @@ void TUnk7F06CE24::Create(TINT a_iNumber, TUnk7F0A7C28Record *a_pSlot, const TWC
         m_oTextArea.AddChildTail(&m_aTexts[TEXT_Empty].m_oText);
     }
     AddChildTail(&m_oContent);
-    SetDimensions(fX + pData->m_fUnk64C, fHeight + pData->m_fUnk650);
+    SetDimensions(fWidth + pData->m_fUnk64C, fHeight + pData->m_fUnk650);
     m_oInput.Unk7F00976C(1, TFALSE, -1.0f);
 }
 

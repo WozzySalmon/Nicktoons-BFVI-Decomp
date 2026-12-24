@@ -100,6 +100,8 @@ void TUnk7F192BF0::Seek(TINT a_iOrigin, TINT a_iOffset)
     case 1:
         iPosition = Tell() + a_iOffset;
         break;
+    case 2: // from the end: not supported
+        break;
     }
 
     if (iPosition / m_iBufferSize * m_iBufferSize == m_iPosition / m_iBufferSize * m_iBufferSize) {

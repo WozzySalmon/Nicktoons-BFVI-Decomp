@@ -1702,3 +1702,31 @@ match in about 250,000 such spellings. What found it (2026-12-23):
    Here: all products before the sums, those of x, y and z before those of w.
 4. Write the plain source with that shape. The answer was all sixteen products
    in locals in order (`fXX = x * q.x; fXY = x * q.y; ...`), then the four sums.
+
+## A constant loaded a little too early or late: it is inside an inline
+
+`vAxis.w = 1.0f;` and `SetPositionW(vAxis);` with `{ a_rVector.w = 1.0f; }`
+compile to the same instructions, but in the second the constant's `lis` and
+`lfs` come at another place in the schedule. When a function differs only in
+where a float constant (or a `li`) is loaded, put the store that uses it in an
+inline with the constant in its body. Passed as an argument it changes nothing,
+and a reference to the float alone (`TFLOAT &`) doesn't work either: the inline
+takes the object. Six functions matched with it on 2026-12-24 after millions of
+permuter tries: AFreeCamera's four moves, `AInGameState::OnInsertion`
+(`m_bBehindWorld = TFALSE; m_fAlpha = 0.8f;`) and `fn_7F18EEA0` (x = y = z = 0,
+w = 1). `tools/mutate.py` and `tools/evolve.py` try it as `konst`.
+
+## A sum done too early: a value that lives across calls can move across them
+
+The first scheduling pass moves an instruction past a call only if its variable
+already lives across one. `fX += fWidth;` with the old `fX` can be done before
+the call in front of it; `TFLOAT fPictureX = fX + fWidth + ...;`, a new local
+whose life ends before the next call, stays where it is. So an addition that the
+original does late, in one register, was a new local (Unk7F06CE24's `Create`, 56
+to 0). `renew` in the same tools.
+
+## A switch with an empty case
+
+`cmpwi r4,1; beq; bgt default; cmpwi r4,0; bne default` tests the middle value
+first: the switch has three cases (0, 1, 2) and the third does nothing. With two
+cases the compiler tests 0, then 1 (TUnk7F192BF0::Seek).

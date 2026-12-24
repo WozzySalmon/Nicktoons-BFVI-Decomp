@@ -18,6 +18,7 @@ The score is the number of words that differ from the original's, position by
 position, with relocated fields (addresses, small data, calls) left out: 0 means "looks the same", so check it with fncmp in the real
 file. Second number: instruction-count difference.
 """
+import difflib
 import os
 import re
 import subprocess
@@ -58,6 +59,15 @@ def _words(obj):
     return out
 
 
+def distance(words, want):
+    """Words that differ; with another count, those left without a partner when the two are lined up."""
+    if len(words) == len(want):
+        return sum(a != b for a, b in zip(words, want))
+    near = lambda x: [w >> 16 if w >> 26 in (16, 18) else w for w in x]  # branch offsets shift
+    m = difflib.SequenceMatcher(None, near(words), near(want), autojunk=False)
+    return max(len(words), len(want)) - sum(b.size for b in m.get_matching_blocks())
+
+
 def scores(func, forms, sig, includes=(), base=None, prelude="", jobs=10, chunk=200, flags=()):
     """[(differing words, count gap, name)] sorted; forms that don't compile are left out."""
     want = _target(func)
@@ -70,7 +80,8 @@ def scores(func, forms, sig, includes=(), base=None, prelude="", jobs=10, chunk=
         decl = [sig.format(f=f"zz{i}") for i, _ in part]
         src = head
         if base:
-            src += f"struct ZZ : public {base} {{\n" + "".join(d + ";\n" for d in decl) + "};\n"
+            # The constructor is only declared: the base may need arguments.
+            src += f"struct ZZ : public {base} {{\nZZ();\n" + "".join(d + ";\n" for d in decl) + "};\n"
         for d, (_, (_, body)) in zip(decl, part):
             if base:
                 d = re.sub(r"\bzz(\d+)\(", r"ZZ::zz\1(", d)
@@ -95,9 +106,7 @@ def scores(func, forms, sig, includes=(), base=None, prelude="", jobs=10, chunk=
         parts = [numbered[k:k + chunk] for k in range(0, len(numbered), chunk)]
         for got in pool.map(lambda p: build(tmp, p[1], f"m{p[0]}_"), enumerate(parts)):
             for i, words in got.items():
-                # Branches inside the function: the offset only counts when the lengths agree.
-                same = lambda a, b: a == b or (len(words) != len(want) and a >> 26 in (16, 18) and a >> 16 == b >> 16)
-                diff = sum(not same(a, b) for a, b in zip(words, want)) + abs(len(words) - len(want))
+                diff = distance(words, want)
                 res.append((diff, abs(len(words) - len(want)), items[i][0]))
     return sorted(res)
 

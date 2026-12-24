@@ -42,13 +42,15 @@ APickupSamPowerSuit::APickupSamPowerSuit()
 
 APlayerEntity *APickupSamPowerSuit::FindPlayer(TFLOAT a_fRange)
 {
-    TFLOAT fRangeSq = a_fRange * a_fRange;
     APlayerEntity *apPlayers[4];
     TUnk8013558C::ms_pSingleton->Unk7F10E480(apPlayers);
+    TFLOAT fRangeSq = a_fRange * a_fRange;
     for (TINT i = 0; i < 4; i++) {
-        if (apPlayers[i] && apPlayers[i]->GetCharacter() == 4 && apPlayers[i]->m_iUnk120 != 0 && !apPlayers[i]->IsTrapped()) {
-            if (TVector4::DistanceSq(m_oMatrix.GetTranslation(), apPlayers[i]->m_oMatrix.GetTranslation()) <= fRangeSq)
-                return apPlayers[i];
+        if (apPlayers[i] && apPlayers[i]->GetCharacter() == 4) {
+            if (apPlayers[i]->m_iUnk120 != 0 && !apPlayers[i]->IsTrapped()) {
+                if (TVector4::DistanceSq(m_oMatrix.GetTranslation(), apPlayers[i]->m_oMatrix.GetTranslation()) <= fRangeSq)
+                    return apPlayers[i];
+            }
         }
     }
     return TNULL;

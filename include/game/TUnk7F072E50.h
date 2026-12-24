@@ -24,6 +24,13 @@ public:
     void Render(TFLOAT a_fDistance);
     // Moves its textures.
     void Update(TFLOAT a_fDeltaTime);
+    // Shows it in front of the world, a little transparent. Inline: with the
+    // constant in it AInGameState::OnInsertion loads 0.8f where the original does.
+    void ShowInFront()
+    {
+        m_bBehindWorld = TFALSE;
+        m_fAlpha = 0.8f;
+    }
 
     static TUnk7F072E50 *ms_pSingleton __asm__("lbl_80135240");
 

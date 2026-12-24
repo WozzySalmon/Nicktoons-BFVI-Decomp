@@ -93,10 +93,14 @@ void AFreeCamera::Update(TFLOAT a_fDeltaTime)
     }
 }
 
+// Makes a direction a position. The four moves below load the 1.0f where the
+// original does only with the constant in an inline.
+static inline void SetPositionW(TVector4 &a_rVector) { a_rVector.w = 1.0f; }
+
 void AFreeCamera::MoveBackward(TFLOAT a_fDeltaTime)
 {
     TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    vAxis.AsArray()[3] = 1.0f;
+    SetPositionW(vAxis);
 
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() - vAxis * m_fSpeed * a_fDeltaTime);
 }
@@ -104,7 +108,7 @@ void AFreeCamera::MoveBackward(TFLOAT a_fDeltaTime)
 void AFreeCamera::MoveForward(TFLOAT a_fDeltaTime)
 {
     TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    vAxis.AsArray()[3] = 1.0f;
+    SetPositionW(vAxis);
 
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * m_fSpeed * a_fDeltaTime);
 }
@@ -112,7 +116,7 @@ void AFreeCamera::MoveForward(TFLOAT a_fDeltaTime)
 void AFreeCamera::MoveLeft(TFLOAT a_fDeltaTime)
 {
     TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    vAxis.AsArray()[3] = 1.0f;
+    SetPositionW(vAxis);
 
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() - vAxis * m_fSpeed * a_fDeltaTime);
 }
@@ -120,7 +124,7 @@ void AFreeCamera::MoveLeft(TFLOAT a_fDeltaTime)
 void AFreeCamera::MoveRight(TFLOAT a_fDeltaTime)
 {
     TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    vAxis.AsArray()[3] = 1.0f;
+    SetPositionW(vAxis);
 
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * m_fSpeed * a_fDeltaTime);
 }

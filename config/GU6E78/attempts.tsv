@@ -12878,3 +12878,11 @@ __aml__11TQuaternionRC11TQuaternion	game/Unk7F16E1F4	7F16E24C	claude	2026-12-23	
 SetFromEulerYX__11TQuaternionPCf	game/Unk7F16E1F4	7F16EB1C	claude	2026-12-23	parked	FRAMEGAP: 16 unused bytes after qY, everything else the same; 187 forms of the two quaternions tried
 Create__15TParticleSystemRCQ215TParticleSystem11ACreateData	game/Unk7F0A4938	7F0A600C	claude	2026-12-23	matched	the shared buffers' log2 and mask in their own inline that takes the size (as Unite's fn_7F21EAB0); unit linked with all five types' statics instantiated here
 UpdateClimbing__13APlayerEntityf	game/Unk7F0FEF50	7F102B80	claude	2026-12-23	matched	the matrix through a pointer before the row is read (TMatrix44 *pMatrix = &...->m_oMatrix); unit linked
+Create__12TUnk7F06CE24iP18TUnk7F0A7C28RecordPCUsi	game/Unk7F06CE24	7F06D0B4	claude	2026-12-24	matched	the picture's x is a new local, one sum after GetDimensions; the picture starts from the null at the top
+MoveLeft__11AFreeCameraf	game/Unk7F029C54	7F02A35C	claude	2026-12-24	matched	w = 1.0f through an inline that takes the vector (all four moves); unit linked
+MoveRight__11AFreeCameraf	game/Unk7F029C54	7F02A490	claude	2026-12-24	matched	w = 1.0f through an inline that takes the vector (all four moves); unit linked
+OnInsertion__12AInGameState	game/Unk7F03F09C	7F03F570	claude	2026-12-24	matched	the two stores in an inline of TUnk7F072E50 with the 0.8f in it; unit linked
+fn_7F140B9C	game/Unk7F140ACC	7F140B9C	claude	2026-12-24	matched	FindPlayer: the range squared after the call, the test as two ifs (evolve.py); unit linked
+fn_7F18EEA0	game/Unk7F18EDFC	7F18EEA0	claude	2026-12-24	matched	x = y = z = 0, w = 1 in an inline, the sign in a local
+Seek__12TUnk7F192BF0ii	game/Unk7F192BF0	7F192ED8	claude	2026-12-24	closer	57 vs 58, 28 differ (was 35): the switch has a third, empty case; left: the original reads m_iFilePos back after the store (mr r0,r11; mr r4,r0). An empty loop doesn't give it
+fn_7F18F8C0	game/Unk7F18EDFC	7F18F8C0	claude	2026-12-24	parked	14 differ, first loop; 520 generated forms of that loop (accessors, order, row pointers) none better
