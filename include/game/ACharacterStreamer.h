@@ -18,7 +18,7 @@ struct ACharacterStreamerFiles {
 
 // Loads the characters that a folder lists in its FileList.txt, one after the
 // other (0x30E1C bytes). There is one for what is always there (lbl_80135090)
-// and one for the level (lbl_8013508C). Code in game/TUnk7F0079CC.cpp.
+// and one for the level (lbl_8013508C). Code in game/ACharacterStreamer.cpp.
 class ACharacterStreamer {
 public:
     enum { MAX_CHARACTERS = 64 };

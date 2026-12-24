@@ -365,7 +365,7 @@ config.libs = [
             Object(Matching, "game/AMainThreadJob.cpp"),
             Object(Matching, "game/ACharacterFile.cpp"),
             Object(Matching, "game/ACharacterFiles.cpp"),
-            Object(Matching, "game/TUnk7F0079CC.cpp"),
+            Object(Matching, "game/ACharacterStreamer.cpp"),
             Object(Matching, "game/AApplicationStart.cpp"),
             Object(Matching, "game/Unk80043D30.cpp"),
             Object(Matching, "game/AInputHelper.cpp"),

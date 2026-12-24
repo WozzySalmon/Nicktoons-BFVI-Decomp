@@ -36,7 +36,7 @@ game/ACharacterFiles.cpp:
 	.rodata     start:0x80043B00 end:0x80043BE8
 	.sdata      start:0x80135084 end:0x8013508C
 
-game/TUnk7F0079CC.cpp:
+game/ACharacterStreamer.cpp:
 	.vmtext     start:0x7F0079CC end:0x7F00872C
 	.rodata     start:0x80043BE8 end:0x80043CE0
 	.bss        start:0x800AD5C0 end:0x800AD6C0
