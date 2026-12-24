@@ -29,33 +29,40 @@ import prodg_cc
 
 
 def read_elf_syms(path):
-    """Return (undef_names, defined_global_names) from a big-endian ELF32 object."""
+    """Return (undef_names, defined_global_names) from a big-endian ELF32 object.
+
+    Only undefined names a relocation uses are returned. ngcld ignores the
+    others: GCC's marker gcc2_compiled. in a file without code, and what only
+    functions in .stripped called (tools/project.py removes that section with
+    its relocations, but the names stay in the symbol table).
+    """
     data = path.read_bytes()
     if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:
         return set(), set()
     shoff, = struct.unpack_from(">I", data, 0x20)
     shentsize, shnum = struct.unpack_from(">HH", data, 0x2E)
     sections = [struct.unpack_from(">10I", data, shoff + i * shentsize) for i in range(shnum)]
-    undefs, defs = set(), set()
+    undefs, defs, used = set(), set(), set()
+    for sh in sections:
+        if sh[1] == 4:  # SHT_RELA
+            for off in range(sh[4], sh[4] + sh[5], 12):
+                used.add(struct.unpack_from(">I", data, off + 4)[0] >> 8)
     for sh in sections:
         if sh[1] != 2:  # SHT_SYMTAB
             continue
         str_off = sections[sh[6]][4]
-        for off in range(sh[4], sh[4] + sh[5], 16):
+        for index, off in enumerate(range(sh[4], sh[4] + sh[5], 16)):
             st_name, _, _, st_info, _, shndx = struct.unpack_from(">IIIBBH", data, off)
             if st_name == 0:
                 continue
             bind = st_info >> 4
             if shndx == 0:
-                if bind != 2:  # not STB_WEAK
+                if bind != 2 and index in used:  # not STB_WEAK
                     end = data.index(b"\0", str_off + st_name)
                     undefs.add(data[str_off + st_name : end].decode("ascii", "replace"))
             elif bind in (1, 2):  # STB_GLOBAL or STB_WEAK
                 end = data.index(b"\0", str_off + st_name)
                 defs.add(data[str_off + st_name : end].decode("ascii", "replace"))
-    # GCC's marker at the start of a file. ProDG 3.9.3 leaves it undefined in a
-    # file without code; nothing uses it, and ngcld links such a file fine.
-    undefs.discard("gcc2_compiled.")
     return undefs, defs
 
 

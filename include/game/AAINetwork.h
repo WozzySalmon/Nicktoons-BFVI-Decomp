@@ -13,6 +13,7 @@
 
 class ABaseEntity;
 class AInvisibleEntity;
+class TMatrix44;
 class TTRB;
 
 // An entry of the open and closed lists of AAINetwork's path searches (0x1C
@@ -147,6 +148,10 @@ public:
     AAILink *FindLink(AAINode *a_pNodeA, AAINode *a_pNodeB);
     AAILink *FindLink(AAINode *a_pNode);
 
+    // a_pNode's entry in a_rList, or TNULL. Not used: the search marks the
+    // nodes instead.
+    static AStarNode *FindNodeInList(AAINode *a_pNode, T2DList<AStarNode> &a_rList) TSTRIPPED;
+
     // Searches from a_pStart for a_pGoal; TTRUE if it is found or a node of
     // segment a_iSegment is linked on the way.
     TBOOL Unk7F14F2EC(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
@@ -195,6 +200,10 @@ public:
     // Links a_pNode to each node of a_pNearby that a_pProbeEntity's move
     // probe can walk to and back (within twice its height), or else jump.
     void Unk7F151764(AAINode *a_pNode, NodeArray *a_pNearby, AInvisibleEntity *a_pProbeEntity);
+
+    // Puts nodes on a floor triangle: one in its middle, or first splits it in
+    // three when it is big. Not used.
+    void PlaceNodes(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit) TSTRIPPED;
 
     // Delete a node or a link, unless it is in the loader's arrays (a node
     // there is only taken out of the hash).

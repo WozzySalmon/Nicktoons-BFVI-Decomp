@@ -909,6 +909,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1419` — All float registers of a vector step are one lower than ours
 - `regs_loads_stores.md:1423` — Pointer of a loop reduced or not
 - `regs_loads_stores.md:1427` — a copied matrix row whose offset is in r0 where ours has r9: reach the matrix through a pointer taken first
+- `regs_loads_stores.md:1436` — `mr r30,r31` at the top of a loop, r30 read in its first half and r31 in the rest: the variable is used again after the loop, declare it once before both
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

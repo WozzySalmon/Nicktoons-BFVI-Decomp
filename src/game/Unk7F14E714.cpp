@@ -17,6 +17,8 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TPlane.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
@@ -221,6 +223,19 @@ AAILink *AAINetwork::FindLink(AAINode *a_pNode)
     T2SList<AAILink>::Iterator end = m_pLinks->End();
     for (; it != end; it++) {
         if (it->m_pNodeA == a_pNode || it->m_pNodeB == a_pNode)
+            return it;
+    }
+    return TNULL;
+}
+
+// The original linker dropped this function (nothing calls it); Nicktoons
+// Unite! still has it, in the same place.
+AStarNode *AAINetwork::FindNodeInList(AAINode *a_pNode, T2DList<AStarNode> &a_rList)
+{
+    T2DList<AStarNode>::Iterator end = a_rList.End();
+    T2DList<AStarNode>::Iterator it = a_rList.Begin();
+    for (; it != end; it++) {
+        if (it->m_pNode == a_pNode)
             return it;
     }
     return TNULL;
@@ -1136,4 +1151,90 @@ void AAINetwork::Unk7F151978(AAILink *a_pLink)
         if (a_pLink)
             delete a_pLink;
     }
+}
+
+// PlaceNodes' limits: the shortest edge (squared) and the biggest area.
+static TFLOAT s_fMinEdgeSq = 0.25f;
+static TFLOAT s_fMaxArea = 4.0f;
+
+// The distance within which a node stops PlaceNodes placing another (read
+// from .sdata2).
+extern const TFLOAT g_fPlaceNodeRange __asm__("lbl_80136C40");
+
+extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+
+// The original linker dropped this function (nothing calls it any more), but
+// its constants and the two limits above are left; Nicktoons Unite! still has
+// it. The name is not known.
+void AAINetwork::PlaceNodes(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
+{
+    // Only floors.
+    TPlane oPlane;
+    oPlane.Unk7F2948EC(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2]);
+    TVector4 vNormal;
+    vNormal.AsVector3() = oPlane.m_Normal;
+    TVector4 vWorldNormal;
+    TMatrix44::RotateVector(vWorldNormal, a_rcTransform, vNormal);
+    if (vWorldNormal.y > -g_fProbeGroundCos)
+        return;
+
+    if (TVector3::DistanceSq(*a_ppVertices[0], *a_ppVertices[1]) <= s_fMinEdgeSq)
+        return;
+    if (TVector3::DistanceSq(*a_ppVertices[1], *a_ppVertices[2]) <= s_fMinEdgeSq)
+        return;
+    if (TVector3::DistanceSq(*a_ppVertices[2], *a_ppVertices[0]) <= s_fMinEdgeSq)
+        return;
+
+    // Heron's formula.
+    TFLOAT fA = TVector3::Distance(*a_ppVertices[0], *a_ppVertices[1]);
+    TFLOAT fB = TVector3::Distance(*a_ppVertices[1], *a_ppVertices[2]);
+    TFLOAT fC = TVector3::Distance(*a_ppVertices[2], *a_ppVertices[0]);
+    TFLOAT fS = (fA + fB + fC) * 0.5f;
+    TFLOAT fArea = fn_7F1E897C(fS * (fS - fA) * (fS - fB) * (fS - fC));
+
+    const TFLOAT fThird = 1.0f / 3.0f;
+    if (fArea > s_fMaxArea) {
+        // Too big: the three triangles around its middle instead.
+        TVector3 vMiddle(0.0f, 0.0f, 0.0f);
+        for (TINT i = 0; i < 3; i++)
+            vMiddle += *a_ppVertices[i];
+        vMiddle.x *= fThird;
+        vMiddle.y *= fThird;
+        vMiddle.z *= fThird;
+
+        TVector3 *apPart[3];
+        apPart[2] = &vMiddle;
+        apPart[0] = a_ppVertices[0];
+        apPart[1] = a_ppVertices[1];
+        PlaceNodes(apPart, a_rcTransform, TTRUE);
+        apPart[0] = a_ppVertices[1];
+        apPart[1] = a_ppVertices[2];
+        PlaceNodes(apPart, a_rcTransform, TTRUE);
+        apPart[0] = a_ppVertices[2];
+        apPart[1] = a_ppVertices[0];
+        PlaceNodes(apPart, a_rcTransform, TTRUE);
+    } else {
+        // A node in the middle, unless there is one near.
+        TVector3 avWorld[3];
+        TVector4 vMiddle(0.0f, 0.0f, 0.0f, 1.0f);
+        for (TINT i = 0; i < 3; i++) {
+            TMatrix44::RotateVector(avWorld[i], a_rcTransform, *a_ppVertices[i]);
+            vMiddle.AsVector3() += avWorld[i];
+        }
+        vMiddle *= fThird;
+
+        if (GetClosestNode(vMiddle, g_fPlaceNodeRange, TNULL, 0) == TNULL) {
+            AAINode *pNode = CreateNode();
+            pNode->m_vPosition = vMiddle;
+            pNode->SetFlag(2);
+            AAINodeHash::GetSingleton()->Hash(pNode);
+        }
+    }
+}
+
+// Stands in for a function the linker removed (TSTRIPPED). Only its constants
+// are left; Nicktoons Unite!'s file ends with the same two.
+static TSTRIPPED TFLOAT AAINetwork_Stripped(TBOOL a_bFar)
+{
+    return a_bFar ? -100000.0f : -1.0f;
 }

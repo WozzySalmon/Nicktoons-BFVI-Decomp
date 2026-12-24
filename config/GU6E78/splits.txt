@@ -3020,7 +3020,7 @@ game/Unk7F14E714.cpp:
 	.vmtext     start:0x7F14E714 end:0x7F151F70
 	.rodata     start:0x80070530 end:0x80070798
 	.bss        start:0x800CF280 end:0x800CF390
-	.sdata      start:0x801355FC end:0x80135610 align:4
+	.sdata      start:0x801355FC end:0x80135618 align:4
 	.sbss       start:0x801362F0 end:0x801362F4
 
 game/Unk7F151F70.cpp:
