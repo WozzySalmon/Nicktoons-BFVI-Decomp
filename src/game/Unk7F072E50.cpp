@@ -90,7 +90,7 @@ void TUnk7F072E50::Render(TFLOAT a_fDistance)
     oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fDistance;
     oMatrix.Unk7F293218(g_fHalfPi);
     m_pInstance->SetMatrix(oMatrix);
-    m_pInstance->SetScale(10.0f);
+    SetScale(m_pInstance, 10.0f);
     m_pInstance->m_pUnk4C->SetOpacity(m_fAlpha);
     m_pModel->RenderAllInstances();
 }

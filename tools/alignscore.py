@@ -17,7 +17,9 @@ without a partner when both are lined up, differences position by position,
 count gap, name), sorted, so a version that is right but for one place comes
 first. (0, 0, 0) means "looks the same": check it with fncmp in the real file.
 FUNC may be COMPILED=NAME when the source gives it another name than
-symbols.txt. About 100 versions a second.
+symbols.txt. noreg=True leaves the registers out of the first number (and of
+diff): use it while the instructions themselves are still wrong. About 100
+versions a second.
 """
 import difflib
 import re
@@ -62,7 +64,20 @@ def _near(ws):  # branch offsets shift with every instruction added
     return [w >> 16 if w >> 26 in (16, 18) else w for w in ws]
 
 
-def distance(ours, want):
+def _shape(ws):
+    """The words without their register fields."""
+    out = []
+    for w in ws:
+        op = w >> 26
+        out.append(w >> 16 if op in (16, 18) else (op, w & 0x7FF) if op == 31 else (op, w & 0x3F) if op in (59, 63) else (op, w & 0xFFFF))
+    return out
+
+
+def distance(ours, want, noreg=False):
+    if noreg:
+        a, b = _shape(ours), _shape(want)
+        m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        return (max(len(a), len(b)) - sum(x.size for x in m.get_matching_blocks()), sum(x != y for x, y in zip(ours, want)) + abs(len(a) - len(b)))
     m = difflib.SequenceMatcher(None, _near(ours), _near(want), autojunk=False)
     alone = max(len(ours), len(want)) - sum(b.size for b in m.get_matching_blocks())
     return alone, sum(a != b for a, b in zip(ours, want)) + abs(len(ours) - len(want))
@@ -85,7 +100,7 @@ def _compile(unit, symbol, text, tmp, n):
     return got, ""
 
 
-def score(unit, func, forms, show=10, jobs=22):
+def score(unit, func, forms, show=10, jobs=22, noreg=False):
     symbol, name = _split(func)
     want = manyforms._target(name)
     tmp, res, bad, err = tempfile.mkdtemp(dir="/dev/shm", prefix="alignscore."), [], 0, ""
@@ -94,7 +109,7 @@ def score(unit, func, forms, show=10, jobs=22):
             todo = enumerate(forms.values())
             for key, (got, log) in zip(forms, pool.map(lambda x: _compile(unit, symbol, x[1], tmp, x[0]), todo)):
                 if got and got[0]:
-                    res.append((*distance(got[0], want), len(got[0]) - len(want), key))
+                    res.append((*distance(got[0], want, noreg), len(got[0]) - len(want), key))
                 else:
                     bad, err = bad + 1, f"{key}: {log}"
     finally:
@@ -107,7 +122,7 @@ def score(unit, func, forms, show=10, jobs=22):
     return res
 
 
-def diff(unit, func, text, context=2, limit=300):
+def diff(unit, func, text, context=2, limit=300, noreg=False):
     symbol, name = _split(func)
     want = manyforms._target(name)
     tmp = tempfile.mkdtemp(dir="/dev/shm", prefix="alignscore.")
@@ -119,7 +134,8 @@ def diff(unit, func, text, context=2, limit=300):
     label = [str(x[-1]) if isinstance(x[-1], str) else "" for x in theirs]
     asm = _original(name, len(want))
     n = 0
-    m = difflib.SequenceMatcher(None, _near(got[0]), _near(want), autojunk=False)
+    key = _shape if noreg else _near
+    m = difflib.SequenceMatcher(None, key(got[0]), key(want), autojunk=False)
     for op, i, j, k, l in m.get_opcodes():
         if op == "equal":
             continue

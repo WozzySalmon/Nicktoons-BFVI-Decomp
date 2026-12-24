@@ -177,18 +177,15 @@ void AModelInstance::Unk7F026B78()
         TVector4 vRight = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
         vRight.w = 1.0f;
         TVector4 vUp = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
-        vUp.Negate3();
+        vUp.Negate3(vUp);
         vUp.w = 1.0f;
         TVector4 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
-        vRight.Negate3();
-        vForward.Negate3();
+        vRight.Negate3(vRight);
+        vForward.Negate3(vForward);
         vForward.w = 1.0f;
-        SetRow(oMatrix, BASISVECTOR_RIGHT, vRight);
-        oMatrix.AsBasisVector4(BASISVECTOR_RIGHT).w = 0.0f;
-        SetRow(oMatrix, BASISVECTOR_UP, vUp);
-        oMatrix.AsBasisVector4(BASISVECTOR_UP).w = 0.0f;
-        SetRow(oMatrix, BASISVECTOR_FORWARD, vForward);
-        oMatrix.AsBasisVector4(BASISVECTOR_FORWARD).w = 0.0f;
+        oMatrix.SetBasisVector(BASISVECTOR_RIGHT, vRight);
+        oMatrix.SetBasisVector(BASISVECTOR_UP, vUp);
+        oMatrix.SetBasisVector(BASISVECTOR_FORWARD, vForward);
     } else {
         TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
         TVector4 vDirection = vCamera;

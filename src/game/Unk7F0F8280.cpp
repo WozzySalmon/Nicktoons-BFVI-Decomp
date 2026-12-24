@@ -138,11 +138,11 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
     m_fAnimationOffset = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.75f);
 
     m_pLargeShadow = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", TTRUE);
-    m_pLargeShadow->SetScale(5.0f);
+    SetScale(m_pLargeShadow, 5.0f);
     m_pLargeShadow->SetVisible(TFALSE);
     for (TINT i = 0; i < MAX_SMALL_TIPS; i++) {
         m_apSmallShadows[i] = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", TTRUE);
-        m_apSmallShadows[i]->SetScale(3.0f);
+        SetScale(m_apSmallShadows[i], 3.0f);
         m_apSmallShadows[i]->SetVisible(TFALSE);
     }
     SetState(STATE_Idle);
@@ -372,7 +372,7 @@ void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
             if (m_fShrinkTime < 0.0f)
                 m_fShrinkTime = 0.0f;
             TFLOAT fScale = TMath::Lerp(1.0f, 0.5f, m_fShrinkTime / 0.75f);
-            m_pLargeTip->m_pModelInstance->SetScale(fScale);
+            SetScale(m_pLargeTip->m_pModelInstance, fScale);
             if (GetTimeInState() >= m_pModel->m_pModelInstance->m_pUnk48->GetAnimationLength(m_aiAnimations[STATE_Recover]))
                 SetState(STATE_Idle);
             break;
@@ -382,7 +382,7 @@ void ASavageCabbageTentacle::UpdateState(TFLOAT a_fDeltaTime)
             if (m_fShrinkTime < 0.0f)
                 m_fShrinkTime = 0.0f;
             TFLOAT fScale = TMath::Lerp(0.5f, 1.0f, m_fShrinkTime / 0.75f);
-            m_pLargeTip->m_pModelInstance->SetScale(fScale);
+            SetScale(m_pLargeTip->m_pModelInstance, fScale);
             break;
         }
     }

@@ -43,7 +43,7 @@ void TUnk7F032FE4::Create(const TCHAR *const *a_ppszMeshes, TBOOL a_bFixed)
         if (TStringManager::String8Length(a_ppszMeshes[i + 1]) != 0) {
             m_apBreezes[i] = AModelFactory::ms_pSingleton->CreateInstance(a_ppszMeshes[i + 1], 1);
             m_apBreezes[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_apBreezes[i]->SetScale(0.65f);
+            SetScale(m_apBreezes[i], 0.65f);
             m_apBreezes[i]->SetVisible(TFALSE);
         }
     }

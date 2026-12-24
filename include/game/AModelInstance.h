@@ -69,7 +69,6 @@ public:
     void Unk7F0266B4();
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
     TBOOL IsVisible() const TSTRIPPED;
-    void SetScale(TFLOAT a_fScale) TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
     TBOOL IsRenderable() const TSTRIPPED;
 
@@ -102,7 +101,9 @@ inline void AModelInstance::SetVisible(TBOOL a_bVisible)
         m_uiUnk5C &= ~FLAG_Visible;
 }
 
-inline void AModelInstance::SetScale(TFLOAT a_fScale) { m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
+// The same scale on all axes. Not a member: AModelInstance.cpp, which has a copy
+// of every inline member's constants, has none for this 1.0f.
+inline void SetScale(AModelInstance *a_pInstance, TFLOAT a_fScale) { a_pInstance->m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
 inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiUnk5C & a_uiFlag) != 0; }
 inline TBOOL AModelInstance::IsVisible() const { return IsFlagged(FLAG_Visible); }
 inline TBOOL AModelInstance::IsRenderable() const { return m_pUnk4C != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_Unk1000); }

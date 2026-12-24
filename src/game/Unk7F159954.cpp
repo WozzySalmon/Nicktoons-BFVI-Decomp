@@ -47,7 +47,7 @@ AProjectileSavageCabbage::AProjectileSavageCabbage()
     m_pModel = AModelFactory::ms_pSingleton->CreateInstance("seedped.trb", 1);
     m_pModel->SetVisible(TFALSE);
     m_pShadow = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", 1);
-    m_pShadow->SetScale(1.5f);
+    SetScale(m_pShadow, 1.5f);
     m_pShadow->SetVisible(TFALSE);
 }
 
